@@ -39,6 +39,8 @@ python3 "$ROOT/validation/stage50_acceptance.py" \
 
 echo "== Stage 50: source and patch acceptance =="
 bash -n "$ROOT/content-pack/apply-fantasy-pack.sh"
+bash -n "$ROOT/validation/run-runtime-smoke.sh"
+python3 -m py_compile "$ROOT/validation/migrate-terra-661-configpack.py"
 bash -n "$ROOT/validation/run-core-tests.sh"
 bash -n "$ROOT/validation/run-delegate-contract-compile.sh"
 bash -n "$ROOT/validation/run-entity-spawn-contract-compile.sh"
