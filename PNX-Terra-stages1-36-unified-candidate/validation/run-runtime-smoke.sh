@@ -70,7 +70,7 @@ cp "$ADAPTER_JAR" "$WORK/plugins/PNX-Terra-1.0.0.jar"
 cp -a "$CONFIG_PACK/." "$WORK/terra/packs/OVERWORLD/"
 (
   cd "$WORK"
-  java -Djava.awt.headless=true \
+  exec java -Djava.awt.headless=true \
     -Dpnx.terra.smoke.generate-neighbors=true \
     -jar "$SERVER_JAR"
 ) >"$OUTPUT_DIR/server.log" 2>&1 &
