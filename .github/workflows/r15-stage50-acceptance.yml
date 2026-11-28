@@ -66,6 +66,10 @@ jobs:
         run: |
           set -euo pipefail
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          python3 "$CANDIDATE/validation/migrate-terra-661-configpack.py" \
+            --root "$GITHUB_WORKSPACE/terra-config" \
+            --report "$RUNNER_TEMP/terra-r4-migration.json" \
+            | tee "$RUNNER_TEMP/terra-r4-migration.log"
           bash "$CANDIDATE/content-pack/apply-fantasy-pack.sh" --terra-config "$GITHUB_WORKSPACE/terra-config"
           python3 "$CANDIDATE/validation/audit-terra-pack.py" \
             --root "$GITHUB_WORKSPACE/terra-config" \
