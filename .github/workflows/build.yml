@@ -67,6 +67,11 @@ jobs:
         run: |
           set -euo pipefail
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          python3 -m pip install --user --disable-pip-version-check PyYAML
+          python3 "$CANDIDATE/validation/migrate-terra-661-configpack.py" \
+            --root "$GITHUB_WORKSPACE/terra-config" \
+            --report "$RUNNER_TEMP/terra-r4-migration.json" \
+            | tee "$RUNNER_TEMP/terra-r4-migration.log"
           bash "$CANDIDATE/content-pack/apply-fantasy-pack.sh" --terra-config "$GITHUB_WORKSPACE/terra-config"
           python3 "$CANDIDATE/validation/audit-terra-pack.py" \
             --root "$GITHUB_WORKSPACE/terra-config" \
@@ -74,7 +79,6 @@ jobs:
             --pnx-root "$GITHUB_WORKSPACE/pnx" \
             --pnx-expected-head c57499365737654eca32df008751ef6bca5af142 \
             --output "$RUNNER_TEMP/terra-configpack-inventory.json"
-          python3 -m pip install --user --disable-pip-version-check PyYAML
           python3 "$CANDIDATE/tools/generate_bounds_profiles.py" \
             --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
             --source-root "$GITHUB_WORKSPACE/terra-config" \
@@ -144,6 +148,8 @@ jobs:
           cp candidate/PNX-Terra-stages1-36-unified-candidate/content-pack/fantasy/manifest.json \
             artifact-output/content-pack/manifest.json
           cp "$RUNNER_TEMP/terra-configpack-inventory.json" artifact-output/content-pack/
+          cp "$RUNNER_TEMP/terra-r4-migration.json" artifact-output/content-pack/
+          cp "$RUNNER_TEMP/terra-r4-migration.log" artifact-output/content-pack/
           cp "$RUNNER_TEMP/bounds-profile-summary.json" artifact-output/content-pack/
           cp "$RUNNER_TEMP/stage50-acceptance.json" artifact-output/content-pack/
           cp "$RUNNER_TEMP/stage50-acceptance.log" artifact-output/content-pack/
