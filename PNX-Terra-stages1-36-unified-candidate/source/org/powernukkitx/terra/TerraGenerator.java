@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @Slf4j
 public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapper {
@@ -46,14 +47,17 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     private final ConfigPack configPack;
     private final WorldProperties worldProperties;
     private final ChunkGenerator chunkGenerator;
+    private final String packName;
+    private final AtomicBoolean attachmentLogged = new AtomicBoolean();
     private volatile PnxGenerationJournalRuntime journalRuntime;
 
     public TerraGenerator(DimensionData dimensionData, Map<String, Object> options) {
         super(dimensionData, options);
-        String packName = options.getOrDefault("pack", "overworld").toString();
-        this.configPack = createConfigPack(packName);
+        this.packName = options.getOrDefault("pack", "overworld").toString();
+        this.configPack = createConfigPack(this.packName);
         this.chunkGenerator = createGenerator(this.configPack);
         this.biomeProvider = this.configPack.getBiomeProvider();
+        log.info("[PNX-Terra] ConfigPack ready: id={} generationStages={}", this.packName, this.configPack.getStages().size());
         this.worldProperties = new WorldProperties() {
             @Override public long getSeed() { return level.getSeed(); }
             @Override public int getMaxHeight() { return dimensionData.getMaxHeight(); }
@@ -106,6 +110,10 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     class TerrainStage extends GenerateStage {
         @Override public void apply(ChunkGenerateContext context) {
             final IChunk chunk=context.getChunk();final int chunkX=chunk.getX(),chunkZ=chunk.getZ();
+            if (attachmentLogged.compareAndSet(false, true)) {
+                log.info("[PNX-Terra] TerraGenerator successfully attached to world! world={} dimension={} seed={} pack={} firstChunk=({}, {})",
+                        level.getName(), dimensionData.getDimensionId(), level.getSeed(), packName, chunkX, chunkZ);
+            }
             chunkGenerator.generateChunkData(new PNXProtoChunk(chunk),worldProperties,biomeProvider,chunkX,chunkZ);
             final int minHeight=level.getMinHeight(),maxHeight=level.getMaxHeight();
             for(int x=0;x<16;x++)for(int y=minHeight;y<maxHeight;y++)for(int z=0;z<16;z++)
@@ -181,7 +189,8 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 anchorSession.finishPopulation();
             } catch(Exception e) {
                 anchorSession.close();
-                throw new IllegalStateException("Terra population failed for anchor "+anchor,e);
+                log.error("[PNX-Terra] Terra population failed for chunk ({}, {}) anchor={}", chunkX, chunkZ, anchor, e);
+                throw new IllegalStateException("Terra population failed for chunk ("+chunkX+", "+chunkZ+") anchor "+anchor,e);
             }
         }
         @Override public String name(){return "terra_populate";}
