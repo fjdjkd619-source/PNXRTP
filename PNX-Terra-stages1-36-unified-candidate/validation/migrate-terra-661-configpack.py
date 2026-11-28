@@ -11,8 +11,8 @@ import json
 import re
 from pathlib import Path
 
-ATTRIBUTE_HEADER = re.compile(r"^(?P<indent>[ \\t]*)attributes\\s*:(?:[ \\t]*#.*)?$")
-NONEMPTY = re.compile(r"^(?P<indent>[ \\t]*)(?P<body>.*)$")
+ATTRIBUTE_HEADER = re.compile(r"^(?P<indent>[ \t]*)attributes\s*:(?:[ \t]*#.*)?$")
+NONEMPTY = re.compile(r"^(?P<indent>[ \t]*)(?P<body>.*)$")
 
 
 def strip_attributes(path: Path, root: Path) -> list[str]:
@@ -21,7 +21,7 @@ def strip_attributes(path: Path, root: Path) -> list[str]:
     removed: list[str] = []
     index = 0
     while index < len(lines):
-        match = ATTRIBUTE_HEADER.match(lines[index].rstrip("\\r\\n"))
+        match = ATTRIBUTE_HEADER.match(lines[index].rstrip("\r\n"))
         if not match:
             kept.append(lines[index])
             index += 1
@@ -31,7 +31,7 @@ def strip_attributes(path: Path, root: Path) -> list[str]:
         start = index
         index += 1
         while index < len(lines):
-            line = lines[index].rstrip("\\r\\n")
+            line = lines[index].rstrip("\r\n")
             if not line.strip() or line.lstrip().startswith("#"):
                 index += 1
                 continue
@@ -60,20 +60,20 @@ def migrate(root: Path) -> dict:
     for old, new in replacements.items():
         if old in pack_text:
             pack_text = pack_text.replace(old, new, 1)
-    pack_text = re.sub(r"(?m)^\\s*(?:config-attributes|minecraft-attributes):[^\\n]*\\n", "", pack_text)
+    pack_text = re.sub(r"(?m)^\s*(?:config-attributes|minecraft-attributes):[^\n]*\n", "", pack_text)
     if "biome-provider-pipeline-v2: \"1.+\"" not in pack_text:
         raise SystemExit("Terra 6.6.1 addon biome-provider-pipeline-v2 is missing")
-    if re.search(r"(?m)^\\s*biome-provider-pipeline:", pack_text):
+    if re.search(r"(?m)^\s*biome-provider-pipeline:", pack_text):
         raise SystemExit("Unsupported Terra 7 biome-provider-pipeline dependency remains")
     pack.write_text(pack_text, encoding="utf-8")
 
     meta_text = meta.read_text(encoding="utf-8")
     if "floating-island-max-y:" not in meta_text:
-        match = re.search(r"(?m)^top-y:\\s*(\\d+)\\s*$", meta_text)
+        match = re.search(r"(?m)^top-y:\s*(\d+)\s*$", meta_text)
         if not match:
             raise SystemExit("meta.yml top-y is missing; cannot derive floating island ceiling")
         ceiling = int(match.group(1)) - 24
-        meta_text = meta_text[:match.end()] + f"\\nfloating-island-max-y: {ceiling} # top-y - 24; Terra 6.6.1 meta resolver" + meta_text[match.end():]
+        meta_text = meta_text[:match.end()] + f"\nfloating-island-max-y: {ceiling} # top-y - 24; Terra 6.6.1 meta resolver" + meta_text[match.end():]
         meta.write_text(meta_text, encoding="utf-8")
 
     compat_path = root / "compat" / "unsupported-attributes.yml"
@@ -123,7 +123,7 @@ def migrate(root: Path) -> dict:
             "biome-provider-pipeline-v2": "1.+",
             "biome-provider-extrusion": "1.+",
         },
-        "floating_island_max_y": int(re.search(r"(?m)^floating-island-max-y:\\s*(\\d+)", meta_text).group(1)),
+        "floating_island_max_y": int(re.search(r"(?m)^floating-island-max-y:\s*(\d+)", meta_text).group(1)),
     }
     return report
 
@@ -138,7 +138,7 @@ def main() -> None:
     rendered = json.dumps(report, indent=2, sort_keys=True)
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
-        args.report.write_text(rendered + "\\n", encoding="utf-8")
+        args.report.write_text(rendered + "\n", encoding="utf-8")
     print(rendered)
 
 
