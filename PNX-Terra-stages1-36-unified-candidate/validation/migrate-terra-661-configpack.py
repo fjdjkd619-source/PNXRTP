@@ -42,8 +42,13 @@ def strip_attributes(path: Path, root: Path) -> list[str]:
             index += 1
         removed.append("".join(lines[start:index]))
     if removed:
-        normalized = "".join(kept).rstrip("\r\n")
-        path.write_text(normalized + ("\n" if normalized else ""), encoding="utf-8")
+        normalized_lines = []
+        for line in kept:
+            has_newline = line.endswith(("\\n", "\\r"))
+            clean = line.rstrip(" \\t\\r\\n")
+            normalized_lines.append(clean + ("\\n" if has_newline else ""))
+        normalized = "".join(normalized_lines).rstrip("\\r\\n")
+        path.write_text(normalized + ("\\n" if normalized else ""), encoding="utf-8")
     return removed
 
 
