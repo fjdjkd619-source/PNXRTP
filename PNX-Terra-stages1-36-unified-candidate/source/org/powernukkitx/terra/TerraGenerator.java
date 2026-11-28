@@ -40,6 +40,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 @Slf4j
 public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapper {
@@ -49,6 +50,9 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     private final ChunkGenerator chunkGenerator;
     private final String packName;
     private final AtomicBoolean attachmentLogged = new AtomicBoolean();
+    private final AtomicBoolean smokeNeighborhoodRequested = new AtomicBoolean();
+    private final AtomicInteger terrainChunkCount = new AtomicInteger();
+    private final AtomicInteger populatedChunkCount = new AtomicInteger();
     private volatile PnxGenerationJournalRuntime journalRuntime;
 
     public TerraGenerator(DimensionData dimensionData, Map<String, Object> options) {
@@ -113,6 +117,18 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
             if (attachmentLogged.compareAndSet(false, true)) {
                 log.info("[PNX-Terra] TerraGenerator successfully attached to world! world={} dimension={} seed={} pack={} firstChunk=({}, {})",
                         level.getName(), dimensionData.getDimensionId(), level.getSeed(), packName, chunkX, chunkZ);
+            }
+            int generated = terrainChunkCount.incrementAndGet();
+            if (generated <= 10) {
+                log.info("[PNX-Terra] Terra terrain chunk count={} pos=({}, {})", generated, chunkX, chunkZ);
+            }
+            if (Boolean.getBoolean("pnx.terra.smoke.generate-neighbors")
+                    && smokeNeighborhoodRequested.compareAndSet(false, true)) {
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dz = -1; dz <= 1; dz++) {
+                        if (dx != 0 || dz != 0) level.generateChunk(chunkX + dx, chunkZ + dz);
+                    }
+                }
             }
             chunkGenerator.generateChunkData(new PNXProtoChunk(chunk),worldProperties,biomeProvider,chunkX,chunkZ);
             final int minHeight=level.getMinHeight(),maxHeight=level.getMaxHeight();
@@ -187,6 +203,11 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 serverWorld.apply(chunk);
                 // Completion marker is durable only after every root ticket has committed and anchor writes applied.
                 anchorSession.finishPopulation();
+                int populated = populatedChunkCount.incrementAndGet();
+                if (populated <= 10) {
+                    log.info("[PNX-Terra] Terra features populated chunk count={} pos=({}, {}) stages={}",
+                            populated, chunkX, chunkZ, configPack.getStages().size());
+                }
             } catch(Exception e) {
                 anchorSession.close();
                 log.error("[PNX-Terra] Terra population failed for chunk ({}, {}) anchor={}", chunkX, chunkZ, anchor, e);
