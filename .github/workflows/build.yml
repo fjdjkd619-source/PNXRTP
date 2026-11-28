@@ -159,6 +159,24 @@ jobs:
             sha256sum -c SHA256SUMS.txt
           )
 
+      - name: Headless PNX-Terra runtime smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          bash "$CANDIDATE/validation/run-runtime-smoke.sh" \
+            --server-jar "$GITHUB_WORKSPACE/artifact-output/pnx/powernukkitx.jar" \
+            --adapter-jar "$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar" \
+            --config-pack "$GITHUB_WORKSPACE/artifact-output/content-pack/terra-overworld-fantasy" \
+            --output "$RUNNER_TEMP/runtime-smoke"
+          cp "$RUNNER_TEMP/runtime-smoke/server.log" artifact-output/content-pack/
+          cp "$RUNNER_TEMP/runtime-smoke/runtime-smoke.json" artifact-output/content-pack/
+          (
+            cd artifact-output
+            find . -type f ! -name 'SHA256SUMS.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+            sha256sum -c SHA256SUMS.txt
+          )
+
       - name: Upload JAR artifacts
         uses: actions/upload-artifact@v4
         with:
