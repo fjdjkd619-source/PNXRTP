@@ -28,6 +28,34 @@ done
 
 bash "$ROOT/apply-stages1-47.sh" "$@"
 
+# The server creates its default overworld before users can run /world create.
+# Select Terra for that one default overworld; leave Nether and End generators unchanged.
+python3 - "$PNX/src/main/java/org/powernukkitx/Server.java" <<'PY'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+source = path.read_text(encoding="utf-8")
+old = '''generatorConfig.put(0,
+                    new LevelConfig.GeneratorConfig("normal", seed, false, LevelConfig.AntiXrayMode.LOW, true,
+                        DimensionEnum.OVERWORLD.getDimensionData(), Collections.emptyMap()));'''
+new = '''generatorConfig.put(0,
+                    new LevelConfig.GeneratorConfig("terra", seed, false, LevelConfig.AntiXrayMode.LOW, true,
+                        DimensionEnum.OVERWORLD.getDimensionData(), Collections.emptyMap()));'''
+if new in source:
+    print("[PNX-Terra] Default overworld generator already set to terra")
+elif source.count(old) == 1:
+    path.write_text(source.replace(old, new, 1), encoding="utf-8")
+    print("[PNX-Terra] Patched default overworld generator: normal -> terra")
+else:
+    raise SystemExit("Expected exactly one default-world generator declaration; refusing unsafe PNX patch")
+PY
+
+install -D "$ROOT/source/org/powernukkitx/terra/TerraGenerator.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/TerraGenerator.java"
+cmp "$ROOT/source/org/powernukkitx/terra/TerraGenerator.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/TerraGenerator.java"
+
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBridge.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBridge.java"
 install -D "$ROOT/source/org/powernukkitx/terra/delegate/PNXBlockStateDelegate.java" \
