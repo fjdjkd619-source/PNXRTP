@@ -583,9 +583,12 @@ def resolve_yaml_data(sid, definitions, stack=()):
 def static_yaml_ore(sid, definitions) -> Profile:
     """Derive a finite envelope from Terra 6.6.1's pinned VanillaOre implementation."""
     data = resolve_yaml_data(sid, definitions)
+    own_data, _ = definitions[sid]
     if str(data.get("type", "")).upper() != "ORE":
         raise AnalysisError(f"unsupported YAML structure type: {data.get('type')}")
-    if data.get("abstract") is True:
+    # The abstract marker describes the template itself; it is not inherited by
+    # concrete children even though the parent supplies geometry defaults.
+    if own_data.get("abstract") is True:
         raise AnalysisError("abstract YAML structure cannot be a feature root")
     size = data.get("size")
     if not isinstance(size, (int, float)) or not math.isfinite(float(size)) or size <= 0:
