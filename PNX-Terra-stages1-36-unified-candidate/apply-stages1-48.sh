@@ -28,6 +28,13 @@ done
 
 bash "$ROOT/apply-stages1-47.sh" "$@"
 
+# Stage 11 originally added a synthetic PNX finalization test that depended on
+# FakeChunk and mutable LevelDBStorage test hooks. Those classes do not exist in
+# the pinned production PNX checkout, so compiling that fixture inside the real
+# adapter breaks Gradle's compileTestJava task. Keep runtime finalization coverage
+# in the headless PNX smoke instead of shipping an invalid upstream test fixture.
+rm -f "$ADAPTER/src/test/java/org/powernukkitx/terra/crosschunk/pnx/Stage11FinalizationContractTest.java"
+
 # The server creates its default overworld before users can run /world create.
 # Select Terra for that one default overworld; leave Nether and End generators unchanged.
 python3 - "$PNX/src/main/java/org/powernukkitx/Server.java" <<'PY'
