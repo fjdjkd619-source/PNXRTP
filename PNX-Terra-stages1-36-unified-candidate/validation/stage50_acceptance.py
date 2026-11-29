@@ -124,6 +124,13 @@ def main() -> None:
             "one or more static block identifiers are absent from the pinned PNX registry")
     require(block_audit.get("block_state_unmatched_property_variants", 0) == 0,
             "one or more static block-state property variants are incompatible with PNX")
+    world_handle = candidate / "source" / "org" / "powernukkitx" / "terra" / "handles" / "PNXWorldHandle.java"
+    apply_script = candidate / "apply-stages1-48.sh"
+    require(world_handle.is_file(), "PNXWorldHandle SNBT compatibility overlay is missing")
+    require("stripSpongeBlockEntityData" in world_handle.read_text(encoding="utf-8"),
+            "PNXWorldHandle does not strip Sponge block-entity SNBT before block mapping")
+    require("handles/PNXWorldHandle.java" in apply_script.read_text(encoding="utf-8"),
+            "PNXWorldHandle compatibility overlay is not installed into the adapter")
     require(catalog_ids == feature_root_ids,
             f"catalog coverage mismatch: missing={sorted(feature_root_ids-catalog_ids)[:12]}, "
             f"extra={sorted(catalog_ids-feature_root_ids)[:12]}")
