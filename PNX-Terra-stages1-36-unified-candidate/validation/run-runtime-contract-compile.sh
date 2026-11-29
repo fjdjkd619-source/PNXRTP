@@ -40,7 +40,8 @@ mapfile -t SOURCES < <(find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' 
   | grep -v '/delegate/PNXStagedContainerDelegate.java$' \
   | grep -v '/delegate/PNXStagedEntityDelegate.java$' \
   | grep -v '/delegate/PNXProtoChunk.java$' \
-  | grep -v '/delegate/PNXStagedInventory.java --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}"
+  | grep -v '/delegate/PNXStagedInventory.java$')
+javac --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}"
 echo "PnxGenerationJournalRuntime Java 21 contract compile: PASS (Level.isChunkGenerating API)"
 )
 javac --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}"
