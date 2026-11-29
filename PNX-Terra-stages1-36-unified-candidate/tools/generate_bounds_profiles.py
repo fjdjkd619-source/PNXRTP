@@ -238,6 +238,14 @@ def eval_expr(text: str, env: dict[str, Interval]) -> Interval:
                 if a.low != a.high or a.low < 1 or a.high > 1_000_000 or not float(a.high).is_integer():
                     raise AnalysisError("randomInt argument is not a bounded positive integer constant")
                 return Interval(0, a.high - 1)
+            if name == "pow" and len(args) == 2:
+                a, b = args
+                if b.low != b.high or b.low < 0 or not float(b.low).is_integer():
+                    raise AnalysisError("pow exponent must be a non-negative integer constant")
+                exponent = int(b.low)
+                values = (a.low ** exponent, a.high ** exponent)
+                low = 0.0 if exponent % 2 == 0 and a.low <= 0 <= a.high else min(values)
+                return Interval(low, max(values))
             if name == "sqrt" and len(args) == 1:
                 a = args[0]
                 if a.low < 0:
