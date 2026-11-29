@@ -566,6 +566,71 @@ def yaml_dependencies(sid, definitions, stack=()):
     return deps
 
 
+def resolve_yaml_data(sid, definitions, stack=()):
+    if sid in stack:
+        raise AnalysisError("YAML inheritance cycle: " + " -> ".join(stack + (sid,)))
+    if sid not in definitions:
+        raise AnalysisError(f"missing YAML structure definition: {sid}")
+    data, _ = definitions[sid]
+    resolved = {}
+    parent = data.get("extends")
+    if isinstance(parent, str):
+        resolved.update(resolve_yaml_data(parent, definitions, stack + (sid,)))
+    resolved.update(data)
+    return resolved
+
+
+def static_yaml_ore(sid, definitions) -> Profile:
+    """Derive a finite envelope from Terra 6.6.1's pinned VanillaOre implementation."""
+    data = resolve_yaml_data(sid, definitions)
+    if str(data.get("type", "")).upper() != "ORE":
+        raise AnalysisError(f"unsupported YAML structure type: {data.get('type')}")
+    if data.get("abstract") is True:
+        raise AnalysisError("abstract YAML structure cannot be a feature root")
+    size = data.get("size")
+    if not isinstance(size, (int, float)) or not math.isfinite(float(size)) or size <= 0:
+        raise AnalysisError("ORE size must be a positive finite number")
+    if not isinstance(data.get("material"), str) or not data.get("material"):
+        raise AnalysisError("ORE material is missing")
+    if not isinstance(data.get("replace"), list) or not data.get("replace"):
+        raise AnalysisError("ORE replace list is missing after inheritance")
+    size = float(size)
+    size_int = int(size)
+    if size_int < 1 or size > 256:
+        raise AnalysisError(f"ORE size outside certified range: {size}")
+    eighth_size = size / 8.0
+    radius_max = size / 16.0 + 0.5
+    outset = math.ceil(size / 16.0 + 0.5)
+    horizontal_size = 2 * (math.ceil(eighth_size) + outset)
+    vertical_size = 2 * (2 + outset)
+    horizontal_reach = math.ceil(eighth_size + radius_max)
+    min_y = -2 - outset
+    max_y = math.ceil(radius_max)
+    writes = Bounds(
+        Interval(-horizontal_reach, horizontal_reach),
+        Interval(min_y, max_y),
+        Interval(-horizontal_reach, horizontal_reach),
+    )
+    reads = Bounds(
+        Interval(writes.x.low - 1, writes.x.high + 1),
+        Interval(writes.y.low - 1, writes.y.high + 1),
+        Interval(writes.z.low - 1, writes.z.high + 1),
+    )
+    write_budget = size_int * horizontal_size * horizontal_size * vertical_size
+    read_budget = write_budget * 7
+    if read_budget > MAX_OPERATIONS:
+        raise AnalysisError(f"ORE candidate read budget exceeds cap: {read_budget}")
+    deps = yaml_dependencies(sid, definitions)
+    evidence = (
+        f"{PACK_SOURCE}; Terra 6.6.1 VanillaOre.java@016961c19c41c2501737599175937ae40699beb1 "
+        f"size={size}; xz_reach={horizontal_reach}; y=[{min_y},{max_y}]; "
+        f"candidate_write_budget={write_budget}; read_budget={read_budget}; "
+        "includes 6-neighbor exposure reads"
+    )
+    return Profile(sid, writes, reads, max(1, write_budget), max(1, read_budget), 0,
+                   deps, evidence)
+
+
 def java_num(v: float) -> int:
     if not math.isfinite(v) or abs(v) > 2_147_483_647:
         raise AnalysisError(f"coordinate outside Java int range: {v}")
@@ -707,9 +772,7 @@ def main():
             if sid in script_files:
                 p = static_script(sid, script_files)
             elif sid in yaml_defs:
-                deps = yaml_dependencies(sid, yaml_defs)
-                reason = "YAML geometry schema not statically certified"
-                p = fallback_profile(sid, reason, deps)
+                p = static_yaml_ore(sid, yaml_defs)
             else:
                 reason = yaml_errors.get(sid, "root has no indexed script/YAML source")
                 p = fallback_profile(sid, reason)
