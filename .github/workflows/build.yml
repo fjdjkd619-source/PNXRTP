@@ -62,7 +62,7 @@ jobs:
             git -C terra update-index --assume-unchanged "${config#terra/}"
           done
           test -z "$(git -C terra status --porcelain)"
-- name: Checkout pinned PNX-Terra adapter
+      - name: Checkout pinned PNX-Terra adapter
         uses: actions/checkout@v4
         with:
           repository: PowerNukkitX-Bundle/PNX-Terra
