@@ -227,6 +227,8 @@ def eval_expr(text: str, env: dict[str, Interval]) -> Interval:
                 if b.low != b.high or b.low < 0 or not float(b.low).is_integer():
                     raise AnalysisError("pow exponent must be a non-negative integer constant")
                 exponent = int(b.low)
+                if exponent == 0:
+                    return Interval.point(1)
                 values = (a.low ** exponent, a.high ** exponent)
                 low = 0.0 if exponent % 2 == 0 and a.low <= 0 <= a.high else min(values)
                 return Interval(low, max(values))
@@ -243,6 +245,8 @@ def eval_expr(text: str, env: dict[str, Interval]) -> Interval:
                 if b.low != b.high or b.low < 0 or not float(b.low).is_integer():
                     raise AnalysisError("pow exponent must be a non-negative integer constant")
                 exponent = int(b.low)
+                if exponent == 0:
+                    return Interval.point(1)
                 values = (a.low ** exponent, a.high ** exponent)
                 low = 0.0 if exponent % 2 == 0 and a.low <= 0 <= a.high else min(values)
                 return Interval(low, max(values))
@@ -327,7 +331,7 @@ def loop_contexts(source: str, inherited: dict[str, Interval]):
         if count > 1_000_000:
             raise AnalysisError(f"loop {name} exceeds iteration cap")
         operation_multiplier = min(MAX_OPERATIONS, operation_multiplier * count)
-        env[name] = interval
+        env[name] = env[name].union(interval) if name in env else interval
     return env, operation_multiplier
 
 
