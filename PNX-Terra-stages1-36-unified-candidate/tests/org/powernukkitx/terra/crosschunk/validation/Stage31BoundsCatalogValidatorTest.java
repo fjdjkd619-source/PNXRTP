@@ -33,6 +33,18 @@ public final class Stage31BoundsCatalogValidatorTest {
                 "RUNTIME_BOUNDED_FALLBACK; finite guard");
         if(BoundsCatalogValidator.validate(List.of(outsideEnvelope)).valid())
             throw new AssertionError("runtime profile outside hard envelope accepted");
+
+        var generatedProfiles = OrigenBoundsCatalog.allProfiles();
+        if (!generatedProfiles.isEmpty()) {
+            var generatedValidation = BoundsCatalogValidator.validateEnabled(
+                    generatedProfiles.keySet(), generatedProfiles.values());
+            if (!generatedValidation.valid())
+                throw new AssertionError("generated Origen catalog invalid: " + generatedValidation.errors());
+            long runtimeBounded = generatedProfiles.values().stream()
+                    .filter(profile -> profile.evidence().contains("RUNTIME_BOUNDED_FALLBACK")).count();
+            if (OrigenBoundsCatalog.allVerified().size() + runtimeBounded != generatedProfiles.size())
+                throw new AssertionError("generated catalog static/runtime profile accounting mismatch");
+        }
         System.out.println("Stage31BoundsCatalogValidatorTest: PASS");
     }
 }
