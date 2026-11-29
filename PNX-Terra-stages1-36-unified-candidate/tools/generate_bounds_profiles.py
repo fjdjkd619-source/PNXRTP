@@ -333,7 +333,7 @@ def variable_contexts(source: str, inherited: Optional[dict[str, Interval]] = No
 
 
 STRING_ASSIGNMENT_RE = re.compile(
-    r'(?<![A-Za-z0-9_])(?:str\\s+)?([A-Za-z_]\\w*)\\s*=\\s*"([A-Za-z0-9_:/.-]+)"\\s*;',
+    r'(?<![A-Za-z0-9_])(?:str\s+)?([A-Za-z_]\w*)\s*=\s*"([A-Za-z0-9_:/.-]+)"\s*;',
     re.S,
 )
 
@@ -341,7 +341,7 @@ STRING_ASSIGNMENT_RE = re.compile(
 def string_contexts(source: str):
     """Resolve literal TerraScript string variables, unioning conditional assignments."""
     env = {}
-    body = re.sub(r"for\\s*\\([^)]*\\)", " ", source, flags=re.S)
+    body = re.sub(r"for\s*\([^)]*\)", " ", source, flags=re.S)
     for match in STRING_ASSIGNMENT_RE.finditer(body):
         name, value = match.groups()
         env.setdefault(name, set()).add(value)
