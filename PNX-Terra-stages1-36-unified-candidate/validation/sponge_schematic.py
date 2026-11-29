@@ -121,7 +121,7 @@ def strip_block_entity_nbt(state: str) -> str:
 
 def load_schematic(path: Path) -> Schematic:
     raw = path.read_bytes()
-    if raw.startswith(b"\\x1f\\x8b"):
+    if raw.startswith(b"\x1f\x8b"):
         raw = gzip.decompress(raw)
     stream = io.BytesIO(raw)
     root_tag = struct.unpack(">B", _read_exact(stream, 1))[0]
