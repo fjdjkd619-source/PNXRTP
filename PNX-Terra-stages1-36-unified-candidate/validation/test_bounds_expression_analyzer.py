@@ -25,7 +25,7 @@ class TerraScriptIntervalTests(unittest.TestCase):
         self.assertEqual(analyzer.eval_expr("cos(radius)", env), analyzer.Interval(-1, 1))
         self.assertEqual(analyzer.eval_expr("round(-radius)", env), analyzer.Interval(-6, -4))
         self.assertEqual(analyzer.eval_expr("originX() % 16", env), analyzer.Interval(-15, 15))
-        self.assertEqual(analyzer.eval_expr("randomInt(randomInt(6) + 1)", env), analyzer.Interval(0, 4))
+        self.assertEqual(analyzer.eval_expr("randomInt(randomInt(6) + 1)", env), analyzer.Interval(0, 5))
 
     def test_numeric_assignments_and_reassignments(self):
         source = """
