@@ -467,7 +467,7 @@ public final class OrigenBoundsCatalog {{
             "<unverified-deny-all>", 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0,
             0, 0, 0, List.of(),
-            "UNVERIFIED_DENY_ALL; static bounds proof required");
+            "UNVERIFIED_DENY_ALL; unknown structure id");
 
     private OrigenBoundsCatalog() {{}}
 
