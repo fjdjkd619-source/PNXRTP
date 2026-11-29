@@ -57,6 +57,31 @@ structure(2, 0, -1, leafTarget, "NONE");
         self.assertEqual(profile.writes.z, analyzer.Interval(-1, 2))
         self.assertIn("leaf_piece", profile.dependencies)
 
+    def test_inherited_terra_ore_bounds(self):
+        definitions = {
+            "ABSTRACT_DEPOSIT": ({
+                "id": "ABSTRACT_DEPOSIT",
+                "type": "ORE",
+                "abstract": True,
+                "replace": ["minecraft:stone"],
+                "size": 32,
+            }, Path("abstract_deposit.yml")),
+            "ANDESITE_DEPOSIT": ({
+                "id": "ANDESITE_DEPOSIT",
+                "type": "ORE",
+                "extends": "ABSTRACT_DEPOSIT",
+                "material": "minecraft:andesite",
+            }, Path("andesite_deposit.yml")),
+        }
+        profile = analyzer.static_yaml_ore("ANDESITE_DEPOSIT", definitions)
+        self.assertEqual(profile.writes.x, analyzer.Interval(-7, 7))
+        self.assertEqual(profile.writes.y, analyzer.Interval(-5, 3))
+        self.assertEqual(profile.reads.x, analyzer.Interval(-8, 8))
+        self.assertEqual(profile.max_writes, 62_720)
+        self.assertEqual(profile.max_reads, 439_040)
+        self.assertIn("ABSTRACT_DEPOSIT", profile.dependencies)
+        self.assertFalse(profile.bounded_fallback)
+
     def test_loop_carried_mutation_fails_closed(self):
         source = """
 num drift = 0;
