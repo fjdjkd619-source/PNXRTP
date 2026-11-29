@@ -388,6 +388,27 @@ def loop_contexts(source: str, inherited: dict[str, Interval]):
     return env, operation_multiplier
 
 
+def validate_loop_mutations(source: str):
+    """Reject control-flow whose repeated assignments need path-sensitive analysis."""
+    if re.search(r"\\bwhile\\s*\\(", source):
+        raise AnalysisError("while loop requires runtime-bounded analysis")
+    declarations = re.compile(r"(?m)^\\s*(?:num|str|bool)\\s+([A-Za-z_]\\w*)\\s*=")
+    for loop in LOOP_RE.finditer(source):
+        opening = loop.end() - 1
+        closing = matching(source, opening, "{", "}")
+        declared_before = set(declarations.findall(source[:loop.start()]))
+        body = source[opening + 1:closing]
+        for assignment in ASSIGNMENT_RE.finditer(body):
+            name = assignment.group(1)
+            statement = assignment.group(0).lstrip()
+            if statement.startswith(("num ", "str ", "bool ")):
+                continue
+            if name in declared_before:
+                raise AnalysisError(
+                    f"loop-carried assignment to {name} requires runtime-bounded analysis"
+                )
+
+
 def iter_calls(source: str):
     """Yield function name and balanced argument text, respecting nested calls/strings."""
     i = 0
@@ -412,6 +433,7 @@ def static_script(script_id: str, files: dict[str, Path], stack=()) -> Profile:
         raise AnalysisError(f"missing TerraScript source for {script_id}")
 
     src = strip_comments(path.read_text(encoding="utf-8"))
+    validate_loop_mutations(src)
     variables = variable_contexts(src)
     strings = string_contexts(src)
     env, multiplier = loop_contexts(src, variables)
