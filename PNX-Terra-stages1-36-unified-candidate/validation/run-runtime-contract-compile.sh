@@ -43,6 +43,3 @@ mapfile -t SOURCES < <(find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' 
   | grep -v '/delegate/PNXStagedInventory.java$')
 javac --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}"
 echo "PnxGenerationJournalRuntime Java 21 contract compile: PASS (Level.isChunkGenerating API)"
-)
-javac --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}"
-echo "PnxGenerationJournalRuntime Java 21 contract compile: PASS (Level.isChunkGenerating API)"
