@@ -82,6 +82,46 @@ structure(2, 0, -1, leafTarget, "NONE");
         self.assertIn("ABSTRACT_DEPOSIT", profile.dependencies)
         self.assertFalse(profile.bounded_fallback)
 
+    def test_entity_loot_and_block_world_accesses(self):
+        source = """
+entity(2, 3, -4, "minecraft:bee");
+loot(0, 0, 0, "minecraft:chests/simple_dungeon");
+block(1, 1, 1, "minecraft:stone");
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "world_accesses.tesf"
+            path.write_text(source, encoding="utf-8")
+            profile = analyzer.static_script("world_accesses", {"world_accesses": path})
+        self.assertEqual(profile.writes.x, analyzer.Interval(-5, 3))
+        self.assertEqual(profile.writes.z, analyzer.Interval(-5, 3))
+        self.assertEqual(profile.writes.y, analyzer.Interval(0, 3))
+        self.assertEqual(profile.max_entities, 1)
+        self.assertEqual(profile.max_writes, 2)
+        self.assertEqual(profile.max_reads, 2)
+
+    def test_pull_fails_closed(self):
+        source = 'pull(0, 8, 0, "minecraft:stone");'
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "pull.tesf"
+            path.write_text(source, encoding="utf-8")
+            with self.assertRaisesRegex(analyzer.AnalysisError, "world minimum height"):
+                analyzer.static_script("pull", {"pull": path})
+
+    def test_read_only_nested_helper_is_analyzed(self):
+        root_source = """
+block(0, 0, 0, "minecraft:stone");
+structure(1, 0, 0, "is_replaceable", "NONE");
+"""
+        helper_source = 'getBlock(0, 0, 0);'
+        with tempfile.TemporaryDirectory() as directory:
+            root_path = Path(directory) / "root.tesf"
+            helper_path = Path(directory) / "is_replaceable.tesf"
+            root_path.write_text(root_source, encoding="utf-8")
+            helper_path.write_text(helper_source, encoding="utf-8")
+            profile = analyzer.static_script("root", {"root": root_path, "is_replaceable": helper_path})
+        self.assertEqual(profile.writes.x, analyzer.Interval(0, 0))
+        self.assertEqual(profile.reads.x, analyzer.Interval(-1, 1))
+
     def test_loop_carried_mutation_fails_closed(self):
         source = """
 num drift = 0;
