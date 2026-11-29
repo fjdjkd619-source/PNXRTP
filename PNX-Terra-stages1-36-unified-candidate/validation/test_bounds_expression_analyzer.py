@@ -57,6 +57,34 @@ structure(2, 0, -1, leafTarget, "NONE");
         self.assertEqual(profile.writes.z, analyzer.Interval(-1, 2))
         self.assertIn("leaf_piece", profile.dependencies)
 
+    def test_loop_carried_mutation_fails_closed(self):
+        source = """
+num drift = 0;
+for (num i = 0; i < 4; i = i + 1) {
+    drift = drift + 1;
+    block(drift, 0, 0, "minecraft:stone");
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "mutating.tesf"
+            path.write_text(source, encoding="utf-8")
+            with self.assertRaisesRegex(analyzer.AnalysisError, "loop-carried assignment"):
+                analyzer.static_script("mutating", {"mutating": path})
+
+    def test_while_loop_fails_closed(self):
+        source = """
+num y = 0;
+while (y < 4) {
+    y = y + 1;
+    block(0, y, 0, "minecraft:stone");
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "while.tesf"
+            path.write_text(source, encoding="utf-8")
+            with self.assertRaisesRegex(analyzer.AnalysisError, "while loop"):
+                analyzer.static_script("while", {"while": path})
+
     def test_procedural_structure_static_bounds(self):
         source = """
 num radius = randomInt(3) + 4;
