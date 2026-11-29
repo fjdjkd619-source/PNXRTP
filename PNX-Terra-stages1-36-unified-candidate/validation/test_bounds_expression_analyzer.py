@@ -20,6 +20,12 @@ class TerraScriptIntervalTests(unittest.TestCase):
         self.assertEqual(analyzer.eval_expr("ceil(radius)", env), analyzer.Interval(4, 6))
         self.assertEqual(analyzer.eval_expr("randomInt(6) + 1", env), analyzer.Interval(1, 6))
         self.assertEqual(analyzer.eval_expr("abs(-radius)", env), analyzer.Interval(4, 6))
+        self.assertEqual(analyzer.eval_expr("pow2(radius)", env), analyzer.Interval(16, 36))
+        self.assertEqual(analyzer.eval_expr("sin(radius)", env), analyzer.Interval(-1, 1))
+        self.assertEqual(analyzer.eval_expr("cos(radius)", env), analyzer.Interval(-1, 1))
+        self.assertEqual(analyzer.eval_expr("round(-radius)", env), analyzer.Interval(-6, -4))
+        self.assertEqual(analyzer.eval_expr("originX() % 16", env), analyzer.Interval(-15, 15))
+        self.assertEqual(analyzer.eval_expr("randomInt(randomInt(6) + 1)", env), analyzer.Interval(0, 4))
 
     def test_numeric_assignments_and_reassignments(self):
         source = """
@@ -32,6 +38,24 @@ num padded = ceil(sqrt(squared)) + radius;
         self.assertEqual(env["radius"], analyzer.Interval(4, 9))
         self.assertEqual(env["squared"], analyzer.Interval(16, 36))
         self.assertEqual(env["padded"], analyzer.Interval(8, 15))
+
+    def test_string_targets_and_nested_script_bounds(self):
+        root_source = """
+str leafTarget = "leaf_piece";
+block(0, 0, 0, "minecraft:stone");
+structure(2, 0, -1, leafTarget, "NONE");
+"""
+        leaf_source = 'block(1, 2, 3, "minecraft:oak_log");'
+        with tempfile.TemporaryDirectory() as directory:
+            root_path = Path(directory) / "root.tesf"
+            leaf_path = Path(directory) / "leaf_piece.tesf"
+            root_path.write_text(root_source, encoding="utf-8")
+            leaf_path.write_text(leaf_source, encoding="utf-8")
+            profile = analyzer.static_script("root", {"root": root_path, "leaf_piece": leaf_path})
+        self.assertEqual(profile.writes.x, analyzer.Interval(0, 3))
+        self.assertEqual(profile.writes.y, analyzer.Interval(0, 2))
+        self.assertEqual(profile.writes.z, analyzer.Interval(-1, 2))
+        self.assertIn("leaf_piece", profile.dependencies)
 
     def test_procedural_structure_static_bounds(self):
         source = """
