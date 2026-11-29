@@ -99,7 +99,13 @@ while (( SECONDS < deadline )); do
   sleep 2
 done
 
-grep -Fq "[PNX-Terra] ConfigPack ready: id=OVERWORLD" "$OUTPUT_DIR/server.log" || {
+if grep -Eqi 'Failed to load script|TerraScript.*(ERROR|failed)|Could not load.*ConfigPack|Can.t find terra config pack' "$OUTPUT_DIR/server.log"; then
+  echo "Terra ConfigPack or TerraScript structure loading failed" >&2
+  grep -Ein 'Failed to load script|TerraScript.*(ERROR|failed)|Could not load.*ConfigPack|Can.t find terra config pack' "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
+  tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+fi
+grep -Fq "[PNX-Terra] ConfigPack ready: id=overworld" "$OUTPUT_DIR/server.log" || {
   echo "Migrated R4 ConfigPack OVERWORLD did not load" >&2
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
   exit 1
