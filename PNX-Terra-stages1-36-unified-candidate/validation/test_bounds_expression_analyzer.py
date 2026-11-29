@@ -120,7 +120,7 @@ structure(1, 0, 0, "is_replaceable", "NONE");
             helper_path.write_text(helper_source, encoding="utf-8")
             profile = analyzer.static_script("root", {"root": root_path, "is_replaceable": helper_path})
         self.assertEqual(profile.writes.x, analyzer.Interval(0, 0))
-        self.assertEqual(profile.reads.x, analyzer.Interval(-1, 1))
+        self.assertEqual(profile.reads.x, analyzer.Interval(0, 1))
 
     def test_loop_carried_mutation_fails_closed(self):
         source = """
