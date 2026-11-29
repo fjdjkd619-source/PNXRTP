@@ -56,10 +56,14 @@ install -D "$ROOT/source/org/powernukkitx/terra/TerraGenerator.java" \
 
 install -D "$ROOT/source/org/powernukkitx/terra/handles/PNXWorldHandle.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/handles/PNXWorldHandle.java"
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/state/SpongeBlockStateSanitizer.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/SpongeBlockStateSanitizer.java"
 cmp "$ROOT/source/org/powernukkitx/terra/TerraGenerator.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/TerraGenerator.java"
 cmp "$ROOT/source/org/powernukkitx/terra/handles/PNXWorldHandle.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/handles/PNXWorldHandle.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/state/SpongeBlockStateSanitizer.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/SpongeBlockStateSanitizer.java"
 
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBridge.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBridge.java"

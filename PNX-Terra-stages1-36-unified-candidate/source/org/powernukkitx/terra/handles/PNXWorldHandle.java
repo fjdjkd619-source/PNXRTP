@@ -4,6 +4,7 @@ import org.powernukkitx.block.BlockAir;
 import org.powernukkitx.terra.PNXAdapter;
 import org.powernukkitx.terra.delegate.PNXBlockStateDelegate;
 import org.powernukkitx.terra.delegate.PNXEntityType;
+import org.powernukkitx.terra.crosschunk.state.SpongeBlockStateSanitizer;
 import org.powernukkitx.registry.mappings.JeBlockState;
 import org.powernukkitx.registry.mappings.MappingRegistries;
 import com.dfsek.terra.api.block.state.BlockState;
@@ -27,7 +28,7 @@ public class PNXWorldHandle implements WorldHandle {
         // represent block identifiers/properties; passing SNBT through makes
         // the entire identifier unresolvable and silently substitutes AIR.
         // Strip the payload while preserving the actual state properties.
-        s = stripSpongeBlockEntityData(s);
+        s = SpongeBlockStateSanitizer.stripBlockEntityNbt(s);
         //修正部分属性缺失以能正确获取对应基岩版映射
         switch (s) {
             case "minecraft:water" -> s = "minecraft:water[level=0]";
@@ -105,41 +106,6 @@ public class PNXWorldHandle implements WorldHandle {
             return AIR;
         }
         return PNXAdapter.adapt(bedrockBlockState);
-    }
-
-    private static String stripSpongeBlockEntityData(String state) {
-        StringBuilder result = new StringBuilder(state.length());
-        int depth = 0;
-        char quote = 0;
-        boolean escaped = false;
-        for (int i = 0; i < state.length(); i++) {
-            char c = state.charAt(i);
-            if (depth > 0) {
-                if (quote != 0) {
-                    if (escaped) escaped = false;
-                    else if (c == '\\') escaped = true;
-                    else if (c == quote) quote = 0;
-                } else if (c == '\'' || c == '"') {
-                    quote = c;
-                } else if (c == '{') {
-                    depth++;
-                } else if (c == '}') {
-                    depth--;
-                }
-                continue;
-            }
-            if (c == '{') {
-                depth = 1;
-            } else if (c == '}') {
-                throw new IllegalArgumentException("Unexpected closing brace in Sponge block state: " + state);
-            } else {
-                result.append(c);
-            }
-        }
-        if (depth != 0 || quote != 0) {
-            throw new IllegalArgumentException("Unterminated Sponge block-entity payload: " + state);
-        }
-        return result.toString().trim();
     }
 
     @Override
