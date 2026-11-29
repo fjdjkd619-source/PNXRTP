@@ -21,6 +21,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "validation"))
+from sponge_schematic import load_schematic, schematic_bounds
+
 try:
     import yaml
 except ImportError:
@@ -423,13 +426,30 @@ def iter_calls(source: str):
         i = end + 1
 
 
-def static_script(script_id: str, files: dict[str, Path], stack=()) -> Profile:
+def static_schematic(script_id: str, path: Path) -> Profile:
+    schematic = load_schematic(path)
+    min_x, min_y, min_z, max_x, max_y, max_z = schematic_bounds(schematic)
+    writes = Bounds(Interval(min_x, max_x), Interval(min_y, max_y), Interval(min_z, max_z))
+    volume = schematic.width * schematic.height * schematic.length
+    return Profile(
+        script_id, writes, Bounds(),
+        min(MAX_OPERATIONS, max(1, volume)), 1, 0, {script_id},
+        f"{PACK_SOURCE}; Sponge v{schematic.version} palette/dimensions proof"
+    )
+
+
+def static_script(script_id: str, files: dict[str, Path], stack=(), schematics=None) -> Profile:
     if len(stack) >= MAX_CALL_DEPTH:
         raise AnalysisError("nested call depth cap reached")
     if script_id in stack:
         raise AnalysisError("recursive nested call: " + " -> ".join(stack + (script_id,)))
     path = files.get(script_id)
-    if path is None or not path.is_file():
+    if path is None:
+        schematic_path = (schematics or {}).get(script_id)
+        if schematic_path is None:
+            raise AnalysisError(f"missing TerraScript or Sponge schematic source for {script_id}")
+        return static_schematic(script_id, schematic_path)
+    if not path.is_file():
         raise AnalysisError(f"missing TerraScript source for {script_id}")
 
     src = strip_comments(path.read_text(encoding="utf-8"))
@@ -485,7 +505,7 @@ def static_script(script_id: str, files: dict[str, Path], stack=()) -> Profile:
                 raise AnalysisError(f"dynamic nested target in {script_id}: {target_expr}")
             for target_value in targets:
                 target = target_value.split(":")[-1]
-                child = static_script(target, files, stack + (script_id,))
+                child = static_script(target, files, stack + (script_id,), schematics)
                 offset = point
                 if child.writes.complete():
                     writes.include(child.writes.translated(offset))
@@ -779,6 +799,16 @@ def main():
         for item in inventory.get("scripts", [])
         if item.get("id") and item.get("path")
     }
+    schematic_candidates = {}
+    ambiguous_schematics = set()
+    for schematic_path in args.source_root.rglob("*.schem"):
+        key = schematic_path.stem
+        if key in schematic_candidates:
+            ambiguous_schematics.add(key)
+        else:
+            schematic_candidates[key] = schematic_path
+    for key in ambiguous_schematics:
+        schematic_candidates.pop(key, None)
     yaml_defs, yaml_errors = load_yaml_definitions(inventory, args.source_root)
 
     roots = set()
@@ -793,7 +823,7 @@ def main():
     for sid in roots:
         try:
             if sid in script_files:
-                p = static_script(sid, script_files)
+                p = static_script(sid, script_files, schematics=schematic_candidates)
             elif sid in yaml_defs:
                 p = static_yaml_ore(sid, yaml_defs)
             else:
