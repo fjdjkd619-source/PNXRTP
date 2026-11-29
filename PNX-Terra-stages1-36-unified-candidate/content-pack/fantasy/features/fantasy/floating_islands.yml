@@ -12,7 +12,7 @@ locator:
   amount: 1
   height:
     min: ${meta.yml:ocean-level} + 48
-    max: $meta.yml:top-y - 24
+    max: $meta.yml:floating-island-max-y
 
 structures:
   distribution:
