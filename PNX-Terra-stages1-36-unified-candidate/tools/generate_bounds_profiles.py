@@ -788,6 +788,7 @@ def main():
 
     profiles = []
     runtime_bounded_count = 0
+    yaml_static_count = 0
     runtime_bounded_reasons = {}
     for sid in roots:
         try:
@@ -802,6 +803,8 @@ def main():
             reason = f"static analysis rejected: {exc}"
             p = fallback_profile(sid, reason)
         profiles.append(p)
+        if sid in yaml_defs and not p.bounded_fallback:
+            yaml_static_count += 1
         if p.bounded_fallback:
             runtime_bounded_count += 1
             runtime_bounded_reasons[sid] = reason
@@ -820,6 +823,7 @@ def main():
         "profiles_generated": len(profiles),
         "static_profiles": len(profiles) - runtime_bounded_count,
         "runtime_bounded_profiles": runtime_bounded_count,
+        "yaml_static_profiles": yaml_static_count,
         "unverified_deny_all_profiles": 0,
         "runtime_bounded_reasons": [
             {"structure_id": sid, "reason": reason}
