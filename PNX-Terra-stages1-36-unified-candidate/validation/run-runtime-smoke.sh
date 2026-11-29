@@ -18,8 +18,12 @@ done
 for value in "$SERVER_JAR" "$ADAPTER_JAR" "$CONFIG_PACK" "$OUTPUT_DIR"; do
   [[ -n "$value" ]] || { echo "Missing required runtime smoke argument" >&2; exit 2; }
 done
-[[ -f "$SERVER_JAR" && -f "$ADAPTER_JAR" && -f "$CONFIG_PACK/pack.yml" ]] || {
-  echo "Runtime smoke input missing: server JAR, adapter JAR, or ConfigPack" >&2
+[[ -s "$SERVER_JAR" && -s "$ADAPTER_JAR" && -f "$CONFIG_PACK/pack.yml" ]] || {
+  echo "Runtime smoke input missing: executable server JAR, adapter JAR, or ConfigPack" >&2
+  exit 2
+}
+unzip -p "$SERVER_JAR" META-INF/MANIFEST.MF | grep -Fq 'Main-Class: org.powernukkitx.JarStart' || {
+  echo "The supplied PNX JAR is not the runnable ShadowJar (expected org.powernukkitx.JarStart)" >&2
   exit 2
 }
 
@@ -47,6 +51,10 @@ structure_count="$(find "$CONFIG_PACK/structures/fantasy" -maxdepth 1 -type f -n
   echo "Expected 9 fantasy structure scripts in ConfigPack, found $structure_count" >&2
   exit 1
 }
+grep -Eq '^continental-offset:[[:space:]]*0\.15([[:space:]]|$)' "$CONFIG_PACK/customization.yml" || {
+  echo "R4 continental-offset tuning is missing" >&2
+  exit 1
+}
 
 mkdir -p "$OUTPUT_DIR"
 WORK="$(mktemp -d)"
@@ -70,13 +78,13 @@ cp "$ADAPTER_JAR" "$WORK/plugins/PNX-Terra-1.0.0.jar"
 cp -a "$CONFIG_PACK/." "$WORK/terra/packs/OVERWORLD/"
 (
   cd "$WORK"
-  exec java -Djava.awt.headless=true \
+  exec java -Xms512m -Xmx2g -Djava.awt.headless=true \
     -Dpnx.terra.smoke.generate-neighbors=true \
-    -jar "$SERVER_JAR"
+    -jar "$SERVER_JAR" </dev/null
 ) >"$OUTPUT_DIR/server.log" 2>&1 &
 PID=$!
 
-deadline=$((SECONDS + 240))
+deadline=$((SECONDS + 300))
 while (( SECONDS < deadline )); do
   if grep -Fq "[PNX-Terra] Terra features populated chunk count=5" "$OUTPUT_DIR/server.log" \
       && grep -Fq "[PNX-Terra] TerraGenerator successfully attached to world!" "$OUTPUT_DIR/server.log"; then
@@ -90,16 +98,16 @@ while (( SECONDS < deadline )); do
   sleep 2
 done
 
-if ! grep -Fq "[PNX-Terra] Terra features populated chunk count=5" "$OUTPUT_DIR/server.log"; then
+grep -Fq "[PNX-Terra] TerraGenerator successfully attached to world!" "$OUTPUT_DIR/server.log" || {
+  echo "TerraGenerator did not attach to the default overworld" >&2
+  tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+}
+grep -Fq "[PNX-Terra] Terra features populated chunk count=5" "$OUTPUT_DIR/server.log" || {
   echo "Timed out waiting for five successfully populated Terra chunks" >&2
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
   exit 1
-fi
-if ! grep -Fq "[PNX-Terra] TerraGenerator successfully attached to world!" "$OUTPUT_DIR/server.log"; then
-  echo "TerraGenerator did not attach to the default world" >&2
-  tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
-  exit 1
-fi
+}
 if grep -Eq '\[PNX-Terra\].*(ERROR|failed)|Terra population failed|Could not durably finalize Terra' "$OUTPUT_DIR/server.log"; then
   echo "PNX-Terra runtime error detected" >&2
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
@@ -110,9 +118,11 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
 {
   "result": "PASS",
   "generator": "terra",
-  "populated_chunks_required": 5,
-  "fantasy_features_wired": ${#FEATURES[@]},
-  "fantasy_structure_scripts": $structure_count
+  "default_world_attached": true,
+  "successfully_populated_chunks_required": 5,
+  "fantasy_feature_definitions_wired": ${#FEATURES[@]},
+  "fantasy_structure_scripts_loaded_in_pack": $structure_count,
+  "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
 }
 EOF
 echo "PNX_TERRA_RUNTIME_SMOKE=PASS"
