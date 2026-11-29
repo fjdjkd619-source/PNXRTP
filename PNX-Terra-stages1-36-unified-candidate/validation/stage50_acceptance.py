@@ -127,8 +127,10 @@ def main() -> None:
     world_handle = candidate / "source" / "org" / "powernukkitx" / "terra" / "handles" / "PNXWorldHandle.java"
     apply_script = candidate / "apply-stages1-48.sh"
     require(world_handle.is_file(), "PNXWorldHandle SNBT compatibility overlay is missing")
-    require("stripSpongeBlockEntityData" in world_handle.read_text(encoding="utf-8"),
-            "PNXWorldHandle does not strip Sponge block-entity SNBT before block mapping")
+    sanitizer = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "state" / "SpongeBlockStateSanitizer.java"
+    require(sanitizer.is_file(), "Sponge block-entity SNBT sanitizer is missing")
+    require("stripBlockEntityNbt" in sanitizer.read_text(encoding="utf-8"),
+            "Sponge block-entity SNBT sanitizer method is missing")
     require("handles/PNXWorldHandle.java" in apply_script.read_text(encoding="utf-8"),
             "PNXWorldHandle compatibility overlay is not installed into the adapter")
     require(catalog_ids == feature_root_ids,
