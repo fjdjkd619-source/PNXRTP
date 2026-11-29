@@ -24,7 +24,8 @@ public class Level {
 }
 JAVA
 mapfile -t SOURCES < <(find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' \
-  | grep -v '/TerraGenerator.java
+  | grep -v '/TerraGenerator.java$' \
+  | grep -v '/handles/PNXWorldHandle.java$' \
   | grep -v '/delegate/PNXServerWorld.java$' \
   | grep -v '/delegate/PNXBlockStateDelegate.java$' \
   | grep -v '/delegate/PNXChunkDelegate.java$' \
@@ -39,43 +40,5 @@ mapfile -t SOURCES < <(find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' 
   | grep -v '/delegate/PNXStagedContainerDelegate.java$' \
   | grep -v '/delegate/PNXStagedEntityDelegate.java$' \
   | grep -v '/delegate/PNXProtoChunk.java$' \
-  | grep -v '/delegate/PNXStagedInventory.java$')
-javac --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}"
-echo "PnxGenerationJournalRuntime Java 21 contract compile: PASS (Level.isChunkGenerating API)"
- \
-  | grep -v '/handles/PNXWorldHandle.java
-  | grep -v '/delegate/PNXServerWorld.java$' \
-  | grep -v '/delegate/PNXBlockStateDelegate.java$' \
-  | grep -v '/delegate/PNXChunkDelegate.java$' \
-  | grep -v '/delegate/PNXBlockEntityDelegate.java$' \
-  | grep -v '/finalize/PnxChunkHandle.java$' \
-  | grep -v '/finalize/PnxCrossChunkFinalizer.java$' \
-  | grep -v '/journal/pnx/' \
-  | grep -v '/runtime/PnxLevelExecutor.java$' \
-  | grep -v '/delegate/PNXStagedBlockEntityDelegate.java$' \
-  | grep -v '/delegate/PNXStagedSignDelegate.java$' \
-  | grep -v '/delegate/PNXStagedMobSpawnerDelegate.java$' \
-  | grep -v '/delegate/PNXStagedContainerDelegate.java$' \
-  | grep -v '/delegate/PNXStagedEntityDelegate.java$' \
-  | grep -v '/delegate/PNXProtoChunk.java$' \
-  | grep -v '/delegate/PNXStagedInventory.java$')
-javac --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}"
-echo "PnxGenerationJournalRuntime Java 21 contract compile: PASS (Level.isChunkGenerating API)"
- \
-  | grep -v '/delegate/PNXServerWorld.java$' \
-  | grep -v '/delegate/PNXBlockStateDelegate.java$' \
-  | grep -v '/delegate/PNXChunkDelegate.java$' \
-  | grep -v '/delegate/PNXBlockEntityDelegate.java$' \
-  | grep -v '/finalize/PnxChunkHandle.java$' \
-  | grep -v '/finalize/PnxCrossChunkFinalizer.java$' \
-  | grep -v '/journal/pnx/' \
-  | grep -v '/runtime/PnxLevelExecutor.java$' \
-  | grep -v '/delegate/PNXStagedBlockEntityDelegate.java$' \
-  | grep -v '/delegate/PNXStagedSignDelegate.java$' \
-  | grep -v '/delegate/PNXStagedMobSpawnerDelegate.java$' \
-  | grep -v '/delegate/PNXStagedContainerDelegate.java$' \
-  | grep -v '/delegate/PNXStagedEntityDelegate.java$' \
-  | grep -v '/delegate/PNXProtoChunk.java$' \
-  | grep -v '/delegate/PNXStagedInventory.java$')
-javac --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}"
+  | grep -v '/delegate/PNXStagedInventory.java$')javac --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}"
 echo "PnxGenerationJournalRuntime Java 21 contract compile: PASS (Level.isChunkGenerating API)"
