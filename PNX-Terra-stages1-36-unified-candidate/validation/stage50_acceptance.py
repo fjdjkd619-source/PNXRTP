@@ -89,7 +89,7 @@ def main() -> None:
                 f"{structure_id}: no root feature reference recorded")
         require(structure_id in catalog_ids, f"{structure_id}: no placement bounds profile")
         static_entry = re.search(
-            rf'Map\\.entry\\("{re.escape(structure_id)}", profile\\("{re.escape(structure_id)}",.*?generated static interval proof.*?\\)\\)',
+            rf'Map\.entry\("{re.escape(structure_id)}", profile\("{re.escape(structure_id)}",.*?generated static interval proof.*?\)\)',
             catalog, re.S)
         require(static_entry is not None,
                 f"{structure_id}: expected a static proof, not a runtime fallback")
