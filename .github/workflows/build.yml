@@ -40,6 +40,15 @@ jobs:
           ref: 016961c19c41c2501737599175937ae40699beb1
           path: terra
 
+      - name: Normalize CodeMC Maven repository hostname
+        shell: bash
+        run: |
+          set -euo pipefail
+          DEPENDENCY_CONFIG="terra/buildSrc/src/main/kotlin/DependencyConfig.kt"
+          test -f "$DEPENDENCY_CONFIG"
+          sed -i 's#https://repo.codemc.org/repository/maven-public#https://repo.codemc.io/repository/maven-public#g' "$DEPENDENCY_CONFIG"
+          grep -Fq 'https://repo.codemc.io/repository/maven-public' "$DEPENDENCY_CONFIG"
+
       - name: Checkout pinned PNX-Terra adapter
         uses: actions/checkout@v4
         with:
