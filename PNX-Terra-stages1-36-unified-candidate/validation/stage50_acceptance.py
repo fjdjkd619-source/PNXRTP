@@ -87,7 +87,12 @@ def main() -> None:
         require(structure_id in script_records, f"{structure_id}: script missing from audit inventory")
         require(script_records[structure_id].get("has_root_feature_reference") is True,
                 f"{structure_id}: no root feature reference recorded")
-        require(structure_id in catalog_ids, f"{structure_id}: no statically certified bounds profile")
+        require(structure_id in catalog_ids, f"{structure_id}: no placement bounds profile")
+        static_entry = re.search(
+            rf'Map\\.entry\\("{re.escape(structure_id)}", profile\\("{re.escape(structure_id)}",.*?generated static interval proof.*?\\)\\)',
+            catalog, re.S)
+        require(static_entry is not None,
+                f"{structure_id}: expected a static proof, not a runtime fallback")
         script_path = config / "structures" / "fantasy" / (structure_id + ".tesf")
         require(script_path.is_file(), f"{structure_id}: TerraScript source missing")
         require(script_path.stat().st_size > 0, f"{structure_id}: TerraScript source is empty")
@@ -108,6 +113,14 @@ def main() -> None:
             "static/runtime-bounded profile accounting does not balance")
     require(summary.get("unverified_deny_all_profiles", 0) == 0,
             "an enabled feature root still has a deny-all profile")
+    require(len(summary.get("runtime_bounded_reasons", [])) ==
+            summary.get("runtime_bounded_profiles", 0),
+            "runtime-bounded profile rejection reasons are incomplete")
+    block_audit = inventory.get("summary", {})
+    require(block_audit.get("block_identifier_mismatches", 0) == 0,
+            "one or more static block identifiers are absent from the pinned PNX registry")
+    require(block_audit.get("block_state_unmatched_property_variants", 0) == 0,
+            "one or more static block-state property variants are incompatible with PNX")
     require(catalog_ids == feature_root_ids,
             f"catalog coverage mismatch: missing={sorted(feature_root_ids-catalog_ids)[:12]}, "
             f"extra={sorted(catalog_ids-feature_root_ids)[:12]}")
@@ -135,7 +148,18 @@ def main() -> None:
             "runtime_bounded_profiles": summary.get("runtime_bounded_profiles"),
             "unverified_deny_all_profiles": summary.get("unverified_deny_all_profiles"),
         },
-        "scope": "all inventory roots have either a static interval proof or a finite runtime guard; runtime guard aborts on envelope/budget violations; live world generation/restart certification remains separate",
+        "compatibility": {
+            "terra_config_head": block_audit.get("config_pack_head"),
+            "pnx_head": block_audit.get("pnx_head"),
+            "terra_script_count": block_audit.get("terra_script_count"),
+            "structure_yaml_definition_count": block_audit.get("structure_yaml_definition_count"),
+            "dynamic_nested_target_script_count": block_audit.get("dynamic_nested_target_script_count"),
+            "block_state_literal_count": block_audit.get("block_state_literal_count"),
+            "block_identifier_mismatches": block_audit.get("block_identifier_mismatches"),
+            "block_state_unmatched_property_variants": block_audit.get("block_state_unmatched_property_variants"),
+            "dynamic_block_state_expression_count": block_audit.get("dynamic_block_state_expression_count"),
+        },
+        "scope": "all feature roots have a static proof or finite runtime guard; runtime guard aborts on envelope/budget violations. Dynamic block-state expressions and actual world placement still require runtime acceptance.",
     }
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))

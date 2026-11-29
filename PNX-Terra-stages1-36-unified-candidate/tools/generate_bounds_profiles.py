@@ -544,20 +544,25 @@ def main():
 
     profiles = []
     runtime_bounded_count = 0
+    runtime_bounded_reasons = {}
     for sid in roots:
         try:
             if sid in script_files:
                 p = static_script(sid, script_files)
             elif sid in yaml_defs:
                 deps = yaml_dependencies(sid, yaml_defs)
-                p = fallback_profile(sid, "YAML geometry schema not statically certified", deps)
+                reason = "YAML geometry schema not statically certified"
+                p = fallback_profile(sid, reason, deps)
             else:
                 reason = yaml_errors.get(sid, "root has no indexed script/YAML source")
                 p = fallback_profile(sid, reason)
         except Exception as exc:
-            p = fallback_profile(sid, f"static analysis rejected: {exc}")
+            reason = f"static analysis rejected: {exc}"
+            p = fallback_profile(sid, reason)
         profiles.append(p)
-        runtime_bounded_count += int(p.bounded_fallback)
+        if p.bounded_fallback:
+            runtime_bounded_count += 1
+            runtime_bounded_reasons[sid] = reason
 
     if len(profiles) != len(roots):
         raise AnalysisError("not every feature root received exactly one profile")
@@ -574,6 +579,10 @@ def main():
         "static_profiles": len(profiles) - runtime_bounded_count,
         "runtime_bounded_profiles": runtime_bounded_count,
         "unverified_deny_all_profiles": 0,
+        "runtime_bounded_reasons": [
+            {"structure_id": sid, "reason": reason}
+            for sid, reason in sorted(runtime_bounded_reasons.items())
+        ],
         "yaml_definitions_parsed": len(yaml_defs),
         "yaml_parse_errors": len(yaml_errors),
         "output": str(args.output),
