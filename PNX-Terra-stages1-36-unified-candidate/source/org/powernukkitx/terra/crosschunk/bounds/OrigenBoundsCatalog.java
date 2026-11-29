@@ -46,7 +46,12 @@ public final class OrigenBoundsCatalog {
     }
 
     public static ScriptBoundsProfile boundedFallbackProfile() { return BOUNDED_FALLBACK; }
-    public static Map<String, ScriptBoundsProfile> allVerified() { return PROFILES; }
+    public static Map<String, ScriptBoundsProfile> allProfiles() { return PROFILES; }
+    public static Map<String, ScriptBoundsProfile> allVerified() {
+        return PROFILES.entrySet().stream()
+                .filter(entry -> !entry.getValue().evidence().contains("RUNTIME_BOUNDED_FALLBACK"))
+                .collect(java.util.stream.Collectors.toUnmodifiableMap(Map.Entry::getKey, Map.Entry::getValue));
+    }
 
     public static int maxHorizontalReach() {
         return PROFILES.values().stream().mapToInt(p -> Math.max(
@@ -54,8 +59,15 @@ public final class OrigenBoundsCatalog {
                 Math.max(Math.abs(p.writeBounds().minZ()), Math.abs(p.writeBounds().maxZ())))).max().orElse(0);
     }
 
-    public static ScriptBoundsProfile requireVerified(String structureId) {
+    public static ScriptBoundsProfile requireProfile(String structureId) {
         return find(structureId).orElseThrow(() ->
                 new IllegalStateException("No Terra bounds profile for structure: " + structureId));
+    }
+
+    public static ScriptBoundsProfile requireVerified(String structureId) {
+        return find(structureId)
+                .filter(profile -> !profile.evidence().contains("RUNTIME_BOUNDED_FALLBACK"))
+                .orElseThrow(() -> new IllegalStateException(
+                        "No statically verified Terra bounds profile for structure: " + structureId));
     }
 }

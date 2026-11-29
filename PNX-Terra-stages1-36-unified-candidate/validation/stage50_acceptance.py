@@ -88,10 +88,13 @@ def main() -> None:
         require(script_records[structure_id].get("has_root_feature_reference") is True,
                 f"{structure_id}: no root feature reference recorded")
         require(structure_id in catalog_ids, f"{structure_id}: no placement bounds profile")
-        static_entry = re.search(
-            rf'Map\.entry\("{re.escape(structure_id)}", profile\("{re.escape(structure_id)}",.*?generated static interval proof.*?\)\)',
-            catalog, re.S)
-        require(static_entry is not None,
+        entry_start = catalog.find(f'Map.entry("{structure_id}", profile("{structure_id}",')
+        require(entry_start >= 0, f"{structure_id}: profile entry missing")
+        entry_end = catalog.find("\\n            Map.entry(", entry_start + 1)
+        if entry_end < 0:
+            entry_end = catalog.find("\\n    );", entry_start)
+        entry_text = catalog[entry_start:entry_end if entry_end >= 0 else len(catalog)]
+        require("generated static interval proof" in entry_text,
                 f"{structure_id}: expected a static proof, not a runtime fallback")
         script_path = config / "structures" / "fantasy" / (structure_id + ".tesf")
         require(script_path.is_file(), f"{structure_id}: TerraScript source missing")
