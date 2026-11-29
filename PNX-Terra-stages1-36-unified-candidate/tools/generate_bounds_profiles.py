@@ -260,7 +260,7 @@ def eval_expr(text: str, env: dict[str, Interval]) -> Interval:
 
 
 ASSIGNMENT_RE = re.compile(
-    r"(?<![A-Za-z0-9_])(?:num\\s+)?([A-Za-z_]\\w*)\\s*=\\s*(?![=])(.*?);",
+    r"(?<![A-Za-z0-9_])(?:num\s+)?([A-Za-z_]\w*)\s*=\s*(?![=])(.*?);",
     re.S,
 )
 
@@ -270,7 +270,7 @@ def variable_contexts(source: str, inherited: Optional[dict[str, Interval]] = No
     env = dict(inherited or {})
     # Loop headers are handled separately so their initializer/condition/step are
     # not mistaken for ordinary assignments.
-    body = re.sub(r"for\\s*\\([^)]*\\)", " ", source, flags=re.S)
+    body = re.sub(r"for\s*\([^)]*\)", " ", source, flags=re.S)
     for match in ASSIGNMENT_RE.finditer(body):
         name, expression = match.groups()
         try:
@@ -297,25 +297,25 @@ def loop_contexts(source: str, inherited: dict[str, Interval]):
     for m in LOOP_RE.finditer(source):
         name, start_s, cmp, end_s, sign, step_s = m.groups()
         start, end, step = eval_expr(start_s, env), eval_expr(end_s, env), eval_expr(step_s, env)
-        if start.low != start.high or end.low != end.high or step.low != step.high:
-            raise AnalysisError(f"loop {name} has non-constant control expression")
+        if step.low != step.high:
+            raise AnalysisError(f"loop {name} has non-constant step")
         delta = step.low * (1 if sign == "+" else -1)
         if delta == 0:
             raise AnalysisError(f"loop {name} has zero step")
-        a, b = start.low, end.low
         if (cmp in ("<", "<=") and delta < 0) or (cmp in (">", ">=") and delta > 0):
             raise AnalysisError(f"loop {name} step moves away from its bound")
         inclusive = cmp in ("<=", ">=")
         if delta > 0:
-            last = b if inclusive else math.ceil(b) - 1
-            count = max(0, math.floor((last - a) / delta) + 1)
-            interval = Interval(min(a, a + max(0, count - 1) * delta),
-                                max(a, a + max(0, count - 1) * delta))
+            a, b = start.low, end.high
+            span = max(0.0, b - a)
+            count = (math.floor(span / delta) + 1) if inclusive else math.ceil(span / delta)
+            interval = Interval(a, max(a, b))
         else:
-            last = b if inclusive else math.floor(b) + 1
-            count = max(0, math.floor((a - last) / abs(delta)) + 1)
-            interval = Interval(min(a, a - max(0, count - 1) * abs(delta)),
-                                max(a, a - max(0, count - 1) * abs(delta)))
+            a, b = start.high, end.low
+            span = max(0.0, a - b)
+            count = (math.floor(span / abs(delta)) + 1) if inclusive else math.ceil(span / abs(delta))
+            interval = Interval(min(b, a), a)
+        count = max(0, int(count))
         if count > 1_000_000:
             raise AnalysisError(f"loop {name} exceeds iteration cap")
         operation_multiplier = min(MAX_OPERATIONS, operation_multiplier * count)
