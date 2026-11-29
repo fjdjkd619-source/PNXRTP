@@ -170,3 +170,7 @@ for (num x = -radius; x <= radius; x = x + 1) {
         self.assertFalse(profile.bounded_fallback)
 
 
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
