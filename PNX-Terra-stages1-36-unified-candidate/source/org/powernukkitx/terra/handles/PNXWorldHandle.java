@@ -117,9 +117,9 @@ public class PNXWorldHandle implements WorldHandle {
             if (depth > 0) {
                 if (quote != 0) {
                     if (escaped) escaped = false;
-                    else if (c == '\\\\') escaped = true;
+                    else if (c == '\\') escaped = true;
                     else if (c == quote) quote = 0;
-                } else if (c == '\\'' || c == '"') {
+                } else if (c == '\'' || c == '"') {
                     quote = c;
                 } else if (c == '{') {
                     depth++;
