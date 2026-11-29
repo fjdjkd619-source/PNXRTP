@@ -6,7 +6,7 @@ on:
     branches: [R15, R15-stage50-prep, R15-stage49-next, r15-structure-coverage]
 
 concurrency:
-  group: r15-stage50-acceptance
+  group: r15-stage50-acceptance-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
