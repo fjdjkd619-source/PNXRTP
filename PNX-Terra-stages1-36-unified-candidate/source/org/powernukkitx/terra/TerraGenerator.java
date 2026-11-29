@@ -71,6 +71,16 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     }
 
     @Override
+    protected String getEndName(IChunk chunk) {
+        // Headless acceptance must exercise the complete population pipeline, not
+        // only PNX's terrain-only fast path used for chunks without registered loaders.
+        if (Boolean.getBoolean("pnx.terra.smoke.generate-neighbors")) {
+            return end.name();
+        }
+        return super.getEndName(chunk);
+    }
+
+    @Override
     public void stages(GenerateStage.Builder builder) {
         builder.start(new TerrainStage());
         builder.next(Registries.GENERATE_STAGE.get(GeneratedStage.NAME));
