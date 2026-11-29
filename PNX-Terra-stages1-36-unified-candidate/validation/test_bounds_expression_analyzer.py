@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Focused interval-analysis tests for the TerraScript syntax used by the pinned pack."""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import generate_bounds_profiles as analyzer
+
+
+class TerraScriptIntervalTests(unittest.TestCase):
+    def test_math_and_random_functions(self):
+        env = {
+            "radius": analyzer.Interval(4, 6),
+            "randPrecision": analyzer.Interval.point(100),
+        }
+        self.assertEqual(analyzer.eval_expr("pow(radius, 2)", env), analyzer.Interval(16, 36))
+        self.assertEqual(analyzer.eval_expr("sqrt(pow(radius, 2))", env), analyzer.Interval(4, 6))
+        self.assertEqual(analyzer.eval_expr("ceil(radius)", env), analyzer.Interval(4, 6))
+        self.assertEqual(analyzer.eval_expr("randomInt(6) + 1", env), analyzer.Interval(1, 6))
+        self.assertEqual(analyzer.eval_expr("abs(-radius)", env), analyzer.Interval(4, 6))
+
+    def test_numeric_assignments_and_reassignments(self):
+        source = """
+num radius = randomInt(3) + 4;
+num squared = pow(radius, 2);
+radius = radius + 3;
+num padded = ceil(sqrt(squared)) + radius;
+"""
+        env = analyzer.variable_contexts(source)
+        self.assertEqual(env["radius"], analyzer.Interval(4, 9))
+        self.assertEqual(env["squared"], analyzer.Interval(16, 36))
+        self.assertEqual(env["padded"], analyzer.Interval(8, 15))
+
+    def test_procedural_structure_static_bounds(self):
+        source = """
+num radius = randomInt(3) + 4;
+num squared = pow(radius, 2);
+radius = radius + 3;
+for (num x = -radius; x <= radius; x = x + 1) {
+    for (num y = 0; y <= ceil(sqrt(squared)); y = y + 1) {
+        block(x, y, 0, "minecraft:stone");
+    }
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "procedural.tesf"
+            path.write_text(source, encoding="utf-8")
+            profile = analyzer.static_script("procedural", {"procedural": path})
+        self.assertEqual(profile.writes.x, analyzer.Interval(-9, 9))
+        self.assertEqual(profile.writes.y, analyzer.Interval(0, 6))
+        self.assertFalse(profile.bounded_fallback)
+
+

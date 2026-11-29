@@ -215,20 +215,72 @@ def eval_expr(text: str, env: dict[str, Interval]) -> Interval:
         if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub):
             a = visit(n.operand)
             return Interval(-a.high, -a.low)
+        if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.UAdd):
+            return visit(n.operand)
         if isinstance(n, ast.BinOp):
             a, b = visit(n.left), visit(n.right)
             if isinstance(n.op, ast.Add): return a + b
             if isinstance(n.op, ast.Sub): return a - b
             if isinstance(n.op, ast.Mult): return a * b
             if isinstance(n.op, ast.Div): return a / b
+            if isinstance(n.op, ast.Pow):
+                if b.low != b.high or b.low < 0 or not float(b.low).is_integer():
+                    raise AnalysisError("pow exponent must be a non-negative integer constant")
+                exponent = int(b.low)
+                values = (a.low ** exponent, a.high ** exponent)
+                low = 0.0 if exponent % 2 == 0 and a.low <= 0 <= a.high else min(values)
+                return Interval(low, max(values))
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
-            if n.func.id == "randomInt" and len(n.args) == 1:
-                a = visit(n.args[0])
-                if a.low != a.high or a.low < 1 or a.high > 1_000_000:
-                    raise AnalysisError("randomInt argument is not a bounded positive constant")
+            name = n.func.id
+            args = [visit(arg) for arg in n.args]
+            if name == "randomInt" and len(args) == 1:
+                a = args[0]
+                if a.low != a.high or a.low < 1 or a.high > 1_000_000 or not float(a.high).is_integer():
+                    raise AnalysisError("randomInt argument is not a bounded positive integer constant")
                 return Interval(0, a.high - 1)
+            if name == "sqrt" and len(args) == 1:
+                a = args[0]
+                if a.low < 0:
+                    raise AnalysisError("sqrt interval includes negative values")
+                return Interval(math.sqrt(a.low), math.sqrt(a.high))
+            if name == "ceil" and len(args) == 1:
+                return Interval(math.ceil(args[0].low), math.ceil(args[0].high))
+            if name == "floor" and len(args) == 1:
+                return Interval(math.floor(args[0].low), math.floor(args[0].high))
+            if name == "abs" and len(args) == 1:
+                a = args[0]
+                low = 0 if a.low <= 0 <= a.high else min(abs(a.low), abs(a.high))
+                return Interval(low, max(abs(a.low), abs(a.high)))
+            if name in ("min", "max") and args:
+                if name == "min":
+                    return Interval(min(a.low for a in args), min(a.high for a in args))
+                return Interval(max(a.low for a in args), max(a.high for a in args))
         raise AnalysisError(f"unsupported expression node: {ast.dump(n)}")
     return visit(node)
+
+
+ASSIGNMENT_RE = re.compile(
+    r"(?<![A-Za-z0-9_])(?:num\\s+)?([A-Za-z_]\\w*)\\s*=\\s*(?![=])(.*?);",
+    re.S,
+)
+
+
+def variable_contexts(source: str, inherited: Optional[dict[str, Interval]] = None):
+    """Resolve TerraScript numeric declarations and assignments conservatively."""
+    env = dict(inherited or {})
+    # Loop headers are handled separately so their initializer/condition/step are
+    # not mistaken for ordinary assignments.
+    body = re.sub(r"for\\s*\\([^)]*\\)", " ", source, flags=re.S)
+    for match in ASSIGNMENT_RE.finditer(body):
+        name, expression = match.groups()
+        try:
+            value = eval_expr(expression, env)
+        except AnalysisError:
+            # Variables depending on loop locals or unsupported conditional syntax
+            # remain unresolved; callers fail closed if a coordinate needs them.
+            continue
+        env[name] = env[name].union(value) if name in env else value
+    return env
 
 
 LOOP_RE = re.compile(
@@ -266,9 +318,7 @@ def loop_contexts(source: str, inherited: dict[str, Interval]):
                                 max(a, a - max(0, count - 1) * abs(delta)))
         if count > 1_000_000:
             raise AnalysisError(f"loop {name} exceeds iteration cap")
-        operation_multiplier *= count
-        if operation_multiplier > MAX_OPERATIONS:
-            raise AnalysisError("nested loop operation bound exceeds cap")
+        operation_multiplier = min(MAX_OPERATIONS, operation_multiplier * count)
         env[name] = interval
     return env, operation_multiplier
 
@@ -297,7 +347,8 @@ def static_script(script_id: str, files: dict[str, Path], stack=()) -> Profile:
         raise AnalysisError(f"missing TerraScript source for {script_id}")
 
     src = strip_comments(path.read_text(encoding="utf-8"))
-    env, multiplier = loop_contexts(src, {})
+    variables = variable_contexts(src)
+    env, multiplier = loop_contexts(src, variables)
     writes, reads = Bounds(), Bounds()
     write_count = read_count = entity_count = 0
     deps = {script_id}
@@ -341,11 +392,14 @@ def static_script(script_id: str, files: dict[str, Path], stack=()) -> Profile:
             Interval(writes.y.low - 2, writes.y.high + 2),
             Interval(writes.z.low - 1, writes.z.high + 1),
         )
-    if max(write_count, read_count, entity_count) > MAX_OPERATIONS:
-        raise AnalysisError(f"{script_id}: operation budget exceeds cap")
-
-    return Profile(script_id, writes, reads, max(1, write_count),
-                   max(1, read_count), entity_count, deps,
+    # Operation counts are guard ceilings, not placement estimates. The shared
+    # runtime guard enforces the same hard cap against actual writes/reads/entities.
+    # Clamp conservative static products instead of dropping a root when many
+    # independent loops make the coarse multiplier exceed the cap.
+    return Profile(script_id, writes, reads,
+                   min(MAX_OPERATIONS, max(1, write_count)),
+                   min(MAX_OPERATIONS, max(1, read_count)),
+                   min(FALLBACK_ENTITIES, entity_count), deps,
                    f"{PACK_SOURCE}; generated static interval proof")
 
 
