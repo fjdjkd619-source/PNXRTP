@@ -90,9 +90,9 @@ def main() -> None:
         require(structure_id in catalog_ids, f"{structure_id}: no placement bounds profile")
         entry_start = catalog.find(f'Map.entry("{structure_id}", profile("{structure_id}",')
         require(entry_start >= 0, f"{structure_id}: profile entry missing")
-        entry_end = catalog.find("\\n            Map.entry(", entry_start + 1)
+        entry_end = catalog.find("\n            Map.entry(", entry_start + 1)
         if entry_end < 0:
-            entry_end = catalog.find("\\n    );", entry_start)
+            entry_end = catalog.find("\n    );", entry_start)
         entry_text = catalog[entry_start:entry_end if entry_end >= 0 else len(catalog)]
         require("generated static interval proof" in entry_text,
                 f"{structure_id}: expected a static proof, not a runtime fallback")

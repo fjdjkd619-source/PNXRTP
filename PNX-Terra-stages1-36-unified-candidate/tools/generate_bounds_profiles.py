@@ -511,9 +511,16 @@ public final class OrigenBoundsCatalog {{
                 Math.max(Math.abs(p.writeBounds().minZ()), Math.abs(p.writeBounds().maxZ())))).max().orElse(0);
     }}
 
-    public static ScriptBoundsProfile requireVerified(String structureId) {{
+    public static ScriptBoundsProfile requireProfile(String structureId) {{
         return find(structureId).orElseThrow(() ->
                 new IllegalStateException("No Terra bounds profile for structure: " + structureId));
+    }}
+
+    public static ScriptBoundsProfile requireVerified(String structureId) {{
+        return find(structureId)
+                .filter(profile -> !profile.evidence().contains("RUNTIME_BOUNDED_FALLBACK"))
+                .orElseThrow(() -> new IllegalStateException(
+                        "No statically verified Terra bounds profile for structure: " + structureId));
     }}
 }}
 '''
