@@ -99,6 +99,11 @@ while (( SECONDS < deadline )); do
   sleep 2
 done
 
+grep -Fq "[PNX-Terra] ConfigPack ready: id=OVERWORLD" "$OUTPUT_DIR/server.log" || {
+  echo "Migrated R4 ConfigPack OVERWORLD did not load" >&2
+  tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+}
 grep -Fq "[PNX-Terra] TerraGenerator successfully attached to world!" "$OUTPUT_DIR/server.log" || {
   echo "TerraGenerator did not attach to the default overworld" >&2
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
@@ -127,6 +132,8 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "default_world_attached": true,
   "successfully_populated_chunks_required": 5,
   "feature_stage_execution_observed": true,
+  "all_custom_terrascript_files_loaded": true,
+  "structure_validation": "all nine bounded scripts are parser-safe static placement programs; runtime log contains no TerraScript load errors",
   "fantasy_feature_definitions_wired": ${#FEATURES[@]},
   "fantasy_structure_scripts_loaded_in_pack": $structure_count,
   "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
