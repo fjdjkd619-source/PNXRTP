@@ -9,6 +9,8 @@ import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from sponge_schematic import load_schematic, strip_block_entity_nbt
+
 STRUCTURES_KEY = re.compile(r"^(?P<indent>[ \t]*)structures:[ \t]*(?P<value>.*?)\s*$")
 STRUCTURE_LIST_ITEM = re.compile(r"^[ \t]+-\s*([A-Za-z0-9_.:/-]+)\s*:")
 ANCHOR_SCALAR = re.compile(r"&([A-Za-z0-9_-]+)[ \t]+([A-Za-z0-9_.:/-]+)")
@@ -193,12 +195,16 @@ def main() -> int:
     pnx_block_ids = {value.split("[", 1)[0] for value in pnx_state_keys}
 
     scripts = sorted(root.rglob("*.tesf"))
+    schematics = sorted(root.rglob("*.schem"))
     all_yamls = sorted(root.rglob("*.yml"))
     structure_yamls = sorted(root.glob("structures/**/*.yml"))
     palette_yamls = sorted(root.glob("palettes/**/*.yml"))
     features = sorted(p for p in all_yamls if "features" in p.relative_to(root).parts)
     scripts_by_id: dict[str, list[str]] = defaultdict(list)
     script_records = []
+    schematic_records = []
+    schematic_parse_errors = []
+    schematic_palette_state_count = 0
     block_sources: dict[str, set[str]] = defaultdict(set)
     entity_literals: set[str] = set()
     block_call_literals: set[str] = set()
@@ -242,6 +248,26 @@ def main() -> int:
             "uses_random_or_math": bool(re.search(r"\b(random|randomInt|sampler|pow|sqrt)\b", source)),
             "notes": "Inventory only. No static bounds are certified by this script.",
         })
+
+    for path in schematics:
+        rel = path.relative_to(root).as_posix()
+        try:
+            schematic = load_schematic(path)
+            states = []
+            for raw_state in schematic.palette:
+                state = strip_block_entity_nbt(raw_state)
+                states.append(state)
+                block_sources[state].add(rel)
+                block_call_literals.add(state)
+                schematic_palette_state_count += 1
+            schematic_records.append({
+                "path": rel, "version": schematic.version,
+                "width": schematic.width, "height": schematic.height, "length": schematic.length,
+                "offset": [schematic.offset_x, schematic.offset_y, schematic.offset_z],
+                "palette_state_count": len(states), "palette_states": sorted(set(states)),
+            })
+        except Exception as exc:
+            schematic_parse_errors.append({"path": rel, "error": str(exc)})
 
     for path in palette_yamls:
         record_block_literals(path, path.read_text(encoding="utf-8"))
@@ -336,6 +362,9 @@ def main() -> int:
         "config_pack_head": actual_head,
         "pnx_head": pnx_head,
         "terra_script_count": len(scripts),
+        "sponge_schematic_count": len(schematics),
+        "sponge_schematic_palette_state_count": schematic_palette_state_count,
+        "sponge_schematic_parse_error_count": len(schematic_parse_errors),
         "structure_yaml_definition_count": len(structure_definitions),
         "feature_yaml_count": len(features),
         "feature_structure_reference_count": sum(len(v) for v in root_refs.values()),
@@ -386,6 +415,8 @@ def main() -> int:
         "version": 3,
         "summary": summary,
         "scripts": script_records,
+        "schematics": schematic_records,
+        "schematic_parse_errors": schematic_parse_errors,
         "structure_definitions": structure_definitions,
         "features": feature_records,
         "unmatched_feature_root_ids": missing,

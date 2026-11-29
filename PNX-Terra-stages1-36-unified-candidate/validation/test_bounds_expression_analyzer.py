@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Focused interval-analysis tests for the TerraScript syntax used by the pinned pack."""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import generate_bounds_profiles as analyzer
+
+
+class TerraScriptIntervalTests(unittest.TestCase):
+    def test_math_and_random_functions(self):
+        env = {
+            "radius": analyzer.Interval(4, 6),
+            "randPrecision": analyzer.Interval.point(100),
+        }
+        self.assertEqual(analyzer.eval_expr("pow(radius, 2)", env), analyzer.Interval(16, 36))
+        self.assertEqual(analyzer.eval_expr("sqrt(pow(radius, 2))", env), analyzer.Interval(4, 6))
+        self.assertEqual(analyzer.eval_expr("ceil(radius)", env), analyzer.Interval(4, 6))
+        self.assertEqual(analyzer.eval_expr("randomInt(6) + 1", env), analyzer.Interval(1, 6))
+        self.assertEqual(analyzer.eval_expr("abs(-radius)", env), analyzer.Interval(4, 6))
+        self.assertEqual(analyzer.eval_expr("pow2(radius)", env), analyzer.Interval(16, 36))
+        self.assertEqual(analyzer.eval_expr("sin(radius)", env), analyzer.Interval(-1, 1))
+        self.assertEqual(analyzer.eval_expr("cos(radius)", env), analyzer.Interval(-1, 1))
+        self.assertEqual(analyzer.eval_expr("round(-radius)", env), analyzer.Interval(-6, -4))
+        self.assertEqual(analyzer.eval_expr("originX() % 16", env), analyzer.Interval(-15, 15))
+        self.assertEqual(analyzer.eval_expr("randomInt(randomInt(6) + 1)", env), analyzer.Interval(0, 5))
+
+    def test_numeric_assignments_and_reassignments(self):
+        source = """
+num radius = randomInt(3) + 4;
+num squared = pow(radius, 2);
+radius = radius + 3;
+num padded = ceil(sqrt(squared)) + radius;
+"""
+        env = analyzer.variable_contexts(source)
+        self.assertEqual(env["radius"], analyzer.Interval(4, 9))
+        self.assertEqual(env["squared"], analyzer.Interval(16, 36))
+        self.assertEqual(env["padded"], analyzer.Interval(8, 15))
+
+    def test_string_targets_and_nested_script_bounds(self):
+        root_source = """
+str leafTarget = "leaf_piece";
+block(0, 0, 0, "minecraft:stone");
+structure(2, 0, -1, leafTarget, "NONE");
+"""
+        leaf_source = 'block(1, 2, 3, "minecraft:oak_log");'
+        with tempfile.TemporaryDirectory() as directory:
+            root_path = Path(directory) / "root.tesf"
+            leaf_path = Path(directory) / "leaf_piece.tesf"
+            root_path.write_text(root_source, encoding="utf-8")
+            leaf_path.write_text(leaf_source, encoding="utf-8")
+            profile = analyzer.static_script("root", {"root": root_path, "leaf_piece": leaf_path})
+        self.assertEqual(profile.writes.x, analyzer.Interval(0, 3))
+        self.assertEqual(profile.writes.y, analyzer.Interval(0, 2))
+        self.assertEqual(profile.writes.z, analyzer.Interval(0, 2))
+        self.assertIn("leaf_piece", profile.dependencies)
+
+    def test_inherited_terra_ore_bounds(self):
+        definitions = {
+            "ABSTRACT_DEPOSIT": ({
+                "id": "ABSTRACT_DEPOSIT",
+                "type": "ORE",
+                "abstract": True,
+                "replace": ["minecraft:stone"],
+                "size": 32,
+            }, Path("abstract_deposit.yml")),
+            "ANDESITE_DEPOSIT": ({
+                "id": "ANDESITE_DEPOSIT",
+                "type": "ORE",
+                "extends": "ABSTRACT_DEPOSIT",
+                "material": "minecraft:andesite",
+            }, Path("andesite_deposit.yml")),
+        }
+        profile = analyzer.static_yaml_ore("ANDESITE_DEPOSIT", definitions)
+        self.assertEqual(profile.writes.x, analyzer.Interval(-7, 7))
+        self.assertEqual(profile.writes.y, analyzer.Interval(-5, 3))
+        self.assertEqual(profile.reads.x, analyzer.Interval(-8, 8))
+        self.assertEqual(profile.max_writes, 62_720)
+        self.assertEqual(profile.max_reads, 439_040)
+        self.assertIn("ABSTRACT_DEPOSIT", profile.dependencies)
+        self.assertFalse(profile.bounded_fallback)
+
+    def test_entity_loot_and_block_world_accesses(self):
+        source = """
+entity(2, 3, -4, "minecraft:bee");
+loot(0, 0, 0, "minecraft:chests/simple_dungeon");
+block(1, 1, 1, "minecraft:stone");
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "world_accesses.tesf"
+            path.write_text(source, encoding="utf-8")
+            profile = analyzer.static_script("world_accesses", {"world_accesses": path})
+        self.assertEqual(profile.writes.x, analyzer.Interval(-5, 3))
+        self.assertEqual(profile.writes.z, analyzer.Interval(-5, 3))
+        self.assertEqual(profile.writes.y, analyzer.Interval(0, 3))
+        self.assertEqual(profile.max_entities, 1)
+        self.assertEqual(profile.max_writes, 2)
+        self.assertEqual(profile.max_reads, 2)
+
+    def test_pull_fails_closed(self):
+        source = 'pull(0, 8, 0, "minecraft:stone");'
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "pull.tesf"
+            path.write_text(source, encoding="utf-8")
+            with self.assertRaisesRegex(analyzer.AnalysisError, "world minimum height"):
+                analyzer.static_script("pull", {"pull": path})
+
+    def test_read_only_nested_helper_is_analyzed(self):
+        root_source = """
+block(0, 0, 0, "minecraft:stone");
+structure(1, 0, 0, "is_replaceable", "NONE");
+"""
+        helper_source = 'getBlock(0, 0, 0);'
+        with tempfile.TemporaryDirectory() as directory:
+            root_path = Path(directory) / "root.tesf"
+            helper_path = Path(directory) / "is_replaceable.tesf"
+            root_path.write_text(root_source, encoding="utf-8")
+            helper_path.write_text(helper_source, encoding="utf-8")
+            profile = analyzer.static_script("root", {"root": root_path, "is_replaceable": helper_path})
+        self.assertEqual(profile.writes.x, analyzer.Interval(0, 0))
+        self.assertEqual(profile.reads.x, analyzer.Interval(0, 1))
+
+    def test_loop_carried_mutation_fails_closed(self):
+        source = """
+num drift = 0;
+for (num i = 0; i < 4; i = i + 1) {
+    drift = drift + 1;
+    block(drift, 0, 0, "minecraft:stone");
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "mutating.tesf"
+            path.write_text(source, encoding="utf-8")
+            with self.assertRaisesRegex(analyzer.AnalysisError, "loop-carried assignment"):
+                analyzer.static_script("mutating", {"mutating": path})
+
+    def test_while_loop_fails_closed(self):
+        source = """
+num y = 0;
+while (y < 4) {
+    y = y + 1;
+    block(0, y, 0, "minecraft:stone");
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "while.tesf"
+            path.write_text(source, encoding="utf-8")
+            with self.assertRaisesRegex(analyzer.AnalysisError, "while loop"):
+                analyzer.static_script("while", {"while": path})
+
+    def test_procedural_structure_static_bounds(self):
+        source = """
+num radius = randomInt(3) + 4;
+num squared = pow(radius, 2);
+radius = radius + 3;
+for (num x = -radius; x <= radius; x = x + 1) {
+    for (num y = 0; y <= ceil(sqrt(squared)); y = y + 1) {
+        block(x, y, 0, "minecraft:stone");
+    }
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "procedural.tesf"
+            path.write_text(source, encoding="utf-8")
+            profile = analyzer.static_script("procedural", {"procedural": path})
+        self.assertEqual(profile.writes.x, analyzer.Interval(-9, 9))
+        self.assertEqual(profile.writes.y, analyzer.Interval(0, 6))
+        self.assertFalse(profile.bounded_fallback)
+
+
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

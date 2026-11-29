@@ -111,6 +111,8 @@ def main() -> None:
             "fewer than six static bounds profiles were generated")
     require(summary.get("yaml_parse_errors", 0) == 0,
             "bounds generator reported YAML definition errors")
+    require(summary.get("yaml_static_profiles", 0) == 24,
+            "all 24 concrete Terra ORE YAML roots must have static profiles")
     require(summary.get("profiles_generated", 0) ==
             summary.get("static_profiles", 0) + summary.get("runtime_bounded_profiles", 0),
             "static/runtime-bounded profile accounting does not balance")
