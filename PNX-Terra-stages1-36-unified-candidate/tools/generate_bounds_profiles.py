@@ -448,12 +448,31 @@ def static_script(script_id: str, files: dict[str, Path], stack=()) -> Profile:
         xyz = [eval_expr(args[i], env) for i in range(3)]
         point = Bounds(*xyz)
 
-        if fn == "block":
+        if fn in ("block", "debugBlock"):
             writes.include(point)
+            reads.include(point)  # Terra BlockFunction reads the old block before staging a write.
             write_count += multiplier
+            read_count += multiplier
         elif fn == "getBlock":
             reads.include(point)
             read_count += multiplier
+        elif fn == "loot":
+            # LootFunction reads a block entity and its staged delegate records an update intent.
+            reads.include(point)
+            writes.include(point)
+            read_count += multiplier
+            write_count += multiplier
+        elif fn == "entity":
+            # EntityFunction adds 0.5 to X/Z and the adapter floors the final world position.
+            # A symmetric one-block horizontal halo also covers all quarter-turn rotations.
+            horizontal = Interval(
+                min(point.x.low, point.z.low) - 1,
+                max(point.x.high, point.z.high) + 1,
+            )
+            writes.include(Bounds(horizontal, point.y, horizontal))
+            entity_count += multiplier
+        elif fn == "pull":
+            raise AnalysisError("pull descends to world minimum height; runtime-bounded profile required")
         elif fn == "structure":
             if len(args) < 4:
                 raise AnalysisError(f"malformed nested structure call in {script_id}")
@@ -479,9 +498,9 @@ def static_script(script_id: str, files: dict[str, Path], stack=()) -> Profile:
         else:
             entity_count += multiplier
 
-    if not writes.complete():
+    if not writes.complete() and not stack:
         raise AnalysisError(f"{script_id}: no fully proven block-write envelope")
-    if not reads.complete():
+    if writes.complete() and not reads.complete():
         # The runtime read envelope includes a one-block halo around writes.
         reads = Bounds(
             Interval(writes.x.low - 1, writes.x.high + 1),
