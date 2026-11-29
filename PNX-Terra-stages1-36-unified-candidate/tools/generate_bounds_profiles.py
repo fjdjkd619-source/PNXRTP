@@ -223,6 +223,13 @@ def eval_expr(text: str, env: dict[str, Interval]) -> Interval:
             if isinstance(n.op, ast.Sub): return a - b
             if isinstance(n.op, ast.Mult): return a * b
             if isinstance(n.op, ast.Div): return a / b
+            if isinstance(n.op, ast.Mod):
+                if b.low != b.high or b.low == 0:
+                    raise AnalysisError("modulo requires a non-zero constant divisor")
+                radius = abs(b.low)
+                if all(float(v).is_integer() for v in (a.low, a.high, b.low)):
+                    return Interval(-(radius - 1), radius - 1)
+                return Interval(-radius, radius)
             if isinstance(n.op, ast.Pow):
                 if b.low != b.high or b.low < 0 or not float(b.low).is_integer():
                     raise AnalysisError("pow exponent must be a non-negative integer constant")
@@ -237,8 +244,8 @@ def eval_expr(text: str, env: dict[str, Interval]) -> Interval:
             args = [visit(arg) for arg in n.args]
             if name == "randomInt" and len(args) == 1:
                 a = args[0]
-                if a.low != a.high or a.low < 1 or a.high > 1_000_000 or not float(a.high).is_integer():
-                    raise AnalysisError("randomInt argument is not a bounded positive integer constant")
+                if a.low < 1 or a.high > 1_000_000 or not all(float(v).is_integer() for v in (a.low, a.high)):
+                    raise AnalysisError("randomInt argument is not a bounded positive integer interval")
                 return Interval(0, a.high - 1)
             if name == "pow" and len(args) == 2:
                 a, b = args
@@ -263,10 +270,40 @@ def eval_expr(text: str, env: dict[str, Interval]) -> Interval:
                 a = args[0]
                 low = 0 if a.low <= 0 <= a.high else min(abs(a.low), abs(a.high))
                 return Interval(low, max(abs(a.low), abs(a.high)))
+            if name == "pow2" and len(args) == 1:
+                a = args[0]
+                high = max(a.low * a.low, a.high * a.high)
+                low = 0 if a.low <= 0 <= a.high else min(a.low * a.low, a.high * a.high)
+                return Interval(low, high)
+            if name in ("sin", "cos") and len(args) == 1:
+                return Interval(-1, 1)
+            if name == "round" and len(args) == 1:
+                return Interval(math.floor(args[0].low + 0.5), math.floor(args[0].high + 0.5))
+            if name == "rsqrt" and len(args) == 1:
+                a = args[0]
+                if a.low <= 0:
+                    raise AnalysisError("rsqrt interval must be strictly positive")
+                return Interval(1 / math.sqrt(a.high), 1 / math.sqrt(a.low))
+            if name == "log" and len(args) == 1:
+                a = args[0]
+                if a.low <= 0:
+                    raise AnalysisError("log interval must be strictly positive")
+                return Interval(math.log(a.low), math.log(a.high))
+            if name in ("asin", "acos") and len(args) == 1:
+                a = args[0]
+                if a.low < -1 or a.high > 1:
+                    raise AnalysisError(f"{name} input outside [-1, 1]")
+                values = (math.asin(a.low), math.asin(a.high)) if name == "asin" else (math.acos(a.low), math.acos(a.high))
+                return Interval(min(values), max(values))
+            if name == "atan" and len(args) == 1:
+                return Interval(-math.pi / 2, math.pi / 2)
             if name in ("min", "max") and args:
                 if name == "min":
                     return Interval(min(a.low for a in args), min(a.high for a in args))
                 return Interval(max(a.low for a in args), max(a.high for a in args))
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and not n.args:
+            if n.func.id in ("originX", "originY", "originZ"):
+                return Interval(-2_147_483_648, 2_147_483_647)
         raise AnalysisError(f"unsupported expression node: {ast.dump(n)}")
     return visit(node)
 
@@ -292,6 +329,22 @@ def variable_contexts(source: str, inherited: Optional[dict[str, Interval]] = No
             # remain unresolved; callers fail closed if a coordinate needs them.
             continue
         env[name] = env[name].union(value) if name in env else value
+    return env
+
+
+STRING_ASSIGNMENT_RE = re.compile(
+    r'(?<![A-Za-z0-9_])(?:str\\s+)?([A-Za-z_]\\w*)\\s*=\\s*"([A-Za-z0-9_:/.-]+)"\\s*;',
+    re.S,
+)
+
+
+def string_contexts(source: str):
+    """Resolve literal TerraScript string variables, unioning conditional assignments."""
+    env = {}
+    body = re.sub(r"for\\s*\\([^)]*\\)", " ", source, flags=re.S)
+    for match in STRING_ASSIGNMENT_RE.finditer(body):
+        name, value = match.groups()
+        env.setdefault(name, set()).add(value)
     return env
 
 
@@ -360,6 +413,7 @@ def static_script(script_id: str, files: dict[str, Path], stack=()) -> Profile:
 
     src = strip_comments(path.read_text(encoding="utf-8"))
     variables = variable_contexts(src)
+    strings = string_contexts(src)
     env, multiplier = loop_contexts(src, variables)
     writes, reads = Bounds(), Bounds()
     write_count = read_count = entity_count = 0
@@ -379,19 +433,27 @@ def static_script(script_id: str, files: dict[str, Path], stack=()) -> Profile:
             reads.include(point)
             read_count += multiplier
         elif fn == "structure":
-            if len(args) < 4 or not re.fullmatch(r'"[A-Za-z0-9_:/.-]+"', args[3].strip()):
-                raise AnalysisError(f"dynamic nested target in {script_id}")
-            target = args[3].strip()[1:-1].split(":")[-1]
-            child = static_script(target, files, stack + (script_id,))
-            offset = point
-            if child.writes.complete():
-                writes.include(child.writes.translated(offset))
-            if child.reads.complete():
-                reads.include(child.reads.translated(offset))
-            write_count += child.max_writes * multiplier
-            read_count += child.max_reads * multiplier
-            entity_count += child.max_entities * multiplier
-            deps.update(child.dependencies)
+            if len(args) < 4:
+                raise AnalysisError(f"malformed nested structure call in {script_id}")
+            target_expr = args[3].strip()
+            if re.fullmatch(r'"[A-Za-z0-9_:/.-]+"', target_expr):
+                targets = {target_expr[1:-1]}
+            elif re.fullmatch(r"[A-Za-z_]\\w*", target_expr) and target_expr in strings:
+                targets = strings[target_expr]
+            else:
+                raise AnalysisError(f"dynamic nested target in {script_id}: {target_expr}")
+            for target_value in targets:
+                target = target_value.split(":")[-1]
+                child = static_script(target, files, stack + (script_id,))
+                offset = point
+                if child.writes.complete():
+                    writes.include(child.writes.translated(offset))
+                if child.reads.complete():
+                    reads.include(child.reads.translated(offset))
+                write_count += child.max_writes * multiplier
+                read_count += child.max_reads * multiplier
+                entity_count += child.max_entities * multiplier
+                deps.update(child.dependencies)
         else:
             entity_count += multiplier
 
