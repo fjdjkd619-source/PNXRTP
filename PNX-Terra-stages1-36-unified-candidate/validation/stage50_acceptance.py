@@ -111,6 +111,8 @@ def main() -> None:
             "fewer than six static bounds profiles were generated")
     require(summary.get("yaml_parse_errors", 0) == 0,
             "bounds generator reported YAML definition errors")
+    require(summary.get("yaml_static_profiles", 0) == 24,
+            "all 24 concrete Terra ORE YAML roots must have static profiles")
     require(summary.get("profiles_generated", 0) ==
             summary.get("static_profiles", 0) + summary.get("runtime_bounded_profiles", 0),
             "static/runtime-bounded profile accounting does not balance")
@@ -124,6 +126,12 @@ def main() -> None:
             "one or more static block identifiers are absent from the pinned PNX registry")
     require(block_audit.get("block_state_unmatched_property_variants", 0) == 0,
             "one or more static block-state property variants are incompatible with PNX")
+    require(block_audit.get("sponge_schematic_count", 0) > 0,
+            "pinned ConfigPack Sponge schematics were not inventoried")
+    require(block_audit.get("sponge_schematic_parse_error_count", 0) == 0,
+            "one or more Sponge schematics could not be parsed for compatibility")
+    require(block_audit.get("sponge_schematic_palette_state_count", 0) > 0,
+            "Sponge schematic palettes were not included in the PNX block-state audit")
     world_handle = candidate / "source" / "org" / "powernukkitx" / "terra" / "handles" / "PNXWorldHandle.java"
     apply_script = candidate / "apply-stages1-48.sh"
     require(world_handle.is_file(), "PNXWorldHandle SNBT compatibility overlay is missing")

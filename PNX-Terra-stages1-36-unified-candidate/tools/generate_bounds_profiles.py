@@ -21,6 +21,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "validation"))
+from sponge_schematic import load_schematic, schematic_bounds
+
 try:
     import yaml
 except ImportError:
@@ -215,20 +218,137 @@ def eval_expr(text: str, env: dict[str, Interval]) -> Interval:
         if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub):
             a = visit(n.operand)
             return Interval(-a.high, -a.low)
+        if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.UAdd):
+            return visit(n.operand)
         if isinstance(n, ast.BinOp):
             a, b = visit(n.left), visit(n.right)
             if isinstance(n.op, ast.Add): return a + b
             if isinstance(n.op, ast.Sub): return a - b
             if isinstance(n.op, ast.Mult): return a * b
             if isinstance(n.op, ast.Div): return a / b
+            if isinstance(n.op, ast.Mod):
+                if b.low != b.high or b.low == 0:
+                    raise AnalysisError("modulo requires a non-zero constant divisor")
+                radius = abs(b.low)
+                if all(float(v).is_integer() for v in (a.low, a.high, b.low)):
+                    return Interval(-(radius - 1), radius - 1)
+                return Interval(-radius, radius)
+            if isinstance(n.op, ast.Pow):
+                if b.low != b.high or b.low < 0 or not float(b.low).is_integer():
+                    raise AnalysisError("pow exponent must be a non-negative integer constant")
+                exponent = int(b.low)
+                if exponent == 0:
+                    return Interval.point(1)
+                values = (a.low ** exponent, a.high ** exponent)
+                low = 0.0 if exponent % 2 == 0 and a.low <= 0 <= a.high else min(values)
+                return Interval(low, max(values))
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
-            if n.func.id == "randomInt" and len(n.args) == 1:
-                a = visit(n.args[0])
-                if a.low != a.high or a.low < 1 or a.high > 1_000_000:
-                    raise AnalysisError("randomInt argument is not a bounded positive constant")
+            name = n.func.id
+            args = [visit(arg) for arg in n.args]
+            if name == "randomInt" and len(args) == 1:
+                a = args[0]
+                if a.low < 1 or a.high > 1_000_000 or not all(float(v).is_integer() for v in (a.low, a.high)):
+                    raise AnalysisError("randomInt argument is not a bounded positive integer interval")
                 return Interval(0, a.high - 1)
+            if name == "pow" and len(args) == 2:
+                a, b = args
+                if b.low != b.high or b.low < 0 or not float(b.low).is_integer():
+                    raise AnalysisError("pow exponent must be a non-negative integer constant")
+                exponent = int(b.low)
+                if exponent == 0:
+                    return Interval.point(1)
+                values = (a.low ** exponent, a.high ** exponent)
+                low = 0.0 if exponent % 2 == 0 and a.low <= 0 <= a.high else min(values)
+                return Interval(low, max(values))
+            if name == "sqrt" and len(args) == 1:
+                a = args[0]
+                if a.low < 0:
+                    raise AnalysisError("sqrt interval includes negative values")
+                return Interval(math.sqrt(a.low), math.sqrt(a.high))
+            if name == "ceil" and len(args) == 1:
+                return Interval(math.ceil(args[0].low), math.ceil(args[0].high))
+            if name == "floor" and len(args) == 1:
+                return Interval(math.floor(args[0].low), math.floor(args[0].high))
+            if name == "abs" and len(args) == 1:
+                a = args[0]
+                low = 0 if a.low <= 0 <= a.high else min(abs(a.low), abs(a.high))
+                return Interval(low, max(abs(a.low), abs(a.high)))
+            if name == "pow2" and len(args) == 1:
+                a = args[0]
+                high = max(a.low * a.low, a.high * a.high)
+                low = 0 if a.low <= 0 <= a.high else min(a.low * a.low, a.high * a.high)
+                return Interval(low, high)
+            if name in ("sin", "cos") and len(args) == 1:
+                return Interval(-1, 1)
+            if name == "round" and len(args) == 1:
+                return Interval(math.floor(args[0].low + 0.5), math.floor(args[0].high + 0.5))
+            if name == "rsqrt" and len(args) == 1:
+                a = args[0]
+                if a.low <= 0:
+                    raise AnalysisError("rsqrt interval must be strictly positive")
+                return Interval(1 / math.sqrt(a.high), 1 / math.sqrt(a.low))
+            if name == "log" and len(args) == 1:
+                a = args[0]
+                if a.low <= 0:
+                    raise AnalysisError("log interval must be strictly positive")
+                return Interval(math.log(a.low), math.log(a.high))
+            if name in ("asin", "acos") and len(args) == 1:
+                a = args[0]
+                if a.low < -1 or a.high > 1:
+                    raise AnalysisError(f"{name} input outside [-1, 1]")
+                values = (math.asin(a.low), math.asin(a.high)) if name == "asin" else (math.acos(a.low), math.acos(a.high))
+                return Interval(min(values), max(values))
+            if name == "atan" and len(args) == 1:
+                return Interval(-math.pi / 2, math.pi / 2)
+            if name in ("min", "max") and args:
+                if name == "min":
+                    return Interval(min(a.low for a in args), min(a.high for a in args))
+                return Interval(max(a.low for a in args), max(a.high for a in args))
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and not n.args:
+            if n.func.id in ("originX", "originY", "originZ"):
+                return Interval(-2_147_483_648, 2_147_483_647)
         raise AnalysisError(f"unsupported expression node: {ast.dump(n)}")
     return visit(node)
+
+
+ASSIGNMENT_RE = re.compile(
+    r"(?<![A-Za-z0-9_])(?:num\s+)?([A-Za-z_]\w*)\s*=\s*(?![=])(.*?);",
+    re.S,
+)
+
+
+def variable_contexts(source: str, inherited: Optional[dict[str, Interval]] = None):
+    """Resolve TerraScript numeric declarations and assignments conservatively."""
+    env = dict(inherited or {})
+    # Loop headers are handled separately so their initializer/condition/step are
+    # not mistaken for ordinary assignments.
+    body = re.sub(r"for\s*\([^)]*\)", " ", source, flags=re.S)
+    for match in ASSIGNMENT_RE.finditer(body):
+        name, expression = match.groups()
+        try:
+            value = eval_expr(expression, env)
+        except AnalysisError:
+            # Variables depending on loop locals or unsupported conditional syntax
+            # remain unresolved; callers fail closed if a coordinate needs them.
+            continue
+        env[name] = env[name].union(value) if name in env else value
+    return env
+
+
+STRING_ASSIGNMENT_RE = re.compile(
+    r'(?<![A-Za-z0-9_])(?:str\s+)?([A-Za-z_]\w*)\s*=\s*"([A-Za-z0-9_:/.-]+)"\s*;',
+    re.S,
+)
+
+
+def string_contexts(source: str):
+    """Resolve literal TerraScript string variables, unioning conditional assignments."""
+    env = {}
+    body = re.sub(r"for\s*\([^)]*\)", " ", source, flags=re.S)
+    for match in STRING_ASSIGNMENT_RE.finditer(body):
+        name, value = match.groups()
+        env.setdefault(name, set()).add(value)
+    return env
 
 
 LOOP_RE = re.compile(
@@ -245,38 +365,57 @@ def loop_contexts(source: str, inherited: dict[str, Interval]):
     for m in LOOP_RE.finditer(source):
         name, start_s, cmp, end_s, sign, step_s = m.groups()
         start, end, step = eval_expr(start_s, env), eval_expr(end_s, env), eval_expr(step_s, env)
-        if start.low != start.high or end.low != end.high or step.low != step.high:
-            raise AnalysisError(f"loop {name} has non-constant control expression")
+        if step.low != step.high:
+            raise AnalysisError(f"loop {name} has non-constant step")
         delta = step.low * (1 if sign == "+" else -1)
         if delta == 0:
             raise AnalysisError(f"loop {name} has zero step")
-        a, b = start.low, end.low
         if (cmp in ("<", "<=") and delta < 0) or (cmp in (">", ">=") and delta > 0):
             raise AnalysisError(f"loop {name} step moves away from its bound")
         inclusive = cmp in ("<=", ">=")
         if delta > 0:
-            last = b if inclusive else math.ceil(b) - 1
-            count = max(0, math.floor((last - a) / delta) + 1)
-            interval = Interval(min(a, a + max(0, count - 1) * delta),
-                                max(a, a + max(0, count - 1) * delta))
+            a, b = start.low, end.high
+            span = max(0.0, b - a)
+            count = (math.floor(span / delta) + 1) if inclusive else math.ceil(span / delta)
+            interval = Interval(a, max(a, b))
         else:
-            last = b if inclusive else math.floor(b) + 1
-            count = max(0, math.floor((a - last) / abs(delta)) + 1)
-            interval = Interval(min(a, a - max(0, count - 1) * abs(delta)),
-                                max(a, a - max(0, count - 1) * abs(delta)))
+            a, b = start.high, end.low
+            span = max(0.0, a - b)
+            count = (math.floor(span / abs(delta)) + 1) if inclusive else math.ceil(span / abs(delta))
+            interval = Interval(min(b, a), a)
+        count = max(0, int(count))
         if count > 1_000_000:
             raise AnalysisError(f"loop {name} exceeds iteration cap")
-        operation_multiplier *= count
-        if operation_multiplier > MAX_OPERATIONS:
-            raise AnalysisError("nested loop operation bound exceeds cap")
-        env[name] = interval
+        operation_multiplier = min(MAX_OPERATIONS, operation_multiplier * count)
+        env[name] = env[name].union(interval) if name in env else interval
     return env, operation_multiplier
+
+
+def validate_loop_mutations(source: str):
+    """Reject control-flow whose repeated assignments need path-sensitive analysis."""
+    if re.search(r"\bwhile\s*\(", source):
+        raise AnalysisError("while loop requires runtime-bounded analysis")
+    declarations = re.compile(r"(?m)^\s*(?:num|str|bool)\s+([A-Za-z_]\w*)\s*=")
+    for loop in LOOP_RE.finditer(source):
+        opening = loop.end() - 1
+        closing = matching(source, opening, "{", "}")
+        declared_before = set(declarations.findall(source[:loop.start()]))
+        body = source[opening + 1:closing]
+        for assignment in ASSIGNMENT_RE.finditer(body):
+            name = assignment.group(1)
+            statement = assignment.group(0).lstrip()
+            if statement.startswith(("num ", "str ", "bool ")):
+                continue
+            if name in declared_before:
+                raise AnalysisError(
+                    f"loop-carried assignment to {name} requires runtime-bounded analysis"
+                )
 
 
 def iter_calls(source: str):
     """Yield function name and balanced argument text, respecting nested calls/strings."""
     i = 0
-    name_re = re.compile(r"\b(block|getBlock|structure|spawnEntity|spawn_entity)\s*\(")
+    name_re = re.compile(r"\b(block|debugBlock|getBlock|structure|entity|loot|pull|spawnEntity|spawn_entity)\s*\(")
     while True:
         m = name_re.search(source, i)
         if not m:
@@ -287,17 +426,37 @@ def iter_calls(source: str):
         i = end + 1
 
 
-def static_script(script_id: str, files: dict[str, Path], stack=()) -> Profile:
+def static_schematic(script_id: str, path: Path) -> Profile:
+    schematic = load_schematic(path)
+    min_x, min_y, min_z, max_x, max_y, max_z = schematic_bounds(schematic)
+    writes = Bounds(Interval(min_x, max_x), Interval(min_y, max_y), Interval(min_z, max_z))
+    volume = schematic.width * schematic.height * schematic.length
+    return Profile(
+        script_id, writes, Bounds(),
+        min(MAX_OPERATIONS, max(1, volume)), 1, 0, {script_id},
+        f"{PACK_SOURCE}; Sponge v{schematic.version} palette/dimensions proof"
+    )
+
+
+def static_script(script_id: str, files: dict[str, Path], stack=(), schematics=None) -> Profile:
     if len(stack) >= MAX_CALL_DEPTH:
         raise AnalysisError("nested call depth cap reached")
     if script_id in stack:
         raise AnalysisError("recursive nested call: " + " -> ".join(stack + (script_id,)))
     path = files.get(script_id)
-    if path is None or not path.is_file():
+    if path is None:
+        schematic_path = (schematics or {}).get(script_id)
+        if schematic_path is None:
+            raise AnalysisError(f"missing TerraScript or Sponge schematic source for {script_id}")
+        return static_schematic(script_id, schematic_path)
+    if not path.is_file():
         raise AnalysisError(f"missing TerraScript source for {script_id}")
 
     src = strip_comments(path.read_text(encoding="utf-8"))
-    env, multiplier = loop_contexts(src, {})
+    validate_loop_mutations(src)
+    variables = variable_contexts(src)
+    strings = string_contexts(src)
+    env, multiplier = loop_contexts(src, variables)
     writes, reads = Bounds(), Bounds()
     write_count = read_count = entity_count = 0
     deps = {script_id}
@@ -309,43 +468,73 @@ def static_script(script_id: str, files: dict[str, Path], stack=()) -> Profile:
         xyz = [eval_expr(args[i], env) for i in range(3)]
         point = Bounds(*xyz)
 
-        if fn == "block":
+        if fn in ("block", "debugBlock"):
             writes.include(point)
+            reads.include(point)  # Terra BlockFunction reads the old block before staging a write.
             write_count += multiplier
+            read_count += multiplier
         elif fn == "getBlock":
             reads.include(point)
             read_count += multiplier
+        elif fn == "loot":
+            # LootFunction reads a block entity and its staged delegate records an update intent.
+            reads.include(point)
+            writes.include(point)
+            read_count += multiplier
+            write_count += multiplier
+        elif fn == "entity":
+            # EntityFunction adds 0.5 to X/Z and the adapter floors the final world position.
+            # A symmetric one-block horizontal halo also covers all quarter-turn rotations.
+            horizontal = Interval(
+                min(point.x.low, point.z.low) - 1,
+                max(point.x.high, point.z.high) + 1,
+            )
+            writes.include(Bounds(horizontal, point.y, horizontal))
+            entity_count += multiplier
+        elif fn == "pull":
+            raise AnalysisError("pull descends to world minimum height; runtime-bounded profile required")
         elif fn == "structure":
-            if len(args) < 4 or not re.fullmatch(r'"[A-Za-z0-9_:/.-]+"', args[3].strip()):
-                raise AnalysisError(f"dynamic nested target in {script_id}")
-            target = args[3].strip()[1:-1].split(":")[-1]
-            child = static_script(target, files, stack + (script_id,))
-            offset = point
-            if child.writes.complete():
-                writes.include(child.writes.translated(offset))
-            if child.reads.complete():
-                reads.include(child.reads.translated(offset))
-            write_count += child.max_writes * multiplier
-            read_count += child.max_reads * multiplier
-            entity_count += child.max_entities * multiplier
-            deps.update(child.dependencies)
+            if len(args) < 4:
+                raise AnalysisError(f"malformed nested structure call in {script_id}")
+            target_expr = args[3].strip()
+            if re.fullmatch(r'"[A-Za-z0-9_:/.-]+"', target_expr):
+                targets = {target_expr[1:-1]}
+            elif re.fullmatch(r"[A-Za-z_]\w*", target_expr) and target_expr in strings:
+                targets = strings[target_expr]
+            else:
+                raise AnalysisError(f"dynamic nested target in {script_id}: {target_expr}")
+            for target_value in targets:
+                target = target_value.split(":")[-1]
+                child = static_script(target, files, stack + (script_id,), schematics)
+                offset = point
+                if child.writes.complete():
+                    writes.include(child.writes.translated(offset))
+                if child.reads.complete():
+                    reads.include(child.reads.translated(offset))
+                write_count += child.max_writes * multiplier
+                read_count += child.max_reads * multiplier
+                entity_count += child.max_entities * multiplier
+                deps.update(child.dependencies)
         else:
             entity_count += multiplier
 
-    if not writes.complete():
+    if not writes.complete() and not stack:
         raise AnalysisError(f"{script_id}: no fully proven block-write envelope")
-    if not reads.complete():
+    if writes.complete() and not reads.complete():
         # The runtime read envelope includes a one-block halo around writes.
         reads = Bounds(
             Interval(writes.x.low - 1, writes.x.high + 1),
             Interval(writes.y.low - 2, writes.y.high + 2),
             Interval(writes.z.low - 1, writes.z.high + 1),
         )
-    if max(write_count, read_count, entity_count) > MAX_OPERATIONS:
-        raise AnalysisError(f"{script_id}: operation budget exceeds cap")
-
-    return Profile(script_id, writes, reads, max(1, write_count),
-                   max(1, read_count), entity_count, deps,
+    # Operation counts are guard ceilings, not placement estimates. The shared
+    # runtime guard enforces the same hard cap against actual writes/reads/entities.
+    # Clamp conservative static products instead of dropping a root when many
+    # independent loops make the coarse multiplier exceed the cap.
+    return Profile(script_id, writes, reads,
+                   min(MAX_OPERATIONS, max(1, write_count)),
+                   min(MAX_OPERATIONS, max(1, read_count)),
+                   min(FALLBACK_ENTITIES, entity_count), deps,
                    f"{PACK_SOURCE}; generated static interval proof")
 
 
@@ -414,6 +603,74 @@ def yaml_dependencies(sid, definitions, stack=()):
     if isinstance(parent, str):
         deps.update(yaml_dependencies(parent, definitions, stack + (sid,)))
     return deps
+
+
+def resolve_yaml_data(sid, definitions, stack=()):
+    if sid in stack:
+        raise AnalysisError("YAML inheritance cycle: " + " -> ".join(stack + (sid,)))
+    if sid not in definitions:
+        raise AnalysisError(f"missing YAML structure definition: {sid}")
+    data, _ = definitions[sid]
+    resolved = {}
+    parent = data.get("extends")
+    if isinstance(parent, str):
+        resolved.update(resolve_yaml_data(parent, definitions, stack + (sid,)))
+    resolved.update(data)
+    return resolved
+
+
+def static_yaml_ore(sid, definitions) -> Profile:
+    """Derive a finite envelope from Terra 6.6.1's pinned VanillaOre implementation."""
+    data = resolve_yaml_data(sid, definitions)
+    own_data, _ = definitions[sid]
+    if str(data.get("type", "")).upper() != "ORE":
+        raise AnalysisError(f"unsupported YAML structure type: {data.get('type')}")
+    # The abstract marker describes the template itself; it is not inherited by
+    # concrete children even though the parent supplies geometry defaults.
+    if own_data.get("abstract") is True:
+        raise AnalysisError("abstract YAML structure cannot be a feature root")
+    size = data.get("size")
+    if not isinstance(size, (int, float)) or not math.isfinite(float(size)) or size <= 0:
+        raise AnalysisError("ORE size must be a positive finite number")
+    if not isinstance(data.get("material"), str) or not data.get("material"):
+        raise AnalysisError("ORE material is missing")
+    if not isinstance(data.get("replace"), list) or not data.get("replace"):
+        raise AnalysisError("ORE replace list is missing after inheritance")
+    size = float(size)
+    size_int = int(size)
+    if size_int < 1 or size > 256:
+        raise AnalysisError(f"ORE size outside certified range: {size}")
+    eighth_size = size / 8.0
+    radius_max = size / 16.0 + 0.5
+    outset = math.ceil(size / 16.0 + 0.5)
+    horizontal_size = 2 * (math.ceil(eighth_size) + outset)
+    vertical_size = 2 * (2 + outset)
+    horizontal_reach = math.ceil(eighth_size + radius_max)
+    min_y = -2 - outset
+    max_y = math.ceil(radius_max)
+    writes = Bounds(
+        Interval(-horizontal_reach, horizontal_reach),
+        Interval(min_y, max_y),
+        Interval(-horizontal_reach, horizontal_reach),
+    )
+    reads = Bounds(
+        Interval(writes.x.low - 1, writes.x.high + 1),
+        Interval(writes.y.low - 1, writes.y.high + 1),
+        Interval(writes.z.low - 1, writes.z.high + 1),
+    )
+    write_budget = size_int * horizontal_size * horizontal_size * vertical_size
+    read_budget = write_budget * 7
+    if read_budget > MAX_OPERATIONS:
+        raise AnalysisError(f"ORE candidate read budget exceeds cap: {read_budget}")
+    deps = yaml_dependencies(sid, definitions)
+    evidence = (
+        f"{PACK_SOURCE}; Terra 6.6.1 VanillaOre.java@016961c19c41c2501737599175937ae40699beb1 "
+        f"size={size}; xz_reach={horizontal_reach}; y=[{min_y},{max_y}]; "
+        f"candidate_write_budget={write_budget}; read_budget={read_budget}; "
+        "includes 6-neighbor exposure reads"
+    )
+    return Profile(sid, writes, reads, max(1, write_budget), max(1, read_budget), 0,
+                   deps, evidence)
 
 
 def java_num(v: float) -> int:
@@ -542,6 +799,16 @@ def main():
         for item in inventory.get("scripts", [])
         if item.get("id") and item.get("path")
     }
+    schematic_candidates = {}
+    ambiguous_schematics = set()
+    for schematic_path in args.source_root.rglob("*.schem"):
+        key = schematic_path.stem
+        if key in schematic_candidates:
+            ambiguous_schematics.add(key)
+        else:
+            schematic_candidates[key] = schematic_path
+    for key in ambiguous_schematics:
+        schematic_candidates.pop(key, None)
     yaml_defs, yaml_errors = load_yaml_definitions(inventory, args.source_root)
 
     roots = set()
@@ -551,15 +818,14 @@ def main():
 
     profiles = []
     runtime_bounded_count = 0
+    yaml_static_count = 0
     runtime_bounded_reasons = {}
     for sid in roots:
         try:
             if sid in script_files:
-                p = static_script(sid, script_files)
+                p = static_script(sid, script_files, schematics=schematic_candidates)
             elif sid in yaml_defs:
-                deps = yaml_dependencies(sid, yaml_defs)
-                reason = "YAML geometry schema not statically certified"
-                p = fallback_profile(sid, reason, deps)
+                p = static_yaml_ore(sid, yaml_defs)
             else:
                 reason = yaml_errors.get(sid, "root has no indexed script/YAML source")
                 p = fallback_profile(sid, reason)
@@ -567,6 +833,8 @@ def main():
             reason = f"static analysis rejected: {exc}"
             p = fallback_profile(sid, reason)
         profiles.append(p)
+        if sid in yaml_defs and not p.bounded_fallback:
+            yaml_static_count += 1
         if p.bounded_fallback:
             runtime_bounded_count += 1
             runtime_bounded_reasons[sid] = reason
@@ -585,6 +853,7 @@ def main():
         "profiles_generated": len(profiles),
         "static_profiles": len(profiles) - runtime_bounded_count,
         "runtime_bounded_profiles": runtime_bounded_count,
+        "yaml_static_profiles": yaml_static_count,
         "unverified_deny_all_profiles": 0,
         "runtime_bounded_reasons": [
             {"structure_id": sid, "reason": reason}
