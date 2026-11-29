@@ -390,9 +390,9 @@ def loop_contexts(source: str, inherited: dict[str, Interval]):
 
 def validate_loop_mutations(source: str):
     """Reject control-flow whose repeated assignments need path-sensitive analysis."""
-    if re.search(r"\\bwhile\\s*\\(", source):
+    if re.search(r"\bwhile\s*\(", source):
         raise AnalysisError("while loop requires runtime-bounded analysis")
-    declarations = re.compile(r"(?m)^\\s*(?:num|str|bool)\\s+([A-Za-z_]\\w*)\\s*=")
+    declarations = re.compile(r"(?m)^\s*(?:num|str|bool)\s+([A-Za-z_]\w*)\s*=")
     for loop in LOOP_RE.finditer(source):
         opening = loop.end() - 1
         closing = matching(source, opening, "{", "}")
