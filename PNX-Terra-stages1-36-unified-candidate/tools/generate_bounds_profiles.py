@@ -412,7 +412,7 @@ def validate_loop_mutations(source: str):
 def iter_calls(source: str):
     """Yield function name and balanced argument text, respecting nested calls/strings."""
     i = 0
-    name_re = re.compile(r"\b(block|getBlock|structure|spawnEntity|spawn_entity)\s*\(")
+    name_re = re.compile(r"\b(block|debugBlock|getBlock|structure|entity|loot|pull|spawnEntity|spawn_entity)\s*\(")
     while True:
         m = name_re.search(source, i)
         if not m:
@@ -479,7 +479,7 @@ def static_script(script_id: str, files: dict[str, Path], stack=()) -> Profile:
             target_expr = args[3].strip()
             if re.fullmatch(r'"[A-Za-z0-9_:/.-]+"', target_expr):
                 targets = {target_expr[1:-1]}
-            elif re.fullmatch(r"[A-Za-z_]\\w*", target_expr) and target_expr in strings:
+            elif re.fullmatch(r"[A-Za-z_]\w*", target_expr) and target_expr in strings:
                 targets = strings[target_expr]
             else:
                 raise AnalysisError(f"dynamic nested target in {script_id}: {target_expr}")
