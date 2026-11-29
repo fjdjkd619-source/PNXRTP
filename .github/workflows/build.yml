@@ -48,6 +48,9 @@ jobs:
           test -f "$DEPENDENCY_CONFIG"
           sed -i 's#https://repo.codemc.org/repository/maven-public#https://repo.codemc.io/repository/maven-public#g' "$DEPENDENCY_CONFIG"
           grep -Fq 'https://repo.codemc.io/repository/maven-public' "$DEPENDENCY_CONFIG"
+          # Keep the pinned checkout's CI-only URL rewrite out of the tracked diff.
+          git -C terra update-index --assume-unchanged buildSrc/src/main/kotlin/DependencyConfig.kt
+          test -z "$(git -C terra status --porcelain)"
 
       - name: Checkout pinned PNX-Terra adapter
         uses: actions/checkout@v4
