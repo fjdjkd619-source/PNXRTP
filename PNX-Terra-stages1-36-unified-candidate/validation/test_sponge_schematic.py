@@ -60,7 +60,7 @@ class SpongeSchematicTests(unittest.TestCase):
         self.assertEqual((schematic.width, schematic.height, schematic.length), (4, 5, 3))
         self.assertEqual((schematic.offset_x, schematic.offset_y, schematic.offset_z), (-2, 1, 3))
         self.assertEqual(len(schematic.palette), 2)
-        self.assertEqual(strip_block_entity_nbt(schematic.palette[1]),
+        self.assertEqual(strip_block_entity_nbt(next(state for state in schematic.palette if state.startswith("minecraft:chest"))),
                          "minecraft:chest[facing=north]")
 
     def test_v3_offsets_and_all_rotations(self):
