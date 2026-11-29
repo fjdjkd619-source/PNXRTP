@@ -99,6 +99,12 @@ while (( SECONDS < deadline )); do
   sleep 2
 done
 
+if grep -Fq "Can't find block mapping for" "$OUTPUT_DIR/server.log"; then
+  echo "Terra schematic palette contains block states that PNX cannot map; AIR substitution is not accepted" >&2
+  grep -Fn "Can't find block mapping for" "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
+  tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+fi
 if grep -Eqi 'Failed to load script|TerraScript.*(ERROR|failed)|Could not load.*ConfigPack|Can.t find terra config pack' "$OUTPUT_DIR/server.log"; then
   echo "Terra ConfigPack or TerraScript structure loading failed" >&2
   grep -Ein 'Failed to load script|TerraScript.*(ERROR|failed)|Could not load.*ConfigPack|Can.t find terra config pack' "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
