@@ -198,7 +198,13 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 if (!dependencyPrefetch) {
                     runtime.registerTarget(anchor, OrigenBoundsCatalog.maxHorizontalReach(), true);
                 }
-                for(var generationStage:configPack.getStages())generationStage.populate(protoWorld);
+                int completedFeatureStages = 0;
+                for (var generationStage : configPack.getStages()) {
+                    generationStage.populate(protoWorld);
+                    completedFeatureStages++;
+                }
+                log.info("[PNX-Terra] Terra feature stages completed count={} chunk=({}, {}) pack={}",
+                        completedFeatureStages, chunkX, chunkZ, packName);
                 // This BlockManager contains only this anchor's writes; cross-chunk writes are in the WAL.
                 serverWorld.apply(chunk);
                 // Completion marker is durable only after every root ticket has committed and anchor writes applied.

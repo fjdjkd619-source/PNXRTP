@@ -44,15 +44,25 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          DEPENDENCY_CONFIG="terra/buildSrc/src/main/kotlin/DependencyConfig.kt"
-          test -f "$DEPENDENCY_CONFIG"
-          sed -i 's#https://repo.codemc.org/repository/maven-public#https://repo.codemc.io/repository/maven-public#g' "$DEPENDENCY_CONFIG"
-          grep -Fq 'https://repo.codemc.io/repository/maven-public' "$DEPENDENCY_CONFIG"
-          # Keep the pinned checkout's CI-only URL rewrite out of the tracked diff.
-          git -C terra update-index --assume-unchanged buildSrc/src/main/kotlin/DependencyConfig.kt
+          # Terra resolves buildSrc dependencies before evaluating project repositories.
+          # Therefore both repository declarations must use the live repo.codemc.io host.
+          DEPENDENCY_CONFIGS=(
+            "terra/buildSrc/src/main/kotlin/DependencyConfig.kt"
+            "terra/buildSrc/build.gradle.kts"
+          )
+          for config in "${DEPENDENCY_CONFIGS[@]}"; do
+            test -f "$config"
+            sed -i 's#https://repo.codemc.org/repository/maven-public#https://repo.codemc.io/repository/maven-public#g' "$config"
+            grep -Fq 'https://repo.codemc.io/repository/maven-public' "$config"
+            if grep -Fq 'repo.codemc.org' "$config"; then
+              echo "Stale CodeMC hostname remains in $config" >&2
+              exit 1
+            fi
+            # These are CI-only changes to pinned upstream sources, not candidate patches.
+            git -C terra update-index --assume-unchanged "${config#terra/}"
+          done
           test -z "$(git -C terra status --porcelain)"
-
-      - name: Checkout pinned PNX-Terra adapter
+- name: Checkout pinned PNX-Terra adapter
         uses: actions/checkout@v4
         with:
           repository: PowerNukkitX-Bundle/PNX-Terra

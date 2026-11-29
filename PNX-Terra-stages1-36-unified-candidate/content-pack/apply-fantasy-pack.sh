@@ -14,9 +14,41 @@ done
   echo "Target is not a TerraOverworldConfig checkout" >&2; exit 1;
 }
 
+FEATURE_FILES=(
+  ancient_sanctuaries.yml
+  castle_keeps.yml
+  crystal_clusters.yml
+  floating_islands.yml
+  homesteads.yml
+  ruined_watchtowers.yml
+  underground_crypts.yml
+  underground_halls.yml
+  water_bridges.yml
+)
+STRUCTURE_FILES=(
+  fantasy_ancient_sanctuary.tesf
+  fantasy_castle_keep.tesf
+  fantasy_crystal_cluster.tesf
+  fantasy_floating_island.tesf
+  fantasy_homestead.tesf
+  fantasy_ruined_watchtower.tesf
+  fantasy_underground_crypt.tesf
+  fantasy_underground_hall.tesf
+  fantasy_water_bridge.tesf
+)
+for file in "${FEATURE_FILES[@]}"; do
+  [[ -s "$PACK/features/fantasy/$file" ]] || { echo "Missing fantasy feature source: $file" >&2; exit 1; }
+done
+for file in "${STRUCTURE_FILES[@]}"; do
+  [[ -s "$PACK/structures/fantasy/$file" ]] || { echo "Missing fantasy structure source: $file" >&2; exit 1; }
+done
 mkdir -p "$TERRA_CONFIG/features/fantasy" "$TERRA_CONFIG/structures/fantasy"
-cp "$PACK/features/fantasy/"*.yml "$TERRA_CONFIG/features/fantasy/"
-cp "$PACK/structures/fantasy/"*.tesf "$TERRA_CONFIG/structures/fantasy/"
+for file in "${FEATURE_FILES[@]}"; do
+  install -m 0644 "$PACK/features/fantasy/$file" "$TERRA_CONFIG/features/fantasy/$file"
+done
+for file in "${STRUCTURE_FILES[@]}"; do
+  install -m 0644 "$PACK/structures/fantasy/$file" "$TERRA_CONFIG/structures/fantasy/$file"
+done
 
 # R4 ConfigPack terrain parameters, copied from the supplied
 # terra-overworld-fantasy-6.6.1-candidate-r4 archive.
@@ -103,4 +135,18 @@ path.write_text(text, encoding="utf-8")
 print("Fantasy feature roots wired into BASE biome")
 PY
 
-echo "R4 ConfigPack terrain overlay and fantasy structures applied."
+# Fail closed if the overlay is incomplete or a feature root is not active.
+for file in "${FEATURE_FILES[@]}"; do
+  [[ -s "$TERRA_CONFIG/features/fantasy/$file" ]] || { echo "Fantasy feature copy missing: $file" >&2; exit 1; }
+done
+for file in "${STRUCTURE_FILES[@]}"; do
+  [[ -s "$TERRA_CONFIG/structures/fantasy/$file" ]] || { echo "Fantasy structure copy missing: $file" >&2; exit 1; }
+done
+for feature in FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_HOMESTEADS FANTASY_UNDERGROUND_CRYPTS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES FANTASY_UNDERGROUND_HALLS FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS; do
+  grep -Fq -- "- $feature" "$TERRA_CONFIG/biomes/abstract/base.yml" || {
+    echo "Fantasy feature root is not wired into BASE biome: $feature" >&2
+    exit 1
+  }
+done
+[[ -s "$TERRA_CONFIG/R4-OVERLAY-APPLIED.txt" ]] || { echo "R4 overlay marker missing" >&2; exit 1; }
+echo "R4 ConfigPack terrain overlay and all 9 fantasy feature/structure sources applied."

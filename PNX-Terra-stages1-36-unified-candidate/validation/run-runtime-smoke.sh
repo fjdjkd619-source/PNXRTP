@@ -87,7 +87,8 @@ PID=$!
 deadline=$((SECONDS + 300))
 while (( SECONDS < deadline )); do
   if grep -Fq "[PNX-Terra] Terra features populated chunk count=5" "$OUTPUT_DIR/server.log" \
-      && grep -Fq "[PNX-Terra] TerraGenerator successfully attached to world!" "$OUTPUT_DIR/server.log"; then
+      && grep -Fq "[PNX-Terra] TerraGenerator successfully attached to world!" "$OUTPUT_DIR/server.log" \
+      && grep -Eq '\[PNX-Terra\] Terra feature stages completed count=[1-9][0-9]*' "$OUTPUT_DIR/server.log"; then
     break
   fi
   if ! kill -0 "$PID" 2>/dev/null; then
@@ -108,6 +109,11 @@ grep -Fq "[PNX-Terra] Terra features populated chunk count=5" "$OUTPUT_DIR/serve
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
   exit 1
 }
+grep -Eq '\[PNX-Terra\] Terra feature stages completed count=[1-9][0-9]*' "$OUTPUT_DIR/server.log" || {
+  echo "Terra ConfigPack feature stages did not complete successfully" >&2
+  tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+}
 if grep -Eq '\[PNX-Terra\].*(ERROR|failed)|Terra population failed|Could not durably finalize Terra' "$OUTPUT_DIR/server.log"; then
   echo "PNX-Terra runtime error detected" >&2
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
@@ -120,6 +126,7 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "generator": "terra",
   "default_world_attached": true,
   "successfully_populated_chunks_required": 5,
+  "feature_stage_execution_observed": true,
   "fantasy_feature_definitions_wired": ${#FEATURES[@]},
   "fantasy_structure_scripts_loaded_in_pack": $structure_count,
   "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
