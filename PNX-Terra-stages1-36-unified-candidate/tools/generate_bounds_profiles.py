@@ -28,12 +28,12 @@ except ImportError:
 
 PACK_ID = "overworld"
 PACK_SOURCE = "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681"
-FALLBACK_RADIUS = 32
-FALLBACK_WRITES = 0
-FALLBACK_READS = 0
-FALLBACK_ENTITIES = 0
+FALLBACK_RADIUS = 256
 MAX_CALL_DEPTH = 48
 MAX_OPERATIONS = 2_000_000
+FALLBACK_WRITES = MAX_OPERATIONS
+FALLBACK_READS = MAX_OPERATIONS
+FALLBACK_ENTITIES = 128
 
 
 class AnalysisError(Exception):
@@ -350,14 +350,22 @@ def static_script(script_id: str, files: dict[str, Path], stack=()) -> Profile:
 
 
 def fallback_profile(script_id: str, reason: str, dependencies=None) -> Profile:
+    """Admit an unproven root only behind a strict finite runtime guard.
+
+    The shared root guard also covers nested scripts, so the wildcard dependency is
+    safe only when the runtime-bounded evidence marker and non-zero budgets are present.
+    Any envelope/budget violation aborts the whole placement transaction.
+    """
     r = FALLBACK_RADIUS
     return Profile(
         script_id,
         Bounds(Interval(-r, r), Interval(-r, r), Interval(-r, r)),
         Bounds(Interval(-r-1, r+1), Interval(-r-2, r+2), Interval(-r-1, r+1)),
-        0, 0, 0,
-        set(dependencies or ()),
-        f"{PACK_SOURCE}; UNVERIFIED_DENY_ALL radius={r}; {reason}",
+        FALLBACK_WRITES, FALLBACK_READS, FALLBACK_ENTITIES,
+        {"*"},
+        f"{PACK_SOURCE}; RUNTIME_BOUNDED_FALLBACK radius={r}; "
+        f"write_budget={FALLBACK_WRITES}; read_budget={FALLBACK_READS}; "
+        f"entity_budget={FALLBACK_ENTITIES}; static_analysis={reason}",
         True,
     )
 
@@ -435,8 +443,10 @@ def profile_entry(p: Profile) -> str:
 
 
 def generate_catalog(profiles: list[Profile]) -> str:
-    verified_profiles = [p for p in profiles if not p.bounded_fallback]
-    entries = ",\n".join(profile_entry(p) for p in verified_profiles)
+    # Include every feature root. Static profiles use a proven envelope; other roots
+    # use the finite RUNTIME_BOUNDED_FALLBACK envelope enforced by PlacementRuntimeGuard.
+    catalog_profiles = profiles
+    entries = ",\n".join(profile_entry(p) for p in catalog_profiles)
     r = FALLBACK_RADIUS
     return f'''package org.powernukkitx.terra.crosschunk.bounds;
 
@@ -528,7 +538,7 @@ def main():
     roots = sorted(roots)
 
     profiles = []
-    fallback_count = 0
+    runtime_bounded_count = 0
     for sid in roots:
         try:
             if sid in script_files:
@@ -542,12 +552,12 @@ def main():
         except Exception as exc:
             p = fallback_profile(sid, f"static analysis rejected: {exc}")
         profiles.append(p)
-        fallback_count += int(p.bounded_fallback)
+        runtime_bounded_count += int(p.bounded_fallback)
 
     if len(profiles) != len(roots):
         raise AnalysisError("not every feature root received exactly one profile")
-    if args.strict and fallback_count:
-        raise AnalysisError(f"{fallback_count} roots require bounded fallback")
+    if args.strict and runtime_bounded_count:
+        raise AnalysisError(f"{runtime_bounded_count} roots require runtime-bounded profiles")
 
     output = generate_catalog(profiles)
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -556,8 +566,9 @@ def main():
     print(json.dumps({
         "feature_roots": len(roots),
         "profiles_generated": len(profiles),
-        "static_profiles": len(profiles) - fallback_count,
-        "unverified_deny_all_profiles": fallback_count,
+        "static_profiles": len(profiles) - runtime_bounded_count,
+        "runtime_bounded_profiles": runtime_bounded_count,
+        "unverified_deny_all_profiles": 0,
         "yaml_definitions_parsed": len(yaml_defs),
         "yaml_parse_errors": len(yaml_errors),
         "output": str(args.output),

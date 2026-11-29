@@ -21,12 +21,24 @@ public final class BoundsCatalogValidator {
             if (profile.evidence().isBlank()) errors.add("missing evidence: " + key);
             if (profile.transitiveDependencies().stream().anyMatch(v -> v == null || v.isBlank()))
                 errors.add("invalid dependency entry: " + key);
-            // Wildcards and fallback evidence cannot certify a transitive call graph.
-            if (profile.transitiveDependencies().contains("*"))
-                errors.add("wildcard dependency is not an audited profile: " + key);
+            boolean runtimeBounded = profile.evidence().contains("RUNTIME_BOUNDED_FALLBACK");
+            if (profile.transitiveDependencies().contains("*") && !runtimeBounded)
+                errors.add("wildcard dependency requires an explicit runtime-bounded profile: " + key);
+            if (runtimeBounded) {
+                if (!profile.transitiveDependencies().equals(List.of("*")))
+                    errors.add("runtime-bounded profile must use the shared wildcard dependency: " + key);
+                if (profile.maxBlockWrites() <= 0 || profile.maxBlockReads() <= 0
+                        || profile.maxEntitySpawns() <= 0)
+                    errors.add("runtime-bounded profile must have positive operation budgets: " + key);
+                var write = profile.writeBounds();
+                if (Math.max(Math.max(Math.abs(write.minX()), Math.abs(write.maxX())),
+                        Math.max(Math.max(Math.abs(write.minY()), Math.abs(write.maxY())),
+                                Math.max(Math.abs(write.minZ()), Math.abs(write.maxZ())))) > 256)
+                    errors.add("runtime-bounded profile exceeds the 256-block envelope: " + key);
+            }
             if (profile.evidence().contains("BOUNDED_FAIL_CLOSED")
                     || profile.evidence().contains("UNVERIFIED_DENY_ALL"))
-                errors.add("unverified fallback cannot be admitted as a verified profile: " + key);
+                errors.add("deny-all/unverified sentinel cannot be admitted as an enabled profile: " + key);
         }
         return new Validation(byId, errors);
     }

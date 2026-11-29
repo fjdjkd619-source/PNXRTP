@@ -1,0 +1,35 @@
+package org.powernukkitx.terra.crosschunk.bounds;
+
+import java.util.List;
+
+public final class RuntimeBoundedPlacementGuardTest {
+    public static void main(String[] args) {
+        var profile = new ScriptBoundsProfile("overworld", "runtime_root",
+                new Bounds3i(-2, -2, -2, 2, 2, 2),
+                new Bounds3i(-3, -4, -3, 3, 4, 3),
+                2, 2, 1, List.of("*"),
+                "RUNTIME_BOUNDED_FALLBACK; test envelope");
+        var guard = new PlacementRuntimeGuard(profile, 100, 64, -100, Bounds3i.QuarterTurn.NONE);
+        guard.beforeWrite(100, 64, -100);
+        guard.beforeRead(100, 64, -100, true);
+        guard.beforeEntitySpawn(100, 64, -100);
+        var snapshot = guard.complete();
+        if (snapshot.writes() != 1 || snapshot.reads() != 1 || snapshot.entitySpawns() != 1)
+            throw new AssertionError("runtime guard did not account for bounded operations");
+
+        var outOfBounds = new PlacementRuntimeGuard(profile, 0, 0, 0, Bounds3i.QuarterTurn.NONE);
+        boolean rejected = false;
+        try { outOfBounds.beforeWrite(3, 0, 0); }
+        catch (BoundsViolationException expected) { rejected = true; }
+        if (!rejected) throw new AssertionError("runtime guard accepted a write outside the envelope");
+
+        var overBudget = new PlacementRuntimeGuard(profile, 0, 0, 0, Bounds3i.QuarterTurn.NONE);
+        overBudget.beforeWrite(0, 0, 0);
+        overBudget.beforeWrite(1, 0, 0);
+        rejected = false;
+        try { overBudget.beforeWrite(2, 0, 0); }
+        catch (BoundsViolationException expected) { rejected = true; }
+        if (!rejected) throw new AssertionError("runtime guard accepted a write beyond its budget");
+        System.out.println("RuntimeBoundedPlacementGuardTest: PASS");
+    }
+}

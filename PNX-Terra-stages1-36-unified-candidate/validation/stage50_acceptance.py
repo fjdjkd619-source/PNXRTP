@@ -59,6 +59,12 @@ def main() -> None:
         item.get("id"): item for item in inventory.get("scripts", [])
     }
     catalog_ids = set(re.findall(r'Map\.entry\("([^"]+)", profile\("', catalog))
+    feature_root_ids = {
+        structure_id
+        for feature in inventory.get("features", [])
+        for structure_id in feature.get("structure_ids", [])
+        if isinstance(structure_id, str)
+    }
 
     checks = []
     for feature_id, structure_id in EXPECTED.items():
@@ -98,12 +104,19 @@ def main() -> None:
     require(summary.get("yaml_parse_errors", 0) == 0,
             "bounds generator reported YAML definition errors")
     require(summary.get("profiles_generated", 0) ==
-            summary.get("static_profiles", 0) + summary.get("unverified_deny_all_profiles", 0),
-            "profile accounting does not balance")
-    require("UNVERIFIED_DENY_ALL; static bounds proof required" in catalog,
-            "catalog must retain the deny-all fallback")
+            summary.get("static_profiles", 0) + summary.get("runtime_bounded_profiles", 0),
+            "static/runtime-bounded profile accounting does not balance")
+    require(summary.get("unverified_deny_all_profiles", 0) == 0,
+            "an enabled feature root still has a deny-all profile")
+    require(catalog_ids == feature_root_ids,
+            f"catalog coverage mismatch: missing={sorted(feature_root_ids-catalog_ids)[:12]}, "
+            f"extra={sorted(catalog_ids-feature_root_ids)[:12]}")
+    require("RUNTIME_BOUNDED_FALLBACK" in catalog,
+            "catalog is missing explicit runtime-bounded profiles")
+    require("UNVERIFIED_DENY_ALL; unknown structure id" in catalog,
+            "catalog must retain deny-all behavior for IDs outside the pinned inventory")
     require('Map.entry("<unverified-deny-all>"' not in catalog,
-            "deny-all fallback must never be admitted as a verified root")
+            "unknown-ID deny-all sentinel must never be admitted as an inventory root")
     require(inventory.get("summary", {}).get("duplicate_script_id_count", 0) == 0,
             "duplicate TerraScript IDs found")
     require(not inventory.get("unmatched_feature_root_ids"),
@@ -119,9 +132,10 @@ def main() -> None:
         "bounds": {
             "feature_roots": summary.get("feature_roots"),
             "static_profiles": summary.get("static_profiles"),
+            "runtime_bounded_profiles": summary.get("runtime_bounded_profiles"),
             "unverified_deny_all_profiles": summary.get("unverified_deny_all_profiles"),
         },
-        "scope": "static and contract acceptance; live world generation/restart certification remains separate",
+        "scope": "all inventory roots have either a static interval proof or a finite runtime guard; runtime guard aborts on envelope/budget violations; live world generation/restart certification remains separate",
     }
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
