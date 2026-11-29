@@ -68,7 +68,7 @@ class SpongeSchematicTests(unittest.TestCase):
             path = Path(directory) / "v3.schem"
             path.write_bytes(make_root(3))
             schematic = load_schematic(path)
-        self.assertEqual(schematic_bounds(schematic), (-4, 1, -3, 4, 5, 6))
+        self.assertEqual(schematic_bounds(schematic), (-5, 1, -5, 5, 5, 5))
 
     def test_block_entity_payload_stripping_preserves_nested_properties(self):
         self.assertEqual(

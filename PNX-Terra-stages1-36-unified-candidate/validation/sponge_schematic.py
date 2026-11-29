@@ -97,7 +97,7 @@ def strip_block_entity_nbt(state: str) -> str:
             if quote:
                 if escaped:
                     escaped = False
-                elif char == "\\\\":
+                elif char == "\\":
                     escaped = True
                 elif char == quote:
                     quote = None
