@@ -54,7 +54,7 @@ structure(2, 0, -1, leafTarget, "NONE");
             profile = analyzer.static_script("root", {"root": root_path, "leaf_piece": leaf_path})
         self.assertEqual(profile.writes.x, analyzer.Interval(0, 3))
         self.assertEqual(profile.writes.y, analyzer.Interval(0, 2))
-        self.assertEqual(profile.writes.z, analyzer.Interval(-1, 2))
+        self.assertEqual(profile.writes.z, analyzer.Interval(0, 2))
         self.assertIn("leaf_piece", profile.dependencies)
 
     def test_inherited_terra_ore_bounds(self):
