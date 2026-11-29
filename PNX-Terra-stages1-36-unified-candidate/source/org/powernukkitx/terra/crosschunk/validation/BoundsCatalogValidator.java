@@ -31,10 +31,16 @@ public final class BoundsCatalogValidator {
                         || profile.maxEntitySpawns() <= 0)
                     errors.add("runtime-bounded profile must have positive operation budgets: " + key);
                 var write = profile.writeBounds();
-                if (Math.max(Math.max(Math.abs(write.minX()), Math.abs(write.maxX())),
-                        Math.max(Math.max(Math.abs(write.minY()), Math.abs(write.maxY())),
-                                Math.max(Math.abs(write.minZ()), Math.abs(write.maxZ())))) > 256)
-                    errors.add("runtime-bounded profile exceeds the 256-block envelope: " + key);
+                var read = profile.readBounds();
+                long writeReach = maxAbs(write.minX(), write.minY(), write.minZ(),
+                        write.maxX(), write.maxY(), write.maxZ());
+                long readReach = maxAbs(read.minX(), read.minY(), read.minZ(),
+                        read.maxX(), read.maxY(), read.maxZ());
+                if (writeReach > 256 || readReach > 258)
+                    errors.add("runtime-bounded profile exceeds the finite write/read envelope: " + key);
+                if (profile.maxBlockWrites() > 2_000_000 || profile.maxBlockReads() > 2_000_000
+                        || profile.maxEntitySpawns() > 128)
+                    errors.add("runtime-bounded profile exceeds the operation budget ceiling: " + key);
             }
             if (profile.evidence().contains("BOUNDED_FAIL_CLOSED")
                     || profile.evidence().contains("UNVERIFIED_DENY_ALL"))
@@ -65,6 +71,12 @@ public final class BoundsCatalogValidator {
                 errors.add("enabled structure has no audited bounds profile: " + id);
         }
         return new Validation(byId, errors);
+    }
+
+    private static long maxAbs(int... values) {
+        long maximum = 0;
+        for (int value : values) maximum = Math.max(maximum, Math.abs((long) value));
+        return maximum;
     }
 
     private static String normalize(String id) {

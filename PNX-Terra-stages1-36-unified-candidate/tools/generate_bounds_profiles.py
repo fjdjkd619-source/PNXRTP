@@ -498,7 +498,12 @@ public final class OrigenBoundsCatalog {{
     }}
 
     public static ScriptBoundsProfile boundedFallbackProfile() {{ return BOUNDED_FALLBACK; }}
-    public static Map<String, ScriptBoundsProfile> allVerified() {{ return PROFILES; }}
+    public static Map<String, ScriptBoundsProfile> allProfiles() {{ return PROFILES; }}
+    public static Map<String, ScriptBoundsProfile> allVerified() {{
+        return PROFILES.entrySet().stream()
+                .filter(entry -> !entry.getValue().evidence().contains("RUNTIME_BOUNDED_FALLBACK"))
+                .collect(java.util.stream.Collectors.toUnmodifiableMap(Map.Entry::getKey, Map.Entry::getValue));
+    }}
 
     public static int maxHorizontalReach() {{
         return PROFILES.values().stream().mapToInt(p -> Math.max(
