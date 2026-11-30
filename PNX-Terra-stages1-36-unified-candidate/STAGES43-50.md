@@ -120,7 +120,7 @@ The current manifest v0.9.13 contains thirteen feature families:
 
 Twelve biome definitions are registered: nine surface biomes and three underground variants. The surface set includes the original oceanic Crystal Highlands, Ancient Highlands and Enchanted Grove; Mediterranean variants of both highland biomes; a subtropical-humid Enchanted Grove; Mediterranean Canyonlands; rolling Whispering Plains; and eroded Whispering Valleys. These inherit the pinned temperate environment profiles and use the intended terrain samplers (EQ_MOUNTAINS, EQ_ROCKY, EQ_MULTI_TERRACED_LAND, EQ_ROCKY_BUTTES, EQ_FLAT_BUMPY and EQ_ERODED_MOUNTAINS). All retain land carving and river integration. The three cave variants are Crystal Caves, Moss Grotto and Deepslate Abyss. Crystal Caves use ancient-cave/deepslate palettes with crystal clusters, crypts, halls, catacombs and native cave flora/water pools; Moss Grotto uses the native lush-cave palette, water pools, azalea landforms, moss, vines and dripleaf; Deepslate Abyss uses ancient-cave/deepslate palettes with fossils, suspicious deposits, trial-ruin remnants and underground landmarks. All three are weighted destinations in Terra's native `LAND_CAVES` cellular extrusion. The four highland variants also invoke Terra's pinned `TRAVERTINE_WATER` preprocessor and `TRAVERTINE_WATERFALLS` postprocessor.
 
-Underground landmark locators now require a solid cave-ceiling anchor with open air immediately below and sample twelve candidate heights. The catacomb TerraScript has 2,049 block calls within a local envelope of X ±14, Y -7..0, Z ±9. This is a static source inspection only; TerraScript loading, bounds-catalog inclusion, block compatibility and physical placement have not been tested.
+Underground landmark locators now require a solid cave-ceiling anchor with open air immediately below and sample twelve candidate heights. The catacomb TerraScript now has 2,401 block calls within X ±14, Y -7..0, Z ±9 and includes four 3-wide cave corridors. Its feature uses the pinned Terra 6.6.1 `ADJACENT_PATTERN` locator to require natural cave air beside the anchor. TerraScript loading, bounds-catalog inclusion and physical placement remain untested.
 
 Still to implement or verify:
 - Full castles, fortified compounds, walls, towers, gates and varied village/hamlet layouts.
@@ -140,6 +140,7 @@ The current `validation/run-stage50-acceptance.sh` includes:
 - Manifest checks for all thirteen fantasy feature/structure roots and twelve biome definitions.
 - Surface climate distribution and dedicated `LAND_CAVES` extrusion checks.
 - Cave landmark ceiling-anchor and twelve-candidate sampling checks.
+- Adjacent natural-cave air locator semantics and all carved corridor final-write volumes.
 - ConfigPack inventory and bounds-catalog coverage checks.
 - PNX block-state/Sponge schematic compatibility checks.
 - Exact Stage 37–42 patch application checks and Java 21 core/adapter contract suites.
@@ -168,7 +169,7 @@ Terra 6.6.1 source confirms `PADDED_GRID` uses a deterministic cell width of `wi
 
 ## R15 ancient-city regional approaches — 2026-11-30
 
-The ancient-city district now has four continuous three-wide gravel approach roads extending from the city perimeter to local coordinate ±32. Stage 50 checks all 216 road cells and the expanded bounds. This creates local approaches around each city, not yet inter-settlement regional connectivity. Static audit totals are 28,196 literal placements across thirteen scripts; runtime placement remains unverified.
+The ancient-city district now has four continuous three-wide gravel approach roads extending from the city perimeter to local coordinate ±32. Stage 50 checks all 216 road cells and the expanded bounds. This creates local approaches around each city, not yet inter-settlement regional connectivity. Static audit totals are 29,099 literal placements across thirteen scripts; runtime placement remains unverified.
 
 ## Catacomb connector acceptance — 2026-11-30
 
@@ -190,7 +191,7 @@ Stage 50 validates the two side-chamber doorways in `fantasy_underground_crypt.t
 
 ## Underground external-access portals
 
-Catacombs, underground halls and crypts now each have two opposing 3×3 openings in their north/south perimeter walls. Stage 50 validates the 54 final air-block writes. These are potential cave-facing entries, not a proof of connection to natural cave air; the placement locator must be enhanced or a runtime connectivity test added before external access can be certified.
+Superseded: the original north/south-only portals were replaced by four-direction corridor crosses and a pinned-Terra adjacent-air locator. See the four-way underground cave connections section below.
 
 ## Four-way underground cave connections
 
