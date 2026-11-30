@@ -344,7 +344,7 @@ continental_sample="$(grep -F "[PNX-Terra] Continental biome sample " "$OUTPUT_D
 land_percent="$(python3 - "$continental_sample" <<'PY'
 import re, sys
 line = sys.argv[1]
-match = re.search(r"landPercent=([0-9]+(?:\\.[0-9]+)?)", line)
+match = re.search(r"landPercent=([0-9]+(?:\.[0-9]+)?)", line)
 if not match:
     raise SystemExit("Could not parse Terra continental biome sample: " + line)
 value = float(match.group(1))
@@ -361,8 +361,8 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "generator": "terra",
   "default_world_attached": true,
   "continental_biome_sample": {
-    "land_percent": $continental_land_percent,
-    "minimum_accepted_land_percent": 50.0,
+    "land_percent": $land_percent,
+    "minimum_accepted_land_percent": 55.0,
     "runtime_sample_certified": true,
     "method": "4096 biome-provider samples at Y=64 over a 32768x32768 block grid"
   },
@@ -378,7 +378,7 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "fantasy_biome_definitions_wired": ${#FANTASY_BIOMES[@]},
   "surface_biome_definitions_wired": $surface_biome_count,
   "fantasy_structure_scripts_loaded_in_pack": $structure_count,
-  "continental_biome_sample_land_percent": ${land_percent},\n  "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
+  "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
 }
 EOF
 echo "PNX_TERRA_RUNTIME_SMOKE=PASS"
