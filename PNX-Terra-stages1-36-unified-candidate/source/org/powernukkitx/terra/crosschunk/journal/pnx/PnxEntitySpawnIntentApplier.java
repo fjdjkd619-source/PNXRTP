@@ -118,10 +118,11 @@ public final class PnxEntitySpawnIntentApplier {
     public static void confirm(Batch batch) {
         Objects.requireNonNull(batch, "batch");
         for (Entity entity : batch.stagedToActivate()) {
+            // activateAfterGenerationCommit owns Level registration, ticking registration,
+            // and client publication as one idempotent PNX-side operation.
             if (!entity.activateAfterGenerationCommit()) {
                 throw new IllegalStateException("Could not activate staged generation entity " + entity.getUniqueId());
             }
-            entity.spawnToAll();
         }
     }
 
