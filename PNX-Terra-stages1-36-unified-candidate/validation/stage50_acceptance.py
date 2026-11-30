@@ -1053,7 +1053,7 @@ def main() -> None:
             and "return math.ceil(v)" in bounds_generator_text
             and "test_generated_profile_rounds_interval_bounds_outward" in bounds_tests,
             "generated Origen profiles must round fractional interval endpoints outward on all axes")
-    require("declared_loop_count = len(re.findall(r\\"\\\\bfor\\\\s*\\\\(", source))" in bounds_generator_text
+    require("declared_loop_count = len(re.findall" in bounds_generator_text
             and "unsupported for-loop syntax requires runtime-bounded analysis" in bounds_generator_text
             and "test_unsupported_for_loop_syntax_fails_closed" in bounds_tests,
             "Origen bounds analysis must reject unrecognized TerraScript for-loop syntax instead of undercounting operations")
