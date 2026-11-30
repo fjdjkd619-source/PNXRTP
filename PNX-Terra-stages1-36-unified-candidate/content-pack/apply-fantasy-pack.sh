@@ -14,6 +14,31 @@ done
   echo "Target is not a TerraOverworldConfig checkout" >&2; exit 1;
 }
 
+# The floating-island feature references this custom metadata key. It is not
+# present in the pinned upstream pack, so define a bounded locator ceiling.
+python3 - "$TERRA_CONFIG/meta.yml" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+path = Path(sys.argv[1])
+if not path.is_file():
+    raise SystemExit(f"Terra meta.yml is missing: {path}")
+text = path.read_text(encoding="utf-8")
+key = "floating-island-max-y"
+matches = re.findall(rf"(?m)^{re.escape(key)}:\s*([^\s#]+)", text)
+if len(matches) > 1:
+    raise SystemExit(f"Duplicate Terra metadata key: {key}")
+if matches:
+    value = int(matches[0])
+    if not 111 <= value <= 280:
+        raise SystemExit(f"{key} must be within [111, 280], got {value}")
+else:
+    text = text.rstrip() + "\n\n# Upper placement limit for fantasy floating islands.\nfloating-island-max-y: 280\n"
+    path.write_text(text, encoding="utf-8")
+    print("Added floating-island-max-y: 280")
+PY
+
 FEATURE_FILES=(
   ancient_sanctuaries.yml
   castle_keeps.yml
@@ -257,5 +282,5 @@ if grep -Eq '^    - FANTASY_' "$TERRA_CONFIG/biomes/abstract/base.yml"; then
   echo "Fantasy features must not be globalized through BASE" >&2
   exit 1
 fi
-[[ -s "$TERRA_CONFIG/R4-OVERLAY-APPLIED.txt" ]] || { echo "R4 overlay marker missing" >&2; exit 1; }
+[[ -s "$TERRA_CONFIG/R5-OVERLAY-APPLIED.txt" ]] || { echo "R5 overlay marker missing" >&2; exit 1; }
 echo "R5 ConfigPack terrain overlay and biome-scoped fantasy features applied."
