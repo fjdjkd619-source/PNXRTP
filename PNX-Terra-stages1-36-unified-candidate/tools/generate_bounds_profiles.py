@@ -401,9 +401,20 @@ def loop_contexts(source: str, inherited: dict[str, Interval]):
 
 def validate_loop_mutations(source: str):
     """Reject control-flow whose repeated assignments need path-sensitive analysis."""
-    if re.search(r"\bwhile\s*\(", source):
+    if re.search(r"\\bwhile\\s*\\(", source):
         raise AnalysisError("while loop requires runtime-bounded analysis")
-    declarations = re.compile(r"(?m)^\s*(?:num|str|bool)\s+([A-Za-z_]\w*)\s*=")
+    declarations = re.compile(r"(?m)^\\s*(?:num|str|bool)\\s+([A-Za-z_]\\w*)\\s*=")
+    # This interval analyzer is not path-sensitive. A variable assigned inside
+    # a loop may depend on the loop counter or conditional branches. If it later
+    # controls a nested loop range or a world-coordinate call, certifying its
+    # initializer as the final value silently under-bounds structures.
+    coordinate_uses = []
+    for fn_match in re.finditer(r"\\b(?:block|debugBlock|getBlock|check|structure)\\s*\\(", source):
+        opening = source.find("(", fn_match.start())
+        args = split_args(source[opening + 1:matching(source, opening)])
+        coordinate_uses.extend(args[:3])
+    coordinate_text = " ".join(coordinate_uses)
+    loop_headers = " ".join(m.group(0) for m in LOOP_RE.finditer(source))
     for loop in LOOP_RE.finditer(source):
         opening = loop.end() - 1
         closing = matching(source, opening, "{", "}")
@@ -417,6 +428,11 @@ def validate_loop_mutations(source: str):
             if name in declared_before:
                 raise AnalysisError(
                     f"loop-carried assignment to {name} requires runtime-bounded analysis"
+                )
+            if re.search(rf"(?<![A-Za-z0-9_]){re.escape(name)}(?![A-Za-z0-9_])",
+                         coordinate_text + " " + loop_headers):
+                raise AnalysisError(
+                    f"loop-dependent coordinate/range variable {name} requires runtime-bounded analysis"
                 )
 
 
