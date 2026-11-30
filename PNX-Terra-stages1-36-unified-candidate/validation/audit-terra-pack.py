@@ -423,6 +423,10 @@ def main() -> int:
         "dynamic_block_state_expression_count": len(dynamic_block_sources),
         "dynamic_block_unknown_identifier_count": len(missing_dynamic_block_id),
         "unresolved_dynamic_block_expression_count": sum(len(lines) for lines in unresolved_dynamic_block_sources.values()),
+        "fantasy_unresolved_dynamic_block_expression_count": sum(
+            len(lines) for path, lines in unresolved_dynamic_block_sources.items()
+            if path.startswith("structures/fantasy/")
+        ),
         "block_state_property_subset_matches": len(subset_compatible),
         "block_state_unmatched_property_variants": len(unmatched_property_variants),
         "block_identifier_mismatches": len(missing_block_id),
