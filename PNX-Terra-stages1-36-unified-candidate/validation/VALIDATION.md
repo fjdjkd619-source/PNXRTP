@@ -91,3 +91,18 @@ Corrections made to reach this result:
 Latest Java 21 source-overlay test output: `Stage37WalRecoveryTest: PASS (36 assertions)`; `PlacementJournalEncodingLimitTest: PASS (6 assertions)`. All other core and adapter contract jobs in the workflow also passed.
 
 Still not certified: clean exact-ref Terra and PNX-Terra adapter patch application as one full chain, full Gradle builds of modified PNX/Terra/adapter, integrated JAR packaging, live server generation, crash/restart/replay tests, and long-duration memory/disk soak. WAL compaction/checkpointing and unbounded retained journal history remain open. Production gate remains BLOCKED.
+
+## R15 bounds-analyzer hardening — 2026-11-30
+
+A source review found that the loop-dependency identifier tokenizer in
+`tools/generate_bounds_profiles.py` used an over-escaped regular expression
+(`\\\\w*` in a raw string), which could prevent detection of loop-assigned variables
+used by later world-coordinate expressions. The tokenizer now uses the intended
+identifier pattern (`\\w*`). A regression case was added to
+`validation/test_bounds_expression_analyzer.py`: a variable assigned from a loop counter
+and then passed to `block(x, y, z, ...)` must fail closed with
+`loop-dependent coordinate/range variable`.
+
+The regression test has been added but **has not been executed**, in accordance with the
+current instruction to defer builds and tests until the content-completion threshold is
+reached. This is a source correction and test addition, not a validation PASS.
