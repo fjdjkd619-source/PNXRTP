@@ -19,6 +19,10 @@ palette:
   - << meta.yml:palette-bottom
 
 slant:
+  - threshold: 0.9
+    palette:
+      - BLOCK:minecraft:calcite: $meta.yml:top-y
+      - << meta.yml:palette-bottom
   - threshold: 0.8
     palette:
       - BLOCK:minecraft:stone: $meta.yml:top-y
@@ -33,6 +37,10 @@ slant:
       - << meta.yml:palette-bottom
 
 features:
+  preprocessors:
+    - TRAVERTINE_WATER
+  postprocessors:
+    - TRAVERTINE_WATERFALLS
   flora:
     - GRASS
   trees:
