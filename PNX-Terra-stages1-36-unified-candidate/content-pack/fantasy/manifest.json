@@ -1,6 +1,6 @@
 {
   "pack_id": "pnx-terra-fantasy-overlay",
-  "version": "0.9.10",
+  "version": "0.9.11",
   "base_pack": "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681",
   "terra_runtime": "6.6.1",
   "features": [
@@ -119,7 +119,7 @@
   "underground_generation": {
     "cave_carving": "Inherited from pinned BASE/CAVE carving and cave-carver pipeline.",
     "water": "Inherited UNDERGROUND_WATER_LAKES and UNDERGROUND_WATER_STREAMS from BASE.",
-    "fantasy_landmarks": "Dedicated crystal cave biome scopes crystal clusters, crypts, underground halls and a three-chamber catacomb complex to underground biome volumes; native lush-cave water pools, glow lichen, spore blossoms, glow berries and dripleaf features add underground vegetation and water pockets. Underground landmark locators sample twelve candidate heights and require a solid ceiling with open cave air beneath the anchor.",
+    "fantasy_landmarks": "Dedicated crystal cave biome scopes crystal clusters, crypts, underground halls and a three-chamber catacomb complex to underground biome volumes; native lush-cave water pools, glow lichen, spore blossoms, glow berries and dripleaf features add underground vegetation and water pockets. Crypts require five clear air blocks below the ceiling and a solid floor at -6; halls require four clear air blocks and a solid floor at -5; catacombs require six clear air blocks and a solid floor at -7. Each locator retains twelve candidate heights per distributor cell.",
     "runtime_status": "Configuration-level wiring only; cave biome distribution, carving, water flow and structure placement require PNX runtime sampling."
   },
   "settlement_generation": {
