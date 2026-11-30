@@ -60,10 +60,11 @@ PNX block type. The structure scripts therefore use
 `minecraft:iron_chain[axis=y]`, not an explicit `waterlogged=false` property.
 
 The pinned Bedrock mapping registry contains iron-chain states with both waterlogging
-values and the Y axis. The omitted waterlogging field is left to the PNX/default-state
-mapping path; the adapter must not attempt to set a property absent from the Java block
-type. This correction was applied to all three catacomb chains and all four watchtower
-chains.
+values and the Y axis, while the PNX Java block type exposes only the pillar-axis property.
+The scripts therefore leave waterlogging at the PNX block default rather than asking the
+adapter to set an unsupported Terra property. The exact runtime/default-state serialization
+still requires the deferred PNX runtime smoke. This correction was applied to all three
+catacomb chains and all four watchtower chains.
 
 ## Acceptance boundary
 
