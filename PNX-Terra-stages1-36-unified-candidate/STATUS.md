@@ -201,3 +201,9 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Added a regression test for schematic root write/read bounds and volume budgets.
 - Catalog generation now fails closed if any feature root has incomplete read or write bounds; this prevents invalid generated Java or silently omitted nested schematic read envelopes.
 - No build or test run was started.
+
+## Static bounds read-envelope gate — R15
+
+- Stage 50 now parses all six write bounds, six read bounds and three operation budgets for each of the 13 fantasy roots.
+- It requires read bounds to enclose the full write envelope and enforces positive write/read budgets within the runtime caps (2,000,000 writes, 2,000,000 reads, 128 entities).
+- The bounds generator's Sponge schematic profile was also corrected to emit a complete conservative read halo and a bounded read budget; a focused unit test was added. Neither tests nor builds have been run.
