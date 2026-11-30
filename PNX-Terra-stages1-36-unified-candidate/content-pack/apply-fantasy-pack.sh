@@ -109,7 +109,7 @@ done
 # continents and oceans, while the lower offset biases away from land.
 # Restore the known baseline scale and apply a cautious positive land bias.
 # This is a config correction, not a runtime-certified land/ocean percentage.
-python3 - "$TERRA_CONFIG/customization.yml" "$TERRA_CONFIG/R4-OVERLAY-APPLIED.txt" <<'PY'
+python3 - "$TERRA_CONFIG/customization.yml" "$TERRA_CONFIG/R5-OVERLAY-APPLIED.txt" <<'PY'
 from pathlib import Path
 import re
 import sys
