@@ -45,7 +45,9 @@
     "FANTASY_CRYSTAL_CAVES",
     "FANTASY_CANYONLANDS",
     "FANTASY_WHISPERING_PLAINS",
-    "FANTASY_WHISPERING_VALLEYS"
+    "FANTASY_WHISPERING_VALLEYS",
+    "FANTASY_MOSS_GROTTO",
+    "FANTASY_DEEPSLATE_ABYSS"
   ],
   "structure_scope": "All thirteen overlay structures have expanded literal TerraScript geometry; this remains a partial fantasy content pack and is not runtime-certified.",
   "features_note": "Biome-scoped fantasy features use moderated padded-grid spacing; floating-island placement ceiling is defined by the overlay at Y=280.",
@@ -114,12 +116,57 @@
       "palette": "Pinned ANCIENT_CAVES and ANCIENT_CAVES_DEEPSLATE palettes",
       "runtime_status": "Config-level biome and extrusion wiring only; Terra 6.6.1 / PNX 3.0.6 runtime selection and structure placement are not certified.",
       "placement": "Crypt, hall and catacomb locators each sample twelve candidate heights and require a solid cave ceiling at the anchor with air immediately below; their templates extend downward from that anchor. Configuration-level constraints only; runtime placement still requires sampling."
+    },
+    "FANTASY_MOSS_GROTTO": {
+      "inherits": [
+        "CAVE",
+        "BASE"
+      ],
+      "distribution": "Added with weight 1 to the pinned LAND_CAVES cellular replacement; uses the native lush-cave palette, pools, azalea landforms, moss and cave flora.",
+      "features": [
+        "LUSH_CAVE_WATER_POOLS",
+        "FANTASY_CRYSTAL_CLUSTERS",
+        "GREAT_AZALEA_TREES",
+        "LARGE_LEAF_VINES_UNDERGROUND",
+        "MOSS_CARPET",
+        "CAVE_GLOW_BERRIES",
+        "CAVE_SPORE_BLOSSOMS",
+        "SMALL_DRIPLEAF_CAVES",
+        "BIG_DRIPLEAF_CAVES",
+        "GRASS_CAVES",
+        "AZALEA_BLOCK",
+        "FLOWERING_AZALEA_BLOCK",
+        "FANTASY_UNDERGROUND_HALLS"
+      ],
+      "palette": "Pinned LUSH_CAVES and LUSH_CAVES_DEEPSLATE palettes",
+      "runtime_status": "Configuration-level cave extrusion and native feature wiring only; Terra 6.6.1 / PNX 3.0.6 runtime selection and placement are not certified."
+    },
+    "FANTASY_DEEPSLATE_ABYSS": {
+      "inherits": [
+        "CAVE",
+        "BASE"
+      ],
+      "distribution": "Added with weight 1 to the pinned LAND_CAVES cellular replacement; uses ancient-cave/deepslate palettes and rare fossil, suspicious-deposit and catacomb landmarks.",
+      "features": [
+        "ANCIENT_FLOWER_COVER",
+        "SUSPICIOUS_SAND_DEPOSITS",
+        "SUSPICIOUS_GRAVEL_DEPOSITS",
+        "TRIAL_RUIN_REMNANTS",
+        "SUSPICIOUS_SAND",
+        "SUSPICIOUS_GRAVEL",
+        "FANTASY_CRYSTAL_CLUSTERS",
+        "FOSSILS",
+        "FANTASY_UNDERGROUND_CRYPTS",
+        "FANTASY_UNDERGROUND_CATACOMBS"
+      ],
+      "palette": "Pinned ANCIENT_CAVES and ANCIENT_CAVES_DEEPSLATE palettes",
+      "runtime_status": "Configuration-level cave extrusion and native feature wiring only; Terra 6.6.1 / PNX 3.0.6 runtime selection and placement are not certified."
     }
   },
   "underground_generation": {
     "cave_carving": "Inherited from pinned BASE/CAVE carving and cave-carver pipeline.",
     "water": "Inherited UNDERGROUND_WATER_LAKES and UNDERGROUND_WATER_STREAMS from BASE.",
-    "fantasy_landmarks": "Dedicated crystal cave biome scopes crystal clusters, crypts, underground halls and a three-chamber catacomb complex to underground biome volumes; native lush-cave water pools, glow lichen, spore blossoms, glow berries and dripleaf features add underground vegetation and water pockets. Crypts require five clear air blocks below the ceiling and a solid floor at -6; halls require four clear air blocks and a solid floor at -5; catacombs require six clear air blocks and a solid floor at -7. Each locator retains twelve candidate heights per distributor cell.",
+    "fantasy_landmarks": "Dedicated crystal cave biome scopes crystal clusters, crypts, underground halls and a three-chamber catacomb complex to underground biome volumes; native lush-cave water pools, glow lichen, spore blossoms, glow berries and dripleaf features add underground vegetation and water pockets. Crypts require five clear air blocks below the ceiling and a solid floor at -6; halls require four clear air blocks and a solid floor at -5; catacombs require six clear air blocks and a solid floor at -7. Each locator retains twelve candidate heights per distributor cell. Two additional cave variants diversify the native cave extrusion: a lush moss grotto with azalea/vine/dripleaf ecology and a deep deepslate abyss with fossil and ancient-catacomb features.",
     "runtime_status": "Configuration-level wiring only; cave biome distribution, carving, water flow and structure placement require PNX runtime sampling."
   },
   "settlement_generation": {
