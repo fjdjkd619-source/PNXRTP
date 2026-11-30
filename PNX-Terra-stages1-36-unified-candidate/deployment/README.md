@@ -14,7 +14,7 @@ Run before starting PNX:
 bash deployment/configure-terra-world.sh --server-root /path/to/server --world world
 ```
 
-The script inspects `plugin.yml` inside the JAR to reject a wrong shaded artifact, verifies the adapter entry point/API and exact ConfigPack ID `OVERWORLD`, then sets generator `terra` for dimension 0 in `worlds/<world>/config.json`. It preserves the existing seed and other generator options and writes one backup before changing an existing config. Nether and End remain on their PNX generators.
+The script inspects `plugin.yml` inside the JAR to reject a wrong shaded artifact, verifies the adapter entry point/API and exact ConfigPack ID `OVERWORLD`, then sets generator `terra` for dimension 0 in `worlds/<world>/config.json`. It preserves the existing seed and all other generator options by default, applies a signed 64-bit seed only when `--seed` is explicitly supplied, and writes one backup before changing an existing config. Nether and End remain on their PNX generators.
 
 If the server uses a different default world folder, pass that folder name with `--world`.
 
