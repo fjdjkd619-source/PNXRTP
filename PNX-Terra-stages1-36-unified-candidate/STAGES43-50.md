@@ -4,7 +4,7 @@
 
 The latest recorded structure inventory before the catacomb, village and ancient-city additions reported 231 unique feature roots: 44 static profiles and 187 finite runtime-bounded profiles, with no enabled root assigned deny-all. That inventory must be regenerated after the three new roots are added; no updated inventory, bounds catalog, Stage 50 acceptance run, build, JAR, or runtime smoke is claimed here.
 
-**Stage 49 remains partial.** The current overlay includes twelve fantasy feature/structure roots, seven biome definitions, native cave flora/water pools, surface rivers and highland waterfall feature wiring. Full world coverage remains incomplete: broad settlements and road networks, varied large-scale ancient cities/temples, diverse cave networks, verified transitions, realized land/ocean ratios, deterministic placement sampling, and full 231+ root compatibility evidence still require work.
+**Stage 49 remains partial.** The current overlay includes twelve fantasy feature/structure roots, seven biome definitions, native cave flora/water pools, surface rivers and highland waterfall feature wiring. Full world coverage remains incomplete: connected regional settlement/road networks, more varied large-scale ancient cities/temples, diverse cave networks, verified transitions, realized land/ocean ratios, deterministic placement sampling, and full post-overlay root compatibility evidence still require work.
 
 **Stage 50 is present on R15 but not executed.** Its acceptance harness was updated to account for all twelve fantasy roots, all seven biomes, cave extrusion and cave-ceiling locator constraints. It still requires a regenerated ConfigPack inventory/bounds catalog and later acceptance execution. Build and tests remain intentionally deferred until the requested content-completion threshold is reached.
 
@@ -88,10 +88,10 @@ The release gate remains **BLOCKED**. Do not deploy until the exact current comm
 - `PNXServerWorld.beginPlacement` rejects roots without an admitted profile before opening the placement transaction/journal ticket.
 - `BoundsCatalogValidator` rejects wildcard dependencies and unverified fallback evidence in the verified profile set.
 - The pinned audit snapshot records 231 unique feature roots, 44 statically bounded profiles and 187 finite runtime-bounded profiles. Unknown IDs outside that inventory remain deny-all.
-- The 231-root count predates the newly added `FANTASY_UNDERGROUND_CATACOMBS` root. Re-run the inventory and bounds generator after the overlay is applied before treating the catalog as current.
+- The 231-root count predates the newly added `FANTASY_UNDERGROUND_CATACOMBS`, `FANTASY_VILLAGES` and `FANTASY_ANCIENT_CITIES` roots. Re-run the inventory and bounds generator after the overlay is applied before treating the catalog as current.
 - Runtime-bounded profiles are guarded by finite read/write envelopes and operation budgets; they are not static proofs and do not guarantee successful placement.
 
-Still open: regenerate the catalog for the current ten-root fantasy overlay; review any new unmatched/dynamic IDs; validate PNX mappings for the complete current pack; run startup/runtime diagnostics. Stage 48 must not be called fully certified until those steps are complete.
+Still open: regenerate the catalog for the current twelve-root fantasy overlay; review any new unmatched/dynamic IDs; validate PNX mappings for the complete current pack; run startup/runtime diagnostics. Stage 48 must not be called fully certified until those steps are complete.
 
 Acceptance: every enabled root has a static proof or an explicitly finite runtime guard; all other roots remain excluded; aliases and dynamic state expressions are checked against pinned registries.
 
@@ -128,17 +128,17 @@ Acceptance: the complete content pack loads through pinned Terra 6.6.1; every en
 **Harness updated on R15; execution remains deferred.**
 
 The current `validation/run-stage50-acceptance.sh` includes:
-- Manifest checks for all ten fantasy feature/structure roots and seven biome definitions.
+- Manifest checks for all twelve fantasy feature/structure roots and seven biome definitions.
 - Surface climate distribution and dedicated `LAND_CAVES` extrusion checks.
 - Cave landmark ceiling-anchor and twelve-candidate sampling checks.
 - ConfigPack inventory and bounds-catalog coverage checks.
 - PNX block-state/Sponge schematic compatibility checks.
 - Exact Stage 37–42 patch application checks and Java 21 core/adapter contract suites.
 
-The workflow files are manual-dispatch workflows. They have not been launched for the current post-catacomb source. The build workflow migrates the pinned Terra 6.6.1 ConfigPack, applies the fantasy overlay, regenerates the inventory/bounds catalog, applies the PNX/Terra/adapter source overlays, and then performs build/acceptance/runtime steps. Do not trigger it until the content-completion threshold is reached.
+The workflow files are manual-dispatch workflows. They have not been launched for the current post-catacomb/village/ancient-city source. The build workflow migrates the pinned Terra 6.6.1 ConfigPack, applies the fantasy overlay, regenerates the inventory/bounds catalog, applies the PNX/Terra/adapter source overlays, and then performs build/acceptance/runtime steps. Do not trigger it until the content-completion threshold is reached.
 
 Remaining Stage 50 work:
-- Regenerate and review the current inventory and bounds catalog, including the catacomb root.
+- Regenerate and review the current inventory and bounds catalog, including the catacomb, village and ancient-city roots.
 - Complete content scope and static compatibility review.
 - Run the full acceptance suite after the content gate.
 - Produce adapter, Terra, PNX and required dependency JARs plus the complete ConfigPack, manifest and SHA-256 inventory.
