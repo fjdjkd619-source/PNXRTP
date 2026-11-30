@@ -1,0 +1,38 @@
+id: CRYSTAL_HIGHLANDS_MEDITERRANEAN
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_TEMPERATE_MEDITERRANEAN
+  - EQ_MOUNTAINS
+  - CARVING_LAND
+  - BASE
+color: $biomes/colors.yml:CRYSTAL_HIGHLANDS_MEDITERRANEAN
+
+tags:
+  - LAND_CAVES
+  - USE_RIVER
+
+vanilla: minecraft:stony_peaks
+
+palette:
+  - GRASS: $meta.yml:top-y
+  - TUFF_STONE: $meta.yml:top-y - 1
+  - << meta.yml:palette-bottom
+
+slant:
+  - threshold: 0.75
+    palette:
+      - BLOCK:minecraft:stone: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+  - threshold: 0.35
+    palette:
+      - TUFF_STONE: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+
+features:
+  landforms:
+    - SMALL_MOSSY_BOULDER_PATCHES
+    - MOSSY_BOULDERS
+  flora:
+    - GRASS
+  trees:
+    - SPARSE_OAK_TREES
