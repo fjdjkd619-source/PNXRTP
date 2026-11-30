@@ -38,9 +38,9 @@ path = Path(sys.argv[1])
 if not path.is_file():
     raise SystemExit(f"Missing generated Origen bounds catalog: {path}")
 source = path.read_text(encoding="utf-8")
-if re.search(r"private static final Map<String, ScriptBoundsProfile> PROFILES = Map\\.of\\(\\);", source):
+if re.search(r"private static final Map<String, ScriptBoundsProfile> PROFILES = Map\.of\(\);", source):
     raise SystemExit("OrigenBoundsCatalog is the deny-all placeholder; generate it from the migrated ConfigPack before applying patches")
-entries = re.findall(r'Map\\.entry\\("([^"]+)", profile\\("\\1",', source)
+entries = re.findall(r'Map\.entry\("([^"]+)", profile\("\1",', source)
 required = {
     "fantasy_ancient_city", "fantasy_ancient_sanctuary", "fantasy_castle_keep",
     "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
