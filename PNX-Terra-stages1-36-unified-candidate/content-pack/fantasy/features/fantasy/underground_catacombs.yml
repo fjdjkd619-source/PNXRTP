@@ -3,8 +3,8 @@ type: FEATURE
 
 distributor:
   type: PADDED_GRID
-  width: 768
-  padding: 192
+  width: 512
+  padding: 128
   salt: 48109
 
 # Solid ceiling anchor with cave air below; the structure builds downward.
