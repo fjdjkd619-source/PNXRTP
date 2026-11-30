@@ -115,9 +115,11 @@ final class PNXDelegateContractTest {
     if(changed.has(incompatible))throw new AssertionError("incompatible value schema was accepted");
     Chunk chunk=new Chunk(); chunk.state=new State("y",axis);
     final class RecordingWorld implements ServerWorld {
-      int writes; int reads; boolean physics; BlockState written; BlockState read=new PNXBlockStateDelegate(chunk.state);
-      public void setBlockState(int x,int y,int z,BlockState s,boolean p){writes++;written=s;physics=p;}
-      public BlockState getBlockState(int x,int y,int z){reads++;return read;}
+      int writes; int reads; boolean physics;
+      com.dfsek.terra.api.block.state.BlockState written;
+      com.dfsek.terra.api.block.state.BlockState read=new PNXBlockStateDelegate(chunk.state);
+      public void setBlockState(int x,int y,int z,com.dfsek.terra.api.block.state.BlockState s,boolean p){writes++;written=s;physics=p;}
+      public com.dfsek.terra.api.block.state.BlockState getBlockState(int x,int y,int z){reads++;return read;}
     }
     RecordingWorld world=new RecordingWorld();
     PNXChunkDelegate delegate=new PNXChunkDelegate(world,chunk);
