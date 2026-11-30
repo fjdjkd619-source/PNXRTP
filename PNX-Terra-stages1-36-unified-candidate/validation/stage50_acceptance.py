@@ -168,6 +168,21 @@ def main() -> None:
         require(bucket_match is not None and
                 re.search(r"(?m)^        - FANTASY_WHISPERING_PLAINS: 1$", bucket_match.group(1)) is not None,
                 f"FANTASY_WHISPERING_PLAINS: flat elevation climate bucket {bucket} missing")
+    for bucket in ("temperate-hot", "temperate-warm"):
+        bucket_match = re.search(
+            rf"(?m)^      {re.escape(bucket)}:\\n((?:        - [^\\n]+\\n)+)",
+            climate_text,
+        )
+        require(bucket_match is not None and
+                re.search(r"(?m)^        - ENCHANTED_GROVE_SUBTROPICAL: 1$", bucket_match.group(1)) is not None,
+                f"ENCHANTED_GROVE_SUBTROPICAL: suitable climate bucket {bucket} missing")
+    cold_bucket = re.search(
+        r"(?m)^      temperate-cold:\\n((?:        - [^\\n]+\\n)+)",
+        climate_text,
+    )
+    require(cold_bucket is not None and
+            re.search(r"(?m)^        - ENCHANTED_GROVE_SUBTROPICAL:", cold_bucket.group(1)) is None,
+            "ENCHANTED_GROVE_SUBTROPICAL must not be assigned to the cold temperate bucket")
     cave_extrusion = (config / "biome-distribution" / "extrusions" / "add_cave_biomes.yml").read_text(encoding="utf-8")
     land_caves_match = re.search(
         r"(?ms)^  - type: REPLACE\n(?:(?!^  - type: REPLACE\n).)*?^    from: LAND_CAVES\n"
