@@ -1,4 +1,4 @@
-// Expanded underground crypt: vaulted 21x17 main hall, side burial chambers, central altar and crystal niche.
+// Expanded underground crypt: vaulted main hall, two connected side burial chambers, central altar and crystal niche. Two-block-high, three-wide doorways link the chambers.
 block(-10, -6, -8, "minecraft:deepslate_bricks");
 block(-10, 2, -8, "minecraft:deepslate_tiles");
 block(-10, -6, -7, "minecraft:deepslate_bricks");
