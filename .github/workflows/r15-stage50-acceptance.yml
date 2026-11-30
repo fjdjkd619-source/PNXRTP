@@ -114,5 +114,9 @@ jobs:
             ${{ runner.temp }}/stage50-acceptance.json
             ${{ runner.temp }}/stage50-acceptance.log
             ${{ runner.temp }}/bounds-profile-summary.json
+            ${{ runner.temp }}/OrigenBoundsCatalog.java
+            ${{ runner.temp }}/terra-configpack-inventory.json
+            ${{ runner.temp }}/terra-r4-migration.json
+            ${{ runner.temp }}/terra-r4-migration.log
           if-no-files-found: ignore
           retention-days: 14
