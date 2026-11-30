@@ -9,10 +9,14 @@ import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
 import org.powernukkitx.terra.crosschunk.runtime.PnxLevelExecutor;
 
 import java.io.IOException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.util.concurrent.CompletableFuture;
 
 /** PNX-facing async two-phase finalization. No blocking wait and no force-loading. */
 public final class PnxCrossChunkFinalizer {
+    private static final Logger LOGGER = LoggerFactory.getLogger(PnxCrossChunkFinalizer.class);
+
     private PnxCrossChunkFinalizer() {}
 
     public static CompletableFuture<Void> applyTarget(PnxGenerationJournalRuntime runtime, Level level, IChunk generatingChunk) {
@@ -22,7 +26,10 @@ public final class PnxCrossChunkFinalizer {
                 PnxLevelExecutor.forLevel(level));
         return coordinator.prepare(target, runtime.activateTarget(target),
                         () -> loadedHandle(level, target, generatingChunk))
-                .thenAccept(prepared -> runtime.putPendingFinalization(target, prepared));
+                .thenAccept(prepared -> {
+                    runtime.putPendingFinalization(target, prepared);
+                    LOGGER.info("[PNX-Terra] Cross-chunk target prepared chunk={}", target);
+                });
     }
 
     public static void persistTarget(PnxGenerationJournalRuntime runtime, Level level, IChunk generatingChunk) throws IOException {
@@ -32,6 +39,7 @@ public final class PnxCrossChunkFinalizer {
         ChunkFinalizationCoordinator<PnxChunkHandle> coordinator = new ChunkFinalizationCoordinator<>(
                 runtime.worldKey(), runtime.journal(), Runnable::run);
         coordinator.persist(prepared, () -> loadedHandle(level, target, generatingChunk));
+        LOGGER.info("[PNX-Terra] Cross-chunk target persisted chunk={}", target);
     }
 
     private static PnxChunkHandle loadedHandle(Level level, ChunkPos target, IChunk expected) {
