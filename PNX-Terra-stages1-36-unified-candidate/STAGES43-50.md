@@ -105,7 +105,7 @@ Acceptance: every enabled root has a static proof or an explicitly finite runtim
 
 **Partial content slice committed; full world catalog and runtime loading remain open.**
 
-The current manifest v0.9.10 contains thirteen feature families:
+The current manifest v0.9.13 contains thirteen feature families:
 - Floating rock islands and crystal clusters.
 - Ruined watchtowers and castle keeps.
 - Timber homesteads and ancient sanctuaries.
