@@ -377,8 +377,8 @@ public class PNXServerWorld implements ServerWorld {
                 // mutate/load an unrelated chunk.
                 long misses = unavailableTerrainReads.incrementAndGet();
                 if (misses <= 8 || (misses & (misses - 1)) == 0) {
-                    log.warn("[PNX-Terra] Terrain scan skipped unavailable neighbor block ({}, {}, {}) chunk=({}, {}) center=({}, {}) misses={}",
-                            x, y, z, x >> 4, z >> 4, level.getLevel().getChunkX(), level.getLevel().getChunkZ(), misses);
+                    log.warn("[PNX-Terra] Terrain scan skipped unavailable neighbor block ({}, {}, {}) chunk=({}, {}) misses={}",
+                            x, y, z, x >> 4, z >> 4, misses);
                 }
                 return PNXAdapter.adapt(BlockAir.STATE);
             }
