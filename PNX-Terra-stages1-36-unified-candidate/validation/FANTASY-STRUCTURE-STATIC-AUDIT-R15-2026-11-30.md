@@ -96,7 +96,7 @@ The scripts were additionally grouped by local `(x,y,z)` coordinate. Most struct
 | fantasy_lake | 241 | 233 | 8 | 8 | 0 |
 | fantasy_underground_catacombs | 2,401 | 2,357 | 42 | 12 | 30 |
 | fantasy_village | 1,591 | 1,417 | 174 | 165 | 9 |
-| Other nine structures | 21,854 | 21,854 | 0 | 0 | 0 |
+| Other nine structures | 21,858 | 21,858 | 0 | 0 | 0 |
 | **All thirteen structures** | **29,099** | **28,544** | **537** | **498** | **39** |
 
 Repeated writes are not automatically errors: the listed overlays are deliberate construction layers, and the final block at a coordinate depends on TerraScript execution order. This audit records and locks the current profile; it does not certify the adapter's runtime write ordering.
@@ -129,3 +129,8 @@ The bounds generator previously emitted a complete write envelope but an empty r
 ## Static bounds profile read-envelope acceptance
 
 The Stage 50 acceptance gate now parses all 15 numeric profile fields for each of the 13 custom fantasy structure roots: six write-bound coordinates, six read-bound coordinates, and write/read/entity budgets. It rejects missing or malformed read envelopes, any read envelope that fails to enclose the full write envelope, non-positive write/read budgets, negative entity budgets, or budgets above the runtime guard caps (2,000,000 block writes, 2,000,000 block reads, 128 entity spawns). This closes a gap where the audit previously checked only write bounds while leaving the generated read envelope and operation ceilings unvalidated at the content acceptance boundary.
+
+
+## Homestead interior lighting
+
+The homestead script now places four lanterns at local coordinates (-2,5,-2), (2,5,-2), (-2,5,2) and (2,5,2). Each lantern is directly below an existing spruce-plank ceiling block at Y=6; no bounds expansion or coordinate overlap is introduced. Stage 50 checks that all four lanterns remain the final writes at their coordinates and that each ceiling support remains spruce planks. The static aggregate increases to 29,103 literal block calls and 28,548 unique coordinates; repeated-coordinate totals are unchanged. This is a source-level geometry check, not a lighting-engine/runtime certification.
