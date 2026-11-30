@@ -38,53 +38,107 @@ unzip -p "$SERVER_JAR" META-INF/MANIFEST.MF | grep -Fq 'Main-Class: org.powernuk
   exit 2
 }
 
-FEATURES=(
-  FANTASY_FLOATING_ISLANDS
-  FANTASY_CRYSTAL_CLUSTERS
-  FANTASY_RUINED_WATCHTOWERS
-  FANTASY_CASTLE_KEEPS
-  FANTASY_HOMESTEADS
-  FANTASY_UNDERGROUND_CRYPTS
-  FANTASY_ANCIENT_SANCTUARIES
-  FANTASY_WATER_BRIDGES
-  FANTASY_UNDERGROUND_HALLS
+FEATURE_FILES=(
+  ancient_cities.yml
+  ancient_sanctuaries.yml
+  castle_keeps.yml
+  crystal_clusters.yml
+  floating_islands.yml
+  homesteads.yml
+  lakes.yml
+  ruined_watchtowers.yml
+  underground_crypts.yml
+  underground_halls.yml
+  underground_catacombs.yml
+  villages.yml
+  water_bridges.yml
 )
-BASE_BIOME="$CONFIG_PACK/biomes/abstract/base.yml"
-[[ -f "$BASE_BIOME" ]] || { echo "ConfigPack base biome is missing" >&2; exit 1; }
-for feature in "${FEATURES[@]}"; do
-  grep -Fq -- "- $feature" "$BASE_BIOME" || {
-    echo "Fantasy feature is not wired into the active base biome: $feature" >&2
+STRUCTURE_FILES=(
+  fantasy_ancient_city.tesf
+  fantasy_ancient_sanctuary.tesf
+  fantasy_castle_keep.tesf
+  fantasy_crystal_cluster.tesf
+  fantasy_floating_island.tesf
+  fantasy_homestead.tesf
+  fantasy_lake.tesf
+  fantasy_ruined_watchtower.tesf
+  fantasy_underground_crypt.tesf
+  fantasy_underground_hall.tesf
+  fantasy_underground_catacombs.tesf
+  fantasy_village.tesf
+  fantasy_water_bridge.tesf
+)
+for feature_file in "${FEATURE_FILES[@]}"; do
+  [[ -s "$CONFIG_PACK/features/fantasy/$feature_file" ]] || {
+    echo "Fantasy feature definition is missing: $feature_file" >&2
+    exit 1
+  }
+  grep -Eq '^id: FANTASY_[A-Z0-9_]+' "$CONFIG_PACK/features/fantasy/$feature_file" || {
+    echo "Fantasy feature has no valid Terra ID: $feature_file" >&2
     exit 1
   }
 done
 
-FANTASY_BIOMES=(
-  CRYSTAL_HIGHLANDS
-  ENCHANTED_GROVE
-  ANCIENT_HIGHLANDS
-)
-FANTASY_BIOME_DIR="$CONFIG_PACK/biomes/land/temperate/oceanic/fantasy"
-for biome in "${FANTASY_BIOMES[@]}"; do
-  grep -R -Fq "id: $biome" "$FANTASY_BIOME_DIR" || {
-    echo "Fantasy biome definition is missing: $biome" >&2
-    exit 1
-  }
-  grep -Fq "$biome:" "$CONFIG_PACK/biomes/colors.yml" || {
-    echo "Fantasy biome color is missing: $biome" >&2
-    exit 1
-  }
-  grep -Fq -- "- $biome: 1" "$CONFIG_PACK/biome-distribution/stages/set_biomes_in_climates.yml" || {
-    echo "Fantasy biome is not connected to climate distribution: $biome" >&2
+for structure_file in "${STRUCTURE_FILES[@]}"; do
+  [[ -s "$CONFIG_PACK/structures/fantasy/$structure_file" ]] || {
+    echo "Fantasy structure script is missing: $structure_file" >&2
     exit 1
   }
 done
+
+BIOME_DISTRIBUTION="$CONFIG_PACK/biome-distribution/stages/set_biomes_in_climates.yml"
+CAVE_EXTRUSION="$CONFIG_PACK/biome-distribution/extrusions/add_cave_biomes.yml"
+COLOR_FILE="$CONFIG_PACK/biomes/colors.yml"
+FANTASY_BIOMES=(
+  "CRYSTAL_HIGHLANDS|$CONFIG_PACK/biomes/land/temperate/oceanic/fantasy"
+  "ENCHANTED_GROVE|$CONFIG_PACK/biomes/land/temperate/oceanic/fantasy"
+  "ANCIENT_HIGHLANDS|$CONFIG_PACK/biomes/land/temperate/oceanic/fantasy"
+  "FANTASY_WHISPERING_PLAINS|$CONFIG_PACK/biomes/land/temperate/oceanic/fantasy"
+  "FANTASY_WHISPERING_VALLEYS|$CONFIG_PACK/biomes/land/temperate/oceanic/fantasy"
+  "CRYSTAL_HIGHLANDS_MEDITERRANEAN|$CONFIG_PACK/biomes/land/temperate/mediterranean/fantasy"
+  "ANCIENT_HIGHLANDS_MEDITERRANEAN|$CONFIG_PACK/biomes/land/temperate/mediterranean/fantasy"
+  "FANTASY_CANYONLANDS|$CONFIG_PACK/biomes/land/temperate/mediterranean/fantasy"
+  "ENCHANTED_GROVE_SUBTROPICAL|$CONFIG_PACK/biomes/land/temperate/subtropical_humid/fantasy"
+  "FANTASY_CRYSTAL_CAVES|$CONFIG_PACK/biomes/cave/fantasy"
+)
+surface_biome_count=0
+for entry in "${FANTASY_BIOMES[@]}"; do
+  biome="${entry%%|*}"
+  directory="${entry#*|}"
+  biome_file="$(grep -rl -F "id: $biome" "$directory" --include='*.yml' | head -n 1 || true)"
+  [[ -n "$biome_file" ]] || {
+    echo "Fantasy biome definition is missing: $biome" >&2
+    exit 1
+  }
+  grep -Fq "$biome:" "$COLOR_FILE" || {
+    echo "Fantasy biome color is missing: $biome" >&2
+    exit 1
+  }
+  if [[ "$biome" == "FANTASY_CRYSTAL_CAVES" ]]; then
+    grep -Fq -- "- FANTASY_CRYSTAL_CAVES: 1" "$CAVE_EXTRUSION" || {
+      echo "Fantasy crystal caves are not registered in LAND_CAVES extrusion" >&2
+      exit 1
+    }
+  else
+    grep -Fq -- "- $biome: 1" "$BIOME_DISTRIBUTION" || {
+      echo "Fantasy surface biome is not connected to climate distribution: $biome" >&2
+      exit 1
+    }
+    ((surface_biome_count+=1))
+  fi
+done
+
 structure_count="$(find "$CONFIG_PACK/structures/fantasy" -maxdepth 1 -type f -name '*.tesf' | wc -l | tr -d ' ')"
-[[ "$structure_count" -ge 9 ]] || {
-  echo "Expected 9 fantasy structure scripts in ConfigPack, found $structure_count" >&2
+[[ "$structure_count" -ge "${#STRUCTURE_FILES[@]}" ]] || {
+  echo "Expected at least ${#STRUCTURE_FILES[@]} fantasy structure scripts, found $structure_count" >&2
   exit 1
 }
-grep -Eq '^continental-offset:[[:space:]]*0\.15([[:space:]]|$)' "$CONFIG_PACK/customization.yml" || {
-  echo "R4 continental-offset tuning is missing" >&2
+grep -Eq '^continental-offset:[[:space:]]*0\.35([[:space:]]|$)' "$CONFIG_PACK/customization.yml" || {
+  echo "R5 continental rebalance (continental-offset=0.35) is missing" >&2
+  exit 1
+}
+if grep -Eq '^    - FANTASY_' "$CONFIG_PACK/biomes/abstract/base.yml"; then
+  echo "Fantasy features must remain biome-scoped, not globally enabled through BASE" >&2
   exit 1
 }
 
@@ -204,8 +258,8 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "script_files_present_in_pack": $structure_count,
   "script_load_errors_observed": false,
   "script_execution_scope": "runtime log contains no observed TerraScript load errors; successful parsing and execution of every script are not independently instrumented",
-  "fantasy_feature_definitions_wired": ${#FEATURES[@]},
-  "fantasy_biome_definitions_wired": ${#FANTASY_BIOMES[@]},
+  "fantasy_feature_definitions_wired": ${#FEATURE_FILES[@]},
+  "fantasy_biome_definitions_wired": ${#FANTASY_BIOMES[@]},\n  "surface_biome_definitions_wired": $surface_biome_count,
   "fantasy_structure_scripts_loaded_in_pack": $structure_count,
   "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
 }
