@@ -132,7 +132,7 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
         int[][] offsets = {{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, 1, 0}, {0, -1, 0}};
         for (int[] offset : offsets) {
             int neighbourY = y + offset[1];
-            if (neighbourY < minHeight || neighbourY >= maxHeight) continue;
+            if (neighbourY < minHeight || neighbourY > maxHeight) continue;
             int neighbourX = x + offset[0];
             int neighbourZ = z + offset[2];
             ChunkPos neighbour = ChunkPos.fromBlock(neighbourX, neighbourZ);
