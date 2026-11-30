@@ -415,7 +415,7 @@ def validate_loop_mutations(source: str):
 def iter_calls(source: str):
     """Yield function name and balanced argument text, respecting nested calls/strings."""
     i = 0
-    name_re = re.compile(r"\b(block|debugBlock|getBlock|structure|entity|loot|pull|spawnEntity|spawn_entity)\s*\(")
+    name_re = re.compile(r"\b(block|debugBlock|getBlock|check|structure|entity|loot|pull|spawnEntity|spawn_entity)\s*\(")
     while True:
         m = name_re.search(source, i)
         if not m:
@@ -473,7 +473,10 @@ def static_script(script_id: str, files: dict[str, Path], stack=(), schematics=N
             reads.include(point)  # Terra BlockFunction reads the old block before staging a write.
             write_count += multiplier
             read_count += multiplier
-        elif fn == "getBlock":
+        elif fn in ("getBlock", "check"):
+            # TerraScript check(x, y, z, blockState) performs a real world read.
+            # Omitting it under-bounds common vanilla helpers such as glow_berries,
+            # whose support check can probe one block below their write envelope.
             reads.include(point)
             read_count += multiplier
         elif fn == "loot":
