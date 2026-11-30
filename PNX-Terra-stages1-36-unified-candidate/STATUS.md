@@ -211,7 +211,7 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 
 ## Homestead interior lighting — R15
 
-- Added four suspended lanterns to the main room, each directly below an existing spruce-plank ceiling block.
-- Stage 50 now checks all four final lantern placements and their ceiling supports; the structure bounds and duplicate-write profile are unchanged.
+- Added four standing lanterns to the main room, each directly above an existing cobblestone floor block.
+- Stage 50 now checks all four final lantern placements and their cobblestone floor supports; the structure bounds and duplicate-write profile are unchanged.
 - Manifest updated to 0.9.19. Static totals are 29,103 literal block calls and 28,548 unique coordinates (537 repeated coordinates: 498 conflicting and 39 identical).
 - No tests, Stage 50 acceptance, build, ConfigPack migration or runtime generation check was run.
