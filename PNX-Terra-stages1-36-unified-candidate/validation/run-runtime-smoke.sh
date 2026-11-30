@@ -57,6 +57,27 @@ for feature in "${FEATURES[@]}"; do
     exit 1
   }
 done
+
+FANTASY_BIOMES=(
+  CRYSTAL_HIGHLANDS
+  ENCHANTED_GROVE
+  ANCIENT_HIGHLANDS
+)
+FANTASY_BIOME_DIR="$CONFIG_PACK/biomes/land/temperate/oceanic/fantasy"
+for biome in "${FANTASY_BIOMES[@]}"; do
+  grep -R -Fq "id: $biome" "$FANTASY_BIOME_DIR" || {
+    echo "Fantasy biome definition is missing: $biome" >&2
+    exit 1
+  }
+  grep -Fq "$biome:" "$CONFIG_PACK/biomes/colors.yml" || {
+    echo "Fantasy biome color is missing: $biome" >&2
+    exit 1
+  }
+  grep -Fq -- "- $biome: 1" "$CONFIG_PACK/biome-distribution/stages/set_biomes_in_climates.yml" || {
+    echo "Fantasy biome is not connected to climate distribution: $biome" >&2
+    exit 1
+  }
+done
 structure_count="$(find "$CONFIG_PACK/structures/fantasy" -maxdepth 1 -type f -name '*.tesf' | wc -l | tr -d ' ')"
 [[ "$structure_count" -ge 9 ]] || {
   echo "Expected 9 fantasy structure scripts in ConfigPack, found $structure_count" >&2
@@ -183,6 +204,7 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "script_load_errors_observed": false,
   "script_execution_scope": "runtime log contains no observed TerraScript load errors; successful parsing and execution of every script are not independently instrumented",
   "fantasy_feature_definitions_wired": ${#FEATURES[@]},
+  "fantasy_biome_definitions_wired": ${#FANTASY_BIOMES[@]},
   "fantasy_structure_scripts_loaded_in_pack": $structure_count,
   "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
 }

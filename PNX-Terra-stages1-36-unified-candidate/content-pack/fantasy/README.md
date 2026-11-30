@@ -28,4 +28,4 @@ Run `content-pack/apply-fantasy-pack.sh --terra-config PATH` from the candidate 
 
 ## Remaining Stage 49 content
 
-This remains a partial content pack, not a completed world generator. Still outstanding: connected village/road networks, waterfalls, large natural cave systems, flowing underground rivers/lakes, ancient cities, broad temple complexes, biome-specific landmark rules, terrain/continent balance and rare landmark combinations. The pack must be loaded in the pinned Terra runtime and checked across representative seeds before it can be considered complete.
+This remains a partial content pack, not a completed world generator. Still outstanding: connected village/road networks, biome-specific waterfall placement, stronger natural cave-system variety, flowing underground rivers/lakes, ancient cities, broad temple complexes, biome-specific landmark rules, terrain/continent balance and rare landmark combinations. The pack must be loaded in the pinned Terra runtime and checked across representative seeds before it can be considered complete.
