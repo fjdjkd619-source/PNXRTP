@@ -18,7 +18,7 @@ execution.
 | Measure | Result |
 |---|---:|
 | Fantasy structure scripts inspected | 13 |
-| Literal `block(x,y,z,id)` calls | 27,848 |
+| Literal `block(x,y,z,id)` calls | 27,980 |
 | Calls with non-literal coordinates or block IDs | 0 |
 | Unique literal block-state strings | 64 |
 | Exact state-key matches in pinned PNX registry | 33 |
@@ -34,7 +34,8 @@ property that the PNX Java block type does not expose.
 ## Per-structure literal placement envelopes
 
 Bounds below are local script coordinates, inclusive. They are derived from literal
-coordinates in `block(...)` calls only.
+coordinates in `block(...)` calls only. The village entry includes four newly added
+three-block-wide gravel approach roads extending from the hamlet perimeter.
 
 | Structure | Block calls | X | Y | Z |
 |---|---:|---:|---:|---:|
@@ -49,7 +50,7 @@ coordinates in `block(...)` calls only.
 | fantasy_underground_crypt | 2,025 | -18..18 | -6..2 | -8..8 |
 | fantasy_underground_hall | 1,780 | -12..12 | -5..5 | -8..8 |
 | fantasy_underground_catacombs | 2,049 | -14..14 | -7..0 | -9..9 |
-| fantasy_village | 1,459 | -19..19 | 0..6 | -18..18 |
+| fantasy_village | 1,591 | -30..30 | 0..6 | -30..30 |
 | fantasy_water_bridge | 1,490 | -18..18 | -8..2 | -4..4 |
 
 ## Corrected PNX chain-state compatibility
