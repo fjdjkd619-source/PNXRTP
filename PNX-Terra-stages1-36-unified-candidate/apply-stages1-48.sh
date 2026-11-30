@@ -51,6 +51,11 @@ required = {
 missing = sorted(required - set(entries))
 if missing:
     raise SystemExit("Generated Origen catalog is missing fantasy roots: " + ", ".join(missing))
+for structure_id in sorted(required):
+    entry = next((line for line in source.splitlines()
+                  if f'Map.entry("{structure_id}", profile("{structure_id}",' in line), None)
+    if entry is None or "generated static interval proof" not in entry:
+        raise SystemExit(f"{structure_id} lacks a generated static interval proof; refusing to build")
 if "UNVERIFIED_DENY_ALL; unknown structure id" not in source:
     raise SystemExit("Origen catalog is missing the required unknown-ID deny-all fallback")
 if 'Map.entry("<unverified-deny-all>"' in source:
