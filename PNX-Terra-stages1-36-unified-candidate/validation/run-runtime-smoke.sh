@@ -303,6 +303,15 @@ terrain_land_percent="$(sed -n 's/.*landPercent=\([0-9.]*\).*/\1/p' <<<"$terrain
   echo "Generated terrain-column sample is incomplete: $terrain_line" >&2
   exit 1
 }
+awk -v columns="$terrain_column_count" -v land="$terrain_land_count" \
+    -v ocean="$terrain_ocean_count" -v percent="$terrain_land_percent" 'BEGIN {
+  if (columns <= 0 || land < 0 || ocean < 0 || land + ocean != columns) exit 1
+  calculated = 100.0 * land / columns
+  if (percent < calculated - 0.02 || percent > calculated + 0.02) exit 1
+}' || {
+  echo "Generated terrain-column counts or land percentage are inconsistent: $terrain_line" >&2
+  exit 1
+}
 
 # Population is not the end of the generation transaction: cross-chunk WAL
 # projections must be applied and the target chunk durably persisted afterwards.
@@ -385,6 +394,7 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
     "fantasy_biome_sample_count": $fantasy_biome_count,
     "biome_provider_sample_passed": true,
     "terrain_column_blocks_validated": false,
+    "scope_note": "biome-provider sampling only; actual generated blocks are reported separately below",
     "method": "4096 biome-provider samples at Y=64 over a 32768x32768 block grid"
   },
   "generated_terrain_column_sample": {
