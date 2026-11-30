@@ -522,6 +522,13 @@ def main() -> None:
                 }
                 require(not (doorway_cells & placed_coordinates),
                         f"fantasy_underground_catacombs: chamber connector at x={doorway_x} is obstructed")
+                partition_wall_cells = {
+                    (doorway_x, y, z)
+                    for y in range(-1, -7, -1)
+                    for z in (*range(-9, -1), *range(2, 10))
+                }
+                require(partition_wall_cells.issubset(placed_coordinates),
+                        f"fantasy_underground_catacombs: chamber partition at x={doorway_x} is incomplete")
         if structure_id == "fantasy_village":
             gravel_cells = {
                 tuple(int(value) for value in match.groups())
