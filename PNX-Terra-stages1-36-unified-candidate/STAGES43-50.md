@@ -200,3 +200,7 @@ Catacombs, underground halls and crypts now have four cardinal three-wide entran
 ## Surface structure footing suitability
 
 Seven surface structure features now require support in all four cardinal neighboring columns at the surface anchor elevation: villages, castle keeps, homesteads, ancient cities, ancient sanctuaries, ruined watchtowers and lakes. Their `AND` locator intersects `SURFACE` with `ADJACENT_PATTERN` (`match-all: true`, `MATCH_SOLID`, offset -1). Terra 6.6.1's pinned implementation checks all four neighboring columns in this mode. Stage 50 asserts this exact configuration and its shared search range. This prevents isolated/unsupported edge anchors but does not prove that the entire footprint is flat or fully supported; runtime fit and placement frequency remain open.
+
+## Bounds catalog completeness
+
+Sponge schematic roots now receive complete read bounds derived from their rotated write AABB with a one-block horizontal and two-block vertical halo. The schematic volume is the conservative upper bound for both write and read budgets. Before Java catalog generation, the tool rejects every root that lacks complete write or read bounds. A regression test covers the schematic-root envelope and budget; it remains unexecuted pending the content-completion threshold.
