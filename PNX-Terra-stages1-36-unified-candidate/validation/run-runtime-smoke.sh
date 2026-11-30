@@ -104,7 +104,9 @@ done
 persist_deadline=$((SECONDS + 180))
 persisted_targets=0
 while (( SECONDS < persist_deadline )); do
-  persisted_targets="$(grep -F "[PNX-Terra] Cross-chunk target persisted chunk=" "$OUTPUT_DIR/server.log" \
+  # grep returns 1 before the first persistence event; tolerate that expected state
+  # under set -euo pipefail so the bounded wait can continue.
+  persisted_targets="$((grep -F "[PNX-Terra] Cross-chunk target persisted chunk=" "$OUTPUT_DIR/server.log" || true) \
     | sed 's/.*chunk=//' | sort -u | wc -l | tr -d ' ')"
   if (( persisted_targets >= 5 )); then break; fi
   if ! kill -0 "$PID" 2>/dev/null; then
