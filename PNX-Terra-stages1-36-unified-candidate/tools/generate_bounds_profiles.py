@@ -409,7 +409,7 @@ def validate_loop_mutations(source: str):
     # controls a nested loop range or a world-coordinate call, certifying its
     # initializer as the final value silently under-bounds structures.
     coordinate_uses = []
-    for fn_match in re.finditer(r"\\b(?:block|debugBlock|getBlock|check|structure)\\s*\\(", source):
+    for fn_match in re.finditer(r"\b(?:block|debugBlock|getBlock|check|structure)\s*\(", source):
         opening = source.find("(", fn_match.start())
         args = split_args(source[opening + 1:matching(source, opening)])
         coordinate_uses.extend(args[:3])
@@ -465,8 +465,9 @@ def static_schematic(script_id: str, path: Path) -> Profile:
 def static_script(script_id: str, files: dict[str, Path], stack=(), schematics=None) -> Profile:
     if len(stack) >= MAX_CALL_DEPTH:
         raise AnalysisError("nested call depth cap reached")
-    if script_id in stack:
-        raise AnalysisError("recursive nested call: " + " -> ".join(stack + (script_id,)))
+    normalized_id = script_id.casefold()
+    if normalized_id in stack:
+        raise AnalysisError("recursive nested call: " + " -> ".join(stack + (normalized_id,)))
     path = files.get(script_id.casefold())
     if path is None:
         schematic_path = (schematics or {}).get(script_id.casefold())
@@ -532,7 +533,7 @@ def static_script(script_id: str, files: dict[str, Path], stack=(), schematics=N
                 raise AnalysisError(f"dynamic nested target in {script_id}: {target_expr}")
             for target_value in targets:
                 target = target_value.split(":")[-1].casefold()
-                child = static_script(target, files, stack + (script_id,), schematics)
+                child = static_script(target, files, stack + (normalized_id,), schematics)
                 offset = point
                 if child.writes.complete():
                     writes.include(child.writes.translated(offset))
