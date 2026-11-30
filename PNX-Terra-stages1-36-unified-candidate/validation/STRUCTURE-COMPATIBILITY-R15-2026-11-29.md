@@ -11,6 +11,8 @@
 
 The current workflow pins the TerraOverworldConfig commit above. It does not check out a separate Origen/Origins plugin artifact or version; `OrigenBoundsCatalog` is the adapter's generated bounds catalog for the `overworld` pack.
 
+**Scope clarification:** the 231-root count below is the pre-fantasy-overlay R4 inventory. The current fantasy overlay adds thirteen distinct feature/structure roots and twelve biome definitions. A fresh post-overlay inventory has not yet been run (by design, while builds/tests are deferred), so do not present 231 as the final post-overlay root count; the exact merged count and block-state deltas remain pending the Stage 50 inventory job.
+
 ## Inventory and coverage
 
 The earlier 228-root count belongs to the previous catalog-generation pass. The latest R15 inventory, after applying the current R4 overlay to the pinned ConfigPack, reports **231 unique feature roots**. The current CI inventory is the source of truth for this build.
