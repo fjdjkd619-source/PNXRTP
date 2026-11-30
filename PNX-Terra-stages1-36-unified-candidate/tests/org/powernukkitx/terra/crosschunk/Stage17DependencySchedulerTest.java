@@ -167,6 +167,28 @@ public final class Stage17DependencySchedulerTest {
             scheduler.close();
         }
 
+        Path failedSharedWal=Files.createTempDirectory("pnx-stage17-shared-failure-").resolve("world.wal");
+        try(PlacementJournal journal=new PlacementJournal(failedSharedWal)){
+            AtomicInteger attempts=new AtomicInteger();
+            CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal,
+                    anchor -> {
+                        if(attempts.incrementAndGet()==1) throw new IllegalStateException("simulated queue failure");
+                        return true;
+                    });
+            ChunkPos leftTarget=new ChunkPos(0,0);
+            ChunkPos rightTarget=new ChunkPos(1,0);
+            Set<ChunkPos> leftAnchors=CrossChunkDependencyScheduler.expectedAnchors(leftTarget,16,16);
+            Set<ChunkPos> rightAnchors=CrossChunkDependencyScheduler.expectedAnchors(rightTarget,16,16);
+            Set<ChunkPos> union=new HashSet<>(leftAnchors);
+            union.addAll(rightAnchors);
+            var failed=scheduler.registerTarget(leftTarget,16,16,true);
+            check(failed.isCompletedExceptionally(),"requester failure fails the affected target barrier");
+            scheduler.registerTarget(rightTarget,16,16,true);
+            check(attempts.get()==1+union.size(),
+                    "requester failure releases unsent shared leases for a later target retry");
+            scheduler.close();
+        }
+
         System.out.println("Stage17DependencySchedulerTest: PASS");
     }
     static void check(boolean value,String message){if(!value)throw new AssertionError(message);}
