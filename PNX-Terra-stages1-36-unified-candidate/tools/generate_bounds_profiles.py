@@ -352,9 +352,11 @@ def string_contexts(source: str):
 
 
 LOOP_RE = re.compile(
-    r"for\s*\(\s*num\s+([A-Za-z_]\w*)\s*=\s*(.*?)\s*;\s*"
-    r"\1\s*(<=|<|>=|>)\s*(.*?)\s*;\s*"
-    r"\1\s*=\s*\1\s*([+-])\s*(.*?)\s*\)\s*\{",
+    # TerraScript supports loop-local and predeclared counters. The latter is
+    # used by vanilla helpers (e.g. glow_berries); omitting it under-bounds reads.
+    r"for\\s*\\(\\s*(?:num\\s+)?([A-Za-z_]\\w*)\\s*(?:=\\s*(.*?))?\\s*;\\s*"
+    r"\\1\\s*(<=|<|>=|>)\\s*(.*?)\\s*;\\s*"
+    r"\\1\\s*=\\s*\\1\\s*([+-])\\s*(.*?)\\s*\\)\\s*\\{",
     re.S,
 )
 
@@ -364,7 +366,13 @@ def loop_contexts(source: str, inherited: dict[str, Interval]):
     operation_multiplier = 1
     for m in LOOP_RE.finditer(source):
         name, start_s, cmp, end_s, sign, step_s = m.groups()
-        start, end, step = eval_expr(start_s, env), eval_expr(end_s, env), eval_expr(step_s, env)
+        if start_s is None:
+            start = env.get(name)
+            if start is None:
+                raise AnalysisError(f"loop {name} has no statically known predeclared counter")
+        else:
+            start = eval_expr(start_s, env)
+        end, step = eval_expr(end_s, env)
         if step.low != step.high:
             raise AnalysisError(f"loop {name} has non-constant step")
         delta = step.low * (1 if sign == "+" else -1)

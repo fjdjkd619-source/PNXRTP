@@ -114,6 +114,28 @@ check(0, -1, 0, "minecraft:cave_vines");
         self.assertEqual(profile.reads.y, analyzer.Interval(-1, 0))
         self.assertEqual(profile.max_reads, 2)
 
+    def test_predeclared_counter_loop_covers_glow_berries_support_reads(self):
+        # The pinned TerraOverworldConfig glow_berries script uses a counter
+        # declared before the loop. Its getBlock probe descends below placements.
+        source = """
+num leafDepth = 2 + randomInt(4);
+num i = 0;
+for (i; i < leafDepth; i = i + 1) {
+    if (getBlock(0, -i - 1, 0) != "minecraft:air") {
+        break;
+    }
+    block(0, -i, 0, "minecraft:cave_vines_plant[berries=true]", false);
+}
+block(0, -i, 0, "minecraft:cave_vines", false);
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "glow_berries.tesf"
+            path.write_text(source, encoding="utf-8")
+            profile = analyzer.static_script("glow_berries", {"glow_berries": path})
+        self.assertEqual(profile.writes.y, analyzer.Interval(-5, 0))
+        self.assertEqual(profile.reads.y, analyzer.Interval(-6, -1))
+        self.assertFalse(profile.bounded_fallback)
+
     def test_pull_fails_closed(self):
         source = 'pull(0, 8, 0, "minecraft:stone");'
         with tempfile.TemporaryDirectory() as directory:
