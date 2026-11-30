@@ -25,6 +25,8 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
     private volatile boolean closed;
     private final Map<ChunkPos, AnchorSession> sessions = new HashMap<>();
     private final Map<ChunkPos, TargetBarrier> targets = new HashMap<>();
+    /** Reverse index: a completed source anchor refreshes only barriers that depend on it. */
+    private final Map<ChunkPos, Set<TargetBarrier>> barriersByAnchor = new HashMap<>();
     /** Shared across target barriers so overlapping envelopes submit each source anchor once. */
     private final Set<ChunkPos> requestedAnchors = new HashSet<>();
     /** Reserved while the requester call itself is executing; prevents cross-barrier retry races. */
@@ -62,7 +64,13 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         lock.lock();try{
             barrier=targets.get(target);
             if(barrier!=null&&!barrier.expected.equals(expected))throw new IllegalStateException("Target registered with different reach envelope");
-            if(barrier==null){barrier=new TargetBarrier(target,expected,maxReachX,maxReachZ);targets.put(target,barrier);}
+            if(barrier==null){
+                barrier=new TargetBarrier(target,expected,maxReachX,maxReachZ);
+                targets.put(target,barrier);
+                for (ChunkPos anchor : expected) {
+                    barriersByAnchor.computeIfAbsent(anchor, ignored -> new HashSet<>()).add(barrier);
+                }
+            }
             if(requestDependencies){
                 for(ChunkPos anchor:expected){
                     // A source anchor already being populated in this runtime will publish its own
@@ -111,7 +119,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         CompletableFuture<Void> ready = registerTarget(target,barrier.maxReachX,barrier.maxReachZ,true);
         ready.whenComplete((ignored, failure) -> {
             lock.lock();
-            try { targets.remove(target, barrier); }
+            try { unregisterBarrier(barrier); }
             finally { lock.unlock(); }
         });
         return ready;
@@ -243,7 +251,22 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         for(ChunkPos anchor:barrier.expected)if(!journal.isAnchorCompleted(worldKey,anchor))return;
         barrier.ready.complete(null);
     }
-    private void refreshAll(){for(TargetBarrier barrier:targets.values())refresh(barrier);}
+    private void refreshDependents(ChunkPos completedAnchor) {
+        Set<TargetBarrier> dependents = barriersByAnchor.get(completedAnchor);
+        if (dependents == null || dependents.isEmpty()) return;
+        // Completing a future can synchronously unregister its barrier; iterate a stable snapshot.
+        for (TargetBarrier barrier : List.copyOf(dependents)) refresh(barrier);
+    }
+
+    private void unregisterBarrier(TargetBarrier barrier) {
+        if (!targets.remove(barrier.target, barrier)) return;
+        for (ChunkPos anchor : barrier.expected) {
+            Set<TargetBarrier> dependents = barriersByAnchor.get(anchor);
+            if (dependents == null) continue;
+            dependents.remove(barrier);
+            if (dependents.isEmpty()) barriersByAnchor.remove(anchor);
+        }
+    }
 
     @FunctionalInterface
     public interface AnchorRequester {
@@ -286,7 +309,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         }
         private void ticketFinished(){lock.lock();try{if(inFlight<=0)throw new IllegalStateException("Placement ticket underflow");inFlight--;tryComplete();}catch(IOException e){failed=true;throw new JournalCommitException(e);}finally{lock.unlock();}}
         private void tryComplete() throws IOException{
-            if(populationFinished&&inFlight==0&&!completed&&!failed){journal.appendAnchorCompleted(worldKey,anchor);completed=true;sessions.remove(anchor);refreshAll();}
+            if(populationFinished&&inFlight==0&&!completed&&!failed){journal.appendAnchorCompleted(worldKey,anchor);completed=true;sessions.remove(anchor);refreshDependents(anchor);}
         }
         private void ensureOpen(){if(completed||failed||sessions.get(anchor)!=this)throw new IllegalStateException("Anchor session is not active");}
         @Override public void close(){lock.lock();try{if(!completed){failed=true;sessions.remove(anchor);requestedAnchors.remove(anchor);submittingAnchors.remove(anchor);}}finally{lock.unlock();}}
