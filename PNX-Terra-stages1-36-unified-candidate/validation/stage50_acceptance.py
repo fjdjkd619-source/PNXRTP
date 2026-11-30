@@ -158,6 +158,15 @@ def main() -> None:
     for biome_id in EXPECTED_SURFACE_BIOMES:
         require(re.search(rf"(?m)^\s+- {biome_id}: 1$", climate_text) is not None,
                 f"{biome_id}: climate distribution entry missing")
+
+    for bucket in ("temperate-hot-flat", "temperate-warm-flat", "temperate-cold-flat"):
+        bucket_match = re.search(
+            rf"(?m)^      {re.escape(bucket)}:\\n((?:        - [^\\n]+\\n)+)",
+            climate_text,
+        )
+        require(bucket_match is not None and
+                re.search(r"(?m)^        - FANTASY_WHISPERING_PLAINS: 1$", bucket_match.group(1)) is not None,
+                f"FANTASY_WHISPERING_PLAINS: flat elevation climate bucket {bucket} missing")
     cave_extrusion = (config / "biome-distribution" / "extrusions" / "add_cave_biomes.yml").read_text(encoding="utf-8")
     land_caves_match = re.search(
         r"(?ms)^  - type: REPLACE\n(?:(?!^  - type: REPLACE\n).)*?^    from: LAND_CAVES\n"
