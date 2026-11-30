@@ -72,6 +72,9 @@ BIOME_FILES=(
   crystal_highlands.yml
   enchanted_grove.yml
   ancient_highlands.yml
+  crystal_highlands_mediterranean.yml
+  ancient_highlands_mediterranean.yml
+  enchanted_grove_subtropical.yml
 )
 for file in "${BIOME_FILES[@]}"; do
   [[ -s "$PACK/biomes/$file" ]] || { echo "Missing fantasy biome source: $file" >&2; exit 1; }
@@ -132,7 +135,7 @@ for bucket in ("temperate-hot", "temperate-warm", "temperate-cold"):
     add_to_bucket(bucket, "ENCHANTED_GROVE_SUBTROPICAL")
 
 climates_path.write_text(climates, encoding="utf-8")
-print("Fantasy biome distribution registered across 6 temperate climate/elevation buckets")
+print("Fantasy biome distribution registered across oceanic, Mediterranean and subtropical temperate climate buckets")
 PY
 
 mkdir -p "$TERRA_CONFIG/features/fantasy" "$TERRA_CONFIG/structures/fantasy"
@@ -209,12 +212,12 @@ for key, value in expected.items():
 print("Continental rebalance invariants verified")
 PY
 
-python3 - "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy" "$TERRA_CONFIG/biomes/abstract/base.yml" <<'PY'
+python3 - "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy" "$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy" "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy" "$TERRA_CONFIG/biomes/abstract/base.yml" <<'PY'
 from pathlib import Path
 import re
 import sys
 
-root, base_path = map(Path, sys.argv[1:])
+oceanic_root, mediterranean_root, subtropical_root, base_path = map(Path, sys.argv[1:])
 
 def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
     text = path.read_text(encoding="utf-8")
@@ -273,8 +276,16 @@ assignments = {
         "structures": ["FANTASY_HOMESTEADS", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_WATER_BRIDGES"],
     },
 }
+biome_roots = {
+    "crystal_highlands.yml": oceanic_root,
+    "ancient_highlands.yml": oceanic_root,
+    "enchanted_grove.yml": oceanic_root,
+    "crystal_highlands_mediterranean.yml": mediterranean_root,
+    "ancient_highlands_mediterranean.yml": mediterranean_root,
+    "enchanted_grove_subtropical.yml": subtropical_root,
+}
 for filename, stages in assignments.items():
-    path = root / filename
+    path = biome_roots[filename] / filename
     if not path.is_file():
         raise SystemExit(f"Fantasy biome source missing: {path}")
     for stage, feature_ids in stages.items():
