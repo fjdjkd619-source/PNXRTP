@@ -1,0 +1,19 @@
+id: FANTASY_ANCIENT_CITIES
+type: FEATURE
+
+distributor:
+  type: PADDED_GRID
+  width: 3072
+  padding: 768
+  salt: 48111
+
+locator:
+  type: SURFACE
+  range:
+    min: ${meta.yml:ocean-level} + 5
+    max: $meta.yml:top-y
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_ancient_city
