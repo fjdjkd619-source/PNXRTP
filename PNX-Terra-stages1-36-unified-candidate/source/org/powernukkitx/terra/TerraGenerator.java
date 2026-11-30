@@ -165,7 +165,13 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
             throw new IllegalStateException("Cross-chunk finalization requires the async PNX generation pipeline");
         }
         @Override public java.util.concurrent.CompletableFuture<Void> applyAsync(ChunkGenerateContext context) {
-            return PnxCrossChunkFinalizer.applyTarget(getJournalRuntime(context.getLevel()), context.getLevel(), context.getChunk());
+            ChunkPos target = new ChunkPos(context.getChunk().getX(), context.getChunk().getZ());
+            log.info("[PNX-Terra] Cross-chunk apply waiting chunk={}", target);
+            return PnxCrossChunkFinalizer.applyTarget(getJournalRuntime(context.getLevel()), context.getLevel(), context.getChunk())
+                    .whenComplete((ignored, failure) -> {
+                        if (failure == null) log.info("[PNX-Terra] Cross-chunk apply ready chunk={}", target);
+                        else log.error("[PNX-Terra] Cross-chunk apply failed chunk={}", target, failure);
+                    });
         }
         @Override public String name() { return "terra_cross_chunk_apply"; }
     }
@@ -174,6 +180,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     class CrossChunkPersistStage extends GenerateStage {
         @Override public void apply(ChunkGenerateContext context) {
             try {
+                log.info("[PNX-Terra] Cross-chunk persist entering chunk=({}, {})", context.getChunk().getX(), context.getChunk().getZ());
                 PnxCrossChunkFinalizer.persistTarget(getJournalRuntime(context.getLevel()), context.getLevel(), context.getChunk());
             } catch (java.io.IOException failure) {
                 throw new IllegalStateException("Could not durably finalize Terra target chunk", failure);
@@ -216,9 +223,12 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 log.info("[PNX-Terra] Terra feature stages completed count={} chunk=({}, {}) pack={}",
                         completedFeatureStages, chunkX, chunkZ, packName);
                 // This BlockManager contains only this anchor's writes; cross-chunk writes are in the WAL.
+                log.info("[PNX-Terra] Anchor writes applying chunk=({}, {}) stagedBlocks={}", chunkX, chunkZ, serverWorld.level().getBlocks().size());
                 serverWorld.apply(chunk);
+                log.info("[PNX-Terra] Anchor writes applied chunk=({}, {})", chunkX, chunkZ);
                 // Completion marker is durable only after every root ticket has committed and anchor writes applied.
                 anchorSession.finishPopulation();
+                log.info("[PNX-Terra] Anchor population durably completed chunk=({}, {})", chunkX, chunkZ);
                 int populated = populatedChunkCount.incrementAndGet();
                 if (populated <= 10) {
                     log.info("[PNX-Terra] Terra features populated chunk count={} pos=({}, {}) stages={}",
