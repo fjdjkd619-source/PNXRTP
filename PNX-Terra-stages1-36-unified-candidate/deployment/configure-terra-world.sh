@@ -41,6 +41,15 @@ plugin, pack = map(Path, sys.argv[1:])
 try:
     with zipfile.ZipFile(plugin) as jar:
         metadata = jar.read("plugin.yml").decode("utf-8")
+        jar_entries = set(jar.namelist())
+        required_classes = {
+            "org/powernukkitx/terra/TerraPlugin.class",
+            "org/powernukkitx/terra/PNXPlatform.class",
+            "org/powernukkitx/terra/TerraGenerator.class",
+        }
+        missing_classes = sorted(required_classes - jar_entries)
+        if missing_classes:
+            raise SystemExit("PNX-Terra shaded JAR is incomplete; missing classes: " + ", ".join(missing_classes))
 except (zipfile.BadZipFile, KeyError, UnicodeDecodeError) as exc:
     raise SystemExit(f"Invalid PNX-Terra plugin JAR or missing plugin.yml: {exc}")
 
