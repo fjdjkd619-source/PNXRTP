@@ -4,8 +4,6 @@ name: R15 full Gradle build and JAR artifacts
 
 on:
   workflow_dispatch:
-  push:
-    branches: [R15]
 
 concurrency:
   group: r15-full-gradle-build
@@ -16,7 +14,6 @@ permissions:
 
 jobs:
   full-gradle-build:
-    if: false # temporary no-op run to cancel an already queued build via concurrency
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

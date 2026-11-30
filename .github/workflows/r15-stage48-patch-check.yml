@@ -1,9 +1,7 @@
 name: R15 Stage 1-48 patch validation
 
 on:
-    paths:
-      - "PNX-Terra-stages1-36-unified-candidate/**"
-      - ".github/workflows/r15-stage48-patch-check.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
