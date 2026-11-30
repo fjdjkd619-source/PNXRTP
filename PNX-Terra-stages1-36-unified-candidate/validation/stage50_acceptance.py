@@ -846,6 +846,14 @@ def main() -> None:
             and "y < Integer.MIN_VALUE || y > Integer.MAX_VALUE" in staged_entity_text
             and "assertInvalidVerticalCoordinate(key" in (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage27EntitySpawnJournalTest.java").read_text(encoding="utf-8"),
             "entity spawn intents and staged delegates must reject vertical coordinates that overflow block-coordinate guards")
+    placement_journal = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementJournal.java"
+    placement_journal_text = placement_journal.read_text(encoding="utf-8")
+    entity_journal_test = candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage27EntitySpawnJournalTest.java"
+    entity_journal_test_text = entity_journal_test.read_text(encoding="utf-8")
+    require("seenInPlacement.add(spawn.stableUuid())" in placement_journal_text
+            and "Placement contains duplicate entity UUID" in placement_journal_text
+            and "duplicate entity UUID inside one placement accepted" in entity_journal_test_text,
+            "placement WAL must reject duplicate entity UUIDs within a single placement and cover the rejection with a regression test")
     chunk_adapter = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXChunkDelegate.java"
     chunk_adapter_text = chunk_adapter.read_text(encoding="utf-8")
     require("world.setBlockState(x, y, z, blockState, physics)" in chunk_adapter_text
