@@ -273,6 +273,14 @@ for (num i = 0; i < 4; i = i + 1) {
                     {"loop_coordinate_dependency": path},
                 )
 
+    def test_variable_and_loop_validation_ignore_quoted_code(self):
+        source = 'string note = "num radius = 99; while (true) { block(1,2,3,state); }";'
+        self.assertNotIn("radius", analyzer.variable_contexts(source))
+        analyzer.validate_loop_mutations(source)
+        masked = analyzer.mask_string_literals(source)
+        self.assertNotIn("radius", masked)
+        self.assertNotIn("while", masked)
+
     def test_call_scanner_ignores_call_like_text_inside_strings(self):
         self.assertEqual(
             list(analyzer.iter_calls('string note = "block(1, 2, 3, fakeState)";')),
