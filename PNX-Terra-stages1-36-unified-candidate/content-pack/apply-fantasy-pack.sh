@@ -350,7 +350,9 @@ assignments = {
         "structures": ["FANTASY_HOMESTEADS", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_WATER_BRIDGES"],
     },
     "fantasy_crystal_caves.yml": {
+        "preprocessors": ["LUSH_CAVE_WATER_POOLS"],
         "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
+        "flora": ["CAVE_GLOW_LICHEN", "CAVE_SPORE_BLOSSOMS", "CAVE_GLOW_BERRIES", "SMALL_DRIPLEAF_CAVES", "BIG_DRIPLEAF_CAVES"],
         "structures": ["FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS"],
     },
 }
@@ -435,6 +437,23 @@ grep -Fq -- "- FANTASY_UNDERGROUND_CRYPTS" "$CAVE_BIOME" || {
 grep -Fq -- "- FANTASY_UNDERGROUND_HALLS" "$CAVE_BIOME" || {
   echo "Fantasy crystal cave biome has no underground hall feature" >&2; exit 1;
 }
+# Validate the pinned lush-cave flora and water-pool feature dependencies.
+for feature_file in \
+  "$TERRA_CONFIG/features/geological/lush_cave_water_pools.yml" \
+  "$TERRA_CONFIG/features/vegetation/cave_glow_lichen.yml" \
+  "$TERRA_CONFIG/features/vegetation/cave_spore_blossoms.yml" \
+  "$TERRA_CONFIG/features/vegetation/vines/cave_glow_berries.yml" \
+  "$TERRA_CONFIG/features/vegetation/dripleaf/small_dripleaf_caves.yml" \
+  "$TERRA_CONFIG/features/vegetation/dripleaf/big_dripleaf_caves.yml"; do
+  [[ -s "$feature_file" ]] || {
+    echo "Required pinned cave feature is missing: $feature_file" >&2; exit 1;
+  }
+done
+for feature in LUSH_CAVE_WATER_POOLS CAVE_GLOW_LICHEN CAVE_SPORE_BLOSSOMS CAVE_GLOW_BERRIES SMALL_DRIPLEAF_CAVES BIG_DRIPLEAF_CAVES; do
+  grep -Fq -- "- $feature" "$CAVE_BIOME" || {
+    echo "Missing native cave feature $feature in fantasy crystal cave biome" >&2; exit 1;
+  }
+done
 if grep -Fq -- "  - LAND_CAVES" "$CAVE_BIOME"; then
   echo "Fantasy cave biome must not recursively opt into LAND_CAVES replacement" >&2; exit 1;
 fi
