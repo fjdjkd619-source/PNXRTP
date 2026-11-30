@@ -18,6 +18,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 
 /** Per-world journal runtime shared by concurrent PNX chunk-population workers. */
 public final class PnxGenerationJournalRuntime implements AutoCloseable {
@@ -27,6 +28,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     private final CrossChunkDependencyScheduler scheduler;
     private final Set<ChunkPos> dependencyPrefetch = ConcurrentHashMap.newKeySet();
     private final ConcurrentHashMap<ChunkPos, ChunkFinalizationCoordinator.Prepared<?>> pendingFinalizations = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<ChunkPos, CompletableFuture<Void>> activeTargetFinalizations = new ConcurrentHashMap<>();
     private volatile boolean closed;
 
     private PnxGenerationJournalRuntime(String worldKey, Level level, PlacementJournal journal) {
@@ -53,6 +55,33 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     public CompletableFuture<Void> activateTarget(ChunkPos target){return scheduler.activateTarget(target);}
     public CrossChunkDependencyScheduler.AnchorSession openAnchor(ChunkPos anchor){return scheduler.openAnchor(anchor);}
     public PlacementJournal journal(){return journal;}
+    /**
+     * Coalesces concurrent generation-stage callbacks for one target chunk. Only one
+     * prepare/persist attempt may mutate a target adapter at a time; all concurrent
+     * callers observe the same future and a later retry may start after it completes.
+     */
+    public synchronized CompletableFuture<Void> startTargetFinalization(
+            ChunkPos target, Supplier<CompletableFuture<Void>> starter) {
+        Objects.requireNonNull(target, "target");
+        Objects.requireNonNull(starter, "starter");
+        if (closed) return CompletableFuture.failedFuture(
+                new IllegalStateException("Generation journal runtime is closed"));
+        CompletableFuture<Void> existing = activeTargetFinalizations.get(target);
+        if (existing != null) return existing;
+        final CompletableFuture<Void> created;
+        try {
+            created = Objects.requireNonNull(starter.get(), "target finalization future");
+        } catch (Throwable failure) {
+            return CompletableFuture.failedFuture(failure);
+        }
+        activeTargetFinalizations.put(target, created);
+        created.whenComplete((ignored, failure) -> {
+            synchronized (PnxGenerationJournalRuntime.this) {
+                activeTargetFinalizations.remove(target, created);
+            }
+        });
+        return created;
+    }
     public synchronized <T extends ChunkFinalizationCoordinator.ChunkHandle> void putPendingFinalization(
             ChunkPos target, ChunkFinalizationCoordinator.Prepared<T> prepared) {
         Objects.requireNonNull(target, "target");
@@ -131,6 +160,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             // Prepared handles retain live chunk instances. Do not keep them reachable after
             // the world runtime is torn down, including when one close operation fails.
             pendingFinalizations.clear();
+            activeTargetFinalizations.clear();
             dependencyPrefetch.clear();
         }
     }
