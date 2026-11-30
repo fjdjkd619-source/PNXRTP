@@ -828,6 +828,18 @@ def main() -> None:
             and "if (firstFailure instanceof Error error) throw error;" in chunk_finalizer_text,
             "BlockEntity rollback must continue closing every staged object and preserve cleanup failures")
     entity_applier_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "pnx" / "PnxEntitySpawnIntentApplier.java").read_text(encoding="utf-8")
+    entity_confirm_start = entity_applier_text.index("public static void confirm(Batch batch)")
+    entity_confirm_end = entity_applier_text.index("public static void rollback(Batch batch)", entity_confirm_start)
+    entity_confirm_text = entity_applier_text[entity_confirm_start:entity_confirm_end]
+    entity_patch_text = (candidate / "patches" / "36-pnx-deferred-entity-api.patch").read_text(encoding="utf-8")
+    lifecycle_patch_text = (candidate / "patches" / "36-stage36-deferred-entity-lifecycle.patch").read_text(encoding="utf-8")
+    require("batch.stagedToActivate()" in entity_confirm_text
+            and "entity.spawnToAll()" not in entity_confirm_text
+            and "this.spawnToAll();" in entity_patch_text
+            and "this.generationActivationComplete = true;" in entity_patch_text
+            and "batch.stagedToActivate()" in lifecycle_patch_text
+            and "for (Entity entity : batch.created()) entity.spawnToAll();" not in lifecycle_patch_text,
+            "deferred entity activation must publish once inside the idempotent PNX activation path")
     require("pos.y() > chunk.getDimensionData().getMaxHeight()" in chunk_finalizer_text
             and "neighbourY > maxHeight" in chunk_finalizer_text
             and "intent.y() > chunk.getDimensionData().getMaxHeight()" in entity_applier_text,
