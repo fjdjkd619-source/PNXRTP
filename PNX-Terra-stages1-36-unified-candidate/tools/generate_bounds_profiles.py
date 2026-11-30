@@ -633,31 +633,41 @@ def load_yaml_definitions(inventory, source_root: Path):
     return definitions, errors
 
 
+def lookup_yaml_definition(sid, definitions):
+    """Resolve YAML structure IDs case-insensitively while preserving source keys."""
+    if sid in definitions:
+        return sid
+    normalized = sid.casefold()
+    return next((key for key in definitions if key.casefold() == normalized), None)
+
+
 def yaml_dependencies(sid, definitions, stack=()):
-    sid = sid.casefold()
-    if sid in stack:
-        raise AnalysisError("YAML inheritance cycle: " + " -> ".join(stack + (sid,)))
-    if sid not in definitions:
+    key = lookup_yaml_definition(sid, definitions)
+    normalized = sid.casefold()
+    if normalized in stack:
+        raise AnalysisError("YAML inheritance cycle: " + " -> ".join(stack + (normalized,)))
+    if key is None:
         return set()
-    data, _ = definitions[sid]
-    deps = {sid}
+    data, _ = definitions[key]
+    deps = {key}
     parent = data.get("extends")
     if isinstance(parent, str):
-        deps.update(yaml_dependencies(parent.casefold(), definitions, stack + (sid,)))
+        deps.update(yaml_dependencies(parent, definitions, stack + (normalized,)))
     return deps
 
 
 def resolve_yaml_data(sid, definitions, stack=()):
-    sid = sid.casefold()
-    if sid in stack:
-        raise AnalysisError("YAML inheritance cycle: " + " -> ".join(stack + (sid,)))
-    if sid not in definitions:
-        raise AnalysisError(f"missing YAML structure definition: {sid}")
-    data, _ = definitions[sid]
+    key = lookup_yaml_definition(sid, definitions)
+    normalized = sid.casefold()
+    if normalized in stack:
+        raise AnalysisError("YAML inheritance cycle: " + " -> ".join(stack + (normalized,)))
+    if key is None:
+        raise AnalysisError(f"missing YAML structure definition: {normalized}")
+    data, _ = definitions[key]
     resolved = {}
     parent = data.get("extends")
     if isinstance(parent, str):
-        resolved.update(resolve_yaml_data(parent.casefold(), definitions, stack + (sid,)))
+        resolved.update(resolve_yaml_data(parent, definitions, stack + (normalized,)))
     resolved.update(data)
     return resolved
 
@@ -665,7 +675,10 @@ def resolve_yaml_data(sid, definitions, stack=()):
 def static_yaml_ore(sid, definitions) -> Profile:
     """Derive a finite envelope from Terra 6.6.1's pinned VanillaOre implementation."""
     data = resolve_yaml_data(sid, definitions)
-    own_data, _ = definitions[sid.casefold()]
+    own_key = lookup_yaml_definition(sid, definitions)
+    if own_key is None:
+        raise AnalysisError(f"missing YAML structure definition: {sid.casefold()}")
+    own_data, _ = definitions[own_key]
     if str(data.get("type", "")).upper() != "ORE":
         raise AnalysisError(f"unsupported YAML structure type: {data.get('type')}")
     # The abstract marker describes the template itself; it is not inherited by
