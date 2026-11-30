@@ -42,7 +42,7 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
             PlacementProjection.Position pos = entry.getKey();
             if (!position().equals(ChunkPos.fromBlock(pos.x(), pos.z())))
                 throw new IOException("Projection contains a write outside target chunk: " + pos);
-            if (pos.y() < chunk.getDimensionData().getMinHeight() || pos.y() >= chunk.getDimensionData().getMaxHeight())
+            if (pos.y() < chunk.getDimensionData().getMinHeight() || pos.y() > chunk.getDimensionData().getMaxHeight())
                 throw new IOException("Projection write is outside world height: " + pos);
             BlockState state = PnxBlockStateCodec.decode(entry.getValue().write().canonicalState());
             decoded.add(new DecodedWrite(pos.x() & 15, pos.y(), pos.z() & 15, pos.layer(), state));
