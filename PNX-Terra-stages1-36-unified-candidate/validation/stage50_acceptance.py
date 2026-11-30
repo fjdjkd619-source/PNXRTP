@@ -770,6 +770,8 @@ def main() -> None:
             "one or more static block identifiers are absent from the pinned PNX registry")
     require(block_audit.get("dynamic_block_unknown_identifier_count", 0) == 0,
             "one or more dynamically assembled TerraScript block states use identifiers absent from the pinned PNX registry")
+    require(block_audit.get("unresolved_dynamic_block_expression_count", 0) == 0,
+            "one or more TerraScript block() calls construct block identifiers dynamically without an auditable literal PNX identifier")
     require(block_audit.get("block_state_unmatched_property_variants", 0) == 0,
             "one or more static block-state property variants are incompatible with PNX")
     require(block_audit.get("sponge_schematic_count", 0) > 0,
