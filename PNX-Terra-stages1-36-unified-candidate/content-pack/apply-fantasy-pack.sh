@@ -46,6 +46,7 @@ FEATURE_FILES=(
   crystal_clusters.yml
   floating_islands.yml
   homesteads.yml
+  lakes.yml
   ruined_watchtowers.yml
   underground_crypts.yml
   underground_halls.yml
@@ -60,6 +61,7 @@ STRUCTURE_FILES=(
   fantasy_crystal_cluster.tesf
   fantasy_floating_island.tesf
   fantasy_homestead.tesf
+  fantasy_lake.tesf
   fantasy_ruined_watchtower.tesf
   fantasy_underground_crypt.tesf
   fantasy_underground_hall.tesf
@@ -337,6 +339,7 @@ assignments = {
     },
     "enchanted_grove.yml": {
         "structures": [
+            "FANTASY_LAKES",
             "FANTASY_VILLAGES",
             "FANTASY_HOMESTEADS",
             "FANTASY_RUINED_WATCHTOWERS",
@@ -362,7 +365,7 @@ assignments = {
     },
     "fantasy_canyonlands.yml": {
         "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
-        "structures": ["FANTASY_ANCIENT_CITIES", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_WATER_BRIDGES"],
+        "structures": ["FANTASY_LAKES", "FANTASY_ANCIENT_CITIES", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_WATER_BRIDGES"],
     },
     "fantasy_crystal_caves.yml": {
         "preprocessors": ["LUSH_CAVE_WATER_POOLS"],
@@ -392,7 +395,7 @@ for filename, stages in assignments.items():
 base_text = base_path.read_text(encoding="utf-8")
 for feature in (
     "FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS",
-    "FANTASY_HOMESTEADS", "FANTASY_VILLAGES", "FANTASY_UNDERGROUND_CRYPTS",
+    "FANTASY_HOMESTEADS", "FANTASY_VILLAGES", "FANTASY_LAKES", "FANTASY_UNDERGROUND_CRYPTS",
     "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES",
     "FANTASY_UNDERGROUND_HALLS", "FANTASY_UNDERGROUND_CATACOMBS", "FANTASY_ANCIENT_CITIES", "FANTASY_FLOATING_ISLANDS",
     "FANTASY_CRYSTAL_CLUSTERS",
@@ -535,7 +538,7 @@ done
 for feature in FANTASY_ANCIENT_CITIES FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES; do
   grep -Fq -- "- $feature" "$ANCIENT_BIOME" || { echo "Missing $feature in Ancient Highlands" >&2; exit 1; }
 done
-for feature in FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES; do
+for feature in FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES; do
   grep -Fq -- "- $feature" "$GROVE_BIOME" || { echo "Missing $feature in Enchanted Grove" >&2; exit 1; }
 done
 for feature in FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES; do
@@ -547,7 +550,7 @@ done
 for feature in FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES; do
   grep -Fq -- "- $feature" "$GROVE_SUBTROPICAL_BIOME" || { echo "Missing $feature in Subtropical Enchanted Grove" >&2; exit 1; }
 done
-for feature in FANTASY_ANCIENT_CITIES FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_WATER_BRIDGES; do
+for feature in FANTASY_LAKES FANTASY_ANCIENT_CITIES FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_WATER_BRIDGES; do
   grep -Fq -- "- $feature" "$CANYONLANDS_BIOME" || { echo "Missing $feature in Fantasy Canyonlands" >&2; exit 1; }
 done
 if grep -Eq '^    - FANTASY_' "$TERRA_CONFIG/biomes/abstract/base.yml"; then
