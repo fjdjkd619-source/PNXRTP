@@ -592,6 +592,16 @@ def main() -> None:
                         == ("minecraft:stone_brick_wall" if y == 18 else "minecraft:stone_bricks")
                         for y in range(1, 19)),
                     "fantasy_ruined_watchtower: every ladder rung must have a solid west-side backing block")
+            entrance_cells = {(5, y, z) for y in (1, 2) for z in (0, 1)}
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:air"
+                        for cell in entrance_cells),
+                    "fantasy_ruined_watchtower: east-wall entrance must remain two blocks wide and two blocks high")
+            require(all(final_block_by_coordinate.get((5, 0, z)) == "minecraft:stone_bricks"
+                        for z in (0, 1)),
+                    "fantasy_ruined_watchtower: entrance must retain its stone-brick sill")
+            require(all(final_block_by_coordinate.get((x, y, 1)) in (None, "minecraft:air")
+                        for x in range(-3, 5) for y in (1, 2)),
+                    "fantasy_ruined_watchtower: interior ground-floor route from entrance to ladder must stay clear")
             require(all(final_block_by_coordinate.get((-2, y, z)) != "minecraft:ladder"
                         for y in range(1, 17) for z in (0, 1)),
                     "fantasy_ruined_watchtower: obsolete unsupported central ladder columns must stay removed")
