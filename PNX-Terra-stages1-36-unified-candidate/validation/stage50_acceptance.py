@@ -874,6 +874,10 @@ def main() -> None:
             and "commitFailure.addSuppressed(cleanupFailure)" in nested_merge
             and "if (!finished)" in nested_merge,
             "all placement commit paths must abort and close unfinished scopes after post-WAL publication failures")
+    require("catch (RuntimeException | Error nestedMergeFailure)" in nested_merge
+            and "transaction.guard.abort()" in nested_merge
+            and "partially merged child state can never" in nested_merge,
+            "a partially failed nested merge must poison the shared root guard")
     chunk_adapter = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXChunkDelegate.java"
     chunk_adapter_text = chunk_adapter.read_text(encoding="utf-8")
     require("world.setBlockState(x, y, z, blockState, physics)" in chunk_adapter_text
