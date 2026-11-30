@@ -83,7 +83,7 @@ jobs:
       - name: Configure Gradle dependency cache
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Apply R4 terrain tuning, fantasy structures and certified bounds
+      - name: Apply R5 continental rebalance, biome-scoped fantasy features and bounds
         shell: bash
         run: |
           set -euo pipefail
