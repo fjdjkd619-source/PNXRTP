@@ -273,6 +273,19 @@ for (num i = 0; i < 4; i = i + 1) {
                     {"loop_coordinate_dependency": path},
                 )
 
+    def test_call_scanner_ignores_call_like_text_inside_strings(self):
+        self.assertEqual(
+            list(analyzer.iter_calls('string note = "block(1, 2, 3, fakeState)";')),
+            [],
+        )
+        calls = list(analyzer.iter_calls(
+            'string note = "block(1, 2, 3, fakeState)"; '
+            'block(4, 5, 6, "minecraft:stone");'
+        ))
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][0], "block")
+        self.assertEqual(calls[0][1], '4, 5, 6, "minecraft:stone"')
+
     def test_loop_scanner_ignores_for_text_inside_strings(self):
         self.assertEqual(
             analyzer.count_for_headers('string note = "for (int fake = 0; fake < 9; fake++)";'),
