@@ -96,6 +96,7 @@ The scripts were additionally grouped by local `(x,y,z)` coordinate. Most struct
 | fantasy_lake | 241 | 233 | 8 | 8 | 0 |
 | fantasy_underground_catacombs | 2,049 | 2,005 | 42 | 17 | 25 |
 | fantasy_village | 1,591 | 1,417 | 174 | 165 | 9 |
-| Other nine structures | 20,? | 20,? | 0 | 0 | 0 |
+| Other nine structures | 21,303 | 21,303 | 0 | 0 | 0 |
+| **All thirteen structures** | **28,196** | **27,641** | **537** | **503** | **34** |
 
 Repeated writes are not automatically errors: the listed overlays are deliberate construction layers, and the final block at a coordinate depends on TerraScript execution order. This audit records and locks the current profile; it does not certify the adapter's runtime write ordering.
