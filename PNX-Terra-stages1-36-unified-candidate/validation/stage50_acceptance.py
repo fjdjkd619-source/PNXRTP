@@ -820,6 +820,13 @@ def main() -> None:
             and "policy returns defensive copies of canonical water bytes" in water_test_text
             and "intrinsic water plants retain the water layer" in water_test_text,
             "water-layer policy must preserve payload ownership and cover intrinsic-water regressions")
+    block_entity_applier_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "pnx" / "PnxBlockEntityIntentApplier.java").read_text(encoding="utf-8")
+    require("position.y() > chunk.getDimensionData().getMaxHeight()" in block_entity_applier_text,
+            "BlockEntity intent validation must honor PNX's inclusive maximum dimension Y")
+    require("Throwable firstFailure = null;" in chunk_finalizer_text
+            and "catch (Throwable rollbackFailure)" in chunk_finalizer_text
+            and "if (firstFailure instanceof Error error) throw error;" in chunk_finalizer_text,
+            "BlockEntity rollback must continue closing every staged object and preserve cleanup failures")
     entity_applier_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "pnx" / "PnxEntitySpawnIntentApplier.java").read_text(encoding="utf-8")
     require("pos.y() > chunk.getDimensionData().getMaxHeight()" in chunk_finalizer_text
             and "neighbourY > maxHeight" in chunk_finalizer_text
