@@ -100,3 +100,7 @@ The scripts were additionally grouped by local `(x,y,z)` coordinate. Most struct
 | **All thirteen structures** | **28,196** | **27,641** | **537** | **503** | **34** |
 
 Repeated writes are not automatically errors: the listed overlays are deliberate construction layers, and the final block at a coordinate depends on TerraScript execution order. This audit records and locks the current profile; it does not certify the adapter's runtime write ordering.
+
+## Final-write road surface acceptance
+
+A final-write-order audit confirms that all 216 ancient-city approach-road coordinates and all 132 village approach-road coordinates retain `minecraft:gravel` as their last literal block write. Stage 50 now checks both the presence of the gravel placement and the final block ID at every required road coordinate. This protects the visible road surface against later script additions accidentally replacing it.
