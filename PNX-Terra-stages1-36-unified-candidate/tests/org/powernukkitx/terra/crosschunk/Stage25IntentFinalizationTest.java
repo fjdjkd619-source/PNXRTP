@@ -87,12 +87,12 @@ public final class Stage25IntentFinalizationTest {
     }
     private static final class FakeChunk implements ChunkFinalizationCoordinator.ChunkHandle {
         private final boolean supports; private final int chunkX,chunkZ; int blocks,entities,physics; int rollbackCount,confirmed; boolean saved; boolean failSave;
-        final Set<String> persistedBlockEntities=new HashSet<>(), stagedBlockEntities=new HashSet<>();
+        final Map<String,Integer> persistedBlockEntities=new HashMap<>(), stagedBlockEntities=new HashMap<>();
         FakeChunk(boolean supports){this(supports,0,0);}
         FakeChunk(boolean supports,int chunkX,int chunkZ){this.supports=supports;this.chunkX=chunkX;this.chunkZ=chunkZ;}
         static FakeChunk reopened(FakeChunk previous) {
             FakeChunk reopened=new FakeChunk(previous.supports,previous.chunkX,previous.chunkZ);
-            reopened.persistedBlockEntities.addAll(previous.persistedBlockEntities);
+            reopened.persistedBlockEntities.putAll(previous.persistedBlockEntities);
             reopened.saved=true;
             return reopened;
         }
@@ -102,8 +102,18 @@ public final class Stage25IntentFinalizationTest {
         public void applyBlockEntityIntents(NavigableMap<PlacementProjection.Position,PlacementProjection.EntityWinner> p){
             if(!supports&&!p.isEmpty())throw new UnsupportedOperationException();
             for(var entry:p.entrySet()) {
-                String key=entry.getKey().toString()+":"+entry.getValue().intent().type();
-                if(!persistedBlockEntities.contains(key)&&stagedBlockEntities.add(key)) entities++;
+                var intent=entry.getValue().intent();
+                String key=entry.getKey().toString()+":"+intent.type();
+                int payloadHash=Arrays.hashCode(intent.payload());
+                Integer persistedHash=persistedBlockEntities.get(key);
+                if(persistedHash!=null) {
+                    if(persistedHash.intValue()!=payloadHash) throw new IllegalStateException("persisted BlockEntity intent hash conflicts at "+key);
+                    continue;
+                }
+                Integer stagedHash=stagedBlockEntities.putIfAbsent(key,payloadHash);
+                if(stagedHash!=null&&stagedHash.intValue()!=payloadHash)
+                    throw new IllegalStateException("staged BlockEntity intent hash conflicts at "+key);
+                if(stagedHash==null) entities++;
             }
         }
         public void applyPhysicsIntents(List<PhysicsIntent> p){if(!supports&&!p.isEmpty())throw new UnsupportedOperationException();physics=p.size();}
@@ -111,7 +121,7 @@ public final class Stage25IntentFinalizationTest {
         public void confirmBlockEntityIntents(){confirmed++;stagedBlockEntities.clear();}
         public void saveDurably() throws java.io.IOException {
             if(failSave)throw new java.io.IOException("simulated durable write failure");
-            persistedBlockEntities.addAll(stagedBlockEntities);
+            persistedBlockEntities.putAll(stagedBlockEntities);
             saved=true;
         }
     }
