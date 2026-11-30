@@ -332,6 +332,29 @@ fi
 
 generation_diagnostic_count="$( (grep -F "[PNX-Terra] Generation diagnostic " "$OUTPUT_DIR/server.log" || true) | wc -l | tr -d ' ')"
 
+# Assert the configured continent balance against Terra's live biome provider.
+# The static 67.5% target is not treated as a measured result: the runtime
+# sample must land within a deliberately broad 55–80% acceptance band.
+continental_sample="$(grep -F "[PNX-Terra] Continental biome sample " "$OUTPUT_DIR/server.log" | tail -n 1 || true)"
+[[ -n "$continental_sample" ]] || {
+  echo "Terra did not emit its deterministic continental biome sample" >&2
+  tail -n 200 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+}
+land_percent="$(python3 - "$continental_sample" <<'PY'
+import re, sys
+line = sys.argv[1]
+match = re.search(r"landPercent=([0-9]+(?:\\.[0-9]+)?)", line)
+if not match:
+    raise SystemExit("Could not parse Terra continental biome sample: " + line)
+value = float(match.group(1))
+if not 55.0 <= value <= 80.0:
+    raise SystemExit(f"Terra land biome sample outside 55–80% acceptance band: {value:.2f}%")
+print(f"{value:.2f}")
+PY
+)"
+echo "PNX_TERRA_CONTINENTAL_BIOME_SAMPLE=PASS landPercent=$land_percent"
+
 cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
 {
   "result": "PASS",
@@ -355,7 +378,7 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "fantasy_biome_definitions_wired": ${#FANTASY_BIOMES[@]},
   "surface_biome_definitions_wired": $surface_biome_count,
   "fantasy_structure_scripts_loaded_in_pack": $structure_count,
-  "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
+  "continental_biome_sample_land_percent": ${land_percent},\n  "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
 }
 EOF
 echo "PNX_TERRA_RUNTIME_SMOKE=PASS"
