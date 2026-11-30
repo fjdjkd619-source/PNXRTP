@@ -437,6 +437,25 @@ grep -Fq -- "- FANTASY_UNDERGROUND_CRYPTS" "$CAVE_BIOME" || {
 grep -Fq -- "- FANTASY_UNDERGROUND_HALLS" "$CAVE_BIOME" || {
   echo "Fantasy crystal cave biome has no underground hall feature" >&2; exit 1;
 }
+# Underground landmark locators must select a solid cave ceiling with open air below.
+# This prevents random solid terrain positions from being treated as cave anchors.
+CRYPT_FEATURE="$TERRA_CONFIG/features/fantasy/underground_crypts.yml"
+HALL_FEATURE="$TERRA_CONFIG/features/fantasy/underground_halls.yml"
+for cave_feature in "$CRYPT_FEATURE" "$HALL_FEATURE"; do
+  [[ -s "$cave_feature" ]] || {
+    echo "Underground landmark feature is missing: $cave_feature" >&2; exit 1;
+  }
+  grep -Fq -- "type: MATCH_SOLID" "$cave_feature" || {
+    echo "Underground landmark has no solid ceiling anchor: $cave_feature" >&2; exit 1;
+  }
+  grep -Fq -- "type: MATCH_AIR" "$cave_feature" || {
+    echo "Underground landmark has no open-cave clearance check: $cave_feature" >&2; exit 1;
+  }
+  grep -Fq -- "offset: -1" "$cave_feature" || {
+    echo "Underground landmark must require air below its ceiling anchor: $cave_feature" >&2; exit 1;
+  }
+done
+
 # Validate the pinned lush-cave flora and water-pool feature dependencies.
 for feature_file in \
   "$TERRA_CONFIG/features/geological/lush_cave_water_pools.yml" \
