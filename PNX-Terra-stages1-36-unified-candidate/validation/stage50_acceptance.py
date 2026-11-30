@@ -975,7 +975,7 @@ def main() -> None:
     entity_journal_test_text = entity_journal_test.read_text(encoding="utf-8")
     placement_record = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementRecord.java"
     placement_record_text = placement_record.read_text(encoding="utf-8")
-    require("seenInPlacement.add(spawn.stableUuid())" in placement_record_text
+    require("spawnIds.add(spawn.stableUuid())" in placement_record_text
             and "Duplicate entity UUID inside one placement" in placement_record_text
             and "duplicate entity UUID inside one placement accepted" in entity_journal_test_text
             and "catch (IllegalArgumentException expected)" in entity_journal_test_text,
