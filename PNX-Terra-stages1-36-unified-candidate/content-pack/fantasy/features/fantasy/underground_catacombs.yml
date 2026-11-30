@@ -1,0 +1,32 @@
+id: FANTASY_UNDERGROUND_CATACOMBS
+type: FEATURE
+
+distributor:
+  type: PADDED_GRID
+  width: 768
+  padding: 192
+  salt: 48109
+
+# Solid ceiling anchor with cave air below; the structure builds downward.
+locator:
+  type: AND
+  locators:
+    - type: RANDOM
+      amount: 1
+      height: &range
+        min: ${meta.yml:bottom-y} + 28
+        max: ${meta.yml:ocean-level} - 36
+    - type: PATTERN
+      range: *range
+      pattern:
+        type: AND
+        patterns:
+          - type: MATCH_SOLID
+            offset: 0
+          - type: MATCH_AIR
+            offset: -1
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_underground_catacombs
