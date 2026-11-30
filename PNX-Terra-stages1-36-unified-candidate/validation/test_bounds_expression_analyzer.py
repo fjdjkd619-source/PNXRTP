@@ -3,6 +3,8 @@
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -153,6 +155,27 @@ block(0, -i, 0, "minecraft:cave_vines", false);
             profile = analyzer.static_script("glow_berries", {"glow_berries": path})
         self.assertEqual(profile.writes.y, analyzer.Interval(-5, 0))
         self.assertEqual(profile.reads.y, analyzer.Interval(-6, 0))
+        self.assertFalse(profile.bounded_fallback)
+
+    def test_schematic_root_has_complete_read_envelope(self):
+        schematic = SimpleNamespace(
+            version=3, width=5, height=4, length=7,
+            offset_x=-2, offset_y=3, offset_z=-3,
+        )
+        with patch.object(analyzer, "load_schematic", return_value=schematic), \
+             patch.object(analyzer, "schematic_bounds", return_value=(-5, 3, -5, 5, 6, 5)):
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "schematic_root.schem"
+                path.write_bytes(b"fixture")
+                profile = analyzer.static_schematic("schematic_root", path)
+        self.assertEqual(profile.writes.x, analyzer.Interval(-5, 5))
+        self.assertEqual(profile.writes.y, analyzer.Interval(3, 6))
+        self.assertEqual(profile.writes.z, analyzer.Interval(-5, 5))
+        self.assertEqual(profile.reads.x, analyzer.Interval(-6, 6))
+        self.assertEqual(profile.reads.y, analyzer.Interval(1, 8))
+        self.assertEqual(profile.reads.z, analyzer.Interval(-6, 6))
+        self.assertEqual(profile.max_writes, 5 * 4 * 7)
+        self.assertEqual(profile.max_reads, 5 * 4 * 7)
         self.assertFalse(profile.bounded_fallback)
 
     def test_pull_fails_closed(self):
