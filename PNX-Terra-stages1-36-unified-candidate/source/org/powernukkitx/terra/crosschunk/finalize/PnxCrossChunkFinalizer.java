@@ -5,6 +5,7 @@ import org.powernukkitx.level.Level;
 import org.powernukkitx.level.format.IChunk;
 import org.powernukkitx.terra.crosschunk.finalize.ChunkFinalizationCoordinator.Prepared;
 import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
+import org.powernukkitx.terra.crosschunk.journal.PlacementDigest;
 import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
 import org.powernukkitx.terra.crosschunk.runtime.PnxLevelExecutor;
 
@@ -21,6 +22,23 @@ public final class PnxCrossChunkFinalizer {
 
     public static CompletableFuture<Void> applyTarget(PnxGenerationJournalRuntime runtime, Level level, IChunk generatingChunk) {
         ChunkPos target = new ChunkPos(generatingChunk.getX(), generatingChunk.getZ());
+        Prepared<PnxChunkHandle> retained = runtime.getPendingFinalization(target);
+        if (retained != null) {
+            if (retained.chunk().chunk() != generatingChunk) {
+                return CompletableFuture.failedFuture(new IllegalStateException(
+                        "Pending finalization belongs to a replaced chunk instance: " + target));
+            }
+            String currentDigest = PlacementDigest.compute(runtime.journal().placementsFor(target), target);
+            if (currentDigest.equals(retained.digest())) {
+                // A previous attempt already prepared this exact chunk. In particular, keep
+                // this handle after a save failure so the persist stage can retry without
+                // applying block entities, entity spawns or physics a second time.
+                return CompletableFuture.completedFuture(null);
+            }
+            // New anchor placements arrived after prepare. Discard only the stale handle;
+            // the next prepare replays the full current projection idempotently.
+            runtime.clearPendingFinalization(target, retained);
+        }
         ChunkFinalizationCoordinator<PnxChunkHandle> coordinator = new ChunkFinalizationCoordinator<>(
                 runtime.worldKey(), runtime.journal(), Server.getInstance().getComputeThreadPool(),
                 PnxLevelExecutor.forLevel(level));
