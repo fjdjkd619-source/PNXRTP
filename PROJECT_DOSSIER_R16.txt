@@ -389,3 +389,96 @@ E. ТЕКУЩАЯ ТОЧКА ОТСЧЁТА
 - Release gate inherited from R15: BLOCKED
 
 КОНЕЦ ДОПОЛНЕНИЯ №2
+
+
+======================================================================
+ДОПОЛНЕНИЕ №3 — R16: ПЕРВЫЙ КОНТРОЛЬНЫЙ СРЕЗ АУДИТА
+======================================================================
+
+Дата: 01.12.2026
+Рабочая ветка: R16
+Контрольная вершина после переноса и CI-перенастройки:
+9e66d2cc3a183364dffc326a8fdc960858decd2b
+
+A. Перенос R15 → R16
+- R16 создана от commit R15
+  49f97af9611b2759faa83cf43407092a4b5ae330.
+- Сравнение commit подтверждает: R16 является прямым потомком этой
+  вершины; исходное дерево R15 унаследовано без изменений.
+- В R16 добавлен PROJECT_DOSSIER_R16.txt; исходный
+  PROJECT_DOSSIER_R15.txt сохранён как исторический документ.
+- R15 не изменялась. Все последующие действия выполнены в R16.
+
+B. Инвентаризация текущего дерева R16
+- Git tree: 383 entries, из них 323 blob-файла и 60 каталогов.
+- Основной кандидат PNX-Terra-stages1-36-unified-candidate:
+  309 файлов.
+- Верхний уровень также содержит .github/workflows, отдельный проект
+  PNXRTP (random teleport plugin), docs и оба досье.
+- Отдельный PNXRTP plugin не является PNX-Terra adapter и не должен
+  смешиваться с ним при сборке/аудите.
+- Ранее сохранённый FULL-AUDIT-STAGES-1-42-R15.md описывает старый
+  срез: 277 entries / 230 files. Он не покрывает всё текущее дерево R16
+  и не может считаться полным аудитом актуального состояния.
+
+C. Исправлена привязка CI к рабочей ветке R16
+- .github/workflows/build.yml: checkout кандидата теперь R16;
+  имя workflow, concurrency group и artifact label обновлены на R16.
+- r15-core-validation.yml перенесён в r16-core-validation.yml;
+  checkout refs и workflow name переключены на R16.
+- Аналогично перенесены и перенастроены:
+  r16-stage47-patch-check.yml,
+  r16-stage48-patch-check.yml,
+  r16-stage50-acceptance.yml.
+- Старые workflow-файлы с префиксом r15 удалены только из R16.
+- Повторная проверка всех пяти workflow: 0 ссылок R15/r15 в содержимом;
+  checkout кандидата указывает на R16 либо на github.ref_name для
+  Stage 50. Точные upstream refs PNX/Terra/adapter/ConfigPack сохранены.
+- Все изменения сделаны отдельными GitHub commits в R16.
+
+D. Первые выявленные несогласованности и риски
+1. STATUS.md внутри кандидата называет latest verified R15 checkpoint
+   77f54148276163528beb1a4081b17847d8525db7, но фактическая вершина R15
+   на момент переноса была 49f97af9611b2759faa83cf43407092a4b5ae330.
+   Исторические Actions runs в STATUS должны быть привязаны к точным SHA;
+   старую формулировку нельзя использовать как статус R16.
+2. Версии fantasy ConfigPack расходятся между документами:
+   README.md указывает 0.9.12, STAGES43-50.md — 0.9.20,
+   более поздние сведения досье/STATUS указывают 0.9.21.
+   Необходимо сверить реальный manifest.json, installer, migration output,
+   workflow и acceptance expectations; затем оставить одну подтверждённую
+   версию.
+3. Build и validation workflows ранее checkout-или R15 напрямую.
+   Это исправлено в R16, но запуск workflows ещё не выполнялся.
+4. configure-terra-world.sh проверяет plugin metadata/classes и ConfigPack
+   id и записывает generator в world config; это только preflight/config
+   действие. Наличие скрипта не доказывает, что PNX действительно
+   загрузил Terra generator при создании мира.
+5. apply-stages1-47.sh после patch chain копирует ограниченный список
+   adapter source files из overlay. Нужно проверить полноту этого списка
+   относительно всех изменённых/новых Java-файлов и patch chain 48.
+6. Текущий source inventory, полный patch/API аудит и согласованность
+   всех CI/release paths ещё не завершены.
+
+E. Границы выполненной проверки
+- Прочитаны и сопоставлены пять GitHub Actions workflows, основные
+  README/STATUS/Stage 43–50 и integration-gate документы, deployment
+  helper/README, fantasy pack README, release packager и ключевые
+  apply-stage runners.
+- Это первый контрольный срез, а не полный line-by-line аудит 309 файлов.
+- Не запускались Gradle build, тесты, patch application, Stage 50,
+  runtime smoke или live server. Никаких PASS для этих действий не заявлено.
+- Release gate остаётся BLOCKED; production deployment запрещён.
+
+F. Прогресс этапа 1
+- Выполнено: перенос и изоляция рабочей ветки; первичная инвентаризация;
+  аудит и исправление CI branch targeting; первичная проверка deployment
+  и release entrypoints; фиксация первых несогласованностей.
+- Осталось: аудит всех source Java и tests; patch-by-patch проверка порядка
+  и точного API; проверка всех shell/Python/YAML/JSON/ConfigPack файлов;
+  сверка manifest/bounds catalog/installer/acceptance; проверка сборочных
+  путей, runtime hooks и полноты overlay copy list; подготовка безопасного
+  набора воспроизводимых проверок.
+- Этап 1 не завершён. Оценка прогресса — около одной трети.
+
+КОНЕЦ ДОПОЛНЕНИЯ №3
