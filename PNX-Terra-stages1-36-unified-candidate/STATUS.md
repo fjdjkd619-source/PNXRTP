@@ -137,3 +137,9 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Corrected the continental-sample comments and output schema. The 4,096-point biome-provider check is now explicitly distinguished from validation of generated terrain columns; the report records `terrain_column_blocks_validated: false`.
 - Expanded the water-bridge locator's vertical search from sea level only to the full surface-water band through `top-y`, allowing candidate river crossings above sea level. Stage 50 now asserts the intended range and water-block anchor.
 - These are source-level corrections only. No build, Stage 50 acceptance, runtime smoke, or release certification has been run. Release gate remains BLOCKED.
+## R15 source corrections — 2026-11-30 (continued)
+
+- Expanded the village hamlet with four continuous three-block-wide gravel approach roads. The village script now contains 1,591 literal block placements and spans X/Z ±30; Stage 50 checks the full four-arm road cell set.
+- Hardened `content-pack/apply-fantasy-pack.sh`: after migration it now compares SHA-256 digests for all 13 fantasy feature definitions, 13 structure scripts and 12 biome files. This rejects stale or modified target assets that would previously pass existence-only checks.
+- Extended `validation/stage50_acceptance.py` to require the installer digest gate and all twelve biome manifest entries. The content manifest is now version 0.9.13.
+- Static source rereads confirm the new installer and acceptance guards are present. No build, test, Stage 50 run, runtime smoke, JAR packaging or deployment was performed; the release gate remains BLOCKED.
