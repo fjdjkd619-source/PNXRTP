@@ -449,7 +449,7 @@ worldwide_land_structures = [
 worldwide_biome_count = 0
 for path in sorted(land_root.rglob("*.yml")):
     text = path.read_text(encoding="utf-8")
-    if not re.search(r"(?m)^type:\\s*BIOME\\s*$", text):
+    if not re.search(r"(?m)^type:\s*BIOME\s*$", text):
         continue
     if re.search(r"(?m)^abstract:\s*true\s*$", text):
         continue
