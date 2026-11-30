@@ -110,6 +110,27 @@ def main() -> None:
         require(feature_id in cave_features.get("structures", []),
                 f"FANTASY_CRYSTAL_CAVES: underground landmark {feature_id} missing")
 
+    # Validate that large underground structures fit a real chamber, not arbitrary stone.
+    underground_clearance = {
+        "underground_crypts.yml": (5, 6),
+        "underground_halls.yml": (4, 5),
+        "underground_catacombs.yml": (6, 7),
+    }
+    for feature_file, (air_depth, floor_depth) in underground_clearance.items():
+        feature_data = yaml.safe_load((config / "features" / "fantasy" / feature_file).read_text(encoding="utf-8")) or {}
+        locators = feature_data.get("locator", {}).get("locators", [])
+        pattern_locator = next((entry for entry in locators if entry.get("type") == "PATTERN"), None)
+        require(pattern_locator is not None, f"{feature_file}: PATTERN locator missing")
+        patterns = pattern_locator.get("pattern", {}).get("patterns", [])
+        pattern_pairs = {(entry.get("type"), entry.get("offset")) for entry in patterns}
+        require(("MATCH_SOLID", 0) in pattern_pairs,
+                f"{feature_file}: solid ceiling anchor missing")
+        for depth in range(1, air_depth + 1):
+            require(("MATCH_AIR", -depth) in pattern_pairs,
+                    f"{feature_file}: chamber clearance at offset -{depth} missing")
+        require(("MATCH_SOLID", -floor_depth) in pattern_pairs,
+                f"{feature_file}: solid chamber floor at offset -{floor_depth} missing")
+
     meta_text = (config / "meta.yml").read_text(encoding="utf-8")
     floating_anchor = re.search(r"(?m)^floating-island-max-y:\s*(\d+)", meta_text)
     require(floating_anchor is not None, "floating-island-max-y metadata key missing")
