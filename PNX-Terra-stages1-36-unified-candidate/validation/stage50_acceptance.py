@@ -401,6 +401,8 @@ def main() -> None:
             "continental sample must classify actual Terra biome-provider IDs")
     require("minimum_accepted_land_percent" in smoke_text and "land + 0 < 50.0" in smoke_text,
             "runtime smoke must fail if the world remains ocean-dominated")
+    require("Generation diagnostic severity={}" in generator_text and "diagnostic -> log.warn" in generator_text,
+            "PNXServerWorld placement diagnostics must be wired into runtime logs")
     sanitizer = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "state" / "SpongeBlockStateSanitizer.java"
     require(sanitizer.is_file(), "Sponge block-entity SNBT sanitizer is missing")
     require("stripBlockEntityNbt" in sanitizer.read_text(encoding="utf-8"),
