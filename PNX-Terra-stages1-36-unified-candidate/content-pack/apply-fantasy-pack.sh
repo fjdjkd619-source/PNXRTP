@@ -227,6 +227,46 @@ for file in "${STRUCTURE_FILES[@]}"; do
   install -m 0644 "$PACK/structures/fantasy/$file" "$TERRA_CONFIG/structures/fantasy/$file"
 done
 
+# Verify every copied overlay asset byte-for-byte; existence checks alone can
+# silently accept stale files left by an earlier ConfigPack overlay.
+python3 - "$PACK" "$TERRA_CONFIG" <<'PY'
+from hashlib import sha256
+from pathlib import Path
+import sys
+
+source, target = map(Path, sys.argv[1:])
+biome_targets = {
+    "crystal_highlands.yml": "biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml",
+    "enchanted_grove.yml": "biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml",
+    "ancient_highlands.yml": "biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml",
+    "whispering_plains.yml": "biomes/land/temperate/oceanic/fantasy/whispering_plains.yml",
+    "whispering_valleys.yml": "biomes/land/temperate/oceanic/fantasy/whispering_valleys.yml",
+    "crystal_highlands_mediterranean.yml": "biomes/land/temperate/mediterranean/fantasy/crystal_highlands_mediterranean.yml",
+    "ancient_highlands_mediterranean.yml": "biomes/land/temperate/mediterranean/fantasy/ancient_highlands_mediterranean.yml",
+    "fantasy_canyonlands.yml": "biomes/land/temperate/mediterranean/fantasy/fantasy_canyonlands.yml",
+    "enchanted_grove_subtropical.yml": "biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml",
+    "fantasy_crystal_caves.yml": "biomes/cave/fantasy/fantasy_crystal_caves.yml",
+    "fantasy_moss_grotto.yml": "biomes/cave/fantasy/fantasy_moss_grotto.yml",
+    "fantasy_deepslate_abyss.yml": "biomes/cave/fantasy/fantasy_deepslate_abyss.yml",
+}
+
+feature_names = sorted(p.name for p in (source / "features/fantasy").glob("*.yml"))
+structure_names = sorted(p.name for p in (source / "structures/fantasy").glob("*.tesf"))
+if len(feature_names) != 13:
+    raise SystemExit(f"Expected thirteen fantasy feature definitions, found {len(feature_names)}")
+if len(structure_names) != 13:
+    raise SystemExit(f"Expected thirteen fantasy structure scripts, found {len(structure_names)}")
+pairs = [(source / "features/fantasy" / name, target / "features/fantasy" / name) for name in feature_names]
+pairs += [(source / "structures/fantasy" / name, target / "structures/fantasy" / name) for name in structure_names]
+pairs += [(source / "biomes" / name, target / destination) for name, destination in biome_targets.items()]
+for src, dst in pairs:
+    if not src.is_file() or not dst.is_file():
+        raise SystemExit(f"Overlay asset missing after migration: {src} -> {dst}")
+    if sha256(src.read_bytes()).digest() != sha256(dst.read_bytes()).digest():
+        raise SystemExit(f"Stale or modified overlay asset in migrated ConfigPack: {dst}")
+print(f"Verified byte-identical installation of {len(pairs)} fantasy feature, structure and biome assets")
+PY
+
 # R5 continental rebalance + R4 terrain parameters for Terra 6.6.1.
 # The pinned TerraOverworldConfig baseline uses continental-scale=2 and
 # continental-offset=0.15. Scale controls continent size, not land ratio;
