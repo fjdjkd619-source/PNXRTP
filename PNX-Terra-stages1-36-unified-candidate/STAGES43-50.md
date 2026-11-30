@@ -1,20 +1,35 @@
-# Stages 43–50 — completion plan for R16
+# Stages 43–50 — R16 completion plan and verified status
 
-**Current source state (2026-12-01):** R16 contains the Stage 1–48 source overlays, a migrated Terra 6.6.1 fantasy ConfigPack installer, and a Stage 50 acceptance harness. The current fantasy manifest is v0.9.21 with thirteen feature roots/structures and twelve biome definitions. Recent source additions include rolling plains, eroded valleys and canyonlands terrain variants; rivers, waterfall processors and stepped ponds; native lush-cave ecology; ceiling-anchored crypts/halls/catacombs; hamlets and ancient city/temple districts. These are configuration/source changes, not runtime-certified generation.
+**Verified source checkpoint:** `a7abb37aa9a39568a58854c36b543e0299aa6e53` (2026-12-01). The R16 Stage 1–48 patch chain applies to clean pinned PNX, Terra 6.6.1 and PNX-Terra adapter checkouts. Stage 50 static acceptance passed on the same source/config checkpoint.
 
-The latest recorded structure inventory before the catacomb, village, ancient-city and lake additions reported 231 unique feature roots before the four new fantasy roots: 44 static profiles and 187 finite runtime-bounded profiles, with no enabled root assigned deny-all. That inventory must be regenerated after the four new roots are added; no updated inventory, bounds catalog, Stage 50 acceptance run, build, JAR, or runtime smoke is claimed here.
+## Current inventory and compatibility
 
-**Stage 49 remains partial.** The current overlay contains thirteen fantasy feature/structure roots and twelve biome definitions, including rolling plains, eroded valleys, Mediterranean canyonlands, subtropical groves, and three cave variants: crystal caves, a lush moss grotto, and a deep deepslate abyss. It also includes native cave flora/water pools, ceiling-anchored crypts/halls/catacombs, rare hamlets, ancient-city districts, stepped ponds, surface rivers and highland waterfall feature wiring. The installer now wires nine sparse medieval discovery roots (watchtowers, castle keeps, sanctuaries, villages, homesteads, ancient cities, lakes and water bridges) into every concrete surface-land biome across the pinned ConfigPack, while cave landmarks remain cave-scoped. The installer and Stage 50 acceptance also enforce the continental offset and worldwide biome coverage. Still open: connected regional settlement/road networks, broader large-scale city/temple variants, additional connected cave-network variants and transitions, runtime-measured land/ocean ratios over representative seeds, deterministic placement/collision sampling, and full post-overlay root compatibility evidence.
+- Fantasy manifest v0.9.21: 13 feature roots, 13 structure scripts and 12 biome definitions.
+- Pinned upstream ConfigPack inventory: 235 unique feature roots; 118 statically bounded profiles, 117 finite runtime-bounded profiles, 24 YAML static profiles and 0 unverified deny-all profiles.
+- Block audit: 602 literal states, 0 block identifier mismatches, 0 unmatched PNX property variants and 0 unknown dynamic block identifiers.
+- No unresolved dynamic block expressions in the fantasy overlay. The inherited upstream ConfigPack has 206 expressions not statically resolved by this analyzer; they are covered by finite runtime-bounded profiles and are not static proofs.
+- 25 Java 21 core regression suites, PNX delegate/BlockEntity/runtime/entity-spawn contract checks, 21 TerraScript interval tests and 4 Sponge schematic tests passed.
+- Strict repository input validation passed: 31 YAML, 2 JSON, 8 Python, 1 XML; 26 shell scripts passed `bash -n`; all 36 patch files parsed.
+- Nine surface discovery roots are wired across every concrete land biome. The watchtower ladder state now matches the pinned PNX registry.
 
-**Stage 50 is present on R16 but not executed.** Its acceptance harness was updated to account for all thirteen fantasy roots, all twelve biomes, cave extrusion and cave-ceiling locator constraints. It still requires a regenerated ConfigPack inventory/bounds catalog and later acceptance execution. Build and tests remain intentionally deferred until the requested content-completion threshold is reached.
+## Stage 49 remains partial
 
-The latest source-only hardening adds independent literal-coordinate envelope checks for all thirteen fantasy TerraScripts, rejects an empty/stale Origen catalog before applying the upstream patches, and checks that Whispering Plains enter only the flat-elevation climate buckets while the subtropical grove is kept out of the cold temperate bucket. The runtime smoke now requires a 4,096-point biome-provider sample to show 55–80% land biomes and at least one fantasy biome; this is a test criterion, not a measured result. No build, acceptance suite or runtime smoke has been run for these changes.
+The overlay contains thirteen custom feature/structure roots and twelve biome definitions. It is not the full curated medieval/fantasy master catalogue. Large-scale castles/fortresses, connected settlement/road networks, broader ancient-city/temple variants, additional connected cave-network variants and transitions still need content work and representative-seed/runtime evidence.
 
-The current source-level audit covers all thirteen fantasy structure scripts: 29,086 literal block calls, 64 unique block-state strings, 34 exact PNX registry matches, 30 subset-compatible states, and zero unmatched identifiers/states. This is static evidence only; bounds-catalog regeneration and runtime verification remain open. See `validation/FANTASY-STRUCTURE-STATIC-AUDIT-R15-2026-11-30.md`.
+## Stage 50: static acceptance PASS; runtime certification open
 
-The runtime-smoke preflight in the inherited R16 source checks the 13 feature definitions and structure scripts and 12 biome definitions declared by manifest v0.9.21: it now checks all thirteen feature definitions and structure scripts, all twelve biome definitions, surface climate distribution plus the `LAND_CAVES` extrusion, and the R5 continental offset of 0.35. This is a source-level harness correction only; it has not been executed. The smoke now samples 4,096 Terra biome-provider points over a 32,768-block grid, rejects a measured land fraction outside 55–80%, and records committed structure-placement and generation-diagnostic counts. The measurement is explicitly a biome-provider sample, not a claim that generated block columns have been validated.
+Stage 50 static acceptance passed. It verifies the current manifest, feature/biome wiring, geometry and bounds, generated Origen catalog, block-state compatibility, patch/source invariants and Java/adapter contract suites. It does **not** prove a live PNX server generated the expected world.
 
-The release gate remains **BLOCKED**. Do not deploy until the exact current commit builds, acceptance passes, content requirements are substantially complete, and live server/runtime certification is complete. Stage numbers are work packages, not claims that every stage is complete.
+Still outstanding:
+
+- Full modified-source Gradle build of PNX, Terra and adapter.
+- Final adapter/Terra/PNX JAR packaging and SHA-256 release inventory.
+- Live server startup and proof that the default world attaches TerraGenerator.
+- Generated terrain/biome/structure checks across representative seeds.
+- BlockEntity/entity persistence, water/layers, physics, lighting, cross-chunk WAL, restart/replay and long-soak runtime tests.
+- Completion of the full fantasy/medieval content catalogue.
+
+**Release gate remains BLOCKED. Do not deploy.**
 
 ## Stage 43 — WAL checkpoint format and snapshot model
 
@@ -156,12 +171,13 @@ Remaining Stage 50 work:
 - Run restart/replay, cross-chunk, BlockEntity/entity, water, physics, lighting, diagnostics and long-soak tests.
 
 Acceptance: the exact source commit passes compile and Stage 50 tests; all required artifacts and checksums exist; live server/runtime certification passes. Until then the release gate stays BLOCKED.
-## Build and test policy
+## R16 build and test policy
 
-- Until Stage 50 is complete: no automatic test workflows and no test tasks during build.
-- The first final packaging pass is compile/package only: Gradle receives -x test for Terra, PNX and the adapter.
-- After a successful complete JAR and manifest exist: enable the test workflows, run the full suite, fix failures, rebuild and publish only the artifact that corresponds to the tested commit.
-- A successful patch-application check or core-only compile is not a release certification.
+- `r16-core-validation.yml`, `r16-stage47-patch-check.yml` and `r16-stage48-patch-check.yml` run on pushes to R16.
+- These workflows validate repository inputs, shell/Python/YAML/JSON/XML syntax, patch parsing/application, Java 21 regression suites, adapter/PNX contract suites, ConfigPack inventory, generated bounds profiles and Stage 50 static acceptance.
+- The full Gradle build/JAR workflow remains manual and has not been run for this checkpoint.
+- No live PNX server runtime smoke, world save/reload, restart/replay or long-soak certification has been performed.
+- A successful patch-application check, static acceptance or core-only compile is not a release certification.
 
 ## R15 discovery-density pass — 2026-11-30
 
