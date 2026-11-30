@@ -316,7 +316,7 @@ def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
         existing = {
             match.group(1)
             for line in lines[stage_index + 1:end]
-            if (match := re.fullmatch(r"    - ([A-Z0-9_]+)\s*\r?\n?", line))
+            if (match := re.match(r"^    - ([A-Z0-9_]+)(?:\s+#.*)?\s*(?:\r?\n)?$", line))
         }
         missing = [feature for feature in feature_ids if feature not in existing]
         insertion = end
