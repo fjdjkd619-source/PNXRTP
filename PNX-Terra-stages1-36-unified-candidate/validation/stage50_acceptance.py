@@ -143,8 +143,8 @@ def main() -> None:
     target_land_fraction_percent = 50.0 * (continental_values["continental-offset"] + 1.0)
 
     # Surface discoveries must not be restricted to the handful of new
-    # temperate fantasy biomes. The overlay injects sparse medieval structures
-    # into all concrete land biomes across climates.
+    # temperate fantasy biomes. The overlay injects sparse medieval discovery
+    # features into all concrete land biomes across climates.
     worldwide_land_features = (
         "FANTASY_FLOATING_ISLANDS",
         "FANTASY_RUINED_WATCHTOWERS",
