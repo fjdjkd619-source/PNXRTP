@@ -779,6 +779,11 @@ def main() -> None:
             and "terrain_column_blocks_sampled" in smoke_text
             and "world_scale_representative" in smoke_text,
             "runtime smoke must require a minimum actual block-column sample and label its local scope")
+    require("land + ocean != columns" in smoke_text
+            and "calculated = 100.0 * land / columns" in smoke_text
+            and "terrain-column counts or land percentage are inconsistent" in smoke_text
+            and '"scope_note": "biome-provider sampling only; actual generated blocks are reported separately below"' in smoke_text,
+            "runtime smoke must reconcile generated terrain counts and clearly separate biome-only sampling")
     require("fantasy_biome_count" in smoke_text and "fantasy_biome_sample_count" in smoke_text,
             "runtime smoke must confirm that fantasy biomes are actually selected by Terra's biome provider")
     require("placement skipped (fail-closed)" in smoke_text
