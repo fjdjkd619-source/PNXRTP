@@ -7,15 +7,13 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * Durable anchor-population barrier. A target waits for every anchor whose possible feature
  * footprint can overlap it. No method loads or generates a chunk.
  */
 public final class CrossChunkDependencyScheduler implements AutoCloseable {
-    private static final Logger LOGGER = LoggerFactory.getLogger(CrossChunkDependencyScheduler.class);
+    private static final System.Logger LOGGER = System.getLogger(CrossChunkDependencyScheduler.class.getName());
     private static final int MAX_REACH_BLOCKS = 4096;
     private final String worldKey;
     private final PlacementJournal journal;
@@ -50,8 +48,8 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         if(maxReachX<0||maxReachZ<0)throw new IllegalArgumentException("reach cannot be negative");
         if(maxReachX>MAX_REACH_BLOCKS||maxReachZ>MAX_REACH_BLOCKS)throw new IllegalArgumentException("reach exceeds safety limit");
         Set<ChunkPos> expected=expectedAnchors(target,maxReachX,maxReachZ);
-        LOGGER.info("[PNX-Terra] Cross-chunk barrier registered target={} expectedAnchors={} reachX={} reachZ={} requestDependencies={}",
-                target, expected.size(), maxReachX, maxReachZ, requestDependencies);
+        LOGGER.log(System.Logger.Level.INFO, String.format("[PNX-Terra] Cross-chunk barrier registered target=%s expectedAnchors=%d reachX=%d reachZ=%d requestDependencies=%s",
+                target, expected.size(), maxReachX, maxReachZ, requestDependencies));
         List<ChunkPos> toRequest=new ArrayList<>();
         TargetBarrier barrier;
         lock.lock();try{
@@ -162,9 +160,9 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
             }
         } finally { lock.unlock(); }
         if (barrier.firstRetryDiagnostic.compareAndSet(false, true)) {
-            LOGGER.info("[PNX-Terra] Cross-chunk barrier pending target={} expected={} completed={} acceptedInFlight={} retryableMissing={} firstMissing={}",
+            LOGGER.log(System.Logger.Level.INFO, String.format("[PNX-Terra] Cross-chunk barrier pending target=%s expected=%d completed=%d acceptedInFlight=%d retryableMissing=%d firstMissing=%s",
                     barrier.target, barrier.expected.size(), completedAnchors, acceptedRequestsStillInFlight,
-                    missing.size(), missing.stream().limit(12).toList());
+                    missing.size(), missing.stream().limit(12).toList()));
         }
         for (ChunkPos anchor : missing) {
             try {
