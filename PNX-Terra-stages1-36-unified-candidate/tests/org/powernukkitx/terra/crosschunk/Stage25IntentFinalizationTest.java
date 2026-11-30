@@ -38,6 +38,23 @@ public final class Stage25IntentFinalizationTest {
             check(supported.blocks==1&&supported.entities==1&&supported.physics==1,"all intent classes reach adapter before save");
             check(supported.saved&&supported.confirmed==1,
                     "BlockEntity batch is durably saved and rollback window closed on the Level scheduler before its heartbeat returns");
+            // Crash window: BlockEntity data reached durable chunk storage, but the
+            // separate WAL applied-digest acknowledgement has not yet been appended.
+            check(supported.persistedBlockEntities.size()==1,
+                    "BlockEntity intent reached durable chunk storage before simulated crash");
+            FakeChunk reopened = FakeChunk.reopened(supported);
+            var replayFuture = splitCoordinator.prepare(target,CompletableFuture.completedFuture(null),()->reopened);
+            check(!replayFuture.isDone()&&levelTasks.size()==1,
+                    "BlockEntity recovery replay remains serialized on the Level executor");
+            levelTasks.remove(0).run();
+            var replayPrepared = replayFuture.join();
+            check(reopened.entities==0&&reopened.persistedBlockEntities.size()==1,
+                    "recovery recognizes the persisted intent hash instead of registering a duplicate BlockEntity");
+            splitCoordinator.persist(replayPrepared,()->reopened);
+            check(journal.isChunkApplied("world",target,replayPrepared.digest()),
+                    "BlockEntity replay publishes acknowledgement only after the durable retry save");
+            check(reopened.persistedBlockEntities.size()==1,
+                    "recovery leaves exactly one persisted BlockEntity at the target position");
             splitCoordinator.persist(prepared,()->supported);
             check(supported.saved,"chunk persisted after complete intent application");
             check(journal.isChunkApplied("world",target,prepared.digest()),"acknowledgement follows durable save");
@@ -70,16 +87,33 @@ public final class Stage25IntentFinalizationTest {
     }
     private static final class FakeChunk implements ChunkFinalizationCoordinator.ChunkHandle {
         private final boolean supports; private final int chunkX,chunkZ; int blocks,entities,physics; int rollbackCount,confirmed; boolean saved; boolean failSave;
+        final Set<String> persistedBlockEntities=new HashSet<>(), stagedBlockEntities=new HashSet<>();
         FakeChunk(boolean supports){this(supports,0,0);}
         FakeChunk(boolean supports,int chunkX,int chunkZ){this.supports=supports;this.chunkX=chunkX;this.chunkZ=chunkZ;}
+        static FakeChunk reopened(FakeChunk previous) {
+            FakeChunk reopened=new FakeChunk(previous.supports,previous.chunkX,previous.chunkZ);
+            reopened.persistedBlockEntities.addAll(previous.persistedBlockEntities);
+            reopened.saved=true;
+            return reopened;
+        }
         public ChunkPos position(){return new ChunkPos(chunkX,chunkZ);} public boolean isLoaded(){return true;}
         public boolean isGenerated(){return true;} public boolean isInitiated(){return true;}
         public void applyProjection(NavigableMap<PlacementProjection.Position,PlacementProjection.Winner> p){blocks=p.size();}
-        public void applyBlockEntityIntents(NavigableMap<PlacementProjection.Position,PlacementProjection.EntityWinner> p){if(!supports&&!p.isEmpty())throw new UnsupportedOperationException();entities=p.size();}
+        public void applyBlockEntityIntents(NavigableMap<PlacementProjection.Position,PlacementProjection.EntityWinner> p){
+            if(!supports&&!p.isEmpty())throw new UnsupportedOperationException();
+            for(var entry:p.entrySet()) {
+                String key=entry.getKey().toString()+":"+entry.getValue().intent().type();
+                if(!persistedBlockEntities.contains(key)&&stagedBlockEntities.add(key)) entities++;
+            }
+        }
         public void applyPhysicsIntents(List<PhysicsIntent> p){if(!supports&&!p.isEmpty())throw new UnsupportedOperationException();physics=p.size();}
-        public void rollbackBlockEntityIntents(){rollbackCount++;entities=0;}
-        public void confirmBlockEntityIntents(){confirmed++;}
-        public void saveDurably() throws java.io.IOException {if(failSave)throw new java.io.IOException("simulated durable write failure");saved=true;}
+        public void rollbackBlockEntityIntents(){rollbackCount++;stagedBlockEntities.clear();entities=0;}
+        public void confirmBlockEntityIntents(){confirmed++;stagedBlockEntities.clear();}
+        public void saveDurably() throws java.io.IOException {
+            if(failSave)throw new java.io.IOException("simulated durable write failure");
+            persistedBlockEntities.addAll(stagedBlockEntities);
+            saved=true;
+        }
     }
     private static void check(boolean value,String message){if(!value)throw new AssertionError(message);}
 }
