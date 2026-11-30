@@ -346,8 +346,8 @@ def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
     # Some pinned upstream biome YAML files have no trailing newline. Add a
     # line boundary before appending new stages, or the first feature becomes
     # part of the preceding scalar instead of a sibling list item.
-    if lines and not lines[-1].endswith(("\\n", "\\r")):
-        lines[-1] += "\\n"
+    if lines and not lines[-1].endswith(("\n", "\r")):
+        lines[-1] += "\n"
     stage_index = next(
         (i for i, line in enumerate(lines) if line.rstrip("\r\n") == f"  {stage}:"),
         None,
