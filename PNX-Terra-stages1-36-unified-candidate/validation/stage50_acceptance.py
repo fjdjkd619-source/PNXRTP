@@ -95,6 +95,21 @@ def main() -> None:
     require(re.search(r"(?m)^\s+- FANTASY_CRYSTAL_CAVES: 1$", cave_extrusion) is not None,
             "FANTASY_CRYSTAL_CAVES: LAND_CAVES extrusion entry missing")
 
+    cave_biome = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_CRYSTAL_CAVES"]).read_text(encoding="utf-8")) or {}
+    require({"CAVE", "BASE"}.issubset(set(cave_biome.get("extends", []))),
+            "FANTASY_CRYSTAL_CAVES: CAVE/BASE inheritance missing")
+    cave_features = cave_biome.get("features", {})
+    require("LUSH_CAVE_WATER_POOLS" in cave_features.get("preprocessors", []),
+            "FANTASY_CRYSTAL_CAVES: native lush-cave water pools missing")
+    require("FANTASY_CRYSTAL_CLUSTERS" in cave_features.get("landforms", []),
+            "FANTASY_CRYSTAL_CAVES: crystal clusters missing")
+    for feature_id in ("CAVE_GLOW_LICHEN", "CAVE_SPORE_BLOSSOMS", "CAVE_GLOW_BERRIES", "SMALL_DRIPLEAF_CAVES", "BIG_DRIPLEAF_CAVES"):
+        require(feature_id in cave_features.get("flora", []),
+                f"FANTASY_CRYSTAL_CAVES: native cave flora {feature_id} missing")
+    for feature_id in ("FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_UNDERGROUND_CATACOMBS"):
+        require(feature_id in cave_features.get("structures", []),
+                f"FANTASY_CRYSTAL_CAVES: underground landmark {feature_id} missing")
+
     meta_text = (config / "meta.yml").read_text(encoding="utf-8")
     floating_anchor = re.search(r"(?m)^floating-island-max-y:\s*(\d+)", meta_text)
     require(floating_anchor is not None, "floating-island-max-y metadata key missing")
