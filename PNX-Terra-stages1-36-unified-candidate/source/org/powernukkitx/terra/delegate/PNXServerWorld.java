@@ -153,7 +153,8 @@ public class PNXServerWorld implements ServerWorld {
         }
         PlacementTransaction child = new PlacementTransaction(parent.featureId, structureId,
                 parent.originX, parent.originY, parent.originZ, parent.guard, new BlockManager(level.getLevel()), parent,
-                new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), null, parent.owner, null, null);
+                new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), null, parent.owner,
+                parent.journalTicket, parent.journalKey);
         activePlacement = child;
         return scopeFor(child, false);
     }
@@ -391,7 +392,14 @@ public class PNXServerWorld implements ServerWorld {
         PlacementTransaction cachedIn = findCached(tx, position);
         boolean inBatch = level.isCached(position);
         boolean loaded = level.getLevel().isChunkLoaded(x >> 4, z >> 4);
-        tx.guard.beforeRead(x, y, z, cachedIn != null || inBatch || loaded);
+        if (cachedIn == null && !inBatch && !loaded) {
+            // Never force-load or fail a root placement for a read-only probe into an
+            // unavailable neighbor. The guard still enforces the declared read envelope
+            // and read budget; AIR is a conservative unknown-terrain result.
+            tx.guard.beforeUnavailableRead(x, y, z);
+            return PNXAdapter.adapt(BlockAir.STATE);
+        }
+        tx.guard.beforeRead(x, y, z, true);
         if (cachedIn != null) return PNXAdapter.adapt(cachedIn.staged.getCachedBlock(x, y, z).getBlockState());
         if (inBatch) return PNXAdapter.adapt(level.getCachedBlock(x, y, z).getBlockState());
         return PNXAdapter.adapt(level.getBlockIfCachedOrLoaded(x, y, z).getBlockState());
