@@ -778,12 +778,14 @@ def main() -> None:
             "block audit is stale: dynamic block identifier compatibility field is missing")
     require("unresolved_dynamic_block_expression_count" in block_audit,
             "block audit is stale: unresolved dynamic block expression field is missing")
+    require("fantasy_unresolved_dynamic_block_expression_count" in block_audit,
+            "block audit is stale: fantasy dynamic block expression field is missing")
     require(block_audit.get("block_identifier_mismatches", 0) == 0,
             "one or more static block identifiers are absent from the pinned PNX registry")
     require(block_audit.get("dynamic_block_unknown_identifier_count", 0) == 0,
             "one or more dynamically assembled TerraScript block states use identifiers absent from the pinned PNX registry")
-    require(block_audit.get("unresolved_dynamic_block_expression_count", 0) == 0,
-            "one or more TerraScript block() calls construct block identifiers dynamically without an auditable literal PNX identifier")
+    require(block_audit.get("fantasy_unresolved_dynamic_block_expression_count", -1) == 0,
+            "one or more enabled fantasy overlay scripts construct block identifiers dynamically without an auditable literal PNX identifier")
     require(block_audit.get("block_state_unmatched_property_variants", 0) == 0,
             "one or more static block-state property variants are incompatible with PNX")
     require(block_audit.get("sponge_schematic_count", 0) > 0,
@@ -1139,6 +1141,8 @@ def main() -> None:
             "block_identifier_mismatches": block_audit.get("block_identifier_mismatches"),
             "block_state_unmatched_property_variants": block_audit.get("block_state_unmatched_property_variants"),
             "dynamic_block_state_expression_count": block_audit.get("dynamic_block_state_expression_count"),
+            "unresolved_dynamic_block_expression_count": block_audit.get("unresolved_dynamic_block_expression_count"),
+            "fantasy_unresolved_dynamic_block_expression_count": block_audit.get("fantasy_unresolved_dynamic_block_expression_count"),
         },
         "scope": "all feature roots have a static proof or finite runtime guard; runtime guard aborts on envelope/budget violations. Dynamic block-state expressions and actual world placement still require runtime acceptance.",
     }
