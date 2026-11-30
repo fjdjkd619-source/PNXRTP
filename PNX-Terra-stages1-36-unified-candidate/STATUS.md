@@ -176,3 +176,5 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Strengthened the road acceptance gates: Stage 50 now checks the final block-write result at every road coordinate, not merely whether gravel appears somewhere in the script. Static read-back confirms all 216 ancient-city and 132 village road cells finish as gravel.
 
 - Added a Stage 50 final-write gate for both underground crypt side-chamber connectors: 12 doorway cells must remain air and six lintel cells must remain deepslate brick.
+
+- Opened two opposing 3×3 cave-facing wall portals in each of the catacomb, hall and crypt structures (54 final air cells total). Stage 50 now gates every portal cell. External cave access is not guaranteed by the existing vertical-only locator and requires runtime validation.
