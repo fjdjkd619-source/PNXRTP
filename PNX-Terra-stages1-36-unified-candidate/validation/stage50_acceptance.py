@@ -792,6 +792,15 @@ def main() -> None:
     require(terra_generator.is_file(), "TerraGenerator source is missing")
     generator_text = terra_generator.read_text(encoding="utf-8")
     smoke_text = runtime_smoke.read_text(encoding="utf-8")
+    chunk_finalizer_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "finalize" / "PnxChunkHandle.java").read_text(encoding="utf-8")
+    entity_applier_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "pnx" / "PnxEntitySpawnIntentApplier.java").read_text(encoding="utf-8")
+    require("pos.y() > chunk.getDimensionData().getMaxHeight()" in chunk_finalizer_text
+            and "neighbourY > maxHeight" in chunk_finalizer_text
+            and "intent.y() > chunk.getDimensionData().getMaxHeight()" in entity_applier_text,
+            "PNX dimension maximum Y is inclusive across block, physics-neighbour and entity finalization")
+    require("for (int y = maxY; y >= minY; y--)" in generator_text
+            and "for(int y=minHeight;y<=maxHeight;y++)" in generator_text,
+            "Terra terrain sampling and biome assignment must include the inclusive maximum Y layer")
     require("Continental biome sample" in generator_text and "gridSize = 64" in generator_text,
             "TerraGenerator must emit the deterministic 4096-point continental biome sample")
     require("landPercent" in generator_text and "getID().toLowerCase(Locale.ROOT)" in generator_text,
