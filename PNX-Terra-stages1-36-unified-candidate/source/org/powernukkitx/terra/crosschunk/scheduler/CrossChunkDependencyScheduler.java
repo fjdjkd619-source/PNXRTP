@@ -15,6 +15,9 @@ import java.util.concurrent.locks.ReentrantLock;
 public final class CrossChunkDependencyScheduler implements AutoCloseable {
     private static final System.Logger LOGGER = System.getLogger(CrossChunkDependencyScheduler.class.getName());
     private static final int MAX_REACH_BLOCKS = 4096;
+    // Bound per-target memory and dependency fan-out before constructing the anchor set.
+    // The 256-block runtime fallback requires 1,089 anchors and remains supported.
+    private static final int MAX_EXPECTED_ANCHORS = 8192;
     private final String worldKey;
     private final PlacementJournal journal;
     private final AnchorRequester requester;
@@ -116,6 +119,19 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         long minBlockZ=(long)target.z()*16, maxBlockZ=minBlockZ+15;
         int minAnchorX=ceilDiv(minBlockX-reachX-15,16), maxAnchorX=floorDiv(maxBlockX+reachX,16);
         int minAnchorZ=ceilDiv(minBlockZ-reachZ-15,16), maxAnchorZ=floorDiv(maxBlockZ+reachZ,16);
+        long width = (long) maxAnchorX - minAnchorX + 1L;
+        long depth = (long) maxAnchorZ - minAnchorZ + 1L;
+        long anchorCount;
+        try {
+            anchorCount = Math.multiplyExact(width, depth);
+        } catch (ArithmeticException overflow) {
+            throw new IllegalArgumentException("Dependency envelope is too large to represent safely", overflow);
+        }
+        if (width <= 0 || depth <= 0 || anchorCount > MAX_EXPECTED_ANCHORS) {
+            throw new IllegalArgumentException("Dependency envelope requires " + anchorCount
+                    + " source anchors; safety limit is " + MAX_EXPECTED_ANCHORS
+                    + " (reachX=" + reachX + ", reachZ=" + reachZ + ")");
+        }
         TreeSet<ChunkPos> result=new TreeSet<>();
         for(int x=minAnchorX;x<=maxAnchorX;x++)for(int z=minAnchorZ;z<=maxAnchorZ;z++)result.add(new ChunkPos(x,z));
         return Collections.unmodifiableSet(result);
