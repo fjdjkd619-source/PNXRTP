@@ -150,3 +150,9 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - The generator also requires all thirteen enabled fantasy structure roots to be present and to receive generated static interval proofs. Runtime-bounded fallback remains available for other roots, but cannot silently substitute for any of the fantasy structures.
 - `.github/workflows/build.yml` explicitly passes `--minimum-roots 200`; Stage 50 now statically checks the generator gate, all thirteen required fantasy IDs, and the workflow argument.
 - This prevents an incomplete/stale inventory or a dynamic/unproven fantasy structure from reaching the adapter patch stage. The workflow and acceptance suite remain unexecuted; this is source-level validation only.
+
+## R15 discovery-density pass — 2026-11-30
+
+- Tuned ten fantasy PADDED_GRID distributors to reduce the distance between discovery opportunities: sanctuaries 512+128, castles 768+192, floating islands 768+192, homesteads 384+128, lakes/villages 640+160, watchtowers 384+128, underground halls 768+192, catacombs 512+128 and water bridges 512+128. Ancient cities remain intentionally rare at 3072+768; crystal clusters and crypts retain their tighter cave/landform layouts.
+- Verified against the pinned Terra 6.6.1 source that PADDED_GRID places one deterministic point inside each `(width + padding)` cell. The new layouts therefore increase discovery opportunities without changing structure geometry or locator rules.
+- Stage 50 now checks exact `(width, padding)` pairs rather than width alone. This is a source-level config change; no build, test, ConfigPack migration or runtime density measurement has been performed.
