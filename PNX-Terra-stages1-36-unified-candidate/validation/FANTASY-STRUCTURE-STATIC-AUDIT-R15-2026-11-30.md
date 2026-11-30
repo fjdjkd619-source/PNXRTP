@@ -18,7 +18,7 @@ execution.
 | Measure | Result |
 |---|---:|
 | Fantasy structure scripts inspected | 13 |
-| Literal `block(x,y,z,id)` calls | 28,196 |
+| Literal `block(x,y,z,id)` calls | 29,099 |
 | Calls with non-literal coordinates or block IDs | 0 |
 | Unique literal block-state strings | 64 |
 | Exact state-key matches in pinned PNX registry | 33 |
@@ -46,9 +46,9 @@ coordinates in `block(...)` calls only. The village and ancient-city entries inc
 | fantasy_homestead | 591 | -8..8 | 0..7 | -8..8 |
 | fantasy_lake | 241 | -7..7 | -2..1 | -8..8 |
 | fantasy_ruined_watchtower | 1,082 | -5..5 | 0..20 | -5..5 |
-| fantasy_underground_crypt | 2,025 | -18..18 | -6..2 | -8..8 |
-| fantasy_underground_hall | 1,780 | -12..12 | -5..5 | -8..8 |
-| fantasy_underground_catacombs | 2,049 | -14..14 | -7..0 | -9..9 |
+| fantasy_underground_crypt | 2,288 | -18..18 | -6..2 | -8..8 |
+| fantasy_underground_hall | 2,068 | -12..12 | -5..5 | -8..8 |
+| fantasy_underground_catacombs | 2,401 | -14..14 | -7..0 | -9..9 |
 | fantasy_village | 1,591 | -30..30 | 0..6 | -30..30 |
 | fantasy_water_bridge | 1,490 | -18..18 | -8..2 | -4..4 |
 
@@ -96,8 +96,8 @@ The scripts were additionally grouped by local `(x,y,z)` coordinate. Most struct
 | fantasy_lake | 241 | 233 | 8 | 8 | 0 |
 | fantasy_underground_catacombs | 2,049 | 2,005 | 42 | 17 | 25 |
 | fantasy_village | 1,591 | 1,417 | 174 | 165 | 9 |
-| Other nine structures | 21,303 | 21,303 | 0 | 0 | 0 |
-| **All thirteen structures** | **28,196** | **27,641** | **537** | **503** | **34** |
+| Other nine structures | 21,854 | 21,854 | 0 | 0 | 0 |
+| **All thirteen structures** | **29,099** | **28,544** | **537** | **498** | **39** |
 
 Repeated writes are not automatically errors: the listed overlays are deliberate construction layers, and the final block at a coordinate depends on TerraScript execution order. This audit records and locks the current profile; it does not certify the adapter's runtime write ordering.
 
@@ -109,6 +109,9 @@ A final-write-order audit confirms that all 216 ancient-city approach-road coord
 
 The crypt has a central burial hall and two side chambers. Its two side connectors are explicitly carved as three-wide, two-block-high openings at x=-10 and x=10 (y=-3..-2, z=-1..1), with deepslate-brick lintels at y=-1. Stage 50 now verifies the final block at all 12 connector cells and all six lintel cells, so later decorative edits cannot silently seal either passage.
 
-## Paired cave-facing entrances
+## Four-direction cave access and locator gating
 
-All three underground structures now explicitly carve two opposing, three-wide and three-high portals in their north/south perimeter walls (18 air cells per structure; 54 total). Catacomb portals are at z=±9, y=-5..-3; hall and crypt portals are at z=±8, y=-3..-1; all use x=-1..1. Stage 50 checks the final write at every portal coordinate. These openings remove the previously sealed perimeter but do not by themselves guarantee a navigable external cave: the locator checks air vertically at the anchor, not air immediately beyond either wall. Runtime cave connectivity remains unverified.
+The three underground structures now have a four-direction cross-shaped corridor network. Catacombs use a 3×3 passage cross spanning X=±14 and Z=±9 at Y=-5..-3 (405 air cells); halls use X=±12 and Z=±8 at Y=-3..-1 (351 air cells); crypts use X=±18 and Z=±8 at Y=-3..-2 (306 air cells). The crypt passage remains two blocks high so its internal deepslate-brick lintels above the side-chamber connectors remain intact. Each structure has four cardinal 3-wide portals.
+
+Each feature adds Terra's `ADJACENT_PATTERN` locator with `MATCH_AIR` over the matching vertical clearance. The locator accepts a placement only when at least one of the four adjacent cardinal columns contains the required natural cave air, and the carved corridor continues from that column to the structure perimeter. Stage 50 checks the complete final-air corridor volume and the adjacent-locator type and offset range. This is a source/configuration-level guarantee; Terra 6.6.1 parsing and actual world cave connectivity still require runtime smoke.
+
