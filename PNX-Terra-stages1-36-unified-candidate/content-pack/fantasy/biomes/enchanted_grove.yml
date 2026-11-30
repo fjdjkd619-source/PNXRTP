@@ -1,0 +1,29 @@
+id: ENCHANTED_GROVE
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_TEMPERATE_OCEANIC
+  - EQ_LAND
+  - CARVING_LAND
+  - BASE
+color: $biomes/colors.yml:ENCHANTED_GROVE
+
+tags:
+  - LAND_CAVES
+  - USE_RIVER
+
+vanilla: minecraft:dark_forest
+
+palette:
+  - GRASS: $meta.yml:top-y
+  - MOSS_BLOCK: $meta.yml:top-y - 1
+  - << meta.yml:palette-bottom
+
+features:
+  flora:
+    - GRASS
+    - POPPY_PATCH
+    - DANDELION_PATCH
+    - BUSH
+  trees:
+    - SPARSE_OAK_TREES
+    - SPARSE_FALLEN_OAK_TREES

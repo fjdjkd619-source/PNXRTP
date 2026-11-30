@@ -42,6 +42,53 @@ done
 for file in "${STRUCTURE_FILES[@]}"; do
   [[ -s "$PACK/structures/fantasy/$file" ]] || { echo "Missing fantasy structure source: $file" >&2; exit 1; }
 done
+
+BIOME_FILES=(
+  crystal_highlands.yml
+  enchanted_grove.yml
+  ancient_highlands.yml
+)
+for file in "${BIOME_FILES[@]}"; do
+  [[ -s "$PACK/biomes/$file" ]] || { echo "Missing fantasy biome source: $file" >&2; exit 1; }
+done
+mkdir -p "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy"
+for file in "${BIOME_FILES[@]}"; do
+  install -m 0644 "$PACK/biomes/$file" "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/$file"
+done
+
+# Register biome colors and insert the fantasy biome choices into climate/elevation buckets.
+python3 - "$TERRA_CONFIG/biomes/colors.yml" "$TERRA_CONFIG/biome-distribution/stages/set_biomes_in_climates.yml" <<'PY'
+from pathlib import Path
+import re, sys
+colors_path, climates_path = map(Path, sys.argv[1:])
+colors = colors_path.read_text(encoding="utf-8")
+color_entries = {
+    "CRYSTAL_HIGHLANDS": "0x72b8c9",
+    "ENCHANTED_GROVE": "0x477a52",
+    "ANCIENT_HIGHLANDS": "0x8c8065",
+}
+for key, value in color_entries.items():
+    if not re.search(rf"(?m)^{key}:\\s*", colors):
+        colors = colors.rstrip() + f"\\n\\n{key}: {value}\\n"
+colors_path.write_text(colors, encoding="utf-8")
+
+climates = climates_path.read_text(encoding="utf-8")
+def add_to_bucket(bucket, biome):
+    global climates
+    pattern = re.compile(rf"(?m)^(      {re.escape(bucket)}:\\n)((?:        - [^\\n]+\\n)+)")
+    match = pattern.search(climates)
+    if not match:
+        raise SystemExit(f"Missing climate bucket: {bucket}")
+    if re.search(rf"(?m)^        - {re.escape(biome)}:", match.group(2)):
+        return
+    climates = climates[:match.end()] + f"        - {biome}: 1\\n" + climates[match.end():]
+add_to_bucket("temperate-warm-highlands", "CRYSTAL_HIGHLANDS")
+add_to_bucket("temperate-warm-highlands", "ANCIENT_HIGHLANDS")
+add_to_bucket("temperate-warm", "ENCHANTED_GROVE")
+climates_path.write_text(climates, encoding="utf-8")
+print("Fantasy biome distribution registered: 3 biomes")
+PY
+
 mkdir -p "$TERRA_CONFIG/features/fantasy" "$TERRA_CONFIG/structures/fantasy"
 for file in "${FEATURE_FILES[@]}"; do
   install -m 0644 "$PACK/features/fantasy/$file" "$TERRA_CONFIG/features/fantasy/$file"
