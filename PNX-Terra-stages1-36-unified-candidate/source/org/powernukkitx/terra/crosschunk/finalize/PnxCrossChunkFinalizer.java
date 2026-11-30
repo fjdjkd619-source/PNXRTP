@@ -34,7 +34,7 @@ public final class PnxCrossChunkFinalizer {
 
     public static void persistTarget(PnxGenerationJournalRuntime runtime, Level level, IChunk generatingChunk) throws IOException {
         ChunkPos target = new ChunkPos(generatingChunk.getX(), generatingChunk.getZ());
-        Prepared<PnxChunkHandle> prepared = runtime.takePendingFinalization(target);
+        Prepared<PnxChunkHandle> prepared = runtime.getPendingFinalization(target);
         if (prepared == null) throw new IOException("Missing prepared cross-chunk finalization for " + target);
         ChunkFinalizationCoordinator<PnxChunkHandle> coordinator = new ChunkFinalizationCoordinator<>(
                 runtime.worldKey(), runtime.journal(), Runnable::run);
@@ -47,6 +47,9 @@ public final class PnxCrossChunkFinalizer {
             return loaded == preparedHandle.chunk() && loaded == generatingChunk
                     ? preparedHandle : null;
         });
+        // Keep the prepared handle available if save/acknowledgement throws. A later
+        // persistence retry must reuse the exact same chunk adapter and staged-intent state.
+        runtime.clearPendingFinalization(target, prepared);
         LOGGER.info("[PNX-Terra] Cross-chunk target persisted chunk={}", target);
     }
 
