@@ -1,6 +1,6 @@
 # Stages 43–50 — completion plan for R15
 
-**Current source state (2026-11-30):** R15 contains the Stage 1–48 source overlays, a migrated Terra 6.6.1 fantasy ConfigPack installer, and a Stage 50 acceptance harness. The fantasy manifest is v0.9.11 with thirteen feature roots/structures and twelve biome definitions. Recent source additions include rolling plains, eroded valleys and canyonlands terrain variants; rivers, waterfall processors and stepped ponds; native lush-cave ecology; ceiling-anchored crypts/halls/catacombs; hamlets and ancient city/temple districts. These are configuration/source changes, not runtime-certified generation.
+**Current source state (2026-11-30):** R15 contains the Stage 1–48 source overlays, a migrated Terra 6.6.1 fantasy ConfigPack installer, and a Stage 50 acceptance harness. The fantasy manifest is v0.9.12 with thirteen feature roots/structures and twelve biome definitions. Recent source additions include rolling plains, eroded valleys and canyonlands terrain variants; rivers, waterfall processors and stepped ponds; native lush-cave ecology; ceiling-anchored crypts/halls/catacombs; hamlets and ancient city/temple districts. These are configuration/source changes, not runtime-certified generation.
 
 The latest recorded structure inventory before the catacomb, village, ancient-city and lake additions reported 231 unique feature roots before the four new fantasy roots: 44 static profiles and 187 finite runtime-bounded profiles, with no enabled root assigned deny-all. That inventory must be regenerated after the four new roots are added; no updated inventory, bounds catalog, Stage 50 acceptance run, build, JAR, or runtime smoke is claimed here.
 
@@ -10,7 +10,7 @@ The latest recorded structure inventory before the catacomb, village, ancient-ci
 
 A new source-level audit now covers all thirteen fantasy structure scripts: 27,848 literal block calls, 64 unique block-state strings, 33 exact PNX registry matches, 31 subset-compatible states, and zero unmatched identifiers/states. This is static evidence only; bounds-catalog regeneration and runtime verification remain open. See `validation/FANTASY-STRUCTURE-STATIC-AUDIT-R15-2026-11-30.md`.
 
-The R15 runtime-smoke preflight was brought into line with manifest v0.9.11: it now checks all thirteen feature definitions and structure scripts, all ten biome definitions, surface climate distribution plus the `LAND_CAVES` extrusion, and the R5 continental offset of 0.35. This is a source-level harness correction only; it has not been executed.
+The R15 runtime-smoke preflight was brought into line with manifest v0.9.12: it now checks all thirteen feature definitions and structure scripts, all twelve biome definitions, surface climate distribution plus the `LAND_CAVES` extrusion, and the R5 continental offset of 0.35. This is a source-level harness correction only; it has not been executed.
 
 The release gate remains **BLOCKED**. Do not deploy until the exact current commit builds, acceptance passes, content requirements are substantially complete, and live server/runtime certification is complete. Stage numbers are work packages, not claims that every stage is complete.
 
@@ -114,7 +114,7 @@ The current manifest v0.9.10 contains thirteen feature families:
 - Ruined ancient city districts with a stepped central temple and civic ruins.
 - Rare surface ponds with stepped water basins, gravel shores and mossy stone rims.
 
-Ten biome definitions are registered: three original temperate surface biomes, two Mediterranean highland variants, one Mediterranean canyonlands biome, one subtropical grove variant, one rolling temperate plains biome, one eroded mountain-valley biome, and a dedicated fantasy crystal-cave biome. The cave biome inherits Terra's cave/base pipeline, native lush-cave pools and flora, and crystal/crypt/hall/catacomb features. Highland variants retain the pinned Terra river replacement and travertine waterfall feature pipeline.
+Twelve biome definitions are registered: nine surface biomes and three underground variants. The surface set includes the original oceanic Crystal Highlands, Ancient Highlands and Enchanted Grove; Mediterranean variants of both highland biomes; a subtropical-humid Enchanted Grove; Mediterranean Canyonlands; rolling Whispering Plains; and eroded Whispering Valleys. These inherit the pinned temperate environment profiles and use the intended terrain samplers (EQ_MOUNTAINS, EQ_ROCKY, EQ_MULTI_TERRACED_LAND, EQ_ROCKY_BUTTES, EQ_FLAT_BUMPY and EQ_ERODED_MOUNTAINS). All retain land carving and river integration. The three cave variants are Crystal Caves, Moss Grotto and Deepslate Abyss. Crystal Caves use ancient-cave/deepslate palettes with crystal clusters, crypts, halls, catacombs and native cave flora/water pools; Moss Grotto uses the native lush-cave palette, water pools, azalea landforms, moss, vines and dripleaf; Deepslate Abyss uses ancient-cave/deepslate palettes with fossils, suspicious deposits, trial-ruin remnants and underground landmarks. All three are weighted destinations in Terra's native `LAND_CAVES` cellular extrusion. The four highland variants also invoke Terra's pinned `TRAVERTINE_WATER` preprocessor and `TRAVERTINE_WATERFALLS` postprocessor.
 
 Underground landmark locators now require a solid cave-ceiling anchor with open air immediately below and sample twelve candidate heights. The catacomb TerraScript has 2,049 block calls within a local envelope of X ±14, Y -7..0, Z ±9. This is a static source inspection only; TerraScript loading, bounds-catalog inclusion, block compatibility and physical placement have not been tested.
 
@@ -133,7 +133,7 @@ Acceptance: the complete content pack loads through pinned Terra 6.6.1; every en
 **Harness updated on R15; execution remains deferred.**
 
 The current `validation/run-stage50-acceptance.sh` includes:
-- Manifest checks for all thirteen fantasy feature/structure roots and ten biome definitions.
+- Manifest checks for all thirteen fantasy feature/structure roots and twelve biome definitions.
 - Surface climate distribution and dedicated `LAND_CAVES` extrusion checks.
 - Cave landmark ceiling-anchor and twelve-candidate sampling checks.
 - ConfigPack inventory and bounds-catalog coverage checks.
