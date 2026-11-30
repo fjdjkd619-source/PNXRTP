@@ -7,6 +7,8 @@
 - Fantasy ConfigPack manifest: **0.9.12**.
 - В overlay зарегистрированы **13 feature/structure roots** и **12 biome definitions**.
 - Поверхностные варианты включают oceanic, Mediterranean и subtropical temperate biomes; три fantasy cave biome variants (crystal caves, moss grotto, deepslate abyss) подключены к `LAND_CAVES`.
+- Whispering Plains назначены в отдельные flat-elevation climate buckets Terra; Whispering Valleys остаются в highlands, Canyonlands — в dry Mediterranean highlands.
+- Stage 50 дополнен независимым пересчётом literal `block()`-границ всех 13 fantasy scripts, preflight-проверкой сгенерированного Origen catalog и runtime-проверкой 4 096 точек land/ocean + fantasy-biome provider sample. Проверки пока не запускались.
 - Добавлены native cave pools/flora, crystal clusters, crypts, halls и трёхкамерные catacombs; highland biomes подключены к upstream river/waterfall pipeline.
 - `content-pack/apply-fantasy-pack.sh` устанавливает и проверяет overlay; CI сначала мигрирует pinned Terra 6.6.1 ConfigPack, затем применяет fantasy content и генерирует актуальный bounds catalog.
 - Последний записанный inventory snapshot до добавления catacombs содержал 231 feature root (44 static, 187 finite runtime-bounded). Текущий inventory и catalog после catacomb root ещё требуется пересоздать.
