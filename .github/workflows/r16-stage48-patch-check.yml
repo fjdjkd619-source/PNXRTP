@@ -1,6 +1,8 @@
 name: R16 Stage 1-48 patch validation
 
 on:
+  push:
+    branches: [R16]
   workflow_dispatch:
 
 permissions:
@@ -93,6 +95,7 @@ jobs:
           python3 "$CANDIDATE/tools/generate_bounds_profiles.py" \
             --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
             --source-root "$GITHUB_WORKSPACE/terra-config" \
+            --minimum-roots 228 \
             --output "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
             | tee "$RUNNER_TEMP/bounds-profile-summary.json"
 
