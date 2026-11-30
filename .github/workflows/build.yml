@@ -180,6 +180,8 @@ jobs:
           cp -a terra-config/. artifact-output/content-pack/terra-overworld-fantasy/
           rm -rf artifact-output/content-pack/terra-overworld-fantasy/.git
           cp candidate/PNX-Terra-stages1-36-unified-candidate/content-pack/fantasy/manifest.json artifact-output/content-pack/manifest.json
+          mkdir -p artifact-output/deployment
+          cp -a candidate/PNX-Terra-stages1-36-unified-candidate/deployment/. artifact-output/deployment/
           cp "$RUNNER_TEMP/terra-configpack-inventory.json" artifact-output/content-pack/
           cp "$RUNNER_TEMP/terra-r4-migration.json" artifact-output/content-pack/
           cp "$RUNNER_TEMP/terra-r4-migration.log" artifact-output/content-pack/
