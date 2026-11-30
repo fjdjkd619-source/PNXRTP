@@ -751,10 +751,18 @@ def static_yaml_ore(sid, definitions) -> Profile:
                    deps, evidence)
 
 
-def java_num(v: float) -> int:
+def bound_low(v: float) -> int:
+    """Round a lower interval endpoint outward toward negative infinity."""
     if not math.isfinite(v) or abs(v) > 2_147_483_647:
         raise AnalysisError(f"coordinate outside Java int range: {v}")
-    return math.floor(v) if v < 0 else math.ceil(v)
+    return math.floor(v)
+
+
+def bound_high(v: float) -> int:
+    """Round an upper interval endpoint outward toward positive infinity."""
+    if not math.isfinite(v) or abs(v) > 2_147_483_647:
+        raise AnalysisError(f"coordinate outside Java int range: {v}")
+    return math.ceil(v)
 
 
 def java_string(s: str) -> str:
@@ -768,10 +776,10 @@ def profile_entry(p: Profile) -> str:
     return (
         f"            Map.entry({java_string(p.structure_id)}, profile("
         f"{java_string(p.structure_id)}, "
-        f"{java_num(w.x.low)}, {java_num(w.y.low)}, {java_num(w.z.low)}, "
-        f"{java_num(w.x.high)}, {java_num(w.y.high)}, {java_num(w.z.high)}, "
-        f"{java_num(r.x.low)}, {java_num(r.y.low)}, {java_num(r.z.low)}, "
-        f"{java_num(r.x.high)}, {java_num(r.y.high)}, {java_num(r.z.high)}, "
+        f"{bound_low(w.x.low)}, {bound_low(w.y.low)}, {bound_low(w.z.low)}, "
+        f"{bound_high(w.x.high)}, {bound_high(w.y.high)}, {bound_high(w.z.high)}, "
+        f"{bound_low(r.x.low)}, {bound_low(r.y.low)}, {bound_low(r.z.low)}, "
+        f"{bound_high(r.x.high)}, {bound_high(r.y.high)}, {bound_high(r.z.high)}, "
         f"{p.max_writes}, {p.max_reads}, {p.max_entities}, "
         f"List.of({deps}), {java_string(p.evidence)}))"
     )
