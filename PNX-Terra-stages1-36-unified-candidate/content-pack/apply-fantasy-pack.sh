@@ -138,14 +138,29 @@ for key, value in values.items():
     pattern = re.compile(rf"(?m)^({re.escape(key)}:[ \t]*)[^\r\n]*(.*)$")
     text, count = pattern.subn(lambda m: m.group(1) + value + m.group(2), text, count=1)
     if count != 1:
-        raise SystemExit(f"R4 overlay expected exactly one customization key: {key}")
+        raise SystemExit(f"R5 overlay expected exactly one customization key: {key}")
 path.write_text(text, encoding="utf-8")
 Path(sys.argv[2]).write_text(
-    "R4 ConfigPack terrain tuning applied to Terra 6.6.1 checkout.\n"
+    "R5 continental rebalance + R4 terrain tuning applied to Terra 6.6.1 checkout.\n"
     + "\n".join(f"{k}: {v}" for k, v in values.items()) + "\n",
     encoding="utf-8",
 )
-print(f"R4 terrain overlay applied: {len(values)} settings")
+print(f"R5 continental rebalance and terrain overlay applied: {len(values)} settings")
+PY
+
+# Guard against the former ocean-heavy R4 continental settings being reintroduced.
+python3 - "$TERRA_CONFIG/customization.yml" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+text = Path(sys.argv[1]).read_text(encoding="utf-8")
+expected = {"continental-scale": "0.8", "continental-offset": "0.35"}
+for key, value in expected.items():
+    matches = re.findall(rf"(?m)^{re.escape(key)}:\s*([^#\r\n]+)", text)
+    if len(matches) != 1 or matches[0].strip() != value:
+        raise SystemExit(f"Continental rebalance invariant failed: {key} expected {value}, got {matches}")
+print("Continental rebalance invariants verified")
 PY
 
 python3 - "$TERRA_CONFIG/biomes/abstract/base.yml" <<'PY'
