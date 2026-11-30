@@ -187,3 +187,10 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Stage 50 now checks every corridor cell and validates the adjacent locator configuration. Static overlap profile for catacombs is now 42 duplicate coordinates, 12 conflicting writes and 30 identical writes.
 - Updated structure audit totals: 29,099 literal block calls, 28,544 unique coordinates, 537 repeated coordinates, 498 conflicting and 39 identical repeated writes.
 - Verified the locator implementation against the exact pinned Terra 6.6.1 commit `016961c19c41c2501737599175937ae40699beb1`: `ADJACENT_PATTERN`, `MATCH_AIR`, `match-all=false` and `{min,max}` offsets are supported. ConfigPack loading, actual cave connection and runtime placement are still not certified. No build or test run was started.
+
+## Surface structure footing guard — R15
+
+- Added a four-cardinal-neighbor support requirement to seven surface roots: villages, castle keeps, homesteads, ancient cities, ancient sanctuaries, ruined watchtowers and lakes.
+- Each feature now intersects its existing `SURFACE` locator with `ADJACENT_PATTERN`, `match-all: true`, and `MATCH_SOLID offset: -1`. This checks solid ground beneath the surface level in all four neighboring columns.
+- Stage 50 now verifies the exact locator type, match-all semantics, pattern and shared height range for all seven features.
+- This is a local footing filter, not a full-footprint slope/flatness proof. Runtime placement frequency and structure terrain fit remain unverified. No build or test run was started.
