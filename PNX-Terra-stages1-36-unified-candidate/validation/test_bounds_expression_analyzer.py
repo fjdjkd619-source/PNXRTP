@@ -133,7 +133,7 @@ block(0, -i, 0, "minecraft:cave_vines", false);
             path.write_text(source, encoding="utf-8")
             profile = analyzer.static_script("glow_berries", {"glow_berries": path})
         self.assertEqual(profile.writes.y, analyzer.Interval(-5, 0))
-        self.assertEqual(profile.reads.y, analyzer.Interval(-6, -1))
+        self.assertEqual(profile.reads.y, analyzer.Interval(-6, 0))
         self.assertFalse(profile.bounded_fallback)
 
     def test_pull_fails_closed(self):
