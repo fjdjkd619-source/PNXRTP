@@ -161,7 +161,7 @@ def main() -> None:
 
     for bucket in ("temperate-hot-flat", "temperate-warm-flat", "temperate-cold-flat"):
         bucket_match = re.search(
-            rf"(?m)^      {re.escape(bucket)}:\\n((?:        - [^\\n]+\\n)+)",
+            rf"(?m)^      {re.escape(bucket)}:\n((?:        - [^\n]+\n)+)",
             climate_text,
         )
         require(bucket_match is not None and
