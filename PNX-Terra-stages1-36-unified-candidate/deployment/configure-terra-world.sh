@@ -67,11 +67,15 @@ api = field("api")
 if not api or api.split(".", 1)[0] != "3":
     raise SystemExit(f"PNX-Terra plugin API must target PNX 3.x, got {api!r}")
 
+load_phase = field("load")
+if load_phase != "STARTUP":
+    raise SystemExit(f"PNX-Terra must load at STARTUP before the default world generator is created, got {load_phase!r}")
+
 pack_text = pack.read_text(encoding="utf-8")
 pack_id = re.search(r"(?m)^id:\s*([^\s#]+)", pack_text)
 if not pack_id or pack_id.group(1).upper() != "OVERWORLD":
     raise SystemExit("Terra pack.yml must declare id: OVERWORLD to match the world preset")
-print(f"Verified plugin={field('name')} main={field('main')} api={api} pack={pack_id.group(1)}")
+print(f"Verified plugin={field('name')} main={field('main')} api={api} load={load_phase} pack={pack_id.group(1)}")
 PY
 
 python3 - "$CONFIG" "$SEED" <<'PY'
