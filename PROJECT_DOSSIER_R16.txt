@@ -482,3 +482,62 @@ F. Прогресс этапа 1
 - Этап 1 не завершён. Оценка прогресса — около одной трети.
 
 КОНЕЦ ДОПОЛНЕНИЯ №3
+
+
+======================================================================
+ДОПОЛНЕНИЕ №4 — РЕЕСТР КОММИТОВ ПЕРЕНОСА И CI-ПЕРЕНАСТРОЙКИ
+======================================================================
+
+Все SHA ниже — commits ветки R16; порядок отражает фактическую
+последовательность операций.
+
+1. c0ce6cfadebfabf384e14b5217ebbea7dbb35fb9
+   Добавлен PROJECT_DOSSIER_R16.txt на основе PROJECT_DOSSIER_R15.txt.
+
+2. 6458e8409a7965d9d64d72c403e86990dc8367fa
+   Обновлён .github/workflows/build.yml: R15 → R16.
+
+3. 3cc93a6b6d679f60aca06a1f1f355a4a92f7070f
+   Перенастроен core-validation workflow на R16.
+
+4. cda246c89532b049cd858532992ed72d4a146709
+   Перенастроен Stage 47 patch-check workflow на R16.
+
+5. 9adfade628076f1204984f26320f183d3d4af3df
+   Перенастроен Stage 48 patch-check workflow на R16.
+
+6. 7709a2cfda389f1f31c28b1787da353e59ccbd9e
+   Обновлены имя и labels Stage 50 acceptance workflow для R16.
+
+7. e68b715c1e26b67d846dbce2a741ec1f8461c172
+   Создан .github/workflows/r16-core-validation.yml.
+
+8. f5fcddb041ed38e45293e6118fcd254ec609b509
+   Удалён старый r15-core-validation.yml из R16.
+
+9. 0f6400a4c23f6e85e47272cfff435eac3729bbfa
+   Создан .github/workflows/r16-stage47-patch-check.yml.
+
+10. 726579bdc5884ca1e87640cb3dbef390109de53d
+    Удалён старый r15-stage47-patch-check.yml из R16.
+
+11. 6e76f29136dff7527a15edb65f8d5a1c97233a68
+    Создан .github/workflows/r16-stage48-patch-check.yml.
+
+12. 1594e6dc7a27d516535fd19bd3f45757629d3562
+    Удалён старый r15-stage48-patch-check.yml из R16.
+
+13. 5c9bfe7b90d20c7e5e9713d2b2ec853f2a0a8632
+    Создан .github/workflows/r16-stage50-acceptance.yml.
+
+14. 9e66d2cc3a183364dffc326a8fdc960858decd2b
+    Удалён старый r15-stage50-acceptance.yml из R16.
+
+15. 3cd85bdfd8377d1e0a596b9e19566730e1776a2c
+    Добавлен первый контрольный срез аудита и фиксация найденных рисков
+    в PROJECT_DOSSIER_R16.txt.
+
+Все перечисленные операции были направлены только в R16.
+Текущая вершина после этого дополнения будет записана проверкой ветки.
+
+КОНЕЦ ДОПОЛНЕНИЯ №4
