@@ -81,6 +81,15 @@ CAVE_LANDMARK_FEATURES = {
     "FANTASY_UNDERGROUND_HALLS",
     "FANTASY_UNDERGROUND_CATACOMBS",
 }
+SURFACE_SUPPORT_FEATURES = {
+    "FANTASY_VILLAGES",
+    "FANTASY_CASTLE_KEEPS",
+    "FANTASY_HOMESTEADS",
+    "FANTASY_ANCIENT_CITIES",
+    "FANTASY_ANCIENT_SANCTUARIES",
+    "FANTASY_RUINED_WATCHTOWERS",
+    "FANTASY_LAKES",
+}
 
 def require(condition: bool, message: str) -> None:
     if not condition:
@@ -437,6 +446,25 @@ def main() -> None:
         require(len(matched) == 1, f"{feature_id}: expected exactly one YAML feature definition")
         path, data = matched[0]
         require(data.get("type") == "FEATURE", f"{feature_id}: type must be FEATURE")
+        if feature_id in SURFACE_SUPPORT_FEATURES:
+            locator = data.get("locator", {})
+            locators = locator.get("locators", []) if isinstance(locator, dict) else []
+            surface_locator = next((item for item in locators if item.get("type") == "SURFACE"), {})
+            adjacent_locator = next((item for item in locators if item.get("type") == "ADJACENT_PATTERN"), {})
+            support_pattern = adjacent_locator.get("pattern", {}) if isinstance(adjacent_locator, dict) else {}
+            require(locator.get("type") == "AND",
+                    f"{feature_id}: surface and footing locators must be intersected")
+            require(surface_locator.get("type") == "SURFACE",
+                    f"{feature_id}: surface locator missing")
+            require(adjacent_locator.get("type") == "ADJACENT_PATTERN",
+                    f"{feature_id}: four-sided footing locator missing")
+            require(adjacent_locator.get("match-all") is True,
+                    f"{feature_id}: all four cardinal support columns must match")
+            require(support_pattern.get("type") == "MATCH_SOLID"
+                    and support_pattern.get("offset") == -1,
+                    f"{feature_id}: each cardinal neighbor must have solid ground immediately below the surface")
+            require(adjacent_locator.get("range") == surface_locator.get("range"),
+                    f"{feature_id}: footing and surface locator search ranges must match")
         if feature_id == "FANTASY_WATER_BRIDGES":
             locator = data.get("locator", {})
             water_range = locator.get("range", {}) if isinstance(locator, dict) else {}
