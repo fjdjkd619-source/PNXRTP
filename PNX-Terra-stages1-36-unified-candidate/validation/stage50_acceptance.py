@@ -181,7 +181,6 @@ def main() -> None:
             stage_match = re.search(rf"(?ms)^  {stage}:\s*\n((?:(?!^  [A-Za-z0-9_-]+:).)*)", biome_text)
             require(stage_match is not None and re.search(rf"(?m)^    - {feature_id}\s*$", stage_match.group(1)) is not None,
                     f"{biome_path.relative_to(config)}: worldwide {stage} feature {feature_id} missing")
-                    f"{biome_path.relative_to(config)}: worldwide {stage} feature {feature_id} missing")
         worldwide_land_biome_count += 1
     require(worldwide_land_biome_count >= 100,
             f"worldwide medieval feature wiring covers only {worldwide_land_biome_count} land biomes")
