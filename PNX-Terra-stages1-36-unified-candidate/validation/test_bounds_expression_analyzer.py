@@ -273,6 +273,19 @@ for (num i = 0; i < 4; i = i + 1) {
                     {"loop_coordinate_dependency": path},
                 )
 
+    def test_loop_scanner_ignores_for_text_inside_strings(self):
+        self.assertEqual(
+            analyzer.count_for_headers('string note = "for (int fake = 0; fake < 9; fake++)";'),
+            0,
+        )
+        self.assertEqual(
+            analyzer.count_for_headers(
+                'string note = "for (int fake = 0; fake < 9; fake++)"; '
+                'for (int real = 0; real < 2; real++) { }'
+            ),
+            1,
+        )
+
     def test_unsupported_for_loop_syntax_fails_closed(self):
         source = """
 for (int i = 0; i < 8; i++) {
