@@ -275,6 +275,14 @@ done
 for file in "${STRUCTURE_FILES[@]}"; do
   [[ -s "$TERRA_CONFIG/structures/fantasy/$file" ]] || { echo "Fantasy structure copy missing: $file" >&2; exit 1; }
 done
+# Terrain inheritance is part of the feature contract: fail closed if the
+# pinned ConfigPack revision no longer contains the abstract terrain profiles.
+grep -Fq -- "id: EQ_MOUNTAINS" "$TERRA_CONFIG/biomes/abstract/terrain/land/legacy/eq_mountains.yml" || {
+  echo "Required EQ_MOUNTAINS terrain profile is missing" >&2; exit 1;
+}
+grep -Fq -- "id: EQ_MULTI_TERRACED_LAND" "$TERRA_CONFIG/biomes/abstract/terrain/land/eq_multi_terraced_land.yml" || {
+  echo "Required EQ_MULTI_TERRACED_LAND terrain profile is missing" >&2; exit 1;
+}
 CRYSTAL_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml"
 ANCIENT_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml"
 GROVE_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml"
