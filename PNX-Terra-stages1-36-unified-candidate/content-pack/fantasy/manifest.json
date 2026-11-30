@@ -192,6 +192,7 @@
   "surface_feature_scope": {
     "applies_to": "all concrete biome definitions under biomes/land after apply-fantasy-pack.sh",
     "feature_roots": [
+      "FANTASY_FLOATING_ISLANDS",
       "FANTASY_RUINED_WATCHTOWERS",
       "FANTASY_CASTLE_KEEPS",
       "FANTASY_ANCIENT_SANCTUARIES",
