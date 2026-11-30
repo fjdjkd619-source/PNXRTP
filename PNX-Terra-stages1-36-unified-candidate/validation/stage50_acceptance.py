@@ -517,12 +517,12 @@ def main() -> None:
                 f"{structure_id}: generated write bounds {actual_bounds} differ from audited literal bounds "
                 f"{EXPECTED_FANTASY_BOUNDS[structure_id]}")
         profile_numbers = re.search(
-            rf'profile\\("{re.escape(structure_id)}",'
-            rf'\\s*(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+),'
-            rf'\\s*(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+),'
-            rf'\\s*(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+),'
-            rf'\\s*(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+),'
-            rf'\\s*(\\d+),\\s*(\\d+),\\s*(\\d+),',
+            rf'profile\("{re.escape(structure_id)}",'
+            rf'\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),'
+            rf'\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),'
+            rf'\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),'
+            rf'\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),'
+            rf'\s*(\d+),\s*(\d+),\s*(\d+),',
             entry_text,
         )
         require(profile_numbers is not None,
