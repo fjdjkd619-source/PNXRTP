@@ -1,0 +1,346 @@
+ДОСЬЕ ПРОЕКТА PNX–TERRA / R15
+Срез состояния: 01.12.2026
+Репозиторий: fjdjkd619-source/PNXRTP
+Ветка: R15
+Проверенная вершина ветки на момент составления: b1d8bfb07efcf3aa5326aa90f2f72eb6fcf13a34
+Последний коммит: "Gate string-aware TerraScript source analysis in Stage 50" (2026-11-30 22:02:34 UTC)
+
+ВАЖНО О СТАТУСЕ
+Документ разделяет наличие исходного кода, прохождение отдельных статических/контрактных проверок и доказанную работу в настоящем сервере. Наличие реализации или acceptance-скрипта само по себе не означает, что генерация прошла runtime-проверку. По актуальному STATUS.md релизный статус BLOCKED: для текущего среза не подтверждены полный build, Stage 50 acceptance, тестовый прогон, итоговые JAR и live-server certification.
+
+======================================================================
+1. ДОСЬЕ ПРОЕКТА И ТО, ЧТО УЖЕ СДЕЛАНО
+======================================================================
+
+1.1. Назначение и целевая среда
+- Проект — интеграция процедурной генерации Terra с PowerNukkitX для Minecraft Bedrock.
+- Цель — непрерывный процедурный мир в средневеково-фэнтезийной стилистике: разнообразные материки, биомы, горы, долины, реки, озёра, водопады, пещеры, парящие острова, кристаллические зоны, поселения, города, храмы, руины и замки.
+- Зафиксированные целевые версии в R15:
+  * PowerNukkitX 3.0.6, commit c57499365737654eca32df008751ef6bca5af142.
+  * Terra 6.6.1, commit 016961c19c41c2501737599175937ae40699beb1.
+  * PNX-Terra adapter, commit 74318b4a1eae95322550f12d5eb8a76d92a93731.
+  * Origen 2.2.0, commit 228426b (зафиксированный в проектной документации).
+  * Java 21.
+- Более ранняя привязка Terra 7.0.0 была признана неверной для данного адаптера и заменена на точный Terra 6.6.1.
+
+1.2. Структура репозитория и исходная база
+- В R15 находится каталог PNX-Terra-stages1-36-unified-candidate с исходным overlay, патчами, скриптами применения, контент-паком, проверками, отчётами и статусной документацией.
+- В репозитории сохранён архив исходного кандидата R14, а также распакованная рабочая структура.
+- Есть упорядоченные runners для последовательного применения изменений и отдельные GitHub Actions workflows для сборки/проверок.
+- Есть отдельный исходный код плагина PNXRTP (рандомная телепортация и постепенная генерация чанков). Это самостоятельный плагин в том же репозитории, его нельзя путать с Terra world generator и PNX-Terra adapter.
+- R15 содержит source overlays и патч-цепочки для upstream PNX, Terra и adapter. Наличие этих файлов не означает, что собран и проверен единый итоговый runtime.
+
+1.3. Реализация этапов 1–36
+- Подготовлены исходный слой генератора, адаптерные и PNX-патчи, проверки контрактов и регрессионные тесты.
+- Реализованы/описаны транзакционные механизмы размещения структур: placement identity, staged writes, commit/rollback и защита от частично применённых размещений.
+- Добавлены механизмы обработки BlockEntity и отложенной финализации сущностей на стороне PNX.
+- Для сущностей предусмотрен детерминированный UUID, проверка конфликтов владения UUID, отложенное создание и публикация после durable save, а также rollback сущностей, созданных текущей операцией.
+- WAL достиг версии 4 с чтением предыдущих версий 1–3.
+- Добавлены детерминированная пакетная диспетчеризация physics intents, строгая обработка свойств блоков, диагностика этапов, валидатор bounds manifest и безопасное закрытие ресурсов.
+- Stage 35–36 описывают жизненный цикл PNX-сущностей: подготовка без регистрации/тика, staging в chunk save set, durable save, затем активация и публикация. Добавлены проверки порядка финализации и rollback.
+- В документации зафиксированы успешные отдельные Java 21 core/contract проверки и синтетическое применение некоторых патчей на соответствующих контрольных точках. Это не равно полному runtime подтверждению всей системы.
+
+1.4. Этапы 37–42: WAL и восстановление
+- Stage 37–38: восстановление WAL различает доказанно неполный последний frame и повреждённые завершённые frames; завершённые CRC/header/payload/sequence ошибки должны завершаться fail-closed без изменения исходного WAL.
+- Повреждённый/оборванный хвост сохраняется как evidence с защитой от перезаписи.
+- Stage 39: устранена дополнительная frame-sized аллокация при восстановлении, сохранено ограничение frame в 64 MiB.
+- Stage 40: индексированы sequence/idempotency lookup при append и replay.
+- Stage 41: добавлен journal health snapshot с размером, счётчиками событий, последним sequence, длительностью recovery и размером восстановленного хвоста.
+- Stage 42: идемпотентное закрытие, запрет append после close, poison journal при неудачном rollback append.
+- Добавлены тесты восстановления WAL, включая bad CRC и лимит сериализации. В отчётах зафиксированы успешные core validation прогоны этих этапов.
+- Патч 37–42 и runner включены в R15; ранее была подтверждена последовательная проверка ряда PNX патчей на точной pinned-версии.
+
+1.5. Этапы 43–48: checkpoint, физика, вода, сущности и bounds
+- Stage 43: добавлен формат PXCP checkpoint со schema/version, SHA-256 integrity digest, ограничениями размера/количества, детерминированным кодированием и безопасной публикацией файла. Snapshot не обрезает WAL.
+- Stage 44: добавлен crash-safe протокол compaction с marker и recovery; при этом ограничение хранения ещё не завершено: placement records и UUID ownership index продолжают расти.
+- Stage 45: добавлена диспетчеризация PhysicsIntentBatch через Level scheduler/executor path с проверкой загруженности целевых и соседних чанков без принудительной загрузки.
+- Stage 46: добавлена работа с двухслойными Bedrock blocks и water states: water plants, waterlogging, сохранение source/flowing water, очистка stale layer-one water и сохранение независимого второго слоя.
+- Stage 47: добавлен placement-local Terra entity capture facade; сущности записываются как EntitySpawnIntent в WAL v4, UUID детерминирован, вложенные placements объединяют intents, replay идемпотентен.
+- Stage 48: добавлен fail-closed admission для неизвестных/unprofiled structure roots, BoundsCatalogValidator, централизованный BlockStatePropertyBridge и обновление PNXBlockStateDelegate для получения зарегистрированного default state.
+- Для неизвестных структур предусмотрен deny-all профиль с нулевыми бюджетами; placement отклоняется до открытия транзакции.
+- Для структуры/скрипта предполагаются конечные read/write envelopes и operation budgets.
+- Важно: актуальный полный inventory и bounds catalog для текущего post-overlay набора всё ещё должны быть сгенерированы и проверены. Исторический inventory не считается актуальным после добавления новых roots.
+
+1.6. Этап 49: уже добавленный контент-пак
+- В fantasy overlay на текущей ветке описаны 13 feature/structure roots:
+  1) floating islands;
+  2) crystal clusters;
+  3) ruined watchtowers;
+  4) castle keeps;
+  5) homesteads;
+  6) ancient sanctuaries;
+  7) water bridges;
+  8) underground crypts;
+  9) underground halls;
+  10) underground catacombs;
+  11) villages/hamlets;
+  12) ancient-city districts;
+  13) lakes/ponds.
+- Есть 12 biome definitions: 9 surface и 3 underground.
+- Surface biome-набор включает Crystal Highlands, Ancient Highlands, Enchanted Grove и их климатические варианты, Mediterranean Canyonlands, Whispering Plains и Whispering Valleys.
+- Underground-набор включает Crystal Caves, Moss Grotto и Deepslate Abyss.
+- Используются Terra terrain samplers, land carving, river integration, cave extrusion LAND_CAVES, native lush-cave ecology, water pools, а также Terra travertine water/waterfall preprocessors/postprocessors в соответствующих высокогорных вариантах.
+- Девять surface discovery roots подключены installer-ом к конкретным surface-land biomes; cave landmarks остаются cave-scoped.
+- Continental controls заданы как offset 0.35, scale 2, spread 1. Это заданные параметры и acceptance expectations, не доказательство фактического распределения суши в сгенерированном мире.
+- Для surface structures добавлены footing locators на четыре соседние опорные колонки; для underground structures — потолочные anchor checks, adjacent natural-air locator и коридоры.
+- В структурах созданы локальные дороги/подходы: у hamlet и ancient city есть четырёхсторонние gravel approach roads. Это не мировая сеть дорог между поселениями.
+- Добавлены проверки финального блока на дорогах, внутренних дверных/коридорных проёмов катакомб/склепов, intentional coordinate overlays, опор лестницы watchtower и lantern supports homestead.
+- Статический аудит 13 fantasy scripts зафиксировал около 29 тысяч literal block calls (точное значение зависит от последнего среза файлов: аудит до части последующих правок — 29,086; более поздние статусные заметки указывают 29,099/29,103). 64 уникальные строки block states; 34 точных совпадения с PNX registry, 30 subset-compatible; unmatched identifiers/states — 0 в рамках этого статического аудита.
+- Installer fantasy pack усилен SHA-256 сверкой feature definitions, structure scripts и biome files; manifest обновлялся до v0.9.20 по последним статусным записям. Проверка должна запускаться на актуальном мигрированном ConfigPack.
+
+1.7. Этап 50: что уже написано
+- Создан Stage 50 acceptance harness и manual-dispatch workflow.
+- В harness добавлены проверки manifest roots/biomes, climate/biome coverage, LAND_CAVES, cave ceiling anchors, adjacent cave air, corridor geometry, final block-write geometry, overlaps, roads, bounds profiles, PNX block-state/Sponge schematic compatibility, patch chain и Java 21 contract suites.
+- Runtime smoke harness содержит preflight для deployment, continental sampling, biome-provider sampling (4096 точек по сетке 32768 блоков), фактической классификации поверхности по topmost non-air block в нескольких generated chunks, committed structure-placement diagnostics и generation diagnostics.
+- В smoke предусмотрены проверки block layers/water, persistence, WAL и runtime placement diagnostics.
+- Последние коммиты 30.11.2026 усиливали анализ TerraScript: masking quoted literals, string-aware variable/loop/call scanning, корректировка escape handling/declaration scan и gate для string-aware source analysis.
+- Последний коммит ветки именно включает gate string-aware TerraScript source analysis в Stage 50.
+
+1.8. Исторически зафиксированные успешные проверки
+- Для отдельных контрольных точек Stage 1–42 документированы Java 21 core compile с -Xlint:all -Werror и тестовые наборы.
+- Документированы успешные patch-application/byte-comparison проверки отдельных упорядоченных патч-цепочек на pinned PNX/Terra/adapter revisions.
+- Для некоторых Stage 43–47 изменений статусные заметки сообщали compile-only upstream build PASS. Это не следует переносить на текущую вершину R15: более поздний STATUS прямо говорит, что для текущего post-overlay среза build, Stage 50, tests, JAR и runtime certification не запускались.
+- Имеются acceptance/smoke scripts и CI workflows, но текущая ветка не имеет подтверждения, что эти сценарии выполнены на последнем коммите.
+
+======================================================================
+2. ЧТО СДЕЛАНО НЕПРАВИЛЬНО, ТРЕБУЕТ ИЗМЕНЕНИЙ, НЕ СДЕЛАНО ИЛИ НУЖНО СОЗДАТЬ
+======================================================================
+
+2.1. Критические интеграционные пробелы
+- До сих пор не доказано, что PNX-Terra adapter реально передаёт управление генерацией Terra для default world и что мир создаётся с нужным Terra pack, а не с vanilla generator.
+- Ранее на сервере Terra core загружался, но fantasy pack/генерация не проявлялись; наблюдался почти vanilla мир, сильный перекос в океаны и отсутствие ожидаемых биомов/структур. Исправление причины должно быть подтверждено повторным runtime тестом.
+- Требуется проверить реальный путь загрузки migrated Terra 6.6.1 ConfigPack, manifest и всех fantasy assets; статическая проверка installer-а недостаточна.
+- Требуется проверить конфигурацию мира, порядок загрузки плагинов/адаптера, plugin metadata, generator attachment и startup logs. Успешный запуск сервера сам по себе не доказывает attach Terra generator.
+- Текущий release gate остаётся BLOCKED. Нельзя объявлять проект готовым к установке на production.
+
+2.2. Bounds и полный набор структур
+- Требуется заново прогнать полный inventory по точному migrated post-overlay ConfigPack после всех добавлений.
+- Старый inventory 231 roots (44 static profiles + 187 runtime-bounded profiles) устарел после новых fantasy roots. Нельзя использовать его как текущий каталог.
+- Отдельный более ранний Stage 48 inventory точного upstream ConfigPack содержал 222 roots, 198 TerraScripts + 24 YAML structures; все 287 TerraScripts имели UNKNOWN bounds. В runtime catalog было 12 профилей, совпадали только 7 из 222 roots, остальные 215 блокировались fail-closed. Эти цифры относятся к более раннему pinned inventory, не к текущему fantasy overlay.
+- Нужно сгенерировать полный OrigenBoundsCatalog из текущего ConfigPack; просмотреть все unmatched, dynamic nested targets, runtime-bounded profiles и новые roots.
+- Необходимо доказать read/write envelopes, vertical ranges, nested-call limits, operation budgets и entity budgets для каждого разрешённого root.
+- Проверить, что BoundsCatalogValidator реально подключён на startup и активные roots без профиля не обходят fail-closed admission.
+- Schematic roots должны иметь корректные read bounds/halo; регрессионный тест для этого написан, но согласно статусу не выполнен.
+
+2.3. Неполная совместимость Terra ↔ PNX
+- Полный аудит dynamic block-state expressions ещё не завершён: статический аудит не покрывает runtime-значения и все возможные property values.
+- Необходимо проверить все 12 dynamic block-state expressions из исторического inventory на реальном PNX state setter.
+- BlockStatePropertyBridge имеет лишь известные aliases; полного verified alias/property catalog для всех используемых Terra/PNX block properties нет.
+- Требуется проверить реальное применение default properties и serialization для subset-compatible states.
+- Проверить PNX BlockEntity mapping, создание/сохранение/загрузку block entities в структурах и chunk persistence.
+- Water/two-layer поведение описано и реализовано в source overlay, но round-trip runtime тесты flowing/still water, kelp, seagrass, waterlogged blocks и unloaded-neighbor boundaries не подтверждены.
+- Проверить фактическую работу освещения после установки фонарей и других светящихся блоков.
+
+2.4. WAL, cross-chunk, physics и сущности
+- Stage 44 не обеспечивает полностью bounded retention: placement records и UUID ownership indexes продолжают расти; нужна политика compaction/retention без потери idempotency и защиты от повторного UUID.
+- Требуется crash-point matrix для checkpoint/compaction и restart/replay тесты на настоящем сервере.
+- Ранее runtime smoke обнаруживал PlacementRuntimeGuard failure при попытке структуры читать недоступный соседний chunk; cross-chunk records были 0/5. Затем исправлялась стратегия deferred writes/WAL и правила read-only доступа к загруженным чанкам. Нужен повторный runtime smoke с реальными структурами на границах чанков.
+- Physics intents требуют подтверждения, что операции выполняются на правильном Level thread, корректно обрабатывают unloaded neighbors и ошибки executor-а.
+- Entity capture/finalization требует runtime проверки factory failures, cancelled spawn, save/replay, rollback и сетевой публикации. Зафиксированное ограничение API: Terra spawn capture пока сохраняет type/position с default yaw/pitch и empty NBT, так как pinned API не предоставляет orientation/NBT parameters.
+- Проверить BlockEntity/entity persistence после рестарта, включая повторное применение WAL и отсутствие дубликатов.
+- Нужны long-soak тесты RAM/disk роста, WAL/index retention и нагрузки на chunk generation.
+
+2.5. Контент Stage 49 неполон
+- Сейчас это частичный fantasy content slice, а не весь задуманный master catalog.
+- Не созданы/не доведены до требуемого уровня крупные полноценные замки, крепости, стены, башни, ворота и укреплённые комплексы.
+- Не завершены разнообразные деревни/поселения, связанные региональные дороги, мосты и инфраструктура между поселениями.
+- Не завершены разнообразные древние города, большие храмовые комплексы, руины, святилища и скрытые комплексы.
+- Не завершены крупные связанные сети пещер, подземные реки/озёра и переходы между cave biomes.
+- Требуются разнообразие вариантов, региональные переходы, редкость/частота появления, biome/terrain suitability, collision avoidance и детерминированная статистика размещений.
+- Нужны representative seeds и доказательство, что каждый feature family реально появляется и корректно размещается.
+- Требуется проверить, что land/ocean ratio и континентальность достигаются не только на biome-provider sample, но и на реальных сгенерированных блоках на множестве seed/регионов.
+
+2.6. Не выполненная финальная сборка и выпуск
+- На текущем commit b1d8bfb нет подтверждённого полного upstream build для Terra 6.6.1 + PNX + adapter.
+- Не выполнен актуальный Stage 50 acceptance run.
+- Не выполнен актуальный runtime smoke на последнем source commit.
+- Не подтверждён актуальный полный regression test suite.
+- Не собраны и не проверены финальные PNX/Terra/adapter/dependency JARs.
+- Не сформирован release bundle с точным ConfigPack, manifest и SHA-256 checksums от протестированного commit.
+- Не подтверждена установка итоговых артефактов в чистый PNX server, создание мира, сохранение, перезапуск и повторная загрузка.
+- После достижения согласованного content threshold нужно выполнить compile/package по политике проекта (Java 21; для первой финальной compile/package фазы -x test), затем acceptance/tests, исправления и повторную сборку именно из протестированного commit.
+- Текущие workflows manual-only; запускать финальные build/test/release шаги до завершения контентного порога не следует.
+
+2.7. Новые проверки/код, которые ещё требуется довести
+- Последние string-aware TerraScript analyzer changes (quoted literal masking, escapes, variable/loop/call scanning) требуют запуска новых regression tests и Stage 50 acceptance; последний коммит сам по себе не доказывает корректность анализатора.
+- Требуется полная проверка всех shell runners и GitHub Actions на согласованность путей, артефактов, версий, patch order и правильной ветки/commit.
+- Требуется убедиться, что smoke script проверяет правильный runtime server, а не только source patterns/log markers.
+- Нужна единая финальная документация: точный список включённых roots, profile evidence, версии, результаты сборки, smoke/test logs, checksums и известные ограничения.
+
+======================================================================
+3. СУТЬ РАНЕЕ ВЫЯВЛЕННЫХ ПРОБЛЕМ ПРИ ПРОВЕРКАХ
+(ТОЛЬКО РЕЗУЛЬТАТЫ ПРОВЕРОК; БЕЗ ОБЩЕГО ПЛАНА ИСТОРИИ ПРОЕКТА)
+======================================================================
+
+3.1. Runtime placement / cross-chunk
+- Runtime Smoke ранее подключал Terra и проходил 11 stages, но PlacementRuntimeGuard завершался ошибкой.
+- Зафиксировано 0/5 cross-chunk records; одна из причин — oak_tree_procedural обращался к соседнему chunk, который не был загружен. Guard блокировал операцию.
+- В последующих исправлениях изменялась обработка deferred writes/WAL, а чтение разрешалось только из загруженных и допустимых chunks; запись по-прежнему требовала защищённой транзакции.
+- В более раннем smoke также обнаруживалось, что adapter требовал активную транзакцию для pre-read Terra PatternLocator. Исправление разрешило read-only доступ только к загруженным chunks в пределах bounds; writes остались transaction-protected.
+- Эти исправления требуют повторного runtime подтверждения после последних изменений.
+
+3.2. Ошибки smoke/deployment harness
+- Найдена неправильная относительная ссылка из validation runner на configure-terra-world.sh: smoke останавливался до запуска сервера. Путь исправлен на корректный deployment-каталог.
+- Найдена ошибка shell control flow: grep с exit code 1 при set -e завершал smoke до ожидания WAL; исправлено в одном из предыдущих коммитов.
+- Ранее smoke не мог корректно проверить часть persistence/recovery сценария из-за проблем самого harness. Повторный запуск на актуальном commit не подтверждён.
+
+3.3. Ошибки исходной интеграции/сборки
+- Был выявлен неправильный Terra upstream pin: использовался Terra 7.0.0 вместо совместимой с adapter версии 6.6.1; pin и API-патчи скорректированы.
+- При одном из исправлений cross-chunk/WAL возникла compile ошибка: PNXAdapter.adapt ожидал Block, а получил PNXBlockStateDelegate; была исправлена передача BlockAir вместо delegate.
+- Отдельно выявлялась проблема доступа к соседнему chunk при procedural oak tree placement; она должна оставаться отдельным runtime regression case.
+- В ранних проверках Gradle возникал upstream Loom validateAccessWidener ClosedFileSystemException; это было классифицировано как build-tool failure, а не подтверждённая Java source compile ошибка. Для повторного запуска отключали configuration cache и сериализовали workers.
+- Ранее в серверной конфигурации Terra plugin metadata давала Invalid PluginDescription api для Terra-common jar; standalone Terra-common jar не должен размещаться как обычный plugin, а preflight должен проверять shaded adapter и load order.
+
+3.4. Статический аудит bounds и content
+- Исторический полный inventory Terra ConfigPack: 222 roots, 198 TerraScripts и 24 YAML structures; все 287 TerraScripts были UNKNOWN по bounds. В catalog было только 12 profiles, из которых совпадали 7 roots; 215 roots блокировались deny-all. Это доказало, что старый каталог не включал весь pack.
+- Поздний inventory 231 roots (44 static + 187 runtime-bounded) был сделан до четырёх следующих fantasy roots и признан устаревшим; его нельзя выдавать за актуальную post-overlay полноту.
+- Для schematic roots был обнаружен пустой read envelope при наличии write bounds; добавлен консервативный read halo и проверка completeness, но regression test не запускался.
+- В структуре watchtower обнаружена лестница, висящая в центральной шахте без опорной стены; заменена на лестницу с backing wall и проверками rung/support.
+- В fantasy scripts найдены намеренные повторные записи координат: 537 повторов в одном из срезов (498 конфликтующих block IDs и 39 одинаковых повторов). Для city, lake, catacombs и village добавлены allowlisted overlay profiles и final-write checks; это не доказывает корректность runtime write order.
+- У watchtower исправлены поддержка лестницы и вход; у village/ancient city добавлены дороги, а acceptance проверяет, что финальный блок на нужных координатах остаётся gravel.
+- Для подземных структур проверены внутренние дверные проёмы, corridor volumes и adjacent-air locators; проверка геометрии статическая и не доказывает, что Terra найдёт подходящую реальную пещеру.
+- Статический PNX block-state audit для 13 fantasy scripts не выявил отсутствующих block identifiers или несовместимых property subsets; runtime property application и serialization всё ещё не доказаны.
+
+3.5. Ошибки/недочёты Stage 50 TerraScript analyzer
+- Последние изменения R15 направлены на то, чтобы анализ numeric expressions, variables, loops и function calls не принимал текст внутри quoted strings за исполняемый код.
+- Исправлялись masking quoted literals, escape handling, declaration scanning и string-aware проверки.
+- Добавлены тесты, что numeric/loop analyzers игнорируют quoted source fragments; затем добавлен gate, который требует string-aware source analysis.
+- Последний commit включает этот gate, но сам acceptance/regression прогон на актуальном commit не зафиксирован. Поэтому устранение ложных срабатываний считается изменением исходников, а не подтверждённым PASS.
+
+3.6. Границы доказательств
+- Ни статический аудит скриптов, ни patch-application check, ни core-only compile не подтверждают фактическую генерацию блоков в мире.
+- В предыдущих проверках не было окончательного подтверждения сохранения/reload/replay BlockEntities и entities, physics, water layers, lighting, cross-chunk operations и стабильности при длительной нагрузке.
+- Весь текущий набор findings выше должен рассматриваться с разделением: исправлено в исходниках / проверено статически / проверено контрактным тестом / проверено в настоящем runtime. Последняя категория для текущего R15 commit пока не подтверждена.
+
+КОНЕЦ ДОСЬЕ
+
+
+======================================================================
+ДОПОЛНЕНИЕ №1. СВЕРКА С ПРЕДЫДУЩИМ ЧАТОМ И ПОСЛЕДНИМИ ИЗМЕНЕНИЯМИ R15
+Дата дополнения: 01.12.2026
+======================================================================
+
+A. ВАЖНОЕ УТОЧНЕНИЕ О ПОЛНОТЕ АУДИТА
+- В предыдущем чате пользователь потребовал не поверхностную проверку, а проверку каждого файла и каждой строки: назначение кода, логическая корректность, совместимость вызовов, конфликты между изменениями и реальная работоспособность.
+- Проверка в том чате продолжалась; завершённый полный построчный аудит всего репозитория не был зафиксирован. Поэтому нельзя писать, что каждый файл и каждая строка уже проверены.
+- Установленное пользователем правило: сначала довести проверку/исправления до согласованного порога не менее 75%, затем переходить к сборке. Мелкие промежуточные отчёты не нужны; итоговый отчёт должен отражать существенный объём выполненной работы.
+- В этом дополнении собраны конкретные результаты и изменения, которые отсутствовали в первом досье. Это не заменяет ещё не завершённый аудит всего дерева исходников.
+
+B. ДОПОЛНИТЕЛЬНЫЕ КОНКРЕТНЫЕ ИЗМЕНЕНИЯ, НАЙДЕННЫЕ В ИСТОРИИ R15
+
+B1. Cross-chunk dependency scheduler и ограничение нагрузки
+- Найдена опасная оценка fan-out: при большом reach число source-anchor dependencies могло стать чрезмерным; в предыдущем чате отмечался сценарий радиуса 4096 с потенциально примерно 263 тысячами чанков/зависимостей.
+- В CrossChunkDependencyScheduler введён MAX_EXPECTED_ANCHORS = 8192. Размер dependency envelope проверяется до построения полного набора anchor-координат; чрезмерный запрос отклоняется с IllegalArgumentException вместо неконтролируемого выделения памяти.
+- Добавлена защита от переполнения integer при bounded anchor iteration.
+- Для перекрывающихся target barriers запросы source anchors дедуплицируются и используют общие dependency leases. Исправлялись гонки при одновременных запросах, повторная отправка после отказа requester, освобождение неотправленных leases и сохранение lease, пока PNX владеет queue slot.
+- Добавлен обратный индекс barriersByAnchor: завершение source anchor обновляет только зависящие от него barriers, а не все targets.
+- При закрытии scheduler barriers завершаются ошибкой, индексы/leases очищаются, pending finalizations освобождаются. Добавлены проверки race между shutdown и регистрацией/отправкой задач.
+- Проверять в runtime: корректность реальной PNX очереди, восстановление после отказа requester, отсутствие зависаний/утечек leases и поведение при достижении лимита 8192. Наличие константы и unit tests не доказывает runtime throughput.
+
+B2. Транзакции размещения и guarded chunk access
+- Terra chunk reads маршрутизированы через guarded staged world view; writes — через guarded world transaction.
+- Добавлены проверки, что delegate не может обходить защищённые placement transactions при чтении/записи чанков.
+- Root placement setup теперь очищает guard/ticket/scope при ошибке создания; активный placement публикуется только после успешного создания scope.
+- Добавлены проверки очистки на всех commit-path failures и nested placement merge failures. При частичном сбое nested merge операция должна завершаться fail-closed, а scopes/intents должны корректно закрываться/откатываться.
+- Эти изменения критичны для предотвращения незавершённых транзакций и обхода PlacementRuntimeGuard. Они требуют полного patch-chain apply и реального runtime smoke.
+
+B3. Cross-chunk finalization, повторные попытки и digest
+- Исправлена обработка повторного cross-chunk finalization: подготовленная target finalization сохраняется при ошибке persistence для повторной попытки, а не теряется.
+- Добавлена защита single-flight: одновременные попытки финализации одного target не должны независимо выполнять один и тот же commit.
+- Вход digest канонизируется по уникальной placement identity; повторяющиеся identity обрабатываются детерминированно, конфликтующие durable placement identities отклоняются fail-closed.
+- Добавлена проверка retained cross-chunk finalization retry.
+- Добавлены детерминированные projection regression checks для BlockEntity, physics и entity intent families.
+- Проверки включают inclusive maximum Y для PNX dimension bounds и BlockEntity intents. Это важно на верхней границе высоты мира, где прежнее исключение max Y могло отбрасывать допустимый intent.
+
+B4. BlockEntity и entity lifecycle
+- Исправлена retry-safe регистрация deferred entity save; после активации исключена повторная публикация одной сущности.
+- Повторная активация сущности при replay должна быть идемпотентной; добавлены проверки восстановления после durable save до WAL acknowledgement.
+- Добавлены проверки, что staged BlockEntities закрываются при rollback; при fatal factory errors частично зарегистрированные BlockEntities откатываются.
+- Добавлена проверка duplicate BlockEntity positions внутри одного placement и duplicate entity UUID внутри одного placement; дубли отклоняются на границе record/placement construction.
+- Исправлены vertical coordinate validation для entity intents до преобразования в guard coordinates.
+- Подготовленная финализация сохраняется до durable persistence; cleanup выполняется при ошибках до save.
+- Эти source/contract fixes не отменяют необходимости тестировать на реальном PNX: factory failures, spawn cancellation, save failure, WAL replay, crash/restart, публикацию клиентам и отсутствие дублей.
+
+B5. WAL и crash recovery — дополнительные проверки
+- Добавлены проверки сохранения evidence для torn WAL tail; каталог evidence должен быть fsync до truncation.
+- Добавлены crash-replay fixtures для BlockEntity payload hashes и восстановления entity после durable save, но до WAL acknowledgement.
+- Исправлялась очистка scheduler barriers/futures при close, в том числе snapshot зависимостей перед завершением futures, чтобы синхронные callbacks не ломали обход коллекций.
+- Ограничение Stage 44 остаётся: checkpoint/compaction есть, но placement records и UUID ownership indexes не имеют доказанной bounded-retention политики.
+
+B6. TerraScript static bounds analyzer — последние изменения 30.11
+- Добавлена проверка динамических block identifiers; неразрешимые динамические идентификаторы должны блокировать Stage 50, а не проходить как неизвестное допустимое значение.
+- Исправлялись regex/scan логика для block(...) calls и stale block audit inventories.
+- Анализ переменных и повторных присваиваний координат переводится в fail-closed режим при неразрешимом reassignment.
+- Для generated Origen bounds добавлено outward rounding по каждой оси и отдельная acceptance-проверка этого свойства, чтобы округление не уменьшало доказанный envelope.
+- Неподдерживаемые формы TerraScript for-loops должны отклоняться fail-closed; исправлялись detector regex, тесты и Stage 50 source gate.
+- Анализ calls, numeric expressions, loop headers, variable declarations и escapes сделан string-aware: quoted literals маскируются и не должны считаться исполняемыми вызовами/циклами/числовыми выражениями. Исправлялись escape handling и declaration scan.
+- Добавлены тесты, что fake calls, numeric fragments и loop-like text внутри строк игнорируются. Последний коммит b1d8bfb включает Stage 50 gate для string-aware source analysis.
+- Все перечисленное — изменения исходников и acceptance harness. На последнем source checkpoint полноценный Stage 50 run и регрессионный прогон не подтверждены.
+
+B7. Bounds inventory gate — актуальная граница
+- Текущий Stage 50 acceptance source требует минимум 228 feature roots и минимум 228 generated profiles; catalog IDs должны точно совпадать с feature-root inventory.
+- Проверяются отсутствие duplicate script IDs, unmatched feature roots и unresolved feature YAML, наличие runtime-bounded fallback и сохранение deny-all sentinel для ID вне pinned inventory.
+- В истории R15 есть несколько разных snapshots: старый inventory 222 roots; поздний snapshot 231 roots (44 static + 187 runtime-bounded); в одном из прошлых сообщений также упоминался результат 231/231 profiles, 123 static и 108 runtime-bounded. Эти цифры относятся к разным checkpoints/прогонам и не должны объединяться в одну статистику.
+- Более поздние workflow commits подняли обязательный минимум до 228 roots и требуют полного coverage. В актуальном STATUS.md прямо сказано, что inventory/catalog нужно заново сгенерировать для текущего post-overlay ConfigPack, а текущая release gate остаётся BLOCKED.
+- Поэтому корректный текущий вывод: gate/проверки написаны; свежий post-overlay inventory и catalog PASS для вершины R15 не доказаны.
+
+C. ДОПОЛНИТЕЛЬНЫЕ ИЗМЕНЕНИЯ КОНТЕНТА И SMOKE HARNESS
+
+C1. Манифест и discovery density
+- Актуальный content-pack/fantasy/manifest.json на R15 имеет version 0.9.21 и явно помечает status как partial-stage49-content-slice.
+- В нём перечислены 13 feature roots/structures и 12 biome IDs.
+- В предыдущем досье встречались более ранние версии manifest 0.9.13–0.9.20; для текущего состояния следует использовать 0.9.21.
+- Внесены отдельные настройки PADDED_GRID spacing для всех 13 feature distributors, чтобы повысить шанс обнаружения структур при исследовании мира. Stage 50 проверяет точные width/padding pairs. Это повышает плотность попыток размещения, но не доказывает успешное размещение.
+- Исправлялись stale distribution metadata и README; текущий README/manifest должны проверяться вместе, чтобы описания частоты и состава контента не расходились с реальными конфигурациями.
+
+C2. Фактическая классификация сгенерированных колонок
+- Runtime smoke дополнен сбором topmost non-air block для колонок минимум пяти сгенерированных чанков (минимум 1,280 колонок), включая воду во втором Bedrock layer и frozen ocean surfaces.
+- Отчёт отдельно считает biome-provider sample и реальные block-column land/ocean counts. Биомная выборка не должна выдаваться за измерение реальной суши.
+- Добавлена арифметическая проверка: land + ocean = total; процент согласуется с количеством колонок с допуском 0.02 percentage points.
+- В STATUS отдельно указано, что прежняя выборка 4,096 biome-provider points на сетке 32,768 blocks — не generated-block surface audit. Фактическая колонковая выборка должна выполняться smoke на реально созданных чанках.
+- Даже локальная выборка около spawn не является доказательством глобального land/ocean ratio по representative seeds.
+
+C3. Исправления геометрии, отсутствовавшие в первом досье
+- Watchtower: прежняя центральная лестница была без опорной стены; заменена на 18 восточно-ориентированных ladder blocks, закреплённых на западной стене, с проверкой каждого backing block.
+- Добавлен двухширинный вход в watchtower, четыре air cells, сохранённый sill и свободный внутренний путь к лестнице.
+- Homestead: четыре lanterns размещены над cobblestone floor supports; проверяется final block write и наличие опоры.
+- Village и ancient city: gravel approach roads проверяются по final write, чтобы последующие детали не перезаписывали дорожное покрытие.
+- Подземные структуры: acceptance проверяет четырёхнаправленные коридоры, natural-air locator, дверные проёмы, lintels и финальные air volumes. Всё это пока статическая геометрическая проверка, не доказательство корректной установки в настоящей пещере.
+
+C4. Runtime smoke deployment path
+- Исправлен путь из validation/run-runtime-smoke.sh к deployment/configure-terra-world.sh; старый относительный путь мог остановить smoke до старта сервера.
+- Stage 50 дополнительно проверяет корректность deployment preflight.
+- Исправление пути не означает, что runtime smoke после него был успешно запущен.
+
+D. РАННИЕ РЕЗУЛЬТАТЫ АУДИТА, КОТОРЫЕ НУЖНО СОХРАНИТЬ КАК ИСТОРИЧЕСКИЕ FINDINGS
+
+D1. Terra generator фактически не был назначен миру
+- В предыдущем аудите установлено, что Terra регистрировался, но default world оставался на generator type normal; это объясняет, почему наличие Terra core/adapter не означало использование Terra при создании мира.
+- R4 ConfigPack не использовался CI pipeline; мигрированный R4 pack не был тем паком, который гарантированно попадал в итоговую сборку.
+- В активном ConfigPack были несовместимые attributes. Отдельная проверка R4 сообщала 862 YAML и 0 YAML parse errors; 6 fantasy features были подключены, но это не доказывало, что именно этот pack загружался сервером.
+- Более поздняя проверка 231 roots/44 verified profiles/187 deny-all показывала, что большая часть полного feature inventory блокировалась guard-ом. Эти данные относятся к тому историческому checkpoint и не являются текущей статистикой.
+- Исторический Stage 50 PASS не является доказательством runtime генерации. Необходимо различать acceptance source checks, build success и факт генерации мира.
+
+D2. Противоречивые статусы Stage 50
+- В предыдущем чате сообщался Stage 50 PASS с 231/231 profiles, 123 static и 108 runtime-bounded. Другие исторические документы R15 содержат 231 roots с 44 static + 187 runtime-bounded; ещё более ранний точный upstream inventory имел 222 roots.
+- Эти результаты нельзя сводить в одну таблицу без исходных artifact files, commit SHA и workflow run ID.
+- На более позднем source checkpoint текущий STATUS.md говорит, что post-overlay inventory/catalog не обновлены, Stage 50 acceptance не запускался, актуальная сборка/JAR/runtime certification отсутствуют. Этот более поздний статус является релевантным для текущего release gate.
+- До повторного запуска workflow на актуальном commit Stage 50 считать непроверенным для текущего дерева.
+
+D3. Аудит по файлам ещё не завершён
+- Наличие отдельных точечных аудитов (WAL, bounds, static structures, patch application, source analyzer) не означает полного line-by-line аудита всего репозитория.
+- Требуется проверить весь текущий tree, в том числе source/, tests/, patches/, tools/, validation/, deployment/, content-pack/, workflows, plugin metadata, build scripts и README/status docs.
+- Для каждого patch нужно проверять контекст применения и порядок относительно предыдущих patch; для каждого вызова — реальный API целевой pinned версии; для каждого теста — что он запускается workflow и проверяет нужный runtime contract.
+- В частности, проверить consistency между manifest 0.9.21, installer, migrated R4 ConfigPack, Stage 50 acceptance, generated OrigenBoundsCatalog и runtime smoke.
+- Отдельно проверить, что Stage 50 source gates не просто ищут фрагменты строк в исходниках, а не пропускают неверную реализацию из-за слишком слабого pattern matching.
+
+E. ТЕКУЩАЯ ТОЧКА ОТСЧЁТА
+- Последний source commit перед созданием этого дополнения: b1d8bfb07efcf3aa5326aa90f2f72eb6fcf13a34.
+- Вершина ветки после первоначального файла досье: b1eef50b177ddc699011bd1ceb3740ccd2b50be0.
+- Последний content manifest: 0.9.21.
+- Current Stage 50: harness/gates содержатся в source; свежий acceptance PASS для последнего commit не подтверждён.
+- Current bounds: обязательный inventory floor 228 roots; свежая генерация каталога для всего post-overlay pack не подтверждена.
+- Current runtime/build: полный upstream build, финальные JAR, live-server smoke, world generation, save/reload/restart/replay и long-soak не сертифицированы.
+- Project release gate: BLOCKED. Не развёртывать на production.
+
+КОНЕЦ ДОПОЛНЕНИЯ №1
