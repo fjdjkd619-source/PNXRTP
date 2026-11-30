@@ -44,7 +44,7 @@ public final class Entity {
  public static CompoundTag getDefaultNBT(Vector3 p,Vector3 motion,float yaw,float pitch){return new CompoundTag().pos(p.x(),p.y(),p.z(),yaw,pitch);}
  public static Entity createEntityForGeneration(String type,IChunk chunk,CompoundTag nbt){Entity e=new Entity(chunk,type,nbt,nbt.x(),nbt.y(),nbt.z(),nbt.yaw(),nbt.pitch());if(cancelNext){cancelNext=false;e.closed=true;e.pending=false;}return e;}
  public boolean registerForGenerationSave(){if(closed||!pending||registered)return false;registered=true;((TestChunk)chunk).add(this);return true;}
- public boolean activateAfterGenerationCommit(){if(closed||!pending||!registered)return false;pending=false;active=true;return true;}
+ public boolean activateAfterGenerationCommit(){if(closed)return false;if(active)return true;if(!pending||!registered)return false;active=true;spawnToAll();pending=false;return true;}
  public UUID getUniqueId(){return uuid;} public String getIdentifier(){return type;} public double getX(){return x;} public double getY(){return y;} public double getZ(){return z;} public float getYaw(){return yaw;} public float getPitch(){return pitch;} public boolean isClosed(){return closed;} public boolean isGenerationActivationPending(){return pending;} public boolean isGenerationRegisteredForSave(){return registered;} public void spawnToAll(){if(!closed&&active)spawned++;} public void closeForGenerationRollback(){if(!closed){closed=true;if(registered)((TestChunk)chunk).remove(this);}}
 }
 JAVA
