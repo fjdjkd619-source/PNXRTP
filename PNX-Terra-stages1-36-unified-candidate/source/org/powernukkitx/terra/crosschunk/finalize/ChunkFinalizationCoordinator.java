@@ -162,6 +162,8 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
             this.worldKey = worldKey; this.target = target; this.digest = digest;
             this.chunk = chunk; this.alreadyApplied = alreadyApplied;
         }
+        /** Exact handle mutated during prepare; persistence must retain this same handle. */
+        public C chunk() { return chunk; }
         public ChunkPos target() { return target; }
         public String digest() { return digest; }
         public boolean alreadyApplied() { return alreadyApplied; }
