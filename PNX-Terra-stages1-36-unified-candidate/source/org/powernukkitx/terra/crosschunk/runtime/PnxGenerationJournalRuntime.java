@@ -67,6 +67,11 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     /** Non-blocking, queue-aware source-anchor request. False means PNX's generation queue was full. */
     private boolean requestAnchor(ChunkPos anchor){
         if(journal.isAnchorCompleted(worldKey,anchor))return true;
+        // A chunk may already be queued for normal player/world generation when it enters
+        // this dependency envelope. Do not re-submit it as a dependency-only populate request:
+        // doing so can mark the live full-generation request as dependencyPrefetch and make
+        // PopulateStage skip its own target barrier, leaving CrossChunkApplyStage unfinalized.
+        if(level.isChunkGenerating(anchor.x(),anchor.z()))return true;
         IChunk loaded=level.getChunkIfLoaded(anchor.x(),anchor.z());
         if(loaded!=null&&loaded.getChunkState().canSend()){
             if (journal.isAnchorStarted(worldKey, anchor) && !journal.isAnchorCompleted(worldKey, anchor)) {
