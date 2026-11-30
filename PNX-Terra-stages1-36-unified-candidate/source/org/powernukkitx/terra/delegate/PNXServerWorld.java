@@ -334,10 +334,24 @@ public class PNXServerWorld implements ServerWorld {
         PlacementTransaction cachedIn = findCached(tx, position);
         boolean inBatch = level.isCached(position);
         boolean loaded = level.getLevel().isChunkLoaded(x >> 4, z >> 4);
-        tx.guard.beforeImplicitWriteRead(x, y, z, cachedIn != null || inBatch || loaded);
-        if (cachedIn != null) return cachedIn.staged.getCachedBlock(x, y, z);
-        if (inBatch) return level.getCachedBlock(x, y, z);
-        return level.getBlockIfCachedOrLoaded(x, y, z);
+        if (cachedIn != null) {
+            tx.guard.beforeImplicitWriteRead(x, y, z, true);
+            return cachedIn.staged.getCachedBlock(x, y, z);
+        }
+        if (inBatch) {
+            tx.guard.beforeImplicitWriteRead(x, y, z, true);
+            return level.getCachedBlock(x, y, z);
+        }
+        if (loaded) {
+            tx.guard.beforeImplicitWriteRead(x, y, z, true);
+            return level.getBlockIfCachedOrLoaded(x, y, z);
+        }
+        // A cross-chunk WAL write may be staged before its target chunk is loaded.
+        // Do not force-load it and do not guess its fluid state: use AIR only as the
+        // water-preservation heuristic's unknown sentinel. With no known old fluid,
+        // no layer-one mutation is staged; the target's existing fluid layer is retained.
+        tx.guard.beforeDeferredWriteInspection(x, y, z);
+        return PNXAdapter.adapt(BlockAir.STATE);
     }
 
     @Override
