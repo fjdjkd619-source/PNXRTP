@@ -48,6 +48,7 @@ FEATURE_FILES=(
   ruined_watchtowers.yml
   underground_crypts.yml
   underground_halls.yml
+  underground_catacombs.yml
   water_bridges.yml
 )
 STRUCTURE_FILES=(
@@ -59,6 +60,7 @@ STRUCTURE_FILES=(
   fantasy_ruined_watchtower.tesf
   fantasy_underground_crypt.tesf
   fantasy_underground_hall.tesf
+  fantasy_underground_catacombs.tesf
   fantasy_water_bridge.tesf
 )
 for file in "${FEATURE_FILES[@]}"; do
@@ -353,7 +355,7 @@ assignments = {
         "preprocessors": ["LUSH_CAVE_WATER_POOLS"],
         "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
         "flora": ["CAVE_GLOW_LICHEN", "CAVE_SPORE_BLOSSOMS", "CAVE_GLOW_BERRIES", "SMALL_DRIPLEAF_CAVES", "BIG_DRIPLEAF_CAVES"],
-        "structures": ["FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS"],
+        "structures": ["FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_UNDERGROUND_CATACOMBS"],
     },
 }
 biome_roots = {
@@ -378,7 +380,7 @@ for feature in (
     "FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS",
     "FANTASY_HOMESTEADS", "FANTASY_UNDERGROUND_CRYPTS",
     "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES",
-    "FANTASY_UNDERGROUND_HALLS", "FANTASY_FLOATING_ISLANDS",
+    "FANTASY_UNDERGROUND_HALLS", "FANTASY_UNDERGROUND_CATACOMBS", "FANTASY_FLOATING_ISLANDS",
     "FANTASY_CRYSTAL_CLUSTERS",
 ):
     if re.search(rf"(?m)^    - {re.escape(feature)}$", base_text):
@@ -437,11 +439,15 @@ grep -Fq -- "- FANTASY_UNDERGROUND_CRYPTS" "$CAVE_BIOME" || {
 grep -Fq -- "- FANTASY_UNDERGROUND_HALLS" "$CAVE_BIOME" || {
   echo "Fantasy crystal cave biome has no underground hall feature" >&2; exit 1;
 }
+grep -Fq -- "- FANTASY_UNDERGROUND_CATACOMBS" "$CAVE_BIOME" || {
+  echo "Fantasy crystal cave biome has no catacomb feature" >&2; exit 1;
+}
 # Underground landmark locators must select a solid cave ceiling with open air below.
 # This prevents random solid terrain positions from being treated as cave anchors.
 CRYPT_FEATURE="$TERRA_CONFIG/features/fantasy/underground_crypts.yml"
 HALL_FEATURE="$TERRA_CONFIG/features/fantasy/underground_halls.yml"
-for cave_feature in "$CRYPT_FEATURE" "$HALL_FEATURE"; do
+CATACOMB_FEATURE="$TERRA_CONFIG/features/fantasy/underground_catacombs.yml"
+for cave_feature in "$CRYPT_FEATURE" "$HALL_FEATURE" "$CATACOMB_FEATURE"; do
   [[ -s "$cave_feature" ]] || {
     echo "Underground landmark feature is missing: $cave_feature" >&2; exit 1;
   }
