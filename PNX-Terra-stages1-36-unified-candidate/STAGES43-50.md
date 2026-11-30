@@ -218,3 +218,5 @@ Added four floor-supported lanterns to the homestead's main room at local X=±3,
 ## Actual generated terrain-column sampling
 
 The runtime smoke now records the topmost non-air block in every column of at least five generated chunks (minimum 1,280 classified columns), including water in PNX's secondary block layer and frozen ocean surfaces. The output reports actual block-column land/ocean counts separately from the broad biome-provider sample. Because these chunks are generated around spawn, their percentage is diagnostic only and is not treated as a world-scale measurement. Stage 50 checks the source hook and smoke acceptance contract; execution remains deferred until the content threshold is met.
+
+The smoke script also checks arithmetic integrity: land plus ocean columns must equal the sampled total, and the reported percentage must agree with the count-derived value within 0.02 percentage points. The JSON labels the biome-provider result as biome-only to prevent it being confused with generated block measurements.
