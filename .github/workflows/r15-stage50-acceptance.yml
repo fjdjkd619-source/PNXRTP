@@ -78,6 +78,7 @@ jobs:
             --output "$RUNNER_TEMP/terra-configpack-inventory.json"
           python3 "$CANDIDATE/tools/generate_bounds_profiles.py" \
             --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
+            --minimum-roots 228 \
             --source-root "$GITHUB_WORKSPACE/terra-config" \
             --output "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
             | tee "$RUNNER_TEMP/bounds-profile-summary.json"
