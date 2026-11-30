@@ -85,7 +85,7 @@ index b4785d2..cb63183 100644
 diff --git a/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java b/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java
 --- a/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java
 +++ b/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java
-@@ -140,7 +140,12 @@
+@@ -140,7 +140,11 @@
 -    public record Batch(List<Entity> created, List<Entity> all) {
 +    public record Batch(List<Entity> created, List<Entity> all, List<Entity> stagedToActivate) {
 +        public Batch(List<Entity> created, List<Entity> all) {
