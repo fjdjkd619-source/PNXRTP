@@ -40,6 +40,7 @@ locator:
 
     - type: ADJACENT_PATTERN
       range: *range
+      match-all: false
       pattern:
         type: MATCH_AIR
         offset:
