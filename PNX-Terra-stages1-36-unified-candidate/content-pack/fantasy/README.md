@@ -18,7 +18,7 @@ Additive overlay for the pinned TerraOverworldConfig revision:
 - Long stone bridges with parapets, lanterns and multiple support piers.
 - Large underground halls with a central nave, side aisles, pillars, crystal alcoves and a pool.
 
-Three additional fantasy biome definitions are registered in the temperate climate/elevation distribution: Crystal Highlands, Enchanted Grove and Ancient Highlands. They reuse the pinned pack's terrain samplers and base cave/river systems; they do not replace the original climate map.
+Three additional fantasy biome definitions are registered in the temperate climate/elevation distribution: Crystal Highlands, Enchanted Grove and Ancient Highlands. Crystal Highlands now uses Terra's peaked EQ_MOUNTAINS sampler; Ancient Highlands uses the rugged EQ_ROCKY sampler; Enchanted Grove uses EQ_MULTI_TERRACED_LAND. All three retain the pinned pack's land carving, cave and USE_RIVER integration. The base biome's underground-water lake/stream preprocessors remain inherited, so the fantasy overlay does not replace or bypass the core hydrology pipeline.
 
 Every overlay structure is authored with literal block coordinates so its placement envelope can be statically analyzed. The bounds generator must still prove each profile and the pinned PNX registry audit must confirm every block identifier before runtime enablement.
 
@@ -28,4 +28,4 @@ Run `content-pack/apply-fantasy-pack.sh --terra-config PATH` from the candidate 
 
 ## Remaining Stage 49 content
 
-This remains a partial content pack, not a completed world generator. Still outstanding: connected village/road networks, biome-specific waterfall placement, stronger natural cave-system variety, flowing underground rivers/lakes, ancient cities, broad temple complexes, biome-specific landmark rules, terrain/continent balance and rare landmark combinations. The pack must be loaded in the pinned Terra runtime and checked across representative seeds before it can be considered complete.
+This remains a partial content pack, not a completed world generator. Still outstanding: connected village/road networks, biome-specific waterfall placement, additional dedicated fantasy cave networks, ancient cities, broad temple complexes, biome-specific landmark rules, runtime-verified terrain/continent balance and rare landmark combinations. Underground water lakes and streams are inherited from the pinned base ConfigPack; their runtime behavior on PNX still needs certification. The pack must be loaded in the pinned Terra runtime and checked across representative seeds before it can be considered complete.
