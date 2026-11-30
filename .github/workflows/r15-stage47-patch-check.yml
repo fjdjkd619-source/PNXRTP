@@ -1,4 +1,4 @@
-name: R15 Stage 1-47 patch validation
+name: R16 Stage 1-47 patch validation
 
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ jobs:
       - name: Checkout candidate
         uses: actions/checkout@v4
         with:
-          ref: R15
+          ref: R16
           path: candidate
 
       - name: Checkout pinned PowerNukkitX
