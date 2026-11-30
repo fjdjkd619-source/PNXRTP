@@ -864,7 +864,8 @@ def main() -> None:
             and "Conflicting placement records share stable identity" in projection_text
             and "PlacementProjection.orderedRecords(records)" in digest_text
             and "repeated identical WAL records are canonicalized" in projection_test_text
-            and "same stable placement identity with different content fails closed" in projection_test_text,
+            and "same stable placement identity with different content fails closed" in projection_test_text
+            and "digest refuses ambiguous duplicate stable identities" in projection_test_text,
             "projection and digest must deduplicate identical placement identities and reject conflicting identity reuse")
     projection_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementProjection.java").read_text(encoding="utf-8")
     digest_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementDigest.java").read_text(encoding="utf-8")
