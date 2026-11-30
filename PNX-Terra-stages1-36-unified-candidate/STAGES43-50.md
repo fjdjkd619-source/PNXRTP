@@ -213,3 +213,8 @@ Stage 50 now validates the complete numeric bounds profile for all 13 fantasy ro
 ## Homestead interior lighting
 
 Added four floor-supported lanterns to the homestead's main room at local X=±3, Z=±2 and Y=1. Each lantern stands on the existing cobblestone floor at Y=0. Stage 50 now checks all four final block writes and their cobblestone floor supports. Bounds and duplicate-coordinate counts remain unchanged; static totals increase to 29,103 block calls and 28,548 unique coordinates. This is source-level validation only; actual PNX lighting updates remain unverified.
+
+
+## Actual generated terrain-column sampling
+
+The runtime smoke now records the topmost non-air block in every column of at least five generated chunks (minimum 1,280 classified columns), including water in PNX's secondary block layer and frozen ocean surfaces. The output reports actual block-column land/ocean counts separately from the broad biome-provider sample. Because these chunks are generated around spawn, their percentage is diagnostic only and is not treated as a world-scale measurement. Stage 50 checks the source hook and smoke acceptance contract; execution remains deferred until the content threshold is met.
