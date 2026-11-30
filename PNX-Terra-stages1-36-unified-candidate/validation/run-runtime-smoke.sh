@@ -263,7 +263,7 @@ continental_land_percent="$(sed -n 's/.*landPercent=\([0-9.]*\).*/\1/p' <<<"$con
   echo "Could not parse continental land percentage from: $continental_line" >&2
   exit 1
 }
-awk -v land="$continental_land_percent" 'BEGIN { if (land + 0 < 50.0) exit 1 }' || {
+awk -v land="$continental_land_percent" 'BEGIN { if (land + 0 < 55.0 || land + 0 > 80.0) exit 1 }' || {
   echo "Continental biome sample is still ocean-dominated: land=${continental_land_percent}%" >&2
   echo "$continental_line" >&2
   exit 1
@@ -332,36 +332,13 @@ fi
 
 generation_diagnostic_count="$( (grep -F "[PNX-Terra] Generation diagnostic " "$OUTPUT_DIR/server.log" || true) | wc -l | tr -d ' ')"
 
-# Assert the configured continent balance against Terra's live biome provider.
-# The static 67.5% target is not treated as a measured result: the runtime
-# sample must land within a deliberately broad 55–80% acceptance band.
-continental_sample="$(grep -F "[PNX-Terra] Continental biome sample " "$OUTPUT_DIR/server.log" | tail -n 1 || true)"
-[[ -n "$continental_sample" ]] || {
-  echo "Terra did not emit its deterministic continental biome sample" >&2
-  tail -n 200 "$OUTPUT_DIR/server.log" >&2 || true
-  exit 1
-}
-land_percent="$(python3 - "$continental_sample" <<'PY'
-import re, sys
-line = sys.argv[1]
-match = re.search(r"landPercent=([0-9]+(?:\.[0-9]+)?)", line)
-if not match:
-    raise SystemExit("Could not parse Terra continental biome sample: " + line)
-value = float(match.group(1))
-if not 55.0 <= value <= 80.0:
-    raise SystemExit(f"Terra land biome sample outside 55–80% acceptance band: {value:.2f}%")
-print(f"{value:.2f}")
-PY
-)"
-echo "PNX_TERRA_CONTINENTAL_BIOME_SAMPLE=PASS landPercent=$land_percent"
-
 cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
 {
   "result": "PASS",
   "generator": "terra",
   "default_world_attached": true,
   "continental_biome_sample": {
-    "land_percent": $land_percent,
+    "land_percent": $continental_land_percent,
     "minimum_accepted_land_percent": 55.0,
     "runtime_sample_certified": true,
     "method": "4096 biome-provider samples at Y=64 over a 32768x32768 block grid"
