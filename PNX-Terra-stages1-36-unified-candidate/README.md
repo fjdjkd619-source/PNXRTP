@@ -1,24 +1,22 @@
 # PNX–Terra: единый кандидат R16 (стадии 1–50)
 
-**Статус:** исходники и конфигурационный overlay продолжают разрабатываться. Это не готовая upstream-сборка и не пакет для установки.
+**Статус:** source/API/config audit и Stage 50 static acceptance прошли. Это ещё не полный upstream Gradle build, не финальный JAR и не live-server certification.
 
-## Текущее состояние генерации — 2026-11-30
+## Текущее состояние R16 — 2026-12-01
 
 - Fantasy ConfigPack manifest: **0.9.21**.
-- В overlay зарегистрированы **13 feature/structure roots** и **12 biome definitions**.
-- Поверхностные варианты включают oceanic, Mediterranean и subtropical temperate biomes; три fantasy cave biome variants (crystal caves, moss grotto, deepslate abyss) подключены к `LAND_CAVES`.
-- Whispering Plains назначены в отдельные flat-elevation climate buckets Terra; Whispering Valleys остаются в highlands, Canyonlands — в dry Mediterranean highlands.
-- Stage 50 дополнен независимым пересчётом literal `block()`-границ всех 13 fantasy scripts, preflight-проверкой сгенерированного Origen catalog и runtime-проверкой 4 096 точек land/ocean + fantasy-biome provider sample. Проверки пока не запускались.
-- Добавлены native cave pools/flora, crystal clusters, crypts, halls и трёхкамерные catacombs; highland biomes подключены к upstream river/waterfall pipeline.
-- Девять surface discovery roots (floating islands, watchtowers, castle keeps, sanctuaries, villages, homesteads, ancient cities, lakes, water bridges) теперь подключаются ко всем concrete `biomes/land/**` конфигам; cave-only landmarks остаются в cave biomes. Stage 50 требует покрытие не менее 100 land-biome configs.
-- Floating-island PADDED_GRID spacing увеличен до 1024 блоков для редких, но всемирно доступных открытий. Stage 50 сверяет spacing всех 13 feature roots с утверждёнными значениями.
-- Runtime smoke теперь записывает 4 096 biome-provider samples, требует land fraction 55–80% и хотя бы один fantasy-biome sample, а также считает успешно закоммиченные структуры и placement diagnostics. Это ещё не запускалось.
-- Deployment preflight проверяет наличие ключевых классов shaded adapter JAR и `load: STARTUP`; PNX включает STARTUP plugins до загрузки миров, а adapter регистрирует `terra` в этот момент.
-- `content-pack/apply-fantasy-pack.sh` устанавливает и проверяет overlay; CI сначала мигрирует pinned Terra 6.6.1 ConfigPack, затем применяет fantasy content и генерирует актуальный bounds catalog.
-- Последний записанный inventory snapshot до добавления catacombs содержал 231 feature root (44 static, 187 finite runtime-bounded). Текущий inventory и catalog после catacomb root ещё требуется пересоздать.
-- Текущий R16 источник не проходил новую сборку, Stage 50 acceptance или runtime smoke после последних изменений. Не считать конфигурацию runtime-certified.
+- Авторский overlay: **13 feature roots / 13 structure scripts / 12 biome definitions**.
+- Проверка точного pinned ConfigPack обнаружила **235 feature roots**: 118 статически bounded profiles и 117 finite runtime-bounded profiles; deny-all профилей в сгенерированном каталоге — 0.
+- Block audit: 602 literal block-state strings, 0 block identifier mismatches, 0 unmatched PNX property variants и 0 unknown dynamic block identifiers. В fantasy overlay нет неразрешённых dynamic block expressions.
+- Унаследованный upstream ConfigPack содержит 206 dynamic block expressions, не доказанных статически этим анализатором. Они не имеют unknown identifiers и ограничены конечными runtime bounds; 117 runtime-bounded profiles нельзя выдавать за static proofs.
+- Строгая проверка входных файлов: 31 YAML, 2 JSON, 8 Python, 1 XML; 26 shell scripts прошли `bash -n`. Все 36 patch files прошли syntax parsing.
+- Patch-chain Stage 1–48 успешно применён к чистым pinned PNX, Terra 6.6.1 и PNX-Terra adapter checkout.
+- Java 21 core regression: 25 suites PASS. PNX delegate, BlockEntity, runtime, entity-spawn и Stage 35/36 API contract checks: PASS.
+- Stage 50 static acceptance: **PASS**. Это статическая/source/config приёмка, не runtime smoke.
 
-Актуальный статус стадий и оставшиеся требования: `STAGES43-50.md`.
+Подробный отчёт: [`validation/R16-AUDIT-2026-12-01.md`](validation/R16-AUDIT-2026-12-01.md).
+
+**Release gate остаётся BLOCKED.** Не выполнены полный modified-source Gradle build, выпуск финальных JAR, live PNX world generation, сохранение/перезапуск/replay и long-soak runtime certification. Stage 49 также остаётся частичным content slice, а не полным medieval/fantasy master catalogue.
 
 ## Закреплённые версии
 
@@ -31,11 +29,11 @@
 ## Содержимое
 
 - `source/` — объединённый adapter/core overlay стадий 1–48; новые модули стадий 27–34 описаны в `STAGES27-34.md`, entity-finalization adapter стадий 35–36 — в `STAGE35.md` и `STAGE36.md`, а checkpoint snapshot codec Stage 43 — в `STAGES43-50.md`.
-- `tests/` — regression suites стадий 15–42 и `JournalCheckpointTest` для Stage 43; тесты Stage 43 пока намеренно не запускались согласно отложенному тестовому циклу. Отдельный Stage 35–36 PNX entity-applier contract suite запускается через `validation/run-entity-spawn-contract-compile.sh`.
+- `tests/` — 25 Java regression suites, включая WAL recovery/checkpoint/compaction, projection determinism, BlockEntity, water/physics, bounds и entity-spawn tests; все прошли в R16 Java 21 validation.
 - `patches/` — активные патчи цепочки стадий 1–48, включая WAL hardening 37–42 и Stage 43 checkpoint snapshot codec; исходные эксперименты Stage 26 сохранены в `history/experimental-stage26/`.
 - `history/original-archives/` — исходные ZIP стадий, использованные при восстановлении.
 - `history/reports/` — отчёты стадий 1, 2, 13 и 14 и исходный каталог границ Origen.
-- `validation/` — воспроизводимая компиляция независимого ядра и результаты проверок.
+- `validation/` — строгий input validator, Stage 50 static acceptance, Java 21 regression/contract runners и [итоговый R16 audit report](validation/R16-AUDIT-2026-12-01.md).
 
 Это единое **дерево overlay исходников проекта**, но не полный checkout трёх upstream-репозиториев. Terra Core и PNX Core по-прежнему изменяются отдельными патчами, которые должны применяться к точным закреплённым upstream-коммитам.
 
