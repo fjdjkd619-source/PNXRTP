@@ -129,12 +129,12 @@ def main() -> None:
     worldwide_land_biome_count = 0
     for biome_path in sorted((config / "biomes" / "land").rglob("*.yml")):
         biome_text = biome_path.read_text(encoding="utf-8")
-        if re.search(r"(?m)^type:\\s*BIOME\\s*$", biome_text) is None:
+        if re.search(r"(?m)^type:\s*BIOME\s*$", biome_text) is None:
             continue
-        if re.search(r"(?m)^abstract:\\s*true\\s*$", biome_text) is not None:
+        if re.search(r"(?m)^abstract:\s*true\s*$", biome_text) is not None:
             continue
         for feature_id in worldwide_land_features:
-            require(re.search(rf"(?m)^    - {feature_id}\\s*$", biome_text) is not None,
+            require(re.search(rf"(?m)^    - {feature_id}\s*$", biome_text) is not None,
                     f"{biome_path.relative_to(config)}: worldwide feature {feature_id} missing")
         worldwide_land_biome_count += 1
     require(worldwide_land_biome_count >= 100,
