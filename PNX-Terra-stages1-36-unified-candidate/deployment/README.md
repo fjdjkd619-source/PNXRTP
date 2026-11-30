@@ -4,7 +4,7 @@
 
 - Install **only** `PNX-Terra-1.0.0.jar` in `plugins/`. The adapter JAR shades Terra 6.6.1 as an implementation dependency. Do **not** install a separate `Terra-common-6.6.1-...-shaded.jar` as a PNX plugin; it is not the PNX adapter plugin and can be rejected by the plugin loader.
 - Install the migrated ConfigPack under `terra/packs/OVERWORLD/` so that `pack.yml` is at `terra/packs/OVERWORLD/pack.yml`.
-- Keep the ConfigPack id as `overworld`, matching the adapter's default `pack` preset.
+- Keep the ConfigPack id as `OVERWORLD` (the pinned ConfigPack's exact ID). The adapter preset uses `pack: overworld`; its lookup falls back to uppercase, so both resolve to the same registered pack.
 
 ## Select Terra for the default world
 
@@ -14,7 +14,7 @@ Run before starting PNX:
 bash deployment/configure-terra-world.sh --server-root /path/to/server --world world
 ```
 
-The script verifies the adapter plugin and ConfigPack, then sets generator `terra` for dimension 0 in `worlds/<world>/config.json`. It preserves the existing seed and other generator options and writes one backup before changing an existing config. Nether and End remain on their PNX generators.
+The script inspects `plugin.yml` inside the JAR to reject a wrong shaded artifact, verifies the adapter entry point/API and exact ConfigPack ID `OVERWORLD`, then sets generator `terra` for dimension 0 in `worlds/<world>/config.json`. It preserves the existing seed and other generator options and writes one backup before changing an existing config. Nether and End remain on their PNX generators.
 
 If the server uses a different default world folder, pass that folder name with `--world`.
 
