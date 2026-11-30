@@ -370,7 +370,13 @@ LOOP_RE = re.compile(
 def loop_contexts(source: str, inherited: dict[str, Interval]):
     env = dict(inherited)
     operation_multiplier = 1
-    for m in LOOP_RE.finditer(source):
+    loops = list(LOOP_RE.finditer(source))
+    declared_loop_count = len(re.findall(r"\\bfor\\s*\\(", source))
+    if len(loops) != declared_loop_count:
+        raise AnalysisError(
+            "unsupported for-loop syntax requires runtime-bounded analysis"
+        )
+    for m in loops:
         name, start_s, cmp, end_s, sign, step_s = m.groups()
         if start_s is None:
             start = env.get(name)
