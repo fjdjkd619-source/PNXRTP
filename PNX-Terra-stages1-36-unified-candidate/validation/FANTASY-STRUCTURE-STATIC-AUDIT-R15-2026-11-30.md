@@ -78,7 +78,7 @@ catacomb chains and all four watchtower chains.
 
 ## Ancient-city regional connections
 
-The ancient-city script now adds four continuous three-block-wide gravel approach roads from the city edge to local coordinate ±32. Stage 50 independently checks all 216 required road cells and the expanded literal bounds. These are local structure approaches, not a world-scale road graph; connection between separate settlements remains future work. The updated aggregate is 28,196 literal block placements across thirteen scripts. No TerraScript parser or runtime placement test has been run.
+The ancient-city script now adds four continuous three-block-wide gravel approach roads from the city edge to local coordinate ±32. Stage 50 independently checks all 216 required road cells and the expanded literal bounds. These are local structure approaches, not a world-scale road graph; connection between separate settlements remains future work. The updated aggregate is 29,099 literal block placements across thirteen scripts. No TerraScript parser or runtime placement test has been run.
 
 ## Underground catacomb chamber connectivity
 
@@ -94,7 +94,7 @@ The scripts were additionally grouped by local `(x,y,z)` coordinate. Most struct
 |---|---:|---:|---:|---:|---:|
 | fantasy_ancient_city | 3,012 | 2,683 | 313 | 313 | 0 |
 | fantasy_lake | 241 | 233 | 8 | 8 | 0 |
-| fantasy_underground_catacombs | 2,049 | 2,005 | 42 | 17 | 25 |
+| fantasy_underground_catacombs | 2,401 | 2,357 | 42 | 12 | 30 |
 | fantasy_village | 1,591 | 1,417 | 174 | 165 | 9 |
 | Other nine structures | 21,854 | 21,854 | 0 | 0 | 0 |
 | **All thirteen structures** | **29,099** | **28,544** | **537** | **498** | **39** |
@@ -114,4 +114,6 @@ The crypt has a central burial hall and two side chambers. Its two side connecto
 The three underground structures now have a four-direction cross-shaped corridor network. Catacombs use a 3×3 passage cross spanning X=±14 and Z=±9 at Y=-5..-3 (405 air cells); halls use X=±12 and Z=±8 at Y=-3..-1 (351 air cells); crypts use X=±18 and Z=±8 at Y=-3..-2 (306 air cells). The crypt passage remains two blocks high so its internal deepslate-brick lintels above the side-chamber connectors remain intact. Each structure has four cardinal 3-wide portals.
 
 Each feature adds Terra's `ADJACENT_PATTERN` locator with `MATCH_AIR` over the matching vertical clearance. The locator accepts a placement only when at least one of the four adjacent cardinal columns contains the required natural cave air, and the carved corridor continues from that column to the structure perimeter. Stage 50 checks the complete final-air corridor volume and the adjacent-locator type and offset range. This is a source/configuration-level guarantee; Terra 6.6.1 parsing and actual world cave connectivity still require runtime smoke.
+
+Terra 6.6.1 API verification: the pinned `016961c19c41c2501737599175937ae40699beb1` source registers `ADJACENT_PATTERN` and `MATCH_AIR`; its `match-all=false` path accepts any one of the four cardinal neighboring columns. The pinned `RangeLoader` accepts `{min,max}` maps, and `MatchPattern` treats the maximum as exclusive, so the authored offsets cover exactly the intended three or two vertical air blocks. This confirms the locator syntax against the exact Terra revision used by the build workflow; actual config-pack load and world placement remain untested.
 
