@@ -280,6 +280,30 @@ awk -v land="$continental_land_percent" 'BEGIN { if (land + 0 < 55.0 || land + 0
   exit 1
 }
 
+# Independently inspect real block columns from the generated spawn-neighborhood
+# chunks. This local sample is diagnostic only and is not treated as a world-scale
+# land/ocean percentage because spawn protection/island logic can bias it.
+terrain_line="$(grep -F "[PNX-Terra] Generated terrain column sample " "$OUTPUT_DIR/server.log" | head -n 1 || true)"
+[[ -n "$terrain_line" ]] || {
+  echo "Terra did not emit the generated terrain-column sample" >&2
+  tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+}
+terrain_sample_chunks="$(sed -n 's/.*chunks=\([0-9]*\).*/\1/p' <<<"$terrain_line")"
+terrain_column_count="$(sed -n 's/.*columns=\([0-9]*\).*/\1/p' <<<"$terrain_line")"
+terrain_land_count="$(sed -n 's/.*land=\([0-9]*\).*/\1/p' <<<"$terrain_line")"
+terrain_ocean_count="$(sed -n 's/.*ocean=\([0-9]*\).*/\1/p' <<<"$terrain_line")"
+terrain_land_percent="$(sed -n 's/.*landPercent=\([0-9.]*\).*/\1/p' <<<"$terrain_line")"
+[[ -n "$terrain_sample_chunks" && -n "$terrain_column_count" && -n "$terrain_land_count" \
+   && -n "$terrain_ocean_count" && -n "$terrain_land_percent" ]] || {
+  echo "Could not parse generated terrain-column sample: $terrain_line" >&2
+  exit 1
+}
+(( terrain_sample_chunks >= 5 && terrain_column_count >= 1280 )) || {
+  echo "Generated terrain-column sample is incomplete: $terrain_line" >&2
+  exit 1
+}
+
 # Population is not the end of the generation transaction: cross-chunk WAL
 # projections must be applied and the target chunk durably persisted afterwards.
 persist_deadline=$((SECONDS + 180))
@@ -362,6 +386,16 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
     "biome_provider_sample_passed": true,
     "terrain_column_blocks_validated": false,
     "method": "4096 biome-provider samples at Y=64 over a 32768x32768 block grid"
+  },
+  "generated_terrain_column_sample": {
+    "chunks": $terrain_sample_chunks,
+    "columns": $terrain_column_count,
+    "land_columns": $terrain_land_count,
+    "ocean_columns": $terrain_ocean_count,
+    "land_percent": $terrain_land_percent,
+    "terrain_column_blocks_sampled": true,
+    "world_scale_representative": false,
+    "method": "topmost non-air block in generated spawn-neighborhood chunks"
   },
   "successfully_populated_chunks_required": 5,
   "feature_stage_execution_observed": true,
