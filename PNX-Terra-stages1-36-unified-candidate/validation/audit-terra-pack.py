@@ -200,6 +200,31 @@ def main() -> int:
     structure_yamls = sorted(root.glob("structures/**/*.yml"))
     palette_yamls = sorted(root.glob("palettes/**/*.yml"))
     features = sorted(p for p in all_yamls if "features" in p.relative_to(root).parts)
+
+    # Resolve every Terra metadata reference in YAML and TerraScript sources.
+    # This catches valid-looking features whose locator/terrain expressions
+    # refer to a key absent from the pinned pack's meta.yml.
+    meta_path = root / "meta.yml"
+    if not meta_path.is_file():
+        raise SystemExit(f"Terra metadata file missing: {meta_path}")
+    meta_source = meta_path.read_text(encoding="utf-8")
+    meta_keys = set(re.findall(r"(?m)^([A-Za-z0-9_-]+):", meta_source))
+    meta_reference_re = re.compile(r"\\$\\{?meta\\.yml:([A-Za-z0-9_-]+)\\}?")
+    meta_references: dict[str, set[str]] = defaultdict(set)
+    unresolved_meta_references: dict[str, set[str]] = defaultdict(set)
+    for source_path in [*all_yamls, *scripts]:
+        source_text = source_path.read_text(encoding="utf-8")
+        rel = source_path.relative_to(root).as_posix()
+        for key in meta_reference_re.findall(source_text):
+            meta_references[key].add(rel)
+            if key not in meta_keys:
+                unresolved_meta_references[key].add(rel)
+    if unresolved_meta_references:
+        details = "; ".join(
+            f"{key}: {', '.join(sorted(paths))}"
+            for key, paths in sorted(unresolved_meta_references.items())
+        )
+        raise SystemExit("Unresolved Terra meta.yml references: " + details)
     scripts_by_id: dict[str, list[str]] = defaultdict(list)
     script_records = []
     schematic_records = []
@@ -367,6 +392,9 @@ def main() -> int:
         "sponge_schematic_parse_error_count": len(schematic_parse_errors),
         "structure_yaml_definition_count": len(structure_definitions),
         "feature_yaml_count": len(features),
+        "meta_reference_count": sum(len(paths) for paths in meta_references.values()),
+        "unique_meta_reference_keys": len(meta_references),
+        "unresolved_meta_reference_count": 0,
         "feature_structure_reference_count": sum(len(v) for v in root_refs.values()),
         "unique_feature_root_ids": len(root_refs),
         "matched_script_roots": script_matches,
@@ -419,6 +447,10 @@ def main() -> int:
         "schematic_parse_errors": schematic_parse_errors,
         "structure_definitions": structure_definitions,
         "features": feature_records,
+        "meta_references": {
+            key: sorted(paths) for key, paths in sorted(meta_references.items())
+        },
+        "unresolved_meta_references": {},
         "unmatched_feature_root_ids": missing,
         "block_state_targets": sorted(block_state_targets),
         "block_mapping_audit": block_mapping_audit,
