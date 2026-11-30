@@ -175,3 +175,7 @@ The ancient-city district now has four continuous three-wide gravel approach roa
 Stage 50 now validates both internal catacomb chamber connectors: for X = -5 and +5, the volume Z = -1..1 and Y = -1..-6 must contain no explicit block placements. The audit found 36 unobstructed cells across the two passages. This protects the three-chamber route from accidental geometry regressions; runtime placement remains untested.
 
 The catacomb connectivity gate now verifies both sides of the intended topology: each three-wide doorway volume stays unoccupied, while the surrounding partition wall is fully present across its six vertical layers and sixteen non-doorway positions (96 required placements per partition).
+
+## Structure overlap acceptance
+
+Stage 50 now groups literal block placements by coordinate and checks exact approved overlap profiles. Only ancient city, lake, catacombs and village have known layered writes; the remaining nine structures must have zero duplicate coordinates. The check reports unique coordinates, repeated coordinates, conflicting block IDs and identical repeated writes. Overlays are documented as intentional and their runtime execution order remains subject to later smoke testing.
