@@ -857,6 +857,10 @@ def main() -> None:
             and "duplicate entity UUID inside one placement accepted" in entity_journal_test_text
             and "catch (IllegalArgumentException expected)" in entity_journal_test_text,
             "placement record must reject duplicate entity UUIDs at construction and cover the fail-closed behavior with a regression test")
+    require("Set<BlockEntityPosition> blockEntityPositions = new HashSet<>()" in placement_record_text
+            and "Duplicate BlockEntity coordinate inside one placement" in placement_record_text
+            and "duplicate BlockEntity coordinates inside one placement accepted" in (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage25IntentFinalizationTest.java").read_text(encoding="utf-8"),
+            "placement record must reject duplicate BlockEntity coordinates and cover the invariant with a regression test")
     chunk_adapter = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXChunkDelegate.java"
     chunk_adapter_text = chunk_adapter.read_text(encoding="utf-8")
     require("world.setBlockState(x, y, z, blockState, physics)" in chunk_adapter_text
