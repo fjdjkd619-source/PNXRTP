@@ -26,6 +26,38 @@ done
 [[ -d "$PNX/.git" ]] || { echo "PNX directory is not a git checkout: $PNX" >&2; exit 2; }
 [[ -d "$ADAPTER/.git" ]] || { echo "Adapter directory is not a git checkout: $ADAPTER" >&2; exit 2; }
 
+# Never build an adapter with the checked-in deny-all placeholder catalog.
+# CI must first migrate the pinned ConfigPack, audit its full inventory and
+# generate this catalog from the exact post-overlay TerraScript sources.
+python3 - "$ROOT/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+path = Path(sys.argv[1])
+if not path.is_file():
+    raise SystemExit(f"Missing generated Origen bounds catalog: {path}")
+source = path.read_text(encoding="utf-8")
+if re.search(r"private static final Map<String, ScriptBoundsProfile> PROFILES = Map\\.of\\(\\);", source):
+    raise SystemExit("OrigenBoundsCatalog is the deny-all placeholder; generate it from the migrated ConfigPack before applying patches")
+entries = re.findall(r'Map\\.entry\\("([^"]+)", profile\\("\\1",', source)
+required = {
+    "fantasy_ancient_city", "fantasy_ancient_sanctuary", "fantasy_castle_keep",
+    "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
+    "fantasy_lake", "fantasy_ruined_watchtower", "fantasy_underground_crypt",
+    "fantasy_underground_hall", "fantasy_underground_catacombs",
+    "fantasy_village", "fantasy_water_bridge",
+}
+missing = sorted(required - set(entries))
+if missing:
+    raise SystemExit("Generated Origen catalog is missing fantasy roots: " + ", ".join(missing))
+if "RUNTIME_BOUNDED_FALLBACK" in source and "UNVERIFIED_DENY_ALL" in source:
+    raise SystemExit("Origen catalog still contains an unverified deny-all catalog fallback")
+if len(entries) < 200:
+    raise SystemExit(f"Generated Origen catalog unexpectedly small: {len(entries)} roots (expected full post-overlay inventory)")
+print(f"[PNX-Terra] Generated Origen catalog preflight passed: {len(entries)} profiles")
+PY
+
 bash "$ROOT/apply-stages1-47.sh" "$@"
 
 # Stage 11's synthetic finalization test relies on FakeChunk and mutable LevelDBStorage
