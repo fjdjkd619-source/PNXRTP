@@ -97,8 +97,12 @@ for file in "${STRUCTURE_FILES[@]}"; do
   install -m 0644 "$PACK/structures/fantasy/$file" "$TERRA_CONFIG/structures/fantasy/$file"
 done
 
-# R4 ConfigPack terrain parameters, copied from the supplied
-# terra-overworld-fantasy-6.6.1-candidate-r4 archive.
+# R5 continental rebalance + R4 terrain parameters for Terra 6.6.1.
+# R4 used continental-scale=2 and offset=0.15. The pinned Origen 6.x
+# baseline documents scale=0.8 and offset=0.2; scale=2 expands both
+# continents and oceans, while the lower offset biases away from land.
+# Restore the known baseline scale and apply a cautious positive land bias.
+# This is a config correction, not a runtime-certified land/ocean percentage.
 python3 - "$TERRA_CONFIG/customization.yml" "$TERRA_CONFIG/R4-OVERLAY-APPLIED.txt" <<'PY'
 from pathlib import Path
 import re
@@ -111,9 +115,9 @@ values = {
     "terrain-height": "230",
     "terrain-ocean-base-y-level": "60",
     "terrain-ocean-depth": "100",
-    "continental-offset": "0.15",
+    "continental-offset": "0.35",
     "continental-spread": "1",
-    "continental-scale": "2",
+    "continental-scale": "0.8",
     "elevation-scale": "1.05",
     "flatness-scale": "1.05",
     "flatness-percent": "0.26",
