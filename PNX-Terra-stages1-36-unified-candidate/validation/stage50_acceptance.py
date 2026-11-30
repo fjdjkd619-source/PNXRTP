@@ -112,6 +112,33 @@ def main() -> None:
     require(continental_values["continental-spread"] == 1.0,
             "continental-spread must remain 1.0 to preserve the pinned continental value range")
     target_land_fraction_percent = 50.0 * (continental_values["continental-offset"] + 1.0)
+
+    # Surface discoveries must not be restricted to the handful of new
+    # temperate fantasy biomes. The overlay injects sparse medieval structures
+    # into all concrete land biomes across climates.
+    worldwide_land_features = (
+        "FANTASY_RUINED_WATCHTOWERS",
+        "FANTASY_CASTLE_KEEPS",
+        "FANTASY_ANCIENT_SANCTUARIES",
+        "FANTASY_VILLAGES",
+        "FANTASY_HOMESTEADS",
+        "FANTASY_ANCIENT_CITIES",
+        "FANTASY_LAKES",
+        "FANTASY_WATER_BRIDGES",
+    )
+    worldwide_land_biome_count = 0
+    for biome_path in sorted((config / "biomes" / "land").rglob("*.yml")):
+        biome_text = biome_path.read_text(encoding="utf-8")
+        if re.search(r"(?m)^type:\\s*BIOME\\s*$", biome_text) is None:
+            continue
+        if re.search(r"(?m)^abstract:\\s*true\\s*$", biome_text) is not None:
+            continue
+        for feature_id in worldwide_land_features:
+            require(re.search(rf"(?m)^    - {feature_id}\\s*$", biome_text) is not None,
+                    f"{biome_path.relative_to(config)}: worldwide feature {feature_id} missing")
+        worldwide_land_biome_count += 1
+    require(worldwide_land_biome_count >= 100,
+            f"worldwide medieval feature wiring covers only {worldwide_land_biome_count} land biomes")
     for biome_id, relative_path in EXPECTED_BIOMES.items():
         biome_path = config / relative_path
         require(biome_path.is_file(), f"{biome_id}: biome config missing")
@@ -435,6 +462,8 @@ def main() -> None:
         "status": "PASS",
         "checks": checks,
         "world_balance": {
+            "worldwide_land_biome_count": worldwide_land_biome_count,
+            "worldwide_land_feature_roots": list(worldwide_land_features),
             "continental_offset": continental_values["continental-offset"],
             "continental_scale": continental_values["continental-scale"],
             "continental_spread": continental_values["continental-spread"],
