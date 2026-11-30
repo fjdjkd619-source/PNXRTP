@@ -350,6 +350,8 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
             }
             for (AnchorSession session : sessions.values()) session.failed = true;
             sessions.clear();
+            targets.clear();
+            barriersByAnchor.clear();
             requestedAnchors.clear();
             submittingAnchors.clear();
         } finally { lock.unlock(); }
