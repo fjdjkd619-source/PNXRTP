@@ -1,6 +1,7 @@
 package org.powernukkitx.terra;
 
 import it.unimi.dsi.fastutil.objects.ObjectArraySet;
+import org.powernukkitx.block.BlockID;
 import org.powernukkitx.level.DimensionData;
 import org.powernukkitx.level.Level;
 import org.powernukkitx.level.format.ChunkState;
@@ -39,8 +40,11 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Slf4j
 public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapper {
@@ -54,6 +58,11 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     private final AtomicBoolean continentalSampleLogged = new AtomicBoolean();
     private final AtomicInteger terrainChunkCount = new AtomicInteger();
     private final AtomicInteger populatedChunkCount = new AtomicInteger();
+    private final Set<Long> terrainSurfaceSampledChunks = ConcurrentHashMap.newKeySet();
+    private final AtomicLong terrainSurfaceSampleChunkCount = new AtomicLong();
+    private final AtomicLong terrainSurfaceLandColumns = new AtomicLong();
+    private final AtomicLong terrainSurfaceOceanColumns = new AtomicLong();
+    private final AtomicBoolean terrainSurfaceSampleLogged = new AtomicBoolean();
     private volatile PnxGenerationJournalRuntime journalRuntime;
 
     public TerraGenerator(DimensionData dimensionData, Map<String, Object> options) {
@@ -128,6 +137,75 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
      * This is intentionally a biome-provider measurement, not a claim about
      * generated block columns; runtime terrain sampling remains a separate check.
      */
+    private static boolean isAirIdentifier(String identifier) {
+        return BlockID.AIR.equals(identifier)
+                || "minecraft:cave_air".equals(identifier)
+                || "minecraft:void_air".equals(identifier);
+    }
+
+    private static boolean isWaterIdentifier(String identifier) {
+        return BlockID.WATER.equals(identifier) || BlockID.FLOWING_WATER.equals(identifier);
+    }
+
+    private static boolean isIceIdentifier(String identifier) {
+        return "minecraft:ice".equals(identifier)
+                || "minecraft:packed_ice".equals(identifier)
+                || "minecraft:blue_ice".equals(identifier)
+                || "minecraft:frosted_ice".equals(identifier);
+    }
+
+    private static boolean isSurfaceCoverIdentifier(String identifier) {
+        return "minecraft:snow_layer".equals(identifier)
+                || "minecraft:waterlily".equals(identifier)
+                || "minecraft:kelp".equals(identifier)
+                || "minecraft:seagrass".equals(identifier)
+                || "minecraft:tall_seagrass".equals(identifier);
+    }
+
+    /**
+     * Samples actual generated block columns in smoke mode. This is deliberately
+     * separate from the broad biome-provider sample: the smoke chunks are near
+     * spawn and must not be interpreted as a world-scale land/ocean percentage.
+     */
+    private void sampleGeneratedTerrainColumns(IChunk chunk) {
+        if (!Boolean.getBoolean("pnx.terra.smoke.generate-neighbors")) return;
+        long chunkKey = ((long) chunk.getX() << 32) ^ (chunk.getZ() & 0xffffffffL);
+        if (!terrainSurfaceSampledChunks.add(chunkKey)) return;
+
+        int minY = chunk.getDimensionData().getMinHeight();
+        int maxY = chunk.getDimensionData().getMaxHeight();
+        long chunkLand = 0;
+        long chunkOcean = 0;
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                for (int y = maxY - 1; y >= minY; y--) {
+                    String baseId = chunk.getBlockState(x, y, z).getIdentifier();
+                    String layerOneId = chunk.getBlockState(x, y, z, 1).getIdentifier();
+                    if (isAirIdentifier(baseId) && isAirIdentifier(layerOneId)) continue;
+                    if (isSurfaceCoverIdentifier(baseId) && isAirIdentifier(layerOneId)) continue;
+                    if (isWaterIdentifier(baseId) || isWaterIdentifier(layerOneId)
+                            || isIceIdentifier(baseId)) {
+                        chunkOcean++;
+                    } else {
+                        chunkLand++;
+                    }
+                    break;
+                }
+            }
+        }
+
+        long land = terrainSurfaceLandColumns.addAndGet(chunkLand);
+        long ocean = terrainSurfaceOceanColumns.addAndGet(chunkOcean);
+        long sampledChunks = terrainSurfaceSampleChunkCount.incrementAndGet();
+        if (sampledChunks >= 5 && terrainSurfaceSampleLogged.compareAndSet(false, true)) {
+            long columns = land + ocean;
+            double landPercent = columns == 0 ? 0.0 : 100.0 * land / columns;
+            log.info("[PNX-Terra] Generated terrain column sample chunks={} columns={} land={} ocean={} landPercent={} minY={} maxY={} method=topmost-non-air-block",
+                    sampledChunks, columns, land, ocean,
+                    String.format(Locale.ROOT, "%.2f", landPercent), minY, maxY);
+        }
+    }
+
     private void logContinentalSample(long seed) {
         final int gridSize = 64;
         final int spacing = 512;
@@ -181,6 +259,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 }
             }
             chunkGenerator.generateChunkData(new PNXProtoChunk(chunk),worldProperties,biomeProvider,chunkX,chunkZ);
+            sampleGeneratedTerrainColumns(chunk);
             final int minHeight=level.getMinHeight(),maxHeight=level.getMaxHeight();
             for(int x=0;x<16;x++)for(int y=minHeight;y<maxHeight;y++)for(int z=0;z<16;z++)
                 chunk.setBiomeId(x,y,z,(Integer)biomeProvider.getBiome(chunkX*16+x,y,chunkZ*16+z,level.getSeed()).getPlatformBiome().getHandle());
