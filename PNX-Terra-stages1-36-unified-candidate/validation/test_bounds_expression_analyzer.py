@@ -273,6 +273,24 @@ for (num i = 0; i < 4; i = i + 1) {
                     {"loop_coordinate_dependency": path},
                 )
 
+    def test_unsupported_for_loop_syntax_fails_closed(self):
+        source = """
+for (int i = 0; i < 8; i++) {
+    block(0, 0, 0, "minecraft:stone");
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "unsupported_for_loop.tesf"
+            path.write_text(source, encoding="utf-8")
+            with self.assertRaisesRegex(
+                analyzer.AnalysisError,
+                "unsupported for-loop syntax",
+            ):
+                analyzer.static_script(
+                    "unsupported_for_loop",
+                    {"unsupported_for_loop": path},
+                )
+
     def test_while_loop_fails_closed(self):
         source = """
 num y = 0;
