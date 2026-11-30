@@ -35,7 +35,7 @@ if matches:
         raise SystemExit(f"{key} must be at least 111, got {value}")
     # The island script reaches +9 Y above its anchor; keep the actual top <= 280.
     if value > 271:
-        text = re.sub(rf"(?m)^({re.escape(key)}:\\s*)[^\\s#]+", rf"\\g<1>271", text, count=1)
+        text = re.sub(rf"(?m)^({re.escape(key)}:\s*)[^\s#]+", rf"\g<1>271", text, count=1)
         path.write_text(text, encoding="utf-8")
         print("Clamped floating-island anchor ceiling to 271 (structure top <= 280)")
 else:
