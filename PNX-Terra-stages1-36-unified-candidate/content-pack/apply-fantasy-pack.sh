@@ -82,11 +82,17 @@ def add_to_bucket(bucket, biome):
     if re.search(rf"(?m)^        - {re.escape(biome)}:", match.group(2)):
         return
     climates = climates[:match.end()] + f"        - {biome}: 1\n" + climates[match.end():]
-add_to_bucket("temperate-warm-highlands", "CRYSTAL_HIGHLANDS")
-add_to_bucket("temperate-warm-highlands", "ANCIENT_HIGHLANDS")
-add_to_bucket("temperate-warm", "ENCHANTED_GROVE")
+# Keep fantasy highlands available across the full temperate elevation band.
+for bucket in ("temperate-hot-highlands", "temperate-warm-highlands", "temperate-cold-highlands"):
+    add_to_bucket(bucket, "CRYSTAL_HIGHLANDS")
+    add_to_bucket(bucket, "ANCIENT_HIGHLANDS")
+
+# Enchanted groves are lowland/forest biomes, not highland placements.
+for bucket in ("temperate-hot", "temperate-warm", "temperate-cold"):
+    add_to_bucket(bucket, "ENCHANTED_GROVE")
+
 climates_path.write_text(climates, encoding="utf-8")
-print("Fantasy biome distribution registered: 3 biomes")
+print("Fantasy biome distribution registered across 6 temperate climate/elevation buckets")
 PY
 
 mkdir -p "$TERRA_CONFIG/features/fantasy" "$TERRA_CONFIG/structures/fantasy"
