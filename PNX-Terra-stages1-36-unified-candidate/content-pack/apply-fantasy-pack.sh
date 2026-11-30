@@ -398,16 +398,16 @@ expected = {
 for raw_path in sys.argv[1:7]:
     path = Path(raw_path)
     text = path.read_text(encoding="utf-8")
-    ids = re.findall(r"(?m)^id:\\s*([A-Z0-9_]+)\\s*$", text)
+    ids = re.findall(r"(?m)^id:\s*([A-Z0-9_]+)\s*$", text)
     if len(ids) != 1 or ids[0] not in expected:
         raise SystemExit(f"Unexpected or duplicate fantasy biome ID in {path}: {ids}")
-    if len(re.findall(r"(?m)^features:\\s*$", text)) != 1:
+    if len(re.findall(r"(?m)^features:\s*$", text)) != 1:
         raise SystemExit(f"Biome must contain exactly one top-level features mapping: {path}")
-    if not re.search(rf"(?m)^  - {re.escape(expected[ids[0]])}\\s*$", text):
+    if not re.search(rf"(?m)^  - {re.escape(expected[ids[0]])}\s*$", text):
         raise SystemExit(f"Biome {ids[0]} does not inherit {expected[ids[0]}")
 distribution = Path(sys.argv[7]).read_text(encoding="utf-8")
 for biome in expected:
-    if not re.search(rf"(?m)^        - {re.escape(biome)}:\\s*1\\s*$", distribution):
+    if not re.search(rf"(?m)^        - {re.escape(biome)}:\s*1\s*$", distribution):
         raise SystemExit(f"Fantasy biome missing from climate distribution: {biome}")
 print("Six climate-specific biome definitions, environment parents and distribution entries validated")
 PY
