@@ -11,6 +11,13 @@ public final class Stage25IntentFinalizationTest {
         Path wal=Files.createTempDirectory("pnx-stage25-").resolve("finalize.wal");
         ChunkPos target=new ChunkPos(0,0);
         PlacementKey key=new PlacementKey("world",1,target,"feature","structure",0,64,0,0,1);
+        try {
+            new PlacementRecord(key, List.of(),
+                    List.of(new BlockEntityIntent(1,64,1,"Chest",new byte[]{2}),
+                            new BlockEntityIntent(1,64,1,"Chest",new byte[]{3})),
+                    List.of(), List.of());
+            throw new AssertionError("duplicate BlockEntity coordinates inside one placement accepted");
+        } catch (IllegalArgumentException expected) { }
         PlacementRecord record=new PlacementRecord(key,List.of(new BlockWrite(0,64,0,0,new byte[]{1})),
                 List.of(new BlockEntityIntent(1,64,1,"Chest",new byte[]{2})),
                 List.of(new PhysicsIntent(0,64,0,true)));
