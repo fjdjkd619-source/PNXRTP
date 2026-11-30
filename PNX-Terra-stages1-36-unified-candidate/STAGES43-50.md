@@ -8,6 +8,8 @@ The latest recorded structure inventory before the catacomb, village, ancient-ci
 
 **Stage 50 is present on R15 but not executed.** Its acceptance harness was updated to account for all thirteen fantasy roots, all ten biomes, cave extrusion and cave-ceiling locator constraints. It still requires a regenerated ConfigPack inventory/bounds catalog and later acceptance execution. Build and tests remain intentionally deferred until the requested content-completion threshold is reached.
 
+A new source-level audit now covers all thirteen fantasy structure scripts: 27,848 literal block calls, 64 unique block-state strings, 33 exact PNX registry matches, 31 subset-compatible states, and zero unmatched identifiers/states. This is static evidence only; bounds-catalog regeneration and runtime verification remain open. See `validation/FANTASY-STRUCTURE-STATIC-AUDIT-R15-2026-11-30.md`.
+
 The R15 runtime-smoke preflight was brought into line with manifest v0.9.11: it now checks all thirteen feature definitions and structure scripts, all ten biome definitions, surface climate distribution plus the `LAND_CAVES` extrusion, and the R5 continental offset of 0.35. This is a source-level harness correction only; it has not been executed.
 
 The release gate remains **BLOCKED**. Do not deploy until the exact current commit builds, acceptance passes, content requirements are substantially complete, and live server/runtime certification is complete. Stage numbers are work packages, not claims that every stage is complete.
