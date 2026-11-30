@@ -644,7 +644,7 @@ for raw_path in sys.argv[1:7]:
     if len(re.findall(r"(?m)^features:\s*$", text)) != 1:
         raise SystemExit(f"Biome must contain exactly one top-level features mapping: {path}")
     if not re.search(rf"(?m)^  - {re.escape(expected[ids[0]])}\s*$", text):
-        raise SystemExit(f"Biome {ids[0]} does not inherit {expected[ids[0]}")
+        raise SystemExit(f"Biome {ids[0]} does not inherit {expected[ids[0]]}")
 distribution = Path(sys.argv[7]).read_text(encoding="utf-8")
 for biome in expected:
     if not re.search(rf"(?m)^        - {re.escape(biome)}:\s*1\s*$", distribution):
