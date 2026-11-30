@@ -10,6 +10,10 @@
 - Whispering Plains назначены в отдельные flat-elevation climate buckets Terra; Whispering Valleys остаются в highlands, Canyonlands — в dry Mediterranean highlands.
 - Stage 50 дополнен независимым пересчётом literal `block()`-границ всех 13 fantasy scripts, preflight-проверкой сгенерированного Origen catalog и runtime-проверкой 4 096 точек land/ocean + fantasy-biome provider sample. Проверки пока не запускались.
 - Добавлены native cave pools/flora, crystal clusters, crypts, halls и трёхкамерные catacombs; highland biomes подключены к upstream river/waterfall pipeline.
+- Девять surface discovery roots (floating islands, watchtowers, castle keeps, sanctuaries, villages, homesteads, ancient cities, lakes, water bridges) теперь подключаются ко всем concrete `biomes/land/**` конфигам; cave-only landmarks остаются в cave biomes. Stage 50 требует покрытие не менее 100 land-biome configs.
+- Floating-island PADDED_GRID spacing увеличен до 1024 блоков для редких, но всемирно доступных открытий. Stage 50 сверяет spacing всех 13 feature roots с утверждёнными значениями.
+- Runtime smoke теперь записывает 4 096 biome-provider samples, требует land fraction 55–80% и хотя бы один fantasy-biome sample, а также считает успешно закоммиченные структуры и placement diagnostics. Это ещё не запускалось.
+- Deployment preflight проверяет наличие ключевых классов shaded adapter JAR и `load: STARTUP`; PNX включает STARTUP plugins до загрузки миров, а adapter регистрирует `terra` в этот момент.
 - `content-pack/apply-fantasy-pack.sh` устанавливает и проверяет overlay; CI сначала мигрирует pinned Terra 6.6.1 ConfigPack, затем применяет fantasy content и генерирует актуальный bounds catalog.
 - Последний записанный inventory snapshot до добавления catacombs содержал 231 feature root (44 static, 187 finite runtime-bounded). Текущий inventory и catalog после catacomb root ещё требуется пересоздать.
 - Текущий R15 источник не проходил новую сборку, Stage 50 acceptance или runtime smoke после последних изменений. Не считать конфигурацию runtime-certified.
