@@ -126,6 +126,9 @@ def main() -> None:
         "FANTASY_LAKES",
         "FANTASY_WATER_BRIDGES",
     )
+    manifest_surface_scope = manifest.get("surface_feature_scope", {})
+    require(set(manifest_surface_scope.get("feature_roots", [])) == set(worldwide_land_features),
+            "manifest worldwide surface feature roots differ from the installed land-biome overlay")
     worldwide_land_biome_count = 0
     for biome_path in sorted((config / "biomes" / "land").rglob("*.yml")):
         biome_text = biome_path.read_text(encoding="utf-8")
