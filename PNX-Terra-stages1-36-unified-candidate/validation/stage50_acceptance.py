@@ -90,6 +90,12 @@ def main() -> None:
     require(re.search(r"(?m)^\s+- FANTASY_CRYSTAL_CAVES: 1$", cave_extrusion) is not None,
             "FANTASY_CRYSTAL_CAVES: LAND_CAVES extrusion entry missing")
 
+    for biome_id in ("ENCHANTED_GROVE", "ENCHANTED_GROVE_SUBTROPICAL"):
+        biome_data = yaml.safe_load((config / EXPECTED_BIOMES[biome_id]).read_text(encoding="utf-8")) or {}
+        structure_features = biome_data.get("features", {}).get("structures", [])
+        require("FANTASY_VILLAGES" in structure_features,
+                f"{biome_id}: medieval village feature is not wired into the biome")
+
     script_records = {
         item.get("id"): item for item in inventory.get("scripts", [])
     }
