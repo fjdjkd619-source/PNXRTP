@@ -20,6 +20,11 @@ EXPECTED = {
     "FANTASY_WATER_BRIDGES": "fantasy_water_bridge",
     "FANTASY_UNDERGROUND_HALLS": "fantasy_underground_hall",
 }
+EXPECTED_BIOMES = {
+    "CRYSTAL_HIGHLANDS": "crystal_highlands.yml",
+    "ENCHANTED_GROVE": "enchanted_grove.yml",
+    "ANCIENT_HIGHLANDS": "ancient_highlands.yml",
+}
 
 
 def require(condition: bool, message: str) -> None:
