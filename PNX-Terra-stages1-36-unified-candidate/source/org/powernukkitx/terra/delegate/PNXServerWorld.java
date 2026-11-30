@@ -198,6 +198,7 @@ public class PNXServerWorld implements ServerWorld {
             public boolean commit() {
                 ensureOwner();
                 if (finished) return false;
+                try {
                 if (transaction.guard.snapshot().state() != PlacementRuntimeGuard.State.OPEN) {
                     abort();
                     return false;
@@ -279,6 +280,16 @@ public class PNXServerWorld implements ServerWorld {
                 }
                 finish();
                 return true;
+                } catch (RuntimeException | Error commitFailure) {
+                    if (!finished) {
+                        try {
+                            abort();
+                        } catch (RuntimeException | Error cleanupFailure) {
+                            commitFailure.addSuppressed(cleanupFailure);
+                        }
+                    }
+                    throw commitFailure;
+                }
             }
 
             @Override
