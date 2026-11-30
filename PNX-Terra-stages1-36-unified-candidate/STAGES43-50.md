@@ -1,12 +1,12 @@
 # Stages 43–50 — completion plan for R15
 
-**Current source state (2026-11-30):** R15 contains the Stage 1–48 source overlays, a migrated Terra 6.6.1 fantasy ConfigPack installer, and a Stage 50 acceptance harness. The fantasy manifest is v0.9.6 with twelve feature roots/structures and eight biome definitions. Recent source additions include climate-specific surface biomes, river/waterfall integration, native lush-cave ecology, ceiling-anchored underground crypts/halls, and a three-chamber catacomb complex. These are configuration/source changes, not runtime-certified generation.
+**Current source state (2026-11-30):** R15 contains the Stage 1–48 source overlays, a migrated Terra 6.6.1 fantasy ConfigPack installer, and a Stage 50 acceptance harness. The fantasy manifest is v0.9.7 with thirteen feature roots/structures and eight biome definitions. Recent source additions include climate-specific surface biomes, river/waterfall integration, native lush-cave ecology, ceiling-anchored underground crypts/halls, and a three-chamber catacomb complex. These are configuration/source changes, not runtime-certified generation.
 
-The latest recorded structure inventory before the catacomb, village and ancient-city additions reported 231 unique feature roots: 44 static profiles and 187 finite runtime-bounded profiles, with no enabled root assigned deny-all. That inventory must be regenerated after the three new roots are added; no updated inventory, bounds catalog, Stage 50 acceptance run, build, JAR, or runtime smoke is claimed here.
+The latest recorded structure inventory before the catacomb, village and ancient-city additions reported 231 unique feature roots before the four new fantasy roots: 44 static profiles and 187 finite runtime-bounded profiles, with no enabled root assigned deny-all. That inventory must be regenerated after the three new roots are added; no updated inventory, bounds catalog, Stage 50 acceptance run, build, JAR, or runtime smoke is claimed here.
 
 **Stage 49 remains partial.** The current overlay includes twelve fantasy feature/structure roots, seven biome definitions, native cave flora/water pools, surface rivers and highland waterfall feature wiring. Full world coverage remains incomplete: connected regional settlement/road networks, more varied large-scale ancient cities/temples, diverse cave networks, verified transitions, realized land/ocean ratios, deterministic placement sampling, and full post-overlay root compatibility evidence still require work.
 
-**Stage 50 is present on R15 but not executed.** Its acceptance harness was updated to account for all twelve fantasy roots, all eight biomes, cave extrusion and cave-ceiling locator constraints. It still requires a regenerated ConfigPack inventory/bounds catalog and later acceptance execution. Build and tests remain intentionally deferred until the requested content-completion threshold is reached.
+**Stage 50 is present on R15 but not executed.** Its acceptance harness was updated to account for all thirteen fantasy roots, all eight biomes, cave extrusion and cave-ceiling locator constraints. It still requires a regenerated ConfigPack inventory/bounds catalog and later acceptance execution. Build and tests remain intentionally deferred until the requested content-completion threshold is reached.
 
 The release gate remains **BLOCKED**. Do not deploy until the exact current commit builds, acceptance passes, content requirements are substantially complete, and live server/runtime certification is complete. Stage numbers are work packages, not claims that every stage is complete.
 
@@ -99,7 +99,7 @@ Acceptance: every enabled root has a static proof or an explicitly finite runtim
 
 **Partial content slice committed; full world catalog and runtime loading remain open.**
 
-The current manifest v0.9.5 contains twelve feature families:
+The current manifest v0.9.5 contains thirteen feature families:
 - Floating rock islands and crystal clusters.
 - Ruined watchtowers and castle keeps.
 - Timber homesteads and ancient sanctuaries.
@@ -108,8 +108,9 @@ The current manifest v0.9.5 contains twelve feature families:
 - A three-chamber underground catacomb complex.
 - Rare three-house hamlets with paved plazas, branching gravel roads and garden plots.
 - Ruined ancient city districts with a stepped central temple and civic ruins.
+- Rare surface ponds with stepped water basins, gravel shores and mossy stone rims.
 
-Seven biome definitions are registered: three original temperate surface biomes, two Mediterranean highland variants, one Mediterranean canyonlands biome, one subtropical grove variant, and a dedicated fantasy crystal-cave biome. The cave biome inherits Terra's cave/base pipeline, native lush-cave pools and flora, and crystal/crypt/hall/catacomb features. Highland variants retain the pinned Terra river replacement and travertine waterfall feature pipeline.
+Seven biome definitions are registered: three original temperate surface biomes, two Mediterranean highland variants, one Mediterranean canyonlands biome, one subtropical grove variant, one Mediterranean canyonlands biome, one subtropical grove variant, and a dedicated fantasy crystal-cave biome. The cave biome inherits Terra's cave/base pipeline, native lush-cave pools and flora, and crystal/crypt/hall/catacomb features. Highland variants retain the pinned Terra river replacement and travertine waterfall feature pipeline.
 
 Underground landmark locators now require a solid cave-ceiling anchor with open air immediately below and sample twelve candidate heights. The catacomb TerraScript has 2,049 block calls within a local envelope of X ±14, Y -7..0, Z ±9. This is a static source inspection only; TerraScript loading, bounds-catalog inclusion, block compatibility and physical placement have not been tested.
 
@@ -138,7 +139,7 @@ The current `validation/run-stage50-acceptance.sh` includes:
 The workflow files are manual-dispatch workflows. They have not been launched for the current post-catacomb/village/ancient-city source. The build workflow migrates the pinned Terra 6.6.1 ConfigPack, applies the fantasy overlay, regenerates the inventory/bounds catalog, applies the PNX/Terra/adapter source overlays, and then performs build/acceptance/runtime steps. Do not trigger it until the content-completion threshold is reached.
 
 Remaining Stage 50 work:
-- Regenerate and review the current inventory and bounds catalog, including the catacomb, village and ancient-city roots.
+- Regenerate and review the current inventory and bounds catalog, including the catacomb, village, ancient-city and lake roots.
 - Complete content scope and static compatibility review.
 - Run the full acceptance suite after the content gate.
 - Produce adapter, Terra, PNX and required dependency JARs plus the complete ConfigPack, manifest and SHA-256 inventory.
