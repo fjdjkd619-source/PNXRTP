@@ -1,4 +1,4 @@
-name: R15 full Gradle build and JAR artifacts
+name: R16 full Gradle build and JAR artifacts
 # Builds the pinned PNX/Terra stack, applies the R4 terrain tuning and fantasy
 # overlay, then boots the packaged executable PNX shadow JAR for runtime smoke.
 
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: r15-full-gradle-build
+  group: r16-full-gradle-build
   cancel-in-progress: true
 
 permissions:
@@ -18,10 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - name: Checkout R15 candidate
+      - name: Checkout R16 candidate
         uses: actions/checkout@v4
         with:
-          ref: R15
+          ref: R16
           path: candidate
           fetch-depth: 0
 
@@ -216,7 +216,7 @@ jobs:
       - name: Upload JAR artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: pnx-terra-r15-jars
+          name: pnx-terra-r16-jars
           path: artifact-output/
           if-no-files-found: error
           include-hidden-files: true
