@@ -31,12 +31,15 @@ public final class Stage16JournalTest {
             journal.appendAnchorCompleted("world",new ChunkPos(0,0));
         }
         long goodSize=Files.size(wal);
-        Files.write(wal,new byte[]{0x50,0x58,0x4A},StandardOpenOption.APPEND);
+        byte[] tornTail = new byte[]{0x50,0x58,0x4A};
+        Files.write(wal,tornTail,StandardOpenOption.APPEND);
         try(PlacementJournal recovered=new PlacementJournal(wal)){
             check(recovered.events().size()==3,"replay valid records");
             check(recovered.isAnchorCompleted("world",new ChunkPos(0,0)),"replay completion marker");
             check(Files.size(wal)==goodSize,"truncate torn tail");
         }
+        Path tornEvidence=dir.resolve("placements.wal.torn-"+goodSize);
+        check(Arrays.equals(tornTail,Files.readAllBytes(tornEvidence)),"preserve torn tail evidence byte-for-byte");
         Path corrupt=dir.resolve("corrupt.wal");
         try(PlacementJournal j=new PlacementJournal(corrupt)){j.appendPlacement(a);}
         byte[] bytes=Files.readAllBytes(corrupt);bytes[bytes.length-1]^=0x44;Files.write(corrupt,bytes);
