@@ -22,6 +22,8 @@ Twelve fantasy biome definitions now cover nine surface environments and three u
 
 The cave variants are `FANTASY_CRYSTAL_CAVES`, `FANTASY_MOSS_GROTTO` and `FANTASY_DEEPSLATE_ABYSS`, each inheriting Terra's `CAVE` and `BASE` abstractions and registered as weighted destinations in the native `LAND_CAVES` cellular extrusion. Crystal Caves use ancient-cave/deepslate palettes, crystal clusters, ceiling-anchored crypts/halls/catacombs and native glow-lichen, spore-blossom, glow-berry and dripleaf features. Moss Grotto uses the native lush-cave palette, water pools, azalea landforms, moss, vines and dripleaf. Deepslate Abyss uses ancient-cave/deepslate palettes with fossils, suspicious deposits, trial-ruin remnants and underground landmarks. These are configuration-level additions; runtime cave selection, carving continuity and landmark placement still require sampling.
 
+Surface landmarks now use denser PADDED_GRID regions: ordinary roots have 320–640 block active regions with 64–96 block gaps; ancient-city districts remain intentionally rarer at 2048/512. Cave landmark regions range from 192 to 384 blocks with 64–96 block gaps. This reduces the distance between discovery opportunities without claiming a measured runtime placement rate. Stage 50 locks the exact distributor pairs.
+
 Every overlay structure is authored with literal block coordinates so its placement envelope can be statically analyzed. The bounds generator must still prove each profile and the pinned PNX registry audit must confirm every block identifier before runtime enablement.
 
 ## Apply
