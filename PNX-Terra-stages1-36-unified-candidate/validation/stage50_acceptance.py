@@ -838,6 +838,14 @@ def main() -> None:
     )
     require(all(fragment in placement_text for fragment in setup_cleanup),
             "root placement setup failure must abort its ticket, abort the guard, and restore the thread-local scope")
+    entity_intent = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "EntitySpawnIntent.java"
+    entity_intent_text = entity_intent.read_text(encoding="utf-8")
+    staged_entity = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXStagedEntityDelegate.java"
+    staged_entity_text = staged_entity.read_text(encoding="utf-8")
+    require("y < Integer.MIN_VALUE || y > Integer.MAX_VALUE" in entity_intent_text
+            and "y < Integer.MIN_VALUE || y > Integer.MAX_VALUE" in staged_entity_text
+            and "assertInvalidVerticalCoordinate(key" in (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage27EntitySpawnJournalTest.java").read_text(encoding="utf-8"),
+            "entity spawn intents and staged delegates must reject vertical coordinates that overflow block-coordinate guards")
     chunk_adapter = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXChunkDelegate.java"
     chunk_adapter_text = chunk_adapter.read_text(encoding="utf-8")
     require("world.setBlockState(x, y, z, blockState, physics)" in chunk_adapter_text
