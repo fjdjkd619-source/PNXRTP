@@ -344,7 +344,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         try {
             if (closed) return;
             closed = true;
-            for (TargetBarrier barrier : targets.values()) {
+            for (TargetBarrier barrier : List.copyOf(targets.values())) {
                 if (!barrier.ready.isDone()) barrier.ready.completeExceptionally(
                         new IllegalStateException("Cross-chunk dependency scheduler closed"));
             }
