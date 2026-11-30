@@ -12,6 +12,10 @@ while (($#)); do
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
 done
+[[ -n "$WORLD" && "$WORLD" != "." && "$WORLD" != ".." && "$WORLD" != */* && "$WORLD" != /* ]] || {
+  echo "World must be a single folder name, not a path" >&2
+  exit 2
+}
 ROOT="$(cd "$ROOT" && pwd)"
 CONFIG="$ROOT/worlds/$WORLD/config.json"
 PLUGIN="$ROOT/plugins/PNX-Terra-1.0.0.jar"
@@ -69,6 +73,8 @@ path = Path(sys.argv[1])
 seed_text = sys.argv[2]
 path.parent.mkdir(parents=True, exist_ok=True)
 seed = int(seed_text) if seed_text else secrets.randbits(64) - (1 << 63)
+if not -(1 << 63) <= seed < (1 << 63):
+    raise SystemExit("Seed must fit a signed 64-bit integer")
 
 def generator(name, dimension_id, dimension_name, min_y, max_y, sections, preset=None):
     return {
@@ -105,6 +111,8 @@ if path.exists():
         backup.write_text(original, encoding="utf-8")
     # Keep every existing generator option, seed and dimension setting intact.
     overworld["name"] = "terra"
+    if seed_text:
+        overworld["seed"] = seed
     preset = overworld.get("preset")
     if not isinstance(preset, dict):
         preset = {}
