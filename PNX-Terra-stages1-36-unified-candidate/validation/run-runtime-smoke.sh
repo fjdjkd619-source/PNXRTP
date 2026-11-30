@@ -263,6 +263,16 @@ continental_land_percent="$(sed -n 's/.*landPercent=\([0-9.]*\).*/\1/p' <<<"$con
   echo "Could not parse continental land percentage from: $continental_line" >&2
   exit 1
 }
+fantasy_biome_count="$(sed -n 's/.*fantasyBiomes=\([0-9]*\).*/\1/p' <<<"$continental_line")"
+[[ -n "$fantasy_biome_count" ]] || {
+  echo "Could not parse fantasy biome sample count from: $continental_line" >&2
+  exit 1
+}
+(( fantasy_biome_count > 0 )) || {
+  echo "Fantasy biomes were not selected anywhere in the deterministic biome-provider sample" >&2
+  echo "$continental_line" >&2
+  exit 1
+}
 awk -v land="$continental_land_percent" 'BEGIN { if (land + 0 < 55.0 || land + 0 > 80.0) exit 1 }' || {
   echo "Continental biome sample is still ocean-dominated: land=${continental_land_percent}%" >&2
   echo "$continental_line" >&2
@@ -347,6 +357,7 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "continental_biome_sample": {
     "land_percent": $continental_land_percent,
     "minimum_accepted_land_percent": 55.0,
+    "fantasy_biome_sample_count": $fantasy_biome_count,
     "runtime_sample_certified": true,
     "method": "4096 biome-provider samples at Y=64 over a 32768x32768 block grid"
   },
