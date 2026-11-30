@@ -39,6 +39,21 @@ EXPECTED_BIOMES = {
     "FANTASY_WHISPERING_VALLEYS": "biomes/land/temperate/oceanic/fantasy/whispering_valleys.yml",
 }
 EXPECTED_SURFACE_BIOMES = set(EXPECTED_BIOMES) - {"FANTASY_CRYSTAL_CAVES", "FANTASY_MOSS_GROTTO", "FANTASY_DEEPSLATE_ABYSS"}
+EXPECTED_FANTASY_BOUNDS = {
+    "fantasy_ancient_city": (-16, 0, -16, 16, 15, 16),
+    "fantasy_ancient_sanctuary": (-10, -3, -10, 10, 13, 10),
+    "fantasy_castle_keep": (-16, 0, -16, 16, 14, 16),
+    "fantasy_crystal_cluster": (-7, -7, -7, 7, 7, 7),
+    "fantasy_floating_island": (-17, -23, -17, 17, 9, 17),
+    "fantasy_homestead": (-8, 0, -8, 8, 7, 8),
+    "fantasy_lake": (-7, -2, -8, 7, 1, 8),
+    "fantasy_ruined_watchtower": (-5, 0, -5, 5, 20, 5),
+    "fantasy_underground_crypt": (-18, -6, -8, 18, 2, 8),
+    "fantasy_underground_hall": (-12, -5, -8, 12, 5, 8),
+    "fantasy_underground_catacombs": (-14, -7, -9, 14, 0, 9),
+    "fantasy_village": (-19, 0, -18, 19, 6, 18),
+    "fantasy_water_bridge": (-18, -8, -4, 18, 2, 4),
+}
 CAVE_LANDMARK_FEATURES = {
     "FANTASY_UNDERGROUND_CRYPTS",
     "FANTASY_UNDERGROUND_HALLS",
@@ -304,6 +319,17 @@ def main() -> None:
         )
         require(static_proof,
                 f"{structure_id}: custom fantasy structure must have a static interval proof; bounded fallback is not accepted")
+        bounds_match = re.search(
+            rf'profile\\("{re.escape(structure_id)}",\\s*(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+),'
+            rf'\\s*(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+),',
+            entry_text,
+        )
+        require(bounds_match is not None,
+                f"{structure_id}: generated static write bounds are not parseable")
+        actual_bounds = tuple(int(value) for value in bounds_match.groups())
+        require(actual_bounds == EXPECTED_FANTASY_BOUNDS[structure_id],
+                f"{structure_id}: generated write bounds {actual_bounds} differ from audited literal bounds "
+                f"{EXPECTED_FANTASY_BOUNDS[structure_id]}")
         script_path = config / "structures" / "fantasy" / (structure_id + ".tesf")
         require(script_path.is_file(), f"{structure_id}: TerraScript source missing")
         require(script_path.stat().st_size > 0, f"{structure_id}: TerraScript source is empty")
