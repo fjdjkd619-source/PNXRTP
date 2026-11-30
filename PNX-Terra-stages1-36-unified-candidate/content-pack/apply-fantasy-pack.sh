@@ -290,12 +290,12 @@ for key, value in expected.items():
 print("Continental rebalance invariants verified")
 PY
 
-python3 - "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy" "$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy" "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy" "$TERRA_CONFIG/biomes/cave/fantasy" "$TERRA_CONFIG/biomes/abstract/base.yml" <<'PY'
+python3 - "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy" "$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy" "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy" "$TERRA_CONFIG/biomes/cave/fantasy" "$TERRA_CONFIG/biomes/abstract/base.yml" "$TERRA_CONFIG/biomes/land" <<'PY'
 from pathlib import Path
 import re
 import sys
 
-oceanic_root, mediterranean_root, subtropical_root, cave_root, base_path = map(Path, sys.argv[1:])
+oceanic_root, mediterranean_root, subtropical_root, cave_root, base_path, land_root = map(Path, sys.argv[1:])
 
 def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
     text = path.read_text(encoding="utf-8")
@@ -432,6 +432,32 @@ for filename, stages in assignments.items():
         add_feature_list(path, stage, feature_ids)
     print(f"Biome-specific fantasy features wired: {filename}")
 
+# Make medieval discoveries available in every non-abstract surface-land biome,
+# not only the new temperate fantasy variants. The distributors remain sparse
+# and deterministic (villages/castles 1024 blocks, watchtowers 512, cities 3072).
+# Cave-only landmarks are intentionally excluded from this surface list.
+worldwide_land_structures = [
+    "FANTASY_RUINED_WATCHTOWERS",
+    "FANTASY_CASTLE_KEEPS",
+    "FANTASY_ANCIENT_SANCTUARIES",
+    "FANTASY_VILLAGES",
+    "FANTASY_HOMESTEADS",
+    "FANTASY_ANCIENT_CITIES",
+    "FANTASY_LAKES",
+    "FANTASY_WATER_BRIDGES",
+]
+worldwide_biome_count = 0
+for path in sorted(land_root.rglob("*.yml")):
+    text = path.read_text(encoding="utf-8")
+    if not re.search(r"(?m)^type:\\s*BIOME\\s*$", text):
+        continue
+    if re.search(r"(?m)^abstract:\\s*true\\s*$", text):
+        continue
+    add_feature_list(path, "structures", worldwide_land_structures)
+    worldwide_biome_count += 1
+if worldwide_biome_count < 100:
+    raise SystemExit(f"Expected broad surface-land coverage, found only {worldwide_biome_count} biome files")
+print(f"Worldwide medieval discovery features wired into {worldwide_biome_count} surface-land biomes")
 base_text = base_path.read_text(encoding="utf-8")
 for feature in (
     "FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS",
