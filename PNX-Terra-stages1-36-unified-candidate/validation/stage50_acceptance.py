@@ -58,7 +58,7 @@ EXPECTED_OVERLAP_COUNTS = {
     # (duplicate coordinates, conflicting block IDs, identical repeated writes)
     "fantasy_ancient_city": (313, 313, 0),
     "fantasy_lake": (8, 8, 0),
-    "fantasy_underground_catacombs": (42, 17, 25),
+    "fantasy_underground_catacombs": (42, 12, 30),
     "fantasy_village": (174, 165, 9),
 }
 EXPECTED_DISTRIBUTOR_LAYOUTS = {
@@ -298,7 +298,22 @@ def main() -> None:
         feature_data = yaml.safe_load((config / "features" / "fantasy" / feature_file).read_text(encoding="utf-8")) or {}
         locators = feature_data.get("locator", {}).get("locators", [])
         pattern_locator = next((entry for entry in locators if entry.get("type") == "PATTERN"), None)
+        adjacent_locator = next((entry for entry in locators if entry.get("type") == "ADJACENT_PATTERN"), None)
         require(pattern_locator is not None, f"{feature_file}: PATTERN locator missing")
+        require(adjacent_locator is not None,
+                f"{feature_file}: ADJACENT_PATTERN must require a natural cave opening beside the anchor")
+        adjacent_pattern = adjacent_locator.get("pattern", {})
+        require(adjacent_pattern.get("type") == "MATCH_AIR",
+                f"{feature_file}: adjacent cave locator must match air")
+        expected_adjacent_ranges = {
+            "underground_catacombs.yml": (-5, -2),
+            "underground_halls.yml": (-3, 0),
+            "underground_crypts.yml": (-3, -1),
+        }
+        expected_adjacent_range = expected_adjacent_ranges[feature_file]
+        require(adjacent_pattern.get("offset") == {
+                    "min": expected_adjacent_range[0], "max": expected_adjacent_range[1]},
+                f"{feature_file}: adjacent air clearance does not match the authored entrance height")
         patterns = pattern_locator.get("pattern", {}).get("patterns", [])
         pattern_pairs = {(entry.get("type"), entry.get("offset")) for entry in patterns}
         require(("MATCH_SOLID", 0) in pattern_pairs,
@@ -538,23 +553,41 @@ def main() -> None:
             require(all(final_block_by_coordinate.get(cell) == "minecraft:gravel"
                         for cell in expected_road_cells),
                     "fantasy_ancient_city: a regional approach road cell is overwritten after gravel placement")
-        cave_portal_layouts = {
-            "fantasy_underground_catacombs": ((-9, 9), (-5, -3)),
-            "fantasy_underground_hall": ((-8, 8), (-3, -1)),
-            "fantasy_underground_crypt": ((-8, 8), (-3, -1)),
+        cave_corridor_layouts = {
+            "fantasy_underground_catacombs": (14, 9, -5, -3),
+            "fantasy_underground_hall": (12, 8, -3, -1),
+            "fantasy_underground_crypt": (18, 8, -3, -2),
         }
-        if structure_id in cave_portal_layouts:
-            portal_z_values, (portal_min_y, portal_max_y) = cave_portal_layouts[structure_id]
+        if structure_id in cave_corridor_layouts:
+            corridor_x, corridor_z, corridor_min_y, corridor_max_y = cave_corridor_layouts[structure_id]
+            corridor_cells = {
+                (x, y, z)
+                for y in range(corridor_min_y, corridor_max_y + 1)
+                for x in range(-1, 2)
+                for z in range(-corridor_z, corridor_z + 1)
+            } | {
+                (x, y, z)
+                for y in range(corridor_min_y, corridor_max_y + 1)
+                for z in range(-1, 2)
+                for x in range(-corridor_x, corridor_x + 1)
+            }
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:air"
+                        for cell in corridor_cells),
+                    f"{structure_id}: one or more cave corridors or four cardinal portals are blocked")
             portal_cells = {
                 (x, y, z)
-                for z in portal_z_values
-                for y in range(portal_min_y, portal_max_y + 1)
+                for y in range(corridor_min_y, corridor_max_y + 1)
+                for x in (-corridor_x, corridor_x)
+                for z in range(-1, 2)
+            } | {
+                (x, y, z)
+                for y in range(corridor_min_y, corridor_max_y + 1)
+                for z in (-corridor_z, corridor_z)
                 for x in range(-1, 2)
             }
-            require(len(portal_cells) == 18
-                    and all(final_block_by_coordinate.get(cell) == "minecraft:air"
-                            for cell in portal_cells),
-                    f"{structure_id}: cave-facing entry portals are blocked or incomplete")
+            expected_portal_count = 36 if structure_id != "fantasy_underground_crypt" else 24
+            require(len(portal_cells) == expected_portal_count,
+                    f"{structure_id}: four cardinal portal geometry is incomplete")
         if structure_id == "fantasy_underground_crypt":
             # The central burial hall must connect to both side chambers through
             # two-block-high, three-wide openings at x=-10 and x=10.
