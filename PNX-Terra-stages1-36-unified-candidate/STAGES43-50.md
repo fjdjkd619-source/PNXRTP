@@ -1,6 +1,6 @@
 # Stages 43–50 — completion plan for R15
 
-**Current source state (2026-11-30):** R15 contains the Stage 1–48 source overlays, a migrated Terra 6.6.1 fantasy ConfigPack installer, and a Stage 50 acceptance harness. The fantasy manifest is v0.9.10 with thirteen feature roots/structures and ten biome definitions. Recent source additions include climate-specific surface biomes, river/waterfall integration, native lush-cave ecology, ceiling-anchored underground crypts/halls, and a three-chamber catacomb complex. These are configuration/source changes, not runtime-certified generation.
+**Current source state (2026-11-30):** R15 contains the Stage 1–48 source overlays, a migrated Terra 6.6.1 fantasy ConfigPack installer, and a Stage 50 acceptance harness. The fantasy manifest is v0.9.10 with thirteen feature roots/structures and ten biome definitions. Recent source additions include rolling plains, eroded valleys and canyonlands terrain variants; rivers, waterfall processors and stepped ponds; native lush-cave ecology; ceiling-anchored crypts/halls/catacombs; hamlets and ancient city/temple districts. These are configuration/source changes, not runtime-certified generation.
 
 The latest recorded structure inventory before the catacomb, village, ancient-city and lake additions reported 231 unique feature roots before the four new fantasy roots: 44 static profiles and 187 finite runtime-bounded profiles, with no enabled root assigned deny-all. That inventory must be regenerated after the four new roots are added; no updated inventory, bounds catalog, Stage 50 acceptance run, build, JAR, or runtime smoke is claimed here.
 
@@ -91,7 +91,7 @@ The release gate remains **BLOCKED**. Do not deploy until the exact current comm
 - The 231-root count predates the newly added `FANTASY_UNDERGROUND_CATACOMBS`, `FANTASY_VILLAGES` and `FANTASY_ANCIENT_CITIES` roots. Re-run the inventory and bounds generator after the overlay is applied before treating the catalog as current.
 - Runtime-bounded profiles are guarded by finite read/write envelopes and operation budgets; they are not static proofs and do not guarantee successful placement.
 
-Still open: regenerate the catalog for the current twelve-root fantasy overlay; review any new unmatched/dynamic IDs; validate PNX mappings for the complete current pack; run startup/runtime diagnostics. Stage 48 must not be called fully certified until those steps are complete.
+Still open: regenerate the catalog for the current thirteen-root fantasy overlay; review any new unmatched/dynamic IDs; validate PNX mappings for the complete current pack; run startup/runtime diagnostics. Stage 48 must not be called fully certified until those steps are complete.
 
 Acceptance: every enabled root has a static proof or an explicitly finite runtime guard; all other roots remain excluded; aliases and dynamic state expressions are checked against pinned registries.
 
@@ -99,7 +99,7 @@ Acceptance: every enabled root has a static proof or an explicitly finite runtim
 
 **Partial content slice committed; full world catalog and runtime loading remain open.**
 
-The current manifest v0.9.9 contains thirteen feature families:
+The current manifest v0.9.10 contains thirteen feature families:
 - Floating rock islands and crystal clusters.
 - Ruined watchtowers and castle keeps.
 - Timber homesteads and ancient sanctuaries.
@@ -129,7 +129,7 @@ Acceptance: the complete content pack loads through pinned Terra 6.6.1; every en
 **Harness updated on R15; execution remains deferred.**
 
 The current `validation/run-stage50-acceptance.sh` includes:
-- Manifest checks for all thirteen fantasy feature/structure roots and nine biome definitions.
+- Manifest checks for all thirteen fantasy feature/structure roots and ten biome definitions.
 - Surface climate distribution and dedicated `LAND_CAVES` extrusion checks.
 - Cave landmark ceiling-anchor and twelve-candidate sampling checks.
 - ConfigPack inventory and bounds-catalog coverage checks.
