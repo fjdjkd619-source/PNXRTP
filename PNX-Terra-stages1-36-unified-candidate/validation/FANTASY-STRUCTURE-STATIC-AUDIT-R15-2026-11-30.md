@@ -139,3 +139,8 @@ The homestead script now places four standing lanterns at local coordinates (-3,
 ## Ruined-watchtower ladder support and access
 
 A placement audit found that the previous 32 ladder blocks occupied a free-standing central shaft with no adjacent backing block. They have been replaced by 18 continuous rungs at local (-4, y, 1), y=1..18, with the explicit Bedrock state `facing_direction=5` (east-facing, attached to the west side). Each rung is backed by the existing west wall at (-5, y, 1): stone bricks for y=1..17 and a stone-brick wall block at y=18. The ladder passes through the three existing landing/loft floor levels at y=5, 11 and 17. Stage 50 now checks every rung's exact state and backing block and rejects the former unsupported central ladder positions. The script remains within its original bounds; it now has 1,065 literal writes and 1,065 unique coordinates. Aggregate totals are 29,086 writes, 28,531 unique coordinates, 537 repeated coordinates (498 conflicting and 39 identical). This is a source-geometry correction; climb behavior still needs runtime verification.
+
+
+## Ruined-watchtower ground entrance
+
+The watchtower now has a two-wide, two-block-high entrance through the east wall at local X=5, Z=0..1, Y=1..2. The four opening cells are explicit air writes, while the two stone-brick sill cells at Y=0 remain intact. The interior route along Z=1 from X=-3 through X=4 is clear at Y=1..2 and leads to the wall-mounted ladder. Stage 50 verifies the complete opening, sill and clear passage. No bounds or placement-count changes were introduced by the doorway; the watchtower remains at 1,065 calls and 1,065 unique coordinates.
