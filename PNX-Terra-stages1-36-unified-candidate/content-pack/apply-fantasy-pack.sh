@@ -95,6 +95,41 @@ install -m 0644 "$PACK/biomes/enchanted_grove_subtropical.yml" \
 install -m 0644 "$PACK/biomes/fantasy_crystal_caves.yml" \
   "$TERRA_CONFIG/biomes/cave/fantasy/fantasy_crystal_caves.yml"
 
+# Register the dedicated fantasy cave biome in Terra's native LAND_CAVES extrusion.
+# Keep the upstream cellular sampler and cave-height interval unchanged.
+python3 - "$TERRA_CONFIG/biome-distribution/extrusions/add_cave_biomes.yml" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+path = Path(sys.argv[1])
+if not path.is_file():
+    raise SystemExit(f"Pinned Terra cave-biome extrusion is missing: {path}")
+text = path.read_text(encoding="utf-8")
+blocks = list(re.finditer(
+    r"(?ms)^  - type: REPLACE\n(?:(?!^  - type: REPLACE\n).)*?^    from: LAND_CAVES\n(?:(?!^  - type: REPLACE\n).)*?(?=^  - type: REPLACE\n|\Z)",
+    text,
+))
+if len(blocks) != 1:
+    raise SystemExit(f"Expected exactly one LAND_CAVES replacement, found {len(blocks)}")
+block = blocks[0].group(0)
+if not re.search(r"(?m)^      - SELF: 6$", block) or not re.search(r"(?m)^      - DRIPSTONE_CAVES: 1$", block):
+    raise SystemExit("Pinned LAND_CAVES distribution no longer matches the audited Terra baseline")
+if re.search(r"(?m)^      - FANTASY_CRYSTAL_CAVES:", block):
+    if not re.search(r"(?m)^      - FANTASY_CRYSTAL_CAVES: 1$", block):
+        raise SystemExit("Unexpected fantasy cave weight in LAND_CAVES distribution")
+else:
+    block = re.sub(
+        r"(?m)^(      - DRIPSTONE_CAVES: 1\n)",
+        r"\1      - FANTASY_CRYSTAL_CAVES: 1\n",
+        block,
+        count=1,
+    )
+    text = text[:blocks[0].start()] + block + text[blocks[0].end():]
+    path.write_text(text, encoding="utf-8")
+print("FANTASY_CRYSTAL_CAVES registered in the native LAND_CAVES cellular distribution")
+PY
+
 # Register biome colors and insert the fantasy biome choices into climate/elevation buckets.
 python3 - "$TERRA_CONFIG/biomes/colors.yml" "$TERRA_CONFIG/biome-distribution/stages/set_biomes_in_climates.yml" <<'PY'
 from pathlib import Path
