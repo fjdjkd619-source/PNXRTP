@@ -204,3 +204,7 @@ Seven surface structure features now require support in all four cardinal neighb
 ## Bounds catalog completeness
 
 Sponge schematic roots now receive complete read bounds derived from their rotated write AABB with a one-block horizontal and two-block vertical halo. The schematic volume is the conservative upper bound for both write and read budgets. Before Java catalog generation, the tool rejects every root that lacks complete write or read bounds. A regression test covers the schematic-root envelope and budget; it remains unexecuted pending the content-completion threshold.
+
+## Bounds catalog profile acceptance
+
+Stage 50 now validates the complete numeric bounds profile for all 13 fantasy roots, not just write coordinates. It parses the six-coordinate write envelope, six-coordinate read envelope and three operation budgets; verifies that reads enclose all writes; and rejects zero write/read budgets, negative entity budgets or budgets exceeding the shared runtime caps. The bounds generator also emits a conservative read halo and bounded read budget for Sponge schematic roots, with a focused unit test covering that profile.
