@@ -64,8 +64,24 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                     + "; refusing to replace a prepared chunk handle");
         }
     }
+    /** Read a prepared target without relinquishing ownership before durable persistence succeeds. */
     @SuppressWarnings("unchecked")
-    public <T extends ChunkFinalizationCoordinator.ChunkHandle> ChunkFinalizationCoordinator.Prepared<T> takePendingFinalization(ChunkPos target) {
+    public synchronized <T extends ChunkFinalizationCoordinator.ChunkHandle> ChunkFinalizationCoordinator.Prepared<T> getPendingFinalization(ChunkPos target) {
+        Objects.requireNonNull(target, "target");
+        return (ChunkFinalizationCoordinator.Prepared<T>) pendingFinalizations.get(target);
+    }
+
+    /** Remove only the exact prepared handle after its durable acknowledgement has succeeded. */
+    public synchronized boolean clearPendingFinalization(
+            ChunkPos target, ChunkFinalizationCoordinator.Prepared<?> prepared) {
+        Objects.requireNonNull(target, "target");
+        Objects.requireNonNull(prepared, "prepared");
+        return pendingFinalizations.remove(target, prepared);
+    }
+
+    /** Legacy destructive retrieval; finalization code must prefer get/clear around persistence. */
+    @SuppressWarnings("unchecked")
+    public synchronized <T extends ChunkFinalizationCoordinator.ChunkHandle> ChunkFinalizationCoordinator.Prepared<T> takePendingFinalization(ChunkPos target) {
         return (ChunkFinalizationCoordinator.Prepared<T>) pendingFinalizations.remove(target);
     }
 
