@@ -92,6 +92,26 @@ def main() -> None:
 
     require(set(manifest.get("biomes", [])) == set(EXPECTED_BIOMES),
             "manifest fantasy biome inventory differs from the overlay")
+
+    # The previous field report showed an ocean-dominated world. Validate the
+    # actual Terra continental controls after migration + overlay, not just the
+    # manifest's aspirational land percentage.
+    customization_text = (config / "customization.yml").read_text(encoding="utf-8")
+    continental_values = {}
+    for key in ("continental-offset", "continental-scale", "continental-spread"):
+        matches = re.findall(rf"(?m)^{re.escape(key)}:\\s*([^#\\r\\n]+)", customization_text)
+        require(len(matches) == 1, f"{key}: expected exactly one active customization value")
+        try:
+            continental_values[key] = float(matches[0].strip())
+        except ValueError as exc:
+            raise SystemExit(f"STAGE50 FAIL: {key}: invalid numeric value {matches[0]!r}") from exc
+    require(continental_values["continental-offset"] == 0.35,
+            "continental-offset must be 0.35 (Terra's documented ~67.5% target land fraction)")
+    require(continental_values["continental-scale"] == 2.0,
+            "continental-scale must remain 2.0 for coherent large landmasses")
+    require(continental_values["continental-spread"] == 1.0,
+            "continental-spread must remain 1.0 to preserve the pinned continental value range")
+    target_land_fraction_percent = 50.0 * (continental_values["continental-offset"] + 1.0)
     for biome_id, relative_path in EXPECTED_BIOMES.items():
         biome_path = config / relative_path
         require(biome_path.is_file(), f"{biome_id}: biome config missing")
@@ -399,6 +419,13 @@ def main() -> None:
         "stage": 50,
         "status": "PASS",
         "checks": checks,
+        "world_balance": {
+            "continental_offset": continental_values["continental-offset"],
+            "continental_scale": continental_values["continental-scale"],
+            "continental_spread": continental_values["continental-spread"],
+            "documented_target_land_fraction_percent": target_land_fraction_percent,
+            "runtime_land_fraction_certified": False,
+        },
         "bounds": {
             "feature_roots": summary.get("feature_roots"),
             "static_profiles": summary.get("static_profiles"),
