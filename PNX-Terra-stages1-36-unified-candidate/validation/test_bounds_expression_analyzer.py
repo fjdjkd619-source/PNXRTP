@@ -99,6 +99,21 @@ block(1, 1, 1, "minecraft:stone");
         self.assertEqual(profile.max_writes, 2)
         self.assertEqual(profile.max_reads, 2)
 
+    def test_check_reads_are_included_in_static_bounds(self):
+        # TerraScript check() calls CheckBlockFunction and reads the target block.
+        # The vanilla glow_berries helper probes the support block below its writes.
+        source = """
+block(0, 0, 0, "minecraft:glow_berries");
+check(0, -1, 0, "minecraft:cave_vines");
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "checked_structure.tesf"
+            path.write_text(source, encoding="utf-8")
+            profile = analyzer.static_script("checked_structure", {"checked_structure": path})
+        self.assertEqual(profile.writes.y, analyzer.Interval(0, 0))
+        self.assertEqual(profile.reads.y, analyzer.Interval(-1, 0))
+        self.assertEqual(profile.max_reads, 2)
+
     def test_pull_fails_closed(self):
         source = 'pull(0, 8, 0, "minecraft:stone");'
         with tempfile.TemporaryDirectory() as directory:
