@@ -1,35 +1,39 @@
-# PNX–Terra Stage 1–50 status — 2026-11-28
+# PNX–Terra Stage 1–50 status — R16, 2026-12-01
 
-**Latest verified R15 checkpoint:** commit `77f54148276163528beb1a4081b17847d8525db7`. Stage 1–47 and Stage 1–48 patch validation both pass (runs [46177313782](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46177313782) and [46177313748](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46177313748)). The exact pinned Terra ConfigPack audit found 228 feature roots: 41 statically certified profiles and 187 deny-all profiles; YAML parse errors, duplicate script IDs, unresolved feature roots and unresolved feature YAML are all zero. All six Stage 49 fantasy structures have statically certified profiles. Audit artifact: [stage48-stage49-bounds-audit](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46177313748).
+**Validated source/config checkpoint:** `a7abb37aa9a39568a58854c36b543e0299aa6e53`. Subsequent changes to this file and the README/Stage 43–50 docs are documentation-only.
 
-**Current full upstream build:** run [46177313702](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46177313702) is still compiling Terra 6.6.1, PNX and the adapter. No JAR artifact has yet been produced for commit `77f5414`; do not treat the earlier compile-only artifact from `61e60d5` as the current build.
+## R16 validation result
 
-**Release gate remains BLOCKED.** Stage 49 is a partial content slice containing floating islands, crystal clusters, ruined watchtowers, castle keeps, homesteads and underground crypts. Large castles/fortresses, villages, roads, bridges, waterfalls, cave networks, ancient cities, temples and sanctuaries remain unfinished. Stage 50 acceptance scripts have been prepared on branch `R15-stage50-prep`, but have not yet been executed or merged. No live server/world, persistence or restart test has been performed. Do not deploy.
+**Audit items 1–3: PASS within source/API/config scope.**
 
----
-# PNX–Terra Stage 1–50 status — 2026-11-30
+- Core Java 21 validation: [run 46536034230](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46536034230) — SUCCESS.
+- Stage 1–47 exact pinned patch validation: [run 46536034220](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46536034220) — SUCCESS.
+- Stage 1–48 exact pinned patch chain, ConfigPack inventory/bounds generation and Stage 50 static acceptance: [run 46536034166](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46536034166) — SUCCESS.
+- R16 audit report: [R16-AUDIT-2026-12-01.md](validation/R16-AUDIT-2026-12-01.md).
 
-**Current R15 source checkpoint:** branch `R15` (use the live branch head for the exact revision). Source and content work continues; the release gate remains **BLOCKED**. No current post-overlay build, Stage 50 acceptance run, test suite, integrated JAR, or live server certification is claimed.
+## Verified inventory and tests
 
-## Current implementation state
+- Fantasy manifest v0.9.21: 13 feature roots, 13 structure scripts and 12 biome definitions.
+- Pinned upstream ConfigPack: 235 unique feature roots; 118 statically bounded profiles, 117 finite runtime-bounded profiles, 24 YAML static profiles and 0 deny-all profiles.
+- Block audit: 602 literal states; 0 block identifier mismatches; 0 unmatched PNX property variants; 0 unknown dynamic block identifiers; 0 unresolved dynamic block expressions in the fantasy overlay.
+- The inherited upstream ConfigPack still has 206 dynamic block expressions not statically resolved by this analyzer. These are covered by finite runtime-bounded profiles; those profiles are not static proofs.
+- 25 Java 21 core regression suites and the PNX delegate, BlockEntity, runtime, entity-spawn and Stage 35/36 API contract suites passed.
+- Stage 50 also passed 21 TerraScript interval tests and 4 Sponge schematic tests.
+- Input validation: 31 YAML, 2 JSON, 8 Python, 1 XML; 26 shell scripts passed `bash -n`; all 36 patch files parsed.
+- Stage 1–48 applied to clean pinned PNX, Terra 6.6.1 and PNX-Terra adapter checkouts.
 
-- Pinned targets remain PowerNukkitX 3.0.6 (`c574993`), Terra 6.6.1 (`016961c`), PNX-Terra (`74318b4`), and Origen 2.2.0 (`228426b`), Java 21.
-- The fantasy overlay contains thirteen feature/structure roots and twelve biome definitions. Nine surface discovery roots are now installed across every concrete land biome: floating islands, watchtowers, castle keeps, sanctuaries, villages, homesteads, ancient cities, lakes and water bridges. Floating islands retain the landforms stage and use 1024-block PADDED_GRID spacing; cave-only landmarks remain cave-scoped.
-- Continental controls are pinned to offset 0.35, scale 2 and spread 1. Stage 50 verifies these values and all-land-biome feature coverage. Runtime smoke samples 4,096 biome-provider points over a 32,768-block grid, requires 55–80% land and at least one fantasy biome sample, and records committed structure-placement and generation-diagnostic counts. This is not a generated-block surface audit.
-- Terra runtime source now emits continental sampling telemetry, logs committed structure placements, and routes fail-closed placement diagnostics to the server log. Deployment preflight verifies the shaded adapter classes, requires `load: STARTUP`, selects the OVERWORLD pack and rejects standalone Terra-common JARs in the plugin directory.
-- Stage 50 statically verifies literal geometry bounds for all thirteen fantasy structures and their configured distributor spacing. The generated Origen catalog must still be regenerated from the exact migrated post-overlay ConfigPack; the checked-in catalog is intentionally a deny-all placeholder and the patch runner refuses to proceed without a complete generated catalog of at least 200 roots.
-- The latest recorded 231-root inventory predates the four later fantasy roots and is stale. Regenerate the full inventory/catalog and inspect any new dynamic or runtime-bounded profiles before building.
+## Known release blockers
 
-## Work still open
+**Production release gate: BLOCKED. Do not deploy.**
 
-- Complete the post-overlay ConfigPack inventory and bounds catalog; review all 228+ pinned structure roots and all fantasy additions.
-- Complete content scope: connected regional roads/settlements, broader ancient-city and temple variants, additional connected cave-network variants and transitions.
-- Build the exact pinned PNX/Terra/adapter patch chain with Java 21 and `-x test` only after the content gate.
-- Run Stage 50 acceptance, then runtime smoke; verify generated terrain/biomes/structures, land-ocean distribution, block mappings, lighting, water, BlockEntities/entities, cross-chunk WAL persistence and restart/replay.
-- Produce final JARs, ConfigPack, manifest and checksums only from the tested source commit.
+1. No full modified-source Gradle build of PNX, Terra and adapter has been run for this checkpoint. No final integrated JARs or release checksum inventory exist.
+2. No live PNX server certification: default-world TerraGenerator attachment, generated block/biome/structure checks, save/reload, restart/replay, cross-chunk persistence, BlockEntity/entity behavior, water/layers, physics, lighting and long-soak tests remain unverified.
+3. Stage 49 remains a partial content slice: 13 custom feature/structure roots and 12 biome definitions are not the complete medieval/fantasy master catalogue.
+4. 117 roots use finite runtime-bounded profiles rather than static interval proofs.
+5. PlacementJournal compaction reduces event history, but retained placement/sequence/UUID ownership indexes still need a bounded-retention or disk-backed policy for an effectively endless world.
+6. The 206 inherited upstream dynamic block expressions are not statically resolved, although their identifiers are known and roots are guarded by finite runtime bounds.
 
-Build and test workflows remain manual-only. No build or test was launched for the current source checkpoint. Do not deploy.
-
+The R16 source/API/config audit does not certify the live runtime or production release.
 
 ## Historical audit notes
 
