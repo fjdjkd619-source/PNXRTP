@@ -604,6 +604,23 @@ def main() -> None:
             and "len(feature_names) != 13" in fantasy_installer_text
             and "len(structure_names) != 13" in fantasy_installer_text,
             "fantasy installer must verify all thirteen feature and structure assets by SHA-256")
+    bounds_generator = candidate / "tools" / "generate_bounds_profiles.py"
+    require(bounds_generator.is_file(), "Origen bounds generator is missing")
+    bounds_generator_text = bounds_generator.read_text(encoding="utf-8")
+    require('ap.add_argument("--minimum-roots", type=int, default=200' in bounds_generator_text
+            and "expected at least {args.minimum_roots}" in bounds_generator_text,
+            "Origen bounds generation must reject incomplete post-overlay inventories below 200 roots")
+    for required_root in (
+        "fantasy_ancient_city", "fantasy_ancient_sanctuary", "fantasy_castle_keep",
+        "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
+        "fantasy_lake", "fantasy_ruined_watchtower", "fantasy_underground_crypt",
+        "fantasy_underground_hall", "fantasy_underground_catacombs",
+        "fantasy_village", "fantasy_water_bridge",
+    ):
+        require(required_root in bounds_generator_text,
+                f"Origen bounds generator static-root gate is missing {required_root}")
+    require("--minimum-roots 200" in (candidate.parent / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8"),
+            "R15 build workflow must pass the 200-root inventory floor to bounds generation")
     for biome_file in (
         "crystal_highlands.yml", "enchanted_grove.yml", "ancient_highlands.yml",
         "whispering_plains.yml", "whispering_valleys.yml",
