@@ -362,8 +362,8 @@ public class PNXServerWorld implements ServerWorld {
         if (tx == null) {
             // Terra's PatternLocator/MatchPattern performs read-only terrain scans before
             // a feature has selected an origin and opened its guarded placement scope.
-            // Permit only already-loaded chunk reads here: never force-load, cache, or write.
-            if (y < getMinHeight() || y >= getMaxHeight()) {
+            // PNX DimensionData exposes an inclusive maximum Y; permit only in-range, already-loaded reads here.
+            if (y < getMinHeight() || y > getMaxHeight()) {
                 throw new IllegalArgumentException("Terrain scan outside world height: " + y);
             }
             if (!level.getLevel().isChunkLoaded(x >> 4, z >> 4)) {
@@ -413,7 +413,7 @@ public class PNXServerWorld implements ServerWorld {
 
     @Override
     public BlockEntity getBlockEntity(int x, int y, int z) {
-        if (y < getMinHeight() || y >= getMaxHeight())
+        if (y < getMinHeight() || y > getMaxHeight())
             throw new IllegalArgumentException("Block entity read outside world height: " + y);
         PlacementTransaction transaction = activePlacement;
         if (transaction != null) {
