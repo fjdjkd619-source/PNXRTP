@@ -522,6 +522,9 @@ def main() -> None:
     require("placement skipped (fail-closed)" in smoke_text
             and "Structure has no usable identifier" in smoke_text,
             "runtime smoke must fail if a feature root is rejected for missing bounds/structure identity")
+    deployment_script = (candidate / "deployment" / "configure-terra-world.sh").read_text(encoding="utf-8")
+    require('load_phase != "STARTUP"' in deployment_script,
+            "deployment must reject an adapter that loads after the default world generator is created")
     require("Generation diagnostic severity={}" in generator_text and "diagnostic -> log.warn" in generator_text,
             "PNXServerWorld placement diagnostics must be wired into runtime logs")
     placement_adapter = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXServerWorld.java"
