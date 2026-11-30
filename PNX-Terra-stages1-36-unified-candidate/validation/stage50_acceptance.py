@@ -516,6 +516,28 @@ def main() -> None:
         require(actual_bounds == EXPECTED_FANTASY_BOUNDS[structure_id],
                 f"{structure_id}: generated write bounds {actual_bounds} differ from audited literal bounds "
                 f"{EXPECTED_FANTASY_BOUNDS[structure_id]}")
+        profile_numbers = re.search(
+            rf'profile\\("{re.escape(structure_id)}",'
+            rf'\\s*(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+),'
+            rf'\\s*(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+),'
+            rf'\\s*(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+),'
+            rf'\\s*(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+),'
+            rf'\\s*(\\d+),\\s*(\\d+),\\s*(\\d+),',
+            entry_text,
+        )
+        require(profile_numbers is not None,
+                f"{structure_id}: generated read bounds and operation budgets are not parseable")
+        profile_values = tuple(int(value) for value in profile_numbers.groups())
+        write_bounds = profile_values[:6]
+        read_bounds = profile_values[6:12]
+        write_budget, read_budget, entity_budget = profile_values[12:15]
+        require(all(read_bounds[i] <= write_bounds[i] and
+                    read_bounds[i + 3] >= write_bounds[i + 3] for i in range(3)),
+                f"{structure_id}: read envelope must enclose the complete write envelope")
+        require(write_budget > 0 and read_budget > 0 and entity_budget >= 0,
+                f"{structure_id}: generated runtime operation budgets are invalid")
+        require(write_budget <= 2_000_000 and read_budget <= 2_000_000 and entity_budget <= 128,
+                f"{structure_id}: generated runtime operation budgets exceed the fail-closed caps")
         script_path = config / "structures" / "fantasy" / (structure_id + ".tesf")
         require(script_path.is_file(), f"{structure_id}: TerraScript source missing")
         require(script_path.stat().st_size > 0, f"{structure_id}: TerraScript source is empty")
