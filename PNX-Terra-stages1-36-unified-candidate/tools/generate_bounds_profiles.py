@@ -463,10 +463,22 @@ def static_schematic(script_id: str, path: Path) -> Profile:
     min_x, min_y, min_z, max_x, max_y, max_z = schematic_bounds(schematic)
     writes = Bounds(Interval(min_x, max_x), Interval(min_y, max_y), Interval(min_z, max_z))
     volume = schematic.width * schematic.height * schematic.length
+    # Sponge structures are nested placement roots too. Give them the same
+    # conservative read halo used for TerraScript roots so generated catalog
+    # entries always carry complete read bounds; the volume is an upper bound
+    # for the per-cell staged write/read operations.
+    reads = Bounds(
+        Interval(min_x - 1, max_x + 1),
+        Interval(min_y - 2, max_y + 2),
+        Interval(min_z - 1, max_z + 1),
+    )
     return Profile(
-        script_id, writes, Bounds(),
-        min(MAX_OPERATIONS, max(1, volume)), 1, 0, {script_id},
-        f"{PACK_SOURCE}; Sponge v{schematic.version} palette/dimensions proof"
+        script_id, writes, reads,
+        min(MAX_OPERATIONS, max(1, volume)),
+        min(MAX_OPERATIONS, max(1, volume)),
+        0, {script_id},
+        f"{PACK_SOURCE}; Sponge v{schematic.version} palette/dimensions proof; "
+        "read halo x/z=1 y=2"
     )
 
 
