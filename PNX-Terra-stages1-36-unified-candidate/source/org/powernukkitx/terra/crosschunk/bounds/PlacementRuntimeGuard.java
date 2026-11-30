@@ -54,6 +54,19 @@ public final class PlacementRuntimeGuard {
     }
 
     /**
+     * Authorizes the adapter's implicit old-block inspection to be deferred when a staged
+     * cross-chunk write targets a chunk that is not loaded. The caller must not read or
+     * force-load that position; it uses an AIR sentinel only for the local water heuristic.
+     * No layer-one write is emitted from that unknown state, so the target's existing fluid
+     * layer remains untouched when the WAL projection is later applied to the loaded chunk.
+     */
+    public void beforeDeferredWriteInspection(int x, int y, int z) {
+        ensureOpen();
+        if (!writeWorldBounds.contains(x, y, z)) fail("write inspection", x, y, z, writeWorldBounds);
+        observedReads.include(x, y, z);
+    }
+
+    /**
      * Records a bounded read whose chunk is not currently loaded. The adapter returns AIR
      * for this probe instead of force-loading a neighbor or failing the entire feature.
      * This is conservative: a structure may be skipped at a chunk boundary, but generation
