@@ -804,6 +804,21 @@ def main() -> None:
     require("both staged intent families roll back after a fatal pre-save failure" in finalization_test_text
             and "rollback failures are suppressed on the original fatal intent failure" in finalization_test_text,
             "finalization regression test must cover fatal failure rollback and suppressed cleanup errors")
+    placement_record_factory_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "pnx" / "PnxPlacementRecordFactory.java").read_text(encoding="utf-8")
+    water_policy_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "water" / "WaterLayerPolicy.java").read_text(encoding="utf-8")
+    water_test_text = (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage23WaterPhysicsTest.java").read_text(encoding="utf-8")
+    require("WaterLayerPolicy.resolve(identifier" in placement_text
+            and "getWaterloggingLevel() > 0" in placement_text
+            and "tx.staged.setBlockStateAt(x, y, z, 1," in placement_text
+            and "else if (oldLayerOneFluid)" in placement_text
+            and "block.layer" in placement_record_factory_text,
+            "PNX Terra placement must preserve explicit/intrinsic water layers, clear stale fluid, and journal the exact PNX layer")
+    require("canonicalWaterState=canonicalWaterState==null?null:canonicalWaterState.clone()" in water_policy_text
+            and "return canonicalWaterState==null?null:canonicalWaterState.clone()" in water_policy_text
+            and "policy copies caller-owned canonical water bytes" in water_test_text
+            and "policy returns defensive copies of canonical water bytes" in water_test_text
+            and "intrinsic water plants retain the water layer" in water_test_text,
+            "water-layer policy must preserve payload ownership and cover intrinsic-water regressions")
     entity_applier_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "pnx" / "PnxEntitySpawnIntentApplier.java").read_text(encoding="utf-8")
     require("pos.y() > chunk.getDimensionData().getMaxHeight()" in chunk_finalizer_text
             and "neighbourY > maxHeight" in chunk_finalizer_text
