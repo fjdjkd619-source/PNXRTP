@@ -208,3 +208,8 @@ Sponge schematic roots now receive complete read bounds derived from their rotat
 ## Bounds catalog profile acceptance
 
 Stage 50 now validates the complete numeric bounds profile for all 13 fantasy roots, not just write coordinates. It parses the six-coordinate write envelope, six-coordinate read envelope and three operation budgets; verifies that reads enclose all writes; and rejects zero write/read budgets, negative entity budgets or budgets exceeding the shared runtime caps. The bounds generator also emits a conservative read halo and bounded read budget for Sponge schematic roots, with a focused unit test covering that profile.
+
+
+## Homestead interior lighting
+
+Added four ceiling-supported lanterns to the homestead's main room at local X/Z ±2 and Y=5. Each lantern sits beneath the existing spruce-plank ceiling at Y=6. Stage 50 now checks all four final block writes and their supports. Bounds and duplicate-coordinate counts remain unchanged; static totals increase to 29,103 block calls and 28,548 unique coordinates. This is source-level validation only; actual PNX lighting updates remain unverified.
