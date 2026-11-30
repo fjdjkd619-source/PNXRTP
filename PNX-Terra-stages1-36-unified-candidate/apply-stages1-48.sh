@@ -33,6 +33,19 @@ bash "$ROOT/apply-stages1-47.sh" "$@"
 # to the real adapter's Gradle test source set; runtime finalization is covered by smoke.
 rm -f "$ADAPTER/src/test/java/org/powernukkitx/terra/crosschunk/pnx/Stage11FinalizationContractTest.java"
 
+# These adapter-side copies predate the journal package/API refactor. The
+# canonical Stage 17/19/25/27 tests remain in candidate/tests and are compiled
+# by run-core-tests.sh against the project-owned implementation. Compiling the
+# stale copies against the pinned adapter creates duplicate, incompatible APIs.
+for test in \
+  Stage17DependencySchedulerTest.java \
+  Stage19RecoveryTest.java \
+  Stage25IntentFinalizationTest.java \
+  Stage27EntitySpawnFinalizationTest.java \
+  Stage27EntitySpawnJournalTest.java; do
+  rm -f "$ADAPTER/src/test/java/org/powernukkitx/terra/crosschunk/$test"
+done
+
 # The server creates its default overworld before users can run /world create.
 # Select Terra for that one default overworld; leave Nether and End generators unchanged.
 python3 - "$PNX/src/main/java/org/powernukkitx/Server.java" <<'PY'
