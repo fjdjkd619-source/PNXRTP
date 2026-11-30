@@ -5,7 +5,7 @@ extends:
   - BASE
 color: $biomes/colors.yml:FANTASY_CRYSTAL_CAVES
 
-vanilla: minecraft:amethyst_geode
+vanilla: minecraft:dripstone_caves
 
 attributes:
   minecraft:visual/fog_color: "#30234b"
