@@ -170,14 +170,14 @@ def main() -> None:
                 f"FANTASY_WHISPERING_PLAINS: flat elevation climate bucket {bucket} missing")
     for bucket in ("temperate-hot", "temperate-warm"):
         bucket_match = re.search(
-            rf"(?m)^      {re.escape(bucket)}:\\n((?:        - [^\\n]+\\n)+)",
+            rf"(?m)^      {re.escape(bucket)}:\n((?:        - [^\n]+\n)+)",
             climate_text,
         )
         require(bucket_match is not None and
                 re.search(r"(?m)^        - ENCHANTED_GROVE_SUBTROPICAL: 1$", bucket_match.group(1)) is not None,
                 f"ENCHANTED_GROVE_SUBTROPICAL: suitable climate bucket {bucket} missing")
     cold_bucket = re.search(
-        r"(?m)^      temperate-cold:\\n((?:        - [^\\n]+\\n)+)",
+        r"(?m)^      temperate-cold:\n((?:        - [^\n]+\n)+)",
         climate_text,
     )
     require(cold_bucket is not None and
