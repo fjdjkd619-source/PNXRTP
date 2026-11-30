@@ -466,6 +466,9 @@ def main() -> None:
             and "land + 0 < 55.0 || land + 0 > 80.0" in smoke_text
             and "continental_land_percent" in smoke_text,
             "runtime smoke must parse the live biome-provider sample and reject extreme ocean/land imbalance")
+    require("placement skipped (fail-closed)" in smoke_text
+            and "Structure has no usable identifier" in smoke_text,
+            "runtime smoke must fail if a feature root is rejected for missing bounds/structure identity")
     require("Generation diagnostic severity={}" in generator_text and "diagnostic -> log.warn" in generator_text,
             "PNXServerWorld placement diagnostics must be wired into runtime logs")
     placement_adapter = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXServerWorld.java"
