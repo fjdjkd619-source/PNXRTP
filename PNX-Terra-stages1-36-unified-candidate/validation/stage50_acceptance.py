@@ -1061,7 +1061,11 @@ def main() -> None:
     ):
         require(f'"{biome_file}"' in fantasy_installer_text,
                 f"fantasy installer SHA-256 manifest is missing biome {biome_file}")
-    require(len(feature_root_ids) >= 228,\n            f"post-overlay inventory contains only {len(feature_root_ids)} feature roots; all 228 are required")\n    require(summary.get("feature_roots", 0) >= 228 and summary.get("profiles_generated", 0) >= 228,\n            "bounds generator did not produce profiles for all 228 Terra structure roots")\n    require(catalog_ids == feature_root_ids,
+    require(len(feature_root_ids) >= 228,
+            f"post-overlay inventory contains only {len(feature_root_ids)} feature roots; all 228 are required")
+    require(summary.get("feature_roots", 0) >= 228 and summary.get("profiles_generated", 0) >= 228,
+            "bounds generator did not produce profiles for all 228 Terra structure roots")
+    require(catalog_ids == feature_root_ids,
             f"catalog coverage mismatch: missing={sorted(feature_root_ids-catalog_ids)[:12]}, "
             f"extra={sorted(catalog_ids-feature_root_ids)[:12]}")
     require("RUNTIME_BOUNDED_FALLBACK" in catalog,
