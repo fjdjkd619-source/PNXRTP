@@ -100,6 +100,8 @@ FANTASY_BIOMES=(
   "FANTASY_CANYONLANDS|$CONFIG_PACK/biomes/land/temperate/mediterranean/fantasy"
   "ENCHANTED_GROVE_SUBTROPICAL|$CONFIG_PACK/biomes/land/temperate/subtropical_humid/fantasy"
   "FANTASY_CRYSTAL_CAVES|$CONFIG_PACK/biomes/cave/fantasy"
+  "FANTASY_MOSS_GROTTO|$CONFIG_PACK/biomes/cave/fantasy"
+  "FANTASY_DEEPSLATE_ABYSS|$CONFIG_PACK/biomes/cave/fantasy"
 )
 surface_biome_count=0
 for entry in "${FANTASY_BIOMES[@]}"; do
@@ -114,9 +116,9 @@ for entry in "${FANTASY_BIOMES[@]}"; do
     echo "Fantasy biome color is missing: $biome" >&2
     exit 1
   }
-  if [[ "$biome" == "FANTASY_CRYSTAL_CAVES" ]]; then
-    grep -Fq -- "- FANTASY_CRYSTAL_CAVES: 1" "$CAVE_EXTRUSION" || {
-      echo "Fantasy crystal caves are not registered in LAND_CAVES extrusion" >&2
+  if [[ "$biome" == "FANTASY_CRYSTAL_CAVES" || "$biome" == "FANTASY_MOSS_GROTTO" || "$biome" == "FANTASY_DEEPSLATE_ABYSS" ]]; then
+    grep -Fq -- "- $biome: 1" "$CAVE_EXTRUSION" || {
+      echo "Fantasy cave biome is not registered in LAND_CAVES extrusion: $biome" >&2
       exit 1
     }
   else
@@ -178,6 +180,15 @@ require_features "$CAVE_DIR/fantasy_crystal_caves.yml" \
   FANTASY_CRYSTAL_CLUSTERS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS \
   FANTASY_UNDERGROUND_CATACOMBS LUSH_CAVE_WATER_POOLS CAVE_GLOW_LICHEN \
   CAVE_SPORE_BLOSSOMS CAVE_GLOW_BERRIES SMALL_DRIPLEAF_CAVES BIG_DRIPLEAF_CAVES
+require_features "$CAVE_DIR/fantasy_moss_grotto.yml" \
+  LUSH_CAVE_WATER_POOLS FANTASY_CRYSTAL_CLUSTERS GREAT_AZALEA_TREES \
+  LARGE_LEAF_VINES_UNDERGROUND MOSS_CARPET CAVE_GLOW_BERRIES \
+  CAVE_SPORE_BLOSSOMS SMALL_DRIPLEAF_CAVES BIG_DRIPLEAF_CAVES \
+  GRASS_CAVES AZALEA_BLOCK FLOWERING_AZALEA_BLOCK FANTASY_UNDERGROUND_HALLS
+require_features "$CAVE_DIR/fantasy_deepslate_abyss.yml" \
+  ANCIENT_FLOWER_COVER SUSPICIOUS_SAND_DEPOSITS SUSPICIOUS_GRAVEL_DEPOSITS \
+  TRIAL_RUIN_REMNANTS SUSPICIOUS_SAND SUSPICIOUS_GRAVEL FANTASY_CRYSTAL_CLUSTERS \
+  FOSSILS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_CATACOMBS
 
 structure_count="$(find "$CONFIG_PACK/structures/fantasy" -maxdepth 1 -type f -name '*.tesf' | wc -l | tr -d ' ')"
 [[ "$structure_count" -ge "${#STRUCTURE_FILES[@]}" ]] || {
