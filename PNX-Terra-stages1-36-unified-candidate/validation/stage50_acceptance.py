@@ -801,6 +801,12 @@ def main() -> None:
     require("for (int y = maxY; y >= minY; y--)" in generator_text
             and "for(int y=minHeight;y<=maxHeight;y++)" in generator_text,
             "Terra terrain sampling and biome assignment must include the inclusive maximum Y layer")
+    populate_stage = generator_text[generator_text.index("class PopulateStage"):]
+    require("catch(Throwable failure)" in populate_stage
+            and "anchorSession.close()" in populate_stage
+            and "failure.addSuppressed(cleanupFailure)" in populate_stage
+            and "if (failure instanceof Error error) throw error;" in populate_stage,
+            "PopulateStage must close its anchor session for every failure type without masking the original failure")
     require("Continental biome sample" in generator_text and "gridSize = 64" in generator_text,
             "TerraGenerator must emit the deterministic 4096-point continental biome sample")
     require("landPercent" in generator_text and "getID().toLowerCase(Locale.ROOT)" in generator_text,
