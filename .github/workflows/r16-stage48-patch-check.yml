@@ -19,6 +19,7 @@ jobs:
         with:
           ref: R16
           path: candidate
+          fetch-depth: 0
 
       - name: Checkout pinned PowerNukkitX
         uses: actions/checkout@v4
