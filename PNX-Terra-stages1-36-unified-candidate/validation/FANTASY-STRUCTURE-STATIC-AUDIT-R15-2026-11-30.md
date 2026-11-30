@@ -18,11 +18,11 @@ execution.
 | Measure | Result |
 |---|---:|
 | Fantasy structure scripts inspected | 13 |
-| Literal `block(x,y,z,id)` calls | 29,099 |
+| Literal `block(x,y,z,id)` calls | 29,086 |
 | Calls with non-literal coordinates or block IDs | 0 |
 | Unique literal block-state strings | 64 |
-| Exact state-key matches in pinned PNX registry | 33 |
-| Subset-compatible states (PNX supplies omitted defaults) | 31 |
+| Exact state-key matches in pinned PNX registry | 34 |
+| Subset-compatible states (PNX supplies omitted defaults) | 30 |
 | Unmatched block-state strings | 0 |
 | Unique block identifiers absent from pinned PNX registry | 0 |
 
@@ -45,7 +45,7 @@ coordinates in `block(...)` calls only. The village and ancient-city entries inc
 | fantasy_floating_island | 6,581 | -17..17 | -23..9 | -17..17 |
 | fantasy_homestead | 591 | -8..8 | 0..7 | -8..8 |
 | fantasy_lake | 241 | -7..7 | -2..1 | -8..8 |
-| fantasy_ruined_watchtower | 1,082 | -5..5 | 0..20 | -5..5 |
+| fantasy_ruined_watchtower | 1,065 | -5..5 | 0..20 | -5..5 |
 | fantasy_underground_crypt | 2,288 | -18..18 | -6..2 | -8..8 |
 | fantasy_underground_hall | 2,068 | -12..12 | -5..5 | -8..8 |
 | fantasy_underground_catacombs | 2,401 | -14..14 | -7..0 | -9..9 |
@@ -96,8 +96,8 @@ The scripts were additionally grouped by local `(x,y,z)` coordinate. Most struct
 | fantasy_lake | 241 | 233 | 8 | 8 | 0 |
 | fantasy_underground_catacombs | 2,401 | 2,357 | 42 | 12 | 30 |
 | fantasy_village | 1,591 | 1,417 | 174 | 165 | 9 |
-| Other nine structures | 21,858 | 21,858 | 0 | 0 | 0 |
-| **All thirteen structures** | **29,103** | **28,548** | **537** | **498** | **39** |
+| Other nine structures | 21,841 | 21,841 | 0 | 0 | 0 |
+| **All thirteen structures** | **29,086** | **28,531** | **537** | **498** | **39** |
 
 Repeated writes are not automatically errors: the listed overlays are deliberate construction layers, and the final block at a coordinate depends on TerraScript execution order. This audit records and locks the current profile; it does not certify the adapter's runtime write ordering.
 
@@ -134,3 +134,8 @@ The Stage 50 acceptance gate now parses all 15 numeric profile fields for each o
 ## Homestead interior lighting
 
 The homestead script now places four standing lanterns at local coordinates (-3,1,-2), (3,1,-2), (-3,1,2) and (3,1,2). Each lantern is directly above an existing cobblestone floor block at Y=0; no bounds expansion or coordinate overlap is introduced. Stage 50 checks that all four lanterns remain the final writes at their coordinates and that each floor support remains cobblestone. The static aggregate increases to 29,103 literal block calls and 28,548 unique coordinates; repeated-coordinate totals are unchanged. This is a source-level geometry check, not a lighting-engine/runtime certification.
+
+
+## Ruined-watchtower ladder support and access
+
+A placement audit found that the previous 32 ladder blocks occupied a free-standing central shaft with no adjacent backing block. They have been replaced by 18 continuous rungs at local (-4, y, 1), y=1..18, with the explicit Bedrock state `facing_direction=5` (east-facing, attached to the west side). Each rung is backed by the existing west wall at (-5, y, 1): stone bricks for y=1..17 and a stone-brick wall block at y=18. The ladder passes through the three existing landing/loft floor levels at y=5, 11 and 17. Stage 50 now checks every rung's exact state and backing block and rejects the former unsupported central ladder positions. The script remains within its original bounds; it now has 1,065 literal writes and 1,065 unique coordinates. Aggregate totals are 29,086 writes, 28,531 unique coordinates, 537 repeated coordinates (498 conflicting and 39 identical). This is a source-geometry correction; climb behavior still needs runtime verification.
