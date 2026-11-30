@@ -1,10 +1,10 @@
-# PNX–Terra: единый кандидат R15 (стадии 1–50)
+# PNX–Terra: единый кандидат R16 (стадии 1–50)
 
 **Статус:** исходники и конфигурационный overlay продолжают разрабатываться. Это не готовая upstream-сборка и не пакет для установки.
 
 ## Текущее состояние генерации — 2026-11-30
 
-- Fantasy ConfigPack manifest: **0.9.12**.
+- Fantasy ConfigPack manifest: **0.9.21**.
 - В overlay зарегистрированы **13 feature/structure roots** и **12 biome definitions**.
 - Поверхностные варианты включают oceanic, Mediterranean и subtropical temperate biomes; три fantasy cave biome variants (crystal caves, moss grotto, deepslate abyss) подключены к `LAND_CAVES`.
 - Whispering Plains назначены в отдельные flat-elevation climate buckets Terra; Whispering Valleys остаются в highlands, Canyonlands — в dry Mediterranean highlands.
@@ -16,7 +16,7 @@
 - Deployment preflight проверяет наличие ключевых классов shaded adapter JAR и `load: STARTUP`; PNX включает STARTUP plugins до загрузки миров, а adapter регистрирует `terra` в этот момент.
 - `content-pack/apply-fantasy-pack.sh` устанавливает и проверяет overlay; CI сначала мигрирует pinned Terra 6.6.1 ConfigPack, затем применяет fantasy content и генерирует актуальный bounds catalog.
 - Последний записанный inventory snapshot до добавления catacombs содержал 231 feature root (44 static, 187 finite runtime-bounded). Текущий inventory и catalog после catacomb root ещё требуется пересоздать.
-- Текущий R15 источник не проходил новую сборку, Stage 50 acceptance или runtime smoke после последних изменений. Не считать конфигурацию runtime-certified.
+- Текущий R16 источник не проходил новую сборку, Stage 50 acceptance или runtime smoke после последних изменений. Не считать конфигурацию runtime-certified.
 
 Актуальный статус стадий и оставшиеся требования: `STAGES43-50.md`.
 
