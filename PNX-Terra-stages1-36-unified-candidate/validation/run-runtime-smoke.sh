@@ -179,8 +179,9 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "successfully_populated_chunks_required": 5,
   "feature_stage_execution_observed": true,
   "cross_chunk_targets_durably_persisted": $persisted_targets,
-  "all_custom_terrascript_files_loaded": true,
-  "structure_validation": "all nine bounded scripts are parser-safe static placement programs; runtime log contains no TerraScript load errors",
+  "script_files_present_in_pack": $structure_count,
+  "script_load_errors_observed": false,
+  "script_execution_scope": "runtime log contains no observed TerraScript load errors; successful parsing and execution of every script are not independently instrumented",
   "fantasy_feature_definitions_wired": ${#FEATURES[@]},
   "fantasy_structure_scripts_loaded_in_pack": $structure_count,
   "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."

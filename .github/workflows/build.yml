@@ -193,11 +193,12 @@ jobs:
           )
 
       - name: Headless PNX-Terra runtime smoke
+        timeout-minutes: 15
         shell: bash
         run: |
           set -euo pipefail
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
-          bash "$CANDIDATE/validation/run-runtime-smoke.sh" \
+          timeout --signal=TERM --kill-after=30s 12m bash "$CANDIDATE/validation/run-runtime-smoke.sh" \
             --server-jar "$GITHUB_WORKSPACE/artifact-output/pnx/powernukkitx.jar" \
             --adapter-jar "$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar" \
             --config-pack "$GITHUB_WORKSPACE/artifact-output/content-pack/terra-overworld-fantasy" \
