@@ -223,7 +223,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 log.info("[PNX-Terra] Terra feature stages completed count={} chunk=({}, {}) pack={}",
                         completedFeatureStages, chunkX, chunkZ, packName);
                 // This BlockManager contains only this anchor's writes; cross-chunk writes are in the WAL.
-                log.info("[PNX-Terra] Anchor writes applying chunk=({}, {}) stagedBlocks={}", chunkX, chunkZ, serverWorld.level().getBlocks().size());
+                log.info("[PNX-Terra] Anchor writes applying chunk=({}, {}) stagedBlocks={}", chunkX, chunkZ, serverWorld.stagedBlockCount());
                 serverWorld.apply(chunk);
                 log.info("[PNX-Terra] Anchor writes applied chunk=({}, {})", chunkX, chunkZ);
                 // Completion marker is durable only after every root ticket has committed and anchor writes applied.
