@@ -99,7 +99,7 @@ def main() -> None:
     customization_text = (config / "customization.yml").read_text(encoding="utf-8")
     continental_values = {}
     for key in ("continental-offset", "continental-scale", "continental-spread"):
-        matches = re.findall(rf"(?m)^{re.escape(key)}:\\s*([^#\\r\\n]+)", customization_text)
+        matches = re.findall(rf"(?m)^{re.escape(key)}:\s*([^#\r\n]+)", customization_text)
         require(len(matches) == 1, f"{key}: expected exactly one active customization value")
         try:
             continental_values[key] = float(matches[0].strip())
