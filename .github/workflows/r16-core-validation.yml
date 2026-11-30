@@ -1,7 +1,8 @@
 name: R16 full source-overlay validation
 
 on:
-  # Hold automated regression suites until the complete 50-stage implementation is ready.
+  push:
+    branches: [R16]
   workflow_dispatch:
 
 jobs:
@@ -18,6 +19,11 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      - name: Validate repository inputs, YAML, JSON, Python, TOML and XML
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check PyYAML
+          python3 PNX-Terra-stages1-36-unified-candidate/validation/validate-project-inputs.py --repo-root "$GITHUB_WORKSPACE"
       - name: Verify shell scripts
         working-directory: PNX-Terra-stages1-36-unified-candidate
         run: |
