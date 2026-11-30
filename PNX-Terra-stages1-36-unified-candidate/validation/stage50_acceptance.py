@@ -538,6 +538,23 @@ def main() -> None:
             require(all(final_block_by_coordinate.get(cell) == "minecraft:gravel"
                         for cell in expected_road_cells),
                     "fantasy_ancient_city: a regional approach road cell is overwritten after gravel placement")
+        cave_portal_layouts = {
+            "fantasy_underground_catacombs": ((-9, 9), (-5, -3)),
+            "fantasy_underground_hall": ((-8, 8), (-3, -1)),
+            "fantasy_underground_crypt": ((-8, 8), (-3, -1)),
+        }
+        if structure_id in cave_portal_layouts:
+            portal_z_values, (portal_min_y, portal_max_y) = cave_portal_layouts[structure_id]
+            portal_cells = {
+                (x, y, z)
+                for z in portal_z_values
+                for y in range(portal_min_y, portal_max_y + 1)
+                for x in range(-1, 2)
+            }
+            require(len(portal_cells) == 18
+                    and all(final_block_by_coordinate.get(cell) == "minecraft:air"
+                            for cell in portal_cells),
+                    f"{structure_id}: cave-facing entry portals are blocked or incomplete")
         if structure_id == "fantasy_underground_crypt":
             # The central burial hall must connect to both side chambers through
             # two-block-high, three-wide openings at x=-10 and x=10.
