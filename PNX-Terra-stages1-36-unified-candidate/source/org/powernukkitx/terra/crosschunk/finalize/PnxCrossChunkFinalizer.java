@@ -38,7 +38,15 @@ public final class PnxCrossChunkFinalizer {
         if (prepared == null) throw new IOException("Missing prepared cross-chunk finalization for " + target);
         ChunkFinalizationCoordinator<PnxChunkHandle> coordinator = new ChunkFinalizationCoordinator<>(
                 runtime.worldKey(), runtime.journal(), Runnable::run);
-        coordinator.persist(prepared, () -> loadedHandle(level, target, generatingChunk));
+        // Reuse the exact handle mutated during prepare. Creating a new PnxChunkHandle
+        // around the same IChunk would fail the coordinator's handle identity check.
+        // Still verify that the very same backing IChunk remains loaded in this Level.
+        coordinator.persist(prepared, () -> {
+            PnxChunkHandle preparedHandle = prepared.chunk();
+            IChunk loaded = level.getChunkIfLoaded(target.x(), target.z());
+            return loaded == preparedHandle.chunk() && loaded == generatingChunk
+                    ? preparedHandle : null;
+        });
         LOGGER.info("[PNX-Terra] Cross-chunk target persisted chunk={}", target);
     }
 
