@@ -40,6 +40,7 @@ else:
 PY
 
 FEATURE_FILES=(
+  ancient_cities.yml
   ancient_sanctuaries.yml
   castle_keeps.yml
   crystal_clusters.yml
@@ -53,6 +54,7 @@ FEATURE_FILES=(
   water_bridges.yml
 )
 STRUCTURE_FILES=(
+  fantasy_ancient_city.tesf
   fantasy_ancient_sanctuary.tesf
   fantasy_castle_keep.tesf
   fantasy_crystal_cluster.tesf
@@ -312,6 +314,7 @@ assignments = {
         "postprocessors": ["TRAVERTINE_WATERFALLS"],
         "landforms": ["FANTASY_FLOATING_ISLANDS", "FANTASY_CRYSTAL_CLUSTERS"],
         "structures": [
+            "FANTASY_ANCIENT_CITIES",
             "FANTASY_RUINED_WATCHTOWERS",
             "FANTASY_CASTLE_KEEPS",
             "FANTASY_ANCIENT_SANCTUARIES",
@@ -343,7 +346,7 @@ assignments = {
         "preprocessors": ["TRAVERTINE_WATER"],
         "postprocessors": ["TRAVERTINE_WATERFALLS"],
         "landforms": ["FANTASY_FLOATING_ISLANDS", "FANTASY_CRYSTAL_CLUSTERS"],
-        "structures": ["FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS", "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES"],
+        "structures": ["FANTASY_ANCIENT_CITIES", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS", "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES"],
     },
     "ancient_highlands_mediterranean.yml": {
         "preprocessors": ["TRAVERTINE_WATER"],
@@ -383,7 +386,7 @@ for feature in (
     "FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS",
     "FANTASY_HOMESTEADS", "FANTASY_VILLAGES", "FANTASY_UNDERGROUND_CRYPTS",
     "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES",
-    "FANTASY_UNDERGROUND_HALLS", "FANTASY_UNDERGROUND_CATACOMBS", "FANTASY_FLOATING_ISLANDS",
+    "FANTASY_UNDERGROUND_HALLS", "FANTASY_UNDERGROUND_CATACOMBS", "FANTASY_ANCIENT_CITIES", "FANTASY_FLOATING_ISLANDS",
     "FANTASY_CRYSTAL_CLUSTERS",
 ):
     if re.search(rf"(?m)^    - {re.escape(feature)}$", base_text):
