@@ -109,6 +109,15 @@ def main() -> None:
             "FANTASY_CANYONLANDS: pinned EQ_ROCKY_BUTTES terrain inheritance missing")
     require("USE_RIVER" in canyon_data.get("tags", []),
             "FANTASY_CANYONLANDS: river integration tag missing")
+    canyon_features = canyon_data.get("features", {})
+    canyon_landforms = canyon_features.get("landforms", [])
+    canyon_structures = canyon_features.get("structures", [])
+    require("FANTASY_CRYSTAL_CLUSTERS" in canyon_landforms,
+            "FANTASY_CANYONLANDS: crystal landform feature missing")
+    for feature_id in ("FANTASY_ANCIENT_CITIES", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_WATER_BRIDGES"):
+        require(feature_id in canyon_structures,
+                f"FANTASY_CANYONLANDS: {feature_id} is not wired")
+
     require("BADLANDS_WAVY_STRATA" in (config / "biomes" / "abstract" / "terrain" / "land" / "eq_rocky_buttes.yml").read_text(encoding="utf-8") or
             "BADLANDS_WAVY_STRATA" in (config / "biomes" / "land" / "dry" / "desert" / "red" / "badlands_buttes.yml").read_text(encoding="utf-8"),
             "FANTASY_CANYONLANDS: expected pinned badlands strata dependency missing")
