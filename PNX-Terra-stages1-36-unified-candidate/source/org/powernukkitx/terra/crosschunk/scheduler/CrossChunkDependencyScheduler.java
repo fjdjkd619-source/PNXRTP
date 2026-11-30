@@ -133,7 +133,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                     + " (reachX=" + reachX + ", reachZ=" + reachZ + ")");
         }
         TreeSet<ChunkPos> result=new TreeSet<>();
-        for(int x=minAnchorX;x<=maxAnchorX;x++)for(int z=minAnchorZ;z<=maxAnchorZ;z++)result.add(new ChunkPos(x,z));
+        for(long x=minAnchorX;x<=maxAnchorX;x++)for(long z=minAnchorZ;z<=maxAnchorZ;z++)result.add(new ChunkPos((int)x,(int)z));
         return Collections.unmodifiableSet(result);
     }
     private static int floorDiv(long a,long b){return Math.toIntExact(Math.floorDiv(a,b));}
