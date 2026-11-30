@@ -669,3 +669,41 @@ G. Commit ledger since Addendum №4
 - `b8172097b384a8092ae71265c40bafacb556c4a3` — Replace stale R15 status with verified R16 audit and release blockers
 
 КОНЕЦ ДОПОЛНЕНИЯ №5
+
+
+======================================================================
+ДОПОЛНЕНИЕ №6 — WAL RETENTION BOUNDS И COMPILE-ONLY BUILD GATE
+======================================================================
+
+Дата: 2026-12-01
+Рабочая ветка: R16
+Базовый commit: d5eac5a877b4d1beac4100ce0b67ad63f3dcc1e3
+
+A. Политика WAL
+
+- Compaction не удаляет авторитетные placement, anchor, applied-chunk и UUID ownership identities: они необходимы для идемпотентности, projection reconstruction и защиты от повторного spawn UUID.
+- Введены жёсткие лимиты удерживаемого in-memory состояния: 25 000 placements; 64 MiB суммарного сериализованного placement payload; 100 000 anchors; 100 000 applied chunks; 100 000 entity UUID owners; 250 000 placement-to-target index entries; 450 000 retained journal events.
+- Один placement может адресовать не более 256 target chunks. Это ограничивает fan-out индекса ещё до публикации placement.
+- При достижении лимита сначала выполняется WAL compaction для освобождения дублирующей истории событий. Если authoritative индексы всё ещё достигли лимита, append/recovery завершается fail-closed IOException. Никакие записи или ownership identities не вытесняются по TTL/LRU.
+- Те же проверки выполняются при восстановлении checkpoint/WAL; превышающий лимит checkpoint не принимается частично.
+- Это безопасная bounded-memory политика с явной остановкой генерации при заполнении квоты, а не заявление о бесконечной ёмкости. Для endless world следующим архитектурным шагом остаётся disk-backed sharded index с локальной загрузкой активных chunk partitions и транзакционным доказательством завершения перед eviction.
+
+B. Source integration
+
+- Canonical PlacementJournal.java и PlacementRecord.java устанавливаются в adapter checkout последним Stage 48 overlay и сверяются cmp с source tree.
+- Capacity проверяется до durable append; recovery проверяет те же ограничения.
+- WAL event history автоматически compact-ится при достижении лимита; compaction не освобождает authoritative index entries.
+
+C. Build policy
+
+- Full R16 workflow запускается как вручную, так и при push в R16 после завершения source edits.
+- Terra, PNX и adapter Gradle tasks используют -x test. Stage 50 acceptance и headless runtime smoke удалены из этой сборки: она предназначена только для compile/package integration gate.
+- ConfigPack migration, inventory, bounds generation, patch application, JAR collection и SHA-256 manifest остаются обязательными build steps.
+- Результаты сборки будут добавлены после завершения workflow; до этого build status считается PENDING.
+
+D. Ограничения
+
+- Данная политика ограничивает heap рост, но намеренно ограничивает общий объём world placement history на один journal shard. Eviction без disk-backed index запрещён.
+- Production release остаётся BLOCKED до успешной сборки и последующей runtime/recovery сертификации.
+
+КОНЕЦ ДОПОЛНЕНИЯ №6

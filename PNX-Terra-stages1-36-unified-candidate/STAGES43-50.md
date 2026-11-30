@@ -50,17 +50,21 @@ Still outstanding:
 
 ## Stage 44 — Crash-safe WAL compaction and bounded retention
 
-**Compile-only upstream build: PASS; retention remains incomplete and regression tests remain unrun.**
+**Crash-safe compaction is implemented; bounded-memory fail-closed quotas are now implemented in R16. Compile/package verification is pending. Regression tests are intentionally excluded from the build.**
 
 - Added a checksummed compaction marker and a recovery protocol that can finish a WAL truncate after a crash once the checkpoint and marker are durable.
-- Added a compaction integration test covering checkpoint replay, post-checkpoint WAL events, interrupted compaction and corrupt-marker fail-closed behavior. It has not been run.
-- Compaction reduces the WAL to an empty file and collapses duplicate anchor/applied event history in memory. It still retains every placement record and its entity UUID ownership index; therefore the checkpoint and indexes can continue growing. This is not yet a bounded-retention solution.
+- The R16 policy does not evict committed placement records, anchor idempotency state, applied-chunk digests or entity UUID ownership: those are authoritative safety indexes.
+- Hard ceilings now bound retained state: 25,000 placements; 64 MiB encoded placement payload; 100,000 anchors; 100,000 applied chunks; 100,000 entity UUID owners; 250,000 placement-to-target entries; 450,000 retained events; 256 target chunks per placement.
+- When event history reaches its ceiling, the journal checkpoints and compacts first. If authoritative state remains at capacity, append/recovery fails closed with an IOException before publishing new state. No TTL/LRU eviction is permitted.
+- The adapter apply runner installs the canonical R16 PlacementJournal and PlacementRecord sources and verifies byte identity with cmp.
+- This bounds heap retention but intentionally imposes a per-journal capacity ceiling. A truly endless world still requires disk-backed sharded indexes and proof-based partition eviction; this is not claimed complete.
+
 - Write checkpoints to a new sibling file, force file contents, atomically publish it, and force the parent directory where supported.
 - Rotate the WAL only after the checkpoint is durably published; recovery must safely handle crashes at every rotation boundary.
 - Replay only WAL frames newer than the checkpoint watermark and reject sequence gaps or conflicting duplicate identities.
 - Remove only records proven covered by a durable checkpoint; retain collision-safe evidence for incomplete rotation artifacts.
-- Bound in-memory indexes by compacting state that is no longer needed while retaining enough idempotency information to prevent duplicate placements and entity UUID reuse.
-- Acceptance: crash-point recovery matrix passes for every file operation; replay remains deterministic; disk/RAM retention is bounded by documented policy and tested against long event histories.
+- Keep authoritative idempotency state and bound it with explicit capacity ceilings; do not evict identities until a disk-backed partition index can prove durable replacement.
+- Acceptance: crash-point recovery matrix and long-history load profile remain future verification work; current source enforces hard caps and fail-closed behavior, but has not yet been compile/runtime certified.
 
 ## Stage 45 — Live PNX physics executor
 
@@ -245,3 +249,8 @@ The watchtower's former 32 ladder blocks were floating in the central shaft with
 ## Watchtower entrance and ladder access
 
 The ruined watchtower now has a supported 18-rung east-facing ladder on the inner west wall and a two-wide, two-block-high ground entrance through the east wall. The entrance retains its stone-brick sill and connects to the ladder through a clear interior route. Stage 50 checks all ladder states/support blocks, the four entrance air cells, the sill and the two-block-high passage. The script remains at 1,065 calls / 1,065 unique coordinates and within its existing bounds. Runtime player traversal is still unverified.
+
+
+## R16 bounded-memory WAL follow-up
+
+The prior unbounded-index risk is addressed with hard quotas and no unsafe eviction. This is a safe pause-on-capacity policy, not a fully disk-backed infinite-world index. The compile-only Gradle workflow builds Terra, PNX and adapter with tests excluded; Stage 50 acceptance and headless runtime smoke are not part of that build. The build workflow is push-triggered on R16 after the complete source edit set is committed.

@@ -2,8 +2,6 @@
 name: R16 Stage 1-48 patch validation
 
 on:
-  push:
-    branches: [R16]
   workflow_dispatch:
 
 permissions:

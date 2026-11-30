@@ -150,3 +150,12 @@ The candidate includes the Stage 27–34 core overlay, Stage 35 entity adapter/r
 
 
 For the PNX revision gate, `apply-stages1-26.sh`, `apply-stages1-36.sh`, `apply-stages1-42.sh` and `apply-stages1-43.sh` accept the exact pinned PNX source. `apply-stages1-43.sh` layers the Stage 43 checkpoint codec after the verified Stage 1–42 chain. Terra is pinned to 6.6.1 commit `016961c...`. Full Gradle packaging and live runtime certification remain blocked; see `STATUS.md` and `STAGES43-50.md`.
+
+
+## WAL retention policy — R16
+
+The journal now has hard memory ceilings for all authoritative indexes. It never evicts committed placement identities, anchor idempotency records, applied-chunk digests or entity UUID ownership. When event history reaches its ceiling, the journal checkpoints and compacts first; if the compacted authoritative state is still at capacity, generation fails closed with a diagnostic error rather than risking duplicate placement or identity loss. The quotas are 25,000 placements, 64 MiB encoded placement payload, 100,000 anchors, 100,000 applied chunks, 100,000 entity UUID owners, 250,000 target-index entries, 450,000 retained events and 256 target chunks per placement.
+
+This policy guarantees bounded in-memory retention, but it is not infinite storage: reaching a quota pauses generation. A truly endless world requires a disk-backed sharded index and proof-based partition eviction; TTL/LRU deletion of authoritative identities is not safe.
+
+The R16 full build workflow now runs on pushes to R16 and is compile/package-only. Gradle test tasks are excluded with -x test; Stage 50 acceptance and runtime smoke are excluded from that build gate. The workflow still performs pinned checkout, ConfigPack migration/inventory, bounds generation, source patching, component builds, JAR checks and SHA-256 artifact generation. Runtime certification remains a separate release gate.

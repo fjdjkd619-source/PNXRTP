@@ -31,9 +31,21 @@ public record PlacementRecord(PlacementKey key, List<BlockWrite> writes,
     }
     private record BlockEntityPosition(int x, int y, int z) { }
 
+    private static final int MAX_TARGET_CHUNKS_PER_PLACEMENT = 256;
+
     public Set<ChunkPos> targetChunks() {
         TreeSet<ChunkPos> result = new TreeSet<>();
-        writes.forEach(w -> result.add(w.chunk())); blockEntities.forEach(e -> result.add(e.chunk())); physics.forEach(p -> result.add(p.chunk())); entitySpawns.forEach(e -> result.add(e.chunk()));
+        writes.forEach(w -> addTarget(result, w.chunk()));
+        blockEntities.forEach(e -> addTarget(result, e.chunk()));
+        physics.forEach(p -> addTarget(result, p.chunk()));
+        entitySpawns.forEach(e -> addTarget(result, e.chunk()));
         return Collections.unmodifiableSet(result);
+    }
+
+    private static void addTarget(Set<ChunkPos> targets, ChunkPos target) {
+        targets.add(target);
+        if (targets.size() > MAX_TARGET_CHUNKS_PER_PLACEMENT)
+            throw new IllegalArgumentException("Placement spans more than " + MAX_TARGET_CHUNKS_PER_PLACEMENT
+                    + " target chunks; refusing unbounded target-index fan-out");
     }
 }

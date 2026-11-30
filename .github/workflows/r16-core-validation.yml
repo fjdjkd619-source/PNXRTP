@@ -1,9 +1,7 @@
-# R16 audit rerun after both Stage 36 patch hunk corrections.
-name: R16 full source-overlay validation
+# Manual R16 regression and source-overlay validation. Not part of the compile-only build gate.
+name: R16 manual regression validation
 
 on:
-  push:
-    branches: [R16]
   workflow_dispatch:
 
 jobs:

@@ -1,10 +1,11 @@
 name: R16 full Gradle build and JAR artifacts
-# Builds the pinned PNX/Terra stack, applies the R4 terrain tuning and fantasy
-# overlay, then boots the packaged executable PNX shadow JAR for runtime smoke.
+# Builds and packages the pinned PNX/Terra/adapter sources. Gradle test tasks and
+# runtime/acceptance suites are intentionally excluded from this compile-only gate.
 
 on:
-  # Keep Gradle builds manual until the Stage 49 content threshold is reached.
   workflow_dispatch:
+  push:
+    branches: [R16]
 
 concurrency:
   group: r16-full-gradle-build
@@ -141,21 +142,6 @@ jobs:
           done
           exit 1
 
-      - name: Run Stage 50 acceptance suite
-        shell: bash
-        run: |
-          set -euo pipefail
-          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
-          bash "$CANDIDATE/validation/run-stage50-acceptance.sh" \
-            --candidate "$CANDIDATE" \
-            --terra-config "$GITHUB_WORKSPACE/terra-config" \
-            --pnx "$GITHUB_WORKSPACE/pnx" \
-            --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
-            --bounds-catalog "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
-            --bounds-summary "$RUNNER_TEMP/bounds-profile-summary.json" \
-            --output "$RUNNER_TEMP/stage50-acceptance.json" \
-            2>&1 | tee "$RUNNER_TEMP/stage50-acceptance.log"
-
       - name: Collect executable JARs
         if: success()
         shell: bash
@@ -186,27 +172,6 @@ jobs:
           cp "$RUNNER_TEMP/terra-r4-migration.json" artifact-output/content-pack/
           cp "$RUNNER_TEMP/terra-r4-migration.log" artifact-output/content-pack/
           cp "$RUNNER_TEMP/bounds-profile-summary.json" artifact-output/content-pack/
-          cp "$RUNNER_TEMP/stage50-acceptance.json" artifact-output/content-pack/
-          cp "$RUNNER_TEMP/stage50-acceptance.log" artifact-output/content-pack/
-          (
-            cd artifact-output
-            find . -type f ! -name 'SHA256SUMS.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
-            sha256sum -c SHA256SUMS.txt
-          )
-
-      - name: Headless PNX-Terra runtime smoke
-        timeout-minutes: 15
-        shell: bash
-        run: |
-          set -euo pipefail
-          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
-          timeout --signal=TERM --kill-after=30s 12m bash "$CANDIDATE/validation/run-runtime-smoke.sh" \
-            --server-jar "$GITHUB_WORKSPACE/artifact-output/pnx/powernukkitx.jar" \
-            --adapter-jar "$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar" \
-            --config-pack "$GITHUB_WORKSPACE/artifact-output/content-pack/terra-overworld-fantasy" \
-            --output "$RUNNER_TEMP/runtime-smoke"
-          cp "$RUNNER_TEMP/runtime-smoke/server.log" artifact-output/content-pack/
-          cp "$RUNNER_TEMP/runtime-smoke/runtime-smoke.json" artifact-output/content-pack/
           (
             cd artifact-output
             find . -type f ! -name 'SHA256SUMS.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt

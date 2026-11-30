@@ -24,6 +24,14 @@ public final class PlacementJournal implements AutoCloseable {
     private static final int HEADER_BYTES = 8;
     private static final int TRAILER_BYTES = 4;
     private static final int MAX_FRAME = 64 * 1024 * 1024;
+    // Hard ceilings bound every authoritative in-memory index. Committed identities are never evicted.
+    private static final int MAX_RETAINED_PLACEMENTS = 25_000;
+    private static final long MAX_RETAINED_PLACEMENT_BYTES = 64L * 1024 * 1024;
+    private static final int MAX_RETAINED_ANCHORS = 100_000;
+    private static final int MAX_RETAINED_APPLIED_CHUNKS = 100_000;
+    private static final int MAX_RETAINED_ENTITY_UUIDS = 100_000;
+    private static final int MAX_TARGET_INDEX_ENTRIES = 250_000;
+    private static final int MAX_RETAINED_EVENTS = 450_000;
     private static final byte PLACEMENT = 1, ANCHOR_COMPLETE = 2, ANCHOR_STARTED = 3, CHUNK_APPLIED = 4;
 
     private final Path path;
@@ -44,6 +52,8 @@ public final class PlacementJournal implements AutoCloseable {
     private final Map<AnchorId, Long> completedAnchorSequences = new HashMap<>();
     private final Map<ChunkId, Long> appliedSequences = new HashMap<>();
     private long nextSequence = 1;
+    private long retainedPlacementBytes;
+    private long retainedTargetIndexEntries;
     private long checkpointWatermark;
     private long recoveryDurationNanos;
     private long recoveredTailBytes;
@@ -91,10 +101,13 @@ public final class PlacementJournal implements AutoCloseable {
             validateEntitySpawnOwnership(id, record);
             long sequence = nextSequence;
             byte[] payload = encodePlacement(sequence, record);
+            ensurePlacementCapacity(record, payload.length);
+            ensureEventCapacity();
             appendFrame(payload); // durable before visible in memory / return
             events.add(new JournalEvent.PlacementCommitted(sequence, record));
             placements.put(id, record);
             placementSequences.put(id, sequence);
+            retainedPlacementBytes += payload.length;
             record.entitySpawns().forEach(spawn -> entitySpawnOwners.put(spawn.stableUuid(), id));
             indexPlacement(record);
             nextSequence++;
@@ -109,6 +122,8 @@ public final class PlacementJournal implements AutoCloseable {
         try {
             AnchorId id = new AnchorId(worldKey, anchor);
             if (startedAnchors.contains(id)) return sequenceOfAnchorStarted(id);
+            ensureAnchorCapacity(id);
+            ensureEventCapacity();
             long sequence = nextSequence;
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (DataOutputStream out = new DataOutputStream(bytes)) {
@@ -133,6 +148,9 @@ public final class PlacementJournal implements AutoCloseable {
             if (!current.equals(digest)) throw new IOException("Projection changed before applied acknowledgement for " + target);
             ChunkId id = new ChunkId(worldKey, target);
             if (digest.equals(appliedDigests.get(id))) return sequenceOfApplied(id, digest);
+            if (!appliedDigests.containsKey(id) && appliedDigests.size() >= MAX_RETAINED_APPLIED_CHUNKS)
+                throw capacityExceeded("applied-chunk index", appliedDigests.size(), MAX_RETAINED_APPLIED_CHUNKS);
+            ensureEventCapacity();
             long sequence = nextSequence;
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (DataOutputStream out = new DataOutputStream(bytes)) {
@@ -171,6 +189,10 @@ public final class PlacementJournal implements AutoCloseable {
         try {
             AnchorId id = new AnchorId(worldKey, anchor);
             if (completedAnchors.contains(id)) return sequenceOfAnchor(id);
+            ensureAnchorCapacity(id);
+            if (completedAnchors.size() >= MAX_RETAINED_ANCHORS)
+                throw capacityExceeded("completed-anchor index", completedAnchors.size(), MAX_RETAINED_ANCHORS);
+            ensureEventCapacity();
             long sequence = nextSequence;
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (DataOutputStream out = new DataOutputStream(bytes)) {
@@ -290,8 +312,42 @@ public final class PlacementJournal implements AutoCloseable {
     private void indexPlacement(PlacementRecord record) {
         String id = record.key().stableId();
         for (ChunkPos target : record.targetChunks()) {
-            placementsByTarget.computeIfAbsent(target, ignored -> new HashSet<>()).add(id);
+            if (placementsByTarget.computeIfAbsent(target, ignored -> new HashSet<>()).add(id))
+                retainedTargetIndexEntries++;
         }
+    }
+
+    private void ensurePlacementCapacity(PlacementRecord record, long encodedBytes) throws IOException {
+        if (placements.size() >= MAX_RETAINED_PLACEMENTS)
+            throw capacityExceeded("placement index", placements.size(), MAX_RETAINED_PLACEMENTS);
+        if (encodedBytes > MAX_RETAINED_PLACEMENT_BYTES - retainedPlacementBytes)
+            throw capacityExceeded("retained placement payload bytes", retainedPlacementBytes + encodedBytes,
+                    MAX_RETAINED_PLACEMENT_BYTES);
+        if (record.entitySpawns().size() > MAX_RETAINED_ENTITY_UUIDS - entitySpawnOwners.size())
+            throw capacityExceeded("entity UUID ownership index",
+                    entitySpawnOwners.size() + record.entitySpawns().size(), MAX_RETAINED_ENTITY_UUIDS);
+        int targetCount = record.targetChunks().size();
+        if (targetCount > MAX_TARGET_INDEX_ENTRIES - retainedTargetIndexEntries)
+            throw capacityExceeded("placement-to-target index entries",
+                    retainedTargetIndexEntries + targetCount, MAX_TARGET_INDEX_ENTRIES);
+    }
+
+    private void ensureAnchorCapacity(AnchorId id) throws IOException {
+        if (!startedAnchors.contains(id) && startedAnchors.size() >= MAX_RETAINED_ANCHORS)
+            throw capacityExceeded("started-anchor index", startedAnchors.size(), MAX_RETAINED_ANCHORS);
+    }
+
+    private void ensureEventCapacity() throws IOException {
+        if (events.size() >= MAX_RETAINED_EVENTS) compact();
+        if (events.size() >= MAX_RETAINED_EVENTS)
+            throw capacityExceeded("retained journal event history", events.size(), MAX_RETAINED_EVENTS);
+    }
+
+    private static IOException capacityExceeded(String index, long current, long maximum) {
+        return new IOException("WAL retained-index capacity reached for " + index + " (current="
+                + current + ", maximum=" + maximum + "). Generation is paused fail-closed; "
+                + "no committed identity was evicted. Increase the supported disk-backed index capacity "
+                + "before resuming generation.");
     }
     public boolean isAnchorCompleted(String worldKey, ChunkPos anchor) {
         lock.lock(); try { return completedAnchors.contains(new AnchorId(worldKey, anchor)); }
@@ -513,29 +569,41 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private void acceptRecovered(JournalEvent event) throws IOException {
+        if (events.size() >= MAX_RETAINED_EVENTS)
+            throw capacityExceeded("recovered journal event history", events.size(), MAX_RETAINED_EVENTS);
         if (event instanceof JournalEvent.PlacementCommitted p) {
             String id = p.record().key().stableId();
-            PlacementRecord previous = placements.putIfAbsent(id, p.record());
+            PlacementRecord previous = placements.get(id);
             if (previous != null && !sameRecord(previous, p.record()))
                 throw new IOException("Duplicate placement key collision in WAL");
             if (previous == null) {
+                byte[] encoded = encodePlacement(p.sequence(), p.record());
+                ensurePlacementCapacity(p.record(), encoded.length);
                 validateEntitySpawnOwnership(id, p.record());
+                placements.put(id, p.record());
+                retainedPlacementBytes += encoded.length;
                 p.record().entitySpawns().forEach(spawn -> entitySpawnOwners.put(spawn.stableUuid(), id));
                 indexPlacement(p.record());
             }
             placementSequences.putIfAbsent(id, p.sequence());
         } else if (event instanceof JournalEvent.AnchorStarted a) {
             AnchorId id = new AnchorId(a.worldKey(), a.anchor());
+            ensureAnchorCapacity(id);
             startedAnchors.add(id);
             startedAnchorSequences.putIfAbsent(id, a.sequence());
         } else if (event instanceof JournalEvent.AnchorCompleted a) {
             AnchorId id = new AnchorId(a.worldKey(), a.anchor());
+            ensureAnchorCapacity(id);
+            if (!completedAnchors.contains(id) && completedAnchors.size() >= MAX_RETAINED_ANCHORS)
+                throw capacityExceeded("completed-anchor index", completedAnchors.size(), MAX_RETAINED_ANCHORS);
             startedAnchors.add(id);
             startedAnchorSequences.putIfAbsent(id, a.sequence());
             completedAnchors.add(id);
             completedAnchorSequences.putIfAbsent(id, a.sequence());
         } else if (event instanceof JournalEvent.ChunkApplied a) {
             ChunkId id = new ChunkId(a.worldKey(), a.target());
+            if (!appliedDigests.containsKey(id) && appliedDigests.size() >= MAX_RETAINED_APPLIED_CHUNKS)
+                throw capacityExceeded("applied-chunk index", appliedDigests.size(), MAX_RETAINED_APPLIED_CHUNKS);
             appliedDigests.put(id, a.digest());
             appliedSequences.put(id, a.sequence());
         }

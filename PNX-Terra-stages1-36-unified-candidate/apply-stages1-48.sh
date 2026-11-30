@@ -67,6 +67,16 @@ PY
 
 bash "$ROOT/apply-stages1-47.sh" "$@"
 
+# Install the canonical bounded-retention WAL implementation and placement fan-out guard.
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java"
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java"
+
 # Stage 11's synthetic finalization test relies on FakeChunk and mutable LevelDBStorage
 # hooks that do not exist in the pinned production PNX checkout. Do not add that fixture
 # to the real adapter's Gradle test source set; runtime finalization is covered by smoke.

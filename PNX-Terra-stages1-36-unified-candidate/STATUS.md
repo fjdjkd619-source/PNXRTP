@@ -244,3 +244,14 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Kept the two stone-brick sill blocks and verified a clear two-block-high route across the ground floor to the wall-mounted ladder.
 - Stage 50 checks all four doorway cells, both sill blocks and the full interior route. No bounds or placement-count changes.
 - Manifest updated to 0.9.21. This remains source-level geometry evidence; runtime traversal is not yet tested.
+
+
+## R16 WAL retained-index safety policy — 2026-12-01
+
+- Added hard bounded-memory quotas to the authoritative PlacementJournal indexes and placement-to-target fan-out. The implementation never evicts committed placement identities, anchor idempotency records, applied-chunk digests or entity UUID ownership.
+- Event-history pressure triggers checkpoint/compaction first. If compacted authoritative state still reaches a hard quota, writes and recovery fail closed with a diagnostic IOException; no partial commit is published.
+- Limits: 25,000 placements; 64 MiB encoded placement payload; 100,000 anchors; 100,000 applied chunks; 100,000 entity UUID owners; 250,000 target-index entries; 450,000 retained events; 256 target chunks per placement.
+- This is a safe bounded-memory ceiling, not unlimited world capacity. True endless-world retention requires a future disk-backed sharded index with transactional active-partition loading and verified eviction.
+- Stage 48 now installs and byte-compares the canonical WAL and placement record source files into the adapter checkout.
+- R16 full build is configured as compile/package-only: Gradle tests, Stage 50 acceptance and runtime smoke are not run in this workflow. Terra, PNX and adapter Gradle commands retain the -x test exclusion.
+- Build result pending the push-triggered workflow. Release remains blocked pending build and runtime certification.
