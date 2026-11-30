@@ -169,3 +169,7 @@ Terra 6.6.1 source confirms `PADDED_GRID` uses a deterministic cell width of `wi
 ## R15 ancient-city regional approaches — 2026-11-30
 
 The ancient-city district now has four continuous three-wide gravel approach roads extending from the city perimeter to local coordinate ±32. Stage 50 checks all 216 road cells and the expanded bounds. This creates local approaches around each city, not yet inter-settlement regional connectivity. Static audit totals are 28,196 literal placements across thirteen scripts; runtime placement remains unverified.
+
+## Catacomb connector acceptance — 2026-11-30
+
+Stage 50 now validates both internal catacomb chamber connectors: for X = -5 and +5, the volume Z = -1..1 and Y = -1..-6 must contain no explicit block placements. The audit found 36 unobstructed cells across the two passages. This protects the three-chamber route from accidental geometry regressions; runtime placement remains untested.
