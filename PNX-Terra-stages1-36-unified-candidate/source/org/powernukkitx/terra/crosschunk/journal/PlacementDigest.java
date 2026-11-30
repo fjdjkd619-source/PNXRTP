@@ -21,9 +21,8 @@ public final class PlacementDigest {
                 out.writeInt(3);
                 out.writeInt(target.x());
                 out.writeInt(target.z());
-                List<PlacementRecord> ordered = records.stream()
-                        .filter(record -> record.targetChunks().contains(target))
-                        .sorted(Comparator.comparing(record -> record.key().stableId())).toList();
+                List<PlacementRecord> ordered = PlacementProjection.orderedRecords(records).stream()
+                        .filter(record -> record.targetChunks().contains(target)).toList();
                 out.writeInt(ordered.size());
                 for (PlacementRecord record : ordered) {
                     out.writeUTF(record.key().stableId());
