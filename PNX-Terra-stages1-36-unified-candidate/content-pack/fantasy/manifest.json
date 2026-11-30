@@ -202,7 +202,7 @@
       "FANTASY_LAKES",
       "FANTASY_WATER_BRIDGES"
     ],
-    "placement": "Sparse deterministic PADDED_GRID distributors; floating islands use 1024-block cells, ancient cities 3072-block cells; caves remain scoped to cave biomes.",
+    "placement": "Dense deterministic PADDED_GRID distributors: ordinary surface landmarks use 320–640 block active regions with 64–96 block gaps; floating islands use 512/64; ancient-city districts remain deliberately rare at 2048/512. Cave landmarks use 192–384 block regions with 64–96 block gaps.",
     "runtime_status": "Source overlay coverage is enforced by Stage 50; realized biome distribution and physical placement require runtime sampling."
   }
 }
