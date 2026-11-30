@@ -86,6 +86,8 @@ public class PNXServerWorld implements ServerWorld {
 
     public TerraGenerator generatorWrapper() { return generatorWrapper; }
     public Level level() { return level.getLevel(); }
+    /** Number of block writes currently staged in this anchor-local manager. */
+    public int stagedBlockCount() { return level.getBlocks().size(); }
 
     public void apply(IChunk chunk) {
         // The WAL owns cross-chunk writes. This stage-local manager may contain only anchor writes.
