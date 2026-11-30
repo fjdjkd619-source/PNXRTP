@@ -283,6 +283,15 @@ grep -Fq -- "id: EQ_MOUNTAINS" "$TERRA_CONFIG/biomes/abstract/terrain/land/legac
 grep -Fq -- "id: EQ_MULTI_TERRACED_LAND" "$TERRA_CONFIG/biomes/abstract/terrain/land/eq_multi_terraced_land.yml" || {
   echo "Required EQ_MULTI_TERRACED_LAND terrain profile is missing" >&2; exit 1;
 }
+grep -Fq -- "id: EQ_ROCKY" "$TERRA_CONFIG/biomes/abstract/terrain/land/eq_rocky.yml" || {
+  echo "Required EQ_ROCKY terrain profile is missing" >&2; exit 1;
+}
+grep -Fq -- "- UNDERGROUND_WATER_LAKES" "$TERRA_CONFIG/biomes/abstract/base.yml" || {
+  echo "Base underground water lake preprocessor is missing" >&2; exit 1;
+}
+grep -Fq -- "- UNDERGROUND_WATER_STREAMS" "$TERRA_CONFIG/biomes/abstract/base.yml" || {
+  echo "Base underground water stream preprocessor is missing" >&2; exit 1;
+}
 CRYSTAL_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml"
 ANCIENT_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml"
 GROVE_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml"
