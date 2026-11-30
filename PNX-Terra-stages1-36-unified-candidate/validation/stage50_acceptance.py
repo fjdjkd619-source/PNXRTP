@@ -850,10 +850,13 @@ def main() -> None:
     placement_journal_text = placement_journal.read_text(encoding="utf-8")
     entity_journal_test = candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage27EntitySpawnJournalTest.java"
     entity_journal_test_text = entity_journal_test.read_text(encoding="utf-8")
-    require("seenInPlacement.add(spawn.stableUuid())" in placement_journal_text
-            and "Placement contains duplicate entity UUID" in placement_journal_text
-            and "duplicate entity UUID inside one placement accepted" in entity_journal_test_text,
-            "placement WAL must reject duplicate entity UUIDs within a single placement and cover the rejection with a regression test")
+    placement_record = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementRecord.java"
+    placement_record_text = placement_record.read_text(encoding="utf-8")
+    require("seenInPlacement.add(spawn.stableUuid())" in placement_record_text
+            and "Duplicate entity UUID inside one placement" in placement_record_text
+            and "duplicate entity UUID inside one placement accepted" in entity_journal_test_text
+            and "catch (IllegalArgumentException expected)" in entity_journal_test_text,
+            "placement record must reject duplicate entity UUIDs at construction and cover the fail-closed behavior with a regression test")
     chunk_adapter = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXChunkDelegate.java"
     chunk_adapter_text = chunk_adapter.read_text(encoding="utf-8")
     require("world.setBlockState(x, y, z, blockState, physics)" in chunk_adapter_text
