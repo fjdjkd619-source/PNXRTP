@@ -467,9 +467,9 @@ def static_script(script_id: str, files: dict[str, Path], stack=(), schematics=N
         raise AnalysisError("nested call depth cap reached")
     if script_id in stack:
         raise AnalysisError("recursive nested call: " + " -> ".join(stack + (script_id,)))
-    path = files.get(script_id)
+    path = files.get(script_id.casefold())
     if path is None:
-        schematic_path = (schematics or {}).get(script_id)
+        schematic_path = (schematics or {}).get(script_id.casefold())
         if schematic_path is None:
             raise AnalysisError(f"missing TerraScript or Sponge schematic source for {script_id}")
         return static_schematic(script_id, schematic_path)
@@ -531,7 +531,7 @@ def static_script(script_id: str, files: dict[str, Path], stack=(), schematics=N
             else:
                 raise AnalysisError(f"dynamic nested target in {script_id}: {target_expr}")
             for target_value in targets:
-                target = target_value.split(":")[-1]
+                target = target_value.split(":")[-1].casefold()
                 child = static_script(target, files, stack + (script_id,), schematics)
                 offset = point
                 if child.writes.complete():
@@ -821,15 +821,23 @@ def main():
     args = ap.parse_args()
 
     inventory = json.loads(args.inventory.read_text(encoding="utf-8"))
-    script_files = {
-        item["id"]: args.source_root / item["path"]
-        for item in inventory.get("scripts", [])
-        if item.get("id") and item.get("path")
-    }
+    script_files = {}
+    ambiguous_scripts = set()
+    for item in inventory.get("scripts", []):
+        if not item.get("id") or not item.get("path"):
+            continue
+        key = item["id"].casefold()
+        if key in script_files:
+            ambiguous_scripts.add(key)
+        else:
+            script_files[key] = args.source_root / item["path"]
+    for key in ambiguous_scripts:
+        script_files.pop(key, None)
+
     schematic_candidates = {}
     ambiguous_schematics = set()
     for schematic_path in args.source_root.rglob("*.schem"):
-        key = schematic_path.stem
+        key = schematic_path.stem.casefold()
         if key in schematic_candidates:
             ambiguous_schematics.add(key)
         else:
@@ -849,7 +857,9 @@ def main():
     runtime_bounded_reasons = {}
     for sid in roots:
         try:
-            if sid in script_files:
+            if sid.casefold() in ambiguous_scripts:
+                raise AnalysisError("ambiguous case-insensitive TerraScript ID")
+            if sid.casefold() in script_files:
                 p = static_script(sid, script_files, schematics=schematic_candidates)
             elif sid in yaml_defs:
                 p = static_yaml_ore(sid, yaml_defs)
