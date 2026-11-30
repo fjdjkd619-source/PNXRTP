@@ -849,6 +849,11 @@ def main() -> None:
             and "pendingFinalizations.remove(target, prepared)" in runtime_text,
             "prepared target finalization must remain available after save/ack failure and clear only after durable persistence succeeds")
     projection_test_text = (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage33ProjectionDeterminismTest.java").read_text(encoding="utf-8")
+    require("BlockEntity winner is independent of anchor append order" in projection_test_text
+            and "physics duplicates merge deterministically with logical OR" in projection_test_text
+            and "entity spawn intents resolve in stable UUID order" in projection_test_text
+            and "entity spawn order is canonical" in projection_test_text,
+            "all cross-chunk intent families must have deterministic append-order regression coverage")
     projection_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementProjection.java").read_text(encoding="utf-8")
     digest_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementDigest.java").read_text(encoding="utf-8")
     require("stableOrder = new TreeMap<>()" in projection_text
