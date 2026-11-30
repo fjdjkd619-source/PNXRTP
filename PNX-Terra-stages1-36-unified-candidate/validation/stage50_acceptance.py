@@ -94,9 +94,17 @@ def main() -> None:
         require(re.search(rf"(?m)^\s+- {biome_id}: 1$", climate_text) is not None,
                 f"{biome_id}: climate distribution entry missing")
     cave_extrusion = (config / "biome-distribution" / "extrusions" / "add_cave_biomes.yml").read_text(encoding="utf-8")
+    land_caves_match = re.search(
+        r"(?ms)^  - type: REPLACE\n(?:(?!^  - type: REPLACE\n).)*?^    from: LAND_CAVES\n"
+        r"(?:(?!^  - type: REPLACE\n).)*?(?=^  - type: REPLACE\n|\Z)",
+        cave_extrusion,
+    )
+    require(land_caves_match is not None,
+            "pinned LAND_CAVES replacement block is missing or ambiguous")
+    land_caves_block = land_caves_match.group(0)
     for cave_id in ("FANTASY_CRYSTAL_CAVES", "FANTASY_MOSS_GROTTO", "FANTASY_DEEPSLATE_ABYSS"):
-        require(re.search(rf"(?m)^\s+- {cave_id}: 1$", cave_extrusion) is not None,
-                f"{cave_id}: LAND_CAVES extrusion entry missing")
+        require(re.search(rf"(?m)^\s+- {cave_id}: 1$", land_caves_block) is not None,
+                f"{cave_id}: LAND_CAVES extrusion entry missing from LAND_CAVES block")
 
     cave_biome = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_CRYSTAL_CAVES"]).read_text(encoding="utf-8")) or {}
     require({"CAVE", "BASE"}.issubset(set(cave_biome.get("extends", []))),
