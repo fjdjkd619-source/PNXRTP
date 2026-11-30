@@ -510,6 +510,18 @@ def main() -> None:
             }
             require(expected_road_cells.issubset(gravel_cells),
                     "fantasy_ancient_city: four continuous three-wide regional approach roads are incomplete")
+        if structure_id == "fantasy_underground_catacombs":
+            placed_coordinates = set(coordinates)
+            # The three chambers must remain joined by two unobstructed,
+            # three-wide doorways through the full six-block interior height.
+            for doorway_x in (-5, 5):
+                doorway_cells = {
+                    (doorway_x, y, z)
+                    for y in range(-1, -7, -1)
+                    for z in range(-1, 2)
+                }
+                require(not (doorway_cells & placed_coordinates),
+                        f"fantasy_underground_catacombs: chamber connector at x={doorway_x} is obstructed")
         if structure_id == "fantasy_village":
             gravel_cells = {
                 tuple(int(value) for value in match.groups())
