@@ -68,6 +68,22 @@ public final class Stage18FinalizationTest {
             check(failed, "save failure propagates");
             check(!journal.isChunkApplied(world, new ChunkPos(10, -10), failedPrepared.digest()), "save failure withholds acknowledgement");
 
+            FakeChunk erroring = new FakeChunk(new ChunkPos(20, 20));
+            AssertionError intentFailure = new AssertionError("simulated fatal intent failure");
+            erroring.failIntentError = intentFailure;
+            erroring.failRollback = true;
+            boolean fatalIntentPropagated = false;
+            try {
+                coordinator.prepare(new ChunkPos(20, 20), CompletableFuture.completedFuture(null), () -> erroring).join();
+            } catch (java.util.concurrent.CompletionException expected) {
+                fatalIntentPropagated = expected.getCause() == intentFailure;
+            }
+            check(fatalIntentPropagated, "fatal pre-save intent failure propagates without being wrapped");
+            check(erroring.entityRollbackCount == 1 && erroring.blockEntityRollbackCount == 1,
+                    "both staged intent families roll back after a fatal pre-save failure");
+            check(intentFailure.getSuppressed().length == 2,
+                    "rollback failures are suppressed on the original fatal intent failure");
+
             FakeChunk missing = null;
             AtomicInteger missingLookups = new AtomicInteger();
             boolean refused = false;
@@ -106,6 +122,10 @@ public final class Stage18FinalizationTest {
         private int applyCount;
         private int saveCount;
         private boolean failSave;
+        private AssertionError failIntentError;
+        private boolean failRollback;
+        private int entityRollbackCount;
+        private int blockEntityRollbackCount;
         private NavigableMap<PlacementProjection.Position, PlacementProjection.Winner> lastProjection;
         FakeChunk(ChunkPos position) { this.position = position; }
         @Override public ChunkPos position() { return position; }
@@ -114,6 +134,17 @@ public final class Stage18FinalizationTest {
         @Override public boolean isInitiated() { return true; }
         @Override public void applyProjection(NavigableMap<PlacementProjection.Position, PlacementProjection.Winner> projection) {
             applyCount++; lastProjection = projection;
+        }
+        @Override public void applyBlockEntityIntents(NavigableMap<PlacementProjection.Position, PlacementProjection.EntityWinner> intents) {
+            if (failIntentError != null) throw failIntentError;
+        }
+        @Override public void rollbackEntitySpawnIntents() {
+            entityRollbackCount++;
+            if (failRollback) throw new IllegalStateException("simulated entity rollback failure");
+        }
+        @Override public void rollbackBlockEntityIntents() {
+            blockEntityRollbackCount++;
+            if (failRollback) throw new IllegalStateException("simulated block entity rollback failure");
         }
         @Override public void saveDurably() throws IOException {
             saveCount++; if (failSave) throw new IOException("simulated storage failure");
