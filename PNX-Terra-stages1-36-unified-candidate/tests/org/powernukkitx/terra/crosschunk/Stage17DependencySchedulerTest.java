@@ -149,6 +149,24 @@ public final class Stage17DependencySchedulerTest {
             check(ready.isDone(),"empty but successfully populated anchor can complete");
             check(journal.placementsFor(new ChunkPos(0,0)).isEmpty(),"aborted root writes absent from WAL");
         }
+        Path sharedWal=Files.createTempDirectory("pnx-stage17-shared-").resolve("world.wal");
+        try(PlacementJournal journal=new PlacementJournal(sharedWal)){
+            AtomicInteger sharedRequests=new AtomicInteger();
+            CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal,
+                    anchor -> { sharedRequests.incrementAndGet(); return true; });
+            ChunkPos leftTarget=new ChunkPos(0,0);
+            ChunkPos rightTarget=new ChunkPos(1,0);
+            Set<ChunkPos> leftAnchors=CrossChunkDependencyScheduler.expectedAnchors(leftTarget,16,16);
+            Set<ChunkPos> rightAnchors=CrossChunkDependencyScheduler.expectedAnchors(rightTarget,16,16);
+            Set<ChunkPos> union=new HashSet<>(leftAnchors);
+            union.addAll(rightAnchors);
+            scheduler.registerTarget(leftTarget,16,16,true);
+            scheduler.registerTarget(rightTarget,16,16,true);
+            check(sharedRequests.get()==union.size(),
+                    "overlapping target barriers submit each shared source anchor only once");
+            scheduler.close();
+        }
+
         System.out.println("Stage17DependencySchedulerTest: PASS");
     }
     static void check(boolean value,String message){if(!value)throw new AssertionError(message);}
