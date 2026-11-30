@@ -1,6 +1,6 @@
 {
   "pack_id": "pnx-terra-fantasy-overlay",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "base_pack": "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681",
   "terra_runtime": "6.6.1",
   "features": [
@@ -44,7 +44,8 @@
     "ENCHANTED_GROVE_SUBTROPICAL",
     "FANTASY_CRYSTAL_CAVES",
     "FANTASY_CANYONLANDS",
-    "FANTASY_WHISPERING_PLAINS"
+    "FANTASY_WHISPERING_PLAINS",
+    "FANTASY_WHISPERING_VALLEYS"
   ],
   "structure_scope": "All thirteen overlay structures have expanded literal TerraScript geometry; this remains a partial fantasy content pack and is not runtime-certified.",
   "features_note": "Biome-scoped fantasy features use moderated padded-grid spacing; floating-island placement ceiling is defined by the overlay at Y=280.",
@@ -63,7 +64,8 @@
     "ANCIENT_HIGHLANDS_MEDITERRANEAN": "EQ_ROCKY",
     "ENCHANTED_GROVE_SUBTROPICAL": "EQ_MULTI_TERRACED_LAND",
     "FANTASY_CANYONLANDS": "EQ_ROCKY_BUTTES",
-    "FANTASY_WHISPERING_PLAINS": "EQ_FLAT_BUMPY"
+    "FANTASY_WHISPERING_PLAINS": "EQ_FLAT_BUMPY",
+    "FANTASY_WHISPERING_VALLEYS": "EQ_ERODED_MOUNTAINS"
   },
   "hydrology": {
     "surface_rivers": "USE_RIVER is retained on all six surface fantasy biomes; the pinned add_rivers stage resolves these through Terra's river sampler and river biome replacement pipeline.",
@@ -77,7 +79,8 @@
       "CRYSTAL_HIGHLANDS",
       "ANCIENT_HIGHLANDS",
       "ENCHANTED_GROVE",
-      "FANTASY_WHISPERING_PLAINS"
+      "FANTASY_WHISPERING_PLAINS",
+      "FANTASY_WHISPERING_VALLEYS"
     ],
     "mediterranean": [
       "CRYSTAL_HIGHLANDS_MEDITERRANEAN",
@@ -87,7 +90,7 @@
     "subtropical_humid": [
       "ENCHANTED_GROVE_SUBTROPICAL"
     ],
-    "note": "Climate-specific variants inherit the matching pinned Terra temperate environment profiles; dry highland variants are inserted only into dry highland buckets, and the subtropical grove only into temperate lowland buckets. FANTASY_CANYONLANDS uses the pinned EQ_ROCKY_BUTTES terrain sampler and is inserted into the dry temperate highland buckets. FANTASY_WHISPERING_PLAINS uses the pinned EQ_FLAT_BUMPY sampler and is inserted into temperate lowland climate buckets."
+    "note": "Climate-specific variants inherit the matching pinned Terra temperate environment profiles; dry highland variants are inserted only into dry highland buckets, and the subtropical grove only into temperate lowland buckets. FANTASY_CANYONLANDS uses the pinned EQ_ROCKY_BUTTES terrain sampler and is inserted into the dry temperate highland buckets. FANTASY_WHISPERING_PLAINS uses the pinned EQ_FLAT_BUMPY sampler and is inserted into temperate lowland climate buckets. FANTASY_WHISPERING_VALLEYS uses the pinned EQ_ERODED_MOUNTAINS sampler and is inserted into temperate highland climate buckets."
   },
   "cave_biomes": {
     "FANTASY_CRYSTAL_CAVES": {
@@ -134,5 +137,9 @@
   "plains_generation": {
     "FANTASY_WHISPERING_PLAINS": "Open rolling temperate plains using the pinned EQ_FLAT_BUMPY terrain sampler, native tall grass/flower/bush flora, and rare ponds, hamlets, homesteads and water bridges.",
     "runtime_status": "Configuration-level wiring only; realized flatness, vegetation density, biome transitions and structure placement require runtime sampling."
+  },
+  "valley_generation": {
+    "FANTASY_WHISPERING_VALLEYS": "Eroded temperate mountain valleys using the pinned EQ_ERODED_MOUNTAINS terrain sampler, river tagging, native travertine waterfall processors, crystal landforms and sparse hamlet/bridge/ruin landmarks.",
+    "runtime_status": "Configuration-level wiring only; valley profile shape, river incision, waterfall continuity and structure fit require runtime sampling."
   }
 }
