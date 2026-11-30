@@ -331,6 +331,7 @@ if grep -Eq '\[PNX-Terra\].*(ERROR|failed)|Terra population failed|Could not dur
 fi
 
 generation_diagnostic_count="$( (grep -F "[PNX-Terra] Generation diagnostic " "$OUTPUT_DIR/server.log" || true) | wc -l | tr -d ' ')"
+structure_placement_count="$( (grep -F "[PNX-Terra] Structure placement committed " "$OUTPUT_DIR/server.log" || true) | wc -l | tr -d ' ')"
 if grep -Fq "placement skipped (fail-closed)" "$OUTPUT_DIR/server.log"     || grep -Fq "Structure has no usable identifier" "$OUTPUT_DIR/server.log"; then
   echo "A Terra feature root was rejected because its bounds profile or structure ID is missing" >&2
   grep -En "placement skipped \(fail-closed\)|Structure has no usable identifier" "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
@@ -353,6 +354,8 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "feature_stage_execution_observed": true,
   "generation_diagnostic_count": $generation_diagnostic_count,
   "generation_diagnostics_logged": true,
+  "committed_structure_placement_count": $structure_placement_count,
+  "structure_placement_log_observed": true,
   "cross_chunk_targets_durably_persisted": $persisted_targets,
   "script_files_present_in_pack": $structure_count,
   "script_load_errors_observed": false,
