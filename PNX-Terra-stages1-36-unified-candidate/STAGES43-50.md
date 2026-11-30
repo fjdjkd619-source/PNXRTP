@@ -88,7 +88,7 @@ The release gate remains **BLOCKED**. Do not deploy until the exact current comm
 - `PNXServerWorld.beginPlacement` rejects roots without an admitted profile before opening the placement transaction/journal ticket.
 - `BoundsCatalogValidator` rejects wildcard dependencies and unverified fallback evidence in the verified profile set.
 - The pinned audit snapshot records 231 unique feature roots, 44 statically bounded profiles and 187 finite runtime-bounded profiles. Unknown IDs outside that inventory remain deny-all.
-- The 231-root count predates the newly added `FANTASY_UNDERGROUND_CATACOMBS`, `FANTASY_VILLAGES` and `FANTASY_ANCIENT_CITIES` roots. Re-run the inventory and bounds generator after the overlay is applied before treating the catalog as current.
+- The 231-root count predates the four added roots: `FANTASY_UNDERGROUND_CATACOMBS`, `FANTASY_VILLAGES`, `FANTASY_ANCIENT_CITIES` and `FANTASY_LAKES`. Re-run the inventory and bounds generator after the overlay is applied before treating the catalog as current.
 - Runtime-bounded profiles are guarded by finite read/write envelopes and operation budgets; they are not static proofs and do not guarantee successful placement.
 
 Still open: regenerate the catalog for the current thirteen-root fantasy overlay; review any new unmatched/dynamic IDs; validate PNX mappings for the complete current pack; run startup/runtime diagnostics. Stage 48 must not be called fully certified until those steps are complete.
@@ -110,7 +110,7 @@ The current manifest v0.9.10 contains thirteen feature families:
 - Ruined ancient city districts with a stepped central temple and civic ruins.
 - Rare surface ponds with stepped water basins, gravel shores and mossy stone rims.
 
-Nine biome definitions are registered: three original temperate surface biomes, two Mediterranean highland variants, one Mediterranean canyonlands biome, one subtropical grove variant, one rolling temperate plains biome, one eroded mountain-valley biome, and a dedicated fantasy crystal-cave biome. The cave biome inherits Terra's cave/base pipeline, native lush-cave pools and flora, and crystal/crypt/hall/catacomb features. Highland variants retain the pinned Terra river replacement and travertine waterfall feature pipeline.
+Ten biome definitions are registered: three original temperate surface biomes, two Mediterranean highland variants, one Mediterranean canyonlands biome, one subtropical grove variant, one rolling temperate plains biome, one eroded mountain-valley biome, and a dedicated fantasy crystal-cave biome. The cave biome inherits Terra's cave/base pipeline, native lush-cave pools and flora, and crystal/crypt/hall/catacomb features. Highland variants retain the pinned Terra river replacement and travertine waterfall feature pipeline.
 
 Underground landmark locators now require a solid cave-ceiling anchor with open air immediately below and sample twelve candidate heights. The catacomb TerraScript has 2,049 block calls within a local envelope of X ±14, Y -7..0, Z ±9. This is a static source inspection only; TerraScript loading, bounds-catalog inclusion, block compatibility and physical placement have not been tested.
 
