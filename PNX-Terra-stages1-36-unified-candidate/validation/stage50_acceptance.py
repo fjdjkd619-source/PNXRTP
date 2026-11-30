@@ -40,7 +40,7 @@ EXPECTED_BIOMES = {
 }
 EXPECTED_SURFACE_BIOMES = set(EXPECTED_BIOMES) - {"FANTASY_CRYSTAL_CAVES", "FANTASY_MOSS_GROTTO", "FANTASY_DEEPSLATE_ABYSS"}
 EXPECTED_FANTASY_BOUNDS = {
-    "fantasy_ancient_city": (-16, 0, -16, 16, 15, 16),
+    "fantasy_ancient_city": (-32, 0, -32, 32, 15, 32),
     "fantasy_ancient_sanctuary": (-10, -3, -10, 10, 13, 10),
     "fantasy_castle_keep": (-16, 0, -16, 16, 14, 16),
     "fantasy_crystal_cluster": (-7, -7, -7, 7, 7, 7),
@@ -491,6 +491,25 @@ def main() -> None:
         require(literal_bounds == EXPECTED_FANTASY_BOUNDS[structure_id],
                 f"{structure_id}: literal script geometry {literal_bounds} differs from approved bounds "
                 f"{EXPECTED_FANTASY_BOUNDS[structure_id]}")
+        if structure_id == "fantasy_ancient_city":
+            gravel_cells = {
+                tuple(int(value) for value in match.groups())
+                for match in re.finditer(
+                    r'\bblock\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*"minecraft:gravel"\s*\)',
+                    script_text,
+                )
+            }
+            expected_road_cells = {
+                (x, 0, z)
+                for x in range(-1, 2)
+                for z in (*range(15, 33), *range(-32, -14))
+            } | {
+                (x, 0, z)
+                for z in range(-1, 2)
+                for x in (*range(15, 33), *range(-32, -14))
+            }
+            require(expected_road_cells.issubset(gravel_cells),
+                    "fantasy_ancient_city: four continuous three-wide regional approach roads are incomplete")
         if structure_id == "fantasy_village":
             gravel_cells = {
                 tuple(int(value) for value in match.groups())
