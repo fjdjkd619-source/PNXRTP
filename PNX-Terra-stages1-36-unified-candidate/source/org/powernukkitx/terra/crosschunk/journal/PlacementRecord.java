@@ -2,7 +2,7 @@ package org.powernukkitx.terra.crosschunk.journal;
 
 import java.util.*;
 
-/** Immutable root placement transaction. Duplicate coordinates within this placement are last-write-wins. */
+/** Immutable root placement transaction. Block writes are last-write-wins; BlockEntity and entity identities are unique. */
 public record PlacementRecord(PlacementKey key, List<BlockWrite> writes,
                               List<BlockEntityIntent> blockEntities, List<PhysicsIntent> physics,
                               List<EntitySpawnIntent> entitySpawns) {
