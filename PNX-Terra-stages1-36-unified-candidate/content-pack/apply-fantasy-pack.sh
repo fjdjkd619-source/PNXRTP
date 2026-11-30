@@ -212,6 +212,7 @@ for bucket in ("temperate-hot-flat", "temperate-warm-flat", "temperate-cold-flat
     add_to_bucket(bucket, "FANTASY_WHISPERING_PLAINS")
 for bucket in ("temperate-hot", "temperate-warm", "temperate-cold"):
     add_to_bucket(bucket, "ENCHANTED_GROVE")
+for bucket in ("temperate-hot", "temperate-warm"):
     add_to_bucket(bucket, "ENCHANTED_GROVE_SUBTROPICAL")
 
 climates_path.write_text(climates, encoding="utf-8")
