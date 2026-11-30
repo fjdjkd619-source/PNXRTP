@@ -100,20 +100,6 @@ def main() -> None:
         if isinstance(structure_id, str)
     }
 
-    feature_records = {
-        Path(item["path"]).stem: item for item in inventory.get("features", [])
-    }
-    script_records = {
-        item.get("id"): item for item in inventory.get("scripts", [])
-    }
-    catalog_ids = set(re.findall(r'Map\.entry\("([^"]+)", profile\("', catalog))
-    feature_root_ids = {
-        structure_id
-        for feature in inventory.get("features", [])
-        for structure_id in feature.get("structure_ids", [])
-        if isinstance(structure_id, str)
-    }
-
     # Cave landmarks are anchored to a solid ceiling with open cave air beneath.
     for feature_id in CAVE_LANDMARK_FEATURES:
         matches = []
@@ -137,7 +123,6 @@ def main() -> None:
 
     checks = []
     for feature_id, structure_id in EXPECTED.items():
-        feature_path = config / "features" / "fantasy" / (feature_id.lower().removeprefix("fantasy_") + ".yml")
         # Feature filenames use descriptive suffixes; resolve by declared YAML id.
         candidates = sorted((config / "features" / "fantasy").glob("*.yml"))
         matched = []
@@ -177,7 +162,7 @@ def main() -> None:
         })
 
     require(summary.get("static_profiles", 0) >= len(EXPECTED),
-            "fewer than six static bounds profiles were generated")
+            "fewer than the expected fantasy static bounds profiles were generated")
     require(summary.get("yaml_parse_errors", 0) == 0,
             "bounds generator reported YAML definition errors")
     require(summary.get("yaml_static_profiles", 0) == 24,
