@@ -168,3 +168,5 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Audited the catacomb's three-chamber layout. The two partitions at X = -5 and +5 contain three-wide, six-block-high open connectors (18 checked cells each).
 - Added a Stage 50 fail-closed assertion to ensure future script edits cannot silently block either chamber passage.
 - This is an authored-geometry guarantee, not a runtime cave-placement certification. Build, Stage 50 execution and runtime smoke remain deferred.
+
+- Strengthened the catacomb Stage 50 gate: each doorway must remain clear, and its surrounding partition wall must contain all 96 expected block positions. This prevents a false pass if a wall is accidentally removed instead of preserving a doorway.
