@@ -225,3 +225,11 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Stage 50 now requires the generator sampling hook and smoke output contract. No tests, Stage 50 run, build or runtime smoke was executed.
 
 - Follow-up hardening: the smoke script now verifies `land + ocean == columns` and recomputes the reported land percentage within 0.02 percentage points. The biome-provider JSON section explicitly labels itself as biome-only and points to the separate generated-block sample.
+
+
+## Ruined-watchtower access correction — R15
+
+- Replaced 32 unsupported central ladder placements with an 18-rung ladder attached to the inner west tower wall. The ladder uses the explicit east-facing Bedrock state and reaches the upper parapet through the landing/loft floor openings.
+- Stage 50 now checks every ladder rung, its west-side backing block and removal of the former unsupported ladder columns.
+- Watchtower geometry is now 1,065 writes / 1,065 unique coordinates; bounds remain unchanged. Current aggregate: 29,086 writes, 28,531 unique coordinates, 537 repeated coordinates (498 conflicting, 39 identical).
+- Manifest updated to 0.9.20. No tests, Stage 50 acceptance, build or runtime climb test was run.
