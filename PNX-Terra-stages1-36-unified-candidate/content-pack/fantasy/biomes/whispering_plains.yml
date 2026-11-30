@@ -1,0 +1,30 @@
+id: FANTASY_WHISPERING_PLAINS
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_TEMPERATE_OCEANIC
+  - EQ_FLAT_BUMPY
+  - CARVING_LAND
+  - BASE
+color: $biomes/colors.yml:FANTASY_WHISPERING_PLAINS
+
+tags:
+  - LAND_CAVES
+  - USE_RIVER
+
+vanilla: minecraft:plains
+
+palette:
+  - GRASS: $meta.yml:top-y
+  - << meta.yml:palette-underwater
+  - << meta.yml:palette-bottom
+
+features:
+  flora:
+    - TALL_GRASS
+    - WHITE_FLOWER_COVER
+    - BUSH
+  structures:
+    - FANTASY_LAKES
+    - FANTASY_VILLAGES
+    - FANTASY_HOMESTEADS
+    - FANTASY_WATER_BRIDGES
