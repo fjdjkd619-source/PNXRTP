@@ -128,6 +128,57 @@ for entry in "${FANTASY_BIOMES[@]}"; do
   fi
 done
 
+require_features() {
+  local biome_file="$1"
+  shift
+  [[ -s "$biome_file" ]] || {
+    echo "Fantasy biome file is missing: $biome_file" >&2
+    exit 1
+  }
+  local feature
+  for feature in "$@"; do
+    grep -Fq -- "- $feature" "$biome_file" || {
+      echo "Feature $feature is not wired into $biome_file" >&2
+      exit 1
+    }
+  done
+}
+OCEANIC_DIR="$CONFIG_PACK/biomes/land/temperate/oceanic/fantasy"
+MEDITERRANEAN_DIR="$CONFIG_PACK/biomes/land/temperate/mediterranean/fantasy"
+SUBTROPICAL_DIR="$CONFIG_PACK/biomes/land/temperate/subtropical_humid/fantasy"
+CAVE_DIR="$CONFIG_PACK/biomes/cave/fantasy"
+
+require_features "$OCEANIC_DIR/crystal_highlands.yml" \
+  FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES
+require_features "$OCEANIC_DIR/ancient_highlands.yml" \
+  FANTASY_ANCIENT_CITIES FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES
+require_features "$OCEANIC_DIR/whispering_valleys.yml" \
+  FANTASY_LAKES FANTASY_VILLAGES FANTASY_WATER_BRIDGES FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_ANCIENT_SANCTUARIES FANTASY_CRYSTAL_CLUSTERS
+require_features "$OCEANIC_DIR/whispering_plains.yml" \
+  FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_WATER_BRIDGES
+require_features "$OCEANIC_DIR/enchanted_grove.yml" \
+  FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES
+require_features "$MEDITERRANEAN_DIR/crystal_highlands_mediterranean.yml" \
+  FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES
+require_features "$MEDITERRANEAN_DIR/ancient_highlands_mediterranean.yml" \
+  FANTASY_ANCIENT_CITIES FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES
+require_features "$MEDITERRANEAN_DIR/fantasy_canyonlands.yml" \
+  FANTASY_LAKES FANTASY_ANCIENT_CITIES FANTASY_CRYSTAL_CLUSTERS \
+  FANTASY_RUINED_WATCHTOWERS FANTASY_WATER_BRIDGES
+require_features "$SUBTROPICAL_DIR/enchanted_grove_subtropical.yml" \
+  FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES
+require_features "$CAVE_DIR/fantasy_crystal_caves.yml" \
+  FANTASY_CRYSTAL_CLUSTERS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS \
+  FANTASY_UNDERGROUND_CATACOMBS LUSH_CAVE_WATER_POOLS CAVE_GLOW_LICHEN \
+  CAVE_SPORE_BLOSSOMS CAVE_GLOW_BERRIES SMALL_DRIPLEAF_CAVES BIG_DRIPLEAF_CAVES
+
 structure_count="$(find "$CONFIG_PACK/structures/fantasy" -maxdepth 1 -type f -name '*.tesf' | wc -l | tr -d ' ')"
 [[ "$structure_count" -ge "${#STRUCTURE_FILES[@]}" ]] || {
   echo "Expected at least ${#STRUCTURE_FILES[@]} fantasy structure scripts, found $structure_count" >&2
