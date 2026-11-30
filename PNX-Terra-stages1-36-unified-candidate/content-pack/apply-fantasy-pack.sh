@@ -228,15 +228,21 @@ def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
     )
     if stage_index is not None:
         end = stage_index + 1
-        while end < len(lines) and (lines[end].startswith("    ") or not lines[end].strip()):
+        while end < len(lines):
+            line = lines[end]
+            if re.match(r"^  [A-Za-z0-9_-]+:\s*(?:#.*)?(?:\r?\n)?$", line):
+                break
             end += 1
         existing = {
             match.group(1)
             for line in lines[stage_index + 1:end]
-            if (match := re.fullmatch(r"    - ([A-Z0-9_]+)\s*\n?", line))
+            if (match := re.fullmatch(r"    - ([A-Z0-9_]+)\s*\r?\n?", line))
         }
         missing = [feature for feature in feature_ids if feature not in existing]
-        lines[end:end] = [f"    - {feature}\n" for feature in missing]
+        insertion = end
+        while insertion > stage_index + 1 and not lines[insertion - 1].strip():
+            insertion -= 1
+        lines[insertion:insertion] = [f"    - {feature}\n" for feature in missing]
     else:
         features_index = next(
             (i for i, line in enumerate(lines) if line.rstrip("\r\n") == "features:"),
