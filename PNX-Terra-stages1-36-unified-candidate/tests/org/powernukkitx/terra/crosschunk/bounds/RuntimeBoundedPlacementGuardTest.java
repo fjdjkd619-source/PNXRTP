@@ -51,6 +51,21 @@ public final class RuntimeBoundedPlacementGuardTest {
         catch (BoundsViolationException expected) { rejected = true; }
         if (!rejected) throw new AssertionError("runtime guard accepted a write beyond its budget");
 
+        var deferredWriteInspection = new PlacementRuntimeGuard(profile, 0, 0, 0, Bounds3i.QuarterTurn.NONE);
+        deferredWriteInspection.beforeWrite(2, 0, 0);
+        deferredWriteInspection.beforeDeferredWriteInspection(2, 0, 0);
+        var deferredSnapshot = deferredWriteInspection.snapshot();
+        if (deferredSnapshot.state() != PlacementRuntimeGuard.State.OPEN
+                || deferredSnapshot.writes() != 1 || deferredSnapshot.reads() != 0
+                || deferredSnapshot.observedReads() == null) {
+            throw new AssertionError("deferred cross-chunk write inspection must stay bounded without forcing a read");
+        }
+        rejected = false;
+        try { deferredWriteInspection.beforeDeferredWriteInspection(3, 0, 0); }
+        catch (BoundsViolationException expected) { rejected = true; }
+        if (!rejected) throw new AssertionError("deferred write inspection escaped the write envelope");
+        deferredWriteInspection.abort();
+
         var unavailableRead = new PlacementRuntimeGuard(profile, 0, 0, 0, Bounds3i.QuarterTurn.NONE);
         unavailableRead.beforeUnavailableRead(3, 0, 0);
         var unavailableSnapshot = unavailableRead.snapshot();
