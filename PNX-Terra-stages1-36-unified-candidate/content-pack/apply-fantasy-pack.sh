@@ -92,6 +92,8 @@ BIOME_FILES=(
   enchanted_grove_subtropical.yml
   fantasy_canyonlands.yml
   fantasy_crystal_caves.yml
+  fantasy_moss_grotto.yml
+  fantasy_deepslate_abyss.yml
 )
 for file in "${BIOME_FILES[@]}"; do
   [[ -s "$PACK/biomes/$file" ]] || { echo "Missing fantasy biome source: $file" >&2; exit 1; }
@@ -110,8 +112,12 @@ install -m 0644 "$PACK/biomes/enchanted_grove_subtropical.yml" \
   "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml"
 install -m 0644 "$PACK/biomes/fantasy_crystal_caves.yml" \
   "$TERRA_CONFIG/biomes/cave/fantasy/fantasy_crystal_caves.yml"
+install -m 0644 "$PACK/biomes/fantasy_moss_grotto.yml" \
+  "$TERRA_CONFIG/biomes/cave/fantasy/fantasy_moss_grotto.yml"
+install -m 0644 "$PACK/biomes/fantasy_deepslate_abyss.yml" \
+  "$TERRA_CONFIG/biomes/cave/fantasy/fantasy_deepslate_abyss.yml"
 
-# Register the dedicated fantasy cave biome in Terra's native LAND_CAVES extrusion.
+# Register all fantasy cave variants in Terra's native LAND_CAVES extrusion.
 # Keep the upstream cellular sampler and cave-height interval unchanged.
 python3 - "$TERRA_CONFIG/biome-distribution/extrusions/add_cave_biomes.yml" <<'PY'
 from pathlib import Path
@@ -131,19 +137,27 @@ if len(blocks) != 1:
 block = blocks[0].group(0)
 if not re.search(r"(?m)^      - SELF: 6$", block) or not re.search(r"(?m)^      - DRIPSTONE_CAVES: 1$", block):
     raise SystemExit("Pinned LAND_CAVES distribution no longer matches the audited Terra baseline")
-if re.search(r"(?m)^      - FANTASY_CRYSTAL_CAVES:", block):
-    if not re.search(r"(?m)^      - FANTASY_CRYSTAL_CAVES: 1$", block):
-        raise SystemExit("Unexpected fantasy cave weight in LAND_CAVES distribution")
-else:
-    block = re.sub(
-        r"(?m)^(      - DRIPSTONE_CAVES: 1\n)",
-        r"\1      - FANTASY_CRYSTAL_CAVES: 1\n",
+for biome_id in ("FANTASY_CRYSTAL_CAVES", "FANTASY_MOSS_GROTTO", "FANTASY_DEEPSLATE_ABYSS"):
+    match = re.search(rf"(?m)^      - {re.escape(biome_id)}: (\d+)$", block)
+    if match:
+        if match.group(1) != "1":
+            raise SystemExit(f"Unexpected LAND_CAVES weight for {biome_id}: {match.group(1)}")
+        continue
+    anchor = "FANTASY_DEEPSLATE_ABYSS" if "FANTASY_DEEPSLATE_ABYSS" in block else (
+        "FANTASY_MOSS_GROTTO" if "FANTASY_MOSS_GROTTO" in block else
+        "FANTASY_CRYSTAL_CAVES" if "FANTASY_CRYSTAL_CAVES" in block else "DRIPSTONE_CAVES"
+    )
+    block, count = re.subn(
+        rf"(?m)^(      - {re.escape(anchor)}: 1\n)",
+        rf"\1      - {biome_id}: 1\n",
         block,
         count=1,
     )
-    text = text[:blocks[0].start()] + block + text[blocks[0].end():]
-    path.write_text(text, encoding="utf-8")
-print("FANTASY_CRYSTAL_CAVES registered in the native LAND_CAVES cellular distribution")
+    if count != 1:
+        raise SystemExit(f"Could not insert {biome_id} into LAND_CAVES distribution")
+text = text[:blocks[0].start()] + block + text[blocks[0].end():]
+path.write_text(text, encoding="utf-8")
+print("Three fantasy cave variants registered in the native LAND_CAVES cellular distribution")
 PY
 
 # Register biome colors and insert the fantasy biome choices into climate/elevation buckets.
@@ -163,6 +177,8 @@ color_entries = {
     "FANTASY_CANYONLANDS": "0xb36f42",
     "FANTASY_WHISPERING_PLAINS": "0x86a96f",
     "FANTASY_WHISPERING_VALLEYS": "0x5f8f79",
+    "FANTASY_MOSS_GROTTO": "0x4e875b",
+    "FANTASY_DEEPSLATE_ABYSS": "0x403b59",
 }
 for key, value in color_entries.items():
     if not re.search(rf"(?m)^{key}:\s*", colors):
@@ -492,6 +508,28 @@ grep -Fq -- "- FANTASY_UNDERGROUND_HALLS" "$CAVE_BIOME" || {
 grep -Fq -- "- FANTASY_UNDERGROUND_CATACOMBS" "$CAVE_BIOME" || {
   echo "Fantasy crystal cave biome has no catacomb feature" >&2; exit 1;
 }
+MOSS_GROTTO="$TERRA_CONFIG/biomes/cave/fantasy/fantasy_moss_grotto.yml"
+DEEPSLATE_ABYSS="$TERRA_CONFIG/biomes/cave/fantasy/fantasy_deepslate_abyss.yml"
+for cave_variant in "$MOSS_GROTTO" "$DEEPSLATE_ABYSS"; do
+  [[ -s "$cave_variant" ]] || { echo "Fantasy cave variant is missing: $cave_variant" >&2; exit 1; }
+  grep -Fq -- "- CAVE" "$cave_variant" || { echo "Fantasy cave variant must inherit CAVE: $cave_variant" >&2; exit 1; }
+  grep -Fq -- "- BASE" "$cave_variant" || { echo "Fantasy cave variant must inherit BASE: $cave_variant" >&2; exit 1; }
+done
+for cave_id in FANTASY_CRYSTAL_CAVES FANTASY_MOSS_GROTTO FANTASY_DEEPSLATE_ABYSS; do
+  grep -Fq -- "- $cave_id: 1" "$CAVE_EXTRUSION" || {
+    echo "Fantasy cave variant is not registered in LAND_CAVES: $cave_id" >&2; exit 1;
+  }
+done
+for feature in LUSH_CAVE_WATER_POOLS GREAT_AZALEA_TREES MOSS_CARPET CAVE_GLOW_BERRIES CAVE_SPORE_BLOSSOMS; do
+  grep -Fq -- "- $feature" "$MOSS_GROTTO" || {
+    echo "Fantasy moss grotto is missing native lush-cave feature $feature" >&2; exit 1;
+  }
+done
+for feature in FOSSILS TRIAL_RUIN_REMNANTS FANTASY_CRYSTAL_CLUSTERS FANTASY_UNDERGROUND_CATACOMBS; do
+  grep -Fq -- "- $feature" "$DEEPSLATE_ABYSS" || {
+    echo "Fantasy deepslate abyss is missing ancient-cave feature $feature" >&2; exit 1;
+  }
+done
 # Underground landmark locators must select a solid cave ceiling with open air below.
 # This prevents random solid terrain positions from being treated as cave anchors.
 CRYPT_FEATURE="$TERRA_CONFIG/features/fantasy/underground_crypts.yml"
