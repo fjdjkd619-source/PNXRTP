@@ -54,20 +54,20 @@ EXPECTED_FANTASY_BOUNDS = {
     "fantasy_village": (-30, 0, -30, 30, 6, 30),
     "fantasy_water_bridge": (-18, -8, -4, 18, 2, 4),
 }
-EXPECTED_DISTRIBUTOR_WIDTHS = {
-    "FANTASY_ANCIENT_CITIES": 3072,
-    "FANTASY_ANCIENT_SANCTUARIES": 512,
-    "FANTASY_CASTLE_KEEPS": 768,
-    "FANTASY_CRYSTAL_CLUSTERS": 48,
-    "FANTASY_FLOATING_ISLANDS": 768,
-    "FANTASY_HOMESTEADS": 384,
-    "FANTASY_LAKES": 640,
-    "FANTASY_RUINED_WATCHTOWERS": 384,
-    "FANTASY_UNDERGROUND_CRYPTS": 256,
-    "FANTASY_UNDERGROUND_HALLS": 768,
-    "FANTASY_UNDERGROUND_CATACOMBS": 512,
-    "FANTASY_VILLAGES": 640,
-    "FANTASY_WATER_BRIDGES": 512,
+EXPECTED_DISTRIBUTOR_LAYOUTS = {
+    "FANTASY_ANCIENT_CITIES": (3072, 768),
+    "FANTASY_ANCIENT_SANCTUARIES": (512, 128),
+    "FANTASY_CASTLE_KEEPS": (768, 192),
+    "FANTASY_CRYSTAL_CLUSTERS": (48, 20),
+    "FANTASY_FLOATING_ISLANDS": (768, 192),
+    "FANTASY_HOMESTEADS": (384, 128),
+    "FANTASY_LAKES": (640, 160),
+    "FANTASY_RUINED_WATCHTOWERS": (384, 128),
+    "FANTASY_UNDERGROUND_CRYPTS": (256, 96),
+    "FANTASY_UNDERGROUND_HALLS": (768, 192),
+    "FANTASY_UNDERGROUND_CATACOMBS": (512, 128),
+    "FANTASY_VILLAGES": (640, 160),
+    "FANTASY_WATER_BRIDGES": (512, 128),
 }
 CAVE_LANDMARK_FEATURES = {
     "FANTASY_UNDERGROUND_CRYPTS",
@@ -80,17 +80,19 @@ def require(condition: bool, message: str) -> None:
         raise SystemExit("STAGE50 FAIL: " + message)
 
 
-def padded_grid_widths(value) -> list[int]:
-    """Collect PADDED_GRID widths from nested Terra feature distributor trees."""
+def padded_grid_layouts(value) -> list[tuple[int, int]]:
+    """Collect PADDED_GRID width/padding pairs from nested distributor trees."""
     found = []
     if isinstance(value, dict):
-        if value.get("type") == "PADDED_GRID" and isinstance(value.get("width"), int):
-            found.append(value["width"])
+        if value.get("type") == "PADDED_GRID":
+            width, padding = value.get("width"), value.get("padding")
+            if isinstance(width, int) and isinstance(padding, int):
+                found.append((width, padding))
         for child in value.values():
-            found.extend(padded_grid_widths(child))
+            found.extend(padded_grid_layouts(child))
     elif isinstance(value, list):
         for child in value:
-            found.extend(padded_grid_widths(child))
+            found.extend(padded_grid_layouts(child))
     return found
 
 
@@ -424,9 +426,9 @@ def main() -> None:
                     and water_pattern.get("block") == "minecraft:water"
                     and water_pattern.get("offset") == 0,
                     "FANTASY_WATER_BRIDGES: locator must anchor directly on a water block")
-        grid_widths = padded_grid_widths(data.get("distributor", {}))
-        require(EXPECTED_DISTRIBUTOR_WIDTHS[feature_id] in grid_widths,
-                f"{feature_id}: expected PADDED_GRID width {EXPECTED_DISTRIBUTOR_WIDTHS[feature_id]}, found {grid_widths}")
+        grid_layouts = padded_grid_layouts(data.get("distributor", {}))
+        require(EXPECTED_DISTRIBUTOR_LAYOUTS[feature_id] in grid_layouts,
+                f"{feature_id}: expected PADDED_GRID layout {EXPECTED_DISTRIBUTOR_LAYOUTS[feature_id]}, found {grid_layouts}")
         structure_config = data.get("structures")
         require(isinstance(structure_config, dict),
                 f"{feature_id}: structures configuration must be a mapping")
@@ -517,7 +519,7 @@ def main() -> None:
             "literal_bounds": list(literal_bounds),
             "bounds_profile": "static" if static_proof else "runtime-bounded",
             "runtime_guard_required": bounded_fallback,
-            "padded_grid_width": EXPECTED_DISTRIBUTOR_WIDTHS[feature_id],
+            "padded_grid_layout": list(EXPECTED_DISTRIBUTOR_LAYOUTS[feature_id]),
         })
 
     require(summary.get("static_profiles", 0) >= len(EXPECTED),
