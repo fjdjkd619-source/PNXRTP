@@ -172,3 +172,5 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Strengthened the catacomb Stage 50 gate: each doorway must remain clear, and its surrounding partition wall must contain all 96 expected block positions. This prevents a false pass if a wall is accidentally removed instead of preserving a doorway.
 
 - Added a Stage 50 duplicate-coordinate profile for all 13 structure scripts. The four scripts with intentional overlays now have explicit expected counts; the other nine must remain free of duplicate coordinate writes. This catches unexpected geometry collisions without treating known decorative layering as a failure.
+
+- Strengthened the road acceptance gates: Stage 50 now checks the final block-write result at every road coordinate, not merely whether gravel appears somewhere in the script. Static read-back confirms all 216 ancient-city and 132 village road cells finish as gravel.
