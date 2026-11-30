@@ -104,6 +104,15 @@ def main() -> None:
         require("FANTASY_ANCIENT_CITIES" in structure_features,
                 f"{biome_id}: ancient city feature is not wired into the biome")
 
+    canyon_data = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_CANYONLANDS"]).read_text(encoding="utf-8")) or {}
+    require("EQ_ROCKY_BUTTES" in canyon_data.get("extends", []),
+            "FANTASY_CANYONLANDS: pinned EQ_ROCKY_BUTTES terrain inheritance missing")
+    require("USE_RIVER" in canyon_data.get("tags", []),
+            "FANTASY_CANYONLANDS: river integration tag missing")
+    require("BADLANDS_WAVY_STRATA" in (config / "biomes" / "abstract" / "terrain" / "land" / "eq_rocky_buttes.yml").read_text(encoding="utf-8") or
+            "BADLANDS_WAVY_STRATA" in (config / "biomes" / "land" / "dry" / "desert" / "red" / "badlands_buttes.yml").read_text(encoding="utf-8"),
+            "FANTASY_CANYONLANDS: expected pinned badlands strata dependency missing")
+
     script_records = {
         item.get("id"): item for item in inventory.get("scripts", [])
     }
