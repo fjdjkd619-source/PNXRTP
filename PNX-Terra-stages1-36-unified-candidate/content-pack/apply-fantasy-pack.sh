@@ -515,6 +515,26 @@ for cave_feature in "$CRYPT_FEATURE" "$HALL_FEATURE" "$CATACOMB_FEATURE"; do
   }
 done
 
+require_locator_offset() {
+  local feature="$1" pattern_type="$2" offset="$3"
+  awk -v wanted_type="$pattern_type" -v wanted_offset="$offset" '
+    $0 ~ "type: " wanted_type "$" {
+      if (getline && $0 ~ "offset: " wanted_offset "$") found=1
+    }
+    END { exit(found ? 0 : 1) }
+  ' "$feature" || {
+    echo "Underground locator $feature is missing $pattern_type at offset $offset" >&2
+    exit 1
+  }
+}
+# Match the entire vertical chamber footprint: air clearance, then the intended floor.
+for offset in -1 -2 -3 -4 -5; do require_locator_offset "$CRYPT_FEATURE" MATCH_AIR "$offset"; done
+require_locator_offset "$CRYPT_FEATURE" MATCH_SOLID -6
+for offset in -1 -2 -3 -4; do require_locator_offset "$HALL_FEATURE" MATCH_AIR "$offset"; done
+require_locator_offset "$HALL_FEATURE" MATCH_SOLID -5
+for offset in -1 -2 -3 -4 -5 -6; do require_locator_offset "$CATACOMB_FEATURE" MATCH_AIR "$offset"; done
+require_locator_offset "$CATACOMB_FEATURE" MATCH_SOLID -7
+
 # Validate the pinned lush-cave flora and water-pool feature dependencies.
 for feature_file in \
   "$TERRA_CONFIG/features/geological/lush_cave_water_pools.yml" \
