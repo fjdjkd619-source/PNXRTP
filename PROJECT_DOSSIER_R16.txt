@@ -541,3 +541,131 @@ F. Прогресс этапа 1
 Текущая вершина после этого дополнения будет записана проверкой ветки.
 
 КОНЕЦ ДОПОЛНЕНИЯ №4
+
+
+======================================================================
+ДОПОЛНЕНИЕ №5 — ЗАВЕРШЕНИЕ АУДИТА ПУНКТОВ 1–3 И ИТОГОВЫЕ ПРОВЕРКИ
+======================================================================
+
+Дата: 01.12.2026
+Проверенный source/config commit: a7abb37aa9a39568a58854c36b543e0299aa6e53
+R15 остаётся без изменений: 49f97af9611b2759faa83cf43407092a4b5ae330.
+
+A. Результат
+
+Пункты 1–3 завершены и прошли проверки в заявленном объёме:
+1. Java source/tests audit, regression suites и adapter/PNX contract checks.
+2. Patch chain и pinned PNX/Terra/adapter API application.
+3. YAML/Python/Shell/JSON/XML и Terra ConfigPack/manifest/bounds inventory.
+
+Production release не открыт. Полный modified-source Gradle build, финальные JAR и live server certification не выполнялись и остаются отдельными задачами.
+
+B. GitHub Actions — PASS
+
+- Core validation: https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46536034230 — SUCCESS.
+- Stage 1–47 exact patch validation: https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46536034220 — SUCCESS.
+- Stage 1–48 patch validation + Stage 50 static acceptance: https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46536034166 — SUCCESS.
+
+Core validation:
+- 25 Java 21 regression suites PASS.
+- PNX delegate, BlockEntity NBT/applier, staged sign/spawner/container, runtime journal and entity-spawn contract checks PASS.
+- Stage 35/36 exact-source API verification and lifecycle ordering PASS.
+- Stage 37–42 WAL baseline patch replay, clean diff and integrated symbol parity PASS.
+
+Stage 50 static acceptance:
+- 21 TerraScript interval tests PASS.
+- 4 Sponge schematic tests PASS.
+- Java core and adapter/PNX contract suites PASS.
+- Stage 50 result status PASS.
+- This is static/source/config acceptance, not live server generation.
+
+C. Строгая проверка входных файлов
+
+`R16_INPUT_VALIDATION=PASS yaml=31 json=2 python=8 toml=0 xml=1 runner_patch_refs=32 manifest=0.9.21 features=13 structures=13 biomes=12`
+
+- 26 shell scripts passed `bash -n`.
+- All 36 patch files passed `git apply --stat`.
+- Stage 1–48 patch chain applies to clean pinned PNX, Terra 6.6.1 and adapter checkouts.
+- Fantasy manifest 0.9.21: 13 feature roots, 13 structure scripts, 12 biome definitions.
+
+D. ConfigPack inventory and bounds catalog
+
+- 235 unique upstream feature roots; 235 profiles generated.
+- 118 static profiles, 117 finite runtime-bounded profiles, 24 YAML static profiles.
+- 0 unverified deny-all profiles.
+- 0 unmatched feature roots, 0 unresolved feature YAML, 0 duplicate script IDs, 0 unresolved meta references.
+- 602 literal block-state strings; 0 block identifier mismatches; 0 unmatched PNX property variants; 0 dynamic unknown block identifiers.
+- 0 unresolved dynamic block expressions in the custom fantasy overlay.
+- The inherited upstream ConfigPack has 206 dynamic block expressions not statically resolved by this analyzer. These use known identifiers and are covered by finite runtime-bounded profiles; those profiles are not static proofs.
+- 25 Sponge schematics audited; 0 schematic parse errors.
+
+E. Errors found and corrected
+
+1. Repaired malformed hunk counts in both Stage 36 PNX deferred-entity and adapter lifecycle patches.
+2. Added missing `java.util.Comparator` import in `PlacementDigest`.
+3. Reworked Stage15 bounds guard test to use explicit fixture bounds instead of assuming generated Origen profiles are checked in.
+4. Fixed Terra/PNX `BlockState` name collision in delegate contract fixture.
+5. Corrected entity activation/publication semantics in the entity-spawn contract stub to match PNX post-save activation.
+6. Reordered Stage 48 workflow: migrate/apply content → inventory → generate/install bounds catalog → apply source patch chain → Stage 50 static acceptance.
+7. Added full Git history to Stage 48 candidate checkout so Stage 37–42 exact baseline replay can resolve its pinned commit.
+8. Corrected fantasy watchtower ladder state to PNX registry state `minecraft:ladder[waterlogged=false,facing=east]`; Stage 50 assertion updated.
+9. Fixed biome feature installer handling of files without trailing newline and whitespace-only blank lines.
+10. Separated unresolved dynamic expressions in inherited upstream ConfigPack from the strict zero-dynamic requirement for the authored fantasy overlay.
+11. Corrected stale Stage 50 source assertions for layer digest encoding and duplicate UUID guard.
+12. Retargeted Stage 50 workflow self-checks to the R16 workflow path.
+13. Added strict R16 project input validator and push-triggered R16 core/Stage47/Stage48 validation workflows.
+14. Updated README, Stage 43–50 status and STATUS.md to the verified R16 state.
+
+F. Remaining blockers
+
+- Full modified-source Gradle build of PNX, Terra and adapter not run.
+- No integrated/final JAR or release checksum inventory.
+- No live PNX world creation/generation, default-world TerraGenerator attachment proof, save/reload, restart/replay or long-soak runtime certification.
+- Stage 49 remains a partial authored content slice, not the full requested medieval/fantasy master catalogue.
+- 117 profiles use finite runtime bounds rather than static proofs.
+- PlacementJournal compaction reduces event history, but retained placement/sequence/UUID ownership indexes still need bounded-retention or disk-backed policy for an effectively endless world.
+
+Release gate remains BLOCKED; do not deploy.
+
+G. Commit ledger since Addendum №4
+
+- `1b6cc8d89a48a1797a02a361c008f63cb55d1138` — Add strict R16 project input validator
+- `a192c77b97cfe258ad19a2254bbc601dde001a35` — Cover dynamic patch path references in R16 input validator
+- `3b13020ffe48da45011760e23dac956c9c4e524f` — Enable R16 validation on push and strengthen r16-core-validation.yml
+- `105cc45ea1541e4676638f7b5e843f813fab7096` — Enable R16 validation on push and strengthen r16-stage47-patch-check.yml
+- `7449274555fe6921074f5929ef5c4ef9f3cda240` — Enable R16 validation on push and strengthen r16-stage48-patch-check.yml
+- `1b8d91d4a95c5d50a00c2efa6e7f9ea74615feac` — Repair malformed Stage 36 deferred-entity patch hunk
+- `3ca61750f96f486674228f2680b136a4eca9964e` — Map fantasy biome IDs to their canonical file names
+- `7b83617100371722682d5a27e5fdef46994976c7` — Align candidate README with R16 and fantasy manifest 0.9.21
+- `4df8ec8a5b85386338e382421383a45b33c2a405` — Align Stage 43-50 current snapshot with R16 manifest 0.9.21
+- `4165b7d5f7164c56c69fd027c3a6e74a6642054e` — Rerun R16 validation after audit fixes: r16-core-validation.yml
+- `dad43c17a1f2de6bc3c4f4ffd2237d2d355b1f81` — Rerun R16 validation after audit fixes: r16-stage47-patch-check.yml
+- `50353c68fab21b4417036ed9e352e075cfda92fc` — Rerun R16 validation after audit fixes: r16-stage48-patch-check.yml
+- `2a7488ad4d218779dbe727a1ba79a8221d7d6bad` — Repair malformed Stage 36 lifecycle patch hunk
+- `59c50f9f6897f05fc2477abb369095c63d385376` — Rerun R16 patch and input validation after both Stage 36 fixes
+- `826e05886c77da381f92a3738954606217b8a8e7` — Rerun R16 patch and input validation after both Stage 36 fixes
+- `cffe189f93fd959468b354928ce1b5a650f23d52` — Rerun R16 patch and input validation after both Stage 36 fixes
+- `d83087bdbb0f1bc42e5c90385614242da5497dc4` — Fix missing Comparator import in placement digest
+- `ba194e7b8b41963171b7a14e19931b904b3730b5` — Generate and install bounds catalog before applying Stage 48
+- `b315b02b00620193dce05355ac5120828fb3d3ad` — Decouple bounds guard contract tests from generated Origen catalog
+- `4097fdcd76fa1778c764c9ce546afc07722c78eb` — Use PNX-registered ladder state in fantasy watchtower
+- `2a4477ee9e0cf1658daec6e0b72bf75f6d9df9b2` — Align Stage 50 watchtower ladder assertion with PNX registry state
+- `c0acb31b83e87fe99a79db2065997e9c0e4801a9` — Fix Terra/PNX BlockState type collision in delegate contract fixture
+- `22d3e13bc563f503c2d748f24e4ed997d7814d07` — Separate fantasy dynamic block audit from inherited upstream scripts
+- `d85064e1d2b803b8747458e5c9b3b8f81542ffef` — Gate fantasy scripts separately from inherited dynamic TerraScript helpers
+- `5483ab774c86e511e1d297a03d9860e7186348eb` — Run Stage 50 static acceptance in R16 source and ConfigPack validation
+- `a6a5df4466a0962751be31e830e3ba35ed1bf75f` — Align entity contract stub with PNX post-save activation and publication
+- `d5d6ac5d50d89504a77fe4122690cf4308902fd9` — Preserve YAML line boundary when wiring features into upstream biomes
+- `24e1bd18ee770e698cf375bb477470fa506daf90` — Correct newline escaping in worldwide biome feature installer
+- `47831d4ddcf81b6751b99c0d7c1d22d053e19ef1` — Normalize whitespace-only lines when wiring biome feature lists
+- `33715bd8c90c1cc573d12c6a8490d0e053e60cf5` — Fix newline literal escaping in biome whitespace normalizer
+- `f4f762a0a5732a62fe1368eb0cc3fafe5437c65b` — Correct Stage 50 Bedrock layer digest source assertion
+- `516d9b9ff5bf897386554e87907f31fcb6b1559e` — Align Stage 50 duplicate UUID assertion with PlacementRecord implementation
+- `9d44bad51a2b2c3a9fd1636186209fb3a591e058` — Retarget Stage 50 workflow self-checks to R16
+- `a7abb37aa9a39568a58854c36b543e0299aa6e53` — Fetch R16 history for Stage 37-42 baseline replay in Stage 50 acceptance
+- `c344f6c98b91b52a915e881feb8f9d57f87c866e` — Add completed R16 audit report for items 1-3
+- `2c15471c63b26edfc589ac5e56babc09b8622bfc` — Update R16 README with verified audit and current release limits
+- `2e8bcaa4a130324c5df88e5c4b42bca0672a2339` — Update R16 Stage 43-50 status and verification policy
+- `b8172097b384a8092ae71265c40bafacb556c4a3` — Replace stale R15 status with verified R16 audit and release blockers
+
+КОНЕЦ ДОПОЛНЕНИЯ №5
