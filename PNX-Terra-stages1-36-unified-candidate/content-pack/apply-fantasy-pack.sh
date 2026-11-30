@@ -573,6 +573,8 @@ done
 for feature in FANTASY_LAKES FANTASY_VILLAGES FANTASY_WATER_BRIDGES FANTASY_RUINED_WATCHTOWERS FANTASY_ANCIENT_SANCTUARIES FANTASY_CRYSTAL_CLUSTERS; do
   grep -Fq -- "- $feature" "$VALLEYS_BIOME" || { echo "Missing $feature in Whispering Valleys" >&2; exit 1; }
 done
+grep -Fq -- "- TRAVERTINE_WATER" "$VALLEYS_BIOME" || { echo "Missing valley waterfall water preprocessor" >&2; exit 1; }
+grep -Fq -- "- TRAVERTINE_WATERFALLS" "$VALLEYS_BIOME" || { echo "Missing valley waterfall postprocessor" >&2; exit 1; }
 for feature in FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_WATER_BRIDGES; do
   grep -Fq -- "- $feature" "$PLAINS_BIOME" || { echo "Missing $feature in Whispering Plains" >&2; exit 1; }
 done
