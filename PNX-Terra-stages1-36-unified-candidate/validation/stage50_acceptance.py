@@ -829,6 +829,15 @@ def main() -> None:
     require("Structure placement committed" in placement_text
             and "committed_structure_placement_count" in smoke_text,
             "runtime smoke must report successfully committed Terra structures")
+    setup_cleanup = (
+        "try {\\n            journalTicket = anchorSession == null ? null : anchorSession.beginPlacement();",
+        "journalTicket.abort();",
+        "guard.abort();",
+        "guardScope.close();",
+        "throw setupFailure;",
+    )
+    require(all(fragment in placement_text for fragment in setup_cleanup),
+            "root placement setup failure must abort its ticket, abort the guard, and restore the thread-local scope")
     chunk_adapter = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXChunkDelegate.java"
     chunk_adapter_text = chunk_adapter.read_text(encoding="utf-8")
     require("world.setBlockState(x, y, z, blockState, physics)" in chunk_adapter_text
