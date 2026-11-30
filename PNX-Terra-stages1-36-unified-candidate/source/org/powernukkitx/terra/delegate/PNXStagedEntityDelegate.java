@@ -53,8 +53,9 @@ final class PNXStagedEntityDelegate implements Entity {
     private static void validatePosition(double x, double y, double z) {
         if (!Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(z)
                 || x < Integer.MIN_VALUE || x > Integer.MAX_VALUE
+                || y < Integer.MIN_VALUE || y > Integer.MAX_VALUE
                 || z < Integer.MIN_VALUE || z > Integer.MAX_VALUE) {
-            throw new IllegalArgumentException("Staged entity coordinates must be finite and horizontally representable");
+            throw new IllegalArgumentException("Staged entity coordinates must be finite and representable by block coordinates");
         }
     }
 
