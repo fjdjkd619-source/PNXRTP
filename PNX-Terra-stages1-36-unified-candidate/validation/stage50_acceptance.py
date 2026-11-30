@@ -19,13 +19,23 @@ EXPECTED = {
     "FANTASY_ANCIENT_SANCTUARIES": "fantasy_ancient_sanctuary",
     "FANTASY_WATER_BRIDGES": "fantasy_water_bridge",
     "FANTASY_UNDERGROUND_HALLS": "fantasy_underground_hall",
+    "FANTASY_UNDERGROUND_CATACOMBS": "fantasy_underground_catacombs",
 }
 EXPECTED_BIOMES = {
-    "CRYSTAL_HIGHLANDS": "crystal_highlands.yml",
-    "ENCHANTED_GROVE": "enchanted_grove.yml",
-    "ANCIENT_HIGHLANDS": "ancient_highlands.yml",
+    "CRYSTAL_HIGHLANDS": "biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml",
+    "ENCHANTED_GROVE": "biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml",
+    "ANCIENT_HIGHLANDS": "biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml",
+    "CRYSTAL_HIGHLANDS_MEDITERRANEAN": "biomes/land/temperate/mediterranean/fantasy/crystal_highlands_mediterranean.yml",
+    "ANCIENT_HIGHLANDS_MEDITERRANEAN": "biomes/land/temperate/mediterranean/fantasy/ancient_highlands_mediterranean.yml",
+    "ENCHANTED_GROVE_SUBTROPICAL": "biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml",
+    "FANTASY_CRYSTAL_CAVES": "biomes/cave/fantasy/fantasy_crystal_caves.yml",
 }
-
+EXPECTED_SURFACE_BIOMES = set(EXPECTED_BIOMES) - {"FANTASY_CRYSTAL_CAVES"}
+CAVE_LANDMARK_FEATURES = {
+    "FANTASY_UNDERGROUND_CRYPTS",
+    "FANTASY_UNDERGROUND_HALLS",
+    "FANTASY_UNDERGROUND_CATACOMBS",
+}
 
 def require(condition: bool, message: str) -> None:
     if not condition:
@@ -53,14 +63,14 @@ def main() -> None:
     require(manifest.get("status") == "partial-stage49-content-slice",
             "manifest status unexpectedly claims a complete content pack")
     require(set(manifest.get("features", [])) == set(EXPECTED),
-            "manifest feature inventory differs from the six implemented features")
+            "manifest feature inventory differs from the implemented fantasy feature roots")
     require(set(manifest.get("structures", [])) == set(EXPECTED.values()),
-            "manifest structure inventory differs from the six implemented structures")
+            "manifest structure inventory differs from the implemented fantasy structures")
 
     require(set(manifest.get("biomes", [])) == set(EXPECTED_BIOMES),
             "manifest fantasy biome inventory differs from the overlay")
-    for biome_id, filename in EXPECTED_BIOMES.items():
-        biome_path = config / "biomes" / "land" / "temperate" / "oceanic" / "fantasy" / filename
+    for biome_id, relative_path in EXPECTED_BIOMES.items():
+        biome_path = config / relative_path
         require(biome_path.is_file(), f"{biome_id}: biome config missing")
         biome_data = yaml.safe_load(biome_path.read_text(encoding="utf-8")) or {}
         require(biome_data.get("id") == biome_id and biome_data.get("type") == "BIOME",
@@ -72,8 +82,23 @@ def main() -> None:
     for biome_id in EXPECTED_BIOMES:
         require(re.search(rf"(?m)^{biome_id}:\s*0x[0-9a-fA-F]+$", colors_text) is not None,
                 f"{biome_id}: color palette entry missing")
+    for biome_id in EXPECTED_SURFACE_BIOMES:
         require(re.search(rf"(?m)^\s+- {biome_id}: 1$", climate_text) is not None,
                 f"{biome_id}: climate distribution entry missing")
+    cave_extrusion = (config / "biome-distribution" / "extrusions" / "add_cave_biomes.yml").read_text(encoding="utf-8")
+    require(re.search(r"(?m)^\s+- FANTASY_CRYSTAL_CAVES: 1$", cave_extrusion) is not None,
+            "FANTASY_CRYSTAL_CAVES: LAND_CAVES extrusion entry missing")
+
+    script_records = {
+        item.get("id"): item for item in inventory.get("scripts", [])
+    }
+    catalog_ids = set(re.findall(r'Map\.entry\("([^"]+)", profile\("', catalog))
+    feature_root_ids = {
+        structure_id
+        for feature in inventory.get("features", [])
+        for structure_id in feature.get("structure_ids", [])
+        if isinstance(structure_id, str)
+    }
 
     feature_records = {
         Path(item["path"]).stem: item for item in inventory.get("features", [])
@@ -88,6 +113,27 @@ def main() -> None:
         for structure_id in feature.get("structure_ids", [])
         if isinstance(structure_id, str)
     }
+
+    # Cave landmarks are anchored to a solid ceiling with open cave air beneath.
+    for feature_id in CAVE_LANDMARK_FEATURES:
+        matches = []
+        for feature_path in sorted((config / "features" / "fantasy").glob("*.yml")):
+            feature_data = yaml.safe_load(feature_path.read_text(encoding="utf-8")) or {}
+            if feature_data.get("id") == feature_id:
+                matches.append(feature_data)
+        require(len(matches) == 1, f"{feature_id}: expected exactly one cave landmark feature")
+        locator = matches[0].get("locator", {})
+        locators = locator.get("locators", []) if isinstance(locator, dict) else []
+        random_locator = next((item for item in locators if item.get("type") == "RANDOM"), {})
+        pattern_locator = next((item for item in locators if item.get("type") == "PATTERN"), {})
+        pattern = pattern_locator.get("pattern", {}) if isinstance(pattern_locator, dict) else {}
+        patterns = pattern.get("patterns", []) if isinstance(pattern, dict) else []
+        require(random_locator.get("amount") == 12,
+                f"{feature_id}: must sample twelve candidate cave heights")
+        require(any(item.get("type") == "MATCH_SOLID" and item.get("offset") == 0 for item in patterns),
+                f"{feature_id}: solid ceiling anchor missing")
+        require(any(item.get("type") == "MATCH_AIR" and item.get("offset") == -1 for item in patterns),
+                f"{feature_id}: open cave clearance below anchor missing")
 
     checks = []
     for feature_id, structure_id in EXPECTED.items():
