@@ -21,7 +21,16 @@ public record PlacementRecord(PlacementKey key, List<BlockWrite> writes,
         for (EntitySpawnIntent spawn : entitySpawns) {
             if (!spawnIds.add(spawn.stableUuid())) throw new IllegalArgumentException("Duplicate entity UUID inside one placement: " + spawn.stableUuid());
         }
+        Set<BlockEntityPosition> blockEntityPositions = new HashSet<>();
+        for (BlockEntityIntent entity : blockEntities) {
+            if (!blockEntityPositions.add(new BlockEntityPosition(entity.x(), entity.y(), entity.z()))) {
+                throw new IllegalArgumentException("Duplicate BlockEntity coordinate inside one placement: "
+                        + entity.x() + "," + entity.y() + "," + entity.z());
+            }
+        }
     }
+    private record BlockEntityPosition(int x, int y, int z) { }
+
     public Set<ChunkPos> targetChunks() {
         TreeSet<ChunkPos> result = new TreeSet<>();
         writes.forEach(w -> result.add(w.chunk())); blockEntities.forEach(e -> result.add(e.chunk())); physics.forEach(p -> result.add(p.chunk())); entitySpawns.forEach(e -> result.add(e.chunk()));
