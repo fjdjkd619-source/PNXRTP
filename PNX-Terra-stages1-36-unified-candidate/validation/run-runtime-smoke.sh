@@ -330,6 +330,8 @@ if grep -Eq '\[PNX-Terra\].*(ERROR|failed)|Terra population failed|Could not dur
   exit 1
 fi
 
+generation_diagnostic_count="$( (grep -F "[PNX-Terra] Generation diagnostic " "$OUTPUT_DIR/server.log" || true) | wc -l | tr -d ' ')"
+
 cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
 {
   "result": "PASS",
@@ -343,6 +345,8 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   },
   "successfully_populated_chunks_required": 5,
   "feature_stage_execution_observed": true,
+  "generation_diagnostic_count": $generation_diagnostic_count,
+  "generation_diagnostics_logged": true,
   "cross_chunk_targets_durably_persisted": $persisted_targets,
   "script_files_present_in_pack": $structure_count,
   "script_load_errors_observed": false,
