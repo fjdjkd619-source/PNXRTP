@@ -54,6 +54,13 @@ EXPECTED_FANTASY_BOUNDS = {
     "fantasy_village": (-30, 0, -30, 30, 6, 30),
     "fantasy_water_bridge": (-18, -8, -4, 18, 2, 4),
 }
+EXPECTED_OVERLAP_COUNTS = {
+    # (duplicate coordinates, conflicting block IDs, identical repeated writes)
+    "fantasy_ancient_city": (313, 313, 0),
+    "fantasy_lake": (8, 8, 0),
+    "fantasy_underground_catacombs": (42, 17, 25),
+    "fantasy_village": (174, 165, 9),
+}
 EXPECTED_DISTRIBUTOR_LAYOUTS = {
     "FANTASY_ANCIENT_CITIES": (3072, 768),
     "FANTASY_ANCIENT_SANCTUARIES": (512, 128),
@@ -480,6 +487,21 @@ def main() -> None:
         require(all_block_calls > 0 and len(literal_blocks) == all_block_calls,
                 f"{structure_id}: every block() coordinate must remain statically literal for the approved proof")
         coordinates = [tuple(int(value) for value in match) for match in literal_blocks]
+        writes_by_coordinate: dict[tuple[int, int, int], list[str]] = {}
+        for match in re.finditer(
+            r'\bblock\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*"([^"]+)"\s*\)',
+            script_text,
+        ):
+            coordinate = tuple(int(value) for value in match.groups()[:3])
+            writes_by_coordinate.setdefault(coordinate, []).append(match.group(4))
+        duplicate_coordinates = [writes for writes in writes_by_coordinate.values() if len(writes) > 1]
+        conflicting_duplicates = sum(1 for writes in duplicate_coordinates if len(set(writes)) > 1)
+        identical_duplicates = len(duplicate_coordinates) - conflicting_duplicates
+        expected_overlaps = EXPECTED_OVERLAP_COUNTS.get(structure_id, (0, 0, 0))
+        actual_overlaps = (len(duplicate_coordinates), conflicting_duplicates, identical_duplicates)
+        require(actual_overlaps == expected_overlaps,
+                f"{structure_id}: duplicate-write profile {actual_overlaps} differs from approved "
+                f"overlap profile {expected_overlaps}")
         literal_bounds = (
             min(point[0] for point in coordinates),
             min(point[1] for point in coordinates),
@@ -554,6 +576,10 @@ def main() -> None:
             "feature_file": path.relative_to(config).as_posix(),
             "script_file": script_path.relative_to(config).as_posix(),
             "literal_block_calls": len(literal_blocks),
+            "unique_block_coordinates": len(writes_by_coordinate),
+            "duplicate_coordinates": len(duplicate_coordinates),
+            "conflicting_duplicate_coordinates": conflicting_duplicates,
+            "identical_duplicate_coordinates": identical_duplicates,
             "literal_bounds": list(literal_bounds),
             "bounds_profile": "static" if static_proof else "runtime-bounded",
             "runtime_guard_required": bounded_fallback,
