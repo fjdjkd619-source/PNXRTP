@@ -1,6 +1,9 @@
 name: R15 Stage 50 acceptance suite
 
 on:
+  push:
+    branches:
+      - R15
   workflow_dispatch:
 
 concurrency:
