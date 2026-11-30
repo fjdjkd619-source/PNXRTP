@@ -99,6 +99,27 @@ while (( SECONDS < deadline )); do
   sleep 2
 done
 
+# Population is not the end of the generation transaction: cross-chunk WAL
+# projections must be applied and the target chunk durably persisted afterwards.
+persist_deadline=$((SECONDS + 180))
+persisted_targets=0
+while (( SECONDS < persist_deadline )); do
+  persisted_targets="$(grep -F "[PNX-Terra] Cross-chunk target persisted chunk=" "$OUTPUT_DIR/server.log" \
+    | sed 's/.*chunk=//' | sort -u | wc -l | tr -d ' ')"
+  if (( persisted_targets >= 5 )); then break; fi
+  if ! kill -0 "$PID" 2>/dev/null; then
+    echo "PNX server exited before five cross-chunk targets were durably persisted" >&2
+    tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
+    exit 1
+  fi
+  sleep 2
+done
+if (( persisted_targets < 5 )); then
+  echo "Timed out waiting for five durably persisted cross-chunk targets; observed $persisted_targets" >&2
+  tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+fi
+
 if grep -Fq "Can't find block mapping for" "$OUTPUT_DIR/server.log"; then
   echo "Terra schematic palette contains block states that PNX cannot map; AIR substitution is not accepted" >&2
   grep -Fn "Can't find block mapping for" "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
@@ -144,6 +165,7 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "default_world_attached": true,
   "successfully_populated_chunks_required": 5,
   "feature_stage_execution_observed": true,
+  "cross_chunk_targets_durably_persisted": $persisted_targets,
   "all_custom_terrascript_files_loaded": true,
   "structure_validation": "all nine bounded scripts are parser-safe static placement programs; runtime log contains no TerraScript load errors",
   "fantasy_feature_definitions_wired": ${#FEATURES[@]},
