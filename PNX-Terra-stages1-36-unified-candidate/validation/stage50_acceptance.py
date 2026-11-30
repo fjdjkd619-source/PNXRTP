@@ -852,9 +852,9 @@ def main() -> None:
     bounds_generator = candidate / "tools" / "generate_bounds_profiles.py"
     require(bounds_generator.is_file(), "Origen bounds generator is missing")
     bounds_generator_text = bounds_generator.read_text(encoding="utf-8")
-    require('ap.add_argument("--minimum-roots", type=int, default=200' in bounds_generator_text
+    require('ap.add_argument("--minimum-roots", type=int, default=228' in bounds_generator_text
             and "expected at least {args.minimum_roots}" in bounds_generator_text,
-            "Origen bounds generation must reject incomplete post-overlay inventories below 200 roots")
+            "Origen bounds generation must reject incomplete post-overlay inventories below 228 roots")
     for required_root in (
         "fantasy_ancient_city", "fantasy_ancient_sanctuary", "fantasy_castle_keep",
         "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
@@ -864,7 +864,7 @@ def main() -> None:
     ):
         require(required_root in bounds_generator_text,
                 f"Origen bounds generator static-root gate is missing {required_root}")
-    require("--minimum-roots 200" in (candidate.parent / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8"),
+    require("--minimum-roots 228" in (candidate.parent / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8"),
             "R15 build workflow must pass the 200-root inventory floor to bounds generation")
     for biome_file in (
         "crystal_highlands.yml", "enchanted_grove.yml", "ancient_highlands.yml",
@@ -875,7 +875,7 @@ def main() -> None:
     ):
         require(f'"{biome_file}"' in fantasy_installer_text,
                 f"fantasy installer SHA-256 manifest is missing biome {biome_file}")
-    require(catalog_ids == feature_root_ids,
+    require(len(feature_root_ids) >= 228,\n            f"post-overlay inventory contains only {len(feature_root_ids)} feature roots; all 228 are required")\n    require(summary.get("feature_roots", 0) >= 228 and summary.get("profiles_generated", 0) >= 228,\n            "bounds generator did not produce profiles for all 228 Terra structure roots")\n    require(catalog_ids == feature_root_ids,
             f"catalog coverage mismatch: missing={sorted(feature_root_ids-catalog_ids)[:12]}, "
             f"extra={sorted(catalog_ids-feature_root_ids)[:12]}")
     require("RUNTIME_BOUNDED_FALLBACK" in catalog,
