@@ -834,6 +834,13 @@ def main() -> None:
             and "failure.addSuppressed(cleanupFailure)" in populate_stage
             and "if (failure instanceof Error error) throw error;" in populate_stage,
             "PopulateStage must close its anchor session for every failure type without masking the original failure")
+    runtime_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "runtime" / "PnxGenerationJournalRuntime.java").read_text(encoding="utf-8")
+    finalizer_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "finalize" / "PnxCrossChunkFinalizer.java").read_text(encoding="utf-8")
+    require("getPendingFinalization(target)" in finalizer_text
+            and "runtime.clearPendingFinalization(target, prepared);" in finalizer_text
+            and finalizer_text.index("coordinator.persist(prepared") < finalizer_text.index("runtime.clearPendingFinalization(target, prepared);")
+            and "pendingFinalizations.remove(target, prepared)" in runtime_text,
+            "prepared target finalization must remain available after save/ack failure and clear only after durable persistence succeeds")
     scheduler_path = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "scheduler" / "CrossChunkDependencyScheduler.java"
     scheduler_text = scheduler_path.read_text(encoding="utf-8")
     scheduler_test_text = (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage17DependencySchedulerTest.java").read_text(encoding="utf-8")
