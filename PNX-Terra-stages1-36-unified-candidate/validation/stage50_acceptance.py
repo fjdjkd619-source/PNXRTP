@@ -583,6 +583,18 @@ def main() -> None:
         require(literal_bounds == EXPECTED_FANTASY_BOUNDS[structure_id],
                 f"{structure_id}: literal script geometry {literal_bounds} differs from approved bounds "
                 f"{EXPECTED_FANTASY_BOUNDS[structure_id]}")
+        if structure_id == "fantasy_ruined_watchtower":
+            ladder_cells = {(-4, y, 1) for y in range(1, 19)}
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:ladder[facing_direction=5]"
+                        for cell in ladder_cells),
+                    "fantasy_ruined_watchtower: continuous wall-facing ladder must reach the upper parapet")
+            require(all(final_block_by_coordinate.get((-5, y, 1))
+                        == ("minecraft:stone_brick_wall" if y == 18 else "minecraft:stone_bricks")
+                        for y in range(1, 19)),
+                    "fantasy_ruined_watchtower: every ladder rung must have a solid west-side backing block")
+            require(all(final_block_by_coordinate.get((-2, y, z)) != "minecraft:ladder"
+                        for y in range(1, 17) for z in (0, 1)),
+                    "fantasy_ruined_watchtower: obsolete unsupported central ladder columns must stay removed")
         if structure_id == "fantasy_homestead":
             lantern_cells = {
                 (-3, 1, -2), (3, 1, -2), (-3, 1, 2), (3, 1, 2),
