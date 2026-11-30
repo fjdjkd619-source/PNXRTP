@@ -39,6 +39,21 @@ public final class Stage33ProjectionDeterminismTest {
         check(forwardDigest.equals(reverseDigest), "target digest is independent of WAL record iteration order");
         check(forwardDigest.matches("[0-9a-f]{64}"), "projection digest is canonical SHA-256");
 
+        check(PlacementProjection.resolve(List.of(first, first, second), target).equals(forward),
+                "repeated identical WAL records are canonicalized instead of double-applied");
+        check(PlacementDigest.compute(List.of(first, first, second), target).equals(forwardDigest),
+                "repeated identical WAL records do not alter the target digest");
+        PlacementRecord conflictingIdentity = new PlacementRecord(first.key(),
+                List.of(new BlockWrite(x, y, z, 0, new byte[]{99})));
+        boolean conflictingIdentityRejected = false;
+        try {
+            PlacementProjection.resolve(List.of(first, conflictingIdentity), target);
+        } catch (IllegalStateException expected) {
+            conflictingIdentityRejected = expected.getMessage().contains("Conflicting placement records");
+        }
+        check(conflictingIdentityRejected,
+                "same stable placement identity with different content fails closed");
+
         var intentsA = intentRecord(world, new ChunkPos(-1, 2), "intent-a", x, y, z,
                 new BlockEntityIntent(x, y, z, "Chest", new byte[]{1}),
                 List.of(new PhysicsIntent(x, y, z, false), new PhysicsIntent(x, y, z, true)),
