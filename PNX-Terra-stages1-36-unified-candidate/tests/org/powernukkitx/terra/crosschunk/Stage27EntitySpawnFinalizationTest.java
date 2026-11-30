@@ -66,7 +66,10 @@ public final class Stage27EntitySpawnFinalizationTest {
         }
         public void prepareEntitySpawnIntentsForSave(){phases.add("chunk-save-stage");}
         public void rollbackEntitySpawnIntents(){rollbackCount++;stagedSpawns.clear();spawnCount=0;}
-        public void confirmEntitySpawnIntents(){confirmCount++;activeSpawns.addAll(stagedSpawns);stagedSpawns.clear();phases.add("activate");}
+        public void confirmEntitySpawnIntents(){
+            if(!stagedSpawns.isEmpty()) { confirmCount++; activeSpawns.addAll(stagedSpawns); phases.add("activate"); }
+            stagedSpawns.clear();
+        }
         public void saveDurably() throws java.io.IOException {
             phases.add("durable-save");
             if(failSave)throw new java.io.IOException("simulated save failure");
