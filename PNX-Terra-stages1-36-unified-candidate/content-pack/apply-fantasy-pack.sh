@@ -420,6 +420,9 @@ grep -Fq -- "id: EQ_MULTI_TERRACED_LAND" "$TERRA_CONFIG/biomes/abstract/terrain/
 grep -Fq -- "id: EQ_ROCKY" "$TERRA_CONFIG/biomes/abstract/terrain/land/eq_rocky.yml" || {
   echo "Required EQ_ROCKY terrain profile is missing" >&2; exit 1;
 }
+grep -Fq -- "id: EQ_ROCKY_BUTTES" "$TERRA_CONFIG/biomes/abstract/terrain/land/eq_rocky_buttes.yml" || {
+  echo "Required EQ_ROCKY_BUTTES canyonlands terrain profile is missing" >&2; exit 1;
+}
 grep -Fq -- "- UNDERGROUND_WATER_LAKES" "$TERRA_CONFIG/biomes/abstract/base.yml" || {
   echo "Base underground water lake preprocessor is missing" >&2; exit 1;
 }
