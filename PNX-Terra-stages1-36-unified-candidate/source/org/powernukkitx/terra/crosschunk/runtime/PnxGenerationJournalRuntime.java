@@ -53,7 +53,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     public CompletableFuture<Void> activateTarget(ChunkPos target){return scheduler.activateTarget(target);}
     public CrossChunkDependencyScheduler.AnchorSession openAnchor(ChunkPos anchor){return scheduler.openAnchor(anchor);}
     public PlacementJournal journal(){return journal;}
-    public <T extends ChunkFinalizationCoordinator.ChunkHandle> void putPendingFinalization(
+    public synchronized <T extends ChunkFinalizationCoordinator.ChunkHandle> void putPendingFinalization(
             ChunkPos target, ChunkFinalizationCoordinator.Prepared<T> prepared) {
         Objects.requireNonNull(target, "target");
         Objects.requireNonNull(prepared, "prepared");
@@ -106,7 +106,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8)));}
         catch(NoSuchAlgorithmException impossible){throw new IllegalStateException("SHA-256 unavailable",impossible);}
     }
-    @Override public void close()throws IOException{
+    @Override public synchronized void close()throws IOException{
         if (closed) return;
         closed = true;
         try {
