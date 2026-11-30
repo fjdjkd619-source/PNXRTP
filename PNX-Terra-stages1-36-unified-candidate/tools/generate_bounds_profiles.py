@@ -425,7 +425,11 @@ def validate_loop_mutations(source: str):
         closing = matching(source, opening, "{", "}")
         declared_before = set(declarations.findall(source[:loop.start()]))
         body = source[opening + 1:closing]
-        for assignment in ASSIGNMENT_RE.finditer(body):
+        # Nested loop declarations belong to their own loop scope. Do not treat
+        # a nested `for (num y = ...)` initializer as a repeated assignment in
+        # the enclosing loop; the nested loop is analyzed independently below.
+        body_without_nested_headers = LOOP_RE.sub(" ", body)
+        for assignment in ASSIGNMENT_RE.finditer(body_without_nested_headers):
             name = assignment.group(1)
             statement = assignment.group(0).lstrip()
             if statement.startswith(("num ", "str ", "bool ")):
