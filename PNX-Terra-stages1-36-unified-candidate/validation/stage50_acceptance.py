@@ -536,6 +536,8 @@ def main() -> None:
     deployment_text = deployment_config.read_text(encoding="utf-8")
     require('field("load") != "STARTUP"' in deployment_text,
             "deployment must require STARTUP plugin loading before PNX initializes worlds")
+    require("Terra-common-*.jar" in deployment_text,
+            "deployment preflight must reject standalone Terra-common plugin JARs")
     for required_class in ("TerraPlugin.class", "PNXPlatform.class", "TerraGenerator.class"):
         require(required_class in deployment_text,
                 f"deployment JAR preflight must require {required_class}")
