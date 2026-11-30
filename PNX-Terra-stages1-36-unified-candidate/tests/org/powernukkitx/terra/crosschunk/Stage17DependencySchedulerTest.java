@@ -155,11 +155,7 @@ public final class Stage17DependencySchedulerTest {
             CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal,
                     anchor -> { sharedRequests.incrementAndGet(); return true; });
             ChunkPos leftTarget=new ChunkPos(0,0);
-            ChunkPos rightTarget=new ChunkPos(1,0);
             Set<ChunkPos> leftAnchors=CrossChunkDependencyScheduler.expectedAnchors(leftTarget,16,16);
-            Set<ChunkPos> rightAnchors=CrossChunkDependencyScheduler.expectedAnchors(rightTarget,16,16);
-            Set<ChunkPos> union=new HashSet<>(leftAnchors);
-            union.addAll(rightAnchors);
             scheduler.registerTarget(leftTarget,16,16,true);
             scheduler.registerTarget(rightTarget,16,16,true);
             check(sharedRequests.get()==union.size(),
