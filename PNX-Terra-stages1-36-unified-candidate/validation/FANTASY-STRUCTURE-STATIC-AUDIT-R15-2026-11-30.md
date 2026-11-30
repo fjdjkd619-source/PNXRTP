@@ -108,3 +108,7 @@ A final-write-order audit confirms that all 216 ancient-city approach-road coord
 ## Underground crypt chamber connectivity
 
 The crypt has a central burial hall and two side chambers. Its two side connectors are explicitly carved as three-wide, two-block-high openings at x=-10 and x=10 (y=-3..-2, z=-1..1), with deepslate-brick lintels at y=-1. Stage 50 now verifies the final block at all 12 connector cells and all six lintel cells, so later decorative edits cannot silently seal either passage.
+
+## Paired cave-facing entrances
+
+All three underground structures now explicitly carve two opposing, three-wide and three-high portals in their north/south perimeter walls (18 air cells per structure; 54 total). Catacomb portals are at z=±9, y=-5..-3; hall and crypt portals are at z=±8, y=-3..-1; all use x=-1..1. Stage 50 checks the final write at every portal coordinate. These openings remove the previously sealed perimeter but do not by themselves guarantee a navigable external cave: the locator checks air vertically at the anchor, not air immediately beyond either wall. Runtime cave connectivity remains unverified.
