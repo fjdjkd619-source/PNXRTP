@@ -252,7 +252,7 @@ def main() -> int:
                 # concatenates strings without any literal minecraft block ID has
                 # an un-auditable dynamic base identifier. Keep it explicit rather
                 # than silently treating it as compatible with the PNX registry.
-                call = re.search(r"\\bblock\\s*\\(([^)]*)\\)", line)
+                call = re.search(r"\bblock\s*\(([^)]*)\)", line)
                 if call and "+" in call.group(1) and not re.search(r"minecraft:[a-z0-9_./-]+", call.group(1)):
                     unresolved_dynamic_block_sources[rel].add(line.strip())
             for state in DYNAMIC_BLOCK_STATE.findall(line):
