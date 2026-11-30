@@ -7,6 +7,29 @@
 **Release gate remains BLOCKED.** Stage 49 is a partial content slice containing floating islands, crystal clusters, ruined watchtowers, castle keeps, homesteads and underground crypts. Large castles/fortresses, villages, roads, bridges, waterfalls, cave networks, ancient cities, temples and sanctuaries remain unfinished. Stage 50 acceptance scripts have been prepared on branch `R15-stage50-prep`, but have not yet been executed or merged. No live server/world, persistence or restart test has been performed. Do not deploy.
 
 ---
+# PNX–Terra Stage 1–50 status — 2026-11-30
+
+**Current R15 source checkpoint:** `943d0f3b567a744bbef1dd82139d61f9308b5291`. Source and content work continues; the release gate remains **BLOCKED**. No current post-overlay build, Stage 50 acceptance run, test suite, integrated JAR, or live server certification is claimed.
+
+## Current implementation state
+
+- Pinned targets remain PowerNukkitX 3.0.6 (`c574993`), Terra 6.6.1 (`016961c`), PNX-Terra (`74318b4`), and Origen 2.2.0 (`228426b`), Java 21.
+- The fantasy overlay contains thirteen feature/structure roots and twelve biome definitions. Nine surface discovery roots are now installed across every concrete land biome: floating islands, watchtowers, castle keeps, sanctuaries, villages, homesteads, ancient cities, lakes and water bridges. Floating islands retain the landforms stage and use 1024-block PADDED_GRID spacing; cave-only landmarks remain cave-scoped.
+- Continental controls are pinned to offset 0.35, scale 2 and spread 1. Stage 50 verifies these values and all-land-biome feature coverage. Runtime smoke samples 4,096 biome-provider points over a 32,768-block grid, requires 55–80% land and at least one fantasy biome sample, and records committed structure-placement and generation-diagnostic counts. This is not a generated-block surface audit.
+- Terra runtime source now emits continental sampling telemetry, logs committed structure placements, and routes fail-closed placement diagnostics to the server log. Deployment preflight verifies the shaded adapter classes, requires `load: STARTUP`, selects the OVERWORLD pack and rejects standalone Terra-common JARs in the plugin directory.
+- Stage 50 statically verifies literal geometry bounds for all thirteen fantasy structures and their configured distributor spacing. The generated Origen catalog must still be regenerated from the exact migrated post-overlay ConfigPack; the checked-in catalog is intentionally a deny-all placeholder and the patch runner refuses to proceed without a complete generated catalog of at least 200 roots.
+- The latest recorded 231-root inventory predates the four later fantasy roots and is stale. Regenerate the full inventory/catalog and inspect any new dynamic or runtime-bounded profiles before building.
+
+## Work still open
+
+- Complete the post-overlay ConfigPack inventory and bounds catalog; review all 228+ pinned structure roots and all fantasy additions.
+- Complete content scope: connected regional roads/settlements, broader ancient-city and temple variants, additional connected cave-network variants and transitions.
+- Build the exact pinned PNX/Terra/adapter patch chain with Java 21 and `-x test` only after the content gate.
+- Run Stage 50 acceptance, then runtime smoke; verify generated terrain/biomes/structures, land-ocean distribution, block mappings, lighting, water, BlockEntities/entities, cross-chunk WAL persistence and restart/replay.
+- Produce final JARs, ConfigPack, manifest and checksums only from the tested source commit.
+
+Build and test workflows remain manual-only. No build or test was launched for the current source checkpoint. Do not deploy.
+
 
 ## Historical audit notes
 
