@@ -38,6 +38,36 @@ public final class Stage33ProjectionDeterminismTest {
         String reverseDigest = PlacementDigest.compute(List.of(second, first), target);
         check(forwardDigest.equals(reverseDigest), "target digest is independent of WAL record iteration order");
         check(forwardDigest.matches("[0-9a-f]{64}"), "projection digest is canonical SHA-256");
+
+        var intentsA = intentRecord(world, new ChunkPos(-1, 2), "intent-a", x, y, z,
+                new BlockEntityIntent(x, y, z, "Chest", new byte[]{1}),
+                List.of(new PhysicsIntent(x, y, z, false), new PhysicsIntent(x, y, z, true)),
+                new EntitySpawnIntent(java.util.UUID.fromString("00000000-0000-0000-0000-000000000002"),
+                        "minecraft:pig", x + 0.25, y, z + 0.25, 0, 0, new byte[0]));
+        var intentsB = intentRecord(world, new ChunkPos(-2, 2), "intent-b", x, y, z,
+                new BlockEntityIntent(x, y, z, "Chest", new byte[]{2}),
+                List.of(new PhysicsIntent(x, y, z, false)),
+                new EntitySpawnIntent(java.util.UUID.fromString("00000000-0000-0000-0000-000000000001"),
+                        "minecraft:cow", x + 0.5, y, z + 0.5, 90, 0, new byte[0]));
+        var beForward = PlacementProjection.resolveBlockEntities(List.of(intentsA, intentsB), target);
+        var beReverse = PlacementProjection.resolveBlockEntities(List.of(intentsB, intentsA), target);
+        check(beForward.equals(beReverse), "BlockEntity winner is independent of anchor append order");
+        var beWinner = intentsA.key().stableId().compareTo(intentsB.key().stableId()) < 0 ? intentsA : intentsB;
+        check(java.util.Arrays.equals(beForward.firstEntry().getValue().intent().payload(),
+                        beWinner.blockEntities().get(0).payload()),
+                "BlockEntity conflict uses stable placement priority");
+        var physicsForward = PlacementProjection.resolvePhysics(List.of(intentsA, intentsB), target);
+        var physicsReverse = PlacementProjection.resolvePhysics(List.of(intentsB, intentsA), target);
+        check(physicsForward.equals(physicsReverse) && physicsForward.size() == 1
+                        && physicsForward.get(0).applyPhysics(),
+                "physics duplicates merge deterministically with logical OR");
+        var entitiesForward = PlacementProjection.resolveEntitySpawns(List.of(intentsA, intentsB), target);
+        var entitiesReverse = PlacementProjection.resolveEntitySpawns(List.of(intentsB, intentsA), target);
+        check(entitiesForward.equals(entitiesReverse) && entitiesForward.size() == 2,
+                "entity spawn intents resolve in stable UUID order");
+        check(entitiesForward.get(0).stableUuid().toString()
+                        .compareTo(entitiesForward.get(1).stableUuid().toString()) < 0,
+                "entity spawn order is canonical");
         System.out.println("Stage33ProjectionDeterminismTest: PASS (" + assertions + " assertions)");
     }
 
@@ -46,6 +76,14 @@ public final class Stage33ProjectionDeterminismTest {
         PlacementKey key = new PlacementKey(world, 112233L, anchor, feature, "test:overlap",
                 x, y, z, 0, 0);
         return new PlacementRecord(key, writes);
+    }
+
+    private static PlacementRecord intentRecord(String world, ChunkPos anchor, String feature,
+                                                int x, int y, int z, BlockEntityIntent blockEntity,
+                                                List<PhysicsIntent> physics, EntitySpawnIntent spawn) {
+        PlacementKey key = new PlacementKey(world, 112233L, anchor, feature, "test:intent-overlap",
+                x, y, z, 0, 0);
+        return new PlacementRecord(key, List.of(), List.of(blockEntity), physics, List.of(spawn));
     }
 
     private static void check(boolean condition, String message) {
