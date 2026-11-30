@@ -97,13 +97,13 @@
       ],
       "palette": "Pinned ANCIENT_CAVES and ANCIENT_CAVES_DEEPSLATE palettes",
       "runtime_status": "Config-level biome and extrusion wiring only; Terra 6.6.1 / PNX 3.0.6 runtime selection and structure placement are not certified.",
-      "placement": "Crypt, hall and catacomb locators require a solid cave ceiling at the anchor and air immediately below; their templates extend downward from that anchor. Configuration-level constraint only; runtime placement still requires sampling."
+      "placement": "Crypt, hall and catacomb locators each sample twelve candidate heights and require a solid cave ceiling at the anchor with air immediately below; their templates extend downward from that anchor. Configuration-level constraints only; runtime placement still requires sampling."
     }
   },
   "underground_generation": {
     "cave_carving": "Inherited from pinned BASE/CAVE carving and cave-carver pipeline.",
     "water": "Inherited UNDERGROUND_WATER_LAKES and UNDERGROUND_WATER_STREAMS from BASE.",
-    "fantasy_landmarks": "Dedicated crystal cave biome scopes crystal clusters, crypts, underground halls and a three-chamber catacomb complex to underground biome volumes; native lush-cave water pools, glow lichen, spore blossoms, glow berries and dripleaf features add underground vegetation and water pockets. Underground landmark locators require a solid ceiling with open cave air beneath the anchor.",
+    "fantasy_landmarks": "Dedicated crystal cave biome scopes crystal clusters, crypts, underground halls and a three-chamber catacomb complex to underground biome volumes; native lush-cave water pools, glow lichen, spore blossoms, glow berries and dripleaf features add underground vegetation and water pockets. Underground landmark locators sample twelve candidate heights and require a solid ceiling with open cave air beneath the anchor.",
     "runtime_status": "Configuration-level wiring only; cave biome distribution, carving, water flow and structure placement require PNX runtime sampling."
   }
 }
