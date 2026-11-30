@@ -32,11 +32,13 @@ EXPECTED_BIOMES = {
     "ANCIENT_HIGHLANDS_MEDITERRANEAN": "biomes/land/temperate/mediterranean/fantasy/ancient_highlands_mediterranean.yml",
     "ENCHANTED_GROVE_SUBTROPICAL": "biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml",
     "FANTASY_CRYSTAL_CAVES": "biomes/cave/fantasy/fantasy_crystal_caves.yml",
+    "FANTASY_MOSS_GROTTO": "biomes/cave/fantasy/fantasy_moss_grotto.yml",
+    "FANTASY_DEEPSLATE_ABYSS": "biomes/cave/fantasy/fantasy_deepslate_abyss.yml",
     "FANTASY_CANYONLANDS": "biomes/land/temperate/mediterranean/fantasy/fantasy_canyonlands.yml",
     "FANTASY_WHISPERING_PLAINS": "biomes/land/temperate/oceanic/fantasy/whispering_plains.yml",
     "FANTASY_WHISPERING_VALLEYS": "biomes/land/temperate/oceanic/fantasy/whispering_valleys.yml",
 }
-EXPECTED_SURFACE_BIOMES = set(EXPECTED_BIOMES) - {"FANTASY_CRYSTAL_CAVES"}
+EXPECTED_SURFACE_BIOMES = set(EXPECTED_BIOMES) - {"FANTASY_CRYSTAL_CAVES", "FANTASY_MOSS_GROTTO", "FANTASY_DEEPSLATE_ABYSS"}
 CAVE_LANDMARK_FEATURES = {
     "FANTASY_UNDERGROUND_CRYPTS",
     "FANTASY_UNDERGROUND_HALLS",
@@ -92,8 +94,9 @@ def main() -> None:
         require(re.search(rf"(?m)^\s+- {biome_id}: 1$", climate_text) is not None,
                 f"{biome_id}: climate distribution entry missing")
     cave_extrusion = (config / "biome-distribution" / "extrusions" / "add_cave_biomes.yml").read_text(encoding="utf-8")
-    require(re.search(r"(?m)^\s+- FANTASY_CRYSTAL_CAVES: 1$", cave_extrusion) is not None,
-            "FANTASY_CRYSTAL_CAVES: LAND_CAVES extrusion entry missing")
+    for cave_id in ("FANTASY_CRYSTAL_CAVES", "FANTASY_MOSS_GROTTO", "FANTASY_DEEPSLATE_ABYSS"):
+        require(re.search(rf"(?m)^\s+- {cave_id}: 1$", cave_extrusion) is not None,
+                f"{cave_id}: LAND_CAVES extrusion entry missing")
 
     cave_biome = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_CRYSTAL_CAVES"]).read_text(encoding="utf-8")) or {}
     require({"CAVE", "BASE"}.issubset(set(cave_biome.get("extends", []))),
@@ -109,6 +112,33 @@ def main() -> None:
     for feature_id in ("FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_UNDERGROUND_CATACOMBS"):
         require(feature_id in cave_features.get("structures", []),
                 f"FANTASY_CRYSTAL_CAVES: underground landmark {feature_id} missing")
+
+    moss_grotto = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_MOSS_GROTTO"]).read_text(encoding="utf-8")) or {}
+    require({"CAVE", "BASE"}.issubset(set(moss_grotto.get("extends", []))),
+            "FANTASY_MOSS_GROTTO: CAVE/BASE inheritance missing")
+    moss_features = moss_grotto.get("features", {})
+    require("LUSH_CAVE_WATER_POOLS" in moss_features.get("preprocessors", []),
+            "FANTASY_MOSS_GROTTO: native water pools missing")
+    for feature_id in ("GREAT_AZALEA_TREES", "MOSS_CARPET", "CAVE_GLOW_BERRIES",
+                       "CAVE_SPORE_BLOSSOMS", "SMALL_DRIPLEAF_CAVES", "BIG_DRIPLEAF_CAVES"):
+        require(feature_id in moss_features.get("landforms", []) + moss_features.get("flora", []),
+                f"FANTASY_MOSS_GROTTO: native lush-cave feature {feature_id} missing")
+
+    abyss = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_DEEPSLATE_ABYSS"]).read_text(encoding="utf-8")) or {}
+    require({"CAVE", "BASE"}.issubset(set(abyss.get("extends", []))),
+            "FANTASY_DEEPSLATE_ABYSS: CAVE/BASE inheritance missing")
+    abyss_features = abyss.get("features", {})
+    require(any("ANCIENT_CAVES_DEEPSLATE" in entry for entry in (abyss.get("palette") or [])),
+            "FANTASY_DEEPSLATE_ABYSS: deepslate palette missing")
+    for feature_id in ("FOSSILS", "FANTASY_CRYSTAL_CLUSTERS"):
+        require(feature_id in abyss_features.get("landforms", []),
+                f"FANTASY_DEEPSLATE_ABYSS: landform {feature_id} missing")
+    for feature_id in ("TRIAL_RUIN_REMNANTS", "SUSPICIOUS_SAND", "SUSPICIOUS_GRAVEL"):
+        require(feature_id in abyss_features.get("postprocessors", []),
+                f"FANTASY_DEEPSLATE_ABYSS: ancient cave processor {feature_id} missing")
+    for feature_id in ("FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_CATACOMBS"):
+        require(feature_id in abyss_features.get("structures", []),
+                f"FANTASY_DEEPSLATE_ABYSS: underground landmark {feature_id} missing")
 
     # Validate that large underground structures fit a real chamber, not arbitrary stone.
     underground_clearance = {
