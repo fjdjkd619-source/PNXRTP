@@ -1,7 +1,6 @@
 package org.powernukkitx.terra.delegate;
 
 import org.powernukkitx.level.format.IChunk;
-import org.powernukkitx.terra.PNXAdapter;
 import com.dfsek.terra.api.block.state.BlockState;
 import com.dfsek.terra.api.world.ServerWorld;
 import com.dfsek.terra.api.world.chunk.Chunk;
@@ -22,7 +21,9 @@ public record PNXChunkDelegate(ServerWorld world, IChunk chunk) implements Chunk
 
     @Override
     public @NotNull BlockState getBlock(int x, int y, int z) {
-        return PNXAdapter.adapt(chunk.getBlockState(x, y, z));
+        // Read through the world adapter so placement-local staged writes are visible and
+        // the runtime guard accounts for the read instead of consulting stale chunk storage.
+        return world.getBlockState(x, y, z);
     }
 
     @Override public int getX() { return chunk.getX(); }
