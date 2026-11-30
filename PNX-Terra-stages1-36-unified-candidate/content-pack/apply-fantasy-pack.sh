@@ -68,20 +68,20 @@ color_entries = {
     "ANCIENT_HIGHLANDS": "0x8c8065",
 }
 for key, value in color_entries.items():
-    if not re.search(rf"(?m)^{key}:\\s*", colors):
-        colors = colors.rstrip() + f"\\n\\n{key}: {value}\\n"
+    if not re.search(rf"(?m)^{key}:\s*", colors):
+        colors = colors.rstrip() + f"\n\n{key}: {value}\n"
 colors_path.write_text(colors, encoding="utf-8")
 
 climates = climates_path.read_text(encoding="utf-8")
 def add_to_bucket(bucket, biome):
     global climates
-    pattern = re.compile(rf"(?m)^(      {re.escape(bucket)}:\\n)((?:        - [^\\n]+\\n)+)")
+    pattern = re.compile(rf"(?m)^(      {re.escape(bucket)}:\n)((?:        - [^\n]+\n)+)")
     match = pattern.search(climates)
     if not match:
         raise SystemExit(f"Missing climate bucket: {bucket}")
     if re.search(rf"(?m)^        - {re.escape(biome)}:", match.group(2)):
         return
-    climates = climates[:match.end()] + f"        - {biome}: 1\\n" + climates[match.end():]
+    climates = climates[:match.end()] + f"        - {biome}: 1\n" + climates[match.end():]
 add_to_bucket("temperate-warm-highlands", "CRYSTAL_HIGHLANDS")
 add_to_bucket("temperate-warm-highlands", "ANCIENT_HIGHLANDS")
 add_to_bucket("temperate-warm", "ENCHANTED_GROVE")
