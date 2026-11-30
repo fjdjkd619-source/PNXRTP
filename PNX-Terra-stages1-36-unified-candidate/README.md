@@ -4,7 +4,7 @@
 
 ## Текущее состояние генерации — 2026-11-30
 
-- Fantasy ConfigPack manifest: **0.9.8**.
+- Fantasy ConfigPack manifest: **0.9.9**.
 - В overlay зарегистрированы **13 feature/structure roots** и **9 biome definitions**.
 - Поверхностные варианты включают oceanic, Mediterranean и subtropical temperate biomes; отдельный fantasy cave biome подключён к `LAND_CAVES`.
 - Добавлены native cave pools/flora, crystal clusters, crypts, halls и трёхкамерные catacombs; highland biomes подключены к upstream river/waterfall pipeline.
