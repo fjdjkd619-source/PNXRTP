@@ -49,6 +49,7 @@ FEATURE_FILES=(
   underground_crypts.yml
   underground_halls.yml
   underground_catacombs.yml
+  villages.yml
   water_bridges.yml
 )
 STRUCTURE_FILES=(
@@ -61,6 +62,7 @@ STRUCTURE_FILES=(
   fantasy_underground_crypt.tesf
   fantasy_underground_hall.tesf
   fantasy_underground_catacombs.tesf
+  fantasy_village.tesf
   fantasy_water_bridge.tesf
 )
 for file in "${FEATURE_FILES[@]}"; do
@@ -329,6 +331,7 @@ assignments = {
     },
     "enchanted_grove.yml": {
         "structures": [
+            "FANTASY_VILLAGES",
             "FANTASY_HOMESTEADS",
             "FANTASY_RUINED_WATCHTOWERS",
             "FANTASY_UNDERGROUND_CRYPTS",
@@ -349,7 +352,7 @@ assignments = {
         "structures": ["FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS", "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES"],
     },
     "enchanted_grove_subtropical.yml": {
-        "structures": ["FANTASY_HOMESTEADS", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_WATER_BRIDGES"],
+        "structures": ["FANTASY_VILLAGES", "FANTASY_HOMESTEADS", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_WATER_BRIDGES"],
     },
     "fantasy_crystal_caves.yml": {
         "preprocessors": ["LUSH_CAVE_WATER_POOLS"],
@@ -378,7 +381,7 @@ for filename, stages in assignments.items():
 base_text = base_path.read_text(encoding="utf-8")
 for feature in (
     "FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS",
-    "FANTASY_HOMESTEADS", "FANTASY_UNDERGROUND_CRYPTS",
+    "FANTASY_HOMESTEADS", "FANTASY_VILLAGES", "FANTASY_UNDERGROUND_CRYPTS",
     "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES",
     "FANTASY_UNDERGROUND_HALLS", "FANTASY_UNDERGROUND_CATACOMBS", "FANTASY_FLOATING_ISLANDS",
     "FANTASY_CRYSTAL_CLUSTERS",
