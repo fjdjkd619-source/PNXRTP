@@ -162,3 +162,9 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Extended the ancient-city district with four continuous three-block-wide gravel approach roads reaching 32 blocks from the structure anchor. Added 216 literal block placements; local bounds are now X/Z ±32 and Y 0..15.
 - Stage 50 independently checks the four complete road corridors and the updated literal bounds. The static audit aggregate is updated to 28,196 literal placements across thirteen scripts.
 - This improves local access around each ancient-city landmark; it does not yet create a connected world-scale road graph between settlements. No build, test, Stage 50 run or runtime generation check was launched.
+
+## R15 underground connectivity — 2026-11-30
+
+- Audited the catacomb's three-chamber layout. The two partitions at X = -5 and +5 contain three-wide, six-block-high open connectors (18 checked cells each).
+- Added a Stage 50 fail-closed assertion to ensure future script edits cannot silently block either chamber passage.
+- This is an authored-geometry guarantee, not a runtime cave-placement certification. Build, Stage 50 execution and runtime smoke remain deferred.
