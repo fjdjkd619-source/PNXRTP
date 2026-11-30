@@ -1063,7 +1063,9 @@ def main() -> None:
         require(required_root in bounds_generator_text,
                 f"Origen bounds generator static-root gate is missing {required_root}")
     require("--minimum-roots 228" in (candidate.parent / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8"),
-            "R15 build workflow must pass the 200-root inventory floor to bounds generation")
+            "R15 build workflow must pass the 228-root inventory floor to bounds generation")
+    require("--minimum-roots 228" in (candidate.parent / ".github" / "workflows" / "r15-stage50-acceptance.yml").read_text(encoding="utf-8"),
+            "R15 acceptance workflow must pass the 228-root inventory floor to bounds generation")
     for biome_file in (
         "crystal_highlands.yml", "enchanted_grove.yml", "ancient_highlands.yml",
         "whispering_plains.yml", "whispering_valleys.yml",
