@@ -48,8 +48,12 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicLong;
 
+@lombok.extern.slf4j.Slf4j
 public class PNXServerWorld implements ServerWorld {
+
+    private final AtomicLong unavailableTerrainReads = new AtomicLong();
 
     private final TerraGenerator generatorWrapper;
     private final BlockManager level;
@@ -363,8 +367,20 @@ public class PNXServerWorld implements ServerWorld {
                 throw new IllegalArgumentException("Terrain scan outside world height: " + y);
             }
             if (!level.getLevel().isChunkLoaded(x >> 4, z >> 4)) {
-                throw new IllegalStateException("Terra terrain scan attempted an unloaded chunk read at "
-                        + (x >> 4) + "," + (z >> 4));
+                // Terra's PatternLocator/MatchPattern may inspect one or more blocks
+                // beyond the current chunk while choosing a feature origin. Generation
+                // workers must never force-load or synchronously wait for another chunk:
+                // that can deadlock the async generation pool. Treat unavailable
+                // neighboring terrain as AIR for this read-only probe, and keep the
+                // placement/write path strictly guarded below. This can conservatively
+                // reject a boundary feature, but it cannot abort the whole chunk or
+                // mutate/load an unrelated chunk.
+                long misses = unavailableTerrainReads.incrementAndGet();
+                if (misses <= 8 || (misses & (misses - 1)) == 0) {
+                    log.warn("[PNX-Terra] Terrain scan skipped unavailable neighbor block ({}, {}, {}) chunk=({}, {}) center=({}, {}) misses={}",
+                            x, y, z, x >> 4, z >> 4, level.getLevel().getChunkX(), level.getLevel().getChunkZ(), misses);
+                }
+                return PNXAdapter.adapt(BlockAir.STATE);
             }
             return PNXAdapter.adapt(level.getBlockIfCachedOrLoaded(x, y, z).getBlockState());
         }
