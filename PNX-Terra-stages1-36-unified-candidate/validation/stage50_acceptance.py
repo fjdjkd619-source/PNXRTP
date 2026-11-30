@@ -20,6 +20,7 @@ EXPECTED = {
     "FANTASY_WATER_BRIDGES": "fantasy_water_bridge",
     "FANTASY_UNDERGROUND_HALLS": "fantasy_underground_hall",
     "FANTASY_UNDERGROUND_CATACOMBS": "fantasy_underground_catacombs",
+    "FANTASY_VILLAGES": "fantasy_village",
 }
 EXPECTED_BIOMES = {
     "CRYSTAL_HIGHLANDS": "biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml",
