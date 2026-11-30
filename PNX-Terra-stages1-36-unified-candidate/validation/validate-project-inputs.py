@@ -145,7 +145,7 @@ def validate_referenced_patches(candidate: pathlib.Path) -> int:
         candidate / "content-pack" / "apply-fantasy-pack.sh"
     ]:
         source = path.read_text(encoding="utf-8")
-        referenced.update(re.findall(r"patches/([A-Za-z0-9_.-]+\.patch)", source))
+        referenced.update(re.findall(r"(?:patches/|\$PATCH/|\$PATCH_DIR/)([A-Za-z0-9_.-]+\.patch)", source))
     missing = sorted(name for name in referenced if not (candidate / "patches" / name).is_file())
     if missing:
         raise ValueError("patch runners reference missing patch files: " + ", ".join(missing))
