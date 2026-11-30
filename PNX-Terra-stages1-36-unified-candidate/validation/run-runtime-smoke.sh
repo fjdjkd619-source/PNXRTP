@@ -191,7 +191,7 @@ grep -Eq '^continental-offset:[[:space:]]*0\.35([[:space:]]|$)' "$CONFIG_PACK/cu
 if grep -Eq '^    - FANTASY_' "$CONFIG_PACK/biomes/abstract/base.yml"; then
   echo "Fantasy features must remain biome-scoped, not globally enabled through BASE" >&2
   exit 1
-}
+fi
 
 mkdir -p "$OUTPUT_DIR"
 WORK="$(mktemp -d)"
