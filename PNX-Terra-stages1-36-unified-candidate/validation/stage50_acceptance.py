@@ -807,6 +807,17 @@ def main() -> None:
             and "failure.addSuppressed(cleanupFailure)" in populate_stage
             and "if (failure instanceof Error error) throw error;" in populate_stage,
             "PopulateStage must close its anchor session for every failure type without masking the original failure")
+    scheduler_path = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "scheduler" / "CrossChunkDependencyScheduler.java"
+    scheduler_text = scheduler_path.read_text(encoding="utf-8")
+    scheduler_test_text = (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage17DependencySchedulerTest.java").read_text(encoding="utf-8")
+    require("lock.lock();try{\\n            ensureOpen();\\n            barrier=targets.get(target);" in scheduler_text
+            and "lock.lock();try{\\n            ensureOpen();\\n            if(journal.isAnchorCompleted(worldKey,anchor))" in scheduler_text
+            and "lock.lock();try{ensureOpen();barrier=targets.get(target);}" in scheduler_text,
+            "scheduler target registration, activation and anchor opening must recheck closed state under the lifecycle lock")
+    require("target registration is rejected after scheduler close" in scheduler_test_text
+            and "anchor sessions cannot open after scheduler close" in scheduler_test_text
+            and "target activation is rejected after scheduler close" in scheduler_test_text,
+            "scheduler closed-state regression tests must cover registration, activation and anchor opening")
     require("Continental biome sample" in generator_text and "gridSize = 64" in generator_text,
             "TerraGenerator must emit the deterministic 4096-point continental biome sample")
     require("landPercent" in generator_text and "getID().toLowerCase(Locale.ROOT)" in generator_text,
