@@ -57,6 +57,24 @@ def main() -> None:
     require(set(manifest.get("structures", [])) == set(EXPECTED.values()),
             "manifest structure inventory differs from the six implemented structures")
 
+    require(set(manifest.get("biomes", [])) == set(EXPECTED_BIOMES),
+            "manifest fantasy biome inventory differs from the overlay")
+    for biome_id, filename in EXPECTED_BIOMES.items():
+        biome_path = config / "biomes" / "land" / "temperate" / "oceanic" / "fantasy" / filename
+        require(biome_path.is_file(), f"{biome_id}: biome config missing")
+        biome_data = yaml.safe_load(biome_path.read_text(encoding="utf-8")) or {}
+        require(biome_data.get("id") == biome_id and biome_data.get("type") == "BIOME",
+                f"{biome_id}: biome definition has an invalid id/type")
+        require(biome_data.get("color") == f"$biomes/colors.yml:{biome_id}",
+                f"{biome_id}: biome color reference is missing")
+    colors_text = (config / "biomes" / "colors.yml").read_text(encoding="utf-8")
+    climate_text = (config / "biome-distribution" / "stages" / "set_biomes_in_climates.yml").read_text(encoding="utf-8")
+    for biome_id in EXPECTED_BIOMES:
+        require(re.search(rf"(?m)^{biome_id}:\\s*0x[0-9a-fA-F]+$", colors_text) is not None,
+                f"{biome_id}: color palette entry missing")
+        require(re.search(rf"(?m)^\\s+- {biome_id}: 1$", climate_text) is not None,
+                f"{biome_id}: climate distribution entry missing")
+
     feature_records = {
         Path(item["path"]).stem: item for item in inventory.get("features", [])
     }
