@@ -1,0 +1,54 @@
+id: FANTASY_CANYONLANDS
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_TEMPERATE_MEDITERRANEAN
+  - EQ_ROCKY_BUTTES
+  - CARVING_LAND
+  - BASE
+color: $biomes/colors.yml:FANTASY_CANYONLANDS
+
+tags:
+  - LAND_CAVES
+  - USE_RIVER
+
+vanilla: minecraft:badlands
+
+palette:
+  - ARID: $meta.yml:top-y
+  - RED_SAND: ${meta.yml:ocean-level} - 1
+  - << meta.yml:palette-bottom
+
+slant-depth: 20
+
+slant:
+  - threshold: 0.8
+    palette:
+      - ARID: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+  - threshold: 0.6
+    palette:
+      - RED_SAND: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+  - threshold: 0.5
+    palette:
+      - BLOCK:minecraft:terracotta: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+  - threshold: 0.1
+    palette:
+      - BADLANDS_WAVY_STRATA: $meta.yml:top-y
+      - TERRACOTTA_STRATA: ${meta.yml:ocean-level} + 27
+      - << meta.yml:palette-bottom
+
+features:
+  landforms:
+    - FANTASY_CRYSTAL_CLUSTERS
+  flora:
+    - CACTUS_SPARSE
+    - GRASS_SPARSE
+    - DRY_GRASS
+    - OAK_BUSH_PATCHES
+    - DEAD_TREES_SPARSE
+  structures:
+    - FANTASY_ANCIENT_CITIES
+    - FANTASY_RUINED_WATCHTOWERS
+    - FANTASY_WATER_BRIDGES
