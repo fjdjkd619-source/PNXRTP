@@ -942,6 +942,10 @@ def main():
         except Exception as exc:
             reason = f"static analysis rejected: {exc}"
             p = fallback_profile(sid, reason)
+        if not p.writes.complete():
+            raise AnalysisError(f"{sid}: generated profile has incomplete write bounds")
+        if not p.reads.complete():
+            raise AnalysisError(f"{sid}: generated profile has incomplete read bounds")
         profiles.append(p)
         if sid.casefold() in yaml_defs and not p.bounded_fallback:
             yaml_static_count += 1
