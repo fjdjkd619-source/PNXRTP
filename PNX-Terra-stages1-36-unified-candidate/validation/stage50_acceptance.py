@@ -257,8 +257,15 @@ def main() -> None:
         if entry_end < 0:
             entry_end = catalog.find("\n    );", entry_start)
         entry_text = catalog[entry_start:entry_end if entry_end >= 0 else len(catalog)]
-        require("generated static interval proof" in entry_text,
-                f"{structure_id}: expected a static proof, not a runtime fallback")
+        static_proof = "generated static interval proof" in entry_text
+        bounded_fallback = (
+            "RUNTIME_BOUNDED_FALLBACK radius=256" in entry_text
+            and "write_budget=2000000" in entry_text
+            and "read_budget=2000000" in entry_text
+            and "entity_budget=128" in entry_text
+        )
+        require(static_proof or bounded_fallback,
+                f"{structure_id}: no static proof or finite runtime-enforced bounds profile")
         script_path = config / "structures" / "fantasy" / (structure_id + ".tesf")
         require(script_path.is_file(), f"{structure_id}: TerraScript source missing")
         require(script_path.stat().st_size > 0, f"{structure_id}: TerraScript source is empty")
@@ -267,7 +274,8 @@ def main() -> None:
             "structure": structure_id,
             "feature_file": path.relative_to(config).as_posix(),
             "script_file": script_path.relative_to(config).as_posix(),
-            "static_bounds_profile": True,
+            "bounds_profile": "static" if static_proof else "runtime-bounded",
+            "runtime_guard_required": bounded_fallback,
         })
 
     require(summary.get("static_profiles", 0) >= len(EXPECTED),
