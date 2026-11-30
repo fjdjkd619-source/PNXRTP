@@ -32,11 +32,11 @@ public final class Stage27EntitySpawnJournalTest {
         }
         var collision=new EntitySpawnIntent(spawn.stableUuid(),"minecraft:bee",16.5,65,32.25,90,0,new byte[]{9});
         try(var journal=new PlacementJournal(dir.resolve("same-placement-duplicate.wal"))) {
-            var duplicateRecord = new PlacementRecord(key, List.of(), List.of(), List.of(), List.of(spawn, collision));
             try {
+                var duplicateRecord = new PlacementRecord(key, List.of(), List.of(), List.of(), List.of(spawn, collision));
                 journal.appendPlacement(duplicateRecord);
                 throw new AssertionError("duplicate entity UUID inside one placement accepted");
-            } catch (java.io.IOException expected) { }
+            } catch (IllegalArgumentException expected) { }
             if (journal.lastSequence() != 0) throw new AssertionError("rejected duplicate placement was appended to the WAL");
         }
         try(var journal=new PlacementJournal(dir.resolve("collision.wal"))) {
