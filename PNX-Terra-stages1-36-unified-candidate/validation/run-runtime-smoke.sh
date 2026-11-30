@@ -108,6 +108,7 @@ trap cleanup EXIT
 mkdir -p "$WORK/plugins" "$WORK/terra/packs/OVERWORLD"
 cp "$ADAPTER_JAR" "$WORK/plugins/PNX-Terra-1.0.0.jar"
 cp -a "$CONFIG_PACK/." "$WORK/terra/packs/OVERWORLD/"
+bash "$ROOT/deployment/configure-terra-world.sh" --server-root "$WORK" --world world
 (
   cd "$WORK"
   exec java -Xms512m -Xmx2g -Djava.awt.headless=true \
