@@ -121,10 +121,14 @@ def validate_manifest(candidate: pathlib.Path) -> dict:
             raise ValueError(f"manifest structure script is missing or empty: {path}")
 
     biome_dir = pack / "biomes"
+    biome_file_overrides = {
+        "FANTASY_WHISPERING_PLAINS": "whispering_plains.yml",
+        "FANTASY_WHISPERING_VALLEYS": "whispering_valleys.yml",
+    }
     for biome_id in biomes:
         if not isinstance(biome_id, str) or not re.fullmatch(r"[A-Z0-9_]+", biome_id):
             raise ValueError(f"invalid fantasy biome id: {biome_id!r}")
-        path = biome_dir / f"{biome_id.lower()}.yml"
+        path = biome_dir / biome_file_overrides.get(biome_id, f"{biome_id.lower()}.yml")
         if not path.is_file():
             raise ValueError(f"manifest biome definition is missing: {path}")
         data = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
