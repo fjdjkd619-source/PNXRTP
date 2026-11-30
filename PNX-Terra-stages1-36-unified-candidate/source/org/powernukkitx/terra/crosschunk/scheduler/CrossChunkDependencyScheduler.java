@@ -25,6 +25,8 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
     private volatile boolean closed;
     private final Map<ChunkPos, AnchorSession> sessions = new HashMap<>();
     private final Map<ChunkPos, TargetBarrier> targets = new HashMap<>();
+    /** Shared across target barriers so overlapping envelopes submit each source anchor once. */
+    private final Set<ChunkPos> requestedAnchors = new HashSet<>();
 
     public CrossChunkDependencyScheduler(String worldKey, PlacementJournal journal) {
         this(worldKey, journal, anchor -> true);
@@ -64,7 +66,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                     // A source anchor already being populated in this runtime will publish its own
                     // completion marker. Re-requesting it can recursively queue/reset its stage.
                     if(!journal.isAnchorCompleted(worldKey,anchor)&&!sessions.containsKey(anchor)
-                            &&barrier.requested.add(anchor))toRequest.add(anchor);
+                            &&barrier.requested.add(anchor)&&requestedAnchors.add(anchor))toRequest.add(anchor);
                 }
             }
             refresh(barrier);
@@ -72,9 +74,20 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         for(ChunkPos anchor:toRequest){
             try {
                 if (!requester.request(anchor)) {
-                    lock.lock(); try { barrier.requested.remove(anchor); } finally { lock.unlock(); }
+                    lock.lock();
+                    try {
+                        requestedAnchors.remove(anchor);
+                        for (TargetBarrier dependent : targets.values()) dependent.requested.remove(anchor);
+                    } finally { lock.unlock(); }
                 }
-            } catch(RuntimeException failure){barrier.ready.completeExceptionally(failure);break;}
+            } catch(RuntimeException failure){
+                lock.lock();
+                try {
+                    requestedAnchors.remove(anchor);
+                    for (TargetBarrier dependent : targets.values()) dependent.requested.remove(anchor);
+                } finally { lock.unlock(); }
+                barrier.ready.completeExceptionally(failure);break;
+            }
         }
         if (requestDependencies && !barrier.ready.isDone()) scheduleRetry(barrier);
         return barrier.ready;
@@ -106,6 +119,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
             } catch (IOException failure) {
                 throw new JournalCommitException(failure);
             }
+            requestedAnchors.remove(anchor);
             AnchorSession session=new AnchorSession(anchor);sessions.put(anchor,session);return session;
         }finally{lock.unlock();}
     }
@@ -164,15 +178,17 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                 // duplicate population and invalidating its active AnchorSession. Retry only
                 // requests that were rejected (queue full) or never accepted.
                 if (journal.isAnchorCompleted(worldKey, anchor) || sessions.containsKey(anchor)) continue;
-                if (barrier.requested.contains(anchor)) {
-                    // A previously accepted request is not retried while PNX still owns its
-                    // generation-queue slot. If PNX released the slot without an anchor WAL
-                    // completion marker, the generation attempt failed before/inside PopulateStage
-                    // and must be submitted again instead of leaving this barrier pending forever.
+                if (requestedAnchors.contains(anchor)) {
+                    // Requests are shared across overlapping target barriers. Keep the shared
+                    // lease while PNX owns the queue slot; reclaim it only after PNX releases it.
                     if (requester.isInFlight(anchor)) { acceptedRequestsStillInFlight++; continue; }
-                    barrier.requested.remove(anchor);
+                    requestedAnchors.remove(anchor);
+                    for (TargetBarrier dependent : targets.values()) dependent.requested.remove(anchor);
                 }
-                missing.add(anchor);
+                if (requestedAnchors.add(anchor)) {
+                    barrier.requested.add(anchor);
+                    missing.add(anchor);
+                }
             }
         } finally { lock.unlock(); }
         if (barrier.firstRetryDiagnostic.compareAndSet(false, true)) {
@@ -185,8 +201,13 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                 boolean accepted = requester.request(anchor);
                 lock.lock();
                 try {
-                    if (accepted) barrier.requested.add(anchor);
-                    else barrier.requested.remove(anchor);
+                    if (accepted) {
+                        requestedAnchors.add(anchor);
+                        barrier.requested.add(anchor);
+                    } else {
+                        requestedAnchors.remove(anchor);
+                        for (TargetBarrier dependent : targets.values()) dependent.requested.remove(anchor);
+                    }
                 } finally { lock.unlock(); }
             } catch (RuntimeException failure) {
                 barrier.ready.completeExceptionally(failure);
@@ -248,7 +269,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
             if(populationFinished&&inFlight==0&&!completed&&!failed){journal.appendAnchorCompleted(worldKey,anchor);completed=true;sessions.remove(anchor);refreshAll();}
         }
         private void ensureOpen(){if(completed||failed||sessions.get(anchor)!=this)throw new IllegalStateException("Anchor session is not active");}
-        @Override public void close(){lock.lock();try{if(!completed){failed=true;sessions.remove(anchor);}}finally{lock.unlock();}}
+        @Override public void close(){lock.lock();try{if(!completed){failed=true;sessions.remove(anchor);requestedAnchors.remove(anchor);}}finally{lock.unlock();}}
     }
 
     public final class PlacementTicket implements AutoCloseable{
@@ -286,6 +307,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
             }
             for (AnchorSession session : sessions.values()) session.failed = true;
             sessions.clear();
+            requestedAnchors.clear();
         } finally { lock.unlock(); }
     }
 
