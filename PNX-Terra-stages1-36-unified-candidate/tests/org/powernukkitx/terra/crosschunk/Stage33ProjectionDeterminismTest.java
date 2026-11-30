@@ -54,6 +54,15 @@ public final class Stage33ProjectionDeterminismTest {
         check(conflictingIdentityRejected,
                 "same stable placement identity with different content fails closed");
 
+        boolean conflictingDigestRejected = false;
+        try {
+            PlacementDigest.compute(List.of(first, conflictingIdentity), target);
+        } catch (IllegalStateException expected) {
+            conflictingDigestRejected = expected.getMessage().contains("Conflicting placement records");
+        }
+        check(conflictingDigestRejected,
+                "digest refuses ambiguous duplicate stable identities instead of hashing inconsistent history");
+
         var intentsA = intentRecord(world, new ChunkPos(-1, 2), "intent-a", x, y, z,
                 new BlockEntityIntent(x, y, z, "Chest", new byte[]{1}),
                 List.of(new PhysicsIntent(x, y, z, false), new PhysicsIntent(x, y, z, true)),
