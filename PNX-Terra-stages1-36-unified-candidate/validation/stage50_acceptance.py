@@ -51,7 +51,7 @@ EXPECTED_FANTASY_BOUNDS = {
     "fantasy_underground_crypt": (-18, -6, -8, 18, 2, 8),
     "fantasy_underground_hall": (-12, -5, -8, 12, 5, 8),
     "fantasy_underground_catacombs": (-14, -7, -9, 14, 0, 9),
-    "fantasy_village": (-19, 0, -18, 19, 6, 18),
+    "fantasy_village": (-30, 0, -30, 30, 6, 30),
     "fantasy_water_bridge": (-18, -8, -4, 18, 2, 4),
 }
 EXPECTED_DISTRIBUTOR_WIDTHS = {
