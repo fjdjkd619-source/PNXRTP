@@ -1,5 +1,16 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
+
+on_error() {
+  local status=$?
+  echo "PNX-Terra runtime smoke failed at line ${BASH_LINENO[0]:-unknown} (exit ${status})" >&2
+  if [[ -n "${OUTPUT_DIR:-}" && -f "${OUTPUT_DIR}/server.log" ]]; then
+    echo "----- PNX server.log (last 300 lines) -----" >&2
+    tail -n 300 "${OUTPUT_DIR}/server.log" >&2 || true
+  fi
+  exit "$status"
+}
+trap on_error ERR
 
 SERVER_JAR=""
 ADAPTER_JAR=""
