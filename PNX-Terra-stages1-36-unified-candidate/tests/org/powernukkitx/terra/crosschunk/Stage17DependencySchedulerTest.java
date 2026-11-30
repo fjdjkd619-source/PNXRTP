@@ -12,6 +12,15 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class Stage17DependencySchedulerTest {
     public static void main(String[] args) throws Exception {
         check(CrossChunkDependencyScheduler.expectedAnchors(new ChunkPos(0,0),0,0).equals(Set.of(new ChunkPos(0,0))),"zero reach anchor set");
+        check(CrossChunkDependencyScheduler.expectedAnchors(new ChunkPos(0,0),256,256).size()==1089,
+                "256-block runtime fallback remains within the dependency fan-out budget");
+        boolean excessiveEnvelopeRejected=false;
+        try {
+            CrossChunkDependencyScheduler.expectedAnchors(new ChunkPos(0,0),4096,4096);
+        } catch (IllegalArgumentException expectedFailure) {
+            excessiveEnvelopeRejected=expectedFailure.getMessage().contains("safety limit");
+        }
+        check(excessiveEnvelopeRejected,"extreme dependency envelope is rejected before anchor-set allocation");
         Set<ChunkPos> neg=CrossChunkDependencyScheduler.expectedAnchors(new ChunkPos(-1,-1),16,16);
         check(neg.contains(new ChunkPos(-2,-2))&&neg.contains(new ChunkPos(-1,-1))&&neg.contains(new ChunkPos(0,0)),"negative and positive overlap envelope");
 
