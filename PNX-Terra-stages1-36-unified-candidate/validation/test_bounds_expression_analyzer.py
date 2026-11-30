@@ -192,6 +192,27 @@ for (num i = 0; i < 4; i = i + 1) {
             with self.assertRaisesRegex(analyzer.AnalysisError, "loop-carried assignment"):
                 analyzer.static_script("mutating", {"mutating": path})
 
+    def test_loop_dependent_coordinate_assignment_fails_closed(self):
+        # A non-predeclared value assigned in a loop must not be treated as a
+        # constant when it feeds a world-coordinate call.
+        source = """
+for (num i = 0; i < 4; i = i + 1) {
+    offset = i * 2;
+    block(offset, 0, 0, "minecraft:stone");
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "loop_coordinate_dependency.tesf"
+            path.write_text(source, encoding="utf-8")
+            with self.assertRaisesRegex(
+                analyzer.AnalysisError,
+                "loop-dependent coordinate/range variable offset",
+            ):
+                analyzer.static_script(
+                    "loop_coordinate_dependency",
+                    {"loop_coordinate_dependency": path},
+                )
+
     def test_while_loop_fails_closed(self):
         source = """
 num y = 0;
