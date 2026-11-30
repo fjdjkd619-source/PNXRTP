@@ -227,6 +227,15 @@ public class PNXServerWorld implements ServerWorld {
                     level.merge(anchorWrites);
                 }
                 transaction.guard.complete();
+                int committedWrites = transaction.staged.getBlocks().size();
+                if (committedWrites > 0 || !transaction.blockEntities.isEmpty()
+                        || !transaction.physics.isEmpty() || !transaction.entitySpawns.isEmpty()) {
+                    log.info("[PNX-Terra] Structure placement committed feature={} structure={} origin=({}, {}, {}) writes={} blockEntities={} physics={} entities={}",
+                            transaction.featureId, transaction.structureId,
+                            transaction.originX, transaction.originY, transaction.originZ,
+                            committedWrites, transaction.blockEntities.size(),
+                            transaction.physics.size(), transaction.entitySpawns.size());
+                }
                 finish();
                 return true;
             }
