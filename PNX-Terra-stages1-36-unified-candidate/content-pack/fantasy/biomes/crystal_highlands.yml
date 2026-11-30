@@ -2,7 +2,7 @@ id: CRYSTAL_HIGHLANDS
 type: BIOME
 extends:
   - ENVIRONMENT_LAND_TEMPERATE_OCEANIC
-  - EQ_LAND
+  - EQ_MOUNTAINS
   - CARVING_LAND
   - BASE
 color: $biomes/colors.yml:CRYSTAL_HIGHLANDS
@@ -29,6 +29,9 @@ slant:
       - << meta.yml:palette-bottom
 
 features:
+  landforms:
+    - SMALL_MOSSY_BOULDER_PATCHES
+    - MOSSY_BOULDERS
   flora:
     - GRASS
   trees:
