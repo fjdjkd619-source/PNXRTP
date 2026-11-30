@@ -76,10 +76,17 @@ BIOME_FILES=(
 for file in "${BIOME_FILES[@]}"; do
   [[ -s "$PACK/biomes/$file" ]] || { echo "Missing fantasy biome source: $file" >&2; exit 1; }
 done
-mkdir -p "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy"
-for file in "${BIOME_FILES[@]}"; do
+mkdir -p "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy" \
+  "$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy" \
+  "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy"
+for file in crystal_highlands.yml enchanted_grove.yml ancient_highlands.yml; do
   install -m 0644 "$PACK/biomes/$file" "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/$file"
 done
+for file in crystal_highlands_mediterranean.yml ancient_highlands_mediterranean.yml; do
+  install -m 0644 "$PACK/biomes/$file" "$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy/$file"
+done
+install -m 0644 "$PACK/biomes/enchanted_grove_subtropical.yml" \
+  "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml"
 
 # Register biome colors and insert the fantasy biome choices into climate/elevation buckets.
 python3 - "$TERRA_CONFIG/biomes/colors.yml" "$TERRA_CONFIG/biome-distribution/stages/set_biomes_in_climates.yml" <<'PY'
@@ -91,6 +98,9 @@ color_entries = {
     "CRYSTAL_HIGHLANDS": "0x72b8c9",
     "ENCHANTED_GROVE": "0x477a52",
     "ANCIENT_HIGHLANDS": "0x8c8065",
+    "CRYSTAL_HIGHLANDS_MEDITERRANEAN": "0x79aeb9",
+    "ANCIENT_HIGHLANDS_MEDITERRANEAN": "0x96836a",
+    "ENCHANTED_GROVE_SUBTROPICAL": "0x3f895b",
 }
 for key, value in color_entries.items():
     if not re.search(rf"(?m)^{key}:\s*", colors):
@@ -111,10 +121,15 @@ def add_to_bucket(bucket, biome):
 for bucket in ("temperate-hot-highlands", "temperate-warm-highlands", "temperate-cold-highlands"):
     add_to_bucket(bucket, "CRYSTAL_HIGHLANDS")
     add_to_bucket(bucket, "ANCIENT_HIGHLANDS")
+# Mediterranean variants are selected in the dry temperate mountain bands.
+for bucket in ("temperate-hot-dry-highlands", "temperate-warm-dry-highlands"):
+    add_to_bucket(bucket, "CRYSTAL_HIGHLANDS_MEDITERRANEAN")
+    add_to_bucket(bucket, "ANCIENT_HIGHLANDS_MEDITERRANEAN")
 
 # Enchanted groves are lowland/forest biomes, not highland placements.
 for bucket in ("temperate-hot", "temperate-warm", "temperate-cold"):
     add_to_bucket(bucket, "ENCHANTED_GROVE")
+    add_to_bucket(bucket, "ENCHANTED_GROVE_SUBTROPICAL")
 
 climates_path.write_text(climates, encoding="utf-8")
 print("Fantasy biome distribution registered across 6 temperate climate/elevation buckets")
@@ -246,6 +261,17 @@ assignments = {
             "FANTASY_WATER_BRIDGES",
         ],
     },
+    "crystal_highlands_mediterranean.yml": {
+        "landforms": ["FANTASY_FLOATING_ISLANDS", "FANTASY_CRYSTAL_CLUSTERS"],
+        "structures": ["FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS", "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES"],
+    },
+    "ancient_highlands_mediterranean.yml": {
+        "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
+        "structures": ["FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS", "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES"],
+    },
+    "enchanted_grove_subtropical.yml": {
+        "structures": ["FANTASY_HOMESTEADS", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_WATER_BRIDGES"],
+    },
 }
 for filename, stages in assignments.items():
     path = root / filename
@@ -295,6 +321,9 @@ grep -Fq -- "- UNDERGROUND_WATER_STREAMS" "$TERRA_CONFIG/biomes/abstract/base.ym
 CRYSTAL_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml"
 ANCIENT_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml"
 GROVE_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml"
+CRYSTAL_MED_BIOME="$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy/crystal_highlands_mediterranean.yml"
+ANCIENT_MED_BIOME="$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy/ancient_highlands_mediterranean.yml"
+GROVE_SUBTROPICAL_BIOME="$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml"
 for feature in FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES; do
   grep -Fq -- "- $feature" "$CRYSTAL_BIOME" || { echo "Missing $feature in Crystal Highlands" >&2; exit 1; }
 done
@@ -303,6 +332,15 @@ for feature in FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_CASTL
 done
 for feature in FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES; do
   grep -Fq -- "- $feature" "$GROVE_BIOME" || { echo "Missing $feature in Enchanted Grove" >&2; exit 1; }
+done
+for feature in FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES; do
+  grep -Fq -- "- $feature" "$CRYSTAL_MED_BIOME" || { echo "Missing $feature in Mediterranean Crystal Highlands" >&2; exit 1; }
+done
+for feature in FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES; do
+  grep -Fq -- "- $feature" "$ANCIENT_MED_BIOME" || { echo "Missing $feature in Mediterranean Ancient Highlands" >&2; exit 1; }
+done
+for feature in FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES; do
+  grep -Fq -- "- $feature" "$GROVE_SUBTROPICAL_BIOME" || { echo "Missing $feature in Subtropical Enchanted Grove" >&2; exit 1; }
 done
 if grep -Eq '^    - FANTASY_' "$TERRA_CONFIG/biomes/abstract/base.yml"; then
   echo "Fantasy features must not be globalized through BASE" >&2
