@@ -38,6 +38,14 @@ locator:
           - type: MATCH_SOLID
             offset: -7
 
+    - type: ADJACENT_PATTERN
+      range: *range
+      pattern:
+        type: MATCH_AIR
+        offset:
+          min: -5
+          max: -2
+
 structures:
   distribution:
     type: CONSTANT
