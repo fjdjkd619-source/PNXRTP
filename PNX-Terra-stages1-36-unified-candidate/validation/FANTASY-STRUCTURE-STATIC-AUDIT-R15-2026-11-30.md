@@ -83,3 +83,5 @@ The ancient-city script now adds four continuous three-block-wide gravel approac
 ## Underground catacomb chamber connectivity
 
 The three-chamber catacomb geometry contains two three-block-wide doorways at local X = -5 and X = +5. A static coordinate audit confirmed that each doorway is unobstructed across Z = -1..1 and Y = -1..-6 (18 air-space cells per doorway). Stage 50 now fails if any explicit block placement occupies either doorway volume. This verifies the authored structure's internal chamber connections only; it does not prove that the structure is placed in a suitable cave or that TerraScript executes the placements correctly.
+
+The acceptance check also requires the solid partition wall segments around each doorway: 96 occupied cells per partition (six vertical layers across the sixteen non-doorway Z positions). This ensures the open connectors are intentional doorways through actual chamber dividers, rather than merely empty coordinates in an otherwise absent wall.
