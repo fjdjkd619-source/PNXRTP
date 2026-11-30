@@ -10,12 +10,14 @@ import org.jetbrains.annotations.NotNull;
 public record PNXChunkDelegate(ServerWorld world, IChunk chunk) implements Chunk {
     @Override
     public void setBlock(int x, int y, int z, BlockState blockState, boolean physics) {
-        setBlock(x, y, z, blockState);
+        // Never mutate IChunk directly: doing so bypasses the placement guard, WAL,
+        // cross-chunk projection and durable finalization path.
+        world.setBlockState(x, y, z, blockState, physics);
     }
 
     @Override
     public void setBlock(int x, int y, int z, @NotNull BlockState blockState) {
-        chunk.setBlockState(x, y, z, ((PNXBlockStateDelegate) blockState).getHandle());
+        world.setBlockState(x, y, z, blockState, false);
     }
 
     @Override
