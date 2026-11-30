@@ -56,16 +56,21 @@ def generator(name, dimension_id, dimension_name, min_y, max_y, sections, preset
     }
 
 if path.exists():
-    data = json.loads(path.read_text(encoding="utf-8"))
+    original = path.read_text(encoding="utf-8")
+    data = json.loads(original)
+    if not isinstance(data, dict):
+        raise SystemExit("Existing config.json root must be an object")
     generators = data.get("generators")
     if not isinstance(generators, dict) or not generators:
         raise SystemExit("Existing config.json has no generators map; refusing to replace it")
-    overworld = generators.get("0", generators.get(0))
-    if not isinstance(overworld, dict):
+    key = "0" if "0" in generators else 0 if 0 in generators else None
+    if key is None or not isinstance(generators[key], dict):
         raise SystemExit("Existing config.json has no overworld generator entry (key 0)")
+    overworld = generators[key]
     backup = path.with_suffix(path.suffix + ".pre-terra.bak")
     if not backup.exists():
-        backup.write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+        backup.write_text(original, encoding="utf-8")
+    # Keep every existing generator option, seed and dimension setting intact.
     overworld["name"] = "terra"
     preset = overworld.get("preset")
     if not isinstance(preset, dict):
@@ -73,6 +78,7 @@ if path.exists():
     preset["pack"] = "overworld"
     preset.setdefault("structures", True)
     overworld["preset"] = preset
+    data["generators"] = generators
 else:
     data = {
         "format": "leveldb",
@@ -89,7 +95,7 @@ tmp = path.with_suffix(path.suffix + ".tmp")
 tmp.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 tmp.replace(path)
 print(f"Terra generator configured for overworld: {path}")
-print("Nether and End generators remain vanilla PNX generators.")
+print("Existing seed, dimension settings, and Nether/End generators were preserved.")
 PY
 
 echo "NOTE: Existing chunks are not regenerated. For a fully Terra-generated world, create a NEW world name before first startup."
