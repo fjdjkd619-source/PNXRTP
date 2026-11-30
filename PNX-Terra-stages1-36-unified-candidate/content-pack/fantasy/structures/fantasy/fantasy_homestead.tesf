@@ -591,8 +591,12 @@ block(-7, 1, -7, "minecraft:barrel");
 block(7, 1, -7, "minecraft:hay_block");
 block(7, 1, 7, "minecraft:composter");
 
-// Four suspended lanterns light the homestead's main room; each is fixed beneath the spruce ceiling.
-block(-2, 5, -2, "minecraft:lantern");
-block(2, 5, -2, "minecraft:lantern");
-block(-2, 5, 2, "minecraft:lantern");
-block(2, 5, 2, "minecraft:lantern");
+// Four standing lanterns light the homestead's main room from the cobblestone floor.
+
+
+
+
+block(-3, 1, -2, "minecraft:lantern");
+block(3, 1, -2, "minecraft:lantern");
+block(-3, 1, 2, "minecraft:lantern");
+block(3, 1, 2, "minecraft:lantern");
