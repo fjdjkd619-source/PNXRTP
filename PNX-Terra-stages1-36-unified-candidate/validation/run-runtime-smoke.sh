@@ -259,7 +259,8 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "script_load_errors_observed": false,
   "script_execution_scope": "runtime log contains no observed TerraScript load errors; successful parsing and execution of every script are not independently instrumented",
   "fantasy_feature_definitions_wired": ${#FEATURE_FILES[@]},
-  "fantasy_biome_definitions_wired": ${#FANTASY_BIOMES[@]},\n  "surface_biome_definitions_wired": $surface_biome_count,
+  "fantasy_biome_definitions_wired": ${#FANTASY_BIOMES[@]},
+  "surface_biome_definitions_wired": $surface_biome_count,
   "fantasy_structure_scripts_loaded_in_pack": $structure_count,
   "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
 }
