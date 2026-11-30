@@ -276,7 +276,11 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private void validateEntitySpawnOwnership(String placementId, PlacementRecord record) throws IOException {
+        Set<java.util.UUID> seenInPlacement = new HashSet<>();
         for (EntitySpawnIntent spawn : record.entitySpawns()) {
+            if (!seenInPlacement.add(spawn.stableUuid())) {
+                throw new IOException("Placement contains duplicate entity UUID: " + spawn.stableUuid());
+            }
             String owner = entitySpawnOwners.get(spawn.stableUuid());
             if (owner != null && !owner.equals(placementId))
                 throw new IOException("Entity UUID is already owned by another placement: " + spawn.stableUuid());
