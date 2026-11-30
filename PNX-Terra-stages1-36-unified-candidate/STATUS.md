@@ -223,3 +223,5 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Runtime smoke requires at least 1,280 classified generated columns and records land/ocean counts and local land percentage separately from the 4,096-point biome-provider sample.
 - The generated chunks are near spawn, so this is a terrain-generation consistency diagnostic, not a world-scale land/ocean estimate. The broad biome-provider sample remains the world-scale proxy; a larger distributed generated-chunk survey is still needed for a definitive measured ratio.
 - Stage 50 now requires the generator sampling hook and smoke output contract. No tests, Stage 50 run, build or runtime smoke was executed.
+
+- Follow-up hardening: the smoke script now verifies `land + ocean == columns` and recomputes the reported land percentage within 0.02 percentage points. The biome-provider JSON section explicitly labels itself as biome-only and points to the separate generated-block sample.
