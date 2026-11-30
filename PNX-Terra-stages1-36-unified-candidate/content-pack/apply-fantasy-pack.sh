@@ -81,6 +81,7 @@ BIOME_FILES=(
   enchanted_grove.yml
   ancient_highlands.yml
   whispering_plains.yml
+  whispering_valleys.yml
   crystal_highlands_mediterranean.yml
   ancient_highlands_mediterranean.yml
   enchanted_grove_subtropical.yml
@@ -94,7 +95,7 @@ mkdir -p "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy" \
   "$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy" \
   "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy" \
   "$TERRA_CONFIG/biomes/cave/fantasy"
-for file in crystal_highlands.yml enchanted_grove.yml ancient_highlands.yml whispering_plains.yml; do
+for file in crystal_highlands.yml enchanted_grove.yml ancient_highlands.yml whispering_plains.yml whispering_valleys.yml; do
   install -m 0644 "$PACK/biomes/$file" "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/$file"
 done
 for file in crystal_highlands_mediterranean.yml ancient_highlands_mediterranean.yml fantasy_canyonlands.yml; do
@@ -156,6 +157,7 @@ color_entries = {
     "FANTASY_CRYSTAL_CAVES": "0x7454a8",
     "FANTASY_CANYONLANDS": "0xb36f42",
     "FANTASY_WHISPERING_PLAINS": "0x86a96f",
+    "FANTASY_WHISPERING_VALLEYS": "0x5f8f79",
 }
 for key, value in color_entries.items():
     if not re.search(rf"(?m)^{key}:\s*", colors):
@@ -174,6 +176,7 @@ def add_to_bucket(bucket, biome):
     climates = climates[:match.end()] + f"        - {biome}: 1\n" + climates[match.end():]
 # Keep fantasy highlands available across the full temperate elevation band.
 for bucket in ("temperate-hot-highlands", "temperate-warm-highlands", "temperate-cold-highlands"):
+    add_to_bucket(bucket, "FANTASY_WHISPERING_VALLEYS")
     add_to_bucket(bucket, "CRYSTAL_HIGHLANDS")
     add_to_bucket(bucket, "ANCIENT_HIGHLANDS")
 # Mediterranean variants are selected in the dry temperate mountain bands.
@@ -340,6 +343,13 @@ assignments = {
             "FANTASY_WATER_BRIDGES",
         ],
     },
+    "whispering_valleys.yml": {
+        "preprocessors": ["TRAVERTINE_WATER"],
+        "postprocessors": ["TRAVERTINE_WATERFALLS"],
+        "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
+        "flora": ["TALL_GRASS", "WHITE_FLOWER_COVER", "BUSH"],
+        "structures": ["FANTASY_LAKES", "FANTASY_VILLAGES", "FANTASY_WATER_BRIDGES", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_ANCIENT_SANCTUARIES"],
+    },
     "whispering_plains.yml": {
         "flora": ["TALL_GRASS", "WHITE_FLOWER_COVER", "BUSH"],
         "structures": ["FANTASY_LAKES", "FANTASY_VILLAGES", "FANTASY_HOMESTEADS", "FANTASY_WATER_BRIDGES"],
@@ -386,6 +396,7 @@ biome_roots = {
     "ancient_highlands.yml": oceanic_root,
     "enchanted_grove.yml": oceanic_root,
     "whispering_plains.yml": oceanic_root,
+    "whispering_valleys.yml": oceanic_root,
     "crystal_highlands_mediterranean.yml": mediterranean_root,
     "ancient_highlands_mediterranean.yml": mediterranean_root,
     "enchanted_grove_subtropical.yml": subtropical_root,
@@ -433,6 +444,9 @@ grep -Fq -- "id: EQ_ROCKY" "$TERRA_CONFIG/biomes/abstract/terrain/land/eq_rocky.
 }
 grep -Fq -- "id: EQ_ROCKY_BUTTES" "$TERRA_CONFIG/biomes/abstract/terrain/land/eq_rocky_buttes.yml" || {
   echo "Required EQ_ROCKY_BUTTES canyonlands terrain profile is missing" >&2; exit 1;
+}
+grep -Fq -- "id: EQ_ERODED_MOUNTAINS" "$TERRA_CONFIG/biomes/abstract/terrain/land/legacy/eq_eroded_mountains.yml" || {
+  echo "Required EQ_ERODED_MOUNTAINS valley terrain profile is missing" >&2; exit 1;
 }
 grep -Fq -- "- UNDERGROUND_WATER_LAKES" "$TERRA_CONFIG/biomes/abstract/base.yml" || {
   echo "Base underground water lake preprocessor is missing" >&2; exit 1;
@@ -536,6 +550,7 @@ grep -Fq -- "- RIVER: 1" "$RIVER_STAGE" || {
 CRYSTAL_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml"
 ANCIENT_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml"
 GROVE_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml"
+VALLEYS_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/whispering_valleys.yml"
 PLAINS_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/whispering_plains.yml"
 CRYSTAL_MED_BIOME="$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy/crystal_highlands_mediterranean.yml"
 ANCIENT_MED_BIOME="$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy/ancient_highlands_mediterranean.yml"
@@ -546,6 +561,9 @@ for feature in FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_
 done
 for feature in FANTASY_ANCIENT_CITIES FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES; do
   grep -Fq -- "- $feature" "$ANCIENT_BIOME" || { echo "Missing $feature in Ancient Highlands" >&2; exit 1; }
+done
+for feature in FANTASY_LAKES FANTASY_VILLAGES FANTASY_WATER_BRIDGES FANTASY_RUINED_WATCHTOWERS FANTASY_ANCIENT_SANCTUARIES FANTASY_CRYSTAL_CLUSTERS; do
+  grep -Fq -- "- $feature" "$VALLEYS_BIOME" || { echo "Missing $feature in Whispering Valleys" >&2; exit 1; }
 done
 for feature in FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_WATER_BRIDGES; do
   grep -Fq -- "- $feature" "$PLAINS_BIOME" || { echo "Missing $feature in Whispering Plains" >&2; exit 1; }
