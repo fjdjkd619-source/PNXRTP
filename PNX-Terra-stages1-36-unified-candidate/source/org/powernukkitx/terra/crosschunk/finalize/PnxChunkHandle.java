@@ -77,13 +77,20 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
     public void rollbackBlockEntityIntents() {
         List<org.powernukkitx.blockentity.BlockEntity> rollback = pendingBlockEntityRollback;
         pendingBlockEntityRollback = List.of();
+        Throwable firstFailure = null;
         for (int i = rollback.size() - 1; i >= 0; i--) {
             try {
                 rollback.get(i).close();
-            } catch (RuntimeException ignored) {
-                // Preserve the original finalization/save failure; all remaining objects still get closed.
+            } catch (Throwable rollbackFailure) {
+                // Continue closing every object; the coordinator attaches this cleanup failure
+                // to the original pre-save failure without replacing it.
+                if (firstFailure == null) firstFailure = rollbackFailure;
+                else if (firstFailure != rollbackFailure) firstFailure.addSuppressed(rollbackFailure);
             }
         }
+        if (firstFailure instanceof Error error) throw error;
+        if (firstFailure instanceof RuntimeException runtimeFailure) throw runtimeFailure;
+        if (firstFailure != null) throw new IllegalStateException("BlockEntity rollback failed", firstFailure);
     }
 
     @Override
