@@ -496,17 +496,48 @@ def validate_loop_mutations(source: str):
 
 
 def iter_calls(source: str):
-    """Yield function name and balanced argument text, respecting nested calls/strings."""
+    """Yield executable Terra calls, ignoring call-like text inside quoted strings."""
+    names = {
+        "block", "debugBlock", "getBlock", "check", "structure", "entity",
+        "loot", "pull", "spawnEntity", "spawn_entity",
+    }
     i = 0
-    name_re = re.compile(r"\b(block|debugBlock|getBlock|check|structure|entity|loot|pull|spawnEntity|spawn_entity)\s*\(")
-    while True:
-        m = name_re.search(source, i)
-        if not m:
-            return
-        opening = source.find("(", m.start())
-        end = matching(source, opening)
-        yield m.group(1), source[opening + 1:end]
-        i = end + 1
+    quote = None
+    escaped = False
+    while i < len(source):
+        char = source[i]
+        if quote is not None:
+            if char == quote and not escaped:
+                quote = None
+            if char == "\\" and not escaped:
+                escaped = True
+            else:
+                escaped = False
+            i += 1
+            continue
+        if char in ("'", '"'):
+            quote = char
+            i += 1
+            continue
+        if char.isalpha() or char == "_":
+            end_name = i + 1
+            while end_name < len(source) and (source[end_name].isalnum() or source[end_name] == "_"):
+                end_name += 1
+            name = source[i:end_name]
+            if name in names:
+                opening = end_name
+                while opening < len(source) and source[opening].isspace():
+                    opening += 1
+                if opening < len(source) and source[opening] == "(":
+                    closing = matching(source, opening)
+                    yield name, source[opening + 1:closing]
+                    i = closing + 1
+                    continue
+            i = end_name
+            continue
+        i += 1
+    if quote is not None:
+        raise AnalysisError("unterminated string while scanning TerraScript calls")
 
 
 def static_schematic(script_id: str, path: Path) -> Profile:
