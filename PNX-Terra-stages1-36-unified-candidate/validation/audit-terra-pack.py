@@ -209,7 +209,7 @@ def main() -> int:
         raise SystemExit(f"Terra metadata file missing: {meta_path}")
     meta_source = meta_path.read_text(encoding="utf-8")
     meta_keys = set(re.findall(r"(?m)^([A-Za-z0-9_-]+):", meta_source))
-    meta_reference_re = re.compile(r"\\$\\{?meta\\.yml:([A-Za-z0-9_-]+)\\}?")
+    meta_reference_re = re.compile(r"\$\{?meta\.yml:([A-Za-z0-9_-]+)\}?")
     meta_references: dict[str, set[str]] = defaultdict(set)
     unresolved_meta_references: dict[str, set[str]] = defaultdict(set)
     for source_path in [*all_yamls, *scripts]:
