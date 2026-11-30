@@ -104,6 +104,21 @@ jobs:
           git -C "$GITHUB_WORKSPACE/adapter" diff --check
           echo "STAGE_1_48_PATCH_CHAIN=PASS"
 
+      - name: Run Stage 50 static acceptance for audited source and ConfigPack
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          bash "$CANDIDATE/validation/run-stage50-acceptance.sh" \
+            --candidate "$CANDIDATE" \
+            --terra-config "$GITHUB_WORKSPACE/terra-config" \
+            --pnx "$GITHUB_WORKSPACE/pnx" \
+            --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
+            --bounds-catalog "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            --bounds-summary "$RUNNER_TEMP/bounds-profile-summary.json" \
+            --output "$RUNNER_TEMP/stage50-acceptance.json" \
+            2>&1 | tee "$RUNNER_TEMP/stage50-acceptance.log"
+
       - name: Upload Stage 48 and 49 audit artifacts
         uses: actions/upload-artifact@v4
         with:
