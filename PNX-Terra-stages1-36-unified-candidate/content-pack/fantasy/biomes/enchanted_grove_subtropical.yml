@@ -1,0 +1,38 @@
+id: ENCHANTED_GROVE_SUBTROPICAL
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_TEMPERATE_SUBTROPICAL_HUMID
+  - EQ_MULTI_TERRACED_LAND
+  - CARVING_LAND
+  - BASE
+color: $biomes/colors.yml:ENCHANTED_GROVE_SUBTROPICAL
+
+tags:
+  - LAND_CAVES
+  - USE_RIVER
+
+vanilla: minecraft:dark_forest
+
+palette:
+  - GRASS: $meta.yml:top-y
+  - MOSS_STONE: $meta.yml:top-y - 1
+  - << meta.yml:palette-bottom
+
+features:
+  landforms:
+    - MOSSY_BOULDERS
+    - SMALL_MOSSY_BOULDER_PATCHES
+  flora:
+    - GRASS
+    - POPPY_PATCH
+    - DANDELION_PATCH
+    - BUSH
+    - ROSE_BUSH_PATCH
+    - PEONY_PATCH
+    - LILAC_PATCH
+    - LILY_OF_THE_VALLEY_PATCH
+    - LEAF_LITTER
+  trees:
+    - SPARSE_OAK_TREES
+    - SPARSE_FALLEN_OAK_TREES
+    - DENSE_OAK_TREE_PATCHES
