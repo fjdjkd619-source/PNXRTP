@@ -55,7 +55,7 @@ index b4785d2..cb63183 100644
                  if (entity == null) throw new IOException("PNX entity registry has no factory for " + intent.type());
                  created.add(entity);
                  if (entity.isClosed()) throw new IOException("PNX cancelled or rejected entity spawn " + intent.stableUuid());
-@@ -99,10 +99,26 @@ public final class PnxEntitySpawnIntentApplier {
+@@ -99,9 +99,25 @@ public final class PnxEntitySpawnIntentApplier {
          return Math.abs(left - right) <= 1.0e-5;
      }
  
@@ -85,7 +85,7 @@ index b4785d2..cb63183 100644
 diff --git a/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java b/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java
 --- a/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java
 +++ b/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java
-@@ -140,7 +140,11 @@
+@@ -140,8 +140,12 @@
 -    public record Batch(List<Entity> created, List<Entity> all) {
 +    public record Batch(List<Entity> created, List<Entity> all, List<Entity> stagedToActivate) {
 +        public Batch(List<Entity> created, List<Entity> all) {
