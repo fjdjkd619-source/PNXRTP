@@ -178,3 +178,12 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Added a Stage 50 final-write gate for both underground crypt side-chamber connectors: 12 doorway cells must remain air and six lintel cells must remain deepslate brick.
 
 - Opened two opposing 3×3 cave-facing wall portals in each of the catacomb, hall and crypt structures (54 final air cells total). Stage 50 now gates every portal cell. External cave access is not guaranteed by the existing vertical-only locator and requires runtime validation.
+
+## Underground cave-access update — R15
+
+- Reworked all three underground structures from two isolated wall openings into four-direction corridor networks connected to a natural-cave locator.
+- Added `ADJACENT_PATTERN` + `MATCH_AIR` clearance to catacomb, hall and crypt feature definitions. The required adjacent air spans the exact height of each corridor.
+- Carved 405 air cells in catacombs, 351 in halls and 306 in crypts. Crypt corridors remain two blocks high to preserve the internal doorway lintels.
+- Stage 50 now checks every corridor cell and validates the adjacent locator configuration. Static overlap profile for catacombs is now 42 duplicate coordinates, 12 conflicting writes and 30 identical writes.
+- Updated structure audit totals: 29,099 literal block calls, 28,544 unique coordinates, 537 repeated coordinates, 498 conflicting and 39 identical repeated writes.
+- Runtime placement, Terra 6.6.1 parsing and real cave connection are not yet certified. No build or test run was started.
