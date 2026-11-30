@@ -411,6 +411,19 @@ def main() -> None:
         require(len(matched) == 1, f"{feature_id}: expected exactly one YAML feature definition")
         path, data = matched[0]
         require(data.get("type") == "FEATURE", f"{feature_id}: type must be FEATURE")
+        if feature_id == "FANTASY_WATER_BRIDGES":
+            locator = data.get("locator", {})
+            water_range = locator.get("range", {}) if isinstance(locator, dict) else {}
+            water_pattern = locator.get("pattern", {}) if isinstance(locator, dict) else {}
+            require(locator.get("type") == "PATTERN",
+                    "FANTASY_WATER_BRIDGES: water-surface pattern locator missing")
+            require(water_range.get("min") == "${meta.yml:ocean-level} - 1"
+                    and water_range.get("max") == "$meta.yml:top-y",
+                    "FANTASY_WATER_BRIDGES: locator must search from sea level through elevated surface rivers")
+            require(water_pattern.get("type") == "MATCH"
+                    and water_pattern.get("block") == "minecraft:water"
+                    and water_pattern.get("offset") == 0,
+                    "FANTASY_WATER_BRIDGES: locator must anchor directly on a water block")
         grid_widths = padded_grid_widths(data.get("distributor", {}))
         require(EXPECTED_DISTRIBUTOR_WIDTHS[feature_id] in grid_widths,
                 f"{feature_id}: expected PADDED_GRID width {EXPECTED_DISTRIBUTOR_WIDTHS[feature_id]}, found {grid_widths}")
