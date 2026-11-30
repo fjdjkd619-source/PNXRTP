@@ -173,3 +173,5 @@ The ancient-city district now has four continuous three-wide gravel approach roa
 ## Catacomb connector acceptance — 2026-11-30
 
 Stage 50 now validates both internal catacomb chamber connectors: for X = -5 and +5, the volume Z = -1..1 and Y = -1..-6 must contain no explicit block placements. The audit found 36 unobstructed cells across the two passages. This protects the three-chamber route from accidental geometry regressions; runtime placement remains untested.
+
+The catacomb connectivity gate now verifies both sides of the intended topology: each three-wide doorway volume stays unoccupied, while the surrounding partition wall is fully present across its six vertical layers and sixteen non-doorway positions (96 required placements per partition).
