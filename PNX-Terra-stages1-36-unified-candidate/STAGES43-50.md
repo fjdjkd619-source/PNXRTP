@@ -225,3 +225,7 @@ The smoke script also checks arithmetic integrity: land plus ocean columns must 
 ## Ruined-watchtower ladder correction
 
 The watchtower's former 32 ladder blocks were floating in the central shaft without a backing wall. They are replaced by 18 east-facing ladder blocks at X=-4, Z=1, Y=1..18, attached to the existing west wall at X=-5. The wall is stone bricks through Y=17 and stone-brick wall at Y=18. The ladder now crosses the three landing/loft levels and reaches the parapet. Stage 50 checks all 18 final ladder states and backing blocks, and ensures the old central ladder coordinates are clear. Current source audit totals: 29,086 block calls, 28,531 unique coordinates, 537 repeated coordinates (498 conflicting, 39 identical). The structure bounds remain unchanged. This is static geometry evidence; runtime climbability remains unverified.
+
+## Watchtower entrance and ladder access
+
+The ruined watchtower now has a supported 18-rung east-facing ladder on the inner west wall and a two-wide, two-block-high ground entrance through the east wall. The entrance retains its stone-brick sill and connects to the ladder through a clear interior route. Stage 50 checks all ladder states/support blocks, the four entrance air cells, the sill and the two-block-high passage. The script remains at 1,065 calls / 1,065 unique coordinates and within its existing bounds. Runtime player traversal is still unverified.
