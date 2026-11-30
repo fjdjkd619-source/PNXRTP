@@ -62,6 +62,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         List<ChunkPos> toRequest=new ArrayList<>();
         TargetBarrier barrier;
         lock.lock();try{
+            ensureOpen();
             barrier=targets.get(target);
             if(barrier!=null&&!barrier.expected.equals(expected))throw new IllegalStateException("Target registered with different reach envelope");
             if(barrier==null){
@@ -114,7 +115,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
     /** Activate a previously dependency-prefetched target when it becomes a player-demanded chunk. */
     public CompletableFuture<Void> activateTarget(ChunkPos target){
         TargetBarrier barrier;
-        lock.lock();try{barrier=targets.get(target);}finally{lock.unlock();}
+        lock.lock();try{ensureOpen();barrier=targets.get(target);}finally{lock.unlock();}
         if(barrier==null)throw new IllegalStateException("Target has not been registered: "+target);
         CompletableFuture<Void> ready = registerTarget(target,barrier.maxReachX,barrier.maxReachZ,true);
         ready.whenComplete((ignored, failure) -> {
@@ -130,6 +131,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         Objects.requireNonNull(anchor,"anchor");
         ensureOpen();
         lock.lock();try{
+            ensureOpen();
             if(journal.isAnchorCompleted(worldKey,anchor))throw new IllegalStateException("Anchor already durably completed: "+anchor);
             if(sessions.containsKey(anchor))throw new IllegalStateException("Anchor session already active: "+anchor);
             try {
