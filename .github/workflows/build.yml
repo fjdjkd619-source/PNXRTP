@@ -4,8 +4,6 @@ name: R15 full Gradle build and JAR artifacts
 
 on:
   workflow_dispatch:
-  push:
-    branches: [R15]
 
 concurrency:
   group: r15-full-gradle-build
