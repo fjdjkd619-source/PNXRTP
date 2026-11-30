@@ -320,8 +320,8 @@ def main() -> None:
         require(static_proof,
                 f"{structure_id}: custom fantasy structure must have a static interval proof; bounded fallback is not accepted")
         bounds_match = re.search(
-            rf'profile\\("{re.escape(structure_id)}",\\s*(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+),'
-            rf'\\s*(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+),',
+            rf'profile\("{re.escape(structure_id)}",\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),'
+            rf'\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),',
             entry_text,
         )
         require(bounds_match is not None,
