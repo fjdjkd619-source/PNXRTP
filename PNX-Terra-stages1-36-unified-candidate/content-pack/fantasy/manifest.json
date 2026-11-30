@@ -1,6 +1,6 @@
 {
   "pack_id": "pnx-terra-fantasy-overlay",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "base_pack": "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681",
   "terra_runtime": "6.6.1",
   "features": [
@@ -40,5 +40,16 @@
     "continental_spread": 1,
     "target_land_fraction_percent": 67.5,
     "note": "Offset controls land/ocean ratio; scale controls horizontal continent size. Runtime sampling is still required to measure the realized ratio."
+  },
+  "terrain_profiles": {
+    "CRYSTAL_HIGHLANDS": "EQ_MOUNTAINS",
+    "ANCIENT_HIGHLANDS": "EQ_ROCKY",
+    "ENCHANTED_GROVE": "EQ_MULTI_TERRACED_LAND"
+  },
+  "hydrology": {
+    "surface_rivers": "Inherited through USE_RIVER biome tags and pinned Terra river samplers",
+    "underground_water": "Inherited from BASE global-preprocessors: UNDERGROUND_WATER_LAKES and UNDERGROUND_WATER_STREAMS",
+    "waterfall_landmarks": "Not yet implemented as a dedicated fantasy feature",
+    "runtime_status": "Config-level integration only; not yet runtime-certified on PNX"
   }
 }
