@@ -156,3 +156,9 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Tuned ten fantasy PADDED_GRID distributors to reduce the distance between discovery opportunities: sanctuaries 512+128, castles 768+192, floating islands 768+192, homesteads 384+128, lakes/villages 640+160, watchtowers 384+128, underground halls 768+192, catacombs 512+128 and water bridges 512+128. Ancient cities remain intentionally rare at 3072+768; crystal clusters and crypts retain their tighter cave/landform layouts.
 - Verified against the pinned Terra 6.6.1 source that PADDED_GRID places one deterministic point inside each `(width + padding)` cell. The new layouts therefore increase discovery opportunities without changing structure geometry or locator rules.
 - Stage 50 now checks exact `(width, padding)` pairs rather than width alone. This is a source-level config change; no build, test, ConfigPack migration or runtime density measurement has been performed.
+
+## R15 ancient-city regional approaches — 2026-11-30
+
+- Extended the ancient-city district with four continuous three-block-wide gravel approach roads reaching 32 blocks from the structure anchor. Added 216 literal block placements; local bounds are now X/Z ±32 and Y 0..15.
+- Stage 50 independently checks the four complete road corridors and the updated literal bounds. The static audit aggregate is updated to 28,196 literal placements across thirteen scripts.
+- This improves local access around each ancient-city landmark; it does not yet create a connected world-scale road graph between settlements. No build, test, Stage 50 run or runtime generation check was launched.
