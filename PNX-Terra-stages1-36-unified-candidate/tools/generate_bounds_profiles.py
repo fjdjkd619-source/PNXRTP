@@ -324,7 +324,7 @@ def mask_string_literals(source: str) -> str:
     escaped = False
     for index, char in enumerate(source):
         if quote is not None:
-            if char != "\\n":
+            if char != "\n":
                 output[index] = " "
             if char == quote and not escaped:
                 quote = None
@@ -346,7 +346,8 @@ def variable_contexts(source: str, inherited: Optional[dict[str, Interval]] = No
     unresolved = set()
     # Loop headers are handled separately so their initializer/condition/step
     # are not mistaken for ordinary assignments.
-    body = re.sub(r"for\s*\([^)]*\)", " ", source, flags=re.S)
+    masked = mask_string_literals(source)
+    body = re.sub(r"for\s*\([^)]*\)", " ", masked, flags=re.S)
     for match in ASSIGNMENT_RE.finditer(body):
         name, expression = match.groups()
         if name in unresolved:
@@ -374,7 +375,6 @@ def string_contexts(source: str):
     """Resolve literal TerraScript string variables outside other string literals."""
     env = {}
     masked = mask_string_literals(source)
-    body = re.sub(r"for\s*\([^)]*\)", " ", masked, flags=re.S)
     for match in STRING_ASSIGNMENT_RE.finditer(source):
         if masked[match.start()] == " ":
             continue
@@ -478,7 +478,8 @@ def loop_contexts(source: str, inherited: dict[str, Interval]):
 
 def validate_loop_mutations(source: str):
     """Reject control-flow whose repeated assignments need path-sensitive analysis."""
-    if re.search(r"\bwhile\s*\(", source):
+    masked = mask_string_literals(source)
+    if re.search(r"\bwhile\s*\(", masked):
         raise AnalysisError("while loop requires runtime-bounded analysis")
     declarations = re.compile(r"(?m)^\s*(?:num|str|bool)\s+([A-Za-z_]\w*)\s*=")
     # This interval analyzer is not path-sensitive. A variable assigned inside
@@ -486,9 +487,8 @@ def validate_loop_mutations(source: str):
     # controls a nested loop range or a world-coordinate call, certifying its
     # initializer as the final value silently under-bounds structures.
     coordinate_uses = []
-    for fn_match in re.finditer(r"\b(?:block|debugBlock|getBlock|check|structure)\s*\(", source):
-        opening = source.find("(", fn_match.start())
-        args = split_args(source[opening + 1:matching(source, opening)])
+    for _, raw in iter_calls(masked):
+        args = split_args(raw)
         coordinate_uses.extend(args[:3])
     coordinate_text = " ".join(coordinate_uses)
     loop_headers = " ".join(m.group(0) for m in LOOP_RE.finditer(mask_string_literals(source)))
@@ -497,11 +497,11 @@ def validate_loop_mutations(source: str):
     # variable names out of the regex parser and makes the dependency check exact.
     coordinate_identifiers = set(re.findall(r"[A-Za-z_]\w*", coordinate_text))
     header_identifiers = set(re.findall(r"[A-Za-z_]\w*", loop_headers))
-    for loop in LOOP_RE.finditer(mask_string_literals(source)):
+    for loop in LOOP_RE.finditer(masked):
         opening = loop.end() - 1
-        closing = matching(mask_string_literals(source), opening, "{", "}")
+        closing = matching(masked, opening, "{", "}")
         declared_before = set(declarations.findall(source[:loop.start()]))
-        body = mask_string_literals(source)[opening + 1:closing]
+        body = masked[opening + 1:closing]
         # Nested loop declarations belong to their own loop scope. Do not treat
         # a nested `for (num y = ...)` initializer as a repeated assignment in
         # the enclosing loop; the nested loop is analyzed independently below.
