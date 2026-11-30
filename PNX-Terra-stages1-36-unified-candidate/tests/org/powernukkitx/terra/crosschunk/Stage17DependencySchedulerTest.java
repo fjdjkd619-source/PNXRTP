@@ -164,6 +164,8 @@ public final class Stage17DependencySchedulerTest {
             scheduler.registerTarget(rightTarget,16,16,true);
             check(sharedRequests.get()==union.size(),
                     "overlapping target barriers submit each shared source anchor only once");
+            scheduler.activateTarget(leftTarget);
+            scheduler.activateTarget(rightTarget);
             scheduler.close();
         }
 
