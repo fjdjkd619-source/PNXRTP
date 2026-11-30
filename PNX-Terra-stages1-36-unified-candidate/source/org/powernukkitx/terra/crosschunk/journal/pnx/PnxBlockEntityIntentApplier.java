@@ -63,21 +63,23 @@ public final class PnxBlockEntityIntentApplier {
                 }
             }
             return List.copyOf(created);
-        } catch (Exception failure) {
-            // The PNX factory can swallow constructor failures after the base constructor has
-            // already registered the object. Snapshot the chunk registry so even an object whose
-            // constructor never returned is found and closed during rollback.
+        } catch (Throwable failure) {
+            // The PNX factory can fail after the base constructor has already registered the
+            // object. Snapshot the chunk registry so even an object whose constructor never
+            // returned is found and closed. Also clean up on Error: a partially registered
+            // BlockEntity must not survive merely because its constructor failed catastrophically.
             List<BlockEntity> afterFailure = new ArrayList<>(chunk.getBlockEntities().values());
             for (int i = afterFailure.size() - 1; i >= 0; i--) {
                 BlockEntity candidate = afterFailure.get(i);
                 if (preexisting.contains(candidate)) continue;
                 try {
                     candidate.close();
-                } catch (RuntimeException rollbackFailure) {
+                } catch (Throwable rollbackFailure) {
                     failure.addSuppressed(rollbackFailure);
                 }
             }
             if (failure instanceof IOException ioFailure) throw ioFailure;
+            if (failure instanceof Error error) throw error;
             throw new IOException("Could not apply BlockEntity intent batch; created entities were rolled back", failure);
         }
     }
