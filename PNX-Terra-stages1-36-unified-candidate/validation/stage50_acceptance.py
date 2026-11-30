@@ -793,6 +793,17 @@ def main() -> None:
     generator_text = terra_generator.read_text(encoding="utf-8")
     smoke_text = runtime_smoke.read_text(encoding="utf-8")
     chunk_finalizer_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "finalize" / "PnxChunkHandle.java").read_text(encoding="utf-8")
+    coordinator_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "finalize" / "ChunkFinalizationCoordinator.java").read_text(encoding="utf-8")
+    finalization_test_text = (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage18FinalizationTest.java").read_text(encoding="utf-8")
+    require("catch (Throwable failure)" in coordinator_text
+            and "pending.chunk.rollbackEntitySpawnIntents();" in coordinator_text
+            and "pending.chunk.rollbackBlockEntityIntents();" in coordinator_text
+            and "failure.addSuppressed(cleanupFailure)" in coordinator_text
+            and "if (failure instanceof Error error) throw error;" in coordinator_text,
+            "pre-save finalization failures of every type must roll back staged intents without masking the original failure")
+    require("both staged intent families roll back after a fatal pre-save failure" in finalization_test_text
+            and "rollback failures are suppressed on the original fatal intent failure" in finalization_test_text,
+            "finalization regression test must cover fatal failure rollback and suppressed cleanup errors")
     entity_applier_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "pnx" / "PnxEntitySpawnIntentApplier.java").read_text(encoding="utf-8")
     require("pos.y() > chunk.getDimensionData().getMaxHeight()" in chunk_finalizer_text
             and "neighbourY > maxHeight" in chunk_finalizer_text
