@@ -1,4 +1,4 @@
-# R16 audit rerun after Stage 36 patch and manifest validator fixes.
+# R16 audit rerun after both Stage 36 patch hunk corrections.
 name: R16 Stage 1-48 patch validation
 
 on:
