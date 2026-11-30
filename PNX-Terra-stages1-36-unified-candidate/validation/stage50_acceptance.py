@@ -810,8 +810,8 @@ def main() -> None:
     scheduler_path = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "scheduler" / "CrossChunkDependencyScheduler.java"
     scheduler_text = scheduler_path.read_text(encoding="utf-8")
     scheduler_test_text = (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage17DependencySchedulerTest.java").read_text(encoding="utf-8")
-    require("lock.lock();try{\\n            ensureOpen();\\n            barrier=targets.get(target);" in scheduler_text
-            and "lock.lock();try{\\n            ensureOpen();\\n            if(journal.isAnchorCompleted(worldKey,anchor))" in scheduler_text
+    require("lock.lock();try{\n            ensureOpen();\n            barrier=targets.get(target);" in scheduler_text
+            and "lock.lock();try{\n            ensureOpen();\n            if(journal.isAnchorCompleted(worldKey,anchor))" in scheduler_text
             and "lock.lock();try{ensureOpen();barrier=targets.get(target);}" in scheduler_text,
             "scheduler target registration, activation and anchor opening must recheck closed state under the lifecycle lock")
     require("target registration is rejected after scheduler close" in scheduler_test_text
