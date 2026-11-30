@@ -1059,6 +1059,10 @@ def main() -> None:
             and "test_unsupported_for_loop_syntax_fails_closed" in bounds_tests
             and "test_loop_scanner_ignores_for_text_inside_strings" in bounds_tests,
             "Origen bounds analysis must reject unrecognized TerraScript loops without treating quoted text as executable code")
+    require('def iter_calls(source: str)' in bounds_generator_text
+            and "Yield executable Terra calls, ignoring call-like text inside quoted strings" in bounds_generator_text
+            and "test_call_scanner_ignores_call_like_text_inside_strings" in bounds_tests,
+            "Origen bounds analysis must ignore fake block/read/entity calls embedded in TerraScript strings")
     for required_root in (
         "fantasy_ancient_city", "fantasy_ancient_sanctuary", "fantasy_castle_keep",
         "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
