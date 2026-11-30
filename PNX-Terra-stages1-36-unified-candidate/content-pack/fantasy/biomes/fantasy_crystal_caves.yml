@@ -24,8 +24,16 @@ palette:
   - << meta.yml:palette-bedrock
 
 features:
+  preprocessors:
+    - LUSH_CAVE_WATER_POOLS
   landforms:
     - FANTASY_CRYSTAL_CLUSTERS
+  flora:
+    - CAVE_GLOW_LICHEN
+    - CAVE_SPORE_BLOSSOMS
+    - CAVE_GLOW_BERRIES
+    - SMALL_DRIPLEAF_CAVES
+    - BIG_DRIPLEAF_CAVES
   structures:
     - FANTASY_UNDERGROUND_CRYPTS
     - FANTASY_UNDERGROUND_HALLS
