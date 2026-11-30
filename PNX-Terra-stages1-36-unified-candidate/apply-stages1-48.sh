@@ -60,8 +60,8 @@ if "UNVERIFIED_DENY_ALL; unknown structure id" not in source:
     raise SystemExit("Origen catalog is missing the required unknown-ID deny-all fallback")
 if 'Map.entry("<unverified-deny-all>"' in source:
     raise SystemExit("Unknown-ID deny-all sentinel must not be admitted as a catalog root")
-if len(entries) < 200:
-    raise SystemExit(f"Generated Origen catalog unexpectedly small: {len(entries)} roots (expected full post-overlay inventory)")
+if len(entries) < 228:
+    raise SystemExit(f"Generated Origen catalog unexpectedly small: {len(entries)} roots (expected all 228 pinned structure roots)")
 print(f"[PNX-Terra] Generated Origen catalog preflight passed: {len(entries)} profiles")
 PY
 
