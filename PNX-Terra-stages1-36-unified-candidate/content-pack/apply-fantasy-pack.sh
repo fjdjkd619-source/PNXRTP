@@ -275,9 +275,18 @@ done
 for file in "${STRUCTURE_FILES[@]}"; do
   [[ -s "$TERRA_CONFIG/structures/fantasy/$file" ]] || { echo "Fantasy structure copy missing: $file" >&2; exit 1; }
 done
-grep -Fq -- "- FANTASY_FLOATING_ISLANDS" "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml"
-grep -Fq -- "- FANTASY_CRYSTAL_CLUSTERS" "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml"
-grep -Fq -- "- FANTASY_HOMESTEADS" "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml"
+CRYSTAL_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml"
+ANCIENT_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml"
+GROVE_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml"
+for feature in FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES; do
+  grep -Fq -- "- $feature" "$CRYSTAL_BIOME" || { echo "Missing $feature in Crystal Highlands" >&2; exit 1; }
+done
+for feature in FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES; do
+  grep -Fq -- "- $feature" "$ANCIENT_BIOME" || { echo "Missing $feature in Ancient Highlands" >&2; exit 1; }
+done
+for feature in FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES; do
+  grep -Fq -- "- $feature" "$GROVE_BIOME" || { echo "Missing $feature in Enchanted Grove" >&2; exit 1; }
+done
 if grep -Eq '^    - FANTASY_' "$TERRA_CONFIG/biomes/abstract/base.yml"; then
   echo "Fantasy features must not be globalized through BASE" >&2
   exit 1
