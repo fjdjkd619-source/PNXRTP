@@ -1041,6 +1041,12 @@ def main() -> None:
     require('ap.add_argument("--minimum-roots", type=int, default=228' in bounds_generator_text
             and "expected at least {args.minimum_roots}" in bounds_generator_text,
             "Origen bounds generation must reject incomplete post-overlay inventories below 228 roots")
+    bounds_tests = (candidate / "validation" / "test_bounds_expression_analyzer.py").read_text(encoding="utf-8")
+    require("unresolved = set()" in bounds_generator_text
+            and "env.pop(name, None)" in bounds_generator_text
+            and "unresolved.add(name)" in bounds_generator_text
+            and "test_unresolved_conditional_reassignment_invalidates_previous_bound" in bounds_tests,
+            "Origen bounds analysis must invalidate stale intervals after unresolved conditional reassignment")
     for required_root in (
         "fantasy_ancient_city", "fantasy_ancient_sanctuary", "fantasy_castle_keep",
         "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
