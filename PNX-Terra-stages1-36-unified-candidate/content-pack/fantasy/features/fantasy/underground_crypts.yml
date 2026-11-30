@@ -7,6 +7,8 @@ distributor:
   padding: 96
   salt: 48103
 
+# Anchor on a cave ceiling: solid at the origin and open cave air immediately below.
+# The structure geometry extends down from this ceiling anchor into the chamber.
 locator:
   type: AND
   locators:
@@ -18,8 +20,12 @@ locator:
     - type: PATTERN
       range: *range
       pattern:
-        type: MATCH_SOLID
-        offset: 0
+        type: AND
+        patterns:
+          - type: MATCH_SOLID
+            offset: 0
+          - type: MATCH_AIR
+            offset: -1
 
 structures:
   distribution:
