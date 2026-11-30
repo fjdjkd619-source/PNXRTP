@@ -187,3 +187,7 @@ The Stage 50 road checks now validate the final literal block ID at every requir
 ## Underground crypt connectors
 
 Stage 50 validates the two side-chamber doorways in `fantasy_underground_crypt.tesf`: each opening is three blocks wide and two blocks high, and the lintel above remains deepslate brick. The gate checks final block-write results for all 12 air cells and six lintel cells.
+
+## Underground external-access portals
+
+Catacombs, underground halls and crypts now each have two opposing 3×3 openings in their north/south perimeter walls. Stage 50 validates the 54 final air-block writes. These are potential cave-facing entries, not a proof of connection to natural cave air; the placement locator must be enhanced or a runtime connectivity test added before external access can be certified.
