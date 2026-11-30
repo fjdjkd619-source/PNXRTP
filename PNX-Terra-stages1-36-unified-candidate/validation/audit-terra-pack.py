@@ -235,6 +235,7 @@ def main() -> int:
     block_call_literals: set[str] = set()
     dynamic_block_sources: dict[str, set[str]] = defaultdict(set)
     dynamic_block_base_sources: dict[str, set[str]] = defaultdict(set)
+    unresolved_dynamic_block_sources: dict[str, set[str]] = defaultdict(set)
 
     def record_block_literals(path: Path, source: str) -> None:
         rel = path.relative_to(root).as_posix()
@@ -247,6 +248,13 @@ def main() -> int:
                 entity_literals.update(re.findall(r"minecraft:[a-z0-9_./-]+", line))
             if BLOCK_CALL_LINE.search(line):
                 block_call_literals.update(BLOCK_LITERAL.findall(line))
+                # Coordinate arithmetic is common, but a block() expression that
+                # concatenates strings without any literal minecraft block ID has
+                # an un-auditable dynamic base identifier. Keep it explicit rather
+                # than silently treating it as compatible with the PNX registry.
+                call = re.search(r"\\bblock\\s*\\(([^)]*)\\)", line)
+                if call and "+" in call.group(1) and not re.search(r"minecraft:[a-z0-9_./-]+", call.group(1)):
+                    unresolved_dynamic_block_sources[rel].add(line.strip())
             for state in DYNAMIC_BLOCK_STATE.findall(line):
                 dynamic_block_sources[state].add(rel)
                 # Dynamic state properties cannot be proven statically, but the
@@ -414,6 +422,7 @@ def main() -> int:
         "entity_data_identifier_count": len(entity_only_literals),
         "dynamic_block_state_expression_count": len(dynamic_block_sources),
         "dynamic_block_unknown_identifier_count": len(missing_dynamic_block_id),
+        "unresolved_dynamic_block_expression_count": sum(len(lines) for lines in unresolved_dynamic_block_sources.values()),
         "block_state_property_subset_matches": len(subset_compatible),
         "block_state_unmatched_property_variants": len(unmatched_property_variants),
         "block_identifier_mismatches": len(missing_block_id),
@@ -443,6 +452,9 @@ def main() -> int:
         "dynamic_block_unknown_identifiers": {
             block_id: sorted(dynamic_block_base_sources[block_id])
             for block_id in missing_dynamic_block_id
+        },
+        "unresolved_dynamic_block_expressions": {
+            rel: sorted(lines) for rel, lines in unresolved_dynamic_block_sources.items()
         },
         "property_subset_compatible_states": sorted(subset_compatible),
         "unmatched_property_variants": {
