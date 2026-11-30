@@ -183,3 +183,7 @@ Stage 50 now groups literal block placements by coordinate and checks exact appr
 ## Road final-write acceptance
 
 The Stage 50 road checks now validate the final literal block ID at every required approach-road coordinate. All 216 ancient-city cells and 132 village cells must end as gravel; an appended structure detail that overwrites a road will fail acceptance. Static read-back confirms the current scripts satisfy these counts.
+
+## Underground crypt connectors
+
+Stage 50 validates the two side-chamber doorways in `fantasy_underground_crypt.tesf`: each opening is three blocks wide and two blocks high, and the lintel above remains deepslate brick. The gate checks final block-write results for all 12 air cells and six lintel cells.
