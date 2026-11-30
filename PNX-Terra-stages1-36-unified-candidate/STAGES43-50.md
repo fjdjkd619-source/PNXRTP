@@ -1,6 +1,6 @@
 # Stages 43–50 — completion plan for R15
 
-**Current source state (2026-11-30):** R15 contains the Stage 1–48 source overlays, a migrated Terra 6.6.1 fantasy ConfigPack installer, and a Stage 50 acceptance harness. The fantasy manifest is v0.9.14 with thirteen feature roots/structures and twelve biome definitions. Recent source additions include rolling plains, eroded valleys and canyonlands terrain variants; rivers, waterfall processors and stepped ponds; native lush-cave ecology; ceiling-anchored crypts/halls/catacombs; hamlets and ancient city/temple districts. These are configuration/source changes, not runtime-certified generation.
+**Current source state (2026-11-30):** R15 contains the Stage 1–48 source overlays, a migrated Terra 6.6.1 fantasy ConfigPack installer, and a Stage 50 acceptance harness. The fantasy manifest is v0.9.15 with thirteen feature roots/structures and twelve biome definitions. Recent source additions include rolling plains, eroded valleys and canyonlands terrain variants; rivers, waterfall processors and stepped ponds; native lush-cave ecology; ceiling-anchored crypts/halls/catacombs; hamlets and ancient city/temple districts. These are configuration/source changes, not runtime-certified generation.
 
 The latest recorded structure inventory before the catacomb, village, ancient-city and lake additions reported 231 unique feature roots before the four new fantasy roots: 44 static profiles and 187 finite runtime-bounded profiles, with no enabled root assigned deny-all. That inventory must be regenerated after the four new roots are added; no updated inventory, bounds catalog, Stage 50 acceptance run, build, JAR, or runtime smoke is claimed here.
 
@@ -165,3 +165,7 @@ Acceptance: the exact source commit passes compile and Stage 50 tests; all requi
 ## R15 discovery-density pass — 2026-11-30
 
 Terra 6.6.1 source confirms `PADDED_GRID` uses a deterministic cell width of `width + padding` and chooses one point within the configured width. Ten feature layouts were tuned to make structures easier to discover during normal exploration while keeping ancient cities deliberately rare. Stage 50 now verifies exact width/padding pairs for all thirteen feature distributors. This changes opportunity density only; it does not prove a feature successfully places on terrain, nor does it replace runtime sampling.
+
+## R15 ancient-city regional approaches — 2026-11-30
+
+The ancient-city district now has four continuous three-wide gravel approach roads extending from the city perimeter to local coordinate ±32. Stage 50 checks all 216 road cells and the expanded bounds. This creates local approaches around each city, not yet inter-settlement regional connectivity. Static audit totals are 28,196 literal placements across thirteen scripts; runtime placement remains unverified.
