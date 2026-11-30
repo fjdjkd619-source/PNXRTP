@@ -854,6 +854,12 @@ def main() -> None:
             and "entity spawn intents resolve in stable UUID order" in projection_test_text
             and "entity spawn order is canonical" in projection_test_text,
             "all cross-chunk intent families must have deterministic append-order regression coverage")
+    require("public static List<PlacementRecord> orderedRecords(Collection<PlacementRecord> records)" in projection_text
+            and "Conflicting placement records share stable identity" in projection_text
+            and "PlacementProjection.orderedRecords(records)" in digest_text
+            and "repeated identical WAL records are canonicalized" in projection_test_text
+            and "same stable placement identity with different content fails closed" in projection_test_text,
+            "projection and digest must deduplicate identical placement identities and reject conflicting identity reuse")
     projection_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementProjection.java").read_text(encoding="utf-8")
     digest_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementDigest.java").read_text(encoding="utf-8")
     require("stableOrder = new TreeMap<>()" in projection_text
