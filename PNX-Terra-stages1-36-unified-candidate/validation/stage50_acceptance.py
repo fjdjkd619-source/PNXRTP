@@ -843,6 +843,12 @@ def main() -> None:
             "PopulateStage must close its anchor session for every failure type without masking the original failure")
     runtime_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "runtime" / "PnxGenerationJournalRuntime.java").read_text(encoding="utf-8")
     finalizer_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "finalize" / "PnxCrossChunkFinalizer.java").read_text(encoding="utf-8")
+    require("Prepared<PnxChunkHandle> retained = runtime.getPendingFinalization(target);" in finalizer_text
+            and "retained.chunk().chunk() != generatingChunk" in finalizer_text
+            and "currentDigest.equals(retained.digest())" in finalizer_text
+            and "return CompletableFuture.completedFuture(null);" in finalizer_text
+            and "runtime.clearPendingFinalization(target, retained);" in finalizer_text,
+            "retry must reuse a matching prepared chunk, reject replaced chunk instances, and reprepare only after projection changes")
     require("getPendingFinalization(target)" in finalizer_text
             and "runtime.clearPendingFinalization(target, prepared);" in finalizer_text
             and finalizer_text.index("coordinator.persist(prepared") < finalizer_text.index("runtime.clearPendingFinalization(target, prepared);")
