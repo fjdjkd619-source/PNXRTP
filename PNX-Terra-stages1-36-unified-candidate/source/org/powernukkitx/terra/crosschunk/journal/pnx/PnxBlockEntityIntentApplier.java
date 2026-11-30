@@ -97,7 +97,7 @@ public final class PnxBlockEntityIntentApplier {
                 throw new IOException("BlockEntity projection key does not match its target intent: " + position);
             }
             if (position.y() < chunk.getDimensionData().getMinHeight()
-                    || position.y() >= chunk.getDimensionData().getMaxHeight()) {
+                    || position.y() > chunk.getDimensionData().getMaxHeight()) {
                 throw new IOException("BlockEntity intent is outside world height: " + position);
             }
             Class<? extends BlockEntity> type = Registries.BLOCKENTITY.get(intent.type());
