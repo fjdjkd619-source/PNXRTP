@@ -415,6 +415,11 @@ def validate_loop_mutations(source: str):
         coordinate_uses.extend(args[:3])
     coordinate_text = " ".join(coordinate_uses)
     loop_headers = " ".join(m.group(0) for m in LOOP_RE.finditer(source))
+    # Tokenize identifiers instead of interpolating source identifiers into a
+    # dynamically compiled regular expression. This keeps arbitrary TerraScript
+    # variable names out of the regex parser and makes the dependency check exact.
+    coordinate_identifiers = set(re.findall(r"[A-Za-z_]\\w*", coordinate_text))
+    header_identifiers = set(re.findall(r"[A-Za-z_]\\w*", loop_headers))
     for loop in LOOP_RE.finditer(source):
         opening = loop.end() - 1
         closing = matching(source, opening, "{", "}")
@@ -429,8 +434,7 @@ def validate_loop_mutations(source: str):
                 raise AnalysisError(
                     f"loop-carried assignment to {name} requires runtime-bounded analysis"
                 )
-            if re.search(rf"(?<![A-Za-z0-9_]){re.escape(name)}(?![A-Za-z0-9_])",
-                         coordinate_text + " " + loop_headers):
+            if name in coordinate_identifiers or name in header_identifiers:
                 raise AnalysisError(
                     f"loop-dependent coordinate/range variable {name} requires runtime-bounded analysis"
                 )
