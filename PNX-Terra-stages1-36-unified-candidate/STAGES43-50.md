@@ -97,6 +97,8 @@ The release gate remains **BLOCKED**. Do not deploy until the exact current comm
 - The 231-root count predates the four added roots: `FANTASY_UNDERGROUND_CATACOMBS`, `FANTASY_VILLAGES`, `FANTASY_ANCIENT_CITIES` and `FANTASY_LAKES`. Re-run the inventory and bounds generator after the overlay is applied before treating the catalog as current.
 - Runtime-bounded profiles are guarded by finite read/write envelopes and operation budgets; they are not static proofs and do not guarantee successful placement.
 
+The bounds generator now fails closed below 200 feature roots and requires static interval proofs for all thirteen fantasy structure roots before it writes `OrigenBoundsCatalog.java`. The build workflow passes this floor explicitly, and Stage 50 checks that contract. This is a source-level gate; it has not yet been executed against the migrated ConfigPack.
+
 Still open: regenerate the catalog for the current thirteen-root fantasy overlay; review any new unmatched/dynamic IDs; validate PNX mappings for the complete current pack; run startup/runtime diagnostics. Stage 48 must not be called fully certified until those steps are complete.
 
 Acceptance: every enabled root has a static proof or an explicitly finite runtime guard; all other roots remain excluded; aliases and dynamic state expressions are checked against pinned registries.
