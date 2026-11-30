@@ -138,8 +138,9 @@ public class PNXServerWorld implements ServerWorld {
                     origin.getX(), origin.getY(), origin.getZ(), guard, new BlockManager(level.getLevel()),
                     null, new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), guardScope,
                     Thread.currentThread(), journalTicket, journalKey);
+            PlacementGuardHost.PlacementScope placementScope = scopeFor(root, true);
             activePlacement = root;
-            return scopeFor(root, true);
+            return placementScope;
         } catch (RuntimeException | Error setupFailure) {
             // Installing the thread-local root guard precedes journal ticket acquisition.
             // If acquisition/key construction fails, do not leak either resource into the
