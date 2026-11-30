@@ -399,9 +399,10 @@ def main() -> None:
             "TerraGenerator must emit the deterministic 4096-point continental biome sample")
     require("landPercent" in generator_text and "getID().toLowerCase(Locale.ROOT)" in generator_text,
             "continental sample must classify actual Terra biome-provider IDs")
-    require("minimum_accepted_land_percent" in smoke_text and "55.0 <= value <= 80.0" in smoke_text
-            and "landPercent=" in smoke_text,
-            "runtime smoke must parse the live biome-provider sample and reject an ocean-dominated world")
+    require("minimum_accepted_land_percent" in smoke_text
+            and "land + 0 < 55.0 || land + 0 > 80.0" in smoke_text
+            and "continental_land_percent" in smoke_text,
+            "runtime smoke must parse the live biome-provider sample and reject extreme ocean/land imbalance")
     require("Generation diagnostic severity={}" in generator_text and "diagnostic -> log.warn" in generator_text,
             "PNXServerWorld placement diagnostics must be wired into runtime logs")
     sanitizer = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "state" / "SpongeBlockStateSanitizer.java"
