@@ -34,6 +34,7 @@ EXPECTED_BIOMES = {
     "FANTASY_CRYSTAL_CAVES": "biomes/cave/fantasy/fantasy_crystal_caves.yml",
     "FANTASY_CANYONLANDS": "biomes/land/temperate/mediterranean/fantasy/fantasy_canyonlands.yml",
     "FANTASY_WHISPERING_PLAINS": "biomes/land/temperate/oceanic/fantasy/whispering_plains.yml",
+    "FANTASY_WHISPERING_VALLEYS": "biomes/land/temperate/oceanic/fantasy/whispering_valleys.yml",
 }
 EXPECTED_SURFACE_BIOMES = set(EXPECTED_BIOMES) - {"FANTASY_CRYSTAL_CAVES"}
 CAVE_LANDMARK_FEATURES = {
@@ -113,6 +114,18 @@ def main() -> None:
     for feature_id in ("FANTASY_LAKES", "FANTASY_VILLAGES", "FANTASY_HOMESTEADS", "FANTASY_WATER_BRIDGES"):
         require(feature_id in plains_structures,
                 f"FANTASY_WHISPERING_PLAINS: {feature_id} is not wired")
+
+    valleys_data = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_WHISPERING_VALLEYS"]).read_text(encoding="utf-8")) or {}
+    require("EQ_ERODED_MOUNTAINS" in valleys_data.get("extends", []),
+            "FANTASY_WHISPERING_VALLEYS: pinned EQ_ERODED_MOUNTAINS terrain inheritance missing")
+    require("USE_RIVER" in valleys_data.get("tags", []),
+            "FANTASY_WHISPERING_VALLEYS: river integration tag missing")
+    valleys_features = valleys_data.get("features", {})
+    require("TRAVERTINE_WATERFALLS" in valleys_features.get("postprocessors", []),
+            "FANTASY_WHISPERING_VALLEYS: waterfall postprocessor missing")
+    for feature_id in ("FANTASY_LAKES", "FANTASY_VILLAGES", "FANTASY_WATER_BRIDGES", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_ANCIENT_SANCTUARIES"):
+        require(feature_id in valleys_features.get("structures", []),
+                f"FANTASY_WHISPERING_VALLEYS: {feature_id} is not wired")
 
     for biome_id in ("ANCIENT_HIGHLANDS", "ANCIENT_HIGHLANDS_MEDITERRANEAN"):
         biome_data = yaml.safe_load((config / EXPECTED_BIOMES[biome_id]).read_text(encoding="utf-8")) or {}
