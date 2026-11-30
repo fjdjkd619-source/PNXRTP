@@ -156,6 +156,17 @@ def main() -> None:
         "FANTASY_LAKES",
         "FANTASY_WATER_BRIDGES",
     )
+    worldwide_land_feature_stages = {
+        "FANTASY_FLOATING_ISLANDS": "landforms",
+        "FANTASY_RUINED_WATCHTOWERS": "structures",
+        "FANTASY_CASTLE_KEEPS": "structures",
+        "FANTASY_ANCIENT_SANCTUARIES": "structures",
+        "FANTASY_VILLAGES": "structures",
+        "FANTASY_HOMESTEADS": "structures",
+        "FANTASY_ANCIENT_CITIES": "structures",
+        "FANTASY_LAKES": "structures",
+        "FANTASY_WATER_BRIDGES": "structures",
+    }
     manifest_surface_scope = manifest.get("surface_feature_scope", {})
     require(set(manifest_surface_scope.get("feature_roots", [])) == set(worldwide_land_features),
             "manifest worldwide surface feature roots differ from the installed land-biome overlay")
@@ -166,9 +177,9 @@ def main() -> None:
             continue
         if re.search(r"(?m)^abstract:\s*true\s*$", biome_text) is not None:
             continue
-        for feature_id in worldwide_land_features:
-            require(re.search(rf"(?m)^    - {feature_id}\s*$", biome_text) is not None,
-                    f"{biome_path.relative_to(config)}: worldwide feature {feature_id} missing")
+        for feature_id, stage in worldwide_land_feature_stages.items():
+            require(re.search(rf"(?m)^  {stage}:\\s*\\n(?:.*\\n)*?    - {feature_id}\\s*$", biome_text) is not None,
+                    f"{biome_path.relative_to(config)}: worldwide {stage} feature {feature_id} missing")
         worldwide_land_biome_count += 1
     require(worldwide_land_biome_count >= 100,
             f"worldwide medieval feature wiring covers only {worldwide_land_biome_count} land biomes")
