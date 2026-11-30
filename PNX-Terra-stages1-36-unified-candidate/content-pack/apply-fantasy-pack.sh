@@ -75,13 +75,15 @@ BIOME_FILES=(
   crystal_highlands_mediterranean.yml
   ancient_highlands_mediterranean.yml
   enchanted_grove_subtropical.yml
+  fantasy_crystal_caves.yml
 )
 for file in "${BIOME_FILES[@]}"; do
   [[ -s "$PACK/biomes/$file" ]] || { echo "Missing fantasy biome source: $file" >&2; exit 1; }
 done
 mkdir -p "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy" \
   "$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy" \
-  "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy"
+  "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy" \
+  "$TERRA_CONFIG/biomes/cave/fantasy"
 for file in crystal_highlands.yml enchanted_grove.yml ancient_highlands.yml; do
   install -m 0644 "$PACK/biomes/$file" "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/$file"
 done
@@ -90,6 +92,8 @@ for file in crystal_highlands_mediterranean.yml ancient_highlands_mediterranean.
 done
 install -m 0644 "$PACK/biomes/enchanted_grove_subtropical.yml" \
   "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml"
+install -m 0644 "$PACK/biomes/fantasy_crystal_caves.yml" \
+  "$TERRA_CONFIG/biomes/cave/fantasy/fantasy_crystal_caves.yml"
 
 # Register biome colors and insert the fantasy biome choices into climate/elevation buckets.
 python3 - "$TERRA_CONFIG/biomes/colors.yml" "$TERRA_CONFIG/biome-distribution/stages/set_biomes_in_climates.yml" <<'PY'
@@ -104,6 +108,7 @@ color_entries = {
     "CRYSTAL_HIGHLANDS_MEDITERRANEAN": "0x79aeb9",
     "ANCIENT_HIGHLANDS_MEDITERRANEAN": "0x96836a",
     "ENCHANTED_GROVE_SUBTROPICAL": "0x3f895b",
+    "FANTASY_CRYSTAL_CAVES": "0x7454a8",
 }
 for key, value in color_entries.items():
     if not re.search(rf"(?m)^{key}:\s*", colors):
@@ -212,12 +217,12 @@ for key, value in expected.items():
 print("Continental rebalance invariants verified")
 PY
 
-python3 - "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy" "$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy" "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy" "$TERRA_CONFIG/biomes/abstract/base.yml" <<'PY'
+python3 - "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy" "$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy" "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy" "$TERRA_CONFIG/biomes/cave/fantasy" "$TERRA_CONFIG/biomes/abstract/base.yml" <<'PY'
 from pathlib import Path
 import re
 import sys
 
-oceanic_root, mediterranean_root, subtropical_root, base_path = map(Path, sys.argv[1:])
+oceanic_root, mediterranean_root, subtropical_root, cave_root, base_path = map(Path, sys.argv[1:])
 
 def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
     text = path.read_text(encoding="utf-8")
@@ -309,6 +314,10 @@ assignments = {
     "enchanted_grove_subtropical.yml": {
         "structures": ["FANTASY_HOMESTEADS", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_WATER_BRIDGES"],
     },
+    "fantasy_crystal_caves.yml": {
+        "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
+        "structures": ["FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS"],
+    },
 }
 biome_roots = {
     "crystal_highlands.yml": oceanic_root,
@@ -317,6 +326,7 @@ biome_roots = {
     "crystal_highlands_mediterranean.yml": mediterranean_root,
     "ancient_highlands_mediterranean.yml": mediterranean_root,
     "enchanted_grove_subtropical.yml": subtropical_root,
+    "fantasy_crystal_caves.yml": cave_root,
 }
 for filename, stages in assignments.items():
     path = biome_roots[filename] / filename
