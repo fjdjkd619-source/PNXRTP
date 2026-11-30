@@ -861,6 +861,14 @@ def main() -> None:
             and "Duplicate BlockEntity coordinate inside one placement" in placement_record_text
             and "duplicate BlockEntity coordinates inside one placement accepted" in (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage25IntentFinalizationTest.java").read_text(encoding="utf-8"),
             "placement record must reject duplicate BlockEntity coordinates and cover the invariant with a regression test")
+    nested_merge = placement_text[placement_text.index("private PlacementGuardHost.PlacementScope scopeFor"):]
+    require("for (BlockEntityIntent intent : transaction.blockEntities)" in nested_merge
+            and "recordBlockEntityIntent(transaction.parent, intent)" in nested_merge,
+            "nested placement merge must preserve last-write-wins BlockEntity intents without creating duplicate positions")
+    require("IOException | RuntimeException | Error journalFailure" in nested_merge
+            and "journalFailure.addSuppressed(cleanupFailure)" in nested_merge
+            and "abort();" in nested_merge,
+            "root placement commit failures must abort the scope and preserve the original failure")
     chunk_adapter = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXChunkDelegate.java"
     chunk_adapter_text = chunk_adapter.read_text(encoding="utf-8")
     require("world.setBlockState(x, y, z, blockState, physics)" in chunk_adapter_text
