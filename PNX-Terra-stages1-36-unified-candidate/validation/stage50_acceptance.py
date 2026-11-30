@@ -302,8 +302,8 @@ def main() -> None:
             and "read_budget=2000000" in entry_text
             and "entity_budget=128" in entry_text
         )
-        require(static_proof or bounded_fallback,
-                f"{structure_id}: no static proof or finite runtime-enforced bounds profile")
+        require(static_proof,
+                f"{structure_id}: custom fantasy structure must have a static interval proof; bounded fallback is not accepted")
         script_path = config / "structures" / "fantasy" / (structure_id + ".tesf")
         require(script_path.is_file(), f"{structure_id}: TerraScript source missing")
         require(script_path.stat().st_size > 0, f"{structure_id}: TerraScript source is empty")
