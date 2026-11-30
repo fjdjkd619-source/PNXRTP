@@ -71,7 +71,8 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
             }
             refresh(barrier);
         }finally{lock.unlock();}
-        for(ChunkPos anchor:toRequest){
+        for(int requestIndex=0;requestIndex<toRequest.size();requestIndex++){
+            ChunkPos anchor=toRequest.get(requestIndex);
             try {
                 if (!requester.request(anchor)) {
                     lock.lock();
@@ -83,8 +84,11 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
             } catch(RuntimeException failure){
                 lock.lock();
                 try {
-                    requestedAnchors.remove(anchor);
-                    for (TargetBarrier dependent : targets.values()) dependent.requested.remove(anchor);
+                    for (int pending=requestIndex;pending<toRequest.size();pending++) {
+                        ChunkPos unsent=toRequest.get(pending);
+                        requestedAnchors.remove(unsent);
+                        for (TargetBarrier dependent : targets.values()) dependent.requested.remove(unsent);
+                    }
                 } finally { lock.unlock(); }
                 barrier.ready.completeExceptionally(failure);break;
             }
@@ -196,7 +200,8 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                     barrier.target, barrier.expected.size(), completedAnchors, acceptedRequestsStillInFlight,
                     missing.size(), missing.stream().limit(12).toList()));
         }
-        for (ChunkPos anchor : missing) {
+        for (int requestIndex=0;requestIndex<missing.size();requestIndex++) {
+            ChunkPos anchor=missing.get(requestIndex);
             try {
                 boolean accepted = requester.request(anchor);
                 lock.lock();
@@ -210,6 +215,14 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                     }
                 } finally { lock.unlock(); }
             } catch (RuntimeException failure) {
+                lock.lock();
+                try {
+                    for (int pending=requestIndex;pending<missing.size();pending++) {
+                        ChunkPos unsent=missing.get(pending);
+                        requestedAnchors.remove(unsent);
+                        for (TargetBarrier dependent : targets.values()) dependent.requested.remove(unsent);
+                    }
+                } finally { lock.unlock(); }
                 barrier.ready.completeExceptionally(failure);
                 return;
             }
