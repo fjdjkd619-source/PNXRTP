@@ -234,6 +234,7 @@ def main() -> int:
     entity_literals: set[str] = set()
     block_call_literals: set[str] = set()
     dynamic_block_sources: dict[str, set[str]] = defaultdict(set)
+    dynamic_block_base_sources: dict[str, set[str]] = defaultdict(set)
 
     def record_block_literals(path: Path, source: str) -> None:
         rel = path.relative_to(root).as_posix()
@@ -248,6 +249,9 @@ def main() -> int:
                 block_call_literals.update(BLOCK_LITERAL.findall(line))
             for state in DYNAMIC_BLOCK_STATE.findall(line):
                 dynamic_block_sources[state].add(rel)
+                # Dynamic state properties cannot be proven statically, but the
+                # literal block identifier prefix must still exist in PNX.
+                dynamic_block_base_sources[state.split("[", 1)[0]].add(rel)
 
     for path in scripts:
         rel = path.relative_to(root).as_posix()
@@ -381,6 +385,10 @@ def main() -> int:
         state for state in block_candidates
         if state.split("[", 1)[0] not in pnx_block_ids
     )
+    missing_dynamic_block_id = sorted(
+        block_id for block_id in dynamic_block_base_sources
+        if block_id not in pnx_block_ids
+    )
     status_counts = Counter(record["status"] for record in script_records)
     summary = {
         "config_pack": "PolyhedralDev/TerraOverworldConfig",
@@ -405,6 +413,7 @@ def main() -> int:
         "block_state_property_order_only_matches": len(order_only_matches),
         "entity_data_identifier_count": len(entity_only_literals),
         "dynamic_block_state_expression_count": len(dynamic_block_sources),
+        "dynamic_block_unknown_identifier_count": len(missing_dynamic_block_id),
         "block_state_property_subset_matches": len(subset_compatible),
         "block_state_unmatched_property_variants": len(unmatched_property_variants),
         "block_identifier_mismatches": len(missing_block_id),
@@ -427,6 +436,13 @@ def main() -> int:
         "entity_data_identifiers_excluded": sorted(entity_only_literals),
         "dynamic_block_state_expressions": {
             state: sorted(paths) for state, paths in dynamic_block_sources.items()
+        },
+        "dynamic_block_base_identifiers": {
+            block_id: sorted(paths) for block_id, paths in dynamic_block_base_sources.items()
+        },
+        "dynamic_block_unknown_identifiers": {
+            block_id: sorted(dynamic_block_base_sources[block_id])
+            for block_id in missing_dynamic_block_id
         },
         "property_subset_compatible_states": sorted(subset_compatible),
         "unmatched_property_variants": {
