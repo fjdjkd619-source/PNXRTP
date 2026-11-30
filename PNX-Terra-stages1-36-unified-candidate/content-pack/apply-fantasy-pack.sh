@@ -223,7 +223,7 @@ def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines(keepends=True)
     stage_index = next(
-        (i for i, line in enumerate(lines) if line.rstrip("\\r\\n") == f"  {stage}:"),
+        (i for i, line in enumerate(lines) if line.rstrip("\r\n") == f"  {stage}:"),
         None,
     )
     if stage_index is not None:
@@ -233,18 +233,18 @@ def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
         existing = {
             match.group(1)
             for line in lines[stage_index + 1:end]
-            if (match := re.fullmatch(r"    - ([A-Z0-9_]+)\\s*\\n?", line))
+            if (match := re.fullmatch(r"    - ([A-Z0-9_]+)\s*\n?", line))
         }
         missing = [feature for feature in feature_ids if feature not in existing]
-        lines[end:end] = [f"    - {feature}\\n" for feature in missing]
+        lines[end:end] = [f"    - {feature}\n" for feature in missing]
     else:
         features_index = next(
-            (i for i, line in enumerate(lines) if line.rstrip("\\r\\n") == "features:"),
+            (i for i, line in enumerate(lines) if line.rstrip("\r\n") == "features:"),
             None,
         )
         if features_index is None:
-            lines.extend(["\\n", "features:\\n", f"  {stage}:\\n"])
-            lines.extend(f"    - {feature}\\n" for feature in feature_ids)
+            lines.extend(["\n", "features:\n", f"  {stage}:\n"])
+            lines.extend(f"    - {feature}\n" for feature in feature_ids)
         else:
             end = features_index + 1
             while end < len(lines):
@@ -252,8 +252,8 @@ def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
                 if line.strip() and not line[0].isspace() and not line.lstrip().startswith("#"):
                     break
                 end += 1
-            lines[end:end] = [f"  {stage}:\\n"]
-            lines[end + 1:end + 1] = [f"    - {feature}\\n" for feature in feature_ids]
+            lines[end:end] = [f"  {stage}:\n"]
+            lines[end + 1:end + 1] = [f"    - {feature}\n" for feature in feature_ids]
     path.write_text("".join(lines), encoding="utf-8")
 
 assignments = {
