@@ -354,9 +354,9 @@ def string_contexts(source: str):
 LOOP_RE = re.compile(
     # TerraScript supports loop-local and predeclared counters. The latter is
     # used by vanilla helpers (e.g. glow_berries); omitting it under-bounds reads.
-    r"for\\s*\\(\\s*(?:num\\s+)?([A-Za-z_]\\w*)\\s*(?:=\\s*(.*?))?\\s*;\\s*"
-    r"\\1\\s*(<=|<|>=|>)\\s*(.*?)\\s*;\\s*"
-    r"\\1\\s*=\\s*\\1\\s*([+-])\\s*(.*?)\\s*\\)\\s*\\{",
+    r"for\s*\(\s*(?:num\s+)?([A-Za-z_]\w*)\s*(?:=\s*(.*?))?\s*;\s*"
+    r"\1\s*(<=|<|>=|>)\s*(.*?)\s*;\s*"
+    r"\1\s*=\s*\1\s*([+-])\s*(.*?)\s*\)\s*\{",
     re.S,
 )
 
