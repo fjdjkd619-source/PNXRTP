@@ -453,6 +453,9 @@ grep -Fq -- "id: EQ_ROCKY_BUTTES" "$TERRA_CONFIG/biomes/abstract/terrain/land/eq
 grep -Fq -- "id: EQ_ERODED_MOUNTAINS" "$TERRA_CONFIG/biomes/abstract/terrain/land/legacy/eq_eroded_mountains.yml" || {
   echo "Required EQ_ERODED_MOUNTAINS valley terrain profile is missing" >&2; exit 1;
 }
+grep -Fq -- "id: EQ_FLAT_BUMPY" "$TERRA_CONFIG/biomes/abstract/terrain/land/legacy/eq_flat_bumpy.yml" || {
+  echo "Required EQ_FLAT_BUMPY plains terrain profile is missing" >&2; exit 1;
+}
 grep -Fq -- "- UNDERGROUND_WATER_LAKES" "$TERRA_CONFIG/biomes/abstract/base.yml" || {
   echo "Base underground water lake preprocessor is missing" >&2; exit 1;
 }
