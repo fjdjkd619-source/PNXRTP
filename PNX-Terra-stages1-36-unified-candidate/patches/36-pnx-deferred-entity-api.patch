@@ -8,7 +8,7 @@ diff --git a/src/main/java/org/powernukkitx/entity/Entity.java b/src/main/java/o
 +    private static final ThreadLocal<Boolean> GENERATION_ENTITY_CREATION = ThreadLocal.withInitial(() -> false);
      public final List<Entity> passengers = new ArrayList<>();
      public final AxisAlignedBB offsetBoundingBox = new SimpleAxisAlignedBB(0, 0, 0, 0, 0, 0);
-@@ -240,5 +241,7 @@
+@@ -240,5 +241,8 @@
      private int maxHealth = 20;
      protected String name;
      private volatile boolean initialized;
@@ -55,7 +55,7 @@ diff --git a/src/main/java/org/powernukkitx/entity/Entity.java b/src/main/java/o
 +            }
  
              this.chunk.addEntity(this);
-@@@ -778,6 +801,35 @@@
+@@ -778,6 +801,35 @@
          }
      }
  
