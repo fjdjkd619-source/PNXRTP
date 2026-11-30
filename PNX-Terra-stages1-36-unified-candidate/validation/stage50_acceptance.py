@@ -31,6 +31,7 @@ EXPECTED_BIOMES = {
     "ANCIENT_HIGHLANDS_MEDITERRANEAN": "biomes/land/temperate/mediterranean/fantasy/ancient_highlands_mediterranean.yml",
     "ENCHANTED_GROVE_SUBTROPICAL": "biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml",
     "FANTASY_CRYSTAL_CAVES": "biomes/cave/fantasy/fantasy_crystal_caves.yml",
+    "FANTASY_CANYONLANDS": "biomes/land/temperate/mediterranean/fantasy/fantasy_canyonlands.yml",
 }
 EXPECTED_SURFACE_BIOMES = set(EXPECTED_BIOMES) - {"FANTASY_CRYSTAL_CAVES"}
 CAVE_LANDMARK_FEATURES = {
