@@ -343,6 +343,11 @@ oceanic_root, mediterranean_root, subtropical_root, cave_root, base_path, land_r
 def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines(keepends=True)
+    # Some pinned upstream biome YAML files have no trailing newline. Add a
+    # line boundary before appending new stages, or the first feature becomes
+    # part of the preceding scalar instead of a sibling list item.
+    if lines and not lines[-1].endswith(("\\n", "\\r")):
+        lines[-1] += "\\n"
     stage_index = next(
         (i for i, line in enumerate(lines) if line.rstrip("\r\n") == f"  {stage}:"),
         None,
