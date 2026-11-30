@@ -55,7 +55,7 @@ index b4785d2..cb63183 100644
                  if (entity == null) throw new IOException("PNX entity registry has no factory for " + intent.type());
                  created.add(entity);
                  if (entity.isClosed()) throw new IOException("PNX cancelled or rejected entity spawn " + intent.stableUuid());
-@@ -99,9 +99,25 @@ public final class PnxEntitySpawnIntentApplier {
+@@ -99,10 +99,26 @@ public final class PnxEntitySpawnIntentApplier {
          return Math.abs(left - right) <= 1.0e-5;
      }
  
@@ -73,12 +73,12 @@ index b4785d2..cb63183 100644
      public static void confirm(Batch batch) {
          Objects.requireNonNull(batch, "batch");
 -        for (Entity entity : batch.all()) entity.spawnToAll();
-+        for (Entity entity : batch.created()) {
++        for (Entity entity : batch.stagedToActivate()) {
++            // PNX activation owns Level registration, ticking registration and publication.
 +            if (!entity.activateAfterGenerationCommit()) {
 +                throw new IllegalStateException("Could not activate staged generation entity " + entity.getUniqueId());
 +            }
 +        }
-+        for (Entity entity : batch.created()) entity.spawnToAll();
      }
  
      public static void rollback(Batch batch) {
