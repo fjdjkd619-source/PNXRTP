@@ -354,7 +354,23 @@ public class PNXServerWorld implements ServerWorld {
 
     @Override
     public BlockState getBlockState(int x, int y, int z) {
-        PlacementTransaction tx = requirePlacement();
+        PlacementTransaction tx = activePlacement;
+        if (tx == null) {
+            // Terra's PatternLocator/MatchPattern performs read-only terrain scans before
+            // a feature has selected an origin and opened its guarded placement scope.
+            // Permit only already-loaded chunk reads here: never force-load, cache, or write.
+            if (y < getMinHeight() || y >= getMaxHeight()) {
+                throw new IllegalArgumentException("Terrain scan outside world height: " + y);
+            }
+            if (!level.getLevel().isChunkLoaded(x >> 4, z >> 4)) {
+                throw new IllegalStateException("Terra terrain scan attempted an unloaded chunk read at "
+                        + (x >> 4) + "," + (z >> 4));
+            }
+            return PNXAdapter.adapt(level.getBlockIfCachedOrLoaded(x, y, z).getBlockState());
+        }
+        if (Thread.currentThread() != tx.owner) {
+            throw new IllegalStateException("Placement accessed from another thread");
+        }
         BlockVector3 position = new BlockVector3(x, y, z);
         PlacementTransaction cachedIn = findCached(tx, position);
         boolean inBatch = level.isCached(position);
