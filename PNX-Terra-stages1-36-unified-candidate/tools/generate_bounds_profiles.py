@@ -863,7 +863,7 @@ def main():
     ap.add_argument("--output", required=True, type=Path)
     ap.add_argument("--strict", action="store_true",
                     help="fail if any root lacks a static bounds proof")
-    ap.add_argument("--minimum-roots", type=int, default=200,
+    ap.add_argument("--minimum-roots", type=int, default=228,
                     help="fail closed when the post-overlay inventory has fewer feature roots")
     args = ap.parse_args()
     if args.minimum_roots < 1:
