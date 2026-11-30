@@ -3,8 +3,8 @@ type: FEATURE
 
 distributor:
   type: PADDED_GRID
-  width: 3072
-  padding: 768
+  width: 2048
+  padding: 512
   salt: 48111
 
 locator:
