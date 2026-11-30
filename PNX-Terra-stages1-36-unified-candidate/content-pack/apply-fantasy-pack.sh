@@ -439,6 +439,7 @@ for filename, stages in assignments.items():
 # and deterministic (villages/castles 1024 blocks, watchtowers 512, cities 3072).
 # Cave-only landmarks are intentionally excluded from this surface list.
 worldwide_land_structures = [
+    "FANTASY_FLOATING_ISLANDS",
     "FANTASY_RUINED_WATCHTOWERS",
     "FANTASY_CASTLE_KEEPS",
     "FANTASY_ANCIENT_SANCTUARIES",
