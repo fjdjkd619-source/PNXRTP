@@ -1047,6 +1047,12 @@ def main() -> None:
             and "unresolved.add(name)" in bounds_generator_text
             and "test_unresolved_conditional_reassignment_invalidates_previous_bound" in bounds_tests,
             "Origen bounds analysis must invalidate stale intervals after unresolved conditional reassignment")
+    require("def bound_low(v: float)" in bounds_generator_text
+            and "return math.floor(v)" in bounds_generator_text
+            and "def bound_high(v: float)" in bounds_generator_text
+            and "return math.ceil(v)" in bounds_generator_text
+            and "test_generated_profile_rounds_interval_bounds_outward" in bounds_tests,
+            "generated Origen profiles must round fractional interval endpoints outward on all axes")
     for required_root in (
         "fantasy_ancient_city", "fantasy_ancient_sanctuary", "fantasy_castle_keep",
         "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
