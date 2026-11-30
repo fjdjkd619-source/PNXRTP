@@ -9,6 +9,8 @@ public final class Stage27EntitySpawnJournalTest {
         var dir=Files.createTempDirectory("pnx-stage27-"); var wal=dir.resolve("world.wal");
         var key=new PlacementKey("world",7,new ChunkPos(-1,2),"feature","origen:bee_nest",-1,64,32,0,0);
         var spawn=new EntitySpawnIntent(EntitySpawnIntent.deterministicUuid(key.stableId(),0),"minecraft:bee",-0.5,65,32.25,90,0,new byte[]{1,2,3});
+        assertInvalidVerticalCoordinate(key, (double) Integer.MAX_VALUE + 1.0);
+        assertInvalidVerticalCoordinate(key, (double) Integer.MIN_VALUE - 1.0);
         var record=new PlacementRecord(key,List.of(),List.of(),List.of(),List.of(spawn));
         try(var journal=new PlacementJournal(wal)) {
             journal.appendPlacement(record);
@@ -37,6 +39,13 @@ public final class Stage27EntitySpawnJournalTest {
             } catch(java.io.IOException expected) { }
         }
         System.out.println("Stage27EntitySpawnJournalTest: PASS");
+    }
+    private static void assertInvalidVerticalCoordinate(PlacementKey key, double y) {
+        try {
+            new EntitySpawnIntent(EntitySpawnIntent.deterministicUuid(key.stableId(), 1),
+                    "minecraft:bee", -0.5, y, 32.25, 0, 0, new byte[0]);
+            throw new AssertionError("unrepresentable vertical entity coordinate accepted: " + y);
+        } catch (IllegalArgumentException expected) { }
     }
     private static void writeLegacyV3Frame(java.nio.file.Path path) throws Exception {
         var bytes=new java.io.ByteArrayOutputStream();
