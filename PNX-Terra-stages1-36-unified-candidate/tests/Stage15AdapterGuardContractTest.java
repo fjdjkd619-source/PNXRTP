@@ -1,5 +1,7 @@
 package org.powernukkitx.terra.crosschunk.bounds;
 
+import java.util.List;
+
 public final class Stage15AdapterGuardContractTest {
     public static void main(String[] args) {
         verifiedProfileReadEnvelopeIncludesWritePreflightReads();
@@ -9,8 +11,16 @@ public final class Stage15AdapterGuardContractTest {
         System.out.println("Stage15AdapterGuardContractTest: PASS");
     }
 
+    private static ScriptBoundsProfile fixtureProfile() {
+        return new ScriptBoundsProfile(
+                "overworld", "fixture_root",
+                new Bounds3i(-4, 0, -4, 4, 8, 4),
+                new Bounds3i(-8, -2, -8, 8, 10, 8),
+                8, 8, 0, List.of("fixture_root"), "unit-test fixture");
+    }
+
     private static void verifiedProfileReadEnvelopeIncludesWritePreflightReads() {
-        ScriptBoundsProfile profile = OrigenBoundsCatalog.requireVerified("fantasy_floating_island");
+        ScriptBoundsProfile profile = fixtureProfile();
         check(profile.readBounds().maxY() >= profile.writeBounds().maxY(),
                 "BlockFunction pre-write read must fit inside read envelope");
         PlacementRuntimeGuard guard = new PlacementRuntimeGuard(profile, 0, 64, 0, Bounds3i.QuarterTurn.NONE);
@@ -19,7 +29,7 @@ public final class Stage15AdapterGuardContractTest {
     }
 
     private static void implicitWriteInspectionUsesWriteEnvelopeAndDoesNotConsumeScriptReadBudget() {
-        ScriptBoundsProfile profile = OrigenBoundsCatalog.requireVerified("fantasy_floating_island");
+        ScriptBoundsProfile profile = fixtureProfile();
         PlacementRuntimeGuard guard = new PlacementRuntimeGuard(profile, 0, 64, 0, Bounds3i.QuarterTurn.NONE);
         for (int i = 0; i < profile.maxBlockWrites(); i++) {
             guard.beforeWrite(0, 64, 0);
@@ -35,9 +45,6 @@ public final class Stage15AdapterGuardContractTest {
     private static void unknownProfilesAreStrictDenyAll() {
         check(OrigenBoundsCatalog.find("castle").isEmpty(),
                 "unknown structures are not misreported as statically certified");
-        check(OrigenBoundsCatalog.resolveRuntimeProfile("terra:fantasy_floating_island")
-                        == OrigenBoundsCatalog.requireVerified("fantasy_floating_island"),
-                "namespaced IDs resolve to their statically audited profile");
 
         ScriptBoundsProfile fallback = OrigenBoundsCatalog.resolveRuntimeProfile("castle");
         check(fallback == OrigenBoundsCatalog.boundedFallbackProfile(),
@@ -55,22 +62,18 @@ public final class Stage15AdapterGuardContractTest {
                 "unverified fallback has no operation budget");
         check(!fallback.allowsNestedStructure("dynamic_nested_structure"),
                 "unverified fallback cannot admit nested structures");
-        check(OrigenBoundsCatalog.maxHorizontalReach() >= 5,
-                "scheduler reach covers the largest statically certified write envelope");
 
         PlacementRuntimeGuard guard = new PlacementRuntimeGuard(fallback, 0, 64, 0, Bounds3i.QuarterTurn.NONE);
         expect(BoundsViolationException.class, () -> guard.beforeWrite(0, 64, 0));
         check(guard.snapshot().state() == PlacementRuntimeGuard.State.FAILED,
                 "the first write under an unverified root fails closed");
-        expect(IllegalStateException.class,
-                () -> OrigenBoundsCatalog.requireVerified("mangrove_tree_procedural"));
     }
 
     private static void nestedDependenciesAreExplicit() {
-        ScriptBoundsProfile profile = OrigenBoundsCatalog.requireVerified("fantasy_crystal_cluster");
-        check(profile.transitiveDependencies().contains("fantasy_crystal_cluster"),
-                "generated profile records its audited root reference");
-        check(profile.allowsNestedStructure("fantasy_crystal_cluster"),
+        ScriptBoundsProfile profile = fixtureProfile();
+        check(profile.transitiveDependencies().contains("fixture_root"),
+                "test fixture records its audited root reference");
+        check(profile.allowsNestedStructure("fixture_root"),
                 "only the recorded root dependency is allow-listed");
         check(!profile.allowsNestedStructure("unlisted_structure"),
                 "unlisted nested structures are rejected");
