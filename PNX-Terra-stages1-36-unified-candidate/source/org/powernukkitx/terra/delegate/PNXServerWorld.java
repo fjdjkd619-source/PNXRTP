@@ -351,7 +351,7 @@ public class PNXServerWorld implements ServerWorld {
         // water-preservation heuristic's unknown sentinel. With no known old fluid,
         // no layer-one mutation is staged; the target's existing fluid layer is retained.
         tx.guard.beforeDeferredWriteInspection(x, y, z);
-        return PNXAdapter.adapt(BlockAir.STATE);
+        return BlockAir.STATE.toBlock();
     }
 
     @Override
