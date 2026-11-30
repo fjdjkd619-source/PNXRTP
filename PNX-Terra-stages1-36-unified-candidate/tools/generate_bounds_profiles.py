@@ -317,6 +317,29 @@ ASSIGNMENT_RE = re.compile(
 )
 
 
+def mask_string_literals(source: str) -> str:
+    """Replace quoted literal contents with spaces while preserving source offsets."""
+    output = list(source)
+    quote = None
+    escaped = False
+    for index, char in enumerate(source):
+        if quote is not None:
+            if char != "\\n":
+                output[index] = " "
+            if char == quote and not escaped:
+                quote = None
+            if char == "\\\\" and not escaped:
+                escaped = True
+            else:
+                escaped = False
+        elif char in ("'", '"'):
+            quote = char
+            output[index] = " "
+    if quote is not None:
+        raise AnalysisError("unterminated string while masking TerraScript source")
+    return "".join(output)
+
+
 def variable_contexts(source: str, inherited: Optional[dict[str, Interval]] = None):
     """Resolve TerraScript numeric declarations and assignments conservatively."""
     env = dict(inherited or {})
@@ -348,10 +371,13 @@ STRING_ASSIGNMENT_RE = re.compile(
 
 
 def string_contexts(source: str):
-    """Resolve literal TerraScript string variables, unioning conditional assignments."""
+    """Resolve literal TerraScript string variables outside other string literals."""
     env = {}
-    body = re.sub(r"for\s*\([^)]*\)", " ", source, flags=re.S)
-    for match in STRING_ASSIGNMENT_RE.finditer(body):
+    masked = mask_string_literals(source)
+    body = re.sub(r"for\s*\([^)]*\)", " ", masked, flags=re.S)
+    for match in STRING_ASSIGNMENT_RE.finditer(source):
+        if masked[match.start()] == " ":
+            continue
         name, value = match.groups()
         env.setdefault(name, set()).add(value)
     return env
@@ -409,7 +435,7 @@ def count_for_headers(source: str) -> int:
 def loop_contexts(source: str, inherited: dict[str, Interval]):
     env = dict(inherited)
     operation_multiplier = 1
-    loops = list(LOOP_RE.finditer(source))
+    loops = list(LOOP_RE.finditer(mask_string_literals(source)))
     declared_loop_count = count_for_headers(source)
     if len(loops) != declared_loop_count:
         raise AnalysisError(
@@ -465,17 +491,17 @@ def validate_loop_mutations(source: str):
         args = split_args(source[opening + 1:matching(source, opening)])
         coordinate_uses.extend(args[:3])
     coordinate_text = " ".join(coordinate_uses)
-    loop_headers = " ".join(m.group(0) for m in LOOP_RE.finditer(source))
+    loop_headers = " ".join(m.group(0) for m in LOOP_RE.finditer(mask_string_literals(source)))
     # Tokenize identifiers instead of interpolating source identifiers into a
     # dynamically compiled regular expression. This keeps arbitrary TerraScript
     # variable names out of the regex parser and makes the dependency check exact.
     coordinate_identifiers = set(re.findall(r"[A-Za-z_]\w*", coordinate_text))
     header_identifiers = set(re.findall(r"[A-Za-z_]\w*", loop_headers))
-    for loop in LOOP_RE.finditer(source):
+    for loop in LOOP_RE.finditer(mask_string_literals(source)):
         opening = loop.end() - 1
-        closing = matching(source, opening, "{", "}")
+        closing = matching(mask_string_literals(source), opening, "{", "}")
         declared_before = set(declarations.findall(source[:loop.start()]))
-        body = source[opening + 1:closing]
+        body = mask_string_literals(source)[opening + 1:closing]
         # Nested loop declarations belong to their own loop scope. Do not treat
         # a nested `for (num y = ...)` initializer as a repeated assignment in
         # the enclosing loop; the nested loop is analyzed independently below.
