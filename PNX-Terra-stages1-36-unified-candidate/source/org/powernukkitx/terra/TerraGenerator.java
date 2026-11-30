@@ -249,7 +249,11 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
             // overlap envelope; the scheduler must see it as in-flight and wait for this session,
             // not enqueue/reset the chunk whose PopulateStage is currently executing.
             var anchorSession=runtime.openAnchor(anchor);
-            var serverWorld=new PNXServerWorld(TerraGenerator.this,context.getLevel(),anchorSession,runtime.worldKey());
+            var serverWorld=new PNXServerWorld(TerraGenerator.this,context.getLevel(),anchorSession,runtime.worldKey(),
+                    diagnostic -> log.warn("[PNX-Terra] Generation diagnostic severity={} stage={} feature={} structure={} anchor={} position=({}, {}, {}) message={} cause={}",
+                            diagnostic.severity(), diagnostic.stage(), diagnostic.featureId(), diagnostic.structureId(),
+                            diagnostic.anchor(), diagnostic.x(), diagnostic.y(), diagnostic.z(),
+                            diagnostic.message(), diagnostic.causeType()));
             var protoWorld=new PNXProtoWorld(serverWorld,chunkX,chunkZ);
             try {
                 if (!dependencyPrefetch) {
