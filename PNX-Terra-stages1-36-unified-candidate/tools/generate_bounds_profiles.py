@@ -328,7 +328,7 @@ def mask_string_literals(source: str) -> str:
                 output[index] = " "
             if char == quote and not escaped:
                 quote = None
-            if char == "\\\\" and not escaped:
+            if char == "\\" and not escaped:
                 escaped = True
             else:
                 escaped = False
@@ -500,7 +500,7 @@ def validate_loop_mutations(source: str):
     for loop in LOOP_RE.finditer(masked):
         opening = loop.end() - 1
         closing = matching(masked, opening, "{", "}")
-        declared_before = set(declarations.findall(source[:loop.start()]))
+        declared_before = set(declarations.findall(masked[:loop.start()]))
         body = masked[opening + 1:closing]
         # Nested loop declarations belong to their own loop scope. Do not treat
         # a nested `for (num y = ...)` initializer as a repeated assignment in
