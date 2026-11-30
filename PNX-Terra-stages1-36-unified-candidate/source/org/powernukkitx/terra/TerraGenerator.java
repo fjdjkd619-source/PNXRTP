@@ -51,6 +51,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     private final String packName;
     private final AtomicBoolean attachmentLogged = new AtomicBoolean();
     private final AtomicBoolean smokeNeighborhoodRequested = new AtomicBoolean();
+    private final AtomicBoolean continentalSampleLogged = new AtomicBoolean();
     private final AtomicInteger terrainChunkCount = new AtomicInteger();
     private final AtomicInteger populatedChunkCount = new AtomicInteger();
     private volatile PnxGenerationJournalRuntime journalRuntime;
@@ -121,12 +122,51 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         return config.getGeneratorProvider().newInstance(config);
     }
 
+
+    /**
+     * Samples the configured biome provider over a broad deterministic grid.
+     * This is intentionally a biome-provider measurement, not a claim about
+     * generated block columns; runtime terrain sampling remains a separate check.
+     */
+    private void logContinentalSample(long seed) {
+        final int gridSize = 64;
+        final int spacing = 512;
+        final int origin = -(gridSize / 2) * spacing;
+        int ocean = 0;
+        int land = 0;
+        int fantasy = 0;
+        for (int gx = 0; gx < gridSize; gx++) {
+            for (int gz = 0; gz < gridSize; gz++) {
+                String biomeId = biomeProvider.getBiome(
+                        origin + gx * spacing, 64, origin + gz * spacing, seed)
+                        .getID().toLowerCase(Locale.ROOT);
+                if (biomeId.contains("ocean")) {
+                    ocean++;
+                } else {
+                    land++;
+                }
+                if (biomeId.contains("fantasy") || biomeId.contains("crystal")
+                        || biomeId.contains("enchanted") || biomeId.contains("ancient")
+                        || biomeId.contains("whispering")) {
+                    fantasy++;
+                }
+            }
+        }
+        double landPercent = 100.0 * land / (ocean + land);
+        log.info("[PNX-Terra] Continental biome sample points={} land={} ocean={} landPercent={} fantasyBiomes={} spacing={} y=64",
+                ocean + land, land, ocean, String.format(Locale.ROOT, "%.2f", landPercent),
+                fantasy, spacing);
+    }
+
     class TerrainStage extends GenerateStage {
         @Override public void apply(ChunkGenerateContext context) {
             final IChunk chunk=context.getChunk();final int chunkX=chunk.getX(),chunkZ=chunk.getZ();
             if (attachmentLogged.compareAndSet(false, true)) {
                 log.info("[PNX-Terra] TerraGenerator successfully attached to world! world={} dimension={} seed={} pack={} firstChunk=({}, {})",
                         level.getName(), dimensionData.getDimensionId(), level.getSeed(), packName, chunkX, chunkZ);
+            }
+            if (continentalSampleLogged.compareAndSet(false, true)) {
+                logContinentalSample(level.getSeed());
             }
             int generated = terrainChunkCount.incrementAndGet();
             if (generated <= 10) {
