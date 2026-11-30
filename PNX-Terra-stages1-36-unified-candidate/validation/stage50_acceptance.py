@@ -437,6 +437,8 @@ def main() -> None:
             "structure": structure_id,
             "feature_file": path.relative_to(config).as_posix(),
             "script_file": script_path.relative_to(config).as_posix(),
+            "literal_block_calls": len(literal_blocks),
+            "literal_bounds": list(literal_bounds),
             "bounds_profile": "static" if static_proof else "runtime-bounded",
             "runtime_guard_required": bounded_fallback,
         })
