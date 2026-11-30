@@ -57,6 +57,34 @@ jobs:
             --terra-config "$GITHUB_WORKSPACE/terra-config"
           git -C "$GITHUB_WORKSPACE/terra-config" diff --check
 
+      - name: Generate exact pinned ConfigPack inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate/validation/audit-terra-pack.py" \
+            --root "$GITHUB_WORKSPACE/terra-config" \
+            --expected-head 445848bc9f9f28fab1d760f01f9a552d93944681 \
+            --pnx-root "$GITHUB_WORKSPACE/pnx" \
+            --pnx-expected-head c57499365737654eca32df008751ef6bca5af142 \
+            --output "$RUNNER_TEMP/terra-configpack-inventory.json"
+
+      - name: Generate and install fail-closed bounds catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          python3 -m pip install --user --disable-pip-version-check PyYAML
+          python3 "$CANDIDATE/tools/generate_bounds_profiles.py" \
+            --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
+            --source-root "$GITHUB_WORKSPACE/terra-config" \
+            --minimum-roots 228 \
+            --output "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            | tee "$RUNNER_TEMP/bounds-profile-summary.json"
+          install -D "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
+          cmp "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
+
       - name: Validate shell syntax and patch chain 1-48
         shell: bash
         run: |
@@ -75,30 +103,6 @@ jobs:
           git -C "$GITHUB_WORKSPACE/terra" diff --check
           git -C "$GITHUB_WORKSPACE/adapter" diff --check
           echo "STAGE_1_48_PATCH_CHAIN=PASS"
-
-      - name: Generate exact pinned ConfigPack inventory
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 "$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate/validation/audit-terra-pack.py" \
-            --root "$GITHUB_WORKSPACE/terra-config" \
-            --expected-head 445848bc9f9f28fab1d760f01f9a552d93944681 \
-            --pnx-root "$GITHUB_WORKSPACE/pnx" \
-            --pnx-expected-head c57499365737654eca32df008751ef6bca5af142 \
-            --output "$RUNNER_TEMP/terra-configpack-inventory.json"
-
-      - name: Generate fail-closed bounds catalog
-        shell: bash
-        run: |
-          set -euo pipefail
-          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
-          python3 -m pip install --user --disable-pip-version-check PyYAML
-          python3 "$CANDIDATE/tools/generate_bounds_profiles.py" \
-            --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
-            --source-root "$GITHUB_WORKSPACE/terra-config" \
-            --minimum-roots 228 \
-            --output "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
-            | tee "$RUNNER_TEMP/bounds-profile-summary.json"
 
       - name: Upload Stage 48 and 49 audit artifacts
         uses: actions/upload-artifact@v4
