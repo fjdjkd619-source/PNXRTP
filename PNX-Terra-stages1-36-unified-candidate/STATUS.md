@@ -143,3 +143,10 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Hardened `content-pack/apply-fantasy-pack.sh`: after migration it now compares SHA-256 digests for all 13 fantasy feature definitions, 13 structure scripts and 12 biome files. This rejects stale or modified target assets that would previously pass existence-only checks.
 - Extended `validation/stage50_acceptance.py` to require the installer digest gate and all twelve biome manifest entries. The content manifest is now version 0.9.13.
 - Static source rereads confirm the new installer and acceptance guards are present. No build, test, Stage 50 run, runtime smoke, JAR packaging or deployment was performed; the release gate remains BLOCKED.
+
+## R15 bounds-generation gate — 2026-11-30
+
+- `tools/generate_bounds_profiles.py` now fails before writing a catalog if the post-overlay inventory contains fewer than 200 feature roots.
+- The generator also requires all thirteen enabled fantasy structure roots to be present and to receive generated static interval proofs. Runtime-bounded fallback remains available for other roots, but cannot silently substitute for any of the fantasy structures.
+- `.github/workflows/build.yml` explicitly passes `--minimum-roots 200`; Stage 50 now statically checks the generator gate, all thirteen required fantasy IDs, and the workflow argument.
+- This prevents an incomplete/stale inventory or a dynamic/unproven fantasy structure from reaching the adapter patch stage. The workflow and acceptance suite remain unexecuted; this is source-level validation only.
