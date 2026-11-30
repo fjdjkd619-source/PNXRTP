@@ -829,6 +829,14 @@ def main() -> None:
     require("Structure placement committed" in placement_text
             and "committed_structure_placement_count" in smoke_text,
             "runtime smoke must report successfully committed Terra structures")
+    chunk_adapter = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXChunkDelegate.java"
+    chunk_adapter_text = chunk_adapter.read_text(encoding="utf-8")
+    require("world.setBlockState(x, y, z, blockState, physics)" in chunk_adapter_text
+            and "world.setBlockState(x, y, z, blockState, false)" in chunk_adapter_text
+            and "world.getBlockState(x, y, z)" in chunk_adapter_text
+            and "chunk.setBlockState(" not in chunk_adapter_text
+            and "chunk.getBlockState(" not in chunk_adapter_text,
+            "Terra chunk facade must route reads/writes through the guarded staged world adapter")
     deployment_config = candidate / "deployment" / "configure-terra-world.sh"
     deployment_text = deployment_config.read_text(encoding="utf-8")
     require('field("load") != "STARTUP"' in deployment_text,
