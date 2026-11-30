@@ -104,3 +104,7 @@ Repeated writes are not automatically errors: the listed overlays are deliberate
 ## Final-write road surface acceptance
 
 A final-write-order audit confirms that all 216 ancient-city approach-road coordinates and all 132 village approach-road coordinates retain `minecraft:gravel` as their last literal block write. Stage 50 now checks both the presence of the gravel placement and the final block ID at every required road coordinate. This protects the visible road surface against later script additions accidentally replacing it.
+
+## Underground crypt chamber connectivity
+
+The crypt has a central burial hall and two side chambers. Its two side connectors are explicitly carved as three-wide, two-block-high openings at x=-10 and x=10 (y=-3..-2, z=-1..1), with deepslate-brick lintels at y=-1. Stage 50 now verifies the final block at all 12 connector cells and all six lintel cells, so later decorative edits cannot silently seal either passage.
