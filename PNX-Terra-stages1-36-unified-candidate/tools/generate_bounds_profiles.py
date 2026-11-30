@@ -418,8 +418,8 @@ def validate_loop_mutations(source: str):
     # Tokenize identifiers instead of interpolating source identifiers into a
     # dynamically compiled regular expression. This keeps arbitrary TerraScript
     # variable names out of the regex parser and makes the dependency check exact.
-    coordinate_identifiers = set(re.findall(r"[A-Za-z_]\\w*", coordinate_text))
-    header_identifiers = set(re.findall(r"[A-Za-z_]\\w*", loop_headers))
+    coordinate_identifiers = set(re.findall(r"[A-Za-z_]\w*", coordinate_text))
+    header_identifiers = set(re.findall(r"[A-Za-z_]\w*", loop_headers))
     for loop in LOOP_RE.finditer(source):
         opening = loop.end() - 1
         closing = matching(source, opening, "{", "}")
