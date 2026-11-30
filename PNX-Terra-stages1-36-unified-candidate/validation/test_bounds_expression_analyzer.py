@@ -41,6 +41,24 @@ num padded = ceil(sqrt(squared)) + radius;
         self.assertEqual(env["squared"], analyzer.Interval(16, 36))
         self.assertEqual(env["padded"], analyzer.Interval(8, 15))
 
+    def test_unresolved_conditional_reassignment_invalidates_previous_bound(self):
+        source = """
+num x = 1;
+if (randomInt(2) == 0) {
+    x = unsupportedCoordinate();
+}
+x = 2;
+block(x, 0, 0, "minecraft:stone");
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "conditional_reassignment.tesf"
+            path.write_text(source, encoding="utf-8")
+            with self.assertRaisesRegex(analyzer.AnalysisError, "unsupported expression node"):
+                analyzer.static_script(
+                    "conditional_reassignment",
+                    {"conditional_reassignment": path},
+                )
+
     def test_string_targets_and_nested_script_bounds(self):
         root_source = """
 str leafTarget = "leaf_piece";
