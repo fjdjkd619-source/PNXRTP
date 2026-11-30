@@ -9,7 +9,7 @@
 ---
 # PNX–Terra Stage 1–50 status — 2026-11-30
 
-**Current R15 source checkpoint:** `943d0f3b567a744bbef1dd82139d61f9308b5291`. Source and content work continues; the release gate remains **BLOCKED**. No current post-overlay build, Stage 50 acceptance run, test suite, integrated JAR, or live server certification is claimed.
+**Current R15 source checkpoint:** branch `R15` (use the live branch head for the exact revision). Source and content work continues; the release gate remains **BLOCKED**. No current post-overlay build, Stage 50 acceptance run, test suite, integrated JAR, or live server certification is claimed.
 
 ## Current implementation state
 
