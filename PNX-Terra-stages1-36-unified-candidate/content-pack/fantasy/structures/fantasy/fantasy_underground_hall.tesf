@@ -1,4 +1,4 @@
-// Expanded underground hall: 25x17 deepslate nave, pillars, side aisles, crystal alcoves and central pool. Two three-wide, three-high cave-facing portals open at z=-8 and z=8.
+// Expanded underground hall: 25x17 deepslate nave, pillars, side aisles, crystal alcoves and central pool.
 block(-12, -5, -8, "minecraft:deepslate_bricks");
 block(-12, 5, -8, "minecraft:deepslate_tiles");
 block(-12, -5, -7, "minecraft:deepslate_bricks");
@@ -1780,7 +1780,7 @@ block(2, -3, 0, "minecraft:air");
 block(2, -3, 1, "minecraft:air");
 block(2, -3, 2, "minecraft:stone_bricks");
 
-// Four cardinal cave corridors: 3 blocks wide and 3 blocks high, joined to natural cave air by ADJACENT_PATTERN.
+// Four cardinal cave corridors connect the chamber to adjacent natural cave air; the locator requires a neighboring air column.
 block(-1, -3, -7, "minecraft:air");
 block(-1, -3, -6, "minecraft:air");
 block(-1, -3, -5, "minecraft:air");
