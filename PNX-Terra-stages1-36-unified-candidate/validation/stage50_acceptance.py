@@ -468,6 +468,11 @@ def main() -> None:
             "runtime smoke must parse the live biome-provider sample and reject extreme ocean/land imbalance")
     require("Generation diagnostic severity={}" in generator_text and "diagnostic -> log.warn" in generator_text,
             "PNXServerWorld placement diagnostics must be wired into runtime logs")
+    placement_adapter = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXServerWorld.java"
+    placement_text = placement_adapter.read_text(encoding="utf-8")
+    require("Structure placement committed" in placement_text
+            and "committed_structure_placement_count" in smoke_text,
+            "runtime smoke must report successfully committed Terra structures")
     sanitizer = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "state" / "SpongeBlockStateSanitizer.java"
     require(sanitizer.is_file(), "Sponge block-entity SNBT sanitizer is missing")
     require("stripBlockEntityNbt" in sanitizer.read_text(encoding="utf-8"),
