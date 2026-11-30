@@ -129,10 +129,10 @@ for file in "${STRUCTURE_FILES[@]}"; do
 done
 
 # R5 continental rebalance + R4 terrain parameters for Terra 6.6.1.
-# R4 used continental-scale=2 and offset=0.15. The pinned Origen 6.x
-# baseline documents scale=0.8 and offset=0.2; scale=2 expands both
-# continents and oceans, while the lower offset biases away from land.
-# Restore the known baseline scale and apply a cautious positive land bias.
+# The pinned TerraOverworldConfig baseline uses continental-scale=2 and
+# continental-offset=0.15. Scale controls continent size, not land ratio;
+# offset controls land ratio (land% ~= 50 * (offset + 1)). Keep large,
+# coherent continents and bias the target toward roughly 67.5% land.
 # This is a config correction, not a runtime-certified land/ocean percentage.
 python3 - "$TERRA_CONFIG/customization.yml" "$TERRA_CONFIG/R5-OVERLAY-APPLIED.txt" <<'PY'
 from pathlib import Path
@@ -148,7 +148,7 @@ values = {
     "terrain-ocean-depth": "100",
     "continental-offset": "0.35",
     "continental-spread": "1",
-    "continental-scale": "0.8",
+    "continental-scale": "2",
     "elevation-scale": "1.05",
     "flatness-scale": "1.05",
     "flatness-percent": "0.26",
@@ -186,7 +186,7 @@ import re
 import sys
 
 text = Path(sys.argv[1]).read_text(encoding="utf-8")
-expected = {"continental-scale": "0.8", "continental-offset": "0.35"}
+expected = {"continental-scale": "2", "continental-offset": "0.35"}
 for key, value in expected.items():
     matches = re.findall(rf"(?m)^{re.escape(key)}:\s*([^#\r\n]+)", text)
     if len(matches) != 1 or matches[0].strip() != value:
