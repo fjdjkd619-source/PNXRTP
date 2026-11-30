@@ -1,6 +1,18 @@
-# PNX–Terra: единый кандидат исходников стадий 1–43
+# PNX–Terra: единый кандидат R15 (стадии 1–50)
 
-**Статус: единый кандидат overlay исходников стадий 1–43. Это ещё не готовая upstream-сборка и не пакет для установки.**
+**Статус:** исходники и конфигурационный overlay продолжают разрабатываться. Это не готовая upstream-сборка и не пакет для установки.
+
+## Текущее состояние генерации — 2026-11-30
+
+- Fantasy ConfigPack manifest: **0.9.3**.
+- В overlay зарегистрированы **10 feature/structure roots** и **7 biome definitions**.
+- Поверхностные варианты включают oceanic, Mediterranean и subtropical temperate biomes; отдельный fantasy cave biome подключён к `LAND_CAVES`.
+- Добавлены native cave pools/flora, crystal clusters, crypts, halls и трёхкамерные catacombs; highland biomes подключены к upstream river/waterfall pipeline.
+- `content-pack/apply-fantasy-pack.sh` устанавливает и проверяет overlay; CI сначала мигрирует pinned Terra 6.6.1 ConfigPack, затем применяет fantasy content и генерирует актуальный bounds catalog.
+- Последний записанный inventory snapshot до добавления catacombs содержал 231 feature root (44 static, 187 finite runtime-bounded). Текущий inventory и catalog после catacomb root ещё требуется пересоздать.
+- Текущий R15 источник не проходил новую сборку, Stage 50 acceptance или runtime smoke после последних изменений. Не считать конфигурацию runtime-certified.
+
+Актуальный статус стадий и оставшиеся требования: `STAGES43-50.md`.
 
 ## Закреплённые версии
 
@@ -12,9 +24,9 @@
 
 ## Содержимое
 
-- `source/` — объединённый adapter/core overlay стадий 1–43; новые модули стадий 27–34 описаны в `STAGES27-34.md`, entity-finalization adapter стадий 35–36 — в `STAGE35.md` и `STAGE36.md`, а checkpoint snapshot codec Stage 43 — в `STAGES43-50.md`.
-- `tests/` — существующие regression suites стадий 15–42 и добавленный `JournalCheckpointTest` для Stage 43; тесты Stage 43 пока намеренно не запускались согласно отложенному тестовому циклу. Отдельный Stage 35–36 PNX entity-applier contract suite запускается через `validation/run-entity-spawn-contract-compile.sh`.
-- `patches/` — активные патчи цепочки стадий 1–43, включая WAL hardening 37–42 и Stage 43 checkpoint snapshot codec; исходные эксперименты Stage 26 сохранены в `history/experimental-stage26/`.
+- `source/` — объединённый adapter/core overlay стадий 1–48; новые модули стадий 27–34 описаны в `STAGES27-34.md`, entity-finalization adapter стадий 35–36 — в `STAGE35.md` и `STAGE36.md`, а checkpoint snapshot codec Stage 43 — в `STAGES43-50.md`.
+- `tests/` — regression suites стадий 15–42 и `JournalCheckpointTest` для Stage 43; тесты Stage 43 пока намеренно не запускались согласно отложенному тестовому циклу. Отдельный Stage 35–36 PNX entity-applier contract suite запускается через `validation/run-entity-spawn-contract-compile.sh`.
+- `patches/` — активные патчи цепочки стадий 1–48, включая WAL hardening 37–42 и Stage 43 checkpoint snapshot codec; исходные эксперименты Stage 26 сохранены в `history/experimental-stage26/`.
 - `history/original-archives/` — исходные ZIP стадий, использованные при восстановлении.
 - `history/reports/` — отчёты стадий 1, 2, 13 и 14 и исходный каталог границ Origen.
 - `validation/` — воспроизводимая компиляция независимого ядра и результаты проверок.
@@ -62,7 +74,9 @@
 
 ## Current candidate archive
 
-The current R14 archive contains the Stage 1–36 source overlay and patch chain. It is not a complete upstream checkout or an installable JAR; full modified-source build and runtime certification remain blocked.
+R15 contains the Stage 1–48 source overlay, Stage 50 acceptance tooling and the fantasy ConfigPack overlay. It is not a complete upstream checkout or an installable JAR; current post-catacomb inventory regeneration, full modified-source build and runtime certification remain open.
+
+> Historical implementation notes below include earlier R14/R15 snapshots. Where they conflict with the current status above or STAGES43-50.md, use the current R15 status and the pinned validation reports.
 
 ## Bounded runtime fallback for the Origen pack
 
