@@ -13,7 +13,7 @@ locator:
   type: AND
   locators:
     - type: RANDOM
-      amount: 1
+      amount: 12
       height: &range
         min: ${meta.yml:bottom-y} + 24
         max: ${meta.yml:ocean-level} - 32
