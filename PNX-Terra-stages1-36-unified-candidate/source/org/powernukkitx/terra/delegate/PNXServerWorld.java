@@ -128,15 +128,41 @@ public class PNXServerWorld implements ServerWorld {
         };
         PlacementRuntimeGuard guard = new PlacementRuntimeGuard(profile, origin.getX(), origin.getY(), origin.getZ(), turn);
         PlacementGuardContext.Scope guardScope = PlacementGuardContext.installRoot(guard);
-        CrossChunkDependencyScheduler.PlacementTicket journalTicket = anchorSession == null ? null : anchorSession.beginPlacement();
-        PlacementKey journalKey = anchorSession == null ? null : new PlacementKey(worldKey, level.getSeed(),
-                anchorSession.anchor(), featureId, structureId,
-                origin.getX(), origin.getY(), origin.getZ(), turn.ordinal(), journalTicket.ordinal());
-        PlacementTransaction root = new PlacementTransaction(featureId, structureId, origin.getX(), origin.getY(), origin.getZ(),
-                guard, new BlockManager(level.getLevel()), null, new ArrayList<>(), new ArrayList<>(),
-                new ArrayList<>(), guardScope, Thread.currentThread(), journalTicket, journalKey);
-        activePlacement = root;
-        return scopeFor(root, true);
+        CrossChunkDependencyScheduler.PlacementTicket journalTicket = null;
+        try {
+            journalTicket = anchorSession == null ? null : anchorSession.beginPlacement();
+            PlacementKey journalKey = anchorSession == null ? null : new PlacementKey(worldKey, level.getSeed(),
+                    anchorSession.anchor(), featureId, structureId,
+                    origin.getX(), origin.getY(), origin.getZ(), turn.ordinal(), journalTicket.ordinal());
+            PlacementTransaction root = new PlacementTransaction(featureId, structureId,
+                    origin.getX(), origin.getY(), origin.getZ(), guard, new BlockManager(level.getLevel()),
+                    null, new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), guardScope,
+                    Thread.currentThread(), journalTicket, journalKey);
+            activePlacement = root;
+            return scopeFor(root, true);
+        } catch (RuntimeException | Error setupFailure) {
+            // Installing the thread-local root guard precedes journal ticket acquisition.
+            // If acquisition/key construction fails, do not leak either resource into the
+            // next feature placement running on this generation worker.
+            if (journalTicket != null) {
+                try {
+                    journalTicket.abort();
+                } catch (RuntimeException | Error cleanupFailure) {
+                    setupFailure.addSuppressed(cleanupFailure);
+                }
+            }
+            try {
+                guard.abort();
+            } catch (RuntimeException | Error cleanupFailure) {
+                setupFailure.addSuppressed(cleanupFailure);
+            }
+            try {
+                guardScope.close();
+            } catch (RuntimeException | Error cleanupFailure) {
+                setupFailure.addSuppressed(cleanupFailure);
+            }
+            throw setupFailure;
+        }
     }
 
 
