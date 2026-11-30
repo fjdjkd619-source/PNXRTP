@@ -16,6 +16,18 @@ public final class Stage23WaterPhysicsTest {
         WaterLayerPolicy.Result kelp=WaterLayerPolicy.resolve("minecraft:kelp",null,null,true,
                 (id,key,value)->false,water);
         check(kelp.writeWaterLayer(),"intrinsically water-containing plant retains water layer");
+        byte[] mutableWater = {1, 2, 3};
+        WaterLayerPolicy.Result defensive = WaterLayerPolicy.resolve("minecraft:kelp", true, false, mutableWater);
+        mutableWater[0] = 99;
+        check(defensive.canonicalWaterState()[0] == 1, "policy copies caller-owned canonical water bytes");
+        byte[] returnedWater = defensive.canonicalWaterState();
+        returnedWater[1] = 99;
+        check(defensive.canonicalWaterState()[1] == 2, "policy returns defensive copies of canonical water bytes");
+        WaterLayerPolicy.Result intrinsic = WaterLayerPolicy.resolve("minecraft:seagrass", true, false, water);
+        check(intrinsic.writeWaterLayer(), "intrinsic water plants retain the water layer without a waterlogged property");
+        WaterLayerPolicy.Result nonWaterlogged = WaterLayerPolicy.resolve("minecraft:oak_leaves", false, false, water);
+        check(!nonWaterlogged.writeWaterLayer(), "supported but explicitly dry blocks do not create a water layer");
+
         boolean rejected=false;
         try { WaterLayerPolicy.resolve("minecraft:water","waterlogged","true",true,(id,key,value)->true,null); }
         catch(IllegalArgumentException expected){rejected=true;}
