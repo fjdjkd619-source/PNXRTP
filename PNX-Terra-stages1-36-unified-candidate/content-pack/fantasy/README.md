@@ -17,6 +17,10 @@ Additive overlay for the pinned TerraOverworldConfig revision:
 - Stepped ancient sanctuaries with colonnades, raised shrine and crystal altar.
 - Long stone bridges with parapets, lanterns and multiple support piers.
 - Large underground halls with a central nave, side aisles, pillars, crystal alcoves and a pool.
+- Ancient ruined city districts with a perimeter wall, civic ruins, a central stepped temple, broken avenues and approach roads.
+- Multi-chamber catacombs with three connected chambers and carved cave-facing entry corridors.
+- Small medieval village hamlets with houses, a central paved square, lamp posts, garden plots and branching approach roads.
+- Natural stepped ponds with stone/gravel shorelines and waterlogged basin blocks.
 
 Twelve fantasy biome definitions now cover nine surface environments and three underground cave variants. Surface variants cover the pinned oceanic, Mediterranean and subtropical-humid temperate families: Crystal Highlands, Ancient Highlands, Enchanted Grove, their Mediterranean highland variants, the subtropical grove, Fantasy Canyonlands, Whispering Plains and Whispering Valleys. Each uses its intended pinned terrain sampler and climate buckets while retaining land carving and river integration. The four highland variants also invoke the pinned `TRAVERTINE_WATER` preprocessor and `TRAVERTINE_WATERFALLS` postprocessor for rare calcite-cliff springs and waterfalls.
 
@@ -32,4 +36,4 @@ Run `content-pack/apply-fantasy-pack.sh --terra-config PATH` from the candidate 
 
 ## Remaining Stage 49 content
 
-This remains a partial content pack, not a completed world generator. Still outstanding: connected village/road networks, additional cave-network variants, connected cave passages and biome-specific underground transitions, ancient cities, broad temple complexes, biome-specific landmark combinations, runtime-verified terrain/continent balance and runtime certification of the inherited spring/waterfall processing. Underground water lakes and streams are inherited from the pinned base ConfigPack; spring and waterfall processing is enabled on highland calcite cliffs through pinned Terra features. All of these water systems still need runtime certification on PNX. The pack must be loaded in the pinned Terra runtime and checked across representative seeds before it can be considered complete.
+This remains a partial content pack, not a completed world generator. The current slice contains 13 custom feature roots and 13 structure scripts; it does not yet deliver the full requested 228-root fantasy/medieval catalogue as a curated, biome-aware content set. Remaining work includes connected settlement and road networks beyond individual hamlets, more cave-network variants and biome-specific underground transitions, additional large temple/fortress complexes, broader biome-specific landmark combinations, and runtime-verified terrain/continent balance. The current overlay also relies on inherited Terra rivers, underground water lakes/streams, and highland travertine waterfall processing; their continuity and behavior still require PNX runtime certification. The pack must be loaded in the pinned Terra runtime and checked across representative seeds before it can be considered complete.
