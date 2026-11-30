@@ -24,7 +24,12 @@ cat > "$STUB/com/dfsek/terra/api/block/state/BlockState.java" <<'JAVA'
 package com.dfsek.terra.api.block.state; import com.dfsek.terra.api.block.BlockType; import com.dfsek.terra.api.block.state.properties.Property; public interface BlockState{boolean matches(BlockState s);<T extends Comparable<T>> boolean has(Property<T> p);<T extends Comparable<T>> T get(Property<T> p);<T extends Comparable<T>> BlockState set(Property<T> p,T v);BlockType getBlockType();String getAsString(boolean p);boolean isAir();Object getHandle();}
 JAVA
 cat > "$STUB/com/dfsek/terra/api/world/ServerWorld.java" <<'JAVA'
-package com.dfsek.terra.api.world; public interface ServerWorld {}
+package com.dfsek.terra.api.world;
+import com.dfsek.terra.api.block.state.BlockState;
+public interface ServerWorld {
+  default void setBlockState(int x,int y,int z,BlockState state,boolean physics) { throw new UnsupportedOperationException(); }
+  default BlockState getBlockState(int x,int y,int z) { throw new UnsupportedOperationException(); }
+}
 JAVA
 cat > "$STUB/com/dfsek/terra/api/world/chunk/Chunk.java" <<'JAVA'
 package com.dfsek.terra.api.world.chunk; import com.dfsek.terra.api.block.state.BlockState; import com.dfsek.terra.api.world.ServerWorld; public interface Chunk{void setBlock(int x,int y,int z,BlockState s,boolean p);void setBlock(int x,int y,int z,BlockState s);BlockState getBlock(int x,int y,int z);int getX();int getZ();ServerWorld getWorld();Object getHandle();}
@@ -109,9 +114,19 @@ final class PNXDelegateContractTest {
     TerraProperty incompatible=new TerraProperty("axis",String.class,List.of("north","south"));
     if(changed.has(incompatible))throw new AssertionError("incompatible value schema was accepted");
     Chunk chunk=new Chunk(); chunk.state=new State("y",axis);
-    ServerWorld world=new ServerWorld(){};
+    final class RecordingWorld implements ServerWorld {
+      int writes; int reads; boolean physics; BlockState written; BlockState read=new PNXBlockStateDelegate(chunk.state);
+      public void setBlockState(int x,int y,int z,BlockState s,boolean p){writes++;written=s;physics=p;}
+      public BlockState getBlockState(int x,int y,int z){reads++;return read;}
+    }
+    RecordingWorld world=new RecordingWorld();
     PNXChunkDelegate delegate=new PNXChunkDelegate(world,chunk);
     if(delegate.getX()!=12||delegate.getZ()!=-4)throw new AssertionError("chunk coordinates are not delegated");
+    delegate.setBlock(1,70,2,state,true);
+    if(world.writes!=1||!world.physics||world.written!=state)throw new AssertionError("chunk write bypassed world transaction API");
+    delegate.setBlock(1,70,2,state);
+    if(world.writes!=2||world.physics)throw new AssertionError("default chunk write physics flag was not preserved");
+    if(delegate.getBlock(1,70,2)!=world.read||world.reads!=1)throw new AssertionError("chunk read bypassed staged world view");
     org.powernukkitx.blockentity.BlockEntity rawEntity=new org.powernukkitx.blockentity.BlockEntity(); rawEntity.block=new org.powernukkitx.block.Block(chunk.state);
     PNXBlockEntityDelegate be=new PNXBlockEntityDelegate(rawEntity);
     if(be.getX()!=4||be.getY()!=70||be.getZ()!=9||be.getBlockState()==null)throw new AssertionError("block entity read adapter failed");
