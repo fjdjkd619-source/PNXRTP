@@ -3,8 +3,8 @@ type: FEATURE
 
 distributor:
   type: PADDED_GRID
-  width: 256
-  padding: 96
+  width: 192
+  padding: 64
   salt: 48103
 
 # Anchor on a cave ceiling: solid at the origin and open cave air immediately below.
