@@ -86,7 +86,7 @@ else:
     }
 
 tmp = path.with_suffix(path.suffix + ".tmp")
-tmp.write_text(json.dumps(data, indent=2) + "\\n", encoding="utf-8")
+tmp.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 tmp.replace(path)
 print(f"Terra generator configured for overworld: {path}")
 print("Nether and End generators remain vanilla PNX generators.")
