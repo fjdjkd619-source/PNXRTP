@@ -22,32 +22,34 @@ public final class PnxCrossChunkFinalizer {
 
     public static CompletableFuture<Void> applyTarget(PnxGenerationJournalRuntime runtime, Level level, IChunk generatingChunk) {
         ChunkPos target = new ChunkPos(generatingChunk.getX(), generatingChunk.getZ());
-        Prepared<PnxChunkHandle> retained = runtime.getPendingFinalization(target);
-        if (retained != null) {
-            if (retained.chunk().chunk() != generatingChunk) {
-                return CompletableFuture.failedFuture(new IllegalStateException(
-                        "Pending finalization belongs to a replaced chunk instance: " + target));
+        return runtime.startTargetFinalization(target, () -> {
+            Prepared<PnxChunkHandle> retained = runtime.getPendingFinalization(target);
+            if (retained != null) {
+                if (retained.chunk().chunk() != generatingChunk) {
+                    return CompletableFuture.failedFuture(new IllegalStateException(
+                            "Pending finalization belongs to a replaced chunk instance: " + target));
+                }
+                String currentDigest = PlacementDigest.compute(runtime.journal().placementsFor(target), target);
+                if (currentDigest.equals(retained.digest())) {
+                    // A previous attempt already prepared this exact chunk. In particular, keep
+                    // this handle after a save failure so the persist stage can retry without
+                    // applying block entities, entity spawns or physics a second time.
+                    return CompletableFuture.completedFuture(null);
+                }
+                // New anchor placements arrived after prepare. Discard only the stale handle;
+                // the next prepare replays the full current projection idempotently.
+                runtime.clearPendingFinalization(target, retained);
             }
-            String currentDigest = PlacementDigest.compute(runtime.journal().placementsFor(target), target);
-            if (currentDigest.equals(retained.digest())) {
-                // A previous attempt already prepared this exact chunk. In particular, keep
-                // this handle after a save failure so the persist stage can retry without
-                // applying block entities, entity spawns or physics a second time.
-                return CompletableFuture.completedFuture(null);
-            }
-            // New anchor placements arrived after prepare. Discard only the stale handle;
-            // the next prepare replays the full current projection idempotently.
-            runtime.clearPendingFinalization(target, retained);
-        }
-        ChunkFinalizationCoordinator<PnxChunkHandle> coordinator = new ChunkFinalizationCoordinator<>(
-                runtime.worldKey(), runtime.journal(), Server.getInstance().getComputeThreadPool(),
-                PnxLevelExecutor.forLevel(level));
-        return coordinator.prepare(target, runtime.activateTarget(target),
-                        () -> loadedHandle(level, target, generatingChunk))
-                .thenAccept(prepared -> {
-                    runtime.putPendingFinalization(target, prepared);
-                    LOGGER.info("[PNX-Terra] Cross-chunk target prepared chunk={}", target);
-                });
+            ChunkFinalizationCoordinator<PnxChunkHandle> coordinator = new ChunkFinalizationCoordinator<>(
+                    runtime.worldKey(), runtime.journal(), Server.getInstance().getComputeThreadPool(),
+                    PnxLevelExecutor.forLevel(level));
+            return coordinator.prepare(target, runtime.activateTarget(target),
+                            () -> loadedHandle(level, target, generatingChunk))
+                    .thenAccept(prepared -> {
+                        runtime.putPendingFinalization(target, prepared);
+                        LOGGER.info("[PNX-Terra] Cross-chunk target prepared chunk={}", target);
+                    });
+        });
     }
 
     public static void persistTarget(PnxGenerationJournalRuntime runtime, Level level, IChunk generatingChunk) throws IOException {
