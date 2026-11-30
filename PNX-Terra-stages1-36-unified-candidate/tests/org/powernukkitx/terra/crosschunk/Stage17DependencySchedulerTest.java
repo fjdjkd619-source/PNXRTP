@@ -187,6 +187,24 @@ public final class Stage17DependencySchedulerTest {
             scheduler.close();
         }
 
+        Path closedWal=Files.createTempDirectory("pnx-stage17-closed-").resolve("world.wal");
+        try(PlacementJournal journal=new PlacementJournal(closedWal)){
+            CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal);
+            scheduler.close();
+            boolean registerRejected=false;
+            try { scheduler.registerTarget(new ChunkPos(0,0),0,0,false); }
+            catch(IllegalStateException expectedFailure) { registerRejected=true; }
+            check(registerRejected,"target registration is rejected after scheduler close");
+            boolean openRejected=false;
+            try { scheduler.openAnchor(new ChunkPos(0,0)); }
+            catch(IllegalStateException expectedFailure) { openRejected=true; }
+            check(openRejected,"anchor sessions cannot open after scheduler close");
+            boolean activateRejected=false;
+            try { scheduler.activateTarget(new ChunkPos(0,0)); }
+            catch(IllegalStateException expectedFailure) { activateRejected=true; }
+            check(activateRejected,"target activation is rejected after scheduler close");
+        }
+
         System.out.println("Stage17DependencySchedulerTest: PASS");
     }
     static void check(boolean value,String message){if(!value)throw new AssertionError(message);}
