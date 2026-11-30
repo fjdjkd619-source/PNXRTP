@@ -22,8 +22,10 @@ public final class EntitySpawnIntent {
             throw new IllegalArgumentException("Entity type must be a canonical namespaced identifier");
         if (!Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(z)
                 || !Float.isFinite(yaw) || !Float.isFinite(pitch)
-                || x < Integer.MIN_VALUE || x > Integer.MAX_VALUE || z < Integer.MIN_VALUE || z > Integer.MAX_VALUE)
-            throw new IllegalArgumentException("Entity transform must be finite and horizontally representable by block coordinates");
+                || x < Integer.MIN_VALUE || x > Integer.MAX_VALUE
+                || y < Integer.MIN_VALUE || y > Integer.MAX_VALUE
+                || z < Integer.MIN_VALUE || z > Integer.MAX_VALUE)
+            throw new IllegalArgumentException("Entity transform must be finite and representable by block coordinates");
         this.type = type; this.x = x; this.y = y; this.z = z; this.yaw = yaw; this.pitch = pitch;
         this.payload = Objects.requireNonNull(payload, "payload").clone();
         if (this.payload.length > 1_048_576) throw new IllegalArgumentException("Entity payload exceeds 1 MiB");
