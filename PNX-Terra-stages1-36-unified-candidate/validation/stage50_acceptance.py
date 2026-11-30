@@ -848,6 +848,16 @@ def main() -> None:
             and finalizer_text.index("coordinator.persist(prepared") < finalizer_text.index("runtime.clearPendingFinalization(target, prepared);")
             and "pendingFinalizations.remove(target, prepared)" in runtime_text,
             "prepared target finalization must remain available after save/ack failure and clear only after durable persistence succeeds")
+    projection_test_text = (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage33ProjectionDeterminismTest.java").read_text(encoding="utf-8")
+    projection_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementProjection.java").read_text(encoding="utf-8")
+    digest_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementDigest.java").read_text(encoding="utf-8")
+    require("stableOrder = new TreeMap<>()" in projection_text
+            and "local.put(new Position(write.x(),write.y(),write.z(),write.layer()),write)" in projection_text
+            and "winners.putIfAbsent(cell.getKey()" in projection_text
+            and "forward.equals(reverse)" in projection_test_text
+            and "forwardDigest.equals(reverseDigest)" in projection_test_text
+            and "write.writeByte(write.layer())" in digest_text,
+            "cross-chunk projection and target digest must remain deterministic across anchor order and Bedrock layers")
     scheduler_path = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "scheduler" / "CrossChunkDependencyScheduler.java"
     scheduler_text = scheduler_path.read_text(encoding="utf-8")
     scheduler_test_text = (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage17DependencySchedulerTest.java").read_text(encoding="utf-8")
