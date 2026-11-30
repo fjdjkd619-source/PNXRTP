@@ -61,6 +61,8 @@ if field("name") != "PNX-Terra":
     raise SystemExit("The JAR is not the PNX-Terra adapter plugin (plugin.yml name mismatch)")
 if field("main") != "org.powernukkitx.terra.TerraPlugin":
     raise SystemExit("The JAR does not declare the expected PNX-Terra entry point")
+if field("load") != "STARTUP":
+    raise SystemExit("PNX-Terra must load at STARTUP so the terra generator is registered before PNX loads worlds")
 api = field("api")
 if not api or api.split(".", 1)[0] != "3":
     raise SystemExit(f"PNX-Terra plugin API must target PNX 3.x, got {api!r}")
