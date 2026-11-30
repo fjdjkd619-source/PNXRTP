@@ -1,6 +1,6 @@
 {
   "pack_id": "pnx-terra-fantasy-overlay",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "base_pack": "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681",
   "terra_runtime": "6.6.1",
   "features": [
@@ -14,7 +14,8 @@
     "FANTASY_WATER_BRIDGES",
     "FANTASY_UNDERGROUND_HALLS",
     "FANTASY_UNDERGROUND_CATACOMBS",
-    "FANTASY_VILLAGES"
+    "FANTASY_VILLAGES",
+    "FANTASY_ANCIENT_CITIES"
   ],
   "structures": [
     "fantasy_floating_island",
@@ -27,7 +28,8 @@
     "fantasy_water_bridge",
     "fantasy_underground_hall",
     "fantasy_underground_catacombs",
-    "fantasy_village"
+    "fantasy_village",
+    "fantasy_ancient_city"
   ],
   "status": "partial-stage49-content-slice",
   "bounds_policy": "Enable roots only with a static proof or a finite runtime-enforced placement envelope; unknown and unverified roots remain deny-all.",
@@ -40,7 +42,7 @@
     "ENCHANTED_GROVE_SUBTROPICAL",
     "FANTASY_CRYSTAL_CAVES"
   ],
-  "structure_scope": "All eleven overlay structures have expanded literal TerraScript geometry; this remains a partial fantasy content pack and is not runtime-certified.",
+  "structure_scope": "All twelve overlay structures have expanded literal TerraScript geometry; this remains a partial fantasy content pack and is not runtime-certified.",
   "features_note": "Biome-scoped fantasy features use moderated padded-grid spacing; floating-island placement ceiling is defined by the overlay at Y=280.",
   "continental_model": {
     "continental_scale": 2,
@@ -111,5 +113,9 @@
   "settlement_generation": {
     "FANTASY_VILLAGES": "Rare three-house hamlets with a central paved square, branching gravel roads, lamp posts and small garden plots; registered in temperate oceanic and subtropical grove biomes.",
     "runtime_status": "Configuration-level wiring only; terrain fit, structure collision, block mapping and physical placement require Terra 6.6.1 / PNX 3.0.6 runtime sampling."
+  },
+  "ancient_landmarks": {
+    "FANTASY_ANCIENT_CITIES": "Rare ruined city districts with a perimeter wall, four civic ruins, a central stepped temple, broken avenue and lantern landmarks; registered in Ancient Highlands and Mediterranean Ancient Highlands.",
+    "runtime_status": "Configuration-level wiring only; terrain fit, block mapping, bounds catalog and physical placement require Terra 6.6.1 / PNX 3.0.6 runtime sampling."
   }
 }
