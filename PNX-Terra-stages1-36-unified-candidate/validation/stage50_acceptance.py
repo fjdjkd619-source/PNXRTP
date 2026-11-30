@@ -502,6 +502,9 @@ def main() -> None:
         require(actual_overlaps == expected_overlaps,
                 f"{structure_id}: duplicate-write profile {actual_overlaps} differs from approved "
                 f"overlap profile {expected_overlaps}")
+        final_block_by_coordinate = {
+            coordinate: writes[-1] for coordinate, writes in writes_by_coordinate.items()
+        }
         literal_bounds = (
             min(point[0] for point in coordinates),
             min(point[1] for point in coordinates),
@@ -532,6 +535,9 @@ def main() -> None:
             }
             require(expected_road_cells.issubset(gravel_cells),
                     "fantasy_ancient_city: four continuous three-wide regional approach roads are incomplete")
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:gravel"
+                        for cell in expected_road_cells),
+                    "fantasy_ancient_city: a regional approach road cell is overwritten after gravel placement")
         if structure_id == "fantasy_underground_catacombs":
             placed_coordinates = set(coordinates)
             # The three chambers must remain joined by two unobstructed,
@@ -570,6 +576,9 @@ def main() -> None:
             }
             require(expected_road_cells.issubset(gravel_cells),
                     "fantasy_village: four continuous three-wide gravel approach roads are incomplete")
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:gravel"
+                        for cell in expected_road_cells),
+                    "fantasy_village: a gravel approach road cell is overwritten after road placement")
         checks.append({
             "feature": feature_id,
             "structure": structure_id,
