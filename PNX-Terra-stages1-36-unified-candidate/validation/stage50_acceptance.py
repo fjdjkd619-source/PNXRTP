@@ -467,6 +467,8 @@ def main() -> None:
             and "land + 0 < 55.0 || land + 0 > 80.0" in smoke_text
             and "continental_land_percent" in smoke_text,
             "runtime smoke must parse the live biome-provider sample and reject extreme ocean/land imbalance")
+    require("fantasy_biome_count" in smoke_text and "fantasy_biome_sample_count" in smoke_text,
+            "runtime smoke must confirm that fantasy biomes are actually selected by Terra's biome provider")
     require("placement skipped (fail-closed)" in smoke_text
             and "Structure has no usable identifier" in smoke_text,
             "runtime smoke must fail if a feature root is rejected for missing bounds/structure identity")
