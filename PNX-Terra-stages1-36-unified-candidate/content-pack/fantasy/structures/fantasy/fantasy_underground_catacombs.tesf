@@ -1,4 +1,4 @@
-// Three-chamber catacomb complex with burial alcoves, a central nave and a sealed crypt altar. Two three-wide, three-high cave-facing portals open at z=-9 and z=9.
+// Three-chamber catacomb complex with burial alcoves, a central nave and a sealed crypt altar.
 block(-14, -7, -9, "minecraft:deepslate_bricks");
 block(-14, 0, -9, "minecraft:deepslate_tiles");
 block(-14, -7, -8, "minecraft:cracked_deepslate_bricks");
@@ -2049,7 +2049,7 @@ block(0, -6, 0, "minecraft:chiseled_deepslate");
 block(0, -5, 0, "minecraft:air");
 block(0, -4, 0, "minecraft:air");
 
-// Four cardinal cave corridors: 3 blocks wide and 3 blocks high, joined to natural cave air by ADJACENT_PATTERN.
+// Four cardinal cave corridors connect the chamber to adjacent natural cave air; the locator requires a neighboring air column.
 block(-1, -5, -8, "minecraft:air");
 block(-1, -5, -7, "minecraft:air");
 block(-1, -5, -6, "minecraft:air");
