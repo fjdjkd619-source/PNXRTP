@@ -1,6 +1,6 @@
 {
   "pack_id": "pnx-terra-fantasy-overlay",
-  "version": "0.9.6",
+  "version": "0.9.7",
   "base_pack": "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681",
   "terra_runtime": "6.6.1",
   "features": [
@@ -15,7 +15,8 @@
     "FANTASY_UNDERGROUND_HALLS",
     "FANTASY_UNDERGROUND_CATACOMBS",
     "FANTASY_VILLAGES",
-    "FANTASY_ANCIENT_CITIES"
+    "FANTASY_ANCIENT_CITIES",
+    "FANTASY_LAKES"
   ],
   "structures": [
     "fantasy_floating_island",
@@ -29,7 +30,8 @@
     "fantasy_underground_hall",
     "fantasy_underground_catacombs",
     "fantasy_village",
-    "fantasy_ancient_city"
+    "fantasy_ancient_city",
+    "fantasy_lake"
   ],
   "status": "partial-stage49-content-slice",
   "bounds_policy": "Enable roots only with a static proof or a finite runtime-enforced placement envelope; unknown and unverified roots remain deny-all.",
@@ -43,7 +45,7 @@
     "FANTASY_CRYSTAL_CAVES",
     "FANTASY_CANYONLANDS"
   ],
-  "structure_scope": "All twelve overlay structures have expanded literal TerraScript geometry; this remains a partial fantasy content pack and is not runtime-certified.",
+  "structure_scope": "All thirteen overlay structures have expanded literal TerraScript geometry; this remains a partial fantasy content pack and is not runtime-certified.",
   "features_note": "Biome-scoped fantasy features use moderated padded-grid spacing; floating-island placement ceiling is defined by the overlay at Y=280.",
   "continental_model": {
     "continental_scale": 2,
@@ -65,7 +67,8 @@
     "surface_rivers": "USE_RIVER is retained on all six surface fantasy biomes; the pinned add_rivers stage resolves these through Terra's river sampler and river biome replacement pipeline.",
     "underground_water": "Inherited from BASE global-preprocessors: UNDERGROUND_WATER_LAKES and UNDERGROUND_WATER_STREAMS; the dedicated FANTASY_CRYSTAL_CAVES biome also inherits BASE.",
     "waterfall_landmarks": "Highland biome variants invoke the pinned Terra TRAVERTINE_WATER preprocessor and TRAVERTINE_WATERFALLS postprocessor on rare calcite cliff faces; the feature pair is inherited from the pinned ConfigPack and remains unverified at runtime on PNX.",
-    "runtime_status": "Config-level feature wiring and upstream references verified; runtime water flow, chunk-boundary continuity, cave biome distribution and PNX postprocessor behavior are not certified."
+    "runtime_status": "Config-level feature wiring and upstream references verified; runtime water flow, chunk-boundary continuity, cave biome distribution and PNX postprocessor behavior are not certified.",
+    "surface_lakes": "Rare FANTASY_LAKES ponds use a stepped static water basin and stone/gravel shoreline in Enchanted Grove and Fantasy Canyonlands. Water physics and flow require PNX runtime sampling."
   },
   "climate_distribution": {
     "oceanic": [
