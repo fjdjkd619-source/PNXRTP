@@ -605,7 +605,7 @@ def load_yaml_definitions(inventory, source_root: Path):
             continue
         path = source_root / rel
         if not path.is_file():
-            errors[sid] = f"missing YAML source: {rel}"
+            errors[sid.casefold()] = f"missing YAML source: {rel}"
             continue
         try:
             data = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -613,14 +613,15 @@ def load_yaml_definitions(inventory, source_root: Path):
                 data = {}
             if not isinstance(data, dict):
                 raise AnalysisError("YAML root must be a mapping")
-            definitions[sid] = (data, path)
+            definitions[sid.casefold()] = (data, path)
         except Exception as exc:
-            errors[sid] = f"invalid YAML: {exc}"
+            errors[sid.casefold()] = f"invalid YAML: {exc}"
 
     return definitions, errors
 
 
 def yaml_dependencies(sid, definitions, stack=()):
+    sid = sid.casefold()
     if sid in stack:
         raise AnalysisError("YAML inheritance cycle: " + " -> ".join(stack + (sid,)))
     if sid not in definitions:
@@ -629,11 +630,12 @@ def yaml_dependencies(sid, definitions, stack=()):
     deps = {sid}
     parent = data.get("extends")
     if isinstance(parent, str):
-        deps.update(yaml_dependencies(parent, definitions, stack + (sid,)))
+        deps.update(yaml_dependencies(parent.casefold(), definitions, stack + (sid,)))
     return deps
 
 
 def resolve_yaml_data(sid, definitions, stack=()):
+    sid = sid.casefold()
     if sid in stack:
         raise AnalysisError("YAML inheritance cycle: " + " -> ".join(stack + (sid,)))
     if sid not in definitions:
@@ -642,7 +644,7 @@ def resolve_yaml_data(sid, definitions, stack=()):
     resolved = {}
     parent = data.get("extends")
     if isinstance(parent, str):
-        resolved.update(resolve_yaml_data(parent, definitions, stack + (sid,)))
+        resolved.update(resolve_yaml_data(parent.casefold(), definitions, stack + (sid,)))
     resolved.update(data)
     return resolved
 
@@ -650,7 +652,7 @@ def resolve_yaml_data(sid, definitions, stack=()):
 def static_yaml_ore(sid, definitions) -> Profile:
     """Derive a finite envelope from Terra 6.6.1's pinned VanillaOre implementation."""
     data = resolve_yaml_data(sid, definitions)
-    own_data, _ = definitions[sid]
+    own_data, _ = definitions[sid.casefold()]
     if str(data.get("type", "")).upper() != "ORE":
         raise AnalysisError(f"unsupported YAML structure type: {data.get('type')}")
     # The abstract marker describes the template itself; it is not inherited by
@@ -862,16 +864,16 @@ def main():
                 raise AnalysisError("ambiguous case-insensitive TerraScript ID")
             if sid.casefold() in script_files:
                 p = static_script(sid, script_files, schematics=schematic_candidates)
-            elif sid in yaml_defs:
+            elif sid.casefold() in yaml_defs:
                 p = static_yaml_ore(sid, yaml_defs)
             else:
-                reason = yaml_errors.get(sid, "root has no indexed script/YAML source")
+                reason = yaml_errors.get(sid.casefold(), "root has no indexed script/YAML source")
                 p = fallback_profile(sid, reason)
         except Exception as exc:
             reason = f"static analysis rejected: {exc}"
             p = fallback_profile(sid, reason)
         profiles.append(p)
-        if sid in yaml_defs and not p.bounded_fallback:
+        if sid.casefold() in yaml_defs and not p.bounded_fallback:
             yaml_static_count += 1
         if p.bounded_fallback:
             runtime_bounded_count += 1
