@@ -11,6 +11,7 @@ public final class PlacementRuntimeGuard {
     private final ScriptBoundsProfile profile;
     private final int originX, originY, originZ;
     private State state = State.OPEN;
+    private String failureReason;
     private int writes, reads, entities;
     private final MutableBounds observedWrites = new MutableBounds();
     private final MutableBounds observedReads = new MutableBounds();
@@ -46,8 +47,7 @@ public final class PlacementRuntimeGuard {
         ensureOpen();
         if (!writeWorldBounds.contains(x, y, z)) fail("write inspection", x, y, z, writeWorldBounds);
         if (!availableWithoutLoading) {
-            state = State.FAILED;
-            throw new BoundsViolationException(profile.structureId()
+            reject(profile.structureId()
                     + " write inspection would force-load an unavailable chunk at " + x + "," + y + "," + z);
         }
         observedReads.include(x, y, z);
@@ -75,8 +75,7 @@ public final class PlacementRuntimeGuard {
         ensureOpen();
         if (!readWorldBounds.contains(x, y, z)) fail("read", x, y, z, readWorldBounds);
         if (!availableWithoutLoading) {
-            state = State.FAILED;
-            throw new BoundsViolationException(profile.structureId()
+            reject(profile.structureId()
                     + " read would force-load an unavailable chunk at " + x + "," + y + "," + z);
         }
         if (++reads > profile.maxBlockReads()) fail("read budget", x, y, z, readWorldBounds);
@@ -116,13 +115,21 @@ public final class PlacementRuntimeGuard {
     public ScriptBoundsProfile profile() { return profile; }
 
     private void fail(String operation, int x, int y, int z, Bounds3i bounds) {
-        state = State.FAILED;
-        throw new BoundsViolationException(profile.structureId() + " " + operation + " outside declared bounds: "
+        reject(profile.structureId() + " " + operation + " outside declared bounds: "
                 + x + "," + y + "," + z + " not in " + bounds);
     }
 
+    private void reject(String reason) {
+        state = State.FAILED;
+        failureReason = reason;
+        throw new BoundsViolationException(reason);
+    }
+
     private void ensureOpen() {
-        if (state != State.OPEN) throw new IllegalStateException("Placement guard is " + state);
+        if (state != State.OPEN) {
+            String detail = failureReason == null ? "" : ": " + failureReason;
+            throw new IllegalStateException("Placement guard is " + state + detail);
+        }
     }
 
     public enum State { OPEN, FAILED, COMPLETED, ABORTED }

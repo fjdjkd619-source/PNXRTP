@@ -22,6 +22,26 @@ public final class RuntimeBoundedPlacementGuardTest {
         try { outOfBounds.beforeWrite(3, 0, 0); }
         catch (BoundsViolationException expected) { rejected = true; }
         if (!rejected) throw new AssertionError("runtime guard accepted a write outside the envelope");
+        try {
+            outOfBounds.beforeWrite(0, 0, 0);
+            throw new AssertionError("failed guard unexpectedly accepted a later write");
+        } catch (IllegalStateException expected) {
+            if (!expected.getMessage().contains("write outside declared bounds: 3,0,0"))
+                throw new AssertionError("failed guard did not preserve the original violation reason", expected);
+        }
+
+        var forcedRead = new PlacementRuntimeGuard(profile, 0, 0, 0, Bounds3i.QuarterTurn.NONE);
+        rejected = false;
+        try { forcedRead.beforeRead(0, 0, 0, false); }
+        catch (BoundsViolationException expected) { rejected = true; }
+        if (!rejected) throw new AssertionError("runtime guard allowed an unavailable forced read");
+        try {
+            forcedRead.beforeRead(0, 0, 0, true);
+            throw new AssertionError("failed read guard unexpectedly reopened");
+        } catch (IllegalStateException expected) {
+            if (!expected.getMessage().contains("read would force-load an unavailable chunk at 0,0,0"))
+                throw new AssertionError("failed read guard lost its original failure reason", expected);
+        }
 
         var overBudget = new PlacementRuntimeGuard(profile, 0, 0, 0, Bounds3i.QuarterTurn.NONE);
         overBudget.beforeWrite(0, 0, 0);
