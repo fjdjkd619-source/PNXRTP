@@ -408,6 +408,36 @@ grep -Fq -- "- UNDERGROUND_WATER_LAKES" "$TERRA_CONFIG/biomes/abstract/base.yml"
 grep -Fq -- "- UNDERGROUND_WATER_STREAMS" "$TERRA_CONFIG/biomes/abstract/base.yml" || {
   echo "Base underground water stream preprocessor is missing" >&2; exit 1;
 }
+# Validate the dedicated fantasy cave biome against the pinned native cave pipeline.
+CAVE_BIOME="$TERRA_CONFIG/biomes/cave/fantasy/fantasy_crystal_caves.yml"
+CAVE_EXTRUSION="$TERRA_CONFIG/biome-distribution/extrusions/add_cave_biomes.yml"
+[[ -s "$CAVE_BIOME" && -s "$CAVE_EXTRUSION" ]] || {
+  echo "Fantasy crystal cave biome or native cave extrusion is missing" >&2; exit 1;
+}
+grep -Fq -- "id: FANTASY_CRYSTAL_CAVES" "$CAVE_BIOME" || {
+  echo "Fantasy crystal cave biome ID is missing" >&2; exit 1;
+}
+grep -Fq -- "  - CAVE" "$CAVE_BIOME" || {
+  echo "Fantasy crystal cave biome must inherit Terra CAVE" >&2; exit 1;
+}
+grep -Fq -- "  - BASE" "$CAVE_BIOME" || {
+  echo "Fantasy crystal cave biome must inherit Terra BASE hydrology" >&2; exit 1;
+}
+grep -Fq -- "- FANTASY_CRYSTAL_CAVES: 1" "$CAVE_EXTRUSION" || {
+  echo "Fantasy crystal caves are not reachable from LAND_CAVES distribution" >&2; exit 1;
+}
+grep -Fq -- "- FANTASY_CRYSTAL_CLUSTERS" "$CAVE_BIOME" || {
+  echo "Fantasy crystal cave biome has no crystal cluster feature" >&2; exit 1;
+}
+grep -Fq -- "- FANTASY_UNDERGROUND_CRYPTS" "$CAVE_BIOME" || {
+  echo "Fantasy crystal cave biome has no crypt feature" >&2; exit 1;
+}
+grep -Fq -- "- FANTASY_UNDERGROUND_HALLS" "$CAVE_BIOME" || {
+  echo "Fantasy crystal cave biome has no underground hall feature" >&2; exit 1;
+}
+if grep -Fq -- "  - LAND_CAVES" "$CAVE_BIOME"; then
+  echo "Fantasy cave biome must not recursively opt into LAND_CAVES replacement" >&2; exit 1;
+fi
 # Verify the upstream river replacement stage still consumes USE_RIVER tags.
 RIVER_STAGE="$TERRA_CONFIG/biome-distribution/stages/add_rivers.yml"
 [[ -s "$RIVER_STAGE" ]] || { echo "Pinned Terra add_rivers stage is missing" >&2; exit 1; }
