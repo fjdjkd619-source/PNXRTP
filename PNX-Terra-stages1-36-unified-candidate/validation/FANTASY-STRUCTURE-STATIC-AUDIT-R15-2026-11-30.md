@@ -85,3 +85,17 @@ The ancient-city script now adds four continuous three-block-wide gravel approac
 The three-chamber catacomb geometry contains two three-block-wide doorways at local X = -5 and X = +5. A static coordinate audit confirmed that each doorway is unobstructed across Z = -1..1 and Y = -1..-6 (18 air-space cells per doorway). Stage 50 now fails if any explicit block placement occupies either doorway volume. This verifies the authored structure's internal chamber connections only; it does not prove that the structure is placed in a suitable cave or that TerraScript executes the placements correctly.
 
 The acceptance check also requires the solid partition wall segments around each doorway: 96 occupied cells per partition (six vertical layers across the sixteen non-doorway Z positions). This ensures the open connectors are intentional doorways through actual chamber dividers, rather than merely empty coordinates in an otherwise absent wall.
+
+## Duplicate-coordinate and overwrite audit
+
+The scripts were additionally grouped by local `(x,y,z)` coordinate. Most structures have no repeated coordinate writes. Four scripts contain intentional overlays: cracked masonry over the ancient-city perimeter, dirt/reeds at lake edges, decorative blocks and chain details in catacombs, and village roads/house details layered over base geometry. The approved profiles are now checked by Stage 50 so an accidental new overlap or removal of an expected overlay cannot pass silently.
+
+| Structure | Block calls | Unique coordinates | Repeated coordinates | Conflicting IDs | Identical repeated writes |
+|---|---:|---:|---:|---:|---:|
+| fantasy_ancient_city | 3,012 | 2,683 | 313 | 313 | 0 |
+| fantasy_lake | 241 | 233 | 8 | 8 | 0 |
+| fantasy_underground_catacombs | 2,049 | 2,005 | 42 | 17 | 25 |
+| fantasy_village | 1,591 | 1,417 | 174 | 165 | 9 |
+| Other nine structures | 20,? | 20,? | 0 | 0 | 0 |
+
+Repeated writes are not automatically errors: the listed overlays are deliberate construction layers, and the final block at a coordinate depends on TerraScript execution order. This audit records and locks the current profile; it does not certify the adapter's runtime write ordering.
