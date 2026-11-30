@@ -83,14 +83,23 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
                         pending.chunk.confirmBlockEntityIntents();
                     }
                     if (!physics.isEmpty()) pending.chunk.applyPhysicsIntents(physics);
-                } catch (Exception failure) {
+                } catch (Throwable failure) {
                     // Once the durable save succeeds, these intents are committed. Do not tear down
                     // entities/BlockEntities from the live chunk if a later physics queue operation
                     // fails; the unacknowledged WAL will replay them idempotently on retry.
                     if (!durableSaved) {
-                        pending.chunk.rollbackEntitySpawnIntents();
-                        pending.chunk.rollbackBlockEntityIntents();
+                        try {
+                            pending.chunk.rollbackEntitySpawnIntents();
+                        } catch (Throwable cleanupFailure) {
+                            if (cleanupFailure != failure) failure.addSuppressed(cleanupFailure);
+                        }
+                        try {
+                            pending.chunk.rollbackBlockEntityIntents();
+                        } catch (Throwable cleanupFailure) {
+                            if (cleanupFailure != failure) failure.addSuppressed(cleanupFailure);
+                        }
                     }
+                    if (failure instanceof Error error) throw error;
                     throw new FinalizationException("Could not apply and durably save complete journal intents to " + target, failure);
                 }
             }
