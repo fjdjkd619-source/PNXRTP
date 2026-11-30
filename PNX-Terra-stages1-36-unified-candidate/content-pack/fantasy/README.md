@@ -24,7 +24,7 @@ Every overlay structure is authored with literal block coordinates so its placem
 
 ## Apply
 
-Run `content-pack/apply-fantasy-pack.sh --terra-config PATH` from the candidate checkout. It copies feature, structure and biome assets into the pinned ConfigPack, registers nine fantasy features only in their intended biome feature stages, and inserts all six biome definitions into climate distribution. The operation is designed to be idempotent. Climate-specific variants are installed under the matching oceanic, mediterranean and subtropical_humid directories.
+Run `content-pack/apply-fantasy-pack.sh --terra-config PATH` from the candidate checkout. It copies feature, structure and biome assets into the pinned ConfigPack, registers nine fantasy features only in their intended biome feature stages, inserts the six surface biome definitions into climate distribution, and adds `FANTASY_CRYSTAL_CAVES` to the native `LAND_CAVES` extrusion. The operation is designed to be idempotent. Surface variants are installed under the matching oceanic, mediterranean and subtropical_humid directories; the cave biome is installed under `biomes/cave/fantasy`.
 
 ## Remaining Stage 49 content
 
