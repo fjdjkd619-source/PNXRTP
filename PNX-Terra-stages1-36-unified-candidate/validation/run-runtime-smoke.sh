@@ -249,9 +249,10 @@ while (( SECONDS < deadline )); do
 done
 
 # Confirm the runtime loaded the rebalance values into Terra's actual biome
-# provider. The 64x64 deterministic sample spans 32,768 blocks per axis and
-# excludes the small spawn-island bias; a 50% floor catches the former ~5% land
-# result without pretending the config target is a certified realized ratio.
+# provider. The 64x64 deterministic sample contains 4,096 points over a
+# 32,768 x 32,768 block grid and excludes the small spawn-island bias. The
+# accepted 55-80% interval rejects the former ocean-dominated result while
+# avoiding a claim that biome sampling validates generated surface columns.
 continental_line="$(grep -F "[PNX-Terra] Continental biome sample " "$OUTPUT_DIR/server.log" | head -n 1 || true)"
 [[ -n "$continental_line" ]] || {
   echo "Terra did not emit the deterministic continental biome sample" >&2
@@ -358,7 +359,8 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
     "land_percent": $continental_land_percent,
     "minimum_accepted_land_percent": 55.0,
     "fantasy_biome_sample_count": $fantasy_biome_count,
-    "runtime_sample_certified": true,
+    "biome_provider_sample_passed": true,
+    "terrain_column_blocks_validated": false,
     "method": "4096 biome-provider samples at Y=64 over a 32768x32768 block grid"
   },
   "successfully_populated_chunks_required": 5,
