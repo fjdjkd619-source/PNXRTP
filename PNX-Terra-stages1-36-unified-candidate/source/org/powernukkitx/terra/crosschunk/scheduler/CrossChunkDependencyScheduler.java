@@ -68,7 +68,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                     // A source anchor already being populated in this runtime will publish its own
                     // completion marker. Re-requesting it can recursively queue/reset its stage.
                     if(!journal.isAnchorCompleted(worldKey,anchor)&&!sessions.containsKey(anchor)
-                            &&barrier.requested.add(anchor)&&requestedAnchors.add(anchor)) {
+                            &&requestedAnchors.add(anchor)) {
                         submittingAnchors.add(anchor);
                         toRequest.add(anchor);
                     }
@@ -85,7 +85,6 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                     submittingAnchors.remove(anchor);
                     if (!accepted) {
                         requestedAnchors.remove(anchor);
-                        for (TargetBarrier dependent : targets.values()) dependent.requested.remove(anchor);
                     }
                 } finally { lock.unlock(); }
             } catch(RuntimeException failure){
@@ -95,7 +94,6 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                         ChunkPos unsent=toRequest.get(pending);
                         requestedAnchors.remove(unsent);
                         submittingAnchors.remove(unsent);
-                        for (TargetBarrier dependent : targets.values()) dependent.requested.remove(unsent);
                     }
                 } finally { lock.unlock(); }
                 barrier.ready.completeExceptionally(failure);break;
@@ -199,11 +197,9 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                     // lease while PNX owns the queue slot; reclaim it only after PNX releases it.
                     if (requester.isInFlight(anchor)) { acceptedRequestsStillInFlight++; continue; }
                     requestedAnchors.remove(anchor);
-                    for (TargetBarrier dependent : targets.values()) dependent.requested.remove(anchor);
                 }
                 if (requestedAnchors.add(anchor)) {
                     submittingAnchors.add(anchor);
-                    barrier.requested.add(anchor);
                     missing.add(anchor);
                 }
             }
@@ -222,10 +218,8 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                     submittingAnchors.remove(anchor);
                     if (accepted) {
                         requestedAnchors.add(anchor);
-                        barrier.requested.add(anchor);
                     } else {
                         requestedAnchors.remove(anchor);
-                        for (TargetBarrier dependent : targets.values()) dependent.requested.remove(anchor);
                     }
                 } finally { lock.unlock(); }
             } catch (RuntimeException failure) {
@@ -235,7 +229,6 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                         ChunkPos unsent=missing.get(pending);
                         requestedAnchors.remove(unsent);
                         submittingAnchors.remove(unsent);
-                        for (TargetBarrier dependent : targets.values()) dependent.requested.remove(unsent);
                     }
                 } finally { lock.unlock(); }
                 barrier.ready.completeExceptionally(failure);
@@ -267,7 +260,6 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         final ChunkPos target;
         final java.util.concurrent.atomic.AtomicBoolean firstRetryDiagnostic = new java.util.concurrent.atomic.AtomicBoolean();
         final Set<ChunkPos> expected;final int maxReachX,maxReachZ;
-        final Set<ChunkPos> requested=new HashSet<>();
         final CompletableFuture<Void> ready=new CompletableFuture<>();
         boolean retryScheduled;
         TargetBarrier(ChunkPos target,Set<ChunkPos> expected,int maxReachX,int maxReachZ){this.target=target;this.expected=expected;this.maxReachX=maxReachX;this.maxReachZ=maxReachZ;}
