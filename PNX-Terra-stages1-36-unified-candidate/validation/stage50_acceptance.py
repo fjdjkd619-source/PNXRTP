@@ -804,6 +804,7 @@ def main() -> None:
     require("both staged intent families roll back after a fatal pre-save failure" in finalization_test_text
             and "rollback failures are suppressed on the original fatal intent failure" in finalization_test_text,
             "finalization regression test must cover fatal failure rollback and suppressed cleanup errors")
+    placement_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXServerWorld.java").read_text(encoding="utf-8")
     placement_record_factory_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "pnx" / "PnxPlacementRecordFactory.java").read_text(encoding="utf-8")
     water_policy_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "water" / "WaterLayerPolicy.java").read_text(encoding="utf-8")
     water_test_text = (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage23WaterPhysicsTest.java").read_text(encoding="utf-8")
