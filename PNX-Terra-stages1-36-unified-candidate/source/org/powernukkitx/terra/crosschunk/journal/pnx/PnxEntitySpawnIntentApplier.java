@@ -87,7 +87,7 @@ public final class PnxEntitySpawnIntentApplier {
             throw new IOException("Entity spawn intent targets a different chunk: " + intent.stableUuid());
         }
         if (intent.y() < chunk.getDimensionData().getMinHeight()
-                || intent.y() >= chunk.getDimensionData().getMaxHeight()) {
+                || intent.y() > chunk.getDimensionData().getMaxHeight()) {
             throw new IOException("Entity spawn intent is outside world height: " + intent.stableUuid());
         }
     }
