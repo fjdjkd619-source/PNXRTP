@@ -248,6 +248,27 @@ while (( SECONDS < deadline )); do
   sleep 2
 done
 
+# Confirm the runtime loaded the rebalance values into Terra's actual biome
+# provider. The 64x64 deterministic sample spans 32,768 blocks per axis and
+# excludes the small spawn-island bias; a 50% floor catches the former ~5% land
+# result without pretending the config target is a certified realized ratio.
+continental_line="$(grep -F "[PNX-Terra] Continental biome sample " "$OUTPUT_DIR/server.log" | head -n 1 || true)"
+[[ -n "$continental_line" ]] || {
+  echo "Terra did not emit the deterministic continental biome sample" >&2
+  tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+}
+continental_land_percent="$(sed -n 's/.*landPercent=\([0-9.]*\).*/\1/p' <<<"$continental_line")"
+[[ -n "$continental_land_percent" ]] || {
+  echo "Could not parse continental land percentage from: $continental_line" >&2
+  exit 1
+}
+awk -v land="$continental_land_percent" 'BEGIN { if (land + 0 < 50.0) exit 1 }' || {
+  echo "Continental biome sample is still ocean-dominated: land=\${continental_land_percent}%" >&2
+  echo "$continental_line" >&2
+  exit 1
+}
+
 # Population is not the end of the generation transaction: cross-chunk WAL
 # projections must be applied and the target chunk durably persisted afterwards.
 persist_deadline=$((SECONDS + 180))
@@ -314,6 +335,12 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "result": "PASS",
   "generator": "terra",
   "default_world_attached": true,
+  "continental_biome_sample": {
+    "land_percent": $continental_land_percent,
+    "minimum_accepted_land_percent": 50.0,
+    "runtime_sample_certified": true,
+    "method": "4096 biome-provider samples at Y=64 over a 32768x32768 block grid"
+  },
   "successfully_populated_chunks_required": 5,
   "feature_stage_execution_observed": true,
   "cross_chunk_targets_durably_persisted": $persisted_targets,
