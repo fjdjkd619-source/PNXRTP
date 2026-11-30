@@ -125,3 +125,7 @@ Seven surface structure roots now intersect their existing `SURFACE` locator wit
 ## Schematic-root read bounds
 
 The bounds generator previously emitted a complete write envelope but an empty read envelope for Sponge schematic roots. A schematic used as a feature root could therefore fail catalog rendering, and a schematic nested under a TerraScript root could contribute no read bounds. The analyzer now derives a conservative read envelope around the rotated write AABB (one block horizontally, two vertically) and uses the schematic volume as the upper bound for both staged writes and reads. Catalog generation additionally rejects any root with incomplete read or write bounds before emitting Java. A focused regression test covers offset/rotation-ready schematic bounds and the generated read halo; it has been added but not executed yet.
+
+## Static bounds profile read-envelope acceptance
+
+The Stage 50 acceptance gate now parses all 15 numeric profile fields for each of the 13 custom fantasy structure roots: six write-bound coordinates, six read-bound coordinates, and write/read/entity budgets. It rejects missing or malformed read envelopes, any read envelope that fails to enclose the full write envelope, non-positive write/read budgets, negative entity budgets, or budgets above the runtime guard caps (2,000,000 block writes, 2,000,000 block reads, 128 entity spawns). This closes a gap where the audit previously checked only write bounds while leaving the generated read envelope and operation ceilings unvalidated at the content acceptance boundary.
