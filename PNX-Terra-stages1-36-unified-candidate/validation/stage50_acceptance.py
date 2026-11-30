@@ -1063,6 +1063,10 @@ def main() -> None:
             and "Yield executable Terra calls, ignoring call-like text inside quoted strings" in bounds_generator_text
             and "test_call_scanner_ignores_call_like_text_inside_strings" in bounds_tests,
             "Origen bounds analysis must ignore fake block/read/entity calls embedded in TerraScript strings")
+    require("def mask_string_literals(source: str)" in bounds_generator_text
+            and "masked = mask_string_literals(source)" in bounds_generator_text
+            and "test_variable_and_loop_validation_ignore_quoted_code" in bounds_tests,
+            "Origen bounds analysis must exclude quoted source fragments from numeric assignments and control-flow checks")
     for required_root in (
         "fantasy_ancient_city", "fantasy_ancient_sanctuary", "fantasy_castle_keep",
         "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
