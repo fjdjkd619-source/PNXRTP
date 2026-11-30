@@ -40,6 +40,11 @@ python3 "$ROOT/validation/stage50_acceptance.py" \
 echo "== Stage 50: source and patch acceptance =="
 bash -n "$ROOT/content-pack/apply-fantasy-pack.sh"
 bash -n "$ROOT/validation/run-runtime-smoke.sh"
+test -s "$ROOT/deployment/configure-terra-world.sh"
+grep -Fq 'bash "$ROOT/deployment/configure-terra-world.sh" --server-root "$WORK" --world world' "$ROOT/validation/run-runtime-smoke.sh" || {
+  echo "Runtime smoke must invoke the candidate deployment configurator from its root" >&2
+  exit 1
+}
 python3 -m py_compile "$ROOT/validation/migrate-terra-661-configpack.py" "$ROOT/tools/generate_bounds_profiles.py"
 python3 "$ROOT/validation/test_bounds_expression_analyzer.py"
 python3 "$ROOT/validation/test_sponge_schematic.py"
