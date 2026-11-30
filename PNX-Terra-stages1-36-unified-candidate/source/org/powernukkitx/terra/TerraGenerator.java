@@ -178,7 +178,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         long chunkOcean = 0;
         for (int x = 0; x < 16; x++) {
             for (int z = 0; z < 16; z++) {
-                for (int y = maxY - 1; y >= minY; y--) {
+                for (int y = maxY; y >= minY; y--) {
                     String baseId = chunk.getBlockState(x, y, z).getIdentifier();
                     String layerOneId = chunk.getBlockState(x, y, z, 1).getIdentifier();
                     if (isAirIdentifier(baseId) && isAirIdentifier(layerOneId)) continue;
