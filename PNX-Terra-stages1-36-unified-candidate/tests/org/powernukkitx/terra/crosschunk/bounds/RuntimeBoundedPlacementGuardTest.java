@@ -30,6 +30,18 @@ public final class RuntimeBoundedPlacementGuardTest {
         try { overBudget.beforeWrite(2, 0, 0); }
         catch (BoundsViolationException expected) { rejected = true; }
         if (!rejected) throw new AssertionError("runtime guard accepted a write beyond its budget");
+
+        var unavailableRead = new PlacementRuntimeGuard(profile, 0, 0, 0, Bounds3i.QuarterTurn.NONE);
+        unavailableRead.beforeUnavailableRead(3, 0, 0);
+        rejected = false;
+        try { unavailableRead.beforeUnavailableRead(4, 0, 0); }
+        catch (BoundsViolationException expected) { rejected = true; }
+        if (!rejected) throw new AssertionError("unavailable read escaped the declared read envelope");
+        var unavailableSnapshot = unavailableRead.snapshot();
+        if (unavailableSnapshot.state() != PlacementRuntimeGuard.State.OPEN || unavailableSnapshot.reads() != 1)
+            throw new AssertionError("bounded unavailable read must be counted without failing placement");
+        unavailableRead.complete();
+
         System.out.println("RuntimeBoundedPlacementGuardTest: PASS");
     }
 }
