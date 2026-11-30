@@ -439,8 +439,8 @@ for filename, stages in assignments.items():
 # not only the new temperate fantasy variants. Each feature keeps its own
 # deterministic PADDED_GRID spacing and locator suitability rules.
 # Cave-only landmarks are intentionally excluded from this surface list.
+worldwide_land_landforms = ["FANTASY_FLOATING_ISLANDS"]
 worldwide_land_structures = [
-    "FANTASY_FLOATING_ISLANDS",
     "FANTASY_RUINED_WATCHTOWERS",
     "FANTASY_CASTLE_KEEPS",
     "FANTASY_ANCIENT_SANCTUARIES",
@@ -457,6 +457,7 @@ for path in sorted(land_root.rglob("*.yml")):
         continue
     if re.search(r"(?m)^abstract:\s*true\s*$", text):
         continue
+    add_feature_list(path, "landforms", worldwide_land_landforms)
     add_feature_list(path, "structures", worldwide_land_structures)
     worldwide_biome_count += 1
 if worldwide_biome_count < 100:
