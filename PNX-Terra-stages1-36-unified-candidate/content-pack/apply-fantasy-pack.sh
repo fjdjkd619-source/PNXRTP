@@ -460,6 +460,9 @@ for cave_feature in "$CRYPT_FEATURE" "$HALL_FEATURE" "$CATACOMB_FEATURE"; do
   grep -Fq -- "offset: -1" "$cave_feature" || {
     echo "Underground landmark must require air below its ceiling anchor: $cave_feature" >&2; exit 1;
   }
+  grep -Fq -- "amount: 12" "$cave_feature" || {
+    echo "Underground landmark must sample twelve vertical candidates: $cave_feature" >&2; exit 1;
+  }
 done
 
 # Validate the pinned lush-cave flora and water-pool feature dependencies.
