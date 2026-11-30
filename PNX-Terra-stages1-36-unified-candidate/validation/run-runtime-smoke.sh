@@ -331,6 +331,12 @@ if grep -Eq '\[PNX-Terra\].*(ERROR|failed)|Terra population failed|Could not dur
 fi
 
 generation_diagnostic_count="$( (grep -F "[PNX-Terra] Generation diagnostic " "$OUTPUT_DIR/server.log" || true) | wc -l | tr -d ' ')"
+if grep -Fq "placement skipped (fail-closed)" "$OUTPUT_DIR/server.log"     || grep -Fq "Structure has no usable identifier" "$OUTPUT_DIR/server.log"; then
+  echo "A Terra feature root was rejected because its bounds profile or structure ID is missing" >&2
+  grep -En "placement skipped \(fail-closed\)|Structure has no usable identifier" "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
+  exit 1
+fi
+
 
 cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
 {
