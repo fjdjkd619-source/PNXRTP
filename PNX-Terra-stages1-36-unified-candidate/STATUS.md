@@ -207,3 +207,11 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Stage 50 now parses all six write bounds, six read bounds and three operation budgets for each of the 13 fantasy roots.
 - It requires read bounds to enclose the full write envelope and enforces positive write/read budgets within the runtime caps (2,000,000 writes, 2,000,000 reads, 128 entities).
 - The bounds generator's Sponge schematic profile was also corrected to emit a complete conservative read halo and a bounded read budget; a focused unit test was added. Neither tests nor builds have been run.
+
+
+## Homestead interior lighting — R15
+
+- Added four suspended lanterns to the main room, each directly below an existing spruce-plank ceiling block.
+- Stage 50 now checks all four final lantern placements and their ceiling supports; the structure bounds and duplicate-write profile are unchanged.
+- Manifest updated to 0.9.19. Static totals are 29,103 literal block calls and 28,548 unique coordinates (537 repeated coordinates: 498 conflicting and 39 identical).
+- No tests, Stage 50 acceptance, build, ConfigPack migration or runtime generation check was run.
