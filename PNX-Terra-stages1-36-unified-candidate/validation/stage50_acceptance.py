@@ -766,6 +766,10 @@ def main() -> None:
             summary.get("runtime_bounded_profiles", 0),
             "runtime-bounded profile rejection reasons are incomplete")
     block_audit = inventory.get("summary", {})
+    require("dynamic_block_unknown_identifier_count" in block_audit,
+            "block audit is stale: dynamic block identifier compatibility field is missing")
+    require("unresolved_dynamic_block_expression_count" in block_audit,
+            "block audit is stale: unresolved dynamic block expression field is missing")
     require(block_audit.get("block_identifier_mismatches", 0) == 0,
             "one or more static block identifiers are absent from the pinned PNX registry")
     require(block_audit.get("dynamic_block_unknown_identifier_count", 0) == 0,
