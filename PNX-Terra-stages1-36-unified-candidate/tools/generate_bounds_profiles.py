@@ -851,7 +851,11 @@ def main():
     ap.add_argument("--output", required=True, type=Path)
     ap.add_argument("--strict", action="store_true",
                     help="fail if any root lacks a static bounds proof")
+    ap.add_argument("--minimum-roots", type=int, default=200,
+                    help="fail closed when the post-overlay inventory has fewer feature roots")
     args = ap.parse_args()
+    if args.minimum_roots < 1:
+        raise AnalysisError("--minimum-roots must be positive")
 
     inventory = json.loads(args.inventory.read_text(encoding="utf-8"))
     script_files = {}
@@ -883,6 +887,21 @@ def main():
     for feature in inventory.get("features", []):
         roots.update(x for x in feature.get("structure_ids", []) if isinstance(x, str))
     roots = sorted(roots)
+    if len(roots) < args.minimum_roots:
+        raise AnalysisError(
+            f"post-overlay inventory has {len(roots)} feature roots; expected at least {args.minimum_roots}"
+        )
+    required_fantasy_roots = {
+        "fantasy_ancient_city", "fantasy_ancient_sanctuary", "fantasy_castle_keep",
+        "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
+        "fantasy_lake", "fantasy_ruined_watchtower", "fantasy_underground_crypt",
+        "fantasy_underground_hall", "fantasy_underground_catacombs",
+        "fantasy_village", "fantasy_water_bridge",
+    }
+    present_fantasy_roots = {sid.casefold() for sid in roots} & required_fantasy_roots
+    missing_fantasy_roots = sorted(required_fantasy_roots - present_fantasy_roots)
+    if missing_fantasy_roots:
+        raise AnalysisError("post-overlay inventory is missing fantasy roots: " + ", ".join(missing_fantasy_roots))
     root_ids_by_casefold = {}
     for sid in roots:
         key = sid.casefold()
@@ -920,6 +939,12 @@ def main():
 
     if len(profiles) != len(roots):
         raise AnalysisError("not every feature root received exactly one profile")
+    static_root_ids = {p.structure_id.casefold() for p in profiles if not p.bounded_fallback}
+    non_static_fantasy = sorted(required_fantasy_roots - static_root_ids)
+    if non_static_fantasy:
+        raise AnalysisError(
+            "fantasy structure roots must have generated static interval proofs: " + ", ".join(non_static_fantasy)
+        )
     if args.strict and runtime_bounded_count:
         raise AnalysisError(f"{runtime_bounded_count} roots require runtime-bounded profiles")
 
