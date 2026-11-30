@@ -31,12 +31,17 @@ if len(matches) > 1:
     raise SystemExit(f"Duplicate Terra metadata key: {key}")
 if matches:
     value = int(matches[0])
-    if not 111 <= value <= 280:
-        raise SystemExit(f"{key} must be within [111, 280], got {value}")
+    if value < 111:
+        raise SystemExit(f"{key} must be at least 111, got {value}")
+    # The island script reaches +9 Y above its anchor; keep the actual top <= 280.
+    if value > 271:
+        text = re.sub(rf"(?m)^({re.escape(key)}:\\s*)[^\\s#]+", rf"\\g<1>271", text, count=1)
+        path.write_text(text, encoding="utf-8")
+        print("Clamped floating-island anchor ceiling to 271 (structure top <= 280)")
 else:
-    text = text.rstrip() + "\n\n# Upper placement limit for fantasy floating islands.\nfloating-island-max-y: 280\n"
+    text = text.rstrip() + "\n\n# Anchor ceiling; floating-island script reaches +9 Y, so actual top is <= 280.\nfloating-island-max-y: 271\n"
     path.write_text(text, encoding="utf-8")
-    print("Added floating-island-max-y: 280")
+    print("Added floating-island-max-y: 271")
 PY
 
 FEATURE_FILES=(
