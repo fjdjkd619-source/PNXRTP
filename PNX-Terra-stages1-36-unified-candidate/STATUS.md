@@ -194,3 +194,10 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Each feature now intersects its existing `SURFACE` locator with `ADJACENT_PATTERN`, `match-all: true`, and `MATCH_SOLID offset: -1`. This checks solid ground beneath the surface level in all four neighboring columns.
 - Stage 50 now verifies the exact locator type, match-all semantics, pattern and shared height range for all seven features.
 - This is a local footing filter, not a full-footprint slope/flatness proof. Runtime placement frequency and structure terrain fit remain unverified. No build or test run was started.
+
+## Bounds catalog completeness guard
+
+- Fixed Sponge schematic root analysis to emit a complete conservative read envelope as well as write bounds.
+- Added a regression test for schematic root write/read bounds and volume budgets.
+- Catalog generation now fails closed if any feature root has incomplete read or write bounds; this prevents invalid generated Java or silently omitted nested schematic read envelopes.
+- No build or test run was started.
