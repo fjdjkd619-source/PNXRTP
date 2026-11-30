@@ -861,6 +861,12 @@ def main() -> None:
             and "return CompletableFuture.completedFuture(null);" in finalizer_text
             and "runtime.clearPendingFinalization(target, retained);" in finalizer_text,
             "retry must reuse a matching prepared chunk, reject replaced chunk instances, and reprepare only after projection changes")
+    require("activeTargetFinalizations" in runtime_text
+            and "startTargetFinalization(" in runtime_text
+            and "if (existing != null) return existing;" in runtime_text
+            and "activeTargetFinalizations.remove(target, created);" in runtime_text
+            and "return runtime.startTargetFinalization(target, () -> {" in finalizer_text,
+            "concurrent PNX callbacks for one target must share a single prepare future instead of racing chunk mutation")
     require("getPendingFinalization(target)" in finalizer_text
             and "runtime.clearPendingFinalization(target, prepared);" in finalizer_text
             and finalizer_text.index("coordinator.persist(prepared") < finalizer_text.index("runtime.clearPendingFinalization(target, prepared);")
