@@ -140,6 +140,14 @@ def main() -> None:
     require(set(manifest.get("biomes", [])) == set(EXPECTED_BIOMES),
             "manifest fantasy biome inventory differs from the overlay")
 
+    surface_scope_placement = manifest.get("surface_feature_scope", {}).get("placement", "")
+    require("320–640 block active regions with 64–96 block gaps" in surface_scope_placement
+            and "floating islands use 512/64" in surface_scope_placement
+            and "ancient-city districts remain deliberately rare at 2048/512" in surface_scope_placement
+            and "1024-block cells" not in surface_scope_placement
+            and "3072-block cells" not in surface_scope_placement,
+            "manifest surface feature density description is stale or differs from the installed PADDED_GRID layouts")
+
     # The previous field report showed an ocean-dominated world. Validate the
     # actual Terra continental controls after migration + overlay, not just the
     # manifest's aspirational land percentage.
