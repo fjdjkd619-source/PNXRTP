@@ -258,6 +258,8 @@ def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
 
 assignments = {
     "crystal_highlands.yml": {
+        "preprocessors": ["TRAVERTINE_WATER"],
+        "postprocessors": ["TRAVERTINE_WATERFALLS"],
         "landforms": ["FANTASY_FLOATING_ISLANDS", "FANTASY_CRYSTAL_CLUSTERS"],
         "structures": [
             "FANTASY_RUINED_WATCHTOWERS",
@@ -267,6 +269,8 @@ assignments = {
         ],
     },
     "ancient_highlands.yml": {
+        "preprocessors": ["TRAVERTINE_WATER"],
+        "postprocessors": ["TRAVERTINE_WATERFALLS"],
         "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
         "structures": [
             "FANTASY_RUINED_WATCHTOWERS",
@@ -285,10 +289,14 @@ assignments = {
         ],
     },
     "crystal_highlands_mediterranean.yml": {
+        "preprocessors": ["TRAVERTINE_WATER"],
+        "postprocessors": ["TRAVERTINE_WATERFALLS"],
         "landforms": ["FANTASY_FLOATING_ISLANDS", "FANTASY_CRYSTAL_CLUSTERS"],
         "structures": ["FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS", "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES"],
     },
     "ancient_highlands_mediterranean.yml": {
+        "preprocessors": ["TRAVERTINE_WATER"],
+        "postprocessors": ["TRAVERTINE_WATERFALLS"],
         "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
         "structures": ["FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS", "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES"],
     },
@@ -349,6 +357,16 @@ grep -Fq -- "- UNDERGROUND_WATER_LAKES" "$TERRA_CONFIG/biomes/abstract/base.yml"
 grep -Fq -- "- UNDERGROUND_WATER_STREAMS" "$TERRA_CONFIG/biomes/abstract/base.yml" || {
   echo "Base underground water stream preprocessor is missing" >&2; exit 1;
 }
+# These pinned upstream features form a two-stage spring/waterfall pipeline:
+# calcite cliff surfaces are hydrated during preprocessing, then adjacent
+# water/air cliff faces are decorated as flowing waterfall structures.
+[[ -s "$TERRA_CONFIG/features/geological/travertine/travertine_water.yml" ]] || {
+  echo "Pinned TRAVERTINE_WATER feature is missing" >&2; exit 1;
+}
+[[ -s "$TERRA_CONFIG/features/geological/travertine/travertine_waterfalls.yml" ]] || {
+  echo "Pinned TRAVERTINE_WATERFALLS feature is missing" >&2; exit 1;
+}
+
 CRYSTAL_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml"
 ANCIENT_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml"
 GROVE_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml"
