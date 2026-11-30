@@ -357,6 +357,16 @@ grep -Fq -- "- UNDERGROUND_WATER_LAKES" "$TERRA_CONFIG/biomes/abstract/base.yml"
 grep -Fq -- "- UNDERGROUND_WATER_STREAMS" "$TERRA_CONFIG/biomes/abstract/base.yml" || {
   echo "Base underground water stream preprocessor is missing" >&2; exit 1;
 }
+# Verify the upstream river replacement stage still consumes USE_RIVER tags.
+RIVER_STAGE="$TERRA_CONFIG/biome-distribution/stages/add_rivers.yml"
+[[ -s "$RIVER_STAGE" ]] || { echo "Pinned Terra add_rivers stage is missing" >&2; exit 1; }
+grep -Fq -- "default-from: USE_RIVER" "$RIVER_STAGE" || {
+  echo "Pinned Terra river stage no longer maps USE_RIVER" >&2; exit 1;
+}
+grep -Fq -- "- RIVER: 1" "$RIVER_STAGE" || {
+  echo "Pinned Terra river stage no longer provides the generic river fallback" >&2; exit 1;
+}
+
 # These pinned upstream features form a two-stage spring/waterfall pipeline:
 # calcite cliff surfaces are hydrated during preprocessing, then adjacent
 # water/air cliff faces are decorated as flowing waterfall structures.
