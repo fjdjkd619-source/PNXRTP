@@ -7,12 +7,15 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Durable anchor-population barrier. A target waits for every anchor whose possible feature
  * footprint can overlap it. No method loads or generates a chunk.
  */
 public final class CrossChunkDependencyScheduler implements AutoCloseable {
+    private static final Logger LOGGER = LoggerFactory.getLogger(CrossChunkDependencyScheduler.class);
     private static final int MAX_REACH_BLOCKS = 4096;
     private final String worldKey;
     private final PlacementJournal journal;
@@ -47,12 +50,14 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         if(maxReachX<0||maxReachZ<0)throw new IllegalArgumentException("reach cannot be negative");
         if(maxReachX>MAX_REACH_BLOCKS||maxReachZ>MAX_REACH_BLOCKS)throw new IllegalArgumentException("reach exceeds safety limit");
         Set<ChunkPos> expected=expectedAnchors(target,maxReachX,maxReachZ);
+        LOGGER.info("[PNX-Terra] Cross-chunk barrier registered target={} expectedAnchors={} reachX={} reachZ={} requestDependencies={}",
+                target, expected.size(), maxReachX, maxReachZ, requestDependencies);
         List<ChunkPos> toRequest=new ArrayList<>();
         TargetBarrier barrier;
         lock.lock();try{
             barrier=targets.get(target);
             if(barrier!=null&&!barrier.expected.equals(expected))throw new IllegalStateException("Target registered with different reach envelope");
-            if(barrier==null){barrier=new TargetBarrier(expected,maxReachX,maxReachZ);targets.put(target,barrier);}
+            if(barrier==null){barrier=new TargetBarrier(target,expected,maxReachX,maxReachZ);targets.put(target,barrier);}
             if(requestDependencies){
                 for(ChunkPos anchor:expected){
                     // A source anchor already being populated in this runtime will publish its own
@@ -132,11 +137,14 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
 
     private void retryMissingAnchors(TargetBarrier barrier) {
         List<ChunkPos> missing = new ArrayList<>();
+        int acceptedRequestsStillInFlight = 0;
+        int completedAnchors = 0;
         lock.lock();
         try {
             barrier.retryScheduled = false;
             if (closed || barrier.ready.isDone()) return;
             for (ChunkPos anchor : barrier.expected) {
+                if (journal.isAnchorCompleted(worldKey, anchor)) completedAnchors++;
                 // An accepted generation request is already in PNX's queue or running. Reissuing
                 // it can reset a live anchor back to GENERATED in the runtime requester, causing
                 // duplicate population and invalidating its active AnchorSession. Retry only
@@ -147,12 +155,17 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                     // generation-queue slot. If PNX released the slot without an anchor WAL
                     // completion marker, the generation attempt failed before/inside PopulateStage
                     // and must be submitted again instead of leaving this barrier pending forever.
-                    if (requester.isInFlight(anchor)) continue;
+                    if (requester.isInFlight(anchor)) { acceptedRequestsStillInFlight++; continue; }
                     barrier.requested.remove(anchor);
                 }
                 missing.add(anchor);
             }
         } finally { lock.unlock(); }
+        if (barrier.firstRetryDiagnostic.compareAndSet(false, true)) {
+            LOGGER.info("[PNX-Terra] Cross-chunk barrier pending target={} expected={} completed={} acceptedInFlight={} retryableMissing={} firstMissing={}",
+                    barrier.target, barrier.expected.size(), completedAnchors, acceptedRequestsStillInFlight,
+                    missing.size(), missing.stream().limit(12).toList());
+        }
         for (ChunkPos anchor : missing) {
             try {
                 boolean accepted = requester.request(anchor);
@@ -188,11 +201,13 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
     }
 
     private final class TargetBarrier{
+        final ChunkPos target;
+        final java.util.concurrent.atomic.AtomicBoolean firstRetryDiagnostic = new java.util.concurrent.atomic.AtomicBoolean();
         final Set<ChunkPos> expected;final int maxReachX,maxReachZ;
         final Set<ChunkPos> requested=new HashSet<>();
         final CompletableFuture<Void> ready=new CompletableFuture<>();
         boolean retryScheduled;
-        TargetBarrier(Set<ChunkPos> expected,int maxReachX,int maxReachZ){this.expected=expected;this.maxReachX=maxReachX;this.maxReachZ=maxReachZ;}
+        TargetBarrier(ChunkPos target,Set<ChunkPos> expected,int maxReachX,int maxReachZ){this.target=target;this.expected=expected;this.maxReachX=maxReachX;this.maxReachZ=maxReachZ;}
     }
 
     public final class AnchorSession implements AutoCloseable{
