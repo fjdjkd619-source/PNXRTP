@@ -221,20 +221,40 @@ oceanic_root, mediterranean_root, subtropical_root, base_path = map(Path, sys.ar
 
 def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
     text = path.read_text(encoding="utf-8")
-    match = re.search(
-        rf"(?m)^  {re.escape(stage)}:\n((?:    - [A-Z0-9_]+(?:\n|$))+)",
-        text,
+    lines = text.splitlines(keepends=True)
+    stage_index = next(
+        (i for i, line in enumerate(lines) if line.rstrip("\\r\\n") == f"  {stage}:"),
+        None,
     )
-    if match:
-        existing = set(re.findall(r"(?m)^    - ([A-Z0-9_]+)$", match.group(1)))
+    if stage_index is not None:
+        end = stage_index + 1
+        while end < len(lines) and (lines[end].startswith("    ") or not lines[end].strip()):
+            end += 1
+        existing = {
+            match.group(1)
+            for line in lines[stage_index + 1:end]
+            if (match := re.fullmatch(r"    - ([A-Z0-9_]+)\\s*\\n?", line))
+        }
         missing = [feature for feature in feature_ids if feature not in existing]
-        if missing:
-            text = text[:match.end()] + "".join(f"    - {feature}\n" for feature in missing) + text[match.end():]
+        lines[end:end] = [f"    - {feature}\\n" for feature in missing]
     else:
-        if not re.search(r"(?m)^features:\s*$", text):
-            raise SystemExit(f"Biome has no features mapping: {path}")
-        text = text.rstrip() + f"\n  {stage}:\n" + "".join(f"    - {feature}\n" for feature in feature_ids)
-    path.write_text(text, encoding="utf-8")
+        features_index = next(
+            (i for i, line in enumerate(lines) if line.rstrip("\\r\\n") == "features:"),
+            None,
+        )
+        if features_index is None:
+            lines.extend(["\\n", "features:\\n", f"  {stage}:\\n"])
+            lines.extend(f"    - {feature}\\n" for feature in feature_ids)
+        else:
+            end = features_index + 1
+            while end < len(lines):
+                line = lines[end]
+                if line.strip() and not line[0].isspace() and not line.lstrip().startswith("#"):
+                    break
+                end += 1
+            lines[end:end] = [f"  {stage}:\\n"]
+            lines[end + 1:end + 1] = [f"    - {feature}\\n" for feature in feature_ids]
+    path.write_text("".join(lines), encoding="utf-8")
 
 assignments = {
     "crystal_highlands.yml": {
