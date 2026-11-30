@@ -22,6 +22,7 @@ EXPECTED = {
     "FANTASY_UNDERGROUND_CATACOMBS": "fantasy_underground_catacombs",
     "FANTASY_VILLAGES": "fantasy_village",
     "FANTASY_ANCIENT_CITIES": "fantasy_ancient_city",
+    "FANTASY_LAKES": "fantasy_lake",
 }
 EXPECTED_BIOMES = {
     "CRYSTAL_HIGHLANDS": "biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml",
@@ -97,6 +98,12 @@ def main() -> None:
         structure_features = biome_data.get("features", {}).get("structures", [])
         require("FANTASY_VILLAGES" in structure_features,
                 f"{biome_id}: medieval village feature is not wired into the biome")
+
+    for biome_id in ("ENCHANTED_GROVE", "FANTASY_CANYONLANDS"):
+        biome_data = yaml.safe_load((config / EXPECTED_BIOMES[biome_id]).read_text(encoding="utf-8")) or {}
+        structure_features = biome_data.get("features", {}).get("structures", [])
+        require("FANTASY_LAKES" in structure_features,
+                f"{biome_id}: natural lake feature is not wired into the biome")
 
     for biome_id in ("ANCIENT_HIGHLANDS", "ANCIENT_HIGHLANDS_MEDITERRANEAN"):
         biome_data = yaml.safe_load((config / EXPECTED_BIOMES[biome_id]).read_text(encoding="utf-8")) or {}
