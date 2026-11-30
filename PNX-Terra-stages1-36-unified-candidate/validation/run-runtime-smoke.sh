@@ -105,7 +105,7 @@ surface_biome_count=0
 for entry in "${FANTASY_BIOMES[@]}"; do
   biome="${entry%%|*}"
   directory="${entry#*|}"
-  biome_file="$(grep -rl -F "id: $biome" "$directory" --include='*.yml' | head -n 1 || true)"
+  biome_file="$(grep -rl --include='*.yml' -F "id: $biome" "$directory" | head -n 1 || true)"
   [[ -n "$biome_file" ]] || {
     echo "Fantasy biome definition is missing: $biome" >&2
     exit 1
