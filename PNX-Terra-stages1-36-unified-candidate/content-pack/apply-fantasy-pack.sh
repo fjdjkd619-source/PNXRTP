@@ -169,42 +169,78 @@ for key, value in expected.items():
 print("Continental rebalance invariants verified")
 PY
 
-python3 - "$TERRA_CONFIG/biomes/abstract/base.yml" <<'PY'
+python3 - "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy" "$TERRA_CONFIG/biomes/abstract/base.yml" <<'PY'
 from pathlib import Path
 import re
 import sys
 
-path = Path(sys.argv[1])
-text = path.read_text(encoding="utf-8")
+root, base_path = map(Path, sys.argv[1:])
 
-def add_feature_list(stage: str, feature_ids: list[str]) -> None:
-    global text
-    match = re.search(rf"(?m)^  {re.escape(stage)}:\n((?:    - [A-Z0-9_]+(?:\n|$))+)", text)
-    if not match:
-        if stage != "landforms":
-            raise SystemExit(f"Expected base biome feature list missing: {stage}")
+def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
+    text = path.read_text(encoding="utf-8")
+    match = re.search(
+        rf"(?m)^  {re.escape(stage)}:\n((?:    - [A-Z0-9_]+(?:\n|$))+)",
+        text,
+    )
+    if match:
+        existing = set(re.findall(r"(?m)^    - ([A-Z0-9_]+)$", match.group(1)))
+        missing = [feature for feature in feature_ids if feature not in existing]
+        if missing:
+            text = text[:match.end()] + "".join(f"    - {feature}\n" for feature in missing) + text[match.end():]
+    else:
+        if not re.search(r"(?m)^features:\s*$", text):
+            raise SystemExit(f"Biome has no features mapping: {path}")
         text = text.rstrip() + f"\n  {stage}:\n" + "".join(f"    - {feature}\n" for feature in feature_ids)
-        return
-    existing_ids = set(re.findall(r"(?m)^    - ([A-Z0-9_]+)$", match.group(1)))
-    missing = [feature for feature in feature_ids if feature not in existing_ids]
-    if missing:
-        text = text[:match.end()] + "".join(f"    - {feature}\n" for feature in missing) + text[match.end():]
+    path.write_text(text, encoding="utf-8")
 
-add_feature_list("structures", [
-    "FANTASY_RUINED_WATCHTOWERS",
-    "FANTASY_CASTLE_KEEPS",
-    "FANTASY_HOMESTEADS",
-    "FANTASY_UNDERGROUND_CRYPTS",
-    "FANTASY_ANCIENT_SANCTUARIES",
-    "FANTASY_WATER_BRIDGES",
-    "FANTASY_UNDERGROUND_HALLS",
-])
-add_feature_list("landforms", [
-    "FANTASY_FLOATING_ISLANDS",
+assignments = {
+    "crystal_highlands.yml": {
+        "landforms": ["FANTASY_FLOATING_ISLANDS", "FANTASY_CRYSTAL_CLUSTERS"],
+        "structures": [
+            "FANTASY_RUINED_WATCHTOWERS",
+            "FANTASY_CASTLE_KEEPS",
+            "FANTASY_ANCIENT_SANCTUARIES",
+            "FANTASY_WATER_BRIDGES",
+        ],
+    },
+    "ancient_highlands.yml": {
+        "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
+        "structures": [
+            "FANTASY_RUINED_WATCHTOWERS",
+            "FANTASY_CASTLE_KEEPS",
+            "FANTASY_ANCIENT_SANCTUARIES",
+            "FANTASY_WATER_BRIDGES",
+        ],
+    },
+    "enchanted_grove.yml": {
+        "structures": [
+            "FANTASY_HOMESTEADS",
+            "FANTASY_RUINED_WATCHTOWERS",
+            "FANTASY_UNDERGROUND_CRYPTS",
+            "FANTASY_UNDERGROUND_HALLS",
+            "FANTASY_WATER_BRIDGES",
+        ],
+    },
+}
+for filename, stages in assignments.items():
+    path = root / filename
+    if not path.is_file():
+        raise SystemExit(f"Fantasy biome source missing: {path}")
+    for stage, feature_ids in stages.items():
+        add_feature_list(path, stage, feature_ids)
+    print(f"Biome-specific fantasy features wired: {filename}")
+
+base_text = base_path.read_text(encoding="utf-8")
+for feature in (
+    "FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS",
+    "FANTASY_HOMESTEADS", "FANTASY_UNDERGROUND_CRYPTS",
+    "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES",
+    "FANTASY_UNDERGROUND_HALLS", "FANTASY_FLOATING_ISLANDS",
     "FANTASY_CRYSTAL_CLUSTERS",
-])
-path.write_text(text, encoding="utf-8")
-print("Fantasy feature roots wired into BASE biome")
+):
+    if re.search(rf"(?m)^    - {re.escape(feature)}$", base_text):
+        raise SystemExit(f"Global BASE feature leak detected: {feature}")
+print("Fantasy features are biome-scoped; BASE remains free of global fantasy placement")
 PY
 
 # Fail closed if the overlay is incomplete or a feature root is not active.
@@ -214,11 +250,12 @@ done
 for file in "${STRUCTURE_FILES[@]}"; do
   [[ -s "$TERRA_CONFIG/structures/fantasy/$file" ]] || { echo "Fantasy structure copy missing: $file" >&2; exit 1; }
 done
-for feature in FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_HOMESTEADS FANTASY_UNDERGROUND_CRYPTS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES FANTASY_UNDERGROUND_HALLS FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS; do
-  grep -Fq -- "- $feature" "$TERRA_CONFIG/biomes/abstract/base.yml" || {
-    echo "Fantasy feature root is not wired into BASE biome: $feature" >&2
-    exit 1
-  }
-done
+grep -Fq -- "- FANTASY_FLOATING_ISLANDS" "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml"
+grep -Fq -- "- FANTASY_CRYSTAL_CLUSTERS" "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml"
+grep -Fq -- "- FANTASY_HOMESTEADS" "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml"
+if grep -Eq '^    - FANTASY_' "$TERRA_CONFIG/biomes/abstract/base.yml"; then
+  echo "Fantasy features must not be globalized through BASE" >&2
+  exit 1
+fi
 [[ -s "$TERRA_CONFIG/R4-OVERLAY-APPLIED.txt" ]] || { echo "R4 overlay marker missing" >&2; exit 1; }
-echo "R4 ConfigPack terrain overlay and all 9 fantasy feature/structure sources applied."
+echo "R5 ConfigPack terrain overlay and biome-scoped fantasy features applied."
