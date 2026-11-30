@@ -328,13 +328,13 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
             // overlap envelope; the scheduler must see it as in-flight and wait for this session,
             // not enqueue/reset the chunk whose PopulateStage is currently executing.
             var anchorSession=runtime.openAnchor(anchor);
-            var serverWorld=new PNXServerWorld(TerraGenerator.this,context.getLevel(),anchorSession,runtime.worldKey(),
-                    diagnostic -> log.warn("[PNX-Terra] Generation diagnostic severity={} stage={} feature={} structure={} anchor={} position=({}, {}, {}) message={} cause={}",
-                            diagnostic.severity(), diagnostic.stage(), diagnostic.featureId(), diagnostic.structureId(),
-                            diagnostic.anchor(), diagnostic.x(), diagnostic.y(), diagnostic.z(),
-                            diagnostic.message(), diagnostic.causeType()));
-            var protoWorld=new PNXProtoWorld(serverWorld,chunkX,chunkZ);
             try {
+                var serverWorld=new PNXServerWorld(TerraGenerator.this,context.getLevel(),anchorSession,runtime.worldKey(),
+                        diagnostic -> log.warn("[PNX-Terra] Generation diagnostic severity={} stage={} feature={} structure={} anchor={} position=({}, {}, {}) message={} cause={}",
+                                diagnostic.severity(), diagnostic.stage(), diagnostic.featureId(), diagnostic.structureId(),
+                                diagnostic.anchor(), diagnostic.x(), diagnostic.y(), diagnostic.z(),
+                                diagnostic.message(), diagnostic.causeType()));
+                var protoWorld=new PNXProtoWorld(serverWorld,chunkX,chunkZ);
                 if (!dependencyPrefetch) {
                     runtime.registerTarget(anchor, OrigenBoundsCatalog.maxHorizontalReach(), true);
                 }
@@ -357,10 +357,20 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                     log.info("[PNX-Terra] Terra features populated chunk count={} pos=({}, {}) stages={}",
                             populated, chunkX, chunkZ, configPack.getStages().size());
                 }
-            } catch(Exception e) {
-                anchorSession.close();
-                log.error("[PNX-Terra] Terra population failed for chunk ({}, {}) anchor={}", chunkX, chunkZ, anchor, e);
-                throw new IllegalStateException("Terra population failed for chunk ("+chunkX+", "+chunkZ+") anchor "+anchor,e);
+            } catch(Throwable failure) {
+                try {
+                    anchorSession.close();
+                } catch (Throwable cleanupFailure) {
+                    if (cleanupFailure != failure) failure.addSuppressed(cleanupFailure);
+                }
+                log.error("[PNX-Terra] Terra population failed for chunk ({}, {}) anchor={}", chunkX, chunkZ, anchor, failure);
+                if (failure instanceof Error error) throw error;
+                if (failure instanceof RuntimeException runtimeFailure) {
+                    throw new IllegalStateException("Terra population failed for chunk ("+chunkX+", "+chunkZ+") anchor "+anchor,
+                            runtimeFailure);
+                }
+                throw new IllegalStateException("Terra population failed for chunk ("+chunkX+", "+chunkZ+") anchor "+anchor,
+                        failure);
             }
         }
         @Override public String name(){return "terra_populate";}
