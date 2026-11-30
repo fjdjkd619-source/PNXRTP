@@ -215,3 +215,11 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Stage 50 now checks all four final lantern placements and their cobblestone floor supports; the structure bounds and duplicate-write profile are unchanged.
 - Manifest updated to 0.9.19. Static totals are 29,103 literal block calls and 28,548 unique coordinates (537 repeated coordinates: 498 conflicting and 39 identical).
 - No tests, Stage 50 acceptance, build, ConfigPack migration or runtime generation check was run.
+
+
+## Generated terrain-column diagnostics — R15
+
+- TerraGenerator now samples actual block states from at least five generated smoke chunks, classifying each column by its topmost non-air block and accounting for the secondary water layer and ice surfaces.
+- Runtime smoke requires at least 1,280 classified generated columns and records land/ocean counts and local land percentage separately from the 4,096-point biome-provider sample.
+- The generated chunks are near spawn, so this is a terrain-generation consistency diagnostic, not a world-scale land/ocean estimate. The broad biome-provider sample remains the world-scale proxy; a larger distributed generated-chunk survey is still needed for a definitive measured ratio.
+- Stage 50 now requires the generator sampling hook and smoke output contract. No tests, Stage 50 run, build or runtime smoke was executed.
