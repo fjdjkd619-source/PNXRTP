@@ -388,9 +388,9 @@ def main() -> None:
         # a future script edit from silently outgrowing the checked-in bounds
         # expectations or the generated catalog profile.
         script_text = script_path.read_text(encoding="utf-8")
-        all_block_calls = len(re.findall(r"\\bblock\\s*\\(", script_text))
+        all_block_calls = len(re.findall(r"\bblock\s*\(", script_text))
         literal_blocks = re.findall(
-            r"\\bblock\\s*\\(\\s*(-?\\d+)\\s*,\\s*(-?\\d+)\\s*,\\s*(-?\\d+)\\s*,",
+            r"\bblock\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,",
             script_text,
         )
         require(all_block_calls > 0 and len(literal_blocks) == all_block_calls,
