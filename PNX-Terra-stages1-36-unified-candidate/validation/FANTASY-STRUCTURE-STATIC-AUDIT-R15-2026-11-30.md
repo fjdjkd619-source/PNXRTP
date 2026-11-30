@@ -18,7 +18,7 @@ execution.
 | Measure | Result |
 |---|---:|
 | Fantasy structure scripts inspected | 13 |
-| Literal `block(x,y,z,id)` calls | 27,980 |
+| Literal `block(x,y,z,id)` calls | 28,196 |
 | Calls with non-literal coordinates or block IDs | 0 |
 | Unique literal block-state strings | 64 |
 | Exact state-key matches in pinned PNX registry | 33 |
@@ -34,12 +34,11 @@ property that the PNX Java block type does not expose.
 ## Per-structure literal placement envelopes
 
 Bounds below are local script coordinates, inclusive. They are derived from literal
-coordinates in `block(...)` calls only. The village entry includes four newly added
-three-block-wide gravel approach roads extending from the hamlet perimeter.
+coordinates in `block(...)` calls only. The village and ancient-city entries include four three-block-wide gravel approach roads extending beyond their settlement perimeters.
 
 | Structure | Block calls | X | Y | Z |
 |---|---:|---:|---:|---:|
-| fantasy_ancient_city | 2,796 | -16..16 | 0..15 | -16..16 |
+| fantasy_ancient_city | 3,012 | -32..32 | 0..15 | -32..32 |
 | fantasy_ancient_sanctuary | 1,587 | -10..10 | -3..13 | -10..10 |
 | fantasy_castle_keep | 4,984 | -16..16 | 0..14 | -16..16 |
 | fantasy_crystal_cluster | 1,183 | -7..7 | -7..7 | -7..7 |
@@ -76,3 +75,7 @@ catacomb chains and all four watchtower chains.
 - Build, Stage 50 acceptance, regression tests, and live runtime smoke: intentionally
   deferred until the content-completion threshold is reached.
 
+
+## Ancient-city regional connections
+
+The ancient-city script now adds four continuous three-block-wide gravel approach roads from the city edge to local coordinate ±32. Stage 50 independently checks all 216 required road cells and the expanded literal bounds. These are local structure approaches, not a world-scale road graph; connection between separate settlements remains future work. The updated aggregate is 28,196 literal block placements across thirteen scripts. No TerraScript parser or runtime placement test has been run.
