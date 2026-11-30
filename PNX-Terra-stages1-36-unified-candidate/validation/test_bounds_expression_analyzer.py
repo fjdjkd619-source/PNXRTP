@@ -175,6 +175,25 @@ block(0, -i, 0, "minecraft:cave_vines", false);
         self.assertEqual(profile.reads.y, analyzer.Interval(-6, 0))
         self.assertFalse(profile.bounded_fallback)
 
+    def test_generated_profile_rounds_interval_bounds_outward(self):
+        profile = analyzer.Profile(
+            "fractional",
+            analyzer.Bounds(
+                analyzer.Interval(1.2, 2.2),
+                analyzer.Interval(-2.2, -1.2),
+                analyzer.Interval(-0.2, 0.2),
+            ),
+            analyzer.Bounds(
+                analyzer.Interval(0.2, 3.2),
+                analyzer.Interval(-3.2, -0.2),
+                analyzer.Interval(-1.2, 1.2),
+            ),
+            10, 10, 0,
+        )
+        entry = analyzer.profile_entry(profile)
+        self.assertIn('"fractional", 1, -3, -1, 3, -1, 1,', entry)
+        self.assertIn('0, -4, -2, 4, 0, 2,', entry)
+
     def test_schematic_root_has_complete_read_envelope(self):
         schematic = SimpleNamespace(
             version=3, width=5, height=4, length=7,
