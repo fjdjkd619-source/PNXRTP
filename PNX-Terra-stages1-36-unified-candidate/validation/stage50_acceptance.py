@@ -54,6 +54,21 @@ EXPECTED_FANTASY_BOUNDS = {
     "fantasy_village": (-19, 0, -18, 19, 6, 18),
     "fantasy_water_bridge": (-18, -8, -4, 18, 2, 4),
 }
+EXPECTED_DISTRIBUTOR_WIDTHS = {
+    "FANTASY_ANCIENT_CITIES": 3072,
+    "FANTASY_ANCIENT_SANCTUARIES": 768,
+    "FANTASY_CASTLE_KEEPS": 1024,
+    "FANTASY_CRYSTAL_CLUSTERS": 48,
+    "FANTASY_FLOATING_ISLANDS": 1024,
+    "FANTASY_HOMESTEADS": 512,
+    "FANTASY_LAKES": 1024,
+    "FANTASY_RUINED_WATCHTOWERS": 512,
+    "FANTASY_UNDERGROUND_CRYPTS": 256,
+    "FANTASY_UNDERGROUND_HALLS": 1024,
+    "FANTASY_UNDERGROUND_CATACOMBS": 768,
+    "FANTASY_VILLAGES": 1024,
+    "FANTASY_WATER_BRIDGES": 768,
+}
 CAVE_LANDMARK_FEATURES = {
     "FANTASY_UNDERGROUND_CRYPTS",
     "FANTASY_UNDERGROUND_HALLS",
@@ -63,6 +78,20 @@ CAVE_LANDMARK_FEATURES = {
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise SystemExit("STAGE50 FAIL: " + message)
+
+
+def padded_grid_widths(value) -> list[int]:
+    """Collect PADDED_GRID widths from nested Terra feature distributor trees."""
+    found = []
+    if isinstance(value, dict):
+        if value.get("type") == "PADDED_GRID" and isinstance(value.get("width"), int):
+            found.append(value["width"])
+        for child in value.values():
+            found.extend(padded_grid_widths(child))
+    elif isinstance(value, list):
+        for child in value:
+            found.extend(padded_grid_widths(child))
+    return found
 
 
 def main() -> None:
@@ -370,6 +399,9 @@ def main() -> None:
         require(len(matched) == 1, f"{feature_id}: expected exactly one YAML feature definition")
         path, data = matched[0]
         require(data.get("type") == "FEATURE", f"{feature_id}: type must be FEATURE")
+        grid_widths = padded_grid_widths(data.get("distributor", {}))
+        require(EXPECTED_DISTRIBUTOR_WIDTHS[feature_id] in grid_widths,
+                f"{feature_id}: expected PADDED_GRID width {EXPECTED_DISTRIBUTOR_WIDTHS[feature_id]}, found {grid_widths}")
         structure_config = data.get("structures")
         require(isinstance(structure_config, dict),
                 f"{feature_id}: structures configuration must be a mapping")
@@ -441,6 +473,7 @@ def main() -> None:
             "literal_bounds": list(literal_bounds),
             "bounds_profile": "static" if static_proof else "runtime-bounded",
             "runtime_guard_required": bounded_fallback,
+            "padded_grid_width": EXPECTED_DISTRIBUTOR_WIDTHS[feature_id],
         })
 
     require(summary.get("static_profiles", 0) >= len(EXPECTED),
