@@ -902,7 +902,7 @@ def main() -> None:
             and "winners.putIfAbsent(cell.getKey()" in projection_text
             and "forward.equals(reverse)" in projection_test_text
             and "forwardDigest.equals(reverseDigest)" in projection_test_text
-            and "write.writeByte(write.layer())" in digest_text,
+            and "out.writeByte(write.layer())" in digest_text,
             "cross-chunk projection and target digest must remain deterministic across anchor order and Bedrock layers")
     scheduler_path = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "scheduler" / "CrossChunkDependencyScheduler.java"
     scheduler_text = scheduler_path.read_text(encoding="utf-8")
