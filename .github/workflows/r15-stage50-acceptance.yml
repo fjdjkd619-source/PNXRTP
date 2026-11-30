@@ -1,11 +1,11 @@
-name: R15 Stage 50 acceptance suite
+name: R16 Stage 50 acceptance suite
 
 on:
   # Stage 50 acceptance remains manual until the requested content threshold is reached.
   workflow_dispatch:
 
 concurrency:
-  group: r15-stage50-acceptance-${{ github.ref }}
+  group: r16-stage50-acceptance-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
