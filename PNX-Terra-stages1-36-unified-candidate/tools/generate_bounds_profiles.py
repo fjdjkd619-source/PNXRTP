@@ -367,11 +367,50 @@ LOOP_RE = re.compile(
 )
 
 
+def count_for_headers(source: str) -> int:
+    """Count for-keywords outside quoted TerraScript strings."""
+    count = 0
+    quote = None
+    escaped = False
+    i = 0
+    while i < len(source):
+        char = source[i]
+        if quote is not None:
+            if char == quote and not escaped:
+                quote = None
+            if char == "\\\\" and not escaped:
+                escaped = True
+            else:
+                escaped = False
+            i += 1
+            continue
+        if char in ("'", '"'):
+            quote = char
+            i += 1
+            continue
+        if source.startswith("for", i):
+            before = source[i - 1] if i else " "
+            after_index = i + 3
+            after = source[after_index] if after_index < len(source) else " "
+            if not (before.isalnum() or before == "_") and not (after.isalnum() or after == "_"):
+                j = after_index
+                while j < len(source) and source[j].isspace():
+                    j += 1
+                if j < len(source) and source[j] == "(":
+                    count += 1
+            i += 3
+            continue
+        i += 1
+    if quote is not None:
+        raise AnalysisError("unterminated string while scanning TerraScript loops")
+    return count
+
+
 def loop_contexts(source: str, inherited: dict[str, Interval]):
     env = dict(inherited)
     operation_multiplier = 1
     loops = list(LOOP_RE.finditer(source))
-    declared_loop_count = len(re.findall(r"\bfor\s*\(", source))
+    declared_loop_count = count_for_headers(source)
     if len(loops) != declared_loop_count:
         raise AnalysisError(
             "unsupported for-loop syntax requires runtime-bounded analysis"
