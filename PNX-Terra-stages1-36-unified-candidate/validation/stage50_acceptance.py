@@ -529,6 +529,16 @@ def main() -> None:
     require("Structure placement committed" in placement_text
             and "committed_structure_placement_count" in smoke_text,
             "runtime smoke must report successfully committed Terra structures")
+    deployment_config = candidate / "deployment" / "configure-terra-world.sh"
+    deployment_text = deployment_config.read_text(encoding="utf-8")
+    require('field("load") != "STARTUP"' in deployment_text,
+            "deployment must require STARTUP plugin loading before PNX initializes worlds")
+    for required_class in ("TerraPlugin.class", "PNXPlatform.class", "TerraGenerator.class"):
+        require(required_class in deployment_text,
+                f"deployment JAR preflight must require {required_class}")
+    require('overworld["name"] = "terra"' in deployment_text
+            and 'preset["pack"] = "overworld"' in deployment_text,
+            "deployment must select Terra and the OVERWORLD ConfigPack for dimension zero")
     sanitizer = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "state" / "SpongeBlockStateSanitizer.java"
     require(sanitizer.is_file(), "Sponge block-entity SNBT sanitizer is missing")
     require("stripBlockEntityNbt" in sanitizer.read_text(encoding="utf-8"),
