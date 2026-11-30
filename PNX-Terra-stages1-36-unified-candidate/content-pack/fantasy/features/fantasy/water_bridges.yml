@@ -9,9 +9,11 @@ distributor:
 
 locator:
   type: PATTERN
+  # Search the full surface-water elevation band so bridges can cross
+  # rivers above sea level as well as lowland channels.
   range:
     min: ${meta.yml:ocean-level} - 1
-    max: ${meta.yml:ocean-level} + 1
+    max: $meta.yml:top-y
   pattern:
     type: MATCH
     block: minecraft:water
