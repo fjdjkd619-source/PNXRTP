@@ -233,3 +233,10 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Stage 50 now checks every ladder rung, its west-side backing block and removal of the former unsupported ladder columns.
 - Watchtower geometry is now 1,065 writes / 1,065 unique coordinates; bounds remain unchanged. Current aggregate: 29,086 writes, 28,531 unique coordinates, 537 repeated coordinates (498 conflicting, 39 identical).
 - Manifest updated to 0.9.20. No tests, Stage 50 acceptance, build or runtime climb test was run.
+
+## Watchtower ground entrance — R15
+
+- Opened a two-wide, two-block-high doorway through the east wall at local X=5, Z=0..1, Y=1..2.
+- Kept the two stone-brick sill blocks and verified a clear two-block-high route across the ground floor to the wall-mounted ladder.
+- Stage 50 checks all four doorway cells, both sill blocks and the full interior route. No bounds or placement-count changes.
+- Manifest updated to 0.9.21. This remains source-level geometry evidence; runtime traversal is not yet tested.
