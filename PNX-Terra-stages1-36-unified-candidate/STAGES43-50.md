@@ -112,7 +112,7 @@ The current manifest v0.9.10 contains thirteen feature families:
 - Water bridges.
 - Underground crypts and halls.
 - A three-chamber underground catacomb complex.
-- Rare three-house hamlets with paved plazas, branching gravel roads and garden plots.
+- Rare three-house hamlets with paved plazas, branching gravel roads, four 11-block approach-road arms and garden plots.
 - Ruined ancient city districts with a stepped central temple and civic ruins.
 - Rare surface ponds with stepped water basins, gravel shores and mossy stone rims.
 
