@@ -55,7 +55,7 @@ diff --git a/src/main/java/org/powernukkitx/entity/Entity.java b/src/main/java/o
 +            }
  
              this.chunk.addEntity(this);
-@@ -778,5 +801,22 @@
+@@ -778,5 +801,26 @@
          }
      }
  
