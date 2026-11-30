@@ -770,6 +770,15 @@ def main() -> None:
             and "land + 0 < 55.0 || land + 0 > 80.0" in smoke_text
             and "continental_land_percent" in smoke_text,
             "runtime smoke must parse the live biome-provider sample and reject extreme ocean/land imbalance")
+    require("sampleGeneratedTerrainColumns(chunk)" in generator_text
+            and "terrainSurfaceSampledChunks" in generator_text
+            and "chunk.getBlockState(x, y, z)" in generator_text
+            and "Generated terrain column sample" in generator_text,
+            "TerraGenerator must sample actual generated block columns separately from biome IDs")
+    require("terrain_column_count >= 1280" in smoke_text
+            and "terrain_column_blocks_sampled" in smoke_text
+            and "world_scale_representative" in smoke_text,
+            "runtime smoke must require a minimum actual block-column sample and label its local scope")
     require("fantasy_biome_count" in smoke_text and "fantasy_biome_sample_count" in smoke_text,
             "runtime smoke must confirm that fantasy biomes are actually selected by Terra's biome provider")
     require("placement skipped (fail-closed)" in smoke_text
