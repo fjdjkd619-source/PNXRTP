@@ -130,3 +130,10 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - The Java 21 overlay/contract job for this same run is still in progress at the time of this update. Do not mark the complete workflow PASS until both jobs finish successfully.
 
 **Production remains BLOCKED.** Do not deploy until the full build, server runtime and recovery tests pass.
+
+## R15 follow-up source corrections — 2026-11-30
+
+- Fixed the runtime smoke's deployment-helper path: the smoke runner lives under `validation/`, while `configure-terra-world.sh` lives under the candidate's top-level `deployment/` directory. The old relative path could not resolve and would stop the smoke before server startup.
+- Corrected the continental-sample comments and output schema. The 4,096-point biome-provider check is now explicitly distinguished from validation of generated terrain columns; the report records `terrain_column_blocks_validated: false`.
+- Expanded the water-bridge locator's vertical search from sea level only to the full surface-water band through `top-y`, allowing candidate river crossings above sea level. Stage 50 now asserts the intended range and water-block anchor.
+- These are source-level corrections only. No build, Stage 50 acceptance, runtime smoke, or release certification has been run. Release gate remains BLOCKED.
