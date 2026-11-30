@@ -862,6 +862,15 @@ def main():
     for feature in inventory.get("features", []):
         roots.update(x for x in feature.get("structure_ids", []) if isinstance(x, str))
     roots = sorted(roots)
+    root_ids_by_casefold = {}
+    for sid in roots:
+        key = sid.casefold()
+        previous = root_ids_by_casefold.get(key)
+        if previous is not None and previous != sid:
+            raise AnalysisError(
+                f"case-insensitive feature root collision: {previous!r} and {sid!r}"
+            )
+        root_ids_by_casefold[key] = sid
 
     profiles = []
     runtime_bounded_count = 0
