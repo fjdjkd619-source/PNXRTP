@@ -54,6 +54,19 @@ public final class PlacementRuntimeGuard {
     }
 
     /**
+     * Records a bounded read whose chunk is not currently loaded. The adapter returns AIR
+     * for this probe instead of force-loading a neighbor or failing the entire feature.
+     * This is conservative: a structure may be skipped at a chunk boundary, but generation
+     * remains deterministic and cannot deadlock the async chunk-generation pool.
+     */
+    public void beforeUnavailableRead(int x, int y, int z) {
+        ensureOpen();
+        if (!readWorldBounds.contains(x, y, z)) fail("read", x, y, z, readWorldBounds);
+        if (++reads > profile.maxBlockReads()) fail("read budget", x, y, z, readWorldBounds);
+        observedReads.include(x, y, z);
+    }
+
+    /**
      * `availableWithoutLoading` must be true only when the position is in the transaction
      * overlay/cache or its chunk is already loaded. This prevents TerraScript getBlock()
      * from triggering cascading chunk generation through the platform adapter.
