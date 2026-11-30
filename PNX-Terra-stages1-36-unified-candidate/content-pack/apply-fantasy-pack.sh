@@ -435,8 +435,8 @@ for filename, stages in assignments.items():
     print(f"Biome-specific fantasy features wired: {filename}")
 
 # Make medieval discoveries available in every non-abstract surface-land biome,
-# not only the new temperate fantasy variants. The distributors remain sparse
-# and deterministic (villages/castles 1024 blocks, watchtowers 512, cities 3072).
+# not only the new temperate fantasy variants. Each feature keeps its own
+# deterministic PADDED_GRID spacing and locator suitability rules.
 # Cave-only landmarks are intentionally excluded from this surface list.
 worldwide_land_structures = [
     "FANTASY_FLOATING_ISLANDS",
