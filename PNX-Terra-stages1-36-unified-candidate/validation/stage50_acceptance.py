@@ -538,6 +538,26 @@ def main() -> None:
             require(all(final_block_by_coordinate.get(cell) == "minecraft:gravel"
                         for cell in expected_road_cells),
                     "fantasy_ancient_city: a regional approach road cell is overwritten after gravel placement")
+        if structure_id == "fantasy_underground_crypt":
+            # The central burial hall must connect to both side chambers through
+            # two-block-high, three-wide openings at x=-10 and x=10.
+            crypt_doorway_cells = {
+                (x, y, z)
+                for x in (-10, 10)
+                for y in (-3, -2)
+                for z in range(-1, 2)
+            }
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:air"
+                        for cell in crypt_doorway_cells),
+                    "fantasy_underground_crypt: one or more side-chamber connectors are blocked")
+            crypt_lintel_cells = {
+                (x, -1, z)
+                for x in (-10, 10)
+                for z in range(-1, 2)
+            }
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:deepslate_bricks"
+                        for cell in crypt_lintel_cells),
+                    "fantasy_underground_crypt: connector lintels are missing or altered")
         if structure_id == "fantasy_underground_catacombs":
             placed_coordinates = set(coordinates)
             # The three chambers must remain joined by two unobstructed,
