@@ -25,6 +25,18 @@ locator:
             offset: 0
           - type: MATCH_AIR
             offset: -1
+          - type: MATCH_AIR
+            offset: -2
+          - type: MATCH_AIR
+            offset: -3
+          - type: MATCH_AIR
+            offset: -4
+          - type: MATCH_AIR
+            offset: -5
+          - type: MATCH_AIR
+            offset: -6
+          - type: MATCH_SOLID
+            offset: -7
 
 structures:
   distribution:
