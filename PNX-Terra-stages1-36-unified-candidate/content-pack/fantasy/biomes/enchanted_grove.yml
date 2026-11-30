@@ -2,7 +2,7 @@ id: ENCHANTED_GROVE
 type: BIOME
 extends:
   - ENVIRONMENT_LAND_TEMPERATE_OCEANIC
-  - EQ_LAND
+  - EQ_MULTI_TERRACED_LAND
   - CARVING_LAND
   - BASE
 color: $biomes/colors.yml:ENCHANTED_GROVE
@@ -19,11 +19,20 @@ palette:
   - << meta.yml:palette-bottom
 
 features:
+  landforms:
+    - MOSSY_BOULDERS
+    - SMALL_MOSSY_BOULDER_PATCHES
   flora:
     - GRASS
     - POPPY_PATCH
     - DANDELION_PATCH
     - BUSH
+    - ROSE_BUSH_PATCH
+    - PEONY_PATCH
+    - LILAC_PATCH
+    - LILY_OF_THE_VALLEY_PATCH
+    - LEAF_LITTER
   trees:
     - SPARSE_OAK_TREES
     - SPARSE_FALLEN_OAK_TREES
+    - DENSE_OAK_TREE_PATCHES
