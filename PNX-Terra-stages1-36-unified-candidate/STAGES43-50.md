@@ -1,13 +1,14 @@
 # Stages 43–50 — completion plan for R15
 
-**Current verified state (2026-11-28):** Stage 1–47 and Stage 1–48 patch validation pass on R15 commit `77f54148276163528beb1a4081b17847d8525db7`. The pinned ConfigPack audit reports 228 feature roots: 41 statically certified and 187 deny-all; all 6 new Stage 49 structures have certified profiles. YAML errors, duplicate script IDs, unresolved roots and unresolved feature YAML are zero. Full upstream compile run [46177313702](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46177313702) is still in progress for that commit; no current JAR artifact exists yet. The prior compile-only success on `61e60d5` is historical and does not certify this candidate.
+**Current source state (2026-11-30):** R15 contains the Stage 1–48 source overlays, a migrated Terra 6.6.1 fantasy ConfigPack installer, and a Stage 50 acceptance harness. The fantasy manifest is v0.9.3 with ten feature roots/structures and seven biome definitions. Recent source additions include climate-specific surface biomes, river/waterfall integration, native lush-cave ecology, ceiling-anchored underground crypts/halls, and a three-chamber catacomb complex. These are configuration/source changes, not runtime-certified generation.
 
-**Stage 49 is partial, not complete.** Six small procedural structures are wired into the pinned Terra ConfigPack: floating rock islands, crystal clusters, ruined watchtowers, castle keeps, timber homesteads and underground crypts. Large fortresses/castles, villages, road networks, bridges, waterfalls, large cave systems, underground rivers/lakes, ancient cities, temples, sanctuaries and landmark combinations remain outstanding.
+The latest recorded structure inventory before the catacomb addition reported 231 unique feature roots: 44 static profiles and 187 finite runtime-bounded profiles, with no enabled root assigned deny-all. That inventory must be regenerated after the new catacomb root is added; no updated inventory, bounds catalog, Stage 50 acceptance run, build, JAR, or runtime smoke is claimed here.
 
-**Stage 50 acceptance harness is prepared on branch `R15-stage50-prep`, not yet run or merged.** It checks the new content and bounds, exact Stage 37–42 patch application, Stage 35/36 PNX API lifecycle, Java 21 core regression suites and the adapter/PNX contract suites. It is static/contract acceptance only; live world generation, persistence, restart/replay, lighting, cross-chunk, water, physics, entities and soak testing still require separate runtime certification.
+**Stage 49 remains partial.** The current overlay includes ten fantasy feature/structure roots, seven biome definitions, native cave flora/water pools, surface rivers and highland waterfall feature wiring. Full world coverage remains incomplete: broad settlements and road networks, varied large-scale ancient cities/temples, diverse cave networks, verified transitions, realized land/ocean ratios, deterministic placement sampling, and full 231+ root compatibility evidence still require work.
 
-The release gate remains **BLOCKED**. Do not deploy until the exact current commit builds, Stage 50 tests pass, the complete content scope is implemented, and live server/runtime certification is complete. Stage numbers are work packages, not claims that every stage is complete.
+**Stage 50 is present on R15 but not executed.** Its acceptance harness was updated to account for all ten fantasy roots, all seven biomes, cave extrusion and cave-ceiling locator constraints. It still requires a regenerated ConfigPack inventory/bounds catalog and later acceptance execution. Build and tests remain intentionally deferred until the requested content-completion threshold is reached.
 
+The release gate remains **BLOCKED**. Do not deploy until the exact current commit builds, acceptance passes, content requirements are substantially complete, and live server/runtime certification is complete. Stage numbers are work packages, not claims that every stage is complete.
 
 ## Stage 43 — WAL checkpoint format and snapshot model
 
@@ -81,62 +82,64 @@ The release gate remains **BLOCKED**. Do not deploy until the exact current comm
 
 ## Stage 48 — Static structure bounds and fail-closed admission
 
-**Partial acceptance passed; complete coverage remains open.**
+**Recorded inventory is complete for its pinned snapshot; the current post-catacomb inventory is pending regeneration.**
 
 - Unknown or unproven structure roots resolve to a zero-budget deny-all profile. They cannot silently execute under a permissive fallback.
-- `PNXServerWorld.beginPlacement` rejects roots without a verified profile before opening the placement transaction/journal ticket.
+- `PNXServerWorld.beginPlacement` rejects roots without an admitted profile before opening the placement transaction/journal ticket.
 - `BoundsCatalogValidator` rejects wildcard dependencies and unverified fallback evidence in the verified profile set.
-- CI audits the exact Terra ConfigPack commit `445848bc9f9f28fab1d760f01f9a552d93944681` against pinned PNX `c57499365737654eca32df008751ef6bca5af142`.
-- Current inventory: 228 unique feature roots, 41 static profiles, 187 unverified deny-all profiles, 0 YAML parse errors, 0 duplicate script IDs, 0 unresolved roots and 0 unresolved feature YAML.
-- All six Stage 49 TerraScripts have finite static profiles and are present in the generated `OrigenBoundsCatalog`.
-- The CI audit artifact is attached to run [46177313748](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46177313748).
+- The pinned audit snapshot records 231 unique feature roots, 44 statically bounded profiles and 187 finite runtime-bounded profiles. Unknown IDs outside that inventory remain deny-all.
+- The 231-root count predates the newly added `FANTASY_UNDERGROUND_CATACOMBS` root. Re-run the inventory and bounds generator after the overlay is applied before treating the catalog as current.
+- Runtime-bounded profiles are guarded by finite read/write envelopes and operation budgets; they are not static proofs and do not guarantee successful placement.
 
-Still open: certify the remaining 187 roots or leave them explicitly disabled; verify every enabled alias and dynamic state expression; wire startup validation and complete diagnostics/rollback integration. Stage 48 is not complete while any required content root remains unverified.
+Still open: regenerate the catalog for the current ten-root fantasy overlay; review any new unmatched/dynamic IDs; validate PNX mappings for the complete current pack; run startup/runtime diagnostics. Stage 48 must not be called fully certified until those steps are complete.
 
-Acceptance: every enabled root has one statically verified profile; all other roots are excluded; alias mappings are registry-verified; startup and failure diagnostics are exercised.
+Acceptance: every enabled root has a static proof or an explicitly finite runtime guard; all other roots remain excluded; aliases and dynamic state expressions are checked against pinned registries.
+
 ## Stage 49 — Procedural medieval-fantasy content pack
 
 **Partial content slice committed; full world catalog and runtime loading remain open.**
 
-Added and registered six Terra feature families in the pinned ConfigPack:
-- Rare high-altitude floating rock islands.
-- Underground amethyst/calcite crystal pockets.
-- Sparse ruined stone watchtowers.
-- Rare compact castle keeps.
-- Small timber homesteads.
-- Underground crypt chambers.
-- Ancient stone sanctuaries with pillars and central altars.
-- Stone bridges spanning water channels.
-- Larger underground halls and chamber complexes.
+The current manifest v0.9.3 contains ten feature families:
+- Floating rock islands and crystal clusters.
+- Ruined watchtowers and castle keeps.
+- Timber homesteads and ancient sanctuaries.
+- Water bridges.
+- Underground crypts and halls.
+- A three-chamber underground catacomb complex.
 
-Each feature points to a finite TerraScript structure. The current bounds generator certifies all six scripts; CI verifies feature-to-script references, YAML parsing, root inventory and generated catalog membership.
+Seven biome definitions are registered: three original temperate surface biomes, two Mediterranean highland variants, one subtropical grove variant, and a dedicated fantasy crystal-cave biome. The cave biome inherits Terra's cave/base pipeline, native lush-cave pools and flora, and crystal/crypt/hall/catacomb features. Highland variants retain the pinned Terra river replacement and travertine waterfall feature pipeline.
 
-Still to implement:
-- Full castles, fortified compounds, walls, towers and gates.
-- Villages, hamlets, roads, bridges and connected settlements.
-- Waterfalls, river gorges, lakes, underground rivers and coast transitions.
-- Large cave networks, underground halls and crystal caverns.
-- Ancient cities, temples, ruins, sanctuaries and hidden complexes.
-- Weighted rarity, terrain/biome suitability, spacing, multi-feature transitions and representative seed coverage.
+Underground landmark locators now require a solid cave-ceiling anchor with open air immediately below and sample twelve candidate heights. The catacomb TerraScript has 2,049 block calls within a local envelope of X ±14, Y -7..0, Z ±9. This is a static source inspection only; TerraScript loading, bounds-catalog inclusion, block compatibility and physical placement have not been tested.
 
-Acceptance: the complete content pack loads through pinned Terra 6.6.1; every enabled script has certified bounds and valid block mappings; representative seeds demonstrate each required feature family and coherent transitions.
+Still to implement or verify:
+- Full castles, fortified compounds, walls, towers, gates and varied village/hamlet layouts.
+- Roads, connected settlements, bridges and long-distance world-scale structures.
+- Diverse ancient cities, temples, ruins, sanctuaries and hidden complexes.
+- Large cave networks, connected chambers, underground rivers/lakes and transitions between cave biomes.
+- Realized continental land/ocean ratio and terrain distribution over representative seeds.
+- Feature rarity, biome/terrain suitability, spacing, cross-feature collision avoidance and deterministic placement sampling.
+- Full compatibility audit of the post-overlay inventory and all enabled structure roots.
+
+Acceptance: the complete content pack loads through pinned Terra 6.6.1; every enabled script has a static proof or finite runtime guard and valid PNX block mappings; representative seeds demonstrate each required feature family and coherent transitions.
 ## Stage 50 — Unified integration, acceptance and release packaging
 
-**Acceptance harness prepared on `R15-stage50-prep`; not yet executed or merged.**
+**Harness updated on R15; execution remains deferred.**
 
-The new `validation/run-stage50-acceptance.sh` runs:
-- Stage 49 feature/structure manifest and static bounds checks.
-- Exact Stage 37–42 patch apply/byte comparison.
-- Stage 35/36 pinned PNX entity lifecycle API checks.
-- Java 21 core regression suites with `-Xlint:all -Werror`.
-- Delegate, entity-spawn, BlockEntity and runtime journal contract suites.
+The current `validation/run-stage50-acceptance.sh` includes:
+- Manifest checks for all ten fantasy feature/structure roots and seven biome definitions.
+- Surface climate distribution and dedicated `LAND_CAVES` extrusion checks.
+- Cave landmark ceiling-anchor and twelve-candidate sampling checks.
+- ConfigPack inventory and bounds-catalog coverage checks.
+- PNX block-state/Sponge schematic compatibility checks.
+- Exact Stage 37–42 patch application checks and Java 21 core/adapter contract suites.
 
-The build workflow on the preparation branch places this acceptance step after the compile-only upstream build and includes the resulting report/log in the artifact. This harness does not claim a live server test.
+The workflow files are manual-dispatch workflows. They have not been launched for the current post-catacomb source. The build workflow migrates the pinned Terra 6.6.1 ConfigPack, applies the fantasy overlay, regenerates the inventory/bounds catalog, applies the PNX/Terra/adapter source overlays, and then performs build/acceptance/runtime steps. Do not trigger it until the content-completion threshold is reached.
 
 Remaining Stage 50 work:
-- Run and fix the full acceptance suite on the exact build commit.
+- Regenerate and review the current inventory and bounds catalog, including the catacomb root.
+- Complete content scope and static compatibility review.
+- Run the full acceptance suite after the content gate.
 - Produce adapter, Terra, PNX and required dependency JARs plus the complete ConfigPack, manifest and SHA-256 inventory.
-- Ensure release packaging rejects blocked/incomplete status and missing runtime certification markers.
 - Verify the artifact loads in a clean PNX server and creates/saves/reloads worlds.
 - Run restart/replay, cross-chunk, BlockEntity/entity, water, physics, lighting, diagnostics and long-soak tests.
 
