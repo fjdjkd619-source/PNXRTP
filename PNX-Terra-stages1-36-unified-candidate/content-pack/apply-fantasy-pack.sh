@@ -386,6 +386,13 @@ def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
                 end += 1
             lines[end:end] = [f"  {stage}:\n"]
             lines[end + 1:end + 1] = [f"    - {feature}\n" for feature in feature_ids]
+    # Do not turn whitespace-only blank lines into added trailing-whitespace
+    # lines when inserting features into upstream files.
+    lines = [
+        ("\\r\\n" if line.endswith("\\r\\n") else "\\n" if line.endswith("\\n") else "")
+        if not line.strip() else line
+        for line in lines
+    ]
     path.write_text("".join(lines), encoding="utf-8")
 
 assignments = {
