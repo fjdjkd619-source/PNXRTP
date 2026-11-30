@@ -183,9 +183,9 @@ public final class Stage17DependencySchedulerTest {
             union.addAll(rightAnchors);
             var failed=scheduler.registerTarget(leftTarget,16,16,true);
             check(failed.isCompletedExceptionally(),"requester failure fails the affected target barrier");
-            scheduler.registerTarget(rightTarget,16,16,true);
-            check(attempts.get()==1+union.size(),
-                    "requester failure releases unsent shared leases for a later target retry");
+            scheduler.registerTarget(leftTarget,16,16,true);
+            check(attempts.get()==1+leftAnchors.size(),
+                    "requester failure releases every unsent lease for a later target retry");
             scheduler.close();
         }
 
