@@ -95,6 +95,15 @@ def main() -> None:
     require(re.search(r"(?m)^\s+- FANTASY_CRYSTAL_CAVES: 1$", cave_extrusion) is not None,
             "FANTASY_CRYSTAL_CAVES: LAND_CAVES extrusion entry missing")
 
+    meta_text = (config / "meta.yml").read_text(encoding="utf-8")
+    floating_anchor = re.search(r"(?m)^floating-island-max-y:\\s*(\\d+)", meta_text)
+    require(floating_anchor is not None, "floating-island-max-y metadata key missing")
+    floating_script = (config / "structures" / "fantasy" / "fantasy_floating_island.tesf").read_text(encoding="utf-8")
+    floating_y = [int(value) for value in re.findall(r"block\\(-?\\d+,\\s*(-?\\d+),\\s*-?\\d+,", floating_script)]
+    require(bool(floating_y), "floating island script has no literal block coordinates")
+    require(int(floating_anchor.group(1)) + max(floating_y) <= 280,
+            "floating island geometry can exceed the configured world ceiling Y=280")
+
     for biome_id in ("ENCHANTED_GROVE", "ENCHANTED_GROVE_SUBTROPICAL"):
         biome_data = yaml.safe_load((config / EXPECTED_BIOMES[biome_id]).read_text(encoding="utf-8")) or {}
         structure_features = biome_data.get("features", {}).get("structures", [])
