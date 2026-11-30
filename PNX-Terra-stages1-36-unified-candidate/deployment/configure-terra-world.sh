@@ -26,6 +26,39 @@ PACK="$ROOT/terra/packs/OVERWORLD/pack.yml"
   exit 1
 }
 
+# Reject the wrong shaded Terra artifact and mismatched ConfigPack before touching world config.
+python3 - "$PLUGIN" "$PACK" <<'PY'
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+plugin, pack = map(Path, sys.argv[1:])
+try:
+    with zipfile.ZipFile(plugin) as jar:
+        metadata = jar.read("plugin.yml").decode("utf-8")
+except (zipfile.BadZipFile, KeyError, UnicodeDecodeError) as exc:
+    raise SystemExit(f"Invalid PNX-Terra plugin JAR or missing plugin.yml: {exc}")
+
+def field(name):
+    match = re.search(rf"(?m)^{re.escape(name)}:\s*['\\"]?([^\\r\\n'\\"]+)", metadata)
+    return match.group(1).strip() if match else None
+
+if field("name") != "PNX-Terra":
+    raise SystemExit("The JAR is not the PNX-Terra adapter plugin (plugin.yml name mismatch)")
+if field("main") != "org.powernukkitx.terra.TerraPlugin":
+    raise SystemExit("The JAR does not declare the expected PNX-Terra entry point")
+api = field("api")
+if not api or api.split(".", 1)[0] != "3":
+    raise SystemExit(f"PNX-Terra plugin API must target PNX 3.x, got {api!r}")
+
+pack_text = pack.read_text(encoding="utf-8")
+pack_id = re.search(r"(?m)^id:\\s*['\\"]?([^\\s'\\"]+)", pack_text)
+if not pack_id or pack_id.group(1).upper() != "OVERWORLD":
+    raise SystemExit("Terra pack.yml must declare id: OVERWORLD to match the world preset")
+print(f"Verified plugin={field('name')} main={field('main')} api={api} pack={pack_id.group(1)}")
+PY
+
 python3 - "$CONFIG" "$SEED" <<'PY'
 import json
 import secrets
