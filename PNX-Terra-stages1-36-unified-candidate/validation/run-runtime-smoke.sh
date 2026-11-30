@@ -264,7 +264,7 @@ continental_land_percent="$(sed -n 's/.*landPercent=\([0-9.]*\).*/\1/p' <<<"$con
   exit 1
 }
 awk -v land="$continental_land_percent" 'BEGIN { if (land + 0 < 50.0) exit 1 }' || {
-  echo "Continental biome sample is still ocean-dominated: land=\${continental_land_percent}%" >&2
+  echo "Continental biome sample is still ocean-dominated: land=${continental_land_percent}%" >&2
   echo "$continental_line" >&2
   exit 1
 }
