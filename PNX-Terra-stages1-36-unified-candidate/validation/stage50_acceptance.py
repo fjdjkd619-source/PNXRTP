@@ -390,6 +390,17 @@ def main() -> None:
     world_handle = candidate / "source" / "org" / "powernukkitx" / "terra" / "handles" / "PNXWorldHandle.java"
     apply_script = candidate / "apply-stages1-48.sh"
     require(world_handle.is_file(), "PNXWorldHandle SNBT compatibility overlay is missing")
+    terra_generator = candidate / "source" / "org" / "powernukkitx" / "terra" / "TerraGenerator.java"
+    runtime_smoke = candidate / "validation" / "run-runtime-smoke.sh"
+    require(terra_generator.is_file(), "TerraGenerator source is missing")
+    generator_text = terra_generator.read_text(encoding="utf-8")
+    smoke_text = runtime_smoke.read_text(encoding="utf-8")
+    require("Continental biome sample" in generator_text and "gridSize = 64" in generator_text,
+            "TerraGenerator must emit the deterministic 4096-point continental biome sample")
+    require("landPercent" in generator_text and "getID().toLowerCase(Locale.ROOT)" in generator_text,
+            "continental sample must classify actual Terra biome-provider IDs")
+    require("minimum_accepted_land_percent" in smoke_text and "land + 0 < 50.0" in smoke_text,
+            "runtime smoke must fail if the world remains ocean-dominated")
     sanitizer = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "state" / "SpongeBlockStateSanitizer.java"
     require(sanitizer.is_file(), "Sponge block-entity SNBT sanitizer is missing")
     require("stripBlockEntityNbt" in sanitizer.read_text(encoding="utf-8"),
