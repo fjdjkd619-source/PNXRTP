@@ -160,7 +160,7 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 ## R15 ancient-city regional approaches — 2026-11-30
 
 - Extended the ancient-city district with four continuous three-block-wide gravel approach roads reaching 32 blocks from the structure anchor. Added 216 literal block placements; local bounds are now X/Z ±32 and Y 0..15.
-- Stage 50 independently checks the four complete road corridors and the updated literal bounds. The static audit aggregate is updated to 28,196 literal placements across thirteen scripts.
+- Stage 50 independently checks the four complete road corridors and the updated literal bounds. The static audit aggregate is updated to 29,099 literal placements across thirteen scripts.
 - This improves local access around each ancient-city landmark; it does not yet create a connected world-scale road graph between settlements. No build, test, Stage 50 run or runtime generation check was launched.
 
 ## R15 underground connectivity — 2026-11-30
@@ -177,7 +177,7 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 
 - Added a Stage 50 final-write gate for both underground crypt side-chamber connectors: 12 doorway cells must remain air and six lintel cells must remain deepslate brick.
 
-- Opened two opposing 3×3 cave-facing wall portals in each of the catacomb, hall and crypt structures (54 final air cells total). Stage 50 now gates every portal cell. External cave access is not guaranteed by the existing vertical-only locator and requires runtime validation.
+- Superseded: the initial two north/south wall portals were replaced by four cardinal 3-wide corridor networks plus a pinned-Terra `ADJACENT_PATTERN` natural-cave locator. Stage 50 now gates the full corridor volumes and adjacent-air configuration.
 
 ## Underground cave-access update — R15
 
@@ -186,4 +186,4 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Carved 405 air cells in catacombs, 351 in halls and 306 in crypts. Crypt corridors remain two blocks high to preserve the internal doorway lintels.
 - Stage 50 now checks every corridor cell and validates the adjacent locator configuration. Static overlap profile for catacombs is now 42 duplicate coordinates, 12 conflicting writes and 30 identical writes.
 - Updated structure audit totals: 29,099 literal block calls, 28,544 unique coordinates, 537 repeated coordinates, 498 conflicting and 39 identical repeated writes.
-- Runtime placement, Terra 6.6.1 parsing and real cave connection are not yet certified. No build or test run was started.
+- Verified the locator implementation against the exact pinned Terra 6.6.1 commit `016961c19c41c2501737599175937ae40699beb1`: `ADJACENT_PATTERN`, `MATCH_AIR`, `match-all=false` and `{min,max}` offsets are supported. ConfigPack loading, actual cave connection and runtime placement are still not certified. No build or test run was started.
