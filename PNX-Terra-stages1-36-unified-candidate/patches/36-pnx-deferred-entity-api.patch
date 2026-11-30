@@ -61,9 +61,12 @@ diff --git a/src/main/java/org/powernukkitx/entity/Entity.java b/src/main/java/o
  
 +    /** Register in the chunk save set without exposing the entity to Level ticking or clients. */
 +    public final boolean registerForGenerationSave() {
-+        if (this.closed || !this.generationActivationPending || this.generationRegisteredForSave) return false;
-+        this.generationRegisteredForSave = true;
++        if (this.closed || !this.generationActivationPending) return false;
++        if (this.generationRegisteredForSave) return true;
++        // Publish the flag only after the chunk accepted the entity. If registration throws,
++        // the transaction can retry this idempotent UUID-keyed chunk insertion.
 +        this.chunk.addEntity(this);
++        this.generationRegisteredForSave = true;
 +        return true;
 +    }
 +
