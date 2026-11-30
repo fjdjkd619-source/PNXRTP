@@ -204,12 +204,24 @@ public class PNXServerWorld implements ServerWorld {
                     return false;
                 }
                 if (!root) {
-                    transaction.parent.staged.merge(transaction.staged);
-                    for (BlockEntityIntent intent : transaction.blockEntities) {
-                        recordBlockEntityIntent(transaction.parent, intent);
+                    try {
+                        transaction.parent.staged.merge(transaction.staged);
+                        for (BlockEntityIntent intent : transaction.blockEntities) {
+                            recordBlockEntityIntent(transaction.parent, intent);
+                        }
+                        transaction.parent.physics.addAll(transaction.physics);
+                        transaction.parent.entitySpawns.addAll(transaction.entitySpawns);
+                    } catch (RuntimeException | Error nestedMergeFailure) {
+                        // A nested merge mutates several parent collections. If any step fails,
+                        // poison the shared root guard so partially merged child state can never
+                        // be committed by the parent scope.
+                        try {
+                            transaction.guard.abort();
+                        } catch (RuntimeException | Error guardFailure) {
+                            nestedMergeFailure.addSuppressed(guardFailure);
+                        }
+                        throw nestedMergeFailure;
                     }
-                    transaction.parent.physics.addAll(transaction.physics);
-                    transaction.parent.entitySpawns.addAll(transaction.entitySpawns);
                     finish();
                     return true;
                 }
