@@ -372,7 +372,7 @@ def loop_contexts(source: str, inherited: dict[str, Interval]):
                 raise AnalysisError(f"loop {name} has no statically known predeclared counter")
         else:
             start = eval_expr(start_s, env)
-        end, step = eval_expr(end_s, env)
+        end, step = eval_expr(end_s, env), eval_expr(step_s, env)
         if step.low != step.high:
             raise AnalysisError(f"loop {name} has non-constant step")
         delta = step.low * (1 if sign == "+" else -1)
