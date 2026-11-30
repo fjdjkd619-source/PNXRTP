@@ -30,6 +30,13 @@ PACK="$ROOT/terra/packs/OVERWORLD/pack.yml"
   exit 1
 }
 
+shopt -s nullglob
+for stray_terra_jar in "$ROOT"/plugins/Terra-common-*.jar "$ROOT"/plugins/terra-common-*.jar; do
+  echo "Do not install Terra-common as a PNX plugin: $stray_terra_jar. Only PNX-Terra-1.0.0.jar belongs in plugins/." >&2
+  exit 1
+done
+shopt -u nullglob
+
 # Reject the wrong shaded Terra artifact and mismatched ConfigPack before touching world config.
 python3 - "$PLUGIN" "$PACK" <<'PY'
 import re
