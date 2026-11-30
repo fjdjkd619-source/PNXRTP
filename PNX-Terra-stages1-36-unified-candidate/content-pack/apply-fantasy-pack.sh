@@ -206,9 +206,11 @@ for bucket in ("temperate-hot-dry-highlands", "temperate-warm-dry-highlands"):
     add_to_bucket(bucket, "ANCIENT_HIGHLANDS_MEDITERRANEAN")
     add_to_bucket(bucket, "FANTASY_CANYONLANDS")
 
-# Enchanted groves are lowland/forest biomes, not highland placements.
-for bucket in ("temperate-hot", "temperate-warm", "temperate-cold"):
+# Open plains belong in Terra's explicit flat-elevation buckets. Groves
+# occupy the ordinary temperate lowland buckets and retain their forest profile.
+for bucket in ("temperate-hot-flat", "temperate-warm-flat", "temperate-cold-flat"):
     add_to_bucket(bucket, "FANTASY_WHISPERING_PLAINS")
+for bucket in ("temperate-hot", "temperate-warm", "temperate-cold"):
     add_to_bucket(bucket, "ENCHANTED_GROVE")
     add_to_bucket(bucket, "ENCHANTED_GROVE_SUBTROPICAL")
 
