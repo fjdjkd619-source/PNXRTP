@@ -1,6 +1,6 @@
 {
   "pack_id": "pnx-terra-fantasy-overlay",
-  "version": "0.9.13",
+  "version": "0.9.14",
   "base_pack": "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681",
   "terra_runtime": "6.6.1",
   "features": [
@@ -50,7 +50,7 @@
     "FANTASY_DEEPSLATE_ABYSS"
   ],
   "structure_scope": "All thirteen overlay structures have expanded literal TerraScript geometry; nine surface discovery roots are wired across every concrete land biome, while cave-only landmarks remain scoped to underground biome variants. Runtime placement is not yet certified.",
-  "features_note": "Biome-scoped fantasy features use moderated padded-grid spacing; floating-island placement ceiling is defined by the overlay at Y=280. The village hamlet includes four three-block-wide gravel approach roads extending to 30 blocks from its center. The installer now verifies byte-identical copies of all 13 feature definitions, 13 structure scripts and 12 biome files by SHA-256 after migration.",
+  "features_note": "Surface and underground PADDED_GRID placement spacing has been tuned for more frequent discovery while preserving deliberately rare ancient-city districts; Stage 50 now validates exact width/padding pairs. Floating-island placement ceiling remains Y=280. The village hamlet includes four three-block-wide gravel approach roads extending to 30 blocks from its center. The installer verifies byte-identical copies of all 13 feature definitions, 13 structure scripts and 12 biome files by SHA-256 after migration.",
   "continental_model": {
     "continental_scale": 2,
     "continental_offset": 0.35,
