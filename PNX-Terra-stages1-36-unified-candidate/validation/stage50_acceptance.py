@@ -620,7 +620,9 @@ def main() -> None:
                     for y in range(-1, -7, -1)
                     for z in range(-1, 2)
                 }
-                require(not (doorway_cells & placed_coordinates),
+                require(all(cell not in placed_coordinates
+                            or final_block_by_coordinate.get(cell) == "minecraft:air"
+                            for cell in doorway_cells),
                         f"fantasy_underground_catacombs: chamber connector at x={doorway_x} is obstructed")
                 partition_wall_cells = {
                     (doorway_x, y, z)
