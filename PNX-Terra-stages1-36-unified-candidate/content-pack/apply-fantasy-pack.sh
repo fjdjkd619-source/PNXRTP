@@ -429,4 +429,17 @@ for biome in expected:
         raise SystemExit(f"Fantasy biome missing from climate distribution: {biome}")
 print("Six climate-specific biome definitions, environment parents and distribution entries validated")
 PY
+# Waterfall activation is deliberately limited to highland biomes with calcite
+# cliff palettes; fail closed if either stage or the locator substrate is lost.
+for biome in "$CRYSTAL_BIOME" "$ANCIENT_BIOME" "$CRYSTAL_MED_BIOME" "$ANCIENT_MED_BIOME"; do
+  grep -Fq -- "- TRAVERTINE_WATER" "$biome" || {
+    echo "Missing TRAVERTINE_WATER preprocessor in $biome" >&2; exit 1;
+  }
+  grep -Fq -- "- TRAVERTINE_WATERFALLS" "$biome" || {
+    echo "Missing TRAVERTINE_WATERFALLS postprocessor in $biome" >&2; exit 1;
+  }
+  grep -Fq -- "BLOCK:minecraft:calcite" "$biome" || {
+    echo "Waterfall biome has no calcite cliff palette: $biome" >&2; exit 1;
+  }
+done
 echo "R5 ConfigPack terrain overlay and biome-scoped fantasy features applied."
