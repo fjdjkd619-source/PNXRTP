@@ -489,6 +489,25 @@ def main() -> None:
         require(literal_bounds == EXPECTED_FANTASY_BOUNDS[structure_id],
                 f"{structure_id}: literal script geometry {literal_bounds} differs from approved bounds "
                 f"{EXPECTED_FANTASY_BOUNDS[structure_id]}")
+        if structure_id == "fantasy_village":
+            gravel_cells = {
+                tuple(int(value) for value in match.groups())
+                for match in re.finditer(
+                    r'\bblock\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*"minecraft:gravel"\s*\)',
+                    script_text,
+                )
+            }
+            expected_road_cells = {
+                (x, 0, z)
+                for x in (*range(20, 31), *range(-30, -19))
+                for z in range(-1, 2)
+            } | {
+                (x, 0, z)
+                for z in (*range(20, 31), *range(-30, -19))
+                for x in range(-1, 2)
+            }
+            require(expected_road_cells.issubset(gravel_cells),
+                    "fantasy_village: four continuous three-wide gravel approach roads are incomplete")
         checks.append({
             "feature": feature_id,
             "structure": structure_id,
