@@ -97,6 +97,12 @@ def main() -> None:
         require("FANTASY_VILLAGES" in structure_features,
                 f"{biome_id}: medieval village feature is not wired into the biome")
 
+    for biome_id in ("ANCIENT_HIGHLANDS", "ANCIENT_HIGHLANDS_MEDITERRANEAN"):
+        biome_data = yaml.safe_load((config / EXPECTED_BIOMES[biome_id]).read_text(encoding="utf-8")) or {}
+        structure_features = biome_data.get("features", {}).get("structures", [])
+        require("FANTASY_ANCIENT_CITIES" in structure_features,
+                f"{biome_id}: ancient city feature is not wired into the biome")
+
     script_records = {
         item.get("id"): item for item in inventory.get("scripts", [])
     }
