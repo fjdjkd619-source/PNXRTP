@@ -179,3 +179,7 @@ The catacomb connectivity gate now verifies both sides of the intended topology:
 ## Structure overlap acceptance
 
 Stage 50 now groups literal block placements by coordinate and checks exact approved overlap profiles. Only ancient city, lake, catacombs and village have known layered writes; the remaining nine structures must have zero duplicate coordinates. The check reports unique coordinates, repeated coordinates, conflicting block IDs and identical repeated writes. Overlays are documented as intentional and their runtime execution order remains subject to later smoke testing.
+
+## Road final-write acceptance
+
+The Stage 50 road checks now validate the final literal block ID at every required approach-road coordinate. All 216 ancient-city cells and 132 village cells must end as gravel; an appended structure detail that overwrites a road will fail acceptance. Static read-back confirms the current scripts satisfy these counts.
