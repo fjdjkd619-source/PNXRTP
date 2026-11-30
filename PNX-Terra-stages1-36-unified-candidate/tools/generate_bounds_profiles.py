@@ -599,13 +599,22 @@ def load_yaml_definitions(inventory, source_root: Path):
 
     definitions = {}
     errors = {}
+    ambiguous_ids = set()
     for item in inventory.get("structure_definitions", []):
         sid, rel = item.get("id"), item.get("path")
         if not sid or not rel:
             continue
+        key = sid.casefold()
+        if key in ambiguous_ids:
+            continue
+        if key in definitions:
+            definitions.pop(key, None)
+            errors[key] = "ambiguous case-insensitive YAML structure ID"
+            ambiguous_ids.add(key)
+            continue
         path = source_root / rel
         if not path.is_file():
-            errors[sid.casefold()] = f"missing YAML source: {rel}"
+            errors[key] = f"missing YAML source: {rel}"
             continue
         try:
             data = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -613,9 +622,9 @@ def load_yaml_definitions(inventory, source_root: Path):
                 data = {}
             if not isinstance(data, dict):
                 raise AnalysisError("YAML root must be a mapping")
-            definitions[sid.casefold()] = (data, path)
+            definitions[key] = (data, path)
         except Exception as exc:
-            errors[sid.casefold()] = f"invalid YAML: {exc}"
+            errors[key] = f"invalid YAML: {exc}"
 
     return definitions, errors
 
