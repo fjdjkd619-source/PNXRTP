@@ -79,3 +79,7 @@ catacomb chains and all four watchtower chains.
 ## Ancient-city regional connections
 
 The ancient-city script now adds four continuous three-block-wide gravel approach roads from the city edge to local coordinate ±32. Stage 50 independently checks all 216 required road cells and the expanded literal bounds. These are local structure approaches, not a world-scale road graph; connection between separate settlements remains future work. The updated aggregate is 28,196 literal block placements across thirteen scripts. No TerraScript parser or runtime placement test has been run.
+
+## Underground catacomb chamber connectivity
+
+The three-chamber catacomb geometry contains two three-block-wide doorways at local X = -5 and X = +5. A static coordinate audit confirmed that each doorway is unobstructed across Z = -1..1 and Y = -1..-6 (18 air-space cells per doorway). Stage 50 now fails if any explicit block placement occupies either doorway volume. This verifies the authored structure's internal chamber connections only; it does not prove that the structure is placed in a suitable cave or that TerraScript executes the placements correctly.
