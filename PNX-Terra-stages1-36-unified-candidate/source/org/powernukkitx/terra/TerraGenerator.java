@@ -261,7 +261,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
             chunkGenerator.generateChunkData(new PNXProtoChunk(chunk),worldProperties,biomeProvider,chunkX,chunkZ);
             sampleGeneratedTerrainColumns(chunk);
             final int minHeight=level.getMinHeight(),maxHeight=level.getMaxHeight();
-            for(int x=0;x<16;x++)for(int y=minHeight;y<maxHeight;y++)for(int z=0;z<16;z++)
+            for(int x=0;x<16;x++)for(int y=minHeight;y<=maxHeight;y++)for(int z=0;z<16;z++)
                 chunk.setBiomeId(x,y,z,(Integer)biomeProvider.getBiome(chunkX*16+x,y,chunkZ*16+z,level.getSeed()).getPlatformBiome().getHandle());
         }
         @Override public String name(){return "terra_terrain";}
