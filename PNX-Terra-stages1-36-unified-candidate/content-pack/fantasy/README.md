@@ -18,13 +18,13 @@ Additive overlay for the pinned TerraOverworldConfig revision:
 - Long stone bridges with parapets, lanterns and multiple support piers.
 - Large underground halls with a central nave, side aisles, pillars, crystal alcoves and a pool.
 
-Three additional fantasy biome definitions are registered in the temperate climate/elevation distribution: Crystal Highlands, Enchanted Grove and Ancient Highlands. Crystal Highlands now uses Terra's peaked EQ_MOUNTAINS sampler; Ancient Highlands uses the rugged EQ_ROCKY sampler; Enchanted Grove uses EQ_MULTI_TERRACED_LAND. All three retain the pinned pack's land carving, cave and USE_RIVER integration. The base biome's underground-water lake/stream preprocessors remain inherited, so the fantasy overlay does not replace or bypass the core hydrology pipeline.
+Six fantasy biome definitions now cover three pinned temperate environment families: the original oceanic Crystal Highlands, Ancient Highlands and Enchanted Grove; Mediterranean variants of both highland biomes for the dry temperate highland climate buckets; and a subtropical-humid Enchanted Grove for temperate lowland buckets. Each variant inherits the matching upstream environment profile while preserving its intended terrain sampler (EQ_MOUNTAINS, EQ_ROCKY or EQ_MULTI_TERRACED_LAND). All retain land carving, cave and USE_RIVER integration. The base biome's underground-water lake/stream preprocessors remain inherited, so the fantasy overlay does not replace or bypass the core hydrology pipeline.
 
 Every overlay structure is authored with literal block coordinates so its placement envelope can be statically analyzed. The bounds generator must still prove each profile and the pinned PNX registry audit must confirm every block identifier before runtime enablement.
 
 ## Apply
 
-Run `content-pack/apply-fantasy-pack.sh --terra-config PATH` from the candidate checkout. It copies feature, structure and biome assets into the pinned ConfigPack, registers the nine features in the abstract base biome stages, and inserts the three new biomes into climate distribution. The operation is designed to be idempotent.
+Run `content-pack/apply-fantasy-pack.sh --terra-config PATH` from the candidate checkout. It copies feature, structure and biome assets into the pinned ConfigPack, registers nine fantasy features only in their intended biome feature stages, and inserts all six biome definitions into climate distribution. The operation is designed to be idempotent. Climate-specific variants are installed under the matching oceanic, mediterranean and subtropical_humid directories.
 
 ## Remaining Stage 49 content
 
