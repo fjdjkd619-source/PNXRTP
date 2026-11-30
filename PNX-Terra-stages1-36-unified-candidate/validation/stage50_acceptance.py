@@ -305,6 +305,8 @@ def main() -> None:
         adjacent_pattern = adjacent_locator.get("pattern", {})
         require(adjacent_pattern.get("type") == "MATCH_AIR",
                 f"{feature_file}: adjacent cave locator must match air")
+        require(adjacent_locator.get("match-all", False) is False,
+                f"{feature_file}: at least one cardinal cave-air neighbor must be sufficient")
         expected_adjacent_ranges = {
             "underground_catacombs.yml": (-5, -2),
             "underground_halls.yml": (-3, 0),
