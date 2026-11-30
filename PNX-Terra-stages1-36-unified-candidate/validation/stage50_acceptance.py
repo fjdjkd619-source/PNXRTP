@@ -583,6 +583,16 @@ def main() -> None:
         require(literal_bounds == EXPECTED_FANTASY_BOUNDS[structure_id],
                 f"{structure_id}: literal script geometry {literal_bounds} differs from approved bounds "
                 f"{EXPECTED_FANTASY_BOUNDS[structure_id]}")
+        if structure_id == "fantasy_homestead":
+            lantern_cells = {
+                (-2, 5, -2), (2, 5, -2), (-2, 5, 2), (2, 5, 2),
+            }
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:lantern"
+                        for cell in lantern_cells),
+                    "fantasy_homestead: all four interior lanterns must remain present")
+            require(all(final_block_by_coordinate.get((x, y + 1, z)) == "minecraft:spruce_planks"
+                        for x, y, z in lantern_cells),
+                    "fantasy_homestead: each interior lantern must remain suspended beneath the spruce ceiling")
         if structure_id == "fantasy_ancient_city":
             gravel_cells = {
                 tuple(int(value) for value in match.groups())
