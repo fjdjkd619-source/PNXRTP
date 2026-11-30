@@ -191,3 +191,7 @@ Stage 50 validates the two side-chamber doorways in `fantasy_underground_crypt.t
 ## Underground external-access portals
 
 Catacombs, underground halls and crypts now each have two opposing 3×3 openings in their north/south perimeter walls. Stage 50 validates the 54 final air-block writes. These are potential cave-facing entries, not a proof of connection to natural cave air; the placement locator must be enhanced or a runtime connectivity test added before external access can be certified.
+
+## Four-way underground cave connections
+
+Catacombs, underground halls and crypts now have four cardinal three-wide entrances joined by carved corridor crosses. Their feature locators additionally require `ADJACENT_PATTERN` to find natural air in at least one cardinal neighboring column across the exact corridor height. Stage 50 checks all corridor coordinates after final block-write ordering and checks each feature's adjacent-air locator configuration. The crypt uses two-high corridors to preserve the internal doorway lintels. Static audit totals are now 29,099 block calls / 28,544 unique coordinates / 537 repeated coordinates (498 conflicting, 39 identical). This is not a substitute for Terra 6.6.1 runtime placement and cave-connectivity tests.
