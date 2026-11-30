@@ -49,7 +49,7 @@
     "FANTASY_MOSS_GROTTO",
     "FANTASY_DEEPSLATE_ABYSS"
   ],
-  "structure_scope": "All thirteen overlay structures have expanded literal TerraScript geometry; eight surface discovery roots are wired across every concrete land biome, while cave-only landmarks remain scoped to underground biome variants. Runtime placement is not yet certified.",
+  "structure_scope": "All thirteen overlay structures have expanded literal TerraScript geometry; nine surface discovery roots are wired across every concrete land biome, while cave-only landmarks remain scoped to underground biome variants. Runtime placement is not yet certified.",
   "features_note": "Biome-scoped fantasy features use moderated padded-grid spacing; floating-island placement ceiling is defined by the overlay at Y=280.",
   "continental_model": {
     "continental_scale": 2,
