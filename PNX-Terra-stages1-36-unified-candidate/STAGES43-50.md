@@ -1,6 +1,6 @@
 # Stages 43–50 — completion plan for R15
 
-**Current source state (2026-11-30):** R15 contains the Stage 1–48 source overlays, a migrated Terra 6.6.1 fantasy ConfigPack installer, and a Stage 50 acceptance harness. The fantasy manifest is v0.9.12 with thirteen feature roots/structures and twelve biome definitions. Recent source additions include rolling plains, eroded valleys and canyonlands terrain variants; rivers, waterfall processors and stepped ponds; native lush-cave ecology; ceiling-anchored crypts/halls/catacombs; hamlets and ancient city/temple districts. These are configuration/source changes, not runtime-certified generation.
+**Current source state (2026-11-30):** R15 contains the Stage 1–48 source overlays, a migrated Terra 6.6.1 fantasy ConfigPack installer, and a Stage 50 acceptance harness. The fantasy manifest is v0.9.14 with thirteen feature roots/structures and twelve biome definitions. Recent source additions include rolling plains, eroded valleys and canyonlands terrain variants; rivers, waterfall processors and stepped ponds; native lush-cave ecology; ceiling-anchored crypts/halls/catacombs; hamlets and ancient city/temple districts. These are configuration/source changes, not runtime-certified generation.
 
 The latest recorded structure inventory before the catacomb, village, ancient-city and lake additions reported 231 unique feature roots before the four new fantasy roots: 44 static profiles and 187 finite runtime-bounded profiles, with no enabled root assigned deny-all. That inventory must be regenerated after the four new roots are added; no updated inventory, bounds catalog, Stage 50 acceptance run, build, JAR, or runtime smoke is claimed here.
 
@@ -161,3 +161,7 @@ Acceptance: the exact source commit passes compile and Stage 50 tests; all requi
 - The first final packaging pass is compile/package only: Gradle receives -x test for Terra, PNX and the adapter.
 - After a successful complete JAR and manifest exist: enable the test workflows, run the full suite, fix failures, rebuild and publish only the artifact that corresponds to the tested commit.
 - A successful patch-application check or core-only compile is not a release certification.
+
+## R15 discovery-density pass — 2026-11-30
+
+Terra 6.6.1 source confirms `PADDED_GRID` uses a deterministic cell width of `width + padding` and chooses one point within the configured width. Ten feature layouts were tuned to make structures easier to discover during normal exploration while keeping ancient cities deliberately rare. Stage 50 now verifies exact width/padding pairs for all thirteen feature distributors. This changes opportunity density only; it does not prove a feature successfully places on terrain, nor does it replace runtime sampling.
