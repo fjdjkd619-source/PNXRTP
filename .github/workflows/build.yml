@@ -3,9 +3,7 @@ name: R15 full Gradle build and JAR artifacts
 # overlay, then boots the packaged executable PNX shadow JAR for runtime smoke.
 
 on:
-  push:
-    branches:
-      - R15
+  # Keep Gradle builds manual until the Stage 49 content threshold is reached.
   workflow_dispatch:
 
 concurrency:
