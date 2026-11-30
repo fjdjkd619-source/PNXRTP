@@ -70,9 +70,9 @@ def main() -> None:
     colors_text = (config / "biomes" / "colors.yml").read_text(encoding="utf-8")
     climate_text = (config / "biome-distribution" / "stages" / "set_biomes_in_climates.yml").read_text(encoding="utf-8")
     for biome_id in EXPECTED_BIOMES:
-        require(re.search(rf"(?m)^{biome_id}:\\s*0x[0-9a-fA-F]+$", colors_text) is not None,
+        require(re.search(rf"(?m)^{biome_id}:\s*0x[0-9a-fA-F]+$", colors_text) is not None,
                 f"{biome_id}: color palette entry missing")
-        require(re.search(rf"(?m)^\\s+- {biome_id}: 1$", climate_text) is not None,
+        require(re.search(rf"(?m)^\s+- {biome_id}: 1$", climate_text) is not None,
                 f"{biome_id}: climate distribution entry missing")
 
     feature_records = {
