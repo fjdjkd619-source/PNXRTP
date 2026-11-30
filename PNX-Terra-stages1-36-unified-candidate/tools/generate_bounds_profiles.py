@@ -378,7 +378,7 @@ def count_for_headers(source: str) -> int:
         if quote is not None:
             if char == quote and not escaped:
                 quote = None
-            if char == "\\\\" and not escaped:
+            if char == "\\" and not escaped:
                 escaped = True
             else:
                 escaped = False
