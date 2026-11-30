@@ -196,3 +196,7 @@ Superseded: the original north/south-only portals were replaced by four-directio
 ## Four-way underground cave connections
 
 Catacombs, underground halls and crypts now have four cardinal three-wide entrances joined by carved corridor crosses. Their feature locators additionally require `ADJACENT_PATTERN` to find natural air in at least one cardinal neighboring column across the exact corridor height. Stage 50 checks all corridor coordinates after final block-write ordering and checks each feature's adjacent-air locator configuration. The crypt uses two-high corridors to preserve the internal doorway lintels. Static audit totals are now 29,099 block calls / 28,544 unique coordinates / 537 repeated coordinates (498 conflicting, 39 identical). This is not a substitute for Terra 6.6.1 runtime placement and cave-connectivity tests.
+
+## Surface structure footing suitability
+
+Seven surface structure features now require support in all four cardinal neighboring columns at the surface anchor elevation: villages, castle keeps, homesteads, ancient cities, ancient sanctuaries, ruined watchtowers and lakes. Their `AND` locator intersects `SURFACE` with `ADJACENT_PATTERN` (`match-all: true`, `MATCH_SOLID`, offset -1). Terra 6.6.1's pinned implementation checks all four neighboring columns in this mode. Stage 50 asserts this exact configuration and its shared search range. This prevents isolated/unsupported edge anchors but does not prove that the entire footprint is flat or fully supported; runtime fit and placement frequency remain open.
