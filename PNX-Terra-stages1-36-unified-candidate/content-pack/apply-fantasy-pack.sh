@@ -378,4 +378,37 @@ if grep -Eq '^    - FANTASY_' "$TERRA_CONFIG/biomes/abstract/base.yml"; then
   exit 1
 fi
 [[ -s "$TERRA_CONFIG/R5-OVERLAY-APPLIED.txt" ]] || { echo "R5 overlay marker missing" >&2; exit 1; }
+# Validate that every installed climate variant has one YAML feature mapping
+# and inherits the intended upstream temperature/rainfall environment.
+python3 - "$CRYSTAL_BIOME" "$ANCIENT_BIOME" "$GROVE_BIOME" \
+  "$CRYSTAL_MED_BIOME" "$ANCIENT_MED_BIOME" "$GROVE_SUBTROPICAL_BIOME" \
+  "$TERRA_CONFIG/biome-distribution/stages/set_biomes_in_climates.yml" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+expected = {
+    "CRYSTAL_HIGHLANDS": "ENVIRONMENT_LAND_TEMPERATE_OCEANIC",
+    "ANCIENT_HIGHLANDS": "ENVIRONMENT_LAND_TEMPERATE_OCEANIC",
+    "ENCHANTED_GROVE": "ENVIRONMENT_LAND_TEMPERATE_OCEANIC",
+    "CRYSTAL_HIGHLANDS_MEDITERRANEAN": "ENVIRONMENT_LAND_TEMPERATE_MEDITERRANEAN",
+    "ANCIENT_HIGHLANDS_MEDITERRANEAN": "ENVIRONMENT_LAND_TEMPERATE_MEDITERRANEAN",
+    "ENCHANTED_GROVE_SUBTROPICAL": "ENVIRONMENT_LAND_TEMPERATE_SUBTROPICAL_HUMID",
+}
+for raw_path in sys.argv[1:7]:
+    path = Path(raw_path)
+    text = path.read_text(encoding="utf-8")
+    ids = re.findall(r"(?m)^id:\\s*([A-Z0-9_]+)\\s*$", text)
+    if len(ids) != 1 or ids[0] not in expected:
+        raise SystemExit(f"Unexpected or duplicate fantasy biome ID in {path}: {ids}")
+    if len(re.findall(r"(?m)^features:\\s*$", text)) != 1:
+        raise SystemExit(f"Biome must contain exactly one top-level features mapping: {path}")
+    if not re.search(rf"(?m)^  - {re.escape(expected[ids[0]])}\\s*$", text):
+        raise SystemExit(f"Biome {ids[0]} does not inherit {expected[ids[0]}")
+distribution = Path(sys.argv[7]).read_text(encoding="utf-8")
+for biome in expected:
+    if not re.search(rf"(?m)^        - {re.escape(biome)}:\\s*1\\s*$", distribution):
+        raise SystemExit(f"Fantasy biome missing from climate distribution: {biome}")
+print("Six climate-specific biome definitions, environment parents and distribution entries validated")
+PY
 echo "R5 ConfigPack terrain overlay and biome-scoped fantasy features applied."
