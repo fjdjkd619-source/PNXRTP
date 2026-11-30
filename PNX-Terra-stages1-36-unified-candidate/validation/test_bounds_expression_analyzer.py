@@ -57,6 +57,25 @@ structure(2, 0, -1, leafTarget, "NONE");
         self.assertEqual(profile.writes.z, analyzer.Interval(0, 2))
         self.assertIn("leaf_piece", profile.dependencies)
 
+    def test_nested_script_lookup_is_case_insensitive(self):
+        root_source = """
+block(0, 0, 0, "minecraft:stone");
+structure(1, 0, 0, "LEAF_PIECE", "NONE");
+"""
+        leaf_source = 'block(1, 2, 3, "minecraft:oak_log");'
+        with tempfile.TemporaryDirectory() as directory:
+            root_path = Path(directory) / "root.tesf"
+            leaf_path = Path(directory) / "leaf_piece.tesf"
+            root_path.write_text(root_source, encoding="utf-8")
+            leaf_path.write_text(leaf_source, encoding="utf-8")
+            profile = analyzer.static_script(
+                "ROOT", {"root": root_path, "leaf_piece": leaf_path}
+            )
+        self.assertEqual(profile.writes.x, analyzer.Interval(0, 2))
+        self.assertEqual(profile.writes.y, analyzer.Interval(0, 2))
+        self.assertEqual(profile.writes.z, analyzer.Interval(0, 3))
+        self.assertIn("leaf_piece", profile.dependencies)
+
     def test_inherited_terra_ore_bounds(self):
         definitions = {
             "ABSTRACT_DEPOSIT": ({
