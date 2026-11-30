@@ -593,7 +593,7 @@ def main() -> None:
                 f"{EXPECTED_FANTASY_BOUNDS[structure_id]}")
         if structure_id == "fantasy_ruined_watchtower":
             ladder_cells = {(-4, y, 1) for y in range(1, 19)}
-            require(all(final_block_by_coordinate.get(cell) == "minecraft:ladder[facing_direction=5]"
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:ladder[waterlogged=false,facing=east]"
                         for cell in ladder_cells),
                     "fantasy_ruined_watchtower: continuous wall-facing ladder must reach the upper parapet")
             require(all(final_block_by_coordinate.get((-5, y, 1))
