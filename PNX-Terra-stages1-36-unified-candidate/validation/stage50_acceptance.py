@@ -117,6 +117,7 @@ def main() -> None:
     # temperate fantasy biomes. The overlay injects sparse medieval structures
     # into all concrete land biomes across climates.
     worldwide_land_features = (
+        "FANTASY_FLOATING_ISLANDS",
         "FANTASY_RUINED_WATCHTOWERS",
         "FANTASY_CASTLE_KEEPS",
         "FANTASY_ANCIENT_SANCTUARIES",
