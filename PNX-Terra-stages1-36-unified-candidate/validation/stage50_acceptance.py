@@ -145,6 +145,8 @@ def main() -> None:
     require("USE_RIVER" in valleys_data.get("tags", []),
             "FANTASY_WHISPERING_VALLEYS: river integration tag missing")
     valleys_features = valleys_data.get("features", {})
+    require("TRAVERTINE_WATER" in valleys_features.get("preprocessors", []),
+            "FANTASY_WHISPERING_VALLEYS: waterfall water preprocessor missing")
     require("TRAVERTINE_WATERFALLS" in valleys_features.get("postprocessors", []),
             "FANTASY_WHISPERING_VALLEYS: waterfall postprocessor missing")
     for feature_id in ("FANTASY_LAKES", "FANTASY_VILLAGES", "FANTASY_WATER_BRIDGES", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_ANCIENT_SANCTUARIES"):
