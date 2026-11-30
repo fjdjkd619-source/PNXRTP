@@ -33,6 +33,7 @@ EXPECTED_BIOMES = {
     "ENCHANTED_GROVE_SUBTROPICAL": "biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml",
     "FANTASY_CRYSTAL_CAVES": "biomes/cave/fantasy/fantasy_crystal_caves.yml",
     "FANTASY_CANYONLANDS": "biomes/land/temperate/mediterranean/fantasy/fantasy_canyonlands.yml",
+    "FANTASY_WHISPERING_PLAINS": "biomes/land/temperate/oceanic/fantasy/whispering_plains.yml",
 }
 EXPECTED_SURFACE_BIOMES = set(EXPECTED_BIOMES) - {"FANTASY_CRYSTAL_CAVES"}
 CAVE_LANDMARK_FEATURES = {
@@ -104,6 +105,14 @@ def main() -> None:
         structure_features = biome_data.get("features", {}).get("structures", [])
         require("FANTASY_LAKES" in structure_features,
                 f"{biome_id}: natural lake feature is not wired into the biome")
+
+    plains_data = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_WHISPERING_PLAINS"]).read_text(encoding="utf-8")) or {}
+    require("EQ_FLAT_BUMPY" in plains_data.get("extends", []),
+            "FANTASY_WHISPERING_PLAINS: pinned EQ_FLAT_BUMPY terrain inheritance missing")
+    plains_structures = plains_data.get("features", {}).get("structures", [])
+    for feature_id in ("FANTASY_LAKES", "FANTASY_VILLAGES", "FANTASY_HOMESTEADS", "FANTASY_WATER_BRIDGES"):
+        require(feature_id in plains_structures,
+                f"FANTASY_WHISPERING_PLAINS: {feature_id} is not wired")
 
     for biome_id in ("ANCIENT_HIGHLANDS", "ANCIENT_HIGHLANDS_MEDITERRANEAN"):
         biome_data = yaml.safe_load((config / EXPECTED_BIOMES[biome_id]).read_text(encoding="utf-8")) or {}
