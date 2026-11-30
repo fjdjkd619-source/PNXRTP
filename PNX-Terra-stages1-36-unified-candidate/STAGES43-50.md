@@ -212,4 +212,4 @@ Stage 50 now validates the complete numeric bounds profile for all 13 fantasy ro
 
 ## Homestead interior lighting
 
-Added four ceiling-supported lanterns to the homestead's main room at local X/Z ±2 and Y=5. Each lantern sits beneath the existing spruce-plank ceiling at Y=6. Stage 50 now checks all four final block writes and their supports. Bounds and duplicate-coordinate counts remain unchanged; static totals increase to 29,103 block calls and 28,548 unique coordinates. This is source-level validation only; actual PNX lighting updates remain unverified.
+Added four floor-supported lanterns to the homestead's main room at local X=±3, Z=±2 and Y=1. Each lantern stands on the existing cobblestone floor at Y=0. Stage 50 now checks all four final block writes and their cobblestone floor supports. Bounds and duplicate-coordinate counts remain unchanged; static totals increase to 29,103 block calls and 28,548 unique coordinates. This is source-level validation only; actual PNX lighting updates remain unverified.
