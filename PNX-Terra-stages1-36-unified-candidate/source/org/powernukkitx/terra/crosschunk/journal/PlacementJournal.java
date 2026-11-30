@@ -495,10 +495,15 @@ public final class PlacementJournal implements AutoCloseable {
                     position += n;
                 }
                 output.force(true);
-                return;
             } catch (FileAlreadyExistsException exists) {
                 collision = new IOException("Evidence file already exists: " + evidence, exists);
+                continue;
             }
+            // The WAL is truncated immediately after this method returns. Persist the
+            // directory entry as well as the evidence bytes so a crash cannot lose the
+            // preserved tail after the original WAL has already been shortened.
+            forceDirectory(path.toAbsolutePath().getParent());
+            return;
         }
         throw new IOException("Unable to create collision-safe torn-tail evidence", collision);
     }
