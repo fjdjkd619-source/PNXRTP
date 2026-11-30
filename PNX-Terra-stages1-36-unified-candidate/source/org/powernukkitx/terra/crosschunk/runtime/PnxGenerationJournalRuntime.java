@@ -27,6 +27,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     private final CrossChunkDependencyScheduler scheduler;
     private final Set<ChunkPos> dependencyPrefetch = ConcurrentHashMap.newKeySet();
     private final ConcurrentHashMap<ChunkPos, ChunkFinalizationCoordinator.Prepared<?>> pendingFinalizations = new ConcurrentHashMap<>();
+    private volatile boolean closed;
 
     private PnxGenerationJournalRuntime(String worldKey, Level level, PlacementJournal journal) {
         this.worldKey=worldKey;this.level=level;this.journal=journal;
@@ -54,7 +55,14 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     public PlacementJournal journal(){return journal;}
     public <T extends ChunkFinalizationCoordinator.ChunkHandle> void putPendingFinalization(
             ChunkPos target, ChunkFinalizationCoordinator.Prepared<T> prepared) {
-        pendingFinalizations.put(target, prepared);
+        Objects.requireNonNull(target, "target");
+        Objects.requireNonNull(prepared, "prepared");
+        if (closed) throw new IllegalStateException("Generation journal runtime is closed");
+        ChunkFinalizationCoordinator.Prepared<?> previous = pendingFinalizations.putIfAbsent(target, prepared);
+        if (previous != null) {
+            throw new IllegalStateException("A finalization is already pending for target " + target
+                    + "; refusing to replace a prepared chunk handle");
+        }
     }
     @SuppressWarnings("unchecked")
     public <T extends ChunkFinalizationCoordinator.ChunkHandle> ChunkFinalizationCoordinator.Prepared<T> takePendingFinalization(ChunkPos target) {
@@ -98,5 +106,16 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8)));}
         catch(NoSuchAlgorithmException impossible){throw new IllegalStateException("SHA-256 unavailable",impossible);}
     }
-    @Override public void close()throws IOException{RuntimeCloseSequence.closeAll(java.util.List.of(scheduler,journal));}
+    @Override public void close()throws IOException{
+        if (closed) return;
+        closed = true;
+        try {
+            RuntimeCloseSequence.closeAll(java.util.List.of(scheduler,journal));
+        } finally {
+            // Prepared handles retain live chunk instances. Do not keep them reachable after
+            // the world runtime is torn down, including when one close operation fails.
+            pendingFinalizations.clear();
+            dependencyPrefetch.clear();
+        }
+    }
 }
