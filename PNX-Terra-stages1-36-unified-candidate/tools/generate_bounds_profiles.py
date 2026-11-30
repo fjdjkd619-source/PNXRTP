@@ -320,16 +320,22 @@ ASSIGNMENT_RE = re.compile(
 def variable_contexts(source: str, inherited: Optional[dict[str, Interval]] = None):
     """Resolve TerraScript numeric declarations and assignments conservatively."""
     env = dict(inherited or {})
-    # Loop headers are handled separately so their initializer/condition/step are
-    # not mistaken for ordinary assignments.
+    unresolved = set()
+    # Loop headers are handled separately so their initializer/condition/step
+    # are not mistaken for ordinary assignments.
     body = re.sub(r"for\s*\([^)]*\)", " ", source, flags=re.S)
     for match in ASSIGNMENT_RE.finditer(body):
         name, expression = match.groups()
+        if name in unresolved:
+            continue
         try:
             value = eval_expr(expression, env)
         except AnalysisError:
-            # Variables depending on loop locals or unsupported conditional syntax
-            # remain unresolved; callers fail closed if a coordinate needs them.
+            # Never retain an earlier, narrower value after an assignment that
+            # cannot be evaluated. The assignment may execute on a conditional
+            # path, so every later coordinate use must fail closed.
+            env.pop(name, None)
+            unresolved.add(name)
             continue
         env[name] = env[name].union(value) if name in env else value
     return env
