@@ -383,6 +383,30 @@ def main() -> None:
         script_path = config / "structures" / "fantasy" / (structure_id + ".tesf")
         require(script_path.is_file(), f"{structure_id}: TerraScript source missing")
         require(script_path.stat().st_size > 0, f"{structure_id}: TerraScript source is empty")
+
+        # Independently recompute the literal geometry envelope. This prevents
+        # a future script edit from silently outgrowing the checked-in bounds
+        # expectations or the generated catalog profile.
+        script_text = script_path.read_text(encoding="utf-8")
+        all_block_calls = len(re.findall(r"\\bblock\\s*\\(", script_text))
+        literal_blocks = re.findall(
+            r"\\bblock\\s*\\(\\s*(-?\\d+)\\s*,\\s*(-?\\d+)\\s*,\\s*(-?\\d+)\\s*,",
+            script_text,
+        )
+        require(all_block_calls > 0 and len(literal_blocks) == all_block_calls,
+                f"{structure_id}: every block() coordinate must remain statically literal for the approved proof")
+        coordinates = [tuple(int(value) for value in match) for match in literal_blocks]
+        literal_bounds = (
+            min(point[0] for point in coordinates),
+            min(point[1] for point in coordinates),
+            min(point[2] for point in coordinates),
+            max(point[0] for point in coordinates),
+            max(point[1] for point in coordinates),
+            max(point[2] for point in coordinates),
+        )
+        require(literal_bounds == EXPECTED_FANTASY_BOUNDS[structure_id],
+                f"{structure_id}: literal script geometry {literal_bounds} differs from approved bounds "
+                f"{EXPECTED_FANTASY_BOUNDS[structure_id]}")
         checks.append({
             "feature": feature_id,
             "structure": structure_id,
