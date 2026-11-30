@@ -596,6 +596,23 @@ def main() -> None:
             "PNXWorldHandle does not invoke the Sponge SNBT sanitizer")
     require("handles/PNXWorldHandle.java" in apply_script.read_text(encoding="utf-8"),
             "PNXWorldHandle compatibility overlay is not installed into the adapter")
+    fantasy_installer = candidate / "content-pack" / "apply-fantasy-pack.sh"
+    require(fantasy_installer.is_file(), "fantasy ConfigPack installer is missing")
+    fantasy_installer_text = fantasy_installer.read_text(encoding="utf-8")
+    require("from hashlib import sha256" in fantasy_installer_text
+            and "byte-identical installation" in fantasy_installer_text
+            and "len(feature_names) != 13" in fantasy_installer_text
+            and "len(structure_names) != 13" in fantasy_installer_text,
+            "fantasy installer must verify all thirteen feature and structure assets by SHA-256")
+    for biome_file in (
+        "crystal_highlands.yml", "enchanted_grove.yml", "ancient_highlands.yml",
+        "whispering_plains.yml", "whispering_valleys.yml",
+        "crystal_highlands_mediterranean.yml", "ancient_highlands_mediterranean.yml",
+        "enchanted_grove_subtropical.yml", "fantasy_canyonlands.yml",
+        "fantasy_crystal_caves.yml", "fantasy_moss_grotto.yml", "fantasy_deepslate_abyss.yml",
+    ):
+        require(f'"{biome_file}"' in fantasy_installer_text,
+                f"fantasy installer SHA-256 manifest is missing biome {biome_file}")
     require(catalog_ids == feature_root_ids,
             f"catalog coverage mismatch: missing={sorted(feature_root_ids-catalog_ids)[:12]}, "
             f"extra={sorted(catalog_ids-feature_root_ids)[:12]}")
