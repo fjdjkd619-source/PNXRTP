@@ -204,7 +204,9 @@ public class PNXServerWorld implements ServerWorld {
                 }
                 if (!root) {
                     transaction.parent.staged.merge(transaction.staged);
-                    transaction.parent.blockEntities.addAll(transaction.blockEntities);
+                    for (BlockEntityIntent intent : transaction.blockEntities) {
+                        recordBlockEntityIntent(transaction.parent, intent);
+                    }
                     transaction.parent.physics.addAll(transaction.physics);
                     transaction.parent.entitySpawns.addAll(transaction.entitySpawns);
                     finish();
@@ -237,12 +239,24 @@ public class PNXServerWorld implements ServerWorld {
                         }
                         PnxPlacementCommitter.commit(transaction.journalTicket, transaction.journalKey,
                                 transaction.staged, transaction.blockEntities, transaction.physics, entityIntents);
-                    } catch (IOException journalFailure) {
-                        diagnostics.publish(GenerationDiagnostic.failure("terra_populate", transaction.featureId,
-                                transaction.structureId, new ChunkPos(anchorChunkX, anchorChunkZ),
-                                transaction.originX, transaction.originY, transaction.originZ, journalFailure));
-                        abort();
-                        throw new IllegalStateException("Failed to durably commit Terra placement", journalFailure);
+                    } catch (IOException | RuntimeException | Error journalFailure) {
+                        try {
+                            diagnostics.publish(GenerationDiagnostic.failure("terra_populate", transaction.featureId,
+                                    transaction.structureId, new ChunkPos(anchorChunkX, anchorChunkZ),
+                                    transaction.originX, transaction.originY, transaction.originZ, journalFailure));
+                        } catch (RuntimeException | Error diagnosticFailure) {
+                            journalFailure.addSuppressed(diagnosticFailure);
+                        }
+                        try {
+                            abort();
+                        } catch (RuntimeException | Error cleanupFailure) {
+                            journalFailure.addSuppressed(cleanupFailure);
+                        }
+                        if (journalFailure instanceof IOException ioFailure) {
+                            throw new IllegalStateException("Failed to durably commit Terra placement", ioFailure);
+                        }
+                        if (journalFailure instanceof RuntimeException runtimeFailure) throw runtimeFailure;
+                        throw (Error) journalFailure;
                     }
                     BlockManager anchorWrites = new BlockManager(level.getLevel());
                     for (Block block : transaction.staged.getBlocks()) {
