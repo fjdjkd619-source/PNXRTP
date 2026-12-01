@@ -53,10 +53,7 @@ final class JournalEventExternalCompactor {
         try (JournalEventSpool deduplicated = new JournalEventSpool(deduplicatedSpoolPath)) {
             buildRuns(source, scratchDirectory, identityRuns, IDENTITY_ORDER);
             mergeDeduplicated(identityRuns, deduplicated);
-            deduplicated.forEach(event -> addToRunBuffer(event, scratchDirectory,
-                    sequenceRuns, SEQUENCE_ORDER));
-            // The previous callback is intentionally not used for unbounded buffering; the
-            // helper below streams each record into bounded sequence runs.
+            buildSequenceRuns(deduplicated, scratchDirectory, sequenceRuns);
             result = new JournalEventSpool(outputAbsolute);
             mergeRuns(sequenceRuns, SEQUENCE_ORDER, result::append);
             return result;
@@ -90,11 +87,15 @@ final class JournalEventExternalCompactor {
         if (!buffer.isEmpty()) flushRun(buffer, directory, runs, order);
     }
 
-    private static void addToRunBuffer(JournalEvent event, Path directory,
-                                       List<Path> runs, Comparator<JournalEvent> order) throws IOException {
-        // This method is not used by the final streaming path; retained to make accidental
-        // unbounded collection impossible if the implementation is extended.
-        throw new IOException("Internal compactor buffering path must use streaming run builder");
+    private static void buildSequenceRuns(JournalEventSpool spool, Path directory,
+                                          List<Path> runs) throws IOException {
+        List<JournalEvent> buffer = new ArrayList<>(RUN_RECORDS);
+        spool.forEach(event -> {
+            buffer.add(event);
+            if (buffer.size() == RUN_RECORDS)
+                flushRun(buffer, directory, runs, SEQUENCE_ORDER);
+        });
+        if (!buffer.isEmpty()) flushRun(buffer, directory, runs, SEQUENCE_ORDER);
     }
 
     private static void flushRun(List<JournalEvent> buffer, Path directory,
@@ -114,11 +115,6 @@ final class JournalEventExternalCompactor {
     }
 
     private static void mergeDeduplicated(List<Path> runs, JournalEventSpool output) throws IOException {
-        final class Holder {
-            private JournalEvent current;
-            private final RunReader reader;
-            Holder(RunReader reader) throws IOException { this.reader = reader; this.current = reader.next(); }
-        }
         List<RunReader> readers = new ArrayList<>();
         PriorityQueue<Holder> queue = new PriorityQueue<>((left, right) ->
                 IDENTITY_ORDER.compare(left.current, right.current));
@@ -127,7 +123,7 @@ final class JournalEventExternalCompactor {
                 RunReader reader = new RunReader(path);
                 readers.add(reader);
                 JournalEvent first = reader.next();
-                if (first != null) queue.add(new HolderWithCurrent(reader, first));
+                if (first != null) queue.add(new Holder(reader, first));
             }
             String currentKey = null;
             JournalEvent latest = null;
@@ -166,10 +162,6 @@ final class JournalEventExternalCompactor {
         }
     }
 
-    private static Holder newHolder(RunReader reader, JournalEvent current) {
-        return new Holder(reader, current);
-    }
-
     private static void mergeRuns(List<Path> runs, Comparator<JournalEvent> order,
                                   JournalCheckpoint.EventConsumer consumer) throws IOException {
         List<RunReader> readers = new ArrayList<>();
@@ -204,11 +196,11 @@ final class JournalEventExternalCompactor {
         if (event instanceof JournalEvent.PlacementCommitted placement)
             return "P|" + placement.record().key().stableId();
         if (event instanceof JournalEvent.AnchorStarted anchor)
-            return "S|" + anchor.worldKey() + "|" + anchor.anchor().x() + "|" + anchor.anchor().z();
+            return "S|" + anchor.worldKey().length() + "|" + anchor.worldKey() + "|" + anchor.anchor().x() + "|" + anchor.anchor().z();
         if (event instanceof JournalEvent.AnchorCompleted anchor)
-            return "C|" + anchor.worldKey() + "|" + anchor.anchor().x() + "|" + anchor.anchor().z();
+            return "C|" + anchor.worldKey().length() + "|" + anchor.worldKey() + "|" + anchor.anchor().x() + "|" + anchor.anchor().z();
         if (event instanceof JournalEvent.ChunkApplied applied)
-            return "A|" + applied.worldKey() + "|" + applied.target().x() + "|" + applied.target().z();
+            return "A|" + applied.worldKey().length() + "|" + applied.worldKey() + "|" + applied.target().x() + "|" + applied.target().z();
         throw new IllegalArgumentException("Unknown journal event type: " + event.getClass().getName());
     }
 
