@@ -802,3 +802,30 @@ Design specification revision: 4fc55768cadd83e7e74efdcecf5325db8ef52be4
 Release gate остаётся BLOCKED до реализации, тестирования, сборки и live-server certification.
 
 КОНЕЦ ДОПОЛНЕНИЯ №9
+
+======================================================================
+ДОПОЛНЕНИЕ №10 — STAGE 51A: BOUNDED-MEMORY CHECKPOINT WRITER
+======================================================================
+
+Дата: 01.12.2026
+Ветка: R16
+Implementation commits:
+- f07c676ab2bb29822c5c4e5961a129e347f0630e — streamed checkpoint writer.
+- 73b84bb6532113d249fea407477881ab6e006393 — 20,000-event regression and temp-file cleanup test.
+
+1. JournalCheckpoint.writeAtomically больше не кодирует весь checkpoint в один byte[]. События последовательно сериализуются в ограниченный по размеру временный payload-файл. Затем payload переносится в файл публикации фиксированным 64 KiB буфером; SHA-256 по-прежнему вычисляется по прежней последовательности header + payload. После записи выполняются force(true), atomic replace и fsync каталога. Версия и wire format checkpoint не изменены.
+
+2. Добавлен тест на round-trip снимка из 20 000 AnchorStarted events, а также проверка, что после публикации в каталоге остаётся только целевой checkpoint-файл.
+
+3. Ограничения, которые пока сохраняются:
+   - Snapshot и PlacementJournal.events по-прежнему удерживают полную историю событий в heap;
+   - чтение checkpoint пока материализует весь файл и список событий;
+   - compactEventHistory всё ещё строит глобальный HashMap и отсортированный список;
+   - authoritative placement/anchor/applied/entity indexes пока остаются in-memory с прежними fail-closed quota.
+   Следовательно, Stage 51A устраняет только дополнительный full-size encoded byte[] при записи checkpoint. Это не disk-backed sharded index и не unlimited-world retention.
+
+4. Push-triggered Java 21 regression validation и полный pinned Gradle build были запущены на R16 commit 73b84bb6532113d249fea407477881ab6e006393. На момент фиксации этого дополнения результаты ещё не подтверждены. Runtime certification не заявлена.
+
+Release gate остаётся BLOCKED до streaming read/replay/compaction, disk-backed authoritative indexes, успешной полной проверки и live PNX runtime certification.
+
+КОНЕЦ ДОПОЛНЕНИЯ №10
