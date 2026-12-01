@@ -94,8 +94,13 @@ def main() -> None:
     if count < args.minimum:
         raise SystemExit(f"JAR contains {count} profiles; need {args.minimum}")
     missing = sorted(roots - set(profiles))
+    extra = sorted(set(profiles) - roots)
     if missing:
         raise SystemExit("JAR catalog omits inventory roots: " + ", ".join(missing[:30]))
+    if extra:
+        raise SystemExit("JAR catalog contains roots absent from post-migration inventory: " + ", ".join(extra[:30]))
+    if count != len(roots):
+        raise SystemExit(f"JAR profile count {count} does not match inventory root count {len(roots)}")
     non_static = sorted(
         root for root in REQUIRED_FANTASY
         if "generated static interval proof" not in profiles.get(root, "").casefold()
@@ -112,7 +117,7 @@ def main() -> None:
         "jar_profile_count": count,
         "fantasy_roots_required": sorted(REQUIRED_FANTASY),
         "fantasy_static_interval_proofs": 13,
-        "placeholder_excluded_by_runtime_profile_count": count > 0,
+        "placeholder_catalog_rejected": True,
         "profiles": sorted(profiles),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
