@@ -2,6 +2,10 @@ package org.powernukkitx.entity.passive;
 
 import org.junit.jupiter.api.Test;
 import org.powernukkitx.item.Item;
+import org.powernukkitx.item.ItemBook;
+import org.powernukkitx.item.ItemBread;
+import org.powernukkitx.item.ItemEmerald;
+import org.powernukkitx.item.ItemEnchantedBook;
 import org.powernukkitx.nbt.tag.CompoundTag;
 import org.powernukkitx.utils.TradeRecipeBuildUtils;
 
@@ -36,7 +40,21 @@ class VillagerTradeRegressionTest {
     }
 
     private static Item item(String id, int count) {
-        return new Item(id, 0, count, null, false);
+        return switch (id) {
+            case "minecraft:emerald" -> new ItemEmerald(0, count);
+            case "minecraft:book" -> {
+                Item value = new ItemBook();
+                value.setCount(count);
+                yield value;
+            }
+            case "minecraft:bread" -> new ItemBread(count);
+            case "minecraft:enchanted_book" -> {
+                Item value = new ItemEnchantedBook();
+                value.setCount(count);
+                yield value;
+            }
+            default -> throw new IllegalArgumentException("Unsupported test item: " + id);
+        };
     }
 
     @Test
