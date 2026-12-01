@@ -265,52 +265,35 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             ensureOpen();
-            // Publish the compacted history, not the pre-compaction event list. Otherwise a
-            // restart after the next WAL append can reload a checkpoint already at the event cap.
-            List<JournalEvent> compactedEvents = compactEventHistory(events);
-            JournalCheckpoint.Snapshot snapshot =
-                    new JournalCheckpoint.Snapshot(nextSequence - 1, compactedEvents);
-            JournalCheckpoint.writeAtomically(checkpointPath, snapshot);
-            try {
-                JournalCompactionMarker.writeAtomically(compactionMarkerPath, snapshot.lastSequence());
-                channel.truncate(0);
-                channel.position(0);
-                channel.force(true);
-                Files.delete(compactionMarkerPath);
-                forceDirectory(path.toAbsolutePath().getParent());
-                events.clear();
-                events.addAll(compactedEvents);
-                checkpointWatermark = snapshot.lastSequence();
-            } catch (IOException | RuntimeException failure) {
-                // Any uncertain marker/rotation outcome requires reopen and recovery before appending.
-                poisoned = true;
-                throw failure;
+            Path scratchDirectory = path.toAbsolutePath().getParent();
+            Path compactedSpoolPath = Files.createTempFile(scratchDirectory,
+                    "pnx-compacted-events-", ".spool");
+            Files.delete(compactedSpoolPath);
+            long watermark = nextSequence - 1;
+            try (JournalEventSpool compacted = JournalEventExternalCompactor.compact(
+                    events, scratchDirectory, compactedSpoolPath)) {
+                // The checkpoint is streamed from the disk-backed compacted output. No global
+                // HashMap or sorted List of the retained event history is built on heap.
+                JournalCheckpoint.writeAtomically(checkpointPath, watermark, compacted);
+                try {
+                    JournalCompactionMarker.writeAtomically(compactionMarkerPath, watermark);
+                    channel.truncate(0);
+                    channel.position(0);
+                    channel.force(true);
+                    Files.delete(compactionMarkerPath);
+                    forceDirectory(path.toAbsolutePath().getParent());
+                    events.clear();
+                    compacted.forEach(events::add);
+                    checkpointWatermark = watermark;
+                } catch (IOException | RuntimeException failure) {
+                    // Any uncertain marker/rotation outcome requires reopen and recovery before appending.
+                    poisoned = true;
+                    throw failure;
+                }
             }
         } finally {
             lock.unlock();
         }
-    }
-
-    private static List<JournalEvent> compactEventHistory(List<JournalEvent> source) {
-        Map<Object, JournalEvent> latest = new HashMap<>();
-        for (JournalEvent event : source) {
-            Object key;
-            if (event instanceof JournalEvent.PlacementCommitted placement) {
-                key = placement.record().key();
-            } else if (event instanceof JournalEvent.AnchorStarted anchor) {
-                key = new AnchorId(anchor.worldKey(), anchor.anchor());
-            } else if (event instanceof JournalEvent.AnchorCompleted anchor) {
-                key = new CompletedAnchorId(anchor.worldKey(), anchor.anchor());
-            } else if (event instanceof JournalEvent.ChunkApplied applied) {
-                key = new ChunkId(applied.worldKey(), applied.target());
-            } else {
-                throw new IllegalStateException("Unknown journal event: " + event.getClass().getName());
-            }
-            latest.put(key, event);
-        }
-        return latest.values().stream()
-                .sorted(Comparator.comparingLong(PlacementJournal::eventSequence))
-                .toList();
     }
 
     public List<JournalEvent> events() {
