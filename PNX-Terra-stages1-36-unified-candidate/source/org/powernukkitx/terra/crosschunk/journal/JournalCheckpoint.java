@@ -335,7 +335,7 @@ public final class JournalCheckpoint {
         }
     }
 
-    private static void writeEvent(DataOutputStream output, JournalEvent event) throws IOException {
+    static void writeEvent(DataOutputStream output, JournalEvent event) throws IOException {
         if (event instanceof JournalEvent.PlacementCommitted placement) {
             output.writeByte(PLACEMENT);
             output.writeLong(placement.sequence());
@@ -364,7 +364,7 @@ public final class JournalCheckpoint {
         }
     }
 
-    private static JournalEvent readEvent(DataInputStream input) throws IOException {
+    static JournalEvent readEvent(DataInputStream input) throws IOException {
         int type = input.readUnsignedByte();
         long sequence = input.readLong();
         if (sequence <= 0) throw new IOException("Invalid checkpoint event sequence");
