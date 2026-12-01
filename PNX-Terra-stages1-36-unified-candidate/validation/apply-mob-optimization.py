@@ -173,6 +173,20 @@ def main() -> None:
     }
 '''
         ),
+        (
+            '''    public void setMaxTradeTier(int maxTradeTier) {
+        this.maxTradeTier = maxTradeTier;
+        this.setDataProperty(ActorDataTypes.MAX_TRADE_TIER, 5);
+        this.nbt.putInt("maxTradeTier", this.tradeTier);
+    }
+''',
+            '''    public void setMaxTradeTier(int maxTradeTier) {
+        this.maxTradeTier = maxTradeTier;
+        this.setDataProperty(ActorDataTypes.MAX_TRADE_TIER, maxTradeTier);
+        this.nbt.putInt("maxTradeTier", maxTradeTier);
+    }
+'''
+        ),
     ])
 
     trade_builder = "src/main/java/org/powernukkitx/utils/TradeRecipeBuildUtils.java"
@@ -298,6 +312,8 @@ def main() -> None:
     checks = {
         villager: [
             "this.setDataProperty(ActorDataTypes.TRADE_EXPERIENCE, tradeExp);",
+            "this.setDataProperty(ActorDataTypes.MAX_TRADE_TIER, maxTradeTier);",
+            'this.nbt.putInt("maxTradeTier", maxTradeTier);',
             "TradeRecipeBuildUtils.RECIPE_MAP.get(netId)",
             "applyProfession();",
             "this.getTradeNetIds().clear();",
