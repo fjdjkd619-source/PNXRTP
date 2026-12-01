@@ -246,7 +246,15 @@ public final class PlacementJournal implements AutoCloseable {
      * The separate compact() method owns the Stage 44 marker-and-truncate protocol.
      */
     public void writeCheckpoint(Path destination) throws IOException {
-        JournalCheckpoint.writeAtomically(destination, checkpointSnapshot());
+        lock.lock();
+        try {
+            ensureOpen();
+            // Serialize the live event list under lock. Avoid checkpointSnapshot() here:
+            // its immutable List.copyOf would duplicate the full retained event history.
+            JournalCheckpoint.writeAtomically(destination, nextSequence - 1, events);
+        } finally {
+            lock.unlock();
+        }
     }
 
     /**
