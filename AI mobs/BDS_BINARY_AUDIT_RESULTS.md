@@ -4123,9 +4123,8 @@
 ## PDB files
 
 ## Targeted strings
-### bedrock_server: 935071 strings, 26842 relevant matches
+### bedrock_server: 935071 strings, 26688 relevant matches
 - The instant upper bound temporal weight factor must be in (0, 1]
-- /mnt/vss/_work/1/s/vcpkg/git/vcpkg/buildtrees/webrtc/src/webrtc-build/webrtc/p2p/base/transport_description_factory.cc
 - DTLS-SRTP enabled; sending DTLS identity request (key type: 
 - construct_stateful_ticket
 - tls_parse_ctos_session_ticket
@@ -4134,7 +4133,6 @@
 - tick begin
 - const char *entt::internal::pretty_function() [Type = RemoveFromAllEntitiesSystem<ActorChunkMoveFlagComponent>]
 - const char *entt::internal::pretty_function() [Type = ActorDiedComponent]
-- trial_chambers/spawner/slow_ranged
 - minecraft:behavior.move_to_land
 - minecraft:behavior.leap_at_target
 - minecraft:behavior.take_block
@@ -4156,8 +4154,6 @@
 - second_spawn_chance
 - spawn_item
 - spawn_chance
-- trading/economy_trades/fisherman_trades.json
-- trading/shepherd_trades.json
 - minecraft:inventory
 - Maximum distance the entity will teleport when chasing a target
 - tickCount
@@ -4250,10 +4246,6 @@
 - commands.setworldspawn.description
 - recipe_construction
 - BedPositionZ
-- textures/entity/npc/npc_8
-- textures/entity/npc/npc_scientist_5
-- textures/entity/npc/npc_scientist_8
-- textures/entity/npc/npc_BusinessMobs_5
 - bind_to_actor
 - behavior.transport_items: At least one of "allowed_items" and "disallowed_items" must be empty
 - Spawn rules for minecraft:world_age_filter need to be put inside a json object - it has to start with an "{" and end with a "}" - using default values
@@ -4283,7 +4275,6 @@
 - minecraft:bedrock
 - "stop_movement" requires an appropriate entity target.
 - animals_spawnable_on
-- minecraft:trial_chambers/spawner/ranged/poison_skeleton
 - tick_delay
 - 					"block_name" : "minecraft:bedrock",
 - furnace_recipe_book
@@ -4316,7 +4307,6 @@
 - const char *entt::internal::pretty_function() [Type = std::__hash_map_iterator<std::__hash_iterator<std::__hash_node<std::__hash_value_type<std::string, SharedTypes::Beta::ActorDefinitions>, void *> *>>]
 - const char *entt::internal::pretty_function() [Type = SharedTypes::Beta::AtomicClientEntity::CompanionBlockAvoidanceComponentDefinition]
 - Local fingerprint does not match identity. Expected: 
-- /mnt/vss/_work/1/s/vcpkg/git/vcpkg/buildtrees/webrtc/src/webrtc-build/webrtc/pc/webrtc_session_description_factory.cc
 - Failed to create identity fingerprint, alg=
 - ticket_appdata
 - asn1_item_embed_new
@@ -4327,10 +4317,6 @@
 - const char *entt::internal::pretty_function() [Type = SkipNormalTickComponent]
 - WeirdnessSpline for {:.2f} jaggedness factor 
 - +child_schedule
-- trial_chambers/spawner/contents/breeze
-- bastion/treasure/brains/center_brain
-- bastion/mobs/crossbow_piglin
-- bastion/mobs/melee_piglin
 - const char *entt::internal::pretty_function() [Type = GoalSelectorComponent]
 - minecraft:behavior.stroll_towards_village
 - minecraft:behavior.random_stroll
@@ -4341,7 +4327,6 @@
 - minecraft:behavior.sonic_boom
 - Can't use DragonHoldingPatternGoal unless Mob is an EnderDragon mob.
 - SharedTypes::Comprehensive::WorkComposterGoalDefinition::DEFAULT_USE_BLOCK_MAX
-- behavior_packs/editor
 - mobGriefing
 - const char *entt::internal::pretty_function() [Type = Scripting::Result_deprecated<Scripting::StrongTypedObjectHandle<Editor::ScriptModule::ScriptWidgetComponentEntity>>]
 - traderEmeraldCount
@@ -4393,13 +4378,11 @@
 - const char *entt::internal::pretty_function() [Type = Scripting::Result<std::variant<float, bool, std::string>, ScriptModuleMinecraft::ScriptInvalidActorError, Scripting::EngineError, Scripting::Error>]
 - const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<std::optional<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActor>>>]
 - const char *entt::internal::pretty_function() [Type = Scripting::Result<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActor>, ScriptModuleMinecraft::ScriptInvalidActorError, ScriptModuleMinecraft::ScriptLocationInUnloadedChunkError, ScriptMod
-- https://aka.ms/mcbedrocksettingsfeedback
 - SetActorData
 - TargetEntity
 - commands.loot.failure.invalidSlotTypeForEntity
 - virtual Bedrock::Threading::Async<void> ServerInitialization::ServerInitializer::executeResourceLoadTasks()
 - spawnCategory
-- /mnt/vss/_work/1/s/handheld/src/common/scripting/modules/minecraft_net/ScriptNativeWebSocketFactory.cpp
 - spawnParticle
 - const char *entt::internal::pretty_function() [Type = Scripting::Result<unsigned char, ScriptModuleMinecraft::ScriptInvalidActorError, ScriptModuleMinecraft::ScriptFogSettingsError>]
 - const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptSetSpawnEggFunction]
@@ -4445,7 +4428,6 @@
 - recipe_equipment
 - inventory_items
 - attackmobs
-- textures/entity/npc/npc_BusinessMobs_3
 - entity.chest_raft.name
 - persona_actor_animation
 - const char *entt::internal::pretty_function() [Type = IgnoreHeadInWaterForSpawnSoundComponent]
@@ -4507,10 +4489,7 @@
 - trial_spawner.charge_activate
 - ominous_item_spawner.about_to_spawn_item
 - const char *entt::internal::pretty_function() [Type = SharedTypes::Beta::AtomicClientEntity::CompanionVisibilityBoundaryDefinition]
-- /mnt/vss/_work/1/s/vcpkg/git/vcpkg/buildtrees/webrtc/src/webrtc-build/webrtc/pc/peer_connection_factory.cc
 - : Ignoring identical DTLS identity
-- The configuration does not allow generating candidates. Specify a candidate factor other than 1.0, allow the acknowledged rate to be a candidate, and/or allow the delay based estimate to be a candidate.
-- /mnt/vss/_work/1/s/vcpkg/git/vcpkg/buildtrees/webrtc/src/webrtc-build/webrtc/rtc_base/openssl_identity.cc
 - tlsext_tick_lifetime_hint
 - brainpoolP384t1
 - entity_types
@@ -4527,7 +4506,6 @@
 - Can't use SkeletonHorseTrapGoal unless Mob is an Equine mob.
 - SharedTypes::Comprehensive::WorkComposterGoalDefinition::DEFAULT_SOUND_DELAY_MAX
 - DefinitionType::DEFAULT_GOAL_COOLDOWN
-- behavior_packs/vanilla_
 - const char *entt::internal::pretty_function() [Type = ActorTickNeededComponent]
 - Editor::Network::WidgetAddGuideSensorComponentPayload
 - At least one guide sensor direction must be enabled
@@ -4535,7 +4513,6 @@
 - MobDied
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_50::SpawnAoECloudSubcomponentDefinition]
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_50::SpawnChanceSubcomponentDefinition]
-- trading/farmer_trades.json
 - subsensors
 - ticks_per_command
 - debug_info_mob_equipment
@@ -4606,7 +4583,6 @@
 - Actor event failed to set property %s
 - SpawnForced
 - 1 setSpawnPoint
-- textures/entity/npc/npc_teacher_4
 - minecraft:spawn_from_village
 - actors
 - Spawn rules json was not formatted as an object
@@ -4762,7 +4738,6 @@
 - minecraft:behavior.move_towards_restriction
 - minecraft:behavior.enderman_take_block
 - const char *entt::internal::pretty_function() [Type = ManagedWanderingTraderComponent]
-- Returns the duration of the mob's swing/attack animation, determined by the carried item and unmodified by effects applied on the mob. To access the swing/attack animation progress, use "variable.attack_time" instead.
 - Returns a struct representing the entity spell color for the specified entity. The struct contains '.r' '.g' '.b' and '.a' members, each 0.0 to 1.0. If no actor is specified, each member value will be 0.0.
 - Returns 1.0 if the entity has a rider, else it returns 0.0
 - Takes the armor slot index as a parameter, and returns 1.0 if the entity has armor in the requested slot, else it returns 0.0. 
@@ -4780,7 +4755,6 @@
 - commands.tickingarea-add.conflictingname
 - %commands.tickingarea-list.success.currentDimension
 - virtual void Player::tickWorld(const Tick &)
-- textures/entity/npc/npc_scientist_2
 - MoveNode: mNumTicksToMove was non-positive.
 - NaturalSpawn
 - minecraft:spawns_underground
@@ -4804,7 +4778,6 @@
 - ItemUseInventoryTransaction::handle transItem: 
 - Returns true when the subject entity is in Nether.
 - It's not valid to get a block reference that is described by tags.
-- loot_tables/spawners/trial_chamber/items_to_drop_when_ominous.json
 - In trade file: 
 - DisplayEntityWidth
 - movingEntity
@@ -4814,8 +4787,6 @@
 - minecraft:mob
 - goats_spawnable_on
 - const char *entt::internal::pretty_function() [Type = Bedrock::Resources::MinecraftDocumentOutput<SharedTypes::v1_21_20::JigsawStructureProcessorList::Contents, &(anonymous namespace)::EditorJigsawStructureLoaderAnon::PROCESSOR_LIST_PAYLOAD_KEY>]
-- minecraft:trial_chambers/spawner/slow_ranged/skeleton
-- minecraft:trial_chambers/spawner/slow_ranged/stray
 - const char *entt::internal::pretty_function() [Type = Bedrock::Services::discovery::model::ManagedServiceEnvironmentMetadata]
 - const char *entt::internal::pretty_function() [Type = std::pair<const std::string, std::unordered_map<std::string, Bedrock::Services::discovery::model::ManagedMetadataValue>>]
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_21_120::EntityTypes]
@@ -4856,14 +4827,11 @@
 - const char *entt::internal::pretty_function() [Type = LocalConstBlockSourceFactoryComponent]
 - +work_schedule
 - min_altitude_factor
-- trial_chambers/spawner/melee
-- bastion/mobs/sword_piglin
 - minecraft:behavior.admire_item
 - minecraft:behavior.stomp_turtle_egg
 - minecraft:behavior.move_to_village
 - minecraft:behavior.roll
 - SharedTypes::v1_26_10::TradeWithPlayerGoalDefinition::DEFAULT_MAX_DISTANCE_FROM_PLAYER
-- behavior_packs/experimental_creator_cameras
 - invisibleBedrock
 - const char *entt::internal::pretty_function() [Type = Bedrock::PubSub::Subscription]
 - respawnRadius
@@ -4874,7 +4842,6 @@
 - mobsInteracted
 - mobVariant
 - never_despawn
-- trading/economy_trades/fletcher_trades.json
 - A block node contains the 'block' as a string or as a node with the fields 'name' and 'states', an event to fire when the actor enters the block, and an event to fire when the actor exits the block.
 - spawn_offset
 - gameTest.assert.didNotExpectEntityInstance
@@ -4918,7 +4885,6 @@
 - const char *entt::internal::pretty_function() [Type = Scripting::Closure<bool (Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptActor>)>]
 - EntityComponentTypeMap
 - Memory Used Count
-- world_behavior_pack_history.json
 - Bedrock::Threading::Async<NetherNet::ESessionError> JsonRpc::WebRtcComponent::sendJsonRpcSignal(NetherNet::NetworkID, NetherNet::NetworkID, const std::string &)
 - SyncActorProperty
 - commands.mobevent.eventSetToTrue
@@ -4941,6 +4907,7 @@
 - const char *entt::internal::pretty_function() [Type = Scripting::RestrictedExecClosure<void (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorTamedBeforeEvent>)>]
 - Error loading Actor Properties
 - Error loading Actor Alias %s, property %s has unsupported type
+- Returns the number of ticks elapsed since the user last hit something while using a kinetic weapon. Returns -1.0 if no kinetic weapon is being used or if nothing has been hit yet. Hits that occur while the user is unloaded are not counted.
 - Returns the entity's mark variant
 - Returns the X eye rotation of the entity if it makes sense, else it returns 0.0.
 - Returns 1.0 if the entity is playing dead, else it returns 0.0.
@@ -4951,8 +4918,6 @@
 - Error: entity_biome_has_all_tags requires tags to be in the format 'my_tag_name'.
 - SelectionContainerEntity
 - commands.tickingarea-add-bounds.preload.success
-- textures/entity/npc/npc_scientist_1
-- textures/entity/npc/npc_Agriculture_6
 - For entity %s, "attack_interval" must be non-negative; got [min=%f, max=%f]. Values < 0 are ignored at runtime (treated as 0).
 - SummonEntity
 - minecraft:spawns_above_block_filter
@@ -4967,6 +4932,7 @@
 - warped_fungus_on_a_stick
 - ItemUseInventoryTransaction::handle - InventoryTransactionError::SourceItemMismatch - selectedSlot = 
 - Returns true when the designated equipment location for the subject entity is completely empty.
+- Returns true when the subject entity is holding a ranged weapon like a bow or crossbow.
 - Returns true if the subject entity is visible.
 - spawn_large
 - virtual void Level::tick()
@@ -5020,8 +4986,6 @@
 - DragonSpawned
 - minecraft:bastion_treasure_brains_center_brain
 - minecraft:bastion_mobs_sword_piglin
-- trial_chambers/spawner/all
-- bastion/mobs/melee_piglin_always
 - minecraft:behavior.find_underwater_treasure
 - minecraft:behavior.panic
 - minecraft:behavior.random_hover
@@ -5124,6 +5088,42 @@
 - query.invulnerable_ticks
 - Returns 1.0 if the entity is on fire, else it returns 0.0.
 - Returns the rotation of the bed the player is sleeping on.
+- Returns 1.0 if the entity is silent, else it returns 0.0.
+- DEPRECATED after 1.20.40. Returns 1.0 if behavior.timer_flag_1 is running, else it returns 0.0.
+- Returns a number representing the server RAM memory tier, 0 = 'SuperLow', 1 = 'Low', 2 = 'Mid', 3 = 'High', or 4 = 'SuperHigh'. Available on the server side (Behavior Packs) only.
+- Error: time_since_last_vibration_detection called on an entity with no actor.
+- query.server_memory_tier can only be used within an entity-specific context.
+- ScriptFloodSession::VoidTaskPromiseResult Editor::ScriptModule::ScriptFloodSession::_apply(Scripting::ScriptObjectFactory &, const Scripting::StrongTypedObjectHandle<ScriptFloodResult> &, bool, bool, const std::string &, brstd::optional<int>)
+- ScheduleActionClear
+- spawnpoint
+- tile.respawn_anchor.notValid
+- mob.guardian.attack_loop
+- isSpawningWT
+- mob.bee.loop
+- minecraft:ominous_spawning_particle
+- const char *entt::internal::pretty_function() [Type = VillagerVariableIndexComponent]
+- Allows an entity to emit `entityMove`, `swim` and `flap` game events, depending on the block the entity is moving through. It is added by default to every mob. Add it again to override its behavior.
+- heiroglyphs_redsandstone_recipeId
+- Material Reduction Recipe: %s has an invalid input item
+- Smithing Transform Recipe: %s has an invalid base item.
+- minecraft:cave_spider_spawn_egg
+- minecraft:mule_spawn_egg
+- minecraft:tadpole_spawn_egg
+- const char *entt::internal::pretty_function() [Type = std::optional<EntityPlacerItemComponentLegacyFactoryData>]
+- ItemUseOnActorInventoryTransaction::handle mItem: 
+- Returns true when the subject entity is in water.
+- Tests whether the target has any trade supply left. Will return false if the target cannot be traded with.
+- factor_current
+- tile.bed.occupied
+- Could not spawn Entity
+- const char *entt::internal::pretty_function() [Type = br::StaticSpawnArea]
+- minecraft:geometry.straw_bed_head
+- BlockQueuedTickingComponentProxy
+- mooshrooms_spawnable_on
+- actor_rule
+- Failed to create identity assertion
+- memory_performance_tier
+- const char *entt::internal::pretty_function() [Type = Bedrock::Services::discovery::model::EnvironmentQueryResponseData]
 - Full strings output is in the audit artifact.
 
 ## Disassembly
