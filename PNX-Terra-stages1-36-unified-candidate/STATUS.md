@@ -303,3 +303,12 @@ The design specification is at `validation/STAGE51-DISK-BACKED-INDEX-DESIGN.md`.
 - Java 21 regression validation and the full pinned Gradle build were triggered by the R16 push and are pending. No runtime certification is claimed.
 
 Production release remains BLOCKED pending the remaining streaming/replay/index work, completed validation, and live PNX runtime certification.
+
+
+## Stage 51C — no-copy checkpoint publication
+
+- Added a package-private checkpoint writer that accepts the journal's stable event list and watermark directly, validating sequence order and event contents while streaming records to the bounded temporary payload.
+- `PlacementJournal.writeCheckpoint` now holds the journal lock while writing directly from its retained event list; it no longer calls `checkpointSnapshot()` and no longer allocates a second immutable list copy for this operation.
+- The public immutable snapshot API remains unchanged. The event history itself and decoded checkpoint snapshots are still resident in memory; this stage does not claim disk-backed event storage.
+- Added a regression test proving invalid sequence order fails closed and leaves neither a published checkpoint nor temporary files.
+- CI validation is pending for the Stage 51C commits.
