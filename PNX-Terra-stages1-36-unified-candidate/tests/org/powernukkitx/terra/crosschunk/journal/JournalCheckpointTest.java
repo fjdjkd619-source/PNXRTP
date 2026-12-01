@@ -12,6 +12,7 @@ public final class JournalCheckpointTest {
         rejectsPayloadTamperingWithoutModifyingCheckpoint();
         rejectsTruncatedCheckpoint();
         atomicallyReplacesExistingCheckpoint();
+        streamsLargeCheckpointPayloadAndCleansTemporaryFiles();
         journalExportsConsistentCheckpointSnapshot();
         System.out.println("JournalCheckpointTest: PASS");
     }
@@ -76,6 +77,22 @@ public final class JournalCheckpointTest {
         require(next.equals(JournalCheckpoint.read(file)), "atomic replacement did not publish new snapshot");
     }
 
+
+    private static void streamsLargeCheckpointPayloadAndCleansTemporaryFiles() throws Exception {
+        Path directory = Files.createTempDirectory("journal-checkpoint-streaming");
+        Path file = directory.resolve("large.checkpoint");
+        java.util.ArrayList<JournalEvent> events = new java.util.ArrayList<>();
+        for (int index = 1; index <= 20_000; index++) {
+            events.add(new JournalEvent.AnchorStarted(index, "world", new ChunkPos(index, -index)));
+        }
+        JournalCheckpoint.Snapshot snapshot = new JournalCheckpoint.Snapshot(20_000L, events);
+        JournalCheckpoint.writeAtomically(file, snapshot);
+        require(snapshot.equals(JournalCheckpoint.read(file)),
+                "streamed checkpoint changed logical state");
+        try (var files = Files.list(directory)) {
+            require(files.count() == 1L, "streaming checkpoint left temporary payload files behind");
+        }
+    }
 
     private static void journalExportsConsistentCheckpointSnapshot() throws Exception {
         Path directory = Files.createTempDirectory("journal-checkpoint-integration");
