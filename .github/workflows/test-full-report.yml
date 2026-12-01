@@ -4,8 +4,7 @@ name: R16 full upstream test report
 on:
   pull_request:
     branches: [R16]
-  schedule:
-    - cron: '0 3 * * *'
+  workflow_dispatch:
 
 concurrency:
   group: r16-full-test-report
