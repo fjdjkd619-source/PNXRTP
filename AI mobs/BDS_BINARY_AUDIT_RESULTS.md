@@ -5135,9 +5135,21 @@
 - Function decompilation and runtime behavior require Ghidra/IDA and controlled BDS tests.
 
 ## Runtime startup and villager-spawn smoke test
-PARTIAL: BDS started; villager summon commands were submitted but the entity count was not confirmed.
+PASS: BDS started, accepted two villager summons, and testfor confirmed two villager entities.
 The server was bound to loopback in an isolated runner; two villager summon commands were accepted and testfor confirmed both entities. This is not a player trade-UI test.
 Full console output is attached as runtime-smoke.log.
 
 ## Ghidra analysis
-Ghidra did not complete for an executable in this run. Inspect workflow logs and static outputs; no decompilation is claimed.
+
+### bedrock_server
+Program: bedrock_server
+Language: x86:LE:64:default
+Compiler: gcc
+Functions enumerated: 150829
+Readable non-executable strings matching AI/trade topics: 8761
+Instructions scanned: 42564850
+Address operands scanned: 4296353
+Functions selected by references to matching strings: 163
+Functions decompiled: 120
+
+String-redacted AI/trade decompilation and categorized cross-references are attached; raw strings are omitted.
