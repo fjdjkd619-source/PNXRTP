@@ -8,6 +8,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
+import java.nio.channels.Channels;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
@@ -218,6 +219,96 @@ public final class JournalCheckpoint {
                 throw new IOException("Checkpoint SHA-256 integrity check failed");
             return snapshot;
         }
+    }
+
+    @FunctionalInterface
+    interface EventConsumer {
+        void accept(JournalEvent event) throws IOException;
+    }
+
+    /**
+     * Replays a checkpoint without retaining a second event list. The file is decoded once
+     * for full structural and checksum validation, then decoded again into the consumer.
+     * Both passes use the same open file descriptor and independently verify the digest.
+     * A consumer failure aborts replay; PlacementJournal construction then fails closed.
+     */
+    static long readEach(Path checkpoint, EventConsumer consumer) throws IOException {
+        Objects.requireNonNull(checkpoint, "checkpoint");
+        Objects.requireNonNull(consumer, "consumer");
+        try (FileChannel channel = FileChannel.open(checkpoint, StandardOpenOption.READ)) {
+            long initialSize = channel.size();
+            long maximumFileSize = HEADER_BYTES + (long) MAX_CHECKPOINT_BYTES + HASH_BYTES;
+            if (initialSize < HEADER_BYTES + HASH_BYTES || initialSize > maximumFileSize)
+                throw new IOException("Checkpoint file size is outside the accepted range: " + initialSize);
+            long watermark = scanCheckpoint(channel, initialSize, null);
+            if (channel.size() != initialSize)
+                throw new IOException("Checkpoint changed between validation and replay");
+            long replayedWatermark = scanCheckpoint(channel, initialSize, consumer);
+            if (replayedWatermark != watermark)
+                throw new IOException("Checkpoint watermark changed between validation and replay");
+            return watermark;
+        }
+    }
+
+    private static long scanCheckpoint(FileChannel channel, long expectedSize,
+                                        EventConsumer consumer) throws IOException {
+        channel.position(0);
+        InputStream file = Channels.newInputStream(channel);
+        DataInputStream headerInput = new DataInputStream(file);
+        int magic;
+        int version;
+        int payloadLength;
+        try {
+            magic = headerInput.readInt();
+            version = headerInput.readInt();
+            payloadLength = headerInput.readInt();
+        } catch (EOFException truncated) {
+            throw new IOException("Truncated checkpoint header", truncated);
+        }
+        if (magic != MAGIC) throw new IOException("Invalid checkpoint magic");
+        if (version != FORMAT_VERSION)
+            throw new IOException("Unsupported checkpoint format version: " + version);
+        if (payloadLength < 0 || payloadLength > MAX_CHECKPOINT_BYTES
+                || expectedSize != HEADER_BYTES + (long) payloadLength + HASH_BYTES)
+            throw new IOException("Invalid checkpoint payload length");
+
+        byte[] header = ByteBuffer.allocate(HEADER_BYTES)
+                .putInt(magic).putInt(version).putInt(payloadLength).array();
+        MessageDigest digest = newSha256();
+        digest.update(header);
+        LimitedInputStream limited = new LimitedInputStream(file, payloadLength);
+        DataInputStream payloadInput = new DataInputStream(new DigestInputStream(limited, digest));
+        long watermark;
+        try {
+            watermark = payloadInput.readLong();
+            int count = payloadInput.readInt();
+            if (watermark < 0 || count < 0 || count > MAX_EVENTS)
+                throw new IOException("Invalid checkpoint watermark or event count");
+            long previous = 0;
+            for (int index = 0; index < count; index++) {
+                JournalEvent event = readEvent(payloadInput);
+                long sequence = sequenceOf(event);
+                if (sequence <= previous || sequence > watermark)
+                    throw new IOException("Checkpoint contains invalid event sequence ordering");
+                previous = sequence;
+                if (consumer != null) consumer.accept(event);
+            }
+            if (limited.remaining() != 0)
+                throw new IOException("Trailing bytes in checkpoint payload");
+        } catch (EOFException truncated) {
+            throw new IOException("Truncated checkpoint payload", truncated);
+        } catch (IllegalArgumentException invalid) {
+            throw new IOException("Invalid checkpoint logical state", invalid);
+        }
+
+        byte[] expectedHash = file.readNBytes(HASH_BYTES);
+        if (expectedHash.length != HASH_BYTES)
+            throw new EOFException("Checkpoint checksum is truncated");
+        if (file.read() != -1 || channel.size() != expectedSize)
+            throw new IOException("Checkpoint changed or has trailing bytes while reading");
+        if (!MessageDigest.isEqual(expectedHash, digest.digest()))
+            throw new IOException("Checkpoint SHA-256 integrity check failed");
+        return watermark;
     }
 
     private static Snapshot decode(DataInputStream input, LimitedInputStream payload) throws IOException {
