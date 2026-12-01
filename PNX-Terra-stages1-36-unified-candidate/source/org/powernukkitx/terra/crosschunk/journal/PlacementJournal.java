@@ -45,7 +45,8 @@ public final class PlacementJournal implements AutoCloseable {
     private final FileLock processLock;
     private final ReentrantLock lock = new ReentrantLock();
     private JournalEventSpool history;
-    private final Map<String, PlacementRecord> placements = new HashMap<>();
+    private JournalShardedIndex placementStore;
+    private int placementCount;
     private final Map<java.util.UUID, String> entitySpawnOwners = new HashMap<>();
     private final Map<ChunkPos, Set<String>> placementsByTarget = new HashMap<>();
     private final Set<AnchorId> completedAnchors = new HashSet<>();
@@ -83,6 +84,9 @@ public final class PlacementJournal implements AutoCloseable {
             throw new IOException("Placement journal is locked by another process: " + path);
         }
         try {
+            Path indexRoot = path.resolveSibling(path.getFileName() + ".indexes");
+            placementStore = new JournalShardedIndex(indexRoot);
+            placementStore.reset(); // All index data is rebuildable from the authoritative checkpoint and WAL.
             history = createHistorySpool();
             loadCheckpoint();
             finishInterruptedCompaction();
@@ -92,6 +96,7 @@ public final class PlacementJournal implements AutoCloseable {
             if (history != null) {
                 try { history.close(); } catch (IOException cleanup) { failure.addSuppressed(cleanup); }
             }
+            if (placementStore != null) placementStore.close();
             try { processLock.release(); } finally { channel.close(); }
             throw failure;
         }
@@ -103,7 +108,7 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             String id = record.key().stableId();
-            PlacementRecord old = placements.get(id);
+            PlacementRecord old = loadPlacement(id);
             if (old != null) {
                 if (sameRecord(old, record)) return sequenceOfPlacement(id);
                 throw new IOException("Placement key collision with different payload: " + id);
@@ -115,7 +120,8 @@ public final class PlacementJournal implements AutoCloseable {
             ensureEventCapacity();
             appendFrame(payload); // durable before visible in memory / return
             appendToHistory(new JournalEvent.PlacementCommitted(sequence, record));
-            placements.put(id, record);
+            appendToPlacementStore(id, payload);
+            placementCount++;
             placementSequences.put(id, sequence);
             retainedPlacementBytes += payload.length;
             record.entitySpawns().forEach(spawn -> entitySpawnOwners.put(spawn.stableUuid(), id));
@@ -330,8 +336,38 @@ public final class PlacementJournal implements AutoCloseable {
     private List<PlacementRecord> placementsForUnsafe(ChunkPos target) {
         Set<String> ids = placementsByTarget.get(target);
         if (ids == null || ids.isEmpty()) return List.of();
-        return ids.stream().map(placements::get).filter(Objects::nonNull)
-                .sorted(Comparator.comparing(p -> p.key().stableId())).toList();
+        List<PlacementRecord> result = new ArrayList<>(ids.size());
+        try {
+            for (String id : ids) {
+                PlacementRecord record = loadPlacement(id);
+                if (record != null) result.add(record);
+            }
+        } catch (IOException failure) {
+            throw new IllegalStateException("Could not read disk-backed placement index", failure);
+        }
+        result.sort(Comparator.comparing(p -> p.key().stableId()));
+        return List.copyOf(result);
+    }
+
+    private PlacementRecord loadPlacement(String placementId) throws IOException {
+        byte[] encoded = placementStore.get("placements", placementId);
+        if (encoded == null) return null;
+        JournalEvent event = decode(encoded);
+        if (!(event instanceof JournalEvent.PlacementCommitted committed)
+                || !committed.record().key().stableId().equals(placementId)) {
+            throw new IOException("Disk-backed placement index identity mismatch: " + placementId);
+        }
+        return committed.record();
+    }
+
+    private void appendToPlacementStore(String placementId, byte[] encoded) throws IOException {
+        try {
+            placementStore.put("placements", placementId, encoded);
+        } catch (IOException | RuntimeException failure) {
+            // The WAL frame is already durable. Reopen/recovery rebuilds this derived projection.
+            poisoned = true;
+            throw failure;
+        }
     }
 
     private void validateEntitySpawnOwnership(String placementId, PlacementRecord record) throws IOException {
@@ -355,8 +391,8 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private void ensurePlacementCapacity(PlacementRecord record, long encodedBytes) throws IOException {
-        if (placements.size() >= MAX_RETAINED_PLACEMENTS)
-            throw capacityExceeded("placement index", placements.size(), MAX_RETAINED_PLACEMENTS);
+        if (placementCount >= MAX_RETAINED_PLACEMENTS)
+            throw capacityExceeded("placement index", placementCount, MAX_RETAINED_PLACEMENTS);
         if (encodedBytes > MAX_RETAINED_PLACEMENT_BYTES - retainedPlacementBytes)
             throw capacityExceeded("retained placement payload bytes", retainedPlacementBytes + encodedBytes,
                     MAX_RETAINED_PLACEMENT_BYTES);
@@ -643,14 +679,15 @@ public final class PlacementJournal implements AutoCloseable {
         if (event instanceof JournalEvent.PlacementCommitted p) {
             worldKeyBytes(p.record().key().worldKey());
             String id = p.record().key().stableId();
-            PlacementRecord previous = placements.get(id);
+            PlacementRecord previous = loadPlacement(id);
             if (previous != null && !sameRecord(previous, p.record()))
                 throw new IOException("Duplicate placement key collision in WAL");
             if (previous == null) {
                 byte[] encoded = encodePlacement(p.sequence(), p.record());
                 ensurePlacementCapacity(p.record(), encoded.length);
                 validateEntitySpawnOwnership(id, p.record());
-                placements.put(id, p.record());
+                placementStore.put("placements", id, encoded);
+                placementCount++;
                 retainedPlacementBytes += encoded.length;
                 p.record().entitySpawns().forEach(spawn -> entitySpawnOwners.put(spawn.stableUuid(), id));
                 indexPlacement(p.record());
@@ -888,6 +925,9 @@ public final class PlacementJournal implements AutoCloseable {
             try { history.close(); } catch (IOException e) {
                 if (failure == null) failure = e; else failure.addSuppressed(e);
             }
+            try { placementStore.close(); } catch (IOException e) {
+                if (failure == null) failure = e; else failure.addSuppressed(e);
+            }
             try { processLock.release(); } catch (IOException e) {
                 if (failure == null) failure = e; else failure.addSuppressed(e);
             }
@@ -906,7 +946,7 @@ public final class PlacementJournal implements AutoCloseable {
     public JournalStats stats() throws IOException {
         lock.lock();
         try {
-            return new JournalStats(channel.size(), history.eventCount(), placements.size(), startedAnchors.size(),
+            return new JournalStats(channel.size(), history.eventCount(), placementCount, startedAnchors.size(),
                     completedAnchors.size(), appliedDigests.size(), nextSequence - 1,
                     recoveryDurationNanos, recoveredTailBytes);
         } finally { lock.unlock(); }
