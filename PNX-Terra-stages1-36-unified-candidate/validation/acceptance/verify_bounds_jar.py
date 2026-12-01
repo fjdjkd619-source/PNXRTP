@@ -25,26 +25,21 @@ REQUIRED_FANTASY = {
 }
 
 PROBE = r"""
-import java.lang.reflect.Method;
+import org.powernukkitx.terra.crosschunk.bounds.OrigenBoundsCatalog;
+import org.powernukkitx.terra.crosschunk.bounds.ScriptBoundsProfile;
+import org.powernukkitx.terra.crosschunk.validation.BoundsCatalogValidator;
 import java.util.Map;
 public final class CatalogJarProbe {
-  public static void main(String[] args) throws Exception {
-    Class<?> catalog = Class.forName(
-      "org.powernukkitx.terra.crosschunk.bounds.OrigenBoundsCatalog");
-    Method all = catalog.getMethod("allProfiles");
-    Object value = all.invoke(null);
-    if (!(value instanceof Map<?, ?> profiles))
-      throw new IllegalStateException("allProfiles() did not return a Map");
+  public static void main(String[] args) {
+    Map<String, ScriptBoundsProfile> profiles = OrigenBoundsCatalog.allProfiles();
+    BoundsCatalogValidator.validate(profiles.values()).requireValid();
     System.out.println("COUNT\t" + profiles.size());
-    for (Object profile : profiles.values()) {
-      Class<?> type = profile.getClass();
-      String id = (String) type.getMethod("structureId").invoke(profile);
-      String evidence = (String) type.getMethod("evidence").invoke(profile);
-      System.out.println("PROFILE\t" + id + "\t" + evidence.replace('\t', ' '));
+    for (ScriptBoundsProfile profile : profiles.values()) {
+      System.out.println("PROFILE\t" + profile.structureId() + "\t"
+        + profile.evidence().replace('\t', ' '));
     }
   }
 }
-"""
 
 def main() -> None:
     ap = argparse.ArgumentParser()
