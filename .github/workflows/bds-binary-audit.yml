@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: r16-bds-binary-audit
+  group: r16-bds-binary-audit-v2
   cancel-in-progress: true
 
 jobs:
