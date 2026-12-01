@@ -27,7 +27,7 @@ python3 - "$TMP/$TARGET_SOURCE" "$ROOT/source/org/powernukkitx/terra/crosschunk/
 from pathlib import Path
 import sys
 
-required = (
+patch_required = (
     "placementSequences",
     "startedAnchorSequences",
     "completedAnchorSequences",
@@ -45,11 +45,25 @@ required = (
     "ensureOpen",
     "poisoned",
 )
-for label, path in (("patch result", Path(sys.argv[1])), ("integrated source", Path(sys.argv[2]))):
+integrated_required = tuple(
+    symbol for symbol in patch_required
+    if symbol not in ("startedAnchorSequences", "completedAnchorSequences")
+) + (
+    '"started-anchors"',
+    '"completed-anchors"',
+    "decodeAnchorIndexKey",
+    "readAnchorSequence",
+    "writeAnchorSequence",
+    "incompleteAnchors",
+)
+for label, path, required in (
+    ("patch result", Path(sys.argv[1]), patch_required),
+    ("integrated source", Path(sys.argv[2]), integrated_required),
+):
     source = path.read_text(encoding="utf-8")
     missing = [symbol for symbol in required if symbol not in source]
     if missing:
-        raise SystemExit(f"{label} is missing Stage 37–42 symbols: {', '.join(missing)}")
+        raise SystemExit(f"{label} is missing required WAL/index symbols: {', '.join(missing)}")
 print("Stage 37–42 WAL hardening symbols: PASS")
 PY
 
