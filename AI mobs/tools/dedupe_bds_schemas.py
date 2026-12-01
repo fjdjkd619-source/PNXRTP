@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Deduplicate BDS JSON schemas by $id, preferring server schemas for server-side pack data."""
-import hashlib, json, shutil
+import hashlib, json, posixpath, shutil
+from urllib.parse import unquote
 from collections import defaultdict
 from pathlib import Path
 
@@ -14,6 +15,16 @@ def digest(path):
         for chunk in iter(lambda: f.read(1024 * 1024), b""):
             h.update(chunk)
     return h.hexdigest()
+
+def normalize_id(value):
+    try:
+        decoded = unquote(value)
+    except Exception:
+        decoded = value
+    slashes = decoded.replace("\\", "/")
+    if not slashes.startswith("/"):
+        slashes = "/" + slashes
+    return posixpath.normpath(slashes).lower()
 
 def priority(path):
     p = path.as_posix().lower()
@@ -43,7 +54,7 @@ def main():
             invalid += 1
             schema_id = None
         if isinstance(schema_id, str) and schema_id:
-            groups[schema_id].append(path)
+            groups[normalize_id(schema_id)].append(path)
         else:
             no_id.append(path)
     kept = []
