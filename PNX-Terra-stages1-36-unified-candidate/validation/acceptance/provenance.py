@@ -74,6 +74,14 @@ def main() -> None:
         "PNX-Terra-stages1-36-unified-candidate/validation/acceptance",
         "PNX-Terra-stages1-36-unified-candidate/apply-stages1-48.sh",
     ])
+    overlay_files = {
+        "pnx": files_under(args.pnx, ["src/main/java", "src/main/resources"]),
+        "adapter": files_under(args.adapter, ["src/main/java", "src/main/resources"]),
+    }
+    configpack_files = files_under(args.config, [
+        "pack.yml", "meta.yml", "customization.yml", "biomes",
+        "features", "structures", "biome-distribution",
+    ])
     jar_files = {
         p.relative_to(args.artifacts).as_posix(): sha256(p)
         for p in sorted(args.artifacts.rglob("*.jar")) if p.is_file()
@@ -90,6 +98,8 @@ def main() -> None:
         "candidate_head": heads["candidate"],
         "upstream_heads": {k: heads[k] for k in EXPECTED},
         "source_sha256": source_files,
+        "overlay_sha256": overlay_files,
+        "configpack_sha256": configpack_files,
         "jar_sha256": jar_files,
         "jar_count": len(jar_files),
     }
