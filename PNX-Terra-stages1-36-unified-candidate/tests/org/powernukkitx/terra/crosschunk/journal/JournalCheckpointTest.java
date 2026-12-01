@@ -13,6 +13,7 @@ public final class JournalCheckpointTest {
         rejectsTruncatedCheckpoint();
         atomicallyReplacesExistingCheckpoint();
         streamsLargeCheckpointPayloadAndCleansTemporaryFiles();
+        rejectsCheckpointPayloadTrailingBytes();
         journalExportsConsistentCheckpointSnapshot();
         System.out.println("JournalCheckpointTest: PASS");
     }
@@ -92,6 +93,34 @@ public final class JournalCheckpointTest {
         try (var files = Files.list(directory)) {
             require(files.count() == 1L, "streaming checkpoint left temporary payload files behind");
         }
+    }
+
+    private static void rejectsCheckpointPayloadTrailingBytes() throws Exception {
+        Path directory = Files.createTempDirectory("journal-checkpoint-trailing");
+        Path file = directory.resolve("trailing.checkpoint");
+        JournalCheckpoint.writeAtomically(file, new JournalCheckpoint.Snapshot(0L, List.of()));
+        byte[] original = Files.readAllBytes(file);
+        // Insert an extra byte into the declared payload and update its length and hash,
+        // so rejection proves the decoder checks logical payload exhaustion, not just SHA.
+        byte[] payload = java.util.Arrays.copyOfRange(original, 12, original.length - 32);
+        byte[] expanded = java.util.Arrays.copyOf(payload, payload.length + 1);
+        expanded[expanded.length - 1] = 0x55;
+        java.nio.ByteBuffer header = java.nio.ByteBuffer.allocate(12)
+                .putInt(0x50584350).putInt(1).putInt(expanded.length);
+        byte[] digest;
+        try {
+            java.security.MessageDigest sha = java.security.MessageDigest.getInstance("SHA-256");
+            sha.update(header.array());
+            digest = sha.digest(expanded);
+        } catch (java.security.NoSuchAlgorithmException impossible) {
+            throw new AssertionError(impossible);
+        }
+        try (java.io.OutputStream output = Files.newOutputStream(file)) {
+            output.write(header.array());
+            output.write(expanded);
+            output.write(digest);
+        }
+        expectIOException(() -> JournalCheckpoint.read(file));
     }
 
     private static void journalExportsConsistentCheckpointSnapshot() throws Exception {
