@@ -117,6 +117,10 @@ jobs:
           printf '%s\n' "$STATUS" > bds-audit/schema-runtime-status.txt
           echo "$STATUS"
 
+      - name: Deduplicate matching BDS schema IDs
+        if: always()
+        run: python "AI mobs/tools/dedupe_bds_schemas.py"
+
       - name: Build MCB schema decoder
         if: success()
         shell: bash
@@ -127,27 +131,34 @@ jobs:
           npm ci
           npm run build
 
-      - name: Restore MCB documents using matching schemas
-        if: success()
+      - name: Restore MCB documents with deduplicated BDS schemas
+        if: always()
         shell: bash
         run: |
-          set -euo pipefail
-          SCHEMA="$GITHUB_WORKSPACE/bds-audit/schema-root"
+          set -u
+          SCHEMA="$GITHUB_WORKSPACE/bds-audit/schema-root-deduped"
           if [[ ! -d "$SCHEMA/metadata/json_schemas" ]]; then
-            echo "No exact-version schema root; retaining raw MCB files."
+            echo "schema_root_unavailable" > bds-audit/mcb-restore-status.txt
             exit 0
           fi
           printf '\x7d\x27\x25\xb1\xa0\x52\x70\x26\x00\x00\x00\x00\x01\x00\x00\x00' > bds-audit/packs/extracted/_seed.brarchive
+          set +e
           node "$RUNNER_TEMP/brax/dist/src/cli.js" \
             "$GITHUB_WORKSPACE/bds-audit/packs/extracted" \
             --schema "$SCHEMA" --in-place --mcb-only --list \
-            > bds-audit/mcb-restore.log 2>&1 || { cat bds-audit/mcb-restore.log; exit 1; }
+            > bds-audit/mcb-restore.log 2>&1
+          RC=$?
+          set -e
           rm -f bds-audit/packs/extracted/_seed.brarchive
-          cat bds-audit/mcb-restore.log
+          printf 'exit_code=%s\n' "$RC" > bds-audit/mcb-restore-status.txt
+          echo "MCB restore command completed with exit code $RC."
 
       - name: Summarize decoded villager AI, trading, spawn and POI definitions
         if: always()
-        run: python "AI mobs/tools/summarize_bds_ai_trade.py"
+        shell: bash
+        run: |
+          python "AI mobs/tools/summarize_bds_ai_trade.py"
+          python "AI mobs/tools/summarize_mcb_restore.py"
 
       - name: Append schema and runtime evidence to report
         if: always()
@@ -161,8 +172,21 @@ jobs:
             echo '## Exact-version schema/runtime result'
             if [[ -f bds-audit/schema-runtime-status.txt ]]; then cat bds-audit/schema-runtime-status.txt; else echo 'No schema/runtime status file.'; fi
             echo
-            echo 'Schema files copied from BDS docs/json_schemas are in schema-root/metadata/json_schemas.'
-            if [[ -f bds-audit/mcb-restore.log ]]; then echo; echo '## MCB restoration log'; tail -n 120 bds-audit/mcb-restore.log; fi
+            if [[ -f bds-audit/schema-dedupe-summary.txt ]]; then
+              echo
+              echo '## Schema ID deduplication'
+              cat bds-audit/schema-dedupe-summary.txt
+            fi
+            if [[ -f bds-audit/mcb-restore-status.txt ]]; then
+              echo
+              echo '## MCB restoration status'
+              cat bds-audit/mcb-restore-status.txt
+            fi
+            if [[ -f bds-audit/mcb-restore-summary.txt ]]; then
+              echo
+              echo '## MCB restoration counts'
+              cat bds-audit/mcb-restore-summary.txt
+            fi
           } >> "$REPORT"
           cp "$REPORT" "AI mobs/BDS_AI_TRADE_PACK_CONTENT.md"
 
