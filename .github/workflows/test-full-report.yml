@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: r16-full-test-report
+  group: r16-full-test-report-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:

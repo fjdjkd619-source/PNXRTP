@@ -107,7 +107,45 @@ public final class Stage18FinalizationTest {
             catch (IOException expected) { unloadRaceRejected = true; }
             check(unloadRaceRejected, "unloaded/replaced chunk instance cannot receive stale acknowledgement");
         }
+
+        // A successful chunk save followed by an acknowledgement failure must not
+        // manufacture an applied marker. Reopen must replay only the durable WAL prefix.
+        Path ackFailureWal = dir.resolve("ack-failure.wal");
+        ChunkPos ackTarget = new ChunkPos(30, -30);
+        try (PlacementJournal ackJournal = new PlacementJournal(ackFailureWal)) {
+            PlacementRecord ackRecord = record(world, ackTarget, "feature-ack-failure",
+                    ackTarget.x() * 16, 12, ackTarget.z() * 16, (byte) 55);
+            ackJournal.appendAnchorStarted(world, ackTarget);
+            ackJournal.appendPlacement(ackRecord);
+            ackJournal.appendAnchorCompleted(world, ackTarget);
+            FakeChunk ackChunk = new FakeChunk(ackTarget);
+            ChunkFinalizationCoordinator<FakeChunk> ackCoordinator =
+                    new ChunkFinalizationCoordinator<>(world, ackJournal, Runnable::run);
+            var ackPrepared = ackCoordinator.prepare(ackTarget,
+                    CompletableFuture.completedFuture(null), () -> ackChunk).join();
+            ackChunk.afterSave = () -> poison(ackJournal);
+            boolean acknowledgementFailed = false;
+            try { ackCoordinator.persist(ackPrepared, () -> ackChunk); }
+            catch (IOException expected) { acknowledgementFailed = true; }
+            check(acknowledgementFailed && ackChunk.saveCount == 1,
+                    "acknowledgement failure occurs after chunk save");
+        }
+        try (PlacementJournal recovered = new PlacementJournal(ackFailureWal)) {
+            check(!recovered.isChunkApplied(world, ackTarget,
+                    PlacementDigest.compute(recovered.placementsFor(ackTarget), ackTarget)),
+                    "failed acknowledgement is absent after WAL recovery");
+        }
         System.out.println("Stage18FinalizationTest: PASS (" + assertions + " assertions)");
+    }
+
+    private static void poison(PlacementJournal journal) {
+        try {
+            var field = PlacementJournal.class.getDeclaredField("poisoned");
+            field.setAccessible(true);
+            field.setBoolean(journal, true);
+        } catch (ReflectiveOperationException failure) {
+            throw new AssertionError("Could not inject acknowledgement failure", failure);
+        }
     }
 
     private static PlacementRecord record(String world, ChunkPos anchor, String feature, int x, int y, int z, byte state) {
@@ -122,6 +160,7 @@ public final class Stage18FinalizationTest {
         private int applyCount;
         private int saveCount;
         private boolean failSave;
+        private Runnable afterSave = () -> { };
         private AssertionError failIntentError;
         private boolean failRollback;
         private int entityRollbackCount;
@@ -147,7 +186,9 @@ public final class Stage18FinalizationTest {
             if (failRollback) throw new IllegalStateException("simulated block entity rollback failure");
         }
         @Override public void saveDurably() throws IOException {
-            saveCount++; if (failSave) throw new IOException("simulated storage failure");
+            saveCount++;
+            if (failSave) throw new IOException("simulated storage failure");
+            afterSave.run();
         }
     }
 }

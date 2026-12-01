@@ -7,7 +7,7 @@ on:
     branches: [R16]
 
 concurrency:
-  group: r16-build
+  group: r16-build-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:

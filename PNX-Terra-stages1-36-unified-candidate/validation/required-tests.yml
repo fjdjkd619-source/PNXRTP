@@ -57,3 +57,19 @@ required:
     source: existing validation/VillagerTradeRegressionTest.java
     command: ./gradlew test --tests org.powernukkitx.entity.passive.VillagerTradeRegressionTest
     purpose: Run the existing targeted villager trade/NBT regression test in the pinned PNX checkout.
+  - id: STAGE51-POISONED-JOURNAL
+    source: PlacementJournalPoisonedFailClosedTest.java
+    command: validation/run-core-tests.sh
+    purpose: Verify all public journal reads/writes fail closed after poison, including idempotent early returns.
+  - id: STAGE51-SCHEDULER-DRAIN
+    source: Stage51SchedulerShutdownTest.java
+    command: validation/run-core-tests.sh
+    purpose: Verify CLOSING rejects new tickets, drains existing tickets/sessions, and cancels delayed retries.
+  - id: STAGE51-RUNTIME-LIFECYCLE
+    source: PnxGenerationJournalRuntimeLifecycleTest.java
+    command: validation/run-runtime-contract-compile.sh
+    purpose: Verify per-target ownership remains until durable acknowledgement and WAL can reopen after teardown.
+  - id: STAGE51-LEVEL-HOOKS
+    source: LevelLifecycleHooksTest.java
+    command: validation/run-runtime-contract-compile.sh
+    purpose: Verify Level lifecycle callbacks execute once and failed teardown callbacks remain retryable.
