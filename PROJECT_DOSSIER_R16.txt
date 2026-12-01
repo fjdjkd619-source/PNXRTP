@@ -789,7 +789,7 @@ D. Статус проверок
 
 Дата: 01.12.2026
 Ветка: R16
-Design commit: 022005d616443169c8e2e8dc77c8ae00d4d0f176
+Design specification revision: 4fc55768cadd83e7e74efdcecf5325db8ef52be4
 
 - Добавлена спецификация PNX-Terra-stages1-36-unified-candidate/validation/STAGE51-DISK-BACKED-INDEX-DESIGN.md.
 - Зафиксирована модель authority: WAL/checkpoint остаются единственным durable source of truth; shard files являются перестраиваемыми derived indexes.
