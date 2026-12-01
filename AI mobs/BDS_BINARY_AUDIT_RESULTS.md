@@ -4123,68 +4123,48 @@
 ## PDB files
 
 ## Targeted strings
-### bedrock_server: 935071 strings, 26688 relevant matches
-- The instant upper bound temporal weight factor must be in (0, 1]
+### bedrock_server: 935071 strings, 14836 relevant matches
 - DTLS-SRTP enabled; sending DTLS identity request (key type: 
 - construct_stateful_ticket
 - tls_parse_ctos_session_ticket
 - id-cmc-identityProof
 - brainpoolP192r1
 - tick begin
-- const char *entt::internal::pretty_function() [Type = RemoveFromAllEntitiesSystem<ActorChunkMoveFlagComponent>]
-- const char *entt::internal::pretty_function() [Type = ActorDiedComponent]
-- minecraft:behavior.move_to_land
-- minecraft:behavior.leap_at_target
-- minecraft:behavior.take_block
 - minecraft:behavior.trade_with_player
 - An entity with "minecraft:behavior.circle_around_anchor" can get stuck when "radius_range" and "height_offset_range" are both set to [0,0].
 - reach_mob_distance
-- const char *entt::internal::pretty_function() [Type = SynchedActorDataComponent]
 - const char *entt::internal::pretty_function() [Type = EditorWidgetDisplayEntityComponent]
 - randomTickSpeed
 - WidgetComponentEntityOptions
-- const char *entt::internal::pretty_function() [Type = std::variant<ScriptModuleMinecraft::ScriptActorType, std::string>]
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptInvalidActorError]
 - MobTeleportedToOwner
 - has_content_identity
-- behaviorPackCount
 - const char *entt::internal::pretty_function() [Type = LocalSpatialEntityFetcherFactoryComponent]
 - ActorPostAiStepTickSystem
 - minecraft:navigation.climb
 - second_spawn_chance
 - spawn_item
 - spawn_chance
-- minecraft:inventory
 - Maximum distance the entity will teleport when chasing a target
 - tickCount
 - gameTest.assert.didNotExpectEntityOfType
 - const char *entt::internal::pretty_function() [Type = FallFlyTicksComponent]
 - ServerWitherBossTickDeathSystem
 - TickServerPlayerMovementFinalSystem
-- PassengerSetActorLinkPacketSystem
 - Recipe
 - RecipeConstruction
 - const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const ECS::Profiling::Diagnostics::EntityDiagnosticTimingInfo *>]
 - GameDirectorEntityServer
 - InstantEffectsUseTicks
 - WanderingTrader
-- const char *entt::internal::pretty_function() [Type = ActorEvent]
 - const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const ItemStackRequestCereal::RecipeIngredientData *>]
-- const char *entt::internal::pretty_function() [Type = ItemUseInventoryTransaction::PredictedResult]
 - const char *entt::internal::pretty_function() [Type = std::allocator<cerealizer<RecipeIngredient>::SerializedData>]
-- Actor Data Bounding Box
 - entity_offset
 - const char *entt::internal::pretty_function() [Type = std::allocator<std::variant<RemoveScore, ChangePlayerScore, ChangeEntityScore, ChangeFakePlayerScore>>]
 - AvgServerSimTickTimeMS
 - ServerboundStonecutterSetRecipePacketPayload
-- const char *entt::internal::pretty_function() [Type = SetActorDataPacket]
 - SearchingForSpawn
 - const char *entt::internal::pretty_function() [Type = MobEffectPacketPayload::Event]
-- Used for inventory button press and in _updateInteraction() for a variety of purposes. From the client.
-- const char *entt::internal::pretty_function() [Type = InventorySlotPacketPayload]
-- Tracked Actor IDs
 - Multi-Recipe UUID
-- const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const ActorLink *>]
 - const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptBlockCustomComponentRandomTickAfterEvent]
 - const char *entt::internal::pretty_function() [Type = std::optional<Scripting::Closure<void (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptBlockCustomComponentRandomTickAfterEvent>)>>]
 - Failed to serialize the entity.
@@ -4196,35 +4176,16 @@
 - EntityStartSneakingAfterEvent
 - BlockComponentNamedTickEvent
 - const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptMobEffectInstance>]
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptActorStartSneakingAfterEvent]
 - ticks
 - Property "{}" does not exist on Entity of type "{}".
 - const char *entt::internal::pretty_function() [Type = Scripting::Result<Scripting::Promise<void, Scripting::Error>, ScriptModuleMinecraft::ScriptTickingAreaError, Scripting::EngineError>]
-- const char *entt::internal::pretty_function() [Type = Scripting::Result<std::string, ScriptModuleMinecraft::ScriptInvalidActorError>]
 - const char *entt::internal::pretty_function() [Type = Scripting::Result<std::vector<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptMobEffectInstance>>, ScriptModuleMinecraft::ScriptInvalidActorError>]
-- const char *entt::internal::pretty_function() [Type = Scripting::Result<std::optional<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptBlock>>, ScriptModuleMinecraft::ScriptInvalidActorError>]
 - EntityRaycastOptions
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraftNet::ScriptWebSocketFactory]
-- const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraftNet::ScriptWebSocketFactory>]
-- auto RepositoryLoading::loadAndUpgradePacks(PackSource &, IPackManifestFactory &, const IContentKeyProvider &, PackCommand::IPackCommandPipeline &)::(lambda)::operator()(PackSourceLoadResult) const
-- SetActorLink
-- InventoryContent
 - commands.clearspawnpoint.description
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptDamagedByActorCondition>]
-- const char *entt::internal::pretty_function() [Type = std::optional<ScriptModuleMinecraft::ScriptActorFilter>]
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::EventFilters::ScriptDataDrivenActorTriggerEventFilter>]
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter]
 - TickEvent
 - entityNamed
 - EntityHealEventOptions
 - entityHit
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptActorCreateEvent>]
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptActorHealthChangedAfterEvent>]
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptActorRemoveAfterEvent>]
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorItemPickupAfterEvent>]
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptActorStartSneakingAfterEvent>]
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptPlayerInventoryItemChangeAfterEvent>]
-- const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptActorHurtBeforeEvent>]
 - minecraft:deflate_sensor
 - TradeExperience
 - minecraft:block_sensor
@@ -4246,13 +4207,8 @@
 - commands.setworldspawn.description
 - recipe_construction
 - BedPositionZ
-- bind_to_actor
-- behavior.transport_items: At least one of "allowed_items" and "disallowed_items" must be empty
 - Spawn rules for minecraft:world_age_filter need to be put inside a json object - it has to start with an "{" and end with a "}" - using default values
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_50::ActorDocument]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::Legacy::ActorDocument]
 - Nearby cured villager discount step applied by legacy pricing.
-- Whether generated offers are persisted with the actor save data.
 - If true, all entities linked to this entity in a child relationship (eg. leashed) will also be despawned.
 - PressurePlateDarkOak_recipeId
 - ButtonSpruce_recipeId
@@ -4281,30 +4237,14 @@
 - virtual Bedrock::Threading::Async<GetServicesMetadataResponse> Bedrock::Services::discovery::api::EndpointDiscoveryApi::getServicesMetadata(GetServicesMetadataRequest &&)
 - const char *entt::internal::pretty_function() [Type = std::__hash_map_iterator<std::__hash_iterator<std::__hash_node<std::__hash_value_type<std::string, std::unordered_map<std::string, Bedrock::Services::discovery::model::ManagedMetadataValue>>, void *> *>>]
 - const char *entt::internal::pretty_function() [Type = std::__hash_map_iterator<std::__hash_iterator<std::__hash_node<std::__hash_value_type<HashedString, SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition>, void *> *>>]
-- const char *entt::internal::pretty_function() [Type = std::allocator<std::pair<const std::string, SharedTypes::v1_26_50::ActorDefinitions>>]
-- const char *entt::internal::pretty_function() [Type = std::__hash_map_const_iterator<std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<std::string, SharedTypes::v1_26_50::ActorDefinitions>, void *> *>>]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_40::StalkAndPounceOnTargetGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_30::RandomLookAroundAndSitGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_30::SitGoalDefinition]
 - minecraft:memory_sensor.in_range_of_block
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_20::Brain::MemoryGoals::FollowTargetGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_20::MingleGoalDefinition]
 - const char *entt::internal::pretty_function() [Type = std::allocator<std::pair<const HashedString, SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestPoiSensorEntryDefinition>>]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_0::DragonBaseGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_0::LookAtTradingPlayerGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_0::TimerActorFlag2GoalDefinition]
-- const char *entt::internal::pretty_function() [Type = std::unordered_map<std::string, SharedTypes::v1_21_90::ActorDefinitions>]
-- const char *entt::internal::pretty_function() [Type = std::pair<const std::string, SharedTypes::v1_21_90::ActorDefinitions>]
 - spawn_obstruction_predicate
 - const char *entt::internal::pretty_function() [Type = std::allocator<SharedTypes::v1_21_30::TradeItemList>]
 - const char *entt::internal::pretty_function() [Type = std::__wrap_iter<SharedTypes::v1_21_30::Trade *>]
 - const char *entt::internal::pretty_function() [Type = SharedTypes::Legacy::Spawn::Herd]
 - const char *entt::internal::pretty_function() [Type = std::variant<std::vector<SharedTypes::Legacy::Spawn::PermuteType>, SharedTypes::Legacy::Spawn::PermuteType>]
-- const char *entt::internal::pretty_function() [Type = std::__hash_map_iterator<std::__hash_iterator<std::__hash_node<std::__hash_value_type<std::string, std::variant<cereal::NullType, SharedTypes::Legacy::ActorDefinitions>>, void *> *>>]
-- const char *entt::internal::pretty_function() [Type = std::__hash_map_const_iterator<std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<std::string, SharedTypes::Legacy::ActorDefinitions>, void *> *>>]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::Beta::ActorDefinitions]
-- const char *entt::internal::pretty_function() [Type = std::allocator<std::pair<const std::string, SharedTypes::Beta::ActorDefinitions>>]
-- const char *entt::internal::pretty_function() [Type = std::__hash_map_iterator<std::__hash_iterator<std::__hash_node<std::__hash_value_type<std::string, SharedTypes::Beta::ActorDefinitions>, void *> *>>]
 - const char *entt::internal::pretty_function() [Type = SharedTypes::Beta::AtomicClientEntity::CompanionBlockAvoidanceComponentDefinition]
 - Local fingerprint does not match identity. Expected: 
 - Failed to create identity fingerprint, alg=
@@ -4312,38 +4252,24 @@
 - asn1_item_embed_new
 - mobileTelephoneNumber
 - virtual Bedrock::Threading::Async<ISignalingServiceConfigProvider::Token> SignalingServiceDedicatedServerConfigProvider::getAuthToken()
-- AquaticChargeAttackGoal
-- const char *entt::internal::pretty_function() [Type = ActorIsBeingDestroyedFlagComponent]
 - const char *entt::internal::pretty_function() [Type = SkipNormalTickComponent]
-- WeirdnessSpline for {:.2f} jaggedness factor 
 - +child_schedule
-- const char *entt::internal::pretty_function() [Type = GoalSelectorComponent]
-- minecraft:behavior.stroll_towards_village
-- minecraft:behavior.random_stroll
 - Breed
-- minecraft:behavior.stay_near_noteblock
-- minecraft:behavior.stomp_attack
 - SwimWithEntity
-- minecraft:behavior.sonic_boom
 - Can't use DragonHoldingPatternGoal unless Mob is an EnderDragon mob.
-- SharedTypes::Comprehensive::WorkComposterGoalDefinition::DEFAULT_USE_BLOCK_MAX
 - mobGriefing
 - const char *entt::internal::pretty_function() [Type = Scripting::Result_deprecated<Scripting::StrongTypedObjectHandle<Editor::ScriptModule::ScriptWidgetComponentEntity>>]
 - traderEmeraldCount
-- actorCounts
 - mobsPickedUpItems
 - Spawned
 - const char *entt::internal::pretty_function() [Type = MobEffectsComponent]
 - ActorUpdatePostTickPositionDeltaSystem::tick
 - secondSpawnChance
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_50::ActorDefinitionEventSubcomponentDefinition]
 - despawn_from_inactivity
-- [type: {}; validStart: {:d}; addedActor: {:d}; motionHint: {:d}; timestamp: {} (adj? : {:d}); pos: [{}]; rot: [{:f}, {:f}]; yheadrot: {:.2f}; onground: {:d}]
 - spawn_filter
 - If true, the entity will teleport randomly
 - Modifies the chance that the entity will teleport if the entity is in daylight
 - gameTest.assert.mobWontMove
-- const char *entt::internal::pretty_function() [Type = ActorGameTypeComponent]
 - DamageNearbyMobsServerSystem
 - TickServerPlayerResetFallDistanceSystem
 - PlayerTickBobPassengerSystem
@@ -4356,57 +4282,31 @@
 - ClientReadyToSpawn
 - const char *entt::internal::pretty_function() [Type = RespawnPacket]
 - Duration Ticks
-- ActorDefinition
-- 3 MoveActorAbsoluteData
-- const char *entt::internal::pretty_function() [Type = MoveActorAbsolutePacket]
-- Actor Runtime Id
-- const char *entt::internal::pretty_function() [Type = AddBehaviorTreePacket]
-- Total Sent Actor Motion Hints Packets: 
 - The target block is the same entity storage.
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptBlockInventoryComponentContainerV010>]
 - const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraft::NavigationScriptActorComponent>]
 - entityTypeFamilyTargets
 - EntityProjectileComponent
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptInventoryComponentContainer]
 - const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptNavigationClimbComponent>]
 - const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptNavigationFlyComponent>]
-- const char *entt::internal::pretty_function() [Type = std::__wrap_iter<ActorDefinitionModifier *>]
 - const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptProjectileHitEntityAfterEvent]
 - ScriptSystem::waitTicks failed as the after events handle was invalid.
 - const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const ScriptModuleMinecraft::ScriptTickingArea *>]
 - const char *entt::internal::pretty_function() [Type = std::vector<ScriptModuleMinecraft::ScriptEntityRaycastHit>]
-- const char *entt::internal::pretty_function() [Type = Scripting::Result<std::variant<float, bool, std::string>, ScriptModuleMinecraft::ScriptInvalidActorError, Scripting::EngineError, Scripting::Error>]
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<std::optional<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActor>>>]
 - const char *entt::internal::pretty_function() [Type = Scripting::Result<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActor>, ScriptModuleMinecraft::ScriptInvalidActorError, ScriptModuleMinecraft::ScriptLocationInUnloadedChunkError, ScriptMod
-- SetActorData
 - TargetEntity
 - commands.loot.failure.invalidSlotTypeForEntity
 - virtual Bedrock::Threading::Async<void> ServerInitialization::ServerInitializer::executeResourceLoadTasks()
 - spawnCategory
 - spawnParticle
-- const char *entt::internal::pretty_function() [Type = Scripting::Result<unsigned char, ScriptModuleMinecraft::ScriptInvalidActorError, ScriptModuleMinecraft::ScriptFogSettingsError>]
 - const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptSetSpawnEggFunction]
 - CarryOverBlockEntityDataFunction
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptKilledByActorCondition]
 - PlayerItemAttackEntityBeforeEvent
-- const char *entt::internal::pretty_function() [Type = std::optional<std::vector<ActorHealCause>>]
 - const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptItemCustomComponentHitEntityEvent>]
 - const char *entt::internal::pretty_function() [Type = Scripting::Closure<void (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptItemCustomComponentHitEntityEvent>, Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptCustomComponentPa
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptActorDieAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter>]
-- const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptActorAddEffectAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter>>]
-- const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptActorHealAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptActorHealEventFilter>>]
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptActorHealthChangedAfterEvent, Scripting::Privilege::Default, ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter>]
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptActorItemPickupAfterEvent>]
-- const char *entt::internal::pretty_function() [Type = entt::type_list<ScriptModuleMinecraft::EventFilters::ScriptActorContainerAccessEventFilter>]
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptActorStartSneakingAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptActorSneakingCh
-- const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptActorTamedAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptActorTamedEventFilter>>]
-- const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptPlayerInventoryItemChangeAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptInventoryItemE
 - const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptPlayerInteractWithEntityBeforeEvent, Scripting::Privilege::RestrictedExecAllowed>>]
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptActorTamedBeforeEvent, Scripting::Privilege::RestrictedExecAllowed, ScriptModuleMinecraft::Even
 - has_mob_effect
 - minecraft:entity_sensor
 - minecraft:entity_types
-- 1 Actor _setPos
 - Returns 1.0 if the entity is sleeping, else it returns 0.0.
 - Returns 1.0 if the entity is croaking, else it returns 0.0.
 - Returns 1.0 if the entity is grazing, or 0.0 if not.
@@ -4414,7 +4314,6 @@
 - Error: is_local_player called without an entity specified.
 - Error: is_cooldown_category called without a specified entity.
 - Error: cooldown_time_remaining called without a specified entity.
-- Error: query.relative_block_has_any_tag cannot be evaluated with the current scope. Scope requires an Actor.
 - Error: entity_biome_has_any_tags called without an entity.
 - Failed to register tick subscriber.
 -  ticks (requestId: 
@@ -4424,14 +4323,10 @@
 - AddTickingAreaType
 - commands.tickingarea-remove.byname.failure
 - commands.tickingarea.entitycount
-- combined_hotbar_and_inventory_items
 - recipe_equipment
-- inventory_items
 - attackmobs
 - entity.chest_raft.name
-- persona_actor_animation
 - const char *entt::internal::pretty_function() [Type = IgnoreHeadInWaterForSpawnSoundComponent]
-- RandomHoverGoal
 - Whether this trader uses the newer trade screen implementation.
 - Saves a home position for when the the entity is spawned.
 - Probability for a big wave hitting the entity. Only used if "movement_type" is "waves".
@@ -4441,22 +4336,14 @@
 - minecraft:recipe_furnace
 - Material Reduction Recipe: %s has too many outputs, the max is %d.
 - Smithing Transform Recipe: %s has an invalid addition item.
-- const char *entt::internal::pretty_function() [Type = std::shared_ptr<OnUseOnItemComponentLegacyFactoryData>]
 - minecraft:spider_spawn_egg
-- minecraft:iron_golem
 - Duplicate potion brewing recipe with input %s and reagent %s that outputs %s instead of previously registered output %s. Skipping recipe.
-- slot.inventory
-- TargetedActor
 - const char *entt::internal::pretty_function() [Type = EntityAttack::ValidationSettings]
 - Returns true if the subject entity is climbing.
-- ActorEventCoordinator::sendActorAcquiredItem actor: {}, item: {}, amount: {}, method: {}, secondaryActor: {}
-- ActorEventCoordinator::sendActorUseItem actor: {}, itemUsed: {}, itemUseMethod: {}
-- ActorEventCoordinator::sendActorCarriedItemChanged actor: {}, previouslyCarriedItem: {}, carriedItem: {}, hand: {}
 - SpawnRange
 - EntityTagList
 - on_tick
 - You can add arbitrary tags to a block in the base components or the permutations by starting the name with "tag:". These tags can be used for generic queries in recipes and any other components that take a block as a parameter.
-- NetherReactor
 - minecraft:dead_brain_coral_fan
 - {}{} {} {} %commands.tickingarea-list.circle.radius: {} %commands.tickingarea-list.chunks{}
 - spawnMobs
@@ -4467,9 +4354,7 @@
 - const char *entt::internal::pretty_function() [Type = std::optional<SharedTypes::v1_21_130::Brain::BrainDefinition>]
 - brain
 - sensor_entries
-- const char *entt::internal::pretty_function() [Type = std::__wrap_iter<SharedTypes::v1_26_40::DrinkPotionGoalDefinition::PotionData *>]
 - target_memory
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_30::OpenDoorGoalDefinition]
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_30::PushableByEntityComponentDefinition]
 - const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const SharedTypes::v1_26_30::PushableByEntityPreset *>]
 - const char *entt::internal::pretty_function() [Type = Bedrock::EnumSet<SharedTypes::v1_26_20::BlockDefinition::Connection::EnabledState>]
@@ -4477,13 +4362,9 @@
 - const char *entt::internal::pretty_function() [Type = std::__wrap_iter<SharedTypes::v1_26_20::Brain::MemorySetterDefinition *>]
 - minecraft:memory_behavior.look_at_entity
 - const char *entt::internal::pretty_function() [Type = std::__hash_map_const_iterator<std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<HashedString, SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestPoiSensorEntryDefinition>, void *> *>>
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_10::OfferFlowerGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_10::PlayDeadGoalDefinition]
 - const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const SharedTypes::v1_21_30::TradeItemList *>]
 - const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const SharedTypes::v1_21_30::TradeGroup *>]
 - internal_memory_access_mappings
-- const char *entt::internal::pretty_function() [Type = std::pair<const std::string, SharedTypes::v1_21_130::ActorDefinitions>]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_21_100::ActorDefinitions]
 - Spawn SpawnAboveBlockFilter
 - const char *entt::internal::pretty_function() [Type = std::optional<SharedTypes::Legacy::Spawn::HeightFilter>]
 - trial_spawner.charge_activate
@@ -4500,12 +4381,7 @@
 - const char *entt::internal::pretty_function() [Type = RemoveFromAllEntitiesSystem<EditorActorPauseTickNeededComponent>]
 - +minecraft:zombie_villager
 - minecraft:spawn_midnight_cat
-- minecraft:behavior.hold_ground
-- minecraft:behavior.random_look_around
-- minecraft:behavior.knockback_roar
 - Can't use SkeletonHorseTrapGoal unless Mob is an Equine mob.
-- SharedTypes::Comprehensive::WorkComposterGoalDefinition::DEFAULT_SOUND_DELAY_MAX
-- DefinitionType::DEFAULT_GOAL_COOLDOWN
 - const char *entt::internal::pretty_function() [Type = ActorTickNeededComponent]
 - Editor::Network::WidgetAddGuideSensorComponentPayload
 - At least one guide sensor direction must be enabled
@@ -4519,11 +4395,8 @@
 - Number of this item this entity wants to share.
 - MobLavaGravity
 - ClientEnderDragonTickDeathSystem
-- Cannot set "should_leash" for an actor without a LeashableComponent.
 - const char *entt::internal::pretty_function() [Type = RemoveFromAllEntitiesSystem<HorseWasOnGroundPreTravelComponent, MinecartPreNormalTickBlockPosComponent, SlimeWasOnGroundPreNormalTickComponent, WitherBossPreAIStepResultComponent>]
 - const char *entt::internal::pretty_function() [Type = ImitateMobSoundsComponent]
-- TakeItemActorPacketPayload
-- Unique Actor Id
 - UpdateTradePacket
 - CraftRecipeOptional
 - For some reason each respawn 1 packet is sent from the client and 3 are sent from the server.
@@ -4532,30 +4405,19 @@
 - const char *entt::internal::pretty_function() [Type = MobEquipmentPacketPayload]
 - SmithingTransformRecipePayload
 - Current Length In Ticks
-- Actor Bounding Box
 - removeScheduledNamedTick
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorType>]
 - const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptRecipeCraftingContext>]
-- const char *entt::internal::pretty_function() [Type = std::vector<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActor>>]
-- const char *entt::internal::pretty_function() [Type = std::__wrap_iter<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActor> *>]
-- const char *entt::internal::pretty_function() [Type = entt::type_list<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActor>>]
 - const char *entt::internal::pretty_function() [Type = Scripting::Result<void, ScriptModuleMinecraft::ScriptInvalidRecipeError, Scripting::EngineError>]
 - EntityRideableComponent
-- minecraft:ender_inventory
 - EntityIsTamedComponent
 - EntityMovementFlyComponent
 - spawnLocation
 - EntityDefinitionFeedItem
-- const char *entt::internal::pretty_function() [Type = std::optional<ScriptModuleMinecraft::ScriptActorQueryOptions>]
 - const char *entt::internal::pretty_function() [Type = std::__wrap_iter<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptMobEffectInstance> *>]
-- const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptActorQueryOptions>]
 - const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptSpawnEntityOptions]
 - spawnItem
-- actor_id_array_ptr
-- const char *entt::internal::pretty_function() [Type = ActorBlockSyncMessage::MessageId]
 - detach_from_entity
 - wasSpawned
-- ActorLocation
 - commands.generic.entity.notFound
 - EntitySpawnCallbackArgs
 - EntitySpawnReason
@@ -4564,30 +4426,15 @@
 - const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptEntitySpawnType>]
 - entityTypeOrId
 - generateLootFromEntity
-- const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const ActorHealCause *>]
 - EntityHitEventSignal
-- const char *entt::internal::pretty_function() [Type = Scripting::Closure<void (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorHitAfterEvent>)>]
-- const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptActorCreateEvent>]
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptDataDrivenActorTriggerAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptDataDrivenActorTriggerEventFilter>]
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptActorRemoveAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter>]
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptActorLoadAfterEvent>>]
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorLoadAfterEvent>]
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptActorUpgradeAfterEvent, Scripting::Privilege::Default, ScriptModuleMinecraft::EventFilters::ScriptDataDrivenActorTriggerEventFil
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptActorHitBlockAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter>>]
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorHealAfterEvent>]
 - Returns the entity's skin ID
-- query.get_actor_info_id
 - query.position called without an entity specified.
 - Error: entity_biome_has_all_tags cannot be evaluated with the current scope. Scope requires an Actor.
-- Error: query.has_property does not have an actor.
-- Actor event failed to set property %s
 - SpawnForced
 - 1 setSpawnPoint
 - minecraft:spawn_from_village
-- actors
 - Spawn rules json was not formatted as an object
 - minecraft:spawns_on_block_filter
-- copper_golem
 - show_trade_screen
 - If true, the `swim` game event will be emitted when the entity moves through a liquid.
 - banner_add_pattern_recipeId
@@ -4597,10 +4444,8 @@
 - Recipes::addShapedRecipe: adding an empty recipe!
 - Smithing Transform Recipe: %s has an invalid tag. They only supported one is %s.
 - Smithing Transform Recipe: %s has a null result item.
-- minecraft:legacy_trigger_on_hit_actor
 - minecraft:axolotl_spawn_egg
 - minecraft:straw_bed
-- Returns true when the enum actor property matches the value provided.
 - Returns true when the subject entity is in Overworld.
 - virtual void Level::_subTick()
 - minecraft:random_ticking
@@ -4612,13 +4457,8 @@
 - _scheduleNextAutoCompaction
 - jump_velocity_memory
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_0::Brain::MemorySensors::SensorRunMethod]
-- const char *entt::internal::pretty_function() [Type = std::vector<SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellStage>]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_40::BegGoalDefinition]
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_40::ManagedWanderingTraderComponentDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_40::MoveToBlockGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = std::__hash_map_const_iterator<std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<std::string, SharedTypes::v1_26_40::ActorDefinitions>, void *> *>>]
 - breed_radius
-- const char *entt::internal::pretty_function() [Type = std::__wrap_iter<SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor *>]
 - FindNearestBlock Sensor Component Definition
 - const char *entt::internal::pretty_function() [Type = Bedrock::EnumSet<SharedTypes::v1_26_20::BlockDefinition::PlacementPosition::EnabledState>]
 - found_poi_memory
@@ -4627,41 +4467,24 @@
 - Sensor Run Method
 - const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const SharedTypes::Reference<SharedTypes::AssetType::BlockOrEntity> *>]
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_21_30::TradeTier]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_21_120::AquaticChargeAttackGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_21_110::SlimeAttackGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_21_100::TransportItemsGoalDefinition]
 - Spawn IsExperimental
 - respawn_anchor.ambient
 - minecraft:memory_behavior.flee_threat
 - : Scheduled refresh in 
-- Non-monotonic clock behavior observed. Previous timestamp: 
-- SendingRateSmoothingFactor
-- The maximum increase factor must be positive: 
 - no_ticket
 - static brstd::expected<Bedrock::Threading::Async<void>, SaveCommandImpl::Errors> SaveCommandImpl::saveResume(Level &)
 - DedicatedServerAyncInitResult DedicatedServerInitialization::_combineInitSteps(TaskGroup &, Bedrock::Threading::IAsyncResultVector<DedicatedServerInitResultFactory>)
 - +minecraft:villager_v2
-- minecraft:behavior.sleep
-- PlaceBlockGoal:
-- minecraft:behavior.move_towards_home_restriction
-- minecraft:behavior.play
-- minecraft:behavior.ram_attack
-- Missing field "projectile_def" in "minecraft:behavior.fire_at_target"
 - const char *entt::internal::pretty_function() [Type = CurrentTickComponent]
-- ScriptBlockUtilityTaskService::VolumeTaskPromiseResult Editor::ScriptModule::ScriptBlockUtilityTaskService::_extrude(Scripting::ScriptObjectFactory &, const Vec3 &, brstd::optional<Editor::BlockUtils::Task::BlockUtilityExtrudeDirection>, brstd::optional<int>, 
 - respawnBlocksExplode
 - WidgetComponentEntity
 - const char *entt::internal::pretty_function() [Type = Editor::ScriptModule::ScriptWidgetComponentEntity]
 - const char *entt::internal::pretty_function() [Type = std::optional<Editor::ScriptModule::ScriptWidgetComponentGuideSensorOptions>]
 - const char *entt::internal::pretty_function() [Type = std::optional<Scripting::WidgetGuideSensorDirection>]
-- ActorClearPrevRidingIDSystem
 - sizeOfTradeFirstTimeVector
 - Navigation
 - The maximum horizontal and vertical distance another entity can be from this and have the filters checked against it.
-- debug_info_goals
 - debug_info_mob_properties
-- stored_in_inventory
-- const char *entt::internal::pretty_function() [Type = ActorDataSeatOffsetComponent]
 - const char *entt::internal::pretty_function() [Type = IsSolidMobComponent]
 - MobMovementDrag::Ground
 - ServerMobTickDeathSystem
@@ -4671,51 +4494,34 @@
 - MobOnPlayerJumpServerSystem
 - const char *entt::internal::pretty_function() [Type = TickWorldComponent]
 - Trader Tier
-- const char *entt::internal::pretty_function() [Type = SyncActorPropertyPacketPayload]
-- const char *entt::internal::pretty_function() [Type = InventoryAction]
 - RecipeSearchBarContainer
 - VillagerV2
-- MapItemTrackedActor Type
 - RecipeUnlockingContext
 - SetScoreboardIdentityPacketPayload
 - Scoreboard Identity Packet Type
 - const char *entt::internal::pretty_function() [Type = std::variant<RemoveScore, ChangePlayerScore, ChangeEntityScore, ChangeFakePlayerScore>]
-- SetActorMotionPacket
 - Instigator Mob Variant
-- Boss Actor ID
 - const char *entt::internal::pretty_function() [Type = std::__wrap_iter<ShapedRecipePayload *>]
 - const char *entt::internal::pretty_function() [Type = std::vector<MultiRecipePayload>]
-- AddItemActorPacket
 - Bedrock::Threading::IAsyncResult<AsyncJoinFinalVerdict>::Handle AsyncJoinTaskManager::handleAsyncJoinCallbacks(const NetworkIdentifier &, const PlayerAuthenticationInfo &, SubClientId)
 - entity.
 - const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptBlockCustomComponentTickAfterEvent>]
 - const char *entt::internal::pretty_function() [Type = std::optional<Scripting::Closure<void (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptBlockCustomComponentEntityFallOnAfterEvent>, Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::
-- const char *entt::internal::pretty_function() [Type = entt::type_list<Scripting::Closure<void (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptBlockCustomComponentActorAfterEvent>, Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::Scrip
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<std::optional<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorType>>>]
 - stickyType
 - BlockRecipeCraftingComponent
-- const char *entt::internal::pretty_function() [Type = entt::type_list<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptBlockInventoryComponentContainerV010>>]
-- const char *entt::internal::pretty_function() [Type = std::vector<ActorDefinitionFeedItem>]
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptCursorInventoryComponent>]
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptCursorInventoryComponent>]
-- Invalid actor selected.
 - EntityIsChestedComponent
 - EntityEquippableComponent
 - EntityCreateEvent
 - EntityHealthChangedAfterEvent
 - EntityContainerOpenedAfterEvent
-- const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const ActorDefinitionModifier *>]
 - tickInterval
 - applyKnockback is not supported for this entity.
 - const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptEntityWaypoint>]
 - const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptEntityVisibilityRules]
 - const char *entt::internal::pretty_function() [Type = entt::type_list<ScriptModuleMinecraft::ScriptEntityRaycastOptions>]
-- const char *entt::internal::pretty_function() [Type = Scripting::Result<bool, ScriptModuleMinecraft::ScriptInvalidActorError, Scripting::UnsupportedAPIError, Scripting::Error>]
 - const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptEntityRaycastOptions>]
 - memoryAllocatedSize
 - Strict Entity Interactions
-- BlockActorData
-- Behavior
 - Function listed in tick.json with name %s not found.
 - targetEntity
 - EntityPropertySelector
@@ -4725,25 +4531,16 @@
 - server_tick_time
 - Bedrock::Threading::SharedAsync<std::string> AsynchronousIPResolver::_resolve()
 - ScoreboardIdentityType
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorHasMarkVariantCondition>]
 - EntityHurtEventSignal
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptActorItemPickupAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptActorItemPickupEventFilter>]
 - const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptPlayerInteractWithEntityAfterEvent>]
 - const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptActorHitEntityAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter>>]
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorContainerOpenedAfterEvent>]
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptActorHealBeforeEvent, Scripting::Privilege::RestrictedExecAllowed, ScriptModuleMinecraft::EventFilters::ScriptActorHealEventFilt
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptActorHealBeforeEvent, Scripting::Privilege::RestrictedExecAllowed, ScriptModuleMinecraft::Event
 - const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptPlayerItemAttackEntityBeforeEvent>]
 - minecraft:managed_wandering_trader
-- minecraft:behavior.move_towards_restriction
-- minecraft:behavior.enderman_take_block
 - const char *entt::internal::pretty_function() [Type = ManagedWanderingTraderComponent]
 - Returns a struct representing the entity spell color for the specified entity. The struct contains '.r' '.g' '.b' and '.a' members, each 0.0 to 1.0. If no actor is specified, each member value will be 0.0.
 - Returns 1.0 if the entity has a rider, else it returns 0.0
 - Takes the armor slot index as a parameter, and returns 1.0 if the entity has armor in the requested slot, else it returns 0.0. 
 - Returns the roll angle of the head of the entity if it makes sense, else it returns 0.0.
-- Returns the hurt direction for the actor, otherwise returns 0.
-- Returns the structural integrity for the actor, otherwise returns 0.
 - Returns 1.0 if the entity is fleeing from mobs, else it returns 0.0.
 - Returns 1.0 if the entity is in love, else it returns 0.0.
 - Returns 1.0 if the entity is sneaking, else it returns 0.0.
@@ -4770,18 +4567,15 @@
 - Recipe has an invalid result
 - Smithing Trim Recipe: %s is invalid. Smithing Trim Recipes are only supported from version 1.20 onwards.
 - Recipe "%s" has the same ingredients as %s's recipe but outputs %s instead. Skipping duplicate %s recipe.
-- minecraft:legacy_trigger_on_hurt_actor
 - The "minecraft:durability_sensor" component requires a "minecraft:durability" component with positive "max_durability".
 - minecraft:agent_spawn_egg
 - minecraft:pig_spawn_egg
 - minecraft:shulker_spawn_egg
-- ItemUseInventoryTransaction::handle transItem: 
 - Returns true when the subject entity is in Nether.
 - It's not valid to get a block reference that is described by tags.
 - In trade file: 
 - DisplayEntityWidth
 - movingEntity
-- minecraft:exposed_copper_golem_statue
 - minecraft:trial_spawner
 - "execute_event_on_home_block" requires an appropriate entity target.
 - minecraft:mob
@@ -4792,45 +4586,23 @@
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_21_120::EntityTypes]
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_60::BlockDefinition::BlockEntityComponent]
 - const char *entt::internal::pretty_function() [Type = std::allocator<std::pair<const HashedString, SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition>>]
-- const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellData *>]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_40::MeleeBoxAttackGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = std::__hash_map_iterator<std::__hash_iterator<std::__hash_node<std::__hash_value_type<std::string, SharedTypes::v1_26_40::ActorDefinitions>, void *> *>>]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_30::SkeletonHorseTrapGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_30::LegacyWitherTargetHighestDamageGoalDefinition]
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_30::Brain::MemoryGoals::BreedGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_30::RandomFlyingGoalDefinition]
 - const char *entt::internal::pretty_function() [Type = std::__hash_map_iterator<std::__hash_iterator<std::__hash_node<std::__hash_value_type<HashedString, SharedTypes::v1_26_30::Brain::MemorySensors::FindJumpableBlockSensorEntryDefinition>, void *> *>>]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_30::DragonScanningGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = std::__hash_map_const_iterator<std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<std::string, SharedTypes::v1_26_30::ActorDefinitions>, void *> *>>]
 - const char *entt::internal::pretty_function() [Type = entt::meta_associative_container_traits<Bedrock::EnumSet<SharedTypes::v1_26_20::BlockDefinition::PlacementPosition::EnabledState>>::EnumSetIterator]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_20::MoveAroundTargetGoalDefinition]
 - minecraft:memory_sensor.game_event
-- const char *entt::internal::pretty_function() [Type = std::allocator<std::pair<const std::string, SharedTypes::v1_26_10::ActorDefinitions>>]
-- const char *entt::internal::pretty_function() [Type = std::__hash_map_const_iterator<std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<std::string, SharedTypes::v1_26_0::ActorDefinitions>, void *> *>>]
 - const char *entt::internal::pretty_function() [Type = std::equal_to<SharedTypes::Reference<SharedTypes::AssetType::Entity>>]
 - const char *entt::internal::pretty_function() [Type = std::vector<SharedTypes::v1_21_60::Spawn::Herd>]
 - const char *entt::internal::pretty_function() [Type = std::unordered_set<SharedTypes::v1_21_130::Brain::MemoryDefinition, SharedTypes::v1_21_130::Brain::MemoryDefinitionHash, SharedTypes::v1_21_130::Brain::MemoryDefinitionEquality>]
-- const char *entt::internal::pretty_function() [Type = std::pair<const std::string, SharedTypes::v1_21_120::ActorDefinitions>]
 - spawn_rate
 - const char *entt::internal::pretty_function() [Type = SharedTypes::Legacy::Spawn::DisallowSpawnInBubble]
-- const char *entt::internal::pretty_function() [Type = std::optional<SharedTypes::Legacy::OnHurtActorTriggerItemComponent>]
 - mob.pig.death
 - Parsing was terminated due to insufficient memory.
 - Bedrock Zip
-- BwRampupAccelMaxFactor
-- The bandwidth backoff lower bound factor must not be greater than 1: 
-- Back-off factor must be less than 1.
 - PROFESSION_INFO
 - Unknown server-authoritative-entity-attack-request-validation value '{}'. Expected disabled, observe, or enforce. Using the default.
 - player-tick-throttled-input-batch-size
 - loadOrCreateServerIdentityKey
-- const char *entt::internal::pretty_function() [Type = LocalConstBlockSourceFactoryComponent]
 - +work_schedule
-- min_altitude_factor
-- minecraft:behavior.admire_item
-- minecraft:behavior.stomp_turtle_egg
-- minecraft:behavior.move_to_village
-- minecraft:behavior.roll
 - SharedTypes::v1_26_10::TradeWithPlayerGoalDefinition::DEFAULT_MAX_DISTANCE_FROM_PLAYER
 - invisibleBedrock
 - const char *entt::internal::pretty_function() [Type = Bedrock::PubSub::Subscription]
@@ -4842,7 +4614,6 @@
 - mobsInteracted
 - mobVariant
 - never_despawn
-- A block node contains the 'block' as a string or as a node with the fields 'name' and 'states', an event to fire when the actor enters the block, and an event to fire when the actor exits the block.
 - spawn_offset
 - gameTest.assert.didNotExpectEntityInstance
 - const char *entt::internal::pretty_function() [Type = ActorIsImmobileFlagComponent]
@@ -4852,19 +4623,15 @@
 - const char *entt::internal::pretty_function() [Type = UnlockedRecipesPacketPayload]
 - const char *entt::internal::pretty_function() [Type = UnlockedRecipesPacket]
 - RecipeIngredient
-- const char *entt::internal::pretty_function() [Type = ItemUseInventoryTransaction::ClientCooldownState]
 - const char *entt::internal::pretty_function() [Type = ItemStackRequestCereal::RecipeNetIdConstraint]
 - Input tick
 - This is not used for much anymore, only the Particle command (spawn particle by name at a location) and for ScriptServerSpawnParticleAttachedToActor and ScriptServerSpawnParticleInWorldEvent.
 - const char *entt::internal::pretty_function() [Type = std::vector<Memory::MemoryCategoryCounter>]
-- RemoveActorPacketPayload
 - PlayerSpawn
 - MobArmorEquipmentPacket
 - const char *entt::internal::pretty_function() [Type = LegacyTelemetryEventPacketPayload::MobBorn]
-- const char *entt::internal::pretty_function() [Type = std::variant<NormalTransactionData, InventoryMismatchData, ItemUseInventoryTransaction, ItemUseOnActorInventoryTransaction, ItemReleaseInventoryTransaction>]
 - If a delay is set on a repeating command block, should the command execute on first tick, or on first delay?
 - Execute On First Tick
-- AddActorPacket
 - onEntityFallOn
 - const char *entt::internal::pretty_function() [Type = entt::type_list<Scripting::Closure<void (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptBlockCustomComponentRandomTickAfterEvent>, Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::
 - Entity storage is full.
@@ -4873,56 +4640,30 @@
 - const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptInvalidRecipeError]
 - EntityMarkVariantComponent
 - Mobile
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptInventoryComponentContainer>]
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptActorCreateEvent]
 - TickingAreaManager
 - const char *entt::internal::pretty_function() [Type = Scripting::Result<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptEntityWaypoint>, ScriptModuleMinecraft::ScriptInvalidWaypointTextureSelectorError>]
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptActorApplyDamageOptions]
-- const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorComponent> *>]
-- const char *entt::internal::pretty_function() [Type = std::__wrap_iter<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorComponent> *>]
-- const char *entt::internal::pretty_function() [Type = Scripting::Result<std::optional<std::variant<double, float, bool, std::string, Vec3>>, ScriptModuleMinecraft::ScriptInvalidActorError>]
 - spawnAtLocation
-- const char *entt::internal::pretty_function() [Type = Scripting::Closure<bool (Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptActor>)>]
 - EntityComponentTypeMap
 - Memory Used Count
 - Bedrock::Threading::Async<NetherNet::ESessionError> JsonRpc::WebRtcComponent::sendJsonRpcSignal(NetherNet::NetworkID, NetherNet::NetworkID, const std::string &)
-- SyncActorProperty
 - commands.mobevent.eventSetToTrue
 - EntityId
 - server_tick_timings
-- const char *entt::internal::pretty_function() [Type = Scripting::Result<Scripting::Promise<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraftServerUI::ScriptModalFormResponseV2>, ScriptModuleMinecraftServerUI::ScriptFormRejectError>, Scripting::EngineErr
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter]
-- const char *entt::internal::pretty_function() [Type = entt::type_list<std::vector<SharedTypes::Legacy::ActorDamageCause>>]
 - const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptTickEvent, Scripting::Privilege::Default>>]
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptActorHurtAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter>]
 - entityContainerClosed
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorUpgradeAfterEvent>]
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorAddEffectAfterEvent>]
-- const char *entt::internal::pretty_function() [Type = Scripting::Closure<void (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorDieAfterEvent>)>]
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptActorItemDropAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptActorItemDropEventFilt
-- const char *entt::internal::pretty_function() [Type = Scripting::Closure<void (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorContainerOpenedAfterEvent>)>]
 - const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptPlayerSpawnAfterEvent>>]
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptPlayerInventoryItemChangeAfterEvent, Scripting::Privilege::Default, ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEven
-- const char *entt::internal::pretty_function() [Type = Scripting::RestrictedExecClosure<void (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorHurtBeforeEvent>)>]
-- const char *entt::internal::pretty_function() [Type = Scripting::RestrictedExecClosure<void (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorTamedBeforeEvent>)>]
-- Error loading Actor Properties
-- Error loading Actor Alias %s, property %s has unsupported type
 - Returns the number of ticks elapsed since the user last hit something while using a kinetic weapon. Returns -1.0 if no kinetic weapon is being used or if nothing has been hit yet. Hits that occur while the user is unloaded are not counted.
 - Returns the entity's mark variant
 - Returns the X eye rotation of the entity if it makes sense, else it returns 0.0.
 - Returns 1.0 if the entity is playing dead, else it returns 0.0.
 - Returns the maximum health of the entity, or 0.0 if it doesn't make sense to call on this entity.
 - Combines any valid entity references from all arguments into a single array.  Note that order is not preserved, and duplicates and invalid values are removed.
-- Error: query.relative_block_has_all_tags cannot be evaluated with the current scope. Scope requires an Actor.
-- Error: query.block_has_all_tags cannot be evaluated with the current scope. Scope requires an Actor.
 - Error: entity_biome_has_all_tags requires tags to be in the format 'my_tag_name'.
 - SelectionContainerEntity
 - commands.tickingarea-add-bounds.preload.success
 - For entity %s, "attack_interval" must be non-negative; got [min=%f, max=%f]. Values < 0 are ignored at runtime (treated as 0).
 - SummonEntity
 - minecraft:spawns_above_block_filter
-- behavior_peasant
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_40::ActorDocument]
 - Determines if the trades should persist when the mob transforms. This makes it so that the next time the mob is transformed to something with a trade_table or economy_trade_table, then it keeps their trades.
 - stoneslab2_RedSandstone_recipeId
 - stoneslab2_redsandstone_heiroglyphs_recipeId
@@ -4930,7 +4671,6 @@
 - minecraft:creeper_spawn_egg
 - minecraft:phantom_spawn_egg
 - warped_fungus_on_a_stick
-- ItemUseInventoryTransaction::handle - InventoryTransactionError::SourceItemMismatch - selectedSlot = 
 - Returns true when the designated equipment location for the subject entity is completely empty.
 - Returns true when the subject entity is holding a ranged weapon like a bow or crossbow.
 - Returns true if the subject entity is visible.
@@ -4940,38 +4680,27 @@
 - minecraft:ticking
 - minecraft:brain_coral
 - "unleash" requires an appropriate entity target.
-- actor_match
 - [Identity] a=identity envelope is missing string `idp.protocol` field
 - Bedrock::Threading::Async<void> ResourceLoadManager::ResourceLoadTaskGroup::queue(ResourceTaskCallback, ResourceMainThreadCallback, uint32_t)
 - .memory
 - const char *entt::internal::pretty_function() [Type = std::__hash_map_iterator<std::__hash_iterator<std::__hash_node<std::__hash_value_type<std::string, Bedrock::Services::discovery::model::ManagedMetadataValue>, void *> *>>]
 - const char *entt::internal::pretty_function() [Type = std::optional<std::unordered_map<std::string, std::unordered_map<std::string, Bedrock::Services::discovery::model::ManagedMetadataValue>>>]
 - const char *entt::internal::pretty_function() [Type = std::__hash_map_const_iterator<std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<std::string, Bedrock::Services::discovery::model::ManagedServiceEnvironmentMetadata>, void *> *>>]
-- TargetGoalDefinition
-- const char *entt::internal::pretty_function() [Type = SharedTypes::BaseGoalDefinition::Flag]
 - const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const SharedTypes::Legacy::MobEffectInstance *>]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_40::SquidOutOfWaterGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_40::StompAttackGoalDefinition]
 - search_pos_memory
 - minecraft:memory_behavior.panic
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_20::MoveTowardsTargetGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_30::OwnerHurtTargetGoalDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_30::RiseToLiquidLevelGoalDefinition]
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntityComponentDefinition]
 - Find Nearest Attackable Entity Sensor Component Definition
 - const char *entt::internal::pretty_function() [Type = std::pair<const HashedString, SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition>]
 - const char *entt::internal::pretty_function() [Type = std::allocator<std::pair<const HashedString, SharedTypes::v1_26_30::Brain::MemorySensors::RandomLandPositionSensorEntryDefinition>>]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_20::PrecipitationBehavior]
 - entity_to_spawn
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_20::Brain::MemorySensors::GameEvents::GameEventType]
 - const char *entt::internal::pretty_function() [Type = std::allocator<SharedTypes::v1_26_20::Brain::MemorySetterDefinition>]
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestEntityComponentDefinition]
-- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_21_110::SwimUpForBreathGoalDefinition]
 - const char *entt::internal::pretty_function() [Type = SharedTypes::Legacy::Spawn::DensityLimit]
 - const char *entt::internal::pretty_function() [Type = std::optional<SharedTypes::Legacy::Spawn::DensityLimit>]
 - const char *entt::internal::pretty_function() [Type = std::__wrap_iter<SharedTypes::Legacy::Spawn::Herd *>]
 - pausemobgrowth
-- Legacy OnHurtActorTriggerItemComponent
 - const char *entt::internal::pretty_function() [Type = SharedTypes::Beta::AtomicClientEntity::AABBDimensionsComponentDefinition]
 - const char *entt::internal::pretty_function() [Type = SharedTypes::Beta::AtomicClientEntity::AtomicClientEntityDescription]
 - Zlib deflateInit2 failed because of invalid initialization or it wasn't able to allocate memory for internal state.
@@ -4979,33 +4708,19 @@
 - memory used
 - entityUInfo
 - brainpoolP160t1
-- dhSinglePass-cofactorDH-sha384kdf-scheme
 - static brstd::expected<Bedrock::Threading::Async<void>, SaveCommandImpl::Errors> SaveCommandImpl::saveHold(Level &, FileArchiver *)
 - Deleted server identity key at %%s.
 - +fisher_schedule
 - DragonSpawned
 - minecraft:bastion_treasure_brains_center_brain
 - minecraft:bastion_mobs_sword_piglin
-- minecraft:behavior.find_underwater_treasure
-- minecraft:behavior.panic
-- minecraft:behavior.random_hover
-- CroakGoal
-- minecraft:behavior.swim_idle
-- minecraft:behavior.dragonstrafeplayer
-- minecraft:behavior.harvest_farm_block
-- minecraft:behavior.place_block
 - This entity is not a Guardian mob-type.
 - const char *entt::internal::pretty_function() [Type = MobBodyRotationComponent]
 - Grabbed
-- const char *entt::internal::pretty_function() [Type = Scripting::ScriptObjectFactory]
-- actorNameId
 - const char *entt::internal::pretty_function() [Type = Editor::ScriptModule::ScriptWidgetComponentGuideSensorOptions]
 - const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<Editor::ScriptModule::ScriptWidgetComponentEntity>]
 - tickingChunkCount
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptActor]
 - Minecraft.Bedrock.Editor.Server
-- ActorRefreshComponents
-- 1 ActorUpdatePositionSystem
 - minecraft:navigation.hover
 - damage_per_tick
 - despawn_from_distance
@@ -5019,42 +4734,25 @@
 - RecipeBlocks
 - Trade2Ingredient1Container
 - CloneContainerBlockEntityRemovalFix
-- const char *entt::internal::pretty_function() [Type = ItemUseInventoryTransaction]
-- const char *entt::internal::pretty_function() [Type = ItemUseOnActorInventoryTransaction]
-- Actor Id
-- Actor Data
-- mTargetPlayerId is a ActorUniqueID
 - RespawnPacketPayload
-- 	Actor MUST have the NPCComponent to be handled. 
-- 	We currently only use this for EDU, but the goal was to expose the NPC Component to creators.
 - MobEffectPacketPayload::Event
 - const char *entt::internal::pretty_function() [Type = MobEffectPacketPayload]
-- const char *entt::internal::pretty_function() [Type = std::__wrap_iter<ActorLink *>]
-- const char *entt::internal::pretty_function() [Type = std::vector<ActorRuntimeID>]
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptActorTypeIterator>]
 - const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptBlockEntityStorageComponent>]
 - const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptBlockRecipeCraftingComponent>]
 - EntityBaseMovementComponent
 - spawnevent
-- const char *entt::internal::pretty_function() [Type = ActorDefinitionFeedItem]
 - EntityOnFireComponent
 - tickRange
 - EntityNavigationFloatComponent
-- const char *entt::internal::pretty_function() [Type = Scripting::Result<int, ScriptModuleMinecraft::ScriptInvalidActorError>]
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptItemActorComponent]
 - EntityItemPickupAfterEvent
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptActorUpgradeAfterEvent]
-- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptActorStopSneakingAfterEvent]
 - TickingAreaErrorReason
 - ScriptTickingAreaManager::getTickingArea: Failed to create dimension handle.
 - EntityVisibilityRules
 - getDefaultSpawnLocation
 - EntityHealCause
-- InventoryComponentContainer
 - assertEntityInstancePresentInArea
 - TicksPerDay
 - const char *entt::internal::pretty_function() [Type = const UserEntityIdentifierComponent *]
-- actor_array_ptr
 - Bedrock::Threading::Async<PackModifications> RepositoryLoading::loadPacks(TaskGroup &, LoadTaskData &)
 - Bedrock::Threading::Async<void> RepositoryLoading::refreshPacks(std::shared_ptr<AllRefreshTaskData>)
 - SetScoreboardIdentity
@@ -5062,38 +4760,27 @@
 - UnlockableRecipeValues
 - EntityEquipmentSlot
 - virtual void ServerLevel::_subTick()
-- const char *entt::internal::pretty_function() [Type = Scripting::Result<Scripting::Promise<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraftServerUI::ScriptMessageFormResponseV2>, ScriptModuleMinecraftServerUI::ScriptFormRejectError>, Scripting::EngineE
-- const char *entt::internal::pretty_function() [Type = Scripting::Result<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraftServerUI::ScriptCustomForm>, ScriptModuleMinecraft::ScriptInvalidActorError>]
 - const char *entt::internal::pretty_function() [Type = Bedrock::Http::StatusCode]
 - Memory
 - const char *entt::internal::pretty_function() [Type = Scripting::Result<void, ScriptModuleMinecraft::ScriptSpawnRulesInvalidRegistryError, ScriptModuleMinecraft::ScriptNamespaceNameError, Scripting::InvalidArgumentError>]
 - setSpawnPoint
 - Provided value is not an Entity or is an invalid Entity ID 
-- const char *entt::internal::pretty_function() [Type = Scripting::Result<void, ScriptModuleMinecraft::ScriptInvalidActorError, ScriptModuleMinecraft::ScriptRawMessageError>]
-- const char *entt::internal::pretty_function() [Type = Scripting::Result<ControlScheme::Scheme, ScriptModuleMinecraft::ScriptInvalidActorError>]
-- const char *entt::internal::pretty_function() [Type = Scripting::Result<ScriptingInputButtonState, ScriptModuleMinecraft::ScriptInvalidActorError, Scripting::EngineError>]
 - const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptPlayerCraftRecipeAfterEvent]
 - const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptItemCustomComponentHitEntityEvent]
 - entityLoad
 - projectileHitEntity
 - entityRemove
 - const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptActorHitEntityAfterEvent, Scripting::Privilege::Default, ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter>]
-- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptActorHurtAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptActorEventFilter>>]
-- const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptActorHealthChangedAfterEvent>]
 - playerSpawn
 - const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptPlayerSpawnAfterEvent, Scripting::Privilege::Default>>]
-- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptActorHurtBeforeEvent, Scripting::Privilege::RestrictedExecAllowed, ScriptModuleMinecraft::Eve
 - ERROR: Invalid entity identifier '%s', can only use minecraft: if overriding existing entities
-- minecraft:behavior.is_tamed
 - query.invulnerable_ticks
 - Returns 1.0 if the entity is on fire, else it returns 0.0.
 - Returns the rotation of the bed the player is sleeping on.
 - Returns 1.0 if the entity is silent, else it returns 0.0.
-- DEPRECATED after 1.20.40. Returns 1.0 if behavior.timer_flag_1 is running, else it returns 0.0.
 - Returns a number representing the server RAM memory tier, 0 = 'SuperLow', 1 = 'Low', 2 = 'Mid', 3 = 'High', or 4 = 'SuperHigh'. Available on the server side (Behavior Packs) only.
 - Error: time_since_last_vibration_detection called on an entity with no actor.
 - query.server_memory_tier can only be used within an entity-specific context.
-- ScriptFloodSession::VoidTaskPromiseResult Editor::ScriptModule::ScriptFloodSession::_apply(Scripting::ScriptObjectFactory &, const Scripting::StrongTypedObjectHandle<ScriptFloodResult> &, bool, bool, const std::string &, brstd::optional<int>)
 - ScheduleActionClear
 - spawnpoint
 - tile.respawn_anchor.notValid
@@ -5110,20 +4797,333 @@
 - minecraft:mule_spawn_egg
 - minecraft:tadpole_spawn_egg
 - const char *entt::internal::pretty_function() [Type = std::optional<EntityPlacerItemComponentLegacyFactoryData>]
-- ItemUseOnActorInventoryTransaction::handle mItem: 
 - Returns true when the subject entity is in water.
 - Tests whether the target has any trade supply left. Will return false if the target cannot be traded with.
-- factor_current
 - tile.bed.occupied
 - Could not spawn Entity
 - const char *entt::internal::pretty_function() [Type = br::StaticSpawnArea]
 - minecraft:geometry.straw_bed_head
 - BlockQueuedTickingComponentProxy
 - mooshrooms_spawnable_on
-- actor_rule
 - Failed to create identity assertion
 - memory_performance_tier
 - const char *entt::internal::pretty_function() [Type = Bedrock::Services::discovery::model::EnvironmentQueryResponseData]
+- Mobile serial: 
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_60::EconomyTradeableComponentDefinition]
+- minecraft:memory_behavior.ram_attack
+- const char *entt::internal::pretty_function() [Type = std::vector<SharedTypes::v1_26_40::PushableByEntityPreset>]
+- on_breed
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<SharedTypes::Legacy::ActorDamageCause>]
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition]
+- const char *entt::internal::pretty_function() [Type = std::allocator<std::pair<const HashedString, SharedTypes::v1_26_30::Brain::MemorySensors::FindJumpableBlockSensorEntryDefinition>>]
+- const char *entt::internal::pretty_function() [Type = std::allocator<std::pair<const HashedString, SharedTypes::v1_26_30::Brain::MemorySensors::InRangeOfBlockSensorEntryDefinition>>]
+- const char *entt::internal::pretty_function() [Type = std::__hash_map_const_iterator<std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<HashedString, SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition>
+- const char *entt::internal::pretty_function() [Type = entt::meta_associative_container_traits<Bedrock::EnumSet<SharedTypes::v1_26_20::BlockDefinition::PlacementDirection::EnabledState>>::EnumSetIterator]
+- Find Nearest Entity Sensor Entry
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition]
+- const char *entt::internal::pretty_function() [Type = std::allocator<SharedTypes::v1_21_120::MobDescriptor>]
+- const char *entt::internal::pretty_function() [Type = std::__hash_map_iterator<std::__hash_iterator<std::__hash_node<std::__hash_value_type<HashedString, SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition>, void *> *>>]
+- Spawn Description
+- const char *entt::internal::pretty_function() [Type = std::allocator<SharedTypes::v1_21_30::TradeItem>]
+- minecraft:emitter_shape_entity_aabb
+- Spawn HeightFilter
+- Spawn WorldAgeFilter
+- const char *entt::internal::pretty_function() [Type = SharedTypes::Legacy::Spawn::SpawnAboveBlockFilter]
+- respawn_anchor.set_spawn
+- power.off.sculk_sensor
+- Scheduler
+- There was insufficient memory to determine whether the regular expression could match the specified character sequence.
+- : Scheduled create-permission-request in 
+- dentity generated failed, not_before is after not_after.
+- CurlMulti::ScheduleTaskQueueCallback: XTaskQueueSubmitDelayedCallback failed
+- brainpoolP256t1
+- persistent-ticking-area-max-count
+- Invalid server identity key file '{}'.
+- The entity's slot to remove and drop the item from, if any, upon successful interaction. 
+- BreedableSystem
+- MobEffectSystem
+- WardenSpawnTrackerSystem
+- minecraft:bastion_mobs_crossbow_piglin
+- This entity must be a Mob type to use and add minecraft:behavior(s).
+- Can't use SquidOutOfWaterGoal unless Mob is a Squid mob.
+- minecraft:invisibleBedrock
+- PlayerStateControllerService: Failed to register for player tick events [{}].
+- const char *entt::internal::pretty_function() [Type = Editor::Network::WidgetComponentStateChangePayload::ComponentStateEntity]
+- mobSpawning
+- recipeBookShown
+- secondSpawnPercentChance
+- Only Mob type Actors may use the AngryComponent.
+- gameTest.assert.expectEntityInstance
+- const char *entt::internal::pretty_function() [Type = DamageNearbyMobsComponent]
+- const char *entt::internal::pretty_function() [Type = MobAllowStandSlidingFlagComponent]
+- const char *entt::internal::pretty_function() [Type = TickDeathNeededComponent]
+- const char *entt::internal::pretty_function() [Type = MobOnPlayerJumpRequestComponent]
+- MobSetPreviousRotSystem
+- MovementTickResetTemporaryComponentsSystem
+- RecipeSearch
+- Verify the recipe net id is non-zero
+- MemoryCategoryCounter
+- CraftRecipe
+- const char *entt::internal::pretty_function() [Type = std::allocator<ItemStackRequestCereal::RecipeIngredientData>]
+- Only Spawn V1 Villagers
+- SpawnSettings
+- const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const std::variant<RemoveScore, ChangePlayerScore, ChangeEntityScore, ChangeFakePlayerScore> *>]
+- const char *entt::internal::pretty_function() [Type = std::__wrap_iter<std::variant<RemoveScore, ChangePlayerScore, ChangeEntityScore, ChangeFakePlayerScore> *>]
+- const char *entt::internal::pretty_function() [Type = ScoreboardIdentityPacketType]
+- ServerboundStonecutterSetRecipePacket
+- const char *entt::internal::pretty_function() [Type = std::__wrap_iter<const Memory::MemoryCategoryCounter *>]
+- const char *entt::internal::pretty_function() [Type = PlayerRespawnState]
+- MobBorn
+- Block named tick events are unavailable for this block.
+- A block cannot have more than four scheduled events.
+- const char *entt::internal::pretty_function() [Type = std::optional<Scripting::Closure<void (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptBlockCustomComponentTickAfterEvent>)>>]
+- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptBlockCustomComponentNamedTickAfterEvent]
+- const char *entt::internal::pretty_function() [Type = entt::type_list<Scripting::Closure<void (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptBlockCustomComponentNamedTickAfterEvent>, Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::S
+- BlockEntityStorageComponent
+- BlockRecipeProcessingComponent
+- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptBlockEntityStorageComponent>]
+- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptRecipeCraftingContext]
+- EntityIsStunnedComponent
+- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptNavigationClimbComponent]
+- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptNavigationClimbComponent>]
+- EntityHitInformation
+- TickingArea
+- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptEntityRaycastOptions]
+- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptScoreboardIdentity>]
+- const char *entt::internal::pretty_function() [Type = entt::type_list<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptScoreboardIdentity>>]
+- respawn
+- commands.clearspawnpoint.success.multiple
+- commands.mobevent.eventSetToFalse
+- commands.spawnParticleEmitter.description
+- Entity count cannot be 0
+- Cannot register spawn rules predicates outside of the ModuleStartup event.
+- const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptEntitySpawnType>]
+- clearPropertyOverridesForEntity
+- const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptSpawnRulesRegistry>]
+- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptPlayerSpawnAfterEvent>]
+- const char *entt::internal::pretty_function() [Type = Scripting::TypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredAfterEventSignal<ScriptModuleMinecraft::ScriptPlayerCraftRecipeAfterEvent, ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEvent
+- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptPlayerCraftRecipeAfterEvent>]
+- const char *entt::internal::pretty_function() [Type = std::optional<ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilter>]
+- sensor_range
+- abort_navigation_on_stop
+- ClientRealTick
+- const char *entt::internal::pretty_function() [Type = SpawnEggInteractComponent]
+- Returns whether or not the entity is currently leashing other entities of the designated types.
+- Returns the sneeze counter of the entity.
+- Takes one argument as a parameter.  Returns the nth head y rotation of the entity if it makes sense, else it returns 0.0. Horses, zombie horses, skeleton horses, donkeys and mules require a second parameter that clamps rotation in degrees.
+- Takes one or two arguments as parameters. Returns the head y world-rotation of the rider entity at the provided index, else it returns 0.0. Horses, zombie horses, skeleton horses, donkeys and mules require a second parameter that clamps rotation in degrees.
+- Returns the entity's yaw speed
+- Returns 1.0 if the entity is breathing, else it returns 0.0.
+- Returns 1.0 if the entity is enchanted, else it returns 0.0.
+- Returns 1.0 if the entity is gliding, else it returns 0.0.
+- Returns 1.0 if the entity is sprinting, else it returns 0.0.
+- Returns 1.0 if the entity is doing a jump goal jump, else it returns 0.0.
+- Error: block_neighbor_has_all_tags requires four parameters (x, y, z, state) representing the location of the block relative to the current entity, and the state you are interested in.
+- Error: entity_biome_has_any_identifier isn't supported on the server.
+- commands.tickingarea-add-circle.success
+- %commands.tickingarea-list.success.allDimensions
+- become_villager_v2
+- SpawnedByNight
+- minecraft:use_entity
+- mob_detect_dist
+- Spawn rules for {} specified a delay without a target identifier.
+- ActorSpawnLegacyParser legacy parser expects jsonString input format
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_21_60::Spawn::Contents]
+- Duration, in seconds, for which mob won't barter items if it was hurt.
+- banner_duplicate_recipeId
+- heiroglyphs_sandstone_recipeId
+- Recipe ingredient is invalid: Must contain a valid item name
+- Recipe has no result item(s)
+- extending_cartography_recipeId
+- on_not_hurt_entity
+- minecraft:frog_spawn_egg
+- minecraft:frostbite_spawn_egg
+- minecraft:squid_spawn_egg
+- minecraft:wandering_trader_spawn_egg
+- minecraft:warped_fungus_on_a_stick
+- minecraft:spawn_medium
+- Returns true when the subject entity is underground. An entity is considered underground if there are non-solid blocks above it.
+- Returns true when the subject entity is holding a item with the specified component.
+- Returns true if the subject entity is sneaking.
+- Returns true if the subject entity is the variant number provided.
+- Tests if the subject is the last player who attacked the entity in the last {} seconds, or the last mob to do so in the last {} seconds.
+- Client{} ticking systems
+- num_to_select[{}] must not be greater than the number of trades[{}]
+- MaxSpawnDelay
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_20::BlockDefinition::DeprecatedQueuedTickingComponent]
+- BlockEntityStorage
+- SpawnedCreakingID
+- minecraft:exited_disturbed_hive
+- carry_over_block_entity_data
+- static Bedrock::Threading::Async<brstd::optional<KeyIdToMinecraftServiceKeyMap>> MinecraftServiceKeysRequestHandler::getKeys(TaskGroup &, const std::string &, bool)
+- const char *entt::internal::pretty_function() [Type = Bedrock::Services::TimeSpan]
+- charge_position_memory
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_50::InteractionData::RepairEntityItemData]
+- const char *entt::internal::pretty_function() [Type = std::unordered_map<HashedString, SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition>]
+- Find Jumpable Block Sensor Entry
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<SharedTypes::Brain::BlockRef>]
+- const char *entt::internal::pretty_function() [Type = std::pair<const HashedString, SharedTypes::v1_26_30::Brain::MemorySensors::FindJumpableBlockSensorEntryDefinition>]
+- Memory Sensor Response Definition
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestPoiSensorEntryDefinition]
+- Find Nearest Poi Sensor Entry
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_10::Brain::MemoryGoals::LookAtEntityGoalDefinition]
+- const char *entt::internal::pretty_function() [Type = std::optional<SharedTypes::v1_20_50::ShouldDespawnItemComponent>]
+- const char *entt::internal::pretty_function() [Type = SharedTypes::Legacy::Spawn::SpawnOnSurface]
+- mob.armor_stand.place
+- Delta value too large ( >= 2^16 ticks )
+- tlsext_tick
+- brainpoolP512r1
+- professionItems
+- Bedrock::Threading::CachedAsyncExecuteAsyncResult<std::string> Bedrock::Services::AuthHelper::_getAuthToken(int, AzureGetTokenHttpCall, const std::string &)
+- entityAttackRangeTolerance
+- player-rewind-min-correction-delay-ticks
+- Unable to open server identity key file '{}'.
+- NavigationSystem
+- ConvertedFromVillagerV1
+- IsRespawning
+- Can't use SilverfishWakeUpFriendsGoal unless Mob is a Silverfish.
+- const char *entt::internal::pretty_function() [Type = NavigationComponent]
+- Editor::Network::WidgetAddEntityComponentPayload
+- mobLoot
+- const char *entt::internal::pretty_function() [Type = Scripting::Result_deprecated<Scripting::StrongTypedObjectHandle<Editor::ScriptModule::ScriptWidgetComponentGuideSensor>>]
+- Error: Mob Effect '%s' specified in 'mob_effect_immunity' is not valid.
+- entity_filter
+- firstSpawnCount
+- despawn_from_chance
+- If true the subsensors' range is additive on top of the entity's size.
+- gameTest.assert.wrongEntityItemCount
+- const char *entt::internal::pretty_function() [Type = CollidableMobFlagComponent]
+- MovementInterpolatorSystem::tickServer
+- EntitySensorSystem
+- RemoveAllUnlockedRecipes
+- This allows someone to sync between server and client tags and enums on mobs or on the level.
+- NonTickingAreasNoLongerConsideredLoaded
+- ItemEntity
+- entity_offset_x
+- const char *entt::internal::pretty_function() [Type = std::optional<CameraInstructionOptions::SetInstruction::EntityOffsetOption>]
+- ChangeEntityScore
+- SetSpawnPositionPacket
+- const char *entt::internal::pretty_function() [Type = SetScoreboardIdentityPacket]
+- Entity Diagnostics
+- Shapeless Recipes
+- The scheduled event name is invalid.
+- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptBlockCustomComponentRandomTickAfterEvent>]
+- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptBlockEntityStorageComponent::EntityStorageInfo]
+- EntityAgeableComponent
+- The selected recipe index is out of range, should always be in sync.
+- hitEntitySound
+- EntityFireImmuneComponent
+- EntityFrictionModifierComponent
+- EntityRidingComponent
+- EntityMovementSwayComponent
+- EntityLoadAfterEvent
+- removedEntity
+- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptEntityEffectOptions]
+- const char *entt::internal::pretty_function() [Type = std::optional<Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptScoreboardIdentity>>]
+- assertEntityState
+- assertEntityTouching
+- xEntityOffset
+- EntitySpawnCategory
+- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptEntitySpawnType>]
+- const char *entt::internal::pretty_function() [Type = Scripting::Closure<bool (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptEntitySpawnCallbackArgs>)>]
+- EntityHasMarkVariantCondition
+- entityFilter
+- PlayerSpawnAfterEvent
+- EntityItemDropEventOptions
+- entityHealthChanged
+- entityContainerOpened
+- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptPlayerSpawnAfterEvent, Scripting::Privilege::Default>]
+- const char *entt::internal::pretty_function() [Type = ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptPlayerInteractWithEntityAfterEvent, Scripting::Privilege::Default>]
+- const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptPlayerItemAttackEntityBeforeEvent, Scripting::Privilege::RestrictedExecAllowed>>]
+- const char *entt::internal::pretty_function() [Type = DisplayEntityComponent]
+- %entity.
+- Error: You cannot write to a variable on another mob.
+- Returns the y rotation required to aim at the entity's current target if it has one, else it returns 0.0.
+- Returns the scale of how standing up the entity is.
+- Returns the body yaw world-rotation of the ride of on an entity, else it returns 0.0.
+- Returns 1.0 if the entity is charging, else it returns 0.0.
+- Returns 1.0 if the entity can damage nearby mobs, else it returns 0.0.
+- Returns 1.0 if the entity is out of control, else it returns 0.0.
+- Returns 1.0 if the entity is spectator, else it returns 0.0.
+- Calling query.cardinal_facing_2d without an entity.
+- const char *entt::internal::pretty_function() [Type = gsl::not_null<Bedrock::NonOwnerPointer<FileArchiver>>]
+- recipe_blocks
+- minecraft:look_at_entity
+- MTick
+- ActorSpawnRule
+- minecraft:trade_table
+- The entity localization key used for the trading UI display name.
+- File path relative to the behavior pack root for this entity's trades.
+- Applies gravity each tick. Causes "movement_type" to be more impactful, but also gravity to be applied more intensely outside liquids.
+- Painting_Cobblestone_recipeId
+- stoneslab2_prismarine_recipeId
+- locking_cartography_recipeId
+- minecraft:armadillo_spawn_egg
+- minecraft:strider_spawn_egg
+- minecraft:trader_llama_spawn_egg
+- minecraft:spawn_temperate
+- Returns true if the subject entity is leashed.
+- minecraft:spawn_baby
+- 2 _deserializeEntity
+- total_mobs_added_per_player
+- minecraft:block_entity
+- minecraft:queued_ticking
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_20::BlockDefinition::DeprecatedRandomTickingComponent]
+- minecraft:sculk_sensor
+- [Identity] a=identity envelope is missing string `assertion` field
+- Mobile board: 
+- Block cannot have both a "container" in "minecraft:block_entity" and a "minecraft:crafting_table" component.
+- const char *entt::internal::pretty_function() [Type = SharedTypes::Brain::EntityRef]
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_50::FollowMobGoalDefinition]
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_40::PushableByEntityComponentDefinition]
+- The memory this Goal will read to obtain the entity to attack. Memory must be of type "{}".
+- RandomLandPosition Sensor Entry
+- Find Jumpable Block Sensor Component Definition
+- InRangeOfBlock Sensor Component Definition
+- Entity Fall On
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseConstraint]
+- const char *entt::internal::pretty_function() [Type = std::allocator<std::pair<const HashedString, SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestEntitySensorEntryDefinition>>]
+- const char *entt::internal::pretty_function() [Type = std::__hash_map_iterator<std::__hash_iterator<std::__hash_node<std::__hash_value_type<HashedString, SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestPoiSensorEntryDefinition>, void *> *>>]
+- this mob's current target.
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_21_130::Brain::MemoryDefinitionHash]
+- const char *entt::internal::pretty_function() [Type = std::__hash_const_iterator<std::__hash_node<SharedTypes::v1_21_130::Brain::MemoryDefinition, void *> *>]
+- MobDescriptor
+- const char *entt::internal::pretty_function() [Type = SharedTypes::v1_20_60::CreatureSpawnProbabilityBiomeJsonComponent]
+- SpawnDifficulty Legacy
+- Spawn DistanceFilter
+- Spawn MobEventFilter
+- mob.player.hurt_on_fire
+- mob.husk.convert_to_zombie
+- construct_stateless_ticket
+- Bedrock::Threading::CachedAsyncExecuteAsyncResult<std::shared_ptr<const Bedrock::Services::EnvironmentQueryResponse>> (anonymous namespace)::ServerDiscoveryServiceAnon::ServerDiscoveryService::getServiceEndpointsInternal(int)
+- const char *entt::internal::pretty_function() [Type = entt::basic_registry<EntityId>]
+- minecraft:spawn_egg
+- force_respawn_v1_villager
+- minecraft:abandoned_mobs
+- minecraft:behavior.trade_interest
+- bed_bottom
+- hits_outside_tick_range
+- mobProps
+- first_spawn_chance
+- const char *entt::internal::pretty_function() [Type = UsesMobTravelComponent]
+- Defines the entity's movement on the rails. An entity with this component is only allowed to move on the rail.
+- Maximum speed that this entity will move at when on the rail.
+- Initial scale of the newborn entity.
+- Defines the strength of this entity.
+- The chance that the entity will teleport between 0.0 and 1.0. 1.0 means 100%
+- const char *entt::internal::pretty_function() [Type = MobHurtTimeComponent]
+- MobMovementFriction::LavaWalk
+- const char *entt::internal::pretty_function() [Type = SpawnOnDeathComponent]
+- const char *entt::internal::pretty_function() [Type = VillagerV2FlagComponent]
+- const char *entt::internal::pretty_function() [Type = SpawnActorComponent]
+- TickInputDependentServerAnimation
+- ItemUseTickDurationMovementSystem
+- NewlyUnlockedRecipes
+- ItemStackRequestCraftRecipeAction
+- Ticks
+- Entity Offset
+- const char *entt::internal::pretty_function() [Type = std::allocator<Bedrock::Profile::Whisker::Diagnostics::ScopeDataSummary>]
+- const char *entt::internal::pretty_function() [Type = PlayerUpdateEntityOverridesPacket]
 - Full strings output is in the audit artifact.
 
 ## Disassembly
