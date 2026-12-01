@@ -197,12 +197,14 @@ jobs:
           name: r16-bds-1.26.66.1-pack-schema-audit
           path: |
             bds-audit/BDS_AI_TRADE_PACK_CONTENT.md
-            bds-audit/schema-root/**
+            bds-audit/schema-root-deduped/**
+            bds-audit/schema-dedupe-summary.txt
             bds-audit/schema-runtime-status.txt
             bds-audit/schema-dump-runtime.log
             bds-audit/docs-tree.txt
             bds-audit/schema-paths.txt
-            bds-audit/mcb-restore.log
+            bds-audit/mcb-restore-status.txt
+            bds-audit/mcb-restore-summary.txt
           if-no-files-found: warn
           retention-days: 30
 
@@ -213,7 +215,13 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin R16
-          git rebase origin/R16
           git add "AI mobs/BDS_AI_TRADE_PACK_CONTENT.md"
-          if git diff --cached --quiet; then echo "No pack report changes."; else git commit -m "Record BDS villager AI and trading pack analysis"; git push origin HEAD:R16; fi
+          if git diff --cached --quiet; then
+            echo "No pack report changes."
+          else
+            git commit -m "Record BDS villager AI and trading pack analysis"
+            git stash push --include-untracked -m "temporary BDS audit outputs"
+            git fetch origin R16
+            git rebase origin/R16
+            git push origin HEAD:R16
+          fi
