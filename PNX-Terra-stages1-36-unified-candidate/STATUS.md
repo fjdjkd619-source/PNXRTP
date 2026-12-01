@@ -332,3 +332,13 @@ Production release remains BLOCKED pending the remaining streaming/replay/index 
 - Added a 20,000-event round-trip and cleanup regression test.
 - Integration into compaction/external merge is still pending. The current PlacementJournal event list and authoritative maps remain unchanged; Stage 51E is a tested building block, not a completed memory-scaling solution.
 - CI validation pending.
+## Stage 51F–51H — external compaction and disk-backed event history — 2026-12-01
+
+- Stage 51F adds a bounded external merge compactor. It sorts fixed-size runs by logical event identity, retains only the latest event for each identity, then merges retained runs back into strictly increasing sequence order. Run records are length-bounded and CRC32C-checked.
+- Stage 51G integrates the compactor into PlacementJournal.compact() and streams the resulting spool directly into the checkpoint writer. The compaction marker and WAL rotation ordering remain checkpoint publication → marker publication → WAL truncate/fsync → marker removal/fsync.
+- Stage 51H removes the retained List<JournalEvent> from PlacementJournal. The journal now maintains its rebuildable scratch event history on disk; startup reconstructs it from the validated checkpoint and WAL replay. The spool is appendable after reads and is deleted on close; stale per-journal history spools are cleaned after acquiring the process lock.
+- events() and checkpointSnapshot() retain their compatibility contracts and materialize a list only when callers explicitly request those snapshots. Normal append, recovery, checkpoint publication and compaction no longer require a resident full event list.
+- Tests cover duplicate reduction and sequence ordering, 450,000-event capacity-triggered compaction, spool replay followed by append, checksum corruption and cleanup. Java 21 regression validation and Stage 1–47 patch-chain validation passed for the current R16 head.
+- The full pinned Gradle/JAR build for the current head is still running; no build-success claim is made. Authoritative placement, anchor, applied-chunk and entity ownership indexes remain in memory with fail-closed quotas. Live PNX runtime certification remains outstanding.
+
+Stage 51 is therefore not complete: disk-backed authoritative indexes, bounded-memory checkpoint Snapshot compatibility paths, full build validation and live runtime certification remain release gates.
