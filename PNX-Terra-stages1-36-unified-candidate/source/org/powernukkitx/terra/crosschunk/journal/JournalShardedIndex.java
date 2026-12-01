@@ -215,9 +215,9 @@ final class JournalShardedIndex implements AutoCloseable {
             } catch (AtomicMoveNotSupportedException unsupported) {
                 throw new IOException("Atomic journal shard replacement is not supported", unsupported);
             }
-            forceDirectory(parent);
             published = true;
             totalBytes += newSize - oldSize;
+            forceDirectory(parent);
         } finally {
             if (!published) Files.deleteIfExists(temporary);
         }
