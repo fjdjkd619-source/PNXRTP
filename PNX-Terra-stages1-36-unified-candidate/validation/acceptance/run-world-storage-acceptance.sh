@@ -31,6 +31,8 @@ javac -Xlint:all -cp "$SERVER_JAR:$ADAPTER_JAR" \
   "$PLUGIN_ROOT/src/main/java/org/powernukkitx/terra/acceptance/TerraRuntimeAcceptancePlugin.java"
 jar --create --file "$WORK/TerraRuntimeAcceptance.jar" \
   -C "$WORK/classes" . -C "$PLUGIN_ROOT" plugin.yml
+mkdir -p "$OUTPUT"
+cp "$WORK/TerraRuntimeAcceptance.jar" "$OUTPUT/acceptance-plugin.jar"
 for fixture in \
   fantasy_floating_island.tesf \
   fantasy_castle_keep.tesf \
