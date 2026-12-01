@@ -15,7 +15,7 @@ vanilla: minecraft:stony_peaks
 
 palette:
   - GRASS: $meta.yml:top-y
-  - TUFF_STONE: $meta.yml:top-y - 1
+  - TUFF_STONE: ${meta.yml:top-y} - 1
   - << meta.yml:palette-bottom
 
 slant:
