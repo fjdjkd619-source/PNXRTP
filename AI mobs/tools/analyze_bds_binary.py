@@ -59,7 +59,12 @@ for p in sorted(ex.iterdir()):
   except Exception as e:w("- PE parser error: "+str(e))
  elif fmt=="ELF":
   rc,s=run(["readelf","-h","-l","-S","-n","-d","-Ws","-p",".comment","-p",".gnu_debuglink",str(p)])
-  (out/(p.name+".readelf.txt")).write_text(s,encoding="utf-8",errors="replace");w("- ELF readelf metadata saved.")
+  (out/(p.name+".readelf.txt")).write_text(s,encoding="utf-8",errors="replace")
+  rc,defined=run(["nm","-D","--defined-only",str(p)])
+  rc2,undefined=run(["nm","-D","--undefined-only",str(p)])
+  (out/(p.name+".dynamic-defined.txt")).write_text(defined,encoding="utf-8",errors="replace")
+  (out/(p.name+".dynamic-undefined.txt")).write_text(undefined,encoding="utf-8",errors="replace")
+  w("- ELF metadata saved; dynamic symbols: {} defined, {} undefined.".format(len(defined.splitlines()),len(undefined.splitlines())))
  results.append((p,d));w("")
 w("## PDB files")
 for p in ex.glob("*.pdb"):
