@@ -40,6 +40,7 @@ public final class CatalogJarProbe {
     }
   }
 }
+"""
 
 def main() -> None:
     ap = argparse.ArgumentParser()
