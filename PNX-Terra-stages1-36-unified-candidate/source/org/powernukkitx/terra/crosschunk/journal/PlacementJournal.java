@@ -318,7 +318,7 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             ensureOpen();
-            Path compactedSpoolPath = createScratchSpoolPath(scratchDirectory);
+            Path compactedSpoolPath = createScratchSpoolPath();
             long watermark = nextSequence - 1;
             JournalEventSpool previousHistory = history;
             JournalEventSpool compacted = JournalEventExternalCompactor.compact(
@@ -650,7 +650,7 @@ public final class PlacementJournal implements AutoCloseable {
         Files.createDirectories(directory);
     }
 
-    private Path createScratchSpoolPath(Path directory) throws IOException {
+    private Path createScratchSpoolPath() throws IOException {
         Path scratch = Files.createTempFile(scratchDirectory, path.getFileName() + ".history-", ".spool");
         Files.delete(scratch);
         return scratch;

@@ -27,7 +27,9 @@ public final class PlacementJournalCompactionTest {
         Path abandonedSpool = scratch.resolve("pnx-dedup-crash-residue.spool");
         Files.writeString(abandonedRun, "incomplete run");
         Files.writeString(abandonedSpool, "incomplete spool");
-        try (PlacementJournal ignored = new PlacementJournal(wal)) {
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            require(journal.lastSequence() == 0L,
+                    "new journal unexpectedly recovered events from abandoned scratch files");
             require(!Files.exists(abandonedRun),
                     "reopen did not remove abandoned external-sort run files");
             require(!Files.exists(abandonedSpool),
