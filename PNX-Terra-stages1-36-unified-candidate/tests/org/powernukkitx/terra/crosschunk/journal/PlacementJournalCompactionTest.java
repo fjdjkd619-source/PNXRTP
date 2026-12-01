@@ -53,11 +53,13 @@ public final class PlacementJournalCompactionTest {
                 java.util.List.of(new BlockWrite(48, 70, -32, 0,
                         "minecraft:stone".getBytes(java.nio.charset.StandardCharsets.UTF_8))),
                 java.util.List.of(), java.util.List.of(), java.util.List.of(spawn));
+        long expectedSequence;
         try (PlacementJournal journal = new PlacementJournal(wal)) {
-            journal.appendPlacement(expected);
+            expectedSequence = journal.appendPlacement(expected);
             require(journal.placementsFor(new ChunkPos(3, -2)).size() == 1,
                     "disk-backed placement was not indexed for its target chunk");
         }
+        corruptFirstShard(indexRoot.resolve("placements"), "placement record");
         corruptFirstShard(indexRoot.resolve("targets"), "target membership");
         corruptFirstShard(indexRoot.resolve("entity-owners"), "entity-owner");
         try (PlacementJournal restored = new PlacementJournal(wal)) {
@@ -69,6 +71,8 @@ public final class PlacementJournalCompactionTest {
                     "rebuilt disk-backed placement payload differs from the WAL record");
             require(restored.stats().placementCount() == 1,
                     "placement stats do not reflect the disk-backed index");
+            require(restored.appendPlacement(expected) == expectedSequence,
+                    "idempotent placement append did not recover its original disk-backed sequence");
             PlacementKey conflictingKey = new PlacementKey("world", 77L, new ChunkPos(1, 1),
                     "test-feature", "test-structure", 48, 70, -32, 1, 10L);
             PlacementRecord conflicting = new PlacementRecord(conflictingKey,
