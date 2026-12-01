@@ -829,3 +829,25 @@ Implementation commits:
 Release gate остаётся BLOCKED до streaming read/replay/compaction, disk-backed authoritative indexes, успешной полной проверки и live PNX runtime certification.
 
 КОНЕЦ ДОПОЛНЕНИЯ №10
+
+======================================================================
+ДОПОЛНЕНИЕ №11 — STAGE 51B: STREAMING CHECKPOINT READER
+======================================================================
+
+Дата: 01.12.2026
+Ветка: R16
+Implementation commits:
+- 2455b922f03ddbb34227b02931e3d304f80d314d — streaming checkpoint reader.
+- b2954460fd4c385e63109e4d8d5bbb98b4e3cfc1 — authenticated trailing-payload regression.
+
+1. JournalCheckpoint.read теперь читает header отдельно, ограничивает payload declared length и декодирует события непосредственно из потока. SHA-256 рассчитывается DigestInputStream во время decode. Полный encoded file byte[] и второй полный payload byte[] больше не создаются.
+
+2. Проверяются declared payload length, file size, checksum, полное исчерпание логического payload и отсутствие байтов после checksum. Snapshot возвращается только после проверки checksum.
+
+3. Добавлен тест, который дописывает лишний байт в payload и пересчитывает корректный SHA-256. Такой файл обязан быть отклонён из-за нарушения структуры, несмотря на правильную контрольную сумму.
+
+4. Ограничение: decoded Snapshot по-прежнему содержит полный List<JournalEvent>; PlacementJournal.events, replay history и compaction map пока остаются в памяти. Stage 51B убирает дублирующие encoded buffers, но не реализует streaming event store или disk-backed authoritative indexes.
+
+5. Java 21 validation и pinned full Gradle build будут запущены push-triggered workflow после фиксации этого дополнения. До получения результатов сборки/тестов и live PNX certification релиз заблокирован.
+
+КОНЕЦ ДОПОЛНЕНИЯ №11
