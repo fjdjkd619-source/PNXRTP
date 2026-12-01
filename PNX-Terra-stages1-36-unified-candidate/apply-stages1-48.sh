@@ -1,0 +1,174 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+PNX=""
+ADAPTER=""
+
+args=("$@")
+for ((i=0; i<${#args[@]}; i++)); do
+  case "${args[$i]}" in
+    --pnx=*) PNX="${args[$i]#--pnx=}" ;;
+    --adapter=*) ADAPTER="${args[$i]#--adapter=}" ;;
+    --pnx)
+      (( i + 1 < ${#args[@]} )) || { echo "Missing value for --pnx" >&2; exit 2; }
+      PNX="${args[$((i+1))]}"
+      ;;
+    --adapter)
+      (( i + 1 < ${#args[@]} )) || { echo "Missing value for --adapter" >&2; exit 2; }
+      ADAPTER="${args[$((i+1))]}"
+      ;;
+  esac
+done
+
+[[ -n "$PNX" ]] || { echo "Missing --pnx directory" >&2; exit 2; }
+[[ -n "$ADAPTER" ]] || { echo "Missing --adapter directory" >&2; exit 2; }
+[[ -d "$PNX/.git" ]] || { echo "PNX directory is not a git checkout: $PNX" >&2; exit 2; }
+[[ -d "$ADAPTER/.git" ]] || { echo "Adapter directory is not a git checkout: $ADAPTER" >&2; exit 2; }
+
+# Never build an adapter with the checked-in deny-all placeholder catalog.
+# CI must first migrate the pinned ConfigPack, audit its full inventory and
+# generate this catalog from the exact post-overlay TerraScript sources.
+python3 - "$ROOT/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+path = Path(sys.argv[1])
+if not path.is_file():
+    raise SystemExit(f"Missing generated Origen bounds catalog: {path}")
+source = path.read_text(encoding="utf-8")
+if re.search(r"private static final Map<String, ScriptBoundsProfile> PROFILES = Map\.of\(\);", source):
+    raise SystemExit("OrigenBoundsCatalog is the deny-all placeholder; generate it from the migrated ConfigPack before applying patches")
+entries = re.findall(r'Map\.entry\("([^"]+)", profile\("\1",', source)
+required = {
+    "fantasy_ancient_city", "fantasy_ancient_sanctuary", "fantasy_castle_keep",
+    "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
+    "fantasy_lake", "fantasy_ruined_watchtower", "fantasy_underground_crypt",
+    "fantasy_underground_hall", "fantasy_underground_catacombs",
+    "fantasy_village", "fantasy_water_bridge",
+}
+missing = sorted(required - set(entries))
+if missing:
+    raise SystemExit("Generated Origen catalog is missing fantasy roots: " + ", ".join(missing))
+for structure_id in sorted(required):
+    entry = next((line for line in source.splitlines()
+                  if f'Map.entry("{structure_id}", profile("{structure_id}",' in line), None)
+    if entry is None or "generated static interval proof" not in entry:
+        raise SystemExit(f"{structure_id} lacks a generated static interval proof; refusing to build")
+if "UNVERIFIED_DENY_ALL; unknown structure id" not in source:
+    raise SystemExit("Origen catalog is missing the required unknown-ID deny-all fallback")
+if 'Map.entry("<unverified-deny-all>"' in source:
+    raise SystemExit("Unknown-ID deny-all sentinel must not be admitted as a catalog root")
+if len(entries) < 228:
+    raise SystemExit(f"Generated Origen catalog unexpectedly small: {len(entries)} roots (expected all 228 pinned structure roots)")
+print(f"[PNX-Terra] Generated Origen catalog preflight passed: {len(entries)} profiles")
+PY
+
+bash "$ROOT/apply-stages1-47.sh" "$@"
+
+# Install canonical bounded-retention WAL, checkpoint bounds and placement fan-out guard.
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java"
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java"
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java"
+# Stage 51 adds these disk-backed journal implementations. They are canonical
+# candidate sources and must be overlaid alongside PlacementJournal; otherwise
+# the pinned adapter compiles references to classes that are absent upstream.
+for journal_class in JournalEventSpool.java JournalShardedIndex.java; do
+  install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/$journal_class" \
+    "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/$journal_class"
+done
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java"
+
+# Stage 11's synthetic finalization test relies on FakeChunk and mutable LevelDBStorage
+# hooks that do not exist in the pinned production PNX checkout. Do not add that fixture
+# to the real adapter's Gradle test source set; runtime finalization is covered by smoke.
+rm -f "$ADAPTER/src/test/java/org/powernukkitx/terra/crosschunk/pnx/Stage11FinalizationContractTest.java"
+
+# These adapter-side copies predate the journal package/API refactor. The
+# canonical Stage 17/19/25/27 tests remain in candidate/tests and are compiled
+# by run-core-tests.sh against the project-owned implementation. Compiling the
+# stale copies against the pinned adapter creates duplicate, incompatible APIs.
+for test in \
+  Stage17DependencySchedulerTest.java \
+  Stage19RecoveryTest.java \
+  Stage25IntentFinalizationTest.java \
+  Stage27EntitySpawnFinalizationTest.java \
+  Stage27EntitySpawnJournalTest.java; do
+  rm -f "$ADAPTER/src/test/java/org/powernukkitx/terra/crosschunk/$test"
+done
+
+# The server creates its default overworld before users can run /world create.
+# Select Terra for that one default overworld; leave Nether and End generators unchanged.
+python3 - "$PNX/src/main/java/org/powernukkitx/Server.java" <<'PY'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+source = path.read_text(encoding="utf-8")
+old = '''generatorConfig.put(0,
+                    new LevelConfig.GeneratorConfig("normal", seed, false, LevelConfig.AntiXrayMode.LOW, true,
+                        DimensionEnum.OVERWORLD.getDimensionData(), Collections.emptyMap()));'''
+new = '''generatorConfig.put(0,
+                    new LevelConfig.GeneratorConfig("terra", seed, false, LevelConfig.AntiXrayMode.LOW, true,
+                        DimensionEnum.OVERWORLD.getDimensionData(), Collections.emptyMap()));'''
+if new in source:
+    print("[PNX-Terra] Default overworld generator already set to terra")
+elif source.count(old) == 1:
+    path.write_text(source.replace(old, new, 1), encoding="utf-8")
+    print("[PNX-Terra] Patched default overworld generator: normal -> terra")
+else:
+    raise SystemExit("Expected exactly one default-world generator declaration; refusing unsafe PNX patch")
+PY
+
+install -D "$ROOT/source/org/powernukkitx/terra/TerraGenerator.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/TerraGenerator.java"
+
+install -D "$ROOT/source/org/powernukkitx/terra/handles/PNXWorldHandle.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/handles/PNXWorldHandle.java"
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/state/SpongeBlockStateSanitizer.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/SpongeBlockStateSanitizer.java"
+cmp "$ROOT/source/org/powernukkitx/terra/TerraGenerator.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/TerraGenerator.java"
+cmp "$ROOT/source/org/powernukkitx/terra/handles/PNXWorldHandle.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/handles/PNXWorldHandle.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/state/SpongeBlockStateSanitizer.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/SpongeBlockStateSanitizer.java"
+
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBridge.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBridge.java"
+install -D "$ROOT/source/org/powernukkitx/terra/delegate/PNXBlockStateDelegate.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXBlockStateDelegate.java"
+install -D "$ROOT/source/org/powernukkitx/terra/delegate/PNXServerWorld.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXServerWorld.java"
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/validation/BoundsCatalogValidator.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/validation/BoundsCatalogValidator.java"
+
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBridge.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBridge.java"
+cmp "$ROOT/source/org/powernukkitx/terra/delegate/PNXBlockStateDelegate.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXBlockStateDelegate.java"
+cmp "$ROOT/source/org/powernukkitx/terra/delegate/PNXServerWorld.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXServerWorld.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/validation/BoundsCatalogValidator.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/validation/BoundsCatalogValidator.java"
+git -C "$PNX" diff --check
+git -C "$ADAPTER" diff --check
+
+echo "Stages 1–48 source overlays applied. Unknown structures are deny-all; full manifest certification remains open."
