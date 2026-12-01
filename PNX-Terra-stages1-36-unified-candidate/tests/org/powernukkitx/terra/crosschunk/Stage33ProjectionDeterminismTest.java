@@ -12,6 +12,7 @@ public final class Stage33ProjectionDeterminismTest {
     public static void main(String[] args) {
         String world = "projection-world";
         ChunkPos target = new ChunkPos(-1, 2);
+        verifyPlacementIdentityEncoding(world, target);
         int x = -1, y = 64, z = 33;
         PlacementRecord first = record(world, new ChunkPos(-1, 2), "feature-a", x, y, z,
                 List.of(new BlockWrite(x, y, z, 0, new byte[]{1}),
@@ -94,6 +95,37 @@ public final class Stage33ProjectionDeterminismTest {
                 "entity spawn order is canonical");
         System.out.println("Stage33ProjectionDeterminismTest: PASS (" + assertions + " assertions)");
     }
+
+    private static void verifyPlacementIdentityEncoding(String world, ChunkPos anchor) {
+        PlacementKey stable = new PlacementKey(world, 112233L, anchor, "feature", "test:structure",
+                -1, 64, 33, 2, 0);
+        PlacementKey same = new PlacementKey(world, 112233L, anchor, "feature", "test:structure",
+                -1, 64, 33, 2, 0);
+        check(stable.stableId().equals(same.stableId()),
+                "identical root placement tuples must retain identical stable identity");
+
+        expectInvalidKey(new PlacementKeyValues("world" + (char) 0x1f + "seed", "feature", "test:structure", 0L),
+                "world-key separator is rejected before hashing");
+        expectInvalidKey(new PlacementKeyValues(world, "feature" + (char) 0x1f + "child", "test:structure", 0L),
+                "feature separator is rejected before hashing");
+        expectInvalidKey(new PlacementKeyValues(world, "feature", "test:structure" + (char) 0x1f + "nested", 0L),
+                "structure separator is rejected before hashing");
+        expectInvalidKey(new PlacementKeyValues(world, "feature", "test:structure", -1L),
+                "negative placement ordinals are rejected");
+    }
+
+    private static void expectInvalidKey(PlacementKeyValues values, String message) {
+        boolean rejected = false;
+        try {
+            new PlacementKey(values.world(), 112233L, new ChunkPos(-1, 2), values.feature(),
+                    values.structure(), -1, 64, 33, 2, values.ordinal());
+        } catch (IllegalArgumentException expected) {
+            rejected = true;
+        }
+        check(rejected, message);
+    }
+
+    private record PlacementKeyValues(String world, String feature, String structure, long ordinal) {}
 
     private static PlacementRecord record(String world, ChunkPos anchor, String feature,
                                           int x, int y, int z, List<BlockWrite> writes) {

@@ -18,8 +18,16 @@ public record PlacementKey(String worldKey, long worldSeed, ChunkPos anchor,
         Objects.requireNonNull(structureId, "structureId");
         if (worldKey.isBlank() || featureId.isBlank() || structureId.isBlank())
             throw new IllegalArgumentException("Placement identity fields must be non-empty");
+        // stableId() uses this separator to retain compatibility with existing WAL/checkpoint
+        // identities. Reject it in free-form text fields so distinct tuples cannot alias.
+        if (worldKey.indexOf(0x1f) >= 0 || featureId.indexOf(0x1f) >= 0
+                || structureId.indexOf(0x1f) >= 0) {
+            throw new IllegalArgumentException("Placement identity fields must not contain U+001F");
+        }
         if (rotationQuarterTurns < 0 || rotationQuarterTurns > 3)
             throw new IllegalArgumentException("rotationQuarterTurns must be in [0,3]");
+        if (placementOrdinal < 0)
+            throw new IllegalArgumentException("placementOrdinal must be non-negative");
     }
 
     public String stableId() {

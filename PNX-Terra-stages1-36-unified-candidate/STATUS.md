@@ -269,3 +269,8 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 - Stage 48 now installs and byte-compares the canonical WAL and placement record source files into the adapter checkout.
 - R16 full build is configured as compile/package-only: Gradle tests, Stage 50 acceptance and runtime smoke are not run in this workflow. Terra, PNX and adapter Gradle commands retain the -x test exclusion.
 - Build result pending the push-triggered workflow. Release remains blocked pending build and runtime certification.
+
+
+## Stage 3 adoption review — 2026-12-01
+
+The archived Stage 3 durable placement journal is mapped to the current R16 implementation rather than copied as a duplicate journal. Current PlacementKey/PlacementRecord/PlacementJournal/PlacementProjection plus Stage 17 dependency scheduling and Stage 33 deterministic projection cover stable identity, durable target indexing, replay and order-independent conflict resolution. The identity delimiter was hardened: U+001F is rejected in free-form identity fields and negative placement ordinals are rejected without changing valid historical stable IDs. See [Stage 3 adoption review](validation/STAGE3-ADOPTION-2026-12-01.md). The archived priority/conflict-policy enum is not part of the current contract; R16 uses stable-key winner semantics, and REPLACEABLE_ONLY remains deferred until a stable pre-placement terrain snapshot and Terra policy source are available.

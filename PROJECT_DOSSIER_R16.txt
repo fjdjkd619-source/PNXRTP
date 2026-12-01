@@ -750,3 +750,34 @@ D. Статус проверок
 - Live PNX server generation, default-world TerraGenerator attachment, restart/replay/soak и production deployment по-прежнему не сертифицированы. Release gate BLOCKED.
 
 КОНЕЦ ДОПОЛНЕНИЯ №7
+
+
+======================================================================
+ДОПОЛНЕНИЕ №8 — STAGE 3: DURABLE CROSS-CHUNK PLACEMENT JOURNAL
+======================================================================
+
+Архив Stage 3: history/original-archives/PNX-Terra-cross-chunk-stage3.zip
+Дата аудита и адаптации: 01.12.2026
+Ветка: R16
+
+1. Архив Stage 3 не копируется вторым журналом. Его обязанности уже перенесены в более позднюю архитектуру R16:
+   - PlacementKey — идентификатор root placement;
+   - BlockWrite + PlacementRecord — абсолютные координаты, слой и canonical block-state payload;
+   - PlacementJournal — CRC32C WAL, fsync-before-publication, process lock, idempotency, target index, recovery;
+   - PlacementProjection + PlacementDigest — детерминированная проекция на target chunk;
+   - CrossChunkDependencyScheduler — source-anchor barrier и детерминированный ordinal;
+   - Stage 37–48 — recovery, checkpoint/compaction, intent finalization и retention.
+   Создание отдельного CrossChunkPlacementJournal породило бы две независимые authority для одних placement records.
+
+2. Проверка stable identity выявила узкое место: PlacementKey.stableId() использует U+001F как разделитель строковых полей. Теперь конструктор отвергает U+001F в worldKey, featureId и structureId, а также отрицательный placementOrdinal. Формат stableId для валидных ключей не меняется, чтобы не инвалидировать существующие WAL/checkpoint identity и applied digests. Stage 33 regression suite расширен тестами этих границ.
+
+3. Nested-call path из исторического Stage 3 заменён root-savepoint моделью: вложенные Terra scopes объединяют записи в root placement; уникальность root placement обеспечивается детерминированным per-anchor ordinal из scheduler. Отдельный durable key на каждую вложенную структуру не создаётся.
+
+4. Семантическое отличие: исторический CrossChunkOperation включал priority и ALLOW/PRIORITY/EXCLUSIVE/REPLACEABLE_ONLY. Текущий R16 контракт использует lowest stable placement key wins между placements и last-write-wins внутри placement. Это явно задокументировано и покрыто Stage33ProjectionDeterminismTest. REPLACEABLE_ONLY не добавляется без явного policy metadata и неизменяемого pre-placement terrain snapshot: проверка уже изменённого target chunk была бы зависима от порядка генерации.
+
+5. Проверки: Java 21 core workflow компилирует все platform-neutral source/tests с -Xlint:all -Werror и выполняет все *Test.java. Отдельно выполняется full Gradle compile/package для Terra, PNX и PNX-Terra. Live PNX generation, first-publication order-independence, lighting/heightmap и production deployment этим не сертифицированы.
+
+Ссылка на подробную карту соответствия: PNX-Terra-stages1-36-unified-candidate/validation/STAGE3-ADOPTION-2026-12-01.md
+
+КОНЕЦ ДОПОЛНЕНИЯ №8
+
