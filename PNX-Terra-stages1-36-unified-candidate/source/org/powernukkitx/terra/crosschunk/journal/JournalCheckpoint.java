@@ -84,18 +84,50 @@ public final class JournalCheckpoint {
         if (parent == null) throw new IOException("Checkpoint destination has no parent directory");
         Files.createDirectories(parent);
 
-        byte[] payload = encode(snapshot);
-        byte[] header = ByteBuffer.allocate(HEADER_BYTES)
-                .putInt(MAGIC).putInt(FORMAT_VERSION).putInt(payload.length).array();
-        byte[] digest = sha256(header, payload);
-        Path temporary = absolute.resolveSibling(absolute.getFileName() + ".tmp-" + UUID.randomUUID());
+        String nonce = UUID.randomUUID().toString();
+        Path payloadTemporary = absolute.resolveSibling(absolute.getFileName() + ".payload-" + nonce);
+        Path temporary = absolute.resolveSibling(absolute.getFileName() + ".tmp-" + nonce);
         boolean published = false;
         try {
+            // Serialize incrementally to disk. A checkpoint may be much larger than the
+            // heap budget; never create a second full-size encoded byte[] alongside Snapshot.
+            try (OutputStream file = Files.newOutputStream(payloadTemporary,
+                    StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
+                 DataOutputStream output = new DataOutputStream(
+                         new BoundedOutputStream(file, MAX_CHECKPOINT_BYTES))) {
+                output.writeLong(snapshot.lastSequence());
+                output.writeInt(snapshot.events().size());
+                for (JournalEvent event : snapshot.events()) writeEvent(output, event);
+            }
+
+            long payloadLength = Files.size(payloadTemporary);
+            if (payloadLength > MAX_CHECKPOINT_BYTES)
+                throw new IOException("Checkpoint exceeds maximum encoded size");
+            byte[] header = ByteBuffer.allocate(HEADER_BYTES)
+                    .putInt(MAGIC).putInt(FORMAT_VERSION).putInt((int) payloadLength).array();
+            MessageDigest digest = newSha256();
+            digest.update(header);
+
             try (FileChannel output = FileChannel.open(temporary,
-                    StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)) {
+                    StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
+                 FileChannel payload = FileChannel.open(payloadTemporary, StandardOpenOption.READ)) {
                 writeFully(output, ByteBuffer.wrap(header));
-                writeFully(output, ByteBuffer.wrap(payload));
-                writeFully(output, ByteBuffer.wrap(digest));
+                ByteBuffer buffer = ByteBuffer.allocate(64 * 1024);
+                long copied = 0;
+                while (copied < payloadLength) {
+                    buffer.clear();
+                    buffer.limit((int) Math.min(buffer.capacity(), payloadLength - copied));
+                    int count = payload.read(buffer);
+                    if (count < 0) throw new EOFException("Checkpoint payload shortened while publishing");
+                    if (count == 0) { Thread.onSpinWait(); continue; }
+                    copied += count;
+                    buffer.flip();
+                    digest.update(buffer.asReadOnlyBuffer());
+                    writeFully(output, buffer);
+                }
+                if (payload.read(ByteBuffer.allocate(1)) != -1)
+                    throw new IOException("Checkpoint payload grew while publishing");
+                writeFully(output, ByteBuffer.wrap(digest.digest()));
                 output.force(true);
             }
             try {
@@ -107,7 +139,16 @@ public final class JournalCheckpoint {
             published = true;
             forceDirectory(parent);
         } finally {
+            Files.deleteIfExists(payloadTemporary);
             if (!published) Files.deleteIfExists(temporary);
+        }
+    }
+
+    private static MessageDigest newSha256() throws IOException {
+        try {
+            return MessageDigest.getInstance("SHA-256");
+        } catch (NoSuchAlgorithmException impossible) {
+            throw new IOException("SHA-256 is unavailable", impossible);
         }
     }
 
@@ -420,13 +461,9 @@ public final class JournalCheckpoint {
     }
 
     private static byte[] sha256(byte[] header, byte[] payload) throws IOException {
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            digest.update(header);
-            return digest.digest(payload);
-        } catch (NoSuchAlgorithmException impossible) {
-            throw new IOException("SHA-256 is unavailable", impossible);
-        }
+        MessageDigest digest = newSha256();
+        digest.update(header);
+        return digest.digest(payload);
     }
 
     private static void writeFully(FileChannel channel, ByteBuffer buffer) throws IOException {
