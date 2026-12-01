@@ -35,11 +35,12 @@ The archived `CrossChunkOperation` carried `priority` and `ALLOW / PRIORITY / EX
 
 This is an intentional later contract, already covered by `Stage33ProjectionDeterminismTest`. The old `REPLACEABLE_ONLY` rule is **not** silently reintroduced: doing so safely requires a declared policy source in Terra placement metadata and a stable pre-placement terrain snapshot at the PNX application boundary. Reading the live, partially modified chunk would make the result order-dependent.
 
-## Validation path
+## Validation results
 
-- `run-core-tests.sh` compiles with Java 21, `-Xlint:all -Werror`, and executes every `*Test.java` suite.
+- Core Java regression/contract workflow: [run 46578771879](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46578771879) — SUCCESS. All 26 platform-neutral suites and PNX delegate, BlockEntity, runtime and entity-spawn contract suites passed; Stage33ProjectionDeterminismTest includes the new identity boundary checks.
+- Full Gradle compile/package: [run 46578771904](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46578771904) — SUCCESS on source/test commit `019a735d4abbb0793bc15e4c46c950e84b917d50`. Artifact `pnx-terra-r16-jars`: 108,997,875 bytes, SHA-256 `e6d100b9597d5882b509d88175e6955db232a8311fa5207c038a09d75dcea460`. The build excludes Gradle tests (`-x test`); Java tests are run by the separate workflow.
+- Stage 1–47 exact pinned patch validation: [run 46578772085](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46578772085) — SUCCESS. The full build applies Stage 1–48, ConfigPack migration, generated bounds and canonical checkpoint parity.
 - Relevant current contracts: Stage 16 journal, Stage 17 dependency scheduler, Stage 19 restart replay, Stage 33 projection determinism, Stage 37 WAL recovery, checkpoint/compaction/retention limits.
-- Full Gradle compile/package and the separate core regression workflow are triggered on the current R16 source update.
 - The standalone archived `JournalSmokeTest` is historical evidence only; it is not treated as validation of the current code.
 
 ## Limits

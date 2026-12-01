@@ -2,12 +2,12 @@
 Срез состояния: 01.12.2026
 Репозиторий: fjdjkd619-source/PNXRTP
 Ветка: R16
-Проверенная source/test вершина R16: f1a84d618f26eef9df3a5cd9aefad5b5a8e7c9fc
-Последний code/test commit: "Run WAL regression suites on every R16 push" (2026-12-01 00:51:00 UTC); последующий коммит документации не меняет исходники.
+Проверенная source/test вершина R16: 019a735d4abbb0793bc15e4c46c950e84b917d50
+Последний code/test commit: "Harden Stage 3 placement identity and document adoption"; Stage 3 identity changes прошли core regression и полный compile/package. Последующий коммит документации не меняет исходники.
 R15 остаётся без изменений: 49f97af9611b2759faa83cf43407092a4b5ae330
 
 ВАЖНО О СТАТУСЕ
-Документ разделяет наличие исходного кода, прохождение отдельных статических/контрактных проверок и доказанную работу в настоящем сервере. Наличие реализации или acceptance-скрипта само по себе не означает, что генерация прошла runtime-проверку. По актуальному STATUS.md release gate остаётся BLOCKED только в части runtime/live-server certification и полного medieval-fantasy content catalogue. Modified-source build/JAR и Java regression/contract tests для R16 подтверждены.
+Документ разделяет наличие исходного кода, прохождение отдельных статических/контрактных проверок и доказанную работу в настоящем сервере. Наличие реализации или acceptance-скрипта само по себе не означает, что генерация прошла runtime-проверку. По актуальному STATUS.md release gate остаётся BLOCKED только в части runtime/live-server certification и полного medieval-fantasy content catalogue. Modified-source build/JAR и Java regression/contract tests для R16 подтверждены. Последние прогоны: full build 46578771904, core validation 46578771879, Stage 1–47 patch validation 46578772085; artifact ZIP SHA-256 e6d100b9597d5882b509d88175e6955db232a8311fa5207c038a09d75dcea460.
 
 ======================================================================
 1. ДОСЬЕ ПРОЕКТА И ТО, ЧТО УЖЕ СДЕЛАНО
@@ -53,7 +53,7 @@ R15 остаётся без изменений: 49f97af9611b2759faa83cf43407092a
 
 1.5. Этапы 43–48: checkpoint, физика, вода, сущности и bounds
 - Stage 43: добавлен формат PXCP checkpoint со schema/version, SHA-256 integrity digest, ограничениями размера/количества, детерминированным кодированием и безопасной публикацией файла. Snapshot не обрезает WAL.
-- Stage 44: добавлен crash-safe протокол compaction с marker и recovery; при этом ограничение хранения ещё не завершено: placement records и UUID ownership index продолжают расти.
+- Stage 44: добавлен crash-safe протокол compaction с marker и recovery. В R16 позднее добавлены жёсткие retention ceilings: 25 000 placements, 64 MiB placement payload, 100 000 anchor/applied/UUID identities, 250 000 target-index entries, 450 000 retained events, 256 target chunks per placement и 32 MiB anchor/applied identity bytes. Авторитетные записи не вытесняются; при достижении quota append завершается fail-closed. Это ограниченный shard, не unlimited storage; для бесконечного мира требуется disk-backed sharding.
 - Stage 45: добавлена диспетчеризация PhysicsIntentBatch через Level scheduler/executor path с проверкой загруженности целевых и соседних чанков без принудительной загрузки.
 - Stage 46: добавлена работа с двухслойными Bedrock blocks и water states: water plants, waterlogging, сохранение source/flowing water, очистка stale layer-one water и сохранение независимого второго слоя.
 - Stage 47: добавлен placement-local Terra entity capture facade; сущности записываются как EntitySpawnIntent в WAL v4, UUID детерминирован, вложенные placements объединяют intents, replay идемпотентен.
@@ -617,14 +617,13 @@ E. Errors found and corrected
 13. Added strict R16 project input validator and push-triggered R16 core/Stage47/Stage48 validation workflows.
 14. Updated README, Stage 43–50 status and STATUS.md to the verified R16 state.
 
-F. Remaining blockers
+F. Remaining blockers (historical snapshot before R16 WAL retention and full-build follow-ups; superseded by Additions 7 and 8)
 
-- Full modified-source Gradle build of PNX, Terra and adapter not run.
-- No integrated/final JAR or release checksum inventory.
+- At this historical checkpoint the full modified-source Gradle build had not run and no integrated JAR checksum existed. This was superseded by the successful build recorded in Addition 7/8.
 - No live PNX world creation/generation, default-world TerraGenerator attachment proof, save/reload, restart/replay or long-soak runtime certification.
 - Stage 49 remains a partial authored content slice, not the full requested medieval/fantasy master catalogue.
 - 117 profiles use finite runtime bounds rather than static proofs.
-- PlacementJournal compaction reduces event history, but retained placement/sequence/UUID ownership indexes still need bounded-retention or disk-backed policy for an effectively endless world.
+- At this historical checkpoint the authoritative WAL indexes were not yet quota-bounded; this was superseded by Addition 7. A disk-backed sharded index remains necessary for effectively unlimited-world retention.
 
 Release gate remains BLOCKED; do not deploy.
 
@@ -716,6 +715,7 @@ D. Ограничения
 Дата: 01.12.2026
 Рабочая ветка: R16
 Предыдущая проверенная вершина перед исправлениями: 75fcc53be24c239cbfe3263763e4e6be05a5b73d
+Текущая проверенная source/test вершина после Additions 7–8: 019a735d4abbb0793bc15e4c46c950e84b917d50
 R15 остаётся без изменений.
 
 A. Найденный дефект compaction/recovery
@@ -744,9 +744,9 @@ C. Добавленные регрессионные тесты
 
 D. Статус проверок
 
-- Текущий R16 commit f1a84d618f26eef9df3a5cd9aefad5b5a8e7c9fc прошёл full compile/package build: Actions run 46548574410. В артефакте pnx-terra-r16-jars собраны Terra, PNX и adapter JAR; SHA-256 ZIP: 420307c66883483891b0037c77a38593c4ba841090e96f0303c223b0aa4d8b2e. Gradle tests исключены (-x test).
-- Stage 1–47 pinned patch validation прошла: run 46548574332; полный build выполнил Stage 1–48 apply, ConfigPack migration и cmp-проверку canonical JournalCheckpoint.
-- Push-triggered R16 core-validation workflow прошёл: run 46548574258. PASS: все 26 platform-neutral Java regression suites и adapter delegate/BlockEntity/runtime/entity-spawn contract checks.
+- Текущий source/test commit 019a735d4abbb0793bc15e4c46c950e84b917d50 прошёл full compile/package build: Actions run 46578771904. В артефакте pnx-terra-r16-jars собраны Terra, PNX и adapter JAR; размер 108 997 875 bytes, SHA-256 ZIP: e6d100b9597d5882b509d88175e6955db232a8311fa5207c038a09d75dcea460. Gradle tests исключены (-x test).
+- Stage 1–47 pinned patch validation прошла: run 46578772085; полный build выполнил Stage 1–48 apply, ConfigPack migration и cmp-проверку canonical JournalCheckpoint.
+- Push-triggered R16 core-validation workflow прошёл: run 46578771879. PASS: все 26 platform-neutral Java regression suites и adapter delegate/BlockEntity/runtime/entity-spawn contract checks; Stage33ProjectionDeterminismTest включает новые проверки U+001F и placementOrdinal.
 - Live PNX server generation, default-world TerraGenerator attachment, restart/replay/soak и production deployment по-прежнему не сертифицированы. Release gate BLOCKED.
 
 КОНЕЦ ДОПОЛНЕНИЯ №7
