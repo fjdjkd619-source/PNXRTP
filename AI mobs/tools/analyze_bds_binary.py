@@ -58,7 +58,7 @@ for p in sorted(ex.iterdir()):
      d["rsds"].append(r);w("- RSDS: {}; GUID={}; Age={}".format(name,r["guid"],r["age"]))
   except Exception as e:w("- PE parser error: "+str(e))
  elif fmt=="ELF":
-  rc,s=run(["readelf","-h","-l","-S","-n","-d",str(p)])
+  rc,s=run(["readelf","-h","-l","-S","-n","-d","-Ws","-p",".comment","-p",".gnu_debuglink",str(p)])
   (out/(p.name+".readelf.txt")).write_text(s,encoding="utf-8",errors="replace");w("- ELF readelf metadata saved.")
  results.append((p,d));w("")
 w("## PDB files")
@@ -90,9 +90,16 @@ for p,d in results:
 w("## Disassembly")
 for p,d in results:
  if d["format"] in ("PE","ELF"):
-  rc,s=run(["objdump","-d","-C","--no-show-raw-insn",str(p)],300)
+  if d["format"]=="ELF":
+   _,hdr=run(["readelf","-h",str(p)])
+   m=re.search(r"Entry point address:\s*(0x[0-9a-fA-F]+)",hdr)
+   start=int(m.group(1),16) if m else 0
+   stop=start+0x8000
+   rc,s=run(["objdump","-d","-C","--no-show-raw-insn","--start-address="+hex(start),"--stop-address="+hex(stop),str(p)],120)
+  else:
+   rc,s=run(["objdump","-d","-C","--no-show-raw-insn",str(p)],300)
   (out/(p.name+".disasm.txt")).write_text(s,encoding="utf-8",errors="replace")
-  w("- {}: GNU objdump output captured ({} chars).".format(p.name,len(s)))
+  w("- {}: GNU objdump disassembly captured ({} chars).".format(p.name,len(s)))
 summary={"archive":{"size":arc.stat().st_size,"sha256":sha(arc)},"binaries":[x[1] for x in results]}
 (out/"binary-summary.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False),encoding="utf-8")
 w("");w("## Limits");w("- Static metadata, strings and disassembly are leads, not proof of AI/trade semantics.")
