@@ -312,3 +312,13 @@ Production release remains BLOCKED pending the remaining streaming/replay/index 
 - The public immutable snapshot API remains unchanged. The event history itself and decoded checkpoint snapshots are still resident in memory; this stage does not claim disk-backed event storage.
 - Added a regression test proving invalid sequence order fails closed and leaves neither a published checkpoint nor temporary files.
 - CI validation is pending for the Stage 51C commits.
+
+
+## Stage 51D — two-pass streaming checkpoint replay
+
+- Added package-private `JournalCheckpoint.readEach`: first pass decodes and validates the complete checkpoint and verifies SHA-256 without retaining events; second pass decodes directly into a checked event consumer and independently verifies the same file descriptor and digest.
+- `PlacementJournal.loadCheckpoint` now replays events directly into its authoritative indexes/event history rather than creating an intermediate `Snapshot` and second full event list.
+- The second pass is performed against the same open file descriptor; a replay error or checksum mismatch aborts journal construction, so partially rebuilt state is never exposed as a usable journal.
+- Added a regression test for replayed event ordering, content and watermark.
+- This removes the intermediate decoded Snapshot list during startup, but the journal's own bounded event history and authoritative maps remain in memory. Disk-backed event storage/indexes remain outstanding.
+- CI validation pending for Stage 51D.
