@@ -33,25 +33,22 @@ Source: behavior-pack containers from the exact BDS ZIP. Versioned vanilla layer
 
 ### minecraft:zombie_villager
 - Selected pack layer: vanilla_1.20.80
-- AI/trade component keys: minecraft:behavior.equip_item, minecraft:behavior.find_mount, minecraft:behavior.flee_sun, minecraft:behavior.hurt_by_target, minecraft:behavior.look_at_player, minecraft:behavior.melee_box_attack, minecraft:behavior.mount_pathing, minecraft:behavior.nearest_attackable_target, minecraft:behavior.pickup_items, minecraft:behavior.random_look_around, minecraft:behavior.random_stroll, minecraft:behavior.stomp_turtle_egg, minecraft:navigation.walk
+- AI/trade component keys: minecraft:behavior.equip_item, minecraft:behavior.find_mount, minecraft:behavior.flee_sun, minecraft:behavior.look_at_player, minecraft:behavior.mount_pathing, minecraft:behavior.pickup_items, minecraft:behavior.random_look_around, minecraft:behavior.random_stroll, minecraft:behavior.stomp_turtle_egg, minecraft:navigation.walk
 - Components: 29; component groups: 19; events: 5
 
 ### minecraft:zombie_villager_v2
 - Selected pack layer: vanilla_1.26.20
-- AI/trade component keys: minecraft:behavior.equip_item, minecraft:behavior.find_mount, minecraft:behavior.flee_sun, minecraft:behavior.hurt_by_target, minecraft:behavior.look_at_player, minecraft:behavior.melee_box_attack, minecraft:behavior.mount_pathing, minecraft:behavior.nearest_attackable_target, minecraft:behavior.pickup_items, minecraft:behavior.random_look_around, minecraft:behavior.random_stroll, minecraft:behavior.stomp_turtle_egg, minecraft:navigation.walk
+- AI/trade component keys: minecraft:behavior.equip_item, minecraft:behavior.find_mount, minecraft:behavior.flee_sun, minecraft:behavior.look_at_player, minecraft:behavior.mount_pathing, minecraft:behavior.pickup_items, minecraft:behavior.random_look_around, minecraft:behavior.random_stroll, minecraft:behavior.stomp_turtle_egg, minecraft:navigation.walk
 - Components: 33; component groups: 33; events: 9
 
 ## AI component coverage across effective entity definitions
-- Distinct behavior, memory, navigation and trade component keys: 178
+- Distinct behavior, memory, navigation and trade component keys: 148
 - minecraft:behavior.look_at_player — used by 72 effective entity definitions
 - minecraft:navigation.walk — used by 69 effective entity definitions
 - minecraft:behavior.random_stroll — used by 67 effective entity definitions
 - minecraft:behavior.random_look_around — used by 58 effective entity definitions
-- minecraft:behavior.nearest_attackable_target — used by 52 effective entity definitions
 - minecraft:behavior.float — used by 49 effective entity definitions
-- minecraft:behavior.hurt_by_target — used by 45 effective entity definitions
 - minecraft:behavior.panic — used by 37 effective entity definitions
-- minecraft:behavior.melee_box_attack — used by 35 effective entity definitions
 - minecraft:behavior.tempt — used by 31 effective entity definitions
 - minecraft:behavior.mount_pathing — used by 29 effective entity definitions
 - minecraft:behavior.avoid_mob_type — used by 28 effective entity definitions
@@ -59,7 +56,6 @@ Source: behavior-pack containers from the exact BDS ZIP. Versioned vanilla layer
 - minecraft:behavior.follow_parent — used by 24 effective entity definitions
 - minecraft:behavior.pickup_items — used by 23 effective entity definitions
 - minecraft:behavior.equip_item — used by 20 effective entity definitions
-- minecraft:behavior.ranged_attack — used by 15 effective entity definitions
 - minecraft:navigation.generic — used by 14 effective entity definitions
 - minecraft:behavior.random_swim — used by 12 effective entity definitions
 - minecraft:behavior.find_mount — used by 11 effective entity definitions
@@ -70,7 +66,6 @@ Source: behavior-pack containers from the exact BDS ZIP. Versioned vanilla layer
 - minecraft:behavior.run_around_like_crazy — used by 6 effective entity definitions
 - minecraft:behavior.swim_wander — used by 6 effective entity definitions
 - minecraft:behavior.follow_owner — used by 5 effective entity definitions
-- minecraft:behavior.leap_at_target — used by 5 effective entity definitions
 - minecraft:behavior.celebrate — used by 5 effective entity definitions
 - minecraft:behavior.move_to_village — used by 5 effective entity definitions
 - minecraft:behavior.move_to_water — used by 4 effective entity definitions
@@ -92,7 +87,6 @@ Source: behavior-pack containers from the exact BDS ZIP. Versioned vanilla layer
 - minecraft:behavior.random_look_around_and_sit — used by 3 effective entity definitions
 - minecraft:behavior.float_wander — used by 3 effective entity definitions
 - minecraft:navigation.float — used by 3 effective entity definitions
-- minecraft:behavior.nearest_prioritized_attackable_target — used by 3 effective entity definitions
 - minecraft:behavior.controlled_by_player — used by 2 effective entity definitions
 - minecraft:behavior.squid_dive — used by 2 effective entity definitions
 - minecraft:behavior.squid_flee — used by 2 effective entity definitions
@@ -100,8 +94,6 @@ Source: behavior-pack containers from the exact BDS ZIP. Versioned vanilla layer
 - minecraft:behavior.squid_move_away_from_ground — used by 2 effective entity definitions
 - minecraft:behavior.squid_out_of_water — used by 2 effective entity definitions
 - minecraft:behavior.ocelot_sit_on_block — used by 2 effective entity definitions
-- minecraft:behavior.ocelotattack — used by 2 effective entity definitions
-- minecraft:behavior.slime_attack — used by 2 effective entity definitions
 - minecraft:behavior.avoid_block — used by 2 effective entity definitions
 - minecraft:behavior.follow_mob — used by 2 effective entity definitions
 - minecraft:behavior.celebrate_survive — used by 2 effective entity definitions
@@ -117,23 +109,18 @@ Source: behavior-pack containers from the exact BDS ZIP. Versioned vanilla layer
 - minecraft:behavior.jump_to_block — used by 2 effective entity definitions
 - minecraft:behavior.place_block — used by 2 effective entity definitions
 - minecraft:behavior.follow_caravan — used by 2 effective entity definitions
-- minecraft:behavior.follow_target_captain — used by 2 effective entity definitions
 - minecraft:behavior.move_to_random_block — used by 2 effective entity definitions
 - minecraft:behavior.lay_egg — used by 2 effective entity definitions
 - minecraft:behavior.move_to_land — used by 2 effective entity definitions
 - minecraft:behavior.drink_potion — used by 2 effective entity definitions
 - minecraft:behavior.charge_held_item — used by 2 effective entity definitions
-- minecraft:behavior.aquatic_charge_attack — used by 2 effective entity definitions
 - minecraft:behavior.raid_garden — used by 2 effective entity definitions
 - minecraft:navigation.climb — used by 2 effective entity definitions
-- minecraft:behavior.guardian_attack — used by 2 effective entity definitions
 - minecraft:behavior.find_underwater_treasure — used by 1 effective entity definitions
 - minecraft:behavior.random_breach — used by 1 effective entity definitions
 - minecraft:behavior.swim_up_for_breath — used by 1 effective entity definitions
 - minecraft:behavior.swim_with_entity — used by 1 effective entity definitions
 - minecraft:behavior.beg — used by 1 effective entity definitions
-- minecraft:behavior.owner_hurt_by_target — used by 1 effective entity definitions
-- minecraft:behavior.owner_hurt_target — used by 1 effective entity definitions
 - minecraft:behavior.move_to_block — used by 1 effective entity definitions
 - minecraft:behavior.move_to_liquid — used by 1 effective entity definitions
 - minecraft:behavior.rise_to_liquid_level — used by 1 effective entity definitions
@@ -143,6 +130,19 @@ Source: behavior-pack containers from the exact BDS ZIP. Versioned vanilla layer
 - minecraft:behavior.scared — used by 1 effective entity definitions
 - minecraft:behavior.snacking — used by 1 effective entity definitions
 - minecraft:behavior.sneeze — used by 1 effective entity definitions
+- minecraft:behavior.drop_item_for — used by 1 effective entity definitions
+- minecraft:behavior.pet_sleep_with_owner — used by 1 effective entity definitions
+- minecraft:behavior.move_through_village — used by 1 effective entity definitions
+- minecraft:behavior.offer_flower — used by 1 effective entity definitions
+- minecraft:behavior.random_fly — used by 1 effective entity definitions
+- minecraft:navigation.fly — used by 1 effective entity definitions
+- minecraft:behavior.explore_outskirts — used by 1 effective entity definitions
+- minecraft:behavior.fertilize_farm_block — used by 1 effective entity definitions
+- minecraft:behavior.hide — used by 1 effective entity definitions
+- minecraft:behavior.inspect_bookshelf — used by 1 effective entity definitions
+- minecraft:behavior.mingle — used by 1 effective entity definitions
+- minecraft:behavior.sleep — used by 1 effective entity definitions
+- minecraft:behavior.work — used by 1 effective entity definitions
 
 ## Interpretation
 - Legacy minecraft:villager and minecraft:villager_v2 are separate definitions with different trade component paths.
