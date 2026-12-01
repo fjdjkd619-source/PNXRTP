@@ -48,7 +48,6 @@ public final class PlacementJournal implements AutoCloseable {
     private JournalShardedIndex placementStore;
     private int placementCount;
     private final Map<java.util.UUID, String> entitySpawnOwners = new HashMap<>();
-    private final Map<ChunkPos, Set<String>> placementsByTarget = new HashMap<>();
     private final Set<AnchorId> completedAnchors = new HashSet<>();
     private final Set<AnchorId> startedAnchors = new HashSet<>();
     private final Map<ChunkId, String> appliedDigests = new HashMap<>();
@@ -125,7 +124,12 @@ public final class PlacementJournal implements AutoCloseable {
             placementSequences.put(id, sequence);
             retainedPlacementBytes += payload.length;
             record.entitySpawns().forEach(spawn -> entitySpawnOwners.put(spawn.stableUuid(), id));
-            indexPlacement(record);
+            try {
+                indexPlacement(record);
+            } catch (IOException | RuntimeException failure) {
+                poisoned = true;
+                throw failure;
+            }
             nextSequence++;
             return sequence;
         } finally { lock.unlock(); }
@@ -334,8 +338,13 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private List<PlacementRecord> placementsForUnsafe(ChunkPos target) {
-        Set<String> ids = placementsByTarget.get(target);
-        if (ids == null || ids.isEmpty()) return List.of();
+        Set<String> ids;
+        try {
+            ids = readTargetPlacementIds(target);
+        } catch (IOException failure) {
+            throw new IllegalStateException("Could not read disk-backed target index", failure);
+        }
+        if (ids.isEmpty()) return List.of();
         List<PlacementRecord> result = new ArrayList<>(ids.size());
         try {
             for (String id : ids) {
@@ -382,12 +391,55 @@ public final class PlacementJournal implements AutoCloseable {
         }
     }
 
-    private void indexPlacement(PlacementRecord record) {
-        String id = record.key().stableId();
+    private void indexPlacement(PlacementRecord record) throws IOException {
+        String placementId = record.key().stableId();
         for (ChunkPos target : record.targetChunks()) {
-            if (placementsByTarget.computeIfAbsent(target, ignored -> new HashSet<>()).add(id))
+            Set<String> ids = readTargetPlacementIds(target);
+            if (ids.add(placementId)) {
+                if (retainedTargetIndexEntries >= MAX_TARGET_INDEX_ENTRIES)
+                    throw capacityExceeded("placement-to-target index entries",
+                            retainedTargetIndexEntries + 1, MAX_TARGET_INDEX_ENTRIES);
+                placementStore.put("targets", targetIndexKey(target), encodeTargetPlacementIds(ids));
                 retainedTargetIndexEntries++;
+            }
         }
+    }
+
+    private Set<String> readTargetPlacementIds(ChunkPos target) throws IOException {
+        byte[] encoded = placementStore.get("targets", targetIndexKey(target));
+        if (encoded == null) return new TreeSet<>();
+        try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(encoded))) {
+            int count = input.readInt();
+            if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES)
+                throw new IOException("Invalid target-index placement count: " + count);
+            Set<String> ids = new TreeSet<>();
+            String previous = null;
+            for (int index = 0; index < count; index++) {
+                String id = input.readUTF();
+                if (!id.matches("[0-9a-f]{64}") || (previous != null && previous.compareTo(id) >= 0))
+                    throw new IOException("Invalid or unordered placement identity in target index");
+                if (!ids.add(id)) throw new IOException("Duplicate placement identity in target index");
+                previous = id;
+            }
+            if (input.read() != -1) throw new IOException("Trailing bytes in target index entry");
+            return ids;
+        } catch (EOFException truncated) {
+            throw new IOException("Truncated target index entry", truncated);
+        }
+    }
+
+    private static byte[] encodeTargetPlacementIds(Set<String> ids) throws IOException {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DataOutputStream output = new DataOutputStream(
+                new BoundedOutputStream(bytes, 64L * 1024 * 1024))) {
+            output.writeInt(ids.size());
+            for (String id : new TreeSet<>(ids)) output.writeUTF(id);
+        }
+        return bytes.toByteArray();
+    }
+
+    private static String targetIndexKey(ChunkPos target) {
+        return target.x() + ":" + target.z();
     }
 
     private void ensurePlacementCapacity(PlacementRecord record, long encodedBytes) throws IOException {
