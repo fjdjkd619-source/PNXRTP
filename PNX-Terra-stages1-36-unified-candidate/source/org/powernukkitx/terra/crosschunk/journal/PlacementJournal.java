@@ -48,12 +48,10 @@ public final class PlacementJournal implements AutoCloseable {
     private JournalShardedIndex placementStore;
     private int placementCount;
     private int retainedEntityOwnerCount;
-    private final Set<AnchorId> completedAnchors = new HashSet<>();
-    private final Set<AnchorId> startedAnchors = new HashSet<>();
+    private int startedAnchorCount;
+    private int completedAnchorCount;
     private final Map<ChunkId, String> appliedDigests = new HashMap<>();
     private final Map<String, Long> placementSequences = new HashMap<>();
-    private final Map<AnchorId, Long> startedAnchorSequences = new HashMap<>();
-    private final Map<AnchorId, Long> completedAnchorSequences = new HashMap<>();
     private final Map<ChunkId, Long> appliedSequences = new HashMap<>();
     private long nextSequence = 1;
     private long retainedPlacementBytes;
@@ -142,7 +140,8 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             AnchorId id = new AnchorId(worldKey, anchor);
-            if (startedAnchors.contains(id)) return sequenceOfAnchorStarted(id);
+            Long existingSequence = readAnchorSequence("started-anchors", id);
+            if (existingSequence != null) return existingSequence;
             ensureAnchorCapacity(id);
             ensureIdentityCapacity(identityBytes);
             ensureEventCapacity();
@@ -154,7 +153,13 @@ public final class PlacementJournal implements AutoCloseable {
             }
             appendFrame(bytes.toByteArray());
             appendToHistory(new JournalEvent.AnchorStarted(sequence, worldKey, anchor));
-            startedAnchors.add(id); startedAnchorSequences.put(id, sequence);
+            try {
+                writeAnchorSequence("started-anchors", id, sequence);
+                startedAnchorCount++;
+            } catch (IOException | RuntimeException failure) {
+                poisoned = true;
+                throw failure;
+            }
             retainedIdentityBytes += identityBytes;
             nextSequence++;
             return sequence;
@@ -194,7 +199,9 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     public boolean isAnchorStarted(String worldKey, ChunkPos anchor) {
-        lock.lock(); try { return startedAnchors.contains(new AnchorId(worldKey, anchor)); }
+        lock.lock();
+        try { return readAnchorSequence("started-anchors", new AnchorId(worldKey, anchor)) != null; }
+        catch (IOException failure) { throw new IllegalStateException("Could not read started-anchor index", failure); }
         finally { lock.unlock(); }
     }
 
@@ -204,10 +211,17 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     public Set<ChunkPos> incompleteAnchors(String worldKey) {
-        lock.lock(); try {
+        lock.lock();
+        try {
             TreeSet<ChunkPos> result = new TreeSet<>();
-            for (AnchorId id : startedAnchors) if (id.worldKey.equals(worldKey) && !completedAnchors.contains(id)) result.add(id.anchor);
+            placementStore.forEach("started-anchors", (key, value) -> {
+                AnchorId id = decodeAnchorIndexKey(key);
+                if (id.worldKey.equals(worldKey)
+                        && readAnchorSequence("completed-anchors", id) == null) result.add(id.anchor);
+            });
             return Collections.unmodifiableSet(result);
+        } catch (IOException failure) {
+            throw new IllegalStateException("Could not read disk-backed anchor indexes", failure);
         } finally { lock.unlock(); }
     }
 
@@ -218,12 +232,13 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             AnchorId id = new AnchorId(worldKey, anchor);
-            if (completedAnchors.contains(id)) return sequenceOfAnchor(id);
-            boolean newIdentity = !startedAnchors.contains(id);
+            Long completedSequence = readAnchorSequence("completed-anchors", id);
+            if (completedSequence != null) return completedSequence;
+            boolean newIdentity = readAnchorSequence("started-anchors", id) == null;
             ensureAnchorCapacity(id);
             if (newIdentity) ensureIdentityCapacity(identityBytes);
-            if (completedAnchors.size() >= MAX_RETAINED_ANCHORS)
-                throw capacityExceeded("completed-anchor index", completedAnchors.size(), MAX_RETAINED_ANCHORS);
+            if (completedAnchorCount >= MAX_RETAINED_ANCHORS)
+                throw capacityExceeded("completed-anchor index", completedAnchorCount, MAX_RETAINED_ANCHORS);
             ensureEventCapacity();
             long sequence = nextSequence;
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
@@ -233,10 +248,19 @@ public final class PlacementJournal implements AutoCloseable {
             }
             appendFrame(bytes.toByteArray());
             appendToHistory(new JournalEvent.AnchorCompleted(sequence, worldKey, anchor));
-            startedAnchors.add(id);
-            startedAnchorSequences.putIfAbsent(id, sequence);
+            try {
+                if (newIdentity) {
+                    writeAnchorSequence("started-anchors", id, sequence);
+                    startedAnchorCount++;
+                }
+                writeAnchorSequence("completed-anchors", id, sequence);
+                completedAnchorCount++;
+            } catch (IOException | RuntimeException failure) {
+                poisoned = true;
+                throw failure;
+            }
             if (newIdentity) retainedIdentityBytes += identityBytes;
-            completedAnchors.add(id); completedAnchorSequences.put(id, sequence); nextSequence++;
+            nextSequence++;
             return sequence;
         } finally { lock.unlock(); }
     }
@@ -495,9 +519,67 @@ public final class PlacementJournal implements AutoCloseable {
                     retainedIdentityBytes + identityBytes, MAX_RETAINED_IDENTITY_BYTES);
     }
 
+    private static String anchorIndexKey(AnchorId id) throws IOException {
+        byte[] world = id.worldKey.getBytes(StandardCharsets.UTF_8);
+        worldKeyBytes(id.worldKey);
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DataOutputStream output = new DataOutputStream(bytes)) {
+            output.writeInt(world.length);
+            output.write(world);
+            output.writeInt(id.anchor.x());
+            output.writeInt(id.anchor.z());
+        }
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes.toByteArray());
+    }
+
+    private static AnchorId decodeAnchorIndexKey(String key) throws IOException {
+        final byte[] bytes;
+        try {
+            bytes = Base64.getUrlDecoder().decode(key);
+        } catch (IllegalArgumentException malformed) {
+            throw new IOException("Invalid anchor-index key encoding", malformed);
+        }
+        try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(bytes))) {
+            int length = input.readInt();
+            if (length <= 0 || length > MAX_WORLD_KEY_BYTES) throw new IOException("Invalid anchor world-key length");
+            byte[] worldBytes = input.readNBytes(length);
+            if (worldBytes.length != length) throw new EOFException("Truncated anchor world key");
+            String world;
+            try {
+                world = StandardCharsets.UTF_8.newDecoder()
+                        .onMalformedInput(CodingErrorAction.REPORT)
+                        .onUnmappableCharacter(CodingErrorAction.REPORT)
+                        .decode(ByteBuffer.wrap(worldBytes)).toString();
+            } catch (CharacterCodingException malformed) {
+                throw new IOException("Invalid UTF-8 anchor world key", malformed);
+            }
+            worldKeyBytes(world);
+            AnchorId id = new AnchorId(world, new ChunkPos(input.readInt(), input.readInt()));
+            if (input.read() != -1) throw new IOException("Trailing bytes in anchor-index key");
+            if (!anchorIndexKey(id).equals(key)) throw new IOException("Non-canonical anchor-index key");
+            return id;
+        } catch (EOFException truncated) {
+            throw new IOException("Truncated anchor-index key", truncated);
+        }
+    }
+
+    private Long readAnchorSequence(String family, AnchorId id) throws IOException {
+        byte[] encoded = placementStore.get(family, anchorIndexKey(id));
+        if (encoded == null) return null;
+        if (encoded.length != Long.BYTES) throw new IOException("Invalid " + family + " sequence value");
+        long sequence = ByteBuffer.wrap(encoded).getLong();
+        if (sequence <= 0) throw new IOException("Invalid " + family + " sequence number");
+        return sequence;
+    }
+
+    private void writeAnchorSequence(String family, AnchorId id, long sequence) throws IOException {
+        if (sequence <= 0) throw new IOException("Anchor sequence must be positive");
+        placementStore.put(family, anchorIndexKey(id), ByteBuffer.allocate(Long.BYTES).putLong(sequence).array());
+    }
+
     private void ensureAnchorCapacity(AnchorId id) throws IOException {
-        if (!startedAnchors.contains(id) && startedAnchors.size() >= MAX_RETAINED_ANCHORS)
-            throw capacityExceeded("started-anchor index", startedAnchors.size(), MAX_RETAINED_ANCHORS);
+        if (readAnchorSequence("started-anchors", id) == null && startedAnchorCount >= MAX_RETAINED_ANCHORS)
+            throw capacityExceeded("started-anchor index", startedAnchorCount, MAX_RETAINED_ANCHORS);
     }
 
     private static void clearDerivedIndexDirectory(Path directory) throws IOException {
@@ -550,7 +632,9 @@ public final class PlacementJournal implements AutoCloseable {
                 + "before resuming generation.");
     }
     public boolean isAnchorCompleted(String worldKey, ChunkPos anchor) {
-        lock.lock(); try { return completedAnchors.contains(new AnchorId(worldKey, anchor)); }
+        lock.lock();
+        try { return readAnchorSequence("completed-anchors", new AnchorId(worldKey, anchor)) != null; }
+        catch (IOException failure) { throw new IllegalStateException("Could not read completed-anchor index", failure); }
         finally { lock.unlock(); }
     }
     public long lastSequence() { lock.lock(); try { return nextSequence - 1; } finally { lock.unlock(); } }
@@ -790,25 +874,34 @@ public final class PlacementJournal implements AutoCloseable {
         } else if (event instanceof JournalEvent.AnchorStarted a) {
             int identityBytes = worldKeyBytes(a.worldKey());
             AnchorId id = new AnchorId(a.worldKey(), a.anchor());
-            boolean newIdentity = !startedAnchors.contains(id);
+            Long existingSequence = readAnchorSequence("started-anchors", id);
+            boolean newIdentity = existingSequence == null;
             ensureAnchorCapacity(id);
-            if (newIdentity) ensureIdentityCapacity(identityBytes);
-            startedAnchors.add(id);
-            if (newIdentity) retainedIdentityBytes += identityBytes;
-            startedAnchorSequences.putIfAbsent(id, a.sequence());
+            if (newIdentity) {
+                ensureIdentityCapacity(identityBytes);
+                writeAnchorSequence("started-anchors", id, a.sequence());
+                startedAnchorCount++;
+                retainedIdentityBytes += identityBytes;
+            }
         } else if (event instanceof JournalEvent.AnchorCompleted a) {
             int identityBytes = worldKeyBytes(a.worldKey());
             AnchorId id = new AnchorId(a.worldKey(), a.anchor());
-            boolean newIdentity = !startedAnchors.contains(id);
+            Long startedSequence = readAnchorSequence("started-anchors", id);
+            boolean newIdentity = startedSequence == null;
             ensureAnchorCapacity(id);
             if (newIdentity) ensureIdentityCapacity(identityBytes);
-            if (!completedAnchors.contains(id) && completedAnchors.size() >= MAX_RETAINED_ANCHORS)
-                throw capacityExceeded("completed-anchor index", completedAnchors.size(), MAX_RETAINED_ANCHORS);
-            startedAnchors.add(id);
-            startedAnchorSequences.putIfAbsent(id, a.sequence());
-            if (newIdentity) retainedIdentityBytes += identityBytes;
-            completedAnchors.add(id);
-            completedAnchorSequences.putIfAbsent(id, a.sequence());
+            Long completedSequence = readAnchorSequence("completed-anchors", id);
+            if (completedSequence == null && completedAnchorCount >= MAX_RETAINED_ANCHORS)
+                throw capacityExceeded("completed-anchor index", completedAnchorCount, MAX_RETAINED_ANCHORS);
+            if (newIdentity) {
+                writeAnchorSequence("started-anchors", id, a.sequence());
+                startedAnchorCount++;
+                retainedIdentityBytes += identityBytes;
+            }
+            if (completedSequence == null) {
+                writeAnchorSequence("completed-anchors", id, a.sequence());
+                completedAnchorCount++;
+            }
         } else if (event instanceof JournalEvent.ChunkApplied a) {
             int identityBytes = worldKeyBytes(a.worldKey());
             ChunkId id = new ChunkId(a.worldKey(), a.target());
@@ -995,8 +1088,14 @@ public final class PlacementJournal implements AutoCloseable {
         return ((JournalEvent.ChunkApplied)e).sequence();
     }
     private long sequenceOfPlacement(String id){return requiredSequence(placementSequences.get(id), "placement", id);}
-    private long sequenceOfAnchor(AnchorId id){return requiredSequence(completedAnchorSequences.get(id), "completed anchor", id);}
-    private long sequenceOfAnchorStarted(AnchorId id){return requiredSequence(startedAnchorSequences.get(id), "started anchor", id);}
+    private long sequenceOfAnchor(AnchorId id) {
+        try { return requiredSequence(readAnchorSequence("completed-anchors", id), "completed anchor", id); }
+        catch (IOException failure) { throw new IllegalStateException("Could not read completed-anchor sequence", failure); }
+    }
+    private long sequenceOfAnchorStarted(AnchorId id) {
+        try { return requiredSequence(readAnchorSequence("started-anchors", id), "started anchor", id); }
+        catch (IOException failure) { throw new IllegalStateException("Could not read started-anchor sequence", failure); }
+    }
     private long sequenceOfApplied(ChunkId id,String digest){
         if (!digest.equals(appliedDigests.get(id))) throw new IllegalStateException("Applied digest index mismatch: " + id);
         return requiredSequence(appliedSequences.get(id), "applied chunk", id);
@@ -1007,7 +1106,6 @@ public final class PlacementJournal implements AutoCloseable {
     }
     private static boolean sameRecord(PlacementRecord a,PlacementRecord b){return a.key().equals(b.key())&&a.writes().equals(b.writes())&&a.blockEntities().equals(b.blockEntities())&&a.physics().equals(b.physics())&&a.entitySpawns().equals(b.entitySpawns());}
     private record AnchorId(String worldKey,ChunkPos anchor){}
-    private record CompletedAnchorId(String worldKey,ChunkPos anchor){}
     private record ChunkId(String worldKey,ChunkPos target){}
     @Override public void close() throws IOException {
         lock.lock();
@@ -1038,8 +1136,8 @@ public final class PlacementJournal implements AutoCloseable {
     public JournalStats stats() throws IOException {
         lock.lock();
         try {
-            return new JournalStats(channel.size(), history.eventCount(), placementCount, startedAnchors.size(),
-                    completedAnchors.size(), appliedDigests.size(), nextSequence - 1,
+            return new JournalStats(channel.size(), history.eventCount(), placementCount, startedAnchorCount,
+                    completedAnchorCount, appliedDigests.size(), nextSequence - 1,
                     recoveryDurationNanos, recoveredTailBytes);
         } finally { lock.unlock(); }
     }
