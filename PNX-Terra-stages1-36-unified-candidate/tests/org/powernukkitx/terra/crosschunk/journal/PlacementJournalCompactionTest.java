@@ -47,15 +47,15 @@ public final class PlacementJournalCompactionTest {
             var limitField = PlacementJournal.class.getDeclaredField("MAX_RETAINED_EVENTS");
             limitField.setAccessible(true);
             maximumEvents = limitField.getInt(null);
-            var eventsField = PlacementJournal.class.getDeclaredField("events");
-            eventsField.setAccessible(true);
-            java.util.List<JournalEvent> retained = (java.util.List<JournalEvent>) eventsField.get(journal);
+            var historyField = PlacementJournal.class.getDeclaredField("history");
+            historyField.setAccessible(true);
+            JournalEventSpool retained = (JournalEventSpool) historyField.get(journal);
             var sequenceField = PlacementJournal.class.getDeclaredField("nextSequence");
             sequenceField.setAccessible(true);
             for (int sequence = 1; sequence <= maximumEvents; sequence++) {
                 String hex = Integer.toHexString(sequence);
                 finalDigest = "0".repeat(64 - hex.length()) + hex;
-                retained.add(new JournalEvent.ChunkApplied(sequence, "world", appliedTarget, finalDigest));
+                retained.append(new JournalEvent.ChunkApplied(sequence, "world", appliedTarget, finalDigest));
             }
             sequenceField.setLong(journal, maximumEvents + 1L);
             journal.appendAnchorStarted("world", new ChunkPos(9, -4));
