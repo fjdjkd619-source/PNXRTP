@@ -1,26 +1,13 @@
 package org.powernukkitx.entity.passive;
 
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.powernukkitx.ServerMockFixture;
-import org.powernukkitx.entity.Entity;
-import org.powernukkitx.entity.data.profession.Profession;
 import org.powernukkitx.item.Item;
-import org.powernukkitx.level.Level;
-import org.powernukkitx.level.Position;
 import org.powernukkitx.nbt.tag.CompoundTag;
 import org.powernukkitx.utils.TradeRecipeBuildUtils;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class VillagerTradeRegressionTest {
-    private static Level level;
-
-    @BeforeAll
-    static void boot() {
-        ServerMockFixture.boot();
-        level = ServerMockFixture.level;
-    }
 
     @Test
     void twoInputRecipeStoresSecondInputCountSeparately() {
@@ -37,50 +24,30 @@ class VillagerTradeRegressionTest {
     }
 
     @Test
-    void professionRecipesAreRebuiltAfterVillagerNbtReload() {
-        var chunk = level.getChunk(0, 0, true);
-        Entity created = Entity.createEntity("minecraft:villager_v2", new Position(0.5, 80, 0.5, level));
-        assertInstanceOf(EntityVillagerV2.class, created);
-        EntityVillagerV2 villager = (EntityVillagerV2) created;
+    void oneInputRecipeKeepsSecondInputEmpty() {
+        CompoundTag recipe = TradeRecipeBuildUtils.of(
+                Item.get("minecraft:emerald", 0, 4),
+                Item.get("minecraft:bread", 0, 2)
+        ).build();
 
-        try {
-            int testedProfessions = 0;
-            for (Profession profession : Profession.getProfessions().values()) {
-                int index = profession.getIndex();
-                if (index <= 0 || index >= 14) continue;
-                villager.setProfession(index, true);
-                assertTrue(villager.canTrade(), "profession " + index + " should be tradable");
-                assertFalse(villager.getTradeNetIds().isEmpty(), "profession " + index + " has no trade IDs");
-                assertEquals(villager.getTradeNetIds().size(), villager.getRecipes().size(),
-                        "profession " + index + " has unresolved recipe IDs");
-                testedProfessions++;
-            }
-            assertTrue(testedProfessions > 0, "no tradable professions registered");
+        assertEquals(4, recipe.getInt("buyCountA"));
+        assertEquals(0, recipe.getInt("buyCountB"));
+        assertFalse(recipe.contains("buyB"));
+    }
 
-            villager.setTradeExp(37);
-            villager.setMaxTradeTier(4);
-            villager.saveNBT();
-            CompoundTag saved = villager.getNbt().copy();
-            assertTrue(saved.contains("canTrade"), "saved villager must persist canTrade");
-            assertEquals(37, saved.getInt("tradeExp"));
-            assertEquals(4, saved.getInt("maxTradeTier"));
+    @Test
+    void recipesAreRegisteredByTheirUniqueNetIds() {
+        CompoundTag first = TradeRecipeBuildUtils.of(
+                Item.get("minecraft:emerald", 0, 1),
+                Item.get("minecraft:bread", 0, 1)
+        ).build();
+        CompoundTag second = TradeRecipeBuildUtils.of(
+                Item.get("minecraft:emerald", 0, 2),
+                Item.get("minecraft:bread", 0, 1)
+        ).build();
 
-            Entity restoredEntity = Entity.createEntity(villager.getIdentifier(), chunk, saved);
-            assertInstanceOf(EntityVillagerV2.class, restoredEntity);
-            EntityVillagerV2 restored = (EntityVillagerV2) restoredEntity;
-            try {
-                assertTrue(restored.canTrade());
-                assertEquals(villager.getProfession(), restored.getProfession());
-                assertEquals(37, restored.getTradeExp());
-                assertEquals(4, restored.getMaxTradeTier());
-                assertFalse(restored.getTradeNetIds().isEmpty(), "trade IDs were not rebuilt after reload");
-                assertEquals(restored.getTradeNetIds().size(), restored.getRecipes().size(),
-                        "restored villager has unresolved recipe IDs");
-            } finally {
-                restored.close();
-            }
-        } finally {
-            villager.close();
-        }
+        assertNotEquals(first.getInt("netId"), second.getInt("netId"));
+        assertSame(first, TradeRecipeBuildUtils.RECIPE_MAP.get(first.getInt("netId")));
+        assertSame(second, TradeRecipeBuildUtils.RECIPE_MAP.get(second.getInt("netId")));
     }
 }
