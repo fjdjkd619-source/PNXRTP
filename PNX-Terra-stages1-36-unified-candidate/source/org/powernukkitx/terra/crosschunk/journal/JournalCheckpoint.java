@@ -87,10 +87,30 @@ public final class JournalCheckpoint {
      */
     static void writeAtomically(Path destination, long lastSequence,
                                 List<JournalEvent> events) throws IOException {
-        Objects.requireNonNull(destination, "destination");
         Objects.requireNonNull(events, "events");
+        writeAtomically(destination, lastSequence, events.size(), consumer -> {
+            for (JournalEvent event : events) consumer.accept(event);
+        });
+    }
+
+    static void writeAtomically(Path destination, long lastSequence,
+                                JournalEventSpool spool) throws IOException {
+        Objects.requireNonNull(spool, "spool");
+        writeAtomically(destination, lastSequence, spool.eventCount(), spool::forEach);
+    }
+
+    @FunctionalInterface
+    private interface EventSource {
+        void forEach(EventConsumer consumer) throws IOException;
+    }
+
+    private static void writeAtomically(Path destination, long lastSequence, int eventCount,
+                                        EventSource source) throws IOException {
+        Objects.requireNonNull(destination, "destination");
+        Objects.requireNonNull(source, "source");
         if (lastSequence < 0) throw new IOException("Checkpoint watermark must be non-negative");
-        if (events.size() > MAX_EVENTS) throw new IOException("Checkpoint event count exceeds limit");
+        if (eventCount < 0 || eventCount > MAX_EVENTS)
+            throw new IOException("Checkpoint event count exceeds limit");
         Path absolute = destination.toAbsolutePath().normalize();
         Path parent = absolute.getParent();
         if (parent == null) throw new IOException("Checkpoint destination has no parent directory");
@@ -108,21 +128,25 @@ public final class JournalCheckpoint {
                  DataOutputStream output = new DataOutputStream(
                          new BoundedOutputStream(file, MAX_CHECKPOINT_BYTES))) {
                 output.writeLong(lastSequence);
-                output.writeInt(events.size());
-                long previousSequence = 0;
-                for (JournalEvent event : events) {
+                output.writeInt(eventCount);
+                long[] previousSequence = {0};
+                int[] writtenEvents = {0};
+                source.forEach(event -> {
                     try {
                         validateEvent(Objects.requireNonNull(event, "event"));
                         long sequence = sequenceOf(event);
-                        if (sequence <= previousSequence || sequence > lastSequence) {
+                        if (sequence <= previousSequence[0] || sequence > lastSequence) {
                             throw new IOException("Checkpoint event sequences must increase and not exceed watermark");
                         }
-                        previousSequence = sequence;
+                        previousSequence[0] = sequence;
                     } catch (IllegalArgumentException | NullPointerException invalid) {
                         throw new IOException("Invalid checkpoint event", invalid);
                     }
                     writeEvent(output, event);
-                }
+                    writtenEvents[0]++;
+                });
+                if (writtenEvents[0] != eventCount)
+                    throw new IOException("Checkpoint event source count changed during serialization");
             }
 
             long payloadLength = Files.size(payloadTemporary);
