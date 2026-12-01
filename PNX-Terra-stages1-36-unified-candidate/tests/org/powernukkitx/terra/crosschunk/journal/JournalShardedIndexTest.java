@@ -8,6 +8,11 @@ import java.util.concurrent.atomic.AtomicInteger;
 public final class JournalShardedIndexTest {
     private JournalShardedIndexTest() { }
 
+    public static void main(String[] args) throws Exception {
+        run();
+        System.out.println("JournalShardedIndexTest: PASS");
+    }
+
     public static void run() throws Exception {
         roundTripsAndUpdatesPartitionedEntries();
         rejectsCorruptShardWithoutReturningPartialValues();
