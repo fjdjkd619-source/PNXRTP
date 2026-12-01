@@ -47,7 +47,9 @@ patch_required = (
 )
 integrated_required = tuple(
     symbol for symbol in patch_required
-    if symbol not in ("startedAnchorSequences", "completedAnchorSequences")
+    if symbol not in (
+        "startedAnchorSequences", "completedAnchorSequences", "appliedSequences"
+    )
 ) + (
     '"started-anchors"',
     '"completed-anchors"',
