@@ -19,7 +19,6 @@ class VillagerTradeRegressionTest {
     @BeforeAll
     static void boot() {
         ServerMockFixture.boot();
-        Profession.init();
         level = ServerMockFixture.level;
     }
 
