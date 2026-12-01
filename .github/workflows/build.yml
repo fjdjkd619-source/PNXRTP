@@ -1,20 +1,22 @@
-name: R16 full Gradle build and JAR artifacts
-# Builds, packages, and runtime-smoke-tests the pinned PNX/Terra/adapter sources.
+name: R16 build and JAR artifacts
+# Assembles and packages pinned PNX/Terra/adapter sources; tests run in dedicated workflows.
 
 on:
   workflow_dispatch:
   push:
     branches: [R16]
+  pull_request:
+    branches: [R16]
 
 concurrency:
-  group: r16-full-gradle-build
+  group: r16-build
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  full-gradle-build:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -129,13 +131,6 @@ jobs:
           set -euo pipefail
           python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/apply-mob-optimization.py \
             --pnx-root "$GITHUB_WORKSPACE/pnx"
-      - name: Verify applied villager, spawning and AI fixes
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/test-mob-optimization.py \
-            --pnx-root "$GITHUB_WORKSPACE/pnx"
-
       - name: Compile and package Terra, PNX and adapter
         shell: bash
         run: |
@@ -153,15 +148,6 @@ jobs:
             if [[ "$attempt" -lt 3 ]]; then sleep $((attempt * 30)); fi
           done
           exit 1
-
-      - name: Run villager trade and NBT reload regression tests
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$GITHUB_WORKSPACE/pnx"
-          ./gradlew --no-build-cache --max-workers=2 test \
-            --tests org.powernukkitx.entity.passive.VillagerTradeRegressionTest \
-            --stacktrace
 
       - name: Collect executable JARs
         if: success()
@@ -219,35 +205,6 @@ jobs:
           if len(wrapper) != 1:
               raise SystemExit(f"Expected exactly one LibDataChannel wrapper class, found {len(wrapper)}")
           PY
-
-      - name: Run PNX-Terra runtime smoke
-        shell: bash
-        timeout-minutes: 20
-        run: |
-          set -Eeuo pipefail
-          bash candidate/PNX-Terra-stages1-36-unified-candidate/validation/run-runtime-smoke.sh \
-            --server-jar "$GITHUB_WORKSPACE/artifact-output/pnx/powernukkitx.jar" \
-            --adapter-jar "$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar" \
-            --config-pack "$GITHUB_WORKSPACE/artifact-output/content-pack/terra-overworld-fantasy" \
-            --output "$RUNNER_TEMP/pnx-terra-runtime-smoke"
-          test -s "$RUNNER_TEMP/pnx-terra-runtime-smoke/runtime-smoke.json"
-          cp "$RUNNER_TEMP/pnx-terra-runtime-smoke/runtime-smoke.json" \
-            artifact-output/runtime-smoke.json
-          cp "$RUNNER_TEMP/pnx-terra-runtime-smoke/server.log" \
-            artifact-output/runtime-server.log
-
-      - name: Preserve runtime smoke diagnostics
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p artifact-output/diagnostics
-          if [[ -f "$RUNNER_TEMP/pnx-terra-runtime-smoke/server.log" ]]; then
-            cp "$RUNNER_TEMP/pnx-terra-runtime-smoke/server.log" artifact-output/diagnostics/runtime-server.log
-          fi
-          if [[ -f "$RUNNER_TEMP/pnx-terra-runtime-smoke/runtime-smoke.json" ]]; then
-            cp "$RUNNER_TEMP/pnx-terra-runtime-smoke/runtime-smoke.json" artifact-output/diagnostics/runtime-smoke.json
-          fi
 
       - name: Upload JAR artifacts
         if: always() && hashFiles('artifact-output/pnx/powernukkitx.jar') != ''
