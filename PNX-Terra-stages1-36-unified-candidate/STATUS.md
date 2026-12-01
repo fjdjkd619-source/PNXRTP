@@ -286,6 +286,13 @@ The design specification is at `validation/STAGE51-DISK-BACKED-INDEX-DESIGN.md`.
 - Added a 20,000-event round-trip regression test and temporary-file cleanup assertion.
 - The payload staging file and publication temporary file are removed on normal completion and on pre-publication failure.
 
+### Stage 51B — bounded-memory checkpoint reading
+
+- `JournalCheckpoint.read` now reads the header and streams the payload through a length-limited input stream and SHA-256 digest; it no longer allocates a complete encoded-file `byte[]` plus a second complete payload `byte[]`.
+- Logical event decoding remains bounded by the declared payload length and validates exact payload exhaustion, checksum, file size and absence of trailing bytes before returning a snapshot.
+- Added a regression test that appends an extra payload byte and recomputes a valid checksum; the reader must reject the authenticated but structurally invalid checkpoint.
+- The decoded `Snapshot` event list is still materialized in memory. This step removes duplicate encoded-payload buffers, not the retained logical history.
+
 ### Remaining Stage 51 work / limitations
 
 - `Snapshot` and `PlacementJournal.events` still retain the full logical event history in memory.
