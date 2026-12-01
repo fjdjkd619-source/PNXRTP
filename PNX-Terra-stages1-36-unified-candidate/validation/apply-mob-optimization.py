@@ -268,6 +268,54 @@ def main() -> None:
         )
     ])
 
+    route_task = "src/main/java/org/powernukkitx/entity/ai/route/RouteFindingManager.java"
+    edit(root, route_task, [
+        (
+            """        private final AtomicBoolean finished;
+        private final FinishCallback onFinish;""",
+            """        private final AtomicBoolean finished;
+        private final FinishCallback onFinish;
+        private volatile RuntimeException failure;"""
+        ),
+        (
+            """        public long getStartTime() {
+            return startTime.get();
+        }""",
+            """        public RuntimeException getFailure() {
+            return failure;
+        }
+
+        public long getStartTime() {
+            return startTime.get();
+        }"""
+        ),
+        (
+            """        protected void compute() {
+            setStarted(true);
+            routeFinder.setStart(start);
+            routeFinder.setTarget(target);
+            routeFinder.search();
+            setFinished(true);
+            onFinish.onFinish(this);
+        }""",
+            """        protected void compute() {
+            setStarted(true);
+            try {
+                routeFinder.setStart(start);
+                routeFinder.setTarget(target);
+                routeFinder.search();
+            } catch (RuntimeException exception) {
+                failure = exception;
+                Server.getInstance().getLogger().error(
+                        "Entity pathfinding task failed (start=" + start + ", target=" + target + ")", exception);
+            } finally {
+                setFinished(true);
+                onFinish.onFinish(this);
+            }
+        }"""
+        )
+    ])
+
     behavior_group = "src/main/java/org/powernukkitx/entity/ai/behaviorgroup/BehaviorGroup.java"
     edit(root, behavior_group, [
         (
@@ -283,7 +331,13 @@ def main() -> None:
     protected long blockChangeCache;"""
         ),
         (
-            """        Vector3 target = entity.getMoveTarget();
+            """        if (routeFindingTask != null && routeFindingTask.getFinished() && routeFindingTask.getFailure() != null) {
+            // A failed search must not leave the entity waiting forever on a finished task.
+            routeFindingTask = null;
+            routeResultReady = false;
+            setForceUpdateRoute(true);
+        }
+        Vector3 target = entity.getMoveTarget();
         if (target == null) {""",
             """        // Consume pathfinder output on the entity AI tick, not on a RouteFindingThread.
         // This avoids concurrent writes to movement direction, controller flags and chunk state.
@@ -443,6 +497,13 @@ def main() -> None:
             "routeFinder, task -> routeResultReady = true",
             "if (routeFindingTask != null && routeFindingTask.getFinished() && routeResultReady)",
             "cacheSectionBlockChange(entity.level,",
+        ],
+        route_task: [
+            "private volatile RuntimeException failure;",
+            "public RuntimeException getFailure()",
+            "Entity pathfinding task failed",
+            "finally {",
+            "onFinish.onFinish(this);",
         ],
     }
     for relative, expected in checks.items():
