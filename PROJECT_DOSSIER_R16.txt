@@ -743,9 +743,9 @@ C. Добавленные регрессионные тесты
 
 D. Статус проверок
 
-- Предыдущая полная compile/package сборка на HEAD 75fcc53be24c239cbfe3263763e4e6be05a5b73d прошла успешно: Actions run 46539539222. Она исключала Gradle tests (-x test) и не содержит текущих corrective changes.
-- Предыдущая Stage 1–48 patch/input validation на том же HEAD прошла: run 46539539209.
-- Новый corrective source set ожидает push-triggered full build и отдельный R16 core-validation test workflow. До их завершения текущие исправления не объявляются проверенными.
+- Corrective source commit 0f29f691260e4bc353bb45a05fbb5a3b0a7bf4eb прошёл full compile/package build: Actions run 46547410049. В артефакте pnx-terra-r16-jars собраны Terra, PNX и adapter JAR; SHA-256 ZIP: 8d713eb8a5fb027caa49794a8a0e757acefd1f1816298b41cd2bcce00626e504. Gradle tests исключены (-x test).
+- Stage 1–47 pinned patch validation на том же commit прошла: run 46547410054; полный build выполнил Stage 1–48 apply, ConfigPack migration и cmp-проверку canonical JournalCheckpoint.
+- R16 core-validation workflow переведён на push-triggered запуск; он отдельно выполняет все platform-neutral Java regression suites и adapter contract suites, включая новые WAL tests.
 - Live PNX server generation, default-world TerraGenerator attachment, restart/replay/soak и production deployment по-прежнему не сертифицированы. Release gate BLOCKED.
 
 КОНЕЦ ДОПОЛНЕНИЯ №7

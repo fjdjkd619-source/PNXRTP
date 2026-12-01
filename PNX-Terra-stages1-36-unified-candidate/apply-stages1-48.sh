@@ -67,7 +67,7 @@ PY
 
 bash "$ROOT/apply-stages1-47.sh" "$@"
 
-# Install the canonical bounded-retention WAL implementation and placement fan-out guard.
+# Install canonical bounded-retention WAL, checkpoint bounds and placement fan-out guard.
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java"
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java" \

@@ -1,7 +1,9 @@
-# Manual R16 regression and source-overlay validation. Not part of the compile-only build gate.
-name: R16 manual regression validation
+# Push-triggered R16 regression and source-overlay validation, also available manually.
+name: R16 regression validation
 
 on:
+  push:
+    branches: [R16]
   workflow_dispatch:
 
 jobs:

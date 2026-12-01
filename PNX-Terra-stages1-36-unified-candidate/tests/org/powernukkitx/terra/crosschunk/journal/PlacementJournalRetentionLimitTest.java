@@ -53,6 +53,11 @@ public final class PlacementJournalRetentionLimitTest {
         }
         expectIllegalArgument(() -> new JournalCheckpoint.Snapshot(1L,
                 List.of(new JournalEvent.AnchorStarted(1L, oversized, anchor))));
+        expectIllegalArgument(() -> new JournalCheckpoint.Snapshot(1L,
+                List.of(new JournalEvent.PlacementCommitted(1L, record(oversized, "oversized-checkpoint")))));
+        String appliedDigest = PlacementDigest.compute(List.of(), anchor);
+        expectIllegalArgument(() -> new JournalCheckpoint.Snapshot(1L,
+                List.of(new JournalEvent.ChunkApplied(1L, oversized, anchor, appliedDigest))));
         System.out.println("PlacementJournalRetentionLimitTest: PASS");
     }
 

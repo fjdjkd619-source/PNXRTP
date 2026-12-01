@@ -16,7 +16,7 @@
 
 Подробный отчёт: [`validation/R16-AUDIT-2026-12-01.md`](validation/R16-AUDIT-2026-12-01.md).
 
-**Release gate остаётся BLOCKED.** Не выполнены полный modified-source Gradle build, выпуск финальных JAR, live PNX world generation, сохранение/перезапуск/replay и long-soak runtime certification. Stage 49 также остаётся частичным content slice, а не полным medieval/fantasy master catalogue.
+**Release gate остаётся BLOCKED.** Modified-source Gradle build и выпуск JAR теперь выполнены; live PNX world generation, сохранение/перезапуск/replay и long-soak runtime certification остаются не подтверждены. Stage 49 также остаётся частичным content slice, а не полным medieval/fantasy master catalogue.
 
 ## Закреплённые версии
 
@@ -29,7 +29,7 @@
 ## Содержимое
 
 - `source/` — объединённый adapter/core overlay стадий 1–48; новые модули стадий 27–34 описаны в `STAGES27-34.md`, entity-finalization adapter стадий 35–36 — в `STAGE35.md` и `STAGE36.md`, а checkpoint snapshot codec Stage 43 — в `STAGES43-50.md`.
-- `tests/` — 25 Java regression suites, включая WAL recovery/checkpoint/compaction, projection determinism, BlockEntity, water/physics, bounds и entity-spawn tests; все прошли в R16 Java 21 validation.
+- `tests/` — 26 Java regression suites, включая WAL recovery/checkpoint/compaction, 450,000-event compaction/restart, retained identity limits, projection determinism, BlockEntity, water/physics, bounds и entity-spawn tests; отдельный push-triggered R16 core validation выполняет эти suites.
 - `patches/` — активные патчи цепочки стадий 1–48, включая WAL hardening 37–42 и Stage 43 checkpoint snapshot codec; исходные эксперименты Stage 26 сохранены в `history/experimental-stage26/`.
 - `history/original-archives/` — исходные ZIP стадий, использованные при восстановлении.
 - `history/reports/` — отчёты стадий 1, 2, 13 и 14 и исходный каталог границ Origen.

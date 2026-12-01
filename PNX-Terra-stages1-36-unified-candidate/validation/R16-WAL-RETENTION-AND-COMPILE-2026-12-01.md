@@ -52,6 +52,6 @@ Production remains BLOCKED pending current-source build, runtime generation, res
 
 ## Verification status
 
-The preceding full build succeeded on parent HEAD 75fcc53be24c239cbfe3263763e4e6be05a5b73d (run 46539539222). The corrective changes described above have not yet been built; the push-triggered workflow must complete on the new source commit. The separate core-validation workflow is responsible for running Java regression tests.
+The corrected source and adapter installer passed the full compile/package workflow on commit 0f29f691260e4bc353bb45a05fbb5a3b0a7bf4eb: [run 46547410049](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46547410049). The Stage 1–47 pinned patch validation also passed on that commit: [run 46547410054](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46547410054). Artifact pnx-terra-r16-jars has ZIP SHA-256 8d713eb8a5fb027caa49794a8a0e757acefd1f1816298b41cd2bcce00626e504. The R16 core-validation workflow has been changed to run on every push so the new Java regression tests and contract suites are executed separately.
 
 Production deployment remains blocked until compile/package and separate runtime/recovery certification pass.
