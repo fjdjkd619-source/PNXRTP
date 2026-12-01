@@ -1114,3 +1114,47 @@ Terra runtime generation остаётся отдельной непровере�
 - После завершения build проверить создание runnable PNX JAR, adapter JAR, Terra shaded JAR и ConfigPack artifact.
 - Продолжить Stage 51Q: аудит всех authoritative in-memory collections, bounded shard/cache semantics, временных allocations, crash windows compaction, capacity boundaries и failure injection.
 - Runtime Terra generation остаётся отдельным release gate и не считается подтверждённой до smoke test на реальном PNX server.
+
+16.13. Stage 51Q — bounded external compaction
+На HEAD 48391121764f7933a6c7b009fb233202f91a8aac:
+- External compactor переведён на многоступенчатое merge с fan-in=2, чтобы число одновременно открытых run readers и декодированных текущих событий было ограничено.
+- Размер in-memory sort buffer ограничивается одновременно количеством записей (RUN_RECORDS) и оценкой encoded bytes (MAX_RUN_BYTES).
+- Intermediate merge runs отслеживаются как принадлежащие текущей операции и удаляются при завершении/ошибке compaction.
+- Добавлен тест на 65 537 событий: проверяется строго возрастающий порядок sequence, сохранение всех событий и отсутствие оставшихся scratch run files.
+- Regression validation run 46636145022 — success.
+- Stage 1–47 patch validation run 46636144944 — success.
+- Полная Gradle build + JAR + ConfigPack run 46636145564 — success; шаги Compile/package, Collect executable JARs, Assemble ConfigPack и Upload JAR artifacts завершились success.
+Это подтверждает сборку артефактов, но не runtime генерацию.
+
+16.14. Runtime smoke подключён к CI
+Commit:
+49969c0026df307d7329b6a564df23ac1b92139d
+
+Изменения:
+- validation/run-runtime-smoke.sh теперь задаёт ROOT относительно собственного пути, чтобы корректно находить deployment/configure-terra-world.sh.
+- .github/workflows/build.yml запускает runtime smoke после компиляции, упаковки JAR и сборки ConfigPack; при успешном запуске прикладывает runtime-smoke.json и server.log к artifact.
+- Это первый workflow, который пытается запустить собранный PNX и загрузить fantasy ConfigPack, а не только компилировать исходники.
+
+CI на HEAD 49969c0026df307d7329b6a564df23ac1b92139d:
+- Regression validation run 46637720568 — success.
+- Stage 1–47 patch validation run 46637720654 — success.
+- Full Gradle compile/package run 46637720501: compile/package, JAR collection и ConfigPack assembly — success; runtime smoke — failure, поэтому upload artifact был skipped.
+- Подтверждённая причина Terra ConfigPack load failure:
+  Configuration ENCHANTED_GROVE, path palette[1].MOSS_STONE:
+  "Cannot fetch metavalue: No such key top-y - 1 in configuration meta.yml".
+- В том же CI окружении PNX сообщил об ошибке native NetherNet ICE/DTLS initialization (NoSuchMethodError: create). Это отдельный runtime/environment compatibility blocker, не ошибка компиляции.
+- Следующее исправление должно сначала устранить неверное metavalue expression в ENCHANTED_GROVE и добавить offline pack validation, затем разобраться с нативной библиотекой NetherNet/CI runtime. После этого повторить smoke.
+- Пока smoke не проходит, нельзя утверждать, что Terra ConfigPack полностью загружается или что генератор работает на реальном сервере.
+
+Workflow:
+Regression: https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46637720568
+Stage 1–47: https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46637720654
+Build + runtime smoke: https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46637720501
+
+16.15. Текущая точка
+- Рабочая ветка: R16.
+- HEAD: 49969c0026df307d7329b6a564df23ac1b92139d.
+- Полная компиляция и создание runnable PNX JAR, adapter JAR, Terra shaded JAR и ConfigPack подтверждены на HEAD 49969c0.
+- Runtime acceptance не пройдена: Terra pack не загружен из-за metavalue ENCHANTED_GROVE; дополнительно присутствует NetherNet native initialization error в CI.
+- Следующие задачи: исправить ENCHANTED_GROVE metavalue; добавить offline Tectonic/Terra config validation в workflow; обеспечить совместимый runtime для NetherNet или обоснованно отключить только сетевую native часть в smoke окружении, не маскируя ошибки генератора; повторить runtime smoke; после smoke перейти к проверке реальных terrain columns, biomes и placements.
+- Stage 51Q memory-bounded merge реализован и regression suite прошёл, но Stage 51 нельзя объявлять полностью завершённым до полного fault-injection и capacity/recovery аудита.
