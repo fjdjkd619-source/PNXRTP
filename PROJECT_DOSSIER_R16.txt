@@ -851,3 +851,10 @@ Implementation commits:
 5. Java 21 validation и pinned full Gradle build будут запущены push-triggered workflow после фиксации этого дополнения. До получения результатов сборки/тестов и live PNX certification релиз заблокирован.
 
 КОНЕЦ ДОПОЛНЕНИЯ №11
+
+
+## ДОПОЛНЕНИЕ №12 — STAGE 51C: NO-COPY CHECKPOINT PUBLICATION
+
+Ветка R16 получила Stage 51C. `PlacementJournal.writeCheckpoint(Path)` теперь удерживает блокировку журнала и передаёт текущие watermark и список событий непосредственно потоковому writer-у `JournalCheckpoint`. Это устраняет дополнительный `List.copyOf(events)` на пути обычной публикации checkpoint. Writer проверяет null/тип события, допустимость содержимого, строго возрастающие sequence и верхнюю границу watermark в процессе последовательной сериализации.
+
+Публичный `checkpointSnapshot()` сохранён без изменения контракта. Полная история событий и декодированный Snapshot всё ещё материализуются в памяти; Stage 51C не является завершением disk-backed event store. Добавлен тест fail-closed для неправильного порядка sequence и очистки временных файлов. Проверка CI для итоговых коммитов Stage 51C ожидается.
