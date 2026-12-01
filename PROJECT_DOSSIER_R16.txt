@@ -1241,3 +1241,19 @@ C. В pinned BehaviorGroup.evaluateBehaviors() создаётся новый Has
 - https://learn.microsoft.com/en-us/minecraft/creator/reference/content/spawnrulesreference/examples/spawnrules/spawn_rules?view=minecraft-bedrock-stable
 
 КОНЕЦ ДОПОЛНЕНИЯ №17
+
+
+======================================================================
+18. R16 CI INFRASTRUCTURE — PHASE 0, STEP 1 (2026-12-01)
+======================================================================
+
+- В R16 выделена блокирующая job `build` в .github/workflows/build.yml; workflow запускается на push и pull_request для R16.
+- .github/workflows/test-required.yml содержит блокирующую job test-required с инвентарём из 13 обязательных проверок в validation/required-tests.yml.
+- .github/workflows/test-full-report.yml предназначен для неблокирующего полного отчёта; триггеры — pull_request и workflow_dispatch. Ежедневный schedule намеренно отложен, поскольку default branch репозитория — main.
+- validation/build-tasks.md фиксирует явные Gradle задачи для Terra, PowerNukkitX и PNX-Terra; validation/verify-upstream-build.sh использует upstream wrappers из каталогов соответствующих проектов, без `-x test`, Gradle task `build` или `check`.
+- В pinned PowerNukkitX build.gradle.kts проверено определение buildForGithubAction: зависимости compileJava, processResources, classes, jar и shadowJar. Прямых зависимостей test/check/testFast/checkFast нет; это CI packaging task, не тестовая задача.
+- r16-core-validation.yml и r16-stage47-patch-check.yml оставлены на workflow_dispatch. Автоматический smoke в CI отключён.
+- test-required на source HEAD 1b17dba9d6a3ba464ff5e04b8e0fc40c2247f3d6 завершился success: все 13 проверок PASS. Build на том же HEAD на момент этого снимка ещё выполнялся; успешная сборка не утверждается до финального CI результата.
+- Branch protection не удалось включить/прочитать из-за HTTP 403. Прямой push в R16 технически не блокируется; это отдельный риск управления репозиторием.
+- В R16 уже существовал PROJECT_DOSSIER_R16.txt; настоящий пункт добавлен как дополнение, без перезаписи исторического досье. STATUS.md отсутствовал на момент проверки.
+- Эти CI проверки не доказывают runtime/live-server генерацию мира; runtime certification остаётся отдельной задачей.
