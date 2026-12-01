@@ -275,8 +275,24 @@ The full source-overlay audit is recorded in `validation/FULL-AUDIT-STAGES-1-42-
 The archived Stage 3 durable placement journal is mapped to the current R16 implementation rather than copied as a duplicate journal. Current PlacementKey/PlacementRecord/PlacementJournal/PlacementProjection plus Stage 17 dependency scheduling and Stage 33 deterministic projection cover stable identity, durable target indexing, replay and order-independent conflict resolution. The identity delimiter was hardened: U+001F is rejected in free-form identity fields and negative placement ordinals are rejected without changing valid historical stable IDs. See [Stage 3 adoption review](validation/STAGE3-ADOPTION-2026-12-01.md). The archived priority/conflict-policy enum is not part of the current contract; R16 uses stable-key winner semantics, and REPLACEABLE_ONLY remains deferred until a stable pre-placement terrain snapshot and Terra policy source are available.
 
 
-## Stage 51 — disk-backed sharded journal indexes (design only)
+## Stage 51 — disk-backed sharded journal indexes
 
-A design specification was added at `validation/STAGE51-DISK-BACKED-INDEX-DESIGN.md`. It defines the authority model, partition/index families, WAL-first publication, crash recovery, bounded cache, schema migration, disk quotas, corruption policy and required fault-injection/runtime acceptance tests.
+The design specification is at `validation/STAGE51-DISK-BACKED-INDEX-DESIGN.md`.
 
-**Implementation has not started.** The current in-memory ceilings remain active and fail closed. No production behavior was changed by this design document. Stage 51 must not be reported as implemented or runtime-certified. Production release remains BLOCKED.
+### Stage 51A — bounded-memory checkpoint publication
+
+- `JournalCheckpoint.writeAtomically` now serializes events incrementally into a bounded temporary payload file, then copies it to the publication file through a fixed 64 KiB buffer while calculating the existing SHA-256 format. The final file is still fsynced and atomically renamed; the checkpoint wire format remains compatible.
+- The previous full-size encoded checkpoint `byte[]` allocation has been removed from the write path.
+- Added a 20,000-event round-trip regression test and temporary-file cleanup assertion.
+- The payload staging file and publication temporary file are removed on normal completion and on pre-publication failure.
+
+### Remaining Stage 51 work / limitations
+
+- `Snapshot` and `PlacementJournal.events` still retain the full logical event history in memory.
+- Checkpoint reading still materializes the complete file and decoded event list.
+- Compaction still builds a whole-history map and sorted list.
+- Authoritative placement/anchor/applied/entity indexes remain in-memory and retain their existing fail-closed quotas.
+- Thus Stage 51A is a bounded-buffer write-path improvement only; it is not the disk-backed index implementation and does not provide unlimited-world retention.
+- Java 21 regression validation and the full pinned Gradle build were triggered by the R16 push and are pending. No runtime certification is claimed.
+
+Production release remains BLOCKED pending the remaining streaming/replay/index work, completed validation, and live PNX runtime certification.
