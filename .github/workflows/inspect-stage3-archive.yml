@@ -1,0 +1,26 @@
+name: Temporary Stage 3 archive inspection
+on:
+  push:
+    branches: [R16]
+    paths:
+      - ".github/workflows/inspect-stage3-archive.yml"
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: R16
+      - name: Extract archived Stage 3 and print source
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="PNX-Terra-stages1-36-unified-candidate/history/original-archives/PNX-Terra-cross-chunk-stage3.zip"
+          unzip -l "$archive"
+          mkdir -p /tmp/stage3
+          unzip -q "$archive" -d /tmp/stage3
+          find /tmp/stage3 -type f -print | sort
+          while IFS= read -r file; do
+            echo "===== FILE: $file ====="
+            sed -n '1,260p' "$file"
+          done < <(find /tmp/stage3 -type f | sort)
