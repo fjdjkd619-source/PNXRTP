@@ -2,8 +2,6 @@
 name: R16 regression validation
 
 on:
-  push:
-    branches: [R16]
   workflow_dispatch:
 
 jobs:
