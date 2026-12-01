@@ -199,6 +199,27 @@ jobs:
             sha256sum -c SHA256SUMS.txt
           )
 
+      - name: Audit bundled NetherNet JNI artifacts
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - artifact-output/pnx/powernukkitx.jar <<'PY'
+          import sys, zipfile
+          from collections import Counter
+          jar = sys.argv[1]
+          with zipfile.ZipFile(jar) as archive:
+              names = archive.namelist()
+          native = [n for n in names if n.endswith("/native/libdatachannel-java.so")]
+          wrapper = [n for n in names if n == "tel/schich/libdatachannel/LibDataChannel.class"]
+          print("LIBDATACHANNEL_NATIVE_RESOURCES=" + repr(native))
+          print("LIBDATACHANNEL_JAVA_WRAPPER_CLASS_COUNT=" + str(len(wrapper)))
+          if len(native) != 1:
+              raise SystemExit(f"Expected exactly one Linux libdatachannel JNI resource, found {len(native)}")
+          if len(wrapper) != 1:
+              raise SystemExit(f"Expected exactly one LibDataChannel wrapper class, found {len(wrapper)}")
+          PY
+
       - name: Run PNX-Terra runtime smoke
         shell: bash
         timeout-minutes: 20
@@ -215,7 +236,21 @@ jobs:
           cp "$RUNNER_TEMP/pnx-terra-runtime-smoke/server.log" \
             artifact-output/runtime-server.log
 
+      - name: Preserve runtime smoke diagnostics
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifact-output/diagnostics
+          if [[ -f "$RUNNER_TEMP/pnx-terra-runtime-smoke/server.log" ]]; then
+            cp "$RUNNER_TEMP/pnx-terra-runtime-smoke/server.log" artifact-output/diagnostics/runtime-server.log
+          fi
+          if [[ -f "$RUNNER_TEMP/pnx-terra-runtime-smoke/runtime-smoke.json" ]]; then
+            cp "$RUNNER_TEMP/pnx-terra-runtime-smoke/runtime-smoke.json" artifact-output/diagnostics/runtime-smoke.json
+          fi
+
       - name: Upload JAR artifacts
+        if: always() && hashFiles('artifact-output/pnx/powernukkitx.jar') != ''
         uses: actions/upload-artifact@v4
         with:
           name: pnx-terra-r16-jars

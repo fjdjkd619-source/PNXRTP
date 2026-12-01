@@ -136,6 +136,29 @@ PY
 # resolves the currently published timestamp rather than an expired timestamped build.
 sed -i 's/2.0.0.CR6-20261026.130552-16/2.0.0.CR6-SNAPSHOT/g' "$PNX/gradle/libs.versions.toml"
 sed -i 's/0.24.6.0-20261023.142230-9/0.24.6.0-SNAPSHOT/g' "$PNX/gradle/libs.versions.toml"
+
+# Keep the Java wrapper ABI aligned with the JNI binaries in arch-detect. The
+# NetherNet transport also declares libdatachannel-java transitively; exclude
+# that edge and bind the wrapper explicitly to the same snapshot as arch-detect.
+# This mirrors the dependency arrangement used by other Cloudburst consumers.
+python3 - "$PNX/build.gradle.kts" <<'PY'
+import pathlib, sys
+path = pathlib.Path(sys.argv[1])
+content = path.read_text()
+old = "    api(libs.bundles.nethernet)"
+new = """    api(libs.bundles.nethernet) {
+        exclude(group = "dev.opencollab", module = "libdatachannel-java")
+    }
+    api("dev.opencollab:libdatachannel-java:0.24.6.0-SNAPSHOT")"""
+if old in content:
+    content = content.replace(old, new, 1)
+elif new not in content:
+    raise SystemExit("Unexpected NetherNet dependency block; refusing unsafe rewrite")
+if content.count('api("dev.opencollab:libdatachannel-java:0.24.6.0-SNAPSHOT")') != 1:
+    raise SystemExit("Expected exactly one explicit libdatachannel Java wrapper dependency")
+path.write_text(content)
+PY
+
 # Add the current PNX-compatible RakNet transport version, superseding the obsolete
 # 1.1.0.CR4-SNAPSHOT transitive edge from the protocol snapshot.
 grep -q 'netty-transport-raknet:2.0.0.CR4-20260922.202324-5' "$PNX/build.gradle.kts" || \
