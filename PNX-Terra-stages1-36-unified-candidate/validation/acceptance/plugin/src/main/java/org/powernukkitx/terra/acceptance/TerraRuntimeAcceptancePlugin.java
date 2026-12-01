@@ -18,6 +18,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -167,7 +168,7 @@ public final class TerraRuntimeAcceptancePlugin extends PluginBase {
             for (Write write : allWrites) {
                 IChunk chunk = reopened.get(chunkKey(write.x() >> 4, write.z() >> 4));
                 BlockState actual = chunk.getBlockState(write.x() & 15, write.y(), write.z() & 15, 0);
-                if (!write.state().equals(actual)) {
+                if (!Arrays.equals(PnxBlockStateCodec.encode(write.state()), PnxBlockStateCodec.encode(actual))) {
                     throw new IOException("Block-state mismatch after reopen at "
                         + write.x() + "," + write.y() + "," + write.z()
                         + ": expected " + write.state().getIdentifier()
@@ -309,7 +310,11 @@ public final class TerraRuntimeAcceptancePlugin extends PluginBase {
             Object value = entry.getValue();
             String encoded;
             if (value instanceof Number || value instanceof Boolean) encoded = value.toString();
-            else if (value instanceof List<?> list) {
+            else if (value instanceof Map<?, ?> nested) {
+                Map<String, Object> converted = new LinkedHashMap<>();
+                nested.forEach((key, nestedValue) -> converted.put(String.valueOf(key), nestedValue));
+                encoded = toJsonMap(converted);
+            } else if (value instanceof List<?> list) {
                 List<String> parts = new ArrayList<>();
                 for (Object item : list) parts.add(item.toString());
                 encoded = "[" + String.join(",", parts) + "]";
