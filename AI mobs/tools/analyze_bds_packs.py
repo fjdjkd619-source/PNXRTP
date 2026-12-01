@@ -3,7 +3,7 @@
 import bz2, gzip, hashlib, json, lzma, re, zipfile
 from pathlib import Path
 
-root=Path(__file__).resolve().parents[3]
+root=Path(__file__).resolve().parents[2]
 archive=root/"reference/BDS/bedrock-server-1.26.66.1.zip"
 out=root/"bds-audit"/"packs"
 out.mkdir(parents=True,exist_ok=True)
