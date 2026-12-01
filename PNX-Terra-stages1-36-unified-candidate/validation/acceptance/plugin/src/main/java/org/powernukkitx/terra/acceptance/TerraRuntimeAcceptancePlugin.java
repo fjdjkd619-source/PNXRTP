@@ -154,7 +154,7 @@ public final class TerraRuntimeAcceptancePlugin extends PluginBase {
             }
             biomeChunk.setChanged();
 
-            level.save(true);
+            if (!level.save(true)) throw new IOException("PNX Level.save(true) returned false");
             for (long key : touchedChunks) {
                 int cx = (int) (key >> 32);
                 int cz = (int) key;
@@ -169,6 +169,7 @@ public final class TerraRuntimeAcceptancePlugin extends PluginBase {
                 int cz = (int) key;
                 IChunk chunk = level.getChunk(cx, cz, true);
                 if (chunk == null) throw new IOException("Could not reopen fixture chunk " + cx + "," + cz);
+                if (chunk == chunks.get(key)) throw new IOException("Chunk was not actually unloaded before reopen: " + cx + "," + cz);
                 reopened.put(key, chunk);
             }
 
