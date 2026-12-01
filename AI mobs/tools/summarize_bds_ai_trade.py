@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize BDS mob AI and villager trade structures without item-level details."""
+"""Summarize effective BDS mob AI and villager trade structures without item-level details."""
 import json, re
 from collections import Counter
 from pathlib import Path
@@ -63,69 +63,106 @@ def count_nested_key(obj, key):
             total += len(v)
     return total
 
-files = [p for p in PACKS.rglob("*.json") if p.is_file()]
-entity_files = [p for p in files if "/entities/" in p.as_posix() or p.parent.name == "entities"]
-entity_ai_counts = Counter()
-villagers = []
-trade_docs = []
-spawn_count = 0
-poi_count = 0
+def layer_info(rel):
+    parts = rel.split("/", 1)
+    layer = parts[0]
+    rest = parts[1] if len(parts) > 1 else ""
+    if layer == "vanilla":
+        return ("vanilla", rest, (0, 0, 0))
+    if layer.startswith("vanilla_"):
+        nums = [int(x) for x in re.findall(r"\d+", layer)]
+        nums = (nums + [0, 0, 0])[:3]
+        return ("vanilla", rest, tuple(nums))
+    return (layer, rest, (0, 0, 0))
 
-for p in files:
+def effective_files(paths):
+    chosen = {}
+    for p in paths:
+        rel = p.relative_to(PACKS).as_posix()
+        group, logical, version = layer_info(rel)
+        key = (group, logical)
+        current = chosen.get(key)
+        if current is None or version > current[0]:
+            chosen[key] = (version, p)
+    return [v[1] for v in chosen.values()]
+
+all_files = [p for p in PACKS.rglob("*.json") if p.is_file()]
+parsed = {}
+for p in all_files:
     obj = load_json(p)
-    if obj is None:
+    if obj is not None:
+        parsed[p] = obj
+
+entity_files = [p for p in parsed if "/entities/" in p.as_posix() or p.parent.name == "entities"]
+effective_entities = effective_files(entity_files)
+entity_ai_counts = Counter()
+villager_by_id = {}
+for p in effective_entities:
+    obj = parsed[p]
+    ident = get_identifier(obj)
+    for key in component_keys(obj):
+        entity_ai_counts[key] += 1
+    if ident not in VILLAGER_IDS:
         continue
     rel = p.relative_to(PACKS).as_posix()
-    ident = get_identifier(obj)
-    if p in entity_files:
-        for key in component_keys(obj):
-            entity_ai_counts[key] += 1
-        if ident in VILLAGER_IDS:
-            root = obj.get("minecraft:entity", obj) if isinstance(obj, dict) else {}
-            components = root.get("components", {}) if isinstance(root, dict) else {}
-            groups = root.get("component_groups", {}) if isinstance(root, dict) else {}
-            events = root.get("events", {}) if isinstance(root, dict) else {}
-            villagers.append({
-                "path": rel,
-                "identifier": ident,
-                "keys": component_keys(obj),
-                "component_count": len(components) if isinstance(components, dict) else 0,
-                "group_count": len(groups) if isinstance(groups, dict) else 0,
-                "event_count": len(events) if isinstance(events, dict) else 0,
-            })
-    if "trading/" in rel or any(k in json.dumps(obj, ensure_ascii=False) for k in ("economy_trade_table", "trade_table")):
-        trade_docs.append({
-            "tiers": count_nested_key(obj, "tiers"),
-            "trades": count_nested_key(obj, "trades"),
-        })
-    if "spawn_rules" in rel or any(k == "minecraft:spawn_rules" for k, _ in walk(obj)):
-        spawn_count += 1
-    if "/poi/" in rel or any(k in ("minecraft:poi_block", "minecraft:poi_tag") for k, _ in walk(obj)):
-        poi_count += 1
+    layer, _, version = layer_info(rel)
+    root = obj.get("minecraft:entity", obj) if isinstance(obj, dict) else {}
+    components = root.get("components", {}) if isinstance(root, dict) else {}
+    groups = root.get("component_groups", {}) if isinstance(root, dict) else {}
+    events = root.get("events", {}) if isinstance(root, dict) else {}
+    row = {
+        "identifier": ident, "layer": rel.split("/")[0], "version": version,
+        "keys": component_keys(obj),
+        "component_count": len(components) if isinstance(components, dict) else 0,
+        "group_count": len(groups) if isinstance(groups, dict) else 0,
+        "event_count": len(events) if isinstance(events, dict) else 0,
+    }
+    current = villager_by_id.get(ident)
+    if current is None or row["version"] > current["version"]:
+        villager_by_id[ident] = row
 
-tier_total = sum(x["tiers"] for x in trade_docs)
-trade_group_total = sum(x["trades"] for x in trade_docs)
+trade_paths = []
+spawn_paths = []
+poi_paths = []
+for p, obj in parsed.items():
+    rel = p.relative_to(PACKS).as_posix()
+    if "trading/" in rel or any(k in ("minecraft:economy_trade_table", "minecraft:trade_table") for k, _ in walk(obj)):
+        trade_paths.append(p)
+    if "spawn_rules" in rel or any(k == "minecraft:spawn_rules" for k, _ in walk(obj)):
+        spawn_paths.append(p)
+    if "/poi/" in rel or any(k in ("minecraft:poi_block", "minecraft:poi_tag") for k, _ in walk(obj)):
+        poi_paths.append(p)
+
+effective_trades = effective_files(trade_paths)
+effective_spawns = effective_files(spawn_paths)
+effective_pois = effective_files(poi_paths)
+tier_total = sum(count_nested_key(parsed[p], "tiers") for p in effective_trades)
+trade_group_total = sum(count_nested_key(parsed[p], "trades") for p in effective_trades)
+
 lines = [
-    "# BDS 1.26.66.1 — mob AI and villager trade data",
+    "# BDS 1.26.66.1 — effective mob AI and villager trade data",
     "",
-    "Source: behavior-pack containers from the exact BDS ZIP. Versioned vanilla layers remain separate. Item-level trade contents are intentionally not listed.",
+    "Source: behavior-pack containers from the exact BDS ZIP. Versioned vanilla layers are collapsed by relative path, selecting the highest version present. Item-level trade contents are intentionally not listed.",
     "",
     "## Coverage",
-    "- JSON files inspected: {}".format(len(files)),
-    "- Entity definition files: {}".format(len(entity_files)),
-    "- Villager-related entity definitions: {}".format(len(villagers)),
-    "- Trade documents: {}".format(len(trade_docs)),
-    "- Aggregate tier entries: {}".format(tier_total),
-    "- Aggregate trade groups/offers: {}".format(trade_group_total),
-    "- Spawn-rule documents: {}".format(spawn_count),
-    "- POI documents detected in JSON: {}".format(poi_count),
+    "- JSON files across all pack layers: {}".format(len(all_files)),
+    "- Parsed JSON files: {}".format(len(parsed)),
+    "- Entity definition files across layers: {}".format(len(entity_files)),
+    "- Effective entity definitions after vanilla-layer overlay: {}".format(len(effective_entities)),
+    "- Effective villager-related variants: {}".format(len(villager_by_id)),
+    "- Trade documents across layers: {}".format(len(trade_paths)),
+    "- Effective trade documents after layer overlay: {}".format(len(effective_trades)),
+    "- Aggregate tier entries in effective trade documents: {}".format(tier_total),
+    "- Aggregate trade groups/offers in effective trade documents: {}".format(trade_group_total),
+    "- Effective spawn-rule documents: {}".format(len(effective_spawns)),
+    "- Effective POI documents detected in JSON: {}".format(len(effective_pois)),
     "",
-    "## Villager entity variants",
+    "## Effective villager entity variants",
 ]
-for v in sorted(villagers, key=lambda x: (x["identifier"], x["path"])):
+for ident, v in sorted(villager_by_id.items()):
     lines += [
-        "### {}".format(v["identifier"]),
-        "- Pack layer: {}".format(v["path"].split("/")[0]),
+        "### {}".format(ident),
+        "- Selected pack layer: {}".format(v["layer"]),
         "- AI/trade component keys: {}".format(", ".join(v["keys"]) or "none detected"),
         "- Components: {}; component groups: {}; events: {}".format(
             v["component_count"], v["group_count"], v["event_count"]
@@ -134,22 +171,24 @@ for v in sorted(villagers, key=lambda x: (x["identifier"], x["path"])):
     ]
 
 lines += [
-    "## AI component coverage across entity definitions",
+    "## AI component coverage across effective entity definitions",
     "- Distinct behavior, memory, navigation and trade component keys: {}".format(len(entity_ai_counts)),
 ]
 for key, count in entity_ai_counts.most_common(100):
-    lines.append("- {} — used by {} entity definitions".format(key, count))
+    lines.append("- {} — used by {} effective entity definitions".format(key, count))
 lines += [
     "",
     "## Interpretation",
-    "- Legacy villager and villager_v2 are separate entity definitions with different trade component paths.",
-    "- The villager_v2 definition exposes player-trading interest/interaction behaviors, work and schedule behaviors, an economy trade table, and trade resupply.",
-    "- The legacy villager definition exposes a legacy trade-table path. Both paths exist in the same BDS build.",
-    "- The pack data defines behavior components and trade tables; native C++ execution order and packet semantics must be checked against Ghidra decompilation and runtime tests.",
+    "- Legacy minecraft:villager and minecraft:villager_v2 are separate definitions with different trade component paths.",
+    "- The effective villager_v2 definition exposes player-trading interest/interaction, work/schedule behaviors, an economy trade table, and trade resupply.",
+    "- The effective legacy villager definition exposes a legacy trade-table path. Both paths exist in the same BDS build.",
+    "- Wandering traders use the economy trade-table path and share player-trading interaction behaviors.",
+    "- Version-layer selection is a static overlay approximation; the BDS runtime pack stack remains the final authority.",
     "- POI definitions were not identified by the current JSON path/key scan; POI registry types are present in the native executable and need function-level tracing.",
-    "- MCB documents that fail schema restoration remain unparsed; their count is reported by the pack inventory, not treated as missing content.",
+    "- MCB documents that fail schema restoration remain unparsed; aggregate counts are reported separately.",
 ]
 OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-print("files={} entities={} villagers={} trades={} spawn={} poi={}".format(
-    len(files), len(entity_files), len(villagers), len(trade_docs), spawn_count, poi_count
+print("all_json={} parsed={} effective_entities={} villager_variants={} effective_trades={} effective_spawns={} effective_poi={}".format(
+    len(all_files), len(parsed), len(effective_entities), len(villager_by_id),
+    len(effective_trades), len(effective_spawns), len(effective_pois)
 ))
