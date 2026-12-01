@@ -2,11 +2,12 @@
 Срез состояния: 01.12.2026
 Репозиторий: fjdjkd619-source/PNXRTP
 Ветка: R16
-Проверенная вершина ветки на момент составления: b1d8bfb07efcf3aa5326aa90f2f72eb6fcf13a34
-Последний коммит: "Gate string-aware TerraScript source analysis in Stage 50" (2026-11-30 22:02:34 UTC)
+Проверенная source/test вершина R16: f1a84d618f26eef9df3a5cd9aefad5b5a8e7c9fc
+Последний code/test commit: "Run WAL regression suites on every R16 push" (2026-12-01 00:51:00 UTC); последующий коммит документации не меняет исходники.
+R15 остаётся без изменений: 49f97af9611b2759faa83cf43407092a4b5ae330
 
 ВАЖНО О СТАТУСЕ
-Документ разделяет наличие исходного кода, прохождение отдельных статических/контрактных проверок и доказанную работу в настоящем сервере. Наличие реализации или acceptance-скрипта само по себе не означает, что генерация прошла runtime-проверку. По актуальному STATUS.md релизный статус BLOCKED: для текущего среза не подтверждены полный build, Stage 50 acceptance, тестовый прогон, итоговые JAR и live-server certification.
+Документ разделяет наличие исходного кода, прохождение отдельных статических/контрактных проверок и доказанную работу в настоящем сервере. Наличие реализации или acceptance-скрипта само по себе не означает, что генерация прошла runtime-проверку. По актуальному STATUS.md release gate остаётся BLOCKED только в части runtime/live-server certification и полного medieval-fantasy content catalogue. Modified-source build/JAR и Java regression/contract tests для R16 подтверждены.
 
 ======================================================================
 1. ДОСЬЕ ПРОЕКТА И ТО, ЧТО УЖЕ СДЕЛАНО
@@ -736,16 +737,16 @@ B. Исправление identity memory bounds
 
 C. Добавленные регрессионные тесты
 
-- 450 000 retained events → automatic compaction → append newer WAL event → close/reopen; проверяются восстановление placement, новый anchor, размер восстановленной истории и sequence watermark.
+- 450 000 retained events → automatic compaction → append newer WAL event → close/reopen; проверяются восстановление последнего applied-chunk digest, нового anchor, размера восстановленной истории и sequence watermark.
 - Проверены 256-byte UTF-8 world key acceptance и 257-byte rejection для anchor, applied chunk, placement и checkpoint snapshot.
 - Проверено fail-closed поведение aggregate identity-byte ceiling до записи WAL.
 - Проверена граница placement fan-out: 256 target chunks разрешены, 257 отклоняются.
 
 D. Статус проверок
 
-- Corrective source commit 0f29f691260e4bc353bb45a05fbb5a3b0a7bf4eb прошёл full compile/package build: Actions run 46547410049. В артефакте pnx-terra-r16-jars собраны Terra, PNX и adapter JAR; SHA-256 ZIP: 8d713eb8a5fb027caa49794a8a0e757acefd1f1816298b41cd2bcce00626e504. Gradle tests исключены (-x test).
-- Stage 1–47 pinned patch validation на том же commit прошла: run 46547410054; полный build выполнил Stage 1–48 apply, ConfigPack migration и cmp-проверку canonical JournalCheckpoint.
-- R16 core-validation workflow переведён на push-triggered запуск; он отдельно выполняет все platform-neutral Java regression suites и adapter contract suites, включая новые WAL tests.
+- Текущий R16 commit f1a84d618f26eef9df3a5cd9aefad5b5a8e7c9fc прошёл full compile/package build: Actions run 46548574410. В артефакте pnx-terra-r16-jars собраны Terra, PNX и adapter JAR; SHA-256 ZIP: 420307c66883483891b0037c77a38593c4ba841090e96f0303c223b0aa4d8b2e. Gradle tests исключены (-x test).
+- Stage 1–47 pinned patch validation прошла: run 46548574332; полный build выполнил Stage 1–48 apply, ConfigPack migration и cmp-проверку canonical JournalCheckpoint.
+- Push-triggered R16 core-validation workflow прошёл: run 46548574258. PASS: все 26 platform-neutral Java regression suites и adapter delegate/BlockEntity/runtime/entity-spawn contract checks.
 - Live PNX server generation, default-world TerraGenerator attachment, restart/replay/soak и production deployment по-прежнему не сертифицированы. Release gate BLOCKED.
 
 КОНЕЦ ДОПОЛНЕНИЯ №7

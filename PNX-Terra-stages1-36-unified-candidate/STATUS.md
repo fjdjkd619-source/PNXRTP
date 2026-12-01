@@ -1,18 +1,18 @@
 # PNX–Terra Stage 1–50 status — R16, 2026-12-01
 
-**Validated source/config checkpoint:** `a7abb37aa9a39568a58854c36b543e0299aa6e53`. Subsequent changes to this file and the README/Stage 43–50 docs are documentation-only.
+**Current validated source/test checkpoint:** `f1a84d618f26eef9df3a5cd9aefad5b5a8e7c9fc`. **R15 remains unchanged:** `49f97af9611b2759faa83cf43407092a4b5ae330`. Earlier audit snapshots below are historical.
 
 ## Current WAL corrective follow-up — 2026-12-01
 
 The earlier audit and build records below are historical checkpoints, not evidence for the latest WAL corrective source set.
 
-- Corrected source commit 0f29f691260e4bc353bb45a05fbb5a3b0a7bf4eb passed the full compile/package workflow: [run 46547410049](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46547410049). Terra 6.6.1, PowerNukkitX and PNX-Terra JARs were collected; Gradle tests were excluded with -x test. Artifact: pnx-terra-r16-jars, ZIP SHA-256 8d713eb8a5fb027caa49794a8a0e757acefd1f1816298b41cd2bcce00626e504.
-- Stage 1–47 exact pinned patch validation on the same commit succeeded: [run 46547410054](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46547410054). Stage 1–48 application, ConfigPack migration, generated bounds and canonical JournalCheckpoint parity were executed in the full build.
+- Current R16 commit f1a84d618f26eef9df3a5cd9aefad5b5a8e7c9fc passed the full compile/package workflow: [run 46548574410](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46548574410). Terra 6.6.1, PowerNukkitX and PNX-Terra JARs were collected; Gradle tests were excluded with -x test. Artifact pnx-terra-r16-jars ZIP SHA-256: 420307c66883483891b0037c77a38593c4ba841090e96f0303c223b0aa4d8b2e.
+- Stage 1–47 exact pinned patch validation succeeded: [run 46548574332](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46548574332). The full build applied Stage 1–48, migrated ConfigPack, generated bounds and byte-compared canonical JournalCheckpoint.
 - A deeper WAL audit then found two defects: compaction checkpointed the un-compacted event list before reducing in-memory history, and identity world keys could be up to 1 MiB despite count-based quotas.
 - The corrective source set now compacts a canonical event snapshot before checkpoint publication, preserves the watermark and marker/truncate crash protocol, validates UTF-8 world keys at 256 bytes, and caps aggregate anchor/applied identity bytes at 32 MiB.
 - New regression coverage exercises the 450,000-event compaction/restart boundary, post-checkpoint WAL replay, UTF-8 world-key boundaries, identity-byte fail-closed behavior, and the 256-target-chunk boundary.
 - Stage 1–48 installation now copies and byte-compares the canonical JournalCheckpoint.java as well as PlacementJournal.java and PlacementRecord.java, so the strict world-key bound is present in the actual adapter build.
-- The corrected source and adapter installer have passed compile/package integration. The R16 core Java regression/contract workflow is now push-triggered and is being run separately; the full Gradle workflow still excludes tests.
+- The R16 core Java regression/contract workflow is now push-triggered and passed on the current commit: [run 46548574258](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46548574258). All 26 platform-neutral suites and PNX delegate, BlockEntity, runtime and entity-spawn contract checks passed. The full Gradle workflow still excludes tests.
 
 **Still blocked:** live PNX server generation, default-world TerraGenerator attachment, save/restart/replay/soak certification, and the complete medieval-fantasy content catalogue. Do not deploy.
 

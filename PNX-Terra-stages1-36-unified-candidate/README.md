@@ -1,6 +1,6 @@
 # PNX–Terra: единый кандидат R16 (стадии 1–50)
 
-**Статус:** source/API/config audit и Stage 50 static acceptance прошли. Это ещё не полный upstream Gradle build, не финальный JAR и не live-server certification.
+**Статус:** Stage 1–48 source/API/config integration, Java 21 regression/contract validation и modified-source Gradle compile/package прошли. Live-server certification не выполнена.
 
 ## Текущее состояние R16 — 2026-12-01
 
@@ -11,7 +11,8 @@
 - Унаследованный upstream ConfigPack содержит 206 dynamic block expressions, не доказанных статически этим анализатором. Они не имеют unknown identifiers и ограничены конечными runtime bounds; 117 runtime-bounded profiles нельзя выдавать за static proofs.
 - Строгая проверка входных файлов: 31 YAML, 2 JSON, 8 Python, 1 XML; 26 shell scripts прошли `bash -n`. Все 36 patch files прошли syntax parsing.
 - Patch-chain Stage 1–48 успешно применён к чистым pinned PNX, Terra 6.6.1 и PNX-Terra adapter checkout.
-- Java 21 core regression: 25 suites PASS. PNX delegate, BlockEntity, runtime, entity-spawn и Stage 35/36 API contract checks: PASS.
+- Java 21 core regression: 26 suites PASS ([run 46548574258](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46548574258)); PNX delegate, BlockEntity, runtime, entity-spawn и Stage 35/36 API contract checks: PASS.
+- Modified-source Gradle compile/package and JAR artifact: PASS ([run 46548574410](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46548574410)); Stage 1–47 pinned patch validation: PASS ([run 46548574332](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46548574332)). Full build applied Stage 1–48 and verified canonical checkpoint source parity.
 - Stage 50 static acceptance: **PASS**. Это статическая/source/config приёмка, не runtime smoke.
 
 Подробный отчёт: [`validation/R16-AUDIT-2026-12-01.md`](validation/R16-AUDIT-2026-12-01.md).
