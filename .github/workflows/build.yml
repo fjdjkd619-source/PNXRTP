@@ -154,6 +154,15 @@ jobs:
           done
           exit 1
 
+      - name: Run villager trade and NBT reload regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/pnx"
+          ./gradlew --no-build-cache --max-workers=2 test \
+            --tests org.powernukkitx.entity.passive.VillagerTradeRegressionTest \
+            --stacktrace
+
       - name: Collect executable JARs
         if: success()
         shell: bash
