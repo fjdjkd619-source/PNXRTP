@@ -858,3 +858,10 @@ Implementation commits:
 Ветка R16 получила Stage 51C. `PlacementJournal.writeCheckpoint(Path)` теперь удерживает блокировку журнала и передаёт текущие watermark и список событий непосредственно потоковому writer-у `JournalCheckpoint`. Это устраняет дополнительный `List.copyOf(events)` на пути обычной публикации checkpoint. Writer проверяет null/тип события, допустимость содержимого, строго возрастающие sequence и верхнюю границу watermark в процессе последовательной сериализации.
 
 Публичный `checkpointSnapshot()` сохранён без изменения контракта. Полная история событий и декодированный Snapshot всё ещё материализуются в памяти; Stage 51C не является завершением disk-backed event store. Добавлен тест fail-closed для неправильного порядка sequence и очистки временных файлов. Проверка CI для итоговых коммитов Stage 51C ожидается.
+
+
+## ДОПОЛНЕНИЕ №13 — STAGE 51D: TWO-PASS STREAMING CHECKPOINT REPLAY
+
+Stage 51D добавляет `JournalCheckpoint.readEach`. Первый проход полностью декодирует и проверяет структуру/sequence/SHA-256 без сохранения списка событий. Второй проход на том же открытом файловом дескрипторе передаёт события непосредственно callback-у и повторно проверяет digest. При ошибке replay или checksum инициализация PlacementJournal прерывается; частично восстановленный объект не становится доступным для записи.
+
+`PlacementJournal.loadCheckpoint` больше не создаёт промежуточный `Snapshot` со второй полной копией списка событий. Добавлен тест прямого replay с проверкой watermark, порядка и содержимого. Собственный bounded event history и authoritative maps журнала всё ещё находятся в памяти; disk-backed event store/indexes не завершены. CI Stage 51D ожидается.
