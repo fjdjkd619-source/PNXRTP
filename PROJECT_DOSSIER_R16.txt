@@ -1099,3 +1099,18 @@ Stage 51 нельзя объявлять завершённым, пока author
 Terra runtime generation остаётся отдельной непроверенной задачей.
 
 КОНЕЦ ДОПОЛНЕНИЯ №16
+
+16.11. Stage 51O–51P — disk-backed journal indexes and recovery hardening
+- Stage 51O удалил placementSequences: sequenceOfPlacement() декодирует PlacementCommitted из disk-backed family "placements" и проверяет stable ID и положительную sequence.
+- Stage 51P добавил удаление только abandoned atomic-publication temp files с ожидаемым именованием *.idx*.tmp при открытии JournalShardedIndex.
+- Добавлен fault-injection test: сбой публикации derived index после durable WAL переводит journal в poisoned state; reopen очищает derived index и восстанавливает placement из WAL.
+- Regression validation и Stage 1–47 patch validation на HEAD dfc1d1d8f21d0319776f4ea5fca14467adfa3e8d завершились success.
+- Полная Gradle build run 46630394553 завершилась failure на compileJava: PlacementJournal ссылается на JournalEventExternalCompactor, но apply-stages1-48.sh не переносил этот класс в pinned adapter.
+- Исправление внесено в apply-stages1-48.sh: JournalEventExternalCompactor.java теперь устанавливается вместе с JournalEventSpool и JournalShardedIndex и проверяется через cmp.
+- Fix commit: b98fdcfd1addde5013dcd8df58ed5fcbc75ceb13. Новая полная сборка после этого исправления ещё не подтверждена.
+
+16.12. Следующие проверки
+- Подтвердить, что workflow полной Gradle build запущен на новом HEAD b98fdcfd1addde5013dcd8df58ed5fcbc75ceb13; если нет — инициировать push-triggered run отдельным commit.
+- После завершения build проверить создание runnable PNX JAR, adapter JAR, Terra shaded JAR и ConfigPack artifact.
+- Продолжить Stage 51Q: аудит всех authoritative in-memory collections, bounded shard/cache semantics, временных allocations, crash windows compaction, capacity boundaries и failure injection.
+- Runtime Terra generation остаётся отдельным release gate и не считается подтверждённой до smoke test на реальном PNX server.
