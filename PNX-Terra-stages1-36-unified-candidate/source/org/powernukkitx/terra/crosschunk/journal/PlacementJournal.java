@@ -935,9 +935,7 @@ public final class PlacementJournal implements AutoCloseable {
             try { history.close(); } catch (IOException e) {
                 if (failure == null) failure = e; else failure.addSuppressed(e);
             }
-            try { placementStore.close(); } catch (IOException e) {
-                if (failure == null) failure = e; else failure.addSuppressed(e);
-            }
+            placementStore.close();
             try { processLock.release(); } catch (IOException e) {
                 if (failure == null) failure = e; else failure.addSuppressed(e);
             }
