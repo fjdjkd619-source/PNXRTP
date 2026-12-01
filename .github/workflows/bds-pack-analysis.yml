@@ -46,7 +46,7 @@ jobs:
       - name: Parse every behavior-pack brarchive and extract entries
         run: python "AI mobs/tools/extract_bds_brarchives.py"
 
-      - name: Dump JSON schemas from exact BDS 1.26.66.1 and smoke-test villager spawning
+      - name: Dump JSON schemas from exact BDS 1.26.66.1
         shell: bash
         run: |
           set -u
@@ -61,7 +61,7 @@ jobs:
           }
           EOF
           cat > "$TMP/server.properties" <<'EOF'
-          server-name=BDS-R16-AI-AUDIT
+          server-name=BDS-R16-SCHEMA-DUMP
           gamemode=survival
           force-gamemode=false
           difficulty=normal
@@ -72,58 +72,48 @@ jobs:
           server-port=19192
           server-portv6=19193
           server-ip=127.0.0.1
-          view-distance=6
-          tick-distance=4
-          max-threads=4
-          level-name=AuditWorld
+          level-name=SchemaAuditWorld
           level-seed=126661
-          default-player-permission-level=member
-          texturepack-required=false
-          content-log-file-enabled=true
           EOF
           cd "$TMP"
           mkfifo console.pipe
           LD_LIBRARY_PATH=. ./bedrock_server < console.pipe > "$GITHUB_WORKSPACE/bds-audit/schema-dump-runtime.log" 2>&1 &
           PID=$!
           exec 3> console.pipe
-          READY=0
-          SCHEMAS=0
           STABLE=0
           LAST_COUNT=-1
+          EXITED=0
           for i in $(seq 1 120); do
-            if grep -Eqi "Server started|IPv4 supported|Server is running" "$GITHUB_WORKSPACE/bds-audit/schema-dump-runtime.log"; then READY=1; fi
             if [[ -d docs/json_schemas ]]; then
               COUNT="$(find docs/json_schemas -type f -name '*.json' | wc -l)"
               if [[ "$COUNT" -gt 0 && "$COUNT" -eq "$LAST_COUNT" ]]; then STABLE=$((STABLE+1)); else STABLE=0; fi
               LAST_COUNT="$COUNT"
-              if [[ "$STABLE" -ge 3 ]]; then SCHEMAS=1; break; fi
+              if [[ "$STABLE" -ge 3 ]]; then break; fi
             fi
-            kill -0 "$PID" 2>/dev/null || break
+            if ! kill -0 "$PID" 2>/dev/null; then
+              EXITED=1
+              if [[ "$i" -ge 10 ]]; then break; fi
+            fi
             sleep 1
           done
-          if [[ "$SCHEMAS" -eq 1 ]]; then
-            mkdir -p "$GITHUB_WORKSPACE/bds-audit/schema-root/metadata"
-            cp -R docs/json_schemas "$GITHUB_WORKSPACE/bds-audit/schema-root/metadata/json_schemas"
-            printf '{"version":"1.26.66.1","build-version":"1.26.66.1"}\n' > "$GITHUB_WORKSPACE/bds-audit/schema-root/exist.json"
-            find "$GITHUB_WORKSPACE/bds-audit/schema-root/metadata/json_schemas" -type f -name '*.json' -printf '%P\n' | sort > "$GITHUB_WORKSPACE/bds-audit/schema-root/contents.txt"
-            printf 'tickingarea add circle 0 64 0 4 bds_ai_audit\n' >&3
-            sleep 2
-            printf 'summon minecraft:villager 0 64 0\n' >&3
-            sleep 3
-            printf 'summon minecraft:villager 2 64 0\n' >&3
-            sleep 3
-            printf 'testfor @e[type=minecraft:villager]\n' >&3
-            sleep 3
-            STATUS="PASS: exact-version JSON schemas exported; BDS reached runtime and villager summon/test commands were submitted."
-          else
-            STATUS="PARTIAL: BDS started=$READY; exact-version docs/json_schemas not generated within 120 seconds."
-          fi
-          printf 'stop\n' >&3
+          if kill -0 "$PID" 2>/dev/null; then printf 'stop\n' >&3 || true; fi
           exec 3>&-
-          for i in $(seq 1 20); do kill -0 "$PID" 2>/dev/null || break; sleep 1; done
+          for i in $(seq 1 15); do kill -0 "$PID" 2>/dev/null || break; sleep 1; done
           if kill -0 "$PID" 2>/dev/null; then kill -INT "$PID" 2>/dev/null || true; sleep 2; kill -KILL "$PID" 2>/dev/null || true; fi
           wait "$PID" 2>/dev/null || true
           cd "$GITHUB_WORKSPACE"
+          find "$TMP/docs" -maxdepth 3 -type d -print 2>/dev/null > bds-audit/docs-tree.txt || true
+          find "$TMP" -type d -name json_schemas -print 2>/dev/null > bds-audit/schema-paths.txt || true
+          SCHEMA_DIR="$(head -n 1 bds-audit/schema-paths.txt 2>/dev/null || true)"
+          if [[ -n "$SCHEMA_DIR" && -d "$SCHEMA_DIR" ]]; then
+            mkdir -p bds-audit/schema-root/metadata
+            cp -R "$SCHEMA_DIR" bds-audit/schema-root/metadata/json_schemas
+            printf '{"version":"1.26.66.1","build-version":"1.26.66.1"}\n' > bds-audit/schema-root/exist.json
+            find bds-audit/schema-root/metadata/json_schemas -type f -name '*.json' -printf '%P\n' | sort > bds-audit/schema-root/contents.txt
+            STATUS="PASS: exact-version JSON schemas exported; schema files=$(find bds-audit/schema-root/metadata/json_schemas -type f -name '*.json' | wc -l)."
+          else
+            STATUS="PARTIAL: BDS docs mode completed (process exited=$EXITED), but no json_schemas directory was found. Docs tree and runtime log retained."
+          fi
           printf '%s\n' "$STATUS" > bds-audit/schema-runtime-status.txt
           echo "$STATUS"
 
@@ -181,7 +171,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: r16-bds-1.26.66.1-pack-schema-audit
-          path: bds-audit/
+          path: |
+            bds-audit/BDS_AI_TRADE_PACK_CONTENT.md
+            bds-audit/schema-root/**
+            bds-audit/schema-runtime-status.txt
+            bds-audit/schema-dump-runtime.log
+            bds-audit/docs-tree.txt
+            bds-audit/schema-paths.txt
+            bds-audit/mcb-restore.log
           if-no-files-found: warn
           retention-days: 30
 
@@ -192,5 +189,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin R16
+          git rebase origin/R16
           git add "AI mobs/BDS_AI_TRADE_PACK_CONTENT.md"
           if git diff --cached --quiet; then echo "No pack report changes."; else git commit -m "Record BDS villager AI and trading pack analysis"; git push origin HEAD:R16; fi
