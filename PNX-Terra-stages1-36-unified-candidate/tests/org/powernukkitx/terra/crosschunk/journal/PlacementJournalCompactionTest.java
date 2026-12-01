@@ -52,9 +52,10 @@ public final class PlacementJournalCompactionTest {
             require(journal.placementsFor(new ChunkPos(3, -2)).size() == 1,
                     "disk-backed placement was not indexed for its target chunk");
         }
-        try (var paths = Files.walk(indexRoot)) {
+        Path targetIndexRoot = indexRoot.resolve("targets");
+        try (var paths = Files.walk(targetIndexRoot)) {
             Path shard = paths.filter(Files::isRegularFile).findFirst()
-                    .orElseThrow(() -> new AssertionError("placement shard file was not published"));
+                    .orElseThrow(() -> new AssertionError("target membership shard was not published"));
             byte[] corrupt = Files.readAllBytes(shard);
             corrupt[corrupt.length - 1] ^= 0x01;
             Files.write(shard, corrupt);
