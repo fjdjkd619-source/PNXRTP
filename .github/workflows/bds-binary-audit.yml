@@ -70,7 +70,7 @@ jobs:
         run: |
           set -euo pipefail
           GHIDRA="${{ steps.ghidra.outputs.install_dir }}"
-          mkdir -p bds-audit/ghidra
+          mkdir -p bds-audit/ghidra "$RUNNER_TEMP/ghidra-projects"
           shopt -s nullglob
           for BIN in bds-audit/extracted/*; do
             [[ -f "$BIN" ]] || continue
