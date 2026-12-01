@@ -50,6 +50,7 @@ content = path.read_text()
 line = '    kotlin("jvm") version embeddedKotlinVersion'
 if line in content:
     content = content.replace(line, '', 1)
+elif 'kotlin("jvm") version embeddedKotlinVersion' in content:
     raise SystemExit("Unexpected formatting for redundant Kotlin JVM plugin declaration")
 path.write_text(content)
 PY
