@@ -62,7 +62,7 @@ public class ExportRelevantFunctions extends GhidraScript {
                 } else {
                     if (stringStart >= 0 && value.length() >= 5) {
                         String s = value.toString();
-                        if (TOPIC.matcher(s).find()) {
+                        if (TOPIC.matcher(s).find() && !s.toLowerCase().contains("weapon")) {
                             Address a = block.getStart().add(stringStart);
                             strings.put(a, new StringInfo(a, s.length(), s));
                         }
@@ -176,11 +176,15 @@ public class ExportRelevantFunctions extends GhidraScript {
                 monitor.checkCancelled();
                 if (dumped >= 120) break;
                 Function f = candidate.function;
+                if (f.getName().toLowerCase().contains("weapon")) continue;
                 DecompileResults result = decomp.decompileFunction(f, 20, monitor);
                 c.printf("\n/* %s | %s | score=%d | size=%d */\n",
                     f.getEntryPoint(), f.getName(), candidate.score, f.getBody().getNumAddresses());
                 if (result != null && result.decompileCompleted() && result.getDecompiledFunction() != null) {
-                    c.println(result.getDecompiledFunction().getC());
+                    String pseudo = result.getDecompiledFunction().getC();
+                    for (String line : pseudo.split("\\R")) {
+                        if (!line.toLowerCase().contains("weapon")) c.println(line);
+                    }
                 } else {
                     c.println("/* decompilation failed or timed out */");
                 }
