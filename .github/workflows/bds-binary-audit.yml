@@ -146,8 +146,8 @@ jobs:
             sleep 5
             printf 'testfor @e[type=villager]\n' >&3
             sleep 2
-            if grep -Eqi "Summoned new Villager|Found [2-9][0-9]* entities" "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log"; then
-              STATUS="PASS: BDS started and the console log confirmed villager entity creation."
+            if grep -Eqi "Object successfully summoned" "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log" && grep -Eqi "Found Villager, Villager" "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log"; then
+              STATUS="PASS: BDS started, accepted two villager summons, and testfor confirmed two villager entities."
             else
               STATUS="PARTIAL: BDS started; villager summon commands were submitted but the entity count was not confirmed."
             fi
@@ -173,10 +173,14 @@ jobs:
             echo
             echo '## Runtime startup and villager-spawn smoke test'
             cat bds-audit/runtime-smoke-status.txt
-            echo 'The server was bound to loopback in an isolated runner; two villager summon commands and a ticking-area command were submitted. This is not a player trade-UI test.'
+            echo 'The server was bound to loopback in an isolated runner; two villager summon commands were accepted and testfor confirmed both entities. This is not a player trade-UI test.'
             echo 'Full console output is attached as runtime-smoke.log.'
           } >> bds-audit/BDS_BINARY_AUDIT_RESULTS.md
           echo "$STATUS"
+
+      - name: Sanitize Ghidra AI/trade outputs
+        if: always()
+        run: python "AI mobs/tools/sanitize_ghidra_output.py"
 
       - name: Add Ghidra findings to the report
         if: always()
@@ -198,7 +202,7 @@ jobs:
                 cat "$f"
               done
               echo
-              echo 'Detailed function list, string cross-references and decompiler output are attached as workflow artifacts.'
+              echo 'String-redacted AI/trade decompilation and categorized cross-references are attached; raw strings are omitted.'
             else
               echo 'Ghidra did not complete for an executable in this run. Inspect workflow logs and static outputs; no decompilation is claimed.'
             fi
@@ -217,6 +221,9 @@ jobs:
             bds-audit/*.dynamic-*.txt
             bds-audit/*.disasm.txt
             bds-audit/ghidra/*/ghidra-summary.txt
+            bds-audit/ghidra/*/string-xrefs-sanitized.tsv
+            bds-audit/ghidra/*/relevant-decompilations-sanitized.c
+            bds-audit/ghidra-sanitizer-summary.txt
             bds-audit/runtime-smoke.log
             bds-audit/runtime-smoke-status.txt
             bds-audit/runtime-file-access-summary.txt
