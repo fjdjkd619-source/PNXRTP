@@ -28,6 +28,8 @@ import java.util.zip.CRC32C;
  */
 final class JournalEventExternalCompactor {
     private static final int RUN_RECORDS = 16_384;
+    private static final long MAX_RUN_BYTES = 64L * 1024 * 1024;
+    private static final int MAX_MERGE_FAN_IN = 2;
     private static final int MAX_EVENT_BYTES = 64 * 1024 * 1024;
     private static final int MAX_EVENTS = 5_000_000;
 
@@ -68,10 +70,14 @@ final class JournalEventExternalCompactor {
         JournalEventSpool result = null;
         try (JournalEventSpool deduplicated = new JournalEventSpool(deduplicatedSpoolPath)) {
             buildRuns(source, scratchDirectory, identityRuns, IDENTITY_ORDER);
-            mergeDeduplicated(identityRuns, deduplicated);
+            List<Path> sortedIdentityRuns = collapseRuns(
+                    identityRuns, scratchDirectory, IDENTITY_ORDER);
+            mergeDeduplicated(sortedIdentityRuns, deduplicated);
             buildSequenceRuns(deduplicated, scratchDirectory, sequenceRuns);
+            List<Path> sortedSequenceRuns = collapseRuns(
+                    sequenceRuns, scratchDirectory, SEQUENCE_ORDER);
             result = new JournalEventSpool(outputAbsolute);
-            mergeRuns(sequenceRuns, SEQUENCE_ORDER, result::append);
+            mergeRuns(sortedSequenceRuns, SEQUENCE_ORDER, result::append);
             return result;
         } catch (IOException | RuntimeException failure) {
             if (result != null) {
@@ -94,12 +100,24 @@ final class JournalEventExternalCompactor {
     private static void buildRuns(EventSource source, Path directory,
                                   List<Path> runs, Comparator<JournalEvent> order) throws IOException {
         List<JournalEvent> buffer = new ArrayList<>(RUN_RECORDS);
+        long[] bufferedBytes = {0L};
         int[] total = {0};
         source.forEach(event -> {
             if (++total[0] > MAX_EVENTS)
                 throw new IOException("External compactor event-count limit exceeded");
-            buffer.add(Objects.requireNonNull(event, "event"));
-            if (buffer.size() == RUN_RECORDS) flushRun(buffer, directory, runs, order);
+            JournalEvent retained = Objects.requireNonNull(event, "event");
+            long recordBytes = encodedLength(retained);
+            if (!buffer.isEmpty() && (buffer.size() >= RUN_RECORDS
+                    || recordBytes > MAX_RUN_BYTES - bufferedBytes[0])) {
+                flushRun(buffer, directory, runs, order);
+                bufferedBytes[0] = 0L;
+            }
+            buffer.add(retained);
+            bufferedBytes[0] += recordBytes;
+            if (buffer.size() >= RUN_RECORDS || bufferedBytes[0] >= MAX_RUN_BYTES) {
+                flushRun(buffer, directory, runs, order);
+                bufferedBytes[0] = 0L;
+            }
         });
         if (!buffer.isEmpty()) flushRun(buffer, directory, runs, order);
     }
@@ -107,10 +125,20 @@ final class JournalEventExternalCompactor {
     private static void buildSequenceRuns(JournalEventSpool spool, Path directory,
                                           List<Path> runs) throws IOException {
         List<JournalEvent> buffer = new ArrayList<>(RUN_RECORDS);
+        long[] bufferedBytes = {0L};
         spool.forEach(event -> {
-            buffer.add(event);
-            if (buffer.size() == RUN_RECORDS)
+            long recordBytes = encodedLength(event);
+            if (!buffer.isEmpty() && (buffer.size() >= RUN_RECORDS
+                    || recordBytes > MAX_RUN_BYTES - bufferedBytes[0])) {
                 flushRun(buffer, directory, runs, SEQUENCE_ORDER);
+                bufferedBytes[0] = 0L;
+            }
+            buffer.add(event);
+            bufferedBytes[0] += recordBytes;
+            if (buffer.size() >= RUN_RECORDS || bufferedBytes[0] >= MAX_RUN_BYTES) {
+                flushRun(buffer, directory, runs, SEQUENCE_ORDER);
+                bufferedBytes[0] = 0L;
+            }
         });
         if (!buffer.isEmpty()) flushRun(buffer, directory, runs, SEQUENCE_ORDER);
     }
@@ -132,6 +160,77 @@ final class JournalEventExternalCompactor {
         }
         runs.add(run);
         buffer.clear();
+    }
+
+    /**
+     * Repeatedly merges small groups so the number of simultaneously decoded events is bounded.
+     * Intermediate files remain scratch data and are removed by the caller's run cleanup.
+     */
+    private static List<Path> collapseRuns(List<Path> initial, Path directory,
+                                           Comparator<JournalEvent> order) throws IOException {
+        List<Path> current = new ArrayList<>(initial);
+        while (current.size() > MAX_MERGE_FAN_IN) {
+            List<Path> next = new ArrayList<>((current.size() + MAX_MERGE_FAN_IN - 1)
+                    / MAX_MERGE_FAN_IN);
+            for (int offset = 0; offset < current.size(); offset += MAX_MERGE_FAN_IN) {
+                int end = Math.min(current.size(), offset + MAX_MERGE_FAN_IN);
+                List<Path> group = current.subList(offset, end);
+                if (group.size() == 1) {
+                    next.add(group.get(0));
+                    continue;
+                }
+                Path merged = mergeSortedRunGroup(group, directory, order);
+                next.add(merged);
+                for (Path old : group) Files.deleteIfExists(old);
+            }
+            current = next;
+        }
+        return current;
+    }
+
+    private static Path mergeSortedRunGroup(List<Path> runs, Path directory,
+                                            Comparator<JournalEvent> order) throws IOException {
+        Path merged = Files.createTempFile(directory, "pnx-merge-", ".bin");
+        boolean published = false;
+        List<RunReader> readers = new ArrayList<>(runs.size());
+        try {
+            try (DataOutputStream output = new DataOutputStream(new BufferedOutputStream(
+                    Files.newOutputStream(merged, StandardOpenOption.TRUNCATE_EXISTING,
+                            StandardOpenOption.WRITE)))) {
+                PriorityQueue<Holder> queue = new PriorityQueue<>((left, right) ->
+                        order.compare(left.current, right.current));
+                for (Path run : runs) {
+                    RunReader reader = new RunReader(run);
+                    readers.add(reader);
+                    JournalEvent first = reader.next();
+                    if (first != null) queue.add(new Holder(reader, first));
+                }
+                while (!queue.isEmpty()) {
+                    Holder holder = queue.remove();
+                    writeRecord(output, holder.current);
+                    holder.current = holder.reader.next();
+                    if (holder.current != null) queue.add(holder);
+                }
+            }
+            published = true;
+            return merged;
+        } finally {
+            IOException closeFailure = null;
+            for (RunReader reader : readers) {
+                try {
+                    reader.close();
+                } catch (IOException failure) {
+                    if (closeFailure == null) closeFailure = failure;
+                    else closeFailure.addSuppressed(failure);
+                }
+            }
+            if (!published || closeFailure != null) Files.deleteIfExists(merged);
+            if (closeFailure != null) throw closeFailure;
+        }
+    }
+
+    private static long encodedLength(JournalEvent event) throws IOException {
+        return encodeEvent(event).length;
     }
 
     private static void mergeDeduplicated(List<Path> runs, JournalEventSpool output) throws IOException {
@@ -238,6 +337,15 @@ final class JournalEventExternalCompactor {
     }
 
     private static void writeRecord(DataOutputStream output, JournalEvent event) throws IOException {
+        byte[] payload = encodeEvent(event);
+        CRC32C crc = new CRC32C();
+        crc.update(payload, 0, payload.length);
+        output.writeInt(payload.length);
+        output.write(payload);
+        output.writeInt((int) crc.getValue());
+    }
+
+    private static byte[] encodeEvent(JournalEvent event) throws IOException {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (DataOutputStream encoded = new DataOutputStream(bytes)) {
             JournalCheckpoint.writeEvent(encoded, event);
@@ -245,11 +353,7 @@ final class JournalEventExternalCompactor {
         byte[] payload = bytes.toByteArray();
         if (payload.length <= 0 || payload.length > MAX_EVENT_BYTES)
             throw new IOException("External sort event record length outside accepted range");
-        CRC32C crc = new CRC32C();
-        crc.update(payload, 0, payload.length);
-        output.writeInt(payload.length);
-        output.write(payload);
-        output.writeInt((int) crc.getValue());
+        return payload;
     }
 
     private static void deleteRuns(List<Path> runs) throws IOException {
