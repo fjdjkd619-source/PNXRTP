@@ -187,7 +187,24 @@ def main() -> None:
     }
 '''
         ),
+        (
+            ```        this.nbt.putInt("profession", this.getProfession())
+                .putBoolean("isTrade", this.canTrade())
+                .putString("displayName", this.getDisplayName())```,
+            ```        this.nbt.putInt("profession", this.getProfession())
+                .putBoolean("isTrade", this.canTrade())
+                .putBoolean("canTrade", this.canTrade())
+                .putString("displayName", this.getDisplayName())```
+        ),
     ])
+
+    # Install focused runtime regression coverage in the pinned PNX checkout.
+    test_source = Path(__file__).with_name("VillagerTradeRegressionTest.java")
+    test_target = root / "src/test/java/org/powernukkitx/entity/passive/VillagerTradeRegressionTest.java"
+    if not test_source.is_file():
+        raise SystemExit(f"Missing regression test source: {test_source}")
+    test_target.parent.mkdir(parents=True, exist_ok=True)
+    test_target.write_text(test_source.read_text(encoding="utf-8"), encoding="utf-8", newline="\\n")
 
     trade_builder = "src/main/java/org/powernukkitx/utils/TradeRecipeBuildUtils.java"
     edit(root, trade_builder, [
