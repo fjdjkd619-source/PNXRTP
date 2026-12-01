@@ -1,6 +1,5 @@
 package org.powernukkitx.terra.acceptance;
 
-import org.powernukkitx.Server;
 import org.powernukkitx.block.BlockProperties;
 import org.powernukkitx.block.BlockState;
 import org.powernukkitx.block.property.type.BlockPropertyType;
