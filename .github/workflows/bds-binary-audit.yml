@@ -1,0 +1,137 @@
+name: R16 BDS binary audit
+
+on:
+  push:
+    branches: [R16]
+    paths-ignore:
+      - "AI mobs/BDS_BINARY_AUDIT_RESULTS.md"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: r16-bds-binary-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact R16 commit
+        uses: actions/checkout@v4
+        with:
+          ref: R16
+          fetch-depth: 0
+
+      - name: Install binary inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y binutils file unzip curl jq llvm
+          python -m pip install --upgrade pip pefile
+
+      - name: Inventory archive, fingerprint binaries, parse PE/ELF, strings and disassembly
+        run: python "AI mobs/tools/analyze_bds_binary.py"
+
+      - name: Set up Java for Ghidra
+        if: always()
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install latest public Ghidra release
+        id: ghidra
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="$(curl -fsSL https://api.github.com/repos/NationalSecurityAgency/ghidra/releases/latest \
+            | jq -r '.assets[] | select(.name | test("^ghidra_.*_PUBLIC_.*\\.zip$")) | .browser_download_url' \
+            | head -n 1)"
+          test -n "$URL"
+          mkdir -p "$RUNNER_TEMP/ghidra"
+          curl -fL --retry 3 "$URL" -o "$RUNNER_TEMP/ghidra/ghidra.zip"
+          unzip -q "$RUNNER_TEMP/ghidra/ghidra.zip" -d "$RUNNER_TEMP/ghidra"
+          GHIDRA_DIR="$(find "$RUNNER_TEMP/ghidra" -maxdepth 2 -type f -name analyzeHeadless -printf '%h\n' | head -n 1)"
+          test -x "$GHIDRA_DIR/analyzeHeadless"
+          echo "install_dir=$GHIDRA_DIR" >> "$GITHUB_OUTPUT"
+          "$GHIDRA_DIR/analyzeHeadless" -version || true
+
+      - name: Run Ghidra analysis and export functions referenced by AI/trade strings
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          GHIDRA="${{ steps.ghidra.outputs.install_dir }}"
+          mkdir -p bds-audit/ghidra
+          shopt -s nullglob
+          for BIN in bds-audit/extracted/*; do
+            [[ -f "$BIN" ]] || continue
+            KIND="$(file -b "$BIN")"
+            if [[ "$KIND" != *"PE32"* && "$KIND" != *"ELF"* ]]; then
+              continue
+            fi
+            NAME="$(basename "$BIN")"
+            SAFE="${NAME//[^A-Za-z0-9_.-]/_}"
+            DEST="$GITHUB_WORKSPACE/bds-audit/ghidra/$SAFE"
+            mkdir -p "$DEST"
+            "$GHIDRA/support/analyzeHeadless" "$RUNNER_TEMP/ghidra-projects" "$SAFE" \
+              -import "$BIN" \
+              -scriptPath "$GITHUB_WORKSPACE/AI mobs/tools/ghidra" \
+              -postScript ExportRelevantFunctions.java "$DEST" \
+              -analysisTimeoutPerFile 1800 \
+              -deleteProject 2>&1 | tee "$DEST/ghidra.log"
+          done
+          find bds-audit/ghidra -maxdepth 2 -type f -print
+
+      - name: Add Ghidra findings to the report
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          REPORT="bds-audit/BDS_BINARY_AUDIT_RESULTS.md"
+          mkdir -p bds-audit
+          if [[ ! -f "$REPORT" ]]; then
+            printf '# BDS binary audit\n\nThe static analysis step did not produce its report.\n' > "$REPORT"
+          fi
+          {
+            echo
+            echo '## Ghidra analysis'
+            if compgen -G 'bds-audit/ghidra/*/ghidra-summary.txt' > /dev/null; then
+              for f in bds-audit/ghidra/*/ghidra-summary.txt; do
+                echo
+                echo "### $(basename "$(dirname "$f")")"
+                cat "$f"
+              done
+              echo
+              echo 'Detailed function list, string cross-references and decompiler output are attached as workflow artifacts.'
+            else
+              echo 'Ghidra did not complete for an executable in this run. Inspect workflow logs and static outputs; no decompilation is claimed.'
+            fi
+          } >> "$REPORT"
+          cp "$REPORT" "AI mobs/BDS_BINARY_AUDIT_RESULTS.md"
+
+      - name: Upload complete binary audit outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r16-bds-1.26.66.1-binary-audit
+          path: bds-audit/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit generated evidence report to R16
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "AI mobs/BDS_BINARY_AUDIT_RESULTS.md"
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+          else
+            git commit -m "Record BDS 1.26.66.1 binary audit results"
+            git push origin HEAD:R16
+          fi
