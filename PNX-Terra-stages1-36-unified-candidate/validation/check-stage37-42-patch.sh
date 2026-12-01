@@ -48,9 +48,10 @@ patch_required = (
 integrated_required = tuple(
     symbol for symbol in patch_required
     if symbol not in (
-        "startedAnchorSequences", "completedAnchorSequences", "appliedSequences"
+        "placementSequences", "startedAnchorSequences", "completedAnchorSequences", "appliedSequences"
     )
 ) + (
+    'placementStore.get("placements", id)',
     '"started-anchors"',
     '"completed-anchors"',
     "decodeAnchorIndexKey",
