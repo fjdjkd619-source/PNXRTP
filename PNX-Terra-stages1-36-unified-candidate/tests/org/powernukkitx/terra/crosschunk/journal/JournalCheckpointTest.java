@@ -18,6 +18,7 @@ public final class JournalCheckpointTest {
         rejectsInvalidNoCopyCheckpointInput();
         streamsCheckpointEventsDirectlyIntoConsumer();
         spoolsEventsOnDiskAndDetectsCorruption();
+        externallyCompactsDuplicateEventsWithStableSequenceOrder();
         System.out.println("JournalCheckpointTest: PASS");
     }
 
@@ -193,6 +194,40 @@ public final class JournalCheckpointTest {
             expectIOException(() -> spool.forEach(ignored -> { }));
         }
         require(!Files.exists(spoolPath), "event spool temporary file was not deleted");
+    }
+
+    private static void externallyCompactsDuplicateEventsWithStableSequenceOrder() throws Exception {
+        Path directory = Files.createTempDirectory("journal-external-compactor");
+        Path output = directory.resolve("compacted.spool");
+        java.util.Map<Integer, Long> latestByChunk = new java.util.HashMap<>();
+        java.util.ArrayList<JournalEvent> input = new java.util.ArrayList<>();
+        long sequence = 0;
+        for (int pass = 0; pass < 3; pass++) {
+            for (int chunk = 0; chunk < 10_000; chunk++) {
+                sequence++;
+                input.add(new JournalEvent.AnchorStarted(sequence, "world",
+                        new ChunkPos(chunk, -chunk)));
+                latestByChunk.put(chunk, sequence);
+            }
+        }
+        try (JournalEventSpool compacted = JournalEventExternalCompactor.compact(
+                input, directory, output)) {
+            require(compacted.eventCount() == latestByChunk.size(),
+                    "external compactor retained duplicate logical events");
+            java.util.ArrayList<Long> replayedSequences = new java.util.ArrayList<>();
+            java.util.Map<Integer, Long> replayed = new java.util.HashMap<>();
+            compacted.forEach(event -> {
+                JournalEvent.AnchorStarted anchor = (JournalEvent.AnchorStarted) event;
+                replayed.put(anchor.anchor().x(), anchor.sequence());
+                replayedSequences.add(anchor.sequence());
+            });
+            require(replayed.equals(latestByChunk), "external compactor did not keep latest event per key");
+            for (int index = 1; index < replayedSequences.size(); index++) {
+                require(replayedSequences.get(index - 1) < replayedSequences.get(index),
+                        "external compactor output is not sequence ordered");
+            }
+        }
+        require(!Files.exists(output), "external compactor output spool was not cleaned up");
     }
 
     private static void expectIOException(IoAction action) throws Exception {
