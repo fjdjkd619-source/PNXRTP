@@ -47,7 +47,7 @@ class VillagerTradeRegressionTest {
         ).build();
         CompoundTag second = TradeRecipeBuildUtils.of(
                 item("minecraft:emerald", 2),
-                Item.get("minecraft:bread", 0, 1)
+                item("minecraft:bread", 1)
         ).build();
 
         assertNotEquals(first.getInt("netId"), second.getInt("netId"));
