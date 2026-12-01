@@ -865,3 +865,10 @@ Implementation commits:
 Stage 51D добавляет `JournalCheckpoint.readEach`. Первый проход полностью декодирует и проверяет структуру/sequence/SHA-256 без сохранения списка событий. Второй проход на том же открытом файловом дескрипторе передаёт события непосредственно callback-у и повторно проверяет digest. При ошибке replay или checksum инициализация PlacementJournal прерывается; частично восстановленный объект не становится доступным для записи.
 
 `PlacementJournal.loadCheckpoint` больше не создаёт промежуточный `Snapshot` со второй полной копией списка событий. Добавлен тест прямого replay с проверкой watermark, порядка и содержимого. Собственный bounded event history и authoritative maps журнала всё ещё находятся в памяти; disk-backed event store/indexes не завершены. CI Stage 51D ожидается.
+
+
+## ДОПОЛНЕНИЕ №14 — STAGE 51E: DISK-BACKED EVENT SPOOL FOUNDATION
+
+Добавлен package-private `JournalEventSpool` — временное последовательное дисковое хранилище для будущих потоковых преобразований журнала. Каждая запись имеет ограниченную длину и CRC32C; заданы пределы 5 000 000 записей и 16 GiB scratch storage. Replay декодирует по одному событию; временный файл удаляется при закрытии.
+
+Spool является только scratch-структурой и не заменяет WAL/checkpoint, не является authoritative recovery source и пока не подключён к compact(). Checkpoint codec переиспользуется через package-private методы, чтобы не создавать второй формат событий. Добавлен round-trip/cleanup regression test на 20 000 событий. Интеграция в external merge compaction и отказ от in-memory events остаются следующими задачами; текущие event list и authoritative maps не изменены. CI Stage 51E ожидается.
