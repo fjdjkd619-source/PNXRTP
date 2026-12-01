@@ -5,7 +5,6 @@ on:
     branches: [R16]
     paths-ignore:
       - "AI mobs/BDS_BINARY_AUDIT_RESULTS.md"
-      - "AI mobs/BDS_AI_TRADE_PACK_CONTENT.md"
 
 permissions:
   contents: write
@@ -38,146 +37,6 @@ jobs:
 
       - name: Inventory archive, fingerprint binaries, parse PE/ELF, strings and disassembly
         run: python "AI mobs/tools/analyze_bds_binary.py"
-
-      - name: Set up Node.js for MCB restoration
-        if: success()
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Extract every BDS behavior-pack brarchive
-        if: success()
-        run: python "AI mobs/tools/extract_bds_brarchives.py"
-
-      - name: Dump exact-version BDS JSON schemas and test villager spawning
-        if: success()
-        shell: bash
-        run: |
-          set -u
-          TMP="$RUNNER_TEMP/bds-schema-server"
-          mkdir -p "$TMP" bds-audit
-          unzip -q "reference/BDS/bedrock-server-1.26.66.1.zip" -d "$TMP"
-          chmod +x "$TMP/bedrock_server"
-          cat > "$TMP/test_config.json" <<'EOF'
-          {
-            "generate_documentation": true,
-            "generate_api_metadata": true
-          }
-          EOF
-          cat > "$TMP/server.properties" <<'EOF'
-          server-name=BDS-R16-AI-AUDIT
-          gamemode=survival
-          force-gamemode=false
-          difficulty=normal
-          allow-cheats=true
-          max-players=1
-          online-mode=false
-          allow-list=false
-          server-port=19192
-          server-portv6=19193
-          server-ip=127.0.0.1
-          view-distance=6
-          tick-distance=4
-          max-threads=4
-          level-name=AuditWorld
-          level-seed=126661
-          default-player-permission-level=member
-          texturepack-required=false
-          content-log-file-enabled=true
-          EOF
-          cd "$TMP"
-          mkfifo console.pipe
-          LD_LIBRARY_PATH=. ./bedrock_server < console.pipe > "$GITHUB_WORKSPACE/bds-audit/schema-dump-runtime.log" 2>&1 &
-          PID=$!
-          exec 3> console.pipe
-          READY=0
-          SCHEMAS=0
-          STABLE=0
-          LAST_COUNT=-1
-          for i in $(seq 1 120); do
-            if grep -Eqi "Server started|IPv4 supported|Server is running" "$GITHUB_WORKSPACE/bds-audit/schema-dump-runtime.log"; then READY=1; fi
-            if [[ -d docs/json_schemas ]]; then
-              COUNT="$(find docs/json_schemas -type f -name '*.json' | wc -l)"
-              if [[ "$COUNT" -gt 0 && "$COUNT" -eq "$LAST_COUNT" ]]; then STABLE=$((STABLE+1)); else STABLE=0; fi
-              LAST_COUNT="$COUNT"
-              if [[ "$STABLE" -ge 3 ]]; then SCHEMAS=1; break; fi
-            fi
-            kill -0 "$PID" 2>/dev/null || break
-            sleep 1
-          done
-          if [[ "$SCHEMAS" -eq 1 ]]; then
-            mkdir -p "$GITHUB_WORKSPACE/bds-audit/schema-root/metadata"
-            cp -R docs/json_schemas "$GITHUB_WORKSPACE/bds-audit/schema-root/metadata/json_schemas"
-            printf '{"version":"1.26.66.1","build-version":"1.26.66.1"}\n' > "$GITHUB_WORKSPACE/bds-audit/schema-root/exist.json"
-            find "$GITHUB_WORKSPACE/bds-audit/schema-root/metadata/json_schemas" -type f -name '*.json' -printf '%P\n' | sort > "$GITHUB_WORKSPACE/bds-audit/schema-root/contents.txt"
-            STATUS="PASS: exact-version JSON schemas exported."
-          else
-            STATUS="PARTIAL: BDS started=$READY; docs/json_schemas not generated within 120 seconds."
-          fi
-          if [[ "$READY" -eq 1 ]]; then
-            printf 'tickingarea add circle 0 64 0 4 bds_ai_audit\n' >&3
-            sleep 2
-            printf 'summon minecraft:villager 0 64 0\n' >&3
-            sleep 3
-            printf 'summon minecraft:villager 2 64 0\n' >&3
-            sleep 3
-            printf 'testfor @e[type=minecraft:villager]\n' >&3
-            sleep 2
-          fi
-          printf 'stop\n' >&3
-          exec 3>&-
-          for i in $(seq 1 20); do kill -0 "$PID" 2>/dev/null || break; sleep 1; done
-          if kill -0 "$PID" 2>/dev/null; then kill -INT "$PID" 2>/dev/null || true; sleep 2; kill -KILL "$PID" 2>/dev/null || true; fi
-          wait "$PID" 2>/dev/null || true
-          cd "$GITHUB_WORKSPACE"
-          printf '%s\n' "$STATUS" > bds-audit/schema-runtime-status.txt
-          echo "$STATUS"
-
-      - name: Build brarchive-extractor for MCB restoration
-        if: success()
-        shell: bash
-        run: |
-          set -euo pipefail
-          git clone --depth 1 https://github.com/LPaicen/brarchive-extractor.git "$RUNNER_TEMP/brax"
-          cd "$RUNNER_TEMP/brax"
-          npm ci
-          npm run build
-
-      - name: Restore MCB documents with matching BDS schemas
-        if: success()
-        shell: bash
-        run: |
-          set -euo pipefail
-          SCHEMA="$GITHUB_WORKSPACE/bds-audit/schema-root"
-          if [[ ! -d "$SCHEMA/metadata/json_schemas" ]]; then
-            echo "Exact-version schema root unavailable; MCB documents remain binary."
-            exit 0
-          fi
-          printf '\x7d\x27\x25\xb1\xa0\x52\x70\x26\x00\x00\x00\x00\x01\x00\x00\x00' > bds-audit/packs/extracted/_seed.brarchive
-          node "$RUNNER_TEMP/brax/dist/src/cli.js" \
-            "$GITHUB_WORKSPACE/bds-audit/packs/extracted" \
-            --schema "$SCHEMA" --in-place --mcb-only --list \
-            > bds-audit/mcb-restore.log 2>&1 || { cat bds-audit/mcb-restore.log; exit 1; }
-          rm -f bds-audit/packs/extracted/_seed.brarchive
-          cat bds-audit/mcb-restore.log
-
-      - name: Summarize villager AI, trading, spawn and POI definitions
-        if: always()
-        run: python "AI mobs/tools/summarize_bds_ai_trade.py"
-
-      - name: Upload intermediate pack and schema evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: r16-bds-1.26.66.1-pack-schema-summary
-          path: |
-            bds-audit/BDS_AI_TRADE_PACK_CONTENT.md
-            bds-audit/schema-root/**
-            bds-audit/schema-runtime-status.txt
-            bds-audit/schema-dump-runtime.log
-            bds-audit/mcb-restore.log
-          if-no-files-found: warn
-          retention-days: 30
 
       - name: Set up Java for Ghidra
         if: always()
@@ -285,13 +144,17 @@ jobs:
             sleep 3
             printf 'summon villager 2 64 0\n' >&3
             sleep 5
-            printf 'list\n' >&3
+            printf 'testfor @e[type=villager]\n' >&3
             sleep 2
-            STATUS="PASS: BDS started and villager summon commands were submitted to the server console."
+            if grep -Eqi "Summoned new Villager|Found [2-9][0-9]* entities" "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log"; then
+              STATUS="PASS: BDS started and the console log confirmed villager entity creation."
+            else
+              STATUS="PARTIAL: BDS started; villager summon commands were submitted but the entity count was not confirmed."
+            fi
           else
             STATUS="FAIL/INCONCLUSIVE: BDS did not reach the running state within 60 seconds."
           fi
-          printf 'stop\n' >&3
+          if kill -0 "$PID" 2>/dev/null; then printf 'stop\n' >&3 || true; fi
           exec 3>&-
           for i in $(seq 1 15); do
             kill -0 "$PID" 2>/dev/null || break
@@ -349,7 +212,6 @@ jobs:
           name: r16-bds-1.26.66.1-binary-audit
           path: |
             bds-audit/BDS_BINARY_AUDIT_RESULTS.md
-            bds-audit/BDS_AI_TRADE_PACK_CONTENT.md
             bds-audit/binary-summary.json
             bds-audit/*.readelf.txt
             bds-audit/*.dynamic-*.txt
@@ -358,10 +220,6 @@ jobs:
             bds-audit/runtime-smoke.log
             bds-audit/runtime-smoke-status.txt
             bds-audit/runtime-file-access-summary.txt
-            bds-audit/schema-root/**
-            bds-audit/schema-runtime-status.txt
-            bds-audit/schema-dump-runtime.log
-            bds-audit/mcb-restore.log
           if-no-files-found: warn
           retention-days: 30
 
@@ -372,10 +230,12 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "AI mobs/BDS_BINARY_AUDIT_RESULTS.md" "AI mobs/BDS_AI_TRADE_PACK_CONTENT.md"
+          git fetch origin R16
+          git rebase origin/R16
+          git add "AI mobs/BDS_BINARY_AUDIT_RESULTS.md"
           if git diff --cached --quiet; then
             echo "No report changes to commit."
           else
-            git commit -m "Record BDS 1.26.66.1 binary and villager AI audit results"
+            git commit -m "Record BDS 1.26.66.1 binary audit results"
             git push origin HEAD:R16
           fi
