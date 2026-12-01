@@ -204,7 +204,7 @@ def main() -> None:
     if not test_source.is_file():
         raise SystemExit(f"Missing regression test source: {test_source}")
     test_target.parent.mkdir(parents=True, exist_ok=True)
-    test_target.write_text(test_source.read_text(encoding="utf-8"), encoding="utf-8", newline="\\n")
+    test_target.write_text(test_source.read_text(encoding="utf-8"), encoding="utf-8")
 
     trade_builder = "src/main/java/org/powernukkitx/utils/TradeRecipeBuildUtils.java"
     edit(root, trade_builder, [
@@ -377,6 +377,7 @@ def main() -> None:
             "this.setDataProperty(ActorDataTypes.TRADE_EXPERIENCE, tradeExp);",
             "this.setDataProperty(ActorDataTypes.MAX_TRADE_TIER, maxTradeTier);",
             'this.nbt.putInt("maxTradeTier", maxTradeTier);',
+            '.putBoolean("canTrade", this.canTrade())',
             "TradeRecipeBuildUtils.RECIPE_MAP.get(netId)",
             "applyProfession();",
             "this.getTradeNetIds().clear();",
