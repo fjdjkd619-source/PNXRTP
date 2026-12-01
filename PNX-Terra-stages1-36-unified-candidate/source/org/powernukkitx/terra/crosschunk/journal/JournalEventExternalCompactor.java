@@ -36,6 +36,25 @@ final class JournalEventExternalCompactor {
     static JournalEventSpool compact(Iterable<JournalEvent> source, Path scratchDirectory,
                                      Path outputSpool) throws IOException {
         Objects.requireNonNull(source, "source");
+        return compact(consumer -> {
+            for (JournalEvent event : source) consumer.accept(event);
+        }, scratchDirectory, outputSpool);
+    }
+
+    static JournalEventSpool compact(JournalEventSpool source, Path scratchDirectory,
+                                     Path outputSpool) throws IOException {
+        Objects.requireNonNull(source, "source");
+        return compact(source::forEach, scratchDirectory, outputSpool);
+    }
+
+    @FunctionalInterface
+    private interface EventSource {
+        void forEach(JournalCheckpoint.EventConsumer consumer) throws IOException;
+    }
+
+    private static JournalEventSpool compact(EventSource source, Path scratchDirectory,
+                                             Path outputSpool) throws IOException {
+        Objects.requireNonNull(source, "source");
         Objects.requireNonNull(scratchDirectory, "scratchDirectory");
         Objects.requireNonNull(outputSpool, "outputSpool");
         Files.createDirectories(scratchDirectory);
@@ -72,15 +91,16 @@ final class JournalEventExternalCompactor {
     private static final Comparator<JournalEvent> SEQUENCE_ORDER =
             Comparator.comparingLong(JournalEventExternalCompactor::sequence);
 
-    private static void buildRuns(Iterable<JournalEvent> source, Path directory,
+    private static void buildRuns(EventSource source, Path directory,
                                   List<Path> runs, Comparator<JournalEvent> order) throws IOException {
         List<JournalEvent> buffer = new ArrayList<>(RUN_RECORDS);
-        int total = 0;
-        for (JournalEvent event : source) {
-            if (++total > MAX_EVENTS) throw new IOException("External compactor event-count limit exceeded");
+        int[] total = {0};
+        source.forEach(event -> {
+            if (++total[0] > MAX_EVENTS)
+                throw new IOException("External compactor event-count limit exceeded");
             buffer.add(Objects.requireNonNull(event, "event"));
             if (buffer.size() == RUN_RECORDS) flushRun(buffer, directory, runs, order);
-        }
+        });
         if (!buffer.isEmpty()) flushRun(buffer, directory, runs, order);
     }
 
