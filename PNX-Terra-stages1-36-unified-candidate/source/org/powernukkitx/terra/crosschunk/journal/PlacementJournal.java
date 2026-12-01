@@ -380,10 +380,10 @@ public final class PlacementJournal implements AutoCloseable {
             throw capacityExceeded("started-anchor index", startedAnchors.size(), MAX_RETAINED_ANCHORS);
     }
 
-    private static Path createScratchSpoolPath(Path directory) throws IOException {
-        Path path = Files.createTempFile(directory, "pnx-journal-history-", ".spool");
-        Files.delete(path);
-        return path;
+    private Path createScratchSpoolPath(Path directory) throws IOException {
+        Path scratch = Files.createTempFile(directory, path.getFileName() + ".history-", ".spool");
+        Files.delete(scratch);
+        return scratch;
     }
 
     private JournalEventSpool createHistorySpool() throws IOException {
