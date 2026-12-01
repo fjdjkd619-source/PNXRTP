@@ -188,13 +188,13 @@ def main() -> None:
 '''
         ),
         (
-            ```        this.nbt.putInt("profession", this.getProfession())
+            '''        this.nbt.putInt("profession", this.getProfession())
                 .putBoolean("isTrade", this.canTrade())
-                .putString("displayName", this.getDisplayName())```,
-            ```        this.nbt.putInt("profession", this.getProfession())
+                .putString("displayName", this.getDisplayName())''',
+            '''        this.nbt.putInt("profession", this.getProfession())
                 .putBoolean("isTrade", this.canTrade())
                 .putBoolean("canTrade", this.canTrade())
-                .putString("displayName", this.getDisplayName())```
+                .putString("displayName", this.getDisplayName())'''
         ),
     ])
 
