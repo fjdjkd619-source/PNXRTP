@@ -322,3 +322,13 @@ Production release remains BLOCKED pending the remaining streaming/replay/index 
 - Added a regression test for replayed event ordering, content and watermark.
 - This removes the intermediate decoded Snapshot list during startup, but the journal's own bounded event history and authoritative maps remain in memory. Disk-backed event storage/indexes remain outstanding.
 - CI validation pending for Stage 51D.
+
+
+## Stage 51E — disk-backed event spool foundation
+
+- Added package-private `JournalEventSpool`, a temporary sequential disk spool for journal transforms. It stores one framed event per record with length bounds and CRC32C, enforces a 5,000,000-record ceiling and a 16 GiB scratch quota, and replays one decoded event at a time.
+- The spool deletes its temporary file on close and is explicitly scratch-only: it is not an authoritative journal, recovery source, or replacement for the WAL/checkpoint protocol.
+- Reused the checkpoint event codec through package-private methods to avoid introducing a second event wire format.
+- Added a 20,000-event round-trip and cleanup regression test.
+- Integration into compaction/external merge is still pending. The current PlacementJournal event list and authoritative maps remain unchanged; Stage 51E is a tested building block, not a completed memory-scaling solution.
+- CI validation pending.
