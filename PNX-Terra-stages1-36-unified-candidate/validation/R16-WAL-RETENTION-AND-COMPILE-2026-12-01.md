@@ -37,8 +37,20 @@ The policy guarantees bounded memory per journal shard but imposes a capacity ce
 - Manual regression workflows remain available but do not run automatically on every development push.
 - The build still performs pinned checkout, ConfigPack migration/inventory, bounds generation, patch application, component builds, JAR validation and SHA-256 inventory.
 
+## Corrective WAL audit — 2026-12-01
+
+The deeper R16 source audit identified and corrected the following:
+
+1. **Compaction/restart event-cap defect.** Compaction now builds the canonical deduplicated event list first and publishes that list in the checkpoint before marker publication and WAL truncation. The same compacted list is installed in memory only after the marker/truncate/directory durability sequence succeeds. The checkpoint retains the full sequence watermark, so gaps from deduplicated history are valid and newer WAL events resume at watermark + 1. Crash windows remain safe: before marker publication the checkpoint-covered original WAL is skipped on recovery; after marker publication recovery completes the truncate.
+2. **Identity-string heap bound.** World keys are limited to 256 UTF-8 bytes consistently in append, WAL replay, checkpoint encode/decode and checkpoint validation. Aggregate anchor/applied identity key bytes are capped at 32 MiB. The placement payload ceiling continues to account for placement-key world names. Invalid UTF-8 is rejected instead of replacement-decoded.
+3. **Regression tests.** Added a boundary test that seeds the retained event list to 450,000 entries, forces automatic compaction with a new WAL event, closes and reopens the journal, then checks placement state, event count and sequence watermark. Added tests for 256-byte UTF-8 acceptance, 257-byte rejection, anchor/applied/placement rejection, aggregate identity-byte fail-closed behavior and 256/257 target-chunk boundaries.
+
+The new source/test changes are queued for push-triggered validation. The preceding full Gradle build [46539539222](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46539539222) succeeded on parent source HEAD 75fcc53be24c239cbfe3263763e4e6be05a5b73d; it does not include these corrective changes. The next build must verify the corrected source. Gradle -x test still means the full compile/package workflow does not execute Java regression suites; the separate R16 core-validation workflow must also pass.
+
+Production remains BLOCKED pending current-source build, runtime generation, restart/replay and live-server certification.
+
 ## Verification status
 
-The full build has not yet run on this source checkpoint. The build workflow is triggered only after this complete source edit set is committed. Build outcome, artifact names and hashes must be recorded here after Actions finishes.
+The preceding full build succeeded on parent HEAD 75fcc53be24c239cbfe3263763e4e6be05a5b73d (run 46539539222). The corrective changes described above have not yet been built; the push-triggered workflow must complete on the new source commit. The separate core-validation workflow is responsible for running Java regression tests.
 
 Production deployment remains blocked until compile/package and separate runtime/recovery certification pass.

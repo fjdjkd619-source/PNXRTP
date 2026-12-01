@@ -707,3 +707,44 @@ D. Ограничения
 - Production release остаётся BLOCKED до успешной сборки и последующей runtime/recovery сертификации.
 
 КОНЕЦ ДОПОЛНЕНИЯ №6
+
+======================================================================
+ДОПОЛНЕНИЕ №7 — ИСПРАВЛЕНИЕ WAL COMPACTION RECOVERY И MEMORY BOUNDS
+======================================================================
+
+Дата: 01.12.2026
+Рабочая ветка: R16
+Предыдущая проверенная вершина перед исправлениями: 75fcc53be24c239cbfe3263763e4e6be05a5b73d
+R15 остаётся без изменений.
+
+A. Найденный дефект compaction/recovery
+
+- До исправления compact() записывал checkpoint со всеми 450 000 исходными events, затем только в памяти сокращал events до канонической истории.
+- После compaction следующий event попадал в пустой WAL. При restart checkpoint восстанавливал исходные 450 000 events, а acceptRecovered() отвергал новый WAL event по лимиту.
+- Исправление: compact() сначала вычисляет deduplicated canonical event list, затем атомарно публикует checkpoint с этим списком и полным lastSequence watermark. Только после marker publication, WAL truncate+force, marker deletion и directory force компактный список устанавливается в памяти.
+- Сохранены crash windows: если процесс останавливается после checkpoint, но до marker, recovery пропускает checkpoint-covered WAL prefix; если marker уже существует, recovery завершает truncate. Новые записи после checkpoint продолжаются с watermark + 1, даже если в компактной истории есть sequence gaps.
+- Ключи compact map теперь являются структурированными identity records, а не конкатенацией строк, исключая неоднозначность составных ключей.
+
+B. Исправление identity memory bounds
+
+- World key ограничен 256 UTF-8 bytes; ограничение одинаково действует для append, WAL decode/replay, checkpoint encode/decode и Snapshot validation.
+- Для anchor и applied-chunk identity введён общий лимит 32 MiB на суммарный UTF-8 размер world keys; превышение fail-closed до durable append.
+- Placement world key также ограничен 256 UTF-8 bytes; суммарный placement payload по-прежнему ограничен 64 MiB.
+- WAL UTF-8 decode стал строгим: malformed sequences отклоняются, а не заменяются символом U+FFFD.
+- Никакие авторитетные placement, anchor, applied digest или UUID owner записи не вытесняются.
+
+C. Добавленные регрессионные тесты
+
+- 450 000 retained events → automatic compaction → append newer WAL event → close/reopen; проверяются восстановление placement, новый anchor, размер восстановленной истории и sequence watermark.
+- Проверены 256-byte UTF-8 world key acceptance и 257-byte rejection для anchor, applied chunk, placement и checkpoint snapshot.
+- Проверено fail-closed поведение aggregate identity-byte ceiling до записи WAL.
+- Проверена граница placement fan-out: 256 target chunks разрешены, 257 отклоняются.
+
+D. Статус проверок
+
+- Предыдущая полная compile/package сборка на HEAD 75fcc53be24c239cbfe3263763e4e6be05a5b73d прошла успешно: Actions run 46539539222. Она исключала Gradle tests (-x test) и не содержит текущих corrective changes.
+- Предыдущая Stage 1–48 patch/input validation на том же HEAD прошла: run 46539539209.
+- Новый corrective source set ожидает push-triggered full build и отдельный R16 core-validation test workflow. До их завершения текущие исправления не объявляются проверенными.
+- Live PNX server generation, default-world TerraGenerator attachment, restart/replay/soak и production deployment по-прежнему не сертифицированы. Release gate BLOCKED.
+
+КОНЕЦ ДОПОЛНЕНИЯ №7

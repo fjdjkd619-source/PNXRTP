@@ -5,6 +5,8 @@ import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.nio.channels.OverlappingFileLockException;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
@@ -32,6 +34,8 @@ public final class PlacementJournal implements AutoCloseable {
     private static final int MAX_RETAINED_ENTITY_UUIDS = 100_000;
     private static final int MAX_TARGET_INDEX_ENTRIES = 250_000;
     private static final int MAX_RETAINED_EVENTS = 450_000;
+    private static final int MAX_WORLD_KEY_BYTES = 256;
+    private static final long MAX_RETAINED_IDENTITY_BYTES = 32L * 1024 * 1024;
     private static final byte PLACEMENT = 1, ANCHOR_COMPLETE = 2, ANCHOR_STARTED = 3, CHUNK_APPLIED = 4;
 
     private final Path path;
@@ -54,6 +58,7 @@ public final class PlacementJournal implements AutoCloseable {
     private long nextSequence = 1;
     private long retainedPlacementBytes;
     private long retainedTargetIndexEntries;
+    private long retainedIdentityBytes;
     private long checkpointWatermark;
     private long recoveryDurationNanos;
     private long recoveredTailBytes;
@@ -90,6 +95,7 @@ public final class PlacementJournal implements AutoCloseable {
 
     public long appendPlacement(PlacementRecord record) throws IOException {
         Objects.requireNonNull(record, "record");
+        worldKeyBytes(record.key().worldKey());
         lock.lock();
         try {
             String id = record.key().stableId();
@@ -118,11 +124,13 @@ public final class PlacementJournal implements AutoCloseable {
     public long appendAnchorStarted(String worldKey, ChunkPos anchor) throws IOException {
         Objects.requireNonNull(worldKey, "worldKey"); Objects.requireNonNull(anchor, "anchor");
         if (worldKey.isBlank()) throw new IllegalArgumentException("worldKey is blank");
+        int identityBytes = worldKeyBytes(worldKey);
         lock.lock();
         try {
             AnchorId id = new AnchorId(worldKey, anchor);
             if (startedAnchors.contains(id)) return sequenceOfAnchorStarted(id);
             ensureAnchorCapacity(id);
+            ensureIdentityCapacity(identityBytes);
             ensureEventCapacity();
             long sequence = nextSequence;
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
@@ -132,7 +140,9 @@ public final class PlacementJournal implements AutoCloseable {
             }
             appendFrame(bytes.toByteArray());
             events.add(new JournalEvent.AnchorStarted(sequence, worldKey, anchor));
-            startedAnchors.add(id); startedAnchorSequences.put(id, sequence); nextSequence++;
+            startedAnchors.add(id); startedAnchorSequences.put(id, sequence);
+            retainedIdentityBytes += identityBytes;
+            nextSequence++;
             return sequence;
         } finally { lock.unlock(); }
     }
@@ -142,14 +152,17 @@ public final class PlacementJournal implements AutoCloseable {
         Objects.requireNonNull(worldKey, "worldKey"); Objects.requireNonNull(target, "target");
         if (worldKey.isBlank() || digest == null || !digest.matches("[0-9a-f]{64}"))
             throw new IllegalArgumentException("Invalid applied-chunk identity/digest");
+        int identityBytes = worldKeyBytes(worldKey);
         lock.lock();
         try {
             String current = PlacementDigest.compute(placementsForUnsafe(target), target);
             if (!current.equals(digest)) throw new IOException("Projection changed before applied acknowledgement for " + target);
             ChunkId id = new ChunkId(worldKey, target);
             if (digest.equals(appliedDigests.get(id))) return sequenceOfApplied(id, digest);
-            if (!appliedDigests.containsKey(id) && appliedDigests.size() >= MAX_RETAINED_APPLIED_CHUNKS)
+            boolean newIdentity = !appliedDigests.containsKey(id);
+            if (newIdentity && appliedDigests.size() >= MAX_RETAINED_APPLIED_CHUNKS)
                 throw capacityExceeded("applied-chunk index", appliedDigests.size(), MAX_RETAINED_APPLIED_CHUNKS);
+            if (newIdentity) ensureIdentityCapacity(identityBytes);
             ensureEventCapacity();
             long sequence = nextSequence;
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
@@ -159,7 +172,9 @@ public final class PlacementJournal implements AutoCloseable {
             }
             appendFrame(bytes.toByteArray());
             events.add(new JournalEvent.ChunkApplied(sequence, worldKey, target, digest));
-            appliedDigests.put(id, digest); appliedSequences.put(id, sequence); nextSequence++;
+            appliedDigests.put(id, digest); appliedSequences.put(id, sequence);
+            if (newIdentity) retainedIdentityBytes += identityBytes;
+            nextSequence++;
             return sequence;
         } finally { lock.unlock(); }
     }
@@ -185,11 +200,14 @@ public final class PlacementJournal implements AutoCloseable {
     public long appendAnchorCompleted(String worldKey, ChunkPos anchor) throws IOException {
         Objects.requireNonNull(worldKey, "worldKey"); Objects.requireNonNull(anchor, "anchor");
         if (worldKey.isBlank()) throw new IllegalArgumentException("worldKey is blank");
+        int identityBytes = worldKeyBytes(worldKey);
         lock.lock();
         try {
             AnchorId id = new AnchorId(worldKey, anchor);
             if (completedAnchors.contains(id)) return sequenceOfAnchor(id);
+            boolean newIdentity = !startedAnchors.contains(id);
             ensureAnchorCapacity(id);
+            if (newIdentity) ensureIdentityCapacity(identityBytes);
             if (completedAnchors.size() >= MAX_RETAINED_ANCHORS)
                 throw capacityExceeded("completed-anchor index", completedAnchors.size(), MAX_RETAINED_ANCHORS);
             ensureEventCapacity();
@@ -203,6 +221,7 @@ public final class PlacementJournal implements AutoCloseable {
             events.add(new JournalEvent.AnchorCompleted(sequence, worldKey, anchor));
             startedAnchors.add(id);
             startedAnchorSequences.putIfAbsent(id, sequence);
+            if (newIdentity) retainedIdentityBytes += identityBytes;
             completedAnchors.add(id); completedAnchorSequences.put(id, sequence); nextSequence++;
             return sequence;
         } finally { lock.unlock(); }
@@ -223,8 +242,8 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     /**
-     * Publishes a durable checkpoint without truncating or rotating the WAL.
-     * WAL compaction is intentionally deferred to Stage 44.
+     * Publishes a standalone durable checkpoint without truncating or rotating the WAL.
+     * The separate compact() method owns the Stage 44 marker-and-truncate protocol.
      */
     public void writeCheckpoint(Path destination) throws IOException {
         JournalCheckpoint.writeAtomically(destination, checkpointSnapshot());
@@ -238,8 +257,11 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             ensureOpen();
+            // Publish the compacted history, not the pre-compaction event list. Otherwise a
+            // restart after the next WAL append can reload a checkpoint already at the event cap.
+            List<JournalEvent> compactedEvents = compactEventHistory(events);
             JournalCheckpoint.Snapshot snapshot =
-                    new JournalCheckpoint.Snapshot(nextSequence - 1, List.copyOf(events));
+                    new JournalCheckpoint.Snapshot(nextSequence - 1, compactedEvents);
             JournalCheckpoint.writeAtomically(checkpointPath, snapshot);
             try {
                 JournalCompactionMarker.writeAtomically(compactionMarkerPath, snapshot.lastSequence());
@@ -248,8 +270,9 @@ public final class PlacementJournal implements AutoCloseable {
                 channel.force(true);
                 Files.delete(compactionMarkerPath);
                 forceDirectory(path.toAbsolutePath().getParent());
+                events.clear();
+                events.addAll(compactedEvents);
                 checkpointWatermark = snapshot.lastSequence();
-                compactEventHistory();
             } catch (IOException | RuntimeException failure) {
                 // Any uncertain marker/rotation outcome requires reopen and recovery before appending.
                 poisoned = true;
@@ -260,26 +283,26 @@ public final class PlacementJournal implements AutoCloseable {
         }
     }
 
-    private void compactEventHistory() {
-        Map<String, JournalEvent> latest = new HashMap<>();
-        for (JournalEvent event : events) {
-            String key;
+    private static List<JournalEvent> compactEventHistory(List<JournalEvent> source) {
+        Map<Object, JournalEvent> latest = new HashMap<>();
+        for (JournalEvent event : source) {
+            Object key;
             if (event instanceof JournalEvent.PlacementCommitted placement) {
-                key = "placement:" + placement.record().key().stableId();
+                key = placement.record().key();
             } else if (event instanceof JournalEvent.AnchorStarted anchor) {
-                key = "started:" + anchor.worldKey() + ":" + anchor.anchor();
+                key = new AnchorId(anchor.worldKey(), anchor.anchor());
             } else if (event instanceof JournalEvent.AnchorCompleted anchor) {
-                key = "completed:" + anchor.worldKey() + ":" + anchor.anchor();
+                key = new CompletedAnchorId(anchor.worldKey(), anchor.anchor());
             } else if (event instanceof JournalEvent.ChunkApplied applied) {
-                key = "applied:" + applied.worldKey() + ":" + applied.target();
+                key = new ChunkId(applied.worldKey(), applied.target());
             } else {
                 throw new IllegalStateException("Unknown journal event: " + event.getClass().getName());
             }
             latest.put(key, event);
         }
-        events.clear();
-        latest.values().stream().sorted(Comparator.comparingLong(PlacementJournal::eventSequence))
-                .forEach(events::add);
+        return latest.values().stream()
+                .sorted(Comparator.comparingLong(PlacementJournal::eventSequence))
+                .toList();
     }
 
     public List<JournalEvent> events() {
@@ -330,6 +353,12 @@ public final class PlacementJournal implements AutoCloseable {
         if (targetCount > MAX_TARGET_INDEX_ENTRIES - retainedTargetIndexEntries)
             throw capacityExceeded("placement-to-target index entries",
                     retainedTargetIndexEntries + targetCount, MAX_TARGET_INDEX_ENTRIES);
+    }
+
+    private void ensureIdentityCapacity(int identityBytes) throws IOException {
+        if (identityBytes > MAX_RETAINED_IDENTITY_BYTES - retainedIdentityBytes)
+            throw capacityExceeded("retained identity UTF-8 bytes",
+                    retainedIdentityBytes + identityBytes, MAX_RETAINED_IDENTITY_BYTES);
     }
 
     private void ensureAnchorCapacity(AnchorId id) throws IOException {
@@ -572,6 +601,7 @@ public final class PlacementJournal implements AutoCloseable {
         if (events.size() >= MAX_RETAINED_EVENTS)
             throw capacityExceeded("recovered journal event history", events.size(), MAX_RETAINED_EVENTS);
         if (event instanceof JournalEvent.PlacementCommitted p) {
+            worldKeyBytes(p.record().key().worldKey());
             String id = p.record().key().stableId();
             PlacementRecord previous = placements.get(id);
             if (previous != null && !sameRecord(previous, p.record()))
@@ -587,24 +617,36 @@ public final class PlacementJournal implements AutoCloseable {
             }
             placementSequences.putIfAbsent(id, p.sequence());
         } else if (event instanceof JournalEvent.AnchorStarted a) {
+            int identityBytes = worldKeyBytes(a.worldKey());
             AnchorId id = new AnchorId(a.worldKey(), a.anchor());
+            boolean newIdentity = !startedAnchors.contains(id);
             ensureAnchorCapacity(id);
+            if (newIdentity) ensureIdentityCapacity(identityBytes);
             startedAnchors.add(id);
+            if (newIdentity) retainedIdentityBytes += identityBytes;
             startedAnchorSequences.putIfAbsent(id, a.sequence());
         } else if (event instanceof JournalEvent.AnchorCompleted a) {
+            int identityBytes = worldKeyBytes(a.worldKey());
             AnchorId id = new AnchorId(a.worldKey(), a.anchor());
+            boolean newIdentity = !startedAnchors.contains(id);
             ensureAnchorCapacity(id);
+            if (newIdentity) ensureIdentityCapacity(identityBytes);
             if (!completedAnchors.contains(id) && completedAnchors.size() >= MAX_RETAINED_ANCHORS)
                 throw capacityExceeded("completed-anchor index", completedAnchors.size(), MAX_RETAINED_ANCHORS);
             startedAnchors.add(id);
             startedAnchorSequences.putIfAbsent(id, a.sequence());
+            if (newIdentity) retainedIdentityBytes += identityBytes;
             completedAnchors.add(id);
             completedAnchorSequences.putIfAbsent(id, a.sequence());
         } else if (event instanceof JournalEvent.ChunkApplied a) {
+            int identityBytes = worldKeyBytes(a.worldKey());
             ChunkId id = new ChunkId(a.worldKey(), a.target());
-            if (!appliedDigests.containsKey(id) && appliedDigests.size() >= MAX_RETAINED_APPLIED_CHUNKS)
+            boolean newIdentity = !appliedDigests.containsKey(id);
+            if (newIdentity && appliedDigests.size() >= MAX_RETAINED_APPLIED_CHUNKS)
                 throw capacityExceeded("applied-chunk index", appliedDigests.size(), MAX_RETAINED_APPLIED_CHUNKS);
+            if (newIdentity) ensureIdentityCapacity(identityBytes);
             appliedDigests.put(id, a.digest());
+            if (newIdentity) retainedIdentityBytes += identityBytes;
             appliedSequences.put(id, a.sequence());
         }
         events.add(event);
@@ -616,7 +658,9 @@ public final class PlacementJournal implements AutoCloseable {
             if (version < 1 || version > VERSION) throw new IOException("Unsupported journal version " + version);
             JournalEvent result;
             if (type == PLACEMENT) {
-                PlacementKey key = new PlacementKey(readString(in), in.readLong(),
+                String worldKey = readString(in);
+                worldKeyBytes(worldKey);
+                PlacementKey key = new PlacementKey(worldKey, in.readLong(),
                         new ChunkPos(in.readInt(), in.readInt()), readString(in), readString(in),
                         in.readInt(), in.readInt(), in.readInt(), in.readInt(), in.readLong());
                 int count = in.readInt(); if (count < 0 || count > 2_000_000) throw new IOException("Invalid write count");
@@ -659,13 +703,13 @@ public final class PlacementJournal implements AutoCloseable {
                 if (writes.isEmpty() && blockEntities.isEmpty() && physics.isEmpty() && entitySpawns.isEmpty()) throw new IOException("Empty placement record");
                 result = new JournalEvent.PlacementCommitted(seq, new PlacementRecord(key, writes, blockEntities, physics, entitySpawns));
             } else if (type == ANCHOR_COMPLETE) {
-                result = new JournalEvent.AnchorCompleted(seq, readString(in), new ChunkPos(in.readInt(), in.readInt()));
+                result = new JournalEvent.AnchorCompleted(seq, readWorldKey(in), new ChunkPos(in.readInt(), in.readInt()));
             } else if (type == ANCHOR_STARTED) {
                 if (version < 2) throw new IOException("Anchor-start event requires journal version 2");
-                result = new JournalEvent.AnchorStarted(seq, readString(in), new ChunkPos(in.readInt(), in.readInt()));
+                result = new JournalEvent.AnchorStarted(seq, readWorldKey(in), new ChunkPos(in.readInt(), in.readInt()));
             } else if (type == CHUNK_APPLIED) {
                 if (version < 2) throw new IOException("Chunk-applied event requires journal version 2");
-                result = new JournalEvent.ChunkApplied(seq, readString(in), new ChunkPos(in.readInt(), in.readInt()), readString(in));
+                result = new JournalEvent.ChunkApplied(seq, readWorldKey(in), new ChunkPos(in.readInt(), in.readInt()), readString(in));
             } else throw new IOException("Unknown journal event type " + type);
             if (in.available() != 0) throw new IOException("Trailing bytes in journal event");
             return result;
@@ -751,7 +795,27 @@ public final class PlacementJournal implements AutoCloseable {
         byte[] b=s.getBytes(StandardCharsets.UTF_8); if(b.length>1_048_576)throw new IOException("String too long"); out.writeInt(b.length);out.write(b);
     }
     private static String readString(DataInput in)throws IOException{
-        int n=in.readInt();if(n<0||n>1_048_576)throw new IOException("Invalid string length");byte[] b=new byte[n];in.readFully(b);return new String(b,StandardCharsets.UTF_8);
+        int n=in.readInt();if(n<0||n>1_048_576)throw new IOException("Invalid string length");byte[] b=new byte[n];in.readFully(b);
+        try {
+            return StandardCharsets.UTF_8.newDecoder()
+                    .onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT)
+                    .decode(ByteBuffer.wrap(b)).toString();
+        } catch (CharacterCodingException malformed) {
+            throw new IOException("Invalid UTF-8 string in journal", malformed);
+        }
+    }
+    private static String readWorldKey(DataInput in) throws IOException {
+        String value = readString(in);
+        worldKeyBytes(value);
+        return value;
+    }
+    private static int worldKeyBytes(String value) throws IOException {
+        if (value == null || value.isBlank()) throw new IOException("World key must be non-blank");
+        int length = value.getBytes(StandardCharsets.UTF_8).length;
+        if (length > MAX_WORLD_KEY_BYTES)
+            throw new IOException("World key exceeds " + MAX_WORLD_KEY_BYTES + " UTF-8 bytes");
+        return length;
     }
     private static long eventSequence(JournalEvent e){
         if(e instanceof JournalEvent.PlacementCommitted p)return p.sequence();
@@ -772,6 +836,7 @@ public final class PlacementJournal implements AutoCloseable {
     }
     private static boolean sameRecord(PlacementRecord a,PlacementRecord b){return a.key().equals(b.key())&&a.writes().equals(b.writes())&&a.blockEntities().equals(b.blockEntities())&&a.physics().equals(b.physics())&&a.entitySpawns().equals(b.entitySpawns());}
     private record AnchorId(String worldKey,ChunkPos anchor){}
+    private record CompletedAnchorId(String worldKey,ChunkPos anchor){}
     private record ChunkId(String worldKey,ChunkPos target){}
     @Override public void close() throws IOException {
         lock.lock();

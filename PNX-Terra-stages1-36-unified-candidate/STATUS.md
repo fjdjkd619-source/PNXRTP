@@ -2,6 +2,19 @@
 
 **Validated source/config checkpoint:** `a7abb37aa9a39568a58854c36b543e0299aa6e53`. Subsequent changes to this file and the README/Stage 43–50 docs are documentation-only.
 
+## Current WAL corrective follow-up — 2026-12-01
+
+The earlier audit and build records below are historical checkpoints, not evidence for the latest WAL corrective source set.
+
+- The last completed full compile/package workflow on the immediately preceding R16 HEAD 75fcc53be24c239cbfe3263763e4e6be05a5b73d succeeded: [run 46539539222](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46539539222). It compiled and packaged pinned Terra 6.6.1, PowerNukkitX and PNX-Terra; Gradle tests were excluded with -x test.
+- Stage 1–48 patch/input validation on that same preceding HEAD succeeded: [run 46539539209](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46539539209).
+- A deeper WAL audit then found two defects: compaction checkpointed the un-compacted event list before reducing in-memory history, and identity world keys could be up to 1 MiB despite count-based quotas.
+- The corrective source set now compacts a canonical event snapshot before checkpoint publication, preserves the watermark and marker/truncate crash protocol, validates UTF-8 world keys at 256 bytes, and caps aggregate anchor/applied identity bytes at 32 MiB.
+- New regression coverage exercises the 450,000-event compaction/restart boundary, post-checkpoint WAL replay, UTF-8 world-key boundaries, identity-byte fail-closed behavior, and the 256-target-chunk boundary.
+- The new source set is not certified by the earlier build. Its push-triggered full build and core Java test workflow must complete successfully before this correction is marked verified.
+
+**Still blocked:** live PNX server generation, default-world TerraGenerator attachment, save/restart/replay/soak certification, and the complete medieval-fantasy content catalogue. Do not deploy.
+
 ## R16 validation result
 
 **Audit items 1–3: PASS within source/API/config scope.**
@@ -30,7 +43,7 @@
 2. No live PNX server certification: default-world TerraGenerator attachment, generated block/biome/structure checks, save/reload, restart/replay, cross-chunk persistence, BlockEntity/entity behavior, water/layers, physics, lighting and long-soak tests remain unverified.
 3. Stage 49 remains a partial content slice: 13 custom feature/structure roots and 12 biome definitions are not the complete medieval/fantasy master catalogue.
 4. 117 roots use finite runtime-bounded profiles rather than static interval proofs.
-5. PlacementJournal compaction reduces event history, but retained placement/sequence/UUID ownership indexes still need a bounded-retention or disk-backed policy for an effectively endless world.
+5. WAL authoritative indexes now have count and payload ceilings, target fan-out is capped, and anchor/applied world-key identity memory is bounded. This is a fail-closed per-shard capacity ceiling, not unlimited world capacity; a disk-backed sharded index is still required for effectively endless-world retention.
 6. The 206 inherited upstream dynamic block expressions are not statically resolved, although their identifiers are known and roots are guarded by finite runtime bounds.
 
 The R16 source/API/config audit does not certify the live runtime or production release.

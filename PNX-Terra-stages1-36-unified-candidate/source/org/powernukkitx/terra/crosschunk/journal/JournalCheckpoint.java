@@ -45,6 +45,7 @@ public final class JournalCheckpoint {
     private static final int MAX_STATE_BYTES = 65_536;
     private static final int MAX_INTENT_BYTES = 1_048_576;
     private static final int MAX_STRING_BYTES = 1_048_576;
+    private static final int MAX_WORLD_KEY_BYTES = 256;
 
     private static final int PLACEMENT = 1;
     private static final int ANCHOR_COMPLETE = 2;
@@ -189,19 +190,19 @@ public final class JournalCheckpoint {
         } else if (event instanceof JournalEvent.AnchorCompleted anchor) {
             output.writeByte(ANCHOR_COMPLETE);
             output.writeLong(anchor.sequence());
-            writeString(output, anchor.worldKey());
+            writeWorldKey(output, anchor.worldKey());
             output.writeInt(anchor.anchor().x());
             output.writeInt(anchor.anchor().z());
         } else if (event instanceof JournalEvent.AnchorStarted anchor) {
             output.writeByte(ANCHOR_STARTED);
             output.writeLong(anchor.sequence());
-            writeString(output, anchor.worldKey());
+            writeWorldKey(output, anchor.worldKey());
             output.writeInt(anchor.anchor().x());
             output.writeInt(anchor.anchor().z());
         } else if (event instanceof JournalEvent.ChunkApplied applied) {
             output.writeByte(CHUNK_APPLIED);
             output.writeLong(applied.sequence());
-            writeString(output, applied.worldKey());
+            writeWorldKey(output, applied.worldKey());
             output.writeInt(applied.target().x());
             output.writeInt(applied.target().z());
             writeString(output, applied.digest());
@@ -216,12 +217,12 @@ public final class JournalCheckpoint {
         if (sequence <= 0) throw new IOException("Invalid checkpoint event sequence");
         return switch (type) {
             case PLACEMENT -> new JournalEvent.PlacementCommitted(sequence, readPlacement(input));
-            case ANCHOR_COMPLETE -> new JournalEvent.AnchorCompleted(sequence, readString(input),
+            case ANCHOR_COMPLETE -> new JournalEvent.AnchorCompleted(sequence, readWorldKey(input),
                     new ChunkPos(input.readInt(), input.readInt()));
-            case ANCHOR_STARTED -> new JournalEvent.AnchorStarted(sequence, readString(input),
+            case ANCHOR_STARTED -> new JournalEvent.AnchorStarted(sequence, readWorldKey(input),
                     new ChunkPos(input.readInt(), input.readInt()));
             case CHUNK_APPLIED -> {
-                String worldKey = readString(input);
+                String worldKey = readWorldKey(input);
                 ChunkPos target = new ChunkPos(input.readInt(), input.readInt());
                 String digest = readString(input);
                 if (worldKey.isBlank() || !digest.matches("[0-9a-f]{64}"))
@@ -234,7 +235,7 @@ public final class JournalCheckpoint {
 
     private static void writePlacement(DataOutputStream output, PlacementRecord record) throws IOException {
         PlacementKey key = record.key();
-        writeString(output, key.worldKey());
+        writeWorldKey(output, key.worldKey());
         output.writeLong(key.worldSeed());
         output.writeInt(key.anchor().x());
         output.writeInt(key.anchor().z());
@@ -285,7 +286,7 @@ public final class JournalCheckpoint {
 
     private static PlacementRecord readPlacement(DataInputStream input) throws IOException {
         try {
-        PlacementKey key = new PlacementKey(readString(input), input.readLong(),
+        PlacementKey key = new PlacementKey(readWorldKey(input), input.readLong(),
                 new ChunkPos(input.readInt(), input.readInt()), readString(input), readString(input),
                 input.readInt(), input.readInt(), input.readInt(), input.readInt(), input.readLong());
         int writeCount = readCount(input, MAX_WRITES, "block writes");
@@ -335,6 +336,27 @@ public final class JournalCheckpoint {
         return count;
     }
 
+    private static void writeWorldKey(DataOutputStream output, String value) throws IOException {
+        validateWorldKey(value);
+        writeString(output, value);
+    }
+
+    private static String readWorldKey(DataInputStream input) throws IOException {
+        String value = readString(input);
+        try {
+            validateWorldKey(value);
+        } catch (IllegalArgumentException invalid) {
+            throw new IOException("Invalid checkpoint world key", invalid);
+        }
+        return value;
+    }
+
+    private static void validateWorldKey(String value) {
+        if (value == null || value.isBlank()) throw new IllegalArgumentException("World key must be non-blank");
+        if (value.getBytes(StandardCharsets.UTF_8).length > MAX_WORLD_KEY_BYTES)
+            throw new IllegalArgumentException("World key exceeds " + MAX_WORLD_KEY_BYTES + " UTF-8 bytes");
+    }
+
     private static void writeString(DataOutputStream output, String value) throws IOException {
         byte[] encoded = Objects.requireNonNull(value, "value").getBytes(StandardCharsets.UTF_8);
         if (encoded.length > MAX_STRING_BYTES) throw new IOException("Checkpoint string exceeds size limit");
@@ -372,17 +394,16 @@ public final class JournalCheckpoint {
     private static void validateEvent(JournalEvent event) {
         if (event instanceof JournalEvent.PlacementCommitted placement) {
             Objects.requireNonNull(placement.record(), "placement record");
+            validateWorldKey(placement.record().key().worldKey());
         } else if (event instanceof JournalEvent.AnchorCompleted anchor) {
-            if (anchor.worldKey() == null || anchor.worldKey().isBlank())
-                throw new IllegalArgumentException("Checkpoint anchor world key is blank");
+            validateWorldKey(anchor.worldKey());
             Objects.requireNonNull(anchor.anchor(), "completed anchor");
         } else if (event instanceof JournalEvent.AnchorStarted anchor) {
-            if (anchor.worldKey() == null || anchor.worldKey().isBlank())
-                throw new IllegalArgumentException("Checkpoint anchor world key is blank");
+            validateWorldKey(anchor.worldKey());
             Objects.requireNonNull(anchor.anchor(), "started anchor");
         } else if (event instanceof JournalEvent.ChunkApplied applied) {
-            if (applied.worldKey() == null || applied.worldKey().isBlank()
-                    || applied.digest() == null || !applied.digest().matches("[0-9a-f]{64}"))
+            validateWorldKey(applied.worldKey());
+            if (applied.digest() == null || !applied.digest().matches("[0-9a-f]{64}"))
                 throw new IllegalArgumentException("Invalid checkpoint applied-chunk identity");
             Objects.requireNonNull(applied.target(), "applied target");
         } else {

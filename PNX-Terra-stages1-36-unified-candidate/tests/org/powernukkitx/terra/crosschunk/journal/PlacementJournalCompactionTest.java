@@ -6,6 +6,7 @@ import java.nio.file.Path;
 public final class PlacementJournalCompactionTest {
     public static void main(String[] args) throws Exception {
         compactsWalAndReplaysNewerEvents();
+        compactionCheckpointsCompactedHistoryBeforePostCheckpointAppend();
         finishesCompactionInterruptedAfterMarkerPublication();
         replaysEventsAppendedAfterStandaloneCheckpoint();
         rejectsCorruptCompactionMarkerWithoutTruncatingWal();
@@ -31,6 +32,45 @@ public final class PlacementJournalCompactionTest {
             require(restored.isAnchorCompleted("world", first), "checkpoint state was not recovered");
             require(restored.isAnchorStarted("world", second), "post-checkpoint WAL event was not replayed");
             require(restored.lastSequence() == 3L, "recovered sequence watermark is incorrect");
+        }
+    }
+
+
+    @SuppressWarnings("unchecked")
+    private static void compactionCheckpointsCompactedHistoryBeforePostCheckpointAppend() throws Exception {
+        Path directory = Files.createTempDirectory("journal-compaction-event-cap");
+        Path wal = directory.resolve("world.wal");
+        int maximumEvents;
+        ChunkPos appliedTarget = new ChunkPos(0, 0);
+        String finalDigest = null;
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            var limitField = PlacementJournal.class.getDeclaredField("MAX_RETAINED_EVENTS");
+            limitField.setAccessible(true);
+            maximumEvents = limitField.getInt(null);
+            var eventsField = PlacementJournal.class.getDeclaredField("events");
+            eventsField.setAccessible(true);
+            java.util.List<JournalEvent> retained = (java.util.List<JournalEvent>) eventsField.get(journal);
+            var sequenceField = PlacementJournal.class.getDeclaredField("nextSequence");
+            sequenceField.setAccessible(true);
+            for (int sequence = 1; sequence <= maximumEvents; sequence++) {
+                String hex = Integer.toHexString(sequence);
+                finalDigest = "0".repeat(64 - hex.length()) + hex;
+                retained.add(new JournalEvent.ChunkApplied(sequence, "world", appliedTarget, finalDigest));
+            }
+            sequenceField.setLong(journal, maximumEvents + 1L);
+            journal.appendAnchorStarted("world", new ChunkPos(9, -4));
+            require(journal.events().size() == 2,
+                    "compaction should retain one latest applied digest before the next append");
+        }
+        try (PlacementJournal restored = new PlacementJournal(wal)) {
+            require(restored.events().size() == 2,
+                    "restart after compaction and a newer WAL event must not hit the old event ceiling");
+            require(restored.isChunkApplied("world", appliedTarget, finalDigest),
+                    "compacted checkpoint must preserve the latest applied-chunk digest");
+            require(restored.isAnchorStarted("world", new ChunkPos(9, -4)),
+                    "post-compaction WAL event must recover");
+            require(restored.lastSequence() == maximumEvents + 1L,
+                    "compaction must preserve the sequence watermark across gaps");
         }
     }
 
