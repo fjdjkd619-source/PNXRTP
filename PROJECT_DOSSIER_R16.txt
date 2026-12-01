@@ -905,3 +905,197 @@ Implementation commits:
 7. Important remaining limits: authoritative placement/anchor/applied-chunk/entity indexes remain in memory and retain fail-closed quotas; compatibility snapshot APIs allocate a list on demand; live PNX runtime certification has not been performed. Stage 51 and release remain BLOCKED.
 
 КОНЕЦ ДОПОЛНЕНИЯ №15
+
+======================================================================
+ДОПОЛНЕНИЕ №16 — STAGE 51J–51N И СОСТОЯНИЕ НА HEAD 72ff5c7
+Дата: 01.12.2026
+======================================================================
+
+Текущая вершина ветки R16 на момент дополнения:
+72ff5c769227817970e798893bd6cc654fa8edc7
+Предыдущая версия этого досье содержала более ранний срез. Настоящее дополнение обновляет статус Stage 51 и результаты CI; более ранние исторические сведения выше сохранены.
+
+16.1. Stage 51J — disk-backed placement records
+- Удалена постоянно хранящаяся in-memory map placements.
+- Добавлен JournalShardedIndex placementStore.
+- Placement records сохраняются в family "placements" как encoded PlacementCommitted event под стабильным placement ID.
+- loadPlacement() читает и декодирует запись с диска, проверяя тип события и stable ID.
+- placementsForUnsafe() получает IDs из дискового индекса и загружает соответствующие записи.
+- placementCount оставлен скалярным счётчиком.
+- При запуске derived index directory очищается и восстанавливается из checkpoint + WAL.
+- Если публикация derived index завершается ошибкой после durable WAL, journal переводится в poisoned state.
+- Тест проверяет повреждение shard и восстановление placement records из WAL после reopen.
+
+Коммиты:
+5740ee70b144d7080e8246473c215f3c8b913419
+7249322115247379999cc61bf8eeb21d5b00c68a
+2973e56c5c89426e5b53b5155c52b9e982ab958f
+b678076f159ce477bb2281c0042ead0a4527d4c4
+
+16.2. Stage 51K — disk-backed target chunk membership
+- Удалена Map<ChunkPos, Set<String>> placementsByTarget.
+- Membership хранится в family "targets" внутри placementStore.
+- Ключ target chunk имеет формат x:z; значения содержат детерминированно отсортированные placement IDs.
+- readTargetPlacementIds() проверяет границы количества записей, формат 64-char lowercase SHA-256 IDs, сортировку, уникальность, truncation и trailing bytes.
+- encodeTargetPlacementIds() ограничивает размер encoded membership 64 MiB.
+- placementsForUnsafe() получает IDs с диска и загружает records через loadPlacement().
+- Recovery восстанавливает target index из checkpoint/WAL.
+- retainedTargetIndexEntries оставлен скалярным счётчиком.
+- Ошибка публикации после durable WAL приводит к poisoned state.
+- Тест повреждает shard family "targets", проверяет восстановление lookup после reopen и координаты target chunk (3,-2) для блока (48,-32).
+
+Коммиты:
+43d50254d91587f3d1a5000fa02e9c77a4a973f2
+93a46d04f354e07c89c579b4f2b1f9a557857cda
+
+16.3. Stage 51L — disk-backed entity spawn owners
+- Удалена Map<UUID,String> entitySpawnOwners.
+- Owner records хранятся в family "entity-owners".
+- Добавлен скалярный retainedEntityOwnerCount.
+- readEntitySpawnOwner(UUID) выполняет чтение с диска и строгую проверку UTF-8 и placement ID (64 lowercase hex chars).
+- publishEntitySpawnOwners() использует putIfAbsent, проверяет конфликты владельцев и обновляет счётчик.
+- validateEntitySpawnOwnership() использует disk index.
+- ensurePlacementCapacity() использует retainedEntityOwnerCount без полного сканирования shard-ов.
+- Append и recovery публикуют owners на диск; ошибка публикации после durable WAL переводит journal в poisoned state.
+- Тест проверяет восстановление повреждённого "entity-owners" shard и UUID ownership collision.
+
+Основной production-коммит:
+bee4da4de627b9657d90b4cb5e6d226f0c30ce96
+
+16.4. Stage 51M — disk-backed anchor indexes
+Удалены in-memory коллекции:
+- startedAnchors;
+- completedAnchors;
+- startedAnchorSequences;
+- completedAnchorSequences.
+
+Добавлены скалярные счётчики startedAnchorCount и completedAnchorCount.
+Дисковые families:
+- "started-anchors";
+- "completed-anchors".
+
+Ключ — Base64 URL-safe представление length-prefixed UTF-8 worldKey + координаты x/z.
+Значение — 8-byte big-endian sequence.
+
+Добавлены helper methods anchorIndexKey(), decodeAnchorIndexKey(), readAnchorSequence(), writeAnchorSequence().
+isAnchorStarted(), isAnchorCompleted(), incompleteAnchors(), append, recovery и stats используют disk index.
+incompleteAnchors() проходит family "started-anchors" через placementStore.forEach() и сверяет записи с "completed-anchors".
+Ошибки публикации после durable WAL приводят к poisoned state.
+Тест повреждает shard обеих anchor families и проверяет восстановление из WAL, incomplete queries, идемпотентность sequences и stats.
+
+Production/test commits:
+bee4da4de627b9657d90b4cb5e6d226f0c30ce96
+be884399c13ac13931e6aacaecf42bcaac144f21
+
+16.5. Stage 51N — disk-backed applied chunk digest + sequences
+- Удалены Map<ChunkId,String> appliedDigests и Map<ChunkId,Long> appliedSequences.
+- Добавлен scalar appliedChunkCount.
+- Family "applied-chunks" хранит digest и sequence.
+- Ключ — Base64 URL-safe length-prefixed UTF-8 worldKey + target chunk x/z.
+- Значение — 64 ASCII lowercase SHA-256 chars и 8-byte big-endian sequence.
+- Добавлены chunkIndexKey(), readAppliedChunkState(), writeAppliedChunkState() и AppliedChunkState.
+- readAppliedChunkState() проверяет длину, lowercase hex digest и положительную sequence.
+- appendChunkApplied() проверяет digest текущей projection, читает состояние с диска, сохраняет идемпотентность и использует appliedChunkCount для capacity.
+- isChunkApplied(), sequenceOfApplied(), recovery и stats работают через disk-backed index.
+- Ошибка публикации после durable WAL приводит к poisoned state.
+- Тест создаёт applied event для target chunk (-12,19), повреждает shard family "applied-chunks", проверяет WAL rebuild, прежнюю sequence, count=1 и отказ при другом digest.
+
+Коммиты:
+513e1a98a1e20a43ee1536acc5c9446564e956a6
+c4479e3653162451217c97730e0c245fbd6ace2c
+
+16.6. Обновление validation script
+Файл:
+PNX-Terra-stages1-36-unified-candidate/validation/check-stage37-42-patch.sh
+
+После удаления прежних in-memory symbols validation script разделяет:
+- patch baseline checks, которые продолжают проверять исходные stage symbols;
+- integrated source checks, которые проверяют новые disk-backed families и symbols.
+
+Проверки integrated source обновлены под families "started-anchors", "completed-anchors", "applied-chunks" и связанные дисковые индексы. Удалённое поле appliedSequences больше не требуется в integrated source checks.
+
+Коммит:
+72ff5c769227817970e798893bd6cc654fa8edc7
+
+16.7. Подтверждённые GitHub Actions на HEAD 72ff5c7
+- R16 regression validation, run 46625675994 — completed / success.
+- R16 Stage 1–47 patch validation, run 46625675679 — completed / success.
+
+Regression validation включает platform-neutral regression, PNX delegate, BlockEntity, runtime contracts, entity-spawn contracts и patch fixture.
+Stage 1–47 patch validation завершилась успешно.
+
+Полная Gradle build:
+- Run 46625675717 — completed / failure.
+- Job full-gradle-build, ID 142566680882.
+- Upstream pinned checkouts, Java 21 setup, Gradle cache setup и применение R5 patches завершились успешно.
+- Ошибка возникла на шаге "Compile and package Terra, PNX and adapter".
+- Gradle получил HTTP 429 Too Many Requests от Maven Central при запросе:
+  org/jetbrains/kotlin/kotlin-stdlib/2.0.21/kotlin-stdlib-2.0.21.pom
+- Это подтверждённая ошибка получения зависимости/ограничение частоты запросов. Она сама по себе не доказывает ошибку компиляции исходников.
+- Сбор JAR, ConfigPack и загрузка артефактов были пропущены вследствие ошибки compile/package.
+
+Workflow links:
+Regression: https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46625675994
+Stage 1–47: https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46625675679
+Full build: https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46625675717
+
+16.8. Следующий этап — Stage 51O
+На последнем просмотренном состоянии PlacementJournal ещё содержал:
+placementSequences = new HashMap<String,Long>().
+
+Известные места использования:
+- appendPlacement() записывает placementSequences.put(id, sequence);
+- acceptRecovered() записывает placementSequences.putIfAbsent(id, p.sequence());
+- sequenceOfPlacement(String id) читает значение из map.
+
+Предполагаемое исправление:
+- удалить placementSequences;
+- использовать уже существующую family "placements", содержащую encoded PlacementCommitted event с sequence;
+- читать sequence из disk-backed placement record с проверкой event version/type, положительной sequence и stable ID;
+- убрать обновления map из append и recovery;
+- перевести sequenceOfPlacement() на чтение из disk index;
+- расширить тест восстановления placements проверкой исходной sequence после corruption/reopen и идемпотентной повторной операции.
+
+После Stage 51O провести аудит всех оставшихся maps/sets в PlacementJournal и разделить authoritative collections, bounded caches, временные локальные коллекции и scalar counters.
+Отдельно проверить JournalShardedIndex: bounded cache, atomic publish, checksums, fsync/durability, iteration и recovery.
+
+Fault-injection coverage, которую требуется проверить/добавить:
+- torn WAL tails;
+- corruption каждой disk-backed family;
+- write failure после durable WAL;
+- partial shard publication;
+- crash windows во время compaction;
+- capacity overflow;
+- duplicate stable IDs.
+
+Stage 51 нельзя объявлять завершённым, пока authoritative state не переведён на дисковые индексы с корректным recovery и пока не пройдены тесты/fault injection.
+
+16.9. Terra / PNX runtime — отдельный release gate
+Миграция PlacementJournal и успешные regression/patch validation не доказывают, что Terra управляет генерацией мира на реальном PNX сервере.
+
+Для runtime certification всё ещё требуется:
+- подтвердить прикрепление TerraGenerator к default world через adapter;
+- подтвердить соответствующую запись в серверном логе;
+- убедиться, что fantasy ConfigPack включён в собранный артефакт и загружается Terra;
+- проверить конфигурацию default world;
+- запустить PNX на Java 21;
+- создать новый тестовый мир и подтвердить Terra generation на новых чанках;
+- проверить terrain, biomes, structures, caves, water features и fantasy features;
+- выполнить runtime smoke test и зафиксировать реальные логи/результаты.
+
+Не считать загрузку Terra core/addons доказательством того, что TerraGenerator фактически управляет world generation.
+
+16.10. Сводка
+На R16 реализованы disk-backed families для:
+- placement records;
+- target chunk membership;
+- entity spawn owners;
+- started/completed anchors и sequences;
+- applied chunk digest и sequences.
+
+На HEAD 72ff5c7 regression validation и Stage 1–47 patch validation прошли.
+Полная Gradle build не подтверждена: текущий run завершился на dependency fetch с HTTP 429 от Maven Central.
+Следующий конкретный шаг — Stage 51O (placementSequences), затем аудит оставшихся authoritative collections и повтор полной сборки.
+Terra runtime generation остаётся отдельной непроверенной задачей.
+
+КОНЕЦ ДОПОЛНЕНИЯ №16
