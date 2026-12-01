@@ -781,3 +781,23 @@ D. Статус проверок
 
 КОНЕЦ ДОПОЛНЕНИЯ №8
 
+
+
+======================================================================
+ДОПОЛНЕНИЕ №9 — STAGE 51: DISK-BACKED SHARDED INDEX DESIGN
+======================================================================
+
+Дата: 01.12.2026
+Ветка: R16
+Design commit: 022005d616443169c8e2e8dc77c8ae00d4d0f176
+
+- Добавлена спецификация PNX-Terra-stages1-36-unified-candidate/validation/STAGE51-DISK-BACKED-INDEX-DESIGN.md.
+- Зафиксирована модель authority: WAL/checkpoint остаются единственным durable source of truth; shard files являются перестраиваемыми derived indexes.
+- Описаны partition keys для target chunk, placement identity, anchor lifecycle, applied digest и entity UUID ownership.
+- Зафиксированы WAL-first publication, crash-safe shard manifest, bounded cache, restartable migration с WAL v1–v4 и fail-closed disk/quota/corruption policy.
+- Определены 14 групп regression/fault-injection тестов и acceptance gates для Java 21, pinned upstream build и live PNX.
+- Это только design/specification. Реализация Stage 51 не начата; существующие in-memory ceilings остаются активными. Никакого production runtime или release certification не заявлено.
+
+Release gate остаётся BLOCKED до реализации, тестирования, сборки и live-server certification.
+
+КОНЕЦ ДОПОЛНЕНИЯ №9
