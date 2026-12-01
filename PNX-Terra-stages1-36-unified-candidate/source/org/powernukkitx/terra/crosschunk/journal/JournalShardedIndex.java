@@ -1,0 +1,360 @@
+package org.powernukkitx.terra.crosschunk.journal;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.EOFException;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Map;
+import java.util.Objects;
+import java.util.TreeMap;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.zip.CRC32C;
+
+/**
+ * Bounded, partitioned, rebuildable key/value index storage for PlacementJournal projections.
+ *
+ * The WAL/checkpoint remains authoritative. This store is a derived projection: callers must
+ * rebuild it from validated journal history before enabling reads or writes after a restart.
+ * Only one hash shard is materialized at a time; each shard is size- and entry-bounded.
+ */
+final class JournalShardedIndex implements AutoCloseable {
+    private static final int MAGIC = 0x50584A49; // PXJI
+    private static final int VERSION = 1;
+    private static final int SHARD_COUNT = 4096;
+    private static final int HEADER_BYTES = 16;
+    private static final int TRAILER_BYTES = Integer.BYTES;
+    private static final int MAX_KEY_BYTES = 4096;
+    private static final int MAX_VALUE_BYTES = 64 * 1024 * 1024;
+    private static final int MAX_SHARD_ENTRIES = 4096;
+    private static final long MAX_SHARD_BYTES = 80L * 1024 * 1024;
+    private static final long MAX_TOTAL_BYTES = 64L * 1024 * 1024 * 1024;
+
+    private final Path root;
+    private final ReentrantLock lock = new ReentrantLock();
+    private long totalBytes;
+    private boolean closed;
+
+    JournalShardedIndex(Path root) throws IOException {
+        this.root = Objects.requireNonNull(root, "root").toAbsolutePath().normalize();
+        Files.createDirectories(this.root);
+        totalBytes = measureBytes(this.root);
+        if (totalBytes > MAX_TOTAL_BYTES)
+            throw new IOException("Journal shard index exceeds total disk quota");
+    }
+
+    byte[] get(String family, String key) throws IOException {
+        validateIdentity(family, key);
+        lock.lock();
+        try {
+            ensureOpen();
+            byte[] value = readShard(shardPath(family, shardId(family, key))).get(key);
+            return value == null ? null : value.clone();
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    boolean contains(String family, String key) throws IOException {
+        return get(family, key) != null;
+    }
+
+    boolean putIfAbsent(String family, String key, byte[] value) throws IOException {
+        validateIdentity(family, key);
+        validateValue(value);
+        lock.lock();
+        try {
+            ensureOpen();
+            Path path = shardPath(family, shardId(family, key));
+            TreeMap<String, byte[]> shard = readShard(path);
+            if (shard.containsKey(key)) return false;
+            shard.put(key, value.clone());
+            publishShard(path, shard);
+            return true;
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    void put(String family, String key, byte[] value) throws IOException {
+        validateIdentity(family, key);
+        validateValue(value);
+        lock.lock();
+        try {
+            ensureOpen();
+            Path path = shardPath(family, shardId(family, key));
+            TreeMap<String, byte[]> shard = readShard(path);
+            shard.put(key, value.clone());
+            publishShard(path, shard);
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    int entryCount(String family) throws IOException {
+        validateFamily(family);
+        lock.lock();
+        try {
+            ensureOpen();
+            int count = 0;
+            for (int shard = 0; shard < SHARD_COUNT; shard++) {
+                Path path = shardPath(family, shard);
+                if (Files.exists(path)) count = Math.addExact(count, readShard(path).size());
+            }
+            return count;
+        } catch (ArithmeticException overflow) {
+            throw new IOException("Journal shard entry count overflow", overflow);
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    void forEach(String family, EntryConsumer consumer) throws IOException {
+        validateFamily(family);
+        Objects.requireNonNull(consumer, "consumer");
+        lock.lock();
+        try {
+            ensureOpen();
+            for (int shard = 0; shard < SHARD_COUNT; shard++) {
+                Path path = shardPath(family, shard);
+                if (!Files.exists(path)) continue;
+                for (Map.Entry<String, byte[]> entry : readShard(path).entrySet())
+                    consumer.accept(entry.getKey(), entry.getValue().clone());
+            }
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    /** Discards only derived projections; the caller must rebuild from the authoritative WAL/checkpoint. */
+    void reset() throws IOException {
+        lock.lock();
+        try {
+            ensureOpen();
+            if (Files.exists(root)) {
+                try (var paths = Files.walk(root)) {
+                    for (Path path : paths.sorted(java.util.Comparator.reverseOrder()).toList())
+                        Files.deleteIfExists(path);
+                }
+            }
+            Files.createDirectories(root);
+            totalBytes = 0;
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    Path shardPathForTest(String family, String key) throws IOException {
+        validateIdentity(family, key);
+        return shardPath(family, shardId(family, key));
+    }
+
+    private void publishShard(Path destination, TreeMap<String, byte[]> entries) throws IOException {
+        if (entries.size() > MAX_SHARD_ENTRIES)
+            throw new IOException("Journal shard entry quota exceeded");
+        ByteArrayOutputStream payloadBytes = new ByteArrayOutputStream();
+        try (DataOutputStream payload = new DataOutputStream(payloadBytes)) {
+            for (Map.Entry<String, byte[]> entry : entries.entrySet()) {
+                byte[] key = entry.getKey().getBytes(StandardCharsets.UTF_8);
+                byte[] value = entry.getValue();
+                if (key.length == 0 || key.length > MAX_KEY_BYTES)
+                    throw new IOException("Journal shard key length outside accepted range");
+                validateValue(value);
+                payload.writeInt(key.length);
+                payload.writeInt(value.length);
+                payload.write(key);
+                payload.write(value);
+            }
+        }
+        byte[] payload = payloadBytes.toByteArray();
+        long newSize = HEADER_BYTES + (long) payload.length + TRAILER_BYTES;
+        if (newSize > MAX_SHARD_BYTES)
+            throw new IOException("Journal shard byte quota exceeded");
+        long oldSize = Files.exists(destination) ? Files.size(destination) : 0L;
+        if (newSize - oldSize > MAX_TOTAL_BYTES - totalBytes)
+            throw new IOException("Journal shard index total disk quota exceeded");
+
+        ByteBuffer header = ByteBuffer.allocate(HEADER_BYTES)
+                .putInt(MAGIC).putInt(VERSION).putInt(entries.size()).putInt(payload.length);
+        header.flip();
+        CRC32C crc = new CRC32C();
+        crc.update(header.asReadOnlyBuffer());
+        crc.update(payload, 0, payload.length);
+        ByteBuffer trailer = ByteBuffer.allocate(TRAILER_BYTES).putInt((int) crc.getValue());
+        trailer.flip();
+
+        Path parent = destination.getParent();
+        Files.createDirectories(parent);
+        Path temporary = Files.createTempFile(parent, destination.getFileName().toString(), ".tmp");
+        boolean published = false;
+        try {
+            try (FileChannel output = FileChannel.open(temporary,
+                    StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING)) {
+                writeFully(output, header);
+                writeFully(output, ByteBuffer.wrap(payload));
+                writeFully(output, trailer);
+                output.force(true);
+            }
+            try {
+                Files.move(temporary, destination, StandardCopyOption.ATOMIC_MOVE,
+                        StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException unsupported) {
+                throw new IOException("Atomic journal shard replacement is not supported", unsupported);
+            }
+            forceDirectory(parent);
+            published = true;
+            totalBytes += newSize - oldSize;
+        } finally {
+            if (!published) Files.deleteIfExists(temporary);
+        }
+    }
+
+    private TreeMap<String, byte[]> readShard(Path path) throws IOException {
+        TreeMap<String, byte[]> result = new TreeMap<>();
+        if (!Files.exists(path)) return result;
+        long size = Files.size(path);
+        if (size < HEADER_BYTES + TRAILER_BYTES || size > MAX_SHARD_BYTES)
+            throw new IOException("Journal shard file size outside accepted range: " + path);
+        byte[] bytes = Files.readAllBytes(path);
+        if (bytes.length != size) throw new IOException("Journal shard changed while being read");
+        ByteBuffer header = ByteBuffer.wrap(bytes, 0, HEADER_BYTES);
+        int magic = header.getInt();
+        int version = header.getInt();
+        int count = header.getInt();
+        int payloadLength = header.getInt();
+        if (magic != MAGIC || version != VERSION || count < 0 || count > MAX_SHARD_ENTRIES
+                || payloadLength < 0 || size != HEADER_BYTES + (long) payloadLength + TRAILER_BYTES)
+            throw new IOException("Invalid journal shard header: " + path);
+        CRC32C crc = new CRC32C();
+        crc.update(bytes, 0, bytes.length - TRAILER_BYTES);
+        int expected = ByteBuffer.wrap(bytes, bytes.length - TRAILER_BYTES, TRAILER_BYTES).getInt();
+        if ((int) crc.getValue() != expected)
+            throw new IOException("Journal shard CRC32C integrity check failed: " + path);
+
+        try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(
+                bytes, HEADER_BYTES, payloadLength))) {
+            String previous = null;
+            for (int index = 0; index < count; index++) {
+                int keyLength = input.readInt();
+                int valueLength = input.readInt();
+                if (keyLength <= 0 || keyLength > MAX_KEY_BYTES
+                        || valueLength < 0 || valueLength > MAX_VALUE_BYTES)
+                    throw new IOException("Invalid journal shard entry length: " + path);
+                byte[] keyBytes = input.readNBytes(keyLength);
+                byte[] value = input.readNBytes(valueLength);
+                if (keyBytes.length != keyLength || value.length != valueLength)
+                    throw new EOFException("Truncated journal shard entry: " + path);
+                String key = decodeKey(keyBytes);
+                if (previous != null && previous.compareTo(key) >= 0)
+                    throw new IOException("Journal shard keys are duplicated or unordered: " + path);
+                previous = key;
+                result.put(key, value);
+            }
+            if (input.read() != -1) throw new IOException("Trailing bytes in journal shard: " + path);
+        } catch (EOFException truncated) {
+            throw new IOException("Truncated journal shard payload: " + path, truncated);
+        }
+        if (Files.size(path) != size) throw new IOException("Journal shard changed while being read");
+        return result;
+    }
+
+    private Path shardPath(String family, int shard) {
+        String high = String.format(java.util.Locale.ROOT, "%02x", shard >>> 8);
+        String low = String.format(java.util.Locale.ROOT, "%02x.idx", shard & 0xff);
+        return root.resolve(family).resolve(high).resolve(low);
+    }
+
+    private static int shardId(String family, String key) throws IOException {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            digest.update(family.getBytes(StandardCharsets.UTF_8));
+            digest.update((byte) 0);
+            byte[] hash = digest.digest(key.getBytes(StandardCharsets.UTF_8));
+            return ((hash[0] & 0xff) << 4) | ((hash[1] & 0xf0) >>> 4);
+        } catch (NoSuchAlgorithmException impossible) {
+            throw new IOException("SHA-256 is unavailable", impossible);
+        }
+    }
+
+    private static void validateIdentity(String family, String key) throws IOException {
+        validateFamily(family);
+        Objects.requireNonNull(key, "key");
+        int length = key.getBytes(StandardCharsets.UTF_8).length;
+        if (length == 0 || length > MAX_KEY_BYTES)
+            throw new IOException("Journal shard key length outside accepted range");
+    }
+
+    private static void validateFamily(String family) throws IOException {
+        if (family == null || !family.matches("[a-z][a-z0-9_-]{0,31}"))
+            throw new IOException("Invalid journal shard family name");
+    }
+
+    private static void validateValue(byte[] value) throws IOException {
+        if (value == null || value.length > MAX_VALUE_BYTES)
+            throw new IOException("Journal shard value length outside accepted range");
+    }
+
+    private static String decodeKey(byte[] bytes) throws IOException {
+        try {
+            return StandardCharsets.UTF_8.newDecoder()
+                    .onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT)
+                    .decode(ByteBuffer.wrap(bytes)).toString();
+        } catch (CharacterCodingException malformed) {
+            throw new IOException("Invalid UTF-8 key in journal shard", malformed);
+        }
+    }
+
+    private static long measureBytes(Path root) throws IOException {
+        long total = 0;
+        try (var paths = Files.walk(root)) {
+            for (Path path : paths.filter(Files::isRegularFile).toList()) {
+                long size = Files.size(path);
+                if (size > MAX_TOTAL_BYTES - total)
+                    throw new IOException("Journal shard index total disk quota exceeded");
+                total += size;
+            }
+        }
+        return total;
+    }
+
+    private static void writeFully(FileChannel channel, ByteBuffer buffer) throws IOException {
+        while (buffer.hasRemaining()) channel.write(buffer);
+    }
+
+    private static void forceDirectory(Path directory) throws IOException {
+        try (FileChannel channel = FileChannel.open(directory, StandardOpenOption.READ)) {
+            channel.force(true);
+        }
+    }
+
+    private void ensureOpen() throws IOException {
+        if (closed) throw new IOException("Journal sharded index is closed");
+    }
+
+    @Override
+    public void close() {
+        lock.lock();
+        try { closed = true; }
+        finally { lock.unlock(); }
+    }
+
+    @FunctionalInterface
+    interface EntryConsumer {
+        void accept(String key, byte[] value) throws IOException;
+    }
+}
