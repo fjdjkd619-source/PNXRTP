@@ -87,18 +87,25 @@ for rel, obj, *_ in villagers:
     lines.append("")
 
 lines += ["## Trading definition structure"]
-for rel, obj, *_ in trades:
+tier_total = 0
+offer_total = 0
+structured_tables = 0
+for _, obj, *_ in trades:
     if isinstance(obj, dict):
         tiers = obj.get("tiers")
         trades_node = obj.get("trades")
         tier_count = len(tiers) if isinstance(tiers, (list, dict)) else 0
         offer_count = len(trades_node) if isinstance(trades_node, (list, dict)) else 0
-        lines.append("- {} — top-level keys: {}; tiers: {}; direct trade groups/offers: {}".format(
-            rel, ", ".join(sorted(obj.keys())[:30]), tier_count, offer_count
-        ))
-    else:
-        lines.append("- {} — JSON root type: {}".format(rel, type(obj).__name__))
-lines.append("")
+        tier_total += tier_count
+        offer_total += offer_count
+        structured_tables += 1
+lines += [
+    "- Structured trade documents: {}".format(structured_tables),
+    "- Total tier containers: {}".format(tier_total),
+    "- Direct trade groups/offers across decoded documents: {}".format(offer_total),
+    "- Item-level identifiers and per-offer contents are intentionally not enumerated.",
+    ""
+]
 
 lines += ["## Spawn and POI coverage"]
 for rel, *_ in spawns[:150]: lines.append("- Spawn rules: {}".format(rel))
