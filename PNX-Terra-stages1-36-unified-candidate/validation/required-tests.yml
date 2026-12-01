@@ -1,0 +1,59 @@
+version: 1
+branch: R16
+trigger:
+  push: true
+  pull_request: true
+blocking: true
+required:
+  - id: PROJECT-INPUTS
+    source: r16-core-validation.yml
+    command: validation/validate-project-inputs.py
+    purpose: Validate repository YAML, JSON, Python, TOML, and XML inputs.
+  - id: SHELL-SYNTAX
+    source: r16-core-validation.yml
+    command: bash -n for every tracked candidate shell script
+    purpose: Reject shell syntax errors in the candidate scripts.
+  - id: PATCH-PARSE
+    source: r16-core-validation.yml
+    command: git apply --stat for every active patches/*.patch
+    purpose: Verify active patch files are parseable.
+  - id: STAGE-37-42
+    source: r16-core-validation.yml
+    command: validation/check-stage37-42-patch.sh
+    purpose: Validate the Stage 37-42 patch against its exact Stage 36 overlay baseline.
+  - id: PATCH-CHAIN-1-47
+    source: r16-stage47-patch-check.yml
+    command: apply-stages1-47.sh with the pinned PNX, Terra, and adapter checkouts
+    purpose: Apply the existing pinned Stage 1-47 patch chain and check upstream diffs.
+  - id: CORE-REGRESSION
+    source: r16-core-validation.yml
+    command: validation/run-core-tests.sh
+    purpose: Compile and execute the existing platform-neutral regression suites.
+  - id: DELEGATE-CONTRACT
+    source: r16-core-validation.yml
+    command: validation/run-delegate-contract-compile.sh
+    purpose: Compile and execute the existing PNX delegate contract.
+  - id: BLOCK-ENTITY-CONTRACT
+    source: r16-core-validation.yml
+    command: validation/run-pnx-be-contract-compile.sh
+    purpose: Compile and execute the existing block-entity/NBT contracts.
+  - id: RUNTIME-CONTRACT
+    source: r16-core-validation.yml
+    command: validation/run-runtime-contract-compile.sh
+    purpose: Compile and execute the existing runtime contract.
+  - id: ENTITY-SPAWN-CONTRACT
+    source: r16-core-validation.yml
+    command: validation/run-entity-spawn-contract-compile.sh
+    purpose: Compile and execute the existing entity-spawn contract.
+  - id: STAGE-36-PNX-API
+    source: r16-core-validation.yml
+    command: validation/run-stage36-pnx-api-patch-test.sh with PNX_ROOT set to the pinned patched PNX checkout
+    purpose: Verify Stage 35/36 entity lifecycle ordering and rollback safety.
+  - id: MOB-OPTIMIZATION
+    source: existing R16 validation/test-mob-optimization.py
+    command: validation/test-mob-optimization.py --pnx-root pnx
+    purpose: Verify the existing villager lifecycle, spawn budget, herd cap, AI diagnostics, and route handoff changes after applying apply-mob-optimization.py.
+  - id: VILLAGER-TRADE-REGRESSION
+    source: existing validation/VillagerTradeRegressionTest.java
+    command: ./gradlew test --tests org.powernukkitx.entity.passive.VillagerTradeRegressionTest
+    purpose: Run the existing targeted villager trade/NBT regression test in the pinned PNX checkout.
