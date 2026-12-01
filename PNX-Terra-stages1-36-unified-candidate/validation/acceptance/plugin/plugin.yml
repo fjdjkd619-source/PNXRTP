@@ -1,0 +1,5 @@
+name: TerraRuntimeAcceptance
+main: org.powernukkitx.terra.acceptance.TerraRuntimeAcceptancePlugin
+version: 1.0.0
+api: 3.0.6
+load: POSTWORLD
