@@ -16,6 +16,7 @@ public final class JournalCheckpointTest {
         rejectsCheckpointPayloadTrailingBytes();
         journalExportsConsistentCheckpointSnapshot();
         rejectsInvalidNoCopyCheckpointInput();
+        streamsCheckpointEventsDirectlyIntoConsumer();
         System.out.println("JournalCheckpointTest: PASS");
     }
 
@@ -152,6 +153,20 @@ public final class JournalCheckpointTest {
         try (var files = Files.list(directory)) {
             require(files.count() == 0L, "invalid no-copy checkpoint left temporary files");
         }
+    }
+
+    private static void streamsCheckpointEventsDirectlyIntoConsumer() throws Exception {
+        Path directory = Files.createTempDirectory("journal-checkpoint-read-each");
+        Path file = directory.resolve("events.checkpoint");
+        List<JournalEvent> expected = List.of(
+                new JournalEvent.AnchorStarted(1L, "world", new ChunkPos(3, 4)),
+                new JournalEvent.AnchorCompleted(2L, "world", new ChunkPos(3, 4)),
+                new JournalEvent.ChunkApplied(3L, "world", new ChunkPos(5, 6), "b".repeat(64)));
+        JournalCheckpoint.writeAtomically(file, new JournalCheckpoint.Snapshot(3L, expected));
+        java.util.ArrayList<JournalEvent> replayed = new java.util.ArrayList<>();
+        long watermark = JournalCheckpoint.readEach(file, replayed::add);
+        require(watermark == 3L, "streamed checkpoint returned incorrect watermark");
+        require(expected.equals(replayed), "streamed checkpoint replay changed event order/content");
     }
 
     private static void expectIOException(IoAction action) throws Exception {
