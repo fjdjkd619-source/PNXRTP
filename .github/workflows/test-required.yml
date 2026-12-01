@@ -169,19 +169,19 @@ jobs:
           python3 - "$GITHUB_WORKSPACE/pnx/settings.gradle.kts" <<'PY'
           import pathlib, sys
           path = pathlib.Path(sys.argv[1])
-          text = path.read_text(encoding="utf-8")
-          mirror = '        maven("https://maven-central.storage-download.googleapis.com/maven2/")\\n'
+          lines = path.read_text(encoding="utf-8").splitlines()
+          mirror = '        maven("https://maven-central.storage-download.googleapis.com/maven2/")'
           for block in ("pluginManagement", "dependencyResolutionManagement"):
-              start = text.find(block + " {")
-              if start < 0:
+              start = next((i for i, line in enumerate(lines) if line.strip() == block + " {"), None)
+              if start is None:
                   raise SystemExit(f"Missing {block} block in pinned PNX settings")
-              repo_start = text.find("    repositories {", start)
-              if repo_start < 0:
+              repo = next((i for i in range(start + 1, len(lines)) if lines[i].strip() == "repositories {"), None)
+              if repo is None:
                   raise SystemExit(f"Missing repositories block in {block}")
-              insert_at = repo_start + len("    repositories {\\n")
-              if mirror.strip() not in text[repo_start:text.find("\\n    }", repo_start)]:
-                  text = text[:insert_at] + mirror + text[insert_at:]
-          path.write_text(text, encoding="utf-8")
+              close = next((i for i in range(repo + 1, len(lines)) if lines[i].strip() == "}"), len(lines))
+              if mirror not in lines[repo + 1:close]:
+                  lines.insert(repo + 1, mirror)
+          path.write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
           PY
           grep -Fq 'maven-central.storage-download.googleapis.com/maven2/' "$GITHUB_WORKSPACE/pnx/settings.gradle.kts"
       - name: Run targeted villager trade regression test
