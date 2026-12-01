@@ -267,7 +267,7 @@ public final class TerraRuntimeAcceptancePlugin extends PluginBase {
         BlockProperties properties = Registries.BLOCK.getBlockProperties(id);
         if (properties == null) throw new IOException("Unknown PNX block identifier: " + id);
         List<BlockPropertyType<?>> types = properties.getPropertyTypeSet().stream()
-            .sorted(Comparator.comparing(BlockPropertyType::getName)).toList();
+            .sorted((left, right) -> left.getName().compareTo(right.getName())).toList();
         if (types.size() != values.size()) {
             throw new IOException("Property schema mismatch for " + text
                 + ": expected " + types.size() + ", supplied " + values.size());
