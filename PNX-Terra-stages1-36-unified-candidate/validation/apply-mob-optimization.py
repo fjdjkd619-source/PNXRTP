@@ -200,46 +200,84 @@ def main() -> None:
     level = "src/main/java/org/powernukkitx/level/Level.java"
     edit(root, level, [
         (
-            '''    private int countDespawnableEntities() {
-        int count = 0;
-        for (Entity entity : this.entities.values()) {
-            if (entity.despawnable) count++;
-        }
-        return count;
-    }
-''',
-            '''    private int countDespawnableEntities() {
-        int count = 0;
-        for (Entity entity : this.entities.values()) {
-            if (entity.despawnable) count++;
-        }
-        return count;
-    }
-
-    /**
-     * Re-check the world population cap for each natural spawn, not only once
-     * before the level iterates all nearby chunks.
-     */
-    public boolean canSpawnNaturalEntity() {
-        return countDespawnableEntities()
-                < Server.getInstance().getSettings().levelSettings().entitySpawnCap();
-    }
-'''
+            """    private static final ThreadLocal<Entity[]> ENTITY_BUFFER = ThreadLocal.withInitial(() -> new Entity[512]);""",
+            """    private static final ThreadLocal<Entity[]> ENTITY_BUFFER = ThreadLocal.withInitial(() -> new Entity[512]);
+    // Log the first async AI failure per entity type; repeated per-tick failures are suppressed.
+    private static final Set<String> AI_PREPARE_FAILURE_TYPES = ConcurrentHashMap.newKeySet();"""
+        ),
+        (
+            """                                } catch (Exception e) {
+                                }""",
+            """                                } catch (Exception e) {
+                                    String entityType = entity.getClass().getName();
+                                    if (AI_PREPARE_FAILURE_TYPES.add(entityType)) {
+                                        log.warn("Entity AI asyncPrepare failed for type {} (entityId={}, level={}, tick={}); subsequent failures of this type will be suppressed",
+                                                entityType, entity.getId(), Level.this.getName(), getTick(), e);
+                                    }
+                                }"""
+        ),
+        (
+            """            if (gameplaySettings.enableEntitySpawning() && getGameRules().getBoolean(GameRule.DO_MOB_SPAWNING)) {
+                if (countDespawnableEntities() < Server.getInstance().getSettings().levelSettings().entitySpawnCap()) {
+                    doMobSpawningNearPlayers();
+                }
+            }""",
+            """            if (gameplaySettings.enableEntitySpawning() && getGameRules().getBoolean(GameRule.DO_MOB_SPAWNING)) {
+                int[] globalSpawnBudget = {
+                        Math.max(0, Server.getInstance().getSettings().levelSettings().entitySpawnCap()
+                                - countDespawnableEntities())
+                };
+                if (globalSpawnBudget[0] > 0) {
+                    doMobSpawningNearPlayers(globalSpawnBudget);
+                }
+            }"""
+        ),
+        (
+            """    private void doMobSpawningNearPlayers() {
+        if (this.players.isEmpty()) return;""",
+            """    private void doMobSpawningNearPlayers(int[] globalSpawnBudget) {
+        if (this.players.isEmpty() || globalSpawnBudget[0] <= 0) return;"""
+        ),
+        (
+            """                    if (!visited.add(chunkHash(cx, cz))) continue;
+                    final IChunk chunk = getChunkIfLoaded(cx, cz);
+                    if (chunk != null) chunk.doMobSpawning();""",
+            """                    if (globalSpawnBudget[0] <= 0) return;
+                    if (!visited.add(chunkHash(cx, cz))) continue;
+                    final IChunk chunk = getChunkIfLoaded(cx, cz);
+                    if (chunk != null) chunk.doMobSpawning(globalSpawnBudget);"""
         )
     ])
 
     chunk = "src/main/java/org/powernukkitx/level/format/Chunk.java"
     edit(root, chunk, [
         (
-            '''        var chunkEntities = level.getChunkEntities(getX(), getZ());
+            """    public void doMobSpawning() {
+        Level level = getProvider().getLevel();
+        if (!isLoaded() || !isGenerated() || !isLightPopulated()) return;""",
+            """    public void doMobSpawning() {
+        doMobSpawning(null);
+    }
+
+    /**
+     * Performs one natural-spawn attempt using the level's shared per-cycle budget.
+     * The array is owned by the synchronous level spawn pass and is decremented only
+     * after an entity has actually been spawned.
+     */
+    public void doMobSpawning(int[] globalSpawnBudget) {
+        Level level = getProvider().getLevel();
+        if (globalSpawnBudget != null && globalSpawnBudget[0] <= 0) return;
+        if (!isLoaded() || !isGenerated() || !isLightPopulated()) return;"""
+        ),
+        (
+            """        var chunkEntities = level.getChunkEntities(getX(), getZ());
         Collection<Entity> spawnedEntities = chunkEntities.values().stream().filter(
                 e -> e.despawnable && e.isAlive() && !e.closed
         ).toList();
 
         // Spawning
-        if (Utils.rand(0, 4) == 0 && spawnedEntities.size() < Server.getInstance().getSettings().chunkSettings().spawnLimit()) {
-''',
-            '''        var chunkEntities = level.getChunkEntities(getX(), getZ());
+        if (Utils.rand(0, 4) == 0 && spawnedEntities.size() < Server.getInstance().getSettings().chunkSettings().spawnLimit()) {""",
+            """        var chunkEntities = level.getChunkEntities(getX(), getZ());
         int spawnedEntityCount = 0;
         for (Entity entity : chunkEntities.values()) {
             if (entity.despawnable && entity.isAlive() && !entity.closed) {
@@ -249,31 +287,26 @@ def main() -> None:
 
         // Spawning
         int maxEntityCount = Server.getInstance().getSettings().chunkSettings().spawnLimit();
-        if (Utils.rand(0, 4) == 0 && spawnedEntityCount < maxEntityCount) {
-'''
+        if (Utils.rand(0, 4) == 0 && spawnedEntityCount < maxEntityCount) {"""
         ),
         (
-            '''            int spawnedEntityCount = spawnedEntities.size();
+            """            int spawnedEntityCount = spawnedEntities.size();
             int maxEntityCount = Server.getInstance().getSettings().chunkSettings().spawnLimit();
 
-            DimensionData data = getDimensionData();
-''',
-            '''            DimensionData data = getDimensionData();
-'''
+            DimensionData data = getDimensionData();""",
+            """            DimensionData data = getDimensionData();"""
         ),
         (
-            '''                    int herd = Utils.rand(spawnRule.getHerdMin(), spawnRule.getHerdMax());
+            """                    int herd = Utils.rand(spawnRule.getHerdMin(), spawnRule.getHerdMax());
 
-                    for (int i = 0; i < herd; i++) {
-''',
-            '''                    int herd = Utils.rand(spawnRule.getHerdMin(), spawnRule.getHerdMax());
+                    for (int i = 0; i < herd; i++) {""",
+            """                    int herd = Utils.rand(spawnRule.getHerdMin(), spawnRule.getHerdMax());
                     boolean spawnedHerd = false;
 
-                    for (int i = 0; i < herd; i++) {
-'''
+                    for (int i = 0; i < herd; i++) {"""
         ),
         (
-            '''                        if (spawnedEntityCount >= maxEntityCount) {
+            """                        if (spawnedEntityCount >= maxEntityCount) {
                             break;
                         }
 
@@ -285,27 +318,38 @@ def main() -> None:
                             entity.spawnToAll();
                         }
                     }
-''',
-            '''                        if (spawnedEntityCount >= maxEntityCount || !level.canSpawnNaturalEntity()) {
+                }
+            }
+        }
+    }""",
+            """                        if (spawnedEntityCount >= maxEntityCount
+                                || (globalSpawnBudget != null && globalSpawnBudget[0] <= 0)) {
                             break;
                         }
 
                         Entity entity = Registries.ENTITY.provideEntity(spawnRule.getEntityId(), this, Entity.getDefaultNBT(spawnPos));
                         if (entity != null) {
                             spawnedEntityCount++;
+                            if (globalSpawnBudget != null) globalSpawnBudget[0]--;
                             entity.getNbt().putString("SpawnReason", "NATURAL");
                             entity.despawnable = true;
                             entity.spawnToAll();
                             spawnedHerd = true;
                         }
                     }
-                    // One successful herd per chunk attempt. Continuing the vertical
-                    // scan used to create another herd at every matching height.
+                    // One successful herd per chunk attempt; do not spawn another group
+                    // at every matching Y coordinate in the same vertical column.
                     if (spawnedHerd) {
                         break;
                     }
-'''
-        ),
+                    if (globalSpawnBudget != null && globalSpawnBudget[0] <= 0) {
+                        return;
+                    }
+                }
+            }
+        }
+    }"""
+        )
     ])
 
     # Post-conditions make the patch self-auditing before the Gradle build starts.
@@ -319,9 +363,13 @@ def main() -> None:
             "this.getTradeNetIds().clear();",
         ],
         trade_builder: ['.putInt("buyCountB", buyB.getCount())'],
-        level: ["public boolean canSpawnNaturalEntity()"],
+        level: [
+            "AI_PREPARE_FAILURE_TYPES.add(entityType)",
+            "log.warn(",
+            "doMobSpawning(globalSpawnBudget)",
+        ],
         chunk: [
-            "!level.canSpawnNaturalEntity()",
+            "globalSpawnBudget[0]--",
             "if (spawnedHerd) {",
             "int spawnedEntityCount = 0;",
         ],
