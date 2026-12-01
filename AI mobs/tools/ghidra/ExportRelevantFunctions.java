@@ -9,9 +9,9 @@ import java.util.regex.Pattern;
 
 public class ExportRelevantFunctions extends GhidraScript {
     private static final Pattern TOPIC = Pattern.compile(
-        "villager|trade|recipe|profession|merchant|entity|mob|spawn|population|despawn|" +
+        "villager|trade|recipe|profession|merchant|spawn|population|despawn|" +
         "behavior|behaviour|goal|navigation|pathfind|sensor|schedule|workstation|bed|" +
-        "brain|tick|golem|breed|memory|inventory|actor", Pattern.CASE_INSENSITIVE);
+        "brain|golem|breed|memory|inventory|actor", Pattern.CASE_INSENSITIVE);
 
     @Override
     public void run() throws Exception {
@@ -60,8 +60,8 @@ public class ExportRelevantFunctions extends GhidraScript {
             c.println("// Pseudocode is reconstructed; it is not original Microsoft source.");
             for (Function f : candidates.values()) {
                 monitor.checkCancelled();
-                if (dumped >= 300) break;
-                DecompileResults result = decomp.decompileFunction(f, 45, monitor);
+                if (dumped >= 150) break;
+                DecompileResults result = decomp.decompileFunction(f, 25, monitor);
                 c.printf("\n/* %s | %s | size=%d */\n", f.getEntryPoint(), f.getName(), f.getBody().getNumAddresses());
                 if (result != null && result.decompileCompleted() && result.getDecompiledFunction() != null) {
                     c.println(result.getDecompiledFunction().getC());
