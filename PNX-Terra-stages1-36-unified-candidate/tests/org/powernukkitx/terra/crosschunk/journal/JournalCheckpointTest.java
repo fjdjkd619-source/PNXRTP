@@ -20,6 +20,7 @@ public final class JournalCheckpointTest {
         spoolsEventsOnDiskAndDetectsCorruption();
         spoolRemainsAppendableAfterReplay();
         externallyCompactsDuplicateEventsWithStableSequenceOrder();
+        JournalShardedIndexTest.run();
         System.out.println("JournalCheckpointTest: PASS");
     }
 
