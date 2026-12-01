@@ -59,6 +59,9 @@ def main() -> None:
     require(level, "log.warn(", "AI exception diagnostic")
     # Pathfinding runs on a separate pool; its callback may publish completion only.
     require(behavior_group, "protected volatile boolean routeResultReady;", "AI route completion publication")
+    require(behavior_group, "protected volatile long routeRetryAfterTick;", "pathfinding retry cooldown state")
+    require(behavior_group, "routeRetryAfterTick = Server.getInstance().getNextTick() + 20;", "pathfinding failure backoff")
+    require(behavior_group, "Server.getInstance().getNextTick() >= routeRetryAfterTick", "pathfinding retry gate")
     require(behavior_group, "routeFinder, task -> routeResultReady = true", "non-mutating route callback")
     require(behavior_group, "if (routeFindingTask != null && routeFindingTask.getFinished() && routeResultReady)", "AI-tick route result handoff")
     forbid(behavior_group, "task -> {\n                    updateMoveDirection(entity);", "entity mutation from pathfinder callback")
