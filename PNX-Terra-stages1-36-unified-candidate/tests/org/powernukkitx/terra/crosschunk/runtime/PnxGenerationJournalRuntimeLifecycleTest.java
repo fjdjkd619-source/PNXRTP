@@ -40,7 +40,9 @@ public final class PnxGenerationJournalRuntimeLifecycleTest {
         } finally {
             runtime.endTargetPersistence(target);
         }
-        if (!saveFailureObserved || runtime.getPendingFinalization(target) != prepared) {
+        ChunkFinalizationCoordinator.Prepared<FakeChunk> retainedAfterSaveFailure =
+                runtime.getPendingFinalization(target);
+        if (!saveFailureObserved || retainedAfterSaveFailure != prepared) {
             throw new AssertionError("save failure discarded the pending target operation");
         }
         chunk.failSave = false;
