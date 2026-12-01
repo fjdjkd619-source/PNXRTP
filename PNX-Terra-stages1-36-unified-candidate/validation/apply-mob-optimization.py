@@ -245,7 +245,9 @@ def main() -> None:
             """                    if (globalSpawnBudget[0] <= 0) return;
                     if (!visited.add(chunkHash(cx, cz))) continue;
                     final IChunk chunk = getChunkIfLoaded(cx, cz);
-                    if (chunk != null) chunk.doMobSpawning(globalSpawnBudget);"""
+                    if (chunk instanceof Chunk concreteChunk) {
+                        concreteChunk.doMobSpawning(globalSpawnBudget);
+                    }"""
         )
     ])
 
