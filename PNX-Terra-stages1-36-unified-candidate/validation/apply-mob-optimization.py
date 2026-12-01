@@ -339,6 +339,8 @@ def main() -> None:
     // Pathfinding runs on a separate pool. Its completion callback must never mutate
     // the entity; publish completion and apply route results from asyncPrepare instead.
     protected volatile boolean routeResultReady;
+    // Avoid resubmitting a failing path search on every AI tick.
+    protected volatile long routeRetryAfterTick;
 
     protected long blockChangeCache;"""
         ),
@@ -349,6 +351,7 @@ def main() -> None:
             // A failed search must not leave the entity waiting forever on a finished task.
             routeFindingTask = null;
             routeResultReady = false;
+            routeRetryAfterTick = Server.getInstance().getNextTick() + 20;
             setForceUpdateRoute(true);
         }
         // Consume pathfinder output on the entity AI tick, not on a RouteFindingThread.
@@ -376,6 +379,11 @@ def main() -> None:
                 RouteFindingManager.getInstance().submit(routeFindingTask = new RouteFindingManager.RouteFindingTask(
                         routeFinder, task -> routeResultReady = true
                 ).setStart(entity.clone()).setTarget(target));"""
+        ),
+        (
+            """        if (isForceUpdateRoute() || (reachUpdateCycle && shouldUpdateRoute(entity))) {""",
+            """        if ((isForceUpdateRoute() || (reachUpdateCycle && shouldUpdateRoute(entity)))
+                && Server.getInstance().getNextTick() >= routeRetryAfterTick) {"""
         )
     ])
 
@@ -506,6 +514,9 @@ def main() -> None:
         ],
         behavior_group: [
             "protected volatile boolean routeResultReady;",
+            "protected volatile long routeRetryAfterTick;",
+            "routeRetryAfterTick = Server.getInstance().getNextTick() + 20;",
+            "Server.getInstance().getNextTick() >= routeRetryAfterTick",
             "routeFinder, task -> routeResultReady = true",
             "if (routeFindingTask != null && routeFindingTask.getFinished() && routeResultReady)",
             "cacheSectionBlockChange(entity.level,",
