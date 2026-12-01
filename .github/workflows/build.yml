@@ -197,11 +197,21 @@ jobs:
           with zipfile.ZipFile(jar) as archive:
               names = archive.namelist()
           native = [n for n in names if n.endswith("/native/libdatachannel-java.so")]
+          expected_native = {
+              "linux-glibc-x86_64/native/libdatachannel-java.so",
+              "linux-glibc-aarch64/native/libdatachannel-java.so",
+              "linux-musl-x86_64/native/libdatachannel-java.so",
+              "linux-musl-aarch64/native/libdatachannel-java.so",
+          }
           wrapper = [n for n in names if n == "tel/schich/libdatachannel/LibDataChannel.class"]
-          print("LIBDATACHANNEL_NATIVE_RESOURCES=" + repr(native))
+          print("LIBDATACHANNEL_NATIVE_RESOURCES=" + repr(sorted(native)))
           print("LIBDATACHANNEL_JAVA_WRAPPER_CLASS_COUNT=" + str(len(wrapper)))
-          if len(native) != 1:
-              raise SystemExit(f"Expected exactly one Linux libdatachannel JNI resource, found {len(native)}")
+          if set(native) != expected_native:
+              missing = sorted(expected_native - set(native))
+              unexpected = sorted(set(native) - expected_native)
+              raise SystemExit(
+                  f"Unexpected Linux libdatachannel JNI inventory; missing={missing}, unexpected={unexpected}"
+              )
           if len(wrapper) != 1:
               raise SystemExit(f"Expected exactly one LibDataChannel wrapper class, found {len(wrapper)}")
           PY
