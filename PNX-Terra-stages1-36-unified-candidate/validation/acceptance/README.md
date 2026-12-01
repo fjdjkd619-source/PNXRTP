@@ -52,6 +52,22 @@ python3 validation/acceptance/provenance.py capture \
 
 Then run the same command with `verify` to recompute and compare all source, overlay, ConfigPack and JAR hashes.
 
+## One-command orchestration
+
+After the pinned checkouts, overlays, ConfigPack migration and JAR packaging are ready, run:
+
+```bash
+bash validation/acceptance/run-acceptance.sh \
+  --candidate candidate --pnx pnx --terra terra \
+  --adapter-checkout adapter --config-checkout terra-config \
+  --artifacts artifact-output \
+  --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
+  --seed 16012026 \
+  --expected-candidate-head "$CANDIDATE_HEAD"
+```
+
+This runs the JAR catalog gate, isolated world-storage harness, provenance capture/recheck and final artifact checksum generation. It writes all evidence below `artifact-output/acceptance/`.
+
 ## Acceptance policy
 
 - A source-level check is not a runtime PASS.
