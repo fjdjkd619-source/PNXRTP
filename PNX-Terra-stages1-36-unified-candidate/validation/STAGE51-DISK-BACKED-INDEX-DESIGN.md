@@ -52,6 +52,22 @@ The implementation must define and test a crash-safe sequence. Required properti
 
 Do not truncate WAL history based solely on a shard's presence or filename. Require a validated manifest and verified shard content/watermarks.
 
+## 5. Streaming checkpoint and journal history
+
+The current implementation also retains a global `events` list and materializes `List.copyOf(events)` for checkpoint snapshots. Moving only the lookup maps to disk would therefore leave a major heap-growth path unchanged.
+
+Stage 51 must address this explicitly:
+
+- Replace whole-history checkpoint snapshots with a streaming, bounded-buffer encoder/decoder and a versioned paged/sectioned checkpoint format.
+- Preserve the full sequence watermark independently of the retained event pages; sequence gaps created by compaction remain valid and must not be renumbered.
+- Keep checkpoint validation fail-closed while validating counts, lengths, checksums and ordering incrementally before making a new checkpoint authoritative.
+- Do not require loading every placement record or every shard into heap during startup. Recovery must stream through bounded buffers and load only the active partition/cache window.
+- Compaction must not build a full in-memory `Map<Object, JournalEvent>`. Use an external sort/merge or partition-local rewrite with bounded memory and deterministic output.
+- Define crash-safe publication for multi-file checkpoint generations: write all pages, force them, publish a checksummed manifest last, then advance the compaction marker/WAL boundary.
+- Retain compatibility with the current checkpoint reader and WAL v1–v4. Migration must be streaming and must not mutate the source checkpoint/WAL until the new generation is verified.
+
+The acceptance suite must include histories substantially larger than the configured heap budget and assert bounded peak resident memory during open, replay, checkpoint, compaction and rebuild.
+
 ## 5. Bounded resident cache
 
 - Cache only a configurable, bounded number of shard partitions and bounded decoded bytes.
