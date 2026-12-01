@@ -7,6 +7,7 @@ public final class PlacementJournalCompactionTest {
     public static void main(String[] args) throws Exception {
         compactsWalAndReplaysNewerEvents();
         removesAbandonedCompactionScratchOnOpen();
+        externalCompactorBoundsMergeFanInAndCleansIntermediateRuns();
         rebuildsDiskBackedPlacementRecordsFromWal();
         poisonsAfterDurableWalIndexPublishFailureAndRebuildsOnReopen();
         rebuildsDiskBackedAnchorIndexesFromWal();
@@ -36,6 +37,35 @@ public final class PlacementJournalCompactionTest {
                     "reopen did not remove abandoned compaction spool files");
             require(Files.isDirectory(scratch),
                     "journal scratch directory was not recreated after cleanup");
+        }
+    }
+
+    private static void externalCompactorBoundsMergeFanInAndCleansIntermediateRuns() throws Exception {
+        Path directory = Files.createTempDirectory("journal-external-compactor-bounded-merge");
+        Path scratch = directory.resolve("scratch");
+        Path output = directory.resolve("compacted.spool");
+        java.util.List<JournalEvent> events = new java.util.ArrayList<>(65_537);
+        for (int sequence = 65_537; sequence >= 1; sequence--) {
+            events.add(new JournalEvent.AnchorStarted(sequence,
+                    "world-" + sequence, new ChunkPos(sequence, -sequence)));
+        }
+        try (JournalEventSpool compacted = JournalEventExternalCompactor.compact(
+                events, scratch, output)) {
+            long[] previous = {0L};
+            int[] count = {0};
+            compacted.forEach(event -> {
+                long sequence = ((JournalEvent.AnchorStarted) event).sequence();
+                require(sequence > previous[0],
+                        "external compactor output sequence order is not strictly increasing");
+                previous[0] = sequence;
+                count[0]++;
+            });
+            require(count[0] == 65_537,
+                    "external compactor lost events across multi-pass run merging");
+        }
+        try (var files = Files.list(scratch)) {
+            require(files.findAny().isEmpty(),
+                    "external compactor left intermediate run files after successful completion");
         }
     }
 

@@ -71,11 +71,11 @@ final class JournalEventExternalCompactor {
         try (JournalEventSpool deduplicated = new JournalEventSpool(deduplicatedSpoolPath)) {
             buildRuns(source, scratchDirectory, identityRuns, IDENTITY_ORDER);
             List<Path> sortedIdentityRuns = collapseRuns(
-                    identityRuns, scratchDirectory, IDENTITY_ORDER);
+                    identityRuns, identityRuns, scratchDirectory, IDENTITY_ORDER);
             mergeDeduplicated(sortedIdentityRuns, deduplicated);
             buildSequenceRuns(deduplicated, scratchDirectory, sequenceRuns);
             List<Path> sortedSequenceRuns = collapseRuns(
-                    sequenceRuns, scratchDirectory, SEQUENCE_ORDER);
+                    sequenceRuns, sequenceRuns, scratchDirectory, SEQUENCE_ORDER);
             result = new JournalEventSpool(outputAbsolute);
             mergeRuns(sortedSequenceRuns, SEQUENCE_ORDER, result::append);
             return result;
@@ -166,8 +166,8 @@ final class JournalEventExternalCompactor {
      * Repeatedly merges small groups so the number of simultaneously decoded events is bounded.
      * Intermediate files remain scratch data and are removed by the caller's run cleanup.
      */
-    private static List<Path> collapseRuns(List<Path> initial, Path directory,
-                                           Comparator<JournalEvent> order) throws IOException {
+    private static List<Path> collapseRuns(List<Path> initial, List<Path> ownedRuns,
+                                           Path directory, Comparator<JournalEvent> order) throws IOException {
         List<Path> current = new ArrayList<>(initial);
         while (current.size() > MAX_MERGE_FAN_IN) {
             List<Path> next = new ArrayList<>((current.size() + MAX_MERGE_FAN_IN - 1)
@@ -180,6 +180,7 @@ final class JournalEventExternalCompactor {
                     continue;
                 }
                 Path merged = mergeSortedRunGroup(group, directory, order);
+                ownedRuns.add(merged);
                 next.add(merged);
                 for (Path old : group) Files.deleteIfExists(old);
             }
