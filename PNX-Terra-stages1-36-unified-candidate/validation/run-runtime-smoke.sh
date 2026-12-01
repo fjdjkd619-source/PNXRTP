@@ -18,12 +18,18 @@ SERVER_JAR=""
 ADAPTER_JAR=""
 CONFIG_PACK=""
 OUTPUT_DIR=""
+ACCEPTANCE_PLUGIN=""
+ACCEPTANCE_FIXTURES=""
+ACCEPTANCE_SEED=""
 while (($#)); do
   case "$1" in
     --server-jar) SERVER_JAR="${2:-}"; shift 2 ;;
     --adapter-jar) ADAPTER_JAR="${2:-}"; shift 2 ;;
     --config-pack) CONFIG_PACK="${2:-}"; shift 2 ;;
     --output) OUTPUT_DIR="${2:-}"; shift 2 ;;
+    --acceptance-plugin) ACCEPTANCE_PLUGIN="${2:-}"; shift 2 ;;
+    --acceptance-fixtures) ACCEPTANCE_FIXTURES="${2:-}"; shift 2 ;;
+    --acceptance-seed) ACCEPTANCE_SEED="${2:-}"; shift 2 ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -225,12 +231,26 @@ trap cleanup EXIT
 
 mkdir -p "$WORK/plugins" "$WORK/terra/packs/OVERWORLD"
 cp "$ADAPTER_JAR" "$WORK/plugins/PNX-Terra-1.0.0.jar"
+if [[ -n "$ACCEPTANCE_PLUGIN" || -n "$ACCEPTANCE_FIXTURES" || -n "$ACCEPTANCE_SEED" ]]; then
+  [[ -s "$ACCEPTANCE_PLUGIN" && -d "$ACCEPTANCE_FIXTURES" && -n "$ACCEPTANCE_SEED" ]] || {
+    echo "World-storage acceptance requires plugin, fixture directory and fixed seed together" >&2
+    exit 2
+  }
+  mkdir -p "$WORK/plugins/TerraRuntimeAcceptance/fixtures"
+  cp "$ACCEPTANCE_PLUGIN" "$WORK/plugins/TerraRuntimeAcceptance.jar"
+  cp -a "$ACCEPTANCE_FIXTURES/." "$WORK/plugins/TerraRuntimeAcceptance/fixtures/"
+fi
 cp -a "$CONFIG_PACK/." "$WORK/terra/packs/OVERWORLD/"
-bash "$ROOT/deployment/configure-terra-world.sh" --server-root "$WORK" --world world
+if [[ -n "$ACCEPTANCE_SEED" ]]; then
+  bash "$ROOT/deployment/configure-terra-world.sh" --server-root "$WORK" --world world --seed "$ACCEPTANCE_SEED"
+else
+  bash "$ROOT/deployment/configure-terra-world.sh" --server-root "$WORK" --world world
+fi
 (
   cd "$WORK"
   exec java -Xms512m -Xmx2g -Djava.awt.headless=true \
     -Dpnx.terra.smoke.generate-neighbors=true \
+    -Dpnx.terra.acceptance.seed="$ACCEPTANCE_SEED" \
     -jar "$SERVER_JAR" </dev/null
 ) >"$OUTPUT_DIR/server.log" 2>&1 &
 PID=$!
@@ -374,6 +394,34 @@ if grep -Eq '\[PNX-Terra\].*(ERROR|failed)|Terra population failed|Could not dur
   echo "PNX-Terra runtime error detected" >&2
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
   exit 1
+fi
+
+if [[ -n "$ACCEPTANCE_PLUGIN" ]]; then
+  acceptance_report="$WORK/plugins/TerraRuntimeAcceptance/evidence/runtime-acceptance.json"
+  acceptance_deadline=$((SECONDS + 300))
+  while [[ ! -s "$acceptance_report" ]] && (( SECONDS < acceptance_deadline )); do
+    if ! kill -0 "$PID" 2>/dev/null; then
+      echo "PNX exited before world-storage acceptance completed" >&2
+      tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
+      exit 1
+    fi
+    sleep 2
+  done
+  [[ -s "$acceptance_report" ]] || {
+    echo "Timed out waiting for world-storage acceptance report" >&2
+    tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
+    exit 1
+  }
+  python3 - "$acceptance_report" "$ACCEPTANCE_SEED" <<'PY'
+import json, sys
+from pathlib import Path
+report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+if report.get("result") != "PASS":
+    raise SystemExit("world-storage acceptance plugin reported FAIL")
+if int(report.get("seed", -1)) != int(sys.argv[2]):
+    raise SystemExit("world-storage acceptance used an unexpected seed")
+PY
+  cp "$acceptance_report" "$OUTPUT_DIR/runtime-acceptance.json"
 fi
 
 generation_diagnostic_count="$( (grep -F "[PNX-Terra] Generation diagnostic " "$OUTPUT_DIR/server.log" || true) | wc -l | tr -d ' ')"
