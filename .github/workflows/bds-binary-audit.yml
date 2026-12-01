@@ -49,12 +49,22 @@ jobs:
         id: ghidra
         if: success()
         shell: bash
+        env:
+          GITHUB_TOKEN: \${{ github.token }}
         run: |
           set -euo pipefail
-          URL="$(curl -fsSL https://api.github.com/repos/NationalSecurityAgency/ghidra/releases/latest \
-            | jq -r '.assets[] | select(.name | test("^ghidra_.*_PUBLIC_.*\\.zip$")) | .browser_download_url' \
+          RELEASE_JSON="$(curl -fsSL --retry 3 \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/NationalSecurityAgency/ghidra/releases/latest)"
+          URL="$(printf '%s' "$RELEASE_JSON" \
+            | jq -r '.assets[]? | select(.name | test("^ghidra_.*_PUBLIC_.*\\.zip$")) | .browser_download_url' \
             | head -n 1)"
-          test -n "$URL"
+          if [[ -z "$URL" ]]; then
+            echo "No public Ghidra ZIP asset found in latest release."
+            printf '%s' "$RELEASE_JSON" | jq -r '.tag_name, (.assets[]?.name)'
+            exit 1
+          fi
           mkdir -p "$RUNNER_TEMP/ghidra"
           curl -fL --retry 3 "$URL" -o "$RUNNER_TEMP/ghidra/ghidra.zip"
           unzip -q "$RUNNER_TEMP/ghidra/ghidra.zip" -d "$RUNNER_TEMP/ghidra"
