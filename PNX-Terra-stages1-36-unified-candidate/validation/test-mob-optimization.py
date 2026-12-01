@@ -27,6 +27,7 @@ def main() -> None:
     chunk = (root / "src/main/java/org/powernukkitx/level/format/Chunk.java").read_text(encoding="utf-8")
     behavior_group = (root / "src/main/java/org/powernukkitx/entity/ai/behaviorgroup/BehaviorGroup.java").read_text(encoding="utf-8")
     route_task = (root / "src/main/java/org/powernukkitx/entity/ai/route/RouteFindingManager.java").read_text(encoding="utf-8")
+    move_target = (root / "src/main/java/org/powernukkitx/entity/ai/executor/MoveToTargetExecutor.java").read_text(encoding="utf-8")
 
     # Villager lifecycle: profession is restored before the default trade state is derived.
     profession_load = villager.index('setProfession(nbtMap.getInt("profession"), false);')
@@ -65,8 +66,10 @@ def main() -> None:
     require(route_task, "Entity pathfinding task failed", "pathfinder failure diagnostic")
     require(route_task, "finally {\n                setFinished(true);", "pathfinder completion on failure")
     require(behavior_group, "routeFindingTask = null;\n            routeResultReady = false;\n            setForceUpdateRoute(true);", "failed path retry")
+    require(move_target, "if (oldTarget == null || !oldTarget.equals(floor))", "repath only after target changes")
+    forbid(move_target, "if (oldTarget == null || oldTarget.equals(floor))", "repeated path recalculation for unchanged target")
     print("PNX_MOB_OPTIMIZATION_VALIDATION=PASS")
-    print("villager lifecycle/trades, shared spawn cap, herd bound, AI diagnostics, thread-safe route handoff and failed-path recovery verified")
+    print("villager lifecycle/trades, shared spawn cap, herd bound, AI diagnostics, thread-safe route handoff and failed-path recovery and target-change-only repathing verified")
 
 
 if __name__ == "__main__":
