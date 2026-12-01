@@ -268,6 +268,18 @@ def main() -> None:
         )
     ])
 
+    move_target = "src/main/java/org/powernukkitx/entity/ai/executor/MoveToTargetExecutor.java"
+    edit(root, move_target, [
+        (
+            """        if (oldTarget == null || oldTarget.equals(floor))
+            entity.getBehaviorGroup().setForceUpdateRoute(true);""",
+            """        // Recalculate only when the target block changes; the previous equality
+        // check forced repeated path searches while following a stationary target.
+        if (oldTarget == null || !oldTarget.equals(floor))
+            entity.getBehaviorGroup().setForceUpdateRoute(true);"""
+        )
+    ])
+
     route_task = "src/main/java/org/powernukkitx/entity/ai/route/RouteFindingManager.java"
     edit(root, route_task, [
         (
@@ -504,6 +516,10 @@ def main() -> None:
             "Entity pathfinding task failed",
             "finally {",
             "onFinish.onFinish(this);",
+        ],
+        move_target: [
+            "if (oldTarget == null || !oldTarget.equals(floor))",
+            "Recalculate only when the target block changes",
         ],
     }
     for relative, expected in checks.items():
