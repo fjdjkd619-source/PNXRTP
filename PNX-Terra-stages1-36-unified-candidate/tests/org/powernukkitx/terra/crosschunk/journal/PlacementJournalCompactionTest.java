@@ -7,6 +7,7 @@ public final class PlacementJournalCompactionTest {
     public static void main(String[] args) throws Exception {
         compactsWalAndReplaysNewerEvents();
         rebuildsDiskBackedPlacementRecordsFromWal();
+        poisonsAfterDurableWalIndexPublishFailureAndRebuildsOnReopen();
         rebuildsDiskBackedAnchorIndexesFromWal();
         rebuildsDiskBackedAppliedChunkIndexesFromWal();
         compactionCheckpointsCompactedHistoryBeforePostCheckpointAppend();
@@ -80,6 +81,34 @@ public final class PlacementJournalCompactionTest {
                             "minecraft:dirt".getBytes(java.nio.charset.StandardCharsets.UTF_8))),
                     java.util.List.of(), java.util.List.of(), java.util.List.of(spawn));
             expectIOException(() -> restored.appendPlacement(conflicting));
+        }
+    }
+
+    private static void poisonsAfterDurableWalIndexPublishFailureAndRebuildsOnReopen() throws Exception {
+        Path directory = Files.createTempDirectory("journal-durable-wal-index-publish-failure");
+        Path wal = directory.resolve("world.wal");
+        Path indexRoot = directory.resolve("world.wal.indexes");
+        ChunkPos target = new ChunkPos(2, -3);
+        PlacementKey key = new PlacementKey("world", 91L, new ChunkPos(0, 0),
+                "fault-injection", "index-publish-failure", 32, 64, -48, 0, 1L);
+        PlacementRecord expected = new PlacementRecord(key,
+                java.util.List.of(new BlockWrite(32, 64, -48, 0,
+                        "minecraft:stone".getBytes(java.nio.charset.StandardCharsets.UTF_8))),
+                java.util.List.of(), java.util.List.of(), java.util.List.of());
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            // Prevent creation of the placements family directory. The WAL frame and
+            // event spool are written first; the derived-index publication then fails.
+            Files.writeString(indexRoot.resolve("placements"), "not-a-directory");
+            expectIOException(() -> journal.appendPlacement(expected));
+            require(Files.size(wal) > 0L,
+                    "index publication failure happened before the authoritative WAL was durable");
+            expectIOException(() -> journal.appendPlacement(expected));
+        }
+        try (PlacementJournal restored = new PlacementJournal(wal)) {
+            require(restored.placementsFor(target).size() == 1,
+                    "reopen did not rebuild the failed derived placement index from durable WAL");
+            require(restored.appendPlacement(expected) == 1L,
+                    "recovered placement did not preserve its original sequence");
         }
     }
 

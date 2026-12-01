@@ -15,6 +15,7 @@ public final class JournalShardedIndexTest {
 
     public static void run() throws Exception {
         roundTripsAndUpdatesPartitionedEntries();
+        removesAbandonedTemporaryFilesOnOpen();
         rejectsCorruptShardWithoutReturningPartialValues();
     }
 
@@ -46,6 +47,25 @@ public final class JournalShardedIndexTest {
         try (var paths = Files.walk(directory)) {
             require(paths.noneMatch(path -> path.getFileName().toString().endsWith(".tmp")),
                     "sharded index left a temporary publication file");
+        }
+    }
+
+    private static void removesAbandonedTemporaryFilesOnOpen() throws Exception {
+        Path directory = Files.createTempDirectory("journal-sharded-index-stale-temp");
+        Path shardDirectory = directory.resolve("placements/0a");
+        Files.createDirectories(shardDirectory);
+        Path abandoned = shardDirectory.resolve("0b.idx-crash-residue.tmp");
+        Path unrelated = directory.resolve("keep.tmp");
+        Files.writeString(abandoned, "unpublished shard bytes");
+        Files.writeString(unrelated, "not a shard publication temp");
+        try (JournalShardedIndex index = new JournalShardedIndex(directory)) {
+            require(!Files.exists(abandoned),
+                    "sharded index did not remove an abandoned atomic-publication temp file");
+            require(Files.exists(unrelated),
+                    "sharded index removed a file that is not a shard publication temp");
+            index.put("placements", "stable-id", bytes("recovered"));
+            require(text(index.get("placements", "stable-id")).equals("recovered"),
+                    "sharded index was unusable after stale-temp cleanup");
         }
     }
 

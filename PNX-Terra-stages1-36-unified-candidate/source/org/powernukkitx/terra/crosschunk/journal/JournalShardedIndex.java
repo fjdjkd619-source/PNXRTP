@@ -52,6 +52,7 @@ final class JournalShardedIndex implements AutoCloseable {
     JournalShardedIndex(Path root) throws IOException {
         this.root = Objects.requireNonNull(root, "root").toAbsolutePath().normalize();
         Files.createDirectories(this.root);
+        removeAbandonedTemporaryFiles(this.root);
         totalBytes = measureBytes(this.root);
         if (totalBytes > MAX_TOTAL_BYTES)
             throw new IOException("Journal shard index exceeds total disk quota");
@@ -316,6 +317,22 @@ final class JournalShardedIndex implements AutoCloseable {
                     .decode(ByteBuffer.wrap(bytes)).toString();
         } catch (CharacterCodingException malformed) {
             throw new IOException("Invalid UTF-8 key in journal shard", malformed);
+        }
+    }
+
+    /**
+     * Atomic shard publication writes temporary siblings ending in .tmp. A process crash
+     * before the atomic rename can leave these unpublished files behind. They are never
+     * authoritative and must be removed before disk-quota accounting on reopen.
+     */
+    private static void removeAbandonedTemporaryFiles(Path root) throws IOException {
+        try (var paths = Files.walk(root)) {
+            for (Path temporary : paths
+                    .filter(path -> Files.isRegularFile(path, java.nio.file.LinkOption.NOFOLLOW_LINKS))
+                    .filter(path -> path.getFileName().toString().matches("[0-9a-f]{2}\\.idx.*\\.tmp"))
+                    .toList()) {
+                Files.deleteIfExists(temporary);
+            }
         }
     }
 
