@@ -4118,12 +4118,12 @@
 - Size: 265,503,224
 - SHA-256: dba89ef48dfd54b26ecaaff2554bfb0f06008a37a1645285c42d2fd62f409887
 - Format: ELF
-- ELF readelf metadata saved.
+- ELF metadata saved; dynamic symbols: 0 defined, 389 undefined.
 
 ## PDB files
 
 ## Targeted strings
-### bedrock_server: 935071 strings, 26871 relevant matches
+### bedrock_server: 935071 strings, 26842 relevant matches
 - The instant upper bound temporal weight factor must be in (0, 1]
 - /mnt/vss/_work/1/s/vcpkg/git/vcpkg/buildtrees/webrtc/src/webrtc-build/webrtc/p2p/base/transport_description_factory.cc
 - DTLS-SRTP enabled; sending DTLS identity request (key type: 
@@ -4353,7 +4353,6 @@
 - secondSpawnChance
 - const char *entt::internal::pretty_function() [Type = SharedTypes::v1_26_50::ActorDefinitionEventSubcomponentDefinition]
 - despawn_from_inactivity
-- trading/weapon_smith_trades.json
 - [type: {}; validStart: {:d}; addedActor: {:d}; motionHint: {:d}; timestamp: {} (adj? : {:d}); pos: [{}]; rot: [{:f}, {:f}]; yheadrot: {:.2f}; onground: {:d}]
 - spawn_filter
 - If true, the entity will teleport randomly
@@ -4876,7 +4875,6 @@
 - mobVariant
 - never_despawn
 - trading/economy_trades/fletcher_trades.json
-- trading/economy_trades/weapon_smith_trades.json
 - A block node contains the 'block' as a string or as a node with the fields 'name' and 'states', an event to fire when the actor enters the block, and an event to fire when the actor exits the block.
 - spawn_offset
 - gameTest.assert.didNotExpectEntityInstance
@@ -4943,7 +4941,6 @@
 - const char *entt::internal::pretty_function() [Type = Scripting::RestrictedExecClosure<void (Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptActorTamedBeforeEvent>)>]
 - Error loading Actor Properties
 - Error loading Actor Alias %s, property %s has unsupported type
-- Returns the number of ticks elapsed since the user last hit something while using a kinetic weapon. Returns -1.0 if no kinetic weapon is being used or if nothing has been hit yet. Hits that occur while the user is unloaded are not counted.
 - Returns the entity's mark variant
 - Returns the X eye rotation of the entity if it makes sense, else it returns 0.0.
 - Returns 1.0 if the entity is playing dead, else it returns 0.0.
@@ -4970,7 +4967,6 @@
 - warped_fungus_on_a_stick
 - ItemUseInventoryTransaction::handle - InventoryTransactionError::SourceItemMismatch - selectedSlot = 
 - Returns true when the designated equipment location for the subject entity is completely empty.
-- Returns true when the subject entity is holding a ranged weapon like a bow or crossbow.
 - Returns true if the subject entity is visible.
 - spawn_large
 - virtual void Level::tick()
@@ -5124,15 +5120,24 @@
 - const char *entt::internal::pretty_function() [Type = Scripting::WeakTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptPlayerSpawnAfterEvent, Scripting::Privilege::Default>>]
 - const char *entt::internal::pretty_function() [Type = Scripting::StrongTypedObjectHandle<ScriptModuleMinecraft::ScriptFilteredEventSignal<ScriptModuleMinecraft::ScriptActorHurtBeforeEvent, Scripting::Privilege::RestrictedExecAllowed, ScriptModuleMinecraft::Eve
 - ERROR: Invalid entity identifier '%s', can only use minecraft: if overriding existing entities
+- minecraft:behavior.is_tamed
+- query.invulnerable_ticks
+- Returns 1.0 if the entity is on fire, else it returns 0.0.
+- Returns the rotation of the bed the player is sleeping on.
 - Full strings output is in the audit artifact.
 
 ## Disassembly
-- bedrock_server: GNU objdump output captured (1727466954 chars).
+- bedrock_server: GNU objdump disassembly captured (325317 chars).
 
 ## Limits
 - Static metadata, strings and disassembly are leads, not proof of AI/trade semantics.
 - A PDB is valid only when its GUID and Age match the executable RSDS record.
 - Function decompilation and runtime behavior require Ghidra/IDA and controlled BDS tests.
+
+## Runtime startup and villager-spawn smoke test
+PARTIAL: BDS started; villager summon commands were submitted but the entity count was not confirmed.
+The server was bound to loopback in an isolated runner; two villager summon commands and a ticking-area command were submitted. This is not a player trade-UI test.
+Full console output is attached as runtime-smoke.log.
 
 ## Ghidra analysis
 Ghidra did not complete for an executable in this run. Inspect workflow logs and static outputs; no decompilation is claimed.
