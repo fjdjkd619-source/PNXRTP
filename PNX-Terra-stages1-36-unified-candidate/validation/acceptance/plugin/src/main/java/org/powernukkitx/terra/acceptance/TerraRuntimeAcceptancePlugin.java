@@ -204,7 +204,7 @@ public final class TerraRuntimeAcceptancePlugin extends PluginBase {
 
     private static List<Write> readFixture(Path file) throws IOException {
         if (!Files.isRegularFile(file)) throw new IOException("Missing structure fixture: " + file);
-        List<Write> result = new ArrayList<>();
+        Map<String, Write> finalWrites = new LinkedHashMap<>();
         int lineNo = 0;
         for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
             lineNo++;
@@ -219,9 +219,9 @@ public final class TerraRuntimeAcceptancePlugin extends PluginBase {
             int y = Integer.parseInt(matcher.group(2));
             int z = Integer.parseInt(matcher.group(3));
             String stateText = matcher.group(4).replace("\\\"", "\"").replace("\\\\", "\\");
-            result.add(new Write(x, y, z, decodeState(stateText)));
+            finalWrites.put(x + "," + y + "," + z, new Write(x, y, z, decodeState(stateText)));
         }
-        return result;
+        return new ArrayList<>(finalWrites.values());
     }
 
     private static BlockState decodeState(String text) throws IOException {
