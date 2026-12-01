@@ -77,7 +77,7 @@ install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalCheckp
 # Stage 51 adds these disk-backed journal implementations. They are canonical
 # candidate sources and must be overlaid alongside PlacementJournal; otherwise
 # the pinned adapter compiles references to classes that are absent upstream.
-for journal_class in JournalEventSpool.java JournalShardedIndex.java; do
+for journal_class in JournalEventSpool.java JournalShardedIndex.java JournalEventExternalCompactor.java; do
   install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/$journal_class" \
     "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/$journal_class"
 done
@@ -85,6 +85,8 @@ cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.ja
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalEventExternalCompactor.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalEventExternalCompactor.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java" \
