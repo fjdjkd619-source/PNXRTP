@@ -138,10 +138,13 @@ public final class TerraRuntimeAcceptancePlugin extends PluginBase {
             }
 
             List<BiomeSample> biomeSamples = new ArrayList<>();
-            long firstChunkKey = touchedChunks.iterator().next();
-            IChunk biomeChunk = chunks.get(firstChunkKey);
-            int biomeChunkX = (int) (firstChunkKey >> 32);
-            int biomeChunkZ = (int) firstChunkKey;
+            IChunk biomeChunk = level.getOrGenerateChunk(0, 0);
+            if (biomeChunk == null) throw new IOException("Could not load generated biome fixture chunk 0,0");
+            long biomeChunkKey = chunkKey(0, 0);
+            touchedChunks.add(biomeChunkKey);
+            chunks.put(biomeChunkKey, biomeChunk);
+            int biomeChunkX = 0;
+            int biomeChunkZ = 0;
             int[][] samplePoints = {{2, 32, 2}, {7, 80, 7}, {12, 128, 12}};
             for (int[] point : samplePoints) {
                 int biomeId = biomeChunk.getBiomeId(point[0], point[1], point[2]);
