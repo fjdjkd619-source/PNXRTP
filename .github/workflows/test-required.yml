@@ -144,6 +144,24 @@ jobs:
           python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/test-mob-optimization.py \
             --pnx-root "$GITHUB_WORKSPACE/pnx"
 
+      - name: Apply pinned PNX Camera API compatibility migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          PNX_PROTOCOL_COMPAT_COMMIT="ff86b15d18e3699459c7913eb1ebec16521b7ad0"
+          git -C "$GITHUB_WORKSPACE/pnx" fetch --no-tags origin "$PNX_PROTOCOL_COMPAT_COMMIT"
+          git -C "$GITHUB_WORKSPACE/pnx" checkout "$PNX_PROTOCOL_COMPAT_COMMIT" -- \
+            gradle/libs.versions.toml \
+            src/main/java/org/powernukkitx/camera/CameraProgressKeyFrame.java \
+            src/main/java/org/powernukkitx/camera/CameraRotationKeyFrame.java \
+            src/main/java/org/powernukkitx/camera/PlayerCamera.java \
+            src/main/java/org/powernukkitx/command/defaults/CameraCommand.java \
+            src/test/java/org/powernukkitx/utils/DefaultCameraPresetsTest.java
+          grep -Fq 'bedrock-protocol                                = "3.0.0.Beta8-SNAPSHOT"' "$GITHUB_WORKSPACE/pnx/gradle/libs.versions.toml"
+          ! grep -R -nE 'import org\.cloudburstmc\.protocol\.bedrock\.data\.camera\.(Camera(Set|Spline|Fade)Instruction|EasingType)' \
+            "$GITHUB_WORKSPACE/pnx/src/main/java/org/powernukkitx/camera" \
+            "$GITHUB_WORKSPACE/pnx/src/main/java/org/powernukkitx/command/defaults/CameraCommand.java"
+
       - name: Run targeted villager trade regression test
         working-directory: pnx
         run: |
