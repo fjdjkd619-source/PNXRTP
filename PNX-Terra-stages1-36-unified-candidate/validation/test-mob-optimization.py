@@ -68,7 +68,7 @@ def main() -> None:
     require(route_task, "private volatile RuntimeException failure;", "pathfinder failure publication")
     require(route_task, "Entity pathfinding task failed", "pathfinder failure diagnostic")
     require(route_task, "finally {\n                setFinished(true);", "pathfinder completion on failure")
-    require(behavior_group, "routeFindingTask = null;\n            routeResultReady = false;\n            setForceUpdateRoute(true);", "failed path retry")
+    require(behavior_group, "routeFindingTask = null;\n            routeResultReady = false;\n            routeRetryAfterTick = Server.getInstance().getNextTick() + 20;\n            setForceUpdateRoute(true);", "failed path retry with cooldown")
     require(move_target, "if (oldTarget == null || !oldTarget.equals(floor))", "repath only after target changes")
     forbid(move_target, "if (oldTarget == null || oldTarget.equals(floor))", "repeated path recalculation for unchanged target")
     print("PNX_MOB_OPTIMIZATION_VALIDATION=PASS")
