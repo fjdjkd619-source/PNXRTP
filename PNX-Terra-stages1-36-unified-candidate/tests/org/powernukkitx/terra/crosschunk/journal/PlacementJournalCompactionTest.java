@@ -8,6 +8,7 @@ public final class PlacementJournalCompactionTest {
         compactsWalAndReplaysNewerEvents();
         rebuildsDiskBackedPlacementRecordsFromWal();
         rebuildsDiskBackedAnchorIndexesFromWal();
+        rebuildsDiskBackedAppliedChunkIndexesFromWal();
         compactionCheckpointsCompactedHistoryBeforePostCheckpointAppend();
         finishesCompactionInterruptedAfterMarkerPublication();
         replaysEventsAppendedAfterStandaloneCheckpoint();
@@ -124,6 +125,34 @@ public final class PlacementJournalCompactionTest {
             require(restored.stats().startedAnchorCount() == 2
                             && restored.stats().completedAnchorCount() == 1,
                     "anchor stats do not reflect disk-backed indexes");
+        }
+    }
+
+    private static void rebuildsDiskBackedAppliedChunkIndexesFromWal() throws Exception {
+        Path directory = Files.createTempDirectory("journal-applied-chunk-shard-rebuild");
+        Path wal = directory.resolve("world.wal");
+        Path indexRoot = directory.resolve("world.wal.indexes");
+        ChunkPos target = new ChunkPos(-12, 19);
+        String digest = PlacementDigest.compute(java.util.List.of(), target);
+        long sequence;
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            sequence = journal.appendChunkApplied("world", target, digest);
+            require(journal.isChunkApplied("world", target, digest),
+                    "applied-chunk digest was not visible after durable append");
+            require(journal.stats().appliedChunkCount() == 1,
+                    "applied-chunk stats do not reflect the disk-backed index");
+        }
+        corruptFirstShard(indexRoot.resolve("applied-chunks"), "applied-chunk");
+        try (PlacementJournal restored = new PlacementJournal(wal)) {
+            require(restored.isChunkApplied("world", target, digest),
+                    "WAL recovery did not rebuild the applied-chunk digest index");
+            require(restored.appendChunkApplied("world", target, digest) == sequence,
+                    "recovered applied-chunk sequence changed on idempotent append");
+            require(restored.stats().appliedChunkCount() == 1,
+                    "recovered applied-chunk count is incorrect");
+            String differentDigest = "f".repeat(64);
+            require(!restored.isChunkApplied("world", target, differentDigest),
+                    "applied-chunk lookup accepted a different digest");
         }
     }
 
