@@ -12,9 +12,9 @@ class VillagerTradeRegressionTest {
     @Test
     void twoInputRecipeStoresSecondInputCountSeparately() {
         CompoundTag recipe = TradeRecipeBuildUtils.of(
-                Item.get("minecraft:emerald", 0, 7),
-                Item.get("minecraft:book", 0, 3),
-                Item.get("minecraft:enchanted_book", 0, 1)
+                item("minecraft:emerald", 7),
+                item("minecraft:book", 3),
+                item("minecraft:enchanted_book", 1)
         ).build();
 
         assertEquals(7, recipe.getInt("buyCountA"));
@@ -26,8 +26,8 @@ class VillagerTradeRegressionTest {
     @Test
     void oneInputRecipeKeepsSecondInputEmpty() {
         CompoundTag recipe = TradeRecipeBuildUtils.of(
-                Item.get("minecraft:emerald", 0, 4),
-                Item.get("minecraft:bread", 0, 2)
+                item("minecraft:emerald", 4),
+                item("minecraft:bread", 2)
         ).build();
 
         assertEquals(4, recipe.getInt("buyCountA"));
@@ -35,14 +35,18 @@ class VillagerTradeRegressionTest {
         assertFalse(recipe.contains("buyB"));
     }
 
+    private static Item item(String id, int count) {
+        return new Item(id, 0, count, null, false);
+    }
+
     @Test
     void recipesAreRegisteredByTheirUniqueNetIds() {
         CompoundTag first = TradeRecipeBuildUtils.of(
-                Item.get("minecraft:emerald", 0, 1),
-                Item.get("minecraft:bread", 0, 1)
+                item("minecraft:emerald", 1),
+                item("minecraft:bread", 1)
         ).build();
         CompoundTag second = TradeRecipeBuildUtils.of(
-                Item.get("minecraft:emerald", 0, 2),
+                item("minecraft:emerald", 2),
                 Item.get("minecraft:bread", 0, 1)
         ).build();
 
