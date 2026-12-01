@@ -82,8 +82,10 @@ public final class TerraRuntimeAcceptancePlugin extends PluginBase {
                 int slotChunkZ = 128;
                 int boundaryX = slotChunkX * 16 + 16;
                 int boundaryZ = slotChunkZ * 16 + 16;
-                int originX = boundaryX - Math.floorDiv(minX + maxX, 2);
-                int originZ = boundaryZ - Math.floorDiv(minZ + maxZ, 2);
+                int xLeft = findAdjacentBoundaryCoordinate(local, true);
+                int zLow = findAdjacentBoundaryCoordinate(local, false);
+                int originX = boundaryX - 1 - xLeft;
+                int originZ = boundaryZ - 1 - zLow;
                 int originY = name.contains("floating_island") ? 180
                     : name.contains("underground") ? 12
                     : name.contains("ancient_city") ? 36 : 80;
@@ -113,6 +115,8 @@ public final class TerraRuntimeAcceptancePlugin extends PluginBase {
                 row.put("relative_bounds", List.of(minX, local.stream().mapToInt(Write::y).min().orElseThrow(),
                     minZ, maxX, local.stream().mapToInt(Write::y).max().orElseThrow(), maxZ));
                 row.put("world_origin", List.of(originX, originY, originZ));
+                row.put("x_15_16_boundary", boundaryX);
+                row.put("z_15_16_boundary", boundaryZ);
                 row.put("chunk_bounds", List.of(minChunkX, minChunkZ, maxChunkX, maxChunkZ));
                 structureResults.put(name, row);
                 structureIndex++;
@@ -223,6 +227,21 @@ public final class TerraRuntimeAcceptancePlugin extends PluginBase {
             finalWrites.put(x + "," + y + "," + z, new Write(x, y, z, decodeState(stateText)));
         }
         return new ArrayList<>(finalWrites.values());
+    }
+
+    private static int findAdjacentBoundaryCoordinate(List<Write> writes, boolean xAxis) throws IOException {
+        Map<Integer, Set<Integer>> valuesByRow = new HashMap<>();
+        for (Write write : writes) {
+            int row = xAxis ? write.z() : write.x();
+            int coordinate = xAxis ? write.x() : write.z();
+            valuesByRow.computeIfAbsent(row, ignored -> new java.util.HashSet<>()).add(coordinate);
+        }
+        for (Set<Integer> coordinates : valuesByRow.values()) {
+            for (int coordinate : coordinates) {
+                if (coordinates.contains(coordinate + 1)) return coordinate;
+            }
+        }
+        throw new IOException("Fixture has no adjacent block pair across " + (xAxis ? "X" : "Z") + " boundary");
     }
 
     private static BlockState decodeState(String text) throws IOException {
