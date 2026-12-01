@@ -187,6 +187,10 @@ public final class JournalCheckpointTest {
             java.util.ArrayList<JournalEvent> replayed = new java.util.ArrayList<>();
             spool.forEach(replayed::add);
             require(expected.equals(replayed), "event spool replay changed event sequence/content");
+            byte[] damaged = Files.readAllBytes(spoolPath);
+            damaged[4] ^= 0x01;
+            Files.write(spoolPath, damaged);
+            expectIOException(() -> spool.forEach(ignored -> { }));
         }
         require(!Files.exists(spoolPath), "event spool temporary file was not deleted");
     }
