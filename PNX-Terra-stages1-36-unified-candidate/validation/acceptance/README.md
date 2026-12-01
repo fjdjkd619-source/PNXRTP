@@ -32,7 +32,7 @@ The plugin:
 - reads the exact `.tesf` block records for floating island, castle keep, ancient city and underground catacombs;
 - preserves last-write-wins semantics for repeated coordinates;
 - chooses real adjacent block pairs so writes cross X=15/16 and Z=15/16;
-- decodes block states through the adapter's PNX block-state codec;
+- decodes block states through the pinned PNX block registry/property API;
 - saves chunks, unloads them, requires new chunk instances after reopen, and compares encoded block states;
 - samples biome IDs from a generated chunk, saves/unloads/reopens it, and compares the actual IDs.
 
