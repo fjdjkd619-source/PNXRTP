@@ -216,7 +216,7 @@ jobs:
             bds-audit/*.readelf.txt
             bds-audit/*.dynamic-*.txt
             bds-audit/*.disasm.txt
-            bds-audit/ghidra/**
+            bds-audit/ghidra/*/ghidra-summary.txt
             bds-audit/runtime-smoke.log
             bds-audit/runtime-smoke-status.txt
             bds-audit/runtime-file-access-summary.txt
