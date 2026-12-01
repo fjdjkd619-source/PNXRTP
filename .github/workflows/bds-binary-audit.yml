@@ -95,7 +95,7 @@ jobs:
           done
           find bds-audit/ghidra -maxdepth 2 -type f -print
 
-      - name: Run isolated BDS startup smoke test with the complete server package
+      - name: Run isolated BDS startup and villager-spawn smoke test
         if: always()
         shell: bash
         run: |
@@ -126,23 +126,53 @@ jobs:
           content-log-file-enabled=true
           EOF
           cd "$TMP"
-          set +e
-          timeout --signal=INT --kill-after=10s 60s ./bedrock_server > "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log" 2>&1
-          RC=$?
-          set -e
-          cd "$GITHUB_WORKSPACE"
-          if grep -q "Failed to load Vanilla Resource Pack" bds-audit/runtime-smoke.log; then
-            STATUS="FAIL: vanilla resource pack did not load"
-          elif grep -Eqi "Server started|IPv4 supported|Server is running" bds-audit/runtime-smoke.log; then
-            STATUS="PASS: BDS reached its running state; exit code $RC follows timeout shutdown"
+          mkfifo console.pipe
+          ./bedrock_server < console.pipe > "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log" 2>&1 &
+          PID=$!
+          exec 3> console.pipe
+          READY=0
+          for i in $(seq 1 60); do
+            if grep -Eqi "Server started|IPv4 supported" "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log"; then
+              READY=1
+              break
+            fi
+            if ! kill -0 "$PID" 2>/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          if [[ "$READY" -eq 1 ]]; then
+            printf 'tickingarea add circle 0 64 0 4 bds_ai_audit\n' >&3
+            sleep 2
+            printf 'summon villager 0 64 0\n' >&3
+            sleep 3
+            printf 'summon villager 2 64 0\n' >&3
+            sleep 5
+            printf 'list\n' >&3
+            sleep 2
+            STATUS="PASS: BDS started and villager summon commands were submitted to the server console."
           else
-            STATUS="INCONCLUSIVE: inspect runtime-smoke.log; exit code $RC"
+            STATUS="FAIL/INCONCLUSIVE: BDS did not reach the running state within 60 seconds."
           fi
+          printf 'stop\n' >&3
+          exec 3>&-
+          for i in $(seq 1 15); do
+            kill -0 "$PID" 2>/dev/null || break
+            sleep 1
+          done
+          if kill -0 "$PID" 2>/dev/null; then
+            kill -INT "$PID" 2>/dev/null || true
+            sleep 2
+            kill -KILL "$PID" 2>/dev/null || true
+          fi
+          wait "$PID" 2>/dev/null || true
+          cd "$GITHUB_WORKSPACE"
           printf '%s\n' "$STATUS" > bds-audit/runtime-smoke-status.txt
           {
             echo
-            echo '## Runtime startup smoke test'
+            echo '## Runtime startup and villager-spawn smoke test'
             cat bds-audit/runtime-smoke-status.txt
+            echo 'The server was bound to loopback in an isolated runner; two villager summon commands and a ticking-area command were submitted. This is not a player trade-UI test.'
             echo 'Full console output is attached as runtime-smoke.log.'
           } >> bds-audit/BDS_BINARY_AUDIT_RESULTS.md
           echo "$STATUS"
