@@ -51,7 +51,6 @@ public final class PlacementJournal implements AutoCloseable {
     private int startedAnchorCount;
     private int completedAnchorCount;
     private int appliedChunkCount;
-    private final Map<String, Long> placementSequences = new HashMap<>();
     private long nextSequence = 1;
     private long retainedPlacementBytes;
     private long retainedTargetIndexEntries;
@@ -118,7 +117,6 @@ public final class PlacementJournal implements AutoCloseable {
             appendToHistory(new JournalEvent.PlacementCommitted(sequence, record));
             appendToPlacementStore(id, payload);
             placementCount++;
-            placementSequences.put(id, sequence);
             retainedPlacementBytes += payload.length;
             try {
                 publishEntitySpawnOwners(id, record);
@@ -916,7 +914,6 @@ public final class PlacementJournal implements AutoCloseable {
                 publishEntitySpawnOwners(id, p.record());
                 indexPlacement(p.record());
             }
-            placementSequences.putIfAbsent(id, p.sequence());
         } else if (event instanceof JournalEvent.AnchorStarted a) {
             int identityBytes = worldKeyBytes(a.worldKey());
             AnchorId id = new AnchorId(a.worldKey(), a.anchor());
@@ -1136,7 +1133,20 @@ public final class PlacementJournal implements AutoCloseable {
         if(e instanceof JournalEvent.AnchorCompleted a)return a.sequence();
         return ((JournalEvent.ChunkApplied)e).sequence();
     }
-    private long sequenceOfPlacement(String id){return requiredSequence(placementSequences.get(id), "placement", id);}
+    private long sequenceOfPlacement(String id) throws IOException {
+        byte[] encoded = placementStore.get("placements", id);
+        if (encoded == null)
+            throw new IOException("Missing disk-backed placement sequence: " + id);
+        JournalEvent event = decode(encoded);
+        if (!(event instanceof JournalEvent.PlacementCommitted committed)
+                || !committed.record().key().stableId().equals(id)) {
+            throw new IOException("Disk-backed placement sequence identity mismatch: " + id);
+        }
+        long sequence = committed.sequence();
+        if (sequence <= 0)
+            throw new IOException("Invalid disk-backed placement sequence for " + id + ": " + sequence);
+        return sequence;
+    }
     private long sequenceOfAnchor(AnchorId id) {
         try { return requiredSequence(readAnchorSequence("completed-anchors", id), "completed anchor", id); }
         catch (IOException failure) { throw new IllegalStateException("Could not read completed-anchor sequence", failure); }
