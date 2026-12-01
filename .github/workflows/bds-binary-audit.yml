@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: r16-bds-binary-audit
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   audit:
