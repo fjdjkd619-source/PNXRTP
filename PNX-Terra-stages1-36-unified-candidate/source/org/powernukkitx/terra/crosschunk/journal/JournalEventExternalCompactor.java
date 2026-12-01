@@ -120,9 +120,12 @@ final class JournalEventExternalCompactor {
         buffer.sort(order);
         Path run = Files.createTempFile(directory, "pnx-run-", ".bin");
         boolean published = false;
-        try (DataOutputStream output = new DataOutputStream(new BufferedOutputStream(
-                Files.newOutputStream(run, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE)))) {
-            for (JournalEvent event : buffer) writeRecord(output, event);
+        try {
+            try (DataOutputStream output = new DataOutputStream(new BufferedOutputStream(
+                    Files.newOutputStream(run, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE)))) {
+                for (JournalEvent event : buffer) writeRecord(output, event);
+            }
+            // Mark the run as published only after close/flush has also succeeded.
             published = true;
         } finally {
             if (!published) Files.deleteIfExists(run);

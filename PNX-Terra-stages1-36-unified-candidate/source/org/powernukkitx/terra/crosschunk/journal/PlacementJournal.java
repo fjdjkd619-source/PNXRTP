@@ -41,6 +41,7 @@ public final class PlacementJournal implements AutoCloseable {
     private final Path path;
     private final Path checkpointPath;
     private final Path compactionMarkerPath;
+    private final Path scratchDirectory;
     private final FileChannel channel;
     private final FileLock processLock;
     private final ReentrantLock lock = new ReentrantLock();
@@ -65,6 +66,7 @@ public final class PlacementJournal implements AutoCloseable {
         this.path = Objects.requireNonNull(path, "path");
         this.checkpointPath = path.resolveSibling(path.getFileName() + ".checkpoint");
         this.compactionMarkerPath = path.resolveSibling(path.getFileName() + ".compact");
+        this.scratchDirectory = path.resolveSibling(path.getFileName() + ".scratch");
         Path parent = path.toAbsolutePath().getParent();
         if (parent != null) Files.createDirectories(parent);
         channel = FileChannel.open(path, CREATE, READ, WRITE);
@@ -79,6 +81,9 @@ public final class PlacementJournal implements AutoCloseable {
             throw new IOException("Placement journal is locked by another process: " + path);
         }
         try {
+            // Scratch files are never authoritative. The exclusive WAL lock makes it safe
+            // to discard residue from an interrupted compaction before rebuilding history.
+            clearScratchDirectory(scratchDirectory);
             Path indexRoot = path.resolveSibling(path.getFileName() + ".indexes");
             clearDerivedIndexDirectory(indexRoot);
             placementStore = new JournalShardedIndex(indexRoot);
@@ -313,7 +318,6 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             ensureOpen();
-            Path scratchDirectory = path.toAbsolutePath().getParent();
             Path compactedSpoolPath = createScratchSpoolPath(scratchDirectory);
             long watermark = nextSequence - 1;
             JournalEventSpool previousHistory = history;
@@ -626,6 +630,16 @@ public final class PlacementJournal implements AutoCloseable {
             throw capacityExceeded("started-anchor index", startedAnchorCount, MAX_RETAINED_ANCHORS);
     }
 
+    private static void clearScratchDirectory(Path directory) throws IOException {
+        if (Files.exists(directory)) {
+            try (var paths = Files.walk(directory)) {
+                for (Path candidate : paths.sorted(Comparator.reverseOrder()).toList())
+                    Files.deleteIfExists(candidate);
+            }
+        }
+        Files.createDirectories(directory);
+    }
+
     private static void clearDerivedIndexDirectory(Path directory) throws IOException {
         if (Files.exists(directory)) {
             try (var paths = Files.walk(directory)) {
@@ -637,18 +651,14 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private Path createScratchSpoolPath(Path directory) throws IOException {
-        Path scratch = Files.createTempFile(directory, path.getFileName() + ".history-", ".spool");
+        Path scratch = Files.createTempFile(scratchDirectory, path.getFileName() + ".history-", ".spool");
         Files.delete(scratch);
         return scratch;
     }
 
     private JournalEventSpool createHistorySpool() throws IOException {
-        Path directory = path.toAbsolutePath().getParent();
         String prefix = path.getFileName() + ".history-";
-        try (DirectoryStream<Path> stale = Files.newDirectoryStream(directory, prefix + "*.spool")) {
-            for (Path candidate : stale) Files.deleteIfExists(candidate);
-        }
-        Path scratch = Files.createTempFile(directory, prefix, ".spool");
+        Path scratch = Files.createTempFile(scratchDirectory, prefix, ".spool");
         Files.delete(scratch);
         return new JournalEventSpool(scratch);
     }

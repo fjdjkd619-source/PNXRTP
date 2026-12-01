@@ -6,6 +6,7 @@ import java.nio.file.Path;
 public final class PlacementJournalCompactionTest {
     public static void main(String[] args) throws Exception {
         compactsWalAndReplaysNewerEvents();
+        removesAbandonedCompactionScratchOnOpen();
         rebuildsDiskBackedPlacementRecordsFromWal();
         poisonsAfterDurableWalIndexPublishFailureAndRebuildsOnReopen();
         rebuildsDiskBackedAnchorIndexesFromWal();
@@ -15,6 +16,25 @@ public final class PlacementJournalCompactionTest {
         replaysEventsAppendedAfterStandaloneCheckpoint();
         rejectsCorruptCompactionMarkerWithoutTruncatingWal();
         System.out.println("PlacementJournalCompactionTest: PASS");
+    }
+
+    private static void removesAbandonedCompactionScratchOnOpen() throws Exception {
+        Path directory = Files.createTempDirectory("journal-compaction-scratch-recovery");
+        Path wal = directory.resolve("world.wal");
+        Path scratch = directory.resolve("world.wal.scratch");
+        Files.createDirectories(scratch);
+        Path abandonedRun = scratch.resolve("pnx-run-crash-residue.bin");
+        Path abandonedSpool = scratch.resolve("pnx-dedup-crash-residue.spool");
+        Files.writeString(abandonedRun, "incomplete run");
+        Files.writeString(abandonedSpool, "incomplete spool");
+        try (PlacementJournal ignored = new PlacementJournal(wal)) {
+            require(!Files.exists(abandonedRun),
+                    "reopen did not remove abandoned external-sort run files");
+            require(!Files.exists(abandonedSpool),
+                    "reopen did not remove abandoned compaction spool files");
+            require(Files.isDirectory(scratch),
+                    "journal scratch directory was not recreated after cleanup");
+        }
     }
 
     private static void compactsWalAndReplaysNewerEvents() throws Exception {
