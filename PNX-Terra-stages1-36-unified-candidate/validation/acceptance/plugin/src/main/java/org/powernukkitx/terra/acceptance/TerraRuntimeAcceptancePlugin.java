@@ -9,16 +9,12 @@ import org.powernukkitx.level.format.IChunk;
 import org.powernukkitx.plugin.PluginBase;
 import org.powernukkitx.registry.Registries;
 import org.powernukkitx.scheduler.ServerScheduler;
-import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec;
 
-import java.io.ByteArrayOutputStream;
-import java.io.DataOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -176,7 +172,7 @@ public final class TerraRuntimeAcceptancePlugin extends PluginBase {
             for (Write write : allWrites) {
                 IChunk chunk = reopened.get(chunkKey(write.x() >> 4, write.z() >> 4));
                 BlockState actual = chunk.getBlockState(write.x() & 15, write.y(), write.z() & 15, 0);
-                if (!Arrays.equals(PnxBlockStateCodec.encode(write.state()), PnxBlockStateCodec.encode(actual))) {
+                if (!canonicalState(write.state()).equals(canonicalState(actual))) {
                     throw new IOException("Block-state mismatch after reopen at "
                         + write.x() + "," + write.y() + "," + write.z()
                         + ": expected " + write.state().getIdentifier()
@@ -276,31 +272,44 @@ public final class TerraRuntimeAcceptancePlugin extends PluginBase {
             throw new IOException("Property schema mismatch for " + text
                 + ": expected " + types.size() + ", supplied " + values.size());
         }
+        BlockState state = properties.getDefaultState();
+        for (BlockPropertyType<?> type : types) {
+            String value = values.get(type.getName());
+            if (value == null) throw new IOException("Missing property " + type.getName() + " in " + text);
+            state = applyProperty(state, properties, type, value, text);
+        }
+        return state;
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static BlockState applyProperty(BlockState state, BlockProperties properties,
+            BlockPropertyType type, String value, String source) throws IOException {
+        Object parsed;
         try {
-            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-            DataOutputStream out = new DataOutputStream(bytes);
-            out.writeByte(1);
-            writeString(out, id);
-            out.writeShort(types.size());
-            for (BlockPropertyType<?> type : types) {
-                String value = values.get(type.getName());
-                if (value == null) throw new IOException("Missing property " + type.getName() + " in " + text);
-                writeString(out, type.getName());
-                out.writeByte(type.getType().ordinal());
-                writeString(out, value);
-            }
-            out.flush();
-            return PnxBlockStateCodec.decode(bytes.toByteArray());
-        } catch (IllegalArgumentException malformed) {
-            throw new IOException("Invalid block state: " + text, malformed);
+            parsed = switch (type.getType()) {
+                case BOOLEAN -> {
+                    if (!value.equals("true") && !value.equals("false")) {
+                        throw new IOException("Invalid boolean property in " + source);
+                    }
+                    yield Boolean.valueOf(value);
+                }
+                case INT -> Integer.valueOf(value);
+                case ENUM -> value;
+            };
+            BlockPropertyType.BlockPropertyValue propertyValue = type.tryCreateValue(parsed);
+            return state.setPropertyValue(properties, propertyValue);
+        } catch (RuntimeException malformed) {
+            throw new IOException("Invalid block property " + type.getName() + "=" + value
+                + " in " + source, malformed);
         }
     }
 
-    private static void writeString(DataOutputStream out, String value) throws IOException {
-        byte[] bytes = value.getBytes(StandardCharsets.UTF_8);
-        if (bytes.length > 4096) throw new IOException("Block state token too long");
-        out.writeShort(bytes.length);
-        out.write(bytes);
+    private static String canonicalState(BlockState state) {
+        List<String> properties = state.getBlockPropertyValues().stream()
+            .map(value -> value.getPropertyType().getName() + "=" + value.getValue())
+            .sorted().toList();
+        return properties.isEmpty() ? state.getIdentifier()
+            : state.getIdentifier() + "[" + String.join(",", properties) + "]";
     }
 
     private static long chunkKey(int x, int z) {
