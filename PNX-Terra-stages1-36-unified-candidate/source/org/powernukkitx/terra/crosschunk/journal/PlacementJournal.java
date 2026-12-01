@@ -50,9 +50,8 @@ public final class PlacementJournal implements AutoCloseable {
     private int retainedEntityOwnerCount;
     private int startedAnchorCount;
     private int completedAnchorCount;
-    private final Map<ChunkId, String> appliedDigests = new HashMap<>();
+    private int appliedChunkCount;
     private final Map<String, Long> placementSequences = new HashMap<>();
-    private final Map<ChunkId, Long> appliedSequences = new HashMap<>();
     private long nextSequence = 1;
     private long retainedPlacementBytes;
     private long retainedTargetIndexEntries;
@@ -177,10 +176,11 @@ public final class PlacementJournal implements AutoCloseable {
             String current = PlacementDigest.compute(placementsForUnsafe(target), target);
             if (!current.equals(digest)) throw new IOException("Projection changed before applied acknowledgement for " + target);
             ChunkId id = new ChunkId(worldKey, target);
-            if (digest.equals(appliedDigests.get(id))) return sequenceOfApplied(id, digest);
-            boolean newIdentity = !appliedDigests.containsKey(id);
-            if (newIdentity && appliedDigests.size() >= MAX_RETAINED_APPLIED_CHUNKS)
-                throw capacityExceeded("applied-chunk index", appliedDigests.size(), MAX_RETAINED_APPLIED_CHUNKS);
+            AppliedChunkState existing = readAppliedChunkState(id);
+            if (existing != null && digest.equals(existing.digest())) return existing.sequence();
+            boolean newIdentity = existing == null;
+            if (newIdentity && appliedChunkCount >= MAX_RETAINED_APPLIED_CHUNKS)
+                throw capacityExceeded("applied-chunk index", appliedChunkCount, MAX_RETAINED_APPLIED_CHUNKS);
             if (newIdentity) ensureIdentityCapacity(identityBytes);
             ensureEventCapacity();
             long sequence = nextSequence;
@@ -191,7 +191,13 @@ public final class PlacementJournal implements AutoCloseable {
             }
             appendFrame(bytes.toByteArray());
             appendToHistory(new JournalEvent.ChunkApplied(sequence, worldKey, target, digest));
-            appliedDigests.put(id, digest); appliedSequences.put(id, sequence);
+            try {
+                writeAppliedChunkState(id, new AppliedChunkState(digest, sequence));
+                if (newIdentity) appliedChunkCount++;
+            } catch (IOException | RuntimeException failure) {
+                poisoned = true;
+                throw failure;
+            }
             if (newIdentity) retainedIdentityBytes += identityBytes;
             nextSequence++;
             return sequence;
@@ -206,8 +212,13 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     public boolean isChunkApplied(String worldKey, ChunkPos target, String digest) {
-        lock.lock(); try { return digest.equals(appliedDigests.get(new ChunkId(worldKey, target))); }
-        finally { lock.unlock(); }
+        lock.lock();
+        try {
+            AppliedChunkState state = readAppliedChunkState(new ChunkId(worldKey, target));
+            return state != null && digest.equals(state.digest());
+        } catch (IOException failure) {
+            throw new IllegalStateException("Could not read applied-chunk index", failure);
+        } finally { lock.unlock(); }
     }
 
     public Set<ChunkPos> incompleteAnchors(String worldKey) {
@@ -517,6 +528,41 @@ public final class PlacementJournal implements AutoCloseable {
         if (identityBytes > MAX_RETAINED_IDENTITY_BYTES - retainedIdentityBytes)
             throw capacityExceeded("retained identity UTF-8 bytes",
                     retainedIdentityBytes + identityBytes, MAX_RETAINED_IDENTITY_BYTES);
+    }
+
+    private static String chunkIndexKey(ChunkId id) throws IOException {
+        byte[] world = id.worldKey.getBytes(StandardCharsets.UTF_8);
+        worldKeyBytes(id.worldKey);
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DataOutputStream output = new DataOutputStream(bytes)) {
+            output.writeInt(world.length);
+            output.write(world);
+            output.writeInt(id.target.x());
+            output.writeInt(id.target.z());
+        }
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes.toByteArray());
+    }
+
+    private AppliedChunkState readAppliedChunkState(ChunkId id) throws IOException {
+        byte[] encoded = placementStore.get("applied-chunks", chunkIndexKey(id));
+        if (encoded == null) return null;
+        if (encoded.length != 64 + Long.BYTES)
+            throw new IOException("Invalid applied-chunk index value length");
+        String digest = new String(encoded, 0, 64, StandardCharsets.US_ASCII);
+        if (!digest.matches("[0-9a-f]{64}"))
+            throw new IOException("Invalid applied-chunk digest in disk index");
+        long sequence = ByteBuffer.wrap(encoded, 64, Long.BYTES).getLong();
+        if (sequence <= 0) throw new IOException("Invalid applied-chunk sequence in disk index");
+        return new AppliedChunkState(digest, sequence);
+    }
+
+    private void writeAppliedChunkState(ChunkId id, AppliedChunkState state) throws IOException {
+        if (state.sequence() <= 0 || !state.digest().matches("[0-9a-f]{64}"))
+            throw new IOException("Invalid applied-chunk state");
+        byte[] digest = state.digest().getBytes(StandardCharsets.US_ASCII);
+        byte[] encoded = ByteBuffer.allocate(digest.length + Long.BYTES)
+                .put(digest).putLong(state.sequence()).array();
+        placementStore.put("applied-chunks", chunkIndexKey(id), encoded);
     }
 
     private static String anchorIndexKey(AnchorId id) throws IOException {
@@ -905,13 +951,16 @@ public final class PlacementJournal implements AutoCloseable {
         } else if (event instanceof JournalEvent.ChunkApplied a) {
             int identityBytes = worldKeyBytes(a.worldKey());
             ChunkId id = new ChunkId(a.worldKey(), a.target());
-            boolean newIdentity = !appliedDigests.containsKey(id);
-            if (newIdentity && appliedDigests.size() >= MAX_RETAINED_APPLIED_CHUNKS)
-                throw capacityExceeded("applied-chunk index", appliedDigests.size(), MAX_RETAINED_APPLIED_CHUNKS);
+            AppliedChunkState previous = readAppliedChunkState(id);
+            boolean newIdentity = previous == null;
+            if (newIdentity && appliedChunkCount >= MAX_RETAINED_APPLIED_CHUNKS)
+                throw capacityExceeded("applied-chunk index", appliedChunkCount, MAX_RETAINED_APPLIED_CHUNKS);
             if (newIdentity) ensureIdentityCapacity(identityBytes);
-            appliedDigests.put(id, a.digest());
-            if (newIdentity) retainedIdentityBytes += identityBytes;
-            appliedSequences.put(id, a.sequence());
+            writeAppliedChunkState(id, new AppliedChunkState(a.digest(), a.sequence()));
+            if (newIdentity) {
+                appliedChunkCount++;
+                retainedIdentityBytes += identityBytes;
+            }
         }
         history.append(event);
     }
@@ -1096,9 +1145,15 @@ public final class PlacementJournal implements AutoCloseable {
         try { return requiredSequence(readAnchorSequence("started-anchors", id), "started anchor", id); }
         catch (IOException failure) { throw new IllegalStateException("Could not read started-anchor sequence", failure); }
     }
-    private long sequenceOfApplied(ChunkId id,String digest){
-        if (!digest.equals(appliedDigests.get(id))) throw new IllegalStateException("Applied digest index mismatch: " + id);
-        return requiredSequence(appliedSequences.get(id), "applied chunk", id);
+    private long sequenceOfApplied(ChunkId id, String digest) {
+        try {
+            AppliedChunkState state = readAppliedChunkState(id);
+            if (state == null || !digest.equals(state.digest()))
+                throw new IllegalStateException("Applied digest index mismatch: " + id);
+            return state.sequence();
+        } catch (IOException failure) {
+            throw new IllegalStateException("Could not read applied-chunk sequence", failure);
+        }
     }
     private static long requiredSequence(Long sequence, String kind, Object id) {
         if (sequence == null) throw new IllegalStateException("Missing " + kind + " sequence index: " + id);
@@ -1107,6 +1162,7 @@ public final class PlacementJournal implements AutoCloseable {
     private static boolean sameRecord(PlacementRecord a,PlacementRecord b){return a.key().equals(b.key())&&a.writes().equals(b.writes())&&a.blockEntities().equals(b.blockEntities())&&a.physics().equals(b.physics())&&a.entitySpawns().equals(b.entitySpawns());}
     private record AnchorId(String worldKey,ChunkPos anchor){}
     private record ChunkId(String worldKey,ChunkPos target){}
+    private record AppliedChunkState(String digest, long sequence) { }
     @Override public void close() throws IOException {
         lock.lock();
         try {
@@ -1137,7 +1193,7 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             return new JournalStats(channel.size(), history.eventCount(), placementCount, startedAnchorCount,
-                    completedAnchorCount, appliedDigests.size(), nextSequence - 1,
+                    completedAnchorCount, appliedChunkCount, nextSequence - 1,
                     recoveryDurationNanos, recoveredTailBytes);
         } finally { lock.unlock(); }
     }
