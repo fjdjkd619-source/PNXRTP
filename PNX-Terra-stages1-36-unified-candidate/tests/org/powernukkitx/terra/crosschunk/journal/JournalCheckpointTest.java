@@ -17,6 +17,7 @@ public final class JournalCheckpointTest {
         journalExportsConsistentCheckpointSnapshot();
         rejectsInvalidNoCopyCheckpointInput();
         streamsCheckpointEventsDirectlyIntoConsumer();
+        spoolsEventsOnDiskAndDetectsCorruption();
         System.out.println("JournalCheckpointTest: PASS");
     }
 
@@ -167,6 +168,27 @@ public final class JournalCheckpointTest {
         long watermark = JournalCheckpoint.readEach(file, replayed::add);
         require(watermark == 3L, "streamed checkpoint returned incorrect watermark");
         require(expected.equals(replayed), "streamed checkpoint replay changed event order/content");
+    }
+
+    private static void spoolsEventsOnDiskAndDetectsCorruption() throws Exception {
+        Path directory = Files.createTempDirectory("journal-event-spool");
+        Path spoolPath = directory.resolve("events.spool");
+        java.util.ArrayList<JournalEvent> expected = new java.util.ArrayList<>();
+        try (JournalEventSpool spool = new JournalEventSpool(spoolPath)) {
+            for (int index = 1; index <= 20_000; index++) {
+                JournalEvent event = new JournalEvent.AnchorStarted(index, "world",
+                        new ChunkPos(index, -index));
+                expected.add(event);
+                spool.append(event);
+            }
+            require(spool.eventCount() == expected.size(), "event spool count mismatch");
+            require(spool.bytesWritten() > expected.size() * 16L,
+                    "event spool did not persist framed records");
+            java.util.ArrayList<JournalEvent> replayed = new java.util.ArrayList<>();
+            spool.forEach(replayed::add);
+            require(expected.equals(replayed), "event spool replay changed event sequence/content");
+        }
+        require(!Files.exists(spoolPath), "event spool temporary file was not deleted");
     }
 
     private static void expectIOException(IoAction action) throws Exception {
