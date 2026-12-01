@@ -872,3 +872,36 @@ Stage 51D добавляет `JournalCheckpoint.readEach`. Первый прох
 Добавлен package-private `JournalEventSpool` — временное последовательное дисковое хранилище для будущих потоковых преобразований журнала. Каждая запись имеет ограниченную длину и CRC32C; заданы пределы 5 000 000 записей и 16 GiB scratch storage. Replay декодирует по одному событию; временный файл удаляется при закрытии.
 
 Spool является только scratch-структурой и не заменяет WAL/checkpoint, не является authoritative recovery source и пока не подключён к compact(). Checkpoint codec переиспользуется через package-private методы, чтобы не создавать второй формат событий. Добавлен round-trip/cleanup regression test на 20 000 событий. Интеграция в external merge compaction и отказ от in-memory events остаются следующими задачами; текущие event list и authoritative maps не изменены. CI Stage 51E ожидается.
+======================================================================
+ДОПОЛНЕНИЕ №15 — STAGE 51F–51H: EXTERNAL COMPACTION И DISK-BACKED EVENT HISTORY
+======================================================================
+
+Дата: 01.12.2026
+Ветка: R16
+Implementation commits:
+- 34e63854d4985d015ad75b88e8e1d470e5e1a3c4 — external compactor foundation.
+- 13ec008f4729397c1bc492e07872da7f4d8018c3 — run generation/merge corrections.
+- f823c8c2134e38b3e778a1cce2abfa7091344f00 — strict sequence validation.
+- eb8a96ebbd3620e49562359012c86fa9d86dbdaf — streaming checkpoint publication from spool.
+- 8f5936f5f8e6109dd8a216cf2705c937ec63b22f — external compactor integrated into WAL compaction.
+- adefbdb5ce001e7051a8260aaef3f8a76804d0bf — appendable spool replay.
+- 9dc7e9cef8f92ddf0a13b48839db4911ef6cb8c5 — compactor accepts disk-backed source.
+- e44c2bb5f724661cb77758c203c748d43d8d8a45 — PlacementJournal no longer retains List<JournalEvent>.
+- 2c31615c798832cd8e4827a4e8911a24684cbf8f — retention test adapted to scratch history spool.
+- c685e9e305a5ad024101396d46277f2ac31a9fc4 — append-after-replay regression.
+
+1. External compaction now forms bounded sorted runs by logical event identity and sequence. A k-way merge selects the latest event for each identity; a second external merge restores global sequence order. The compactor validates strict sequence monotonicity and CRC32C for every scratch record.
+
+2. PlacementJournal.compact() no longer constructs a whole-history HashMap or sorted List. It streams its source spool through the external compactor and streams the compacted spool into JournalCheckpoint.writeAtomically. The established checkpoint/marker/WAL rotation protocol is retained.
+
+3. Stage 51H removes the persistent in-memory events list. A per-journal temporary spool now tracks the event history on disk. It is rebuilt during startup from validated checkpoint replay and WAL recovery, and each live event is added only after its WAL frame has been durably appended. If scratch append fails after WAL durability, the journal is poisoned and must be reopened for recovery.
+
+4. Spool replay flushes buffered output and reads without sealing the writer, allowing later appends. This supports checkpoint publication, diagnostics and compaction while keeping the runtime history appendable.
+
+5. Public events() and checkpointSnapshot() remain compatibility APIs and still materialize the requested list when called. Normal appends, checkpoint writing, startup recovery and compaction no longer retain a resident full event list.
+
+6. Tests now exercise the 450,000-event capacity-triggered compaction using the disk spool, external duplicate reduction/sequence order, append after spool replay, CRC corruption and cleanup. For the latest Stage 51H commit, Java 21 regression validation and Stage 1–47 patch-chain validation passed. The full pinned Gradle/JAR build is still pending; no build result is asserted here.
+
+7. Important remaining limits: authoritative placement/anchor/applied-chunk/entity indexes remain in memory and retain fail-closed quotas; compatibility snapshot APIs allocate a list on demand; live PNX runtime certification has not been performed. Stage 51 and release remain BLOCKED.
+
+КОНЕЦ ДОПОЛНЕНИЯ №15
