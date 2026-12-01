@@ -426,9 +426,8 @@ public final class PlacementJournal implements AutoCloseable {
     /** Only a provably incomplete final write may be truncated; complete corruption fails closed. */
     private void loadCheckpoint() throws IOException {
         if (!Files.exists(checkpointPath)) return;
-        JournalCheckpoint.Snapshot snapshot = JournalCheckpoint.read(checkpointPath);
-        for (JournalEvent event : snapshot.events()) acceptRecovered(event);
-        checkpointWatermark = snapshot.lastSequence();
+        // Validate and replay in two bounded passes; avoid materializing a Snapshot event list.
+        checkpointWatermark = JournalCheckpoint.readEach(checkpointPath, this::acceptRecovered);
         if (checkpointWatermark == Long.MAX_VALUE)
             throw new IOException("Checkpoint sequence watermark is exhausted");
         nextSequence = checkpointWatermark + 1;
