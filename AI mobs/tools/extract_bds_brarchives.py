@@ -81,7 +81,7 @@ def main():
             raw_path.parent.mkdir(parents=True, exist_ok=True)
             raw_path.write_bytes(data)
             try:
-                result = decode_archive(data, name, EXTRACTED / "behavior_packs")
+                result = decode_archive(data, name, EXTRACTED)
                 row = {
                     "path": name, "zip_size": info.file_size,
                     "zip_crc32": "{:08x}".format(info.CRC), "sha256": sha(data),
