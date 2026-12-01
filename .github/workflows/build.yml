@@ -123,6 +123,13 @@ jobs:
             --adapter "$GITHUB_WORKSPACE/adapter" \
             --pnx-ref c57499365737654eca32df008751ef6bca5af142
 
+      - name: Apply PNX villager trade and natural spawning fixes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/apply-mob-optimization.py \
+            --pnx-root "$GITHUB_WORKSPACE/pnx"
+
       - name: Compile and package Terra, PNX and adapter
         shell: bash
         run: |
