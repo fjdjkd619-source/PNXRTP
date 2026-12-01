@@ -26,7 +26,7 @@ done
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/classes" "$WORK/fixtures"
-javac -Xlint:all -cp "$SERVER_JAR:$ADAPTER_JAR" \
+javac -Xlint:all -Werror -cp "$SERVER_JAR:$ADAPTER_JAR" \
   -d "$WORK/classes" \
   "$PLUGIN_ROOT/src/main/java/org/powernukkitx/terra/acceptance/TerraRuntimeAcceptancePlugin.java"
 jar --create --file "$WORK/TerraRuntimeAcceptance.jar" \
