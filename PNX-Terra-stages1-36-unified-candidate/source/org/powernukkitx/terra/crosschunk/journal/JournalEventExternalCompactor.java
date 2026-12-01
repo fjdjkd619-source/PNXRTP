@@ -246,8 +246,15 @@ final class JournalEventExternalCompactor {
             input = new DataInputStream(new BufferedInputStream(Files.newInputStream(path)));
         }
         private JournalEvent next() throws IOException {
+            int first = input.read();
+            if (first == -1) return null;
             int length;
-            try { length = input.readInt(); } catch (EOFException end) { return null; }
+            try {
+                length = (first << 24) | (input.readUnsignedByte() << 16)
+                        | (input.readUnsignedByte() << 8) | input.readUnsignedByte();
+            } catch (EOFException truncatedHeader) {
+                throw new IOException("Truncated external sort record header", truncatedHeader);
+            }
             if (length <= 0 || length > MAX_EVENT_BYTES) throw new IOException("Invalid external sort record length");
             byte[] payload = input.readNBytes(length);
             if (payload.length != length) throw new IOException("Truncated external sort record");
