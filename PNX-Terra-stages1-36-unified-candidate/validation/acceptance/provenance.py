@@ -90,6 +90,8 @@ def main() -> None:
         p.relative_to(args.artifacts).as_posix(): sha256(p)
         for p in sorted(args.artifacts.rglob("*.jar")) if p.is_file()
     }
+    artifact_metadata = files_under(args.artifacts, ["content-pack", "deployment", "acceptance"])
+    artifact_metadata.pop("acceptance/provenance.json", None)
     required_jars = {
         "pnx/powernukkitx.jar",
         "adapter/PNX-Terra-1.0.0.jar",
@@ -104,6 +106,7 @@ def main() -> None:
         "source_sha256": source_files,
         "overlay_sha256": overlay_files,
         "configpack_sha256": configpack_files,
+        "artifact_metadata_sha256": artifact_metadata,
         "jar_sha256": jar_files,
         "jar_count": len(jar_files),
     }
