@@ -44,7 +44,7 @@ public final class PlacementJournal implements AutoCloseable {
     private final FileChannel channel;
     private final FileLock processLock;
     private final ReentrantLock lock = new ReentrantLock();
-    private final List<JournalEvent> events = new ArrayList<>();
+    private JournalEventSpool history;
     private final Map<String, PlacementRecord> placements = new HashMap<>();
     private final Map<java.util.UUID, String> entitySpawnOwners = new HashMap<>();
     private final Map<ChunkPos, Set<String>> placementsByTarget = new HashMap<>();
@@ -83,11 +83,15 @@ public final class PlacementJournal implements AutoCloseable {
             throw new IOException("Placement journal is locked by another process: " + path);
         }
         try {
+            history = createHistorySpool();
             loadCheckpoint();
             finishInterruptedCompaction();
             recover();
             channel.position(channel.size());
         } catch (IOException | RuntimeException failure) {
+            if (history != null) {
+                try { history.close(); } catch (IOException cleanup) { failure.addSuppressed(cleanup); }
+            }
             try { processLock.release(); } finally { channel.close(); }
             throw failure;
         }
@@ -110,7 +114,7 @@ public final class PlacementJournal implements AutoCloseable {
             ensurePlacementCapacity(record, payload.length);
             ensureEventCapacity();
             appendFrame(payload); // durable before visible in memory / return
-            events.add(new JournalEvent.PlacementCommitted(sequence, record));
+            appendToHistory(new JournalEvent.PlacementCommitted(sequence, record));
             placements.put(id, record);
             placementSequences.put(id, sequence);
             retainedPlacementBytes += payload.length;
@@ -139,7 +143,7 @@ public final class PlacementJournal implements AutoCloseable {
                 writeString(out, worldKey); out.writeInt(anchor.x()); out.writeInt(anchor.z());
             }
             appendFrame(bytes.toByteArray());
-            events.add(new JournalEvent.AnchorStarted(sequence, worldKey, anchor));
+            appendToHistory(new JournalEvent.AnchorStarted(sequence, worldKey, anchor));
             startedAnchors.add(id); startedAnchorSequences.put(id, sequence);
             retainedIdentityBytes += identityBytes;
             nextSequence++;
@@ -171,7 +175,7 @@ public final class PlacementJournal implements AutoCloseable {
                 writeString(out, worldKey); out.writeInt(target.x()); out.writeInt(target.z()); writeString(out, digest);
             }
             appendFrame(bytes.toByteArray());
-            events.add(new JournalEvent.ChunkApplied(sequence, worldKey, target, digest));
+            appendToHistory(new JournalEvent.ChunkApplied(sequence, worldKey, target, digest));
             appliedDigests.put(id, digest); appliedSequences.put(id, sequence);
             if (newIdentity) retainedIdentityBytes += identityBytes;
             nextSequence++;
@@ -218,7 +222,7 @@ public final class PlacementJournal implements AutoCloseable {
                 writeString(out, worldKey); out.writeInt(anchor.x()); out.writeInt(anchor.z());
             }
             appendFrame(bytes.toByteArray());
-            events.add(new JournalEvent.AnchorCompleted(sequence, worldKey, anchor));
+            appendToHistory(new JournalEvent.AnchorCompleted(sequence, worldKey, anchor));
             startedAnchors.add(id);
             startedAnchorSequences.putIfAbsent(id, sequence);
             if (newIdentity) retainedIdentityBytes += identityBytes;
@@ -235,7 +239,9 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             ensureOpen();
-            return new JournalCheckpoint.Snapshot(nextSequence - 1, List.copyOf(events));
+            List<JournalEvent> snapshotEvents = new ArrayList<>(history.eventCount());
+            history.forEach(snapshotEvents::add);
+            return new JournalCheckpoint.Snapshot(nextSequence - 1, List.copyOf(snapshotEvents));
         } finally {
             lock.unlock();
         }
@@ -249,9 +255,8 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             ensureOpen();
-            // Serialize the live event list under lock. Avoid checkpointSnapshot() here:
-            // its immutable List.copyOf would duplicate the full retained event history.
-            JournalCheckpoint.writeAtomically(destination, nextSequence - 1, events);
+            // Stream the retained history from disk; only compatibility snapshot APIs materialize it.
+            JournalCheckpoint.writeAtomically(destination, nextSequence - 1, history);
         } finally {
             lock.unlock();
         }
@@ -266,14 +271,15 @@ public final class PlacementJournal implements AutoCloseable {
         try {
             ensureOpen();
             Path scratchDirectory = path.toAbsolutePath().getParent();
-            Path compactedSpoolPath = Files.createTempFile(scratchDirectory,
-                    "pnx-compacted-events-", ".spool");
-            Files.delete(compactedSpoolPath);
+            Path compactedSpoolPath = createScratchSpoolPath(scratchDirectory);
             long watermark = nextSequence - 1;
-            try (JournalEventSpool compacted = JournalEventExternalCompactor.compact(
-                    events, scratchDirectory, compactedSpoolPath)) {
-                // The checkpoint is streamed from the disk-backed compacted output. No global
-                // HashMap or sorted List of the retained event history is built on heap.
+            JournalEventSpool previousHistory = history;
+            JournalEventSpool compacted = JournalEventExternalCompactor.compact(
+                    previousHistory, scratchDirectory, compactedSpoolPath);
+            boolean installed = false;
+            try {
+                // Checkpoint publication streams the external-sort result; no event history list
+                // or global identity map is materialized in heap.
                 JournalCheckpoint.writeAtomically(checkpointPath, watermark, compacted);
                 try {
                     JournalCompactionMarker.writeAtomically(compactionMarkerPath, watermark);
@@ -282,14 +288,22 @@ public final class PlacementJournal implements AutoCloseable {
                     channel.force(true);
                     Files.delete(compactionMarkerPath);
                     forceDirectory(path.toAbsolutePath().getParent());
-                    events.clear();
-                    compacted.forEach(events::add);
-                    checkpointWatermark = watermark;
                 } catch (IOException | RuntimeException failure) {
                     // Any uncertain marker/rotation outcome requires reopen and recovery before appending.
                     poisoned = true;
                     throw failure;
                 }
+                history = compacted;
+                checkpointWatermark = watermark;
+                installed = true;
+                try {
+                    previousHistory.close();
+                } catch (IOException cleanupFailure) {
+                    poisoned = true;
+                    throw cleanupFailure;
+                }
+            } finally {
+                if (!installed) compacted.close();
             }
         } finally {
             lock.unlock();
@@ -297,7 +311,16 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     public List<JournalEvent> events() {
-        lock.lock(); try { return List.copyOf(events); } finally { lock.unlock(); }
+        lock.lock();
+        try {
+            List<JournalEvent> result = new ArrayList<>(history.eventCount());
+            history.forEach(result::add);
+            return List.copyOf(result);
+        } catch (IOException failure) {
+            throw new IllegalStateException("Could not read retained journal event history", failure);
+        } finally {
+            lock.unlock();
+        }
     }
     public List<PlacementRecord> placementsFor(ChunkPos target) {
         lock.lock(); try { return placementsForUnsafe(target); }
@@ -357,10 +380,37 @@ public final class PlacementJournal implements AutoCloseable {
             throw capacityExceeded("started-anchor index", startedAnchors.size(), MAX_RETAINED_ANCHORS);
     }
 
+    private static Path createScratchSpoolPath(Path directory) throws IOException {
+        Path path = Files.createTempFile(directory, "pnx-journal-history-", ".spool");
+        Files.delete(path);
+        return path;
+    }
+
+    private JournalEventSpool createHistorySpool() throws IOException {
+        Path directory = path.toAbsolutePath().getParent();
+        String prefix = path.getFileName() + ".history-";
+        try (DirectoryStream<Path> stale = Files.newDirectoryStream(directory, prefix + "*.spool")) {
+            for (Path candidate : stale) Files.deleteIfExists(candidate);
+        }
+        Path scratch = Files.createTempFile(directory, prefix, ".spool");
+        Files.delete(scratch);
+        return new JournalEventSpool(scratch);
+    }
+
+    private void appendToHistory(JournalEvent event) throws IOException {
+        try {
+            history.append(event);
+        } catch (IOException | RuntimeException failure) {
+            // The WAL frame is already durable. Reopen/recovery is required to rebuild scratch history.
+            poisoned = true;
+            throw failure;
+        }
+    }
+
     private void ensureEventCapacity() throws IOException {
-        if (events.size() >= MAX_RETAINED_EVENTS) compact();
-        if (events.size() >= MAX_RETAINED_EVENTS)
-            throw capacityExceeded("retained journal event history", events.size(), MAX_RETAINED_EVENTS);
+        if (history.eventCount() >= MAX_RETAINED_EVENTS) compact();
+        if (history.eventCount() >= MAX_RETAINED_EVENTS)
+            throw capacityExceeded("retained journal event history", history.eventCount(), MAX_RETAINED_EVENTS);
     }
 
     private static IOException capacityExceeded(String index, long current, long maximum) {
@@ -588,8 +638,8 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private void acceptRecovered(JournalEvent event) throws IOException {
-        if (events.size() >= MAX_RETAINED_EVENTS)
-            throw capacityExceeded("recovered journal event history", events.size(), MAX_RETAINED_EVENTS);
+        if (history.eventCount() >= MAX_RETAINED_EVENTS)
+            throw capacityExceeded("recovered journal event history", history.eventCount(), MAX_RETAINED_EVENTS);
         if (event instanceof JournalEvent.PlacementCommitted p) {
             worldKeyBytes(p.record().key().worldKey());
             String id = p.record().key().stableId();
@@ -639,7 +689,7 @@ public final class PlacementJournal implements AutoCloseable {
             if (newIdentity) retainedIdentityBytes += identityBytes;
             appliedSequences.put(id, a.sequence());
         }
-        events.add(event);
+        history.append(event);
     }
 
     private JournalEvent decode(byte[] payload) throws IOException {
@@ -835,6 +885,9 @@ public final class PlacementJournal implements AutoCloseable {
             closed = true;
             IOException failure = null;
             try { channel.force(true); } catch (IOException e) { failure = e; }
+            try { history.close(); } catch (IOException e) {
+                if (failure == null) failure = e; else failure.addSuppressed(e);
+            }
             try { processLock.release(); } catch (IOException e) {
                 if (failure == null) failure = e; else failure.addSuppressed(e);
             }
@@ -853,7 +906,7 @@ public final class PlacementJournal implements AutoCloseable {
     public JournalStats stats() throws IOException {
         lock.lock();
         try {
-            return new JournalStats(channel.size(), events.size(), placements.size(), startedAnchors.size(),
+            return new JournalStats(channel.size(), history.eventCount(), placements.size(), startedAnchors.size(),
                     completedAnchors.size(), appliedDigests.size(), nextSequence - 1,
                     recoveryDurationNanos, recoveredTailBytes);
         } finally { lock.unlock(); }
