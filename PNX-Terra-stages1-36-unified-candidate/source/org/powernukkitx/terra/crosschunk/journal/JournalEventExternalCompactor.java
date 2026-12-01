@@ -13,11 +13,9 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.PriorityQueue;
-import java.util.Set;
 import java.util.zip.CRC32C;
 
 /**
@@ -32,7 +30,6 @@ final class JournalEventExternalCompactor {
     private static final int RUN_RECORDS = 16_384;
     private static final int MAX_EVENT_BYTES = 64 * 1024 * 1024;
     private static final int MAX_EVENTS = 5_000_000;
-    private static final long MAX_SCRATCH_BYTES = 16L * 1024 * 1024 * 1024;
 
     private JournalEventExternalCompactor() { }
 
@@ -174,8 +171,13 @@ final class JournalEventExternalCompactor {
                 JournalEvent first = reader.next();
                 if (first != null) queue.add(new Holder(reader, first));
             }
+            long previousSequence = 0;
             while (!queue.isEmpty()) {
                 Holder holder = queue.remove();
+                long currentSequence = sequence(holder.current);
+                if (currentSequence <= previousSequence)
+                    throw new IOException("External compactor output has duplicate or unordered sequence values");
+                previousSequence = currentSequence;
                 consumer.accept(holder.current);
                 holder.current = holder.reader.next();
                 if (holder.current != null) queue.add(holder);
