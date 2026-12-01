@@ -73,4 +73,4 @@ This runs the JAR catalog gate, isolated world-storage harness, provenance captu
 - A source-level check is not a runtime PASS.
 - A report is accepted only when the harness actually ran and wrote its evidence JSON.
 - These harnesses do not touch Core Stage 51 files.
-- Changes are isolated on `terra-runtime-acceptance-r16`; no merge into `R16` is performed pending Core and QA coordination.
+- Changes are isolated on `terra-runtime-acceptance-latest`; no merge into `R16` is performed pending Core and QA coordination.
