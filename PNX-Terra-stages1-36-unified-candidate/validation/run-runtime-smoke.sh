@@ -241,7 +241,11 @@ if [[ -n "$ACCEPTANCE_PLUGIN" || -n "$ACCEPTANCE_FIXTURES" || -n "$ACCEPTANCE_SE
   cp -a "$ACCEPTANCE_FIXTURES/." "$WORK/plugins/TerraRuntimeAcceptance/fixtures/"
 fi
 cp -a "$CONFIG_PACK/." "$WORK/terra/packs/OVERWORLD/"
-bash "$ROOT/deployment/configure-terra-world.sh" --server-root "$WORK" --world world
+if [[ -n "$ACCEPTANCE_SEED" ]]; then
+  bash "$ROOT/deployment/configure-terra-world.sh" --server-root "$WORK" --world world --seed "$ACCEPTANCE_SEED"
+else
+  bash "$ROOT/deployment/configure-terra-world.sh" --server-root "$WORK" --world world
+fi
 (
   cd "$WORK"
   exec java -Xms512m -Xmx2g -Djava.awt.headless=true \
