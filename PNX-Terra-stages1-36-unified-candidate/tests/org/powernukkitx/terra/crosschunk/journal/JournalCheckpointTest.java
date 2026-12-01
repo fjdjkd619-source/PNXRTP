@@ -18,6 +18,7 @@ public final class JournalCheckpointTest {
         rejectsInvalidNoCopyCheckpointInput();
         streamsCheckpointEventsDirectlyIntoConsumer();
         spoolsEventsOnDiskAndDetectsCorruption();
+        spoolRemainsAppendableAfterReplay();
         externallyCompactsDuplicateEventsWithStableSequenceOrder();
         System.out.println("JournalCheckpointTest: PASS");
     }
@@ -194,6 +195,24 @@ public final class JournalCheckpointTest {
             expectIOException(() -> spool.forEach(ignored -> { }));
         }
         require(!Files.exists(spoolPath), "event spool temporary file was not deleted");
+    }
+
+    private static void spoolRemainsAppendableAfterReplay() throws Exception {
+        Path directory = Files.createTempDirectory("journal-spool-append-after-read");
+        Path file = directory.resolve("history.spool");
+        try (JournalEventSpool spool = new JournalEventSpool(file)) {
+            spool.append(new JournalEvent.AnchorStarted(1L, "world", new ChunkPos(1, 2)));
+            java.util.ArrayList<JournalEvent> firstRead = new java.util.ArrayList<>();
+            spool.forEach(firstRead::add);
+            require(firstRead.size() == 1, "first spool replay lost its event");
+            spool.append(new JournalEvent.AnchorCompleted(2L, "world", new ChunkPos(1, 2)));
+            java.util.ArrayList<JournalEvent> secondRead = new java.util.ArrayList<>();
+            spool.forEach(secondRead::add);
+            require(secondRead.size() == 2, "spool was not appendable after replay");
+            require(((JournalEvent.AnchorCompleted) secondRead.get(1)).sequence() == 2L,
+                    "append-after-replay changed event ordering");
+        }
+        require(!Files.exists(file), "appendable spool file was not deleted on close");
     }
 
     private static void externallyCompactsDuplicateEventsWithStableSequenceOrder() throws Exception {
