@@ -271,12 +271,12 @@ def main() -> None:
     move_target = "src/main/java/org/powernukkitx/entity/ai/executor/MoveToTargetExecutor.java"
     edit(root, move_target, [
         (
-            """        if (oldTarget == null || oldTarget.equals(floor))
-            entity.getBehaviorGroup().setForceUpdateRoute(true);""",
-            """        // Recalculate only when the target block changes; the previous equality
-        // check forced repeated path searches while following a stationary target.
-        if (oldTarget == null || !oldTarget.equals(floor))
-            entity.getBehaviorGroup().setForceUpdateRoute(true);"""
+            """            if (oldTarget == null || oldTarget.equals(floor))
+                entity.getBehaviorGroup().setForceUpdateRoute(true);""",
+            """            // Recalculate only when the target block changes; the previous equality
+            // check forced repeated path searches while following a stationary target.
+            if (oldTarget == null || !oldTarget.equals(floor))
+                entity.getBehaviorGroup().setForceUpdateRoute(true);"""
         )
     ])
 
