@@ -7,6 +7,7 @@ public final class PlacementJournalCompactionTest {
     public static void main(String[] args) throws Exception {
         compactsWalAndReplaysNewerEvents();
         rebuildsDiskBackedPlacementRecordsFromWal();
+        rebuildsDiskBackedAnchorIndexesFromWal();
         compactionCheckpointsCompactedHistoryBeforePostCheckpointAppend();
         finishesCompactionInterruptedAfterMarkerPublication();
         replaysEventsAppendedAfterStandaloneCheckpoint();
@@ -88,6 +89,44 @@ public final class PlacementJournalCompactionTest {
     }
 
     @SuppressWarnings("unchecked")
+    private static void rebuildsDiskBackedAnchorIndexesFromWal() throws Exception {
+        Path directory = Files.createTempDirectory("journal-anchor-shard-rebuild");
+        Path wal = directory.resolve("world.wal");
+        Path indexRoot = directory.resolve("world.wal.indexes");
+        ChunkPos incomplete = new ChunkPos(7, -8);
+        ChunkPos completed = new ChunkPos(-3, 5);
+        long startedSequence;
+        long completedSequence;
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            startedSequence = journal.appendAnchorStarted("world", incomplete);
+            journal.appendAnchorStarted("world", completed);
+            completedSequence = journal.appendAnchorCompleted("world", completed);
+            require(journal.incompleteAnchors("world").equals(java.util.Set.of(incomplete)),
+                    "incomplete-anchor query returned incorrect pre-close state");
+        }
+        corruptFirstShard(indexRoot.resolve("started-anchors"), "started-anchor");
+        corruptFirstShard(indexRoot.resolve("completed-anchors"), "completed-anchor");
+        try (PlacementJournal restored = new PlacementJournal(wal)) {
+            require(restored.isAnchorStarted("world", incomplete),
+                    "WAL recovery did not rebuild the started-anchor index");
+            require(restored.isAnchorStarted("world", completed),
+                    "WAL recovery did not rebuild the started-anchor index for completed anchors");
+            require(restored.isAnchorCompleted("world", completed),
+                    "WAL recovery did not rebuild the completed-anchor index");
+            require(!restored.isAnchorCompleted("world", incomplete),
+                    "recovery incorrectly marked an incomplete anchor completed");
+            require(restored.incompleteAnchors("world").equals(java.util.Set.of(incomplete)),
+                    "disk-backed incomplete-anchor query returned incorrect results");
+            require(restored.appendAnchorStarted("world", incomplete) == startedSequence,
+                    "recovered started-anchor sequence changed");
+            require(restored.appendAnchorCompleted("world", completed) == completedSequence,
+                    "recovered completed-anchor sequence changed");
+            require(restored.stats().startedAnchorCount() == 2
+                            && restored.stats().completedAnchorCount() == 1,
+                    "anchor stats do not reflect disk-backed indexes");
+        }
+    }
+
     private static void compactionCheckpointsCompactedHistoryBeforePostCheckpointAppend() throws Exception {
         Path directory = Files.createTempDirectory("journal-compaction-event-cap");
         Path wal = directory.resolve("world.wal");
