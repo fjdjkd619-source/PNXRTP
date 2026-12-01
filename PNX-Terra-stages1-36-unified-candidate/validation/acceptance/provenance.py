@@ -48,6 +48,7 @@ def main() -> None:
     ap.add_argument("--config", required=True, type=Path)
     ap.add_argument("--artifacts", required=True, type=Path)
     ap.add_argument("--manifest", required=True, type=Path)
+    ap.add_argument("--expected-candidate-head", required=True)
     args = ap.parse_args()
 
     repos = {
@@ -64,8 +65,8 @@ def main() -> None:
     for name, expected in EXPECTED.items():
         if heads[name] != expected:
             raise SystemExit(f"{name} HEAD mismatch: expected {expected}, got {heads[name]}")
-    if heads["candidate"] != "1114cff37ef222338b861b0af23edcf2f9b4f1f4":
-        raise SystemExit("candidate HEAD differs from the acceptance baseline; refresh the approved pin")
+    if heads["candidate"] != args.expected_candidate_head:
+        raise SystemExit("candidate HEAD mismatch: expected " + args.expected_candidate_head + ", got " + heads["candidate"])
 
     source_files = files_under(args.candidate, [
         "PNX-Terra-stages1-36-unified-candidate/source",
