@@ -6,6 +6,7 @@ import java.nio.file.Path;
 public final class PlacementJournalCompactionTest {
     public static void main(String[] args) throws Exception {
         compactsWalAndReplaysNewerEvents();
+        rebuildsDiskBackedPlacementRecordsFromWal();
         compactionCheckpointsCompactedHistoryBeforePostCheckpointAppend();
         finishesCompactionInterruptedAfterMarkerPublication();
         replaysEventsAppendedAfterStandaloneCheckpoint();
@@ -35,6 +36,40 @@ public final class PlacementJournalCompactionTest {
         }
     }
 
+
+    private static void rebuildsDiskBackedPlacementRecordsFromWal() throws Exception {
+        Path directory = Files.createTempDirectory("journal-placement-shard-rebuild");
+        Path wal = directory.resolve("world.wal");
+        Path indexRoot = directory.resolve("world.wal.indexes");
+        ChunkPos target = new ChunkPos(3, -2);
+        PlacementRecord expected = new PlacementRecord(
+                new PlacementKey("world", 77L, new ChunkPos(1, 1),
+                        "test-feature", "test-structure", 48, 70, -32, 1, 9L),
+                java.util.List.of(new BlockWrite(48, 70, -32, 0,
+                        "minecraft:stone".getBytes(java.nio.charset.StandardCharsets.UTF_8))));
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            journal.appendPlacement(expected);
+            require(journal.placementsFor(new ChunkPos(3, -2)).size() == 1,
+                    "disk-backed placement was not indexed for its target chunk");
+        }
+        try (var paths = Files.walk(indexRoot)) {
+            Path shard = paths.filter(Files::isRegularFile).findFirst()
+                    .orElseThrow(() -> new AssertionError("placement shard file was not published"));
+            byte[] corrupt = Files.readAllBytes(shard);
+            corrupt[corrupt.length - 1] ^= 0x01;
+            Files.write(shard, corrupt);
+        }
+        try (PlacementJournal restored = new PlacementJournal(wal)) {
+            java.util.List<PlacementRecord> records = restored.placementsFor(new ChunkPos(3, -2));
+            require(records.size() == 1, "WAL recovery did not rebuild the disk-backed placement record");
+            require(records.get(0).key().equals(expected.key()),
+                    "rebuilt disk-backed placement key differs from the WAL record");
+            require(records.get(0).writes().equals(expected.writes()),
+                    "rebuilt disk-backed placement payload differs from the WAL record");
+            require(restored.stats().placementCount() == 1,
+                    "placement stats do not reflect the disk-backed index");
+        }
+    }
 
     @SuppressWarnings("unchecked")
     private static void compactionCheckpointsCompactedHistoryBeforePostCheckpointAppend() throws Exception {
