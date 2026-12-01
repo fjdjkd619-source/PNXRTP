@@ -15,6 +15,7 @@ public final class JournalCheckpointTest {
         streamsLargeCheckpointPayloadAndCleansTemporaryFiles();
         rejectsCheckpointPayloadTrailingBytes();
         journalExportsConsistentCheckpointSnapshot();
+        rejectsInvalidNoCopyCheckpointInput();
         System.out.println("JournalCheckpointTest: PASS");
     }
 
@@ -138,6 +139,19 @@ public final class JournalCheckpointTest {
             require(Files.size(wal) > 0L, "Stage 43 unexpectedly modified or truncated the WAL");
         }
         require(expected.lastSequence() == 2L, "checkpoint watermark does not match committed WAL prefix");
+    }
+
+    private static void rejectsInvalidNoCopyCheckpointInput() throws Exception {
+        Path directory = Files.createTempDirectory("journal-checkpoint-no-copy-validation");
+        Path file = directory.resolve("invalid.checkpoint");
+        List<JournalEvent> invalid = List.of(
+                new JournalEvent.AnchorStarted(2L, "world", new ChunkPos(1, 1)),
+                new JournalEvent.AnchorStarted(1L, "world", new ChunkPos(2, 2)));
+        expectIOException(() -> JournalCheckpoint.writeAtomically(file, 2L, invalid));
+        require(!Files.exists(file), "invalid no-copy checkpoint input was published");
+        try (var files = Files.list(directory)) {
+            require(files.count() == 0L, "invalid no-copy checkpoint left temporary files");
+        }
     }
 
     private static void expectIOException(IoAction action) throws Exception {
