@@ -129,6 +129,12 @@ jobs:
           set -euo pipefail
           python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/apply-mob-optimization.py \
             --pnx-root "$GITHUB_WORKSPACE/pnx"
+      - name: Verify applied villager, spawning and AI fixes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/test-mob-optimization.py \
+            --pnx-root "$GITHUB_WORKSPACE/pnx"
 
       - name: Compile and package Terra, PNX and adapter
         shell: bash
