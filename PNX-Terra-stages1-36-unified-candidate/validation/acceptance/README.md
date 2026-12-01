@@ -7,7 +7,7 @@ These are independent Terra/adapter acceptance fixtures. They do not implement, 
 After ConfigPack migration and overlay generation:
 
 ```bash
-python3 validation/acceptance/verify_bounds_jar.py \
+python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/acceptance/verify_bounds_jar.py \
   --adapter-jar artifact-output/adapter/PNX-Terra-1.0.0.jar \
   --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
   --output evidence/catalog-jar.json
@@ -18,7 +18,7 @@ The verifier reflects into the exact JAR, requires at least 228 profiles, requir
 ## 2–5. Saved biome IDs, physical structure fixtures, cross-chunk save/reopen
 
 ```bash
-bash validation/acceptance/run-world-storage-acceptance.sh \
+bash candidate/PNX-Terra-stages1-36-unified-candidate/validation/acceptance/run-world-storage-acceptance.sh \
   --server-jar artifact-output/pnx/powernukkitx.jar \
   --adapter-jar artifact-output/adapter/PNX-Terra-1.0.0.jar \
   --config-pack artifact-output/content-pack/terra-overworld-fantasy \
@@ -43,7 +43,7 @@ The plugin:
 Capture after all overlays and JAR packaging:
 
 ```bash
-python3 validation/acceptance/provenance.py capture \
+python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/acceptance/provenance.py capture \
   --candidate candidate --pnx pnx --terra terra --adapter adapter \
   --config terra-config --artifacts artifact-output \
   --expected-candidate-head "$CANDIDATE_HEAD" \
@@ -57,7 +57,7 @@ Then run the same command with `verify` to recompute and compare all source, ove
 After the pinned checkouts, overlays, ConfigPack migration and JAR packaging are ready, run:
 
 ```bash
-bash validation/acceptance/run-acceptance.sh \
+bash candidate/PNX-Terra-stages1-36-unified-candidate/validation/acceptance/run-acceptance.sh \
   --candidate candidate --pnx pnx --terra terra \
   --adapter-checkout adapter --config-checkout terra-config \
   --artifacts artifact-output \
