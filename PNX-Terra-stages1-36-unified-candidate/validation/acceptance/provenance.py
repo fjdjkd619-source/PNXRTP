@@ -76,6 +76,10 @@ def main() -> None:
     ])
     overlay_files = {
         "pnx": files_under(args.pnx, ["src/main/java", "src/main/resources"]),
+        "terra_build_configuration": files_under(args.terra, [
+            "buildSrc/src/main/kotlin/DependencyConfig.kt",
+            "buildSrc/build.gradle.kts",
+        ]),
         "adapter": files_under(args.adapter, ["src/main/java", "src/main/resources"]),
     }
     configpack_files = files_under(args.config, [
