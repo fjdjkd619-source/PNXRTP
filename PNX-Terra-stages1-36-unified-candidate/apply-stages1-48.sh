@@ -72,10 +72,14 @@ install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementJour
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java"
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java"
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java"
 
 # Stage 11's synthetic finalization test relies on FakeChunk and mutable LevelDBStorage
 # hooks that do not exist in the pinned production PNX checkout. Do not add that fixture

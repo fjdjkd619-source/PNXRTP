@@ -731,6 +731,7 @@ B. Исправление identity memory bounds
 - Для anchor и applied-chunk identity введён общий лимит 32 MiB на суммарный UTF-8 размер world keys; превышение fail-closed до durable append.
 - Placement world key также ограничен 256 UTF-8 bytes; суммарный placement payload по-прежнему ограничен 64 MiB.
 - WAL UTF-8 decode стал строгим: malformed sequences отклоняются, а не заменяются символом U+FFFD.
+- Stage 1–48 installer дополнен копированием и cmp-проверкой canonical JournalCheckpoint.java в adapter checkout; strict checkpoint world-key limit теперь применяется не только в overlay tests, но и в исходнике, который реально компилирует CI.
 - Никакие авторитетные placement, anchor, applied digest или UUID owner записи не вытесняются.
 
 C. Добавленные регрессионные тесты
