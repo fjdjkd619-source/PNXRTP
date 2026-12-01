@@ -53,10 +53,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ghidra"
           curl -fL --retry 3 "$URL" -o "$RUNNER_TEMP/ghidra/ghidra.zip"
           unzip -q "$RUNNER_TEMP/ghidra/ghidra.zip" -d "$RUNNER_TEMP/ghidra"
-          GHIDRA_DIR="$(find "$RUNNER_TEMP/ghidra" -maxdepth 2 -type f -name analyzeHeadless -printf '%h\n' | head -n 1)"
-          test -x "$GHIDRA_DIR/analyzeHeadless"
+          GHIDRA_BIN="$(find "$RUNNER_TEMP/ghidra" -maxdepth 3 -type f -name analyzeHeadless -print -quit)"
+          test -x "$GHIDRA_BIN"
+          GHIDRA_DIR="$(dirname "$(dirname "$GHIDRA_BIN")")"
           echo "install_dir=$GHIDRA_DIR" >> "$GITHUB_OUTPUT"
-          "$GHIDRA_DIR/analyzeHeadless" -version || true
+          "$GHIDRA_BIN" -version || true
 
       - name: Run Ghidra analysis and export functions referenced by AI/trade strings
         if: success()
