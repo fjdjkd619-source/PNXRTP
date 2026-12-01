@@ -42,24 +42,22 @@ public final class PlacementJournalCompactionTest {
         Path wal = directory.resolve("world.wal");
         Path indexRoot = directory.resolve("world.wal.indexes");
         ChunkPos target = new ChunkPos(3, -2);
-        PlacementRecord expected = new PlacementRecord(
-                new PlacementKey("world", 77L, new ChunkPos(1, 1),
-                        "test-feature", "test-structure", 48, 70, -32, 1, 9L),
+        PlacementKey expectedKey = new PlacementKey("world", 77L, new ChunkPos(1, 1),
+                "test-feature", "test-structure", 48, 70, -32, 1, 9L);
+        java.util.UUID stableEntityUuid = EntitySpawnIntent.deterministicUuid(expectedKey.stableId(), 0);
+        EntitySpawnIntent spawn = new EntitySpawnIntent(stableEntityUuid, "minecraft:pig",
+                48.5, 70.0, -31.5, 0.0f, 0.0f, new byte[0]);
+        PlacementRecord expected = new PlacementRecord(expectedKey,
                 java.util.List.of(new BlockWrite(48, 70, -32, 0,
-                        "minecraft:stone".getBytes(java.nio.charset.StandardCharsets.UTF_8))));
+                        "minecraft:stone".getBytes(java.nio.charset.StandardCharsets.UTF_8))),
+                java.util.List.of(), java.util.List.of(), java.util.List.of(spawn));
         try (PlacementJournal journal = new PlacementJournal(wal)) {
             journal.appendPlacement(expected);
             require(journal.placementsFor(new ChunkPos(3, -2)).size() == 1,
                     "disk-backed placement was not indexed for its target chunk");
         }
-        Path targetIndexRoot = indexRoot.resolve("targets");
-        try (var paths = Files.walk(targetIndexRoot)) {
-            Path shard = paths.filter(Files::isRegularFile).findFirst()
-                    .orElseThrow(() -> new AssertionError("target membership shard was not published"));
-            byte[] corrupt = Files.readAllBytes(shard);
-            corrupt[corrupt.length - 1] ^= 0x01;
-            Files.write(shard, corrupt);
-        }
+        corruptFirstShard(indexRoot.resolve("targets"), "target membership");
+        corruptFirstShard(indexRoot.resolve("entity-owners"), "entity-owner");
         try (PlacementJournal restored = new PlacementJournal(wal)) {
             java.util.List<PlacementRecord> records = restored.placementsFor(new ChunkPos(3, -2));
             require(records.size() == 1, "WAL recovery did not rebuild the disk-backed placement record");
@@ -69,6 +67,23 @@ public final class PlacementJournalCompactionTest {
                     "rebuilt disk-backed placement payload differs from the WAL record");
             require(restored.stats().placementCount() == 1,
                     "placement stats do not reflect the disk-backed index");
+            PlacementKey conflictingKey = new PlacementKey("world", 77L, new ChunkPos(1, 1),
+                    "test-feature", "test-structure", 48, 70, -32, 1, 10L);
+            PlacementRecord conflicting = new PlacementRecord(conflictingKey,
+                    java.util.List.of(new BlockWrite(49, 70, -32, 0,
+                            "minecraft:dirt".getBytes(java.nio.charset.StandardCharsets.UTF_8))),
+                    java.util.List.of(), java.util.List.of(), java.util.List.of(spawn));
+            expectIOException(() -> restored.appendPlacement(conflicting));
+        }
+    }
+
+    private static void corruptFirstShard(Path familyRoot, String description) throws Exception {
+        try (var paths = Files.walk(familyRoot)) {
+            Path shard = paths.filter(Files::isRegularFile).findFirst()
+                    .orElseThrow(() -> new AssertionError(description + " shard was not published"));
+            byte[] corrupt = Files.readAllBytes(shard);
+            corrupt[corrupt.length - 1] ^= 0x01;
+            Files.write(shard, corrupt);
         }
     }
 
