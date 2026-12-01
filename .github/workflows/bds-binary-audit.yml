@@ -33,10 +33,14 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y binutils file unzip curl jq llvm
-          python -m pip install --upgrade pip pefile
+          python -m pip install --upgrade pip pefile lz4 zstandard
 
       - name: Inventory archive, fingerprint binaries, parse PE/ELF, strings and disassembly
         run: python "AI mobs/tools/analyze_bds_binary.py"
+
+      - name: Extract and inspect compiled AI, spawn and villager-trading pack archives
+        if: success()
+        run: python "AI mobs/tools/analyze_bds_packs.py"
 
       - name: Set up Java for Ghidra
         if: always()
@@ -90,6 +94,58 @@ jobs:
               -deleteProject 2>&1 | tee "$DEST/ghidra.log"
           done
           find bds-audit/ghidra -maxdepth 2 -type f -print
+
+      - name: Run isolated BDS startup smoke test with the complete server package
+        if: always()
+        shell: bash
+        run: |
+          set -u
+          TMP="$RUNNER_TEMP/bds-runtime"
+          mkdir -p "$TMP" bds-audit
+          unzip -q "reference/BDS/bedrock-server-1.26.66.1.zip" -d "$TMP"
+          chmod +x "$TMP/bedrock_server"
+          cat > "$TMP/server.properties" <<'EOF'
+          server-name=BDS-AI-AUDIT
+          gamemode=survival
+          force-gamemode=false
+          difficulty=normal
+          allow-cheats=true
+          max-players=1
+          online-mode=false
+          allow-list=false
+          server-port=19192
+          server-portv6=19193
+          server-ip=127.0.0.1
+          view-distance=6
+          tick-distance=4
+          max-threads=4
+          level-name=AuditWorld
+          level-seed=126661
+          default-player-permission-level=member
+          texturepack-required=false
+          content-log-file-enabled=true
+          EOF
+          cd "$TMP"
+          set +e
+          timeout --signal=INT --kill-after=10s 60s ./bedrock_server > "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log" 2>&1
+          RC=$?
+          set -e
+          cd "$GITHUB_WORKSPACE"
+          if grep -q "Failed to load Vanilla Resource Pack" bds-audit/runtime-smoke.log; then
+            STATUS="FAIL: vanilla resource pack did not load"
+          elif grep -Eqi "Server started|IPv4 supported|Server is running" bds-audit/runtime-smoke.log; then
+            STATUS="PASS: BDS reached its running state; exit code $RC follows timeout shutdown"
+          else
+            STATUS="INCONCLUSIVE: inspect runtime-smoke.log; exit code $RC"
+          fi
+          printf '%s\n' "$STATUS" > bds-audit/runtime-smoke-status.txt
+          {
+            echo
+            echo '## Runtime startup smoke test'
+            cat bds-audit/runtime-smoke-status.txt
+            echo 'Full console output is attached as runtime-smoke.log.'
+          } >> bds-audit/BDS_BINARY_AUDIT_RESULTS.md
+          echo "$STATUS"
 
       - name: Add Ghidra findings to the report
         if: always()
