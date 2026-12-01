@@ -268,6 +268,51 @@ def main() -> None:
         )
     ])
 
+    behavior_group = "src/main/java/org/powernukkitx/entity/ai/behaviorgroup/BehaviorGroup.java"
+    edit(root, behavior_group, [
+        (
+            """    protected RouteFindingManager.RouteFindingTask routeFindingTask;
+
+    protected long blockChangeCache;""",
+            """    protected RouteFindingManager.RouteFindingTask routeFindingTask;
+
+    // Pathfinding runs on a separate pool. Its completion callback must never mutate
+    // the entity; publish completion and apply route results from asyncPrepare instead.
+    protected volatile boolean routeResultReady;
+
+    protected long blockChangeCache;"""
+        ),
+        (
+            """        Vector3 target = entity.getMoveTarget();
+        if (target == null) {""",
+            """        // Consume pathfinder output on the entity AI tick, not on a RouteFindingThread.
+        // This avoids concurrent writes to movement direction, controller flags and chunk state.
+        if (routeFindingTask != null && routeFindingTask.getFinished() && routeResultReady) {
+            updateMoveDirection(entity);
+            entity.setShouldUpdateMoveDirection(false);
+            setForceUpdateRoute(false);
+            cacheSectionBlockChange(entity.level,
+                    calPassByChunkSections(routeFinder.getRoute().stream().map(Node::getVector3).toList(), entity.level));
+            routeResultReady = false;
+        }
+        Vector3 target = entity.getMoveTarget();
+        if (target == null) {"""
+        ),
+        (
+            """                RouteFindingManager.getInstance().submit(routeFindingTask = new RouteFindingManager.RouteFindingTask(routeFinder, task -> {
+                    updateMoveDirection(entity);
+                    entity.setShouldUpdateMoveDirection(false);
+                    setForceUpdateRoute(false);
+                    //write the section change record
+                    cacheSectionBlockChange(entity.level, calPassByChunkSections(this.routeFinder.getRoute().stream().map(Node::getVector3).toList(), entity.level));
+                }).setStart(entity.clone()).setTarget(target));""",
+            """                routeResultReady = false;
+                RouteFindingManager.getInstance().submit(routeFindingTask = new RouteFindingManager.RouteFindingTask(
+                        routeFinder, task -> routeResultReady = true
+                ).setStart(entity.clone()).setTarget(target));"""
+        )
+    ])
+
     chunk = "src/main/java/org/powernukkitx/level/format/Chunk.java"
     edit(root, chunk, [
         (
@@ -393,6 +438,12 @@ def main() -> None:
             "if (spawnedHerd) {",
             "int spawnedEntityCount = 0;",
         ],
+        behavior_group: [
+            "protected volatile boolean routeResultReady;",
+            "routeFinder, task -> routeResultReady = true",
+            "if (routeFindingTask != null && routeFindingTask.getFinished() && routeResultReady)",
+            "cacheSectionBlockChange(entity.level,",
+        ],
     }
     for relative, expected in checks.items():
         text = (root / relative).read_text(encoding="utf-8")
@@ -402,7 +453,7 @@ def main() -> None:
 
     print("PNX_MOB_OPTIMIZATION_PATCH=PASS")
     print("Villager trade lifecycle, recipe restoration, trade XP, two-input recipes,")
-    print("per-attempt herd limit, per-entity global cap check and spawn counting updated.")
+    print("per-attempt herd limit, shared spawn cap, spawn counting and deferred AI route application updated.")
 
 
 if __name__ == "__main__":
