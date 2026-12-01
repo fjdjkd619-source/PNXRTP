@@ -40,6 +40,20 @@ PY
 done
 TERRA_BUILDSRC="$TERRA/buildSrc/build.gradle.kts"
 [[ -f "$TERRA_BUILDSRC" ]] || { echo "Missing Terra buildSrc build file" >&2; exit 1; }
+# The kotlin-dsl plugin already applies Kotlin/JVM with Gradle's embedded Kotlin.
+# The explicit versioned kotlin("jvm") plugin causes a redundant plugin-portal
+# resolution (and an unnecessary Maven Central request) before the build can start.
+python3 - "$TERRA_BUILDSRC" <<'PY'
+import pathlib, sys
+path = pathlib.Path(sys.argv[1])
+content = path.read_text()
+line = '    kotlin("jvm") version embeddedKotlinVersion\\n'
+if line in content:
+    content = content.replace(line, '', 1)
+elif 'kotlin("jvm") version embeddedKotlinVersion' in content:
+    raise SystemExit("Unexpected formatting for redundant Kotlin JVM plugin declaration")
+path.write_text(content)
+PY
 if ! grep -q "$MAVEN_CENTRAL_MIRROR" "$TERRA_BUILDSRC"; then
   python3 - "$TERRA_BUILDSRC" "$MAVEN_CENTRAL_MIRROR" <<'PY'
 import pathlib, sys
