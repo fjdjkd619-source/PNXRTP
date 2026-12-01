@@ -101,7 +101,7 @@ final class JournalEventExternalCompactor {
         Path run = Files.createTempFile(directory, "pnx-run-", ".bin");
         boolean published = false;
         try (DataOutputStream output = new DataOutputStream(new BufferedOutputStream(
-                Files.newOutputStream(run, StandardOpenOption.TRUNCATE_EXISTING)))) {
+                Files.newOutputStream(run, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE)))) {
             for (JournalEvent event : buffer) writeRecord(output, event);
             published = true;
         } finally {
