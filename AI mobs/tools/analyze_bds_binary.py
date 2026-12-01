@@ -88,7 +88,7 @@ rx=re.compile(r"villager|trade|recipe|profession|merchant|entity|mob|spawn|popul
 for p,d in results:
  if d["format"] not in ("PE","ELF"):continue
  rc,s=run(["strings","-a","-n","5",str(p)],240);(out/(p.name+".strings.txt")).write_text(s,encoding="utf-8",errors="replace")
- hits=[x for x in s.splitlines() if rx.search(x) and not re.search(r"weapon",x,re.I)]
+ hits=[x for x in s.splitlines() if rx.search(x) and "/" not in x and not x.lower().endswith(".json") and not x.lower().endswith("_trades")]
  w("### {}: {} strings, {} relevant matches".format(p.name,len(s.splitlines()),len(hits)))
  for x in hits[:1000]:w("- "+x[:260].replace("|","/"))
  w("- Full strings output is in the audit artifact.");w("")
