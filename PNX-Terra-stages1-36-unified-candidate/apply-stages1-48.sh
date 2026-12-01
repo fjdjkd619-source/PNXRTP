@@ -67,6 +67,48 @@ PY
 
 bash "$ROOT/apply-stages1-47.sh" "$@"
 
+# Register a Level.close() bridge so world unload and server shutdown drain
+# world-scoped persistence owners before the Level provider is released.
+install -D "$ROOT/source/org/powernukkitx/level/LevelLifecycleHooks.java" \
+  "$PNX/src/main/java/org/powernukkitx/level/LevelLifecycleHooks.java"
+python3 - "$PNX/src/main/java/org/powernukkitx/level/Level.java" <<'PY'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+source = path.read_text(encoding="utf-8")
+marker = "    public void close() {\n"
+call = marker + "        LevelLifecycleHooks.fire(this);\n"
+if call in source:
+    print("[PNX-Terra] Level lifecycle hook already installed")
+elif source.count(marker) == 1:
+    path.write_text(source.replace(marker, call, 1), encoding="utf-8")
+    print("[PNX-Terra] Installed Level.close lifecycle hook")
+else:
+    raise SystemExit("Expected exactly one Level.close() method; refusing unsafe lifecycle patch")
+PY
+
+
+# Stage 51 persistence lifecycle sources are the canonical adapter implementation.
+for file in \
+  "crosschunk/runtime/PnxGenerationJournalRuntime.java" \
+  "crosschunk/scheduler/CrossChunkDependencyScheduler.java" \
+  "crosschunk/finalize/ChunkFinalizationCoordinator.java" \
+  "crosschunk/finalize/PnxCrossChunkFinalizer.java" \
+  "crosschunk/lifecycle/RuntimeCloseSequence.java"; do
+  install -D "$ROOT/source/org/powernukkitx/terra/$file" \
+    "$ADAPTER/src/main/java/org/powernukkitx/terra/$file"
+done
+for file in \
+  "crosschunk/runtime/PnxGenerationJournalRuntime.java" \
+  "crosschunk/scheduler/CrossChunkDependencyScheduler.java" \
+  "crosschunk/finalize/ChunkFinalizationCoordinator.java" \
+  "crosschunk/finalize/PnxCrossChunkFinalizer.java" \
+  "crosschunk/lifecycle/RuntimeCloseSequence.java"; do
+  cmp "$ROOT/source/org/powernukkitx/terra/$file" \
+    "$ADAPTER/src/main/java/org/powernukkitx/terra/$file"
+done
+
 # Install canonical bounded-retention WAL, checkpoint bounds and placement fan-out guard.
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java"

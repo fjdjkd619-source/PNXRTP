@@ -23,6 +23,7 @@ public class Level {
   public boolean generateChunkToStage(int x,int z,String stage,boolean recover){return true;}
 }
 JAVA
+
 mapfile -t SOURCES < <(find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' \
   | grep -v '/TerraGenerator.java$' \
   | grep -v '/handles/PNXWorldHandle.java$' \
@@ -41,5 +42,8 @@ mapfile -t SOURCES < <(find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' 
   | grep -v '/delegate/PNXStagedEntityDelegate.java$' \
   | grep -v '/delegate/PNXProtoChunk.java$' \
   | grep -v '/delegate/PNXStagedInventory.java$')
+mkdir -p "$BUILD/classes"
 javac --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}"
+java -cp "$BUILD/classes" org.powernukkitx.level.LevelLifecycleHooksTest
+java -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntimeLifecycleTest
 echo "PnxGenerationJournalRuntime Java 21 contract compile: PASS (Level.isChunkGenerating API)"

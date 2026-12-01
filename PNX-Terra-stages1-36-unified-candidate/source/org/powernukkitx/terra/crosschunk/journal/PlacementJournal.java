@@ -107,6 +107,7 @@ public final class PlacementJournal implements AutoCloseable {
         worldKeyBytes(record.key().worldKey());
         lock.lock();
         try {
+            ensureOpen();
             String id = record.key().stableId();
             PlacementRecord old = loadPlacement(id);
             if (old != null) {
@@ -141,6 +142,7 @@ public final class PlacementJournal implements AutoCloseable {
         int identityBytes = worldKeyBytes(worldKey);
         lock.lock();
         try {
+            ensureOpen();
             AnchorId id = new AnchorId(worldKey, anchor);
             Long existingSequence = readAnchorSequence("started-anchors", id);
             if (existingSequence != null) return existingSequence;
@@ -176,6 +178,7 @@ public final class PlacementJournal implements AutoCloseable {
         int identityBytes = worldKeyBytes(worldKey);
         lock.lock();
         try {
+            ensureOpen();
             String current = PlacementDigest.compute(placementsForUnsafe(target), target);
             if (!current.equals(digest)) throw new IOException("Projection changed before applied acknowledgement for " + target);
             ChunkId id = new ChunkId(worldKey, target);
@@ -209,7 +212,8 @@ public final class PlacementJournal implements AutoCloseable {
 
     public boolean isAnchorStarted(String worldKey, ChunkPos anchor) {
         lock.lock();
-        try { return readAnchorSequence("started-anchors", new AnchorId(worldKey, anchor)) != null; }
+        try {
+            ensureOpen(); return readAnchorSequence("started-anchors", new AnchorId(worldKey, anchor)) != null; }
         catch (IOException failure) { throw new IllegalStateException("Could not read started-anchor index", failure); }
         finally { lock.unlock(); }
     }
@@ -217,6 +221,7 @@ public final class PlacementJournal implements AutoCloseable {
     public boolean isChunkApplied(String worldKey, ChunkPos target, String digest) {
         lock.lock();
         try {
+            ensureOpen();
             AppliedChunkState state = readAppliedChunkState(new ChunkId(worldKey, target));
             return state != null && digest.equals(state.digest());
         } catch (IOException failure) {
@@ -227,6 +232,7 @@ public final class PlacementJournal implements AutoCloseable {
     public Set<ChunkPos> incompleteAnchors(String worldKey) {
         lock.lock();
         try {
+            ensureOpen();
             TreeSet<ChunkPos> result = new TreeSet<>();
             placementStore.forEach("started-anchors", (key, value) -> {
                 AnchorId id = decodeAnchorIndexKey(key);
@@ -245,6 +251,7 @@ public final class PlacementJournal implements AutoCloseable {
         int identityBytes = worldKeyBytes(worldKey);
         lock.lock();
         try {
+            ensureOpen();
             AnchorId id = new AnchorId(worldKey, anchor);
             Long completedSequence = readAnchorSequence("completed-anchors", id);
             if (completedSequence != null) return completedSequence;
@@ -360,6 +367,7 @@ public final class PlacementJournal implements AutoCloseable {
     public List<JournalEvent> events() {
         lock.lock();
         try {
+            ensureOpen();
             List<JournalEvent> result = new ArrayList<>(history.eventCount());
             history.forEach(result::add);
             return List.copyOf(result);
@@ -370,8 +378,15 @@ public final class PlacementJournal implements AutoCloseable {
         }
     }
     public List<PlacementRecord> placementsFor(ChunkPos target) {
-        lock.lock(); try { return placementsForUnsafe(target); }
-        finally { lock.unlock(); }
+        lock.lock();
+        try {
+            ensureOpen();
+            return placementsForUnsafe(target);
+        } catch (IOException failure) {
+            throw new IllegalStateException("Placement journal is not readable", failure);
+        } finally {
+            lock.unlock();
+        }
     }
 
     private List<PlacementRecord> placementsForUnsafe(ChunkPos target) {
@@ -687,11 +702,22 @@ public final class PlacementJournal implements AutoCloseable {
     }
     public boolean isAnchorCompleted(String worldKey, ChunkPos anchor) {
         lock.lock();
-        try { return readAnchorSequence("completed-anchors", new AnchorId(worldKey, anchor)) != null; }
+        try {
+            ensureOpen(); return readAnchorSequence("completed-anchors", new AnchorId(worldKey, anchor)) != null; }
         catch (IOException failure) { throw new IllegalStateException("Could not read completed-anchor index", failure); }
         finally { lock.unlock(); }
     }
-    public long lastSequence() { lock.lock(); try { return nextSequence - 1; } finally { lock.unlock(); } }
+    public long lastSequence() {
+        lock.lock();
+        try {
+            ensureOpen();
+            return nextSequence - 1;
+        } catch (IOException failure) {
+            throw new IllegalStateException("Placement journal is not readable", failure);
+        } finally {
+            lock.unlock();
+        }
+    }
     public Path path() { return path; }
 
     private void appendFrame(byte[] payload) throws IOException {
@@ -1212,6 +1238,7 @@ public final class PlacementJournal implements AutoCloseable {
     public JournalStats stats() throws IOException {
         lock.lock();
         try {
+            ensureOpen();
             return new JournalStats(channel.size(), history.eventCount(), placementCount, startedAnchorCount,
                     completedAnchorCount, appliedChunkCount, nextSequence - 1,
                     recoveryDurationNanos, recoveredTailBytes);

@@ -5,7 +5,11 @@ import org.powernukkitx.terra.crosschunk.journal.*;
 import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
 
 /**
@@ -22,7 +26,13 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
     private final PlacementJournal journal;
     private final AnchorRequester requester;
     private final ReentrantLock lock = new ReentrantLock();
+    private final Condition quiescent = lock.newCondition();
+    private final ScheduledThreadPoolExecutor retryExecutor;
+    private final Set<ScheduledFuture<?>> scheduledRetries = new HashSet<>();
+    private int activeTickets;
+    private int activeRequesterCalls;
     private volatile boolean closed;
+    private static final long CLOSE_TIMEOUT_NANOS = TimeUnit.SECONDS.toNanos(45);
     private final Map<ChunkPos, AnchorSession> sessions = new HashMap<>();
     private final Map<ChunkPos, TargetBarrier> targets = new HashMap<>();
     /** Reverse index: a completed source anchor refreshes only barriers that depend on it. */
@@ -40,6 +50,13 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         if (worldKey == null || worldKey.isBlank()) throw new IllegalArgumentException("worldKey is blank");
         this.worldKey=worldKey; this.journal=Objects.requireNonNull(journal,"journal");
         this.requester=Objects.requireNonNull(requester,"requester");
+        ThreadFactory factory = task -> {
+            Thread thread = new Thread(task, "PNX-Terra-dependency-retry");
+            thread.setDaemon(true);
+            return thread;
+        };
+        this.retryExecutor = new ScheduledThreadPoolExecutor(1, factory);
+        this.retryExecutor.setRemoveOnCancelPolicy(true);
     }
 
     /**
@@ -84,6 +101,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                 }
             }
             refresh(barrier);
+            activeRequesterCalls += toRequest.size();
         }finally{lock.unlock();}
         for(int requestIndex=0;requestIndex<toRequest.size();requestIndex++){
             ChunkPos anchor=toRequest.get(requestIndex);
@@ -105,8 +123,11 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                         submittingAnchors.remove(unsent);
                     }
                 } finally { lock.unlock(); }
-                barrier.ready.completeExceptionally(failure);break;
+                requesterCallsFinished(toRequest.size() - requestIndex);
+                barrier.ready.completeExceptionally(failure);
+                break;
             }
+            requesterCallsFinished(1);
         }
         if (requestDependencies && !barrier.ready.isDone()) scheduleRetry(barrier);
         return barrier.ready;
@@ -180,8 +201,28 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         try {
             if (closed || barrier.ready.isDone() || barrier.retryScheduled) return;
             barrier.retryScheduled = true;
-        } finally { lock.unlock(); }
-        CompletableFuture.delayedExecutor(250, TimeUnit.MILLISECONDS).execute(() -> retryMissingAnchors(barrier));
+            final ScheduledFuture<?>[] holder = new ScheduledFuture<?>[1];
+            try {
+                holder[0] = retryExecutor.schedule(() -> {
+                    try {
+                        retryMissingAnchors(barrier);
+                    } finally {
+                        lock.lock();
+                        try {
+                            scheduledRetries.remove(holder[0]);
+                            quiescent.signalAll();
+                        } finally {
+                            lock.unlock();
+                        }
+                    }
+                }, 250, TimeUnit.MILLISECONDS);
+                scheduledRetries.add(holder[0]);
+            } catch (java.util.concurrent.RejectedExecutionException closing) {
+                barrier.retryScheduled = false;
+            }
+        } finally {
+            lock.unlock();
+        }
     }
 
     private void retryMissingAnchors(TargetBarrier barrier) {
@@ -213,6 +254,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                     missing.add(anchor);
                 }
             }
+            activeRequesterCalls += missing.size();
         } finally { lock.unlock(); }
         if (barrier.firstRetryDiagnostic.compareAndSet(false, true)) {
             LOGGER.log(System.Logger.Level.INFO, String.format("[PNX-Terra] Cross-chunk barrier pending target=%s expected=%d completed=%d acceptedInFlight=%d retryableMissing=%d firstMissing=%s",
@@ -241,11 +283,27 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                         submittingAnchors.remove(unsent);
                     }
                 } finally { lock.unlock(); }
+                requesterCallsFinished(missing.size() - requestIndex);
                 barrier.ready.completeExceptionally(failure);
                 return;
             }
+            requesterCallsFinished(1);
         }
         if (!barrier.ready.isDone()) scheduleRetry(barrier);
+    }
+
+    private void requesterCallsFinished(int count) {
+        if (count == 0) return;
+        lock.lock();
+        try {
+            if (count < 0 || activeRequesterCalls < count) {
+                throw new IllegalStateException("Active dependency requester count underflow");
+            }
+            activeRequesterCalls -= count;
+            quiescent.signalAll();
+        } finally {
+            lock.unlock();
+        }
     }
 
     private void refresh(TargetBarrier barrier){
@@ -279,6 +337,9 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
          * preserves conservative behavior for requesters that cannot observe their queue state.
          */
         default boolean isInFlight(ChunkPos anchor) { return true; }
+
+        /** True only when the requester can reliably inspect its external generation queue. */
+        default boolean canObserveInFlight() { return false; }
     }
 
     private final class TargetBarrier{
@@ -296,12 +357,14 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         public ChunkPos anchor(){return anchor;}
         public PlacementTicket beginPlacement(){
             lock.lock();try{
+                CrossChunkDependencyScheduler.this.ensureOpen();
                 ensureOpen();
                 if(populationFinished)throw new IllegalStateException("Population already marked finished");
                 if(nextPlacementOrdinal==Long.MAX_VALUE)throw new IllegalStateException("Per-anchor placement ordinal exhausted");
                 long ordinal=nextPlacementOrdinal;
                 nextPlacementOrdinal=Math.incrementExact(nextPlacementOrdinal);
                 inFlight++;
+                activeTickets++;
                 return new PlacementTicket(this, ordinal);
             }finally{lock.unlock();}
         }
@@ -309,12 +372,47 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         public void finishPopulation() throws IOException{
             lock.lock();try{ensureOpen();populationFinished=true;tryComplete();}finally{lock.unlock();}
         }
-        private void ticketFinished(){lock.lock();try{if(inFlight<=0)throw new IllegalStateException("Placement ticket underflow");inFlight--;tryComplete();}catch(IOException e){failed=true;throw new JournalCommitException(e);}finally{lock.unlock();}}
+        private void ticketFinished(){
+            lock.lock();
+            try {
+                if (inFlight <= 0) throw new IllegalStateException("Placement ticket underflow");
+                inFlight--;
+                tryComplete();
+            } catch (IOException failure) {
+                failed = true;
+                sessions.remove(anchor, this);
+                requestedAnchors.remove(anchor);
+                submittingAnchors.remove(anchor);
+                quiescent.signalAll();
+                throw new JournalCommitException(failure);
+            } finally {
+                lock.unlock();
+            }
+        }
         private void tryComplete() throws IOException{
-            if(populationFinished&&inFlight==0&&!completed&&!failed){journal.appendAnchorCompleted(worldKey,anchor);completed=true;sessions.remove(anchor);refreshDependents(anchor);}
+            if(populationFinished&&inFlight==0&&!completed&&!failed){
+                journal.appendAnchorCompleted(worldKey,anchor);
+                completed=true;
+                sessions.remove(anchor, this);
+                refreshDependents(anchor);
+                quiescent.signalAll();
+            }
         }
         private void ensureOpen(){if(completed||failed||sessions.get(anchor)!=this)throw new IllegalStateException("Anchor session is not active");}
-        @Override public void close(){lock.lock();try{if(!completed){failed=true;sessions.remove(anchor);requestedAnchors.remove(anchor);submittingAnchors.remove(anchor);}}finally{lock.unlock();}}
+        @Override public void close(){
+            lock.lock();
+            try {
+                if(!completed){
+                    failed=true;
+                    sessions.remove(anchor, this);
+                    requestedAnchors.remove(anchor);
+                    submittingAnchors.remove(anchor);
+                    quiescent.signalAll();
+                }
+            } finally {
+                lock.unlock();
+            }
+        }
     }
 
     public final class PlacementTicket implements AutoCloseable{
@@ -323,7 +421,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         /** Deterministic per-anchor root-placement ordinal, replayed from zero with the anchor. */
         public long ordinal(){return ordinal;}
         /** WAL append is fsynced before the ticket is released and before the anchor can complete. */
-        public long commit(PlacementRecord record) throws IOException{
+        public synchronized long commit(PlacementRecord record) throws IOException{
             if(finished)throw new IllegalStateException("Ticket already finished");
             lock.lock();
             try { session.ensureOpen(); } finally { lock.unlock(); }
@@ -331,32 +429,128 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                 throw new IllegalArgumentException("Placement key does not belong to this world/anchor session");
             if(record.key().placementOrdinal()!=ordinal)
                 throw new IllegalArgumentException("Placement key ordinal does not match its ticket");
-            long sequence=journal.appendPlacement(record);finished=true;session.ticketFinished();return sequence;
+            long sequence=journal.appendPlacement(record);
+            finished=true;
+            try { session.ticketFinished(); }
+            finally { ticketReleased(); }
+            return sequence;
         }
-        public void abort(){if(finished)return;finished=true;session.ticketFinished();}
+        public synchronized void abort(){
+            if(finished)return;
+            finished=true;
+            try { session.ticketFinished(); }
+            finally { ticketReleased(); }
+        }
         @Override public void close(){abort();}
+    }
+
+    private void ticketReleased() {
+        lock.lock();
+        try {
+            if (activeTickets <= 0) throw new IllegalStateException("Active placement ticket underflow");
+            activeTickets--;
+            quiescent.signalAll();
+        } finally {
+            lock.unlock();
+        }
     }
 
     private void ensureOpen() {
         if (closed) throw new IllegalStateException("Cross-chunk dependency scheduler is closed");
     }
 
-    @Override public void close() {
+    /** Rejects new dependency work and cancels retries without invalidating active sessions/tickets. */
+    public void beginClose() {
+        List<TargetBarrier> pending;
         lock.lock();
         try {
             if (closed) return;
             closed = true;
-            for (TargetBarrier barrier : List.copyOf(targets.values())) {
-                if (!barrier.ready.isDone()) barrier.ready.completeExceptionally(
-                        new IllegalStateException("Cross-chunk dependency scheduler closed"));
+            for (ScheduledFuture<?> retry : scheduledRetries) retry.cancel(false);
+            scheduledRetries.clear();
+            retryExecutor.shutdownNow();
+            pending = List.copyOf(targets.values());
+        } finally {
+            lock.unlock();
+        }
+        IllegalStateException closing = new IllegalStateException("Cross-chunk dependency scheduler is closing");
+        for (TargetBarrier barrier : pending) {
+            if (!barrier.ready.isDone()) barrier.ready.completeExceptionally(closing);
+        }
+    }
+
+    @Override public void close() {
+        beginClose();
+        try {
+            if (!retryExecutor.awaitTermination(45, TimeUnit.SECONDS)) {
+                throw new IllegalStateException("Timed out stopping dependency retry executor");
             }
-            for (AnchorSession session : sessions.values()) session.failed = true;
-            sessions.clear();
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Interrupted while stopping dependency retry executor", interrupted);
+        }
+        long deadline = System.nanoTime() + CLOSE_TIMEOUT_NANOS;
+        while (true) {
+            List<ChunkPos> outstanding = null;
+            lock.lock();
+            try {
+                if (activeTickets == 0 && activeRequesterCalls == 0 && sessions.isEmpty()) {
+                    outstanding = List.copyOf(requestedAnchors);
+                } else {
+                    long remaining = deadline - System.nanoTime();
+                    if (remaining <= 0) {
+                        throw new IllegalStateException("Timed out draining dependency scheduler: activeTickets="
+                                + activeTickets + ", activeRequesterCalls=" + activeRequesterCalls
+                                + ", activeAnchorSessions=" + sessions.size());
+                    }
+                    try {
+                        quiescent.awaitNanos(Math.min(remaining, TimeUnit.MILLISECONDS.toNanos(25)));
+                    } catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                        throw new IllegalStateException("Interrupted while draining dependency scheduler", interrupted);
+                    }
+                }
+            } finally {
+                lock.unlock();
+            }
+            if (outstanding == null) continue;
+
+            boolean generationStillInFlight = false;
+            if (requester.canObserveInFlight()) {
+                for (ChunkPos anchor : outstanding) {
+                    try {
+                        if (requester.isInFlight(anchor)) {
+                            generationStillInFlight = true;
+                            break;
+                        }
+                    } catch (RuntimeException inspectionFailure) {
+                        generationStillInFlight = true;
+                        break;
+                    }
+                }
+            }
+            if (!generationStillInFlight) break;
+            long remaining = deadline - System.nanoTime();
+            if (remaining <= 0) {
+                throw new IllegalStateException("Timed out waiting for already-accepted PNX anchor requests to leave the generation queue");
+            }
+            try {
+                Thread.sleep(Math.min(25L, Math.max(1L, TimeUnit.NANOSECONDS.toMillis(remaining))));
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException("Interrupted while waiting for accepted PNX anchor requests", interrupted);
+            }
+        }
+
+        lock.lock();
+        try {
             targets.clear();
             barriersByAnchor.clear();
             requestedAnchors.clear();
             submittingAnchors.clear();
-        } finally { lock.unlock(); }
+        } finally {
+            lock.unlock();
+        }
     }
 
     public static final class JournalCommitException extends RuntimeException{

@@ -22,24 +22,22 @@ public final class PnxCrossChunkFinalizer {
 
     public static CompletableFuture<Void> applyTarget(PnxGenerationJournalRuntime runtime, Level level, IChunk generatingChunk) {
         ChunkPos target = new ChunkPos(generatingChunk.getX(), generatingChunk.getZ());
-        return runtime.startTargetFinalization(target, () -> {
-            Prepared<PnxChunkHandle> retained = runtime.getPendingFinalization(target);
-            if (retained != null) {
-                if (retained.chunk().chunk() != generatingChunk) {
-                    return CompletableFuture.failedFuture(new IllegalStateException(
-                            "Pending finalization belongs to a replaced chunk instance: " + target));
-                }
-                String currentDigest = PlacementDigest.compute(runtime.journal().placementsFor(target), target);
-                if (currentDigest.equals(retained.digest())) {
-                    // A previous attempt already prepared this exact chunk. In particular, keep
-                    // this handle after a save failure so the persist stage can retry without
-                    // applying block entities, entity spawns or physics a second time.
-                    return CompletableFuture.completedFuture(null);
-                }
-                // New anchor placements arrived after prepare. Discard only the stale handle;
-                // the next prepare replays the full current projection idempotently.
-                runtime.clearPendingFinalization(target, retained);
+        Prepared<PnxChunkHandle> retained = runtime.getPendingFinalization(target);
+        if (retained != null) {
+            if (retained.chunk().chunk() != generatingChunk) {
+                return CompletableFuture.failedFuture(new IllegalStateException(
+                        "Pending finalization belongs to a replaced chunk instance: " + target));
             }
+            String currentDigest = PlacementDigest.compute(runtime.journal().placementsFor(target), target);
+            if (!currentDigest.equals(retained.digest())) {
+                // A new anchor placement invalidated the prepared projection. Drop only this
+                // stale handle; the complete target operation is then prepared again.
+                runtime.discardStaleFinalization(target, retained);
+            }
+        }
+        return runtime.startTargetFinalization(target, () -> {
+            Prepared<PnxChunkHandle> current = runtime.getPendingFinalization(target);
+            if (current != null) return CompletableFuture.completedFuture(null);
             ChunkFinalizationCoordinator<PnxChunkHandle> coordinator = new ChunkFinalizationCoordinator<>(
                     runtime.worldKey(), runtime.journal(), Server.getInstance().getComputeThreadPool(),
                     PnxLevelExecutor.forLevel(level));
@@ -61,16 +59,20 @@ public final class PnxCrossChunkFinalizer {
         // Reuse the exact handle mutated during prepare. Creating a new PnxChunkHandle
         // around the same IChunk would fail the coordinator's handle identity check.
         // Still verify that the very same backing IChunk remains loaded in this Level.
-        coordinator.persist(prepared, () -> {
-            PnxChunkHandle preparedHandle = prepared.chunk();
-            IChunk loaded = level.getChunkIfLoaded(target.x(), target.z());
-            return loaded == preparedHandle.chunk() && loaded == generatingChunk
-                    ? preparedHandle : null;
-        });
-        // Keep the prepared handle available if save/acknowledgement throws. A later
-        // persistence retry must reuse the exact same chunk adapter and staged-intent state.
-        runtime.clearPendingFinalization(target, prepared);
-        LOGGER.info("[PNX-Terra] Cross-chunk target persisted chunk={}", target);
+        runtime.beginTargetPersistence(target, prepared);
+        try {
+            coordinator.persist(prepared, () -> {
+                PnxChunkHandle preparedHandle = prepared.chunk();
+                IChunk loaded = level.getChunkIfLoaded(target.x(), target.z());
+                return loaded == preparedHandle.chunk() && loaded == generatingChunk
+                        ? preparedHandle : null;
+            });
+            // Clear operation ownership only after save and durable WAL acknowledgement.
+            runtime.clearPendingFinalization(target, prepared);
+            LOGGER.info("[PNX-Terra] Cross-chunk target persisted chunk={}", target);
+        } finally {
+            runtime.endTargetPersistence(target);
+        }
     }
 
     private static PnxChunkHandle loadedHandle(Level level, ChunkPos target, IChunk expected) {
