@@ -331,15 +331,15 @@ def main() -> None:
     protected long blockChangeCache;"""
         ),
         (
+            """        Vector3 target = entity.getMoveTarget();
+        if (target == null) {""",
             """        if (routeFindingTask != null && routeFindingTask.getFinished() && routeFindingTask.getFailure() != null) {
             // A failed search must not leave the entity waiting forever on a finished task.
             routeFindingTask = null;
             routeResultReady = false;
             setForceUpdateRoute(true);
         }
-        Vector3 target = entity.getMoveTarget();
-        if (target == null) {""",
-            """        // Consume pathfinder output on the entity AI tick, not on a RouteFindingThread.
+        // Consume pathfinder output on the entity AI tick, not on a RouteFindingThread.
         // This avoids concurrent writes to movement direction, controller flags and chunk state.
         if (routeFindingTask != null && routeFindingTask.getFinished() && routeResultReady) {
             updateMoveDirection(entity);
