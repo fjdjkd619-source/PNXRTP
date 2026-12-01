@@ -1158,3 +1158,86 @@ Build + runtime smoke: https://github.com/fjdjkd619-source/PNXRTP/actions/runs/4
 - Runtime acceptance не пройдена: Terra pack не загружен из-за metavalue ENCHANTED_GROVE; дополнительно присутствует NetherNet native initialization error в CI.
 - Следующие задачи: исправить ENCHANTED_GROVE metavalue; добавить offline Tectonic/Terra config validation в workflow; обеспечить совместимый runtime для NetherNet или обоснованно отключить только сетевую native часть в smoke окружении, не маскируя ошибки генератора; повторить runtime smoke; после smoke перейти к проверке реальных terrain columns, biomes и placements.
 - Stage 51Q memory-bounded merge реализован и regression suite прошёл, но Stage 51 нельзя объявлять полностью завершённым до полного fault-injection и capacity/recovery аудита.
+
+
+======================================================================
+ДОПОЛНЕНИЕ №17 — ПЕРВИЧНЫЙ АУДИТ ИИ, ТОРГОВЛИ ЖИТЕЛЕЙ И NATURAL SPAWNING
+Дата: 01.12.2026
+Целевая upstream-версия PowerNukkitX: c57499365737654eca32df008751ef6bca5af142
+Рабочая ветка проекта: R16
+======================================================================
+
+17.1. Границы аудита
+Проверен pinned PowerNukkitX source, который реально используется workflow R16 (commit c57499365737654eca32df008751ef6bca5af142). Для сравнительного контекста дополнительно просмотрен более новый upstream snapshot 40cc8a53706caba70f1783a3650152677f271abf. Изменения в upstream snapshot не считаются автоматически применимыми к pinned версии.
+
+17.2. Подтверждённые дефекты торговли жителей
+Файлы:
+- src/main/java/org/powernukkitx/entity/passive/EntityVillagerV2.java
+- src/main/java/org/powernukkitx/utils/TradeRecipeBuildUtils.java
+- src/main/java/org/powernukkitx/inventory/TradeInventory.java
+- src/main/java/org/powernukkitx/inventory/request/CraftRecipeActionProcessor.java
+
+A. EntityVillagerV2.initEntity() восстанавливает состояние в неверном порядке:
+- canTrade вычисляется до чтения profession из NBT;
+- при отсутствии canTrade в NBT проверяется ещё не восстановленное поле profession (обычно default 0), поэтому может записаться canTrade=false;
+- затем profession читается через setProfession(..., false), который не вызывает applyProfession();
+- tradeInventory создаётся только если canTrade уже true.
+Это подтверждённая причина состояния, при котором житель имеет профессию, но не открывает окно торговли.
+
+B. Рецепты торговли не восстанавливаются при обычной загрузке сохранённого жителя:
+- tradeNetId — runtime-поле;
+- getTradeNetIds() создаёт пустой список при первом обращении;
+- рецепты и net IDs регистрируются в applyProfession();
+- initEntity() загружает профессию через setProfession(..., false), не вызывая applyProfession();
+- tradeNetIds/recipes не сохраняются в NBT.
+Следствие: даже если окно торговли удаётся открыть у повторно загруженного жителя, список предложений может оказаться пустым. Требуется детерминированное восстановление рецептов по profession + tradeSeed при загрузке.
+
+C. setTradeExp(int) содержит две явные ошибки:
+- ActorDataTypes.TRADE_EXPERIENCE устанавливается в константу 10 вместо tradeExp;
+- в NBT под ключом tradeExp записывается tradeTier вместо tradeExp.
+Это ломает корректное отображение/сохранение торгового опыта и дальнейшее повышение уровня.
+
+D. TradeRecipeBuildUtils.of(buyA, buyB, output) дважды записывает ключ buyCountA; второе значение — buyB.getCount(). Ключ buyCountB отсутствует. Требуется исправление и тест двухкомпонентного рецепта.
+
+E. CraftRecipeActionProcessor проверяет входные предметы и maxUses. Нужны отдельные тесты для однокомпонентной и двухкомпонентной торговли, нескольких запрошенных обменов, reputation price reduction, maxUses и некорректных/устаревших net IDs.
+
+17.3. Подтверждённые дефекты natural mob spawning
+Файлы:
+- src/main/java/org/powernukkitx/level/Level.java
+- src/main/java/org/powernukkitx/level/format/Chunk.java
+- src/main/java/org/powernukkitx/level/entity/spawners/SpawnRule.java
+
+A. Level.doMobSpawningNearPlayers() проходит квадрат чанков радиуса 5 вокруг каждого игрока (до 11x11 = 121 chunk за один spawn cycle), дедуплицируя пересекающиеся чанки.
+B. Level проверяет entitySpawnCap только один раз перед обходом чанков. Внутри цикла нет общего атомарного/reserved budget на все чанки текущего тика, поэтому несколько чанков могут одновременно в рамках одного цикла превысить global cap.
+C. Chunk.doMobSpawning() имеет независимую вероятность 1/51 на запуск обычной попытки и дополнительную вероятность 1/5 на саму попытку спавна. После этого выбирается одна координата X/Z, но затем выполняется полный проход по высоте от maxHeight до minHeight.
+D. Если применимые SpawnRule найдены на нескольких высотах одной вертикальной колонки, код запускает herd на каждой такой высоте: после успешного появления группы отсутствует выход из вертикального цикла. Это может создавать несколько групп одного типа в одном чанке за один вызов и является подтверждённой причиной чрезмерных кучных спавнов.
+E. Spawned entity count ограничивается локально на чанк через chunkSettings.spawnLimit(), но глобальный лимит не резервируется на уровне каждой отдельной сущности.
+F. SpawnRule хранит entityId, herdMin/herdMax, weight и набор block conditions. В этой модели отсутствует отдельная категория population control и независимые density caps для разных классов мобов.
+G. spawnedEntities собирается через stream().filter(...).toList() при попытке спавна; это создаёт временную коллекцию на каждом вызове. Можно заменить прямым подсчётом живых despawnable entities без выделения списка.
+
+17.4. Подтверждённые проблемы AI scheduling/diagnostics
+A. EntityIntelligent.asyncPrepare() вычисляет isActive через level.isHighLightChunk(), но результат не используется для пропуска или отложенного выполнения AI в этом методе. Нужно проверить задуманную семантику активности чанков до изменения: нельзя отключать AI мобов вне ближайшей 3x3 зоны, если они всё ещё должны симулироваться.
+B. Level запускает asyncPrepare() для EntityAsyncPrepare в async pool, но Exception внутри вызова перехватывается пустым catch (Exception e) {}. Ошибки AI скрываются и не оставляют диагностики. Нужен throttled/log-once diagnostic, чтобы не заспамить лог на каждом тике.
+C. В pinned BehaviorGroup.evaluateBehaviors() создаётся новый HashSet на каждую оценку, а периоды behavior/sensor хранятся через map-based tick timers. Более новый upstream snapshot 40cc8a5 использует reusable evaluation scratch list и PeriodicTrigger, что является кандидатом для контролируемого backport после сравнения семантики и тестов.
+
+17.5. Сравнение с официальной Bedrock spawning model
+Официальная документация Microsoft для Bedrock spawn rules описывает population_control, herd, density_limit, distance_filter, height_filter, biome/brightness/block conditions, spawn weights и spawn events. Документация также указывает типичный радиус появления мобов 24–128 блоков (в зависимости от simulation distance/условий).
+Это описание spawn-rule/behavior-pack модели Bedrock, а не публикация исходного кода внутреннего алгоритма BDS. BDS закрыт; внутренний C++ код нельзя считать доступным для прямого переноса. Сравнение следует проводить как black-box parity test: одинаковые миры, настройки, дистанции, временные интервалы и измерение количества/типов сущностей.
+
+17.6. План исправлений
+1. Trade lifecycle: восстановить profession до вычисления canTrade; для сохранённых торговцев регенерировать рецепты из profession + tradeSeed; гарантировать ненулевой TradeInventory для tradeable villagers; не менять явно сохранённое отключение торговли без причины.
+2. Trade data: исправить setTradeExp и buyCountB; покрыть торговлю unit/integration tests; проверить пакет UpdateTradePacket и открытие ContainerType.TRADE на Bedrock client.
+3. Spawn correctness: после успешного herd завершать вертикальный поиск для текущей попытки; считать живых сущностей без stream allocation; добавить глобальный spawn budget/reservation, соблюдающий world cap при обходе нескольких чанков.
+4. Spawn distribution: добавить population categories и density limits с безопасными дефолтами; проверить herd sizes, distance/height/biome conditions, despawn rules и chunk activity. Не копировать произвольные Java Edition числа вместо Bedrock-поведения.
+5. AI scheduler: устранить пустое подавление исключений; профилировать sensors, behavior evaluation, route finding и controllers; проверить и при необходимости перенести allocation reductions из более нового upstream BehaviorGroup.
+6. Tests: unit tests для рецептов/сохранения жителя; тесты lifecycle загрузки и торговли; deterministic spawn tests для одного столбца/чанка/глобального cap; нагрузочные тесты по количеству сущностей и времени AI tick.
+7. BDS comparison: подготовить повторяемый black-box benchmark на отдельном тестовом мире BDS и PNX с одинаковыми условиями. Не утверждать parity без измерений.
+
+17.7. Статус
+Это первичный статический аудит pinned upstream source. На момент записи никаких изменений PNX core не внесено, сборка и runtime-проверка исправлений не выполнялись. Следующий этап — реализация исправлений в R16 patch chain, добавление тестов и запуск CI.
+
+Ссылки на официальную документацию Bedrock:
+- https://learn.microsoft.com/en-us/minecraft/creator/documents/spawning/entityspawningdeepdive?view=minecraft-bedrock-stable
+- https://learn.microsoft.com/en-us/minecraft/creator/reference/content/spawnrulesreference/examples/spawnrules/spawn_rules?view=minecraft-bedrock-stable
+
+КОНЕЦ ДОПОЛНЕНИЯ №17
