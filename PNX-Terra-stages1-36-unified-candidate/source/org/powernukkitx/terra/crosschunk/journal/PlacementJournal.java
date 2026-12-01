@@ -85,8 +85,8 @@ public final class PlacementJournal implements AutoCloseable {
         }
         try {
             Path indexRoot = path.resolveSibling(path.getFileName() + ".indexes");
+            clearDerivedIndexDirectory(indexRoot);
             placementStore = new JournalShardedIndex(indexRoot);
-            placementStore.reset(); // All index data is rebuildable from the authoritative checkpoint and WAL.
             history = createHistorySpool();
             loadCheckpoint();
             finishInterruptedCompaction();
@@ -414,6 +414,16 @@ public final class PlacementJournal implements AutoCloseable {
     private void ensureAnchorCapacity(AnchorId id) throws IOException {
         if (!startedAnchors.contains(id) && startedAnchors.size() >= MAX_RETAINED_ANCHORS)
             throw capacityExceeded("started-anchor index", startedAnchors.size(), MAX_RETAINED_ANCHORS);
+    }
+
+    private static void clearDerivedIndexDirectory(Path directory) throws IOException {
+        if (Files.exists(directory)) {
+            try (var paths = Files.walk(directory)) {
+                for (Path candidate : paths.sorted(Comparator.reverseOrder()).toList())
+                    Files.deleteIfExists(candidate);
+            }
+        }
+        Files.createDirectories(directory);
     }
 
     private Path createScratchSpoolPath(Path directory) throws IOException {
