@@ -30,7 +30,6 @@ final class JournalEventSpool implements AutoCloseable {
     private DataOutputStream output;
     private long bytesWritten;
     private int eventCount;
-    private boolean sealed;
     private boolean closed;
 
     JournalEventSpool(Path path) throws IOException {
@@ -74,7 +73,8 @@ final class JournalEventSpool implements AutoCloseable {
 
     void forEach(JournalCheckpoint.EventConsumer consumer) throws IOException {
         Objects.requireNonNull(consumer, "consumer");
-        seal();
+        if (closed) throw new IOException("Event spool is closed");
+        output.flush();
         if (Files.size(path) != bytesWritten)
             throw new IOException("Event spool size does not match its written record count");
         try (DataInputStream input = new DataInputStream(
@@ -108,18 +108,8 @@ final class JournalEventSpool implements AutoCloseable {
         }
     }
 
-    private void seal() throws IOException {
-        if (closed) throw new IOException("Event spool is closed");
-        if (!sealed) {
-            output.flush();
-            output.close();
-            output = null;
-            sealed = true;
-        }
-    }
-
     private void ensureWritable() throws IOException {
-        if (closed || sealed || output == null)
+        if (closed || output == null)
             throw new IOException("Event spool is not writable");
     }
 
