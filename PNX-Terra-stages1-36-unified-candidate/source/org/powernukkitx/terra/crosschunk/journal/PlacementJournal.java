@@ -47,7 +47,7 @@ public final class PlacementJournal implements AutoCloseable {
     private JournalEventSpool history;
     private JournalShardedIndex placementStore;
     private int placementCount;
-    private final Map<java.util.UUID, String> entitySpawnOwners = new HashMap<>();
+    private int retainedEntityOwnerCount;
     private final Set<AnchorId> completedAnchors = new HashSet<>();
     private final Set<AnchorId> startedAnchors = new HashSet<>();
     private final Map<ChunkId, String> appliedDigests = new HashMap<>();
@@ -123,8 +123,8 @@ public final class PlacementJournal implements AutoCloseable {
             placementCount++;
             placementSequences.put(id, sequence);
             retainedPlacementBytes += payload.length;
-            record.entitySpawns().forEach(spawn -> entitySpawnOwners.put(spawn.stableUuid(), id));
             try {
+                publishEntitySpawnOwners(id, record);
                 indexPlacement(record);
             } catch (IOException | RuntimeException failure) {
                 poisoned = true;
@@ -385,9 +385,41 @@ public final class PlacementJournal implements AutoCloseable {
             if (!seenInPlacement.add(spawn.stableUuid())) {
                 throw new IOException("Placement contains duplicate entity UUID: " + spawn.stableUuid());
             }
-            String owner = entitySpawnOwners.get(spawn.stableUuid());
+            String owner = readEntitySpawnOwner(spawn.stableUuid());
             if (owner != null && !owner.equals(placementId))
                 throw new IOException("Entity UUID is already owned by another placement: " + spawn.stableUuid());
+        }
+    }
+
+    private String readEntitySpawnOwner(java.util.UUID stableUuid) throws IOException {
+        byte[] encoded = placementStore.get("entity-owners", stableUuid.toString());
+        if (encoded == null) return null;
+        String owner;
+        try {
+            owner = StandardCharsets.UTF_8.newDecoder()
+                    .onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT)
+                    .decode(ByteBuffer.wrap(encoded)).toString();
+        } catch (CharacterCodingException malformed) {
+            throw new IOException("Invalid UTF-8 entity-owner placement identity", malformed);
+        }
+        if (!owner.matches("[0-9a-f]{64}"))
+            throw new IOException("Invalid entity-owner placement identity");
+        return owner;
+    }
+
+    private void publishEntitySpawnOwners(String placementId, PlacementRecord record) throws IOException {
+        for (EntitySpawnIntent spawn : record.entitySpawns()) {
+            String key = spawn.stableUuid().toString();
+            boolean inserted = placementStore.putIfAbsent("entity-owners", key,
+                    placementId.getBytes(StandardCharsets.UTF_8));
+            if (inserted) {
+                retainedEntityOwnerCount++;
+            } else {
+                String existing = readEntitySpawnOwner(spawn.stableUuid());
+                if (!placementId.equals(existing))
+                    throw new IOException("Entity UUID ownership changed during publication: " + key);
+            }
         }
     }
 
@@ -448,9 +480,9 @@ public final class PlacementJournal implements AutoCloseable {
         if (encodedBytes > MAX_RETAINED_PLACEMENT_BYTES - retainedPlacementBytes)
             throw capacityExceeded("retained placement payload bytes", retainedPlacementBytes + encodedBytes,
                     MAX_RETAINED_PLACEMENT_BYTES);
-        if (record.entitySpawns().size() > MAX_RETAINED_ENTITY_UUIDS - entitySpawnOwners.size())
+        if (record.entitySpawns().size() > MAX_RETAINED_ENTITY_UUIDS - retainedEntityOwnerCount)
             throw capacityExceeded("entity UUID ownership index",
-                    entitySpawnOwners.size() + record.entitySpawns().size(), MAX_RETAINED_ENTITY_UUIDS);
+                    retainedEntityOwnerCount + record.entitySpawns().size(), MAX_RETAINED_ENTITY_UUIDS);
         int targetCount = record.targetChunks().size();
         if (targetCount > MAX_TARGET_INDEX_ENTRIES - retainedTargetIndexEntries)
             throw capacityExceeded("placement-to-target index entries",
@@ -751,7 +783,7 @@ public final class PlacementJournal implements AutoCloseable {
                 placementStore.put("placements", id, encoded);
                 placementCount++;
                 retainedPlacementBytes += encoded.length;
-                p.record().entitySpawns().forEach(spawn -> entitySpawnOwners.put(spawn.stableUuid(), id));
+                publishEntitySpawnOwners(id, p.record());
                 indexPlacement(p.record());
             }
             placementSequences.putIfAbsent(id, p.sequence());
