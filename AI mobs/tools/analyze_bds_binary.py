@@ -84,7 +84,7 @@ for p,d in results:
     if rc==0 and target.exists() and target.stat().st_size:w("  - Candidate downloaded: size={} SHA256={}".format(target.stat().st_size,sha(target)))
     else:target.unlink(missing_ok=True);w("  - No matching PDB returned or request failed.")
 w("");w("## Targeted strings")
-rx=re.compile(r"villager|trade|recipe|profession|merchant|entity|mob|spawn|population|despawn|behavior|behaviour|goal|navigation|pathfind|sensor|schedule|workstation|bed|brain|tick|golem|breed|memory|inventory|actor",re.I)
+rx=re.compile(r"villager|trade|recipe|profession|merchant|entity|mob|spawn|population|despawn|navigation|pathfind|sensor|schedule|workstation|bed|brain|tick|breed|memory",re.I)
 for p,d in results:
  if d["format"] not in ("PE","ELF"):continue
  rc,s=run(["strings","-a","-n","5",str(p)],240);(out/(p.name+".strings.txt")).write_text(s,encoding="utf-8",errors="replace")

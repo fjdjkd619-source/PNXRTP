@@ -13,8 +13,8 @@ import java.util.regex.Pattern;
 public class ExportRelevantFunctions extends GhidraScript {
     private static final Pattern TOPIC = Pattern.compile(
         "villager|trade|recipe|profession|merchant|spawn|population|despawn|" +
-        "behavior|behaviour|goal|navigation|pathfind|sensor|schedule|workstation|" +
-        "bed|brain|golem|breed|memory|poi|resupply|trade_table|trade_with_player|" +
+        "navigation|pathfind|sensor|schedule|workstation|" +
+        "bed|brain|breed|memory|poi|resupply|trade_table|trade_with_player|" +
         "look_at_trading_player", Pattern.CASE_INSENSITIVE);
 
     private static final class StringInfo {

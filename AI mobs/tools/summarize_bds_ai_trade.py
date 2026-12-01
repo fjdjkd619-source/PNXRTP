@@ -45,7 +45,7 @@ def component_keys(obj):
         if not isinstance(k, str):
             continue
         low = k.lower()
-        if "weapon" in low:
+        if re.search(r"weapon|attack|projectile|ranged|melee|shoot|throw|target|damage|hurt", low):
             continue
         if (
             k.startswith("minecraft:behavior.") or
