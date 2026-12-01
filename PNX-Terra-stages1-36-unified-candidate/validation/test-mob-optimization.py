@@ -25,6 +25,7 @@ def main() -> None:
     builder = (root / "src/main/java/org/powernukkitx/utils/TradeRecipeBuildUtils.java").read_text(encoding="utf-8")
     level = (root / "src/main/java/org/powernukkitx/level/Level.java").read_text(encoding="utf-8")
     chunk = (root / "src/main/java/org/powernukkitx/level/format/Chunk.java").read_text(encoding="utf-8")
+    behavior_group = (root / "src/main/java/org/powernukkitx/entity/ai/behaviorgroup/BehaviorGroup.java").read_text(encoding="utf-8")
 
     # Villager lifecycle: profession is restored before the default trade state is derived.
     profession_load = villager.index('setProfession(nbtMap.getInt("profession"), false);')
@@ -54,8 +55,13 @@ def main() -> None:
     require(level, "AI_PREPARE_FAILURE_TYPES = ConcurrentHashMap.newKeySet()", "AI diagnostic throttle")
     require(level, "AI_PREPARE_FAILURE_TYPES.add(entityType)", "AI diagnostic first-failure gate")
     require(level, "log.warn(", "AI exception diagnostic")
+    # Pathfinding runs on a separate pool; its callback may publish completion only.
+    require(behavior_group, "protected volatile boolean routeResultReady;", "AI route completion publication")
+    require(behavior_group, "routeFinder, task -> routeResultReady = true", "non-mutating route callback")
+    require(behavior_group, "if (routeFindingTask != null && routeFindingTask.getFinished() && routeResultReady)", "AI-tick route result handoff")
+    forbid(behavior_group, "task -> {\n                    updateMoveDirection(entity);", "entity mutation from pathfinder callback")
     print("PNX_MOB_OPTIMIZATION_VALIDATION=PASS")
-    print("villager lifecycle/trades, shared spawn cap, herd bound and AI diagnostics verified")
+    print("villager lifecycle/trades, shared spawn cap, herd bound, AI diagnostics and thread-safe route handoff verified")
 
 
 if __name__ == "__main__":
