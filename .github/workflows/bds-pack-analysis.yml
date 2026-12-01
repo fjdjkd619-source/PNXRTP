@@ -1,7 +1,7 @@
 name: R16 BDS pack and schema analysis
 
 on:
-  push:
+  pull_request:
     branches: [R16]
     paths:
       - "AI mobs/tools/extract_bds_brarchives.py"
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: r16-bds-pack-analysis
@@ -25,7 +25,7 @@ jobs:
       - name: Checkout R16
         uses: actions/checkout@v4
         with:
-          ref: R16
+          ref: ${{ github.sha }}
           fetch-depth: 0
 
       - name: Set up Python
@@ -208,20 +208,3 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-      - name: Commit pack/schema analysis report to R16
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "AI mobs/BDS_AI_TRADE_PACK_CONTENT.md"
-          if git diff --cached --quiet; then
-            echo "No pack report changes."
-          else
-            git commit -m "Record BDS villager AI and trading pack analysis"
-            git stash push --include-untracked -m "temporary BDS audit outputs"
-            git fetch origin R16
-            git rebase origin/R16
-            git push origin HEAD:R16
-          fi

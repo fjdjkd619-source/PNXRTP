@@ -1,13 +1,14 @@
 name: R16 BDS binary audit
 
 on:
-  push:
+  pull_request:
     branches: [R16]
     paths-ignore:
       - "AI mobs/BDS_BINARY_AUDIT_RESULTS.md"
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: r16-bds-binary-audit-v2
@@ -21,7 +22,7 @@ jobs:
       - name: Checkout exact R16 commit
         uses: actions/checkout@v4
         with:
-          ref: R16
+          ref: ${{ github.sha }}
           fetch-depth: 0
 
       - name: Set up Python
@@ -240,19 +241,3 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-      - name: Commit generated evidence report to R16
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "AI mobs/BDS_BINARY_AUDIT_RESULTS.md"
-          if git diff --cached --quiet; then
-            echo "No report changes to commit."
-          else
-            git commit -m "Record BDS 1.26.66.1 binary audit results"
-            git fetch origin R16
-            git rebase origin/R16
-            git push origin HEAD:R16
-          fi

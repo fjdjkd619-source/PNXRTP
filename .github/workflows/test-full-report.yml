@@ -23,7 +23,7 @@ jobs:
       - name: Checkout R16 candidate
         uses: actions/checkout@v4
         with:
-          ref: R16
+          ref: ${{ github.sha }}
           path: candidate
           fetch-depth: 0
 

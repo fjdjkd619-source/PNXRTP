@@ -1,6 +1,9 @@
 # Push-triggered R16 regression and source-overlay validation, also available manually.
 name: R16 regression validation
 
+permissions:
+  contents: read
+
 on:
   workflow_dispatch:
 
@@ -11,7 +14,7 @@ jobs:
       - name: Checkout exact R16 branch tip
         uses: actions/checkout@v4
         with:
-          ref: R16
+          ref: ${{ github.sha }}
           fetch-depth: 0
       - name: Set up Java 21
         uses: actions/setup-java@v4
@@ -82,7 +85,7 @@ jobs:
       - name: Checkout R16 candidate
         uses: actions/checkout@v4
         with:
-          ref: R16
+          ref: ${{ github.sha }}
           path: candidate
           fetch-depth: 0
       - name: Checkout exact pinned PowerNukkitX

@@ -19,7 +19,7 @@ jobs:
       - name: Checkout Stage 50 candidate
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.sha }}
           path: candidate
           fetch-depth: 0
 
