@@ -12,6 +12,8 @@ on_error() {
 }
 trap on_error ERR
 
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
 SERVER_JAR=""
 ADAPTER_JAR=""
 CONFIG_PACK=""

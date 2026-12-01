@@ -1,6 +1,5 @@
 name: R16 full Gradle build and JAR artifacts
-# Builds and packages the pinned PNX/Terra/adapter sources. Gradle test tasks and
-# runtime/acceptance suites are intentionally excluded from this compile-only gate.
+# Builds, packages, and runtime-smoke-tests the pinned PNX/Terra/adapter sources.
 
 on:
   workflow_dispatch:
@@ -177,6 +176,22 @@ jobs:
             find . -type f ! -name 'SHA256SUMS.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
             sha256sum -c SHA256SUMS.txt
           )
+
+      - name: Run PNX-Terra runtime smoke
+        shell: bash
+        timeout-minutes: 20
+        run: |
+          set -Eeuo pipefail
+          bash candidate/PNX-Terra-stages1-36-unified-candidate/validation/run-runtime-smoke.sh \
+            --server-jar "$GITHUB_WORKSPACE/artifact-output/pnx/powernukkitx.jar" \
+            --adapter-jar "$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar" \
+            --config-pack "$GITHUB_WORKSPACE/artifact-output/content-pack/terra-overworld-fantasy" \
+            --output "$RUNNER_TEMP/pnx-terra-runtime-smoke"
+          test -s "$RUNNER_TEMP/pnx-terra-runtime-smoke/runtime-smoke.json"
+          cp "$RUNNER_TEMP/pnx-terra-runtime-smoke/runtime-smoke.json" \
+            artifact-output/runtime-smoke.json
+          cp "$RUNNER_TEMP/pnx-terra-runtime-smoke/server.log" \
+            artifact-output/runtime-server.log
 
       - name: Upload JAR artifacts
         uses: actions/upload-artifact@v4
