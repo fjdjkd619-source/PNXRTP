@@ -266,15 +266,18 @@ public final class TerraRuntimeAcceptancePlugin extends PluginBase {
         if (properties == null) throw new IOException("Unknown PNX block identifier: " + id);
         List<BlockPropertyType<?>> types = properties.getPropertyTypeSet().stream()
             .sorted((left, right) -> left.getName().compareTo(right.getName())).toList();
-        if (types.size() != values.size()) {
-            throw new IOException("Property schema mismatch for " + text
-                + ": expected " + types.size() + ", supplied " + values.size());
+        Set<String> knownProperties = new java.util.HashSet<>();
+        for (BlockPropertyType<?> type : types) knownProperties.add(type.getName());
+        for (String supplied : values.keySet()) {
+            if (!knownProperties.contains(supplied)) {
+                throw new IOException("Unknown property " + supplied + " in " + text);
+            }
         }
+        // TESF may omit properties; omitted values intentionally use the PNX default state.
         BlockState state = properties.getDefaultState();
         for (BlockPropertyType<?> type : types) {
             String value = values.get(type.getName());
-            if (value == null) throw new IOException("Missing property " + type.getName() + " in " + text);
-            state = applyProperty(state, properties, type, value, text);
+            if (value != null) state = applyProperty(state, properties, type, value, text);
         }
         return state;
     }
