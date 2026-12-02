@@ -336,3 +336,25 @@ The current standalone Core's `Server` startup sequence was traced against the p
 The pinned Terra plugin descriptor declares `load: STARTUP`; its `onEnable()` calls `PNXPlatform.getInstance()`; and the platform static initializer registers `terra` through `Registries.GENERATOR.register("terra", TerraGenerator.class)`. The current `GeneratorRegistry.register()` inserts into its map and does not reject registration merely because `trim()` was already called. Thus the intended plugin registration order is compatible with the observed Core startup order: Terra can be registered before PNX loads/creates worlds.
 
 However, `Server.loadLevels()` still constructs a brand-new default Overworld with generator name `normal`. Plugin registration alone does not make Terra the default generator. A correct deployment/configuration step must set the relevant world's generator configuration to `terra` before `loadLevels()` reads it. The current standalone compatibility workflow does not execute the deployment script that performs this configuration.
+
+
+## ConfigPack BlockEntity/loot requirements versus adapter support
+
+The historical packaged ConfigPack's TerraScript files were inspected directly, rather than inferring required behavior from the adapter alone.
+
+Observed live content requirements include:
+
+- `structures/misc/mob_room/mob_room.tesf`: 12 chest placements with `LootTable:'chests/simple_dungeon'`.
+- `structures/misc/desert_well/desert_well.tesf`: suspicious sand carrying `LootTable:'archaeology/desert_well'`.
+- `structures/geological/deposits/suspicious/suspicious_sand.tesf` and `suspicious_gravel.tesf`: archaeology loot-table tags for desert pyramid, desert well, ocean ruins, and trial ruins.
+- `structures/misc/phantom_nest/phantom_nest.tesf`: places a spawner and applies `state(..., "type=minecraft:phantom")`.
+- `structures/misc/web/spider_nest.tesf`: places a spawner and applies `state(..., "type=minecraft:spider")`.
+
+The current candidate has staged sign/container/spawner delegates, and its spawner delegate has an explicit type-state path. However:
+
+- `PNXWorldHandle.createBlockState()` calls `SpongeBlockStateSanitizer.stripBlockEntityNbt()`, which removes inline block-entity SNBT from palette keys. No source path found in the candidate preserves those stripped `LootTable` tags into a durable BlockEntity intent.
+- `PNXStagedContainerDelegate` serializes inventory `Items`, but its factory initializes an empty NBT and a null existing inventory; it does not set or preserve a Terra-provided loot-table identifier.
+- Suspicious sand/gravel archaeology data is not covered by the staged sign/container/spawner type dispatch. The candidate's generic live BlockEntity delegate cannot update state transactionally.
+- `PNXProtoWorld.getBlockEntity()` remains null; the structure-stage path uses `PNXServerWorld`, but the required NBT/loot path must be proven there.
+
+Thus the current adapter does not yet demonstrate the loot-table behavior explicitly required by the packaged ConfigPack. This is a concrete compatibility acceptance criterion, not a speculative general feature request. The spawner path is present in source but still requires integration/regression tests against the PNX entity registry and durable BlockEntity applier.
