@@ -445,3 +445,23 @@ These runs were triggered by documentation commits and are build/compile evidenc
 ### Consequence for Stage 1.2
 
 The active branch currently lacks a dedicated blocking workflow that runs the WAL journal regression mains/tests and disk-failure tests. This is a concrete coverage gap. It should be addressed when test/CI work is authorized in mini-stage 1.4/1.5, rather than silently treating compile-only workflows as WAL test coverage. Stage 1.2 remains an audit/policy activity and does not add a new workflow or change source code.
+
+
+## 14. Host envelope and provisional multi-world admission policy
+
+The most recent user-reported host allocation available in project context (2026-12-02) is 4 GiB RAM and 2 allocated CPU cores on a Ryzen 7 5700X host, running the PNX server through Pterodactyl/Docker. Exact current filesystem capacity/free space and the JVM maximum heap setting were not stated. These omissions prevent a defensible fixed process-wide byte budget from being assigned in this audit.
+
+Implications:
+- A source-derived compaction scratch peak around 1.06 GiB is material relative to the reported host allocation, even though it is disk usage rather than heap usage.
+- The 4 GiB container RAM allocation is shared by the JVM, PNX, Terra, plugins, native/direct buffers, thread stacks, caches and the OS/container overhead. It is not a 4 GiB WAL heap budget.
+- Without the actual -Xmx, baseline live heap, direct-memory limit and concurrent chunk-generation workload, no numeric safe heap allowance for WAL shard materialization or compaction can be certified.
+- Without disk capacity/free-space, WAL/checkpoint/index directory placement and other server data usage, no numeric world-count or disk-reserve threshold can be certified.
+
+**Provisional conservative admission direction (not implemented):**
+1. Serialize large compaction/rebuild maintenance process-wide: one maintenance task at a time until disk/heap measurements justify a higher concurrency.
+2. Keep normal journal append/query concurrency separately bounded by measured shard working-set size; do not infer a safe number of concurrent operations from the 80 MiB on-disk shard limit.
+3. Enforce a per-filesystem maintenance reserve covering compaction scratch, checkpoint/WAL coexistence, shard atomic-replacement temporary files, filesystem metadata and an operator-configured safety margin.
+4. Refuse to open another journal or start maintenance when global admission cannot reserve the required resources; do not silently lower retained identity guarantees.
+5. Establish the supported number of open worlds/dimensions only after recording actual disk size/free space, JVM Xmx/direct memory, baseline heap, maximum shard working set and a representative multi-world soak.
+
+This is a provisional conservative policy, not a claim that one maintenance task is already enforced in code. The exact global limits remain unassigned pending host measurements.
