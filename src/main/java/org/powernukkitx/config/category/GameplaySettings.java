@@ -23,7 +23,7 @@ public class GameplaySettings extends OkaeriConfig {
     @Comment("pnx.settings.gameplay.tickRedstone")
     boolean tickRedstone = true;
     @Comment("pnx.settings.gameplay.viewDistance")
-    int viewDistance = 8;
+    int viewDistance = 6;
     @Comment("pnx.settings.gameplay.achivements")
     boolean achievements = true;
     @Comment("pnx.settings.gameplay.announceAchievements")
