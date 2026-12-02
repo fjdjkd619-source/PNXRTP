@@ -1,7 +1,7 @@
 diff --git a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
 --- a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
 +++ b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
-@@ -179,6 +179,11 @@
+@@ -179,3 +179,8 @@
          schedule();
      }
  
@@ -10,7 +10,7 @@ diff --git a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManag
 +        return requestToState(chunkX, chunkZ, targetState, false);
 +    }
 +
-@@ -182,1 +187,1 @@
+@@ -182,5 +187,6 @@
 -    private CompletableFuture<IChunk> requestToState(
 +    public CompletableFuture<IChunk> requestToState(
              int chunkX, int chunkZ, ChunkGenerationState targetState, boolean force) {
@@ -18,7 +18,7 @@ diff --git a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManag
          final long chunkHash = Level.chunkHash(chunkX, chunkZ);
          final GenerationDemand demand = demands.compute(
                  chunkHash,
-@@ -191,6 +196,7 @@
+@@ -191,5 +196,6 @@
                      return new GenerationDemand(chunkX, chunkZ, chunkHash, targetState);
                  });
 +        final CompletableFuture<IChunk> targetFuture = demand.futureFor(targetState);
@@ -34,7 +34,7 @@ diff --git a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManag
                      driveDemand(demand);
                  }
                  tryEnqueueStableState(chunk);
-@@ -208,15 +214,15 @@
+@@ -208,10 +214,10 @@
                      "Chunk generation manager requires Chunk, got " + loaded.getClass().getName()));
          } else {
 -            if (force && targetState == ChunkGenerationState.COMPLETE) {
@@ -47,7 +47,7 @@ diff --git a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManag
 -        return targetState == ChunkGenerationState.COMPLETE ? demand.completionFuture : demand.terrainFuture;
 +        return targetFuture;
      }
-@@ -229,7 +235,7 @@
+@@ -229,5 +235,5 @@
      private void driveDemand(GenerationDemand demand) {
 -        if (isGenerationWorker() || !retainDriven(demand, demand.chunkHash, ChunkGenerationState.COMPLETE.getNativeId())) {
 +        if (isGenerationWorker() || !retainDriven(demand, demand.chunkHash, demand.targetNativeId.get())) {
@@ -72,19 +72,19 @@ diff --git a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManag
          }
          failDemandsDriving(chunkHash, throwable);
      }
-@@ -1192,6 +1202,7 @@
+@@ -1192,4 +1202,5 @@
          releaseDriven(demand);
          demand.terrainFuture.completeExceptionally(throwable);
          demand.completionFuture.completeExceptionally(throwable);
 +        demand.stateFutures.values().forEach(future -> future.completeExceptionally(throwable));
      }
-@@ -1318,6 +1329,7 @@
+@@ -1318,4 +1329,5 @@
          private final long chunkHash;
          private final CompletableFuture<IChunk> terrainFuture = new CompletableFuture<>();
          private final CompletableFuture<IChunk> completionFuture = new CompletableFuture<>();
 +        private final ConcurrentHashMap<ChunkGenerationState, CompletableFuture<IChunk>> stateFutures = new ConcurrentHashMap<>();
          private final AtomicInteger targetNativeId;
-@@ -1337,6 +1349,14 @@
+@@ -1337,6 +1349,11 @@
              this.driven.defaultReturnValue(-1);
          }
  
@@ -99,7 +99,7 @@ diff --git a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManag
 diff --git a/src/main/java/org/powernukkitx/level/Level.java b/src/main/java/org/powernukkitx/level/Level.java
 --- a/src/main/java/org/powernukkitx/level/Level.java
 +++ b/src/main/java/org/powernukkitx/level/Level.java
-@@ -7427,6 +7427,16 @@
+@@ -7427,7 +7427,16 @@
      public void generateChunk(int x, int z) {
          generateChunk(x, z, false);
      }
