@@ -162,3 +162,12 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - Added `thrownSearchFinishesTaskWithoutPublishingAStaleRoute()`, using a route finder that throws a controlled `IllegalStateException`. The test verifies the exception remains visible to the task runner, `getFinished()` becomes true, success remains false, and the finish callback is not invoked.
 - The change is committed on `pnx-core-standalone`; Java 25 CI for the new HEAD must pass before this additional test is marked verified.
 - Chunk I/O queue bounding remains deferred. The audit confirms the shared executor is also used by chunk serialization helpers, so a safe limit must preserve save progress and asynchronous read rejection semantics rather than applying a generic caller-runs policy.
+
+
+## Farmer crop-target geometry guard
+
+- The farmer crop executor normalized its horizontal approach vector with `1 - 1 / length` without guarding a zero-length vector. When a mature crop and villager share X/Z but differ vertically, this can produce non-finite target coordinates.
+- Extracted the crop-target calculation into a package-private helper. For horizontal distances at or below one block, it targets the crop position directly; for larger distances, it retains the existing one-block horizontal approach. This preserves vertical targeting without dividing by zero.
+- Added `WorkExecutorTest` coverage for vertically separated, horizontally coincident positions and for the normal one-block approach at larger horizontal distances.
+- This is a source-derived numerical defect and a unit-tested correction candidate; runtime reproduction with a live villager has not been performed.
+- The route-search exception regression and farmer geometry tests are both on the active standalone branch. CI must complete successfully on the latest HEAD before either is marked build-verified.
