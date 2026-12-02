@@ -322,3 +322,17 @@ The current candidate's `PNXWorldHandle` was compared with the pinned upstream i
 - `getEntity()` wraps the supplied string in `PNXEntityType`; its null-handle check does not verify the identifier against the PNX entity registry. Actual entity creation is validated later in the staged commit applier, but invalid entity types can enter the adapter before that point.
 
 These are explicit Stage 2 compatibility targets. Unknown or semantically incompatible block mappings should be surfaced as structured failures/diagnostics rather than converted to AIR; entity IDs should be validated against the actual registry at the appropriate boundary.
+
+
+### Core plugin/bootstrap ordering trace
+
+The current standalone Core's `Server` startup sequence was traced against the pinned `TerraPlugin`:
+
+1. PNX loads plugin classes.
+2. PNX trims registries.
+3. PNX enables `PluginLoadOrder.STARTUP`.
+4. Only after STARTUP plugins are enabled does PNX call `loadLevels()`.
+
+The pinned Terra plugin descriptor declares `load: STARTUP`; its `onEnable()` calls `PNXPlatform.getInstance()`; and the platform static initializer registers `terra` through `Registries.GENERATOR.register("terra", TerraGenerator.class)`. The current `GeneratorRegistry.register()` inserts into its map and does not reject registration merely because `trim()` was already called. Thus the intended plugin registration order is compatible with the observed Core startup order: Terra can be registered before PNX loads/creates worlds.
+
+However, `Server.loadLevels()` still constructs a brand-new default Overworld with generator name `normal`. Plugin registration alone does not make Terra the default generator. A correct deployment/configuration step must set the relevant world's generator configuration to `terra` before `loadLevels()` reads it. The current standalone compatibility workflow does not execute the deployment script that performs this configuration.
