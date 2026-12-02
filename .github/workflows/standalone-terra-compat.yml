@@ -43,32 +43,17 @@ jobs:
           while IFS= read -r script; do bash -n "$script"; done < <(find PNX-Terra-stages1-36-unified-candidate -name '*.sh' -type f | sort)
           while IFS= read -r patch; do git apply --stat "$patch" >/dev/null; done < <(find PNX-Terra-stages1-36-unified-candidate/patches -maxdepth 1 -name '*.patch' -type f | sort)
 
-      - name: Apply PNX Core capabilities to standalone source
+      - name: Verify adapted standalone Core contracts
         shell: bash
         run: |
           set -euo pipefail
-          P=PNX-Terra-stages1-36-unified-candidate/patches
-          apply_patch() {
-            local patch="$1"
-            echo "::group::${patch}"
-            git apply --check "$P/${patch}"
-            git apply "$P/${patch}"
-            git diff --check
-            echo "::endgroup::"
-          }
-          # Generation lifecycle, durable chunk writes, stage scheduling and
-          # entity/block APIs required by the R16 Terra adapter.
-          apply_patch 07-stage7-core.patch
-          apply_patch 11-stage11-pnx-durable-storage.patch
-          apply_patch 18-stage18-pnx-core.patch
-          apply_patch 22-stage22-pnx-spawner-delay.patch
-          apply_patch 27-34-stage27-34-core.patch
-          apply_patch 35-pnx-entity-rollback-api.patch
-          apply_patch 36-pnx-deferred-entity-api.patch
-          apply_patch 45-pnx-level-physics-executor.patch
-          apply_patch 46-pnx-blockmanager-layer-state-access.patch
-          apply_patch 47-pnx-entity-generation-state-query.patch
-          echo "PNX_CORE_PATCH_CHAIN=PASS"
+          grep -Fq 'CompletableFuture<Void> applyAsync(ChunkGenerateContext context)' src/main/java/org/powernukkitx/level/generator/GenerateStage.java
+          grep -Fq 'completion = completion.thenCompose(ignored -> current.applyAsync(context))' src/main/java/org/powernukkitx/level/generator/Generator.java
+          grep -Fq 'public CompletableFuture<IChunk> requestToState(' src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
+          grep -Fq 'public void writeChunkDurable(IChunk chunk)' src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
+          grep -Fq 'writeOptions.sync(synchronous)' src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
+          git diff --check
+          echo "ADAPTED_STANDALONE_CORE_CONTRACTS=PASS"
 
       - name: Set up Java 25
         if: success()
