@@ -168,3 +168,53 @@ No arbitrary production numbers for process-wide budgets are declared here: thos
 **Status remains IN PROGRESS.** The source-level audit disproves the narrow claim that all authoritative WAL indices are unbounded Java heap maps: the current implementation uses disk-backed derived shards and finite per-journal limits. It also exposes material gaps in global resource budgeting, transient heap bounds, shard rebuild amplification and compaction scratch accounting. The recommended policy is recorded above. No source code was changed, no build was started for this audit, and no server was launched.
 
 Mini-stage 1.3 (source stabilization) and later mini-stages have not been started by this report.
+
+
+## 8. Additional audit — mutation ordering, shard quota and existing test coverage
+
+This follow-up traced the append paths and inspected the existing tests in the active branch.
+
+### Finding G — shard quotas are enforced after the authoritative WAL append
+
+PlacementJournal performs count/byte preflight for several logical limits before appendFrame(). However, the physical shard limits (per-shard entry count, per-shard encoded bytes and aggregate index-root bytes) are enforced inside JournalShardedIndex.publishShard(), which is reached only after appendFrame() has forced the WAL frame. The same ordering applies to the derived-index writes for placements, anchors and applied-chunk acknowledgements.
+
+If a shard quota or total index quota is reached:
+1. the WAL event may already be durable;
+2. publishing the derived projection throws;
+3. PlacementJournal poisons the in-process journal;
+4. reopen clears the derived index and tries to rebuild it from the authoritative WAL/checkpoint;
+5. if the same deterministic shard quota is still exceeded during rebuild, construction fails closed again.
+
+The WAL remains authoritative and is not discarded, so this is not silent data loss. It is nevertheless an availability/recovery blocker: a capacity failure can become a journal that cannot reopen without changing the quota/layout or performing a safe migration. Existing logical count checks do not preflight these physical shard quotas.
+
+### Finding H — the 80 MiB shard output limit is checked after serialization allocation
+
+JournalShardedIndex.publishShard() first serializes every key/value into ByteArrayOutputStream, calls toByteArray(), and only then calculates and checks MAX_SHARD_BYTES. The entry-count and individual-value checks happen before/inside the loop, but the aggregate byte ceiling is not enforced incrementally. Therefore a shard with many individually valid values can allocate a payload much larger than 80 MiB before it is rejected. This defeats the intended heap bound on the write path and can cause excessive allocation or OutOfMemoryError before the IOException quota path.
+
+Required correction: maintain a running encoded-byte counter and reject before each write that would exceed MAX_SHARD_BYTES minus header/trailer; preferably stream into a bounded temporary file rather than building a second full shard byte array. This belongs to source stabilization in mini-stage 1.3, after mini-stage 1.2 policy is closed.
+
+### Existing test coverage reviewed
+
+- JournalShardedIndexTest covers 6,000-entry round-trip/update, reopen, temporary-file cleanup and CRC corruption. It does not exercise maximum shard bytes, shard entry quota, total index quota, oversized aggregate serialization or measured heap peaks.
+- PlacementJournalRetentionLimitTest checks UTF-8 world-key and aggregate identity-byte rejection before WAL append. It does not test physical shard quotas.
+- PlacementJournalCompactionTest covers external merge fan-in/cleanup, checkpoint/WAL recovery, a derived-index publish failure followed by successful rebuild, compaction event-cap recovery and interrupted marker recovery. The injected publish failure is recoverable because the cause is removed before reopen; it does not simulate a persistent capacity condition that repeats during rebuild.
+- PlacementJournalPoisonedFailClosedTest checks that a poisoned journal rejects subsequent operations.
+- PlacementJournalEncodingLimitTest checks bounded WAL payload encoding.
+- These tests were inspected, not executed in this audit. Their presence is not reported as TESTS PASSED.
+
+### Revised risk priority
+
+1. **High — post-WAL shard quota failure can recur during recovery.** Physical shard limits need preflight or a recovery-safe capacity migration path.
+2. **High — shard output can allocate beyond its configured byte cap before rejection.** Enforce the aggregate cap incrementally and/or stream publication.
+3. **High — process-wide resource budget is absent.** Independent worlds/dimensions multiply per-journal caps and transient work.
+4. **Medium/High — restart rebuild rewrites and fsyncs shards repeatedly.** Batch rebuild and measure recovery time/write amplification.
+5. **Medium — list-returning compatibility APIs can materialize large collections.** Restrict call sites or provide streaming APIs.
+6. **Medium — aggregate scratch/free-space reservation is absent.** Measure and reserve worst-case compaction/checkpoint headroom.
+
+### Added required follow-up checks
+
+- [ ] Add a test that forces a persistent per-shard entry/byte quota failure after WAL append and verifies deterministic documented recovery behavior; the preferred design should reject before WAL append.
+- [ ] Add a test proving aggregate shard serialization stops at the byte ceiling before oversized heap allocation.
+- [ ] Add tests for index-root disk quota preflight and journal reopen after quota exhaustion.
+- [ ] Add a bounded rebuild benchmark that counts shard publications, bytes rewritten and fsyncs.
+- [ ] Add a multi-journal resource-budget test once the process-wide admission policy is implemented.
