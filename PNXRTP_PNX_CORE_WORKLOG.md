@@ -112,3 +112,11 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - Replaced the signed-order loop termination with an equality-terminated iteration guarded against a no-op heartbeat. This preserves task execution when the signed 32-bit tick counter wraps from `Integer.MAX_VALUE` to `Integer.MIN_VALUE`.
 - Added a regression test with three delayed tasks due on consecutive ticks across the rollover boundary, exercising the normal catch-up path with multiple timing-queue entries.
 - The change and test are committed; Java 25 CI has not yet been confirmed for this HEAD.
+
+
+## CI workflow consolidation
+
+- Found two push-triggered Java 25 workflows running the same full Gradle build for every commit on `pnx-core-standalone`, with separate concurrency groups. This duplicated CI load and could make the branch wait for two identical builds.
+- Consolidated validation into `.github/workflows/pnx-core-standalone-ci.yml`, retaining push and manual dispatch and adding pull-request validation against this branch.
+- Removed the redundant `.github/workflows/pnx-core-ci.yml`. The retained workflow verifies the wrapper, runs `clean build`, uploads the server JAR, and preserves test/coverage reports.
+- The consolidated workflow must complete successfully on the resulting HEAD before the build or test status is marked passed.
