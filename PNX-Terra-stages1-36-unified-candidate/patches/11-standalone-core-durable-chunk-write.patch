@@ -1,7 +1,7 @@
 diff --git a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
 --- a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
 +++ b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
-@@ -248,2 +248,10 @@
+@@ -248,2 +248,11 @@
      public void writeChunk(IChunk chunk) throws IOException {
 +        writeChunk(chunk, false);
 +    }
@@ -16,7 +16,7 @@ diff --git a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.
 @@ -267,1 +275,1 @@
 -            writeBatch(writeBatch);
 +            writeBatch(writeBatch, durable);
-@@ -485,5 +493,8 @@
+@@ -485,5 +493,9 @@
      public void writeBatch(WriteBatch writeBatch) {
 +        writeBatch(writeBatch, false);
 +    }
