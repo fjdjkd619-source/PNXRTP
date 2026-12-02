@@ -1,0 +1,9 @@
+Upstream: https://github.com/PowerNukkitX/PowerNukkitX
+Branch: beta
+Commit: 7e92d94b01bd75fe0e8741f73fcaf05b924e8233
+Tree: 6e200290956a8afb9bf30491fb680b3d55555068
+
+This branch contains the upstream source snapshot. Upstream GitHub Actions
+workflow definitions are retained under upstream-ci/workflows rather than
+.github/workflows so they remain inert in this destination repository.
+No PowerNukkitX runtime source files are intentionally modified.
