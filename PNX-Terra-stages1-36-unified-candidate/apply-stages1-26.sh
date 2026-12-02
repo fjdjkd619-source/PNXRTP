@@ -66,7 +66,11 @@ fi
 apply_patch "$ADAPTER" "$PATCH/08-stage8-adapter.patch"
 apply_patch "$ADAPTER" "$PATCH/09-stage9-adapter.patch"
 apply_patch "$ADAPTER" "$PATCH/10-stage10-adapter.patch"
-apply_patch "$PNX" "$PATCH/11-stage11-pnx-durable-storage.patch"
+if (( STANDALONE_CORE )); then
+  apply_patch "$PNX" "$PATCH/11-standalone-core-durable-chunk-write.patch"
+else
+  apply_patch "$PNX" "$PATCH/11-stage11-pnx-durable-storage.patch"
+fi
 apply_patch "$ADAPTER" "$PATCH/11-stage11-adapter.patch"
 
 # Stages 12–15: bounds/footprints are incorporated into the Stage 15 Terra + adapter patches.
