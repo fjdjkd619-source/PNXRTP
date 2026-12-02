@@ -72,6 +72,30 @@ class EntityVillagerV2RegressionTest {
     }
 
     @Test
+    void legacyIsTradeFlagRestoresDisabledTrading() {
+        EntityVillagerV2 original = createVillager();
+        EntityVillagerV2 restored = null;
+        try {
+            original.setProfession(5, true);
+            original.setCanTrade(false);
+            original.saveNBT();
+            CompoundTag legacySave = original.copyNBTForNewActor();
+            legacySave.remove("canTrade");
+            legacySave.putBoolean("isTrade", false);
+
+            restored = (EntityVillagerV2) Entity.createEntity(
+                    original.getIdentifier(), original.getChunk(), legacySave);
+
+            assertNotNull(restored);
+            assertFalse(restored.canTrade(),
+                    "legacy isTrade=false must not be overwritten by the employed-profession default");
+        } finally {
+            if (restored != null) restored.close();
+            original.close();
+        }
+    }
+
+    @Test
     void nitwitCannotAcquireTradeOffers() {
         EntityVillagerV2 villager = createVillager();
         try {
