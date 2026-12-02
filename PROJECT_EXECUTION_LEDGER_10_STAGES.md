@@ -265,3 +265,18 @@
 - **Результат:** статус в главном ledger синхронизирован с фактическим ходом работ. Mini-stage 1.2 остаётся IN PROGRESS.
 - **Commit SHA:** f59bf81058293df01bd22f74c6c7471eb83de263.
 - **Дальнейшее действие:** продолжить mini-stage 1.2; не начинать mini-stage 1.3 до полного закрытия критериев 1.2.
+
+
+### 2026-12-03 — LOG-0007 — Compaction scratch-space and transient-heap audit
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** AUDIT | CAPACITY-DERIVATION | DOCS.
+- **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md; PROJECT_EXECUTION_LEDGER_10_STAGES.md.
+- **Проверенная ревизия до записи:** pnx-terra-standalone-integration @ f037414d3eac89c402087bf24a416002203eba52; защитные refs повторно проверены ранее в этой сессии и остаются pnx-core-standalone @ 94366754702c88cdeea4a2f6316a6785c1099251 и R16 @ b2a0b05aba07e1a467d41e6ab6782edcef14bbc0.
+- **Что дополнительно прослежено:** полный JournalEventExternalCompactor lifecycle: source history spool → identity runs → bounded fan-in collapse → deduplicated spool → sequence runs → sequence collapse → compacted output spool; далее JournalCheckpoint пишет payload temp и final checkpoint temp до atomic replacement. Проверены WAL frame append, checkpoint publication и marker/truncate order.
+- **Исправление предыдущей оценки:** interim 0.85 GiB не включала исходный history spool и transient merge output. Исправленная консервативная source-derived оценка scratch peak во время sequence-run collapse составляет около 1,087 MiB (≈1.06 GiB): source history spool ≈215.5 MiB + identity runs ≈218.9 MiB + deduplicated spool ≈215.5 MiB + sequence run set ≈218.9 MiB + текущий merge output до ≈218.9 MiB. Это не измерение; оценка основана на Section 9 event bound и run/spool framing. При checkpoint publication оценка временных файлов — около 855 MiB (source spool + compacted spool + checkpoint payload temp + final checkpoint temp), при этом старые WAL/checkpoint всё ещё могут занимать тот же volume.
+- **Дополнительно:** WAL pre-compaction upper envelope ≈217.2 MiB с 12-byte frame overhead × 450,000. Подтверждён порядок durability: checkpoint → marker → WAL truncate/force → marker deletion. Это положительная гарантия, но требует headroom для coexistence старого WAL/checkpoint и временных файлов.
+- **Новые heap findings:** event/spool encoding создаёт byte[] до записи; compactor encodedLength() создаёт временный encoded array и flushRun повторно кодирует event; shard read/write одновременно держит file bytes, decoded TreeMap/value copies и output serialization. Ни один лимит на encoded bytes сам по себе не является измеренной heap bound.
+- **Проверки:** исходники на exact HEAD f037414d... прочитаны; арифметика derived upper envelope выполнена по current format/count limits. Не запускались benchmark, filesystem trace, fault injection, build или runtime. Сервер не запускался.
+- **Результат:** полный scratch lifecycle и corrected capacity estimate записаны в Section 10. Mini-stage 1.2 остаётся IN PROGRESS; mini-stage 1.3 не начата.
+- **Commit SHA:** report update — b16cf85f8fbb9fd1d4945237e9a0457745e8cfe1; ledger commit будет зафиксирован последующим коммитом.
+- **Дальнейшее действие:** измерить scratch peak/heap и fault-inject disk-full на ключевых переходах; затем определить process-wide admission policy. Не переходить к source stabilization до закрытия 1.2.
