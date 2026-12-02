@@ -1,6 +1,7 @@
 package org.powernukkitx.scheduler;
 
-import java.util.concurrent.SynchronousQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor.CallerRunsPolicy;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -16,7 +17,9 @@ public class AsyncPool extends ThreadPoolExecutor {
     private static final AtomicInteger THREAD_COUNTER = new AtomicInteger();
 
     public AsyncPool(int size) {
-        super(size, Integer.MAX_VALUE, 30, TimeUnit.SECONDS, new SynchronousQueue<>());
+        int workerCount = Math.max(1, size);
+        super(workerCount, workerCount, 30, TimeUnit.SECONDS,
+                new LinkedBlockingQueue<>(Math.max(256, workerCount * 256)), new CallerRunsPolicy());
         this.setThreadFactory(runnable -> {
             Thread thread = new Thread(runnable);
             thread.setDaemon(true);
