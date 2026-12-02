@@ -1,7 +1,6 @@
 package org.powernukkitx.terra.delegate;
 
 import lombok.extern.slf4j.Slf4j;
-import org.powernukkitx.level.Position;
 import com.dfsek.terra.api.block.entity.BlockEntity;
 import com.dfsek.terra.api.block.state.BlockState;
 import com.dfsek.terra.api.config.ConfigPack;
@@ -36,15 +35,11 @@ public record PNXProtoWorld(ServerWorld serverWorld, int centerChunkX, int cente
     }
 
     @Override
-    public Entity spawnEntity(double v, double v1, double v2, EntityType entityType) {
-        String identifier = (String) entityType.getHandle();
-        try {
-            org.powernukkitx.entity.Entity nukkitEntity = org.powernukkitx.entity.Entity.createEntity(identifier, new Position(v, v1, v2, ((PNXServerWorld) serverWorld).generatorWrapper().getLevel()));
-            return new PNXEntity(nukkitEntity, serverWorld);
-        } catch (Exception e) {
-            log.error("Failed to spawn entity {} in {}", identifier, serverWorld);
-            throw e;
-        }
+    public Entity spawnEntity(double x, double y, double z, EntityType entityType) {
+        // Keep proto-world entity requests inside the active placement transaction.
+        // PNXServerWorld returns a detached staged entity and publishes it only after
+        // the durable journal commit; ordinary Entity.createEntity() would bypass that barrier.
+        return serverWorld.spawnEntity(x, y, z, entityType);
     }
 
     @Override
