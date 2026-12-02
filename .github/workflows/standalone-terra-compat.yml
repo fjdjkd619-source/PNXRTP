@@ -179,7 +179,6 @@ jobs:
           FIXTURE="$(mktemp -d)"
           mkdir -p "$FIXTURE/plugins/PNX-Terra/packs/OVERWORLD" "$FIXTURE/worlds/world"
           install -D artifact-output/adapter/PNX-Terra-1.0.0.jar "$FIXTURE/plugins/PNX-Terra-1.0.0.jar"
-          install -D artifact-output/adapter/PNX-Terra-1.0.0.jar "$FIXTURE/plugins/PNX-Terra/unused-plugin-copy.jar"
           cp -a artifact-output/content-pack/terra-overworld-fantasy/. "$FIXTURE/plugins/PNX-Terra/packs/OVERWORLD/"
           cat > "$FIXTURE/worlds/world/config.json" <<'JSON'
           {
@@ -195,7 +194,6 @@ jobs:
           JSON
           # The deployed plugin is installed in plugins/; the ConfigPack is loaded
           # from Platform.getDataFolder()/packs, i.e. plugins/PNX-Terra/packs.
-          rm "$FIXTURE/plugins/PNX-Terra-1.0.0.jar"
           bash "$CANDIDATE/deployment/configure-terra-world.sh" --server-root "$FIXTURE" --world world
           python3 - "$FIXTURE" <<'PY'
           import json, pathlib, sys
