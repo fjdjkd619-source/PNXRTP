@@ -130,3 +130,14 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - The chunk-I/O executor is also configured with an unbounded `LinkedBlockingQueue`; this remains a possible queue-growth risk during sustained exploration.
 - No speculative executor or lifecycle change was made in this audit pass. A safe correction needs to track both creating and non-creating chunk-I/O submissions, stop accepting new work once the level enters closing, and drain or safely defer provider closure before autosave/close. The creating path and save-helper submissions must remain covered.
 - Status: confirmed source-level lifecycle risk; fix and regression coverage pending. No runtime failure has been claimed.
+
+
+## Chunk I/O provider-lifecycle correction
+
+- Added package-private `ChunkIoTaskTracker` with an atomic submission gate, in-flight accounting, rejection rollback, and timed drain support.
+- Routed both `getChunkAsync(..., create=true)` and the deduplicated non-creating path through the tracker. Both paths now complete their returned futures exceptionally if the level is closing or the shared executor rejects the submission.
+- `Level.close()` and `Level.remove()` stop new chunk-I/O submissions before teardown. The remove path closes the scheduler, waits for scheduler work and then waits up to 30 seconds for tracked chunk-I/O operations before autosave/provider closure.
+- If either drain does not complete, the provider is deliberately left open and a specific error is logged rather than closing storage underneath a worker. Autosave now happens only after both relevant asynchronous-work drains.
+- Added `ChunkIoTaskTrackerTest` covering drain, close-gate rejection, executor rejection accounting, and waiter notification.
+- The unbounded shared executor queue is not changed in this patch: bounded-queue backpressure requires a separate audit of every executor consumer and their retry/error semantics.
+- Status: implementation and regression tests committed; Java 25 CI for the resulting HEAD is pending. This is source-level lifecycle hardening, not runtime verification.
