@@ -126,6 +126,7 @@ import static org.cloudburstmc.protocol.bedrock.data.actor.ActorDataTypes.AIR_SU
 @Slf4j
 public abstract class Entity extends Location implements Metadatable, EntityID {
     public static final Entity[] EMPTY_ARRAY = new Entity[0];
+    private static final ThreadLocal<Boolean> GENERATION_ENTITY_CREATION = ThreadLocal.withInitial(() -> false);
     protected final ActorDataMap actorDataMap = new ActorDataMap();
     public static AtomicLong entityCount = new AtomicLong(1);
     public final List<Entity> passengers = new ArrayList<>();
@@ -281,6 +282,9 @@ public abstract class Entity extends Location implements Metadatable, EntityID {
     private int maxHealth = 20;
     protected String name;
     private volatile boolean initialized;
+    private boolean generationActivationPending;
+    private boolean generationRegisteredForSave;
+    private boolean generationActivationComplete;
     protected volatile boolean saveWithChunk = true;
     private final Map<String, Integer> intProperties = new LinkedHashMap<>();
     private final Map<String, Float> floatProperties = new LinkedHashMap<>();
@@ -563,6 +567,23 @@ public abstract class Entity extends Location implements Metadatable, EntityID {
     public static Entity createEntity(@NotNull String identifier, @NotNull IChunk chunk, @NotNull CompoundTag nbt, @Nullable Object... args) {
         Identifier.assertValid(identifier);
         return Registries.ENTITY.provideEntity(identifier, chunk, nbt, args);
+    }
+
+    /**
+     * Constructs an entity for a durable generation transaction. The normal factory and
+     * constructor path is retained, but initialization defers Level/tick/client publication.
+     */
+    @Nullable
+    public static Entity createEntityForGeneration(@NotNull String identifier, @NotNull IChunk chunk,
+                                                   @NotNull CompoundTag nbt) {
+        boolean previous = GENERATION_ENTITY_CREATION.get();
+        GENERATION_ENTITY_CREATION.set(true);
+        try {
+            return createEntity(identifier, chunk, nbt);
+        } finally {
+            if (previous) GENERATION_ENTITY_CREATION.set(true);
+            else GENERATION_ENTITY_CREATION.remove();
+        }
     }
 
     /**
@@ -1041,6 +1062,7 @@ public abstract class Entity extends Location implements Metadatable, EntityID {
         this.temporalVector = new Vector3();
         this.justCreated = true;
         this.nbt = nbt;
+        this.generationActivationPending = GENERATION_ENTITY_CREATION.get();
 
         ListTag<StringTag> definitionsTag = this.nbt.getList("definitions", StringTag.class);
         for (StringTag definition : definitionsTag.getAll()) {
@@ -1129,6 +1151,12 @@ public abstract class Entity extends Location implements Metadatable, EntityID {
             this.initEntity();
             if (this.closed || this.initialized) return;
             this.initialized = true;
+            if (this.generationActivationPending) {
+                EntitySpawnEvent event = new EntitySpawnEvent(this);
+                this.server.getPluginManager().callEvent(event);
+                if (event.isCancelled()) this.close(false);
+                return;
+            }
 
             this.chunk.addEntity(this);
             this.level.addEntity(this);
@@ -6446,6 +6474,51 @@ public abstract class Entity extends Location implements Metadatable, EntityID {
 
     public void close() {
         close(true);
+    }
+
+    /**
+     * Removes an entity created by a generation transaction without firing a cancellable
+     * despawn event. This is reserved for rollback before the generation WAL is acknowledged.
+     */
+    public final void closeForGenerationRollback() {
+        close(false);
+    }
+
+    /** Whether the entity is staged and has not yet been published to Level ticking. */
+    public final boolean isGenerationActivationPending() {
+        return generationActivationPending;
+    }
+
+    /** Whether the entity has been inserted into its owning chunk's save set. */
+    public final boolean isGenerationRegisteredForSave() {
+        return generationRegisteredForSave;
+    }
+
+    /** Register in the chunk save set without exposing the entity to Level ticking or clients. */
+    public final boolean registerForGenerationSave() {
+        if (this.closed || !this.generationActivationPending || !this.initialized) return false;
+        if (this.generationRegisteredForSave) return true;
+        this.chunk.addEntity(this);
+        this.generationRegisteredForSave = true;
+        return true;
+    }
+
+    /**
+     * Activates a staged entity only after its owning chunk has been synchronously saved.
+     * The pending flag is cleared after Level registration, ticking registration and client
+     * publication have all completed, making a retry safe after a partial failure.
+     */
+    public final boolean activateAfterGenerationCommit() {
+        if (this.closed) return false;
+        if (this.generationActivationComplete) return true;
+        if (!this.generationActivationPending || !this.generationRegisteredForSave) return false;
+        this.level.addEntity(this);
+        this.scheduleUpdate();
+        this.lastUpdate = this.level.getTick();
+        this.spawnToAll();
+        this.generationActivationPending = false;
+        this.generationActivationComplete = true;
+        return true;
     }
 
     private void close(boolean despawn) {
