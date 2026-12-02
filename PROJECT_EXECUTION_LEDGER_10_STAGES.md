@@ -228,3 +228,16 @@
 - **Результат:** interim findings и обязательный checklist записаны в STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md. Mini-stage 1.2 остаётся **IN PROGRESS**, не CERTIFIED. Mini-stage 1.3 не начата.
 - **Commit SHA:** report commit — 808dddc89a1354eef69027f4078adfe308cd1a65; ledger commit будет зафиксирован последующим коммитом.
 - **Риски / дальнейшее действие:** завершить трассировку pre-WAL/post-WAL failure paths, доказать верхнюю границу checkpoint size, измерить shard heap/rebuild/compaction disk peaks и определить тестируемый operational envelope. Затем обновить этот отчёт и журнал до отдельного решения о закрытии 1.2.
+
+
+### 2026-12-03 — LOG-0004 — WAL mutation-order and shard-quota audit
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** AUDIT | DOCS.
+- **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md; PROJECT_EXECUTION_LEDGER_10_STAGES.md.
+- **Что дополнительно проверено:** повторно подтверждён HEAD перед изменением: рабочая ветка была c8bc79590c2cfcd4e061318face545adeeea1161; pnx-core-standalone осталась на 94366754702c88cdeea4a2f6316a6785c1099251; R16 осталась на b2a0b05aba07e1a467d41e6ab6782edcef14bbc0.
+- **Новые выводы:** физические shard quotas (entries/shard, bytes/shard, total index-root bytes) проверяются в JournalShardedIndex.publishShard() после того, как PlacementJournal уже записал и force-нул WAL frame. При постоянном превышении reopen очищает derived index и повторяет rebuild, который может снова упасть на том же quota; данные WAL остаются authoritative, но journal может оказаться недоступным до миграции/изменения лимита. Также MAX_SHARD_BYTES проверяется после полной сериализации TreeMap в ByteArrayOutputStream и toByteArray(), поэтому oversized payload может выделить heap значительно выше 80 MiB до отказа. Это два конкретных high-priority дефекта политики/реализации.
+- **Тесты изучены:** JournalShardedIndexTest — round-trip 6,000 entries, reopen, temp cleanup, CRC corruption; PlacementJournalRetentionLimitTest — world-key/identity-byte preflight; PlacementJournalCompactionTest — compaction, rebuild после временного index publish failure, merge fan-in/cleanup, recovery; PlacementJournalPoisonedFailClosedTest — poison guard; PlacementJournalEncodingLimitTest — bounded WAL encoding. Ни один из этих наборов в рамках этого аудита не запускался. Нет проверки устойчивого quota failure при reopen, pre-WAL shard quota rejection или allocation bound на aggregate shard serialization.
+- **Проверки:** исходники и тесты прочитаны по exact branch ref; findings добавлены в report. Это static audit, не TESTS PASSED и не BUILD PASSED.
+- **Результат:** mini-stage 1.2 остаётся IN PROGRESS. Новые пункты добавлены в follow-up checklist. Mini-stage 1.3 не начата.
+- **Commit SHA:** report update — 673623de5e51a4a847cafa357a9c112771a33e6e; ledger commit будет зафиксирован следующим коммитом.
+- **Дальнейшее действие:** завершить трассировку всех post-WAL write paths, вывести безопасные верхние границы checkpoint/scratch, определить минимальные корректировки политики и критерии измерения; не переходить к коду до закрытия mini-stage 1.2.
