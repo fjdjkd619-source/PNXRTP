@@ -44,13 +44,37 @@
 
 ## Verification
 
-- Runtime/build environment: Java 21, Gradle 9.9.3.
-- Command: `gradle clean build --no-daemon --stacktrace`.
-- Result: **BUILD SUCCESSFUL**.
-- Test result: **1,412 tests completed; all passed**.
-- Successful Actions run: https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46782789726
-- Verified source HEAD for that run: `d0ec7a312c1e3f3176ce716d5a85c81ecc5bd54b`.
+- Build configuration declares Java 25 source/target compatibility and a Java 25 toolchain; use Java 25 for reproducible builds and runtime deployment.
+- Earlier successful Actions run: https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46783032601 (source HEAD `1e78a701b46212ff24806203d058aba2c9826a8f`, before the current performance changes).
+- Earlier test report: 1,412 tests completed; all passed.
+- The current performance changes are awaiting a fresh Java 25 CI build and test run.
 - No live-server/runtime smoke test or BDS parity certification has been performed yet.
+
+## Small-host performance profile (2 vCPU / 4 GiB RAM, two nearby players)
+
+### Findings
+
+- The default server view distance was 8 chunks; this exposes a 17×17 chunk square per player before overlap is considered.
+- The default per-player chunk load budget was 32 chunks per tick, allowing large chunk-generation and packet bursts while exploring.
+- The automatic async scheduler worker count fell back to at least 4 even on a 2-vCPU host.
+- The async task pool used a `SynchronousQueue` with `Integer.MAX_VALUE` maximum threads, allowing concurrent async submissions to create a large number of threads.
+- Compute, pathfinding, chunk I/O, level workers and plugin async tasks used separate pools, competing for the same small CPU allocation.
+
+### Implemented changes
+
+- `AsyncPool` now has a fixed worker count, a bounded queue (256 tasks per worker, minimum 256), and caller-runs backpressure instead of unbounded thread creation.
+- Automatic plugin async workers now default to half the detected processors, with a minimum of one.
+- Shared-mode compute/pathfinding pools reserve one detected processor for the server tick and network work.
+- Automatic chunk I/O worker count now uses half the detected processors, with a minimum of one.
+- Automatic level worker count reserves one processor in shared-level mode; explicit level-thread mode retains at least two workers.
+- Default view distance reduced from 8 to 6 chunks to reduce the default visible chunk area by about 41%.
+- Default maximum chunk loads per player tick reduced from 32 to 12 to smooth generation and network bursts.
+- Added `AsyncPoolTest` to verify that a one-worker pool does not exceed its configured concurrency and retains a bounded queue.
+- Kept chunk tick radius at 4 and did not disable mob AI, random block ticks, redstone, or other gameplay systems.
+
+### Deployment note
+
+These are source defaults. Existing `pnx.yml` values may override them after installation; inspect the generated/current configuration and set the matching keys deliberately. Actual performance improvement must be measured on the target server with two players online; no runtime claim is made until that test is completed.
 
 ## Isolation
 
