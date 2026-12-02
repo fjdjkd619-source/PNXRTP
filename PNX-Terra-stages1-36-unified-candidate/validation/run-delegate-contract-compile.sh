@@ -38,13 +38,34 @@ cat > "$STUB/org/jetbrains/annotations/NotNull.java" <<'JAVA'
 package org.jetbrains.annotations; import java.lang.annotation.*; @Target({ElementType.METHOD,ElementType.PARAMETER,ElementType.TYPE_USE}) @Retention(RetentionPolicy.CLASS) public @interface NotNull{}
 JAVA
 cat > "$STUB/org/powernukkitx/block/property/type/BlockPropertyType.java" <<'JAVA'
-package org.powernukkitx.block.property.type; import java.util.List; public interface BlockPropertyType<T>{String getName();T getDefaultValue();List<T> getValidValues(); interface BlockPropertyValue<T>{BlockPropertyType<T> getPropertyType();T getValue();Object getSerializedValue();}}
+package org.powernukkitx.block.property.type;
+import java.util.List;
+public interface BlockPropertyType<T>{
+  String getName(); T getDefaultValue(); List<T> getValidValues(); Type getType();
+  BlockPropertyValue<T,? extends BlockPropertyType<T>,?> tryCreateValue(Object value);
+  enum Type { BOOLEAN, INT, ENUM }
+  abstract class BlockPropertyValue<T,P extends BlockPropertyType<T>,S>{
+    private final P propertyType; private final T value;
+    protected BlockPropertyValue(P propertyType,T value){this.propertyType=propertyType;this.value=value;}
+    public P getPropertyType(){return propertyType;} public T getValue(){return value;}
+    public abstract S getSerializedValue();
+  }
+}
 JAVA
 cat > "$STUB/org/powernukkitx/block/BlockProperties.java" <<'JAVA'
 package org.powernukkitx.block; import java.util.Set; import org.powernukkitx.block.property.type.BlockPropertyType; public class BlockProperties{private final Set<BlockPropertyType<?>> p;public BlockProperties(Set<BlockPropertyType<?>> p){this.p=p;}public Set<BlockPropertyType<?>> getPropertyTypeSet(){return p;}public BlockState getDefaultState(){return BlockAir.STATE;}}
 JAVA
 cat > "$STUB/org/powernukkitx/block/BlockState.java" <<'JAVA'
-package org.powernukkitx.block; import java.util.List; import org.powernukkitx.block.property.type.BlockPropertyType; public interface BlockState{String getIdentifier();List<? extends BlockPropertyType.BlockPropertyValue<?>> getBlockPropertyValues();<T> T getPropertyValue(BlockPropertyType<T> p);<T> BlockState setPropertyValue(BlockProperties b,BlockPropertyType<T> p,T v);}
+package org.powernukkitx.block;
+import java.util.List;
+import org.powernukkitx.block.property.type.BlockPropertyType;
+public interface BlockState{
+  String getIdentifier();
+  List<? extends BlockPropertyType.BlockPropertyValue<?,?,?>> getBlockPropertyValues();
+  <T> T getPropertyValue(BlockPropertyType<T> p);
+  <T> BlockState setPropertyValue(BlockProperties b,BlockPropertyType<T> p,T v);
+  BlockState setPropertyValue(BlockProperties b,BlockPropertyType.BlockPropertyValue<?,?,?> value);
+}
 JAVA
 cat > "$STUB/org/powernukkitx/block/BlockAir.java" <<'JAVA'
 package org.powernukkitx.block; public final class BlockAir{public static final BlockState STATE=null;}
@@ -83,9 +104,12 @@ final class PNXDelegateContractTest {
   record AxisProperty() implements BlockPropertyType<String> {
     public String getName(){return "axis";} public String getDefaultValue(){return "y";}
     public List<String> getValidValues(){return List.of("x","y","z");}
+    public Type getType(){return Type.ENUM;}
+    public BlockPropertyValue<String,? extends BlockPropertyType<String>,?> tryCreateValue(Object value){return new AxisValue(this,(String)value);}
   }
-  record AxisValue(BlockPropertyType<String> getPropertyType,String getValue) implements BlockPropertyType.BlockPropertyValue<String> {
-    public Object getSerializedValue(){return getValue;}
+  static final class AxisValue extends BlockPropertyType.BlockPropertyValue<String,BlockPropertyType<String>,String> {
+    AxisValue(BlockPropertyType<String> property,String value){super(property,value);}
+    public String getSerializedValue(){return getValue();}
   }
   static final class State implements org.powernukkitx.block.BlockState {
     final String axis; final AxisProperty property;
@@ -94,6 +118,7 @@ final class PNXDelegateContractTest {
     public List<AxisValue> getBlockPropertyValues(){return List.of(new AxisValue(property,axis));}
     @SuppressWarnings("unchecked") public <T>T getPropertyValue(BlockPropertyType<T> p){return (T)axis;}
     public <T>org.powernukkitx.block.BlockState setPropertyValue(BlockProperties b,BlockPropertyType<T> p,T v){return new State((String)v,property);}
+    public org.powernukkitx.block.BlockState setPropertyValue(BlockProperties b,BlockPropertyType.BlockPropertyValue<?,?,?> v){return new State((String)v.getValue(),property);}
   }
   record TerraProperty(String getID,Class<String> getType,Collection<String> values) implements Property<String>{}
   static final class Chunk implements IChunk {
