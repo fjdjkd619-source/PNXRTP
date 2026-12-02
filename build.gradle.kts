@@ -135,6 +135,18 @@ sourceSets {
     }
 }
 
+// Compile the complete R16 Terra adapter against this exact standalone Core checkout.
+// This is a compile-time compatibility gate only; it does not boot a server.
+val terraIntegration by sourceSets.creating {
+    java.srcDir("PNX-Terra-stages1-36-unified-candidate/source")
+    // The lifecycle bridge is compiled as part of main Core, not twice in this source set.
+    java.exclude("org/powernukkitx/level/LevelLifecycleHooks.java")
+    compileClasspath += sourceSets.main.get().output + sourceSets.main.get().compileClasspath
+}
+dependencies {
+    add(terraIntegration.implementationConfigurationName, "org.powernukkitx:Terra:6.6.1-BETA")
+}
+
 tasks.processResources {
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
 }
