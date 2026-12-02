@@ -62,7 +62,7 @@
 
 ### Implemented changes
 
-- `AsyncPool` now has a fixed worker count, a bounded queue (256 tasks per worker, minimum 256), and caller-runs backpressure instead of unbounded thread creation.
+- `AsyncPool` has a fixed worker count and a bounded queue (256 tasks per worker, minimum 256). Saturated submissions are rejected explicitly; the scheduler defers scheduled tasks to a later heartbeat rather than running plugin code on the submitting/tick thread.
 - Automatic plugin async workers now default to half the detected processors, with a minimum of one.
 - Shared-mode compute/pathfinding pools reserve one detected processor for the server tick and network work.
 - Automatic chunk I/O worker count now uses half the detected processors, with a minimum of one.
@@ -70,6 +70,7 @@
 - Default view distance reduced from 8 to 6 chunks to reduce the default visible chunk area by about 41%.
 - Default maximum chunk loads per player tick reduced from 32 to 12 to smooth generation and network bursts.
 - Added `AsyncPoolTest` to verify that a one-worker pool does not exceed its configured concurrency and retains a bounded queue.
+- Added `ServerSchedulerBackpressureTest` to verify that a one-shot async task is retained and retried on a later heartbeat when the worker queue is full.
 - Kept chunk tick radius at 4 and did not disable mob AI, random block ticks, redstone, or other gameplay systems.
 
 ### Deployment note
@@ -80,13 +81,16 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 
 - Added `.github/workflows/pnx-core-standalone-ci.yml`: pushes to this branch run a clean Java 25 Gradle build and the complete test suite, then publish the runnable server JAR and test/coverage reports as Actions artifacts.
 - Expanded `AsyncPoolTest` with a saturation test: it fills the bounded 256-task queue, verifies that overflow uses caller-runs backpressure without expanding the queue, and confirms queued tasks still complete.
-- Backpressure trade-off: when the queue is full, the submitting thread executes the overflow task. This prevents unbounded thread creation and silent task loss, but under sustained overload a submission made from the tick thread can still increase tick time. The queue absorbs short bursts; it does not eliminate overload.
+- Backpressure policy: the pool uses `AbortPolicy`, so saturation never runs overflow work on the submitting thread and never creates emergency threads. `ServerScheduler.runTasks()` catches saturation rejection and moves the original task handler to the next heartbeat, preserving one-shot tasks and repeating-task cadence without a second deferred-task queue. A warning is emitted once per task while it remains deferred. Direct users of the executor (including CompletableFuture submissions) receive explicit rejection and must handle it.
 - A fresh build on the latest source is pending. No new build/test pass is claimed until the Actions run completes.
 
 ## Async saturation follow-up
 
-- Follow-up review found that caller-runs backpressure can execute a plugin task inside the scheduler heartbeat. If that task throws, the exception could escape `runTasks()` and disrupt the server tick. The pool's rejection handler now catches and logs failures from caller-runs execution, and the saturation regression test verifies that a throwing overflow task does not propagate to the submitting thread.
-- Important remaining limitation: caller-runs still consumes time on the submitting thread when the bounded queue is full. This patch prevents exception escape and unbounded thread growth, but does not yet remove tick-time backpressure. A later scheduler-level admission/deferral design needs to preserve one-shot task delivery without introducing another unbounded queue.
+- Replaced caller-runs with explicit `AbortPolicy` rejection. This prevents plugin work and arbitrary CompletableFuture continuations from executing synchronously on the server tick or another submitter when the pool is saturated.
+- `ServerScheduler.runTasks()` now catches rejected submissions, preserves the original `TaskHandler`, and retries it on the next heartbeat. This applies to one-shot and repeating scheduled tasks; shutdown rejection is not retried.
+- Added per-task warning suppression while a handler remains deferred, avoiding a log flood during sustained saturation.
+- Added regression coverage proving that a saturated pool rejects overflow without running it on the submitter and that the scheduler later executes a deferred one-shot task on a worker thread.
+- Direct executor clients that bypass `ServerScheduler` must handle `RejectedExecutionException`; they are not silently run or discarded. This is intentional explicit backpressure.
 
 ## Isolation
 
