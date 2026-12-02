@@ -1,0 +1,87 @@
+name: PNX Core rebase compatibility
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [pnx-terra-standalone-integration]
+    paths:
+      - "PNX-Terra-stages1-36-unified-candidate/patches/**"
+      - ".github/workflows/pnx-core-rebase-check.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pnx-core-rebase-check
+  cancel-in-progress: true
+
+jobs:
+  core-patch-compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout integration candidate
+        uses: actions/checkout@v4
+        with:
+          ref: pnx-terra-standalone-integration
+          path: candidate
+          fetch-depth: 0
+
+      - name: Checkout standalone Core baseline
+        uses: actions/checkout@v4
+        with:
+          ref: pnx-core-standalone
+          path: pnx
+          fetch-depth: 0
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Apply PNX-owned patches in dependency order
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          REPORT="$RUNNER_TEMP/pnx-core-rebase-report.txt"
+          : > "$REPORT"
+          echo "CORE_BASELINE=$(git -C pnx rev-parse HEAD)" | tee -a "$REPORT"
+          echo "CANDIDATE=$(git -C candidate rev-parse HEAD)" | tee -a "$REPORT"
+          patches=(
+            "07-stage7-core.patch"
+            "11-stage11-pnx-durable-storage.patch"
+            "18-stage18-pnx-core.patch"
+            "22-stage22-pnx-spawner-delay.patch"
+            "35-pnx-entity-rollback-api.patch"
+            "36-pnx-deferred-entity-api.patch"
+            "46-pnx-blockmanager-layer-state-access.patch"
+            "47-pnx-entity-generation-state-query.patch"
+          )
+          for patch in "${patches[@]}"; do
+            file="$ROOT/patches/$patch"
+            test -s "$file"
+            echo "CHECK $patch" | tee -a "$REPORT"
+            if ! git -C pnx apply --check "$file" 2>&1 | tee -a "$REPORT"; then
+              echo "PATCH_COMPATIBILITY=FAIL:$patch" | tee -a "$REPORT"
+              exit 1
+            fi
+            git -C pnx apply "$file"
+            echo "APPLIED $patch" | tee -a "$REPORT"
+          done
+          echo "PATCH_COMPATIBILITY=PASS" | tee -a "$REPORT"
+
+      - name: Compile rebased Core sources
+        if: success()
+        working-directory: pnx
+        run: ./gradlew --no-daemon --stacktrace compileJava
+
+      - name: Upload compatibility report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pnx-core-rebase-compatibility
+          path: ${{ runner.temp }}/pnx-core-rebase-report.txt
+          if-no-files-found: warn
+          retention-days: 14
