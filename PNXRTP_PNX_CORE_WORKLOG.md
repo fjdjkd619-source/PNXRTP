@@ -80,8 +80,8 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 ## Latest CI and overload regression coverage
 
 - Added `.github/workflows/pnx-core-standalone-ci.yml`: pushes to this branch run a clean Java 25 Gradle build and the complete test suite, then publish the runnable server JAR and test/coverage reports as Actions artifacts.
-- Expanded `AsyncPoolTest` with a saturation test: it fills the bounded 256-task queue, verifies that overflow uses caller-runs backpressure without expanding the queue, and confirms queued tasks still complete.
-- Backpressure policy: the pool uses `AbortPolicy`, so saturation never runs overflow work on the submitting thread and never creates emergency threads. `ServerScheduler.runTasks()` catches saturation rejection and moves the original task handler to the next heartbeat, preserving one-shot tasks and repeating-task cadence without a second deferred-task queue. A warning is emitted once per task while it remains deferred. Direct users of the executor (including CompletableFuture submissions) receive explicit rejection and must handle it.
+- Expanded `AsyncPoolTest` with a saturation test: it fills the bounded 256-task queue, verifies that overflow is rejected without running on the submitting thread or expanding the queue, and confirms queued tasks still complete.
+- Backpressure policy: the pool uses `AbortPolicy`, so saturation never runs overflow work on the submitting thread and never creates emergency threads. `ServerScheduler.runTasks()` catches saturation rejection and moves the original task handler to the next heartbeat, preserving one-shot delivery and retrying repeating tasks without a separate deferred-task queue. A warning is emitted once per task while it remains deferred. Direct users of the executor (including CompletableFuture submissions) receive explicit rejection and must handle it.
 - A fresh build on the latest source is pending. No new build/test pass is claimed until the Actions run completes.
 
 ## Async saturation follow-up
