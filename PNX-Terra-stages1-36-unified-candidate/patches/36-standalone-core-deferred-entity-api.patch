@@ -8,14 +8,14 @@ diff --git a/src/main/java/org/powernukkitx/entity/Entity.java b/src/main/java/o
 +    private static final ThreadLocal<Boolean> GENERATION_ENTITY_CREATION = ThreadLocal.withInitial(() -> false);
      public final List<Entity> passengers = new ArrayList<>();
      public final AxisAlignedBB offsetBoundingBox = new SimpleAxisAlignedBB(0, 0, 0, 0, 0, 0);
-@@ -283,2 +284,5 @@
+@@ -283,3 +284,6 @@
      protected String name;
      private volatile boolean initialized;
 +    private boolean generationActivationPending;
 +    private boolean generationRegisteredForSave;
 +    private boolean generationActivationComplete;
      protected volatile boolean saveWithChunk = true;
-@@ -562,5 +565,18 @@
+@@ -562,5 +566,18 @@
      @Nullable
      public static Entity createEntity(@NotNull String identifier, @NotNull IChunk chunk, @NotNull CompoundTag nbt, @Nullable Object... args) {
          Identifier.assertValid(identifier);
@@ -34,14 +34,14 @@ diff --git a/src/main/java/org/powernukkitx/entity/Entity.java b/src/main/java/o
 +            else GENERATION_ENTITY_CREATION.remove();
 +        }
 +    }
-@@ -1041,5 +1057,6 @@
+@@ -1041,5 +1058,6 @@
          this.temporalVector = new Vector3();
          this.justCreated = true;
          this.nbt = nbt;
 +        this.generationActivationPending = GENERATION_ENTITY_CREATION.get();
  
          ListTag<StringTag> definitionsTag = this.nbt.getList("definitions", StringTag.class);
-@@ -1131,5 +1148,11 @@
+@@ -1131,5 +1149,11 @@
              this.initEntity();
              if (this.closed || this.initialized) return;
              this.initialized = true;
@@ -53,7 +53,7 @@ diff --git a/src/main/java/org/powernukkitx/entity/Entity.java b/src/main/java/o
 +            }
  
              this.chunk.addEntity(this);
-@@ -1149,3 +1172,25 @@
+@@ -1149,4 +1173,27 @@
          }
      }
  
