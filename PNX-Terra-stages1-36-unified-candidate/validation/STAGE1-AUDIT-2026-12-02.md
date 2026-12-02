@@ -192,7 +192,14 @@ Outstanding acceptance items:
 1. Reconcile and inventory all remaining Terra API methods against the exact Terra 6.6.1 artifact/API, including biome and item registry semantics and every BlockEntity type required by the migrated ConfigPack.
 2. Obtain verifiable provenance for the exact Core JAR installed on the target server (version/commit and SHA-256 or equivalent build metadata). GitHub repository contents cannot establish which binary is currently installed on the user's server.
 3. Establish a reproducible current-HEAD CI baseline and resolve the existing compile failure before freezing the source baseline.
-4. Restore the missing `.env` ignore rule as a repository hygiene action, then verify the resulting diff.
+4. ~~Restore the missing `.env` ignore rule as a repository hygiene action, then verify the resulting diff.~~ **DONE** in commit `a0dc24c601802d546a8da9238943ca13ba252341`; verified that `.env`/`.env.*` are ignored, `.env.example` remains allowed, and no `.env` path is tracked.
 5. Freeze the completed blocker register and baseline evidence.
 
 No adapter/Core implementation changes were made in this continuation. Do not deploy the candidate.
+
+
+### Repository hygiene follow-up
+
+The `.env` ignore rule was restored after the preceding audit continuation. The verified rules are `.env`, `.env.*`, and `!.env.example`. The branch tree contains no tracked `.env` or `.env.*` path. This closes the repository-hygiene item without changing Core or adapter implementation sources.
+
+Latest branch HEAD after this follow-up: `a0dc24c601802d546a8da9238943ca13ba252341`. The report remains open: API/contract inventory, installed-server binary provenance, and a current-HEAD CI result are still outstanding.
