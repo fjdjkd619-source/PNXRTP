@@ -15,7 +15,10 @@ public final class PNXItemStack implements ItemStack {
     }
 
     @Override public int getAmount() { return innerItem.getCount(); }
-    @Override public void setAmount(int amount) { innerItem.setCount(amount); }
+    @Override public void setAmount(int amount) {
+        if (amount < 0) throw new IllegalArgumentException("Item amount cannot be negative");
+        innerItem.setCount(amount);
+    }
 
     @Override
     public Item getType() {
