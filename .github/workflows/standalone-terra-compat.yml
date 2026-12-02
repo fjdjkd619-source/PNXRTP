@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
-          grep -Fq '94366754702c88cdeea4a2f6316a6785c1099251' UPSTREAM_BASELINE.txt
+          git merge-base --is-ancestor 94366754702c88cdeea4a2f6316a6785c1099251 HEAD
           echo "CANDIDATE_SHA=$(git rev-parse HEAD)"
           echo "PNX_BASELINE=94366754702c88cdeea4a2f6316a6785c1099251"
 
