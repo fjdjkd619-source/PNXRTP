@@ -53,7 +53,7 @@ jobs:
           # pipeline. Legacy Stage 7 and Stage 18 generator/Level patches target the
           # retired queue implementation and are intentionally replaced by Stage 51.
           patches=(
-            "11-stage11-pnx-durable-storage.patch"
+            "11-standalone-core-durable-chunk-write.patch"
             "22-stage22-pnx-spawner-delay.patch"
             "35-pnx-entity-rollback-api.patch"
             "36-pnx-deferred-entity-api.patch"
