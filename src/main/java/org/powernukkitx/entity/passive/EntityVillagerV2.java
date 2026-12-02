@@ -537,8 +537,11 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
         if (nbtMap.contains("profession")) {
             setProfession(nbtMap.getInt("profession"), false);
         }
-        boolean hasPersistedCanTrade = nbtMap.contains("canTrade");
-        boolean persistedCanTrade = hasPersistedCanTrade && nbtMap.getBoolean("canTrade");
+        // Older saves wrote this flag as "isTrade"; newer saves use "canTrade".
+        // Prefer the canonical key when both are present, but keep the legacy value readable.
+        boolean hasPersistedCanTrade = nbtMap.contains("canTrade") || nbtMap.contains("isTrade");
+        boolean persistedCanTrade = nbtMap.contains("canTrade")
+                ? nbtMap.getBoolean("canTrade") : nbtMap.getBoolean("isTrade");
         boolean hasPersistedDisplayName = nbtMap.contains("displayName");
         String persistedDisplayName = hasPersistedDisplayName ? nbtMap.getString("displayName") : null;
         if (!nbtMap.contains("tradeSeed")) {
