@@ -54,7 +54,7 @@ public final class PnxEntitySpawnIntentApplier {
                 Entity existing = existingByUuid.get(intent.stableUuid());
                 if (existing != null) {
                     verifyExisting(existing, intent);
-                    if (existing.isGenerationActivationPending() && existing.isGenerationRegisteredForSave()) {
+                    if (existing.isGenerationActivationPending()) {
                         stagedToActivate.add(existing);
                     }
                     all.add(existing);
@@ -107,7 +107,7 @@ public final class PnxEntitySpawnIntentApplier {
     /** Add staged entities to the chunk's save set without registering them in the ticking Level. */
     public static void prepareForDurableSave(Batch batch) {
         Objects.requireNonNull(batch, "batch");
-        for (Entity entity : batch.created()) {
+        for (Entity entity : batch.stagedToActivate()) {
             if (!entity.registerForGenerationSave()) {
                 throw new IllegalStateException("Could not stage generation entity for durable save " + entity.getUniqueId());
             }
