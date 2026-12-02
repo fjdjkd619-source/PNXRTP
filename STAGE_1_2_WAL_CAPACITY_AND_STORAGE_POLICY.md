@@ -658,7 +658,7 @@ The remaining family bounds are:
 
 **Combined conservative index-file upper bound: 211,228,870 bytes = approximately 201.44 MiB per world journal root.**
 
-This bound is conservative with respect to the current logical ceilings and assumes the six known families contain only valid journal-derived entries. It excludes filesystem allocation-unit rounding, directory metadata, unrelated files, stale torn-tail evidence, temporary replacement files and compaction scratch. It also does not guarantee that each individual hash shard remains below 80 MiB: an uneven hash distribution or one large placement plus colliding entries can hit the per-shard limit before the aggregate logical bound is reached.
+This bound is conservative with respect to the current logical ceilings and assumes the six known families contain only valid journal-derived entries. It excludes filesystem allocation-unit rounding, directory metadata, unrelated files, stale torn-tail evidence, temporary replacement files and compaction scratch. Section 20 further shows that each complete family remains below 80 MiB even if all of its entries are concentrated in one shard; therefore the current per-shard cap should not bind for a valid state under all current PlacementJournal logical limits.
 
 ### 18.3 Meaning of the configured 64 GiB index quota
 
@@ -717,3 +717,25 @@ The storage policy now explicitly distinguishes:
 5. Non-journal server data: world chunks, plugins, configs, logs and backups.
 
 The operator's 15 GB initial allocation and 100 GB maximum are global volume limits, not journal quotas. A future global journal quota must leave explicit room for all five classes and the filesystem reserve. No world-count guarantee is made until process-wide admission and real volume occupancy are measured.
+
+
+## 20. Per-family proof against the 80 MiB shard ceiling
+
+The aggregate index bound alone does not establish whether a single shard can exceed 80 MiB. The family-specific source limits do.
+
+The following conservative bounds include each family's complete logical payload, all entry framing, and the maximum 4,096 × 20-byte shard header/trailer allowance. Concentrating every entry of a family into one shard cannot make that shard larger than this complete-family bound.
+
+| Index family | Conservative complete-family bound | 80 MiB ceiling |
+|---|---:|---|
+| placements | 68,990,784 bytes (65.77 MiB) | Below |
+| entity-owners | 10,881,920 bytes (10.38 MiB) | Below |
+| targets | 25,331,920 bytes (24.16 MiB) | Below |
+| started-anchors | 48,121,163 bytes (45.89 MiB) | Below |
+| completed-anchors | 48,121,163 bytes (45.89 MiB) | Below |
+| applied-chunks | 54,521,163 bytes (52.00 MiB) | Below |
+
+Anchor-family key bounds use the full 32 MiB retained identity-byte budget, Base64URL expansion of the world-key-plus-coordinate key, and the 100,000-identity ceiling. Applied-chunks use the same aggregate identity budget and count ceiling. Placement, entity-owner and target bounds use their corresponding retained payload/link/count ceilings.
+
+**Conclusion:** for a valid state admitted through the current PlacementJournal API, every family total is below 80 MiB; consequently no hash-shard distribution can by itself cause a valid shard to exceed the configured 80 MiB ceiling. The smallest margin is in the placements family: 80 MiB − 65.77 MiB ≈ 14.23 MiB. The earlier risk statement about hash skew causing an early per-shard failure is therefore withdrawn for valid current journal state.
+
+This does not remove the write-path allocation concern: publishShard() still serializes into ByteArrayOutputStream and then copies with toByteArray(), while the decoded TreeMap remains live. For a maximum placements-family payload, serialized-buffer copies alone can approach about 131.5 MiB transiently, before the TreeMap, decoded values, input PlacementRecord and unrelated server heap. This is bounded by caller-level logical limits but remains unmeasured. The component's own independent per-entry caps are not a substitute for incremental aggregate output enforcement if the class is reused outside the PlacementJournal contract or fed noncanonical/corrupt state.
