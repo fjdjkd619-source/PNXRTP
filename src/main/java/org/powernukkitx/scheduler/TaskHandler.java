@@ -78,10 +78,12 @@ public class TaskHandler {
     }
 
     public synchronized void cancel() {
-        if (!this.isCancelled() && this.task instanceof Task) {
-            ((Task) this.task).onCancel();
+        if (!this.isCancelled()) {
+            this.cancelled = true;
+            if (this.task instanceof Task) {
+                ((Task) this.task).onCancel();
+            }
         }
-        this.cancelled = true;
     }
 
     public void run(int currentTick) {
