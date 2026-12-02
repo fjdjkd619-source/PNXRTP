@@ -433,7 +433,7 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
         return nearestBed;
     }
 
-    private static BlockVector3 getBedPoiPosition(BlockBed bed) {
+    static BlockVector3 getBedPoiPosition(BlockBed bed) {
         return bed.isHeadPiece() ? bed.asBlockVector3() : bed.asBlockVector3().getSide(bed.getBlockFace());
     }
 
@@ -989,7 +989,7 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
     public void close() {
         if (getLevel() != null && getMemoryStorage() != null) {
             BlockBed bed = getMemoryStorage().get(CoreMemoryTypes.OCCUPIED_BED);
-            if (bed != null) getLevel().getVillageManager().release(bed.asBlockVector3());
+            if (bed != null) getLevel().getVillageManager().release(getBedPoiPosition(bed));
             Block site = getMemoryStorage().get(CoreMemoryTypes.SITE_BLOCK);
             if (site != null) getLevel().getVillageManager().release(site.asBlockVector3());
         }
