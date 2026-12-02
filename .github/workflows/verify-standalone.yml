@@ -21,5 +21,8 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: gradle
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.9.3"
       - name: Build and run test suite
-        run: ./gradlew clean build --no-daemon --stacktrace
+        run: gradle clean build --no-daemon --stacktrace
