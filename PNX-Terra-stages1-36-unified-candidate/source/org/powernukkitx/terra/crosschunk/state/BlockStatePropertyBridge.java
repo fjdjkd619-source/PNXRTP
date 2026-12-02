@@ -9,6 +9,7 @@ import java.util.*;
 public final class BlockStatePropertyBridge {
     private final Map<String,String> identifiers = new HashMap<>();
     private final Map<PropertyKey,Map<String,String>> propertyAliases = new HashMap<>();
+    private final Map<HiddenPropertyKey, String> hiddenProperties = new HashMap<>();
 
     /** Known Terra-facing names already used by the pinned PNX adapter. */
     private static final BlockStatePropertyBridge VANILLA_DEFAULTS = createVanillaDefaults();
@@ -21,6 +22,7 @@ public final class BlockStatePropertyBridge {
         BlockStatePropertyBridge bridge = new BlockStatePropertyBridge();
         bridge.mapIdentifier("minecraft:snow", "minecraft:snow_layer");
         bridge.mapIdentifier("minecraft:snow_block", "minecraft:snow");
+        bridge.hideProperty("minecraft:snow", "covered_bit", "false");
         return bridge;
     }
 
@@ -128,6 +130,22 @@ public final class BlockStatePropertyBridge {
     }
 
 
+
+    /** Mark a PNX-only property as omitted from Terra serialization when it is at its default. */
+    public synchronized void hideProperty(String terraBlock, String pnxProperty, String defaultValue) {
+        requireId(terraBlock);
+        if (pnxProperty == null || !pnxProperty.matches("[a-z0-9_]+")
+                || defaultValue == null || defaultValue.isBlank()) {
+            throw new IllegalArgumentException("Invalid hidden property declaration");
+        }
+        HiddenPropertyKey key = new HiddenPropertyKey(terraBlock, pnxProperty);
+        String previous = hiddenProperties.putIfAbsent(key, defaultValue);
+        if (previous != null && !previous.equals(defaultValue)) {
+            throw new IllegalArgumentException("Conflicting hidden property default for " + terraBlock
+                    + "[" + pnxProperty + "]");
+        }
+    }
+
     /** Reverse a PNX property name/value to the Terra-facing alias, if one was registered. */
     public synchronized Map.Entry<String, String> toTerraProperty(String pnxBlockId, String pnxPropertyName,
                                                                     String pnxValue) {
@@ -137,6 +155,12 @@ public final class BlockStatePropertyBridge {
             throw new IllegalArgumentException("Invalid PNX property");
         }
         String terraBlock = toTerraIdentifier(pnxBlockId);
+        String hiddenDefault = hiddenProperties.get(new HiddenPropertyKey(terraBlock, pnxPropertyName));
+        if (hiddenDefault != null) {
+            if (hiddenDefault.equals(pnxValue)) return null;
+            throw new IllegalStateException("Cannot serialize non-default PNX-only property "
+                    + terraBlock + "[" + pnxPropertyName + "=" + pnxValue + "]");
+        }
         String terraName = null;
         String terraValue = null;
         for (Map.Entry<PropertyKey, Map<String, String>> entry : propertyAliases.entrySet()) {
@@ -161,4 +185,5 @@ public final class BlockStatePropertyBridge {
     }
 
     private record PropertyKey(String block, String property, String value) { }
+    private record HiddenPropertyKey(String block, String property) { }
 }
