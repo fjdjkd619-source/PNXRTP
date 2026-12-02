@@ -413,3 +413,15 @@
 - **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md (Sections 18–19); PROJECT_EXECUTION_LEDGER_10_STAGES.md (LOG-0016).
 - **Статус:** mini-stage 1.2 IN PROGRESS; mini-stage 1.3 NOT STARTED.
 - **Дальнейшие действия:** продолжить acceptance review по recovery evidence lifecycle, проверить итог CI, зафиксировать полный global admission design и остающиеся обязательные измерения/fault-injection. Не переходить к 1.3.
+
+
+### 2026-12-03 — LOG-0017 — Corrected per-world index bound and proved per-family shard ceilings
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** ARITHMETIC-CORRECTION | SOURCE-BOUND | SHARD-CAPACITY.
+- **Причина уточнения:** при первом расчёте weighted anchor-key term была учтена только одна копия identity key, хотя каждый уникальный anchor хранится и в started-anchors, и в completed-anchors. Повторный аудит формулы исправил это на worst-case weight 2× для anchor identities.
+- **Исправленный общий index bound:** key term ≤(8/3 ×32MiB)+17×(2×100,000+100,000)=94,578,486 bytes; с остальными семействами общий предел ≤211,228,870 bytes ≈201.44 MiB. Следовательно 64GiB quota ≈325.3× выше source-derived valid-state bound. В предыдущем сообщении пользователю предварительная оценка ~159MiB была занижена; она заменена в отчёте/журнале корректным значением.
+- **Уточнение 80MiB shard cap:** доказано по каждому из шести index families, что полный семейный payload+framing+максимальные shard headers/trailers остаётся ниже80MiB даже если все family entries окажутся в одном shard. Поэтому прежнее предположение, что hash skew сам по себе может превысить 80MiB при валидном состоянии, снято. Максимум — placements 68,990,784 bytes≈65.77MiB. Таблица/доказательство в Section20.
+- **Остающийся heap risk:** publishShard() удерживает decoded TreeMap, сериализует family shard в ByteArrayOutputStream и затем копирует toByteArray(); для максимального placements family два сериализованных буфера могут кратковременно занимать около131.5MiB, не считая map/record/PNX heap. Это source-derived allocation illustration, не measured live heap.
+- **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md (corrected Section18, added Section20); PROJECT_EXECUTION_LEDGER_10_STAGES.md (LOG-0017).
+- **Проверки:** арифметика пересчитана независимо; исходные count/byte caps и все шесть family encodings сверены с source. Тесты/heap profile не запускались.
+- **Статус:** mini-stage 1.2 IN PROGRESS; mini-stage 1.3 NOT STARTED.
