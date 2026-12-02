@@ -1,0 +1,46 @@
+id: FANTASY_MOSS_GROTTO
+type: BIOME
+extends:
+  - CAVE
+  - BASE
+color: $biomes/colors.yml:FANTASY_MOSS_GROTTO
+
+vanilla: minecraft:lush_caves
+
+attributes:
+  minecraft:visual/sky_color: "#81ca71"
+  minecraft:visual/fog_color: "#477c1f"
+  terra:biome/water_color: "#14a2c5"
+  minecraft:visual/water_fog_color: "#14a2c5"
+  terra:biome/grass_color: "#a5c742"
+  terra:biome/foliage_color: "#a5cd55"
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: 1.0
+  terra:biome/downfall: 1.0
+
+palette:
+  - LUSH_CAVES: $meta.yml:top-y
+  - LUSH_CAVES_DEEPSLATE: $meta.yml:deepslate-top
+  - << meta.yml:palette-bedrock
+
+tags:
+  - USE_RIVER_TEMPERATE_MARSH
+
+features:
+  preprocessors:
+    - LUSH_CAVE_WATER_POOLS
+  landforms:
+    - FANTASY_CRYSTAL_CLUSTERS
+    - GREAT_AZALEA_TREES
+  flora:
+    - LARGE_LEAF_VINES_UNDERGROUND
+    - MOSS_CARPET
+    - CAVE_GLOW_BERRIES
+    - CAVE_SPORE_BLOSSOMS
+    - SMALL_DRIPLEAF_CAVES
+    - BIG_DRIPLEAF_CAVES
+    - GRASS_CAVES
+    - AZALEA_BLOCK
+    - FLOWERING_AZALEA_BLOCK
+  structures:
+    - FANTASY_UNDERGROUND_HALLS

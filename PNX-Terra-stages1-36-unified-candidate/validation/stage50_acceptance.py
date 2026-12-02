@@ -1,0 +1,1154 @@
+#!/usr/bin/env python3
+"""Stage 50 static acceptance checks for the pinned Terra fantasy overlay."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+
+import yaml
+
+EXPECTED = {
+    "FANTASY_FLOATING_ISLANDS": "fantasy_floating_island",
+    "FANTASY_CRYSTAL_CLUSTERS": "fantasy_crystal_cluster",
+    "FANTASY_RUINED_WATCHTOWERS": "fantasy_ruined_watchtower",
+    "FANTASY_CASTLE_KEEPS": "fantasy_castle_keep",
+    "FANTASY_HOMESTEADS": "fantasy_homestead",
+    "FANTASY_UNDERGROUND_CRYPTS": "fantasy_underground_crypt",
+    "FANTASY_ANCIENT_SANCTUARIES": "fantasy_ancient_sanctuary",
+    "FANTASY_WATER_BRIDGES": "fantasy_water_bridge",
+    "FANTASY_UNDERGROUND_HALLS": "fantasy_underground_hall",
+    "FANTASY_UNDERGROUND_CATACOMBS": "fantasy_underground_catacombs",
+    "FANTASY_VILLAGES": "fantasy_village",
+    "FANTASY_ANCIENT_CITIES": "fantasy_ancient_city",
+    "FANTASY_LAKES": "fantasy_lake",
+}
+EXPECTED_BIOMES = {
+    "CRYSTAL_HIGHLANDS": "biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml",
+    "ENCHANTED_GROVE": "biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml",
+    "ANCIENT_HIGHLANDS": "biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml",
+    "CRYSTAL_HIGHLANDS_MEDITERRANEAN": "biomes/land/temperate/mediterranean/fantasy/crystal_highlands_mediterranean.yml",
+    "ANCIENT_HIGHLANDS_MEDITERRANEAN": "biomes/land/temperate/mediterranean/fantasy/ancient_highlands_mediterranean.yml",
+    "ENCHANTED_GROVE_SUBTROPICAL": "biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml",
+    "FANTASY_CRYSTAL_CAVES": "biomes/cave/fantasy/fantasy_crystal_caves.yml",
+    "FANTASY_MOSS_GROTTO": "biomes/cave/fantasy/fantasy_moss_grotto.yml",
+    "FANTASY_DEEPSLATE_ABYSS": "biomes/cave/fantasy/fantasy_deepslate_abyss.yml",
+    "FANTASY_CANYONLANDS": "biomes/land/temperate/mediterranean/fantasy/fantasy_canyonlands.yml",
+    "FANTASY_WHISPERING_PLAINS": "biomes/land/temperate/oceanic/fantasy/whispering_plains.yml",
+    "FANTASY_WHISPERING_VALLEYS": "biomes/land/temperate/oceanic/fantasy/whispering_valleys.yml",
+}
+EXPECTED_SURFACE_BIOMES = set(EXPECTED_BIOMES) - {"FANTASY_CRYSTAL_CAVES", "FANTASY_MOSS_GROTTO", "FANTASY_DEEPSLATE_ABYSS"}
+EXPECTED_FANTASY_BOUNDS = {
+    "fantasy_ancient_city": (-32, 0, -32, 32, 15, 32),
+    "fantasy_ancient_sanctuary": (-10, -3, -10, 10, 13, 10),
+    "fantasy_castle_keep": (-16, 0, -16, 16, 14, 16),
+    "fantasy_crystal_cluster": (-7, -7, -7, 7, 7, 7),
+    "fantasy_floating_island": (-17, -23, -17, 17, 9, 17),
+    "fantasy_homestead": (-8, 0, -8, 8, 7, 8),
+    "fantasy_lake": (-7, -2, -8, 7, 1, 8),
+    "fantasy_ruined_watchtower": (-5, 0, -5, 5, 20, 5),
+    "fantasy_underground_crypt": (-18, -6, -8, 18, 2, 8),
+    "fantasy_underground_hall": (-12, -5, -8, 12, 5, 8),
+    "fantasy_underground_catacombs": (-14, -7, -9, 14, 0, 9),
+    "fantasy_village": (-30, 0, -30, 30, 6, 30),
+    "fantasy_water_bridge": (-18, -8, -4, 18, 2, 4),
+}
+EXPECTED_OVERLAP_COUNTS = {
+    # (duplicate coordinates, conflicting block IDs, identical repeated writes)
+    "fantasy_ancient_city": (313, 313, 0),
+    "fantasy_lake": (8, 8, 0),
+    "fantasy_underground_catacombs": (42, 12, 30),
+    "fantasy_village": (174, 165, 9),
+}
+EXPECTED_DISTRIBUTOR_LAYOUTS = {
+    "FANTASY_ANCIENT_CITIES": (2048, 512),
+    "FANTASY_ANCIENT_SANCTUARIES": (384, 64),
+    "FANTASY_CASTLE_KEEPS": (640, 96),
+    "FANTASY_CRYSTAL_CLUSTERS": (48, 20),
+    "FANTASY_FLOATING_ISLANDS": (512, 64),
+    "FANTASY_HOMESTEADS": (320, 64),
+    "FANTASY_LAKES": (384, 64),
+    "FANTASY_RUINED_WATCHTOWERS": (320, 64),
+    "FANTASY_UNDERGROUND_CRYPTS": (192, 64),
+    "FANTASY_UNDERGROUND_HALLS": (384, 96),
+    "FANTASY_UNDERGROUND_CATACOMBS": (384, 96),
+    "FANTASY_VILLAGES": (512, 96),
+    "FANTASY_WATER_BRIDGES": (384, 64),
+}
+CAVE_LANDMARK_FEATURES = {
+    "FANTASY_UNDERGROUND_CRYPTS",
+    "FANTASY_UNDERGROUND_HALLS",
+    "FANTASY_UNDERGROUND_CATACOMBS",
+}
+SURFACE_SUPPORT_FEATURES = {
+    "FANTASY_VILLAGES",
+    "FANTASY_CASTLE_KEEPS",
+    "FANTASY_HOMESTEADS",
+    "FANTASY_ANCIENT_CITIES",
+    "FANTASY_ANCIENT_SANCTUARIES",
+    "FANTASY_RUINED_WATCHTOWERS",
+    "FANTASY_LAKES",
+}
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise SystemExit("STAGE50 FAIL: " + message)
+
+
+def padded_grid_layouts(value) -> list[tuple[int, int]]:
+    """Collect PADDED_GRID width/padding pairs from nested distributor trees."""
+    found = []
+    if isinstance(value, dict):
+        if value.get("type") == "PADDED_GRID":
+            width, padding = value.get("width"), value.get("padding")
+            if isinstance(width, int) and isinstance(padding, int):
+                found.append((width, padding))
+        for child in value.values():
+            found.extend(padded_grid_layouts(child))
+    elif isinstance(value, list):
+        for child in value:
+            found.extend(padded_grid_layouts(child))
+    return found
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--candidate", required=True, type=Path)
+    ap.add_argument("--terra-config", required=True, type=Path)
+    ap.add_argument("--inventory", required=True, type=Path)
+    ap.add_argument("--bounds-catalog", required=True, type=Path)
+    ap.add_argument("--bounds-summary", required=True, type=Path)
+    ap.add_argument("--output", required=True, type=Path)
+    args = ap.parse_args()
+
+    candidate = args.candidate.resolve()
+    config = args.terra_config.resolve()
+    pack = candidate / "content-pack" / "fantasy"
+    manifest = json.loads((pack / "manifest.json").read_text(encoding="utf-8"))
+    inventory = json.loads(args.inventory.read_text(encoding="utf-8"))
+    summary = json.loads(args.bounds_summary.read_text(encoding="utf-8"))
+    catalog = args.bounds_catalog.read_text(encoding="utf-8")
+
+    require(manifest.get("status") == "partial-stage49-content-slice",
+            "manifest status unexpectedly claims a complete content pack")
+    require(set(manifest.get("features", [])) == set(EXPECTED),
+            "manifest feature inventory differs from the implemented fantasy feature roots")
+    require(set(manifest.get("structures", [])) == set(EXPECTED.values()),
+            "manifest structure inventory differs from the implemented fantasy structures")
+
+    require(set(manifest.get("biomes", [])) == set(EXPECTED_BIOMES),
+            "manifest fantasy biome inventory differs from the overlay")
+
+    surface_scope_placement = manifest.get("surface_feature_scope", {}).get("placement", "")
+    require("320–640 block active regions with 64–96 block gaps" in surface_scope_placement
+            and "floating islands use 512/64" in surface_scope_placement
+            and "ancient-city districts remain deliberately rare at 2048/512" in surface_scope_placement
+            and "1024-block cells" not in surface_scope_placement
+            and "3072-block cells" not in surface_scope_placement,
+            "manifest surface feature density description is stale or differs from the installed PADDED_GRID layouts")
+
+    # The previous field report showed an ocean-dominated world. Validate the
+    # actual Terra continental controls after migration + overlay, not just the
+    # manifest's aspirational land percentage.
+    customization_text = (config / "customization.yml").read_text(encoding="utf-8")
+    continental_values = {}
+    for key in ("continental-offset", "continental-scale", "continental-spread"):
+        matches = re.findall(rf"(?m)^{re.escape(key)}:\s*([^#\r\n]+)", customization_text)
+        require(len(matches) == 1, f"{key}: expected exactly one active customization value")
+        try:
+            continental_values[key] = float(matches[0].strip())
+        except ValueError as exc:
+            raise SystemExit(f"STAGE50 FAIL: {key}: invalid numeric value {matches[0]!r}") from exc
+    require(continental_values["continental-offset"] == 0.35,
+            "continental-offset must be 0.35 (Terra's documented ~67.5% target land fraction)")
+    require(continental_values["continental-scale"] == 2.0,
+            "continental-scale must remain 2.0 for coherent large landmasses")
+    require(continental_values["continental-spread"] == 1.0,
+            "continental-spread must remain 1.0 to preserve the pinned continental value range")
+    target_land_fraction_percent = 50.0 * (continental_values["continental-offset"] + 1.0)
+
+    # Surface discoveries must not be restricted to the handful of new
+    # temperate fantasy biomes. The overlay injects sparse medieval discovery
+    # features into all concrete land biomes across climates.
+    worldwide_land_features = (
+        "FANTASY_FLOATING_ISLANDS",
+        "FANTASY_RUINED_WATCHTOWERS",
+        "FANTASY_CASTLE_KEEPS",
+        "FANTASY_ANCIENT_SANCTUARIES",
+        "FANTASY_VILLAGES",
+        "FANTASY_HOMESTEADS",
+        "FANTASY_ANCIENT_CITIES",
+        "FANTASY_LAKES",
+        "FANTASY_WATER_BRIDGES",
+    )
+    worldwide_land_feature_stages = {
+        "FANTASY_FLOATING_ISLANDS": "landforms",
+        "FANTASY_RUINED_WATCHTOWERS": "structures",
+        "FANTASY_CASTLE_KEEPS": "structures",
+        "FANTASY_ANCIENT_SANCTUARIES": "structures",
+        "FANTASY_VILLAGES": "structures",
+        "FANTASY_HOMESTEADS": "structures",
+        "FANTASY_ANCIENT_CITIES": "structures",
+        "FANTASY_LAKES": "structures",
+        "FANTASY_WATER_BRIDGES": "structures",
+    }
+    manifest_surface_scope = manifest.get("surface_feature_scope", {})
+    require(set(manifest_surface_scope.get("feature_roots", [])) == set(worldwide_land_features),
+            "manifest worldwide surface feature roots differ from the installed land-biome overlay")
+    worldwide_land_biome_count = 0
+    for biome_path in sorted((config / "biomes" / "land").rglob("*.yml")):
+        biome_text = biome_path.read_text(encoding="utf-8")
+        if re.search(r"(?m)^type:\s*BIOME\s*$", biome_text) is None:
+            continue
+        if re.search(r"(?m)^abstract:\s*true\s*$", biome_text) is not None:
+            continue
+        for feature_id, stage in worldwide_land_feature_stages.items():
+            stage_match = re.search(rf"(?ms)^  {stage}:\s*\n((?:(?!^  [A-Za-z0-9_-]+:).)*)", biome_text)
+            require(stage_match is not None and re.search(rf"(?m)^    - {feature_id}\s*$", stage_match.group(1)) is not None,
+                    f"{biome_path.relative_to(config)}: worldwide {stage} feature {feature_id} missing")
+        worldwide_land_biome_count += 1
+    require(worldwide_land_biome_count >= 100,
+            f"worldwide medieval feature wiring covers only {worldwide_land_biome_count} land biomes")
+    for biome_id, relative_path in EXPECTED_BIOMES.items():
+        biome_path = config / relative_path
+        require(biome_path.is_file(), f"{biome_id}: biome config missing")
+        biome_data = yaml.safe_load(biome_path.read_text(encoding="utf-8")) or {}
+        require(biome_data.get("id") == biome_id and biome_data.get("type") == "BIOME",
+                f"{biome_id}: biome definition has an invalid id/type")
+        require(biome_data.get("color") == f"$biomes/colors.yml:{biome_id}",
+                f"{biome_id}: biome color reference is missing")
+    colors_text = (config / "biomes" / "colors.yml").read_text(encoding="utf-8")
+    climate_text = (config / "biome-distribution" / "stages" / "set_biomes_in_climates.yml").read_text(encoding="utf-8")
+    for biome_id in EXPECTED_BIOMES:
+        require(re.search(rf"(?m)^{biome_id}:\s*0x[0-9a-fA-F]+$", colors_text) is not None,
+                f"{biome_id}: color palette entry missing")
+    for biome_id in EXPECTED_SURFACE_BIOMES:
+        require(re.search(rf"(?m)^\s+- {biome_id}: 1$", climate_text) is not None,
+                f"{biome_id}: climate distribution entry missing")
+
+    for bucket in ("temperate-hot-flat", "temperate-warm-flat", "temperate-cold-flat"):
+        bucket_match = re.search(
+            rf"(?m)^      {re.escape(bucket)}:\n((?:        - [^\n]+\n)+)",
+            climate_text,
+        )
+        require(bucket_match is not None and
+                re.search(r"(?m)^        - FANTASY_WHISPERING_PLAINS: 1$", bucket_match.group(1)) is not None,
+                f"FANTASY_WHISPERING_PLAINS: flat elevation climate bucket {bucket} missing")
+    for bucket in ("temperate-hot", "temperate-warm"):
+        bucket_match = re.search(
+            rf"(?m)^      {re.escape(bucket)}:\n((?:        - [^\n]+\n)+)",
+            climate_text,
+        )
+        require(bucket_match is not None and
+                re.search(r"(?m)^        - ENCHANTED_GROVE_SUBTROPICAL: 1$", bucket_match.group(1)) is not None,
+                f"ENCHANTED_GROVE_SUBTROPICAL: suitable climate bucket {bucket} missing")
+    cold_bucket = re.search(
+        r"(?m)^      temperate-cold:\n((?:        - [^\n]+\n)+)",
+        climate_text,
+    )
+    require(cold_bucket is not None and
+            re.search(r"(?m)^        - ENCHANTED_GROVE_SUBTROPICAL:", cold_bucket.group(1)) is None,
+            "ENCHANTED_GROVE_SUBTROPICAL must not be assigned to the cold temperate bucket")
+    cave_extrusion = (config / "biome-distribution" / "extrusions" / "add_cave_biomes.yml").read_text(encoding="utf-8")
+    land_caves_match = re.search(
+        r"(?ms)^  - type: REPLACE\n(?:(?!^  - type: REPLACE\n).)*?^    from: LAND_CAVES\n"
+        r"(?:(?!^  - type: REPLACE\n).)*?(?=^  - type: REPLACE\n|\Z)",
+        cave_extrusion,
+    )
+    require(land_caves_match is not None,
+            "pinned LAND_CAVES replacement block is missing or ambiguous")
+    land_caves_block = land_caves_match.group(0)
+    for cave_id in ("FANTASY_CRYSTAL_CAVES", "FANTASY_MOSS_GROTTO", "FANTASY_DEEPSLATE_ABYSS"):
+        require(re.search(rf"(?m)^\s+- {cave_id}: 1$", land_caves_block) is not None,
+                f"{cave_id}: LAND_CAVES extrusion entry missing from LAND_CAVES block")
+
+    cave_biome = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_CRYSTAL_CAVES"]).read_text(encoding="utf-8")) or {}
+    require({"CAVE", "BASE"}.issubset(set(cave_biome.get("extends", []))),
+            "FANTASY_CRYSTAL_CAVES: CAVE/BASE inheritance missing")
+    cave_features = cave_biome.get("features", {})
+    require("LUSH_CAVE_WATER_POOLS" in cave_features.get("preprocessors", []),
+            "FANTASY_CRYSTAL_CAVES: native lush-cave water pools missing")
+    require("FANTASY_CRYSTAL_CLUSTERS" in cave_features.get("landforms", []),
+            "FANTASY_CRYSTAL_CAVES: crystal clusters missing")
+    for feature_id in ("CAVE_GLOW_LICHEN", "CAVE_SPORE_BLOSSOMS", "CAVE_GLOW_BERRIES", "SMALL_DRIPLEAF_CAVES", "BIG_DRIPLEAF_CAVES"):
+        require(feature_id in cave_features.get("flora", []),
+                f"FANTASY_CRYSTAL_CAVES: native cave flora {feature_id} missing")
+    for feature_id in ("FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_UNDERGROUND_CATACOMBS"):
+        require(feature_id in cave_features.get("structures", []),
+                f"FANTASY_CRYSTAL_CAVES: underground landmark {feature_id} missing")
+
+    moss_grotto = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_MOSS_GROTTO"]).read_text(encoding="utf-8")) or {}
+    require({"CAVE", "BASE"}.issubset(set(moss_grotto.get("extends", []))),
+            "FANTASY_MOSS_GROTTO: CAVE/BASE inheritance missing")
+    moss_features = moss_grotto.get("features", {})
+    require("LUSH_CAVE_WATER_POOLS" in moss_features.get("preprocessors", []),
+            "FANTASY_MOSS_GROTTO: native water pools missing")
+    for feature_id in ("GREAT_AZALEA_TREES", "MOSS_CARPET", "CAVE_GLOW_BERRIES",
+                       "CAVE_SPORE_BLOSSOMS", "SMALL_DRIPLEAF_CAVES", "BIG_DRIPLEAF_CAVES"):
+        require(feature_id in moss_features.get("landforms", []) + moss_features.get("flora", []),
+                f"FANTASY_MOSS_GROTTO: native lush-cave feature {feature_id} missing")
+
+    abyss = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_DEEPSLATE_ABYSS"]).read_text(encoding="utf-8")) or {}
+    require({"CAVE", "BASE"}.issubset(set(abyss.get("extends", []))),
+            "FANTASY_DEEPSLATE_ABYSS: CAVE/BASE inheritance missing")
+    abyss_features = abyss.get("features", {})
+    require(any("ANCIENT_CAVES_DEEPSLATE" in entry for entry in (abyss.get("palette") or [])),
+            "FANTASY_DEEPSLATE_ABYSS: deepslate palette missing")
+    for feature_id in ("FOSSILS", "FANTASY_CRYSTAL_CLUSTERS"):
+        require(feature_id in abyss_features.get("landforms", []),
+                f"FANTASY_DEEPSLATE_ABYSS: landform {feature_id} missing")
+    for feature_id in ("TRIAL_RUIN_REMNANTS", "SUSPICIOUS_SAND", "SUSPICIOUS_GRAVEL"):
+        require(feature_id in abyss_features.get("postprocessors", []),
+                f"FANTASY_DEEPSLATE_ABYSS: ancient cave processor {feature_id} missing")
+    for feature_id in ("FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_CATACOMBS"):
+        require(feature_id in abyss_features.get("structures", []),
+                f"FANTASY_DEEPSLATE_ABYSS: underground landmark {feature_id} missing")
+
+    # Validate that large underground structures fit a real chamber, not arbitrary stone.
+    underground_clearance = {
+        "underground_crypts.yml": (5, 6),
+        "underground_halls.yml": (4, 5),
+        "underground_catacombs.yml": (6, 7),
+    }
+    for feature_file, (air_depth, floor_depth) in underground_clearance.items():
+        feature_data = yaml.safe_load((config / "features" / "fantasy" / feature_file).read_text(encoding="utf-8")) or {}
+        locators = feature_data.get("locator", {}).get("locators", [])
+        pattern_locator = next((entry for entry in locators if entry.get("type") == "PATTERN"), None)
+        adjacent_locator = next((entry for entry in locators if entry.get("type") == "ADJACENT_PATTERN"), None)
+        require(pattern_locator is not None, f"{feature_file}: PATTERN locator missing")
+        require(adjacent_locator is not None,
+                f"{feature_file}: ADJACENT_PATTERN must require a natural cave opening beside the anchor")
+        adjacent_pattern = adjacent_locator.get("pattern", {})
+        require(adjacent_pattern.get("type") == "MATCH_AIR",
+                f"{feature_file}: adjacent cave locator must match air")
+        require(adjacent_locator.get("match-all", False) is False,
+                f"{feature_file}: at least one cardinal cave-air neighbor must be sufficient")
+        expected_adjacent_ranges = {
+            "underground_catacombs.yml": (-5, -2),
+            "underground_halls.yml": (-3, 0),
+            "underground_crypts.yml": (-3, -1),
+        }
+        expected_adjacent_range = expected_adjacent_ranges[feature_file]
+        require(adjacent_pattern.get("offset") == {
+                    "min": expected_adjacent_range[0], "max": expected_adjacent_range[1]},
+                f"{feature_file}: adjacent air clearance does not match the authored entrance height")
+        patterns = pattern_locator.get("pattern", {}).get("patterns", [])
+        pattern_pairs = {(entry.get("type"), entry.get("offset")) for entry in patterns}
+        require(("MATCH_SOLID", 0) in pattern_pairs,
+                f"{feature_file}: solid ceiling anchor missing")
+        for depth in range(1, air_depth + 1):
+            require(("MATCH_AIR", -depth) in pattern_pairs,
+                    f"{feature_file}: chamber clearance at offset -{depth} missing")
+        require(("MATCH_SOLID", -floor_depth) in pattern_pairs,
+                f"{feature_file}: solid chamber floor at offset -{floor_depth} missing")
+
+    meta_text = (config / "meta.yml").read_text(encoding="utf-8")
+    floating_anchor = re.search(r"(?m)^floating-island-max-y:\s*(\d+)", meta_text)
+    require(floating_anchor is not None, "floating-island-max-y metadata key missing")
+    floating_script = (config / "structures" / "fantasy" / "fantasy_floating_island.tesf").read_text(encoding="utf-8")
+    floating_y = [int(value) for value in re.findall(r"block\(-?\d+,\s*(-?\d+),\s*-?\d+,", floating_script)]
+    require(bool(floating_y), "floating island script has no literal block coordinates")
+    require(int(floating_anchor.group(1)) + max(floating_y) <= 280,
+            "floating island geometry can exceed the configured world ceiling Y=280")
+
+    for biome_id in ("ENCHANTED_GROVE", "ENCHANTED_GROVE_SUBTROPICAL"):
+        biome_data = yaml.safe_load((config / EXPECTED_BIOMES[biome_id]).read_text(encoding="utf-8")) or {}
+        structure_features = biome_data.get("features", {}).get("structures", [])
+        require("FANTASY_VILLAGES" in structure_features,
+                f"{biome_id}: medieval village feature is not wired into the biome")
+
+    for biome_id in ("ENCHANTED_GROVE", "FANTASY_CANYONLANDS"):
+        biome_data = yaml.safe_load((config / EXPECTED_BIOMES[biome_id]).read_text(encoding="utf-8")) or {}
+        structure_features = biome_data.get("features", {}).get("structures", [])
+        require("FANTASY_LAKES" in structure_features,
+                f"{biome_id}: natural lake feature is not wired into the biome")
+
+    plains_data = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_WHISPERING_PLAINS"]).read_text(encoding="utf-8")) or {}
+    require("EQ_FLAT_BUMPY" in plains_data.get("extends", []),
+            "FANTASY_WHISPERING_PLAINS: pinned EQ_FLAT_BUMPY terrain inheritance missing")
+    plains_structures = plains_data.get("features", {}).get("structures", [])
+    for feature_id in ("FANTASY_LAKES", "FANTASY_VILLAGES", "FANTASY_HOMESTEADS", "FANTASY_WATER_BRIDGES"):
+        require(feature_id in plains_structures,
+                f"FANTASY_WHISPERING_PLAINS: {feature_id} is not wired")
+
+    valleys_data = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_WHISPERING_VALLEYS"]).read_text(encoding="utf-8")) or {}
+    require("EQ_ERODED_MOUNTAINS" in valleys_data.get("extends", []),
+            "FANTASY_WHISPERING_VALLEYS: pinned EQ_ERODED_MOUNTAINS terrain inheritance missing")
+    require("USE_RIVER" in valleys_data.get("tags", []),
+            "FANTASY_WHISPERING_VALLEYS: river integration tag missing")
+    valleys_features = valleys_data.get("features", {})
+    require("TRAVERTINE_WATER" in valleys_features.get("preprocessors", []),
+            "FANTASY_WHISPERING_VALLEYS: waterfall water preprocessor missing")
+    require("TRAVERTINE_WATERFALLS" in valleys_features.get("postprocessors", []),
+            "FANTASY_WHISPERING_VALLEYS: waterfall postprocessor missing")
+    for feature_id in ("FANTASY_LAKES", "FANTASY_VILLAGES", "FANTASY_WATER_BRIDGES", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_ANCIENT_SANCTUARIES"):
+        require(feature_id in valleys_features.get("structures", []),
+                f"FANTASY_WHISPERING_VALLEYS: {feature_id} is not wired")
+
+    for biome_id in ("ANCIENT_HIGHLANDS", "ANCIENT_HIGHLANDS_MEDITERRANEAN"):
+        biome_data = yaml.safe_load((config / EXPECTED_BIOMES[biome_id]).read_text(encoding="utf-8")) or {}
+        structure_features = biome_data.get("features", {}).get("structures", [])
+        require("FANTASY_ANCIENT_CITIES" in structure_features,
+                f"{biome_id}: ancient city feature is not wired into the biome")
+
+    canyon_data = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_CANYONLANDS"]).read_text(encoding="utf-8")) or {}
+    require("EQ_ROCKY_BUTTES" in canyon_data.get("extends", []),
+            "FANTASY_CANYONLANDS: pinned EQ_ROCKY_BUTTES terrain inheritance missing")
+    require("USE_RIVER" in canyon_data.get("tags", []),
+            "FANTASY_CANYONLANDS: river integration tag missing")
+    canyon_features = canyon_data.get("features", {})
+    canyon_landforms = canyon_features.get("landforms", [])
+    canyon_structures = canyon_features.get("structures", [])
+    require("FANTASY_CRYSTAL_CLUSTERS" in canyon_landforms,
+            "FANTASY_CANYONLANDS: crystal landform feature missing")
+    for feature_id in ("FANTASY_ANCIENT_CITIES", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_WATER_BRIDGES"):
+        require(feature_id in canyon_structures,
+                f"FANTASY_CANYONLANDS: {feature_id} is not wired")
+
+    require("BADLANDS_WAVY_STRATA" in (config / "biomes" / "abstract" / "terrain" / "land" / "eq_rocky_buttes.yml").read_text(encoding="utf-8") or
+            "BADLANDS_WAVY_STRATA" in (config / "biomes" / "land" / "dry" / "desert" / "red" / "badlands_buttes.yml").read_text(encoding="utf-8"),
+            "FANTASY_CANYONLANDS: expected pinned badlands strata dependency missing")
+
+    script_records = {
+        item.get("id"): item for item in inventory.get("scripts", [])
+    }
+    catalog_ids = set(re.findall(r'Map\.entry\("([^"]+)", profile\("', catalog))
+    feature_root_ids = {
+        structure_id
+        for feature in inventory.get("features", [])
+        for structure_id in feature.get("structure_ids", [])
+        if isinstance(structure_id, str)
+    }
+
+    # Cave landmarks are anchored to a solid ceiling with open cave air beneath.
+    for feature_id in CAVE_LANDMARK_FEATURES:
+        matches = []
+        for feature_path in sorted((config / "features" / "fantasy").glob("*.yml")):
+            feature_data = yaml.safe_load(feature_path.read_text(encoding="utf-8")) or {}
+            if feature_data.get("id") == feature_id:
+                matches.append(feature_data)
+        require(len(matches) == 1, f"{feature_id}: expected exactly one cave landmark feature")
+        locator = matches[0].get("locator", {})
+        locators = locator.get("locators", []) if isinstance(locator, dict) else []
+        random_locator = next((item for item in locators if item.get("type") == "RANDOM"), {})
+        pattern_locator = next((item for item in locators if item.get("type") == "PATTERN"), {})
+        pattern = pattern_locator.get("pattern", {}) if isinstance(pattern_locator, dict) else {}
+        patterns = pattern.get("patterns", []) if isinstance(pattern, dict) else []
+        require(random_locator.get("amount") == 12,
+                f"{feature_id}: must sample twelve candidate cave heights")
+        require(any(item.get("type") == "MATCH_SOLID" and item.get("offset") == 0 for item in patterns),
+                f"{feature_id}: solid ceiling anchor missing")
+        require(any(item.get("type") == "MATCH_AIR" and item.get("offset") == -1 for item in patterns),
+                f"{feature_id}: open cave clearance below anchor missing")
+
+    checks = []
+    for feature_id, structure_id in EXPECTED.items():
+        # Feature filenames use descriptive suffixes; resolve by declared YAML id.
+        candidates = sorted((config / "features" / "fantasy").glob("*.yml"))
+        matched = []
+        for path in candidates:
+            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+            if data.get("id") == feature_id:
+                matched.append((path, data))
+        require(len(matched) == 1, f"{feature_id}: expected exactly one YAML feature definition")
+        path, data = matched[0]
+        require(data.get("type") == "FEATURE", f"{feature_id}: type must be FEATURE")
+        if feature_id in SURFACE_SUPPORT_FEATURES:
+            locator = data.get("locator", {})
+            locators = locator.get("locators", []) if isinstance(locator, dict) else []
+            surface_locator = next((item for item in locators if item.get("type") == "SURFACE"), {})
+            adjacent_locator = next((item for item in locators if item.get("type") == "ADJACENT_PATTERN"), {})
+            support_pattern = adjacent_locator.get("pattern", {}) if isinstance(adjacent_locator, dict) else {}
+            require(locator.get("type") == "AND",
+                    f"{feature_id}: surface and footing locators must be intersected")
+            require(surface_locator.get("type") == "SURFACE",
+                    f"{feature_id}: surface locator missing")
+            require(adjacent_locator.get("type") == "ADJACENT_PATTERN",
+                    f"{feature_id}: four-sided footing locator missing")
+            require(adjacent_locator.get("match-all") is True,
+                    f"{feature_id}: all four cardinal support columns must match")
+            require(support_pattern.get("type") == "MATCH_SOLID"
+                    and support_pattern.get("offset") == -1,
+                    f"{feature_id}: each cardinal neighbor must have solid ground immediately below the surface")
+            require(adjacent_locator.get("range") == surface_locator.get("range"),
+                    f"{feature_id}: footing and surface locator search ranges must match")
+        if feature_id == "FANTASY_WATER_BRIDGES":
+            locator = data.get("locator", {})
+            water_range = locator.get("range", {}) if isinstance(locator, dict) else {}
+            water_pattern = locator.get("pattern", {}) if isinstance(locator, dict) else {}
+            require(locator.get("type") == "PATTERN",
+                    "FANTASY_WATER_BRIDGES: water-surface pattern locator missing")
+            require(water_range.get("min") == "${meta.yml:ocean-level} - 1"
+                    and water_range.get("max") == "$meta.yml:top-y",
+                    "FANTASY_WATER_BRIDGES: locator must search from sea level through elevated surface rivers")
+            require(water_pattern.get("type") == "MATCH"
+                    and water_pattern.get("block") == "minecraft:water"
+                    and water_pattern.get("offset") == 0,
+                    "FANTASY_WATER_BRIDGES: locator must anchor directly on a water block")
+        grid_layouts = padded_grid_layouts(data.get("distributor", {}))
+        require(EXPECTED_DISTRIBUTOR_LAYOUTS[feature_id] in grid_layouts,
+                f"{feature_id}: expected PADDED_GRID layout {EXPECTED_DISTRIBUTOR_LAYOUTS[feature_id]}, found {grid_layouts}")
+        structure_config = data.get("structures")
+        require(isinstance(structure_config, dict),
+                f"{feature_id}: structures configuration must be a mapping")
+        require(structure_config.get("structures") == structure_id,
+                f"{feature_id}: structure target must be {structure_id}")
+        require(structure_id in script_records, f"{structure_id}: script missing from audit inventory")
+        require(script_records[structure_id].get("has_root_feature_reference") is True,
+                f"{structure_id}: no root feature reference recorded")
+        require(structure_id in catalog_ids, f"{structure_id}: no placement bounds profile")
+        entry_start = catalog.find(f'Map.entry("{structure_id}", profile("{structure_id}",')
+        require(entry_start >= 0, f"{structure_id}: profile entry missing")
+        entry_end = catalog.find("\n            Map.entry(", entry_start + 1)
+        if entry_end < 0:
+            entry_end = catalog.find("\n    );", entry_start)
+        entry_text = catalog[entry_start:entry_end if entry_end >= 0 else len(catalog)]
+        static_proof = "generated static interval proof" in entry_text
+        bounded_fallback = (
+            "RUNTIME_BOUNDED_FALLBACK radius=256" in entry_text
+            and "write_budget=2000000" in entry_text
+            and "read_budget=2000000" in entry_text
+            and "entity_budget=128" in entry_text
+        )
+        require(static_proof,
+                f"{structure_id}: custom fantasy structure must have a static interval proof; bounded fallback is not accepted")
+        bounds_match = re.search(
+            rf'profile\("{re.escape(structure_id)}",\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),'
+            rf'\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),',
+            entry_text,
+        )
+        require(bounds_match is not None,
+                f"{structure_id}: generated static write bounds are not parseable")
+        actual_bounds = tuple(int(value) for value in bounds_match.groups())
+        require(actual_bounds == EXPECTED_FANTASY_BOUNDS[structure_id],
+                f"{structure_id}: generated write bounds {actual_bounds} differ from audited literal bounds "
+                f"{EXPECTED_FANTASY_BOUNDS[structure_id]}")
+        profile_numbers = re.search(
+            rf'profile\("{re.escape(structure_id)}",'
+            rf'\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),'
+            rf'\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),'
+            rf'\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),'
+            rf'\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),'
+            rf'\s*(\d+),\s*(\d+),\s*(\d+),',
+            entry_text,
+        )
+        require(profile_numbers is not None,
+                f"{structure_id}: generated read bounds and operation budgets are not parseable")
+        profile_values = tuple(int(value) for value in profile_numbers.groups())
+        write_bounds = profile_values[:6]
+        read_bounds = profile_values[6:12]
+        write_budget, read_budget, entity_budget = profile_values[12:15]
+        require(all(read_bounds[i] <= write_bounds[i] and
+                    read_bounds[i + 3] >= write_bounds[i + 3] for i in range(3)),
+                f"{structure_id}: read envelope must enclose the complete write envelope")
+        require(write_budget > 0 and read_budget > 0 and entity_budget >= 0,
+                f"{structure_id}: generated runtime operation budgets are invalid")
+        require(write_budget <= 2_000_000 and read_budget <= 2_000_000 and entity_budget <= 128,
+                f"{structure_id}: generated runtime operation budgets exceed the fail-closed caps")
+        script_path = config / "structures" / "fantasy" / (structure_id + ".tesf")
+        require(script_path.is_file(), f"{structure_id}: TerraScript source missing")
+        require(script_path.stat().st_size > 0, f"{structure_id}: TerraScript source is empty")
+
+        # Independently recompute the literal geometry envelope. This prevents
+        # a future script edit from silently outgrowing the checked-in bounds
+        # expectations or the generated catalog profile.
+        script_text = script_path.read_text(encoding="utf-8")
+        all_block_calls = len(re.findall(r"\bblock\s*\(", script_text))
+        literal_blocks = re.findall(
+            r"\bblock\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,",
+            script_text,
+        )
+        require(all_block_calls > 0 and len(literal_blocks) == all_block_calls,
+                f"{structure_id}: every block() coordinate must remain statically literal for the approved proof")
+        coordinates = [tuple(int(value) for value in match) for match in literal_blocks]
+        writes_by_coordinate: dict[tuple[int, int, int], list[str]] = {}
+        for match in re.finditer(
+            r'\bblock\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*"([^"]+)"\s*\)',
+            script_text,
+        ):
+            coordinate = tuple(int(value) for value in match.groups()[:3])
+            writes_by_coordinate.setdefault(coordinate, []).append(match.group(4))
+        duplicate_coordinates = [writes for writes in writes_by_coordinate.values() if len(writes) > 1]
+        conflicting_duplicates = sum(1 for writes in duplicate_coordinates if len(set(writes)) > 1)
+        identical_duplicates = len(duplicate_coordinates) - conflicting_duplicates
+        expected_overlaps = EXPECTED_OVERLAP_COUNTS.get(structure_id, (0, 0, 0))
+        actual_overlaps = (len(duplicate_coordinates), conflicting_duplicates, identical_duplicates)
+        require(actual_overlaps == expected_overlaps,
+                f"{structure_id}: duplicate-write profile {actual_overlaps} differs from approved "
+                f"overlap profile {expected_overlaps}")
+        final_block_by_coordinate = {
+            coordinate: writes[-1] for coordinate, writes in writes_by_coordinate.items()
+        }
+        literal_bounds = (
+            min(point[0] for point in coordinates),
+            min(point[1] for point in coordinates),
+            min(point[2] for point in coordinates),
+            max(point[0] for point in coordinates),
+            max(point[1] for point in coordinates),
+            max(point[2] for point in coordinates),
+        )
+        require(literal_bounds == EXPECTED_FANTASY_BOUNDS[structure_id],
+                f"{structure_id}: literal script geometry {literal_bounds} differs from approved bounds "
+                f"{EXPECTED_FANTASY_BOUNDS[structure_id]}")
+        if structure_id == "fantasy_ruined_watchtower":
+            ladder_cells = {(-4, y, 1) for y in range(1, 19)}
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:ladder[waterlogged=false,facing=east]"
+                        for cell in ladder_cells),
+                    "fantasy_ruined_watchtower: continuous wall-facing ladder must reach the upper parapet")
+            require(all(final_block_by_coordinate.get((-5, y, 1))
+                        == ("minecraft:stone_brick_wall" if y == 18 else "minecraft:stone_bricks")
+                        for y in range(1, 19)),
+                    "fantasy_ruined_watchtower: every ladder rung must have a solid west-side backing block")
+            entrance_cells = {(5, y, z) for y in (1, 2) for z in (0, 1)}
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:air"
+                        for cell in entrance_cells),
+                    "fantasy_ruined_watchtower: east-wall entrance must remain two blocks wide and two blocks high")
+            require(all(final_block_by_coordinate.get((5, 0, z)) == "minecraft:stone_bricks"
+                        for z in (0, 1)),
+                    "fantasy_ruined_watchtower: entrance must retain its stone-brick sill")
+            require(all(final_block_by_coordinate.get((x, y, 1)) in (None, "minecraft:air")
+                        for x in range(-3, 5) for y in (1, 2)),
+                    "fantasy_ruined_watchtower: interior ground-floor route from entrance to ladder must stay clear")
+            require(all(final_block_by_coordinate.get((-2, y, z)) != "minecraft:ladder"
+                        for y in range(1, 17) for z in (0, 1)),
+                    "fantasy_ruined_watchtower: obsolete unsupported central ladder columns must stay removed")
+        if structure_id == "fantasy_homestead":
+            lantern_cells = {
+                (-3, 1, -2), (3, 1, -2), (-3, 1, 2), (3, 1, 2),
+            }
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:lantern"
+                        for cell in lantern_cells),
+                    "fantasy_homestead: all four interior floor lanterns must remain present")
+            require(all(final_block_by_coordinate.get((x, y - 1, z)) == "minecraft:cobblestone"
+                        for x, y, z in lantern_cells),
+                    "fantasy_homestead: each floor lantern must remain supported by the cobblestone floor")
+        if structure_id == "fantasy_ancient_city":
+            gravel_cells = {
+                tuple(int(value) for value in match.groups())
+                for match in re.finditer(
+                    r'\bblock\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*"minecraft:gravel"\s*\)',
+                    script_text,
+                )
+            }
+            expected_road_cells = {
+                (x, 0, z)
+                for x in range(-1, 2)
+                for z in (*range(15, 33), *range(-32, -14))
+            } | {
+                (x, 0, z)
+                for z in range(-1, 2)
+                for x in (*range(15, 33), *range(-32, -14))
+            }
+            require(expected_road_cells.issubset(gravel_cells),
+                    "fantasy_ancient_city: four continuous three-wide regional approach roads are incomplete")
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:gravel"
+                        for cell in expected_road_cells),
+                    "fantasy_ancient_city: a regional approach road cell is overwritten after gravel placement")
+        cave_corridor_layouts = {
+            "fantasy_underground_catacombs": (14, 9, -5, -3),
+            "fantasy_underground_hall": (12, 8, -3, -1),
+            "fantasy_underground_crypt": (18, 8, -3, -2),
+        }
+        if structure_id in cave_corridor_layouts:
+            corridor_x, corridor_z, corridor_min_y, corridor_max_y = cave_corridor_layouts[structure_id]
+            corridor_cells = {
+                (x, y, z)
+                for y in range(corridor_min_y, corridor_max_y + 1)
+                for x in range(-1, 2)
+                for z in range(-corridor_z, corridor_z + 1)
+            } | {
+                (x, y, z)
+                for y in range(corridor_min_y, corridor_max_y + 1)
+                for z in range(-1, 2)
+                for x in range(-corridor_x, corridor_x + 1)
+            }
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:air"
+                        for cell in corridor_cells),
+                    f"{structure_id}: one or more cave corridors or four cardinal portals are blocked")
+            portal_cells = {
+                (x, y, z)
+                for y in range(corridor_min_y, corridor_max_y + 1)
+                for x in (-corridor_x, corridor_x)
+                for z in range(-1, 2)
+            } | {
+                (x, y, z)
+                for y in range(corridor_min_y, corridor_max_y + 1)
+                for z in (-corridor_z, corridor_z)
+                for x in range(-1, 2)
+            }
+            expected_portal_count = 36 if structure_id != "fantasy_underground_crypt" else 24
+            require(len(portal_cells) == expected_portal_count,
+                    f"{structure_id}: four cardinal portal geometry is incomplete")
+        if structure_id == "fantasy_underground_crypt":
+            # The central burial hall must connect to both side chambers through
+            # two-block-high, three-wide openings at x=-10 and x=10.
+            crypt_doorway_cells = {
+                (x, y, z)
+                for x in (-10, 10)
+                for y in (-3, -2)
+                for z in range(-1, 2)
+            }
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:air"
+                        for cell in crypt_doorway_cells),
+                    "fantasy_underground_crypt: one or more side-chamber connectors are blocked")
+            crypt_lintel_cells = {
+                (x, -1, z)
+                for x in (-10, 10)
+                for z in range(-1, 2)
+            }
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:deepslate_bricks"
+                        for cell in crypt_lintel_cells),
+                    "fantasy_underground_crypt: connector lintels are missing or altered")
+        if structure_id == "fantasy_underground_catacombs":
+            placed_coordinates = set(coordinates)
+            # The three chambers must remain joined by two unobstructed,
+            # three-wide doorways through the full six-block interior height.
+            for doorway_x in (-5, 5):
+                doorway_cells = {
+                    (doorway_x, y, z)
+                    for y in range(-1, -7, -1)
+                    for z in range(-1, 2)
+                }
+                require(all(cell not in placed_coordinates
+                            or final_block_by_coordinate.get(cell) == "minecraft:air"
+                            for cell in doorway_cells),
+                        f"fantasy_underground_catacombs: chamber connector at x={doorway_x} is obstructed")
+                partition_wall_cells = {
+                    (doorway_x, y, z)
+                    for y in range(-1, -7, -1)
+                    for z in (*range(-9, -1), *range(2, 10))
+                }
+                require(partition_wall_cells.issubset(placed_coordinates),
+                        f"fantasy_underground_catacombs: chamber partition at x={doorway_x} is incomplete")
+        if structure_id == "fantasy_village":
+            gravel_cells = {
+                tuple(int(value) for value in match.groups())
+                for match in re.finditer(
+                    r'\bblock\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*"minecraft:gravel"\s*\)',
+                    script_text,
+                )
+            }
+            expected_road_cells = {
+                (x, 0, z)
+                for x in (*range(20, 31), *range(-30, -19))
+                for z in range(-1, 2)
+            } | {
+                (x, 0, z)
+                for z in (*range(20, 31), *range(-30, -19))
+                for x in range(-1, 2)
+            }
+            require(expected_road_cells.issubset(gravel_cells),
+                    "fantasy_village: four continuous three-wide gravel approach roads are incomplete")
+            require(all(final_block_by_coordinate.get(cell) == "minecraft:gravel"
+                        for cell in expected_road_cells),
+                    "fantasy_village: a gravel approach road cell is overwritten after road placement")
+        checks.append({
+            "feature": feature_id,
+            "structure": structure_id,
+            "feature_file": path.relative_to(config).as_posix(),
+            "script_file": script_path.relative_to(config).as_posix(),
+            "literal_block_calls": len(literal_blocks),
+            "unique_block_coordinates": len(writes_by_coordinate),
+            "duplicate_coordinates": len(duplicate_coordinates),
+            "conflicting_duplicate_coordinates": conflicting_duplicates,
+            "identical_duplicate_coordinates": identical_duplicates,
+            "literal_bounds": list(literal_bounds),
+            "bounds_profile": "static" if static_proof else "runtime-bounded",
+            "runtime_guard_required": bounded_fallback,
+            "padded_grid_layout": list(EXPECTED_DISTRIBUTOR_LAYOUTS[feature_id]),
+        })
+
+    require(summary.get("static_profiles", 0) >= len(EXPECTED),
+            "fewer than the expected fantasy static bounds profiles were generated")
+    require(summary.get("yaml_parse_errors", 0) == 0,
+            "bounds generator reported YAML definition errors")
+    require(summary.get("yaml_static_profiles", 0) == 24,
+            "all 24 concrete Terra ORE YAML roots must have static profiles")
+    require(summary.get("profiles_generated", 0) ==
+            summary.get("static_profiles", 0) + summary.get("runtime_bounded_profiles", 0),
+            "static/runtime-bounded profile accounting does not balance")
+    require(summary.get("unverified_deny_all_profiles", 0) == 0,
+            "an enabled feature root still has a deny-all profile")
+    require(len(summary.get("runtime_bounded_reasons", [])) ==
+            summary.get("runtime_bounded_profiles", 0),
+            "runtime-bounded profile rejection reasons are incomplete")
+    block_audit = inventory.get("summary", {})
+    require("dynamic_block_unknown_identifier_count" in block_audit,
+            "block audit is stale: dynamic block identifier compatibility field is missing")
+    require("unresolved_dynamic_block_expression_count" in block_audit,
+            "block audit is stale: unresolved dynamic block expression field is missing")
+    require("fantasy_unresolved_dynamic_block_expression_count" in block_audit,
+            "block audit is stale: fantasy dynamic block expression field is missing")
+    require(block_audit.get("block_identifier_mismatches", 0) == 0,
+            "one or more static block identifiers are absent from the pinned PNX registry")
+    require(block_audit.get("dynamic_block_unknown_identifier_count", 0) == 0,
+            "one or more dynamically assembled TerraScript block states use identifiers absent from the pinned PNX registry")
+    require(block_audit.get("fantasy_unresolved_dynamic_block_expression_count", -1) == 0,
+            "one or more enabled fantasy overlay scripts construct block identifiers dynamically without an auditable literal PNX identifier")
+    require(block_audit.get("block_state_unmatched_property_variants", 0) == 0,
+            "one or more static block-state property variants are incompatible with PNX")
+    require(block_audit.get("sponge_schematic_count", 0) > 0,
+            "pinned ConfigPack Sponge schematics were not inventoried")
+    require(block_audit.get("sponge_schematic_parse_error_count", 0) == 0,
+            "one or more Sponge schematics could not be parsed for compatibility")
+    require(block_audit.get("sponge_schematic_palette_state_count", 0) > 0,
+            "Sponge schematic palettes were not included in the PNX block-state audit")
+    world_handle = candidate / "source" / "org" / "powernukkitx" / "terra" / "handles" / "PNXWorldHandle.java"
+    apply_script = candidate / "apply-stages1-48.sh"
+    require(world_handle.is_file(), "PNXWorldHandle SNBT compatibility overlay is missing")
+    terra_generator = candidate / "source" / "org" / "powernukkitx" / "terra" / "TerraGenerator.java"
+    runtime_smoke = candidate / "validation" / "run-runtime-smoke.sh"
+    require(terra_generator.is_file(), "TerraGenerator source is missing")
+    generator_text = terra_generator.read_text(encoding="utf-8")
+    smoke_text = runtime_smoke.read_text(encoding="utf-8")
+    chunk_finalizer_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "finalize" / "PnxChunkHandle.java").read_text(encoding="utf-8")
+    coordinator_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "finalize" / "ChunkFinalizationCoordinator.java").read_text(encoding="utf-8")
+    finalization_test_text = (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage18FinalizationTest.java").read_text(encoding="utf-8")
+    require("catch (Throwable failure)" in coordinator_text
+            and "pending.chunk.rollbackEntitySpawnIntents();" in coordinator_text
+            and "pending.chunk.rollbackBlockEntityIntents();" in coordinator_text
+            and "failure.addSuppressed(cleanupFailure)" in coordinator_text
+            and "if (failure instanceof Error error) throw error;" in coordinator_text,
+            "pre-save finalization failures of every type must roll back staged intents without masking the original failure")
+    require("both staged intent families roll back after a fatal pre-save failure" in finalization_test_text
+            and "rollback failures are suppressed on the original fatal intent failure" in finalization_test_text,
+            "finalization regression test must cover fatal failure rollback and suppressed cleanup errors")
+    placement_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXServerWorld.java").read_text(encoding="utf-8")
+    placement_record_factory_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "pnx" / "PnxPlacementRecordFactory.java").read_text(encoding="utf-8")
+    water_policy_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "water" / "WaterLayerPolicy.java").read_text(encoding="utf-8")
+    water_test_text = (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage23WaterPhysicsTest.java").read_text(encoding="utf-8")
+    require("WaterLayerPolicy.resolve(identifier" in placement_text
+            and "getWaterloggingLevel() > 0" in placement_text
+            and "tx.staged.setBlockStateAt(x, y, z, 1," in placement_text
+            and "else if (oldLayerOneFluid)" in placement_text
+            and "block.layer" in placement_record_factory_text,
+            "PNX Terra placement must preserve explicit/intrinsic water layers, clear stale fluid, and journal the exact PNX layer")
+    require("canonicalWaterState=canonicalWaterState==null?null:canonicalWaterState.clone()" in water_policy_text
+            and "return canonicalWaterState==null?null:canonicalWaterState.clone()" in water_policy_text
+            and "policy copies caller-owned canonical water bytes" in water_test_text
+            and "policy returns defensive copies of canonical water bytes" in water_test_text
+            and "intrinsic water plants retain the water layer" in water_test_text,
+            "water-layer policy must preserve payload ownership and cover intrinsic-water regressions")
+    block_entity_applier_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "pnx" / "PnxBlockEntityIntentApplier.java").read_text(encoding="utf-8")
+    require("position.y() > chunk.getDimensionData().getMaxHeight()" in block_entity_applier_text,
+            "BlockEntity intent validation must honor PNX's inclusive maximum dimension Y")
+    require("Throwable firstFailure = null;" in chunk_finalizer_text
+            and "catch (Throwable rollbackFailure)" in chunk_finalizer_text
+            and "if (firstFailure instanceof Error error) throw error;" in chunk_finalizer_text,
+            "BlockEntity rollback must continue closing every staged object and preserve cleanup failures")
+    entity_applier_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "pnx" / "PnxEntitySpawnIntentApplier.java").read_text(encoding="utf-8")
+    entity_confirm_start = entity_applier_text.index("public static void confirm(Batch batch)")
+    entity_confirm_end = entity_applier_text.index("public static void rollback(Batch batch)", entity_confirm_start)
+    entity_confirm_text = entity_applier_text[entity_confirm_start:entity_confirm_end]
+    entity_patch_text = (candidate / "patches" / "36-pnx-deferred-entity-api.patch").read_text(encoding="utf-8")
+    lifecycle_patch_text = (candidate / "patches" / "36-stage36-deferred-entity-lifecycle.patch").read_text(encoding="utf-8")
+    require("batch.stagedToActivate()" in entity_confirm_text
+            and "entity.spawnToAll()" not in entity_confirm_text
+            and "this.spawnToAll();" in entity_patch_text
+            and "this.generationActivationComplete = true;" in entity_patch_text
+            and "batch.stagedToActivate()" in lifecycle_patch_text
+            and "for (Entity entity : batch.created()) entity.spawnToAll();" not in lifecycle_patch_text,
+            "deferred entity activation must publish once inside the idempotent PNX activation path")
+    require("pos.y() > chunk.getDimensionData().getMaxHeight()" in chunk_finalizer_text
+            and "neighbourY > maxHeight" in chunk_finalizer_text
+            and "intent.y() > chunk.getDimensionData().getMaxHeight()" in entity_applier_text,
+            "PNX dimension maximum Y is inclusive across block, physics-neighbour and entity finalization")
+    require("for (int y = maxY; y >= minY; y--)" in generator_text
+            and "for(int y=minHeight;y<=maxHeight;y++)" in generator_text,
+            "Terra terrain sampling and biome assignment must include the inclusive maximum Y layer")
+    populate_stage = generator_text[generator_text.index("class PopulateStage"):]
+    require("catch(Throwable failure)" in populate_stage
+            and "anchorSession.close()" in populate_stage
+            and "failure.addSuppressed(cleanupFailure)" in populate_stage
+            and "if (failure instanceof Error error) throw error;" in populate_stage,
+            "PopulateStage must close its anchor session for every failure type without masking the original failure")
+    runtime_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "runtime" / "PnxGenerationJournalRuntime.java").read_text(encoding="utf-8")
+    finalizer_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "finalize" / "PnxCrossChunkFinalizer.java").read_text(encoding="utf-8")
+    require("Prepared<PnxChunkHandle> retained = runtime.getPendingFinalization(target);" in finalizer_text
+            and "retained.chunk().chunk() != generatingChunk" in finalizer_text
+            and "currentDigest.equals(retained.digest())" in finalizer_text
+            and "return CompletableFuture.completedFuture(null);" in finalizer_text
+            and "runtime.clearPendingFinalization(target, retained);" in finalizer_text,
+            "retry must reuse a matching prepared chunk, reject replaced chunk instances, and reprepare only after projection changes")
+    require("activeTargetFinalizations" in runtime_text
+            and "startTargetFinalization(" in runtime_text
+            and "if (existing != null) return existing;" in runtime_text
+            and "activeTargetFinalizations.remove(target, created);" in runtime_text
+            and "return runtime.startTargetFinalization(target, () -> {" in finalizer_text,
+            "concurrent PNX callbacks for one target must share a single prepare future instead of racing chunk mutation")
+    require("getPendingFinalization(target)" in finalizer_text
+            and "runtime.clearPendingFinalization(target, prepared);" in finalizer_text
+            and finalizer_text.index("coordinator.persist(prepared") < finalizer_text.index("runtime.clearPendingFinalization(target, prepared);")
+            and "pendingFinalizations.remove(target, prepared)" in runtime_text,
+            "prepared target finalization must remain available after save/ack failure and clear only after durable persistence succeeds")
+    projection_test_text = (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage33ProjectionDeterminismTest.java").read_text(encoding="utf-8")
+    require("BlockEntity winner is independent of anchor append order" in projection_test_text
+            and "physics duplicates merge deterministically with logical OR" in projection_test_text
+            and "entity spawn intents resolve in stable UUID order" in projection_test_text
+            and "entity spawn order is canonical" in projection_test_text,
+            "all cross-chunk intent families must have deterministic append-order regression coverage")
+    projection_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementProjection.java").read_text(encoding="utf-8")
+    digest_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementDigest.java").read_text(encoding="utf-8")
+    require("public static List<PlacementRecord> orderedRecords(Collection<PlacementRecord> records)" in projection_text
+            and "Conflicting placement records share stable identity" in projection_text
+            and "PlacementProjection.orderedRecords(records)" in digest_text
+            and "repeated identical WAL records are canonicalized" in projection_test_text
+            and "same stable placement identity with different content fails closed" in projection_test_text
+            and "digest refuses ambiguous duplicate stable identities" in projection_test_text,
+            "projection and digest must deduplicate identical placement identities and reject conflicting identity reuse")
+    require("stableOrder = new TreeMap<>()" in projection_text
+            and "local.put(new Position(write.x(),write.y(),write.z(),write.layer()),write)" in projection_text
+            and "winners.putIfAbsent(cell.getKey()" in projection_text
+            and "forward.equals(reverse)" in projection_test_text
+            and "forwardDigest.equals(reverseDigest)" in projection_test_text
+            and "out.writeByte(write.layer())" in digest_text,
+            "cross-chunk projection and target digest must remain deterministic across anchor order and Bedrock layers")
+    scheduler_path = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "scheduler" / "CrossChunkDependencyScheduler.java"
+    scheduler_text = scheduler_path.read_text(encoding="utf-8")
+    scheduler_test_text = (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage17DependencySchedulerTest.java").read_text(encoding="utf-8")
+    require("lock.lock();try{\n            ensureOpen();\n            barrier=targets.get(target);" in scheduler_text
+            and "lock.lock();try{\n            ensureOpen();\n            if(journal.isAnchorCompleted(worldKey,anchor))" in scheduler_text
+            and "lock.lock();try{ensureOpen();barrier=targets.get(target);}" in scheduler_text,
+            "scheduler target registration, activation and anchor opening must recheck closed state under the lifecycle lock")
+    require("target registration is rejected after scheduler close" in scheduler_test_text
+            and "anchor sessions cannot open after scheduler close" in scheduler_test_text
+            and "target activation is rejected after scheduler close" in scheduler_test_text,
+            "scheduler closed-state regression tests must cover registration, activation and anchor opening")
+    require("Continental biome sample" in generator_text and "gridSize = 64" in generator_text,
+            "TerraGenerator must emit the deterministic 4096-point continental biome sample")
+    require("landPercent" in generator_text and "getID().toLowerCase(Locale.ROOT)" in generator_text,
+            "continental sample must classify actual Terra biome-provider IDs")
+    require("minimum_accepted_land_percent" in smoke_text
+            and "land + 0 < 55.0 || land + 0 > 80.0" in smoke_text
+            and "continental_land_percent" in smoke_text,
+            "runtime smoke must parse the live biome-provider sample and reject extreme ocean/land imbalance")
+    require("sampleGeneratedTerrainColumns(chunk)" in generator_text
+            and "terrainSurfaceSampledChunks" in generator_text
+            and "chunk.getBlockState(x, y, z)" in generator_text
+            and "Generated terrain column sample" in generator_text,
+            "TerraGenerator must sample actual generated block columns separately from biome IDs")
+    require("terrain_column_count >= 1280" in smoke_text
+            and "terrain_column_blocks_sampled" in smoke_text
+            and "world_scale_representative" in smoke_text,
+            "runtime smoke must require a minimum actual block-column sample and label its local scope")
+    require("land + ocean != columns" in smoke_text
+            and "calculated = 100.0 * land / columns" in smoke_text
+            and "terrain-column counts or land percentage are inconsistent" in smoke_text
+            and '"scope_note": "biome-provider sampling only; actual generated blocks are reported separately below"' in smoke_text,
+            "runtime smoke must reconcile generated terrain counts and clearly separate biome-only sampling")
+    require("fantasy_biome_count" in smoke_text and "fantasy_biome_sample_count" in smoke_text,
+            "runtime smoke must confirm that fantasy biomes are actually selected by Terra's biome provider")
+    require("placement skipped (fail-closed)" in smoke_text
+            and "Structure has no usable identifier" in smoke_text,
+            "runtime smoke must fail if a feature root is rejected for missing bounds/structure identity")
+    deployment_script = (candidate / "deployment" / "configure-terra-world.sh").read_text(encoding="utf-8")
+    require('load_phase != "STARTUP"' in deployment_script,
+            "deployment must reject an adapter that loads after the default world generator is created")
+    require("Generation diagnostic severity={}" in generator_text and "diagnostic -> log.warn" in generator_text,
+            "PNXServerWorld placement diagnostics must be wired into runtime logs")
+    placement_adapter = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXServerWorld.java"
+    placement_text = placement_adapter.read_text(encoding="utf-8")
+    require("Structure placement committed" in placement_text
+            and "committed_structure_placement_count" in smoke_text,
+            "runtime smoke must report successfully committed Terra structures")
+    setup_cleanup = (
+        "try {\n            journalTicket = anchorSession == null ? null : anchorSession.beginPlacement();",
+        "journalTicket.abort();",
+        "guard.abort();",
+        "guardScope.close();",
+        "throw setupFailure;",
+    )
+    require(all(fragment in placement_text for fragment in setup_cleanup),
+            "root placement setup failure must abort its ticket, abort the guard, and restore the thread-local scope")
+    entity_intent = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "EntitySpawnIntent.java"
+    entity_intent_text = entity_intent.read_text(encoding="utf-8")
+    staged_entity = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXStagedEntityDelegate.java"
+    staged_entity_text = staged_entity.read_text(encoding="utf-8")
+    require("y < Integer.MIN_VALUE || y > Integer.MAX_VALUE" in entity_intent_text
+            and "y < Integer.MIN_VALUE || y > Integer.MAX_VALUE" in staged_entity_text
+            and "assertInvalidVerticalCoordinate(key" in (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage27EntitySpawnJournalTest.java").read_text(encoding="utf-8"),
+            "entity spawn intents and staged delegates must reject vertical coordinates that overflow block-coordinate guards")
+    placement_journal = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementJournal.java"
+    placement_journal_text = placement_journal.read_text(encoding="utf-8")
+    entity_journal_test = candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage27EntitySpawnJournalTest.java"
+    entity_journal_test_text = entity_journal_test.read_text(encoding="utf-8")
+    placement_record = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "PlacementRecord.java"
+    placement_record_text = placement_record.read_text(encoding="utf-8")
+    require("spawnIds.add(spawn.stableUuid())" in placement_record_text
+            and "Duplicate entity UUID inside one placement" in placement_record_text
+            and "duplicate entity UUID inside one placement accepted" in entity_journal_test_text
+            and "catch (IllegalArgumentException expected)" in entity_journal_test_text,
+            "placement record must reject duplicate entity UUIDs at construction and cover the fail-closed behavior with a regression test")
+    require("Set<BlockEntityPosition> blockEntityPositions = new HashSet<>()" in placement_record_text
+            and "Duplicate BlockEntity coordinate inside one placement" in placement_record_text
+            and "duplicate BlockEntity coordinates inside one placement accepted" in (candidate / "tests" / "org" / "powernukkitx" / "terra" / "crosschunk" / "Stage25IntentFinalizationTest.java").read_text(encoding="utf-8"),
+            "placement record must reject duplicate BlockEntity coordinates and cover the invariant with a regression test")
+    nested_merge = placement_text[placement_text.index("private PlacementGuardHost.PlacementScope scopeFor"):]
+    require("for (BlockEntityIntent intent : transaction.blockEntities)" in nested_merge
+            and "recordBlockEntityIntent(transaction.parent, intent)" in nested_merge,
+            "nested placement merge must preserve last-write-wins BlockEntity intents without creating duplicate positions")
+    require("IOException | RuntimeException | Error journalFailure" in nested_merge
+            and "journalFailure.addSuppressed(cleanupFailure)" in nested_merge
+            and "abort();" in nested_merge,
+            "root placement commit failures must abort the scope and preserve the original failure")
+    require("try {\n                if (transaction.guard.snapshot().state()" in nested_merge
+            and "catch (RuntimeException | Error commitFailure)" in nested_merge
+            and "commitFailure.addSuppressed(cleanupFailure)" in nested_merge
+            and "if (!finished)" in nested_merge,
+            "all placement commit paths must abort and close unfinished scopes after post-WAL publication failures")
+    require("catch (RuntimeException | Error nestedMergeFailure)" in nested_merge
+            and "transaction.guard.abort()" in nested_merge
+            and "partially merged child state can never" in nested_merge,
+            "a partially failed nested merge must poison the shared root guard")
+    chunk_adapter = candidate / "source" / "org" / "powernukkitx" / "terra" / "delegate" / "PNXChunkDelegate.java"
+    chunk_adapter_text = chunk_adapter.read_text(encoding="utf-8")
+    require("world.setBlockState(x, y, z, blockState, physics)" in chunk_adapter_text
+            and "world.setBlockState(x, y, z, blockState, false)" in chunk_adapter_text
+            and "world.getBlockState(x, y, z)" in chunk_adapter_text
+            and "chunk.setBlockState(" not in chunk_adapter_text
+            and "chunk.getBlockState(" not in chunk_adapter_text,
+            "Terra chunk facade must route reads/writes through the guarded staged world adapter")
+    deployment_config = candidate / "deployment" / "configure-terra-world.sh"
+    deployment_text = deployment_config.read_text(encoding="utf-8")
+    require('field("load") != "STARTUP"' in deployment_text,
+            "deployment must require STARTUP plugin loading before PNX initializes worlds")
+    require("Terra-common-*.jar" in deployment_text,
+            "deployment preflight must reject standalone Terra-common plugin JARs")
+    for required_class in ("TerraPlugin.class", "PNXPlatform.class", "TerraGenerator.class"):
+        require(required_class in deployment_text,
+                f"deployment JAR preflight must require {required_class}")
+    require('overworld["name"] = "terra"' in deployment_text
+            and 'preset["pack"] = "overworld"' in deployment_text,
+            "deployment must select Terra and the OVERWORLD ConfigPack for dimension zero")
+    sanitizer = candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "state" / "SpongeBlockStateSanitizer.java"
+    require(sanitizer.is_file(), "Sponge block-entity SNBT sanitizer is missing")
+    require("stripBlockEntityNbt" in sanitizer.read_text(encoding="utf-8"),
+            "Sponge block-entity SNBT sanitizer method is missing")
+    require("SpongeBlockStateSanitizer.stripBlockEntityNbt(s)" in world_handle.read_text(encoding="utf-8"),
+            "PNXWorldHandle does not invoke the Sponge SNBT sanitizer")
+    require("handles/PNXWorldHandle.java" in apply_script.read_text(encoding="utf-8"),
+            "PNXWorldHandle compatibility overlay is not installed into the adapter")
+    fantasy_installer = candidate / "content-pack" / "apply-fantasy-pack.sh"
+    require(fantasy_installer.is_file(), "fantasy ConfigPack installer is missing")
+    fantasy_installer_text = fantasy_installer.read_text(encoding="utf-8")
+    require("from hashlib import sha256" in fantasy_installer_text
+            and "byte-identical installation" in fantasy_installer_text
+            and "len(feature_names) != 13" in fantasy_installer_text
+            and "len(structure_names) != 13" in fantasy_installer_text,
+            "fantasy installer must verify all thirteen feature and structure assets by SHA-256")
+    bounds_generator = candidate / "tools" / "generate_bounds_profiles.py"
+    require(bounds_generator.is_file(), "Origen bounds generator is missing")
+    bounds_generator_text = bounds_generator.read_text(encoding="utf-8")
+    require('ap.add_argument("--minimum-roots", type=int, default=228' in bounds_generator_text
+            and "expected at least {args.minimum_roots}" in bounds_generator_text,
+            "Origen bounds generation must reject incomplete post-overlay inventories below 228 roots")
+    bounds_tests = (candidate / "validation" / "test_bounds_expression_analyzer.py").read_text(encoding="utf-8")
+    require("unresolved = set()" in bounds_generator_text
+            and "env.pop(name, None)" in bounds_generator_text
+            and "unresolved.add(name)" in bounds_generator_text
+            and "test_unresolved_conditional_reassignment_invalidates_previous_bound" in bounds_tests,
+            "Origen bounds analysis must invalidate stale intervals after unresolved conditional reassignment")
+    require("def bound_low(v: float)" in bounds_generator_text
+            and "return math.floor(v)" in bounds_generator_text
+            and "def bound_high(v: float)" in bounds_generator_text
+            and "return math.ceil(v)" in bounds_generator_text
+            and "test_generated_profile_rounds_interval_bounds_outward" in bounds_tests,
+            "generated Origen profiles must round fractional interval endpoints outward on all axes")
+    require("def count_for_headers(source: str)" in bounds_generator_text
+            and "declared_loop_count = count_for_headers(source)" in bounds_generator_text
+            and "unsupported for-loop syntax requires runtime-bounded analysis" in bounds_generator_text
+            and "test_unsupported_for_loop_syntax_fails_closed" in bounds_tests
+            and "test_loop_scanner_ignores_for_text_inside_strings" in bounds_tests,
+            "Origen bounds analysis must reject unrecognized TerraScript loops without treating quoted text as executable code")
+    require('def iter_calls(source: str)' in bounds_generator_text
+            and "Yield executable Terra calls, ignoring call-like text inside quoted strings" in bounds_generator_text
+            and "test_call_scanner_ignores_call_like_text_inside_strings" in bounds_tests,
+            "Origen bounds analysis must ignore fake block/read/entity calls embedded in TerraScript strings")
+    require("def mask_string_literals(source: str)" in bounds_generator_text
+            and "masked = mask_string_literals(source)" in bounds_generator_text
+            and "test_variable_and_loop_validation_ignore_quoted_code" in bounds_tests,
+            "Origen bounds analysis must exclude quoted source fragments from numeric assignments and control-flow checks")
+    for required_root in (
+        "fantasy_ancient_city", "fantasy_ancient_sanctuary", "fantasy_castle_keep",
+        "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
+        "fantasy_lake", "fantasy_ruined_watchtower", "fantasy_underground_crypt",
+        "fantasy_underground_hall", "fantasy_underground_catacombs",
+        "fantasy_village", "fantasy_water_bridge",
+    ):
+        require(required_root in bounds_generator_text,
+                f"Origen bounds generator static-root gate is missing {required_root}")
+    require("--minimum-roots 228" in (candidate.parent / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8"),
+            "R16 build workflow must pass the 228-root inventory floor to bounds generation")
+    require("--minimum-roots 228" in (candidate.parent / ".github" / "workflows" / "r16-stage50-acceptance.yml").read_text(encoding="utf-8"),
+            "R16 acceptance workflow must pass the 228-root inventory floor to bounds generation")
+    for biome_file in (
+        "crystal_highlands.yml", "enchanted_grove.yml", "ancient_highlands.yml",
+        "whispering_plains.yml", "whispering_valleys.yml",
+        "crystal_highlands_mediterranean.yml", "ancient_highlands_mediterranean.yml",
+        "enchanted_grove_subtropical.yml", "fantasy_canyonlands.yml",
+        "fantasy_crystal_caves.yml", "fantasy_moss_grotto.yml", "fantasy_deepslate_abyss.yml",
+    ):
+        require(f'"{biome_file}"' in fantasy_installer_text,
+                f"fantasy installer SHA-256 manifest is missing biome {biome_file}")
+    require(len(feature_root_ids) >= 228,
+            f"post-overlay inventory contains only {len(feature_root_ids)} feature roots; all 228 are required")
+    require(summary.get("feature_roots", 0) >= 228 and summary.get("profiles_generated", 0) >= 228,
+            "bounds generator did not produce profiles for all 228 Terra structure roots")
+    require(catalog_ids == feature_root_ids,
+            f"catalog coverage mismatch: missing={sorted(feature_root_ids-catalog_ids)[:12]}, "
+            f"extra={sorted(catalog_ids-feature_root_ids)[:12]}")
+    require("RUNTIME_BOUNDED_FALLBACK" in catalog,
+            "catalog is missing explicit runtime-bounded profiles")
+    require("UNVERIFIED_DENY_ALL; unknown structure id" in catalog,
+            "catalog must retain deny-all behavior for IDs outside the pinned inventory")
+    require('Map.entry("<unverified-deny-all>"' not in catalog,
+            "unknown-ID deny-all sentinel must never be admitted as an inventory root")
+    require(inventory.get("summary", {}).get("duplicate_script_id_count", 0) == 0,
+            "duplicate TerraScript IDs found")
+    require(not inventory.get("unmatched_feature_root_ids"),
+            "feature roots reference missing scripts/definitions")
+    require(not inventory.get("unresolved_feature_yaml"),
+            "unresolved feature YAML found")
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    result = {
+        "stage": 50,
+        "status": "PASS",
+        "checks": checks,
+        "world_balance": {
+            "worldwide_land_biome_count": worldwide_land_biome_count,
+            "worldwide_land_feature_roots": list(worldwide_land_features),
+            "continental_offset": continental_values["continental-offset"],
+            "continental_scale": continental_values["continental-scale"],
+            "continental_spread": continental_values["continental-spread"],
+            "documented_target_land_fraction_percent": target_land_fraction_percent,
+            "runtime_land_fraction_certified": False,
+        },
+        "bounds": {
+            "feature_roots": summary.get("feature_roots"),
+            "static_profiles": summary.get("static_profiles"),
+            "runtime_bounded_profiles": summary.get("runtime_bounded_profiles"),
+            "unverified_deny_all_profiles": summary.get("unverified_deny_all_profiles"),
+        },
+        "compatibility": {
+            "terra_config_head": block_audit.get("config_pack_head"),
+            "pnx_head": block_audit.get("pnx_head"),
+            "terra_script_count": block_audit.get("terra_script_count"),
+            "structure_yaml_definition_count": block_audit.get("structure_yaml_definition_count"),
+            "dynamic_nested_target_script_count": block_audit.get("dynamic_nested_target_script_count"),
+            "block_state_literal_count": block_audit.get("block_state_literal_count"),
+            "block_identifier_mismatches": block_audit.get("block_identifier_mismatches"),
+            "block_state_unmatched_property_variants": block_audit.get("block_state_unmatched_property_variants"),
+            "dynamic_block_state_expression_count": block_audit.get("dynamic_block_state_expression_count"),
+            "unresolved_dynamic_block_expression_count": block_audit.get("unresolved_dynamic_block_expression_count"),
+            "fantasy_unresolved_dynamic_block_expression_count": block_audit.get("fantasy_unresolved_dynamic_block_expression_count"),
+        },
+        "scope": "all feature roots have a static proof or finite runtime guard; runtime guard aborts on envelope/budget violations. Dynamic block-state expressions and actual world placement still require runtime acceptance.",
+    }
+    args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,599 @@
+package org.powernukkitx.terra.delegate;
+
+import org.powernukkitx.block.Block;
+import org.powernukkitx.block.BlockAir;
+import org.powernukkitx.block.BlockEntityHolder;
+import org.powernukkitx.block.BlockID;
+import org.powernukkitx.level.Level;
+import org.powernukkitx.level.format.IChunk;
+import org.powernukkitx.nbt.tag.CompoundTag;
+import org.powernukkitx.blockentity.BlockEntitySign;
+import org.powernukkitx.blockentity.BlockEntityMobSpawner;
+import org.powernukkitx.blockentity.BlockEntityInventoryHolder;
+import org.powernukkitx.level.generator.object.BlockManager;
+import org.powernukkitx.terra.PNXAdapter;
+import org.powernukkitx.terra.TerraGenerator;
+import org.powernukkitx.math.BlockVector3;
+import com.dfsek.terra.api.util.Rotation;
+import com.dfsek.terra.api.util.vector.Vector3Int;
+import com.dfsek.terra.api.block.entity.BlockEntity;
+import com.dfsek.terra.api.block.state.BlockState;
+import com.dfsek.terra.api.config.ConfigPack;
+import com.dfsek.terra.api.entity.Entity;
+import com.dfsek.terra.api.entity.EntityType;
+import com.dfsek.terra.api.world.PlacementGuardHost;
+import com.dfsek.terra.api.world.ServerWorld;
+import com.dfsek.terra.api.world.biome.generation.BiomeProvider;
+import com.dfsek.terra.api.world.chunk.Chunk;
+import com.dfsek.terra.api.world.chunk.generation.ChunkGenerator;
+import org.powernukkitx.terra.crosschunk.bounds.Bounds3i;
+import org.powernukkitx.terra.crosschunk.bounds.OrigenBoundsCatalog;
+import org.powernukkitx.terra.crosschunk.bounds.PlacementGuardContext;
+import org.powernukkitx.terra.crosschunk.bounds.PlacementRuntimeGuard;
+import org.powernukkitx.terra.crosschunk.bounds.ScriptBoundsProfile;
+import org.powernukkitx.terra.crosschunk.diagnostics.DiagnosticSink;
+import org.powernukkitx.terra.crosschunk.diagnostics.GenerationDiagnostic;
+import org.powernukkitx.terra.crosschunk.journal.BlockEntityIntent;
+import org.powernukkitx.terra.crosschunk.journal.EntitySpawnIntent;
+import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
+import org.powernukkitx.terra.crosschunk.journal.PlacementKey;
+import org.powernukkitx.terra.crosschunk.journal.PhysicsIntent;
+import org.powernukkitx.terra.crosschunk.journal.pnx.PnxPlacementCommitter;
+import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec;
+import org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler;
+import org.powernukkitx.terra.crosschunk.water.WaterLayerPolicy;
+
+import java.io.IOException;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.concurrent.atomic.AtomicLong;
+
+@lombok.extern.slf4j.Slf4j
+public class PNXServerWorld implements ServerWorld {
+
+    private final AtomicLong unavailableTerrainReads = new AtomicLong();
+
+    private final TerraGenerator generatorWrapper;
+    private final BlockManager level;
+    private PlacementTransaction activePlacement;
+    private final CrossChunkDependencyScheduler.AnchorSession anchorSession;
+    private final String worldKey;
+    private final DiagnosticSink diagnostics;
+
+    public PNXServerWorld(TerraGenerator generatorWrapper, Level level) {
+        this(generatorWrapper, level, null, null, DiagnosticSink.ignoring());
+    }
+
+    public PNXServerWorld(TerraGenerator generatorWrapper, Level level,
+                          CrossChunkDependencyScheduler.AnchorSession anchorSession, String worldKey) {
+        this(generatorWrapper, level, anchorSession, worldKey, DiagnosticSink.ignoring());
+    }
+
+    public PNXServerWorld(TerraGenerator generatorWrapper, Level level,
+                          CrossChunkDependencyScheduler.AnchorSession anchorSession, String worldKey,
+                          DiagnosticSink diagnostics) {
+        this.generatorWrapper = generatorWrapper;
+        this.level = new BlockManager(level);
+        this.anchorSession = anchorSession;
+        this.worldKey = worldKey;
+        this.diagnostics = Objects.requireNonNull(diagnostics, "diagnostics");
+        if ((anchorSession == null) != (worldKey == null)) {
+            throw new IllegalArgumentException("Anchor session and world key must be supplied together");
+        }
+    }
+
+    public TerraGenerator generatorWrapper() { return generatorWrapper; }
+    public Level level() { return level.getLevel(); }
+    /** Number of block writes currently staged in this anchor-local manager. */
+    public int stagedBlockCount() { return level.getBlocks().size(); }
+
+    public void apply(IChunk chunk) {
+        // The WAL owns cross-chunk writes. This stage-local manager may contain only anchor writes.
+        // Never force-load a neighbouring chunk from this generation worker; Stage18 applies WAL projections.
+        for (Block block : level.getBlocks()) {
+            if (block.getChunkX() != chunk.getX() || block.getChunkZ() != chunk.getZ()) {
+                throw new IllegalStateException("Cross-chunk Terra writes reached PNX apply before journal integration");
+            }
+        }
+        level.applySubChunkUpdate();
+    }
+
+    /** Begin a root feature placement. Structures without a static or runtime-bounded profile are rejected before staging. */
+    public PlacementGuardHost.PlacementScope beginPlacement(String featureId, String structureId,
+                                                             Vector3Int origin, Rotation rotation) {
+        if (activePlacement != null) {
+            throw new IllegalStateException("A root Terra placement is already active on this world adapter");
+        }
+        ScriptBoundsProfile profile;
+        try {
+            if (OrigenBoundsCatalog.find(structureId).isEmpty()) {
+                publishUnsupported(featureId, structureId, origin,
+                        "No audited bounds profile in world " + worldKey + "; placement skipped (fail-closed)");
+                return PlacementGuardHost.PlacementScope.rejected();
+            }
+            profile = OrigenBoundsCatalog.requireProfile(structureId);
+        } catch (IllegalArgumentException invalidId) {
+            publishUnsupported(featureId, structureId, origin,
+                    "Structure has no usable identifier in world " + worldKey + "; placement skipped");
+            return PlacementGuardHost.PlacementScope.rejected();
+        }
+        Bounds3i.QuarterTurn turn = switch (rotation) {
+            case NONE -> Bounds3i.QuarterTurn.NONE;
+            // Terra 6.6.1's CW_90 uses the same quarter-turn convention as the bounds guard.
+            case CW_90 -> Bounds3i.QuarterTurn.COUNTERCLOCKWISE_90;
+            case CW_180 -> Bounds3i.QuarterTurn.HALF;
+            case CCW_90 -> Bounds3i.QuarterTurn.CLOCKWISE_90;
+        };
+        PlacementRuntimeGuard guard = new PlacementRuntimeGuard(profile, origin.getX(), origin.getY(), origin.getZ(), turn);
+        PlacementGuardContext.Scope guardScope = PlacementGuardContext.installRoot(guard);
+        CrossChunkDependencyScheduler.PlacementTicket journalTicket = null;
+        try {
+            journalTicket = anchorSession == null ? null : anchorSession.beginPlacement();
+            PlacementKey journalKey = anchorSession == null ? null : new PlacementKey(worldKey, level.getSeed(),
+                    anchorSession.anchor(), featureId, structureId,
+                    origin.getX(), origin.getY(), origin.getZ(), turn.ordinal(), journalTicket.ordinal());
+            PlacementTransaction root = new PlacementTransaction(featureId, structureId,
+                    origin.getX(), origin.getY(), origin.getZ(), guard, new BlockManager(level.getLevel()),
+                    null, new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), guardScope,
+                    Thread.currentThread(), journalTicket, journalKey);
+            PlacementGuardHost.PlacementScope placementScope = scopeFor(root, true);
+            activePlacement = root;
+            return placementScope;
+        } catch (RuntimeException | Error setupFailure) {
+            // Installing the thread-local root guard precedes journal ticket acquisition.
+            // If acquisition/key construction fails, do not leak either resource into the
+            // next feature placement running on this generation worker.
+            if (journalTicket != null) {
+                try {
+                    journalTicket.abort();
+                } catch (RuntimeException | Error cleanupFailure) {
+                    setupFailure.addSuppressed(cleanupFailure);
+                }
+            }
+            try {
+                guard.abort();
+            } catch (RuntimeException | Error cleanupFailure) {
+                setupFailure.addSuppressed(cleanupFailure);
+            }
+            try {
+                guardScope.close();
+            } catch (RuntimeException | Error cleanupFailure) {
+                setupFailure.addSuppressed(cleanupFailure);
+            }
+            throw setupFailure;
+        }
+    }
+
+
+    private void publishUnsupported(String featureId, String structureId, Vector3Int origin, String message) {
+        diagnostics.publish(new GenerationDiagnostic(Instant.now(), GenerationDiagnostic.Severity.WARNING,
+                "terra_populate", featureId, structureId,
+                new ChunkPos(origin.getX() >> 4, origin.getZ() >> 4), origin.getX(), origin.getY(), origin.getZ(),
+                message, "none"));
+    }
+
+    /** Nested TerraScript structures are savepoints under the same root guard and envelope. */
+    public PlacementGuardHost.PlacementScope beginNestedPlacement(String structureId) {
+        PlacementTransaction parent = requirePlacement();
+        if (structureId == null || !parent.guard.profile().allowsNestedStructure(structureId)) {
+            return PlacementGuardHost.PlacementScope.rejected();
+        }
+        PlacementTransaction child = new PlacementTransaction(parent.featureId, structureId,
+                parent.originX, parent.originY, parent.originZ, parent.guard, new BlockManager(level.getLevel()), parent,
+                new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), null, parent.owner,
+                parent.journalTicket, parent.journalKey);
+        activePlacement = child;
+        return scopeFor(child, false);
+    }
+
+    private PlacementGuardHost.PlacementScope scopeFor(PlacementTransaction transaction, boolean root) {
+        return new PlacementGuardHost.PlacementScope() {
+            private boolean finished;
+
+            @Override public boolean accepted() { return !finished && activePlacement == transaction; }
+
+            @Override
+            public boolean commit() {
+                ensureOwner();
+                if (finished) return false;
+                try {
+                if (transaction.guard.snapshot().state() != PlacementRuntimeGuard.State.OPEN) {
+                    abort();
+                    return false;
+                }
+                if (!root) {
+                    try {
+                        transaction.parent.staged.merge(transaction.staged);
+                        for (BlockEntityIntent intent : transaction.blockEntities) {
+                            recordBlockEntityIntent(transaction.parent, intent);
+                        }
+                        transaction.parent.physics.addAll(transaction.physics);
+                        transaction.parent.entitySpawns.addAll(transaction.entitySpawns);
+                    } catch (RuntimeException | Error nestedMergeFailure) {
+                        // A nested merge mutates several parent collections. If any step fails,
+                        // poison the shared root guard so partially merged child state can never
+                        // be committed by the parent scope.
+                        try {
+                            transaction.guard.abort();
+                        } catch (RuntimeException | Error guardFailure) {
+                            nestedMergeFailure.addSuppressed(guardFailure);
+                        }
+                        throw nestedMergeFailure;
+                    }
+                    finish();
+                    return true;
+                }
+                int anchorChunkX = transaction.originX >> 4;
+                int anchorChunkZ = transaction.originZ >> 4;
+                if (transaction.journalTicket == null) {
+                    // Legacy construction remains fail-closed until the PopulateStage journal service is supplied.
+                    if (!transaction.blockEntities.isEmpty() || !transaction.physics.isEmpty()
+                            || !transaction.entitySpawns.isEmpty()) { abort(); return false; }
+                    for (Block block : transaction.staged.getBlocks()) {
+                        if (block.getChunkX() != anchorChunkX || block.getChunkZ() != anchorChunkZ) {
+                            abort();
+                            return false;
+                        }
+                    }
+                    level.merge(transaction.staged);
+                } else if (transaction.staged.getBlocks().isEmpty()
+                        && transaction.blockEntities.isEmpty() && transaction.physics.isEmpty()
+                        && transaction.entitySpawns.isEmpty()) {
+                    transaction.journalTicket.abort();
+                } else {
+                    // Durable WAL first. Only anchor-local writes enter this stage's BlockManager;
+                    // cross-chunk writes are left for the Stage18 journal applier after its barrier.
+                    try {
+                        List<EntitySpawnIntent> entityIntents = new ArrayList<>(transaction.entitySpawns.size());
+                        for (int ordinal = 0; ordinal < transaction.entitySpawns.size(); ordinal++) {
+                            entityIntents.add(transaction.entitySpawns.get(ordinal).toIntent(transaction.journalKey, ordinal));
+                        }
+                        PnxPlacementCommitter.commit(transaction.journalTicket, transaction.journalKey,
+                                transaction.staged, transaction.blockEntities, transaction.physics, entityIntents);
+                    } catch (IOException | RuntimeException | Error journalFailure) {
+                        try {
+                            diagnostics.publish(GenerationDiagnostic.failure("terra_populate", transaction.featureId,
+                                    transaction.structureId, new ChunkPos(anchorChunkX, anchorChunkZ),
+                                    transaction.originX, transaction.originY, transaction.originZ, journalFailure));
+                        } catch (RuntimeException | Error diagnosticFailure) {
+                            journalFailure.addSuppressed(diagnosticFailure);
+                        }
+                        try {
+                            abort();
+                        } catch (RuntimeException | Error cleanupFailure) {
+                            journalFailure.addSuppressed(cleanupFailure);
+                        }
+                        if (journalFailure instanceof IOException ioFailure) {
+                            throw new IllegalStateException("Failed to durably commit Terra placement", ioFailure);
+                        }
+                        if (journalFailure instanceof RuntimeException runtimeFailure) throw runtimeFailure;
+                        throw (Error) journalFailure;
+                    }
+                    BlockManager anchorWrites = new BlockManager(level.getLevel());
+                    for (Block block : transaction.staged.getBlocks()) {
+                        if (block.getChunkX() == anchorChunkX && block.getChunkZ() == anchorChunkZ) {
+                            anchorWrites.setBlockStateAt(block.getFloorX(), block.getFloorY(), block.getFloorZ(),
+                                    block.layer, block.getBlockState());
+                        }
+                    }
+                    level.merge(anchorWrites);
+                }
+                transaction.guard.complete();
+                int committedWrites = transaction.staged.getBlocks().size();
+                if (committedWrites > 0 || !transaction.blockEntities.isEmpty()
+                        || !transaction.physics.isEmpty() || !transaction.entitySpawns.isEmpty()) {
+                    log.info("[PNX-Terra] Structure placement committed feature={} structure={} origin=({}, {}, {}) writes={} blockEntities={} physics={} entities={}",
+                            transaction.featureId, transaction.structureId,
+                            transaction.originX, transaction.originY, transaction.originZ,
+                            committedWrites, transaction.blockEntities.size(),
+                            transaction.physics.size(), transaction.entitySpawns.size());
+                }
+                finish();
+                return true;
+                } catch (RuntimeException | Error commitFailure) {
+                    if (!finished) {
+                        try {
+                            abort();
+                        } catch (RuntimeException | Error cleanupFailure) {
+                            commitFailure.addSuppressed(cleanupFailure);
+                        }
+                    }
+                    throw commitFailure;
+                }
+            }
+
+            @Override
+            public void abort() {
+                ensureOwner();
+                if (finished) return;
+                if (root && transaction.guard.snapshot().state() != PlacementRuntimeGuard.State.COMPLETED) {
+                    transaction.guard.abort();
+                }
+                if (root && transaction.journalTicket != null) transaction.journalTicket.abort();
+                finish();
+            }
+
+            @Override public void close() { if (!finished) abort(); }
+
+            private void ensureOwner() {
+                if (Thread.currentThread() != transaction.owner) throw new IllegalStateException("Placement is thread-confined");
+                if (activePlacement != transaction) throw new IllegalStateException("Placement scopes must close LIFO");
+            }
+
+            private void finish() {
+                finished = true;
+                activePlacement = transaction.parent;
+                if (root) transaction.guardScope.close();
+            }
+        };
+    }
+
+    @Override
+    public void setBlockState(int x, int y, int z, BlockState blockState, boolean physics) {
+        PlacementTransaction tx = requirePlacement();
+        tx.guard.beforeWrite(x, y, z);
+        if (physics) tx.physics.add(new PhysicsIntent(x, y, z, true));
+
+        var innerBlockState = ((PNXBlockStateDelegate) blockState).innerBlockState();
+        Block old = readOldBlock(tx, x, y, z);
+        String oldBaseId = old.getId();
+        BlockVector3 stagedPosition = new BlockVector3(x, y, z);
+        boolean layerOneAvailable = tx.staged.isCached(stagedPosition, 1)
+                || level.getLevel().isChunkLoaded(x >> 4, z >> 4);
+        String oldLayerOneId = layerOneAvailable
+                ? tx.staged.getBlockIdAt(x, y, z, 1) : "minecraft:air";
+        boolean oldLayerOneFluid = isWaterIdentifier(oldLayerOneId);
+        boolean oldBaseFluid = isWaterIdentifier(oldBaseId);
+        boolean previousFluid = oldLayerOneFluid || oldBaseFluid;
+
+        String identifier = innerBlockState.getIdentifier();
+        boolean intrinsicWaterPlant = isIntrinsicWaterPlant(identifier);
+        boolean explicitWaterlogged = false;
+        boolean hasWaterloggedProperty = false;
+        for (var property : innerBlockState.getBlockPropertyValues()) {
+            if ("waterlogged".equals(property.getPropertyType().getName())) {
+                hasWaterloggedProperty = true;
+                explicitWaterlogged = Boolean.parseBoolean(String.valueOf(property.getValue()));
+                break;
+            }
+        }
+        boolean supportsWaterlogging = innerBlockState.toBlock().getWaterloggingLevel() > 0;
+        boolean waterlogged = hasWaterloggedProperty
+                ? explicitWaterlogged
+                : supportsWaterlogging && previousFluid;
+
+        byte[] canonicalWaterState;
+        try {
+            var waterState = PNXProtoChunk.water;
+            if (oldLayerOneFluid) {
+                waterState = tx.staged.getBlockStateAt(x, y, z, 1);
+            } else if (oldBaseFluid) {
+                waterState = old.getBlockState();
+            }
+            canonicalWaterState = PnxBlockStateCodec.encode(waterState);
+        } catch (IOException invalidWaterState) {
+            throw new IllegalStateException("Could not encode the canonical/preserved PNX water state", invalidWaterState);
+        }
+
+        WaterLayerPolicy.Result water = WaterLayerPolicy.resolve(identifier,
+                intrinsicWaterPlant, waterlogged, canonicalWaterState);
+        boolean newStateIsLiquid = isWaterIdentifier(identifier);
+        tx.staged.setBlockStateAt(x, y, z, innerBlockState);
+        if (water.writeWaterLayer() && !newStateIsLiquid) {
+            try {
+                tx.staged.setBlockStateAt(x, y, z, 1, PnxBlockStateCodec.decode(water.canonicalWaterState()));
+            } catch (IOException invalidWaterState) {
+                throw new IllegalStateException("Could not decode canonical PNX water layer state", invalidWaterState);
+            }
+        } else if (oldLayerOneFluid) {
+            // Clear stale liquid only; preserve unrelated Bedrock layer-one content.
+            tx.staged.setBlockStateAt(x, y, z, 1, BlockAir.STATE);
+        }
+    }
+
+    private static boolean isWaterIdentifier(String identifier) {
+        return Objects.equals(identifier, BlockID.WATER)
+                || Objects.equals(identifier, BlockID.FLOWING_WATER);
+    }
+
+    private static boolean isIntrinsicWaterPlant(String identifier) {
+        return Objects.equals(identifier, BlockID.KELP)
+                || "minecraft:seagrass".equals(identifier)
+                || "minecraft:tall_seagrass".equals(identifier);
+    }
+
+    private Block readOldBlock(PlacementTransaction tx, int x, int y, int z) {
+        BlockVector3 position = new BlockVector3(x, y, z);
+        PlacementTransaction cachedIn = findCached(tx, position);
+        boolean inBatch = level.isCached(position);
+        boolean loaded = level.getLevel().isChunkLoaded(x >> 4, z >> 4);
+        if (cachedIn != null) {
+            tx.guard.beforeImplicitWriteRead(x, y, z, true);
+            return cachedIn.staged.getCachedBlock(x, y, z);
+        }
+        if (inBatch) {
+            tx.guard.beforeImplicitWriteRead(x, y, z, true);
+            return level.getCachedBlock(x, y, z);
+        }
+        if (loaded) {
+            tx.guard.beforeImplicitWriteRead(x, y, z, true);
+            return level.getBlockIfCachedOrLoaded(x, y, z);
+        }
+        // A cross-chunk WAL write may be staged before its target chunk is loaded.
+        // Do not force-load it and do not guess its fluid state: use AIR only as the
+        // water-preservation heuristic's unknown sentinel. With no known old fluid,
+        // no layer-one mutation is staged; the target's existing fluid layer is retained.
+        tx.guard.beforeDeferredWriteInspection(x, y, z);
+        return BlockAir.STATE.toBlock();
+    }
+
+    @Override
+    public Entity spawnEntity(double x, double y, double z, EntityType entityType) {
+        PlacementTransaction tx = requirePlacement();
+        tx.guard.beforeEntitySpawn((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z));
+        if (tx.journalTicket == null || tx.journalKey == null) {
+            throw new IllegalStateException("Entity spawning requires the durable placement journal");
+        }
+        Object handle = entityType == null ? null : entityType.getHandle();
+        if (!(handle instanceof String identifier)
+                || !identifier.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")) {
+            throw new IllegalArgumentException("Terra entity type must expose a canonical namespaced PNX identifier");
+        }
+        PNXStagedEntityDelegate staged = new PNXStagedEntityDelegate(identifier, x, y, z, this, tx.guard);
+        tx.entitySpawns.add(staged);
+        return staged;
+    }
+
+    @Override
+    public BlockState getBlockState(int x, int y, int z) {
+        PlacementTransaction tx = activePlacement;
+        if (tx == null) {
+            // Terra's PatternLocator/MatchPattern performs read-only terrain scans before
+            // a feature has selected an origin and opened its guarded placement scope.
+            // PNX DimensionData exposes an inclusive maximum Y; permit only in-range, already-loaded reads here.
+            if (y < getMinHeight() || y > getMaxHeight()) {
+                throw new IllegalArgumentException("Terrain scan outside world height: " + y);
+            }
+            if (!level.getLevel().isChunkLoaded(x >> 4, z >> 4)) {
+                // Terra's PatternLocator/MatchPattern may inspect one or more blocks
+                // beyond the current chunk while choosing a feature origin. Generation
+                // workers must never force-load or synchronously wait for another chunk:
+                // that can deadlock the async generation pool. Treat unavailable
+                // neighboring terrain as AIR for this read-only probe, and keep the
+                // placement/write path strictly guarded below. This can conservatively
+                // reject a boundary feature, but it cannot abort the whole chunk or
+                // mutate/load an unrelated chunk.
+                long misses = unavailableTerrainReads.incrementAndGet();
+                if (misses <= 8 || (misses & (misses - 1)) == 0) {
+                    log.warn("[PNX-Terra] Terrain scan skipped unavailable neighbor block ({}, {}, {}) chunk=({}, {}) misses={}",
+                            x, y, z, x >> 4, z >> 4, misses);
+                }
+                return PNXAdapter.adapt(BlockAir.STATE);
+            }
+            return PNXAdapter.adapt(level.getBlockIfCachedOrLoaded(x, y, z).getBlockState());
+        }
+        if (Thread.currentThread() != tx.owner) {
+            throw new IllegalStateException("Placement accessed from another thread");
+        }
+        BlockVector3 position = new BlockVector3(x, y, z);
+        PlacementTransaction cachedIn = findCached(tx, position);
+        boolean inBatch = level.isCached(position);
+        boolean loaded = level.getLevel().isChunkLoaded(x >> 4, z >> 4);
+        if (cachedIn == null && !inBatch && !loaded) {
+            // Never force-load or fail a root placement for a read-only probe into an
+            // unavailable neighbor. The guard still enforces the declared read envelope
+            // and read budget; AIR is a conservative unknown-terrain result.
+            tx.guard.beforeUnavailableRead(x, y, z);
+            return PNXAdapter.adapt(BlockAir.STATE);
+        }
+        tx.guard.beforeRead(x, y, z, true);
+        if (cachedIn != null) return PNXAdapter.adapt(cachedIn.staged.getCachedBlock(x, y, z).getBlockState());
+        if (inBatch) return PNXAdapter.adapt(level.getCachedBlock(x, y, z).getBlockState());
+        return PNXAdapter.adapt(level.getBlockIfCachedOrLoaded(x, y, z).getBlockState());
+    }
+
+    private PlacementTransaction findCached(PlacementTransaction from, BlockVector3 position) {
+        for (PlacementTransaction cursor = from; cursor != null; cursor = cursor.parent) {
+            if (cursor.staged.isCached(position)) return cursor;
+        }
+        return null;
+    }
+
+    private PlacementTransaction requirePlacement() {
+        PlacementTransaction tx = activePlacement;
+        if (tx == null) throw new IllegalStateException("Terra block operation outside a guarded root placement");
+        if (Thread.currentThread() != tx.owner) throw new IllegalStateException("Placement accessed from another thread");
+        return tx;
+    }
+
+    @Override
+    public BlockEntity getBlockEntity(int x, int y, int z) {
+        if (y < getMinHeight() || y > getMaxHeight())
+            throw new IllegalArgumentException("Block entity read outside world height: " + y);
+        PlacementTransaction transaction = activePlacement;
+        if (transaction != null) {
+            if (Thread.currentThread() != transaction.owner)
+                throw new IllegalStateException("Block entity read from another thread during placement");
+            BlockVector3 position = new BlockVector3(x, y, z);
+            PlacementTransaction cachedIn = findCached(transaction, position);
+            boolean inBatch = level.isCached(position);
+            boolean loaded = level.getLevel().isChunkLoaded(x >> 4, z >> 4);
+            transaction.guard.beforeRead(x, y, z, cachedIn != null || inBatch || loaded);
+            Block block = cachedIn != null ? cachedIn.staged.getCachedBlock(x, y, z)
+                    : inBatch ? level.getCachedBlock(x, y, z)
+                    : loaded ? level.getBlockIfCachedOrLoaded(x, y, z) : null;
+            if ((cachedIn != null || inBatch) && block instanceof BlockEntityHolder<?> holder) {
+                Class<? extends org.powernukkitx.blockentity.BlockEntity> blockEntityClass = holder.getBlockEntityClass();
+                if (blockEntityClass != null) {
+                    String type = holder.getBlockEntityType();
+                    CompoundTag initial = new CompoundTag();
+                    if (BlockEntitySign.class.isAssignableFrom(blockEntityClass)) {
+                        return new PNXStagedSignDelegate(x, y, z, type, PNXAdapter.adapt(block.getBlockState()),
+                                initial, intent -> recordBlockEntityIntent(transaction, intent));
+                    }
+                    if (BlockEntityMobSpawner.class.isAssignableFrom(blockEntityClass)) {
+                        return new PNXStagedMobSpawnerDelegate(x, y, z, type, PNXAdapter.adapt(block.getBlockState()),
+                                initial, intent -> recordBlockEntityIntent(transaction, intent));
+                    }
+                    if (BlockEntityInventoryHolder.class.isAssignableFrom(blockEntityClass)) {
+                        int inventorySize = stagedInventorySize(blockEntityClass);
+                        return new PNXStagedContainerDelegate(x, y, z, type, PNXAdapter.adapt(block.getBlockState()),
+                                initial, inventorySize, null,
+                                intent -> recordBlockEntityIntent(transaction, intent));
+                    }
+                }
+            }
+        }
+        IChunk chunk = level.getLevel().getChunkIfLoaded(x >> 4, z >> 4);
+        if (chunk == null || !chunk.isLoaded() || !chunk.isInitiated()) {
+            throw new IllegalStateException("Terra requested a block entity from an unloaded/uninitiated chunk; refusing force-load at "
+                    + x + "," + y + "," + z);
+        }
+        org.powernukkitx.blockentity.BlockEntity blockEntity = chunk.getTile(x & 15, y, z & 15);
+        return blockEntity == null ? null : new PNXBlockEntityDelegate(blockEntity);
+    }
+
+    private static int stagedInventorySize(Class<? extends org.powernukkitx.blockentity.BlockEntity> type) {
+        String name = type.getSimpleName().toLowerCase(java.util.Locale.ROOT);
+        if (name.contains("chest") || name.contains("barrel") || name.contains("shulker")) return 27;
+        if (name.contains("dispenser") || name.contains("dropper") || name.contains("crafter")) return 9;
+        if (name.contains("hopper")) return 5;
+        if (name.contains("brewingstand")) return 5;
+        if (name.contains("furnace") || name.contains("smoker")) return 3;
+        throw new UnsupportedOperationException("No safe Terra inventory size mapping for PNX BlockEntity " + type.getName());
+    }
+
+    private static void recordBlockEntityIntent(PlacementTransaction transaction, BlockEntityIntent intent) {
+        transaction.guard.beforeWrite(intent.x(), intent.y(), intent.z());
+        transaction.blockEntities.removeIf(existing -> existing.x() == intent.x()
+                && existing.y() == intent.y() && existing.z() == intent.z());
+        transaction.blockEntities.add(intent);
+    }
+
+    @Override public ChunkGenerator getGenerator() { return generatorWrapper.getHandle(); }
+    @Override public BiomeProvider getBiomeProvider() { return generatorWrapper.getBiomeProvider(); }
+    @Override public ConfigPack getPack() { return generatorWrapper.getConfigPack(); }
+    @Override public long getSeed() { return level.getSeed(); }
+    @Override public int getMaxHeight() { return generatorWrapper.getDimensionData().getMaxHeight(); }
+    @Override public int getMinHeight() { return generatorWrapper.getDimensionData().getMinHeight(); }
+    @Override public Level getHandle() { return level.getLevel(); }
+    @Override public Chunk getChunkAt(int x, int z) {
+        // Level.getChunk(x,z) calls forceLoadChunk when the chunk is absent, even with create=false.
+        // Terra's guarded placement path must never synchronously load a neighbour from a worker.
+        IChunk chunk = level.getLevel().getChunkIfLoaded(x, z);
+        if (chunk == null || !chunk.isLoaded() || !chunk.isInitiated()) {
+            throw new IllegalStateException("Terra requested an unloaded/uninitiated chunk; refusing force-load at "
+                    + x + "," + z);
+        }
+        return new PNXChunkDelegate(this, chunk);
+    }
+
+    private record PlacementTransaction(String featureId, String structureId, int originX, int originY, int originZ,
+                                        PlacementRuntimeGuard guard, BlockManager staged, PlacementTransaction parent,
+                                        List<BlockEntityIntent> blockEntities, List<PhysicsIntent> physics,
+                                        List<PNXStagedEntityDelegate> entitySpawns,
+                                        PlacementGuardContext.Scope guardScope, Thread owner,
+                                        CrossChunkDependencyScheduler.PlacementTicket journalTicket, PlacementKey journalKey) { }
+}

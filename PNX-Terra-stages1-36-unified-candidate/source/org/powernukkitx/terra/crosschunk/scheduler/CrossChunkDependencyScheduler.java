@@ -1,0 +1,560 @@
+package org.powernukkitx.terra.crosschunk.scheduler;
+
+import org.powernukkitx.terra.crosschunk.journal.*;
+
+import java.io.IOException;
+import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.Condition;
+import java.util.concurrent.locks.ReentrantLock;
+
+/**
+ * Durable anchor-population barrier. A target waits for every anchor whose possible feature
+ * footprint can overlap it. No method loads or generates a chunk.
+ */
+public final class CrossChunkDependencyScheduler implements AutoCloseable {
+    private static final System.Logger LOGGER = System.getLogger(CrossChunkDependencyScheduler.class.getName());
+    private static final int MAX_REACH_BLOCKS = 4096;
+    // Bound per-target memory and dependency fan-out before constructing the anchor set.
+    // The 256-block runtime fallback requires 1,089 anchors and remains supported.
+    private static final int MAX_EXPECTED_ANCHORS = 8192;
+    private final String worldKey;
+    private final PlacementJournal journal;
+    private final AnchorRequester requester;
+    private final ReentrantLock lock = new ReentrantLock();
+    private final Condition quiescent = lock.newCondition();
+    private final ScheduledThreadPoolExecutor retryExecutor;
+    private final Set<ScheduledFuture<?>> scheduledRetries = new HashSet<>();
+    private int activeTickets;
+    private int activeRequesterCalls;
+    private volatile boolean closed;
+    private static final long CLOSE_TIMEOUT_NANOS = TimeUnit.SECONDS.toNanos(45);
+    private final Map<ChunkPos, AnchorSession> sessions = new HashMap<>();
+    private final Map<ChunkPos, TargetBarrier> targets = new HashMap<>();
+    /** Reverse index: a completed source anchor refreshes only barriers that depend on it. */
+    private final Map<ChunkPos, Set<TargetBarrier>> barriersByAnchor = new HashMap<>();
+    /** Shared across target barriers so overlapping envelopes submit each source anchor once. */
+    private final Set<ChunkPos> requestedAnchors = new HashSet<>();
+    /** Reserved while the requester call itself is executing; prevents cross-barrier retry races. */
+    private final Set<ChunkPos> submittingAnchors = new HashSet<>();
+
+    public CrossChunkDependencyScheduler(String worldKey, PlacementJournal journal) {
+        this(worldKey, journal, anchor -> true);
+    }
+
+    public CrossChunkDependencyScheduler(String worldKey, PlacementJournal journal, AnchorRequester requester) {
+        if (worldKey == null || worldKey.isBlank()) throw new IllegalArgumentException("worldKey is blank");
+        this.worldKey=worldKey; this.journal=Objects.requireNonNull(journal,"journal");
+        this.requester=Objects.requireNonNull(requester,"requester");
+        ThreadFactory factory = task -> {
+            Thread thread = new Thread(task, "PNX-Terra-dependency-retry");
+            thread.setDaemon(true);
+            return thread;
+        };
+        this.retryExecutor = new ScheduledThreadPoolExecutor(1, factory);
+        this.retryExecutor.setRemoveOnCancelPolicy(true);
+    }
+
+    /**
+     * Register a target's complete conservative source-anchor set. Reach is the maximum horizontal
+     * displacement in blocks from any origin point inside an anchor chunk to a write. The default
+     * overload requests missing anchors; dependency-prefetch chunks can register without recursion.
+     */
+    public CompletableFuture<Void> registerTarget(ChunkPos target, int maxReachX, int maxReachZ) {
+        return registerTarget(target,maxReachX,maxReachZ,true);
+    }
+
+    public CompletableFuture<Void> registerTarget(ChunkPos target, int maxReachX, int maxReachZ, boolean requestDependencies) {
+        Objects.requireNonNull(target,"target");
+        ensureOpen();
+        if(maxReachX<0||maxReachZ<0)throw new IllegalArgumentException("reach cannot be negative");
+        if(maxReachX>MAX_REACH_BLOCKS||maxReachZ>MAX_REACH_BLOCKS)throw new IllegalArgumentException("reach exceeds safety limit");
+        Set<ChunkPos> expected=expectedAnchors(target,maxReachX,maxReachZ);
+        LOGGER.log(System.Logger.Level.INFO, String.format("[PNX-Terra] Cross-chunk barrier registered target=%s expectedAnchors=%d reachX=%d reachZ=%d requestDependencies=%s",
+                target, expected.size(), maxReachX, maxReachZ, requestDependencies));
+        List<ChunkPos> toRequest=new ArrayList<>();
+        TargetBarrier barrier;
+        lock.lock();try{
+            ensureOpen();
+            barrier=targets.get(target);
+            if(barrier!=null&&!barrier.expected.equals(expected))throw new IllegalStateException("Target registered with different reach envelope");
+            if(barrier==null){
+                barrier=new TargetBarrier(target,expected,maxReachX,maxReachZ);
+                targets.put(target,barrier);
+                for (ChunkPos anchor : expected) {
+                    barriersByAnchor.computeIfAbsent(anchor, ignored -> new HashSet<>()).add(barrier);
+                }
+            }
+            if(requestDependencies){
+                for(ChunkPos anchor:expected){
+                    // A source anchor already being populated in this runtime will publish its own
+                    // completion marker. Re-requesting it can recursively queue/reset its stage.
+                    if(!journal.isAnchorCompleted(worldKey,anchor)&&!sessions.containsKey(anchor)
+                            &&requestedAnchors.add(anchor)) {
+                        submittingAnchors.add(anchor);
+                        toRequest.add(anchor);
+                    }
+                }
+            }
+            refresh(barrier);
+            activeRequesterCalls += toRequest.size();
+        }finally{lock.unlock();}
+        for(int requestIndex=0;requestIndex<toRequest.size();requestIndex++){
+            ChunkPos anchor=toRequest.get(requestIndex);
+            try {
+                boolean accepted = requester.request(anchor);
+                lock.lock();
+                try {
+                    submittingAnchors.remove(anchor);
+                    if (!accepted) {
+                        requestedAnchors.remove(anchor);
+                    }
+                } finally { lock.unlock(); }
+            } catch(RuntimeException failure){
+                lock.lock();
+                try {
+                    for (int pending=requestIndex;pending<toRequest.size();pending++) {
+                        ChunkPos unsent=toRequest.get(pending);
+                        requestedAnchors.remove(unsent);
+                        submittingAnchors.remove(unsent);
+                    }
+                } finally { lock.unlock(); }
+                requesterCallsFinished(toRequest.size() - requestIndex);
+                barrier.ready.completeExceptionally(failure);
+                break;
+            }
+            requesterCallsFinished(1);
+        }
+        if (requestDependencies && !barrier.ready.isDone()) scheduleRetry(barrier);
+        return barrier.ready;
+    }
+
+    /** Activate a previously dependency-prefetched target when it becomes a player-demanded chunk. */
+    public CompletableFuture<Void> activateTarget(ChunkPos target){
+        TargetBarrier barrier;
+        lock.lock();try{ensureOpen();barrier=targets.get(target);}finally{lock.unlock();}
+        if(barrier==null)throw new IllegalStateException("Target has not been registered: "+target);
+        CompletableFuture<Void> ready = registerTarget(target,barrier.maxReachX,barrier.maxReachZ,true);
+        ready.whenComplete((ignored, failure) -> {
+            lock.lock();
+            try { unregisterBarrier(barrier); }
+            finally { lock.unlock(); }
+        });
+        return ready;
+    }
+
+    /** Starts one anchor's Terra population lifecycle. Recovered incomplete anchors may be replayed. */
+    public AnchorSession openAnchor(ChunkPos anchor) {
+        Objects.requireNonNull(anchor,"anchor");
+        ensureOpen();
+        lock.lock();try{
+            ensureOpen();
+            if(journal.isAnchorCompleted(worldKey,anchor))throw new IllegalStateException("Anchor already durably completed: "+anchor);
+            if(sessions.containsKey(anchor))throw new IllegalStateException("Anchor session already active: "+anchor);
+            try {
+                journal.appendAnchorStarted(worldKey, anchor);
+            } catch (IOException failure) {
+                throw new JournalCommitException(failure);
+            }
+            requestedAnchors.remove(anchor);
+            submittingAnchors.remove(anchor);
+            AnchorSession session=new AnchorSession(anchor);sessions.put(anchor,session);return session;
+        }finally{lock.unlock();}
+    }
+
+    public boolean isAnchorComplete(ChunkPos anchor){return journal.isAnchorCompleted(worldKey,anchor);}
+
+    /** Exact conservative geometry, using floor division so negative coordinates are correct. */
+    public static Set<ChunkPos> expectedAnchors(ChunkPos target,int reachX,int reachZ){
+        if(reachX<0||reachZ<0)throw new IllegalArgumentException("reach cannot be negative");
+        long minBlockX=(long)target.x()*16, maxBlockX=minBlockX+15;
+        long minBlockZ=(long)target.z()*16, maxBlockZ=minBlockZ+15;
+        int minAnchorX=ceilDiv(minBlockX-reachX-15,16), maxAnchorX=floorDiv(maxBlockX+reachX,16);
+        int minAnchorZ=ceilDiv(minBlockZ-reachZ-15,16), maxAnchorZ=floorDiv(maxBlockZ+reachZ,16);
+        long width = (long) maxAnchorX - minAnchorX + 1L;
+        long depth = (long) maxAnchorZ - minAnchorZ + 1L;
+        long anchorCount;
+        try {
+            anchorCount = Math.multiplyExact(width, depth);
+        } catch (ArithmeticException overflow) {
+            throw new IllegalArgumentException("Dependency envelope is too large to represent safely", overflow);
+        }
+        if (width <= 0 || depth <= 0 || anchorCount > MAX_EXPECTED_ANCHORS) {
+            throw new IllegalArgumentException("Dependency envelope requires " + anchorCount
+                    + " source anchors; safety limit is " + MAX_EXPECTED_ANCHORS
+                    + " (reachX=" + reachX + ", reachZ=" + reachZ + ")");
+        }
+        TreeSet<ChunkPos> result=new TreeSet<>();
+        for(long x=minAnchorX;x<=maxAnchorX;x++)for(long z=minAnchorZ;z<=maxAnchorZ;z++)result.add(new ChunkPos((int)x,(int)z));
+        return Collections.unmodifiableSet(result);
+    }
+    private static int floorDiv(long a,long b){return Math.toIntExact(Math.floorDiv(a,b));}
+    private static int ceilDiv(long a,long b){return Math.toIntExact(-Math.floorDiv(-a,b));}
+
+    /** Queue-full and interrupted generation requests are retried without blocking any generation worker. */
+    private void scheduleRetry(TargetBarrier barrier) {
+        lock.lock();
+        try {
+            if (closed || barrier.ready.isDone() || barrier.retryScheduled) return;
+            barrier.retryScheduled = true;
+            final ScheduledFuture<?>[] holder = new ScheduledFuture<?>[1];
+            try {
+                holder[0] = retryExecutor.schedule(() -> {
+                    try {
+                        retryMissingAnchors(barrier);
+                    } finally {
+                        lock.lock();
+                        try {
+                            scheduledRetries.remove(holder[0]);
+                            quiescent.signalAll();
+                        } finally {
+                            lock.unlock();
+                        }
+                    }
+                }, 250, TimeUnit.MILLISECONDS);
+                scheduledRetries.add(holder[0]);
+            } catch (java.util.concurrent.RejectedExecutionException closing) {
+                barrier.retryScheduled = false;
+            }
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    private void retryMissingAnchors(TargetBarrier barrier) {
+        List<ChunkPos> missing = new ArrayList<>();
+        int acceptedRequestsStillInFlight = 0;
+        int completedAnchors = 0;
+        lock.lock();
+        try {
+            barrier.retryScheduled = false;
+            if (closed || barrier.ready.isDone()) return;
+            for (ChunkPos anchor : barrier.expected) {
+                if (journal.isAnchorCompleted(worldKey, anchor)) completedAnchors++;
+                // An accepted generation request is already in PNX's queue or running. Reissuing
+                // it can reset a live anchor back to GENERATED in the runtime requester, causing
+                // duplicate population and invalidating its active AnchorSession. Retry only
+                // requests that were rejected (queue full) or never accepted.
+                if (journal.isAnchorCompleted(worldKey, anchor) || sessions.containsKey(anchor)) continue;
+                if (requestedAnchors.contains(anchor)) {
+                    // A requester invocation reserved by another target is not yet visible to
+                    // PNX queue inspection. Never reclaim it while that call is still executing.
+                    if (submittingAnchors.contains(anchor)) { acceptedRequestsStillInFlight++; continue; }
+                    // Requests are shared across overlapping target barriers. Keep the shared
+                    // lease while PNX owns the queue slot; reclaim it only after PNX releases it.
+                    if (requester.isInFlight(anchor)) { acceptedRequestsStillInFlight++; continue; }
+                    requestedAnchors.remove(anchor);
+                }
+                if (requestedAnchors.add(anchor)) {
+                    submittingAnchors.add(anchor);
+                    missing.add(anchor);
+                }
+            }
+            activeRequesterCalls += missing.size();
+        } finally { lock.unlock(); }
+        if (barrier.firstRetryDiagnostic.compareAndSet(false, true)) {
+            LOGGER.log(System.Logger.Level.INFO, String.format("[PNX-Terra] Cross-chunk barrier pending target=%s expected=%d completed=%d acceptedInFlight=%d retryableMissing=%d firstMissing=%s",
+                    barrier.target, barrier.expected.size(), completedAnchors, acceptedRequestsStillInFlight,
+                    missing.size(), missing.stream().limit(12).toList()));
+        }
+        for (int requestIndex=0;requestIndex<missing.size();requestIndex++) {
+            ChunkPos anchor=missing.get(requestIndex);
+            try {
+                boolean accepted = requester.request(anchor);
+                lock.lock();
+                try {
+                    submittingAnchors.remove(anchor);
+                    if (accepted) {
+                        requestedAnchors.add(anchor);
+                    } else {
+                        requestedAnchors.remove(anchor);
+                    }
+                } finally { lock.unlock(); }
+            } catch (RuntimeException failure) {
+                lock.lock();
+                try {
+                    for (int pending=requestIndex;pending<missing.size();pending++) {
+                        ChunkPos unsent=missing.get(pending);
+                        requestedAnchors.remove(unsent);
+                        submittingAnchors.remove(unsent);
+                    }
+                } finally { lock.unlock(); }
+                requesterCallsFinished(missing.size() - requestIndex);
+                barrier.ready.completeExceptionally(failure);
+                return;
+            }
+            requesterCallsFinished(1);
+        }
+        if (!barrier.ready.isDone()) scheduleRetry(barrier);
+    }
+
+    private void requesterCallsFinished(int count) {
+        if (count == 0) return;
+        lock.lock();
+        try {
+            if (count < 0 || activeRequesterCalls < count) {
+                throw new IllegalStateException("Active dependency requester count underflow");
+            }
+            activeRequesterCalls -= count;
+            quiescent.signalAll();
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    private void refresh(TargetBarrier barrier){
+        if(barrier.ready.isDone())return;
+        for(ChunkPos anchor:barrier.expected)if(!journal.isAnchorCompleted(worldKey,anchor))return;
+        barrier.ready.complete(null);
+    }
+    private void refreshDependents(ChunkPos completedAnchor) {
+        Set<TargetBarrier> dependents = barriersByAnchor.get(completedAnchor);
+        if (dependents == null || dependents.isEmpty()) return;
+        // Completing a future can synchronously unregister its barrier; iterate a stable snapshot.
+        for (TargetBarrier barrier : List.copyOf(dependents)) refresh(barrier);
+    }
+
+    private void unregisterBarrier(TargetBarrier barrier) {
+        if (!targets.remove(barrier.target, barrier)) return;
+        for (ChunkPos anchor : barrier.expected) {
+            Set<TargetBarrier> dependents = barriersByAnchor.get(anchor);
+            if (dependents == null) continue;
+            dependents.remove(barrier);
+            if (dependents.isEmpty()) barriersByAnchor.remove(anchor);
+        }
+    }
+
+    @FunctionalInterface
+    public interface AnchorRequester {
+        boolean request(ChunkPos anchor);
+
+        /**
+         * True while PNX still owns an accepted generation request for this anchor. The default
+         * preserves conservative behavior for requesters that cannot observe their queue state.
+         */
+        default boolean isInFlight(ChunkPos anchor) { return true; }
+
+        /** True only when the requester can reliably inspect its external generation queue. */
+        default boolean canObserveInFlight() { return false; }
+    }
+
+    private final class TargetBarrier{
+        final ChunkPos target;
+        final java.util.concurrent.atomic.AtomicBoolean firstRetryDiagnostic = new java.util.concurrent.atomic.AtomicBoolean();
+        final Set<ChunkPos> expected;final int maxReachX,maxReachZ;
+        final CompletableFuture<Void> ready=new CompletableFuture<>();
+        boolean retryScheduled;
+        TargetBarrier(ChunkPos target,Set<ChunkPos> expected,int maxReachX,int maxReachZ){this.target=target;this.expected=expected;this.maxReachX=maxReachX;this.maxReachZ=maxReachZ;}
+    }
+
+    public final class AnchorSession implements AutoCloseable{
+        private final ChunkPos anchor;private int inFlight;private long nextPlacementOrdinal;private boolean populationFinished;private boolean completed;private boolean failed;
+        private AnchorSession(ChunkPos anchor){this.anchor=anchor;}
+        public ChunkPos anchor(){return anchor;}
+        public PlacementTicket beginPlacement(){
+            lock.lock();try{
+                CrossChunkDependencyScheduler.this.ensureOpen();
+                ensureOpen();
+                if(populationFinished)throw new IllegalStateException("Population already marked finished");
+                if(nextPlacementOrdinal==Long.MAX_VALUE)throw new IllegalStateException("Per-anchor placement ordinal exhausted");
+                long ordinal=nextPlacementOrdinal;
+                nextPlacementOrdinal=Math.incrementExact(nextPlacementOrdinal);
+                inFlight++;
+                activeTickets++;
+                return new PlacementTicket(this, ordinal);
+            }finally{lock.unlock();}
+        }
+        /** Called only after Terra PopulateStage has finished selecting/running all features for this anchor. */
+        public void finishPopulation() throws IOException{
+            lock.lock();try{ensureOpen();populationFinished=true;tryComplete();}finally{lock.unlock();}
+        }
+        private void ticketFinished(){
+            lock.lock();
+            try {
+                if (inFlight <= 0) throw new IllegalStateException("Placement ticket underflow");
+                inFlight--;
+                tryComplete();
+            } catch (IOException failure) {
+                failed = true;
+                sessions.remove(anchor, this);
+                requestedAnchors.remove(anchor);
+                submittingAnchors.remove(anchor);
+                quiescent.signalAll();
+                throw new JournalCommitException(failure);
+            } finally {
+                lock.unlock();
+            }
+        }
+        private void tryComplete() throws IOException{
+            if(populationFinished&&inFlight==0&&!completed&&!failed){
+                journal.appendAnchorCompleted(worldKey,anchor);
+                completed=true;
+                sessions.remove(anchor, this);
+                refreshDependents(anchor);
+                quiescent.signalAll();
+            }
+        }
+        private void ensureOpen(){if(completed||failed||sessions.get(anchor)!=this)throw new IllegalStateException("Anchor session is not active");}
+        @Override public void close(){
+            lock.lock();
+            try {
+                if(!completed){
+                    failed=true;
+                    sessions.remove(anchor, this);
+                    requestedAnchors.remove(anchor);
+                    submittingAnchors.remove(anchor);
+                    quiescent.signalAll();
+                }
+            } finally {
+                lock.unlock();
+            }
+        }
+    }
+
+    public final class PlacementTicket implements AutoCloseable{
+        private final AnchorSession session;private final long ordinal;private boolean finished;
+        private PlacementTicket(AnchorSession session, long ordinal){this.session=session;this.ordinal=ordinal;}
+        /** Deterministic per-anchor root-placement ordinal, replayed from zero with the anchor. */
+        public long ordinal(){return ordinal;}
+        /** WAL append is fsynced before the ticket is released and before the anchor can complete. */
+        public synchronized long commit(PlacementRecord record) throws IOException{
+            if(finished)throw new IllegalStateException("Ticket already finished");
+            lock.lock();
+            try { session.ensureOpen(); } finally { lock.unlock(); }
+            if(!record.key().worldKey().equals(worldKey)||!record.key().anchor().equals(session.anchor))
+                throw new IllegalArgumentException("Placement key does not belong to this world/anchor session");
+            if(record.key().placementOrdinal()!=ordinal)
+                throw new IllegalArgumentException("Placement key ordinal does not match its ticket");
+            long sequence=journal.appendPlacement(record);
+            finished=true;
+            try { session.ticketFinished(); }
+            finally { ticketReleased(); }
+            return sequence;
+        }
+        public synchronized void abort(){
+            if(finished)return;
+            finished=true;
+            try { session.ticketFinished(); }
+            finally { ticketReleased(); }
+        }
+        @Override public void close(){abort();}
+    }
+
+    private void ticketReleased() {
+        lock.lock();
+        try {
+            if (activeTickets <= 0) throw new IllegalStateException("Active placement ticket underflow");
+            activeTickets--;
+            quiescent.signalAll();
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    private void ensureOpen() {
+        if (closed) throw new IllegalStateException("Cross-chunk dependency scheduler is closed");
+    }
+
+    /** Rejects new dependency work and cancels retries without invalidating active sessions/tickets. */
+    public void beginClose() {
+        List<TargetBarrier> pending;
+        lock.lock();
+        try {
+            if (closed) return;
+            closed = true;
+            for (ScheduledFuture<?> retry : scheduledRetries) retry.cancel(false);
+            scheduledRetries.clear();
+            retryExecutor.shutdownNow();
+            pending = List.copyOf(targets.values());
+        } finally {
+            lock.unlock();
+        }
+        IllegalStateException closing = new IllegalStateException("Cross-chunk dependency scheduler is closing");
+        for (TargetBarrier barrier : pending) {
+            if (!barrier.ready.isDone()) barrier.ready.completeExceptionally(closing);
+        }
+    }
+
+    @Override public void close() {
+        beginClose();
+        try {
+            if (!retryExecutor.awaitTermination(45, TimeUnit.SECONDS)) {
+                throw new IllegalStateException("Timed out stopping dependency retry executor");
+            }
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Interrupted while stopping dependency retry executor", interrupted);
+        }
+        long deadline = System.nanoTime() + CLOSE_TIMEOUT_NANOS;
+        while (true) {
+            List<ChunkPos> outstanding = null;
+            lock.lock();
+            try {
+                if (activeTickets == 0 && activeRequesterCalls == 0 && sessions.isEmpty()) {
+                    outstanding = List.copyOf(requestedAnchors);
+                } else {
+                    long remaining = deadline - System.nanoTime();
+                    if (remaining <= 0) {
+                        throw new IllegalStateException("Timed out draining dependency scheduler: activeTickets="
+                                + activeTickets + ", activeRequesterCalls=" + activeRequesterCalls
+                                + ", activeAnchorSessions=" + sessions.size());
+                    }
+                    try {
+                        quiescent.awaitNanos(Math.min(remaining, TimeUnit.MILLISECONDS.toNanos(25)));
+                    } catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                        throw new IllegalStateException("Interrupted while draining dependency scheduler", interrupted);
+                    }
+                }
+            } finally {
+                lock.unlock();
+            }
+            if (outstanding == null) continue;
+
+            boolean generationStillInFlight = false;
+            if (requester.canObserveInFlight()) {
+                for (ChunkPos anchor : outstanding) {
+                    try {
+                        if (requester.isInFlight(anchor)) {
+                            generationStillInFlight = true;
+                            break;
+                        }
+                    } catch (RuntimeException inspectionFailure) {
+                        generationStillInFlight = true;
+                        break;
+                    }
+                }
+            }
+            if (!generationStillInFlight) break;
+            long remaining = deadline - System.nanoTime();
+            if (remaining <= 0) {
+                throw new IllegalStateException("Timed out waiting for already-accepted PNX anchor requests to leave the generation queue");
+            }
+            try {
+                Thread.sleep(Math.min(25L, Math.max(1L, TimeUnit.NANOSECONDS.toMillis(remaining))));
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException("Interrupted while waiting for accepted PNX anchor requests", interrupted);
+            }
+        }
+
+        lock.lock();
+        try {
+            targets.clear();
+            barriersByAnchor.clear();
+            requestedAnchors.clear();
+            submittingAnchors.clear();
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    public static final class JournalCommitException extends RuntimeException{
+        private static final long serialVersionUID = 1L;
+        public JournalCommitException(IOException cause){super("Failed to durably complete anchor population",cause);}
+    }
+}

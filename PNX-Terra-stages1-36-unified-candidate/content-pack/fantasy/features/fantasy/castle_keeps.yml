@@ -1,0 +1,27 @@
+id: FANTASY_CASTLE_KEEPS
+type: FEATURE
+
+distributor:
+  type: PADDED_GRID
+  width: 640
+  padding: 96
+  salt: 48101
+
+locator:
+  type: AND
+  locators:
+    - type: SURFACE
+      range: &surface_range
+        min: ${meta.yml:ocean-level} + 3
+        max: $meta.yml:top-y
+    - type: ADJACENT_PATTERN
+      range: *surface_range
+      match-all: true
+      pattern:
+        type: MATCH_SOLID
+        offset: -1
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_castle_keep

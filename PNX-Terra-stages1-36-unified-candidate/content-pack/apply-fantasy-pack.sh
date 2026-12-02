@@ -1,0 +1,788 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+PACK="$ROOT/fantasy"
+TERRA_CONFIG=""
+while (($#)); do
+  case "$1" in
+    --terra-config) TERRA_CONFIG="${2:-}"; shift 2 ;;
+    *) echo "Unknown argument: $1" >&2; exit 2 ;;
+  esac
+done
+[[ -n "$TERRA_CONFIG" && -d "$TERRA_CONFIG" ]] || { echo "Usage: $0 --terra-config DIR" >&2; exit 2; }
+[[ -f "$TERRA_CONFIG/pack.yml" && -f "$TERRA_CONFIG/biomes/abstract/base.yml" && -f "$TERRA_CONFIG/customization.yml" ]] || {
+  echo "Target is not a TerraOverworldConfig checkout" >&2; exit 1;
+}
+
+# The floating-island feature references this custom metadata key. It is not
+# present in the pinned upstream pack, so define a bounded locator ceiling.
+python3 - "$TERRA_CONFIG/meta.yml" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+path = Path(sys.argv[1])
+if not path.is_file():
+    raise SystemExit(f"Terra meta.yml is missing: {path}")
+text = path.read_text(encoding="utf-8")
+key = "floating-island-max-y"
+matches = re.findall(rf"(?m)^{re.escape(key)}:\s*([^\s#]+)", text)
+if len(matches) > 1:
+    raise SystemExit(f"Duplicate Terra metadata key: {key}")
+if matches:
+    value = int(matches[0])
+    if value < 111:
+        raise SystemExit(f"{key} must be at least 111, got {value}")
+    # The island script reaches +9 Y above its anchor; keep the actual top <= 280.
+    if value > 271:
+        text = re.sub(rf"(?m)^({re.escape(key)}:\s*)[^\s#]+", rf"\g<1>271", text, count=1)
+        path.write_text(text, encoding="utf-8")
+        print("Clamped floating-island anchor ceiling to 271 (structure top <= 280)")
+else:
+    text = text.rstrip() + "\n\n# Anchor ceiling; floating-island script reaches +9 Y, so actual top is <= 280.\nfloating-island-max-y: 271\n"
+    path.write_text(text, encoding="utf-8")
+    print("Added floating-island-max-y: 271")
+PY
+
+FEATURE_FILES=(
+  ancient_cities.yml
+  ancient_sanctuaries.yml
+  castle_keeps.yml
+  crystal_clusters.yml
+  floating_islands.yml
+  homesteads.yml
+  lakes.yml
+  ruined_watchtowers.yml
+  underground_crypts.yml
+  underground_halls.yml
+  underground_catacombs.yml
+  villages.yml
+  water_bridges.yml
+)
+STRUCTURE_FILES=(
+  fantasy_ancient_city.tesf
+  fantasy_ancient_sanctuary.tesf
+  fantasy_castle_keep.tesf
+  fantasy_crystal_cluster.tesf
+  fantasy_floating_island.tesf
+  fantasy_homestead.tesf
+  fantasy_lake.tesf
+  fantasy_ruined_watchtower.tesf
+  fantasy_underground_crypt.tesf
+  fantasy_underground_hall.tesf
+  fantasy_underground_catacombs.tesf
+  fantasy_village.tesf
+  fantasy_water_bridge.tesf
+)
+for file in "${FEATURE_FILES[@]}"; do
+  [[ -s "$PACK/features/fantasy/$file" ]] || { echo "Missing fantasy feature source: $file" >&2; exit 1; }
+done
+for file in "${STRUCTURE_FILES[@]}"; do
+  [[ -s "$PACK/structures/fantasy/$file" ]] || { echo "Missing fantasy structure source: $file" >&2; exit 1; }
+done
+
+BIOME_FILES=(
+  crystal_highlands.yml
+  enchanted_grove.yml
+  ancient_highlands.yml
+  whispering_plains.yml
+  whispering_valleys.yml
+  crystal_highlands_mediterranean.yml
+  ancient_highlands_mediterranean.yml
+  enchanted_grove_subtropical.yml
+  fantasy_canyonlands.yml
+  fantasy_crystal_caves.yml
+  fantasy_moss_grotto.yml
+  fantasy_deepslate_abyss.yml
+)
+for file in "${BIOME_FILES[@]}"; do
+  [[ -s "$PACK/biomes/$file" ]] || { echo "Missing fantasy biome source: $file" >&2; exit 1; }
+done
+mkdir -p "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy" \
+  "$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy" \
+  "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy" \
+  "$TERRA_CONFIG/biomes/cave/fantasy"
+for file in crystal_highlands.yml enchanted_grove.yml ancient_highlands.yml whispering_plains.yml whispering_valleys.yml; do
+  install -m 0644 "$PACK/biomes/$file" "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/$file"
+done
+for file in crystal_highlands_mediterranean.yml ancient_highlands_mediterranean.yml fantasy_canyonlands.yml; do
+  install -m 0644 "$PACK/biomes/$file" "$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy/$file"
+done
+install -m 0644 "$PACK/biomes/enchanted_grove_subtropical.yml" \
+  "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml"
+install -m 0644 "$PACK/biomes/fantasy_crystal_caves.yml" \
+  "$TERRA_CONFIG/biomes/cave/fantasy/fantasy_crystal_caves.yml"
+install -m 0644 "$PACK/biomes/fantasy_moss_grotto.yml" \
+  "$TERRA_CONFIG/biomes/cave/fantasy/fantasy_moss_grotto.yml"
+install -m 0644 "$PACK/biomes/fantasy_deepslate_abyss.yml" \
+  "$TERRA_CONFIG/biomes/cave/fantasy/fantasy_deepslate_abyss.yml"
+
+# Register all fantasy cave variants in Terra's native LAND_CAVES extrusion.
+# Keep the upstream cellular sampler and cave-height interval unchanged.
+python3 - "$TERRA_CONFIG/biome-distribution/extrusions/add_cave_biomes.yml" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+path = Path(sys.argv[1])
+if not path.is_file():
+    raise SystemExit(f"Pinned Terra cave-biome extrusion is missing: {path}")
+text = path.read_text(encoding="utf-8")
+blocks = list(re.finditer(
+    r"(?ms)^  - type: REPLACE\n(?:(?!^  - type: REPLACE\n).)*?^    from: LAND_CAVES\n(?:(?!^  - type: REPLACE\n).)*?(?=^  - type: REPLACE\n|\Z)",
+    text,
+))
+if len(blocks) != 1:
+    raise SystemExit(f"Expected exactly one LAND_CAVES replacement, found {len(blocks)}")
+block = blocks[0].group(0)
+if not re.search(r"(?m)^      - SELF: 6$", block) or not re.search(r"(?m)^      - DRIPSTONE_CAVES: 1$", block):
+    raise SystemExit("Pinned LAND_CAVES distribution no longer matches the audited Terra baseline")
+for biome_id in ("FANTASY_CRYSTAL_CAVES", "FANTASY_MOSS_GROTTO", "FANTASY_DEEPSLATE_ABYSS"):
+    match = re.search(rf"(?m)^      - {re.escape(biome_id)}: (\d+)$", block)
+    if match:
+        if match.group(1) != "1":
+            raise SystemExit(f"Unexpected LAND_CAVES weight for {biome_id}: {match.group(1)}")
+        continue
+    anchor = "FANTASY_DEEPSLATE_ABYSS" if "FANTASY_DEEPSLATE_ABYSS" in block else (
+        "FANTASY_MOSS_GROTTO" if "FANTASY_MOSS_GROTTO" in block else
+        "FANTASY_CRYSTAL_CAVES" if "FANTASY_CRYSTAL_CAVES" in block else "DRIPSTONE_CAVES"
+    )
+    block, count = re.subn(
+        rf"(?m)^(      - {re.escape(anchor)}: 1\n)",
+        rf"\1      - {biome_id}: 1\n",
+        block,
+        count=1,
+    )
+    if count != 1:
+        raise SystemExit(f"Could not insert {biome_id} into LAND_CAVES distribution")
+text = text[:blocks[0].start()] + block + text[blocks[0].end():]
+path.write_text(text, encoding="utf-8")
+print("Three fantasy cave variants registered in the native LAND_CAVES cellular distribution")
+PY
+
+# Register biome colors and insert the fantasy biome choices into climate/elevation buckets.
+python3 - "$TERRA_CONFIG/biomes/colors.yml" "$TERRA_CONFIG/biome-distribution/stages/set_biomes_in_climates.yml" <<'PY'
+from pathlib import Path
+import re, sys
+colors_path, climates_path = map(Path, sys.argv[1:])
+colors = colors_path.read_text(encoding="utf-8")
+color_entries = {
+    "CRYSTAL_HIGHLANDS": "0x72b8c9",
+    "ENCHANTED_GROVE": "0x477a52",
+    "ANCIENT_HIGHLANDS": "0x8c8065",
+    "CRYSTAL_HIGHLANDS_MEDITERRANEAN": "0x79aeb9",
+    "ANCIENT_HIGHLANDS_MEDITERRANEAN": "0x96836a",
+    "ENCHANTED_GROVE_SUBTROPICAL": "0x3f895b",
+    "FANTASY_CRYSTAL_CAVES": "0x7454a8",
+    "FANTASY_CANYONLANDS": "0xb36f42",
+    "FANTASY_WHISPERING_PLAINS": "0x86a96f",
+    "FANTASY_WHISPERING_VALLEYS": "0x5f8f79",
+    "FANTASY_MOSS_GROTTO": "0x4e875b",
+    "FANTASY_DEEPSLATE_ABYSS": "0x403b59",
+}
+for key, value in color_entries.items():
+    if not re.search(rf"(?m)^{key}:\s*", colors):
+        colors = colors.rstrip() + f"\n\n{key}: {value}\n"
+colors_path.write_text(colors, encoding="utf-8")
+
+climates = climates_path.read_text(encoding="utf-8")
+def add_to_bucket(bucket, biome):
+    global climates
+    pattern = re.compile(rf"(?m)^(      {re.escape(bucket)}:\n)((?:        - [^\n]+\n)+)")
+    match = pattern.search(climates)
+    if not match:
+        raise SystemExit(f"Missing climate bucket: {bucket}")
+    if re.search(rf"(?m)^        - {re.escape(biome)}:", match.group(2)):
+        return
+    climates = climates[:match.end()] + f"        - {biome}: 1\n" + climates[match.end():]
+# Keep fantasy highlands available across the full temperate elevation band.
+for bucket in ("temperate-hot-highlands", "temperate-warm-highlands", "temperate-cold-highlands"):
+    add_to_bucket(bucket, "FANTASY_WHISPERING_VALLEYS")
+    add_to_bucket(bucket, "CRYSTAL_HIGHLANDS")
+    add_to_bucket(bucket, "ANCIENT_HIGHLANDS")
+# Mediterranean variants are selected in the dry temperate mountain bands.
+for bucket in ("temperate-hot-dry-highlands", "temperate-warm-dry-highlands"):
+    add_to_bucket(bucket, "CRYSTAL_HIGHLANDS_MEDITERRANEAN")
+    add_to_bucket(bucket, "ANCIENT_HIGHLANDS_MEDITERRANEAN")
+    add_to_bucket(bucket, "FANTASY_CANYONLANDS")
+
+# Open plains belong in Terra's explicit flat-elevation buckets. Groves
+# occupy the ordinary temperate lowland buckets and retain their forest profile.
+for bucket in ("temperate-hot-flat", "temperate-warm-flat", "temperate-cold-flat"):
+    add_to_bucket(bucket, "FANTASY_WHISPERING_PLAINS")
+for bucket in ("temperate-hot", "temperate-warm", "temperate-cold"):
+    add_to_bucket(bucket, "ENCHANTED_GROVE")
+for bucket in ("temperate-hot", "temperate-warm"):
+    add_to_bucket(bucket, "ENCHANTED_GROVE_SUBTROPICAL")
+
+climates_path.write_text(climates, encoding="utf-8")
+print("Fantasy biome distribution registered across oceanic, Mediterranean and subtropical temperate climate buckets")
+PY
+
+mkdir -p "$TERRA_CONFIG/features/fantasy" "$TERRA_CONFIG/structures/fantasy"
+for file in "${FEATURE_FILES[@]}"; do
+  install -m 0644 "$PACK/features/fantasy/$file" "$TERRA_CONFIG/features/fantasy/$file"
+done
+for file in "${STRUCTURE_FILES[@]}"; do
+  install -m 0644 "$PACK/structures/fantasy/$file" "$TERRA_CONFIG/structures/fantasy/$file"
+done
+
+# Verify every copied overlay asset byte-for-byte; existence checks alone can
+# silently accept stale files left by an earlier ConfigPack overlay.
+python3 - "$PACK" "$TERRA_CONFIG" <<'PY'
+from hashlib import sha256
+from pathlib import Path
+import sys
+
+source, target = map(Path, sys.argv[1:])
+biome_targets = {
+    "crystal_highlands.yml": "biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml",
+    "enchanted_grove.yml": "biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml",
+    "ancient_highlands.yml": "biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml",
+    "whispering_plains.yml": "biomes/land/temperate/oceanic/fantasy/whispering_plains.yml",
+    "whispering_valleys.yml": "biomes/land/temperate/oceanic/fantasy/whispering_valleys.yml",
+    "crystal_highlands_mediterranean.yml": "biomes/land/temperate/mediterranean/fantasy/crystal_highlands_mediterranean.yml",
+    "ancient_highlands_mediterranean.yml": "biomes/land/temperate/mediterranean/fantasy/ancient_highlands_mediterranean.yml",
+    "fantasy_canyonlands.yml": "biomes/land/temperate/mediterranean/fantasy/fantasy_canyonlands.yml",
+    "enchanted_grove_subtropical.yml": "biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml",
+    "fantasy_crystal_caves.yml": "biomes/cave/fantasy/fantasy_crystal_caves.yml",
+    "fantasy_moss_grotto.yml": "biomes/cave/fantasy/fantasy_moss_grotto.yml",
+    "fantasy_deepslate_abyss.yml": "biomes/cave/fantasy/fantasy_deepslate_abyss.yml",
+}
+
+feature_names = sorted(p.name for p in (source / "features/fantasy").glob("*.yml"))
+structure_names = sorted(p.name for p in (source / "structures/fantasy").glob("*.tesf"))
+if len(feature_names) != 13:
+    raise SystemExit(f"Expected thirteen fantasy feature definitions, found {len(feature_names)}")
+if len(structure_names) != 13:
+    raise SystemExit(f"Expected thirteen fantasy structure scripts, found {len(structure_names)}")
+pairs = [(source / "features/fantasy" / name, target / "features/fantasy" / name) for name in feature_names]
+pairs += [(source / "structures/fantasy" / name, target / "structures/fantasy" / name) for name in structure_names]
+pairs += [(source / "biomes" / name, target / destination) for name, destination in biome_targets.items()]
+for src, dst in pairs:
+    if not src.is_file() or not dst.is_file():
+        raise SystemExit(f"Overlay asset missing after migration: {src} -> {dst}")
+    if sha256(src.read_bytes()).digest() != sha256(dst.read_bytes()).digest():
+        raise SystemExit(f"Stale or modified overlay asset in migrated ConfigPack: {dst}")
+print(f"Verified byte-identical installation of {len(pairs)} fantasy feature, structure and biome assets")
+PY
+
+# R5 continental rebalance + R4 terrain parameters for Terra 6.6.1.
+# The pinned TerraOverworldConfig baseline uses continental-scale=2 and
+# continental-offset=0.15. Scale controls continent size, not land ratio;
+# offset controls land ratio (land% ~= 50 * (offset + 1)). Keep large,
+# coherent continents and bias the target toward roughly 67.5% land.
+# This is a config correction, not a runtime-certified land/ocean percentage.
+python3 - "$TERRA_CONFIG/customization.yml" "$TERRA_CONFIG/R5-OVERLAY-APPLIED.txt" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+path = Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+values = {
+    "terrain-base-y-level": "65",
+    "terrain-height": "230",
+    "terrain-ocean-base-y-level": "60",
+    "terrain-ocean-depth": "100",
+    "continental-offset": "0.35",
+    "continental-spread": "1",
+    "continental-scale": "2",
+    "elevation-scale": "1.05",
+    "flatness-scale": "1.05",
+    "flatness-percent": "0.26",
+    "flatness-blend": "0.35",
+    "flatness-factor": "0.95",
+    "temperature-scale": "1.01",
+    "temperature-min": "-1.04",
+    "temperature-max": "1.025",
+    "temperature-altitude-lapse-rate": "0.8",
+    "temperature-altitude-lapse-start": "0.2",
+    "ocean-shallow-threshold": "-0.15",
+    "ocean-deep-threshold": "-0.8",
+    "spot-spread": "2150",
+    "large-spot-spawn-radius-offset": "4000",
+    "large-spot-spread": "4150",
+}
+for key, value in values.items():
+    pattern = re.compile(rf"(?m)^({re.escape(key)}:[ \t]*)[^\r\n]*(.*)$")
+    text, count = pattern.subn(lambda m: m.group(1) + value + m.group(2), text, count=1)
+    if count != 1:
+        raise SystemExit(f"R5 overlay expected exactly one customization key: {key}")
+path.write_text(text, encoding="utf-8")
+Path(sys.argv[2]).write_text(
+    "R5 continental rebalance + R4 terrain tuning applied to Terra 6.6.1 checkout.\n"
+    + "\n".join(f"{k}: {v}" for k, v in values.items()) + "\n",
+    encoding="utf-8",
+)
+print(f"R5 continental rebalance and terrain overlay applied: {len(values)} settings")
+PY
+
+# Guard against the former ocean-heavy R4 continental settings being reintroduced.
+python3 - "$TERRA_CONFIG/customization.yml" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+text = Path(sys.argv[1]).read_text(encoding="utf-8")
+expected = {"continental-scale": "2", "continental-offset": "0.35"}
+for key, value in expected.items():
+    matches = re.findall(rf"(?m)^{re.escape(key)}:\s*([^#\r\n]+)", text)
+    if len(matches) != 1 or matches[0].strip() != value:
+        raise SystemExit(f"Continental rebalance invariant failed: {key} expected {value}, got {matches}")
+print("Continental rebalance invariants verified")
+PY
+
+python3 - "$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy" "$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy" "$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy" "$TERRA_CONFIG/biomes/cave/fantasy" "$TERRA_CONFIG/biomes/abstract/base.yml" "$TERRA_CONFIG/biomes/land" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+oceanic_root, mediterranean_root, subtropical_root, cave_root, base_path, land_root = map(Path, sys.argv[1:])
+
+def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines(keepends=True)
+    # Some pinned upstream biome YAML files have no trailing newline. Add a
+    # line boundary before appending new stages, or the first feature becomes
+    # part of the preceding scalar instead of a sibling list item.
+    if lines and not lines[-1].endswith(("\n", "\r")):
+        lines[-1] += "\n"
+    stage_index = next(
+        (i for i, line in enumerate(lines) if line.rstrip("\r\n") == f"  {stage}:"),
+        None,
+    )
+    if stage_index is not None:
+        end = stage_index + 1
+        while end < len(lines):
+            line = lines[end]
+            if re.match(r"^  [A-Za-z0-9_-]+:\s*(?:#.*)?(?:\r?\n)?$", line):
+                break
+            end += 1
+        existing = {
+            match.group(1)
+            for line in lines[stage_index + 1:end]
+            if (match := re.match(r"^    - ([A-Z0-9_]+)(?:\s+#.*)?\s*(?:\r?\n)?$", line))
+        }
+        missing = [feature for feature in feature_ids if feature not in existing]
+        insertion = end
+        while insertion > stage_index + 1 and not lines[insertion - 1].strip():
+            insertion -= 1
+        lines[insertion:insertion] = [f"    - {feature}\n" for feature in missing]
+    else:
+        features_index = next(
+            (i for i, line in enumerate(lines) if line.rstrip("\r\n") == "features:"),
+            None,
+        )
+        if features_index is None:
+            lines.extend(["\n", "features:\n", f"  {stage}:\n"])
+            lines.extend(f"    - {feature}\n" for feature in feature_ids)
+        else:
+            end = features_index + 1
+            while end < len(lines):
+                line = lines[end]
+                if line.strip() and not line[0].isspace() and not line.lstrip().startswith("#"):
+                    break
+                end += 1
+            lines[end:end] = [f"  {stage}:\n"]
+            lines[end + 1:end + 1] = [f"    - {feature}\n" for feature in feature_ids]
+    # Do not turn whitespace-only blank lines into added trailing-whitespace
+    # lines when inserting features into upstream files.
+    lines = [
+        ("\r\n" if line.endswith("\r\n") else "\n" if line.endswith("\n") else "")
+        if not line.strip() else line
+        for line in lines
+    ]
+    path.write_text("".join(lines), encoding="utf-8")
+
+assignments = {
+    "crystal_highlands.yml": {
+        "preprocessors": ["TRAVERTINE_WATER"],
+        "postprocessors": ["TRAVERTINE_WATERFALLS"],
+        "landforms": ["FANTASY_FLOATING_ISLANDS", "FANTASY_CRYSTAL_CLUSTERS"],
+        "structures": [
+            "FANTASY_RUINED_WATCHTOWERS",
+            "FANTASY_CASTLE_KEEPS",
+            "FANTASY_ANCIENT_SANCTUARIES",
+            "FANTASY_WATER_BRIDGES",
+        ],
+    },
+    "ancient_highlands.yml": {
+        "preprocessors": ["TRAVERTINE_WATER"],
+        "postprocessors": ["TRAVERTINE_WATERFALLS"],
+        "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
+        "structures": [
+            "FANTASY_ANCIENT_CITIES",
+            "FANTASY_RUINED_WATCHTOWERS",
+            "FANTASY_CASTLE_KEEPS",
+            "FANTASY_ANCIENT_SANCTUARIES",
+            "FANTASY_WATER_BRIDGES",
+        ],
+    },
+    "whispering_valleys.yml": {
+        "preprocessors": ["TRAVERTINE_WATER"],
+        "postprocessors": ["TRAVERTINE_WATERFALLS"],
+        "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
+        "flora": ["TALL_GRASS", "WHITE_FLOWER_COVER", "BUSH"],
+        "structures": ["FANTASY_LAKES", "FANTASY_VILLAGES", "FANTASY_WATER_BRIDGES", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_ANCIENT_SANCTUARIES"],
+    },
+    "whispering_plains.yml": {
+        "flora": ["TALL_GRASS", "WHITE_FLOWER_COVER", "BUSH"],
+        "structures": ["FANTASY_LAKES", "FANTASY_VILLAGES", "FANTASY_HOMESTEADS", "FANTASY_WATER_BRIDGES"],
+    },
+    "enchanted_grove.yml": {
+        "structures": [
+            "FANTASY_LAKES",
+            "FANTASY_VILLAGES",
+            "FANTASY_HOMESTEADS",
+            "FANTASY_RUINED_WATCHTOWERS",
+            "FANTASY_UNDERGROUND_CRYPTS",
+            "FANTASY_UNDERGROUND_HALLS",
+            "FANTASY_WATER_BRIDGES",
+        ],
+    },
+    "crystal_highlands_mediterranean.yml": {
+        "preprocessors": ["TRAVERTINE_WATER"],
+        "postprocessors": ["TRAVERTINE_WATERFALLS"],
+        "landforms": ["FANTASY_FLOATING_ISLANDS", "FANTASY_CRYSTAL_CLUSTERS"],
+        "structures": ["FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS", "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES"],
+    },
+    "ancient_highlands_mediterranean.yml": {
+        "preprocessors": ["TRAVERTINE_WATER"],
+        "postprocessors": ["TRAVERTINE_WATERFALLS"],
+        "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
+        "structures": ["FANTASY_ANCIENT_CITIES", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS", "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES"],
+    },
+    "enchanted_grove_subtropical.yml": {
+        "structures": ["FANTASY_VILLAGES", "FANTASY_HOMESTEADS", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_WATER_BRIDGES"],
+    },
+    "fantasy_canyonlands.yml": {
+        "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
+        "structures": ["FANTASY_LAKES", "FANTASY_ANCIENT_CITIES", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_WATER_BRIDGES"],
+    },
+    "fantasy_crystal_caves.yml": {
+        "preprocessors": ["LUSH_CAVE_WATER_POOLS"],
+        "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
+        "flora": ["CAVE_GLOW_LICHEN", "CAVE_SPORE_BLOSSOMS", "CAVE_GLOW_BERRIES", "SMALL_DRIPLEAF_CAVES", "BIG_DRIPLEAF_CAVES"],
+        "structures": ["FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_UNDERGROUND_CATACOMBS"],
+    },
+}
+biome_roots = {
+    "crystal_highlands.yml": oceanic_root,
+    "ancient_highlands.yml": oceanic_root,
+    "enchanted_grove.yml": oceanic_root,
+    "whispering_plains.yml": oceanic_root,
+    "whispering_valleys.yml": oceanic_root,
+    "crystal_highlands_mediterranean.yml": mediterranean_root,
+    "ancient_highlands_mediterranean.yml": mediterranean_root,
+    "enchanted_grove_subtropical.yml": subtropical_root,
+    "fantasy_canyonlands.yml": mediterranean_root,
+    "fantasy_crystal_caves.yml": cave_root,
+}
+for filename, stages in assignments.items():
+    path = biome_roots[filename] / filename
+    if not path.is_file():
+        raise SystemExit(f"Fantasy biome source missing: {path}")
+    for stage, feature_ids in stages.items():
+        add_feature_list(path, stage, feature_ids)
+    print(f"Biome-specific fantasy features wired: {filename}")
+
+# Make medieval discoveries available in every non-abstract surface-land biome,
+# not only the new temperate fantasy variants. Each feature keeps its own
+# deterministic PADDED_GRID spacing and locator suitability rules.
+# Cave-only landmarks are intentionally excluded from this surface list.
+worldwide_land_landforms = ["FANTASY_FLOATING_ISLANDS"]
+worldwide_land_structures = [
+    "FANTASY_RUINED_WATCHTOWERS",
+    "FANTASY_CASTLE_KEEPS",
+    "FANTASY_ANCIENT_SANCTUARIES",
+    "FANTASY_VILLAGES",
+    "FANTASY_HOMESTEADS",
+    "FANTASY_ANCIENT_CITIES",
+    "FANTASY_LAKES",
+    "FANTASY_WATER_BRIDGES",
+]
+worldwide_biome_count = 0
+for path in sorted(land_root.rglob("*.yml")):
+    text = path.read_text(encoding="utf-8")
+    if not re.search(r"(?m)^type:\s*BIOME\s*$", text):
+        continue
+    if re.search(r"(?m)^abstract:\s*true\s*$", text):
+        continue
+    add_feature_list(path, "landforms", worldwide_land_landforms)
+    add_feature_list(path, "structures", worldwide_land_structures)
+    worldwide_biome_count += 1
+if worldwide_biome_count < 100:
+    raise SystemExit(f"Expected broad surface-land coverage, found only {worldwide_biome_count} biome files")
+print(f"Worldwide medieval discovery features wired into {worldwide_biome_count} surface-land biomes")
+base_text = base_path.read_text(encoding="utf-8")
+for feature in (
+    "FANTASY_RUINED_WATCHTOWERS", "FANTASY_CASTLE_KEEPS",
+    "FANTASY_HOMESTEADS", "FANTASY_VILLAGES", "FANTASY_LAKES", "FANTASY_UNDERGROUND_CRYPTS",
+    "FANTASY_ANCIENT_SANCTUARIES", "FANTASY_WATER_BRIDGES",
+    "FANTASY_UNDERGROUND_HALLS", "FANTASY_UNDERGROUND_CATACOMBS", "FANTASY_ANCIENT_CITIES", "FANTASY_FLOATING_ISLANDS",
+    "FANTASY_CRYSTAL_CLUSTERS",
+):
+    if re.search(rf"(?m)^    - {re.escape(feature)}$", base_text):
+        raise SystemExit(f"Global BASE feature leak detected: {feature}")
+print("Fantasy features are biome-scoped; BASE remains free of global fantasy placement")
+PY
+
+# Fail closed if the overlay is incomplete or a feature root is not active.
+for file in "${FEATURE_FILES[@]}"; do
+  [[ -s "$TERRA_CONFIG/features/fantasy/$file" ]] || { echo "Fantasy feature copy missing: $file" >&2; exit 1; }
+done
+for file in "${STRUCTURE_FILES[@]}"; do
+  [[ -s "$TERRA_CONFIG/structures/fantasy/$file" ]] || { echo "Fantasy structure copy missing: $file" >&2; exit 1; }
+done
+# Terrain inheritance is part of the feature contract: fail closed if the
+# pinned ConfigPack revision no longer contains the abstract terrain profiles.
+grep -Fq -- "id: EQ_MOUNTAINS" "$TERRA_CONFIG/biomes/abstract/terrain/land/legacy/eq_mountains.yml" || {
+  echo "Required EQ_MOUNTAINS terrain profile is missing" >&2; exit 1;
+}
+grep -Fq -- "id: EQ_MULTI_TERRACED_LAND" "$TERRA_CONFIG/biomes/abstract/terrain/land/eq_multi_terraced_land.yml" || {
+  echo "Required EQ_MULTI_TERRACED_LAND terrain profile is missing" >&2; exit 1;
+}
+grep -Fq -- "id: EQ_ROCKY" "$TERRA_CONFIG/biomes/abstract/terrain/land/eq_rocky.yml" || {
+  echo "Required EQ_ROCKY terrain profile is missing" >&2; exit 1;
+}
+grep -Fq -- "id: EQ_ROCKY_BUTTES" "$TERRA_CONFIG/biomes/abstract/terrain/land/eq_rocky_buttes.yml" || {
+  echo "Required EQ_ROCKY_BUTTES canyonlands terrain profile is missing" >&2; exit 1;
+}
+grep -Fq -- "id: EQ_ERODED_MOUNTAINS" "$TERRA_CONFIG/biomes/abstract/terrain/land/legacy/eq_eroded_mountains.yml" || {
+  echo "Required EQ_ERODED_MOUNTAINS valley terrain profile is missing" >&2; exit 1;
+}
+grep -Fq -- "id: EQ_FLAT_BUMPY" "$TERRA_CONFIG/biomes/abstract/terrain/land/legacy/eq_flat_bumpy.yml" || {
+  echo "Required EQ_FLAT_BUMPY plains terrain profile is missing" >&2; exit 1;
+}
+grep -Fq -- "- UNDERGROUND_WATER_LAKES" "$TERRA_CONFIG/biomes/abstract/base.yml" || {
+  echo "Base underground water lake preprocessor is missing" >&2; exit 1;
+}
+grep -Fq -- "- UNDERGROUND_WATER_STREAMS" "$TERRA_CONFIG/biomes/abstract/base.yml" || {
+  echo "Base underground water stream preprocessor is missing" >&2; exit 1;
+}
+# Validate the dedicated fantasy cave biome against the pinned native cave pipeline.
+CAVE_BIOME="$TERRA_CONFIG/biomes/cave/fantasy/fantasy_crystal_caves.yml"
+CAVE_EXTRUSION="$TERRA_CONFIG/biome-distribution/extrusions/add_cave_biomes.yml"
+[[ -s "$CAVE_BIOME" && -s "$CAVE_EXTRUSION" ]] || {
+  echo "Fantasy crystal cave biome or native cave extrusion is missing" >&2; exit 1;
+}
+grep -Fq -- "id: FANTASY_CRYSTAL_CAVES" "$CAVE_BIOME" || {
+  echo "Fantasy crystal cave biome ID is missing" >&2; exit 1;
+}
+grep -Fq -- "  - CAVE" "$CAVE_BIOME" || {
+  echo "Fantasy crystal cave biome must inherit Terra CAVE" >&2; exit 1;
+}
+grep -Fq -- "  - BASE" "$CAVE_BIOME" || {
+  echo "Fantasy crystal cave biome must inherit Terra BASE hydrology" >&2; exit 1;
+}
+grep -Fq -- "- FANTASY_CRYSTAL_CAVES: 1" "$CAVE_EXTRUSION" || {
+  echo "Fantasy crystal caves are not reachable from LAND_CAVES distribution" >&2; exit 1;
+}
+grep -Fq -- "- FANTASY_CRYSTAL_CLUSTERS" "$CAVE_BIOME" || {
+  echo "Fantasy crystal cave biome has no crystal cluster feature" >&2; exit 1;
+}
+grep -Fq -- "- FANTASY_UNDERGROUND_CRYPTS" "$CAVE_BIOME" || {
+  echo "Fantasy crystal cave biome has no crypt feature" >&2; exit 1;
+}
+grep -Fq -- "- FANTASY_UNDERGROUND_HALLS" "$CAVE_BIOME" || {
+  echo "Fantasy crystal cave biome has no underground hall feature" >&2; exit 1;
+}
+grep -Fq -- "- FANTASY_UNDERGROUND_CATACOMBS" "$CAVE_BIOME" || {
+  echo "Fantasy crystal cave biome has no catacomb feature" >&2; exit 1;
+}
+MOSS_GROTTO="$TERRA_CONFIG/biomes/cave/fantasy/fantasy_moss_grotto.yml"
+DEEPSLATE_ABYSS="$TERRA_CONFIG/biomes/cave/fantasy/fantasy_deepslate_abyss.yml"
+for cave_variant in "$MOSS_GROTTO" "$DEEPSLATE_ABYSS"; do
+  [[ -s "$cave_variant" ]] || { echo "Fantasy cave variant is missing: $cave_variant" >&2; exit 1; }
+  grep -Fq -- "- CAVE" "$cave_variant" || { echo "Fantasy cave variant must inherit CAVE: $cave_variant" >&2; exit 1; }
+  grep -Fq -- "- BASE" "$cave_variant" || { echo "Fantasy cave variant must inherit BASE: $cave_variant" >&2; exit 1; }
+done
+for cave_id in FANTASY_CRYSTAL_CAVES FANTASY_MOSS_GROTTO FANTASY_DEEPSLATE_ABYSS; do
+  grep -Fq -- "- $cave_id: 1" "$CAVE_EXTRUSION" || {
+    echo "Fantasy cave variant is not registered in LAND_CAVES: $cave_id" >&2; exit 1;
+  }
+done
+for feature in LUSH_CAVE_WATER_POOLS GREAT_AZALEA_TREES MOSS_CARPET CAVE_GLOW_BERRIES CAVE_SPORE_BLOSSOMS; do
+  grep -Fq -- "- $feature" "$MOSS_GROTTO" || {
+    echo "Fantasy moss grotto is missing native lush-cave feature $feature" >&2; exit 1;
+  }
+done
+for feature in FOSSILS TRIAL_RUIN_REMNANTS FANTASY_CRYSTAL_CLUSTERS FANTASY_UNDERGROUND_CATACOMBS; do
+  grep -Fq -- "- $feature" "$DEEPSLATE_ABYSS" || {
+    echo "Fantasy deepslate abyss is missing ancient-cave feature $feature" >&2; exit 1;
+  }
+done
+# Underground landmark locators must select a solid cave ceiling with open air below.
+# This prevents random solid terrain positions from being treated as cave anchors.
+CRYPT_FEATURE="$TERRA_CONFIG/features/fantasy/underground_crypts.yml"
+HALL_FEATURE="$TERRA_CONFIG/features/fantasy/underground_halls.yml"
+CATACOMB_FEATURE="$TERRA_CONFIG/features/fantasy/underground_catacombs.yml"
+for cave_feature in "$CRYPT_FEATURE" "$HALL_FEATURE" "$CATACOMB_FEATURE"; do
+  [[ -s "$cave_feature" ]] || {
+    echo "Underground landmark feature is missing: $cave_feature" >&2; exit 1;
+  }
+  grep -Fq -- "type: MATCH_SOLID" "$cave_feature" || {
+    echo "Underground landmark has no solid ceiling anchor: $cave_feature" >&2; exit 1;
+  }
+  grep -Fq -- "type: MATCH_AIR" "$cave_feature" || {
+    echo "Underground landmark has no open-cave clearance check: $cave_feature" >&2; exit 1;
+  }
+  grep -Fq -- "offset: -1" "$cave_feature" || {
+    echo "Underground landmark must require air below its ceiling anchor: $cave_feature" >&2; exit 1;
+  }
+  grep -Fq -- "amount: 12" "$cave_feature" || {
+    echo "Underground landmark must sample twelve vertical candidates: $cave_feature" >&2; exit 1;
+  }
+done
+
+require_locator_offset() {
+  local feature="$1" pattern_type="$2" offset="$3"
+  awk -v wanted_type="$pattern_type" -v wanted_offset="$offset" '
+    $0 ~ "type: " wanted_type "$" {
+      if (getline && $0 ~ "offset: " wanted_offset "$") found=1
+    }
+    END { exit(found ? 0 : 1) }
+  ' "$feature" || {
+    echo "Underground locator $feature is missing $pattern_type at offset $offset" >&2
+    exit 1
+  }
+}
+# Match the entire vertical chamber footprint: air clearance, then the intended floor.
+for offset in -1 -2 -3 -4 -5; do require_locator_offset "$CRYPT_FEATURE" MATCH_AIR "$offset"; done
+require_locator_offset "$CRYPT_FEATURE" MATCH_SOLID -6
+for offset in -1 -2 -3 -4; do require_locator_offset "$HALL_FEATURE" MATCH_AIR "$offset"; done
+require_locator_offset "$HALL_FEATURE" MATCH_SOLID -5
+for offset in -1 -2 -3 -4 -5 -6; do require_locator_offset "$CATACOMB_FEATURE" MATCH_AIR "$offset"; done
+require_locator_offset "$CATACOMB_FEATURE" MATCH_SOLID -7
+
+# Validate the pinned lush-cave flora and water-pool feature dependencies.
+for feature_file in \
+  "$TERRA_CONFIG/features/geological/lush_cave_water_pools.yml" \
+  "$TERRA_CONFIG/features/vegetation/cave_glow_lichen.yml" \
+  "$TERRA_CONFIG/features/vegetation/cave_spore_blossoms.yml" \
+  "$TERRA_CONFIG/features/vegetation/vines/cave_glow_berries.yml" \
+  "$TERRA_CONFIG/features/vegetation/dripleaf/small_dripleaf_caves.yml" \
+  "$TERRA_CONFIG/features/vegetation/dripleaf/big_dripleaf_caves.yml"; do
+  [[ -s "$feature_file" ]] || {
+    echo "Required pinned cave feature is missing: $feature_file" >&2; exit 1;
+  }
+done
+for feature in LUSH_CAVE_WATER_POOLS CAVE_GLOW_LICHEN CAVE_SPORE_BLOSSOMS CAVE_GLOW_BERRIES SMALL_DRIPLEAF_CAVES BIG_DRIPLEAF_CAVES; do
+  grep -Fq -- "- $feature" "$CAVE_BIOME" || {
+    echo "Missing native cave feature $feature in fantasy crystal cave biome" >&2; exit 1;
+  }
+done
+if grep -Fq -- "  - LAND_CAVES" "$CAVE_BIOME"; then
+  echo "Fantasy cave biome must not recursively opt into LAND_CAVES replacement" >&2; exit 1;
+fi
+# Verify the upstream river replacement stage still consumes USE_RIVER tags.
+RIVER_STAGE="$TERRA_CONFIG/biome-distribution/stages/add_rivers.yml"
+[[ -s "$RIVER_STAGE" ]] || { echo "Pinned Terra add_rivers stage is missing" >&2; exit 1; }
+grep -Fq -- "default-from: USE_RIVER" "$RIVER_STAGE" || {
+  echo "Pinned Terra river stage no longer maps USE_RIVER" >&2; exit 1;
+}
+grep -Fq -- "- RIVER: 1" "$RIVER_STAGE" || {
+  echo "Pinned Terra river stage no longer provides the generic river fallback" >&2; exit 1;
+}
+
+# These pinned upstream features form a two-stage spring/waterfall pipeline:
+# calcite cliff surfaces are hydrated during preprocessing, then adjacent
+# water/air cliff faces are decorated as flowing waterfall structures.
+[[ -s "$TERRA_CONFIG/features/geological/travertine/travertine_water.yml" ]] || {
+  echo "Pinned TRAVERTINE_WATER feature is missing" >&2; exit 1;
+}
+[[ -s "$TERRA_CONFIG/features/geological/travertine/travertine_waterfalls.yml" ]] || {
+  echo "Pinned TRAVERTINE_WATERFALLS feature is missing" >&2; exit 1;
+}
+
+CRYSTAL_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml"
+ANCIENT_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml"
+GROVE_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml"
+VALLEYS_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/whispering_valleys.yml"
+PLAINS_BIOME="$TERRA_CONFIG/biomes/land/temperate/oceanic/fantasy/whispering_plains.yml"
+CRYSTAL_MED_BIOME="$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy/crystal_highlands_mediterranean.yml"
+ANCIENT_MED_BIOME="$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy/ancient_highlands_mediterranean.yml"
+GROVE_SUBTROPICAL_BIOME="$TERRA_CONFIG/biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml"
+CANYONLANDS_BIOME="$TERRA_CONFIG/biomes/land/temperate/mediterranean/fantasy/fantasy_canyonlands.yml"
+for feature in FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES; do
+  grep -Fq -- "- $feature" "$CRYSTAL_BIOME" || { echo "Missing $feature in Crystal Highlands" >&2; exit 1; }
+done
+for feature in FANTASY_ANCIENT_CITIES FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES; do
+  grep -Fq -- "- $feature" "$ANCIENT_BIOME" || { echo "Missing $feature in Ancient Highlands" >&2; exit 1; }
+done
+for feature in FANTASY_LAKES FANTASY_VILLAGES FANTASY_WATER_BRIDGES FANTASY_RUINED_WATCHTOWERS FANTASY_ANCIENT_SANCTUARIES FANTASY_CRYSTAL_CLUSTERS; do
+  grep -Fq -- "- $feature" "$VALLEYS_BIOME" || { echo "Missing $feature in Whispering Valleys" >&2; exit 1; }
+done
+grep -Fq -- "- TRAVERTINE_WATER" "$VALLEYS_BIOME" || { echo "Missing valley waterfall water preprocessor" >&2; exit 1; }
+grep -Fq -- "- TRAVERTINE_WATERFALLS" "$VALLEYS_BIOME" || { echo "Missing valley waterfall postprocessor" >&2; exit 1; }
+for feature in FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_WATER_BRIDGES; do
+  grep -Fq -- "- $feature" "$PLAINS_BIOME" || { echo "Missing $feature in Whispering Plains" >&2; exit 1; }
+done
+for feature in FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES; do
+  grep -Fq -- "- $feature" "$GROVE_BIOME" || { echo "Missing $feature in Enchanted Grove" >&2; exit 1; }
+done
+for feature in FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES; do
+  grep -Fq -- "- $feature" "$CRYSTAL_MED_BIOME" || { echo "Missing $feature in Mediterranean Crystal Highlands" >&2; exit 1; }
+done
+for feature in FANTASY_ANCIENT_CITIES FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES; do
+  grep -Fq -- "- $feature" "$ANCIENT_MED_BIOME" || { echo "Missing $feature in Mediterranean Ancient Highlands" >&2; exit 1; }
+done
+for feature in FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES; do
+  grep -Fq -- "- $feature" "$GROVE_SUBTROPICAL_BIOME" || { echo "Missing $feature in Subtropical Enchanted Grove" >&2; exit 1; }
+done
+for feature in FANTASY_LAKES FANTASY_ANCIENT_CITIES FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_WATER_BRIDGES; do
+  grep -Fq -- "- $feature" "$CANYONLANDS_BIOME" || { echo "Missing $feature in Fantasy Canyonlands" >&2; exit 1; }
+done
+if grep -Eq '^    - FANTASY_' "$TERRA_CONFIG/biomes/abstract/base.yml"; then
+  echo "Fantasy features must not be globalized through BASE" >&2
+  exit 1
+fi
+[[ -s "$TERRA_CONFIG/R5-OVERLAY-APPLIED.txt" ]] || { echo "R5 overlay marker missing" >&2; exit 1; }
+# Validate that every installed climate variant has one YAML feature mapping
+# and inherits the intended upstream temperature/rainfall environment.
+python3 - "$CRYSTAL_BIOME" "$ANCIENT_BIOME" "$GROVE_BIOME" \
+  "$CRYSTAL_MED_BIOME" "$ANCIENT_MED_BIOME" "$GROVE_SUBTROPICAL_BIOME" \
+  "$TERRA_CONFIG/biome-distribution/stages/set_biomes_in_climates.yml" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+expected = {
+    "CRYSTAL_HIGHLANDS": "ENVIRONMENT_LAND_TEMPERATE_OCEANIC",
+    "ANCIENT_HIGHLANDS": "ENVIRONMENT_LAND_TEMPERATE_OCEANIC",
+    "ENCHANTED_GROVE": "ENVIRONMENT_LAND_TEMPERATE_OCEANIC",
+    "CRYSTAL_HIGHLANDS_MEDITERRANEAN": "ENVIRONMENT_LAND_TEMPERATE_MEDITERRANEAN",
+    "ANCIENT_HIGHLANDS_MEDITERRANEAN": "ENVIRONMENT_LAND_TEMPERATE_MEDITERRANEAN",
+    "ENCHANTED_GROVE_SUBTROPICAL": "ENVIRONMENT_LAND_TEMPERATE_SUBTROPICAL_HUMID",
+}
+for raw_path in sys.argv[1:7]:
+    path = Path(raw_path)
+    text = path.read_text(encoding="utf-8")
+    ids = re.findall(r"(?m)^id:\s*([A-Z0-9_]+)\s*$", text)
+    if len(ids) != 1 or ids[0] not in expected:
+        raise SystemExit(f"Unexpected or duplicate fantasy biome ID in {path}: {ids}")
+    if len(re.findall(r"(?m)^features:\s*$", text)) != 1:
+        raise SystemExit(f"Biome must contain exactly one top-level features mapping: {path}")
+    if not re.search(rf"(?m)^  - {re.escape(expected[ids[0]])}\s*$", text):
+        raise SystemExit(f"Biome {ids[0]} does not inherit {expected[ids[0]]}")
+distribution = Path(sys.argv[7]).read_text(encoding="utf-8")
+for biome in expected:
+    if not re.search(rf"(?m)^        - {re.escape(biome)}:\s*1\s*$", distribution):
+        raise SystemExit(f"Fantasy biome missing from climate distribution: {biome}")
+print("Six climate-specific biome definitions, environment parents and distribution entries validated")
+PY
+# Waterfall activation is deliberately limited to highland biomes with calcite
+# cliff palettes; fail closed if either stage or the locator substrate is lost.
+for biome in "$CRYSTAL_BIOME" "$ANCIENT_BIOME" "$CRYSTAL_MED_BIOME" "$ANCIENT_MED_BIOME"; do
+  grep -Fq -- "- TRAVERTINE_WATER" "$biome" || {
+    echo "Missing TRAVERTINE_WATER preprocessor in $biome" >&2; exit 1;
+  }
+  grep -Fq -- "- TRAVERTINE_WATERFALLS" "$biome" || {
+    echo "Missing TRAVERTINE_WATERFALLS postprocessor in $biome" >&2; exit 1;
+  }
+  grep -Fq -- "BLOCK:minecraft:calcite" "$biome" || {
+    echo "Waterfall biome has no calcite cliff palette: $biome" >&2; exit 1;
+  }
+done
+echo "R5 ConfigPack terrain overlay and biome-scoped fantasy features applied."

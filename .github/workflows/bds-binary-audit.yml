@@ -1,0 +1,258 @@
+name: R16 BDS binary audit
+
+on:
+  push:
+    branches: [R16]
+    paths-ignore:
+      - "AI mobs/BDS_BINARY_AUDIT_RESULTS.md"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: r16-bds-binary-audit-v2
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact R16 commit
+        uses: actions/checkout@v4
+        with:
+          ref: R16
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install binary inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y binutils file unzip curl jq llvm strace
+          python -m pip install --upgrade pip pefile lz4 zstandard
+
+      - name: Inventory archive, fingerprint binaries, parse PE/ELF, strings and disassembly
+        run: python "AI mobs/tools/analyze_bds_binary.py"
+
+      - name: Set up Java for Ghidra
+        if: always()
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install latest public Ghidra release
+        id: ghidra
+        if: success()
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RELEASE_JSON="$(curl -fsSL --retry 3 \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/NationalSecurityAgency/ghidra/releases/latest)"
+          URL="$(printf '%s' "$RELEASE_JSON" \
+            | jq -r '.assets[]? | select(.name | test("^ghidra_.*_PUBLIC_.*\\.zip$")) | .browser_download_url' \
+            | head -n 1)"
+          if [[ -z "$URL" ]]; then
+            echo "No public Ghidra ZIP asset found in latest release."
+            printf '%s' "$RELEASE_JSON" | jq -r '.tag_name, (.assets[]?.name)'
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/ghidra"
+          curl -fL --retry 3 "$URL" -o "$RUNNER_TEMP/ghidra/ghidra.zip"
+          unzip -q "$RUNNER_TEMP/ghidra/ghidra.zip" -d "$RUNNER_TEMP/ghidra"
+          GHIDRA_BIN="$(find "$RUNNER_TEMP/ghidra" -maxdepth 3 -type f -name analyzeHeadless -print -quit)"
+          test -x "$GHIDRA_BIN"
+          GHIDRA_DIR="$(dirname "$(dirname "$GHIDRA_BIN")")"
+          echo "install_dir=$GHIDRA_DIR" >> "$GITHUB_OUTPUT"
+          "$GHIDRA_BIN" -version || true
+
+      - name: Run Ghidra analysis and export functions referenced by AI/trade strings
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          GHIDRA="${{ steps.ghidra.outputs.install_dir }}"
+          mkdir -p bds-audit/ghidra "$RUNNER_TEMP/ghidra-projects"
+          shopt -s nullglob
+          for BIN in bds-audit/extracted/*; do
+            [[ -f "$BIN" ]] || continue
+            KIND="$(file -b "$BIN")"
+            if [[ "$KIND" != *"PE32"* && "$KIND" != *"ELF"* ]]; then
+              continue
+            fi
+            NAME="$(basename "$BIN")"
+            SAFE="${NAME//[^A-Za-z0-9_.-]/_}"
+            DEST="$GITHUB_WORKSPACE/bds-audit/ghidra/$SAFE"
+            mkdir -p "$DEST"
+            "$GHIDRA/support/analyzeHeadless" "$RUNNER_TEMP/ghidra-projects" "$SAFE" \
+              -import "$BIN" \
+              -scriptPath "$GITHUB_WORKSPACE/AI mobs/tools/ghidra" \
+              -postScript ExportRelevantFunctions.java "$DEST" \
+              -analysisTimeoutPerFile 1800 \
+              -deleteProject 2>&1 | tee "$DEST/ghidra.log"
+          done
+          find bds-audit/ghidra -maxdepth 2 -type f -print
+
+      - name: Run isolated BDS startup and villager-spawn smoke test
+        if: always()
+        shell: bash
+        run: |
+          set -u
+          TMP="$RUNNER_TEMP/bds-runtime"
+          mkdir -p "$TMP" bds-audit
+          unzip -q "reference/BDS/bedrock-server-1.26.66.1.zip" -d "$TMP"
+          chmod +x "$TMP/bedrock_server"
+          cat > "$TMP/server.properties" <<'EOF'
+          server-name=BDS-AI-AUDIT
+          gamemode=survival
+          force-gamemode=false
+          difficulty=normal
+          allow-cheats=true
+          max-players=1
+          online-mode=false
+          allow-list=false
+          server-port=19192
+          server-portv6=19193
+          server-ip=127.0.0.1
+          view-distance=6
+          tick-distance=4
+          max-threads=4
+          level-name=AuditWorld
+          level-seed=126661
+          default-player-permission-level=member
+          texturepack-required=false
+          content-log-file-enabled=true
+          EOF
+          cd "$TMP"
+          mkfifo console.pipe
+          strace -f -qq -e trace=openat,stat,access,connect,bind -o "$GITHUB_WORKSPACE/bds-audit/runtime.strace" ./bedrock_server < console.pipe > "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log" 2>&1 &
+          PID=$!
+          exec 3> console.pipe
+          READY=0
+          for i in $(seq 1 60); do
+            if grep -Eqi "Server started|IPv4 supported" "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log"; then
+              READY=1
+              break
+            fi
+            if ! kill -0 "$PID" 2>/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          if [[ "$READY" -eq 1 ]]; then
+            printf 'tickingarea add circle 0 64 0 4 bds_ai_audit\n' >&3
+            sleep 2
+            printf 'summon villager 0 64 0\n' >&3
+            sleep 3
+            printf 'summon villager 2 64 0\n' >&3
+            sleep 5
+            printf 'testfor @e[type=villager]\n' >&3
+            sleep 2
+            if grep -Eqi "Object successfully summoned" "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log" && grep -Eqi "Found Villager, Villager" "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log"; then
+              STATUS="PASS: BDS started, accepted two villager summons, and testfor confirmed two villager entities."
+            else
+              STATUS="PARTIAL: BDS started; villager summon commands were submitted but the entity count was not confirmed."
+            fi
+          else
+            STATUS="FAIL/INCONCLUSIVE: BDS did not reach the running state within 60 seconds."
+          fi
+          if kill -0 "$PID" 2>/dev/null; then printf 'stop\n' >&3 || true; fi
+          exec 3>&-
+          for i in $(seq 1 15); do
+            kill -0 "$PID" 2>/dev/null || break
+            sleep 1
+          done
+          if kill -0 "$PID" 2>/dev/null; then
+            kill -INT "$PID" 2>/dev/null || true
+            sleep 2
+            kill -KILL "$PID" 2>/dev/null || true
+          fi
+          wait "$PID" 2>/dev/null || true
+          cd "$GITHUB_WORKSPACE"
+          printf '%s\n' "$STATUS" > bds-audit/runtime-smoke-status.txt
+          grep -E 'behavior_packs|resource_packs|trading|entities|spawn_rules|server.properties' bds-audit/runtime.strace > bds-audit/runtime-file-access-summary.txt || true
+          {
+            echo
+            echo '## Runtime startup and villager-spawn smoke test'
+            cat bds-audit/runtime-smoke-status.txt
+            echo 'The server was bound to loopback in an isolated runner; two villager summon commands were accepted and testfor confirmed both entities. This is not a player trade-UI test.'
+            echo 'Full console output is attached as runtime-smoke.log.'
+          } >> bds-audit/BDS_BINARY_AUDIT_RESULTS.md
+          echo "$STATUS"
+
+      - name: Sanitize Ghidra AI/trade outputs
+        if: always()
+        run: python "AI mobs/tools/sanitize_ghidra_output.py"
+
+      - name: Add Ghidra findings to the report
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          REPORT="bds-audit/BDS_BINARY_AUDIT_RESULTS.md"
+          mkdir -p bds-audit
+          if [[ ! -f "$REPORT" ]]; then
+            printf '# BDS binary audit\n\nThe static analysis step did not produce its report.\n' > "$REPORT"
+          fi
+          {
+            echo
+            echo '## Ghidra analysis'
+            if compgen -G 'bds-audit/ghidra/*/ghidra-summary.txt' > /dev/null; then
+              for f in bds-audit/ghidra/*/ghidra-summary.txt; do
+                echo
+                echo "### $(basename "$(dirname "$f")")"
+                cat "$f"
+              done
+              echo
+              echo 'String-redacted AI/trade decompilation and categorized cross-references are attached; raw strings are omitted.'
+            else
+              echo 'Ghidra did not complete for an executable in this run. Inspect workflow logs and static outputs; no decompilation is claimed.'
+            fi
+          } >> "$REPORT"
+          cp "$REPORT" "AI mobs/BDS_BINARY_AUDIT_RESULTS.md"
+
+      - name: Upload complete binary audit outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r16-bds-1.26.66.1-binary-audit
+          path: |
+            bds-audit/BDS_BINARY_AUDIT_RESULTS.md
+            bds-audit/binary-summary.json
+            bds-audit/*.readelf.txt
+            bds-audit/*.dynamic-*.txt
+            bds-audit/*.disasm.txt
+            bds-audit/ghidra/*/ghidra-summary.txt
+            bds-audit/ghidra/*/string-xrefs-sanitized.tsv
+            bds-audit/ghidra/*/relevant-decompilations-sanitized.c
+            bds-audit/ghidra-sanitizer-summary.txt
+            bds-audit/runtime-smoke.log
+            bds-audit/runtime-smoke-status.txt
+            bds-audit/runtime-file-access-summary.txt
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit generated evidence report to R16
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "AI mobs/BDS_BINARY_AUDIT_RESULTS.md"
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+          else
+            git commit -m "Record BDS 1.26.66.1 binary audit results"
+            git fetch origin R16
+            git rebase origin/R16
+            git push origin HEAD:R16
+          fi

@@ -1,0 +1,1252 @@
+package org.powernukkitx.terra.crosschunk.journal;
+
+import java.io.*;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.channels.FileLock;
+import java.nio.channels.OverlappingFileLockException;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.zip.CRC32C;
+
+import static java.nio.file.StandardOpenOption.*;
+
+/**
+ * Append-only, fsync-before-return WAL. Only a provably incomplete final frame is truncated;
+ * complete-frame corruption fails closed and preserves the original journal.
+ * Frame: magic, payload length, payload, CRC32C(payload). All values are explicit and versioned.
+ */
+public final class PlacementJournal implements AutoCloseable {
+    private static final int MAGIC = 0x50584A31; // PXJ1
+    private static final int VERSION = 4;
+    private static final int HEADER_BYTES = 8;
+    private static final int TRAILER_BYTES = 4;
+    private static final int MAX_FRAME = 64 * 1024 * 1024;
+    // Hard ceilings bound every authoritative in-memory index. Committed identities are never evicted.
+    private static final int MAX_RETAINED_PLACEMENTS = 25_000;
+    private static final long MAX_RETAINED_PLACEMENT_BYTES = 64L * 1024 * 1024;
+    private static final int MAX_RETAINED_ANCHORS = 100_000;
+    private static final int MAX_RETAINED_APPLIED_CHUNKS = 100_000;
+    private static final int MAX_RETAINED_ENTITY_UUIDS = 100_000;
+    private static final int MAX_TARGET_INDEX_ENTRIES = 250_000;
+    private static final int MAX_RETAINED_EVENTS = 450_000;
+    private static final int MAX_WORLD_KEY_BYTES = 256;
+    private static final long MAX_RETAINED_IDENTITY_BYTES = 32L * 1024 * 1024;
+    private static final byte PLACEMENT = 1, ANCHOR_COMPLETE = 2, ANCHOR_STARTED = 3, CHUNK_APPLIED = 4;
+
+    private final Path path;
+    private final Path checkpointPath;
+    private final Path compactionMarkerPath;
+    private final Path scratchDirectory;
+    private final FileChannel channel;
+    private final FileLock processLock;
+    private final ReentrantLock lock = new ReentrantLock();
+    private JournalEventSpool history;
+    private JournalShardedIndex placementStore;
+    private int placementCount;
+    private int retainedEntityOwnerCount;
+    private int startedAnchorCount;
+    private int completedAnchorCount;
+    private int appliedChunkCount;
+    private long nextSequence = 1;
+    private long retainedPlacementBytes;
+    private long retainedTargetIndexEntries;
+    private long retainedIdentityBytes;
+    private long checkpointWatermark;
+    private long recoveryDurationNanos;
+    private long recoveredTailBytes;
+    private boolean closed;
+    private boolean poisoned;
+
+    public PlacementJournal(Path path) throws IOException {
+        this.path = Objects.requireNonNull(path, "path");
+        this.checkpointPath = path.resolveSibling(path.getFileName() + ".checkpoint");
+        this.compactionMarkerPath = path.resolveSibling(path.getFileName() + ".compact");
+        this.scratchDirectory = path.resolveSibling(path.getFileName() + ".scratch");
+        Path parent = path.toAbsolutePath().getParent();
+        if (parent != null) Files.createDirectories(parent);
+        channel = FileChannel.open(path, CREATE, READ, WRITE);
+        try {
+            processLock = channel.tryLock();
+        } catch (OverlappingFileLockException alreadyOpen) {
+            channel.close();
+            throw new IOException("Placement journal is already open in this process: " + path, alreadyOpen);
+        }
+        if (processLock == null) {
+            channel.close();
+            throw new IOException("Placement journal is locked by another process: " + path);
+        }
+        try {
+            // Scratch files are never authoritative. The exclusive WAL lock makes it safe
+            // to discard residue from an interrupted compaction before rebuilding history.
+            clearScratchDirectory(scratchDirectory);
+            Path indexRoot = path.resolveSibling(path.getFileName() + ".indexes");
+            clearDerivedIndexDirectory(indexRoot);
+            placementStore = new JournalShardedIndex(indexRoot);
+            history = createHistorySpool();
+            loadCheckpoint();
+            finishInterruptedCompaction();
+            recover();
+            channel.position(channel.size());
+        } catch (IOException | RuntimeException failure) {
+            if (history != null) {
+                try { history.close(); } catch (IOException cleanup) { failure.addSuppressed(cleanup); }
+            }
+            if (placementStore != null) placementStore.close();
+            try { processLock.release(); } finally { channel.close(); }
+            throw failure;
+        }
+    }
+
+    public long appendPlacement(PlacementRecord record) throws IOException {
+        Objects.requireNonNull(record, "record");
+        worldKeyBytes(record.key().worldKey());
+        lock.lock();
+        try {
+            ensureOpen();
+            String id = record.key().stableId();
+            PlacementRecord old = loadPlacement(id);
+            if (old != null) {
+                if (sameRecord(old, record)) return sequenceOfPlacement(id);
+                throw new IOException("Placement key collision with different payload: " + id);
+            }
+            validateEntitySpawnOwnership(id, record);
+            long sequence = nextSequence;
+            byte[] payload = encodePlacement(sequence, record);
+            ensurePlacementCapacity(record, payload.length);
+            ensureEventCapacity();
+            appendFrame(payload); // durable before visible in memory / return
+            appendToHistory(new JournalEvent.PlacementCommitted(sequence, record));
+            appendToPlacementStore(id, payload);
+            placementCount++;
+            retainedPlacementBytes += payload.length;
+            try {
+                publishEntitySpawnOwners(id, record);
+                indexPlacement(record);
+            } catch (IOException | RuntimeException failure) {
+                poisoned = true;
+                throw failure;
+            }
+            nextSequence++;
+            return sequence;
+        } finally { lock.unlock(); }
+    }
+
+    public long appendAnchorStarted(String worldKey, ChunkPos anchor) throws IOException {
+        Objects.requireNonNull(worldKey, "worldKey"); Objects.requireNonNull(anchor, "anchor");
+        if (worldKey.isBlank()) throw new IllegalArgumentException("worldKey is blank");
+        int identityBytes = worldKeyBytes(worldKey);
+        lock.lock();
+        try {
+            ensureOpen();
+            AnchorId id = new AnchorId(worldKey, anchor);
+            Long existingSequence = readAnchorSequence("started-anchors", id);
+            if (existingSequence != null) return existingSequence;
+            ensureAnchorCapacity(id);
+            ensureIdentityCapacity(identityBytes);
+            ensureEventCapacity();
+            long sequence = nextSequence;
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            try (DataOutputStream out = new DataOutputStream(bytes)) {
+                out.writeByte(VERSION); out.writeByte(ANCHOR_STARTED); out.writeLong(sequence);
+                writeString(out, worldKey); out.writeInt(anchor.x()); out.writeInt(anchor.z());
+            }
+            appendFrame(bytes.toByteArray());
+            appendToHistory(new JournalEvent.AnchorStarted(sequence, worldKey, anchor));
+            try {
+                writeAnchorSequence("started-anchors", id, sequence);
+                startedAnchorCount++;
+            } catch (IOException | RuntimeException failure) {
+                poisoned = true;
+                throw failure;
+            }
+            retainedIdentityBytes += identityBytes;
+            nextSequence++;
+            return sequence;
+        } finally { lock.unlock(); }
+    }
+
+    /** Append a durable target acknowledgement only if the projection is still current. */
+    public long appendChunkApplied(String worldKey, ChunkPos target, String digest) throws IOException {
+        Objects.requireNonNull(worldKey, "worldKey"); Objects.requireNonNull(target, "target");
+        if (worldKey.isBlank() || digest == null || !digest.matches("[0-9a-f]{64}"))
+            throw new IllegalArgumentException("Invalid applied-chunk identity/digest");
+        int identityBytes = worldKeyBytes(worldKey);
+        lock.lock();
+        try {
+            ensureOpen();
+            String current = PlacementDigest.compute(placementsForUnsafe(target), target);
+            if (!current.equals(digest)) throw new IOException("Projection changed before applied acknowledgement for " + target);
+            ChunkId id = new ChunkId(worldKey, target);
+            AppliedChunkState existing = readAppliedChunkState(id);
+            if (existing != null && digest.equals(existing.digest())) return existing.sequence();
+            boolean newIdentity = existing == null;
+            if (newIdentity && appliedChunkCount >= MAX_RETAINED_APPLIED_CHUNKS)
+                throw capacityExceeded("applied-chunk index", appliedChunkCount, MAX_RETAINED_APPLIED_CHUNKS);
+            if (newIdentity) ensureIdentityCapacity(identityBytes);
+            ensureEventCapacity();
+            long sequence = nextSequence;
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            try (DataOutputStream out = new DataOutputStream(bytes)) {
+                out.writeByte(VERSION); out.writeByte(CHUNK_APPLIED); out.writeLong(sequence);
+                writeString(out, worldKey); out.writeInt(target.x()); out.writeInt(target.z()); writeString(out, digest);
+            }
+            appendFrame(bytes.toByteArray());
+            appendToHistory(new JournalEvent.ChunkApplied(sequence, worldKey, target, digest));
+            try {
+                writeAppliedChunkState(id, new AppliedChunkState(digest, sequence));
+                if (newIdentity) appliedChunkCount++;
+            } catch (IOException | RuntimeException failure) {
+                poisoned = true;
+                throw failure;
+            }
+            if (newIdentity) retainedIdentityBytes += identityBytes;
+            nextSequence++;
+            return sequence;
+        } finally { lock.unlock(); }
+    }
+
+    public boolean isAnchorStarted(String worldKey, ChunkPos anchor) {
+        lock.lock();
+        try {
+            ensureOpen(); return readAnchorSequence("started-anchors", new AnchorId(worldKey, anchor)) != null; }
+        catch (IOException failure) { throw new IllegalStateException("Could not read started-anchor index", failure); }
+        finally { lock.unlock(); }
+    }
+
+    public boolean isChunkApplied(String worldKey, ChunkPos target, String digest) {
+        lock.lock();
+        try {
+            ensureOpen();
+            AppliedChunkState state = readAppliedChunkState(new ChunkId(worldKey, target));
+            return state != null && digest.equals(state.digest());
+        } catch (IOException failure) {
+            throw new IllegalStateException("Could not read applied-chunk index", failure);
+        } finally { lock.unlock(); }
+    }
+
+    public Set<ChunkPos> incompleteAnchors(String worldKey) {
+        lock.lock();
+        try {
+            ensureOpen();
+            TreeSet<ChunkPos> result = new TreeSet<>();
+            placementStore.forEach("started-anchors", (key, value) -> {
+                AnchorId id = decodeAnchorIndexKey(key);
+                if (id.worldKey.equals(worldKey)
+                        && readAnchorSequence("completed-anchors", id) == null) result.add(id.anchor);
+            });
+            return Collections.unmodifiableSet(result);
+        } catch (IOException failure) {
+            throw new IllegalStateException("Could not read disk-backed anchor indexes", failure);
+        } finally { lock.unlock(); }
+    }
+
+    public long appendAnchorCompleted(String worldKey, ChunkPos anchor) throws IOException {
+        Objects.requireNonNull(worldKey, "worldKey"); Objects.requireNonNull(anchor, "anchor");
+        if (worldKey.isBlank()) throw new IllegalArgumentException("worldKey is blank");
+        int identityBytes = worldKeyBytes(worldKey);
+        lock.lock();
+        try {
+            ensureOpen();
+            AnchorId id = new AnchorId(worldKey, anchor);
+            Long completedSequence = readAnchorSequence("completed-anchors", id);
+            if (completedSequence != null) return completedSequence;
+            boolean newIdentity = readAnchorSequence("started-anchors", id) == null;
+            ensureAnchorCapacity(id);
+            if (newIdentity) ensureIdentityCapacity(identityBytes);
+            if (completedAnchorCount >= MAX_RETAINED_ANCHORS)
+                throw capacityExceeded("completed-anchor index", completedAnchorCount, MAX_RETAINED_ANCHORS);
+            ensureEventCapacity();
+            long sequence = nextSequence;
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            try (DataOutputStream out = new DataOutputStream(bytes)) {
+                out.writeByte(VERSION); out.writeByte(ANCHOR_COMPLETE); out.writeLong(sequence);
+                writeString(out, worldKey); out.writeInt(anchor.x()); out.writeInt(anchor.z());
+            }
+            appendFrame(bytes.toByteArray());
+            appendToHistory(new JournalEvent.AnchorCompleted(sequence, worldKey, anchor));
+            try {
+                if (newIdentity) {
+                    writeAnchorSequence("started-anchors", id, sequence);
+                    startedAnchorCount++;
+                }
+                writeAnchorSequence("completed-anchors", id, sequence);
+                completedAnchorCount++;
+            } catch (IOException | RuntimeException failure) {
+                poisoned = true;
+                throw failure;
+            }
+            if (newIdentity) retainedIdentityBytes += identityBytes;
+            nextSequence++;
+            return sequence;
+        } finally { lock.unlock(); }
+    }
+
+    /**
+     * Captures a consistent, immutable checkpoint view under the journal lock.
+     * The returned watermark and event list always describe the same WAL prefix.
+     */
+    public JournalCheckpoint.Snapshot checkpointSnapshot() throws IOException {
+        lock.lock();
+        try {
+            ensureOpen();
+            List<JournalEvent> snapshotEvents = new ArrayList<>(history.eventCount());
+            history.forEach(snapshotEvents::add);
+            return new JournalCheckpoint.Snapshot(nextSequence - 1, List.copyOf(snapshotEvents));
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    /**
+     * Publishes a standalone durable checkpoint without truncating or rotating the WAL.
+     * The separate compact() method owns the Stage 44 marker-and-truncate protocol.
+     */
+    public void writeCheckpoint(Path destination) throws IOException {
+        lock.lock();
+        try {
+            ensureOpen();
+            // Stream the retained history from disk; only compatibility snapshot APIs materialize it.
+            JournalCheckpoint.writeAtomically(destination, nextSequence - 1, history);
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    /**
+     * Checkpoints the current WAL prefix, durably publishes an intent marker, then truncates
+     * the WAL. Recovery completes the truncate if the process stops after marker publication.
+     */
+    public void compact() throws IOException {
+        lock.lock();
+        try {
+            ensureOpen();
+            Path compactedSpoolPath = createScratchSpoolPath();
+            long watermark = nextSequence - 1;
+            JournalEventSpool previousHistory = history;
+            JournalEventSpool compacted = JournalEventExternalCompactor.compact(
+                    previousHistory, scratchDirectory, compactedSpoolPath);
+            boolean installed = false;
+            try {
+                // Checkpoint publication streams the external-sort result; no event history list
+                // or global identity map is materialized in heap.
+                JournalCheckpoint.writeAtomically(checkpointPath, watermark, compacted);
+                try {
+                    JournalCompactionMarker.writeAtomically(compactionMarkerPath, watermark);
+                    channel.truncate(0);
+                    channel.position(0);
+                    channel.force(true);
+                    Files.delete(compactionMarkerPath);
+                    forceDirectory(path.toAbsolutePath().getParent());
+                } catch (IOException | RuntimeException failure) {
+                    // Any uncertain marker/rotation outcome requires reopen and recovery before appending.
+                    poisoned = true;
+                    throw failure;
+                }
+                history = compacted;
+                checkpointWatermark = watermark;
+                installed = true;
+                try {
+                    previousHistory.close();
+                } catch (IOException cleanupFailure) {
+                    poisoned = true;
+                    throw cleanupFailure;
+                }
+            } finally {
+                if (!installed) compacted.close();
+            }
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    public List<JournalEvent> events() {
+        lock.lock();
+        try {
+            ensureOpen();
+            List<JournalEvent> result = new ArrayList<>(history.eventCount());
+            history.forEach(result::add);
+            return List.copyOf(result);
+        } catch (IOException failure) {
+            throw new IllegalStateException("Could not read retained journal event history", failure);
+        } finally {
+            lock.unlock();
+        }
+    }
+    public List<PlacementRecord> placementsFor(ChunkPos target) {
+        lock.lock();
+        try {
+            ensureOpen();
+            return placementsForUnsafe(target);
+        } catch (IOException failure) {
+            throw new IllegalStateException("Placement journal is not readable", failure);
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    private List<PlacementRecord> placementsForUnsafe(ChunkPos target) {
+        Set<String> ids;
+        try {
+            ids = readTargetPlacementIds(target);
+        } catch (IOException failure) {
+            throw new IllegalStateException("Could not read disk-backed target index", failure);
+        }
+        if (ids.isEmpty()) return List.of();
+        List<PlacementRecord> result = new ArrayList<>(ids.size());
+        try {
+            for (String id : ids) {
+                PlacementRecord record = loadPlacement(id);
+                if (record != null) result.add(record);
+            }
+        } catch (IOException failure) {
+            throw new IllegalStateException("Could not read disk-backed placement index", failure);
+        }
+        result.sort(Comparator.comparing(p -> p.key().stableId()));
+        return List.copyOf(result);
+    }
+
+    private PlacementRecord loadPlacement(String placementId) throws IOException {
+        byte[] encoded = placementStore.get("placements", placementId);
+        if (encoded == null) return null;
+        JournalEvent event = decode(encoded);
+        if (!(event instanceof JournalEvent.PlacementCommitted committed)
+                || !committed.record().key().stableId().equals(placementId)) {
+            throw new IOException("Disk-backed placement index identity mismatch: " + placementId);
+        }
+        return committed.record();
+    }
+
+    private void appendToPlacementStore(String placementId, byte[] encoded) throws IOException {
+        try {
+            placementStore.put("placements", placementId, encoded);
+        } catch (IOException | RuntimeException failure) {
+            // The WAL frame is already durable. Reopen/recovery rebuilds this derived projection.
+            poisoned = true;
+            throw failure;
+        }
+    }
+
+    private void validateEntitySpawnOwnership(String placementId, PlacementRecord record) throws IOException {
+        Set<java.util.UUID> seenInPlacement = new HashSet<>();
+        for (EntitySpawnIntent spawn : record.entitySpawns()) {
+            if (!seenInPlacement.add(spawn.stableUuid())) {
+                throw new IOException("Placement contains duplicate entity UUID: " + spawn.stableUuid());
+            }
+            String owner = readEntitySpawnOwner(spawn.stableUuid());
+            if (owner != null && !owner.equals(placementId))
+                throw new IOException("Entity UUID is already owned by another placement: " + spawn.stableUuid());
+        }
+    }
+
+    private String readEntitySpawnOwner(java.util.UUID stableUuid) throws IOException {
+        byte[] encoded = placementStore.get("entity-owners", stableUuid.toString());
+        if (encoded == null) return null;
+        String owner;
+        try {
+            owner = StandardCharsets.UTF_8.newDecoder()
+                    .onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT)
+                    .decode(ByteBuffer.wrap(encoded)).toString();
+        } catch (CharacterCodingException malformed) {
+            throw new IOException("Invalid UTF-8 entity-owner placement identity", malformed);
+        }
+        if (!owner.matches("[0-9a-f]{64}"))
+            throw new IOException("Invalid entity-owner placement identity");
+        return owner;
+    }
+
+    private void publishEntitySpawnOwners(String placementId, PlacementRecord record) throws IOException {
+        for (EntitySpawnIntent spawn : record.entitySpawns()) {
+            String key = spawn.stableUuid().toString();
+            boolean inserted = placementStore.putIfAbsent("entity-owners", key,
+                    placementId.getBytes(StandardCharsets.UTF_8));
+            if (inserted) {
+                retainedEntityOwnerCount++;
+            } else {
+                String existing = readEntitySpawnOwner(spawn.stableUuid());
+                if (!placementId.equals(existing))
+                    throw new IOException("Entity UUID ownership changed during publication: " + key);
+            }
+        }
+    }
+
+    private void indexPlacement(PlacementRecord record) throws IOException {
+        String placementId = record.key().stableId();
+        for (ChunkPos target : record.targetChunks()) {
+            Set<String> ids = readTargetPlacementIds(target);
+            if (ids.add(placementId)) {
+                if (retainedTargetIndexEntries >= MAX_TARGET_INDEX_ENTRIES)
+                    throw capacityExceeded("placement-to-target index entries",
+                            retainedTargetIndexEntries + 1, MAX_TARGET_INDEX_ENTRIES);
+                placementStore.put("targets", targetIndexKey(target), encodeTargetPlacementIds(ids));
+                retainedTargetIndexEntries++;
+            }
+        }
+    }
+
+    private Set<String> readTargetPlacementIds(ChunkPos target) throws IOException {
+        byte[] encoded = placementStore.get("targets", targetIndexKey(target));
+        if (encoded == null) return new TreeSet<>();
+        try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(encoded))) {
+            int count = input.readInt();
+            if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES)
+                throw new IOException("Invalid target-index placement count: " + count);
+            Set<String> ids = new TreeSet<>();
+            String previous = null;
+            for (int index = 0; index < count; index++) {
+                String id = input.readUTF();
+                if (!id.matches("[0-9a-f]{64}") || (previous != null && previous.compareTo(id) >= 0))
+                    throw new IOException("Invalid or unordered placement identity in target index");
+                if (!ids.add(id)) throw new IOException("Duplicate placement identity in target index");
+                previous = id;
+            }
+            if (input.read() != -1) throw new IOException("Trailing bytes in target index entry");
+            return ids;
+        } catch (EOFException truncated) {
+            throw new IOException("Truncated target index entry", truncated);
+        }
+    }
+
+    private static byte[] encodeTargetPlacementIds(Set<String> ids) throws IOException {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DataOutputStream output = new DataOutputStream(
+                new BoundedOutputStream(bytes, 64L * 1024 * 1024))) {
+            output.writeInt(ids.size());
+            for (String id : new TreeSet<>(ids)) output.writeUTF(id);
+        }
+        return bytes.toByteArray();
+    }
+
+    private static String targetIndexKey(ChunkPos target) {
+        return target.x() + ":" + target.z();
+    }
+
+    private void ensurePlacementCapacity(PlacementRecord record, long encodedBytes) throws IOException {
+        if (placementCount >= MAX_RETAINED_PLACEMENTS)
+            throw capacityExceeded("placement index", placementCount, MAX_RETAINED_PLACEMENTS);
+        if (encodedBytes > MAX_RETAINED_PLACEMENT_BYTES - retainedPlacementBytes)
+            throw capacityExceeded("retained placement payload bytes", retainedPlacementBytes + encodedBytes,
+                    MAX_RETAINED_PLACEMENT_BYTES);
+        if (record.entitySpawns().size() > MAX_RETAINED_ENTITY_UUIDS - retainedEntityOwnerCount)
+            throw capacityExceeded("entity UUID ownership index",
+                    retainedEntityOwnerCount + record.entitySpawns().size(), MAX_RETAINED_ENTITY_UUIDS);
+        int targetCount = record.targetChunks().size();
+        if (targetCount > MAX_TARGET_INDEX_ENTRIES - retainedTargetIndexEntries)
+            throw capacityExceeded("placement-to-target index entries",
+                    retainedTargetIndexEntries + targetCount, MAX_TARGET_INDEX_ENTRIES);
+    }
+
+    private void ensureIdentityCapacity(int identityBytes) throws IOException {
+        if (identityBytes > MAX_RETAINED_IDENTITY_BYTES - retainedIdentityBytes)
+            throw capacityExceeded("retained identity UTF-8 bytes",
+                    retainedIdentityBytes + identityBytes, MAX_RETAINED_IDENTITY_BYTES);
+    }
+
+    private static String chunkIndexKey(ChunkId id) throws IOException {
+        byte[] world = id.worldKey.getBytes(StandardCharsets.UTF_8);
+        worldKeyBytes(id.worldKey);
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DataOutputStream output = new DataOutputStream(bytes)) {
+            output.writeInt(world.length);
+            output.write(world);
+            output.writeInt(id.target.x());
+            output.writeInt(id.target.z());
+        }
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes.toByteArray());
+    }
+
+    private AppliedChunkState readAppliedChunkState(ChunkId id) throws IOException {
+        byte[] encoded = placementStore.get("applied-chunks", chunkIndexKey(id));
+        if (encoded == null) return null;
+        if (encoded.length != 64 + Long.BYTES)
+            throw new IOException("Invalid applied-chunk index value length");
+        String digest = new String(encoded, 0, 64, StandardCharsets.US_ASCII);
+        if (!digest.matches("[0-9a-f]{64}"))
+            throw new IOException("Invalid applied-chunk digest in disk index");
+        long sequence = ByteBuffer.wrap(encoded, 64, Long.BYTES).getLong();
+        if (sequence <= 0) throw new IOException("Invalid applied-chunk sequence in disk index");
+        return new AppliedChunkState(digest, sequence);
+    }
+
+    private void writeAppliedChunkState(ChunkId id, AppliedChunkState state) throws IOException {
+        if (state.sequence() <= 0 || !state.digest().matches("[0-9a-f]{64}"))
+            throw new IOException("Invalid applied-chunk state");
+        byte[] digest = state.digest().getBytes(StandardCharsets.US_ASCII);
+        byte[] encoded = ByteBuffer.allocate(digest.length + Long.BYTES)
+                .put(digest).putLong(state.sequence()).array();
+        placementStore.put("applied-chunks", chunkIndexKey(id), encoded);
+    }
+
+    private static String anchorIndexKey(AnchorId id) throws IOException {
+        byte[] world = id.worldKey.getBytes(StandardCharsets.UTF_8);
+        worldKeyBytes(id.worldKey);
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DataOutputStream output = new DataOutputStream(bytes)) {
+            output.writeInt(world.length);
+            output.write(world);
+            output.writeInt(id.anchor.x());
+            output.writeInt(id.anchor.z());
+        }
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes.toByteArray());
+    }
+
+    private static AnchorId decodeAnchorIndexKey(String key) throws IOException {
+        final byte[] bytes;
+        try {
+            bytes = Base64.getUrlDecoder().decode(key);
+        } catch (IllegalArgumentException malformed) {
+            throw new IOException("Invalid anchor-index key encoding", malformed);
+        }
+        try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(bytes))) {
+            int length = input.readInt();
+            if (length <= 0 || length > MAX_WORLD_KEY_BYTES) throw new IOException("Invalid anchor world-key length");
+            byte[] worldBytes = input.readNBytes(length);
+            if (worldBytes.length != length) throw new EOFException("Truncated anchor world key");
+            String world;
+            try {
+                world = StandardCharsets.UTF_8.newDecoder()
+                        .onMalformedInput(CodingErrorAction.REPORT)
+                        .onUnmappableCharacter(CodingErrorAction.REPORT)
+                        .decode(ByteBuffer.wrap(worldBytes)).toString();
+            } catch (CharacterCodingException malformed) {
+                throw new IOException("Invalid UTF-8 anchor world key", malformed);
+            }
+            worldKeyBytes(world);
+            AnchorId id = new AnchorId(world, new ChunkPos(input.readInt(), input.readInt()));
+            if (input.read() != -1) throw new IOException("Trailing bytes in anchor-index key");
+            if (!anchorIndexKey(id).equals(key)) throw new IOException("Non-canonical anchor-index key");
+            return id;
+        } catch (EOFException truncated) {
+            throw new IOException("Truncated anchor-index key", truncated);
+        }
+    }
+
+    private Long readAnchorSequence(String family, AnchorId id) throws IOException {
+        byte[] encoded = placementStore.get(family, anchorIndexKey(id));
+        if (encoded == null) return null;
+        if (encoded.length != Long.BYTES) throw new IOException("Invalid " + family + " sequence value");
+        long sequence = ByteBuffer.wrap(encoded).getLong();
+        if (sequence <= 0) throw new IOException("Invalid " + family + " sequence number");
+        return sequence;
+    }
+
+    private void writeAnchorSequence(String family, AnchorId id, long sequence) throws IOException {
+        if (sequence <= 0) throw new IOException("Anchor sequence must be positive");
+        placementStore.put(family, anchorIndexKey(id), ByteBuffer.allocate(Long.BYTES).putLong(sequence).array());
+    }
+
+    private void ensureAnchorCapacity(AnchorId id) throws IOException {
+        if (readAnchorSequence("started-anchors", id) == null && startedAnchorCount >= MAX_RETAINED_ANCHORS)
+            throw capacityExceeded("started-anchor index", startedAnchorCount, MAX_RETAINED_ANCHORS);
+    }
+
+    private static void clearScratchDirectory(Path directory) throws IOException {
+        if (Files.exists(directory)) {
+            try (var paths = Files.walk(directory)) {
+                for (Path candidate : paths.sorted(Comparator.reverseOrder()).toList())
+                    Files.deleteIfExists(candidate);
+            }
+        }
+        Files.createDirectories(directory);
+    }
+
+    private static void clearDerivedIndexDirectory(Path directory) throws IOException {
+        if (Files.exists(directory)) {
+            try (var paths = Files.walk(directory)) {
+                for (Path candidate : paths.sorted(Comparator.reverseOrder()).toList())
+                    Files.deleteIfExists(candidate);
+            }
+        }
+        Files.createDirectories(directory);
+    }
+
+    private Path createScratchSpoolPath() throws IOException {
+        Path scratch = Files.createTempFile(scratchDirectory, path.getFileName() + ".history-", ".spool");
+        Files.delete(scratch);
+        return scratch;
+    }
+
+    private JournalEventSpool createHistorySpool() throws IOException {
+        String prefix = path.getFileName() + ".history-";
+        Path scratch = Files.createTempFile(scratchDirectory, prefix, ".spool");
+        Files.delete(scratch);
+        return new JournalEventSpool(scratch);
+    }
+
+    private void appendToHistory(JournalEvent event) throws IOException {
+        try {
+            history.append(event);
+        } catch (IOException | RuntimeException failure) {
+            // The WAL frame is already durable. Reopen/recovery is required to rebuild scratch history.
+            poisoned = true;
+            throw failure;
+        }
+    }
+
+    private void ensureEventCapacity() throws IOException {
+        if (history.eventCount() >= MAX_RETAINED_EVENTS) compact();
+        if (history.eventCount() >= MAX_RETAINED_EVENTS)
+            throw capacityExceeded("retained journal event history", history.eventCount(), MAX_RETAINED_EVENTS);
+    }
+
+    private static IOException capacityExceeded(String index, long current, long maximum) {
+        return new IOException("WAL retained-index capacity reached for " + index + " (current="
+                + current + ", maximum=" + maximum + "). Generation is paused fail-closed; "
+                + "no committed identity was evicted. Increase the supported disk-backed index capacity "
+                + "before resuming generation.");
+    }
+    public boolean isAnchorCompleted(String worldKey, ChunkPos anchor) {
+        lock.lock();
+        try {
+            ensureOpen(); return readAnchorSequence("completed-anchors", new AnchorId(worldKey, anchor)) != null; }
+        catch (IOException failure) { throw new IllegalStateException("Could not read completed-anchor index", failure); }
+        finally { lock.unlock(); }
+    }
+    public long lastSequence() {
+        lock.lock();
+        try {
+            ensureOpen();
+            return nextSequence - 1;
+        } catch (IOException failure) {
+            throw new IllegalStateException("Placement journal is not readable", failure);
+        } finally {
+            lock.unlock();
+        }
+    }
+    public Path path() { return path; }
+
+    private void appendFrame(byte[] payload) throws IOException {
+        ensureOpen();
+        if (payload.length > MAX_FRAME) throw new IOException("Journal frame exceeds maximum size");
+        CRC32C crc = new CRC32C(); crc.update(payload, 0, payload.length);
+        ByteBuffer header = ByteBuffer.allocate(HEADER_BYTES);
+        header.putInt(MAGIC).putInt(payload.length).flip();
+        ByteBuffer body = ByteBuffer.wrap(payload);
+        ByteBuffer trailer = ByteBuffer.allocate(TRAILER_BYTES);
+        trailer.putInt((int) crc.getValue()).flip();
+        long start = channel.size();
+        channel.position(start);
+        try {
+            // Write the existing payload array directly. Allocating one combined frame buffer
+            // duplicated up to MAX_FRAME bytes for every concurrent append.
+            while (header.hasRemaining()) channel.write(header);
+            while (body.hasRemaining()) channel.write(body);
+            while (trailer.hasRemaining()) channel.write(trailer);
+            channel.force(true);
+        } catch (IOException failure) {
+            try {
+                channel.truncate(start);
+                channel.force(true);
+            } catch (IOException rollbackFailure) {
+                poisoned = true;
+                failure.addSuppressed(rollbackFailure);
+            }
+            throw failure;
+        }
+    }
+
+    /** Only a provably incomplete final write may be truncated; complete corruption fails closed. */
+    private void loadCheckpoint() throws IOException {
+        if (!Files.exists(checkpointPath)) return;
+        // Validate and replay in two bounded passes; avoid materializing a Snapshot event list.
+        checkpointWatermark = JournalCheckpoint.readEach(checkpointPath, this::acceptRecovered);
+        if (checkpointWatermark == Long.MAX_VALUE)
+            throw new IOException("Checkpoint sequence watermark is exhausted");
+        nextSequence = checkpointWatermark + 1;
+    }
+
+    /** A durable marker proves that the checkpoint covers every byte in the old WAL. */
+    private void finishInterruptedCompaction() throws IOException {
+        if (!Files.exists(compactionMarkerPath)) return;
+        if (!Files.exists(checkpointPath))
+            throw new IOException("WAL compaction marker exists without its checkpoint; refusing recovery");
+        long markerWatermark = JournalCompactionMarker.read(compactionMarkerPath);
+        if (markerWatermark != checkpointWatermark)
+            throw new IOException("WAL compaction marker/checkpoint watermark mismatch");
+        channel.truncate(0);
+        channel.position(0);
+        channel.force(true);
+        Files.delete(compactionMarkerPath);
+        forceDirectory(path.toAbsolutePath().getParent());
+    }
+
+    private void recover() throws IOException {
+        lock.lock();
+        long startedAt = System.nanoTime();
+        try {
+            long size = channel.size(), offset = 0, validEnd = 0, lastWalSequence = 0;
+            boolean incompleteTail = false, sawPostCheckpoint = false;
+            ByteBuffer header = ByteBuffer.allocate(HEADER_BYTES);
+            while (offset < size) {
+                long remaining = size - offset;
+                if (remaining < HEADER_BYTES) {
+                    if (isPartialMagicPrefix(offset, (int) remaining)) {
+                        incompleteTail = true;
+                        break;
+                    }
+                    throw corruption(offset, "incomplete bytes do not match frame magic");
+                }
+                header.clear();
+                if (!readFully(channel, header, offset)) throw corruption(offset, "incomplete frame header");
+                header.flip();
+                int magic = header.getInt(), length = header.getInt();
+                if (magic != MAGIC) throw corruption(offset, "invalid frame magic");
+                if (length < 10 || length > MAX_FRAME) throw corruption(offset, "invalid complete frame length " + length);
+                long frameBytes = HEADER_BYTES + (long) length + TRAILER_BYTES;
+                if (frameBytes > remaining) {
+                    incompleteTail = true;
+                    break;
+                }
+                byte[] payload = new byte[length];
+                if (!readFully(channel, ByteBuffer.wrap(payload), offset + HEADER_BYTES))
+                    throw corruption(offset, "could not read complete payload");
+                ByteBuffer crcBuffer = ByteBuffer.allocate(TRAILER_BYTES);
+                if (!readFully(channel, crcBuffer, offset + HEADER_BYTES + (long) length))
+                    throw corruption(offset, "could not read complete checksum");
+                crcBuffer.flip();
+                CRC32C crc = new CRC32C();
+                crc.update(payload, 0, payload.length);
+                long rawSequence = rawSequence(payload);
+                if ((int) crc.getValue() != crcBuffer.getInt()) {
+                    if (isCheckpointCovered(rawSequence, lastWalSequence, sawPostCheckpoint)) {
+                        lastWalSequence = rawSequence;
+                        offset += frameBytes;
+                        validEnd = offset;
+                        continue;
+                    }
+                    throw corruption(offset, "CRC32C mismatch in complete frame");
+                }
+                JournalEvent event;
+                try { event = decode(payload); }
+                catch (RuntimeException | IOException malformed) {
+                    if (isCheckpointCovered(rawSequence, lastWalSequence, sawPostCheckpoint)) {
+                        lastWalSequence = rawSequence;
+                        offset += frameBytes;
+                        validEnd = offset;
+                        continue;
+                    }
+                    throw new IOException("Corrupt complete WAL event at offset " + offset, malformed);
+                }
+                long sequence = eventSequence(event);
+                if (sequence <= checkpointWatermark) {
+                    if (!isCheckpointCovered(sequence, lastWalSequence, sawPostCheckpoint))
+                        throw corruption(offset, "stale WAL sequence is out of order or follows post-checkpoint data");
+                    lastWalSequence = sequence;
+                    offset += frameBytes;
+                    validEnd = offset;
+                    continue;
+                }
+                if (sequence != nextSequence)
+                    throw corruption(offset, "unexpected sequence " + sequence + ", expected " + nextSequence);
+                sawPostCheckpoint = true;
+                acceptRecovered(event);
+                nextSequence++;
+                lastWalSequence = sequence;
+                offset += frameBytes;
+                validEnd = offset;
+            }
+            if (incompleteTail) {
+                recoveredTailBytes = size - validEnd;
+                preserveTornTail(validEnd, size);
+                channel.truncate(validEnd);
+                channel.force(true);
+            } else if (validEnd != size) {
+                throw corruption(validEnd, "unclassified trailing bytes");
+            }
+        } finally {
+            recoveryDurationNanos = System.nanoTime() - startedAt;
+            lock.unlock();
+        }
+    }
+
+    private boolean isCheckpointCovered(long sequence, long previousWalSequence, boolean sawPostCheckpoint) {
+        return checkpointWatermark > 0 && sequence > previousWalSequence
+                && sequence > 0 && sequence <= checkpointWatermark && !sawPostCheckpoint;
+    }
+
+    private static long rawSequence(byte[] payload) {
+        if (payload.length < 10) return -1;
+        return ByteBuffer.wrap(payload, 2, Long.BYTES).getLong();
+    }
+
+    private static void forceDirectory(Path directory) throws IOException {
+        if (directory == null) return;
+        try (FileChannel directoryChannel = FileChannel.open(directory, READ)) {
+            directoryChannel.force(true);
+        }
+    }
+
+    private boolean isPartialMagicPrefix(long offset, int length) throws IOException {
+        if (length < 1 || length >= HEADER_BYTES) return false;
+        ByteBuffer prefix = ByteBuffer.allocate(length);
+        if (!readFully(channel, prefix, offset)) return false;
+        prefix.flip();
+        int magicBytes = Math.min(length, Integer.BYTES);
+        for (int i = 0; i < magicBytes; i++) {
+            int expected = (MAGIC >>> (24 - i * 8)) & 0xff;
+            if ((prefix.get() & 0xff) != expected) return false;
+        }
+        return true;
+    }
+
+    private IOException corruption(long offset, String reason) {
+        return new IOException("Placement WAL corruption at offset " + offset + ": " + reason
+                + "; original WAL left untouched: " + path);
+    }
+
+    private void preserveTornTail(long start, long end) throws IOException {
+        String base = path.getFileName() + ".torn-" + start;
+        IOException collision = null;
+        for (int suffix = 0; suffix < 10_000; suffix++) {
+            Path evidence = path.resolveSibling(suffix == 0 ? base : base + "-" + suffix);
+            try (FileChannel output = FileChannel.open(evidence, CREATE_NEW, WRITE)) {
+                long position = start;
+                ByteBuffer buffer = ByteBuffer.allocate(64 * 1024);
+                while (position < end) {
+                    buffer.clear();
+                    buffer.limit((int) Math.min(buffer.capacity(), end - position));
+                    int n = channel.read(buffer, position);
+                    if (n < 0) throw new EOFException("WAL shortened while preserving tail");
+                    if (n == 0) { Thread.onSpinWait(); continue; }
+                    buffer.flip();
+                    while (buffer.hasRemaining()) output.write(buffer);
+                    position += n;
+                }
+                output.force(true);
+            } catch (FileAlreadyExistsException exists) {
+                collision = new IOException("Evidence file already exists: " + evidence, exists);
+                continue;
+            }
+            // The WAL is truncated immediately after this method returns. Persist the
+            // directory entry as well as the evidence bytes so a crash cannot lose the
+            // preserved tail after the original WAL has already been shortened.
+            forceDirectory(path.toAbsolutePath().getParent());
+            return;
+        }
+        throw new IOException("Unable to create collision-safe torn-tail evidence", collision);
+    }
+
+    private void acceptRecovered(JournalEvent event) throws IOException {
+        if (history.eventCount() >= MAX_RETAINED_EVENTS)
+            throw capacityExceeded("recovered journal event history", history.eventCount(), MAX_RETAINED_EVENTS);
+        if (event instanceof JournalEvent.PlacementCommitted p) {
+            worldKeyBytes(p.record().key().worldKey());
+            String id = p.record().key().stableId();
+            PlacementRecord previous = loadPlacement(id);
+            if (previous != null && !sameRecord(previous, p.record()))
+                throw new IOException("Duplicate placement key collision in WAL");
+            if (previous == null) {
+                byte[] encoded = encodePlacement(p.sequence(), p.record());
+                ensurePlacementCapacity(p.record(), encoded.length);
+                validateEntitySpawnOwnership(id, p.record());
+                placementStore.put("placements", id, encoded);
+                placementCount++;
+                retainedPlacementBytes += encoded.length;
+                publishEntitySpawnOwners(id, p.record());
+                indexPlacement(p.record());
+            }
+        } else if (event instanceof JournalEvent.AnchorStarted a) {
+            int identityBytes = worldKeyBytes(a.worldKey());
+            AnchorId id = new AnchorId(a.worldKey(), a.anchor());
+            Long existingSequence = readAnchorSequence("started-anchors", id);
+            boolean newIdentity = existingSequence == null;
+            ensureAnchorCapacity(id);
+            if (newIdentity) {
+                ensureIdentityCapacity(identityBytes);
+                writeAnchorSequence("started-anchors", id, a.sequence());
+                startedAnchorCount++;
+                retainedIdentityBytes += identityBytes;
+            }
+        } else if (event instanceof JournalEvent.AnchorCompleted a) {
+            int identityBytes = worldKeyBytes(a.worldKey());
+            AnchorId id = new AnchorId(a.worldKey(), a.anchor());
+            Long startedSequence = readAnchorSequence("started-anchors", id);
+            boolean newIdentity = startedSequence == null;
+            ensureAnchorCapacity(id);
+            if (newIdentity) ensureIdentityCapacity(identityBytes);
+            Long completedSequence = readAnchorSequence("completed-anchors", id);
+            if (completedSequence == null && completedAnchorCount >= MAX_RETAINED_ANCHORS)
+                throw capacityExceeded("completed-anchor index", completedAnchorCount, MAX_RETAINED_ANCHORS);
+            if (newIdentity) {
+                writeAnchorSequence("started-anchors", id, a.sequence());
+                startedAnchorCount++;
+                retainedIdentityBytes += identityBytes;
+            }
+            if (completedSequence == null) {
+                writeAnchorSequence("completed-anchors", id, a.sequence());
+                completedAnchorCount++;
+            }
+        } else if (event instanceof JournalEvent.ChunkApplied a) {
+            int identityBytes = worldKeyBytes(a.worldKey());
+            ChunkId id = new ChunkId(a.worldKey(), a.target());
+            AppliedChunkState previous = readAppliedChunkState(id);
+            boolean newIdentity = previous == null;
+            if (newIdentity && appliedChunkCount >= MAX_RETAINED_APPLIED_CHUNKS)
+                throw capacityExceeded("applied-chunk index", appliedChunkCount, MAX_RETAINED_APPLIED_CHUNKS);
+            if (newIdentity) ensureIdentityCapacity(identityBytes);
+            writeAppliedChunkState(id, new AppliedChunkState(a.digest(), a.sequence()));
+            if (newIdentity) {
+                appliedChunkCount++;
+                retainedIdentityBytes += identityBytes;
+            }
+        }
+        history.append(event);
+    }
+
+    private JournalEvent decode(byte[] payload) throws IOException {
+        try (DataInputStream in = new DataInputStream(new ByteArrayInputStream(payload))) {
+            int version = in.readUnsignedByte(), type = in.readUnsignedByte(); long seq = in.readLong();
+            if (version < 1 || version > VERSION) throw new IOException("Unsupported journal version " + version);
+            JournalEvent result;
+            if (type == PLACEMENT) {
+                String worldKey = readString(in);
+                worldKeyBytes(worldKey);
+                PlacementKey key = new PlacementKey(worldKey, in.readLong(),
+                        new ChunkPos(in.readInt(), in.readInt()), readString(in), readString(in),
+                        in.readInt(), in.readInt(), in.readInt(), in.readInt(), in.readLong());
+                int count = in.readInt(); if (count < 0 || count > 2_000_000) throw new IOException("Invalid write count");
+                List<BlockWrite> writes = new ArrayList<>(count);
+                for (int i = 0; i < count; i++) {
+                    int x=in.readInt(), y=in.readInt(), z=in.readInt(), layer=in.readUnsignedByte(), n=in.readInt();
+                    if (n < 1 || n > 65_536) throw new IOException("Invalid state payload size");
+                    byte[] state = in.readNBytes(n); if (state.length != n) throw new EOFException();
+                    writes.add(new BlockWrite(x,y,z,layer,state));
+                }
+                List<BlockEntityIntent> blockEntities = new ArrayList<>();
+                List<PhysicsIntent> physics = new ArrayList<>();
+                if (version >= 3) {
+                    int entityCount = in.readInt();
+                    if (entityCount < 0 || entityCount > 65_536) throw new IOException("Invalid block entity intent count");
+                    for (int i=0;i<entityCount;i++) {
+                        int x=in.readInt(), y=in.readInt(), z=in.readInt(); String entityType=readString(in);
+                        int n=in.readInt(); if(n<1||n>1_048_576) throw new IOException("Invalid block entity payload size");
+                        byte[] entityPayload=in.readNBytes(n); if(entityPayload.length!=n) throw new EOFException();
+                        blockEntities.add(new BlockEntityIntent(x,y,z,entityType,entityPayload));
+                    }
+                    int physicsCount=in.readInt();
+                    if (physicsCount < 0 || physicsCount > 2_000_000) throw new IOException("Invalid physics intent count");
+                    for (int i=0;i<physicsCount;i++) physics.add(new PhysicsIntent(in.readInt(),in.readInt(),in.readInt(),in.readBoolean()));
+                }
+                List<EntitySpawnIntent> entitySpawns = new ArrayList<>();
+                if (version >= 4) {
+                    int spawnCount = in.readInt();
+                    if (spawnCount < 0 || spawnCount > 65_536) throw new IOException("Invalid entity spawn intent count");
+                    for (int i=0;i<spawnCount;i++) {
+                        java.util.UUID uuid = new java.util.UUID(in.readLong(), in.readLong());
+                        String entityType = readString(in);
+                        double x=in.readDouble(), y=in.readDouble(), z=in.readDouble();
+                        float yaw=in.readFloat(), pitch=in.readFloat();
+                        int n=in.readInt(); if(n<0||n>1_048_576) throw new IOException("Invalid entity spawn payload size");
+                        byte[] entityPayload=in.readNBytes(n); if(entityPayload.length!=n) throw new EOFException();
+                        entitySpawns.add(new EntitySpawnIntent(uuid, entityType, x,y,z,yaw,pitch,entityPayload));
+                    }
+                }
+                if (writes.isEmpty() && blockEntities.isEmpty() && physics.isEmpty() && entitySpawns.isEmpty()) throw new IOException("Empty placement record");
+                result = new JournalEvent.PlacementCommitted(seq, new PlacementRecord(key, writes, blockEntities, physics, entitySpawns));
+            } else if (type == ANCHOR_COMPLETE) {
+                result = new JournalEvent.AnchorCompleted(seq, readWorldKey(in), new ChunkPos(in.readInt(), in.readInt()));
+            } else if (type == ANCHOR_STARTED) {
+                if (version < 2) throw new IOException("Anchor-start event requires journal version 2");
+                result = new JournalEvent.AnchorStarted(seq, readWorldKey(in), new ChunkPos(in.readInt(), in.readInt()));
+            } else if (type == CHUNK_APPLIED) {
+                if (version < 2) throw new IOException("Chunk-applied event requires journal version 2");
+                result = new JournalEvent.ChunkApplied(seq, readWorldKey(in), new ChunkPos(in.readInt(), in.readInt()), readString(in));
+            } else throw new IOException("Unknown journal event type " + type);
+            if (in.available() != 0) throw new IOException("Trailing bytes in journal event");
+            return result;
+        }
+    }
+
+    /**
+     * Caps serialized payload growth while encoding. The previous implementation built the
+     * entire placement in an unbounded ByteArrayOutputStream and checked MAX_FRAME only after
+     * allocation, allowing a single oversized placement to exhaust heap before rejection.
+     */
+    static final class BoundedOutputStream extends OutputStream {
+        private final OutputStream delegate;
+        private final long maximumBytes;
+        private long writtenBytes;
+
+        BoundedOutputStream(OutputStream delegate, long maximumBytes) {
+            this.delegate = Objects.requireNonNull(delegate, "delegate");
+            if (maximumBytes < 0) throw new IllegalArgumentException("maximumBytes must be non-negative");
+            this.maximumBytes = maximumBytes;
+        }
+
+        @Override public void write(int value) throws IOException {
+            reserve(1);
+            delegate.write(value);
+        }
+
+        @Override public void write(byte[] bytes, int offset, int length) throws IOException {
+            Objects.checkFromIndexSize(offset, length, bytes.length);
+            reserve(length);
+            delegate.write(bytes, offset, length);
+        }
+
+        @Override public void flush() throws IOException { delegate.flush(); }
+        @Override public void close() throws IOException { delegate.close(); }
+
+        private void reserve(int length) throws IOException {
+            if (length > maximumBytes - writtenBytes)
+                throw new IOException("Journal frame exceeds maximum size while encoding (limit "
+                        + maximumBytes + " bytes)");
+            writtenBytes += length;
+        }
+    }
+
+    private static byte[] encodePlacement(long seq, PlacementRecord record) throws IOException {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DataOutputStream out = new DataOutputStream(new BoundedOutputStream(bytes, MAX_FRAME))) {
+            PlacementKey k=record.key(); out.writeByte(VERSION); out.writeByte(PLACEMENT); out.writeLong(seq);
+            writeString(out,k.worldKey()); out.writeLong(k.worldSeed()); out.writeInt(k.anchor().x()); out.writeInt(k.anchor().z());
+            writeString(out,k.featureId()); writeString(out,k.structureId());
+            out.writeInt(k.originX()); out.writeInt(k.originY()); out.writeInt(k.originZ());
+            out.writeInt(k.rotationQuarterTurns()); out.writeLong(k.placementOrdinal());
+            out.writeInt(record.writes().size());
+            for (BlockWrite w : record.writes()) {
+                out.writeInt(w.x()); out.writeInt(w.y()); out.writeInt(w.z()); out.writeByte(w.layer());
+                byte[] state=w.canonicalState(); out.writeInt(state.length); out.write(state);
+            }
+            out.writeInt(record.blockEntities().size());
+            for (BlockEntityIntent entity : record.blockEntities()) {
+                out.writeInt(entity.x()); out.writeInt(entity.y()); out.writeInt(entity.z()); writeString(out, entity.type());
+                byte[] payload=entity.payload(); out.writeInt(payload.length); out.write(payload);
+            }
+            out.writeInt(record.physics().size());
+            for (PhysicsIntent intent : record.physics()) {
+                out.writeInt(intent.x()); out.writeInt(intent.y()); out.writeInt(intent.z()); out.writeBoolean(intent.applyPhysics());
+            }
+            out.writeInt(record.entitySpawns().size());
+            for (EntitySpawnIntent intent : record.entitySpawns()) {
+                out.writeLong(intent.stableUuid().getMostSignificantBits()); out.writeLong(intent.stableUuid().getLeastSignificantBits());
+                writeString(out, intent.type()); out.writeDouble(intent.x()); out.writeDouble(intent.y()); out.writeDouble(intent.z());
+                out.writeFloat(intent.yaw()); out.writeFloat(intent.pitch()); byte[] payload=intent.payload();
+                out.writeInt(payload.length); out.write(payload);
+            }
+        }
+        return bytes.toByteArray();
+    }
+
+    private static boolean readFully(FileChannel c, ByteBuffer b, long position) throws IOException {
+        while (b.hasRemaining()) { int n=c.read(b,position); if(n<0)return false; if(n==0)continue; position+=n; }
+        return true;
+    }
+    private static void writeString(DataOutput out,String s)throws IOException{
+        byte[] b=s.getBytes(StandardCharsets.UTF_8); if(b.length>1_048_576)throw new IOException("String too long"); out.writeInt(b.length);out.write(b);
+    }
+    private static String readString(DataInput in)throws IOException{
+        int n=in.readInt();if(n<0||n>1_048_576)throw new IOException("Invalid string length");byte[] b=new byte[n];in.readFully(b);
+        try {
+            return StandardCharsets.UTF_8.newDecoder()
+                    .onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT)
+                    .decode(ByteBuffer.wrap(b)).toString();
+        } catch (CharacterCodingException malformed) {
+            throw new IOException("Invalid UTF-8 string in journal", malformed);
+        }
+    }
+    private static String readWorldKey(DataInput in) throws IOException {
+        String value = readString(in);
+        worldKeyBytes(value);
+        return value;
+    }
+    private static int worldKeyBytes(String value) throws IOException {
+        if (value == null || value.isBlank()) throw new IOException("World key must be non-blank");
+        int length = value.getBytes(StandardCharsets.UTF_8).length;
+        if (length > MAX_WORLD_KEY_BYTES)
+            throw new IOException("World key exceeds " + MAX_WORLD_KEY_BYTES + " UTF-8 bytes");
+        return length;
+    }
+    private static long eventSequence(JournalEvent e){
+        if(e instanceof JournalEvent.PlacementCommitted p)return p.sequence();
+        if(e instanceof JournalEvent.AnchorStarted a)return a.sequence();
+        if(e instanceof JournalEvent.AnchorCompleted a)return a.sequence();
+        return ((JournalEvent.ChunkApplied)e).sequence();
+    }
+    private long sequenceOfPlacement(String id) throws IOException {
+        byte[] encoded = placementStore.get("placements", id);
+        if (encoded == null)
+            throw new IOException("Missing disk-backed placement sequence: " + id);
+        JournalEvent event = decode(encoded);
+        if (!(event instanceof JournalEvent.PlacementCommitted committed)
+                || !committed.record().key().stableId().equals(id)) {
+            throw new IOException("Disk-backed placement sequence identity mismatch: " + id);
+        }
+        long sequence = committed.sequence();
+        if (sequence <= 0)
+            throw new IOException("Invalid disk-backed placement sequence for " + id + ": " + sequence);
+        return sequence;
+    }
+    private long sequenceOfAnchor(AnchorId id) {
+        try { return requiredSequence(readAnchorSequence("completed-anchors", id), "completed anchor", id); }
+        catch (IOException failure) { throw new IllegalStateException("Could not read completed-anchor sequence", failure); }
+    }
+    private long sequenceOfAnchorStarted(AnchorId id) {
+        try { return requiredSequence(readAnchorSequence("started-anchors", id), "started anchor", id); }
+        catch (IOException failure) { throw new IllegalStateException("Could not read started-anchor sequence", failure); }
+    }
+    private long sequenceOfApplied(ChunkId id, String digest) {
+        try {
+            AppliedChunkState state = readAppliedChunkState(id);
+            if (state == null || !digest.equals(state.digest()))
+                throw new IllegalStateException("Applied digest index mismatch: " + id);
+            return state.sequence();
+        } catch (IOException failure) {
+            throw new IllegalStateException("Could not read applied-chunk sequence", failure);
+        }
+    }
+    private static long requiredSequence(Long sequence, String kind, Object id) {
+        if (sequence == null) throw new IllegalStateException("Missing " + kind + " sequence index: " + id);
+        return sequence;
+    }
+    private static boolean sameRecord(PlacementRecord a,PlacementRecord b){return a.key().equals(b.key())&&a.writes().equals(b.writes())&&a.blockEntities().equals(b.blockEntities())&&a.physics().equals(b.physics())&&a.entitySpawns().equals(b.entitySpawns());}
+    private record AnchorId(String worldKey,ChunkPos anchor){}
+    private record ChunkId(String worldKey,ChunkPos target){}
+    private record AppliedChunkState(String digest, long sequence) { }
+    @Override public void close() throws IOException {
+        lock.lock();
+        try {
+            if (closed) return;
+            closed = true;
+            IOException failure = null;
+            try { channel.force(true); } catch (IOException e) { failure = e; }
+            try { history.close(); } catch (IOException e) {
+                if (failure == null) failure = e; else failure.addSuppressed(e);
+            }
+            placementStore.close();
+            try { processLock.release(); } catch (IOException e) {
+                if (failure == null) failure = e; else failure.addSuppressed(e);
+            }
+            try { channel.close(); } catch (IOException e) {
+                if (failure == null) failure = e; else failure.addSuppressed(e);
+            }
+            if (failure != null) throw failure;
+        } finally { lock.unlock(); }
+    }
+
+    private void ensureOpen() throws IOException {
+        if (closed || !channel.isOpen()) throw new IOException("Placement journal is closed: " + path);
+        if (poisoned) throw new IOException("Placement journal is poisoned after a failed append rollback: " + path);
+    }
+
+    public JournalStats stats() throws IOException {
+        lock.lock();
+        try {
+            ensureOpen();
+            return new JournalStats(channel.size(), history.eventCount(), placementCount, startedAnchorCount,
+                    completedAnchorCount, appliedChunkCount, nextSequence - 1,
+                    recoveryDurationNanos, recoveredTailBytes);
+        } finally { lock.unlock(); }
+    }
+
+    public record JournalStats(long walBytes, long eventCount, long placementCount,
+                               long startedAnchorCount, long completedAnchorCount,
+                               long appliedChunkCount, long lastSequence,
+                               long recoveryDurationNanos, long recoveredTailBytes) { }
+}

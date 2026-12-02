@@ -1,0 +1,23 @@
+diff --git a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
+--- a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
++++ b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
+@@ -94,6 +94,19 @@
+         }
+     }
+ 
++    /**
++     * Writes one chunk and waits for LevelDB's synchronous durability boundary.
++     * Journal finalization must not acknowledge a chunk before this write is durable.
++     */
++    public void writeChunkDurable(IChunk chunk) throws IOException {
++        try (WriteBatch writeBatch = createBatch()) {
++            LevelDBChunkSerializer.INSTANCE.serialize(writeBatch, chunk);
++            WriteOptions writeOptions = new WriteOptions();
++            writeOptions.sync(true);
++            this.db.write(writeBatch, writeOptions);
++        }
++    }
++
+     void writeBatch(WriteBatch writeBatch) {
+         WriteOptions writeOptions = new WriteOptions();
+         writeOptions.sync(false);

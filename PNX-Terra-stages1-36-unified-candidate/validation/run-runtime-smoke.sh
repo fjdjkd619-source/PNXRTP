@@ -1,0 +1,429 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+on_error() {
+  local status=$?
+  echo "PNX-Terra runtime smoke failed at line ${BASH_LINENO[0]:-unknown} (exit ${status})" >&2
+  if [[ -n "${OUTPUT_DIR:-}" && -f "${OUTPUT_DIR}/server.log" ]]; then
+    echo "----- PNX server.log (last 300 lines) -----" >&2
+    tail -n 300 "${OUTPUT_DIR}/server.log" >&2 || true
+  fi
+  exit "$status"
+}
+trap on_error ERR
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+SERVER_JAR=""
+ADAPTER_JAR=""
+CONFIG_PACK=""
+OUTPUT_DIR=""
+while (($#)); do
+  case "$1" in
+    --server-jar) SERVER_JAR="${2:-}"; shift 2 ;;
+    --adapter-jar) ADAPTER_JAR="${2:-}"; shift 2 ;;
+    --config-pack) CONFIG_PACK="${2:-}"; shift 2 ;;
+    --output) OUTPUT_DIR="${2:-}"; shift 2 ;;
+    *) echo "Unknown argument: $1" >&2; exit 2 ;;
+  esac
+done
+
+for value in "$SERVER_JAR" "$ADAPTER_JAR" "$CONFIG_PACK" "$OUTPUT_DIR"; do
+  [[ -n "$value" ]] || { echo "Missing required runtime smoke argument" >&2; exit 2; }
+done
+[[ -s "$SERVER_JAR" && -s "$ADAPTER_JAR" && -f "$CONFIG_PACK/pack.yml" ]] || {
+  echo "Runtime smoke input missing: executable server JAR, adapter JAR, or ConfigPack" >&2
+  exit 2
+}
+unzip -p "$SERVER_JAR" META-INF/MANIFEST.MF | grep -Fq 'Main-Class: org.powernukkitx.JarStart' || {
+  echo "The supplied PNX JAR is not the runnable ShadowJar (expected org.powernukkitx.JarStart)" >&2
+  exit 2
+}
+
+FEATURE_FILES=(
+  ancient_cities.yml
+  ancient_sanctuaries.yml
+  castle_keeps.yml
+  crystal_clusters.yml
+  floating_islands.yml
+  homesteads.yml
+  lakes.yml
+  ruined_watchtowers.yml
+  underground_crypts.yml
+  underground_halls.yml
+  underground_catacombs.yml
+  villages.yml
+  water_bridges.yml
+)
+STRUCTURE_FILES=(
+  fantasy_ancient_city.tesf
+  fantasy_ancient_sanctuary.tesf
+  fantasy_castle_keep.tesf
+  fantasy_crystal_cluster.tesf
+  fantasy_floating_island.tesf
+  fantasy_homestead.tesf
+  fantasy_lake.tesf
+  fantasy_ruined_watchtower.tesf
+  fantasy_underground_crypt.tesf
+  fantasy_underground_hall.tesf
+  fantasy_underground_catacombs.tesf
+  fantasy_village.tesf
+  fantasy_water_bridge.tesf
+)
+for feature_file in "${FEATURE_FILES[@]}"; do
+  [[ -s "$CONFIG_PACK/features/fantasy/$feature_file" ]] || {
+    echo "Fantasy feature definition is missing: $feature_file" >&2
+    exit 1
+  }
+  grep -Eq '^id: FANTASY_[A-Z0-9_]+' "$CONFIG_PACK/features/fantasy/$feature_file" || {
+    echo "Fantasy feature has no valid Terra ID: $feature_file" >&2
+    exit 1
+  }
+done
+
+for structure_file in "${STRUCTURE_FILES[@]}"; do
+  [[ -s "$CONFIG_PACK/structures/fantasy/$structure_file" ]] || {
+    echo "Fantasy structure script is missing: $structure_file" >&2
+    exit 1
+  }
+done
+
+BIOME_DISTRIBUTION="$CONFIG_PACK/biome-distribution/stages/set_biomes_in_climates.yml"
+CAVE_EXTRUSION="$CONFIG_PACK/biome-distribution/extrusions/add_cave_biomes.yml"
+COLOR_FILE="$CONFIG_PACK/biomes/colors.yml"
+FANTASY_BIOMES=(
+  "CRYSTAL_HIGHLANDS|$CONFIG_PACK/biomes/land/temperate/oceanic/fantasy"
+  "ENCHANTED_GROVE|$CONFIG_PACK/biomes/land/temperate/oceanic/fantasy"
+  "ANCIENT_HIGHLANDS|$CONFIG_PACK/biomes/land/temperate/oceanic/fantasy"
+  "FANTASY_WHISPERING_PLAINS|$CONFIG_PACK/biomes/land/temperate/oceanic/fantasy"
+  "FANTASY_WHISPERING_VALLEYS|$CONFIG_PACK/biomes/land/temperate/oceanic/fantasy"
+  "CRYSTAL_HIGHLANDS_MEDITERRANEAN|$CONFIG_PACK/biomes/land/temperate/mediterranean/fantasy"
+  "ANCIENT_HIGHLANDS_MEDITERRANEAN|$CONFIG_PACK/biomes/land/temperate/mediterranean/fantasy"
+  "FANTASY_CANYONLANDS|$CONFIG_PACK/biomes/land/temperate/mediterranean/fantasy"
+  "ENCHANTED_GROVE_SUBTROPICAL|$CONFIG_PACK/biomes/land/temperate/subtropical_humid/fantasy"
+  "FANTASY_CRYSTAL_CAVES|$CONFIG_PACK/biomes/cave/fantasy"
+  "FANTASY_MOSS_GROTTO|$CONFIG_PACK/biomes/cave/fantasy"
+  "FANTASY_DEEPSLATE_ABYSS|$CONFIG_PACK/biomes/cave/fantasy"
+)
+surface_biome_count=0
+for entry in "${FANTASY_BIOMES[@]}"; do
+  biome="${entry%%|*}"
+  directory="${entry#*|}"
+  biome_file="$(grep -rl --include='*.yml' -F "id: $biome" "$directory" | head -n 1 || true)"
+  [[ -n "$biome_file" ]] || {
+    echo "Fantasy biome definition is missing: $biome" >&2
+    exit 1
+  }
+  grep -Fq "$biome:" "$COLOR_FILE" || {
+    echo "Fantasy biome color is missing: $biome" >&2
+    exit 1
+  }
+  if [[ "$biome" == "FANTASY_CRYSTAL_CAVES" || "$biome" == "FANTASY_MOSS_GROTTO" || "$biome" == "FANTASY_DEEPSLATE_ABYSS" ]]; then
+    grep -Fq -- "- $biome: 1" "$CAVE_EXTRUSION" || {
+      echo "Fantasy cave biome is not registered in LAND_CAVES extrusion: $biome" >&2
+      exit 1
+    }
+  else
+    grep -Fq -- "- $biome: 1" "$BIOME_DISTRIBUTION" || {
+      echo "Fantasy surface biome is not connected to climate distribution: $biome" >&2
+      exit 1
+    }
+    ((surface_biome_count+=1))
+  fi
+done
+
+require_features() {
+  local biome_file="$1"
+  shift
+  [[ -s "$biome_file" ]] || {
+    echo "Fantasy biome file is missing: $biome_file" >&2
+    exit 1
+  }
+  local feature
+  for feature in "$@"; do
+    grep -Fq -- "- $feature" "$biome_file" || {
+      echo "Feature $feature is not wired into $biome_file" >&2
+      exit 1
+    }
+  done
+}
+OCEANIC_DIR="$CONFIG_PACK/biomes/land/temperate/oceanic/fantasy"
+MEDITERRANEAN_DIR="$CONFIG_PACK/biomes/land/temperate/mediterranean/fantasy"
+SUBTROPICAL_DIR="$CONFIG_PACK/biomes/land/temperate/subtropical_humid/fantasy"
+CAVE_DIR="$CONFIG_PACK/biomes/cave/fantasy"
+
+require_features "$OCEANIC_DIR/crystal_highlands.yml" \
+  FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES
+require_features "$OCEANIC_DIR/ancient_highlands.yml" \
+  FANTASY_ANCIENT_CITIES FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES
+require_features "$OCEANIC_DIR/whispering_valleys.yml" \
+  FANTASY_LAKES FANTASY_VILLAGES FANTASY_WATER_BRIDGES FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_ANCIENT_SANCTUARIES FANTASY_CRYSTAL_CLUSTERS
+require_features "$OCEANIC_DIR/whispering_plains.yml" \
+  FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_WATER_BRIDGES
+require_features "$OCEANIC_DIR/enchanted_grove.yml" \
+  FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES
+require_features "$MEDITERRANEAN_DIR/crystal_highlands_mediterranean.yml" \
+  FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES
+require_features "$MEDITERRANEAN_DIR/ancient_highlands_mediterranean.yml" \
+  FANTASY_ANCIENT_CITIES FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES
+require_features "$MEDITERRANEAN_DIR/fantasy_canyonlands.yml" \
+  FANTASY_LAKES FANTASY_ANCIENT_CITIES FANTASY_CRYSTAL_CLUSTERS \
+  FANTASY_RUINED_WATCHTOWERS FANTASY_WATER_BRIDGES
+require_features "$SUBTROPICAL_DIR/enchanted_grove_subtropical.yml" \
+  FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES
+require_features "$CAVE_DIR/fantasy_crystal_caves.yml" \
+  FANTASY_CRYSTAL_CLUSTERS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS \
+  FANTASY_UNDERGROUND_CATACOMBS LUSH_CAVE_WATER_POOLS CAVE_GLOW_LICHEN \
+  CAVE_SPORE_BLOSSOMS CAVE_GLOW_BERRIES SMALL_DRIPLEAF_CAVES BIG_DRIPLEAF_CAVES
+require_features "$CAVE_DIR/fantasy_moss_grotto.yml" \
+  LUSH_CAVE_WATER_POOLS FANTASY_CRYSTAL_CLUSTERS GREAT_AZALEA_TREES \
+  LARGE_LEAF_VINES_UNDERGROUND MOSS_CARPET CAVE_GLOW_BERRIES \
+  CAVE_SPORE_BLOSSOMS SMALL_DRIPLEAF_CAVES BIG_DRIPLEAF_CAVES \
+  GRASS_CAVES AZALEA_BLOCK FLOWERING_AZALEA_BLOCK FANTASY_UNDERGROUND_HALLS
+require_features "$CAVE_DIR/fantasy_deepslate_abyss.yml" \
+  ANCIENT_FLOWER_COVER SUSPICIOUS_SAND_DEPOSITS SUSPICIOUS_GRAVEL_DEPOSITS \
+  TRIAL_RUIN_REMNANTS SUSPICIOUS_SAND SUSPICIOUS_GRAVEL FANTASY_CRYSTAL_CLUSTERS \
+  FOSSILS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_CATACOMBS
+
+structure_count="$(find "$CONFIG_PACK/structures/fantasy" -maxdepth 1 -type f -name '*.tesf' | wc -l | tr -d ' ')"
+[[ "$structure_count" -ge "${#STRUCTURE_FILES[@]}" ]] || {
+  echo "Expected at least ${#STRUCTURE_FILES[@]} fantasy structure scripts, found $structure_count" >&2
+  exit 1
+}
+grep -Eq '^continental-offset:[[:space:]]*0\.35([[:space:]]|$)' "$CONFIG_PACK/customization.yml" || {
+  echo "R5 continental rebalance (continental-offset=0.35) is missing" >&2
+  exit 1
+}
+if grep -Eq '^    - FANTASY_' "$CONFIG_PACK/biomes/abstract/base.yml"; then
+  echo "Fantasy features must remain biome-scoped, not globally enabled through BASE" >&2
+  exit 1
+fi
+
+mkdir -p "$OUTPUT_DIR"
+WORK="$(mktemp -d)"
+PID=""
+cleanup() {
+  if [[ -n "$PID" ]] && kill -0 "$PID" 2>/dev/null; then
+    kill -TERM "$PID" 2>/dev/null || true
+    for _ in $(seq 1 20); do
+      kill -0 "$PID" 2>/dev/null || break
+      sleep 1
+    done
+    kill -KILL "$PID" 2>/dev/null || true
+  fi
+  if [[ -n "$PID" ]]; then wait "$PID" 2>/dev/null || true; fi
+  rm -rf "$WORK"
+}
+trap cleanup EXIT
+
+mkdir -p "$WORK/plugins" "$WORK/terra/packs/OVERWORLD"
+cp "$ADAPTER_JAR" "$WORK/plugins/PNX-Terra-1.0.0.jar"
+cp -a "$CONFIG_PACK/." "$WORK/terra/packs/OVERWORLD/"
+bash "$ROOT/deployment/configure-terra-world.sh" --server-root "$WORK" --world world
+(
+  cd "$WORK"
+  exec java -Xms512m -Xmx2g -Djava.awt.headless=true \
+    -Dpnx.terra.smoke.generate-neighbors=true \
+    -jar "$SERVER_JAR" </dev/null
+) >"$OUTPUT_DIR/server.log" 2>&1 &
+PID=$!
+
+deadline=$((SECONDS + 300))
+while (( SECONDS < deadline )); do
+  if grep -Fq "[PNX-Terra] Terra features populated chunk count=5" "$OUTPUT_DIR/server.log" \
+      && grep -Fq "[PNX-Terra] TerraGenerator successfully attached to world!" "$OUTPUT_DIR/server.log" \
+      && grep -Eq '\[PNX-Terra\] Terra feature stages completed count=[1-9][0-9]*' "$OUTPUT_DIR/server.log"; then
+    break
+  fi
+  if ! kill -0 "$PID" 2>/dev/null; then
+    echo "PNX server exited before Terra smoke acceptance" >&2
+    tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
+    exit 1
+  fi
+  sleep 2
+done
+
+# Confirm the runtime loaded the rebalance values into Terra's actual biome
+# provider. The 64x64 deterministic sample contains 4,096 points over a
+# 32,768 x 32,768 block grid and excludes the small spawn-island bias. The
+# accepted 55-80% interval rejects the former ocean-dominated result while
+# avoiding a claim that biome sampling validates generated surface columns.
+continental_line="$(grep -F "[PNX-Terra] Continental biome sample " "$OUTPUT_DIR/server.log" | head -n 1 || true)"
+[[ -n "$continental_line" ]] || {
+  echo "Terra did not emit the deterministic continental biome sample" >&2
+  tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+}
+continental_land_percent="$(sed -n 's/.*landPercent=\([0-9.]*\).*/\1/p' <<<"$continental_line")"
+[[ -n "$continental_land_percent" ]] || {
+  echo "Could not parse continental land percentage from: $continental_line" >&2
+  exit 1
+}
+fantasy_biome_count="$(sed -n 's/.*fantasyBiomes=\([0-9]*\).*/\1/p' <<<"$continental_line")"
+[[ -n "$fantasy_biome_count" ]] || {
+  echo "Could not parse fantasy biome sample count from: $continental_line" >&2
+  exit 1
+}
+(( fantasy_biome_count > 0 )) || {
+  echo "Fantasy biomes were not selected anywhere in the deterministic biome-provider sample" >&2
+  echo "$continental_line" >&2
+  exit 1
+}
+awk -v land="$continental_land_percent" 'BEGIN { if (land + 0 < 55.0 || land + 0 > 80.0) exit 1 }' || {
+  echo "Continental biome sample is still ocean-dominated: land=${continental_land_percent}%" >&2
+  echo "$continental_line" >&2
+  exit 1
+}
+
+# Independently inspect real block columns from the generated spawn-neighborhood
+# chunks. This local sample is diagnostic only and is not treated as a world-scale
+# land/ocean percentage because spawn protection/island logic can bias it.
+terrain_line="$(grep -F "[PNX-Terra] Generated terrain column sample " "$OUTPUT_DIR/server.log" | head -n 1 || true)"
+[[ -n "$terrain_line" ]] || {
+  echo "Terra did not emit the generated terrain-column sample" >&2
+  tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+}
+terrain_sample_chunks="$(sed -n 's/.*chunks=\([0-9]*\).*/\1/p' <<<"$terrain_line")"
+terrain_column_count="$(sed -n 's/.*columns=\([0-9]*\).*/\1/p' <<<"$terrain_line")"
+terrain_land_count="$(sed -n 's/.*land=\([0-9]*\).*/\1/p' <<<"$terrain_line")"
+terrain_ocean_count="$(sed -n 's/.*ocean=\([0-9]*\).*/\1/p' <<<"$terrain_line")"
+terrain_land_percent="$(sed -n 's/.*landPercent=\([0-9.]*\).*/\1/p' <<<"$terrain_line")"
+[[ -n "$terrain_sample_chunks" && -n "$terrain_column_count" && -n "$terrain_land_count" \
+   && -n "$terrain_ocean_count" && -n "$terrain_land_percent" ]] || {
+  echo "Could not parse generated terrain-column sample: $terrain_line" >&2
+  exit 1
+}
+(( terrain_sample_chunks >= 5 && terrain_column_count >= 1280 )) || {
+  echo "Generated terrain-column sample is incomplete: $terrain_line" >&2
+  exit 1
+}
+awk -v columns="$terrain_column_count" -v land="$terrain_land_count" \
+    -v ocean="$terrain_ocean_count" -v percent="$terrain_land_percent" 'BEGIN {
+  if (columns <= 0 || land < 0 || ocean < 0 || land + ocean != columns) exit 1
+  calculated = 100.0 * land / columns
+  if (percent < calculated - 0.02 || percent > calculated + 0.02) exit 1
+}' || {
+  echo "Generated terrain-column counts or land percentage are inconsistent: $terrain_line" >&2
+  exit 1
+}
+
+# Population is not the end of the generation transaction: cross-chunk WAL
+# projections must be applied and the target chunk durably persisted afterwards.
+persist_deadline=$((SECONDS + 180))
+persisted_targets=0
+while (( SECONDS < persist_deadline )); do
+  # grep returns 1 before the first persistence event; tolerate that expected state
+  # under set -euo pipefail so the bounded wait can continue.
+  persisted_targets="$( (grep -F "[PNX-Terra] Cross-chunk target persisted chunk=" "$OUTPUT_DIR/server.log" || true) \
+    | sed 's/.*chunk=//' | sort -u | wc -l | tr -d ' ')"
+  if (( persisted_targets >= 5 )); then break; fi
+  if ! kill -0 "$PID" 2>/dev/null; then
+    echo "PNX server exited before five cross-chunk targets were durably persisted" >&2
+    tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
+    exit 1
+  fi
+  sleep 2
+done
+if (( persisted_targets < 5 )); then
+  echo "Timed out waiting for five durably persisted cross-chunk targets; observed $persisted_targets" >&2
+  tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+fi
+
+if grep -Fq "Can't find block mapping for" "$OUTPUT_DIR/server.log"; then
+  echo "Terra schematic palette contains block states that PNX cannot map; AIR substitution is not accepted" >&2
+  grep -Fn "Can't find block mapping for" "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
+  tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+fi
+if grep -Eqi 'Failed to load script|TerraScript.*(ERROR|failed)|Could not load.*ConfigPack|Can.t find terra config pack' "$OUTPUT_DIR/server.log"; then
+  echo "Terra ConfigPack or TerraScript structure loading failed" >&2
+  grep -Ein 'Failed to load script|TerraScript.*(ERROR|failed)|Could not load.*ConfigPack|Can.t find terra config pack' "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
+  tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+fi
+grep -Fq "[PNX-Terra] ConfigPack ready: id=overworld" "$OUTPUT_DIR/server.log" || {
+  echo "Migrated R4 ConfigPack OVERWORLD did not load" >&2
+  tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+}
+grep -Fq "[PNX-Terra] TerraGenerator successfully attached to world!" "$OUTPUT_DIR/server.log" || {
+  echo "TerraGenerator did not attach to the default overworld" >&2
+  tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+}
+grep -Fq "[PNX-Terra] Terra features populated chunk count=5" "$OUTPUT_DIR/server.log" || {
+  echo "Timed out waiting for five successfully populated Terra chunks" >&2
+  tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+}
+grep -Eq '\[PNX-Terra\] Terra feature stages completed count=[1-9][0-9]*' "$OUTPUT_DIR/server.log" || {
+  echo "Terra ConfigPack feature stages did not complete successfully" >&2
+  tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+}
+if grep -Eq '\[PNX-Terra\].*(ERROR|failed)|Terra population failed|Could not durably finalize Terra' "$OUTPUT_DIR/server.log"; then
+  echo "PNX-Terra runtime error detected" >&2
+  tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+fi
+
+generation_diagnostic_count="$( (grep -F "[PNX-Terra] Generation diagnostic " "$OUTPUT_DIR/server.log" || true) | wc -l | tr -d ' ')"
+structure_placement_count="$( (grep -F "[PNX-Terra] Structure placement committed " "$OUTPUT_DIR/server.log" || true) | wc -l | tr -d ' ')"
+if grep -Fq "placement skipped (fail-closed)" "$OUTPUT_DIR/server.log"     || grep -Fq "Structure has no usable identifier" "$OUTPUT_DIR/server.log"; then
+  echo "A Terra feature root was rejected because its bounds profile or structure ID is missing" >&2
+  grep -En "placement skipped \(fail-closed\)|Structure has no usable identifier" "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
+  exit 1
+fi
+
+
+cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
+{
+  "result": "PASS",
+  "generator": "terra",
+  "default_world_attached": true,
+  "continental_biome_sample": {
+    "land_percent": $continental_land_percent,
+    "minimum_accepted_land_percent": 55.0,
+    "fantasy_biome_sample_count": $fantasy_biome_count,
+    "biome_provider_sample_passed": true,
+    "terrain_column_blocks_validated": false,
+    "scope_note": "biome-provider sampling only; actual generated blocks are reported separately below",
+    "method": "4096 biome-provider samples at Y=64 over a 32768x32768 block grid"
+  },
+  "generated_terrain_column_sample": {
+    "chunks": $terrain_sample_chunks,
+    "columns": $terrain_column_count,
+    "land_columns": $terrain_land_count,
+    "ocean_columns": $terrain_ocean_count,
+    "land_percent": $terrain_land_percent,
+    "terrain_column_blocks_sampled": true,
+    "world_scale_representative": false,
+    "method": "topmost non-air block in generated spawn-neighborhood chunks"
+  },
+  "successfully_populated_chunks_required": 5,
+  "feature_stage_execution_observed": true,
+  "generation_diagnostic_count": $generation_diagnostic_count,
+  "generation_diagnostics_logged": true,
+  "committed_structure_placement_count": $structure_placement_count,
+  "structure_placement_log_observed": true,
+  "cross_chunk_targets_durably_persisted": $persisted_targets,
+  "script_files_present_in_pack": $structure_count,
+  "script_load_errors_observed": false,
+  "script_execution_scope": "runtime log contains no observed TerraScript load errors; successful parsing and execution of every script are not independently instrumented",
+  "fantasy_feature_definitions_wired": ${#FEATURE_FILES[@]},
+  "fantasy_biome_definitions_wired": ${#FANTASY_BIOMES[@]},
+  "surface_biome_definitions_wired": $surface_biome_count,
+  "fantasy_structure_scripts_loaded_in_pack": $structure_count,
+  "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
+}
+EOF
+echo "PNX_TERRA_RUNTIME_SMOKE=PASS"

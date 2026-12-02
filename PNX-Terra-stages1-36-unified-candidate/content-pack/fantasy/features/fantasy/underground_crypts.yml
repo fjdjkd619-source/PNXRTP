@@ -1,0 +1,52 @@
+id: FANTASY_UNDERGROUND_CRYPTS
+type: FEATURE
+
+distributor:
+  type: PADDED_GRID
+  width: 192
+  padding: 64
+  salt: 48103
+
+# Anchor on a cave ceiling: solid at the origin and open cave air immediately below.
+# The structure geometry extends down from this ceiling anchor into the chamber.
+locator:
+  type: AND
+  locators:
+    - type: RANDOM
+      amount: 12
+      height: &range
+        min: ${meta.yml:bottom-y} + 20
+        max: ${meta.yml:ocean-level} - 24
+    - type: PATTERN
+      range: *range
+      pattern:
+        type: AND
+        patterns:
+          - type: MATCH_SOLID
+            offset: 0
+          - type: MATCH_AIR
+            offset: -1
+          - type: MATCH_AIR
+            offset: -2
+          - type: MATCH_AIR
+            offset: -3
+          - type: MATCH_AIR
+            offset: -4
+          - type: MATCH_AIR
+            offset: -5
+          - type: MATCH_SOLID
+            offset: -6
+
+    - type: ADJACENT_PATTERN
+      range: *range
+      match-all: false
+      pattern:
+        type: MATCH_AIR
+        offset:
+          min: -3
+          max: -1
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_underground_crypt

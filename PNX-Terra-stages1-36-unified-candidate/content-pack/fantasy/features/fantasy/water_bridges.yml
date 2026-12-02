@@ -1,0 +1,25 @@
+id: FANTASY_WATER_BRIDGES
+type: FEATURE
+
+distributor:
+  type: PADDED_GRID
+  width: 384
+  padding: 64
+  salt: 48105
+
+locator:
+  type: PATTERN
+  # Search the full surface-water elevation band so bridges can cross
+  # rivers above sea level as well as lowland channels.
+  range:
+    min: ${meta.yml:ocean-level} - 1
+    max: $meta.yml:top-y
+  pattern:
+    type: MATCH
+    block: minecraft:water
+    offset: 0
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_water_bridge

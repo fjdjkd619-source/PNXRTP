@@ -1,0 +1,92 @@
+diff --git a/src/main/java/org/powernukkitx/entity/Entity.java b/src/main/java/org/powernukkitx/entity/Entity.java
+--- a/src/main/java/org/powernukkitx/entity/Entity.java
++++ b/src/main/java/org/powernukkitx/entity/Entity.java
+@@ -121,5 +121,6 @@
+     public static final Entity[] EMPTY_ARRAY = new Entity[0];
+     protected final ActorDataMap actorDataMap = new ActorDataMap();
+     public static AtomicLong entityCount = new AtomicLong(1);
++    private static final ThreadLocal<Boolean> GENERATION_ENTITY_CREATION = ThreadLocal.withInitial(() -> false);
+     public final List<Entity> passengers = new ArrayList<>();
+     public final AxisAlignedBB offsetBoundingBox = new SimpleAxisAlignedBB(0, 0, 0, 0, 0, 0);
+@@ -240,5 +241,8 @@
+     private int maxHealth = 20;
+     protected String name;
+     private volatile boolean initialized;
++    private boolean generationActivationPending;
++    private boolean generationRegisteredForSave;
++    private boolean generationActivationComplete;
+     protected volatile boolean saveWithChunk = true;
+     private final Map<String, Integer> intProperties = new LinkedHashMap<>();
+@@ -353,5 +356,18 @@
+         Identifier.assertValid(identifier);
+         return Registries.ENTITY.provideEntity(identifier, chunk, nbt, args);
+     }
++    /** Construct an entity for a durable generation transaction without registering or scheduling it. */
++    @Nullable
++    public static Entity createEntityForGeneration(@NotNull String identifier, @NotNull IChunk chunk,
++                                                   @NotNull CompoundTag nbt) {
++        boolean previous = GENERATION_ENTITY_CREATION.get();
++        GENERATION_ENTITY_CREATION.set(true);
++        try {
++            return createEntity(identifier, chunk, nbt);
++        } finally {
++            if (previous) GENERATION_ENTITY_CREATION.set(true);
++            else GENERATION_ENTITY_CREATION.remove();
++        }
++    }
+ 
+     /**
+@@ -670,5 +686,6 @@
+         this.temporalVector = new Vector3();
+         this.justCreated = true;
+         this.nbt = nbt;
++        this.generationActivationPending = GENERATION_ENTITY_CREATION.get();
+ 
+         // Restore entity properties from NBT (overwriting defaults)
+@@ -760,5 +777,11 @@
+                 return;
+             }
+             this.initialized = true;
++            if (this.generationActivationPending) {
++                EntitySpawnEvent event = new EntitySpawnEvent(this);
++                this.server.getPluginManager().callEvent(event);
++                if (event.isCancelled()) this.close(false);
++                return;
++            }
+ 
+             this.chunk.addEntity(this);
+@@ -778,5 +801,34 @@
+         }
+     }
+ 
++    /** Register in the chunk save set without exposing the entity to Level ticking or clients. */
++    public final boolean registerForGenerationSave() {
++        if (this.closed || !this.generationActivationPending) return false;
++        if (this.generationRegisteredForSave) return true;
++        // Publish the flag only after the chunk accepted the entity. If registration throws,
++        // the transaction can retry this idempotent UUID-keyed chunk insertion.
++        this.chunk.addEntity(this);
++        this.generationRegisteredForSave = true;
++        return true;
++    }
++
++    /**
++     * Idempotently activate a staged entity after its owning chunk save succeeds.
++     * Keep the pending flag until every publication step completes: Level registration,
++     * ticking registration and client publication are keyed/idempotent, so a retry after
++     * a partial failure safely resumes without duplicating the entity.
++     */
++    public final boolean activateAfterGenerationCommit() {
++        if (this.closed) return false;
++        if (this.generationActivationComplete) return true;
++        if (!this.generationActivationPending || !this.generationRegisteredForSave) return false;
++        this.level.addEntity(this);
++        this.scheduleUpdate();
++        this.lastUpdate = this.level.getTick();
++        this.spawnToAll();
++        this.generationActivationPending = false;
++        this.generationActivationComplete = true;
++        return true;
++    }
+     public Set<String> typeFamily() {
+         if (isCustomEntity()) {

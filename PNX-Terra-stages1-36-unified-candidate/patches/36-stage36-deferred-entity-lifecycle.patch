@@ -1,0 +1,100 @@
+diff --git a/src/main/java/org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator.java b/src/main/java/org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator.java
+index a07cce9..10b9f1e 100644
+--- a/src/main/java/org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator.java
++++ b/src/main/java/org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator.java
+@@ -69,12 +69,13 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
+                     List<org.powernukkitx.terra.crosschunk.journal.EntitySpawnIntent> entitySpawns =
+                             PlacementProjection.resolveEntitySpawns(pending.records, target);
+                     pending.chunk.applyEntitySpawnIntents(entitySpawns);
++                    if (!entitySpawns.isEmpty()) pending.chunk.prepareEntitySpawnIntentsForSave();
+                     if (!blockEntities.isEmpty() || !entitySpawns.isEmpty()) {
+                         // Some PNX BlockEntity constructors schedule their own tick immediately.
+                         // Persist in the same level-scheduler task before that heartbeat can run them.
+                         pending.chunk.saveDurably();
+-                        pending.chunk.confirmBlockEntityIntents();
+                         pending.chunk.confirmEntitySpawnIntents();
++                        pending.chunk.confirmBlockEntityIntents();
+                     }
+                 } catch (Exception failure) {
+                     pending.chunk.rollbackEntitySpawnIntents();
+@@ -128,6 +129,7 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
+             if (!intents.isEmpty()) throw new UnsupportedOperationException("Entity spawn intents are not supported by this chunk adapter");
+         }
+         default void rollbackEntitySpawnIntents() { }
++        default void prepareEntitySpawnIntentsForSave() { }
+         default void confirmEntitySpawnIntents() { }
+         default void applyPhysicsIntents(List<org.powernukkitx.terra.crosschunk.journal.PhysicsIntent> intents) throws Exception {
+             if (intents.stream().anyMatch(org.powernukkitx.terra.crosschunk.journal.PhysicsIntent::applyPhysics))
+diff --git a/src/main/java/org/powernukkitx/terra/crosschunk/finalize/PnxChunkHandle.java b/src/main/java/org/powernukkitx/terra/crosschunk/finalize/PnxChunkHandle.java
+index 92a60fe..b0e140c 100644
+--- a/src/main/java/org/powernukkitx/terra/crosschunk/finalize/PnxChunkHandle.java
++++ b/src/main/java/org/powernukkitx/terra/crosschunk/finalize/PnxChunkHandle.java
+@@ -100,6 +100,12 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
+         if (!rollback.created().isEmpty()) chunk.setChanged();
+     }
+ 
++    @Override
++    public void prepareEntitySpawnIntentsForSave() {
++        PnxEntitySpawnIntentApplier.prepareForDurableSave(pendingEntitySpawnBatch);
++        if (!pendingEntitySpawnBatch.created().isEmpty()) chunk.setChanged();
++    }
++
+     @Override
+     public void confirmEntitySpawnIntents() {
+         PnxEntitySpawnIntentApplier.Batch committed = pendingEntitySpawnBatch;
+diff --git a/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java b/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java
+index b4785d2..cb63183 100644
+--- a/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java
++++ b/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java
+@@ -60,7 +60,7 @@ public final class PnxEntitySpawnIntentApplier {
+                 CompoundTag nbt = Entity.getDefaultNBT(
+                         new Vector3(intent.x(), intent.y(), intent.z()), null, intent.yaw(), intent.pitch())
+                         .putString("uuid", intent.stableUuid().toString());
+-                Entity entity = Entity.createEntity(intent.type(), chunk, nbt);
++                Entity entity = Entity.createEntityForGeneration(intent.type(), chunk, nbt);
+                 if (entity == null) throw new IOException("PNX entity registry has no factory for " + intent.type());
+                 created.add(entity);
+                 if (entity.isClosed()) throw new IOException("PNX cancelled or rejected entity spawn " + intent.stableUuid());
+@@ -99,9 +99,25 @@ public final class PnxEntitySpawnIntentApplier {
+         return Math.abs(left - right) <= 1.0e-5;
+     }
+ 
++    /** Add staged entities to the chunk's save set without registering them in the ticking Level. */
++    public static void prepareForDurableSave(Batch batch) {
++        Objects.requireNonNull(batch, "batch");
++        for (Entity entity : batch.created()) {
++            if (!entity.registerForGenerationSave()) {
++                throw new IllegalStateException("Could not stage generation entity for durable save " + entity.getUniqueId());
++            }
++        }
++    }
++
++    /** Activate and publish only after the synchronous chunk save has completed successfully. */
+     public static void confirm(Batch batch) {
+         Objects.requireNonNull(batch, "batch");
+-        for (Entity entity : batch.all()) entity.spawnToAll();
++        for (Entity entity : batch.stagedToActivate()) {
++            // PNX activation owns Level registration, ticking registration and publication.
++            if (!entity.activateAfterGenerationCommit()) {
++                throw new IllegalStateException("Could not activate staged generation entity " + entity.getUniqueId());
++            }
++        }
+     }
+ 
+     public static void rollback(Batch batch) {
+diff --git a/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java b/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java
+--- a/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java
++++ b/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java
+@@ -140,7 +140,11 @@
+-    public record Batch(List<Entity> created, List<Entity> all) {
++    public record Batch(List<Entity> created, List<Entity> all, List<Entity> stagedToActivate) {
++        public Batch(List<Entity> created, List<Entity> all) {
++            this(created, all, created);
++        }
+         public Batch {
+             created = List.copyOf(created);
+             all = List.copyOf(all);
++            stagedToActivate = List.copyOf(stagedToActivate);
+         }
+     }
+ }

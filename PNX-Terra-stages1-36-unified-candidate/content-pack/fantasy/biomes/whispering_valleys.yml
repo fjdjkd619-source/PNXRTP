@@ -1,0 +1,37 @@
+id: FANTASY_WHISPERING_VALLEYS
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_TEMPERATE_OCEANIC
+  - EQ_ERODED_MOUNTAINS
+  - CARVING_LAND
+  - BASE
+color: $biomes/colors.yml:FANTASY_WHISPERING_VALLEYS
+
+tags:
+  - LAND_CAVES
+  - USE_RIVER
+
+vanilla: minecraft:meadow
+
+palette:
+  - GRASS: $meta.yml:top-y
+  - MOSS_STONE: ${meta.yml:top-y} - 1
+  - << meta.yml:palette-bottom
+
+features:
+  preprocessors:
+    - TRAVERTINE_WATER
+  postprocessors:
+    - TRAVERTINE_WATERFALLS
+  landforms:
+    - FANTASY_CRYSTAL_CLUSTERS
+  flora:
+    - TALL_GRASS
+    - WHITE_FLOWER_COVER
+    - BUSH
+  structures:
+    - FANTASY_LAKES
+    - FANTASY_VILLAGES
+    - FANTASY_WATER_BRIDGES
+    - FANTASY_RUINED_WATCHTOWERS
+    - FANTASY_ANCIENT_SANCTUARIES

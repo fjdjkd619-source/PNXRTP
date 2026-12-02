@@ -1,0 +1,227 @@
+name: R16 BDS pack and schema analysis
+
+on:
+  push:
+    branches: [R16]
+    paths:
+      - "AI mobs/tools/extract_bds_brarchives.py"
+      - "AI mobs/tools/summarize_bds_ai_trade.py"
+      - ".github/workflows/bds-pack-analysis.yml"
+      - "reference/BDS/bedrock-server-1.26.66.1.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: r16-bds-pack-analysis
+  cancel-in-progress: false
+
+jobs:
+  packs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout R16
+        uses: actions/checkout@v4
+        with:
+          ref: R16
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install runtime tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip curl
+
+      - name: Parse every behavior-pack brarchive and extract entries
+        run: python "AI mobs/tools/extract_bds_brarchives.py"
+
+      - name: Dump JSON schemas from exact BDS 1.26.66.1
+        shell: bash
+        run: |
+          set -u
+          TMP="$RUNNER_TEMP/bds-schema-server"
+          mkdir -p "$TMP" bds-audit
+          unzip -q "reference/BDS/bedrock-server-1.26.66.1.zip" -d "$TMP"
+          chmod +x "$TMP/bedrock_server"
+          cat > "$TMP/test_config.json" <<'EOF'
+          {
+            "generate_documentation": true,
+            "generate_api_metadata": true
+          }
+          EOF
+          cat > "$TMP/server.properties" <<'EOF'
+          server-name=BDS-R16-SCHEMA-DUMP
+          gamemode=survival
+          force-gamemode=false
+          difficulty=normal
+          allow-cheats=true
+          max-players=1
+          online-mode=false
+          allow-list=false
+          server-port=19192
+          server-portv6=19193
+          server-ip=127.0.0.1
+          level-name=SchemaAuditWorld
+          level-seed=126661
+          EOF
+          cd "$TMP"
+          mkfifo console.pipe
+          LD_LIBRARY_PATH=. ./bedrock_server < console.pipe > "$GITHUB_WORKSPACE/bds-audit/schema-dump-runtime.log" 2>&1 &
+          PID=$!
+          exec 3> console.pipe
+          STABLE=0
+          LAST_COUNT=-1
+          EXITED=0
+          for i in $(seq 1 120); do
+            if [[ -d docs/json_schemas ]]; then
+              COUNT="$(find docs/json_schemas -type f -name '*.json' | wc -l)"
+              if [[ "$COUNT" -gt 0 && "$COUNT" -eq "$LAST_COUNT" ]]; then STABLE=$((STABLE+1)); else STABLE=0; fi
+              LAST_COUNT="$COUNT"
+              if [[ "$STABLE" -ge 3 ]]; then break; fi
+            fi
+            if ! kill -0 "$PID" 2>/dev/null; then
+              EXITED=1
+              if [[ "$i" -ge 10 ]]; then break; fi
+            fi
+            sleep 1
+          done
+          if kill -0 "$PID" 2>/dev/null; then printf 'stop\n' >&3 || true; fi
+          exec 3>&-
+          for i in $(seq 1 15); do kill -0 "$PID" 2>/dev/null || break; sleep 1; done
+          if kill -0 "$PID" 2>/dev/null; then kill -INT "$PID" 2>/dev/null || true; sleep 2; kill -KILL "$PID" 2>/dev/null || true; fi
+          wait "$PID" 2>/dev/null || true
+          cd "$GITHUB_WORKSPACE"
+          find "$TMP/docs" -maxdepth 3 -type d -print 2>/dev/null > bds-audit/docs-tree.txt || true
+          find "$TMP" -type d -name json_schemas -print 2>/dev/null > bds-audit/schema-paths.txt || true
+          SCHEMA_DIR="$(head -n 1 bds-audit/schema-paths.txt 2>/dev/null || true)"
+          if [[ -n "$SCHEMA_DIR" && -d "$SCHEMA_DIR" ]]; then
+            mkdir -p bds-audit/schema-root/metadata
+            cp -R "$SCHEMA_DIR" bds-audit/schema-root/metadata/json_schemas
+            printf '{"version":"1.26.66.1","build-version":"1.26.66.1"}\n' > bds-audit/schema-root/exist.json
+            find bds-audit/schema-root/metadata/json_schemas -type f -name '*.json' -printf '%P\n' | sort > bds-audit/schema-root/contents.txt
+            STATUS="PASS: exact-version JSON schemas exported; schema files=$(find bds-audit/schema-root/metadata/json_schemas -type f -name '*.json' | wc -l)."
+          else
+            STATUS="PARTIAL: BDS docs mode completed (process exited=$EXITED), but no json_schemas directory was found. Docs tree and runtime log retained."
+          fi
+          printf '%s\n' "$STATUS" > bds-audit/schema-runtime-status.txt
+          echo "$STATUS"
+
+      - name: Deduplicate matching BDS schema IDs
+        if: always()
+        run: python "AI mobs/tools/dedupe_bds_schemas.py"
+
+      - name: Build MCB schema decoder
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/LPaicen/brarchive-extractor.git "$RUNNER_TEMP/brax"
+          cd "$RUNNER_TEMP/brax"
+          npm ci
+          npm run build
+
+      - name: Restore MCB documents with deduplicated BDS schemas
+        if: always()
+        shell: bash
+        run: |
+          set -u
+          SCHEMA="$GITHUB_WORKSPACE/bds-audit/schema-root-deduped"
+          if [[ ! -d "$SCHEMA/metadata/json_schemas" ]]; then
+            echo "schema_root_unavailable" > bds-audit/mcb-restore-status.txt
+            exit 0
+          fi
+          printf '\x7d\x27\x25\xb1\xa0\x52\x70\x26\x00\x00\x00\x00\x01\x00\x00\x00' > bds-audit/packs/extracted/_seed.brarchive
+          set +e
+          node "$RUNNER_TEMP/brax/dist/src/cli.js" \
+            "$GITHUB_WORKSPACE/bds-audit/packs/extracted" \
+            --schema "$SCHEMA" --in-place --mcb-only --list \
+            > bds-audit/mcb-restore.log 2>&1
+          RC=$?
+          set -e
+          rm -f bds-audit/packs/extracted/_seed.brarchive
+          printf 'exit_code=%s\n' "$RC" > bds-audit/mcb-restore-status.txt
+          echo "MCB restore command completed with exit code $RC."
+
+      - name: Summarize decoded villager AI, trading, spawn and POI definitions
+        if: always()
+        shell: bash
+        run: |
+          python "AI mobs/tools/summarize_bds_ai_trade.py"
+          python "AI mobs/tools/summarize_mcb_restore.py"
+
+      - name: Append schema and runtime evidence to report
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          REPORT="bds-audit/BDS_AI_TRADE_PACK_CONTENT.md"
+          if [[ ! -f "$REPORT" ]]; then printf '# BDS pack analysis\n\nPack summary was not produced.\n' > "$REPORT"; fi
+          {
+            echo
+            echo '## Exact-version schema/runtime result'
+            if [[ -f bds-audit/schema-runtime-status.txt ]]; then cat bds-audit/schema-runtime-status.txt; else echo 'No schema/runtime status file.'; fi
+            echo
+            if [[ -f bds-audit/schema-dedupe-summary.txt ]]; then
+              echo
+              echo '## Schema ID deduplication'
+              cat bds-audit/schema-dedupe-summary.txt
+            fi
+            if [[ -f bds-audit/mcb-restore-status.txt ]]; then
+              echo
+              echo '## MCB restoration status'
+              cat bds-audit/mcb-restore-status.txt
+            fi
+            if [[ -f bds-audit/mcb-restore-summary.txt ]]; then
+              echo
+              echo '## MCB restoration counts'
+              cat bds-audit/mcb-restore-summary.txt
+            fi
+          } >> "$REPORT"
+          cp "$REPORT" "AI mobs/BDS_AI_TRADE_PACK_CONTENT.md"
+
+      - name: Upload pack, schema, runtime and decoder evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r16-bds-1.26.66.1-pack-schema-audit
+          path: |
+            bds-audit/BDS_AI_TRADE_PACK_CONTENT.md
+            bds-audit/schema-root-deduped/**
+            bds-audit/schema-dedupe-summary.txt
+            bds-audit/schema-runtime-status.txt
+            bds-audit/schema-dump-runtime.log
+            bds-audit/docs-tree.txt
+            bds-audit/schema-paths.txt
+            bds-audit/mcb-restore-status.txt
+            bds-audit/mcb-restore-summary.txt
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit pack/schema analysis report to R16
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "AI mobs/BDS_AI_TRADE_PACK_CONTENT.md"
+          if git diff --cached --quiet; then
+            echo "No pack report changes."
+          else
+            git commit -m "Record BDS villager AI and trading pack analysis"
+            git stash push --include-untracked -m "temporary BDS audit outputs"
+            git fetch origin R16
+            git rebase origin/R16
+            git push origin HEAD:R16
+          fi

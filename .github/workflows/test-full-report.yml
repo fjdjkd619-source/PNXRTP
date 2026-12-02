@@ -1,0 +1,209 @@
+name: R16 full upstream test report
+# Non-blocking full Gradle test report for the pinned upstream repositories.
+
+on:
+  pull_request:
+    branches: [R16]
+  workflow_dispatch:
+
+concurrency:
+  group: r16-full-test-report
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test-full-report:
+    name: test-full-report
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout R16 candidate
+        uses: actions/checkout@v4
+        with:
+          ref: R16
+          path: candidate
+          fetch-depth: 0
+
+      - name: Checkout pinned PowerNukkitX
+        uses: actions/checkout@v4
+        with:
+          repository: PowerNukkitX/PowerNukkitX
+          ref: c57499365737654eca32df008751ef6bca5af142
+          path: pnx
+
+      - name: Checkout pinned Terra 6.6.1
+        uses: actions/checkout@v4
+        with:
+          repository: PolyhedralDev/Terra
+          ref: 016961c19c41c2501737599175937ae40699beb1
+          path: terra
+
+      - name: Normalize CodeMC Maven repository hostname
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Terra resolves buildSrc dependencies before evaluating project repositories.
+          # Therefore both repository declarations must use the live repo.codemc.io host.
+          DEPENDENCY_CONFIGS=(
+            "terra/buildSrc/src/main/kotlin/DependencyConfig.kt"
+            "terra/buildSrc/build.gradle.kts"
+          )
+          for config in "${DEPENDENCY_CONFIGS[@]}"; do
+            test -f "$config"
+            sed -i 's#https://repo.codemc.org/repository/maven-public#https://repo.codemc.io/repository/maven-public#g' "$config"
+            grep -Fq 'https://repo.codemc.io/repository/maven-public' "$config"
+            if grep -Fq 'repo.codemc.org' "$config"; then
+              echo "Stale CodeMC hostname remains in $config" >&2
+              exit 1
+            fi
+            # These are CI-only changes to pinned upstream sources, not candidate patches.
+            git -C terra update-index --assume-unchanged "${config#terra/}"
+          done
+          test -z "$(git -C terra status --porcelain)"
+      - name: Checkout pinned PNX-Terra adapter
+        uses: actions/checkout@v4
+        with:
+          repository: PowerNukkitX-Bundle/PNX-Terra
+          ref: 74318b4a1eae95322550f12d5eb8a76d92a93731
+          path: adapter
+
+      - name: Checkout pinned TerraOverworldConfig
+        uses: actions/checkout@v4
+        with:
+          repository: PolyhedralDev/TerraOverworldConfig
+          ref: 445848bc9f9f28fab1d760f01f9a552d93944681
+          path: terra-config
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Configure Gradle dependency cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Apply R5 continental rebalance, biome-scoped fantasy features and bounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          python3 -m pip install --user --disable-pip-version-check PyYAML
+          python3 "$CANDIDATE/validation/migrate-terra-661-configpack.py" \
+            --root "$GITHUB_WORKSPACE/terra-config" \
+            --report "$RUNNER_TEMP/terra-r4-migration.json" \
+            | tee "$RUNNER_TEMP/terra-r4-migration.log"
+          bash "$CANDIDATE/content-pack/apply-fantasy-pack.sh" --terra-config "$GITHUB_WORKSPACE/terra-config"
+          python3 - "$GITHUB_WORKSPACE/terra-config" <<'PY'
+          import sys, yaml
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          for rel in ("pack.yml","meta.yml","customization.yml","biomes/abstract/base.yml"):
+              with (root/rel).open(encoding="utf-8") as f: yaml.safe_load(f)
+          print("R4_TERRA_CONFIG_YAML=PASS")
+          PY
+          python3 "$CANDIDATE/validation/audit-terra-pack.py" \
+            --root "$GITHUB_WORKSPACE/terra-config" \
+            --expected-head 445848bc9f9f28fab1d760f01f9a552d93944681 \
+            --pnx-root "$GITHUB_WORKSPACE/pnx" \
+            --pnx-expected-head c57499365737654eca32df008751ef6bca5af142 \
+            --output "$RUNNER_TEMP/terra-configpack-inventory.json"
+          python3 "$CANDIDATE/tools/generate_bounds_profiles.py" \
+            --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
+            --source-root "$GITHUB_WORKSPACE/terra-config" \
+            --minimum-roots 228 \
+            --output "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            | tee "$RUNNER_TEMP/bounds-profile-summary.json"
+          install -D "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
+          bash "$CANDIDATE/apply-stages1-48.sh" \
+            --pnx "$GITHUB_WORKSPACE/pnx" \
+            --terra "$GITHUB_WORKSPACE/terra" \
+            --adapter "$GITHUB_WORKSPACE/adapter" \
+            --pnx-ref c57499365737654eca32df008751ef6bca5af142
+
+      - name: Apply PNX villager trade and natural spawning fixes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/apply-mob-optimization.py \
+            --pnx-root "$GITHUB_WORKSPACE/pnx"
+      - name: Compile and package Terra, PNX and adapter
+        id: upstream-build
+        shell: bash
+        run: |
+          set +e
+          for attempt in 1 2 3; do
+            bash candidate/PNX-Terra-stages1-36-unified-candidate/validation/verify-upstream-build.sh \
+              --pnx "$GITHUB_WORKSPACE/pnx" \
+              --terra "$GITHUB_WORKSPACE/terra" \
+              --adapter "$GITHUB_WORKSPACE/adapter" 2>&1 | tee "$RUNNER_TEMP/upstream-build-$attempt.log"
+            result=${PIPESTATUS[0]}
+            if [[ "$result" -eq 0 ]]; then exit 0; fi
+            if ! grep -Eqi '429|Too Many Requests|502 Bad Gateway|503 Service Unavailable|504 Gateway Time-out' "$RUNNER_TEMP/upstream-build-$attempt.log"; then
+              exit "$result"
+            fi
+            if [[ "$attempt" -lt 3 ]]; then sleep $((attempt * 30)); fi
+          done
+          exit 1
+
+      - name: Run full Gradle test suites in all upstream checkouts
+        id: full_tests
+        if: steps.upstream-build.outcome == 'success'
+        shell: bash
+        run: |
+          set +e
+          set -o pipefail
+          REPORT_DIR="$RUNNER_TEMP/full-test-report"
+          mkdir -p "$REPORT_DIR"
+
+          (cd "$GITHUB_WORKSPACE/terra" && ./gradlew --no-build-cache --max-workers=2 test --stacktrace) 2>&1 | tee "$REPORT_DIR/terra-test.log"
+          terra_status=${PIPESTATUS[0]}
+
+          (cd "$GITHUB_WORKSPACE/pnx" && ./gradlew --no-build-cache --max-workers=2 test --stacktrace) 2>&1 | tee "$REPORT_DIR/pnx-test.log"
+          pnx_status=${PIPESTATUS[0]}
+
+          (cd "$GITHUB_WORKSPACE/adapter" && ./gradlew --no-build-cache --max-workers=2 test -PpnxJar="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" --stacktrace) 2>&1 | tee "$REPORT_DIR/adapter-test.log"
+          adapter_status=${PIPESTATUS[0]}
+
+          printf 'terra=%s\npnx=%s\nadapter=%s\n' "$terra_status" "$pnx_status" "$adapter_status" > "$REPORT_DIR/test-exit-codes.txt"
+          if [[ "$terra_status" -ne 0 || "$pnx_status" -ne 0 || "$adapter_status" -ne 0 ]]; then
+            exit 1
+          fi
+
+      - name: Write full-test evidence status
+        if: always()
+        shell: bash
+        env:
+          UPSTREAM_BUILD_OUTCOME: ${{ steps.upstream-build.outcome }}
+          FULL_TESTS_OUTCOME: ${{ steps.full_tests.outcome }}
+        run: |
+          set -euo pipefail
+          REPORT_DIR="$RUNNER_TEMP/full-test-report"
+          mkdir -p "$REPORT_DIR"
+          cat > "$REPORT_DIR/test-full-report-status.md" <<EOF
+          # R16 full-test report
+
+          - Branch checked out: R16
+          - Upstream preparation and packaging: ${UPSTREAM_BUILD_OUTCOME:-not-run}
+          - Full upstream test step: ${FULL_TESTS_OUTCOME:-not-run}
+          - Terra test command: `(cd terra && ./gradlew --no-build-cache --max-workers=2 test --stacktrace)`
+          - PNX test command: `(cd pnx && ./gradlew --no-build-cache --max-workers=2 test --stacktrace)`
+          - PNX-Terra test command: `(cd adapter && ./gradlew --no-build-cache --max-workers=2 test -PpnxJar=... --stacktrace)`
+          - Blocking: no; this workflow uses job-level `continue-on-error: true`.
+          EOF
+          if [[ ! -f "$REPORT_DIR/test-exit-codes.txt" ]]; then
+            echo "Full Gradle test commands were not reached; see job outcome above." > "$REPORT_DIR/test-exit-codes.txt"
+          fi
+
+      - name: Upload full-test logs and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r16-full-test-report
+          path: ${{ runner.temp }}/full-test-report/
+          if-no-files-found: error
+          retention-days: 14

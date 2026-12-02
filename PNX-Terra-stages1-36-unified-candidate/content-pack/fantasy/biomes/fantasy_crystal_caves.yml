@@ -1,0 +1,40 @@
+id: FANTASY_CRYSTAL_CAVES
+type: BIOME
+extends:
+  - CAVE
+  - BASE
+color: $biomes/colors.yml:FANTASY_CRYSTAL_CAVES
+
+vanilla: minecraft:dripstone_caves
+
+attributes:
+  minecraft:visual/fog_color: "#30234b"
+  terra:biome/water_color: "#6550a0"
+  minecraft:visual/water_fog_color: "#3d315e"
+  minecraft:visual/sky_color: "#171323"
+  terra:biome/grass_color: "#7660a8"
+  terra:biome/foliage_color: "#8c78bd"
+  terra:biome/has_precipitation: false
+  terra:biome/temperature: 0.5
+  terra:biome/downfall: 0.0
+
+palette:
+  - ANCIENT_CAVES: $meta.yml:top-y
+  - ANCIENT_CAVES_DEEPSLATE: $meta.yml:deepslate-top
+  - << meta.yml:palette-bedrock
+
+features:
+  preprocessors:
+    - LUSH_CAVE_WATER_POOLS
+  landforms:
+    - FANTASY_CRYSTAL_CLUSTERS
+  flora:
+    - CAVE_GLOW_LICHEN
+    - CAVE_SPORE_BLOSSOMS
+    - CAVE_GLOW_BERRIES
+    - SMALL_DRIPLEAF_CAVES
+    - BIG_DRIPLEAF_CAVES
+  structures:
+    - FANTASY_UNDERGROUND_CRYPTS
+    - FANTASY_UNDERGROUND_HALLS
+    - FANTASY_UNDERGROUND_CATACOMBS

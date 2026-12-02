@@ -1,0 +1,47 @@
+id: ANCIENT_HIGHLANDS
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_TEMPERATE_OCEANIC
+  - EQ_ROCKY
+  - CARVING_LAND
+  - BASE
+color: $biomes/colors.yml:ANCIENT_HIGHLANDS
+
+tags:
+  - LAND_CAVES
+  - USE_RIVER
+
+vanilla: minecraft:windswept_hills
+
+palette:
+  - MOSS_STONE: $meta.yml:top-y
+  - << meta.yml:palette-underwater
+  - << meta.yml:palette-bottom
+
+slant:
+  - threshold: 0.9
+    palette:
+      - BLOCK:minecraft:calcite: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+  - threshold: 0.8
+    palette:
+      - BLOCK:minecraft:stone: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+  - threshold: 0.35
+    palette:
+      - MOSSY_COBBLESTONE_STONE: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+  - threshold: 0.2
+    palette:
+      - TUFF_STONE: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+
+features:
+  preprocessors:
+    - TRAVERTINE_WATER
+  postprocessors:
+    - TRAVERTINE_WATERFALLS
+  flora:
+    - GRASS
+  trees:
+    - SPARSE_OAK_TREES

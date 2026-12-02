@@ -1,0 +1,137 @@
+package org.powernukkitx.terra.crosschunk.journal;
+
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.EOFException;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.util.Objects;
+import java.util.zip.CRC32C;
+
+/**
+ * Temporary disk-backed sequential event spool for bounded-memory journal transforms.
+ *
+ * The spool is scratch state, never an authoritative recovery source. Each event is encoded
+ * independently and protected by CRC32C. At most one bounded event payload is resident while
+ * appending or replaying; callers remain responsible for durable publication of final outputs.
+ */
+final class JournalEventSpool implements AutoCloseable {
+    private static final int MAX_EVENT_BYTES = 64 * 1024 * 1024;
+    private static final int MAX_EVENTS = 5_000_000;
+    private static final long MAX_SPOOL_BYTES = 16L * 1024 * 1024 * 1024;
+
+    private final Path path;
+    private DataOutputStream output;
+    private long bytesWritten;
+    private int eventCount;
+    private boolean closed;
+
+    JournalEventSpool(Path path) throws IOException {
+        this.path = Objects.requireNonNull(path, "path").toAbsolutePath().normalize();
+        Path parent = this.path.getParent();
+        if (parent == null) throw new IOException("Event spool has no parent directory");
+        Files.createDirectories(parent);
+        output = new DataOutputStream(new BufferedOutputStream(Files.newOutputStream(this.path,
+                StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)));
+    }
+
+    void append(JournalEvent event) throws IOException {
+        ensureWritable();
+        if (eventCount >= MAX_EVENTS) throw new IOException("Event spool event-count limit exceeded");
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DataOutputStream encoded = new DataOutputStream(bytes)) {
+            JournalCheckpoint.writeEvent(encoded, Objects.requireNonNull(event, "event"));
+        }
+        byte[] payload = bytes.toByteArray();
+        if (payload.length == 0 || payload.length > MAX_EVENT_BYTES)
+            throw new IOException("Event spool record length is outside the accepted range");
+        long recordBytes = Integer.BYTES + (long) payload.length + Integer.BYTES;
+        if (recordBytes > MAX_SPOOL_BYTES - bytesWritten)
+            throw new IOException("Event spool disk quota exceeded");
+        CRC32C crc = new CRC32C();
+        crc.update(payload, 0, payload.length);
+        output.writeInt(payload.length);
+        output.write(payload);
+        output.writeInt((int) crc.getValue());
+        bytesWritten += recordBytes;
+        eventCount++;
+    }
+
+    int eventCount() {
+        return eventCount;
+    }
+
+    long bytesWritten() {
+        return bytesWritten;
+    }
+
+    void forEach(JournalCheckpoint.EventConsumer consumer) throws IOException {
+        Objects.requireNonNull(consumer, "consumer");
+        if (closed) throw new IOException("Event spool is closed");
+        output.flush();
+        if (Files.size(path) != bytesWritten)
+            throw new IOException("Event spool size does not match its written record count");
+        try (DataInputStream input = new DataInputStream(
+                new BufferedInputStream(Files.newInputStream(path)))) {
+            for (int index = 0; index < eventCount; index++) {
+                int length;
+                try {
+                    length = input.readInt();
+                } catch (EOFException truncated) {
+                    throw new IOException("Event spool ended before its declared record count", truncated);
+                }
+                if (length <= 0 || length > MAX_EVENT_BYTES)
+                    throw new IOException("Invalid event spool record length");
+                byte[] payload = input.readNBytes(length);
+                if (payload.length != length) throw new IOException("Truncated event spool record");
+                int expectedCrc = input.readInt();
+                CRC32C crc = new CRC32C();
+                crc.update(payload, 0, payload.length);
+                if ((int) crc.getValue() != expectedCrc)
+                    throw new IOException("Event spool CRC32C integrity check failed");
+                try (DataInputStream decoded = new DataInputStream(new ByteArrayInputStream(payload))) {
+                    JournalEvent event = JournalCheckpoint.readEvent(decoded);
+                    if (decoded.read() != -1)
+                        throw new IOException("Trailing bytes in event spool record");
+                    consumer.accept(event);
+                } catch (EOFException truncated) {
+                    throw new IOException("Truncated encoded event in spool", truncated);
+                }
+            }
+            if (input.read() != -1) throw new IOException("Trailing bytes after event spool records");
+        }
+    }
+
+    private void ensureWritable() throws IOException {
+        if (closed || output == null)
+            throw new IOException("Event spool is not writable");
+    }
+
+    @Override
+    public void close() throws IOException {
+        if (closed) return;
+        closed = true;
+        IOException failure = null;
+        if (output != null) {
+            try {
+                output.close();
+            } catch (IOException closeFailure) {
+                failure = closeFailure;
+            }
+            output = null;
+        }
+        try {
+            Files.deleteIfExists(path);
+        } catch (IOException deleteFailure) {
+            if (failure == null) failure = deleteFailure;
+            else failure.addSuppressed(deleteFailure);
+        }
+        if (failure != null) throw failure;
+    }
+}
