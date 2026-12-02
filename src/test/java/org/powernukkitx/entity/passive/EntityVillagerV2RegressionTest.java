@@ -138,6 +138,18 @@ class EntityVillagerV2RegressionTest {
     }
 
     @Test
+    void potatoStacksMeetTheFoodSharingThreshold() {
+        EntityVillagerV2 villager = createVillager();
+        try {
+            villager.getInventory().setItem(0, Item.get(Item.POTATO, 0, 24));
+            assertTrue(villager.shouldShareFood(),
+                    "twenty-four potatoes should qualify for villager food sharing");
+        } finally {
+            villager.close();
+        }
+    }
+
+    @Test
     void nitwitCannotAcquireTradeOffers() {
         EntityVillagerV2 villager = createVillager();
         try {
