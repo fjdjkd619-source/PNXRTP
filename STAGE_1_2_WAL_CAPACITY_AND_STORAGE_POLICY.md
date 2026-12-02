@@ -246,3 +246,67 @@ This is a static derivation, not a generated maximum-size fixture. It depends on
 The spool record framing adds 8 bytes per event (length + CRC), so its corresponding conservative size bound is approximately 215.5 MiB, far below its 16 GiB configured per-spool ceiling. The 5,000,000 event limits in spool/compactor/checkpoint are also looser than PlacementJournal's 450,000 retained-event ceiling for the current journal path. These loose component limits should be documented as internal defensive limits, not interpreted as actual journal capacity.
 
 **Checklist update:** the source-derived checkpoint payload bound is now addressed by static arithmetic. A max-bound fixture/test remains desirable to guard against future format drift.
+
+
+## 10. Follow-up — full compaction scratch-space envelope and WAL append/recovery bounds
+
+### 10.1 Corrected compaction scratch-space estimate
+
+The earlier interim estimate of approximately 0.85 GiB counted the identity runs, deduplicated spool, sequence runs and final output spool, but omitted the source history spool that already exists in the same scratch directory while compaction runs. The estimate is corrected here.
+
+Using the conservative event-encoding upper bound from Section 9:
+
+- Encoded retained history: at most approximately 212.06 MiB.
+- Event spool framing: 8 bytes × 450,000 events, approximately 3.43 MiB.
+- One spool-equivalent file: approximately 215.5 MiB.
+- External-sort run records add another 8 bytes per event (length + CRC), making one full run set approximately 218.9 MiB.
+
+During sequence-run collapse, the scratch directory can simultaneously contain:
+1. the original history spool (approximately 215.5 MiB);
+2. the final identity-sorted run set (approximately 218.9 MiB);
+3. the deduplicated spool (at most approximately 215.5 MiB);
+4. the current sequence-sort run set (approximately 218.9 MiB);
+5. the merge output being written for the current two-run group (up to approximately 218.9 MiB before the two inputs are deleted).
+
+That gives a conservative phase peak around **1,087 MiB (approximately 1.06 GiB)**, excluding filesystem allocation metadata and unrelated files. The exact peak depends on event distribution, duplicate identity ratio and run grouping; it is a source-derived upper-envelope estimate, not a measured disk trace. This corrects the earlier 0.85 GiB interim statement by accounting for the source history spool and the transient merge output.
+
+After the external compactor returns, intermediate run files and the deduplicated spool are deleted, but the original history spool and compacted output spool remain while the checkpoint is published. Checkpoint publication streams through two temporary files (payload and final checkpoint temp) before atomic replacement. Under the same bound, that phase can require approximately 215.5 MiB source spool + 215.5 MiB compacted spool + 212.1 MiB checkpoint payload temp + 212.1 MiB checkpoint final temp, or roughly **855 MiB**, while the previous checkpoint and WAL may still occupy space elsewhere on the same filesystem.
+
+This confirms that the per-spool 16 GiB limit and per-run 64 MiB in-memory buffer limit do not constitute a useful aggregate scratch-disk reservation. The operational policy needs an explicit reserve for the entire compaction phase, not a separate check against each file. A safe implementation should calculate required headroom before starting compaction and should not truncate the authoritative WAL unless checkpoint and marker publication have completed successfully.
+
+### 10.2 WAL file upper envelope before compaction
+
+The journal invokes compaction when retained history reaches 450,000 events, before accepting the next event. Using the same conservative event bound and 12 bytes of WAL frame header/trailer per event, a single pre-compaction WAL prefix is bounded at approximately 217.2 MiB (212.06 MiB event payload bound + approximately 5.15 MiB frame overhead). This is an upper-envelope calculation for the current format and count/placement limits, not a measured maximum WAL fixture.
+
+The WAL is authoritative. Compaction publishes and forces the checkpoint, publishes and forces the compaction marker, then truncates and forces the WAL. Recovery completes an interrupted marker sequence only after validating the marker/checkpoint watermark. This ordering is a positive safety property. The disk reserve must nevertheless account for the old WAL and old checkpoint coexisting with new checkpoint temporary files until atomic publication/rotation is complete.
+
+### 10.3 Bounded-memory claims that need qualification
+
+- `JournalShardedIndex.readShard()` materializes the complete shard byte array and then decodes all entries into a `TreeMap`. `publishShard()` builds a complete serialized `ByteArrayOutputStream` and then calls `toByteArray()`. The file cap bounds stored bytes, but not the combined heap peak of encoded bytes, decoded values/map nodes, cloned values and the replacement serialization.
+- `JournalEventExternalCompactor.encodedLength()` creates an encoded byte array to measure each event, and `flushRun()` encodes it again to write the run. The run buffer is limited by encoded byte count and record count, but object-graph overhead and the transient duplicate event byte array are not included in the 64 MiB counter.
+- `JournalEventSpool.append()` similarly serializes an event into a byte array before writing it. The 64 MiB per-event limit bounds the encoded payload, not the event object graph plus temporary copies.
+- WAL recovery reads one complete frame payload (up to the frame maximum) and decodes it into a JournalEvent; replay then rebuilds derived projections. Checkpoint replay avoids a full event-list snapshot through readEach(), but a single large placement record and its encoded/index copies can still dominate transient heap.
+- The compatibility APIs `checkpointSnapshot()`, `events()` and `JournalCheckpoint.read()` remain whole-history materializers; they should not be used by production hot paths at large history sizes without explicit caller bounds.
+
+No measured peak-heap number can be inferred safely from the source constants alone. A benchmark must record live/allocated heap at maximum-size placement, maximum-size shard read/write, compactor run fill and simultaneous world journals.
+
+### 10.4 Resource-policy conclusions
+
+The source evidence now supports these policy requirements:
+
+1. Treat the current 450,000 retained-event / 64 MiB placement payload / 32 MiB identity budget as per-journal hard ceilings, not world-scale capacity guarantees.
+2. Before compaction, reserve a measured scratch budget at least covering the derived approximately 1.06 GiB compaction phase peak, plus a separate safety margin for the old WAL, checkpoint, index files, filesystem metadata and other server workloads. Do not hardcode this estimate as final production sizing until a disk trace validates it.
+3. Before checkpoint publication, reserve space for both checkpoint temporary files while retaining the previous checkpoint and WAL.
+4. Introduce process-wide accounting/admission for concurrent journals and maintenance tasks; per-journal quotas cannot prevent multiple worlds from exhausting a shared volume or heap.
+5. Retain the authoritative WAL/checkpoint and fail closed if admission fails. Never truncate WAL as a response to disk pressure or an incomplete checkpoint publication.
+6. For heap safety, make shard serialization incrementally bounded or streaming; instrument maximum event and shard working-set allocations; do not describe the existing 80 MiB shard file cap or 64 MiB event cap as heap guarantees.
+
+### 10.5 Remaining verification items
+
+- [ ] Validate the scratch-space estimate with a representative fixture and filesystem usage trace, including run-collapse transient files.
+- [ ] Fault-inject no-space failures at run creation, merge output, spool append, checkpoint payload creation, checkpoint final-file creation, marker publication and WAL truncate; verify authoritative recovery and cleanup.
+- [ ] Measure peak heap during max-size event encode/decode, spool append, run fill, shard read/write and multi-world concurrency.
+- [ ] Verify compaction admission can fail before any authoritative WAL/checkpoint transition begins.
+- [ ] Establish global budgets and a documented supported number of simultaneous world/dimension journals based on target-host capacity.
+
+**Status:** mini-stage 1.2 remains IN PROGRESS. The new source-derived disk estimate narrows the capacity analysis but does not replace filesystem/heap measurement or fault-injection evidence.
