@@ -47,9 +47,6 @@ public final class PNXItemStack implements ItemStack {
                 throw new IllegalArgumentException("PNX metadata contains a foreign enchantment delegate");
             }
             enchantment.innerEnchantment().setLevel(entry.getValue(), false);
-            if (!candidate.canAddEnchantment(enchantment.innerEnchantment())) {
-                throw new IllegalArgumentException("PNX item rejects enchantment " + enchantment.getID());
-            }
             candidate.addEnchantment(enchantment.innerEnchantment());
         }
         if (meta instanceof PNXDamageableItemMeta damageable) {
