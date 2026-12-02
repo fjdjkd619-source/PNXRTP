@@ -42,8 +42,6 @@ class EntityVillagerV2RegressionTest {
 
             original.saveNBT();
             CompoundTag saved = original.getNbt().copy();
-            original.close();
-
             restored = (EntityVillagerV2) Entity.createEntity(
                     original.getIdentifier(), original.getChunk(), saved);
             assertNotNull(restored);
@@ -53,7 +51,7 @@ class EntityVillagerV2RegressionTest {
                     "a loaded employed villager must rebuild its network trade recipes");
         } finally {
             if (restored != null) restored.close();
-            if (original.isAlive()) original.close();
+            original.close();
         }
     }
 
