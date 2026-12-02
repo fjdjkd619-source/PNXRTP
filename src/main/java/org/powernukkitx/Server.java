@@ -155,7 +155,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.ForkJoinWorkerThread;
-import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
@@ -531,8 +531,9 @@ public class Server {
         if (chunkIoThreads <= 0) {
             chunkIoThreads = Math.max(1, Runtime.getRuntime().availableProcessors() / 2);
         }
+        int chunkIoQueueCapacity = chunkIoQueueCapacity(chunkIoThreads);
         this.chunkIoExecutor = new ThreadPoolExecutor(chunkIoThreads, chunkIoThreads, 30L, TimeUnit.SECONDS,
-            new LinkedBlockingQueue<>(),
+            new ArrayBlockingQueue<>(chunkIoQueueCapacity),
             new ThreadFactoryBuilder().setNameFormat("Chunk IO #%d").setDaemon(true).build());
         this.chunkIoExecutor.allowCoreThreadTimeOut(true);
         this.loginService = new LoginService(this.settings.networkSettings());
@@ -4033,6 +4034,14 @@ public class Server {
      * grows a thread per task, and from the compute pool, which world generation saturates.
      */
     @ApiStatus.Internal
+    static int chunkIoQueueCapacity(int threadCount) {
+        if (threadCount <= 0) {
+            throw new IllegalArgumentException("Chunk I/O thread count must be positive");
+        }
+        // Keep at most 64 queued operations per worker, with a bounded floor and ceiling.
+        return (int) Math.min(4096L, Math.max(64L, (long) threadCount * 64L));
+    }
+
     public ThreadPoolExecutor getChunkIoExecutor() {
         return chunkIoExecutor;
     }
