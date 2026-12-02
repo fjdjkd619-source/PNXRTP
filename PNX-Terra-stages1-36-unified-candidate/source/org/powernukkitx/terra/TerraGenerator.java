@@ -4,7 +4,6 @@ import it.unimi.dsi.fastutil.objects.ObjectArraySet;
 import org.powernukkitx.block.BlockID;
 import org.powernukkitx.level.DimensionData;
 import org.powernukkitx.level.Level;
-import org.powernukkitx.level.format.ChunkState;
 import org.powernukkitx.level.format.IChunk;
 import org.powernukkitx.level.generator.ChunkGenerateContext;
 import org.powernukkitx.level.generator.ChunkGenerationDependency;
