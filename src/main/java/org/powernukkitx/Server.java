@@ -1173,6 +1173,14 @@ public class Server {
         }
 
         try {
+            // Every level scheduler borrows this pool, so it must remain alive until all levels are unloaded.
+            log.debug("Closing the shared asynchronous task scheduler");
+            this.scheduler.close();
+        } catch (Throwable e) {
+            log.error("Exception while closing the shared asynchronous task scheduler", e);
+        }
+
+        try {
             if (positionTrackingService != null) {
                 log.debug("Closing position tracking service");
                 positionTrackingService.close();
