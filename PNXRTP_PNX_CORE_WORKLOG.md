@@ -103,3 +103,4 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 
 - The existing generator project and its `main` branch were not modified.
 - All PowerNukkitX source changes in this worklog are confined to `pnx-core-standalone`.
+- Scheduler completion semantics audit found that `runTasks()` called `TaskHandler.cancel()` when a one-shot task completed normally, which incorrectly invoked `Task.onCancel()` after successful execution. Natural completion now removes the registration without invoking cancellation callbacks; regression tests cover both synchronous and asynchronous one-shot `Task` execution.
