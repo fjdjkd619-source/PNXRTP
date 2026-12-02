@@ -535,12 +535,9 @@ public class ServerScheduler {
                     taskHandler.setNextRunTick(currentTick + taskHandler.getPeriod());
                     pending.offer(taskHandler);
                 } else {
-                    try {
-                        TaskHandler removed = taskMap.remove(taskHandler.getTaskId());
-                        if (removed != null) removed.cancel();
-                    } catch (RuntimeException ex) {
-                        log.error("Exception while invoking onCancel", ex);
-                    }
+                    // Natural completion is not cancellation: do not invoke Task.onCancel().
+                    taskMap.remove(taskHandler.getTaskId(), taskHandler);
+                    deferredAsyncTaskIds.remove(taskHandler.getTaskId());
                 }
             }
         }
