@@ -5140,4 +5140,16 @@ The server was bound to loopback in an isolated runner; two villager summon comm
 Full console output is attached as runtime-smoke.log.
 
 ## Ghidra analysis
-Ghidra did not complete for an executable in this run. Inspect workflow logs and static outputs; no decompilation is claimed.
+
+### bedrock_server
+Program: bedrock_server
+Language: x86:LE:64:default
+Compiler: gcc
+Functions enumerated: 14635
+Readable non-executable strings matching AI/trade topics: 8761
+Instructions scanned: 42472741
+Address operands scanned: 265599
+Functions selected by references to matching strings: 18
+Functions decompiled: 18
+
+String-redacted AI/trade decompilation and categorized cross-references are attached; raw strings are omitted.
