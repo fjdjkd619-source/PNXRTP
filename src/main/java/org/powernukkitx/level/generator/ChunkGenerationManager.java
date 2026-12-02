@@ -214,6 +214,7 @@ public final class ChunkGenerationManager {
                     }
                     return new GenerationDemand(chunkX, chunkZ, chunkHash, targetState);
                 });
+        CompletableFuture<IChunk> targetFuture = demand.futureFor(targetState);
 
         IChunk loaded = level.getPhysicalChunkIfLoaded(chunkX, chunkZ);
         if (loaded instanceof Chunk chunk) {
@@ -237,7 +238,7 @@ public final class ChunkGenerationManager {
             ensureDemandChunkAcquired(demand);
         }
 
-        return demand.futureFor(targetState);
+        return targetFuture;
     }
 
     /**
