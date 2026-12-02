@@ -58,7 +58,7 @@ class ChunkIoTaskTrackerTest {
     }
 
     @Test
-    void executorRejectionReleasesRegisteredWork() {
+    void executorRejectionReleasesRegisteredWork() throws InterruptedException {
         ChunkIoTaskTracker tracker = new ChunkIoTaskTracker();
         ExecutorService executor = Executors.newSingleThreadExecutor();
         executor.shutdown();
