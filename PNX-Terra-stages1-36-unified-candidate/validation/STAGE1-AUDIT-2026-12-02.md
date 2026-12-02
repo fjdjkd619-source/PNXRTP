@@ -239,3 +239,20 @@ This is a constrained, fail-closed subset and must be checked against every Bloc
 ### Current-HEAD CI limitation
 
 The GitHub Actions history queried after the audit/report commits still contains no run whose `head_sha` matches the current report commit. The last completed run is still the failed run on `f75d7e7...`. The active workflow supports `workflow_dispatch`, but the connected GitHub actions available in this session expose read/log/rerun operations and no workflow-dispatch operation. Therefore a fresh current-HEAD CI result cannot be initiated through the available GitHub connection in this session; this remains an explicit Stage 1 evidence gap rather than being represented as a pass.
+
+
+## Historical R16 release artifact provenance inspection
+
+The earlier R16 GitHub Actions artifact `pnx-terra-r16-jars` (artifact ID `15547670410`) was downloaded and inspected as historical evidence:
+
+- ZIP size: 109,039,442 bytes.
+- ZIP SHA-256 independently recalculated: `fa6323f90287382ac17c16a269f716844abd62c378528e9e3f414fa07bd4897c`.
+- Core JAR: `pnx/powernukkitx.jar`; SHA-256 from the archive's `SHA256SUMS.txt`: `71a01e95780de72775f9b89c0a71fde28a84b08db25a09ba008f7e464e913ef2`.
+- Core JAR manifest: `Implementation-Version: nightly-SNAPSHOT`; `Main-Class: org.powernukkitx.JarStart`.
+- Embedded `git.properties`: branch `R16`, upstream repository `PowerNukkitX/PowerNukkitX`, commit `c57499365737654eca32df008751ef6bca5af142`, abbreviated `c574993`, `git.dirty=true`, build version `nightly-SNAPSHOT`.
+- Terra JAR: `Terra-common-6.6.1-BETA+016961c-shaded.jar`; SHA-256 `785fae10ccf38e7d3b4dedeb1801946bdd915630d6285815ff746b32af1eb555`.
+- Adapter JAR: `PNX-Terra-1.0.0.jar`; SHA-256 `82981acc93956a5a4ab9ecc772efec00648ae24ee2ab5a06fabd122f7d0cd48a`.
+
+This identifies the contents of the historical R16 CI artifact, but it does **not** prove that this exact Core JAR is the binary currently installed on the user's live/test server. No on-server SHA-256, runtime version output, or server startup provenance was available in the repository/connector. It also does not establish that the current standalone-integration branch HEAD has been packaged into a JAR.
+
+The remaining server-provenance check is therefore narrowed to comparing the installed server's actual `powernukkitx.jar` SHA-256 (or a trusted server-side build manifest) with the above artifact hash and verifying the server's Java runtime.
