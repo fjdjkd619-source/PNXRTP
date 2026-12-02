@@ -1,0 +1,116 @@
+diff --git a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
+--- a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
++++ b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
+@@ -179,6 +179,11 @@
+         schedule();
+     }
+ 
++    /** Requests a chunk through an explicit stable generation state. */
++    public CompletableFuture<IChunk> requestToState(int chunkX, int chunkZ, ChunkGenerationState targetState) {
++        return requestToState(chunkX, chunkZ, targetState, false);
++    }
++
+     private CompletableFuture<IChunk> requestToState(
+             int chunkX, int chunkZ, ChunkGenerationState targetState, boolean force) {
++        Preconditions.checkNotNull(targetState, "targetState");
+         final long chunkHash = Level.chunkHash(chunkX, chunkZ);
+         final GenerationDemand demand = demands.compute(
+                 chunkHash,
+@@ -191,6 +196,7 @@
+                     return new GenerationDemand(chunkX, chunkZ, chunkHash, targetState);
+                 });
++        final CompletableFuture<IChunk> targetFuture = demand.futureFor(targetState);
+ 
+         IChunk loaded = level.getPhysicalChunkIfLoaded(chunkX, chunkZ);
+         if (loaded instanceof Chunk chunk) {
+@@ -198,7 +204,7 @@
+             if (hasReachedTarget(chunk, demand)) {
+                 completeDemand(demand, chunk);
+             } else {
+-                if (force && targetState == ChunkGenerationState.COMPLETE) {
++                if (force) {
+                     driveDemand(demand);
+                 }
+                 tryEnqueueStableState(chunk);
+@@ -208,15 +214,15 @@
+                     "Chunk generation manager requires Chunk, got " + loaded.getClass().getName()));
+         } else {
+-            if (force && targetState == ChunkGenerationState.COMPLETE) {
++            if (force) {
+                 driveDemand(demand);
+             }
+             ensureDemandChunkAcquired(demand);
+         }
+ 
+-        return targetState == ChunkGenerationState.COMPLETE ? demand.completionFuture : demand.terrainFuture;
++        return targetFuture;
+     }
+@@ -229,7 +235,7 @@
+     private void driveDemand(GenerationDemand demand) {
+-        if (isGenerationWorker() || !retainDriven(demand, demand.chunkHash, ChunkGenerationState.COMPLETE.getNativeId())) {
++        if (isGenerationWorker() || !retainDriven(demand, demand.chunkHash, demand.targetNativeId.get())) {
+             return;
+         }
+         if (demands.get(demand.chunkHash) != demand) {
+@@ -1145,6 +1151,9 @@
+         final int state = chunk.getGenerationState().getNativeId();
+         if (state >= terrainReadyState.getNativeId()) demand.terrainFuture.complete(chunk);
+         if (state >= ChunkGenerationState.COMPLETE.getNativeId()) demand.completionFuture.complete(chunk);
++        demand.stateFutures.forEach((target, future) -> {
++            if (state >= target.getNativeId()) future.complete(chunk);
++        });
+     }
+ 
+     private void completeDemand(GenerationDemand demand, Chunk chunk) {
+@@ -1160,6 +1169,7 @@
+             releaseDriven(demand);
+             demand.terrainFuture.completeExceptionally(throwable);
+             demand.completionFuture.completeExceptionally(throwable);
++            demand.stateFutures.values().forEach(future -> future.completeExceptionally(throwable));
+         }
+         failDemandsDriving(chunkHash, throwable);
+     }
+@@ -1192,6 +1202,7 @@
+         releaseDriven(demand);
+         demand.terrainFuture.completeExceptionally(throwable);
+         demand.completionFuture.completeExceptionally(throwable);
++        demand.stateFutures.values().forEach(future -> future.completeExceptionally(throwable));
+     }
+@@ -1318,6 +1329,7 @@
+         private final long chunkHash;
+         private final CompletableFuture<IChunk> terrainFuture = new CompletableFuture<>();
+         private final CompletableFuture<IChunk> completionFuture = new CompletableFuture<>();
++        private final ConcurrentHashMap<ChunkGenerationState, CompletableFuture<IChunk>> stateFutures = new ConcurrentHashMap<>();
+         private final AtomicInteger targetNativeId;
+@@ -1337,6 +1349,14 @@
+             this.driven.defaultReturnValue(-1);
+         }
+ 
++        private CompletableFuture<IChunk> futureFor(ChunkGenerationState targetState) {
++            if (targetState == ChunkGenerationState.COMPLETE) return completionFuture;
++            return stateFutures.computeIfAbsent(targetState, ignored -> new CompletableFuture<>());
++        }
++
+         private void upgradeTarget(ChunkGenerationState targetState) {
+             targetNativeId.accumulateAndGet(targetState.getNativeId(), Math::max);
+         }
+diff --git a/src/main/java/org/powernukkitx/level/Level.java b/src/main/java/org/powernukkitx/level/Level.java
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -7427,6 +7427,16 @@
+     public void generateChunk(int x, int z) {
+         generateChunk(x, z, false);
+     }
+ 
++    /**
++     * Requests generation through a stable stage boundary. Used by Terra dependency anchors
++     * to stop after durable population without entering cross-chunk target finalization.
++     */
++    public CompletableFuture<IChunk> requestChunkGenerationToState(
++            int x, int z, ChunkGenerationState targetState) {
++        return this.chunkGenerationManager.requestToState(x, z, targetState, true);
++    }
++
+     public void generateChunk(int x, int z, boolean force) {
+         this.chunkGenerationManager.request(x, z, force);
+     }
