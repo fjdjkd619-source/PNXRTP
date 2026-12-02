@@ -291,6 +291,66 @@ class ServerSchedulerBackpressureTest {
     }
 
     @Test
+    void naturallyCompletedSynchronousTaskDoesNotInvokeOnCancel() {
+        AsyncPool pool = new AsyncPool(1);
+        ServerScheduler scheduler = new ServerScheduler(pool);
+        AtomicInteger runCalls = new AtomicInteger();
+        AtomicInteger cancelCalls = new AtomicInteger();
+        Task task = new Task() {
+            @Override
+            public void onRun(int currentTick) {
+                runCalls.incrementAndGet();
+            }
+
+            @Override
+            public void onCancel() {
+                cancelCalls.incrementAndGet();
+            }
+        };
+        try {
+            TaskHandler handler = scheduler.scheduleTask(task);
+            scheduler.mainThreadHeartbeat(0);
+
+            assertEquals(1, runCalls.get());
+            assertEquals(0, cancelCalls.get());
+            assertFalse(scheduler.isQueued(handler.getTaskId()));
+        } finally {
+            scheduler.close();
+            pool.shutdownNow();
+        }
+    }
+
+    @Test
+    void naturallyCompletedAsynchronousTaskDoesNotInvokeOnCancel() throws InterruptedException {
+        AsyncPool pool = new AsyncPool(1);
+        ServerScheduler scheduler = new ServerScheduler(pool);
+        CountDownLatch completed = new CountDownLatch(1);
+        AtomicInteger cancelCalls = new AtomicInteger();
+        Task task = new Task() {
+            @Override
+            public void onRun(int currentTick) {
+                completed.countDown();
+            }
+
+            @Override
+            public void onCancel() {
+                cancelCalls.incrementAndGet();
+            }
+        };
+        try {
+            TaskHandler handler = scheduler.scheduleTask(task, true);
+            scheduler.mainThreadHeartbeat(0);
+
+            assertTrue(completed.await(5, TimeUnit.SECONDS));
+            assertEquals(0, cancelCalls.get());
+            assertFalse(scheduler.isQueued(handler.getTaskId()));
+        } finally {
+            scheduler.close();
+            pool.shutdownNow();
+        }
+    }
+
+    @Test
     void cancellingPluginImmediatelyRemovesItsScheduledHandlers() {
         AsyncPool pool = new AsyncPool(1);
         ServerScheduler scheduler = new ServerScheduler(pool);
