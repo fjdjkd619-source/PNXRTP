@@ -46,7 +46,8 @@ jobs:
           ACTUAL_CORE="$(git -C pnx rev-parse HEAD)"
           test "$ACTUAL_CORE" = "$EXPECTED_CORE"
           patches=(
-            "11-standalone-core-durable-chunk-write.patch"            "35-pnx-entity-rollback-api.patch"
+            "11-standalone-core-durable-chunk-write.patch"
+            "35-pnx-entity-rollback-api.patch"
             "36-standalone-core-deferred-entity-api.patch"
             "46-pnx-blockmanager-layer-state-access.patch"
             "47-pnx-entity-generation-state-query.patch"
