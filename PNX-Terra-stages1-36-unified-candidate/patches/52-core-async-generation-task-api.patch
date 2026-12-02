@@ -9,7 +9,7 @@ diff --git a/src/main/java/org/powernukkitx/level/generator/GenerateStage.java b
  import java.util.concurrent.Executor;
  
  public abstract class GenerateStage {
-@@ -11,3 +12,16 @@
+@@ -10,4 +11,17 @@
  
      public abstract void apply(ChunkGenerateContext context);
  
@@ -33,7 +33,7 @@ diff --git a/src/main/java/org/powernukkitx/level/generator/GenerateStage.java b
 diff --git a/src/main/java/org/powernukkitx/level/generator/Generator.java b/src/main/java/org/powernukkitx/level/generator/Generator.java
 --- a/src/main/java/org/powernukkitx/level/generator/Generator.java
 +++ b/src/main/java/org/powernukkitx/level/generator/Generator.java
-@@ -124,6 +124,6 @@
+@@ -125,6 +125,6 @@
  
          while (stage != null) {
 -            stage.apply(context);
