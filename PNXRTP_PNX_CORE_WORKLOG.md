@@ -120,3 +120,13 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - Consolidated validation into `.github/workflows/pnx-core-standalone-ci.yml`, retaining push and manual dispatch and adding pull-request validation against this branch.
 - Removed the redundant `.github/workflows/pnx-core-ci.yml`. The retained workflow verifies the wrapper, runs `clean build`, uploads the server JAR, and preserves test/coverage reports.
 - The consolidated workflow must complete successfully on the resulting HEAD before the build or test status is marked passed.
+
+
+## Follow-up finding: level provider versus asynchronous chunk I/O
+
+- Audited `Level.getChunkAsync(int, int, boolean)` and the level unload path.
+- Chunk reads are submitted to the server-wide `chunkIoExecutor`. The non-creating path is deduplicated in `pendingChunkLoads`; the `create=true` path uses `CompletableFuture.supplyAsync` directly and is not represented in that map.
+- `Level.remove()` currently waits for the level scheduler's tracked asynchronous tasks before closing the provider, but it does not wait for outstanding chunk-I/O operations. A chunk-I/O worker can therefore still be inside `loadChunkOffThread()` / provider access while unload closes the provider.
+- The chunk-I/O executor is also configured with an unbounded `LinkedBlockingQueue`; this remains a possible queue-growth risk during sustained exploration.
+- No speculative executor or lifecycle change was made in this audit pass. A safe correction needs to track both creating and non-creating chunk-I/O submissions, stop accepting new work once the level enters closing, and drain or safely defer provider closure before autosave/close. The creating path and save-helper submissions must remain covered.
+- Status: confirmed source-level lifecycle risk; fix and regression coverage pending. No runtime failure has been claimed.
