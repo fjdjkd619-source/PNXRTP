@@ -1,6 +1,7 @@
 package org.powernukkitx.terra.crosschunk.runtime;
 
 import org.powernukkitx.level.Level;
+import org.powernukkitx.level.generator.ChunkGenerationState;
 import org.powernukkitx.level.LevelLifecycleHooks;
 import org.powernukkitx.level.format.IChunk;
 import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
@@ -232,13 +233,14 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             }
         }
         dependencyPrefetch.add(anchor);
-        // Request only the Terra PopulateStage. Prefetched anchors must write their root placements
-        // durably but must not recursively activate their own target barriers until player demand.
-        boolean accepted = level.generateChunkToStage(anchor.x(), anchor.z(), "terra_populate",
-                journal.isAnchorStarted(worldKey, anchor));
-        if (accepted || journal.isAnchorCompleted(worldKey, anchor)) return true;
-        dependencyPrefetch.remove(anchor);
-        return false;
+        // The standalone Core models generation as stable state transitions. TerraGenerator
+        // exposes NEEDS_POPULATION as the boundary immediately after terra_populate, so source
+        // anchors stop before cross-chunk target finalization and do not recursively activate it.
+        level.requestChunkGenerationToState(anchor.x(), anchor.z(), ChunkGenerationState.NEEDS_POPULATION)
+                .whenComplete((chunk, failure) -> {
+                    if (failure != null) dependencyPrefetch.remove(anchor);
+                });
+        return true;
     }
 
     private void ensureOpen() {
