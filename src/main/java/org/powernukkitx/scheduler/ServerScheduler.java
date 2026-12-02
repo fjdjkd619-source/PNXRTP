@@ -482,7 +482,22 @@ public class ServerScheduler {
                     taskMap.remove(taskHandler.getTaskId());
                     continue;
                 } else if (taskHandler.isAsynchronous()) {
-                    executeAsync(taskHandler.getTask());
+                    try {
+                        executeAsync(taskHandler.getTask());
+                    } catch (RejectedExecutionException rejected) {
+                        if (!closed && !asyncPool.isShutdown()) {
+                            // Keep the original handler in the scheduler's existing bounded-by-workload
+                            // timing queues. Retry on the next heartbeat instead of running plugin code
+                            // on the tick thread or dropping a one-shot task.
+                            taskHandler.setNextRunTick(currentTick + 1);
+                            pending.offer(taskHandler);
+                            log.warn("Deferring asynchronous task {} because the worker queue is saturated",
+                                    taskHandler.getTaskId());
+                            continue;
+                        }
+                        log.debug("Discarding asynchronous task {} because its scheduler is shutting down",
+                                taskHandler.getTaskId());
+                    }
                 } else {
                     try {
                         taskHandler.run(currentTick);
