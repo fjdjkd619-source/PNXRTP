@@ -1,4 +1,6 @@
 import importlib.util
+import re
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -57,6 +59,30 @@ class ClassificationTests(unittest.TestCase):
             self.assertNotEqual(MODULE.exit_code_for_status(status), 0)
         self.assertEqual(MODULE.exit_code_for_status("PASS"), 0)
         self.assertEqual(MODULE.exit_code_for_status("PARTIAL"), 0)
+
+
+    def test_timeout_without_matching_log_is_inconclusive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            log = Path(directory) / "runtime.log"
+            log.write_text("partial startup output", encoding="utf-8")
+            _, matched = MODULE.wait_log(log, 0, re.compile("Server started"), 0.01)
+            self.assertFalse(matched)
+
+    def test_report_matches_machine_status_and_count(self):
+        evidence = {
+            "overall_status": "FAIL",
+            "startup_status": "PASS",
+            "entity_status": "FAIL",
+            "summon_results": [{"status": "PASS"}, {"status": "FAIL"}],
+            "observed_entity_count": 1,
+            "run_id": "123", "run_attempt": "1", "commit_sha": "abc",
+        }
+        report = MODULE.render_report(evidence)
+        self.assertIn("Overall status: **FAIL**", report)
+        self.assertIn("Entity verification: **FAIL**", report)
+        self.assertIn("Independently observed villager count: **1**", report)
+        self.assertNotIn("confirmed both entities", report)
+
 
 
 if __name__ == "__main__":

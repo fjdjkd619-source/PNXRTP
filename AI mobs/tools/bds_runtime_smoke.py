@@ -5,7 +5,7 @@ import argparse, json, re, shutil, subprocess, sys, time
 from pathlib import Path
 from typing import Any
 
-STARTUP_RE = re.compile(r"Server started|IPv4 supported", re.I)
+STARTUP_RE = re.compile(r"Server started", re.I)
 OK_RE = re.compile(r"Object successfully summoned", re.I)
 BAD_RE = re.compile(r"Unable to summon object|Failed to summon|Could not summon|Syntax error", re.I)
 TESTFOR_RE = re.compile(r"Found\s+.+|No entities(?: were)? found", re.I)
