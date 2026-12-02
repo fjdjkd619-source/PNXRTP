@@ -220,3 +220,13 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - Updated close cleanup to release the canonical POI coordinate and made the coordinate helper package-visible for regression testing.
 - Added a test proving both a foot-part reference and a head-part reference resolve to the same canonical HOME POI coordinate.
 - Java 25 CI for this change is pending. No Bedrock live-server runtime verification is claimed.
+
+
+## Verification: villager bed-ticket coordinate correction
+
+- GitHub Actions run `46865896246` completed successfully on commit `2dab8622a8159b1f3caaa5affeca2f57a75c4b9c` using Java 25.
+- `./gradlew clean build --no-daemon --stacktrace` passed; runnable server JAR and test/coverage reports uploaded successfully.
+- The HTML report records 1,438 tests, 0 failures and 0 skipped.
+- `EntityVillagerV2RegressionTest` passed 6/6, including the new canonical HOME POI coordinate regression; `ChunkIoExecutorConfigurationTest` passed 2/2; `ChunkIoTaskTrackerTest` passed 5/5.
+- This is BUILD PASSED and TESTS PASSED for the recorded commit. It is not a Bedrock live-server runtime verification or certification.
+- The subsequent worklog-only commit is not yet CI-verified.
