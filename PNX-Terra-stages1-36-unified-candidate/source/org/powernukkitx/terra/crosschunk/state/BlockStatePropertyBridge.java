@@ -146,6 +146,25 @@ public final class BlockStatePropertyBridge {
         }
     }
 
+
+    /** Translate one Terra property value to its PNX property name/value pair. */
+    public synchronized Map.Entry<String, String> toPnxProperty(String terraBlock, String terraProperty,
+                                                                  String terraValue) {
+        requireId(terraBlock);
+        if (terraProperty == null || !terraProperty.matches("[a-z0-9_]+")
+                || terraValue == null || terraValue.isBlank()) {
+            throw new IllegalArgumentException("Invalid Terra property");
+        }
+        Map<String, String> aliases = propertyAliases.get(
+                new PropertyKey(terraBlock, terraProperty, terraValue));
+        if (aliases == null || aliases.isEmpty()) return Map.entry(terraProperty, terraValue);
+        if (aliases.size() != 1) {
+            throw new IllegalArgumentException("Ambiguous property mapping for " + terraBlock
+                    + "[" + terraProperty + "=" + terraValue + "]");
+        }
+        return aliases.entrySet().iterator().next();
+    }
+
     /** Reverse a PNX property name/value to the Terra-facing alias, if one was registered. */
     public synchronized Map.Entry<String, String> toTerraProperty(String pnxBlockId, String pnxPropertyName,
                                                                     String pnxValue) {
