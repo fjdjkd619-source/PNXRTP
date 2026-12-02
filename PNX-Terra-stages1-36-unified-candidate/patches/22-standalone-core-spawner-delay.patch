@@ -1,9 +1,15 @@
 diff --git a/src/main/java/org/powernukkitx/blockentity/BlockEntityMobSpawner.java b/src/main/java/org/powernukkitx/blockentity/BlockEntityMobSpawner.java
 --- a/src/main/java/org/powernukkitx/blockentity/BlockEntityMobSpawner.java
 +++ b/src/main/java/org/powernukkitx/blockentity/BlockEntityMobSpawner.java
-@@ -107,3 +107,2 @@
+@@ -103,9 +103,8 @@
+         this.requiredPlayerRange = nbtMap.containsShort(TAG_REQUIRED_PLAYER_RANGE)
+                 ? nbtMap.getShort(TAG_REQUIRED_PLAYER_RANGE)
+                 : REQUIRED_PLAYER_RANGE;
+ 
 -        this.delay = nbtMap.containsShort(TAG_DELAY)
 -                ? nbtMap.getShort(TAG_DELAY)
 -                : 20;
 +        if (!nbtMap.containsShort(TAG_DELAY)) nbtMap.putShort(TAG_DELAY, (short) 0);
 +        this.delay = nbtMap.getShort(TAG_DELAY);
+ 
+         this.spawnCount = nbtMap.containsShort(TAG_SPAWN_COUNT)
