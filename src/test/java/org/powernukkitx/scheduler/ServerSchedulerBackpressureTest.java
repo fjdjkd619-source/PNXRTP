@@ -69,4 +69,35 @@ class ServerSchedulerBackpressureTest {
             pool.shutdownNow();
         }
     }
+    @Test
+    void directSupplyAsyncReportsSaturationAndReleasesInFlightAccounting() throws InterruptedException {
+        AsyncPool pool = new AsyncPool(1);
+        ServerScheduler scheduler = new ServerScheduler(pool);
+        CountDownLatch workerStarted = new CountDownLatch(1);
+        CountDownLatch releaseWorker = new CountDownLatch(1);
+
+        try {
+            pool.execute(() -> {
+                workerStarted.countDown();
+                try {
+                    releaseWorker.await();
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                }
+            });
+            assertTrue(workerStarted.await(5, TimeUnit.SECONDS));
+            for (int i = 0; i < 256; i++) {
+                pool.execute(() -> { });
+            }
+
+            assertThrows(java.util.concurrent.RejectedExecutionException.class,
+                    () -> scheduler.supplyAsync(() -> "must be rejected"));
+            assertFalse(scheduler.hasPendingAsyncTasks());
+        } finally {
+            releaseWorker.countDown();
+            scheduler.close();
+            pool.shutdownNow();
+        }
+    }
+
 }
