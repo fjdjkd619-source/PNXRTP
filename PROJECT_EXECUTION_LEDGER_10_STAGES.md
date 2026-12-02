@@ -337,3 +337,18 @@
 - **Результат:** Section 14 фиксирует host envelope и provisional policy; mini-stage 1.2 остаётся IN PROGRESS.
 - **Commit SHA:** report update — ad86d798d8376a073ed3cabcd55469a652635d9b; ledger commit будет зафиксирован последующим коммитом.
 - **Дальнейшее действие:** проверить финальные текущие CI runs; получить/зафиксировать фактические host Xmx и disk free/capacity в server-readiness этапе; измерить heap/disk peaks и fault injection до закрытия 1.2. Не переходить к 1.3.
+
+
+### 2026-12-03 — LOG-0012 — WAL regression inventory and execution gap
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** AUDIT | TEST-COVERAGE | DOCS.
+- **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md; PROJECT_EXECUTION_LEDGER_10_STAGES.md.
+- **Что проверено:** validation/run-core-tests.sh и 10 основных WAL/journal test classes, включая Stage37WalRecoveryTest.
+- **Вывод о наличии тестов:** test harness компилирует candidate sources/tests через javac --release 21 -Xlint:all -Werror и запускает *Test.java main classes, за исключением PNX runtime lifecycle test и PNX-specific source dependencies. Существующее покрытие включает corrupt complete frame, torn tail, sequence gap, checkpoint checksum/truncation/trailing bytes, streaming checkpoint replay, spool CRC, external merge fan-in/cleanup, rebuild после временного index publish failure и logical identity/world-key quotas.
+- **Не покрыто:** persistent physical shard quota failure/reopen; pre-WAL physical shard admission; incremental 80MiB serialization bound; disk-full injection на spool/run/merge/checkpoint/marker/truncate; max-size placement/checkpoint fixtures; peak heap; multi-world working set; aggregate scratch peak; process-wide admission.
+- **Execution gap:** run-core-tests.sh не вызывается workflows активной ветки. test-required.yml запускается только для R16. Следовательно, тестовые классы существуют, но нет доказательства их запуска на pnx-terra-standalone-integration.
+- **CI snapshot:** предыдущие runs 46997157249 / 46997157235 / 46997157290 оставались IN PROGRESS при последней проверке; ни один не засчитан как passed. Новые документальные изменения могут вызвать заменяющие push runs; статусы проверять по exact HEAD.
+- **Результат:** подробная матрица существующего покрытия и отсутствующих WAL capacity tests внесена в Section 13.1. Mini-stage 1.2 остаётся IN PROGRESS.
+- **Проверки:** test harness и source/test inventories прочитаны; тесты не запускались в локальном контейнере (GitHub clone blocked by DNS resolution) и не считаются passed.
+- **Commit SHA:** report update — 2accf1726f4b928b5f2c2538eb6b8df2d2442b9c; ledger commit будет зафиксирован последующим коммитом.
+- **Дальнейшее действие:** завершить оценку capacity-policy baseline и получить финальный статус CI. Тестовые изменения и workflow gating оставить на мини-стадии 1.4/1.5; mini-stage 1.3 ещё не начата.
