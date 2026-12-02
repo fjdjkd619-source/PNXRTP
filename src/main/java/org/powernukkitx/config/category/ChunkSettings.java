@@ -29,7 +29,7 @@ public class ChunkSettings extends OkaeriConfig {
     @Comment("pnx.settings.chunk.chunkiothreads")
     int chunkIoThreads = 0;
     @Comment("pnx.settings.chunk.maxchunkloadsperplayertick")
-    int maxChunkLoadsPerPlayerTick = 32;
+    int maxChunkLoadsPerPlayerTick = 12;
     @Comment("pnx.settings.chunk.saveGenerated")
     boolean saveGenerated = true;
     @Comment("pnx.settings.chunk.disableblockticking")
