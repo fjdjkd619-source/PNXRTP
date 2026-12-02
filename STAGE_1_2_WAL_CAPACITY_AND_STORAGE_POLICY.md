@@ -727,7 +727,7 @@ The following conservative bounds include each family's complete logical payload
 
 | Index family | Conservative complete-family bound | 80 MiB ceiling |
 |---|---:|---|
-| placements | 68,990,784 bytes (65.77 MiB) | Below |
+| placements | 68,990,784 bytes (65.79 MiB) | Below |
 | entity-owners | 10,881,920 bytes (10.38 MiB) | Below |
 | targets | 25,331,920 bytes (24.16 MiB) | Below |
 | started-anchors | 48,121,163 bytes (45.89 MiB) | Below |
@@ -736,6 +736,6 @@ The following conservative bounds include each family's complete logical payload
 
 Anchor-family key bounds use the full 32 MiB retained identity-byte budget, Base64URL expansion of the world-key-plus-coordinate key, and the 100,000-identity ceiling. Applied-chunks use the same aggregate identity budget and count ceiling. Placement, entity-owner and target bounds use their corresponding retained payload/link/count ceilings.
 
-**Conclusion:** for a valid state admitted through the current PlacementJournal API, every family total is below 80 MiB; consequently no hash-shard distribution can by itself cause a valid shard to exceed the configured 80 MiB ceiling. The smallest margin is in the placements family: 80 MiB − 65.77 MiB ≈ 14.23 MiB. The earlier risk statement about hash skew causing an early per-shard failure is therefore withdrawn for valid current journal state.
+**Conclusion:** for a valid state admitted through the current PlacementJournal API, every family total is below 80 MiB; consequently no hash-shard distribution can by itself cause a valid shard to exceed the configured 80 MiB ceiling. The smallest margin is in the placements family: 80 MiB − 65.79 MiB ≈ 14.21 MiB. The earlier risk statement about hash skew causing an early per-shard failure is therefore withdrawn for valid current journal state.
 
 This does not remove the write-path allocation concern: publishShard() still serializes into ByteArrayOutputStream and then copies with toByteArray(), while the decoded TreeMap remains live. For a maximum placements-family payload, serialized-buffer copies alone can approach about 131.5 MiB transiently, before the TreeMap, decoded values, input PlacementRecord and unrelated server heap. This is bounded by caller-level logical limits but remains unmeasured. The component's own independent per-entry caps are not a substitute for incremental aggregate output enforcement if the class is reused outside the PlacementJournal contract or fed noncanonical/corrupt state.
