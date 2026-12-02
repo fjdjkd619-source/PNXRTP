@@ -170,6 +170,16 @@ jobs:
             sha256sum -c SHA256SUMS.txt
           )
 
+      - name: Validate bounds catalog packaged in adapter JAR
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          bash "$CANDIDATE/validation/check-bounds-catalog-jar.sh" \
+            --adapter-jar "$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar" \
+            --minimum-profiles 228
+
       - name: Validate deployment layout and world config
         if: success()
         shell: bash
