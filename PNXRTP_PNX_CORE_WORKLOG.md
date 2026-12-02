@@ -47,7 +47,7 @@
 - Build configuration declares Java 25 source/target compatibility and a Java 25 toolchain; use Java 25 for reproducible builds and runtime deployment.
 - Earlier successful Actions run: https://github.com/fjdjkd619-source/PNXRTP/actions/runs/46783032601 (source HEAD `1e78a701b46212ff24806203d058aba2c9826a8f`, before the current performance changes).
 - Earlier test report: 1,412 tests completed; all passed.
-- The current performance changes are awaiting a fresh Java 25 CI build and test run.
+- The first new Java 25 CI attempts exposed that the imported snapshot lacked `gradle-wrapper.jar`; restored the official wrapper binary from upstream (SHA `51cbd2a6f8121b2ce12daf979b128058fb9672ee`). Those attempts failed before Gradle could start; a fresh build is pending with the wrapper restored.
 - No live-server/runtime smoke test or BDS parity certification has been performed yet.
 
 ## Small-host performance profile (2 vCPU / 4 GiB RAM, two nearby players)
