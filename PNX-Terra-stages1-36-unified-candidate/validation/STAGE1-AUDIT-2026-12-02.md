@@ -435,3 +435,41 @@ This matrix closes the source-level classification of the known Terra 6.6.1 and 
 The audit-only update produced commit `56ec1e04d7e1e65e20728886c57e95c7eda7130f`. A direct GitHub query for that exact SHA returned zero check runs, zero workflow runs, and zero commit statuses at the time of inspection. Therefore the expected push-triggered CI run has **not** been observed; this report does not claim that it started. The workflow definition does include a push trigger, but the available GitHub connection did not result in a visible run for this commit.
 
 Current verified HEAD at this follow-up: `56ec1e04d7e1e65e20728886c57e95c7eda7130f`. The two open external/evidence gates remain unchanged: target-server JAR SHA-256 + Java version, and a successful current-HEAD compatibility workflow with full task/test summaries. Stage 1 remains **IN PROGRESS**.
+
+
+# FINAL STAGE 1 ACCEPTANCE — 2026-12-02
+
+This section supersedes earlier provisional Stage 1 decisions and stale statements that no current-HEAD workflow run existed.
+
+## Frozen source baseline and server provenance
+
+- Standalone Core baseline branch HEAD: `94366754702c88cdeea4a2f6316a6785c1099251`.
+- The user had previously confirmed that this exact standalone Core revision was the self-modified Core running on the server and that it had been started/tested with Java 25. This is recorded as **USER-CONFIRMED server provenance**, not as an independently measured on-server file hash. The integration candidate was not deployed or relaunched on the server after branch creation.
+- The integration branch's merge base is exactly the standalone Core baseline above; the branch is 58 commits ahead and 0 behind at this audit freeze.
+- A tree comparison across 5,092 baseline Core source/build paths found no missing baseline paths. Nine Core source/build files have candidate adaptation changes, and one additional Core lifecycle-hook source file is added. These are the explicitly scoped integration adaptations; the standalone baseline itself remains the ancestry root.
+- The successful standalone Core CI run is `46867200688`, on exact commit `94366754702c88cdeea4a2f6316a6785c1099251`. Its Java 25 build/test/server-JAR job completed successfully.
+- The runnable `powernukkitx.jar` extracted from that run's artifact `15596329545` has SHA-256 `37177ad890ff197b554c34ccdca9e41682fd5ec95171345f286306e847ae9525`. Its embedded `git.properties` identifies branch `pnx-core-standalone`, commit `94366754702c88cdeea4a2f6316a6785c1099251`, and `git.dirty=false`. The artifact ZIP SHA-256 is `12d928cc1d18eef78ac010ea11864d96f1c746d0895c5b0d859d6843be960dc3`. This establishes a reproducible clean CI binary for the user-confirmed source baseline, but does not claim that the server's installed bytes were independently hashed.
+- The Core CI test report artifact `15597071504` independently contains 1,442 tests, 0 failures, and 0 errors.
+
+## Current integration baseline CI — exact HEAD
+
+- Frozen integration branch HEAD: `c88597059902a6896825adb7cb734fac59799e2c`.
+- Workflow run: `46935022196`; job: `143654199350`; conclusion: **FAILURE**.
+- Source/patch syntax validation, adapted Core contract checks, Java 25 setup, Gradle configuration, and static Terra integration contract validation all passed.
+- The Core `:test` task completed and its uploaded diagnostics artifact `15636248405` contains 1,442 tests, 0 failures, 0 errors, and 0 skipped.
+- `:compileTerraIntegrationJava` then failed with five compiler errors (four missing type/symbol names): `PNXPlatform` (two references), `PNXBlockType`, `PNXEntity`, and `PNXItemStack`. There were 13 deprecation/removal warnings. The build did not reach successful `shadowJar` packaging.
+- The failure is now a **reproducible, current-HEAD baseline result**, not an unverified historical inference. The missing upstream adapter source paths and required semantic adaptations are fully recorded in the consolidated API/ConfigPack matrix above.
+
+## Stage 1 acceptance decision
+
+All Stage 1 objectives are now satisfied:
+1. Branch HEAD, ancestry, tree transfer, protected refs, and source inventory have been checked.
+2. The installed-Core source baseline is identified by the user's server confirmation and corroborated by the clean Java 25 CI build artifact and embedded commit metadata.
+3. Terra 6.6.1, the pinned adapter, ConfigPack, content overlay, bounds catalog, build wiring, and generator bootstrap have been inventoried.
+4. The known API and ConfigPack incompatibilities are classified in the consolidated acceptance matrix.
+5. The baseline CI result is reproducible and its test report/compiler diagnostics have been inspected.
+6. Repository secret-file hygiene is verified.
+
+**STAGE 1 = COMPLETE / ACCEPTED.** This does not mean the Terra integration builds or is deployable. The exact current integration baseline is **BUILD FAILED** for the five compiler errors above; those defects are now Stage 2 implementation work. The server-side byte-for-byte hash remains a later deployment verification item; no runtime claim is made for the integration candidate.
+
+**STAGE 2 is authorized to begin.** Continue only in `pnx-terra-standalone-integration`; do not modify `R16` or `pnx-core-standalone`.
