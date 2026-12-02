@@ -365,3 +365,53 @@ Do not raise MAX_RETAINED_EVENTS, per-identity counts, shard entry caps or per-f
 Increasing one local ceiling without adjusting all dependent limits can convert a fail-closed capacity stop into an out-of-disk or out-of-heap failure.
 
 **Status:** source-level event identity analysis complete. Runtime distribution, heap and disk measurements remain outstanding; mini-stage 1.2 remains IN PROGRESS.
+
+
+## 12. Failure-order audit and committed-vs-transient disk quota
+
+### 12.1 Append/recovery failure-order matrix
+
+| Operation | Before WAL force | After WAL force | Recovery implication |
+|---|---|---|---|
+| Placement append | Logical placement/payload/entity-count checks and event-capacity/compaction check run before WAL append | History spool append, placement shard, entity-owner shards and target index shards are updated after the WAL frame is forced | Any post-WAL history/index failure poisons the live journal. WAL remains authoritative; reopen clears/rebuilds derived index. A persistent shard quota failure can repeat during rebuild. |
+| Anchor started | Started-anchor count, aggregate identity bytes and event capacity checked before WAL append | History spool and started-anchor shard updated after WAL force | Same poison/rebuild behavior; physical shard entry/byte/total quota is not preflighted. |
+| Anchor completed | Started/completed counts, identity bytes (if new) and event capacity checked before WAL append | History spool, optional started-anchor shard and completed-anchor shard updated after WAL force | Partial derived writes are discarded by index reset on reopen; persistent quota can prevent recovery. |
+| Chunk applied | Applied-identity count/identity bytes and event capacity checked before WAL append; projection digest is validated | History spool and applied-chunk shard updated after WAL force | Same poison/rebuild behavior. |
+| Compaction | Scratch runs and checkpoint payload are built before marker/WAL rotation | Checkpoint is atomically published; then marker is published; only then WAL is truncated/forced and marker removed | Failures before marker/WAL truncation leave old WAL authoritative. An interrupted durable marker causes reopen to complete the checkpoint-covered truncate. |
+
+This confirms that logical retained-state checks are pre-WAL, but physical shard limits are not. The latter are checked only during derived-index publication/rebuild. The journal's fail-closed behavior prevents acknowledging an event whose derived index could not be published, but it does not prevent a durable WAL event from being followed by a persistent recovery blocker.
+
+### 12.2 Derived-index quota does not reserve atomic-replacement scratch
+
+JournalShardedIndex.publishShard() computes the final shard size and checks:
+- final shard size ≤ 80 MiB;
+- final aggregate index-root bytes ≤ 64 GiB, accounting for the old destination size.
+
+It then creates a temporary sibling file, writes and forces the complete replacement, and only then atomically replaces the old shard. During this safe atomic-replacement window, the old shard and the new temporary shard coexist. The totalBytes accounting tracks committed destination files, not the extra temporary replacement file. Therefore the configured 64 GiB total quota is a committed-index-size ceiling, not a physical peak-disk ceiling; a shard rewrite can transiently require up to one additional shard file (up to 80 MiB), and a new shard can transiently duplicate its full size.
+
+Abandoned temporary files are removed on the next index construction before committed bytes are measured. That is good crash cleanup, but it does not provide free-space reservation before creating the temporary file.
+
+### 12.3 Disk-full behavior — what is and is not guaranteed
+
+Positive properties:
+- WAL frame append attempts to truncate back to the original offset and force the rollback if writing/forcing the frame fails.
+- If that rollback itself fails, the journal is poisoned.
+- Once a WAL frame is forced, later history/index failure poisons the live journal; the frame is not reported as a successful append.
+- Checkpoint and shard publication use temporary files and atomic replacement; unsupported atomic moves fail closed.
+- Compaction does not truncate WAL until checkpoint and compaction marker publication have completed.
+- Torn WAL tail recovery preserves the tail bytes in a separate evidence file and forces the directory before truncating the WAL.
+
+Unproven behavior:
+- No disk-full/fault-injection tests have been run for spool writes, shard temp creation, shard temp force, atomic move, directory force, compactor run/merge output, checkpoint payload/final temp, marker publication or WAL truncate.
+- There is no aggregate free-space reservation, so a filesystem can run out of space after a local per-file check.
+- No process-wide coordinator prevents simultaneous compaction/index rebuild in independent journal instances.
+- A post-WAL physical shard quota failure can be deterministic on reopen, so recovery may require a compatible capacity/layout migration rather than a simple retry.
+
+### 12.4 Required policy refinement
+
+The final policy should distinguish three separate quantities:
+1. **Committed quota:** maximum bytes in the durable derived index after successful publication.
+2. **Atomic-replacement headroom:** temporary extra bytes needed while publishing a new shard/checkpoint.
+3. **Maintenance headroom:** aggregate scratch for the complete compaction/rebuild process, plus WAL/checkpoint coexistence and filesystem safety reserve.
+
+The current implementation mostly enforces the first quantity at component level. The second and third are not reserved globally. Capacity admission must be based on the sum of all three, per filesystem volume, and must occur before an operation that can create durable partial progress.
