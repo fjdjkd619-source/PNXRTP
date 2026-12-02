@@ -34,8 +34,7 @@ jobs:
           ROOT="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
           test "$(git -C pnx rev-parse HEAD)" = "94366754702c88cdeea4a2f6316a6785c1099251"
           for patch in \
-            11-standalone-core-durable-chunk-write.patch \
-            22-standalone-core-spawner-delay.patch \
+            11-standalone-core-durable-chunk-write.patch \ \
             35-pnx-entity-rollback-api.patch \
             36-pnx-deferred-entity-api.patch \
             46-pnx-blockmanager-layer-state-access.patch \
