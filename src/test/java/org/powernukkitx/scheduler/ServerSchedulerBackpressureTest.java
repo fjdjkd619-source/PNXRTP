@@ -228,7 +228,7 @@ class ServerSchedulerBackpressureTest {
                 } catch (InterruptedException exception) {
                     Thread.currentThread().interrupt();
                 }
-                handler.cancel();
+                scheduler.cancelTask(handler.getTaskId());
             };
             Thread first = new Thread(cancel);
             Thread second = new Thread(cancel);
