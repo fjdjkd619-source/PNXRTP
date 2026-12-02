@@ -7,6 +7,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -73,6 +74,13 @@ class AsyncPoolTest {
             pool.execute(() -> overflowRanOnSubmittingThread.set(Thread.currentThread() == submittingThread));
 
             assertTrue(overflowRanOnSubmittingThread.get());
+            assertEquals(256, pool.getQueue().size());
+
+            // A plugin task that fails during caller-runs backpressure must not throw
+            // through ServerScheduler.runTasks() and abort the server heartbeat.
+            assertDoesNotThrow(() -> pool.execute(() -> {
+                throw new IllegalStateException("simulated plugin task failure");
+            }));
             assertEquals(256, pool.getQueue().size());
 
             releaseWorker.countDown();
