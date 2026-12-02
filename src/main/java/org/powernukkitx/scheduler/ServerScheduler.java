@@ -10,6 +10,7 @@ import org.jetbrains.annotations.ApiStatus;
 import java.util.ArrayDeque;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ConcurrentHashMap;
@@ -30,6 +31,7 @@ public class ServerScheduler {
     private final Queue<TaskHandler> pending;
     private final Map<Integer, ArrayDeque<TaskHandler>> queueMap;
     private final Map<Integer, TaskHandler> taskMap;
+    private final Set<Integer> deferredAsyncTaskIds = ConcurrentHashMap.newKeySet();
     private final AtomicInteger currentTaskId;
     /**
      * Asynchronous work this scheduler handed to the pool and that has not finished yet. A borrowed
@@ -480,10 +482,12 @@ public class ServerScheduler {
             for (TaskHandler taskHandler : queue) {
                 if (taskHandler.isCancelled()) {
                     taskMap.remove(taskHandler.getTaskId());
+                    deferredAsyncTaskIds.remove(taskHandler.getTaskId());
                     continue;
                 } else if (taskHandler.isAsynchronous()) {
                     try {
                         executeAsync(taskHandler.getTask());
+                        deferredAsyncTaskIds.remove(taskHandler.getTaskId());
                     } catch (RejectedExecutionException rejected) {
                         if (!closed && !asyncPool.isShutdown()) {
                             // Keep the original handler in the scheduler's existing bounded-by-workload
@@ -491,10 +495,13 @@ public class ServerScheduler {
                             // on the tick thread or dropping a one-shot task.
                             taskHandler.setNextRunTick(currentTick + 1);
                             pending.offer(taskHandler);
-                            log.warn("Deferring asynchronous task {} because the worker queue is saturated",
-                                    taskHandler.getTaskId());
+                            if (deferredAsyncTaskIds.add(taskHandler.getTaskId())) {
+                                log.warn("Deferring asynchronous task {} because the worker queue is saturated",
+                                        taskHandler.getTaskId());
+                            }
                             continue;
                         }
+                        deferredAsyncTaskIds.remove(taskHandler.getTaskId());
                         log.debug("Discarding asynchronous task {} because its scheduler is shutting down",
                                 taskHandler.getTaskId());
                     }
