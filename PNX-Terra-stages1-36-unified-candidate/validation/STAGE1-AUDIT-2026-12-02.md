@@ -11,6 +11,18 @@
 - No writes were made to `R16` or `pnx-core-standalone`.
 - The exact commit/hash of the Core JAR currently installed on the live server has not yet been independently verified from the server.
 
+## R16 non-Core transfer verification
+
+Compared the complete R16 tree at `b2a0b05aba07e1a467d41e6ab6782edcef14bbc0` with the working branch:
+
+- All 437 R16 tree paths are present in the new branch; no R16 path is missing.
+- All 367 R16 blob files are present.
+- No Core source blob from the R16 tree was carried over as a changed Core file.
+- Four shared blob paths have different content hashes: `.gitignore`, `TerraGenerator.java`, `PnxEntitySpawnIntentApplier.java`, and `PnxGenerationJournalRuntime.java`. The three Java changes adapt generation-state and deferred-entity behavior to the standalone Core contracts and require the source/API audit above; they are not silent file omissions.
+- The current branch contains the standalone Core tree in addition to the transferred R16 paths.
+
+Security hygiene finding: the transferred `.gitignore` no longer ignores `.env` files, unlike R16. No `.env` file is currently tracked, but the ignore rule should be restored before credentials or local configuration are added.
+
 ## Repository inventory
 
 At the audited HEAD:
