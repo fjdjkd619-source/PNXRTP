@@ -35,8 +35,14 @@ jobs:
           test "$(git -C pnx rev-parse HEAD)" = "94366754702c88cdeea4a2f6316a6785c1099251"
           for patch in \
             11-standalone-core-durable-chunk-write.patch \
-            35-pnx-entity-rollback-api.patch \
-            36-standalone-core-deferred-entity-api.patch \
+            35-pnx-entity-rollback-api.patch; do
+            echo "APPLY $patch"
+            git -C pnx apply --check "$ROOT/patches/$patch"
+            git -C pnx apply "$ROOT/patches/$patch"
+            git -C pnx diff --check
+          done
+          python3 "$ROOT/tools/apply-standalone-core-entity-api.py" --pnx-root "$GITHUB_WORKSPACE/pnx"
+          for patch in \
             46-pnx-blockmanager-layer-state-access.patch \
             47-pnx-entity-generation-state-query.patch \
             51-core-generation-target-state-api.patch; do
