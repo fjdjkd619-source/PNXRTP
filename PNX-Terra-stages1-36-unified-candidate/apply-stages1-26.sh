@@ -83,10 +83,10 @@ apply_patch "$ADAPTER" "$PATCH/16-17-stage16-17-terra-generator.patch"
 if (( ! STANDALONE_CORE )); then
   apply_patch "$PNX" "$PATCH/18-stage18-pnx-core.patch"
 fi
-if (( STANDALONE_CORE )); then
-  apply_patch "$PNX" "$PATCH/22-standalone-core-spawner-delay.patch"
-else
+if (( ! STANDALONE_CORE )); then
   apply_patch "$PNX" "$PATCH/22-stage22-pnx-spawner-delay.patch"
+else
+  echo "Skipping legacy Stage 22 spawner patch: standalone Core already loads and persists TAG_DELAY."
 fi
 apply_patch "$ADAPTER" "$PATCH/18-20-stage18-20-adapter.patch"
 
