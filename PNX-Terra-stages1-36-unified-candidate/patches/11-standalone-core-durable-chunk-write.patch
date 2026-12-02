@@ -1,0 +1,29 @@
+diff --git a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
+--- a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
++++ b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
+@@ -248,2 +248,10 @@
+     public void writeChunk(IChunk chunk) throws IOException {
++        writeChunk(chunk, false);
++    }
++
++    /** Writes the complete chunk/actor/metadata batch with LevelDB's synchronous durability boundary. */
++    public void writeChunkDurable(IChunk chunk) throws IOException {
++        writeChunk(chunk, true);
++    }
++
++    private void writeChunk(IChunk chunk, boolean durable) throws IOException {
+         if (chunk.getGenerationState() != ChunkGenerationState.COMPLETE) return;
+@@ -267,1 +275,1 @@
+-            writeBatch(writeBatch);
++            writeBatch(writeBatch, durable);
+@@ -485,5 +493,8 @@
+     public void writeBatch(WriteBatch writeBatch) {
++        writeBatch(writeBatch, false);
++    }
++
++    private void writeBatch(WriteBatch writeBatch, boolean sync) {
+         WriteOptions writeOptions = new WriteOptions();
+-        writeOptions.sync(false);
++        writeOptions.sync(sync);
+         this.db.write(writeBatch, writeOptions);
+     }
