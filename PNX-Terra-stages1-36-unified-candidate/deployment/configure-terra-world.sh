@@ -19,14 +19,14 @@ done
 ROOT="$(cd "$ROOT" && pwd)"
 CONFIG="$ROOT/worlds/$WORLD/config.json"
 PLUGIN="$ROOT/plugins/PNX-Terra-1.0.0.jar"
-PACK="$ROOT/terra/packs/OVERWORLD/pack.yml"
+PACK="$ROOT/plugins/PNX-Terra/packs/OVERWORLD/pack.yml"
 
 [[ -s "$PLUGIN" ]] || {
   echo "Missing $PLUGIN. Install only the shaded PNX-Terra plugin JAR in plugins/." >&2
   exit 1
 }
 [[ -s "$PACK" ]] || {
-  echo "Missing $PACK. Install the migrated Terra ConfigPack at terra/packs/OVERWORLD/." >&2
+  echo "Missing $PACK. Install the migrated Terra ConfigPack at plugins/PNX-Terra/packs/OVERWORLD/." >&2
   exit 1
 }
 
