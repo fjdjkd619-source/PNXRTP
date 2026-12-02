@@ -362,7 +362,8 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
     public boolean shouldShareFood() {
         for (Item item : getInventory().getContents().values()) {
             if ((item.getId().equals(Item.BREAD) && item.getCount() >= 6)
-                    || ((item.getId().equals(Item.CARROT) || item.getId().equals(Block.BEETROOT)) && item.getCount() >= 24)
+                    || ((item.getId().equals(Item.CARROT) || item.getId().equals(Item.POTATO)
+                    || item.getId().equals(Block.BEETROOT)) && item.getCount() >= 24)
                     || (item.getId().equals(Block.WHEAT) && item.getCount() >= 18 && getProfession() == 1)) return true;
         }
         return false;
