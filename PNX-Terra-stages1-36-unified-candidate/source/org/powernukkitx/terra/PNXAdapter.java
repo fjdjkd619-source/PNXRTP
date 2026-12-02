@@ -1,19 +1,17 @@
 package org.powernukkitx.terra;
 
 import org.powernukkitx.block.BlockState;
-import org.powernukkitx.terra.delegate.PNXBiomeDelegate;
 import org.powernukkitx.terra.delegate.PNXBlockStateDelegate;
-import org.powernukkitx.terra.delegate.PNXItemDelegate;
-import org.jetbrains.annotations.NotNull;
 
+/**
+ * Explicit conversion entry points for PNX values with implemented Terra delegates.
+ *
+ * Item and biome conversion are intentionally not exposed here until their delegates
+ * have real registry-backed implementations; returning placeholder wrappers would
+ * silently misrepresent unsupported conversions.
+ */
 public final class PNXAdapter {
-    @NotNull
-    public static PNXItemDelegate adapt(org.powernukkitx.item.Item pnxItem) {
-        return new PNXItemDelegate(pnxItem);
-    }
-
-    public static PNXBiomeDelegate adapt(int biome) {
-        return new PNXBiomeDelegate(biome);
+    private PNXAdapter() {
     }
 
     public static PNXBlockStateDelegate adapt(BlockState blockState) {
