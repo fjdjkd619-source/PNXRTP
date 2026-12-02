@@ -152,13 +152,16 @@ The log shows the Core `:test` task progressing to 1,420 completed tests, but th
 
 ## Remaining Stage 1 work
 
-1. Finish a source/API inventory of every adapter boundary against the exact standalone Core and Terra 6.6.1 contracts, including block states, items, biomes, BlockEntities, entities, chunks, generation lifecycle, shutdown, and persistence.
-2. Trace the intended plugin bootstrap and generator registration path end to end; establish whether the missing plugin entry point exists in another pinned artifact or must be implemented in this integration branch.
-3. Audit the current Stage 51 WAL/index sources and their actual installation/build path against the standalone baseline; distinguish candidate-only sources from code that reaches the server artifact.
-4. Verify the Java runtime and Core JAR identity on the target server, if access or server-side metadata is available.
-5. Produce the final Stage 1 blocker register and freeze the baseline before starting Stage 2.
+1. Complete the remaining Terra API-to-ConfigPack compatibility matrix. The pinned Terra 6.6.1 interfaces, 19-file upstream adapter inventory, 10 missing source paths, world/bootstrap order, block/item/biome delegates, entity transaction path, BlockEntity dispatch, loot tables, and spawner identifiers have now been traced. Remaining work is to close every required ConfigPack operation against the actual candidate and PNX registry/runtime behavior.
+2. **DONE — bootstrap source and registration order traced.** The pinned adapter source contains `PNXPlatform`/`TerraPlugin`; STARTUP plugin enable occurs before PNX `loadLevels()`. Default Overworld still selects `normal` unless deployment config sets `terra`.
+3. **DONE — source-level Stage 51/WAL inventory and build-path distinction recorded.** Runtime behavior and large-history certification remain unverified and are later-stage work.
+4. Obtain the actual Core JAR SHA-256 from the target server and its current Java runtime. The historical R16 artifact Core JAR hash is `71a01e95780de72775f9b89c0a71fde28a84b08db25a09ba008f7e464e913ef2` (embedded upstream commit `c57499365737654eca32df008751ef6bca5af142`), but installation of that exact binary has not been proven.
+5. Preserve the current source-equivalent baseline evidence and record that the latest branch HEAD has no matching Actions run. Compare from failed CI source HEAD `f75d7e7...` to current HEAD changes only `.gitignore` and this audit report; implementation sources are unchanged. The last CI failure therefore remains applicable to current implementation sources, but no current-HEAD workflow result is claimed.
+6. Freeze the final Stage 1 blocker register only after the external server binary/runtime provenance is verified and remaining API/ConfigPack checks are closed.
 
-**No implementation fixes were made as part of this audit report. Do not deploy this candidate.**
+Repository hygiene: **DONE** — `.env` and `.env.*` are ignored, `.env.example` remains allowed, and no environment-secret path is tracked.
+
+**Stage 1 remains IN PROGRESS. No Core or adapter implementation fixes have been made during this audit. Do not deploy this candidate.**
 
 
 ## Stage 1 audit continuation — current branch HEAD
@@ -188,14 +191,14 @@ Audit continuation was performed against branch HEAD `6ac13a78c6c23859ae513fe3d9
 
 **Stage 1 remains IN PROGRESS and is not accepted. Stage 2 must not start.**
 
-Outstanding acceptance items:
-1. Reconcile and inventory all remaining Terra API methods against the exact Terra 6.6.1 artifact/API, including biome and item registry semantics and every BlockEntity type required by the migrated ConfigPack.
-2. Obtain verifiable provenance for the exact Core JAR installed on the target server (version/commit and SHA-256 or equivalent build metadata). GitHub repository contents cannot establish which binary is currently installed on the user's server.
-3. Establish a reproducible current-HEAD CI baseline and resolve the existing compile failure before freezing the source baseline.
-4. ~~Restore the missing `.env` ignore rule as a repository hygiene action, then verify the resulting diff.~~ **DONE** in commit `a0dc24c601802d546a8da9238943ca13ba252341`; verified that `.env`/`.env.*` are ignored, `.env.example` remains allowed, and no `.env` path is tracked.
-5. Freeze the completed blocker register and baseline evidence.
+Remaining acceptance gates:
+1. Finish the last Terra API/ConfigPack operation mapping and freeze the blocker register.
+2. Verify the actual server-installed Core JAR by SHA-256 and capture the current Java runtime. Historical R16 artifact reference: Core JAR SHA-256 `71a01e95780de72775f9b89c0a71fde28a84b08db25a09ba008f7e464e913ef2`; embedded upstream commit `c57499365737654eca32df008751ef6bca5af142`. This is not yet a verified installed-server hash.
+3. Current implementation sources are unchanged from the failed CI source HEAD `f75d7e7...`; the intervening branch changes are only `.gitignore` and audit documentation. The known compile failure is therefore still applicable, but there is no Actions run for the current HEAD because the available GitHub connection does not expose workflow dispatch.
+4. Repository hygiene is closed: `.env`/`.env.*` are ignored, `.env.example` is allowed, and no such secret file is tracked.
+5. Freeze Stage 1 only after the remaining API/ConfigPack matrix and server binary provenance are verified.
 
-No adapter/Core implementation changes were made in this continuation. Do not deploy the candidate.
+No Core or adapter implementation changes were made during this audit. Do not deploy the candidate.
 
 
 ### Repository hygiene follow-up
