@@ -180,3 +180,13 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - Changed the executor to consume only enough supported food items to satisfy 12 points, preserving remaining stack counts and unrelated food items.
 - Added a regression test with ten bread and twenty carrots. It verifies that only three bread are consumed, all carrots remain, and the villager retains the excess food points.
 - This is covered by a new automated regression test; the latest Java 25 CI run must pass before the change is marked build-verified. No Bedrock runtime verification is claimed.
+
+
+## Verification results for standalone core HEAD 31311930
+
+- GitHub Actions run `46862649344` completed successfully on commit `31311930fab1529f00248d4d407c84d66bde117b` using Java 25.
+- `./gradlew clean build --no-daemon --stacktrace` passed; the runnable server JAR and test/coverage report artifacts were uploaded successfully.
+- The Gradle HTML report records 1,434 tests, 0 failures and 0 skipped.
+- Targeted report inspection confirms: `RouteFindingTaskTest` 3/3 passed (including thrown-search path); `WorkExecutorTest` 2/2 passed; `EntityVillagerV2RegressionTest` 5/5 passed (including bounded willingness food consumption and legacy `isTrade` restoration).
+- This is BUILD PASSED and TESTS PASSED for the recorded commit. It is not a Bedrock live-server runtime verification or certification.
+- Artifact names: `powernukkitx-standalone-java25` and `pnx-core-test-reports`; both are retained until 2026-12-16.
