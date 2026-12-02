@@ -280,3 +280,18 @@
 - **Результат:** полный scratch lifecycle и corrected capacity estimate записаны в Section 10. Mini-stage 1.2 остаётся IN PROGRESS; mini-stage 1.3 не начата.
 - **Commit SHA:** report update — b16cf85f8fbb9fd1d4945237e9a0457745e8cfe1; ledger commit будет зафиксирован последующим коммитом.
 - **Дальнейшее действие:** измерить scratch peak/heap и fault-inject disk-full на ключевых переходах; затем определить process-wide admission policy. Не переходить к source stabilization до закрытия 1.2.
+
+
+### 2026-12-03 — LOG-0008 — Event identity and compacted-history envelope
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** AUDIT | CAPACITY-DERIVATION | DOCS.
+- **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md; PROJECT_EXECUTION_LEDGER_10_STAGES.md.
+- **Что проверено:** identityKey() во всех ветках JournalEventExternalCompactor и appendChunkApplied()/retained count limits в PlacementJournal.
+- **Что выяснено:** compactor сохраняет отдельные identities для placement (P), anchor-start (S), anchor-complete (C), applied-chunk (A). Applied-chunk updates одной и той же пары world/chunk имеют один identity и при компактации сводятся к последнему событию/digest. Поэтому pre-compaction live history ограничена 450,000 events, но консервативная post-compaction event count при текущих уникальных ceilings не выше 325,000 = 25,000 placements + 100,000 started anchors + 100,000 completed anchors + 100,000 applied chunks. S/C намеренно остаются разными retained facts.
+- **Интерпретация лимитов:** 450k — защитный потолок истории до compaction; 325k — верхняя граница compacted identity history; 64 MiB placement payload и 32 MiB world identity bytes могут быть более ранними ограничениями в зависимости от состава данных. 5M events / 16GiB spool и 5M checkpoint/compactor limits — внутренние component guards, не фактическая вместимость PlacementJournal.
+- **Новый heap nuance:** compactor ограничивает run buffer по сериализованным байтам и числу объектов, но не измеряет Java object-graph overhead; encodedLength() сериализует событие для подсчёта, а flushRun() повторно сериализует его для записи. Recovery также декодирует PlacementRecord, затем кодирует его для derived index, что может временно создавать несколько копий одного крупного payload.
+- **Политическое решение:** не повышать отдельные count/byte quotas изолированно. Изменение capacity должно быть согласованным профилем, учитывающим WAL, checkpoint publication, compaction scratch, shard distribution, total index, transient heap и process-wide concurrency.
+- **Проверки:** exact source methods прочитаны; числовой предел 325k выведен из действующих identity ceilings. Это static derivation, не runtime measurement и не TESTS PASSED. Build/server не запускались.
+- **Результат:** раздел 11 добавлен в WAL report. Mini-stage 1.2 остаётся IN PROGRESS; mini-stage 1.3 не начата.
+- **Commit SHA:** report update — e30f7c709ff69cd552bffdd34ae17ff675c27dbc; ledger commit будет зафиксирован последующим коммитом.
+- **Дальнейшее действие:** завершить оценку multi-journal budget, измерить shard distribution/heap/disk, затем зафиксировать operational envelope и критерии preflight/fail-closed. Не начинать mini-stage 1.3.
