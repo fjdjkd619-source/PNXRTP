@@ -29,12 +29,21 @@ public class WorkExecutor extends NearbyFlatRandomRoamExecutor {
     public boolean execute(@NotNull EntityIntelligent entity) {
         if (entity instanceof EntityVillagerV2 villager) {
             Block site = villager.getMemoryStorage().get(CoreMemoryTypes.SITE_BLOCK);
+            if (site == null) {
+                removeRouteTarget(villager);
+                removeLookTarget(villager);
+                return true;
+            }
             if (stayTick < 100) {
                 if (site.distance(villager) < 1.5f) {
                     setLookTarget(villager, site);
                     stayTick++;
-                    if (stayTick == 40 || stayTick == 90)
-                        villager.getLevel().addSound(villager, Profession.getProfession(villager.getProfession()).getWorkSound());
+                    if (stayTick == 40 || stayTick == 90) {
+                        Profession profession = Profession.getProfession(villager.getProfession());
+                        if (profession != null) {
+                            villager.getLevel().addSound(villager, profession.getWorkSound());
+                        }
+                    }
                 }
                 if (stayTick == 99) removeRouteTarget(villager);
             } else {
@@ -86,8 +95,21 @@ public class WorkExecutor extends NearbyFlatRandomRoamExecutor {
 
     public void setTarget(EntityIntelligent entity) {
         Block site = entity.getMemoryStorage().get(CoreMemoryTypes.SITE_BLOCK);
+        if (site == null) {
+            removeRouteTarget(entity);
+            removeLookTarget(entity);
+            return;
+        }
+
         Vector2 horizontal = new Vector2(site.x - entity.x, site.z - entity.z);
-        horizontal = horizontal.multiply(1 - 1 / horizontal.length());
+        double distance = horizontal.length();
+        if (!Double.isFinite(distance) || distance <= 1.0d) {
+            removeRouteTarget(entity);
+            setLookTarget(entity, site);
+            return;
+        }
+
+        horizontal = horizontal.multiply((distance - 1.0d) / distance);
         Vector3 target = new Vector3(entity.x + horizontal.x, site.y, entity.z + horizontal.y);
         setLookTarget(entity, target);
         setRouteTarget(entity, target);
