@@ -83,6 +83,11 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - Backpressure trade-off: when the queue is full, the submitting thread executes the overflow task. This prevents unbounded thread creation and silent task loss, but under sustained overload a submission made from the tick thread can still increase tick time. The queue absorbs short bursts; it does not eliminate overload.
 - A fresh build on the latest source is pending. No new build/test pass is claimed until the Actions run completes.
 
+## Async saturation follow-up
+
+- Follow-up review found that caller-runs backpressure can execute a plugin task inside the scheduler heartbeat. If that task throws, the exception could escape `runTasks()` and disrupt the server tick. The pool's rejection handler now catches and logs failures from caller-runs execution, and the saturation regression test verifies that a throwing overflow task does not propagate to the submitting thread.
+- Important remaining limitation: caller-runs still consumes time on the submitting thread when the bounded queue is full. This patch prevents exception escape and unbounded thread growth, but does not yet remove tick-time backpressure. A later scheduler-level admission/deferral design needs to preserve one-shot task delivery without introducing another unbounded queue.
+
 ## Isolation
 
 - The existing generator project and its `main` branch were not modified.
