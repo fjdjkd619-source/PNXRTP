@@ -71,7 +71,7 @@ public class TradeRecipeBuildUtils {
                         .putString("Name", buyB.getId())
                         .putBoolean("WasPickedUp", false))
                 .putInt("buyCountA", buyA.getCount())
-                .putInt("buyCountA", buyB.getCount())
+                .putInt("buyCountB", buyB.getCount())
                 .putInt("demand", 0) // Unknown
                 .putInt("netId", TRADE_RECIPE_NETID.getAndIncrement())
                 .putCompound("sell", new CompoundTag()
