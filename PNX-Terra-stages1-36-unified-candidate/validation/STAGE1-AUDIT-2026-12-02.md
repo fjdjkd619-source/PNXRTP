@@ -256,3 +256,23 @@ The earlier R16 GitHub Actions artifact `pnx-terra-r16-jars` (artifact ID `15547
 This identifies the contents of the historical R16 CI artifact, but it does **not** prove that this exact Core JAR is the binary currently installed on the user's live/test server. No on-server SHA-256, runtime version output, or server startup provenance was available in the repository/connector. It also does not establish that the current standalone-integration branch HEAD has been packaged into a JAR.
 
 The remaining server-provenance check is therefore narrowed to comparing the installed server's actual `powernukkitx.jar` SHA-256 (or a trusted server-side build manifest) with the above artifact hash and verifying the server's Java runtime.
+
+
+## Pinned upstream PNX-Terra adapter source reconciliation
+
+A critical follow-up resolved the apparent provenance of the missing compile symbols. The R16 packaging workflow checks out the pinned adapter repository `PowerNukkitX-Bundle/PNX-Terra@74318b4a1eae95322550f12d5eb8a76d92a93731`. Its source tree contains `PNXPlatform`, `TerraPlugin`, `PNXBlockType`, `PNXEntity`, `PNXItemStack`, `PNXBiomeDelegate`, item/world handles, and `plugin.yml`. The downloaded R16 adapter JAR also contains the bootstrap descriptor and those classes.
+
+Therefore the correct finding is not that these classes never existed: they exist in the pinned upstream adapter source and historical R16 package, but are absent from the current standalone-integration candidate's tracked source overlay and are not compiled by its current compatibility workflow. The R16 packaging workflow includes the external adapter checkout; the standalone compatibility workflow does not. This is a material source-input/CI wiring gap and a likely source for the missing symbols.
+
+The pinned source also reveals important behaviors that must not be copied without review:
+
+- `PNXPlatform` registers `terra` in a static initializer and initializes the Terra platform during plugin enable. Its `PNXBiomeDelegate` returns an `Integer` handle, which explains the intended type behind the candidate's biome cast. However, the old biome parser falls back to numeric biome ID `1` when a mapping is missing; that fallback needs explicit validation or replacement with fail-closed behavior.
+- `PNXWorldHandle.createBlockState()` uses the PNX block mapping registry, but if exact mapping fails it retries while ignoring waterlogged state and then all attributes, finally returning AIR if still unmapped. That behavior can silently change intended blocks and must be reconciled with the current strict canonical block-state/property bridge and the ConfigPack mapping audit.
+- The old `PNXBlockType.isWater()` checks only whether the PNX block instance is `BlockFlowingWater`; it requires validation against both still/flowing water representations in this Core.
+- The old `PNXItemStack` reports every item as damageable and its `setItemMeta()` only adds enchantments. This is not a complete Terra ItemMeta round-trip and should not be adopted as-is.
+- The old `PNXEntity` directly mutates a live PNX entity's coordinates and level. The current candidate's journaled staged entity path deliberately avoids live activation before durable commit. The old wrapper therefore cannot be used to resolve the current `PNXProtoWorld.spawnEntity()` compile error without changing the generation transaction contract.
+- The old `TerraPlugin` enables the platform and logs that `terra` is registered, while the plugin descriptor loads it at STARTUP. This is a usable bootstrap reference, but it does not by itself prove correct registration ordering for the standalone Core's world creation lifecycle.
+
+### Updated interpretation of the compile blockers
+
+The four missing adapter symbols and missing plugin bootstrap are recoverable from the pinned upstream adapter source, but the standalone candidate must incorporate or build against that exact pinned source and then reconcile it with the standalone Core's changed contracts. The current workflow only compiles the 63-file candidate overlay plus API shims, not the complete pinned adapter checkout. Thus the current CI failure remains valid, while the remediation path is now evidence-based rather than speculative.
