@@ -152,3 +152,13 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - Fixed loading to prefer `canTrade` when present and otherwise restore `isTrade`; added a regression test that removes the newer key and verifies the legacy false value survives loading.
 - Commits `3083d325bd77fe3a91b0b8391a2a455d934c36c7` and `bd14435ceed87bb0a692d5a7ac278a546ae4c03d` contain the implementation and regression test. CI for this new HEAD is pending.
 - Chunk I/O remains intentionally on an unbounded queue pending a complete consumer/retry audit. The storage-lifecycle tracker is verified by the successful CI above, but queue-growth protection is not implemented.
+
+
+## Route-search exception regression coverage
+
+- The successful Java 25 report artifact contains 1,430 tests, with 0 failures and 0 skipped.
+- The report confirms the route task's existing success/failure tests, the A* decrease-key regression, the legacy villager `isTrade` compatibility test, and all four `ChunkIoTaskTrackerTest` cases passed.
+- A focused gap remained: `RouteFindingTask.compute()` marks the task finished in a `finally` block when the route finder throws, but no test directly exercised that exceptional path.
+- Added `thrownSearchFinishesTaskWithoutPublishingAStaleRoute()`, using a route finder that throws a controlled `IllegalStateException`. The test verifies the exception remains visible to the task runner, `getFinished()` becomes true, success remains false, and the finish callback is not invoked.
+- The change is committed on `pnx-core-standalone`; Java 25 CI for the new HEAD must pass before this additional test is marked verified.
+- Chunk I/O queue bounding remains deferred. The audit confirms the shared executor is also used by chunk serialization helpers, so a safe limit must preserve save progress and asynchronous read rejection semantics rather than applying a generic caller-runs policy.
