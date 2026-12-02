@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  core-patch-compatibility:
+  standalone-core-build-and-contracts:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -89,20 +89,3 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-  standalone-baseline-build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - name: Checkout exact integration candidate
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-      - name: Set up Java 25
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "25"
-      - name: Configure Gradle
-        uses: gradle/actions/setup-gradle@v4
-      - name: Build standalone Core with Terra compatibility API
-        run: ./gradlew --no-daemon --no-build-cache --max-workers=2 clean test shadowJar
