@@ -578,3 +578,44 @@ This upper bound deliberately ignores tighter constraints such as the aggregate 
 This is a mathematical source bound, not a measured runtime result. It does not bound Java heap used by the public `Snapshot` / `read()` APIs, because those APIs materialize event lists and placement records. Production `writeCheckpoint()` and compaction use the spool streaming writer, while `checkpointSnapshot()`, `events()` and `JournalCheckpoint.read()` remain heap-amplifying compatibility APIs. Nor does this proof establish disk headroom for the temporary payload file plus final checkpoint file, which remains a separate publication/maintenance reservation requirement.
 
 **Evidence status:** SOURCE-BOUNDED; not runtime-measured; no test execution claimed.
+
+
+## 17. Refined shard read/write transient-heap analysis
+
+The shard source was re-read at the active branch revision, including the complete `readShard()` and `publishShard()` paths.
+
+### 17.1 Read path — encoded bytes and decoded map coexist
+
+`readShard()`:
+1. Checks the file size is no greater than 80 MiB.
+2. Calls `Files.readAllBytes(path)`, retaining the complete encoded shard byte array.
+3. Parses that byte array and allocates a separate `byte[]` for every value using `readNBytes(valueLength)`.
+4. Inserts decoded keys and values into a `TreeMap`.
+5. Returns the map after validating CRC and exact file length.
+
+During decoding, the complete encoded file byte array and the decoded value arrays coexist. The decoded value payload total is bounded by the encoded shard payload, but the TreeMap nodes, key String objects, per-entry byte-array headers/alignment and other JVM object overhead are additional. Therefore an 80 MiB shard does not imply an 80 MiB heap requirement.
+
+Additional caller amplification:
+- `get()` clones the selected value before returning it. A maximum-sized 64 MiB value can coexist transiently with the decoded map.
+- `put()` / `putIfAbsent()` clone the incoming value into the map before publishing the replacement.
+- `forEach()` clones each value passed to the consumer.
+
+A conservative byte-array-only illustration for a maximum-sized read/get is therefore up to approximately 80 MiB encoded file + up to 80 MiB decoded values + up to 64 MiB returned-value clone = **224 MiB**, before TreeMap/key/object overhead and unrelated PNX/Terra heap. This is an allocation envelope illustration, not a measured live-heap peak; object liveness/GC timing and actual shard contents affect the observed peak.
+
+### 17.2 Write path — aggregate output cap is enforced too late
+
+`publishShard()` checks the entry count, then serializes all entries into a `ByteArrayOutputStream`. Only after serialization and `toByteArray()` does it check whether the resulting shard exceeds 80 MiB.
+
+Local component-level limits are 4,096 entries and 64 MiB per value. Those independent limits do not themselves enforce an 80 MiB aggregate while serialization is happening. The theoretical sum of the per-entry value ceilings alone is 4,096 × 64 MiB = 256 GiB, before key/framing bytes. This is not a claim that a valid PlacementJournal state can reach 256 GiB: caller-level aggregate placement/identity/target limits constrain normal journal state. It demonstrates that the shard component's own admission contract is not incrementally bounded by its 80 MiB output ceiling.
+
+During normal publication, the TreeMap's decoded values remain live while the output buffer grows; `toByteArray()` then creates a second full serialized copy. A rejected oversized shard can therefore allocate substantially beyond the configured 80 MiB file limit before the intended IOException is thrown. In a memory-constrained server this can result in severe allocation pressure or OutOfMemoryError instead of a clean quota rejection.
+
+### 17.3 Stabilization requirement (for mini-stage 1.3, not implemented here)
+
+- Enforce aggregate encoded size incrementally before each key/value write, accounting for header and trailer.
+- Prefer streaming directly to a same-directory temporary FileChannel through a bounded/checksummed output stream; do not retain both a complete ByteArrayOutputStream buffer and a second `toByteArray()` copy.
+- Preserve the current atomic publication protocol and CRC semantics.
+- Add boundary tests at exactly 80 MiB and one byte over, including a large value, many small values, replacement of an existing shard, and cleanup after rejection.
+- Add tests proving rejection occurs before unbounded aggregate allocation; heap profiling is still required for actual runtime peak.
+
+No source change was made because this is still mini-stage 1.2 policy/audit work. The corrective implementation belongs to mini-stage 1.3 after the audit acceptance criteria are closed.
