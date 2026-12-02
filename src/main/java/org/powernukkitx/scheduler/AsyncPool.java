@@ -17,9 +17,8 @@ public class AsyncPool extends ThreadPoolExecutor {
     private static final AtomicInteger THREAD_COUNTER = new AtomicInteger();
 
     public AsyncPool(int size) {
-        int workerCount = Math.max(1, size);
-        super(workerCount, workerCount, 30, TimeUnit.SECONDS,
-                new LinkedBlockingQueue<>(Math.max(256, workerCount * 256)), new CallerRunsPolicy());
+        super(Math.max(1, size), Math.max(1, size), 30, TimeUnit.SECONDS,
+                new LinkedBlockingQueue<>(Math.max(256, Math.max(1, size) * 256)), new CallerRunsPolicy());
         this.setThreadFactory(runnable -> {
             Thread thread = new Thread(runnable);
             thread.setDaemon(true);
