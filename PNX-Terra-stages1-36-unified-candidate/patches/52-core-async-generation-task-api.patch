@@ -33,37 +33,12 @@ diff --git a/src/main/java/org/powernukkitx/level/generator/GenerateStage.java b
 diff --git a/src/main/java/org/powernukkitx/level/generator/Generator.java b/src/main/java/org/powernukkitx/level/generator/Generator.java
 --- a/src/main/java/org/powernukkitx/level/generator/Generator.java
 +++ b/src/main/java/org/powernukkitx/level/generator/Generator.java
-@@ -120,14 +120,25 @@
-         GenerateStage stage = findStage(task.firstStage());
+@@ -125,6 +125,6 @@
  
-         if (stage == null) {
-             throw new IllegalStateException("Generation stage '" + task.firstStage() + "' does not exist in generator '" + getName() + "'");
-         }
- 
--        while (stage != null) {
+         while (stage != null) {
 -            stage.apply(context);
--            if (stage.name().equals(task.lastStage())) return;
--
--            stage = stage.getNextStage();
--        }
--
--        throw new IllegalStateException("Generation task '" + task.name() + "' reached the end of generator '" + getName() + "' before stage '" + task.lastStage() + "'");
-+        CompletableFuture<Void> completion = CompletableFuture.completedFuture(null);
-+        boolean reachedLastStage = false;
-+        while (stage != null) {
-+            final GenerateStage current = stage;
-+            completion = completion.thenComposeAsync(ignored -> current.applyAsync(context), current.getExecutor());
-+            if (stage.name().equals(task.lastStage())) {
-+                reachedLastStage = true;
-+                break;
-+            }
-+            stage = stage.getNextStage();
-+        }
-+
-+        if (!reachedLastStage) {
-+            throw new IllegalStateException("Generation task '" + task.name() + "' reached the end of generator '" + getName() + "' before stage '" + task.lastStage() + "'");
-+        }
-+
-+        // The manager owns the task-state transition and marks success only after every
-+        // stage future completes. join() is executed by the ForkJoinPool generation worker.
-+        completion.join();
++            stage.applyAsync(context).join();
+             if (stage.name().equals(task.lastStage())) return;
+ 
+             stage = stage.getNextStage();
+         }
