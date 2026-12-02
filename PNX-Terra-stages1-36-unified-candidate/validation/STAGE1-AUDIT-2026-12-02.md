@@ -276,3 +276,25 @@ The pinned source also reveals important behaviors that must not be copied witho
 ### Updated interpretation of the compile blockers
 
 The four missing adapter symbols and missing plugin bootstrap are recoverable from the pinned upstream adapter source, but the standalone candidate must incorporate or build against that exact pinned source and then reconcile it with the standalone Core's changed contracts. The current workflow only compiles the 63-file candidate overlay plus API shims, not the complete pinned adapter checkout. Thus the current CI failure remains valid, while the remediation path is now evidence-based rather than speculative.
+
+
+### Exact pinned-adapter source inventory comparison
+
+A path-level comparison of the pinned upstream adapter source tree with the current candidate confirms:
+
+- Pinned adapter commit `74318b4a1eae95322550f12d5eb8a76d92a93731`: 19 Java source files under `src/main/java`.
+- Current standalone-integration overlay: 63 Java source files.
+- Nine of the 19 pinned upstream adapter source paths are present in the candidate overlay (with the candidate versions requiring separate semantic review).
+- Ten pinned adapter source paths are absent:
+  - `org/powernukkitx/terra/PNXPlatform.java`
+  - `org/powernukkitx/terra/TerraPlugin.java`
+  - `org/powernukkitx/terra/delegate/PNXBiomeDelegate.java`
+  - `org/powernukkitx/terra/delegate/PNXBlockType.java`
+  - `org/powernukkitx/terra/delegate/PNXEnchantmentDelegate.java`
+  - `org/powernukkitx/terra/delegate/PNXEntity.java`
+  - `org/powernukkitx/terra/delegate/PNXItemDelegate.java`
+  - `org/powernukkitx/terra/delegate/PNXItemMeta.java`
+  - `org/powernukkitx/terra/delegate/PNXItemStack.java`
+  - `org/powernukkitx/terra/handles/PNXItemHandle.java`
+
+The candidate does contain `PNXWorldHandle`, but not the platform/plugin bootstrap or the item/biome/block-type/entity wrapper dependencies listed above. The current workflow compiles the candidate overlay without checking out the pinned adapter source, explaining why the missing types remain unresolved. The upstream commit is a concrete source reference for Stage 2; its old direct entity and permissive block/item/biome fallbacks require redesign or strict validation before reuse.
