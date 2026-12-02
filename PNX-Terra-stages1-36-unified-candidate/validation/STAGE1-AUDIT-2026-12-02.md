@@ -363,3 +363,16 @@ Thus the current adapter does not yet demonstrate the loot-table behavior explic
 ### PNX spawner identifier registry check
 
 The PNX Core `EntityRegistry` registers both `SPIDER` and `PHANTOM` using canonical identifiers from `EntityID` (`minecraft:spider` and `minecraft:phantom`). Therefore the two explicit ConfigPack spawner identifiers are present in the Core registry source. This removes an identifier-availability concern for those two types, but does not replace the required test of the staged BlockEntity NBT/commit/activation path.
+
+
+### Suspicious-block archaeology is a confirmed Core + adapter gap
+
+The Core implementation was traced for the ConfigPack's suspicious sand/gravel loot-table writes:
+
+- `BlockSuspiciousSand` and `BlockSuspiciousGravel` extend `BlockBrushable` and implement `BlockEntityHolder<BlockEntityBrushable>`.
+- `BlockBrushable.getBlockEntityClass()` returns `BlockEntityBrushable.class`.
+- `BlockEntityBrushable` stores `LootTable` and `LootTableSeed`, but its source explicitly contains a TODO that Bedrock loot-table resolution is not implemented in PNX.
+- The current `PNXServerWorld.getBlockEntity()` staged factory handles sign, mob-spawner, and `BlockEntityInventoryHolder` only; it has no `BlockEntityBrushable` branch. The live generic delegate rejects state updates.
+- The current `PNXWorldHandle` strips inline block-entity SNBT before block mapping. Without a separate staged BlockEntity capture route, the archaeology loot-table metadata is not proven to survive placement.
+
+Therefore the ConfigPack's suspicious sand/gravel archaeology scripts require two distinct capabilities: preserving brushable BlockEntity metadata through Terra placement and implementing or explicitly accepting the absence of Bedrock loot-table resolution. The Core's own source currently confirms the latter is unfinished. This is an additional integration/core blocker for full ConfigPack behavior.
