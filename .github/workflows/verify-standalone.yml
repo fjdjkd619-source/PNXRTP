@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - pnx-core-standalone
-    paths:
-      - ".github/workflows/verify-standalone.yml"
 
 permissions:
   contents: read
