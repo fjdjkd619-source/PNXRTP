@@ -53,6 +53,17 @@ class RouteFindingTaskTest {
         assertTrue(callbackInvoked.get());
     }
 
+    private static final class ThrowingRouteFinder extends SimpleFlatAStarRouteFinder {
+        private ThrowingRouteFinder() {
+            super(new WalkingPosEvaluator(), null);
+        }
+
+        @Override
+        public boolean search() {
+            throw new IllegalStateException("synthetic route search failure");
+        }
+    }
+
     private static final class StubRouteFinder extends SimpleFlatAStarRouteFinder {
         private final boolean result;
 
