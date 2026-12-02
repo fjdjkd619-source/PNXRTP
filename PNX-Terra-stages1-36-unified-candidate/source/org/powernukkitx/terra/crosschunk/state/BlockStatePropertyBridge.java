@@ -11,7 +11,13 @@ public final class BlockStatePropertyBridge {
     private final Map<PropertyKey,Map<String,String>> propertyAliases = new HashMap<>();
 
     /** Known Terra-facing names already used by the pinned PNX adapter. */
+    private static final BlockStatePropertyBridge VANILLA_DEFAULTS = createVanillaDefaults();
+
     public static BlockStatePropertyBridge vanillaDefaults() {
+        return VANILLA_DEFAULTS;
+    }
+
+    private static BlockStatePropertyBridge createVanillaDefaults() {
         BlockStatePropertyBridge bridge = new BlockStatePropertyBridge();
         bridge.mapIdentifier("minecraft:snow", "minecraft:snow_layer");
         bridge.mapIdentifier("minecraft:snow_block", "minecraft:snow");
@@ -119,6 +125,33 @@ public final class BlockStatePropertyBridge {
             }
         }
         return new CanonicalBlockState(pnxId, translated);
+    }
+
+
+    /** Reverse a PNX property name/value to the Terra-facing alias, if one was registered. */
+    public synchronized Map.Entry<String, String> toTerraProperty(String pnxBlockId, String pnxPropertyName,
+                                                                    String pnxValue) {
+        requireId(pnxBlockId);
+        if (pnxPropertyName == null || !pnxPropertyName.matches("[a-z0-9_]+")
+                || pnxValue == null || pnxValue.isBlank()) {
+            throw new IllegalArgumentException("Invalid PNX property");
+        }
+        String terraBlock = toTerraIdentifier(pnxBlockId);
+        String terraName = null;
+        String terraValue = null;
+        for (Map.Entry<PropertyKey, Map<String, String>> entry : propertyAliases.entrySet()) {
+            PropertyKey key = entry.getKey();
+            if (!key.block().equals(terraBlock)) continue;
+            String mappedValue = entry.getValue().get(pnxPropertyName);
+            if (!Objects.equals(mappedValue, pnxValue)) continue;
+            if (terraName != null && (!terraName.equals(key.property()) || !terraValue.equals(key.value()))) {
+                throw new IllegalStateException("Ambiguous reverse property alias for "
+                        + pnxBlockId + "[" + pnxPropertyName + "=" + pnxValue + "]");
+            }
+            terraName = key.property();
+            terraValue = key.value();
+        }
+        return terraName == null ? Map.entry(pnxPropertyName, pnxValue) : Map.entry(terraName, terraValue);
     }
 
     private static void requireId(String id) {
