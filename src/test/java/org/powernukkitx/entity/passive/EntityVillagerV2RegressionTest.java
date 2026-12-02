@@ -8,6 +8,8 @@ import org.powernukkitx.level.Position;
 import org.powernukkitx.nbt.tag.CompoundTag;
 import org.powernukkitx.registry.Registries;
 import org.powernukkitx.entity.data.profession.Profession;
+import org.powernukkitx.entity.ai.executor.villager.WillingnessExecutor;
+import org.powernukkitx.item.Item;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -92,6 +94,27 @@ class EntityVillagerV2RegressionTest {
         } finally {
             if (restored != null) restored.close();
             original.close();
+        }
+    }
+
+    @Test
+    void willingnessConsumesOnlyTheRequiredFoodPoints() {
+        EntityVillagerV2 villager = createVillager();
+        try {
+            villager.getInventory().setItem(0, Item.get(Item.BREAD, 0, 10));
+            villager.getInventory().setItem(1, Item.get(Item.CARROT, 0, 20));
+            assertEquals(60, villager.getFoodPoints());
+
+            new WillingnessExecutor().onStart(villager);
+
+            assertEquals(7, villager.getInventory().getItem(0).getCount(),
+                    "three bread provide the required twelve food points");
+            assertEquals(20, villager.getInventory().getItem(1).getCount(),
+                    "food beyond the threshold must remain in the inventory");
+            assertEquals(48, villager.getFoodPoints());
+            assertTrue(villager.getMemoryStorage().get(org.powernukkitx.entity.ai.memory.CoreMemoryTypes.WILLING));
+        } finally {
+            villager.close();
         }
     }
 
