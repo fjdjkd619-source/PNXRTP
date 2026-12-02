@@ -4,7 +4,7 @@
 **Audit date:** 2026-12-03 UTC
 **Repository:** fjdjkd619-source/PNXRTP
 **Working branch:** pnx-terra-standalone-integration
-**Audited HEAD:** 77f30b001bda7022b3d95619e050f78795979f67
+**Audited HEAD:** 11f4fab7b8413a653aa8910a929a42cdb445d9c0
 **Protected refs rechecked:** pnx-core-standalone @ 94366754702c88cdeea4a2f6316a6785c1099251; R16 @ b2a0b05aba07e1a467d41e6ab6782edcef14bbc0. Neither was modified.
 
 ## 1. Scope and evidence
@@ -487,3 +487,45 @@ The following important WAL capacity cases are not covered by the inspected test
 - process-wide admission across multiple worlds/dimensions.
 
 The script is not itself evidence that these tests passed. The active branch workflows do not call it; the R16-only `test-required.yml` workflow does. This confirms both a meaningful baseline test inventory and a branch-specific execution gap.
+
+
+## 15. Updated operator storage envelope — user confirmation (2026-12-03)
+
+The operator has now clarified the deployment storage envelope for this project:
+
+- **Currently available server storage:** 15 GB.
+- **Expandable operational ceiling:** up to 100 GB; the operator can increase the allocation when justified.
+- This is treated here as a disk/storage allocation because the clarification was given in the context of WAL, index, compaction and server storage. It is not a new measurement of JVM heap or physical RAM.
+- The 100 GB figure is an absolute operator affordability ceiling, not a target to consume and not a promise that all 100 GB will be available to journal data. PNX world data, Terra content, plugins, logs, backups and filesystem overhead also need space.
+
+### 15.1 Consequences for the journal policy
+
+1. **Do not size the design around an immutable 15 GB cap.** The current 15 GB allocation is the initial deployment envelope. Capacity can be expanded deliberately, with a hard project ceiling of 100 GB.
+2. **Do not treat the current 64 GiB JournalShardedIndex quota as a global storage budget.** It is a per-index-root committed-byte limit. It can exceed the current 15 GB allocation and, if approached, would consume a disproportionate part of the maximum 100 GB envelope before WAL, checkpoint, compaction scratch, world data and other server files are counted.
+3. **Introduce a process/server-wide journal data budget below the operator ceiling.** It must account for all world/dimension journal roots, committed shard indexes, WALs, checkpoints, scratch files, atomic-replacement temporary files and abandoned temporary-file cleanup. The global budget must never permit journal data alone to consume the whole server allocation.
+4. **Keep the three storage classes separate:** committed durable data; publication headroom for old+new shard/checkpoint coexistence; and maintenance headroom for external-sort runs, dedup/final spools, checkpoint publication and recovery. The ~1.06 GiB source-derived compaction scratch estimate is a per-maintenance-operation estimate under the audited maximum retained-event envelope, not a measured physical peak and not a complete server disk requirement.
+5. **Serialize large maintenance globally until measured otherwise.** One process-wide compaction/rebuild at a time limits concurrent scratch amplification, but it does not by itself cap aggregate committed bytes or reserve free space.
+6. **Admission must use live filesystem free space and configured caps.** Before opening a new journal or beginning compaction/rebuild, reserve the estimated operation headroom plus a configurable filesystem safety reserve. Reject admission before durable partial progress if reservation fails. Do not silently evict committed identities.
+7. **Do not publish a supported world count yet.** The disk envelope is now known as 15 GB initially / 100 GB maximum, but per-world journal growth, number of simultaneously open dimensions, actual non-journal server usage, JVM heap limits and multi-world concurrency remain unmeasured.
+
+### 15.2 Capacity arithmetic and limits of the current evidence
+
+- The ~1.06 GiB estimated scratch peak is approximately 7.1% of a 15 GB allocation or 1.1% of a 100 GB allocation. This ratio is contextual arithmetic only; it does not mean that this amount is safely free or reserved.
+- The index's 64 GiB committed quota is approximately 64% of the maximum 100 GB operator envelope before counting any other server data. Therefore it must become subordinate to a global data-root/server quota in a later implementation; it must not be interpreted as the target index size.
+- The 80 MiB per-shard atomic replacement can temporarily require an additional shard-sized file beyond committed index accounting.
+- Multiple world/dimension runtimes each open their own journal path derived from world name, seed and dimension. There is no process-wide journal registry or disk reservation in the inspected runtime path.
+- No numeric journal-only quota or reserve percentage is certified yet. Assigning one now would be arbitrary without measuring actual server-data occupancy, WAL/checkpoint growth, scratch peaks, cleanup residue and free-space behavior.
+
+### 15.3 Updated evidence gates for closing mini-stage 1.2
+
+- [ ] Record the actual filesystem/volume capacity and free bytes at the server data directory, distinguishing allocated quota from currently free space.
+- [ ] Inventory how much of the 15 GB is already occupied by world data, plugins, logs, backups and other files.
+- [ ] Record JVM -Xmx, direct-memory limit and baseline heap separately; the disk clarification does not answer RAM sizing.
+- [ ] Measure per-world WAL/index/checkpoint growth under representative generation and a bounded upper-envelope fixture.
+- [ ] Measure actual compaction and shard-publication peak disk use with old/new files coexisting; validate the ~1.06 GiB estimate against instrumented runs.
+- [ ] Define a global journal quota that fits below the 100 GB server ceiling while preserving non-journal data and recovery headroom.
+- [ ] Add persistent disk-full and multi-world admission/failure-recovery tests before implementation is considered accepted.
+
+### 15.4 Status
+
+The operator storage envelope is now **KNOWN AT THE POLICY LEVEL: 15 GB initial allocation, expandable up to 100 GB**. Exact free bytes, current occupancy, journal-only allocation, JVM heap and measured peak disk remain **NOT MEASURED**. This improves the capacity-policy inputs but does not close mini-stage 1.2. No source code or server configuration was changed in this audit pass.
