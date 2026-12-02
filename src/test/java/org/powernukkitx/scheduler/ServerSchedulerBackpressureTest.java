@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ServerSchedulerBackpressureTest {
 
@@ -69,6 +70,7 @@ class ServerSchedulerBackpressureTest {
             pool.shutdownNow();
         }
     }
+
     @Test
     void directSupplyAsyncReportsSaturationAndReleasesInFlightAccounting() throws InterruptedException {
         AsyncPool pool = new AsyncPool(1);
