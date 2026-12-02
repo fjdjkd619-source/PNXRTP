@@ -381,3 +381,17 @@
 - **Проверки:** исходники и кодировки событий прочитаны; арифметика проверена; тесты не запускались, runtime не запускался.
 - **Результат:** Section 16 добавлен в отчёт. Mini-stage 1.2 остаётся IN PROGRESS; мини-стадия 1.3 NOT STARTED.
 - **Дальнейшие действия:** продолжить аудит transient heap и shard serialization, global admission, disk-failure/recovery evidence. Не начинать 1.3.
+
+
+### 2026-12-03 — LOG-0015 — Shard read/write transient heap amplification
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** SOURCE-AUDIT | HEAP-AMPLIFICATION | RISK-PRIORITY | DOCS.
+- **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md; PROJECT_EXECUTION_LEDGER_10_STAGES.md.
+- **Проверенный исходник:** JournalShardedIndex.java на active integration branch; функции readShard(), get(), put(), putIfAbsent(), forEach(), publishShard().
+- **Read path:** readShard() использует Files.readAllBytes() до 80 MiB, затем создаёт отдельные byte[] для значений и TreeMap. Encoded file и decoded value arrays coexist во время parsing. get() дополнительно клонирует результат (до64MiB), put/putIfAbsent клонируют входное значение, forEach клонирует передаваемые значения.
+- **Conservative byte-array illustration:** до ~80MiB encoded file +~80MiB decoded value bytes +~64MiB get() clone = ~224MiB до TreeMap/key/object overhead. Это не measured heap peak.
+- **Write path:** publishShard() сериализует все entries в ByteArrayOutputStream, вызывает toByteArray(), и только после этого проверяет MAX_SHARD_BYTES=80MiB. Локальные caps 4,096 entries и 64MiB/value не обеспечивают incremental aggregate cap; их формальный суммарный предел значений 256GiB до key/framing overhead. Это component-level envelope, не утверждение о достижимом валидном PlacementJournal state: caller logical quotas ограничивают нормальные данные.
+- **Риск:** при oversize output возможны allocation pressure/OOM до intended IOException. Во время сериализации TreeMap values остаются live, ByteArrayOutputStream и его toByteArray copy сосуществуют.
+- **Требование к 1.3:** incremental encoded-byte admission до записи каждого entry, предпочтительно bounded streaming в temp FileChannel, сохраняя CRC/atomic move; boundary/cleanup tests ровно на 80MiB и 1 byte over, large-value и many-small-values cases.
+- **Результат:** Section 17 добавлен. Source code не менялся, тесты и heap profile не запускались. Mini-stage 1.2 остаётся IN PROGRESS; mini-stage 1.3 NOT STARTED.
+- **Дальнейшие действия:** продолжить аудит global budget/recovery failure ordering и определить полный measurable acceptance envelope; не начинать 1.3.
