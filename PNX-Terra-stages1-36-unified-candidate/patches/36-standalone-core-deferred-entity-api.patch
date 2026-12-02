@@ -8,7 +8,7 @@ diff --git a/src/main/java/org/powernukkitx/entity/Entity.java b/src/main/java/o
 +    private static final ThreadLocal<Boolean> GENERATION_ENTITY_CREATION = ThreadLocal.withInitial(() -> false);
      public final List<Entity> passengers = new ArrayList<>();
      public final AxisAlignedBB offsetBoundingBox = new SimpleAxisAlignedBB(0, 0, 0, 0, 0, 0);
-@@ -283,3 +284,6 @@
+@@ -282,3 +283,6 @@
      protected String name;
      private volatile boolean initialized;
 +    private boolean generationActivationPending;
