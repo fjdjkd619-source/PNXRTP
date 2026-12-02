@@ -12,6 +12,16 @@ public final class Stage29PropertyAliasTest {
         var translated=bridge.translate(new CanonicalBlockState("minecraft:old_log",new java.util.TreeMap<>(Map.of("axis","vertical"))),
                 Set.of("pillar_axis"),Map.of("pillar_axis",Set.of("x","y","z")));
         if(!translated.identifier().equals("minecraft:oak_log") || !translated.properties().equals(Map.of("pillar_axis","y"))) throw new AssertionError("alias translation incorrect");
+        var reverse=bridge.toTerraProperty("minecraft:oak_log","pillar_axis","y");
+        if(!reverse.getKey().equals("axis") || !reverse.getValue().equals("vertical")) throw new AssertionError("reverse property alias incorrect");
+        var hidden=new BlockStatePropertyBridge();
+        hidden.mapIdentifier("minecraft:snow","minecraft:snow_layer");
+        hidden.hideProperty("minecraft:snow","covered_bit","false");
+        if(hidden.toTerraProperty("minecraft:snow_layer","covered_bit","false")!=null) throw new AssertionError("default-only PNX property was not hidden");
+        boolean hiddenNonDefaultRejected=false;
+        try { hidden.toTerraProperty("minecraft:snow_layer","covered_bit","true"); }
+        catch(IllegalStateException expected) { hiddenNonDefaultRejected=true; }
+        if(!hiddenNonDefaultRejected) throw new AssertionError("non-default hidden PNX property was silently discarded");
         try { bridge.translate(new CanonicalBlockState("minecraft:old_log",new java.util.TreeMap<>(Map.of("axis","sideways"))),Set.of("axis"),Map.of("axis",Set.of("x","y","z"))); throw new AssertionError("unknown value coerced"); }
         catch(IllegalArgumentException expected) { }
         System.out.println("Stage29PropertyAliasTest: PASS");
