@@ -104,3 +104,11 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - The existing generator project and its `main` branch were not modified.
 - All PowerNukkitX source changes in this worklog are confined to `pnx-core-standalone`.
 - Scheduler completion semantics audit found that `runTasks()` called `TaskHandler.cancel()` when a one-shot task completed normally, which incorrectly invoked `Task.onCancel()` after successful execution. Natural completion now removes the registration without invoking cancellation callbacks; regression tests cover both synchronous and asynchronous one-shot `Task` execution.
+
+
+## Tick-counter rollover follow-up
+
+- Fixed normal heartbeat catch-up so it advances and processes each individual tick instead of repeatedly targeting only the final tick.
+- Replaced the signed-order loop termination with an equality-terminated iteration guarded against a no-op heartbeat. This preserves task execution when the signed 32-bit tick counter wraps from `Integer.MAX_VALUE` to `Integer.MIN_VALUE`.
+- Added a regression test with three delayed tasks due on consecutive ticks across the rollover boundary, exercising the normal catch-up path with multiple timing-queue entries.
+- The change and test are committed; Java 25 CI has not yet been confirmed for this HEAD.
