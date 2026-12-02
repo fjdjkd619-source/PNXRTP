@@ -120,9 +120,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export PS4='[stage-trace:${BASH_SOURCE##*/}:${LINENO}] '
+          set -x
+          export SHELLOPTS
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
           CORE_BASELINE="94366754702c88cdeea4a2f6316a6785c1099251"
-          bash "$CANDIDATE/apply-stages1-48.sh" \
+          timeout 600 bash "$CANDIDATE/apply-stages1-48.sh" \
             --standalone-core \
             --pnx "$GITHUB_WORKSPACE/pnx" \
             --terra "$GITHUB_WORKSPACE/terra" \
