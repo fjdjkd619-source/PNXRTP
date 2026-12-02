@@ -61,6 +61,7 @@ public class RouteFindingManager {
         private final AtomicLong startTime;
         private final AtomicBoolean started;
         private final AtomicBoolean finished;
+        private volatile boolean successful;
         private final FinishCallback onFinish;
         private Vector3 start;
         private Vector3 target;
@@ -113,6 +114,13 @@ public class RouteFindingManager {
             this.finished.set(finished);
         }
 
+        /**
+         * @return whether the route search completed successfully
+         */
+        public boolean getSuccessful() {
+            return successful;
+        }
+
         public long getStartTime() {
             return startTime.get();
         }
@@ -125,11 +133,23 @@ public class RouteFindingManager {
         @Override
         protected void compute() {
             setStarted(true);
-            routeFinder.setStart(start);
-            routeFinder.setTarget(target);
-            routeFinder.search();
-            setFinished(true);
-            onFinish.onFinish(this);
+            try {
+                if (isCancelled()) return;
+                // A timed-out queued task can race with cancellation. Serialize access to the
+                // mutable finder so a late task cannot corrupt a newer search's open/closed sets.
+                synchronized (routeFinder) {
+                    if (isCancelled()) return;
+                    routeFinder.setStart(start);
+                    routeFinder.setTarget(target);
+                    successful = routeFinder.search();
+                }
+            } finally {
+                // A thrown search must not leave RouteUpdater waiting forever on getFinished().
+                setFinished(true);
+            }
+            if (successful) {
+                onFinish.onFinish(this);
+            }
         }
 
         public interface FinishCallback {
