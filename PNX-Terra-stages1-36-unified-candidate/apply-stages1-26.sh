@@ -102,6 +102,11 @@ if (( STANDALONE_CORE )); then
   # The new Core scheduler exposes explicit stable-state requests and per-state
   # completion futures; this replaces the retired Stage 18 chunkGenerationQueue API.
   apply_patch "$PNX" "$PATCH/51-core-generation-target-state-api.patch"
+
+  # ChunkGenerationManager executes ChunkGenerationTasks synchronously. Bridge
+  # each task through GenerateStage.applyAsync().join() so Terra's asynchronous
+  # cross-chunk barrier is awaited instead of calling its deliberately failing apply().
+  apply_patch "$PNX" "$PATCH/52-core-async-generation-task-api.patch"
 fi
 
 for dir in "$PNX" "$TERRA" "$ADAPTER"; do
