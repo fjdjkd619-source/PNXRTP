@@ -391,4 +391,37 @@ class ServerSchedulerBackpressureTest {
         }
     }
 
+
+    @Test
+    void scheduledTasksSurviveMultiTickCounterRollover() {
+        AsyncPool pool = new AsyncPool(1);
+        ServerScheduler scheduler = new ServerScheduler(pool);
+        AtomicInteger firstTaskRuns = new AtomicInteger();
+        AtomicInteger secondTaskRuns = new AtomicInteger();
+        AtomicInteger thirdTaskRuns = new AtomicInteger();
+        try {
+            scheduler.mainThreadHeartbeat(Integer.MAX_VALUE - 1);
+            scheduler.scheduleDelayedTask(firstTaskRuns::incrementAndGet, 3);
+            scheduler.scheduleDelayedTask(secondTaskRuns::incrementAndGet, 4);
+            scheduler.scheduleDelayedTask(thirdTaskRuns::incrementAndGet, 5);
+
+            // Three ticks elapse across the signed integer boundary while three
+            // distinct due ticks are present in the timing queue.
+            scheduler.mainThreadHeartbeat(Integer.MIN_VALUE + 1);
+            assertEquals(1, firstTaskRuns.get());
+            assertEquals(0, secondTaskRuns.get());
+            assertEquals(0, thirdTaskRuns.get());
+
+            scheduler.mainThreadHeartbeat(Integer.MIN_VALUE + 2);
+            assertEquals(1, secondTaskRuns.get());
+            assertEquals(0, thirdTaskRuns.get());
+
+            scheduler.mainThreadHeartbeat(Integer.MIN_VALUE + 3);
+            assertEquals(1, thirdTaskRuns.get());
+        } finally {
+            scheduler.close();
+            pool.shutdownNow();
+        }
+    }
+
 }
