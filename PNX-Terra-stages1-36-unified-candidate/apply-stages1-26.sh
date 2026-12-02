@@ -1,23 +1,30 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Apply the active Stage 1–26 patch chain to three clean, exact upstream checkouts.
-# This script changes source checkouts only; it never touches a running server/world.
-
+# Apply the active Stage 1–26 patch chain to clean, exact upstream checkouts.
+# --standalone-core targets the repository's isolated Java 25 Core baseline.
 usage() {
-  echo "Usage: $0 --pnx DIR --terra DIR --adapter DIR [--pnx-ref SHA]" >&2
+  echo "Usage: $0 --pnx DIR --terra DIR --adapter DIR [--pnx-ref SHA] [--standalone-core]" >&2
   exit 2
 }
-PNX=""; TERRA=""; ADAPTER=""; PNX_EXPECTED_REF="${PNX_EXPECTED_REF:-c57499365737654eca32df008751ef6bca5af142}"
+PNX=""; TERRA=""; ADAPTER=""; PNX_EXPECTED_REF="${PNX_EXPECTED_REF:-}"; STANDALONE_CORE=0
 while (($#)); do
   case "$1" in
     --pnx) PNX="${2:-}"; shift 2 ;;
     --terra) TERRA="${2:-}"; shift 2 ;;
     --adapter) ADAPTER="${2:-}"; shift 2 ;;
     --pnx-ref) PNX_EXPECTED_REF="${2:-}"; shift 2 ;;
+    --standalone-core) STANDALONE_CORE=1; shift ;;
     *) usage ;;
   esac
 done
+if [[ -z "$PNX_EXPECTED_REF" ]]; then
+  if (( STANDALONE_CORE )); then
+    PNX_EXPECTED_REF="94366754702c88cdeea4a2f6316a6785c1099251"
+  else
+    PNX_EXPECTED_REF="c57499365737654eca32df008751ef6bca5af142"
+  fi
+fi
 [[ -n "$PNX" && -n "$TERRA" && -n "$ADAPTER" ]] || usage
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 PATCH="$ROOT/patches"
@@ -51,15 +58,11 @@ apply_patch() {
 # Stage 1: Terra placement-scope API.
 apply_patch "$TERRA" "$PATCH/01-stage1-terra-placement-scope.patch"
 
-# Stage 2's ThreadLocal adapter transaction prototype is retained in patches/history
-# but intentionally not applied: Stage 10 supersedes it with the durable
-# PlacementTransactionCoordinator and the integrated PNXServerWorld implementation.
-
-# Stages 3–6 are preserved as historical prototypes. Their final responsibilities are
-# superseded by the consolidated Stage 7 PNX async pipeline and Stage 8 adapter core.
-
-# Stages 7–11: async PNX pipeline, journal adapter and durable storage primitive.
-apply_patch "$PNX" "$PATCH/07-stage7-core.patch"
+# Stages 7–11: the old synchronous Generator patch is superseded by the standalone
+# Core's ChunkGenerationTask scheduler. Keep the durable LevelDB boundary and adapter.
+if (( ! STANDALONE_CORE )); then
+  apply_patch "$PNX" "$PATCH/07-stage7-core.patch"
+fi
 apply_patch "$ADAPTER" "$PATCH/08-stage8-adapter.patch"
 apply_patch "$ADAPTER" "$PATCH/09-stage9-adapter.patch"
 apply_patch "$ADAPTER" "$PATCH/10-stage10-adapter.patch"
@@ -73,7 +76,9 @@ apply_patch "$ADAPTER" "$PATCH/15-stage15-adapter.patch"
 # Stages 16–20: journal runtime, dependency scheduler and async finalization.
 apply_patch "$ADAPTER" "$PATCH/16-17-stage16-17-adapter.patch"
 apply_patch "$ADAPTER" "$PATCH/16-17-stage16-17-terra-generator.patch"
-apply_patch "$PNX" "$PATCH/18-stage18-pnx-core.patch"
+if (( ! STANDALONE_CORE )); then
+  apply_patch "$PNX" "$PATCH/18-stage18-pnx-core.patch"
+fi
 apply_patch "$PNX" "$PATCH/22-stage22-pnx-spawner-delay.patch"
 apply_patch "$ADAPTER" "$PATCH/18-20-stage18-20-adapter.patch"
 
@@ -85,14 +90,15 @@ apply_patch "$ADAPTER" "$PATCH/22-stage22-be-intent-applier-integration.patch"
 apply_patch "$ADAPTER" "$PATCH/22-stage22-be-finalizer-wiring.patch"
 apply_patch "$ADAPTER" "$PATCH/22-stage22-terra-block-entity-capture.patch"
 
-# Stage 26 deterministic per-anchor ordinals are already included in the reviewed
-# supplemental hardening patch above (scheduler ticket + PlacementKey + recovery tests).
-# The standalone Stage 26 patch is retained for history and must not be applied twice.
+if (( STANDALONE_CORE )); then
+  # The new Core scheduler exposes explicit stable-state requests and per-state
+  # completion futures; this replaces the retired Stage 18 chunkGenerationQueue API.
+  apply_patch "$PNX" "$PATCH/51-core-generation-target-state-api.patch"
+fi
 
 for dir in "$PNX" "$TERRA" "$ADAPTER"; do
   git -C "$dir" diff --check
- done
+done
 
-echo "Stage 1–26 patch application completed. This is not a build or runtime certification."
-echo "Next: compile Terra, publish it to Maven Local; compile PNX; then compile PNX-Terra."
-echo "Do not deploy until the full modified-source build and runtime/recovery tests pass."
+echo "Stage 1–26 patch application completed (standalone-core=$STANDALONE_CORE)."
+echo "This is source patch application only, not a build or runtime certification."
