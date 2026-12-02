@@ -4,6 +4,9 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.powernukkitx.ServerMockFixture;
 import org.powernukkitx.entity.Entity;
+import org.powernukkitx.block.BlockBed;
+import org.powernukkitx.math.BlockFace;
+import org.powernukkitx.math.BlockVector3;
 import org.powernukkitx.level.Position;
 import org.powernukkitx.nbt.tag.CompoundTag;
 import org.powernukkitx.registry.Registries;
@@ -116,6 +119,22 @@ class EntityVillagerV2RegressionTest {
         } finally {
             villager.close();
         }
+    }
+
+    @Test
+    void bedPoiPositionUsesHeadForBothStoredBedParts() {
+        BlockBed foot = new BlockBed();
+        foot.setComponents(10, 64, 10);
+        foot.setBlockFace(BlockFace.NORTH);
+
+        BlockBed head = new BlockBed();
+        head.setComponents(10, 64, 9);
+        head.setBlockFace(BlockFace.NORTH);
+        head.setHeadPiece(true);
+
+        BlockVector3 canonicalPoi = new BlockVector3(10, 64, 9);
+        assertEquals(canonicalPoi, EntityVillagerV2.getBedPoiPosition(foot));
+        assertEquals(canonicalPoi, EntityVillagerV2.getBedPoiPosition(head));
     }
 
     @Test
