@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - pnx-core-standalone
+  pull_request:
+    branches:
+      - pnx-core-standalone
   workflow_dispatch:
 
 permissions:
