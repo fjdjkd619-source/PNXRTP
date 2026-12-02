@@ -425,3 +425,16 @@
 - **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md (corrected Section18, added Section20); PROJECT_EXECUTION_LEDGER_10_STAGES.md (LOG-0017).
 - **Проверки:** арифметика пересчитана независимо; исходные count/byte caps и все шесть family encodings сверены с source. Тесты/heap profile не запускались.
 - **Статус:** mini-stage 1.2 IN PROGRESS; mini-stage 1.3 NOT STARTED.
+
+
+### 2026-12-03 — LOG-0018 — Placement intent object-graph and serialization amplification
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** SOURCE-AUDIT | HEAP-AMPLIFICATION | MEMORY-ADMISSION.
+- **Проверенные исходники:** PlacementRecord.java, BlockWrite.java, BlockEntityIntent.java, EntitySpawnIntent.java, PhysicsIntent.java, PlacementJournal.java, JournalEventSpool.java, JournalShardedIndex.java.
+- **Установлено:** BlockWrite, BlockEntityIntent и EntitySpawnIntent клонируют payload в constructor и повторно клонируют через accessors при сериализации. PlacementRecord делает List.copyOf для intent lists и допускает до2,000,000 BlockWrite, 2,000,000 PhysicsIntent, 65,536 BlockEntityIntent и 65,536 EntitySpawnIntent при общем encoded placement ceiling 64MiB. Encoded byte count не включает object headers, per-intent byte[] headers, list reference arrays и alignment.
+- **Append copy path:** encodePlacement -> WAL payload array -> повторная serialization в JournalEventSpool.append() (ByteArrayOutputStream + toByteArray) -> clone в JournalShardedIndex TreeMap -> shard serialization (ByteArrayOutputStream + toByteArray). appendFrame() payload пишет напрямую без дополнительного full-frame copy. Несколько стадий удерживают PlacementRecord/input arrays, WAL payload, cloned index values и serialization buffers в overlapping lifetimes.
+- **Вывод:** 64MiB encoded payload ceiling не является heap ceiling. Два placement с похожим encoded размером могут иметь существенно разный heap footprint при миллионах мелких intents против нескольких крупных. Нельзя вывести безопасный -Xmx или точный peak heap из текущих serialized limits.
+- **Требования к measurement:** целевой JVM/version, -Xmx, MaxDirectMemorySize, container memory limit; heap/allocation profiles для millions of tiny writes, mixed block+physics, entities и near64MiB payload; concurrent multi-world append + GC/native memory. Рассмотреть aggregate intent-count/estimated-object-memory admission.
+- **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md (Section21); PROJECT_EXECUTION_LEDGER_10_STAGES.md (LOG-0018).
+- **Проверки:** static source inspection; no heap profile, no tests, no runtime. Source code unchanged.
+- **Статус:** mini-stage 1.2 IN PROGRESS; mini-stage 1.3 NOT STARTED.
