@@ -10,7 +10,9 @@ diff --git a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManag
 +        return requestToState(chunkX, chunkZ, targetState, false);
 +    }
 +
-     private CompletableFuture<IChunk> requestToState(
+@@ -182,1 +187,1 @@
+-    private CompletableFuture<IChunk> requestToState(
++    public CompletableFuture<IChunk> requestToState(
              int chunkX, int chunkZ, ChunkGenerationState targetState, boolean force) {
 +        Preconditions.checkNotNull(targetState, "targetState");
          final long chunkHash = Level.chunkHash(chunkX, chunkZ);
