@@ -51,6 +51,13 @@ class ServerSchedulerBackpressureTest {
 
             releaseWorker.countDown();
             assertTrue(queuedTasksCompleted.await(5, TimeUnit.SECONDS));
+            long drainDeadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+            while ((pool.getActiveCount() != 0 || !pool.getQueue().isEmpty())
+                    && System.nanoTime() < drainDeadline) {
+                Thread.sleep(1);
+            }
+            assertEquals(0, pool.getActiveCount());
+            assertTrue(pool.getQueue().isEmpty());
 
             scheduler.mainThreadHeartbeat(1);
             assertTrue(scheduledTaskCompleted.await(5, TimeUnit.SECONDS));
