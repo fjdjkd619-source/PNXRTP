@@ -127,7 +127,7 @@ public abstract class Generator implements BlockID {
         boolean reachedLastStage = false;
         while (stage != null) {
             final GenerateStage current = stage;
-            completion = completion.thenCompose(ignored -> current.applyAsync(context));
+            completion = completion.thenComposeAsync(ignored -> current.applyAsync(context), current.getExecutor());
             if (stage.name().equals(task.lastStage())) {
                 reachedLastStage = true;
                 break;
