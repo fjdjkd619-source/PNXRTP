@@ -465,3 +465,25 @@ Implications:
 5. Establish the supported number of open worlds/dimensions only after recording actual disk size/free space, JVM Xmx/direct memory, baseline heap, maximum shard working set and a representative multi-world soak.
 
 This is a provisional conservative policy, not a claim that one maintenance task is already enforced in code. The exact global limits remain unassigned pending host measurements.
+
+
+### 13.1 Detailed inventory of the existing WAL tests
+
+The candidate `validation/run-core-tests.sh` script:
+- compiles the platform-neutral candidate source and tests with `javac --release 21 -Xlint:all -Werror`;
+- executes every `*Test.java` main class it finds, except the PNX runtime lifecycle test (and source files requiring PNX integration dependencies);
+- includes journal tests such as Stage16JournalTest, Stage22IntentJournalTest, Stage27EntitySpawnJournalTest, Stage37WalRecoveryTest, JournalCheckpointTest, JournalShardedIndexTest, PlacementJournalCompactionTest, PlacementJournalEncodingLimitTest, PlacementJournalPoisonedFailClosedTest and PlacementJournalRetentionLimitTest.
+
+Existing coverage includes complete-frame corruption rejection without WAL modification, torn-tail preservation/truncation, sequence-gap rejection, checkpoint checksum/truncation/trailing-byte validation, streamed checkpoint replay, spool CRC detection, external-sort fan-in/cleanup, index rebuild after a transient publish failure, and logical world-key/identity-byte retention rejection.
+
+The following important WAL capacity cases are not covered by the inspected test inventory:
+- persistent shard entry/byte/total quota exhaustion followed by reopen;
+- pre-WAL rejection when the affected physical shard cannot accept the projected update;
+- aggregate shard serialization stopping before allocating beyond the 80 MiB cap;
+- physical disk-full failures at compactor/checkpoint/shard publication steps;
+- maximum valid 64 MiB placement payload and maximum aggregate retained checkpoint fixture;
+- maximum shard read/write peak heap and multi-journal concurrent working-set measurement;
+- aggregate scratch-directory peak measurement and disk-reserve admission;
+- process-wide admission across multiple worlds/dimensions.
+
+The script is not itself evidence that these tests passed. The active branch workflows do not call it; the R16-only `test-required.yml` workflow does. This confirms both a meaningful baseline test inventory and a branch-specific execution gap.
