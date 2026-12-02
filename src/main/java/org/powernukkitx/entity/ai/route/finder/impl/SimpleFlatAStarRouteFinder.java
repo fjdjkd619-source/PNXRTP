@@ -285,9 +285,7 @@ public class SimpleFlatAStarRouteFinder extends SimpleRouteFinder {
                         offerOpenNode(new Node(vec, node, node.getG(), calH(vec, target)));
                     } else {
                         if (node.getG() < nodeNear.getG()) {
-                            nodeNear.setParent(node);
-                            nodeNear.setG(node.getG());
-                            nodeNear.setF(nodeNear.getG() + nodeNear.getH());
+                            updateOpenNode(nodeNear, node, node.getG());
                         }
                     }
                 }
@@ -303,9 +301,7 @@ public class SimpleFlatAStarRouteFinder extends SimpleRouteFinder {
                     offerOpenNode(new Node(vec, node, cost, calH(vec, target)));
                 } else {
                     if (cost < nodeNear.getG()) {
-                        nodeNear.setParent(node);
-                        nodeNear.setG(cost);
-                        nodeNear.setF(nodeNear.getG() + nodeNear.getH());
+                        updateOpenNode(nodeNear, node, cost);
                     }
                 }
             }
@@ -320,9 +316,7 @@ public class SimpleFlatAStarRouteFinder extends SimpleRouteFinder {
                     offerOpenNode(new Node(vec, node, cost, calH(vec, target)));
                 } else {
                     if (cost < nodeNear.getG()) {
-                        nodeNear.setParent(node);
-                        nodeNear.setG(cost);
-                        nodeNear.setF(nodeNear.getG() + nodeNear.getH());
+                        updateOpenNode(nodeNear, node, cost);
                     }
                 }
             }
@@ -337,9 +331,7 @@ public class SimpleFlatAStarRouteFinder extends SimpleRouteFinder {
                     offerOpenNode(new Node(vec, node, cost, calH(vec, target)));
                 } else {
                     if (cost < nodeNear.getG()) {
-                        nodeNear.setParent(node);
-                        nodeNear.setG(cost);
-                        nodeNear.setF(nodeNear.getG() + nodeNear.getH());
+                        updateOpenNode(nodeNear, node, cost);
                     }
                 }
             }
@@ -354,9 +346,7 @@ public class SimpleFlatAStarRouteFinder extends SimpleRouteFinder {
                     offerOpenNode(new Node(vec, node, cost, calH(vec, target)));
                 } else {
                     if (cost < nodeNear.getG()) {
-                        nodeNear.setParent(node);
-                        nodeNear.setG(cost);
-                        nodeNear.setF(nodeNear.getG() + nodeNear.getH());
+                        updateOpenNode(nodeNear, node, cost);
                     }
                 }
             }
@@ -373,9 +363,7 @@ public class SimpleFlatAStarRouteFinder extends SimpleRouteFinder {
                     offerOpenNode(new Node(vec, node, cost, calH(vec, target)));
                 } else {
                     if (cost < nodeNear.getG()) {
-                        nodeNear.setParent(node);
-                        nodeNear.setG(cost);
-                        nodeNear.setF(nodeNear.getG() + nodeNear.getH());
+                        updateOpenNode(nodeNear, node, cost);
                     }
                 }
             }
@@ -390,9 +378,7 @@ public class SimpleFlatAStarRouteFinder extends SimpleRouteFinder {
                     offerOpenNode(new Node(vec, node, cost, calH(vec, target)));
                 } else {
                     if (cost < nodeNear.getG()) {
-                        nodeNear.setParent(node);
-                        nodeNear.setG(cost);
-                        nodeNear.setF(nodeNear.getG() + nodeNear.getH());
+                        updateOpenNode(nodeNear, node, cost);
                     }
                 }
             }
@@ -407,9 +393,7 @@ public class SimpleFlatAStarRouteFinder extends SimpleRouteFinder {
                     offerOpenNode(new Node(vec, node, cost, calH(vec, target)));
                 } else {
                     if (cost < nodeNear.getG()) {
-                        nodeNear.setParent(node);
-                        nodeNear.setG(cost);
-                        nodeNear.setF(nodeNear.getG() + nodeNear.getH());
+                        updateOpenNode(nodeNear, node, cost);
                     }
                 }
             }
@@ -424,13 +408,27 @@ public class SimpleFlatAStarRouteFinder extends SimpleRouteFinder {
                     offerOpenNode(new Node(vec, node, cost, calH(vec, target)));
                 } else {
                     if (cost < nodeNear.getG()) {
-                        nodeNear.setParent(node);
-                        nodeNear.setG(cost);
-                        nodeNear.setF(nodeNear.getG() + nodeNear.getH());
+                        updateOpenNode(nodeNear, node, cost);
                     }
                 }
             }
         }
+    }
+
+    /**
+     * Decreases the cost of a node already in the open set.
+     *
+     * <p>{@link PriorityQueue} does not reheapify when an element's comparison key is mutated.
+     * Remove the node before changing its cost and reinsert it afterwards, otherwise A* may
+     * continue polling nodes in an order that no longer matches their F scores.
+     */
+    protected void updateOpenNode(Node node, Node parent, int g) {
+        if (g >= node.getG()) return;
+        openList.remove(node);
+        node.setParent(parent);
+        node.setG(g);
+        node.setF(g + node.getH());
+        openList.offer(node);
     }
 
     protected Node getOpenNode(Vector3 vector2) {
