@@ -527,6 +527,9 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
         this.setPersistent(true);
         this.setTradingPlayer(0L);
         final CompoundTag nbtMap = this.getNbt();
+        if (nbtMap.contains("profession")) {
+            setProfession(nbtMap.getInt("profession"), false);
+        }
         boolean hasPersistedCanTrade = nbtMap.contains("canTrade");
         boolean persistedCanTrade = hasPersistedCanTrade && nbtMap.getBoolean("canTrade");
         boolean hasPersistedDisplayName = nbtMap.contains("displayName");
@@ -549,7 +552,7 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
         if (!nbtMap.contains("tradeTier")) {
             this.setTradeTier(1);
         } else {
-            this.tradeTier = nbtMap.getInt("tradeTier");
+            this.setTradeTier(nbtMap.getInt("tradeTier") + 1);
         }
         if (!nbtMap.contains("maxTradeTier")) {
             this.setMaxTradeTier(5);
@@ -564,9 +567,6 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
             var tradeExp = nbtMap.getInt("tradeExp");
             this.tradeExp = tradeExp;
             this.setDataProperty(ActorDataTypes.TRADE_EXPERIENCE, tradeExp);
-        }
-        if (nbtMap.contains("profession")) {
-            setProfession(nbtMap.getInt("profession"), false);
         }
         if (!nbtMap.containsString("villageUuid")) {
             getLevel().getVillageManager().getVillageForDweller(uniqueIdLong())
@@ -910,7 +910,8 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
      * @param tradeTier <p>the villager's trade tier (1-{@link EntityVillagerV2#maxTradeTier})</p>
      */
     public void setTradeTier(int tradeTier) {
-        this.tradeTier = --tradeTier;
+        this.tradeTier = Math.max(0, tradeTier - 1);
+        this.setDataProperty(ActorDataTypes.TRADE_TIER, this.tradeTier);
         this.nbt.putInt("tradeTier", this.tradeTier);
     }
 
