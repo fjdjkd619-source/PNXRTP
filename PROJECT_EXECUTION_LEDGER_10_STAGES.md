@@ -352,3 +352,19 @@
 - **Проверки:** test harness и source/test inventories прочитаны; тесты не запускались в локальном контейнере (GitHub clone blocked by DNS resolution) и не считаются passed.
 - **Commit SHA:** report update — 2accf1726f4b928b5f2c2538eb6b8df2d2442b9c; ledger commit будет зафиксирован последующим коммитом.
 - **Дальнейшее действие:** завершить оценку capacity-policy baseline и получить финальный статус CI. Тестовые изменения и workflow gating оставить на мини-стадии 1.4/1.5; mini-stage 1.3 ещё не начата.
+
+
+### 2026-12-03 — LOG-0013 — Operator storage envelope and global quota implications
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** CAPACITY-POLICY | OPERATOR-CONSTRAINT | DOCS.
+- **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md; PROJECT_EXECUTION_LEDGER_10_STAGES.md.
+- **Подтверждённое оператором ограничение:** на сервере сейчас доступно 15 GB storage; оператор может увеличить объём, но абсолютный финансово приемлемый потолок — 100 GB. В контексте WAL/disk policy трактуется как дисковое пространство, не как JVM RAM; RAM/Xmx остаются отдельными неизвестными.
+- **Анализ:** текущий JournalShardedIndex MAX_TOTAL_BYTES=64 GiB — локальная квота одного index root, а не глобальный серверный бюджет. Это около 64% максимального 100 GB envelope ещё до WAL/checkpoint/scratch/world data/plugins/logs/backups. Нельзя позволять этому локальному лимиту задавать реальный серверный предел.
+- **Расчёт контекста:** оценка compaction scratch ~1.06 GiB составляет примерно 7.1% от текущих 15 GB или 1.1% от предельных 100 GB. Это source-derived estimate, не измеренный physical peak и не подтверждение наличия свободного места.
+- **Новая policy direction:** 15 GB — начальный allocation envelope, а не навсегда жёсткий cap; 100 GB — абсолютный server ceiling, не цель расходования. Будущий process/server-wide journal quota должен быть ниже него и учитывать все world/dimension roots, committed index, WAL/checkpoint, scratch, atomic replacement headroom и non-journal server data. Большие maintenance операции — глобально сериализовать до измерений; admission по live filesystem free bytes + reserve; никакого TTL/LRU удаления committed identities.
+- **Остаются неизвестными:** точные allocated/free bytes у server data volume, текущая занятость world/plugins/logs/backups, JVM -Xmx/direct memory/baseline heap, per-world journal growth, instrumented compaction peak, multi-world soak. Поэтому world-count и точный journal-only quota не назначались.
+- **Дополнительная source-проверка:** runtime open() создаёт отдельный PlacementJournal на hash(world name + seed + dimension); runtime-класс не показывает process-wide registry/admission controller. JournalShardedIndex хранит per-root 64 GiB quota и atomic temp shard publication.
+- **CI snapshot на HEAD 11f4fab7b8413a653aa8910a929a42cdb445d9c0:** PNX Core overlay CI v2 run 46997381710 — SUCCESS; Standalone Core overlay compile run 46997381194 — SUCCESS; Standalone Core + Terra integration build run 46997381227 — IN_PROGRESS (compile/package step). Успешные overlay compile runs не являются WAL tests и не закрывают 1.2/1.5.
+- **Изменения:** добавлен Section 15 в capacity report; обновлён audited HEAD на exact branch HEAD. Ledger update фиксирует новое пользовательское ограничение. Source code, workflows, server config и другие branches не менялись.
+- **Статус:** mini-stage 1.2 остаётся IN PROGRESS. Mini-stage 1.3 NOT STARTED.
+- **Дальнейшие действия:** продолжить source-level capacity analysis и определить тестируемую глобальную storage admission model; собрать оставшиеся host/runtime measurements в соответствующих acceptance этапах. Не переходить к 1.3.
