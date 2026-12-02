@@ -7432,6 +7432,22 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         this.chunkGenerationManager.request(x, z, force);
     }
 
+    /**
+     * Requests generation through a registered stable pipeline state.
+     *
+     * <p>Used by cross-chunk generators to prepare a dependency without forcing it
+     * through finalization that belongs to a later stage of the target chunk.</p>
+     *
+     * @param x chunk X
+     * @param z chunk Z
+     * @param targetState stable generation boundary to reach
+     * @return future completed when the requested boundary is reached
+     */
+    public CompletableFuture<IChunk> requestChunkGenerationToState(
+            int x, int z, ChunkGenerationState targetState) {
+        return this.chunkGenerationManager.requestToState(x, z, targetState, false);
+    }
+
     public void syncGenerateChunk(int x, int z) {
         IChunk chunk = this.getChunk(x, z, true);
 
