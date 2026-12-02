@@ -10,6 +10,11 @@ public record PNXEnchantmentDelegate(org.powernukkitx.item.enchantment.Enchantme
         implements Enchantment {
     public PNXEnchantmentDelegate {
         Objects.requireNonNull(innerEnchantment, "innerEnchantment");
+        int level = innerEnchantment.getLevel();
+        innerEnchantment = innerEnchantment.getIdentifier() == null
+                ? org.powernukkitx.item.enchantment.Enchantment.getEnchantment(innerEnchantment.getId())
+                : org.powernukkitx.item.enchantment.Enchantment.getEnchantment(innerEnchantment.getIdentifier());
+        innerEnchantment.setLevel(level, false);
     }
 
     @Override
