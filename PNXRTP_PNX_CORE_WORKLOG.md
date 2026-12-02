@@ -190,3 +190,14 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - Targeted report inspection confirms: `RouteFindingTaskTest` 3/3 passed (including thrown-search path); `WorkExecutorTest` 2/2 passed; `EntityVillagerV2RegressionTest` 5/5 passed (including bounded willingness food consumption and legacy `isTrade` restoration).
 - This is BUILD PASSED and TESTS PASSED for the recorded commit. It is not a Bedrock live-server runtime verification or certification.
 - Artifact names: `powernukkitx-standalone-java25` and `pnx-core-test-reports`; both are retained until 2026-12-16.
+
+
+## Chunk I/O bounded-queue backpressure
+
+- Java 25 CI run `46863404923` completed successfully on the preceding documentation-only HEAD `eda08e69d06c84f22997c81a3429385615d047cf`; clean build, regression suite and artifact uploads all succeeded. This validates that HEAD only, not the queue changes below.
+- Replaced the shared chunk I/O executor's unbounded `LinkedBlockingQueue` with an `ArrayBlockingQueue`.
+- Queue capacity is bounded to 64 queued operations per worker, with a minimum of 64 and maximum of 4096. This scales with the configured chunk I/O worker count while enforcing a hard upper bound.
+- Kept the executor's explicit abort rejection policy. Chunk-load submissions already convert executor rejection into exceptional completion of their returned futures; the tracker rolls back its in-flight count on rejection. No caller-runs policy is used, so storage reads cannot unexpectedly execute on the submitting game thread.
+- LevelDB serialization helpers share this executor, but `serializeWithHelpers` already handles helper rejection by stopping further helper submissions and completing serialization on its calling worker. This preserves save completion under queue saturation.
+- Added tests for queue-capacity scaling/limits and for bounded-executor overflow rejection, proving overflow work is not run on the submitter and tracker accounting is rolled back.
+- Verification status for this change: implementation and regression tests committed; Java 25 CI on the resulting HEAD is pending. No Bedrock live-server runtime verification is claimed.
