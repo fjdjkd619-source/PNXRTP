@@ -32,7 +32,7 @@ public class WorkExecutor extends NearbyFlatRandomRoamExecutor {
             if (site == null) {
                 removeRouteTarget(villager);
                 removeLookTarget(villager);
-                return true;
+                return false;
             }
             if (stayTick < 100) {
                 if (site.distance(villager) < 1.5f) {
