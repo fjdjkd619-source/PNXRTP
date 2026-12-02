@@ -171,3 +171,12 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - Added `WorkExecutorTest` coverage for vertically separated, horizontally coincident positions and for the normal one-block approach at larger horizontal distances.
 - This is a source-derived numerical defect and a unit-tested correction candidate; runtime reproduction with a live villager has not been performed.
 - The route-search exception regression and farmer geometry tests are both on the active standalone branch. CI must complete successfully on the latest HEAD before either is marked build-verified.
+
+
+## Villager willingness food-consumption correction
+
+- The willingness evaluator requires 12 food points, and `EntityVillagerV2.getFoodPoints()` defines the contributing items as bread (4 points each), carrots, potatoes and beetroot (1 point each).
+- The previous `WillingnessExecutor` removed every `ItemFood` stack in the villager inventory after the 12-point threshold was met. This could consume far more food than required and also discard food types that do not contribute to the villager's food-point calculation.
+- Changed the executor to consume only enough supported food items to satisfy 12 points, preserving remaining stack counts and unrelated food items.
+- Added a regression test with ten bread and twenty carrots. It verifies that only three bread are consumed, all carrots remain, and the villager retains the excess food points.
+- This is covered by a new automated regression test; the latest Java 25 CI run must pass before the change is marked build-verified. No Bedrock runtime verification is claimed.
