@@ -20,8 +20,8 @@ public class PNXItemMeta implements ItemMeta {
         if (!(enchantment instanceof PNXEnchantmentDelegate delegate)) {
             throw new IllegalArgumentException("Terra enchantment is not backed by PNX");
         }
-        if (level < 1 || level > delegate.innerEnchantment().getMaxLevel()) {
-            throw new IllegalArgumentException("Enchantment level is outside the PNX-supported range");
+        if (level < 1) {
+            throw new IllegalArgumentException("Enchantment level must be positive");
         }
         delegate.innerEnchantment().setLevel(level, false);
         innerItem.addEnchantment(delegate.innerEnchantment());
