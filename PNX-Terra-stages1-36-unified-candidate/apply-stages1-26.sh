@@ -83,7 +83,11 @@ apply_patch "$ADAPTER" "$PATCH/16-17-stage16-17-terra-generator.patch"
 if (( ! STANDALONE_CORE )); then
   apply_patch "$PNX" "$PATCH/18-stage18-pnx-core.patch"
 fi
-apply_patch "$PNX" "$PATCH/22-stage22-pnx-spawner-delay.patch"
+if (( STANDALONE_CORE )); then
+  apply_patch "$PNX" "$PATCH/22-standalone-core-spawner-delay.patch"
+else
+  apply_patch "$PNX" "$PATCH/22-stage22-pnx-spawner-delay.patch"
+fi
 apply_patch "$ADAPTER" "$PATCH/18-20-stage18-20-adapter.patch"
 
 # Stages 21–25 plus reviewed hardening fixes required for one coherent replayable chain.
