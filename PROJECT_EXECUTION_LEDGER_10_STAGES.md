@@ -311,3 +311,16 @@
 - **Результат:** раздел 12 добавлен в WAL report. Mini-stage 1.2 остаётся IN PROGRESS; mini-stage 1.3 не начата.
 - **Commit SHA:** report update — 1b7b446ca8582cd0b5cfb837e938ff2600876ae1; ledger commit будет зафиксирован последующим коммитом.
 - **Дальнейшее действие:** завершить оценку допустимого multi-world concurrency и записать окончательный policy baseline; определить необходимые evidence gates для закрытия 1.2. Не менять source code до начала 1.3.
+
+
+### 2026-12-03 — LOG-0010 — Active-branch CI and WAL-test coverage audit
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** AUDIT | CI-COVERAGE | DOCS.
+- **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md; PROJECT_EXECUTION_LEDGER_10_STAGES.md.
+- **Что проверено:** workflow definitions standalone-terra-compat.yml, pnx-core-standalone-overlay-ci.yml, pnx-core-overlay-ci-v2.yml, pnx-core-rebase-check.yml, test-required.yml и test-full-report.yml; verify-standalone-core-build.sh и run scripts.
+- **Вывод:** активная integration pipeline компилирует/пакует Terra, standalone Core и adapter и проверяет ConfigPack/catalog/deployment, но не вызывает явно Gradle test для WAL suites. Два overlay workflows вызывают compileJava. test-required.yml и test-full-report.yml привязаны к R16, а не к pnx-terra-standalone-integration. Следовательно, активная ветка не имеет dedicated blocking WAL-test workflow; это gap для мини-стадий 1.4/1.5.
+- **CI snapshot:** на HEAD 5543fe8caa71832e41ed8294a299d41a9f160496 push runs 46996930093 (PNX Core overlay CI v2), 46996930017 (Standalone Core + Terra integration build), 46996929934 (Standalone Core overlay compile) были IN PROGRESS в момент чтения jobs. Их eventual outcomes нужно проверить отдельно; они не являются тестовым доказательством и не закрывают 1.5.
+- **Результат:** CI coverage gap записан в Section 13. Source code и workflows не менялись; dedicated workflow не создавался, чтобы не перескакивать на 1.4/1.5.
+- **Проверки:** exact workflow YAML и build script прочитаны на exact HEAD; это анализ конфигурации, не BUILD PASSED/TESTS PASSED.
+- **Commit SHA:** report update — 579334329b4ec90b16e7aa7aa6e3c16e00923943; ledger commit будет зафиксирован последующим коммитом.
+- **Дальнейшее действие:** проверить финальные outcomes текущих compile/integration runs; затем продолжить capacity analysis и определить требуемые evidence gates. Не переходить к 1.3.
