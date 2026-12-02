@@ -123,26 +123,14 @@ public abstract class Generator implements BlockID {
             throw new IllegalStateException("Generation stage '" + task.firstStage() + "' does not exist in generator '" + getName() + "'");
         }
 
-        CompletableFuture<Void> completion = CompletableFuture.completedFuture(null);
-        boolean reachedLastStage = false;
         while (stage != null) {
-            final GenerateStage current = stage;
-            completion = completion.thenComposeAsync(ignored -> current.applyAsync(context), current.getExecutor());
-            if (stage.name().equals(task.lastStage())) {
-                reachedLastStage = true;
-                break;
-            }
+            stage.applyAsync(context).join();
+            if (stage.name().equals(task.lastStage())) return;
+
             stage = stage.getNextStage();
         }
 
-        if (!reachedLastStage) {
-            throw new IllegalStateException("Generation task '" + task.name() + "' reached the end of generator '" + getName() + "' before stage '" + task.lastStage() + "'");
-        }
-
-        // The generation manager owns the task state transition and only marks the task
-        // successful after this future completes. CompletableFuture.join() lets the
-        // ForkJoinPool compensate for a worker waiting on another asynchronous stage.
-        completion.join();
+        throw new IllegalStateException("Generation task '" + task.name() + "' reached the end of generator '" + getName() + "' before stage '" + task.lastStage() + "'");
     }
 
     private GenerateStage findStage(String name) {
