@@ -268,3 +268,8 @@ src/test/resources/newlevel/
 
 # Leftover output of LevelStorageTest when a run crashes before teardown
 src/test/resources/level2/
+
+# Local secrets and environment-specific configuration
+.env
+.env.*
+!.env.example
