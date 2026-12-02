@@ -12,6 +12,8 @@ public final class Stage29PropertyAliasTest {
         var translated=bridge.translate(new CanonicalBlockState("minecraft:old_log",new java.util.TreeMap<>(Map.of("axis","vertical"))),
                 Set.of("pillar_axis"),Map.of("pillar_axis",Set.of("x","y","z")));
         if(!translated.identifier().equals("minecraft:oak_log") || !translated.properties().equals(Map.of("pillar_axis","y"))) throw new AssertionError("alias translation incorrect");
+        var forward=bridge.toPnxProperty("terra:oak_log","axis","vertical");
+        if(!forward.getKey().equals("pillar_axis") || !forward.getValue().equals("y")) throw new AssertionError("forward property alias lookup incorrect");
         var reverse=bridge.toTerraProperty("minecraft:oak_log","pillar_axis","y");
         if(!reverse.getKey().equals("axis") || !reverse.getValue().equals("vertical")) throw new AssertionError("reverse property alias incorrect");
         var hidden=new BlockStatePropertyBridge();
