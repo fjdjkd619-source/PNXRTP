@@ -529,7 +529,7 @@ public class Server {
 
         int chunkIoThreads = this.settings.chunkSettings().chunkIoThreads();
         if (chunkIoThreads <= 0) {
-            chunkIoThreads = Math.max(2, Runtime.getRuntime().availableProcessors() / 2);
+            chunkIoThreads = Math.max(1, Runtime.getRuntime().availableProcessors() / 2);
         }
         this.chunkIoExecutor = new ThreadPoolExecutor(chunkIoThreads, chunkIoThreads, 30L, TimeUnit.SECONDS,
             new LinkedBlockingQueue<>(),
@@ -540,7 +540,9 @@ public class Server {
         int levelWorkerThreads = this.settings.levelSettings().levelWorkerThreads();
         if (levelWorkerThreads <= 0) {
             // Auto-detected: two workers is the floor, one thread cannot overlap level ticks at all
-            levelWorkerThreads = Math.max(2, Runtime.getRuntime().availableProcessors());
+            levelWorkerThreads = this.settings.levelSettings().levelThread()
+                    ? Math.max(2, Runtime.getRuntime().availableProcessors())
+                    : Math.max(1, Runtime.getRuntime().availableProcessors() - 1);
         }
         ScheduledThreadPoolExecutor levelTickPool = new ScheduledThreadPoolExecutor(
             levelWorkerThreads, r -> new Thread(r, "Level Worker"));
@@ -580,7 +582,7 @@ public class Server {
         try {
             poolSizeNumber = Integer.parseInt(poolSize);
         } catch (Exception e) {
-            poolSizeNumber = Math.max(Runtime.getRuntime().availableProcessors(), 4);
+            poolSizeNumber = Math.max(1, Runtime.getRuntime().availableProcessors() / 2);
         }
         ServerScheduler.WORKERS = poolSizeNumber;
         this.scheduler = new ServerScheduler();
