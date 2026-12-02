@@ -53,7 +53,7 @@ public final class PNXWorldHandle implements WorldHandle {
             allowedValues.put(property.getName(), Set.copyOf(values));
         }
 
-        registerSchemaAliases(terraState, propertyNames, allowedValues);
+        PNXBlockStateDelegate.registerSchemaAliases(terraState.identifier(), properties);
 
         // Terra states may omit properties that PNX requires. Validate every supplied
         // property against the exact PNX schema, then apply it to PNX's registered
@@ -71,45 +71,6 @@ public final class PNXWorldHandle implements WorldHandle {
             result = result.setPropertyValue(properties, propertyValue);
         }
         return PNXAdapter.adapt(result);
-    }
-
-    private static void registerSchemaAliases(CanonicalBlockState terraState, Set<String> propertyNames,
-                                              Map<String, Set<String>> allowedValues) {
-        String terraId = terraState.identifier();
-        if (terraState.properties().containsKey("axis")
-                && !propertyNames.contains("axis")
-                && propertyNames.contains("pillar_axis")) {
-            Set<String> values = allowedValues.getOrDefault("pillar_axis", Set.of());
-            if (values.containsAll(Set.of("x", "y", "z"))) {
-                for (String axis : Set.of("x", "y", "z")) {
-                    BLOCK_ALIASES.mapPropertyValue(terraId, "axis", axis, "pillar_axis", axis);
-                }
-            }
-        }
-
-        if ((terraId.equals("minecraft:water") || terraId.equals("minecraft:lava"))
-                && !propertyNames.contains("level")
-                && propertyNames.contains("liquid_depth")) {
-            Set<String> values = allowedValues.getOrDefault("liquid_depth", Set.of());
-            for (int level = 0; level <= 15; level++) {
-                String value = Integer.toString(level);
-                if (values.contains(value)) {
-                    BLOCK_ALIASES.mapPropertyValue(terraId, "level", value, "liquid_depth", value);
-                }
-            }
-        }
-
-        if (terraId.equals("minecraft:snow")
-                && !propertyNames.contains("layers")
-                && propertyNames.contains("height")) {
-            Set<String> values = allowedValues.getOrDefault("height", Set.of());
-            for (int layers = 1; layers <= 8; layers++) {
-                String target = Integer.toString(layers - 1);
-                if (values.contains(target)) {
-                    BLOCK_ALIASES.mapPropertyValue(terraId, "layers", Integer.toString(layers), "height", target);
-                }
-            }
-        }
     }
 
     private static String canonicalValue(Object value) {
