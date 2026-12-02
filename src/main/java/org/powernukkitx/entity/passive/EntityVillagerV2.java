@@ -314,19 +314,26 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
                             }
                         },
                         entity -> {
-                            if (getLevel().getTick() % 100 == 0 && getMemoryStorage().get(CoreMemoryTypes.WILLING)) {
-                                var entities = entity.level.getEntities();
-                                var maxDistanceSquared = -1d;
+                            if (getLevel().getTick() % 100 == 0
+                                    && Boolean.TRUE.equals(getMemoryStorage().get(CoreMemoryTypes.WILLING))
+                                    && getMemoryStorage().isEmpty(CoreMemoryTypes.ENTITY_SPOUSE)) {
+                                var villageUuid = getVillageUuid();
+                                if (villageUuid == null) return;
+                                double maxDistanceSquared = 16d * 16d;
                                 EntityVillagerV2 nearestInLove = null;
-                                for (Entity e : entities) {
-                                    double newDistance = e.distanceSquared(entity);
-                                    if (e instanceof EntityVillagerV2 another
-                                            && e != entity
-                                            && !another.isBaby()
-                                            && another.getMemoryStorage().get(CoreMemoryTypes.WILLING)
-                                            && another.getMemoryStorage().isEmpty(CoreMemoryTypes.ENTITY_SPOUSE)
-                                            && (maxDistanceSquared == -1 || newDistance < maxDistanceSquared)) {
-                                        maxDistanceSquared = newDistance;
+                                for (Entity candidate : entity.level.getEntities()) {
+                                    if (!(candidate instanceof EntityVillagerV2 another)
+                                            || candidate == entity
+                                            || !another.isAlive()
+                                            || another.isBaby()
+                                            || !Boolean.TRUE.equals(another.getMemoryStorage().get(CoreMemoryTypes.WILLING))
+                                            || !another.getMemoryStorage().isEmpty(CoreMemoryTypes.ENTITY_SPOUSE)
+                                            || !villageUuid.equals(another.getVillageUuid())) {
+                                        continue;
+                                    }
+                                    double distanceSquared = another.distanceSquared(entity);
+                                    if (distanceSquared < maxDistanceSquared) {
+                                        maxDistanceSquared = distanceSquared;
                                         nearestInLove = another;
                                     }
                                 }
