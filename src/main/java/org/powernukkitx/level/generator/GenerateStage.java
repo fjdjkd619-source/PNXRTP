@@ -3,12 +3,24 @@ package org.powernukkitx.level.generator;
 import org.powernukkitx.Server;
 import com.google.common.base.Preconditions;
 
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 
 public abstract class GenerateStage {
     private GenerateStage next;
 
     public abstract void apply(ChunkGenerateContext context);
+
+    /**
+     * Asynchronous entry point for stages with cross-chunk dependencies or durable
+     * finalization barriers. The default preserves existing synchronous stage behavior.
+     *
+     * @param context generation context
+     * @return completion signal for this stage
+     */
+    public CompletableFuture<Void> applyAsync(ChunkGenerateContext context) {
+        return CompletableFuture.runAsync(() -> apply(context), getExecutor());
+    }
 
     public abstract String name();
 
