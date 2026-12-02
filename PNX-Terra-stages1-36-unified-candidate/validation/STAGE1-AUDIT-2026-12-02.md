@@ -310,3 +310,15 @@ The downloaded R16 artifact also provides a concrete contrast with the current e
 - The packaged inventory reports zero block-identifier mismatches and zero unmatched property variants for its audited PNX mapping revision, but also records 206 unresolved dynamic block expressions in the general ConfigPack analysis. These inventory statuses are not runtime certification.
 
 This confirms that the older R16 packaging pipeline did produce a materially more complete release artifact than the current standalone compatibility workflow. It does not prove that the current candidate has migrated/packaged the same ConfigPack or that the historical artifact is installed on the server.
+
+
+### Remaining permissive block/entity lookup behavior in the current candidate
+
+The current candidate's `PNXWorldHandle` was compared with the pinned upstream implementation:
+
+- It adds `SpongeBlockStateSanitizer.stripBlockEntityNbt()`, which is a useful correction for Sponge palette keys containing block-entity SNBT.
+- It still retries block mapping while ignoring waterlogged state, then while ignoring all attributes.
+- If mapping still fails, it logs an error and returns AIR. This can silently substitute a different block rather than failing the ConfigPack load or placement. The strict `BlockStatePropertyBridge` and `PNXBlockStateDelegate` do not make this WorldHandle fallback strict.
+- `getEntity()` wraps the supplied string in `PNXEntityType`; its null-handle check does not verify the identifier against the PNX entity registry. Actual entity creation is validated later in the staged commit applier, but invalid entity types can enter the adapter before that point.
+
+These are explicit Stage 2 compatibility targets. Unknown or semantically incompatible block mappings should be surfaced as structured failures/diagnostics rather than converted to AIR; entity IDs should be validated against the actual registry at the appropriate boundary.
