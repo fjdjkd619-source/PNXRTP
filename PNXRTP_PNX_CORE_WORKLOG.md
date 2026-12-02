@@ -201,3 +201,13 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - LevelDB serialization helpers share this executor, but `serializeWithHelpers` already handles helper rejection by stopping further helper submissions and completing serialization on its calling worker. This preserves save completion under queue saturation.
 - Added tests for queue-capacity scaling/limits and for bounded-executor overflow rejection, proving overflow work is not run on the submitter and tracker accounting is rolled back.
 - Verification status for this change: implementation and regression tests committed; Java 25 CI on the resulting HEAD is pending. No Bedrock live-server runtime verification is claimed.
+
+
+## Verification: bounded chunk I/O queue
+
+- GitHub Actions run `46864942741` completed successfully on commit `166867f76870bb4e231ef9e00d3496e8f95ef0e9` using Java 25.
+- `./gradlew clean build --no-daemon --stacktrace` passed and both the runnable server JAR and test/coverage report artifacts were uploaded.
+- The HTML test report records 1,437 tests, 0 failures and 0 skipped (1m28.72s).
+- Targeted results: `ChunkIoExecutorConfigurationTest` 2/2 passed; `ChunkIoTaskTrackerTest` 5/5 passed, including bounded-queue overflow rejection without caller-thread execution and in-flight accounting rollback.
+- This is BUILD PASSED and TESTS PASSED for the recorded commit. It is not a Bedrock live-server runtime verification or certification.
+- The subsequent worklog-only commit is not yet CI-verified.
