@@ -77,6 +77,11 @@ jobs:
           set -euo pipefail
           ./gradlew --no-daemon --no-build-cache --max-workers=2 clean test compileTerraIntegrationJava shadowJar
 
+      - name: Run PNX delegate contract regression
+        if: success()
+        shell: bash
+        run: bash PNX-Terra-stages1-36-unified-candidate/validation/run-delegate-contract-compile.sh
+
       - name: Run Terra/PNX block-property alias regression
         if: success()
         shell: bash
