@@ -40,11 +40,11 @@ public class GossipExecutor implements EntityControl, IBehaviorExecutor {
                     if (entity1.isHungry() && villager.shouldShareFood()) {
                         for (int i = 0; i < villager.getInventory().getSize(); i++) {
                             Item item = villager.getInventory().getItem(i);
+                            if (!isShareableFood(item)) continue;
                             int halfCount = item.getCount() / 2;
                             if (halfCount <= 0) continue;
-                            Item toDrop = item.clone();
-                            toDrop.setCount(halfCount);
-                            if (toDrop.getId().equals(Block.WHEAT)) toDrop = Item.get(Block.WHEAT, 0, halfCount / 3);
+                            Item toDrop = createSharedStack(item, halfCount);
+                            if (toDrop.getCount() <= 0) continue;
                             item.setCount(item.getCount() - halfCount);
                             villager.getInventory().setItem(i, item);
                             villager.getLevel().dropItem(villager.getPosition().add(0, villager.getEyeHeight(), 0), toDrop, new Vector3(entity1.x - entity.x, entity1.y - entity.y, entity1.z - entity.z).normalize().multiply(0.4));
@@ -59,6 +59,22 @@ public class GossipExecutor implements EntityControl, IBehaviorExecutor {
             }
         }
         return true;
+    }
+
+    static boolean isShareableFood(Item item) {
+        String id = item.getId();
+        return id.equals(Item.BREAD) || id.equals(Item.CARROT) || id.equals(Item.POTATO)
+                || id.equals(Block.BEETROOT) || id.equals(Block.WHEAT);
+    }
+
+    static Item createSharedStack(Item item, int count) {
+        if (item.getId().equals(Block.WHEAT)) {
+            // Three wheat are converted into one bread before being shared.
+            return Item.get(Item.BREAD, 0, count / 3);
+        }
+        Item shared = item.clone();
+        shared.setCount(count);
+        return shared;
     }
 
     @Override
