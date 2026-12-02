@@ -376,3 +376,14 @@ The Core implementation was traced for the ConfigPack's suspicious sand/gravel l
 - The current `PNXWorldHandle` strips inline block-entity SNBT before block mapping. Without a separate staged BlockEntity capture route, the archaeology loot-table metadata is not proven to survive placement.
 
 Therefore the ConfigPack's suspicious sand/gravel archaeology scripts require two distinct capabilities: preserving brushable BlockEntity metadata through Terra placement and implementing or explicitly accepting the absence of Bedrock loot-table resolution. The Core's own source currently confirms the latter is unfinished. This is an additional integration/core blocker for full ConfigPack behavior.
+
+
+### Loot-table runtime support check
+
+PNX `BlockEntitySpawnableContainer` preserves `LootTable`/`LootTableSeed` and exposes `unpackLootTable()`, but the current `VanillaLootTables.populate()` implementation recognizes only three stronghold table IDs:
+
+- `loot_tables/chests/stronghold_corridor.json`
+- `loot_tables/chests/stronghold_crossing.json`
+- `loot_tables/chests/stronghold_library.json`
+
+It does not recognize the ConfigPack's `chests/simple_dungeon` identifier or its archaeology tables. Therefore even after the adapter preserves the chest NBT correctly, the current Core loot resolver will not materialize those ConfigPack tables. The adapter's staged container path also currently omits the `LootTable` fields. Both the adapter's durable NBT capture and the Core's loot-table coverage must be addressed for these structures to deliver their intended loot.
