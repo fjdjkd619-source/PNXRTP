@@ -28,6 +28,13 @@ public final class BlockStatePropertyBridge {
         }
     }
 
+
+    /** Resolve the exact PNX-facing identifier for a Terra block name. */
+    public synchronized String toPnxIdentifier(String terraId) {
+        requireId(terraId);
+        return identifiers.getOrDefault(terraId, terraId);
+    }
+
     /** Return the Terra-facing identifier for a PNX block ID, rejecting ambiguous reverse aliases. */
     public synchronized String toTerraIdentifier(String pnxId) {
         requireId(pnxId);
