@@ -13,9 +13,13 @@ diff --git a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.
 +
 +    private void writeChunk(IChunk chunk, boolean durable) throws IOException {
          if (chunk.getGenerationState() != ChunkGenerationState.COMPLETE) return;
-@@ -267,1 +276,1 @@
+@@ -264,5 +273,5 @@
+             writeChunkActorData(writeBatch, chunk);
+             persistedMetaData = prepareChunkMetaData(writeBatch, chunk);
+             writeLevelChunkMetaDataDictionary(writeBatch);
 -            writeBatch(writeBatch);
 +            writeBatch(writeBatch, durable);
+         }
 @@ -485,5 +494,9 @@
      public void writeBatch(WriteBatch writeBatch) {
 +        writeBatch(writeBatch, false);
