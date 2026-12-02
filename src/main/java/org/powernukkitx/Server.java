@@ -4028,11 +4028,6 @@ public class Server {
         return computeThreadPool;
     }
 
-    /**
-     * Executor that loads chunks from storage for {@link Level#getChunkAsync(int, int, boolean)}.
-     * Kept apart from the plugin {@link ServerScheduler#getAsyncTaskThreadPool() async pool}, which
-     * grows a thread per task, and from the compute pool, which world generation saturates.
-     */
     @ApiStatus.Internal
     static int chunkIoQueueCapacity(int threadCount) {
         if (threadCount <= 0) {
@@ -4042,6 +4037,11 @@ public class Server {
         return (int) Math.min(4096L, Math.max(64L, (long) threadCount * 64L));
     }
 
+    /**
+     * Executor that loads chunks from storage for {@link Level#getChunkAsync(int, int, boolean)}.
+     * Kept apart from the plugin {@link ServerScheduler#getAsyncTaskThreadPool() async pool}, which
+     * grows a thread per task, and from the compute pool, which world generation saturates.
+     */
     public ThreadPoolExecutor getChunkIoExecutor() {
         return chunkIoExecutor;
     }
