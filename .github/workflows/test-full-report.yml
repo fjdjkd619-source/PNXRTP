@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: r16-full-test-report
+  group: r16-full-test-report-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
       - name: Checkout R16 candidate
         uses: actions/checkout@v4
         with:
-          ref: R16
+          ref: ${{ github.sha }}
           path: candidate
           fetch-depth: 0
 

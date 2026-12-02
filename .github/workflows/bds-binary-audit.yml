@@ -1,16 +1,17 @@
 name: R16 BDS binary audit
 
 on:
-  push:
+  pull_request:
     branches: [R16]
     paths-ignore:
       - "AI mobs/BDS_BINARY_AUDIT_RESULTS.md"
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: r16-bds-binary-audit-v2
+  group: r16-bds-binary-audit-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -21,7 +22,7 @@ jobs:
       - name: Checkout exact R16 commit
         uses: actions/checkout@v4
         with:
-          ref: R16
+          ref: ${{ github.sha }}
           fetch-depth: 0
 
       - name: Set up Python
@@ -101,93 +102,38 @@ jobs:
           done
           find bds-audit/ghidra -maxdepth 2 -type f -print
 
+      - name: Test BDS runtime evidence classification
+        if: always()
+        run: python -m unittest discover -s "AI mobs/tests" -p "test_bds_runtime_smoke.py" -v
+
       - name: Run isolated BDS startup and villager-spawn smoke test
         if: always()
         shell: bash
+        env:
+          BDS_RUN_ID: ${{ github.run_id }}
+          BDS_RUN_ATTEMPT: ${{ github.run_attempt }}
+          BDS_COMMIT_SHA: ${{ github.sha }}
         run: |
-          set -u
+          set -euo pipefail
           TMP="$RUNNER_TEMP/bds-runtime"
           mkdir -p "$TMP" bds-audit
           unzip -q "reference/BDS/bedrock-server-1.26.66.1.zip" -d "$TMP"
           chmod +x "$TMP/bedrock_server"
-          cat > "$TMP/server.properties" <<'EOF'
-          server-name=BDS-AI-AUDIT
-          gamemode=survival
-          force-gamemode=false
-          difficulty=normal
-          allow-cheats=true
-          max-players=1
-          online-mode=false
-          allow-list=false
-          server-port=19192
-          server-portv6=19193
-          server-ip=127.0.0.1
-          view-distance=6
-          tick-distance=4
-          max-threads=4
-          level-name=AuditWorld
-          level-seed=126661
-          default-player-permission-level=member
-          texturepack-required=false
-          content-log-file-enabled=true
-          EOF
-          cd "$TMP"
-          mkfifo console.pipe
-          strace -f -qq -e trace=openat,stat,access,connect,bind -o "$GITHUB_WORKSPACE/bds-audit/runtime.strace" ./bedrock_server < console.pipe > "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log" 2>&1 &
-          PID=$!
-          exec 3> console.pipe
-          READY=0
-          for i in $(seq 1 60); do
-            if grep -Eqi "Server started|IPv4 supported" "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log"; then
-              READY=1
-              break
-            fi
-            if ! kill -0 "$PID" 2>/dev/null; then
-              break
-            fi
-            sleep 1
-          done
-          if [[ "$READY" -eq 1 ]]; then
-            printf 'tickingarea add circle 0 64 0 4 bds_ai_audit\n' >&3
-            sleep 2
-            printf 'summon villager 0 64 0\n' >&3
-            sleep 3
-            printf 'summon villager 2 64 0\n' >&3
-            sleep 5
-            printf 'testfor @e[type=villager]\n' >&3
-            sleep 2
-            if grep -Eqi "Object successfully summoned" "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log" && grep -Eqi "Found Villager, Villager" "$GITHUB_WORKSPACE/bds-audit/runtime-smoke.log"; then
-              STATUS="PASS: BDS started, accepted two villager summons, and testfor confirmed two villager entities."
-            else
-              STATUS="PARTIAL: BDS started; villager summon commands were submitted but the entity count was not confirmed."
-            fi
-          else
-            STATUS="FAIL/INCONCLUSIVE: BDS did not reach the running state within 60 seconds."
+          set +e
+          python "AI mobs/tools/bds_runtime_smoke.py" \
+            --server "$TMP/bedrock_server" \
+            --workdir "$TMP" \
+            --evidence-dir bds-audit \
+            --run-id "$BDS_RUN_ID" \
+            --run-attempt "$BDS_RUN_ATTEMPT" \
+            --commit-sha "$BDS_COMMIT_SHA"
+          smoke_rc=$?
+          set -e
+          if [[ -f bds-audit/runtime.strace ]]; then
+            grep -E 'behavior_packs|resource_packs|trading|entities|spawn_rules|server.properties' \
+              bds-audit/runtime.strace > bds-audit/runtime-file-access-summary.txt || true
           fi
-          if kill -0 "$PID" 2>/dev/null; then printf 'stop\n' >&3 || true; fi
-          exec 3>&-
-          for i in $(seq 1 15); do
-            kill -0 "$PID" 2>/dev/null || break
-            sleep 1
-          done
-          if kill -0 "$PID" 2>/dev/null; then
-            kill -INT "$PID" 2>/dev/null || true
-            sleep 2
-            kill -KILL "$PID" 2>/dev/null || true
-          fi
-          wait "$PID" 2>/dev/null || true
-          cd "$GITHUB_WORKSPACE"
-          printf '%s\n' "$STATUS" > bds-audit/runtime-smoke-status.txt
-          grep -E 'behavior_packs|resource_packs|trading|entities|spawn_rules|server.properties' bds-audit/runtime.strace > bds-audit/runtime-file-access-summary.txt || true
-          {
-            echo
-            echo '## Runtime startup and villager-spawn smoke test'
-            cat bds-audit/runtime-smoke-status.txt
-            echo 'The server was bound to loopback in an isolated runner; two villager summon commands were accepted and testfor confirmed both entities. This is not a player trade-UI test.'
-            echo 'Full console output is attached as runtime-smoke.log.'
-          } >> bds-audit/BDS_BINARY_AUDIT_RESULTS.md
-          echo "$STATUS"
-
+          exit "$smoke_rc"
       - name: Sanitize Ghidra AI/trade outputs
         if: always()
         run: python "AI mobs/tools/sanitize_ghidra_output.py"
@@ -236,23 +182,9 @@ jobs:
             bds-audit/ghidra-sanitizer-summary.txt
             bds-audit/runtime-smoke.log
             bds-audit/runtime-smoke-status.txt
+            bds-audit/runtime-smoke-evidence.json
+            bds-audit/runtime.strace
             bds-audit/runtime-file-access-summary.txt
           if-no-files-found: warn
           retention-days: 30
 
-      - name: Commit generated evidence report to R16
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "AI mobs/BDS_BINARY_AUDIT_RESULTS.md"
-          if git diff --cached --quiet; then
-            echo "No report changes to commit."
-          else
-            git commit -m "Record BDS 1.26.66.1 binary audit results"
-            git fetch origin R16
-            git rebase origin/R16
-            git push origin HEAD:R16
-          fi

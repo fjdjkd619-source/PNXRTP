@@ -3,13 +3,11 @@ name: R16 build and JAR artifacts
 
 on:
   workflow_dispatch:
-  push:
-    branches: [R16]
   pull_request:
     branches: [R16]
 
 concurrency:
-  group: r16-build
+  group: r16-build-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -23,7 +21,7 @@ jobs:
       - name: Checkout R16 candidate
         uses: actions/checkout@v4
         with:
-          ref: R16
+          ref: ${{ github.sha }}
           path: candidate
           fetch-depth: 0
 
