@@ -89,10 +89,11 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
                     String valueName = raw instanceof Enum<?> enumValue
                             ? enumValue.name().toLowerCase(java.util.Locale.ROOT)
                             : String.valueOf(raw).toLowerCase(java.util.Locale.ROOT);
-                    var terraProperty = BLOCK_ALIASES.toTerraProperty(
+                    return BLOCK_ALIASES.toTerraProperty(
                             innerBlockState.getIdentifier(), value.getPropertyType().getName(), valueName);
-                    return terraProperty.getKey() + "=" + terraProperty.getValue();
                 })
+                .filter(Objects::nonNull)
+                .map(terraProperty -> terraProperty.getKey() + "=" + terraProperty.getValue())
                 .toList();
         return name + "[" + String.join(",", encoded) + "]";
     }
