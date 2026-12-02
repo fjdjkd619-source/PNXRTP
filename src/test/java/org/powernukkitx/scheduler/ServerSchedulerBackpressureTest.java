@@ -1,11 +1,13 @@
 package org.powernukkitx.scheduler;
 
 import org.junit.jupiter.api.Test;
+import org.powernukkitx.plugin.Plugin;
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.lang.reflect.Proxy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -284,6 +286,47 @@ class ServerSchedulerBackpressureTest {
             assertThrows(java.util.concurrent.RejectedExecutionException.class,
                     () -> scheduler.scheduleTask(() -> { }));
         } finally {
+            pool.shutdownNow();
+        }
+    }
+
+    @Test
+    void cancellingPluginImmediatelyRemovesItsScheduledHandlers() {
+        AsyncPool pool = new AsyncPool(1);
+        ServerScheduler scheduler = new ServerScheduler(pool);
+        AtomicInteger cancelCalls = new AtomicInteger();
+        Plugin plugin = (Plugin) Proxy.newProxyInstance(
+                Plugin.class.getClassLoader(),
+                new Class<?>[]{Plugin.class},
+                (proxy, method, args) -> switch (method.getName()) {
+                    case "isDisabled" -> false;
+                    case "isEnabled" -> true;
+                    case "equals" -> proxy == args[0];
+                    case "hashCode" -> System.identityHashCode(proxy);
+                    case "toString" -> "SchedulerTestPlugin";
+                    default -> null;
+                });
+        Task task = new Task() {
+            @Override
+            public void onRun(int currentTick) {
+            }
+
+            @Override
+            public void onCancel() {
+                cancelCalls.incrementAndGet();
+            }
+        };
+        try {
+            TaskHandler handler = scheduler.scheduleDelayedTask(plugin, task, 100, true);
+            assertTrue(scheduler.isQueued(handler.getTaskId()));
+
+            scheduler.cancelTask(plugin);
+
+            assertFalse(scheduler.isQueued(handler.getTaskId()));
+            assertTrue(handler.isCancelled());
+            assertEquals(1, cancelCalls.get());
+        } finally {
+            scheduler.close();
             pool.shutdownNow();
         }
     }
