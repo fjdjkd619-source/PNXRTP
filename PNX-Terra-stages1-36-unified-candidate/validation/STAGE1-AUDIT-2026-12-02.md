@@ -105,6 +105,15 @@ The log shows the Core `:test` task progressing to 1,420 completed tests, but th
 - Their previous build and static acceptance results do not apply to the current standalone-integration HEAD.
 - The current HEAD-specific CI run above is the baseline evidence for this branch.
 
+## Additional adapter behavior gaps found by source tracing
+
+- `TerraGenerator` passes a `PNXProtoWorld` instance to every Terra generation stage via `generationStage.populate(protoWorld)`.
+- `PNXProtoWorld.spawnEntity()` currently calls the ordinary `Entity.createEntity(...)` path and returns a `PNXEntity` wrapper that does not exist in the candidate source. The safer transactional route is present separately: `PNXServerWorld.spawnEntity()` creates a `PNXStagedEntityDelegate`, and `PnxEntitySpawnIntentApplier` later uses `Entity.createEntityForGeneration()` before durable save/activation. The ProtoWorld route therefore needs explicit reconciliation; it must not bypass placement journaling or activate entities early.
+- `PNXProtoWorld.getBlockEntity()` returns `null` unconditionally, while `PNXServerWorld` contains staged and loaded BlockEntity lookup/capture logic. Terra generation stages cannot currently observe those BlockEntities through the ProtoWorld facade.
+- `PNXBlockEntityDelegate.update()` rejects all updates, and its `applyState()` rejects non-empty state. Staged delegates support only explicitly implemented schemas/types; broad Terra BlockEntity state mutation is not implemented.
+- `PNXStagedInventory.getItem()` depends on the missing `PNXItemStack` wrapper, so Terra inventory/loot round-tripping is blocked at compile time.
+- `TerraGenerator` assigns PNX biome IDs by casting `biomeProvider.getBiome(...).getPlatformBiome().getHandle()` to `Integer`. The current adapter has no registry-backed biome delegate/platform bootstrap, so this conversion contract must be verified before biome generation can be considered correct.
+
 ## Current verified state by category
 
 | Area | Status |
