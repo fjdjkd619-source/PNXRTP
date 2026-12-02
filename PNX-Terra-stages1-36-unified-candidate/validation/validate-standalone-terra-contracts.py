@@ -130,3 +130,21 @@ world_handle = require(
 block_resolution = world_handle.split("    @Override\n    @NotNull\n    public BlockState air()", 1)[0]
 if "return AIR;" in block_resolution:
     raise SystemExit("PNXWorldHandle still silently substitutes AIR for an unmapped block")
+
+require(
+    "PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBridge.java",
+    "toPnxProperty(",
+    "toTerraProperty(",
+    "hideProperty(",
+)
+block_delegate = require(
+    "PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/delegate/PNXBlockStateDelegate.java",
+    "BLOCK_ALIASES.toPnxProperty(",
+    "BLOCK_ALIASES.toTerraProperty(",
+    "registerSchemaAliases(",
+)
+enchantment_delegate = require(
+    "PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/delegate/PNXEnchantmentDelegate.java",
+    "Enchantment.getEnchantment(innerEnchantment.getIdentifier())",
+    "innerEnchantment.setLevel(level, false)",
+)
