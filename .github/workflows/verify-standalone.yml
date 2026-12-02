@@ -1,0 +1,27 @@
+name: Verify standalone PowerNukkitX
+
+on:
+  push:
+    branches:
+      - pnx-core-standalone
+    paths:
+      - ".github/workflows/verify-standalone.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pnx-core-standalone
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Build and run test suite
+        run: ./gradlew clean build --no-daemon --stacktrace
