@@ -127,5 +127,6 @@ world_handle = require(
     "properties.getDefaultState()",
     "Registries.ENTITY.getEntityClass(normalized)",
 )
-if "return AIR;" in world_handle:
+block_resolution = world_handle.split("    @Override\n    @NotNull\n    public BlockState air()", 1)[0]
+if "return AIR;" in block_resolution:
     raise SystemExit("PNXWorldHandle still silently substitutes AIR for an unmapped block")
