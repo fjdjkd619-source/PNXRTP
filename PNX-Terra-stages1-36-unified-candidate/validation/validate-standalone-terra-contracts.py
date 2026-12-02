@@ -80,3 +80,52 @@ require(
     "LevelLifecycleHooks.fire(this)",
 )
 print("STANDALONE_TERRA_CONTRACTS=PASS")
+
+
+# Terra adapter boundaries must preserve the standalone Core contracts.
+proto = require(
+    "PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/delegate/PNXProtoWorld.java",
+    "return serverWorld.spawnEntity(x, y, z, entityType);",
+)
+if "Entity.createEntity(" in proto or "new PNXEntity(" in proto:
+    raise SystemExit("PNXProtoWorld bypasses the durable staged entity-spawn path")
+
+server_world = require(
+    "PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/delegate/PNXServerWorld.java",
+    "new PNXStagedEntityDelegate(",
+    "tx.entitySpawns.add(staged)",
+    "transaction.entitySpawns.get(ordinal).toIntent(",
+)
+
+platform = require(
+    "PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/PNXPlatform.java",
+    'Registries.GENERATOR.register("terra", TerraGenerator.class)',
+    "MappingRegistries.BIOME.get().inverse().get(identifier)",
+    "Terra biome has no exact PNX registry mapping",
+)
+if "id != null ? id : 1" in platform:
+    raise SystemExit("Terra biome loader still silently falls back to PNX biome ID 1")
+
+item_handle = require(
+    "PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/handles/PNXItemHandle.java",
+    "Item.get(normalized, 0, 1)",
+    "Unknown Terra item identifier in PNX registry",
+    "Enchantment.getRegisteredEnchantments(true)",
+)
+item_stack = require(
+    "PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/delegate/PNXItemStack.java",
+    "snapshot.getMaxDurability() > 0",
+    "new PNXDamageableItemMeta(snapshot)",
+)
+if "implements ItemStack, Damageable" in item_stack:
+    raise SystemExit("PNXItemStack incorrectly marks every item as damageable")
+
+world_handle = require(
+    "PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/handles/PNXWorldHandle.java",
+    "Registries.BLOCK.findRegisteredIdentifier(mappedId)",
+    "BLOCK_ALIASES.translate(terraState, propertyNames, allowedValues)",
+    "properties.getDefaultState()",
+    "Registries.ENTITY.getEntityClass(normalized)",
+)
+if "return AIR;" in world_handle:
+    raise SystemExit("PNXWorldHandle still silently substitutes AIR for an unmapped block")
