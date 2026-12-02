@@ -5,7 +5,8 @@
 **Inventory timestamp:** 2026-12-03 UTC  
 **Repository:** `fjdjkd619-source/PNXRTP`  
 **Working branch:** `pnx-terra-standalone-integration`  
-**Working HEAD:** `0bf1e95eb49dec6caf16d2b23097b239ee094c33`  
+**Inventory baseline HEAD:** `0bf1e95eb49dec6caf16d2b23097b239ee094c33`  
+**Current branch HEAD after documentation-only inventory commits:** `3f3fc991ba81b7b56c30dc64f2ff3ac26cdaa2cf`  
 **Previous integration candidate:** `6382510474ea49f6d7387a03770f31983916eb41`
 
 ## 1. Branch and revision map
@@ -189,7 +190,8 @@ Observed implementation shape: `JournalShardedIndex` has no persistent in-memory
   - PNX Core overlay CI v2 `46992576367`.
 - On current HEAD `0bf1e95...`, standalone Core overlay compile run `46993870069` completed SUCCESS.
 - On current HEAD `0bf1e95...`, PNX Core overlay CI v2 run `46993870034` completed SUCCESS.
-- On current HEAD `0bf1e95...`, main integration run `46993869949` was IN PROGRESS at inventory capture. Exact branch/Core/Terra/adapter/ConfigPack checkouts, clean checkout/provenance verification, ConfigPack migration/catalog generation and Stage 1–48 patch application had succeeded; full compile/package and subsequent JAR/deployment steps were still running.
+- On inventory baseline HEAD `0bf1e95...`, main integration run `46993869949` was IN PROGRESS at inventory capture. Exact branch/Core/Terra/adapter/ConfigPack checkouts, clean checkout/provenance verification, ConfigPack migration/catalog generation and Stage 1–48 patch application had succeeded; full compile/package and subsequent JAR/deployment steps were still running. This was an automatically triggered baseline workflow, not execution/acceptance of mini-stage 1.5.
+- Documentation commits created this inventory report and updated the master ledger; current branch HEAD is `3f3fc991...`. Their push automatically queued fresh CI runs: integration run `46994599383` QUEUED, standalone Core overlay compile run `46994599431` PENDING, PNX Core overlay CI v2 run `46994599457` IN PROGRESS at the latest status capture. These automated runs are recorded as branch health signals only, not as starting mini-stage 1.5.
 
 A successful previous HEAD does not replace verification of the current HEAD. No live PNX server was launched for this inventory.
 
@@ -214,6 +216,7 @@ A successful previous HEAD does not replace verification of the current HEAD. No
 - [x] Separate PNXRTP plugin project identified and inventoried.
 - [x] Existing blockers and documentation/baseline discrepancies recorded.
 - [x] Reproducible CI checkout/patch baseline identified; current run status recorded without overclaiming.
+- [x] Documentation-only inventory commits and their current branch HEAD recorded; automatic CI runs are explicitly not counted as mini-stage 1.5.
 - [x] Findings persisted in this report and linked from the master execution ledger.
 
 **Mini-stage 1.1 result: CERTIFIED.** This is an inventory/documentation certification only. It does not certify WAL policy, source stabilization, full build on current HEAD, runtime operation or the overall Stage 1.
