@@ -739,3 +739,40 @@ Anchor-family key bounds use the full 32 MiB retained identity-byte budget, Base
 **Conclusion:** for a valid state admitted through the current PlacementJournal API, every family total is below 80 MiB; consequently no hash-shard distribution can by itself cause a valid shard to exceed the configured 80 MiB ceiling. The smallest margin is in the placements family: 80 MiB − 65.79 MiB ≈ 14.21 MiB. The earlier risk statement about hash skew causing an early per-shard failure is therefore withdrawn for valid current journal state.
 
 This does not remove the write-path allocation concern: publishShard() still serializes into ByteArrayOutputStream and then copies with toByteArray(), while the decoded TreeMap remains live. For a maximum placements-family payload, serialized-buffer copies alone can approach about 131.5 MiB transiently, before the TreeMap, decoded values, input PlacementRecord and unrelated server heap. This is bounded by caller-level logical limits but remains unmeasured. The component's own independent per-entry caps are not a substitute for incremental aggregate output enforcement if the class is reused outside the PlacementJournal contract or fed noncanonical/corrupt state.
+
+
+## 21. PlacementRecord object-graph and serialization-copy amplification
+
+The encoded 64 MiB placement payload ceiling is not a 64 MiB heap ceiling. Inspection of the intent value classes and both placement encoders shows additional object and copy costs that are not represented by the serialized-byte counters.
+
+### 21.1 Retained object graph before journaling
+
+- BlockWrite clones canonicalState in its constructor and retains a separate byte[] per write. Its canonicalState() accessor clones that byte[] again on every call.
+- BlockEntityIntent and EntitySpawnIntent also clone their payloads in the constructor and clone again on each payload() accessor.
+- PlacementRecord applies List.copyOf to each intent list, allocating immutable list storage and copying references. It permits up to 2,000,000 block writes, 2,000,000 physics intents, 65,536 block entities and 65,536 entity spawns, subject to the 64 MiB encoded-placement limit.
+- PhysicsIntent is an object per intent; its count limit is not a direct byte-array/heap limit.
+- These object headers, per-intent arrays, list reference arrays and allocator alignment are not included in retainedPlacementBytes or MAX_RETAINED_PLACEMENT_BYTES.
+
+Consequently two PlacementRecords with similar serialized sizes can have very different heap footprints depending on whether the payload is represented by a few large intents or millions of small intents. The current encoded-byte ceiling does not establish a safe upper bound for the Java object graph.
+
+### 21.2 Copy paths for one placement
+
+The current append sequence is:
+1. PlacementJournal.encodePlacement() calls canonicalState()/payload() accessors, which clone each intent payload while encoding into a bounded ByteArrayOutputStream; toByteArray() then creates the WAL payload array.
+2. appendFrame() writes that payload array directly to the WAL (no combined full-frame copy).
+3. appendToHistory() calls JournalEventSpool.append(), which serializes the PlacementCommitted event again using JournalCheckpoint.writeEvent(); its ByteArrayOutputStream and toByteArray() copy coexist transiently with the original record and WAL payload.
+4. appendToPlacementStore() passes the WAL payload to JournalShardedIndex.put(); the index clones the value into its TreeMap, then publishShard() serializes the shard into a ByteArrayOutputStream and calls toByteArray() while the map and original payload remain live.
+5. The later target-index writes perform additional per-target reads/rewrites, although their values are bounded by the 250,000-link ceiling.
+
+For the placements family, the source-derived maximum serialized family size is 65.79 MiB. During publication, the ByteArrayOutputStream backing array and the toByteArray result coexist; the backing capacity can exceed the exact output length due geometric growth. The decoded map values and original payload array also remain reachable. This makes the transient allocation materially larger than the serialized placement payload alone. It is not appropriate to state a precise peak without a heap profile on the target JVM.
+
+### 21.3 Required measurements and design follow-up
+
+- Record the actual Java 21/25 runtime, -Xmx, MaxDirectMemorySize and container memory limit separately; the user's 15–100 GB storage envelope does not change the 4 GiB RAM allocation previously reported.
+- Measure heap peak and allocation rate for representative placements: many tiny block writes, mixed block/physics intents, block entities and entity payloads, and a near-64-MiB encoded record.
+- Measure concurrent placement append across multiple worlds, including GC pauses and native/direct memory.
+- Consider a streaming placement encoder that avoids repeated payload accessor clones and a bounded spool encoder; preserve immutable intent semantics.
+- Consider a separate aggregate intent-count/estimated-object-memory admission limit, because serialized bytes alone do not control object count.
+- Include all these measurements in the eventual operational envelope; do not convert the 64 MiB encoded cap into a heap budget by assumption.
+
+**Evidence status:** SOURCE-AUDITED; actual object sizes, heap peak and allocation rate NOT MEASURED. No source code was changed in this mini-stage.
