@@ -66,6 +66,10 @@ jobs:
         if: success()
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Verify standalone Core and Terra integration contracts
+        if: success()
+        run: python3 PNX-Terra-stages1-36-unified-candidate/validation/validate-standalone-terra-contracts.py
+
       - name: Compile and test patched standalone PNX Core
         if: success()
         shell: bash
