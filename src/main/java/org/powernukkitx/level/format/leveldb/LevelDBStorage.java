@@ -246,6 +246,23 @@ public final class LevelDBStorage {
     }
 
     public void writeChunk(IChunk chunk) throws IOException {
+        writeChunk(chunk, false);
+    }
+
+    /**
+     * Persists a complete chunk and synchronously flushes the LevelDB write.
+     *
+     * <p>Generation journals must acknowledge a chunk only after this method returns.
+     * The ordinary autosave path intentionally retains its asynchronous write policy.</p>
+     *
+     * @param chunk complete chunk to persist
+     * @throws IOException if serialization or the durable LevelDB write fails
+     */
+    public void writeChunkDurable(IChunk chunk) throws IOException {
+        writeChunk(chunk, true);
+    }
+
+    private void writeChunk(IChunk chunk, boolean synchronous) throws IOException {
         if (chunk.getGenerationState() != ChunkGenerationState.COMPLETE) return;
 
         LevelChunkMetaData persistedMetaData = null;
@@ -264,7 +281,7 @@ public final class LevelDBStorage {
             writeChunkActorData(writeBatch, chunk);
             persistedMetaData = prepareChunkMetaData(writeBatch, chunk);
             writeLevelChunkMetaDataDictionary(writeBatch);
-            writeBatch(writeBatch);
+            writeBatch(writeBatch, synchronous);
         }
 
         if (biomeStateVersion >= 0) {
@@ -483,8 +500,18 @@ public final class LevelDBStorage {
      * @param writeBatch batch to commit
      */
     public void writeBatch(WriteBatch writeBatch) {
+        writeBatch(writeBatch, false);
+    }
+
+    /**
+     * Commits a LevelDB batch, optionally forcing the database write to stable storage.
+     *
+     * @param writeBatch batch to commit
+     * @param synchronous whether the write must cross LevelDB's synchronous durability boundary
+     */
+    private void writeBatch(WriteBatch writeBatch, boolean synchronous) {
         WriteOptions writeOptions = new WriteOptions();
-        writeOptions.sync(false);
+        writeOptions.sync(synchronous);
         this.db.write(writeBatch, writeOptions);
     }
 
