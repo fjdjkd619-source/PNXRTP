@@ -9,14 +9,64 @@ import com.dfsek.terra.api.block.BlockType;
 import com.dfsek.terra.api.block.state.BlockState;
 import com.dfsek.terra.api.block.state.properties.Property;
 
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
-/** Terra state view over a canonical PNX state. Only exactly matching property schemas are exposed. */
+/** Terra state view over a canonical PNX state, including explicit property aliases. */
 public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlockState) implements BlockState {
     private static final BlockStatePropertyBridge BLOCK_ALIASES = BlockStatePropertyBridge.vanillaDefaults();
+
+    public PNXBlockStateDelegate {
+        Objects.requireNonNull(innerBlockState, "innerBlockState");
+        registerSchemaAliases(BLOCK_ALIASES.toTerraIdentifier(innerBlockState.getIdentifier()),
+                Registries.BLOCK.getBlockProperties(innerBlockState.getIdentifier()));
+    }
+
+    /** Register only semantic aliases whose target PNX schema proves the expected value domain. */
+    public static void registerSchemaAliases(String terraId, BlockProperties properties) {
+        Set<String> names = new HashSet<>();
+        Map<String, Set<String>> allowed = new HashMap<>();
+        for (BlockPropertyType<?> property : properties.getPropertyTypeSet()) {
+            names.add(property.getName());
+            Set<String> values = new HashSet<>();
+            for (Object value : property.getValidValues()) values.add(canonicalValue(value));
+            allowed.put(property.getName(), Set.copyOf(values));
+        }
+
+        if (!names.contains("axis") && names.contains("pillar_axis")
+                && allowed.getOrDefault("pillar_axis", Set.of()).containsAll(Set.of("x", "y", "z"))) {
+            for (String axis : Set.of("x", "y", "z")) {
+                BLOCK_ALIASES.mapPropertyValue(terraId, "axis", axis, "pillar_axis", axis);
+            }
+        }
+        if ((terraId.equals("minecraft:water") || terraId.equals("minecraft:lava"))
+                && !names.contains("level") && names.contains("liquid_depth")) {
+            Set<String> values = allowed.getOrDefault("liquid_depth", Set.of());
+            for (int level = 0; level <= 15; level++) {
+                String value = Integer.toString(level);
+                if (values.contains(value)) {
+                    BLOCK_ALIASES.mapPropertyValue(terraId, "level", value, "liquid_depth", value);
+                }
+            }
+        }
+        if (terraId.equals("minecraft:snow") && !names.contains("layers") && names.contains("height")) {
+            Set<String> values = allowed.getOrDefault("height", Set.of());
+            for (int layers = 1; layers <= 8; layers++) {
+                String target = Integer.toString(layers - 1);
+                if (values.contains(target)) {
+                    BLOCK_ALIASES.mapPropertyValue(terraId, "layers", Integer.toString(layers), "height", target);
+                }
+            }
+        }
+    }
+
     @Override
     public boolean matches(BlockState blockState) {
         return blockState instanceof PNXBlockStateDelegate other
@@ -31,17 +81,46 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
     @Override
     public <T extends Comparable<T>> T get(Property<T> property) {
         BlockPropertyType<T> pnxProperty = requireProperty(property);
-        return innerBlockState.getPropertyValue(pnxProperty);
+        @SuppressWarnings({"rawtypes", "unchecked"})
+        Object pnxValue = innerBlockState.getPropertyValue((BlockPropertyType) pnxProperty);
+        String pnxValueName = canonicalValue(pnxValue);
+        String terraBlock = BLOCK_ALIASES.toTerraIdentifier(innerBlockState.getIdentifier());
+        for (T terraValue : property.values()) {
+            Map.Entry<String, String> translated = BLOCK_ALIASES.toPnxProperty(
+                    terraBlock, property.getID(), canonicalValue(terraValue));
+            if (translated.getKey().equals(pnxProperty.getName())
+                    && translated.getValue().equals(pnxValueName)) {
+                return terraValue;
+            }
+        }
+        throw new IllegalStateException("PNX value " + pnxValueName + " cannot be represented by Terra property "
+                + property.getID() + " for " + terraBlock);
     }
 
     @Override
     public <T extends Comparable<T>> BlockState set(Property<T> property, T value) {
         BlockPropertyType<T> pnxProperty = requireProperty(property);
-        if (!pnxProperty.getValidValues().contains(value)) {
-            throw new IllegalArgumentException("Unsupported value " + value + " for PNX property " + pnxProperty.getName());
+        String terraBlock = BLOCK_ALIASES.toTerraIdentifier(innerBlockState.getIdentifier());
+        Map.Entry<String, String> translated = BLOCK_ALIASES.toPnxProperty(
+                terraBlock, property.getID(), canonicalValue(value));
+        if (!translated.getKey().equals(pnxProperty.getName())) {
+            throw new IllegalArgumentException("Terra property alias resolves to a different PNX property");
         }
+        Object pnxValue = null;
+        for (Object candidate : pnxProperty.getValidValues()) {
+            if (canonicalValue(candidate).equals(translated.getValue())) {
+                pnxValue = candidate;
+                break;
+            }
+        }
+        if (pnxValue == null) {
+            throw new IllegalArgumentException("Unsupported PNX property value " + translated.getValue());
+        }
+        @SuppressWarnings({"rawtypes", "unchecked"})
+        BlockPropertyType.BlockPropertyValue<?, ?, ?> propertyValue =
+                ((BlockPropertyType) pnxProperty).tryCreateValue(pnxValue);
         BlockProperties properties = Registries.BLOCK.getBlockProperties(innerBlockState.getIdentifier());
-        return new PNXBlockStateDelegate(innerBlockState.setPropertyValue(properties, pnxProperty, value));
+        return new PNXBlockStateDelegate(innerBlockState.setPropertyValue(properties, propertyValue));
     }
 
     private <T extends Comparable<T>> BlockPropertyType<T> requireProperty(Property<T> property) {
@@ -57,24 +136,35 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
     private <T extends Comparable<T>> BlockPropertyType<T> resolveProperty(Property<T> property) {
         Objects.requireNonNull(property, "property");
         BlockProperties properties = Registries.BLOCK.getBlockProperties(innerBlockState.getIdentifier());
-        if (properties == null) return null;
+        String terraBlock = BLOCK_ALIASES.toTerraIdentifier(innerBlockState.getIdentifier());
+        String pnxName = null;
+        Set<String> mappedValues = new HashSet<>();
+        for (T terraValue : property.values()) {
+            Map.Entry<String, String> translated = BLOCK_ALIASES.toPnxProperty(
+                    terraBlock, property.getID(), canonicalValue(terraValue));
+            if (pnxName == null) pnxName = translated.getKey();
+            else if (!pnxName.equals(translated.getKey())) return null;
+            if (!mappedValues.add(translated.getValue())) return null;
+        }
+        if (pnxName == null) return null;
+
         for (BlockPropertyType<?> candidate : properties.getPropertyTypeSet()) {
-            if (!candidate.getName().equals(property.getID())) continue;
-            Object defaultValue = candidate.getDefaultValue();
-            if (defaultValue == null || !property.getType().equals(defaultValue.getClass())) continue;
-            if (!new HashSet<>(candidate.getValidValues()).equals(new HashSet<>(property.values()))) continue;
-            return (BlockPropertyType<T>) candidate;
+            if (!candidate.getName().equals(pnxName)) continue;
+            Set<String> pnxValues = new HashSet<>();
+            for (Object value : candidate.getValidValues()) pnxValues.add(canonicalValue(value));
+            if (pnxValues.equals(mappedValues)) return (BlockPropertyType<T>) candidate;
         }
         return null;
+    }
+
+    private static String canonicalValue(Object value) {
+        if (value instanceof Enum<?> enumValue) return enumValue.name().toLowerCase(Locale.ROOT);
+        return String.valueOf(value).toLowerCase(Locale.ROOT);
     }
 
     @Override
     public BlockType getBlockType() {
         BlockProperties properties = Registries.BLOCK.getBlockProperties(innerBlockState.getIdentifier());
-        if (properties == null) {
-            throw new IllegalStateException("PNX block properties are not registered for "
-                    + innerBlockState.getIdentifier());
-        }
         return new PNXBlockType(properties.getDefaultState());
     }
 
@@ -82,20 +172,18 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
     public String getAsString(boolean properties) {
         String name = BLOCK_ALIASES.toTerraIdentifier(innerBlockState.getIdentifier());
         if (!properties || innerBlockState.getBlockPropertyValues().isEmpty()) return name;
-        List<String> encoded = innerBlockState.getBlockPropertyValues().stream()
+        List<String> encoded = new ArrayList<>();
+        innerBlockState.getBlockPropertyValues().stream()
                 .sorted(Comparator.comparing(value -> value.getPropertyType().getName()))
-                .map(value -> {
-                    Object raw = value.getValue();
-                    String valueName = raw instanceof Enum<?> enumValue
-                            ? enumValue.name().toLowerCase(java.util.Locale.ROOT)
-                            : String.valueOf(raw).toLowerCase(java.util.Locale.ROOT);
-                    return BLOCK_ALIASES.toTerraProperty(
+                .forEach(value -> {
+                    String valueName = canonicalValue(value.getValue());
+                    Map.Entry<String, String> terraProperty = BLOCK_ALIASES.toTerraProperty(
                             innerBlockState.getIdentifier(), value.getPropertyType().getName(), valueName);
-                })
-                .filter(Objects::nonNull)
-                .map(terraProperty -> terraProperty.getKey() + "=" + terraProperty.getValue())
-                .toList();
-        return name + "[" + String.join(",", encoded) + "]";
+                    if (terraProperty != null) {
+                        encoded.add(terraProperty.getKey() + "=" + terraProperty.getValue());
+                    }
+                });
+        return encoded.isEmpty() ? name : name + "[" + String.join(",", encoded) + "]";
     }
 
     @Override
