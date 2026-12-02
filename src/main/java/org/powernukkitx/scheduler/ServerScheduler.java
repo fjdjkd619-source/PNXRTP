@@ -412,7 +412,9 @@ public class ServerScheduler {
             }
         }
         this.taskMap.clear();
+        this.pending.clear();
         this.queueMap.clear();
+        this.deferredAsyncTaskIds.clear();
         this.currentTaskId.set(0);
     }
 
@@ -493,7 +495,8 @@ public class ServerScheduler {
                             // Keep the original handler in the scheduler's existing pending/timing queues.
                             // Retry on the next heartbeat instead of running plugin code
                             // on the tick thread or dropping a one-shot task.
-                            taskHandler.setNextRunTick(currentTick + 1);
+                            int retryTick = currentTick + (taskHandler.isRepeating() ? taskHandler.getPeriod() : 1);
+                            taskHandler.setNextRunTick(retryTick);
                             pending.offer(taskHandler);
                             if (deferredAsyncTaskIds.add(taskHandler.getTaskId())) {
                                 log.warn("Deferring asynchronous task {} because the worker queue is saturated",
