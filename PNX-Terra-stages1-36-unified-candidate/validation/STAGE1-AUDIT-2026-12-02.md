@@ -121,6 +121,14 @@ The log shows the Core `:test` task progressing to 1,420 completed tests, but th
 | Live server startup and generation | NOT VERIFIED |
 | Installed server Core binary provenance | NOT VERIFIED |
 
+## Additional WAL / Stage 51 source audit
+
+- The candidate contains `JournalEventSpool`, `JournalShardedIndex`, and `JournalEventExternalCompactor`; `PlacementJournal` constructs and uses these components for event history, derived placement indexes, and external compaction.
+- The separate Stage 51 design document still labels Stage 51 as **design specification; implementation and runtime certification are NOT complete**.
+- The current `PlacementJournal` still has hard per-journal ceilings: 25,000 placements, 64 MiB retained placement payload, 100,000 anchors, 100,000 applied chunks, 100,000 entity UUID owners, 250,000 target-index entries, 450,000 retained events, and 32 MiB retained identity bytes. The disk-backed index therefore does not yet establish effectively endless-world retention.
+- The journal rebuilds its derived index directory from the authoritative checkpoint/WAL during open. Startup rebuild time, disk growth, concurrent access, disk-full handling, and bounded heap under large histories have not been runtime-certified.
+- Relevant candidate regression tests exist, including `JournalShardedIndexTest`, `PlacementJournalCompactionTest`, and `PlacementJournalRetentionLimitTest`; the current compatibility workflow does not compile/run the candidate test tree.
+
 ## Remaining Stage 1 work
 
 1. Finish a source/API inventory of every adapter boundary against the exact standalone Core and Terra 6.6.1 contracts, including block states, items, biomes, BlockEntities, entities, chunks, generation lifecycle, shutdown, and persistence.
