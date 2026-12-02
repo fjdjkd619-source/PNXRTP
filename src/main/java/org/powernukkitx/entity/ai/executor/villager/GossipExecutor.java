@@ -43,9 +43,10 @@ public class GossipExecutor implements EntityControl, IBehaviorExecutor {
                             if (!isShareableFood(item)) continue;
                             int halfCount = item.getCount() / 2;
                             if (halfCount <= 0) continue;
-                            Item toDrop = createSharedStack(item, halfCount);
-                            if (toDrop.getCount() <= 0) continue;
-                            item.setCount(item.getCount() - halfCount);
+                            int shareCount = getShareCount(item, halfCount);
+                            if (shareCount <= 0) continue;
+                            Item toDrop = createSharedStack(item, shareCount);
+                            item.setCount(item.getCount() - shareCount);
                             villager.getInventory().setItem(i, item);
                             villager.getLevel().dropItem(villager.getPosition().add(0, villager.getEyeHeight(), 0), toDrop, new Vector3(entity1.x - entity.x, entity1.y - entity.y, entity1.z - entity.z).normalize().multiply(0.4));
                         }
@@ -65,6 +66,10 @@ public class GossipExecutor implements EntityControl, IBehaviorExecutor {
         String id = item.getId();
         return id.equals(Item.BREAD) || id.equals(Item.CARROT) || id.equals(Item.POTATO)
                 || id.equals(Block.BEETROOT) || id.equals(Block.WHEAT);
+    }
+
+    static int getShareCount(Item item, int requestedCount) {
+        return item.getId().equals(Block.WHEAT) ? requestedCount / 3 * 3 : requestedCount;
     }
 
     static Item createSharedStack(Item item, int count) {
