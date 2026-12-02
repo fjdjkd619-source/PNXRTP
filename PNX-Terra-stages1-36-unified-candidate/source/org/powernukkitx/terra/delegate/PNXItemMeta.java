@@ -24,10 +24,8 @@ public class PNXItemMeta implements ItemMeta {
             throw new IllegalArgumentException("Enchantment level must be positive");
         }
         delegate.innerEnchantment().setLevel(level, false);
-        if (!innerItem.canAddEnchantment(delegate.innerEnchantment())) {
-            throw new IllegalArgumentException("PNX item rejects enchantment " + delegate.getID()
-                    + " at level " + level);
-        }
+        // Terra metadata writes are serialization, not an anvil/gameplay action.
+        // Preserve valid registered enchantments on books and generated loot as well.
         innerItem.addEnchantment(delegate.innerEnchantment());
     }
 
