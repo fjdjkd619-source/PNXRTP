@@ -14,6 +14,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.Objects;
 
 /**
  * Keeps the movement direction of an entity in sync with its pathfinder, by submitting pathfinding tasks
@@ -79,6 +80,12 @@ public class RouteUpdater {
             clearMoveDirection(entity);
             return;
         }
+        if (routeFindingTask != null && routeFindingTask.getFinished()
+                && !routeFindingTask.getSuccessful()) {
+            // Force a retry on the next route-update cycle after an exceptional/interrupted search.
+            routeFindingTask = null;
+            blockChangeCache = Long.MIN_VALUE;
+        }
         //when the update cycle is reached, start recalculating the new path
         if (forceUpdate || (reachUpdateCycle && shouldUpdateRoute(entity))) {
             submitRouteFinding(entity, target);
@@ -92,10 +99,14 @@ public class RouteUpdater {
                 return;
             }
         }
-        if (entity.isShouldUpdateMoveDirection() && routeFinder.hasNext()) {
-            //if there is a new movement direction, update it
-            updateMoveDirection(entity);
-            entity.setShouldUpdateMoveDirection(false);
+        if (entity.isShouldUpdateMoveDirection()) {
+            synchronized (routeFinder) {
+                if (routeFinder.hasNext()) {
+                    //if there is a new movement direction, update it
+                    updateMoveDirection(entity);
+                    entity.setShouldUpdateMoveDirection(false);
+                }
+            }
         }
     }
 
@@ -108,11 +119,19 @@ public class RouteUpdater {
         if (routeFindingTask != null && !routeFindingTask.getFinished() && !timedOut) return;
         if (timedOut) routeFindingTask.cancel(true);
         routeFindingTask = new RouteFindingManager.RouteFindingTask(routeFinder, task -> {
-            updateMoveDirection(entity);
-            entity.setShouldUpdateMoveDirection(false);
-            setForceUpdate(false);
-            //write the section change record
-            cacheSectionBlockChange(entity.level, calPassByChunkSections(routeFinder.getRoute().stream().map(Node::getVector3).toList(), entity.level));
+            // The target may have been cleared or replaced while this asynchronous search was running.
+            if (routeFindingTask != task || !entity.isAlive()
+                    || !Objects.equals(entity.getMoveTarget(), target)) {
+                return;
+            }
+            synchronized (routeFinder) {
+                updateMoveDirection(entity);
+                entity.setShouldUpdateMoveDirection(false);
+                setForceUpdate(false);
+                //write the section change record
+                cacheSectionBlockChange(entity.level,
+                        calPassByChunkSections(routeFinder.getRoute().stream().map(Node::getVector3).toList(), entity.level));
+            }
         });
         //clone to prevent potential modification by the pathfinder
         RouteFindingManager.getInstance().submit(routeFindingTask.setStart(entity.clone()).setTarget(target));
