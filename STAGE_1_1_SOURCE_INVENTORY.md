@@ -39,7 +39,7 @@ GitHub recursive tree for HEAD `0bf1e95...` returned **6,050 tree entries** (not
 | Root PNX source tree under `src/` | 5,090 | 5,046 Java files plus resources/data |
 | PNX main Java | 4,757 | `src/main/java/org/powernukkitx` |
 | PNX test Java | 273 | `src/test/java/org/powernukkitx` |
-| PNX JMH benchmarks | 18 | `src/test/java/jmh` |
+| PNX JMH benchmarks | 16 | `src/test/java/jmh` |
 | Terra/adapter integration candidate | 357 | Overlay, tests, patches, scripts, pack, validation, history |
 | Candidate Java sources/tests | 108 | Includes 31 Java files under candidate `tests/` |
 | Candidate active patch directory | 41 | `.patch` files under candidate `patches/` |
