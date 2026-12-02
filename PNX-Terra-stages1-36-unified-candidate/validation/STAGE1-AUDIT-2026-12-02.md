@@ -159,3 +159,40 @@ The log shows the Core `:test` task progressing to 1,420 completed tests, but th
 5. Produce the final Stage 1 blocker register and freeze the baseline before starting Stage 2.
 
 **No implementation fixes were made as part of this audit report. Do not deploy this candidate.**
+
+
+## Stage 1 audit continuation — current branch HEAD
+
+Audit continuation was performed against branch HEAD `6ac13a78c6c23859ae513fe3d9401fa26d4c821e`. A GitHub compare from the previously audited source HEAD `f75d7e72fbcc4dd33e16f67355b75363b67bacef` to this HEAD reports four commits ahead, zero behind, with exactly one changed path: this audit report. Therefore the source tree and failed CI evidence described above remain applicable; the intervening commits did not alter implementation sources.
+
+### Expanded API-boundary inventory
+
+- **Block states:** `PNXBlockStateDelegate` resolves Terra properties only when property name, Java value class, and the complete allowed-value set exactly match the PNX property schema. Unsupported/mismatched properties fail rather than being coerced. `getBlockType()` constructs the missing `PNXBlockType`, one of the compile blockers. The canonical block-state codec uses namespaced identifiers and named property values and rejects unknown identifiers, schema drift, duplicate properties, and trailing bytes.
+- **Items/inventories:** `PNXStagedInventory` snapshots PNX inventory contents and serializes non-empty slots to NBT. Its Terra `getItem()` path constructs missing `PNXItemStack`; this prevents compilation and means inventory/loot round-trip is not currently usable. No safe item-stack delegate implementation is present in the candidate source tree.
+- **Biomes:** `TerraGenerator` obtains a Terra biome platform handle and casts it directly to `Integer` for PNX biome assignment. No registry-backed Terra-to-PNX biome delegate/bootstrap is present in this candidate. This is an unverified and potentially invalid type/identity assumption, not a proven biome mapping.
+- **Entities:** `PNXEntityType` is only an identifier wrapper. `PNXStagedEntityDelegate` records a placement-local spawn intent and prevents publication before commit; however, the `PNXProtoWorld.spawnEntity()` implementation still calls ordinary live `Entity.createEntity(...)` and returns missing `PNXEntity`. This is both a compile blocker and a transactional-path conflict. The durable applier uses `Entity.createEntityForGeneration()`, requires an empty payload, stages entities for save, and activates only after durable save. The ProtoWorld route must be reconciled with that path before entity support can be accepted.
+- **BlockEntities:** staged support is specialized for signs, containers, and mob spawners. Sign handling writes front-side text and creates an empty back-side record; container support depends on the missing item wrapper; spawner identifiers must resolve through the PNX entity registry. The generic staged base rejects physics updates and non-empty generic state schemas. The live `PNXBlockEntityDelegate` rejects all updates, and `PNXProtoWorld.getBlockEntity()` returns null, so this is not broad Terra BlockEntity compatibility. The durable NBT codec is bounded to 1 MiB and validates identity, coordinates, and an intent hash.
+- **Chunks and writes:** `PNXChunkDelegate` routes mutations through `ServerWorld` so placement guards and journal projection are not bypassed. `PNXProtoChunk` writes directly to the target `IChunk` and applies explicit water-layer preservation; its use must remain confined to the terrain/proto-chunk phase and not become an alternate structure-placement write path. `PNXServerWorld.apply()` rejects cross-chunk writes in its local block manager, leaving cross-chunk writes to the journal/finalization pipeline.
+- **Lifecycle/persistence:** `PnxGenerationJournalRuntime` is opened per level/world key, registers a Level lifecycle close hook, owns pending finalizations, and coordinates durable target persistence with shutdown. This establishes source-level intent only; the journal ceilings and lack of large-history/disk-failure runtime evidence remain release blockers described above.
+- **Bootstrap/registry:** the Core generator registry exposes a public registration method but initializes only the five built-in generators. The Terra adapter source calls `PNXPlatform` during ConfigPack lookup, but the candidate has no `PNXPlatform` implementation, no Terra plugin bootstrap class, and no Terra plugin descriptor. The unrelated `PNXRTP/src/main/resources/plugin.yml` describes the random-teleport plugin and is not a Terra bootstrap descriptor.
+
+### Additional baseline observations
+
+- The exact latest branch HEAD was confirmed as `6ac13a78c6c23859ae513fe3d9401fa26d4c821e`.
+- The latest Actions run returned for this branch remains run `46915320442`, on source HEAD `f75d7e7...`, conclusion FAILURE. There is no Actions run for HEAD `6ac13a7...` in the retrieved branch run history.
+- The job log confirms `BUILD FAILED` after five unresolved-symbol errors and 13 warnings. It does not provide a successful full build or a final all-tests-passed result.
+- The root Gradle build targets Java 25. The historical R16 packaging workflow targets Java 21, but that workflow explicitly checks out R16 and pinned upstream repositories; it is not the active standalone-integration workflow and cannot certify this branch.
+- The current source `.gitignore` still lacks an `.env` ignore rule. No source fix was made during this audit continuation.
+
+## Stage 1 acceptance decision
+
+**Stage 1 remains IN PROGRESS and is not accepted. Stage 2 must not start.**
+
+Outstanding acceptance items:
+1. Reconcile and inventory all remaining Terra API methods against the exact Terra 6.6.1 artifact/API, including biome and item registry semantics and every BlockEntity type required by the migrated ConfigPack.
+2. Obtain verifiable provenance for the exact Core JAR installed on the target server (version/commit and SHA-256 or equivalent build metadata). GitHub repository contents cannot establish which binary is currently installed on the user's server.
+3. Establish a reproducible current-HEAD CI baseline and resolve the existing compile failure before freezing the source baseline.
+4. Restore the missing `.env` ignore rule as a repository hygiene action, then verify the resulting diff.
+5. Freeze the completed blocker register and baseline evidence.
+
+No adapter/Core implementation changes were made in this continuation. Do not deploy the candidate.
