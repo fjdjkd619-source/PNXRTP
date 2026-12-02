@@ -486,8 +486,13 @@ public class ServerScheduler {
                 }
             }
         } else { // Normal server tick
-            for (int i = this.currentTick + 1; i <= currentTick; i++) {
-                runTasks(currentTick);
+            // Use an equality-terminated loop so the tick counter may wrap from
+            // Integer.MAX_VALUE to Integer.MIN_VALUE without skipping due tasks.
+            for (int tick = this.currentTick + 1; ; tick++) {
+                runTasks(tick);
+                if (tick == currentTick) {
+                    break;
+                }
             }
         }
         this.currentTick = currentTick;
