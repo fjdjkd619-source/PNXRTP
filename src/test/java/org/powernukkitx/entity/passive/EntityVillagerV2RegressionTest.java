@@ -41,7 +41,7 @@ class EntityVillagerV2RegressionTest {
             assertFalse(original.getRecipes().isEmpty());
 
             original.saveNBT();
-            CompoundTag saved = original.getNbt().copy();
+            CompoundTag saved = original.copyNBTForNewActor();
             restored = (EntityVillagerV2) Entity.createEntity(
                     original.getIdentifier(), original.getChunk(), saved);
             assertNotNull(restored);
