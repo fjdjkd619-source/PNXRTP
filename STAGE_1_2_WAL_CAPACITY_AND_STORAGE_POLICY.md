@@ -218,3 +218,31 @@ Required correction: maintain a running encoded-byte counter and reject before e
 - [ ] Add tests for index-root disk quota preflight and journal reopen after quota exhaustion.
 - [ ] Add a bounded rebuild benchmark that counts shard publications, bytes rewritten and fsyncs.
 - [ ] Add a multi-journal resource-budget test once the process-wide admission policy is implemented.
+
+
+## 9. Checkpoint-size upper-bound derivation
+
+A conservative source-derived upper bound can be established for a valid current PlacementJournal retained history:
+
+- Total retained placement event encoding is bounded by MAX_RETAINED_PLACEMENT_BYTES = 64 MiB. The checkpoint placement encoding omits the WAL-only version byte, so using the WAL aggregate as the bound is conservative.
+- Every non-placement event is at most 345 bytes under the current format and validation:
+  - event type: 1 byte;
+  - sequence: 8 bytes;
+  - world-key length: 4 bytes;
+  - world key: at most 256 UTF-8 bytes;
+  - chunk coordinates: 8 bytes;
+  - applied digest length: 4 bytes and digest: 64 ASCII bytes.
+  Anchor events are smaller; the applied-chunk event is the largest non-placement event.
+- The retained event count is capped at 450,000. This is intentionally conservative because the placement aggregate is added separately even though placement events also consume the event count.
+- Checkpoint payload prefix is 12 bytes (watermark + event count).
+
+Conservative maximum:
+64 MiB + (450,000 × 345 bytes) + 12 bytes = 222,358,876 bytes ≈ 212.06 MiB.
+
+The configured checkpoint payload ceiling is 256 MiB, leaving approximately 43.94 MiB of headroom under this source-derived bound. The complete checkpoint file adds a 12-byte header and 32-byte SHA-256 trailer, which does not materially change the result. Thus, for valid events accepted by the current PlacementJournal limits and format, the 256 MiB checkpoint ceiling is not expected to be the first capacity limit.
+
+This is a static derivation, not a generated maximum-size fixture. It depends on the current 256-byte world-key validation, fixed 64-character applied digest validation, 64 MiB aggregate placement payload cap and 450,000 retained-event cap remaining in force. Any future event type or larger identity/digest field must update this proof and the test suite.
+
+The spool record framing adds 8 bytes per event (length + CRC), so its corresponding conservative size bound is approximately 215.5 MiB, far below its 16 GiB configured per-spool ceiling. The 5,000,000 event limits in spool/compactor/checkpoint are also looser than PlacementJournal's 450,000 retained-event ceiling for the current journal path. These loose component limits should be documented as internal defensive limits, not interpreted as actual journal capacity.
+
+**Checklist update:** the source-derived checkpoint payload bound is now addressed by static arithmetic. A max-bound fixture/test remains desirable to guard against future format drift.
