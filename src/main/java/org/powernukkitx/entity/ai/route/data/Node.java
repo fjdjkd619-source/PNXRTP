@@ -33,17 +33,13 @@ public final class Node implements Comparable<Node> {
     @Override
     public int compareTo(@NotNull Node o) {
         Objects.requireNonNull(o);
-        if (this.getF() != o.getF()) {
-            return this.getF() - o.getF();
+        int byTotalCost = Integer.compare(this.getF(), o.getF());
+        if (byTotalCost != 0) {
+            return byTotalCost;
         }
-        double breaking;
-        if ((breaking = this.getG() + (this.getH() * 0.1) - (o.getG() + (this.getH() * 0.1))) > 0) {
-            return 1;
-        } else if (breaking < 0) {
-            return -1;
-        } else {
-            return 0;
-        }
+        double thisTieBreakCost = this.getG() + (this.getH() * 0.1);
+        double otherTieBreakCost = o.getG() + (o.getH() * 0.1);
+        return Double.compare(thisTieBreakCost, otherTieBreakCost);
     }
 
     @Override
