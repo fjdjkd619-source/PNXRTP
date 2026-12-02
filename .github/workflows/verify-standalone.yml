@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: pnx-core-verify-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,5 +28,27 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "9.9.3"
+      - name: Configure Maven Central mirror
+        shell: bash
+        run: |
+          cat > /tmp/pnx-maven-mirror.init.gradle <<'EOF'
+          settingsEvaluated { settings ->
+              settings.pluginManagement.repositories.clear()
+              settings.pluginManagement.repositories.maven {
+                  url = uri('https://maven-central.storage-download.googleapis.com/maven2/')
+              }
+              settings.pluginManagement.repositories.gradlePluginPortal()
+          }
+          allprojects {
+              repositories {
+                  maven { url = uri('https://maven-central.storage-download.googleapis.com/maven2/') }
+              }
+              buildscript {
+                  repositories {
+                      maven { url = uri('https://maven-central.storage-download.googleapis.com/maven2/') }
+                  }
+              }
+          }
+          EOF
       - name: Build and run test suite
-        run: gradle clean build --no-daemon --stacktrace
+        run: gradle clean build --no-daemon --stacktrace --init-script /tmp/pnx-maven-mirror.init.gradle
