@@ -177,6 +177,23 @@ elif new not in content:
     raise SystemExit("Expected PNX compileOnly dependency not found; refusing unsafe rewrite")
 path.write_text(content)
 PY
+python3 - "$ADAPTER_BUILD" <<'PY'
+import pathlib, sys
+path = pathlib.Path(sys.argv[1])
+content = path.read_text()
+marker = "java.targetCompatibility = JavaVersion.VERSION_21\n"
+setting = '\nlombok {\n    version = "1.18.48"\n}\n'
+if setting.strip() in content:
+    print("Adapter Lombok version already pinned to 1.18.48")
+elif "lombok {" in content:
+    raise SystemExit("Unexpected existing Lombok extension; refusing ambiguous rewrite")
+elif content.count(marker) == 1:
+    content = content.replace(marker, marker + setting, 1)
+    path.write_text(content)
+    print("Pinned adapter Lombok annotation processor to 1.18.48 for Java 25")
+else:
+    raise SystemExit("Could not locate unique Java targetCompatibility anchor for Lombok configuration")
+PY
 
 echo "[BUILD] PNX-Terra adapter against standalone Core JAR"
 run_gradle_retry "$ADAPTER" adapter "$PNX/gradlew" --no-daemon --build-cache --parallel --max-workers=2 -p "$ADAPTER" assemble shadowJar -PpnxJar="$PNX_BUILT_JAR" --stacktrace
