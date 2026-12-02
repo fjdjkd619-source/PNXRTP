@@ -29,6 +29,7 @@ done
 # Never build an adapter with the checked-in deny-all placeholder catalog.
 # CI must first migrate the pinned ConfigPack, audit its full inventory and
 # generate this catalog from the exact post-overlay TerraScript sources.
+echo "[PNX-Terra] Stage 48 catalog preflight: start"
 python3 - "$ROOT/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java" <<'PY'
 from pathlib import Path
 import re
@@ -65,10 +66,13 @@ if len(entries) < 228:
 print(f"[PNX-Terra] Generated Origen catalog preflight passed: {len(entries)} profiles")
 PY
 
+echo "[PNX-Terra] Applying Stages 1–47: start"
 bash "$ROOT/apply-stages1-47.sh" "$@"
+echo "[PNX-Terra] Applying Stages 1–47: complete"
 
 # Register a Level.close() bridge so world unload and server shutdown drain
 # world-scoped persistence owners before the Level provider is released.
+echo "[PNX-Terra] Installing Stage 48 Core lifecycle and default-world integration"
 install -D "$ROOT/source/org/powernukkitx/level/LevelLifecycleHooks.java" \
   "$PNX/src/main/java/org/powernukkitx/level/LevelLifecycleHooks.java"
 python3 - "$PNX/src/main/java/org/powernukkitx/level/Level.java" <<'PY'
@@ -216,3 +220,5 @@ git -C "$PNX" diff --check
 git -C "$ADAPTER" diff --check
 
 echo "Stages 1–48 source overlays applied. Unknown structures are deny-all; full manifest certification remains open."
+
+echo "[PNX-Terra] Stage 1–48 source overlay complete"
