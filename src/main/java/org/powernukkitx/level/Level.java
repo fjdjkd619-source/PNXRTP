@@ -387,6 +387,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     private final Long2ObjectNonBlockingMap<Entity> entities = new Long2ObjectNonBlockingMap<>();
     /** Chunk loads started by {@link #getChunkAsync(int, int, boolean)} that have not finished yet. */
     private final Long2ObjectNonBlockingMap<CompletableFuture<IChunk>> pendingChunkLoads = new Long2ObjectNonBlockingMap<>();
+    /** Tracks storage operations that must finish before this level's provider can be closed. */
+    private final ChunkIoTaskTracker chunkIoTaskTracker = new ChunkIoTaskTracker();
     @NonComputationAtomic
     private final Long2ObjectNonBlockingMap<Entity> entitiesByUniqueId = new Long2ObjectNonBlockingMap<>();
     private final ConcurrentHashMap<Long, ConcurrentLinkedQueue<PendingActorLink>> pendingActorLinks = new ConcurrentHashMap<>();
@@ -1077,6 +1079,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
     public void close() {
         this.closing.set(true);
+        this.chunkIoTaskTracker.stopAccepting();
 
         if (isThreadRunning()) {
             this.baseTickGameLoop.stop();
@@ -1100,21 +1103,35 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     }
 
     private void remove() {
+        this.closing.set(true);
+        this.chunkIoTaskTracker.stopAccepting();
         this.subTickGameLoop.stop();
         this.scheduler.cancelAllTasks();
         this.scheduler.mainThreadHeartbeat(this.getTick() + 10000);
         this.server.getLevels().remove(this.levelId);
         LevelProvider levelProvider = this.provider.get();
+        this.scheduler.close();
+        if (this.scheduler.hasPendingAsyncTasks()) {
+            // Work that outlived the drain timeout may still read the provider, so it stays open
+            log.error("Level {} keeps its provider open, asynchronous scheduler work is still running", getName());
+            return;
+        }
+        try {
+            if (!this.chunkIoTaskTracker.awaitDrained(30, TimeUnit.SECONDS)) {
+                log.error("Level {} keeps its provider open, {} chunk I/O operations are still running",
+                        getName(), this.chunkIoTaskTracker.getInFlightCount());
+                return;
+            }
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+            log.error("Level {} keeps its provider open because waiting for chunk I/O was interrupted", getName());
+            return;
+        }
+        // Save only after all level-scoped storage reads have stopped.
         if (levelProvider != null && this.getAutoSave()) {
             this.save(true);
         }
-        this.scheduler.close();
         if (levelProvider != null) {
-            if (this.scheduler.hasPendingAsyncTasks()) {
-                // Work that outlived the drain timeout may still read the provider, so it stays open
-                log.error("Level {} keeps its provider open, asynchronous work is still running", getName());
-                return;
-            }
             levelProvider.close();
         }
         this.provider.set(null);
@@ -6777,6 +6794,9 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
 
     public CompletableFuture<IChunk> getChunkAsync(int chunkX, int chunkZ, boolean create) {
+        if (this.closing.get()) {
+            return CompletableFuture.failedFuture(new RejectedExecutionException("Level is closing"));
+        }
         long index = Level.chunkHash(chunkX, chunkZ);
         LevelProvider levelProvider = this.provider.get();
         if (levelProvider != null) {
@@ -6791,8 +6811,19 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             }
         }
         if (create) {
-            return CompletableFuture.supplyAsync(() -> this.loadChunkOffThread(index, chunkX, chunkZ, true),
-                this.server.getChunkIoExecutor());
+            final CompletableFuture<IChunk> load = new CompletableFuture<>();
+            try {
+                this.chunkIoTaskTracker.submit(this.server.getChunkIoExecutor(), () -> {
+                    try {
+                        load.complete(this.loadChunkOffThread(index, chunkX, chunkZ, true));
+                    } catch (Throwable throwable) {
+                        load.completeExceptionally(throwable);
+                    }
+                });
+            } catch (RejectedExecutionException exception) {
+                load.completeExceptionally(exception);
+            }
+            return load.copy();
         }
 
         // Every requester of a chunk shares one load, so players joining around the same spot do not
@@ -6807,18 +6838,18 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             return existing.copy();
         }
         try {
-            this.server.getChunkIoExecutor().execute(() -> {
+            this.chunkIoTaskTracker.submit(this.server.getChunkIoExecutor(), () -> {
                 try {
                     load.complete(this.loadChunkOffThread(index, chunkX, chunkZ, false));
-                } catch (Throwable t) {
-                    load.completeExceptionally(t);
+                } catch (Throwable throwable) {
+                    load.completeExceptionally(throwable);
                 } finally {
                     this.pendingChunkLoads.remove(index, load);
                 }
             });
-        } catch (RejectedExecutionException e) {
+        } catch (RejectedExecutionException exception) {
             this.pendingChunkLoads.remove(index, load);
-            load.completeExceptionally(e);
+            load.completeExceptionally(exception);
         }
         return load.copy();
     }
