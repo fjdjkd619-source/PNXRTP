@@ -1079,6 +1079,10 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
     public void close() {
         this.closing.set(true);
+        // Drain world-scoped integrations (for example Terra WAL/checkpoint owners)
+        // while the provider and scheduler are still available. A failed hook aborts
+        // close before storage resources are released, allowing an explicit retry.
+        LevelLifecycleHooks.fire(this);
         this.chunkIoTaskTracker.stopAccepting();
 
         if (isThreadRunning()) {
