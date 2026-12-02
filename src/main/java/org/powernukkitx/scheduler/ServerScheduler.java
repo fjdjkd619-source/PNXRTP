@@ -488,10 +488,12 @@ public class ServerScheduler {
         } else { // Normal server tick
             // Use an equality-terminated loop so the tick counter may wrap from
             // Integer.MAX_VALUE to Integer.MIN_VALUE without skipping due tasks.
-            for (int tick = this.currentTick + 1; ; tick++) {
-                runTasks(tick);
-                if (tick == currentTick) {
-                    break;
+            if (this.currentTick != currentTick) {
+                for (int tick = this.currentTick + 1; ; tick++) {
+                    runTasks(tick);
+                    if (tick == currentTick) {
+                        break;
+                    }
                 }
             }
         }
