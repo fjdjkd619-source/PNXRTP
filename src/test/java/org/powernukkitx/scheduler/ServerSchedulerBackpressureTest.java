@@ -221,7 +221,16 @@ class ServerSchedulerBackpressureTest {
                 }
             };
             TaskHandler handler = scheduler.scheduleDelayedTask(task, 100);
-            Runnable cancel = () -> {
+            Runnable directCancel = () -> {
+                ready.countDown();
+                try {
+                    start.await();
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                }
+                handler.cancel();
+            };
+            Runnable schedulerCancel = () -> {
                 ready.countDown();
                 try {
                     start.await();
@@ -230,8 +239,8 @@ class ServerSchedulerBackpressureTest {
                 }
                 scheduler.cancelTask(handler.getTaskId());
             };
-            Thread first = new Thread(cancel);
-            Thread second = new Thread(cancel);
+            Thread first = new Thread(directCancel);
+            Thread second = new Thread(schedulerCancel);
             first.start();
             second.start();
             assertTrue(ready.await(5, TimeUnit.SECONDS));
