@@ -241,3 +241,16 @@
 - **Результат:** mini-stage 1.2 остаётся IN PROGRESS. Новые пункты добавлены в follow-up checklist. Mini-stage 1.3 не начата.
 - **Commit SHA:** report update — 673623de5e51a4a847cafa357a9c112771a33e6e; ledger commit будет зафиксирован следующим коммитом.
 - **Дальнейшее действие:** завершить трассировку всех post-WAL write paths, вывести безопасные верхние границы checkpoint/scratch, определить минимальные корректировки политики и критерии измерения; не переходить к коду до закрытия mini-stage 1.2.
+
+
+### 2026-12-03 — LOG-0005 — Checkpoint and spool capacity upper-bound derivation
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** AUDIT | DOCS.
+- **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md; PROJECT_EXECUTION_LEDGER_10_STAGES.md.
+- **Что выяснено:** для действующего формата вычислена консервативная верхняя граница checkpoint payload: aggregate placement payload 64 MiB + 450,000 × 345 bytes для максимально крупных non-placement событий + 12 bytes префикса = 222,358,876 bytes ≈ 212.06 MiB. Лимит checkpoint — 256 MiB, расчётный запас ≈43.94 MiB. Файловые header и SHA-256 trailer добавляют 44 bytes. Поскольку placement события также входят в event count, отдельное сложение 64 MiB с 450,000 non-placement events намеренно завышает оценку.
+- **Дополнительно:** spool framing добавляет 8 bytes/event, поэтому соответствующая верхняя оценка spool ≈215.5 MiB против настроенного лимита 16 GiB. Лимиты 5,000,000 events в spool/compactor/checkpoint слабее внешнего лимита PlacementJournal 450,000 events. Это внутренние защитные лимиты, не фактическая пропускная способность журнала.
+- **Основание:** JournalCheckpoint.writeEvent() serializes event type/sequence/world key/coordinates/digest; world key ограничен 256 UTF-8 bytes, applied digest проверяется как 64 hex chars; retained placement payload ограничен 64 MiB; PlacementJournal history ограничена 450,000 events. Расчёт зафиксирован в разделе 9 отчёта.
+- **Проверки:** арифметика верхней границы перепроверена; source-derived static bound, не runtime fixture и не TESTS PASSED. Рабочая ветка перед записью была 1dcd7a34a234f0726011d91d2df56ec6aaa6ac10; pnx-core-standalone и R16 повторно проверены и не менялись.
+- **Результат:** один follow-up пункт mini-stage 1.2 закрыт статическим доказательством; сама mini-stage остаётся IN PROGRESS из-за shard preflight/allocation, global resource budget, rebuild/heap/disk measurement и fault-injection gaps.
+- **Commit SHA:** report update — 26d6d4ae48cfae5f5e1e3255522ea03565e1c49a; ledger commit будет зафиксирован следующим коммитом.
+- **Дальнейшее действие:** проверить допустимые размеры/числа identity keys против фактических index projections, затем определить проверяемые target-host budgets и измерения. Не переходить к mini-stage 1.3.
