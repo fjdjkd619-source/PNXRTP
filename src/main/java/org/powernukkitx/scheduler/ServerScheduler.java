@@ -488,7 +488,7 @@ public class ServerScheduler {
                     continue;
                 } else if (taskHandler.isAsynchronous()) {
                     try {
-                        executeAsync(taskHandler.getTask());
+                        executeAsync(() -> taskHandler.run(currentTick));
                         deferredAsyncTaskIds.remove(taskHandler.getTaskId());
                     } catch (RejectedExecutionException rejected) {
                         if (!closed && !asyncPool.isShutdown()) {
