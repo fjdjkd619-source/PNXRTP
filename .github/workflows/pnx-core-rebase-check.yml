@@ -52,22 +52,30 @@ jobs:
           # The standalone Core has a ChunkGenerationManager/ChunkGenerationTask
           # pipeline. Legacy Stage 7 and Stage 18 generator/Level patches target the
           # retired queue implementation and are intentionally replaced by Stage 51.
-          patches=(
+          patches_before=(
             "11-standalone-core-durable-chunk-write.patch"
             "35-pnx-entity-rollback-api.patch"
-            "36-standalone-core-deferred-entity-api.patch"
+          )
+          for patch in "${patches_before[@]}"; do
+            file="$ROOT/patches/$patch"
+            test -s "$file"
+            echo "CHECK $patch" | tee -a "$REPORT"
+            git -C pnx apply --check "$file" 2>&1 | tee -a "$REPORT"
+            git -C pnx apply "$file"
+            echo "APPLIED $patch" | tee -a "$REPORT"
+          done
+          python3 "$ROOT/tools/apply-standalone-core-entity-api.py" --pnx-root "$GITHUB_WORKSPACE/pnx"
+          echo "APPLIED standalone deferred entity API" | tee -a "$REPORT"
+          patches_after=(
             "46-pnx-blockmanager-layer-state-access.patch"
             "47-pnx-entity-generation-state-query.patch"
             "51-core-generation-target-state-api.patch"
           )
-          for patch in "${patches[@]}"; do
+          for patch in "${patches_after[@]}"; do
             file="$ROOT/patches/$patch"
             test -s "$file"
             echo "CHECK $patch" | tee -a "$REPORT"
-            if ! git -C pnx apply --check "$file" 2>&1 | tee -a "$REPORT"; then
-              echo "PATCH_COMPATIBILITY=FAIL:$patch" | tee -a "$REPORT"
-              exit 1
-            fi
+            git -C pnx apply --check "$file" 2>&1 | tee -a "$REPORT"
             git -C pnx apply "$file"
             echo "APPLIED $patch" | tee -a "$REPORT"
           done
