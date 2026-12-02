@@ -71,6 +71,40 @@ class ChunkIoTaskTrackerTest {
     }
 
     @Test
+    void boundedQueueRejectsOverflowWithoutRunningItOnSubmitter() throws InterruptedException {
+        ChunkIoTaskTracker tracker = new ChunkIoTaskTracker();
+        ThreadPoolExecutor executor = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS,
+                new ArrayBlockingQueue<>(1));
+        CountDownLatch started = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        AtomicBoolean overflowRan = new AtomicBoolean();
+        try {
+            tracker.submit(executor, () -> {
+                started.countDown();
+                try {
+                    release.await();
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                }
+            });
+            assertTrue(started.await(5, TimeUnit.SECONDS));
+            tracker.submit(executor, () -> { });
+            assertThrows(RejectedExecutionException.class,
+                    () -> tracker.submit(executor, () -> overflowRan.set(true)));
+            assertFalse(overflowRan.get());
+            assertEquals(2, tracker.getInFlightCount());
+
+            tracker.stopAccepting();
+            release.countDown();
+            assertTrue(tracker.awaitDrained(5, TimeUnit.SECONDS));
+            assertEquals(0, tracker.getInFlightCount());
+        } finally {
+            release.countDown();
+            executor.shutdownNow();
+        }
+    }
+
+    @Test
     void completionSignalsWaitingThread() throws InterruptedException {
         ChunkIoTaskTracker tracker = new ChunkIoTaskTracker();
         ExecutorService executor = Executors.newSingleThreadExecutor();
