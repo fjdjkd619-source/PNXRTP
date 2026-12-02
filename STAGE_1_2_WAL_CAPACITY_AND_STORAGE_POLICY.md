@@ -310,3 +310,58 @@ The source evidence now supports these policy requirements:
 - [ ] Establish global budgets and a documented supported number of simultaneous world/dimension journals based on target-host capacity.
 
 **Status:** mini-stage 1.2 remains IN PROGRESS. The new source-derived disk estimate narrows the capacity analysis but does not replace filesystem/heap measurement or fault-injection evidence.
+
+
+## 11. Event identity and retained-history envelope
+
+### 11.1 Why the 450,000 event limit is not the normal compacted-state size
+
+The external compactor's identity function was traced for all four event types:
+
+- PlacementCommitted: `P|stablePlacementId`.
+- AnchorStarted: `S|worldKey|chunk`.
+- AnchorCompleted: `C|worldKey|chunk`.
+- ChunkApplied: `A|worldKey|chunk`.
+
+The S and C prefixes intentionally make anchor-start and anchor-completion separate retained facts. ChunkApplied events for the same world/chunk share one identity, so compaction keeps only the latest acknowledgement/digest for that identity. Placement events are idempotent by stable placement ID.
+
+Under the current PlacementJournal unique-identity ceilings, the compacted history has a conservative count ceiling of:
+- 25,000 placements;
+- 100,000 started-anchor identities;
+- 100,000 completed-anchor identities;
+- 100,000 applied-chunk identities;
+- **325,000 retained events total**.
+
+The outer 450,000 retained-event limit therefore primarily bounds pre-compaction history, including repeated ChunkApplied updates where the same chunk receives a new digest. Compaction can reduce those repeated acknowledgement events to one latest event per world/chunk. This is a useful recovery/storage bound, but not a promise that every journal will reach 325,000 events: other count/byte limits can stop growth earlier.
+
+### 11.2 Operational interpretation
+
+- **450,000 events** is the pre-compaction guard ceiling for the live history spool.
+- **325,000 events** is the conservative post-compaction event-count envelope under current identity limits.
+- **64 MiB** is the aggregate encoded placement payload ceiling and can become the tighter bound depending on placement payload mix.
+- **32 MiB** is the aggregate UTF-8 bytes for retained world identities, not the full disk-index size.
+- **64 GiB** is the derived index root quota per journal instance, not a practical expected target and not a process-wide quota.
+- **16 GiB per spool** and **5,000,000 events** are component-level defensive limits that are much looser than the PlacementJournal-level event/identity ceilings.
+
+This distinction should be reflected in configuration and operator documentation so internal component limits are not mistaken for usable world capacity.
+
+### 11.3 Recovery and compaction consequences
+
+Recovery replays checkpoint events first and then WAL events newer than the checkpoint watermark. The checkpoint's streaming readEach() path avoids a full event-list copy, but each recovered placement is decoded into a PlacementRecord and then encoded again for the derived placement store; shard reads/writes may add further copies. A single event can therefore create a transient allocation peak materially larger than its encoded WAL size.
+
+The compactor's identity and sequence sorts are external, but each run buffer holds up to 16,384 JournalEvent objects or 64 MiB of encoded event data. The byte counter measures serialized bytes, not Java object graph size. In addition, encodedLength() serializes each event once to measure it and flushRun() serializes it again to write the run. Merge readers decode one current event per input run; fan-in 2 limits the number of simultaneous merge readers during collapse, while final merges are also limited to two runs after collapse.
+
+### 11.4 Additional policy decision
+
+Do not raise MAX_RETAINED_EVENTS, per-identity counts, shard entry caps or per-file sizes independently. Any capacity increase must be an atomic capacity profile covering:
+- the WAL pre-compaction byte envelope;
+- checkpoint payload and temporary publication files;
+- compaction source/run/dedup/output scratch peaks;
+- per-family/per-shard entry and encoded-byte distribution;
+- total derived-index bytes;
+- transient heap at append/replay/compaction;
+- process-wide multi-world concurrency.
+
+Increasing one local ceiling without adjusting all dependent limits can convert a fail-closed capacity stop into an out-of-disk or out-of-heap failure.
+
+**Status:** source-level event identity analysis complete. Runtime distribution, heap and disk measurements remain outstanding; mini-stage 1.2 remains IN PROGRESS.
