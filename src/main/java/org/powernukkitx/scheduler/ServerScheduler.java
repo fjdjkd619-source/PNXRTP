@@ -373,9 +373,11 @@ public class ServerScheduler {
     }
 
     public void cancelTask(int taskId) {
-        if (taskMap.containsKey(taskId)) {
+        TaskHandler taskHandler = taskMap.remove(taskId);
+        if (taskHandler != null) {
+            deferredAsyncTaskIds.remove(taskId);
             try {
-                taskMap.remove(taskId).cancel();
+                taskHandler.cancel();
             } catch (RuntimeException ex) {
                 log.error("Exception while invoking onCancel", ex);
             }
