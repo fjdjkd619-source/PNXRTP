@@ -1,6 +1,8 @@
 package org.powernukkitx.entity.ai.executor.villager;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.powernukkitx.ServerMockFixture;
 import org.powernukkitx.block.Block;
 import org.powernukkitx.item.Item;
 
@@ -9,6 +11,11 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GossipExecutorTest {
+
+    @BeforeAll
+    static void boot() {
+        ServerMockFixture.boot();
+    }
 
     @Test
     void wheatIsConvertedToBreadWhenShared() {
