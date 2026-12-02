@@ -7,6 +7,9 @@ import org.powernukkitx.level.Level;
 import org.powernukkitx.level.format.ChunkState;
 import org.powernukkitx.level.format.IChunk;
 import org.powernukkitx.level.generator.ChunkGenerateContext;
+import org.powernukkitx.level.generator.ChunkGenerationDependency;
+import org.powernukkitx.level.generator.ChunkGenerationState;
+import org.powernukkitx.level.generator.ChunkGenerationTask;
 import org.powernukkitx.level.generator.GenerateStage;
 import org.powernukkitx.level.generator.PopulatedGenerator;
 import org.powernukkitx.level.generator.populator.generic.PopulatorRuinedPortal;
@@ -78,6 +81,61 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
             @Override public int getMinHeight() { return dimensionData.getMinHeight(); }
             @Override public Object getHandle() { return null; }
         };
+    }
+
+    /**
+     * Splits Terra generation at the durable anchor-population boundary. Dependency-only
+     * requests can stop after terra_populate (NEEDS_POPULATION), while player/world
+     * completion continues through cross-chunk projection, lighting and durable save.
+     */
+    @Override
+    public List<ChunkGenerationTask> getGenerationTasks() {
+        GenerateStage terrainEnd = getStartPopulateStage();
+        GenerateStage populationStart = terrainEnd == null ? null : terrainEnd.getNextStage();
+        if (populationStart == null) {
+            throw new IllegalStateException("Terra generator has no post-terrain stage");
+        }
+
+        GenerateStage finalizationStart = populationStart;
+        while (finalizationStart != null && !finalizationStart.name().equals("terra_cross_chunk_apply")) {
+            finalizationStart = finalizationStart.getNextStage();
+        }
+        if (finalizationStart == null) {
+            throw new IllegalStateException("Terra generator is missing terra_cross_chunk_apply stage");
+        }
+
+        return List.of(
+                new ChunkGenerationTask(
+                        "Terra Terrain",
+                        ChunkGenerationState.NEEDS_GENERATION,
+                        ChunkGenerationState.GENERATING,
+                        ChunkGenerationState.NEEDS_STRUCTURE_PP,
+                        ChunkGenerationState.NEEDS_GENERATION,
+                        start.name(),
+                        getLastTerrainStage(),
+                        ChunkGenerationDependency.NONE
+                ),
+                new ChunkGenerationTask(
+                        "Terra Anchor Population",
+                        ChunkGenerationState.NEEDS_STRUCTURE_PP,
+                        ChunkGenerationState.STRUCTURE_PP,
+                        ChunkGenerationState.NEEDS_POPULATION,
+                        ChunkGenerationState.NEEDS_STRUCTURE_PP,
+                        populationStart.name(),
+                        "terra_populate",
+                        ChunkGenerationDependency.NEIGHBORHOOD_GENERATED
+                ),
+                new ChunkGenerationTask(
+                        "Terra Cross-Chunk Finalization",
+                        ChunkGenerationState.NEEDS_POPULATION,
+                        ChunkGenerationState.POPULATING,
+                        ChunkGenerationState.NEEDS_LIGHTING,
+                        ChunkGenerationState.NEEDS_POPULATION,
+                        finalizationStart.name(),
+                        end.name(),
+                        ChunkGenerationDependency.NONE
+                )
+        );
     }
 
     @Override
