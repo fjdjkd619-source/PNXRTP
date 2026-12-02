@@ -214,3 +214,17 @@
 - Commit SHA:
 - Риски / дальнейшее действие:
 ```
+
+
+### 2026-12-03 — LOG-0003 — Stage 1.2 WAL capacity and storage-policy audit (interim)
+- **Стадия / мини-стадия:** 1 / 1.2 — анализ WAL in-memory индексов и проектирование безопасной политики хранения.
+- **Тип:** AUDIT | DOCS.
+- **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md; PROJECT_EXECUTION_LEDGER_10_STAGES.md.
+- **Проверенная рабочая ревизия до записи:** pnx-terra-standalone-integration @ 77f30b001bda7022b3d95619e050f78795979f67. Защитные refs повторно проверены: pnx-core-standalone @ 94366754702c88cdeea4a2f6316a6785c1099251, R16 @ b2a0b05aba07e1a467d41e6ab6782edcef14bbc0; не изменялись.
+- **Что выяснено:** authoritative WAL/checkpoint не опирается на единую неограниченную heap HashMap; placement/anchor/applied projections вынесены в disk-backed JournalShardedIndex, история — в disk-backed JournalEventSpool, compactor использует bounded runs и fan-in 2. Зафиксированы точные лимиты: placements 25,000 / 64 MiB; started/completed anchors по 100,000; applied chunks 100,000; entity UUID owners 100,000; target links 250,000; events 450,000; identity bytes 32 MiB; world key 256 bytes; 4,096 shards × 4,096 entries, 80 MiB/shard, 64 GiB/index root; spool 5,000,000 events / 16 GiB / 64 MiB per event; compactor run 16,384 records / 64 MiB, fan-in 2; checkpoint 5,000,000 events / 256 MiB.
+- **Ключевые риски:** per-journal bounds не дают process-wide budget — каждый world/dimension имеет отдельный journal; checkpointSnapshot(), events(), JournalCheckpoint.read() и некоторые query APIs материализуют крупные коллекции; shard I/O держит одновременно bytes/map/serialized copy, поэтому 80 MiB file cap не является 80 MiB heap cap; derived index удаляется и перестраивается при открытии, причём каждый put переписывает и fsync-ит весь shard; compaction создаёт несколько поколений scratch runs/spools/checkpoint temps без единого aggregate scratch/free-space reservation. Неограниченная world scale и измеренная производительность не доказаны.
+- **Рекомендованная политика:** сохранить WAL/checkpoint authoritative и запретить TTL/LRU eviction committed identities; оставить per-journal hard caps как внутренние guardrails; добавить process-wide admission/resource budgets, disk reserve и preflight до WAL append; streaming/page-based shard/query APIs; batch rebuild per shard; глобально ограничить параллельные compaction/rebuild; fail closed до durable partial progress; заявлять только измеренный operational envelope.
+- **Проверки:** exact branch refs прочитаны; recursive Git tree на HEAD 77f30b... — 6,051 entries, не truncated; изучены source blobs перечисленных journal-компонентов, тестовые классы и предыдущие WAL review notes. Статический анализ завершён только в объёме interim report; heap/disk benchmark, fault injection и нагрузочные тесты ещё не запускались. Сервер не запускался.
+- **Результат:** interim findings и обязательный checklist записаны в STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md. Mini-stage 1.2 остаётся **IN PROGRESS**, не CERTIFIED. Mini-stage 1.3 не начата.
+- **Commit SHA:** report commit — 808dddc89a1354eef69027f4078adfe308cd1a65; ledger commit будет зафиксирован последующим коммитом.
+- **Риски / дальнейшее действие:** завершить трассировку pre-WAL/post-WAL failure paths, доказать верхнюю границу checkpoint size, измерить shard heap/rebuild/compaction disk peaks и определить тестируемый operational envelope. Затем обновить этот отчёт и журнал до отдельного решения о закрытии 1.2.
