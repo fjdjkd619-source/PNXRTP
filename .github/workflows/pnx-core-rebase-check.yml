@@ -49,15 +49,17 @@ jobs:
           : > "$REPORT"
           echo "CORE_BASELINE=$(git -C pnx rev-parse HEAD)" | tee -a "$REPORT"
           echo "CANDIDATE=$(git -C candidate rev-parse HEAD)" | tee -a "$REPORT"
+          # The standalone Core has a ChunkGenerationManager/ChunkGenerationTask
+          # pipeline. Legacy Stage 7 and Stage 18 generator/Level patches target the
+          # retired queue implementation and are intentionally replaced by Stage 51.
           patches=(
-            "07-stage7-core.patch"
             "11-stage11-pnx-durable-storage.patch"
-            "18-stage18-pnx-core.patch"
             "22-stage22-pnx-spawner-delay.patch"
             "35-pnx-entity-rollback-api.patch"
             "36-pnx-deferred-entity-api.patch"
             "46-pnx-blockmanager-layer-state-access.patch"
             "47-pnx-entity-generation-state-query.patch"
+            "51-core-generation-target-state-api.patch"
           )
           for patch in "${patches[@]}"; do
             file="$ROOT/patches/$patch"
