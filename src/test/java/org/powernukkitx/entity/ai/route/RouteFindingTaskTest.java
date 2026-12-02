@@ -26,6 +26,20 @@ class RouteFindingTaskTest {
     }
 
     @Test
+    void thrownSearchFinishesTaskWithoutPublishingAStaleRoute() {
+        AtomicBoolean callbackInvoked = new AtomicBoolean();
+        var task = new RouteFindingManager.RouteFindingTask(
+                new ThrowingRouteFinder(), ignored -> callbackInvoked.set(true));
+        task.setStart(new Vector3(0, 64, 0)).setTarget(new Vector3(8, 64, 8));
+
+        assertThrows(IllegalStateException.class, task::compute);
+
+        assertTrue(task.getFinished());
+        assertFalse(task.getSuccessful());
+        assertFalse(callbackInvoked.get());
+    }
+
+    @Test
     void successfulSearchPublishesItsResult() {
         AtomicBoolean callbackInvoked = new AtomicBoolean();
         var task = new RouteFindingManager.RouteFindingTask(
@@ -53,3 +67,4 @@ class RouteFindingTaskTest {
         }
     }
 }
+
