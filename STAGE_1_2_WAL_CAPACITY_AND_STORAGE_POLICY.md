@@ -619,3 +619,101 @@ During normal publication, the TreeMap's decoded values remain live while the ou
 - Add tests proving rejection occurs before unbounded aggregate allocation; heap profiling is still required for actual runtime peak.
 
 No source change was made because this is still mini-stage 1.2 policy/audit work. The corrective implementation belongs to mini-stage 1.3 after the audit acceptance criteria are closed.
+
+
+## 18. Source-bounded per-world derived-index and WAL capacity
+
+This section tightens the storage envelope using every current index family and the actual UTF-8 encoding paths. It is a logical source bound for a valid journal state, not a measured disk-use result.
+
+### 18.1 Complete index-family inventory
+
+The active PlacementJournal uses six derived index families:
+- placements: at most 25,000 records; aggregate encoded placement values at most 64 MiB; stable placement key is 64 lowercase hexadecimal characters.
+- entity-owners: at most 100,000 UUID-owner records; UUID key is 36 ASCII characters and owner value is a 64-character placement ID.
+- targets: at most 250,000 placement-to-target links. Each target key is two signed 32-bit decimal coordinates separated by a colon (at most 23 UTF-8 bytes); each placement ID is 64 ASCII characters and writeUTF adds a 2-byte length prefix.
+- started-anchors: at most 100,000 unique anchor identities.
+- completed-anchors: a subset of started anchors, at most 100,000; completion of an unseen anchor also inserts its started identity.
+- applied-chunks: at most 100,000 unique chunk identities; each value is a 64-byte digest plus an 8-byte sequence.
+
+The combined MAX_RETAINED_IDENTITY_BYTES=32 MiB budget applies to the distinct anchor identities and distinct applied-chunk identities. The world key is stored inside the encoded anchor/chunk index key. Anchor keys are present in two families; applied-chunk keys in one.
+
+### 18.2 Conservative aggregate file-byte calculation
+
+Each shard entry adds 8 bytes of key/value length framing. Each shard file adds a 16-byte header and 4-byte CRC trailer. The index root has at most 4,096 shard files per family; six families therefore contribute at most 6 × 4,096 × 20 = 491,520 bytes of shard headers/trailers.
+
+The anchor/chunk key is Base64URL of 12 fixed bytes (world-length prefix and x/z) plus the UTF-8 world key. Its encoded length is bounded by 4/3 of the input length plus at most 17 bytes for fixed bytes and rounding. Since anchor identities are duplicated into two families, the combined anchor/applied key-byte upper bound is:
+
+```text
+(8/3 × 32 MiB) + 17 × (2 × 100,000 + 100,000)
+= 49,839,243 bytes (rounded up)
+```
+
+The remaining family bounds are:
+- Anchor values + entry framing: 2 × 100,000 × (8-byte value + 8-byte framing) = 3,200,000 bytes.
+- Applied-chunk values + entry framing: 100,000 × (72-byte value + 8-byte framing) = 8,000,000 bytes.
+- Placements: 64 MiB aggregate value bytes + 25,000 × (64-byte key + 8-byte framing) = 68,908,864 bytes.
+- Entity owners: 100,000 × (36-byte UUID key + 64-byte owner value + 8-byte framing) = 10,800,000 bytes.
+- Targets: at most 250,000 target records and 250,000 links; each record is bounded by 23-byte key + 8-byte framing + 4-byte count + 66 bytes per link = 25,250,000 bytes.
+- Shard headers/trailers: 491,520 bytes.
+
+**Combined conservative index-file upper bound: 166,489,627 bytes = approximately 158.78 MiB per world journal root.**
+
+This bound is conservative with respect to the current logical ceilings and assumes the six known families contain only valid journal-derived entries. It excludes filesystem allocation-unit rounding, directory metadata, unrelated files, stale torn-tail evidence, temporary replacement files and compaction scratch. It also does not guarantee that each individual hash shard remains below 80 MiB: an uneven hash distribution or one large placement plus colliding entries can hit the per-shard limit before the aggregate logical bound is reached.
+
+### 18.3 Meaning of the configured 64 GiB index quota
+
+The configured MAX_TOTAL_BYTES=64 GiB is approximately **413 times** the source-derived logical aggregate index ceiling of 158.78 MiB. It is therefore a defensive physical quota, not a realistic capacity target for a valid current PlacementJournal state. It is also per index root, not process-wide. The current implementation still lacks a server-wide budget across world roots.
+
+Atomic replacement can temporarily retain the old destination and a new temporary shard simultaneously. The additional temporary shard can be up to 80 MiB, so a conservative index-only physical envelope is about 238.78 MiB per world during one shard replacement, before filesystem overhead. This temporary file is not included in totalBytes until publication succeeds.
+
+### 18.4 WAL file upper bound between compactions
+
+The WAL uses a 12-byte frame overhead (8-byte magic/length header plus 4-byte CRC). The current event limits allow at most 25,000 placements and 425,000 non-placement events within the 450,000-event pre-compaction window.
+
+- Placement payloads: at most 64 MiB aggregate, plus 25,000 × 12 bytes of frame overhead.
+- Largest non-placement WAL payload is ChunkApplied: version 1 + type 1 + sequence 8 + UTF-8 world-key length 4 + world key 256 + chunk coordinates 8 + digest length 4 + digest 64 = 346 bytes. With frame overhead, 358 bytes × 425,000 events.
+
+```text
+WAL upper bound = 64 MiB + 25,000 × 12 + 425,000 × 358
+                = 219,558,864 bytes
+                = approximately 209.39 MiB
+```
+
+This is a source-derived maximum for the live WAL before the next compaction attempt, not a measured file size. It assumes the journal remains within its current logical retention limits. A checkpoint and the old WAL can coexist during the safe publication/marker/truncate sequence; their combined source-derived payload/file envelope is already about 413.22 MiB before checkpoint headers/hash and other maintenance files.
+
+## 19. Process-wide maintenance coordination and torn-tail evidence retention
+
+### 19.1 Per-world locking does not provide process-wide admission
+
+The active source establishes:
+- PnxGenerationJournalRuntime.open() derives a separate WAL filename from SHA-256(world name + seed + dimension).
+- PlacementJournal obtains an exclusive OS FileLock on that WAL path. This prevents two live journal instances from concurrently owning the same world/dimension WAL, including overlapping opens in one JVM.
+- PlacementJournal.compact() is serialized by that journal instance's own lock.
+- JournalShardedIndex has its own instance-local ReentrantLock.
+- JournalEventExternalCompactor has no process-wide maintenance lock.
+- PnxGenerationJournalRuntime contains per-world worker/finalization state but no static registry, shared disk quota manager or global compaction/recovery semaphore.
+
+Therefore different world/dimension journals can independently open/recover and compact concurrently. The single-world ~1.06 GiB compaction scratch estimate can multiply with the number of simultaneous maintenance operations. The source does not establish a finite process-wide scratch peak or aggregate disk reservation.
+
+**Policy requirement:** add a process-wide maintenance admission controller before claiming a supported multi-world envelope. Initially permit at most one large recovery/compaction/rebuild operation process-wide; separately cap concurrently materialized shard reads/writes and total open journal roots. Reserve disk against the actual filesystem and global journal quota before starting maintenance. This is not implemented in mini-stage 1.2.
+
+### 19.2 Torn-tail evidence files can accumulate
+
+When recovery finds a provably incomplete final WAL frame, preserveTornTail() copies the tail to a sibling file named <wal>.torn-<startOffset> (adding a numeric suffix on collision), forces the evidence file and directory, then recovery truncates the original WAL. The evidence file is outside the journal scratch directory.
+
+The inspected startup cleanup removes the scratch directory and derived index directory, but does not remove or quota the sibling .torn-* evidence files. A single incomplete frame can preserve up to approximately one maximum frame (64 MiB payload plus framing); repeated interruptions at different WAL offsets can leave multiple evidence files. Thus, although each individual event/frame is bounded, the cumulative evidence directory footprint is not source-bounded over the lifetime of a server. At one identical start offset the suffix search is limited to 10,000 candidates, after which evidence creation fails closed.
+
+This evidence preservation is intentional and protects forensic data; automatically deleting it would be unsafe without a verified archival policy. However, the current implementation has no evidence inventory, aggregate byte quota, retention/archival workflow or operator alert.
+
+**Policy requirement:** treat torn-tail evidence as a distinct storage class. Inventory it in the global disk budget; expose count/bytes and oldest age; archive it to a verified backup destination before operator-approved pruning; reserve space before copying; and fail closed with a clear operator diagnostic if evidence cannot be safely preserved. Add repeated-tail, collision-limit and disk-full fault-injection tests.
+
+### 19.3 Updated storage classes
+
+The storage policy now explicitly distinguishes:
+1. Committed authoritative data: WAL + checkpoint + torn-tail evidence.
+2. Committed derived data: six shard families per world, rebuildable from authoritative history.
+3. Publication headroom: temporary replacement shard, checkpoint payload/final temporary file, marker publication and WAL/evidence transitions.
+4. Maintenance scratch: history spool, external-sort runs, dedup spool, sequence runs and temporary checkpoint payload.
+5. Non-journal server data: world chunks, plugins, configs, logs and backups.
+
+The operator's 15 GB initial allocation and 100 GB maximum are global volume limits, not journal quotas. A future global journal quota must leave explicit room for all five classes and the filesystem reserve. No world-count guarantee is made until process-wide admission and real volume occupancy are measured.
