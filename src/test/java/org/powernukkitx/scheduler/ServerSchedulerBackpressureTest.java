@@ -259,15 +259,30 @@ class ServerSchedulerBackpressureTest {
     }
 
     @Test
-    void closedSchedulerRejectsNewTaskRegistration() {
+    void closeCancelsQueuedTasksAndRejectsNewRegistrations() {
         AsyncPool pool = new AsyncPool(1);
         ServerScheduler scheduler = new ServerScheduler(pool);
-        scheduler.close();
+        AtomicInteger cancelCalls = new AtomicInteger();
+        Task queuedTask = new Task() {
+            @Override
+            public void onRun(int currentTick) {
+            }
+
+            @Override
+            public void onCancel() {
+                cancelCalls.incrementAndGet();
+            }
+        };
+        TaskHandler handler = scheduler.scheduleDelayedTask(queuedTask, 100);
         try {
+            scheduler.close();
+
+            assertTrue(handler.isCancelled());
+            assertEquals(1, cancelCalls.get());
+            assertEquals(0, scheduler.getQueueSize());
+            assertFalse(scheduler.isQueued(handler.getTaskId()));
             assertThrows(java.util.concurrent.RejectedExecutionException.class,
                     () -> scheduler.scheduleTask(() -> { }));
-            assertEquals(0, scheduler.getQueueSize());
-            assertFalse(scheduler.isQueued(1));
         } finally {
             pool.shutdownNow();
         }
