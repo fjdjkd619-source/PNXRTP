@@ -237,7 +237,7 @@ public final class ChunkGenerationManager {
             ensureDemandChunkAcquired(demand);
         }
 
-        return targetState == ChunkGenerationState.COMPLETE ? demand.completionFuture : demand.terrainFuture;
+        return demand.futureFor(targetState);
     }
 
     /**
@@ -1170,6 +1170,9 @@ public final class ChunkGenerationManager {
         final int state = chunk.getGenerationState().getNativeId();
         if (state >= terrainReadyState.getNativeId()) demand.terrainFuture.complete(chunk);
         if (state >= ChunkGenerationState.COMPLETE.getNativeId()) demand.completionFuture.complete(chunk);
+        demand.stateFutures.forEach((target, future) -> {
+            if (state >= target) future.complete(chunk);
+        });
     }
 
     private void completeDemand(GenerationDemand demand, Chunk chunk) {
@@ -1184,6 +1187,7 @@ public final class ChunkGenerationManager {
             releaseDriven(demand);
             demand.terrainFuture.completeExceptionally(throwable);
             demand.completionFuture.completeExceptionally(throwable);
+            demand.stateFutures.values().forEach(future -> future.completeExceptionally(throwable));
         }
         failDemandsDriving(chunkHash, throwable);
     }
@@ -1216,6 +1220,7 @@ public final class ChunkGenerationManager {
         releaseDriven(demand);
         demand.terrainFuture.completeExceptionally(throwable);
         demand.completionFuture.completeExceptionally(throwable);
+        demand.stateFutures.values().forEach(future -> future.completeExceptionally(throwable));
     }
 
     private List<ViewSource> snapshotViewSources() {
@@ -1342,6 +1347,7 @@ public final class ChunkGenerationManager {
         private final long chunkHash;
         private final CompletableFuture<IChunk> terrainFuture = new CompletableFuture<>();
         private final CompletableFuture<IChunk> completionFuture = new CompletableFuture<>();
+        private final ConcurrentHashMap<Integer, CompletableFuture<IChunk>> stateFutures = new ConcurrentHashMap<>();
         private final AtomicInteger targetNativeId;
         /** The state each chunk this demand drives has to reach; guarded by {@code drivenChunks}. */
         private final Long2IntOpenHashMap driven = new Long2IntOpenHashMap();
@@ -1358,6 +1364,11 @@ public final class ChunkGenerationManager {
             this.chunkHash = chunkHash;
             this.targetNativeId = new AtomicInteger(targetState.getNativeId());
             this.driven.defaultReturnValue(-1);
+        }
+
+        private CompletableFuture<IChunk> futureFor(ChunkGenerationState targetState) {
+            if (targetState == ChunkGenerationState.COMPLETE) return completionFuture;
+            return stateFutures.computeIfAbsent(targetState.getNativeId(), ignored -> new CompletableFuture<>());
         }
 
         private void upgradeTarget(ChunkGenerationState targetState) {
