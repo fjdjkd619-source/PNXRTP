@@ -69,9 +69,7 @@ public class WorkExecutor extends NearbyFlatRandomRoamExecutor {
                                     removeLookTarget(villager);
                                 } else {
                                     if (entity.getMoveTarget() == null) {
-                                        Vector2 horizontal = new Vector2(nearest.x - entity.x, nearest.z - entity.z);
-                                        horizontal = horizontal.multiply(1 - 1 / horizontal.length());
-                                        Vector3 target = new Vector3(entity.x + horizontal.x, nearest.y, entity.z + horizontal.y);
+                                        Vector3 target = calculateCropTarget(entity, nearest);
                                         setLookTarget(entity, target);
                                         setRouteTarget(entity, target);
                                     }
@@ -91,6 +89,22 @@ public class WorkExecutor extends NearbyFlatRandomRoamExecutor {
             }
         }
         return true;
+    }
+
+    /**
+     * Calculates a one-block approach point for a mature crop without normalizing a zero-length
+     * horizontal vector. A vertically separated crop can share the villager's X/Z coordinates.
+     */
+    static Vector3 calculateCropTarget(Vector3 entityPosition, Vector3 cropPosition) {
+        Vector2 horizontal = new Vector2(cropPosition.x - entityPosition.x,
+                cropPosition.z - entityPosition.z);
+        double distance = horizontal.length();
+        if (!Double.isFinite(distance) || distance <= 1.0d) {
+            return new Vector3(cropPosition.x, cropPosition.y, cropPosition.z);
+        }
+        horizontal = horizontal.multiply((distance - 1.0d) / distance);
+        return new Vector3(entityPosition.x + horizontal.x, cropPosition.y,
+                entityPosition.z + horizontal.y);
     }
 
     public void setTarget(EntityIntelligent entity) {
