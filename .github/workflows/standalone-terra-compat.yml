@@ -170,6 +170,50 @@ jobs:
             sha256sum -c SHA256SUMS.txt
           )
 
+      - name: Validate deployment layout and world config
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          FIXTURE="$(mktemp -d)"
+          mkdir -p "$FIXTURE/plugins/PNX-Terra/packs/OVERWORLD" "$FIXTURE/worlds/world"
+          install -D artifact-output/adapter/PNX-Terra-1.0.0.jar "$FIXTURE/plugins/PNX-Terra-1.0.0.jar"
+          install -D artifact-output/adapter/PNX-Terra-1.0.0.jar "$FIXTURE/plugins/PNX-Terra/unused-plugin-copy.jar"
+          cp -a artifact-output/content-pack/terra-overworld-fantasy/. "$FIXTURE/plugins/PNX-Terra/packs/OVERWORLD/"
+          cat > "$FIXTURE/worlds/world/config.json" <<'JSON'
+          {
+            "format": "leveldb",
+            "enable": true,
+            "generators": {
+              "0": {"name": "normal", "seed": 123456789, "preset": {"structures": true, "keep": "yes"}},
+              "1": {"name": "nether", "seed": 123456789},
+              "2": {"name": "the_end", "seed": 123456789}
+            },
+            "unrelated": {"preserve": true}
+          }
+          JSON
+          # The deployed plugin is installed in plugins/; the ConfigPack is loaded
+          # from Platform.getDataFolder()/packs, i.e. plugins/PNX-Terra/packs.
+          rm "$FIXTURE/plugins/PNX-Terra-1.0.0.jar"
+          bash "$CANDIDATE/deployment/configure-terra-world.sh" --server-root "$FIXTURE" --world world
+          python3 - "$FIXTURE" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          cfg = json.loads((root / "worlds/world/config.json").read_text())
+          overworld = cfg["generators"]["0"]
+          assert overworld["name"] == "terra"
+          assert overworld["seed"] == 123456789
+          assert overworld["preset"]["keep"] == "yes"
+          assert overworld["preset"]["pack"] == "overworld"
+          assert cfg["generators"]["1"]["name"] == "nether"
+          assert cfg["generators"]["2"]["name"] == "the_end"
+          assert cfg["unrelated"]["preserve"] is True
+          assert (root / "worlds/world/config.json.pre-terra.bak").is_file()
+          assert (root / "plugins/PNX-Terra/packs/OVERWORLD/pack.yml").is_file()
+          print("TERRA_DEPLOYMENT_LAYOUT_AND_CONFIG_PRESERVATION=PASS")
+          PY
+
       - name: Upload standalone integration artifacts
         if: always() && hashFiles('artifact-output/pnx/powernukkitx.jar') != ''
         uses: actions/upload-artifact@v4
