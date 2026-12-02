@@ -1,0 +1,101 @@
+name: Standalone Core + Terra compatibility
+
+on:
+  push:
+    branches: [pnx-terra-standalone-integration]
+  pull_request:
+    branches: [pnx-terra-standalone-integration]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terra-standalone-compat-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-patch-compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout integration candidate (standalone PNX + R16 overlay)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      - name: Verify branch provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+          grep -Fq '94366754702c88cdeea4a2f6316a6785c1099251' UPSTREAM_BASELINE.txt
+          echo "CANDIDATE_SHA=$(git rev-parse HEAD)"
+          echo "PNX_BASELINE=94366754702c88cdeea4a2f6316a6785c1099251"
+
+      - name: Validate source and patch syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check PyYAML
+          python3 PNX-Terra-stages1-36-unified-candidate/validation/validate-project-inputs.py --repo-root "$GITHUB_WORKSPACE"
+          while IFS= read -r script; do bash -n "$script"; done < <(find PNX-Terra-stages1-36-unified-candidate -name '*.sh' -type f | sort)
+          while IFS= read -r patch; do git apply --stat "$patch" >/dev/null; done < <(find PNX-Terra-stages1-36-unified-candidate/patches -maxdepth 1 -name '*.patch' -type f | sort)
+
+      - name: Apply PNX Core capabilities to standalone source
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=PNX-Terra-stages1-36-unified-candidate/patches
+          apply_patch() {
+            local patch="$1"
+            echo "::group::${patch}"
+            git apply --check "$P/${patch}"
+            git apply "$P/${patch}"
+            git diff --check
+            echo "::endgroup::"
+          }
+          # Generation lifecycle, durable chunk writes, stage scheduling and
+          # entity/block APIs required by the R16 Terra adapter.
+          apply_patch 07-stage7-core.patch
+          apply_patch 11-stage11-pnx-durable-storage.patch
+          apply_patch 18-stage18-pnx-core.patch
+          apply_patch 22-stage22-pnx-spawner-delay.patch
+          apply_patch 27-34-stage27-34-core.patch
+          apply_patch 35-pnx-entity-rollback-api.patch
+          apply_patch 36-pnx-deferred-entity-api.patch
+          apply_patch 45-pnx-level-physics-executor.patch
+          apply_patch 46-pnx-blockmanager-layer-state-access.patch
+          apply_patch 47-pnx-entity-generation-state-query.patch
+          echo "PNX_CORE_PATCH_CHAIN=PASS"
+
+      - name: Set up Java 25
+        if: success()
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Configure Gradle
+        if: success()
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compile and test patched standalone PNX Core
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon --no-build-cache --max-workers=2 clean test shadowJar
+
+      - name: Upload compatibility diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: standalone-terra-compat-diagnostics
+          path: |
+            **/build/reports/tests/**
+            **/build/test-results/**
+            **/build/reports/problems/**
+          if-no-files-found: ignore
+          retention-days: 14
