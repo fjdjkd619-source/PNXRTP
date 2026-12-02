@@ -64,6 +64,7 @@ jobs:
             "46-pnx-blockmanager-layer-state-access.patch"
             "47-pnx-entity-generation-state-query.patch"
             "51-core-generation-target-state-api.patch"
+            "52-core-async-generation-task-api.patch"
           )
           for patch in "${patches_after[@]}"; do
             echo "APPLY $patch" | tee -a "$RUNNER_TEMP/core-overlay-report.txt"
