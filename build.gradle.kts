@@ -139,6 +139,7 @@ sourceSets {
 // This is a compile-time compatibility gate only; it does not boot a server.
 val terraIntegration by sourceSets.creating {
     java.srcDir("PNX-Terra-stages1-36-unified-candidate/source")
+    java.srcDir("PNX-Terra-stages1-36-unified-candidate/validation/terra-api-shims")
     // The lifecycle bridge is compiled as part of main Core, not twice in this source set.
     java.exclude("org/powernukkitx/level/LevelLifecycleHooks.java")
     compileClasspath += sourceSets.main.get().output + sourceSets.main.get().compileClasspath
