@@ -390,3 +390,42 @@ PNX `BlockEntitySpawnableContainer` preserves `LootTable`/`LootTableSeed` and ex
 - `loot_tables/chests/stronghold_library.json`
 
 It does not recognize the ConfigPack's `chests/simple_dungeon` identifier or its archaeology tables. Therefore even after the adapter preserves the chest NBT correctly, the current Core loot resolver will not materialize those ConfigPack tables. The adapter's staged container path also currently omits the `LootTable` fields. Both the adapter's durable NBT capture and the Core's loot-table coverage must be addressed for these structures to deliver their intended loot.
+
+## Stage 1 audit continuation — 2026-12-02, latest branch verification
+
+This continuation supersedes earlier HEAD and repository-hygiene observations where they differ.
+
+- Latest branch HEAD before this report update: `3ea59b8f4ed0fd58f49a195996951e8bc2f3ddfd`.
+- A fresh compare from failed-CI source HEAD `f75d7e72fbcc4dd33e16f67355b75363b67bacef` to the current branch reports 20 commits ahead, 0 behind, and exactly two changed paths: `.gitignore` and this audit report. No Core, adapter, ConfigPack, patch, or build implementation source has changed since the failed CI source HEAD.
+- The current `.gitignore` is verified to contain `.env`, `.env.*`, and `!.env.example`. No tracked `.env` or `.env.*` path was found. Repository hygiene is closed; earlier text stating that the current ignore file lacks these rules is historical and superseded.
+- The compatibility workflow is configured for pushes to this branch as well as pull requests and manual dispatch. The connected GitHub integration does not expose a workflow-dispatch action. A documentation-only audit update is therefore being committed to the working branch to trigger the normal push workflow against a fresh HEAD; no implementation source is changed by this action.
+- The current branch's latest available workflow history still has no run for the current HEAD. The last completed relevant run is `46915320442`, on `f75d7e7...`, with conclusion FAILURE. Because the implementation source tree is unchanged, its compile failure remains directly relevant, but it is not misrepresented as a current-HEAD result.
+
+### Consolidated Terra API / ConfigPack acceptance matrix
+
+| Contract | Candidate evidence | Stage 1 finding |
+|---|---|---|
+| Terra platform/plugin bootstrap | Pinned adapter source has `PNXPlatform`, `TerraPlugin`, and STARTUP descriptor; candidate overlay omits these 10 upstream files | Missing build input / bootstrap integration |
+| Generator registration | STARTUP plugin enable precedes `loadLevels()`; registry permits registration; default Overworld still selects `normal` | Registration is feasible, but deployment config must select `terra` |
+| Block-state conversion | Strict property delegate and canonical codec exist; WorldHandle still retries lossy mappings and finally substitutes AIR | Partial; permissive fallback must be removed or explicitly audited |
+| Block type semantics | Candidate references missing `PNXBlockType`; upstream implementation exists but water test only checks flowing water | Missing wrapper; water classification requires correction/validation |
+| Item / inventory conversion | Candidate staged inventory serializes item NBT but depends on missing `PNXItemStack`; upstream stack/meta delegates are incomplete | Not compatible / not safely reusable as-is |
+| Biome conversion | Candidate casts Terra marker handle to `Integer`; pinned upstream supplies integer delegate but has fallback-to-ID-1 behavior | Mapping source identified; registry-backed strict mapping required |
+| Entity type and spawn | Candidate type wrapper does not validate registry membership; ProtoWorld uses ordinary entity creation; staged journal path defers activation | Transactional conflict; must unify with durable spawn intent path |
+| BlockEntity lookup and mutation | ProtoWorld returns null; staged support covers selected sign/container/spawner types; generic updates rejected | Limited subset, not full Terra API |
+| Container loot | Staged container NBT does not preserve Terra LootTable fields; Core resolver lacks simple_dungeon table | Confirmed adapter + Core gap |
+| Archaeology / brushable blocks | No staged Brushable BlockEntity route; Core loot resolution TODO | Confirmed Core + adapter gap |
+| Spawner identifiers | Core registry contains minecraft:spider and minecraft:phantom | Identifier existence verified; durable state/activation test remains outstanding |
+| Chunk writes / cross-chunk | Chunk delegate routes structure writes through ServerWorld; anchor manager rejects cross-chunk writes; WAL/finalizer owns cross-chunk projection | Source-level boundary exists; integration behavior not runtime-verified |
+| Persistence / WAL | Journal, spool, sharded index and compactor exist; fixed retention ceilings remain | Implementation inventory complete; unbounded retention/runtime safety not certified |
+| Bounds / structure inventory | Historical R16 package has 235 profiles; current candidate catalog is empty and fantasy overlay is only a partial 13-root slice | Current candidate content pipeline not yet migrated/packaged |
+
+This matrix closes the source-level classification of the known Terra 6.6.1 and packaged ConfigPack contracts. It does not convert the listed implementation gaps into completed functionality. The exact ConfigPack and pinned upstream revisions are identified in the preceding sections; the historical R16 package is evidence of prior packaging only, not evidence that it is installed or that the current candidate reproduces it.
+
+### Stage 1 gates still open
+
+1. **Installed server provenance:** obtain the actual `powernukkitx.jar` SHA-256 from the target server and its Java runtime version. The historical R16 artifact hash is known, but installation of that binary is not proven. The server is not accessible through the available GitHub connection.
+2. **Fresh current-HEAD CI:** the push-triggered workflow must complete on the updated HEAD. Its result must be inspected, including the final Gradle task summary and test reports. A run that fails compilation cannot be accepted.
+3. **Final baseline freeze:** after the above evidence arrives, update the baseline and blocker register, verify no new implementation-source changes occurred, and only then decide whether Stage 1 acceptance criteria are satisfied.
+
+**Decision remains: Stage 1 IN PROGRESS; Stage 2 is not authorized. No Core or adapter implementation changes have been made during this audit. Do not deploy the candidate.**
