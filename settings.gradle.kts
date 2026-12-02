@@ -1,5 +1,6 @@
 pluginManagement {
     repositories {
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         gradlePluginPortal()
         mavenCentral()
         mavenLocal()
@@ -20,6 +21,7 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
     repositories {
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         mavenLocal()
         mavenCentral()
         maven("https://repo.maven.apache.org/maven2/")
