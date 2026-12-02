@@ -179,8 +179,31 @@ public final class ChunkGenerationManager {
         schedule();
     }
 
-    private CompletableFuture<IChunk> requestToState(
+    /**
+     * Requests generation through a specific stable generation state.
+     *
+     * <p>This is the supported extension point for generators which need a neighbouring chunk
+     * to reach an intermediate pipeline boundary before continuing their own dependency work.
+     * Only states registered as task stable states, plus {@link ChunkGenerationState#COMPLETE},
+     * may be requested. Active/transient states are deliberately rejected because they are
+     * scheduler-owned and cannot be used as externally observable completion boundaries.</p>
+     *
+     * <p>The {@code force} flag retains the existing semantics: it drives the neighbourhood
+     * only for a complete-chunk request. Intermediate-state requests are queued through the
+     * normal level scheduler and do not bypass dependency ownership.</p>
+     *
+     * @param chunkX chunk X
+     * @param chunkZ chunk Z
+     * @param targetState requested stable generation state
+     * @param force whether to force completion of the full neighbourhood for COMPLETE requests
+     * @return future completed when the requested state is reached
+     */
+    public CompletableFuture<IChunk> requestToState(
             int chunkX, int chunkZ, ChunkGenerationState targetState, boolean force) {
+        Preconditions.checkNotNull(targetState, "targetState");
+        if (targetState != ChunkGenerationState.COMPLETE && !tasksByState.containsKey(targetState)) {
+            throw new IllegalArgumentException("Generation target is not a registered stable state: " + targetState);
+        }
         final long chunkHash = Level.chunkHash(chunkX, chunkZ);
         final GenerationDemand demand = demands.compute(
                 chunkHash,
