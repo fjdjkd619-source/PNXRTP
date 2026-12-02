@@ -490,8 +490,8 @@ public class ServerScheduler {
                         deferredAsyncTaskIds.remove(taskHandler.getTaskId());
                     } catch (RejectedExecutionException rejected) {
                         if (!closed && !asyncPool.isShutdown()) {
-                            // Keep the original handler in the scheduler's existing bounded-by-workload
-                            // timing queues. Retry on the next heartbeat instead of running plugin code
+                            // Keep the original handler in the scheduler's existing pending/timing queues.
+                            // Retry on the next heartbeat instead of running plugin code
                             // on the tick thread or dropping a one-shot task.
                             taskHandler.setNextRunTick(currentTick + 1);
                             pending.offer(taskHandler);
