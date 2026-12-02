@@ -24,6 +24,10 @@ public class PNXItemMeta implements ItemMeta {
             throw new IllegalArgumentException("Enchantment level must be positive");
         }
         delegate.innerEnchantment().setLevel(level, false);
+        if (!innerItem.canAddEnchantment(delegate.innerEnchantment())) {
+            throw new IllegalArgumentException("PNX item rejects enchantment " + delegate.getID()
+                    + " at level " + level);
+        }
         innerItem.addEnchantment(delegate.innerEnchantment());
     }
 
