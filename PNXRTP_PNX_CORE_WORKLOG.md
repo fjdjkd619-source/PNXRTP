@@ -230,3 +230,13 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - `EntityVillagerV2RegressionTest` passed 6/6, including the new canonical HOME POI coordinate regression; `ChunkIoExecutorConfigurationTest` passed 2/2; `ChunkIoTaskTrackerTest` passed 5/5.
 - This is BUILD PASSED and TESTS PASSED for the recorded commit. It is not a Bedrock live-server runtime verification or certification.
 - The subsequent worklog-only commit is not yet CI-verified.
+
+
+## Villager food-sharing correctness
+
+- Audited the food-sharing path used by `GossipExecutor` against the villager's food-point model.
+- `shouldShareFood()` counted bread, carrots, beetroot and farmer wheat but omitted potatoes, even though potatoes contribute to the villager's food points. Added potatoes to the same 24-item sharing threshold as carrots and beetroot.
+- `GossipExecutor` previously split every occupied inventory stack once a food-sharing condition was met, which could also transfer non-food inventory. It now shares only bread, carrots, potatoes, beetroot and wheat.
+- Farmer wheat was previously reduced by half but the dropped stack was still wheat and was reduced by a factor of three. It is now converted into bread at three wheat per bread, and the donor only loses the exact wheat consumed by whole-bread conversions; leftover wheat remains in inventory.
+- Added regression tests for the potato threshold, wheat-to-bread conversion, preservation of unconverted wheat, and exclusion of non-food items.
+- Java 25 CI for this change is pending. No Bedrock live-server runtime verification is claimed.
