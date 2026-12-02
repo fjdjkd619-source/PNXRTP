@@ -61,4 +61,22 @@ require(
     "PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/finalize/PnxChunkHandle.java",
     "provider.getStorage().writeChunkDurable(chunk)",
 )
+require(
+    "src/main/java/org/powernukkitx/entity/Entity.java",
+    "createEntityForGeneration(",
+    "registerForGenerationSave()",
+    "activateAfterGenerationCommit()",
+    "closeForGenerationRollback()",
+    "isGenerationActivationPending()",
+    "isGenerationRegisteredForSave()",
+)
+require(
+    "src/main/java/org/powernukkitx/level/LevelLifecycleHooks.java",
+    "public static AutoCloseable register(Level level, CloseHook hook)",
+    "public static void fire(Level level)",
+)
+require(
+    "src/main/java/org/powernukkitx/level/Level.java",
+    "LevelLifecycleHooks.fire(this)",
+)
 print("STANDALONE_TERRA_CONTRACTS=PASS")
