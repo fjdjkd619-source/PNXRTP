@@ -399,10 +399,13 @@ public class ServerScheduler {
             // TODO: Remove the "taskHandler.getPlugin() == null" check
             // It is only there for backwards compatibility!
             if (taskHandler.getPlugin() == null || plugin.equals(taskHandler.getPlugin())) {
-                try {
-                    taskHandler.cancel(); /* It will remove from task map automatic in next main heartbeat. */
-                } catch (RuntimeException ex) {
-                    log.error("Exception while invoking onCancel", ex);
+                if (this.taskMap.remove(entry.getKey(), taskHandler)) {
+                    this.deferredAsyncTaskIds.remove(taskHandler.getTaskId());
+                    try {
+                        taskHandler.cancel();
+                    } catch (RuntimeException ex) {
+                        log.error("Exception while invoking onCancel", ex);
+                    }
                 }
             }
         }
