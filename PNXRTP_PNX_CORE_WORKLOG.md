@@ -211,3 +211,12 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - Targeted results: `ChunkIoExecutorConfigurationTest` 2/2 passed; `ChunkIoTaskTrackerTest` 5/5 passed, including bounded-queue overflow rejection without caller-thread execution and in-flight accounting rollback.
 - This is BUILD PASSED and TESTS PASSED for the recorded commit. It is not a Bedrock live-server runtime verification or certification.
 - The subsequent worklog-only commit is not yet CI-verified.
+
+
+## Villager bed-ticket coordinate correction
+
+- The villager stores its occupied bed as the foot block, while the village POI registry canonicalizes HOME tickets to the head/pillow block.
+- The normal claim and restore paths already used `getBedPoiPosition()`, but `EntityVillagerV2.close()` released the raw stored foot coordinate. That could leave the HOME POI owner count elevated when a villager was removed, preventing later villagers from claiming the bed.
+- Updated close cleanup to release the canonical POI coordinate and made the coordinate helper package-visible for regression testing.
+- Added a test proving both a foot-part reference and a head-part reference resolve to the same canonical HOME POI coordinate.
+- Java 25 CI for this change is pending. No Bedrock live-server runtime verification is claimed.
