@@ -40,6 +40,7 @@ public class ServerScheduler {
      */
     private final AtomicInteger inFlightAsyncTasks = new AtomicInteger();
     private final Object asyncTaskDrainLock = new Object();
+    private final Object lifecycleLock = new Object();
     // Submitters count themselves in before reading this, and close() sets it before counting. Either
     // a submitter sees closed, or close() sees its task.
     private volatile boolean closed;
@@ -436,19 +437,23 @@ public class ServerScheduler {
             throw new PluginException("Attempted to register a task with negative delay or period.");
         }
 
-        TaskHandler taskHandler = new TaskHandler(plugin, task, nextTaskId(), asynchronous);
-        taskHandler.setDelay(delay);
-        taskHandler.setPeriod(period);
-        taskHandler.setNextRunTick(taskHandler.isDelayed() ? currentTick + taskHandler.getDelay() : currentTick);
+        synchronized (this.lifecycleLock) {
+            if (this.closed) {
+                throw new RejectedExecutionException("The scheduler is closed");
+            }
+            TaskHandler taskHandler = new TaskHandler(plugin, task, nextTaskId(), asynchronous);
+            taskHandler.setDelay(delay);
+            taskHandler.setPeriod(period);
+            taskHandler.setNextRunTick(taskHandler.isDelayed() ? currentTick + taskHandler.getDelay() : currentTick);
 
-        if (task instanceof Task) {
-            ((Task) task).setHandler(taskHandler);
+            if (task instanceof Task) {
+                ((Task) task).setHandler(taskHandler);
+            }
+
+            pending.offer(taskHandler);
+            taskMap.put(taskHandler.getTaskId(), taskHandler);
+            return taskHandler;
         }
-
-        pending.offer(taskHandler);
-        taskMap.put(taskHandler.getTaskId(), taskHandler);
-
-        return taskHandler;
     }
 
     @ApiStatus.Internal
@@ -612,7 +617,9 @@ public class ServerScheduler {
     }
 
     public void close() {
-        this.closed = true;
+        synchronized (this.lifecycleLock) {
+            this.closed = true;
+        }
         // A borrowed pool outlives this scheduler and is shut down by whoever created it, so the
         // best we can do is wait for the work we submitted before the caller releases its resources.
         if (!this.ownsAsyncPool) {
