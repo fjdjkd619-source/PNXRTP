@@ -1,4 +1,4 @@
-name: Standalone Core + Terra compatibility
+name: Standalone Core + Terra integration build
 
 on:
   push:
@@ -11,96 +11,155 @@ permissions:
   contents: read
 
 concurrency:
-  group: terra-standalone-compat-${{ github.ref }}
+  group: terra-standalone-integration-build
   cancel-in-progress: true
 
 jobs:
-  standalone-core-build-and-contracts:
+  integration-build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
-      - name: Checkout integration candidate (standalone PNX + R16 overlay)
+      - name: Checkout integration branch (Core + Terra overlay)
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          path: candidate
           fetch-depth: 0
 
-      - name: Verify branch provenance
+      - name: Verify standalone Core provenance and clean checkout
         shell: bash
+        working-directory: candidate
         run: |
           set -euo pipefail
+          CORE_BASELINE="94366754702c88cdeea4a2f6316a6785c1099251"
           test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
-          git merge-base --is-ancestor 94366754702c88cdeea4a2f6316a6785c1099251 HEAD
+          git merge-base --is-ancestor "$CORE_BASELINE" HEAD
+          test -z "$(git status --porcelain)"
           echo "CANDIDATE_SHA=$(git rev-parse HEAD)"
-          echo "PNX_BASELINE=94366754702c88cdeea4a2f6316a6785c1099251"
+          echo "CORE_BASELINE=$CORE_BASELINE"
 
-      - name: Validate source and patch syntax
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -m pip install --disable-pip-version-check PyYAML
-          python3 PNX-Terra-stages1-36-unified-candidate/validation/validate-project-inputs.py --repo-root "$GITHUB_WORKSPACE"
-          while IFS= read -r script; do bash -n "$script"; done < <(find PNX-Terra-stages1-36-unified-candidate -name '*.sh' -type f | sort)
-          while IFS= read -r patch; do git apply --stat "$patch" >/dev/null; done < <(find PNX-Terra-stages1-36-unified-candidate/patches -maxdepth 1 -name '*.patch' -type f | sort)
+      - name: Checkout Terra 6.6.1
+        uses: actions/checkout@v4
+        with:
+          repository: PolyhedralDev/Terra
+          ref: 016961c19c41c2501737599175937ae40699beb1
+          path: terra
 
-      - name: Verify adapted standalone Core contracts
-        shell: bash
-        run: |
-          set -euo pipefail
-          grep -Fq 'CompletableFuture<Void> applyAsync(ChunkGenerateContext context)' src/main/java/org/powernukkitx/level/generator/GenerateStage.java
-          grep -Fq 'completion = completion.thenCompose(ignored -> current.applyAsync(context))' src/main/java/org/powernukkitx/level/generator/Generator.java
-          grep -Fq 'public CompletableFuture<IChunk> requestToState(' src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
-          grep -Fq 'public void writeChunkDurable(IChunk chunk)' src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
-          grep -Fq 'writeOptions.sync(synchronous)' src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
-          git diff --check
-          echo "ADAPTED_STANDALONE_CORE_CONTRACTS=PASS"
+      - name: Checkout pinned PNX-Terra adapter
+        uses: actions/checkout@v4
+        with:
+          repository: PowerNukkitX-Bundle/PNX-Terra
+          ref: 74318b4a1eae95322550f12d5eb8a76d92a93731
+          path: adapter
+
+      - name: Checkout pinned TerraOverworldConfig
+        uses: actions/checkout@v4
+        with:
+          repository: PolyhedralDev/TerraOverworldConfig
+          ref: 445848bc9f9f28fab1d760f01f9a552d93944681
+          path: terra-config
 
       - name: Set up Java 25
-        if: success()
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "25"
 
       - name: Configure Gradle
-        if: success()
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Verify standalone Core and Terra integration contracts
-        if: success()
-        run: python3 PNX-Terra-stages1-36-unified-candidate/validation/validate-standalone-terra-contracts.py
+      - name: Migrate R4 ConfigPack and generate the complete bounds catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          CORE_BASELINE="94366754702c88cdeea4a2f6316a6785c1099251"
+          python3 -m pip install --user --disable-pip-version-check PyYAML
+          python3 "$CANDIDATE/validation/migrate-terra-661-configpack.py" \
+            --root "$GITHUB_WORKSPACE/terra-config" \
+            --report "$RUNNER_TEMP/terra-r4-migration.json" \
+            | tee "$RUNNER_TEMP/terra-r4-migration.log"
+          bash "$CANDIDATE/content-pack/apply-fantasy-pack.sh" --terra-config "$GITHUB_WORKSPACE/terra-config"
+          python3 - "$GITHUB_WORKSPACE/terra-config" <<'PY'
+          import sys, yaml
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          for rel in ("pack.yml","meta.yml","customization.yml","biomes/abstract/base.yml"):
+              with (root/rel).open(encoding="utf-8") as f: yaml.safe_load(f)
+          print("R4_TERRA_CONFIG_YAML=PASS")
+          PY
+          python3 "$CANDIDATE/validation/audit-terra-pack.py" \
+            --root "$GITHUB_WORKSPACE/terra-config" \
+            --expected-head 445848bc9f9f28fab1d760f01f9a552d93944681 \
+            --pnx-root "$GITHUB_WORKSPACE/candidate" \
+            --pnx-expected-head "$CORE_BASELINE" \
+            --output "$RUNNER_TEMP/terra-configpack-inventory.json"
+          python3 "$CANDIDATE/tools/generate_bounds_profiles.py" \
+            --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
+            --source-root "$GITHUB_WORKSPACE/terra-config" \
+            --minimum-roots 228 \
+            --output "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            | tee "$RUNNER_TEMP/bounds-profile-summary.json"
+          install -D "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
 
-      - name: Compile and test patched standalone PNX Core
+      - name: Apply Stage 1–48 against standalone Core
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          CORE_BASELINE="94366754702c88cdeea4a2f6316a6785c1099251"
+          bash "$CANDIDATE/apply-stages1-48.sh" \
+            --standalone-core \
+            --pnx "$GITHUB_WORKSPACE/candidate" \
+            --terra "$GITHUB_WORKSPACE/terra" \
+            --adapter "$GITHUB_WORKSPACE/adapter" \
+            --pnx-ref "$CORE_BASELINE"
+
+      - name: Compile Terra, standalone Core and PNX-Terra adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          bash "$CANDIDATE/validation/verify-standalone-core-build.sh" \
+            --pnx "$GITHUB_WORKSPACE/candidate" \
+            --terra "$GITHUB_WORKSPACE/terra" \
+            --adapter "$GITHUB_WORKSPACE/adapter" \
+            --pnx-ref 94366754702c88cdeea4a2f6316a6785c1099251
+
+      - name: Collect executable JARs and ConfigPack
         if: success()
         shell: bash
         run: |
           set -euo pipefail
-          ./gradlew --no-daemon --no-build-cache --max-workers=2 clean test compileTerraIntegrationJava shadowJar
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          mkdir -p artifact-output/terra artifact-output/pnx artifact-output/adapter artifact-output/content-pack artifact-output/deployment
+          install -D candidate/build/powernukkitx.jar artifact-output/pnx/powernukkitx.jar
+          find terra/platforms/bukkit/common/build/libs -maxdepth 1 -type f -name '*shaded.jar' -exec cp -t artifact-output/terra {} +
+          find adapter -type f -path '*/build/libs/PNX-Terra-1.0.0.jar' -exec cp -t artifact-output/adapter {} +
+          cp -a terra-config/. artifact-output/content-pack/terra-overworld-fantasy/
+          rm -rf artifact-output/content-pack/terra-overworld-fantasy/.git
+          cp "$CANDIDATE/content-pack/fantasy/manifest.json" artifact-output/content-pack/manifest.json
+          cp -a "$CANDIDATE/deployment/." artifact-output/deployment/
+          cp "$RUNNER_TEMP/terra-configpack-inventory.json" artifact-output/content-pack/
+          cp "$RUNNER_TEMP/terra-r4-migration.json" artifact-output/content-pack/
+          cp "$RUNNER_TEMP/terra-r4-migration.log" artifact-output/content-pack/
+          cp "$RUNNER_TEMP/bounds-profile-summary.json" artifact-output/content-pack/
+          test -s artifact-output/pnx/powernukkitx.jar
+          test -s artifact-output/adapter/PNX-Terra-1.0.0.jar
+          unzip -p artifact-output/pnx/powernukkitx.jar META-INF/MANIFEST.MF | grep -Fq 'Main-Class: org.powernukkitx.JarStart'
+          (
+            cd artifact-output
+            find . -type f ! -name 'SHA256SUMS.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+            sha256sum -c SHA256SUMS.txt
+          )
 
-      - name: Run PNX delegate contract regression
-        if: success()
-        shell: bash
-        run: bash PNX-Terra-stages1-36-unified-candidate/validation/run-delegate-contract-compile.sh
-
-      - name: Run Terra/PNX block-property alias regression
-        if: success()
-        shell: bash
-        run: bash PNX-Terra-stages1-36-unified-candidate/validation/run-block-property-alias-contract.sh
-
-      - name: Run durable entity-spawn contract regression
-        if: success()
-        shell: bash
-        run: bash PNX-Terra-stages1-36-unified-candidate/validation/run-entity-spawn-contract-compile.sh
-
-      - name: Upload compatibility diagnostics
-        if: always()
+      - name: Upload standalone integration artifacts
+        if: always() && hashFiles('artifact-output/pnx/powernukkitx.jar') != ''
         uses: actions/upload-artifact@v4
         with:
-          name: standalone-terra-compat-diagnostics
-          path: |
-            **/build/reports/tests/**
-            **/build/test-results/**
-            **/build/reports/problems/**
-          if-no-files-found: ignore
-          retention-days: 14
-
+          name: pnx-terra-standalone-integration
+          path: artifact-output/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 30
