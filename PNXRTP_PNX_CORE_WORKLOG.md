@@ -90,6 +90,7 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - `ServerScheduler.runTasks()` now catches rejected submissions, preserves the original `TaskHandler`, and retries it on the next heartbeat. This applies to one-shot and repeating scheduled tasks; shutdown rejection is not retried.
 - Added per-task warning suppression while a handler remains deferred, avoiding a log flood during sustained saturation.
 - Added regression coverage proving that a saturated pool rejects overflow without running it on the submitter and that the scheduler later executes a deferred one-shot task on a worker thread.
+- Added a direct `ServerScheduler.supplyAsync()` saturation regression test: executor rejection is surfaced to the caller and the scheduler's in-flight counter is returned to zero, avoiding a shutdown/drain wait leak.
 - Direct executor clients that bypass `ServerScheduler` must handle `RejectedExecutionException`; they are not silently run or discarded. This is intentional explicit backpressure.
 - Verification status for this follow-up: source and test files are committed, but the latest HEAD has no reported commit status checks available through the repository integration. Do not treat the new regression tests or full build as passed until a Java 25 Actions run reports success.
 
