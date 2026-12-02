@@ -93,7 +93,14 @@ else
   exit 1
 fi
 
-echo "[BUILD] Terra 6.6.1 Bukkit-common shaded artifact"
+# Terra 6.6.1's pinned Gradle/Groovy toolchain cannot parse Java 25 class files.
+# Build it under Java 21, then switch to Java 25 for the standalone Core and adapter.
+[[ -n "${JAVA_HOME_21_X64:-}" ]] || { echo "Java 21 toolchain is required for Terra 6.6.1" >&2; exit 1; }
+export JAVA_HOME="$JAVA_HOME_21_X64"
+export PATH="$JAVA_HOME/bin:$PATH"
+java -version
+
+echo "[BUILD] Terra 6.6.1 Bukkit-common shaded artifact (Java 21)"
 (cd "$TERRA" && ./gradlew --no-daemon --build-cache --parallel --max-workers=2 assemble :platforms:bukkit:common:shadowJar --stacktrace)
 mapfile -t TERRA_JARS < <(find "$TERRA/platforms/bukkit/common/build/libs" -maxdepth 1 -type f -name '*shaded.jar' | sort)
 [[ "${#TERRA_JARS[@]}" -eq 1 ]] || {
@@ -117,7 +124,12 @@ POM
 # Build the exact standalone Core checkout with its Java 25 toolchain and patched
 # Terra-facing APIs. The Core branch already owns its protocol/dependency baseline;
 # do not transplant compatibility edits from the retired PNX 3.0.6 pipeline.
-echo "[BUILD] Standalone PowerNukkitX Core"
+[[ -n "${JAVA_HOME_25_X64:-}" ]] || { echo "Java 25 toolchain is required for standalone Core" >&2; exit 1; }
+export JAVA_HOME="$JAVA_HOME_25_X64"
+export PATH="$JAVA_HOME/bin:$PATH"
+java -version
+
+echo "[BUILD] Standalone PowerNukkitX Core (Java 25)"
 (cd "$PNX" && ./gradlew --no-daemon --build-cache --parallel --max-workers=2 assemble buildForGithubAction --stacktrace)
 PNX_BUILT_JAR="$PNX/build/powernukkitx.jar"
 [[ -s "$PNX_BUILT_JAR" ]] || { echo "Missing standalone Core runnable JAR: $PNX_BUILT_JAR" >&2; exit 1; }
@@ -139,7 +151,7 @@ path.write_text(content)
 PY
 
 echo "[BUILD] PNX-Terra adapter against standalone Core JAR"
-(cd "$ADAPTER" && ./gradlew --no-daemon --build-cache --parallel --max-workers=2 assemble shadowJar -PpnxJar="$PNX_BUILT_JAR" --stacktrace)
+("$PNX/gradlew" --no-daemon --build-cache --parallel --max-workers=2 -p "$ADAPTER" assemble shadowJar -PpnxJar="$PNX_BUILT_JAR" --stacktrace)
 
 ADAPTER_JAR="$ADAPTER/build/libs/PNX-Terra-1.0.0.jar"
 [[ -s "$ADAPTER_JAR" ]] || {
