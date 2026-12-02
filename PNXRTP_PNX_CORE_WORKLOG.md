@@ -141,3 +141,14 @@ These are source defaults. Existing `pnx.yml` values may override them after ins
 - Added `ChunkIoTaskTrackerTest` covering drain, close-gate rejection, executor rejection accounting, and waiter notification.
 - The unbounded shared executor queue is not changed in this patch: bounded-queue backpressure requires a separate audit of every executor consumer and their retry/error semantics.
 - Status: implementation and regression tests committed; Java 25 CI for the resulting HEAD is pending. This is source-level lifecycle hardening, not runtime verification.
+
+
+## Standalone core verification and villager NBT compatibility
+
+- Commit `f491f62db8ef9f1f166f5aa801d016d6330d3d9c` corrected the checked-exception declaration in `ChunkIoTaskTrackerTest`.
+- Java 25 workflow run `46855873680` completed successfully: clean build, full Gradle regression suite, runnable server JAR upload, and test/coverage report upload all succeeded. This verifies build and automated tests only; it is not a live Bedrock runtime certification.
+- The resulting runnable server JAR artifact is published as `powernukkitx-standalone-java25`; test and coverage reports are published as `pnx-core-test-reports`.
+- A villager persistence mismatch was found: `saveNBT()` writes the legacy `isTrade` flag while `initEntity()` previously restored only `canTrade`. Old saves with `isTrade=false` could therefore fall back to the employed-profession default and incorrectly enable trading.
+- Fixed loading to prefer `canTrade` when present and otherwise restore `isTrade`; added a regression test that removes the newer key and verifies the legacy false value survives loading.
+- Commits `3083d325bd77fe3a91b0b8391a2a455d934c36c7` and `bd14435ceed87bb0a692d5a7ac278a546ae4c03d` contain the implementation and regression test. CI for this new HEAD is pending.
+- Chunk I/O remains intentionally on an unbounded queue pending a complete consumer/retry audit. The storage-lifecycle tracker is verified by the successful CI above, but queue-growth protection is not implemented.
