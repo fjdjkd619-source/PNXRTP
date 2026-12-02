@@ -62,3 +62,26 @@ The pinned upstream adapter contains these classes plus the platform/bootstrap a
 - The full required integration CI and tests pass on the final Stage 2 HEAD.
 
 No runtime certification is claimed by this stage report.
+
+
+## Implementation progress — first compatibility pass
+
+Implemented in the working branch (source-level changes; compile/test status not yet claimed):
+
+- Added `PNXPlatform` and `TerraPlugin` bootstrap sources. The platform registers `terra` before world loading and loads biome handles only through an exact PNX biome mapping; the old fallback to biome ID 1 is removed.
+- Added `PNXBiomeDelegate` and extended `PNXAdapter` with item and biome conversions.
+- Added `PNXBlockType`, classifying both still and flowing PNX water by their registered identifiers.
+- Added PNX item, item-meta, damageable-meta, item-stack, item-type and enchantment delegates. Item creation rejects unknown IDs instead of wrapping AIR; damageability is conditional on positive registered durability; metadata operations preserve non-enchantment NBT while replacing enchantments.
+- Replaced the old live entity creation in `PNXProtoWorld.spawnEntity` with delegation to `PNXServerWorld.spawnEntity`. This reuses the existing placement-local staged entity, WAL intent, and post-durable-commit activation route. No `PNXEntity` live wrapper was added.
+- Reworked `PNXWorldHandle` block resolution to validate identifiers and supplied properties against registered PNX block schemas, start from the PNX default state, apply typed property values, and throw on unknown/incompatible states instead of silently substituting AIR.
+- Added schema-checked aliases for Terra liquid `level` to PNX `liquid_depth`, snow `layers` to PNX `height`, and Terra `axis` to PNX `pillar_axis` only when the target schema exposes the expected values.
+- Reworked entity-type lookup to reject identifiers absent from `Registries.ENTITY`.
+- Extended the standalone Terra static-contract validator and added the durable entity-spawn contract regression script to compatibility CI.
+
+### Remaining Stage 2 work
+
+1. Obtain a fresh compile result for the current source changes and correct every compiler error.
+2. Add/execute adapter-level tests for item stack/meta round-trips, enchantment registry lookup, damageable/non-damageable items, biome mappings, block default-state/property aliases, and unknown identifier rejection.
+3. Audit all ConfigPack block-state/property variants against the new strict resolver; add only verified semantic aliases and tests.
+4. Verify platform bootstrap compilation and registration against the actual plugin lifecycle; plugin descriptor/resource packaging remains a later integration/packaging stage.
+5. Re-run the full Core and adapter contract suite after each fix. No build, test, or runtime pass is claimed yet.
