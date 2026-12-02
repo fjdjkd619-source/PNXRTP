@@ -33,7 +33,12 @@ diff --git a/src/main/java/org/powernukkitx/level/generator/GenerateStage.java b
 diff --git a/src/main/java/org/powernukkitx/level/generator/Generator.java b/src/main/java/org/powernukkitx/level/generator/Generator.java
 --- a/src/main/java/org/powernukkitx/level/generator/Generator.java
 +++ b/src/main/java/org/powernukkitx/level/generator/Generator.java
-@@ -125,9 +125,20 @@
+@@ -120,14 +120,25 @@
+         GenerateStage stage = findStage(task.firstStage());
+ 
+         if (stage == null) {
+             throw new IllegalStateException("Generation stage '" + task.firstStage() + "' does not exist in generator '" + getName() + "'");
+         }
  
 -        while (stage != null) {
 -            stage.apply(context);
