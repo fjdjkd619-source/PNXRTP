@@ -33,11 +33,32 @@ diff --git a/src/main/java/org/powernukkitx/level/generator/GenerateStage.java b
 diff --git a/src/main/java/org/powernukkitx/level/generator/Generator.java b/src/main/java/org/powernukkitx/level/generator/Generator.java
 --- a/src/main/java/org/powernukkitx/level/generator/Generator.java
 +++ b/src/main/java/org/powernukkitx/level/generator/Generator.java
-@@ -125,6 +125,6 @@
+@@ -125,9 +125,22 @@
  
-         while (stage != null) {
+-        while (stage != null) {
 -            stage.apply(context);
-+            stage.applyAsync(context).join();
-             if (stage.name().equals(task.lastStage())) return;
- 
-             stage = stage.getNextStage();
+-            if (stage.name().equals(task.lastStage())) return;
+-
+-            stage = stage.getNextStage();
+-        }
+-
+-        throw new IllegalStateException("Generation task '" + task.name() + "' reached the end of generator '" + getName() + "' before stage '" + task.lastStage() + "'");
++        CompletableFuture<Void> completion = CompletableFuture.completedFuture(null);
++        boolean reachedLastStage = false;
++        while (stage != null) {
++            final GenerateStage current = stage;
++            completion = completion.thenComposeAsync(ignored -> current.applyAsync(context), current.getExecutor());
++            if (stage.name().equals(task.lastStage())) {
++                reachedLastStage = true;
++                break;
++            }
++            stage = stage.getNextStage();
++        }
++
++        if (!reachedLastStage) {
++            throw new IllegalStateException("Generation task '" + task.name() + "' reached the end of generator '" + getName() + "' before stage '" + task.lastStage() + "'");
++        }
++
++        // The manager owns the task-state transition and marks success only after every
++        // stage future completes. join() is executed by the ForkJoinPool generation worker.
++        completion.join();
