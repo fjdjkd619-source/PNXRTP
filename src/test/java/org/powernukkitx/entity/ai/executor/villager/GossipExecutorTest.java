@@ -21,6 +21,13 @@ class GossipExecutorTest {
     }
 
     @Test
+    void incompleteWheatConversionLeavesUnusedWheatWithDonor() {
+        Item wheat = Item.get(Block.WHEAT, 0, 20);
+
+        assertEquals(9, GossipExecutor.getShareCount(wheat, 10));
+    }
+
+    @Test
     void nonFoodItemsAreNotShareable() {
         assertFalse(GossipExecutor.isShareableFood(Item.get(Block.STONE, 0, 8)));
         assertTrue(GossipExecutor.isShareableFood(Item.get(Item.POTATO, 0, 24)));
