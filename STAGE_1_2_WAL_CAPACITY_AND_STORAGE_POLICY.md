@@ -415,3 +415,33 @@ The final policy should distinguish three separate quantities:
 3. **Maintenance headroom:** aggregate scratch for the complete compaction/rebuild process, plus WAL/checkpoint coexistence and filesystem safety reserve.
 
 The current implementation mostly enforces the first quantity at component level. The second and third are not reserved globally. Capacity admission must be based on the sum of all three, per filesystem volume, and must occur before an operation that can create durable partial progress.
+
+
+## 13. CI/test coverage audit for the active integration branch
+
+The active branch's workflow definitions were inspected at the current source revision.
+
+### Workflows that trigger on pnx-terra-standalone-integration
+
+- `standalone-terra-compat.yml`: prepares pinned Terra/Core/adapter sources, applies the integration overlay, compiles/packages the three components, validates the ConfigPack/catalog and deployment layout, and uploads artifacts. Its called `verify-standalone-core-build.sh` explicitly invokes Gradle `assemble` / `buildForGithubAction` for Core and `assemble` / `shadowJar` for Terra/adapter. The script does not explicitly invoke a Gradle `test` task or the candidate WAL test mains.
+- `pnx-core-standalone-overlay-ci.yml`: applies Core overlay patches and invokes `compileJava`; it is a compile gate, not a WAL test run.
+- `pnx-core-overlay-ci-v2.yml`: applies a subset of Core overlays and invokes `compileJava`; it is also a compile gate, not a WAL test run.
+- `pnx-core-rebase-check.yml`: only triggers for patch/workflow paths or manual dispatch; it applies patches and compiles Core, not the WAL test suite.
+
+### Workflows that do not cover the active branch
+
+- `test-required.yml` is restricted to push/pull_request events on branch `R16`. It includes `validation/run-core-tests.sh` and several contract tests, but it is not triggered by commits on `pnx-terra-standalone-integration`.
+- `test-full-report.yml` is restricted to R16 pull requests/manual dispatch and is non-blocking. It runs upstream Gradle tests, but does not provide active-branch WAL acceptance.
+
+### Exact current-head CI observation
+
+For candidate HEAD `5543fe8caa71832e41ed8294a299d41a9f160496`, the push-triggered runs observed were:
+- PNX Core overlay CI v2 — run `46996930093`, IN PROGRESS at observation;
+- Standalone Core + Terra integration build — run `46996930017`, IN PROGRESS at observation;
+- Standalone Core overlay compile — run `46996929934`, IN PROGRESS at observation.
+
+These runs were triggered by documentation commits and are build/compile evidence only. They are not mini-stage 1.5 acceptance and do not establish that the candidate WAL test classes ran. Final conclusions must use the eventual run conclusions, not this interim snapshot.
+
+### Consequence for Stage 1.2
+
+The active branch currently lacks a dedicated blocking workflow that runs the WAL journal regression mains/tests and disk-failure tests. This is a concrete coverage gap. It should be addressed when test/CI work is authorized in mini-stage 1.4/1.5, rather than silently treating compile-only workflows as WAL test coverage. Stage 1.2 remains an audit/policy activity and does not add a new workflow or change source code.
