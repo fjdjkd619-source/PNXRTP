@@ -8,6 +8,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
@@ -407,18 +409,22 @@ public class ServerScheduler {
     }
 
     public void cancelAllTasks() {
-        for (Map.Entry<Integer, TaskHandler> entry : this.taskMap.entrySet()) {
+        List<TaskHandler> tasks;
+        synchronized (this.lifecycleLock) {
+            tasks = new ArrayList<>(this.taskMap.values());
+            this.taskMap.clear();
+            this.pending.clear();
+            this.queueMap.clear();
+            this.deferredAsyncTaskIds.clear();
+            this.currentTaskId.set(0);
+        }
+        for (TaskHandler taskHandler : tasks) {
             try {
-                entry.getValue().cancel();
+                taskHandler.cancel();
             } catch (RuntimeException ex) {
                 log.error("Exception while invoking onCancel", ex);
             }
         }
-        this.taskMap.clear();
-        this.pending.clear();
-        this.queueMap.clear();
-        this.deferredAsyncTaskIds.clear();
-        this.currentTaskId.set(0);
     }
 
     public boolean isQueued(int taskId) {
@@ -620,6 +626,8 @@ public class ServerScheduler {
         synchronized (this.lifecycleLock) {
             this.closed = true;
         }
+        // Prevent tasks registered concurrently with shutdown from remaining stranded in this scheduler.
+        this.cancelAllTasks();
         // A borrowed pool outlives this scheduler and is shut down by whoever created it, so the
         // best we can do is wait for the work we submitted before the caller releases its resources.
         if (!this.ownsAsyncPool) {
