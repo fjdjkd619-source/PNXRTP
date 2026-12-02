@@ -295,3 +295,19 @@
 - **Результат:** раздел 11 добавлен в WAL report. Mini-stage 1.2 остаётся IN PROGRESS; mini-stage 1.3 не начата.
 - **Commit SHA:** report update — e30f7c709ff69cd552bffdd34ae17ff675c27dbc; ledger commit будет зафиксирован последующим коммитом.
 - **Дальнейшее действие:** завершить оценку multi-journal budget, измерить shard distribution/heap/disk, затем зафиксировать operational envelope и критерии preflight/fail-closed. Не начинать mini-stage 1.3.
+
+
+### 2026-12-03 — LOG-0009 — Failure-order and transient index-quota audit
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** AUDIT | FAILURE-MODE-ANALYSIS | DOCS.
+- **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md; PROJECT_EXECUTION_LEDGER_10_STAGES.md.
+- **Что прослежено:** appendPlacement, appendAnchorStarted, appendAnchorCompleted, appendChunkApplied, appendFrame, appendToHistory, index publication, recovery acceptRecovered, compact/checkpoint/marker/truncate и torn-tail preservation.
+- **Подтверждённая модель:** logical count/identity checks выполняются до WAL append; WAL frame force происходит до history spool и derived-index writes. Любой post-WAL history/index failure переводит активный journal в poisoned state, а WAL остаётся authoritative для rebuild. Физические shard entry/byte/total quotas не проверяются до WAL force; при persistent capacity failure повторный rebuild может упасть на той же причине.
+- **Новое disk quota finding:** 64 GiB MAX_TOTAL_BYTES считает committed shard destination files. Во время atomic replacement old shard и новый .tmp файл сосуществуют; временный файл не учитывается в totalBytes. Значит 64GiB — предел committed index, не физического peak usage. При замене требуется дополнительное место до размера нового shard (до 80 MiB); для нового shard временная запись также дублирует его размер. Аналогичная coexistence уже отмечена для checkpoint payload/final temporary files и старого WAL/checkpoint.
+- **Положительные гарантии:** appendFrame пытается truncate+force rollback при write/force failure; poison при неудачном rollback; atomic shard/checkpoint replacement без non-atomic fallback; compaction truncates WAL только после checkpoint+marker publication; torn tail сохраняется в evidence file с directory force перед truncate.
+- **Пробелы:** disk-full/fault-injection не запускались; aggregate free-space reservation отсутствует; нет глобального сериализатора compaction/rebuild между независимыми journal instances; физические shard quota не входят в pre-WAL admission.
+- **Политическое уточнение:** различать committed quota, atomic-replacement headroom и maintenance headroom. Admission должен резервировать их сумму на конкретном filesystem volume до потенциально durable partial progress.
+- **Проверки:** exact source methods прочитаны; только static failure-mode audit. Build/tests/runtime не запускались; сервер не запускался.
+- **Результат:** раздел 12 добавлен в WAL report. Mini-stage 1.2 остаётся IN PROGRESS; mini-stage 1.3 не начата.
+- **Commit SHA:** report update — 1b7b446ca8582cd0b5cfb837e938ff2600876ae1; ledger commit будет зафиксирован последующим коммитом.
+- **Дальнейшее действие:** завершить оценку допустимого multi-world concurrency и записать окончательный policy baseline; определить необходимые evidence gates для закрытия 1.2. Не менять source code до начала 1.3.
