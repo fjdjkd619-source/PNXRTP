@@ -145,15 +145,18 @@ public class RouteUpdater {
     protected boolean shouldUpdateRoute(EntityIntelligent entity) {
         //this optimization only applies to entities in non-active chunks
         if (entity.isActive()) return true;
-        //the endpoint changed or it's the first calculation, so recalculation is needed
-        if (routeFinder.getTarget() == null || hasNewUnCalMoveTarget(entity)) return true;
-        Set<ChunkSectionVector> passByChunkSections = calPassByChunkSections(routeFinder.getRoute().stream().map(Node::getVector3).toList(), entity.level);
-        long total = 0;
-        for (ChunkSectionVector section : passByChunkSections) {
-            total += getSectionBlockChange(entity.level, section);
+        synchronized (routeFinder) {
+            //the endpoint changed or it's the first calculation, so recalculation is needed
+            if (routeFinder.getTarget() == null || hasNewUnCalMoveTarget(entity)) return true;
+            Set<ChunkSectionVector> passByChunkSections = calPassByChunkSections(
+                    routeFinder.getRoute().stream().map(Node::getVector3).toList(), entity.level);
+            long total = 0;
+            for (ChunkSectionVector section : passByChunkSections) {
+                total += getSectionBlockChange(entity.level, section);
+            }
+            //a Section changed, so recalculation is needed
+            return blockChangeCache != total;
         }
-        //a Section changed, so recalculation is needed
-        return blockChangeCache != total;
     }
 
     /**
