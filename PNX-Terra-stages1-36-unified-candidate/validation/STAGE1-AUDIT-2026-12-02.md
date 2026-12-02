@@ -358,3 +358,8 @@ The current candidate has staged sign/container/spawner delegates, and its spawn
 - `PNXProtoWorld.getBlockEntity()` remains null; the structure-stage path uses `PNXServerWorld`, but the required NBT/loot path must be proven there.
 
 Thus the current adapter does not yet demonstrate the loot-table behavior explicitly required by the packaged ConfigPack. This is a concrete compatibility acceptance criterion, not a speculative general feature request. The spawner path is present in source but still requires integration/regression tests against the PNX entity registry and durable BlockEntity applier.
+
+
+### PNX spawner identifier registry check
+
+The PNX Core `EntityRegistry` registers both `SPIDER` and `PHANTOM` using canonical identifiers from `EntityID` (`minecraft:spider` and `minecraft:phantom`). Therefore the two explicit ConfigPack spawner identifiers are present in the Core registry source. This removes an identifier-availability concern for those two types, but does not replace the required test of the staged BlockEntity NBT/commit/activation path.
