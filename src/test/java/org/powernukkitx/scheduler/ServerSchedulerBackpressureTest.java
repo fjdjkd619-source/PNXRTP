@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -170,6 +171,78 @@ class ServerSchedulerBackpressureTest {
 
             assertFalse(scheduler.isQueued(pendingTask.getTaskId()));
             assertEquals(0, scheduler.getQueueSize());
+        } finally {
+            scheduler.close();
+            pool.shutdownNow();
+        }
+    }
+
+    @Test
+    void asynchronousTaskReceivesActualScheduledTick() throws InterruptedException {
+        AsyncPool pool = new AsyncPool(1);
+        ServerScheduler scheduler = new ServerScheduler(pool);
+        CountDownLatch completed = new CountDownLatch(1);
+        AtomicInteger observedTick = new AtomicInteger(-1);
+        try {
+            Task task = new Task() {
+                @Override
+                public void onRun(int currentTick) {
+                    observedTick.set(currentTick);
+                    completed.countDown();
+                }
+            };
+            scheduler.scheduleDelayedTask(task, 0, true);
+            scheduler.mainThreadHeartbeat(42);
+
+            assertTrue(completed.await(5, TimeUnit.SECONDS));
+            assertEquals(42, observedTick.get());
+        } finally {
+            scheduler.close();
+            pool.shutdownNow();
+        }
+    }
+
+    @Test
+    void concurrentCancellationInvokesOnCancelOnlyOnce() throws InterruptedException {
+        AsyncPool pool = new AsyncPool(1);
+        ServerScheduler scheduler = new ServerScheduler(pool);
+        CountDownLatch ready = new CountDownLatch(2);
+        CountDownLatch start = new CountDownLatch(1);
+        AtomicInteger cancelCalls = new AtomicInteger();
+        try {
+            Task task = new Task() {
+                @Override
+                public void onRun(int currentTick) {
+                }
+
+                @Override
+                public void onCancel() {
+                    cancelCalls.incrementAndGet();
+                }
+            };
+            TaskHandler handler = scheduler.scheduleDelayedTask(task, 100);
+            Runnable cancel = () -> {
+                ready.countDown();
+                try {
+                    start.await();
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                }
+                handler.cancel();
+            };
+            Thread first = new Thread(cancel);
+            Thread second = new Thread(cancel);
+            first.start();
+            second.start();
+            assertTrue(ready.await(5, TimeUnit.SECONDS));
+            start.countDown();
+            first.join(5000);
+            second.join(5000);
+
+            assertFalse(first.isAlive());
+            assertFalse(second.isAlive());
+            assertEquals(1, cancelCalls.get());
+            assertTrue(handler.isCancelled());
         } finally {
             scheduler.close();
             pool.shutdownNow();
