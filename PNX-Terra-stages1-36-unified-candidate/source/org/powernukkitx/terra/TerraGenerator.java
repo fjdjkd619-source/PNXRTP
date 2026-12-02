@@ -368,7 +368,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
 
     class PopulateStage extends GenerateStage {
         @Override public void apply(ChunkGenerateContext context) {
-            final IChunk chunk=context.getChunk();chunk.setChunkState(ChunkState.POPULATED);
+            final IChunk chunk=context.getChunk();
             final int chunkX=chunk.getX(),chunkZ=chunk.getZ();
             PnxGenerationJournalRuntime runtime=getJournalRuntime(context.getLevel());
             ChunkPos anchor=new ChunkPos(chunkX,chunkZ);
