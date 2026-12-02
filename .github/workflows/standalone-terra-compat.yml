@@ -147,7 +147,7 @@ jobs:
           set -euo pipefail
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
           mkdir -p artifact-output/terra artifact-output/pnx artifact-output/adapter artifact-output/content-pack/terra-overworld-fantasy artifact-output/deployment
-          install -D pnx/build/powernukkitx.jar artifact-output/pnx/powernukkitx.jar
+          install -D pnx/build/libs/powernukkitx.jar artifact-output/pnx/powernukkitx.jar
           find terra/platforms/bukkit/common/build/libs -maxdepth 1 -type f -name '*shaded.jar' -exec cp -t artifact-output/terra {} +
           find adapter -type f -path '*/build/libs/PNX-Terra-1.0.0.jar' -exec cp -t artifact-output/adapter {} +
           cp -a terra-config/. artifact-output/content-pack/terra-overworld-fantasy/
