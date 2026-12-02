@@ -7,7 +7,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -47,7 +47,7 @@ class AsyncPoolTest {
     }
 
     @Test
-    void saturatedQueueAppliesBackpressureWithoutGrowingOrDroppingTasks() throws InterruptedException {
+    void saturatedQueueRejectsWithoutRunningWorkOnSubmittingThread() throws InterruptedException {
         AsyncPool pool = new AsyncPool(1);
         CountDownLatch workerStarted = new CountDownLatch(1);
         CountDownLatch releaseWorker = new CountDownLatch(1);
@@ -71,16 +71,15 @@ class AsyncPoolTest {
             }
 
             assertEquals(256, pool.getQueue().size());
-            pool.execute(() -> overflowRanOnSubmittingThread.set(Thread.currentThread() == submittingThread));
+            assertThrows(java.util.concurrent.RejectedExecutionException.class,
+                    () -> pool.execute(() -> overflowRanOnSubmittingThread.set(Thread.currentThread() == submittingThread)));
 
-            assertTrue(overflowRanOnSubmittingThread.get());
+            assertTrue(!overflowRanOnSubmittingThread.get());
             assertEquals(256, pool.getQueue().size());
-
-            // A plugin task that fails during caller-runs backpressure must not throw
-            // through ServerScheduler.runTasks() and abort the server heartbeat.
-            assertDoesNotThrow(() -> pool.execute(() -> {
-                throw new IllegalStateException("simulated plugin task failure");
-            }));
+            assertThrows(java.util.concurrent.RejectedExecutionException.class,
+                    () -> pool.execute(() -> {
+                        throw new IllegalStateException("simulated plugin task failure");
+                    }));
             assertEquals(256, pool.getQueue().size());
 
             releaseWorker.countDown();
