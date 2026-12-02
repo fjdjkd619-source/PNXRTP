@@ -154,8 +154,6 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
         super(chunk, nbt);
 
         this.tierExpRequirement = new int[]{0, 10, 70, 150, 250};
-
-        applyProfession();
     }
 
     @Override
@@ -529,6 +527,10 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
         this.setPersistent(true);
         this.setTradingPlayer(0L);
         final CompoundTag nbtMap = this.getNbt();
+        boolean hasPersistedCanTrade = nbtMap.contains("canTrade");
+        boolean persistedCanTrade = hasPersistedCanTrade && nbtMap.getBoolean("canTrade");
+        boolean hasPersistedDisplayName = nbtMap.contains("displayName");
+        String persistedDisplayName = hasPersistedDisplayName ? nbtMap.getString("displayName") : null;
         if (!nbtMap.contains("tradeSeed")) {
             this.setTradeSeed(new NukkitRandom().nextInt(Integer.MAX_VALUE - 1));
         } else {
@@ -615,9 +617,6 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
                 inventory.setItem(slot, ItemHelper.read(item));//inventory 0-39
             }
         }
-        if (canTrade) {
-            tradeInventory = new TradeInventory(this);
-        }
         if (!isBaby() && getProfession() == 0 && getVillageUuid() == null) {
             List<Profession> professions = new ArrayList<>();
             for (Profession profession : Profession.getProfessions().values()) {
@@ -627,8 +626,17 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
             }
             if (!professions.isEmpty()) {
                 Profession profession = professions.get(ThreadLocalRandom.current().nextInt(professions.size()));
-                setProfession(profession.getIndex(), true);
+                setProfession(profession.getIndex(), false);
             }
+        }
+
+        // Rebuild offers only after profession, trade seed and biome clothing have all been restored.
+        applyProfession();
+        if (hasPersistedDisplayName) {
+            setDisplayName(persistedDisplayName);
+        }
+        if (hasPersistedCanTrade && !persistedCanTrade && profession != 0 && profession != 14) {
+            setCanTrade(false);
         }
     }
 
@@ -804,6 +812,7 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
     }
 
     public boolean setProfessionBlock(Block block) {
+        if (block == null) return false;
         for (Profession profession : Profession.getProfessions().values()) {
             if (getTradeExp() != 0 && profession.getIndex() != getProfession()) continue;
             if (block.getId().equals(profession.getBlockID())) {
@@ -961,8 +970,8 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
      */
     public void setMaxTradeTier(int maxTradeTier) {
         this.maxTradeTier = maxTradeTier;
-        this.setDataProperty(ActorDataTypes.MAX_TRADE_TIER, 5);
-        this.nbt.putInt("maxTradeTier", this.tradeTier);
+        this.setDataProperty(ActorDataTypes.MAX_TRADE_TIER, maxTradeTier);
+        this.nbt.putInt("maxTradeTier", maxTradeTier);
     }
 
     @Override
@@ -988,9 +997,9 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
      * @param tradeExp the villager's current experience value to set
      */
     public void setTradeExp(int tradeExp) {
-        this.tradeExp = tradeExp;
-        this.setDataProperty(ActorDataTypes.TRADE_EXPERIENCE, 10);
-        this.nbt.putInt("tradeExp", this.tradeTier);
+        this.tradeExp = Math.max(0, tradeExp);
+        this.setDataProperty(ActorDataTypes.TRADE_EXPERIENCE, this.tradeExp);
+        this.nbt.putInt("tradeExp", this.tradeExp);
     }
 
 
@@ -1021,8 +1030,8 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
     }
 
     public void addExperience(int xp) {
-        this.tradeExp += xp;
-        this.setDataProperty(ActorDataTypes.TRADE_EXPERIENCE, this.tradeExp);
+        if (xp <= 0) return;
+        setTradeExp(this.tradeExp + xp);
         int next = getTradeTier() + 1;
         if (next < this.tierExpRequirement.length && tradeExp >= this.tierExpRequirement[next]) {
             setTradeTier(next + 1);
@@ -1078,19 +1087,27 @@ public class EntityVillagerV2 extends EntityIntelligent implements InventoryHold
     }
 
     public void applyProfession() {
-        if (this.profession == 0) {
+        // Remove every previous offer before rebuilding, so profession changes cannot leave stale
+        // network recipe IDs behind in the shared recipe registry.
+        this.getTradeNetIds().forEach(TradeRecipeBuildUtils.RECIPE_MAP::remove);
+        this.getTradeNetIds().clear();
+
+        Profession professionData = Profession.getProfession(this.profession);
+        if (this.profession == 0 || this.profession == 14 || professionData == null) {
             this.setCanTrade(false);
-        } else {
-            this.getTradeNetIds().forEach(TradeRecipeBuildUtils.RECIPE_MAP::remove);
-            Profession profession = Profession.getProfession(this.profession);
-            setDisplayName(profession.getName());
-            for (CompoundTag trade : profession.buildTrades(getTradeSeed(), getClothing()).getAll()) {
+            return;
+        }
+
+        setDisplayName(professionData.getName());
+        var trades = professionData.buildTrades(getTradeSeed(), getClothing());
+        if (trades != null) {
+            for (CompoundTag trade : trades.getAll()) {
                 this.getTradeNetIds().add(trade.getInt("netId"));
             }
-            this.setCanTrade(true);
-            if (tradeInventory == null) {
-                tradeInventory = new TradeInventory(this);
-            }
+        }
+        this.setCanTrade(true);
+        if (tradeInventory == null) {
+            tradeInventory = new TradeInventory(this);
         }
     }
 
