@@ -203,3 +203,22 @@ No adapter/Core implementation changes were made in this continuation. Do not de
 The `.env` ignore rule was restored after the preceding audit continuation. The verified rules are `.env`, `.env.*`, and `!.env.example`. The branch tree contains no tracked `.env` or `.env.*` path. This closes the repository-hygiene item without changing Core or adapter implementation sources.
 
 Latest branch HEAD after this follow-up: `a0dc24c601802d546a8da9238943ca13ba252341`. The report remains open: API/contract inventory, installed-server binary provenance, and a current-HEAD CI result are still outstanding.
+
+
+## Terra 6.6.1 API source contract verification
+
+The pinned Terra source commit used by the historical packaging workflow is `PolyhedralDev/Terra@016961c19c41c2501737599175937ae40699beb1`. Its `common/api` source was inspected directly to verify the adapter contracts rather than relying only on adapter-side imports.
+
+Confirmed API requirements relevant to the candidate:
+
+- Terra `Platform` is a substantial platform contract: it requires configuration-pack registry, addon registry, item/world handles, Terra config, event manager, profiler, data folder, generation-thread count, initialization/reload and loader registration. A missing `PNXPlatform` is therefore not a trivial one-method shim; it is the platform integration root.
+- Terra `WorldHandle` requires block-state parsing, canonical air state, and entity-type lookup. Terra `ItemHandle` requires item creation from serialized data plus enchantment lookup/listing. These are separate from inventory stack wrappers and must use PNX registries rather than placeholder values.
+- Terra `BlockType` requires default state, solidity and water classification. The candidate's missing `PNXBlockType` is required by the actual `BlockState.getBlockType()` API contract, not an optional helper.
+- Terra `ItemStack` requires amount get/set, item type, item metadata get/set, and damageability semantics. The candidate's missing `PNXItemStack` therefore cannot be safely replaced by a wrapper exposing only a raw PNX item handle.
+- Terra `WritableWorld` requires `spawnEntity`, block-state writes, and inherits `ReadableWorld`'s block-entity lookup. The candidate's `PNXProtoWorld` implements these methods, but its entity spawn route currently uses ordinary entity creation and its block-entity lookup returns null. This confirms those are required behavior gaps under Terra's interface, not optional adapter enhancements.
+- Terra `Biome` exposes a `PlatformBiome` whose API is only a marker `Handle`; it does not promise that `getHandle()` is an integer. The direct cast to `Integer` in the candidate is not justified by Terra's API and requires a concrete PNX platform-biome implementation plus explicit registry mapping.
+- Terra `ProtoWorld` extends `WritableWorld`; `ProtoChunk` extends `ChunkAccess`. The adapter must keep proto-chunk writes distinct from structure/world writes and preserve the transactional write route for placement operations.
+
+This confirms the current compile and source blockers are genuine missing platform/delegate contracts. It also narrows the next API audit: inspect every implementation against the above full interfaces, then compare required feature-pack operations to the available PNX block/item/biome/BlockEntity registries.
+
+The exact Terra source revision above is a pinned source reference in the repository's historical packaging workflow. It does not by itself prove the actual Terra JAR currently deployed on the user's server is byte-identical to a build from that revision.
