@@ -324,3 +324,16 @@
 - **Проверки:** exact workflow YAML и build script прочитаны на exact HEAD; это анализ конфигурации, не BUILD PASSED/TESTS PASSED.
 - **Commit SHA:** report update — 579334329b4ec90b16e7aa7aa6e3c16e00923943; ledger commit будет зафиксирован последующим коммитом.
 - **Дальнейшее действие:** проверить финальные outcomes текущих compile/integration runs; затем продолжить capacity analysis и определить требуемые evidence gates. Не переходить к 1.3.
+
+
+### 2026-12-03 — LOG-0011 — Host-envelope and provisional global admission policy
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** CAPACITY-POLICY | DOCS.
+- **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md; PROJECT_EXECUTION_LEDGER_10_STAGES.md.
+- **Контекст хоста:** последний сообщённый пользователем профиль на 2026-12-02 — Ryzen 7 5700X, 2 выделенных CPU cores, 4 GiB RAM, Pterodactyl/Docker. Текущие disk capacity/free space и JVM -Xmx не установлены.
+- **Вывод:** 1.06 GiB scratch estimate существенен относительно reported host envelope; 4 GiB container RAM нельзя считать WAL heap budget, так как память разделяется PNX/Terra/plugins/native/direct buffers/thread stacks/cache/OS overhead. Без Xmx/direct memory и heap baseline нельзя назначить numeric safe heap cap; без свободного диска и размера volume нельзя назначить supported world count или reserve.
+- **Предварительная политика (не реализована):** один крупный compaction/rebuild maintenance task на процесс до измерений; обычные shard ops отдельно ограничивать измеренным working set; disk reserve на уровне filesystem должен включать scratch, checkpoint/WAL coexistence, atomic-replacement temp и safety margin; admission должен отказывать в открытии/maintenance, если ресурс не зарезервирован, без eviction committed identities.
+- **Проверки:** пользовательский ресурсный профиль взят из последнего известного сообщения 2026-12-02; source-derived scratch envelope из Section 10. Числовые глобальные лимиты не назначались без Xmx/disk evidence. Code не менялся.
+- **Результат:** Section 14 фиксирует host envelope и provisional policy; mini-stage 1.2 остаётся IN PROGRESS.
+- **Commit SHA:** report update — ad86d798d8376a073ed3cabcd55469a652635d9b; ledger commit будет зафиксирован последующим коммитом.
+- **Дальнейшее действие:** проверить финальные текущие CI runs; получить/зафиксировать фактические host Xmx и disk free/capacity в server-readiness этапе; измерить heap/disk peaks и fault injection до закрытия 1.2. Не переходить к 1.3.
