@@ -25,6 +25,7 @@ public class GossipExecutor implements EntityControl, IBehaviorExecutor {
 
     @Override
     public boolean execute(EntityIntelligent entity) {
+        tick++;
         EntityVillagerV2 entity1 = entity.getMemoryStorage().get(type);
         if (entity1 != null) {
             if (entity1.toHorizontal().distance(entity.toHorizontal()) < 2) {
