@@ -368,3 +368,16 @@
 - **Изменения:** добавлен Section 15 в capacity report; обновлён audited HEAD на exact branch HEAD. Ledger update фиксирует новое пользовательское ограничение. Source code, workflows, server config и другие branches не менялись.
 - **Статус:** mini-stage 1.2 остаётся IN PROGRESS. Mini-stage 1.3 NOT STARTED.
 - **Дальнейшие действия:** продолжить source-level capacity analysis и определить тестируемую глобальную storage admission model; собрать оставшиеся host/runtime measurements в соответствующих acceptance этапах. Не переходить к 1.3.
+
+
+### 2026-12-03 — LOG-0014 — Proved retained-history checkpoint payload bound
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** SOURCE-BOUND | CAPACITY-ANALYSIS | DOCS.
+- **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md; PROJECT_EXECUTION_LEDGER_10_STAGES.md.
+- **Проверенные исходники:** JournalCheckpoint.java, PlacementJournal.java, JournalEvent.java, PlacementRecord.java; точные source blob SHAs зафиксированы в GitHub tree для audited branch HEAD.
+- **Доказательство:** retained history ≤450,000 events; placements ≤25,000 и aggregate encoded placement payload ≤64 MiB. В checkpoint non-placement event максимален для ChunkApplied: type 1 + sequence 8 + world-key length 4 + world key 256 + chunk coordinates 8 + digest length 4 + digest 64 =345 bytes. Остальные anchor events ≤277 bytes. Следовательно non-placement events ≤425,000.
+- **Консервативная верхняя оценка:** 64 MiB placement payload +425,000×345 bytes +12 bytes checkpoint payload prefix =213,733,876 bytes =203.83 MiB. Checkpoint payload cap=256 MiB; запас=54,701,580 bytes =52.17 MiB. Оценка игнорирует более строгие ограничения identity bytes и per-kind identity counts, поэтому остаётся консервативной.
+- **Вывод:** текущие retained-event/placement ceilings source-level гарантируют, что валидная retained history сама по себе не должна превысить 256 MiB checkpoint payload. Это SOURCE-BOUNDED, не runtime measurement. Heap peaks у Snapshot/read compatibility APIs и disk coexistence двух checkpoint temp files остаются отдельными рисками.
+- **Проверки:** исходники и кодировки событий прочитаны; арифметика проверена; тесты не запускались, runtime не запускался.
+- **Результат:** Section 16 добавлен в отчёт. Mini-stage 1.2 остаётся IN PROGRESS; мини-стадия 1.3 NOT STARTED.
+- **Дальнейшие действия:** продолжить аудит transient heap и shard serialization, global admission, disk-failure/recovery evidence. Не начинать 1.3.
