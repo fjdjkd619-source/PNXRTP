@@ -298,3 +298,15 @@ A path-level comparison of the pinned upstream adapter source tree with the curr
   - `org/powernukkitx/terra/handles/PNXItemHandle.java`
 
 The candidate does contain `PNXWorldHandle`, but not the platform/plugin bootstrap or the item/biome/block-type/entity wrapper dependencies listed above. The current workflow compiles the candidate overlay without checking out the pinned adapter source, explaining why the missing types remain unresolved. The upstream commit is a concrete source reference for Stage 2; its old direct entity and permissive block/item/biome fallbacks require redesign or strict validation before reuse.
+
+
+### Historical R16 ConfigPack and BoundsCatalog package verification
+
+The downloaded R16 artifact also provides a concrete contrast with the current empty candidate catalog:
+
+- Packaged ConfigPack inventory reports 235 unique feature roots, 300 TerraScript files, 346 feature YAML files, 25 schematics, and 28 structure YAML definitions.
+- Packaged bounds summary reports 235 generated profiles: 118 static profiles and 117 runtime-bounded profiles, with zero unverified deny-all profiles.
+- The packaged adapter JAR's compiled `OrigenBoundsCatalog` static initializer allocates an array of exactly 235 map entries (`sipush 235` in bytecode), independently confirming that the historical release JAR contains the generated catalog rather than an empty placeholder.
+- The packaged inventory reports zero block-identifier mismatches and zero unmatched property variants for its audited PNX mapping revision, but also records 206 unresolved dynamic block expressions in the general ConfigPack analysis. These inventory statuses are not runtime certification.
+
+This confirms that the older R16 packaging pipeline did produce a materially more complete release artifact than the current standalone compatibility workflow. It does not prove that the current candidate has migrated/packaged the same ConfigPack or that the historical artifact is installed on the server.
