@@ -66,11 +66,17 @@ jobs:
           ref: 445848bc9f9f28fab1d760f01f9a552d93944681
           path: terra-config
 
-      - name: Set up Java 25
+      - name: Set up Java 25 for standalone Core
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "25"
+
+      - name: Set up Java 21 for Terra 6.6.1
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
 
       - name: Configure Gradle
         uses: gradle/actions/setup-gradle@v4
