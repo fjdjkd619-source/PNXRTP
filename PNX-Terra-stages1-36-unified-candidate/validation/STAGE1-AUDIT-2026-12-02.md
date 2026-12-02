@@ -222,3 +222,20 @@ Confirmed API requirements relevant to the candidate:
 This confirms the current compile and source blockers are genuine missing platform/delegate contracts. It also narrows the next API audit: inspect every implementation against the above full interfaces, then compare required feature-pack operations to the available PNX block/item/biome/BlockEntity registries.
 
 The exact Terra source revision above is a pinned source reference in the repository's historical packaging workflow. It does not by itself prove the actual Terra JAR currently deployed on the user's server is byte-identical to a build from that revision.
+
+
+### BlockEntity factory detail — further source trace
+
+The staged `PNXServerWorld.getBlockEntity()` factory was traced through its full dispatch:
+
+- New staged block entities are created only for PNX block classes assignable to sign, mob-spawner, or inventory-holder categories.
+- Container inventory size is inferred from implementation class-name substrings (chest/barrel/shulker = 27; dispenser/dropper/crafter = 9; hopper/brewing stand = 5; furnace/smoker = 3). Unknown inventory-holder types throw rather than guessing.
+- Staged containers currently receive an empty initial NBT and `existing = null`; no general NBT migration or inventory metadata round-trip is demonstrated.
+- Reads of already-loaded live BlockEntities return `PNXBlockEntityDelegate`, whose `update()` always throws because the live update path is not journal-backed.
+- Reads through `PNXProtoWorld` still return null before reaching this factory.
+
+This is a constrained, fail-closed subset and must be checked against every BlockEntity type actually used by the migrated ConfigPack. It is not evidence of full Terra BlockEntity support.
+
+### Current-HEAD CI limitation
+
+The GitHub Actions history queried after the audit/report commits still contains no run whose `head_sha` matches the current report commit. The last completed run is still the failed run on `f75d7e7...`. The active workflow supports `workflow_dispatch`, but the connected GitHub actions available in this session expose read/log/rerun operations and no workflow-dispatch operation. Therefore a fresh current-HEAD CI result cannot be initiated through the available GitHub connection in this session; this remains an explicit Stage 1 evidence gap rather than being represented as a pass.
