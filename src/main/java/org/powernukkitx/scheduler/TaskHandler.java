@@ -20,7 +20,7 @@ public class TaskHandler {
     private int lastRunTick;
     private int nextRunTick;
 
-    private boolean cancelled;
+    private volatile boolean cancelled;
 
     public TaskHandler(Plugin plugin, Runnable task, int taskId, boolean asynchronous) {
         this.asynchronous = asynchronous;
@@ -77,7 +77,7 @@ public class TaskHandler {
         this.lastRunTick = lastRunTick;
     }
 
-    public void cancel() {
+    public synchronized void cancel() {
         if (!this.isCancelled() && this.task instanceof Task) {
             ((Task) this.task).onCancel();
         }
