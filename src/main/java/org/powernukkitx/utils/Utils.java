@@ -397,8 +397,10 @@ public class Utils {
      * @return the thread count, at least 1
      */
     public static int backgroundPoolThreads(boolean levelThreadMode) {
-        final int processors = Runtime.getRuntime().availableProcessors();
-        return !levelThreadMode && processors > 2 ? processors - 1 : processors;
+        final int processors = Math.max(1, Runtime.getRuntime().availableProcessors());
+        // In shared level mode, reserve one CPU for the main tick/network work. A separate
+        // compute pool and route-finding pool otherwise compete with the server tick on small hosts.
+        return levelThreadMode ? processors : Math.max(1, processors - 1);
     }
 
     /**
