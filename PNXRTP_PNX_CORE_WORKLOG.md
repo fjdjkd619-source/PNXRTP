@@ -76,6 +76,13 @@
 
 These are source defaults. Existing `pnx.yml` values may override them after installation; inspect the generated/current configuration and set the matching keys deliberately. Actual performance improvement must be measured on the target server with two players online; no runtime claim is made until that test is completed.
 
+## Latest CI and overload regression coverage
+
+- Added `.github/workflows/pnx-core-standalone-ci.yml`: pushes to this branch run a clean Java 25 Gradle build and the complete test suite, then publish the runnable server JAR and test/coverage reports as Actions artifacts.
+- Expanded `AsyncPoolTest` with a saturation test: it fills the bounded 256-task queue, verifies that overflow uses caller-runs backpressure without expanding the queue, and confirms queued tasks still complete.
+- Backpressure trade-off: when the queue is full, the submitting thread executes the overflow task. This prevents unbounded thread creation and silent task loss, but under sustained overload a submission made from the tick thread can still increase tick time. The queue absorbs short bursts; it does not eliminate overload.
+- A fresh build on the latest source is pending. No new build/test pass is claimed until the Actions run completes.
+
 ## Isolation
 
 - The existing generator project and its `main` branch were not modified.
