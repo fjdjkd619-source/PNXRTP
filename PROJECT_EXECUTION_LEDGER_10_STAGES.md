@@ -254,3 +254,14 @@
 - **Результат:** один follow-up пункт mini-stage 1.2 закрыт статическим доказательством; сама mini-stage остаётся IN PROGRESS из-за shard preflight/allocation, global resource budget, rebuild/heap/disk measurement и fault-injection gaps.
 - **Commit SHA:** report update — 26d6d4ae48cfae5f5e1e3255522ea03565e1c49a; ledger commit будет зафиксирован следующим коммитом.
 - **Дальнейшее действие:** проверить допустимые размеры/числа identity keys против фактических index projections, затем определить проверяемые target-host budgets и измерения. Не переходить к mini-stage 1.3.
+
+
+### 2026-12-03 — LOG-0006 — Обновление активного статуса мини-стадии 1.2
+- **Стадия / мини-стадия:** управление Stage 1 / 1.2.
+- **Тип:** DOCS | PROJECT-STATE.
+- **Изменённый путь:** PROJECT_EXECUTION_LEDGER_10_STAGES.md.
+- **Что изменено:** общий статус Stage 1 и строка текущих мини-стадий обновлены: 1.2 теперь IN PROGRESS; 1.3–1.5 остаются NOT STARTED. Это устраняет устаревшее значение NOT STARTED после начала WAL-аудита.
+- **Проверки:** перед обновлением проверены refs всех трёх веток; после обновления exact HEAD рабочей ветки — f59bf81058293df01bd22f74c6c7471eb83de263. Запрос workflow runs и combined status для этого документационного HEAD вернул пустые наборы; это не является ни успехом, ни провалом сборки/тестов и не засчитывается в 1.5.
+- **Результат:** статус в главном ledger синхронизирован с фактическим ходом работ. Mini-stage 1.2 остаётся IN PROGRESS.
+- **Commit SHA:** f59bf81058293df01bd22f74c6c7471eb83de263.
+- **Дальнейшее действие:** продолжить mini-stage 1.2; не начинать mini-stage 1.3 до полного закрытия критериев 1.2.
