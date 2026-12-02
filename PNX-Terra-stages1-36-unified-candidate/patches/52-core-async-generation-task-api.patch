@@ -1,0 +1,43 @@
+diff --git a/src/main/java/org/powernukkitx/level/generator/GenerateStage.java b/src/main/java/org/powernukkitx/level/generator/GenerateStage.java
+--- a/src/main/java/org/powernukkitx/level/generator/GenerateStage.java
++++ b/src/main/java/org/powernukkitx/level/generator/GenerateStage.java
+@@ -3,6 +3,7 @@
+ import org.powernukkitx.Server;
+ import com.google.common.base.Preconditions;
+ 
++import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.Executor;
+ 
+ public abstract class GenerateStage {
+@@ -11,6 +12,19 @@
+ 
+     public abstract void apply(ChunkGenerateContext context);
+ 
++    /**
++     * Executes this stage through an asynchronous completion boundary.
++     * The default keeps existing stages synchronous on the generation worker;
++     * stages with asynchronous dependencies may override this method.
++     */
++    public CompletableFuture<Void> applyAsync(ChunkGenerateContext context) {
++        try {
++            apply(context);
++            return CompletableFuture.completedFuture(null);
++        } catch (Throwable failure) {
++            return CompletableFuture.failedFuture(failure);
++        }
++    }
++
+     public abstract String name();
+ 
+     public Executor getExecutor() {
+diff --git a/src/main/java/org/powernukkitx/level/generator/Generator.java b/src/main/java/org/powernukkitx/level/generator/Generator.java
+--- a/src/main/java/org/powernukkitx/level/generator/Generator.java
++++ b/src/main/java/org/powernukkitx/level/generator/Generator.java
+@@ -124,7 +124,7 @@
+ 
+         while (stage != null) {
+-            stage.apply(context);
++            stage.applyAsync(context).join();
+             if (stage.name().equals(task.lastStage())) return;
+ 
+             stage = stage.getNextStage();
