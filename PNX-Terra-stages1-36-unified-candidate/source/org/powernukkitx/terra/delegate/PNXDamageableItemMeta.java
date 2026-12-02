@@ -13,8 +13,8 @@ public final class PNXDamageableItemMeta extends PNXItemMeta implements Damageab
 
     @Override public int getDamage() { return innerItem.getDamage(); }
     @Override public void setDamage(int damage) {
-        if (damage < 0 || damage > innerItem.getMaxDurability()) {
-            throw new IllegalArgumentException("Item damage is outside its registered durability range");
+        if (damage < 0) {
+            throw new IllegalArgumentException("Item damage cannot be negative");
         }
         innerItem.setDamage(damage);
     }
