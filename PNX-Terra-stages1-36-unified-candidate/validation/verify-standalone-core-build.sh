@@ -131,7 +131,7 @@ java -version
 
 echo "[BUILD] Standalone PowerNukkitX Core (Java 25)"
 (cd "$PNX" && ./gradlew --no-daemon --build-cache --parallel --max-workers=2 assemble buildForGithubAction --stacktrace)
-PNX_BUILT_JAR="$PNX/build/powernukkitx.jar"
+PNX_BUILT_JAR="$PNX/build/libs/powernukkitx.jar"
 [[ -s "$PNX_BUILT_JAR" ]] || { echo "Missing standalone Core runnable JAR: $PNX_BUILT_JAR" >&2; exit 1; }
 
 # Compile the adapter against the exact JAR just built, not a floating remote PNX snapshot.
