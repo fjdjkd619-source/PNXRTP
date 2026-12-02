@@ -645,7 +645,7 @@ The anchor/chunk key is Base64URL of 12 fixed bytes (world-length prefix and x/z
 
 ```text
 (8/3 × 32 MiB) + 17 × (2 × 100,000 + 100,000)
-= 49,839,243 bytes (rounded up)
+= 94,578,486 bytes (rounded up)
 ```
 
 The remaining family bounds are:
@@ -656,15 +656,15 @@ The remaining family bounds are:
 - Targets: at most 250,000 target records and 250,000 links; each record is bounded by 23-byte key + 8-byte framing + 4-byte count + 66 bytes per link = 25,250,000 bytes.
 - Shard headers/trailers: 491,520 bytes.
 
-**Combined conservative index-file upper bound: 166,489,627 bytes = approximately 158.78 MiB per world journal root.**
+**Combined conservative index-file upper bound: 211,228,870 bytes = approximately 201.44 MiB per world journal root.**
 
 This bound is conservative with respect to the current logical ceilings and assumes the six known families contain only valid journal-derived entries. It excludes filesystem allocation-unit rounding, directory metadata, unrelated files, stale torn-tail evidence, temporary replacement files and compaction scratch. It also does not guarantee that each individual hash shard remains below 80 MiB: an uneven hash distribution or one large placement plus colliding entries can hit the per-shard limit before the aggregate logical bound is reached.
 
 ### 18.3 Meaning of the configured 64 GiB index quota
 
-The configured MAX_TOTAL_BYTES=64 GiB is approximately **413 times** the source-derived logical aggregate index ceiling of 158.78 MiB. It is therefore a defensive physical quota, not a realistic capacity target for a valid current PlacementJournal state. It is also per index root, not process-wide. The current implementation still lacks a server-wide budget across world roots.
+The configured MAX_TOTAL_BYTES=64 GiB is approximately **325 times** the source-derived logical aggregate index ceiling of 201.44 MiB. It is therefore a defensive physical quota, not a realistic capacity target for a valid current PlacementJournal state. It is also per index root, not process-wide. The current implementation still lacks a server-wide budget across world roots.
 
-Atomic replacement can temporarily retain the old destination and a new temporary shard simultaneously. The additional temporary shard can be up to 80 MiB, so a conservative index-only physical envelope is about 238.78 MiB per world during one shard replacement, before filesystem overhead. This temporary file is not included in totalBytes until publication succeeds.
+Atomic replacement can temporarily retain the old destination and a new temporary shard simultaneously. The additional temporary shard can be up to 80 MiB, so a conservative index-only physical envelope is about 281.44 MiB per world during one shard replacement, before filesystem overhead. This temporary file is not included in totalBytes until publication succeeds.
 
 ### 18.4 WAL file upper bound between compactions
 
