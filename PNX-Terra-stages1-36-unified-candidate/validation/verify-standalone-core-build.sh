@@ -3,6 +3,34 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 usage(){ echo "Usage: $0 --pnx DIR --terra DIR --adapter DIR [--pnx-ref SHA]" >&2; exit 2; }
+
+run_gradle_retry() {
+  local workdir="$1"; shift
+  local label="$1"; shift
+  local attempt=1
+  local status=0
+  local logfile
+  local -a base_command=("$@")
+  while (( attempt <= 3 )); do
+    local -a command=("${base_command[@]}")
+    if (( attempt > 1 )); then command+=(--refresh-dependencies); fi
+    logfile="${RUNNER_TEMP:-/tmp}/${label}-gradle-attempt-${attempt}.log"
+    echo "[BUILD] ${label} attempt ${attempt}/3"
+    set +e
+    (cd "$workdir" && "${command[@]}") 2>&1 | tee "$logfile"
+    status=${PIPESTATUS[0]}
+    set -e
+    if (( status == 0 )); then return 0; fi
+    if (( attempt < 3 )) && grep -Eiq 'status code (502|503|504|429)|Bad Gateway|Service Unavailable|Gateway Timeout|Read timed out|Connection reset|Temporary failure in name resolution' "$logfile"; then
+      echo "[BUILD] Transient repository/network failure in ${label}; retrying after backoff."
+      sleep $((attempt * 15))
+      attempt=$((attempt + 1))
+      continue
+    fi
+    return "$status"
+  done
+  return "$status"
+}
 PNX=""; TERRA=""; ADAPTER=""
 PNX_REF="${PNX_EXPECTED_REF:-94366754702c88cdeea4a2f6316a6785c1099251}"
 while (($#)); do
@@ -101,7 +129,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 java -version
 
 echo "[BUILD] Terra 6.6.1 Bukkit-common shaded artifact (Java 21)"
-(cd "$TERRA" && ./gradlew --no-daemon --build-cache --parallel --max-workers=2 assemble :platforms:bukkit:common:shadowJar --stacktrace)
+run_gradle_retry "$TERRA" terra ./gradlew --no-daemon --build-cache --parallel --max-workers=2 assemble :platforms:bukkit:common:shadowJar --stacktrace
 mapfile -t TERRA_JARS < <(find "$TERRA/platforms/bukkit/common/build/libs" -maxdepth 1 -type f -name '*shaded.jar' | sort)
 [[ "${#TERRA_JARS[@]}" -eq 1 ]] || {
   echo "Expected exactly one Terra 6.6.1 shaded Bukkit-common jar, found ${#TERRA_JARS[@]}" >&2
@@ -130,7 +158,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 java -version
 
 echo "[BUILD] Standalone PowerNukkitX Core (Java 25)"
-(cd "$PNX" && ./gradlew --no-daemon --build-cache --parallel --max-workers=2 assemble buildForGithubAction --stacktrace)
+run_gradle_retry "$PNX" pnx ./gradlew --no-daemon --build-cache --parallel --max-workers=2 assemble buildForGithubAction --stacktrace
 PNX_BUILT_JAR="$PNX/build/powernukkitx.jar"
 [[ -s "$PNX_BUILT_JAR" ]] || { echo "Missing standalone Core runnable JAR: $PNX_BUILT_JAR" >&2; exit 1; }
 
@@ -151,7 +179,7 @@ path.write_text(content)
 PY
 
 echo "[BUILD] PNX-Terra adapter against standalone Core JAR"
-("$PNX/gradlew" --no-daemon --build-cache --parallel --max-workers=2 -p "$ADAPTER" assemble shadowJar -PpnxJar="$PNX_BUILT_JAR" --stacktrace)
+run_gradle_retry "$ADAPTER" adapter "$PNX/gradlew" --no-daemon --build-cache --parallel --max-workers=2 -p "$ADAPTER" assemble shadowJar -PpnxJar="$PNX_BUILT_JAR" --stacktrace
 
 ADAPTER_JAR="$ADAPTER/build/libs/PNX-Terra-1.0.0.jar"
 [[ -s "$ADAPTER_JAR" ]] || {
