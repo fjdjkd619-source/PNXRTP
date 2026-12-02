@@ -6513,6 +6513,7 @@ public abstract class Entity extends Location implements Metadatable, EntityID {
         if (this.generationActivationComplete) return true;
         if (!this.generationActivationPending || !this.generationRegisteredForSave) return false;
         this.level.addEntity(this);
+        this.restoreActorLinksFromNBT();
         this.scheduleUpdate();
         this.lastUpdate = this.level.getTick();
         this.spawnToAll();
