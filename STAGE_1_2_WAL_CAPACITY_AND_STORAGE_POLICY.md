@@ -529,3 +529,52 @@ The operator has now clarified the deployment storage envelope for this project:
 ### 15.4 Status
 
 The operator storage envelope is now **KNOWN AT THE POLICY LEVEL: 15 GB initial allocation, expandable up to 100 GB**. Exact free bytes, current occupancy, journal-only allocation, JVM heap and measured peak disk remain **NOT MEASURED**. This improves the capacity-policy inputs but does not close mini-stage 1.2. No source code or server configuration was changed in this audit pass.
+
+
+## 16. Conservative proof of the retained-history checkpoint payload ceiling
+
+A source-level upper bound can be derived for the maximum checkpoint payload produced from a valid current `PlacementJournal` state. This is stronger than merely observing that `JournalCheckpoint.BoundedOutputStream` rejects payloads above 256 MiB.
+
+### 16.1 Source limits and encoded event sizes
+
+The active source defines:
+- `MAX_RETAINED_EVENTS = 450,000`;
+- `MAX_RETAINED_PLACEMENTS = 25,000`;
+- `MAX_RETAINED_PLACEMENT_BYTES = 64 MiB`;
+- world-key maximum 256 UTF-8 bytes;
+- applied-chunk digest validation requires exactly 64 lowercase hexadecimal characters.
+
+Checkpoint event encoding in `JournalCheckpoint.writeEvent()` has three non-placement event shapes:
+- AnchorStarted / AnchorCompleted: type (1) + sequence (8) + world-key length (4) + world key (≤256) + x/z (8) = **277 bytes maximum**.
+- ChunkApplied: type (1) + sequence (8) + world-key length (4) + world key (≤256) + x/z (8) + digest length (4) + digest (64) = **345 bytes maximum**.
+- Therefore 345 bytes is a conservative maximum for every non-placement event.
+
+Placement event encoding in the checkpoint is no larger than the corresponding retained WAL placement payload: checkpoint event encoding omits the journal-format version byte present in the WAL frame payload. The journal separately enforces an aggregate retained placement payload ceiling of 64 MiB. Using the full 64 MiB as the checkpoint placement allowance is therefore conservative.
+
+### 16.2 Upper-bound arithmetic
+
+At most 25,000 of the 450,000 retained events can be placements. Thus at most 425,000 events can be non-placement events.
+
+```text
+placement allowance       = 64 * 1024 * 1024
+non-placement allowance   = 425,000 * 345
+checkpoint payload prefix = 8-byte watermark + 4-byte event count
+
+maximum payload estimate  = 67,108,864
+                          + 146,625,000
+                          + 12
+                          = 213,733,876 bytes
+                          = 203.83 MiB
+configured payload cap    = 268,435,456 bytes (256 MiB)
+remaining margin          = 54,701,580 bytes (52.17 MiB)
+```
+
+This upper bound deliberately ignores tighter constraints such as the aggregate 32 MiB retained identity/world-key byte budget and the separate started/completed/applied identity count ceilings. Those constraints can only reduce the set of valid states; they are not needed to make this bound fit.
+
+### 16.3 Conclusion and caveats
+
+**Source-level conclusion:** the current valid retained-history limits imply a conservative checkpoint payload ceiling of approximately **203.83 MiB**, below the configured **256 MiB** payload limit by approximately **52.17 MiB**. This supports the claim that a checkpoint generated from a valid state under the audited current retained-event/placement limits should not hit the 256 MiB cap solely because of its retained event history.
+
+This is a mathematical source bound, not a measured runtime result. It does not bound Java heap used by the public `Snapshot` / `read()` APIs, because those APIs materialize event lists and placement records. Production `writeCheckpoint()` and compaction use the spool streaming writer, while `checkpointSnapshot()`, `events()` and `JournalCheckpoint.read()` remain heap-amplifying compatibility APIs. Nor does this proof establish disk headroom for the temporary payload file plus final checkpoint file, which remains a separate publication/maintenance reservation requirement.
+
+**Evidence status:** SOURCE-BOUNDED; not runtime-measured; no test execution claimed.
