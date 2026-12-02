@@ -175,6 +175,26 @@ public class BlockManager {
         return level.getBlockStateAt(x, y, z, layer).getIdentifier();
     }
 
+    /**
+     * Reads a queued or loaded block state from the requested Bedrock layer without
+     * forcing a chunk load. Unloaded positions fail closed as air.
+     */
+    public BlockState getBlockStateAt(int x, int y, int z, int layer) {
+        Block cached = this.caches.get(hashXYZ(x, y, z, layer));
+        if (cached != null) {
+            return cached.getBlockState();
+        }
+        if (!level.isChunkLoaded(x >> 4, z >> 4)
+                || y < level.getMinHeight() || y >= level.getMaxHeight()) {
+            return BlockAir.STATE;
+        }
+        return level.getBlockStateAt(x, y, z, layer);
+    }
+
+    public BlockState getBlockStateAt(int x, int y, int z) {
+        return getBlockStateAt(x, y, z, 0);
+    }
+
     public Block getBlockIfCachedOrLoaded(Vector3 vector3) {
         return getBlockIfCachedOrLoaded(vector3.getFloorX(), vector3.getFloorY(), vector3.getFloorZ());
     }
