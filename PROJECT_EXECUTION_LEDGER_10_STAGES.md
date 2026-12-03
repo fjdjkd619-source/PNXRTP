@@ -992,3 +992,16 @@
 - **Lock-order boundary:** the shard gate is intentionally independent from the maintenance gate; it does not wait on or acquire another journal lock. This does not create a global FileStore reservation or numeric weighted heap budget.
 - **Validation:** source refetch only; no tests/build/server/runtime/fault-injection executed. Do not assign BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
 - **Status:** slice 1.3-E IN PROGRESS pending multi-instance regression coverage.
+
+### 2026-12-03 — LOG-0067 — Cross-world shard admission regression added; slice 1.3-E closed
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-E).
+- **Тип:** REGRESSION-SOURCE | POST-CHANGE-VERIFICATION | MINI-SLICE-CLOSE.
+- **Pre-change record:** LOG-0064; gate implementation LOG-0065; index integration LOG-0066.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndexTest.java`.
+- **Добавленный сценарий:** `serializesShardReadsAcrossIndexInstances()` создаёт два независимых index roots, записывает данные в оба, удерживает общий shard permit и запускает чтение из второго instance в отдельном потоке. Тест требует, чтобы чтение не завершилось до release, после release завершилось, поток остановился и возвращённое значение совпало с записанным.
+- **Post-change verification:** active branch HEAD `61e49ad7eccd21843d46158bc5c1062733ce0121`; `JournalShardedIndex.java` refetched, blob `b2a16dab9ce07a5fbac894b59224a14c01ef8962`; `JournalShardedIndexTest.java` refetched, blob `b529a2aaff232ac84abfeedd52da1666bb80f583`. Подтверждены шесть acquisitions в shard-heavy entry points, invocation нового regression method из `run()`, blocked-before-release assertion и result assertion.
+- **Коммиты slice 1.3-E:** gate class `2caaecc0009b215edf1b9b0fda4c23c3e29d06c9`; index integration `d61220f4fe3a16744d73ec8f41ea0dac81cc1c5c`; test `61e49ad7eccd21843d46158bc5c1062733ce0121`.
+- **Итог slice 1.3-E:** IMPLEMENTED + SOURCE-VERIFIED. Shard materialization/publication and full-root index operations are serialized across index instances in one JVM, with gate acquired before the index instance lock.
+- **Ограничения:** это один process-wide concurrency permit, не weighted heap accounting; не рассчитывает object graph weight, не резервирует filesystem bytes, не координирует другие JVM и не ограничивает память иных journal paths/materializers. Тест добавлен, но не запускался.
+- **Проверка исполнения:** no tests/build/server/runtime/fault-injection executed. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED не присваиваются.
+- **Статус:** slice 1.3-E CLOSED (IMPLEMENTED + SOURCE-VERIFIED); Stage 1.3 IN PROGRESS.
