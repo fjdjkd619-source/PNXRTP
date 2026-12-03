@@ -2562,3 +2562,13 @@
 - **Post-change source verification:** re-fetched the modified test and script and the candidate projection source. Verified the test uses `ordinaryTransientCapacity` and explicit `MAINTENANCE_HEADROOM`; the script installs `PlacementProjection.java` and compares it with the adapter copy; the candidate class contains the required `orderedRecords` API.
 - **Verification boundary:** both corrections IMPLEMENTED + SOURCE-VERIFIED. Fresh Core regression and full integration CI are still required; no build/test pass is claimed yet. No runtime server action.
 - **Статус:** both LOG-0194 blockers corrected at source level; CI rerun pending; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0196 — CI re-verification started; no premature pass classification
+- **UTC timestamp:** 2026-12-03T18:43:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-change CI monitoring checkpoint after LOG-0195).
+- **Core regression CI:** run `47176827846`, job `144504872759`, currently IN PROGRESS at step 5 `Apply rebased patches and compile`; regression suites have not started yet. A second Core run `47176860447` was also observed IN PROGRESS at patch/compile; it was triggered by the subsequent ledger-only commit and is redundant, not separate proof.
+- **Standalone Core overlay compile:** run `47176827734` concluded CANCELLED; it is not a pass/fail source verdict.
+- **Full Core + Terra integration:** run `47176827820` remains PENDING with no job exposed at the latest poll. It is the workflow triggered by the source propagation script correction commit `dd580891b964890f65c61e97b443311cf538f1e3`; no compile result exists yet.
+- **Current source corrections:** LOG-0195 test fixture and adapter source propagation changes are present on `pnx-terra-standalone-integration`; the ledger has recorded their exact commit/blob identities and post-fetch source checks.
+- **Verification boundary:** Core regression verification IN PROGRESS; full integration verification PENDING; standalone overlay compile CANCELLED. No BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED claim. Stage 1.3 remains IN PROGRESS.
