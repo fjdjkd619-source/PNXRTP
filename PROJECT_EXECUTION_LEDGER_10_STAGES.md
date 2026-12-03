@@ -1419,3 +1419,13 @@
 - **Ограниченный scope 1.3-R:** add defense-in-depth root/tree validation with NOFOLLOW attributes and FileStore boundary checks; replace startup temp cleanup and byte measurement with streaming `walkFileTree`; replace reset's path-list deletion with validated streaming post-order cleanup. Preserve the existing temp filename matcher, quota semantics, shard format and lock order. Add regressions proving a nested symlink is rejected before accounting/deletion and reset does not partially delete the tree when validation fails.
 - **Evidence boundary:** static source audit only. No tests/build/runtime or mounted-filesystem boundary test executed.
 - **Status:** Stage 1.3 IN PROGRESS; slice 1.3-R pre-change audit recorded, implementation not started.
+
+
+### 2026-12-03 — LOG-0104 — Shard-index startup accounting and reset now use validated streaming walks
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-R).
+- **Тип:** SOURCE-FIX | SHARD-INDEX-STARTUP | STREAMING-ACCOUNTING | FILESYSTEM-BOUNDARY | POST-CHANGE-SOURCE-CHECK.
+- **Pre-change record:** LOG-0103.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java`.
+- **Изменения:** constructor now prepares and validates the root with NOFOLLOW attributes and parent FileStore checks before scanning. Abandoned-temp cleanup validates the entire tree first, then deletes matching temp files in a streaming `walkFileTree`. `measureBytes` streams regular-file attributes and counts `BasicFileAttributes.size()` without following symlinks or materializing a path list. `reset()` now validates the full tree before a streaming post-order delete, rechecks entries during deletion, and recreates the root. Symlinks, special files, and nested FileStore boundaries fail closed.
+- **Post-change source verification:** branch HEAD `48b1ebbe62f4794fd4226569a91fc2f1f7abb506`; source blob `57d061f139a7b8cc8989080daf911c4039ab82b9`. Re-fetched source confirms no `.toList()` path materialization, no follow-links `Files.isRegularFile` accounting, streaming tree walks, NOFOLLOW root checks, symlink rejection, and FileStore validation.
+- **Промежуточный статус:** production fix IMPLEMENTED + SOURCE-VERIFIED; startup/reset symlink regression and mini-slice close pending. No tests/build/runtime executed.
