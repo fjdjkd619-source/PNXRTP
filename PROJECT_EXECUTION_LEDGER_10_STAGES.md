@@ -1316,3 +1316,15 @@
 - **Итог slice 1.3-M:** run and merge outputs now have write-time FileStore admission, cleanup-aware lease retention, and a low-capacity run-admission regression. Status: IMPLEMENTED + SOURCE-VERIFIED; mini-slice CLOSED.
 - **Ограничения:** test source has not been executed. Merge admission was verified by source inspection but has no dedicated low-capacity merge-path runtime test. No Java compilation, core test run, full build, runtime, or forced cleanup-failure test performed. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED remain unassigned. Admission is process-local and does not provide cross-process coordination or a global committed-scratch quota.
 - **Следующий шаг:** begin a separate 1.3-N audit of checkpoint publication temporary-file admission and cleanup. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0095 — Checkpoint and compaction-marker publication admission audited; no source change required
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-N).
+- **Тип:** PRE-CHANGE-AUDIT | MAINTENANCE-ENVELOPE-BOUND | NO-CHANGE-JUSTIFIED.
+- **Проверка:** active branch HEAD at audit start `4999a82a6b028b725ab6c44965a5bb8820bde151`. Re-fetched `JournalCheckpoint.java` blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`, `JournalCompactionMarker.java`, and `PlacementJournal.java`.
+- **Подтверждённые пределы:** checkpoint payload is capped at 256 MiB. Atomic publication may temporarily hold the previous checkpoint, the new payload temporary, and the final-format temporary concurrently; a conservative upper bound is approximately 3 × 256 MiB plus small headers/digest. The process-wide maintenance admission reserves 1.5 GiB before production checkpoint publication. `writeCheckpoint(destination)` reserves against the destination FileStore; compaction reserves against the WAL path, with checkpoint and marker as siblings. The marker temporary is only 48 bytes.
+- **Cleanup semantics:** checkpoint payload temp is deleted in `finally`; unpublished final temp is also deleted. On an uncertain publication/cleanup failure, the PlacementJournal caller retains the maintenance reservation. Marker publication uses a 48-byte temp and the same maintenance gate during compaction.
+- **Conclusion:** the configured 1.5 GiB maintenance envelope exceeds the checkpoint publication's bounded three-copy peak (approximately 768 MiB), leaving additional margin. No separate per-file reservation is required for these bounded checkpoint/marker outputs under the current call graph. No production change made; changing the envelope would add complexity without a demonstrated capacity gap.
+- **Ограничения:** conclusion depends on the current 256 MiB checkpoint cap and production callers acquiring the maintenance gate. This is static source reasoning, not a measured filesystem guarantee; no disk-full injection, test execution, build, or runtime performed.
+- **Статус:** slice 1.3-N CLOSED as AUDITED / NO CHANGE REQUIRED; Stage 1.3 remains IN PROGRESS.
+- **Следующий шаг:** audit the remaining WAL recovery and checkpoint replay heap bounds before selecting the next source fix.
