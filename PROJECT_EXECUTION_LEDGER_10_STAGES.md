@@ -1637,3 +1637,14 @@
 - **Post-change source verification:** re-fetched both files from the active branch and confirmed production calls the helper, the helper includes `Error` in the fail-closed catch, and the regression test invokes it and verifies poison/reopen behavior.
 - **Verification boundary:** no execution claim for the new regression test yet. The earlier Core overlay CI on pre-change HEAD `38856985...` passed 40/40 test classes; it does not cover this new change. New CI triggered by this commit and must be inspected.
 - **Статус:** source fix IMPLEMENTED + SOURCE-VERIFIED; regression test ADDED, NOT YET EXECUTED. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0124 — Pre-change audit: three journal runtime dependencies still omitted from adapter overlay
+- **Стадия / мини-стадия:** 1 / 1.3 (standalone integration overlay completeness).
+- **Тип:** CI-FAILURE-AUDIT | SOURCE-DEPENDENCY-TRACE | PRE-CHANGE-RECORD.
+- **Проверенный HEAD:** `9e854f2d28c48de17371d2bd914b4daf46a94f0e` on `pnx-terra-standalone-integration`; overlay script blob `811aae719673c97b73c4ec71ee85813ba3ccd241`.
+- **CI evidence:** integration run `47099875545`, job `144230554882`, checked out candidate HEAD `38856985cb2eeba61f2e134f70155ce2fe347dc2`, completed FAILURE in adapter `:compileJava` after the previous `JournalDiskBudget.java` overlay repair. Compiler output identifies unresolved `JournalMaintenanceGate` references in `PlacementJournal.java`, unresolved `JournalCommittedDiskUsage` in `PlacementJournal.java`, and unresolved `JournalShardGate` references in `JournalShardedIndex.java`.
+- **Dependency audit:** candidate journal source directory contains all three canonical source files. Current `apply-stages1-48.sh` overlays only `JournalDiskBudget.java`, `JournalEventSpool.java`, `JournalShardedIndex.java`, and `JournalEventExternalCompactor.java`; the three compiler-reported runtime dependencies are not installed or compared.
+- **Root cause:** the journal overlay list is still incomplete. The previous LOG-0120 fix corrected one missing sibling dependency but did not make the overlay exhaustive for all classes newly required by the Stage 1.3 journal implementation.
+- **Planned repair:** add `JournalMaintenanceGate.java`, `JournalCommittedDiskUsage.java`, and `JournalShardGate.java` to the canonical overlay loop and add source/target equality checks for each. Do not modify the implementations or pinned upstream adapter sources.
+- **Pre-change status:** exact compiler failures and source omissions confirmed; no overlay changes made yet. Stage 1.3 remains IN PROGRESS.
