@@ -2325,3 +2325,14 @@
 - **Change:** appended Section 40.8 documenting the cgroup v1/v2 discovery/fail-closed behavior, configurable non-journal floor property and provisional default, 1,060-MiB maintenance/recovery weight, 320-MiB shard weight, placement encoding weight (3×64 MiB + 64 KiB), and spool event weight (3×exact counted length + 64 KiB). It explicitly marks these as source-derived provisional envelopes, not measured object-layout values, and preserves Java 21/Pterodactyl/native/direct-memory/GC calibration and safe-world-count as Stage 10 acceptance evidence.
 - **Post-change verification:** policy file re-fetched; Section 40.8, the runtime discovery rules, all four weights and the no-calibration/non-claim boundary are present.
 - **Статус:** policy synchronized and SOURCE-VERIFIED; no BUILD/TEST/RUNTIME claim added; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0175 — Heap-admission regression compile found missing OutputStream import
+- **UTC timestamp:** 2026-12-03T17:18:38.485Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-change CI diagnosis for LOG-0172/0173).
+- **CI:** PNX Core overlay CI v2 run `47160440342`, job `144446087580`, source commit `6dfef4a016e3054204110d5de9b5f656b0219478`; conclusion FAILURE.
+- **Production overlay compile:** step `Apply rebased patches and compile` succeeded.
+- **Regression compile failure:** step `Run platform-neutral regression suites` failed at `JournalEventSpool.java:104`: `CountingOutputStream extends OutputStream` but `java.io.OutputStream` was not imported. The dependent type-conversion and `@Override` diagnostics are consequences of this single missing import. No test group executed.
+- **Correction:** add `import java.io.OutputStream;` to `JournalEventSpool.java`, re-fetch/verify the import, then rerun overlay CI. No production behavior change is intended.
+- **Evidence boundary:** overlay production compilation passed; test compilation failed; TESTS NOT PASSED. No runtime server action.
+- **Статус:** import correction NOT YET IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
