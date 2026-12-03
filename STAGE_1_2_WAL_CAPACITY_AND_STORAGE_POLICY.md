@@ -827,3 +827,64 @@ The full integration run is **CANCELLED, not FAILED and not PASSED**. Its cancel
 The active-branch workflow definitions still do not execute `validation/run-core-tests.sh` or the focused candidate WAL test mains. The R16-only `test-required.yml` does not provide evidence for this branch. No fault-injection, disk-pressure, heap-profile or multi-world measurement was performed by these runs.
 
 **Stage 1.2 decision:** CI review is updated, but this evidence does not close the mini-stage. Required host measurements, scratch/heap profiling, persistent disk-full/recovery tests, and process-wide admission proof remain outstanding. No production source changes were made as part of this audit. Mini-stage 1.3 remains NOT STARTED.
+
+
+## 24. Follow-up source audit: compactor allocation, scratch cleanup and runtime close
+
+Audited on 2026-12-03 at branch HEAD `e2a7365645e2f7d3208fa732d89e86fb053e99a1`. Exact source paths and blob revisions:
+- `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalEventExternalCompactor.java` — `28469c8ac13b7c0f33bbc07a54d6ec83a7a9b956`.
+- `.../journal/JournalEventSpool.java` — `b6ac039f084c1854dd48a3b23d188b1e9142f780`.
+- `.../journal/JournalShardedIndex.java` — `b3c08541e19036070a79efebf0d217b4097a164a`.
+- `.../journal/PlacementJournal.java` — `4f515a66a63ef7eb93ed038491ed271472614b2d`.
+- `.../runtime/PnxGenerationJournalRuntime.java` — `15070c978e087cfbd54812c9fce787f1cf1c6daf`.
+
+### 24.1 External compactor: size accounting allocates the record
+
+`JournalEventExternalCompactor.encodedLength(event)` delegates to `encodeEvent(event).length`. `encodeEvent` writes the entire event to a `ByteArrayOutputStream`, calls `toByteArray()`, then returns the allocated byte array only for its length. `flushRun()` subsequently calls `writeRecord()`, which calls `encodeEvent()` again for the actual disk write. The same measure-then-encode path is used by identity-run and sequence-run construction; merge output also re-encodes each event.
+
+The run admission limits (16,384 event references and 64 MiB of encoded lengths) therefore cause full-record allocation during the measurement pass and do not account for decoded event object graphs. A single event may be up to 64 MiB. This confirms and strengthens Section 22: the current run-byte guard is not a heap budget, and repeated serialization creates allocation churn while decoded source objects remain live.
+
+**Design requirement:** replace length measurement with a counting encoder or equivalent exact estimator; stream record encoding and CRC to output without creating a second full payload array; add heap-aware buffered-event admission that accounts for payload arrays and intent counts. Preserve byte-for-byte framing and CRC validation.
+
+### 24.2 Spool has a large independent guard, not a practical volume reservation
+
+`JournalEventSpool` defines 5,000,000 events, 16 GiB maximum spool bytes and 64 MiB maximum event bytes. Each append serializes through `ByteArrayOutputStream` and then copies with `toByteArray()` before checking aggregate spool bytes and writing the record. These are component-level ceilings, not reservations against the host filesystem. They are much larger than the user's initially available 15 GB volume, and the 16 GiB limit alone cannot prevent ENOSPC. The enclosing PlacementJournal currently has tighter logical history limits, but no process-wide filesystem admission protects other journals, evidence files, world data or concurrent maintenance.
+
+**Design requirement:** the spool must obtain a process-wide disk reservation before creating/writing scratch, and reserve incrementally before each append. The reservation must include frame/CRC overhead, publication temporaries and filesystem safety margin, and be released only after confirmed deletion/close.
+
+### 24.3 Compactor cleanup can stop after the first cleanup exception
+
+The compactor `finally` block invokes `deleteRuns(identityRuns)`, then `deleteRuns(sequenceRuns)`, then deletes the deduplicated spool. If the first cleanup call throws, later cleanup statements are not attempted. This can leave later scratch classes behind during filesystem cleanup failures. The cleanup path needs independent best-effort attempts for every owned path, with failures aggregated as suppressed exceptions and a diagnostic inventory of leftovers.
+
+This is a source-level failure-path finding; no injected deletion failure test has been run.
+
+### 24.4 Sharded index physical quota is per-root and not process-wide
+
+`JournalShardedIndex` sets `MAX_TOTAL_BYTES` to 64 GiB and initializes `totalBytes` by measuring only its own root. It preflights a new serialized shard against that instance's `totalBytes`, then publishes via a temporary file and atomic move. This is a per-root bound, not a global reservation; it does not account for concurrent roots or other storage classes. Its `readShard()` also uses `Files.readAllBytes()` after validating the shard's maximum size, and `publishShard()` retains the decoded TreeMap while building a ByteArrayOutputStream and then a copied byte array. These facts align with Sections 18–21: bounded file sizes do not equal bounded process heap or global disk usage.
+
+### 24.5 Runtime close can retain a WAL owner after timeout
+
+`PnxGenerationJournalRuntime.close()` changes state to CLOSING, calls `scheduler.beginClose()`, and waits up to 60 seconds for active target finalizations and persistence operations. If the drain times out or is interrupted, the method exits before `journal.close()`. It resets `closeInProgress`, but the runtime remains CLOSING and retains its journal/file lock until a later successful close attempt or process exit. This is a deliberate fail-closed posture rather than unsafe WAL closure, but it means shutdown can leave a live WAL owner and block reopening the same world/dimension while the process remains alive.
+
+**Design requirement:** expose a diagnostic state with active targets, active persistence count and elapsed close time; define a bounded retry/forced-shutdown policy that never releases the WAL lock while writes remain active. Add deterministic tests for drain timeout, interruption, retry-close success and duplicate close calls.
+
+## 25. Provisional global storage admission policy for the 15–100 GB host volume
+
+This section defines a conservative design baseline, not an implemented control or measured operational guarantee.
+
+1. Treat WAL, checkpoints, torn-tail evidence, derived shards, spool/run files and all publication temporaries as separate storage classes under one process-wide accounting service. World chunks, plugin data, logs and backups remain outside the journal quota but inside the filesystem free-space check.
+2. Reserve filesystem headroom `R = max(2 GiB, 20% of filesystem capacity)`. This is a proposed safety floor, not a claim that 20% is universally sufficient; validate it against actual world growth and host layout before release.
+3. Permit at most one large recovery/compaction/rebuild operation process-wide initially. Reserve a 1.5 GiB scratch/publication envelope for it (approximately 1.06 GiB source-derived scratch estimate plus provisional margin). If the reservation cannot be acquired, defer maintenance; never start and hope for free space.
+4. Set the global committed journal-storage ceiling dynamically to `J = min(20% of filesystem capacity, max(0, usableFreeBytes - R - S))`, where `S = 1.5 GiB` is the maintenance reservation. Count WAL, checkpoints, torn-tail evidence and all derived index roots in `J`. The quota must be shared across all worlds and instances in the process. Recompute admission from actual usable space; a configured quota must never override the filesystem reserve.
+5. Replace the 64 GiB per-root index quota with a defensive per-root cap near 320 MiB, subject to confirming filesystem allocation and index-format overhead. This is above the source-derived 201.44 MiB logical root bound plus one 80 MiB atomic replacement shard (281.44 MiB), but is not a substitute for the global `J` quota.
+6. Torn-tail evidence is never silently deleted. Include its bytes in `J`, report count/bytes/oldest age, and require verified archival plus operator approval before pruning. If evidence cannot be reserved and preserved, fail recovery closed with a specific operator diagnostic.
+7. Release disk reservations only after the corresponding temporary/evidence/scratch file has been confirmed deleted or atomically committed into the counted durable class. Cleanup failures retain the reservation and are surfaced as operator-visible leaked allocation records.
+8. Do not promise a supported number of worlds from disk capacity alone. World chunk growth, backup policy, heap amplification, concurrent generation and per-world state must be measured first. On a 15 GB initial volume, the formula is intentionally conservative; expansion up to 100 GB raises the percentage-derived budget but does not remove the fixed scratch and free-space requirements.
+
+For orientation only, at 15 GB the proposed 20% volume ceiling is 3 GB and the 20% free-space reserve is 3 GB; at 100 GB they are 20 GB and 20 GB. Actual `J` is lower whenever the current free-space observation requires it. This formula is a proposal to implement and test, not an existing source guarantee.
+
+## 26. Stage 1.2 acceptance status after the follow-up audit
+
+The source-level inventory and policy design are now substantially more complete, including the additional compactor allocation path, cleanup exception behavior, per-root disk quota scope and runtime close timeout. However, the acceptance criteria still require executable evidence for the policy's resource bounds and recovery behavior. No target-host heap profile, disk-pressure test, fault-injected publication/recovery run, or process-wide admission implementation/test has been produced. The exact-HEAD full integration build also has not passed (the last audited full integration run was CANCELLED at its compile step).
+
+**Decision: mini-stage 1.2 remains IN PROGRESS and cannot honestly be marked complete in this session.** The missing evidence depends on executing measurements and fault-injection against the target runtime/filesystem and implementing the global admission mechanism; neither can be inferred from static source inspection. Mini-stage 1.3 remains NOT STARTED, and no server was launched.
