@@ -331,40 +331,40 @@ public final class PlacementJournal implements AutoCloseable {
             lock.lock();
             try {
                 ensureOpen();
-            Path compactedSpoolPath = createScratchSpoolPath();
-            long watermark = nextSequence - 1;
-            JournalEventSpool previousHistory = history;
-            JournalEventSpool compacted = JournalEventExternalCompactor.compact(
-                    previousHistory, scratchDirectory, compactedSpoolPath);
-            boolean installed = false;
-            try {
-                // Checkpoint publication streams the external-sort result; no event history list
-                // or global identity map is materialized in heap.
-                JournalCheckpoint.writeAtomically(checkpointPath, watermark, compacted);
+                Path compactedSpoolPath = createScratchSpoolPath();
+                long watermark = nextSequence - 1;
+                JournalEventSpool previousHistory = history;
+                JournalEventSpool compacted = JournalEventExternalCompactor.compact(
+                        previousHistory, scratchDirectory, compactedSpoolPath);
+                boolean installed = false;
                 try {
-                    JournalCompactionMarker.writeAtomically(compactionMarkerPath, watermark);
-                    channel.truncate(0);
-                    channel.position(0);
-                    channel.force(true);
-                    Files.delete(compactionMarkerPath);
-                    forceDirectory(path.toAbsolutePath().getParent());
-                } catch (IOException | RuntimeException failure) {
-                    // Any uncertain marker/rotation outcome requires reopen and recovery before appending.
-                    poisoned = true;
-                    throw failure;
+                    // Checkpoint publication streams the external-sort result; no event history list
+                    // or global identity map is materialized in heap.
+                    JournalCheckpoint.writeAtomically(checkpointPath, watermark, compacted);
+                    try {
+                        JournalCompactionMarker.writeAtomically(compactionMarkerPath, watermark);
+                        channel.truncate(0);
+                        channel.position(0);
+                        channel.force(true);
+                        Files.delete(compactionMarkerPath);
+                        forceDirectory(path.toAbsolutePath().getParent());
+                    } catch (IOException | RuntimeException failure) {
+                        // Any uncertain marker/rotation outcome requires reopen and recovery before appending.
+                        poisoned = true;
+                        throw failure;
+                    }
+                    history = compacted;
+                    checkpointWatermark = watermark;
+                    installed = true;
+                    try {
+                        previousHistory.close();
+                    } catch (IOException cleanupFailure) {
+                        poisoned = true;
+                        throw cleanupFailure;
+                    }
+                } finally {
+                    if (!installed) compacted.close();
                 }
-                history = compacted;
-                checkpointWatermark = watermark;
-                installed = true;
-                try {
-                    previousHistory.close();
-                } catch (IOException cleanupFailure) {
-                    poisoned = true;
-                    throw cleanupFailure;
-                }
-            } finally {
-                if (!installed) compacted.close();
-            }
             } finally {
                 lock.unlock();
             }
