@@ -93,11 +93,11 @@ final class JournalCommittedDiskUsage {
         private long totalBytes;
 
         private void addIfPresent(Path file) throws IOException {
-            if (Files.exists(file, LinkOption.NOFOLLOW_LINKS)) addFile(file);
+            if (JournalFileSystem.exists(file, LinkOption.NOFOLLOW_LINKS)) addFile(file);
         }
 
         private void addTree(Path root) throws IOException {
-            if (!Files.exists(root, LinkOption.NOFOLLOW_LINKS)) return;
+            if (!JournalFileSystem.exists(root, LinkOption.NOFOLLOW_LINKS)) return;
             try (Stream<Path> paths = Files.walk(root)) {
                 Iterator<Path> iterator = paths.iterator();
                 while (iterator.hasNext()) {
