@@ -2247,3 +2247,17 @@
 - **Post-change verification:** re-fetched the script from the active branch; confirmed the install loop includes `JournalFileSystem.java` and the matching adapter `cmp` is present. No other allowlist entries were removed or reordered.
 - **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; the integration workflow rerun is pending. No full integration BUILD PASSED claim yet; no live server/runtime action.
 - **Статус:** patch/source propagation correction IMPLEMENTED + SOURCE-VERIFIED; integration CI pending; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0170 — Full Core + Terra + PNX-Terra integration build passed after JournalFileSystem overlay fix
+- **UTC timestamp:** 2026-12-03T16:55:57.378Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (integration CI verification for LOG-0169).
+- **CI:** Standalone Core + Terra integration build run `47145237842`, job `144393691666`, branch commit `cff8e0fbbf5e27e78a1c0c9296d30a7d3347f889`; conclusion SUCCESS.
+- **Integration steps:** all 26 job steps succeeded, including clean provenance checks, pinned Core/Terra/adapter checkout, R4 ConfigPack migration + bounds generation, Stage 1–48 application, compilation of Terra + standalone Core + PNX-Terra, executable JAR collection, packaged bounds catalog validation, deployment layout/world-config validation, and artifact upload.
+- **Build evidence:** log contains `BUILD SUCCESSFUL`; no compiler error or Gradle failure was found.
+- **Artifact:** `pnx-terra-standalone-integration`, artifact ID `15748051304`, size `112,628,313` bytes, uploaded successfully; archive SHA-256 `c039914d46b6fe2b65944ec844f5e11f2c0ac49e670676297f8b90afd8619030`.
+- **Parallel Core overlay CI:** run `47145237895`, job `144391367476`, conclusion SUCCESS; `BUILD SUCCESSFUL`; all 43 platform-neutral regression groups passed. Relevant suites include `JournalDiskBudgetTest`, `JournalFileSystemTest`, `Stage37WalRecoveryTest (36 assertions)`, `JournalCommittedDiskUsageTest`, shard-index startup/publication cleanup, compactor disk admission/cleanup, PlacementJournal recovery/retention/close-failure, and Stage 15–51 platform-neutral guards.
+- **Result of LOG-0169:** the corrected Stage 1–48 overlay copied `JournalFileSystem.java` into the adapter build; the full integration compilation now succeeds. The previous missing-symbol failure is resolved for this CI source commit.
+- **Scope boundary:** this proves the integration source/build pipeline and the platform-neutral regression suite only. It does not prove Terra pack discovery, generator attachment, world generation, or server runtime. No server launch or runtime test was performed.
+- **Remaining Stage 1.3 gaps:** complete global per-FileStore committed-journal inventory/admission and weighted process-wide heap admission remain open; see LOG-0157, LOG-0164 and LOG-0165. Stage 1.3 remains IN PROGRESS.
+- **Статус:** INTEGRATION BUILD PASSED; 43 CORE REGRESSION GROUPS PASSED; RUNTIME NOT TESTED; Stage 1.3 remains IN PROGRESS.
