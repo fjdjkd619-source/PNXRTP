@@ -2448,3 +2448,14 @@
 - **Classification:** external dependency-resolution/infrastructure failure; not evidence of a source compile defect and not a pass. Existing earlier overlay production compile passes remain scoped to their exact commits only.
 - **Action:** allow the current rerun to retry dependency resolution; if repeated, inspect repository mirror/availability without changing project source or substituting unverified dependency versions.
 - **Статус:** CI attempt INFRASTRUCTURE-BLOCKED; BUILD/TEST status for the current source revision remains pending; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0186 — External compactor disk-admission test updated for protected S headroom
+- **UTC timestamp:** 2026-12-03T17:33:06.759Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-change regression diagnosis for transient reserve semantics).
+- **CI:** PNX Core overlay CI v2 run `47163160804`, job `144455932955`, source commit `8410387f37fd6b4cfd03abacf548f712621cdd69`; production overlay compile passed; regression execution failed in `JournalEventExternalCompactorDiskAdmissionTest`.
+- **Observed:** `JournalCommittedDiskUsageTest: PASS`, `JournalDiskBudgetTest: PASS`, and `JournalEventExternalCompactorCleanupTest: PASS`. The next test attempted to reserve `usable - R - 1` bytes through the transient API and was denied before reaching the compactor assertion. The transient API now correctly preserves both R and the unallocated S maintenance envelope, so the old fixture's capacity calculation was obsolete.
+- **Correction:** in `JournalEventExternalCompactorDiskAdmissionTest.java`, both run and merge fixtures now calculate saturating transient capacity as `usable - R - S`, where S is 1.5 GiB. This preserves the intended test: consume all ordinary transient capacity, then verify the compactor refuses to create scratch output before admission.
+- **Changed test commit:** `d1e8a309e9f6f4231d088e1242166d6955946e61`; verified blob `405497fffaf654f01b999d76e5e07f9169ab2096`.
+- **Evidence boundary:** production compile passed; regression suite failed due outdated test capacity math; correction SOURCE-VERIFIED, CI pending. No runtime server action.
+- **Статус:** test expectation corrected; Stage 1.3 remains IN PROGRESS.
