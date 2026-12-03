@@ -15,6 +15,7 @@ public final class JournalCommittedDiskUsageTest {
         rejectsASecondJournalRoot();
         placementJournalRefreshesInventoryOnOpenAndClose();
         reportsTornTailEvidenceCountBytesAndOldestAge();
+        reportsAnEmptyTornTailEvidenceInventory();
         System.out.println("JournalCommittedDiskUsageTest: PASS");
     }
 
@@ -165,6 +166,24 @@ public final class JournalCommittedDiskUsageTest {
                     "torn-tail evidence inventory returned the wrong oldest timestamp");
             require(summary.oldestAgeMillis() > 0L,
                     "torn-tail evidence inventory did not expose the oldest evidence age");
+        }
+    }
+
+    private static void reportsAnEmptyTornTailEvidenceInventory() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
+        Path root = Files.createTempDirectory("journal-torn-evidence-empty-summary");
+        Path wal = root.resolve("empty-world.wal");
+
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            PlacementJournal.TornTailEvidenceSummary summary = journal.tornTailEvidenceSummary();
+            require(summary.fileCount() == 0L,
+                    "empty torn-tail evidence inventory returned a non-zero file count");
+            require(summary.totalBytes() == 0L,
+                    "empty torn-tail evidence inventory returned a non-zero byte total");
+            require(summary.oldestModifiedEpochMillis() == 0L,
+                    "empty torn-tail evidence inventory returned an oldest timestamp without evidence");
+            require(summary.oldestAgeMillis() == 0L,
+                    "empty torn-tail evidence inventory returned a non-zero age without evidence");
         }
     }
 
