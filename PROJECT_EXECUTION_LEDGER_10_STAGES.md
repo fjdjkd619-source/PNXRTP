@@ -179,6 +179,16 @@
 
 Все последующие изменения добавляются в начало этого раздела в обратном хронологическом порядке. Не переписывать и не удалять историю; ошибочную запись исправлять отдельной пометкой с ссылкой на исходную запись.
 
+### 2026-12-03 — LOG-0052 — Stage 1.3 stabilization start (pre-change record)
+- **Стадия / мини-стадия:** 1 / 1.3.
+- **Тип:** PRE-CHANGE-AUDIT | SOURCE-BASELINE | STABILIZATION-PLAN.
+- **Проверка до изменения:** active branch `pnx-terra-standalone-integration`; HEAD `23cb627a3ec832b7c171b17dc1f0599cf891cab7`; Ledger blob `afdf1155230668cb585ace02cfe34ea740a61f79`; Stage 1.2 report blob `c578b5b5e60d1d1200e3ddf68da2cf815217c515`. Branch API и commit diff проверены: HEAD содержит LOG-0051 и подтверждает Stage 1.2 CERTIFIED; ранее считавшееся отсутствие LOG-0051 было следствием усечённого вывода, не состояния репозитория.
+- **Критерий 1.3:** стабилизировать исходники с учётом WAL-рисков и выявленных дефектов; не переносить сюда Stage 1.4 test-acceptance и Stage 1.5 full integration build.
+- **Исходный source baseline:** `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d`; `JournalShardedIndex.java` blob `b3c08541e19036070a79efebf0d217b4097a164a`; `JournalEventSpool.java` blob `b6ac039f084c1854dd48a3b23d188b1e9142f780`; `JournalCheckpoint.java` blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`; `PnxGenerationJournalRuntime.java` blob `15070c978e087cfbd54812c9fce787f1cf1c6daf`; `JournalShardedIndexTest.java` blob `7431a0ef849a77d3fa86f327f5704ba1857a0de6`.
+- **Первый выбранный stabilization slice:** проверить и исправить bounded encoded-byte admission при публикации shard index: текущий дизайн Stage 1.2 требует incremental accounting до записи, streaming в same-directory temporary file, сохранение CRC/atomic move, жёсткий cap и cleanup при reject/failure. Затем определить реальные точки интеграции process-wide FileStore/heap admission в journal/runtime без выдумывания API.
+- **Ограничения:** не менять ветки `R16` и `pnx-core-standalone`; не запускать настоящий PNX server; не присваивать BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED без выполнения. Любые изменения source/test будут записаны отдельными LOG-записями до следующей независимой задачи.
+- **Статус до изменения:** mini-stage 1.3 NOT STARTED; после этой pre-change записи — IN PROGRESS. Mini-stage 1.2 CERTIFIED в scope source-audit + policy design; Stage 1 остаётся IN PROGRESS.
+ 
 ### 2026-12-03 — LOG-0051 — Stage 1.2 certified: bounded WAL storage and memory policy designed
 - **Стадия / мини-стадия:** 1 / 1.2.
 - **Тип:** FINAL-POLICY | SOURCE-AUDIT | ACCEPTANCE | DOCS | MINI-STAGE-CLOSE.
