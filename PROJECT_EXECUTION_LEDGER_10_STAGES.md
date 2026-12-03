@@ -1441,3 +1441,14 @@
 - **Итог slice 1.3-R:** shard-index constructor, stale-temp cleanup, disk-size accounting, and reset no longer materialize full path lists or follow symlinks; suspicious trees fail closed before deletion. Status: IMPLEMENTED + SOURCE-VERIFIED; mini-slice CLOSED.
 - **Ограничения:** regression source not executed. No Java compilation, core tests, full build, runtime, real mountpoint test, or cross-process TOCTOU test executed. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED remain unassigned. FileStore checks cannot identify every bind mount that reports the same underlying store.
 - **Следующий шаг:** audit shard publication temp-file lifecycle for write reservation retention and cleanup verification, including exceptions after atomic rename but before directory force. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0106 — Pre-change audit: shard publication cleanup can mask the primary write failure
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-S).
+- **Тип:** PRE-CHANGE-AUDIT | SHARD-PUBLICATION-CLEANUP | RESERVATION-RETENTION.
+- **Проверка перед изменением:** active branch `pnx-terra-standalone-integration`, HEAD `8501299cafcf76f633dd2f40880dca3ac0cb4948`; `JournalShardedIndex.java` current source blob `57d061f139a7b8cc8989080daf911c4039ab82b9`.
+- **Подтверждённое состояние:** `publishShard` reserves the replacement size before creating the temp file and retains the lease when temp deletion throws. However, the `finally` cleanup rethrows the cleanup exception directly, which can replace the original write/force/atomic-move failure. It also trusts `deleteIfExists` completion without verifying that the temporary path is absent under `NOFOLLOW_LINKS`. The normal successful atomic-move path sets `published=true`; its destination already occupies the reserved bytes, so releasing the transient lease after publication remains correct.
+- **Ограниченный scope 1.3-S:** extract a small cleanup helper that deletes and verifies the temp path; on uncertain cleanup, retain the disk reservation. If a primary publication failure exists, attach cleanup failure as suppressed and preserve the primary throwable. If cleanup is the only failure, propagate it. Add a helper-level regression using an undeletable non-empty directory and a real FileStore lease to verify reservation retention through ordinary close and release only after verified cleanup.
+- **Ограничения scope:** preserve reserve-before-create, atomic replacement, totalBytes update ordering, and the existing WAL fail-closed behavior. Do not release a retained reservation without verified path absence.
+- **Evidence boundary:** static source audit only. No tests/build/runtime or injected publication I/O failure executed.
+- **Status:** Stage 1.3 IN PROGRESS; slice 1.3-S pre-change audit recorded, implementation not started.
