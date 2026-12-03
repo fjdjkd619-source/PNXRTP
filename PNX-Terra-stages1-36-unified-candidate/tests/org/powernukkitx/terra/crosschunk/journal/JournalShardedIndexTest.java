@@ -3,6 +3,8 @@ package org.powernukkitx.terra.crosschunk.journal;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public final class JournalShardedIndexTest {
@@ -17,6 +19,8 @@ public final class JournalShardedIndexTest {
         roundTripsAndUpdatesPartitionedEntries();
         removesAbandonedTemporaryFilesOnOpen();
         rejectsCorruptShardWithoutReturningPartialValues();
+        enforcesExactEncodedShardByteLimit();
+        countsManySmallValuesBeforePublishing();
     }
 
     private static void roundTripsAndUpdatesPartitionedEntries() throws Exception {
@@ -80,6 +84,66 @@ public final class JournalShardedIndexTest {
             Files.write(shard, content);
             expectIOException(() -> index.get("anchors", key));
         }
+    }
+
+    private static void enforcesExactEncodedShardByteLimit() throws Exception {
+        Path directory = Files.createTempDirectory("journal-sharded-index-byte-limit");
+        try (JournalShardedIndex index = new JournalShardedIndex(directory)) {
+            List<String> keys = keysInSameShard(index, "placements", 3);
+            byte[] firstValue = new byte[64 * 1024 * 1024];
+            long exactFileBytes = 80L * 1024 * 1024;
+            long fixedBytes = 16L + Integer.BYTES;
+            long firstEntryBytes = Integer.BYTES * 2L
+                    + keys.get(0).getBytes(java.nio.charset.StandardCharsets.UTF_8).length
+                    + firstValue.length;
+            int secondValueLength = Math.toIntExact(exactFileBytes - fixedBytes - firstEntryBytes
+                    - Integer.BYTES * 2L
+                    - keys.get(1).getBytes(java.nio.charset.StandardCharsets.UTF_8).length);
+            require(secondValueLength >= 0 && secondValueLength <= 64 * 1024 * 1024,
+                    "test fixture cannot reach the exact shard byte boundary");
+
+            index.put("placements", keys.get(0), firstValue);
+            index.put("placements", keys.get(1), new byte[secondValueLength]);
+            Path shard = index.shardPathForTest("placements", keys.get(0));
+            require(Files.size(shard) == exactFileBytes,
+                    "shard did not accept a file exactly at the 80 MiB limit");
+
+            expectIOException(() -> index.put("placements", keys.get(2), new byte[1]));
+            require(Files.size(shard) == exactFileBytes,
+                    "over-limit update changed the previously published shard");
+            try (var paths = Files.walk(directory)) {
+                require(paths.noneMatch(path -> path.getFileName().toString().endsWith(".tmp")),
+                        "over-limit update left a temporary publication file");
+            }
+        }
+    }
+
+    private static void countsManySmallValuesBeforePublishing() throws Exception {
+        Path directory = Files.createTempDirectory("journal-sharded-index-many-small-values");
+        try (JournalShardedIndex index = new JournalShardedIndex(directory)) {
+            List<String> keys = keysInSameShard(index, "placements", 128);
+            byte[] value = new byte[32];
+            for (String key : keys) index.put("placements", key, value);
+            require(index.entryCount("placements") == keys.size(),
+                    "many-small-values update lost entries");
+            AtomicInteger visited = new AtomicInteger();
+            index.forEach("placements", (key, stored) -> visited.incrementAndGet());
+            require(visited.get() == keys.size(),
+                    "many-small-values scan returned an incomplete shard");
+        }
+    }
+
+    private static List<String> keysInSameShard(JournalShardedIndex index, String family, int count)
+            throws IOException {
+        List<String> keys = new ArrayList<>(count);
+        Path target = null;
+        for (int candidate = 0; keys.size() < count; candidate++) {
+            String key = "same-shard-" + candidate;
+            Path path = index.shardPathForTest(family, key);
+            if (target == null) target = path;
+            if (target.equals(path)) keys.add(key);
+        }
+        return keys;
     }
 
     private static byte[] bytes(String value) {
