@@ -36,7 +36,7 @@ final class JournalMaintenanceGate {
         try {
             owner = Thread.currentThread();
             JournalDiskBudget.Lease diskReservation = path == null
-                    ? null : JournalDiskBudget.reserve(path, MAINTENANCE_RESERVATION_BYTES);
+                    ? null : JournalDiskBudget.reserveMaintenance(path, MAINTENANCE_RESERVATION_BYTES);
             return new Lease(diskReservation);
         } catch (IOException | RuntimeException | Error failure) {
             owner = null;
@@ -67,7 +67,7 @@ final class JournalMaintenanceGate {
         try {
             owner = Thread.currentThread();
             JournalDiskBudget.Lease diskReservation = path == null
-                    ? null : JournalDiskBudget.reserve(path, MAINTENANCE_RESERVATION_BYTES);
+                    ? null : JournalDiskBudget.reserveMaintenance(path, MAINTENANCE_RESERVATION_BYTES);
             return new Lease(diskReservation);
         } catch (IOException | RuntimeException | Error failure) {
             owner = null;
