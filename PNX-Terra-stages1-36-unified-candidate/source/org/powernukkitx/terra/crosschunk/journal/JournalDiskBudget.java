@@ -60,6 +60,14 @@ final class JournalDiskBudget {
         return new Lease(key, bytes);
     }
 
+    static long reservedBytesForTest(Path path) throws IOException {
+        FileStore store = Files.getFileStore(path);
+        StoreKey key = new StoreKey(String.valueOf(store.name()), String.valueOf(store.type()));
+        synchronized (MONITOR) {
+            return RESERVED_BYTES.getOrDefault(key, 0L);
+        }
+    }
+
     private record StoreKey(String name, String type) { }
 
     static final class Lease implements AutoCloseable {
