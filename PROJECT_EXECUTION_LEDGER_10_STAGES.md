@@ -792,3 +792,12 @@
 - **Итог мини-прохода:** byte accounting and single-world WAL ceiling audit documented. This refines earlier risk statement: normal single-world WAL event data has a conservative source-derived ceiling; unresolved capacity risk is global multi-world FileStore admission and overlapping temporary/recovery files.
 - **Оставшиеся задачи Stage 1.2:** establish actual deployment mount/quota/usable-space and JVM/cgroup limits; design/implement global admission across WAL/checkpoint/scratch/index/evidence; verify multi-world concurrency and crash/cleanup/disk-full fault paths; execute full WAL regression and integration build/test gates; do not infer runtime certification from source-derived arithmetic.
 - **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED. Do not assign BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
+
+
+### 2026-12-03 — LOG-0048 — Torn-tail recovery and WAL replay peak audit (pre-change record)
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** PRE-CHANGE-AUDIT | RECOVERY-PEAK | TORN-TAIL-EVIDENCE.
+- **Проверка:** active branch `pnx-terra-standalone-integration`, HEAD `758213591e2254a061b20b98bef480ba2d823f2f`; ledger/report current blobs fetched.
+- **План:** trace WAL recovery from frame read through decode/index reconstruction, exact torn-tail preservation and truncation ordering, and compaction-marker recovery; identify simultaneous on-disk and heap copies and failure semantics. Check targeted tests for truncation and recovery.
+- **Ограничение:** source/test audit and documentation only; no production code/config changes, build, test execution or server runtime.
+- **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED.
