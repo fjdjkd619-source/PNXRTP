@@ -1872,3 +1872,13 @@
 - **Post-change source verification:** confirmed production uses `deleted[0] = deleteScratchFile(path)`, helper only returns after normal `deleteIfExists`, and the unsafe `Files.exists(path)` post-check is absent. Confirmed the new failure-path regression is called from test `main()` and checks that the reservation is not released.
 - **Verification boundary:** implementation and test source are re-fetched and source-verified. CI has not yet run on these commits; no BUILD PASSED / TESTS PASSED claim for this change.
 - **Статус:** correction and regression IMPLEMENTED + SOURCE-VERIFIED; slice 1.3-X remains IN PROGRESS pending CI and full integration.
+
+
+### 2026-12-03 — LOG-0141 — Earlier full integration run cancelled before compile result; rerun required on current branch tip
+- **Стадия / мини-стадия:** 1 / 1.3 (slice 1.3-X CI status update).
+- **Тип:** CI-STATUS-AUDIT | CANCELLED-RUN | VERIFICATION-RETRY-REQUIRED.
+- **Checked run:** Standalone Core + Terra integration run `47108287534`, job `144259901499`.
+- **Observed outcome:** run/job completed with conclusion `cancelled`; step 13 (`Compile Terra, standalone Core and PNX-Terra adapter`) was cancelled. Steps 14–17 (artifact collection, packaged catalog validation, deployment-layout/world-config validation, artifact upload) were skipped. This is not a build failure diagnosis and cannot be treated as integration success.
+- **Current source changes after that run:** LOG-0140 adds a stricter spool deletion/reservation invariant and a regression. The cancelled run therefore does not verify the latest source.
+- **Required action:** rerun Core overlay CI and full Standalone Core + Terra integration against current branch ref `pnx-terra-standalone-integration`; only then update acceptance statuses.
+- **Статус:** full integration remains NOT VERIFIED for current branch tip; Stage 1.3 remains IN PROGRESS.
