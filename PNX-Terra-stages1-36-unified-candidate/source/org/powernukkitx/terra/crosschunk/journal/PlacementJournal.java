@@ -410,18 +410,14 @@ public final class PlacementJournal implements AutoCloseable {
                     // Checkpoint publication streams the external-sort result; no event history list
                     // or global identity map is materialized in heap.
                     JournalCheckpoint.writeAtomically(checkpointPath, watermark, compacted);
-                    try {
+                    runCompactionRotation(() -> {
                         JournalCompactionMarker.writeAtomically(compactionMarkerPath, watermark);
                         channel.truncate(0);
                         channel.position(0);
                         channel.force(true);
                         Files.delete(compactionMarkerPath);
                         forceDirectory(path.toAbsolutePath().getParent());
-                    } catch (IOException | RuntimeException failure) {
-                        // Any uncertain marker/rotation outcome requires reopen and recovery before appending.
-                        poisoned = true;
-                        throw failure;
-                    }
+                    });
                     history = compacted;
                     checkpointWatermark = watermark;
                     installed = true;
@@ -443,6 +439,22 @@ public final class PlacementJournal implements AutoCloseable {
             throw failure;
         } finally {
             maintenanceLease.close();
+        }
+    }
+
+    @FunctionalInterface
+    interface CompactionRotation {
+        void run() throws IOException;
+    }
+
+    /** Any uncertain marker/WAL rotation outcome requires reopen and recovery before appending. */
+    void runCompactionRotation(CompactionRotation rotation) throws IOException {
+        Objects.requireNonNull(rotation, "rotation");
+        try {
+            rotation.run();
+        } catch (IOException | RuntimeException | Error failure) {
+            poisoned = true;
+            throw failure;
         }
     }
 

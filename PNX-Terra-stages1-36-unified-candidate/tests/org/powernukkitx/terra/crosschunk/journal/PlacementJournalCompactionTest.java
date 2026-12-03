@@ -14,6 +14,7 @@ public final class PlacementJournalCompactionTest {
         rebuildsDiskBackedAppliedChunkIndexesFromWal();
         compactionCheckpointsCompactedHistoryBeforePostCheckpointAppend();
         finishesCompactionInterruptedAfterMarkerPublication();
+        poisonsAfterCompactionRotationError();
         replaysEventsAppendedAfterStandaloneCheckpoint();
         rejectsCorruptCompactionMarkerWithoutTruncatingWal();
         System.out.println("PlacementJournalCompactionTest: PASS");
@@ -296,6 +297,30 @@ public final class PlacementJournalCompactionTest {
             require(restored.isAnchorCompleted("world", anchor), "interrupted compaction lost checkpoint state");
             require(Files.size(wal) == 0L, "recovery did not finish the marked WAL truncate");
             require(!Files.exists(marker), "recovery did not remove the compaction marker");
+        }
+    }
+
+    private static void poisonsAfterCompactionRotationError() throws Exception {
+        Path directory = Files.createTempDirectory("journal-compaction-rotation-error");
+        Path wal = directory.resolve("world.wal");
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            boolean injected = false;
+            try {
+                journal.runCompactionRotation(() -> {
+                    throw new AssertionError("injected failure during marker/WAL rotation");
+                });
+            } catch (AssertionError expected) {
+                injected = true;
+            }
+            require(injected, "compaction rotation did not propagate the injected Error");
+            expectIOException(() -> journal.appendAnchorStarted("world", new ChunkPos(3, 7)));
+        }
+        try (PlacementJournal restored = new PlacementJournal(wal)) {
+            require(restored.lastSequence() == 0L,
+                    "reopen after pre-mutation rotation Error changed the WAL sequence");
+            restored.appendAnchorStarted("world", new ChunkPos(3, 7));
+            require(restored.lastSequence() == 1L,
+                    "reopened journal did not become writable after recovery");
         }
     }
 
