@@ -125,27 +125,42 @@ final class JournalShardedIndex implements AutoCloseable {
             lock.lock();
             try {
                 ensureOpen();
-                long projectedTotal = totalBytes;
+                Map<Path, List<Long>> intermediateShardSizes = new HashMap<>();
+                Map<Path, Long> initialShardSizes = new HashMap<>();
                 for (Map.Entry<Path, List<Mutation>> group : byShard.entrySet()) {
                     Path path = group.getKey();
                     TreeMap<String, byte[]> shard = readShard(path);
+                    long oldSize = Files.exists(path) ? Files.size(path) : 0L;
+                    initialShardSizes.put(path, oldSize);
+                    List<Long> sizes = new ArrayList<>(group.getValue().size());
                     for (Mutation mutation : group.getValue()) {
                         if (mutation.onlyIfAbsent) shard.putIfAbsent(mutation.key, mutation.value);
                         else shard.put(mutation.key, mutation.value);
+                        if (shard.size() > MAX_SHARD_ENTRIES)
+                            throw new IOException("Journal shard entry quota exceeded during preflight");
+                        long newSize = HEADER_BYTES + encodedPayloadLength(shard) + TRAILER_BYTES;
+                        if (newSize > MAX_SHARD_BYTES)
+                            throw new IOException("Journal shard byte quota exceeded during preflight");
+                        sizes.add(newSize);
                     }
-                    if (shard.size() > MAX_SHARD_ENTRIES)
-                        throw new IOException("Journal shard entry quota exceeded during preflight");
-                    long newSize = HEADER_BYTES + encodedPayloadLength(shard) + TRAILER_BYTES;
-                    if (newSize > MAX_SHARD_BYTES)
-                        throw new IOException("Journal shard byte quota exceeded during preflight");
-                    long oldSize = Files.exists(path) ? Files.size(path) : 0L;
-                    try {
-                        projectedTotal = Math.addExact(projectedTotal, newSize - oldSize);
-                    } catch (ArithmeticException overflow) {
-                        throw new IOException("Journal shard projected root size overflow", overflow);
-                    }
-                    if (projectedTotal < 0 || projectedTotal > MAX_TOTAL_BYTES)
-                        throw new IOException("Journal shard index total disk quota exceeded during preflight");
+                    intermediateShardSizes.put(path, sizes);
+                }
+
+                // Replay the exact mutation order because every actual put creates a temporary
+                // replacement while the previous committed shard is still present.
+                long projectedTotal = totalBytes;
+                Map<Path, Long> currentShardSizes = new HashMap<>(initialShardSizes);
+                Map<Path, Integer> positions = new HashMap<>();
+                for (Mutation mutation : mutations) {
+                    Path path = shardPath(mutation.family, shardId(mutation.family, mutation.key));
+                    int position = positions.getOrDefault(path, 0);
+                    long newSize = intermediateShardSizes.get(path).get(position);
+                    positions.put(path, position + 1);
+                    long oldSize = currentShardSizes.get(path);
+                    if (oldSize > projectedTotal || newSize > MAX_TOTAL_BYTES - projectedTotal)
+                        throw new IOException("Journal shard index replacement peak quota exceeded during preflight");
+                    projectedTotal = projectedTotal - oldSize + newSize;
+                    currentShardSizes.put(path, newSize);
                 }
             } finally {
                 lock.unlock();
