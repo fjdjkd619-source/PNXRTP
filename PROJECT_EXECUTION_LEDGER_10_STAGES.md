@@ -1340,3 +1340,15 @@
 - **Evidence boundary:** static source audit only. No tests/build/heap profiling/runtime executed.
 - **Статус:** slice 1.3-O CLOSED as AUDITED; authoritative replay paths are SOURCE-VERIFIED; compatibility materialization risk remains open. Stage 1.3 IN PROGRESS.
 - **Следующий шаг:** audit checkpoint compaction external-run cleanup and failure recovery interactions, including retained disk reservations and scratch cleanup idempotence.
+
+
+### 2026-12-03 — LOG-0097 — Pre-change audit: external-compactor cleanup can skip later cleanup groups
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-P).
+- **Тип:** PRE-CHANGE-AUDIT | COMPACTION-CLEANUP-FAILURE | SCRATCH-RESIDUE.
+- **Проверка перед изменением:** active branch `pnx-terra-standalone-integration`, HEAD `a94b41e140e3b7b0b7b4d15d50addcf20a5b0cf8`; `JournalEventExternalCompactor.java` blob `dd7c6c91c4bdce00d0c9ab44c89f675600ddd230`.
+- **Подтверждённое состояние:** top-level compactor `finally` executes `deleteRuns(identityRuns)`, then `deleteRuns(sequenceRuns)`, then deletes the deduplicated spool path. Each `deleteRuns` aggregates failures within its own list, but if the first call throws, Java exits the `finally` block and skips the sequence-run cleanup and deduplicated-spool deletion. A cleanup exception can also replace the original compaction failure. The catch path closes the result spool but catches only `IOException | RuntimeException`, not `Error`.
+- **Риск:** one undeletable identity-run file can prevent cleanup attempts for unrelated sequence runs and the deduplicated spool. The maintenance reservation is retained by the caller on propagated compaction failure, but scratch residue remains until later startup cleanup; the original failure diagnostics can be obscured.
+- **Ограниченный scope 1.3-P:** make cleanup best-effort across every artifact group, aggregate cleanup failures, and attach them as suppressed exceptions to the primary failure rather than skipping later cleanup or masking the cause. Include `Error` in the primary-failure cleanup path while rethrowing it unchanged. Add a deterministic helper-level regression with a non-empty directory in the first cleanup group and deletable files in subsequent groups; verify all later deletions are attempted and cleanup failure is suppressed on the primary exception.
+- **Ограничения scope:** do not weaken fail-closed behavior, release retained disk reservations without verified deletion, or change compaction ordering/WAL authority. Startup scratch cleanup remains the final recovery safety net.
+- **Evidence boundary:** source inspection only. No tests/build/runtime or filesystem cleanup fault injection executed.
+- **Status:** Stage 1.3 IN PROGRESS; slice 1.3-P pre-change audit recorded, implementation not started.
