@@ -12,6 +12,7 @@ public final class PlacementJournalShardQuotaPreflightTest {
 
     public static void main(String[] args) throws Exception {
         deterministicRootQuotaFailureHappensBeforeWalAppend();
+        multiShardReplacementPeakIsCheckedInMutationOrder();
         System.out.println("PlacementJournalShardQuotaPreflightTest: PASS");
     }
 
@@ -35,6 +36,30 @@ public final class PlacementJournalShardQuotaPreflightTest {
             journal.appendAnchorStarted("world", new ChunkPos(12, -4));
             require(journal.isAnchorStarted("world", new ChunkPos(12, -4)),
                     "journal did not remain usable after pre-WAL quota rejection");
+        }
+    }
+
+    private static void multiShardReplacementPeakIsCheckedInMutationOrder() throws Exception {
+        Path directory = Files.createTempDirectory("journal-shard-preflight-batch");
+        Path wal = directory.resolve("world.wal");
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            JournalShardedIndex index = placementStore(journal);
+            setTotalBytes(index, INDEX_ROOT_QUOTA - 60L);
+            long before = Files.size(wal);
+
+            expectIOException(() -> journal.appendAnchorCompleted("world", new ChunkPos(3, 7)));
+
+            require(Files.size(wal) == before,
+                    "multi-shard replacement peak was not rejected before WAL append");
+            require(!journal.isAnchorStarted("world", new ChunkPos(3, 7))
+                            && !journal.isAnchorCompleted("world", new ChunkPos(3, 7)),
+                    "rejected multi-shard batch changed anchor indexes");
+
+            setTotalBytes(index, 0L);
+            journal.appendAnchorCompleted("world", new ChunkPos(3, 7));
+            require(journal.isAnchorStarted("world", new ChunkPos(3, 7))
+                            && journal.isAnchorCompleted("world", new ChunkPos(3, 7)),
+                    "journal did not publish both anchor indexes after quota became available");
         }
     }
 
