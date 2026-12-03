@@ -20,7 +20,9 @@ public final class JournalDiskBudgetTest {
         Path directory = Files.createTempDirectory("journal-disk-budget-invalid");
         expectIOException(() -> JournalDiskBudget.reserve(directory, -1));
         expectIOException(() -> JournalDiskBudget.reserve(directory, Long.MAX_VALUE));
-        expectIOException(() -> JournalDiskBudget.reserve(directory.resolve("missing-parent/file"), 1));
+        JournalDiskBudget.Lease nearestExisting = JournalDiskBudget.reserve(
+                directory.resolve("missing-parent/file"), 1);
+        nearestExisting.close();
     }
 
     private static void reservationsAreSharedAcrossPathsToOneFileStore() throws Exception {
