@@ -26,7 +26,7 @@
 
 | Основная стадия | Название | Статус |
 |---:|---|---|
-| 1 | Аудит и стабилизация исходного состояния | IN PROGRESS — mini-stage 1.1 CERTIFIED; 1.2 CERTIFIED; 1.3–1.5 NOT STARTED |
+| 1 | Аудит и стабилизация исходного состояния | IN PROGRESS — mini-stage 1.1 CERTIFIED; 1.2 CERTIFIED; 1.3 IN PROGRESS; 1.4–1.5 NOT STARTED |
 | 2 | Совместимость API Core | NOT STARTED — заблокирована до завершения 1 |
 | 3 | Стабилизация адаптера | NOT STARTED |
 | 4 | Интеграция Terra с жизненным циклом PNX | NOT STARTED |
@@ -52,7 +52,7 @@
 | 1.4 | Регрессионные проверки критичных изменений стадии 1 | Добавлены и пройдены адресные тесты на границы, рост индексов, checkpoint/recovery и соответствующие регрессии |
 | 1.5 | Полная интеграционная сборка изменённых PNX Core, Terra и PNX-Terra adapter и итоговый аудит стадии | Сборка всех целевых компонентов прошла на зафиксированных ревизиях; артефакты и контрольные суммы проверены; отчёт содержит доказательства и открытые ограничения |
 
-**Текущий статус мини-стадий:** 1.1 CERTIFIED; 1.2 CERTIFIED; 1.3 NOT STARTED; 1.4 NOT STARTED; 1.5 NOT STARTED. Mini-stage 1.2 закрыта как source-audit + bounded-policy design; её сертификация не означает, что policy coordinator внедрён, тесты запущены или runtime измерен.
+**Текущий статус мини-стадий:** 1.1 CERTIFIED; 1.2 CERTIFIED; 1.3 IN PROGRESS; 1.4 NOT STARTED; 1.5 NOT STARTED. Mini-stage 1.2 закрыта как source-audit + bounded-policy design; её сертификация не означает, что policy coordinator внедрён, тесты запущены или runtime измерен.
 
 ### Стадия 2 — Совместимость API Core
 Цель: подтвердить, что необходимые API и контракты ядра действительно доступны и согласованы с Terra и адаптером.
@@ -188,6 +188,16 @@
 - **Проверка после изменения:** source refetched с ветки; HEAD `81b7447b807ee8c6227029c522157170852aed13`; новый source blob `e99c13184fa4eeb1a7d83e334e5e2e3439db107e`. Проверено, что streaming path присутствует, а прежний `ByteArrayOutputStream payloadBytes` удалён.
 - **Ограничения и риски:** это локальная per-root quota, не process-wide FileStore coordinator; временная копия при atomic replacement пока не резервируется в общем scratch budget; heap admission и multi-world concurrency ещё не внедрены. Regression tests для точной границы 80 MiB и 1 byte over ещё не добавлены/не выполнены. Сборка и тесты не запускались; BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED не заявляются.
 - **Итог микроизменения:** streamed bounded shard publication IMPLEMENTED; mini-stage 1.3 остаётся IN PROGRESS.
+ 
+### 2026-12-03 — LOG-0054 — Shard admission regression cases added; stabilization slice 1.3-A closed
+- **Стадия / мини-стадия:** 1 / 1.3 (slice 1.3-A).
+- **Тип:** REGRESSION-SOURCE | POST-CHANGE-VERIFICATION | MINI-PASS-CLOSE.
+- **Pre-change source record:** LOG-0052; source implementation recorded in LOG-0053. Branch HEAD перед тестовым изменением был `81b7447b807ee8c6227029c522157170852aed13`.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndexTest.java`.
+- **Добавленные regression cases:** shard ровно 80 MiB должен публиковаться; следующая запись, увеличивающая shard на 1 byte сверх лимита, должна отклоняться без изменения ранее опубликованного файла и без оставшегося `.tmp`; 128 малых записей в одном shard должны сохраняться и полностью обходиться через `entryCount` / `forEach`.
+- **Проверка после изменения:** source и test файлы refetched с активной ветки; подтверждены streaming writer, отсутствие прежнего whole-payload buffer, 320 MiB per-root cap, оба regression case и assertion об отсутствии temp residue. Текущий HEAD `ed3824c7568ad3ab0a0049cdea08bf0422cbd21d`; test blob `529e03652d8fe6c1f9e13d4818e5cfb65ffee25e`; source blob `e99c13184fa4eeb1a7d83e334e5e2e3439db107e`.
+- **Результат:** stabilization slice 1.3-A закрыт на уровне IMPLEMENTED + source-refetch verification. Mini-stage 1.3 остаётся IN PROGRESS; следующие задачи — process-wide FileStore-aware disk admission, maintenance/scratch reservation, weighted heap admission и интеграция lifecycle в runtime/journal.
+- **Ограничения:** regression tests добавлены, но не запускались; следовательно TESTS PASSED не заявляется. Сборка не запускалась; BUILD PASSED не заявляется. Настоящий сервер не запускался; RUNTIME VERIFIED не заявляется. 320 MiB — локальная quota root, не замена глобальному координатору. Возможность атомарной замены и directory force всё ещё зависит от файловой системы.
  
 ### 2026-12-03 — LOG-0052 — Stage 1.3 stabilization start (pre-change record)
 - **Стадия / мини-стадия:** 1 / 1.3.
