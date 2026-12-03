@@ -6,11 +6,13 @@ import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.nio.file.FileStore;
+import java.nio.file.FileVisitResult;
+import java.nio.file.SimpleFileVisitor;
 import java.util.HashMap;
-import java.util.Iterator;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
-import java.util.stream.Stream;
+import java.util.Set;
 
 /**
  * Process-wide inventory of every file beneath the single dedicated journal root.
@@ -22,6 +24,7 @@ import java.util.stream.Stream;
 final class JournalCommittedDiskUsage {
     private static final Object MONITOR = new Object();
     private static Path registeredRoot;
+    private static final Set<Path> ACTIVE_SCRATCH_ROOTS = new HashSet<>();
     private static Snapshot rootSnapshot = new Snapshot(0L, Map.of());
 
     private JournalCommittedDiskUsage() { }
@@ -60,13 +63,39 @@ final class JournalCommittedDiskUsage {
         return reconcileRoot();
     }
 
+    static void registerActiveScratch(Path scratchRoot) throws IOException {
+        Objects.requireNonNull(scratchRoot, "scratchRoot");
+        Path root = root();
+        Path absolute = scratchRoot.toAbsolutePath().normalize();
+        if (!absolute.startsWith(root))
+            throw new IOException("Active journal scratch path escapes the registered root: " + absolute);
+        BasicFileAttributes attributes = Files.readAttributes(
+                absolute, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+        if (attributes.isSymbolicLink() || !attributes.isDirectory())
+            throw new IOException("Active journal scratch root is not a real directory: " + absolute);
+        Path canonical = absolute.toRealPath();
+        synchronized (MONITOR) {
+            if (registeredRoot == null || !canonical.startsWith(registeredRoot))
+                throw new IOException("Active scratch root is outside the registered journal root: " + canonical);
+            ACTIVE_SCRATCH_ROOTS.add(canonical);
+        }
+    }
+
+    static void unregisterActiveScratch(Path scratchRoot) {
+        if (scratchRoot == null) return;
+        Path absolute = scratchRoot.toAbsolutePath().normalize();
+        synchronized (MONITOR) {
+            ACTIVE_SCRATCH_ROOTS.remove(absolute);
+        }
+    }
+
     /** Reconcile the complete dedicated root, including WALs for worlds not currently open. */
     static Snapshot reconcileRoot() throws IOException {
         synchronized (MONITOR) {
             if (registeredRoot == null)
                 throw new IOException("Journal root has not been registered; global inventory is unavailable");
             Inventory inventory = new Inventory();
-            inventory.addTree(registeredRoot);
+            inventory.addTree(registeredRoot, Set.copyOf(ACTIVE_SCRATCH_ROOTS));
             rootSnapshot = new Snapshot(inventory.totalBytes, Map.copyOf(inventory.bytesByStore));
             return rootSnapshot;
         }
@@ -126,22 +155,37 @@ final class JournalCommittedDiskUsage {
         private final Map<String, Long> bytesByStore = new HashMap<>();
         private long totalBytes;
 
-        private void addTree(Path root) throws IOException {
+        private void addTree(Path root, Set<Path> activeScratchRoots) throws IOException {
             BasicFileAttributes rootAttributes = attributes(root);
             if (!rootAttributes.isDirectory())
                 throw new IOException("Journal inventory root is not a directory: " + root);
-            try (Stream<Path> paths = Files.walk(root)) {
-                Iterator<Path> iterator = paths.iterator();
-                while (iterator.hasNext()) {
-                    Path candidate = iterator.next();
-                    if (candidate.equals(root)) continue;
-                    BasicFileAttributes entry = attributes(candidate);
-                    if (entry.isDirectory()) continue;
-                    if (!entry.isRegularFile())
-                        throw new IOException("Journal inventory contains a non-regular entry: " + candidate);
-                    addRegularFile(candidate, entry);
+            Files.walkFileTree(root, new SimpleFileVisitor<>() {
+                @Override
+                public FileVisitResult preVisitDirectory(Path directory, BasicFileAttributes entry)
+                        throws IOException {
+                    Path normalized = directory.toAbsolutePath().normalize();
+                    if (!normalized.equals(root) && activeScratchRoots.contains(normalized))
+                        return FileVisitResult.SKIP_SUBTREE;
+                    if (entry.isSymbolicLink())
+                        throw new IOException("Journal inventory refuses symbolic links: " + directory);
+                    return FileVisitResult.CONTINUE;
                 }
-            }
+
+                @Override
+                public FileVisitResult visitFile(Path file, BasicFileAttributes entry) throws IOException {
+                    if (entry.isSymbolicLink())
+                        throw new IOException("Journal inventory refuses symbolic links: " + file);
+                    if (!entry.isRegularFile())
+                        throw new IOException("Journal inventory contains a non-regular entry: " + file);
+                    addRegularFile(file, entry);
+                    return FileVisitResult.CONTINUE;
+                }
+
+                @Override
+                public FileVisitResult visitFileFailed(Path file, IOException failure) throws IOException {
+                    throw failure;
+                }
+            });
         }
 
         private void addRegularFile(Path file, BasicFileAttributes attributes) throws IOException {
@@ -169,6 +213,7 @@ final class JournalCommittedDiskUsage {
     static void resetForTest() {
         synchronized (MONITOR) {
             registeredRoot = null;
+            ACTIVE_SCRATCH_ROOTS.clear();
             rootSnapshot = new Snapshot(0L, Map.of());
         }
     }
