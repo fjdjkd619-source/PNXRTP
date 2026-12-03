@@ -1123,3 +1123,15 @@
 - **Boundary:** process-local transient admission only. Existing committed spool bytes are not reconciled into global journal ceiling J at startup; no cross-process coordination or weighted heap admission.
 - **Validation:** source refetch only; no tests/build/server/runtime/disk-full fault injection executed.
 - **Status:** slice 1.3-G IN PROGRESS; spool append reservation IMPLEMENTED + SOURCE-VERIFIED; regression coverage pending.
+
+### 2026-12-03 — LOG-0079 — History-spool disk admission regressions added; slice 1.3-G closed
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-G).
+- **Тип:** REGRESSION-SOURCE | POST-CHANGE-VERIFICATION | MINI-SLICE-CLOSE.
+- **Pre-change record:** LOG-0075; lease lifecycle LOG-0076; maintenance ownership query LOG-0077; spool implementation LOG-0078.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalEventSpoolDiskAdmissionTest.java`.
+- **Тестовые сценарии:** ordinary append verifies the spool file size matches `bytesWritten` before append returns (reservation is held through flush), event replay works, and close deletes the temporary file. Maintenance-owned append verifies it uses the outer maintenance envelope rather than flushing/reserving every event independently; replay flushes and reads the record after the gate is released, then close deletes the file.
+- **Post-change verification:** active branch HEAD `774d0ba1516fe0d997162d2af9f2056286d2cef1`; `JournalEventSpool.java` refetched, blob `121962f4df0c2d2c80776878d28fd0175b83dce8`; `JournalEventSpoolDiskAdmissionTest.java` refetched, blob `804e5366891979122eba0cce0331fd92c83acdb3`. Verified conditional reservation, reserve-before-write, poison/retain-on-failure, release-after-delete and both test methods invoked from main. Test commits: `647d6976a4bb34421817bb7d318a5fdec7098a47` and cleanup `774d0ba1516fe0d997162d2af9f2056286d2cef1`.
+- **Итог slice 1.3-G:** IMPLEMENTED + SOURCE-VERIFIED. Ordinary history-spool appends now reserve exact record bytes and flush before release; maintenance-owned writes are covered by S; failed writes poison the spool and keep reservation until verified deletion.
+- **Оставшиеся ограничения Stage 1.3:** committed journal ceiling J/startup reconciliation is still absent; existing WAL/checkpoint/index/spool/torn-evidence bytes are not reconciled into one global committed budget; cross-process coordination and weighted heap admission remain absent. No measured memory weights or target-runtime free-space/quota behavior are established.
+- **Проверка исполнения:** tests added but NOT executed; no build/server/runtime/disk-full fault injection. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED are not awarded.
+- **Статус:** slice 1.3-G CLOSED (IMPLEMENTED + SOURCE-VERIFIED); Stage 1.3 IN PROGRESS.
