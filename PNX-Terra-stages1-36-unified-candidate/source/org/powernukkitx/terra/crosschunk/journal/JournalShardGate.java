@@ -12,29 +12,47 @@ import java.util.concurrent.locks.ReentrantLock;
  */
 final class JournalShardGate {
     private static final ReentrantLock LOCK = new ReentrantLock(true);
+    // Covers the 80-MiB encoded shard cap plus decoded map/value copies and tree overhead.
+    private static final long SHARD_HEAP_RESERVATION_BYTES = 320L * 1024L * 1024L;
 
     private JournalShardGate() { }
 
     static Lease acquire() throws IOException {
         try {
             LOCK.lockInterruptibly();
-            return new Lease();
         } catch (InterruptedException interrupted) {
             Thread.currentThread().interrupt();
             throw new IOException("Interrupted while waiting for journal shard admission", interrupted);
         }
+        JournalHeapBudget.Lease heapReservation = null;
+        try {
+            if (LOCK.getHoldCount() == 1)
+                heapReservation = JournalHeapBudget.reserve(SHARD_HEAP_RESERVATION_BYTES);
+            return new Lease(heapReservation);
+        } catch (IOException | RuntimeException | Error failure) {
+            if (heapReservation != null) heapReservation.close();
+            LOCK.unlock();
+            throw failure;
+        }
     }
 
     static final class Lease implements AutoCloseable {
+        private final JournalHeapBudget.Lease heapReservation;
         private boolean closed;
 
-        private Lease() { }
+        private Lease(JournalHeapBudget.Lease heapReservation) {
+            this.heapReservation = heapReservation;
+        }
 
         @Override
         public void close() {
             if (closed) return;
             closed = true;
-            LOCK.unlock();
+            try {
+                if (heapReservation != null) heapReservation.close();
+            } finally {
+                LOCK.unlock();
+            }
         }
     }
 }
