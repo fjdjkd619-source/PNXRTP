@@ -1318,3 +1318,40 @@ A crash after durable marker publication but before WAL truncation can leave the
 The design must not describe single-world WAL growth as unbounded under the normal append API. The more accurate unresolved risk is **aggregate storage admission and temporary peak capacity**: the per-journal WAL has a conservative source-derived ceiling, but the code has no global FileStore-aware reservation spanning WAL, checkpoint publication, compaction scratch, index replacement, torn-tail evidence and multiple worlds. A global coordinator remains necessary to guarantee safe concurrent operation and recovery headroom.
 
 **Evidence scope:** `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d`; `JournalEvent.java` blob `dbd38d8ba1064d953821b01d92fda722f0a93203`; `JournalCheckpoint.java` blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`; `JournalEventSpool.java` blob `b6ac039f084c1854dd48a3b23d188b1e9142f780`; source-level append/recovery and frame accounting. No tests or runtime measurements were performed for this derivation.
+
+
+## 39. Startup recovery, torn-tail evidence and interrupted-compaction overlap
+
+### 39.1 Recovery ordering and authoritative files
+
+The constructor obtains the exclusive WAL file lock before deleting the journal's entire `.scratch` and derived `.indexes` directories, then creates a fresh disk-backed index/history spool, replays the checkpoint, resolves any compaction marker, and finally scans the WAL. This means the old derived index files are not treated as authoritative recovery input; they are rebuilt from checkpoint + WAL. A failure during these steps aborts construction and releases initialized resources/lock through the constructor failure path.
+
+Checkpoint replay uses `JournalCheckpoint.readEach()`: a full validation/checksum pass followed by a second replay pass, each decoding one event at a time into the journal's disk-backed projections/history. It avoids materializing a checkpoint-wide `Snapshot` list. If the checkpoint watermark is exhausted, startup fails.
+
+If a compaction marker exists, recovery requires a checkpoint and an exact marker/checkpoint watermark match. Only then does it truncate and force the WAL, delete the marker, and force the parent directory. A missing/mismatched checkpoint fails closed and leaves the WAL untouched. This is the protocol that resolves the crash window where checkpoint + marker are durable but WAL truncation or marker deletion was interrupted.
+
+### 39.2 Torn-tail preservation is a second disk copy before truncation
+
+For a provably incomplete final frame, recovery first copies the exact suffix `[validEnd, oldWalSize)` into a collision-safe `.torn-<offset>[-N]` evidence file, forces the evidence file, forces the containing directory, and only then truncates/forces the original WAL. Existing evidence is never overwritten; a suffix is tried instead. If evidence creation or directory forcing fails, truncation is not reached and recovery aborts.
+
+For a valid declared frame length up to 64 MiB, an incomplete final frame can leave at most **67,108,875 bytes** of suffix to preserve (8-byte header + 64-MiB payload + 4-byte trailer, minus at least one byte because the declared frame is incomplete). The evidence file therefore temporarily duplicates almost one maximum frame on disk. This is additional to the pre-existing WAL, checkpoint, scratch and indexes. The evidence file is not automatically deleted by normal constructor scratch cleanup: it is a sibling of the WAL, not inside `.scratch`. No retention/rotation quota for accumulated `.torn-*` evidence was found in the inspected recovery path.
+
+The evidence copy uses a fixed 64-KiB transfer buffer, so preserving the torn suffix does not allocate a suffix-sized heap array. This is distinct from complete-frame replay.
+
+### 39.3 Complete-frame replay memory peak
+
+For every complete frame, recovery allocates a payload byte array of the declared length (maximum 64 MiB), reads the frame, validates CRC32C, then decodes it. Only one WAL frame is processed by the loop at a time, and recovered events are appended to the disk-backed history spool rather than retained in a Java event list.
+
+However, a maximum-size placement frame can transiently coexist with its decoded placement object graph. The placement recovery branch then calls `encodePlacement()` again to rebuild the disk-backed placement projection, creating another bounded serialized representation (ByteArrayOutputStream backing storage followed by `toByteArray()` copy). The source-level 64-MiB frame cap therefore bounds individual encoded arrays but does not directly bound decoded object-graph expansion or the combined transient heap peak. The exact heap peak depends on record composition, array/object overhead, JDK implementation and GC timing; no numeric heap ceiling is certified by this audit.
+
+### 39.4 Recovery failure policy and tests
+
+Complete-frame corruption (invalid magic/length, checksum mismatch, malformed event, sequence gap or unclassified trailing bytes) fails closed and preserves the original WAL byte-for-byte; it is not treated as a recoverable torn tail. Only a provably incomplete final frame is preserved as evidence and truncated. If the torn-tail evidence filename collides, recovery retries with a numeric suffix. If no collision-free evidence name can be created, recovery fails closed.
+
+The source-level `Stage37WalRecoveryTest` covers complete payload/CRC/magic/length/event/sequence corruption, exact torn-tail evidence, evidence-name collision, partial magic/header recovery, unrecognized trailing garbage, and replayed index consistency. `PlacementJournalPoisonedFailClosedTest` covers rejected reads/writes/checkpoint/compaction operations after the journal is poisoned. These tests were inspected but **not executed** in this mini-pass. No test in the inspected recovery test asserts a disk-full failure while writing evidence, a directory-force failure, evidence retention/cleanup quota, or multi-world concurrent recovery against one physical FileStore.
+
+### 39.5 Capacity-policy implications
+
+A robust global storage coordinator must reserve torn-tail evidence before copying, not after truncation; treat evidence files as retained committed data until an explicit verified retention policy removes them; and include checkpoint + marker + old WAL overlap during interrupted compaction. It must also distinguish the bounded 64-KiB evidence-copy buffer from complete-frame heap decoding, and apply a separate process-wide memory admission policy to simultaneous recovery/compaction work across worlds.
+
+**Evidence scope:** `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d`; `Stage37WalRecoveryTest.java` blob `e56164c6b3f0168780b15fc7f2f1605483addd96`; `PlacementJournalPoisonedFailClosedTest.java` blob `8f602856fcbcc300c678ba96884569034653c735`; `JournalCheckpoint.java` blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`. Source/test inspection only; no runtime or fault-injection result is claimed.
