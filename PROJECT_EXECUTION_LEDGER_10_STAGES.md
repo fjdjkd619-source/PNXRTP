@@ -2141,3 +2141,17 @@
 - **Correction:** remove the cross-package reference from `Stage37WalRecoveryTest`; move the successful torn-tail reservation-release assertion into `JournalDiskBudgetTest` (same `.journal` package), where it can create a small WAL, append a provably incomplete final frame, recover it, and inspect `JournalDiskBudget.reservedBytesForTest` without widening production visibility.
 - **Evidence boundary:** BUILD PASSED for production overlay compilation; TESTS NOT PASSED for this CI attempt because test compilation failed. No source defect is inferred from this result. No live server/runtime action.
 - **Статус:** test correction NOT YET IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0161 — Torn-tail reservation regression moved into the journal package
+- **UTC timestamp:** 2026-12-03T15:50:03.932Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (test-source correction after LOG-0160).
+- **Тип:** TEST-FIX | PACKAGE-ACCESS-CORRECTION | POST-CHANGE-SOURCE-VERIFICATION | CI-PENDING.
+- **Pre-change CI diagnosis:** LOG-0160.
+- **Changed test paths:**
+  - `Stage37WalRecoveryTest.java`: commit `3c20b37dd8a082e20841c969c535dea804aca1f8`; verified blob remains the original `e56164c6b3f0168780b15fc7f2f1605483addd96` after removal of the invalid cross-package reference.
+  - `JournalDiskBudgetTest.java`: commit `8ce17eaa760743c4527abbd216129a07de81c11b`; verified blob `aa9a0cb63ea9a6b52bb26763b39898757a0f4b12`.
+- **Correction:** removed the `JournalDiskBudget.reservedBytesForTest` call from `Stage37WalRecoveryTest`, which is in a different package. Added `tornTailEvidenceReservationIsReleasedAfterRecovery()` to `JournalDiskBudgetTest` in the same `.journal` package as the package-private budget class. The test creates a minimal WAL, appends a provably incomplete frame, recovers it, checks the exact evidence length, and asserts that the reservation is released after successful recovery. Production visibility was not widened.
+- **Post-change source verification:** both test files re-fetched from the active branch. Confirmed no foreign-package budget reference remains, the new method is invoked from `JournalDiskBudgetTest.main()`, and the assertion accesses the budget from its owning package. Branch HEAD: `8ce17eaa760743c4527abbd216129a07de81c11b`.
+- **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; the corrected test awaits a fresh CI run. The prior CI run's test compile failure is not converted into a pass. No runtime server action.
+- **Статус:** test visibility correction IMPLEMENTED + SOURCE-VERIFIED; CI pending; Stage 1.3 remains IN PROGRESS.
