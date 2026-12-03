@@ -180,7 +180,7 @@ final class JournalEventExternalCompactor {
         if (!buffer.isEmpty()) flushRun(buffer, directory, runs, SEQUENCE_ORDER, bufferedBytes[0]);
     }
 
-    private static void flushRun(List<JournalEvent> buffer, Path directory,
+    static void flushRun(List<JournalEvent> buffer, Path directory,
                                  List<Path> runs, Comparator<JournalEvent> order,
                                  long encodedPayloadBytes) throws IOException {
         buffer.sort(order);
@@ -248,7 +248,7 @@ final class JournalEventExternalCompactor {
         return current;
     }
 
-    private static Path mergeSortedRunGroup(List<Path> runs, Path directory,
+    static Path mergeSortedRunGroup(List<Path> runs, Path directory,
                                             Comparator<JournalEvent> order) throws IOException {
         long reservationBytes = 0L;
         try {
@@ -321,7 +321,7 @@ final class JournalEventExternalCompactor {
         }
     }
 
-    private static long encodedLength(JournalEvent event) throws IOException {
+    static long encodedLength(JournalEvent event) throws IOException {
         return encodeEvent(event).length;
     }
 
