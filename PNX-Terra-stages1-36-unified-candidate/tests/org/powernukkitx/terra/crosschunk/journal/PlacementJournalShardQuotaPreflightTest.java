@@ -14,6 +14,7 @@ public final class PlacementJournalShardQuotaPreflightTest {
         deterministicRootQuotaFailureHappensBeforeWalAppend();
         placementAndSecondaryIndexesArePreflightedBeforeWalAppend();
         multiShardReplacementPeakIsCheckedInMutationOrder();
+        chunkAppliedQuotaFailureHappensBeforeWalAppend();
         System.out.println("PlacementJournalShardQuotaPreflightTest: PASS");
     }
 
@@ -93,6 +94,30 @@ public final class PlacementJournalShardQuotaPreflightTest {
             require(journal.isAnchorStarted("world", new ChunkPos(3, 7))
                             && journal.isAnchorCompleted("world", new ChunkPos(3, 7)),
                     "journal did not publish both anchor indexes after quota became available");
+        }
+    }
+
+    private static void chunkAppliedQuotaFailureHappensBeforeWalAppend() throws Exception {
+        Path directory = Files.createTempDirectory("journal-chunk-applied-shard-preflight");
+        Path wal = directory.resolve("world.wal");
+        ChunkPos target = new ChunkPos(-8, 19);
+        String digest = PlacementDigest.compute(java.util.List.of(), target);
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            JournalShardedIndex index = placementStore(journal);
+            setTotalBytes(index, INDEX_ROOT_QUOTA);
+            long before = Files.size(wal);
+
+            expectIOException(() -> journal.appendChunkApplied("world", target, digest));
+
+            require(Files.size(wal) == before,
+                    "chunk-applied quota failure was discovered only after WAL append");
+            require(!journal.isChunkApplied("world", target, digest),
+                    "rejected chunk-applied acknowledgement appeared in the derived index");
+
+            setTotalBytes(index, 0L);
+            journal.appendChunkApplied("world", target, digest);
+            require(journal.isChunkApplied("world", target, digest),
+                    "journal did not publish chunk-applied state after quota became available");
         }
     }
 
