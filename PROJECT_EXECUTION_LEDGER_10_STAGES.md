@@ -2490,3 +2490,11 @@
 - **Post-change source verification:** re-fetched test; confirmed only one `createTempDirectory` and both WAL paths are children of the shared root.
 - **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; fresh CI pending. No runtime server action.
 - **Статус:** test fixture corrected; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0190 — Test-only heap fallback explicitly prohibited in server deployments
+- **UTC timestamp:** 2026-12-03T17:36:41.713Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (policy synchronization after LOG-0180).
+- **Changed policy:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md`; commit `c6d91283309b4ce4814e59c410fb4a06381df045`; verified blob `477b3690882334809ed2d0e1b6f5f6a8b82aff5e`.
+- **Change:** Section 40.8 now states that `pnxterra.journal.heap.testOnlyAllowHeapOnly=true` is set exclusively by `validation/run-core-tests.sh` for CI hosts without visible cgroup memory files and must never be set in server deployments. Production continues to fail closed if cgroup v1/v2 limit/current cannot be discovered.
+- **Status:** policy updated and SOURCE-VERIFIED; no new CI/runtime claim; Stage 1.3 remains IN PROGRESS.
