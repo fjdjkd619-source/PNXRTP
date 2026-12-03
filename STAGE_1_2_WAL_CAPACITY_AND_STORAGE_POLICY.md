@@ -941,3 +941,19 @@ These are user-reported environment facts, not measurements independently collec
 Accordingly, do not calculate or claim a safe heap size, memory envelope, global journal quota, or production scratch reservation from these facts alone. The provisional Section 25 policy remains a design proposal and must not be treated as an applied limit. Since the user cannot provide command output, the host-measurement items remain explicitly blocked; Stage 1.2 must not be falsely certified on that basis.
 
 No PNX server, heap profiler, disk-pressure test, or fault-injection process was launched as part of this review.
+
+
+## 29. Checkpoint publication scratch peak — exact two-temporary path
+
+The current `JournalCheckpoint.writeAtomically()` implementation has a distinct disk-peak characteristic that must be included in global scratch admission:
+
+1. `MAX_CHECKPOINT_BYTES` is 256 MiB. The checkpoint payload is first serialized incrementally into a same-directory `payloadTemporary` file.
+2. The implementation then creates a second same-directory `temporary` publication file, writes the 12-byte header, copies the entire payload from `payloadTemporary` using a 64 KiB transfer buffer, appends the 32-byte SHA-256 digest, and forces the publication file.
+3. Only after the second file is complete does it atomically replace the destination. Therefore, immediately before the rename, the two temporary files can coexist and consume approximately 512 MiB of scratch space (the second file adds only the small header and digest beyond the 256 MiB payload cap).
+4. If an old checkpoint destination exists, it remains present until the atomic replacement and therefore coexists with both temporaries. Its bytes are committed checkpoint storage, not scratch, but they still consume filesystem capacity during publication.
+
+This is a source-derived upper bound for the checkpoint publication pair only. It is not the total compaction scratch peak: identity/sequence runs, deduplicated spool, final spool, WAL, index shard replacement temporaries, other world roots and unrelated server data can overlap. The provisional Section 25 scratch envelope must account for the checkpoint pair additively with every other simultaneously live scratch class; the 256 MiB checkpoint payload limit must not be mistaken for a 256 MiB publication scratch requirement.
+
+The read path also has two materially different memory modes: `readEach()` performs validation and replay as two streaming passes, while public `read()` decodes into an `ArrayList` and constructs a `Snapshot` that copies the event list. The latter is bounded by checkpoint file/event caps but can transiently retain both list backing arrays plus the decoded event object graph. Production recovery should continue using the streaming path; callers of `read()` require an explicit bounded-use contract.
+
+**Evidence:** static inspection of `JournalCheckpoint.java` at blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`. No disk profiling, fault injection, tests or runtime verification were performed. This finding refines the scratch-accounting model; it does not certify the 1.5 GiB proposal.
