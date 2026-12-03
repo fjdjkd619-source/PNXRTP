@@ -14,7 +14,9 @@ public final class JournalShardedIndexStartupSafetyTest {
     }
 
     private static void constructorRejectsSymlinkBeforeRemovingAbandonedTemps() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-index-startup-symlink");
+        JournalCommittedDiskUsage.registerRoot(directory);
         Path root = Files.createDirectory(directory.resolve("indexes"));
         Path abandoned = Files.createDirectories(root.resolve("aa")).resolve("0b.idx-crash.tmp");
         Files.writeString(abandoned, "unpublished");
@@ -43,7 +45,9 @@ public final class JournalShardedIndexStartupSafetyTest {
     }
 
     private static void resetRejectsSymlinkBeforeDeletingExistingShards() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-index-reset-symlink");
+        JournalCommittedDiskUsage.registerRoot(directory);
         Path root = directory.resolve("indexes");
         Path external = Files.createDirectory(directory.resolve("external"));
         Path sentinel = Files.writeString(external.resolve("sentinel.txt"), "preserve");
