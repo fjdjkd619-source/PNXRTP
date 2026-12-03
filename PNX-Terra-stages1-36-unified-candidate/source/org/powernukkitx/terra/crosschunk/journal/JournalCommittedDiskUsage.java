@@ -95,6 +95,8 @@ final class JournalCommittedDiskUsage {
         synchronized (MONITOR) {
             if (registeredRoot == null)
                 throw new IOException("Journal root has not been registered; global inventory is unavailable");
+            // Any failed scan invalidates the previous snapshot; stale bytes must never authorize admission.
+            hasSnapshot = false;
             Inventory inventory = new Inventory();
             inventory.addTree(registeredRoot, Set.copyOf(ACTIVE_SCRATCH_ROOTS));
             rootSnapshot = new Snapshot(inventory.totalBytes, Map.copyOf(inventory.bytesByStore));
@@ -124,7 +126,13 @@ final class JournalCommittedDiskUsage {
         Path root = root();
         if (!absolute.startsWith(root))
             throw new IOException("Committed journal file is outside the registered root: " + absolute);
-        FileStore store = Files.getFileStore(absolute);
+        final FileStore store;
+        try {
+            store = Files.getFileStore(absolute);
+        } catch (IOException failure) {
+            invalidate();
+            throw failure;
+        }
         String key = storeKey(store);
         synchronized (MONITOR) {
             if (!hasSnapshot)
@@ -136,14 +144,23 @@ final class JournalCommittedDiskUsage {
                 newStoreBytes = Math.addExact(oldStoreBytes, delta);
                 newTotalBytes = Math.addExact(rootSnapshot.totalBytes(), delta);
             } catch (ArithmeticException overflow) {
+                hasSnapshot = false;
                 throw new IOException("Committed journal usage delta overflow", overflow);
             }
-            if (newStoreBytes < 0L || newTotalBytes < 0L)
+            if (newStoreBytes < 0L || newTotalBytes < 0L) {
+                hasSnapshot = false;
                 throw new IOException("Committed journal usage delta underflow");
+            }
             Map<String, Long> updated = new HashMap<>(rootSnapshot.bytesByStore());
             if (newStoreBytes == 0L) updated.remove(key);
             else updated.put(key, newStoreBytes);
             rootSnapshot = new Snapshot(newTotalBytes, updated);
+        }
+    }
+
+    static void invalidate() {
+        synchronized (MONITOR) {
+            hasSnapshot = false;
         }
     }
 
