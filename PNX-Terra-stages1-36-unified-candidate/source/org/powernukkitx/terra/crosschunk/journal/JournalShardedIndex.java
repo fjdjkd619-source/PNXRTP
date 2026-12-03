@@ -314,6 +314,7 @@ final class JournalShardedIndex implements AutoCloseable {
         }
         Path temporary = null;
         boolean published = false;
+        boolean reconciledAfterFailure = false;
         Throwable primaryFailure = null;
         try {
             temporary = Files.createTempFile(parent, destination.getFileName().toString(), ".tmp");
@@ -346,8 +347,17 @@ final class JournalShardedIndex implements AutoCloseable {
             published = true;
             totalBytes += newSize - oldSize;
             forceDirectory(parent);
+            JournalCommittedDiskUsage.adjustCommitted(destination, newSize - oldSize);
         } catch (IOException | RuntimeException | Error failure) {
             primaryFailure = failure;
+            if (published) {
+                try {
+                    JournalCommittedDiskUsage.reconcileRoot();
+                    reconciledAfterFailure = true;
+                } catch (IOException inventoryFailure) {
+                    failure.addSuppressed(inventoryFailure);
+                }
+            }
             throw failure;
         } finally {
             try {
@@ -368,7 +378,8 @@ final class JournalShardedIndex implements AutoCloseable {
                     }
                 }
             } finally {
-                if (published && primaryFailure != null) committedReservation.retain();
+                if (published && primaryFailure != null && !reconciledAfterFailure)
+                    committedReservation.retain();
                 committedReservation.close();
                 diskReservation.close();
             }
