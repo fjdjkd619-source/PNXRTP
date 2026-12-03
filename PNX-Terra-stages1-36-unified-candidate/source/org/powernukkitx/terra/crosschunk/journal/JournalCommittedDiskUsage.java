@@ -9,6 +9,7 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.nio.file.FileStore;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -98,7 +99,9 @@ final class JournalCommittedDiskUsage {
         private void addTree(Path root) throws IOException {
             if (!Files.exists(root, LinkOption.NOFOLLOW_LINKS)) return;
             try (Stream<Path> paths = Files.walk(root)) {
-                for (Path candidate : paths.toList()) {
+                Iterator<Path> iterator = paths.iterator();
+                while (iterator.hasNext()) {
+                    Path candidate = iterator.next();
                     if (candidate.equals(root)) {
                         BasicFileAttributes attributes = attributes(candidate);
                         if (!attributes.isDirectory())
