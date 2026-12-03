@@ -31,6 +31,8 @@ final class JournalEventSpool implements AutoCloseable {
     private long bytesWritten;
     private int eventCount;
     private boolean closed;
+    private boolean poisoned;
+    private JournalDiskBudget.Lease retainedDiskReservation;
 
     JournalEventSpool(Path path) throws IOException {
         this.path = Objects.requireNonNull(path, "path").toAbsolutePath().normalize();
@@ -56,11 +58,25 @@ final class JournalEventSpool implements AutoCloseable {
             throw new IOException("Event spool disk quota exceeded");
         CRC32C crc = new CRC32C();
         crc.update(payload, 0, payload.length);
-        output.writeInt(payload.length);
-        output.write(payload);
-        output.writeInt((int) crc.getValue());
-        bytesWritten += recordBytes;
-        eventCount++;
+        JournalDiskBudget.Lease diskReservation = JournalMaintenanceGate.isHeldByCurrentThread()
+                ? null : JournalDiskBudget.reserve(path, recordBytes);
+        try {
+            output.writeInt(payload.length);
+            output.write(payload);
+            output.writeInt((int) crc.getValue());
+            if (diskReservation != null) output.flush();
+            bytesWritten += recordBytes;
+            eventCount++;
+        } catch (IOException | RuntimeException | Error failure) {
+            poisoned = true;
+            if (diskReservation != null) {
+                diskReservation.retain();
+                retainedDiskReservation = diskReservation;
+            }
+            throw failure;
+        } finally {
+            if (diskReservation != null) diskReservation.close();
+        }
     }
 
     int eventCount() {
@@ -111,6 +127,8 @@ final class JournalEventSpool implements AutoCloseable {
     private void ensureWritable() throws IOException {
         if (closed || output == null)
             throw new IOException("Event spool is not writable");
+        if (poisoned)
+            throw new IOException("Event spool is poisoned after an incomplete append");
     }
 
     @Override
@@ -126,12 +144,16 @@ final class JournalEventSpool implements AutoCloseable {
             }
             output = null;
         }
+        boolean deleted = false;
         try {
             Files.deleteIfExists(path);
+            deleted = !Files.exists(path);
         } catch (IOException deleteFailure) {
             if (failure == null) failure = deleteFailure;
             else failure.addSuppressed(deleteFailure);
         }
+        if (deleted && retainedDiskReservation != null)
+            retainedDiskReservation.releaseRetained();
         if (failure != null) throw failure;
     }
 }
