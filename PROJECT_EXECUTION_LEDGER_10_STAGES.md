@@ -438,3 +438,19 @@
 - **Изменённые пути:** STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md (Section21); PROJECT_EXECUTION_LEDGER_10_STAGES.md (LOG-0018).
 - **Проверки:** static source inspection; no heap profile, no tests, no runtime. Source code unchanged.
 - **Статус:** mini-stage 1.2 IN PROGRESS; mini-stage 1.3 NOT STARTED.
+
+
+### 2026-12-03 — LOG-0019 — External compactor serialization churn and run heap-bound gap
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** SOURCE-AUDIT | ALLOCATION-AMPLIFICATION | HEAP-BOUND-GAP | DOCS.
+- **Проверенные исходники:** `JournalEventExternalCompactor.java` (blob `28469c8ac13b7c0f33bbc07a54d6ec83a7a9b956`), `JournalEventSpool.java` (blob `b6ac039f084c1854dd48a3b23d188b1e9142f780`), `JournalCheckpoint.java` на active integration branch.
+- **Установлено:** `encodedLength(event)` вызывает полную сериализацию в `ByteArrayOutputStream` и `toByteArray()`, хотя нужен только размер. При последующем flush `writeRecord()` повторно кодирует тот же event и создаёт ещё один полный encoded byte array. Аналогичный measure-then-encode pattern используется при построении identity и sequence runs; merge levels повторяют encoding.
+- **Важное уточнение:** два массива не обязательно одновременно live: первый после возврата length measurement уже не удерживается вызывающим кодом. Риск — лишний allocation/GC churn при живом decoded event object graph, а не доказанный одновременный 128 MiB пик.
+- **Run bound:** 16,384 records и ~64 MiB encoded bytes ограничивают сериализованный объём run buffer, но не Java heap: buffer держит decoded JournalEvent objects; encoded size не учитывает intent object graphs, arrays, headers/alignment. Одиночный event может достигать 64 MiB. Fan-in=2 ограничивает число активных readers, но не размер decoded PlacementRecord каждого reader.
+- **Read path:** `RunReader.next()` сначала читает целиком encoded payload byte array, затем декодирует event; при placement decode encoded bytes временно сосуществуют с decoded object graph/payload arrays.
+- **Рекомендации к последующей стабилизации:** counting output stream вместо encode-for-length; bounded streaming run writer с incremental CRC; heap-aware event admission (intent counts + payload bytes + calibrated object overhead); tests for length equivalence, 64 MiB boundary, cleanup and allocation profile.
+- **Изменённые пути:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md` (Section 22); `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0019).
+- **Проверки:** static source audit; no source changes, no tests, no heap/disk profile, no server runtime.
+- **CI snapshot:** on HEAD `302122c36041a9d405f2fe58ab9755d27551da0e`, Core overlay CI v2 run `46999283699` SUCCESS; standalone Core overlay compile run `46999283696` SUCCESS; full Core+Terra integration run `46999283757` still IN_PROGRESS. Its source checkout/provenance, dependency checkouts, Java setup and ConfigPack migration/catalog generation steps completed; Terra/Core/adapter compile step remained in progress. These jobs do not execute the candidate WAL regression suite.
+- **Статус:** mini-stage 1.2 IN PROGRESS; mini-stage 1.3 NOT STARTED.
+- **Следующий шаг:** продолжить acceptance review global storage/memory admission and failure recovery; получить завершённый CI result and required measured/fault-injection evidence. Не переходить к 1.3.
