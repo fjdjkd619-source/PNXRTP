@@ -2371,3 +2371,14 @@
 - **Fail-closed enforcement:** `JournalCommittedDiskUsage.registerRoot` canonicalizes the first root and rejects a second distinct root. If generator options accidentally diverge across worlds/dimensions, committed admission fails closed instead of silently omitting those journals.
 - **Verification boundary:** source-path audit only; configuration values on the live server and runtime multi-world behavior are not tested before Stage 10. No runtime claim.
 - **Статус:** shared-root source wiring SOURCE-VERIFIED; runtime configuration remains Stage 10 acceptance; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0179 — CI regression execution exposed runner without visible cgroup memory files
+- **UTC timestamp:** 2026-12-03T17:24:50.424Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (heap admission CI environment diagnosis).
+- **CI:** PNX Core overlay CI v2 run `47161618748`, job `144450364286`, source commit `da507d0a1bc2eb89a9c9cfa841945db6bc5585f4`; conclusion FAILURE.
+- **Observed:** production overlay compile succeeded. Regression runner began and `Stage15AdapterGuardContractTest: PASS`, then a PlacementJournal test failed before journal construction completed because `JournalHeapBudget.cgroupAvailableBytes` found neither cgroup v2 nor v1 memory limit/current files in the GitHub-hosted test process and correctly raised `Container cgroup memory limit/current interface is unavailable`.
+- **Interpretation:** this is a test-host capability mismatch, not evidence that the production Pterodactyl container has or lacks cgroup files. Production behavior must remain fail-closed when cgroup discovery is unavailable.
+- **Correction plan:** introduce an explicitly test-only opt-in `pnxterra.journal.heap.testOnlyAllowHeapOnly=true`, honored only by the heap budget's no-cgroup branch, and set it solely in `validation/run-core-tests.sh`. Production default remains false; no deployment config or runtime fallback will set it. Add a ledger note that CI heap tests then validate JVM-heap weighting, while cgroup discovery remains source-verified and Stage 10 runtime acceptance must verify actual cgroup readings.
+- **Evidence boundary:** overlay production compile passed; regression execution did not pass; no test suite result claimed; no runtime server action.
+- **Статус:** test-only environment override NOT YET IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
