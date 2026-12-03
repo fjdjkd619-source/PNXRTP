@@ -776,3 +776,37 @@ For the placements family, the source-derived maximum serialized family size is 
 - Include all these measurements in the eventual operational envelope; do not convert the 64 MiB encoded cap into a heap budget by assumption.
 
 **Evidence status:** SOURCE-AUDITED; actual object sizes, heap peak and allocation rate NOT MEASURED. No source code was changed in this mini-stage.
+
+
+## 22. External compactor encoded-length allocation and heap-bound gap
+
+A focused pass over `JournalEventExternalCompactor` and `JournalEventSpool` found an additional distinction between a bounded *serialized run* and a bounded *Java heap working set*.
+
+### 22.1 Re-encoding for length measurement
+
+- `encodedLength(event)` calls `encodeEvent(event)`, which serializes the complete event into a `ByteArrayOutputStream`, then calls `toByteArray()` and returns only the resulting array length.
+- The resulting byte array is immediately discarded; the caller retains only the length.
+- When a run is flushed, `writeRecord()` calls `encodeEvent(event)` again and creates a second complete encoded byte array for the actual disk write.
+- The same measure-then-encode pattern is used when building both identity-sorted and sequence-sorted runs. Intermediate merge passes and final spool publication encode records again.
+
+For a large placement event this creates avoidable allocation churn: a complete encoded event array (up to the 64 MiB event guard) is allocated merely to measure length, then another complete array is allocated when the record is written. This is not necessarily a simultaneous two-array peak because the first array is no longer referenced when the measurement returns, but it can increase allocation rate and GC pressure while the original decoded PlacementRecord/object graph remains live. Repeated merge levels multiply the serialization work.
+
+### 22.2 The run-byte limit is not a heap limit
+
+- The run builder limits each in-memory run to at most 16,384 event references and approximately 64 MiB of *encoded lengths*, except that one individual event may itself reach the 64 MiB event maximum.
+- It stores the original decoded `JournalEvent` objects in an `ArrayList`; it does not account for their object graph size, per-intent arrays, object headers, or alignment.
+- The sequence-run builder repeats this pattern after reading the deduplicated spool.
+- Merge fan-in is two, which bounds the number of active run readers/priority-queue entries, but it does not bound the decoded object graph size of the current event in each reader.
+- `RunReader.next()` first reads a complete encoded payload byte array and then decodes a JournalEvent from it. For placement events, decoded intent payload arrays/object graphs may coexist transiently with the encoded payload until the read method returns.
+
+Therefore the existing 16,384-record / 64 MiB run policy bounds the serialized working set used for sorting decisions, but does not prove a fixed Java heap ceiling. This compounds the Section 21 finding that encoded placement bytes do not represent the retained Java object graph.
+
+### 22.3 Required follow-up and acceptance evidence
+
+- Replace `encodedLength()`'s full serialization with a counting output stream or a rigorously equivalent size estimator that does not allocate the encoded event array.
+- Prefer writing each run record through a bounded streaming encoder directly to the run output, computing CRC incrementally; preserve the exact on-disk framing and validation behavior.
+- Define an explicit heap-aware admission metric for buffered events, not only encoded byte totals and record count. At minimum include intent counts and payload-array bytes; calibrate object overhead on the target JVM with allocation profiling.
+- Avoid decoding a full maximum-size encoded placement payload while retaining unnecessary duplicate representations; assess a streaming decoder only if immutable record semantics and validation remain intact.
+- Add tests proving that the counting path matches actual encoded lengths for every event type, that the 64 MiB event boundary is enforced before unbounded allocation, and that failures clean up run/spool files. Add allocation/heap-profile acceptance cases for near-limit placements and many-small-intent placements.
+
+**Evidence status:** SOURCE-AUDITED at integration baseline HEAD `302122c36041a9d405f2fe58ab9755d27551da0e`; no implementation change, no test execution, and no heap profile. This is a new Stage 1.2 finding and a requirement for later stabilization; it is not evidence that the defect has been fixed.
