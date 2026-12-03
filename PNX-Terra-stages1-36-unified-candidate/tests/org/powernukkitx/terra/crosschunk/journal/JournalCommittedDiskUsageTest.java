@@ -9,6 +9,7 @@ public final class JournalCommittedDiskUsageTest {
     public static void main(String[] args) throws Exception {
         reconcilesWholeRootIncludingUnopenedWorldsAndCrashResidue();
         replacesRootSnapshotsWithoutDoubleCounting();
+        excludesOnlyRegisteredActiveScratchFromCommittedInventory();
         rejectsSymbolicLinksInOwnedTrees();
         rejectsASecondJournalRoot();
         placementJournalRefreshesInventoryOnOpenAndClose();
@@ -68,6 +69,27 @@ public final class JournalCommittedDiskUsageTest {
                 "root reconciliation omitted the unopened sibling WAL after another WAL changed");
         require(JournalCommittedDiskUsage.processWideBytes() == 20L,
                 "process-wide root inventory double-counted or lost sibling files");
+    }
+
+    private static void excludesOnlyRegisteredActiveScratchFromCommittedInventory() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
+        Path root = Files.createTempDirectory("journal-active-scratch-inventory");
+        Path activeScratch = root.resolve("world-a.wal.scratch");
+        Path unopenedScratch = root.resolve("world-b.wal.scratch");
+        writeBytes(root.resolve("world-a.wal"), 10);
+        writeBytes(activeScratch.resolve("history.spool"), 30);
+        writeBytes(unopenedScratch.resolve("abandoned-run.bin"), 50);
+        JournalCommittedDiskUsage.registerRoot(root);
+        JournalCommittedDiskUsage.registerActiveScratch(activeScratch);
+
+        JournalCommittedDiskUsage.Snapshot active = JournalCommittedDiskUsage.reconcileRoot();
+        require(active.totalBytes() == 60L,
+                "active scratch was counted as committed J or unopened crash residue was omitted");
+
+        JournalCommittedDiskUsage.unregisterActiveScratch(activeScratch);
+        JournalCommittedDiskUsage.Snapshot closed = JournalCommittedDiskUsage.reconcileRoot();
+        require(closed.totalBytes() == 90L,
+                "scratch residue was not returned to committed inventory after the owner closed");
     }
 
     private static void rejectsSymbolicLinksInOwnedTrees() throws Exception {
