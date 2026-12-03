@@ -1295,3 +1295,12 @@
 - **Изменения:** `flushRun` now reserves a conservative upper bound of `MAX_RUN_BYTES + 8 * buffer.size()` before creating a run file. `mergeSortedRunGroup` sums the current input-run file sizes with overflow detection and reserves that amount before creating the merged output while source runs still exist. Both paths hold the reservation through output close/flush. If failed output deletion cannot be verified with `NOFOLLOW_LINKS`, its lease is retained; successful cleanup releases the lease. Existing sorting order, CRC encoding, merge fan-in, and source-run deletion order are unchanged.
 - **Post-change source verification:** branch HEAD `d27f1bd546e0aacfb4baba0135a0f1f32a5b9dc6`; source blob `074551065ca02aa3a985c2238632c8ce4c5ef44f`. Re-fetched and confirmed pre-create reservation in both output paths, checked sum overflow handling, and fail-closed retained lease when failed-output deletion cannot be verified.
 - **Промежуточный статус:** production source fix IMPLEMENTED + SOURCE-VERIFIED. Regression test and mini-slice close still pending. No tests/build/runtime executed.
+
+
+### 2026-12-03 — LOG-0093 — Run admission refined to exact encoded output size
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-M).
+- **Тип:** SOURCE-REFINEMENT | DISK-ADMISSION-BOUND | POST-CHANGE-SOURCE-CHECK.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalEventExternalCompactor.java`.
+- **Изменение:** refined `flushRun` to receive the already-accounted `bufferedBytes` from all six call sites and reserve exactly `encodedPayloadBytes + 8 * recordCount`, rather than pessimistically reserving the full 64 MiB run ceiling for small runs. The method validates the payload-byte bound before admission. Merge reservation remains the sum of input file sizes.
+- **Post-change source verification:** branch HEAD `28ca350c3a49bb1e77ddaefab4f31983b2342b74`; blob `dd7c6c91c4bdce00d0c9ab44c89f675600ddd230`. Confirmed all six run flush call sites pass the tracked encoded payload count and both run/merge paths still reserve before creating output files.
+- **Статус:** source refinement IMPLEMENTED + SOURCE-VERIFIED; low-capacity regression and slice closure pending. No tests/build/runtime executed.
