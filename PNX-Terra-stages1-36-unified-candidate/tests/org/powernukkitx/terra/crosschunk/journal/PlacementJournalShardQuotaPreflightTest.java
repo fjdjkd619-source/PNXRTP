@@ -12,6 +12,7 @@ public final class PlacementJournalShardQuotaPreflightTest {
 
     public static void main(String[] args) throws Exception {
         deterministicRootQuotaFailureHappensBeforeWalAppend();
+        placementAndSecondaryIndexesArePreflightedBeforeWalAppend();
         multiShardReplacementPeakIsCheckedInMutationOrder();
         System.out.println("PlacementJournalShardQuotaPreflightTest: PASS");
     }
@@ -36,6 +37,38 @@ public final class PlacementJournalShardQuotaPreflightTest {
             journal.appendAnchorStarted("world", new ChunkPos(12, -4));
             require(journal.isAnchorStarted("world", new ChunkPos(12, -4)),
                     "journal did not remain usable after pre-WAL quota rejection");
+        }
+    }
+
+    private static void placementAndSecondaryIndexesArePreflightedBeforeWalAppend() throws Exception {
+        Path directory = Files.createTempDirectory("journal-placement-shard-preflight");
+        Path wal = directory.resolve("world.wal");
+        ChunkPos anchor = new ChunkPos(0, 0);
+        PlacementKey key = new PlacementKey("world", 77L, anchor, "test:feature", "test:structure",
+                1, 64, 1, 0, 0);
+        BlockWrite write = new BlockWrite(1, 64, 1, 0, new byte[] {1, 2, 3});
+        java.util.UUID entityId = java.util.UUID.randomUUID();
+        EntitySpawnIntent spawn = new EntitySpawnIntent(entityId, "minecraft:zombie",
+                1.5, 64.0, 1.5, 0.0f, 0.0f, new byte[0]);
+        PlacementRecord record = new PlacementRecord(key, java.util.List.of(write),
+                java.util.List.of(), java.util.List.of(), java.util.List.of(spawn));
+
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            JournalShardedIndex index = placementStore(journal);
+            setTotalBytes(index, INDEX_ROOT_QUOTA);
+            long before = Files.size(wal);
+
+            expectIOException(() -> journal.appendPlacement(record));
+
+            require(Files.size(wal) == before,
+                    "placement/secondary-index quota failure was discovered after WAL append");
+            require(journal.placementsFor(new ChunkPos(0, 0)).isEmpty(),
+                    "rejected placement became visible through the target index");
+
+            setTotalBytes(index, 0L);
+            journal.appendPlacement(record);
+            require(journal.placementsFor(new ChunkPos(0, 0)).size() == 1,
+                    "placement and secondary indexes were not published after quota became available");
         }
     }
 
