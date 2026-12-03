@@ -2,7 +2,7 @@ package org.powernukkitx.terra.crosschunk.journal;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.concurrent.locks.ReentrantLock;
+import java.util.concurrent.Semaphore;
 
 /**
  * Process-wide admission gate for disk-heavy journal maintenance operations.
@@ -12,7 +12,8 @@ import java.util.concurrent.locks.ReentrantLock;
  */
 final class JournalMaintenanceGate {
     private static final long MAINTENANCE_RESERVATION_BYTES = 1536L * 1024L * 1024L;
-    private static final ReentrantLock LOCK = new ReentrantLock(true);
+    private static final Semaphore GATE = new Semaphore(1, true);
+    private static volatile Thread owner;
 
     private JournalMaintenanceGate() { }
 
@@ -27,23 +28,25 @@ final class JournalMaintenanceGate {
 
     private static Lease acquireInternal(Path path) throws IOException {
         try {
-            LOCK.lockInterruptibly();
+            GATE.acquire();
         } catch (InterruptedException interrupted) {
             Thread.currentThread().interrupt();
             throw new IOException("Interrupted while waiting for journal maintenance admission", interrupted);
         }
         try {
+            owner = Thread.currentThread();
             JournalDiskBudget.Lease diskReservation = path == null
                     ? null : JournalDiskBudget.reserve(path, MAINTENANCE_RESERVATION_BYTES);
             return new Lease(diskReservation);
         } catch (IOException | RuntimeException | Error failure) {
-            LOCK.unlock();
+            owner = null;
+            GATE.release();
             throw failure;
         }
     }
 
     static boolean isHeldByCurrentThread() {
-        return LOCK.isHeldByCurrentThread();
+        return owner == Thread.currentThread();
     }
 
     /** Test-only nonblocking lock admission without a filesystem reservation. */
@@ -60,13 +63,15 @@ final class JournalMaintenanceGate {
     }
 
     private static Lease tryAcquireInternal(Path path) throws IOException {
-        if (!LOCK.tryLock()) return null;
+        if (!GATE.tryAcquire()) return null;
         try {
+            owner = Thread.currentThread();
             JournalDiskBudget.Lease diskReservation = path == null
                     ? null : JournalDiskBudget.reserve(path, MAINTENANCE_RESERVATION_BYTES);
             return new Lease(diskReservation);
         } catch (IOException | RuntimeException | Error failure) {
-            LOCK.unlock();
+            owner = null;
+            GATE.release();
             throw failure;
         }
     }
@@ -87,11 +92,14 @@ final class JournalMaintenanceGate {
         @Override
         public void close() {
             if (closed) return;
+            if (owner != Thread.currentThread())
+                throw new IllegalMonitorStateException("Journal maintenance lease must be closed by its owner");
             closed = true;
             try {
                 if (diskReservation != null) diskReservation.close();
             } finally {
-                LOCK.unlock();
+                owner = null;
+                GATE.release();
             }
         }
     }
