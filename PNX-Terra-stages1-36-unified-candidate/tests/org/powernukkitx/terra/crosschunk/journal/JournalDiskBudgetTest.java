@@ -1,6 +1,7 @@
 package org.powernukkitx.terra.crosschunk.journal;
 
 import java.io.IOException;
+import java.nio.ByteBuffer;
 import java.nio.file.AccessDeniedException;
 import java.nio.file.FileStore;
 import java.nio.file.Files;
