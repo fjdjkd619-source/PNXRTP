@@ -1491,7 +1491,7 @@ This erratum clarifies the total-vs-incremental quota semantics required for imp
 
 **Recorded:** 2026-12-03T17:17:18.853Z (UTC), during implementation of mini-stage 1.3.
 
-The process-wide heap admission implementation is introduced in `JournalHeapBudget.java`. It reads `Runtime.maxMemory()` and current heap use, then reads Linux cgroup v2 `memory.max/memory.current` or v1 `memory.limit_in_bytes/memory.usage_in_bytes`. A missing/partial/malformed container-memory interface fails closed; an explicitly unlimited cgroup limit is treated as unlimited while the JVM maximum heap remains binding. The non-journal free-memory floor is configurable with `-Dpnxterra.journal.heap.nonJournalFloorBytes`; absent an override, the provisional default is `max(256 MiB, maxHeap / 3)`.
+The process-wide heap admission implementation is introduced in `JournalHeapBudget.java`. It reads `Runtime.maxMemory()` and current heap use, then reads Linux cgroup v2 `memory.max/memory.current` or v1 `memory.limit_in_bytes/memory.usage_in_bytes`. A missing/partial/malformed container-memory interface fails closed; an explicitly unlimited cgroup limit is treated as unlimited while the JVM maximum heap remains binding. The non-journal free-memory floor is configurable with `-Dpnxterra.journal.heap.nonJournalFloorBytes`; absent an override, the provisional default is `max(256 MiB, maxHeap / 3)`. The only heap-only fallback is `-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true`, set exclusively by `validation/run-core-tests.sh` for CI hosts that expose no cgroup memory files; this property must never be set in server deployments.
 
 The first source-derived weighted reservations are:
 
