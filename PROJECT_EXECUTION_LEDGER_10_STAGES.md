@@ -2073,3 +2073,18 @@
 - **Scope:** this is a confirmed WAL index integrity and committed-disk accounting issue within Stage 1.3. It does not start later API, adapter, Terra lifecycle, or content stages.
 - **Verification boundary:** pre-change source audit only; no source or test change in this entry; no CI result claimed; no live server/runtime action.
 - **Статус:** defects confirmed; correction NOT STARTED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0156 — Journal shard and disk inventory probes now fail closed on I/O uncertainty
+- **UTC timestamp:** 2026-12-03T15:42:49.479Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (WAL index integrity and committed-disk accounting; implementation + source verification).
+- **Тип:** SOURCE-FIX | SHARED_FILESYSTEM_GUARD | REGRESSION-SOURCE | POST-CHANGE-SOURCE-VERIFICATION | CI-PENDING.
+- **Pre-change audit:** LOG-0155.
+- **Added production utility:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalFileSystem.java`; commit `36b99e6643a8ca033a8449a03d57d85e00b83996`; verified blob `23be031941b5e50f50fa909169c9a5ef2fbb8138`. It performs attribute-based existence checks and returns false only for `NoSuchFileException`; all other I/O uncertainty propagates. It forwards caller-supplied link options.
+- **Changed production files:**
+  - `JournalShardedIndex.java`; commit `25c06068f51e7c1d2ce2dfe0cc1870c1166db0a5`; verified blob `c7151b088172a0dc68c896a47b6f236cfdebdd69`. All six previous `Files.exists` probes now use `JournalFileSystem.exists`, preserving `NOFOLLOW_LINKS` for the owned-root check. Unverifiable shard paths can no longer be silently treated as empty/missing during reads, scans, or size accounting.
+  - `JournalCommittedDiskUsage.java`; commit `ce4d30db6f457f7b3fc13513aa599576462906f1`; verified blob `4a38039650003a03858794d3d2baaf343caa0213`. Both inventory presence probes now use the same fail-closed helper, preserving `NOFOLLOW_LINKS`; unknown file/root state no longer silently undercounts committed bytes.
+- **Added regression:** `JournalFileSystemTest.java`; commit `5c1e8b9559a54c6b7476e273f1e8e24056574868`; verified blob `7812ab0f1bcfe8a5b03b2c3aaa0893dd05f9a638`. Tests positively missing paths, injected `AccessDeniedException` propagation without fallback/omission, and preservation of `NOFOLLOW_LINKS`. Test main is present for automatic discovery by the existing core test runner.
+- **Post-change source verification:** re-fetched all four changed/added files from the active branch. Confirmed zero remaining `Files.exists` calls in `JournalShardedIndex.java` and `JournalCommittedDiskUsage.java`; six and two call sites respectively use the helper; test main invokes all three new cases. Branch HEAD at verification: `5c1e8b9559a54c6b7476e273f1e8e24056574868`.
+- **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED only. CI for this new source/test set is pending; no BUILD PASSED / TESTS PASSED claim. No live server/runtime action.
+- **Статус:** fail-closed shard and inventory correction IMPLEMENTED + SOURCE-VERIFIED; CI pending; Stage 1.3 remains IN PROGRESS.
