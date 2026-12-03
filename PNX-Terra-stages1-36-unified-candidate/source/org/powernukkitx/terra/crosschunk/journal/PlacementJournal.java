@@ -762,6 +762,9 @@ public final class PlacementJournal implements AutoCloseable {
         trailer.putInt((int) crc.getValue()).flip();
         long start = channel.size();
         channel.position(start);
+        long frameBytes = HEADER_BYTES + (long) payload.length + TRAILER_BYTES;
+        JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserve(path, frameBytes);
+        boolean retainReservation = false;
         try {
             // Write the existing payload array directly. Allocating one combined frame buffer
             // duplicated up to MAX_FRAME bytes for every concurrent append.
@@ -769,15 +772,19 @@ public final class PlacementJournal implements AutoCloseable {
             while (body.hasRemaining()) channel.write(body);
             while (trailer.hasRemaining()) channel.write(trailer);
             channel.force(true);
-        } catch (IOException failure) {
+        } catch (IOException | RuntimeException | Error failure) {
             try {
                 channel.truncate(start);
                 channel.force(true);
             } catch (IOException rollbackFailure) {
                 poisoned = true;
+                retainReservation = true;
                 failure.addSuppressed(rollbackFailure);
             }
             throw failure;
+        } finally {
+            if (retainReservation) diskReservation.retain();
+            else diskReservation.close();
         }
     }
 
