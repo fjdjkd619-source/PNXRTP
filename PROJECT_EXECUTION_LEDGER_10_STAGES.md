@@ -1729,3 +1729,26 @@
 - **Post-change source verification:** re-fetched the test from the active branch; confirmed the lease is referenced, the low-capacity branch invokes `mergeSortedRunGroup`, and both branches use the common assertion that exactly the two source runs remain.
 - **Verification boundary:** this commit has not yet been executed by CI at the time of this record. The prior PNX Core overlay CI failed only at strict test compilation on the unused-resource warning; the standalone Core overlay compile passed. The full Terra integration workflow was still running. No TESTS PASSED claim for slice 1.3-V.
 - **Статус:** test compiler/lower-capacity correction IMPLEMENTED + SOURCE-VERIFIED; slice 1.3-V remains IN PROGRESS pending fresh CI. Stage 1.3 remains IN PROGRESS.
+
+
+
+### 2026-12-03 — LOG-0131 — Slice 1.3-V CI and integration verification completed
+- **Стадия / мини-стадия:** 1 / 1.3 (slice 1.3-V closure).
+- **Тип:** CI-VERIFICATION | REGRESSION-EXECUTION | INTEGRATION-BUILD | ARTIFACT-VALIDATION.
+- **Verified source commit:** `dec2436f65d3961607f3d2fc30dc19d68c5a8730`; ledger-only updates follow this source commit.
+- **PNX Core overlay CI v2:** run `47104801244`, job `144247631085`, SUCCESS. Gradle output contains `BUILD SUCCESSFUL`; exactly 40 platform-neutral regression classes report PASS. The newly added `JournalEventExternalCompactorDiskAdmissionTest` reports PASS; existing `PlacementJournalCompactionTest` also reports PASS. This verifies the merge-output disk-admission test and compaction suite executed on this source commit.
+- **Standalone Core overlay compile:** run `47104802150`, job `144247636001`, SUCCESS; job steps including overlay application, standalone Core compile, and report upload all succeeded.
+- **Full standalone Core + Terra integration:** run `47104801204`, job `144247824962`, SUCCESS; integration log contains successful Gradle build outputs. All 26 job steps succeeded, including:
+  - exact standalone Core provenance and clean checkout;
+  - pinned Terra 6.6.1 and PNX-Terra adapter checkout;
+  - R4 ConfigPack migration and complete bounds catalog generation;
+  - Stage 1–48 application;
+  - Terra + standalone Core + adapter compilation;
+  - executable JAR and ConfigPack collection;
+  - bounds catalog packaged in adapter JAR validation;
+  - deployment layout and world config validation;
+  - artifact upload.
+- **Artifact:** `pnx-terra-standalone-integration`, artifact ID `15721115045`, size `112,623,718` bytes, not expired at verification time.
+- **Warnings:** Terra's pinned `ConfigPackImpl.java` emitted deprecation, unchecked conversion, and possible this-escape compiler warnings; integration build still succeeded. GitHub Actions also emitted the Node.js 20 deprecation notice for the pinned v4 actions. These warnings were not introduced as errors by this slice and did not fail the build.
+- **Slice outcome:** LOG-0127..0130 regression and strict-lint repair are now execution-verified. Slice 1.3-V is CLOSED with BUILD PASSED / TESTS PASSED / INTEGRATION BUILD PASSED for the exact source commit above.
+- **Limit:** these CI results do not prove server runtime startup, Terra generator attachment in a live PNX world, chunk-generation behavior, WAL crash recovery under actual process termination, or disk-full behavior on a deployed host. Runtime verification remains outstanding; Stage 1.3 overall remains IN PROGRESS.
