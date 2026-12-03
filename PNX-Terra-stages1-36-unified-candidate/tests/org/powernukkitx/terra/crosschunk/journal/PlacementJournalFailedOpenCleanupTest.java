@@ -17,6 +17,9 @@ public final class PlacementJournalFailedOpenCleanupTest {
 
     private static void cleanupAfterErrorAttemptsEveryResourceAndReleasesWalLock() throws Exception {
         Path directory = Files.createTempDirectory("journal-failed-open-cleanup");
+        JournalCommittedDiskUsage.resetForTest();
+        JournalCommittedDiskUsage.registerRoot(directory);
+        JournalCommittedDiskUsage.reconcileRoot();
         Path wal = directory.resolve("world.wal");
         Path spoolPath = directory.resolve("history.spool");
         Path indexRoot = directory.resolve("indexes");
