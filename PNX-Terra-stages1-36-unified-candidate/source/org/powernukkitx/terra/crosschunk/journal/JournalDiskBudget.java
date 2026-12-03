@@ -39,7 +39,8 @@ final class JournalDiskBudget {
 
     /**
      * Reserves new authoritative bytes against the global J ceiling and physical free-space
-     * reserve. The complete root is rescanned before every admission; uncertainty fails closed.
+     * reserve. The latest full-root snapshot is updated by durable size deltas; uncertain state
+     * invalidates that snapshot and fails closed until a full reconciliation succeeds.
      */
     static Lease reserveCommitted(Path path, long bytes) throws IOException {
         Objects.requireNonNull(path, "path");
