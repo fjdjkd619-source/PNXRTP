@@ -2438,3 +2438,13 @@
 - **Post-change audit:** Stage16, Stage18, Stage19, Stage22, Stage27 and Stage37 test sources were also checked; their multiple WAL files already reside under one temporary root. Journal-package tests that intentionally create independent roots call `JournalCommittedDiskUsage.resetForTest()` between scenarios.
 - **Verification boundary:** test source change + path audit only; fresh CI pending; no runtime server action.
 - **Статус:** Stage20 fixture correction SOURCE-VERIFIED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0185 — Standalone overlay CI blocked by external Maven artifact resolution
+- **UTC timestamp:** 2026-12-03T17:31:17.037Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (CI infrastructure diagnosis; no source conclusion).
+- **CI:** PNX Core overlay CI v2 run `47162941159`, job `144455163130`, source commit `cea9dcf6e14d9822de67d598527c02f747830767`; conclusion FAILURE.
+- **Observed:** failure occurred during Gradle root-project configuration before patch compilation or Java compilation. Gradle could not resolve buildscript dependencies from configured repositories, including `log4j-core:2.23.1`, `jdom2:2.0.6.1`, ASM 9.7, `commons-io:2.16.1`, Ant 1.10.14, Plexus utilities/XML and `jdependency:2.10`. No source compiler diagnostic was produced and regression tests were skipped.
+- **Classification:** external dependency-resolution/infrastructure failure; not evidence of a source compile defect and not a pass. Existing earlier overlay production compile passes remain scoped to their exact commits only.
+- **Action:** allow the current rerun to retry dependency resolution; if repeated, inspect repository mirror/availability without changing project source or substituting unverified dependency versions.
+- **Статус:** CI attempt INFRASTRUCTURE-BLOCKED; BUILD/TEST status for the current source revision remains pending; Stage 1.3 remains IN PROGRESS.
