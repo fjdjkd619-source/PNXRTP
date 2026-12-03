@@ -5,6 +5,7 @@ import java.nio.file.AccessDeniedException;
 import java.nio.file.FileStore;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,6 +19,7 @@ public final class JournalDiskBudgetTest {
         doesNotWalkPastAnUnverifiablePath();
         reservationsAreSharedAcrossPathsToOneFileStore();
         retainedReservationsSurviveCloseUntilVerifiedRelease();
+        tornTailEvidenceReservationIsReleasedAfterRecovery();
         System.out.println("JournalDiskBudgetTest: PASS");
     }
 
@@ -67,6 +69,31 @@ public final class JournalDiskBudgetTest {
 
         JournalDiskBudget.Lease afterRelease = JournalDiskBudget.reserve(alias, 1);
         afterRelease.close();
+    }
+
+
+    private static void tornTailEvidenceReservationIsReleasedAfterRecovery() throws Exception {
+        Path directory = Files.createTempDirectory("journal-disk-budget-torn-tail");
+        Path wal = directory.resolve("torn.wal");
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            journal.appendAnchorStarted("world", new ChunkPos(0, 0));
+        }
+
+        long validSize = Files.size(wal);
+        byte[] partialFrame = ByteBuffer.allocate(10)
+                .putInt(0x50584A31).putInt(128).put((byte) 0x01).put((byte) 0x04).array();
+        Files.write(wal, partialFrame, StandardOpenOption.APPEND);
+
+        try (PlacementJournal recovered = new PlacementJournal(wal)) {
+            require(recovered.stats().recoveredTailBytes() == partialFrame.length,
+                    "recovery did not report the reserved torn-tail evidence length");
+        }
+
+        Path evidence = directory.resolve("torn.wal.torn-" + validSize);
+        require(Files.size(evidence) == partialFrame.length,
+                "torn-tail evidence was not preserved at its exact length");
+        require(JournalDiskBudget.reservedBytesForTest(wal) == 0L,
+                "successful torn-tail preservation left its disk reservation charged");
     }
 
     private static void retainedReservationsSurviveCloseUntilVerifiedRelease() throws Exception {
