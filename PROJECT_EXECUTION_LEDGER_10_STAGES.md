@@ -1352,3 +1352,13 @@
 - **Ограничения scope:** do not weaken fail-closed behavior, release retained disk reservations without verified deletion, or change compaction ordering/WAL authority. Startup scratch cleanup remains the final recovery safety net.
 - **Evidence boundary:** source inspection only. No tests/build/runtime or filesystem cleanup fault injection executed.
 - **Status:** Stage 1.3 IN PROGRESS; slice 1.3-P pre-change audit recorded, implementation not started.
+
+
+### 2026-12-03 — LOG-0098 — Compactor cleanup now attempts every artifact group and preserves primary failures
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-P).
+- **Тип:** SOURCE-FIX | CLEANUP-FAILURE-AGGREGATION | POST-CHANGE-SOURCE-CHECK.
+- **Pre-change record:** LOG-0097.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalEventExternalCompactor.java`.
+- **Изменения:** top-level compactor cleanup now delegates to `cleanupArtifacts`, which independently attempts identity-run deletion, sequence-run deletion, and deduplicated-spool deletion, aggregating all cleanup exceptions. When a primary failure exists, the aggregate is attached as suppressed rather than replacing it. The main failure handler now includes `Error`, closes any partially produced result spool, and rethrows the original throwable. If cleanup alone fails after an otherwise successful compaction, the result spool is closed before the cleanup failure is propagated.
+- **Post-change source verification:** branch HEAD `67a40c7a8151fd3056aff983f23165a9c335fc11`; source blob `1ce7f6e0c257d94dcf359076485664eda2350858`. Re-fetched source confirms all three cleanup groups are attempted, the original throwable is preserved, and the result spool is closed on failure.
+- **Промежуточный статус:** production fix IMPLEMENTED + SOURCE-VERIFIED; deterministic cleanup-failure regression and mini-slice close pending. No tests/build/runtime executed.
