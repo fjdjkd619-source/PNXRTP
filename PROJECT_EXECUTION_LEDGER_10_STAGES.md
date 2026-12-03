@@ -1497,3 +1497,16 @@
 - **Ограниченный scope 1.3-U:** catch `Error` as well as checked/runtime failures and centralize failed-open cleanup so every resource is attempted independently. Attach cleanup failures as suppressed to the original throwable; always attempt FileLock release and channel close even if spool/index cleanup fails. Preserve maintenance reservation retention and rethrow the original throwable unchanged. Add a deterministic helper-level regression that injects an `AssertionError` after acquiring a real WAL file lock and verifies spool/index cleanup plus lock reacquisition.
 - **Evidence boundary:** static source audit only. No constructor Error injection or lock-reacquisition test executed.
 - **Status:** Stage 1.3 IN PROGRESS; slice 1.3-U pre-change audit recorded, implementation not started.
+
+
+### 2026-12-03 — LOG-0111 — Failed-open Error cleanup regression added; slice 1.3-U closed
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-U).
+- **Тип:** SOURCE-FIX | RESOURCE-CLEANUP | FILE-LOCK-RELEASE | REGRESSION-SOURCE | MINI-SLICE-CLOSE.
+- **Pre-change record:** LOG-0110; implementation is in the current branch source.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java`.
+- **Изменение:** constructor failure handling now catches `IOException | RuntimeException | Error`. `cleanupFailedOpen` independently attempts history spool close, derived index close, WAL FileLock release, and channel close; every cleanup failure is suppressed onto the original throwable so later resources are still attempted. The maintenance disk reservation remains retained before cleanup on failed initialization.
+- **Добавленный тест:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/PlacementJournalFailedOpenCleanupTest.java`. It injects an `AssertionError`, makes history-spool deletion fail deterministically using a non-empty directory at the spool path, and verifies the cleanup failure is suppressed, index closes, channel closes, WAL lock becomes invalid, and another channel can reacquire the WAL lock.
+- **Post-change verification:** branch HEAD `873039611b0031c5adf3fe5b3a82ca53aa80c844`; source blob `347a684971db53f09d7cb277c653c2c7fe6ef6e7`; test blob `ca719ccc5b304de03817b41de270eb16034a3626`. Re-fetched source/test; confirmed Error catch, independent cleanup helper, suppressed failures, injected Error, forced cleanup failure, and lock reacquisition assertion. `run-core-tests.sh` generic discovery/execution loop includes the test.
+- **Итог slice 1.3-U:** constructor no longer leaks the WAL lock/channel when initialization fails with an Error, and one resource cleanup failure cannot prevent later cleanup attempts. Status: IMPLEMENTED + SOURCE-VERIFIED; mini-slice CLOSED.
+- **Ограничения:** regression source not executed. No Java compilation, core tests, full build, runtime, real OutOfMemoryError, or Windows filesystem behavior tested. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED remain unassigned. The deterministic test uses POSIX unlink semantics and is intended for the Linux server/CI environment.
+- **Следующий шаг:** run a focused core test suite on the accumulated 1.3 changes and repair any compile/test regressions before further source work.
