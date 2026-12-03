@@ -35,17 +35,12 @@ public final class PlacementJournalOwnedDirectoryCleanupTest {
             return;
         }
 
-        IOException failure;
-        try {
-            failure = expectIOException(() -> {
-                try (PlacementJournal journal = new PlacementJournal(wal)) {
-                    require(journal.lastSequence() == 0L,
-                            "new journal unexpectedly recovered events");
-                }
-            });
-        } catch (IOException unexpected) {
-            throw unexpected;
-        }
+        IOException failure = expectIOException(() -> {
+            try (PlacementJournal journal = new PlacementJournal(wal)) {
+                require(journal.lastSequence() == 0L,
+                        "new journal unexpectedly recovered events");
+            }
+        });
 
         require(failure.getMessage() != null
                         && failure.getMessage().contains("non-regular entry"),
