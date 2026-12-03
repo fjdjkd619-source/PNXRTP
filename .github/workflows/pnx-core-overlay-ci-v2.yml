@@ -52,3 +52,7 @@ jobs:
             git -C pnx diff --check
           done
           ./pnx/gradlew --no-daemon --build-cache --parallel --max-workers=2 -p pnx compileJava --stacktrace
+
+      - name: Run platform-neutral regression suites
+        working-directory: candidate/PNX-Terra-stages1-36-unified-candidate
+        run: bash validation/run-core-tests.sh
