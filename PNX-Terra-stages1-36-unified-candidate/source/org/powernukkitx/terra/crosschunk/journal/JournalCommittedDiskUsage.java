@@ -27,6 +27,7 @@ final class JournalCommittedDiskUsage {
     private static final Set<Path> ACTIVE_SCRATCH_ROOTS = new HashSet<>();
     private static Snapshot rootSnapshot = new Snapshot(0L, Map.of());
     private static boolean hasSnapshot;
+    private static TornTailEvidenceSummary rootEvidenceSummary = new TornTailEvidenceSummary(0L, 0L, 0L);
 
     private JournalCommittedDiskUsage() { }
 
@@ -106,8 +107,21 @@ final class JournalCommittedDiskUsage {
             Inventory inventory = new Inventory();
             inventory.addTree(registeredRoot, Set.copyOf(ACTIVE_SCRATCH_ROOTS));
             rootSnapshot = new Snapshot(inventory.totalBytes, Map.copyOf(inventory.bytesByStore));
+            rootEvidenceSummary = new TornTailEvidenceSummary(inventory.tornEvidenceCount,
+                    inventory.tornEvidenceBytes, inventory.oldestTornEvidenceModifiedMillis);
             hasSnapshot = true;
             return rootSnapshot;
+        }
+    }
+
+    /**
+     * Re-scan the dedicated root and return retained torn-tail evidence metadata.
+     * This is a diagnostics-only operation, not a generation hot-path query.
+     */
+    static TornTailEvidenceSummary tornTailEvidenceSummary() throws IOException {
+        reconcileRoot();
+        synchronized (MONITOR) {
+            return rootEvidenceSummary;
         }
     }
 
@@ -204,6 +218,8 @@ final class JournalCommittedDiskUsage {
         return String.valueOf(store.name()) + "|" + String.valueOf(store.type());
     }
 
+    record TornTailEvidenceSummary(long fileCount, long totalBytes, long oldestModifiedEpochMillis) { }
+
     record Snapshot(long totalBytes, Map<String, Long> bytesByStore) {
         Snapshot {
             bytesByStore = Map.copyOf(bytesByStore);
@@ -213,6 +229,9 @@ final class JournalCommittedDiskUsage {
     private static final class Inventory {
         private final Map<String, Long> bytesByStore = new HashMap<>();
         private long totalBytes;
+        private long tornEvidenceCount;
+        private long tornEvidenceBytes;
+        private long oldestTornEvidenceModifiedMillis;
 
         private void addTree(Path root, Set<Path> activeScratchRoots) throws IOException {
             BasicFileAttributes rootAttributes = attributes(root);
@@ -253,9 +272,20 @@ final class JournalCommittedDiskUsage {
             try {
                 totalBytes = Math.addExact(totalBytes, size);
                 bytesByStore.put(key, Math.addExact(bytesByStore.getOrDefault(key, 0L), size));
+                if (isTornEvidence(file)) {
+                    tornEvidenceCount = Math.addExact(tornEvidenceCount, 1L);
+                    tornEvidenceBytes = Math.addExact(tornEvidenceBytes, size);
+                    long modified = attributes.lastModifiedTime().toMillis();
+                    if (tornEvidenceCount == 1L || modified < oldestTornEvidenceModifiedMillis)
+                        oldestTornEvidenceModifiedMillis = modified;
+                }
             } catch (ArithmeticException overflow) {
                 throw new IOException("Committed journal disk inventory overflow", overflow);
             }
+        }
+
+        private static boolean isTornEvidence(Path file) {
+            return file.getFileName().toString().matches(".*\\.torn-[0-9]+(?:-[0-9]+)?");
         }
 
         private static BasicFileAttributes attributes(Path path) throws IOException {
@@ -273,6 +303,7 @@ final class JournalCommittedDiskUsage {
             registeredRoot = null;
             ACTIVE_SCRATCH_ROOTS.clear();
             rootSnapshot = new Snapshot(0L, Map.of());
+            rootEvidenceSummary = new TornTailEvidenceSummary(0L, 0L, 0L);
             hasSnapshot = false;
         }
     }
