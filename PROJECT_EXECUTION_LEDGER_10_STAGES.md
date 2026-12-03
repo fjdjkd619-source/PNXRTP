@@ -1797,3 +1797,19 @@
 - **Standalone Core overlay compile:** run `47106735766`, job `144254422941`, SUCCESS.
 - **Remaining verification:** full Standalone Core + Terra integration run `47106735814` was still in progress at this checkpoint, compiling Terra, standalone Core, and PNX-Terra adapter. Slice 1.3-W is not yet closed until this integration result is checked.
 - **Status:** BUILD PASSED / TESTS PASSED for platform-neutral overlay suite on exact source commit; full integration pending. Stage 1.3 remains IN PROGRESS.
+
+
+
+### 2026-12-03 — LOG-0135 — Pre-change audit: event-spool close can skip scratch deletion after unchecked close failure
+- **Стадия / мини-стадия:** 1 / 1.3 (resource-lifecycle stabilization slice 1.3-X).
+- **Тип:** PRE-CHANGE-AUDIT | SPOOL-CLEANUP | UNCHECKED-CLOSE-FAILURE.
+- **Проверенный source commit:** `9361b14f991581d0004ea652e85f272f4546703b` on `pnx-terra-standalone-integration`; the active ledger blob was re-fetched before this record.
+- **Проверенные файлы и blobs:**
+  - `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java` — `b08b9c91284266e29c5a32e75ff5b66979b7f849`.
+  - `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java` — re-fetched at active branch; `close()` delegates to `closeResources`.
+  - `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java` — `close()` only flips its closed flag under lock and does not own an open file handle.
+- **Confirmed defect:** `JournalEventSpool.close()` catches only `IOException` from `output.close()`. A `RuntimeException` or `Error` exits before `output = null`, scratch-file deletion, and retained disk-reservation release. Although `PlacementJournal.closeResources` now continues with later top-level resources after an unchecked failure, it cannot complete the spool's skipped internal cleanup actions. The scratch spool is non-authoritative and is normally removed during the next journal startup, but the current close can leave it on disk and keep its reservation retained until process teardown/reconciliation.
+- **Bounded fix plan:** refactor spool shutdown into ordered close actions that independently attempt output close, clearing the output reference, scratch deletion/verification, and retained-reservation release only after verified deletion; preserve the first failure category and attach subsequent failures as suppressed. Add a deterministic same-package regression injecting an initial `AssertionError` from the output-close action and verifying deletion and reservation-release actions still run in order. Keep spool format, quotas, append/replay semantics, and authoritative WAL state unchanged.
+- **CI checkpoint:** on source commit `9361b14f991581d0004ea652e85f272f4546703b`, PNX Core overlay CI run `47106735753` and standalone Core compile run `47106735766` succeeded; full Core + Terra integration run `47106735814` was observed in progress at job step 13 (compile). This pre-change audit does not claim integration success.
+- **Risk boundary:** source-audit-confirmed cleanup defect; no source/test modification made in this record. No deployed runtime or crash-recovery claim.
+- **Статус:** slice 1.3-X pre-change audit recorded; implementation not started. Stage 1.3 remains IN PROGRESS.
