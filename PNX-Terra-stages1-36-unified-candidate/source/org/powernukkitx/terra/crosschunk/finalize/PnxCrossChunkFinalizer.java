@@ -5,7 +5,6 @@ import org.powernukkitx.level.Level;
 import org.powernukkitx.level.format.IChunk;
 import org.powernukkitx.terra.crosschunk.finalize.ChunkFinalizationCoordinator.Prepared;
 import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
-import org.powernukkitx.terra.crosschunk.journal.PlacementDigest;
 import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
 import org.powernukkitx.terra.crosschunk.runtime.PnxLevelExecutor;
 
@@ -28,7 +27,12 @@ public final class PnxCrossChunkFinalizer {
                 return CompletableFuture.failedFuture(new IllegalStateException(
                         "Pending finalization belongs to a replaced chunk instance: " + target));
             }
-            String currentDigest = PlacementDigest.compute(runtime.journal().placementsFor(target), target);
+            final String currentDigest;
+            try {
+                currentDigest = runtime.journal().placementDigestFor(target);
+            } catch (IOException failure) {
+                return CompletableFuture.failedFuture(failure);
+            }
             if (!currentDigest.equals(retained.digest())) {
                 // A new anchor placement invalidated the prepared projection. Drop only this
                 // stale handle; the complete target operation is then prepared again.
