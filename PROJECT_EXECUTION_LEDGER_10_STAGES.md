@@ -535,3 +535,15 @@
 - **Изменённые пути:** `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0025).
 - **Проверка:** exact branch HEAD, ledger blob и текущие source blobs прочитаны через GitHub. Производственный код не менялся; тесты, heap/disk profile, fault injection и full integration build не запускались.
 - **Статус:** mini-stage 1.2 IN PROGRESS — NOT CERTIFIED; mini-stage 1.3 NOT STARTED. Следующий безопасный шаг — уточнить и документировать ограничения измерений, продолжить source-level acceptance review без фиктивных значений и не переходить к production fixes до мини-стадии 1.3.
+
+
+### 2026-12-03 — LOG-0026 — Target-host constraints added to Stage 1.2 report
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** DOCS-UPDATE | HOST-MEASUREMENT-BOUNDARY.
+- **Проверка перед изменением:** после LOG-0025 активная ветка продолжила работу на `pnx-terra-standalone-integration`; изменение отчёта выполнено отдельным последовательным commit.
+- **Изменённый путь:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md`, добавлен Section 28.
+- **Содержание:** записаны сообщённые пользователем Java 25 и диск 100 GB total / менее 500 MB used; неизвестные `-Xmx`, `MaxDirectMemorySize`, cgroup/container memory limit оставлены UNKNOWN. Явно отмечено, что сведения пользователя не являются независимым runtime-измерением и не доказывают доступность всего диска контейнеру, отсутствие quota или реальный free-space во время compaction. Зафиксировано, что пользователь не может выполнить диагностические команды.
+- **Причина:** сохранить фактические исходные данные для sizing, не вынуждая пользователя выполнять недоступные действия и не выводя heap/disk guarantees из неполных сведений.
+- **Проверка:** Section 28 повторно прочитан из GitHub и проверен на наличие всех ключевых ограничений; report commit `03094fc6ffc422fcaaeb70a4acd4ee2ea562ce94`. Никаких production source/config/test/CI изменений не было; сервер и профилировщики не запускались.
+- **Риски / блокеры:** JVM memory envelope, container limit, filesystem mount/quota, usable free space, heap peak, scratch peak и disk-full behavior по-прежнему не измерены. Глобальный admission не реализован и не проверен. Full integration build и focused WAL tests не подтверждены.
+- **Статус:** mini-stage 1.2 IN PROGRESS — NOT CERTIFIED; mini-stage 1.3 NOT STARTED.
