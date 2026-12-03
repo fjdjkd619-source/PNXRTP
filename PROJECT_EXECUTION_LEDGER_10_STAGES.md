@@ -815,3 +815,12 @@
 - **Итог мини-прохода:** startup recovery's torn-tail disk duplicate and complete-frame heap overlap are now documented. Storage policy must reserve evidence before copy and retain it in committed usage until explicit verified deletion; memory admission is separate from disk admission.
 - **Оставшиеся задачи Stage 1.2:** establish real deployment mount/quota/usable-space and JVM/cgroup limits; define global FileStore-aware disk reservations across worlds, WAL/checkpoint/scratch/index/torn evidence; define process-wide memory admission; add disk-full/directory-force/cleanup/concurrent-world fault tests; execute WAL regression + integration build/test gates.
 - **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED не присваивать.
+
+
+### 2026-12-03 — LOG-0050 — Stage 1.2 final policy consolidation (pre-change record)
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** PRE-CHANGE-AUDIT | FINAL-ACCEPTANCE | POLICY-CONSOLIDATION.
+- **Проверка:** active branch `pnx-terra-standalone-integration`, HEAD `942b30f14d1b83df5e359f153197d42ab3164050`; current Ledger blob `65be87654facf1f08c833406405d3ad23e6626fd`; current report blob `497b7e9175996363fb9ae04d8e6d957a81ff54ea`.
+- **Задача:** свести source-derived WAL/index/checkpoint/spool/compactor/recovery/retention/memory findings в единый обязательный bounded policy; сопоставить критерий 1.2 с конкретными source и test evidence; разделить завершение design/audit mini-stage 1.2 от implementation/measurement/test-execution задач следующих мини-стадий.
+- **Границы:** не изменять production sources, config, workflows; не запускать сервер и не присваивать BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED без выполнения соответствующих проверок.
+- **Статус до прохода:** Stage 1.2 IN PROGRESS; Stage 1.3 NOT STARTED.
