@@ -1451,3 +1451,38 @@ Existing source-level tests reviewed: JournalCheckpointTest, JournalShardedIndex
 **Final decision:** Mini-stage 1.2 CERTIFIED for its defined scope: source inventory, bounded policy design and evidence mapping are complete. This does not mean the global coordinator or weighted heap admission is implemented, measured or runtime verified. Those are stabilization work for mini-stage 1.3 and executable regression work for 1.4; full component integration build remains 1.5. No Stage 1.3 work is started by this document.
 
 **Explicit non-claims:** BUILD PASSED — not established here; TESTS PASSED — not established; RUNTIME VERIFIED — not established. The 1.5 GiB maintenance reservation, R/S/J formulas and 320 MiB per-root cap are adopted design defaults to be implemented and calibrated, not currently enforced runtime values.
+
+
+## 40.7 Stage 1.3 implementation erratum — stable total J quota semantics
+
+**Recorded:** 2026-12-03T15:56:02.037Z (UTC), during implementation of mini-stage 1.3.
+
+Section 40.2 describes J as a maximum *total committed journal* budget, while defining F as current usable free space. Since F already reflects the bytes occupied by committed journal files, the expression `F − R − S` alone is not a stable total-journal ceiling. The implementation must account for already committed journal bytes explicitly.
+
+Let:
+- C = FileStore capacity;
+- F = current usable free bytes from that same FileStore/quota view;
+- Jc = complete committed journal-owned bytes already occupying that FileStore;
+- R = max(2 GiB, 20% × C);
+- S = 1.5 GiB reserved maintenance/publication headroom.
+
+The corrected total committed journal ceiling is:
+
+```text
+Jmax = min(20% × C, max(0, F + Jc − R − S))
+```
+
+This follows from non-journal allocated bytes = C − F − Jc, then subtracting R and S from the space otherwise available to journal data. It remains stable as journal bytes move from free space into committed files, provided Jc is complete and reconciled.
+
+For each new committed-file reservation:
+
+```text
+projectedCommitted = Jc + activeCommittedReservations + requestedCommittedBytes
+admit only if projectedCommitted <= Jmax
+```
+
+The physical free-space check remains separate and must ensure that active transient reservations, active maintenance reservations and the requested write cannot consume R. The S maintenance envelope is not a committed J byte class and must not be double-counted as a committed reservation. A failed cleanup that leaves a file behind converts its reserved bytes into retained/committed accounting only after the remaining file state is verified.
+
+**Completeness requirement:** Jc must include all journal-owned data on the physical FileStore across all worlds/dimensions, including data belonging to worlds whose WAL is not currently open. A map containing only currently opened WAL snapshots is not sufficient evidence of a global quota. If complete inventory discovery, FileStore identity, or reconciliation is unavailable, the global admission decision must fail closed; no positive global J capacity may be claimed.
+
+This erratum clarifies the total-vs-incremental quota semantics required for implementation. It does not claim that global J admission is implemented, measured, tested or runtime verified. Stage 1.3 remains responsible for implementation; Stage 1.4 for executable regression/fault-injection; Stage 1.5 for the full integration build.
