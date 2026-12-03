@@ -117,16 +117,13 @@ public final class JournalMaintenanceGateTest {
                     "standalone checkpoint bypassed the process-wide maintenance gate");
         } finally {
             held.close();
-        }
-        try {
-            require(completed.await(5, TimeUnit.SECONDS), "checkpoint writer did not proceed after gate release");
             writer.join(5_000);
-            require(!writer.isAlive(), "checkpoint writer did not terminate");
-            if (failure.get() != null) throw new AssertionError("checkpoint writer failed", failure.get());
-        } finally {
             journal.close();
             deleteTree(directory);
         }
+        require(!writer.isAlive(), "checkpoint writer did not terminate");
+        require(completed.getCount() == 0, "checkpoint writer did not proceed after gate release");
+        if (failure.get() != null) throw new AssertionError("checkpoint writer failed", failure.get());
     }
 
     private static void startupRecoveryWaitsForGlobalMaintenanceAdmission() throws Exception {
@@ -160,15 +157,12 @@ public final class JournalMaintenanceGateTest {
                     "startup recovery bypassed the process-wide maintenance gate");
         } finally {
             held.close();
-        }
-        try {
-            require(completed.await(5, TimeUnit.SECONDS), "journal recovery did not proceed after gate release");
             opener.join(5_000);
-            require(!opener.isAlive(), "journal opener did not terminate");
-            if (failure.get() != null) throw new AssertionError("journal recovery failed", failure.get());
-        } finally {
             deleteTree(directory);
         }
+        require(!opener.isAlive(), "journal opener did not terminate");
+        require(completed.getCount() == 0, "journal recovery did not proceed after gate release");
+        if (failure.get() != null) throw new AssertionError("journal recovery failed", failure.get());
     }
 
     private static void deleteTree(Path root) throws IOException {
