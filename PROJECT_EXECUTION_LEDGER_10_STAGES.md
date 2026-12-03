@@ -2594,3 +2594,13 @@
 - **Post-change source verification:** re-fetched the file from `pnx-terra-standalone-integration`; verified all three initialization calls occur before `new JournalShardedIndex(indexRoot)`. No production source, admission threshold, root validation, or cleanup behavior was changed.
 - **Next verification:** fresh Core overlay regression CI must demonstrate that `PlacementJournalFailedOpenCleanupTest` passes and the complete regression script exits successfully. The already-running full integration run `47176827820` / job `144509390381` is tracked separately; it checks Terra/Core/adapter compile and packaging.
 - **Verification boundary:** fixture correction IMPLEMENTED + SOURCE-VERIFIED; BUILD/TESTS after this change pending. No runtime server verification. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0199 — Fresh CI queued for the journal-root fixture correction
+- **UTC timestamp:** 2026-12-03T19:10:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (verification dispatch after LOG-0198).
+- **Source-fix commit:** `e5fce6c694bea02995db9d4ef396721aa0b66764` (failed-open cleanup fixture root initialization).
+- **Fresh CI associated with source commit:** Core overlay run `47179039581` / job `144512813469` is IN PROGRESS; its regression step has not started yet. Standalone Core overlay compile run `47179039642` / job `144512848449` was CANCELLED and is not a pass/fail result. Full Core + Terra integration run `47179039590` is PENDING with no job exposed at this poll.
+- **Ledger-triggered duplicate:** run `47179071314` was queued by the ledger-only commit `47783ef09d75c376128189d8520ff8e11ddb2b97`; it is not independent source evidence.
+- **Prior full integration run:** `47176827820` / job `144509390381` remained IN PROGRESS at compile step 13 on the latest poll. Steps 1–12 (checkout/provenance/toolchain/config migration/Stage 1–48 application) completed successfully; compile has not produced a final outcome, and artifact/catalog/deployment validation remain pending. Job-log retrieval returned BlobNotFound, so no compiler diagnosis is inferred from unavailable logs.
+- **Verification boundary:** LOG-0198 source fix remains IMPLEMENTED + SOURCE-VERIFIED. Fresh Core regression and integration are pending; no BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED claim. Stage 1.3 remains IN PROGRESS.
