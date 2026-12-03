@@ -22,6 +22,7 @@ public final class PlacementJournalOwnedDirectoryCleanupTest {
     }
 
     private static void verifyOwnedTreeSymlinkIsRejected(String suffix) throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-owned-tree-cleanup");
         Path external = Files.createDirectory(directory.resolve("external"));
         Path sentinel = Files.writeString(external.resolve("sentinel.txt"), "preserve");
