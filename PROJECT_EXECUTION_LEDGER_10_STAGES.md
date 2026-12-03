@@ -1985,3 +1985,15 @@
 - **Evidence boundary:** complete integration CI BUILD PASSED; CI regression suites TESTS PASSED; artifact checksums and required package contents verified. This does not establish that the generated world is running correctly on a live PNX server. Terra generator attachment, actual chunk generation, structures, block mappings, and gameplay behavior remain RUNTIME NOT VERIFIED.
 - **Next action:** use this exact artifact on the target server in a controlled runtime acceptance test; verify startup/plugin loading, world generator attachment, initial and distant chunk generation, representative terrain/structures, and server logs. Do not mark Stage 1.3 complete until the runtime acceptance criteria are met.
 - **Статус мини-стадии:** full CI integration and artifact audit passed. Stage 1.3 remains IN PROGRESS pending runtime verification.
+
+
+### 2026-12-03 — LOG-0150 — Deployment configurator smoke test passed against the produced artifact
+- **Стадия / мини-стадия:** 1 / 1.3 (offline deployment acceptance).
+- **Тип:** DEPLOYMENT-SCRIPT-SMOKE-TEST | PASS | NO-LIVE-SERVER.
+- **Test input:** exact integration artifact `15726208226`; adapter JAR `adapter/PNX-Terra-1.0.0.jar`; migrated pack `content-pack/terra-overworld-fantasy/pack.yml`; script `deployment/configure-terra-world.sh`.
+- **Test performed:** created an isolated temporary server-root fixture with the adapter at `plugins/PNX-Terra-1.0.0.jar`, ConfigPack at `plugins/PNX-Terra/packs/OVERWORLD/pack.yml`, and an existing world config containing an existing seed, extra preset key, and Nether/End entries. Ran the actual deployment script with explicit seed `123456`.
+- **Observed output:** plugin metadata validation passed (`PNX-Terra`, main `org.powernukkitx.terra.TerraPlugin`, API `3.0.0`, `load: STARTUP`); pack ID `OVERWORLD` accepted; generator config updated to `terra`; backup `config.json.pre-terra.bak` created.
+- **Assertions:** overworld generator set to `terra`; explicit seed preserved; preset pack set to `overworld`; pre-existing custom preset key preserved; Nether and End generator names unchanged. All assertions passed (`DEPLOYMENT_CONFIG_SMOKE_TEST: PASS`).
+- **Evidence boundary:** this verifies the packaged adapter metadata, pack placement contract, and deployment config script against a synthetic fixture. It does not start PNX, load the plugin in a live server, or prove that Terra attaches to a real world or generates chunks.
+- **Next action:** perform runtime acceptance on the target PNX server using a fresh world folder; confirm startup log `[PNX-Terra] TerraGenerator successfully attached to world!`, then inspect generated chunks and representative features.
+- **Статус мини-стадии:** integration CI, archive checksums, packaged bounds catalog and offline deployment smoke test passed; Stage 1.3 remains IN PROGRESS pending live runtime acceptance.
