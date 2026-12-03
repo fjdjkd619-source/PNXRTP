@@ -1229,3 +1229,51 @@ For Stage 1.2, preserve separate evidence labels:
 - **RUNTIME VERIFIED:** independent runtime evidence for multi-world resource admission, filesystem quotas, recovery/cleanup faults, and lifecycle behavior. Compile success does not imply runtime verification.
 
 **Evidence:** GitHub Actions run metadata and job steps queried for branch HEAD `076d78b4c6f188d775a9f398198fdfeb50ab313a` at inspection time: runs `47081963310`, `47081963236`, and `47081963208`, all IN_PROGRESS. Workflow source blobs: `.github/workflows/standalone-terra-compat.yml` `cb943260147dcd91ddddc0981f661bc7c02d61a7`; `.github/workflows/pnx-core-overlay-ci-v2.yml` `7743d82c076e629cec73d7687c9e21e8a015d6bd`; test runner `validation/run-core-tests.sh` `da738b1e26cbaa51e60f1ad6d1d3a441eaaed860`. This is a point-in-time CI status; runs may complete later. No workflow, production source, tests, or configuration was changed in this audit.
+
+
+## 37. Single-world WAL growth, append admission, and compaction trigger
+
+### 37.1 Append admission is count/state bounded, not byte-reserved
+
+The inspected `PlacementJournal` has an explicit per-world retained-event ceiling of 450,000 events. Each public append path calls `ensureEventCapacity()` before writing its frame. At or above the ceiling, the journal synchronously calls `compact()` while holding its journal lock. If compaction returns and the retained history is still at the ceiling, the append is rejected fail-closed. A successful append then writes the frame and calls `channel.force(true)` before publishing the event to the history spool and indexes.
+
+This prevents an indefinitely increasing event count in a healthy single journal: append cannot simply continue past the threshold. It does **not** implement a direct WAL-byte quota, filesystem free-space reservation, or byte-based compaction trigger. A single frame is capped at 64 MiB, but that per-frame maximum is not a total WAL size limit. Failed/slow compaction can stop generation rather than guarantee forward progress.
+
+### 37.2 Per-world retained-state limits and compaction identity
+
+The inspected constants impose these logical limits:
+- placements: 25,000 records and 64 MiB total encoded placement payload;
+- started anchors: 100,000 identities;
+- completed anchors: 100,000 identities;
+- applied chunks: 100,000 identities;
+- entity UUID ownership: 100,000;
+- placement-to-target index entries: 250,000;
+- retained identity UTF-8 bytes: 32 MiB;
+- retained events: 450,000.
+
+The external compactor deduplicates by event identity and keeps the latest sequence for each identity, then restores sequence order. Its identity namespaces are separate for placement, started-anchor, completed-anchor, and applied-chunk records. Based on the inspected append/recovery counters, the nominal maximum number of distinct retained identities after successful compaction is at most 25,000 + 100,000 + 100,000 + 100,000 = 325,000, below the 450,000 event guard. This is a source-derived bound, not a measured runtime result; correctness depends on the append/recovery paths maintaining those counters and identity invariants.
+
+Repeated applied-chunk acknowledgements with a changed digest can create additional WAL events for the same identity until compaction; compaction collapses those to the latest digest. Started/completed anchor and placement events are also compacted by their own identity keys. This explains why the WAL can temporarily contain more events than the compacted logical state, but it cannot grow in event count indefinitely through the normal append API.
+
+### 37.3 Distinguish WAL, history spool, and compactor scratch limits
+
+The following limits apply to different files and must not be conflated:
+- WAL frame payload: 64 MiB per frame.
+- Authoritative retained event count in `PlacementJournal`: 450,000; auto-compaction is attempted before an append beyond the ceiling.
+- `JournalEventSpool`: 64 MiB per event, 5,000,000 events, and 16 GiB per spool file. These are spool-local hard limits, not a global disk quota.
+- External sort run buffer: 64 MiB / 4,096 records per in-memory run buffer; merge fan-in is 2. This bounds a run-building buffer and merge concurrency, not total scratch bytes across all runs/generations.
+- Checkpoint: separately bounded encoded payload (documented in Section 29); it does not truncate the WAL unless the marker-based `compact()` protocol completes.
+
+The event spool's 5-million-event and 16-GiB ceilings are higher than the journal's 450,000 retained-event ceiling and do not provide the journal's primary admission policy. Nor do they reserve disk capacity before writing. External compaction can hold source history, identity-sort runs, intermediate merge runs, deduplicated spool, sequence-sort runs, output spool, checkpoint publication temporaries, and marker temporaries at overlapping times. Their aggregate peak is not bounded by the 64-MiB run-buffer limit.
+
+### 37.4 Recovery and failure behavior
+
+Recovery rejects retained history at the 450,000-event ceiling rather than silently dropping events. Append writes/forces the WAL frame before appending to the scratch history spool; if history append fails after the WAL frame is durable, the journal is poisoned and must be reopened/recovered. If index publication fails after the durable append, the journal is likewise poisoned. These are fail-closed consistency behaviors, not disk-admission controls.
+
+A standalone `writeCheckpoint(destination)` streams the retained history but explicitly does not truncate/rotate the WAL. Only `compact()` runs the external compactor, publishes checkpoint and durable marker, truncates/forces the WAL, removes the marker, and installs the compacted history. Thus checkpoint existence alone is not proof of WAL size reduction.
+
+### 37.5 Test evidence and remaining gap
+
+`PlacementJournalCompactionTest` sets the private retained-event limit through reflection, fills the history spool with repeated `ChunkApplied` identities, advances the sequence, and verifies that the next append compacts to the latest applied digest plus the new anchor event; it then reopens the journal and checks recovery. `PlacementJournalRetentionLimitTest` checks selected identity and target-count boundaries. `PlacementJournalEncodingLimitTest` checks bounded encoding behavior. These are source-level test cases only; no test execution is claimed here.
+
+**Conclusion:** the single-world journal is not an unlimited event accumulator under its normal append API. It has a 450,000-event fail-closed admission threshold with automatic compaction and per-category state limits. However, it has no explicit per-WAL byte budget or physical disk reservation; compaction scratch peak and cross-world aggregate usage remain unbounded by a global coordinator. Therefore this finding narrows the WAL-growth risk but does not close the global disk-capacity issue from Sections 35–36.
