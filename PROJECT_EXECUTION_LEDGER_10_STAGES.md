@@ -559,3 +559,14 @@
 - **Изменённые пути:** только `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0027); report update следует отдельным commit.
 - **Проверки:** static source inspection на exact branch HEAD; никаких тестов, disk profiling, fault injection или server runtime. Source unchanged.
 - **Статус:** 1.2 IN PROGRESS — NOT CERTIFIED; 1.3 NOT STARTED.
+
+
+### 2026-12-03 — LOG-0028 — Checkpoint scratch-peak finding added to WAL report
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** DOCS-UPDATE | DISK-PEAK-ACCOUNTING.
+- **Изменённый путь:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md`, добавлен Section 29.
+- **Изменение:** задокументирован точный двухфайловый путь checkpoint publication: payloadTemporary до 256 MiB плюс отдельный publication temporary до 256 MiB с header/hash; до atomic rename они сосуществуют и требуют примерно 512 MiB scratch. Старый checkpoint destination также остаётся на диске до rename и учитывается как committed storage. Разделены streaming `readEach()` и materializing `read()` с transient list-copy риск.
+- **Причина:** уточнить компонентную верхнюю границу scratch usage и не недооценить дисковую потребность checkpoint publication при глобальном admission planning.
+- **Проверка:** Section 29 повторно прочитан из GitHub; проверены ключевые утверждения о 512 MiB и readEach. Report commit `6a53a34e71c4982663ad6fa6b960cfb67d894ada`. Production source не изменён; тесты, disk profile, fault injection и сервер не запускались.
+- **Оставшиеся риски:** общая compaction scratch peak по всем классам файлов не измерена; provisional 1.5 GiB scratch envelope не подтверждён; target filesystem/quota и JVM heap envelope неизвестны; global admission отсутствует; WAL regression suite и full integration build не подтверждены.
+- **Статус:** 1.2 IN PROGRESS — NOT CERTIFIED; 1.3 NOT STARTED.
