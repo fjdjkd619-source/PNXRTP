@@ -99,6 +99,9 @@ public final class PlacementJournal implements AutoCloseable {
             clearScratchDirectory(scratchDirectory);
             JournalCommittedDiskUsage.registerActiveScratch(scratchDirectory);
             clearDerivedIndexDirectory(indexDirectory);
+            // Reconcile once after startup cleanup and before recovery writes. This captures
+            // every unopened sibling WAL while excluding this world's active scratch tree.
+            JournalCommittedDiskUsage.reconcileRoot();
             placementStore = new JournalShardedIndex(indexDirectory);
             history = createHistorySpool();
             loadCheckpoint();
@@ -909,6 +912,8 @@ public final class PlacementJournal implements AutoCloseable {
                 JournalDiskBudget.reserveCommitted(compactionMarkerPath, committedGrowth);
         try {
             JournalCompactionMarker.writeAtomically(compactionMarkerPath, watermark);
+            long newSize = Files.size(compactionMarkerPath);
+            JournalCommittedDiskUsage.adjustCommitted(compactionMarkerPath, newSize - oldSize);
         } catch (IOException | RuntimeException | Error failure) {
             try {
                 JournalCommittedDiskUsage.reconcileRoot();
@@ -996,6 +1001,7 @@ public final class PlacementJournal implements AutoCloseable {
             while (body.hasRemaining()) channel.write(body);
             while (trailer.hasRemaining()) channel.write(trailer);
             channel.force(true);
+            JournalCommittedDiskUsage.adjustCommitted(path, frameBytes);
         } catch (IOException | RuntimeException | Error failure) {
             try {
                 channel.truncate(start);
@@ -1117,6 +1123,9 @@ public final class PlacementJournal implements AutoCloseable {
                 preserveTornTail(validEnd, size);
                 channel.truncate(validEnd);
                 channel.force(true);
+                // Evidence replaced the torn suffix byte-for-byte; reconcile the net-zero
+                // committed-size transfer after the original WAL tail is truncated.
+                JournalCommittedDiskUsage.reconcileRoot();
             } else if (validEnd != size) {
                 throw corruption(validEnd, "unclassified trailing bytes");
             }
@@ -1205,6 +1214,7 @@ public final class PlacementJournal implements AutoCloseable {
                 // directory entry as well as the evidence bytes so a crash cannot lose the
                 // preserved tail after the original WAL has already been shortened.
                 forceDirectory(path.toAbsolutePath().getParent());
+                JournalCommittedDiskUsage.adjustCommitted(evidence, evidenceBytes);
                 return;
             }
             throw new IOException("Unable to create collision-safe torn-tail evidence", collision);
