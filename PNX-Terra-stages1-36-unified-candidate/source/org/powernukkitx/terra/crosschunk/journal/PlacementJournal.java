@@ -322,7 +322,11 @@ public final class PlacementJournal implements AutoCloseable {
      * the WAL. Recovery completes the truncate if the process stops after marker publication.
      */
     public void compact() throws IOException {
-        JournalMaintenanceGate.Lease maintenanceLease = JournalMaintenanceGate.acquire();
+        boolean journalLockAlreadyHeld = lock.isHeldByCurrentThread();
+        JournalMaintenanceGate.Lease maintenanceLease = journalLockAlreadyHeld
+                ? JournalMaintenanceGate.tryAcquire() : JournalMaintenanceGate.acquire();
+        if (maintenanceLease == null)
+            throw new IOException("Journal compaction deferred: process-wide maintenance is already active");
         try {
             lock.lock();
             try {
