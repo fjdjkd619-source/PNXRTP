@@ -1903,3 +1903,14 @@
 - **Core CI separation:** LOG-0142 independently records a successful current-source Core overlay build and 42 passing regression groups. That result does not establish Terra/adapter integration.
 - **Pre-retry conclusion:** no source defect is demonstrated by this cancellation. Do not edit production code based on this evidence. Retry the integration job and capture its logs while running/completing; if it is cancelled again, investigate workflow orchestration/cancellation configuration before treating it as a build issue.
 - **Статус:** full Terra/Core/adapter integration remains NOT VERIFIED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0144 — Ledger push triggered fresh CI runs; integration run was cancelled before a job became visible
+- **Стадия / мини-стадия:** 1 / 1.3 (CI orchestration audit; no production change).
+- **Тип:** CI-ORCHESTRATION-OBSERVATION | RUN-CORRELATION | NO-SOURCE-CHANGE.
+- **Trigger checked:** commit `a650d473285825bec17a82612f5adec3b4517eb2` updates this ledger on branch `pnx-terra-standalone-integration`. Its push-associated workflow runs include Core overlay CI `47110685238` (in progress), standalone Core overlay compile `47110685269` (in progress), and Standalone Core + Terra integration build `47110685316` (completed/cancelled).
+- **Integration run details:** run `47110685316` reports `cancelled`; the jobs endpoint currently returns an empty job list, so no step-level cause or compiler diagnostics are available. This run is distinct from earlier cancelled run `47108287534` / job `144262480073`.
+- **Interpretation boundary:** the timing establishes that a ledger push was associated with new CI runs and that the integration workflow was cancelled, but it does not prove that the ledger push or concurrency policy caused the cancellation. No workflow YAML or cancellation actor/reason has yet been inspected. Do not modify workflow configuration based only on correlation.
+- **Current CI state at checkpoint:** new Core overlay CI job `144268331197` is compiling; standalone Core overlay job `144268331790` is compiling. The earlier latest-source Core test result in LOG-0142 remains valid for its recorded commit/run. These new jobs are not yet concluded.
+- **Next action:** collect final outcomes of the two Core jobs; inspect the integration workflow definition/concurrency settings and run metadata through an available repository-file path before another retry. Avoid claiming a Terra/adapter build result until a non-cancelled run reaches steps 13–17.
+- **Статус:** no production files changed. Full Terra/Core/adapter integration remains NOT VERIFIED; Stage 1.3 remains IN PROGRESS.
