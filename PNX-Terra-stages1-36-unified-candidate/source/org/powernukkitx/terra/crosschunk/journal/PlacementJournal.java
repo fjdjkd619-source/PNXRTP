@@ -1013,6 +1013,12 @@ public final class PlacementJournal implements AutoCloseable {
                 retainReservation = true;
                 failure.addSuppressed(rollbackFailure);
             }
+            try {
+                JournalCommittedDiskUsage.reconcileRoot();
+            } catch (IOException inventoryFailure) {
+                retainReservation = true;
+                failure.addSuppressed(inventoryFailure);
+            }
             throw failure;
         } finally {
             if (retainReservation) diskReservation.retain();
@@ -1229,6 +1235,13 @@ public final class PlacementJournal implements AutoCloseable {
                     retainReservation = true;
                     if (cleanupFailure != failure) failure.addSuppressed(cleanupFailure);
                 }
+            }
+            try {
+                JournalCommittedDiskUsage.reconcileRoot();
+            } catch (IOException inventoryFailure) {
+                diskReservation.retain();
+                retainReservation = true;
+                failure.addSuppressed(inventoryFailure);
             }
             throw failure;
         } finally {
