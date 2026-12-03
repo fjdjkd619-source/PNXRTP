@@ -1173,3 +1173,17 @@
 - **Explicit exclusions:** no weighted heap admission number is introduced; no claim that TreeMap/object overhead is measured; no change to shard file format, count/byte ceilings, process-wide lock ordering or per-root quota.
 - **Evidence boundary:** source audit only. No tests/build/runtime/heap profiling executed.
 - **Status:** Stage 1.3 IN PROGRESS; slice 1.3-I pre-change audit recorded, implementation not started.
+
+### 2026-12-03 — LOG-0083 — Shard read now decodes incrementally without retaining the encoded whole-file array; slice 1.3-I closed
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-I).
+- **Тип:** SOURCE-FIX | SHARD-STREAMING-DECODE | CRC-PRESERVATION | REGRESSION-SOURCE | POST-CHANGE-VERIFICATION | MINI-SLICE-CLOSE.
+- **Pre-change record:** LOG-0082.
+- **Изменённый исходник:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java`.
+- **Изменённый тест:** `.../tests/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndexTest.java`.
+- **Изменения:** replaced `Files.readAllBytes()` and the in-memory ByteArrayInputStream view with buffered sequential decoding. The reader now validates the initial file-size envelope, header, entry count, key/value limits and declared payload remaining bytes before allocation; incrementally updates CRC32C over the original header/length/key/value wire bytes; rejects unordered/duplicate keys, incomplete or excess payload, checksum mismatch and trailing bytes; and rechecks file size after read. Existing shard format and API are unchanged. The global fair `JournalShardGate` still limits the JVM to one shard materialization/publication operation at a time.
+- **Regression source:** existing exact-80-MiB shard boundary scenario now performs a successful read of the 64-MiB value through the streaming path before checking over-limit rejection. Added a truncated-shard fixture to verify no partial value is returned. Existing CRC corruption and cross-index serialization tests remain in the test runner.
+- **Post-change verification:** active branch HEAD `c0d683ddf59bed115430bf8ed076fc4f457eb4c9`. Refetched source blob `JournalShardedIndex.java` `3692a934f4fc290bdef7c0c3a5ade1bce11fdc76`; test blob `JournalShardedIndexTest.java` `839c8ba2e65dbe0d82062c52acc1225375ca6538`. Verified no whole-file byte array in `readShard`, incremental CRC coverage, payload bounds, exact payload consumption, trailer validation, post-read size check and test invocation.
+- **Commits:** streaming decoder `63938d6b81e10c1e6aeb075fd2d19d55d1e89856`; regression additions `c0d683ddf59bed115430bf8ed076fc4f457eb4c9`.
+- **Ограничения:** decoded values and the bounded TreeMap remain resident during one operation; map/object-graph overhead is not measured. The process-wide exclusive shard gate is a concurrency ceiling, not weighted heap admission. No target-host heap profiling or global weighted heap budget was introduced.
+- **Проверка исполнения:** tests modified and source-refetched but NOT executed; no build/server/runtime/heap benchmark/fault injection. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED are not awarded.
+- **Итог slice 1.3-I:** IMPLEMENTED + SOURCE-VERIFIED; duplicate encoded-shard byte-array retention removed. Slice closed with object-graph measurement and weighted admission remaining explicit Stage 1.3 work.
