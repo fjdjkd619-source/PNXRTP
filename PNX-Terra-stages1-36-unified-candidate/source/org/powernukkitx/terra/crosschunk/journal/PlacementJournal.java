@@ -891,6 +891,8 @@ public final class PlacementJournal implements AutoCloseable {
                 JournalDiskBudget.reserveCommitted(absolute, committedGrowth);
         try {
             JournalCheckpoint.writeAtomically(absolute, watermark, source);
+            long newSize = Files.size(absolute);
+            JournalCommittedDiskUsage.adjustCommitted(absolute, newSize - oldSize);
         } catch (IOException | RuntimeException | Error failure) {
             try {
                 JournalCommittedDiskUsage.reconcileRoot();
