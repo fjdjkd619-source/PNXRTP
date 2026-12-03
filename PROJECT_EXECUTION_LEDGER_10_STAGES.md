@@ -1258,3 +1258,18 @@
 - **Потенциальная цена:** extra FileStore query/monitor admission and flush per spool event during compaction. Correctness and safety take priority; performance should be measured later, not assumed.
 - **Evidence boundary:** static source audit only. No test/build/runtime or low-disk fault injection executed.
 - **Status:** Stage 1.3 IN PROGRESS; slice 1.3-L pre-change audit recorded, implementation not started.
+
+
+### 2026-12-03 — LOG-0090 — Maintenance spool writes now retain per-record FileStore admission; slice 1.3-L closed
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-L).
+- **Тип:** SOURCE-FIX | MAINTENANCE-DISK-ADMISSION | REGRESSION-SOURCE | POST-CHANGE-VERIFICATION | MINI-SLICE-CLOSE.
+- **Pre-change record:** LOG-0089.
+- **Изменённые пути:**
+  - `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java`.
+  - `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalEventSpoolDiskAdmissionTest.java`.
+- **Реализация:** every spool append now reserves its exact framed record bytes through `JournalDiskBudget.reserve`, including when the current thread owns `JournalMaintenanceGate`. It flushes before incrementing logical counters and before releasing the record lease. On write/flush failure, the spool is poisoned and the reservation is retained until verified deletion. The 1.5 GiB maintenance reservation remains active as additional headroom for other maintenance artifacts; no quota value was changed.
+- **Regression update:** renamed the maintenance scenario to `maintenanceAppendStillReservesAndFlushesEachRecord`; while the maintenance gate is held, it now requires the file size to equal `bytesWritten()` before the append returns. The test remains invoked by main.
+- **Post-change verification:** branch HEAD after both commits `f6df3db4c0acd4f2c2e2d319e6c4e41dad8fdcc6`. Production source blob `b08b9c91284266e29c5a32e75ff5b66979b7f849`; test blob `578087d9c190786d1c08f94ad5a034cd3ff198ab`. Re-fetch confirmed unconditional per-record reservation, no maintenance bypass, flush-before-counter update/release, retained reservation on failure, and updated test invocation/assertion. `run-core-tests.sh` generic discovery/execution loop includes the test.
+- **Итог slice 1.3-L:** the maintenance-owned spool no longer relies solely on the fixed 1.5 GiB envelope for a spool whose own configured maximum is 16 GiB. Status: IMPLEMENTED + SOURCE-VERIFIED; mini-slice CLOSED.
+- **Оставшиеся риски:** `JournalEventExternalCompactor` also creates external-sort run and merge files directly under scratch without per-file `JournalDiskBudget` leases. The 1.5 GiB maintenance envelope does not by itself prove a bound for the aggregate run/merge peak. This is explicitly outside this slice and must be audited next. No tests/build/runtime or low-disk fault injection executed; BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED remain unassigned.
+- **Следующий шаг:** begin a separate 1.3-M audit for external-sort run/merge temporary-file admission. Stage 1.3 remains IN PROGRESS.
