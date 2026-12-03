@@ -26,6 +26,7 @@ public final class JournalShardedIndexTest {
         enforcesExactEncodedShardByteLimit();
         countsManySmallValuesBeforePublishing();
         reservesTemporaryReplacementBytesAgainstRootQuota();
+        preflightBatchChecksSequentialSameShardReplacementPeak();
         serializesShardReadsAcrossIndexInstances();
     }
 
@@ -178,6 +179,35 @@ public final class JournalShardedIndexTest {
                 require(paths.noneMatch(path -> path.getFileName().toString().endsWith(".tmp")),
                         "peak quota rejection left a temporary publication file");
             }
+        }
+    }
+
+    private static void preflightBatchChecksSequentialSameShardReplacementPeak() throws Exception {
+        Path directory = Files.createTempDirectory("journal-sharded-index-preflight-batch");
+        try (JournalShardedIndex index = new JournalShardedIndex(directory)) {
+            List<String> keys = keysInSameShard(index, "placements", 2);
+            byte[] value = bytes("x");
+            java.lang.reflect.Field totalBytes = JournalShardedIndex.class.getDeclaredField("totalBytes");
+            totalBytes.setAccessible(true);
+            totalBytes.setLong(index, 320L * 1024 * 1024 - 60L);
+
+            expectIOException(() -> index.preflightBatch(List.of(
+                    new JournalShardedIndex.Mutation("placements", keys.get(0), value, false),
+                    new JournalShardedIndex.Mutation("placements", keys.get(1), value, false))));
+            Path shard = index.shardPathForTest("placements", keys.get(0));
+            require(!Files.exists(shard),
+                    "failed same-shard batch preflight published part of the projected shard");
+
+            totalBytes.setLong(index, 0L);
+            index.preflightBatch(List.of(
+                    new JournalShardedIndex.Mutation("placements", keys.get(0), value, false),
+                    new JournalShardedIndex.Mutation("placements", keys.get(1), value, false)));
+            require(!Files.exists(shard), "successful preflight wrote data before WAL commit");
+            index.put("placements", keys.get(0), value);
+            index.put("placements", keys.get(1), value);
+            require(index.get("placements", keys.get(0)).length == 1
+                            && index.get("placements", keys.get(1)).length == 1,
+                    "same-shard writes failed after successful preflight");
         }
     }
 
