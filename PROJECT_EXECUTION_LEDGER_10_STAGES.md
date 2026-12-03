@@ -2551,3 +2551,14 @@
 - **Bounded correction plan:** (1) amend the cleanup regression fixture to reserve ordinary transient capacity as `max(0, usable - safetyReserve - maintenanceHeadroom)`, retaining the existing fail-closed production policy; (2) add `PlacementProjection.java` to the canonical journal install loop and its `cmp` parity check adjacent to `PlacementDigest.java`. Re-run both Core regression CI and the full Core+Terra+adapter integration.
 - **Verification boundary:** Javadoc warning blocker is gone from the latest Core regression run (production compile and tests proceeded well beyond it). Core tests currently FAILED at the disk-admission fixture; full integration BUILD FAILED at a missing adapter method. No TESTS PASSED or integration BUILD PASSED claim. No runtime server action.
 - **Статус:** two new blockers precisely diagnosed; fixes NOT YET IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0195 — Disk-admission fixture aligned with S headroom; adapter install now propagates PlacementProjection
+- **UTC timestamp:** 2026-12-03T18:12:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (source corrections after LOG-0194).
+- **Correction A — regression fixture:** `JournalShardedIndexPublicationCleanupTest.java`; commit `ed262a8299148cd1f9246a5c5f1cab9c1c901d99`; verified blob `16f50a396fa7faaa7fd75752bbf764cabf9792ae`. Replaced the stale `usable - safetyReserve` test capacity with ordinary transient capacity `usable - safetyReserve - MAINTENANCE_HEADROOM`, where S is explicitly 1.5 GiB. The production guard and headroom were not weakened.
+- **Correction B — integration parity:** `apply-stages1-48.sh`; commit `dd580891b964890f65c61e97b443311cf538f1e3`; verified blob `944ebff3b5bc26778da77aff1fdc2cbc9d413a1f`. Added `PlacementProjection.java` to the canonical journal source install loop and added a `cmp` check against the adapter checkout adjacent to the existing `PlacementDigest.java` parity check.
+- **Dependency source:** candidate `PlacementProjection.java` blob `9089bebe8b957313e50ec73b3e78c1c4436eec3e`; confirmed it declares `public static List<PlacementRecord> orderedRecords(Collection<PlacementRecord> records)`, the exact API missing in the failed adapter compilation.
+- **Post-change source verification:** re-fetched the modified test and script and the candidate projection source. Verified the test uses `ordinaryTransientCapacity` and explicit `MAINTENANCE_HEADROOM`; the script installs `PlacementProjection.java` and compares it with the adapter copy; the candidate class contains the required `orderedRecords` API.
+- **Verification boundary:** both corrections IMPLEMENTED + SOURCE-VERIFIED. Fresh Core regression and full integration CI are still required; no build/test pass is claimed yet. No runtime server action.
+- **Статус:** both LOG-0194 blockers corrected at source level; CI rerun pending; Stage 1.3 remains IN PROGRESS.
