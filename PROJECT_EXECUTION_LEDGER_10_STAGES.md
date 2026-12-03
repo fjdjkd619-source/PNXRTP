@@ -1950,3 +1950,16 @@
 - **Evidence boundary:** workflow fix remains IMPLEMENTED / SOURCE-VERIFIED; the integration run being pending is not BUILD PASSED. No runtime verification is claimed.
 - **Next action:** continue polling run `47115881515` until a job appears and steps 13–17 complete. Do not write to the ledger again until this run has finished, since ledger updates are now excluded from integration triggers and will not cancel it.
 - **Статус мини-стадии:** CI self-cancellation fix recorded and source-verified; waiting for a non-cancelled integration build. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0148 — Core regression CI passed; integration workflow remains queued
+- **Стадия / мини-стадия:** 1 / 1.3 (post-fix CI monitoring).
+- **Тип:** CI-RESULT | BUILD-PASSED | TESTS-PASSED | INTEGRATION-PENDING.
+- **Core CI result:** run `47115918975`, job `144286756605`, completed with job status `completed` and conclusion `success`. Steps 1–6 (checkout/setup, rebased patch application and compilation, platform-neutral regression suites) and cleanup/completion steps 10–13 all concluded successfully. The regression-suite step itself concluded `success`.
+- **PNX Core overlay CI:** run `47115881617`, job `144286621912`, remains `in_progress`. Patch application and compilation step 5 concluded `success`; platform-neutral regression suites step 6 were still running at this checkpoint. No final PNX overlay test result is claimed.
+- **Standalone Core overlay compile:** run `47115918893`, job `144286802550`, concluded `cancelled` at step 6 (`Compile standalone Core with Terra overlays`). Artifact-report upload is not evidence of a successful compile.
+- **Full Terra/Core/adapter integration:** run `47115881515` remains `pending`; latest jobs query returns an empty list. No integration compile, packaged-JAR, catalog, or deployment-layout result is available yet.
+- **Log retrieval limitation:** fetching job logs for job `144286756605` returned GitHub storage `404 BlobNotFound`; the authoritative job/step conclusion metadata is available and reports success, but the raw log text could not be retrieved in this check.
+- **Evidence boundary:** Core regression CI job BUILD PASSED / TESTS PASSED at the workflow-job level. PNX overlay regression suite is IN PROGRESS. Standalone overlay compile and full Terra integration are NOT VERIFIED. No runtime verification is claimed.
+- **Next action:** continue monitoring the PNX overlay job and pending full integration run; once the integration job is created, verify compilation, packaged artifacts, catalog inclusion, and deployment layout before updating the stage status.
+- **Статус мини-стадии:** Core CI checkpoint recorded; Stage 1.3 remains IN PROGRESS.
