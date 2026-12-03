@@ -1892,3 +1892,14 @@
 - **Evidence boundary:** current-source Core overlay compile and 42 regression groups are BUILD PASSED / TESTS PASSED for this CI job. The full Terra/Core/adapter integration and its packaging/deployment validations remain pending. No runtime server verification is claimed.
 - **Next action:** continue polling integration job `144262480073`; if it fails, inspect the compile log, record the diagnosis before any code change, fix only verified defects, and rerun. If it passes, verify steps 14–17 and record their exact outcomes.
 - **Статус:** Core regression verification for the latest spool cleanup change PASSED; slice 1.3-X and Stage 1.3 remain IN PROGRESS pending full integration acceptance.
+
+
+### 2026-12-03 — LOG-0143 — Second full integration attempt cancelled at compile step; no compile diagnostics available
+- **Стадия / мини-стадия:** 1 / 1.3 (integration CI audit after LOG-0142).
+- **Тип:** PRE-RETRY-AUDIT | CI-CANCELLED | LOG-AVAILABILITY-CHECK.
+- **Checked run/job:** workflow run `47108287534`, latest attempt job `144262480073`.
+- **Observed outcome:** job is `completed` with conclusion `cancelled`. Steps 11–12 (R4 ConfigPack migration/catalog generation and Stage 1–48 application) completed SUCCESS. Step 13 (compile Terra, standalone Core and PNX-Terra adapter) ended CANCELLED. Steps 14–17 were SKIPPED. This is the second observed cancellation of the integration compile step; it is not evidence of a source compile failure or a successful integration build.
+- **Diagnostics availability:** fetching the job log returned GitHub storage `404 BlobNotFound`; no compiler output or root cause can be inferred from this attempt. The job summary likewise exposes only the cancelled step conclusion.
+- **Core CI separation:** LOG-0142 independently records a successful current-source Core overlay build and 42 passing regression groups. That result does not establish Terra/adapter integration.
+- **Pre-retry conclusion:** no source defect is demonstrated by this cancellation. Do not edit production code based on this evidence. Retry the integration job and capture its logs while running/completing; if it is cancelled again, investigate workflow orchestration/cancellation configuration before treating it as a build issue.
+- **Статус:** full Terra/Core/adapter integration remains NOT VERIFIED; Stage 1.3 remains IN PROGRESS.
