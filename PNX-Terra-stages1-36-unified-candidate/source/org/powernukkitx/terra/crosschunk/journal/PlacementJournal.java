@@ -1644,6 +1644,32 @@ public final class PlacementJournal implements AutoCloseable {
         if (poisoned) throw new IOException("Placement journal is poisoned after a failed append rollback: " + path);
     }
 
+    /**
+     * Returns a fresh process-wide summary of retained torn-tail evidence.
+     * This performs a complete journal-root inventory scan and must only be used by
+     * diagnostics/management code, never by chunk-generation hot paths.
+     */
+    public TornTailEvidenceSummary tornTailEvidenceSummary() throws IOException {
+        JournalCommittedDiskUsage.TornTailEvidenceSummary summary =
+                JournalCommittedDiskUsage.tornTailEvidenceSummary();
+        return new TornTailEvidenceSummary(summary.fileCount(), summary.totalBytes(),
+                summary.oldestModifiedEpochMillis());
+    }
+
+    public record TornTailEvidenceSummary(long fileCount, long totalBytes,
+                                          long oldestModifiedEpochMillis) {
+        public long oldestAgeMillis() {
+            if (fileCount == 0L) return 0L;
+            long now = System.currentTimeMillis();
+            if (oldestModifiedEpochMillis >= now) return 0L;
+            try {
+                return Math.subtractExact(now, oldestModifiedEpochMillis);
+            } catch (ArithmeticException overflow) {
+                return Long.MAX_VALUE;
+            }
+        }
+    }
+
     public JournalStats stats() throws IOException {
         lock.lock();
         try {
