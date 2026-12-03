@@ -1092,3 +1092,13 @@
 - **Explicit exclusions:** this still does not establish committed journal ceiling J or startup reconciliation of existing WAL/checkpoint/index/spool/evidence files; no cross-process coordination or weighted heap admission.
 - **Evidence boundary:** source inspection only. No tests/build/server/runtime/disk-full fault injection executed.
 - **Status:** Stage 1.3 IN PROGRESS; slice 1.3-G pre-change audit recorded, implementation not started.
+
+### 2026-12-03 — LOG-0076 — Retained disk reservations can be released after verified deletion
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-G).
+- **Тип:** SOURCE-FIX | LEAKED-RESERVATION-LIFECYCLE | POST-CHANGE-VERIFICATION.
+- **Pre-change record:** LOG-0075.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalDiskBudget.java`.
+- **Изменения:** separated a retained reservation from a permanently closed lease. `retain()` now marks the allocation as charged; ordinary `close()` does not release a retained allocation; `releaseRetained()` releases it only when the owner has verified deletion. Existing WAL/maintenance/shard failure paths continue to retain capacity if cleanup is uncertain.
+- **Post-change verification:** active branch HEAD `57ea343acf5d04f6d77118635c9015684c8d983f`; source refetched, blob SHA `42c988f5a44fd78c486c09ba18aa81b2ada3ac94`. Verified retained state, close-without-release semantics and explicit release path. Source commit: `57ea343acf5d04f6d77118635c9015684c8d983f`.
+- **Boundary:** spool has not yet been wired to this lifecycle. No tests/build/runtime executed.
+- **Status:** slice 1.3-G IN PROGRESS; retained reservation lifecycle IMPLEMENTED + SOURCE-VERIFIED.
