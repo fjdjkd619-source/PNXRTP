@@ -2236,3 +2236,14 @@
 - **Bounded correction:** add `JournalFileSystem.java` to the canonical install loop and add a matching `cmp` check. Keep `37-42-wal-hardening.patch` unchanged. Then rerun the integration workflow to verify the generated adapter source tree receives the helper and all affected classes compile.
 - **Verification boundary:** script audit only; no file changed in this entry; no CI result claimed; no runtime action.
 - **Статус:** exact source-overlay omission identified; script correction NOT STARTED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0169 — Stage 1–48 adapter overlay now installs and compares JournalFileSystem
+- **UTC timestamp:** 2026-12-03T15:59:52.507Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (integration source-overlay correction + source verification).
+- **Pre-change root-cause audit:** LOG-0167 and LOG-0168.
+- **Changed file:** `PNX-Terra-stages1-36-unified-candidate/apply-stages1-48.sh`; commit `cff8e0fbbf5e27e78a1c0c9296d30a7d3347f889`; verified blob `56cc3a63bfdff5fc5d22f5b1b1cc5be73045564e`.
+- **Change:** added `JournalFileSystem.java` to the canonical journal source install allowlist and added an explicit `cmp` check against the adapter checkout. The historical `37-42-wal-hardening.patch` was not modified.
+- **Post-change verification:** re-fetched the script from the active branch; confirmed the install loop includes `JournalFileSystem.java` and the matching adapter `cmp` is present. No other allowlist entries were removed or reordered.
+- **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; the integration workflow rerun is pending. No full integration BUILD PASSED claim yet; no live server/runtime action.
+- **Статус:** patch/source propagation correction IMPLEMENTED + SOURCE-VERIFIED; integration CI pending; Stage 1.3 remains IN PROGRESS.
