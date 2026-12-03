@@ -1277,3 +1277,44 @@ A standalone `writeCheckpoint(destination)` streams the retained history but exp
 `PlacementJournalCompactionTest` sets the private retained-event limit through reflection, fills the history spool with repeated `ChunkApplied` identities, advances the sequence, and verifies that the next append compacts to the latest applied digest plus the new anchor event; it then reopens the journal and checks recovery. `PlacementJournalRetentionLimitTest` checks selected identity and target-count boundaries. `PlacementJournalEncodingLimitTest` checks bounded encoding behavior. These are source-level test cases only; no test execution is claimed here.
 
 **Conclusion:** the single-world journal is not an unlimited event accumulator under its normal append API. It has a 450,000-event fail-closed admission threshold with automatic compaction and per-category state limits. However, it has no explicit per-WAL byte budget or physical disk reservation; compaction scratch peak and cross-world aggregate usage remain unbounded by a global coordinator. Therefore this finding narrows the WAL-growth risk but does not close the global disk-capacity issue from Sections 35–36.
+
+
+## 38. Derived single-world WAL byte ceiling from append invariants
+
+### 38.1 Exact frame accounting
+
+The WAL frame layout is fixed: 8-byte header (magic + payload length), encoded event payload, and 4-byte CRC32C trailer. Thus each complete frame consumes `payloadBytes + 12` bytes.
+
+The public append API constrains the four event forms more tightly than the generic 64-MiB frame ceiling:
+- **PlacementCommitted:** payloads are individually capped by `MAX_FRAME = 64 MiB`, and the aggregate retained placement payload counter is capped at 64 MiB across at most 25,000 placements. Add at most 12 frame-overhead bytes per placement.
+- **AnchorStarted / AnchorCompleted:** version/type/sequence (10 bytes), a 4-byte string length, at most 256 UTF-8 bytes for world key, and two 4-byte coordinates: maximum payload 278 bytes, maximum frame 290 bytes.
+- **ChunkApplied:** same identity/coordinate fields plus a 4-byte digest length and exactly 64 lowercase hexadecimal digest bytes, validated by the public append API: maximum payload 346 bytes, maximum frame 358 bytes.
+- **Event count:** before each append, `ensureEventCapacity()` attempts compaction at 450,000 retained events; if compaction does not reduce the count below the limit, append is rejected. Therefore a healthy journal cannot append an event beyond the 450,000-event retained-history ceiling.
+
+### 38.2 Conservative source-derived pre-compaction WAL estimate
+
+Using the independently enforced category maxima and deliberately conservative event allocation:
+- placement payload aggregate: 64 MiB, plus `25,000 × 12` frame overhead;
+- started + completed anchor event records: at most `200,000 × 290` bytes (100,000 per category);
+- remaining event slots allocated to ChunkApplied: at most `225,000 × 358` bytes (450,000 total events minus 25,000 placement and 200,000 anchor records).
+
+This yields a conservative normal-append pre-compaction WAL upper estimate of **205,958,864 bytes (about 196.42 MiB)** for one journal. It is an arithmetic bound derived from source-level admission invariants, not a measured runtime size or an implemented byte quota. The estimate intentionally over-allocates the possible event mix; some category maxima cannot necessarily be reached simultaneously because they share identity state.
+
+This tightens the earlier generic `450,000 × 64 MiB` theoretical multiplication: the public event encoders and category counters prevent every event from being a 64-MiB placement frame. It also means the normal append path has an indirect source-derived bound on one WAL's event data even though it has no explicit WAL-byte admission check.
+
+### 38.3 What the estimate does not bound
+
+The ~196.42-MiB estimate is only the complete WAL data file for one healthy journal before compaction. It does **not** include:
+- an incomplete/torn final frame and its separately preserved evidence copy (up to approximately one maximum frame);
+- checkpoint payload and publication temporaries (Section 29);
+- source history spool, deduplicated spool, identity/sequence sort runs, merge intermediates and output spool (Sections 35 and 37);
+- sharded indexes, their temporary publication files, filesystem allocation/metadata, or failed-cleanup residue;
+- other worlds sharing the same physical FileStore, other processes, filesystem quotas, or container overlay limits.
+
+A crash after durable marker publication but before WAL truncation can leave the old bounded WAL alongside the new checkpoint and marker. Startup recognizes the marker/checkpoint watermark pair and completes truncation; until then both files consume disk. A failure before marker publication leaves the old WAL authoritative and compaction fails closed. A failure after marker/rotation uncertainty poisons the journal; it does not authorize further appends.
+
+### 38.4 Policy consequence
+
+The design must not describe single-world WAL growth as unbounded under the normal append API. The more accurate unresolved risk is **aggregate storage admission and temporary peak capacity**: the per-journal WAL has a conservative source-derived ceiling, but the code has no global FileStore-aware reservation spanning WAL, checkpoint publication, compaction scratch, index replacement, torn-tail evidence and multiple worlds. A global coordinator remains necessary to guarantee safe concurrent operation and recovery headroom.
+
+**Evidence scope:** `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d`; `JournalEvent.java` blob `dbd38d8ba1064d953821b01d92fda722f0a93203`; `JournalCheckpoint.java` blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`; `JournalEventSpool.java` blob `b6ac039f084c1854dd48a3b23d188b1e9142f780`; source-level append/recovery and frame accounting. No tests or runtime measurements were performed for this derivation.
