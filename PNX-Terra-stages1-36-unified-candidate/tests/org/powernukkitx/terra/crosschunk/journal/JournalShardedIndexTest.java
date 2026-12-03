@@ -142,6 +142,7 @@ public final class JournalShardedIndexTest {
             index.put("placements", key, original);
             Path shard = index.shardPathForTest("placements", key);
             long originalSize = Files.size(shard);
+            byte[] originalFile = Files.readAllBytes(shard);
 
             java.lang.reflect.Field totalBytes = JournalShardedIndex.class.getDeclaredField("totalBytes");
             totalBytes.setAccessible(true);
@@ -150,8 +151,8 @@ public final class JournalShardedIndexTest {
             expectIOException(() -> index.put("placements", key, original));
             require(Files.size(shard) == originalSize,
                     "replacement peak rejection changed the existing shard");
-            require(java.util.Arrays.equals(Files.readAllBytes(shard), Files.readAllBytes(shard)),
-                    "existing shard could not be read after peak quota rejection");
+            require(java.util.Arrays.equals(Files.readAllBytes(shard), originalFile),
+                    "replacement peak rejection changed the existing shard bytes");
             try (var paths = Files.walk(directory)) {
                 require(paths.noneMatch(path -> path.getFileName().toString().endsWith(".tmp")),
                         "peak quota rejection left a temporary publication file");
