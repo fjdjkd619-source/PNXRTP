@@ -1521,3 +1521,12 @@
   - `Standalone Core + Terra integration build`, run `47097775373`, status `pending`.
 - **Статус доказательств:** these runs include the accumulated source and test commits through failed-open cleanup. No conclusion is available yet; do not mark BUILD PASSED or TESTS PASSED until the runs finish and their job logs are inspected.
 - **Следующий шаг:** inspect each run's final conclusion and logs; repair failures on the same active branch and allow the push-triggered CI to rerun.
+
+
+### 2026-12-03 — LOG-0113 — CI compile failure identified: missing NIO tree-walk imports
+- **Стадия / мини-стадия:** 1 / 1.3 (integration verification repair).
+- **Тип:** CI-FAILURE-AUDIT | COMPILE-ERROR-ROOT-CAUSE.
+- **Run inspected:** `PNX Core overlay CI v2`, run `47097775432`, job `144223220312`, for commit `9c6680a2ff874feaa51f3b9b0f5e3d18e485a934`; conclusion `failure` during platform-neutral regression-suite compilation.
+- **Root cause:** all reported compiler errors point to `JournalShardedIndex.java` and stem from missing imports for `FileVisitResult`, `SimpleFileVisitor`, and `BasicFileAttributes` (plus dependent override/symbol errors). The equivalent `PlacementJournal.java` imports are present. No independent Java type or logic error is visible in the captured compiler diagnostics.
+- **Required repair:** add explicit `java.nio.file.FileVisitResult`, `java.nio.file.SimpleFileVisitor`, and `java.nio.file.attribute.BasicFileAttributes` imports to `JournalShardedIndex.java`, then rely on push-triggered CI to recompile and run the regression suites. Do not mark the test suite as passed based on source inspection.
+- **Статус:** BUILD/TEST verification failed at compile stage; root cause isolated; repair pending.
