@@ -746,3 +746,12 @@
 - **Итог мини-прохода:** CI/test evidence audit завершён. LOG-0042 записан до изменения отчёта; LOG-0043 фиксирует выводы, документ, проверку и границы доказательств. Закрыт только этот мини-проход, НЕ вся мини-стадия 1.2.
 - **Оставшиеся блокеры 1.2:** требуется успешный завершённый integration build на финальном exact HEAD; явное выполнение полного WAL test suite с устранением/обоснованием исключённых runtime и PNX integration tests; global disk/memory admission ещё не реализован и не проверен; filesystem quotas, heap/native/cgroup limits и multi-world peaks не измерены; fault tests для disk-full, cleanup failures, alias paths, concurrent worlds отсутствуют; runtime verification не проводилась.
 - **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED. Не присваивать BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
+
+
+### 2026-12-03 — LOG-0044 — WAL growth and retention path audit (pre-change record)
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** PRE-CHANGE-AUDIT | WAL-GROWTH | RETENTION-BOUNDARY.
+- **Проверка перед записью:** active branch `pnx-terra-standalone-integration`, HEAD `eeef0ac354d09944d858749a66776f411651a537`. Сверены ledger/report SHA и актуальный tree. Выбраны точные source/test blobs: `PlacementJournal` `4f515a66a63ef7eb93ed038491ed271472614b2d`; `JournalEvent` `dbd38d8ba1064d953821b01d92fda722f0a93203`; `JournalEventSpool` `b6ac039f084c1854dd48a3b23d188b1e9142f780`; `JournalEventExternalCompactor` `28469c8ac13b7c0f33bbc07a54d6ec83a7a9b956`; `JournalCheckpoint` `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`; `JournalCompactionMarker` `bf1c92593e4ab9516eaa9dc5e5f9ab66f7ce1fac`; retention/encoding/compaction tests enumerated.
+- **План:** проследить от публичного append до WAL write, определить реальные byte/count/event limits, checkpoint/compaction triggers, что ограничено только счётчиком/размером одной записи, и может ли один world бесконечно накапливать WAL/retained events при отсутствии успешной компактации.
+- **Ограничение:** только аудит и документация; не менять production Java, не запускать сборки/тесты/сервер и не объявлять runtime-поведение проверенным без выполнения.
+- **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED.
