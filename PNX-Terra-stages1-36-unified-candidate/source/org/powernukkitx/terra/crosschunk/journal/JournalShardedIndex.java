@@ -294,6 +294,7 @@ final class JournalShardedIndex implements AutoCloseable {
         JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserve(parent, newSize);
         Path temporary = null;
         boolean published = false;
+        Throwable primaryFailure = null;
         try {
             temporary = Files.createTempFile(parent, destination.getFileName().toString(), ".tmp");
             try (FileChannel output = FileChannel.open(temporary,
@@ -325,16 +326,30 @@ final class JournalShardedIndex implements AutoCloseable {
             published = true;
             totalBytes += newSize - oldSize;
             forceDirectory(parent);
+        } catch (IOException | RuntimeException | Error failure) {
+            primaryFailure = failure;
+            throw failure;
         } finally {
-            if (!published && temporary != null) {
-                try {
-                    Files.deleteIfExists(temporary);
-                } catch (IOException | RuntimeException | Error cleanupFailure) {
-                    diskReservation.retain();
-                    throw cleanupFailure;
-                }
+            try {
+                if (!published && temporary != null)
+                    deleteTemporaryFileOrRetain(temporary, diskReservation, primaryFailure);
+            } finally {
+                diskReservation.close();
             }
-            diskReservation.close();
+        }
+    }
+
+    /** Deletes an unpublished shard temp and retains its reservation if absence is uncertain. */
+    static void deleteTemporaryFileOrRetain(Path temporary, JournalDiskBudget.Lease reservation,
+                                            Throwable primaryFailure) throws IOException {
+        try {
+            Files.deleteIfExists(temporary);
+            if (!Files.notExists(temporary, LinkOption.NOFOLLOW_LINKS))
+                throw new IOException("Could not verify deletion of journal shard temp: " + temporary);
+        } catch (IOException | RuntimeException | Error cleanupFailure) {
+            reservation.retain();
+            if (primaryFailure != null) primaryFailure.addSuppressed(cleanupFailure);
+            else throw cleanupFailure;
         }
     }
 
