@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BUILD="\${BUILD_DIR:-$ROOT/validation/build}"
+BUILD="${BUILD_DIR:-$ROOT/validation/build}"
 rm -rf "$BUILD"
 mkdir -p "$BUILD"
 mapfile -t SOURCES < <(find "$ROOT/source" "$ROOT/tests" -name '*.java' \
@@ -31,7 +31,7 @@ mapfile -t SOURCES < <(find "$ROOT/source" "$ROOT/tests" -name '*.java' \
   | grep -v '/terra/PNXPlatform.java$' \
   | grep -v '/terra/PNXAdapter.java$' \
   | grep -v '/terra/TerraPlugin.java$')
-javac --release 21 -Xlint:all -Werror -d "$BUILD" "\${SOURCES[@]}"
+javac --release 21 -Xlint:all -Werror -d "$BUILD" "${SOURCES[@]}"
 for test in $(find "$ROOT/tests" -name '*Test.java' | sort); do
   [[ "$test" == *"/level/LevelLifecycleHooksTest.java" || "$test" == *"/runtime/PnxGenerationJournalRuntimeLifecycleTest.java" ]] && continue
   package="$(sed -n 's/^package \(.*\);/\1/p' "$test" | head -n 1)"
