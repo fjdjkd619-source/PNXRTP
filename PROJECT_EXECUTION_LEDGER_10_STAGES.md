@@ -1591,3 +1591,14 @@
 - **Scope for repair:** add `JournalDiskBudget.java` to the same canonical journal overlay loop and add an explicit source/target `cmp` check, keeping the pinned adapter and production quota implementation unchanged. Re-run the integration workflow on the repaired HEAD.
 - **Additional CI evidence for candidate `f60cc20e...`:** `PNX Core overlay CI v2` run `47098757196` completed successfully, including platform-neutral regression suites; `Standalone Core overlay compile` run `47098757251` completed successfully. These do not override the failed full integration compile.
 - **Status:** integration compile FAILED; root cause isolated; overlay repair pending. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0120 — JournalDiskBudget added to the canonical standalone adapter overlay
+- **Стадия / мини-стадия:** 1 / 1.3 (integration verification repair).
+- **Тип:** SOURCE-FIX | BUILD-OVERLAY-DEPENDENCY | POST-CHANGE-SOURCE-VERIFICATION.
+- **Pre-change audit:** LOG-0119.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/apply-stages1-48.sh`.
+- **Изменение:** added `JournalDiskBudget.java` to the canonical journal source overlay loop alongside `JournalEventSpool.java`, `JournalShardedIndex.java`, and `JournalEventExternalCompactor.java`; added an explicit `cmp` check between candidate and adapter copies. No production quota code, pinned adapter source, or imports were changed.
+- **Post-change source verification:** commit `457ab45e8ae69ad9241ba8d6d7168066965b5ae8`; branch HEAD re-read at the same SHA; script blob `811aae719673c97b73c4ec71ee85813ba3ccd241`. Re-fetched script and confirmed both the overlay loop and the exact source/target comparison include `JournalDiskBudget.java`.
+- **CI triggered on repaired HEAD:** PNX Core overlay CI v2 run `47099835949`; Standalone Core + Terra integration build run `47099835900`; Standalone Core overlay compile run `47099835830`. All were queued at the time of this record; no pass claim is made.
+- **Статус:** source fix IMPLEMENTED + SOURCE-VERIFIED; integration build verification pending. Stage 1.3 remains IN PROGRESS; mini-slice remains open until the repaired integration workflow completes and its logs are checked.
