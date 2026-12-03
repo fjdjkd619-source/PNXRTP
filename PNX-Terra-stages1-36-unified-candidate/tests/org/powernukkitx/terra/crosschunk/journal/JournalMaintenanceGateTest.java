@@ -16,8 +16,13 @@ public final class JournalMaintenanceGateTest {
         serializesConcurrentMaintenanceAcrossThreads();
         interruptedWaiterFailsClosedAndRestoresInterrupt();
         nestedAdmissionNeverWaitsForAnotherMaintenanceOwner();
-        checkpointPublicationWaitsForGlobalMaintenanceAdmission();
-        startupRecoveryWaitsForGlobalMaintenanceAdmission();
+        Path sharedRoot = Files.createTempDirectory("journal-maintenance-gate-test");
+        try {
+            checkpointPublicationWaitsForGlobalMaintenanceAdmission(sharedRoot);
+            startupRecoveryWaitsForGlobalMaintenanceAdmission(sharedRoot);
+        } finally {
+            deleteTree(sharedRoot);
+        }
         System.out.println("JournalMaintenanceGateTest: PASS");
     }
 
@@ -94,9 +99,9 @@ public final class JournalMaintenanceGateTest {
     }
 
 
-    private static void checkpointPublicationWaitsForGlobalMaintenanceAdmission() throws Exception {
-        Path directory = Files.createTempDirectory("journal-checkpoint-gate-test");
-        PlacementJournal journal = new PlacementJournal(directory.resolve("world.wal"));
+    private static void checkpointPublicationWaitsForGlobalMaintenanceAdmission(Path directory)
+            throws Exception {
+        PlacementJournal journal = new PlacementJournal(directory.resolve("checkpoint-world.wal"));
         JournalMaintenanceGate.Lease held = JournalMaintenanceGate.acquire();
         CountDownLatch attempting = new CountDownLatch(1);
         CountDownLatch completed = new CountDownLatch(1);
@@ -119,16 +124,15 @@ public final class JournalMaintenanceGateTest {
             held.close();
             writer.join(5_000);
             journal.close();
-            deleteTree(directory);
         }
         require(!writer.isAlive(), "checkpoint writer did not terminate");
         require(completed.getCount() == 0, "checkpoint writer did not proceed after gate release");
         if (failure.get() != null) throw new AssertionError("checkpoint writer failed", failure.get());
     }
 
-    private static void startupRecoveryWaitsForGlobalMaintenanceAdmission() throws Exception {
-        Path directory = Files.createTempDirectory("journal-recovery-gate-test");
-        Path wal = directory.resolve("world.wal");
+    private static void startupRecoveryWaitsForGlobalMaintenanceAdmission(Path directory)
+            throws Exception {
+        Path wal = directory.resolve("recovery-world.wal");
         PlacementJournal initial = new PlacementJournal(wal);
         initial.close();
 
@@ -158,7 +162,6 @@ public final class JournalMaintenanceGateTest {
         } finally {
             held.close();
             opener.join(5_000);
-            deleteTree(directory);
         }
         require(!opener.isAlive(), "journal opener did not terminate");
         require(completed.getCount() == 0, "journal recovery did not proceed after gate release");
