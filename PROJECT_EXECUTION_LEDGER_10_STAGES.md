@@ -2361,3 +2361,13 @@
 - **Post-change source verification:** re-fetched all four changed files; confirmed streaming digest, weighted reservation, finalizer use, absence of the materializing call in finalizer, and equivalence/empty-target assertions in the new test.
 - **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; CI pending. This removes one confirmed production materialization, but does not certify target-JDK heap weights. No runtime server action.
 - **Статус:** production target-digest hot path is streaming; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0178 — Adapter source confirms one shared journal root for world/dimension WALs
+- **UTC timestamp:** 2026-12-03T17:24:15.571Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (cross-world inventory scope audit).
+- **Verified source:** `TerraGenerator.java`, blob `cd1fa9ae2ddf34a797c68d8a86c21553868739a0`; `PnxGenerationJournalRuntime.java`, blob `15070c978e087cfbd54812c9fce787f1cf1c6daf`.
+- **Finding:** TerraGenerator resolves `cross-chunk-journal-dir` from options with the common default `plugins/PNX-Terra/journal` and passes that directory to `PnxGenerationJournalRuntime.open`. The runtime derives a distinct WAL filename from the world name, seed and dimension ID, but places every WAL beneath the supplied common directory. Therefore the new canonical-root inventory sees unopened world/dimension WALs as long as all generator instances use the same configured directory. The source also refuses one TerraGenerator instance being reused for a different world key.
+- **Fail-closed enforcement:** `JournalCommittedDiskUsage.registerRoot` canonicalizes the first root and rejects a second distinct root. If generator options accidentally diverge across worlds/dimensions, committed admission fails closed instead of silently omitting those journals.
+- **Verification boundary:** source-path audit only; configuration values on the live server and runtime multi-world behavior are not tested before Stage 10. No runtime claim.
+- **Статус:** shared-root source wiring SOURCE-VERIFIED; runtime configuration remains Stage 10 acceptance; Stage 1.3 remains IN PROGRESS.
