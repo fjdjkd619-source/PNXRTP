@@ -27,7 +27,11 @@ public final class JournalShardedIndexStartupSafetyTest {
             return;
         }
 
-        IOException failure = expectIOException(() -> new JournalShardedIndex(root));
+        IOException failure = expectIOException(() -> {
+            try (JournalShardedIndex index = new JournalShardedIndex(root)) {
+                require(index != null, "unexpectedly opened index with a symlink");
+            }
+        });
         require(isOwnedTreeRejection(failure),
                 "index constructor failed for a reason other than rejecting the symlink");
         require(Files.exists(abandoned),
