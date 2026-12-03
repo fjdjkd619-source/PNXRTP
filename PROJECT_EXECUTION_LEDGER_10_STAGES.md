@@ -1704,3 +1704,15 @@
 - **Post-change source verification:** re-fetched both files from the active branch; confirmed the three test seams are package-private, the new test is called from `main()`, it invokes the production merge method, and it asserts that both source runs remain and no third merge file exists.
 - **Verification boundary:** test has been added and source-refetched but has **not yet been executed**. No BUILD PASSED / TESTS PASSED claim is made for this commit. Push-triggered CI must be inspected.
 - **Статус:** merge admission regression IMPLEMENTED + SOURCE-VERIFIED; slice 1.3-V remains IN PROGRESS pending execution in CI. Stage 1.3 remains IN PROGRESS.
+
+
+
+### 2026-12-03 — LOG-0129 — Pre-change audit: merge-admission test fails strict compilation on unused lease
+- **Стадия / мини-стадия:** 1 / 1.3 (CI repair for slice 1.3-V).
+- **Тип:** CI-FAILURE-AUDIT | TEST-COMPILER-WARNING | PRE-CHANGE-RECORD.
+- **Проверенный HEAD:** `3d436b9bad5984e41ee07eb41b6473af29623359` on `pnx-terra-standalone-integration`; re-fetched test blob `2249a87a33fca150ad7e7574250667d4b58e20c8`.
+- **CI evidence:** PNX Core overlay CI v2 run `47104283773`, job `144245810426`, failed while compiling the platform-neutral regression suite. Exact diagnostic at `JournalEventExternalCompactorDiskAdmissionTest.java:78`: `[try] auto-closeable resource saturating is never referenced in body of corresponding try statement`; compiler then reports `warnings found and -Werror specified`. This is a test-source lint failure, not a production merge algorithm failure.
+- **Secondary test-boundary issue found during the same line review:** the low-capacity fallback currently expects a one-byte reservation to fail whenever `available <= 2`; at exactly one or two admissible bytes, a one-byte reservation may legally succeed. The fallback should instead invoke the merge path directly: its two valid source runs require an output reservation larger than the remaining capacity, so the merge admission must fail without creating output.
+- **Planned minimal repair:** reference the acquired lease in a meaningful assertion that verifies the reservation is charged; make the low-capacity fallback exercise the actual merge reservation; factor the source-run-preservation/no-output assertion so both normal and fallback branches verify the same invariant. No production policy or reservation arithmetic changes.
+- **Integration boundary:** standalone Core overlay compile run `47104283896` completed SUCCESS with `BUILD SUCCESSFUL`. Full Core + Terra integration run `47104283733` was still running at this audit checkpoint; it does not compile/run this platform-neutral test suite.
+- **Pre-change status:** compiler failure and test fallback defect confirmed; no repair made yet. Stage 1.3 remains IN PROGRESS.
