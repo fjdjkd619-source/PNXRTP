@@ -1510,3 +1510,14 @@
 - **Итог slice 1.3-U:** constructor no longer leaks the WAL lock/channel when initialization fails with an Error, and one resource cleanup failure cannot prevent later cleanup attempts. Status: IMPLEMENTED + SOURCE-VERIFIED; mini-slice CLOSED.
 - **Ограничения:** regression source not executed. No Java compilation, core tests, full build, runtime, real OutOfMemoryError, or Windows filesystem behavior tested. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED remain unassigned. The deterministic test uses POSIX unlink semantics and is intended for the Linux server/CI environment.
 - **Следующий шаг:** run a focused core test suite on the accumulated 1.3 changes and repair any compile/test regressions before further source work.
+
+
+### 2026-12-03 — LOG-0112 — Automatic CI verification triggered for accumulated Stage 1.3 changes
+- **Стадия / мини-стадия:** 1 / 1.3 (integration verification checkpoint after slices J–U).
+- **Тип:** CI-TRIGGERED | BUILD-AND-TEST-VERIFICATION-PENDING.
+- **Проверка:** push-triggered GitHub Actions runs were discovered for branch HEAD `9c6680a2ff874feaa51f3b9b0f5e3d18e485a934`:
+  - `Standalone Core overlay compile`, run `47097775398`, status `pending`.
+  - `PNX Core overlay CI v2`, run `47097775432`, status `in_progress`.
+  - `Standalone Core + Terra integration build`, run `47097775373`, status `pending`.
+- **Статус доказательств:** these runs include the accumulated source and test commits through failed-open cleanup. No conclusion is available yet; do not mark BUILD PASSED or TESTS PASSED until the runs finish and their job logs are inspected.
+- **Следующий шаг:** inspect each run's final conclusion and logs; repair failures on the same active branch and allow the push-triggered CI to rerun.
