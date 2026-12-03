@@ -247,6 +247,20 @@
 - **Проверка:** добавить отдельный regression test на non-blocking admission и проверить оба пути source-level. Никаких build/test execution claims.
 - **Статус:** slice 1.3-C остаётся IN PROGRESS до коррекции и финальной проверки.
  
+### 2026-12-03 — LOG-0060 — Process-wide compaction gate implemented; slice 1.3-C closed
+- **Стадия / мини-стадия:** 1 / 1.3 (slice 1.3-C).
+- **Тип:** SOURCE-FIX | CROSS-WORLD-MAINTENANCE-ADMISSION | REGRESSION-SOURCE | POST-CHANGE-VERIFICATION.
+- **Pre-change record:** LOG-0058; lock-order correction pre-change record LOG-0059. Branch HEAD перед исправлением lock order `d452c421275f86b229d6a37ac1b91d1aba27eec8`.
+- **Изменённые пути:**
+  - `source/org/powernukkitx/terra/crosschunk/journal/JournalMaintenanceGate.java` — новый process-wide fair `ReentrantLock`, interruptible blocking admission, interrupt restoration и non-blocking `tryAcquire()`.
+  - `source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java` — `compact()` получает maintenance lease до instance lock при direct invocation; lease гарантированно освобождается в finally. Если вызов происходит reentrantly при уже удерживаемом journal lock (append capacity path), используется non-blocking admission; при занятом gate compaction завершается IOException до создания scratch spool.
+  - `tests/org/powernukkitx/terra/crosschunk/journal/JournalMaintenanceGateTest.java` — тесты сериализации двух потоков, interrupted waiter и non-blocking nested admission.
+- **Обнаруженный и исправленный риск:** первоначальная реализация gate создавала lock-order inversion, потому что `ensureEventCapacity()` вызывает `compact()` при уже удерживаемом per-journal lock. LOG-0059 фиксирует аудит; текущая реализация не ожидает global gate при удерживаемом world lock и fail-closed откладывает compaction, устраняя описанный deadlock cycle.
+- **Проверка после изменения:** branch HEAD до Ledger close `5269ce252e056735f6701c4b83bc3ff22175ccd6`; source/test files refetched. Подтверждены fair gate, interrupt restoration, tryAcquire, lock-aware admission, отказ до scratch creation, release в finally, все три regression methods. `validation/run-core-tests.sh` source-reviewed: он компилирует все Java-файлы source/tests и запускает все `*Test.java`, следовательно новый test автоматически входит в generic runner.
+- **Результат:** slice 1.3-C закрыт на уровне IMPLEMENTED + source-refetch verification. В одном JVM compaction pipelines всех открытых journal instances сериализуются; direct callers могут ждать с interruptible lock, nested append-triggered compaction fail-closed отклоняется без ожидания.
+- **Ограничения:** gate JVM-local и охватывает только `PlacementJournal.compact()`; он не является FileStore-aware disk budget, не ограничивает direct `writeCheckpoint()`, recovery на открытии, torn-tail evidence, другие процессы или независимые scratch writers. Не резервирует байты и не измеряет heap. Для этих целей нужны следующие slices 1.3.
+- **Статус проверки:** тесты добавлены, но не запускались; BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED не заявляются. Mini-stage 1.3 остаётся IN PROGRESS.
+ 
 ### 2026-12-03 — LOG-0052 — Stage 1.3 stabilization start (pre-change record)
 - **Стадия / мини-стадия:** 1 / 1.3.
 - **Тип:** PRE-CHANGE-AUDIT | SOURCE-BASELINE | STABILIZATION-PLAN.
