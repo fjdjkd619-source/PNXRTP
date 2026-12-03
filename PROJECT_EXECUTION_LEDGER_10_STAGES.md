@@ -971,3 +971,13 @@
 - **Lock-order review:** gate order is `JournalShardGate -> JournalShardedIndex.instanceLock`; the gate is independent of `JournalMaintenanceGate`. Existing `PlacementJournal` callers may already hold their journal lock, but shard-gate owners never acquire another journal's lock through the audited index methods; callback paths must be checked to avoid cross-index lock cycles.
 - **Evidence boundary:** source inspection only. No tests/build/server/runtime/fault-injection executed. Do not assign BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
 - **Status:** Stage 1.3 IN PROGRESS; slice 1.3-E pre-change audit recorded, implementation not started.
+
+### 2026-12-03 — LOG-0065 — Process-wide shard admission gate introduced
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-E).
+- **Тип:** SOURCE-FIX | PROCESS-WIDE-SHARD-ADMISSION | POST-CHANGE-VERIFICATION.
+- **Pre-change record:** LOG-0064. Source commit based on HEAD `277873a48f66a82b62ac47ec1476cce868fecdbf`.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardGate.java` (new).
+- **Изменения:** added a distinct fair JVM-local `ReentrantLock` gate with interruptible acquisition, IOException on interruption, restored interrupt flag, and idempotent AutoCloseable lease. The class explicitly documents separation from `JournalMaintenanceGate` because index operations may be called while a journal lock is already held.
+- **Post-change verification:** active branch HEAD `2caaecc0009b215edf1b9b0fda4c23c3e29d06c9`; new source refetched, blob SHA `a674de476492a7e094a7bfcf8a4aa52d3778d288`. Verified fair lock, interruptible acquisition, interrupt restoration and lease release implementation. Source commit: `2caaecc0009b215edf1b9b0fda4c23c3e29d06c9`.
+- **Boundary:** gate class exists but is not yet wired into `JournalShardedIndex`; no behavior change is claimed until the next source update. No tests/build/server/runtime executed.
+- **Status:** slice 1.3-E IN PROGRESS; gate primitive IMPLEMENTED + SOURCE-VERIFIED, integration pending.
