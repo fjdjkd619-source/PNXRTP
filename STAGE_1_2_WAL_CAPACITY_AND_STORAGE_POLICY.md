@@ -921,3 +921,23 @@ The source audit and policy design portion of mini-stage 1.2 is complete for the
 The 1.5 GiB scratch reservation, 20% volume ratios and 320 MiB per-root index cap are provisional engineering policy values; they must be calibrated against target JVM/filesystem measurements before being treated as production limits. The user-provided 4 GiB RAM allocation is historical context; actual `-Xmx`, direct-memory cap and current container memory limit remain unknown. The 15 GB/100 GB disk envelope does not establish RAM capacity.
 
 **Current state:** Stage 1.2 IN PROGRESS (source audit/design substantially complete; measurement and executable acceptance blocked). Stage 1.3 NOT STARTED. No server launched. No claim of BUILD PASSED, TESTS PASSED or RUNTIME VERIFIED is made.
+
+
+## 28. Target-host facts supplied during resumed Stage 1.2 review (2026-12-03)
+
+The user supplied the following host information for capacity planning:
+
+- Java version reported by the user: **25**.
+- Disk capacity reported by the user: **100 GB total**, with **less than 500 MB used**.
+- `-Xmx`: unknown.
+- `MaxDirectMemorySize`: unknown.
+- Container/cgroup memory limit and current usage: unknown.
+- The user cannot run the requested diagnostic commands in the server container; no command output or machine-readable runtime evidence is available.
+
+### Interpretation boundary
+
+These are user-reported environment facts, not measurements independently collected from the live PNX process. The disk statement does not establish that the server container sees the same filesystem/mount, that the full nominal capacity is available to the process, or that there is no quota/reservation. It also does not measure free space at compaction time. Java 25 does not reveal the active process's `-Xmx`, direct-memory cap, cgroup limit, or native overhead.
+
+Accordingly, do not calculate or claim a safe heap size, memory envelope, global journal quota, or production scratch reservation from these facts alone. The provisional Section 25 policy remains a design proposal and must not be treated as an applied limit. Since the user cannot provide command output, the host-measurement items remain explicitly blocked; Stage 1.2 must not be falsely certified on that basis.
+
+No PNX server, heap profiler, disk-pressure test, or fault-injection process was launched as part of this review.
