@@ -366,12 +366,10 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     /**
-     * Captures a consistent, immutable checkpoint view under the journal lock.
-     * The returned watermark and event list always describe the same WAL prefix.
-     */
-    /**
-     * Compatibility/test snapshot materializer. Production recovery and compaction use the
-     * streaming JournalCheckpoint.readEach path instead.
+     * Compatibility/test snapshot materializer that captures a consistent, immutable
+     * checkpoint view under the journal lock. The returned watermark and event list always
+     * describe the same WAL prefix. Production recovery and compaction use the streaming
+     * JournalCheckpoint.readEach path instead.
      */
     public JournalCheckpoint.Snapshot checkpointSnapshot() throws IOException {
         lock.lock();
