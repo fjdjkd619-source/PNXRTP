@@ -12,6 +12,9 @@ import java.util.concurrent.Semaphore;
  */
 final class JournalMaintenanceGate {
     private static final long MAINTENANCE_RESERVATION_BYTES = 1536L * 1024L * 1024L;
+    // Source-derived compaction/recovery live-set envelope; exact target-JDK calibration is
+    // retained as a Stage 10 runtime acceptance item.
+    private static final long MAINTENANCE_HEAP_RESERVATION_BYTES = 1060L * 1024L * 1024L;
     private static final Semaphore GATE = new Semaphore(1, true);
     private static volatile Thread owner;
 
@@ -33,12 +36,17 @@ final class JournalMaintenanceGate {
             Thread.currentThread().interrupt();
             throw new IOException("Interrupted while waiting for journal maintenance admission", interrupted);
         }
+        JournalDiskBudget.Lease diskReservation = null;
+        JournalHeapBudget.Lease heapReservation = null;
         try {
             owner = Thread.currentThread();
-            JournalDiskBudget.Lease diskReservation = path == null
+            diskReservation = path == null
                     ? null : JournalDiskBudget.reserveMaintenance(path, MAINTENANCE_RESERVATION_BYTES);
-            return new Lease(diskReservation);
+            heapReservation = JournalHeapBudget.reserve(MAINTENANCE_HEAP_RESERVATION_BYTES);
+            return new Lease(diskReservation, heapReservation);
         } catch (IOException | RuntimeException | Error failure) {
+            if (heapReservation != null) heapReservation.close();
+            if (diskReservation != null) diskReservation.close();
             owner = null;
             GATE.release();
             throw failure;
@@ -64,12 +72,17 @@ final class JournalMaintenanceGate {
 
     private static Lease tryAcquireInternal(Path path) throws IOException {
         if (!GATE.tryAcquire()) return null;
+        JournalDiskBudget.Lease diskReservation = null;
+        JournalHeapBudget.Lease heapReservation = null;
         try {
             owner = Thread.currentThread();
-            JournalDiskBudget.Lease diskReservation = path == null
+            diskReservation = path == null
                     ? null : JournalDiskBudget.reserveMaintenance(path, MAINTENANCE_RESERVATION_BYTES);
-            return new Lease(diskReservation);
+            heapReservation = JournalHeapBudget.reserve(MAINTENANCE_HEAP_RESERVATION_BYTES);
+            return new Lease(diskReservation, heapReservation);
         } catch (IOException | RuntimeException | Error failure) {
+            if (heapReservation != null) heapReservation.close();
+            if (diskReservation != null) diskReservation.close();
             owner = null;
             GATE.release();
             throw failure;
@@ -78,10 +91,12 @@ final class JournalMaintenanceGate {
 
     static final class Lease implements AutoCloseable {
         private final JournalDiskBudget.Lease diskReservation;
+        private final JournalHeapBudget.Lease heapReservation;
         private boolean closed;
 
-        private Lease(JournalDiskBudget.Lease diskReservation) {
+        private Lease(JournalDiskBudget.Lease diskReservation, JournalHeapBudget.Lease heapReservation) {
             this.diskReservation = diskReservation;
+            this.heapReservation = heapReservation;
         }
 
         /** Retain the reserved bytes if a failed operation may have left unaccounted files. */
@@ -96,6 +111,7 @@ final class JournalMaintenanceGate {
                 throw new IllegalMonitorStateException("Journal maintenance lease must be closed by its owner");
             closed = true;
             try {
+                if (heapReservation != null) heapReservation.close();
                 if (diskReservation != null) diskReservation.close();
             } finally {
                 owner = null;
