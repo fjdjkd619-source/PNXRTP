@@ -71,28 +71,38 @@ public final class JournalEventExternalCompactorDiskAdmissionTest {
             long safetyReserve = Math.max(2L * GIB, store.getTotalSpace() / 5L);
             long available = store.getUsableSpace() - safetyReserve;
             if (available <= 2) {
-                expectIOException(() -> JournalDiskBudget.reserve(directory, 1));
+                expectIOException(() -> JournalEventExternalCompactor.mergeSortedRunGroup(
+                        List.of(first, second), scratch, order));
+                assertOnlySourceRunsRemain(scratch, first, second);
                 return;
             }
 
             try (JournalDiskBudget.Lease saturating =
                          JournalDiskBudget.reserve(directory, available - 1)) {
+                require(saturating != null
+                                && JournalDiskBudget.reservedBytesForTest(directory) >= available - 1,
+                        "merge admission reservation was not charged to the FileStore");
                 expectIOException(() -> JournalEventExternalCompactor.mergeSortedRunGroup(
                         List.of(first, second), scratch, order));
-                try (var files = Files.list(scratch)) {
-                    List<Path> remaining = files.toList();
-                    require(remaining.size() == 2,
-                            "merge output was created before FileStore admission succeeded");
-                    require(remaining.contains(first) && remaining.contains(second),
-                            "merge admission failure removed one or more source runs");
-                }
-                require(Files.exists(first) && Files.exists(second),
-                        "merge admission failure did not preserve source run files");
+                assertOnlySourceRunsRemain(scratch, first, second);
             }
         } finally {
             Files.deleteIfExists(first);
             Files.deleteIfExists(second);
         }
+    }
+
+    private static void assertOnlySourceRunsRemain(Path scratch, Path first, Path second)
+            throws IOException {
+        try (var files = Files.list(scratch)) {
+            List<Path> remaining = files.toList();
+            require(remaining.size() == 2,
+                    "merge output was created before FileStore admission succeeded");
+            require(remaining.contains(first) && remaining.contains(second),
+                    "merge admission failure removed one or more source runs");
+        }
+        require(Files.exists(first) && Files.exists(second),
+                "merge admission failure did not preserve source run files");
     }
 
     private static Path createRun(Path directory, JournalEvent event,
