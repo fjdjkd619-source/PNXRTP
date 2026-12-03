@@ -2527,3 +2527,14 @@
 - **Concurrent integration:** run `47164348952` / job `144460307027` was last observed compiling at step 13 after all setup, source application and catalog migration steps passed. Its final compile/package outcome remains pending.
 - **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; BUILD/TESTS for the corrected source are pending. No runtime server action.
 - **Статус:** dangling-Javadoc source defect corrected; fresh CI verification pending; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0193 — Fresh verification runs queued after checkpoint Javadoc correction
+- **UTC timestamp:** 2026-12-03T17:42:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (CI re-verification checkpoint after LOG-0192).
+- **Triggering source commit:** `d996bc062f900b4d062052cf3769f905abd7db53` (checkpointSnapshot Javadoc correction).
+- **Observed new workflows:** PNX Core overlay CI v2 run `47164914453`, job `144462232436`, status IN PROGRESS; Standalone Core overlay compile run `47164914276`, status IN PROGRESS; Standalone Core + Terra integration run `47164914475`, status PENDING with no job visible at the first query.
+- **Previous full integration run:** `47164348952`, job `144460307027`, remained IN PROGRESS at compile step 13 on the latest query. Steps 1–12 were SUCCESS; steps 14–17 had not started. It is not a build pass.
+- **Retry action:** rerun request for failed Core overlay job `144460180807` was accepted by GitHub; the new commit-associated Core overlay run `47164914453` is the currently visible fresh attempt. No test result is available yet.
+- **Verification boundary:** Javadoc correction remains IMPLEMENTED + SOURCE-VERIFIED. Fresh Core regression and full integration outcomes are pending. Do not mark BUILD PASSED / TESTS PASSED or close Stage 1.3 from queued/running runs. No live server/runtime action.
+- **Статус:** awaiting fresh Core and integration CI conclusions; Stage 1.3 remains IN PROGRESS.
