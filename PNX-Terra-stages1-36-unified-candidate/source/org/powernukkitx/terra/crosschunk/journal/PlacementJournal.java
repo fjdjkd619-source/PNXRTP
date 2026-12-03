@@ -97,6 +97,7 @@ public final class PlacementJournal implements AutoCloseable {
             // Scratch files are never authoritative. The exclusive WAL lock makes it safe
             // to discard residue from an interrupted compaction before rebuilding history.
             clearScratchDirectory(scratchDirectory);
+            JournalCommittedDiskUsage.registerActiveScratch(scratchDirectory);
             clearDerivedIndexDirectory(indexDirectory);
             placementStore = new JournalShardedIndex(indexDirectory);
             history = createHistorySpool();
@@ -108,6 +109,7 @@ public final class PlacementJournal implements AutoCloseable {
         } catch (IOException | RuntimeException | Error failure) {
             if (maintenanceLease != null) maintenanceLease.retainDiskReservation();
             cleanupFailedOpen(failure, history, placementStore, processLock, channel);
+            JournalCommittedDiskUsage.unregisterActiveScratch(scratchDirectory);
             throw failure;
         } finally {
             if (maintenanceLease != null) maintenanceLease.close();
@@ -1508,7 +1510,10 @@ public final class PlacementJournal implements AutoCloseable {
             closed = true;
             closeResources(
                     () -> channel.force(true),
-                    history::close,
+                    () -> {
+                        history.close();
+                        JournalCommittedDiskUsage.unregisterActiveScratch(scratchDirectory);
+                    },
                     placementStore::close,
                     this::reconcileCommittedDiskUsage,
                     processLock::release,
