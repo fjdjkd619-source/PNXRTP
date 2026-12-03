@@ -2672,3 +2672,13 @@
 - **Prior CI baseline:** the preceding version of the suite passed in Core regression runs `47186717646` / job `144540603507` and `47186657054` / job `144540382094`; standalone overlay compile `47186717643` / job `144540661464` passed. Those runs predate this added empty-state assertion.
 - **Integration tracking:** earlier integration run `47186642992` / job `144540332627` was still compiling Terra + Core + adapter at step 13 on the last detailed poll; it predates the public diagnostics API/test commit. Run `47186656993` had no job exposed at that poll. The new exact-commit integration run is `47188242198` and remains the authoritative pending check for this test commit.
 - **Mini-stage conclusion:** empty-state test coverage gap CLOSED at source level; IMPLEMENTED + SOURCE-VERIFIED. Regression execution and full integration BUILD are PENDING. No runtime server verification; no auto-prune added; torn evidence remains retained and included in committed disk accounting. This mini-stage is complete, but Stage 1.3 overall remains IN PROGRESS until its remaining acceptance checks close.
+
+
+### 2026-12-03 — LOG-0206 — Exact-commit CI advanced into compilation and regression gates
+- **UTC timestamp:** 2026-12-03T19:48:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-LOG-0205 CI progress poll).
+- **Standalone overlay compile:** run `47188242377`, job `144546199034`; checkout, Java 25 setup and overlay application completed SUCCESS; step `Compile standalone Core with Terra overlays` is IN PROGRESS.
+- **Core regression:** run `47188242213`, job `144546160451`; checkout and Java setup completed SUCCESS; step `Apply rebased patches and compile` is IN PROGRESS; platform-neutral regression suites have not started yet.
+- **Full Core + Terra integration:** run `47188242198` remains pending with no job exposed at this poll.
+- **No new test outcome:** no compile or regression conclusion is available yet. Do not mark the added empty-state test TESTS PASSED, and do not infer integration BUILD PASSED.
+- **Current disposition:** LOG-0205 test source remains IMPLEMENTED + SOURCE-VERIFIED. The mini-stage adding empty-inventory coverage is complete; Stage 1.3 overall remains IN PROGRESS while exact-commit CI compiles/runs and full integration remains pending. No runtime server verification.
