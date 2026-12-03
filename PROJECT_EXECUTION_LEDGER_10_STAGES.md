@@ -1530,3 +1530,13 @@
 - **Root cause:** all reported compiler errors point to `JournalShardedIndex.java` and stem from missing imports for `FileVisitResult`, `SimpleFileVisitor`, and `BasicFileAttributes` (plus dependent override/symbol errors). The equivalent `PlacementJournal.java` imports are present. No independent Java type or logic error is visible in the captured compiler diagnostics.
 - **Required repair:** add explicit `java.nio.file.FileVisitResult`, `java.nio.file.SimpleFileVisitor`, and `java.nio.file.attribute.BasicFileAttributes` imports to `JournalShardedIndex.java`, then rely on push-triggered CI to recompile and run the regression suites. Do not mark the test suite as passed based on source inspection.
 - **Статус:** BUILD/TEST verification failed at compile stage; root cause isolated; repair pending.
+
+
+### 2026-12-03 — LOG-0114 — Missing NIO tree-walk imports repaired
+- **Стадия / мини-стадия:** 1 / 1.3 (integration verification repair).
+- **Тип:** SOURCE-REPAIR | CI-COMPILE-ROOT-CAUSE-FIX | POST-CHANGE-SOURCE-CHECK.
+- **Pre-change record:** LOG-0113.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java`.
+- **Изменение:** added explicit imports for `FileStore`, `FileVisitResult`, `LinkOption`, `SimpleFileVisitor`, and `BasicFileAttributes`, which are required by the streaming root validation, measurement, cleanup, and reset implementations.
+- **Post-change source verification:** branch HEAD `432898af8487d52b353852030b41726419b60e57`; blob `fe5e12a164ab9a56c1dcf30287a2bacd7f6f6006`. Re-fetched source and confirmed all five import declarations are present.
+- **Статус:** compile root cause repaired in source; push-triggered CI rerun pending. BUILD PASSED / TESTS PASSED not yet assigned.
