@@ -238,6 +238,15 @@
 - **План проверки:** unit regression с двумя потоками подтверждает, что одновременно внутри gate находится максимум один поток; проверка interrupted waiter; source refetch. Без запуска тестов нельзя заявлять TESTS PASSED.
 - **Статус:** mini-stage 1.3 IN PROGRESS; slice 1.3-C начат после pre-change записи.
  
+### 2026-12-03 — LOG-0059 — Lock-order correction audit for nested compaction
+- **Стадия / мини-стадия:** 1 / 1.3 (slice 1.3-C correction).
+- **Тип:** PRE-CHANGE-AUDIT | DEADLOCK-REVIEW.
+- **Проверено до изменения:** active branch HEAD `d452c421275f86b229d6a37ac1b91d1aba27eec8`; Ledger state fetched immediately before this record. New gate and `PlacementJournal.compact()` source refetched after initial implementation.
+- **Выявленный риск:** `ensureEventCapacity()` вызывает `compact()` из append-path уже удерживая per-journal `ReentrantLock`. Первоначальная реализация gate-acquire-before-lock корректна для direct compact, но не для reentrant internal compact: append может удерживать world lock и ждать global gate, пока другой direct compaction держит gate и ждёт этот world lock. Это создаёт lock-order inversion/deadlock.
+- **Корректировка:** если текущий поток уже держит journal lock, compaction должен использовать только non-blocking gate acquisition; при занятом global gate — fail closed IOException до scratch creation. Для direct compact сохраняется blocking interruptible gate acquisition до journal lock. Это устраняет ожидание gate при удерживаемом world lock.
+- **Проверка:** добавить отдельный regression test на non-blocking admission и проверить оба пути source-level. Никаких build/test execution claims.
+- **Статус:** slice 1.3-C остаётся IN PROGRESS до коррекции и финальной проверки.
+ 
 ### 2026-12-03 — LOG-0052 — Stage 1.3 stabilization start (pre-change record)
 - **Стадия / мини-стадия:** 1 / 1.3.
 - **Тип:** PRE-CHANGE-AUDIT | SOURCE-BASELINE | STABILIZATION-PLAN.
