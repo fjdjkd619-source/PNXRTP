@@ -981,3 +981,14 @@
 - **Post-change verification:** active branch HEAD `2caaecc0009b215edf1b9b0fda4c23c3e29d06c9`; new source refetched, blob SHA `a674de476492a7e094a7bfcf8a4aa52d3778d288`. Verified fair lock, interruptible acquisition, interrupt restoration and lease release implementation. Source commit: `2caaecc0009b215edf1b9b0fda4c23c3e29d06c9`.
 - **Boundary:** gate class exists but is not yet wired into `JournalShardedIndex`; no behavior change is claimed until the next source update. No tests/build/server/runtime executed.
 - **Status:** slice 1.3-E IN PROGRESS; gate primitive IMPLEMENTED + SOURCE-VERIFIED, integration pending.
+
+### 2026-12-03 — LOG-0066 — Shard index operations use process-wide admission
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-E).
+- **Тип:** SOURCE-FIX | CROSS-WORLD-HEAP-ADMISSION | POST-CHANGE-VERIFICATION.
+- **Pre-change record:** LOG-0064; gate primitive recorded in LOG-0065.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java`.
+- **Изменения:** all six shard-heavy entry points (`get`, `putIfAbsent`, `put`, `entryCount`, `forEach`, `reset`) now acquire `JournalShardGate` before their per-instance `ReentrantLock` and release the global lease in finally. `contains` continues to delegate to `get`; path-only test helper and close do not materialize shard contents and remain outside the gate. This serializes decoded shard maps, read buffers, replacement publication and full-root scans across journal instances in one JVM.
+- **Post-change verification:** active branch HEAD `d61220f4fe3a16744d73ec8f41ea0dac81cc1c5c`; source refetched, blob SHA `b2a16dab9ce07a5fbac894b59224a14c01ef8962`; gate class refetched, blob SHA `a674de476492a7e094a7bfcf8a4aa52d3778d288`. Verified six global gate acquisitions and that each is outside/around the corresponding instance lock. Source commit: `d61220f4fe3a16744d73ec8f41ea0dac81cc1c5c`.
+- **Lock-order boundary:** the shard gate is intentionally independent from the maintenance gate; it does not wait on or acquire another journal lock. This does not create a global FileStore reservation or numeric weighted heap budget.
+- **Validation:** source refetch only; no tests/build/server/runtime/fault-injection executed. Do not assign BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
+- **Status:** slice 1.3-E IN PROGRESS pending multi-instance regression coverage.
