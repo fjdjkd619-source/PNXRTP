@@ -70,8 +70,12 @@ public final class PlacementJournal implements AutoCloseable {
         this.compactionMarkerPath = path.resolveSibling(path.getFileName() + ".compact");
         this.scratchDirectory = path.resolveSibling(path.getFileName() + ".scratch");
         this.indexDirectory = path.resolveSibling(path.getFileName() + ".indexes");
-        Path parent = path.toAbsolutePath().getParent();
-        if (parent != null) Files.createDirectories(parent);
+        Path parent = path.toAbsolutePath().normalize().getParent();
+        if (parent == null) throw new IOException("Placement journal has no parent directory");
+        Files.createDirectories(parent);
+        // All world/dimension WALs share one dedicated process-wide root. Register it before
+        // any disk reservation so unopened sibling WALs are included in global admission.
+        JournalCommittedDiskUsage.registerRoot(parent);
         channel = FileChannel.open(path, CREATE, READ, WRITE);
         try {
             processLock = channel.tryLock();
