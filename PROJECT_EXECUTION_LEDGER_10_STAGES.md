@@ -1233,3 +1233,16 @@
 - **Ограниченный scope 1.3-K:** extend only `JournalDiskBudgetTest` with a FileStore admission scenario: reserve nearly all available bytes, retain the lease, call close and prove a second reservation is still rejected; then call `releaseRetained()` and prove a new reservation succeeds. Reuse the existing FileStore safety-reserve calculation and skip safely when the environment has no measurable reservable capacity. No production policy or numerical quota changes.
 - **Evidence boundary:** source inspection only. No tests/build/runtime or forced filesystem rollback failure executed.
 - **Status:** Stage 1.3 IN PROGRESS; slice 1.3-K pre-change audit recorded, regression not yet added.
+
+
+### 2026-12-03 — LOG-0088 — Retained FileStore reservation lifecycle regression added; slice 1.3-K closed
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-K).
+- **Тип:** REGRESSION-SOURCE | POST-CHANGE-VERIFICATION | MINI-SLICE-CLOSE.
+- **Pre-change record:** LOG-0087.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalDiskBudgetTest.java`.
+- **Изменение:** added and invoked `retainedReservationsSurviveCloseUntilVerifiedRelease()`. The test reserves all but one byte of the currently admissible FileStore envelope, calls `retain()` and ordinary `close()`, verifies that a reservation through an alias path is still rejected, then calls `releaseRetained()` and verifies that a fresh one-byte reservation succeeds. It reuses the existing 2 GiB / 20%-of-capacity safety reserve calculation and handles environments without measurable reservable capacity consistently with the existing test.
+- **Production scope:** no production source or quota constants changed; the existing retain/release semantics were tested directly.
+- **Post-change verification:** branch HEAD after test commit `b40b2eddb5a3bdb6bbb287b92ef29afccbd26697`. Re-fetched test blob `113a445f521a80398158448258ac169d76984f05`; verified method presence and invocation from main. Re-fetched `JournalDiskBudget.java` and confirmed production implementation remained unchanged. Re-fetched `validation/run-core-tests.sh`; its generic test discovery and execution loop includes this test.
+- **Итог slice 1.3-K:** regression source now protects reservation retention across ordinary close and release after verified cleanup. Status: IMPLEMENTED + SOURCE-VERIFIED; mini-slice CLOSED.
+- **Ограничения:** no test execution, Java compilation, full build, runtime, forced WAL rollback failure, or forced spool deletion failure performed. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED remain unassigned. The test validates process-local accounting transitions, not OS-level disk reservation or cross-process coordination.
+- **Следующий шаг:** begin a new bounded 1.3-L pre-change audit; Stage 1.3 remains IN PROGRESS.
