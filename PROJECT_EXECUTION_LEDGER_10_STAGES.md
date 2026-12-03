@@ -1624,3 +1624,16 @@
 - **Existing coverage:** `PlacementJournalCompactionTest` verifies crash recovery after a durable marker and failure on a corrupt marker, but has no in-process injected-Error assertion for the rotation path.
 - **Planned minimal repair:** route the marker/rotation critical section through a small fail-closed helper that catches `IOException | RuntimeException | Error`, sets `poisoned = true`, and rethrows the original throwable. Add a deterministic test that injects an `AssertionError` through the same helper and verifies subsequent append is rejected until reopen. Preserve existing IOException/RuntimeException behavior and WAL format.
 - **Pre-change status:** finding confirmed from current source; no source or test changes made yet. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0123 — Compaction rotation now fails closed on Error
+- **Стадия / мини-стадия:** 1 / 1.3 (compaction failure-state hardening).
+- **Тип:** SOURCE-FIX | REGRESSION-TEST | POST-CHANGE-SOURCE-VERIFICATION.
+- **Pre-change audit:** LOG-0122.
+- **Изменённые пути:** `source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java`; `tests/org/powernukkitx/terra/crosschunk/journal/PlacementJournalCompactionTest.java`.
+- **Изменение:** extracted the marker publication + WAL truncate/force + marker removal + directory force sequence into package-private `runCompactionRotation(CompactionRotation)`. The helper catches `IOException | RuntimeException | Error`, sets `poisoned = true`, and rethrows the original failure. Production `compact()` now executes the full critical rotation sequence through this helper. The prior catch behavior for IO/runtime failures is preserved and JVM Errors now also force reopen/recovery before future appends.
+- **Regression test:** added `poisonsAfterCompactionRotationError`; injects an `AssertionError` through the same helper used by production, verifies the original Error propagates, verifies appends are rejected on the poisoned instance, closes it, reopens the WAL, and verifies the recovered instance is writable.
+- **Commit:** `2e81cda948af9997552bb1a57650be63c8c7234c`; branch HEAD was re-read at this SHA. Source blob `ae49fe38a8ef7b77014d9d18cfeece88287a55b1`; test blob `1018e161fdf7e6d3bd649c00d9dcd9a46b7c9be8`.
+- **Post-change source verification:** re-fetched both files from the active branch and confirmed production calls the helper, the helper includes `Error` in the fail-closed catch, and the regression test invokes it and verifies poison/reopen behavior.
+- **Verification boundary:** no execution claim for the new regression test yet. The earlier Core overlay CI on pre-change HEAD `38856985...` passed 40/40 test classes; it does not cover this new change. New CI triggered by this commit and must be inspected.
+- **Статус:** source fix IMPLEMENTED + SOURCE-VERIFIED; regression test ADDED, NOT YET EXECUTED. Stage 1.3 remains IN PROGRESS.
