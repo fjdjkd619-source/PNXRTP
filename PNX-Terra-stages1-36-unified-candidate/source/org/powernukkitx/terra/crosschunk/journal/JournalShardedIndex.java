@@ -1,9 +1,7 @@
 package org.powernukkitx.terra.crosschunk.journal;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
+import java.io.BufferedInputStream;
 import java.io.DataInputStream;
-import java.io.DataOutputStream;
 import java.io.EOFException;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -291,42 +289,60 @@ final class JournalShardedIndex implements AutoCloseable {
         long size = Files.size(path);
         if (size < HEADER_BYTES + TRAILER_BYTES || size > MAX_SHARD_BYTES)
             throw new IOException("Journal shard file size outside accepted range: " + path);
-        byte[] bytes = Files.readAllBytes(path);
-        if (bytes.length != size) throw new IOException("Journal shard changed while being read");
-        ByteBuffer header = ByteBuffer.wrap(bytes, 0, HEADER_BYTES);
-        int magic = header.getInt();
-        int version = header.getInt();
-        int count = header.getInt();
-        int payloadLength = header.getInt();
-        if (magic != MAGIC || version != VERSION || count < 0 || count > MAX_SHARD_ENTRIES
-                || payloadLength < 0 || size != HEADER_BYTES + (long) payloadLength + TRAILER_BYTES)
-            throw new IOException("Invalid journal shard header: " + path);
-        CRC32C crc = new CRC32C();
-        crc.update(bytes, 0, bytes.length - TRAILER_BYTES);
-        int expected = ByteBuffer.wrap(bytes, bytes.length - TRAILER_BYTES, TRAILER_BYTES).getInt();
-        if ((int) crc.getValue() != expected)
-            throw new IOException("Journal shard CRC32C integrity check failed: " + path);
 
-        try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(
-                bytes, HEADER_BYTES, payloadLength))) {
+        CRC32C crc = new CRC32C();
+        try (DataInputStream input = new DataInputStream(
+                new BufferedInputStream(Files.newInputStream(path)))) {
+            byte[] headerBytes = new byte[HEADER_BYTES];
+            input.readFully(headerBytes);
+            crc.update(headerBytes, 0, headerBytes.length);
+            ByteBuffer header = ByteBuffer.wrap(headerBytes);
+            int magic = header.getInt();
+            int version = header.getInt();
+            int count = header.getInt();
+            int payloadLength = header.getInt();
+            if (magic != MAGIC || version != VERSION || count < 0 || count > MAX_SHARD_ENTRIES
+                    || payloadLength < 0 || size != HEADER_BYTES + (long) payloadLength + TRAILER_BYTES)
+                throw new IOException("Invalid journal shard header: " + path);
+
+            long consumedPayloadBytes = 0;
             String previous = null;
             for (int index = 0; index < count; index++) {
-                int keyLength = input.readInt();
-                int valueLength = input.readInt();
+                if (payloadLength - consumedPayloadBytes < Integer.BYTES * 2L)
+                    throw new IOException("Journal shard entry lengths exceed declared payload: " + path);
+                byte[] lengthsBytes = new byte[Integer.BYTES * 2];
+                input.readFully(lengthsBytes);
+                crc.update(lengthsBytes, 0, lengthsBytes.length);
+                ByteBuffer lengths = ByteBuffer.wrap(lengthsBytes);
+                int keyLength = lengths.getInt();
+                int valueLength = lengths.getInt();
+                consumedPayloadBytes += lengthsBytes.length;
                 if (keyLength <= 0 || keyLength > MAX_KEY_BYTES
-                        || valueLength < 0 || valueLength > MAX_VALUE_BYTES)
+                        || valueLength < 0 || valueLength > MAX_VALUE_BYTES
+                        || keyLength + (long) valueLength > payloadLength - consumedPayloadBytes)
                     throw new IOException("Invalid journal shard entry length: " + path);
-                byte[] keyBytes = input.readNBytes(keyLength);
-                byte[] value = input.readNBytes(valueLength);
-                if (keyBytes.length != keyLength || value.length != valueLength)
-                    throw new EOFException("Truncated journal shard entry: " + path);
+
+                byte[] keyBytes = new byte[keyLength];
+                byte[] value = new byte[valueLength];
+                input.readFully(keyBytes);
+                input.readFully(value);
+                crc.update(keyBytes, 0, keyBytes.length);
+                crc.update(value, 0, value.length);
+                consumedPayloadBytes += keyLength + (long) valueLength;
+
                 String key = decodeKey(keyBytes);
                 if (previous != null && previous.compareTo(key) >= 0)
                     throw new IOException("Journal shard keys are duplicated or unordered: " + path);
                 previous = key;
                 result.put(key, value);
             }
-            if (input.read() != -1) throw new IOException("Trailing bytes in journal shard: " + path);
+            if (consumedPayloadBytes != payloadLength)
+                throw new IOException("Journal shard payload length does not match its entries: " + path);
+            int expected = input.readInt();
+            if ((int) crc.getValue() != expected)
+                throw new IOException("Journal shard CRC32C integrity check failed: " + path);
+            if (input.read() != -1)
+                throw new IOException("Trailing bytes in journal shard: " + path);
         } catch (EOFException truncated) {
             throw new IOException("Truncated journal shard payload: " + path, truncated);
         }
