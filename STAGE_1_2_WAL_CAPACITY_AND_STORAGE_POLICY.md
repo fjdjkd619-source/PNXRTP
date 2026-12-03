@@ -1129,3 +1129,37 @@ The global storage controller must:
 - test partial startup cleanup failure, retry success, marker/checkpoint mismatch, disk-full during recovery, and concurrent multi-world startup/maintenance.
 
 **Evidence:** static source inspection at branch HEAD `23ebd9fe1043d392f0ebca7a5774a825978370db`: `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d`; `JournalShardedIndex.java` blob `b3c08541e19036070a79efebf0d217b4097a164a`; `PnxGenerationJournalRuntime.java` blob `15070c978e087cfbd54812c9fce787f1cf1c6daf`; `LevelLifecycleHooks.java` blob `b780217c69609fcc166806c9991bb2b92bd40585`; `JournalCompactionMarker.java` blob `bf1c92593e4ab9516eaa9dc5e5f9ab66f7ce1fac`; recovery/lifecycle tests `PlacementJournalCompactionTest.java` blob `4f9a18c4bf3cd26a622c0db87f831c2b93967f27`, `JournalShardedIndexTest.java` blob `7431a0ef849a77d3fa86f327f5704ba1857a0de6`, and `PnxGenerationJournalRuntimeLifecycleTest.java` blob `d6702c6d67143732d6dacbee1051a341e076cd4f`. No source code was changed; no build/test/runtime/fault-injection/profiling was performed.
+
+
+## 34. WAL recovery and transient heap amplification audit
+
+### 34.1 Checkpoint paths: streaming recovery versus materialized Snapshot
+
+The production `PlacementJournal` recovery path calls `JournalCheckpoint.readEach()`. That path performs two sequential passes over the same open file: a complete structural/checksum validation pass, then a second pass that sends one decoded event at a time to the consumer. It avoids retaining a second checkpoint-wide event list. The accepted encoded payload is capped at 256 MiB and the decoder applies per-field/count limits. This is the preferred recovery path and is materially safer than materializing the full snapshot.
+
+The separate `JournalCheckpoint.read()` API is not equivalent from a heap perspective. Its decoder allocates `new ArrayList<>(count)` with `count` permitted up to 5,000,000, fills it with decoded event object graphs, and then the `Snapshot` constructor applies `List.copyOf()`. During that copy, the original list backing array and the immutable-copy backing array can coexist. The 256 MiB encoded-file ceiling does not bound Java object-graph expansion to 256 MiB; collection headers, references, event instances, nested lists, strings, UUIDs, and payload arrays add further heap overhead. Thus this convenience API can create a much larger heap peak than the on-disk checkpoint size. The inspected `PlacementJournal` recovery path does not call `read()`; it calls `readEach()`. Callers of `read()` still need an explicit heap budget or a streaming-only contract.
+
+### 34.2 WAL replay and spool event buffers
+
+WAL recovery reads one complete frame payload into a byte array after validating its length against `MAX_FRAME`, then decodes it into a `JournalEvent` before handing it to the recovery consumer. The payload array and decoded event graph coexist during that event's processing. This bounds the encoded frame, not the decoded object's heap footprint. Several worlds opening/replaying different journals concurrently multiply this per-world peak; there is no shared heap admission semaphore in the inspected recovery loop.
+
+`JournalEventSpool.forEach()` similarly reads one record payload array (up to 64 MiB), decodes an event graph, and calls the consumer while the encoded payload remains in scope. `append()` first serializes into a `ByteArrayOutputStream`, then calls `toByteArray()`, creating a second payload array before the encoded-length check is applied. The configured 64 MiB event limit is checked after serialization and copying, not by a bounded output stream during serialization. This is a transient allocation amplifier; the spool's 16 GiB disk quota and 5,000,000-event count do not bound aggregate heap across simultaneous spool operations.
+
+### 34.3 Sharded-index read and replacement peaks
+
+A shard is limited to 80 MiB and 4,096 entries, but `readShard()` uses `Files.readAllBytes()` for the complete encoded shard and then constructs a `TreeMap` with separately allocated key strings and value byte arrays. At minimum, the full encoded byte array coexists with decoded map entries during parsing; map nodes, string objects, and array/object headers add further overhead not represented by the file-size limit. The limit is per shard, not per process or across worlds.
+
+A shard update keeps the decoded `TreeMap` live while serializing the entire shard into a `ByteArrayOutputStream`; `toByteArray()` then creates another full serialized payload array. The implementation therefore has a phase where the object map, the stream's backing buffer, and the copied serialized payload coexist. `put`/`putIfAbsent` also clone the incoming value before publication. Atomic replacement temporarily retains the previous destination and a sibling `.tmp` on disk. The 64 GiB index-root quota is a disk quota only; it is not a heap cap or a cross-world reservation.
+
+### 34.4 Consequences for a bounded policy
+
+A safe policy must bound concurrent *operations*, not only per-file sizes. At minimum it needs:
+- a process-wide weighted memory admission budget for checkpoint scans, WAL frame decode, spool append/replay, and shard read/update/publication;
+- separate weights for encoded buffers and decoded object graphs, with conservative measured multipliers rather than assuming encoded bytes equal heap bytes;
+- a limit on simultaneous recovery/compaction/shard-publication work across all worlds;
+- bounded serialization during spool append (reject before allocating beyond the event budget), and either a streaming-only checkpoint API or a documented/verified heap budget for `Snapshot.read()`;
+- measurements under the actual Java runtime and container memory limit, including heap, direct/native memory, GC headroom, and concurrent worlds.
+
+The source audit establishes allocation paths and configured encoded limits, but it does not produce a trustworthy numeric heap ceiling. In particular, object-graph amplification, JVM implementation overhead, GC timing, concurrent world count, `-Xmx`, direct-memory limit, and cgroup/container memory limit remain unmeasured. No numeric global memory reservation is certified by this section.
+
+**Evidence:** static inspection at branch HEAD `9226642ec356c917798e8161175cf5a47e3ec127`: `JournalCheckpoint.java` blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101` (Snapshot decode/copy, streaming `readEach`, checkpoint limits); `JournalEventSpool.java` blob `b6ac039f084c1854dd48a3b23d188b1e9142f780` (append/forEach buffer lifecycle); `JournalShardedIndex.java` blob `b3c08541e19036070a79efebf0d217b4097a164a` (80 MiB shard read and full-shard publication); `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d` (WAL frame replay and streaming checkpoint recovery). No production source, tests, configuration, or workflow was changed. No build, test, runtime, fault injection, or heap/native profiling was performed.
