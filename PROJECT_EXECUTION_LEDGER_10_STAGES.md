@@ -2178,3 +2178,16 @@
 - **Post-change source verification:** re-fetched the test file from the active branch; confirmed the import, main-method invocation, and reservation-release assertion are present.
 - **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; fresh CI is pending. The prior CI test compilation failure is not counted as a pass. No runtime server action.
 - **Статус:** test import correction IMPLEMENTED + SOURCE-VERIFIED; CI pending; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0164 — Pre-change design audit: J quota formula needs an explicit committed-byte term
+- **UTC timestamp:** 2026-12-03T15:55:37.425Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (storage admission implementation design; pre-change audit).
+- **Тип:** POLICY-FORMULA-AUDIT | GLOBAL-FILESTORE-QUOTA | PRE-CHANGE.
+- **Policy baseline:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md`, Section 40.2 currently defines `J = min(20% × C, max(0, F − R − S))`, where `F` is current usable free space and J is described as the maximum total committed journal bytes.
+- **Confirmed mathematical issue:** current usable free space `F` already excludes bytes occupied by committed journal files. Treating `F − R − S` directly as the maximum *total* committed journal size therefore does not produce a stable total quota: as journal bytes are committed, F decreases, while the left-hand committed total increases. The formula can become self-tightening and does not state how already committed bytes participate in admission.
+- **Derived correction:** let `Jc` be the complete committed journal bytes already occupying this FileStore. Non-journal used bytes are `C − F − Jc`; therefore the total journal ceiling consistent with the physical reserve is `Jmax = min(0.20 × C, max(0, F + Jc − R − S))`. Admission must compare `Jc + activeCommittedReservations + requestedCommittedBytes` against Jmax. Transient/maintenance reservations need separate accounting so the S headroom is not counted as committed J bytes and not double-counted. The physical free-space check separately preserves R and the active maintenance reservation.
+- **Inventory completeness constraint:** `Jc` must cover all journal-owned data on the FileStore across all worlds/dimensions, not merely the currently open WALs. Current `JournalCommittedDiskUsage` snapshots are keyed by opened WAL identities, so the global inventory/discovery boundary must be established before the quota can be certified. If the inventory is incomplete or ambiguous, the global quota must fail closed rather than claim enforcement.
+- **Bounded correction plan:** append an implementation erratum to Section 40 of the Stage 1.2 policy document, preserving the original design context but making the total-vs-incremental quota semantics explicit; then implement separate committed/transient/maintenance admission categories and a complete per-FileStore inventory path. Do not silently implement the ambiguous original expression.
+- **Verification boundary:** design derivation only; no source or policy document changed in this entry; no CI result claimed; no runtime action.
+- **Статус:** formula ambiguity confirmed; erratum NOT STARTED; global J quota NOT IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
