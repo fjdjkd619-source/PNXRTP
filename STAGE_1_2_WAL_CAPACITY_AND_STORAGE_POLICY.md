@@ -1041,3 +1041,45 @@ A safe global policy requires an explicit admission layer whose scope matches th
 The exact numeric global cap remains intentionally unset. The user-reported nominal 100 GB disk capacity does not establish container-visible file-store capacity, quota, free space, or JVM memory headroom. The Section 25 provisional policy and its scratch allowance remain proposals only; the 512 MiB checkpoint publication pair from Section 29 must be included as one component of the reservation estimate, not mistaken for the total scratch peak.
 
 **Evidence:** static source inspection at active branch HEAD before this report change: `TerraGenerator.java` blob `cd1fa9ae2ddf34a797c68d8a86c21553868739a0`; `PnxGenerationJournalRuntime.java` blob `15070c978e087cfbd54812c9fce787f1cf1c6daf`; `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d`; `JournalShardedIndex.java` blob `b3c08541e19036070a79efebf0d217b4097a164a`; `JournalEventSpool.java` blob `b6ac039f084c1854dd48a3b23d188b1e9142f780`; `LevelLifecycleHooks.java` blob `b780217c69609fcc166806c9991bb2b92bd40585`. No source code was changed, and no build, test, disk-full injection, profiler or server runtime was executed.
+
+
+## 32. Compaction scratch peak and cleanup-failure audit
+
+### 32.1 One compaction has a multi-file peak, not just checkpoint scratch
+
+Static call-chain inspection of `PlacementJournal.compact()` and `JournalEventExternalCompactor.compact()` shows that one world can have the following artifacts alive during successive phases:
+
+1. The pre-existing authoritative WAL, checkpoint (if any), and current history spool remain present while compaction begins.
+2. The external compactor creates a deduplicated spool, identity-sort runs, intermediate merge runs, sequence-sort runs, and a new output/history spool. During a merge pass, source runs and the newly written merged run coexist until the old group is deleted.
+3. After the external compactor returns, its result spool remains open as the candidate history. The old history spool is still retained.
+4. Checkpoint publication then writes a bounded payload temp and a second publication temp containing header, payload, and checksum. Both temporaries can coexist with the candidate spool, old history spool, WAL, and previous checkpoint. The old checkpoint remains until atomic replacement succeeds.
+5. The compaction marker is published before WAL truncation. The prior history spool is closed/deleted only after checkpoint and marker publication, WAL truncation/force, marker deletion, and installation of the candidate history.
+
+The existing 256 MiB checkpoint payload ceiling therefore yields a possible checkpoint-publication scratch pair of roughly 512 MiB plus small framing overhead, but this is only one additive component. It does not bound the external-sort runs, deduplicated spool, candidate history spool, previous history spool, retained checkpoint, WAL, or concurrent work in other worlds. Run files are bounded by the compactor's in-memory batch/fan-in logic, but the inspected code does not establish a single aggregate byte ceiling for all simultaneously retained runs. A reliable disk reservation must model the maximum simultaneously live artifacts for each phase and include all concurrently admitted worlds.
+
+### 32.2 Cleanup is best-effort in places, but not globally exhaustive
+
+The compactor's final cleanup calls `deleteRuns(identityRuns)`, then `deleteRuns(sequenceRuns)`, then deletes the deduplicated spool. Each `deleteRuns` invocation attempts every path in its own list and aggregates deletion exceptions. However, if the first invocation throws, Java exits the finally block immediately: the second run list and deduplicated spool are not attempted by that finally block. In addition, `collapseRuns()` deletes each consumed group member immediately after producing a merged run; a deletion failure aborts that merge pass. The spool's `close()` independently attempts deletion and reports a deletion error, but this does not make the remaining finally operations exhaustive.
+
+At the journal level, `compact()` closes the previous history spool only after the new checkpoint/marker and WAL rotation sequence succeeds. If closing/deleting that old spool fails, the journal is marked poisoned and the error propagates; the old file may remain on disk. This is fail-closed for continued journal use, but it does not itself provide a persistent leak registry, reserved-byte accounting, or operator-facing cleanup record. A process restart can clear the journal scratch directory under the exclusive WAL lock, but that startup cleanup is not a substitute for accounting while the process is running or for a verified global filesystem budget.
+
+These are source-level failure paths, not evidence that a leak occurred in a live server. No deletion fault was injected.
+
+### 32.3 Sharded-index publication adds another independent scratch class
+
+Each shard replacement serializes a payload in memory, creates a sibling `.tmp` file, writes and forces it, then atomically replaces the destination. The old destination remains until replacement, while the new temporary is being written. The index's 64 GiB limit is checked against the root's committed `totalBytes` and the new-minus-old delta; the temporary's full bytes are not charged to a process-wide or file-store-wide reservation counter. On reopen, abandoned matching temporary files are removed before the root's byte measurement, but that recovery is per root and does not coordinate concurrent index roots on the same filesystem.
+
+### 32.4 Required peak-accounting model and remaining evidence
+
+The global admission design must reserve peak incremental bytes, not merely final committed output size. At minimum the reservation matrix must distinguish:
+- current WAL, checkpoint, and committed index/spool files;
+- compactor dedup spool and all live sort/merge runs;
+- old and candidate history spools coexisting during compaction;
+- checkpoint payload temp plus publication temp and old checkpoint during replacement;
+- shard publication temp plus old shard;
+- failed-deletion artifacts whose bytes remain physically allocated;
+- simultaneous maintenance from other worlds that resolve to the same physical file store.
+
+Reservations must be released only after cleanup or publication is verified and physical usage is reconciled. A cleanup exception must not cause later cleanup classes to be skipped, and any remaining bytes must remain charged and visible to operators. This audit identifies the need; it does not implement a cleanup coordinator or change the current code.
+
+**Evidence:** static source inspection at branch HEAD `60672d4848f715713fa02dc1c031e027fd421190`: `JournalEventExternalCompactor.java` blob `28469c8ac13b7c0f33bbc07a54d6ec83a7a9b956`; `JournalCheckpoint.java` blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`; `JournalEventSpool.java` blob `b6ac039f084c1854dd48a3b23d188b1e9142f780`; `JournalShardedIndex.java` blob `b3c08541e19036070a79efebf0d217b4097a164a`; `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d`. No source code was changed. No build, test, disk-full/deletion fault injection, profiler, or server runtime was executed.
