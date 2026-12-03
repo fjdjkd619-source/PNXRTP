@@ -1927,3 +1927,15 @@
 - **Standalone overlay result:** run `47110685269`, job `144268331790`, was CANCELLED at `Compile standalone Core with Terra overlays`; its artifact-report upload step completed, but this is not a successful compile.
 - **Pre-change decision:** change the integration workflow so ledger-only pushes do not launch builds; additionally disable cancellation of an already-running integration build by another push. Preserve push/PR triggers for source changes. This is a workflow-only correction; do not alter production Java sources.
 - **Статус:** root cause identified from exact workflow source and run correlation. Workflow fix not yet applied; full integration remains NOT VERIFIED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0146 — Integration workflow corrected to avoid self-cancellation from ledger maintenance
+- **Стадия / мини-стадия:** 1 / 1.3 (CI orchestration fix).
+- **Тип:** WORKFLOW-CHANGE | SOURCE-VERIFIED | POST-CHANGE-CHECK.
+- **Changed file:** `.github/workflows/standalone-terra-compat.yml`.
+- **Change 1:** added `paths-ignore: PROJECT_EXECUTION_LEDGER_10_STAGES.md` under both `push` and `pull_request`. Ledger-only commits no longer start this integration workflow; pushes/PRs containing source/config changes still trigger it.
+- **Change 2:** changed concurrency `cancel-in-progress` from `true` to `false`. A later commit no longer cancels an already-running integration build in the shared concurrency group; a newer pending run may replace an older pending run according to GitHub concurrency behavior.
+- **Post-change source verification:** re-fetched workflow on `pnx-terra-standalone-integration`; blob SHA is `d5f6631de23e0d8813279764398fdfbd20c217d8`. Confirmed both path-ignore entries and `cancel-in-progress: false` are present. Workflow commit: `1c9c739ad4d57493d7b6a4287d939ec5b2e0afae`.
+- **Build evidence boundary:** this change corrects CI orchestration only. It has not yet been validated by a non-cancelled full Terra/Core/adapter run. Previous cancelled runs remain cancelled; they are not retroactively converted into build results.
+- **Next action:** start one explicit integration run from the corrected workflow (workflow_dispatch) or make the next source-bearing push; monitor it through steps 13–17 without updating ledger during the run, then record the final outcome. If manually dispatched, retain the exact run/job IDs.
+- **Статус:** workflow fix IMPLEMENTED and SOURCE-VERIFIED; integration BUILD NOT YET VERIFIED; Stage 1.3 remains IN PROGRESS.
