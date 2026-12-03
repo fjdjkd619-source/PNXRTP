@@ -42,6 +42,10 @@ final class JournalMaintenanceGate {
         }
     }
 
+    static boolean isHeldByCurrentThread() {
+        return LOCK.isHeldByCurrentThread();
+    }
+
     /** Test-only nonblocking lock admission without a filesystem reservation. */
     static Lease tryAcquire() {
         return tryAcquireInternal(null);
