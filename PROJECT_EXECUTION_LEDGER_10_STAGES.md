@@ -1549,3 +1549,13 @@
 - **CI evidence:** `Standalone Core overlay compile`, run `47098173172`, job `144224641511`, completed with conclusion `success`; the overlay apply-and-compile step passed after the NIO import repair. `PNX Core overlay CI v2`, run `47098172940`, job `144224602083`, has completed its patch application/compile step successfully and is currently running the platform-neutral regression suites. `Standalone Core + Terra integration build`, run `47098172959`, job `144224643299`, remains in progress at the integration compilation stage.
 - **Status boundary:** one standalone overlay compile is BUILD PASSED for that workflow only. Regression suite result and full Terra integration build are not yet known. Stage 1.3 remains IN PROGRESS; do not mark the overall stage complete.
 - **Next:** inspect final test and integration conclusions/logs; repair any new failures and repeat CI.
+
+
+### 2026-12-03 — LOG-0116 — Regression failure root cause: test reserved one byte less than the quota
+- **Стадия / мини-стадия:** 1 / 1.3 (CI regression repair audit).
+- **Тип:** TEST-FAILURE-ANALYSIS | QUOTA-BOUNDARY-TEST-DEFECT.
+- **Evidence:** `PNX Core overlay CI v2`, run `47098172940`, job `144224602083`, failed after the source compilation and many prior suites passed. Exact failure: `JournalDiskBudgetTest.retainedReservationsSurviveCloseUntilVerifiedRelease`, assertion at line 65 expected an IOException.
+- **Root cause:** test computes `available = usable - safetyReserve`, reserves `available - 1`, then expects a second one-byte reservation to fail. Production admission correctly permits it because exactly one byte remains (`bytes > available - active` is false when both sides equal 1). The test's boundary assumption is off by one; it does not demonstrate a production defect.
+- **Same defect found:** new `JournalShardedIndexPublicationCleanupTest` repeats the same `available - 1` plus one-byte-denial assumption and would fail after earlier tests pass.
+- **Planned correction:** reserve the full `available` amount in both retained-reservation tests, leaving zero capacity; then verify the one-byte reservation is denied until verified release. Do not change production quota arithmetic.
+- **Status:** test defect isolated; repair pending. Integration build on the prior run was cancelled by subsequent pushes; new HEAD CI is running.
