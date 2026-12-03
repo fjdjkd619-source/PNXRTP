@@ -78,6 +78,8 @@ public final class Stage37WalRecoveryTest {
             check(Files.size(torn) == validSize, "provably incomplete final frame is truncated");
             check(recovered.events().size() == 1, "valid frame prefix is retained");
             check(recovered.stats().recoveredTailBytes() == partialFrame.length, "recovery reports truncated tail bytes");
+            check(JournalDiskBudget.reservedBytesForTest(torn) == 0L,
+                    "successful torn-tail preservation left its disk reservation charged");
         }
         Path evidence = directory.resolve("torn.wal.torn-" + validSize);
         check(Files.size(evidence) == partialFrame.length, "torn suffix is preserved as evidence");
