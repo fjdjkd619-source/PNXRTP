@@ -84,7 +84,7 @@ public final class PlacementJournal implements AutoCloseable {
         try {
             // Recovery may replay a large checkpoint/WAL and rebuild every derived index.
             // Serialize it with compaction and standalone checkpoint publication.
-            maintenanceLease = JournalMaintenanceGate.acquire();
+            maintenanceLease = JournalMaintenanceGate.acquire(path);
             // Scratch files are never authoritative. The exclusive WAL lock makes it safe
             // to discard residue from an interrupted compaction before rebuilding history.
             clearScratchDirectory(scratchDirectory);
@@ -97,6 +97,7 @@ public final class PlacementJournal implements AutoCloseable {
             recover();
             channel.position(channel.size());
         } catch (IOException | RuntimeException failure) {
+            if (maintenanceLease != null) maintenanceLease.retainDiskReservation();
             if (history != null) {
                 try { history.close(); } catch (IOException cleanup) { failure.addSuppressed(cleanup); }
             }
@@ -315,7 +316,7 @@ public final class PlacementJournal implements AutoCloseable {
     public void writeCheckpoint(Path destination) throws IOException {
         boolean journalLockAlreadyHeld = lock.isHeldByCurrentThread();
         JournalMaintenanceGate.Lease maintenanceLease = journalLockAlreadyHeld
-                ? JournalMaintenanceGate.tryAcquire() : JournalMaintenanceGate.acquire();
+                ? JournalMaintenanceGate.tryAcquire(destination) : JournalMaintenanceGate.acquire(destination);
         if (maintenanceLease == null)
             throw new IOException("Journal checkpoint deferred: process-wide maintenance is already active");
         try {
@@ -327,6 +328,9 @@ public final class PlacementJournal implements AutoCloseable {
             } finally {
                 lock.unlock();
             }
+        } catch (IOException | RuntimeException | Error failure) {
+            maintenanceLease.retainDiskReservation();
+            throw failure;
         } finally {
             maintenanceLease.close();
         }
@@ -339,7 +343,7 @@ public final class PlacementJournal implements AutoCloseable {
     public void compact() throws IOException {
         boolean journalLockAlreadyHeld = lock.isHeldByCurrentThread();
         JournalMaintenanceGate.Lease maintenanceLease = journalLockAlreadyHeld
-                ? JournalMaintenanceGate.tryAcquire() : JournalMaintenanceGate.acquire();
+                ? JournalMaintenanceGate.tryAcquire(path) : JournalMaintenanceGate.acquire(path);
         if (maintenanceLease == null)
             throw new IOException("Journal compaction deferred: process-wide maintenance is already active");
         try {
@@ -383,6 +387,9 @@ public final class PlacementJournal implements AutoCloseable {
             } finally {
                 lock.unlock();
             }
+        } catch (IOException | RuntimeException | Error failure) {
+            maintenanceLease.retainDiskReservation();
+            throw failure;
         } finally {
             maintenanceLease.close();
         }
