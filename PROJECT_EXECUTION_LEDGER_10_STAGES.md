@@ -1813,3 +1813,25 @@
 - **CI checkpoint:** on source commit `9361b14f991581d0004ea652e85f272f4546703b`, PNX Core overlay CI run `47106735753` and standalone Core compile run `47106735766` succeeded; full Core + Terra integration run `47106735814` was observed in progress at job step 13 (compile). This pre-change audit does not claim integration success.
 - **Risk boundary:** source-audit-confirmed cleanup defect; no source/test modification made in this record. No deployed runtime or crash-recovery claim.
 - **Статус:** slice 1.3-X pre-change audit recorded; implementation not started. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0136 — Event spool close now continues deletion and reservation cleanup after unchecked failures
+- **Стадия / мини-стадия:** 1 / 1.3 (slice 1.3-X).
+- **Тип:** SOURCE-FIX | SCRATCH-CLEANUP | FAILURE-AGGREGATION | POST-CHANGE-SOURCE-VERIFICATION.
+- **Pre-change audit:** LOG-0135.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java`.
+- **Изменение:** `JournalEventSpool.close()` now delegates to package-private `closeActions(CloseAction...)`. The first action closes the output and clears its reference in a `finally`; the next action attempts scratch-file deletion and records whether absence was verified; the final action releases a retained disk reservation only after verified deletion. The action runner attempts all actions after `IOException`, `RuntimeException`, or `Error`, preserves the first failure category, and attaches later failures as suppressed. Spool encoding, CRC, append/replay, event and byte quotas are unchanged.
+- **Commit:** `b395d1ddff33f8e917db73ac321cb0fe0c536140`; source blob `c0dc8c3fc887f9ddc49acdd39a920162564304c6`.
+- **Post-change source verification:** re-fetched the production file from the active branch and confirmed the close action order, output-reference clearing in `finally`, deletion verification, reservation-release guard, and all three failure categories.
+- **Verification boundary:** implementation and source-refetch verified; regression test and CI execution were not yet complete at this checkpoint. No BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED claim.
+- **Статус:** production cleanup fix IMPLEMENTED + SOURCE-VERIFIED; slice 1.3-X remains IN PROGRESS.
+
+### 2026-12-03 — LOG-0137 — Regression added for spool cleanup continuation after unchecked close failure
+- **Стадия / мини-стадия:** 1 / 1.3 (slice 1.3-X).
+- **Тип:** REGRESSION-TEST | POST-CHANGE-SOURCE-VERIFICATION | CI-TEST-DISCOVERY.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalEventSpoolCloseFailureTest.java` (new).
+- **Regression:** the test injects an initial `AssertionError` from the simulated output-close action, then verifies ordered continuation through scratch deletion and reservation release, with the original Error preserved as primary. The test is invoked by its `main()`.
+- **Commit:** `0921cabe39f49c32ae4ab383e00472095a4e5882`; test blob `87648a7bde14e3c3e66b5eb06b197d64d342c975`. Production source blob at this branch tip: `c0dc8c3fc887f9ddc49acdd39a920162564304c6`.
+- **Post-change verification:** re-fetched both production and test files. Inspected `validation/run-core-tests.sh`: it compiles all Java files under `source` and `tests` with Java 21 `-Xlint:all -Werror`, then discovers and executes every `*Test.java` main class (except its existing explicit exclusions). The new test is not excluded and will be included automatically.
+- **Verification boundary:** test source is implemented and source-refetch verified; it has not yet been executed in CI at this commit. No TESTS PASSED / BUILD PASSED claim for slice 1.3-X.
+- **Статус:** regression IMPLEMENTED + SOURCE-VERIFIED; slice 1.3-X IN PROGRESS pending CI.
