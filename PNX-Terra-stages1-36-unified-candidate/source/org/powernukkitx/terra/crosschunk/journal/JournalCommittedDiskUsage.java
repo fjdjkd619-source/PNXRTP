@@ -119,8 +119,7 @@ final class JournalCommittedDiskUsage {
         if (!absolute.startsWith(root))
             throw new IOException("Journal write path is outside the registered process-wide root: " + absolute);
         synchronized (MONITOR) {
-            if (!hasSnapshot)
-                throw new IOException("Global journal inventory has not been reconciled; committed admission is closed");
+            if (!hasSnapshot) return reconcileRoot();
             return rootSnapshot;
         }
     }
