@@ -1396,3 +1396,15 @@
 - **Изменения:** both scratch and derived-index cleanup now delegate to `clearOwnedDirectory`. The helper validates the root as a real directory, checks the root against its parent FileStore, performs a complete streaming pre-validation pass, then performs a streaming post-order deletion pass. It rejects symlinks, non-regular file entries, and nested directory/file entries on a different FileStore. No path list is materialized; the directory is recreated after successful cleanup. The validation pass ensures a suspicious entry is discovered before deletion begins.
 - **Post-change source verification:** branch HEAD `6465d386aa66fa9e35702ef92afac6c4c6e248a7`; source blob `a7a120ae0a9eb99805e1928024c7fd7b5dec56f6`. Re-fetched source confirms two `walkFileTree` passes, no `toList()` path materialization, NOFOLLOW root inspection, symlink/non-regular rejection, and FileStore checks.
 - **Промежуточный статус:** production fix IMPLEMENTED + SOURCE-VERIFIED; nested-symlink regression and mini-slice close pending. No tests/build/runtime executed.
+
+
+### 2026-12-03 — LOG-0102 — Startup owned-tree symlink regressions added; slice 1.3-Q closed
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-Q).
+- **Тип:** REGRESSION-SOURCE | POST-CHANGE-VERIFICATION | MINI-SLICE-CLOSE.
+- **Pre-change record:** LOG-0100; implementation record: LOG-0101.
+- **Добавленный тест:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/PlacementJournalOwnedDirectoryCleanupTest.java`.
+- **Сценарии:** independently creates a nested symbolic link inside the journal `.scratch` and `.indexes` directories, each targeting an external directory with a sentinel file. It requires journal startup to fail specifically with the owned-tree non-regular-entry rejection, verifies the suspicious link remains, and verifies the external sentinel contents are unchanged.
+- **Post-change verification:** branch HEAD `aadcdac39935f16387aee6dcf3119a7bedba3267`; `PlacementJournal.java` blob `a7a120ae0a9eb99805e1928024c7fd7b5dec56f6`; test blob `99d945f6962ac23c42f6611cc85ca7225b23dfb6`. Re-fetched source/test; confirmed streaming two-pass cleanup, no path-list materialization, FileStore checks, symlink rejection, both scratch/index scenarios, and external sentinel assertions. `run-core-tests.sh` generic discovery/execution loop includes the test.
+- **Итог slice 1.3-Q:** startup cleanup no longer materializes the complete directory tree and fails closed before deletion when a symlink/non-regular entry or FileStore boundary is detected. Status: IMPLEMENTED + SOURCE-VERIFIED; mini-slice CLOSED.
+- **Ограничения:** regression source not executed. No Java compilation, core tests, full build, runtime, real mountpoint test, or cross-process TOCTOU test executed. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED remain unassigned. FileStore checks cannot identify every bind mount that reports the same underlying store.
+- **Следующий шаг:** audit `JournalShardedIndex.removeAbandonedTemporaryFiles` and shard publication recovery for the same path-list, symlink, and disk-reservation guarantees. Stage 1.3 remains IN PROGRESS.
