@@ -208,6 +208,16 @@
 - **Ограничения:** это per-root local quota correctness, не общий FileStore-aware budget и не heap coordinator. Не запускать сервер. Тесты/сборка не объявляются пройденными без выполнения.
 - **Статус:** mini-stage 1.3 остаётся IN PROGRESS; slice 1.3-B начат после записи pre-change audit.
  
+### 2026-12-03 — LOG-0056 — Replacement temporary bytes included in root quota
+- **Стадия / мини-стадия:** 1 / 1.3 (slice 1.3-B).
+- **Тип:** SOURCE-FIX | PEAK-DISK-ADMISSION | POST-CHANGE-SOURCE-VERIFY.
+- **Pre-change record:** LOG-0055; после дополнительной проверки уточнено, что startup fail-closed уже присутствовал, ложный пункт удалён до изменения. Исходный source blob `e99c13184fa4eeb1a7d83e334e5e2e3439db107e`.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java`.
+- **Исправление:** quota preflight больше не вычитает старый shard из расчёта до учёта temp. Условие теперь требует, чтобы `totalBytes + newSize` помещалось в 320 MiB, то есть одновременно учитывает существующий root и полный временный новый shard до atomic replacement. Проверка `oldSize > totalBytes` оставлена для обнаружения рассинхронизации учёта.
+- **Проверка после изменения:** branch HEAD `b4b02d4405aff2e510d1812700c1eaf86aab89b6`; source refetched; подтверждено новое условие `newSize > MAX_TOTAL_BYTES - totalBytes`. Новый blob `064a5f628ec81850bc5465e81860458602e66edc`.
+- **Оставшиеся риски:** quota пока process-local и относится только к одному index root; она не учитывает одновременно temp-файлы WAL/checkpoint/compaction и другие миры. Проверка основана на snapshot `totalBytes`, который обновляется под локальным lock.
+- **Статус:** source fix IMPLEMENTED; regression test ещё не добавлен/не выполнен; slice 1.3-B IN PROGRESS.
+ 
 ### 2026-12-03 — LOG-0052 — Stage 1.3 stabilization start (pre-change record)
 - **Стадия / мини-стадия:** 1 / 1.3.
 - **Тип:** PRE-CHANGE-AUDIT | SOURCE-BASELINE | STABILIZATION-PLAN.
