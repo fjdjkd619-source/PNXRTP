@@ -947,3 +947,16 @@
 - **Behavioral boundary:** the existing fair JVM-local gate now serializes startup recovery, standalone checkpoint publication and compaction across journal instances in this process. This does not reserve bytes, identify physical FileStores, coordinate other JVMs, or provide weighted heap admission.
 - **Validation:** source refetch only. No tests/build/server/runtime/fault-injection executed; do not assign BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
 - **Status:** slice 1.3-D remains IN PROGRESS pending operation-level regression coverage.
+
+### 2026-12-03 — LOG-0063 — Checkpoint/recovery admission regressions added; slice 1.3-D closed
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-D).
+- **Тип:** REGRESSION-SOURCE | POST-CHANGE-VERIFICATION | MINI-SLICE-CLOSE.
+- **Pre-change record:** LOG-0061; implementation record LOG-0062.
+- **Изменённые пути:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalMaintenanceGateTest.java`.
+- **Тестовые сценарии:** сохранены три ранее существовавших сценария (межпоточная сериализация, interrupted waiter с восстановлением interrupt flag, non-blocking nested admission); добавлены `checkpointPublicationWaitsForGlobalMaintenanceAdmission()` и `startupRecoveryWaitsForGlobalMaintenanceAdmission()`. Оба сценария удерживают общий gate, подтверждают, что операция не завершилась до освобождения lease, затем подтверждают завершение операции и проверяют ошибки/завершение потоков. Добавлена очистка временных каталогов в finally.
+- **Post-change verification:** active branch HEAD `5c5889dfe651aa93590ce94233199cf28391244b`; `PlacementJournal.java` refetched, blob `840c9d72dd3a0e53de39ca17f249c96cda8afb20`; `JournalMaintenanceGateTest.java` refetched, blob `fe02fe4599a4d83ce7f99befc70ed706afc8236d`. Подтверждены constructor admission, standalone checkpoint admission, оба новых тестовых метода и сохранение трёх прежних методов.
+- **Коммиты реализации:** source `7753a3e3a667a3fa857c0a07b98b65400bab76c7`; test `1821c49e7f78caf8fc0bc8893b262c454bcd29c8`; test cleanup `5c5889dfe651aa93590ce94233199cf28391244b`.
+- **Итог slice 1.3-D:** IMPLEMENTED + source-refetch verified. В пределах одного JVM startup recovery, direct checkpoint publication и compaction теперь используют один fair maintenance gate; nested вызовы при удерживаемом journal lock используют non-blocking admission и fail-closed отказ до публикации.
+- **Проверка исполнения:** тесты не запускались; сборка не запускалась; настоящий PNX сервер не запускался. Наличие регрессионных тестов не равно TESTS PASSED. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED не присваиваются.
+- **Оставшиеся ограничения Stage 1.3:** отсутствует FileStore-aware общий byte reservation (WAL/checkpoint/index/scratch/torn evidence), reconciliation фактических committed/leaked bytes, weighted process-wide heap admission, ограничение параллельных тяжёлых shard materializations и cross-process coordination. Текущий gate сериализует только recovery/checkpoint/compaction; это не disk quota и не heap budget.
+- **Статус:** slice 1.3-D CLOSED (IMPLEMENTED + SOURCE-VERIFIED); Stage 1.3 IN PROGRESS. Следующую основную стадию не начинать.
