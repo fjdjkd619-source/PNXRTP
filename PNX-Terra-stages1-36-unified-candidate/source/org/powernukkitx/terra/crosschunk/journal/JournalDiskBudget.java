@@ -118,7 +118,10 @@ final class JournalDiskBudget {
             } catch (ArithmeticException overflow) {
                 throw new IOException("Journal disk reservation accounting overflow", overflow);
             }
-            ensurePhysicalCapacity(usable, safetyReserve, activePhysical, bytes);
+            long unreservedMaintenance = kind == ReservationKind.TRANSIENT
+                    ? Math.max(0L, MAINTENANCE_HEADROOM - active.maintenance()) : 0L;
+            long protectedSpace = addExact(safetyReserve, unreservedMaintenance);
+            ensurePhysicalCapacity(usable, protectedSpace, activePhysical, bytes);
             Reservations updated = switch (kind) {
                 case TRANSIENT -> active.withTransient(addExact(active.transientBytes(), bytes));
                 case MAINTENANCE -> active.withMaintenance(addExact(active.maintenance(), bytes));
