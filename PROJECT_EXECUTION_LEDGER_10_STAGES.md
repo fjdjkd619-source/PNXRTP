@@ -2640,3 +2640,13 @@
 - **Post-change source verification:** re-fetched all three files. Confirmed the root inventory records count/bytes/oldest mtime; the public journal accessor converts the internal summary and documents its non-hot-path contract; the test invokes the public API and asserts count=2, bytes=16, oldest timestamp=1,000,000 ms and positive age. Existing `apply-stages1-48.sh` install loop and `cmp` checks already propagate both modified production classes (`JournalCommittedDiskUsage.java`, `PlacementJournal.java`) to the pinned adapter checkout.
 - **Safety boundary:** evidence remains committed J data and is never automatically deleted. This change adds inventory/diagnostics only; it does not add pruning, archival shortcuts, or weaken reserve-before-copy / force-before-truncate ordering. Verified external archival and explicit operator approval remain mandatory before any future pruning mechanism.
 - **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; fresh Core regression CI and full integration CI are pending for these commits. No runtime server test. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0203 — Torn-tail diagnostics compile passed; regression and integration verification remain active
+- **UTC timestamp:** 2026-12-03T19:42:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-LOG-0202 verification checkpoint).
+- **Latest standalone overlay compile:** run `47186717643`, job `144540661464`, conclusion SUCCESS. This run is associated with ledger commit `b8ad809e764cd22e7fa6c7ac056e6a0ee13f7c88`, which contains the complete LOG-0202 source/test changes in its checkout.
+- **Latest Core regression:** run `47186717646`, job `144540603507`, status IN PROGRESS at step 6 `Run platform-neutral regression suites`; strict Java 21 overlay compile step 5 completed SUCCESS. A duplicate regression run `47186657054` / job `144540382094` is also IN PROGRESS at the same regression step. No test conclusion is available yet.
+- **Full integration for the diagnostics source commit:** run `47186656993` (triggered by test/source commit `7818c89f8a087aa929e66e227a07142cbd04ef3b`) remains PENDING with no job exposed at this poll.
+- **Earlier integration run:** `47186642992` / job `144540332627`, triggered by the first inventory-summary source commit `85084c34061f1236e43e967cc691fe4897293056`, is IN PROGRESS at step 13 `Compile Terra, standalone Core and PNX-Terra adapter`; it does not include the later public PlacementJournal API/test commit and is not the final integration verdict for LOG-0202.
+- **Verification boundary:** latest strict source overlay compilation BUILD PASSED; regression TESTS and latest full integration BUILD remain pending. No runtime server verification. Stage 1.3 remains IN PROGRESS.
