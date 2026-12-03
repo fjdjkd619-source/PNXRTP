@@ -145,14 +145,17 @@ final class JournalEventSpool implements AutoCloseable {
                         }
                     }
                 },
-                () -> {
-                    Files.deleteIfExists(path);
-                    deleted[0] = !Files.exists(path);
-                },
+                () -> deleted[0] = deleteScratchFile(path),
                 () -> {
                     if (deleted[0] && retainedDiskReservation != null)
                         retainedDiskReservation.releaseRetained();
                 });
+    }
+
+    /** Returns true only after deleteIfExists completed normally (deleted or already absent). */
+    static boolean deleteScratchFile(Path path) throws IOException {
+        Files.deleteIfExists(path);
+        return true;
     }
 
     @FunctionalInterface
