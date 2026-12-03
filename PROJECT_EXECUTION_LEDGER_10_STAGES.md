@@ -629,3 +629,14 @@
 - **Итог данного мини-прохода:** multi-world/global admission audit завершён и задокументирован. Это закрывает только данный audit pass, НЕ всю мини-стадию 1.2.
 - **Оставшиеся блокеры 1.2:** неизвестны фактические JVM heap/direct/native и container memory limits; не измерены file-store/quota/usable free space; нет global admission implementation и failure tests; WAL test runner и full integration build не выполнены на active HEAD; нет измерений heap/disk peaks и disk-full injection.
 - **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED. Не присваивать BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
+
+
+### 2026-12-03 — LOG-0034 — Compaction/checkpoint scratch lifecycle audit (pre-change record)
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** PRE-CHANGE-AUDIT | SCRATCH-PEAK | CLEANUP-FAILURE.
+- **Проверка перед записью:** active branch `pnx-terra-standalone-integration`, HEAD `d964265afcb32e568cde0917072aabf2581ee213`. Проверены исходники `JournalEventExternalCompactor` (blob `28469c8ac13b7c0f33bbc07a54d6ec83a7a9b956`), `JournalCheckpoint` (`23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`), `JournalEventSpool` (`b6ac039f084c1854dd48a3b23d188b1e9142f780`), `JournalShardedIndex` (`b3c08541e19036070a79efebf0d217b4097a164a`) и `PlacementJournal` (`4f515a66a63ef7eb93ed038491ed271472614b2d`).
+- **Предварительные выводы:** один `PlacementJournal.compact()` может одновременно удерживать прежний history spool, deduplicated spool, сортировочные run-файлы, промежуточные merge-файлы и результирующий spool; при checkpoint publication дополнительно сосуществуют payload temp и publication temp, а старый checkpoint остаётся до atomic replace. После установки нового history старый spool удаляется отдельно. Значит, оценка 512 MiB для checkpoint pair не включает весь scratch footprint compaction и не может считаться общим peak.
+- **Предварительный cleanup-риск:** в `JournalEventExternalCompactor.compact()` finally выполняет `deleteRuns(identityRuns)`, затем `deleteRuns(sequenceRuns)`, затем удаляет deduplicated spool. Если первый вызов бросает IOException, последующие cleanup операции не выполняются. В `collapseRuns()` старые run-файлы удаляются по одному после merge; ошибка удаления прерывает проход. Требуется документировать этот путь как потенциальный остаточный scratch и проверить последствия на уровне caller/recovery; код пока не менялся.
+- **Границы проверки:** это статический анализ исходников. Нет измерений реального числа/размера runs, файловой системы, quota/free space, JVM heap/direct/native peak; fault injection и runtime не выполнялись.
+- **Изменённый путь на этом шаге:** только `PROJECT_EXECUTION_LEDGER_10_STAGES.md` — предварительная запись до изменения аналитического отчёта.
+- **Статус:** предварительный audit finding; Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED.
