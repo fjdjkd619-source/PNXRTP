@@ -2106,3 +2106,15 @@
 - **Execution order:** continue Stage 1.3 only; implement and source-verify the remaining policy gaps before declaring 1.3 complete. After 1.3 is closed, proceed to 1.4 regression/fault-injection execution, then 1.5 clean full integration build and final Stage 1 audit. Do not start Stage 2 until Stage 1 is certified. Do not run PNX server or runtime tests before Stage 10.1.
 - **Evidence boundary:** this entry is a source/plan audit, not a fix. The new LOG-0154/0156 changes remain source-verified pending CI. No BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED claim is made for those changes.
 - **Статус:** Stage 1.3 remains IN PROGRESS; acceptance boundary corrected; additional source-level policy gaps recorded for implementation within 1.3.
+
+
+### 2026-12-03 — LOG-0158 — PlacementJournal root, checkpoint and compaction-marker probes fail closed
+- **UTC timestamp:** 2026-12-03T15:45:32.435Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (WAL recovery and owned-directory safety; implementation + source verification).
+- **Pre-change gap audit:** LOG-0157.
+- **Changed file:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java`.
+- **Commits:** initial replacement `59c13bc84a5db23fb9fd773802b38789764a330a`; follow-up replacement of the second checkpoint probe `9982afeec64df1342ee4d1c990300c65abe46517`; final verified blob `763ff0f83c8b843d9609efcc00bdae0210e612c8`.
+- **Change:** all four former `Files.exists` probes now call `JournalFileSystem.exists`: owned scratch/index root (preserving `NOFOLLOW_LINKS`), checkpoint existence in `loadCheckpoint`, compaction-marker existence, and checkpoint existence while completing interrupted compaction. Only a positively reported `NoSuchFileException` is treated as absence; access/provider/I/O uncertainty propagates and prevents destructive cleanup, skipped checkpoint replay, or skipped compaction recovery.
+- **Post-change source verification:** re-fetched `PlacementJournal.java` from the active branch and confirmed zero remaining `Files.exists` calls and exactly four `JournalFileSystem.exists` call sites at the expected recovery/cleanup paths. Final branch HEAD at verification: `9982afeec64df1342ee4d1c990300c65abe46517`.
+- **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; the helper's deterministic regression is included in the pending CI source set. No BUILD PASSED / TESTS PASSED claim for these changes. No live server/runtime action.
+- **Статус:** fail-closed WAL root/checkpoint/marker probes IMPLEMENTED + SOURCE-VERIFIED; CI pending; Stage 1.3 remains IN PROGRESS.
