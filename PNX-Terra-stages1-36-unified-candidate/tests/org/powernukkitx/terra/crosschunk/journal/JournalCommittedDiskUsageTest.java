@@ -2,6 +2,7 @@ package org.powernukkitx.terra.crosschunk.journal;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
 
 public final class JournalCommittedDiskUsageTest {
     private JournalCommittedDiskUsageTest() { }
@@ -13,6 +14,7 @@ public final class JournalCommittedDiskUsageTest {
         rejectsSymbolicLinksInOwnedTrees();
         rejectsASecondJournalRoot();
         placementJournalRefreshesInventoryOnOpenAndClose();
+        reportsTornTailEvidenceCountBytesAndOldestAge();
         System.out.println("JournalCommittedDiskUsageTest: PASS");
     }
 
@@ -141,6 +143,29 @@ public final class JournalCommittedDiskUsageTest {
         require(snapshot != null && snapshot.totalBytes() >= Files.size(wal),
                 "journal close did not refresh the committed disk inventory");
         require(snapshot.totalBytes() > 0, "journal lifecycle inventory was unexpectedly empty");
+    }
+
+    private static void reportsTornTailEvidenceCountBytesAndOldestAge() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
+        Path root = Files.createTempDirectory("journal-torn-evidence-summary");
+        Path wal = root.resolve("world.wal");
+        Path oldest = writeBytes(root.resolve("world.wal.torn-100"), 7);
+        Path newer = writeBytes(root.resolve("world.wal.torn-200-1"), 9);
+        writeBytes(root.resolve("not-evidence.torn-invalid"), 50);
+        Files.setLastModifiedTime(oldest, FileTime.fromMillis(1_000_000L));
+        Files.setLastModifiedTime(newer, FileTime.fromMillis(2_000_000L));
+
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            PlacementJournal.TornTailEvidenceSummary summary = journal.tornTailEvidenceSummary();
+            require(summary.fileCount() == 2L,
+                    "torn-tail evidence inventory returned the wrong file count: " + summary.fileCount());
+            require(summary.totalBytes() == 16L,
+                    "torn-tail evidence inventory returned the wrong byte total: " + summary.totalBytes());
+            require(summary.oldestModifiedEpochMillis() == 1_000_000L,
+                    "torn-tail evidence inventory returned the wrong oldest timestamp");
+            require(summary.oldestAgeMillis() > 0L,
+                    "torn-tail evidence inventory did not expose the oldest evidence age");
+        }
     }
 
     private static Path writeBytes(Path path, int count) throws Exception {
