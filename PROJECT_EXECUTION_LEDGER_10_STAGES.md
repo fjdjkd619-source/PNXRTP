@@ -2459,3 +2459,14 @@
 - **Changed test commit:** `d1e8a309e9f6f4231d088e1242166d6955946e61`; verified blob `405497fffaf654f01b999d76e5e07f9169ab2096`.
 - **Evidence boundary:** production compile passed; regression suite failed due outdated test capacity math; correction SOURCE-VERIFIED, CI pending. No runtime server action.
 - **Статус:** test expectation corrected; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0187 — Production journal materialization audit completed and compatibility APIs documented
+- **UTC timestamp:** 2026-12-03T17:35:08.514Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (heap hot-path source audit).
+- **Audit scope:** `PlacementJournal.events()`, `checkpointSnapshot()`, `incompleteAnchors()`, `placementsFor()`, `JournalCheckpoint.read/readEach`, and all adapter/finalizer/scheduler call sites.
+- **Verified production paths:** recovery loads checkpoint events through `JournalCheckpoint.readEach(checkpointPath, this::acceptRecovered)` while holding the maintenance/recovery gate; external compaction streams the event spool/checkpoint under the same gate; shard get/put/preflight use `JournalShardGate`; placement serialization and event-spool serialization now acquire weighted heap reservations before their large buffers; cross-chunk finalizer and `appendChunkApplied` both use the streaming SHA-256 digest.
+- **Confirmed non-hot-path APIs:** source search across `TerraGenerator`, `PNXWorldHandle`, `PnxGenerationJournalRuntime`, `CrossChunkDependencyScheduler`, `ChunkFinalizationCoordinator` and `PnxCrossChunkFinalizer` found no production calls to `events()`, `checkpointSnapshot()`, `incompleteAnchors()` or `placementsFor()`. The list APIs remain for tests/offline diagnostics only.
+- **Changed source:** `PlacementJournal.java`; commit `e13bba17216997b84d87aad218f4b292473d957c`; verified blob `39639a52e7b039c0d62d21ad3d24bb08f6944c79`. Added explicit API documentation warning that the four compatibility materializers must not be used on generation/finalization hot paths and identifying the streaming alternatives.
+- **Verification boundary:** source/call-site audit and documentation only; no new CI result claimed; no runtime server action.
+- **Статус:** hot-path source audit SOURCE-VERIFIED; target-JDK calibration remains Stage 10; Stage 1.3 remains IN PROGRESS.
