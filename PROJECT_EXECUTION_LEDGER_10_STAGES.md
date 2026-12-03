@@ -1835,3 +1835,14 @@
 - **Post-change verification:** re-fetched both production and test files. Inspected `validation/run-core-tests.sh`: it compiles all Java files under `source` and `tests` with Java 21 `-Xlint:all -Werror`, then discovers and executes every `*Test.java` main class (except its existing explicit exclusions). The new test is not excluded and will be included automatically.
 - **Verification boundary:** test source is implemented and source-refetch verified; it has not yet been executed in CI at this commit. No TESTS PASSED / BUILD PASSED claim for slice 1.3-X.
 - **Статус:** regression IMPLEMENTED + SOURCE-VERIFIED; slice 1.3-X IN PROGRESS pending CI.
+
+
+### 2026-12-03 — LOG-0138 — Event-spool close regression passes strict CI; 42 suites green; integration compile remains running
+- **Стадия / мини-стадия:** 1 / 1.3 (slice 1.3-X execution checkpoint).
+- **Тип:** CI-VERIFICATION | STRICT-COMPILATION | REGRESSION-EXECUTION | INTEGRATION-CI-STATUS.
+- **Verified commit:** `4a05b9278e7624b2d15003083c5cd1100a5cc996` (`docs(ledger): record spool close fix and regression`) on `pnx-terra-standalone-integration`.
+- **PNX Core overlay CI v2:** run `47108287485`, job `144259849555`, completed SUCCESS. Log contains `BUILD SUCCESSFUL`; `validation/run-core-tests.sh` completed and exactly 42 test classes report PASS. The newly added `JournalEventSpoolCloseFailureTest: PASS` is explicitly present. Existing `PlacementJournalCloseFailureTest: PASS` and disk-admission/compaction suites also pass.
+- **Standalone Core overlay compile:** run `47108287504`, job `144259854987`, completed SUCCESS. Job log contains `BUILD SUCCESSFUL`.
+- **Full Standalone Core + Terra integration:** run `47108287534`, job `144259901499`, was re-checked and remained IN PROGRESS at step 13, `Compile Terra, standalone Core and PNX-Terra adapter`. Prerequisite steps 1–12, including R4 ConfigPack migration, complete bounds catalog generation, and Stage 1–48 application, are SUCCESS. Artifact collection and package/deployment validations have not yet executed at the time of this record.
+- **Source verification:** branch re-fetch confirmed `JournalEventSpool.java` blob `c0dc8c3fc887f9ddc49acdd39a920162564304c6` and regression blob `87648a7bde14e3c3e66b5eb06b197d64d342c975`, matching LOG-0136/0137.
+- **Status:** slice 1.3-X has BUILD PASSED / TESTS PASSED for strict Core overlay CI (42 suites), and Standalone Core overlay compile passed. Full Terra/adapter integration still pending; do not close slice X or claim integration/runtime verification yet. Stage 1.3 remains IN PROGRESS.
