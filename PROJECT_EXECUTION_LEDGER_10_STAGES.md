@@ -594,3 +594,14 @@
 - **Изменённые пути:** только `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0030), запись аудита до обновления аналитического отчёта.
 - **Проверка:** exact-HEAD tree and file blobs inspected; no workflow dispatched, no build/test/server execution. Production sources unchanged.
 - **Статус:** 1.2 IN PROGRESS — NOT CERTIFIED; 1.3 NOT STARTED.
+
+
+### 2026-12-03 — LOG-0031 — WAL test/CI coverage findings committed to Stage 1.2 report
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** DOCS-UPDATE | POST-CHANGE-VERIFICATION | ACCEPTANCE-GAP.
+- **Изменённый путь:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md`, добавлен Section 30.
+- **Содержание:** оформлена матрица реального source-level покрытия WAL tests; зафиксировано, что generic runner исключает PNX runtime lifecycle source/test и adapter-bound classes; active `standalone-terra-compat.yml` не запускает этот runner; R16 workflow не является evidence для активной ветки; перечислены отсутствующие global admission, cleanup failure reservation, filesystem-full, heap profiling и executed CI proofs.
+- **Проверка после изменения:** повторно прочитаны Section 30, execution ledger и active branch ref. Подтверждены report blob `71c4be37c8cef5caddd98701fb3b205a353e79ec`, report commit `a9524c1b972d70aa6e7f5c0d5176ba4b2323fe67`; проверены упоминания runner, global admission и LOG-0030. Следующий ledger update фиксирует завершение этого документального прохода.
+- **Что реально выполнено:** source/test/CI static audit и документация. Не запускались build, tests, CI workflow, PNX server, disk-full injection или JVM profiler. Production code/workflows не менялись.
+- **Итог мини-прохода:** аудит тестов и CI wiring задокументирован, но acceptance gaps остаются. Mini-stage 1.2 **IN PROGRESS — NOT CERTIFIED**; 1.3 **NOT STARTED**. Не присваивать BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
+- **Блокеры:** global multi-world admission отсутствует/не доказан; host JVM/container limits неизвестны; filesystem quota/free-space не измерены; disk-full/cleanup-failure injection отсутствует; WAL test runner и full integration build не выполнены на этом HEAD.
