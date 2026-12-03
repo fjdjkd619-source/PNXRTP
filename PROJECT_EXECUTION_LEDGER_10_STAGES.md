@@ -2224,3 +2224,15 @@
 - **Correction plan:** inspect `apply-stages1-48.sh` and `37-42-wal-hardening.patch`; add a dedicated Stage 1.3 WAL fail-closed patch containing the helper and all affected source diffs; wire it into the ordered patch application after the existing WAL hardening patch; validate patch application against the exact adapter baseline before rerunning the full integration build. Keep the candidate source overlay and patch-applied adapter source semantically identical.
 - **Evidence boundary:** full integration BUILD FAILED due patch-overlay omission; this does not invalidate the PNX Core overlay BUILD PASSED + 43 TESTS PASSED recorded in LOG-0166. No server launch/runtime action.
 - **Статус:** patch propagation correction NOT YET IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0168 — Root cause narrowed to the Stage 1–48 source-overlay allowlist
+- **UTC timestamp:** 2026-12-03T15:59:27.228Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (integration source propagation; pre-change correction audit).
+- **Тип:** ROOT-CAUSE-REFINEMENT | DEPLOYMENT-SCRIPT-OVERLAY | PRE-CHANGE.
+- **Follow-up to:** LOG-0167.
+- **Verified source:** `PNX-Terra-stages1-36-unified-candidate/apply-stages1-48.sh`, blob `d6725a3737debf2685c4a4a92b5bb0570bcd6d9c`.
+- **Corrected root cause:** the integration workflow does not rely solely on `37-42-wal-hardening.patch` for the journal package. `apply-stages1-48.sh` directly installs the canonical `source/.../journal/*.java` files into the pinned adapter. Its `journal_class` allowlist includes `JournalDiskBudget`, `JournalMaintenanceGate`, `JournalCommittedDiskUsage`, `JournalShardGate`, `JournalEventSpool`, `JournalShardedIndex`, and `JournalEventExternalCompactor`, but omits the newly added `JournalFileSystem.java`; the corresponding `cmp` verification list omits it as well. This exactly explains the unresolved symbol errors. No new patch file is required for this source addition.
+- **Bounded correction:** add `JournalFileSystem.java` to the canonical install loop and add a matching `cmp` check. Keep `37-42-wal-hardening.patch` unchanged. Then rerun the integration workflow to verify the generated adapter source tree receives the helper and all affected classes compile.
+- **Verification boundary:** script audit only; no file changed in this entry; no CI result claimed; no runtime action.
+- **Статус:** exact source-overlay omission identified; script correction NOT STARTED; Stage 1.3 remains IN PROGRESS.
