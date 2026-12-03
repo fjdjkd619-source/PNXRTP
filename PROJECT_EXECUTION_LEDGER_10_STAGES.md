@@ -616,3 +616,16 @@
 - **Изменённые пути:** только `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0032), предварительная запись до расширения call-site аудита и отчёта.
 - **Статус проверки:** preliminary finding; no code/config/workflow/test modifications, no build/test/server execution.
 - **Статус мини-стадии:** 1.2 IN PROGRESS — NOT CERTIFIED; 1.3 NOT STARTED.
+
+
+### 2026-12-03 — LOG-0033 — Multi-world WAL admission audit documented and verified
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** SOURCE-AUDIT | DOCS-UPDATE | POST-CHANGE-VERIFICATION | MINI-PASS-CLOSE.
+- **Проверка до изменения:** active branch `pnx-terra-standalone-integration`; предварительный результат записан в LOG-0032. Проверены caller `TerraGenerator.java` (blob `cd1fa9ae2ddf34a797c68d8a86c21553868739a0`), runtime (blob `15070c978e087cfbd54812c9fce787f1cf1c6daf`), PlacementJournal (blob `4f515a66a63ef7eb93ed038491ed271472614b2d`), ShardedIndex (blob `b3c08541e19036070a79efebf0d217b4097a164a`), Spool (blob `b6ac039f084c1854dd48a3b23d188b1e9142f780`) и LevelLifecycleHooks (blob `b780217c69609fcc166806c9991bb2b92bd40585`).
+- **Подтверждённое заключение:** `TerraGenerator` имеет один runtime field на экземпляр генератора, а journal directory берётся из `cross-chunk-journal-dir` с default `plugins/PNX-Terra/journal`. Каждый runtime создаёт WAL с хешированным world key и отдельным file lock. В inspected call path нет process-wide reservation registry, cross-world maintenance semaphore или aggregate filesystem quota. 64 GiB index cap, 16 GiB spool cap и retained counters локальны для index/spool/journal instance. Разные миры могут одновременно расходовать место и запускать maintenance независимо. `LevelLifecycleHooks` — lifecycle registry, не resource admission controller.
+- **Изменённый путь:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md`, добавлен Section 31 с call-site выводом и требованиями к global admission: file-store identity, atomic peak scratch reservation, committed-vs-scratch accounting, leaked reservation on cleanup failure, startup reconciliation, fail-closed behavior, multi-world concurrency/fault tests.
+- **Проверка после изменения:** Section 31 повторно получен из GitHub; проверены ключевые выводы и значения. Report blob SHA `85265ce18eeb898ec025914f9f7e312c56faa40a`; report commit `6ce25b5014acf0c91cdad5028f2d271eb93b7ad6`. Текущая ledger revision перед этой записью получена с active branch.
+- **Что изменялось:** только аналитический report и этот ledger. Production Java sources, configuration, CI workflows и tests не изменялись. Build, tests, PNX server, disk-full injection и profiler не запускались.
+- **Итог данного мини-прохода:** multi-world/global admission audit завершён и задокументирован. Это закрывает только данный audit pass, НЕ всю мини-стадию 1.2.
+- **Оставшиеся блокеры 1.2:** неизвестны фактические JVM heap/direct/native и container memory limits; не измерены file-store/quota/usable free space; нет global admission implementation и failure tests; WAL test runner и full integration build не выполнены на active HEAD; нет измерений heap/disk peaks и disk-full injection.
+- **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED. Не присваивать BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
