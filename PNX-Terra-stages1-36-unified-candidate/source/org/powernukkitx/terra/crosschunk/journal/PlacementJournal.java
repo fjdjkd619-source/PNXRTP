@@ -1110,35 +1110,58 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private void preserveTornTail(long start, long end) throws IOException {
-        String base = path.getFileName() + ".torn-" + start;
-        IOException collision = null;
-        for (int suffix = 0; suffix < 10_000; suffix++) {
-            Path evidence = path.resolveSibling(suffix == 0 ? base : base + "-" + suffix);
-            try (FileChannel output = FileChannel.open(evidence, CREATE_NEW, WRITE)) {
-                long position = start;
-                ByteBuffer buffer = ByteBuffer.allocate(64 * 1024);
-                while (position < end) {
-                    buffer.clear();
-                    buffer.limit((int) Math.min(buffer.capacity(), end - position));
-                    int n = channel.read(buffer, position);
-                    if (n < 0) throw new EOFException("WAL shortened while preserving tail");
-                    if (n == 0) { Thread.onSpinWait(); continue; }
-                    buffer.flip();
-                    while (buffer.hasRemaining()) output.write(buffer);
-                    position += n;
+        long evidenceBytes = end - start;
+        if (evidenceBytes <= 0)
+            throw new IOException("Torn-tail evidence length must be positive");
+        // Admit the exact retained evidence bytes before creating or copying the file.
+        JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserve(path, evidenceBytes);
+        boolean retainReservation = false;
+        Path createdEvidence = null;
+        try {
+            String base = path.getFileName() + ".torn-" + start;
+            IOException collision = null;
+            for (int suffix = 0; suffix < 10_000; suffix++) {
+                Path evidence = path.resolveSibling(suffix == 0 ? base : base + "-" + suffix);
+                try (FileChannel output = FileChannel.open(evidence, CREATE_NEW, WRITE)) {
+                    createdEvidence = evidence;
+                    long position = start;
+                    ByteBuffer buffer = ByteBuffer.allocate(64 * 1024);
+                    while (position < end) {
+                        buffer.clear();
+                        buffer.limit((int) Math.min(buffer.capacity(), end - position));
+                        int n = channel.read(buffer, position);
+                        if (n < 0) throw new EOFException("WAL shortened while preserving tail");
+                        if (n == 0) { Thread.onSpinWait(); continue; }
+                        buffer.flip();
+                        while (buffer.hasRemaining()) output.write(buffer);
+                        position += n;
+                    }
+                    output.force(true);
+                } catch (FileAlreadyExistsException exists) {
+                    collision = new IOException("Evidence file already exists: " + evidence, exists);
+                    continue;
                 }
-                output.force(true);
-            } catch (FileAlreadyExistsException exists) {
-                collision = new IOException("Evidence file already exists: " + evidence, exists);
-                continue;
+                // The WAL is truncated immediately after this method returns. Persist the
+                // directory entry as well as the evidence bytes so a crash cannot lose the
+                // preserved tail after the original WAL has already been shortened.
+                forceDirectory(path.toAbsolutePath().getParent());
+                return;
             }
-            // The WAL is truncated immediately after this method returns. Persist the
-            // directory entry as well as the evidence bytes so a crash cannot lose the
-            // preserved tail after the original WAL has already been shortened.
-            forceDirectory(path.toAbsolutePath().getParent());
-            return;
+            throw new IOException("Unable to create collision-safe torn-tail evidence", collision);
+        } catch (IOException | RuntimeException | Error failure) {
+            if (createdEvidence != null) {
+                try {
+                    Files.deleteIfExists(createdEvidence);
+                } catch (IOException | RuntimeException | Error cleanupFailure) {
+                    diskReservation.retain();
+                    retainReservation = true;
+                    if (cleanupFailure != failure) failure.addSuppressed(cleanupFailure);
+                }
+            }
+            throw failure;
+        } finally {
+            if (!retainReservation) diskReservation.close();
         }
-        throw new IOException("Unable to create collision-safe torn-tail evidence", collision);
     }
 
     private void acceptRecovered(JournalEvent event) throws IOException {
