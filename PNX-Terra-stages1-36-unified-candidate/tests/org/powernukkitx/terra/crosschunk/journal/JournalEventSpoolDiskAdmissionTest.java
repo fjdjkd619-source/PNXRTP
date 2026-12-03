@@ -34,15 +34,15 @@ public final class JournalEventSpoolDiskAdmissionTest {
         Path directory = Files.createTempDirectory("journal-spool-maintenance-admission");
         Path spoolPath = directory.resolve("history.spool");
         JournalEventSpool spool = new JournalEventSpool(spoolPath);
-        JournalMaintenanceGate.Lease maintenance = JournalMaintenanceGate.acquire();
         try {
-            spool.append(new JournalEvent.AnchorStarted(1, "world", new ChunkPos(4, 5)));
-            require(spool.bytesWritten() > Files.size(spoolPath),
-                    "maintenance spool append unexpectedly flushed outside its shared envelope");
-        } finally {
-            maintenance.close();
-        }
-        try {
+            JournalMaintenanceGate.Lease maintenance = JournalMaintenanceGate.acquire();
+            try {
+                spool.append(new JournalEvent.AnchorStarted(1, "world", new ChunkPos(4, 5)));
+                require(spool.bytesWritten() > Files.size(spoolPath),
+                        "maintenance spool append unexpectedly flushed outside its shared envelope");
+            } finally {
+                maintenance.close();
+            }
             AtomicInteger visited = new AtomicInteger();
             spool.forEach(event -> visited.incrementAndGet());
             require(visited.get() == 1, "maintenance spool append could not be replayed after flush");
