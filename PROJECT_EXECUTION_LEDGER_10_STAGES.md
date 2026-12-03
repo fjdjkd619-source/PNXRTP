@@ -2583,3 +2583,14 @@
 - **Bounded correction plan:** update only `PlacementJournalFailedOpenCleanupTest` to initialize a clean isolated process-wide journal root before the index write, matching the established fixture pattern. Do not add a production fallback, auto-register arbitrary index paths, weaken fail-closed admission, or alter disk-budget limits.
 - **Integration status:** full Core + Terra + pinned PNX-Terra integration run `47176827820`, job `144509390381`, is still IN_PROGRESS at step 13 `Compile Terra, standalone Core and PNX-Terra adapter`; setup, ConfigPack migration, and Stage 1–48 source application passed. Packaging/catalog/deployment validation have not started.
 - **Verification boundary:** production overlay compile BUILD SUCCESSFUL; regression suite TESTS FAILED on one fixture setup defect; full integration BUILD pending. No runtime server verification. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0198 — Failed-open cleanup fixture now registers and reconciles its isolated journal root
+- **UTC timestamp:** 2026-12-03T19:06:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (source correction after LOG-0197).
+- **Pre-change diagnosis:** LOG-0197. CI showed a fixture-only missing-root initialization before the first committed index write. Production root registration and fail-closed admission remain intentional.
+- **Changed source:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/PlacementJournalFailedOpenCleanupTest.java`; commit `e5fce6c694bea02995db9d4ef396721aa0b66764`; blob `1e1af282c4f49f5605aa24263bba868bc12b8614`.
+- **Correction:** immediately after creating the temporary test directory, the fixture now calls `JournalCommittedDiskUsage.resetForTest()`, `registerRoot(directory)`, and `reconcileRoot()` before opening the WAL and constructing/writing the sharded index. This matches the established isolated-root setup in `JournalShardedIndexStartupSafetyTest`.
+- **Post-change source verification:** re-fetched the file from `pnx-terra-standalone-integration`; verified all three initialization calls occur before `new JournalShardedIndex(indexRoot)`. No production source, admission threshold, root validation, or cleanup behavior was changed.
+- **Next verification:** fresh Core overlay regression CI must demonstrate that `PlacementJournalFailedOpenCleanupTest` passes and the complete regression script exits successfully. The already-running full integration run `47176827820` / job `144509390381` is tracked separately; it checks Terra/Core/adapter compile and packaging.
+- **Verification boundary:** fixture correction IMPLEMENTED + SOURCE-VERIFIED; BUILD/TESTS after this change pending. No runtime server verification. Stage 1.3 remains IN PROGRESS.
