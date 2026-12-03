@@ -31,7 +31,7 @@ public final class JournalShardedIndexTest {
     }
 
     private static void roundTripsAndUpdatesPartitionedEntries() throws Exception {
-        Path directory = Files.createTempDirectory("journal-sharded-index");
+        Path directory = newRegisteredDirectory("journal-sharded-index");
         String updatedKey = "placement:stable-id-257";
         try (JournalShardedIndex index = new JournalShardedIndex(directory)) {
             for (int value = 0; value < 6_000; value++) {
@@ -62,7 +62,7 @@ public final class JournalShardedIndexTest {
     }
 
     private static void removesAbandonedTemporaryFilesOnOpen() throws Exception {
-        Path directory = Files.createTempDirectory("journal-sharded-index-stale-temp");
+        Path directory = newRegisteredDirectory("journal-sharded-index-stale-temp");
         Path shardDirectory = directory.resolve("placements/0a");
         Files.createDirectories(shardDirectory);
         Path abandoned = shardDirectory.resolve("0b.idx-crash-residue.tmp");
@@ -81,7 +81,7 @@ public final class JournalShardedIndexTest {
     }
 
     private static void rejectsCorruptShardWithoutReturningPartialValues() throws Exception {
-        Path directory = Files.createTempDirectory("journal-sharded-index-corrupt");
+        Path directory = newRegisteredDirectory("journal-sharded-index-corrupt");
         String key = "anchor:world:12:-4";
         try (JournalShardedIndex index = new JournalShardedIndex(directory)) {
             index.put("anchors", key, bytes("started"));
@@ -94,7 +94,7 @@ public final class JournalShardedIndexTest {
     }
 
     private static void rejectsTruncatedShardWithoutReturningPartialValues() throws Exception {
-        Path directory = Files.createTempDirectory("journal-sharded-index-truncated");
+        Path directory = newRegisteredDirectory("journal-sharded-index-truncated");
         String key = "truncated-shard-key";
         try (JournalShardedIndex index = new JournalShardedIndex(directory)) {
             index.put("anchors", key, bytes("complete-value"));
@@ -108,7 +108,7 @@ public final class JournalShardedIndexTest {
     }
 
     private static void enforcesExactEncodedShardByteLimit() throws Exception {
-        Path directory = Files.createTempDirectory("journal-sharded-index-byte-limit");
+        Path directory = newRegisteredDirectory("journal-sharded-index-byte-limit");
         try (JournalShardedIndex index = new JournalShardedIndex(directory)) {
             List<String> keys = keysInSameShard(index, "placements", 3);
             byte[] firstValue = new byte[64 * 1024 * 1024];
@@ -142,7 +142,7 @@ public final class JournalShardedIndexTest {
     }
 
     private static void countsManySmallValuesBeforePublishing() throws Exception {
-        Path directory = Files.createTempDirectory("journal-sharded-index-many-small-values");
+        Path directory = newRegisteredDirectory("journal-sharded-index-many-small-values");
         try (JournalShardedIndex index = new JournalShardedIndex(directory)) {
             List<String> keys = keysInSameShard(index, "placements", 128);
             byte[] value = new byte[32];
@@ -157,7 +157,7 @@ public final class JournalShardedIndexTest {
     }
 
     private static void reservesTemporaryReplacementBytesAgainstRootQuota() throws Exception {
-        Path directory = Files.createTempDirectory("journal-sharded-index-replacement-peak");
+        Path directory = newRegisteredDirectory("journal-sharded-index-replacement-peak");
         try (JournalShardedIndex index = new JournalShardedIndex(directory)) {
             String key = "replacement-peak-key";
             byte[] original = bytes("durable-original");
@@ -183,7 +183,7 @@ public final class JournalShardedIndexTest {
     }
 
     private static void preflightBatchChecksSequentialSameShardReplacementPeak() throws Exception {
-        Path directory = Files.createTempDirectory("journal-sharded-index-preflight-batch");
+        Path directory = newRegisteredDirectory("journal-sharded-index-preflight-batch");
         try (JournalShardedIndex index = new JournalShardedIndex(directory)) {
             List<String> keys = keysInSameShard(index, "placements", 2);
             byte[] value = bytes("x");
@@ -242,8 +242,11 @@ public final class JournalShardedIndexTest {
     }
 
     private static void serializesShardReadsAcrossIndexInstances() throws Exception {
-        Path firstDirectory = Files.createTempDirectory("journal-shard-gate-first");
-        Path secondDirectory = Files.createTempDirectory("journal-shard-gate-second");
+        JournalCommittedDiskUsage.resetForTest();
+        Path sharedRoot = Files.createTempDirectory("journal-shard-gate-root");
+        JournalCommittedDiskUsage.registerRoot(sharedRoot);
+        Path firstDirectory = Files.createDirectories(sharedRoot.resolve("first-index"));
+        Path secondDirectory = Files.createDirectories(sharedRoot.resolve("second-index"));
         try (JournalShardedIndex first = new JournalShardedIndex(firstDirectory);
              JournalShardedIndex second = new JournalShardedIndex(secondDirectory)) {
             first.put("placements", "first-world-key", bytes("first"));
@@ -278,6 +281,13 @@ public final class JournalShardedIndexTest {
             require(text(value.get()).equals("second"),
                     "cross-world shard read returned an unexpected value");
         }
+    }
+
+    private static Path newRegisteredDirectory(String prefix) throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
+        Path directory = Files.createTempDirectory(prefix);
+        JournalCommittedDiskUsage.registerRoot(directory);
+        return directory;
     }
 
     private static void require(boolean condition, String message) {
