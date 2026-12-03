@@ -2498,3 +2498,18 @@
 - **Changed policy:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md`; commit `c6d91283309b4ce4814e59c410fb4a06381df045`; verified blob `477b3690882334809ed2d0e1b6f5f6a8b82aff5e`.
 - **Change:** Section 40.8 now states that `pnxterra.journal.heap.testOnlyAllowHeapOnly=true` is set exclusively by `validation/run-core-tests.sh` for CI hosts without visible cgroup memory files and must never be set in server deployments. Production continues to fail closed if cgroup v1/v2 limit/current cannot be discovered.
 - **Status:** policy updated and SOURCE-VERIFIED; no new CI/runtime claim; Stage 1.3 remains IN PROGRESS.
+
+
+
+### 2026-12-03 — LOG-0191 — Pre-change diagnosis: duplicate Javadoc leaves a dangling documentation comment under -Werror
+- **UTC timestamp:** 2026-12-03T17:39:00Z (recorded at the current CI diagnosis checkpoint; runner log timestamps are UTC).
+- **Стадия / мини-стадия:** 1 / 1.3 (post-change CI diagnosis; source stabilization).
+- **Тип:** PRE-CHANGE-AUDIT | STRICT-COMPILER-WARNING | TEST-GATE-BLOCKER.
+- **Checked CI:** PNX Core overlay CI v2 run `47164349150`, job `144460180807`, source commit `c6d91283309b4ce4814e59c410fb4a06381df045`.
+- **Observed:** production overlay compilation completed with `BUILD SUCCESSFUL`. The subsequent platform-neutral regression compilation failed because javac emitted `[dangling-doc-comments]` at `PlacementJournal.java:368`; the runner uses `-Werror`, so the single warning became a hard failure. No regression suite executed in this job.
+- **Exact source cause:** `PlacementJournal.checkpointSnapshot()` has two consecutive Javadoc blocks. The first describes the consistent checkpoint view; the second describes the compatibility/test materializer. Only one documentation comment can attach to the declaration, leaving the preceding block dangling.
+- **Source baseline:** active branch `pnx-terra-standalone-integration`; fetched `PlacementJournal.java` blob `39639a52e7b039c0d62d21ad3d24bb08f6944c79`. Fetched ledger blob before this record: `07d299500e7247bfa95c87e7f6d1c45be2a1efd8`.
+- **Bounded correction:** merge both accurate descriptions into one Javadoc block directly above `checkpointSnapshot()`. Preserve the compatibility/test-only warning and the lock-consistency description; do not change method behavior or production policy.
+- **CI separation:** current full Standalone Core + Terra integration run `47164348952`, job `144460307027`, has completed steps 1–12 and is still compiling at step 13. It is independent of the Core overlay test-runner warning and must be allowed to finish; do not infer integration success or failure yet.
+- **Evidence boundary:** overlay production compile BUILD PASSED; regression compilation TESTS NOT PASSED due to a source documentation warning promoted by `-Werror`; no tests executed. Full integration build IN PROGRESS. No live PNX server/runtime action.
+- **Статус:** exact test-gate blocker diagnosed; correction NOT YET IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
