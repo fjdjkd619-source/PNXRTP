@@ -4,7 +4,9 @@
 **Audit date:** 2026-12-03 UTC
 **Repository:** fjdjkd619-source/PNXRTP
 **Working branch:** pnx-terra-standalone-integration
-**Audited HEAD:** 11f4fab7b8413a653aa8910a929a42cdb445d9c0
+**Original Stage 1.2 source baseline:** 11f4fab7b8413a653aa8910a929a42cdb445d9c0
+**Follow-up source audit HEAD:** e2a7365645e2f7d3208fa732d89e86fb053e99a1
+**Latest documentation HEAD:** 5599d2268a7ba5b7906f6c1b3e1686c93411be1c
 **Protected refs rechecked:** pnx-core-standalone @ 94366754702c88cdeea4a2f6316a6785c1099251; R16 @ b2a0b05aba07e1a467d41e6ab6782edcef14bbc0. Neither was modified.
 
 ## 1. Scope and evidence
