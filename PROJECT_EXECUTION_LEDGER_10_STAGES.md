@@ -1028,3 +1028,13 @@
 - **Boundary:** this primitive is not yet wired to WAL, shard temp or maintenance paths. It is process-local, not cross-process; key collisions between distinct stores with the same name/type conservatively share a bucket; it does not track committed journal ceiling J or startup reconciliation.
 - **Validation:** source refetch only; no tests/build/server/runtime/disk-full fault injection executed.
 - **Status:** slice 1.3-F IN PROGRESS; primitive IMPLEMENTED + SOURCE-VERIFIED, integration pending.
+
+### 2026-12-03 — LOG-0070 — Maintenance gate now reserves the 1.5 GiB FileStore envelope
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-F).
+- **Тип:** SOURCE-FIX | MAINTENANCE-DISK-ADMISSION | POST-CHANGE-VERIFICATION.
+- **Pre-change record:** LOG-0068; reservation primitive LOG-0069.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalMaintenanceGate.java`.
+- **Изменения:** added path-aware `acquire(Path)` and `tryAcquire(Path)`; each successful path-aware lease reserves the Section 40 maintenance envelope of 1.5 GiB through `JournalDiskBudget` while the fair global maintenance lock is held. Reservation failure releases the lock and fails closed. Lease exposes `retainDiskReservation()` for ambiguous cleanup failures. No-argument variants remain for synchronization-only unit tests; production callers must be migrated to path-aware overloads.
+- **Post-change verification:** active branch HEAD `97d31255b1f563249bbd19c3f20cfbe5f8a3f73a`; gate source refetched, blob SHA `37b7a48f647914d9588f87c21fe1bd3409f0536d`. Verified 1.5 GiB reservation, path-aware blocking/nonblocking admission, unlock on reservation failure and retained-reservation hook. Source commit: `97d31255b1f563249bbd19c3f20cfbe5f8a3f73a`.
+- **Boundary:** production call sites are not yet migrated; no production disk reservation is claimed until they pass a path. No tests/build/runtime executed.
+- **Status:** slice 1.3-F IN PROGRESS; maintenance gate primitive IMPLEMENTED + SOURCE-VERIFIED, callers pending.
