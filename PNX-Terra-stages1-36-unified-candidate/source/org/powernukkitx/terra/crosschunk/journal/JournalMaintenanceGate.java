@@ -24,6 +24,10 @@ final class JournalMaintenanceGate {
         }
     }
 
+    static Lease tryAcquire() {
+        return LOCK.tryLock() ? new Lease() : null;
+    }
+
     static final class Lease implements AutoCloseable {
         private boolean closed;
 
