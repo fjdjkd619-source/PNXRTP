@@ -2130,3 +2130,14 @@
 - **Post-change source verification:** both files were re-fetched from the active branch. Confirmed reservation call precedes `FileChannel.open(evidence, CREATE_NEW, WRITE)`, cleanup failure retains the reservation, and the recovery regression includes the reservation-release assertion. Branch HEAD at verification: `341e2f2c72a24d6cff64909e86c201865281afe0`.
 - **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; the updated regression awaits CI execution. No BUILD PASSED / TESTS PASSED claim. No live server/runtime action.
 - **Статус:** torn-tail reserve-before-copy IMPLEMENTED + SOURCE-VERIFIED; CI pending; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0160 — Regression compile exposed package-visibility error in torn-tail reservation assertion
+- **UTC timestamp:** 2026-12-03T15:49:26.680Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-change CI diagnosis).
+- **Тип:** CI-FAILURE-DIAGNOSIS | TEST-SOURCE-DEFECT | FIX-PLANNED.
+- **Checked CI:** PNX Core overlay CI v2 run `47142615394`, job `144381926449`, source commit `341e2f2c72a24d6cff64909e86c201865281afe0`.
+- **Observed result:** production patch application and compilation step succeeded (`BUILD SUCCESSFUL`). The regression-suite step failed during Java test compilation with one error in `Stage37WalRecoveryTest.java:81`: `JournalDiskBudget` is not visible from package `org.powernukkitx.terra.crosschunk` because the class is package-private in `org.powernukkitx.terra.crosschunk.journal`. This is a test placement/visibility mistake introduced by the new assertion, not a production source compilation failure and not a runtime failure.
+- **Correction:** remove the cross-package reference from `Stage37WalRecoveryTest`; move the successful torn-tail reservation-release assertion into `JournalDiskBudgetTest` (same `.journal` package), where it can create a small WAL, append a provably incomplete final frame, recover it, and inspect `JournalDiskBudget.reservedBytesForTest` without widening production visibility.
+- **Evidence boundary:** BUILD PASSED for production overlay compilation; TESTS NOT PASSED for this CI attempt because test compilation failed. No source defect is inferred from this result. No live server/runtime action.
+- **Статус:** test correction NOT YET IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
