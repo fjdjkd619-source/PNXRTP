@@ -228,6 +228,16 @@
 - **Результат:** slice 1.3-B закрыт на уровне IMPLEMENTED + source-refetch verification. Вместе с 1.3-A это завершает локальное усиление bounded shard publication: streamed writes, pre-serialization bound, exact shard limit, per-root 320 MiB final/peak admission, startup fail-closed, cleanup regression coverage.
 - **Не выполнено:** тесты не запускались, сборка не выполнялась; TESTS PASSED / BUILD PASSED не заявляются. Не выполнены global FileStore budget, cross-world reservation, scratch/maintenance gate и weighted heap admission. Mini-stage 1.3 остаётся IN PROGRESS.
  
+### 2026-12-03 — LOG-0058 — Pre-change audit: cross-world maintenance concurrency
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-C).
+- **Тип:** PRE-CHANGE-AUDIT | CONCURRENCY-BOUNDARY | LIFECYCLE-REVIEW.
+- **Проверено до изменения:** active branch `pnx-terra-standalone-integration`; HEAD `6447cc70df438d2bea7fb41ec8db7b19a379605d`; Ledger blob `2a908ae40d6aab4eb4e5c1a019ae26a806e7301a`. Re-fetched source baselines: `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d`; `PnxGenerationJournalRuntime.java` blob `15070c978e087cfbd54812c9fce787f1cf1c6daf`; `JournalEventExternalCompactor.java` blob `28469c8ac13b7c0f33bbc07a54d6ec83a7a9b956`; `JournalCheckpoint.java` blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`.
+- **Выяснено:** каждый world runtime открывает отдельный `PlacementJournal`; в каждом WAL есть свой instance `ReentrantLock`; `compact()` под этим локальным lock запускает внешнюю сортировку, временные run/merge/dedup/output spool и checkpoint publication. Между разными worlds нет общего process-wide maintenance permit. Следовательно параллельные compactions могут одновременно занимать scratch budget, который Section 40 проектировался как один тяжёлый maintenance reservation.
+- **Scope slice 1.3-C:** добавить process-wide fair maintenance gate для `PlacementJournal.compact()`, который сериализует тяжёлые compaction pipelines между всеми journal instances в одном JVM. Gate должен приобретаться до instance lock (чтобы не удерживать world lock в ожидании), освобождаться гарантированно через AutoCloseable lease, interruption преобразуется в IOException с восстановлением interrupt flag.
+- **Не решается этой мини-стадией:** cross-process coordination, FileStore-aware byte accounting, startup recovery gating, heap reservation, отдельные direct checkpoint calls. Не заявлять, что это уже общий disk budget.
+- **План проверки:** unit regression с двумя потоками подтверждает, что одновременно внутри gate находится максимум один поток; проверка interrupted waiter; source refetch. Без запуска тестов нельзя заявлять TESTS PASSED.
+- **Статус:** mini-stage 1.3 IN PROGRESS; slice 1.3-C начат после pre-change записи.
+ 
 ### 2026-12-03 — LOG-0052 — Stage 1.3 stabilization start (pre-change record)
 - **Стадия / мини-стадия:** 1 / 1.3.
 - **Тип:** PRE-CHANGE-AUDIT | SOURCE-BASELINE | STABILIZATION-PLAN.
