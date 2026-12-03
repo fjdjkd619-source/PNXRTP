@@ -68,6 +68,7 @@ final class JournalEventExternalCompactor {
         if (Files.exists(outputAbsolute)) throw new IOException("Compactor output spool already exists");
 
         JournalEventSpool result = null;
+        Throwable primaryFailure = null;
         try (JournalEventSpool deduplicated = new JournalEventSpool(deduplicatedSpoolPath)) {
             buildRuns(source, scratchDirectory, identityRuns, IDENTITY_ORDER);
             List<Path> sortedIdentityRuns = collapseRuns(
@@ -79,15 +80,51 @@ final class JournalEventExternalCompactor {
             result = new JournalEventSpool(outputAbsolute);
             mergeRuns(sortedSequenceRuns, SEQUENCE_ORDER, result::append);
             return result;
-        } catch (IOException | RuntimeException failure) {
+        } catch (IOException | RuntimeException | Error failure) {
+            primaryFailure = failure;
             if (result != null) {
                 try { result.close(); } catch (IOException cleanup) { failure.addSuppressed(cleanup); }
             }
             throw failure;
         } finally {
+            try {
+                cleanupArtifacts(identityRuns, sequenceRuns, deduplicatedSpoolPath, primaryFailure);
+            } catch (IOException cleanupFailure) {
+                if (result != null) {
+                    try { result.close(); } catch (IOException closeFailure) {
+                        cleanupFailure.addSuppressed(closeFailure);
+                    }
+                }
+                throw cleanupFailure;
+            }
+        }
+    }
+
+    /** Attempts every scratch cleanup group and preserves the primary operation failure. */
+    static void cleanupArtifacts(List<Path> identityRuns, List<Path> sequenceRuns,
+                                 Path deduplicatedSpoolPath, Throwable primaryFailure)
+            throws IOException {
+        IOException cleanupFailure = null;
+        try {
             deleteRuns(identityRuns);
+        } catch (IOException failure) {
+            cleanupFailure = failure;
+        }
+        try {
             deleteRuns(sequenceRuns);
+        } catch (IOException failure) {
+            if (cleanupFailure == null) cleanupFailure = failure;
+            else cleanupFailure.addSuppressed(failure);
+        }
+        try {
             Files.deleteIfExists(deduplicatedSpoolPath);
+        } catch (IOException failure) {
+            if (cleanupFailure == null) cleanupFailure = failure;
+            else cleanupFailure.addSuppressed(failure);
+        }
+        if (cleanupFailure != null) {
+            if (primaryFailure != null) primaryFailure.addSuppressed(cleanupFailure);
+            else throw cleanupFailure;
         }
     }
 
