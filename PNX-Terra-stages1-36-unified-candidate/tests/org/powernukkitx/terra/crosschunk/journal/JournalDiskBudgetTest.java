@@ -17,6 +17,8 @@ public final class JournalDiskBudgetTest {
 
     public static void main(String[] args) throws Exception {
         rejectsInvalidAndImpossibleReservations();
+        stableTotalQuotaDoesNotShrinkAsBytesCommit();
+        committedAdmissionIncludesUnopenedSiblingWorlds();
         doesNotWalkPastAnUnverifiablePath();
         reservationsAreSharedAcrossPathsToOneFileStore();
         retainedReservationsSurviveCloseUntilVerifiedRelease();
@@ -33,6 +35,53 @@ public final class JournalDiskBudgetTest {
         nearestExisting.close();
     }
 
+
+    private static void stableTotalQuotaDoesNotShrinkAsBytesCommit() throws Exception {
+        long first = JournalDiskBudget.calculateMaximumCommittedBytes(1_000L, 700L, 100L, 200L, 100L);
+        long afterCommit = JournalDiskBudget.calculateMaximumCommittedBytes(1_000L, 650L, 150L, 200L, 100L);
+        require(first == 200L && afterCommit == 200L,
+                "total J ceiling changed when committed bytes moved from free to allocated space");
+        require(JournalDiskBudget.calculateMaximumCommittedBytes(1_000L, 1_000L, 0L, 100L, 100L) == 200L,
+                "20-percent total journal ceiling was not applied");
+        require(JournalDiskBudget.calculateMaximumCommittedBytes(1_000L, 100L, 100L, 200L, 100L) == 0L,
+                "quota did not fail closed when protected physical headroom was exhausted");
+        expectIOException(() -> JournalDiskBudget.calculateMaximumCommittedBytes(
+                Long.MAX_VALUE, Long.MAX_VALUE, Long.MAX_VALUE, 0L, 0L));
+    }
+
+    private static void committedAdmissionIncludesUnopenedSiblingWorlds() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
+        Path root = Files.createTempDirectory("journal-global-committed-admission");
+        Path unopenedWorldWal = root.resolve("unopened-world-dimension-2.pnxterra.wal");
+        Files.write(unopenedWorldWal, new byte[17]);
+        JournalCommittedDiskUsage.registerRoot(root);
+        JournalCommittedDiskUsage.Snapshot inventory = JournalCommittedDiskUsage.reconcileRoot();
+        FileStore store = Files.getFileStore(root);
+        long committed = inventory.bytesByStore().getOrDefault(JournalCommittedDiskUsage.storeKey(store), 0L);
+        require(committed == 17L,
+                "global root inventory omitted a WAL belonging to a world that is not open");
+
+        long maximum = JournalDiskBudget.calculateMaximumCommittedBytes(
+                store.getTotalSpace(), store.getUsableSpace(), committed,
+                Math.max(2L * GIB, store.getTotalSpace() / 5L), 1536L * 1024L * 1024L);
+        Path nextWorldWal = root.resolve("next-world.pnxterra.wal");
+        if (maximum <= committed) {
+            expectIOException(() -> JournalDiskBudget.reserveCommitted(nextWorldWal, 1L));
+            return;
+        }
+
+        long firstReservationBytes = maximum - committed;
+        JournalDiskBudget.Lease first = JournalDiskBudget.reserveCommitted(nextWorldWal, firstReservationBytes);
+        try {
+            require(JournalDiskBudget.committedReservedBytesForTest(root) == firstReservationBytes,
+                    "active committed reservations were not tracked process-wide");
+            expectIOException(() -> JournalDiskBudget.reserveCommitted(nextWorldWal, 1L));
+        } finally {
+            first.close();
+        }
+        require(JournalDiskBudget.committedReservedBytesForTest(root) == 0L,
+                "committed quota reservation was not released after the lease closed");
+    }
 
     private static void doesNotWalkPastAnUnverifiablePath() throws Exception {
         Path directory = Files.createTempDirectory("journal-disk-budget-unverifiable");
