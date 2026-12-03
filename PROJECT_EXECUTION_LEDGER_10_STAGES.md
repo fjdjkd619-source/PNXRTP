@@ -1581,13 +1581,13 @@
 - **Итог:** the Stage 1.3-S test-boundary defect is corrected; retained lease lifecycle is deterministically verified. Stage 1.3 remains IN PROGRESS.
 
 
-### 2026-12-03 — LOG-0118 — Standalone Terra integration compile failure traced to omitted journal dependency in overlay script
+### 2026-12-03 — LOG-0119 — Standalone Terra integration compile failure traced to omitted journal dependency in overlay script
 - **Стадия / мини-стадия:** 1 / 1.3 (integration verification repair audit).
 - **Тип:** CI-FAILURE-AUDIT | SOURCE-OVERLAY-COMPLETENESS | PRE-CHANGE-RECORD.
-- **Проверенный HEAD:** `813120af59b0e65eb3804794e8afff238b0a4931` on `pnx-terra-standalone-integration`; branch HEAD was re-read before recording.
-- **CI evidence:** `Standalone Core + Terra integration build`, run `47098757361`, job `144226674370`, checked out exactly this HEAD. Stage 1–48 application, ConfigPack migration/bounds generation and standalone Core preparation completed successfully. `Compile Terra, standalone Core and PNX-Terra adapter` failed at adapter `:compileJava`.
+- **Проверенный HEAD перед аудитом:** `813120af59b0e65eb3804794e8afff238b0a4931` on `pnx-terra-standalone-integration`; the branch was read before inspecting the overlay script. The CI run below had checked out its parent candidate commit `f60cc20e2ff5f143b6c4a78e8391a94ae0311056`; the source/overlay omission was confirmed still present at the newer branch HEAD.
+- **CI evidence:** `Standalone Core + Terra integration build`, run `47098757361`, job `144226674370`, checked out exactly `f60cc20e2ff5f143b6c4a78e8391a94ae0311056`. Stage 1–48 application, ConfigPack migration/bounds generation and standalone Core preparation completed successfully. `Compile Terra, standalone Core and PNX-Terra adapter` failed at adapter `:compileJava`.
 - **Exact compiler errors:** `JournalShardedIndex.java:353` and `JournalEventSpool.java:35` both report `package JournalDiskBudget does not exist`.
 - **Root cause confirmed by source audit:** `apply-stages1-48.sh` explicitly overlays `JournalEventSpool.java`, `JournalShardedIndex.java`, and `JournalEventExternalCompactor.java` (lines 123–129), but omits their required sibling source `JournalDiskBudget.java`. The candidate source exists at `source/org/powernukkitx/terra/crosschunk/journal/JournalDiskBudget.java`; the overlay script does not install or compare it. This is a deterministic overlay dependency omission, not a package/import typo in the two consuming classes.
 - **Scope for repair:** add `JournalDiskBudget.java` to the same canonical journal overlay loop and add an explicit source/target `cmp` check, keeping the pinned adapter and production quota implementation unchanged. Re-run the integration workflow on the repaired HEAD.
-- **Additional current CI evidence:** on the same candidate HEAD, `PNX Core overlay CI v2` run `47098757196` completed successfully, including platform-neutral regression suites; `Standalone Core overlay compile` run `47098757251` completed successfully. These do not override the failed full integration compile.
+- **Additional CI evidence for candidate `f60cc20e...`:** `PNX Core overlay CI v2` run `47098757196` completed successfully, including platform-neutral regression suites; `Standalone Core overlay compile` run `47098757251` completed successfully. These do not override the failed full integration compile.
 - **Status:** integration compile FAILED; root cause isolated; overlay repair pending. Stage 1.3 remains IN PROGRESS.
