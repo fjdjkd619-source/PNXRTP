@@ -1452,3 +1452,13 @@
 - **Ограничения scope:** preserve reserve-before-create, atomic replacement, totalBytes update ordering, and the existing WAL fail-closed behavior. Do not release a retained reservation without verified path absence.
 - **Evidence boundary:** static source audit only. No tests/build/runtime or injected publication I/O failure executed.
 - **Status:** Stage 1.3 IN PROGRESS; slice 1.3-S pre-change audit recorded, implementation not started.
+
+
+### 2026-12-03 — LOG-0107 — Shard temp cleanup verifies absence and preserves the primary publication failure
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-S).
+- **Тип:** SOURCE-FIX | TEMP-CLEANUP-VERIFICATION | RESERVATION-RETENTION | POST-CHANGE-SOURCE-CHECK.
+- **Pre-change record:** LOG-0106.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java`.
+- **Изменения:** extracted `deleteTemporaryFileOrRetain`. It attempts deletion and then verifies path absence using `NOFOLLOW_LINKS`. If deletion or verification is uncertain, it retains the disk lease; if a primary publication failure exists, the cleanup failure is attached as suppressed. `publishShard` now captures and rethrows `IOException | RuntimeException | Error` unchanged, invokes the helper for unpublished temps, and closes the lease in a nested finally (a retained lease remains charged).
+- **Post-change source verification:** branch HEAD `b9801c3724d5c202945a4a889625593c5ea04d84`; source blob `3881de8a1d5a69513a048aad6a8fc99d262b0eb5`. Re-fetched source confirms helper invocation, NOFOLLOW absence verification, retained reservation, suppressed cleanup failure, and primary Error handling.
+- **Промежуточный статус:** production fix IMPLEMENTED + SOURCE-VERIFIED; reservation-retention regression and mini-slice close pending. No tests/build/runtime executed.
