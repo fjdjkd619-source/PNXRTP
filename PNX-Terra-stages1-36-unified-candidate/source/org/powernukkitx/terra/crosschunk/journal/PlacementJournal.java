@@ -973,7 +973,7 @@ public final class PlacementJournal implements AutoCloseable {
     /** A durable marker proves that the checkpoint covers every byte in the old WAL. */
     private void finishInterruptedCompaction() throws IOException {
         if (!JournalFileSystem.exists(compactionMarkerPath)) return;
-        if (!Files.exists(checkpointPath))
+        if (!JournalFileSystem.exists(checkpointPath))
             throw new IOException("WAL compaction marker exists without its checkpoint; refusing recovery");
         long markerWatermark = JournalCompactionMarker.read(compactionMarkerPath);
         if (markerWatermark != checkpointWatermark)
