@@ -199,6 +199,15 @@
 - **Результат:** stabilization slice 1.3-A закрыт на уровне IMPLEMENTED + source-refetch verification. Mini-stage 1.3 остаётся IN PROGRESS; следующие задачи — process-wide FileStore-aware disk admission, maintenance/scratch reservation, weighted heap admission и интеграция lifecycle в runtime/journal.
 - **Ограничения:** regression tests добавлены, но не запускались; следовательно TESTS PASSED не заявляется. Сборка не запускалась; BUILD PASSED не заявляется. Настоящий сервер не запускался; RUNTIME VERIFIED не заявляется. 320 MiB — локальная quota root, не замена глобальному координатору. Возможность атомарной замены и directory force всё ещё зависит от файловой системы.
  
+### 2026-12-03 — LOG-0055 — Pre-change audit: shard replacement peak and over-quota reconciliation
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-B).
+- **Тип:** PRE-CHANGE-AUDIT | QUOTA-CORRECTNESS | FAILURE-MODE-REVIEW.
+- **Проверено до изменения:** active branch `pnx-terra-standalone-integration`; HEAD `d6d5d9fe17b2eb339e9913dfd7dd2a4d3eaf3ad6`; Ledger blob `edf37c1a49344ade4c293c5930659a20010f28bb`; source blob `e99c13184fa4eeb1a7d83e334e5e2e3439db107e`; regression-test blob `529e03652d8fe6c1f9e13d4818e5cfb65ffee25e`.
+- **Новые дефекты в slice 1.3-A:** проверка total index quota вычитает старый shard до учёта нового, поэтому не учитывает одновременное существование старого файла и temp-файла во время atomic replacement; временный пик диска может превысить 320 MiB. Кроме того, при startup `measureBytes(root)` выше cap сбрасывает `totalBytes` в ноль вместо отказа; последующие writes получают фиктивно свободную квоту. Оба поведения противоречат fail-closed storage policy Section 40.
+- **План исправления:** preflight должен резервировать полный временный размер нового shard поверх всех текущих файлов до atomic move; если существующее дерево уже превышает cap — constructor должен завершаться IOException и сохранять файлы, не обнуляя счётчик. Проверить reject без повреждения предыдущего shard, отсутствие temp residue и startup fail-closed на over-quota дереве.
+- **Ограничения:** это per-root local quota correctness, не общий FileStore-aware budget и не heap coordinator. Не запускать сервер. Тесты/сборка не объявляются пройденными без выполнения.
+- **Статус:** mini-stage 1.3 остаётся IN PROGRESS; slice 1.3-B начат после записи pre-change audit.
+ 
 ### 2026-12-03 — LOG-0052 — Stage 1.3 stabilization start (pre-change record)
 - **Стадия / мини-стадия:** 1 / 1.3.
 - **Тип:** PRE-CHANGE-AUDIT | SOURCE-BASELINE | STABILIZATION-PLAN.
