@@ -5,7 +5,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 
 public final class JournalShardedIndexTest {
     private JournalShardedIndexTest() { }
@@ -22,6 +25,7 @@ public final class JournalShardedIndexTest {
         enforcesExactEncodedShardByteLimit();
         countsManySmallValuesBeforePublishing();
         reservesTemporaryReplacementBytesAgainstRootQuota();
+        serializesShardReadsAcrossIndexInstances();
     }
 
     private static void roundTripsAndUpdatesPartitionedEntries() throws Exception {
@@ -187,6 +191,45 @@ public final class JournalShardedIndexTest {
             throw new AssertionError("expected IOException");
         } catch (IOException expected) {
             // Expected fail-closed behavior.
+        }
+    }
+
+    private static void serializesShardReadsAcrossIndexInstances() throws Exception {
+        Path firstDirectory = Files.createTempDirectory("journal-shard-gate-first");
+        Path secondDirectory = Files.createTempDirectory("journal-shard-gate-second");
+        try (JournalShardedIndex first = new JournalShardedIndex(firstDirectory);
+             JournalShardedIndex second = new JournalShardedIndex(secondDirectory)) {
+            first.put("placements", "first-world-key", bytes("first"));
+            second.put("placements", "second-world-key", bytes("second"));
+
+            JournalShardGate.Lease held = JournalShardGate.acquire();
+            CountDownLatch attempting = new CountDownLatch(1);
+            CountDownLatch completed = new CountDownLatch(1);
+            AtomicReference<byte[]> value = new AtomicReference<>();
+            AtomicReference<Throwable> failure = new AtomicReference<>();
+            Thread reader = new Thread(() -> {
+                attempting.countDown();
+                try {
+                    value.set(second.get("placements", "second-world-key"));
+                    completed.countDown();
+                } catch (Throwable problem) {
+                    failure.set(problem);
+                }
+            }, "journal-shard-cross-world-reader");
+            try {
+                reader.start();
+                require(attempting.await(5, TimeUnit.SECONDS), "cross-world shard reader did not start");
+                require(!completed.await(100, TimeUnit.MILLISECONDS),
+                        "second index materialized a shard while the process-wide permit was held");
+            } finally {
+                held.close();
+                reader.join(5_000);
+            }
+            require(!reader.isAlive(), "cross-world shard reader did not terminate");
+            require(completed.getCount() == 0, "cross-world shard reader did not proceed after permit release");
+            if (failure.get() != null) throw new AssertionError("cross-world shard read failed", failure.get());
+            require(text(value.get()).equals("second"),
+                    "cross-world shard read returned an unexpected value");
         }
     }
 
