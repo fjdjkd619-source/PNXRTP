@@ -42,6 +42,7 @@ public final class PlacementJournal implements AutoCloseable {
     private final Path checkpointPath;
     private final Path compactionMarkerPath;
     private final Path scratchDirectory;
+    private final Path indexDirectory;
     private final FileChannel channel;
     private final FileLock processLock;
     private final ReentrantLock lock = new ReentrantLock();
@@ -67,6 +68,7 @@ public final class PlacementJournal implements AutoCloseable {
         this.checkpointPath = path.resolveSibling(path.getFileName() + ".checkpoint");
         this.compactionMarkerPath = path.resolveSibling(path.getFileName() + ".compact");
         this.scratchDirectory = path.resolveSibling(path.getFileName() + ".scratch");
+        this.indexDirectory = path.resolveSibling(path.getFileName() + ".indexes");
         Path parent = path.toAbsolutePath().getParent();
         if (parent != null) Files.createDirectories(parent);
         channel = FileChannel.open(path, CREATE, READ, WRITE);
@@ -88,14 +90,14 @@ public final class PlacementJournal implements AutoCloseable {
             // Scratch files are never authoritative. The exclusive WAL lock makes it safe
             // to discard residue from an interrupted compaction before rebuilding history.
             clearScratchDirectory(scratchDirectory);
-            Path indexRoot = path.resolveSibling(path.getFileName() + ".indexes");
-            clearDerivedIndexDirectory(indexRoot);
-            placementStore = new JournalShardedIndex(indexRoot);
+            clearDerivedIndexDirectory(indexDirectory);
+            placementStore = new JournalShardedIndex(indexDirectory);
             history = createHistorySpool();
             loadCheckpoint();
             finishInterruptedCompaction();
             recover();
             channel.position(channel.size());
+            reconcileCommittedDiskUsage();
         } catch (IOException | RuntimeException failure) {
             if (maintenanceLease != null) maintenanceLease.retainDiskReservation();
             if (history != null) {
@@ -139,6 +141,7 @@ public final class PlacementJournal implements AutoCloseable {
                 throw failure;
             }
             nextSequence++;
+            reconcileCommittedDiskUsage();
             return sequence;
         } finally { lock.unlock(); }
     }
@@ -173,6 +176,7 @@ public final class PlacementJournal implements AutoCloseable {
             }
             retainedIdentityBytes += identityBytes;
             nextSequence++;
+            reconcileCommittedDiskUsage();
             return sequence;
         } finally { lock.unlock(); }
     }
@@ -213,6 +217,7 @@ public final class PlacementJournal implements AutoCloseable {
             }
             if (newIdentity) retainedIdentityBytes += identityBytes;
             nextSequence++;
+            reconcileCommittedDiskUsage();
             return sequence;
         } finally { lock.unlock(); }
     }
@@ -289,6 +294,7 @@ public final class PlacementJournal implements AutoCloseable {
             }
             if (newIdentity) retainedIdentityBytes += identityBytes;
             nextSequence++;
+            reconcileCommittedDiskUsage();
             return sequence;
         } finally { lock.unlock(); }
     }
@@ -325,6 +331,7 @@ public final class PlacementJournal implements AutoCloseable {
                 ensureOpen();
                 // Stream the retained history from disk; only compatibility snapshot APIs materialize it.
                 JournalCheckpoint.writeAtomically(destination, nextSequence - 1, history);
+                reconcileCommittedDiskUsage();
             } finally {
                 lock.unlock();
             }
@@ -381,6 +388,7 @@ public final class PlacementJournal implements AutoCloseable {
                         poisoned = true;
                         throw cleanupFailure;
                     }
+                    reconcileCommittedDiskUsage();
                 } finally {
                     if (!installed) compacted.close();
                 }
@@ -707,6 +715,17 @@ public final class PlacementJournal implements AutoCloseable {
         Path scratch = Files.createTempFile(scratchDirectory, prefix, ".spool");
         Files.delete(scratch);
         return new JournalEventSpool(scratch);
+    }
+
+    private void reconcileCommittedDiskUsage() throws IOException {
+        try {
+            JournalCommittedDiskUsage.reconcile(path, checkpointPath, compactionMarkerPath,
+                    scratchDirectory, indexDirectory);
+        } catch (IOException failure) {
+            poisoned = true;
+            throw new IOException("Committed journal disk inventory failed; journal is fail-closed until reopen: "
+                    + path, failure);
+        }
     }
 
     private void appendToHistory(JournalEvent event) throws IOException {
@@ -1258,6 +1277,9 @@ public final class PlacementJournal implements AutoCloseable {
                 if (failure == null) failure = e; else failure.addSuppressed(e);
             }
             placementStore.close();
+            try { reconcileCommittedDiskUsage(); } catch (IOException e) {
+                if (failure == null) failure = e; else failure.addSuppressed(e);
+            }
             try { processLock.release(); } catch (IOException e) {
                 if (failure == null) failure = e; else failure.addSuppressed(e);
             }
