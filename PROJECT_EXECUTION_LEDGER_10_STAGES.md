@@ -1058,3 +1058,13 @@
 - **Post-change verification:** active branch HEAD `d8312e628122264e4c12ece40cd9961931284639`; source refetched, blob SHA `faf38174f8722f04fd5adcde77229320af1a6e07`. Verified exact frame-byte calculation, reserve-before-write ordering, force inside lease lifetime, rollback and retain-on-rollback-failure behavior. Source commit: `d8312e628122264e4c12ece40cd9961931284639`.
 - **Boundary:** reservation protects WAL append transient bytes plus safety floor, not the full committed J ceiling. History-spool append is not yet wired and remains an explicit gap. No tests/build/runtime executed.
 - **Status:** slice 1.3-F IN PROGRESS; WAL append reservation IMPLEMENTED + SOURCE-VERIFIED; shard temp reservation pending.
+
+### 2026-12-03 — LOG-0073 — Shard replacement reserves temporary bytes against FileStore free space
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-F).
+- **Тип:** SOURCE-FIX | SHARD-FILESTORE-ADMISSION | CLEANUP-RETENTION | POST-CHANGE-VERIFICATION.
+- **Pre-change record:** LOG-0068; reservation primitive LOG-0069; shard concurrency gate LOG-0066.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java`.
+- **Изменения:** after the existing per-root peak-quota preflight and parent-directory creation, shard publication now reserves the complete new temporary shard size against the target FileStore before creating the temp file. Reservation spans stream write, file force, atomic replacement and directory force. If unpublished temp cleanup fails, the reservation is retained rather than optimistically released; otherwise it is released after publication or verified absence.
+- **Post-change verification:** active branch HEAD `c7aac04d707dc5470cacaf82c710cfe35f561670`; source refetched, blob SHA `52ac41aa27ffcbca0a3f7d01395e88e6f05d2ac8`. Verified reservation occurs before `createTempFile`, uses full `newSize`, and cleanup failure retains the reservation. Source commit: `c7aac04d707dc5470cacaf82c710cfe35f561670`.
+- **Boundary:** per-root 320 MiB peak quota remains in force; FileStore reserve adds a transient safety-floor check but does not implement committed journal ceiling J or history-spool reservation. No tests/build/runtime executed.
+- **Status:** slice 1.3-F IN PROGRESS; shard temporary reservation IMPLEMENTED + SOURCE-VERIFIED; regression coverage and remaining WAL/spool accounting pending.
