@@ -1474,3 +1474,16 @@
 - **Итог slice 1.3-S:** unpublished shard temp cleanup verifies absence, retains disk admission on uncertainty, and preserves the primary publication failure. Status: IMPLEMENTED + SOURCE-VERIFIED; mini-slice CLOSED.
 - **Ограничения:** regression source not executed. No Java compilation, core tests, full build, runtime, forced atomic-move/force failure, or OS-level cleanup failure during a live shard write executed. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED remain unassigned.
 - **Следующий шаг:** audit cross-instance/process consistency of shard root accounting and the boundary between the process-local shard gate and the WAL file lock. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0109 — Cross-instance/process shard consistency audit
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-T).
+- **Тип:** PRE-CHANGE-AUDIT | LOCK-ORDER | CROSS-PROCESS-OWNERSHIP | NO-CHANGE-JUSTIFIED-WITH-FOLLOW-UP.
+- **Проверка:** active branch HEAD at audit start `0cfcbda9c8c65c7075a9a4dcd2fac57111bd98ea`. Re-fetched `PlacementJournal.java`, `JournalShardGate.java`, and `JournalShardedIndex.java`.
+- **Подтверждённая защита:** `PlacementJournal` opens the WAL and acquires an OS-level `FileChannel.tryLock()` before taking the maintenance gate, clearing scratch/index trees, or constructing `JournalShardedIndex`. A second process opening the same WAL receives a fail-closed IOException. The index root is deterministically derived from that WAL path. `JournalShardGate` is intentionally JVM-local and serializes shard materialization/publication across independent journal roots; its scope is not misrepresented as cross-process coordination.
+- **Граница поддержки:** `JournalShardedIndex` is package-private and the production construction path is inside the exclusively locked `PlacementJournal`. Direct same-root index construction outside that owner path is not a supported cross-process coordination mechanism. Two manually created same-root index instances in one JVM could retain stale per-instance `totalBytes` snapshots even though the global gate serializes individual operations; production WAL ownership prevents that topology for a given journal.
+- **Отдельный найденный defect для следующего среза:** `PlacementJournal` constructor releases `processLock` and closes the channel only in a catch for `IOException | RuntimeException`; an `Error` during recovery/index reconstruction can bypass that cleanup and leave the WAL locked in the process. This is not a shard-gate defect and will be handled separately.
+- **Вывод:** no change to the lock hierarchy or cross-process gate is justified in this slice. Keep the WAL OS lock as the authoritative single-writer boundary. Record the constructor-Error cleanup gap for the next slice.
+- **Evidence boundary:** static source audit only. No multi-process lock test or same-root direct-index stress test executed.
+- **Статус:** slice 1.3-T CLOSED as AUDITED / NO LOCKING CHANGE REQUIRED; constructor Error cleanup remains open. Stage 1.3 IN PROGRESS.
+- **Следующий шаг:** fix and regression-test constructor resource cleanup for `Error` after the WAL lock has been acquired.
