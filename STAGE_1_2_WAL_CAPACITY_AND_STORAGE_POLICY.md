@@ -1486,3 +1486,22 @@ The physical free-space check remains separate and must ensure that active trans
 **Completeness requirement:** Jc must include all journal-owned data on the physical FileStore across all worlds/dimensions, including data belonging to worlds whose WAL is not currently open. A map containing only currently opened WAL snapshots is not sufficient evidence of a global quota. If complete inventory discovery, FileStore identity, or reconciliation is unavailable, the global admission decision must fail closed; no positive global J capacity may be claimed.
 
 This erratum clarifies the total-vs-incremental quota semantics required for implementation. It does not claim that global J admission is implemented, measured, tested or runtime verified. Stage 1.3 remains responsible for implementation; Stage 1.4 for executable regression/fault-injection; Stage 1.5 for the full integration build.
+
+## 40.8 Stage 1.3 implementation erratum — weighted heap admission defaults and calibration boundary
+
+**Recorded:** 2026-12-03T17:17:18.853Z (UTC), during implementation of mini-stage 1.3.
+
+The process-wide heap admission implementation is introduced in `JournalHeapBudget.java`. It reads `Runtime.maxMemory()` and current heap use, then reads Linux cgroup v2 `memory.max/memory.current` or v1 `memory.limit_in_bytes/memory.usage_in_bytes`. A missing/partial/malformed container-memory interface fails closed; an explicitly unlimited cgroup limit is treated as unlimited while the JVM maximum heap remains binding. The non-journal free-memory floor is configurable with `-Dpnxterra.journal.heap.nonJournalFloorBytes`; absent an override, the provisional default is `max(256 MiB, maxHeap / 3)`.
+
+The first source-derived weighted reservations are:
+
+| Operation | Reservation | Basis |
+|---|---:|---|
+| Process-wide maintenance/recovery | 1,060 MiB | Existing source-derived external-compactor phase peak (~1.06 GiB); covers the single large maintenance/recovery permit |
+| Heavy shard materialization/publication | 320 MiB | Existing complete shard-root encoded cap, with decoded map/value and output-copy envelope; one outermost shard operation at a time |
+| Placement serialization + preflight + WAL append | 3 × 64 MiB + 64 KiB | Maximum encoded placement frame plus bounded ByteArrayOutputStream growth, final copy and transient field copies |
+| Event-spool serialization | 3 × exact counted encoded event size + 64 KiB | A 2 MiB bounded estimate guard precedes counting; weighted reservation precedes actual byte-array serialization |
+
+These are conservative implementation envelopes, not measured object-layout values. The one-third default floor is a configurable starting reserve, not a measured PNX/Terra live-set. No Xmx, cgroup limit, direct-memory cap, target-JDK object-size multiplier or safe world-count is inferred from the nominal 4 GiB server allocation. The exact Java 21/Pterodactyl profile, native/direct memory, GC behavior and phase peak measurements remain mandatory Stage 10 acceptance evidence. If the measured runtime cannot grant a reservation, the operation fails/defer before its guarded allocation; no fallback to unweighted execution is permitted.
+
+This addendum records implementation defaults only. It does not certify heap calibration, runtime safety, or a supported multi-world concurrency count.
