@@ -7,14 +7,16 @@ public final class JournalCommittedDiskUsageTest {
     private JournalCommittedDiskUsageTest() { }
 
     public static void main(String[] args) throws Exception {
-        reconcilesOwnedFilesAndCrashResidue();
-        replacesSnapshotsWithoutDoubleCounting();
+        reconcilesWholeRootIncludingUnopenedWorldsAndCrashResidue();
+        replacesRootSnapshotsWithoutDoubleCounting();
         rejectsSymbolicLinksInOwnedTrees();
+        rejectsASecondJournalRoot();
         placementJournalRefreshesInventoryOnOpenAndClose();
         System.out.println("JournalCommittedDiskUsageTest: PASS");
     }
 
-    private static void reconcilesOwnedFilesAndCrashResidue() throws Exception {
+    private static void reconcilesWholeRootIncludingUnopenedWorldsAndCrashResidue() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path parent = Files.createTempDirectory("journal-committed-inventory");
         Path wal = parent.resolve("world-a.wal");
         Path checkpoint = parent.resolve("world-a.wal.checkpoint");
@@ -34,11 +36,12 @@ public final class JournalCommittedDiskUsageTest {
 
         JournalCommittedDiskUsage.Snapshot snapshot =
                 JournalCommittedDiskUsage.reconcile(wal, checkpoint, marker, scratch, indexes);
-        require(snapshot.totalBytes() == 148L,
-                "inventory did not include all owned files and crash residue: " + snapshot.totalBytes());
+        require(snapshot.totalBytes() == 248L,
+                "whole-root inventory omitted unopened-world or unrelated root bytes: " + snapshot.totalBytes());
     }
 
-    private static void replacesSnapshotsWithoutDoubleCounting() throws Exception {
+    private static void replacesRootSnapshotsWithoutDoubleCounting() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path parent = Files.createTempDirectory("journal-committed-inventory-replace");
         Path walA = parent.resolve("a.wal");
         Path walB = parent.resolve("b.wal");
@@ -61,12 +64,14 @@ public final class JournalCommittedDiskUsageTest {
         writeBytes(walA, 15);
         JournalCommittedDiskUsage.Snapshot replaced =
                 JournalCommittedDiskUsage.reconcile(walA, checkpointA, markerA, scratchA, indexA);
-        require(replaced.totalBytes() == 15L, "reconciliation did not replace the previous journal snapshot");
-        require(JournalCommittedDiskUsage.processWideBytes() >= 20L,
-                "process-wide inventory double-counted or lost journal snapshots");
+        require(replaced.totalBytes() == 20L,
+                "root reconciliation omitted the unopened sibling WAL after another WAL changed");
+        require(JournalCommittedDiskUsage.processWideBytes() == 20L,
+                "process-wide root inventory double-counted or lost sibling files");
     }
 
     private static void rejectsSymbolicLinksInOwnedTrees() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path parent = Files.createTempDirectory("journal-committed-inventory-link");
         Path wal = parent.resolve("link.wal");
         Path checkpoint = parent.resolve("link.wal.checkpoint");
@@ -88,7 +93,21 @@ public final class JournalCommittedDiskUsageTest {
         }
     }
 
+    private static void rejectsASecondJournalRoot() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
+        Path first = Files.createTempDirectory("journal-root-first");
+        Path second = Files.createTempDirectory("journal-root-second");
+        JournalCommittedDiskUsage.registerRoot(first);
+        try {
+            JournalCommittedDiskUsage.registerRoot(second);
+            throw new AssertionError("a second process-wide journal root was accepted");
+        } catch (java.io.IOException expected) {
+            // Different roots would make unopened-world inventory incomplete.
+        }
+    }
+
     private static void placementJournalRefreshesInventoryOnOpenAndClose() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path parent = Files.createTempDirectory("journal-committed-inventory-lifecycle");
         Path wal = parent.resolve("runtime.wal");
         try (PlacementJournal journal = new PlacementJournal(wal)) {
