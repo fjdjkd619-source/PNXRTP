@@ -17,6 +17,9 @@ import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
@@ -96,6 +99,73 @@ final class JournalShardedIndex implements AutoCloseable {
             }
         } finally {
             shardLease.close();
+        }
+    }
+
+    /**
+     * Checks a group of ordered writes against the final projected shard/root quotas without
+     * publishing anything. Each affected shard is materialized only once and released before
+     * the next shard is loaded.
+     */
+    void preflightBatch(List<Mutation> mutations) throws IOException {
+        Objects.requireNonNull(mutations, "mutations");
+        if (mutations.isEmpty()) return;
+
+        Map<Path, List<Mutation>> byShard = new HashMap<>();
+        for (Mutation mutation : mutations) {
+            Objects.requireNonNull(mutation, "mutation");
+            validateIdentity(mutation.family, mutation.key);
+            validateValue(mutation.value);
+            Path path = shardPath(mutation.family, shardId(mutation.family, mutation.key));
+            byShard.computeIfAbsent(path, ignored -> new ArrayList<>()).add(mutation);
+        }
+
+        JournalShardGate.Lease shardLease = JournalShardGate.acquire();
+        try {
+            lock.lock();
+            try {
+                ensureOpen();
+                long projectedTotal = totalBytes;
+                for (Map.Entry<Path, List<Mutation>> group : byShard.entrySet()) {
+                    Path path = group.getKey();
+                    TreeMap<String, byte[]> shard = readShard(path);
+                    for (Mutation mutation : group.getValue()) {
+                        if (mutation.onlyIfAbsent) shard.putIfAbsent(mutation.key, mutation.value);
+                        else shard.put(mutation.key, mutation.value);
+                    }
+                    if (shard.size() > MAX_SHARD_ENTRIES)
+                        throw new IOException("Journal shard entry quota exceeded during preflight");
+                    long newSize = HEADER_BYTES + encodedPayloadLength(shard) + TRAILER_BYTES;
+                    if (newSize > MAX_SHARD_BYTES)
+                        throw new IOException("Journal shard byte quota exceeded during preflight");
+                    long oldSize = Files.exists(path) ? Files.size(path) : 0L;
+                    try {
+                        projectedTotal = Math.addExact(projectedTotal, newSize - oldSize);
+                    } catch (ArithmeticException overflow) {
+                        throw new IOException("Journal shard projected root size overflow", overflow);
+                    }
+                    if (projectedTotal < 0 || projectedTotal > MAX_TOTAL_BYTES)
+                        throw new IOException("Journal shard index total disk quota exceeded during preflight");
+                }
+            } finally {
+                lock.unlock();
+            }
+        } finally {
+            shardLease.close();
+        }
+    }
+
+    static final class Mutation {
+        private final String family;
+        private final String key;
+        private final byte[] value;
+        private final boolean onlyIfAbsent;
+
+        Mutation(String family, String key, byte[] value, boolean onlyIfAbsent) {
+            this.family = Objects.requireNonNull(family, "family");
+            this.key = Objects.requireNonNull(key, "key");
+            this.value = Objects.requireNonNull(value, "value").clone();
+            this.onlyIfAbsent = onlyIfAbsent;
         }
     }
 
