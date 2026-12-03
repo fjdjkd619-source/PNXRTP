@@ -1112,3 +1112,14 @@
 - **Post-change verification:** active branch HEAD `35b36cb778161a47d946bab55d619807aecf69ee`; gate source refetched, blob SHA `d0baf977d30cdfdb4ab2bad75353797233fe75c9`. Verified query delegates to the shared lock's current-thread ownership check. Source commit: `35b36cb778161a47d946bab55d619807aecf69ee`.
 - **Boundary:** query is not yet used by `JournalEventSpool`; no behavior change is claimed until spool integration. No tests/build/runtime executed.
 - **Status:** slice 1.3-G IN PROGRESS; ownership query IMPLEMENTED + SOURCE-VERIFIED.
+
+### 2026-12-03 — LOG-0078 — History-spool append reserves bytes outside maintenance operations
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-G).
+- **Тип:** SOURCE-FIX | HISTORY-SPOOL-FILESTORE-ADMISSION | POISONED-FAIL-CLOSED | POST-CHANGE-VERIFICATION.
+- **Pre-change record:** LOG-0075; retained lease lifecycle LOG-0076; maintenance ownership query LOG-0077.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java`.
+- **Изменения:** ordinary spool appends now reserve exact framed record bytes against the spool FileStore, flush the buffered record before releasing the reservation, and increment logical byte/event counters only after successful flush. Spool writes performed while the current thread owns the maintenance gate rely on the already-held 1.5 GiB envelope and avoid double reservation. A failed write/flush poisons the spool and retains its reservation; successful close-time deletion releases that retained reservation, while uncertain deletion keeps it charged.
+- **Post-change verification:** active branch HEAD `a5ba366454251f059f48806dfa6d550c13868a59`; source refetched, blob SHA `121962f4df0c2d2c80776878d28fd0175b83dce8`. Verified conditional reservation, flush-before-release, poison-on-partial-write, retained reservation on failure and release only after verified path absence. Source commit: `a5ba366454251f059f48806dfa6d550c13868a59`.
+- **Boundary:** process-local transient admission only. Existing committed spool bytes are not reconciled into global journal ceiling J at startup; no cross-process coordination or weighted heap admission.
+- **Validation:** source refetch only; no tests/build/server/runtime/disk-full fault injection executed.
+- **Status:** slice 1.3-G IN PROGRESS; spool append reservation IMPLEMENTED + SOURCE-VERIFIED; regression coverage pending.
