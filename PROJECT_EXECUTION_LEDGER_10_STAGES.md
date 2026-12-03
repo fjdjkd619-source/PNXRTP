@@ -547,3 +547,15 @@
 - **Проверка:** Section 28 повторно прочитан из GitHub и проверен на наличие всех ключевых ограничений; report commit `03094fc6ffc422fcaaeb70a4acd4ee2ea562ce94`. Никаких production source/config/test/CI изменений не было; сервер и профилировщики не запускались.
 - **Риски / блокеры:** JVM memory envelope, container limit, filesystem mount/quota, usable free space, heap peak, scratch peak и disk-full behavior по-прежнему не измерены. Глобальный admission не реализован и не проверен. Full integration build и focused WAL tests не подтверждены.
 - **Статус:** mini-stage 1.2 IN PROGRESS — NOT CERTIFIED; mini-stage 1.3 NOT STARTED.
+
+
+### 2026-12-03 — LOG-0027 — Checkpoint publication scratch peak re-audit
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** SOURCE-AUDIT | DISK-PEAK | CHECKPOINT-PUBLICATION.
+- **Проверенные исходники на active HEAD:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java` (blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`), совместно с ранее проверенными `JournalEventExternalCompactor.java` и `JournalEventSpool.java`.
+- **Новое уточнение:** checkpoint payload ограничен 256 MiB и пишется сначала в отдельный `payloadTemporary`. Затем код копирует весь payload в отдельный same-directory `temporary` publication file, добавляя 12-byte header и 32-byte SHA-256; только после этого выполняется atomic replace destination. Следовательно, до rename одновременно существуют payloadTemporary и publication temporary: checkpoint publication требует до примерно 512 MiB scratch-файлов (плюс малые буферы/метаданные). Старый destination checkpoint сохраняется до atomic replace и одновременно занимает committed storage. Это не 256 MiB scratch, а два полных encoded payload экземпляра на filesystem.
+- **Ограничение вывода:** это верхняя граница только для пары checkpoint temporaries по их собственному file-size guard. Она не включает concurrent compactor run files, deduplicated spool, sequence runs, WAL, index temporary shard, старый checkpoint, другие world roots или unrelated server data. Нельзя считать 512 MiB полной общей scratch peak.
+- **Проверка реализации:** `MAX_CHECKPOINT_BYTES=256*1024*1024`; `writeAtomically()` создаёт payloadTemporary, затем temporary, копирует payload через 64 KiB buffer и публикует atomic move. Путь `readEach()` остаётся streaming/two-pass; публичный `read()` материализует ArrayList и затем Snapshot/List.copyOf, поэтому read() имеет отдельный transient heap риск.
+- **Изменённые пути:** только `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0027); report update следует отдельным commit.
+- **Проверки:** static source inspection на exact branch HEAD; никаких тестов, disk profiling, fault injection или server runtime. Source unchanged.
+- **Статус:** 1.2 IN PROGRESS — NOT CERTIFIED; 1.3 NOT STARTED.
