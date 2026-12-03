@@ -723,3 +723,12 @@
 - **Итог мини-прохода:** аудит filesystem identity/global disk admission завершён и задокументирован. LOG-0040 записан до изменения отчёта; LOG-0041 фиксирует findings, изменённый документ, post-write verification и границы доказательств. Закрыт только этот мини-проход, НЕ вся мини-стадия 1.2.
 - **Оставшиеся блокеры 1.2:** отсутствует реализованный process-wide FileStore-aware reservation/admission и startup reconciliation; неизвестны реальные mount/quota/usable-space limits и world concurrency; не доказаны пиковые disk scratch overlap и cleanup-debt handling; memory weighted admission и heap/native/cgroup measurements остаются открытыми; deterministic multi-world, disk-full, partial-delete, alias-path и quota-change fault tests не выполнены; WAL test runner и полный integration build на текущем HEAD не запускались.
 - **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED. Не присваивать BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
+
+
+### 2026-12-03 — LOG-0042 — CI/test evidence audit (pre-change record)
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** PRE-CHANGE-AUDIT | CI-TRACEABILITY | TEST-COVERAGE-BOUNDARY.
+- **Проверка перед записью:** active branch `pnx-terra-standalone-integration`, HEAD `076d78b4c6f188d775a9f398198fdfeb50ab313a`. Проверены workflow tree, точные workflow/test-runner blobs и GitHub Actions runs по текущему HEAD. Текущие runs: `47081963310` (PNX Core overlay CI v2), `47081963236` (Standalone Core + Terra integration build), `47081963208` (Standalone Core overlay compile); все были IN_PROGRESS при проверке.
+- **План проверки:** определить, какие компиляционные/тестовые gates реально исполняются workflow на активной ветке, вызывается ли WAL test runner, охватываются ли исключённые runtime/lifecycle классы, как concurrency cancellation влияет на достоверность CI, и зафиксировать точное состояние runs без объявления PASS до завершения.
+- **Предварительная граница:** до этой записи report и production code не изменялись. Разрешены только аудит и документирование. Не запускать сервер, сборки, тесты или fault injection вручную; использовать только фактические GitHub Actions статусы.
+- **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED.
