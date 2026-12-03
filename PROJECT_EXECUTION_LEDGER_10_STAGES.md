@@ -1540,3 +1540,12 @@
 - **Изменение:** added explicit imports for `FileStore`, `FileVisitResult`, `LinkOption`, `SimpleFileVisitor`, and `BasicFileAttributes`, which are required by the streaming root validation, measurement, cleanup, and reset implementations.
 - **Post-change source verification:** branch HEAD `432898af8487d52b353852030b41726419b60e57`; blob `fe5e12a164ab9a56c1dcf30287a2bacd7f6f6006`. Re-fetched source and confirmed all five import declarations are present.
 - **Статус:** compile root cause repaired in source; push-triggered CI rerun pending. BUILD PASSED / TESTS PASSED not yet assigned.
+
+
+### 2026-12-03 — LOG-0115 — Repaired branch compiles; regression and Terra integration jobs are running
+- **Стадия / мини-стадия:** 1 / 1.3 (integration verification after LOG-0114).
+- **Тип:** CI-STATUS-UPDATE | COMPILE-PASSED | TESTS-PENDING | INTEGRATION-PENDING.
+- **Verified HEAD:** `d5fc099cdf61e6982abb59d63b06b965c69f1b38` on `pnx-terra-standalone-integration`.
+- **CI evidence:** `Standalone Core overlay compile`, run `47098173172`, job `144224641511`, completed with conclusion `success`; the overlay apply-and-compile step passed after the NIO import repair. `PNX Core overlay CI v2`, run `47098172940`, job `144224602083`, has completed its patch application/compile step successfully and is currently running the platform-neutral regression suites. `Standalone Core + Terra integration build`, run `47098172959`, job `144224643299`, remains in progress at the integration compilation stage.
+- **Status boundary:** one standalone overlay compile is BUILD PASSED for that workflow only. Regression suite result and full Terra integration build are not yet known. Stage 1.3 remains IN PROGRESS; do not mark the overall stage complete.
+- **Next:** inspect final test and integration conclusions/logs; repair any new failures and repeat CI.
