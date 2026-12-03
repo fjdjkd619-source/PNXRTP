@@ -1648,3 +1648,15 @@
 - **Root cause:** the journal overlay list is still incomplete. The previous LOG-0120 fix corrected one missing sibling dependency but did not make the overlay exhaustive for all classes newly required by the Stage 1.3 journal implementation.
 - **Planned repair:** add `JournalMaintenanceGate.java`, `JournalCommittedDiskUsage.java`, and `JournalShardGate.java` to the canonical overlay loop and add source/target equality checks for each. Do not modify the implementations or pinned upstream adapter sources.
 - **Pre-change status:** exact compiler failures and source omissions confirmed; no overlay changes made yet. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0125 — Remaining journal runtime dependencies added to the adapter overlay
+- **Стадия / мини-стадия:** 1 / 1.3 (standalone integration overlay repair).
+- **Тип:** SOURCE-FIX | BUILD-OVERLAY-COMPLETENESS | POST-CHANGE-SOURCE-VERIFICATION.
+- **Pre-change audit:** LOG-0124.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/apply-stages1-48.sh`.
+- **Изменение:** added `JournalMaintenanceGate.java`, `JournalCommittedDiskUsage.java`, and `JournalShardGate.java` to the canonical journal overlay loop, alongside the four previously overlaid journal implementation files. Added explicit candidate-to-adapter `cmp` checks for all three new dependencies. Implementations and pinned upstream sources were not modified.
+- **Commit:** `5ed98b63f5f4f2eeecc535fab9533095728c2edc`; branch HEAD was re-read at this SHA. Script blob `d6725a3737debf2685c4a4a92b5bb0570bcd6d9c`.
+- **Post-change source verification:** re-fetched the script and confirmed all seven journal implementation/dependency classes are in the install loop and each has a corresponding source/target `cmp` assertion.
+- **CI:** push triggered fresh PNX Core overlay CI, standalone Core overlay compile, and full Core + Terra integration workflows on the repaired source commit; outcomes pending.
+- **Статус:** overlay dependency fix IMPLEMENTED + SOURCE-VERIFIED; integration BUILD pending. Stage 1.3 remains IN PROGRESS.
