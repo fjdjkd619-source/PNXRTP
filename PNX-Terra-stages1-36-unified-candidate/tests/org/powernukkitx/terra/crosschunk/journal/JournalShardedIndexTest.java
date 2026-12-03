@@ -245,6 +245,7 @@ public final class JournalShardedIndexTest {
         JournalCommittedDiskUsage.resetForTest();
         Path sharedRoot = Files.createTempDirectory("journal-shard-gate-root");
         JournalCommittedDiskUsage.registerRoot(sharedRoot);
+        JournalCommittedDiskUsage.reconcileRoot();
         Path firstDirectory = Files.createDirectories(sharedRoot.resolve("first-index"));
         Path secondDirectory = Files.createDirectories(sharedRoot.resolve("second-index"));
         try (JournalShardedIndex first = new JournalShardedIndex(firstDirectory);
@@ -287,6 +288,7 @@ public final class JournalShardedIndexTest {
         JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory(prefix);
         JournalCommittedDiskUsage.registerRoot(directory);
+        JournalCommittedDiskUsage.reconcileRoot();
         return directory;
     }
 
