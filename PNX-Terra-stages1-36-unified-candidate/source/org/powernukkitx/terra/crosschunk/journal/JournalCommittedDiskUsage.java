@@ -163,9 +163,6 @@ final class JournalCommittedDiskUsage {
                 @Override
                 public FileVisitResult preVisitDirectory(Path directory, BasicFileAttributes entry)
                         throws IOException {
-                    Path normalized = directory.toAbsolutePath().normalize();
-                    if (!normalized.equals(root) && activeScratchRoots.contains(normalized))
-                        return FileVisitResult.SKIP_SUBTREE;
                     if (entry.isSymbolicLink())
                         throw new IOException("Journal inventory refuses symbolic links: " + directory);
                     return FileVisitResult.CONTINUE;
@@ -177,7 +174,9 @@ final class JournalCommittedDiskUsage {
                         throw new IOException("Journal inventory refuses symbolic links: " + file);
                     if (!entry.isRegularFile())
                         throw new IOException("Journal inventory contains a non-regular entry: " + file);
-                    addRegularFile(file, entry);
+                    Path normalized = file.toAbsolutePath().normalize();
+                    boolean activeScratch = activeScratchRoots.stream().anyMatch(normalized::startsWith);
+                    if (!activeScratch) addRegularFile(file, entry);
                     return FileVisitResult.CONTINUE;
                 }
 
