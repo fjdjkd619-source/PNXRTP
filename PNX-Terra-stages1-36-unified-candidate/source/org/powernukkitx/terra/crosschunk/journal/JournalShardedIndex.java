@@ -52,9 +52,9 @@ final class JournalShardedIndex implements AutoCloseable {
 
     JournalShardedIndex(Path root) throws IOException {
         this.root = Objects.requireNonNull(root, "root").toAbsolutePath().normalize();
-        Files.createDirectories(this.root);
-        removeAbandonedTemporaryFiles(this.root);
-        totalBytes = measureBytes(this.root);
+        FileStore expectedStore = prepareOwnedRoot(this.root);
+        removeAbandonedTemporaryFiles(this.root, expectedStore);
+        totalBytes = measureBytes(this.root, expectedStore);
         if (totalBytes > MAX_TOTAL_BYTES)
             throw new IOException("Journal shard index exceeds total disk quota");
     }
@@ -256,12 +256,8 @@ final class JournalShardedIndex implements AutoCloseable {
             lock.lock();
             try {
                 ensureOpen();
-                if (Files.exists(root)) {
-                    try (var paths = Files.walk(root)) {
-                        for (Path path : paths.sorted(java.util.Comparator.reverseOrder()).toList())
-                            Files.deleteIfExists(path);
-                    }
-                }
+                FileStore expectedStore = prepareOwnedRoot(root);
+                clearOwnedTree(root, expectedStore);
                 Files.createDirectories(root);
                 totalBytes = 0;
             } finally {
@@ -487,28 +483,146 @@ final class JournalShardedIndex implements AutoCloseable {
      * before the atomic rename can leave these unpublished files behind. They are never
      * authoritative and must be removed before disk-quota accounting on reopen.
      */
-    private static void removeAbandonedTemporaryFiles(Path root) throws IOException {
-        try (var paths = Files.walk(root)) {
-            for (Path temporary : paths
-                    .filter(path -> Files.isRegularFile(path, java.nio.file.LinkOption.NOFOLLOW_LINKS))
-                    .filter(path -> path.getFileName().toString().matches("[0-9a-f]{2}\\.idx.*\\.tmp"))
-                    .toList()) {
-                Files.deleteIfExists(temporary);
-            }
-        }
+    private static FileStore prepareOwnedRoot(Path root) throws IOException {
+        Path parent = root.getParent();
+        if (parent == null) throw new IOException("Journal shard index root has no parent");
+        Files.createDirectories(parent);
+        if (!Files.exists(root, LinkOption.NOFOLLOW_LINKS)) Files.createDirectory(root);
+        BasicFileAttributes attributes = Files.readAttributes(
+                root, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+        if (attributes.isSymbolicLink() || !attributes.isDirectory())
+            throw new IOException("Journal shard index root is not a real directory: " + root);
+        FileStore expectedStore = Files.getFileStore(parent);
+        requireSameFileStore(root, expectedStore);
+        return expectedStore;
     }
 
-    private static long measureBytes(Path root) throws IOException {
-        long total = 0;
-        try (var paths = Files.walk(root)) {
-            for (Path path : paths.filter(Files::isRegularFile).toList()) {
-                long size = Files.size(path);
-                if (size > MAX_TOTAL_BYTES - total)
-                    throw new IOException("Journal shard index total disk quota exceeded");
-                total += size;
+    private static void validateOwnedTree(Path root, FileStore expectedStore) throws IOException {
+        Files.walkFileTree(root, new SimpleFileVisitor<>() {
+            @Override
+            public FileVisitResult preVisitDirectory(Path directory, BasicFileAttributes attributes)
+                    throws IOException {
+                if (attributes.isSymbolicLink() || !attributes.isDirectory())
+                    throw new IOException("Journal shard index contains a non-directory entry: " + directory);
+                requireSameFileStore(directory, expectedStore);
+                return FileVisitResult.CONTINUE;
             }
-        }
-        return total;
+
+            @Override
+            public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) throws IOException {
+                if (attributes.isSymbolicLink() || !attributes.isRegularFile())
+                    throw new IOException("Journal shard index contains a non-regular entry: " + file);
+                requireSameFileStore(file, expectedStore);
+                return FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public FileVisitResult visitFileFailed(Path file, IOException failure) throws IOException {
+                throw failure;
+            }
+        });
+    }
+
+    private static void removeAbandonedTemporaryFiles(Path root, FileStore expectedStore)
+            throws IOException {
+        validateOwnedTree(root, expectedStore);
+        Files.walkFileTree(root, new SimpleFileVisitor<>() {
+            @Override
+            public FileVisitResult preVisitDirectory(Path directory, BasicFileAttributes attributes)
+                    throws IOException {
+                if (attributes.isSymbolicLink() || !attributes.isDirectory())
+                    throw new IOException("Journal shard index changed during temp cleanup: " + directory);
+                requireSameFileStore(directory, expectedStore);
+                return FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) throws IOException {
+                if (attributes.isSymbolicLink() || !attributes.isRegularFile())
+                    throw new IOException("Journal shard index changed during temp cleanup: " + file);
+                requireSameFileStore(file, expectedStore);
+                if (file.getFileName().toString().matches("[0-9a-f]{2}\\.idx.*\\.tmp"))
+                    Files.delete(file);
+                return FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public FileVisitResult visitFileFailed(Path file, IOException failure) throws IOException {
+                throw failure;
+            }
+        });
+    }
+
+    private static long measureBytes(Path root, FileStore expectedStore) throws IOException {
+        long[] total = {0L};
+        Files.walkFileTree(root, new SimpleFileVisitor<>() {
+            @Override
+            public FileVisitResult preVisitDirectory(Path directory, BasicFileAttributes attributes)
+                    throws IOException {
+                if (attributes.isSymbolicLink() || !attributes.isDirectory())
+                    throw new IOException("Journal shard index contains a non-directory entry: " + directory);
+                requireSameFileStore(directory, expectedStore);
+                return FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) throws IOException {
+                if (attributes.isSymbolicLink() || !attributes.isRegularFile())
+                    throw new IOException("Journal shard index contains a non-regular entry: " + file);
+                requireSameFileStore(file, expectedStore);
+                long size = attributes.size();
+                if (size > MAX_TOTAL_BYTES - total[0])
+                    throw new IOException("Journal shard index total disk quota exceeded");
+                total[0] += size;
+                return FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public FileVisitResult visitFileFailed(Path file, IOException failure) throws IOException {
+                throw failure;
+            }
+        });
+        return total[0];
+    }
+
+    private static void clearOwnedTree(Path root, FileStore expectedStore) throws IOException {
+        validateOwnedTree(root, expectedStore);
+        Files.walkFileTree(root, new SimpleFileVisitor<>() {
+            @Override
+            public FileVisitResult preVisitDirectory(Path directory, BasicFileAttributes attributes)
+                    throws IOException {
+                if (attributes.isSymbolicLink() || !attributes.isDirectory())
+                    throw new IOException("Journal shard index changed during reset: " + directory);
+                requireSameFileStore(directory, expectedStore);
+                return FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) throws IOException {
+                if (attributes.isSymbolicLink() || !attributes.isRegularFile())
+                    throw new IOException("Journal shard index changed during reset: " + file);
+                requireSameFileStore(file, expectedStore);
+                Files.delete(file);
+                return FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public FileVisitResult visitFileFailed(Path file, IOException failure) throws IOException {
+                throw failure;
+            }
+
+            @Override
+            public FileVisitResult postVisitDirectory(Path directory, IOException failure) throws IOException {
+                if (failure != null) throw failure;
+                Files.delete(directory);
+                return FileVisitResult.CONTINUE;
+            }
+        });
+    }
+
+    private static void requireSameFileStore(Path path, FileStore expectedStore) throws IOException {
+        if (!expectedStore.equals(Files.getFileStore(path)))
+            throw new IOException("Journal shard index crosses a FileStore boundary: " + path);
     }
 
     private static void writeFully(FileChannel channel, ByteBuffer buffer) throws IOException {
