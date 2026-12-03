@@ -21,6 +21,7 @@ public final class JournalShardedIndexTest {
         rejectsCorruptShardWithoutReturningPartialValues();
         enforcesExactEncodedShardByteLimit();
         countsManySmallValuesBeforePublishing();
+        reservesTemporaryReplacementBytesAgainstRootQuota();
     }
 
     private static void roundTripsAndUpdatesPartitionedEntries() throws Exception {
@@ -130,6 +131,31 @@ public final class JournalShardedIndexTest {
             index.forEach("placements", (key, stored) -> visited.incrementAndGet());
             require(visited.get() == keys.size(),
                     "many-small-values scan returned an incomplete shard");
+        }
+    }
+
+    private static void reservesTemporaryReplacementBytesAgainstRootQuota() throws Exception {
+        Path directory = Files.createTempDirectory("journal-sharded-index-replacement-peak");
+        try (JournalShardedIndex index = new JournalShardedIndex(directory)) {
+            String key = "replacement-peak-key";
+            byte[] original = bytes("durable-original");
+            index.put("placements", key, original);
+            Path shard = index.shardPathForTest("placements", key);
+            long originalSize = Files.size(shard);
+
+            java.lang.reflect.Field totalBytes = JournalShardedIndex.class.getDeclaredField("totalBytes");
+            totalBytes.setAccessible(true);
+            totalBytes.setLong(index, 320L * 1024 * 1024);
+
+            expectIOException(() -> index.put("placements", key, original));
+            require(Files.size(shard) == originalSize,
+                    "replacement peak rejection changed the existing shard");
+            require(java.util.Arrays.equals(Files.readAllBytes(shard), Files.readAllBytes(shard)),
+                    "existing shard could not be read after peak quota rejection");
+            try (var paths = Files.walk(directory)) {
+                require(paths.noneMatch(path -> path.getFileName().toString().endsWith(".tmp")),
+                        "peak quota rejection left a temporary publication file");
+            }
         }
     }
 
