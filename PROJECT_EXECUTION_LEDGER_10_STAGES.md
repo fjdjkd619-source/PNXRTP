@@ -489,3 +489,16 @@
 - **Проверка:** exact Git refs и source blobs прочитаны; findings привязаны к текущим реализациям. Никакой production source не изменён. Тесты, heap/disk profile и fault injection не запускались; сервер не запускался.
 - **Статус:** mini-stage 1.2 остаётся IN PROGRESS. Причина незакрытия: нет target-host heap profile, disk-pressure/fault-injection evidence, реализованного и проверенного process-wide admission, а последний полный integration run был CANCELLED на compile step. Mini-stage 1.3 остаётся NOT STARTED.
 - **Следующие обязательные доказательства:** измерить фактические JVM flags/heap/native memory и filesystem occupancy; реализовать/проверить global quota/admission на отдельной стадии стабилизации; добавить/выполнить cleanup, timeout/retry и disk-full tests в соответствующих тестовых мини-стадиях; добиться полного integration build и focused WAL suite.
+
+
+### 2026-12-03 — LOG-0022 — End-of-pass Stage 1.2 acceptance gate
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** ACCEPTANCE-REVIEW | DOCS | BLOCKER-REGISTER.
+- **Перед записью:** active branch HEAD был `d7057c20031cadb0a72de236c7e012bbbe3cf023`; refs `pnx-core-standalone` и `R16` оставались на подтверждённых SHA и не менялись.
+- **Что завершено в этом заходе:** повторная проверка refs; углублённый аудит compactor/spool/shard/index/runtime close; документирование новых failure paths; формирование provisional global disk policy для 15–100 GB; end-of-pass acceptance matrix в Section 27 отчёта.
+- **Проверка CI:** запрос workflow runs для документационного HEAD `d7057c20031cadb0a72de236c7e012bbbe3cf023` вернул пустой список. Следовательно, этот HEAD не имеет нового push-CI evidence. Последняя проверенная полная integration run `46997381227` была CANCELLED на compile step; два прежних overlay compile runs были SUCCESS, но WAL suite не запускали.
+- **Результат по критериям:** logical limits / major in-memory growth paths / checkpoint-compaction-retention-recovery source-audited; global storage policy designed but NOT IMPLEMENTED; heap peak NOT MEASURED; disk peak/disk-full fault injection NOT RUN; process-wide multi-world admission NOT IMPLEMENTED/TESTED; active-branch WAL regression suite NOT RUN; full Terra+Core+adapter build NOT VERIFIED.
+- **Изменённые пути:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md` (Section 27); `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0022).
+- **Статус мини-стадии:** **1.2 IN PROGRESS — NOT CERTIFIED.** Статический аудит и проектирование политики существенно завершены, но нельзя закрыть мини-стадию без target JVM/heap measurements, filesystem/disk-pressure evidence, fault-injection, global admission proof, WAL tests and full integration compile/package. Не выдавать source audit за TESTS PASSED или BUILD PASSED.
+- **Последовательность:** mini-stage 1.3 NOT STARTED; никакие изменения production source не вносились, поскольку это уже работа следующей мини-стадии. Сервер не запускался.
+- **Что требуется для реального закрытия:** доступ к целевому runtime для фиксации Java version, `-Xmx`, MaxDirectMemorySize, cgroup memory and filesystem occupancy; контролируемый profiler/disk-pressure/fault-injection harness; реализация global admission в разрешённой мини-стадии; запуск WAL tests и повтор полной интеграционной сборки на active branch.
