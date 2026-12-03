@@ -351,9 +351,13 @@ final class JournalShardedIndex implements AutoCloseable {
             throw failure;
         } finally {
             try {
-                if (!published && temporary != null)
-                    deleteTemporaryFileOrRetain(temporary, diskReservation, primaryFailure);
                 if (!published && temporary != null) {
+                    try {
+                        deleteTemporaryFileOrRetain(temporary, diskReservation, primaryFailure);
+                    } catch (IOException | RuntimeException | Error cleanupFailure) {
+                        committedReservation.retain();
+                        throw cleanupFailure;
+                    }
                     try {
                         if (JournalFileSystem.exists(temporary, LinkOption.NOFOLLOW_LINKS))
                             committedReservation.retain();
