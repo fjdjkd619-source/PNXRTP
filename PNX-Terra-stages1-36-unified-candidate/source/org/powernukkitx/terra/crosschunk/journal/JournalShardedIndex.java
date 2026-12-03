@@ -42,7 +42,7 @@ final class JournalShardedIndex implements AutoCloseable {
     private static final int MAX_VALUE_BYTES = 64 * 1024 * 1024;
     private static final int MAX_SHARD_ENTRIES = 4096;
     private static final long MAX_SHARD_BYTES = 80L * 1024 * 1024;
-    private static final long MAX_TOTAL_BYTES = 64L * 1024 * 1024 * 1024;
+    private static final long MAX_TOTAL_BYTES = 320L * 1024 * 1024;
 
     private final Path root;
     private final ReentrantLock lock = new ReentrantLock();
@@ -167,37 +167,19 @@ final class JournalShardedIndex implements AutoCloseable {
     private void publishShard(Path destination, TreeMap<String, byte[]> entries) throws IOException {
         if (entries.size() > MAX_SHARD_ENTRIES)
             throw new IOException("Journal shard entry quota exceeded");
-        ByteArrayOutputStream payloadBytes = new ByteArrayOutputStream();
-        try (DataOutputStream payload = new DataOutputStream(payloadBytes)) {
-            for (Map.Entry<String, byte[]> entry : entries.entrySet()) {
-                byte[] key = entry.getKey().getBytes(StandardCharsets.UTF_8);
-                byte[] value = entry.getValue();
-                if (key.length == 0 || key.length > MAX_KEY_BYTES)
-                    throw new IOException("Journal shard key length outside accepted range");
-                validateValue(value);
-                payload.writeInt(key.length);
-                payload.writeInt(value.length);
-                payload.write(key);
-                payload.write(value);
-            }
-        }
-        byte[] payload = payloadBytes.toByteArray();
-        long newSize = HEADER_BYTES + (long) payload.length + TRAILER_BYTES;
+
+        long payloadLength = encodedPayloadLength(entries);
+        long newSize = HEADER_BYTES + payloadLength + TRAILER_BYTES;
         if (newSize > MAX_SHARD_BYTES)
             throw new IOException("Journal shard byte quota exceeded");
         long oldSize = Files.exists(destination) ? Files.size(destination) : 0L;
-        if (newSize - oldSize > MAX_TOTAL_BYTES - totalBytes)
+        if (oldSize > totalBytes || newSize > MAX_TOTAL_BYTES - (totalBytes - oldSize))
             throw new IOException("Journal shard index total disk quota exceeded");
 
         ByteBuffer header = ByteBuffer.allocate(HEADER_BYTES)
-                .putInt(MAGIC).putInt(VERSION).putInt(entries.size()).putInt(payload.length);
+                .putInt(MAGIC).putInt(VERSION).putInt(entries.size()).putInt((int) payloadLength);
         header.flip();
         CRC32C crc = new CRC32C();
-        crc.update(header.asReadOnlyBuffer());
-        crc.update(payload, 0, payload.length);
-        ByteBuffer trailer = ByteBuffer.allocate(TRAILER_BYTES).putInt((int) crc.getValue());
-        trailer.flip();
-
         Path parent = destination.getParent();
         Files.createDirectories(parent);
         Path temporary = Files.createTempFile(parent, destination.getFileName().toString(), ".tmp");
@@ -205,9 +187,22 @@ final class JournalShardedIndex implements AutoCloseable {
         try {
             try (FileChannel output = FileChannel.open(temporary,
                     StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING)) {
-                writeFully(output, header);
-                writeFully(output, ByteBuffer.wrap(payload));
+                writeChecked(output, crc, header);
+                for (Map.Entry<String, byte[]> entry : entries.entrySet()) {
+                    byte[] key = entry.getKey().getBytes(StandardCharsets.UTF_8);
+                    byte[] value = entry.getValue();
+                    ByteBuffer lengths = ByteBuffer.allocate(Integer.BYTES * 2)
+                            .putInt(key.length).putInt(value.length);
+                    lengths.flip();
+                    writeChecked(output, crc, lengths);
+                    writeChecked(output, crc, ByteBuffer.wrap(key));
+                    writeChecked(output, crc, ByteBuffer.wrap(value));
+                }
+                ByteBuffer trailer = ByteBuffer.allocate(TRAILER_BYTES).putInt((int) crc.getValue());
+                trailer.flip();
                 writeFully(output, trailer);
+                if (output.size() != newSize)
+                    throw new IOException("Journal shard encoded size changed during publication");
                 output.force(true);
             }
             try {
@@ -222,6 +217,32 @@ final class JournalShardedIndex implements AutoCloseable {
         } finally {
             if (!published) Files.deleteIfExists(temporary);
         }
+    }
+
+    private static long encodedPayloadLength(TreeMap<String, byte[]> entries) throws IOException {
+        long payloadLength = 0;
+        try {
+            for (Map.Entry<String, byte[]> entry : entries.entrySet()) {
+                byte[] key = entry.getKey().getBytes(StandardCharsets.UTF_8);
+                byte[] value = entry.getValue();
+                if (key.length == 0 || key.length > MAX_KEY_BYTES)
+                    throw new IOException("Journal shard key length outside accepted range");
+                validateValue(value);
+                payloadLength = Math.addExact(payloadLength,
+                        Integer.BYTES * 2L + key.length + (long) value.length);
+                if (payloadLength > MAX_SHARD_BYTES - HEADER_BYTES - TRAILER_BYTES)
+                    throw new IOException("Journal shard byte quota exceeded");
+            }
+        } catch (ArithmeticException overflow) {
+            throw new IOException("Journal shard encoded size overflow", overflow);
+        }
+        return payloadLength;
+    }
+
+    private static void writeChecked(FileChannel output, CRC32C crc, ByteBuffer buffer)
+            throws IOException {
+        crc.update(buffer.asReadOnlyBuffer());
+        writeFully(output, buffer);
     }
 
     private TreeMap<String, byte[]> readShard(Path path) throws IOException {
