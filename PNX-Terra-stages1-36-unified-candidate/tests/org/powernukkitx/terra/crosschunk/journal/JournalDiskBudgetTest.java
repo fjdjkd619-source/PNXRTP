@@ -123,6 +123,7 @@ public final class JournalDiskBudgetTest {
 
 
     private static void tornTailEvidenceReservationIsReleasedAfterRecovery() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-disk-budget-torn-tail");
         Path wal = directory.resolve("torn.wal");
         try (PlacementJournal journal = new PlacementJournal(wal)) {
