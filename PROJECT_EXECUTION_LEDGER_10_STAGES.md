@@ -1716,3 +1716,16 @@
 - **Planned minimal repair:** reference the acquired lease in a meaningful assertion that verifies the reservation is charged; make the low-capacity fallback exercise the actual merge reservation; factor the source-run-preservation/no-output assertion so both normal and fallback branches verify the same invariant. No production policy or reservation arithmetic changes.
 - **Integration boundary:** standalone Core overlay compile run `47104283896` completed SUCCESS with `BUILD SUCCESSFUL`. Full Core + Terra integration run `47104283733` was still running at this audit checkpoint; it does not compile/run this platform-neutral test suite.
 - **Pre-change status:** compiler failure and test fallback defect confirmed; no repair made yet. Stage 1.3 remains IN PROGRESS.
+
+
+
+### 2026-12-03 — LOG-0130 — Merge-admission regression lint and low-capacity fallback repaired
+- **Стадия / мини-стадия:** 1 / 1.3 (CI repair for slice 1.3-V).
+- **Тип:** TEST-FIX | STRICT-LINT-COMPATIBILITY | LOW-CAPACITY-BOUNDARY | POST-CHANGE-SOURCE-VERIFICATION.
+- **Pre-change record:** LOG-0129.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalEventExternalCompactorDiskAdmissionTest.java`.
+- **Изменение:** the acquired try-with-resources lease is now meaningfully referenced by an assertion against `JournalDiskBudget.reservedBytesForTest(directory)`, satisfying `-Xlint:all -Werror` while also verifying the test's reservation was actually charged. The low-capacity fallback now calls the production merge path directly and checks the same no-output/source-runs-preserved invariant; it no longer assumes a one-byte reservation must fail when one or two bytes remain. The common scratch assertions were extracted into `assertOnlySourceRunsRemain`.
+- **Commit:** `dec2436f65d3961607f3d2fc30dc19d68c5a8730`; branch HEAD was re-read at this SHA. Test blob `8bba88cd0b4014e7c15fdb7ccb71488d0d224aaf`.
+- **Post-change source verification:** re-fetched the test from the active branch; confirmed the lease is referenced, the low-capacity branch invokes `mergeSortedRunGroup`, and both branches use the common assertion that exactly the two source runs remain.
+- **Verification boundary:** this commit has not yet been executed by CI at the time of this record. The prior PNX Core overlay CI failed only at strict test compilation on the unused-resource warning; the standalone Core overlay compile passed. The full Terra integration workflow was still running. No TESTS PASSED claim for slice 1.3-V.
+- **Статус:** test compiler/lower-capacity correction IMPLEMENTED + SOURCE-VERIFIED; slice 1.3-V remains IN PROGRESS pending fresh CI. Stage 1.3 remains IN PROGRESS.
