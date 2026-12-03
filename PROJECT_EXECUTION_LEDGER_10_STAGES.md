@@ -700,3 +700,12 @@
 - **Итог мини-прохода:** аудит transient heap amplification завершён и задокументирован. LOG-0038 записан до изменения отчёта; LOG-0039 фиксирует результаты, изменение и границы доказательств. Это закрывает только данный мини-проход, НЕ всю мини-стадию 1.2.
 - **Оставшиеся блокеры 1.2:** process-wide weighted memory admission и multi-world operation limits не реализованы/не доказаны; heap object-graph amplification и GC peaks не измерены; JVM `-Xmx`, direct-memory и cgroup/container limits неизвестны; filesystem quota/usable free space и global multi-world disk admission остаются неподтверждёнными; persistent cleanup-debt accounting и deterministic disk-full/deletion/concurrency fault tests отсутствуют; WAL test runner и полный integration build не выполнены на этом HEAD.
 - **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED. Не присваивать BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
+
+
+### 2026-12-03 — LOG-0040 — WAL filesystem identity and global disk-admission audit (pre-change record)
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** PRE-CHANGE-AUDIT | FILESYSTEM-IDENTITY | DISK-RESERVATION.
+- **Проверка перед записью:** active branch `pnx-terra-standalone-integration`, HEAD `48b91b1408dc0bf2428d172870cc2a6c180c8b79`. Подтверждены текущие ledger/report; дерево содержит WAL source package и tests. Для этого прохода анализируется политика определения файловой системы и глобального бюджета: нормализация WAL paths, создание/учёт scratch roots, фактическое использование `FileStore`, `getUsableSpace()`, quotas, cross-world coordination и места создания journal instances.
+- **План проверки:** проследить от runtime/world lifecycle до journal construction и всех disk quota checks; проверить, являются ли ограничения общими для процесса/файловой системы либо локальными для одного journal/index; найти защиту от разных путей к одному mount, hard links/symlinks, quota и гонок резервирования; отделить source evidence от неизвестных runtime facts.
+- **Граница:** до этой записи report и production code не изменялись. Разрешены только аудит и документирование. Не запускать сервер, сборки, тесты или fault injection.
+- **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED.
