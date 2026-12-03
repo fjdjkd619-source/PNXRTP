@@ -9,7 +9,7 @@ public final class JournalEventSpoolDiskAdmissionTest {
 
     public static void main(String[] args) throws Exception {
         ordinaryAppendFlushesBeforeReleasingReservation();
-        maintenanceAppendUsesOuterReservation();
+        maintenanceAppendStillReservesAndFlushesEachRecord();
         System.out.println("JournalEventSpoolDiskAdmissionTest: PASS");
     }
 
@@ -30,7 +30,7 @@ public final class JournalEventSpoolDiskAdmissionTest {
         require(!Files.exists(spoolPath), "spool close did not delete the temporary history file");
     }
 
-    private static void maintenanceAppendUsesOuterReservation() throws Exception {
+    private static void maintenanceAppendStillReservesAndFlushesEachRecord() throws Exception {
         Path directory = Files.createTempDirectory("journal-spool-maintenance-admission");
         Path spoolPath = directory.resolve("history.spool");
         JournalEventSpool spool = new JournalEventSpool(spoolPath);
@@ -38,8 +38,8 @@ public final class JournalEventSpoolDiskAdmissionTest {
             JournalMaintenanceGate.Lease maintenance = JournalMaintenanceGate.acquire();
             try {
                 spool.append(new JournalEvent.AnchorStarted(1, "world", new ChunkPos(4, 5)));
-                require(spool.bytesWritten() > Files.size(spoolPath),
-                        "maintenance spool append unexpectedly flushed outside its shared envelope");
+                require(Files.size(spoolPath) == spool.bytesWritten(),
+                        "maintenance spool append returned before its per-record reservation was flushed");
             } finally {
                 maintenance.close();
             }
