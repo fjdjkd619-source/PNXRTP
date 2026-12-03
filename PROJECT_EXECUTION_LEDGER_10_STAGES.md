@@ -1285,3 +1285,13 @@
 - **Ограничения scope:** this protects the write-time peak for each run/merge output and uses fresh FileStore usable-space checks on subsequent writes; it does not introduce cross-process coordination, a process-wide committed-byte ceiling, or a full aggregate scratch inventory. Existing maintenance reservation remains as headroom for checkpoint/marker and other maintenance writes.
 - **Evidence boundary:** source inspection only. No tests/build/runtime or low-disk fault injection executed.
 - **Status:** Stage 1.3 IN PROGRESS; slice 1.3-M pre-change audit recorded, implementation not started.
+
+
+### 2026-12-03 — LOG-0092 — External-sort run and merge outputs now acquire write-time disk reservations
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-M).
+- **Тип:** SOURCE-FIX | EXTERNAL-COMPACTION-DISK-ADMISSION | POST-CHANGE-SOURCE-CHECK.
+- **Pre-change record:** LOG-0091.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalEventExternalCompactor.java`.
+- **Изменения:** `flushRun` now reserves a conservative upper bound of `MAX_RUN_BYTES + 8 * buffer.size()` before creating a run file. `mergeSortedRunGroup` sums the current input-run file sizes with overflow detection and reserves that amount before creating the merged output while source runs still exist. Both paths hold the reservation through output close/flush. If failed output deletion cannot be verified with `NOFOLLOW_LINKS`, its lease is retained; successful cleanup releases the lease. Existing sorting order, CRC encoding, merge fan-in, and source-run deletion order are unchanged.
+- **Post-change source verification:** branch HEAD `d27f1bd546e0aacfb4baba0135a0f1f32a5b9dc6`; source blob `074551065ca02aa3a985c2238632c8ce4c5ef44f`. Re-fetched and confirmed pre-create reservation in both output paths, checked sum overflow handling, and fail-closed retained lease when failed-output deletion cannot be verified.
+- **Промежуточный статус:** production source fix IMPLEMENTED + SOURCE-VERIFIED. Regression test and mini-slice close still pending. No tests/build/runtime executed.
