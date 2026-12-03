@@ -173,7 +173,7 @@ final class JournalShardedIndex implements AutoCloseable {
         if (newSize > MAX_SHARD_BYTES)
             throw new IOException("Journal shard byte quota exceeded");
         long oldSize = Files.exists(destination) ? Files.size(destination) : 0L;
-        if (oldSize > totalBytes || newSize > MAX_TOTAL_BYTES - (totalBytes - oldSize))
+        if (oldSize > totalBytes || newSize > MAX_TOTAL_BYTES - totalBytes)
             throw new IOException("Journal shard index total disk quota exceeded");
 
         ByteBuffer header = ByteBuffer.allocate(HEADER_BYTES)
