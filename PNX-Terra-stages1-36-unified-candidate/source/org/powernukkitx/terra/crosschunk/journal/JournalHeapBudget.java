@@ -125,7 +125,7 @@ final class JournalHeapBudget {
             if (limit >= (1L << 60)) return null;
             return limit > current ? limit - current : 0L;
         }
-        return null;
+        throw new IOException("Container cgroup memory limit/current interface is unavailable");
     }
 
     private static long parseCgroupBytes(String value, String label) throws IOException {
