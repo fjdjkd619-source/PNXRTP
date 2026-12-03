@@ -2393,3 +2393,15 @@
 - **Post-change source verification:** re-fetched both files; confirmed production default remains fail-closed and only the test runner sets the override.
 - **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; fresh CI is pending. CI heap tests will validate JVM-heap weighting with this explicit override; cgroup parsing itself remains source-verified only and must be confirmed against the real Pterodactyl cgroup at Stage 10.
 - **Статус:** test environment correction IMPLEMENTED + SOURCE-VERIFIED; CI pending; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0181 — Applied-chunk acknowledgement path also removed target-sized placement materialization
+- **UTC timestamp:** 2026-12-03T17:27:01.784Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (follow-up production hot-path audit after LOG-0177).
+- **Additional audit finding:** after replacing the finalizer digest call, `PlacementJournal.appendChunkApplied` still computed the pre-acknowledgement digest via `PlacementDigest.compute(placementsForUnsafe(target), target)`, which materialized the same full target placement list. This is also a production path and would have left the heap issue unresolved.
+- **Changed source:** `PlacementJournal.java`; commit `0332a7086b82cf8a5f3e7a2c49a58d3f2b3a4157`; verified blob `6045b6c334a97f64c60ab83bfce6b58a48d42d1e`.
+- **Correction:** extracted the bounded `placementDigestForUnsafe` implementation and routed both the public streaming digest and `appendChunkApplied` validation through it. The materializing `placementsForUnsafe` is now reached only by the compatibility list API; the finalizer and durable acknowledgement path both use streaming SHA-256 with a weighted heap lease.
+- **Regression test:** `PlacementDigestStreamingTest.java`; commit `7897bf66600886fc3dd043e31a50b4a4236100ae`; verified blob `358a8e32b9eb809adaf69de0215eae7a3c997385`. It now also calls `appendChunkApplied` with the streaming digest and verifies the durable acknowledgement.
+- **Post-change source verification:** confirmed no `PlacementDigest.compute(placementsForUnsafe(target), target)` remains and the applied-chunk path calls `placementDigestForUnsafe(target)`.
+- **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; CI pending. No runtime server action.
+- **Статус:** both production target digest call sites use streaming; Stage 1.3 remains IN PROGRESS.
