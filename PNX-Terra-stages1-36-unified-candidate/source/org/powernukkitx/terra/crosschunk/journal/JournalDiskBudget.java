@@ -66,24 +66,34 @@ final class JournalDiskBudget {
         private final StoreKey key;
         private final long bytes;
         private boolean closed;
+        private boolean retained;
 
         private Lease(StoreKey key, long bytes) {
             this.key = key;
             this.bytes = bytes;
         }
 
-        /**
-         * Keeps a failed-cleanup reservation charged for the remainder of this JVM.
-         * Startup reconciliation on a later process must account for the surviving file.
-         */
+        /** Keeps a failed-cleanup reservation charged until verified deletion or JVM exit. */
         void retain() {
+            if (!closed) retained = true;
+        }
+
+        /** Releases a retained reservation only after the caller has verified file deletion. */
+        void releaseRetained() {
+            if (closed || !retained) return;
+            retained = false;
             closed = true;
+            releaseBytes();
         }
 
         @Override
         public void close() {
-            if (closed) return;
+            if (closed || retained) return;
             closed = true;
+            releaseBytes();
+        }
+
+        private void releaseBytes() {
             synchronized (MONITOR) {
                 long active = RESERVED_BYTES.getOrDefault(key, 0L);
                 long remaining = active - bytes;
