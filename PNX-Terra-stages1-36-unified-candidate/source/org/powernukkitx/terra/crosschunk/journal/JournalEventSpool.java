@@ -134,25 +134,45 @@ final class JournalEventSpool implements AutoCloseable {
     public void close() throws IOException {
         if (closed) return;
         closed = true;
-        IOException failure = null;
-        if (output != null) {
+        boolean[] deleted = {false};
+        closeActions(
+                () -> {
+                    if (output != null) {
+                        try {
+                            output.close();
+                        } finally {
+                            output = null;
+                        }
+                    }
+                },
+                () -> {
+                    Files.deleteIfExists(path);
+                    deleted[0] = !Files.exists(path);
+                },
+                () -> {
+                    if (deleted[0] && retainedDiskReservation != null)
+                        retainedDiskReservation.releaseRetained();
+                });
+    }
+
+    @FunctionalInterface
+    interface CloseAction {
+        void run() throws IOException;
+    }
+
+    /** Attempts every scratch cleanup action and preserves the first failure category. */
+    static void closeActions(CloseAction... actions) throws IOException {
+        Throwable failure = null;
+        for (CloseAction action : actions) {
             try {
-                output.close();
-            } catch (IOException closeFailure) {
-                failure = closeFailure;
+                action.run();
+            } catch (IOException | RuntimeException | Error next) {
+                if (failure == null) failure = next;
+                else if (failure != next) failure.addSuppressed(next);
             }
-            output = null;
         }
-        boolean deleted = false;
-        try {
-            Files.deleteIfExists(path);
-            deleted = !Files.exists(path);
-        } catch (IOException deleteFailure) {
-            if (failure == null) failure = deleteFailure;
-            else failure.addSuppressed(deleteFailure);
-        }
-        if (deleted && retainedDiskReservation != null)
-            retainedDiskReservation.releaseRetained();
-        if (failure != null) throw failure;
+        if (failure instanceof IOException ioFailure) throw ioFailure;
+        if (failure instanceof RuntimeException runtimeFailure) throw runtimeFailure;
+        if (failure instanceof Error errorFailure) throw errorFailure;
     }
 }
