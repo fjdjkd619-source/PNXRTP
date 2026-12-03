@@ -16,6 +16,7 @@ final class JournalHeapBudget {
     private static final long MIB = 1024L * 1024L;
     private static final long DEFAULT_MINIMUM_FLOOR = 256L * MIB;
     private static final String FLOOR_PROPERTY = "pnxterra.journal.heap.nonJournalFloorBytes";
+    private static final String TEST_HEAP_ONLY_PROPERTY = "pnxterra.journal.heap.testOnlyAllowHeapOnly";
     private static final Object MONITOR = new Object();
     private static long activeReservations;
 
@@ -125,6 +126,7 @@ final class JournalHeapBudget {
             if (limit >= (1L << 60)) return null;
             return limit > current ? limit - current : 0L;
         }
+        if (Boolean.getBoolean(TEST_HEAP_ONLY_PROPERTY)) return null;
         throw new IOException("Container cgroup memory limit/current interface is unavailable");
     }
 
