@@ -2405,3 +2405,14 @@
 - **Post-change source verification:** confirmed no `PlacementDigest.compute(placementsForUnsafe(target), target)` remains and the applied-chunk path calls `placementDigestForUnsafe(target)`.
 - **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; CI pending. No runtime server action.
 - **Статус:** both production target digest call sites use streaming; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0182 — Streaming PlacementDigest source added to adapter overlay install/compare list
+- **UTC timestamp:** 2026-12-03T17:28:18.517Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (integration source propagation audit after LOG-0177/0181).
+- **Pre-change finding:** `PlacementJournal.java` and `PnxCrossChunkFinalizer.java` are explicitly copied from the candidate source tree by `apply-stages1-48.sh`, but the newly modified `PlacementDigest.java` was not in the journal source install allowlist or `cmp` list. The integration adapter could therefore retain the old list-only digest class and fail compilation at `computeStreaming` call sites.
+- **Changed script:** `PNX-Terra-stages1-36-unified-candidate/apply-stages1-48.sh`; commit `2eb68dcb762806e3566f996be7b299cca9fcb5ef`; verified blob `95ea310b990da41cce168ab661aa98ad4d9fe318`.
+- **Correction:** added `PlacementDigest.java` to the canonical journal source install loop and added a matching `cmp` against the adapter checkout. This makes the streaming digest implementation and its caller a matched source pair in the integration build.
+- **Post-change verification:** re-fetched the script; confirmed the allowlist includes `PlacementDigest.java` and the corresponding `cmp` is present. Existing PlacementJournal and finalizer copy/compare entries remain.
+- **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; integration CI rerun pending. No runtime server action.
+- **Статус:** adapter source propagation correction IMPLEMENTED + SOURCE-VERIFIED; Stage 1.3 remains IN PROGRESS.
