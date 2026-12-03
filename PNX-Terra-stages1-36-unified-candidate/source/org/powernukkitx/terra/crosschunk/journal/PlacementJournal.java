@@ -27,6 +27,8 @@ public final class PlacementJournal implements AutoCloseable {
     private static final int HEADER_BYTES = 8;
     private static final int TRAILER_BYTES = 4;
     private static final int MAX_FRAME = 64 * 1024 * 1024;
+    private static final long MAX_CHECKPOINT_FILE_BYTES = 12L + 256L * 1024L * 1024L + 32L;
+    private static final long MAX_COMPACTION_MARKER_BYTES = 64L;
     // Hard ceilings bound every authoritative in-memory index. Committed identities are never evicted.
     private static final int MAX_RETAINED_PLACEMENTS = 25_000;
     private static final long MAX_RETAINED_PLACEMENT_BYTES = 64L * 1024 * 1024;
@@ -377,7 +379,7 @@ public final class PlacementJournal implements AutoCloseable {
             try {
                 ensureOpen();
                 // Stream the retained history from disk; only compatibility snapshot APIs materialize it.
-                JournalCheckpoint.writeAtomically(destination, nextSequence - 1, history);
+                writeCheckpointWithAdmission(destination, nextSequence - 1, history);
                 reconcileCommittedDiskUsage();
             } finally {
                 lock.unlock();
@@ -413,9 +415,9 @@ public final class PlacementJournal implements AutoCloseable {
                 try {
                     // Checkpoint publication streams the external-sort result; no event history list
                     // or global identity map is materialized in heap.
-                    JournalCheckpoint.writeAtomically(checkpointPath, watermark, compacted);
+                    writeCheckpointWithAdmission(checkpointPath, watermark, compacted);
                     runCompactionRotation(() -> {
-                        JournalCompactionMarker.writeAtomically(compactionMarkerPath, watermark);
+                        writeCompactionMarkerWithAdmission(watermark);
                         channel.truncate(0);
                         channel.position(0);
                         channel.force(true);
@@ -872,6 +874,50 @@ public final class PlacementJournal implements AutoCloseable {
         Path scratch = Files.createTempFile(scratchDirectory, prefix, ".spool");
         Files.delete(scratch);
         return new JournalEventSpool(scratch);
+    }
+
+    private void writeCheckpointWithAdmission(Path destination, long watermark,
+                                               JournalEventSpool source) throws IOException {
+        Path absolute = destination.toAbsolutePath().normalize();
+        long oldSize = JournalFileSystem.exists(absolute, LinkOption.NOFOLLOW_LINKS)
+                ? Files.size(absolute) : 0L;
+        long committedGrowth = Math.max(0L, MAX_CHECKPOINT_FILE_BYTES - oldSize);
+        JournalDiskBudget.Lease reservation =
+                JournalDiskBudget.reserveCommitted(absolute, committedGrowth);
+        try {
+            JournalCheckpoint.writeAtomically(absolute, watermark, source);
+        } catch (IOException | RuntimeException | Error failure) {
+            try {
+                JournalCommittedDiskUsage.reconcileRoot();
+            } catch (IOException inventoryFailure) {
+                reservation.retain();
+                failure.addSuppressed(inventoryFailure);
+            }
+            throw failure;
+        } finally {
+            reservation.close();
+        }
+    }
+
+    private void writeCompactionMarkerWithAdmission(long watermark) throws IOException {
+        long oldSize = JournalFileSystem.exists(compactionMarkerPath, LinkOption.NOFOLLOW_LINKS)
+                ? Files.size(compactionMarkerPath) : 0L;
+        long committedGrowth = Math.max(0L, MAX_COMPACTION_MARKER_BYTES - oldSize);
+        JournalDiskBudget.Lease reservation =
+                JournalDiskBudget.reserveCommitted(compactionMarkerPath, committedGrowth);
+        try {
+            JournalCompactionMarker.writeAtomically(compactionMarkerPath, watermark);
+        } catch (IOException | RuntimeException | Error failure) {
+            try {
+                JournalCommittedDiskUsage.reconcileRoot();
+            } catch (IOException inventoryFailure) {
+                reservation.retain();
+                failure.addSuppressed(inventoryFailure);
+            }
+            throw failure;
+        } finally {
+            reservation.close();
+        }
     }
 
     private void reconcileCommittedDiskUsage() throws IOException {
