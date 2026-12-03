@@ -1,9 +1,12 @@
 package org.powernukkitx.terra.crosschunk.journal;
 
 import java.io.IOException;
+import java.nio.file.AccessDeniedException;
 import java.nio.file.FileStore;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 public final class JournalDiskBudgetTest {
     private static final long GIB = 1024L * 1024L * 1024L;
@@ -12,6 +15,7 @@ public final class JournalDiskBudgetTest {
 
     public static void main(String[] args) throws Exception {
         rejectsInvalidAndImpossibleReservations();
+        doesNotWalkPastAnUnverifiablePath();
         reservationsAreSharedAcrossPathsToOneFileStore();
         retainedReservationsSurviveCloseUntilVerifiedRelease();
         System.out.println("JournalDiskBudgetTest: PASS");
@@ -24,6 +28,23 @@ public final class JournalDiskBudgetTest {
         JournalDiskBudget.Lease nearestExisting = JournalDiskBudget.reserve(
                 directory.resolve("missing-parent/file"), 1);
         nearestExisting.close();
+    }
+
+
+    private static void doesNotWalkPastAnUnverifiablePath() throws Exception {
+        Path directory = Files.createTempDirectory("journal-disk-budget-unverifiable");
+        Path requested = directory.resolve("restricted").resolve("journal.wal");
+        List<Path> lookups = new ArrayList<>();
+        try {
+            JournalDiskBudget.findFileStore(requested, candidate -> {
+                lookups.add(candidate);
+                throw new AccessDeniedException(candidate.toString());
+            });
+            throw new AssertionError("unverifiable FileStore path unexpectedly resolved");
+        } catch (AccessDeniedException expected) {
+            require(lookups.equals(List.of(requested.toAbsolutePath().normalize())),
+                    "FileStore lookup walked to a parent after an access-denied result: " + lookups);
+        }
     }
 
     private static void reservationsAreSharedAcrossPathsToOneFileStore() throws Exception {
