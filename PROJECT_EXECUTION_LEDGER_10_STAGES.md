@@ -936,3 +936,14 @@
 - **Scope proposed for slice 1.3-D:** use the existing JVM-wide fair maintenance gate for constructor startup recovery and standalone `writeCheckpoint(Path)`, retaining the existing compaction protocol. Add operation-level regressions proving a checkpoint writer and a journal opener cannot enter their maintenance sections while another lease is held, and proceed after release. This is serialization only, not FileStore byte reservation or weighted heap admission.
 - **Evidence boundary:** source inspection only. No tests/build/server/runtime/fault-injection executed. Do not assign BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
 - **Status:** Stage 1.3 IN PROGRESS; slice 1.3-D pre-change audit recorded, implementation not started.
+
+### 2026-12-03 — LOG-0062 — Shared maintenance admission applied to checkpoint publication and startup recovery
+- **Стадия / мини-стадия:** 1 / 1.3 (slice 1.3-D).
+- **Тип:** SOURCE-FIX | CHECKPOINT-ADMISSION | RECOVERY-ADMISSION | POST-CHANGE-VERIFICATION.
+- **Pre-change record:** LOG-0061. Source commit based on HEAD `f098563981088477e45104e380290873afeade7f`.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java`.
+- **Изменения:** constructor now acquires the process-wide maintenance lease before scratch/index cleanup, checkpoint replay, interrupted-compaction completion and WAL recovery; the lease is released in a finally block on success or failure. Public `writeCheckpoint(Path)` now acquires the same lease before the per-journal lock; a reentrant call while the current thread already owns the journal lock uses non-blocking admission and fails with IOException before checkpoint temporary publication if the gate is busy. Existing `compact()` behavior remains unchanged.
+- **Post-change verification:** active branch HEAD `7753a3e3a667a3fa857c0a07b98b65400bab76c7`; source refetched, blob SHA `840c9d72dd3a0e53de39ca17f249c96cda8afb20`. Verified both constructor recovery admission and standalone checkpoint admission are present in the committed source. Source commit: `7753a3e3a667a3fa857c0a07b98b65400bab76c7`.
+- **Behavioral boundary:** the existing fair JVM-local gate now serializes startup recovery, standalone checkpoint publication and compaction across journal instances in this process. This does not reserve bytes, identify physical FileStores, coordinate other JVMs, or provide weighted heap admission.
+- **Validation:** source refetch only. No tests/build/server/runtime/fault-injection executed; do not assign BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
+- **Status:** slice 1.3-D remains IN PROGRESS pending operation-level regression coverage.
