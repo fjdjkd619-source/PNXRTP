@@ -35,8 +35,11 @@ public final class JournalEventExternalCompactorDiskAdmissionTest {
 
             JournalDiskBudget.Lease saturating = JournalDiskBudget.reserve(directory, available - 1);
             try {
-                expectIOException(() -> JournalEventExternalCompactor.compact(
-                        source, scratch, outputPath));
+                expectIOException(() -> {
+                    JournalEventSpool compacted = JournalEventExternalCompactor.compact(
+                            source, scratch, outputPath);
+                    compacted.close();
+                });
                 try (var files = Files.list(scratch)) {
                     require(files.findAny().isEmpty(),
                             "external compactor created scratch output before disk admission succeeded");
