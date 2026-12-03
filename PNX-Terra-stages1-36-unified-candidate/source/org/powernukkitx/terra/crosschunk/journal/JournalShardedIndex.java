@@ -140,7 +140,7 @@ final class JournalShardedIndex implements AutoCloseable {
                 for (Map.Entry<Path, List<Mutation>> group : byShard.entrySet()) {
                     Path path = group.getKey();
                     TreeMap<String, byte[]> shard = readShard(path);
-                    long oldSize = Files.exists(path) ? Files.size(path) : 0L;
+                    long oldSize = JournalFileSystem.exists(path) ? Files.size(path) : 0L;
                     initialShardSizes.put(path, oldSize);
                     List<Long> sizes = new ArrayList<>(group.getValue().size());
                     for (Mutation mutation : group.getValue()) {
@@ -224,7 +224,7 @@ final class JournalShardedIndex implements AutoCloseable {
                 int count = 0;
                 for (int shard = 0; shard < SHARD_COUNT; shard++) {
                     Path path = shardPath(family, shard);
-                    if (Files.exists(path)) count = Math.addExact(count, readShard(path).size());
+                    if (JournalFileSystem.exists(path)) count = Math.addExact(count, readShard(path).size());
                 }
                 return count;
             } catch (ArithmeticException overflow) {
@@ -247,7 +247,7 @@ final class JournalShardedIndex implements AutoCloseable {
                 ensureOpen();
                 for (int shard = 0; shard < SHARD_COUNT; shard++) {
                     Path path = shardPath(family, shard);
-                    if (!Files.exists(path)) continue;
+                    if (!JournalFileSystem.exists(path)) continue;
                     for (Map.Entry<String, byte[]> entry : readShard(path).entrySet())
                         consumer.accept(entry.getKey(), entry.getValue().clone());
                 }
@@ -291,7 +291,7 @@ final class JournalShardedIndex implements AutoCloseable {
         long newSize = HEADER_BYTES + payloadLength + TRAILER_BYTES;
         if (newSize > MAX_SHARD_BYTES)
             throw new IOException("Journal shard byte quota exceeded");
-        long oldSize = Files.exists(destination) ? Files.size(destination) : 0L;
+        long oldSize = JournalFileSystem.exists(destination) ? Files.size(destination) : 0L;
         if (oldSize > totalBytes || newSize > MAX_TOTAL_BYTES - totalBytes)
             throw new IOException("Journal shard index total disk quota exceeded");
 
@@ -391,7 +391,7 @@ final class JournalShardedIndex implements AutoCloseable {
 
     private TreeMap<String, byte[]> readShard(Path path) throws IOException {
         TreeMap<String, byte[]> result = new TreeMap<>();
-        if (!Files.exists(path)) return result;
+        if (!JournalFileSystem.exists(path)) return result;
         long size = Files.size(path);
         if (size < HEADER_BYTES + TRAILER_BYTES || size > MAX_SHARD_BYTES)
             throw new IOException("Journal shard file size outside accepted range: " + path);
@@ -512,7 +512,7 @@ final class JournalShardedIndex implements AutoCloseable {
         Path parent = root.getParent();
         if (parent == null) throw new IOException("Journal shard index root has no parent");
         Files.createDirectories(parent);
-        if (!Files.exists(root, LinkOption.NOFOLLOW_LINKS)) Files.createDirectory(root);
+        if (!JournalFileSystem.exists(root, LinkOption.NOFOLLOW_LINKS)) Files.createDirectory(root);
         BasicFileAttributes attributes = Files.readAttributes(
                 root, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
         if (attributes.isSymbolicLink() || !attributes.isDirectory())
