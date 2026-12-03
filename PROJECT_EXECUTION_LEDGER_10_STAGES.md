@@ -2166,3 +2166,15 @@
 - **Correction:** add `java.nio.ByteBuffer` import to `JournalDiskBudgetTest.java`, re-fetch the file to verify imports and test invocation, then await a fresh CI run.
 - **Evidence boundary:** BUILD PASSED for production overlay compilation; TESTS NOT PASSED for this attempt due test-source compilation error. No runtime server action.
 - **Статус:** import correction NOT YET IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0163 — ByteBuffer import corrected in torn-tail disk-budget regression
+- **UTC timestamp:** 2026-12-03T15:52:33.772Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (test-source correction after LOG-0162).
+- **Тип:** TEST-FIX | POST-CHANGE-SOURCE-VERIFICATION | CI-PENDING.
+- **Changed file:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalDiskBudgetTest.java`.
+- **Commit:** `60c05634c1d693054aab1e3df2d00d017b080801`; verified blob `fae8ff0a2e23fd1d55b026628d1a3069b6d24070`.
+- **Change:** added the missing `java.nio.ByteBuffer` import required by the torn-tail recovery fixture. No production source changed.
+- **Post-change source verification:** re-fetched the test file from the active branch; confirmed the import, main-method invocation, and reservation-release assertion are present.
+- **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; fresh CI is pending. The prior CI test compilation failure is not counted as a pass. No runtime server action.
+- **Статус:** test import correction IMPLEMENTED + SOURCE-VERIFIED; CI pending; Stage 1.3 remains IN PROGRESS.
