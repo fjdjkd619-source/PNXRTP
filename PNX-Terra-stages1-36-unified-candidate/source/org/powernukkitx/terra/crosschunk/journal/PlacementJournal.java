@@ -9,6 +9,7 @@ import java.nio.charset.CharacterCodingException;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.util.*;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.zip.CRC32C;
@@ -718,23 +719,100 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private static void clearScratchDirectory(Path directory) throws IOException {
-        if (Files.exists(directory)) {
-            try (var paths = Files.walk(directory)) {
-                for (Path candidate : paths.sorted(Comparator.reverseOrder()).toList())
-                    Files.deleteIfExists(candidate);
-            }
-        }
-        Files.createDirectories(directory);
+        clearOwnedDirectory(directory);
     }
 
     private static void clearDerivedIndexDirectory(Path directory) throws IOException {
-        if (Files.exists(directory)) {
-            try (var paths = Files.walk(directory)) {
-                for (Path candidate : paths.sorted(Comparator.reverseOrder()).toList())
-                    Files.deleteIfExists(candidate);
-            }
+        clearOwnedDirectory(directory);
+    }
+
+    /**
+     * Validates the complete rebuildable tree before deleting anything, then removes it
+     * in a streaming post-order walk. No symbolic links or nested FileStore boundaries
+     * are followed or accepted.
+     */
+    private static void clearOwnedDirectory(Path directory) throws IOException {
+        Path root = directory.toAbsolutePath().normalize();
+        Path parent = root.getParent();
+        if (parent == null) throw new IOException("Journal-owned directory has no parent: " + root);
+        Files.createDirectories(parent);
+        if (!Files.exists(root, LinkOption.NOFOLLOW_LINKS)) {
+            Files.createDirectories(root);
+            return;
         }
-        Files.createDirectories(directory);
+
+        BasicFileAttributes rootAttributes = Files.readAttributes(
+                root, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+        if (rootAttributes.isSymbolicLink() || !rootAttributes.isDirectory())
+            throw new IOException("Journal-owned root is not a real directory: " + root);
+        FileStore expectedStore = Files.getFileStore(parent);
+        requireSameFileStore(root, expectedStore);
+
+        Files.walkFileTree(root, new SimpleFileVisitor<>() {
+            @Override
+            public FileVisitResult preVisitDirectory(Path candidate, BasicFileAttributes attributes)
+                    throws IOException {
+                if (attributes.isSymbolicLink() || !attributes.isDirectory())
+                    throw new IOException("Journal-owned tree contains a non-directory entry: " + candidate);
+                requireSameFileStore(candidate, expectedStore);
+                return FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public FileVisitResult visitFile(Path candidate, BasicFileAttributes attributes)
+                    throws IOException {
+                if (attributes.isSymbolicLink() || !attributes.isRegularFile())
+                    throw new IOException("Journal-owned tree contains a non-regular entry: " + candidate);
+                requireSameFileStore(candidate, expectedStore);
+                return FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public FileVisitResult visitFileFailed(Path candidate, IOException failure) throws IOException {
+                throw failure;
+            }
+        });
+
+        Files.walkFileTree(root, new SimpleFileVisitor<>() {
+            @Override
+            public FileVisitResult preVisitDirectory(Path candidate, BasicFileAttributes attributes)
+                    throws IOException {
+                if (attributes.isSymbolicLink() || !attributes.isDirectory())
+                    throw new IOException("Journal-owned tree changed during cleanup: " + candidate);
+                requireSameFileStore(candidate, expectedStore);
+                return FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public FileVisitResult visitFile(Path candidate, BasicFileAttributes attributes)
+                    throws IOException {
+                if (attributes.isSymbolicLink() || !attributes.isRegularFile())
+                    throw new IOException("Journal-owned tree changed during cleanup: " + candidate);
+                requireSameFileStore(candidate, expectedStore);
+                Files.delete(candidate);
+                return FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public FileVisitResult visitFileFailed(Path candidate, IOException failure) throws IOException {
+                throw failure;
+            }
+
+            @Override
+            public FileVisitResult postVisitDirectory(Path candidate, IOException failure)
+                    throws IOException {
+                if (failure != null) throw failure;
+                Files.delete(candidate);
+                return FileVisitResult.CONTINUE;
+            }
+        });
+        Files.createDirectories(root);
+    }
+
+    private static void requireSameFileStore(Path candidate, FileStore expectedStore) throws IOException {
+        FileStore actualStore = Files.getFileStore(candidate);
+        if (!expectedStore.equals(actualStore))
+            throw new IOException("Journal-owned tree crosses a FileStore boundary: " + candidate);
     }
 
     private Path createScratchSpoolPath() throws IOException {
