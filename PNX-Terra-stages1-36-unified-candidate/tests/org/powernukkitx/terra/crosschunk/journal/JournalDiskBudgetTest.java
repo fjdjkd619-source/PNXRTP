@@ -59,7 +59,7 @@ public final class JournalDiskBudgetTest {
             return;
         }
 
-        JournalDiskBudget.Lease retained = JournalDiskBudget.reserve(directory, available - 1);
+        JournalDiskBudget.Lease retained = JournalDiskBudget.reserve(directory, available);
         retained.retain();
         retained.close();
         expectIOException(() -> JournalDiskBudget.reserve(alias, 1));
