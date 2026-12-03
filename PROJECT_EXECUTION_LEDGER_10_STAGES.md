@@ -2202,3 +2202,13 @@
 - **Post-change verification:** re-fetched the policy file from the active branch and confirmed Section 40.7, the corrected formula, and the complete-inventory requirement are present.
 - **Scope/status:** this clarifies the Stage 1.2 design before Stage 1.3 implementation; it does not claim global quota enforcement. Stage 1.2 remains accepted for its inventory/design scope with this erratum; Stage 1.3 remains IN PROGRESS.
 - **Verification boundary:** document change + source text verification only; no BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED claim.
+
+
+### 2026-12-03 — LOG-0166 — PNX Core overlay build and 43 regression groups passed for WAL fail-closed changes
+- **UTC timestamp:** 2026-12-03T15:57:07.617Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (CI verification of LOG-0154, LOG-0156, LOG-0158, LOG-0159 and LOG-0161/0163).
+- **CI:** PNX Core overlay CI v2 run `47143785019`, job `144386110068`, tested source commit `60c05634c1d693054aab1e3df2d00d017b080801`; conclusion SUCCESS.
+- **Build evidence:** log contains `BUILD SUCCESSFUL`; production overlay patch application/compilation succeeded with no compile errors.
+- **Regression evidence:** 43 platform-neutral test groups reported PASS. Relevant new/affected groups include `JournalDiskBudgetTest: PASS` (including torn-tail evidence reservation release), `JournalFileSystemTest: PASS`, `Stage37WalRecoveryTest: PASS (36 assertions)`, `JournalShardedIndexTest: PASS`, `JournalCommittedDiskUsageTest: PASS`, and the existing checkpoint, spool, compactor, maintenance-gate, close-failure and recovery suites. The full log was inspected; no failing test group or compilation error was found.
+- **Scope limitation:** this is PNX Core overlay build + platform-neutral regression evidence for the source set at commit `60c05634...`. It is not the full Core + Terra + PNX-Terra integration build, not a server launch, and not a generator runtime result. It does not close Stage 1.3 because global J quota and weighted heap admission gaps remain open (LOG-0157/0164/0165).
+- **Статус:** BUILD PASSED + TESTS PASSED for this PNX Core overlay CI scope; Stage 1.3 remains IN PROGRESS.
