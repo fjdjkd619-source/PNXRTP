@@ -22,6 +22,7 @@ public final class JournalShardedIndexTest {
         roundTripsAndUpdatesPartitionedEntries();
         removesAbandonedTemporaryFilesOnOpen();
         rejectsCorruptShardWithoutReturningPartialValues();
+        rejectsTruncatedShardWithoutReturningPartialValues();
         enforcesExactEncodedShardByteLimit();
         countsManySmallValuesBeforePublishing();
         reservesTemporaryReplacementBytesAgainstRootQuota();
@@ -91,6 +92,20 @@ public final class JournalShardedIndexTest {
         }
     }
 
+    private static void rejectsTruncatedShardWithoutReturningPartialValues() throws Exception {
+        Path directory = Files.createTempDirectory("journal-sharded-index-truncated");
+        String key = "truncated-shard-key";
+        try (JournalShardedIndex index = new JournalShardedIndex(directory)) {
+            index.put("anchors", key, bytes("complete-value"));
+            Path shard = index.shardPathForTest("anchors", key);
+            try (var channel = java.nio.channels.FileChannel.open(shard,
+                    java.nio.file.StandardOpenOption.WRITE)) {
+                channel.truncate(Files.size(shard) - 2);
+            }
+            expectIOException(() -> index.get("anchors", key));
+        }
+    }
+
     private static void enforcesExactEncodedShardByteLimit() throws Exception {
         Path directory = Files.createTempDirectory("journal-sharded-index-byte-limit");
         try (JournalShardedIndex index = new JournalShardedIndex(directory)) {
@@ -112,6 +127,8 @@ public final class JournalShardedIndexTest {
             Path shard = index.shardPathForTest("placements", keys.get(0));
             require(Files.size(shard) == exactFileBytes,
                     "shard did not accept a file exactly at the 80 MiB limit");
+            require(index.get("placements", keys.get(0)).length == firstValue.length,
+                    "streaming shard read did not return the maximum-size value");
 
             expectIOException(() -> index.put("placements", keys.get(2), new byte[1]));
             require(Files.size(shard) == exactFileBytes,
