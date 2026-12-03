@@ -2513,3 +2513,17 @@
 - **CI separation:** current full Standalone Core + Terra integration run `47164348952`, job `144460307027`, has completed steps 1–12 and is still compiling at step 13. It is independent of the Core overlay test-runner warning and must be allowed to finish; do not infer integration success or failure yet.
 - **Evidence boundary:** overlay production compile BUILD PASSED; regression compilation TESTS NOT PASSED due to a source documentation warning promoted by `-Werror`; no tests executed. Full integration build IN PROGRESS. No live PNX server/runtime action.
 - **Статус:** exact test-gate blocker diagnosed; correction NOT YET IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0192 — Duplicate checkpointSnapshot Javadoc merged; strict-warning blocker removed at source level
+- **UTC timestamp:** 2026-12-03T17:40:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (source correction after LOG-0191).
+- **Тип:** SOURCE-FIX | DOCUMENTATION-COMPILER-GATE | POST-CHANGE-SOURCE-VERIFICATION.
+- **Pre-change diagnosis:** LOG-0191.
+- **Changed source:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java`; commit `d996bc062f900b4d062052cf3769f905abd7db53`; verified blob `5b03dbf168d010c460409144dde84c72a8b7393a`.
+- **Correction:** replaced the two consecutive Javadoc blocks above `checkpointSnapshot()` with one attached block. It preserves both facts: the method captures a consistent immutable snapshot under the journal lock, and it is a compatibility/test materializer while production recovery/compaction use streaming `JournalCheckpoint.readEach`.
+- **Post-change verification:** re-fetched the source from `pnx-terra-standalone-integration`; verified blob changed from `39639a52e7b039c0d62d21ad3d24bb08f6944c79` to `5b03dbf168d010c460409144dde84c72a8b7393a`; inspected the exact declaration block and confirmed there is one Javadoc block directly attached to `checkpointSnapshot()`. No method body or runtime behavior changed.
+- **CI action:** the prior Core overlay job `144460180807` failed only at the strict regression compilation gate after the production overlay compile succeeded. A rerun of that failed job is required to verify the warning is gone and to expose any subsequent regression failures.
+- **Concurrent integration:** run `47164348952` / job `144460307027` was last observed compiling at step 13 after all setup, source application and catalog migration steps passed. Its final compile/package outcome remains pending.
+- **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; BUILD/TESTS for the corrected source are pending. No runtime server action.
+- **Статус:** dangling-Javadoc source defect corrected; fresh CI verification pending; Stage 1.3 remains IN PROGRESS.
