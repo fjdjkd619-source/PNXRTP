@@ -1048,3 +1048,13 @@
 - **Post-change verification:** active branch HEAD `a0b06dd68d73de8b135a1d09f33f381f94640314`; source refetched, blob SHA `22909a3883b37483450d37b39b7c7b46dc882627`. Verified all three production call paths pass their correct target path, no no-argument production gate call remains, and all three failure paths retain the disk reservation. Source commit: `a0b06dd68d73de8b135a1d09f33f381f94640314`.
 - **Boundary:** reservation remains process-local and transient. This does not enforce committed journal ceiling J, cross-process coordination, or physical capacity against other processes. No test/build/runtime execution.
 - **Status:** slice 1.3-F IN PROGRESS; maintenance path integration IMPLEMENTED + SOURCE-VERIFIED; WAL/shard reservations pending.
+
+### 2026-12-03 — LOG-0072 — WAL append reserves exact frame bytes before durable write
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-F).
+- **Тип:** SOURCE-FIX | WAL-FILESTORE-ADMISSION | FAILURE-RETENTION | POST-CHANGE-VERIFICATION.
+- **Pre-change record:** LOG-0068; FileStore budget primitive LOG-0069.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java`.
+- **Изменения:** centralized `appendFrame()` now reserves exact encoded frame bytes (`HEADER_BYTES + payload.length + TRAILER_BYTES`) against the WAL's FileStore before the first write. The reservation spans all frame writes and `channel.force(true)`. If append fails, the existing truncate+force rollback remains; successful rollback releases the reservation, while rollback failure poisons the journal and retains the reservation for the rest of the JVM.
+- **Post-change verification:** active branch HEAD `d8312e628122264e4c12ece40cd9961931284639`; source refetched, blob SHA `faf38174f8722f04fd5adcde77229320af1a6e07`. Verified exact frame-byte calculation, reserve-before-write ordering, force inside lease lifetime, rollback and retain-on-rollback-failure behavior. Source commit: `d8312e628122264e4c12ece40cd9961931284639`.
+- **Boundary:** reservation protects WAL append transient bytes plus safety floor, not the full committed J ceiling. History-spool append is not yet wired and remains an explicit gap. No tests/build/runtime executed.
+- **Status:** slice 1.3-F IN PROGRESS; WAL append reservation IMPLEMENTED + SOURCE-VERIFIED; shard temp reservation pending.
