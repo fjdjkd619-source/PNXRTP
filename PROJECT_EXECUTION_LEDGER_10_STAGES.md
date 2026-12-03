@@ -179,6 +179,16 @@
 
 Все последующие изменения добавляются в начало этого раздела в обратном хронологическом порядке. Не переписывать и не удалять историю; ошибочную запись исправлять отдельной пометкой с ссылкой на исходную запись.
 
+### 2026-12-03 — LOG-0053 — Streamed shard publication and bounded per-root index quota
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-A).
+- **Тип:** SOURCE-FIX | ENCODED-BYTE-ADMISSION | POST-CHANGE-VERIFICATION.
+- **Pre-change record:** LOG-0052 был опубликован до изменения исходника. Исходный HEAD `23cb627a3ec832b7c171b17dc1f0599cf891cab7`; исходный blob `JournalShardedIndex.java` `b3c08541e19036070a79efebf0d217b4097a164a`.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java`.
+- **Что исправлено:** удалена полная сериализация shard в `ByteArrayOutputStream` с последующим вторым полным `byte[]`; encoded payload size теперь рассчитывается до создания temp-файла с overflow-safe арифметикой и проверкой лимита; header, lengths, keys и values записываются напрямую в `FileChannel` потоково; CRC32C вычисляется инкрементально по тем же байтам; сохранены same-directory temporary file, force, atomic replace и directory force; проверяется фактический размер записанного файла; operational per-root quota снижена с 64 GiB до 320 MiB, как предусмотрено Section 40 Stage 1.2.
+- **Проверка после изменения:** source refetched с ветки; HEAD `81b7447b807ee8c6227029c522157170852aed13`; новый source blob `e99c13184fa4eeb1a7d83e334e5e2e3439db107e`. Проверено, что streaming path присутствует, а прежний `ByteArrayOutputStream payloadBytes` удалён.
+- **Ограничения и риски:** это локальная per-root quota, не process-wide FileStore coordinator; временная копия при atomic replacement пока не резервируется в общем scratch budget; heap admission и multi-world concurrency ещё не внедрены. Regression tests для точной границы 80 MiB и 1 byte over ещё не добавлены/не выполнены. Сборка и тесты не запускались; BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED не заявляются.
+- **Итог микроизменения:** streamed bounded shard publication IMPLEMENTED; mini-stage 1.3 остаётся IN PROGRESS.
+ 
 ### 2026-12-03 — LOG-0052 — Stage 1.3 stabilization start (pre-change record)
 - **Стадия / мини-стадия:** 1 / 1.3.
 - **Тип:** PRE-CHANGE-AUDIT | SOURCE-BASELINE | STABILIZATION-PLAN.
