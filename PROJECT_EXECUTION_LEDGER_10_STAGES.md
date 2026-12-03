@@ -1688,3 +1688,19 @@
 - **Risk boundary:** current source already performs pre-create merge admission; this audit identifies missing direct regression coverage, not a confirmed production logic failure. No production/test changes have been made in this record.
 - **Evidence boundary:** source and existing-test inspection only. No test/build/runtime or low-disk fault injection executed.
 - **Статус:** Stage 1.3 IN PROGRESS; slice 1.3-V pre-change audit recorded, regression implementation not started.
+
+
+
+### 2026-12-03 — LOG-0128 — Direct external-merge disk-admission regression added
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-V).
+- **Тип:** TEST-SEAM | REGRESSION-TEST | POST-CHANGE-SOURCE-VERIFICATION.
+- **Pre-change audit:** LOG-0127.
+- **Изменённые пути:**
+  - `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalEventExternalCompactor.java`.
+  - `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalEventExternalCompactorDiskAdmissionTest.java`.
+- **Изменение production visibility:** changed only `flushRun`, `encodedLength`, and `mergeSortedRunGroup` from private to package-private so the same-package regression can prepare authentic CRC-framed run inputs and invoke the exact production merge path. No merge reservation arithmetic, ordering, fan-in, CRC format, cleanup behavior, or quota constants changed.
+- **Regression:** added and invoked `rejectsMergeBeforeCreatingScratchOutputWhenFileStoreAdmissionFails()`. It creates two valid source runs through production `flushRun`, reserves all but one byte of the current FileStore transient envelope, invokes production `mergeSortedRunGroup`, requires admission IOException before a merge output is created, and verifies both source runs remain present and are the only files in scratch. The test removes its source runs in `finally`.
+- **Commit:** `33f1d4f044f09b6993cc8a37bf23d01a5130367c`; branch HEAD was re-read at this SHA. Source blob `02515c665dbd46c20ebd49e7d4b745fad8dbffc4`; test blob `2249a87a33fca150ad7e7574250667d4b58e20c8`.
+- **Post-change source verification:** re-fetched both files from the active branch; confirmed the three test seams are package-private, the new test is called from `main()`, it invokes the production merge method, and it asserts that both source runs remain and no third merge file exists.
+- **Verification boundary:** test has been added and source-refetched but has **not yet been executed**. No BUILD PASSED / TESTS PASSED claim is made for this commit. Push-triggered CI must be inspected.
+- **Статус:** merge admission regression IMPLEMENTED + SOURCE-VERIFIED; slice 1.3-V remains IN PROGRESS pending execution in CI. Stage 1.3 remains IN PROGRESS.
