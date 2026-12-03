@@ -146,19 +146,38 @@ final class JournalEventExternalCompactor {
     private static void flushRun(List<JournalEvent> buffer, Path directory,
                                  List<Path> runs, Comparator<JournalEvent> order) throws IOException {
         buffer.sort(order);
-        Path run = Files.createTempFile(directory, "pnx-run-", ".bin");
-        boolean published = false;
+        long reservationBytes = Math.addExact(MAX_RUN_BYTES,
+                Math.multiplyExact((long) buffer.size(), Integer.BYTES * 2L));
+        JournalDiskBudget.Lease reservation = JournalDiskBudget.reserve(directory, reservationBytes);
+        Path run = null;
+        boolean handedOff = false;
+        Throwable failure = null;
         try {
+            run = Files.createTempFile(directory, "pnx-run-", ".bin");
             try (DataOutputStream output = new DataOutputStream(new BufferedOutputStream(
                     Files.newOutputStream(run, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE)))) {
                 for (JournalEvent event : buffer) writeRecord(output, event);
             }
-            // Mark the run as published only after close/flush has also succeeded.
-            published = true;
+            // Register the completed file before releasing its transient write reservation.
+            runs.add(run);
+            handedOff = true;
+        } catch (IOException | RuntimeException | Error problem) {
+            failure = problem;
+            throw problem;
         } finally {
-            if (!published) Files.deleteIfExists(run);
+            if (!handedOff && run != null) {
+                try {
+                    Files.deleteIfExists(run);
+                    if (!Files.notExists(run, java.nio.file.LinkOption.NOFOLLOW_LINKS))
+                        throw new IOException("Could not verify deletion of failed external-sort run: " + run);
+                } catch (IOException cleanupFailure) {
+                    reservation.retain();
+                    if (failure != null) failure.addSuppressed(cleanupFailure);
+                    else throw cleanupFailure;
+                }
+            }
+            reservation.close();
         }
-        runs.add(run);
         buffer.clear();
     }
 
@@ -191,10 +210,20 @@ final class JournalEventExternalCompactor {
 
     private static Path mergeSortedRunGroup(List<Path> runs, Path directory,
                                             Comparator<JournalEvent> order) throws IOException {
-        Path merged = Files.createTempFile(directory, "pnx-merge-", ".bin");
-        boolean published = false;
+        long reservationBytes = 0L;
+        try {
+            for (Path run : runs) reservationBytes = Math.addExact(reservationBytes, Files.size(run));
+        } catch (ArithmeticException overflow) {
+            throw new IOException("External-sort merge reservation size overflow", overflow);
+        }
+        JournalDiskBudget.Lease reservation = JournalDiskBudget.reserve(directory, reservationBytes);
+        Path merged = null;
+        boolean completed = false;
+        boolean primaryFailure = false;
+        Throwable failure = null;
         List<RunReader> readers = new ArrayList<>(runs.size());
         try {
+            merged = Files.createTempFile(directory, "pnx-merge-", ".bin");
             try (DataOutputStream output = new DataOutputStream(new BufferedOutputStream(
                     Files.newOutputStream(merged, StandardOpenOption.TRUNCATE_EXISTING,
                             StandardOpenOption.WRITE)))) {
@@ -213,20 +242,42 @@ final class JournalEventExternalCompactor {
                     if (holder.current != null) queue.add(holder);
                 }
             }
-            published = true;
+            completed = true;
             return merged;
+        } catch (IOException | RuntimeException | Error problem) {
+            primaryFailure = true;
+            failure = problem;
+            throw problem;
         } finally {
             IOException closeFailure = null;
             for (RunReader reader : readers) {
                 try {
                     reader.close();
-                } catch (IOException failure) {
-                    if (closeFailure == null) closeFailure = failure;
-                    else closeFailure.addSuppressed(failure);
+                } catch (IOException readerCloseFailure) {
+                    if (closeFailure == null) closeFailure = readerCloseFailure;
+                    else closeFailure.addSuppressed(readerCloseFailure);
                 }
             }
-            if (!published || closeFailure != null) Files.deleteIfExists(merged);
-            if (closeFailure != null) throw closeFailure;
+            if (closeFailure != null) {
+                if (failure != null) failure.addSuppressed(closeFailure);
+                else failure = closeFailure;
+            }
+
+            if (!completed || closeFailure != null) {
+                if (merged != null) {
+                    try {
+                        Files.deleteIfExists(merged);
+                        if (!Files.notExists(merged, java.nio.file.LinkOption.NOFOLLOW_LINKS))
+                            throw new IOException("Could not verify deletion of failed external-sort merge: " + merged);
+                    } catch (IOException cleanupFailure) {
+                        reservation.retain();
+                        if (failure != null) failure.addSuppressed(cleanupFailure);
+                        else failure = cleanupFailure;
+                    }
+                }
+            }
+            reservation.close();
+            if (failure != null && !primaryFailure) throw (IOException) failure;
         }
     }
 
