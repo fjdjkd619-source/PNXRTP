@@ -1559,3 +1559,13 @@
 - **Same defect found:** new `JournalShardedIndexPublicationCleanupTest` repeats the same `available - 1` plus one-byte-denial assumption and would fail after earlier tests pass.
 - **Planned correction:** reserve the full `available` amount in both retained-reservation tests, leaving zero capacity; then verify the one-byte reservation is denied until verified release. Do not change production quota arithmetic.
 - **Status:** test defect isolated; repair pending. Integration build on the prior run was cancelled by subsequent pushes; new HEAD CI is running.
+
+
+### 2026-12-03 — LOG-0117 — Disk-budget quota boundary tests corrected
+- **Стадия / мини-стадия:** 1 / 1.3 (CI regression repair).
+- **Тип:** TEST-FIX | POST-CHANGE-SOURCE-CHECK.
+- **Изменённые пути:** `tests/.../journal/JournalDiskBudgetTest.java`; `tests/.../journal/JournalShardedIndexPublicationCleanupTest.java`.
+- **Изменение:** retained-reservation tests now reserve the full computed `available` amount rather than `available - 1` before asserting that another one-byte reservation is denied. This makes the test exercise the zero-capacity boundary and leaves production admission logic unchanged. The separate alias test intentionally retains `available - 1` because its subsequent two-byte request must exceed the one-byte remainder.
+- **Post-change source verification:** branch HEAD `3146adf559717d304106952c8f331f35de10143f`; `JournalDiskBudgetTest.java` blob `6a5e98769bd80d1f160e640cbdc95f7bc9c2a05e`; `JournalShardedIndexPublicationCleanupTest.java` blob `b0c0957dff6a12c839a7b23307a1a2ec3a11f7ca`. Re-fetched both tests and confirmed the retained-reservation cases use the full available quota.
+- **Verification:** push-triggered CI for HEAD `3146adf...` queued/in progress: PNX Core overlay CI v2 run `47098686308`; standalone overlay compile run `47098685943`; Standalone Core + Terra integration build run `47098685717`. Prior runs were superseded/cancelled by subsequent commits. No test/build pass claim yet.
+- **Статус:** test boundary defect repaired; Stage 1.3 IN PROGRESS pending fresh CI conclusions.
