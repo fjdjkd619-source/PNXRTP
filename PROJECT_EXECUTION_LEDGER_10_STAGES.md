@@ -2470,3 +2470,13 @@
 - **Changed source:** `PlacementJournal.java`; commit `e13bba17216997b84d87aad218f4b292473d957c`; verified blob `39639a52e7b039c0d62d21ad3d24bb08f6944c79`. Added explicit API documentation warning that the four compatibility materializers must not be used on generation/finalization hot paths and identifying the streaming alternatives.
 - **Verification boundary:** source/call-site audit and documentation only; no new CI result claimed; no runtime server action.
 - **Статус:** hot-path source audit SOURCE-VERIFIED; target-JDK calibration remains Stage 10; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0188 — Maintenance-gate regression fixture still created two roots in one test JVM
+- **UTC timestamp:** 2026-12-03T17:35:40.450Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (single-root fixture audit after LOG-0183/0184).
+- **CI:** PNX Core overlay CI v2 run `47163694262`, job `144457835426`, source commit `5678f33dff6b7600bb507281be5c53d25b082ee6`; production overlay compile passed; regression execution passed `JournalCommittedDiskUsageTest`, `JournalDiskBudgetTest`, `JournalEventExternalCompactorCleanupTest`, `JournalEventExternalCompactorDiskAdmissionTest`, `JournalEventSpoolCloseFailureTest`, `JournalEventSpoolDiskAdmissionTest`, `JournalFileSystemTest` and `JournalHeapBudgetTest`, then failed in `JournalMaintenanceGateTest.startupRecoveryWaitsForGlobalMaintenanceAdmission`.
+- **Observed:** the same test JVM first created a journal in `journal-checkpoint-gate-test...`, then created another in `journal-recovery-gate-test...`. The production single-root guard correctly rejected the second path.
+- **Correction plan:** use one shared temporary root for both checkpoint and recovery gate scenarios, with distinct WAL filenames; delete the shared root once after both scenarios. Keep all production single-root enforcement unchanged.
+- **Evidence boundary:** overlay production compile passed; regression execution stopped on a stale fixture; tests after the failure (including streaming digest) were not reached. No TESTS PASSED claim. No runtime server action.
+- **Статус:** test fixture correction NOT YET IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
