@@ -141,7 +141,7 @@ public final class Stage17DependencySchedulerTest {
             scheduler.close();
         }
 
-        Path abortWal=Files.createTempDirectory("pnx-stage17-abort-").resolve("world.wal");
+        Path abortWal=journalRoot.resolve("abort-world.wal");
         try(PlacementJournal journal=new PlacementJournal(abortWal)){
             CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal);
             var ready=scheduler.registerTarget(new ChunkPos(0,0),0,0);
@@ -150,7 +150,7 @@ public final class Stage17DependencySchedulerTest {
             check(ready.isDone(),"empty but successfully populated anchor can complete");
             check(journal.placementsFor(new ChunkPos(0,0)).isEmpty(),"aborted root writes absent from WAL");
         }
-        Path sharedWal=Files.createTempDirectory("pnx-stage17-shared-").resolve("world.wal");
+        Path sharedWal=journalRoot.resolve("shared-world.wal");
         try(PlacementJournal journal=new PlacementJournal(sharedWal)){
             AtomicInteger sharedRequests=new AtomicInteger();
             CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal,
@@ -170,7 +170,7 @@ public final class Stage17DependencySchedulerTest {
             scheduler.close();
         }
 
-        Path failedSharedWal=Files.createTempDirectory("pnx-stage17-shared-failure-").resolve("world.wal");
+        Path failedSharedWal=journalRoot.resolve("failed-shared-world.wal");
         try(PlacementJournal journal=new PlacementJournal(failedSharedWal)){
             AtomicInteger attempts=new AtomicInteger();
             CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal,
@@ -188,7 +188,7 @@ public final class Stage17DependencySchedulerTest {
             scheduler.close();
         }
 
-        Path closedWal=Files.createTempDirectory("pnx-stage17-closed-").resolve("world.wal");
+        Path closedWal=journalRoot.resolve("closed-world.wal");
         try(PlacementJournal journal=new PlacementJournal(closedWal)){
             CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal);
             scheduler.close();
