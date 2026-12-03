@@ -1613,3 +1613,14 @@
 - **Full Core + Terra integration:** run `47099875545`, job `144230554882`, checked out candidate HEAD `38856985cb2eeba61f2e134f70155ce2fe347dc2`. ConfigPack migration/bounds generation and Stage 1–48 application completed SUCCESS. At this checkpoint, `Compile Terra, standalone Core and PNX-Terra adapter` remains IN PROGRESS; artifact collection and deployment validations have not started. Job logs are not yet available while the step is running.
 - **Interpretation:** the original missing `JournalDiskBudget.java` overlay dependency has been repaired at source level, and the Core compile/regression evidence is green. The decisive adapter integration compile has not yet returned a result; do not mark full BUILD PASSED or close this mini-slice.
 - **Статус:** Core overlay BUILD PASSED; platform-neutral TESTS PASSED (40/40 classes); standalone overlay compile PASSED; full Core + Terra integration BUILD PENDING. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0122 — Pre-change audit: compaction rotation does not poison on Error
+- **Стадия / мини-стадия:** 1 / 1.3 (compaction failure-state hardening).
+- **Тип:** SOURCE-AUDIT | FAILURE-ORDERING | PRE-CHANGE-RECORD.
+- **Проверенный HEAD:** `10af1d7df0d8d078c928124244d20e6283a98084` on `pnx-terra-standalone-integration`.
+- **Проверенные файлы:** `PlacementJournal.java` blob `347a684971db53f09d7cb277c653c2c7fe6ef6e7`; `PlacementJournalCompactionTest.java` blob `4f9a18c4bf3cd26a622c0db87f831c2b93967f27`.
+- **Finding:** in `PlacementJournal.compact()`, the critical block that publishes `JournalCompactionMarker`, truncates/rewinds/forces the WAL, deletes the marker and forces the directory catches only `IOException | RuntimeException`. The outer maintenance wrapper catches `Error` and retains the maintenance disk reservation, but does not set `poisoned`. An `Error` during the marker/rotation sequence can therefore escape while the in-memory journal remains appendable despite an uncertain on-disk marker/WAL state. Recovery on reopen is the required authority after any uncertain rotation outcome.
+- **Existing coverage:** `PlacementJournalCompactionTest` verifies crash recovery after a durable marker and failure on a corrupt marker, but has no in-process injected-Error assertion for the rotation path.
+- **Planned minimal repair:** route the marker/rotation critical section through a small fail-closed helper that catches `IOException | RuntimeException | Error`, sets `poisoned = true`, and rethrows the original throwable. Add a deterministic test that injects an `AssertionError` through the same helper and verifies subsequent append is rejected until reopen. Preserve existing IOException/RuntimeException behavior and WAL format.
+- **Pre-change status:** finding confirmed from current source; no source or test changes made yet. Stage 1.3 remains IN PROGRESS.
