@@ -36,5 +36,5 @@ for test in $(find "$ROOT/tests" -name '*Test.java' | sort); do
   [[ "$test" == *"/level/LevelLifecycleHooksTest.java" || "$test" == *"/runtime/PnxGenerationJournalRuntimeLifecycleTest.java" ]] && continue
   package="$(sed -n 's/^package \(.*\);/\1/p' "$test" | head -n 1)"
   class="$(basename "$test" .java)"
-  java -cp "$BUILD" "$package.$class"
+  java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$BUILD" "$package.$class"
 done
