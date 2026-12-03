@@ -27,7 +27,7 @@ public final class JournalShardedIndexPublicationCleanupTest {
             return;
         }
 
-        JournalDiskBudget.Lease reservation = JournalDiskBudget.reserve(directory, available - 1);
+        JournalDiskBudget.Lease reservation = JournalDiskBudget.reserve(directory, available);
         IOException primary = new IOException("primary shard publication failure");
         JournalShardedIndex.deleteTemporaryFileOrRetain(undeletable, reservation, primary);
         require(primary.getSuppressed().length == 1,
