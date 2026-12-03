@@ -80,7 +80,11 @@ public final class PlacementJournal implements AutoCloseable {
             channel.close();
             throw new IOException("Placement journal is locked by another process: " + path);
         }
+        JournalMaintenanceGate.Lease maintenanceLease = null;
         try {
+            // Recovery may replay a large checkpoint/WAL and rebuild every derived index.
+            // Serialize it with compaction and standalone checkpoint publication.
+            maintenanceLease = JournalMaintenanceGate.acquire();
             // Scratch files are never authoritative. The exclusive WAL lock makes it safe
             // to discard residue from an interrupted compaction before rebuilding history.
             clearScratchDirectory(scratchDirectory);
@@ -99,6 +103,8 @@ public final class PlacementJournal implements AutoCloseable {
             if (placementStore != null) placementStore.close();
             try { processLock.release(); } finally { channel.close(); }
             throw failure;
+        } finally {
+            if (maintenanceLease != null) maintenanceLease.close();
         }
     }
 
@@ -307,13 +313,22 @@ public final class PlacementJournal implements AutoCloseable {
      * The separate compact() method owns the Stage 44 marker-and-truncate protocol.
      */
     public void writeCheckpoint(Path destination) throws IOException {
-        lock.lock();
+        boolean journalLockAlreadyHeld = lock.isHeldByCurrentThread();
+        JournalMaintenanceGate.Lease maintenanceLease = journalLockAlreadyHeld
+                ? JournalMaintenanceGate.tryAcquire() : JournalMaintenanceGate.acquire();
+        if (maintenanceLease == null)
+            throw new IOException("Journal checkpoint deferred: process-wide maintenance is already active");
         try {
-            ensureOpen();
-            // Stream the retained history from disk; only compatibility snapshot APIs materialize it.
-            JournalCheckpoint.writeAtomically(destination, nextSequence - 1, history);
+            lock.lock();
+            try {
+                ensureOpen();
+                // Stream the retained history from disk; only compatibility snapshot APIs materialize it.
+                JournalCheckpoint.writeAtomically(destination, nextSequence - 1, history);
+            } finally {
+                lock.unlock();
+            }
         } finally {
-            lock.unlock();
+            maintenanceLease.close();
         }
     }
 
