@@ -2480,3 +2480,13 @@
 - **Correction plan:** use one shared temporary root for both checkpoint and recovery gate scenarios, with distinct WAL filenames; delete the shared root once after both scenarios. Keep all production single-root enforcement unchanged.
 - **Evidence boundary:** overlay production compile passed; regression execution stopped on a stale fixture; tests after the failure (including streaming digest) were not reached. No TESTS PASSED claim. No runtime server action.
 - **Статус:** test fixture correction NOT YET IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0189 — Maintenance-gate tests consolidated under one shared journal root
+- **UTC timestamp:** 2026-12-03T17:36:09.088Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (test fixture correction after LOG-0188).
+- **Changed test:** `JournalMaintenanceGateTest.java`; commit `6741746ec2f9306af4e5a5e94d5bd3ed322a4d4f`; verified blob `39746e843b85ab904a7b7493ea7263ceb15ad3b6`.
+- **Correction:** the checkpoint-publication and startup-recovery scenarios now receive one shared temporary root created by `main`, and use distinct WAL filenames (`checkpoint-world.wal`, `recovery-world.wal`). The root is deleted once after both scenarios. Production single-root enforcement remains unchanged.
+- **Post-change source verification:** re-fetched test; confirmed only one `createTempDirectory` and both WAL paths are children of the shared root.
+- **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; fresh CI pending. No runtime server action.
+- **Статус:** test fixture corrected; Stage 1.3 remains IN PROGRESS.
