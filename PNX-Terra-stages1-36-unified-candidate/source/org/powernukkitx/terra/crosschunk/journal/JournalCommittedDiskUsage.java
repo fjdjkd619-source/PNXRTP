@@ -86,6 +86,11 @@ final class JournalCommittedDiskUsage {
     static void unregisterActiveScratch(Path scratchRoot) {
         if (scratchRoot == null) return;
         Path absolute = scratchRoot.toAbsolutePath().normalize();
+        try {
+            absolute = absolute.toRealPath();
+        } catch (IOException ignored) {
+            // The normalized registration key is still removable if cleanup deleted the directory.
+        }
         synchronized (MONITOR) {
             if (ACTIVE_SCRATCH_ROOTS.remove(absolute)) hasSnapshot = false;
         }
