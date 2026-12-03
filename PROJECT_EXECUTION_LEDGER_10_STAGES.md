@@ -1939,3 +1939,14 @@
 - **Build evidence boundary:** this change corrects CI orchestration only. It has not yet been validated by a non-cancelled full Terra/Core/adapter run. Previous cancelled runs remain cancelled; they are not retroactively converted into build results.
 - **Next action:** start one explicit integration run from the corrected workflow (workflow_dispatch) or make the next source-bearing push; monitor it through steps 13–17 without updating ledger during the run, then record the final outcome. If manually dispatched, retain the exact run/job IDs.
 - **Статус:** workflow fix IMPLEMENTED and SOURCE-VERIFIED; integration BUILD NOT YET VERIFIED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0147 — Corrected integration workflow queued; ledger-only commit no longer triggers it
+- **Стадия / мини-стадия:** 1 / 1.3 (post-fix CI observation).
+- **Тип:** POST-FIX-CI-SNAPSHOT | QUEUED | NO-CANCELLATION-CLAIM.
+- **Triggering workflow commit:** `1c9c739ad4d57493d7b6a4287d939ec5b2e0afae`; corrected integration workflow run `47115881515` (run #444) was created and remains `pending`; the jobs endpoint currently returns no job yet. No integration compile result exists at this checkpoint.
+- **Ledger exclusion check:** the later ledger-only commit `4098259de493fd73851216ea54ad47643b92c5ba` produced Core overlay runs `47115918975` and `47115918893`, but did not produce another `Standalone Core + Terra integration build` run. This confirms the new `paths-ignore` rule is effective for ledger-only changes.
+- **Parallel Core CI:** PNX Core overlay CI run `47115918975`, job `144286756605`, is in progress at patch application/compile; standalone Core overlay run `47115918893`, job `144286802550`, is in progress at compile. Their results are not yet available.
+- **Evidence boundary:** workflow fix remains IMPLEMENTED / SOURCE-VERIFIED; the integration run being pending is not BUILD PASSED. No runtime verification is claimed.
+- **Next action:** continue polling run `47115881515` until a job appears and steps 13–17 complete. Do not write to the ledger again until this run has finished, since ledger updates are now excluded from integration triggers and will not cancel it.
+- **Статус мини-стадии:** CI self-cancellation fix recorded and source-verified; waiting for a non-cancelled integration build. Stage 1.3 remains IN PROGRESS.
