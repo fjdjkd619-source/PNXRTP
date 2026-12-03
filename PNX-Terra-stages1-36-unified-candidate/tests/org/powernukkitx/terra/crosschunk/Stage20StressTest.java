@@ -93,7 +93,7 @@ public final class Stage20StressTest {
             check(scheduler.registerTarget(target, 16, 16, false).isDone(), "completed barrier can be reconstructed after cleanup");
             check(anchors.stream().anyMatch(a -> a.x() < 0 && a.z() < 0), "negative chunk coordinates included in dependency set");
         }
-        Path retryWal = Files.createTempDirectory("stage20-retry-").resolve("retry.wal");
+        Path retryWal = dir.resolve("retry.wal");
         try (PlacementJournal journal = new PlacementJournal(retryWal)) {
             AtomicInteger attempts = new AtomicInteger();
             CrossChunkDependencyScheduler retryScheduler = new CrossChunkDependencyScheduler("retry-world", journal,
