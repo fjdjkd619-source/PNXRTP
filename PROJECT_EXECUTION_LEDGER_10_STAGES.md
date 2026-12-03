@@ -2042,3 +2042,20 @@
 - **Scope:** this defect is inside Stage 1.3's existing WAL/disk-reservation stabilization scope. It does not start Stage 2 or any later adapter/Terra/content stage.
 - **Verification boundary:** source-audit finding only at this checkpoint; no production or test source changed in this entry; no build/test result is claimed for the proposed correction; no live server/runtime action.
 - **Статус:** defect confirmed by source inspection; correction NOT STARTED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0154 — Journal FileStore admission now fails closed on unverifiable paths
+- **UTC timestamp:** 2026-12-03T15:39:55.975Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (WAL disk-budget hardening; implementation and source verification).
+- **Тип:** SOURCE-FIX | DETERMINISTIC-REGRESSION | POST-CHANGE-SOURCE-VERIFICATION | CI-PENDING.
+- **Pre-change audit:** LOG-0153.
+- **Changed production file:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalDiskBudget.java`.
+  - Commit: `9f3af0903a12a11b5df98302ad39a485ccf7438e`; verified blob: `1e7d84e9bbe8ce4ae51d43f22a6dd56105c7fc61`.
+  - `reserve()` no longer uses `Files.exists` to decide whether to ascend the path. It delegates FileStore discovery to `findFileStore(path, Files::getFileStore)`.
+  - The resolver walks to a parent only after `NoSuchFileException`, which positively identifies a missing candidate. `AccessDeniedException` and other I/O/provider failures propagate without a parent fallback. Reservation arithmetic, safety reserve, StoreKey policy and Lease lifecycle are unchanged.
+- **Changed regression file:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalDiskBudgetTest.java`.
+  - Commit: `d88152a3276dbdbe4c5a8b7cfd2d4d2e9c1e989b`; verified blob: `b0f3e8772d3dcde8b0072a3e32d7cbbef0de98d7`.
+  - Added deterministic `AccessDeniedException` injection and assertion that the lookup is attempted only for the requested path; the resolver must not query its parent after an unverifiable result. Existing missing-descendant fallback, shared-FileStore reservation and retained-lease cases remain in the test entry point.
+- **Post-change verification:** both files were re-fetched from `pnx-terra-standalone-integration`; blob SHAs match the update results. Confirmed production no longer contains the old `Files.exists(existing)` ancestor probe, reserve calls the new resolver, the resolver catches only `NoSuchFileException`, and the new regression is invoked from `main()`.
+- **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED. The new regression has not yet been executed by CI at this entry; BUILD PASSED / TESTS PASSED are not claimed. No live server/runtime action.
+- **Статус:** WAL disk-budget fail-closed correction IMPLEMENTED + SOURCE-VERIFIED; CI verification pending; Stage 1.3 remains IN PROGRESS.
