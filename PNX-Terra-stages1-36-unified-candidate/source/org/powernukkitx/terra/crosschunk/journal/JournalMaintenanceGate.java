@@ -42,7 +42,8 @@ final class JournalMaintenanceGate {
             owner = Thread.currentThread();
             diskReservation = path == null
                     ? null : JournalDiskBudget.reserveMaintenance(path, MAINTENANCE_RESERVATION_BYTES);
-            heapReservation = JournalHeapBudget.reserve(MAINTENANCE_HEAP_RESERVATION_BYTES);
+            heapReservation = path == null
+                    ? null : JournalHeapBudget.reserve(MAINTENANCE_HEAP_RESERVATION_BYTES);
             return new Lease(diskReservation, heapReservation);
         } catch (IOException | RuntimeException | Error failure) {
             if (heapReservation != null) heapReservation.close();
