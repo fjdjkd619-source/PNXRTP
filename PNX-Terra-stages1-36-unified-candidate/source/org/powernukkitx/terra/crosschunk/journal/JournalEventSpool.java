@@ -48,12 +48,16 @@ final class JournalEventSpool implements AutoCloseable {
         if (eventCount >= MAX_EVENTS) throw new IOException("Event spool event-count limit exceeded");
         JournalEvent checkedEvent = Objects.requireNonNull(event, "event");
         long estimatedBytes;
-        try (JournalHeapBudget.Lease estimateGuard = JournalHeapBudget.reserve(2L * 1024L * 1024L)) {
+        JournalHeapBudget.Lease estimateGuard = JournalHeapBudget.reserve(2L * 1024L * 1024L);
+        try {
             estimatedBytes = encodedEventBytes(checkedEvent);
+        } finally {
+            estimateGuard.close();
         }
         long heapWeight = JournalHeapBudget.estimateWeight(
                 estimatedBytes, 3L, 64L * 1024L);
-        try (JournalHeapBudget.Lease heapReservation = JournalHeapBudget.reserve(heapWeight)) {
+        JournalHeapBudget.Lease heapReservation = JournalHeapBudget.reserve(heapWeight);
+        try {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (DataOutputStream encoded = new DataOutputStream(bytes)) {
                 JournalCheckpoint.writeEvent(encoded, checkedEvent);
@@ -84,6 +88,8 @@ final class JournalEventSpool implements AutoCloseable {
             } finally {
                 diskReservation.close();
             }
+        } finally {
+            heapReservation.close();
         }
     }
 
