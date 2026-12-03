@@ -1083,3 +1083,49 @@ The global admission design must reserve peak incremental bytes, not merely fina
 Reservations must be released only after cleanup or publication is verified and physical usage is reconciled. A cleanup exception must not cause later cleanup classes to be skipped, and any remaining bytes must remain charged and visible to operators. This audit identifies the need; it does not implement a cleanup coordinator or change the current code.
 
 **Evidence:** static source inspection at branch HEAD `60672d4848f715713fa02dc1c031e027fd421190`: `JournalEventExternalCompactor.java` blob `28469c8ac13b7c0f33bbc07a54d6ec83a7a9b956`; `JournalCheckpoint.java` blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`; `JournalEventSpool.java` blob `b6ac039f084c1854dd48a3b23d188b1e9142f780`; `JournalShardedIndex.java` blob `b3c08541e19036070a79efebf0d217b4097a164a`; `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d`. No source code was changed. No build, test, disk-full/deletion fault injection, profiler, or server runtime was executed.
+
+
+## 33. Startup recovery, stale scratch, and lifecycle-retention audit
+
+### 33.1 What startup actually removes
+
+After opening the WAL file and acquiring its exclusive OS file lock, `PlacementJournal` performs startup recovery in this order:
+
+1. Clears the journal's entire `.scratch` directory, recreating it afterward.
+2. Clears the entire derived `.indexes` directory, recreating it afterward.
+3. Creates a new sharded placement index and a new history spool.
+4. Loads and validates the checkpoint, if present.
+5. Finishes an interrupted compaction only when the marker exists, a checkpoint exists, and the marker watermark exactly matches the checkpoint watermark.
+6. Replays the WAL and positions the channel at its end.
+
+The exclusive WAL lock prevents another process from concurrently treating the same journal's scratch as live. The WAL, checkpoint, and compaction marker are not discarded by the scratch cleanup. The index is explicitly derived/rebuildable; recovery rebuilds it from checkpoint/WAL state. A marker without a matching durable checkpoint is a fail-closed recovery error rather than permission to truncate the WAL.
+
+The sharded-index constructor separately removes abandoned matching shard-publication `.tmp` files before measuring the root. In the normal `PlacementJournal` construction path, however, the entire index directory has already been cleared immediately before the index is constructed. Therefore this per-index stale-temp scan is defense-in-depth for standalone/reused index roots; it is not a process-wide or filesystem-wide stale-file collector.
+
+### 33.2 What happens when startup cleanup itself fails
+
+The scratch/index directory cleanup is sequential and fail-fast. If deleting any candidate fails, construction stops; later recovery steps are not run. The constructor's failure path closes the resources that were successfully initialized and releases the WAL lock/channel, adding cleanup errors as suppressed exceptions where explicitly handled. A subsequent open can retry cleanup, but the inspected code does not persist a cleanup-debt record, reserve the remaining bytes globally, or expose a structured inventory of the undeleted paths.
+
+This means startup cleanup is a recovery mechanism for the next open, not an online quota mechanism. A partial cleanup failure can leave physical bytes allocated between attempts. A global accounting design must treat those bytes as still committed/charged until a later scan verifies their removal; it must not release a reservation merely because cleanup was attempted.
+
+### 33.3 Runtime close and lifecycle retry semantics
+
+The runtime rejects new work while closing, asks the scheduler to drain, and waits up to 60 seconds for active target finalizations and persistence operations. If the drain times out or is interrupted, the code exits before closing the journal, so the WAL and exclusive lock remain held. The lifecycle hook is not unregistered on that path. `LevelLifecycleHooks.fire()` retains registered hooks when any hook fails, allowing a later close attempt to retry; it aggregates failures across the snapshot. On successful drain, scheduler and journal close precede lifecycle-hook unregistration and runtime state becomes CLOSED.
+
+This is a fail-closed ownership policy: a timed-out runtime can retain an open WAL/lock rather than risk closing underneath an active persistence operation. It is not evidence of a disk leak, and it does not supply a filesystem quota or persistent cleanup-debt registry. The 60-second timeout is a shutdown wait bound, not a bound on disk or heap consumption.
+
+### 33.4 Test coverage and proof boundary
+
+The inspected source tests cover successful removal of abandoned compaction scratch on reopen, successful removal of matching shard temporary files, preservation of unrelated files, checkpoint/marker recovery, and a graceful runtime close followed by reopen/replay. The tests do not, from the inspected assertions, establish behavior when deletion of one scratch/index artifact fails, when a filesystem becomes full during recovery, or when several worlds concurrently retry cleanup on one physical file store. No tests were executed in this audit pass.
+
+### 33.5 Global policy implications
+
+The global storage controller must:
+- retain charges for undeleted artifacts across failed cleanup and restart until a verified reconciliation scan observes their absence;
+- distinguish authoritative WAL/checkpoint/marker files from disposable scratch and rebuildable indexes;
+- reconcile only under the relevant journal lock for per-journal artifacts, while coordinating byte reservations across every world sharing the same physical file store;
+- fail closed if directory enumeration, file identity, size measurement, or deletion state cannot be established;
+- record failed cleanup paths and byte counts in an operator-visible diagnostic channel;
+- test partial startup cleanup failure, retry success, marker/checkpoint mismatch, disk-full during recovery, and concurrent multi-world startup/maintenance.
+
+**Evidence:** static source inspection at branch HEAD `23ebd9fe1043d392f0ebca7a5774a825978370db`: `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d`; `JournalShardedIndex.java` blob `b3c08541e19036070a79efebf0d217b4097a164a`; `PnxGenerationJournalRuntime.java` blob `15070c978e087cfbd54812c9fce787f1cf1c6daf`; `LevelLifecycleHooks.java` blob `b780217c69609fcc166806c9991bb2b92bd40585`; `JournalCompactionMarker.java` blob `bf1c92593e4ab9516eaa9dc5e5f9ab66f7ce1fac`; recovery/lifecycle tests `PlacementJournalCompactionTest.java` blob `4f9a18c4bf3cd26a622c0db87f831c2b93967f27`, `JournalShardedIndexTest.java` blob `7431a0ef849a77d3fa86f327f5704ba1857a0de6`, and `PnxGenerationJournalRuntimeLifecycleTest.java` blob `d6702c6d67143732d6dacbee1051a341e076cd4f`. No source code was changed; no build/test/runtime/fault-injection/profiling was performed.
