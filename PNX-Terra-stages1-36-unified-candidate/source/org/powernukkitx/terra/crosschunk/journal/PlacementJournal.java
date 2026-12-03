@@ -167,11 +167,19 @@ public final class PlacementJournal implements AutoCloseable {
             }
             validateEntitySpawnOwnership(id, record);
             long sequence = nextSequence;
-            byte[] payload = encodePlacement(sequence, record);
-            ensurePlacementCapacity(record, payload.length);
-            ensureEventCapacity();
-            preflightPlacementIndexes(id, payload, record);
-            appendFrame(payload); // durable before visible in memory / return
+            byte[] payload;
+            long encodingWeight = JournalHeapBudget.estimateWeight(
+                    MAX_FRAME, 3L, 64L * 1024L);
+            JournalHeapBudget.Lease encodingReservation = JournalHeapBudget.reserve(encodingWeight);
+            try {
+                payload = encodePlacement(sequence, record);
+                ensurePlacementCapacity(record, payload.length);
+                ensureEventCapacity();
+                preflightPlacementIndexes(id, payload, record);
+                appendFrame(payload); // durable before visible in memory / return
+            } finally {
+                encodingReservation.close();
+            }
             appendToHistory(new JournalEvent.PlacementCommitted(sequence, record));
             appendToPlacementStore(id, payload);
             placementCount++;
