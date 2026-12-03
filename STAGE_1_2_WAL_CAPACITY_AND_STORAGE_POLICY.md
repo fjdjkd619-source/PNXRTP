@@ -810,3 +810,20 @@ Therefore the existing 16,384-record / 64 MiB run policy bounds the serialized w
 - Add tests proving that the counting path matches actual encoded lengths for every event type, that the 64 MiB event boundary is enforced before unbounded allocation, and that failures clean up run/spool files. Add allocation/heap-profile acceptance cases for near-limit placements and many-small-intent placements.
 
 **Evidence status:** SOURCE-AUDITED at integration baseline HEAD `302122c36041a9d405f2fe58ab9755d27551da0e`; no implementation change, no test execution, and no heap profile. This is a new Stage 1.2 finding and a requirement for later stabilization; it is not evidence that the defect has been fixed.
+
+
+## 23. Finalized CI observation for audited HEAD 11f4fab7b8413a653aa8910a929a42cdb445d9c0
+
+The active branch's push-triggered workflow runs were rechecked against the exact audited HEAD on 2026-12-03. Results:
+
+| Workflow | Run | Conclusion | What it proves |
+|---|---:|---|---|
+| Standalone Core + Terra integration build | 46997381227 | CANCELLED | Provenance checks, pinned Core/Terra/adapter/config checkouts, Java setup, ConfigPack migration/catalog generation and Stage 1–48 patch application completed. The decisive `Compile Terra, standalone Core and PNX-Terra adapter` step was cancelled. No integration compile/package result. |
+| PNX Core overlay CI v2 | 46997381710 | SUCCESS | The overlay apply-and-compile job completed successfully. Compile-only evidence; no WAL test suite. |
+| Standalone Core overlay compile | 46997381194 | SUCCESS | The standalone Core overlay compile completed successfully. Compile-only evidence; no WAL test suite. |
+
+The full integration run is **CANCELLED, not FAILED and not PASSED**. Its cancellation occurred at the compile step, so the build outcome for the integrated Terra + Core + adapter tuple remains unknown. The two successful overlay workflows are useful narrower compile evidence, but they do not substitute for the cancelled full integration compile or WAL regression tests.
+
+The active-branch workflow definitions still do not execute `validation/run-core-tests.sh` or the focused candidate WAL test mains. The R16-only `test-required.yml` does not provide evidence for this branch. No fault-injection, disk-pressure, heap-profile or multi-world measurement was performed by these runs.
+
+**Stage 1.2 decision:** CI review is updated, but this evidence does not close the mini-stage. Required host measurements, scratch/heap profiling, persistent disk-full/recovery tests, and process-wide admission proof remain outstanding. No production source changes were made as part of this audit. Mini-stage 1.3 remains NOT STARTED.
