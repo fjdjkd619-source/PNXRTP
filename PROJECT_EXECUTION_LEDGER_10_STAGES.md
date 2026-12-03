@@ -605,3 +605,14 @@
 - **Что реально выполнено:** source/test/CI static audit и документация. Не запускались build, tests, CI workflow, PNX server, disk-full injection или JVM profiler. Production code/workflows не менялись.
 - **Итог мини-прохода:** аудит тестов и CI wiring задокументирован, но acceptance gaps остаются. Mini-stage 1.2 **IN PROGRESS — NOT CERTIFIED**; 1.3 **NOT STARTED**. Не присваивать BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
 - **Блокеры:** global multi-world admission отсутствует/не доказан; host JVM/container limits неизвестны; filesystem quota/free-space не измерены; disk-full/cleanup-failure injection отсутствует; WAL test runner и full integration build не выполнены на этом HEAD.
+
+
+### 2026-12-03 — LOG-0032 — Global WAL admission source audit (pre-change record)
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** PRE-CHANGE-AUDIT | GLOBAL-ADMISSION | PER-WORLD-BOUNDARY.
+- **Проверка перед записью:** active branch `pnx-terra-standalone-integration`, HEAD `fdb6ebace6df3ab3aa270c8991f311fbbcd39b4a`. Проверены blob SHA runtime `15070c978e087cfbd54812c9fce787f1cf1c6daf`, PlacementJournal `4f515a66a63ef7eb93ed038491ed271472614b2d`, ShardedIndex `b3c08541e19036070a79efebf0d217b4097a164a`, Spool `b6ac039f084c1854dd48a3b23d188b1e9142f780`.
+- **Предварительные наблюдения:** `PnxGenerationJournalRuntime.open(directory, level, dimensionId)` строит уникальный WAL путь из SHA-256 worldKey и создаёт независимый `PlacementJournal`; в runtime source нет static process-wide registry/admission coordinator. `PlacementJournal` держит собственные per-instance counters и создаёт свой `.indexes` / `.scratch`; `JournalShardedIndex.MAX_TOTAL_BYTES=64 GiB` проверяется на один root; `JournalEventSpool.MAX_SPOOL_BYTES=16 GiB` применяется на один spool. Следовательно, source-level ceilings умножаются при нескольких worlds/instances и не образуют process-wide ceiling.
+- **Границы проверки:** надо отдельно проверить caller, который выбирает directory и управляет жизненным циклом runtime, прежде чем утверждать, что все runtime instances вообще используют один common filesystem root. Само отсутствие coordinator в перечисленных классах ещё не исключает coordinator выше по стеку.
+- **Изменённые пути:** только `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0032), предварительная запись до расширения call-site аудита и отчёта.
+- **Статус проверки:** preliminary finding; no code/config/workflow/test modifications, no build/test/server execution.
+- **Статус мини-стадии:** 1.2 IN PROGRESS — NOT CERTIFIED; 1.3 NOT STARTED.
