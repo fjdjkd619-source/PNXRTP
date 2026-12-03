@@ -2382,3 +2382,14 @@
 - **Correction plan:** introduce an explicitly test-only opt-in `pnxterra.journal.heap.testOnlyAllowHeapOnly=true`, honored only by the heap budget's no-cgroup branch, and set it solely in `validation/run-core-tests.sh`. Production default remains false; no deployment config or runtime fallback will set it. Add a ledger note that CI heap tests then validate JVM-heap weighting, while cgroup discovery remains source-verified and Stage 10 runtime acceptance must verify actual cgroup readings.
 - **Evidence boundary:** overlay production compile passed; regression execution did not pass; no test suite result claimed; no runtime server action.
 - **Статус:** test-only environment override NOT YET IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0180 — CI-only heap fallback isolated from production cgroup fail-closed behavior
+- **UTC timestamp:** 2026-12-03T17:25:22.395Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (test environment correction after LOG-0179).
+- **Changed source:** `JournalHeapBudget.java`; commit `62c8228beb9997e8168c2426954756415473159d`; verified blob `9de634500445f6495d335d394989c49d8cd8d09e`.
+- **Change:** added the explicit opt-in property `pnxterra.journal.heap.testOnlyAllowHeapOnly` to the no-cgroup branch. It permits heap-only calculation only when explicitly set; otherwise missing/partial cgroup v1/v2 data still throws and blocks admission.
+- **Test harness:** `validation/run-core-tests.sh`; commit `63955510597f5f17934dfaf341f1666f9dff1052`; verified blob `0a7b11a50d04637b962a625ba1ac6a59da2899ec`. Each platform-neutral test JVM now sets the test-only property. No deployment script, server config, adapter runtime or production launch command sets it.
+- **Post-change source verification:** re-fetched both files; confirmed production default remains fail-closed and only the test runner sets the override.
+- **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; fresh CI is pending. CI heap tests will validate JVM-heap weighting with this explicit override; cgroup parsing itself remains source-verified only and must be confirmed against the real Pterodactyl cgroup at Stage 10.
+- **Статус:** test environment correction IMPLEMENTED + SOURCE-VERIFIED; CI pending; Stage 1.3 remains IN PROGRESS.
