@@ -939,7 +939,7 @@ public final class PlacementJournal implements AutoCloseable {
         long start = channel.size();
         channel.position(start);
         long frameBytes = HEADER_BYTES + (long) payload.length + TRAILER_BYTES;
-        JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserve(path, frameBytes);
+        JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserveCommitted(path, frameBytes);
         boolean retainReservation = false;
         try {
             // Write the existing payload array directly. Allocating one combined frame buffer
@@ -1117,8 +1117,16 @@ public final class PlacementJournal implements AutoCloseable {
         long evidenceBytes = end - start;
         if (evidenceBytes <= 0)
             throw new IOException("Torn-tail evidence length must be positive");
-        // Admit the exact retained evidence bytes before creating or copying the file.
-        JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserve(path, evidenceBytes);
+        // The WAL already accounts for these bytes in J. Verify the current committed
+        // quota, then reserve physical overlap while the evidence copy coexists with the WAL.
+        JournalDiskBudget.Lease committedQuota = JournalDiskBudget.reserveCommitted(path, 0L);
+        JournalDiskBudget.Lease diskReservation;
+        try {
+            diskReservation = JournalDiskBudget.reserveTransient(path, evidenceBytes);
+        } catch (IOException | RuntimeException | Error admissionFailure) {
+            committedQuota.close();
+            throw admissionFailure;
+        }
         boolean retainReservation = false;
         Path createdEvidence = null;
         try {
@@ -1165,6 +1173,7 @@ public final class PlacementJournal implements AutoCloseable {
             throw failure;
         } finally {
             if (!retainReservation) diskReservation.close();
+            committedQuota.close();
         }
     }
 
