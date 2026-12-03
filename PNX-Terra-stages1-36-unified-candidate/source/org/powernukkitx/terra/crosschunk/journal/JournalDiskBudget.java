@@ -28,12 +28,7 @@ final class JournalDiskBudget {
         Objects.requireNonNull(path, "path");
         if (bytes < 0) throw new IOException("Journal disk reservation must be non-negative");
 
-        Path existing = path.toAbsolutePath().normalize();
-        while (existing != null && !Files.exists(existing)) existing = existing.getParent();
-        if (existing == null)
-            throw new IOException("Cannot resolve an existing path for journal FileStore admission");
-
-        FileStore store = Files.getFileStore(existing);
+        FileStore store = findFileStore(path, Files::getFileStore);
         long capacity = store.getTotalSpace();
         long usable = store.getUsableSpace();
         if (capacity <= 0 || usable < 0)
@@ -58,6 +53,30 @@ final class JournalDiskBudget {
             RESERVED_BYTES.put(key, updated);
         }
         return new Lease(key, bytes);
+    }
+
+
+    /**
+     * Resolves the FileStore for a path that may not yet exist. Only a positively identified
+     * missing path permits walking to its parent; access/provider/I/O uncertainty fails closed.
+     */
+    static FileStore findFileStore(Path path, FileStoreLookup lookup) throws IOException {
+        Objects.requireNonNull(path, "path");
+        Objects.requireNonNull(lookup, "lookup");
+        Path candidate = path.toAbsolutePath().normalize();
+        while (candidate != null) {
+            try {
+                return lookup.get(candidate);
+            } catch (java.nio.file.NoSuchFileException missing) {
+                candidate = candidate.getParent();
+            }
+        }
+        throw new IOException("Cannot resolve an existing path for journal FileStore admission");
+    }
+
+    @FunctionalInterface
+    interface FileStoreLookup {
+        FileStore get(Path path) throws IOException;
     }
 
     static long reservedBytesForTest(Path path) throws IOException {
