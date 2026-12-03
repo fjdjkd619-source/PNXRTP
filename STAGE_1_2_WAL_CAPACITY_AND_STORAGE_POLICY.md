@@ -999,3 +999,45 @@ No source test or executed CI evidence was identified for:
 6. A successful exact-HEAD full Terra + Core + adapter integration build/package.
 
 **Conclusion:** the repository has useful component-level WAL tests and some local fault/crash-recovery coverage. However, the current CI wiring does not prove that these tests execute, the generic runner omits the PNX runtime lifecycle test, and the tests do not establish global resource admission or target filesystem/JVM limits. Stage 1.2 remains IN PROGRESS — NOT CERTIFIED. This section is a source/CI configuration audit only; no test, build, server, or fault-injection process was run.
+
+
+## 31. Process-wide / multi-world admission — call-site audit conclusion
+
+The call-site audit confirms that the current resource ceilings are scoped to individual journal instances and are not coordinated process-wide.
+
+### 31.1 Runtime creation and storage path
+
+`TerraGenerator` owns one volatile `PnxGenerationJournalRuntime` field per generator instance. Its synchronized `getJournalRuntime(Level)` method prevents duplicate initialization inside that one generator and rejects reuse of that generator for a different world key. On first use it selects the configured `cross-chunk-journal-dir`, defaulting to the relative path `plugins/PNX-Terra/journal`, then calls `PnxGenerationJournalRuntime.open(directory, level, dimensionId)`.
+
+The runtime derives a distinct WAL filename from SHA-256 of world name, seed and dimension. `PlacementJournal` obtains an exclusive OS file lock for that one WAL file. This protects one journal path against duplicate process writers; it is not a shared quota or admission lock across different world WAL files.
+
+### 31.2 No process-wide coordinator in the inspected path
+
+The inspected `TerraGenerator`, `PnxGenerationJournalRuntime`, `PlacementJournal`, `JournalShardedIndex` and `JournalEventSpool` sources contain no shared process-wide admission registry, global byte reservation counter, cross-world maintenance semaphore, or filesystem-wide journal quota. Runtime maps/sets and retained-index counters are instance-owned. `LevelLifecycleHooks` is a weak map keyed by Level for close callbacks; it is not a disk or memory admission coordinator.
+
+Because each generator instance can open its own runtime and each runtime opens a distinct WAL for its world key, multiple worlds can concurrently consume resources. The same default directory means their files may share a filesystem, but the code does not aggregate their sizes or reserve capacity across them. A custom `cross-chunk-journal-dir` can also point instances to different roots or mounts, further preventing a single per-root counter from serving as a process-wide guarantee.
+
+### 31.3 Effective limits are per instance/root, not global
+
+- `JournalShardedIndex.MAX_TOTAL_BYTES = 64 GiB` is checked against one index root at construction and during updates. Multiple roots/instances can each approach their own cap.
+- `JournalEventSpool.MAX_SPOOL_BYTES = 16 GiB` and `MAX_EVENTS = 5,000,000` apply to one spool instance. A world runtime owns its own history spool; compaction may create additional temporary spools.
+- `PlacementJournal` retained placement/identity/event counters are instance fields and reset/rebuild per WAL. Their ceilings do not aggregate across worlds.
+- The exclusive WAL file lock prevents concurrent writers to the same WAL, but does not prevent independent world compactions from running at the same time.
+
+Therefore these local limits do not establish a safe total disk or heap envelope. The previous 16 GiB spool limit is especially unsuitable as a host-wide policy when multiple worlds or concurrent compactions share a volume. The 64 GiB index cap is a corruption/capacity guard for one root, not an operator-safe filesystem reservation.
+
+### 31.4 Required design before Stage 1.2 can close
+
+A safe global policy requires an explicit admission layer whose scope matches the physical resource being protected (normally the actual filesystem/file-store, not merely a Java object or arbitrary path string). At minimum it must:
+
+1. Register every active WAL/index/scratch root and resolve the underlying file store so aliases to the same mount cannot bypass a shared budget.
+2. Reserve estimated peak scratch bytes before starting checkpoint/compaction/shard publication, with atomic cross-world admission and a bounded number of maintenance operations per file store.
+3. Keep committed journal/index bytes, in-flight scratch reservations, old destination files retained during atomic replacement, and failed-cleanup/leaked files in separate accounting categories.
+4. Release a reservation only after the temporary files are verified absent or atomically published and the resulting committed size has been reconciled. A deletion failure must retain the reservation and surface an operator-visible diagnostic.
+5. Reconcile reservations and on-disk usage on startup/recovery; never trust stale in-memory counters after process restart.
+6. Fail closed when usable-space, file-store identity, or reconciliation cannot be established; do not silently fall back to per-world-only limits.
+7. Have deterministic multi-world concurrency tests and filesystem fault-injection tests before claiming the policy is implemented.
+
+The exact numeric global cap remains intentionally unset. The user-reported nominal 100 GB disk capacity does not establish container-visible file-store capacity, quota, free space, or JVM memory headroom. The Section 25 provisional policy and its scratch allowance remain proposals only; the 512 MiB checkpoint publication pair from Section 29 must be included as one component of the reservation estimate, not mistaken for the total scratch peak.
+
+**Evidence:** static source inspection at active branch HEAD before this report change: `TerraGenerator.java` blob `cd1fa9ae2ddf34a797c68d8a86c21553868739a0`; `PnxGenerationJournalRuntime.java` blob `15070c978e087cfbd54812c9fce787f1cf1c6daf`; `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d`; `JournalShardedIndex.java` blob `b3c08541e19036070a79efebf0d217b4097a164a`; `JournalEventSpool.java` blob `b6ac039f084c1854dd48a3b23d188b1e9142f780`; `LevelLifecycleHooks.java` blob `b780217c69609fcc166806c9991bb2b92bd40585`. No source code was changed, and no build, test, disk-full injection, profiler or server runtime was executed.
