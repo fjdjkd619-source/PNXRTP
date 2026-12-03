@@ -2316,3 +2316,12 @@
 - **Calibration boundary:** the weights above are explicit source-derived admission envelopes, not measured object-layout values. The 1,060 MiB maintenance envelope is based on the source-derived compactor phase peak; 320 MiB is the existing complete shard-root cap used as a materialization envelope; placement/spool weights include bounded serialization expansion and output copies. Exact object/array expansion, direct-memory/native baseline, and safe concurrency on the target Java 21/Pterodactyl cgroup remain uncalibrated and must be measured at Stage 10. Do not claim a safe world-count or runtime acceptance from these defaults.
 - **Post-change source verification:** re-fetched all new/modified production files, heap test and overlay script; confirmed cgroup discovery/fail-closed behavior, weighted reservations at maintenance/shard/placement/spool boundaries, test inclusion and adapter copy+cmp. CI is running; BUILD/TESTS status is pending.
 - **Статус:** heap admission IMPLEMENTED + SOURCE-VERIFIED; CI pending; target-JDK calibration pending Stage 10; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0174 — Stage 1.2 policy updated with provisional heap weights and Stage 10 calibration boundary
+- **UTC timestamp:** 2026-12-03T17:17:30.197Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (policy synchronization after LOG-0173).
+- **Changed policy artifact:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md`; commit `8f50dde5dcf36e31eacca45a53b0aa4590c3987b`; verified blob `95b2ca6fc4d0b36402a5fdb56761abcdd55bcb61`.
+- **Change:** appended Section 40.8 documenting the cgroup v1/v2 discovery/fail-closed behavior, configurable non-journal floor property and provisional default, 1,060-MiB maintenance/recovery weight, 320-MiB shard weight, placement encoding weight (3×64 MiB + 64 KiB), and spool event weight (3×exact counted length + 64 KiB). It explicitly marks these as source-derived provisional envelopes, not measured object-layout values, and preserves Java 21/Pterodactyl/native/direct-memory/GC calibration and safe-world-count as Stage 10 acceptance evidence.
+- **Post-change verification:** policy file re-fetched; Section 40.8, the runtime discovery rules, all four weights and the no-calibration/non-claim boundary are present.
+- **Статус:** policy synchronized and SOURCE-VERIFIED; no BUILD/TEST/RUNTIME claim added; Stage 1.3 remains IN PROGRESS.
