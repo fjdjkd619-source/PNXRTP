@@ -58,24 +58,23 @@ final class JournalEventSpool implements AutoCloseable {
             throw new IOException("Event spool disk quota exceeded");
         CRC32C crc = new CRC32C();
         crc.update(payload, 0, payload.length);
-        JournalDiskBudget.Lease diskReservation = JournalMaintenanceGate.isHeldByCurrentThread()
-                ? null : JournalDiskBudget.reserve(path, recordBytes);
+        // The maintenance envelope is headroom for other scratch artifacts, not a substitute
+        // for admitting each spool record against the FileStore's current usable space.
+        JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserve(path, recordBytes);
         try {
             output.writeInt(payload.length);
             output.write(payload);
             output.writeInt((int) crc.getValue());
-            if (diskReservation != null) output.flush();
+            output.flush();
             bytesWritten += recordBytes;
             eventCount++;
         } catch (IOException | RuntimeException | Error failure) {
             poisoned = true;
-            if (diskReservation != null) {
-                diskReservation.retain();
-                retainedDiskReservation = diskReservation;
-            }
+            diskReservation.retain();
+            retainedDiskReservation = diskReservation;
             throw failure;
         } finally {
-            if (diskReservation != null) diskReservation.close();
+            diskReservation.close();
         }
     }
 
