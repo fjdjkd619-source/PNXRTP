@@ -2118,3 +2118,15 @@
 - **Post-change source verification:** re-fetched `PlacementJournal.java` from the active branch and confirmed zero remaining `Files.exists` calls and exactly four `JournalFileSystem.exists` call sites at the expected recovery/cleanup paths. Final branch HEAD at verification: `9982afeec64df1342ee4d1c990300c65abe46517`.
 - **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; the helper's deterministic regression is included in the pending CI source set. No BUILD PASSED / TESTS PASSED claim for these changes. No live server/runtime action.
 - **Статус:** fail-closed WAL root/checkpoint/marker probes IMPLEMENTED + SOURCE-VERIFIED; CI pending; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0159 — Torn-tail recovery reserves evidence bytes before copying
+- **UTC timestamp:** 2026-12-03T15:46:51.972Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (WAL recovery disk-admission implementation + source verification).
+- **Pre-change gap audit:** LOG-0157, Stage 1.2 policy Sections 40.2 and 40.4.
+- **Changed production file:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java`; commit `ac812a25afd0400fec88206d9c42341c8c0739d7`; verified blob `6ddbadeebd4274c2f0d68e32fef19a92161ef076`.
+- **Change:** `preserveTornTail` computes the exact evidence length, rejects a non-positive range, and obtains a `JournalDiskBudget` lease for those bytes before the first `CREATE_NEW` evidence-file open or copy. Existing collision-safe naming, 64-KiB bounded copy buffer, evidence file force and parent-directory force are preserved. If a failure occurs after this method created an evidence file, it attempts `deleteIfExists`; if cleanup cannot be completed, the reservation is retained and the cleanup error is suppressed onto the primary failure. The original WAL is not truncated because the recovery path propagates the failure.
+- **Changed regression:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/Stage37WalRecoveryTest.java`; commit `341e2f2c72a24d6cff64909e86c201865281afe0`; verified blob `913aef5d839ff0b60be4e5991f0182f1467be344`. The successful torn-tail recovery case now asserts that the exact evidence reservation is released after durable evidence preservation and recovery construction complete.
+- **Post-change source verification:** both files were re-fetched from the active branch. Confirmed reservation call precedes `FileChannel.open(evidence, CREATE_NEW, WRITE)`, cleanup failure retains the reservation, and the recovery regression includes the reservation-release assertion. Branch HEAD at verification: `341e2f2c72a24d6cff64909e86c201865281afe0`.
+- **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; the updated regression awaits CI execution. No BUILD PASSED / TESTS PASSED claim. No live server/runtime action.
+- **Статус:** torn-tail reserve-before-copy IMPLEMENTED + SOURCE-VERIFIED; CI pending; Stage 1.3 remains IN PROGRESS.
