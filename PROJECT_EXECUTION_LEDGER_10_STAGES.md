@@ -678,3 +678,12 @@
 - **Итог мини-прохода:** startup recovery/stale artifact lifecycle source audit завершён и задокументирован. LOG-0036 записан до изменения отчёта; LOG-0037 закрывает мини-проход. Это НЕ означает завершение всей мини-стадии 1.2.
 - **Оставшиеся блокеры 1.2:** глобальный multi-world/file-store admission и persistent cleanup-debt accounting не реализованы/не доказаны; JVM heap/direct/native и container limits неизвестны; filesystem quota/usable free space не измерены; отсутствуют deterministic partial-delete/disk-full/multi-world fault tests; WAL test runner и полный integration build не выполнены на этом HEAD; реальные disk/heap peaks не измерены.
 - **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED. Не присваивать BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
+
+
+### 2026-12-03 — LOG-0038 — WAL recovery and memory-peak audit (pre-change record)
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** PRE-CHANGE-AUDIT | MEMORY-PEAK | SOURCE-TRACE.
+- **Проверка перед записью:** active branch `pnx-terra-standalone-integration`, HEAD `9226642ec356c917798e8161175cf5a47e3ec127`. Проверено дерево WAL-исходников; выбраны точные файлы для анализа: `JournalCheckpoint.java` blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`, `JournalEventSpool.java` blob `b6ac039f084c1854dd48a3b23d188b1e9142f780`, `JournalShardedIndex.java` blob `b3c08541e19036070a79efebf0d217b4097a164a`, `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d`.
+- **План проверки:** проследить decode/read/replay и transient allocations, включая одновременное существование byte arrays, maps/lists и файловых буферов; сопоставить ограничения размера с фактическим пиком памяти; отдельно отметить, что статическая верхняя оценка не заменяет heap/native profiling и multi-world runtime измерения.
+- **Предварительная граница:** до записи этой строки код и аналитический отчёт не изменялись. В этой мини-стадии допускается только audit/design documentation; production Java, конфигурация и тесты не изменяются.
+- **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED.
