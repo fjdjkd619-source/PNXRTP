@@ -296,6 +296,10 @@ public final class PlacementJournal implements AutoCloseable {
         } finally { lock.unlock(); }
     }
 
+    /**
+     * Compatibility/diagnostic materializer. Do not call from generation hot paths; use the
+     * bounded per-anchor query/projection APIs instead.
+     */
     public Set<ChunkPos> incompleteAnchors(String worldKey) {
         lock.lock();
         try {
@@ -364,6 +368,10 @@ public final class PlacementJournal implements AutoCloseable {
     /**
      * Captures a consistent, immutable checkpoint view under the journal lock.
      * The returned watermark and event list always describe the same WAL prefix.
+     */
+    /**
+     * Compatibility/test snapshot materializer. Production recovery and compaction use the
+     * streaming JournalCheckpoint.readEach path instead.
      */
     public JournalCheckpoint.Snapshot checkpointSnapshot() throws IOException {
         lock.lock();
@@ -477,6 +485,10 @@ public final class PlacementJournal implements AutoCloseable {
         }
     }
 
+    /**
+     * Test/diagnostic-only event materializer. Production maintenance uses the streaming spool
+     * and checkpoint iterators; do not call this from generation or finalization hot paths.
+     */
     public List<JournalEvent> events() {
         lock.lock();
         try {
@@ -490,6 +502,10 @@ public final class PlacementJournal implements AutoCloseable {
             lock.unlock();
         }
     }
+    /**
+     * Compatibility list API for tests/offline diagnostics. Production finalization and
+     * acknowledgement use placementDigestFor(target) to avoid target-sized materialization.
+     */
     public List<PlacementRecord> placementsFor(ChunkPos target) {
         lock.lock();
         try {
