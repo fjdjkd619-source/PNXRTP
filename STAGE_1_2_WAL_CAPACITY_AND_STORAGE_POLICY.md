@@ -888,3 +888,34 @@ For orientation only, at 15 GB the proposed 20% volume ceiling is 3 GB and the 2
 The source-level inventory and policy design are now substantially more complete, including the additional compactor allocation path, cleanup exception behavior, per-root disk quota scope and runtime close timeout. However, the acceptance criteria still require executable evidence for the policy's resource bounds and recovery behavior. No target-host heap profile, disk-pressure test, fault-injected publication/recovery run, or process-wide admission implementation/test has been produced. The exact-HEAD full integration build also has not passed (the last audited full integration run was CANCELLED at its compile step).
 
 **Decision: mini-stage 1.2 remains IN PROGRESS and cannot honestly be marked complete in this session.** The missing evidence depends on executing measurements and fault-injection against the target runtime/filesystem and implementing the global admission mechanism; neither can be inferred from static source inspection. Mini-stage 1.3 remains NOT STARTED, and no server was launched.
+
+
+## 27. End-of-session acceptance gate (2026-12-03)
+
+### Work completed in this pass
+- Revalidated active and protected branch refs before edits.
+- Re-audited compactor, spool, sharded index, placement journal and runtime close source at exact blob revisions (Section 24).
+- Added a consolidated provisional host-volume policy for 15 GB initial /100 GB maximum storage (Section 25), explicitly separating global journal budget, scratch reservation, filesystem reserve and non-journal server data.
+- Recorded all findings and the decision boundary in the execution ledger.
+- Confirmed the branch points to the new documentation commit. No production source, workflow or protected branch was changed.
+
+### Acceptance matrix
+| Requirement | Evidence | Status |
+|---|---|---|
+| Identify bounded logical WAL/index/event limits | Source-derived limits and arithmetic in Sections 17–22 | SOURCE-AUDITED |
+| Identify all major growing in-memory structures and serialization amplification | PlacementRecord graph, shard maps, compactor buffers/readers and spool serialization in Sections 21–24 | SOURCE-AUDITED; heap not measured |
+| Define checkpoint/compaction/retention/recovery behavior | Existing publication, marker, WAL replay, torn-tail preservation and identity rules in Sections 18–19 | SOURCE-AUDITED |
+| Define safe host-volume policy | Proposed R/S/J global policy in Section 25 | DESIGNED / NOT IMPLEMENTED |
+| Verify actual heap and allocation peaks on target JVM | No target-host JVM flags or profiler output available | BLOCKED |
+| Verify actual disk peaks and free-space admission | No target filesystem occupancy or disk-pressure test evidence | BLOCKED |
+| Verify disk-full and publication/recovery failure behavior | No fault-injection execution evidence | BLOCKED |
+| Verify process-wide admission across multiple worlds | No global coordinator implementation or concurrency test | BLOCKED |
+| Execute focused WAL regression suite on active branch | Existing workflow runs did not execute it; no run exists for documentation HEAD `d7057c20031cadb0a72de236c7e012bbbe3cf023` | NOT VERIFIED |
+| Full Terra + Core + adapter integration compile/package | Last audited full run `46997381227` was CANCELLED at compile step | NOT VERIFIED |
+
+### Final decision
+The source audit and policy design portion of mini-stage 1.2 is complete for the inspected source baseline. The mini-stage itself is **NOT CERTIFIED** because its acceptance requires measured resource bounds and executable tests for recovery, disk pressure and process-wide admission. Static inspection cannot substitute for those results. Closing it now would create a false certification.
+
+The 1.5 GiB scratch reservation, 20% volume ratios and 320 MiB per-root index cap are provisional engineering policy values; they must be calibrated against target JVM/filesystem measurements before being treated as production limits. The user-provided 4 GiB RAM allocation is historical context; actual `-Xmx`, direct-memory cap and current container memory limit remain unknown. The 15 GB/100 GB disk envelope does not establish RAM capacity.
+
+**Current state:** Stage 1.2 IN PROGRESS (source audit/design substantially complete; measurement and executable acceptance blocked). Stage 1.3 NOT STARTED. No server launched. No claim of BUILD PASSED, TESTS PASSED or RUNTIME VERIFIED is made.
