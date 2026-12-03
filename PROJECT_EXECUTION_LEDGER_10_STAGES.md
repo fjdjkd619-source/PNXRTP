@@ -570,3 +570,14 @@
 - **Проверка:** Section 29 повторно прочитан из GitHub; проверены ключевые утверждения о 512 MiB и readEach. Report commit `6a53a34e71c4982663ad6fa6b960cfb67d894ada`. Production source не изменён; тесты, disk profile, fault injection и сервер не запускались.
 - **Оставшиеся риски:** общая compaction scratch peak по всем классам файлов не измерена; provisional 1.5 GiB scratch envelope не подтверждён; target filesystem/quota и JVM heap envelope неизвестны; global admission отсутствует; WAL regression suite и full integration build не подтверждены.
 - **Статус:** 1.2 IN PROGRESS — NOT CERTIFIED; 1.3 NOT STARTED.
+
+
+### 2026-12-03 — LOG-0029 — WAL regression-test inventory and exact-HEAD audit kickoff
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** PRE-CHANGE-AUDIT | TEST-INVENTORY | SCOPE-CHECK.
+- **Проверка:** активная ветка подтверждена как `pnx-terra-standalone-integration`, HEAD до записи `06a87dbf511a9f19afd215527aa7cd0abcd2c183`. Получен recursive Git tree этого exact commit.
+- **Найденные тестовые исходники:** `JournalCheckpointTest.java`, `JournalShardedIndexTest.java`, `PlacementJournalCompactionTest.java`, `PlacementJournalEncodingLimitTest.java`, `PlacementJournalPoisonedFailClosedTest.java`, `PlacementJournalRetentionLimitTest.java`, `PnxGenerationJournalRuntimeLifecycleTest.java`, а также более ранние Stage16/22/27 tests.
+- **Наблюдение:** наличие test files в дереве не доказывает, что они подключены к текущему CI source set, выполняются на active branch или покрывают failure-injection/global admission. Это предстоит проверить чтением тестов и workflow, а не считать тесты пройденными.
+- **Изменённые пути:** только `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0029), предварительная фиксация проверки до последующих изменений.
+- **Результат:** source/test inventory получен; test execution status остаётся NOT VERIFIED. Production code не менялся, сборка/сервер не запускались.
+- **Статус:** 1.2 IN PROGRESS — NOT CERTIFIED; 1.3 NOT STARTED.
