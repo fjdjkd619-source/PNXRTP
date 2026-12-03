@@ -1487,3 +1487,13 @@
 - **Evidence boundary:** static source audit only. No multi-process lock test or same-root direct-index stress test executed.
 - **Статус:** slice 1.3-T CLOSED as AUDITED / NO LOCKING CHANGE REQUIRED; constructor Error cleanup remains open. Stage 1.3 IN PROGRESS.
 - **Следующий шаг:** fix and regression-test constructor resource cleanup for `Error` after the WAL lock has been acquired.
+
+
+### 2026-12-03 — LOG-0110 — Pre-change audit: constructor Error can bypass WAL lock/channel cleanup
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-U).
+- **Тип:** PRE-CHANGE-AUDIT | CONSTRUCTOR-FAILURE-CLEANUP | FILE-LOCK-LIFECYCLE.
+- **Проверка перед изменением:** active branch `pnx-terra-standalone-integration`, HEAD `2005b456c59033747b60b4cb4c04223dfd3e6fa6`; `PlacementJournal.java` blob `a7a120ae0a9eb99805e1928024c7fd7b5dec56f6`.
+- **Подтверждённое состояние:** after acquiring the OS WAL `FileLock`, constructor initialization catches only `IOException | RuntimeException`. An `Error` during maintenance admission, scratch/index validation, checkpoint replay, WAL recovery, or disk reconciliation bypasses cleanup of `history`, `placementStore`, `processLock`, and `channel`. This can leave the WAL locked/open in the current process after failed construction. Cleanup of history currently catches only IOException; an unchecked cleanup failure can also prevent lock/channel release.
+- **Ограниченный scope 1.3-U:** catch `Error` as well as checked/runtime failures and centralize failed-open cleanup so every resource is attempted independently. Attach cleanup failures as suppressed to the original throwable; always attempt FileLock release and channel close even if spool/index cleanup fails. Preserve maintenance reservation retention and rethrow the original throwable unchanged. Add a deterministic helper-level regression that injects an `AssertionError` after acquiring a real WAL file lock and verifies spool/index cleanup plus lock reacquisition.
+- **Evidence boundary:** static source audit only. No constructor Error injection or lock-reacquisition test executed.
+- **Status:** Stage 1.3 IN PROGRESS; slice 1.3-U pre-change audit recorded, implementation not started.
