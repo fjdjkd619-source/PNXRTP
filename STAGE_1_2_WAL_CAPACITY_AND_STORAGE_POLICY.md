@@ -1196,3 +1196,36 @@ A future global disk policy must:
 - enforce per-world and process-wide limits, with deterministic concurrent-world, disk-full, partial-delete, alias-path, and quota-change fault tests.
 
 **Evidence:** static source inspection at branch HEAD `48b91b1408dc0bf2428d172870cc2a6c180c8b79`: `PnxGenerationJournalRuntime.java` blob `15070c978e087cfbd54812c9fce787f1cf1c6daf` (caller-supplied directory and per-world WAL derivation); `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d` (sibling paths, cleanup, checkpoint/recovery/compaction); `JournalShardedIndex.java` blob `b3c08541e19036070a79efebf0d217b4097a164a` (64 GiB per-root measurement and cached delta accounting); `JournalEventExternalCompactor.java` blob `28469c8ac13b7c0f33bbc07a54d6ec83a7a9b956` (multi-file scratch run lifecycle). The conclusions are limited to these inspected paths and do not claim a repository-wide absence outside the audited journal subsystem. No production source, tests, configuration, or workflow was changed; no build, test, runtime, fault injection, or filesystem quota measurement was performed.
+
+
+## 36. CI execution and WAL test-evidence audit
+
+### 36.1 Workflows actually triggered for the audited HEAD
+
+For branch HEAD `076d78b4c6f188d775a9f398198fdfeb50ab313a`, GitHub Actions reported three push-triggered runs:
+- `PNX Core overlay CI v2` — run `47081963310`, job `overlay`: checkout and Java setup completed; patch application/compile step was still running when inspected.
+- `Standalone Core + Terra integration build` — run `47081963236`, job `integration-build`: checkout of pinned dependencies, R4 ConfigPack migration, bounds-catalog generation, and Stage 1–48 application completed; compile of Terra + Core + adapter was still running. Artifact collection and subsequent catalog/deployment validations had not started.
+- `Standalone Core overlay compile` — run `47081963208`, job `apply-and-compile`: checkouts, patch application, and Java setup completed; compile step was still running.
+
+These are in-progress observations, not successful build evidence. Earlier runs for preceding documentation commits were cancelled by newer pushes; the standalone integration workflow explicitly sets `cancel-in-progress: true`. Therefore cancelled runs cannot be treated as failed compilation, but neither can they establish a successful final build. Only a completed run tied to the exact final HEAD can be credited.
+
+### 36.2 What the integration workflow validates
+
+The active `standalone-terra-compat.yml` workflow performs a pinned-source integration build using Java 25 for standalone Core and Java 21 for Terra 6.6.1. It migrates the R4 ConfigPack, parses selected YAML, audits the ConfigPack inventory, generates a bounds catalog with a minimum of 228 roots, applies the staged overlay, compiles Core/Terra/adapter, collects JARs, checks the packaged bounds catalog, and validates deployment layout/world config preservation.
+
+The workflow does **not** invoke `validation/run-core-tests.sh` or another explicit WAL unit-test runner. It therefore supplies integration compile/package/deployment evidence when successful, but not WAL regression-test evidence. Its catalog and deployment checks do not substitute for journal recovery, quota, concurrent-world, disk-full, or cleanup-failure tests.
+
+### 36.3 Standalone Core overlay workflow and test runner boundary
+
+The `pnx-core-overlay-ci-v2.yml` workflow applies selected Core patches and runs `gradlew compileJava`. It does not execute the Terra candidate's WAL test suite. Its successful result can establish the scope of Core compilation represented by that workflow, not WAL runtime correctness or the complete Terra adapter integration.
+
+The separate `validation/run-core-tests.sh` compiles selected source/test files with `javac --release 21 -Xlint:all -Werror` and runs main-based tests. However, its explicit exclusions include `LevelLifecycleHooks`, `PnxGenerationJournalRuntime`, `PnxGenerationJournalRuntimeLifecycleTest`, PNX world/delegate/finalizer integration classes, and `journal/pnx`. Consequently it cannot alone certify runtime lifecycle integration or PNX-backed journal behavior. The script's presence in the repository is not proof it has run; none of the three workflows above invokes it.
+
+### 36.4 Evidence requirements
+
+For Stage 1.2, preserve separate evidence labels:
+- **BUILD PASSED:** a completed successful integration-build run tied to the exact audited HEAD, including Core/Terra/adapter compile and packaged catalog/deployment checks.
+- **TESTS PASSED:** a completed test run that actually executes the required WAL regression suite; report exclusions and any separately required integration tests.
+- **RUNTIME VERIFIED:** independent runtime evidence for multi-world resource admission, filesystem quotas, recovery/cleanup faults, and lifecycle behavior. Compile success does not imply runtime verification.
+
+**Evidence:** GitHub Actions run metadata and job steps queried for branch HEAD `076d78b4c6f188d775a9f398198fdfeb50ab313a` at inspection time: runs `47081963310`, `47081963236`, and `47081963208`, all IN_PROGRESS. Workflow source blobs: `.github/workflows/standalone-terra-compat.yml` `cb943260147dcd91ddddc0981f661bc7c02d61a7`; `.github/workflows/pnx-core-overlay-ci-v2.yml` `7743d82c076e629cec73d7687c9e21e8a015d6bd`; test runner `validation/run-core-tests.sh` `da738b1e26cbaa51e60f1ad6d1d3a441eaaed860`. This is a point-in-time CI status; runs may complete later. No workflow, production source, tests, or configuration was changed in this audit.
