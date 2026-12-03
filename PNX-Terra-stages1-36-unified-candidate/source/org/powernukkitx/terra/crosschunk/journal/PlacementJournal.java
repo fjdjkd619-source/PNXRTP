@@ -322,9 +322,11 @@ public final class PlacementJournal implements AutoCloseable {
      * the WAL. Recovery completes the truncate if the process stops after marker publication.
      */
     public void compact() throws IOException {
-        lock.lock();
+        JournalMaintenanceGate.Lease maintenanceLease = JournalMaintenanceGate.acquire();
         try {
-            ensureOpen();
+            lock.lock();
+            try {
+                ensureOpen();
             Path compactedSpoolPath = createScratchSpoolPath();
             long watermark = nextSequence - 1;
             JournalEventSpool previousHistory = history;
@@ -359,8 +361,11 @@ public final class PlacementJournal implements AutoCloseable {
             } finally {
                 if (!installed) compacted.close();
             }
+            } finally {
+                lock.unlock();
+            }
         } finally {
-            lock.unlock();
+            maintenanceLease.close();
         }
     }
 
