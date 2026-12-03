@@ -19,6 +19,7 @@ public final class JournalDiskBudgetTest {
         rejectsInvalidAndImpossibleReservations();
         stableTotalQuotaDoesNotShrinkAsBytesCommit();
         committedAdmissionIncludesUnopenedSiblingWorlds();
+        ordinaryTransientWritesPreserveMaintenanceHeadroom();
         doesNotWalkPastAnUnverifiablePath();
         reservationsAreSharedAcrossPathsToOneFileStore();
         retainedReservationsSurviveCloseUntilVerifiedRelease();
@@ -83,6 +84,34 @@ public final class JournalDiskBudgetTest {
                 "committed quota reservation was not released after the lease closed");
     }
 
+    private static void ordinaryTransientWritesPreserveMaintenanceHeadroom() throws Exception {
+        Path directory = Files.createTempDirectory("journal-disk-budget-maintenance-headroom");
+        FileStore store = Files.getFileStore(directory);
+        long safetyReserve = Math.max(2L * GIB, store.getTotalSpace() / 5L);
+        long available = store.getUsableSpace() - safetyReserve - 1536L * 1024L * 1024L;
+        if (available <= 1L) {
+            expectIOException(() -> JournalDiskBudget.reserveTransient(directory, 1L));
+            return;
+        }
+        JournalDiskBudget.Lease ordinary = JournalDiskBudget.reserveTransient(directory, available);
+        try {
+            expectIOException(() -> JournalDiskBudget.reserveTransient(directory, 1L));
+        } finally {
+            ordinary.close();
+        }
+        JournalDiskBudget.Lease maintenance =
+                JournalDiskBudget.reserveMaintenance(directory, 1536L * 1024L * 1024L);
+        try {
+            long remaining = store.getUsableSpace() - safetyReserve - 1536L * 1024L * 1024L;
+            if (remaining > 0L) {
+                JournalDiskBudget.Lease small = JournalDiskBudget.reserveTransient(directory, 1L);
+                small.close();
+            }
+        } finally {
+            maintenance.close();
+        }
+    }
+
     private static void doesNotWalkPastAnUnverifiablePath() throws Exception {
         Path directory = Files.createTempDirectory("journal-disk-budget-unverifiable");
         Path requested = directory.resolve("restricted").resolve("journal.wal");
@@ -104,7 +133,7 @@ public final class JournalDiskBudgetTest {
         Path alias = Files.createDirectories(directory.resolve("alias"));
         FileStore store = Files.getFileStore(directory);
         long safetyReserve = Math.max(2L * GIB, store.getTotalSpace() / 5L);
-        long available = store.getUsableSpace() - safetyReserve;
+        long available = store.getUsableSpace() - safetyReserve - 1536L * 1024L * 1024L;
         if (available <= 2) {
             expectIOException(() -> JournalDiskBudget.reserve(directory, 1));
             return;
