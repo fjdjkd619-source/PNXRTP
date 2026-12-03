@@ -502,3 +502,13 @@
 - **Статус мини-стадии:** **1.2 IN PROGRESS — NOT CERTIFIED.** Статический аудит и проектирование политики существенно завершены, но нельзя закрыть мини-стадию без target JVM/heap measurements, filesystem/disk-pressure evidence, fault-injection, global admission proof, WAL tests and full integration compile/package. Не выдавать source audit за TESTS PASSED или BUILD PASSED.
 - **Последовательность:** mini-stage 1.3 NOT STARTED; никакие изменения production source не вносились, поскольку это уже работа следующей мини-стадии. Сервер не запускался.
 - **Что требуется для реального закрытия:** доступ к целевому runtime для фиксации Java version, `-Xmx`, MaxDirectMemorySize, cgroup memory and filesystem occupancy; контролируемый profiler/disk-pressure/fault-injection harness; реализация global admission в разрешённой мини-стадии; запуск WAL tests и повтор полной интеграционной сборки на active branch.
+
+
+### 2026-12-03 — LOG-0023 — Audit metadata reconciliation
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** DOCS-CORRECTION | TRACEABILITY.
+- **Проверка перед изменением:** HEAD `5599d2268a7ba5b7906f6c1b3e1686c93411be1c`; protected refs unchanged.
+- **Что исправлено:** заголовок WAL report уточнён: `11f4fab...` обозначен как исходный baseline предыдущего аудита, `e2a736...` — как follow-up source audit, `5599d...` — как documentation HEAD на момент end-of-pass review. Это устраняет впечатление, что Section 24–27 проверялись на старом source HEAD.
+- **Изменённые пути:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md` header; `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0023).
+- **Проверка:** проверено наличие всех трёх SHA в документе и соответствие журналу; никаких source changes, tests or server runs.
+- **Статус:** 1.2 IN PROGRESS — NOT CERTIFIED; 1.3 NOT STARTED.
