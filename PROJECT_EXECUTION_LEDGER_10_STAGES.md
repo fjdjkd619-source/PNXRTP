@@ -2155,3 +2155,14 @@
 - **Post-change source verification:** both test files re-fetched from the active branch. Confirmed no foreign-package budget reference remains, the new method is invoked from `JournalDiskBudgetTest.main()`, and the assertion accesses the budget from its owning package. Branch HEAD: `8ce17eaa760743c4527abbd216129a07de81c11b`.
 - **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; the corrected test awaits a fresh CI run. The prior CI run's test compile failure is not converted into a pass. No runtime server action.
 - **Статус:** test visibility correction IMPLEMENTED + SOURCE-VERIFIED; CI pending; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0162 — Regression compile exposed missing ByteBuffer import in torn-tail test
+- **UTC timestamp:** 2026-12-03T15:52:13.403Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-correction CI diagnosis).
+- **Тип:** CI-FAILURE-DIAGNOSIS | TEST-IMPORT-DEFECT | FIX-PLANNED.
+- **Checked CI:** PNX Core overlay CI v2 run `47143262883`, job `144384258533`, source commit `8ce17eaa760743c4527abbd216129a07de81c11b`.
+- **Observed result:** production patch application/compilation succeeded (`BUILD SUCCESSFUL`). Regression test compilation failed with one error at `JournalDiskBudgetTest.java:83`: `ByteBuffer` was referenced by the new torn-tail fixture but its import was not added. No production source compile error was reported; test suite did not execute.
+- **Correction:** add `java.nio.ByteBuffer` import to `JournalDiskBudgetTest.java`, re-fetch the file to verify imports and test invocation, then await a fresh CI run.
+- **Evidence boundary:** BUILD PASSED for production overlay compilation; TESTS NOT PASSED for this attempt due test-source compilation error. No runtime server action.
+- **Статус:** import correction NOT YET IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
