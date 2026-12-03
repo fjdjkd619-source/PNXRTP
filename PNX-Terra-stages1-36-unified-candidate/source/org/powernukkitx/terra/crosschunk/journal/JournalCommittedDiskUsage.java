@@ -104,7 +104,7 @@ final class JournalCommittedDiskUsage {
                         if (!attributes.isDirectory())
                             throw new IOException("Journal inventory root is not a directory: " + candidate);
                     } else {
-                        addFile(candidate);
+                        addTreeEntry(candidate);
                     }
                 }
             }
@@ -118,12 +118,24 @@ final class JournalCommittedDiskUsage {
             }
         }
 
+        private void addTreeEntry(Path file) throws IOException {
+            BasicFileAttributes attributes = attributes(file);
+            if (attributes.isDirectory()) return;
+            if (!attributes.isRegularFile())
+                throw new IOException("Journal inventory contains a non-regular entry: " + file);
+            addRegularFile(file, attributes);
+        }
+
         private void addFile(Path file) throws IOException {
+            BasicFileAttributes attributes = attributes(file);
+            if (!attributes.isRegularFile())
+                throw new IOException("Journal inventory contains a non-regular file: " + file);
+            addRegularFile(file, attributes);
+        }
+
+        private void addRegularFile(Path file, BasicFileAttributes attributes) throws IOException {
             Path normalized = file.toAbsolutePath().normalize();
             if (!seen.add(normalized)) return;
-            BasicFileAttributes attributes = attributes(normalized);
-            if (!attributes.isRegularFile())
-                throw new IOException("Journal inventory contains a non-regular file: " + normalized);
             long size = attributes.size();
             FileStore store = Files.getFileStore(normalized);
             String key = new StoreKey(String.valueOf(store.name()), String.valueOf(store.type())).displayKey();
