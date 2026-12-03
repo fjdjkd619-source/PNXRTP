@@ -2336,3 +2336,14 @@
 - **Correction:** add `import java.io.OutputStream;` to `JournalEventSpool.java`, re-fetch/verify the import, then rerun overlay CI. No production behavior change is intended.
 - **Evidence boundary:** overlay production compilation passed; test compilation failed; TESTS NOT PASSED. No runtime server action.
 - **Статус:** import correction NOT YET IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0176 — Missing OutputStream import added to event spool counting stream
+- **UTC timestamp:** 2026-12-03T17:19:16.086Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (test compile correction after LOG-0175).
+- **Changed file:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java`.
+- **Commit:** `1693745ca2061ea80193b03223943ac96cb32df8`; verified blob `9c1dff0a659f8b01d004aa39485bb31e6ca817c9`.
+- **Change:** added the missing `java.io.OutputStream` import required by the new `CountingOutputStream` used for pre-allocation event-size measurement. No behavioral change beyond resolving the type.
+- **Post-change source verification:** re-fetched the file and confirmed the import is present.
+- **CI rerun:** PNX Core overlay CI v2 run `47160937654` is IN PROGRESS; full integration run `47160937577` is PENDING; standalone overlay compile run `47160937369` is PENDING. No pass claimed yet.
+- **Статус:** import correction IMPLEMENTED + SOURCE-VERIFIED; CI pending; Stage 1.3 remains IN PROGRESS.
