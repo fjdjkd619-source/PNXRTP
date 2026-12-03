@@ -7,6 +7,7 @@ import java.nio.file.Path;
 
 public final class JournalShardedIndexPublicationCleanupTest {
     private static final long GIB = 1024L * 1024L * 1024L;
+    private static final long MAINTENANCE_HEADROOM = 1536L * 1024L * 1024L;
 
     private JournalShardedIndexPublicationCleanupTest() { }
 
@@ -21,13 +22,13 @@ public final class JournalShardedIndexPublicationCleanupTest {
         Path child = Files.writeString(undeletable.resolve("child.bin"), "keep");
         FileStore store = Files.getFileStore(directory);
         long safetyReserve = Math.max(2L * GIB, store.getTotalSpace() / 5L);
-        long available = store.getUsableSpace() - safetyReserve;
-        if (available <= 2) {
+        long ordinaryTransientCapacity = store.getUsableSpace() - safetyReserve - MAINTENANCE_HEADROOM;
+        if (ordinaryTransientCapacity <= 2) {
             expectIOException(() -> JournalDiskBudget.reserve(directory, 1));
             return;
         }
 
-        JournalDiskBudget.Lease reservation = JournalDiskBudget.reserve(directory, available);
+        JournalDiskBudget.Lease reservation = JournalDiskBudget.reserve(directory, ordinaryTransientCapacity);
         IOException primary = new IOException("primary shard publication failure");
         JournalShardedIndex.deleteTemporaryFileOrRetain(undeletable, reservation, primary);
         require(primary.getSuppressed().length == 1,
