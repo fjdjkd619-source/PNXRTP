@@ -1914,3 +1914,16 @@
 - **Current CI state at checkpoint:** new Core overlay CI job `144268331197` is compiling; standalone Core overlay job `144268331790` is compiling. The earlier latest-source Core test result in LOG-0142 remains valid for its recorded commit/run. These new jobs are not yet concluded.
 - **Next action:** collect final outcomes of the two Core jobs; inspect the integration workflow definition/concurrency settings and run metadata through an available repository-file path before another retry. Avoid claiming a Terra/adapter build result until a non-cancelled run reaches steps 13–17.
 - **Статус:** no production files changed. Full Terra/Core/adapter integration remains NOT VERIFIED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0145 — Root cause identified: ledger-only pushes trigger integration CI and cancel the active run
+- **Стадия / мини-стадия:** 1 / 1.3 (CI orchestration diagnosis before workflow edit).
+- **Тип:** WORKFLOW-SOURCE-AUDIT | ROOT-CAUSE-IDENTIFIED | PRE-CHANGE.
+- **Exact workflow inspected:** `.github/workflows/standalone-terra-compat.yml`, blob `cb943260147dcd91ddddc0981f661bc7c02d61a7`.
+- **Trigger configuration:** workflow runs on every push to `pnx-terra-standalone-integration` and every pull request targeting it; there is no path filter excluding `PROJECT_EXECUTION_LEDGER_10_STAGES.md`.
+- **Concurrency configuration:** lines 13–15 define a constant group `terra-standalone-integration-build` with `cancel-in-progress: true`.
+- **Correlated run evidence:** ledger-only commits `a650d473285825bec17a82612f5adec3b4517eb2` and `76e415d80e491c5cc234395cfc88ad08688eabbc` triggered fresh integration workflow runs `47110685316` and subsequent runs; prior active integration jobs were observed cancelled during step 13. The workflow configuration provides a direct mechanism: each ledger push starts another run in the same concurrency group, and the new run cancels the running one. This is consistent with the observed repeated cancellations and explains why compiler output is unavailable; cancellation, not a proven compiler defect, is the leading verified workflow-level cause.
+- **Independent Core result:** run `47110685238`, job `144268331197`, completed SUCCESS. Log contains `BUILD SUCCESSFUL`, 42 PASS markers, including `JournalEventSpoolCloseFailureTest: PASS` and `PlacementJournalCloseFailureTest: PASS`.
+- **Standalone overlay result:** run `47110685269`, job `144268331790`, was CANCELLED at `Compile standalone Core with Terra overlays`; its artifact-report upload step completed, but this is not a successful compile.
+- **Pre-change decision:** change the integration workflow so ledger-only pushes do not launch builds; additionally disable cancellation of an already-running integration build by another push. Preserve push/PR triggers for source changes. This is a workflow-only correction; do not alter production Java sources.
+- **Статус:** root cause identified from exact workflow source and run correlation. Workflow fix not yet applied; full integration remains NOT VERIFIED; Stage 1.3 remains IN PROGRESS.
