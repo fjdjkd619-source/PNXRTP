@@ -2650,3 +2650,13 @@
 - **Full integration for the diagnostics source commit:** run `47186656993` (triggered by test/source commit `7818c89f8a087aa929e66e227a07142cbd04ef3b`) remains PENDING with no job exposed at this poll.
 - **Earlier integration run:** `47186642992` / job `144540332627`, triggered by the first inventory-summary source commit `85084c34061f1236e43e967cc691fe4897293056`, is IN PROGRESS at step 13 `Compile Terra, standalone Core and PNX-Terra adapter`; it does not include the later public PlacementJournal API/test commit and is not the final integration verdict for LOG-0202.
 - **Verification boundary:** latest strict source overlay compilation BUILD PASSED; regression TESTS and latest full integration BUILD remain pending. No runtime server verification. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0204 — Torn-tail diagnostics empty-state coverage audit (pre-change)
+- **UTC timestamp:** 2026-12-03T19:44:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-regression test audit; pre-change).
+- **Verification checked:** Core regression runs `47186717646` / job `144540603507` and `47186657054` / job `144540382094` both completed SUCCESS. Strict overlay compile run `47186717643` / job `144540661464` completed SUCCESS. These results cover the torn-tail diagnostics implementation and current test suite.
+- **Additional test audit:** re-fetched `JournalCommittedDiskUsageTest.java` at blob `52e7d85be1f568d727438a918f30d0153a556691`. Existing `reportsTornTailEvidenceCountBytesAndOldestAge()` verifies two valid evidence files, collision suffix parsing, exact bytes, oldest timestamp/age and rejection of a malformed lookalike. The suite does not explicitly assert the empty-inventory contract (count=0, bytes=0, oldest timestamp=0, age=0), although production summary initialization and accessor appear to return those zero values.
+- **Pre-change decision:** add a focused empty-state assertion to the existing test suite. No production behavior change is indicated by this audit. Preserve the diagnostics-only full scan contract and no-auto-prune semantics.
+- **Integration status at audit:** latest integration run `47186656993` still exposes no job; earlier run `47186642992` / job `144540332627` remains in compile step 13 after all preceding 12 steps succeeded. The earlier run predates the final public API/test commit and cannot certify the complete LOG-0202 change.
+- **Verification boundary:** no source changed in this entry. Regression suites passed for the existing test set; empty-state test coverage is identified as a small completeness gap. No final full-integration verdict and no runtime verification. Stage 1.3 remains IN PROGRESS.
