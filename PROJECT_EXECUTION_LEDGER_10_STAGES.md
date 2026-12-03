@@ -2347,3 +2347,17 @@
 - **Post-change source verification:** re-fetched the file and confirmed the import is present.
 - **CI rerun:** PNX Core overlay CI v2 run `47160937654` is IN PROGRESS; full integration run `47160937577` is PENDING; standalone overlay compile run `47160937369` is PENDING. No pass claimed yet.
 - **Статус:** import correction IMPLEMENTED + SOURCE-VERIFIED; CI pending; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0177 — Cross-chunk finalizer switched from target-sized placement materialization to streaming digest
+- **UTC timestamp:** 2026-12-03T17:22:48.478Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (production hot-path heap audit and correction).
+- **Audit finding:** the production `PnxCrossChunkFinalizer.applyTarget` path called `placementsFor(target)`, materializing every target placement into a list, then `PlacementDigest.compute` built additional per-target filtered lists and one full digest-input byte array. This contradicted Section 40.3's explicit prohibition on large `placementsFor()` materializations on production hot paths.
+- **Changed source:**
+  - `PlacementDigest.java`, blob `b557d1ddd38c6e9736bb4223fd85f113f681d7f4`: added `computeStreaming`, which accepts already stable-id-sorted records and writes the canonical version-3 digest directly through `DigestOutputStream` into SHA-256. It preserves canonical field order/sorting and validates uniqueness/order, target membership and expected record count; no target-sized byte array is built.
+  - `PlacementJournal.java`, blob `7126872f4eaf2eed318ab52c9e5cee6ca2e927a8`: added `placementDigestFor(target)`. It reserves a weighted heap envelope before loading the target index, streams sorted IDs from the disk-backed index, loads/validates one placement at a time, verifies count and trailing bytes, and feeds the streaming digest. The old list API remains for compatibility/tests, not the finalizer hot path.
+  - `PnxCrossChunkFinalizer.java`, blob `a9f8074815fd38437b027b235ad04c4a6962b7d5`: replaced `PlacementDigest.compute(journal.placementsFor(target), target)` with `journal.placementDigestFor(target)`; IO failure is returned as a failed future. The production finalizer no longer calls `placementsFor(target)`.
+- **Regression test:** added `PlacementDigestStreamingTest.java`, blob `ffb9565fb4be8d718108003eeb27631b9262cb9b`, comparing streaming digest with the canonical list digest for multiple placements appended in non-sorted order and for an empty target.
+- **Post-change source verification:** re-fetched all four changed files; confirmed streaming digest, weighted reservation, finalizer use, absence of the materializing call in finalizer, and equivalence/empty-target assertions in the new test.
+- **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; CI pending. This removes one confirmed production materialization, but does not certify target-JDK heap weights. No runtime server action.
+- **Статус:** production target-digest hot path is streaming; Stage 1.3 remains IN PROGRESS.
