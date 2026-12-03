@@ -1963,3 +1963,25 @@
 - **Evidence boundary:** Core regression CI job BUILD PASSED / TESTS PASSED at the workflow-job level. PNX overlay regression suite is IN PROGRESS. Standalone overlay compile and full Terra integration are NOT VERIFIED. No runtime verification is claimed.
 - **Next action:** continue monitoring the PNX overlay job and pending full integration run; once the integration job is created, verify compilation, packaged artifacts, catalog inclusion, and deployment layout before updating the stage status.
 - **Статус мини-стадии:** Core CI checkpoint recorded; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0149 — Full standalone Terra integration passed; artifact integrity and catalog audited
+- **Стадия / мини-стадия:** 1 / 1.3 (full integration CI + artifact inspection).
+- **Тип:** FULL-INTEGRATION-CI | BUILD-PASSED | TESTS-PASSED | ARTIFACT-INSPECTED | RUNTIME-NOT-VERIFIED.
+- **Integration run:** `47115881515`; job `144291025195`; conclusion `success`. All pipeline steps 1–17 completed successfully, including:
+  - step 11: R4 ConfigPack migration and complete bounds-catalog generation;
+  - step 12: application of Stage 1–48 against standalone Core;
+  - step 13: Terra 6.6.1 + standalone Core + PNX-Terra adapter compilation;
+  - step 14: executable JAR and ConfigPack collection;
+  - step 15: bounds catalog packaged in adapter JAR validation;
+  - step 16: deployment layout and world configuration validation;
+  - step 17: integration artifact upload.
+- **PNX Core overlay CI:** run `47115881617`, job `144286621912`, conclusion `success`; patch application/compilation and platform-neutral regression suite both passed.
+- **Artifact:** `pnx-terra-standalone-integration`, artifact ID `15726208226`, size 112,625,680 bytes, created 2026-12-03T13:42:30Z, expires 2027-01-02T13:42:25Z. GitHub-reported SHA-256: `c4bee9049a2f624be7696ae0c72357d9e25b811df250dcae3c90445fec7c8781`; downloaded ZIP SHA-256 independently matches exactly.
+- **Archive integrity:** extracted archive contains 1,241 checksum entries; `sha256sum -c SHA256SUMS.txt` verified all 1,241 entries with zero failures.
+- **Packaged runtime files:** adapter `PNX-Terra-1.0.0.jar` (12,019,512 bytes), Terra `Terra-common-6.6.1-BETA+016961c-shaded.jar` (11,645,558 bytes), and PNX `powernukkitx.jar` (97,515,834 bytes) are present. Deployment directory contains `README.md` and `configure-terra-world.sh`.
+- **Bounds catalog evidence:** `content-pack/bounds-profile-summary.json` reports 235 generated profiles: 118 static and 117 runtime-bounded; 24 YAML static profiles; zero unverified deny-all profiles. Adapter JAR contains `OrigenBoundsCatalog.class`, `ScriptBoundsProfile.class`, and the bounds validation/runtime classes. The CI step 15 also passed. This exceeds the 228-profile target recorded in prior project requirements.
+- **ConfigPack inventory evidence:** 346 feature YAMLs, 300 Terra scripts, 25 Sponge schematics, 28 structure YAML definitions, 235 unique feature-root IDs; zero unmatched feature-root IDs, zero unresolved feature YAMLs, zero schematic parse errors, and zero unresolved metadata references. The inventory separately reports 206 unresolved dynamic-block expressions overall and 300 script status entries marked UNKNOWN; the fantasy-specific unresolved dynamic-block expression count is zero. These counters are retained as audit caveats and must not be silently treated as resolved or as runtime certification.
+- **Evidence boundary:** complete integration CI BUILD PASSED; CI regression suites TESTS PASSED; artifact checksums and required package contents verified. This does not establish that the generated world is running correctly on a live PNX server. Terra generator attachment, actual chunk generation, structures, block mappings, and gameplay behavior remain RUNTIME NOT VERIFIED.
+- **Next action:** use this exact artifact on the target server in a controlled runtime acceptance test; verify startup/plugin loading, world generator attachment, initial and distant chunk generation, representative terrain/structures, and server logs. Do not mark Stage 1.3 complete until the runtime acceptance criteria are met.
+- **Статус мини-стадии:** full CI integration and artifact audit passed. Stage 1.3 remains IN PROGRESS pending runtime verification.
