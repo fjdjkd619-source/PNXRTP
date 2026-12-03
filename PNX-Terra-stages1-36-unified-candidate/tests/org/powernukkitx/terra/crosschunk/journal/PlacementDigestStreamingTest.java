@@ -41,6 +41,9 @@ public final class PlacementDigestStreamingTest {
             String streaming = journal.placementDigestFor(target);
             require(materialized.equals(streaming),
                     "streaming target digest differs from the canonical list digest");
+            journal.appendChunkApplied("world", target, streaming);
+            require(journal.isChunkApplied("world", target, streaming),
+                    "applied-chunk verification did not accept the streaming digest");
 
             ChunkPos emptyTarget = new ChunkPos(100, 100);
             String emptyMaterialized = PlacementDigest.compute(List.of(), emptyTarget);
