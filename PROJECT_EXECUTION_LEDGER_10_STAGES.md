@@ -2427,3 +2427,14 @@
 - **Post-change source verification:** re-fetched test; confirmed exactly one `createTempDirectory` and all ten WAL paths resolve beneath `journalRoot`.
 - **Evidence boundary:** test fixture correction IMPLEMENTED + SOURCE-VERIFIED; fresh CI pending. Production single-root rejection is retained. No runtime server action.
 - **Статус:** test fixture corrected; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0184 — Stage20 stress retry fixture moved under the shared journal root
+- **UTC timestamp:** 2026-12-03T17:30:44.416Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (single-root regression fixture audit).
+- **Changed test:** `Stage20StressTest.java`; commit `8410387f37fd6b4cfd03abacf548f712621cdd69`; verified blob `0dfef2b90c97aedb2d8872affe03a21a31b917fe`.
+- **Finding:** the Stage20 stress test opened its primary journal beneath one temporary directory and then opened a retry journal beneath a second directory in the same JVM. This violated the newly enforced production invariant that all world/dimension journals share one canonical root.
+- **Correction:** the retry WAL now uses `dir.resolve("retry.wal")`, sharing the original test root. No production code was relaxed.
+- **Post-change audit:** Stage16, Stage18, Stage19, Stage22, Stage27 and Stage37 test sources were also checked; their multiple WAL files already reside under one temporary root. Journal-package tests that intentionally create independent roots call `JournalCommittedDiskUsage.resetForTest()` between scenarios.
+- **Verification boundary:** test source change + path audit only; fresh CI pending; no runtime server action.
+- **Статус:** Stage20 fixture correction SOURCE-VERIFIED; Stage 1.3 remains IN PROGRESS.
