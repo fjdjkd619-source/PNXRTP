@@ -242,7 +242,7 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             ensureOpen();
-            String current = PlacementDigest.compute(placementsForUnsafe(target), target);
+            String current = placementDigestForUnsafe(target);
             if (!current.equals(digest)) throw new IOException("Projection changed before applied acknowledgement for " + target);
             ChunkId id = new ChunkId(worldKey, target);
             AppliedChunkState existing = readAppliedChunkState(id);
@@ -511,40 +511,44 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             ensureOpen();
-            long heapWeight = JournalHeapBudget.estimateWeight(
-                    MAX_RETAINED_PLACEMENT_BYTES, 4L, 16L * 1024L * 1024L);
-            JournalHeapBudget.Lease heapReservation = JournalHeapBudget.reserve(heapWeight);
-            try {
-                byte[] encoded = placementStore.get("targets", targetIndexKey(target));
-                if (encoded == null)
-                    return PlacementDigest.computeStreaming(target, 0, consumer -> { });
-                try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(encoded))) {
-                    int count = input.readInt();
-                    if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES)
-                        throw new IOException("Invalid target-index placement count: " + count);
-                    String digest = PlacementDigest.computeStreaming(target, count, consumer -> {
-                        String previous = null;
-                        for (int index = 0; index < count; index++) {
-                            String id = input.readUTF();
-                            if (!id.matches("[0-9a-f]{64}")
-                                    || (previous != null && previous.compareTo(id) >= 0))
-                                throw new IOException("Target placement index is not unique stable-id order");
-                            PlacementRecord record = loadPlacement(id);
-                            if (record == null)
-                                throw new IOException("Target placement index references a missing placement: " + id);
-                            consumer.accept(record);
-                            previous = id;
-                        }
-                    });
-                    if (input.read() != -1)
-                        throw new IOException("Trailing bytes in target placement index");
-                    return digest;
-                }
-            } finally {
-                heapReservation.close();
-            }
+            return placementDigestForUnsafe(target);
         } finally {
             lock.unlock();
+        }
+    }
+
+    private String placementDigestForUnsafe(ChunkPos target) throws IOException {
+        long heapWeight = JournalHeapBudget.estimateWeight(
+                MAX_RETAINED_PLACEMENT_BYTES, 4L, 16L * 1024L * 1024L);
+        JournalHeapBudget.Lease heapReservation = JournalHeapBudget.reserve(heapWeight);
+        try {
+            byte[] encoded = placementStore.get("targets", targetIndexKey(target));
+            if (encoded == null)
+                return PlacementDigest.computeStreaming(target, 0, consumer -> { });
+            try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(encoded))) {
+                int count = input.readInt();
+                if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES)
+                    throw new IOException("Invalid target-index placement count: " + count);
+                String digest = PlacementDigest.computeStreaming(target, count, consumer -> {
+                    String previous = null;
+                    for (int index = 0; index < count; index++) {
+                        String id = input.readUTF();
+                        if (!id.matches("[0-9a-f]{64}")
+                                || (previous != null && previous.compareTo(id) >= 0))
+                            throw new IOException("Target placement index is not unique stable-id order");
+                        PlacementRecord record = loadPlacement(id);
+                        if (record == null)
+                            throw new IOException("Target placement index references a missing placement: " + id);
+                        consumer.accept(record);
+                        previous = id;
+                    }
+                });
+                if (input.read() != -1)
+                    throw new IOException("Trailing bytes in target placement index");
+                return digest;
+            }
+        } finally {
+            heapReservation.close();
         }
     }
 
