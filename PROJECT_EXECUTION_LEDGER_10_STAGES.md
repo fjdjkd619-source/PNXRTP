@@ -1769,3 +1769,19 @@
 - **Bounded fix plan:** route the production close sequence through a package-private journal close-action runner that attempts every action after `IOException`, `RuntimeException`, or `Error`, preserves the first failure and attaches later failures as suppressed, then rethrows the original failure category. Add deterministic tests with an injected first `AssertionError` plus later failures and assert all resource actions execute in declared order. Keep the existing close order and idempotent `closed` transition.
 - **Risk boundary:** source-audit finding is a real resource-lifecycle defect. No production/test changes or runtime lock-release experiment have been performed yet.
 - **Статус:** slice 1.3-W pre-change audit recorded; fix and regression implementation not started. Stage 1.3 remains IN PROGRESS.
+
+
+
+### 2026-12-03 — LOG-0133 — PlacementJournal close now attempts every resource after unchecked failures
+- **Стадия / мини-стадия:** 1 / 1.3 (slice 1.3-W).
+- **Тип:** SOURCE-FIX | RESOURCE-CLOSE-AGGREGATION | ERROR-FAIL-CLOSED | REGRESSION-SOURCE | POST-CHANGE-SOURCE-VERIFICATION.
+- **Pre-change record:** LOG-0132.
+- **Изменённые пути:**
+  - `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java`.
+  - `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/PlacementJournalCloseFailureTest.java` (new).
+- **Production fix:** `PlacementJournal.close()` now delegates its existing ordered shutdown sequence to package-private `closeResources(CloseAction...)`. The helper attempts every action after `IOException`, `RuntimeException`, or `Error`; preserves the first throwable as primary; adds subsequent distinct failures as suppressed; and rethrows the original failure category. The six production actions retain their prior order: WAL channel force, history spool close, shard index close, committed-disk reconciliation, OS process-lock release, and WAL channel close. The Java lock is still released by the outer `finally`.
+- **Regression source:** `PlacementJournalCloseFailureTest` injects an initial `AssertionError`, followed by an `IOException` and a `RuntimeException`, and verifies that all six close actions execute in order, the original Error remains primary, and both later failures are preserved as suppressed.
+- **Commit:** `9361b14f991581d0004ea652e85f272f4546703b`; branch HEAD was re-read at this SHA. Source blob `3303d8aa841a638b1a42a0317a41205ed57e703f`; test blob `139a77ca94dc065f1c6504fb1ca0676a827202f5`.
+- **Post-change source verification:** both files were re-fetched from the active branch. Confirmed production close calls all six actions through the helper; helper catches all three failure categories and rethrows by category; test invokes the production helper and asserts full ordered execution and suppression.
+- **Verification boundary:** test source is added and source-refetch verified but not yet executed at this commit. No BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED claim for slice 1.3-W.
+- **Статус:** close failure aggregation IMPLEMENTED + SOURCE-VERIFIED; slice 1.3-W IN PROGRESS pending CI execution. Stage 1.3 remains IN PROGRESS.
