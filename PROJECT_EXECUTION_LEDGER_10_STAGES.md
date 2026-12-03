@@ -454,3 +454,19 @@
 - **CI snapshot:** on HEAD `302122c36041a9d405f2fe58ab9755d27551da0e`, Core overlay CI v2 run `46999283699` SUCCESS; standalone Core overlay compile run `46999283696` SUCCESS; full Core+Terra integration run `46999283757` still IN_PROGRESS. Its source checkout/provenance, dependency checkouts, Java setup and ConfigPack migration/catalog generation steps completed; Terra/Core/adapter compile step remained in progress. These jobs do not execute the candidate WAL regression suite.
 - **Статус:** mini-stage 1.2 IN PROGRESS; mini-stage 1.3 NOT STARTED.
 - **Следующий шаг:** продолжить acceptance review global storage/memory admission and failure recovery; получить завершённый CI result and required measured/fault-injection evidence. Не переходить к 1.3.
+
+
+### 2026-12-03 — LOG-0020 — Exact-HEAD CI outcomes and acceptance boundary
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** CI-EVIDENCE | ACCEPTANCE-BOUNDARY | DOCS.
+- **Проверенный HEAD до записи:** 11f4fab7b8413a653aa8910a929a42cdb445d9c0 на `pnx-terra-standalone-integration`.
+- **Повторная проверка workflow runs для exact HEAD:**
+  - Run 46997381227, Standalone Core + Terra integration build: **CANCELLED**. Проверки provenance, checkout pinned Core/Terra/adapter/Config, setup Java, ConfigPack migration/catalog generation и применение Stage 1–48 прошли. Ключевой шаг `Compile Terra, standalone Core and PNX-Terra adapter` был отменён. Следовательно, интеграционная сборка не имеет результата PASS или FAIL; она CANCELLED.
+  - Run 46997381710, PNX Core overlay CI v2: **SUCCESS**; это compile-only gate, WAL regression suite не запускается.
+  - Run 46997381194, Standalone Core overlay compile: **SUCCESS**; это compile-only gate, WAL regression suite не запускается.
+- **Что это меняет:** две узкие Core overlay компиляции подтверждены успешно. Полная совместная компиляция Terra + standalone Core + adapter остаётся НЕПОДТВЕРЖДЁННОЙ из-за отмены decisive compile step. Отменённый run не трактуется как compile failure и не трактуется как успех.
+- **Тестовая граница:** ни один из трёх runs не исполнял `validation/run-core-tests.sh`, focused WAL mains, disk-full/fault-injection, heap profiling или multi-world soak. R16-only `test-required.yml` не является доказательством для active branch.
+- **Изменённые пути:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md` (Section 23); `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0020).
+- **Проверки:** exact-head workflow runs и job steps прочитаны из GitHub Actions. Production source не менялся; сервер не запускался.
+- **Статус:** mini-stage 1.2 IN PROGRESS; mini-stage 1.3 NOT STARTED. CI review уточнён, но acceptance evidence недостаточно для закрытия 1.2.
+- **Следующие обязательные доказательства:** измерить target JVM Xmx/direct memory и actual filesystem free/used; провести heap/disk profiling для append, shard IO, recovery и compaction; fault-inject disk-full/publication/recovery; доказать global maintenance/disk admission; получить full integration compile/package и запустить focused WAL regression suite на этой ветке.
