@@ -10,6 +10,7 @@ public final class JournalCommittedDiskUsageTest {
         reconcilesOwnedFilesAndCrashResidue();
         replacesSnapshotsWithoutDoubleCounting();
         rejectsSymbolicLinksInOwnedTrees();
+        placementJournalRefreshesInventoryOnOpenAndClose();
         System.out.println("JournalCommittedDiskUsageTest: PASS");
     }
 
@@ -85,6 +86,20 @@ public final class JournalCommittedDiskUsageTest {
         } catch (java.io.IOException expected) {
             // Fail-closed inventory must not follow or silently skip symbolic links.
         }
+    }
+
+    private static void placementJournalRefreshesInventoryOnOpenAndClose() throws Exception {
+        Path parent = Files.createTempDirectory("journal-committed-inventory-lifecycle");
+        Path wal = parent.resolve("runtime.wal");
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            require(JournalCommittedDiskUsage.snapshot(wal) != null,
+                    "journal constructor did not register a startup inventory");
+            journal.appendAnchorStarted("world", new ChunkPos(1, 2));
+        }
+        JournalCommittedDiskUsage.Snapshot snapshot = JournalCommittedDiskUsage.snapshot(wal);
+        require(snapshot != null && snapshot.totalBytes() >= Files.size(wal),
+                "journal close did not refresh the committed disk inventory");
+        require(snapshot.totalBytes() > 0, "journal lifecycle inventory was unexpectedly empty");
     }
 
     private static Path writeBytes(Path path, int count) throws Exception {
