@@ -301,7 +301,17 @@ final class JournalShardedIndex implements AutoCloseable {
         CRC32C crc = new CRC32C();
         Path parent = destination.getParent();
         Files.createDirectories(parent);
-        JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserve(parent, newSize);
+        long committedGrowth = Math.max(0L, newSize - oldSize);
+        JournalDiskBudget.Lease committedReservation =
+                JournalDiskBudget.reserveCommitted(parent, committedGrowth);
+        JournalDiskBudget.Lease diskReservation;
+        try {
+            // The replacement temp coexists with the old shard until the atomic move.
+            diskReservation = JournalDiskBudget.reserveTransient(parent, newSize);
+        } catch (IOException | RuntimeException | Error admissionFailure) {
+            committedReservation.close();
+            throw admissionFailure;
+        }
         Path temporary = null;
         boolean published = false;
         Throwable primaryFailure = null;
@@ -343,7 +353,19 @@ final class JournalShardedIndex implements AutoCloseable {
             try {
                 if (!published && temporary != null)
                     deleteTemporaryFileOrRetain(temporary, diskReservation, primaryFailure);
+                if (!published && temporary != null) {
+                    try {
+                        if (JournalFileSystem.exists(temporary, LinkOption.NOFOLLOW_LINKS))
+                            committedReservation.retain();
+                    } catch (IOException uncertainCleanup) {
+                        committedReservation.retain();
+                        if (primaryFailure != null) primaryFailure.addSuppressed(uncertainCleanup);
+                        else throw uncertainCleanup;
+                    }
+                }
             } finally {
+                if (published && primaryFailure != null) committedReservation.retain();
+                committedReservation.close();
                 diskReservation.close();
             }
         }
