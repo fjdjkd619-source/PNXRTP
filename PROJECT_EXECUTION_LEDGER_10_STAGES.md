@@ -1328,3 +1328,15 @@
 - **Ограничения:** conclusion depends on the current 256 MiB checkpoint cap and production callers acquiring the maintenance gate. This is static source reasoning, not a measured filesystem guarantee; no disk-full injection, test execution, build, or runtime performed.
 - **Статус:** slice 1.3-N CLOSED as AUDITED / NO CHANGE REQUIRED; Stage 1.3 remains IN PROGRESS.
 - **Следующий шаг:** audit the remaining WAL recovery and checkpoint replay heap bounds before selecting the next source fix.
+
+
+### 2026-12-03 — LOG-0096 — WAL recovery and checkpoint replay heap bounds audited
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-O).
+- **Тип:** PRE-CHANGE-AUDIT | RECOVERY-HEAP-BOUND | NO-CHANGE-JUSTIFIED-WITH-LIMITATION.
+- **Проверка:** active branch HEAD at audit start `524084cf949413fd70d444ae256f2f38389e57a0`. Re-fetched `PlacementJournal.java` and `JournalCheckpoint.java` and inspected WAL recovery, torn-tail preservation, checkpoint replay, and compatibility snapshot APIs.
+- **Подтверждённые bounded paths:** WAL recovery validates frame length against 64 MiB before allocating one payload and processes one decoded event at a time. Torn-tail evidence copying is streamed through a 64 KiB buffer; a valid incomplete final frame cannot exceed the configured 64 MiB frame envelope. Checkpoint `readEach` validates the file against the 256 MiB encoded payload cap, scans once for validation and once for replay, and decodes/forwards one event at a time. Production `PlacementJournal.loadCheckpoint` uses `readEach`, not the whole-snapshot reader. Event spool replay similarly reads one bounded record at a time.
+- **Оставшийся API-риск:** compatibility APIs `PlacementJournal.events()`, `PlacementJournal.checkpointSnapshot()`, and `JournalCheckpoint.read()` materialize event lists in heap. Their maximum source histories can be materially larger than a safe heap allocation; no target-host heap measurements or defensible compatibility snapshot cap have been established. These APIs are distinct from the authoritative recovery/replay path and should not be used for large live histories. No arbitrary memory cap was introduced without measurement or a compatibility decision.
+- **Вывод:** no defect found in the authoritative WAL/checkpoint replay path that justifies a source change in this slice. Preserve streaming replay. Keep compatibility materialization as an explicit unresolved limitation for later API/heap-policy work.
+- **Evidence boundary:** static source audit only. No tests/build/heap profiling/runtime executed.
+- **Статус:** slice 1.3-O CLOSED as AUDITED; authoritative replay paths are SOURCE-VERIFIED; compatibility materialization risk remains open. Stage 1.3 IN PROGRESS.
+- **Следующий шаг:** audit checkpoint compaction external-run cleanup and failure recovery interactions, including retained disk reservations and scratch cleanup idempotence.
