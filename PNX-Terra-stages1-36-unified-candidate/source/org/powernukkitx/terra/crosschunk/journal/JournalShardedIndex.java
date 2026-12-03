@@ -60,13 +60,18 @@ final class JournalShardedIndex implements AutoCloseable {
 
     byte[] get(String family, String key) throws IOException {
         validateIdentity(family, key);
-        lock.lock();
+        JournalShardGate.Lease shardLease = JournalShardGate.acquire();
         try {
-            ensureOpen();
-            byte[] value = readShard(shardPath(family, shardId(family, key))).get(key);
-            return value == null ? null : value.clone();
+            lock.lock();
+            try {
+                ensureOpen();
+                byte[] value = readShard(shardPath(family, shardId(family, key))).get(key);
+                return value == null ? null : value.clone();
+            } finally {
+                lock.unlock();
+            }
         } finally {
-            lock.unlock();
+            shardLease.close();
         }
     }
 
@@ -77,85 +82,110 @@ final class JournalShardedIndex implements AutoCloseable {
     boolean putIfAbsent(String family, String key, byte[] value) throws IOException {
         validateIdentity(family, key);
         validateValue(value);
-        lock.lock();
+        JournalShardGate.Lease shardLease = JournalShardGate.acquire();
         try {
-            ensureOpen();
-            Path path = shardPath(family, shardId(family, key));
-            TreeMap<String, byte[]> shard = readShard(path);
-            if (shard.containsKey(key)) return false;
-            shard.put(key, value.clone());
-            publishShard(path, shard);
-            return true;
+            lock.lock();
+            try {
+                ensureOpen();
+                Path path = shardPath(family, shardId(family, key));
+                TreeMap<String, byte[]> shard = readShard(path);
+                if (shard.containsKey(key)) return false;
+                shard.put(key, value.clone());
+                publishShard(path, shard);
+                return true;
+            } finally {
+                lock.unlock();
+            }
         } finally {
-            lock.unlock();
+            shardLease.close();
         }
     }
 
     void put(String family, String key, byte[] value) throws IOException {
         validateIdentity(family, key);
         validateValue(value);
-        lock.lock();
+        JournalShardGate.Lease shardLease = JournalShardGate.acquire();
         try {
-            ensureOpen();
-            Path path = shardPath(family, shardId(family, key));
-            TreeMap<String, byte[]> shard = readShard(path);
-            shard.put(key, value.clone());
-            publishShard(path, shard);
+            lock.lock();
+            try {
+                ensureOpen();
+                Path path = shardPath(family, shardId(family, key));
+                TreeMap<String, byte[]> shard = readShard(path);
+                shard.put(key, value.clone());
+                publishShard(path, shard);
+            } finally {
+                lock.unlock();
+            }
         } finally {
-            lock.unlock();
+            shardLease.close();
         }
     }
 
     int entryCount(String family) throws IOException {
         validateFamily(family);
-        lock.lock();
+        JournalShardGate.Lease shardLease = JournalShardGate.acquire();
         try {
-            ensureOpen();
-            int count = 0;
-            for (int shard = 0; shard < SHARD_COUNT; shard++) {
-                Path path = shardPath(family, shard);
-                if (Files.exists(path)) count = Math.addExact(count, readShard(path).size());
+            lock.lock();
+            try {
+                ensureOpen();
+                int count = 0;
+                for (int shard = 0; shard < SHARD_COUNT; shard++) {
+                    Path path = shardPath(family, shard);
+                    if (Files.exists(path)) count = Math.addExact(count, readShard(path).size());
+                }
+                return count;
+            } catch (ArithmeticException overflow) {
+                throw new IOException("Journal shard entry count overflow", overflow);
+            } finally {
+                lock.unlock();
             }
-            return count;
-        } catch (ArithmeticException overflow) {
-            throw new IOException("Journal shard entry count overflow", overflow);
         } finally {
-            lock.unlock();
+            shardLease.close();
         }
     }
 
     void forEach(String family, EntryConsumer consumer) throws IOException {
         validateFamily(family);
         Objects.requireNonNull(consumer, "consumer");
-        lock.lock();
+        JournalShardGate.Lease shardLease = JournalShardGate.acquire();
         try {
-            ensureOpen();
-            for (int shard = 0; shard < SHARD_COUNT; shard++) {
-                Path path = shardPath(family, shard);
-                if (!Files.exists(path)) continue;
-                for (Map.Entry<String, byte[]> entry : readShard(path).entrySet())
-                    consumer.accept(entry.getKey(), entry.getValue().clone());
+            lock.lock();
+            try {
+                ensureOpen();
+                for (int shard = 0; shard < SHARD_COUNT; shard++) {
+                    Path path = shardPath(family, shard);
+                    if (!Files.exists(path)) continue;
+                    for (Map.Entry<String, byte[]> entry : readShard(path).entrySet())
+                        consumer.accept(entry.getKey(), entry.getValue().clone());
+                }
+            } finally {
+                lock.unlock();
             }
         } finally {
-            lock.unlock();
+            shardLease.close();
         }
     }
 
     /** Discards only derived projections; the caller must rebuild from the authoritative WAL/checkpoint. */
     void reset() throws IOException {
-        lock.lock();
+        JournalShardGate.Lease shardLease = JournalShardGate.acquire();
         try {
-            ensureOpen();
-            if (Files.exists(root)) {
-                try (var paths = Files.walk(root)) {
-                    for (Path path : paths.sorted(java.util.Comparator.reverseOrder()).toList())
-                        Files.deleteIfExists(path);
+            lock.lock();
+            try {
+                ensureOpen();
+                if (Files.exists(root)) {
+                    try (var paths = Files.walk(root)) {
+                        for (Path path : paths.sorted(java.util.Comparator.reverseOrder()).toList())
+                            Files.deleteIfExists(path);
+                    }
                 }
+                Files.createDirectories(root);
+                totalBytes = 0;
+            } finally {
+                lock.unlock();
             }
-            Files.createDirectories(root);
-            totalBytes = 0;
         } finally {
-            lock.unlock();
+            shardLease.close();
         }
     }
 
