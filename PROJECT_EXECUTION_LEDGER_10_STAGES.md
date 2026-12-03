@@ -1102,3 +1102,13 @@
 - **Post-change verification:** active branch HEAD `57ea343acf5d04f6d77118635c9015684c8d983f`; source refetched, blob SHA `42c988f5a44fd78c486c09ba18aa81b2ada3ac94`. Verified retained state, close-without-release semantics and explicit release path. Source commit: `57ea343acf5d04f6d77118635c9015684c8d983f`.
 - **Boundary:** spool has not yet been wired to this lifecycle. No tests/build/runtime executed.
 - **Status:** slice 1.3-G IN PROGRESS; retained reservation lifecycle IMPLEMENTED + SOURCE-VERIFIED.
+
+### 2026-12-03 — LOG-0077 — Maintenance gate ownership query added for nested spool accounting
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-G).
+- **Тип:** SOURCE-FIX | RESERVATION-DOUBLE-COUNT-AVOIDANCE | POST-CHANGE-VERIFICATION.
+- **Pre-change record:** LOG-0075.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalMaintenanceGate.java`.
+- **Изменения:** added package-private `isHeldByCurrentThread()` so history-spool append can distinguish ordinary append operations from recovery/compaction spool writes already covered by the active 1.5 GiB maintenance reservation. This avoids charging the same spool write both to S and as an independent transient reservation.
+- **Post-change verification:** active branch HEAD `35b36cb778161a47d946bab55d619807aecf69ee`; gate source refetched, blob SHA `d0baf977d30cdfdb4ab2bad75353797233fe75c9`. Verified query delegates to the shared lock's current-thread ownership check. Source commit: `35b36cb778161a47d946bab55d619807aecf69ee`.
+- **Boundary:** query is not yet used by `JournalEventSpool`; no behavior change is claimed until spool integration. No tests/build/runtime executed.
+- **Status:** slice 1.3-G IN PROGRESS; ownership query IMPLEMENTED + SOURCE-VERIFIED.
