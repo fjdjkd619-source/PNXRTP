@@ -1462,3 +1462,15 @@
 - **Изменения:** extracted `deleteTemporaryFileOrRetain`. It attempts deletion and then verifies path absence using `NOFOLLOW_LINKS`. If deletion or verification is uncertain, it retains the disk lease; if a primary publication failure exists, the cleanup failure is attached as suppressed. `publishShard` now captures and rethrows `IOException | RuntimeException | Error` unchanged, invokes the helper for unpublished temps, and closes the lease in a nested finally (a retained lease remains charged).
 - **Post-change source verification:** branch HEAD `b9801c3724d5c202945a4a889625593c5ea04d84`; source blob `3881de8a1d5a69513a048aad6a8fc99d262b0eb5`. Re-fetched source confirms helper invocation, NOFOLLOW absence verification, retained reservation, suppressed cleanup failure, and primary Error handling.
 - **Промежуточный статус:** production fix IMPLEMENTED + SOURCE-VERIFIED; reservation-retention regression and mini-slice close pending. No tests/build/runtime executed.
+
+
+### 2026-12-03 — LOG-0108 — Shard publication cleanup reservation regression added; slice 1.3-S closed
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-S).
+- **Тип:** REGRESSION-SOURCE | POST-CHANGE-VERIFICATION | MINI-SLICE-CLOSE.
+- **Pre-change record:** LOG-0106; implementation record: LOG-0107.
+- **Добавленный тест:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndexPublicationCleanupTest.java`.
+- **Сценарий:** uses a non-empty directory as an undeletable temp path and a real FileStore reservation. It verifies the cleanup exception is suppressed onto the primary publication failure, ordinary lease close does not release retained bytes, a competing reservation remains denied, and only after manual deletion plus verified absence does `releaseRetained()` permit a new reservation.
+- **Post-change verification:** branch HEAD `7d6c30b1756a13f42d5d71a24b80477f3ced3b21`; source blob `3881de8a1d5a69513a048aad6a8fc99d262b0eb5`; test blob `1526b53d3f2f96e436d5549dee7eb5ba21b8e58d`. Re-fetched source/test; confirmed helper call, suppressed-failure assertion, retained-reservation check, and explicit release only after path deletion. `run-core-tests.sh` generic discovery/execution loop includes the test.
+- **Итог slice 1.3-S:** unpublished shard temp cleanup verifies absence, retains disk admission on uncertainty, and preserves the primary publication failure. Status: IMPLEMENTED + SOURCE-VERIFIED; mini-slice CLOSED.
+- **Ограничения:** regression source not executed. No Java compilation, core tests, full build, runtime, forced atomic-move/force failure, or OS-level cleanup failure during a live shard write executed. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED remain unassigned.
+- **Следующий шаг:** audit cross-instance/process consistency of shard root accounting and the boundary between the process-local shard gate and the WAL file lock. Stage 1.3 remains IN PROGRESS.
