@@ -957,3 +957,45 @@ This is a source-derived upper bound for the checkpoint publication pair only. I
 The read path also has two materially different memory modes: `readEach()` performs validation and replay as two streaming passes, while public `read()` decodes into an `ArrayList` and constructs a `Snapshot` that copies the event list. The latter is bounded by checkpoint file/event caps but can transiently retain both list backing arrays plus the decoded event object graph. Production recovery should continue using the streaming path; callers of `read()` require an explicit bounded-use contract.
 
 **Evidence:** static inspection of `JournalCheckpoint.java` at blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`. No disk profiling, fault injection, tests or runtime verification were performed. This finding refines the scratch-accounting model; it does not certify the 1.5 GiB proposal.
+
+
+## 30. WAL regression-test coverage and active-branch CI wiring audit
+
+The active branch contains meaningful journal regression tests, but their presence must be separated from their execution and from full resource-policy acceptance.
+
+### 30.1 Source-level coverage confirmed
+
+| Test source | Coverage visible in source | Boundary |
+|---|---|---|
+| `JournalCheckpointTest` | Round-trip, tamper/truncation rejection, atomic replacement, streamed checkpoint read/write, trailing-byte rejection, spool CRC corruption, append-after-replay, duplicate-event compaction and sequence order | Exercises component behavior in a local temporary directory; no disk quota or power-loss simulation |
+| `JournalShardedIndexTest` | Shard round-trip/update, reopen, corrupt shard rejection, stale publication-temp cleanup | No multi-world/global quota or deletion-failure reservation test |
+| `PlacementJournalCompactionTest` | WAL compaction, checkpoint + WAL tail recovery, interrupted marker recovery, abandoned scratch cleanup, bounded multi-pass merge, index rebuild, selected durable-WAL/index-publication failure injection | Does not establish global scratch admission or filesystem-full behavior |
+| `PlacementJournalRetentionLimitTest` / `PlacementJournalEncodingLimitTest` | Logical identity/event/encoding bounds and rejection before durable append | Logical byte/count bounds are not heap or disk peak bounds |
+| `PnxGenerationJournalRuntimeLifecycleTest` | Failed target save retains pending state; concurrent target persistence is rejected; close waits for durable acknowledgement and can reopen | Runtime-specific test is not part of the generic core test runner described below |
+
+### 30.2 What the current test runner actually compiles and executes
+
+The active source tree's `validation/run-core-tests.sh`:
+
+- Finds Java sources under both `source/` and `tests/` and compiles with `javac --release 21 -Xlint:all -Werror`.
+- Explicitly excludes `runtime/PnxGenerationJournalRuntime.java` and `runtime/PnxGenerationJournalRuntimeLifecycleTest.java`, plus PNX adapter-bound sources.
+- Runs discovered `*Test.java` main classes except the Level lifecycle and PNX runtime lifecycle tests.
+
+Thus the runner can exercise the pure journal test classes, but it does not compile or exercise the PNX runtime lifecycle path. The existence of this script is not evidence that it ran successfully on the current branch commit.
+
+### 30.3 Active-branch workflow gap
+
+The active branch's `.github/workflows/standalone-terra-compat.yml` builds and packages standalone Core + Terra + adapter, but the inspected workflow does not invoke `validation/run-core-tests.sh` and contains no dedicated WAL regression-test step. The generic `.github/workflows/build.yml` inspected in the same tree is explicitly R16-branch scoped; it is not evidence for this active integration branch.
+
+### 30.4 Acceptance gaps remaining
+
+No source test or executed CI evidence was identified for:
+
+1. Process-wide admission across multiple worlds, including concurrent reservations and release after verified deletion/publication.
+2. Cleanup deletion failure retaining a reservation and surfacing an operator-visible leaked-allocation record.
+3. Real filesystem quota/free-space exhaustion during checkpoint, compaction, shard publication and recovery.
+4. Heap/direct/native memory peak measurements on the target JVM/container.
+5. A successful active-branch run of the main-based WAL regression suite.
+6. A successful exact-HEAD full Terra + Core + adapter integration build/package.
+
+**Conclusion:** the repository has useful component-level WAL tests and some local fault/crash-recovery coverage. However, the current CI wiring does not prove that these tests execute, the generic runner omits the PNX runtime lifecycle test, and the tests do not establish global resource admission or target filesystem/JVM limits. Stage 1.2 remains IN PROGRESS — NOT CERTIFIED. This section is a source/CI configuration audit only; no test, build, server, or fault-injection process was run.
