@@ -2191,3 +2191,14 @@
 - **Bounded correction plan:** append an implementation erratum to Section 40 of the Stage 1.2 policy document, preserving the original design context but making the total-vs-incremental quota semantics explicit; then implement separate committed/transient/maintenance admission categories and a complete per-FileStore inventory path. Do not silently implement the ambiguous original expression.
 - **Verification boundary:** design derivation only; no source or policy document changed in this entry; no CI result claimed; no runtime action.
 - **Статус:** formula ambiguity confirmed; erratum NOT STARTED; global J quota NOT IMPLEMENTED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0165 — Stage 1.2 policy erratum recorded for stable total J quota
+- **UTC timestamp:** 2026-12-03T15:56:16.674Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (implementation clarification to the certified Stage 1.2 storage policy).
+- **Pre-change design audit:** LOG-0164.
+- **Changed policy artifact:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md`; commit `5d0e655ed368a776b06cd69fa66f0852640173a0`; verified blob `19142f28c70f1dd8440d8eeae77994ecbfe9eff7`.
+- **Change:** appended Section 40.7 with the mathematically stable total committed quota: `Jmax = min(20% × C, max(0, F + Jc − R − S))`, where Jc is the complete committed journal bytes already occupying the FileStore. The addendum separates committed J reservations from transient/maintenance S reservations, states the projected-committed admission inequality, and requires complete inventory across all worlds/dimensions, including worlds whose WAL is not open. Incomplete inventory must fail closed.
+- **Post-change verification:** re-fetched the policy file from the active branch and confirmed Section 40.7, the corrected formula, and the complete-inventory requirement are present.
+- **Scope/status:** this clarifies the Stage 1.2 design before Stage 1.3 implementation; it does not claim global quota enforcement. Stage 1.2 remains accepted for its inventory/design scope with this erratum; Stage 1.3 remains IN PROGRESS.
+- **Verification boundary:** document change + source text verification only; no BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED claim.
