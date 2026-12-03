@@ -79,6 +79,7 @@ final class JournalCommittedDiskUsage {
             if (registeredRoot == null || !canonical.startsWith(registeredRoot))
                 throw new IOException("Active scratch root is outside the registered journal root: " + canonical);
             ACTIVE_SCRATCH_ROOTS.add(canonical);
+            hasSnapshot = false;
         }
     }
 
@@ -86,7 +87,7 @@ final class JournalCommittedDiskUsage {
         if (scratchRoot == null) return;
         Path absolute = scratchRoot.toAbsolutePath().normalize();
         synchronized (MONITOR) {
-            ACTIVE_SCRATCH_ROOTS.remove(absolute);
+            if (ACTIVE_SCRATCH_ROOTS.remove(absolute)) hasSnapshot = false;
         }
     }
 
