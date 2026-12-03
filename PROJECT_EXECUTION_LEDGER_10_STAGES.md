@@ -512,3 +512,13 @@
 - **Изменённые пути:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md` header; `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0023).
 - **Проверка:** проверено наличие всех трёх SHA в документе и соответствие журналу; никаких source changes, tests or server runs.
 - **Статус:** 1.2 IN PROGRESS — NOT CERTIFIED; 1.3 NOT STARTED.
+
+
+### 2026-12-03 — LOG-0024 — Documentation snapshot label clarification
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** DOCS-CORRECTION | TRACEABILITY.
+- **Проверка перед изменением:** active branch HEAD `19bafcb10bc75554ce13003e00fb4f632563361f`; protected refs unchanged.
+- **Изменение:** в WAL report label `Latest documentation HEAD` заменён на `Documentation HEAD at acceptance-gate snapshot`, поскольку последующий commit LOG-0023 менял только traceability metadata/ledger. SHA `5599d...` остаётся корректным для указанного исторического snapshot, но не заявляется как текущий branch HEAD.
+- **Изменённые пути:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md` header; `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0024).
+- **Проверка:** exact text replacement applied; no source changes/tests/server.
+- **Статус:** 1.2 IN PROGRESS — NOT CERTIFIED; 1.3 NOT STARTED.
