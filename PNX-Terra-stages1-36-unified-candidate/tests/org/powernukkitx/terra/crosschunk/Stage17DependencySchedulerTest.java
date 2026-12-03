@@ -24,7 +24,8 @@ public final class Stage17DependencySchedulerTest {
         Set<ChunkPos> neg=CrossChunkDependencyScheduler.expectedAnchors(new ChunkPos(-1,-1),16,16);
         check(neg.contains(new ChunkPos(-2,-2))&&neg.contains(new ChunkPos(-1,-1))&&neg.contains(new ChunkPos(0,0)),"negative and positive overlap envelope");
 
-        Path wal=Files.createTempDirectory("pnx-stage17-").resolve("world.wal");
+        Path journalRoot=Files.createTempDirectory("pnx-stage17-");
+        Path wal=journalRoot.resolve("world.wal");
         try(PlacementJournal journal=new PlacementJournal(wal)){
             CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal);
             Set<ChunkPos> expected=CrossChunkDependencyScheduler.expectedAnchors(new ChunkPos(0,0),0,0);
@@ -59,7 +60,7 @@ public final class Stage17DependencySchedulerTest {
             CompletableFuture<Void> ready=scheduler.registerTarget(new ChunkPos(0,0),0,0);
             check(ready.isDone(),"completed dependencies restored after restart");
         }
-        Path wideWal=Files.createTempDirectory("pnx-stage17-wide-").resolve("world.wal");
+        Path wideWal=journalRoot.resolve("wide-world.wal");
         try(PlacementJournal journal=new PlacementJournal(wideWal)){
             CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal);
             var ready=scheduler.registerTarget(new ChunkPos(0,0),16,16,false);
@@ -70,7 +71,7 @@ public final class Stage17DependencySchedulerTest {
             check(ready.isDone(),"wide target barrier releases after final source anchor");
         }
 
-        Path requestWal=Files.createTempDirectory("pnx-stage17-request-").resolve("world.wal");
+        Path requestWal=journalRoot.resolve("request-world.wal");
         try(PlacementJournal journal=new PlacementJournal(requestWal)){
             AtomicInteger attempts=new AtomicInteger();
             CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal,
@@ -83,7 +84,7 @@ public final class Stage17DependencySchedulerTest {
             check(attempts.get()==2,"queue-rejected anchor can be requested again");
         }
 
-        Path activeWal=Files.createTempDirectory("pnx-stage17-active-").resolve("world.wal");
+        Path activeWal=journalRoot.resolve("active-world.wal");
         try(PlacementJournal journal=new PlacementJournal(activeWal)){
             AtomicInteger requests=new AtomicInteger();
             CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal,
@@ -97,7 +98,7 @@ public final class Stage17DependencySchedulerTest {
             scheduler.close();
         }
 
-        Path acceptedWal=Files.createTempDirectory("pnx-stage17-accepted-").resolve("world.wal");
+        Path acceptedWal=journalRoot.resolve("accepted-world.wal");
         try(PlacementJournal journal=new PlacementJournal(acceptedWal)){
             AtomicInteger acceptedCalls=new AtomicInteger();
             CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal,
@@ -113,7 +114,7 @@ public final class Stage17DependencySchedulerTest {
         }
 
 
-        Path failedAcceptedWal=Files.createTempDirectory("pnx-stage17-failed-accepted-").resolve("world.wal");
+        Path failedAcceptedWal=journalRoot.resolve("failed-accepted-world.wal");
         try(PlacementJournal journal=new PlacementJournal(failedAcceptedWal)){
             AtomicInteger acceptedAttempts=new AtomicInteger();
             AtomicBoolean pnxQueueOwnsRequest=new AtomicBoolean(true);
