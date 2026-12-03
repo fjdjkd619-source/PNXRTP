@@ -2416,3 +2416,14 @@
 - **Post-change verification:** re-fetched the script; confirmed the allowlist includes `PlacementDigest.java` and the corresponding `cmp` is present. Existing PlacementJournal and finalizer copy/compare entries remain.
 - **Verification boundary:** IMPLEMENTED + SOURCE-VERIFIED; integration CI rerun pending. No runtime server action.
 - **Статус:** adapter source propagation correction IMPLEMENTED + SOURCE-VERIFIED; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0183 — Stage17 scheduler test adapted to the single process-wide journal-root invariant
+- **UTC timestamp:** 2026-12-03T17:29:25.557Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (regression fixture correction after LOG-0180).
+- **CI diagnosis:** PNX Core overlay CI v2 run `47162139917`, job `144452265205`, source commit `63955510597f5f17934dfaf341f1666f9dff1052`. Overlay compile passed and regression execution reached `Stage17DependencySchedulerTest`; the test then opened a second unrelated temporary journal directory in the same JVM. The new production root guard correctly rejected it: `All worlds/dimensions must use one process-wide journal root`.
+- **Changed test:** `Stage17DependencySchedulerTest.java`; first fixture commit `1ba97028a1055da60451aa01a83838ffa3daf7c5`, final commit `cea9dcf6e14d9822de67d598527c02f747830767`, verified blob `a479247eb57494be37860613ecb695d1468bd53a`.
+- **Correction:** all ten WAL fixtures now use distinct filenames beneath one temporary root directory; the recovery reopen uses the same WAL path. The test now models the actual process-wide all-world/dimension root contract rather than creating multiple independent roots in one process.
+- **Post-change source verification:** re-fetched test; confirmed exactly one `createTempDirectory` and all ten WAL paths resolve beneath `journalRoot`.
+- **Evidence boundary:** test fixture correction IMPLEMENTED + SOURCE-VERIFIED; fresh CI pending. Production single-root rejection is retained. No runtime server action.
+- **Статус:** test fixture corrected; Stage 1.3 remains IN PROGRESS.
