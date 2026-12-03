@@ -1038,3 +1038,13 @@
 - **Post-change verification:** active branch HEAD `97d31255b1f563249bbd19c3f20cfbe5f8a3f73a`; gate source refetched, blob SHA `37b7a48f647914d9588f87c21fe1bd3409f0536d`. Verified 1.5 GiB reservation, path-aware blocking/nonblocking admission, unlock on reservation failure and retained-reservation hook. Source commit: `97d31255b1f563249bbd19c3f20cfbe5f8a3f73a`.
 - **Boundary:** production call sites are not yet migrated; no production disk reservation is claimed until they pass a path. No tests/build/runtime executed.
 - **Status:** slice 1.3-F IN PROGRESS; maintenance gate primitive IMPLEMENTED + SOURCE-VERIFIED, callers pending.
+
+### 2026-12-03 — LOG-0071 — Recovery, checkpoint and compaction request FileStore reservations
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-F).
+- **Тип:** SOURCE-FIX | FILESTORE-MAINTENANCE-ADMISSION | FAILURE-RETENTION | POST-CHANGE-VERIFICATION.
+- **Pre-change record:** LOG-0068; path-aware gate recorded in LOG-0070.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java`.
+- **Изменения:** constructor recovery now calls `JournalMaintenanceGate.acquire(path)`; standalone checkpoint publication uses destination-path admission; compaction uses WAL-path admission. Each path-aware acquisition reserves the 1.5 GiB maintenance envelope after obtaining the fair gate and before the journal lock/maintenance work. Constructor failure, checkpoint failure and compaction failure retain the reservation conservatively before releasing the gate, so ambiguous scratch/evidence cleanup cannot optimistically return the reserved capacity.
+- **Post-change verification:** active branch HEAD `a0b06dd68d73de8b135a1d09f33f381f94640314`; source refetched, blob SHA `22909a3883b37483450d37b39b7c7b46dc882627`. Verified all three production call paths pass their correct target path, no no-argument production gate call remains, and all three failure paths retain the disk reservation. Source commit: `a0b06dd68d73de8b135a1d09f33f381f94640314`.
+- **Boundary:** reservation remains process-local and transient. This does not enforce committed journal ceiling J, cross-process coordination, or physical capacity against other processes. No test/build/runtime execution.
+- **Status:** slice 1.3-F IN PROGRESS; maintenance path integration IMPLEMENTED + SOURCE-VERIFIED; WAL/shard reservations pending.
