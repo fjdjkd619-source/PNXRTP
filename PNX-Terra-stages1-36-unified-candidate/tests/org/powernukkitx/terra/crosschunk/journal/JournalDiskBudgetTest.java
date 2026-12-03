@@ -51,22 +51,19 @@ public final class JournalDiskBudgetTest {
     private static void retainedReservationsSurviveCloseUntilVerifiedRelease() throws Exception {
         Path directory = Files.createTempDirectory("journal-disk-budget-retained");
         Path alias = Files.createDirectories(directory.resolve("alias"));
-        FileStore store = Files.getFileStore(directory);
-        long safetyReserve = Math.max(2L * GIB, store.getTotalSpace() / 5L);
-        long available = store.getUsableSpace() - safetyReserve;
-        if (available <= 2) {
-            expectIOException(() -> JournalDiskBudget.reserve(directory, 1));
-            return;
-        }
-
-        JournalDiskBudget.Lease retained = JournalDiskBudget.reserve(directory, available);
+        JournalDiskBudget.Lease retained = JournalDiskBudget.reserve(directory, 1);
         retained.retain();
         retained.close();
-        expectIOException(() -> JournalDiskBudget.reserve(alias, 1));
+        require(JournalDiskBudget.reservedBytesForTest(alias) == 1,
+                "close released a reservation that had been retained");
 
         retained.releaseRetained();
-        JournalDiskBudget.Lease afterVerifiedCleanup = JournalDiskBudget.reserve(alias, 1);
-        afterVerifiedCleanup.close();
+        require(JournalDiskBudget.reservedBytesForTest(directory) == 0,
+                "verified cleanup did not release the retained reservation");
+    }
+
+    private static void require(boolean condition, String message) {
+        if (!condition) throw new AssertionError(message);
     }
 
     private static void expectIOException(IoAction action) throws Exception {
