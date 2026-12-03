@@ -123,7 +123,7 @@ install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalCheckp
 # Stage 51 adds these disk-backed journal implementations. They are canonical
 # candidate sources and must be overlaid alongside PlacementJournal; otherwise
 # the pinned adapter compiles references to classes that are absent upstream.
-for journal_class in JournalDiskBudget.java JournalMaintenanceGate.java JournalCommittedDiskUsage.java JournalFileSystem.java JournalShardGate.java JournalEventSpool.java JournalShardedIndex.java JournalEventExternalCompactor.java; do
+for journal_class in JournalDiskBudget.java JournalMaintenanceGate.java JournalCommittedDiskUsage.java JournalFileSystem.java JournalHeapBudget.java JournalShardGate.java JournalEventSpool.java JournalShardedIndex.java JournalEventExternalCompactor.java; do
   install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/$journal_class" \
     "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/$journal_class"
 done
@@ -135,6 +135,8 @@ cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalCommittedDisk
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalCommittedDiskUsage.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalFileSystem.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalFileSystem.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalShardGate.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalShardGate.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java" \
