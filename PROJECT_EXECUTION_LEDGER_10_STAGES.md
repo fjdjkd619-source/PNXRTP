@@ -1752,3 +1752,20 @@
 - **Warnings:** Terra's pinned `ConfigPackImpl.java` emitted deprecation, unchecked conversion, and possible this-escape compiler warnings; integration build still succeeded. GitHub Actions also emitted the Node.js 20 deprecation notice for the pinned v4 actions. These warnings were not introduced as errors by this slice and did not fail the build.
 - **Slice outcome:** LOG-0127..0130 regression and strict-lint repair are now execution-verified. Slice 1.3-V is CLOSED with BUILD PASSED / TESTS PASSED / INTEGRATION BUILD PASSED for the exact source commit above.
 - **Limit:** these CI results do not prove server runtime startup, Terra generator attachment in a live PNX world, chunk-generation behavior, WAL crash recovery under actual process termination, or disk-full behavior on a deployed host. Runtime verification remains outstanding; Stage 1.3 overall remains IN PROGRESS.
+
+
+
+### 2026-12-03 — LOG-0132 — Pre-change audit: PlacementJournal.close can leak the process WAL lock on unchecked failure
+- **Стадия / мини-стадия:** 1 / 1.3 (new resource-lifecycle stabilization slice 1.3-W).
+- **Тип:** PRE-CHANGE-AUDIT | CLOSE-FAILURE-AGGREGATION | PROCESS-LOCK-LEAK.
+- **Проверенный HEAD:** `1863fb02bcf98e762fbe94362ecae8c21c7952b8` on `pnx-terra-standalone-integration`.
+- **Проверенные файлы и blobs:**
+  - `PlacementJournal.java` — `ae49fe38a8ef7b77014d9d18cfeece88287a55b1`.
+  - `JournalShardedIndex.java` — `af550f8f8da9c05a437d19eea9c8ee18e90c3624`.
+  - `RuntimeCloseSequence.java` — `3ff88aab42d7cd2a39d5d5ac4b00fe1e545b60bb`.
+  - `Stage32CloseSequenceTest.java` — `3efcd9c2c982f3119bbaca562221d421ba3f4083`.
+- **Подтверждённый defect:** `PlacementJournal.close()` sets `closed = true`, then individually catches only `IOException` from `channel.force`, `history.close`, disk-usage reconciliation, `processLock.release`, and `channel.close`; `placementStore.close()` is unguarded. A `RuntimeException` or `Error` from any early close/reconciliation operation exits the method immediately. In particular, if `channel.force(true)` or `history.close()` throws an `Error`, the remaining resources are not attempted, the OS WAL `FileLock` may remain held, and the channel can remain open. The `finally` only unlocks the Java monitor; it does not release the OS lock or close the channel.
+- **Existing utility boundary:** `RuntimeCloseSequence.closeAll` catches `Exception` but not `Error`; it cannot alone guarantee cleanup when an `Error` occurs. Existing `Stage32CloseSequenceTest` verifies only IOException aggregation and therefore does not cover this defect.
+- **Bounded fix plan:** route the production close sequence through a package-private journal close-action runner that attempts every action after `IOException`, `RuntimeException`, or `Error`, preserves the first failure and attaches later failures as suppressed, then rethrows the original failure category. Add deterministic tests with an injected first `AssertionError` plus later failures and assert all resource actions execute in declared order. Keep the existing close order and idempotent `closed` transition.
+- **Risk boundary:** source-audit finding is a real resource-lifecycle defect. No production/test changes or runtime lock-release experiment have been performed yet.
+- **Статус:** slice 1.3-W pre-change audit recorded; fix and regression implementation not started. Stage 1.3 remains IN PROGRESS.
