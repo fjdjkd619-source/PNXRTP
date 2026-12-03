@@ -778,7 +778,7 @@ public final class PlacementJournal implements AutoCloseable {
         Path parent = root.getParent();
         if (parent == null) throw new IOException("Journal-owned directory has no parent: " + root);
         Files.createDirectories(parent);
-        if (!Files.exists(root, LinkOption.NOFOLLOW_LINKS)) {
+        if (!JournalFileSystem.exists(root, LinkOption.NOFOLLOW_LINKS)) {
             Files.createDirectories(root);
             return;
         }
@@ -962,7 +962,7 @@ public final class PlacementJournal implements AutoCloseable {
 
     /** Only a provably incomplete final write may be truncated; complete corruption fails closed. */
     private void loadCheckpoint() throws IOException {
-        if (!Files.exists(checkpointPath)) return;
+        if (!JournalFileSystem.exists(checkpointPath)) return;
         // Validate and replay in two bounded passes; avoid materializing a Snapshot event list.
         checkpointWatermark = JournalCheckpoint.readEach(checkpointPath, this::acceptRecovered);
         if (checkpointWatermark == Long.MAX_VALUE)
@@ -972,7 +972,7 @@ public final class PlacementJournal implements AutoCloseable {
 
     /** A durable marker proves that the checkpoint covers every byte in the old WAL. */
     private void finishInterruptedCompaction() throws IOException {
-        if (!Files.exists(compactionMarkerPath)) return;
+        if (!JournalFileSystem.exists(compactionMarkerPath)) return;
         if (!Files.exists(checkpointPath))
             throw new IOException("WAL compaction marker exists without its checkpoint; refusing recovery");
         long markerWatermark = JournalCompactionMarker.read(compactionMarkerPath);
