@@ -1785,3 +1785,15 @@
 - **Post-change source verification:** both files were re-fetched from the active branch. Confirmed production close calls all six actions through the helper; helper catches all three failure categories and rethrows by category; test invokes the production helper and asserts full ordered execution and suppression.
 - **Verification boundary:** test source is added and source-refetch verified but not yet executed at this commit. No BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED claim for slice 1.3-W.
 - **Статус:** close failure aggregation IMPLEMENTED + SOURCE-VERIFIED; slice 1.3-W IN PROGRESS pending CI execution. Stage 1.3 remains IN PROGRESS.
+
+
+
+### 2026-12-03 — LOG-0134 — Close-failure regression passes strict CI; 41 platform-neutral suites green
+- **Стадия / мини-стадия:** 1 / 1.3 (slice 1.3-W execution checkpoint).
+- **Тип:** CI-VERIFICATION | STRICT-COMPILATION | REGRESSION-EXECUTION.
+- **Verified source commit:** `9361b14f991581d0004ea652e85f272f4546703b`.
+- **PNX Core overlay CI v2:** run `47106735753`, job `144254422432`, SUCCESS. Log confirms `BUILD SUCCESSFUL` under the strict Java 21 `-Xlint:all -Werror` compile/test runner and exactly 41 platform-neutral test classes report PASS.
+- **New regression evidence:** `PlacementJournalCloseFailureTest: PASS` confirms all six injected close actions execute in order after the first `AssertionError`, while the initial Error remains primary and later IOException/RuntimeException are suppressed. Existing `JournalEventExternalCompactorDiskAdmissionTest`, `PlacementJournalCompactionTest`, and the rest of the 41-class suite also report PASS.
+- **Standalone Core overlay compile:** run `47106735766`, job `144254422941`, SUCCESS.
+- **Remaining verification:** full Standalone Core + Terra integration run `47106735814` was still in progress at this checkpoint, compiling Terra, standalone Core, and PNX-Terra adapter. Slice 1.3-W is not yet closed until this integration result is checked.
+- **Status:** BUILD PASSED / TESTS PASSED for platform-neutral overlay suite on exact source commit; full integration pending. Stage 1.3 remains IN PROGRESS.
