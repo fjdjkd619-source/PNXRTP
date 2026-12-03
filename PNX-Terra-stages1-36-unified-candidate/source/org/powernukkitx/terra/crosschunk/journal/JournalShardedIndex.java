@@ -212,9 +212,11 @@ final class JournalShardedIndex implements AutoCloseable {
         CRC32C crc = new CRC32C();
         Path parent = destination.getParent();
         Files.createDirectories(parent);
-        Path temporary = Files.createTempFile(parent, destination.getFileName().toString(), ".tmp");
+        JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserve(parent, newSize);
+        Path temporary = null;
         boolean published = false;
         try {
+            temporary = Files.createTempFile(parent, destination.getFileName().toString(), ".tmp");
             try (FileChannel output = FileChannel.open(temporary,
                     StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING)) {
                 writeChecked(output, crc, header);
@@ -245,7 +247,15 @@ final class JournalShardedIndex implements AutoCloseable {
             totalBytes += newSize - oldSize;
             forceDirectory(parent);
         } finally {
-            if (!published) Files.deleteIfExists(temporary);
+            if (!published && temporary != null) {
+                try {
+                    Files.deleteIfExists(temporary);
+                } catch (IOException | RuntimeException | Error cleanupFailure) {
+                    diskReservation.retain();
+                    throw cleanupFailure;
+                }
+            }
+            diskReservation.close();
         }
     }
 
