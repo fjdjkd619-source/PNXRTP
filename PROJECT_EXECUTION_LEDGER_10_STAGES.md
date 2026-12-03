@@ -522,3 +522,16 @@
 - **Изменённые пути:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md` header; `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0024).
 - **Проверка:** exact text replacement applied; no source changes/tests/server.
 - **Статус:** 1.2 IN PROGRESS — NOT CERTIFIED; 1.3 NOT STARTED.
+
+
+### 2026-12-03 — LOG-0025 — Stage 1.2 resumed: current HEAD/source revalidation and host facts
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** SOURCE-REVALIDATION | HOST-CONSTRAINTS | DOCS.
+- **Проверка перед записью:** active branch `pnx-terra-standalone-integration` находится на HEAD `f101ef9c396f3d995e76374d52e4024a9dfd70ef`. Рабочая ветка подтверждена через GitHub branch API. Защищённые ветки `R16` и `pnx-core-standalone` не изменялись.
+- **Повторно проверенные исходники на текущем HEAD:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalEventExternalCompactor.java` (blob `28469c8ac13b7c0f33bbc07a54d6ec83a7a9b956`), `JournalEventSpool.java` (blob `b6ac039f084c1854dd48a3b23d188b1e9142f780`), `JournalShardedIndex.java` (blob `b3c08541e19036070a79efebf0d217b4097a164a`) и `PlacementJournal.java`.
+- **Подтверждено:** ранее найденные проблемы остаются в текущем source tree: compactor вычисляет encoded length через полную сериализацию в byte array; затем повторно кодирует event для записи; scratch cleanup выполняется последовательными вызовами из finally и может остановиться после первой ошибки удаления. Указанные исходные файлы имеют те же blob SHA, что и в предыдущем source audit; это не новые исправления и не свидетельство их устранения.
+- **Пользовательские сведения о целевом хосте (не считались независимым runtime-измерением):** заявлена Java 25; диск заявлен как 100 GB total и менее 500 MB used. Значения `-Xmx`, `MaxDirectMemorySize`, cgroup/container memory limit не известны. Пользователь сообщил, что не может выполнить диагностические команды; поэтому эти параметры остаются UNKNOWN/BLOCKED, а не предполагаются по выделенному тарифу или объёму диска.
+- **Важная граница:** сведения о диске не подтверждают filesystem mount, реально доступный контейнеру, usable free bytes, quota или свободное место во время compaction. Java 25 не подтверждает фактические JVM flags процесса PNX. Ни один сервер или диагностический процесс не запускался.
+- **Изменённые пути:** `PROJECT_EXECUTION_LEDGER_10_STAGES.md` (LOG-0025).
+- **Проверка:** exact branch HEAD, ledger blob и текущие source blobs прочитаны через GitHub. Производственный код не менялся; тесты, heap/disk profile, fault injection и full integration build не запускались.
+- **Статус:** mini-stage 1.2 IN PROGRESS — NOT CERTIFIED; mini-stage 1.3 NOT STARTED. Следующий безопасный шаг — уточнить и документировать ограничения измерений, продолжить source-level acceptance review без фиктивных значений и не переходить к production fixes до мини-стадии 1.3.
