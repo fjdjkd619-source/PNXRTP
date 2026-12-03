@@ -1246,3 +1246,15 @@
 - **Итог slice 1.3-K:** regression source now protects reservation retention across ordinary close and release after verified cleanup. Status: IMPLEMENTED + SOURCE-VERIFIED; mini-slice CLOSED.
 - **Ограничения:** no test execution, Java compilation, full build, runtime, forced WAL rollback failure, or forced spool deletion failure performed. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED remain unassigned. The test validates process-local accounting transitions, not OS-level disk reservation or cross-process coordination.
 - **Следующий шаг:** begin a new bounded 1.3-L pre-change audit; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0089 — Pre-change audit: maintenance spool writes exceed the reserved disk envelope
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-L).
+- **Тип:** PRE-CHANGE-AUDIT | MAINTENANCE-DISK-ADMISSION | SPOOL-RESERVATION-GAP.
+- **Проверка перед изменением:** active branch `pnx-terra-standalone-integration`, HEAD `132ef02540f8c76747b15eda0093b73d9618a001`. Re-fetched `JournalMaintenanceGate.java`, `JournalEventSpool.java`, `JournalEventExternalCompactor.java`, `JournalEventSpoolDiskAdmissionTest.java`, and `JournalCheckpoint.java` from this branch.
+- **Подтверждённое состояние:** `JournalMaintenanceGate` reserves a fixed 1.5 GiB process-local FileStore envelope. `JournalEventSpool.MAX_SPOOL_BYTES` is 16 GiB. While the current thread owns the maintenance gate, `JournalEventSpool.append` currently skips its exact per-record `JournalDiskBudget.reserve` and skips the immediate flush, relying exclusively on the fixed outer envelope. The external compactor appends to both a deduplicated spool and a result spool while the maintenance gate is held. Thus the spool's permitted logical growth is substantially larger than the fixed reservation; once the operation grows beyond the reserved envelope, the FileStore safety reserve is no longer protected by per-record admission.
+- **Existing regression:** `JournalEventSpoolDiskAdmissionTest.maintenanceAppendUsesOuterReservation` explicitly expects a maintenance append to remain buffered and avoid per-record reservation. That expectation codifies the unsafe bypass and must be replaced.
+- **Ограниченный scope 1.3-L:** make each spool append reserve its exact framed record bytes and flush before releasing that lease regardless of maintenance-gate ownership. Keep the 1.5 GiB maintenance lease as additional headroom for other maintenance artifacts; do not remove or resize it in this slice. Update the maintenance append regression to require on-disk size to equal `bytesWritten()` before append returns. Do not claim this covers external-sort run/merge files; their separate temporary-file admission requires a subsequent audit.
+- **Потенциальная цена:** extra FileStore query/monitor admission and flush per spool event during compaction. Correctness and safety take priority; performance should be measured later, not assumed.
+- **Evidence boundary:** static source audit only. No test/build/runtime or low-disk fault injection executed.
+- **Status:** Stage 1.3 IN PROGRESS; slice 1.3-L pre-change audit recorded, implementation not started.
