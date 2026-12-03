@@ -1882,3 +1882,13 @@
 - **Current source changes after that run:** LOG-0140 adds a stricter spool deletion/reservation invariant and a regression. The cancelled run therefore does not verify the latest source.
 - **Required action:** rerun Core overlay CI and full Standalone Core + Terra integration against current branch ref `pnx-terra-standalone-integration`; only then update acceptance statuses.
 - **Статус:** full integration remains NOT VERIFIED for current branch tip; Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0142 — Current-source Core overlay CI rerun passed; full Terra integration compile still running
+- **Стадия / мини-стадия:** 1 / 1.3 (slice 1.3-X verification checkpoint).
+- **Тип:** CI-RESULT | CORE-BUILD | REGRESSION-SUITE | INTEGRATION-PENDING.
+- **Core rerun:** workflow run `47108287485`, latest job attempt `144262443279`, completed with conclusion `success`. The job log contains the successful completion marker `BUILD SUCCESSFUL` and 42 passing platform-neutral regression groups. The updated `JournalEventSpoolCloseFailureTest: PASS` is present in this run, so the LOG-0140 delete-failure guard is included in the tested source. Other journal and placement regressions, including `PlacementJournalCloseFailureTest: PASS`, also passed.
+- **Integration rerun:** workflow run `47108287534`, latest job attempt `144262480073`, remained `in_progress` at step 13, `Compile Terra, standalone Core and PNX-Terra adapter`, when checked. Steps 1–12 are SUCCESS, including exact baseline/provenance checks, Terra and adapter checkouts, R4 ConfigPack migration, complete bounds catalog generation, and Stage 1–48 application. Steps 14–17 (artifact collection, packaged catalog validation, deployment-layout/world-config validation, and artifact upload) have not yet completed. No integration-build conclusion is available at this checkpoint.
+- **Evidence boundary:** current-source Core overlay compile and 42 regression groups are BUILD PASSED / TESTS PASSED for this CI job. The full Terra/Core/adapter integration and its packaging/deployment validations remain pending. No runtime server verification is claimed.
+- **Next action:** continue polling integration job `144262480073`; if it fails, inspect the compile log, record the diagnosis before any code change, fix only verified defects, and rerun. If it passes, verify steps 14–17 and record their exact outcomes.
+- **Статус:** Core regression verification for the latest spool cleanup change PASSED; slice 1.3-X and Stage 1.3 remain IN PROGRESS pending full integration acceptance.
