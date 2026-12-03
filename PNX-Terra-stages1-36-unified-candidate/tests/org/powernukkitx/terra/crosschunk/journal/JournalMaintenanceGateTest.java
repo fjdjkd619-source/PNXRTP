@@ -22,10 +22,14 @@ public final class JournalMaintenanceGateTest {
         AtomicReference<Throwable> failure = new AtomicReference<>();
         Thread waiter = new Thread(() -> {
             attempting.countDown();
-            try (JournalMaintenanceGate.Lease ignored = JournalMaintenanceGate.acquire()) {
+            JournalMaintenanceGate.Lease lease = null;
+            try {
+                lease = JournalMaintenanceGate.acquire();
                 entered.countDown();
             } catch (Throwable problem) {
                 failure.set(problem);
+            } finally {
+                if (lease != null) lease.close();
             }
         }, "journal-maintenance-waiter");
         waiter.start();
@@ -50,7 +54,8 @@ public final class JournalMaintenanceGateTest {
         Thread waiter = new Thread(() -> {
             attempting.countDown();
             try {
-                JournalMaintenanceGate.acquire().close();
+                JournalMaintenanceGate.Lease lease = JournalMaintenanceGate.acquire();
+                lease.close();
             } catch (IOException expected) {
                 rejected.set(true);
                 interruptedFlag.set(Thread.currentThread().isInterrupted());
