@@ -1,31 +1,46 @@
 package org.powernukkitx.terra.crosschunk.journal;
 
 import java.io.IOException;
-import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.nio.file.FileStore;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 import java.util.stream.Stream;
 
 /**
- * Startup-reconciled, process-wide inventory of committed and crash-left journal files.
+ * Process-wide inventory of every file beneath the single dedicated journal root.
  *
- * This is accounting/diagnostic state, not a configured global quota and not cross-process
- * coordination. FileStore transient reservations remain responsible for concurrent writes.
+ * The root is shared by all worlds/dimensions in this JVM. A second distinct root is rejected:
+ * silently accepting it would make unopened-world inventory incomplete. The inventory is
+ * accounting input for admission, not cross-process coordination.
  */
 final class JournalCommittedDiskUsage {
     private static final Object MONITOR = new Object();
-    private static final Map<Path, Snapshot> JOURNALS = new HashMap<>();
+    private static Path registeredRoot;
+    private static Snapshot rootSnapshot = new Snapshot(0L, Map.of());
 
     private JournalCommittedDiskUsage() { }
+
+    static void registerRoot(Path root) throws IOException {
+        Objects.requireNonNull(root, "root");
+        Path absolute = root.toAbsolutePath().normalize();
+        BasicFileAttributes attributes = Files.readAttributes(
+                absolute, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+        if (attributes.isSymbolicLink() || !attributes.isDirectory())
+            throw new IOException("Journal root must be a real, dedicated directory: " + absolute);
+        Path canonical = absolute.toRealPath();
+        synchronized (MONITOR) {
+            if (registeredRoot != null && !registeredRoot.equals(canonical))
+                throw new IOException("All worlds/dimensions must use one process-wide journal root; registered="
+                        + registeredRoot + ", requested=" + canonical);
+            registeredRoot = canonical;
+        }
+    }
 
     static Snapshot reconcile(Path wal, Path checkpoint, Path marker,
                               Path scratchDirectory, Path indexDirectory) throws IOException {
@@ -34,114 +49,105 @@ final class JournalCommittedDiskUsage {
         Objects.requireNonNull(marker, "marker");
         Objects.requireNonNull(scratchDirectory, "scratchDirectory");
         Objects.requireNonNull(indexDirectory, "indexDirectory");
-
-        Path absoluteWal = wal.toAbsolutePath().normalize();
-        Path parent = absoluteWal.getParent();
+        Path parent = wal.toAbsolutePath().normalize().getParent();
         if (parent == null) throw new IOException("Journal WAL has no parent for disk reconciliation");
-
-        Inventory inventory = new Inventory();
-        inventory.addIfPresent(absoluteWal);
-        inventory.addIfPresent(checkpoint.toAbsolutePath().normalize());
-        inventory.addIfPresent(marker.toAbsolutePath().normalize());
-        inventory.addTree(scratchDirectory.toAbsolutePath().normalize());
-        inventory.addTree(indexDirectory.toAbsolutePath().normalize());
-
-        String walName = absoluteWal.getFileName().toString();
-        String checkpointName = checkpoint.getFileName().toString();
-        String markerName = marker.getFileName().toString();
-        inventory.addSiblings(parent, walName + ".torn-");
-        inventory.addSiblings(parent, checkpointName + ".payload-");
-        inventory.addSiblings(parent, checkpointName + ".tmp-");
-        inventory.addSiblings(parent, markerName + ".tmp-");
-
-        Snapshot snapshot = new Snapshot(inventory.totalBytes, Map.copyOf(inventory.bytesByStore));
-        synchronized (MONITOR) {
-            JOURNALS.put(absoluteWal, snapshot);
+        registerRoot(parent);
+        Path root = root();
+        for (Path owned : new Path[]{checkpoint, marker, scratchDirectory, indexDirectory}) {
+            if (!owned.toAbsolutePath().normalize().startsWith(root))
+                throw new IOException("Journal-owned path escapes the registered root: " + owned);
         }
-        return snapshot;
+        return reconcileRoot();
     }
 
-    /** Sum of the latest reconciled snapshots for all journal identities in this JVM. */
+    /** Reconcile the complete dedicated root, including WALs for worlds not currently open. */
+    static Snapshot reconcileRoot() throws IOException {
+        synchronized (MONITOR) {
+            if (registeredRoot == null)
+                throw new IOException("Journal root has not been registered; global inventory is unavailable");
+            Inventory inventory = new Inventory();
+            inventory.addTree(registeredRoot);
+            rootSnapshot = new Snapshot(inventory.totalBytes, Map.copyOf(inventory.bytesByStore));
+            return rootSnapshot;
+        }
+    }
+
+    /** Reconcile the global root before a committed-byte admission decision. */
+    static Snapshot reconcileForPath(Path path) throws IOException {
+        Objects.requireNonNull(path, "path");
+        Path root = root();
+        Path absolute = path.toAbsolutePath().normalize();
+        if (!absolute.startsWith(root))
+            throw new IOException("Journal write path is outside the registered process-wide root: " + absolute);
+        return reconcileRoot();
+    }
+
+    static Path root() throws IOException {
+        synchronized (MONITOR) {
+            if (registeredRoot == null)
+                throw new IOException("Journal root has not been registered");
+            return registeredRoot;
+        }
+    }
+
     static long processWideBytes() throws IOException {
         synchronized (MONITOR) {
-            long total = 0;
-            try {
-                for (Snapshot snapshot : JOURNALS.values())
-                    total = Math.addExact(total, snapshot.totalBytes());
-            } catch (ArithmeticException overflow) {
-                throw new IOException("Process-wide committed journal byte accounting overflow", overflow);
-            }
-            return total;
+            return rootSnapshot.totalBytes();
+        }
+    }
+
+    static long bytesForStore(FileStore store) throws IOException {
+        Objects.requireNonNull(store, "store");
+        String key = storeKey(store);
+        synchronized (MONITOR) {
+            return rootSnapshot.bytesByStore().getOrDefault(key, 0L);
         }
     }
 
     static Snapshot snapshot(Path wal) {
         synchronized (MONITOR) {
-            return JOURNALS.get(wal.toAbsolutePath().normalize());
+            if (registeredRoot == null) return null;
+            Path absolute = wal.toAbsolutePath().normalize();
+            return absolute.startsWith(registeredRoot) ? rootSnapshot : null;
         }
     }
 
-    record Snapshot(long totalBytes, Map<String, Long> bytesByStore) { }
+    static String storeKey(FileStore store) {
+        return String.valueOf(store.name()) + "|" + String.valueOf(store.type());
+    }
 
-    private record StoreKey(String name, String type) {
-        String displayKey() { return name + "|" + type; }
+    record Snapshot(long totalBytes, Map<String, Long> bytesByStore) {
+        Snapshot {
+            bytesByStore = Map.copyOf(bytesByStore);
+        }
     }
 
     private static final class Inventory {
-        private final Set<Path> seen = new HashSet<>();
         private final Map<String, Long> bytesByStore = new HashMap<>();
         private long totalBytes;
 
-        private void addIfPresent(Path file) throws IOException {
-            if (JournalFileSystem.exists(file, LinkOption.NOFOLLOW_LINKS)) addFile(file);
-        }
-
         private void addTree(Path root) throws IOException {
-            if (!JournalFileSystem.exists(root, LinkOption.NOFOLLOW_LINKS)) return;
+            BasicFileAttributes rootAttributes = attributes(root);
+            if (!rootAttributes.isDirectory())
+                throw new IOException("Journal inventory root is not a directory: " + root);
             try (Stream<Path> paths = Files.walk(root)) {
                 Iterator<Path> iterator = paths.iterator();
                 while (iterator.hasNext()) {
                     Path candidate = iterator.next();
-                    if (candidate.equals(root)) {
-                        BasicFileAttributes attributes = attributes(candidate);
-                        if (!attributes.isDirectory())
-                            throw new IOException("Journal inventory root is not a directory: " + candidate);
-                    } else {
-                        addTreeEntry(candidate);
-                    }
+                    if (candidate.equals(root)) continue;
+                    BasicFileAttributes entry = attributes(candidate);
+                    if (entry.isDirectory()) continue;
+                    if (!entry.isRegularFile())
+                        throw new IOException("Journal inventory contains a non-regular entry: " + candidate);
+                    addRegularFile(candidate, entry);
                 }
             }
-        }
-
-        private void addSiblings(Path parent, String prefix) throws IOException {
-            try (DirectoryStream<Path> paths = Files.newDirectoryStream(parent)) {
-                for (Path candidate : paths) {
-                    if (candidate.getFileName().toString().startsWith(prefix)) addFile(candidate);
-                }
-            }
-        }
-
-        private void addTreeEntry(Path file) throws IOException {
-            BasicFileAttributes attributes = attributes(file);
-            if (attributes.isDirectory()) return;
-            if (!attributes.isRegularFile())
-                throw new IOException("Journal inventory contains a non-regular entry: " + file);
-            addRegularFile(file, attributes);
-        }
-
-        private void addFile(Path file) throws IOException {
-            BasicFileAttributes attributes = attributes(file);
-            if (!attributes.isRegularFile())
-                throw new IOException("Journal inventory contains a non-regular file: " + file);
-            addRegularFile(file, attributes);
         }
 
         private void addRegularFile(Path file, BasicFileAttributes attributes) throws IOException {
-            Path normalized = file.toAbsolutePath().normalize();
-            if (!seen.add(normalized)) return;
             long size = attributes.size();
-            FileStore store = Files.getFileStore(normalized);
-            String key = new StoreKey(String.valueOf(store.name()), String.valueOf(store.type())).displayKey();
+            FileStore store = Files.getFileStore(file);
+            String key = storeKey(store);
             try {
                 totalBytes = Math.addExact(totalBytes, size);
                 bytesByStore.put(key, Math.addExact(bytesByStore.getOrDefault(key, 0L), size));
@@ -156,6 +162,14 @@ final class JournalCommittedDiskUsage {
             if (attributes.isSymbolicLink())
                 throw new IOException("Journal inventory refuses symbolic links: " + path);
             return attributes;
+        }
+    }
+
+    /** Test isolation; production code must never reset a live root inventory. */
+    static void resetForTest() {
+        synchronized (MONITOR) {
+            registeredRoot = null;
+            rootSnapshot = new Snapshot(0L, Map.of());
         }
     }
 }
