@@ -48,7 +48,11 @@ final class JournalMaintenanceGate {
 
     /** Test-only nonblocking lock admission without a filesystem reservation. */
     static Lease tryAcquire() {
-        return tryAcquireInternal(null);
+        try {
+            return tryAcquireInternal(null);
+        } catch (IOException impossible) {
+            throw new IllegalStateException("Unexpected I/O failure for synchronization-only admission", impossible);
+        }
     }
 
     static Lease tryAcquire(Path path) throws IOException {
