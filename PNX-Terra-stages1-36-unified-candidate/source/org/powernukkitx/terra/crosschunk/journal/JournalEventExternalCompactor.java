@@ -109,17 +109,17 @@ final class JournalEventExternalCompactor {
             long recordBytes = encodedLength(retained);
             if (!buffer.isEmpty() && (buffer.size() >= RUN_RECORDS
                     || recordBytes > MAX_RUN_BYTES - bufferedBytes[0])) {
-                flushRun(buffer, directory, runs, order);
+                flushRun(buffer, directory, runs, order, bufferedBytes[0]);
                 bufferedBytes[0] = 0L;
             }
             buffer.add(retained);
             bufferedBytes[0] += recordBytes;
             if (buffer.size() >= RUN_RECORDS || bufferedBytes[0] >= MAX_RUN_BYTES) {
-                flushRun(buffer, directory, runs, order);
+                flushRun(buffer, directory, runs, order, bufferedBytes[0]);
                 bufferedBytes[0] = 0L;
             }
         });
-        if (!buffer.isEmpty()) flushRun(buffer, directory, runs, order);
+        if (!buffer.isEmpty()) flushRun(buffer, directory, runs, order, bufferedBytes[0]);
     }
 
     private static void buildSequenceRuns(JournalEventSpool spool, Path directory,
@@ -130,23 +130,26 @@ final class JournalEventExternalCompactor {
             long recordBytes = encodedLength(event);
             if (!buffer.isEmpty() && (buffer.size() >= RUN_RECORDS
                     || recordBytes > MAX_RUN_BYTES - bufferedBytes[0])) {
-                flushRun(buffer, directory, runs, SEQUENCE_ORDER);
+                flushRun(buffer, directory, runs, SEQUENCE_ORDER, bufferedBytes[0]);
                 bufferedBytes[0] = 0L;
             }
             buffer.add(event);
             bufferedBytes[0] += recordBytes;
             if (buffer.size() >= RUN_RECORDS || bufferedBytes[0] >= MAX_RUN_BYTES) {
-                flushRun(buffer, directory, runs, SEQUENCE_ORDER);
+                flushRun(buffer, directory, runs, SEQUENCE_ORDER, bufferedBytes[0]);
                 bufferedBytes[0] = 0L;
             }
         });
-        if (!buffer.isEmpty()) flushRun(buffer, directory, runs, SEQUENCE_ORDER);
+        if (!buffer.isEmpty()) flushRun(buffer, directory, runs, SEQUENCE_ORDER, bufferedBytes[0]);
     }
 
     private static void flushRun(List<JournalEvent> buffer, Path directory,
-                                 List<Path> runs, Comparator<JournalEvent> order) throws IOException {
+                                 List<Path> runs, Comparator<JournalEvent> order,
+                                 long encodedPayloadBytes) throws IOException {
         buffer.sort(order);
-        long reservationBytes = Math.addExact(MAX_RUN_BYTES,
+        if (encodedPayloadBytes < 0 || encodedPayloadBytes > MAX_RUN_BYTES)
+            throw new IOException("External-sort run payload size is outside its configured bound");
+        long reservationBytes = Math.addExact(encodedPayloadBytes,
                 Math.multiplyExact((long) buffer.size(), Integer.BYTES * 2L));
         JournalDiskBudget.Lease reservation = JournalDiskBudget.reserve(directory, reservationBytes);
         Path run = null;
