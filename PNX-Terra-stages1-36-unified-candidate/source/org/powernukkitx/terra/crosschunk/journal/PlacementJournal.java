@@ -128,6 +128,7 @@ public final class PlacementJournal implements AutoCloseable {
             byte[] payload = encodePlacement(sequence, record);
             ensurePlacementCapacity(record, payload.length);
             ensureEventCapacity();
+            preflightPlacementIndexes(id, payload, record);
             appendFrame(payload); // durable before visible in memory / return
             appendToHistory(new JournalEvent.PlacementCommitted(sequence, record));
             appendToPlacementStore(id, payload);
@@ -159,6 +160,9 @@ public final class PlacementJournal implements AutoCloseable {
             ensureIdentityCapacity(identityBytes);
             ensureEventCapacity();
             long sequence = nextSequence;
+            placementStore.preflightBatch(List.of(new JournalShardedIndex.Mutation(
+                    "started-anchors", anchorIndexKey(id),
+                    ByteBuffer.allocate(Long.BYTES).putLong(sequence).array(), false)));
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (DataOutputStream out = new DataOutputStream(bytes)) {
                 out.writeByte(VERSION); out.writeByte(ANCHOR_STARTED); out.writeLong(sequence);
@@ -199,6 +203,10 @@ public final class PlacementJournal implements AutoCloseable {
             if (newIdentity) ensureIdentityCapacity(identityBytes);
             ensureEventCapacity();
             long sequence = nextSequence;
+            byte[] appliedState = ByteBuffer.allocate(64 + Long.BYTES)
+                    .put(digest.getBytes(StandardCharsets.US_ASCII)).putLong(sequence).array();
+            placementStore.preflightBatch(List.of(new JournalShardedIndex.Mutation(
+                    "applied-chunks", chunkIndexKey(id), appliedState, false)));
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (DataOutputStream out = new DataOutputStream(bytes)) {
                 out.writeByte(VERSION); out.writeByte(CHUNK_APPLIED); out.writeLong(sequence);
@@ -271,6 +279,14 @@ public final class PlacementJournal implements AutoCloseable {
                 throw capacityExceeded("completed-anchor index", completedAnchorCount, MAX_RETAINED_ANCHORS);
             ensureEventCapacity();
             long sequence = nextSequence;
+            List<JournalShardedIndex.Mutation> mutations = new ArrayList<>(newIdentity ? 2 : 1);
+            if (newIdentity) mutations.add(new JournalShardedIndex.Mutation(
+                    "started-anchors", anchorIndexKey(id),
+                    ByteBuffer.allocate(Long.BYTES).putLong(sequence).array(), false));
+            mutations.add(new JournalShardedIndex.Mutation(
+                    "completed-anchors", anchorIndexKey(id),
+                    ByteBuffer.allocate(Long.BYTES).putLong(sequence).array(), false));
+            placementStore.preflightBatch(mutations);
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (DataOutputStream out = new DataOutputStream(bytes)) {
                 out.writeByte(VERSION); out.writeByte(ANCHOR_COMPLETE); out.writeLong(sequence);
@@ -454,6 +470,27 @@ public final class PlacementJournal implements AutoCloseable {
             throw new IOException("Disk-backed placement index identity mismatch: " + placementId);
         }
         return committed.record();
+    }
+
+    private void preflightPlacementIndexes(String placementId, byte[] encoded,
+                                           PlacementRecord record) throws IOException {
+        List<JournalShardedIndex.Mutation> mutations = new ArrayList<>();
+        mutations.add(new JournalShardedIndex.Mutation("placements", placementId, encoded, false));
+        for (EntitySpawnIntent spawn : record.entitySpawns()) {
+            String ownerKey = spawn.stableUuid().toString();
+            if (readEntitySpawnOwner(spawn.stableUuid()) == null) {
+                mutations.add(new JournalShardedIndex.Mutation("entity-owners", ownerKey,
+                        placementId.getBytes(StandardCharsets.UTF_8), true));
+            }
+        }
+        for (ChunkPos target : record.targetChunks()) {
+            Set<String> ids = readTargetPlacementIds(target);
+            if (ids.add(placementId)) {
+                mutations.add(new JournalShardedIndex.Mutation("targets", targetIndexKey(target),
+                        encodeTargetPlacementIds(ids), false));
+            }
+        }
+        placementStore.preflightBatch(mutations);
     }
 
     private void appendToPlacementStore(String placementId, byte[] encoded) throws IOException {
