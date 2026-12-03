@@ -218,6 +218,16 @@
 - **Оставшиеся риски:** quota пока process-local и относится только к одному index root; она не учитывает одновременно temp-файлы WAL/checkpoint/compaction и другие миры. Проверка основана на snapshot `totalBytes`, который обновляется под локальным lock.
 - **Статус:** source fix IMPLEMENTED; regression test ещё не добавлен/не выполнен; slice 1.3-B IN PROGRESS.
  
+### 2026-12-03 — LOG-0057 — Replacement peak quota regression coverage and slice 1.3-B close
+- **Стадия / мини-стадия:** 1 / 1.3 (slice 1.3-B).
+- **Тип:** REGRESSION-SOURCE | POST-CHANGE-VERIFICATION | MINI-SLICE-CLOSE.
+- **Pre-change record:** LOG-0055; correction to audit documented in LOG-0055 itself before implementation. Source fix recorded in LOG-0056.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndexTest.java`.
+- **Добавленный regression case:** искусственно устанавливает учётный totalBytes на 320 MiB при наличии существующего shard, затем пытается заменить shard; операция обязана завершиться IOException до создания temp-файла, исходный shard и его байты должны остаться неизменными, временные файлы не должны остаться. Это изолированная проверка ветки admission, а не физическое заполнение диска.
+- **Проверка после изменения:** branch HEAD `fd2c98d78f7f35647088852e3d9e3fb6dd75a3cf`; source и test refetched. Подтверждены: full temp-size входит в quota check; startup constructor уже fail-closed при over-quota root; regression method вызывается из test runner; проверяются сохранность исходных байтов и отсутствие temp residue. Source blob `064a5f628ec81850bc5465e81860458602e66edc`; test blob `779483d75475fdadc9f380571305ac71b42dd447`.
+- **Результат:** slice 1.3-B закрыт на уровне IMPLEMENTED + source-refetch verification. Вместе с 1.3-A это завершает локальное усиление bounded shard publication: streamed writes, pre-serialization bound, exact shard limit, per-root 320 MiB final/peak admission, startup fail-closed, cleanup regression coverage.
+- **Не выполнено:** тесты не запускались, сборка не выполнялась; TESTS PASSED / BUILD PASSED не заявляются. Не выполнены global FileStore budget, cross-world reservation, scratch/maintenance gate и weighted heap admission. Mini-stage 1.3 остаётся IN PROGRESS.
+ 
 ### 2026-12-03 — LOG-0052 — Stage 1.3 stabilization start (pre-change record)
 - **Стадия / мини-стадия:** 1 / 1.3.
 - **Тип:** PRE-CHANGE-AUDIT | SOURCE-BASELINE | STABILIZATION-PLAN.
