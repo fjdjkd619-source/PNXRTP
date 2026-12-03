@@ -769,3 +769,12 @@
 - **Ограничения:** direct WAL byte ceiling и physical free-space reservation отсутствуют в проверенном append path; compaction peak aggregate не зарезервирован глобально; несколько миров не координируют общий FileStore; runtime/fault-injection and tests not run. Не менять production code в рамках этого audit pass.
 - **Итог:** source audit завершён и внесён в Section 37. Этот вывод исключает формулировку «WAL бесконечно растёт по числу событий» для штатного append API, но не закрывает проблему global disk admission и scratch peak.
 - **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED. BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED не присваивать.
+
+
+### 2026-12-03 — LOG-0046 — WAL byte-accounting and compaction publication audit (pre-change record)
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** PRE-CHANGE-AUDIT | BYTE-ACCOUNTING | PUBLICATION-PEAK.
+- **Проверка:** active branch `pnx-terra-standalone-integration`, HEAD `7f2240cf912fd24181a85dcdea3b94cca3c6701c`; текущие report и ledger SHA сверены. Source inventory подтвердил journal classes и PNX-specific adapters/tests.
+- **План:** проследить точные байты WAL frame/header/CRC, spool framing, checkpoint и marker публикацию, WAL rotation/truncation, оценить какие одновременно существующие файлы учитываются и какие лимиты отсутствуют; отдельно проверить влияние сбоя публикации/удаления на повторный расход.
+- **Ограничение:** аудит и документация; не менять production sources и конфигурацию, не запускать сборки/тесты/сервер.
+- **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED.
