@@ -664,3 +664,17 @@
 - **Границы проверки:** статический анализ исходников и чтение тестов; тесты не запускались. Не выполнялись restart/crash simulation, filesystem permission/deletion failure injection, heap profiling и runtime проверки.
 - **Изменённый путь на этом шаге:** только ledger, предварительная запись до изменения аналитического отчёта.
 - **Статус:** предварительный audit finding; Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED.
+
+
+### 2026-12-03 — LOG-0037 — Startup recovery audit documented and mini-pass closed
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** SOURCE-AUDIT | RECOVERY-ORDER | CLEANUP-RETRY | POST-CHANGE-VERIFICATION | MINI-PASS-CLOSE.
+- **Проверка до изменения:** active branch `pnx-terra-standalone-integration`; HEAD перед обновлением отчёта `8f9a3c21986aee57ea8d89900aaf9128a39e6843`. Предварительные выводы и blob SHA исходников зафиксированы в LOG-0036.
+- **Подтверждённый recovery order:** после получения exclusive WAL lock `PlacementJournal` очищает весь journal scratch, очищает derived index directory, создаёт новый index/history spool, валидирует/replays checkpoint, проверяет compaction marker/checkpoint watermark и затем replay WAL. WAL/checkpoint/marker не удаляются обычной очисткой scratch. Marker без checkpoint или с несовпадающим watermark приводит к fail-closed.
+- **Подтверждённые cleanup/lifecycle выводы:** cleanup директорий fail-fast: ошибка удаления останавливает startup; следующая попытка open может повторить cleanup, но persistent cleanup-debt registry/global reservation accounting не обнаружены. В обычном PlacementJournal index root предварительно полностью очищается, поэтому собственный stale .tmp scan JournalShardedIndex — отдельная защита при самостоятельном использовании. Runtime close ждёт drain максимум 60 секунд; timeout/interruption оставляет journal/WAL lock открытым и hook зарегистрированным для retry. Это fail-closed ownership, а не disk quota/cleanup accounting.
+- **Изменённый путь:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md`, добавлен Section 33: порядок startup recovery, частичный cleanup failure, lifecycle retry, тестовые границы и требования к global policy.
+- **Проверка после изменения:** report повторно загружен из GitHub; подтверждены Section 33 и его recovery/cleanup выводы. Report blob SHA `3129e43eed2613b42a31fb98285c7fb8423387fb`; report commit `67f731a5849140e82dd906a5af5e06e0e4dc465b`.
+- **Что изменялось:** только аналитический report и ledger. Production sources, конфигурация, workflows и tests не изменялись. Тесты, сборка, runtime, restart simulation, deletion/disk-full fault injection и profiling не выполнялись.
+- **Итог мини-прохода:** startup recovery/stale artifact lifecycle source audit завершён и задокументирован. LOG-0036 записан до изменения отчёта; LOG-0037 закрывает мини-проход. Это НЕ означает завершение всей мини-стадии 1.2.
+- **Оставшиеся блокеры 1.2:** глобальный multi-world/file-store admission и persistent cleanup-debt accounting не реализованы/не доказаны; JVM heap/direct/native и container limits неизвестны; filesystem quota/usable free space не измерены; отсутствуют deterministic partial-delete/disk-full/multi-world fault tests; WAL test runner и полный integration build не выполнены на этом HEAD; реальные disk/heap peaks не измерены.
+- **Статус:** Stage 1.2 IN PROGRESS — NOT CERTIFIED; Stage 1.3 NOT STARTED. Не присваивать BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
