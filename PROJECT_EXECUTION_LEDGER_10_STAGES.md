@@ -1858,3 +1858,17 @@
 - **CI baseline:** LOG-0138 records run `47108287485` SUCCESS with 42 strict platform-neutral test suites and run `47108287504` SUCCESS for standalone Core overlay compile. Full Terra/adapter integration run `47108287534` was still running at its compile step when last checked.
 - **Risk boundary:** source-audit finding only at this checkpoint; no code or test changed in this record. No disk-full or deployed-host runtime claim.
 - **Статус:** pre-change audit recorded; correction not yet implemented. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-03 — LOG-0140 — Spool reservation release now requires successful deleteIfExists completion
+- **Стадия / мини-стадия:** 1 / 1.3 (follow-on lifecycle hardening within slice 1.3-X).
+- **Тип:** SOURCE-FIX | REGRESSION-TEST | POST-CHANGE-SOURCE-VERIFICATION.
+- **Pre-change audit:** LOG-0139.
+- **Changed production path:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java`.
+- **Production correction:** added package-private `deleteScratchFile(Path)`, which returns success only after `Files.deleteIfExists(path)` completes normally. `close()` now marks deletion verified only after that method returns. Removed the follow-up `Files.exists(path)` probe, whose false result can mean either absence or inability to determine existence. If deletion throws, the cleanup runner still attempts later actions, but the deletion flag remains false and the retained disk reservation is not released.
+- **Changed regression path:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalEventSpoolCloseFailureTest.java`.
+- **Regression extension:** added a deterministic non-empty-directory deletion failure. The test verifies the IOException propagates through the action aggregator, cleanup continues, deletion is not marked verified, and reservation release is skipped. Existing unchecked output-close continuation test remains.
+- **Commits:** production `8882e45ad4065fb5db8fe38d3f86f64a7d00d011`; regression `f813efc497831367e64e717648bb2a5861c2c41b`. Re-fetched blobs: production `d1bf02b83aede643e158a752d2e9806d239a9ae7`; test `3a67cfc73ad099e4c8c80edb6afc34e3ea62b2fb`.
+- **Post-change source verification:** confirmed production uses `deleted[0] = deleteScratchFile(path)`, helper only returns after normal `deleteIfExists`, and the unsafe `Files.exists(path)` post-check is absent. Confirmed the new failure-path regression is called from test `main()` and checks that the reservation is not released.
+- **Verification boundary:** implementation and test source are re-fetched and source-verified. CI has not yet run on these commits; no BUILD PASSED / TESTS PASSED claim for this change.
+- **Статус:** correction and regression IMPLEMENTED + SOURCE-VERIFIED; slice 1.3-X remains IN PROGRESS pending CI and full integration.
