@@ -1163,3 +1163,36 @@ A safe policy must bound concurrent *operations*, not only per-file sizes. At mi
 The source audit establishes allocation paths and configured encoded limits, but it does not produce a trustworthy numeric heap ceiling. In particular, object-graph amplification, JVM implementation overhead, GC timing, concurrent world count, `-Xmx`, direct-memory limit, and cgroup/container memory limit remain unmeasured. No numeric global memory reservation is certified by this section.
 
 **Evidence:** static inspection at branch HEAD `9226642ec356c917798e8161175cf5a47e3ec127`: `JournalCheckpoint.java` blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101` (Snapshot decode/copy, streaming `readEach`, checkpoint limits); `JournalEventSpool.java` blob `b6ac039f084c1854dd48a3b23d188b1e9142f780` (append/forEach buffer lifecycle); `JournalShardedIndex.java` blob `b3c08541e19036070a79efebf0d217b4097a164a` (80 MiB shard read and full-shard publication); `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d` (WAL frame replay and streaming checkpoint recovery). No production source, tests, configuration, or workflow was changed. No build, test, runtime, fault injection, or heap/native profiling was performed.
+
+
+## 35. Filesystem identity and global disk-admission audit
+
+### 35.1 Journal ownership and path identity
+
+The runtime entry point receives a caller-supplied directory and derives one WAL filename from a SHA-256 hash of world name, seed, and dimension. It then constructs a new `PlacementJournal` for that path. The runtime keeps per-world state, but the inspected open path does not acquire or consult a process-wide disk-capacity coordinator, filesystem registry, or reservation service. Distinct worlds therefore have distinct journal/index/scratch roots and can independently pass their local checks while consuming the same underlying filesystem.
+
+`PlacementJournal` derives checkpoint, compaction marker, scratch, and index paths as siblings of the WAL path. It creates the parent directory using an absolute parent path, but the WAL path itself is not canonicalized with `toRealPath()` and no filesystem identity is captured. `JournalShardedIndex` separately converts its root to absolute normalized form, but lexical normalization is not physical filesystem identity: aliases through symlinks, bind mounts, or alternate mount paths are not reconciled by this code. No hard-link/symlink policy or same-FileStore aggregation is present in the inspected journal/index path.
+
+### 35.2 Existing quotas are local, not global
+
+The sharded index enforces a 64 GiB `MAX_TOTAL_BYTES` for one index root. Startup removes recognized abandoned temporary shard files and then measures regular-file sizes under that root. Updates compare the new shard size delta against the instance's cached `totalBytes`. This is a useful per-root accounting guard, but it does not reserve free space on the physical FileStore, include WAL/checkpoint/scratch files from sibling worlds, or atomically coordinate independent index instances. A concurrent set of worlds can each remain below 64 GiB while their aggregate exceeds the actual storage budget. The instance counter also does not model unrelated filesystem consumers or external quota changes.
+
+The WAL path itself has no aggregate on-disk byte ceiling in the inspected constructor/replay/append path. Retained event and identity caps bound logical counts and selected payload categories, but are not a global byte quota for WAL, checkpoint, compaction runs, history spool, torn-tail evidence, or scratch. The compactor creates identity runs, intermediate merge runs, a deduplicated spool, sequence runs, and output spool under the per-journal scratch area; no aggregate scratch-byte reservation is acquired before these files are created. A per-file/event encoding limit is not a bound on total temporary disk consumption.
+
+### 35.3 No FileStore/free-space admission found
+
+The inspected WAL runtime, journal, sharded index, compactor, checkpoint, and marker sources do not call `Files.getFileStore()`, `FileStore.getUsableSpace()`, `getTotalSpace()`, or `getUnallocatedSpace()`. They do not detect filesystem quota limits, reserve a safety margin, identify mount aliases, or maintain a global ledger of committed bytes plus in-flight temporary reservations. Atomic temp-file publication and fail-closed error handling protect integrity, but they do not prevent an operation from exhausting the filesystem before publication or cleanup completes.
+
+Consequently, a fixed numeric global journal ceiling cannot be derived from the current source constants. The index's 64 GiB per-root cap is not a safe process-wide or disk-wide allowance. The earlier proposed reserve/ceiling formula remains provisional until actual target FileStore identity, quota behavior, usable capacity, non-journal consumption, and concurrent operation peaks are measured.
+
+### 35.4 Required design gates before certification
+
+A future global disk policy must:
+- key reservations by physical storage identity, not only normalized path strings; resolve or explicitly reject symlink/mount aliases and define behavior for multiple FileStores;
+- detect and account for filesystem/container quotas in addition to nominal FileStore capacity, failing closed when the effective limit cannot be established;
+- atomically reserve peak bytes before WAL append batches, checkpoint publication, compaction, shard replacement, torn-tail preservation, and cleanup/recovery work;
+- aggregate committed journal/index/checkpoint bytes, current scratch reservations, old-destination overlap, and cleanup-debt/leaked artifacts across all worlds sharing that storage;
+- release reservations only after successful publication/deletion and reconcile them from disk on startup;
+- enforce per-world and process-wide limits, with deterministic concurrent-world, disk-full, partial-delete, alias-path, and quota-change fault tests.
+
+**Evidence:** static source inspection at branch HEAD `48b91b1408dc0bf2428d172870cc2a6c180c8b79`: `PnxGenerationJournalRuntime.java` blob `15070c978e087cfbd54812c9fce787f1cf1c6daf` (caller-supplied directory and per-world WAL derivation); `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d` (sibling paths, cleanup, checkpoint/recovery/compaction); `JournalShardedIndex.java` blob `b3c08541e19036070a79efebf0d217b4097a164a` (64 GiB per-root measurement and cached delta accounting); `JournalEventExternalCompactor.java` blob `28469c8ac13b7c0f33bbc07a54d6ec83a7a9b956` (multi-file scratch run lifecycle). The conclusions are limited to these inspected paths and do not claim a repository-wide absence outside the audited journal subsystem. No production source, tests, configuration, or workflow was changed; no build, test, runtime, fault injection, or filesystem quota measurement was performed.
