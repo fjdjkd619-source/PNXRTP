@@ -1017,3 +1017,14 @@
 - **Lock/failure constraints:** acquire disk reservation before creating temp files or writing WAL bytes; release only after successful commit or verified cleanup; release gate and reservation on all exception paths; never downgrade to a local per-root quota when FileStore inspection fails.
 - **Evidence boundary:** source inspection only. No tests/build/server/runtime/disk-full fault injection executed. Do not assign BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED.
 - **Status:** Stage 1.3 IN PROGRESS; slice 1.3-F pre-change audit recorded, implementation not started.
+
+### 2026-12-03 — LOG-0069 — FileStore-aware transient disk reservation primitive added
+- **Стадия / мини-стадия:** 1 / 1.3 (stabilization slice 1.3-F).
+- **Тип:** SOURCE-FIX | FILESTORE-RESERVATION-PRIMITIVE | POST-CHANGE-VERIFICATION.
+- **Pre-change record:** LOG-0068. Source commit based on HEAD `2200cfad1350eef523339b95281087cb1efbe493`.
+- **Изменённый путь:** `PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalDiskBudget.java` (new).
+- **Изменения:** added a process-local synchronized reservation map keyed by conservative `FileStore.name/type`; resolves the nearest existing path before querying the store; reads total and usable bytes; applies `R = max(2 GiB, 20% × capacity)`; uses overflow-safe admission against current usable bytes minus safety reserve and all active reservations; returns an idempotent lease. A failed-cleanup path can retain its reservation for the rest of the JVM rather than releasing capacity optimistically.
+- **Post-change verification:** active branch HEAD `8fbaf171c3923578b7ab475662d8e2f28ec02e62`; new source refetched, blob SHA `cf2d1efbe4374c2b5a097c041f9ca6cc4c0a42af`. Verified FileStore lookup, usable-space check, safety reserve, synchronized aggregate reservations, overflow handling and retain-on-cleanup-failure behavior. Source commit: `8fbaf171c3923578b7ab475662d8e2f28ec02e62`.
+- **Boundary:** this primitive is not yet wired to WAL, shard temp or maintenance paths. It is process-local, not cross-process; key collisions between distinct stores with the same name/type conservatively share a bucket; it does not track committed journal ceiling J or startup reconciliation.
+- **Validation:** source refetch only; no tests/build/server/runtime/disk-full fault injection executed.
+- **Status:** slice 1.3-F IN PROGRESS; primitive IMPLEMENTED + SOURCE-VERIFIED, integration pending.
