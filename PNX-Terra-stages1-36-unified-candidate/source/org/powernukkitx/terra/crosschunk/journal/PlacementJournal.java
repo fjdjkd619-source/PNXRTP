@@ -99,16 +99,46 @@ public final class PlacementJournal implements AutoCloseable {
             recover();
             channel.position(channel.size());
             reconcileCommittedDiskUsage();
-        } catch (IOException | RuntimeException failure) {
+        } catch (IOException | RuntimeException | Error failure) {
             if (maintenanceLease != null) maintenanceLease.retainDiskReservation();
-            if (history != null) {
-                try { history.close(); } catch (IOException cleanup) { failure.addSuppressed(cleanup); }
-            }
-            if (placementStore != null) placementStore.close();
-            try { processLock.release(); } finally { channel.close(); }
+            cleanupFailedOpen(failure, history, placementStore, processLock, channel);
             throw failure;
         } finally {
             if (maintenanceLease != null) maintenanceLease.close();
+        }
+    }
+
+    /** Best-effort failed-construction cleanup; every resource is attempted independently. */
+    static void cleanupFailedOpen(Throwable primaryFailure, JournalEventSpool history,
+                                  JournalShardedIndex placementStore,
+                                  java.nio.channels.FileLock processLock, FileChannel channel) {
+        if (history != null) {
+            try {
+                history.close();
+            } catch (IOException | RuntimeException | Error cleanupFailure) {
+                primaryFailure.addSuppressed(cleanupFailure);
+            }
+        }
+        if (placementStore != null) {
+            try {
+                placementStore.close();
+            } catch (RuntimeException | Error cleanupFailure) {
+                primaryFailure.addSuppressed(cleanupFailure);
+            }
+        }
+        if (processLock != null) {
+            try {
+                processLock.release();
+            } catch (IOException | RuntimeException | Error cleanupFailure) {
+                primaryFailure.addSuppressed(cleanupFailure);
+            }
+        }
+        if (channel != null) {
+            try {
+                channel.close();
+            } catch (IOException | RuntimeException | Error cleanupFailure) {
+                primaryFailure.addSuppressed(cleanupFailure);
+            }
         }
     }
 
