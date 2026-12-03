@@ -21,6 +21,7 @@ public final class PlacementJournalCompactionTest {
     }
 
     private static void removesAbandonedCompactionScratchOnOpen() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-compaction-scratch-recovery");
         Path wal = directory.resolve("world.wal");
         Path scratch = directory.resolve("world.wal.scratch");
@@ -42,6 +43,7 @@ public final class PlacementJournalCompactionTest {
     }
 
     private static void externalCompactorBoundsMergeFanInAndCleansIntermediateRuns() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-external-compactor-bounded-merge");
         Path scratch = directory.resolve("scratch");
         Path output = directory.resolve("compacted.spool");
@@ -71,6 +73,7 @@ public final class PlacementJournalCompactionTest {
     }
 
     private static void compactsWalAndReplaysNewerEvents() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-compaction");
         Path wal = directory.resolve("world.wal");
         Path checkpoint = directory.resolve("world.wal.checkpoint");
@@ -94,6 +97,7 @@ public final class PlacementJournalCompactionTest {
 
 
     private static void rebuildsDiskBackedPlacementRecordsFromWal() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-placement-shard-rebuild");
         Path wal = directory.resolve("world.wal");
         Path indexRoot = directory.resolve("world.wal.indexes");
@@ -138,6 +142,7 @@ public final class PlacementJournalCompactionTest {
     }
 
     private static void poisonsAfterDurableWalIndexPublishFailureAndRebuildsOnReopen() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-durable-wal-index-publish-failure");
         Path wal = directory.resolve("world.wal");
         Path indexRoot = directory.resolve("world.wal.indexes");
@@ -177,6 +182,7 @@ public final class PlacementJournalCompactionTest {
 
     @SuppressWarnings("unchecked")
     private static void rebuildsDiskBackedAnchorIndexesFromWal() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-anchor-shard-rebuild");
         Path wal = directory.resolve("world.wal");
         Path indexRoot = directory.resolve("world.wal.indexes");
@@ -215,6 +221,7 @@ public final class PlacementJournalCompactionTest {
     }
 
     private static void rebuildsDiskBackedAppliedChunkIndexesFromWal() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-applied-chunk-shard-rebuild");
         Path wal = directory.resolve("world.wal");
         Path indexRoot = directory.resolve("world.wal.indexes");
@@ -243,6 +250,7 @@ public final class PlacementJournalCompactionTest {
     }
 
     private static void compactionCheckpointsCompactedHistoryBeforePostCheckpointAppend() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-compaction-event-cap");
         Path wal = directory.resolve("world.wal");
         int maximumEvents;
@@ -280,6 +288,7 @@ public final class PlacementJournalCompactionTest {
     }
 
     private static void finishesCompactionInterruptedAfterMarkerPublication() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-compaction-crash");
         Path wal = directory.resolve("world.wal");
         Path checkpoint = directory.resolve("world.wal.checkpoint");
@@ -301,6 +310,7 @@ public final class PlacementJournalCompactionTest {
     }
 
     private static void poisonsAfterCompactionRotationError() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-compaction-rotation-error");
         Path wal = directory.resolve("world.wal");
         try (PlacementJournal journal = new PlacementJournal(wal)) {
@@ -325,6 +335,7 @@ public final class PlacementJournalCompactionTest {
     }
 
     private static void replaysEventsAppendedAfterStandaloneCheckpoint() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-checkpoint-tail");
         Path wal = directory.resolve("world.wal");
         Path checkpoint = directory.resolve("world.wal.checkpoint");
@@ -343,6 +354,7 @@ public final class PlacementJournalCompactionTest {
     }
 
     private static void rejectsCorruptCompactionMarkerWithoutTruncatingWal() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-compaction-corrupt-marker");
         Path wal = directory.resolve("world.wal");
         Path checkpoint = directory.resolve("world.wal.checkpoint");
