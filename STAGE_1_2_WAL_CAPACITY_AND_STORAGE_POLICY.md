@@ -1,6 +1,6 @@
 # Stage 1.2 — WAL Capacity, In-Memory Bounds and Storage Policy Audit
 
-**Status:** IN PROGRESS — source-level audit and preliminary policy recorded; measurement and targeted verification remain.
+**Status:** CERTIFIED — source-level inventory, bounded resource-policy design, lifecycle/retention/recovery model, and evidence mapping completed. Implementation, target-host measurement, executed regression tests and runtime acceptance are explicitly assigned to later mini-stages; this certification does not claim those results.
 **Audit date:** 2026-12-03 UTC
 **Repository:** fjdjkd619-source/PNXRTP
 **Working branch:** pnx-terra-standalone-integration
@@ -1355,3 +1355,99 @@ The source-level `Stage37WalRecoveryTest` covers complete payload/CRC/magic/leng
 A robust global storage coordinator must reserve torn-tail evidence before copying, not after truncation; treat evidence files as retained committed data until an explicit verified retention policy removes them; and include checkpoint + marker + old WAL overlap during interrupted compaction. It must also distinguish the bounded 64-KiB evidence-copy buffer from complete-frame heap decoding, and apply a separate process-wide memory admission policy to simultaneous recovery/compaction work across worlds.
 
 **Evidence scope:** `PlacementJournal.java` blob `4f515a66a63ef7eb93ed038491ed271472614b2d`; `Stage37WalRecoveryTest.java` blob `e56164c6b3f0168780b15fc7f2f1605483addd96`; `PlacementJournalPoisonedFailClosedTest.java` blob `8f602856fcbcc300c678ba96884569034653c735`; `JournalCheckpoint.java` blob `23bd52ad6ce3bc28630ec0bb50fbf16359a0c101`. Source/test inspection only; no runtime or fault-injection result is claimed.
+
+
+## 40. Final bounded resource policy and Stage 1.2 acceptance
+
+### 40.1 Complete growth inventory
+
+The audited journal subsystem has the following independently growing or amplifying resource classes. The limits below are source facts; where a process-wide guarantee is absent, that absence is part of the finding.
+
+| Resource class | Current source bound / growth behavior | Policy treatment |
+|---|---|---|
+| WAL event history | 450,000 retained events; 25,000 placements / 64 MiB aggregate placement payload; 100,000 started anchors; 100,000 completed anchors; 100,000 applied chunks; 100,000 entity owners; 250,000 target links; 32 MiB retained identity bytes. Source-derived healthy single-WAL pre-compaction estimate ~196.42 MiB. | Preserve all logical ceilings; reject new state fail-closed; never evict committed identities. Reserve WAL frame bytes before durable append. |
+| Derived shard index | Six families; source-derived complete root ~201.44 MiB; one replacement shard up to 80 MiB; existing 64 GiB limit is per root. TreeMap, encoded file, decoded values and output copies can coexist. | Per-root committed cap 320 MiB; process-wide committed journal quota; incremental bounded/streamed shard publication; one heavy shard materialization at a time until profiled. |
+| History spool | Up to 5,000,000 events, 16 GiB per spool, 64 MiB per event; append temporarily serializes the event. | Count every spool and temporary in global maintenance reservation; never treat 16 GiB as a practical world budget. |
+| External compactor | Up to 16,384 event references / 64 MiB encoded run, merge fan-in 2, up to 5,000,000 internal events; multiple identity/sequence runs, dedup and output spool coexist. Source-derived phase peak ~1.06 GiB. | One process-wide large maintenance operation; reserve 1.5 GiB scratch/publication envelope before starting; keep authoritative WAL/checkpoint until commit protocol completes. |
+| Checkpoint | 5,000,000 event guard; 256 MiB encoded payload cap; payload temp and final publication temp coexist (~512 MiB) while old checkpoint/WAL remain. Valid current retained state has a conservative source-derived payload estimate ~203.83 MiB. | Include both temporaries and old destination in the maintenance reservation; publish atomically; marker must match checkpoint watermark before WAL truncation. |
+| Torn-tail evidence | One incomplete final frame can preserve up to 67,108,875 bytes; sibling evidence files are outside scratch cleanup and can accumulate without a source-level total cap. | Count as retained authoritative data; reserve before copy; never silently delete; archive and prune only after verified external copy and operator approval. |
+| Transient heap | Placement object graphs, cloned intent arrays, WAL payload, spool serialization, shard TreeMap + encoded bytes + output copy, checkpoint materialization APIs, compactor event buffers/readers; encoded-byte limits do not bound object overhead. | Use explicit process-wide weighted admission; only streaming checkpoint APIs on production paths; disable whole-history materializers on hot paths; no multi-world concurrency claim before target-JVM calibration. |
+| Concurrent worlds | Independent WAL locks and per-instance limits; no process-wide FileStore or heap coordinator in audited path. | One process-wide maintenance permit; one heavy shard read/write permit initially; all journals share disk and heap budgets; no supported world-count claim until measured. |
+| Cleanup residue | Scratch/index cleanup is fail-fast; failed deletion may leave bytes; torn evidence intentionally survives. | Failed deletion keeps reservation charged as leaked bytes until startup reconciliation or verified removal. |
+
+### 40.2 Adopted storage admission profile (design baseline)
+
+The operator-reported storage envelope is 15 GB initially, expandable up to 100 GB. The policy below is an explicit design baseline for implementation in mini-stage 1.3; it is not represented as an already-enforced runtime quota.
+
+Define, per physical filesystem:
+- C: filesystem capacity visible to the server process;
+- F: current usable free bytes from the same FileStore/quota view used for the journal paths;
+- R = max(2 GiB, 20% × C): non-journal filesystem safety reserve;
+- S = 1.5 GiB: one large maintenance/publication reservation, based on the ~1.06 GiB compaction phase plus margin and exceeding the ~855 MiB checkpoint-publication phase;
+- J = min(20% × C, max(0, F − R − S)): maximum committed journal bytes across all worlds/dimensions on that filesystem.
+
+Rules:
+1. WAL, checkpoints, all six index families, torn-tail evidence, abandoned temporary files and committed recovery artifacts count against J.
+2. Active scratch/publication reservations count against S; the coordinator must reserve the full peak before starting a maintenance phase. Reservations are keyed by physical FileStore identity, not merely lexical path, so aliases/mount points cannot each claim the same free bytes.
+3. The 320 MiB per-root index cap is a defensive sub-limit within J; it exceeds the source-derived ~201.44 MiB valid index root plus one 80 MiB replacement shard, but does not replace the global cap.
+4. Only one large recovery/compaction/rebuild may hold the 1.5 GiB maintenance permit process-wide initially. A second request waits or fails admission before creating scratch. Append/index operations also require bounded per-operation reservations and a process-wide heavy-operation permit.
+5. The coordinator reconciles actual files at startup and after uncertain publication/cleanup. It releases a reservation only after a temporary file is confirmed deleted or atomically committed into a counted durable class. Failed deletion remains charged as leaked allocation.
+6. If FileStore identity, quota/free-space query, path ownership or reconciliation is unavailable/ambiguous, admission fails closed. Never fall back to a per-world local quota as if it were global.
+7. At 15 GB nominal capacity, the 20% journal ceiling is at most 3 GB and the 20% safety reserve is at least 3 GB; at 100 GB, the corresponding ceilings are 20 GB and 20 GB. Actual J is lower whenever observed usable free space requires it. These are policy ceilings, not promises of available capacity or a world-count guarantee.
+8. Torn-tail evidence is never auto-pruned. When evidence retention would exceed J, recovery refuses to truncate the WAL and reports the admission failure; archival plus explicit approval is required before pruning.
+
+The existing 64 GiB per-root index quota must not remain the effective operational limit: it can exceed the initial 15 GB server allocation and is unrelated to the 100 GB operator ceiling.
+
+### 40.3 Adopted process-memory admission profile
+
+A numeric heap quota cannot be responsibly inferred from the reported 4 GiB container RAM allocation: the JVM Xmx, direct-memory cap, actual cgroup limit, baseline PNX/Terra heap and object-graph expansion are not known. The policy therefore uses a two-part gate:
+
+1. At startup, read the effective JVM maximum heap and container memory limit; reserve a configurable non-journal floor for PNX/Terra/plugin live-set, direct/native memory, thread stacks and GC headroom. The journal budget is the remaining measured heap allowance, not a fixed fraction of container RAM.
+2. Each journal operation obtains a weighted reservation before allocating/decoding/serializing. Weight includes encoded bytes, intent counts, estimated object/array overhead calibrated on the exact target JDK, decoded shard map weight, and simultaneous output copies. Reject or defer before allocation when the reservation cannot be acquired.
+3. Until calibrated weights exist, permit at most one large maintenance/recovery task and one heavy shard materialization process-wide; do not claim a safe multi-world concurrency count. Do not run events(), checkpointSnapshot(), JournalCheckpoint.read(), unbounded incompleteAnchors() or large placementsFor() materializations on production hot paths; use streaming projections.
+4. Preserve hard per-journal count/encoded-byte ceilings. A serialized byte limit is never accepted as a proxy for Java object-graph memory.
+5. On unknown heap/cgroup values, failed reconciliation or exhausted reservation, stop new journal work fail-closed; do not evict committed identities to make room.
+
+This is a complete admission design with explicit unknowns and fail-closed behavior. It deliberately does not invent an Xmx, heap high-water mark, safe world count or measured peak.
+
+### 40.4 Lifecycle, retention and failure-order rules
+
+| Phase | Required reservation/accounting | Commit/release condition | Failure behavior |
+|---|---|---|---|
+| New journal/open/recovery | WAL/checkpoint/evidence/index rebuild committed bytes; one recovery permit; bounded replay heap | Reconcile all files and rebuild derived indexes successfully | Keep authoritative WAL/checkpoint/evidence; release lock/resources; refuse open |
+| Append | WAL frame + history spool + projected shard replacement headroom + weighted heap | WAL force and all required derived publications succeed; convert reservations to committed bytes | If WAL not durable, rollback; if post-WAL publication fails, poison journal and recover from authoritative WAL; keep leaked temp charge |
+| Checkpoint | Both checkpoint temporaries + existing checkpoint/WAL + heap weight | Atomic replacement and directory force succeed | Keep old checkpoint and WAL; remove temps only with verified deletion |
+| Compaction | 1.5 GiB maintenance permit, source history, runs, dedup/output spool, checkpoint pair, old WAL/checkpoint, weighted heap | Durable checkpoint + matching marker, WAL truncate/force, marker deletion and directory force | Before marker: old WAL remains authoritative. After marker: recovery validates watermark and completes rotation. Ambiguous publication poisons/fails closed |
+| Torn-tail recovery | Up to one maximum-frame evidence reservation before copy | Evidence file and directory entry forced; only then truncate/force WAL | If reserve/copy/force fails, do not truncate; retain original WAL |
+| Cleanup | Existing reservation remains charged while paths exist | File absence verified and filesystem accounting reconciled | Cleanup failure remains a visible charged leak; no optimistic release |
+| Retention/archive | Evidence counted as committed authoritative bytes | Verified external archive plus explicit operator approval | No automatic TTL/LRU deletion of committed identity/evidence |
+
+Compaction is the only supported retention mechanism for journal identities: it deduplicates by stable identity and retains the latest sequence/digest. It is not permission to discard committed placements or anchor state. No TTL/LRU eviction is permitted for authoritative records.
+
+### 40.5 Source and test justification
+
+The policy is grounded in the following audited source blobs:
+- PlacementJournal.java — 4f515a66a63ef7eb93ed038491ed271472614b2d;
+- JournalShardedIndex.java — b3c08541e19036070a79efebf0d217b4097a164a;
+- JournalEventSpool.java — b6ac039f084c1854dd48a3b23d188b1e9142f780;
+- JournalEventExternalCompactor.java — 28469c8ac13b7c0f33bbc07a54d6ec83a7a9b956;
+- JournalCheckpoint.java — 23bd52ad6ce3bc28630ec0bb50fbf16359a0c101;
+- PnxGenerationJournalRuntime.java — 15070c978e087cfbd54812c9fce787f1cf1c6daf.
+
+Existing source-level tests reviewed: JournalCheckpointTest, JournalShardedIndexTest, PlacementJournalCompactionTest, PlacementJournalEncodingLimitTest, PlacementJournalPoisonedFailClosedTest, PlacementJournalRetentionLimitTest, Stage37WalRecoveryTest and PnxGenerationJournalRuntimeLifecycleTest. Their assertions cover checkpoint integrity/streaming, shard persistence and corruption, compaction and interrupted marker recovery, logical limits, torn-tail preservation, corruption fail-closed behavior and lifecycle close/reopen semantics. The active branch's generic runner excludes runtime/Pnx-specific integration classes, and its CI wiring does not run the runner. Test sources were inspected; no TESTS PASSED claim is made.
+
+### 40.6 Stage 1.2 acceptance matrix and boundary
+
+| Stage 1.2 criterion | Evidence | Decision |
+|---|---|---|
+| Find all major growing in-memory and disk-backed structures | Sections 2–4, 17–24, 31–39 and inventory in 40.1 | COMPLETE — SOURCE-AUDITED |
+| Establish per-journal hard bounds and source-derived envelopes | Sections 3, 9–11, 16, 18, 20, 37–39 | COMPLETE — SOURCE-BOUNDED |
+| Define bounded global storage policy across worlds and FileStore aliases | Adopted R/S/J model and admission rules in 40.2 | COMPLETE — DESIGNED; implementation assigned to 1.3 |
+| Define memory admission and distinguish encoded bytes from heap object graphs | Sections 21–24 and 40.3 | COMPLETE — DESIGNED; calibration/implementation assigned to 1.3/1.4 |
+| Define checkpoint, compaction, retention, torn-tail and cleanup lifecycle | Sections 29, 32–34, 37–39 and 40.4 | COMPLETE — SOURCE-AUDITED + POLICY-DEFINED |
+| Justify policy against existing tests and identify gaps | Section 30 and test/source mapping in 40.5 | COMPLETE — TEST-SOURCES-REVIEWED; execution assigned to 1.4 |
+| Preserve truthful evidence levels | No build/test/runtime result inferred from source inspection | COMPLETE |
+
+**Final decision:** Mini-stage 1.2 CERTIFIED for its defined scope: source inventory, bounded policy design and evidence mapping are complete. This does not mean the global coordinator or weighted heap admission is implemented, measured or runtime verified. Those are stabilization work for mini-stage 1.3 and executable regression work for 1.4; full component integration build remains 1.5. No Stage 1.3 work is started by this document.
+
+**Explicit non-claims:** BUILD PASSED — not established here; TESTS PASSED — not established; RUNTIME VERIFIED — not established. The 1.5 GiB maintenance reservation, R/S/J formulas and 320 MiB per-root cap are adopted design defaults to be implemented and calibrated, not currently enforced runtime values.
