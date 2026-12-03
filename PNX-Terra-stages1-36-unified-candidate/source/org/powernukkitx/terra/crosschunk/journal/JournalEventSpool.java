@@ -46,35 +46,79 @@ final class JournalEventSpool implements AutoCloseable {
     void append(JournalEvent event) throws IOException {
         ensureWritable();
         if (eventCount >= MAX_EVENTS) throw new IOException("Event spool event-count limit exceeded");
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-        try (DataOutputStream encoded = new DataOutputStream(bytes)) {
-            JournalCheckpoint.writeEvent(encoded, Objects.requireNonNull(event, "event"));
+        JournalEvent checkedEvent = Objects.requireNonNull(event, "event");
+        long estimatedBytes;
+        try (JournalHeapBudget.Lease estimateGuard = JournalHeapBudget.reserve(2L * 1024L * 1024L)) {
+            estimatedBytes = encodedEventBytes(checkedEvent);
         }
-        byte[] payload = bytes.toByteArray();
-        if (payload.length == 0 || payload.length > MAX_EVENT_BYTES)
-            throw new IOException("Event spool record length is outside the accepted range");
-        long recordBytes = Integer.BYTES + (long) payload.length + Integer.BYTES;
-        if (recordBytes > MAX_SPOOL_BYTES - bytesWritten)
-            throw new IOException("Event spool disk quota exceeded");
-        CRC32C crc = new CRC32C();
-        crc.update(payload, 0, payload.length);
-        // The maintenance envelope is headroom for other scratch artifacts, not a substitute
-        // for admitting each spool record against the FileStore's current usable space.
-        JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserve(path, recordBytes);
-        try {
-            output.writeInt(payload.length);
-            output.write(payload);
-            output.writeInt((int) crc.getValue());
-            output.flush();
-            bytesWritten += recordBytes;
-            eventCount++;
-        } catch (IOException | RuntimeException | Error failure) {
-            poisoned = true;
-            diskReservation.retain();
-            retainedDiskReservation = diskReservation;
-            throw failure;
-        } finally {
-            diskReservation.close();
+        long heapWeight = JournalHeapBudget.estimateWeight(
+                estimatedBytes, 3L, 64L * 1024L);
+        try (JournalHeapBudget.Lease heapReservation = JournalHeapBudget.reserve(heapWeight)) {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            try (DataOutputStream encoded = new DataOutputStream(bytes)) {
+                JournalCheckpoint.writeEvent(encoded, checkedEvent);
+            }
+            byte[] payload = bytes.toByteArray();
+            if (payload.length == 0 || payload.length > MAX_EVENT_BYTES)
+                throw new IOException("Event spool record length is outside the accepted range");
+            long recordBytes = Integer.BYTES + (long) payload.length + Integer.BYTES;
+            if (recordBytes > MAX_SPOOL_BYTES - bytesWritten)
+                throw new IOException("Event spool disk quota exceeded");
+            CRC32C crc = new CRC32C();
+            crc.update(payload, 0, payload.length);
+            // The maintenance envelope is headroom for other scratch artifacts, not a substitute
+            // for admitting each spool record against the FileStore's current usable space.
+            JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserve(path, recordBytes);
+            try {
+                output.writeInt(payload.length);
+                output.write(payload);
+                output.writeInt((int) crc.getValue());
+                output.flush();
+                bytesWritten += recordBytes;
+                eventCount++;
+            } catch (IOException | RuntimeException | Error failure) {
+                poisoned = true;
+                diskReservation.retain();
+                retainedDiskReservation = diskReservation;
+                throw failure;
+            } finally {
+                diskReservation.close();
+            }
+        }
+    }
+
+    private static long encodedEventBytes(JournalEvent event) throws IOException {
+        CountingOutputStream counter = new CountingOutputStream();
+        try (DataOutputStream encoded = new DataOutputStream(counter)) {
+            JournalCheckpoint.writeEvent(encoded, event);
+        }
+        return counter.count();
+    }
+
+    private static final class CountingOutputStream extends OutputStream {
+        private long count;
+
+        @Override
+        public void write(int value) throws IOException {
+            add(1L);
+        }
+
+        @Override
+        public void write(byte[] bytes, int offset, int length) throws IOException {
+            Objects.checkFromIndexSize(offset, length, bytes.length);
+            add(length);
+        }
+
+        private void add(long amount) throws IOException {
+            try {
+                count = Math.addExact(count, amount);
+            } catch (ArithmeticException overflow) {
+                throw new IOException("Encoded event length overflow", overflow);
+            }
+        }
+
+        long count() {
+            return count;
         }
     }
 
