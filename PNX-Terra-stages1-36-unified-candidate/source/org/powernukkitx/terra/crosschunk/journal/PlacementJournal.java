@@ -1424,23 +1424,35 @@ public final class PlacementJournal implements AutoCloseable {
         try {
             if (closed) return;
             closed = true;
-            IOException failure = null;
-            try { channel.force(true); } catch (IOException e) { failure = e; }
-            try { history.close(); } catch (IOException e) {
-                if (failure == null) failure = e; else failure.addSuppressed(e);
-            }
-            placementStore.close();
-            try { reconcileCommittedDiskUsage(); } catch (IOException e) {
-                if (failure == null) failure = e; else failure.addSuppressed(e);
-            }
-            try { processLock.release(); } catch (IOException e) {
-                if (failure == null) failure = e; else failure.addSuppressed(e);
-            }
-            try { channel.close(); } catch (IOException e) {
-                if (failure == null) failure = e; else failure.addSuppressed(e);
-            }
-            if (failure != null) throw failure;
+            closeResources(
+                    () -> channel.force(true),
+                    history::close,
+                    placementStore::close,
+                    this::reconcileCommittedDiskUsage,
+                    processLock::release,
+                    channel::close);
         } finally { lock.unlock(); }
+    }
+
+    @FunctionalInterface
+    interface CloseAction {
+        void run() throws IOException;
+    }
+
+    /** Attempts every owned-resource close action and preserves the first failure category. */
+    static void closeResources(CloseAction... actions) throws IOException {
+        Throwable failure = null;
+        for (CloseAction action : actions) {
+            try {
+                action.run();
+            } catch (IOException | RuntimeException | Error next) {
+                if (failure == null) failure = next;
+                else if (failure != next) failure.addSuppressed(next);
+            }
+        }
+        if (failure instanceof IOException ioFailure) throw ioFailure;
+        if (failure instanceof RuntimeException runtimeFailure) throw runtimeFailure;
+        if (failure instanceof Error errorFailure) throw errorFailure;
     }
 
     private void ensureOpen() throws IOException {
