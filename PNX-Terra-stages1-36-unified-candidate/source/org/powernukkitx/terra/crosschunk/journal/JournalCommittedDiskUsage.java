@@ -26,6 +26,7 @@ final class JournalCommittedDiskUsage {
     private static Path registeredRoot;
     private static final Set<Path> ACTIVE_SCRATCH_ROOTS = new HashSet<>();
     private static Snapshot rootSnapshot = new Snapshot(0L, Map.of());
+    private static boolean hasSnapshot;
 
     private JournalCommittedDiskUsage() { }
 
@@ -97,18 +98,53 @@ final class JournalCommittedDiskUsage {
             Inventory inventory = new Inventory();
             inventory.addTree(registeredRoot, Set.copyOf(ACTIVE_SCRATCH_ROOTS));
             rootSnapshot = new Snapshot(inventory.totalBytes, Map.copyOf(inventory.bytesByStore));
+            hasSnapshot = true;
             return rootSnapshot;
         }
     }
 
-    /** Reconcile the global root before a committed-byte admission decision. */
+    /** Return the latest startup/reconciled snapshot for a committed-byte admission decision. */
     static Snapshot reconcileForPath(Path path) throws IOException {
         Objects.requireNonNull(path, "path");
         Path root = root();
         Path absolute = path.toAbsolutePath().normalize();
         if (!absolute.startsWith(root))
             throw new IOException("Journal write path is outside the registered process-wide root: " + absolute);
-        return reconcileRoot();
+        synchronized (MONITOR) {
+            if (!hasSnapshot)
+                throw new IOException("Global journal inventory has not been reconciled; committed admission is closed");
+            return rootSnapshot;
+        }
+    }
+
+    /** Apply a durable file-size delta without rescanning the entire root on every WAL append. */
+    static void adjustCommitted(Path file, long delta) throws IOException {
+        Objects.requireNonNull(file, "file");
+        Path absolute = file.toAbsolutePath().normalize();
+        Path root = root();
+        if (!absolute.startsWith(root))
+            throw new IOException("Committed journal file is outside the registered root: " + absolute);
+        FileStore store = Files.getFileStore(absolute);
+        String key = storeKey(store);
+        synchronized (MONITOR) {
+            if (!hasSnapshot)
+                throw new IOException("Cannot adjust committed usage before a complete root reconciliation");
+            long oldStoreBytes = rootSnapshot.bytesByStore().getOrDefault(key, 0L);
+            final long newStoreBytes;
+            final long newTotalBytes;
+            try {
+                newStoreBytes = Math.addExact(oldStoreBytes, delta);
+                newTotalBytes = Math.addExact(rootSnapshot.totalBytes(), delta);
+            } catch (ArithmeticException overflow) {
+                throw new IOException("Committed journal usage delta overflow", overflow);
+            }
+            if (newStoreBytes < 0L || newTotalBytes < 0L)
+                throw new IOException("Committed journal usage delta underflow");
+            Map<String, Long> updated = new HashMap<>(rootSnapshot.bytesByStore());
+            if (newStoreBytes == 0L) updated.remove(key);
+            else updated.put(key, newStoreBytes);
+            rootSnapshot = new Snapshot(newTotalBytes, updated);
+        }
     }
 
     static Path root() throws IOException {
@@ -121,6 +157,7 @@ final class JournalCommittedDiskUsage {
 
     static long processWideBytes() throws IOException {
         synchronized (MONITOR) {
+            if (!hasSnapshot) throw new IOException("Global journal inventory has not been reconciled");
             return rootSnapshot.totalBytes();
         }
     }
@@ -137,7 +174,7 @@ final class JournalCommittedDiskUsage {
         synchronized (MONITOR) {
             if (registeredRoot == null) return null;
             Path absolute = wal.toAbsolutePath().normalize();
-            return absolute.startsWith(registeredRoot) ? rootSnapshot : null;
+            return hasSnapshot && absolute.startsWith(registeredRoot) ? rootSnapshot : null;
         }
     }
 
@@ -214,6 +251,7 @@ final class JournalCommittedDiskUsage {
             registeredRoot = null;
             ACTIVE_SCRATCH_ROOTS.clear();
             rootSnapshot = new Snapshot(0L, Map.of());
+            hasSnapshot = false;
         }
     }
 }
