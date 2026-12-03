@@ -141,7 +141,6 @@ public final class PlacementJournal implements AutoCloseable {
                 throw failure;
             }
             nextSequence++;
-            reconcileCommittedDiskUsage();
             return sequence;
         } finally { lock.unlock(); }
     }
@@ -176,7 +175,6 @@ public final class PlacementJournal implements AutoCloseable {
             }
             retainedIdentityBytes += identityBytes;
             nextSequence++;
-            reconcileCommittedDiskUsage();
             return sequence;
         } finally { lock.unlock(); }
     }
@@ -217,7 +215,6 @@ public final class PlacementJournal implements AutoCloseable {
             }
             if (newIdentity) retainedIdentityBytes += identityBytes;
             nextSequence++;
-            reconcileCommittedDiskUsage();
             return sequence;
         } finally { lock.unlock(); }
     }
@@ -294,7 +291,6 @@ public final class PlacementJournal implements AutoCloseable {
             }
             if (newIdentity) retainedIdentityBytes += identityBytes;
             nextSequence++;
-            reconcileCommittedDiskUsage();
             return sequence;
         } finally { lock.unlock(); }
     }
