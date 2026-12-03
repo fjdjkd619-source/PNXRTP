@@ -12,6 +12,7 @@ public final class JournalMaintenanceGateTest {
     public static void main(String[] args) throws Exception {
         serializesConcurrentMaintenanceAcrossThreads();
         interruptedWaiterFailsClosedAndRestoresInterrupt();
+        nestedAdmissionNeverWaitsForAnotherMaintenanceOwner();
         System.out.println("JournalMaintenanceGateTest: PASS");
     }
 
@@ -72,6 +73,19 @@ public final class JournalMaintenanceGateTest {
         }
         require(rejected.get(), "interrupted maintenance waiter was not rejected");
         require(interruptedFlag.get(), "interrupted status was not restored");
+    }
+
+    private static void nestedAdmissionNeverWaitsForAnotherMaintenanceOwner() throws Exception {
+        JournalMaintenanceGate.Lease first = JournalMaintenanceGate.acquire();
+        try {
+            require(JournalMaintenanceGate.tryAcquire() == null,
+                    "nested journal admission waited or entered while another maintenance task was active");
+        } finally {
+            first.close();
+        }
+        JournalMaintenanceGate.Lease afterRelease = JournalMaintenanceGate.tryAcquire();
+        require(afterRelease != null, "nonblocking admission did not succeed after release");
+        afterRelease.close();
     }
 
     private static void require(boolean condition, String message) {
