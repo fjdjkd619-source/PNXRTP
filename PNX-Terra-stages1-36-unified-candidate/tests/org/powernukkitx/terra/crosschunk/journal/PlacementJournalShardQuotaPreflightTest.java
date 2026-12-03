@@ -19,6 +19,7 @@ public final class PlacementJournalShardQuotaPreflightTest {
     }
 
     private static void deterministicRootQuotaFailureHappensBeforeWalAppend() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-shard-preflight");
         Path wal = directory.resolve("world.wal");
         try (PlacementJournal journal = new PlacementJournal(wal)) {
@@ -42,6 +43,7 @@ public final class PlacementJournalShardQuotaPreflightTest {
     }
 
     private static void placementAndSecondaryIndexesArePreflightedBeforeWalAppend() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-placement-shard-preflight");
         Path wal = directory.resolve("world.wal");
         ChunkPos anchor = new ChunkPos(0, 0);
@@ -74,6 +76,7 @@ public final class PlacementJournalShardQuotaPreflightTest {
     }
 
     private static void multiShardReplacementPeakIsCheckedInMutationOrder() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-shard-preflight-batch");
         Path wal = directory.resolve("world.wal");
         try (PlacementJournal journal = new PlacementJournal(wal)) {
@@ -98,6 +101,7 @@ public final class PlacementJournalShardQuotaPreflightTest {
     }
 
     private static void chunkAppliedQuotaFailureHappensBeforeWalAppend() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-chunk-applied-shard-preflight");
         Path wal = directory.resolve("world.wal");
         ChunkPos target = new ChunkPos(-8, 19);
