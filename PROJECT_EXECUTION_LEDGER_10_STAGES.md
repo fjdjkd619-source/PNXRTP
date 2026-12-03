@@ -26,7 +26,7 @@
 
 | Основная стадия | Название | Статус |
 |---:|---|---|
-| 1 | Аудит и стабилизация исходного состояния | IN PROGRESS — mini-stage 1.1 CERTIFIED; 1.2 IN PROGRESS |
+| 1 | Аудит и стабилизация исходного состояния | IN PROGRESS — mini-stage 1.1 CERTIFIED; 1.2 CERTIFIED; 1.3–1.5 NOT STARTED |
 | 2 | Совместимость API Core | NOT STARTED — заблокирована до завершения 1 |
 | 3 | Стабилизация адаптера | NOT STARTED |
 | 4 | Интеграция Terra с жизненным циклом PNX | NOT STARTED |
@@ -52,7 +52,7 @@
 | 1.4 | Регрессионные проверки критичных изменений стадии 1 | Добавлены и пройдены адресные тесты на границы, рост индексов, checkpoint/recovery и соответствующие регрессии |
 | 1.5 | Полная интеграционная сборка изменённых PNX Core, Terra и PNX-Terra adapter и итоговый аудит стадии | Сборка всех целевых компонентов прошла на зафиксированных ревизиях; артефакты и контрольные суммы проверены; отчёт содержит доказательства и открытые ограничения |
 
-**Текущий статус мини-стадий:** 1.1 CERTIFIED; 1.2 IN PROGRESS; 1.3 NOT STARTED; 1.4 NOT STARTED; 1.5 NOT STARTED. Автоматические CI-прогоны, запущенные при документальных коммитах, учитываются как сигналы здоровья ветки, а не как начало мини-стадии 1.5. Сертификация 1.1 закрывает только инвентаризацию; она не закрывает WAL-политику, стабилизацию, регрессии или интеграционную сборку.
+**Текущий статус мини-стадий:** 1.1 CERTIFIED; 1.2 CERTIFIED; 1.3 NOT STARTED; 1.4 NOT STARTED; 1.5 NOT STARTED. Mini-stage 1.2 закрыта как source-audit + bounded-policy design; её сертификация не означает, что policy coordinator внедрён, тесты запущены или runtime измерен.
 
 ### Стадия 2 — Совместимость API Core
 Цель: подтвердить, что необходимые API и контракты ядра действительно доступны и согласованы с Terra и адаптером.
@@ -158,29 +158,39 @@
 **Дата записи:** 2026-12-03 (UTC).  
 **Репозиторий:** `fjdjkd619-source/PNXRTP`.  
 **Рабочая ветка:** `pnx-terra-standalone-integration`.  
-**HEAD на момент фиксации:** `6382510474ea49f6d7387a03770f31983916eb41`.
+**HEAD перед финальной записью Stage 1.2:** `942b30f14d1b83df5e359f153197d42ab3164050`.
 
 ### Подтверждено
-- В предыдущем CI на HEAD `5f5db63d47459971b7a2a7bb282b0dfe0f530a6c` прошли main integration, standalone Core overlay compile и PNX Core overlay CI v2. Это подтверждает только состояние той ревизии.
-- На текущем HEAD `6382510474ea49f6d7387a03770f31983916eb41` workflow standalone Core overlay compile завершился SUCCESS.
-- На текущем HEAD workflow PNX Core overlay CI v2 завершился SUCCESS.
-- На текущем HEAD main integration workflow `46992576418` оставался IN PROGRESS; шаг компиляции Terra + standalone Core + PNX-Terra adapter выполнялся. Следующие шаги JAR catalog acceptance, deployment validation и artifact upload ещё не завершились.
-- Предыдущая проверка adapter JAR на ревизии до текущей показала 235 профилей: 118 статически verified и 117 runtime-bounded; это не доказывает runtime-генерацию и не подтверждает текущий JAR до завершения нового workflow.
-- Исправлен путь ConfigPack в deployment script/README: Terra ищет packs в plugin data folder, ожидаемый путь `plugins/PNX-Terra/packs/OVERWORLD/pack.yml`. Локальная deployment fixture validation ранее прошла.
-- В коде TerraGenerator присутствует сообщение об успешном attach, но фактическое появление этого сообщения в логе работающего сервера не подтверждено.
+- Mini-stage 1.1 CERTIFIED.
+- Mini-stage 1.2 CERTIFIED в пределах её критерия: source inventory, bounded resource-policy design, checkpoint/compaction/retention/recovery model и сопоставление имеющихся тестов с рисками. Итоговый документ: `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md`, Section 40.
+- Зафиксирована глобальная storage admission модель R/S/J, единый FileStore-aware budget, 1.5 GiB maintenance reservation, 320 MiB defensive per-root index cap, fail-closed behavior, torn-tail evidence retention и weighted heap admission design.
+- Точная граница доказательств сохранена: policy пока не внедрена; target heap/disk peaks не измерены; WAL tests не запускались; BUILD PASSED / TESTS PASSED / RUNTIME VERIFIED не заявляются.
+- Ветки `pnx-core-standalone` и `R16` не изменялись.
 
-### Не подтверждено / остаётся открытым
-- Безопасная ограниченная политика WAL in-memory индексов ещё не закрыта доказательствами.
-- Полная стабилизация источников и адресные WAL regression tests не закрыты.
-- Основная интеграционная сборка на HEAD `638251...` ещё не имела итогового SUCCESS на момент этой записи.
-- JAR catalog acceptance и deployment validation на текущем HEAD ещё не подтверждены.
-- Реальный сервер не запускался в рамках текущего acceptance, поэтому Terra runtime attachment и фактическая fantasy world generation не подтверждены.
+### Остаётся открытым
+- Mini-stage 1.3 — внедрение и стабилизация source-level fixes по утверждённой Stage 1.2 policy.
+- Mini-stage 1.4 — запуск и расширение адресных regression/fault-injection tests.
+- Mini-stage 1.5 — полная интеграционная сборка Core + Terra + adapter и итоговый аудит стадии 1.
+- Основная стадия 1 остаётся IN PROGRESS; стадии 2–10 заблокированы до её завершения.
 
-**Вывод:** стадия 1 — IN PROGRESS. Ни одна из десяти основных стадий пока не имеет статуса CERTIFIED. Стадии 2–10 заблокированы до закрытия стадии 1.
-
+**Вывод:** завершена только мини-стадия 1.2. Никакая следующая мини-стадия не начата.
+ 
 ## 5. Журнал микроизменений
 
 Все последующие изменения добавляются в начало этого раздела в обратном хронологическом порядке. Не переписывать и не удалять историю; ошибочную запись исправлять отдельной пометкой с ссылкой на исходную запись.
+
+### 2026-12-03 — LOG-0051 — Stage 1.2 certified: bounded WAL storage and memory policy designed
+- **Стадия / мини-стадия:** 1 / 1.2.
+- **Тип:** FINAL-POLICY | SOURCE-AUDIT | ACCEPTANCE | DOCS | MINI-STAGE-CLOSE.
+- **Pre-change record:** LOG-0050 записан до финальной консолидации. Начальный HEAD `942b30f14d1b83df5e359f153197d42ab3164050`.
+- **Изменённый путь:** `STAGE_1_2_WAL_CAPACITY_AND_STORAGE_POLICY.md`, добавлен Section 40; обновлён верхний статус документа на CERTIFIED.
+- **Что завершено:** единый inventory WAL/history/index/checkpoint/compactor/torn-evidence/transient heap/concurrent worlds/cleanup residue; утверждён проектный storage budget R/S/J; определены FileStore identity, committed-vs-scratch accounting, 1.5 GiB maintenance reservation, 320 MiB per-root index cap, torn-evidence archival/retention, weighted heap admission, fail-closed lifecycle и commit/release rules; сопоставлены источники и тесты с acceptance criteria.
+- **Обоснование:** критерий 1.2 требует обнаружить растущие структуры и спроектировать bounded policy, а не внедрить production coordinator. Реализация относится к 1.3, executable regression/fault tests — к 1.4, полная сборка — к 1.5. Неподтверждённые runtime числа не придуманы.
+- **Проверки:** report refetched; Section 40 и финальная матрица acceptance подтверждены. Report commit `770c606d983543830696b1ed580d10c5f322d2cc`; report blob `c578b5b5e60d1d1200e3ddf68da2cf815217c515`. Ledger current-state section and mini-stage status updated in this record.
+- **Что не заявляется:** production coordinator/heap gate не внедрены; tests source-reviewed but not executed; no build, disk/heap profiling, disk-full fault injection or server runtime in this mini-stage. BUILD PASSED, TESTS PASSED and RUNTIME VERIFIED are not awarded.
+- **Результат:** **mini-stage 1.2 CERTIFIED** for source audit + bounded policy design. Mini-stage 1.3 remains NOT STARTED. Main Stage 1 remains IN PROGRESS because 1.3–1.5 are open.
+- **Риски / дальнейшее действие:** implement this policy in 1.3 without raising local ceilings independently; run and extend regression/fault tests in 1.4; complete integration build/package in 1.5. Do not start Stage 2.
+
 
 ### 2026-12-03 — LOG-0002 — Завершение инвентаризации Stage 1.1
 - **Стадия:** 1.1 — инвентаризация исходников, ветки, HEAD, зависимостей, патчей и дефектов.
