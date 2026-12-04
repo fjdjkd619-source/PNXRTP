@@ -3417,3 +3417,18 @@
 - **Full upstream test report:** workflow `47375570894` remains IN PROGRESS in the full Gradle test-suite step. The new isolated PNX baseline diagnostic step completed at the workflow-step level, but its captured exit-code artifact is not yet available; no conclusion about the `BlockEntityPickNbtTest` baseline failure is claimed.
 - **Limits:** no live PNX server was started; plugin enable, ConfigPack runtime load, default-world generator attachment, generated chunk contents and save/reload remain unverified. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
 - **Production Java implementation:** unchanged in this checkpoint.
+
+
+### 2026-12-04 — LOG-0264 — Full upstream test report passes; prior PNX test failure not reproduced
+- **UTC timestamp:** 2026-12-04T16:38:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (final result of corrected full-report workflow).
+- **Workflow:** `47375570894`, job `145189627702` — SUCCESS.
+- **Report artifact:** `15862129537` (`pnx-terra-integration-full-test-report`), downloaded and inspected.
+- **Authoritative exit-code file:** `test-exit-codes.txt`: `terra=0`, `pnx=0`, `adapter=0`, `pnx_baseline_pick_nbt=0`.
+- **PNX full suite after candidate overlays:** Gradle BUILD SUCCESSFUL; 1,434 tests completed; no test failure reported.
+- **Clean pinned PNX baseline diagnostic:** isolated `BlockEntityPickNbtTest` executed before candidate overlays; exit code 0. The earlier `campfireFoodIsNotCopied()` ClassCastException was not reproduced in either this isolated baseline test or the subsequent full candidate PNX suite. Root cause of the earlier one-off failure remains unknown; do not classify it as a confirmed upstream defect or candidate regression.
+- **Terra Gradle tests:** exit code 0; BUILD SUCCESSFUL (Terra test task reports NO-SOURCE in this checkout).
+- **Adapter:** compile exit code 0; main-based harness `ADAPTER_MAIN_TESTS=PASS (12 tests)`.
+- **Interpretation:** CI evidence for compile, package, platform regression suites, the full PNX test suite, clean-baseline targeted test and adapter harness is now green on the corrected workflow. This removes the previously observed PNX test failure as a current reproducible blocker.
+- **Still not verified:** live PNX process startup, Terra plugin enablement, ConfigPack discovery/load at runtime, generator attachment to the default Overworld, generated chunk/structure contents, and world save/reload. Stage 1.3 remains IN PROGRESS until runtime acceptance evidence is obtained; Stage 1.4 remains NOT STARTED.
+- **Production Java implementation:** unchanged by this diagnostic checkpoint.
