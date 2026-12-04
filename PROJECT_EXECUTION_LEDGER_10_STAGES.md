@@ -3216,3 +3216,26 @@
 - **Impact:** this is a plausible explanation for the reported default ConfigPack being loaded instead of the fantasy ConfigPack. It is not yet a live-runtime root-cause confirmation.
 - **Pending:** source/workflow change, post-change artifact bytecode inspection, ConfigPack-loader path smoke test and exact-HEAD CI. Current full-report run `47352884520` and standalone integration run `47352884347` are still active for the pre-fix candidate; their outcomes must be recorded separately and must not certify this newly identified deployment-path defect.
 - **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0248 — Standalone integration PASS was a false-positive for ConfigPack path; exact artifact confirms mismatch
+- **UTC timestamp:** 2026-12-04T14:37:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-build audit of the completed pre-fix integration candidate).
+- **Integration run:** `47352884347` completed SUCCESS on source commit `5214789ca205fa1bfc5185776e6029cf491f28b6`; artifact ID `15852131308`, SHA-256 `708b88f1c3981fbb125604030cf43aee7da994213e1239784d1388e2b2592d9f`.
+- **Independent artifact check:** downloaded the integration artifact and inspected `adapter/PNX-Terra-1.0.0.jar`. Its `PNXPlatform.class` bytecode sets `DATA_PATH` to literal `./terra`; it does not call `PluginBase.getDataFolder()`. This independently confirms LOG-0247 against the standalone integration artifact.
+- **Why CI still passed:** integration workflow's deployment fixture copied the ConfigPack to `plugins/PNX-Terra/packs/OVERWORLD` and asserted that same path. It did not inspect the built adapter's `PNXPlatform.class` or run Terra's `ConfigRegistry.loadAll()`. Therefore run SUCCESS proves compile, pack migration, bounds packaging and world-config mutation, but does not prove that the packaged adapter will discover that ConfigPack.
+- **Correction to prior evidence:** the successful deployment-layout smoke is not accepted as proof of runtime pack discovery; this remains a confirmed source/artifact mismatch requiring a code and test correction.
+- **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0249 — Full upstream test report exposed stale Stage 15 adapter contract test
+- **UTC timestamp:** 2026-12-04T14:38:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (exact-HEAD regression audit; pre-fix record).
+- **Run:** full upstream test report `47352884520` completed FAILURE on candidate commit `5214789ca205fa1bfc5185776e6029cf491f28b6`; report artifact ID `15852636555`.
+- **Upstream results:** Terra Gradle tests exit code 0; PNX Gradle tests exit code 0; adapter `testClasses` compilation exit code 0. The main-based adapter harness discovered 12 tests; the first six passed.
+- **Exact failure:** `Stage15AdapterGuardContractTest` called `OrigenBoundsCatalog.requireVerified("waterfall")`; the generated catalog has no statically verified `waterfall` profile, so it correctly failed closed with `IllegalStateException`. The test also incorrectly expected `mangrove_tree_procedural` to be statically verified even though the generated catalog classifies it as `RUNTIME_BOUNDED_FALLBACK`. Its assertions are stale relative to the current generated catalog and contradict the current fail-closed distinction.
+- **Current candidate test source:** `tests/Stage15AdapterGuardContractTest.java` already contains a synthetic `ScriptBoundsProfile` fixture and tests the zero-budget deny-all fallback. The adapter patch `patches/15-stage15-adapter.patch` still embeds an older test implementation that refers to `waterfall` and treats the mangrove runtime fallback as static. The patch, not the current test source, is applied by CI.
+- **Required correction:** synchronize the Stage 15 adapter patch with the current candidate test source, strengthen the test to assert that the mangrove runtime-bounded profile is present but rejected by `requireVerified`, and rerun the complete 12-test adapter harness.
+- **No Terra/PNX Gradle regression is indicated by this run.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
