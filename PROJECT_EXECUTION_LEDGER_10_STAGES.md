@@ -3264,3 +3264,14 @@
 - **Required correction:** remove only the stale Stage15AdapterGuardContractTest diff section from the supplemental patch; retain its production-source changes, including `ScriptBoundsProfile.allowsNestedStructure`. Re-run required tests and the full adapter main-test harness.
 - **Other exact-HEAD workflows:** build, full report, standalone compile, and Core overlay CI were still running at this checkpoint; their outcomes must be recorded separately.
 - **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0252 — Removed obsolete duplicate Stage 15 test hunk from supplemental patch
+- **UTC timestamp:** 2026-12-04T14:42:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (patch-chain correction after LOG-0251).
+- **Changed file:** `patches/supplemental-stages15-25-runtime-hardening.patch`.
+- **Correction:** removed only the stale `Stage15AdapterGuardContractTest.java` diff section that attempted to rewrite the file after the current Stage 15 patch had already installed the candidate test. All production-source hunks in the supplemental patch, including `ScriptBoundsProfile.allowsNestedStructure` and delegate hardening, were retained.
+- **Expected patch order:** Stage 15 adapter patch now installs the synchronized fixture-based candidate test; supplemental patch no longer edits that same test file. The candidate test and Stage 15 patch were previously verified byte-identical.
+- **Exact-HEAD verification pending:** commit `10d8f2441ba431c217b48b84116e04f6b7549689` triggered fresh required tests, main build, full report, standalone integration, Core overlay and standalone compile workflows. The required patch chain must pass before this correction is accepted.
+- **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
