@@ -88,6 +88,12 @@ jobs:
           distribution: temurin
           java-version: "25"
 
+      - name: Set up Java 21 for Terra and adapter Gradle wrappers
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
       - name: Configure Gradle dependency cache
         uses: gradle/actions/setup-gradle@v4
 
