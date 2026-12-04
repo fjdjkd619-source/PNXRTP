@@ -3335,3 +3335,14 @@
 - **Candidate commit:** `5387e80d38712d3f377096b7fecb014acbdedff8`.
 - **Exact-HEAD CI:** required tests `47358022355`, full report `47358022351`, build `47358022435`, standalone integration `47358022618`, Core overlay CI `47358022516`, standalone compile `47358022357`, and Core rebase `47358022422` have started or are queued. No result is claimed yet.
 - **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0258 — Stage 15 test runs against two intentionally different catalog fallback implementations
+- **UTC timestamp:** 2026-12-04T14:50:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-change required-test diagnosis; pre-correction record).
+- **Candidate commit under test:** `5387e80d38712d3f377096b7fecb014acbdedff8`.
+- **Run:** required tests `47358022355` FAILURE in `Stage15AdapterGuardContractTest.unknownProfilesUseStrictRuntimeEnvelope`; assertion expected the finite ±32/±128 fallback.
+- **Corrected understanding:** required-tests does execute the candidate Stage15 test through `validation/run-core-tests.sh`, but it compiles against the candidate source-only `OrigenBoundsCatalog.java`, whose intentionally empty generated map uses the zero-sized `UNVERIFIED_DENY_ALL` placeholder. Full-report/integration compile the adapter after the supplemental patch and ConfigPack catalog generation; that implementation uses the finite ±32/±128 runtime-enforced fallback.
+- **Required correction:** make the same Stage 15 test explicitly branch on fallback evidence: validate zero-sized/zero-budget deny-all behavior for the source placeholder, and validate finite ±32/±128, finite budgets, no entities and shared nested root guard for the runtime-enforced adapter fallback. Keep the optional mangrove assertion for generated-catalog mode.
+- **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
