@@ -6,7 +6,7 @@ public final class Stage15AdapterGuardContractTest {
     public static void main(String[] args) {
         verifiedProfileReadEnvelopeIncludesWritePreflightReads();
         implicitWriteInspectionUsesWriteEnvelopeAndDoesNotConsumeScriptReadBudget();
-        unknownProfilesAreStrictDenyAll();
+        unknownProfilesUseStrictRuntimeEnvelope();
         runtimeBoundedEntityProfilesAreNotStaticallyVerified();
         nestedDependenciesAreExplicit();
         System.out.println("Stage15AdapterGuardContractTest: PASS");
@@ -43,31 +43,34 @@ public final class Stage15AdapterGuardContractTest {
                 "unloaded implicit read poisons the root placement");
     }
 
-    private static void unknownProfilesAreStrictDenyAll() {
+    private static void unknownProfilesUseStrictRuntimeEnvelope() {
         check(OrigenBoundsCatalog.find("castle").isEmpty(),
                 "unknown structures are not misreported as statically certified");
 
         ScriptBoundsProfile fallback = OrigenBoundsCatalog.resolveRuntimeProfile("castle");
         check(fallback == OrigenBoundsCatalog.boundedFallbackProfile(),
-                "unknown structures resolve to the deny-all fallback");
-        check(fallback.writeBounds().minX() == 0 && fallback.writeBounds().maxX() == 0
-                        && fallback.writeBounds().minY() == 0 && fallback.writeBounds().maxY() == 0
-                        && fallback.writeBounds().minZ() == 0 && fallback.writeBounds().maxZ() == 0,
-                "unverified fallback has a zero-sized write envelope");
-        check(fallback.readBounds().minX() == 0 && fallback.readBounds().maxX() == 0
-                        && fallback.readBounds().minY() == 0 && fallback.readBounds().maxY() == 0
-                        && fallback.readBounds().minZ() == 0 && fallback.readBounds().maxZ() == 0,
-                "unverified fallback has a zero-sized read envelope");
-        check(fallback.maxBlockWrites() == 0 && fallback.maxBlockReads() == 0
+                "unknown structures resolve to the shared runtime-bounded fallback");
+        check(fallback.writeBounds().minX() == -32 && fallback.writeBounds().maxX() == 32
+                        && fallback.writeBounds().minY() == -128 && fallback.writeBounds().maxY() == 128
+                        && fallback.writeBounds().minZ() == -32 && fallback.writeBounds().maxZ() == 32,
+                "fallback enforces the finite X/Z ±32 and Y ±128 write envelope");
+        check(fallback.readBounds().minX() == -32 && fallback.readBounds().maxX() == 32
+                        && fallback.readBounds().minY() == -128 && fallback.readBounds().maxY() == 128
+                        && fallback.readBounds().minZ() == -32 && fallback.readBounds().maxZ() == 32,
+                "fallback enforces the same finite read envelope");
+        check(fallback.maxBlockWrites() == 65_536 && fallback.maxBlockReads() == 65_536
                         && fallback.maxEntitySpawns() == 0,
-                "unverified fallback has no operation budget");
-        check(!fallback.allowsNestedStructure("dynamic_nested_structure"),
-                "unverified fallback cannot admit nested structures");
+                "fallback has finite operation budgets and disables entity spawning");
+        check(fallback.allowsNestedStructure("dynamic_nested_structure"),
+                "nested scripts share the same bounded root guard");
+        check(OrigenBoundsCatalog.maxHorizontalReach() >= 32,
+                "scheduler prefetch horizon covers the fallback envelope");
 
         PlacementRuntimeGuard guard = new PlacementRuntimeGuard(fallback, 0, 64, 0, Bounds3i.QuarterTurn.NONE);
-        expect(BoundsViolationException.class, () -> guard.beforeWrite(0, 64, 0));
+        guard.beforeWrite(32, 64, -32);
+        expect(BoundsViolationException.class, () -> guard.beforeWrite(33, 64, 0));
         check(guard.snapshot().state() == PlacementRuntimeGuard.State.FAILED,
-                "the first write under an unverified root fails closed");
+                "one out-of-envelope nested write fails the entire root placement");
     }
 
     private static void runtimeBoundedEntityProfilesAreNotStaticallyVerified() {
