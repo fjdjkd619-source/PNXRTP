@@ -20,13 +20,14 @@ concurrency:
 
 jobs:
   integration-build:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/pnx-terra-standalone-integration'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - name: Checkout integration branch (Core + Terra overlay)
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: candidate
           fetch-depth: 0
 
