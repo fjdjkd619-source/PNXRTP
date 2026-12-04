@@ -2990,3 +2990,15 @@
 - **Latest observed state:** build and full-report jobs have completed checkout, Java 21/25 setup and patch-application steps and are executing `Compile and package Terra, PNX and adapter`; required-tests has completed input validation, shell syntax, patch parsing, Stage 37–42 fixture, Stage 1–47 patch application and is executing platform-neutral regression suites. The two primary jobs have not yet reached final conclusions. Core overlay and standalone integration jobs remain separate supporting checks.
 - **Interpretation:** these are the first non-cancelled runs that include both LOG-0228 runtime stub changes and LOG-0229 bounded transient-network retries. No result from earlier runs is substituted for these exact-source runs.
 - **Verification boundary:** pending; no build/test pass claimed. No PNX server started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0231 — Required runtime harness failed on absent cgroup interface (pre-change)
+- **UTC timestamp:** 2026-12-04T11:30:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (verification of LOG-0228/0229 exact-source runs; pre-change record).
+- **Exact source under test:** `eddb7e12c3e08793257921e6443890a5766e3bea`; required workflow run `47325146374`, job `145014407613`.
+- **Observed results:** input validation, required-test inventory, shell syntax, patch parsing, Stage 37–42 fixture, Stage 1–47 patch application, all platform-neutral regression tests, and `LevelLifecycleHooksTest` passed. The runtime contract then failed in `JournalHeapBudget.cgroupAvailableBytes()` with `IOException: Container cgroup memory limit/current interface is unavailable`; the exception propagated through `JournalHeapBudget.reserve` and `JournalMaintenanceGate.acquireInternal` during `PnxGenerationJournalRuntimeLifecycleTest`. This is a harness environment precondition, not a compile/API error.
+- **Root cause confirmed from source:** `JournalHeapBudget` intentionally fails closed if neither cgroup v1 nor v2 memory files are exposed. It has a narrowly named test-only override, system property `pnxterra.journal.heap.testOnlyAllowHeapOnly`, which permits JVM-heap-only budgeting when no cgroup interface exists. The test harness currently invokes the test JVM without that property.
+- **Required correction:** pass the explicit test-only property to the harness JVM invocation. Do not weaken production default behavior, change the cgroup fail-closed policy, or set this property in the server/runtime configuration.
+- **Build gate status:** build run `47325146274` was still in progress at the time of this record; full-report run `47325146229` was also in progress. No final upstream package outcome can be stated yet.
+- **Verification boundary:** this entry records evidence only; no source changed here. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
