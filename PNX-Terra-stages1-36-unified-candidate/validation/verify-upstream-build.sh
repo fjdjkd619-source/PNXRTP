@@ -82,8 +82,10 @@ else
 fi
 # Build the exact Terra 6.6.1 Bukkit-common distribution consumed by the PNX adapter.
 # The adapter uses org.powernukkitx:Terra:6.6.1-BETA, not Terra's internal com.dfsek.terra modules.
-TERRA_JAVA_HOME="${JAVA_HOME_21_X64:-$JAVA_HOME}"
-PNX_JAVA_HOME="${JAVA_HOME_25_X64:-$JAVA_HOME}"
+[[ -n "${JAVA_HOME_21_X64:-}" ]] || { echo "Java 21 toolchain is required for Terra 6.6.1" >&2; exit 1; }
+[[ -n "${JAVA_HOME_25_X64:-}" ]] || { echo "Java 25 toolchain is required for PowerNukkitX and adapter" >&2; exit 1; }
+TERRA_JAVA_HOME="$JAVA_HOME_21_X64"
+PNX_JAVA_HOME="$JAVA_HOME_25_X64"
 (cd "$TERRA" && JAVA_HOME="$TERRA_JAVA_HOME" PATH="$TERRA_JAVA_HOME/bin:$PATH" ./gradlew --build-cache --parallel --max-workers=2 assemble :platforms:bukkit:common:shadowJar --stacktrace)
 mapfile -t TERRA_JARS < <(find "$TERRA/platforms/bukkit/common/build/libs" -maxdepth 1 -type f -name '*shaded.jar' | sort)
 [[ "${#TERRA_JARS[@]}" -eq 1 ]] || { echo "Expected exactly one Terra 6.6.1 shaded Bukkit-common jar, found ${#TERRA_JARS[@]}" >&2; printf '%s\n' "${TERRA_JARS[@]}" >&2; exit 1; }
@@ -194,5 +196,5 @@ elif new not in content:
     raise SystemExit("Expected PNX compileOnly dependency not found; refusing unsafe rewrite")
 path.write_text(content)
 PY
-(cd "$ADAPTER" && JAVA_HOME="$TERRA_JAVA_HOME" PATH="$TERRA_JAVA_HOME/bin:$PATH" ./gradlew --build-cache --parallel --max-workers=2 assemble shadowJar -PpnxJar="$PNX_BUILT_JAR" --stacktrace)
+(cd "$ADAPTER" && JAVA_HOME="$PNX_JAVA_HOME" PATH="$PNX_JAVA_HOME/bin:$PATH" "$PNX/gradlew" -p "$ADAPTER" --build-cache --parallel --max-workers=2 assemble shadowJar -PpnxJar="$PNX_BUILT_JAR" --stacktrace)
 echo "UPSTREAM_BUILD=PASS"
