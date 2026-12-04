@@ -3190,3 +3190,15 @@
 - **Standalone Core + Terra integration:** `47352884347` — still IN PROGRESS at recheck. Checkout, source provenance validation, R4 ConfigPack migration, complete bounds catalog generation and Stage 1–48 application completed; Terra/Core/adapter compile step was still running. Artifact layout and packaged bounds validation had not started yet.
 - **Interpretation:** required tests and the build are proven PASS. The corrected adapter main-test runner is wired into the full-report workflow but has not yet executed in this run. No full upstream test pass or standalone integration pass is claimed while those jobs remain active.
 - **Changes in this checkpoint:** no production source or workflow changes; status-only ledger entry. No PNX server started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0245 — Packaged default generator and fantasy ConfigPack scope inspected
+- **UTC timestamp:** 2026-12-04T14:32:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (offline artifact content audit).
+- **Exact artifact:** build run `47352884351`, artifact `15852585245`; archive SHA-256 `f84cfbadb3001ec4b22ae7d00804da419eb54a76e693be8fe0cd1546e53ebe77`. Archive and all 1,241 member checksums passed independent verification (LOG-0244).
+- **PNX bytecode:** extracted `org.powernukkitx.Server` from the exact packaged `pnx/powernukkitx.jar` and inspected with `javap -c -p`. The default Overworld creation path contains generator literal `terra`; the corresponding Nether and End entries remain `nether` and `the_end`. Separate world-creation defaults still contain `normal`; this is not evidence that every subsequently created world automatically selects Terra.
+- **Adapter package:** `PNX-Terra-1.0.0.jar` contains `TerraPlugin.class`, `TerraGenerator.class`, `OrigenBoundsCatalog.class`, and `BoundsCatalogValidator.class`. `plugin.yml` identifies main class `org.powernukkitx.terra.TerraPlugin`, version 1.0.0, API 3.0.0, load STARTUP. The adapter JAR contains `packs/default.zip`; the migrated fantasy pack is separately staged in the artifact at `content-pack/terra-overworld-fantasy/pack.yml` and is installed by the deployment layout/configuration process.
+- **Content-scope limitation:** packaged `content-pack/manifest.json` declares version `0.9.21`, status `partial-stage49-content-slice`, and 13 fantasy features/structures. The manifest explicitly does not certify runtime placement or actual cave connection; biome and density targets also require runtime sampling. This is not the complete requested endless fantasy catalog.
+- **Interpretation:** bytecode proves the compiled default-overworld generator setting, and the archive proves the adapter and separate ConfigPack are packaged. Neither proves plugin load, pack discovery, live generator attachment, actual chunk terrain, structure placement, or save/reload.
+- **No server runtime started.** Exact-source full-report and standalone integration workflows for candidate commit `5214789ca205fa1bfc5185776e6029cf491f28b6` remain pending at this checkpoint. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
