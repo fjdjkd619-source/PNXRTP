@@ -3252,3 +3252,15 @@
 - **Post-write source checks:** fetched all changed files from branch and confirmed PNXPlatform install+cmp lines, patch test content exactly matches candidate test source, no stale `waterfall` test reference remains, runtime-fallback assertion exists, and CI bytecode guards are present.
 - **Candidate commit after source correction:** `90dfbc9f8fab34b1768bdb1c4209b853d68fd018`. No post-change build or runtime acceptance is claimed yet; exact-HEAD CI must pass before this correction is accepted.
 - **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0251 — Required CI caught stale Stage 15 test hunk in supplemental patch
+- **UTC timestamp:** 2026-12-04T14:41:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-change exact-HEAD CI; pre-correction record).
+- **Candidate commit under test:** `90dfbc9f8fab34b1768bdb1c4209b853d68fd018`.
+- **Run:** required tests `47356351459` FAILURE. Repository inventory, shell syntax, active patch parsing, and Stage 37–42 fixture validation passed. The failure occurred while applying `supplemental-stages15-25-runtime-hardening.patch`; its Stage15AdapterGuardContractTest hunk expected the old waterfall/mangrove test body and no longer applied after the synchronized Stage 15 patch.
+- **Root cause:** two patch layers modified the same adapter test. The Stage 15 patch now adds the current candidate fixture-based test, but the supplemental patch still tries to rewrite it to a superseded strict-runtime-envelope test contract. That later hunk conflicts and is obsolete relative to the current candidate test.
+- **Required correction:** remove only the stale Stage15AdapterGuardContractTest diff section from the supplemental patch; retain its production-source changes, including `ScriptBoundsProfile.allowsNestedStructure`. Re-run required tests and the full adapter main-test harness.
+- **Other exact-HEAD workflows:** build, full report, standalone compile, and Core overlay CI were still running at this checkpoint; their outcomes must be recorded separately.
+- **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
