@@ -109,9 +109,11 @@ fi
 # Build the exact Terra 6.6.1 Bukkit-common distribution consumed by the PNX adapter.
 # The adapter uses org.powernukkitx:Terra:6.6.1-BETA, not Terra's internal com.dfsek.terra modules.
 [[ -n "${JAVA_HOME_21_X64:-}" ]] || { echo "Java 21 toolchain is required for Terra 6.6.1" >&2; exit 1; }
-[[ -n "${JAVA_HOME_25_X64:-}" ]] || { echo "Java 25 toolchain is required for PowerNukkitX and adapter" >&2; exit 1; }
+[[ -n "${JAVA_HOME_21_X64:-}" ]] || { echo "Java 21 toolchain is required for Terra, PowerNukkitX and adapter compilation" >&2; exit 1; }
 TERRA_JAVA_HOME="$JAVA_HOME_21_X64"
-PNX_JAVA_HOME="$JAVA_HOME_25_X64"
+# The pinned upstream PNX/adapter Lombok annotation processor is incompatible with JDK 25.
+# Compile with JDK 21; this does not change the produced server's ability to run on JDK 25.
+PNX_JAVA_HOME="$JAVA_HOME_21_X64"
 run_gradle_retry "$TERRA" terra env JAVA_HOME="$TERRA_JAVA_HOME" PATH="$TERRA_JAVA_HOME/bin:$PATH" ./gradlew --build-cache --parallel --max-workers=2 assemble :platforms:bukkit:common:shadowJar --stacktrace
 mapfile -t TERRA_JARS < <(find "$TERRA/platforms/bukkit/common/build/libs" -maxdepth 1 -type f -name '*shaded.jar' | sort)
 [[ "${#TERRA_JARS[@]}" -eq 1 ]] || { echo "Expected exactly one Terra 6.6.1 shaded Bukkit-common jar, found ${#TERRA_JARS[@]}" >&2; printf '%s\n' "${TERRA_JARS[@]}" >&2; exit 1; }
