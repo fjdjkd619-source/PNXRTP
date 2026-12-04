@@ -3346,3 +3346,15 @@
 - **Corrected understanding:** required-tests does execute the candidate Stage15 test through `validation/run-core-tests.sh`, but it compiles against the candidate source-only `OrigenBoundsCatalog.java`, whose intentionally empty generated map uses the zero-sized `UNVERIFIED_DENY_ALL` placeholder. Full-report/integration compile the adapter after the supplemental patch and ConfigPack catalog generation; that implementation uses the finite ±32/±128 runtime-enforced fallback.
 - **Required correction:** make the same Stage 15 test explicitly branch on fallback evidence: validate zero-sized/zero-budget deny-all behavior for the source placeholder, and validate finite ±32/±128, finite budgets, no entities and shared nested root guard for the runtime-enforced adapter fallback. Keep the optional mangrove assertion for generated-catalog mode.
 - **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0259 — Stage 15 test now validates source placeholder and patched runtime fallback separately
+- **UTC timestamp:** 2026-12-04T14:51:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (test correction after LOG-0258).
+- **Changed source:** candidate Stage 15 test and matching hunk in `15-stage15-adapter.patch`.
+- **Correction:** the test branches on fallback evidence. Candidate source-only mode validates the zero-sized `UNVERIFIED_DENY_ALL` placeholder; patched adapter mode validates the finite ±32/±128 runtime envelope, 65,536 read/write budgets, zero entity budget, shared nested guard, scheduler reach and fail-closed behavior outside the envelope. Generated-catalog mangrove checks remain conditional on profile presence.
+- **Patch consistency:** candidate test and Stage 15 patch hunk are byte-for-byte identical; both fallback modes and optional generated-profile behavior are present.
+- **Candidate commit:** `cb2d9f67840de1151f835aeda0f8e84082cdbcfb`.
+- **Exact-HEAD CI:** required tests `47358397632`, full report `47358397574`, build `47358397564`, standalone integration `47358397463`, Core overlay CI `47358397679`, standalone compile `47358397613`, and Core rebase `47358397442` have started or are queued.
+- **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
