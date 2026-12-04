@@ -1,13 +1,13 @@
-name: R16 full upstream test report
+name: PNXRTP full upstream test report
 # Non-blocking full Gradle test report for the pinned upstream repositories.
 
 on:
   pull_request:
-    branches: [R16]
+    branches: [pnx-terra-standalone-integration]
   workflow_dispatch:
 
 concurrency:
-  group: r16-full-test-report
+  group: pnx-terra-full-test-report
   cancel-in-progress: true
 
 permissions:
@@ -20,10 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - name: Checkout R16 candidate
+      - name: Checkout workflow-trigger candidate
         uses: actions/checkout@v4
         with:
-          ref: R16
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: candidate
           fetch-depth: 0
 
@@ -185,9 +185,9 @@ jobs:
           REPORT_DIR="$RUNNER_TEMP/full-test-report"
           mkdir -p "$REPORT_DIR"
           cat > "$REPORT_DIR/test-full-report-status.md" <<EOF
-          # R16 full-test report
+          # PNXRTP full-test report
 
-          - Branch checked out: R16
+          - Branch checked out: pnx-terra-standalone-integration
           - Upstream preparation and packaging: ${UPSTREAM_BUILD_OUTCOME:-not-run}
           - Full upstream test step: ${FULL_TESTS_OUTCOME:-not-run}
           - Terra test command: `(cd terra && ./gradlew --no-build-cache --max-workers=2 test --stacktrace)`
