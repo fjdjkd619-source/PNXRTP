@@ -3311,3 +3311,14 @@
 - **PNX Core rebase compatibility:** workflow `47356889018` SUCCESS.
 - **Still pending:** main JAR build `47356889083` and full upstream test report `47356889310` were compiling Terra/PNX/adapter; standalone Core + Terra integration `47356889938` remained queued. These must validate the PNXPlatform overlay, Stage 15 adapter harness, packaged ConfigPack loader bytecode guard and deployment fixture.
 - **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0256 — Stage 15 test must assert the actual finite runtime fallback, not the source placeholder
+- **UTC timestamp:** 2026-12-04T14:47:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (test audit before full-report execution).
+- **Candidate under test:** `0e7ce52954e5005dc9e2a39381a07a98e067a314`.
+- **New finding:** `supplemental-stages15-25-runtime-hardening.patch` changes the adapter's `OrigenBoundsCatalog.BOUNDED_FALLBACK` from the candidate placeholder's zero-sized/zero-budget deny-all profile to the intended finite runtime-enforced envelope: X/Z ±32, Y ±128, 65,536 writes and reads, zero entities, and wildcard nested structures under the same root guard. `maxHorizontalReach()` is 32.
+- **Test mismatch:** the synchronized Stage 15 test currently asserts the source placeholder's zero-sized fallback. The required-tests workflow passed because it does not execute the adapter main-based test harness; the full-report workflow does execute it. The adapter test must validate the finite fallback actually applied by the supplemental patch.
+- **Required correction:** update `unknownProfilesAreStrictDenyAll` to assert the finite runtime envelope, zero entity budget, wildcard nested permission under the shared guard, max horizontal reach 32, one allowed edge write and one out-of-envelope write that fails the root. Keep the optional mangrove assertion for generated-catalog mode.
+- **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
