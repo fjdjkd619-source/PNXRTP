@@ -3175,3 +3175,18 @@
 - **Pending exact-source gates:** full upstream report `47352884520` and standalone Core + Terra integration `47352884347` were still IN PROGRESS at this checkpoint. The full-report run must demonstrate that the corrected main-based adapter test runner executes every adapter `*Test.java` and that the status artifact is clean. No full upstream TESTS PASSED or standalone integration result is claimed yet.
 - **Ledger formatting correction:** normalized accidentally escaped Markdown code delimiters in prior LOG-0240–LOG-0243 entries; factual content and recorded outcomes were not changed.
 - **No server runtime started.** Artifact/package integrity is verified; live Terra plugin loading, generator attachment, chunk generation and world save/reload remain outside this checkpoint. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+### 2026-12-04 — LOG-0245 — Exact-HEAD CI progress rechecked after LOG-0244
+- **UTC timestamp:** 2026-12-04T14:31:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (CI monitoring; no stage acceptance change).
+- **Branch:** `pnx-terra-standalone-integration`.
+- **Candidate source commit under test:** `5214789ca205fa1bfc5185776e6029cf491f28b6`.
+- **Build run:** `47352884351` — SUCCESS. The exact candidate build and JAR packaging completed.
+- **Required regression run:** `47352884378` — SUCCESS on the exact candidate source commit.
+- **Core overlay CI v2:** `47352884369` — SUCCESS.
+- **Standalone Core overlay compile:** `47352884373` — SUCCESS.
+- **Full upstream test report:** `47352884520` — still IN PROGRESS at recheck. Checkout, toolchain setup, ConfigPack migration/audit, bounds generation and Stage 1–48 application completed; Terra/PNX/adapter compile-and-package step was still running. Full Gradle tests and adapter main-based test execution had not started yet.
+- **Standalone Core + Terra integration:** `47352884347` — still IN PROGRESS at recheck. Checkout, source provenance validation, R4 ConfigPack migration, complete bounds catalog generation and Stage 1–48 application completed; Terra/Core/adapter compile step was still running. Artifact layout and packaged bounds validation had not started yet.
+- **Interpretation:** required tests and the build are proven PASS. The corrected adapter main-test runner is wired into the full-report workflow but has not yet executed in this run. No full upstream test pass or standalone integration pass is claimed while those jobs remain active.
+- **Changes in this checkpoint:** no production source or workflow changes; status-only ledger entry. No PNX server started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
