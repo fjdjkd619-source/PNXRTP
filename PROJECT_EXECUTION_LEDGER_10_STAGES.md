@@ -3015,3 +3015,15 @@
 - **Verification status:** IMPLEMENTED + POST-FETCH-VERIFIED. Exact-source required-tests run is pending; no test pass is claimed yet.
 - **Other open gate:** the upstream package build and full-report runs from LOG-0230 were still in progress at the time of this change; their terminal outcomes must be inspected separately.
 - **Verification boundary:** no server runtime. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0233 — Exact-source validation queued after runtime harness correction
+- **UTC timestamp:** 2026-12-04T11:33:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-change verification checkpoint).
+- **Source commit under test:** `cc21283450692812333130d48caed93e6721a3f7` (includes LOG-0232 test-only JVM flag correction).
+- **Exact-source GitHub Actions runs:** build `47325695965`; required tests `47325695951`; full upstream report `47325695930`; Core overlay CI v2 `47325695888`; standalone Core overlay compile `47325695936`; standalone Core + Terra integration `47325696007`.
+- **Observed state at 2026-12-04T11:33Z:** required tests had started and were running input/inventory validation; build had started checkout; Core overlay and standalone Core overlay compile were running. Full-report and standalone Core + Terra integration had not yet exposed jobs. No terminal outcome for any primary gate was available at this checkpoint.
+- **Previous candidate disposition:** run `47325146274` was cancelled by the subsequent push before final result; full-report run `47325146229` was still executing its evidence-finalization step. The previous required-tests run `47325146374` failed only at runtime lifecycle due to missing cgroup files, diagnosed in LOG-0231 and corrected in LOG-0232.
+- **Next verification:** poll all six exact-source runs; inspect job-level conclusions and logs for any remaining failure. Do not equate workflow-level success with success of a `continue-on-error` job. If required-tests passes, verify the previously skipped entity-spawn, Stage 35/36 lifecycle, mob optimization and villager tests have actually run. If build passes, verify Terra, PNX and adapter packaging plus artifact/JAR validation.
+- **Verification boundary:** pending; no build/test pass claimed. No live PNX server started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
