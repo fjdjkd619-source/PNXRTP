@@ -2863,3 +2863,14 @@
 - **Bounded correction:** replace only `storeKey(store)` with `storeKey(root)` in the test. Keep `FileStore store` for capacity/usable-space calculations; do not restore a FileStore overload or change production admission logic.
 - **Other exact-HEAD CI:** required tests failed before executing regression suites. The standalone overlay, v2 overlay, build and full-report runs were still in progress at the last poll; Terra integration remained pending. No result from those jobs is inferred here.
 - **Verification boundary:** Java 25 runtime/toolchain setup and early required workflow gates passed; regression compilation FAILED on one stale test call; no regression tests executed in this run. Production Linux identity implementation is not implicated by this type mismatch. No runtime server verification. Stage 1.3 remains IN PROGRESS.
+
+
+### 2026-12-04 — LOG-0221 — JournalDiskBudget regression fixture migrated to path-based device key
+- **UTC timestamp:** 2026-12-04T01:52:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (source correction following LOG-0220).
+- **Pre-change diagnosis:** LOG-0220 records the exact Java 25 compiler failure at `JournalDiskBudgetTest.java:61`: stale test code passed a `FileStore` to the new path-based `storeKey(Path)` API introduced by LOG-0212.
+- **Changed source:** `PNX-Terra-stages1-36-unified-candidate/tests/org/powernukkitx/terra/crosschunk/journal/JournalDiskBudgetTest.java`; commit `d590132ecb0dbdb8fe5bc160a97b266a6e772654`; blob `95a7106572832cd4487d7cd748b785c13f3edbc4`.
+- **Correction:** the committed-inventory lookup now calls `JournalCommittedDiskUsage.storeKey(root)`, using the already registered journal root path to resolve the same Linux device key. The `FileStore store` variable remains for total/usable capacity calculations. No production source, admission threshold or identity implementation changed.
+- **Post-change fetch verification:** fetched the modified test from the active branch. Line 61 now uses `storeKey(root)`; no `storeKey(store)` call remains; `FileStore store = Files.getFileStore(root)` remains in place for capacity calculations.
+- **Verification dispatch:** required-tests run `47244284500` is IN PROGRESS for exact source commit `d590132ecb0dbdb8fe5bc160a97b266a6e772654`; standalone overlay compile `47244284571` and Standalone Core + Terra integration `47244284633` are PENDING at the latest poll. No outcome is yet available.
+- **Verification boundary:** IMPLEMENTED + POST-FETCH-VERIFIED. The previous required-test failure is corrected at source level, but the new exact-commit regression result remains pending. No runtime server verification. Stage 1.3 remains IN PROGRESS.
