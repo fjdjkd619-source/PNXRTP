@@ -4,7 +4,7 @@ on:
   push:
     branches: [pnx-terra-standalone-integration]
   pull_request:
-    branches: [R16]
+    branches: [pnx-terra-standalone-integration]
 
 permissions:
   contents: read
@@ -47,11 +47,11 @@ jobs:
           ref: 74318b4a1eae95322550f12d5eb8a76d92a93731
           path: adapter
 
-      - name: Set up Java 21
+      - name: Set up Java 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
 
       - name: Configure Gradle dependency cache
         uses: gradle/actions/setup-gradle@v4
