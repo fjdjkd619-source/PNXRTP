@@ -2966,3 +2966,16 @@
 - **Verification status:** IMPLEMENTED + POST-FETCH-VERIFIED. Exact-HEAD javac and runtime lifecycle test execution are pending a new required-tests run; no pass is claimed yet.
 - **Other open gate:** PNX Gradle dependency resolution still fails intermittently with Maven Central HTTP 429 as recorded in LOG-0227. This change does not affect that independent build issue.
 - **Verification boundary:** no server runtime. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0229 — Upstream build retries transient Maven/HTTP failures
+- **UTC timestamp:** 2026-12-04T11:32:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (source change following LOG-0227 build diagnosis).
+- **Pre-change diagnosis:** LOG-0227. The PNX Gradle build failed during `:buildSrc` configuration because Kotlin plugin dependencies were rate-limited by Maven Central with HTTP 429; no PNX source compilation failure was reported. The standalone build helper already has a bounded retry implementation for this exact class of transient repository/network errors.
+- **Changed file:** `PNX-Terra-stages1-36-unified-candidate/validation/verify-upstream-build.sh`; commit `eddb7e12c3e08793257921e6443890a5766e3bea`; final blob `e4ce64fcb955f360f2c8fd2d4ebac5204c77a0c1`.
+- **Correction:** ported the bounded three-attempt Gradle retry helper into the unified upstream build script. It retries only recognized transient HTTP 429/502/503/504, gateway, timeout, connection-reset and DNS failures; subsequent attempts add `--refresh-dependencies` and use bounded backoff. Terra, PNX and adapter Gradle invocations all use the helper. Non-transient compilation/configuration errors fail immediately. Existing Java 21/25 runtime selection, upstream refs and dependency pinning are unchanged.
+- **Post-change fetch verification:** fetched the final helper and confirmed retry coverage for Terra, PNX and adapter commands, the HTTP 429 matcher, and the original pinned Terra/adapter refs. This does not claim that a future retry will necessarily succeed if Maven Central remains throttled.
+- **Verification status:** IMPLEMENTED + POST-FETCH-VERIFIED. Bash syntax and exact-HEAD CI execution are pending the new run.
+- **Other open gate:** LOG-0228 added the missing runtime contract stubs; exact-HEAD required-tests execution remains pending.
+- **Verification boundary:** no server started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
