@@ -3093,3 +3093,16 @@
 - **Exact-HEAD CI dispatched automatically by push:** candidate HEAD `49307d3945b3d85dfcae46a669b05f6e6b483b8e`; build/JAR run `47346268078`; full-report run `47346268115`; required tests run `47346270779`; Core overlay CI v2 run `47346268108`; standalone Core + Terra integration run `47346268054`; standalone Core overlay compile run `47346267999`. At ledger time these runs were queued/in progress; no result is claimed.
 - **Superseded intermediate push:** build run `47346262148` and full-report run `47346261807` were cancelled when the second workflow commit advanced the branch. They are not evidence.
 - **Verification boundary:** workflow source is updated and post-fetch verified; exact-HEAD build, full-test and artifact gates remain pending. No PNX server started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+### 2026-12-04 — LOG-0239 — Consolidated master project dossier created
+- **UTC timestamp:** 2026-12-04T14:05:00Z.
+- **Стадия / мини-стадия:** Project documentation update during Stage 1.3; no stage acceptance status changed.
+- **New file:** \`PROJECT_DOSSIER_MASTER.md\`; commit \`3e3e2bdc91988f5b7bc5b05ec05a50c6416933ed\`; fetched blob \`d33a077edd4b04cc86a74532ebe534437875302a\`.
+- **Inspected source baseline:** \`f8276d0bf6a1ebf40040d876c8156ddd5abf84e0\`; repository tree was complete (not truncated).
+- **File register included:** 128 Markdown/text/log documents, 23 workflow files (active GitHub Actions and preserved upstream workflows), 50 Python/shell tools, 55 patch files, 39 fantasy ConfigPack YAML/manifest/TerraScript assets, 79 Java overlay source files, 47 Java candidate test files, and 13 additional key manifests/config files.
+- **Content coverage:** separated Terra/PNX integration, standalone Core, BDS research and the independent PNXRTP plugin; documented source pins, formal 10-stage plan, WAL/storage limits and open risks, ConfigPack inventory, historical report conflicts, exact CI run evidence, next actions and the path registry.
+- **Review boundary:** ordinary project docs and supporting scripts/patches were inspected for their project role and evidence. Very large append-only ledgers and generated audit logs are summarized by headings, key status sections and relevant latest entries; binary archives/mappings/NBT assets are inventoried and referenced as data artifacts, not reproduced as prose. This dossier does not claim a line-by-line audit of every inherited upstream Java source file.
+- **Post-write verification:** fetched \`PROJECT_DOSSIER_MASTER.md\` from the active branch; confirmed 951 lines and sections A1–A8. Active branch HEAD after dossier creation: \`3e3e2bdc91988f5b7bc5b05ec05a50c6416933ed\`.
+- **CI effect:** because the new dossier is not yet in workflow \`paths-ignore\`, its push triggered fresh CI on HEAD \`3e3e2bdc91988f5b7bc5b05ec05a50c6416933ed\`: build \`47349884999\`, full report \`47349884827\`, required tests \`47349884798\`, Core overlay CI \`47349884921\`, standalone Core compile \`47349884856\`, standalone Core + Terra integration \`47349884866\`. At this entry all six had started; no conclusion is claimed.
+- **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
