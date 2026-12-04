@@ -2780,3 +2780,18 @@
 - **Post-change fetch verification:** all four files were fetched again from the active branch. The three workflow files contain the active-branch trigger filters and no longer contain a hard-coded `ref: R16`; all candidate checkouts use the triggering commit expression. The required-test inventory declares the active branch.
 - **Verification still pending:** no GitHub Actions run has yet been observed for these new commits. YAML parsing, workflow execution, Java 25 setup and actual build/test outcomes remain unverified. The build and test workflows still use Java 21 as their configured toolchain; Java 25 migration is a separate required decision/check and was not silently changed here.
 - **Current disposition:** CI routing corrected and source-verified; workflow execution/build/tests PENDING. Stage 1.3 remains IN PROGRESS; no Stage 1.4 transition. No server was started.
+
+
+
+### 2026-12-04 — LOG-0215 — All CI build and test workflows aligned to the active branch and Java 25
+- **UTC date:** 2026-12-04.
+- **Стадия / мини-стадия:** 1 / 1.3 (CI consistency correction; stage remains open).
+- **Single target branch:** `pnx-terra-standalone-integration`.
+- **Workflow files updated:**
+  - `.github/workflows/build.yml`: push and pull-request base filters both target the active branch; candidate checkout remains pinned to the triggering PR head SHA or push SHA; manual dispatch job is allowed only from the active branch; Java toolchain set to Temurin 25.
+  - `.github/workflows/test-required.yml`: push and pull-request base filters both target the active branch; candidate checkout uses the triggering PR head SHA or push SHA; Java toolchain set to Temurin 25.
+  - `.github/workflows/test-full-report.yml`: push and pull-request base filters both target the active branch; manual dispatch job is allowed only from the active branch; candidate checkout uses the triggering PR head SHA or push SHA; Java toolchain set to Temurin 25; uploaded artifact renamed from the stale R16 label to `pnx-terra-integration-full-test-report`.
+- **Branch alignment:** `PNX-Terra-stages1-36-unified-candidate/validation/required-tests.yml` already declares `pnx-terra-standalone-integration`; the required workflow asserts that exact branch.
+- **Write commits:** build workflow `6a280c0115c4e4677ce19690a6bf130015de0fbd`; required workflow `72ec3699ce49c6cc765074b2a83a56ffe1e63fa0`; full-report workflow `09e296397df8ef39822482aa8ec33b9961dd88d5`; full-report manual-dispatch guard `3a080956dc5957eac67899d6cadd0fb27c0958e8`.
+- **Verification still pending:** post-write fetch verification, YAML parser validation, Java 25 Gradle compatibility, and GitHub Actions run results. The workflows still build/test pinned upstream revisions; the candidate branch supplies the integration patches and test definitions. This does not change the pinned upstream dependency commits.
+- **Current disposition:** CI configuration edits committed; runtime validation PENDING. Stage 1.3 remains IN PROGRESS; no Stage 1.4 transition. No server was started.
