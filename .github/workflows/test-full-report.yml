@@ -2,6 +2,8 @@ name: PNXRTP full upstream test report
 # Non-blocking full Gradle test report for the pinned upstream repositories.
 
 on:
+  push:
+    branches: [pnx-terra-standalone-integration]
   pull_request:
     branches: [pnx-terra-standalone-integration]
   workflow_dispatch:
@@ -77,11 +79,11 @@ jobs:
           ref: 445848bc9f9f28fab1d760f01f9a552d93944681
           path: terra-config
 
-      - name: Set up Java 21
+      - name: Set up Java 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
 
       - name: Configure Gradle dependency cache
         uses: gradle/actions/setup-gradle@v4
@@ -203,7 +205,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: r16-full-test-report
+          name: pnx-terra-integration-full-test-report
           path: ${{ runner.temp }}/full-test-report/
           if-no-files-found: error
           retention-days: 14
