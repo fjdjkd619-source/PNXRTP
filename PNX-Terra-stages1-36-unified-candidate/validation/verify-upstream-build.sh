@@ -146,20 +146,49 @@ sed -i 's/0.24.6.0-20261023.142230-9/0.24.6.0-SNAPSHOT/g' "$PNX/gradle/libs.vers
 # that edge and bind the wrapper explicitly to the same snapshot as arch-detect.
 # This mirrors the dependency arrangement used by other Cloudburst consumers.
 python3 - "$PNX/build.gradle.kts" <<'PY'
-import pathlib, sys
+import pathlib, re, sys
 path = pathlib.Path(sys.argv[1])
 content = path.read_text()
-old = "    api(libs.bundles.nethernet)"
-new = """    api(libs.bundles.nethernet) {
-        exclude(group = "dev.opencollab", module = "libdatachannel-java")
-    }
-    api("dev.opencollab:libdatachannel-java:0.24.6.0-SNAPSHOT")"""
-if old in content:
-    content = content.replace(old, new, 1)
-elif new not in content:
-    raise SystemExit("Unexpected NetherNet dependency block; refusing unsafe rewrite")
-if content.count('api("dev.opencollab:libdatachannel-java:0.24.6.0-SNAPSHOT")') != 1:
-    raise SystemExit("Expected exactly one explicit libdatachannel Java wrapper dependency")
+# Normalize the NetherNet bundle declaration, including safe re-runs after a
+# transient build failure. Keep exactly one explicit Java wrapper dependency.
+bundle = re.compile(
+    r'(?m)^(?P<indent>[ \\t]*)api\\(libs\\.bundles\\.nethernet\\)'
+    r'(?:[ \\t]*\\{[ \\t]*\\n'
+    r'[ \\t]*exclude\\(group = "dev\\.opencollab", module = "libdatachannel-java"\\)[ \\t]*\\n'
+    r'[ \\t]*\\})?'
+)
+matches = list(bundle.finditer(content))
+if len(matches) != 1:
+    raise SystemExit(
+        f"Expected exactly one NetherNet bundle declaration in {path}, found {len(matches)}"
+    )
+indent = matches[0].group("indent")
+normalized_bundle = (
+    f'{indent}api(libs.bundles.nethernet) {{\\n'
+    f'{indent}    exclude(group = "dev.opencollab", module = "libdatachannel-java")\\n'
+    f'{indent}}}'
+)
+content = bundle.sub(lambda _: normalized_bundle, content, count=1)
+wrapper_line = f'{indent}api("dev.opencollab:libdatachannel-java:0.24.6.0-SNAPSHOT")'
+content = re.sub(
+    r'(?m)^[ \\t]*api\\("dev\\.opencollab:libdatachannel-java:[^"]+"\\)[ \\t]*\\n?',
+    '',
+    content,
+)
+anchor = normalized_bundle
+if content.count(anchor) != 1:
+    raise SystemExit("NetherNet dependency normalization did not produce one bundle block")
+content = content.replace(anchor, anchor + "\\n" + wrapper_line, 1)
+explicit_count = content.count(wrapper_line)
+if explicit_count != 1:
+    declarations = [
+        line.strip() for line in content.splitlines()
+        if "libdatachannel-java" in line
+    ]
+    raise SystemExit(
+        f"Expected one explicit libdatachannel wrapper in {path}, found {explicit_count}; "
+        f"observed declarations={declarations}"
+    )
 path.write_text(content)
 PY
 
