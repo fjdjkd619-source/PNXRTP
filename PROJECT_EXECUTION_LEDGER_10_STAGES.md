@@ -3027,3 +3027,15 @@
 - **Previous candidate disposition:** run `47325146274` was cancelled by the subsequent push before final result; full-report run `47325146229` was still executing its evidence-finalization step. The previous required-tests run `47325146374` failed only at runtime lifecycle due to missing cgroup files, diagnosed in LOG-0231 and corrected in LOG-0232.
 - **Next verification:** poll all six exact-source runs; inspect job-level conclusions and logs for any remaining failure. Do not equate workflow-level success with success of a `continue-on-error` job. If required-tests passes, verify the previously skipped entity-spawn, Stage 35/36 lifecycle, mob optimization and villager tests have actually run. If build passes, verify Terra, PNX and adapter packaging plus artifact/JAR validation.
 - **Verification boundary:** pending; no build/test pass claimed. No live PNX server started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0234 — Required tests passed on exact source commit; build gates still running
+- **UTC timestamp:** 2026-12-04T11:40:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (exact-source verification of LOG-0232).
+- **Exact source commit under test:** `cc21283450692812333130d48caed93e6721a3f7`.
+- **Required-tests workflow:** run `47325695951`, job `145016183143`, terminal conclusion `success`.
+- **Step-level evidence:** all steps completed successfully, including repository input/inventory validation, shell syntax, patch parsing, Stage 37–42 fixture, Stage 1–47 patch application, platform-neutral regression suites, PNX delegate contract, block-entity contract, runtime contract, entity-spawn contract, Stage 35/36 entity lifecycle API, mob optimization regression checks, Camera API compatibility migration, Maven Central mirror configuration for PNX Gradle plugin resolution, and targeted villager trade regression test.
+- **Interpretation:** the test-only cgroup override from LOG-0232 resolved the previous harness-only lifecycle failure. Production fail-closed cgroup behavior was not changed. All previously identified fail-fast-skipped test groups were reached and passed in this run.
+- **Other exact-source workflows at this checkpoint:** standalone Core overlay compile run `47325695936` SUCCESS. PNX Core overlay CI v2 run `47325695888` still IN PROGRESS at platform-neutral regression suites. PNXRTP build/JAR run `47325695965` still IN PROGRESS at “Compile and package Terra, PNX and adapter”; JAR collection, ConfigPack assembly, JNI audit and artifact upload had not yet run. Standalone Core + Terra integration run `47325696007` IN PROGRESS during initial checkout. Full upstream test report run `47325695930` remained PENDING with no jobs exposed.
+- **Verification boundary:** required-tests gate PASSED for this exact source commit; package/build, full-report, Core overlay CI and standalone integration gates remain pending. No server runtime has been started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
