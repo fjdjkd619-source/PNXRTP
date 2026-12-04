@@ -1,6 +1,32 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+run_gradle_retry() {
+  local workdir="$1"; shift
+  local label="$1"; shift
+  local attempt=1 status=0 logfile
+  local -a base_command=("$@")
+  while (( attempt <= 3 )); do
+    local -a command=("${base_command[@]}")
+    if (( attempt > 1 )); then command+=(--refresh-dependencies); fi
+    logfile="${RUNNER_TEMP:-/tmp}/${label}-gradle-attempt-${attempt}.log"
+    echo "[BUILD] ${label} attempt ${attempt}/3"
+    set +e
+    (cd "$workdir" && "${command[@]}") 2>&1 | tee "$logfile"
+    status=${PIPESTATUS[0]}
+    set -e
+    if (( status == 0 )); then return 0; fi
+    if (( attempt < 3 )) && grep -Eiq 'status code (502|503|504|429)|Bad Gateway|Service Unavailable|Gateway Timeout|Read timed out|Connection reset|Temporary failure in name resolution' "$logfile"; then
+      echo "[BUILD] Transient repository/network failure in ${label}; retrying after backoff."
+      sleep $((attempt * 15))
+      attempt=$((attempt + 1))
+      continue
+    fi
+    return "$status"
+  done
+  return "$status"
+}
 usage(){ echo "Usage: $0 --pnx DIR --terra DIR --adapter DIR [--apply]" >&2; exit 2; }
 PNX=""; TERRA=""; ADAPTER=""; PNX_REF="${PNX_EXPECTED_REF:-c57499365737654eca32df008751ef6bca5af142}"; APPLY=0
 while (($#)); do case "$1" in
@@ -86,7 +112,7 @@ fi
 [[ -n "${JAVA_HOME_25_X64:-}" ]] || { echo "Java 25 toolchain is required for PowerNukkitX and adapter" >&2; exit 1; }
 TERRA_JAVA_HOME="$JAVA_HOME_21_X64"
 PNX_JAVA_HOME="$JAVA_HOME_25_X64"
-(cd "$TERRA" && JAVA_HOME="$TERRA_JAVA_HOME" PATH="$TERRA_JAVA_HOME/bin:$PATH" ./gradlew --build-cache --parallel --max-workers=2 assemble :platforms:bukkit:common:shadowJar --stacktrace)
+run_gradle_retry "$TERRA" terra env JAVA_HOME="$TERRA_JAVA_HOME" PATH="$TERRA_JAVA_HOME/bin:$PATH" ./gradlew --build-cache --parallel --max-workers=2 assemble :platforms:bukkit:common:shadowJar --stacktrace
 mapfile -t TERRA_JARS < <(find "$TERRA/platforms/bukkit/common/build/libs" -maxdepth 1 -type f -name '*shaded.jar' | sort)
 [[ "${#TERRA_JARS[@]}" -eq 1 ]] || { echo "Expected exactly one Terra 6.6.1 shaded Bukkit-common jar, found ${#TERRA_JARS[@]}" >&2; printf '%s\n' "${TERRA_JARS[@]}" >&2; exit 1; }
 TERRA_M2="$HOME/.m2/repository/org/powernukkitx/Terra/6.6.1-BETA"
@@ -203,7 +229,7 @@ grep -q 'repo.minebench.de' "$PNX/settings.gradle.kts" || \
 grep -q 'force("org.cloudburstmc.math:immutable:2.0")' "$PNX/build.gradle.kts" || \
   sed -i '/cacheChangingModulesFor(10, TimeUnit.MINUTES)/a\        force("org.cloudburstmc.math:immutable:2.0")' "$PNX/build.gradle.kts"
 # Publish the modified PNX API to Maven Local so the adapter compiles against the patched source, not a remote snapshot.
-(cd "$PNX" && JAVA_HOME="$PNX_JAVA_HOME" PATH="$PNX_JAVA_HOME/bin:$PATH" ./gradlew --build-cache --parallel --max-workers=2 assemble buildForGithubAction publishToMavenLocal --stacktrace)
+run_gradle_retry "$PNX" pnx env JAVA_HOME="$PNX_JAVA_HOME" PATH="$PNX_JAVA_HOME/bin:$PATH" ./gradlew --build-cache --parallel --max-workers=2 assemble buildForGithubAction publishToMavenLocal --stacktrace
 # mavenLocal() is first in the adapter's repositories; both dependencies above are now the patched exact-ref builds.
 # Compile the adapter against the exact PNX shaded output produced above.
 # This avoids re-resolving the PNX POM's historical timestamped transitive snapshots
@@ -225,5 +251,5 @@ elif new not in content:
     raise SystemExit("Expected PNX compileOnly dependency not found; refusing unsafe rewrite")
 path.write_text(content)
 PY
-(cd "$ADAPTER" && JAVA_HOME="$PNX_JAVA_HOME" PATH="$PNX_JAVA_HOME/bin:$PATH" "$PNX/gradlew" -p "$ADAPTER" --build-cache --parallel --max-workers=2 assemble shadowJar -PpnxJar="$PNX_BUILT_JAR" --stacktrace)
+run_gradle_retry "$ADAPTER" adapter env JAVA_HOME="$PNX_JAVA_HOME" PATH="$PNX_JAVA_HOME/bin:$PATH" "$PNX/gradlew" -p "$ADAPTER" --build-cache --parallel --max-workers=2 assemble shadowJar -PpnxJar="$PNX_BUILT_JAR" --stacktrace
 echo "UPSTREAM_BUILD=PASS"
