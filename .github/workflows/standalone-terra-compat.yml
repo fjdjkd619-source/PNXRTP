@@ -241,6 +241,28 @@ jobs:
           print("TERRA_DEPLOYMENT_LAYOUT_AND_CONFIG_PRESERVATION=PASS")
           PY
 
+      - name: Run packaged PNX + Terra runtime smoke test
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          JAVA_BIN="$JAVA_HOME_25_X64/bin/java" bash "$CANDIDATE/deployment/smoke-test-terra-runtime.sh" \
+            --server-jar "$GITHUB_WORKSPACE/artifact-output/pnx/powernukkitx.jar" \
+            --plugin-jar "$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar" \
+            --config-pack "$GITHUB_WORKSPACE/artifact-output/content-pack/terra-overworld-fantasy" \
+            --server-root "$RUNNER_TEMP/pnx-terra-runtime-smoke" \
+            --world pnx-terra-smoke \
+            --timeout-seconds 180
+          mkdir -p "$GITHUB_WORKSPACE/artifact-output/runtime-smoke"
+          cp "$RUNNER_TEMP/pnx-terra-runtime-smoke/terra-runtime-smoke.log" \
+            "$GITHUB_WORKSPACE/artifact-output/runtime-smoke/terra-runtime-smoke.log"
+          (
+            cd "$GITHUB_WORKSPACE/artifact-output"
+            find . -type f ! -name 'SHA256SUMS.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+            sha256sum -c SHA256SUMS.txt
+          )
+
       - name: Upload standalone integration artifacts
         if: always() && hashFiles('artifact-output/pnx/powernukkitx.jar') != ''
         uses: actions/upload-artifact@v4
