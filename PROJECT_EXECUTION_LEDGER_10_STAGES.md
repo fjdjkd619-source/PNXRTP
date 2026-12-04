@@ -3358,3 +3358,14 @@
 - **Candidate commit:** `cb2d9f67840de1151f835aeda0f8e84082cdbcfb`.
 - **Exact-HEAD CI:** required tests `47358397632`, full report `47358397574`, build `47358397564`, standalone integration `47358397463`, Core overlay CI `47358397679`, standalone compile `47358397613`, and Core rebase `47358397442` have started or are queued.
 - **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0260 — Required regression suite passed with dual-mode Stage 15 fallback assertions
+- **UTC timestamp:** 2026-12-04T14:55:30Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-change exact-HEAD verification).
+- **Candidate source commit:** `cb2d9f67840de1151f835aeda0f8e84082cdbcfb`.
+- **Required tests:** workflow `47358397632`, job `145129027167`, completed SUCCESS. The active Stage 1–47 patch chain applied, platform-neutral regression suites passed, and the targeted villager trade regression test passed.
+- **Core checks:** PNX Core overlay CI `47358397679`, standalone Core overlay compile `47358397613`, and PNX Core rebase compatibility `47358397442` completed SUCCESS.
+- **Still pending:** full upstream report `47358397574` and main build `47358397564` were compiling Terra/PNX/adapter; standalone Core + Terra integration `47358397463` was running its Gradle configuration/build steps. The full report must exercise the generated-catalog branch of the Stage 15 test; integration must pass the packaged PNXPlatform/ConfigRegistry bytecode guard.
+- **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
