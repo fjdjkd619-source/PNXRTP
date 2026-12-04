@@ -3443,3 +3443,14 @@
 - **CI runtime gate:** updated `.github/workflows/standalone-terra-compat.yml` to invoke the smoke script using the configured Java 25 toolchain, retain the runtime log in the integration artifact, and regenerate/verify artifact checksums after adding the log. Workflow update commit: `a5b81f836abf54d8dd1403f5832796c4ac27ee00`.
 - **Exact-push CI runs triggered for the workflow update:** integration build `47378441697` (PENDING at first poll); Core overlay `47378441807`, required tests `47378441793`, standalone Core compile `47378441743`, full upstream report `47378441740`, and main build `47378441691` were IN PROGRESS. No runtime smoke result is claimed yet; integration workflow must complete its new runtime step.
 - **No production Java implementation changed.** The runtime gate is an acceptance/test addition. Stage 1.3 remains IN PROGRESS until the Java 25 CI server smoke passes and runtime output is inspected; Stage 1.4 remains NOT STARTED.
+
+
+### 2026-12-04 — LOG-0266 — Runtime smoke запуск переведён на явное разрешение
+- **UTC timestamp:** 2026-12-04T16:45:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (процессный контроль runtime acceptance).
+- **Проверка плана:** в обязательных правилах журнала, пункт 9, прямо указано: не запускать настоящий PNX сервер до отдельного разрешения. Предыдущая редакция workflow ошибочно запускала packaged PNX runtime smoke автоматически после push; это противоречило указанному ограничению.
+- **Исправление:** workflow `.github/workflows/standalone-terra-compat.yml` теперь запускает шаг `Run packaged PNX + Terra runtime smoke test` только при ручном `workflow_dispatch` с boolean input `run_runtime_smoke=true`. Значение по умолчанию — `false`; push/PR сборки не запускают сервер.
+- **Commit:** `7514403b132d42395841b174a0dd91a7083f58b2`.
+- **Текущий статус запуска:** предыдущий integration run `47378441697` на commit `a5b81f836abf54d8dd1403f5832796c4ac27ee00` оставался PENDING при последней проверке; job ещё не был создан, следовательно runtime step не запускался. Новый workflow commit отправлен в ту же concurrency group; статус старого pending run и нового push-run требуется перепроверить.
+- **Ограничение:** отдельное разрешение пользователя на запуск реального PNX процесса в рамках runtime smoke пока не получено. Никакой runtime PASS не заявляется. Статический bytecode marker и успешные compile/test результаты не заменяют runtime acceptance.
+- **Статус:** Stage 1.3 IN PROGRESS; Stage 1.4 NOT STARTED.
