@@ -3121,3 +3121,15 @@
 - **Full upstream test gate:** run \`47349884827\` remained IN PROGRESS at the time of this record; the compile/package step had passed and the full Gradle test step was executing. No full upstream TESTS PASSED claim is made.
 - **Other exact-candidate CI:** required tests \`47349884798\`, Core overlay CI \`47349884921\`, standalone Core overlay compile \`47349884856\`, and standalone Core + Terra integration \`47349884866\` all completed SUCCESS.
 - **Verification boundary / risks:** no PNX server was started. Plugin startup ordering, Terra ConfigPack discovery by the running adapter, actual generator registration, generated chunk contents, and save/reload behavior remain unverified. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+### 2026-12-04 — LOG-0241 — Required regression suite exact-candidate log audit completed
+- **UTC timestamp:** 2026-12-04T14:17:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (exact-source regression evidence review).
+- **Candidate source commit:** \`3e3e2bdc91988f5b7bc5b05ec05a50c6416933ed\`; current branch HEAD before this ledger-only update: \`ada55f7813f15da66c8eec02ae92e99f8f958ff3\`.
+- **Workflow:** required tests run \`47349884798\`, job \`145099212595\`, conclusion SUCCESS.
+- **Log review:** downloaded and inspected the completed job log (117,327 characters). Confirmed PASS output for the WAL/storage suites including \`JournalCommittedDiskUsageTest\`, \`JournalDiskBudgetTest\`, \`JournalHeapBudgetTest\`, \`JournalMaintenanceGateTest\`, \`JournalShardedIndexTest\`, \`PlacementJournalCompactionTest\`, \`PlacementJournalEncodingLimitTest\`, \`PlacementJournalFailedOpenCleanupTest\`, \`PlacementJournalPoisonedFailClosedTest\`, \`PlacementJournalRetentionLimitTest\`, and \`PlacementJournalShardQuotaPreflightTest\`.
+- **Additional exact-source contract evidence:** PASS for \`PnxGenerationJournalRuntimeLifecycleTest\`, \`LevelLifecycleHooksTest\`, block-entity/NBT/sign/spawner/container contracts, entity-spawn intent applier, Stage 35/36 lifecycle ordering/retry safety, PNX mob optimization validation, and targeted \`VillagerTradeRegressionTest\` cases for two-input and one-input recipe handling.
+- **Observed totals:** 64 explicit \`PASS\` log markers across the harness/contract checks; PNX Gradle test task completed with \`BUILD SUCCESSFUL\`. The 64 markers are log assertions, not a count of all individual JUnit test methods. The required workflow conclusion is the authoritative pass for this required gate.
+- **Interpretation:** required regression gate is TESTS PASSED on the exact candidate source commit. This does not substitute for the separate full upstream Terra/Core/adapter Gradle test report, which remains IN PROGRESS.
+- **No source files changed.** This is an evidence/ledger-only update. No live PNX server started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
