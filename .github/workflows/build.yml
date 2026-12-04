@@ -1,15 +1,15 @@
-name: R16 build and JAR artifacts
+name: PNXRTP build and JAR artifacts
 # Assembles and packages pinned PNX/Terra/adapter sources; tests run in dedicated workflows.
 
 on:
   workflow_dispatch:
   push:
-    branches: [R16]
+    branches: [pnx-terra-standalone-integration]
   pull_request:
     branches: [R16]
 
 concurrency:
-  group: r16-build
+  group: pnx-terra-standalone-build
   cancel-in-progress: true
 
 permissions:
@@ -17,13 +17,14 @@ permissions:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/pnx-terra-standalone-integration'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - name: Checkout R16 candidate
+      - name: Checkout workflow-trigger candidate
         uses: actions/checkout@v4
         with:
-          ref: R16
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: candidate
           fetch-depth: 0
 
@@ -220,7 +221,7 @@ jobs:
         if: always() && hashFiles('artifact-output/pnx/powernukkitx.jar') != ''
         uses: actions/upload-artifact@v4
         with:
-          name: pnx-terra-r16-jars
+          name: pnx-terra-integration-jars
           path: artifact-output/
           if-no-files-found: error
           include-hidden-files: true
