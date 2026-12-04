@@ -3286,3 +3286,15 @@
 - **Root cause:** required-tests applies the adapter patch chain against the pinned source but does not run `generate_bounds_profiles.py`; candidate `OrigenBoundsCatalog.java` is intentionally a placeholder with an empty map until ConfigPack inventory generation. Full-report and standalone integration generate the catalog before compiling the adapter. A test that unconditionally requires a generated profile cannot run in both environments.
 - **Required correction:** make the Stage 15 test tolerate an intentionally empty pre-generation catalog while still asserting the mangrove runtime-fallback contract whenever the generated profile is present. The full-report run must execute the assertion against the generated catalog.
 - **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0254 — Stage 15 test now supports both source-only and generated-catalog CI modes
+- **UTC timestamp:** 2026-12-04T14:44:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (test correction after LOG-0253).
+- **Changed source:** `tests/Stage15AdapterGuardContractTest.java` and matching test hunk in `patches/15-stage15-adapter.patch`.
+- **Correction:** the runtime-bounded mangrove assertion now runs when the generated profile is present; it returns without that generated-catalog-specific assertion when the intentionally empty source-only placeholder is used. In generated-catalog CI, it still requires `RUNTIME_BOUNDED_FALLBACK`, a positive entity budget, and rejection by `requireVerified`.
+- **Patch consistency:** fetched candidate test and Stage 15 patch; verified their added test lines are byte-for-byte identical. Verified supplemental patch no longer contains a duplicate Stage15 test hunk.
+- **Candidate commit:** `0e7ce52954e5005dc9e2a39381a07a98e067a314`.
+- **Exact-HEAD CI:** required tests `47356889186`, full upstream report `47356889310`, standalone integration `47356889938`, standalone Core compile `47356889210`, build `47356889083`, Core overlay CI `47356889966`, and Core rebase compatibility `47356889018` have started or are queued. No pass is claimed yet.
+- **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
