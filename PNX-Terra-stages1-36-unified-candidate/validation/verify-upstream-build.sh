@@ -152,10 +152,10 @@ content = path.read_text()
 # Normalize the NetherNet bundle declaration, including safe re-runs after a
 # transient build failure. Keep exactly one explicit Java wrapper dependency.
 bundle = re.compile(
-    r'(?m)^(?P<indent>[ \\t]*)api\\(libs\\.bundles\\.nethernet\\)'
-    r'(?:[ \\t]*\\{[ \\t]*\\n'
-    r'[ \\t]*exclude\\(group = "dev\\.opencollab", module = "libdatachannel-java"\\)[ \\t]*\\n'
-    r'[ \\t]*\\})?'
+    r'(?m)^(?P<indent>[ \t]*)api\(libs\.bundles\.nethernet\)'
+    r'(?:[ \t]*\{[ \t]*\n'
+    r'[ \t]*exclude\(group = "dev\.opencollab", module = "libdatachannel-java"\)[ \t]*\n'
+    r'[ \t]*\})?'
 )
 matches = list(bundle.finditer(content))
 if len(matches) != 1:
@@ -164,21 +164,21 @@ if len(matches) != 1:
     )
 indent = matches[0].group("indent")
 normalized_bundle = (
-    f'{indent}api(libs.bundles.nethernet) {{\\n'
-    f'{indent}    exclude(group = "dev.opencollab", module = "libdatachannel-java")\\n'
+    f'{indent}api(libs.bundles.nethernet) {{\n'
+    f'{indent}    exclude(group = "dev.opencollab", module = "libdatachannel-java")\n'
     f'{indent}}}'
 )
 content = bundle.sub(lambda _: normalized_bundle, content, count=1)
 wrapper_line = f'{indent}api("dev.opencollab:libdatachannel-java:0.24.6.0-SNAPSHOT")'
 content = re.sub(
-    r'(?m)^[ \\t]*api\\("dev\\.opencollab:libdatachannel-java:[^"]+"\\)[ \\t]*\\n?',
+    r'(?m)^[ \t]*api\("dev\.opencollab:libdatachannel-java:[^"]+"\)[ \t]*\n?',
     '',
     content,
 )
 anchor = normalized_bundle
 if content.count(anchor) != 1:
     raise SystemExit("NetherNet dependency normalization did not produce one bundle block")
-content = content.replace(anchor, anchor + "\\n" + wrapper_line, 1)
+content = content.replace(anchor, anchor + "\n" + wrapper_line, 1)
 explicit_count = content.count(wrapper_line)
 if explicit_count != 1:
     declarations = [
