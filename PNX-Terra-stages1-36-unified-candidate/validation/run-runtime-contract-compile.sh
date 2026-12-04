@@ -4,7 +4,11 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD="${BUILD_DIR:-$ROOT/validation/runtime-contract-build}"
 STUB="$BUILD/stubs"
 rm -rf "$BUILD"
-mkdir -p "$STUB/org/powernukkitx/level/format" "$STUB/org/powernukkitx/level"
+mkdir -p "$STUB/org/powernukkitx/level/format" "$STUB/org/powernukkitx/level/generator" "$STUB/org/powernukkitx/level"
+cat > "$STUB/org/powernukkitx/level/generator/ChunkGenerationState.java" <<'JAVA'
+package org.powernukkitx.level.generator;
+public enum ChunkGenerationState { NEEDS_POPULATION }
+JAVA
 cat > "$STUB/org/powernukkitx/level/format/ChunkState.java" <<'JAVA'
 package org.powernukkitx.level.format;
 public enum ChunkState { NEW, STARTED, GENERATED, POPULATED, FINISHED; public boolean canSend(){return this==FINISHED;} }
@@ -21,6 +25,7 @@ public class Level {
   public IChunk getChunkIfLoaded(int x,int z){return null;}
   public boolean isChunkGenerating(int x,int z){return false;}
   public boolean generateChunkToStage(int x,int z,String stage,boolean recover){return true;}
+  public java.util.concurrent.CompletableFuture<IChunk> requestChunkGenerationToState(int x,int z,org.powernukkitx.level.generator.ChunkGenerationState state){return java.util.concurrent.CompletableFuture.completedFuture(null);}
 }
 JAVA
 
