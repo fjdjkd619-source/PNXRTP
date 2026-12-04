@@ -98,6 +98,28 @@ jobs:
       - name: Configure Gradle dependency cache
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Diagnose PNX baseline BlockEntityPickNbtTest before overlays
+        id: pnx-baseline-pick-nbt
+        shell: bash
+        run: |
+          set -uo pipefail
+          set +e
+          REPORT_DIR="$RUNNER_TEMP/full-test-report"
+          mkdir -p "$REPORT_DIR"
+          (
+            export JAVA_HOME="$JAVA_HOME_25_X64"
+            export PATH="$JAVA_HOME/bin:$PATH"
+            cd "$GITHUB_WORKSPACE/pnx"
+            ./gradlew --no-build-cache --max-workers=1 test \
+              --tests org.powernukkitx.blockentity.BlockEntityPickNbtTest --stacktrace
+          ) 2>&1 | tee "$REPORT_DIR/pnx-baseline-pick-nbt.log"
+          status=${PIPESTATUS[0]}
+          printf '%s\n' "$status" > "$REPORT_DIR/pnx-baseline-pick-nbt.exit"
+          echo "PNX_BASELINE_PICK_NBT_STATUS=$status" >> "$GITHUB_ENV"
+          # Diagnostic control only: preserve the baseline outcome without masking
+          # or changing the result of the later full upstream test suite.
+          exit 0
+
       - name: Apply R5 continental rebalance, biome-scoped fantasy features and bounds
         shell: bash
         run: |
@@ -192,7 +214,12 @@ jobs:
             adapter_status=$adapter_compile_status
           fi
 
-          printf 'terra=%s\npnx=%s\nadapter=%s\n' "$terra_status" "$pnx_status" "$adapter_status" > "$REPORT_DIR/test-exit-codes.txt"
+          baseline_pick_nbt=not-run
+          if [[ -f "$REPORT_DIR/pnx-baseline-pick-nbt.exit" ]]; then
+            baseline_pick_nbt="$(cat "$REPORT_DIR/pnx-baseline-pick-nbt.exit")"
+          fi
+          printf 'terra=%s\npnx=%s\nadapter=%s\npnx_baseline_pick_nbt=%s\n' \
+            "$terra_status" "$pnx_status" "$adapter_status" "$baseline_pick_nbt" > "$REPORT_DIR/test-exit-codes.txt"
           if [[ "$terra_status" -ne 0 || "$pnx_status" -ne 0 || "$adapter_status" -ne 0 ]]; then
             exit 1
           fi
@@ -210,12 +237,14 @@ jobs:
           TERRA_STATUS=not-run
           PNX_STATUS=not-run
           ADAPTER_STATUS=not-run
+          PNX_BASELINE_PICK_NBT_STATUS=not-run
           if [[ -f "$REPORT_DIR/test-exit-codes.txt" ]]; then
             while IFS='=' read -r key value; do
               case "$key" in
                 terra) TERRA_STATUS="$value" ;;
                 pnx) PNX_STATUS="$value" ;;
                 adapter) ADAPTER_STATUS="$value" ;;
+                pnx_baseline_pick_nbt) PNX_BASELINE_PICK_NBT_STATUS="$value" ;;
               esac
             done < "$REPORT_DIR/test-exit-codes.txt"
           else
@@ -230,7 +259,8 @@ jobs:
           - Upstream preparation and packaging: ${UPSTREAM_BUILD_OUTCOME:-not-run}
           - Full upstream test step: ${FULL_TESTS_OUTCOME:-not-run}
           - Terra Gradle test exit code: ${TERRA_STATUS}
-          - PNX Gradle test exit code: ${PNX_STATUS}
+          - PNX Gradle test exit code after candidate overlays: ${PNX_STATUS}
+          - PNX baseline BlockEntityPickNbtTest exit code before overlays: ${PNX_BASELINE_PICK_NBT_STATUS}
           - Adapter testClasses compile exit code and main-based harness result: ${ADAPTER_STATUS}
           - Adapter tests are executed by run-adapter-main-tests.sh; every adapter *Test.java must expose a public static main method.
           - The status report contains no executable shell snippets; test results come only from test-exit-codes.txt.
