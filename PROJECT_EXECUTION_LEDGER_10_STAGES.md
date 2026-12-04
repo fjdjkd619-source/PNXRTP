@@ -3239,3 +3239,16 @@
 - **Current candidate test source:** `tests/Stage15AdapterGuardContractTest.java` already contains a synthetic `ScriptBoundsProfile` fixture and tests the zero-budget deny-all fallback. The adapter patch `patches/15-stage15-adapter.patch` still embeds an older test implementation that refers to `waterfall` and treats the mangrove runtime fallback as static. The patch, not the current test source, is applied by CI.
 - **Required correction:** synchronize the Stage 15 adapter patch with the current candidate test source, strengthen the test to assert that the mangrove runtime-bounded profile is present but rejected by `requireVerified`, and rerun the complete 12-test adapter harness.
 - **No Terra/PNX Gradle regression is indicated by this run.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0250 — Applied PNXPlatform plugin-data-folder overlay and synchronized Stage 15 test contract
+- **UTC timestamp:** 2026-12-04T14:40:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (source correction after LOG-0247–LOG-0249).
+- **Pre-change findings addressed:** exact packaged PNXPlatform used `./terra` while the deployment layout targeted the plugin data folder; Stage 15 adapter test patch referred to stale/nonexistent static profiles `waterfall` and `mangrove_tree_procedural`.
+- **Source overlay:** `apply-stages1-48.sh` now installs and byte-compares candidate `source/org/powernukkitx/terra/PNXPlatform.java` into the pinned adapter. Its `DATA_PATH` resolves to `TerraPlugin.getInstance().getDataFolder()` when the plugin is initialized, matching Terra 6.6.1's `Platform.getDataFolder()/packs` ConfigPack loader contract. The deployment path remains `plugins/PNX-Terra/packs/OVERWORLD`.
+- **Stage 15 test:** candidate test now uses a synthetic finite profile for runtime-guard behavior, verifies the unknown-root zero-budget deny-all fallback, and asserts that `mangrove_tree_procedural` is inventoried as `RUNTIME_BOUNDED_FALLBACK` with finite entity budget but is rejected by `requireVerified`. The stale waterfall assumptions were removed. The `15-stage15-adapter.patch` test hunk was regenerated from the candidate test source.
+- **CI acceptance guard:** standalone integration workflow now inspects the packaged adapter bytecode with `javap`, requiring `PNXPlatform` to call `PluginBase.getDataFolder()` and requiring Terra's `ConfigRegistry` to load packs under `Platform.getDataFolder()/packs`. The existing deployment fixture still verifies the plugin-scoped folder and world-config preservation.
+- **Post-write source checks:** fetched all changed files from branch and confirmed PNXPlatform install+cmp lines, patch test content exactly matches candidate test source, no stale `waterfall` test reference remains, runtime-fallback assertion exists, and CI bytecode guards are present.
+- **Candidate commit after source correction:** `90dfbc9f8fab34b1768bdb1c4209b853d68fd018`. No post-change build or runtime acceptance is claimed yet; exact-HEAD CI must pass before this correction is accepted.
+- **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
