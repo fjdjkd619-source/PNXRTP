@@ -3193,7 +3193,7 @@
 
 
 
-### 2026-12-04 — LOG-0245 — Packaged default generator and fantasy ConfigPack scope inspected
+### 2026-12-04 — LOG-0246 — Packaged default generator and fantasy ConfigPack scope inspected
 - **UTC timestamp:** 2026-12-04T14:32:00Z.
 - **Стадия / мини-стадия:** 1 / 1.3 (offline artifact content audit).
 - **Exact artifact:** build run `47352884351`, artifact `15852585245`; archive SHA-256 `f84cfbadb3001ec4b22ae7d00804da419eb54a76e693be8fe0cd1546e53ebe77`. Archive and all 1,241 member checksums passed independent verification (LOG-0244).
