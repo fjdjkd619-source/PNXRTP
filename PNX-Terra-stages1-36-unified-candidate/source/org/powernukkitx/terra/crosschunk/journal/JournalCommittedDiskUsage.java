@@ -5,13 +5,13 @@ import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.nio.file.FileStore;
 import java.nio.file.FileVisitResult;
 import java.nio.file.SimpleFileVisitor;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -145,14 +145,13 @@ final class JournalCommittedDiskUsage {
         Path root = root();
         if (!absolute.startsWith(root))
             throw new IOException("Committed journal file is outside the registered root: " + absolute);
-        final FileStore store;
+        final String key;
         try {
-            store = Files.getFileStore(absolute);
+            key = storeKey(absolute);
         } catch (IOException failure) {
             invalidate();
             throw failure;
         }
-        String key = storeKey(store);
         synchronized (MONITOR) {
             if (!hasSnapshot)
                 throw new IOException("Cannot adjust committed usage before a complete root reconciliation");
@@ -198,9 +197,8 @@ final class JournalCommittedDiskUsage {
         }
     }
 
-    static long bytesForStore(FileStore store) throws IOException {
-        Objects.requireNonNull(store, "store");
-        String key = storeKey(store);
+    static long bytesForPath(Path path) throws IOException {
+        String key = storeKey(path);
         synchronized (MONITOR) {
             return rootSnapshot.bytesByStore().getOrDefault(key, 0L);
         }
@@ -214,8 +212,37 @@ final class JournalCommittedDiskUsage {
         }
     }
 
-    static String storeKey(FileStore store) {
-        return String.valueOf(store.name()) + "|" + String.valueOf(store.type());
+    /**
+     * Resolve a Linux device identity from an existing path. Java SE does not define a
+     * portable FileStore identity, so unsupported operating systems/providers fail closed.
+     * Missing descendants may use their nearest existing ancestor, but other lookup failures
+     * are never converted into a descriptive name/type fallback.
+     */
+    static String storeKey(Path path) throws IOException {
+        Objects.requireNonNull(path, "path");
+        if (!System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("linux"))
+            throw new IOException("Journal disk admission requires Linux unix:dev filesystem identity");
+
+        Path candidate = path.toAbsolutePath().normalize();
+        while (candidate != null) {
+            try {
+                Object value = Files.getAttribute(candidate, "unix:dev", LinkOption.NOFOLLOW_LINKS);
+                if (!(value instanceof Number number))
+                    throw new IOException("Linux unix:dev attribute is not numeric for " + candidate);
+                return deviceKey(number.longValue());
+            } catch (java.nio.file.NoSuchFileException missing) {
+                candidate = candidate.getParent();
+            } catch (UnsupportedOperationException | IllegalArgumentException unsupported) {
+                throw new IOException("Linux filesystem provider does not expose unix:dev for "
+                        + candidate, unsupported);
+            }
+        }
+        throw new IOException("Cannot resolve Linux unix:dev identity for journal path " + path);
+    }
+
+    /** Stable key derived from Linux st_dev; package-private for deterministic contract tests. */
+    static String deviceKey(long deviceId) {
+        return "linux-st_dev:" + Long.toUnsignedString(deviceId);
     }
 
     record TornTailEvidenceSummary(long fileCount, long totalBytes, long oldestModifiedEpochMillis) { }
@@ -267,8 +294,7 @@ final class JournalCommittedDiskUsage {
 
         private void addRegularFile(Path file, BasicFileAttributes attributes) throws IOException {
             long size = attributes.size();
-            FileStore store = Files.getFileStore(file);
-            String key = storeKey(store);
+            String key = storeKey(file);
             try {
                 totalBytes = Math.addExact(totalBytes, size);
                 bytesByStore.put(key, Math.addExact(bytesByStore.getOrDefault(key, 0L), size));
