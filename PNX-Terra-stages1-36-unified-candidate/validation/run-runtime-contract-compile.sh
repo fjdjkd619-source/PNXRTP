@@ -53,5 +53,5 @@ mapfile -t SOURCES < <(find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' 
 mkdir -p "$BUILD/classes"
 javac --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}"
 java -cp "$BUILD/classes" org.powernukkitx.level.LevelLifecycleHooksTest
-java -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntimeLifecycleTest
+java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntimeLifecycleTest
 echo "PnxGenerationJournalRuntime Java 21 contract compile: PASS (Level.isChunkGenerating API)"
