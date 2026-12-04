@@ -190,6 +190,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          PLUGIN_JAR="$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar"
+          PLATFORM_BYTECODE="$(javap -classpath "$PLUGIN_JAR" -c -p org.powernukkitx.terra.PNXPlatform)"
+          grep -Fq 'PluginBase.getDataFolder' <<< "$PLATFORM_BYTECODE" || {
+            echo "Packaged PNXPlatform does not use the plugin data folder; refusing deployment acceptance" >&2
+            exit 1
+          }
+          REGISTRY_BYTECODE="$(javap -classpath "$PLUGIN_JAR" -c -p com.dfsek.terra.registry.master.ConfigRegistry)"
+          grep -Fq 'Platform.getDataFolder' <<< "$REGISTRY_BYTECODE"
+          grep -Fq 'String packs' <<< "$REGISTRY_BYTECODE"
+          echo "TERRA_CONFIGPACK_ROOT=Platform.getDataFolder()/packs"
+          echo "TERRA_PLATFORM_DATA_FOLDER=PLUGIN_DATA_FOLDER"
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
           FIXTURE="$(mktemp -d)"
           mkdir -p "$FIXTURE/plugins/PNX-Terra/packs/OVERWORLD" "$FIXTURE/worlds/world"
