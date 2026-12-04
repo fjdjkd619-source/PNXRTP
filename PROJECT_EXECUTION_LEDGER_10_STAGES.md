@@ -2927,3 +2927,16 @@
 - **Verification status:** IMPLEMENTED + POST-FETCH-VERIFIED. Shell syntax and the exact-HEAD runtime contract execution are pending the new required-tests run; no test pass is claimed yet.
 - **Remaining Stage 1.3 blockers:** the independent build failure in `verify-upstream-build.sh` (libdatachannel dependency migration assertion) remains open and is not changed by this entry.
 - **Verification boundary:** no server runtime. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0226 — LibDataChannel dependency migration made deterministic and idempotent
+- **UTC timestamp:** 2026-12-04T11:12:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (source change following LOG-0224 build diagnosis).
+- **Pre-change diagnosis:** LOG-0224. The integration build completed Terra 6.6.1 on Java 21 but stopped in the PNX compatibility helper's dependency normalization assertion. The prior assertion reported only that the expected explicit wrapper count was not one and did not reveal the observed declarations.
+- **Changed file:** `PNX-Terra-stages1-36-unified-candidate/validation/verify-upstream-build.sh`; initial implementation commit `a08256c9677e37136112db064d1845e549884b18`, regex escaping correction commit `648db7db8526cda544f8a6801e47e42b7d1a34dc`; final blob `6c4065fad2aeca0cd48268905ced0daeae9de269`.
+- **Correction:** replaced the brittle one-shot string replacement/count check with a deterministic normalizer. It requires exactly one NetherNet bundle declaration, rewrites it to exclude the transitive `libdatachannel-java` edge, removes any existing direct wrapper declarations regardless of version, inserts exactly one pinned `0.24.6.0-SNAPSHOT` declaration, and reports the observed declarations if the postcondition fails. This makes reruns safe after a transient failure and avoids silently accepting duplicate wrappers.
+- **Post-change fetch verification:** fetched the final helper from the active branch and confirmed the regex matches the bundle declaration, old direct wrapper lines are normalized, the diagnostic includes observed declarations, and the file write occurs only after the final count assertion. No pinned upstream source or wrapper ref changed.
+- **Verification status:** IMPLEMENTED + POST-FETCH-VERIFIED. The helper has not yet been executed against the actual pinned checkout after this change; the next exact-HEAD build run is required before claiming the dependency normalization or full package build passes.
+- **Other open gate:** runtime-contract harness source selection was corrected separately in LOG-0225; its exact-HEAD required-test result is still pending.
+- **Verification boundary:** no PNX server started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
