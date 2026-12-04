@@ -2953,3 +2953,16 @@
 - **Pending evidence:** full-report run `47322531300` was still executing its evidence-finalization step; its upstream compile step had already failed. Do not treat workflow-level success (if reported later) as a successful Gradle test run unless its job/step result confirms it.
 - **Next bounded changes:** (A) extend runtime harness stubs with `ChunkGenerationState` and the Level method signature actually used by `PnxGenerationJournalRuntime`, then rerun the exact required gate; (B) extend the pinned PNX dependency-mirror setup to its separate `buildSrc` repository/plugin resolution so Maven Central 429 can be avoided, then rerun the exact package build. Keep all upstream refs pinned; do not mask dependency resolution failures with `continue-on-error`.
 - **Verification boundary:** LOG-0225 and LOG-0226 source changes are present, but neither primary gate is green yet. No PNX server started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0228 — Runtime contract stub now models chunk-generation boundary API
+- **UTC timestamp:** 2026-12-04T11:28:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (source change following LOG-0227).
+- **Pre-change diagnosis:** LOG-0227. The narrowed runtime harness no longer compiles unrelated platform bindings, but `PnxGenerationJournalRuntime` legitimately references the platform-neutral `ChunkGenerationState.NEEDS_POPULATION` and `Level.requestChunkGenerationToState(...)`. The minimal stub tree lacked both symbols, causing two javac unresolved-reference errors.
+- **Changed file:** `PNX-Terra-stages1-36-unified-candidate/validation/run-runtime-contract-compile.sh`; commit `f48ec0bd5f16a80b9e0ed733bfdcb5f4455b4a21`; final blob `253eeefffbc3095dc931704f44841b5d788127c1`.
+- **Correction:** added a minimal `org.powernukkitx.level.generator.ChunkGenerationState` enum containing the exact `NEEDS_POPULATION` state referenced by production runtime code, and added the matching `Level.requestChunkGenerationToState(int,int,ChunkGenerationState)` stub returning a completed future of the harness's `IChunk` type. The stub API matches the production call's compile-time contract without simulating actual PNX generation.
+- **Post-change fetch verification:** fetched the final script and confirmed the generator package directory, enum and method signature are present. The existing production source selection and lifecycle test entry points remain unchanged.
+- **Verification status:** IMPLEMENTED + POST-FETCH-VERIFIED. Exact-HEAD javac and runtime lifecycle test execution are pending a new required-tests run; no pass is claimed yet.
+- **Other open gate:** PNX Gradle dependency resolution still fails intermittently with Maven Central HTTP 429 as recorded in LOG-0227. This change does not affect that independent build issue.
+- **Verification boundary:** no server runtime. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
