@@ -2979,3 +2979,14 @@
 - **Verification status:** IMPLEMENTED + POST-FETCH-VERIFIED. Bash syntax and exact-HEAD CI execution are pending the new run.
 - **Other open gate:** LOG-0228 added the missing runtime contract stubs; exact-HEAD required-tests execution remains pending.
 - **Verification boundary:** no server started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0230 — Exact-source CI re-dispatched after LOG-0228/0229
+- **UTC timestamp:** 2026-12-04T11:38:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-change verification checkpoint).
+- **Branch:** `pnx-terra-standalone-integration`; source changes under test are committed through `eddb7e12c3e08793257921e6443890a5766e3bea`. Ledger checkpoint HEAD before this entry: `a7a15ea7f1c29b9efe1ef1a94f08cb6544a4fd40`.
+- **New exact-source workflow runs:** build `47325146274`; required tests `47325146374`; full upstream report `47325146229`; PNX Core overlay CI v2 `47325146196`; standalone Core overlay compile `47325146206`; standalone Core + Terra integration `47325146415`.
+- **Latest observed state:** build and full-report jobs have completed checkout, Java 21/25 setup and patch-application steps and are executing `Compile and package Terra, PNX and adapter`; required-tests has completed input validation, shell syntax, patch parsing, Stage 37–42 fixture, Stage 1–47 patch application and is executing platform-neutral regression suites. The two primary jobs have not yet reached final conclusions. Core overlay and standalone integration jobs remain separate supporting checks.
+- **Interpretation:** these are the first non-cancelled runs that include both LOG-0228 runtime stub changes and LOG-0229 bounded transient-network retries. No result from earlier runs is substituted for these exact-source runs.
+- **Verification boundary:** pending; no build/test pass claimed. No PNX server started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
