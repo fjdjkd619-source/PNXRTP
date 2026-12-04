@@ -3066,3 +3066,16 @@
 - **No production source changes made in this checkpoint.** No server runtime started.
 - **Next action:** compare the standalone Core + Terra integration workflow's exact Core overlay source/build/artifact wiring against build.yml and verify-upstream-build.sh; make the main build consume the same verified standalone Core output/API or explicitly split unsupported packaging path. Then rerun exact-HEAD build and full-report gates.
 - **Status:** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+### 2026-12-04 — LOG-0237 — Main build path diverges from the verified standalone Core baseline
+- **UTC timestamp:** 2026-12-04T16:38:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (CI failure root-cause confirmation; pre-change record).
+- **Branch / inspected HEAD:** `pnx-terra-standalone-integration` / `64c772c52e4492a2b315b430a787868d6ff0a6e7`. The branch currently reports `protected=false`; no branch-protection change was made.
+- **Exact-source CI inspected:** build run `47336098627`, job `145051740411`; full-report run `47336098756`, job `145051741927`; standalone Core + Terra integration run `47336098833`, job `145056542012`.
+- **Failure evidence:** the main build successfully compiles/publishes the pinned upstream PNX checkout at `c57499365737654eca32df008751ef6bca5af142`, then fails adapter `:compileJava` because its compile classpath lacks PNX packages and generation API symbols (including `ChunkGenerationDependency`, `ChunkGenerationState`, `ChunkGenerationTask`, `org.powernukkitx.block`, `org.powernukkitx.entity`, and related types). The full-report job has the same classpath failure and skips all upstream Gradle test suites; workflow-level success is not a pass because the job conclusion is failure.
+- **Positive comparison evidence:** standalone integration run `47336098833` checks out the explicit Core baseline `94366754702c88cdeea4a2f6316a6785c1099251`, applies the same Stage 1–48 integration overlay, and successfully completes Core build, adapter compile, JAR collection, ConfigPack packaging, bounds catalog JAR validation (minimum 228), deployment-layout/config preservation checks, and artifact upload. Its build helper compiles Core on Java 25 and pins adapter Lombok to 1.18.48.
+- **Root cause:** the main build and standalone integration workflows do not build against the same PNX Core source baseline. Main build uses the older upstream PNX ref `c574993...`; the verified integration workflow uses the standalone Core baseline `943667...`, which supplies the API surface required by the adapter. Changing Java 21/25 alone did not resolve this mismatch.
+- **Required correction:** align the main build/JAR and full-report workflows with the verified standalone Core baseline and its exact build helper/toolchain. Preserve real production adapter classes; do not add compile stubs, exclude adapter sources, or treat workflow-level `success` as evidence when the job failed. Re-run exact-HEAD build, inspect job-level conclusions, and require the full Gradle test step to execute before claiming full-test success.
+- **No source or workflow changes made in this entry.** No PNX server started.
+- **Verification boundary:** diagnosis is evidence-backed; corrective workflow change and exact-HEAD rerun are pending. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
