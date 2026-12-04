@@ -3388,3 +3388,15 @@
   - `.github/workflows/test-full-report.yml`: added a diagnostic run of `BlockEntityPickNbtTest` against the pinned, unmodified PNX baseline before applying candidate overlays. Its exit code and log are retained separately; the diagnostic does not suppress or alter the later full-suite result. This will determine whether the observed PNX failure predates the candidate overlay.
 - **Exact-HEAD CI after workflow correction:** full report `47375570894`, standalone integration `47375570854`, build `47375570864`, required tests `47375571144`, Core overlay CI `47375570809`, and standalone Core compile `47375570963` were IN PROGRESS at this checkpoint. No result is claimed for these runs yet.
 - **No production Java implementation changed in this checkpoint.** No PNX server runtime started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+### 2026-12-04 — LOG-0262 — Standalone integration artifact independently verified
+- **UTC timestamp:** 2026-12-04T16:26:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (artifact audit for integration run `47358397463`).
+- **Artifact:** `pnx-terra-standalone-integration.zip`, artifact ID `15853774010`, uploaded size 112,650,286 bytes; workflow-reported ZIP SHA-256 `6cea3ec73bfbdc1a8c5f135e48709c058c1b93d8ea39d9f812c770067e418dbf`.
+- **Independent integrity check:** downloaded the artifact, extracted it, and ran `sha256sum -c SHA256SUMS.txt`; all 1,241 listed files passed with no mismatch.
+- **Generated bounds catalog:** ConfigPack inventory reports 235 feature roots; 235 profiles generated; 118 statically analyzed profiles; 117 explicitly runtime-bounded profiles; 24 YAML-static profiles; 0 unverified deny-all profiles. This exceeds the configured minimum of 228 roots.
+- **Packaged content:** runnable PNX JAR, shaded Terra 6.6.1 JAR, PNX-Terra 1.0.0 adapter JAR, migrated Terra ConfigPack, manifest, inventory, migration report, bounds summary, deployment scripts and checksums are present.
+- **Bytecode inspection:** `PNXPlatform` references the loaded `TerraPlugin` instance and its inherited data-folder method; Terra `ConfigRegistry` resolves `Platform.getDataFolder()/packs`. The workflow guard correction for this verified bytecode is recorded in LOG-0261.
+- **Limit:** this verifies artifact integrity and deployment layout inputs only. It does not prove live plugin startup, generator attachment, chunk generation or save/reload behavior.
+- **No production source changed.** No server runtime started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
