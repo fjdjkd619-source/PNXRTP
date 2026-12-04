@@ -3079,3 +3079,17 @@
 - **Required correction:** align the main build/JAR and full-report workflows with the verified standalone Core baseline and its exact build helper/toolchain. Preserve real production adapter classes; do not add compile stubs, exclude adapter sources, or treat workflow-level `success` as evidence when the job failed. Re-run exact-HEAD build, inspect job-level conclusions, and require the full Gradle test step to execute before claiming full-test success.
 - **No source or workflow changes made in this entry.** No PNX server started.
 - **Verification boundary:** diagnosis is evidence-backed; corrective workflow change and exact-HEAD rerun are pending. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+### 2026-12-04 — LOG-0238 — Main build and full-report workflows aligned to verified standalone Core
+- **UTC timestamp:** 2026-12-04T16:42:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (CI workflow correction following LOG-0237).
+- **Changed files:** `.github/workflows/build.yml`; `.github/workflows/test-full-report.yml`.
+- **Correction:** both workflows now check out the verified standalone Core baseline `94366754702c88cdeea4a2f6316a6785c1099251` from this repository, invoke `apply-stages1-48.sh --standalone-core`, and use `validation/verify-standalone-core-build.sh`. Removed the separate PNX mob-optimization application step because the verified standalone Stage 1–48 integration path already owns the corresponding overlay. This avoids applying the retired upstream PNX 3.0.6 build path to the standalone Core baseline.
+- **Toolchain alignment:** the standalone helper builds Terra on Java 21 and Core/adapter on Java 25, with adapter Lombok pinned to 1.18.48. The full-report workflow now runs Terra tests on Java 21 and Core/adapter tests on Java 25.
+- **Reporting correction:** removed job-level `continue-on-error: true` from the full-report workflow so a failed full Gradle test job is not presented as a successful workflow conclusion.
+- **Commits:** build workflow `88fba00df8ad02da1e8dc8bba1afcab35e5b5b3e`; full-report workflow `49307d3945b3d85dfcae46a669b05f6e6b483b8e`.
+- **Post-write fetch verification:** fetched both workflow files from the active branch and confirmed the standalone baseline SHA, `--standalone-core`, and `verify-standalone-core-build.sh` are present. Confirmed full-report job-level error suppression is absent and PNX Core tests use Java 25.
+- **Exact-HEAD CI dispatched automatically by push:** candidate HEAD `49307d3945b3d85dfcae46a669b05f6e6b483b8e`; build/JAR run `47346268078`; full-report run `47346268115`; required tests run `47346270779`; Core overlay CI v2 run `47346268108`; standalone Core + Terra integration run `47346268054`; standalone Core overlay compile run `47346267999`. At ledger time these runs were queued/in progress; no result is claimed.
+- **Superseded intermediate push:** build run `47346262148` and full-report run `47346261807` were cancelled when the second workflow commit advanced the branch. They are not evidence.
+- **Verification boundary:** workflow source is updated and post-fetch verified; exact-HEAD build, full-test and artifact gates remain pending. No PNX server started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
