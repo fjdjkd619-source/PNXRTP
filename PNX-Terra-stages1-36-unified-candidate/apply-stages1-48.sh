@@ -200,6 +200,14 @@ PY
 install -D "$ROOT/source/org/powernukkitx/terra/TerraGenerator.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/TerraGenerator.java"
 
+# Use the project-owned PNXPlatform lifecycle/data-folder bridge, not the
+# upstream ./terra fallback. ConfigRegistry.loadAll() reads
+# Platform.getDataFolder()/packs, which must be the plugin's data directory.
+install -D "$ROOT/source/org/powernukkitx/terra/PNXPlatform.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/PNXPlatform.java"
+cmp "$ROOT/source/org/powernukkitx/terra/PNXPlatform.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/PNXPlatform.java"
+
 install -D "$ROOT/source/org/powernukkitx/terra/handles/PNXWorldHandle.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/handles/PNXWorldHandle.java"
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/state/SpongeBlockStateSanitizer.java" \
