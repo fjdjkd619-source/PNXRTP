@@ -3298,3 +3298,16 @@
 - **Candidate commit:** `0e7ce52954e5005dc9e2a39381a07a98e067a314`.
 - **Exact-HEAD CI:** required tests `47356889186`, full upstream report `47356889310`, standalone integration `47356889938`, standalone Core compile `47356889210`, build `47356889083`, Core overlay CI `47356889966`, and Core rebase compatibility `47356889018` have started or are queued. No pass is claimed yet.
 - **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0255 — Required regression suite and standalone Core checks passed on corrected Stage 15 candidate
+- **UTC timestamp:** 2026-12-04T14:46:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-change exact-HEAD verification).
+- **Candidate source commit:** `0e7ce52954e5005dc9e2a39381a07a98e067a314`.
+- **Required tests:** workflow `47356889186`, job `145123751002`, completed SUCCESS. The active Stage 1–47 patch chain applied, platform-neutral regression suites completed, and the targeted villager trade regression step completed successfully.
+- **Standalone Core overlay compile:** workflow `47356889210` SUCCESS.
+- **PNX Core overlay CI v2:** workflow `47356889966` SUCCESS.
+- **PNX Core rebase compatibility:** workflow `47356889018` SUCCESS.
+- **Still pending:** main JAR build `47356889083` and full upstream test report `47356889310` were compiling Terra/PNX/adapter; standalone Core + Terra integration `47356889938` remained queued. These must validate the PNXPlatform overlay, Stage 15 adapter harness, packaged ConfigPack loader bytecode guard and deployment fixture.
+- **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
