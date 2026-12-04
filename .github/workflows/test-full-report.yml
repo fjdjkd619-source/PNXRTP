@@ -17,6 +17,7 @@ permissions:
 
 jobs:
   test-full-report:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/pnx-terra-standalone-integration'
     name: test-full-report
     continue-on-error: true
     runs-on: ubuntu-latest
