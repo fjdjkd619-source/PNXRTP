@@ -3002,3 +3002,16 @@
 - **Required correction:** pass the explicit test-only property to the harness JVM invocation. Do not weaken production default behavior, change the cgroup fail-closed policy, or set this property in the server/runtime configuration.
 - **Build gate status:** build run `47325146274` was still in progress at the time of this record; full-report run `47325146229` was also in progress. No final upstream package outcome can be stated yet.
 - **Verification boundary:** this entry records evidence only; no source changed here. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0232 — Runtime harness uses explicit heap-only test mode when cgroups are absent
+- **UTC timestamp:** 2026-12-04T11:31:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (source change following LOG-0231).
+- **Changed file:** `PNX-Terra-stages1-36-unified-candidate/validation/run-runtime-contract-compile.sh`; commit `cc21283450692812333130d48caed93e6721a3f7`; final blob `9e4d760945872c84335120d5b47060c05d74206d`.
+- **Correction:** added `-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true` only to the standalone Java invocation of `PnxGenerationJournalRuntimeLifecycleTest`. This uses the existing explicit test-only escape hatch in `JournalHeapBudget` when the CI runner does not expose cgroup memory files. The javac compile remains unchanged.
+- **Production safety:** no production Java source, cgroup detection, fail-closed behavior, heap admission algorithm, server JVM options, or Gradle runtime flags were changed. The property is not added to build workflows or server configuration.
+- **Post-change fetch verification:** fetched the script from the active branch and confirmed the property is attached to exactly the runtime lifecycle test JVM invocation.
+- **Verification status:** IMPLEMENTED + POST-FETCH-VERIFIED. Exact-source required-tests run is pending; no test pass is claimed yet.
+- **Other open gate:** the upstream package build and full-report runs from LOG-0230 were still in progress at the time of this change; their terminal outcomes must be inspected separately.
+- **Verification boundary:** no server runtime. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
