@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   push:
     branches: [pnx-terra-standalone-integration]
+    paths-ignore:
+      - PROJECT_EXECUTION_LEDGER_10_STAGES.md
 
 permissions:
   contents: read
