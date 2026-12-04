@@ -3053,3 +3053,16 @@
 - **Post-write source verification:** fetched both changed files from the active branch; confirmed `PNX_JAVA_HOME=JAVA_HOME_21_X64`, explicit JDK 25 Lombok compatibility note, and JDK 21 selection for PNX/adapter full-test invocations.
 - **Next gate:** run exact-HEAD CI on the latest active branch HEAD. Verify PNX compilation first; if it passes, inspect adapter compilation independently. Full Gradle tests are not yet certified.
 - **Verification boundary:** no server runtime. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+### 2026-12-04 — LOG-0236 — Post-JDK21 CI: upstream adapter classpath still lacks PNX generation API
+- **UTC timestamp:** 2026-12-04T13:10:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (exact-source CI diagnosis after LOG-0235).
+- **Source commit under test:** `5f733cd62630aabdf717ec516ad2640f0ff70c11`.
+- **CI results:** required tests `47336098568` PASSED; PNX Core overlay CI v2 `47336098708` PASSED; standalone Core overlay compile `47336098742` PASSED; standalone Core + Terra integration `47336098833` PASSED. Main build `47336098627` FAILED. Full-report run `47336098756` has workflow conclusion success but job conclusion failure; its full-test step was skipped, so no full upstream test pass is certified.
+- **Failure evidence:** JDK 21 eliminated the previous Lombok/Javac TypeTag UNKNOWN error. PNX upstream buildForGithubAction and publishToMavenLocal completed successfully, but adapter compileJava cannot resolve PNX API types including ChunkGenerationDependency, ChunkGenerationState, ChunkGenerationTask, Level, and PNX block/entity/NBT packages. The helper supplies $PNX/build/powernukkitx.jar as the adapter compileOnly file dependency. This indicates the ordinary upstream PNX build artifact/classpath is not the same API surface as the separately successful standalone Core + Terra overlay integration build.
+- **Workflow report caveat:** full-report job-level continue-on-error allows workflow conclusion success despite job failure. Treat job conclusion and test step outcome as authoritative; full Gradle test suites did not run.
+- **Current diagnosis:** main packaging path compiles the adapter against a PNX artifact that does not contain the generation API expected by this adapter revision. Do not paper over this by adding stubs or excluding production adapter classes. The successful standalone Core + Terra integration workflow is the evidence-backed build path to compare and align with.
+- **No production source changes made in this checkpoint.** No server runtime started.
+- **Next action:** compare the standalone Core + Terra integration workflow's exact Core overlay source/build/artifact wiring against build.yml and verify-upstream-build.sh; make the main build consume the same verified standalone Core output/API or explicitly split unsupported packaging path. Then rerun exact-HEAD build and full-report gates.
+- **Status:** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
