@@ -53,10 +53,10 @@ final class JournalDiskBudget {
         if (capacity <= 0 || usable < 0)
             throw new IOException("Journal FileStore capacity/usable-space query is unavailable");
         long safetyReserve = Math.max(MINIMUM_SAFETY_RESERVE, capacity / 5L);
-        long committed = inventory.bytesByStore().getOrDefault(JournalCommittedDiskUsage.storeKey(store), 0L);
+        StoreKey key = StoreKey.of(path);
+        long committed = inventory.bytesByStore().getOrDefault(key.deviceId(), 0L);
         long maximumCommitted = calculateMaximumCommittedBytes(
                 capacity, usable, committed, safetyReserve, MAINTENANCE_HEADROOM);
-        StoreKey key = StoreKey.of(store);
         synchronized (MONITOR) {
             Reservations active = RESERVED.getOrDefault(key, Reservations.ZERO);
             long projectedCommitted;
@@ -108,7 +108,7 @@ final class JournalDiskBudget {
         if (capacity <= 0 || usable < 0)
             throw new IOException("Journal FileStore capacity/usable-space query is unavailable");
         long safetyReserve = Math.max(MINIMUM_SAFETY_RESERVE, capacity / 5L);
-        StoreKey key = StoreKey.of(store);
+        StoreKey key = StoreKey.of(path);
         synchronized (MONITOR) {
             Reservations active = RESERVED.getOrDefault(key, Reservations.ZERO);
             long activePhysical;
@@ -174,8 +174,7 @@ final class JournalDiskBudget {
     }
 
     static long reservedBytesForTest(Path path) throws IOException {
-        FileStore store = Files.getFileStore(path);
-        Reservations reservations = reservedForTest(StoreKey.of(store));
+        Reservations reservations = reservedForTest(StoreKey.of(path));
         try {
             return Math.addExact(Math.addExact(reservations.transientBytes(),
                     reservations.maintenance()), reservations.committed());
@@ -185,7 +184,7 @@ final class JournalDiskBudget {
     }
 
     static long committedReservedBytesForTest(Path path) throws IOException {
-        return reservedForTest(StoreKey.of(Files.getFileStore(path))).committed();
+        return reservedForTest(StoreKey.of(path)).committed();
     }
 
     private static Reservations reservedForTest(StoreKey key) {
@@ -196,9 +195,9 @@ final class JournalDiskBudget {
 
     private enum ReservationKind { TRANSIENT, MAINTENANCE, COMMITTED }
 
-    private record StoreKey(String name, String type) {
-        static StoreKey of(FileStore store) {
-            return new StoreKey(String.valueOf(store.name()), String.valueOf(store.type()));
+    private record StoreKey(String deviceId) {
+        static StoreKey of(Path path) throws IOException {
+            return new StoreKey(JournalCommittedDiskUsage.storeKey(path));
         }
     }
 
