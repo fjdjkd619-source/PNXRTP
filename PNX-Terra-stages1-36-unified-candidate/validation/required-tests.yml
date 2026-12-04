@@ -1,5 +1,5 @@
 version: 1
-branch: R16
+branch: pnx-terra-standalone-integration
 trigger:
   push: true
   pull_request: true
