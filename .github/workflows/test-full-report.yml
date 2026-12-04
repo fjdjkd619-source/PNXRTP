@@ -90,6 +90,12 @@ jobs:
           distribution: temurin
           java-version: "25"
 
+      - name: Set up Java 21 for Terra and adapter Gradle wrappers
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
       - name: Configure Gradle dependency cache
         uses: gradle/actions/setup-gradle@v4
 
@@ -167,13 +173,13 @@ jobs:
           REPORT_DIR="$RUNNER_TEMP/full-test-report"
           mkdir -p "$REPORT_DIR"
 
-          (cd "$GITHUB_WORKSPACE/terra" && ./gradlew --no-build-cache --max-workers=2 test --stacktrace) 2>&1 | tee "$REPORT_DIR/terra-test.log"
+          (cd "$GITHUB_WORKSPACE/terra" && JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH" ./gradlew --no-build-cache --max-workers=2 test --stacktrace) 2>&1 | tee "$REPORT_DIR/terra-test.log"
           terra_status=${PIPESTATUS[0]}
 
-          (cd "$GITHUB_WORKSPACE/pnx" && ./gradlew --no-build-cache --max-workers=2 test --stacktrace) 2>&1 | tee "$REPORT_DIR/pnx-test.log"
+          (cd "$GITHUB_WORKSPACE/pnx" && JAVA_HOME="$JAVA_HOME_25_X64" PATH="$JAVA_HOME_25_X64/bin:$PATH" ./gradlew --no-build-cache --max-workers=2 test --stacktrace) 2>&1 | tee "$REPORT_DIR/pnx-test.log"
           pnx_status=${PIPESTATUS[0]}
 
-          (cd "$GITHUB_WORKSPACE/adapter" && ./gradlew --no-build-cache --max-workers=2 test -PpnxJar="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" --stacktrace) 2>&1 | tee "$REPORT_DIR/adapter-test.log"
+          (cd "$GITHUB_WORKSPACE/adapter" && JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH" ./gradlew --no-build-cache --max-workers=2 test -PpnxJar="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" --stacktrace) 2>&1 | tee "$REPORT_DIR/adapter-test.log"
           adapter_status=${PIPESTATUS[0]}
 
           printf 'terra=%s\npnx=%s\nadapter=%s\n' "$terra_status" "$pnx_status" "$adapter_status" > "$REPORT_DIR/test-exit-codes.txt"
