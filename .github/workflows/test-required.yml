@@ -3,8 +3,12 @@ name: PNXRTP required tests
 on:
   push:
     branches: [pnx-terra-standalone-integration]
+    paths-ignore:
+      - PROJECT_EXECUTION_LEDGER_10_STAGES.md
   pull_request:
     branches: [pnx-terra-standalone-integration]
+    paths-ignore:
+      - PROJECT_EXECUTION_LEDGER_10_STAGES.md
 
 permissions:
   contents: read
