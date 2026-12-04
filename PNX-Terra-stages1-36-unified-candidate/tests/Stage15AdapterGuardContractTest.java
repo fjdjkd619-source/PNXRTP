@@ -7,6 +7,7 @@ public final class Stage15AdapterGuardContractTest {
         verifiedProfileReadEnvelopeIncludesWritePreflightReads();
         implicitWriteInspectionUsesWriteEnvelopeAndDoesNotConsumeScriptReadBudget();
         unknownProfilesAreStrictDenyAll();
+        runtimeBoundedEntityProfilesAreNotStaticallyVerified();
         nestedDependenciesAreExplicit();
         System.out.println("Stage15AdapterGuardContractTest: PASS");
     }
@@ -67,6 +68,17 @@ public final class Stage15AdapterGuardContractTest {
         expect(BoundsViolationException.class, () -> guard.beforeWrite(0, 64, 0));
         check(guard.snapshot().state() == PlacementRuntimeGuard.State.FAILED,
                 "the first write under an unverified root fails closed");
+    }
+
+    private static void runtimeBoundedEntityProfilesAreNotStaticallyVerified() {
+        ScriptBoundsProfile profile = OrigenBoundsCatalog.find("mangrove_tree_procedural")
+                .orElseThrow(() -> new AssertionError("runtime-bounded mangrove profile must be inventoried"));
+        check(profile.evidence().contains("RUNTIME_BOUNDED_FALLBACK"),
+                "mangrove profile must remain explicitly runtime-bounded");
+        check(profile.maxEntitySpawns() > 0,
+                "entity-bearing runtime-bounded profile must retain its finite entity budget");
+        expect(IllegalStateException.class,
+                () -> OrigenBoundsCatalog.requireVerified("mangrove_tree_procedural"));
     }
 
     private static void nestedDependenciesAreExplicit() {
