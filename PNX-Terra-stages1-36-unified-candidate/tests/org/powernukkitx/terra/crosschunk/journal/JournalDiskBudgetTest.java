@@ -58,7 +58,7 @@ public final class JournalDiskBudgetTest {
         JournalCommittedDiskUsage.registerRoot(root);
         JournalCommittedDiskUsage.Snapshot inventory = JournalCommittedDiskUsage.reconcileRoot();
         FileStore store = Files.getFileStore(root);
-        long committed = inventory.bytesByStore().getOrDefault(JournalCommittedDiskUsage.storeKey(store), 0L);
+        long committed = inventory.bytesByStore().getOrDefault(JournalCommittedDiskUsage.storeKey(root), 0L);
         require(committed == 17L,
                 "global root inventory omitted a WAL belonging to a world that is not open");
 
