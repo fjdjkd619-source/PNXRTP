@@ -3400,3 +3400,20 @@
 - **Bytecode inspection:** `PNXPlatform` references the loaded `TerraPlugin` instance and its inherited data-folder method; Terra `ConfigRegistry` resolves `Platform.getDataFolder()/packs`. The workflow guard correction for this verified bytecode is recorded in LOG-0261.
 - **Limit:** this verifies artifact integrity and deployment layout inputs only. It does not prove live plugin startup, generator attachment, chunk generation or save/reload behavior.
 - **No production source changed.** No server runtime started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+### 2026-12-04 — LOG-0263 — Corrected standalone integration passes; deployment configuration smoke-tested
+- **UTC timestamp:** 2026-12-04T16:34:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-workflow-correction build, artifact and deployment-script verification).
+- **Candidate workflow commit:** `b795d6a8cfea359b1692f9a209cd9462bce0dcb2`.
+- **Main build:** workflow `47375570864` — SUCCESS.
+- **Standalone integration:** workflow `47375570854` — SUCCESS. The previously false-negative deployment bytecode gate now passes.
+- **Required regression suite:** workflow `47375571144` — SUCCESS.
+- **Core overlay CI:** workflow `47375570809` — SUCCESS; standalone Core compile `47375570963` — SUCCESS.
+- **Fresh integration artifact:** artifact `15862148771`, downloaded and extracted. ZIP integrity test passed. Independent `sha256sum -c SHA256SUMS.txt` verified all 1,241 packaged files; zero checksum failures.
+- **Catalog audit:** 235 feature roots and 235 generated profiles; 118 static, 117 runtime-bounded, 24 YAML-static; zero unverified deny-all profiles. This is a package/catalog result, not evidence of live generation.
+- **Bytecode recheck:** packaged `PNXPlatform` references `TerraPlugin.getInstance` and `TerraPlugin.getDataFolder`, matching the corrected CI guard and the actual compiled receiver type.
+- **Deployment script smoke test:** created an isolated temporary server layout with the packaged adapter and ConfigPack, ran `configure-terra-world.sh`, and verified it changed only the overworld generator to `terra`, retained the original seed and existing preset options, preserved Nether/End and unrelated configuration, and emitted a backup. Result: PASS.
+- **Full upstream test report:** workflow `47375570894` remains IN PROGRESS in the full Gradle test-suite step. The new isolated PNX baseline diagnostic step completed at the workflow-step level, but its captured exit-code artifact is not yet available; no conclusion about the `BlockEntityPickNbtTest` baseline failure is claimed.
+- **Limits:** no live PNX server was started; plugin enable, ConfigPack runtime load, default-world generator attachment, generated chunk contents and save/reload remain unverified. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+- **Production Java implementation:** unchanged in this checkpoint.
