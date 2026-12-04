@@ -2763,3 +2763,20 @@
 - **Branch verification:** target branch HEAD is `3f38c03c005b1b531fbbdcbdaea726202f499339`; LOG-0210, LOG-0211 and LOG-0212 are present in the branch ledger. The implementation commits and test commit are ancestors of this HEAD.
 - **CI status:** queried Actions runs for `pnx-terra-standalone-integration` and commit status for the code/test commit `1cc869ab622a3092883aa43192d27ce648a19f6f` and ledger HEAD `3f38c03c005b1b531fbbdcbdaea726202f499339`. No new run or status check is attached to these commits yet (`total_count=0`). Existing successful runs predate the Linux identity implementation and cannot certify it. Do not mark BUILD PASSED or TESTS PASSED for LOG-0212.
 - **Current disposition:** Linux provider shape is locally PROBED on JDK 21; source remains IMPLEMENTED + SOURCE-VERIFIED; target Java 25 build/regression and full integration are PENDING. No live server was started. Stage 1.3 remains IN PROGRESS; no Stage 1.4 transition.
+
+
+
+### 2026-12-04 — LOG-0214 — CI workflows restricted to the active integration branch
+- **UTC date:** 2026-12-04.
+- **Стадия / мини-стадия:** 1 / 1.3 (CI routing correction; does not advance the stage).
+- **Target branch:** `pnx-terra-standalone-integration`.
+- **Root cause found:** all three active workflow files were filtered to `R16`; build and test jobs also hard-coded checkout of `R16`. As a result, these workflows did not validate the current working branch.
+- **Files changed:**
+  - `.github/workflows/build.yml`: push and pull-request filters now target only `pnx-terra-standalone-integration`; build checkout uses the triggering PR head SHA or push SHA; concurrency/artifact labels updated. Manual dispatch is guarded so the job runs only when dispatched from the active branch.
+  - `.github/workflows/test-required.yml`: push and pull-request filters now target only the active branch; candidate checkout uses the triggering PR head SHA or push SHA; concurrency label updated.
+  - `.github/workflows/test-full-report.yml`: pull-request filter now targets only the active branch; candidate checkout uses the triggering PR head SHA or push SHA; report metadata and concurrency label updated.
+  - `PNX-Terra-stages1-36-unified-candidate/validation/required-tests.yml`: declared branch changed from `R16` to the active branch so the required-test inventory assertion agrees with CI routing.
+- **Commits:** build workflow `a455260d6ce8bf74e4180eb2f71b2ae9b6f4a9f8`; required tests workflow `26d596de0ffe8ce885a5551ba1143d3fd4ee3c4d`; full report workflow `6c47c24cb159cf926be7ebc5a6fdd1e66fdc1a13`; required-test inventory `afe77156947cb47f98dff4f5160514038af02933`.
+- **Post-change fetch verification:** all four files were fetched again from the active branch. The three workflow files contain the active-branch trigger filters and no longer contain a hard-coded `ref: R16`; all candidate checkouts use the triggering commit expression. The required-test inventory declares the active branch.
+- **Verification still pending:** no GitHub Actions run has yet been observed for these new commits. YAML parsing, workflow execution, Java 25 setup and actual build/test outcomes remain unverified. The build and test workflows still use Java 21 as their configured toolchain; Java 25 migration is a separate required decision/check and was not silently changed here.
+- **Current disposition:** CI routing corrected and source-verified; workflow execution/build/tests PENDING. Stage 1.3 remains IN PROGRESS; no Stage 1.4 transition. No server was started.
