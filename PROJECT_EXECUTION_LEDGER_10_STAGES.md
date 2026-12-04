@@ -2753,3 +2753,13 @@
 - **Post-change source verification:** re-fetched both production files and the test file from the target branch. Confirmed the old `StoreKey.of(FileStore)` and `storeKey(FileStore)` APIs are absent, path-based identity is present, and the new test is invoked from the test main. Target branch HEAD is `1cc869ab622a3092883aa43192d27ce648a19f6f`; all three source/test commits are on `pnx-terra-standalone-integration`.
 - **Verification still pending:** no post-change Java 25 compile, regression result, or full integration result has yet been observed. The same-device test uses two paths on one device; an actual privileged bind-mount test is not part of this harness. This implementation keys by Linux `st_dev`; separate quota domains sharing one device remain outside the certified envelope and require target-host mount/quota review in Stage 9/10. No live server was started.
 - **Current disposition:** IMPLEMENTED + SOURCE-VERIFIED; BUILD/TESTS PENDING. Stage 1.3 remains IN PROGRESS; no Stage 1.4 transition.
+
+
+
+### 2026-12-04 — LOG-0213 — Linux identity provider probe completed; Java 25 CI not yet attached to the new commit
+- **UTC date:** 2026-12-04.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-implementation verification progress).
+- **Local provider probe:** ran a standalone Java probe in the available Linux container using OpenJDK 21.0.12.1. `Files.getAttribute(tempDirectory, "unix:dev")` returned numeric value `27` of type `java.lang.Long`. This confirms the expected attribute shape on this Linux/JDK 21 provider only; it is not a Java 25 build/test result and does not replace the target JDK 25 CI.
+- **Branch verification:** target branch HEAD is `3f38c03c005b1b531fbbdcbdaea726202f499339`; LOG-0210, LOG-0211 and LOG-0212 are present in the branch ledger. The implementation commits and test commit are ancestors of this HEAD.
+- **CI status:** queried Actions runs for `pnx-terra-standalone-integration` and commit status for the code/test commit `1cc869ab622a3092883aa43192d27ce648a19f6f` and ledger HEAD `3f38c03c005b1b531fbbdcbdaea726202f499339`. No new run or status check is attached to these commits yet (`total_count=0`). Existing successful runs predate the Linux identity implementation and cannot certify it. Do not mark BUILD PASSED or TESTS PASSED for LOG-0212.
+- **Current disposition:** Linux provider shape is locally PROBED on JDK 21; source remains IMPLEMENTED + SOURCE-VERIFIED; target Java 25 build/regression and full integration are PENDING. No live server was started. Stage 1.3 remains IN PROGRESS; no Stage 1.4 transition.
