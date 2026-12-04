@@ -5,8 +5,12 @@ on:
   workflow_dispatch:
   push:
     branches: [pnx-terra-standalone-integration]
+    paths-ignore:
+      - PROJECT_EXECUTION_LEDGER_10_STAGES.md
   pull_request:
     branches: [pnx-terra-standalone-integration]
+    paths-ignore:
+      - PROJECT_EXECUTION_LEDGER_10_STAGES.md
 
 concurrency:
   group: pnx-terra-standalone-build
