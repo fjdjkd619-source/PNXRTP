@@ -3369,3 +3369,22 @@
 - **Core checks:** PNX Core overlay CI `47358397679`, standalone Core overlay compile `47358397613`, and PNX Core rebase compatibility `47358397442` completed SUCCESS.
 - **Still pending:** full upstream report `47358397574` and main build `47358397564` were compiling Terra/PNX/adapter; standalone Core + Terra integration `47358397463` was running its Gradle configuration/build steps. The full report must exercise the generated-catalog branch of the Stage 15 test; integration must pass the packaged PNXPlatform/ConfigRegistry bytecode guard.
 - **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+### 2026-12-04 — LOG-0261 — Exact-HEAD failures isolated; deployment bytecode guard corrected and PNX baseline control added
+- **UTC timestamp:** 2026-12-04T16:19:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-LOG-0260 full-report and integration diagnosis).
+- **Candidate source commit tested:** `cb2d9f67840de1151f835aeda0f8e84082cdbcfb`.
+- **Build:** workflow `47358397564` — SUCCESS.
+- **Required regression suite:** workflow `47358397632` — SUCCESS.
+- **Core checks:** overlay CI `47358397679`, standalone overlay compile `47358397613`, and Core rebase compatibility `47358397442` — SUCCESS.
+- **Terra Gradle tests:** exit code 0.
+- **PNX Gradle tests:** exit code 1; 1,442 tests completed with one failure in `BlockEntityPickNbtTest.campfireFoodIsNotCopied()`. Failure: `ClassCastException: java.lang.Boolean cannot be cast to TickingAreaManager`. The failure is observed; its origin (pinned baseline vs candidate overlay/test interaction) is not yet established.
+- **Adapter main-based tests:** `ADAPTER_MAIN_TESTS=PASS (12 tests)`; all 12 discovered adapter entry points completed, including Stage 15 and Stage 31 bounds contract tests. Adapter compile exit code 0.
+- **Standalone integration:** workflow `47358397463` compiled and packaged successfully; ConfigPack migration, complete bounds catalog generation, Stage 1–48 application and packaged catalog validation passed. Final deployment-layout gate failed because the workflow expected bytecode reference `PluginBase.getDataFolder`, while the verified adapter JAR emits `TerraPlugin.getDataFolder` (the inherited method is invoked through a receiver whose static type is TerraPlugin). This was a false-negative CI assertion, not a missing data-folder call.
+- **Artifact inspection:** downloaded integration artifact `15853774010`; inspected `PNXPlatform` with `javap`. Confirmed `TerraPlugin.getInstance` and `TerraPlugin.getDataFolder` references in the static initializer. Confirmed Terra `ConfigRegistry` calls `Platform.getDataFolder()` and appends `packs`.
+- **Workflow correction committed:** `b795d6a8cfea359b1692f9a209cd9462bce0dcb2`.
+  - `.github/workflows/standalone-terra-compat.yml`: corrected the bytecode guard to require the actual `TerraPlugin.getInstance` and `TerraPlugin.getDataFolder` references.
+  - `.github/workflows/test-full-report.yml`: added a diagnostic run of `BlockEntityPickNbtTest` against the pinned, unmodified PNX baseline before applying candidate overlays. Its exit code and log are retained separately; the diagnostic does not suppress or alter the later full-suite result. This will determine whether the observed PNX failure predates the candidate overlay.
+- **Exact-HEAD CI after workflow correction:** full report `47375570894`, standalone integration `47375570854`, build `47375570864`, required tests `47375571144`, Core overlay CI `47375570809`, and standalone Core compile `47375570963` were IN PROGRESS at this checkpoint. No result is claimed for these runs yet.
+- **No production Java implementation changed in this checkpoint.** No PNX server runtime started. Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
