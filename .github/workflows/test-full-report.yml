@@ -173,8 +173,24 @@ jobs:
           (cd "$GITHUB_WORKSPACE/pnx" && JAVA_HOME="$JAVA_HOME_25_X64" PATH="$JAVA_HOME_25_X64/bin:$PATH" ./gradlew --no-build-cache --max-workers=2 test --stacktrace) 2>&1 | tee "$REPORT_DIR/pnx-test.log"
           pnx_status=${PIPESTATUS[0]}
 
-          (cd "$GITHUB_WORKSPACE/adapter" && JAVA_HOME="$JAVA_HOME_25_X64" PATH="$JAVA_HOME_25_X64/bin:$PATH" "$GITHUB_WORKSPACE/pnx/gradlew" -p "$GITHUB_WORKSPACE/adapter" --no-build-cache --max-workers=2 test -PpnxJar="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" --stacktrace) 2>&1 | tee "$REPORT_DIR/adapter-test.log"
-          adapter_status=${PIPESTATUS[0]}
+          (
+            export JAVA_HOME="$JAVA_HOME_25_X64"
+            export PATH="$JAVA_HOME/bin:$PATH"
+            cd "$GITHUB_WORKSPACE/adapter"
+            "$GITHUB_WORKSPACE/pnx/gradlew" -p "$GITHUB_WORKSPACE/adapter" --no-build-cache --max-workers=2 testClasses -PpnxJar="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" --stacktrace
+          ) 2>&1 | tee "$REPORT_DIR/adapter-test-compile.log"
+          adapter_compile_status=${PIPESTATUS[0]}
+          if [[ "$adapter_compile_status" -eq 0 ]]; then
+            (
+              export JAVA_HOME="$JAVA_HOME_25_X64"
+              export PATH="$JAVA_HOME/bin:$PATH"
+              TERRA_JAR="$(find "$GITHUB_WORKSPACE/terra/platforms/bukkit/common/build/libs" -maxdepth 1 -type f -name '*shaded.jar' -print -quit)"
+              bash "$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate/validation/run-adapter-main-tests.sh" "$GITHUB_WORKSPACE/adapter" "$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" "$TERRA_JAR"
+            ) 2>&1 | tee "$REPORT_DIR/adapter-main-tests.log"
+            adapter_status=${PIPESTATUS[0]}
+          else
+            adapter_status=$adapter_compile_status
+          fi
 
           printf 'terra=%s\npnx=%s\nadapter=%s\n' "$terra_status" "$pnx_status" "$adapter_status" > "$REPORT_DIR/test-exit-codes.txt"
           if [[ "$terra_status" -ne 0 || "$pnx_status" -ne 0 || "$adapter_status" -ne 0 ]]; then
@@ -191,20 +207,35 @@ jobs:
           set -euo pipefail
           REPORT_DIR="$RUNNER_TEMP/full-test-report"
           mkdir -p "$REPORT_DIR"
+          TERRA_STATUS=not-run
+          PNX_STATUS=not-run
+          ADAPTER_STATUS=not-run
+          if [[ -f "$REPORT_DIR/test-exit-codes.txt" ]]; then
+            while IFS='=' read -r key value; do
+              case "$key" in
+                terra) TERRA_STATUS="$value" ;;
+                pnx) PNX_STATUS="$value" ;;
+                adapter) ADAPTER_STATUS="$value" ;;
+              esac
+            done < "$REPORT_DIR/test-exit-codes.txt"
+          else
+            echo "terra=not-run" > "$REPORT_DIR/test-exit-codes.txt"
+            echo "pnx=not-run" >> "$REPORT_DIR/test-exit-codes.txt"
+            echo "adapter=not-run" >> "$REPORT_DIR/test-exit-codes.txt"
+          fi
           cat > "$REPORT_DIR/test-full-report-status.md" <<EOF
           # PNXRTP full-test report
 
           - Branch checked out: pnx-terra-standalone-integration
           - Upstream preparation and packaging: ${UPSTREAM_BUILD_OUTCOME:-not-run}
           - Full upstream test step: ${FULL_TESTS_OUTCOME:-not-run}
-          - Terra test command: `(cd terra && ./gradlew --no-build-cache --max-workers=2 test --stacktrace)`
-          - PNX test command: `(cd pnx && JAVA_HOME=JAVA_HOME_25_X64 ./gradlew --no-build-cache --max-workers=2 test --stacktrace)`
-          - PNX-Terra test command: `(cd adapter && JAVA_HOME=JAVA_HOME_25_X64 ./gradlew --no-build-cache --max-workers=2 test -PpnxJar=... --stacktrace)`
-          - Blocking: job result reflects the actual full-test outcome; no job-level error suppression.
+          - Terra Gradle test exit code: ${TERRA_STATUS}
+          - PNX Gradle test exit code: ${PNX_STATUS}
+          - Adapter testClasses compile exit code and main-based harness result: ${ADAPTER_STATUS}
+          - Adapter tests are executed by run-adapter-main-tests.sh; every adapter *Test.java must expose a public static main method.
+          - The status report contains no executable shell snippets; test results come only from test-exit-codes.txt.
+          - Blocking: job result reflects actual test outcomes; test-discovery failures are not suppressed.
           EOF
-          if [[ ! -f "$REPORT_DIR/test-exit-codes.txt" ]]; then
-            echo "Full Gradle test commands were not reached; see job outcome above." > "$REPORT_DIR/test-exit-codes.txt"
-          fi
 
       - name: Upload full-test logs and evidence
         if: always()
