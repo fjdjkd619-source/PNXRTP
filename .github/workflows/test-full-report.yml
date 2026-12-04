@@ -23,7 +23,6 @@ jobs:
   test-full-report:
     if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/pnx-terra-standalone-integration'
     name: test-full-report
-    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -34,11 +33,11 @@ jobs:
           path: candidate
           fetch-depth: 0
 
-      - name: Checkout pinned PowerNukkitX
+      - name: Checkout verified standalone PowerNukkitX Core baseline
         uses: actions/checkout@v4
         with:
-          repository: PowerNukkitX/PowerNukkitX
-          ref: c57499365737654eca32df008751ef6bca5af142
+          repository: fjdjkd619-source/PNXRTP
+          ref: 94366754702c88cdeea4a2f6316a6785c1099251
           path: pnx
 
       - name: Checkout pinned Terra 6.6.1
@@ -122,7 +121,7 @@ jobs:
             --root "$GITHUB_WORKSPACE/terra-config" \
             --expected-head 445848bc9f9f28fab1d760f01f9a552d93944681 \
             --pnx-root "$GITHUB_WORKSPACE/pnx" \
-            --pnx-expected-head c57499365737654eca32df008751ef6bca5af142 \
+            --pnx-expected-head 94366754702c88cdeea4a2f6316a6785c1099251 \
             --output "$RUNNER_TEMP/terra-configpack-inventory.json"
           python3 "$CANDIDATE/tools/generate_bounds_profiles.py" \
             --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
@@ -133,24 +132,19 @@ jobs:
           install -D "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
             "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
           bash "$CANDIDATE/apply-stages1-48.sh" \
+            --standalone-core \
             --pnx "$GITHUB_WORKSPACE/pnx" \
             --terra "$GITHUB_WORKSPACE/terra" \
             --adapter "$GITHUB_WORKSPACE/adapter" \
-            --pnx-ref c57499365737654eca32df008751ef6bca5af142
+            --pnx-ref 94366754702c88cdeea4a2f6316a6785c1099251
 
-      - name: Apply PNX villager trade and natural spawning fixes
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/apply-mob-optimization.py \
-            --pnx-root "$GITHUB_WORKSPACE/pnx"
       - name: Compile and package Terra, PNX and adapter
         id: upstream-build
         shell: bash
         run: |
           set +e
           for attempt in 1 2 3; do
-            bash candidate/PNX-Terra-stages1-36-unified-candidate/validation/verify-upstream-build.sh \
+            bash candidate/PNX-Terra-stages1-36-unified-candidate/validation/verify-standalone-core-build.sh \
               --pnx "$GITHUB_WORKSPACE/pnx" \
               --terra "$GITHUB_WORKSPACE/terra" \
               --adapter "$GITHUB_WORKSPACE/adapter" 2>&1 | tee "$RUNNER_TEMP/upstream-build-$attempt.log"
@@ -176,10 +170,10 @@ jobs:
           (cd "$GITHUB_WORKSPACE/terra" && JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH" ./gradlew --no-build-cache --max-workers=2 test --stacktrace) 2>&1 | tee "$REPORT_DIR/terra-test.log"
           terra_status=${PIPESTATUS[0]}
 
-          (cd "$GITHUB_WORKSPACE/pnx" && JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH" ./gradlew --no-build-cache --max-workers=2 test --stacktrace) 2>&1 | tee "$REPORT_DIR/pnx-test.log"
+          (cd "$GITHUB_WORKSPACE/pnx" && JAVA_HOME="$JAVA_HOME_25_X64" PATH="$JAVA_HOME_25_X64/bin:$PATH" ./gradlew --no-build-cache --max-workers=2 test --stacktrace) 2>&1 | tee "$REPORT_DIR/pnx-test.log"
           pnx_status=${PIPESTATUS[0]}
 
-          (cd "$GITHUB_WORKSPACE/adapter" && JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH" "$GITHUB_WORKSPACE/pnx/gradlew" -p "$GITHUB_WORKSPACE/adapter" --no-build-cache --max-workers=2 test -PpnxJar="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" --stacktrace) 2>&1 | tee "$REPORT_DIR/adapter-test.log"
+          (cd "$GITHUB_WORKSPACE/adapter" && JAVA_HOME="$JAVA_HOME_25_X64" PATH="$JAVA_HOME_25_X64/bin:$PATH" "$GITHUB_WORKSPACE/pnx/gradlew" -p "$GITHUB_WORKSPACE/adapter" --no-build-cache --max-workers=2 test -PpnxJar="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" --stacktrace) 2>&1 | tee "$REPORT_DIR/adapter-test.log"
           adapter_status=${PIPESTATUS[0]}
 
           printf 'terra=%s\npnx=%s\nadapter=%s\n' "$terra_status" "$pnx_status" "$adapter_status" > "$REPORT_DIR/test-exit-codes.txt"
@@ -204,9 +198,9 @@ jobs:
           - Upstream preparation and packaging: ${UPSTREAM_BUILD_OUTCOME:-not-run}
           - Full upstream test step: ${FULL_TESTS_OUTCOME:-not-run}
           - Terra test command: `(cd terra && ./gradlew --no-build-cache --max-workers=2 test --stacktrace)`
-          - PNX test command: `(cd pnx && ./gradlew --no-build-cache --max-workers=2 test --stacktrace)`
-          - PNX-Terra test command: `(cd adapter && ./gradlew --no-build-cache --max-workers=2 test -PpnxJar=... --stacktrace)`
-          - Blocking: no; this workflow uses job-level `continue-on-error: true`.
+          - PNX test command: `(cd pnx && JAVA_HOME=JAVA_HOME_25_X64 ./gradlew --no-build-cache --max-workers=2 test --stacktrace)`
+          - PNX-Terra test command: `(cd adapter && JAVA_HOME=JAVA_HOME_25_X64 ./gradlew --no-build-cache --max-workers=2 test -PpnxJar=... --stacktrace)`
+          - Blocking: job result reflects the actual full-test outcome; no job-level error suppression.
           EOF
           if [[ ! -f "$REPORT_DIR/test-exit-codes.txt" ]]; then
             echo "Full Gradle test commands were not reached; see job outcome above." > "$REPORT_DIR/test-exit-codes.txt"
