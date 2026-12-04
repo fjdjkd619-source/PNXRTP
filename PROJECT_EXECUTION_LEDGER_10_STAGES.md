@@ -3322,3 +3322,16 @@
 - **Test mismatch:** the synchronized Stage 15 test currently asserts the source placeholder's zero-sized fallback. The required-tests workflow passed because it does not execute the adapter main-based test harness; the full-report workflow does execute it. The adapter test must validate the finite fallback actually applied by the supplemental patch.
 - **Required correction:** update `unknownProfilesAreStrictDenyAll` to assert the finite runtime envelope, zero entity budget, wildcard nested permission under the shared guard, max horizontal reach 32, one allowed edge write and one out-of-envelope write that fails the root. Keep the optional mangrove assertion for generated-catalog mode.
 - **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0257 — Stage 15 test aligned to finite fallback enforced by runtime hardening patch
+- **UTC timestamp:** 2026-12-04T14:48:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (test correction after LOG-0256).
+- **Changed source:** candidate `tests/Stage15AdapterGuardContractTest.java` and synchronized hunk in `patches/15-stage15-adapter.patch`.
+- **Correction:** the unknown-root test now asserts the actual fallback supplied by the supplemental production patch: X/Z ±32, Y ±128, 65,536 reads/writes, zero entity spawns, shared wildcard nested guard, and scheduler reach of at least 32. It verifies an edge write is accepted and a write just outside the envelope fails the root placement.
+- **Generated-catalog mode:** the optional mangrove assertion remains active when the generated profile exists; it checks runtime-fallback evidence, positive entity budget and rejection by `requireVerified`. Source-only mode can omit the generated profile.
+- **Patch consistency:** candidate test and Stage 15 patch hunk fetched and verified byte-for-byte identical; stale zero-budget assertions and waterfall references are absent.
+- **Candidate commit:** `5387e80d38712d3f377096b7fecb014acbdedff8`.
+- **Exact-HEAD CI:** required tests `47358022355`, full report `47358022351`, build `47358022435`, standalone integration `47358022618`, Core overlay CI `47358022516`, standalone compile `47358022357`, and Core rebase `47358022422` have started or are queued. No result is claimed yet.
+- **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
