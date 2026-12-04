@@ -16,6 +16,7 @@ public final class JournalCommittedDiskUsageTest {
         placementJournalRefreshesInventoryOnOpenAndClose();
         reportsTornTailEvidenceCountBytesAndOldestAge();
         reportsAnEmptyTornTailEvidenceInventory();
+        resolvesLinuxDeviceIdentityAndFailsClosedWhenUnsupported();
         System.out.println("JournalCommittedDiskUsageTest: PASS");
     }
 
@@ -185,6 +186,40 @@ public final class JournalCommittedDiskUsageTest {
             require(summary.oldestAgeMillis() == 0L,
                     "empty torn-tail evidence inventory returned a non-zero age without evidence");
         }
+    }
+
+    private static void resolvesLinuxDeviceIdentityAndFailsClosedWhenUnsupported() throws Exception {
+        Path root = Files.createTempDirectory("journal-linux-device-identity");
+        String osName = System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT);
+        if (!osName.contains("linux")) {
+            try {
+                JournalCommittedDiskUsage.storeKey(root);
+                throw new AssertionError("non-Linux provider unexpectedly supplied the supported identity");
+            } catch (java.io.IOException expected) {
+                // Unsupported platforms must fail closed instead of reverting to name/type.
+            }
+            return;
+        }
+
+        Object device = Files.getAttribute(root, "unix:dev");
+        require(device instanceof Number, "Linux unix:dev was not exposed as a numeric attribute");
+        String expected = JournalCommittedDiskUsage.deviceKey(((Number) device).longValue());
+        require(JournalCommittedDiskUsage.storeKey(root).equals(expected),
+                "journal store key did not use the Linux device identifier");
+
+        Path nestedAlias = Files.createDirectories(root.resolve("nested-alias"));
+        require(JournalCommittedDiskUsage.storeKey(nestedAlias).equals(expected),
+                "paths on the same Linux device did not share one identity");
+        require(JournalCommittedDiskUsage.storeKey(root.resolve("missing/subdirectory/wal"))
+                        .equals(expected),
+                "a missing journal descendant did not resolve identity from its existing ancestor");
+
+        require(JournalCommittedDiskUsage.deviceKey(1234L)
+                        .equals(JournalCommittedDiskUsage.deviceKey(1234L)),
+                "equal Linux device identifiers produced different reservation keys");
+        require(!JournalCommittedDiskUsage.deviceKey(1234L)
+                        .equals(JournalCommittedDiskUsage.deviceKey(1235L)),
+                "different Linux device identifiers were merged");
     }
 
     private static Path writeBytes(Path path, int count) throws Exception {
