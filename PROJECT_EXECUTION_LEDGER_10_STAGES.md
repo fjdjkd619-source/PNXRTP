@@ -3275,3 +3275,14 @@
 - **Expected patch order:** Stage 15 adapter patch now installs the synchronized fixture-based candidate test; supplemental patch no longer edits that same test file. The candidate test and Stage 15 patch were previously verified byte-identical.
 - **Exact-HEAD verification pending:** commit `10d8f2441ba431c217b48b84116e04f6b7549689` triggered fresh required tests, main build, full report, standalone integration, Core overlay and standalone compile workflows. The required patch chain must pass before this correction is accepted.
 - **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
+
+
+
+### 2026-12-04 — LOG-0253 — Required source-only suite has no generated bounds catalog
+- **UTC timestamp:** 2026-12-04T14:43:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (post-patch-chain regression; pre-correction record).
+- **Candidate commit under test:** `10d8f2441ba431c217b48b84116e04f6b7549689`.
+- **Run:** required tests `47356603383` now passes patch application through Stages 1–47, but fails in `Stage15AdapterGuardContractTest.runtimeBoundedEntityProfilesAreNotStaticallyVerified`: the profile `mangrove_tree_procedural` is absent.
+- **Root cause:** required-tests applies the adapter patch chain against the pinned source but does not run `generate_bounds_profiles.py`; candidate `OrigenBoundsCatalog.java` is intentionally a placeholder with an empty map until ConfigPack inventory generation. Full-report and standalone integration generate the catalog before compiling the adapter. A test that unconditionally requires a generated profile cannot run in both environments.
+- **Required correction:** make the Stage 15 test tolerate an intentionally empty pre-generation catalog while still asserting the mangrove runtime-fallback contract whenever the generated profile is present. The full-report run must execute the assertion against the generated catalog.
+- **No server runtime started.** Stage 1.3 remains IN PROGRESS; Stage 1.4 remains NOT STARTED.
