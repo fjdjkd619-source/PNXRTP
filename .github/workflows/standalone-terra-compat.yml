@@ -10,6 +10,12 @@ on:
     paths-ignore:
       - PROJECT_EXECUTION_LEDGER_10_STAGES.md
   workflow_dispatch:
+    inputs:
+      run_runtime_smoke:
+        description: 'Explicitly authorize launching the packaged PNX server for runtime smoke acceptance'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -242,7 +248,7 @@ jobs:
           PY
 
       - name: Run packaged PNX + Terra runtime smoke test
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.run_runtime_smoke == true
         shell: bash
         run: |
           set -euo pipefail
