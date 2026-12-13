@@ -3539,3 +3539,17 @@
 - **Изменения production-кода:** не выполнялись; добавлена только эта запись журнала, чтобы не менять исходники во время активных exact-HEAD CI jobs.
 - **Следующий шаг:** дождаться завершения integration и full upstream report; проверить все оставшиеся шаги, особенно static smoke validation и публикацию артефакта. При failure получить job logs и исправить на этой же ветке. Runtime gate сохранять закрытым до отдельного явного разрешения.
 - **Статус:** Stage 1.3 IN PROGRESS; Stage 1.4 NOT STARTED; Stages 2–10 NOT STARTED.
+
+
+### 2026-12-13 — LOG-0272 — Завершение exact-HEAD CI и публикация интеграционного артефакта
+- **UTC timestamp:** 2026-12-13T17:37:51Z.
+- **Ветка:** `pnx-terra-standalone-integration`; предыдущий branch HEAD `c833791f399052551c73a215a41783b0fcbe0830`.
+- **Проверяемый кодовый commit:** `16c60d94dec76ac9bef5418cd3b36e3c2e2830a9`.
+- **Full upstream test report:** workflow run `49140439674` — SUCCESS.
+- **Standalone Core + Terra integration:** workflow run `49140439879` — SUCCESS. Завершились успешно миграция R4 ConfigPack и генерация полного bounds catalog, применение Stage 1–48, компиляция Terra/Core/adapter, упаковка JAR/ConfigPack, проверка каталога внутри adapter JAR, deployment layout/world config и статическая проверка runtime smoke script.
+- **Runtime smoke:** шаг 18 завершился как SKIPPED. Сервер не запускался; это ожидаемо для push event при выключенном manual runtime input.
+- **Артефакт:** `pnx-terra-standalone-integration`, artifact ID `16687094378`, размер 112,717,495 bytes, не expired на момент проверки. Run upload завершился успешно.
+- **Вывод:** CI build/package и статические integration gates пройдены. Это не является runtime acceptance: фактический запуск PNX, plugin enable, ConfigPack load в runtime, Terra generator attachment, генерация чанков/структур и проверка persistence не доказаны.
+- **Изменения production-кода:** не выполнялись. Записан только результат CI в журнал.
+- **Дальше:** перейти к аудиту содержимого опубликованного артефакта и его manifest/checksums; затем определить минимальный набор runtime acceptance assertions для отдельного ручного запуска. Запускать PNX только после явного отдельного разрешения.
+- **Статусы:** Stage 1.3 остаётся IN PROGRESS до runtime acceptance. Stage 1.4 NOT STARTED; Stages 2–10 NOT STARTED.
