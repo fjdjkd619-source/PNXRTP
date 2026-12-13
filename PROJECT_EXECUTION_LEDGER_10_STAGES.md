@@ -3489,3 +3489,15 @@
 - **Проверка на момент записи:** GitHub Actions exact-HEAD проверки после workflow commit ожидаются; локальная проверка `bash -n` и mock-server сценарий ещё не выполнялись. Их результаты нельзя считать PASS до фактического запуска.
 - **Runtime restriction:** настоящий PNX server не запускался. Ручной workflow gate `run_runtime_smoke=true` сохранён и не активирован.
 - **Статус:** Stage 1.3 IN PROGRESS; Stage 1.4 NOT STARTED; Stages 2–10 NOT STARTED.
+
+
+### 2026-12-13 — LOG-0269 — Исправлено адресное завершение PNX в runtime smoke
+- **UTC timestamp:** 2026-12-13T17:28:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (дальнейшая статическая стабилизация runtime acceptance harness).
+- **Проверка CI commit `590e061658d5a98d7c2968eab1ca288f57f9ea35`:** standalone Core overlay compile `49140052378` — SUCCESS; PNX Core overlay CI `49140052422` — SUCCESS. Required tests `49140052446`, main build `49140052442` и full upstream report `49140052376` ещё выполнялись на момент проверки. Standalone integration `49140052424` находился в PENDING без созданной job; runtime step не запускался.
+- **Новая найденная проблема:** smoke harness запускал Java внутри фонового subshell без `exec`; сохранённый PID мог относиться к оболочке, а не непосредственно к PNX JVM. Сигналы остановки поэтому не были гарантированно адресованы самому серверному процессу.
+- **Исправление:** запуск изменён на `exec "$JAVA_BIN" ...` внутри subshell после `cd`, чтобы PID фонового job соответствовал PNX Java process. Ограниченная цепочка SIGINT/SIGTERM/SIGKILL теперь адресуется фактическому процессу сервера.
+- **CI guard:** в `.github/workflows/standalone-terra-compat.yml` добавлена проверка наличия `exec "$JAVA_BIN"` в smoke script.
+- **Commits:** smoke fix `f4fb2f9392f1769312c065c0da02f7474d507e9b`; static CI guard `16c60d94dec76ac9bef5418cd3b36e3c2e2830a9`.
+- **Runtime:** сервер не запускался; ручной gate `workflow_dispatch` + `run_runtime_smoke=true` не активировался.
+- **Статус:** Stage 1.3 IN PROGRESS; Stage 1.4 NOT STARTED; Stages 2–10 NOT STARTED.
