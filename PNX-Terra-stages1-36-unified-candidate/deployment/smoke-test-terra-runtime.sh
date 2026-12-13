@@ -125,6 +125,11 @@ SERVER_EXIT=$?
 set -e
 PID=""
 
+if (( SERVER_EXIT != 0 && SERVER_EXIT != 130 )); then
+  echo "FAIL PNX exited unexpectedly with status $SERVER_EXIT" >&2
+  missing=1
+fi
+
 required_markers=(
   "[PNX-Terra] Terra platform initialized; generator key 'terra' is registered"
   "[PNX-Terra] ConfigPack ready: id=overworld"
