@@ -3501,3 +3501,22 @@
 - **Commits:** smoke fix `f4fb2f9392f1769312c065c0da02f7474d507e9b`; static CI guard `16c60d94dec76ac9bef5418cd3b36e3c2e2830a9`.
 - **Runtime:** сервер не запускался; ручной gate `workflow_dispatch` + `run_runtime_smoke=true` не активировался.
 - **Статус:** Stage 1.3 IN PROGRESS; Stage 1.4 NOT STARTED; Stages 2–10 NOT STARTED.
+
+
+
+### 2026-12-13 — LOG-0270 — Повторная проверка CI после исправления PID smoke harness
+- **UTC timestamp:** 2026-12-13T17:32:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (контроль exact-HEAD CI и статуса runtime gate).
+- **Проверенный code commit:** `16c60d94dec76ac9bef5418cd3b36e3c2e2830a9`; рабочая ветка `pnx-terra-standalone-integration`. HEAD ветки на момент проверки — `d3326f5ac026b8d5229d1d5d1072af883833fc0d` (ledger-only commit после code commit).
+- **Exact-HEAD CI results:**
+  - Required tests workflow `49140439679` — SUCCESS.
+  - PNX Core overlay CI v2 `49140439808` — SUCCESS.
+  - Standalone Core overlay compile `49140439776` — SUCCESS.
+  - Main build/JAR artifacts `49140439677` — IN PROGRESS; compile/package step выполнялся.
+  - Standalone Core + Terra integration `49140439879` — IN PROGRESS; compile step выполнялся.
+  - Full upstream test report `49140439674` — IN PROGRESS; compile/package step выполнялся.
+- **Integration runtime gate:** workflow job ещё не дошёл до статической проверки smoke script; runtime smoke step оставался PENDING. Push event не удовлетворяет условию запуска. Никакой PNX server не запускался.
+- **Branch protection:** GitHub branch metadata вернула `protected=false`. Это отдельный governance-риск: требуемые checks не обеспечены защитой ветки. Изменения branch protection в этом checkpoint не выполнялись.
+- **Интерпретация:** три независимые CI-проверки завершились успешно; полная сборка, integration packaging/static validation и full upstream report пока не имеют конечного результата. Не делать вывод о полном CI PASS до завершения этих workflow runs.
+- **Следующий шаг:** повторно опросить оставшиеся workflow runs, проверить шаг статической валидации smoke harness и артефакты после завершения сборки; при ошибках получить логи и исправить. Runtime smoke запускать только после отдельного явного разрешения пользователя.
+- **Статус:** Stage 1.3 IN PROGRESS; Stage 1.4 NOT STARTED; Stages 2–10 NOT STARTED.
