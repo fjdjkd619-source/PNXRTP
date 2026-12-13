@@ -106,7 +106,7 @@ trap cleanup EXIT INT TERM
 
 (
   cd "$SERVER_ROOT"
-  "$JAVA_BIN" -Xms512M -Xmx2G -Dpnx.terra.smoke.generate-neighbors=true -jar "$SERVER_JAR"
+  exec "$JAVA_BIN" -Xms512M -Xmx2G -Dpnx.terra.smoke.generate-neighbors=true -jar "$SERVER_JAR"
 ) >"$LOG" 2>&1 &
 PID=$!
 
