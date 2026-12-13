@@ -125,11 +125,6 @@ SERVER_EXIT=$?
 set -e
 PID=""
 
-if (( SERVER_EXIT != 0 && SERVER_EXIT != 130 )); then
-  echo "FAIL PNX exited unexpectedly with status $SERVER_EXIT" >&2
-  missing=1
-fi
-
 required_markers=(
   "[PNX-Terra] Terra platform initialized; generator key 'terra' is registered"
   "[PNX-Terra] ConfigPack ready: id=overworld"
@@ -138,6 +133,10 @@ required_markers=(
   "$TERRAIN_SAMPLE_MARKER"
 )
 missing=0
+if (( SERVER_EXIT != 0 && SERVER_EXIT != 130 )); then
+  echo "FAIL PNX exited unexpectedly with status $SERVER_EXIT" >&2
+  missing=1
+fi
 for marker in "${required_markers[@]}"; do
   if grep -Fq "$marker" "$LOG"; then echo "PASS log marker: $marker"
   else echo "FAIL missing log marker: $marker" >&2; missing=1
