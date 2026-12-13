@@ -3553,3 +3553,18 @@
 - **Изменения production-кода:** не выполнялись. Записан только результат CI в журнал.
 - **Дальше:** перейти к аудиту содержимого опубликованного артефакта и его manifest/checksums; затем определить минимальный набор runtime acceptance assertions для отдельного ручного запуска. Запускать PNX только после явного отдельного разрешения.
 - **Статусы:** Stage 1.3 остаётся IN PROGRESS до runtime acceptance. Stage 1.4 NOT STARTED; Stages 2–10 NOT STARTED.
+
+
+### 2026-12-13 — LOG-0273 — Аудит опубликованного integration artifact
+- **UTC timestamp:** 2026-12-13T17:40:00Z.
+- **Артефакт:** workflow `49140439879`, artifact `16687094378`, ZIP `pnx-terra-standalone-integration.zip` (112,717,495 bytes).
+- **Целостность:** ZIP распакован для read-only проверки. Найдено 1,243 файла: 1,242 записи в `SHA256SUMS.txt` и сам checksum-файл. Все 1,242 контрольные суммы прошли `sha256sum -c`, расхождений нет.
+- **Состав верхнего уровня:** adapter `PNX-Terra-1.0.0.jar` (12,046,251 bytes), PNX `powernukkitx.jar` (97,594,211 bytes), shaded Terra 6.6.1 (11,645,704 bytes), migrated ConfigPack, migration logs/reports, bounds summary, deployment scripts и runtime smoke harness.
+- **Adapter inspection:** в JAR присутствуют `plugin.yml`, `TerraPlugin.class`, `PNXPlatform.class`, `TerraGenerator.class` и класс `OrigenBoundsCatalog`; plugin metadata: `name: PNX-Terra`, `main: org.powernukkitx.terra.TerraPlugin`, `api: 3.0.0`, `load: STARTUP`.
+- **ConfigPack inspection:** `pack.yml` найден, id равен `OVERWORLD`; runtime version в manifest — Terra 6.6.1. Bounds summary: 235 roots / 235 profiles, 118 static, 117 runtime-bounded, 24 YAML-static, 0 unverified deny-all.
+- **Существенное ограничение содержимого:** `content-pack/manifest.json` явно помечает статус как `partial-stage49-content-slice`; заявлено 13 fantasy features, 13 structures и 12 biomes. Следовательно, этот артефакт нельзя считать полным завершённым fantasy content scope. Отдельно в manifest указано, что фактические частоты размещения, runtime placement и соединение cave structures с естественными пещерами ещё не сертифицированы.
+- **Deployment scripts:** README требует ставить только shaded `PNX-Terra-1.0.0.jar` в plugins и ConfigPack в `plugins/PNX-Terra/packs/OVERWORLD/`; скрипт preflight проверяет plugin metadata/classes и pack id, а smoke harness требует attachment/terrain/persistence markers. CI подтвердил только статическую проверку harness, не запуск сервера.
+- **Вывод:** опубликованный ZIP целостен по SHA-256 и содержит ожидаемые runtime/deployment компоненты. Это подтверждает происхождение и упаковку артефакта, но не runtime correctness и не полноту всего Stage 49 fantasy content.
+- **Изменения production-кода:** не выполнялись; добавлена запись аудита.
+- **Следующий шаг:** сопоставить partial Stage 49 manifest с master content requirements и определить оставшийся scope; затем подготовить ручной runtime acceptance protocol. Реальный сервер запускать только после отдельного явного разрешения.
+- **Статусы:** Stage 1.3 IN PROGRESS до runtime acceptance и закрытия content/provenance критериев; Stage 1.4 NOT STARTED; Stages 2–10 NOT STARTED.
