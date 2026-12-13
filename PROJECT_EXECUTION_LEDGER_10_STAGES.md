@@ -3473,3 +3473,19 @@
 - **Interpretation:** build, packaging, static catalog, deployment-layout checks and listed regression suites are green. These results do not establish runtime acceptance or certify Stage 1.3.
 - **Next action:** retain the current manual authorization gate. Obtain explicit user permission before dispatching the integration workflow with run_runtime_smoke=true; then inspect the runtime log and persisted world evidence. If permission is not given, continue only non-runtime audit work.
 - **Status:** Stage 1.3 IN PROGRESS; Stage 1.4 NOT STARTED; Stages 2–10 NOT STARTED.
+
+
+### 2026-12-13 — LOG-0268 — Усилены runtime smoke проверки остановки и сохранения мира
+- **UTC timestamp:** 2026-12-13T17:22:58Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (статическая стабилизация acceptance smoke harness; без запуска PNX).
+- **Проверенный исходный HEAD:** `5f6223e38f1e2cff067f2f8e980641f062740694`, рабочая ветка `pnx-terra-standalone-integration`.
+- **Выявленные слабые места старого smoke harness:** ожидание завершения PNX после SIGINT не имело верхней границы; проверка persistence принимала любой непустой файл в папке мира, включая файлы, не доказывающие запись LevelDB чанков.
+- **Изменённый файл:** `PNX-Terra-stages1-36-unified-candidate/deployment/smoke-test-terra-runtime.sh`.
+  - Остановка ограничена по времени: SIGINT, затем SIGTERM, затем SIGKILL при необходимости; graceful grace period — 15 секунд, дополнительное ожидание после SIGTERM — 5 секунд.
+  - Неожиданный код завершения сервера теперь приводит к FAIL; допускаются 0 и 130 (обычный выход либо завершение через SIGINT).
+  - Проверка сохранения требует `worlds/<world>/db/CURRENT`, корректного непустого `MANIFEST-<n>`, а также непустого LevelDB data-файла `.log`, `.ldb` или `.sst`. Произвольный конфиг или другой файл больше не засчитывается как сохранённый мир.
+- **CI:** в `.github/workflows/standalone-terra-compat.yml` добавлен отдельный шаг `Validate runtime smoke script statically (no server launch)`: `bash -n` и проверки наличия обязательных guard-условий. Шаг не запускает PNX.
+- **Commits:** smoke harness updates: `500975d02630f4967c28e456ae4cf2a080f0b0fa`, `4ffdeeac002845759ac84c4c62d533bdf4ae9686`, `8c36e475b80fe1d42b8365e110a311b2ddce0906`; workflow static validation: `590e061658d5a98d7c2968eab1ca288f57f9ea35`.
+- **Проверка на момент записи:** GitHub Actions exact-HEAD проверки после workflow commit ожидаются; локальная проверка `bash -n` и mock-server сценарий ещё не выполнялись. Их результаты нельзя считать PASS до фактического запуска.
+- **Runtime restriction:** настоящий PNX server не запускался. Ручной workflow gate `run_runtime_smoke=true` сохранён и не активирован.
+- **Статус:** Stage 1.3 IN PROGRESS; Stage 1.4 NOT STARTED; Stages 2–10 NOT STARTED.
