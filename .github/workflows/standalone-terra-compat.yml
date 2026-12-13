@@ -247,6 +247,19 @@ jobs:
           print("TERRA_DEPLOYMENT_LAYOUT_AND_CONFIG_PRESERVATION=PASS")
           PY
 
+      - name: Validate runtime smoke script statically (no server launch)
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          SCRIPT="candidate/PNX-Terra-stages1-36-unified-candidate/deployment/smoke-test-terra-runtime.sh"
+          bash -n "$SCRIPT"
+          grep -Fq 'SHUTDOWN_GRACE_SECONDS=15' "$SCRIPT"
+          grep -Fq 'kill -KILL' "$SCRIPT"
+          grep -Fq 'LevelDB CURRENT' "$SCRIPT"
+          grep -Fq 'SERVER_EXIT != 0 && SERVER_EXIT != 130' "$SCRIPT"
+          echo "TERRA_RUNTIME_SMOKE_STATIC_GUARDS=PASS"
+
       - name: Run packaged PNX + Terra runtime smoke test
         if: success() && github.event_name == 'workflow_dispatch' && inputs.run_runtime_smoke == true
         shell: bash
