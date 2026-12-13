@@ -3454,3 +3454,22 @@
 - **Текущий статус запуска:** предыдущий integration run `47378441697` на commit `a5b81f836abf54d8dd1403f5832796c4ac27ee00` оставался PENDING при последней проверке; job ещё не был создан, следовательно runtime step не запускался. Новый workflow commit отправлен в ту же concurrency group; статус старого pending run и нового push-run требуется перепроверить.
 - **Ограничение:** отдельное разрешение пользователя на запуск реального PNX процесса в рамках runtime smoke пока не получено. Никакой runtime PASS не заявляется. Статический bytecode marker и успешные compile/test результаты не заменяют runtime acceptance.
 - **Статус:** Stage 1.3 IN PROGRESS; Stage 1.4 NOT STARTED.
+
+### 2026-12-13 — LOG-0267 — Exact-HEAD CI завершился успешно; runtime acceptance остаётся не выполнен
+- **UTC timestamp:** 2026-12-13T17:16:00Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (повторная проверка CI после введения ручного runtime gate).
+- **Проверенный CI HEAD:** '7514403b132d42395841b174a0dd91a7083f58b2', ветка 'pnx-terra-standalone-integration'. Текущий HEAD после ledger-only обновления: 'ad89259a7b3ba6a912d60f359ec26b077a06bdda'.
+- **Workflow results на проверенном HEAD:**
+  - Standalone Core + Terra integration '47379349190' — SUCCESS.
+  - Main build/JAR artifacts '47379349244' — SUCCESS.
+  - Full upstream test report '47379349453' — SUCCESS.
+  - Standalone Core overlay compile '47379349297' — SUCCESS.
+  - Required tests '47379349263' — SUCCESS.
+  - PNX Core overlay CI '47379349129' — SUCCESS.
+- **Integration artifact:** '15864855484', 'pnx-terra-standalone-integration', 112,652,241 bytes. Downloaded and extracted independently; 'sha256sum -c SHA256SUMS.txt' passed for all 1,243 files. Packaged PNX JAR, Terra shaded JAR, PNX-Terra adapter, migrated ConfigPack and deployment scripts are present.
+- **Catalog/package evidence:** 235 feature roots; 235 profiles generated; 118 static profiles; 117 runtime-bounded profiles; 24 YAML-static profiles; 0 unverified deny-all profiles. ConfigPack migration reports 0 active unsupported attribute sections, 127 preserved attribute files, 127 removed attribute blocks in this migration pass, and pack ID 'OVERWORLD'.
+- **Test report artifact:** '15865255423'. Exit-code file: 'terra=0', 'pnx=0', 'adapter=0', 'pnx_baseline_pick_nbt=0'. PNX Gradle suite BUILD SUCCESSFUL; Terra Gradle task BUILD SUCCESSFUL but test tasks are reported as NO-SOURCE in this checkout; adapter harness passed all 12 main-based tests. Do not describe Terra NO-SOURCE as executed Terra unit tests.
+- **Runtime gate:** integration job step 'Run packaged PNX + Terra runtime smoke test' was explicitly SKIPPED because this was a push event and no manual workflow_dispatch input run_runtime_smoke=true was supplied. This is the intended safety gate. No PNX server was launched; plugin enable, ConfigPack runtime load, default-world generator attachment, actual chunk/structure generation and save/reload remain unverified.
+- **Interpretation:** build, packaging, static catalog, deployment-layout checks and listed regression suites are green. These results do not establish runtime acceptance or certify Stage 1.3.
+- **Next action:** retain the current manual authorization gate. Obtain explicit user permission before dispatching the integration workflow with run_runtime_smoke=true; then inspect the runtime log and persisted world evidence. If permission is not given, continue only non-runtime audit work.
+- **Status:** Stage 1.3 IN PROGRESS; Stage 1.4 NOT STARTED; Stages 2–10 NOT STARTED.
