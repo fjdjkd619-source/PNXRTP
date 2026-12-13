@@ -256,6 +256,7 @@ jobs:
           bash -n "$SCRIPT"
           grep -Fq 'SHUTDOWN_GRACE_SECONDS=15' "$SCRIPT"
           grep -Fq 'kill -KILL' "$SCRIPT"
+          grep -Fq 'exec "$JAVA_BIN"' "$SCRIPT"
           grep -Fq 'LevelDB CURRENT' "$SCRIPT"
           grep -Fq 'SERVER_EXIT != 0 && SERVER_EXIT != 130' "$SCRIPT"
           echo "TERRA_RUNTIME_SMOKE_STATIC_GUARDS=PASS"
