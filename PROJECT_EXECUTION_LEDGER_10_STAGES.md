@@ -3520,3 +3520,22 @@
 - **Интерпретация:** три независимые CI-проверки завершились успешно; полная сборка, integration packaging/static validation и full upstream report пока не имеют конечного результата. Не делать вывод о полном CI PASS до завершения этих workflow runs.
 - **Следующий шаг:** повторно опросить оставшиеся workflow runs, проверить шаг статической валидации smoke harness и артефакты после завершения сборки; при ошибках получить логи и исправить. Runtime smoke запускать только после отдельного явного разрешения пользователя.
 - **Статус:** Stage 1.3 IN PROGRESS; Stage 1.4 NOT STARTED; Stages 2–10 NOT STARTED.
+
+
+### 2026-12-13 — LOG-0271 — Повторная проверка завершения сборки и интеграционных jobs
+- **UTC timestamp:** 2026-12-13T17:34:39Z.
+- **Стадия / мини-стадия:** 1 / 1.3 (продолжение exact-HEAD CI аудита).
+- **Проверенная рабочая ветка:** `pnx-terra-standalone-integration`; HEAD `8f6624d78eeae4fb345e7933feb89d575816d023`. Кодовый commit, проверяемый CI: `16c60d94dec76ac9bef5418cd3b36e3c2e2830a9`; текущий HEAD отличается только ledger updates.
+- **Обновлённые CI результаты на кодовом commit:**
+  - Required tests `49140439679` — SUCCESS; все 23 рабочих шага завершились успешно, включая platform-neutral regressions, PNX delegate/block-entity/runtime/entity-spawn contracts, Stage 35/36 lifecycle API и targeted villager trade regression.
+  - PNX Core overlay CI v2 `49140439808` — SUCCESS.
+  - Standalone Core overlay compile `49140439776` — SUCCESS.
+  - Main build/JAR artifacts `49140439677` — SUCCESS; compile/package, сбор executable JARs, ConfigPack и аудит JNI прошли.
+  - Standalone Core + Terra integration `49140439879` — IN PROGRESS; шаги миграции R4 ConfigPack, генерации bounds catalog и применения Stage 1–48 завершены; шаг compile Terra/Core/adapter всё ещё выполнялся. Последующие package, catalog, deployment и static smoke checks ещё не стартовали.
+  - Full upstream test report `49140439674` — IN PROGRESS; compile/package выполнялся, полный Gradle test stage ещё не начался.
+- **Аудит workflow и smoke harness:** подтверждено, что статическая проверка smoke script выполняется отдельным шагом; реальный PNX server smoke имеет условие только для ручного `workflow_dispatch` при `run_runtime_smoke=true`. Push-triggered CI не может запустить сервер.
+- **GitHub governance:** branch metadata по-прежнему показывает `protected=false`; защита ветки и обязательные checks не настроены. В этом checkpoint настройки не менялись.
+- **Runtime:** не запускался. Наличие успешных compile/test jobs не доказывает plugin enable, ConfigPack runtime load, generator attachment, chunk generation или сохранение мира.
+- **Изменения production-кода:** не выполнялись; добавлена только эта запись журнала, чтобы не менять исходники во время активных exact-HEAD CI jobs.
+- **Следующий шаг:** дождаться завершения integration и full upstream report; проверить все оставшиеся шаги, особенно static smoke validation и публикацию артефакта. При failure получить job logs и исправить на этой же ветке. Runtime gate сохранять закрытым до отдельного явного разрешения.
+- **Статус:** Stage 1.3 IN PROGRESS; Stage 1.4 NOT STARTED; Stages 2–10 NOT STARTED.
