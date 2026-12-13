@@ -7,6 +7,7 @@ PACK_DIR=""
 SERVER_ROOT=""
 WORLD="pnx-terra-smoke"
 TIMEOUT_SECONDS=180
+SHUTDOWN_GRACE_SECONDS=15
 SEED=123456789
 
 usage() {
@@ -78,15 +79,28 @@ EOF
 
 LOG="$SERVER_ROOT/terra-runtime-smoke.log"
 PID=""
+stop_server() {
+  [[ -n "$PID" ]] || return 0
+  if ! kill -0 "$PID" 2>/dev/null; then return 0; fi
+
+  kill -INT "$PID" 2>/dev/null || true
+  for ((i=0; i<SHUTDOWN_GRACE_SECONDS; i++)); do
+    kill -0 "$PID" 2>/dev/null || return 0
+    sleep 1
+  done
+
+  echo "WARN PNX did not stop after SIGINT; sending SIGTERM" >&2
+  kill -TERM "$PID" 2>/dev/null || true
+  for ((i=0; i<5; i++)); do
+    kill -0 "$PID" 2>/dev/null || return 0
+    sleep 1
+  done
+
+  echo "WARN PNX did not stop after SIGTERM; sending SIGKILL" >&2
+  kill -KILL "$PID" 2>/dev/null || true
+}
 cleanup() {
-  if [[ -n "$PID" ]] && kill -0 "$PID" 2>/dev/null; then
-    kill -INT "$PID" 2>/dev/null || true
-    for _ in {1..10}; do
-      kill -0 "$PID" 2>/dev/null || break
-      sleep 1
-    done
-    kill -TERM "$PID" 2>/dev/null || true
-  fi
+  stop_server
 }
 trap cleanup EXIT INT TERM
 
@@ -104,7 +118,7 @@ while (( SECONDS < DEADLINE )); do
   sleep 2
 done
 
-if kill -0 "$PID" 2>/dev/null; then kill -INT "$PID" 2>/dev/null || true; fi
+stop_server
 set +e
 wait "$PID"
 SERVER_EXIT=$?
@@ -131,9 +145,25 @@ if grep -Eiq 'ExceptionInInitializerError|Can.t find terra config pack|PNX-Terra
 fi
 
 WORLD_DIR="$SERVER_ROOT/worlds/$WORLD"
-PERSISTED_FILE="$(find "$WORLD_DIR" -type f ! -name 'config.json' ! -name 'config.json.pre-terra.bak' -size +0c -print -quit 2>/dev/null || true)"
-if [[ -n "$PERSISTED_FILE" ]]; then echo "PASS world data persisted: $PERSISTED_FILE"
-else echo "FAIL no persisted world data found under $WORLD_DIR" >&2; missing=1
+DB_DIR="$WORLD_DIR/db"
+CURRENT_FILE="$DB_DIR/CURRENT"
+if [[ -s "$CURRENT_FILE" ]]; then
+  MANIFEST_NAME="$(head -n 1 "$CURRENT_FILE" | tr -d '\r')"
+  if [[ "$MANIFEST_NAME" =~ ^MANIFEST-[0-9]+$ && -s "$DB_DIR/$MANIFEST_NAME" ]]; then
+    DATA_FILE="$(find "$DB_DIR" -maxdepth 1 -type f \( -name '*.log' -o -name '*.ldb' -o -name '*.sst' \) -size +0c -print -quit 2>/dev/null || true)"
+    if [[ -n "$DATA_FILE" ]]; then
+      echo "PASS LevelDB world data persisted: $DATA_FILE (manifest=$MANIFEST_NAME)"
+    else
+      echo "FAIL LevelDB has no non-empty chunk data log/table under $DB_DIR" >&2
+      missing=1
+    fi
+  else
+    echo "FAIL LevelDB CURRENT does not reference a non-empty MANIFEST file under $DB_DIR" >&2
+    missing=1
+  fi
+else
+  echo "FAIL LevelDB CURRENT is missing or empty under $DB_DIR" >&2
+  missing=1
 fi
 
 if (( missing != 0 )); then
