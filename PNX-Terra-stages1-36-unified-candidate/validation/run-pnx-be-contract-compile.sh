@@ -324,7 +324,10 @@ public final class PnxStagedSpawnerContainerContractTest {
 }
 JAVA
 
-mapfile -t SOURCES < <(find "$STUB" -name '*.java')
+SOURCE_LIST="$(mktemp)"
+trap 'rm -f "$SOURCE_LIST"' EXIT
+find "$STUB" -name '*.java' > "$SOURCE_LIST"
+mapfile -t SOURCES < "$SOURCE_LIST"
 mkdir -p "$BUILD/classes"
 javac --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}" \
   "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/ChunkPos.java" \

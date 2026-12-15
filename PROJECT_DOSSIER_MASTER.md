@@ -6,7 +6,7 @@
 **Рабочая ветка:** pnx-terra-standalone-integration  
 **Ревизия, по которой проведена инвентаризация:** f8276d0bf6a1ebf40040d876c8156ddd5abf84e0
 
-> Сводное архитектурно-исполнительное досье: назначение проекта, направления разработки, архитектура, зависимости, технические решения, ограничения, проверки и текущий статус. Оно не заменяет исходный код, патчи и первичные отчёты: полный файловый реестр находится в приложениях.
+> Сводное архитектурно-исполнительное досье по состоянию на 2026-12-04. Текущий порядок разработки ведётся в [PROJECT_COMPLETION_ROADMAP.md](PROJECT_COMPLETION_ROADMAP.md). BDS research track, описанный в этом историческом документе, удалён из активного рабочего дерева 2026-12-15 как не относящийся к генератору; упоминания `AI mobs/` ниже — снимок состава на указанной ревизии, а не доступные текущие файлы.
 
 ## 1. Краткое резюме
 
@@ -54,9 +54,9 @@
 
 Папка PNXRTP/ содержит собственный plugin metadata и README. Это отдельная поставка для random teleport и постепенной генерации. Его версия/контракт API не должны использоваться как идентификатор Terra generator adapter.
 
-### 2.4 BDS Research
+### 2.4 BDS Research — исторический, исключён из активного дерева
 
-Папка AI mobs/ содержит отдельные аналитические документы и Python tooling по BDS 1.26.66.1. Это исследовательская ветка знаний, а не зависимость для обычной сборки Terra или PNX.
+На ревизии инвентаризации каталог `AI mobs/` содержал отдельные аналитические документы и Python tooling по BDS 1.26.66.1. Он не был зависимостью генератора и удалён из активного дерева 2026-12-15 по запросу пользователя.
 
 ## 3. Целевой продукт и критерии качества
 
@@ -235,9 +235,9 @@ PNXRTP_PNX_CORE_WORKLOG.md отражает самостоятельный Core 
 
 Эти решения подтверждаются исходниками/тестами соответствующих commit и workflow, но не означают полной совместимости поведения мобов с официальным Bedrock runtime. Производительность должна подтверждаться повторяемым profiling на целевой конфигурации и серверным runtime.
 
-## 8. BDS Research: Minecraft Bedrock Dedicated Server 1.26.66.1
+## 8. BDS Research: Minecraft Bedrock Dedicated Server 1.26.66.1 — историческая справка
 
-AI mobs/ — отдельный research package. Текущие документы совмещают извлечение behavior pack assets, анализ схем и нативного binary, декомпиляцию через Ghidra и сравнение с PNX. Это исследование, а не внедрённый BDS-код в PNX.
+Раздел ниже описывает research package, который присутствовал на ревизии инвентаризации. Его 14 файлов удалены из активного дерева 2026-12-15: этот отдельный анализ BDS не относится к генератору и не участвует в его сборке.
 
 ### 8.1 Идентификация и доказательства
 
@@ -462,7 +462,7 @@ Run 47346268054:
 
 # Приложение A. Реестр файлов, описывающих работу
 
-Следующие списки сгенерированы из полного Git tree на ревизии f8276d0bf6a1ebf40040d876c8156ddd5abf84e0. Они нужны, чтобы у читателя был путь к каждому первичному материалу. Дублированные/экспериментальные patch files сохранены и обозначены как исторические, а не как активные изменения.
+Следующие списки сгенерированы из Git tree на ревизии f8276d0bf6a1ebf40040d876c8156ddd5abf84e0 и являются историческим снимком. Позиции `AI mobs/` из них удалены из текущего дерева 2026-12-15; остальные перечисленные пути относятся к историческому состоянию этой ревизии.
 
 **Правило чтения больших документов:** большие append-only ledgers, BDS machine output и historical audit snapshots не переписываются в досье целиком. В сводке использованы их заголовки, ключевые разделы/записи, статусные таблицы и последние relevant entries. Полный текст и первичная evidence остаются по перечисленным путям.
 
@@ -937,7 +937,7 @@ Test files:
 - PNX-Terra-stages1-36-unified-candidate/history/original-archives/ — исходные/ранние snapshots;
 - PNX-Terra-stages1-36-unified-candidate/history/reports/structure-bounds-registry.json — старый generated registry, требует проверки provenance;
 - PNX-Terra-stages1-36-unified-candidate/content-pack/fantasy/structures/fantasy/ — 13 TerraScript structure files;
-- AI mobs/reference/BDS/ — BDS reference archive inputs;
+- `reference/BDS/bedrock-server-1.26.66.1.zip` — BDS research input, removed from active tree 2026-12-15 (98,095,547 bytes);
 - src/main/resources/mappings/ — PNX mappings, включая большой block registry;
 - src/test/resources/ — fixture resources.
 
@@ -947,4 +947,4 @@ Test files:
 
 На последнем exact-source CI main build и required tests прошли, а package artifact сформирован. При этом full-report и independent standalone integration всё ещё имеют конкретные неуспешные gates. Live runtime, сохранение/перезапуск/replay и полнота fantasy master catalogue остаются неподтверждёнными. Формальная работа не вышла из Stage 1.3, и этот статус нельзя повышать только на основании собранного JAR.
 
-**Не считать проект готовым к production deployment. Не начинать Stage 2 до закрытия Stage 1 по правилам PROJECT_EXECUTION_LEDGER_10_STAGES.md.**
+**Не считать проект готовым к production deployment без полного набора build, artifact, integrity и runtime evidence. Текущий порядок работы см. в PROJECT_COMPLETION_ROADMAP.md.**

@@ -166,7 +166,10 @@ final class PNXDelegateContractTest {
 }
 JAVA
 # Compile the actual delegate sources against narrow API contracts and run behavior checks.
-mapfile -t SOURCES < <(find "$STUB" -name '*.java')
+SOURCE_LIST="$(mktemp)"
+trap 'rm -f "$SOURCE_LIST"' EXIT
+find "$STUB" -name '*.java' > "$SOURCE_LIST"
+mapfile -t SOURCES < "$SOURCE_LIST"
 mkdir -p "$BUILD/classes"
 javac --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}" \
   "$ROOT/source/org/powernukkitx/terra/crosschunk/state/CanonicalBlockState.java" \

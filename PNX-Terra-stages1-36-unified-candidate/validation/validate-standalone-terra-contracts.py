@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Static contract checks for the standalone PNX / Terra generation boundary."""
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -17,8 +18,8 @@ require(
 )
 require(
     "src/main/java/org/powernukkitx/level/generator/Generator.java",
-    "completion = completion.thenCompose(ignored -> current.applyAsync(context))",
-    "completion.join();",
+    "stage.applyAsync(context).join();",
+    'throw new IllegalStateException("Generation task \'" + task.name() + "\' reached the end of generator \'" + getName() + "\' before stage \'" + task.lastStage() + "\'")',
 )
 manager = require(
     "src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java",
@@ -87,7 +88,8 @@ proto = require(
     "PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/delegate/PNXProtoWorld.java",
     "return serverWorld.spawnEntity(x, y, z, entityType);",
 )
-if "Entity.createEntity(" in proto or "new PNXEntity(" in proto:
+proto_code = re.sub(r"(?m)^\s*//.*$", "", proto)
+if "Entity.createEntity(" in proto_code or "new PNXEntity(" in proto_code:
     raise SystemExit("PNXProtoWorld bypasses the durable staged entity-spawn path")
 
 server_world = require(

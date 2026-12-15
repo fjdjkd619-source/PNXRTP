@@ -4,7 +4,9 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD="${BUILD_DIR:-$ROOT/validation/build}"
 rm -rf "$BUILD"
 mkdir -p "$BUILD"
-mapfile -t SOURCES < <(find "$ROOT/source" "$ROOT/tests" -name '*.java' \
+SOURCE_LIST="$(mktemp)"
+trap 'rm -f "$SOURCE_LIST"' EXIT
+find "$ROOT/source" "$ROOT/tests" -name '*.java' \
   | grep -v '/TerraGenerator.java$' \
   | grep -v '/level/LevelLifecycleHooks.java$' \
   | grep -v '/level/LevelLifecycleHooksTest.java$' \
@@ -30,7 +32,8 @@ mapfile -t SOURCES < <(find "$ROOT/source" "$ROOT/tests" -name '*.java' \
   | grep -v '/terra/handles/' \
   | grep -v '/terra/PNXPlatform.java$' \
   | grep -v '/terra/PNXAdapter.java$' \
-  | grep -v '/terra/TerraPlugin.java$')
+  | grep -v '/terra/TerraPlugin.java$' > "$SOURCE_LIST"
+mapfile -t SOURCES < "$SOURCE_LIST"
 javac --release 21 -Xlint:all -Werror -d "$BUILD" "${SOURCES[@]}"
 for test in $(find "$ROOT/tests" -name '*Test.java' | sort); do
   [[ "$test" == *"/level/LevelLifecycleHooksTest.java" || "$test" == *"/runtime/PnxGenerationJournalRuntimeLifecycleTest.java" ]] && continue

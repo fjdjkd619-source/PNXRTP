@@ -51,9 +51,9 @@ GitHub recursive tree for HEAD `0bf1e95...` returned **6,050 tree entries** (not
 | Candidate history reports | 8 | Historical audit and coverage reports |
 | Candidate content-pack subtree | 41 | Fantasy pack and manifest assets |
 | Separate `PNXRTP/` plugin project | 4 | Maven plugin source, POM, plugin.yml and README |
-| `AI mobs/` research | 14 | BDS binary/AI/trade research and tools |
+| `AI mobs/` research (historical snapshot; removed 2026-12-15) | 14 | BDS binary/AI/trade research and tools, unrelated to the generator |
 | `docs/` | 2 | World-generation requirements and WAL review |
-| `reference/` | 2 | BDS reference directory and binary archive |
+| `reference/` (historical snapshot; removed 2026-12-15) | 2 | BDS research archive, unrelated to the generator |
 | `upstream-ci/` | 9 | Imported upstream workflow snapshots, inert in this repo |
 
 ### PNX source package distribution

@@ -8,20 +8,21 @@ run_gradle_retry() {
   local workdir="$1"; shift
   local label="$1"; shift
   local attempt=1
+  local max_attempts=6
   local status=0
   local logfile
-  local -a base_command=("$@")
-  while (( attempt <= 3 )); do
+  local -a base_command=("$@" --console=plain)
+  while (( attempt <= max_attempts )); do
     local -a command=("${base_command[@]}")
     if (( attempt > 1 )); then command+=(--refresh-dependencies); fi
     logfile="${RUNNER_TEMP:-/tmp}/${label}-gradle-attempt-${attempt}.log"
-    echo "[BUILD] ${label} attempt ${attempt}/3"
+    echo "[BUILD] ${label} attempt ${attempt}/${max_attempts}"
     set +e
     (cd "$workdir" && "${command[@]}") 2>&1 | tee "$logfile"
     status=${PIPESTATUS[0]}
     set -e
     if (( status == 0 )); then return 0; fi
-    if (( attempt < 3 )) && grep -Eiq 'status code (502|503|504|429)|Bad Gateway|Service Unavailable|Gateway Timeout|Read timed out|Connection reset|Temporary failure in name resolution' "$logfile"; then
+    if (( attempt < max_attempts )) && grep -Eiq 'status code (502|503|504|429)|Bad Gateway|Service Unavailable|Gateway Timeout|Read timed out|Connection reset|Temporary failure in name resolution|SSL peer shut down|Remote host terminated the handshake|EOFException' "$logfile"; then
       echo "[BUILD] Transient repository/network failure in ${label}; retrying after backoff."
       sleep $((attempt * 15))
       attempt=$((attempt + 1))
@@ -61,10 +62,13 @@ grep -q 'includeImmediateChildren(file("platforms")' "$TERRA/settings.gradle.kts
 grep -q 'type == "platform" && it.name == "allay"' "$TERRA/settings.gradle.kts" || \
   sed -i '/if (!it.isDirectory || !File(it, "build.gradle.kts").exists()) return@forEach/a\        if (type == "platform" && it.name == "allay") return@forEach' "$TERRA/settings.gradle.kts"
 
-# Prefer Google's Maven Central mirror to reduce transient central throttling.
-MAVEN_CENTRAL_MIRROR='https://maven-central.storage-download.googleapis.com/maven2/'
+# Use Maven Central's canonical endpoint; the Google mirror intermittently closed
+# verified TLS connections on this Android ARM64 network.
+MAVEN_CENTRAL_MIRROR='https://repo.maven.apache.org/maven2/'
+GOOGLE_MAVEN_MIRROR='https://maven-central.storage-download.googleapis.com/maven2/'
 for settings_file in "$TERRA/settings.gradle.kts" "$PNX/settings.gradle.kts"; do
   [[ -f "$settings_file" ]] || { echo "Missing Gradle settings file: $settings_file" >&2; exit 1; }
+  sed -i "s|$GOOGLE_MAVEN_MIRROR|$MAVEN_CENTRAL_MIRROR|g" "$settings_file"
   if ! grep -q "$MAVEN_CENTRAL_MIRROR" "$settings_file"; then
     python3 - "$settings_file" "$MAVEN_CENTRAL_MIRROR" <<'PY'
 import pathlib, sys
@@ -89,6 +93,7 @@ if line in content:
     content = content.replace(line, '', 1)
 path.write_text(content)
 PY
+sed -i "s|$GOOGLE_MAVEN_MIRROR|$MAVEN_CENTRAL_MIRROR|g" "$TERRA_BUILDSRC"
 if ! grep -q "$MAVEN_CENTRAL_MIRROR" "$TERRA_BUILDSRC"; then
   python3 - "$TERRA_BUILDSRC" "$MAVEN_CENTRAL_MIRROR" <<'PY'
 import pathlib, sys
@@ -130,7 +135,10 @@ java -version
 
 echo "[BUILD] Terra 6.6.1 Bukkit-common shaded artifact (Java 21)"
 run_gradle_retry "$TERRA" terra ./gradlew --no-daemon --build-cache --parallel --max-workers=2 assemble :platforms:bukkit:common:shadowJar --stacktrace
-mapfile -t TERRA_JARS < <(find "$TERRA/platforms/bukkit/common/build/libs" -maxdepth 1 -type f -name '*shaded.jar' | sort)
+TERRA_JARS=()
+for jar in "$TERRA/platforms/bukkit/common/build/libs/"*-shaded.jar; do
+  [[ -f "$jar" ]] && TERRA_JARS+=("$jar")
+done
 [[ "${#TERRA_JARS[@]}" -eq 1 ]] || {
   echo "Expected exactly one Terra 6.6.1 shaded Bukkit-common jar, found ${#TERRA_JARS[@]}" >&2
   printf '%s\n' "${TERRA_JARS[@]}" >&2

@@ -869,7 +869,9 @@ def main() -> None:
             and "retained.chunk().chunk() != generatingChunk" in finalizer_text
             and "currentDigest.equals(retained.digest())" in finalizer_text
             and "return CompletableFuture.completedFuture(null);" in finalizer_text
-            and "runtime.clearPendingFinalization(target, retained);" in finalizer_text,
+            and "if (!runtime.discardStaleFinalization(target, retained)" in finalizer_text
+            and "runtime.getPendingFinalization(target) == retained" in finalizer_text
+            and "Stale target finalization is still pending while persistence or shutdown prevents invalidation" in finalizer_text,
             "retry must reuse a matching prepared chunk, reject replaced chunk instances, and reprepare only after projection changes")
     require("activeTargetFinalizations" in runtime_text
             and "startTargetFinalization(" in runtime_text
@@ -1025,7 +1027,7 @@ def main() -> None:
     require(sanitizer.is_file(), "Sponge block-entity SNBT sanitizer is missing")
     require("stripBlockEntityNbt" in sanitizer.read_text(encoding="utf-8"),
             "Sponge block-entity SNBT sanitizer method is missing")
-    require("SpongeBlockStateSanitizer.stripBlockEntityNbt(s)" in world_handle.read_text(encoding="utf-8"),
+    require("SpongeBlockStateSanitizer.stripBlockEntityNbt(normalized)" in world_handle.read_text(encoding="utf-8"),
             "PNXWorldHandle does not invoke the Sponge SNBT sanitizer")
     require("handles/PNXWorldHandle.java" in apply_script.read_text(encoding="utf-8"),
             "PNXWorldHandle compatibility overlay is not installed into the adapter")

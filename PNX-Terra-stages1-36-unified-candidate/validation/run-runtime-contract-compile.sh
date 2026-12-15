@@ -31,7 +31,9 @@ JAVA
 
 # This is a platform-neutral lifecycle/journal harness. Production PNX/Terra
 # bindings require real upstream dependencies and are compiled by the integration build.
-mapfile -t SOURCES < <(find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' \
+SOURCE_LIST="$(mktemp)"
+trap 'rm -f "$SOURCE_LIST"' EXIT
+find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' \
   | grep -v '/TerraGenerator.java$' \
   | grep -v '/handles/PNXWorldHandle.java$' \
   | grep -v '/delegate/PNXServerWorld.java$' \
@@ -49,7 +51,8 @@ mapfile -t SOURCES < <(find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' 
   | grep -v '/delegate/PNXStagedEntityDelegate.java$' \
   | grep -v '/delegate/PNXProtoChunk.java$' \
   | grep -v '/delegate/PNXStagedInventory.java$' \
-  | grep -vE '/(PNXItemHandle|PNXBlockType|PNXProtoWorld|PNXEntityType|PNXItemDelegate|PNXBiomeDelegate|PNXItemMeta|PNXEnchantmentDelegate|PNXDamageableItemMeta|PNXItemStack|PNXPlatform|TerraPlugin|PNXAdapter)\.java$')
+  | grep -vE '/(PNXItemHandle|PNXBlockType|PNXProtoWorld|PNXEntityType|PNXItemDelegate|PNXBiomeDelegate|PNXItemMeta|PNXEnchantmentDelegate|PNXDamageableItemMeta|PNXItemStack|PNXPlatform|TerraPlugin|PNXAdapter)\.java$' > "$SOURCE_LIST"
+mapfile -t SOURCES < "$SOURCE_LIST"
 mkdir -p "$BUILD/classes"
 javac --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}"
 java -cp "$BUILD/classes" org.powernukkitx.level.LevelLifecycleHooksTest

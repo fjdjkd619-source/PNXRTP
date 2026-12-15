@@ -47,6 +47,23 @@ public final class PnxGenerationJournalRuntimeLifecycleTest {
         }
         chunk.failSave = false;
 
+        runtime.beginTargetPersistence(target, prepared);
+        boolean discardedDuringPersistence = runtime.discardStaleFinalization(target, prepared);
+        runtime.endTargetPersistence(target);
+        if (discardedDuringPersistence || runtime.getPendingFinalization(target) != prepared) {
+            throw new AssertionError("stale finalization cleanup removed a target during durable persistence");
+        }
+
+        ChunkPos staleTarget = new ChunkPos(-4, 5);
+        FakeChunk staleChunk = new FakeChunk(staleTarget);
+        ChunkFinalizationCoordinator.Prepared<FakeChunk> stalePrepared = coordinator
+                .prepare(staleTarget, CompletableFuture.completedFuture(null), () -> staleChunk).join();
+        runtime.putPendingFinalization(staleTarget, stalePrepared);
+        if (!runtime.discardStaleFinalization(staleTarget, stalePrepared)
+                || runtime.getPendingFinalization(staleTarget) != null) {
+            throw new AssertionError("stale prepared target was not safely discarded while runtime was open");
+        }
+
         CountDownLatch closeStarted = new CountDownLatch(1);
         AtomicReference<Throwable> closeFailure = new AtomicReference<>();
         Thread closer = new Thread(() -> {
