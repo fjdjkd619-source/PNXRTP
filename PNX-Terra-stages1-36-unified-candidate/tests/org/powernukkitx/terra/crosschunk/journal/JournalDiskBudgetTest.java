@@ -9,6 +9,10 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 
 public final class JournalDiskBudgetTest {
     private static final long GIB = 1024L * 1024L * 1024L;
@@ -19,6 +23,8 @@ public final class JournalDiskBudgetTest {
         rejectsInvalidAndImpossibleReservations();
         stableTotalQuotaDoesNotShrinkAsBytesCommit();
         committedAdmissionIncludesUnopenedSiblingWorlds();
+        committedAdmissionSerializesSnapshotWithDurableDeltas();
+        concurrentWritersShareTheCommittedQuota();
         ordinaryTransientWritesPreserveMaintenanceHeadroom();
         doesNotWalkPastAnUnverifiablePath();
         reservationsAreSharedAcrossPathsToOneFileStore();
@@ -82,6 +88,168 @@ public final class JournalDiskBudgetTest {
         }
         require(JournalDiskBudget.committedReservedBytesForTest(root) == 0L,
                 "committed quota reservation was not released after the lease closed");
+    }
+
+    private static void committedAdmissionSerializesSnapshotWithDurableDeltas() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
+        Path root = Files.createTempDirectory("journal-committed-admission-atomic");
+        JournalCommittedDiskUsage.registerRoot(root);
+        JournalCommittedDiskUsage.reconcileRoot();
+        Path firstWriterFile = root.resolve("first-writer.wal");
+        Path secondWriterFile = root.resolve("second-writer.wal");
+        JournalDiskBudget.Lease firstReservation = JournalDiskBudget.reserveCommitted(firstWriterFile, 1L);
+        CountDownLatch snapshotHeld = new CountDownLatch(1);
+        CountDownLatch allowAdmission = new CountDownLatch(1);
+        CountDownLatch deltaStarted = new CountDownLatch(1);
+        CountDownLatch deltaFinished = new CountDownLatch(1);
+        AtomicReference<JournalDiskBudget.Lease> secondReservation = new AtomicReference<>();
+        AtomicReference<Throwable> failure = new AtomicReference<>();
+
+        Thread admissionWriter = new Thread(() -> {
+            try {
+                JournalCommittedDiskUsage.withSnapshotForAdmission(secondWriterFile, snapshot -> {
+                    snapshotHeld.countDown();
+                    await(allowAdmission);
+                    secondReservation.set(JournalDiskBudget.reserveCommitted(secondWriterFile, 1L));
+                    return null;
+                });
+            } catch (Throwable problem) {
+                failure.compareAndSet(null, problem);
+            }
+        }, "journal-admission-writer");
+        Thread deltaWriter = new Thread(() -> {
+            deltaStarted.countDown();
+            try {
+                JournalCommittedDiskUsage.adjustCommitted(firstWriterFile, 1L);
+                firstReservation.close();
+            } catch (Throwable problem) {
+                failure.compareAndSet(null, problem);
+            } finally {
+                deltaFinished.countDown();
+            }
+        }, "journal-durable-delta-writer");
+
+        try {
+            admissionWriter.start();
+            require(snapshotHeld.await(5, TimeUnit.SECONDS),
+                    "admission writer did not enter the protected snapshot section");
+            Files.write(firstWriterFile, new byte[]{1});
+            deltaWriter.start();
+            require(deltaStarted.await(5, TimeUnit.SECONDS), "delta writer did not start");
+            awaitBlocked(deltaWriter);
+            require(deltaFinished.getCount() == 1L,
+                    "durable delta published while committed admission held its snapshot");
+            allowAdmission.countDown();
+            admissionWriter.join(TimeUnit.SECONDS.toMillis(5));
+            deltaWriter.join(TimeUnit.SECONDS.toMillis(5));
+            require(!admissionWriter.isAlive() && !deltaWriter.isAlive(),
+                    "concurrent committed admission test threads did not finish");
+            if (failure.get() != null) throw new AssertionError("concurrent admission failed", failure.get());
+            require(secondReservation.get() != null, "second writer did not receive its reservation");
+            JournalCommittedDiskUsage.Snapshot snapshot = JournalCommittedDiskUsage.reconcileRoot();
+            require(snapshot.bytesByStore().getOrDefault(JournalCommittedDiskUsage.storeKey(root), 0L) == 1L,
+                    "durable delta was not reflected in the committed snapshot");
+            require(JournalDiskBudget.committedReservedBytesForTest(root) == 1L,
+                    "second writer reservation was lost when the first writer committed and released");
+        } finally {
+            allowAdmission.countDown();
+            admissionWriter.join(TimeUnit.SECONDS.toMillis(5));
+            if (deltaWriter.isAlive()) deltaWriter.join(TimeUnit.SECONDS.toMillis(5));
+            firstReservation.close();
+            JournalDiskBudget.Lease second = secondReservation.get();
+            if (second != null) second.close();
+        }
+    }
+
+    private static void concurrentWritersShareTheCommittedQuota() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
+        Path root = Files.createTempDirectory("journal-committed-admission-writers");
+        JournalCommittedDiskUsage.registerRoot(root);
+        JournalCommittedDiskUsage.Snapshot inventory = JournalCommittedDiskUsage.reconcileRoot();
+        FileStore store = Files.getFileStore(root);
+        long capacity = store.getTotalSpace();
+        long usable = store.getUsableSpace();
+        long safetyReserve = Math.max(2L * GIB, capacity / 5L);
+        long maximum = JournalDiskBudget.calculateMaximumCommittedBytes(
+                capacity, usable, inventory.bytesByStore().getOrDefault(
+                        JournalCommittedDiskUsage.storeKey(root), 0L),
+                safetyReserve, 1536L * 1024L * 1024L);
+        if (maximum < 2L) {
+            expectIOException(() -> JournalDiskBudget.reserveCommitted(root.resolve("writer-0.wal"), 1L));
+            return;
+        }
+
+        JournalDiskBudget.Lease ceilingReservation =
+                JournalDiskBudget.reserveCommitted(root.resolve("ceiling.wal"), maximum - 1L);
+        int writerCount = 12;
+        CountDownLatch ready = new CountDownLatch(writerCount);
+        CountDownLatch start = new CountDownLatch(1);
+        CountDownLatch finished = new CountDownLatch(writerCount);
+        AtomicInteger admitted = new AtomicInteger();
+        AtomicReference<JournalDiskBudget.Lease> winningLease = new AtomicReference<>();
+        AtomicReference<Throwable> unexpectedFailure = new AtomicReference<>();
+        List<Thread> writers = new ArrayList<>();
+        try {
+            for (int i = 0; i < writerCount; i++) {
+                Path writerPath = root.resolve("writer-" + i + ".wal");
+                Thread writer = new Thread(() -> {
+                    ready.countDown();
+                    try {
+                        await(start);
+                        JournalDiskBudget.Lease lease = JournalDiskBudget.reserveCommitted(writerPath, 1L);
+                        if (!winningLease.compareAndSet(null, lease)) {
+                            lease.close();
+                            unexpectedFailure.compareAndSet(null,
+                                    new AssertionError("more than one writer passed the total committed ceiling"));
+                        } else {
+                            admitted.incrementAndGet();
+                        }
+                    } catch (IOException expectedDenial) {
+                        // All writers after the first have reached the process-wide J ceiling.
+                    } catch (Throwable problem) {
+                        unexpectedFailure.compareAndSet(null, problem);
+                    } finally {
+                        finished.countDown();
+                    }
+                }, "journal-quota-writer-" + i);
+                writers.add(writer);
+                writer.start();
+            }
+            require(ready.await(5, TimeUnit.SECONDS), "concurrent quota writers did not become ready");
+            start.countDown();
+            require(finished.await(10, TimeUnit.SECONDS), "concurrent quota writers did not finish");
+            if (unexpectedFailure.get() != null)
+                throw new AssertionError("concurrent quota writer failed", unexpectedFailure.get());
+            require(admitted.get() == 1,
+                    "expected exactly one writer to consume the final committed byte, admitted=" + admitted.get());
+            require(JournalDiskBudget.committedReservedBytesForTest(root) == maximum,
+                    "concurrent reservations exceeded or undercounted the committed quota");
+        } finally {
+            start.countDown();
+            for (Thread writer : writers) writer.join(TimeUnit.SECONDS.toMillis(5));
+            JournalDiskBudget.Lease winner = winningLease.get();
+            if (winner != null) winner.close();
+            ceilingReservation.close();
+        }
+    }
+
+    private static void await(CountDownLatch latch) throws IOException {
+        try {
+            if (!latch.await(5, TimeUnit.SECONDS)) throw new IOException("Timed out waiting for test latch");
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IOException("Interrupted while waiting for test latch", interrupted);
+        }
+    }
+
+    private static void awaitBlocked(Thread thread) throws InterruptedException {
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+        while (thread.getState() != Thread.State.BLOCKED && thread.isAlive()
+                && System.nanoTime() < deadline) {
+            Thread.onSpinWait();
+        }
+        require(thread.getState() == Thread.State.BLOCKED,
+                "durable delta writer did not block behind the committed admission snapshot");
     }
 
     private static void ordinaryTransientWritesPreserveMaintenanceHeadroom() throws Exception {

@@ -45,38 +45,38 @@ final class JournalDiskBudget {
     static Lease reserveCommitted(Path path, long bytes) throws IOException {
         Objects.requireNonNull(path, "path");
         if (bytes < 0) throw new IOException("Journal committed reservation must be non-negative");
-        JournalCommittedDiskUsage.Snapshot inventory =
-                JournalCommittedDiskUsage.reconcileForPath(path);
         FileStore store = findFileStore(path, Files::getFileStore);
-        long capacity = store.getTotalSpace();
-        long usable = store.getUsableSpace();
-        if (capacity <= 0 || usable < 0)
-            throw new IOException("Journal FileStore capacity/usable-space query is unavailable");
-        long safetyReserve = Math.max(MINIMUM_SAFETY_RESERVE, capacity / 5L);
         StoreKey key = StoreKey.of(path);
-        long committed = inventory.bytesByStore().getOrDefault(key.deviceId(), 0L);
-        long maximumCommitted = calculateMaximumCommittedBytes(
-                capacity, usable, committed, safetyReserve, MAINTENANCE_HEADROOM);
-        synchronized (MONITOR) {
-            Reservations active = RESERVED.getOrDefault(key, Reservations.ZERO);
-            long projectedCommitted;
-            long activePhysical;
-            try {
-                projectedCommitted = Math.addExact(
-                        Math.addExact(committed, active.committed()), bytes);
-                activePhysical = Math.addExact(
-                        Math.addExact(active.transientBytes(), active.maintenance()),
-                        active.committed());
-            } catch (ArithmeticException overflow) {
-                throw new IOException("Journal disk admission accounting overflow", overflow);
+        return JournalCommittedDiskUsage.withSnapshotForAdmission(path, inventory -> {
+            long capacity = store.getTotalSpace();
+            long usable = store.getUsableSpace();
+            if (capacity <= 0 || usable < 0)
+                throw new IOException("Journal FileStore capacity/usable-space query is unavailable");
+            long safetyReserve = Math.max(MINIMUM_SAFETY_RESERVE, capacity / 5L);
+            long committed = inventory.bytesByStore().getOrDefault(key.deviceId(), 0L);
+            long maximumCommitted = calculateMaximumCommittedBytes(
+                    capacity, usable, committed, safetyReserve, MAINTENANCE_HEADROOM);
+            synchronized (MONITOR) {
+                Reservations active = RESERVED.getOrDefault(key, Reservations.ZERO);
+                long projectedCommitted;
+                long activePhysical;
+                try {
+                    projectedCommitted = Math.addExact(
+                            Math.addExact(committed, active.committed()), bytes);
+                    activePhysical = Math.addExact(
+                            Math.addExact(active.transientBytes(), active.maintenance()),
+                            active.committed());
+                } catch (ArithmeticException overflow) {
+                    throw new IOException("Journal disk admission accounting overflow", overflow);
+                }
+                if (projectedCommitted > maximumCommitted)
+                    throw new IOException("Journal FileStore committed J quota denied (projected="
+                            + projectedCommitted + ", maximum=" + maximumCommitted + ")");
+                ensurePhysicalCapacity(usable, safetyReserve, activePhysical, bytes);
+                RESERVED.put(key, active.withCommitted(addExact(active.committed(), bytes)));
             }
-            if (projectedCommitted > maximumCommitted)
-                throw new IOException("Journal FileStore committed J quota denied (projected="
-                        + projectedCommitted + ", maximum=" + maximumCommitted + ")");
-            ensurePhysicalCapacity(usable, safetyReserve, activePhysical, bytes);
-            RESERVED.put(key, active.withCommitted(addExact(active.committed(), bytes)));
-        }
-        return new Lease(key, bytes, ReservationKind.COMMITTED);
+            return new Lease(key, bytes, ReservationKind.COMMITTED);
+        });
     }
 
     static long calculateMaximumCommittedBytes(long capacity, long usable, long committed,

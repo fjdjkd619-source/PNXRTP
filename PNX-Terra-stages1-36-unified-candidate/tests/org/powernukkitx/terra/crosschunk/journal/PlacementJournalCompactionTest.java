@@ -9,7 +9,7 @@ public final class PlacementJournalCompactionTest {
         removesAbandonedCompactionScratchOnOpen();
         externalCompactorBoundsMergeFanInAndCleansIntermediateRuns();
         rebuildsDiskBackedPlacementRecordsFromWal();
-        poisonsAfterDurableWalIndexPublishFailureAndRebuildsOnReopen();
+        rejectsMalformedPlacementIndexBeforeWalAndRecoversAfterRepair();
         rebuildsDiskBackedAnchorIndexesFromWal();
         rebuildsDiskBackedAppliedChunkIndexesFromWal();
         compactionCheckpointsCompactedHistoryBeforePostCheckpointAppend();
@@ -141,7 +141,7 @@ public final class PlacementJournalCompactionTest {
         }
     }
 
-    private static void poisonsAfterDurableWalIndexPublishFailureAndRebuildsOnReopen() throws Exception {
+    private static void rejectsMalformedPlacementIndexBeforeWalAndRecoversAfterRepair() throws Exception {
         JournalCommittedDiskUsage.resetForTest();
         Path directory = Files.createTempDirectory("journal-durable-wal-index-publish-failure");
         Path wal = directory.resolve("world.wal");
@@ -154,13 +154,15 @@ public final class PlacementJournalCompactionTest {
                         "minecraft:stone".getBytes(java.nio.charset.StandardCharsets.UTF_8))),
                 java.util.List.of(), java.util.List.of(), java.util.List.of());
         try (PlacementJournal journal = new PlacementJournal(wal)) {
-            // Prevent creation of the placements family directory. The WAL frame and
-            // event spool are written first; the derived-index publication then fails.
+            // A malformed index root must fail during preflight, before the authoritative
+            // WAL is changed. Repairing the derived root must leave the journal reusable.
             Files.writeString(indexRoot.resolve("placements"), "not-a-directory");
             expectIOException(() -> journal.appendPlacement(expected));
-            require(Files.size(wal) > 0L,
-                    "index publication failure happened before the authoritative WAL was durable");
-            expectIOException(() -> journal.appendPlacement(expected));
+            require(Files.size(wal) == 0L,
+                    "malformed index preflight changed the authoritative WAL");
+            Files.delete(indexRoot.resolve("placements"));
+            require(journal.appendPlacement(expected) == 1L,
+                    "journal did not remain reusable after a pre-WAL index preflight failure");
         }
         try (PlacementJournal restored = new PlacementJournal(wal)) {
             require(restored.placementsFor(target).size() == 1,

@@ -138,6 +138,23 @@ final class JournalCommittedDiskUsage {
         }
     }
 
+    /**
+     * Runs committed-byte admission against a snapshot while durable delta publication is
+     * excluded. The action must make its reservation before returning so the snapshot cannot
+     * become stale between the quota check and reservation accounting.
+     */
+    static <T> T withSnapshotForAdmission(Path path, SnapshotAction<T> action) throws IOException {
+        Objects.requireNonNull(path, "path");
+        Objects.requireNonNull(action, "action");
+        Path absolute = path.toAbsolutePath().normalize();
+        synchronized (MONITOR) {
+            if (registeredRoot == null || !absolute.startsWith(registeredRoot))
+                throw new IOException("Journal write path is outside the registered process-wide root: " + absolute);
+            Snapshot snapshot = hasSnapshot ? rootSnapshot : reconcileRoot();
+            return action.apply(snapshot);
+        }
+    }
+
     /** Apply a durable file-size delta without rescanning the entire root on every WAL append. */
     static void adjustCommitted(Path file, long delta) throws IOException {
         Objects.requireNonNull(file, "file");
@@ -251,6 +268,11 @@ final class JournalCommittedDiskUsage {
         Snapshot {
             bytesByStore = Map.copyOf(bytesByStore);
         }
+    }
+
+    @FunctionalInterface
+    interface SnapshotAction<T> {
+        T apply(Snapshot snapshot) throws IOException;
     }
 
     private static final class Inventory {
