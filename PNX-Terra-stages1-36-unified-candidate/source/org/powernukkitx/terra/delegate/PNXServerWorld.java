@@ -336,7 +336,8 @@ public class PNXServerWorld implements ServerWorld {
         tx.guard.beforeWrite(x, y, z);
         if (physics) tx.physics.add(new PhysicsIntent(x, y, z, true));
 
-        var innerBlockState = ((PNXBlockStateDelegate) blockState).innerBlockState();
+        var wrapped = blockState instanceof PNXBlockStateDelegate.Waterlogged state ? state : null;
+        var innerBlockState = (wrapped != null ? wrapped.base() : (PNXBlockStateDelegate) blockState).innerBlockState();
         Block old = readOldBlock(tx, x, y, z);
         String oldBaseId = old.getId();
         BlockVector3 stagedPosition = new BlockVector3(x, y, z);
@@ -359,10 +360,13 @@ public class PNXServerWorld implements ServerWorld {
                 break;
             }
         }
+        if (wrapped != null) {
+            hasWaterloggedProperty = true;
+            explicitWaterlogged = wrapped.waterlogged();
+        }
         boolean supportsWaterlogging = innerBlockState.toBlock().getWaterloggingLevel() > 0;
-        boolean waterlogged = hasWaterloggedProperty
-                ? explicitWaterlogged
-                : supportsWaterlogging && previousFluid;
+        boolean waterlogged = WaterLayerPolicy.selectWaterlogged(
+                hasWaterloggedProperty ? explicitWaterlogged : null, supportsWaterlogging, previousFluid);
 
         byte[] canonicalWaterState;
         try {

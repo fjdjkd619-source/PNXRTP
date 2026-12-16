@@ -7,6 +7,9 @@ import java.util.Set;
 public final class Stage29PropertyAliasTest {
     public static void main(String[] args) {
         var bridge=new BlockStatePropertyBridge();
+        var defaults=BlockStatePropertyBridge.vanillaDefaults();
+        if(!defaults.toPnxIdentifier("minecraft:cobblestone_stairs").equals("minecraft:stone_stairs") || !defaults.toPnxIdentifier("minecraft:stone_stairs").equals("minecraft:normal_stone_stairs")) throw new AssertionError("stair identifiers");
+        if(!defaults.toTerraIdentifier("minecraft:stone_stairs").equals("minecraft:cobblestone_stairs") || !defaults.toTerraIdentifier("minecraft:normal_stone_stairs").equals("minecraft:stone_stairs")) throw new AssertionError("stair identifier reverse");
         bridge.mapIdentifier("minecraft:old_log","minecraft:oak_log");
         bridge.mapPropertyValue("minecraft:old_log","axis","vertical","pillar_axis","y");
         var translated=bridge.translate(new CanonicalBlockState("minecraft:old_log",new java.util.TreeMap<>(Map.of("axis","vertical"))),

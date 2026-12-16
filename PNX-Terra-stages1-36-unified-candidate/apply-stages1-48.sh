@@ -223,6 +223,12 @@ install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/state/BlockStatePrope
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBridge.java"
 install -D "$ROOT/source/org/powernukkitx/terra/delegate/PNXBlockStateDelegate.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXBlockStateDelegate.java"
+install -D "$ROOT/source/org/powernukkitx/terra/delegate/PNXProtoChunk.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXProtoChunk.java"
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/state/CanonicalBlockState.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/CanonicalBlockState.java"
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/water/WaterLayerPolicy.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/water/WaterLayerPolicy.java"
 install -D "$ROOT/source/org/powernukkitx/terra/delegate/PNXServerWorld.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXServerWorld.java"
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java" \
@@ -234,6 +240,12 @@ cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBrid
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBridge.java"
 cmp "$ROOT/source/org/powernukkitx/terra/delegate/PNXBlockStateDelegate.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXBlockStateDelegate.java"
+cmp "$ROOT/source/org/powernukkitx/terra/delegate/PNXProtoChunk.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXProtoChunk.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/state/CanonicalBlockState.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/CanonicalBlockState.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/water/WaterLayerPolicy.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/water/WaterLayerPolicy.java"
 cmp "$ROOT/source/org/powernukkitx/terra/delegate/PNXServerWorld.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXServerWorld.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java" \

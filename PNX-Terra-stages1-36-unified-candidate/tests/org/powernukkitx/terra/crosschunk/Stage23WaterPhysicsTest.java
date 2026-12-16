@@ -6,6 +6,10 @@ import java.util.Arrays;
 public final class Stage23WaterPhysicsTest {
     public static void main(String[] args) {
         byte[] water={9,8,7};
+        check(WaterLayerPolicy.selectWaterlogged(true,true,false),"explicit wet state creates water in dry destination");
+        check(!WaterLayerPolicy.selectWaterlogged(false,true,true),"explicit dry state removes existing water");
+        check(WaterLayerPolicy.selectWaterlogged(null,true,true),"unspecified state preserves existing water");
+        check(!WaterLayerPolicy.selectWaterlogged(null,false,true),"non-waterloggable blocks do not preserve water");
         WaterLayerPolicy.Result waterlogged=WaterLayerPolicy.resolve("minecraft:oak_leaves","waterlogged","true",false,
                 (id,key,value)->key.equals("waterlogged")&&value.equals("true"),water);
         check(waterlogged.writeWaterLayer(),"explicit waterlogged property creates extra layer intent");

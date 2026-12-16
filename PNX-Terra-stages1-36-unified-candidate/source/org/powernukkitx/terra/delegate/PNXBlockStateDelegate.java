@@ -64,6 +64,33 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
                 }
             }
         }
+        if (terraId.startsWith("minecraft:") && terraId.endsWith("_wall")
+                && !names.contains("up") && allowed.getOrDefault("wall_post_bit", Set.of()).equals(Set.of("false", "true"))) {
+            for (String direction : Set.of("east", "west", "north", "south")) {
+                String target = "wall_connection_type_" + direction;
+                if (!names.contains(direction) && allowed.getOrDefault(target, Set.of()).equals(Set.of("none", "short", "tall"))) {
+                    BLOCK_ALIASES.mapPropertyValue(terraId, direction, "none", target, "none");
+                    BLOCK_ALIASES.mapPropertyValue(terraId, direction, "low", target, "short");
+                    BLOCK_ALIASES.mapPropertyValue(terraId, direction, "tall", target, "tall");
+                }
+            }
+            BLOCK_ALIASES.mapPropertyValue(terraId, "up", "false", "wall_post_bit", "false");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "up", "true", "wall_post_bit", "true");
+        }
+        if (terraId.equals("minecraft:iron_bars")) {
+            for (String direction : Set.of("east", "west", "north", "south")) {
+                String target = "minecraft:connection_" + direction;
+                if (!names.contains(direction) && allowed.getOrDefault(target, Set.of()).equals(Set.of("false", "true"))) {
+                    BLOCK_ALIASES.mapPropertyValue(terraId, direction, "false", target, "false");
+                    BLOCK_ALIASES.mapPropertyValue(terraId, direction, "true", target, "true");
+                }
+            }
+        }
+        if (terraId.startsWith("minecraft:") && terraId.endsWith("_slab")
+                && !names.contains("type") && allowed.getOrDefault("minecraft:vertical_half", Set.of()).equals(Set.of("bottom", "top"))) {
+            BLOCK_ALIASES.mapPropertyValue(terraId, "type", "bottom", "minecraft:vertical_half", "bottom");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "type", "top", "minecraft:vertical_half", "top");
+        }
         if ((terraId.equals("minecraft:water") || terraId.equals("minecraft:lava"))
                 && !names.contains("level") && names.contains("liquid_depth")) {
             Set<String> values = allowed.getOrDefault("liquid_depth", Set.of());
@@ -89,6 +116,53 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
     public boolean matches(BlockState blockState) {
         return blockState instanceof PNXBlockStateDelegate other
                 && other.innerBlockState.equals(this.innerBlockState);
+    }
+
+    /** A Terra state with water explicitly present or absent in PNX's second layer. */
+    public static final class Waterlogged implements BlockState {
+        private final PNXBlockStateDelegate base;
+        private final boolean waterlogged;
+
+        /** Wrap a native state, preserving an explicit second-layer water decision. */
+        public Waterlogged(PNXBlockStateDelegate base, boolean waterlogged) {
+            this.base = Objects.requireNonNull(base, "base");
+            this.waterlogged = waterlogged;
+        }
+
+        /** The native base state, without its separately represented fluid layer. */
+        public PNXBlockStateDelegate base() { return base; }
+        /** Whether the water layer must be present. */
+        public boolean waterlogged() { return waterlogged; }
+
+        @Override public boolean matches(BlockState other) {
+            return other instanceof Waterlogged state && waterlogged == state.waterlogged && base.matches(state.base);
+        }
+        private static <T extends Comparable<T>> boolean isWaterProperty(Property<T> property) {
+            return property.getID().equals("waterlogged") && property.getType().equals(Boolean.class)
+                    && new HashSet<>(property.values()).equals(Set.of(Boolean.FALSE, Boolean.TRUE));
+        }
+        @Override public <T extends Comparable<T>> boolean has(Property<T> property) {
+            return isWaterProperty(property) || base.has(property);
+        }
+        @Override public <T extends Comparable<T>> T get(Property<T> property) {
+            return isWaterProperty(property) ? property.getType().cast(waterlogged) : base.get(property);
+        }
+        @Override public <T extends Comparable<T>> BlockState set(Property<T> property, T value) {
+            if (isWaterProperty(property)) {
+                if (!property.values().contains(value)) throw new IllegalArgumentException("Invalid waterlogged value");
+                return new Waterlogged(base, (Boolean) value);
+            }
+            return new Waterlogged((PNXBlockStateDelegate) base.set(property, value), waterlogged);
+        }
+        @Override public BlockType getBlockType() { return base.getBlockType(); }
+        @Override public String getAsString(boolean properties) {
+            String state = base.getAsString(properties);
+            if (!properties) return state;
+            return state.endsWith("]") ? state.substring(0, state.length() - 1) + ",waterlogged=" + waterlogged + "]"
+                    : state + "[waterlogged=" + waterlogged + "]";
+        }
+        @Override public boolean isAir() { return base.isAir(); }
+        @Override public org.powernukkitx.block.BlockState getHandle() { return base.getHandle(); }
     }
 
     @Override

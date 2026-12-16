@@ -20,6 +20,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 
 public final class PNXWorldHandle implements WorldHandle {
     private static final BlockStatePropertyBridge BLOCK_ALIASES = BlockStatePropertyBridge.vanillaDefaults();
@@ -58,6 +59,17 @@ public final class PNXWorldHandle implements WorldHandle {
         // Terra states may omit properties that PNX requires. Validate every supplied
         // property against the exact PNX schema, then apply it to PNX's registered
         // default state so omitted values are filled by the authoritative registry.
+        Boolean waterlogged = null;
+        if (!propertyNames.contains("waterlogged") && terraState.properties().containsKey("waterlogged")) {
+            String value = terraState.properties().get("waterlogged");
+            if (!value.equals("true") && !value.equals("false")) {
+                throw new IllegalArgumentException("Invalid waterlogged value: " + value);
+            }
+            waterlogged = Boolean.valueOf(value);
+            var remaining = new TreeMap<>(terraState.properties());
+            remaining.remove("waterlogged");
+            terraState = new CanonicalBlockState(terraState.identifier(), remaining);
+        }
         CanonicalBlockState translated = BLOCK_ALIASES.translate(terraState, propertyNames, allowedValues);
         org.powernukkitx.block.BlockState result = properties.getDefaultState();
         for (Map.Entry<String, String> entry : translated.properties().entrySet()) {
@@ -70,7 +82,12 @@ public final class PNXWorldHandle implements WorldHandle {
             BlockPropertyType.BlockPropertyValue<?, ?, ?> propertyValue = property.tryCreateValue(value);
             result = result.setPropertyValue(properties, propertyValue);
         }
-        return PNXAdapter.adapt(result);
+        PNXBlockStateDelegate adapted = PNXAdapter.adapt(result);
+        if (waterlogged == null) return adapted;
+        if (result.toBlock().getWaterloggingLevel() <= 0) {
+            throw new IllegalArgumentException("PNX block does not support waterlogging: " + registeredId);
+        }
+        return new PNXBlockStateDelegate.Waterlogged(adapted, waterlogged);
     }
 
     private static String canonicalValue(Object value) {

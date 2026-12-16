@@ -121,6 +121,10 @@ final class PNXDelegateContractTest {
     public org.powernukkitx.block.BlockState setPropertyValue(BlockProperties b,BlockPropertyType.BlockPropertyValue<?,?,?> v){return new State((String)v.getValue(),property);}
   }
   record TerraProperty(String getID,Class<String> getType,Collection<String> values) implements Property<String>{}
+  record WaterProperty() implements Property<Boolean> {
+    public String getID(){return "waterlogged";} public Class<Boolean> getType(){return Boolean.class;}
+    public Collection<Boolean> values(){return List.of(false,true);}
+  }
   record SchemaProperty(String getName, List<String> getValidValues) implements BlockPropertyType<String> {
     public String getDefaultValue(){return getValidValues.get(0);}
     public Type getType(){return Type.ENUM;}
@@ -152,10 +156,26 @@ final class PNXDelegateContractTest {
     if (!converted.properties().equals(Map.of("weirdo_direction","0","upside_down_bit","true","minecraft:corner","outer_left"))) throw new AssertionError("stair state translation");
     PNXBlockStateDelegate.registerSchemaAliases("minecraft:other_stairs",new BlockProperties(Set.of(new SchemaProperty("weirdo_direction",List.of("0","1")),new SchemaProperty("upside_down_bit",List.of("false","true")))));
     if (!bridge.toPnxProperty("minecraft:other_stairs","facing","east").equals(Map.entry("facing","east"))) throw new AssertionError("incompatible stair schema accepted");
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:cobblestone_wall",new BlockProperties(Set.of(new SchemaProperty("wall_post_bit",List.of("false","true")),new SchemaProperty("wall_connection_type_east",List.of("none","short","tall")))));
+    if (!bridge.toPnxProperty("minecraft:cobblestone_wall","east","low").equals(Map.entry("wall_connection_type_east","short"))) throw new AssertionError("wall low mapping");
+    if (!bridge.toTerraProperty("minecraft:cobblestone_wall","wall_connection_type_east","short").equals(Map.entry("east","low"))) throw new AssertionError("wall reverse mapping");
+    if (!bridge.toPnxProperty("minecraft:cobblestone_wall","up","true").equals(Map.entry("wall_post_bit","true"))) throw new AssertionError("wall post mapping");
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:iron_bars",new BlockProperties(Set.of(new SchemaProperty("minecraft:connection_east",List.of("false","true")))));
+    if (!bridge.toPnxProperty("minecraft:iron_bars","east","true").equals(Map.entry("minecraft:connection_east","true"))) throw new AssertionError("bar connection mapping");
+    if (!bridge.toTerraProperty("minecraft:iron_bars","minecraft:connection_east","false").equals(Map.entry("east","false"))) throw new AssertionError("bar connection reverse mapping");
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:cobblestone_slab",new BlockProperties(Set.of(new SchemaProperty("minecraft:vertical_half",List.of("bottom","top")))));
+    if (!bridge.toPnxProperty("minecraft:cobblestone_slab","type","top").equals(Map.entry("minecraft:vertical_half","top"))) throw new AssertionError("slab top mapping");
+    if (!bridge.toTerraProperty("minecraft:cobblestone_slab","minecraft:vertical_half","bottom").equals(Map.entry("type","bottom"))) throw new AssertionError("slab reverse mapping");
+    if (!bridge.toPnxProperty("minecraft:cobblestone_slab","type","double").equals(Map.entry("type","double"))) throw new AssertionError("double slab was coerced");
     AxisProperty axis=new AxisProperty(); BlockProperties props=new BlockProperties(Set.of(axis));
     Registries.BLOCK.register("minecraft:oak_log",props);
     PNXBlockStateDelegate state=new PNXBlockStateDelegate(new State("y",axis));
+    var wet=new PNXBlockStateDelegate.Waterlogged(state,true); var water=new WaterProperty();
+    if(!wet.has(water)||!wet.get(water)||!wet.getAsString(true).equals("minecraft:oak_log[axis=y,waterlogged=true]"))throw new AssertionError("explicit water state was lost");
+    var dry=(PNXBlockStateDelegate.Waterlogged)wet.set(water,false);
+    if(dry.waterlogged()||dry.get(water)||wet.matches(dry))throw new AssertionError("explicit dry state was lost");
     TerraProperty terraAxis=new TerraProperty("axis",String.class,List.of("x","y","z"));
+    if(!((PNXBlockStateDelegate.Waterlogged)wet.set(terraAxis,"x")).waterlogged())throw new AssertionError("water intent lost on property update");
     if(!state.has(terraAxis)||!"y".equals(state.get(terraAxis)))throw new AssertionError("exact property mapping failed");
     PNXBlockStateDelegate changed=(PNXBlockStateDelegate)state.set(terraAxis,"x");
     if(!"x".equals(changed.get(terraAxis)))throw new AssertionError("property set failed");

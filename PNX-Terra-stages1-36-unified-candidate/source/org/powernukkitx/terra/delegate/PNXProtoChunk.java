@@ -24,7 +24,8 @@ public record PNXProtoChunk(IChunk chunk) implements ProtoChunk {
 
     @Override
     public void setBlock(int x, int y, int z, @NotNull BlockState blockState) {
-        var innerBlockState = ((PNXBlockStateDelegate) blockState).innerBlockState();
+        var wrapped = blockState instanceof PNXBlockStateDelegate.Waterlogged state ? state : null;
+        var innerBlockState = (wrapped != null ? wrapped.base() : (PNXBlockStateDelegate) blockState).innerBlockState();
         org.powernukkitx.block.BlockState oldBase = chunk.getBlockState(x, y, z);
         org.powernukkitx.block.BlockState oldLayerOne = chunk.getBlockState(x, y, z, 1);
         boolean oldBaseFluid = isWaterIdentifier(oldBase.getIdentifier());
@@ -42,10 +43,13 @@ public record PNXProtoChunk(IChunk chunk) implements ProtoChunk {
                 break;
             }
         }
+        if (wrapped != null) {
+            hasWaterloggedProperty = true;
+            explicitWaterlogged = wrapped.waterlogged();
+        }
         boolean supportsWaterlogging = innerBlockState.toBlock().getWaterloggingLevel() > 0;
-        boolean waterlogged = hasWaterloggedProperty
-                ? explicitWaterlogged
-                : supportsWaterlogging && previousFluid;
+        boolean waterlogged = WaterLayerPolicy.selectWaterlogged(
+                hasWaterloggedProperty ? explicitWaterlogged : null, supportsWaterlogging, previousFluid);
 
         byte[] waterState;
         try {

@@ -12,6 +12,17 @@ public final class WaterLayerPolicy {
     }
     @FunctionalInterface public interface WaterloggedClassifier { boolean isWaterlogged(String blockIdentifier, String propertyName, String propertyValue); }
     /**
+     * Select water-layer presence from an explicit state or the pre-existing fluid.
+     *
+     * @param explicit explicit waterlogging value, or null when unspecified
+     * @param supportsWaterlogging whether the block can contain a water layer
+     * @param previousFluid whether water already occupies either layer
+     * @return the selected waterlogging state
+     */
+    public static boolean selectWaterlogged(Boolean explicit, boolean supportsWaterlogging, boolean previousFluid) {
+        return explicit != null ? explicit : supportsWaterlogging && previousFluid;
+    }
+    /**
      * PNX-specific overload: PNX models Bedrock waterlogging as a second block layer and
      * exposes waterlogging support through Block#getWaterloggingLevel(), not a universal
      * block-state property. The adapter supplies the already-validated decision.

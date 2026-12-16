@@ -22,6 +22,8 @@ public final class BlockStatePropertyBridge {
         BlockStatePropertyBridge bridge = new BlockStatePropertyBridge();
         bridge.mapIdentifier("minecraft:snow", "minecraft:snow_layer");
         bridge.mapIdentifier("minecraft:snow_block", "minecraft:snow");
+        bridge.mapIdentifier("minecraft:cobblestone_stairs", "minecraft:stone_stairs");
+        bridge.mapIdentifier("minecraft:stone_stairs", "minecraft:normal_stone_stairs");
         bridge.hideProperty("minecraft:snow", "covered_bit", "false");
         return bridge;
     }
