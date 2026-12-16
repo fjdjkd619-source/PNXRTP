@@ -46,6 +46,17 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
                 BLOCK_ALIASES.mapPropertyValue(terraId, "axis", axis, "pillar_axis", axis);
             }
         }
+        if (terraId.startsWith("minecraft:") && terraId.endsWith("_stairs")
+                && !names.contains("facing") && !names.contains("half")
+                && allowed.getOrDefault("weirdo_direction", Set.of()).equals(Set.of("0", "1", "2", "3"))
+                && allowed.getOrDefault("upside_down_bit", Set.of()).equals(Set.of("false", "true"))) {
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "east", "weirdo_direction", "0");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "west", "weirdo_direction", "1");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "south", "weirdo_direction", "2");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "north", "weirdo_direction", "3");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "half", "bottom", "upside_down_bit", "false");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "half", "top", "upside_down_bit", "true");
+        }
         if ((terraId.equals("minecraft:water") || terraId.equals("minecraft:lava"))
                 && !names.contains("level") && names.contains("liquid_depth")) {
             Set<String> values = allowed.getOrDefault("liquid_depth", Set.of());
