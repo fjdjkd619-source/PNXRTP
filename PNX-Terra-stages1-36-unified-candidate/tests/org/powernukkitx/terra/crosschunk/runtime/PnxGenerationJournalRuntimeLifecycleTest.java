@@ -50,7 +50,7 @@ public final class PnxGenerationJournalRuntimeLifecycleTest {
         runtime.beginTargetPersistence(target, prepared);
         boolean discardedDuringPersistence = runtime.discardStaleFinalization(target, prepared);
         runtime.endTargetPersistence(target);
-        if (discardedDuringPersistence || runtime.getPendingFinalization(target) != prepared) {
+        if (discardedDuringPersistence || runtime.<FakeChunk>getPendingFinalization(target) != prepared) {
             throw new AssertionError("stale finalization cleanup removed a target during durable persistence");
         }
 

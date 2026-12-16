@@ -870,7 +870,7 @@ def main() -> None:
             and "currentDigest.equals(retained.digest())" in finalizer_text
             and "return CompletableFuture.completedFuture(null);" in finalizer_text
             and "if (!runtime.discardStaleFinalization(target, retained)" in finalizer_text
-            and "runtime.getPendingFinalization(target) == retained" in finalizer_text
+            and "runtime.<PnxChunkHandle>getPendingFinalization(target) == retained" in finalizer_text
             and "Stale target finalization is still pending while persistence or shutdown prevents invalidation" in finalizer_text,
             "retry must reuse a matching prepared chunk, reject replaced chunk instances, and reprepare only after projection changes")
     require("activeTargetFinalizations" in runtime_text

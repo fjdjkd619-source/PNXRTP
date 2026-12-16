@@ -37,7 +37,7 @@ public final class PnxCrossChunkFinalizer {
                 // A new anchor placement invalidated the prepared projection. Drop only this
                 // stale handle; the complete target operation is then prepared again.
                 if (!runtime.discardStaleFinalization(target, retained)
-                        && runtime.getPendingFinalization(target) == retained) {
+                        && runtime.<PnxChunkHandle>getPendingFinalization(target) == retained) {
                     return CompletableFuture.failedFuture(new IllegalStateException(
                             "Stale target finalization is still pending while persistence or shutdown prevents invalidation: " + target));
                 }
