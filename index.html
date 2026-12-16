@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Интерактивный учебный сайт о достопримечательностях России">
+<title>Достопримечательности России</title>
+<style>
+:root{--navy:#173f63;--blue:#245d86;--gold:#d8b45b;--ink:#202a33;--paper:#f4f1e9;--muted:#66727d;--card:#fff;--line:#e4e0d7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(115deg,#123653,#28658c);color:#fff;padding:22px max(22px,calc((100vw - 1200px)/2));border-bottom:5px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:15px}.brand-mark{font-size:38px}.brand h1{font-size:clamp(22px,3vw,32px);line-height:1.15;margin:0}.brand p{margin:6px 0 0;color:#d9e7f0;font-size:14px}
+.ticker{background:#263b4a;color:#f6e5b6;padding:8px 18px;text-align:center;font-size:13px;letter-spacing:.04em}
+.layout{max-width:1200px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px;align-items:start}
+aside{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;position:sticky;top:18px;box-shadow:0 8px 24px #172b3b0a}
+aside h2{font-size:17px;margin:0 0 12px;color:var(--navy)}nav{display:grid;gap:7px}nav button{width:100%;border:0;border-radius:9px;padding:11px 12px;text-align:left;background:#f3f5f6;color:#304454;font:inherit;font-size:14px;cursor:pointer;transition:.18s}nav button:hover{background:#e5edf3}nav button[aria-current=true]{background:var(--navy);color:white}
+main{min-width:0}.page{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 28px #172b3b0a}.page.active{display:block}
+h2{color:var(--navy);font-size:clamp(23px,3vw,31px);line-height:1.25;margin:0 0 18px}h3{font-size:19px;color:var(--blue);margin:22px 0 6px}p{margin:0 0 13px}.hero{width:100%;height:clamp(220px,34vw,390px);object-fit:cover;border-radius:13px;display:block;margin:0 0 20px;background:#d9e1e4}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}.photo{overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#f5f5f3}.photo img{display:block;width:100%;height:150px;object-fit:cover;background:#d9e1e4}.photo figcaption{padding:9px 11px;font-size:13px;font-weight:600;color:#40505c}
+.back{display:inline-block;margin-top:12px;color:var(--blue);font-weight:700;text-decoration:none}.back:hover{text-decoration:underline}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.destination{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff}.destination img{width:100%;height:170px;object-fit:cover;display:block}.destination div{padding:14px}.destination h3{margin:0 0 5px}.destination p{font-size:14px;color:var(--muted);margin:0 0 10px}.destination button,.submit{border:0;border-radius:8px;background:var(--navy);color:white;padding:9px 13px;font:inherit;cursor:pointer}.destination button:hover,.submit:hover{background:#285f88}
+form{display:grid;gap:12px;max-width:620px;margin-top:12px}label{font-weight:600;font-size:14px}input,select,textarea{width:100%;border:1px solid #cbd3d9;border-radius:8px;padding:11px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:100px;resize:vertical}.notice{padding:14px;background:#edf4f7;border-left:4px solid var(--gold);border-radius:8px;color:#40515e}
+footer{max-width:1200px;margin:0 auto 30px;padding:0 20px;color:var(--muted);text-align:center;font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr;margin:18px auto;gap:15px}aside{position:static}nav{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.photo img{height:145px}}
+@media(max-width:480px){header{padding:18px}.layout{padding:0 12px}.page{padding:17px}.gallery,.home-grid{grid-template-columns:1fr}.photo img{height:190px}.destination img{height:190px}.brand-mark{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+@media print{body{background:white}.layout{display:block}aside,.ticker,form,.back{display:none!important}.page{display:block!important;box-shadow:none;border:0;break-after:page}.gallery{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="brand-mark" aria-hidden="true">🏛️</div><div><h1>Достопримечательности России</h1><p>Путешествие по самым красивым и удивительным местам нашей страны</p></div></div></header>
+<div class="ticker">✦ Москва　•　Санкт-Петербург　•　Байкал　•　Камчатка　•　Казань　•　Золотое кольцо　•　Алтай ✦</div>
+<div class="layout">
+<aside><h2>Главное меню</h2><nav aria-label="Разделы сайта">
+<button data-page="home" aria-current="true">Главная страница</button><button data-page="moscow">Москва</button><button data-page="petersburg">Санкт-Петербург</button><button data-page="baikal">Озеро Байкал</button><button data-page="kamchatka">Камчатка</button><button data-page="kazan">Казань</button><button data-page="feedback">Обратная связь</button>
+</nav></aside>
+<main>
+<section class="page active" id="home"><h2>Откройте для себя Россию</h2>
+<img class="hero" src="https://images.unsplash.com/photo-1513326738677-b964603b136d?auto=format&fit=crop&w=1400&q=85" alt="Панорама Москвы">
+<p>Россия — огромная страна с богатой историей, разнообразной природой и уникальной архитектурой. Здесь можно увидеть древние крепости, величественные соборы, горные вершины и глубокие озёра.</p>
+<div class="home-grid">
+<article class="destination"><img src="https://images.unsplash.com/photo-1514890547357-a9ee288728e0?auto=format&fit=crop&w=800&q=82" alt="Москва"><div><h3>Москва</h3><p>Столица, Красная площадь и Кремль.</p><button data-open="moscow">Открыть страницу</button></div></article>
+<article class="destination"><img src="https://images.unsplash.com/photo-1531379410502-63bfe8cdaf6f?auto=format&fit=crop&w=800&q=82" alt="Санкт-Петербург"><div><h3>Санкт-Петербург</h3><p>Город дворцов, музеев и разводных мостов.</p><button data-open="petersburg">Открыть страницу</button></div></article>
+<article class="destination"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=82" alt="Озеро Байкал"><div><h3>Озеро Байкал</h3><p>Удивительная природа и чистейшая вода.</p><button data-open="baikal">Открыть страницу</button></div></article>
+<article class="destination"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=82" alt="Камчатка"><div><h3>Камчатка</h3><p>Вулканы, долины и дикая природа.</p><button data-open="kamchatka">Открыть страницу</button></div></article>
+<article class="destination"><img src="https://images.unsplash.com/photo-1518005020951-ecc8e7b6e2d2?auto=format&fit=crop&w=800&q=82" alt="Казань"><div><h3>Казань</h3><p>Сочетание татарской и русской культуры.</p><button data-open="kazan">Открыть страницу</button></div></article>
+</div>
+<h3>Планируйте своё путешествие</h3><p>Выберите направление в меню, чтобы узнать больше о достопримечательностях и посмотреть фотографии.</p>
+</section>
+<section class="page" id="moscow"><h2>Москва — сердце России</h2><img class="hero" src="https://images.unsplash.com/photo-1513326738677-b964603b136d?auto=format&fit=crop&w=1400&q=85" alt="Москва"><p>Москва — столица России и один из крупнейших городов Европы. Её история насчитывает более восьми веков. Город известен историческими памятниками, театрами, музеями и современной архитектурой.</p><h3>Красная площадь и Кремль</h3><p>Красная площадь — одна из главных площадей страны. Рядом находятся Московский Кремль, Исторический музей и собор Василия Блаженного.</p><h3>Чем ещё знаменита Москва?</h3><p>Стоит увидеть парк Зарядье, Третьяковскую галерею, Большой театр и смотровые площадки с видом на город.</p><div class="gallery">
+<figure class="photo"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=80" alt="Вечерний город"><figcaption>Панорама столицы</figcaption></figure>
+<figure class="photo"><img src="https://images.unsplash.com/photo-1547448415-e9f5b28e570d?auto=format&fit=crop&w=700&q=80" alt="Историческая архитектура"><figcaption>Городская архитектура</figcaption></figure>
+<figure class="photo"><img src="https://images.unsplash.com/photo-1560073744-4b6c3e3a9e3b?auto=format&fit=crop&w=700&q=80" alt="Городская площадь"><figcaption>Исторический центр</figcaption></figure></div><a class="back" href="#home">← Вернуться на главную</a></section>
+<section class="page" id="petersburg"><h2>Санкт-Петербург — город дворцов и мостов</h2><img class="hero" src="https://images.unsplash.com/photo-1531379410502-63bfe8cdaf6f?auto=format&fit=crop&w=1400&q=85" alt="Санкт-Петербург"><p>Санкт-Петербург был основан Петром I в 1703 году. Город часто называют культурной столицей России благодаря его музеям, театрам и архитектурным ансамблям.</p><h3>Эрмитаж</h3><p>Государственный Эрмитаж — один из крупнейших художественных музеев мира. Он расположен в историческом центре города, в том числе в Зимнем дворце.</p><h3>Разводные мосты</h3><p>Ночью в период навигации разводят мосты через Неву. Это зрелище стало одной из визитных карточек Петербурга.</p><div class="gallery">
+<figure class="photo"><img src="https://images.unsplash.com/photo-1556610961-2fecc5927173?auto=format&fit=crop&w=700&q=80" alt="Город у воды"><figcaption>Каналы и набережные</figcaption></figure>
+<figure class="photo"><img src="https://images.unsplash.com/photo-1568797629192-6e9a1f2c5f7c?auto=format&fit=crop&w=700&q=80" alt="Дворцовая архитектура"><figcaption>Дворцовая архитектура</figcaption></figure>
+<figure class="photo"><img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=700&q=80" alt="Красивый городской вид"><figcaption>Городские виды</figcaption></figure></div><a class="back" href="#home">← Вернуться на главную</a></section>
+<section class="page" id="baikal"><h2>Озеро Байкал — жемчужина Сибири</h2><img class="hero" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=85" alt="Озеро и горы"><p>Байкал — самое глубокое озеро планеты и одно из крупнейших природных сокровищ России. Оно известно прозрачной водой, необычными ландшафтами и богатым животным миром.</p><h3>Природа Байкала</h3><p>В окрестностях озера находятся горы, леса, скалистые берега и многочисленные бухты. Здесь обитает нерпа — эндемичный байкальский тюлень.</p><div class="gallery">
+<figure class="photo"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=80" alt="Озеро среди гор"><figcaption>Горные пейзажи</figcaption></figure>
+<figure class="photo"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="Природный ландшафт"><figcaption>Природа Сибири</figcaption></figure>
+<figure class="photo"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=700&q=80" alt="Озёрный пейзаж"><figcaption>Берега озера</figcaption></figure></div><a class="back" href="#home">← Вернуться на главную</a></section>
+<section class="page" id="kamchatka"><h2>Камчатка — край вулканов</h2><img class="hero" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85" alt="Горный пейзаж"><p>Камчатка — полуостров на Дальнем Востоке России, известный вулканами, гейзерами, горячими источниками и впечатляющей природой.</p><h3>Вулканы и Долина гейзеров</h3><p>На полуострове расположено множество вулканов. Некоторые территории входят в объекты Всемирного наследия ЮНЕСКО.</p><div class="gallery">
+<figure class="photo"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80" alt="Высокие горы"><figcaption>Горные вершины</figcaption></figure>
+<figure class="photo"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=80" alt="Горы на закате"><figcaption>Вулканические пейзажи</figcaption></figure>
+<figure class="photo"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="Дикая природа"><figcaption>Дикая природа</figcaption></figure></div><a class="back" href="#home">← Вернуться на главную</a></section>
+<section class="page" id="kazan"><h2>Казань — город двух культур</h2><img class="hero" src="https://images.unsplash.com/photo-1518005020951-ecc8e7b6e2d2?auto=format&fit=crop&w=1400&q=85" alt="Городская архитектура"><p>Казань — столица Республики Татарстан. Город известен сочетанием татарских и русских культур, старинной архитектурой и современной городской жизнью.</p><h3>Казанский Кремль</h3><p>Казанский Кремль входит в список объектов Всемирного наследия ЮНЕСКО. На его территории находятся мечеть Кул-Шариф, Благовещенский собор и другие памятники.</p><h3>Улица Баумана</h3><p>Это одна из самых известных пешеходных улиц города. Здесь расположены кафе, исторические здания, памятники и сувенирные магазины.</p><div class="gallery">
+<figure class="photo"><img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=700&q=80" alt="Современные здания"><figcaption>Архитектура города</figcaption></figure>
+<figure class="photo"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=700&q=80" alt="Архитектурный ансамбль"><figcaption>Исторические здания</figcaption></figure>
+<figure class="photo"><img src="https://images.unsplash.com/photo-1518005020951-ecc8e7b6e2d2?auto=format&fit=crop&w=700&q=80" alt="Современный город"><figcaption>Современный город</figcaption></figure></div><a class="back" href="#home">← Вернуться на главную</a></section>
+<section class="page" id="feedback"><h2>Обратная связь</h2><p>Расскажите, какое место России вам хотелось бы посетить.</p><div class="notice">Форма работает локально в браузере: после отправки покажет подтверждение. Данные никуда не отправляются.</div><form id="feedbackForm"><label for="visitor">Ваше имя</label><input id="visitor" name="visitor" required maxlength="60" placeholder="Введите имя"><label for="place">Интересующее направление</label><select id="place" name="place" required><option value="">Выберите место</option><option>Москва</option><option>Санкт-Петербург</option><option>Озеро Байкал</option><option>Камчатка</option><option>Казань</option></select><label for="comment">Комментарий</label><textarea id="comment" name="comment" maxlength="500" placeholder="Ваше сообщение"></textarea><button class="submit" type="submit">Отправить</button><p id="formResult" role="status" aria-live="polite"></p></form><a class="back" href="#home">← Вернуться на главную</a></section>
+</main></div>
+<footer>Учебный проект «Достопримечательности России» · HTML, CSS и JavaScript</footer>
+<script>
+const pages=[...document.querySelectorAll(".page")], nav=[...document.querySelectorAll("nav button[data-page]")];
+function showPage(id){if(!pages.some(p=>p.id===id))id="home";pages.forEach(p=>p.classList.toggle("active",p.id===id));nav.forEach(b=>{const on=b.dataset.page===id;if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);window.scrollTo({top:0,behavior:"smooth"})}
+nav.forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.open)));
+document.querySelectorAll(".back").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showPage("home")}));
+window.addEventListener("hashchange",()=>showPage(location.hash.slice(1)));
+showPage(location.hash.slice(1)||"home");
+document.getElementById("feedbackForm").addEventListener("submit",e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;const name=document.getElementById("visitor").value.trim();const place=document.getElementById("place").value;document.getElementById("formResult").textContent="Спасибо, "+name+"! Ваш выбор («"+place+"») сохранён в этой демонстрации.";e.currentTarget.reset()});
+</script>
+</body></html>
