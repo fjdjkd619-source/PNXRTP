@@ -98,3 +98,68 @@ Pinned Terra `/tmp/PNXRTP-stage15/terra-overlay` HEAD `016961c19c41c250173759917
 Verified Terra artifact `/tmp/PNXRTP-stage15/terra-overlay/platforms/bukkit/common/build/libs/Terra-common-6.6.1-BETA+016961c-shaded.jar`: 11,646,324 bytes, SHA-256 `d591195b2002b66f55574bbb51edbb25a39e88efccf60af2e997fdce1d0f3cea`; ZIP test passed; manifest saved at `/tmp/PNXRTP-stage15/logs/terra-manifest-0305.txt` and has no Main-Class. Build log warning `Could not determine Mixin version for jar manifest` remains to assess only if it affects integration.
 
 Next: prepare wrapper distribution cache entries pointing at already verified extracted Gradle 8.12 and 9.9.3 without downloading archives; add the temporary filtered native mirror as a Gradle init.d script for the stage15 Gradle user home; verify wrapper `--version`; run existing `validation/verify-standalone-core-build.sh` with `JAVA_HOME_21_X64=/usr/lib/jvm/java-21-openjdk-arm64` and `JAVA_HOME_25_X64=/usr/lib/jvm/java-25-openjdk-arm64`, capturing component logs. Pinned Core and adapter already contain overlay edits. After Core/adapter pass, verify artifact count, manifest Main-Class, checksums and deployment/package gates per roadmap. Stage remains active until runtime acceptance and delivery evidence complete.
+
+
+## Codespaces continuation — 2026-12-16
+
+Updated: 2026-12-16 UTC
+
+## Current checkout
+
+- Branch: `pnx-terra-standalone-integration`
+- HEAD: `2ccf99b402ee9dd0d9b6f4a9e4adc7938b6eeb10`
+- Existing worktree modifications are preserved; see `PROJECT_EXECUTION_LEDGER.md`.
+- No branch switch, commit, push, or PNX runtime launch has occurred in this work cycle.
+
+## Roadmap state
+
+`PROJECT_COMPLETION_ROADMAP.md` has been recovered from the remote branch and restored unchanged. It is the authoritative current A–G work order. The earlier local provisional reconstruction must not replace it.
+
+## Latest completed task
+
+- Re-established exact branch/HEAD and worktree state.
+- Recovered the authoritative roadmap from the remote branch; verified byte-for-byte against the remote backup.
+- Prior same-HEAD evidence is recorded in `PROJECT_EXECUTION_LEDGER.md` and `GRADLE_PERFORMANCE_REPORT.md`: root tests and build packaging pass; warm repeats reuse Configuration Cache/up-to-date outputs; candidate core contracts pass.
+
+## Current task
+
+Continue Workstream A / integration readiness: inspect pinned component checkout instructions and determine whether exact Terra/Core/adapter sources can be safely restored to a task-specific temporary location. Do not mutate upstream sources or start runtime without first checking exact expected revisions and existing artifacts.
+
+## Changed files this cycle
+
+- `PROJECT_EXECUTION_LEDGER.md` (new)
+- `CODEX_RECOVERY_STATE.md` (updated)
+
+## Blockers
+
+- Original roadmap recovered; use the remote A–G document.
+- Prior `/tmp/PNXRTP-stage15/terra` checkout absent.
+- Pinned Terra, adapter and standalone Core checkouts not currently available at the previous temporary path.
+- Full current pinned integration, runtime startup, chunk-content inspection, save/restart, and Bedrock acceptance unverified.
+
+## Exact next commands
+
+1. Inspect `validation/verify-standalone-core-build.sh` argument and clone behavior and check free disk/network availability.
+2. If safe and feasible, acquire pinned Terra/Core/adapter repositories under `/tmp/PNXRTP-continuation` at their exact commits, without changing this working branch or repo source.
+3. Run only the required staged build helper after verifying expected patches and resource budget; preserve complete logs and avoid deleting caches.
+4. On failure, isolate root cause and update ledger/recovery before the next operation.
+
+## Resume instructions
+
+Resume on the same branch and HEAD. Read this file, `PROJECT_EXECUTION_LEDGER.md`, provisional `PROJECT_COMPLETION_ROADMAP.md`, `CODEX_CODESPACES_INITIAL_AUDIT.md`, `GRADLE_PERFORMANCE_REPORT.md`, and the latest entries of `PROJECT_EXECUTION_LEDGER_10_STAGES.md`. Never claim product completion from root PNX build alone. Continue with the exact next commands above.
+
+## Progress update before pinned component build
+
+The exact pinned checkouts have now been restored under `/tmp/PNXRTP-continuation`:
+- PNX Core `94366754702c88cdeea2a4f6316a6785c1099251` from branch `pnx-core-standalone`.
+- Terra `016961c19c41c2501737599175937ae40699beb1`.
+- PNX-Terra adapter `74318b4a1eae95322550f12d5eb8a76d92a93731`.
+All HEADs verified; clean status before helper.
+
+Current operation: run `verify-standalone-core-build.sh` on those temporary repositories. It applies the documented candidate overlays and build-compatibility edits only inside `/tmp`, builds Terra on Java 21, Core on Java 25, then adapter against the built Core. Existing workspace Gradle cache is reused via `GRADLE_USER_HOME`; an isolated temporary HOME protects user Maven-local data. Full logs are directed to `/tmp/PNXRTP-continuation/logs`.
+
+## Integration build result update
+
+The exact pinned checkout helper ran against the restored temp repositories. Terra failed in `:platforms:bukkit:nms:v1_21_5:paperweightUserdevSetup` because Paperweight's `setupMacheSources` child Vineflower exited 143. 160 Terra tasks ran; no Terra shaded JAR gate passed, and helper consequently did not build Core or adapter. Full output: `/tmp/PNXRTP-continuation/logs/integration-build.log`. This matches the earlier recorded Paperweight failure. Do not rerun this expensive task without a changed condition or a targeted new diagnostic.
+
+Next independent work: clone pinned TerraOverworldConfig at `445848bc9f9f28fab1d760f01f9a552d93944681` to the temp workspace; inspect and run its migration/content/bounds static gates; inspect current workflow ordering to determine minimum safe steps for Core and adapter compilation. Core checkout currently remains at exact baseline; no overlay application has been run yet.

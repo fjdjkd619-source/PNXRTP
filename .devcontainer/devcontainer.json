@@ -1,0 +1,13 @@
+{
+  "name": "PNXRTP",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21",
+      "installMaven": false,
+      "installGradle": false
+    }
+  },
+  "containerEnv": {
+    "GRADLE_USER_HOME": "/workspaces/PNXRTP/.gradle-user-home"
+  }
+}

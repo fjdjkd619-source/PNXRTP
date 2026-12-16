@@ -257,6 +257,7 @@ __pycache__
 .vscode
 .vscode/*
 /.gradle/
+/.gradle-user-home/
 /terra/
 /services/
 .claude/

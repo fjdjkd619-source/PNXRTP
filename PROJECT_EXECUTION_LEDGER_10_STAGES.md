@@ -3887,3 +3887,42 @@ Before integration, prepare JDK 25 and dependencies, reconcile the standalone ov
 - Stage 50 static acceptance: exit 0, JSON status `PASS`, scope explicitly says actual world placement still requires runtime acceptance. Inputs: `/tmp/PNXRTP-stage15/terra-config`, `/tmp/PNXRTP-stage15/inventory.json`, `/tmp/PNXRTP-stage15/bounds-summary.json`, catalog from pinned isolated adapter. 235 roots; 118 static bounds; 117 finite runtime bounds; 0 unverified/deny-all enabled profiles. Evidence `/tmp/PNXRTP-stage15/logs/stage50-static-acceptance-0311c.{log,json}`.
 - During review, `PnxCrossChunkFinalizer.applyTarget` ignored `discardStaleFinalization` false. Runtime refuses discard while target is being persisted or runtime is closing; continuing could report a stale prepared target as ready. Added fail-closed guard in candidate overlay and pinned isolated adapter source; added lifecycle regression for rejection during persistence and successful removal of the exact stale handle while open. Static Stage 50 gate now asserts this guard. This source change is not yet compiled/tested because actual Core/adapter dependency resolution remains `BLOCKED_EXTERNAL_DEPENDENCY`.
 - To make dependency-independent full Stage 50 tests runnable on this environment (where Bash process substitution fails `/dev/fd/63`), changed only test runners' Java source-list collection to use temporary list files. Full runner next, with `BUILD_DIR` outside the candidate so it cannot clear prior evidence.
+
+
+### 2026-12-16 — LOG-0314 — Codespaces checkout audit and Gradle cache verification
+
+- **Actual checkout:** branch `pnx-terra-standalone-integration`, HEAD `2ccf99b402ee9dd0d9b6f4a9e4adc7938b6eeb10`. This differs from the HEAD recorded in `CODEX_RECOVERY_STATE.md` (`f766dc3f1a71f1c6653cf96b33ca2837038fd101`). At the time of this initial audit, `PROJECT_COMPLETION_ROADMAP.md` was absent from the checkout. It was subsequently recovered from the remote branch and restored unchanged; its A–G order is authoritative. `/tmp/PNXRTP-stage15/terra` is also absent. Existing `.gitignore`, `gradle.properties`, `.devcontainer/`, and root fork checkpoint/disclosure files were preserved.
+
+- **Audit artifact:** added `CODEX_CODESPACES_INITIAL_AUDIT.md` with findings, contradictions, environment state, source inventory, and unverified criteria.
+
+- **Gradle issue/fix:** first current-checkout `./gradlew test` succeeded in 3m50s (9 actionable; 5 executed, 4 up-to-date), but Configuration Cache reported execution-time `Project` access from `Test.onlyIf`. Updated `build.gradle.kts` to read `skipTests` as a provider-backed Boolean at configuration time and capture only that Boolean. An intermediate provider-only predicate still serialized Project and failed; it was corrected before the successful validation.
+
+- **Tests and cache evidence:** with `GRADLE_USER_HOME=/workspaces/PNXRTP/.gradle-user-home`, `./gradlew test` passed in 2m32s (9 tasks; 2 executed, 7 up-to-date) and stored Configuration Cache without problems. Immediate repeat passed in 1s with 9/9 tasks up-to-date and configuration cache reused. `compileJava` no-change run was up-to-date; one reversible source input change caused only `compileJava` to execute and incrementally compile one class in 2.474s. The source was restored byte-for-byte. No cache directories were cleared.
+
+- **Persistent location:** `.devcontainer/devcontainer.json` points `GRADLE_USER_HOME` to `/workspaces/PNXRTP/.gradle-user-home`; the directory was about 318 MiB. This shell did not inherit the devcontainer environment variable, so measurements set it explicitly. Standard `/home/codespace/.gradle` was not removed. Existing memory settings (3 GiB heap, 768 MiB metaspace, 3 Gradle workers) are retained; four workers were not enabled absent memory/performance evidence because compile and test JVMs fork separately.
+
+- **Documentation:** added `GRADLE_PERFORMANCE_REPORT.md` with exact timings, task outcomes, cache paths, known non-cacheable/side-effect considerations, and remaining gaps. Network traffic was not captured at packet level; no repeated dependency downloads appeared in repeat output.
+
+- **Commands/results:** `git diff --check` passes. Root Gradle tests passed after the cache fix. Full build/package, Terra/adapter exact component builds, runtime and gameplay remain unverified. No server launch, commit, or push.
+
+- **Remaining blockers at the time of this audit:** roadmap recovery and recovery snapshot mismatch; pinned Terra/adapter external checkouts absent; no full integration build or live server/gameplay acceptance. Existing Gradle sourceSets delegate deprecation and Gradle 10 compatibility warning remain.
+
+- **Next step at the time of this audit:** recover the authoritative roadmap and reconcile exact HEAD; then run the next confirmed product integration gate. Preserve the current policy of not launching PNX/runtime smoke without separate explicit direction as recorded by prior project state.
+
+- **Additional cache proof:** after restoring the temporary source exactly, `./gradlew compileJava` with the persistent workspace Gradle home reported `:compileJava FROM-CACHE`; total 2 tasks, 1 from cache and 1 up-to-date, configuration cache reused. This verifies a local cache restore without clearing any cache.
+
+### 2026-12-16 — LOG-0315 — Codespaces warm tests, candidate contracts and root packaging verification
+
+- **Checkout:** remained on `pnx-terra-standalone-integration`, HEAD `2ccf99b402ee9dd0d9b6f4a9e4adc7938b6eeb10`.
+
+- **Warm test:** persistent Gradle home root `test` passed in 888 ms; 9 actionable tasks all up-to-date; Configuration Cache reused.
+
+- **Candidate contracts:** `bash validation/run-core-tests.sh` from `PNX-Terra-stages1-36-unified-candidate` passed all listed Stage 15–51, cross-chunk, WAL/recovery, journal and bounds contracts. External compaction test processed 65,537 events and completed in ~2m40s; it was not skipped.
+
+- **Root package build:** `./gradlew buildSkipChores` passed in 30s (7 actionable, 3 executed, 4 up-to-date), producing `build/powernukkitx.jar` (94 MiB). `unzip -t` passed; SHA-256 `2665da27d546e86fa4e736b39fe0a41d62c57949139f362c866573fc40869e15`.
+
+- **Repeat packaging:** immediate repeat passed in 2s (1 executed, 6 up-to-date), next repeat in 792 ms (7/7 up-to-date); Configuration Cache reused both times.
+
+- **Roadmap recovery:** At the time of this audit, no roadmap was present in the checkout, so a provisional reconstruction was created. The authoritative remote roadmap was subsequently recovered and restored; the provisional reconstruction is not authoritative.
+
+- **Remaining:** exact pinned Terra/adapter source unavailable; root packaging does not establish integration, runtime startup, content generation, save/restart, or gameplay acceptance. No server launched. No commit/push.

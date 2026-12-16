@@ -237,7 +237,8 @@ tasks.test {
 }
 
 tasks.withType<Test>().configureEach {
-    onlyIf { !project.hasProperty("skipTests") }
+    val skipTests = providers.gradleProperty("skipTests").map(String::toBoolean).getOrElse(false)
+    onlyIf { !skipTests }
 }
 
 tasks.register<JavaExec>("jmh") {
