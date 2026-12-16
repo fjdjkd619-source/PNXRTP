@@ -223,9 +223,9 @@ cleanup() {
 }
 trap cleanup EXIT
 
-mkdir -p "$WORK/plugins" "$WORK/terra/packs/OVERWORLD"
+mkdir -p "$WORK/plugins/PNX-Terra/packs/OVERWORLD"
 cp "$ADAPTER_JAR" "$WORK/plugins/PNX-Terra-1.0.0.jar"
-cp -a "$CONFIG_PACK/." "$WORK/terra/packs/OVERWORLD/"
+cp -a "$CONFIG_PACK/." "$WORK/plugins/PNX-Terra/packs/OVERWORLD/"
 bash "$ROOT/deployment/configure-terra-world.sh" --server-root "$WORK" --world world
 (
   cd "$WORK"
