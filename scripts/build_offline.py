@@ -2,14 +2,13 @@
 """Build a fully offline single-file site by embedding all photo bytes as data URIs."""
 from pathlib import Path
 from urllib.request import Request, urlopen
-from urllib.parse import urlparse
-import base64, mimetypes, re, sys
+import base64, re
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "index.html"
 OUT = ROOT / "dist" / "index.html"
 text = SOURCE.read_text(encoding="utf-8")
-urls = list(dict.fromkeys(re.findall(r'https://images\\.unsplash\\.com/[^\\\'\"\\s)]+', text)))
+urls = list(dict.fromkeys(re.findall(r'https://images\.unsplash\.com/[^\'"\s)]+', text)))
 if not urls:
     raise SystemExit("No remote image URLs found; refusing to publish an unverified build.")
 cache = {}
@@ -24,7 +23,7 @@ for i, url in enumerate(urls, 1):
     print(f"Embedded image {i}/{len(urls)} ({len(data)} bytes)")
 for url, data_uri in cache.items():
     text = text.replace(url, data_uri)
-if re.search(r'https?://images\\.unsplash\\.com/', text):
+if re.search(r'https?://images\.unsplash\.com/', text):
     raise SystemExit("Some external image URLs remain; refusing to publish.")
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(text, encoding="utf-8")
