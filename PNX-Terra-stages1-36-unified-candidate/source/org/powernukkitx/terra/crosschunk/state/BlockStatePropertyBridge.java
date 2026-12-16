@@ -25,8 +25,16 @@ public final class BlockStatePropertyBridge {
         bridge.mapIdentifier("minecraft:cobblestone_stairs", "minecraft:stone_stairs");
         bridge.mapIdentifier("minecraft:stone_stairs", "minecraft:normal_stone_stairs");
         bridge.mapIdentifier("minecraft:spawner", "minecraft:mob_spawner");
+        bridge.mapIdentifier("minecraft:flowering_azalea_leaves", "minecraft:azalea_leaves_flowered");
+        bridge.mapIdentifier("minecraft:cobweb", "minecraft:web");
+        bridge.mapIdentifier("minecraft:sugar_cane", "minecraft:reeds");
         bridge.hideProperty("minecraft:chest", "type", "single");
-        bridge.hideProperty("minecraft:bamboo", "stage", "0");
+        bridge.hideProperty("minecraft:bamboo", "age", "1");
+        for (String mushroom : Set.of("minecraft:brown_mushroom_block", "minecraft:red_mushroom_block", "minecraft:mushroom_stem")) {
+            for (String face : Set.of("up", "down", "north", "east", "south", "west")) {
+                bridge.hideProperty(mushroom, face, "false");
+            }
+        }
         bridge.hideProperty("minecraft:snow", "covered_bit", "false");
         return bridge;
     }
@@ -119,6 +127,15 @@ public final class BlockStatePropertyBridge {
             translated.put("multi_face_direction_bits", Integer.toString(faceBits));
         }
         for (var entry : terra.properties().entrySet()) {
+            if (terra.identifier().endsWith("_leaves") && entry.getKey().equals("distance")) {
+                try {
+                    int distance = Integer.parseInt(entry.getValue());
+                    if (distance < 1 || distance > 7) throw new NumberFormatException();
+                } catch (NumberFormatException invalidDistance) {
+                    throw new IllegalArgumentException("Invalid Java leaves distance: " + entry.getValue(), invalidDistance);
+                }
+                continue;
+            }
             if (terra.identifier().equals("minecraft:sculk_vein")
                     && Set.of("down", "up", "south", "west", "north", "east").contains(entry.getKey())) continue;
             String hiddenDefault = hiddenProperties.get(new HiddenPropertyKey(terra.identifier(), entry.getKey()));

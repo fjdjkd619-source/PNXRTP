@@ -103,15 +103,22 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
                 }
             }
         }
+        if (terraId.equals("minecraft:ladder") && !names.contains("facing")
+                && allowed.getOrDefault("facing_direction", Set.of()).equals(Set.of("0", "1", "2", "3", "4", "5"))) {
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "north", "facing_direction", "3");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "south", "facing_direction", "2");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "west", "facing_direction", "5");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "east", "facing_direction", "4");
+        }
         if (terraId.equals("minecraft:bubble_column") && !names.contains("drag")
                 && allowed.getOrDefault("drag_down", Set.of()).equals(Set.of("false", "true"))) {
             BLOCK_ALIASES.mapPropertyValue(terraId, "drag", "false", "drag_down", "false");
             BLOCK_ALIASES.mapPropertyValue(terraId, "drag", "true", "drag_down", "true");
         }
         if (terraId.equals("minecraft:bamboo")) {
-            if (!names.contains("age") && allowed.getOrDefault("age_bit", Set.of()).equals(Set.of("false", "true"))) {
-                BLOCK_ALIASES.mapPropertyValue(terraId, "age", "0", "age_bit", "false");
-                BLOCK_ALIASES.mapPropertyValue(terraId, "age", "1", "age_bit", "true");
+            if (!names.contains("stage") && allowed.getOrDefault("age_bit", Set.of()).equals(Set.of("false", "true"))) {
+                BLOCK_ALIASES.mapPropertyValue(terraId, "stage", "0", "age_bit", "false");
+                BLOCK_ALIASES.mapPropertyValue(terraId, "stage", "1", "age_bit", "true");
             }
             if (!names.contains("leaves") && allowed.getOrDefault("bamboo_leaf_size", Set.of())
                     .equals(Set.of("no_leaves", "small_leaves", "large_leaves"))) {
@@ -119,6 +126,42 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
                 BLOCK_ALIASES.mapPropertyValue(terraId, "leaves", "small", "bamboo_leaf_size", "small_leaves");
                 BLOCK_ALIASES.mapPropertyValue(terraId, "leaves", "large", "bamboo_leaf_size", "large_leaves");
             }
+        }
+        if (terraId.equals("minecraft:pointed_dripstone")) {
+            if (!names.contains("vertical_direction") && allowed.getOrDefault("hanging", Set.of()).equals(Set.of("false", "true"))) {
+                BLOCK_ALIASES.mapPropertyValue(terraId, "vertical_direction", "up", "hanging", "false");
+                BLOCK_ALIASES.mapPropertyValue(terraId, "vertical_direction", "down", "hanging", "true");
+            }
+            if (!names.contains("thickness") && allowed.getOrDefault("dripstone_thickness", Set.of())
+                    .equals(Set.of("base", "frustum", "merge", "middle", "tip"))) {
+                BLOCK_ALIASES.mapPropertyValue(terraId, "thickness", "tip_merge", "dripstone_thickness", "merge");
+            }
+        }
+        if (terraId.equals("minecraft:campfire") && !names.contains("lit")
+                && allowed.getOrDefault("extinguished", Set.of()).equals(Set.of("false", "true"))) {
+            BLOCK_ALIASES.mapPropertyValue(terraId, "lit", "true", "extinguished", "false");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "lit", "false", "extinguished", "true");
+        }
+        if (terraId.startsWith("minecraft:") && !names.contains("age")
+                && allowed.getOrDefault("growth", Set.of()).equals(Set.of("0", "1", "2", "3", "4", "5", "6", "7"))) {
+            for (int age = 0; age <= 7; age++) {
+                String value = Integer.toString(age);
+                BLOCK_ALIASES.mapPropertyValue(terraId, "age", value, "growth", value);
+            }
+        }
+        if (terraId.equals("minecraft:sugar_cane") && !names.contains("age")
+                && allowed.getOrDefault("age_16", Set.of()).size() == 16) {
+            for (int age = 0; age <= 15; age++) {
+                String value = Integer.toString(age);
+                if (allowed.get("age_16").contains(value)) {
+                    BLOCK_ALIASES.mapPropertyValue(terraId, "age", value, "age_16", value);
+                }
+            }
+        }
+        if (terraId.endsWith("_leaves") && !names.contains("persistent")
+                && allowed.getOrDefault("persistent_bit", Set.of()).equals(Set.of("false", "true"))) {
+            BLOCK_ALIASES.mapPropertyValue(terraId, "persistent", "false", "persistent_bit", "false");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "persistent", "true", "persistent_bit", "true");
         }
         if ((terraId.equals("minecraft:water") || terraId.equals("minecraft:lava"))
                 && !names.contains("level") && names.contains("liquid_depth")) {
