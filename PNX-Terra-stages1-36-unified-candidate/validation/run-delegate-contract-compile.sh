@@ -134,7 +134,7 @@ final class PNXDelegateContractTest {
   }
   public static void main(String[] args){
     var bridge=org.powernukkitx.terra.crosschunk.state.BlockStatePropertyBridge.vanillaDefaults();
-    var stairs=new BlockProperties(Set.of(new SchemaProperty("weirdo_direction",List.of("0","1","2","3")),new SchemaProperty("upside_down_bit",List.of("false","true"))));
+    var stairs=new BlockProperties(Set.of(new SchemaProperty("weirdo_direction",List.of("0","1","2","3")),new SchemaProperty("upside_down_bit",List.of("false","true")),new SchemaProperty("minecraft:corner",List.of("none","inner_left","inner_right","outer_left","outer_right"))));
     PNXBlockStateDelegate.registerSchemaAliases("minecraft:sandstone_stairs",stairs);
     for (var entry:Map.of("east","0","west","1","south","2","north","3").entrySet()) {
       var mapped=bridge.toPnxProperty("minecraft:sandstone_stairs","facing",entry.getKey());
@@ -143,6 +143,13 @@ final class PNXDelegateContractTest {
     }
     if (!bridge.toPnxProperty("minecraft:sandstone_stairs","half","top").equals(Map.entry("upside_down_bit","true"))) throw new AssertionError("stair top");
     if (!bridge.toPnxProperty("minecraft:sandstone_stairs","half","bottom").equals(Map.entry("upside_down_bit","false"))) throw new AssertionError("stair bottom");
+    for (var entry:Map.of("straight","none","inner_left","inner_left","inner_right","inner_right","outer_left","outer_left","outer_right","outer_right").entrySet()) {
+      var mapped=bridge.toPnxProperty("minecraft:sandstone_stairs","shape",entry.getKey());
+      if (!mapped.equals(Map.entry("minecraft:corner",entry.getValue()))) throw new AssertionError("stair shape: "+entry);
+      if (!bridge.toTerraProperty("minecraft:sandstone_stairs",mapped.getKey(),mapped.getValue()).equals(Map.entry("shape",entry.getKey()))) throw new AssertionError("stair shape reverse: "+entry);
+    }
+    var converted=bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:sandstone_stairs[facing=east,half=top,shape=outer_left]"),Set.of("weirdo_direction","upside_down_bit","minecraft:corner"),Map.of("weirdo_direction",Set.of("0","1","2","3"),"upside_down_bit",Set.of("false","true"),"minecraft:corner",Set.of("none","inner_left","inner_right","outer_left","outer_right")));
+    if (!converted.properties().equals(Map.of("weirdo_direction","0","upside_down_bit","true","minecraft:corner","outer_left"))) throw new AssertionError("stair state translation");
     PNXBlockStateDelegate.registerSchemaAliases("minecraft:other_stairs",new BlockProperties(Set.of(new SchemaProperty("weirdo_direction",List.of("0","1")),new SchemaProperty("upside_down_bit",List.of("false","true")))));
     if (!bridge.toPnxProperty("minecraft:other_stairs","facing","east").equals(Map.entry("facing","east"))) throw new AssertionError("incompatible stair schema accepted");
     AxisProperty axis=new AxisProperty(); BlockProperties props=new BlockProperties(Set.of(axis));

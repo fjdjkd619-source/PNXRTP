@@ -56,6 +56,13 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
             BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "north", "weirdo_direction", "3");
             BLOCK_ALIASES.mapPropertyValue(terraId, "half", "bottom", "upside_down_bit", "false");
             BLOCK_ALIASES.mapPropertyValue(terraId, "half", "top", "upside_down_bit", "true");
+            if (!names.contains("shape") && allowed.getOrDefault("minecraft:corner", Set.of())
+                    .equals(Set.of("none", "inner_left", "inner_right", "outer_left", "outer_right"))) {
+                BLOCK_ALIASES.mapPropertyValue(terraId, "shape", "straight", "minecraft:corner", "none");
+                for (String corner : Set.of("inner_left", "inner_right", "outer_left", "outer_right")) {
+                    BLOCK_ALIASES.mapPropertyValue(terraId, "shape", corner, "minecraft:corner", corner);
+                }
+            }
         }
         if ((terraId.equals("minecraft:water") || terraId.equals("minecraft:lava"))
                 && !names.contains("level") && names.contains("liquid_depth")) {

@@ -7,6 +7,10 @@ public final class Stage21StateBridgeTest {
     public static void main(String[] args) {
         CanonicalBlockState parsed=CanonicalBlockState.parse("minecraft:oak_log[z=0,axis=y]");
         check(parsed.asString().equals("minecraft:oak_log[axis=y,z=0]"),"canonical property ordering");
+        check(CanonicalBlockState.parse("minecraft:stairs[minecraft:corner=outer_left]").asString().equals("minecraft:stairs[minecraft:corner=outer_left]"),"namespaced property round trip");
+        boolean malformed=false;
+        try { CanonicalBlockState.parse("minecraft:stairs[minecraft::corner=none]"); } catch(IllegalArgumentException expected){malformed=true;}
+        check(malformed,"malformed property namespace rejected");
         BlockStatePropertyBridge bridge=new BlockStatePropertyBridge();
         bridge.mapIdentifier("terra:oak_log","minecraft:oak_log");
         bridge.mapPropertyValue("terra:oak_log","axis","vertical","axis","y");

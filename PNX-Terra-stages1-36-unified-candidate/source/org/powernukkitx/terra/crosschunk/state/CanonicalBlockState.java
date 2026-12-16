@@ -9,7 +9,7 @@ public record CanonicalBlockState(String identifier, NavigableMap<String,String>
             throw new IllegalArgumentException("Invalid namespaced block identifier: " + identifier);
         TreeMap<String,String> copy = new TreeMap<>();
         Objects.requireNonNull(properties,"properties").forEach((key,value) -> {
-            if (key == null || !key.matches("[a-z0-9_]+") || value == null || value.isBlank())
+            if (key == null || !key.matches("(?:[a-z0-9_.-]+:)?[a-z0-9_]+") || value == null || value.isBlank())
                 throw new IllegalArgumentException("Invalid block property");
             if (copy.put(key,value) != null) throw new IllegalArgumentException("Duplicate property " + key);
         });

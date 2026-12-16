@@ -60,7 +60,7 @@ public final class BlockStatePropertyBridge {
     public synchronized void mapPropertyValue(String terraBlock, String terraProperty, String terraValue,
                                                String pnxProperty, String pnxValue) {
         requireId(terraBlock);
-        if (!terraProperty.matches("[a-z0-9_]+") || !pnxProperty.matches("[a-z0-9_]+")
+        if (!terraProperty.matches("(?:[a-z0-9_.-]+:)?[a-z0-9_]+") || !pnxProperty.matches("(?:[a-z0-9_.-]+:)?[a-z0-9_]+")
                 || terraValue == null || terraValue.isBlank()
                 || pnxValue == null || pnxValue.isBlank()) {
             throw new IllegalArgumentException("Invalid property alias");
@@ -134,7 +134,7 @@ public final class BlockStatePropertyBridge {
     /** Mark a PNX-only property as omitted from Terra serialization when it is at its default. */
     public synchronized void hideProperty(String terraBlock, String pnxProperty, String defaultValue) {
         requireId(terraBlock);
-        if (pnxProperty == null || !pnxProperty.matches("[a-z0-9_]+")
+        if (pnxProperty == null || !pnxProperty.matches("(?:[a-z0-9_.-]+:)?[a-z0-9_]+")
                 || defaultValue == null || defaultValue.isBlank()) {
             throw new IllegalArgumentException("Invalid hidden property declaration");
         }
@@ -151,7 +151,7 @@ public final class BlockStatePropertyBridge {
     public synchronized Map.Entry<String, String> toPnxProperty(String terraBlock, String terraProperty,
                                                                   String terraValue) {
         requireId(terraBlock);
-        if (terraProperty == null || !terraProperty.matches("[a-z0-9_]+")
+        if (terraProperty == null || !terraProperty.matches("(?:[a-z0-9_.-]+:)?[a-z0-9_]+")
                 || terraValue == null || terraValue.isBlank()) {
             throw new IllegalArgumentException("Invalid Terra property");
         }
@@ -169,7 +169,7 @@ public final class BlockStatePropertyBridge {
     public synchronized Map.Entry<String, String> toTerraProperty(String pnxBlockId, String pnxPropertyName,
                                                                     String pnxValue) {
         requireId(pnxBlockId);
-        if (pnxPropertyName == null || !pnxPropertyName.matches("[a-z0-9_]+")
+        if (pnxPropertyName == null || !pnxPropertyName.matches("(?:[a-z0-9_.-]+:)?[a-z0-9_]+")
                 || pnxValue == null || pnxValue.isBlank()) {
             throw new IllegalArgumentException("Invalid PNX property");
         }
