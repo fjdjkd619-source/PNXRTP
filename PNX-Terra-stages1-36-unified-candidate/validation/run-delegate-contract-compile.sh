@@ -138,6 +138,9 @@ final class PNXDelegateContractTest {
   }
   public static void main(String[] args){
     var bridge=org.powernukkitx.terra.crosschunk.state.BlockStatePropertyBridge.vanillaDefaults();
+    if (!bridge.toPnxIdentifier("minecraft:spawner").equals("minecraft:mob_spawner")) throw new AssertionError("spawner identifier alias");
+    var sculk=bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:sculk_vein[down=true,up=false,north=true,east=false,south=false,west=false]"),Set.of("multi_face_direction_bits"),Map.of("multi_face_direction_bits",java.util.stream.IntStream.rangeClosed(0,63).mapToObj(Integer::toString).collect(java.util.stream.Collectors.toSet())));
+    if (!sculk.properties().equals(Map.of("multi_face_direction_bits","17"))) throw new AssertionError("sculk face bit translation");
     var stairs=new BlockProperties(Set.of(new SchemaProperty("weirdo_direction",List.of("0","1","2","3")),new SchemaProperty("upside_down_bit",List.of("false","true")),new SchemaProperty("minecraft:corner",List.of("none","inner_left","inner_right","outer_left","outer_right"))));
     PNXBlockStateDelegate.registerSchemaAliases("minecraft:sandstone_stairs",stairs);
     for (var entry:Map.of("east","0","west","1","south","2","north","3").entrySet()) {
@@ -167,6 +170,14 @@ final class PNXDelegateContractTest {
     if (!bridge.toPnxProperty("minecraft:cobblestone_slab","type","top").equals(Map.entry("minecraft:vertical_half","top"))) throw new AssertionError("slab top mapping");
     if (!bridge.toTerraProperty("minecraft:cobblestone_slab","minecraft:vertical_half","bottom").equals(Map.entry("type","bottom"))) throw new AssertionError("slab reverse mapping");
     if (!bridge.toPnxProperty("minecraft:cobblestone_slab","type","double").equals(Map.entry("type","double"))) throw new AssertionError("double slab was coerced");
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:chest",new BlockProperties(Set.of(new SchemaProperty("minecraft:cardinal_direction",List.of("east","west","north","south")),new SchemaProperty("minecraft:chest_type",List.of("single","left","right")))));
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:lilac",new BlockProperties(Set.of(new SchemaProperty("upper_block_bit",List.of("false","true")))));
+    if (!bridge.toPnxProperty("minecraft:lilac","half","upper").equals(Map.entry("upper_block_bit","true"))) throw new AssertionError("double plant upper mapping");
+    if (!bridge.toPnxProperty("minecraft:chest","facing","north").equals(Map.entry("minecraft:cardinal_direction","north"))) throw new AssertionError("chest facing");
+    var chest=bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:chest[facing=east,type=single]"),Set.of("minecraft:cardinal_direction"),Map.of("minecraft:cardinal_direction",Set.of("east","west","north","south")));
+    if (!chest.properties().equals(Map.of("minecraft:cardinal_direction","east"))) throw new AssertionError("single chest type omission");
+    try { bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:chest[facing=east,type=left]"),Set.of("minecraft:cardinal_direction"),Map.of("minecraft:cardinal_direction",Set.of("east","west","north","south"))); throw new AssertionError("double chest type must not be discarded"); }
+    catch (IllegalArgumentException expected) { }
     AxisProperty axis=new AxisProperty(); BlockProperties props=new BlockProperties(Set.of(axis));
     Registries.BLOCK.register("minecraft:oak_log",props);
     PNXBlockStateDelegate state=new PNXBlockStateDelegate(new State("y",axis));

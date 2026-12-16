@@ -24,6 +24,9 @@ public final class BlockStatePropertyBridge {
         bridge.mapIdentifier("minecraft:snow_block", "minecraft:snow");
         bridge.mapIdentifier("minecraft:cobblestone_stairs", "minecraft:stone_stairs");
         bridge.mapIdentifier("minecraft:stone_stairs", "minecraft:normal_stone_stairs");
+        bridge.mapIdentifier("minecraft:spawner", "minecraft:mob_spawner");
+        bridge.hideProperty("minecraft:chest", "type", "single");
+        bridge.hideProperty("minecraft:bamboo", "stage", "0");
         bridge.hideProperty("minecraft:snow", "covered_bit", "false");
         return bridge;
     }
@@ -103,7 +106,29 @@ public final class BlockStatePropertyBridge {
             throw new IllegalArgumentException("PNX block identifier is not registered: " + pnxId);
         }
         TreeMap<String, String> translated = new TreeMap<>();
+        if (terra.identifier().equals("minecraft:sculk_vein")) {
+            int faceBits = 0;
+            Map<String, Integer> faces = Map.of("down", 0, "up", 1, "south", 2, "west", 3, "north", 4, "east", 5);
+            for (var entry : terra.properties().entrySet()) {
+                Integer bit = faces.get(entry.getKey());
+                if (bit == null || (!entry.getValue().equals("true") && !entry.getValue().equals("false"))) {
+                    throw new IllegalArgumentException("Invalid sculk vein face property: " + entry);
+                }
+                if (entry.getValue().equals("true")) faceBits |= 1 << bit;
+            }
+            translated.put("multi_face_direction_bits", Integer.toString(faceBits));
+        }
         for (var entry : terra.properties().entrySet()) {
+            if (terra.identifier().equals("minecraft:sculk_vein")
+                    && Set.of("down", "up", "south", "west", "north", "east").contains(entry.getKey())) continue;
+            String hiddenDefault = hiddenProperties.get(new HiddenPropertyKey(terra.identifier(), entry.getKey()));
+            if (hiddenDefault != null) {
+                if (!hiddenDefault.equals(entry.getValue())) {
+                    throw new IllegalArgumentException("Cannot represent non-default Terra-only property "
+                            + terra.identifier() + "[" + entry.getKey() + "=" + entry.getValue() + "]");
+                }
+                continue;
+            }
             String targetName = entry.getKey();
             String targetValue = entry.getValue();
             Map<String, String> aliases = propertyAliases.get(

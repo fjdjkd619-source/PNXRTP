@@ -91,6 +91,35 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
             BLOCK_ALIASES.mapPropertyValue(terraId, "type", "bottom", "minecraft:vertical_half", "bottom");
             BLOCK_ALIASES.mapPropertyValue(terraId, "type", "top", "minecraft:vertical_half", "top");
         }
+        if (!names.contains("half") && allowed.getOrDefault("upper_block_bit", Set.of()).equals(Set.of("false", "true"))) {
+            BLOCK_ALIASES.mapPropertyValue(terraId, "half", "lower", "upper_block_bit", "false");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "half", "upper", "upper_block_bit", "true");
+        }
+        if (terraId.equals("minecraft:chest")) {
+            if (!names.contains("facing") && allowed.getOrDefault("minecraft:cardinal_direction", Set.of())
+                    .equals(Set.of("east", "west", "north", "south"))) {
+                for (String direction : Set.of("east", "west", "north", "south")) {
+                    BLOCK_ALIASES.mapPropertyValue(terraId, "facing", direction, "minecraft:cardinal_direction", direction);
+                }
+            }
+        }
+        if (terraId.equals("minecraft:bubble_column") && !names.contains("drag")
+                && allowed.getOrDefault("drag_down", Set.of()).equals(Set.of("false", "true"))) {
+            BLOCK_ALIASES.mapPropertyValue(terraId, "drag", "false", "drag_down", "false");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "drag", "true", "drag_down", "true");
+        }
+        if (terraId.equals("minecraft:bamboo")) {
+            if (!names.contains("age") && allowed.getOrDefault("age_bit", Set.of()).equals(Set.of("false", "true"))) {
+                BLOCK_ALIASES.mapPropertyValue(terraId, "age", "0", "age_bit", "false");
+                BLOCK_ALIASES.mapPropertyValue(terraId, "age", "1", "age_bit", "true");
+            }
+            if (!names.contains("leaves") && allowed.getOrDefault("bamboo_leaf_size", Set.of())
+                    .equals(Set.of("no_leaves", "small_leaves", "large_leaves"))) {
+                BLOCK_ALIASES.mapPropertyValue(terraId, "leaves", "none", "bamboo_leaf_size", "no_leaves");
+                BLOCK_ALIASES.mapPropertyValue(terraId, "leaves", "small", "bamboo_leaf_size", "small_leaves");
+                BLOCK_ALIASES.mapPropertyValue(terraId, "leaves", "large", "bamboo_leaf_size", "large_leaves");
+            }
+        }
         if ((terraId.equals("minecraft:water") || terraId.equals("minecraft:lava"))
                 && !names.contains("level") && names.contains("liquid_depth")) {
             Set<String> values = allowed.getOrDefault("liquid_depth", Set.of());
@@ -173,10 +202,14 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
     @Override
     public <T extends Comparable<T>> T get(Property<T> property) {
         BlockPropertyType<T> pnxProperty = requireProperty(property);
+        String terraBlock = BLOCK_ALIASES.toTerraIdentifier(innerBlockState.getIdentifier());
+        if (terraBlock.equals("minecraft:chest") && property.getID().equals("type")) {
+            @SuppressWarnings("unchecked") T single = (T) "single";
+            return single;
+        }
         @SuppressWarnings({"rawtypes", "unchecked"})
         Object pnxValue = innerBlockState.getPropertyValue((BlockPropertyType) pnxProperty);
         String pnxValueName = canonicalValue(pnxValue);
-        String terraBlock = BLOCK_ALIASES.toTerraIdentifier(innerBlockState.getIdentifier());
         for (T terraValue : property.values()) {
             Map.Entry<String, String> translated = BLOCK_ALIASES.toPnxProperty(
                     terraBlock, property.getID(), canonicalValue(terraValue));
@@ -193,6 +226,10 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
     public <T extends Comparable<T>> BlockState set(Property<T> property, T value) {
         BlockPropertyType<T> pnxProperty = requireProperty(property);
         String terraBlock = BLOCK_ALIASES.toTerraIdentifier(innerBlockState.getIdentifier());
+        if (terraBlock.equals("minecraft:chest") && property.getID().equals("type")) {
+            if (!property.values().contains(value)) throw new IllegalArgumentException("Invalid Java chest type");
+            return this;
+        }
         Map.Entry<String, String> translated = BLOCK_ALIASES.toPnxProperty(
                 terraBlock, property.getID(), canonicalValue(value));
         if (!translated.getKey().equals(pnxProperty.getName())) {
@@ -229,6 +266,14 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
         Objects.requireNonNull(property, "property");
         BlockProperties properties = Registries.BLOCK.getBlockProperties(innerBlockState.getIdentifier());
         String terraBlock = BLOCK_ALIASES.toTerraIdentifier(innerBlockState.getIdentifier());
+        if (terraBlock.equals("minecraft:chest") && property.getID().equals("type")
+                && new HashSet<>(property.values()).equals(Set.of("single", "left", "right"))) {
+            @SuppressWarnings("unchecked")
+            BlockPropertyType<T> cardinalDirection = (BlockPropertyType<T>) properties.getPropertyTypeSet().stream()
+                    .filter(candidate -> candidate.getName().equals("minecraft:cardinal_direction"))
+                    .findFirst().orElse(null);
+            return cardinalDirection;
+        }
         String pnxName = null;
         Set<String> mappedValues = new HashSet<>();
         for (T terraValue : property.values()) {
