@@ -34,7 +34,7 @@ public final class OrigenBoundsCatalog {
             Map.entry("SUSPICIOUS_GRAVEL_DEPOSIT", profile("SUSPICIOUS_GRAVEL_DEPOSIT", -7, -5, -7, 7, 3, 7, -8, -6, -8, 8, 4, 8, 62720, 439040, 0, List.of("abstract_deposit", "suspicious_gravel_deposit"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; Terra 6.6.1 VanillaOre.java@016961c19c41c2501737599175937ae40699beb1 size=32.0; xz_reach=7; y=[-5,3]; candidate_write_budget=62720; read_budget=439040; includes 6-neighbor exposure reads")),
             Map.entry("SUSPICIOUS_SAND_DEPOSIT", profile("SUSPICIOUS_SAND_DEPOSIT", -7, -5, -7, 7, 3, 7, -8, -6, -8, 8, 4, 8, 62720, 439040, 0, List.of("abstract_deposit", "suspicious_sand_deposit"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; Terra 6.6.1 VanillaOre.java@016961c19c41c2501737599175937ae40699beb1 size=32.0; xz_reach=7; y=[-5,3]; candidate_write_budget=62720; read_budget=439040; includes 6-neighbor exposure reads")),
             Map.entry("TUFF_DEPOSIT", profile("TUFF_DEPOSIT", -7, -5, -7, 7, 3, 7, -8, -6, -8, 8, 4, 8, 62720, 439040, 0, List.of("abstract_deep_deposit", "abstract_deposit", "tuff_deposit"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; Terra 6.6.1 VanillaOre.java@016961c19c41c2501737599175937ae40699beb1 size=32.0; xz_reach=7; y=[-5,3]; candidate_write_budget=62720; read_budget=439040; includes 6-neighbor exposure reads")),
-            Map.entry("acacia_tree_procedural", profile("acacia_tree_procedural", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: loop-dependent coordinate/range variable dx requires runtime-bounded analysis")),
+            Map.entry("acacia_tree_procedural", profile("acacia_tree_procedural", -15, 0, -15, 15, 32, 15, -15, 0, -15, 15, 32, 15, 894348, 894348, 0, List.of("acacia_tree_procedural"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("amethyst_geode", profile("amethyst_geode", -9, -9, -9, 9, 9, 9, -10, -10, -10, 10, 10, 10, 2000000, 2000000, 0, List.of("amethyst_geode", "place_crystals"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("andesite_slabs", profile("andesite_slabs", 0, 0, 0, 0, 0, 0, -1, -1, -1, 1, 0, 1, 12, 18, 0, List.of("andesite_slabs"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("andesite_wall_boulder", profile("andesite_wall_boulder", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: unsupported expression node: Name(id='warpX', ctx=Load())")),
@@ -65,12 +65,12 @@ public final class OrigenBoundsCatalog {
             Map.entry("creaking_heart", profile("creaking_heart", 0, -1, 0, 1, 1, 1, 0, -1, 0, 1, 1, 1, 3, 5, 0, List.of("creaking_heart"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("crossing_vines", profile("crossing_vines", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: while loop requires runtime-bounded analysis")),
             Map.entry("dark_oak_tree_procedural", profile("dark_oak_tree_procedural", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: loop-dependent coordinate/range variable radius requires runtime-bounded analysis")),
-            Map.entry("dark_ocean_boulder", profile("dark_ocean_boulder", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: loop-carried assignment to altBlock requires runtime-bounded analysis")),
+            Map.entry("dark_ocean_boulder", profile("dark_ocean_boulder", -15, -16, -15, 15, 14, 15, -15, -16, -15, 15, 14, 15, 27000, 243000, 0, List.of("dark_ocean_boulder"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("dead_large_pale_oak_tree_procedural", profile("dead_large_pale_oak_tree_procedural", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: loop-dependent coordinate/range variable dx requires runtime-bounded analysis")),
             Map.entry("dead_medium_swamp_tree_procedural", profile("dead_medium_swamp_tree_procedural", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: loop-carried assignment to rootAngle requires runtime-bounded analysis")),
             Map.entry("dead_tree_procedural", profile("dead_tree_procedural", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: loop-carried assignment to rootAngle requires runtime-bounded analysis")),
             Map.entry("del_floating_blocks", profile("del_floating_blocks", 0, 0, 0, 0, 0, 0, -1, 0, -1, 1, 0, 1, 1, 5, 0, List.of("del_floating_blocks"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
-            Map.entry("dendriform_coral_procedural", profile("dendriform_coral_procedural", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: loop-dependent coordinate/range variable dx requires runtime-bounded analysis")),
+            Map.entry("dendriform_coral_procedural", profile("dendriform_coral_procedural", -3, 0, -3, 3, 11, 3, -3, 0, -3, 3, 11, 3, 144, 144, 0, List.of("dendriform_coral_procedural"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("desert_well", profile("desert_well", -3, -5, -3, 3, 5, 3, -4, -5, -4, 4, 7, 4, 2785, 2805, 0, List.of("desert_well", "desert_well_bottom", "desert_well_bottom_1", "desert_well_bottom_2", "desert_well_bottom_3", "desert_well_bottom_4", "desert_well_top", "desert_well_top_1", "desert_well_top_2", "desert_well_top_3", "desert_well_top_4"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("diorite_slabs", profile("diorite_slabs", 0, 0, 0, 0, 0, 0, -1, -1, -1, 1, 0, 1, 12, 18, 0, List.of("diorite_slabs"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("douglas_fir_procedural_2", profile("douglas_fir_procedural_2", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: loop-dependent coordinate/range variable radius requires runtime-bounded analysis")),
@@ -173,7 +173,7 @@ public final class OrigenBoundsCatalog {
             Map.entry("oak_tree_procedural", profile("oak_tree_procedural", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: loop-dependent coordinate/range variable radius requires runtime-bounded analysis")),
             Map.entry("pale_hanging_moss_caves", profile("pale_hanging_moss_caves", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: unsupported expression node: Name(id='length', ctx=Load())")),
             Map.entry("pale_moss_carpet", profile("pale_moss_carpet", 0, 0, 0, 0, 1, 0, -1, 0, -1, 1, 1, 1, 13, 13, 0, List.of("is_pale_oak_trunk", "pale_moss_carpet"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
-            Map.entry("pale_mossy_boulder", profile("pale_mossy_boulder", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: loop-carried assignment to blockID requires runtime-bounded analysis")),
+            Map.entry("pale_mossy_boulder", profile("pale_mossy_boulder", -10, -15, -10, 10, 11, 10, -10, -15, -10, 10, 11, 10, 10000, 50000, 0, List.of("pale_mossy_boulder"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("pale_oak_bush", profile("pale_oak_bush", -4, 0, -4, 4, 4, 4, -4, 0, -4, 4, 4, 4, 1215, 1215, 0, List.of("pale_oak_bush"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("pale_oak_tendril", profile("pale_oak_tendril", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: loop-carried assignment to xTranslate requires runtime-bounded analysis")),
             Map.entry("palm_tree_procedural", profile("palm_tree_procedural", -256, -256, -256, 256, 256, 256, -257, -258, -257, 257, 258, 257, 2000000, 2000000, 128, List.of("*"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; RUNTIME_BOUNDED_FALLBACK radius=256; write_budget=2000000; read_budget=2000000; entity_budget=128; static_analysis=static analysis rejected: loop-carried assignment to dx requires runtime-bounded analysis")),
@@ -252,6 +252,10 @@ public final class OrigenBoundsCatalog {
             0, 0, 0, 0, 0, 0,
             0, 0, 0, List.of(),
             "UNVERIFIED_DENY_ALL; unknown structure id");
+    private static final ScriptBoundsProfile SINGLETON_RUNTIME_PROFILE = profile(
+            "TERRA_SINGLETON_RUNTIME", 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 1, 0, 0, List.of(),
+            "Terra 6.6.1 SingletonStructure.generate bytecode: one setBlockState at supplied origin; adapter implicit prior-state inspection is bounded at the same coordinate and charged to the write budget");
 
     private OrigenBoundsCatalog() {}
 
@@ -281,6 +285,24 @@ public final class OrigenBoundsCatalog {
         return PROFILES.getOrDefault(normalize(structureId), BOUNDED_FALLBACK);
     }
 
+    /** Resolve only pinned Terra wrapper types whose placement contract has an audited envelope. */
+    public static ScriptBoundsProfile resolveRuntimeProfile(String featureId, String structureId) {
+        if ("com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure".equals(structureId)) {
+            return SINGLETON_RUNTIME_PROFILE;
+        }
+        if ("com.dfsek.terra.addons.ore.ores.VanillaOre".equals(structureId)
+                && featureId != null && !featureId.isBlank()) {
+            String profileId = featureId;
+            if (profileId.startsWith("MOUNTAIN_RIVER_")) profileId = profileId.substring("MOUNTAIN_RIVER_".length());
+            if (profileId.endsWith("_HIGH")) profileId = profileId.substring(0, profileId.length() - 5);
+            else if (profileId.endsWith("_UNIFORM")) profileId = profileId.substring(0, profileId.length() - 8);
+            else if (profileId.endsWith("_DEPOSITS")) profileId = profileId.substring(0, profileId.length() - 1);
+            if (profileId.startsWith("UNDERGROUND_")) profileId = profileId.substring("UNDERGROUND_".length());
+            return PROFILES.getOrDefault(normalize(profileId), BOUNDED_FALLBACK);
+        }
+        return resolveRuntimeProfile(structureId);
+    }
+
     public static ScriptBoundsProfile boundedFallbackProfile() { return BOUNDED_FALLBACK; }
     public static Map<String, ScriptBoundsProfile> allProfiles() { return PROFILES; }
     public static Map<String, ScriptBoundsProfile> allVerified() {
@@ -290,9 +312,14 @@ public final class OrigenBoundsCatalog {
     }
 
     public static int maxHorizontalReach() {
-        return PROFILES.values().stream().mapToInt(p -> Math.max(
+        // PNXServerWorld rejects these profiles before opening a placement transaction.
+        // Their guarded placeholder bounds therefore cannot produce cross-chunk writes.
+        return PROFILES.values().stream()
+                .filter(p -> !p.evidence().contains("RUNTIME_BOUNDED_FALLBACK"))
+                .mapToInt(p -> Math.max(
                 Math.max(Math.abs(p.writeBounds().minX()), Math.abs(p.writeBounds().maxX())),
-                Math.max(Math.abs(p.writeBounds().minZ()), Math.abs(p.writeBounds().maxZ())))).max().orElse(0);
+                Math.max(Math.abs(p.writeBounds().minZ()), Math.abs(p.writeBounds().maxZ()))))
+                .max().orElse(0);
     }
 
     public static ScriptBoundsProfile requireProfile(String structureId) {

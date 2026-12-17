@@ -1,6 +1,8 @@
 package org.powernukkitx.terra.crosschunk.journal;
 
 import java.io.IOException;
+import java.lang.management.ManagementFactory;
+import java.lang.management.MemoryUsage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -65,13 +67,9 @@ final class JournalHeapBudget {
 
     private static long availableBeforeReservations() throws IOException {
         Runtime runtime = Runtime.getRuntime();
-        long maximumHeap = runtime.maxMemory();
-        long usedHeap;
-        try {
-            usedHeap = Math.subtractExact(runtime.totalMemory(), runtime.freeMemory());
-        } catch (ArithmeticException overflow) {
-            throw new IOException("JVM heap usage query overflow", overflow);
-        }
+        MemoryUsage heapUsage = ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();
+        long maximumHeap = heapUsage.getMax() > 0L ? heapUsage.getMax() : runtime.maxMemory();
+        long usedHeap = heapUsage.getUsed();
         if (maximumHeap <= 0L || usedHeap < 0L)
             throw new IOException("Effective JVM maximum heap is unavailable");
 

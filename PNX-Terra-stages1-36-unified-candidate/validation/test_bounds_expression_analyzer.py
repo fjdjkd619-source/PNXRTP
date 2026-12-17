@@ -273,6 +273,93 @@ for (num i = 0; i < 4; i = i + 1) {
                     {"loop_coordinate_dependency": path},
                 )
 
+    def test_loop_local_single_update_can_prove_normalized_branch_bounds(self):
+        source = """
+num precision = 100;
+num branchLength = 9;
+for (num branch = 0; branch < 4; branch = branch + 1) {
+    num dx = (randomInt(precision) / precision - 0.5) * 1.5;
+    num dy = 0.7 + randomInt(100) / 100;
+    num dz = (randomInt(precision) / precision - 0.5) * 1.5;
+    num magnitude = sqrt(pow(dx, 2) + pow(dy, 2) + pow(dz, 2));
+    dx = dx / magnitude;
+    dy = dy / magnitude;
+    dz = dz / magnitude;
+    for (num length = 0; length <= branchLength; length = length + 1) {
+        block(dx * length, dy * length, dz * length, "minecraft:oak_log");
+    }
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "normalized_branch.tesf"
+            path.write_text(source, encoding="utf-8")
+            profile = analyzer.static_script("normalized_branch", {"normalized_branch": path})
+        self.assertLessEqual(profile.writes.x.low, -9)
+        self.assertGreaterEqual(profile.writes.x.high, 9)
+        self.assertLessEqual(profile.writes.y.low, 0)
+        self.assertGreaterEqual(profile.writes.y.high, 10)
+        self.assertLessEqual(profile.writes.z.low, -9)
+        self.assertGreaterEqual(profile.writes.z.high, 9)
+
+    def test_loop_carried_angle_is_bounded_when_only_used_by_sin_cos(self):
+        source = """
+num angle = randomInt(100) / 100 * 6;
+num increment = 2;
+for (num branch = 0; branch < 8; branch = branch + 1) {
+    block(sin(angle) * branch, 0, cos(angle) * branch, "minecraft:oak_log");
+    angle = angle + increment;
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "rotating_branches.tesf"
+            path.write_text(source, encoding="utf-8")
+            profile = analyzer.static_script("rotating_branches", {"rotating_branches": path})
+        self.assertEqual(profile.writes.x, analyzer.Interval(-8, 8))
+        self.assertEqual(profile.writes.z, analyzer.Interval(-8, 8))
+
+    def test_loop_carried_angle_used_as_coordinate_still_fails_closed(self):
+        source = """
+num angle = 0;
+for (num branch = 0; branch < 8; branch = branch + 1) {
+    block(angle, 0, 0, "minecraft:oak_log");
+    angle = angle + 1;
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "unbounded_angle.tesf"
+            path.write_text(source, encoding="utf-8")
+            with self.assertRaisesRegex(analyzer.AnalysisError, "loop-carried assignment to angle"):
+                analyzer.static_script("unbounded_angle", {"unbounded_angle": path})
+
+    def test_loop_carried_non_coordinate_flag_does_not_invalidate_envelope(self):
+        source = """
+bool found = false;
+for (num i = 0; i < 8; i = i + 1) {
+    block(i, 0, 0, "minecraft:stone");
+    found = true;
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "irrelevant_flag.tesf"
+            path.write_text(source, encoding="utf-8")
+            profile = analyzer.static_script("irrelevant_flag", {"irrelevant_flag": path})
+        self.assertEqual(profile.writes.x, analyzer.Interval(0, 8))
+
+    def test_loop_carried_indirect_coordinate_dependency_fails_closed(self):
+        source = """
+num drift = 0;
+for (num i = 0; i < 8; i = i + 1) {
+    drift = drift + 1;
+}
+num offset = drift;
+block(offset, 0, 0, "minecraft:stone");
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "indirect_coordinate.tesf"
+            path.write_text(source, encoding="utf-8")
+            with self.assertRaisesRegex(analyzer.AnalysisError, "loop-carried assignment to drift"):
+                analyzer.static_script("indirect_coordinate", {"indirect_coordinate": path})
+
     def test_variable_and_loop_validation_ignore_quoted_code(self):
         source = 'string note = "num radius = 99; while (true) { block(1,2,3,state); }";'
         self.assertNotIn("radius", analyzer.variable_contexts(source))

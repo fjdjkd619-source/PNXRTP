@@ -497,25 +497,79 @@ def validate_loop_mutations(source: str):
     # variable names out of the regex parser and makes the dependency check exact.
     coordinate_identifiers = set(re.findall(r"[A-Za-z_]\w*", coordinate_text))
     header_identifiers = set(re.findall(r"[A-Za-z_]\w*", loop_headers))
+    relevant_identifiers = coordinate_identifiers | header_identifiers
+    assignment_dependencies = {}
+    for assignment in ASSIGNMENT_RE.finditer(masked):
+        assignment_dependencies.setdefault(assignment.group(1), set()).update(
+            re.findall(r"[A-Za-z_]\w*", assignment.group(2))
+        )
+    changed = True
+    while changed:
+        changed = False
+        for name in tuple(relevant_identifiers):
+            dependencies = assignment_dependencies.get(name, set())
+            if not dependencies.issubset(relevant_identifiers):
+                relevant_identifiers.update(dependencies)
+                changed = True
+
+    def only_used_as_periodic_input(name: str) -> bool:
+        remaining = list(masked)
+        for assignment in ASSIGNMENT_RE.finditer(masked):
+            if assignment.group(1) == name:
+                remaining[assignment.start():assignment.end()] = " " * (
+                    assignment.end() - assignment.start()
+                )
+        text = "".join(remaining)
+        periodic_argument = re.compile(rf"\b(?:sin|cos)\s*\(\s*{re.escape(name)}\s*\)")
+        text = periodic_argument.sub(" ", text)
+        return re.search(rf"\b{re.escape(name)}\b", text) is None
+
     for loop in LOOP_RE.finditer(masked):
         opening = loop.end() - 1
         closing = matching(masked, opening, "{", "}")
         declared_before = set(declarations.findall(masked[:loop.start()]))
         body = masked[opening + 1:closing]
-        # Nested loop declarations belong to their own loop scope. Do not treat
-        # a nested `for (num y = ...)` initializer as a repeated assignment in
-        # the enclosing loop; the nested loop is analyzed independently below.
-        body_without_nested_headers = LOOP_RE.sub(" ", body)
-        for assignment in ASSIGNMENT_RE.finditer(body_without_nested_headers):
+        # Nested loop bodies have their own iteration semantics and are checked
+        # independently. Excluding them also prevents their declarations from
+        # being mistaken for locals of the enclosing loop.
+        body_without_nested_loops = list(body)
+        for nested in LOOP_RE.finditer(body):
+            nested_opening = nested.end() - 1
+            nested_closing = matching(body, nested_opening, "{", "}")
+            body_without_nested_loops[nested.start():nested_closing + 1] = " " * (
+                nested_closing + 1 - nested.start()
+            )
+        scoped_body = "".join(body_without_nested_loops)
+        local_declarations = set(declarations.findall(scoped_body))
+        assignments_by_name = {}
+        for assignment in ASSIGNMENT_RE.finditer(scoped_body):
+            assignments_by_name.setdefault(assignment.group(1), []).append(assignment)
+        for name, assignments in assignments_by_name.items():
+            if name in declared_before or name not in local_declarations or len(assignments) != 2:
+                continue
+            declaration, update = assignments
+            # A local declaration is re-evaluated on each enclosing iteration.
+            # Permit one subsequent value update so static interval evaluation
+            # can prove common normalize-vector patterns. Repeated updates and
+            # loop-carried variables remain rejected below.
+            if (not declaration.group(0).lstrip().startswith(("num ", "str ", "bool "))
+                    or update.start() <= declaration.start()):
+                continue
+            assignments_by_name[name] = [declaration]
+
+        for assignment in ASSIGNMENT_RE.finditer(scoped_body):
             name = assignment.group(1)
             statement = assignment.group(0).lstrip()
             if statement.startswith(("num ", "str ", "bool ")):
                 continue
-            if name in declared_before:
+            if name in local_declarations and len(assignments_by_name.get(name, ())) == 1:
+                continue
+            if name in declared_before and name in relevant_identifiers \
+                    and not only_used_as_periodic_input(name):
                 raise AnalysisError(
                     f"loop-carried assignment to {name} requires runtime-bounded analysis"
                 )
-            if name in coordinate_identifiers or name in header_identifiers:
+            if name in relevant_identifiers and not only_used_as_periodic_input(name):
                 raise AnalysisError(
                     f"loop-dependent coordinate/range variable {name} requires runtime-bounded analysis"
                 )
@@ -951,9 +1005,15 @@ public final class OrigenBoundsCatalog {{
     }}
 
     public static int maxHorizontalReach() {{
-        return PROFILES.values().stream().mapToInt(p -> Math.max(
+        // Runtime-bounded fallbacks are rejected by PNXServerWorld before a placement
+        // transaction is opened. They therefore cannot contribute cross-chunk writes
+        // and must not expand every target's dependency barrier.
+        return PROFILES.values().stream()
+                .filter(p -> !p.evidence().contains("RUNTIME_BOUNDED_FALLBACK"))
+                .mapToInt(p -> Math.max(
                 Math.max(Math.abs(p.writeBounds().minX()), Math.abs(p.writeBounds().maxX())),
-                Math.max(Math.abs(p.writeBounds().minZ()), Math.abs(p.writeBounds().maxZ())))).max().orElse(0);
+                Math.max(Math.abs(p.writeBounds().minZ()), Math.abs(p.writeBounds().maxZ()))))
+                .max().orElse(0);
     }}
 
     public static ScriptBoundsProfile requireProfile(String structureId) {{

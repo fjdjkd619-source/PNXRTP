@@ -1,0 +1,1 @@
+package com.dfsek.terra.api.world.chunk; import com.dfsek.terra.api.block.state.BlockState; import com.dfsek.terra.api.world.ServerWorld; public interface Chunk{void setBlock(int x,int y,int z,BlockState s,boolean p);void setBlock(int x,int y,int z,BlockState s);BlockState getBlock(int x,int y,int z);int getX();int getZ();ServerWorld getWorld();Object getHandle();}

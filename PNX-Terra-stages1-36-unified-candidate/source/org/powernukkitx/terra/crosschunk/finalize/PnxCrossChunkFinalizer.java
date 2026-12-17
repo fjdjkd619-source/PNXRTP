@@ -7,6 +7,7 @@ import org.powernukkitx.terra.crosschunk.finalize.ChunkFinalizationCoordinator.P
 import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
 import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
 import org.powernukkitx.terra.crosschunk.runtime.PnxLevelExecutor;
+import org.powernukkitx.level.generator.ChunkGenerationState;
 
 import java.io.IOException;
 import org.slf4j.Logger;
@@ -81,6 +82,36 @@ public final class PnxCrossChunkFinalizer {
         } finally {
             runtime.endTargetPersistence(target);
         }
+    }
+
+    /** Defers the durable acknowledgement until PNX has transitioned this chunk to COMPLETE. */
+    public static void persistTargetAfterGeneration(PnxGenerationJournalRuntime runtime, Level level, IChunk generatingChunk) {
+        ChunkPos target = new ChunkPos(generatingChunk.getX(), generatingChunk.getZ());
+        if (!runtime.scheduleTargetPersistence(target)) return;
+        level.requestChunkGenerationToState(target.x(), target.z(), ChunkGenerationState.COMPLETE)
+                .whenComplete((completed, generationFailure) -> {
+                    if (generationFailure != null) {
+                        runtime.clearScheduledTargetPersistence(target);
+                        LOGGER.error("[PNX-Terra] Chunk generation failed before durable target persistence chunk={}",
+                                target, generationFailure);
+                        return;
+                    }
+                    try {
+                        PnxLevelExecutor.forLevel(level).execute(() -> {
+                            try {
+                                persistTarget(runtime, level, completed);
+                            } catch (IOException failure) {
+                                LOGGER.error("[PNX-Terra] Durable target persistence failed chunk={}", target, failure);
+                            } finally {
+                                runtime.clearScheduledTargetPersistence(target);
+                            }
+                        });
+                    } catch (RuntimeException schedulingFailure) {
+                        runtime.clearScheduledTargetPersistence(target);
+                        LOGGER.error("[PNX-Terra] Could not schedule durable target persistence chunk={}",
+                                target, schedulingFailure);
+                    }
+                });
     }
 
     private static PnxChunkHandle loadedHandle(Level level, ChunkPos target, IChunk expected) {

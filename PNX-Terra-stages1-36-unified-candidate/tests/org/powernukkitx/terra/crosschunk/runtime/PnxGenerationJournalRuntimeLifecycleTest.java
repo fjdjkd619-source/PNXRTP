@@ -3,7 +3,9 @@ package org.powernukkitx.terra.crosschunk.runtime;
 import org.powernukkitx.level.Level;
 import org.powernukkitx.terra.crosschunk.finalize.ChunkFinalizationCoordinator;
 import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
+import org.powernukkitx.terra.crosschunk.journal.PlacementJournal;
 import org.powernukkitx.terra.crosschunk.journal.PlacementProjection;
+import org.powernukkitx.terra.crosschunk.journal.PlacementRecord;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -63,9 +65,27 @@ public final class PnxGenerationJournalRuntimeLifecycleTest {
                 || runtime.getPendingFinalization(staleTarget) != null) {
             throw new AssertionError("stale prepared target was not safely discarded while runtime was open");
         }
+        PlacementJournal.JournalStats beforeCloseStats = runtime.journal().stats();
 
         CountDownLatch closeStarted = new CountDownLatch(1);
+        CountDownLatch saveEntered = new CountDownLatch(1);
+        CountDownLatch releaseSave = new CountDownLatch(1);
         AtomicReference<Throwable> closeFailure = new AtomicReference<>();
+        CompletableFuture<Void> shutdownBarrier = runtime.registerTarget(new ChunkPos(8, 8), 0, false);
+        runtime.beginShutdown();
+        runtime.beginShutdown();
+        if (!shutdownBarrier.isCompletedExceptionally()) {
+            throw new AssertionError("server shutdown left a dependency barrier waiting on new chunk requests");
+        }
+        boolean rejectedNewTarget = false;
+        try {
+            runtime.registerTarget(new ChunkPos(8, 8), 0, false);
+        } catch (IllegalStateException expected) {
+            rejectedNewTarget = expected.getMessage().contains("shutting down");
+        }
+        if (!rejectedNewTarget) throw new AssertionError("server shutdown accepted a new target barrier");
+        chunk.saveEntered = saveEntered;
+        chunk.releaseSave = releaseSave;
         Thread closer = new Thread(() -> {
             closeStarted.countDown();
             try { runtime.close(); }
@@ -73,29 +93,51 @@ public final class PnxGenerationJournalRuntimeLifecycleTest {
         }, "runtime-close-test");
         closer.start();
         if (!closeStarted.await(2, TimeUnit.SECONDS)) throw new AssertionError("close did not start");
-        Thread.sleep(100);
-        if (!closer.isAlive()) throw new AssertionError("shutdown passed an unacknowledged target");
-
-        runtime.beginTargetPersistence(target, prepared);
-        boolean concurrentPersistRejected = false;
-        try { runtime.beginTargetPersistence(target, prepared); }
-        catch (IOException expected) { concurrentPersistRejected = true; }
-        if (!concurrentPersistRejected) throw new AssertionError("parallel target persistence was not rejected");
-        try {
-            coordinator.persist(prepared, () -> chunk);
-            if (!runtime.clearPendingFinalization(target, prepared))
-                throw new AssertionError("durably acknowledged target was not released");
-        } finally {
-            runtime.endTargetPersistence(target);
-        }
+        if (!saveEntered.await(2, TimeUnit.SECONDS)) throw new AssertionError("shutdown did not persist its prepared target");
+        if (!closer.isAlive()) throw new AssertionError("shutdown passed a target while its durable save was blocked");
+        releaseSave.countDown();
         closer.join(5000);
         if (closer.isAlive()) throw new AssertionError("shutdown did not finish after durable acknowledgement");
         if (closeFailure.get() != null) throw new AssertionError("runtime close failed", closeFailure.get());
 
         // Reopening the same world must reacquire the WAL lock and replay the durable ack.
         PnxGenerationJournalRuntime reopened = PnxGenerationJournalRuntime.open(directory, level, 0);
-        if (reopened.journal().lastSequence() <= 0) throw new AssertionError("durable acknowledgement was not recovered");
+        PlacementJournal.JournalStats recoveredStats = reopened.journal().stats();
+        if (recoveredStats.lastSequence() <= 0) throw new AssertionError("durable acknowledgement was not recovered");
+        if (recoveredStats.appliedChunkCount() != beforeCloseStats.appliedChunkCount() + 1
+                || recoveredStats.eventCount() != beforeCloseStats.eventCount() + 1
+                || !reopened.journal().isChunkApplied(reopened.worldKey(), target, prepared.digest())) {
+            throw new AssertionError("shutdown did not persist and recover the prepared target's applied record");
+        }
         reopened.close();
+
+        Level deferredLevel = level;
+        PnxGenerationJournalRuntime deferredRuntime = PnxGenerationJournalRuntime.open(directory, deferredLevel, 0);
+        ChunkPos deferredTarget = new ChunkPos(7, 7);
+        PlacementRecord deferredRecord = new PlacementRecord(
+                new org.powernukkitx.terra.crosschunk.journal.PlacementKey(
+                        deferredRuntime.worldKey(), 77L, deferredTarget, "feature", "structure", 112, 64, 112, 0, 1),
+                java.util.List.of(new org.powernukkitx.terra.crosschunk.journal.BlockWrite(112, 64, 112, 0, new byte[]{1})));
+        deferredRuntime.journal().appendPlacement(deferredRecord);
+        FakeChunk incomplete = new FakeChunk(deferredTarget);
+        incomplete.generationComplete = false;
+        ChunkFinalizationCoordinator<FakeChunk> deferredCoordinator = new ChunkFinalizationCoordinator<>(
+                deferredRuntime.worldKey(), deferredRuntime.journal(), Runnable::run);
+        var deferredPrepared = deferredCoordinator.prepare(deferredTarget,
+                CompletableFuture.completedFuture(null), () -> incomplete).join();
+        deferredRuntime.startTargetFinalization(deferredTarget, () -> {
+            deferredRuntime.putPendingFinalization(deferredTarget, deferredPrepared);
+            return new CompletableFuture<>();
+        });
+        deferredRuntime.close();
+        if (incomplete.saves != 0) throw new AssertionError("shutdown attempted to persist an incomplete chunk");
+
+        PnxGenerationJournalRuntime deferredReopened = PnxGenerationJournalRuntime.open(directory, deferredLevel, 0);
+        String deferredDigest = org.powernukkitx.terra.crosschunk.journal.PlacementDigest.compute(
+                deferredReopened.journal().placementsFor(deferredTarget), deferredTarget);
+        if (deferredReopened.journal().isChunkApplied(deferredReopened.worldKey(), deferredTarget, deferredDigest))
+            throw new AssertionError("shutdown acknowledged an incomplete target instead of leaving WAL replayable");
+        deferredReopened.close();
         System.out.println("PnxGenerationJournalRuntimeLifecycleTest: PASS");
     }
 
@@ -103,8 +145,12 @@ public final class PnxGenerationJournalRuntimeLifecycleTest {
         private final ChunkPos position;
         private int saves;
         private boolean failSave;
+        private boolean generationComplete = true;
+        private CountDownLatch saveEntered;
+        private CountDownLatch releaseSave;
         FakeChunk(ChunkPos position) { this.position = position; }
         @Override public ChunkPos position() { return position; }
+        @Override public boolean isGenerationComplete() { return generationComplete; }
         @Override public boolean isLoaded() { return true; }
         @Override public boolean isGenerated() { return true; }
         @Override public boolean isInitiated() { return true; }
@@ -112,6 +158,15 @@ public final class PnxGenerationJournalRuntimeLifecycleTest {
         @Override public void saveDurably() throws IOException {
             saves++;
             if (failSave) throw new IOException("simulated target save failure");
+            if (saveEntered != null) {
+                saveEntered.countDown();
+                try {
+                    if (!releaseSave.await(2, TimeUnit.SECONDS)) throw new IOException("simulated durable save timed out");
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new IOException("simulated durable save interrupted", interrupted);
+                }
+            }
         }
     }
 }

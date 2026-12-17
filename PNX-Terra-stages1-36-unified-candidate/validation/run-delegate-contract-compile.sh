@@ -65,6 +65,7 @@ public interface BlockState{
   <T> T getPropertyValue(BlockPropertyType<T> p);
   <T> BlockState setPropertyValue(BlockProperties b,BlockPropertyType<T> p,T v);
   BlockState setPropertyValue(BlockProperties b,BlockPropertyType.BlockPropertyValue<?,?,?> value);
+  default Block toBlock(){return new Block(this);}
 }
 JAVA
 cat > "$STUB/org/powernukkitx/block/BlockAir.java" <<'JAVA'
@@ -80,7 +81,7 @@ cat > "$STUB/org/powernukkitx/level/Level.java" <<'JAVA'
 package org.powernukkitx.level; public class Level{public int physicsUpdates;public void updateAround(int x,int y,int z){physicsUpdates++;}}
 JAVA
 cat > "$STUB/org/powernukkitx/block/Block.java" <<'JAVA'
-package org.powernukkitx.block; public class Block{private final BlockState state;public Block(BlockState s){state=s;}public BlockState getBlockState(){return state;}}
+package org.powernukkitx.block; public class Block{private final BlockState state;public Block(BlockState s){state=s;}public BlockState getBlockState(){return state;}public int getWaterloggingLevel(){return state.getIdentifier().equals("minecraft:oak_leaves")?1:0;}}
 JAVA
 cat > "$STUB/org/powernukkitx/blockentity/BlockEntity.java" <<'JAVA'
 package org.powernukkitx.blockentity; import org.powernukkitx.block.Block; import org.powernukkitx.level.Level; public class BlockEntity{public boolean closed;public int x=4,y=70,z=9;public Level level=new Level();public Block block;public boolean valid=true;public boolean updateResult=true;public boolean isValid(){return valid;}public boolean onUpdate(){return updateResult;}public Level getLevel(){return level;}public double getX(){return x;}public double getY(){return y;}public double getZ(){return z;}public Block getBlock(){return block;}}
@@ -112,13 +113,15 @@ final class PNXDelegateContractTest {
     public String getSerializedValue(){return getValue();}
   }
   static final class State implements org.powernukkitx.block.BlockState {
-    final String axis; final AxisProperty property;
-    State(String axis,AxisProperty property){this.axis=axis;this.property=property;}
-    public String getIdentifier(){return "minecraft:oak_log";}
-    public List<AxisValue> getBlockPropertyValues(){return List.of(new AxisValue(property,axis));}
-    @SuppressWarnings("unchecked") public <T>T getPropertyValue(BlockPropertyType<T> p){return (T)axis;}
-    public <T>org.powernukkitx.block.BlockState setPropertyValue(BlockProperties b,BlockPropertyType<T> p,T v){return new State((String)v,property);}
-    public org.powernukkitx.block.BlockState setPropertyValue(BlockProperties b,BlockPropertyType.BlockPropertyValue<?,?,?> v){return new State((String)v.getValue(),property);}
+    final String identifier; final String axis; final AxisProperty property; final Map<String,Object> values;
+    State(String axis,AxisProperty property){this("minecraft:oak_log",axis,property,Map.of());}
+    State(String identifier,String axis,AxisProperty property){this(identifier,axis,property,Map.of());}
+    State(String identifier,String axis,AxisProperty property,Map<String,Object> values){this.identifier=identifier;this.axis=axis;this.property=property;this.values=values;}
+    public String getIdentifier(){return identifier;}
+    @SuppressWarnings("unchecked") public <T>T getPropertyValue(BlockPropertyType<T> p){return (T)values.getOrDefault(p.getName(),axis);}
+    public <T>org.powernukkitx.block.BlockState setPropertyValue(BlockProperties b,BlockPropertyType<T> p,T v){var next=new HashMap<>(values);if(p.getName().equals("axis"))return new State(identifier,(String)v,property,next);next.put(p.getName(),v);return new State(identifier,axis,property,next);}
+    public org.powernukkitx.block.BlockState setPropertyValue(BlockProperties b,BlockPropertyType.BlockPropertyValue<?,?,?> v){var next=new HashMap<>(values);if(v.getPropertyType().getName().equals("axis"))return new State(identifier,String.valueOf(v.getValue()),property,next);next.put(v.getPropertyType().getName(),v.getValue());return new State(identifier,axis,property,next);}
+    @SuppressWarnings("unchecked") public List<? extends BlockPropertyType.BlockPropertyValue<?,?,?>> getBlockPropertyValues(){var out=new ArrayList<BlockPropertyType.BlockPropertyValue<?,?,?>>();out.add(new AxisValue(property,axis));var schemaProperties=Registries.BLOCK.getBlockProperties(identifier);if(schemaProperties!=null)for(var e:values.entrySet()){var schema=(BlockPropertyType<String>)schemaProperties.getPropertyTypeSet().stream().filter(p->p.getName().equals(e.getKey())).findFirst().orElse(null);if(schema!=null)out.add(new AxisValue(schema,String.valueOf(e.getValue())));}return out;}
   }
   record TerraProperty(String getID,Class<String> getType,Collection<String> values) implements Property<String>{}
   record WaterProperty() implements Property<Boolean> {
@@ -137,16 +140,38 @@ final class PNXDelegateContractTest {
     public org.powernukkitx.block.BlockState getBlockState(int x,int y,int z){return state;}
   }
   public static void main(String[] args){
+    Registries.BLOCK.register("minecraft:oak_leaves",new BlockProperties(Set.of()));
+    Registries.BLOCK.register("minecraft:water",new BlockProperties(Set.of()));
+    Registries.BLOCK.register("minecraft:air",new BlockProperties(Set.of()));
     var bridge=org.powernukkitx.terra.crosschunk.state.BlockStatePropertyBridge.vanillaDefaults();
     if (!bridge.toPnxIdentifier("minecraft:spawner").equals("minecraft:mob_spawner")) throw new AssertionError("spawner identifier alias");
+    if (!bridge.toPnxIdentifier("minecraft:big_dripleaf_stem").equals("minecraft:big_dripleaf")) throw new AssertionError("big dripleaf stem identifier alias");
+    if (!bridge.toPnxIdentifier("minecraft:small_dripleaf").equals("minecraft:small_dripleaf_block")) throw new AssertionError("small dripleaf identifier alias");
     if (!bridge.toPnxIdentifier("minecraft:flowering_azalea_leaves").equals("minecraft:azalea_leaves_flowered")) throw new AssertionError("flowering azalea identifier alias");
     if (!bridge.toPnxIdentifier("minecraft:cobweb").equals("minecraft:web")) throw new AssertionError("cobweb identifier alias");
     if (!bridge.toPnxIdentifier("minecraft:sugar_cane").equals("minecraft:reeds")) throw new AssertionError("sugar cane identifier alias");
+    if (!bridge.toPnxIdentifier("minecraft:magma_block").equals("minecraft:magma")) throw new AssertionError("magma block identifier alias");
+    if (!bridge.toPnxIdentifier("minecraft:tall_seagrass").equals("minecraft:seagrass")) throw new AssertionError("tall seagrass identifier alias");
+    if (!bridge.toPnxIdentifier("minecraft:kelp_plant").equals("minecraft:kelp")) throw new AssertionError("kelp plant identifier alias");
+    if (!bridge.toPnxIdentifier("minecraft:beetroots").equals("minecraft:beetroot")) throw new AssertionError("beetroots identifier alias");
+    if (!bridge.toPnxIdentifier("minecraft:melon").equals("minecraft:melon_block")) throw new AssertionError("melon identifier alias");
+    if (!bridge.toPnxIdentifier("minecraft:terracotta").equals("minecraft:hardened_clay")) throw new AssertionError("terracotta identifier alias");
+    if (!bridge.toPnxIdentifier("minecraft:rooted_dirt").equals("minecraft:dirt_with_roots")) throw new AssertionError("rooted dirt identifier alias");
+    if (!bridge.toPnxIdentifier("minecraft:dead_bush").equals("minecraft:deadbush")) throw new AssertionError("dead bush identifier alias");
+    if (!bridge.toPnxIdentifier("minecraft:lily_pad").equals("minecraft:waterlily")) throw new AssertionError("lily pad identifier alias");
+    if (!bridge.toPnxIdentifier("minecraft:cave_vines_plant").equals("minecraft:cave_vines")) throw new AssertionError("cave vines body identifier alias");
+    if (!bridge.toPnxIdentifier("minecraft:oak_sign").equals("minecraft:standing_sign")) throw new AssertionError("standing sign identifier alias");
     PNXBlockStateDelegate.registerSchemaAliases("minecraft:flowering_azalea_leaves",new BlockProperties(Set.of(new SchemaProperty("persistent_bit",List.of("false","true")),new SchemaProperty("update_bit",List.of("false","true")))));
     var leaves=bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:flowering_azalea_leaves[distance=7,persistent=false]"),Set.of("persistent_bit","update_bit"),Map.of("persistent_bit",Set.of("false","true"),"update_bit",Set.of("false","true")));
     if (!leaves.properties().equals(Map.of("persistent_bit","false"))) throw new AssertionError("leaf distance recomputation translation");
     var sculk=bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:sculk_vein[down=true,up=false,north=true,east=false,south=false,west=false]"),Set.of("multi_face_direction_bits"),Map.of("multi_face_direction_bits",java.util.stream.IntStream.rangeClosed(0,63).mapToObj(Integer::toString).collect(java.util.stream.Collectors.toSet())));
     if (!sculk.properties().equals(Map.of("multi_face_direction_bits","17"))) throw new AssertionError("sculk face bit translation");
+    var lichen=bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:glow_lichen[down=true,up=false,north=true,east=true,south=false,west=false]"),Set.of("multi_face_direction_bits"),Map.of("multi_face_direction_bits",java.util.stream.IntStream.rangeClosed(0,63).mapToObj(Integer::toString).collect(java.util.stream.Collectors.toSet())));
+    if (!lichen.properties().equals(Map.of("multi_face_direction_bits","49"))) throw new AssertionError("glow lichen face bit translation");
+    try { bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:glow_lichen[up=sideways]"),Set.of("multi_face_direction_bits"),Map.of("multi_face_direction_bits",java.util.stream.IntStream.rangeClosed(0,63).mapToObj(Integer::toString).collect(java.util.stream.Collectors.toSet()))); throw new AssertionError("invalid glow lichen face accepted"); }
+    catch (IllegalArgumentException expected) { }
+    var vine=bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:vine[north=true,east=true,south=false,west=false]"),Set.of("vine_direction_bits"),Map.of("vine_direction_bits",java.util.stream.IntStream.rangeClosed(0,15).mapToObj(Integer::toString).collect(java.util.stream.Collectors.toSet())));
+    if (!vine.properties().equals(Map.of("vine_direction_bits","12"))) throw new AssertionError("vine face bit translation");
     var stairs=new BlockProperties(Set.of(new SchemaProperty("weirdo_direction",List.of("0","1","2","3")),new SchemaProperty("upside_down_bit",List.of("false","true")),new SchemaProperty("minecraft:corner",List.of("none","inner_left","inner_right","outer_left","outer_right"))));
     PNXBlockStateDelegate.registerSchemaAliases("minecraft:sandstone_stairs",stairs);
     for (var entry:Map.of("east","0","west","1","south","2","north","3").entrySet()) {
@@ -154,6 +179,17 @@ final class PNXDelegateContractTest {
       if (!mapped.equals(Map.entry("weirdo_direction",entry.getValue()))) throw new AssertionError("stair facing: "+entry);
       if (!bridge.toTerraProperty("minecraft:sandstone_stairs",mapped.getKey(),mapped.getValue()).equals(Map.entry("facing",entry.getKey()))) throw new AssertionError("stair facing reverse: "+entry);
     }
+    var amethystFaces = new BlockProperties(Set.of(new SchemaProperty("minecraft:block_face",List.of("down","up","north","south","west","east"))));
+    for (var id:List.of("minecraft:amethyst_cluster","minecraft:small_amethyst_bud","minecraft:medium_amethyst_bud","minecraft:large_amethyst_bud")) {
+      PNXBlockStateDelegate.registerSchemaAliases(id,amethystFaces);
+      for (var face:List.of("down","up","north","south","west","east")) {
+        var mapped=bridge.toPnxProperty(id,"facing",face);
+        if (!mapped.equals(Map.entry("minecraft:block_face",face))) throw new AssertionError("amethyst face: "+id+" "+face);
+        if (!bridge.toTerraProperty(id,mapped.getKey(),mapped.getValue()).equals(Map.entry("facing",face))) throw new AssertionError("amethyst face reverse: "+id+" "+face);
+      }
+    }
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:other_amethyst",new BlockProperties(Set.of(new SchemaProperty("minecraft:block_face",List.of("down","up")))));
+    if (!bridge.toPnxProperty("minecraft:other_amethyst","facing","up").equals(Map.entry("facing","up"))) throw new AssertionError("incompatible amethyst schema accepted");
     if (!bridge.toPnxProperty("minecraft:sandstone_stairs","half","top").equals(Map.entry("upside_down_bit","true"))) throw new AssertionError("stair top");
     if (!bridge.toPnxProperty("minecraft:sandstone_stairs","half","bottom").equals(Map.entry("upside_down_bit","false"))) throw new AssertionError("stair bottom");
     for (var entry:Map.of("straight","none","inner_left","inner_left","inner_right","inner_right","outer_left","outer_left","outer_right","outer_right").entrySet()) {
@@ -177,6 +213,42 @@ final class PNXDelegateContractTest {
     if (!bridge.toTerraProperty("minecraft:cobblestone_slab","minecraft:vertical_half","bottom").equals(Map.entry("type","bottom"))) throw new AssertionError("slab reverse mapping");
     if (!bridge.toPnxProperty("minecraft:cobblestone_slab","type","double").equals(Map.entry("type","double"))) throw new AssertionError("double slab was coerced");
     PNXBlockStateDelegate.registerSchemaAliases("minecraft:chest",new BlockProperties(Set.of(new SchemaProperty("minecraft:cardinal_direction",List.of("east","west","north","south")),new SchemaProperty("minecraft:chest_type",List.of("single","left","right")))));
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:big_dripleaf",new BlockProperties(Set.of(new SchemaProperty("minecraft:cardinal_direction",List.of("east","west","north","south")))));
+    if (!bridge.toPnxProperty("minecraft:big_dripleaf","facing","west").equals(Map.entry("minecraft:cardinal_direction","west"))) throw new AssertionError("big dripleaf facing");
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:bee_nest",new BlockProperties(Set.of(new SchemaProperty("direction",List.of("0","1","2","3")),new SchemaProperty("honey_level",List.of("0","1","2","3","4","5")))));
+    for (var entry:Map.of("south","0","west","1","north","2","east","3").entrySet()) {
+      var mapped=bridge.toPnxProperty("minecraft:bee_nest","facing",entry.getKey());
+      if (!mapped.equals(Map.entry("direction",entry.getValue()))) throw new AssertionError("bee nest facing: "+entry);
+      if (!bridge.toTerraProperty("minecraft:bee_nest",mapped.getKey(),mapped.getValue()).equals(Map.entry("facing",entry.getKey()))) throw new AssertionError("bee nest facing reverse: "+entry);
+    }
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:pink_petals",new BlockProperties(Set.of(new SchemaProperty("minecraft:cardinal_direction",List.of("east","west","north","south")),new SchemaProperty("growth",List.of("0","1","2","3","4","5","6","7")))));
+    if (!bridge.toPnxProperty("minecraft:pink_petals","flower_amount","4").equals(Map.entry("growth","3"))) throw new AssertionError("pink petals amount mapping");
+    if (!bridge.toTerraProperty("minecraft:pink_petals","growth","0").equals(Map.entry("flower_amount","1"))) throw new AssertionError("pink petals amount reverse mapping");
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:wildflowers",new BlockProperties(Set.of(new SchemaProperty("minecraft:cardinal_direction",List.of("east","west","north","south")),new SchemaProperty("growth",List.of("0","1","2","3")))));
+    if (!bridge.toPnxProperty("minecraft:wildflowers","flower_amount","4").equals(Map.entry("growth","3"))) throw new AssertionError("wildflowers amount mapping");
+    if (!bridge.toTerraProperty("minecraft:wildflowers","growth","0").equals(Map.entry("flower_amount","1"))) throw new AssertionError("wildflowers amount reverse mapping");
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:leaf_litter",new BlockProperties(Set.of(new SchemaProperty("growth",List.of("0","1","2","3")))));
+    for (int amount=1; amount<=4; amount++) {
+      var mapped=bridge.toPnxProperty("minecraft:leaf_litter","segment_amount",Integer.toString(amount));
+      if (!mapped.equals(Map.entry("growth",Integer.toString(amount-1)))) throw new AssertionError("leaf litter amount mapping: "+amount);
+      if (!bridge.toTerraProperty("minecraft:leaf_litter","growth",Integer.toString(amount-1)).equals(Map.entry("segment_amount",Integer.toString(amount)))) throw new AssertionError("leaf litter amount reverse mapping: "+amount);
+    }
+    var dripleafSchema=new BlockProperties(Set.of(new SchemaProperty("minecraft:cardinal_direction",List.of("east","west","north","south")),new SchemaProperty("big_dripleaf_head",List.of("false","true")),new SchemaProperty("big_dripleaf_tilt",List.of("none","unstable","partial_tilt","full_tilt"))));
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:big_dripleaf",dripleafSchema);
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:big_dripleaf_stem",dripleafSchema);
+    Registries.BLOCK.register("minecraft:big_dripleaf",dripleafSchema);
+    var bigDripleafState=new State("minecraft:big_dripleaf","y",new AxisProperty(),Map.of("minecraft:cardinal_direction","west","big_dripleaf_head","true","big_dripleaf_tilt","partial_tilt"));
+    var bigDripleafDelegate=new PNXBlockStateDelegate(bigDripleafState);
+    if (!bigDripleafDelegate.getAsString(true).equals("minecraft:big_dripleaf[axis=y,tilt=partial,facing=west]")) throw new AssertionError("big dripleaf head readback: "+bigDripleafDelegate.getAsString(true));
+    var stemState=new State("minecraft:big_dripleaf","y",new AxisProperty(),Map.of("minecraft:cardinal_direction","north","big_dripleaf_head","false"));
+    if (!new PNXBlockStateDelegate(stemState).getAsString(true).equals("minecraft:big_dripleaf_stem[axis=y,facing=north]")) throw new AssertionError("big dripleaf stem readback: "+new PNXBlockStateDelegate(stemState).getAsString(true));
+    var dripleafStem=bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:big_dripleaf_stem[facing=north]"),Set.of("minecraft:cardinal_direction","big_dripleaf_head","big_dripleaf_tilt"),Map.of("minecraft:cardinal_direction",Set.of("east","west","north","south"),"big_dripleaf_head",Set.of("false","true"),"big_dripleaf_tilt",Set.of("none","unstable","partial_tilt","full_tilt")));
+    if (!dripleafStem.properties().equals(Map.of("minecraft:cardinal_direction","north","big_dripleaf_head","false"))) throw new AssertionError("big dripleaf stem mapping");
+    var dripleafHead=bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:big_dripleaf[facing=west,tilt=partial]"),Set.of("minecraft:cardinal_direction","big_dripleaf_head","big_dripleaf_tilt"),Map.of("minecraft:cardinal_direction",Set.of("east","west","north","south"),"big_dripleaf_head",Set.of("false","true"),"big_dripleaf_tilt",Set.of("none","unstable","partial_tilt","full_tilt")));
+    if (!dripleafHead.properties().equals(Map.of("minecraft:cardinal_direction","west","big_dripleaf_head","true","big_dripleaf_tilt","partial_tilt"))) throw new AssertionError("big dripleaf head mapping");
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:small_dripleaf",new BlockProperties(Set.of(new SchemaProperty("minecraft:cardinal_direction",List.of("east","west","north","south")),new SchemaProperty("upper_block_bit",List.of("false","true")))));
+    var smallDripleaf=bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:small_dripleaf[facing=east,half=upper]"),Set.of("minecraft:cardinal_direction","upper_block_bit"),Map.of("minecraft:cardinal_direction",Set.of("east","west","north","south"),"upper_block_bit",Set.of("false","true")));
+    if (!smallDripleaf.identifier().equals("minecraft:small_dripleaf_block") || !smallDripleaf.properties().equals(Map.of("minecraft:cardinal_direction","east","upper_block_bit","true"))) throw new AssertionError("small dripleaf state mapping");
     PNXBlockStateDelegate.registerSchemaAliases("minecraft:ladder",new BlockProperties(Set.of(new SchemaProperty("facing_direction",java.util.stream.IntStream.range(0,6).mapToObj(Integer::toString).toList()))));
     if (!bridge.toPnxProperty("minecraft:ladder","facing","north").equals(Map.entry("facing_direction","3"))) throw new AssertionError("ladder mounting direction mapping");
     PNXBlockStateDelegate.registerSchemaAliases("minecraft:lilac",new BlockProperties(Set.of(new SchemaProperty("upper_block_bit",List.of("false","true")))));
@@ -188,11 +260,24 @@ final class PNXDelegateContractTest {
     if (!bridge.toPnxProperty("minecraft:potatoes","age","6").equals(Map.entry("growth","6"))) throw new AssertionError("crop growth mapping");
     PNXBlockStateDelegate.registerSchemaAliases("minecraft:sugar_cane",new BlockProperties(Set.of(new SchemaProperty("age_16",java.util.stream.IntStream.range(0,16).mapToObj(Integer::toString).toList()))));
     if (!bridge.toPnxProperty("minecraft:sugar_cane","age","15").equals(Map.entry("age_16","15"))) throw new AssertionError("sugar cane age mapping");
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:kelp",new BlockProperties(Set.of(new SchemaProperty("kelp_age",java.util.stream.IntStream.range(0,26).mapToObj(Integer::toString).toList()))));
+    if (!bridge.toPnxProperty("minecraft:kelp","age","25").equals(Map.entry("kelp_age","25"))) throw new AssertionError("kelp age mapping");
     PNXBlockStateDelegate.registerSchemaAliases("minecraft:pointed_dripstone",new BlockProperties(Set.of(new SchemaProperty("hanging",List.of("false","true")),new SchemaProperty("dripstone_thickness",List.of("base","frustum","merge","middle","tip")))));
     if (!bridge.toPnxProperty("minecraft:pointed_dripstone","vertical_direction","down").equals(Map.entry("hanging","true"))) throw new AssertionError("dripstone direction mapping");
     if (!bridge.toPnxProperty("minecraft:pointed_dripstone","thickness","tip_merge").equals(Map.entry("dripstone_thickness","merge"))) throw new AssertionError("dripstone thickness mapping");
+    for (String thickness:List.of("base","frustum","middle","tip")) if (!bridge.toPnxProperty("minecraft:pointed_dripstone","thickness",thickness).equals(Map.entry("dripstone_thickness",thickness))) throw new AssertionError("dripstone thickness mapping: "+thickness);
     PNXBlockStateDelegate.registerSchemaAliases("minecraft:campfire",new BlockProperties(Set.of(new SchemaProperty("extinguished",List.of("false","true")))));
     if (!bridge.toPnxProperty("minecraft:campfire","lit","true").equals(Map.entry("extinguished","false"))) throw new AssertionError("campfire lit inversion");
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:tall_seagrass",new BlockProperties(Set.of(new SchemaProperty("sea_grass_type",List.of("default","double_top","double_bot")))));
+    if (!bridge.toPnxProperty("minecraft:tall_seagrass","half","upper").equals(Map.entry("sea_grass_type","double_top"))) throw new AssertionError("tall seagrass top mapping");
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:oak_sign",new BlockProperties(Set.of(new SchemaProperty("ground_sign_direction",java.util.stream.IntStream.range(0,16).mapToObj(Integer::toString).toList()))));
+    if (!bridge.toPnxProperty("minecraft:oak_sign","rotation","15").equals(Map.entry("ground_sign_direction","15"))) throw new AssertionError("standing sign rotation mapping");
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:pale_moss_carpet",new BlockProperties(Set.of(new SchemaProperty("pale_moss_carpet_side_north",List.of("none","short","tall")),new SchemaProperty("upper_block_bit",List.of("false","true")))));
+    if (!bridge.toPnxProperty("minecraft:pale_moss_carpet","north","low").equals(Map.entry("pale_moss_carpet_side_north","short"))) throw new AssertionError("pale moss side mapping");
+    var caveVines=bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:cave_vines_plant[berries=true]"),Set.of(),Map.of());
+    if (!caveVines.identifier().equals("minecraft:cave_vines_body_with_berries")) throw new AssertionError("cave vines berry variant mapping");
+    var campfire=bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:campfire[lit=true,signal_fire=true]"),Set.of("extinguished"),Map.of("extinguished",Set.of("false","true")));
+    if (!campfire.properties().equals(Map.of("extinguished","false"))) throw new AssertionError("campfire signal-fire fallback");
     if (!bridge.toPnxProperty("minecraft:chest","facing","north").equals(Map.entry("minecraft:cardinal_direction","north"))) throw new AssertionError("chest facing");
     var chest=bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:chest[facing=east,type=single]"),Set.of("minecraft:cardinal_direction"),Map.of("minecraft:cardinal_direction",Set.of("east","west","north","south")));
     if (!chest.properties().equals(Map.of("minecraft:cardinal_direction","east"))) throw new AssertionError("single chest type omission");
@@ -200,6 +285,8 @@ final class PNXDelegateContractTest {
     if (!mushroom.properties().isEmpty()) throw new AssertionError("default mushroom face flags omission");
     try { bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:brown_mushroom_block[down=true]"),Set.of("huge_mushroom_bits"),Map.of("huge_mushroom_bits",java.util.stream.IntStream.rangeClosed(0,15).mapToObj(Integer::toString).collect(java.util.stream.Collectors.toSet()))); throw new AssertionError("non-default mushroom face must not be discarded"); }
     catch (IllegalArgumentException expected) { }
+    var snowyGrass=bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:grass_block[snowy=true]"),Set.of(),Map.of());
+    if (!snowyGrass.properties().isEmpty()) throw new AssertionError("snowy grass marker translation");
     try { bridge.translate(org.powernukkitx.terra.crosschunk.state.CanonicalBlockState.parse("minecraft:chest[facing=east,type=left]"),Set.of("minecraft:cardinal_direction"),Map.of("minecraft:cardinal_direction",Set.of("east","west","north","south"))); throw new AssertionError("double chest type must not be discarded"); }
     catch (IllegalArgumentException expected) { }
     AxisProperty axis=new AxisProperty(); BlockProperties props=new BlockProperties(Set.of(axis));
@@ -211,10 +298,15 @@ final class PNXDelegateContractTest {
     if(dry.waterlogged()||dry.get(water)||wet.matches(dry))throw new AssertionError("explicit dry state was lost");
     TerraProperty terraAxis=new TerraProperty("axis",String.class,List.of("x","y","z"));
     if(!((PNXBlockStateDelegate.Waterlogged)wet.set(terraAxis,"x")).waterlogged())throw new AssertionError("water intent lost on property update");
+    var layerReadWet=(PNXBlockStateDelegate.Waterlogged)PNXBlockStateDelegate.fromLayers(new State("minecraft:oak_leaves","y",axis),new State("minecraft:flowing_water","y",axis));
+    if(!layerReadWet.waterlogged()||!layerReadWet.get(water)||!layerReadWet.waterState().getIdentifier().equals("minecraft:flowing_water"))throw new AssertionError("water layer readback lost wet state or exact fluid state");
+    var layerReadDry=(PNXBlockStateDelegate.Waterlogged)PNXBlockStateDelegate.fromLayers(new State("minecraft:oak_leaves","y",axis),new State("minecraft:air","y",axis));
+    if(layerReadDry.waterlogged()||layerReadDry.get(water))throw new AssertionError("water layer readback lost dry state");
+    if(PNXBlockStateDelegate.fromLayers(new State("minecraft:oak_log","y",axis),new State("minecraft:water","y",axis)) instanceof PNXBlockStateDelegate.Waterlogged)throw new AssertionError("non-waterloggable block was wrapped");
     if(!state.has(terraAxis)||!"y".equals(state.get(terraAxis)))throw new AssertionError("exact property mapping failed");
     PNXBlockStateDelegate changed=(PNXBlockStateDelegate)state.set(terraAxis,"x");
     if(!"x".equals(changed.get(terraAxis)))throw new AssertionError("property set failed");
-    if(!"minecraft:oak_log[axis=x]".equals(changed.getAsString(true)))throw new AssertionError("serialized property string failed");
+    if(!"minecraft:oak_log[axis=x]".equals(changed.getAsString(true)))throw new AssertionError("serialized property string failed: "+changed.getAsString(true));
     TerraProperty incompatible=new TerraProperty("axis",String.class,List.of("north","south"));
     if(changed.has(incompatible))throw new AssertionError("incompatible value schema was accepted");
     Chunk chunk=new Chunk(); chunk.state=new State("y",axis);

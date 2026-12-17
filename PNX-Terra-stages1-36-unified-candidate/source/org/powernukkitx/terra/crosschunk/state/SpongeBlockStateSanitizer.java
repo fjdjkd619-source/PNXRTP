@@ -10,6 +10,11 @@ public final class SpongeBlockStateSanitizer {
     private SpongeBlockStateSanitizer() { }
 
     public static String stripBlockEntityNbt(String state) {
+        return splitBlockEntityNbt(state)[0];
+    }
+
+    /** Returns the block-state key and its optional inline SNBT payload without discarding either. */
+    public static String[] splitBlockEntityNbt(String state) {
         if (state == null || state.isBlank()) {
             throw new IllegalArgumentException("Sponge block state is required");
         }
@@ -44,6 +49,11 @@ public final class SpongeBlockStateSanitizer {
         if (depth != 0 || quote != 0) {
             throw new IllegalArgumentException("Unterminated Sponge block-entity payload: " + state);
         }
-        return result.toString().trim();
+        String normalized = result.toString().trim();
+        int payloadStart = state.indexOf('{');
+        if (payloadStart < 0) return new String[]{normalized, null};
+        String raw = state.substring(payloadStart).trim();
+        if (!raw.endsWith("}")) throw new IllegalArgumentException("Trailing data after Sponge block-entity payload: " + state);
+        return new String[]{normalized, raw};
     }
 }

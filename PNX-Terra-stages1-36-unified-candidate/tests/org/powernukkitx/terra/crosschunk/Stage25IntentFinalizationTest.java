@@ -42,13 +42,15 @@ public final class Stage25IntentFinalizationTest {
                     "finalization waits asynchronously for PNX-owned intent execution");
             levelTasks.remove(0).run();
             var prepared=prepareFuture.join();
-            check(supported.blocks==1&&supported.entities==1&&supported.physics==1,"all intent classes reach adapter before save");
-            check(supported.saved&&supported.confirmed==1,
-                    "BlockEntity batch is durably saved and rollback window closed on the Level scheduler before its heartbeat returns");
-            // Crash window: BlockEntity data reached durable chunk storage, but the
-            // separate WAL applied-digest acknowledgement has not yet been appended.
-            check(supported.persistedBlockEntities.size()==1,
-                    "BlockEntity intent reached durable chunk storage before simulated crash");
+            check(supported.blocks==1&&supported.entities==1&&supported.physics==0,
+                    "blocks and BlockEntities stage before PNX marks generation complete");
+            check(!supported.saved&&supported.confirmed==0,
+                    "staged BlockEntities remain rollbackable until the post-completion save");
+            splitCoordinator.persist(prepared,()->supported);
+            check(supported.saved&&supported.confirmed==1&&supported.physics==1,
+                    "complete target is saved before physics dispatch and applied acknowledgement");
+            check(journal.isChunkApplied("world",target,prepared.digest()),
+                    "post-completion save precedes the WAL acknowledgement");
             FakeChunk reopened = FakeChunk.reopened(supported);
             var replayFuture = splitCoordinator.prepare(target,CompletableFuture.completedFuture(null),()->reopened);
             check(!replayFuture.isDone()&&levelTasks.size()==1,
@@ -59,13 +61,10 @@ public final class Stage25IntentFinalizationTest {
                     "recovery recognizes the persisted intent hash instead of registering a duplicate BlockEntity");
             splitCoordinator.persist(replayPrepared,()->reopened);
             check(journal.isChunkApplied("world",target,replayPrepared.digest()),
-                    "BlockEntity replay publishes acknowledgement only after the durable retry save");
+                    "reopened BlockEntity data retains its applied acknowledgement");
             check(reopened.persistedBlockEntities.size()==1,
                     "recovery leaves exactly one persisted BlockEntity at the target position");
-            splitCoordinator.persist(prepared,()->supported);
             check(supported.saved,"chunk persisted after complete intent application");
-            check(journal.isChunkApplied("world",target,prepared.digest()),"acknowledgement follows durable save");
-            check(supported.saved, "save completed before acknowledgement is visible");
             ChunkPos failureTarget = new ChunkPos(1,0);
             PlacementKey failureKey = new PlacementKey("world",1,failureTarget,"feature-failure","structure",16,64,0,0,1);
             journal.appendPlacement(new PlacementRecord(failureKey,List.of(new BlockWrite(16,64,0,0,new byte[]{3}))));
@@ -77,18 +76,30 @@ public final class Stage25IntentFinalizationTest {
             try { failureCoordinator.persist(failedPrepared,()->saveFailure); } catch (java.io.IOException expected) { saveRejected=true; }
             check(saveRejected, "durable save failure propagates");
             check(!journal.isChunkApplied("world",failureTarget,failedPrepared.digest()), "failed durable save cannot publish digest acknowledgement");
+            saveFailure.failSave = false;
+            failureCoordinator.persist(failedPrepared,()->saveFailure);
+            check(journal.isChunkApplied("world",failureTarget,failedPrepared.digest()),
+                    "retained prepared target can retry and acknowledge after the chunk save succeeds");
             ChunkPos beFailureTarget = new ChunkPos(2,0);
             PlacementKey beFailureKey = new PlacementKey("world",1,beFailureTarget,"feature-be-failure","structure",32,64,0,0,1);
             journal.appendPlacement(new PlacementRecord(beFailureKey,List.of(new BlockWrite(32,64,0,0,new byte[]{4})),
                     List.of(new BlockEntityIntent(33,64,1,"Chest",new byte[]{5})),List.of()));
             FakeChunk beSaveFailure = new FakeChunk(true,2,0);
             beSaveFailure.failSave = true;
-            boolean bePrepareRejected=false;
-            try { new ChunkFinalizationCoordinator<FakeChunk>("world",journal,Runnable::run)
-                    .prepare(beFailureTarget,CompletableFuture.completedFuture(null),()->beSaveFailure).join(); }
-            catch (CompletionException expected) { bePrepareRejected=true; }
-            check(bePrepareRejected&&beSaveFailure.rollbackCount==1&&beSaveFailure.entities==0,
-                    "failed early durable save rolls back newly registered BlockEntities before scheduler task completes");
+            ChunkFinalizationCoordinator<FakeChunk> beFailureCoordinator =
+                    new ChunkFinalizationCoordinator<>("world",journal,Runnable::run);
+            var bePrepared = beFailureCoordinator.prepare(beFailureTarget,
+                    CompletableFuture.completedFuture(null),()->beSaveFailure).join();
+            boolean beSaveRejected=false;
+            try { beFailureCoordinator.persist(bePrepared,()->beSaveFailure); }
+            catch (java.io.IOException expected) { beSaveRejected=true; }
+            check(beSaveRejected&&beSaveFailure.rollbackCount==0&&beSaveFailure.entities==1,
+                    "failed post-completion save withholds the acknowledgement and retains staged BlockEntities for retry");
+            beSaveFailure.failSave = false;
+            beFailureCoordinator.persist(bePrepared,()->beSaveFailure);
+            check(journal.isChunkApplied("world",beFailureTarget,bePrepared.digest())
+                            && beSaveFailure.persistedBlockEntities.size()==1,
+                    "BlockEntity retry durably saves one payload before acknowledging the target");
         }
         System.out.println("Stage25IntentFinalizationTest: PASS");
     }
@@ -103,7 +114,7 @@ public final class Stage25IntentFinalizationTest {
             reopened.saved=true;
             return reopened;
         }
-        public ChunkPos position(){return new ChunkPos(chunkX,chunkZ);} public boolean isLoaded(){return true;}
+        public ChunkPos position(){return new ChunkPos(chunkX,chunkZ);} public boolean isGenerationComplete(){return true;} public boolean isLoaded(){return true;}
         public boolean isGenerated(){return true;} public boolean isInitiated(){return true;}
         public void applyProjection(NavigableMap<PlacementProjection.Position,PlacementProjection.Winner> p){blocks=p.size();}
         public void applyBlockEntityIntents(NavigableMap<PlacementProjection.Position,PlacementProjection.EntityWinner> p){
@@ -133,4 +144,5 @@ public final class Stage25IntentFinalizationTest {
         }
     }
     private static void check(boolean value,String message){if(!value)throw new AssertionError(message);}
+
 }

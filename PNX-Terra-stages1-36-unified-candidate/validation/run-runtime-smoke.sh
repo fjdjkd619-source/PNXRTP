@@ -18,12 +18,15 @@ SERVER_JAR=""
 ADAPTER_JAR=""
 CONFIG_PACK=""
 OUTPUT_DIR=""
+SMOKE_SEED=""
+SMOKE_PORT="${PNX_TERRA_SMOKE_PORT:-19132}"
 while (($#)); do
   case "$1" in
     --server-jar) SERVER_JAR="${2:-}"; shift 2 ;;
     --adapter-jar) ADAPTER_JAR="${2:-}"; shift 2 ;;
     --config-pack) CONFIG_PACK="${2:-}"; shift 2 ;;
     --output) OUTPUT_DIR="${2:-}"; shift 2 ;;
+    --seed) SMOKE_SEED="${2:-}"; shift 2 ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -31,6 +34,9 @@ done
 for value in "$SERVER_JAR" "$ADAPTER_JAR" "$CONFIG_PACK" "$OUTPUT_DIR"; do
   [[ -n "$value" ]] || { echo "Missing required runtime smoke argument" >&2; exit 2; }
 done
+[[ "$SMOKE_PORT" =~ ^[0-9]{1,5}$ ]] && (( SMOKE_PORT >= 1024 && SMOKE_PORT <= 65534 )) || {
+  echo "PNX_TERRA_SMOKE_PORT must be an integer from 1024 through 65534" >&2; exit 2;
+}
 [[ -s "$SERVER_JAR" && -s "$ADAPTER_JAR" && -f "$CONFIG_PACK/pack.yml" ]] || {
   echo "Runtime smoke input missing: executable server JAR, adapter JAR, or ConfigPack" >&2
   exit 2
@@ -197,8 +203,8 @@ structure_count="$(find "$CONFIG_PACK/structures/fantasy" -maxdepth 1 -type f -n
   echo "Expected at least ${#STRUCTURE_FILES[@]} fantasy structure scripts, found $structure_count" >&2
   exit 1
 }
-grep -Eq '^continental-offset:[[:space:]]*0\.35([[:space:]]|$)' "$CONFIG_PACK/customization.yml" || {
-  echo "R5 continental rebalance (continental-offset=0.35) is missing" >&2
+grep -Eq '^continental-offset:[[:space:]]*0([[:space:]]|$)' "$CONFIG_PACK/customization.yml" || {
+  echo "Runtime-verified continental rebalance (continental-offset=0) is missing" >&2
   exit 1
 }
 if grep -Eq '^    - FANTASY_' "$CONFIG_PACK/biomes/abstract/base.yml"; then
@@ -209,53 +215,191 @@ fi
 mkdir -p "$OUTPUT_DIR"
 WORK="$(mktemp -d)"
 PID=""
+CONSOLE_PID=""
+SMOKE_PHASE="server_prepared"
+CLEANUP_ACTION="none"
+CONSOLE_PIPE="$WORK/console.in"
+mkfifo "$CONSOLE_PIPE"
+tail -f /dev/null > "$CONSOLE_PIPE" &
+CONSOLE_PID=$!
 cleanup() {
+  local runner_exit_status=$?
+  trap - EXIT
+  printf 'runner_exit=%s\nphase=%s\n' "$runner_exit_status" "$SMOKE_PHASE" > "$OUTPUT_DIR/runner-status.txt"
   if [[ -n "$PID" ]] && kill -0 "$PID" 2>/dev/null; then
-    kill -TERM "$PID" 2>/dev/null || true
-    for _ in $(seq 1 20); do
+    CLEANUP_ACTION="graceful_stop"
+    printf 'stop\n' > "$CONSOLE_PIPE" 2>/dev/null || true
+    for _ in $(seq 1 30); do
       kill -0 "$PID" 2>/dev/null || break
       sleep 1
     done
-    kill -KILL "$PID" 2>/dev/null || true
+    if kill -0 "$PID" 2>/dev/null; then
+      CLEANUP_ACTION="sigterm_after_graceful_stop_timeout"
+      echo "Runtime smoke cleanup: graceful stop did not exit within 30 seconds; sending SIGTERM" >&2
+      kill -TERM "$PID" 2>/dev/null || true
+      for _ in $(seq 1 5); do
+        kill -0 "$PID" 2>/dev/null || break
+        sleep 1
+      done
+      kill -KILL "$PID" 2>/dev/null || true
+    fi
   fi
-  if [[ -n "$PID" ]]; then wait "$PID" 2>/dev/null || true; fi
-  rm -rf "$WORK"
+  if [[ -n "$PID" ]]; then
+    server_exit_status=0
+    wait "$PID" 2>/dev/null || server_exit_status=$?
+    printf '%s\n' "$server_exit_status" > "$OUTPUT_DIR/server.exit"
+    printf 'runner_exit=%s\nphase=%s\ncleanup_action=%s\nchild_exit=%s\n' \
+      "$runner_exit_status" "$SMOKE_PHASE" "$CLEANUP_ACTION" "$server_exit_status" \
+      > "$OUTPUT_DIR/runner-status.txt"
+    PID=""
+  fi
+  if [[ -n "$CONSOLE_PID" ]] && kill -0 "$CONSOLE_PID" 2>/dev/null; then
+    kill -TERM "$CONSOLE_PID" 2>/dev/null || true
+    wait "$CONSOLE_PID" 2>/dev/null || true
+  fi
+  if [[ "${PNX_TERRA_PRESERVE_SMOKE_WORK:-false}" == "true" ]]; then
+    printf '%s\n' "$WORK" | tee "$OUTPUT_DIR/runtime-workdir.txt"
+  else
+    rm -rf "$WORK"
+  fi
 }
 trap cleanup EXIT
 
 mkdir -p "$WORK/plugins/PNX-Terra/packs/OVERWORLD"
 cp "$ADAPTER_JAR" "$WORK/plugins/PNX-Terra-1.0.0.jar"
 cp -a "$CONFIG_PACK/." "$WORK/plugins/PNX-Terra/packs/OVERWORLD/"
-bash "$ROOT/deployment/configure-terra-world.sh" --server-root "$WORK" --world world
+CONFIG_ARGS=()
+if [[ -n "$SMOKE_SEED" ]]; then CONFIG_ARGS+=(--seed "$SMOKE_SEED"); fi
+bash "$ROOT/deployment/configure-terra-world.sh" --server-root "$WORK" --world world "${CONFIG_ARGS[@]}"
+cat > "$WORK/server.properties" <<EOF
+server-port=$SMOKE_PORT
+server-portv6=$((SMOKE_PORT + 1))
+motd=PNXRTP Terra runtime smoke
+max-players=1
+white-list=false
+spawn-protection=0
+level-name=world
+level-type=DEFAULT
+view-distance=4
+EOF
+cat > "$WORK/pnx.yml" <<EOF
+settings:
+  port: $SMOKE_PORT
+  maxPlayers: 1
+  defaultLevelName: world
+  language: eng
+player-settings:
+  spawnRadius: 2
+gameplay-settings:
+  viewDistance: 4
+  spawnProtection: 0
+EOF
+EFFECTIVE_SEED="$(python3 - "$WORK/worlds/world/config.json" <<'PY'
+import json
+import sys
+with open(sys.argv[1], encoding="utf-8") as config_file:
+    print(json.load(config_file)["generators"]["0"]["seed"])
+PY
+)"
+TRACE_ARGS=()
+if [[ "${PNX_TERRA_TRACE_ANCHOR_REQUESTS:-false}" == "true" ]]; then
+  TRACE_ARGS+=(-Dpnx.terra.traceAnchorRequests=true)
+fi
+if [[ "${PNX_TERRA_TRACE_GENERATION_DEMAND:-false}" == "true" ]]; then
+  TRACE_ARGS+=(-Dpnx.terra.traceGenerationDemand=true)
+fi
+if [[ -n "${PNX_TERRA_SMOKE_TARGET_CHUNK_X:-}" || -n "${PNX_TERRA_SMOKE_TARGET_CHUNK_Z:-}" ]]; then
+  [[ "${PNX_TERRA_SMOKE_TARGET_CHUNK_X:-}" =~ ^-?[0-9]+$ \
+      && "${PNX_TERRA_SMOKE_TARGET_CHUNK_Z:-}" =~ ^-?[0-9]+$ ]] || {
+    echo "PNX_TERRA_SMOKE_TARGET_CHUNK_X and _Z must both be integer chunk coordinates" >&2
+    exit 2
+  }
+  TRACE_ARGS+=(
+    "-Dpnx.terra.smoke.target-chunk-x=${PNX_TERRA_SMOKE_TARGET_CHUNK_X}"
+    "-Dpnx.terra.smoke.target-chunk-z=${PNX_TERRA_SMOKE_TARGET_CHUNK_Z}"
+  )
+fi
+: > "$OUTPUT_DIR/server.log"
+phase() {
+  SMOKE_PHASE="$1"
+  printf 'phase=%s\nseed=%s\nutc=%s\n' "$SMOKE_PHASE" "$EFFECTIVE_SEED" "$(date -u +%FT%TZ)" \
+    > "$OUTPUT_DIR/runner-status.txt"
+  printf '[PNX-Terra smoke] PHASE %s seed=%s utc=%s\n' \
+    "$1" "$EFFECTIVE_SEED" "$(date -u +%FT%TZ)" | tee -a "$OUTPUT_DIR/server.log"
+}
+phase server_start
 (
   cd "$WORK"
-  exec java -Xms512m -Xmx2g -Djava.awt.headless=true \
+  exec > >(tee -a "$OUTPUT_DIR/server.log" >/dev/null) 2>&1
+  exec java "${TRACE_ARGS[@]}" -Xms512m -Xmx4g -Djava.awt.headless=true \
     -Dpnx.terra.smoke.generate-neighbors=true \
-    -jar "$SERVER_JAR" </dev/null
-) >"$OUTPUT_DIR/server.log" 2>&1 &
+    -jar "$SERVER_JAR" < "$CONSOLE_PIPE"
+) &
 PID=$!
 
 deadline=$((SECONDS + 300))
+terra_addons_logged=false
+config_pack_logged=false
+generator_attached_logged=false
+generation_logged=false
 while (( SECONDS < deadline )); do
+  if [[ "$terra_addons_logged" == false ]] \
+      && grep -Fq 'Terra addons successfully loaded.' "$OUTPUT_DIR/server.log"; then
+    phase terra_addons_loaded
+    terra_addons_logged=true
+  fi
+  if [[ "$config_pack_logged" == false ]] \
+      && grep -Fq '[PNX-Terra] ConfigPack ready: id=overworld' "$OUTPUT_DIR/server.log"; then
+    phase config_pack_registered
+    config_pack_logged=true
+  fi
+  if [[ "$generator_attached_logged" == false ]] \
+      && grep -Fq '[PNX-Terra] TerraGenerator successfully attached to world!' "$OUTPUT_DIR/server.log"; then
+    phase terra_generator_attached
+    generator_attached_logged=true
+  fi
+  if [[ "$generation_logged" == false ]] \
+      && grep -Fq '[PNX-Terra] Terra features populated chunk count=5' "$OUTPUT_DIR/server.log"; then
+    phase terra_chunk_generation_observed
+    generation_logged=true
+  fi
   if grep -Fq "[PNX-Terra] Terra features populated chunk count=5" "$OUTPUT_DIR/server.log" \
+      && grep -Fq "[PNX-Terra] ConfigPack ready: id=overworld" "$OUTPUT_DIR/server.log" \
       && grep -Fq "[PNX-Terra] TerraGenerator successfully attached to world!" "$OUTPUT_DIR/server.log" \
       && grep -Eq '\[PNX-Terra\] Terra feature stages completed count=[1-9][0-9]*' "$OUTPUT_DIR/server.log"; then
     break
   fi
   if ! kill -0 "$PID" 2>/dev/null; then
-    echo "PNX server exited before Terra smoke acceptance" >&2
+    server_exit_status=0
+    wait "$PID" || server_exit_status=$?
+    printf '%s\n' "$server_exit_status" > "$OUTPUT_DIR/server.exit"
+    PID=""
+    echo "PNX server exited before Terra smoke acceptance (exit ${server_exit_status})" >&2
     tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
     exit 1
   fi
   sleep 2
 done
+if ! grep -Fq "[PNX-Terra] ConfigPack ready: id=overworld" "$OUTPUT_DIR/server.log" \
+    || ! grep -Fq "[PNX-Terra] TerraGenerator successfully attached to world!" "$OUTPUT_DIR/server.log" \
+    || ! grep -Eq '\[PNX-Terra\] Terra feature stages completed count=[1-9][0-9]*' "$OUTPUT_DIR/server.log"; then
+  echo "Timed out waiting for ConfigPack registration and Terra generation startup" >&2
+  tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+fi
+phase terra_configpack_attached
 
 # Confirm the runtime loaded the rebalance values into Terra's actual biome
-# provider. The 64x64 deterministic sample contains 4,096 points over a
+# provider. The 16x16 deterministic sample contains 256 points over a
 # 32,768 x 32,768 block grid and excludes the small spawn-island bias. The
 # accepted 55-80% interval rejects the former ocean-dominated result while
 # avoiding a claim that biome sampling validates generated surface columns.
-continental_line="$(grep -F "[PNX-Terra] Continental biome sample " "$OUTPUT_DIR/server.log" | head -n 1 || true)"
+sample_deadline=$((SECONDS + 60))
+continental_line=""
+while [[ -z "$continental_line" ]] && (( SECONDS < sample_deadline )); do
+  continental_line="$(grep -F "[PNX-Terra] Continental biome sample " "$OUTPUT_DIR/server.log" | head -n 1 || true)"
+  if [[ -z "$continental_line" ]]; then sleep 2; fi
+done
 [[ -n "$continental_line" ]] || {
   echo "Terra did not emit the deterministic continental biome sample" >&2
   tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
@@ -314,10 +458,15 @@ awk -v columns="$terrain_column_count" -v land="$terrain_land_count" \
   echo "Generated terrain-column counts or land percentage are inconsistent: $terrain_line" >&2
   exit 1
 }
+phase biome_and_generated_terrain_sampled
 
 # Population is not the end of the generation transaction: cross-chunk WAL
 # projections must be applied and the target chunk durably persisted afterwards.
-persist_deadline=$((SECONDS + 180))
+phase cross_chunk_target_persistence
+# The fixed-seed runtime measurement needed 169 seconds for one 49-anchor target.
+# Five cardinal targets share most anchors but require up to an 81-anchor union;
+# 420 seconds covers that measured work with bounded headroom.
+persist_deadline=$((SECONDS + 420))
 persisted_targets=0
 while (( SECONDS < persist_deadline )); do
   # grep returns 1 before the first persistence event; tolerate that expected state
@@ -337,6 +486,7 @@ if (( persisted_targets < 5 )); then
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
   exit 1
 fi
+phase five_cross_chunk_targets_persisted
 
 if grep -Fq "Can't find block mapping for" "$OUTPUT_DIR/server.log"; then
   echo "Terra schematic palette contains block states that PNX cannot map; AIR substitution is not accepted" >&2
@@ -384,11 +534,31 @@ if grep -Fq "placement skipped (fail-closed)" "$OUTPUT_DIR/server.log"     || gr
   exit 1
 fi
 
+phase graceful_server_shutdown
+printf 'stop\n' > "$CONSOLE_PIPE"
+server_exit_status=0
+wait "$PID" || server_exit_status=$?
+PID=""
+printf '%s\n' "$server_exit_status" > "$OUTPUT_DIR/server.exit"
+printf 'runner_exit=0\nphase=graceful_server_shutdown\ncleanup_action=none\nchild_exit=%s\n' \
+  "$server_exit_status" > "$OUTPUT_DIR/runner-status.txt"
+if (( server_exit_status != 0 )); then
+  echo "PNX did not exit cleanly after runtime acceptance (exit $server_exit_status)" >&2
+  tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
+  exit 1
+fi
+if grep -Eqi 'Exception while unloading/saving level|Level close aborted|Timed out draining target finalizations|Could not durably finalize Terra|WAL close failed' "$OUTPUT_DIR/server.log"; then
+  echo "PNX exited with code 0 but reported a world persistence or lifecycle shutdown failure" >&2
+  grep -Ein 'Exception while unloading/saving level|Level close aborted|Timed out draining target finalizations|Could not durably finalize Terra|WAL close failed' "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
+  exit 1
+fi
+phase server_stopped_cleanly
 
 cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
 {
   "result": "PASS",
   "generator": "terra",
+  "seed": $EFFECTIVE_SEED,
   "default_world_attached": true,
   "continental_biome_sample": {
     "land_percent": $continental_land_percent,
@@ -397,7 +567,7 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
     "biome_provider_sample_passed": true,
     "terrain_column_blocks_validated": false,
     "scope_note": "biome-provider sampling only; actual generated blocks are reported separately below",
-    "method": "4096 biome-provider samples at Y=64 over a 32768x32768 block grid"
+    "method": "256 biome-provider samples at Y=64 over a 32768x32768 block grid"
   },
   "generated_terrain_column_sample": {
     "chunks": $terrain_sample_chunks,

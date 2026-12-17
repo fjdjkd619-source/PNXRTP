@@ -40,6 +40,8 @@ import org.powernukkitx.terra.crosschunk.journal.PlacementKey;
 import org.powernukkitx.terra.crosschunk.journal.PhysicsIntent;
 import org.powernukkitx.terra.crosschunk.journal.pnx.PnxPlacementCommitter;
 import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec;
+import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockEntityNbtCodec;
+import org.powernukkitx.terra.crosschunk.state.SpongeSnbtParser;
 import org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler;
 import org.powernukkitx.terra.crosschunk.water.WaterLayerPolicy;
 
@@ -51,7 +53,7 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
 @lombok.extern.slf4j.Slf4j
-public class PNXServerWorld implements ServerWorld {
+public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
 
     private final AtomicLong unavailableTerrainReads = new AtomicLong();
 
@@ -101,19 +103,23 @@ public class PNXServerWorld implements ServerWorld {
     }
 
     /** Begin a root feature placement. Structures without a static or runtime-bounded profile are rejected before staging. */
+    @Override
     public PlacementGuardHost.PlacementScope beginPlacement(String featureId, String structureId,
                                                              Vector3Int origin, Rotation rotation) {
         if (activePlacement != null) {
             throw new IllegalStateException("A root Terra placement is already active on this world adapter");
         }
+        if ("blank".equals(structureId)) {
+            return PlacementGuardHost.PlacementScope.rejected();
+        }
         ScriptBoundsProfile profile;
         try {
-            if (OrigenBoundsCatalog.find(structureId).isEmpty()) {
+            profile = OrigenBoundsCatalog.resolveRuntimeProfile(featureId, structureId);
+            if (profile == OrigenBoundsCatalog.boundedFallbackProfile()) {
                 publishUnsupported(featureId, structureId, origin,
                         "No audited bounds profile in world " + worldKey + "; placement skipped (fail-closed)");
                 return PlacementGuardHost.PlacementScope.rejected();
             }
-            profile = OrigenBoundsCatalog.requireProfile(structureId);
         } catch (IllegalArgumentException invalidId) {
             publishUnsupported(featureId, structureId, origin,
                     "Structure has no usable identifier in world " + worldKey + "; placement skipped");
@@ -175,6 +181,7 @@ public class PNXServerWorld implements ServerWorld {
     }
 
     /** Nested TerraScript structures are savepoints under the same root guard and envelope. */
+    @Override
     public PlacementGuardHost.PlacementScope beginNestedPlacement(String structureId) {
         PlacementTransaction parent = requirePlacement();
         if (structureId == null || !parent.guard.profile().allowsNestedStructure(structureId)) {
@@ -224,6 +231,9 @@ public class PNXServerWorld implements ServerWorld {
                     }
                     finish();
                     return true;
+                }
+                if (transaction.journalTicket != null) {
+                    captureDefaultBlockEntityIntents(transaction);
                 }
                 int anchorChunkX = transaction.originX >> 4;
                 int anchorChunkZ = transaction.originZ >> 4;
@@ -336,8 +346,10 @@ public class PNXServerWorld implements ServerWorld {
         tx.guard.beforeWrite(x, y, z);
         if (physics) tx.physics.add(new PhysicsIntent(x, y, z, true));
 
-        var wrapped = blockState instanceof PNXBlockStateDelegate.Waterlogged state ? state : null;
-        var innerBlockState = (wrapped != null ? wrapped.base() : (PNXBlockStateDelegate) blockState).innerBlockState();
+        PNXBlockEntityState blockEntityState = blockState instanceof PNXBlockEntityState state ? state : null;
+        BlockState nativeState = blockEntityState == null ? blockState : blockEntityState.base();
+        var wrapped = nativeState instanceof PNXBlockStateDelegate.Waterlogged state ? state : null;
+        var innerBlockState = (wrapped != null ? wrapped.base() : (PNXBlockStateDelegate) nativeState).innerBlockState();
         Block old = readOldBlock(tx, x, y, z);
         String oldBaseId = old.getId();
         BlockVector3 stagedPosition = new BlockVector3(x, y, z);
@@ -368,23 +380,43 @@ public class PNXServerWorld implements ServerWorld {
         boolean waterlogged = WaterLayerPolicy.selectWaterlogged(
                 hasWaterloggedProperty ? explicitWaterlogged : null, supportsWaterlogging, previousFluid);
 
-        byte[] canonicalWaterState;
-        try {
-            var waterState = PNXProtoChunk.water;
-            if (oldLayerOneFluid) {
-                waterState = tx.staged.getBlockStateAt(x, y, z, 1);
-            } else if (oldBaseFluid) {
-                waterState = old.getBlockState();
+        byte[] canonicalWaterState = null;
+        if (intrinsicWaterPlant || waterlogged) {
+            try {
+                var waterState = PNXProtoChunk.water;
+                if (wrapped != null && wrapped.waterState() != null) {
+                    waterState = wrapped.waterState();
+                } else if (oldLayerOneFluid) {
+                    waterState = tx.staged.getBlockStateAt(x, y, z, 1);
+                } else if (oldBaseFluid) {
+                    waterState = old.getBlockState();
+                }
+                canonicalWaterState = PnxBlockStateCodec.encode(waterState);
+            } catch (IOException invalidWaterState) {
+                throw new IllegalStateException("Could not encode the canonical/preserved PNX water state", invalidWaterState);
             }
-            canonicalWaterState = PnxBlockStateCodec.encode(waterState);
-        } catch (IOException invalidWaterState) {
-            throw new IllegalStateException("Could not encode the canonical/preserved PNX water state", invalidWaterState);
         }
 
         WaterLayerPolicy.Result water = WaterLayerPolicy.resolve(identifier,
                 intrinsicWaterPlant, waterlogged, canonicalWaterState);
         boolean newStateIsLiquid = isWaterIdentifier(identifier);
         tx.staged.setBlockStateAt(x, y, z, innerBlockState);
+        if (blockEntityState != null) {
+            Block block = innerBlockState.toBlock();
+            if (!(block instanceof BlockEntityHolder<?> holder) || holder.getBlockEntityClass() == null
+                    || holder.getBlockEntityType() == null) {
+                throw new IllegalArgumentException("Inline Sponge NBT is attached to a block without a registered PNX BlockEntity: "
+                        + innerBlockState.getIdentifier());
+            }
+            try {
+                CompoundTag tag = SpongeSnbtParser.parseCompound(blockEntityState.snbt());
+                recordBlockEntityIntent(tx, PnxBlockEntityNbtCodec.toIntent(x, y, z,
+                        holder.getBlockEntityType(), tag));
+            } catch (IOException failure) {
+                throw new IllegalStateException("Could not stage inline Sponge BlockEntity NBT at "
+                        + x + "," + y + "," + z, failure);
+            }
+        }
         if (water.writeWaterLayer() && !newStateIsLiquid) {
             try {
                 tx.staged.setBlockStateAt(x, y, z, 1, PnxBlockStateCodec.decode(water.canonicalWaterState()));
@@ -476,7 +508,8 @@ public class PNXServerWorld implements ServerWorld {
                 }
                 return PNXAdapter.adapt(BlockAir.STATE);
             }
-            return PNXAdapter.adapt(level.getBlockIfCachedOrLoaded(x, y, z).getBlockState());
+            return PNXBlockStateDelegate.fromLayers(level.getBlockIfCachedOrLoaded(x, y, z).getBlockState(),
+                    level.getBlockStateAt(x, y, z, 1));
         }
         if (Thread.currentThread() != tx.owner) {
             throw new IllegalStateException("Placement accessed from another thread");
@@ -493,9 +526,12 @@ public class PNXServerWorld implements ServerWorld {
             return PNXAdapter.adapt(BlockAir.STATE);
         }
         tx.guard.beforeRead(x, y, z, true);
-        if (cachedIn != null) return PNXAdapter.adapt(cachedIn.staged.getCachedBlock(x, y, z).getBlockState());
-        if (inBatch) return PNXAdapter.adapt(level.getCachedBlock(x, y, z).getBlockState());
-        return PNXAdapter.adapt(level.getBlockIfCachedOrLoaded(x, y, z).getBlockState());
+        if (cachedIn != null) return PNXBlockStateDelegate.fromLayers(
+                cachedIn.staged.getCachedBlock(x, y, z).getBlockState(), cachedIn.staged.getBlockStateAt(x, y, z, 1));
+        if (inBatch) return PNXBlockStateDelegate.fromLayers(
+                level.getCachedBlock(x, y, z).getBlockState(), level.getBlockStateAt(x, y, z, 1));
+        return PNXBlockStateDelegate.fromLayers(level.getBlockIfCachedOrLoaded(x, y, z).getBlockState(),
+                level.getBlockStateAt(x, y, z, 1));
     }
 
     private PlacementTransaction findCached(PlacementTransaction from, BlockVector3 position) {
@@ -574,6 +610,30 @@ public class PNXServerWorld implements ServerWorld {
         transaction.blockEntities.removeIf(existing -> existing.x() == intent.x()
                 && existing.y() == intent.y() && existing.z() == intent.z());
         transaction.blockEntities.add(intent);
+    }
+
+    private static void captureDefaultBlockEntityIntents(PlacementTransaction transaction) {
+        for (Block block : transaction.staged.getBlocks()) {
+            if (block.layer != 0 || !(block instanceof BlockEntityHolder<?> holder)) continue;
+            if (block.getChunkX() == (transaction.originX >> 4)
+                    && block.getChunkZ() == (transaction.originZ >> 4)) continue;
+            Class<? extends org.powernukkitx.blockentity.BlockEntity> type = holder.getBlockEntityClass();
+            if (type == null || (!BlockEntitySign.class.isAssignableFrom(type)
+                    && !BlockEntityMobSpawner.class.isAssignableFrom(type)
+                    && !BlockEntityInventoryHolder.class.isAssignableFrom(type))) continue;
+            boolean alreadyStaged = transaction.blockEntities.stream().anyMatch(intent ->
+                    intent.x() == block.getFloorX() && intent.y() == block.getFloorY()
+                            && intent.z() == block.getFloorZ());
+            if (alreadyStaged) continue;
+            try {
+                recordBlockEntityIntent(transaction, org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockEntityNbtCodec
+                        .toIntent(block.getFloorX(), block.getFloorY(), block.getFloorZ(),
+                                holder.getBlockEntityType(), new CompoundTag()));
+            } catch (IOException failure) {
+                throw new IllegalStateException("Could not stage default BlockEntity for Terra block at "
+                        + block.getFloorX() + "," + block.getFloorY() + "," + block.getFloorZ(), failure);
+            }
+        }
     }
 
     @Override public ChunkGenerator getGenerator() { return generatorWrapper.getHandle(); }

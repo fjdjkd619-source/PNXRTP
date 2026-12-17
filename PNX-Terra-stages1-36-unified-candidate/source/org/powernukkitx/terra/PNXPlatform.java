@@ -67,6 +67,10 @@ public final class PNXPlatform extends AbstractPlatform {
     }
 
     private static PNXBiomeDelegate parseBiome(String identifier) {
+        int registeredId = Registries.BIOME.getBiomeId(identifier);
+        if (identifier.equals("minecraft:" + Registries.BIOME.getBiomeName(registeredId))) {
+            return PNXAdapter.adapt(registeredId);
+        }
         Integer id = MappingRegistries.BIOME.get().inverse().get(identifier);
         if (id == null) {
             throw new IllegalArgumentException("Terra biome has no exact PNX registry mapping: " + identifier);

@@ -10,9 +10,23 @@ import com.dfsek.terra.api.world.ServerWorld;
 import com.dfsek.terra.api.world.biome.generation.BiomeProvider;
 import com.dfsek.terra.api.world.chunk.generation.ChunkGenerator;
 import com.dfsek.terra.api.world.chunk.generation.ProtoWorld;
+import com.dfsek.terra.api.world.PlacementGuardHost;
+import com.dfsek.terra.api.util.Rotation;
+import com.dfsek.terra.api.util.vector.Vector3Int;
 
 @Slf4j
-public record PNXProtoWorld(ServerWorld serverWorld, int centerChunkX, int centerChunkZ) implements ProtoWorld {
+public record PNXProtoWorld(ServerWorld serverWorld, int centerChunkX, int centerChunkZ)
+        implements ProtoWorld, PlacementGuardHost {
+
+    @Override
+    public PlacementScope beginPlacement(String featureId, String structureId, Vector3Int origin, Rotation rotation) {
+        return ((PlacementGuardHost) serverWorld).beginPlacement(featureId, structureId, origin, rotation);
+    }
+
+    @Override
+    public PlacementScope beginNestedPlacement(String structureId) {
+        return ((PlacementGuardHost) serverWorld).beginNestedPlacement(structureId);
+    }
 
     @Override
     public int centerChunkX() {
@@ -49,7 +63,7 @@ public record PNXProtoWorld(ServerWorld serverWorld, int centerChunkX, int cente
 
     @Override
     public BlockEntity getBlockEntity(int i, int i1, int i2) {
-        return null;
+        return serverWorld.getBlockEntity(i, i1, i2);
     }
 
     @Override

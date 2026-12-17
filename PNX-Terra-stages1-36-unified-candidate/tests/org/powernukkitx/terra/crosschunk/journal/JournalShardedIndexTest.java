@@ -19,6 +19,7 @@ public final class JournalShardedIndexTest {
     }
 
     public static void run() throws Exception {
+        sizesShardHeapReservationToEncodedData();
         roundTripsAndUpdatesPartitionedEntries();
         removesAbandonedTemporaryFilesOnOpen();
         rejectsCorruptShardWithoutReturningPartialValues();
@@ -28,6 +29,20 @@ public final class JournalShardedIndexTest {
         reservesTemporaryReplacementBytesAgainstRootQuota();
         preflightBatchChecksSequentialSameShardReplacementPeak();
         serializesShardReadsAcrossIndexInstances();
+    }
+
+    private static void sizesShardHeapReservationToEncodedData() throws Exception {
+        long mib = 1024L * 1024L;
+        require(JournalShardGate.heapReservationBytes(0L) == mib,
+                "empty shard did not receive the minimum heap reservation");
+        require(JournalShardGate.heapReservationBytes(mib) == 4L * mib,
+                "small shard reservation was not proportional to encoded size");
+        require(JournalShardGate.heapReservationBytes(mib, 2L * mib) == 12L * mib,
+                "incoming shard bytes were omitted from the reservation");
+        require(JournalShardGate.heapReservationBytes(80L * mib) == 320L * mib,
+                "maximum shard reservation did not preserve the maximum expansion bound");
+        expectIOException(() -> JournalShardGate.heapReservationBytes(-1L));
+        expectIOException(() -> JournalShardGate.heapReservationBytes(Long.MAX_VALUE, 1L));
     }
 
     private static void roundTripsAndUpdatesPartitionedEntries() throws Exception {

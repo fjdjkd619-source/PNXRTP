@@ -10,7 +10,10 @@ import org.powernukkitx.level.generator.ChunkGenerationDependency;
 import org.powernukkitx.level.generator.ChunkGenerationState;
 import org.powernukkitx.level.generator.ChunkGenerationTask;
 import org.powernukkitx.level.generator.GenerateStage;
+import org.powernukkitx.level.generator.BiomedGenerator;
 import org.powernukkitx.level.generator.PopulatedGenerator;
+import org.powernukkitx.level.generator.biome.BiomePicker;
+import org.powernukkitx.level.generator.biome.result.BiomeResult;
 import org.powernukkitx.level.generator.populator.generic.PopulatorRuinedPortal;
 import org.powernukkitx.level.generator.populator.nether.BastionRemnantPopulator;
 import org.powernukkitx.level.generator.populator.nether.NetherFortressPopulator;
@@ -35,6 +38,7 @@ import com.dfsek.terra.api.world.chunk.generation.ChunkGenerator;
 import com.dfsek.terra.api.world.chunk.generation.util.GeneratorWrapper;
 import com.dfsek.terra.api.world.info.WorldProperties;
 import lombok.extern.slf4j.Slf4j;
+import org.powernukkitx.utils.random.NukkitRandom;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -43,13 +47,14 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Slf4j
-public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapper {
+public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapper, BiomedGenerator {
     private final BiomeProvider biomeProvider;
     private final ConfigPack configPack;
     private final WorldProperties worldProperties;
@@ -219,6 +224,11 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 || "minecraft:tall_seagrass".equals(identifier);
     }
 
+    private static int smokeTargetCoordinate(String property, int fallback) {
+        String value = System.getProperty(property);
+        return value == null ? fallback : Integer.parseInt(value);
+    }
+
     /**
      * Samples actual generated block columns in smoke mode. This is deliberately
      * separate from the broad biome-provider sample: the smoke chunks are near
@@ -264,8 +274,8 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     }
 
     private void logContinentalSample(long seed) {
-        final int gridSize = 64;
-        final int spacing = 512;
+        final int gridSize = 16;
+        final int spacing = 2048;
         final int origin = -(gridSize / 2) * spacing;
         int ocean = 0;
         int land = 0;
@@ -300,8 +310,16 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 log.info("[PNX-Terra] TerraGenerator successfully attached to world! world={} dimension={} seed={} pack={} firstChunk=({}, {})",
                         level.getName(), dimensionData.getDimensionId(), level.getSeed(), packName, chunkX, chunkZ);
             }
+            // Recover existing cross-chunk state before Terra generation retains many chunks in memory.
+            if ((boolean) options.getOrDefault("structures", true)) {
+                getJournalRuntime(context.getLevel());
+            }
             if (continentalSampleLogged.compareAndSet(false, true)) {
-                logContinentalSample(level.getSeed());
+                long seed = level.getSeed();
+                CompletableFuture.runAsync(() -> logContinentalSample(seed))
+                        .whenComplete((ignored, failure) -> {
+                            if (failure != null) log.warn("[PNX-Terra] Continental biome sample failed", failure);
+                        });
             }
             int generated = terrainChunkCount.incrementAndGet();
             if (generated <= 10) {
@@ -309,17 +327,31 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
             }
             if (Boolean.getBoolean("pnx.terra.smoke.generate-neighbors")
                     && smokeNeighborhoodRequested.compareAndSet(false, true)) {
-                for (int dx = -1; dx <= 1; dx++) {
-                    for (int dz = -1; dz <= 1; dz++) {
-                        if (dx != 0 || dz != 0) level.generateChunk(chunkX + dx, chunkZ + dz);
-                    }
-                }
+                int targetX = smokeTargetCoordinate("pnx.terra.smoke.target-chunk-x", chunkX);
+                int targetZ = smokeTargetCoordinate("pnx.terra.smoke.target-chunk-z", chunkZ);
+                CompletableFuture.runAsync(() -> {
+                    log.info("[PNX-Terra] Runtime smoke requesting target neighborhood center=({}, {})",
+                            targetX, targetZ);
+                    level.generateChunk(targetX, targetZ, true);
+                    level.generateChunk(targetX - 1, targetZ, true);
+                    level.generateChunk(targetX + 1, targetZ, true);
+                    level.generateChunk(targetX, targetZ - 1, true);
+                    level.generateChunk(targetX, targetZ + 1, true);
+                }).whenComplete((ignored, failure) -> {
+                    if (failure != null) log.error("[PNX-Terra] Runtime smoke neighbor generation failed", failure);
+                });
             }
             chunkGenerator.generateChunkData(new PNXProtoChunk(chunk),worldProperties,biomeProvider,chunkX,chunkZ);
             sampleGeneratedTerrainColumns(chunk);
             final int minHeight=level.getMinHeight(),maxHeight=level.getMaxHeight();
-            for(int x=0;x<16;x++)for(int y=minHeight;y<=maxHeight;y++)for(int z=0;z<16;z++)
-                chunk.setBiomeId(x,y,z,(Integer)biomeProvider.getBiome(chunkX*16+x,y,chunkZ*16+z,level.getSeed()).getPlatformBiome().getHandle());
+            for(int x=0;x<16;x++)for(int z=0;z<16;z++) {
+                final int localX=x, localZ=z;
+                biomeProvider.getColumn(chunkX*16+x,chunkZ*16+z,level.getSeed(),minHeight,maxHeight+1)
+                        .forRanges(1,(fromY,toY,biome) -> {
+                            int biomeId=(Integer)biome.getPlatformBiome().getHandle();
+                            for(int y=fromY;y<toY;y++)chunk.setBiomeId(localX,y,localZ,biomeId);
+                        });
+            }
         }
         @Override public String name(){return "terra_terrain";}
     }
@@ -343,7 +375,9 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         @Override public java.util.concurrent.CompletableFuture<Void> applyAsync(ChunkGenerateContext context) {
             ChunkPos target = new ChunkPos(context.getChunk().getX(), context.getChunk().getZ());
             log.info("[PNX-Terra] Cross-chunk apply waiting chunk={}", target);
-            return PnxCrossChunkFinalizer.applyTarget(getJournalRuntime(context.getLevel()), context.getLevel(), context.getChunk())
+            PnxGenerationJournalRuntime runtime = getJournalRuntime(context.getLevel());
+            return runtime.registerTarget(target, OrigenBoundsCatalog.maxHorizontalReach(), true)
+                    .thenCompose(ignored -> PnxCrossChunkFinalizer.applyTarget(runtime, context.getLevel(), context.getChunk()))
                     .whenComplete((ignored, failure) -> {
                         if (failure == null) log.info("[PNX-Terra] Cross-chunk apply ready chunk={}", target);
                         else log.error("[PNX-Terra] Cross-chunk apply failed chunk={}", target, failure);
@@ -352,15 +386,13 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         @Override public String name() { return "terra_cross_chunk_apply"; }
     }
 
-    /** Saves the fully lit target before acknowledging its projection digest in the WAL. */
+    /** Waits for PNX completion before durably saving the target and acknowledging its WAL digest. */
     class CrossChunkPersistStage extends GenerateStage {
         @Override public void apply(ChunkGenerateContext context) {
-            try {
-                log.info("[PNX-Terra] Cross-chunk persist entering chunk=({}, {})", context.getChunk().getX(), context.getChunk().getZ());
-                PnxCrossChunkFinalizer.persistTarget(getJournalRuntime(context.getLevel()), context.getLevel(), context.getChunk());
-            } catch (java.io.IOException failure) {
-                throw new IllegalStateException("Could not durably finalize Terra target chunk", failure);
-            }
+            log.info("[PNX-Terra] Cross-chunk persist waiting for COMPLETE chunk=({}, {})",
+                    context.getChunk().getX(), context.getChunk().getZ());
+            PnxCrossChunkFinalizer.persistTargetAfterGeneration(
+                    getJournalRuntime(context.getLevel()), context.getLevel(), context.getChunk());
         }
         @Override public String name() { return "terra_cross_chunk_persist"; }
     }
@@ -372,7 +404,8 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
             PnxGenerationJournalRuntime runtime=getJournalRuntime(context.getLevel());
             ChunkPos anchor=new ChunkPos(chunkX,chunkZ);
             // Source-anchor-only chunks do not recursively prefetch their own neighbours.
-            boolean dependencyPrefetch = runtime.consumeDependencyPrefetch(anchor);
+            boolean dependencyPrefetch = runtime.consumeDependencyPrefetch(anchor)
+                    && !context.getLevel().hasCompleteChunkGenerationDemand(chunkX, chunkZ);
             // A prior attempt may have durably completed population and then crashed before target
             // projection/save acknowledgement. Reuse its WAL; do not execute the feature graph twice.
             if (runtime.journal().isAnchorCompleted(runtime.worldKey(), anchor)) {
@@ -436,6 +469,19 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     public String getName(){return "terra";}
     @Override public ChunkGenerator getHandle(){return chunkGenerator;}
     public BiomeProvider getBiomeProvider(){return biomeProvider;}
+    @Override public BiomePicker<? extends BiomeResult> createBiomePicker(Level currentLevel) {
+        return new BiomePicker<>(new NukkitRandom(currentLevel.getSeed())) {
+            @Override public BiomeResult pick(int x, int y, int z) {
+                int biomeId = (Integer) biomeProvider.getBiome(x, y, z, currentLevel.getSeed())
+                        .getPlatformBiome().getHandle();
+                return new TerraBiomeResult(biomeId);
+            }
+        };
+    }
     public DimensionData getDimensionData(){return dimensionData;}
     public Level getLevel(){return level;}
+
+    private static final class TerraBiomeResult extends BiomeResult {
+        private TerraBiomeResult(int biomeId) { super(biomeId); }
+    }
 }

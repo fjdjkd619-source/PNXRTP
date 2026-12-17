@@ -71,12 +71,13 @@ final class JournalShardedIndex implements AutoCloseable {
 
     byte[] get(String family, String key) throws IOException {
         validateIdentity(family, key);
-        JournalShardGate.Lease shardLease = JournalShardGate.acquire();
+        Path path = shardPath(family, shardId(family, key));
+        JournalShardGate.Lease shardLease = JournalShardGate.acquire(path);
         try {
             lock.lock();
             try {
                 ensureOpen();
-                byte[] value = readShard(shardPath(family, shardId(family, key))).get(key);
+                byte[] value = readShard(path).get(key);
                 return value == null ? null : value.clone();
             } finally {
                 lock.unlock();
@@ -93,12 +94,13 @@ final class JournalShardedIndex implements AutoCloseable {
     boolean putIfAbsent(String family, String key, byte[] value) throws IOException {
         validateIdentity(family, key);
         validateValue(value);
-        JournalShardGate.Lease shardLease = JournalShardGate.acquire();
+        Path path = shardPath(family, shardId(family, key));
+        JournalShardGate.Lease shardLease = JournalShardGate.acquire(path,
+                Integer.BYTES * 2L + key.getBytes(StandardCharsets.UTF_8).length + (long) value.length);
         try {
             lock.lock();
             try {
                 ensureOpen();
-                Path path = shardPath(family, shardId(family, key));
                 TreeMap<String, byte[]> shard = readShard(path);
                 if (shard.containsKey(key)) return false;
                 shard.put(key, value.clone());
@@ -122,15 +124,23 @@ final class JournalShardedIndex implements AutoCloseable {
         if (mutations.isEmpty()) return;
 
         Map<Path, List<Mutation>> byShard = new HashMap<>();
+        Map<Path, Long> incomingBytesByShard = new HashMap<>();
         for (Mutation mutation : mutations) {
             Objects.requireNonNull(mutation, "mutation");
             validateIdentity(mutation.family, mutation.key);
             validateValue(mutation.value);
             Path path = shardPath(mutation.family, shardId(mutation.family, mutation.key));
             byShard.computeIfAbsent(path, ignored -> new ArrayList<>()).add(mutation);
+            long mutationBytes = Integer.BYTES * 2L
+                    + mutation.key.getBytes(StandardCharsets.UTF_8).length + (long) mutation.value.length;
+            try {
+                incomingBytesByShard.merge(path, mutationBytes, Math::addExact);
+            } catch (ArithmeticException overflow) {
+                throw new IOException("Journal shard batch size estimate overflow", overflow);
+            }
         }
 
-        JournalShardGate.Lease shardLease = JournalShardGate.acquire();
+        JournalShardGate.Lease shardLease = JournalShardGate.acquireForBatch(incomingBytesByShard);
         try {
             lock.lock();
             try {
@@ -192,17 +202,23 @@ final class JournalShardedIndex implements AutoCloseable {
             this.value = Objects.requireNonNull(value, "value").clone();
             this.onlyIfAbsent = onlyIfAbsent;
         }
+
+        String family() { return family; }
+        String key() { return key; }
+        byte[] value() { return value.clone(); }
+        boolean onlyIfAbsent() { return onlyIfAbsent; }
     }
 
     void put(String family, String key, byte[] value) throws IOException {
         validateIdentity(family, key);
         validateValue(value);
-        JournalShardGate.Lease shardLease = JournalShardGate.acquire();
+        Path path = shardPath(family, shardId(family, key));
+        JournalShardGate.Lease shardLease = JournalShardGate.acquire(path,
+                Integer.BYTES * 2L + key.getBytes(StandardCharsets.UTF_8).length + (long) value.length);
         try {
             lock.lock();
             try {
                 ensureOpen();
-                Path path = shardPath(family, shardId(family, key));
                 TreeMap<String, byte[]> shard = readShard(path);
                 shard.put(key, value.clone());
                 publishShard(path, shard);

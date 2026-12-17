@@ -6,6 +6,7 @@ import org.powernukkitx.block.property.type.BlockPropertyType;
 import org.powernukkitx.registry.Registries;
 import org.powernukkitx.terra.PNXAdapter;
 import org.powernukkitx.terra.delegate.PNXBlockStateDelegate;
+import org.powernukkitx.terra.delegate.PNXBlockEntityState;
 import org.powernukkitx.terra.delegate.PNXEntityType;
 import org.powernukkitx.terra.crosschunk.state.BlockStatePropertyBridge;
 import org.powernukkitx.terra.crosschunk.state.CanonicalBlockState;
@@ -34,7 +35,8 @@ public final class PNXWorldHandle implements WorldHandle {
         }
         String normalized = input.trim();
         if (!normalized.contains(":")) normalized = "minecraft:" + normalized;
-        normalized = SpongeBlockStateSanitizer.stripBlockEntityNbt(normalized);
+        String[] parts = SpongeBlockStateSanitizer.splitBlockEntityNbt(normalized);
+        normalized = parts[0];
 
         CanonicalBlockState terraState = CanonicalBlockState.parse(normalized);
         String mappedId = BLOCK_ALIASES.toPnxIdentifier(terraState.identifier());
@@ -83,11 +85,15 @@ public final class PNXWorldHandle implements WorldHandle {
             result = result.setPropertyValue(properties, propertyValue);
         }
         PNXBlockStateDelegate adapted = PNXAdapter.adapt(result);
-        if (waterlogged == null) return adapted;
-        if (result.toBlock().getWaterloggingLevel() <= 0) {
+        BlockState finalState = adapted;
+        if (waterlogged != null) {
+            if (result.toBlock().getWaterloggingLevel() <= 0) {
             throw new IllegalArgumentException("PNX block does not support waterlogging: " + registeredId);
+            }
+            finalState = new PNXBlockStateDelegate.Waterlogged(adapted, waterlogged);
         }
-        return new PNXBlockStateDelegate.Waterlogged(adapted, waterlogged);
+        if (parts[1] != null) finalState = new PNXBlockEntityState(finalState, parts[1]);
+        return finalState;
     }
 
     private static String canonicalValue(Object value) {

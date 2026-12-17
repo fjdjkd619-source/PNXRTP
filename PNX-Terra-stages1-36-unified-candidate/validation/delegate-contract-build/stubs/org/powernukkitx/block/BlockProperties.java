@@ -1,0 +1,1 @@
+package org.powernukkitx.block; import java.util.Set; import org.powernukkitx.block.property.type.BlockPropertyType; public class BlockProperties{private final Set<BlockPropertyType<?>> p;public BlockProperties(Set<BlockPropertyType<?>> p){this.p=p;}public Set<BlockPropertyType<?>> getPropertyTypeSet(){return p;}public BlockState getDefaultState(){return BlockAir.STATE;}}

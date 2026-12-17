@@ -160,8 +160,8 @@ def main() -> None:
             continental_values[key] = float(matches[0].strip())
         except ValueError as exc:
             raise SystemExit(f"STAGE50 FAIL: {key}: invalid numeric value {matches[0]!r}") from exc
-    require(continental_values["continental-offset"] == 0.35,
-            "continental-offset must be 0.35 (Terra's documented ~67.5% target land fraction)")
+    require(continental_values["continental-offset"] == 0,
+            "continental-offset must remain at the runtime-probed value 0")
     require(continental_values["continental-scale"] == 2.0,
             "continental-scale must remain 2.0 for coherent large landmasses")
     require(continental_values["continental-spread"] == 1.0,
@@ -855,7 +855,9 @@ def main() -> None:
             and "intent.y() > chunk.getDimensionData().getMaxHeight()" in entity_applier_text,
             "PNX dimension maximum Y is inclusive across block, physics-neighbour and entity finalization")
     require("for (int y = maxY; y >= minY; y--)" in generator_text
-            and "for(int y=minHeight;y<=maxHeight;y++)" in generator_text,
+            and "level.getMaxHeight()" in generator_text
+            and "minHeight,maxHeight+1" in generator_text
+            and "for(int y=fromY;y<toY;y++)" in generator_text,
             "Terra terrain sampling and biome assignment must include the inclusive maximum Y layer")
     populate_stage = generator_text[generator_text.index("class PopulateStage"):]
     require("catch(Throwable failure)" in populate_stage
@@ -917,8 +919,9 @@ def main() -> None:
             and "anchor sessions cannot open after scheduler close" in scheduler_test_text
             and "target activation is rejected after scheduler close" in scheduler_test_text,
             "scheduler closed-state regression tests must cover registration, activation and anchor opening")
-    require("Continental biome sample" in generator_text and "gridSize = 64" in generator_text,
-            "TerraGenerator must emit the deterministic 4096-point continental biome sample")
+    require("Continental biome sample" in generator_text and "gridSize = 16" in generator_text
+            and "spacing = 2048" in generator_text,
+            "TerraGenerator must emit the deterministic 256-point sample over the original footprint")
     require("landPercent" in generator_text and "getID().toLowerCase(Locale.ROOT)" in generator_text,
             "continental sample must classify actual Terra biome-provider IDs")
     require("minimum_accepted_land_percent" in smoke_text

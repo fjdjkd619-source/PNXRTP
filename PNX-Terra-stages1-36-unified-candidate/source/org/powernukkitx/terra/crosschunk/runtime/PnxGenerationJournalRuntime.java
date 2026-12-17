@@ -19,11 +19,16 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 
 /** Per-world journal runtime shared by concurrent PNX chunk-population workers. */
 public final class PnxGenerationJournalRuntime implements AutoCloseable {
+    private static final System.Logger LOGGER = System.getLogger(PnxGenerationJournalRuntime.class.getName());
+    private static final boolean TRACE_ANCHOR_REQUESTS = Boolean.getBoolean("pnx.terra.traceAnchorRequests");
+    private static final int MAX_ANCHOR_TRACE_LINES = 512;
+    private static final AtomicInteger ANCHOR_TRACE_LINES = new AtomicInteger();
     private final String worldKey;
     private final Level level;
     private final PlacementJournal journal;
@@ -31,7 +36,9 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     private final Set<ChunkPos> dependencyPrefetch = ConcurrentHashMap.newKeySet();
     private final ConcurrentHashMap<ChunkPos, ChunkFinalizationCoordinator.Prepared<?>> pendingFinalizations = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<ChunkPos, CompletableFuture<Void>> activeTargetFinalizations = new ConcurrentHashMap<>();
+    private final Set<ChunkPos> scheduledTargetPersistence = ConcurrentHashMap.newKeySet();
     private volatile State state = State.OPEN;
+    private volatile boolean shutdownStarted;
     private int activePersistOperations;
     private final Set<ChunkPos> persistingTargets = new java.util.HashSet<>();
     private boolean closeInProgress;
@@ -48,6 +55,15 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 return level.isChunkGenerating(anchor.x(), anchor.z());
             }
             @Override public boolean canObserveInFlight() { return true; }
+            @Override public String describe(ChunkPos anchor) {
+                var diagnostic = level.getChunkGenerationDiagnostic(anchor.x(), anchor.z());
+                return "chunkState=" + diagnostic.chunkState()
+                        + ",demandTarget=" + diagnostic.demandTarget()
+                        + ",requestState=" + diagnostic.requestState()
+                        + ",queued=" + diagnostic.queued()
+                        + ",pending=" + diagnostic.pendingCount()
+                        + ",inFlight=" + diagnostic.inFlightCount();
+            }
         });
     }
 
@@ -57,6 +73,16 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         Path wal=directory.resolve(sha256(worldKey)+".pnxterra.wal");
         PnxGenerationJournalRuntime runtime = new PnxGenerationJournalRuntime(worldKey,level,new PlacementJournal(wal));
         try {
+            PlacementJournal.JournalStats journalStats = runtime.journal.stats();
+            LOGGER.log(System.Logger.Level.INFO,
+                    "[PNX-Terra] Placement journal recovered world={0} walBytes={1} events={2} placements={3} "
+                            + "startedAnchors={4} completedAnchors={5} appliedChunks={6} lastSequence={7} "
+                            + "recoveryMillis={8} recoveredTailBytes={9}",
+                    worldKey, journalStats.walBytes(), journalStats.eventCount(), journalStats.placementCount(),
+                    journalStats.startedAnchorCount(), journalStats.completedAnchorCount(),
+                    journalStats.appliedChunkCount(), journalStats.lastSequence(),
+                    TimeUnit.NANOSECONDS.toMillis(journalStats.recoveryDurationNanos()),
+                    journalStats.recoveredTailBytes());
             AutoCloseable registration = LevelLifecycleHooks.register(level, ignored -> runtime.close());
             synchronized (runtime) {
                 if (runtime.state != State.OPEN) {
@@ -69,12 +95,22 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 runtime.levelCloseRegistration = registration;
             }
             return runtime;
-        } catch (RuntimeException registrationFailure) {
+        } catch (IOException | RuntimeException registrationFailure) {
             try { runtime.close(); }
             catch (IOException cleanupFailure) { registrationFailure.addSuppressed(cleanupFailure); }
-            throw new IOException("Cannot register the world persistence teardown hook", registrationFailure);
+            throw new IOException("Cannot initialize the world persistence runtime", registrationFailure);
         }
     }
+
+    /** Stops new cross-chunk work when the owning Level enters its close lifecycle. */
+    public void beginShutdown() {
+        synchronized (this) {
+            if (shutdownStarted || state == State.CLOSED) return;
+            shutdownStarted = true;
+        }
+        scheduler.beginClose();
+    }
+
     public String worldKey(){return worldKey;}
     public CrossChunkDependencyScheduler scheduler(){return scheduler;}
     public CompletableFuture<Void> registerTarget(ChunkPos target,int maxReachBlocks,boolean requestDependencies){
@@ -100,8 +136,9 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         Objects.requireNonNull(starter, "starter");
         CompletableFuture<Void> created;
         synchronized (this) {
-            if (state != State.OPEN) return CompletableFuture.failedFuture(
-                    new IllegalStateException("Generation journal runtime is " + state));
+            if (state != State.OPEN || shutdownStarted) return CompletableFuture.failedFuture(
+                    new IllegalStateException("Generation journal runtime is "
+                            + (shutdownStarted ? "shutting down" : state)));
             CompletableFuture<Void> existing = activeTargetFinalizations.get(target);
             if (existing != null) return existing;
             created = new CompletableFuture<>();
@@ -142,6 +179,20 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                     + "; refusing to replace a prepared chunk handle");
         }
     }
+
+    /** Claims the one post-generation persistence callback for a prepared target. */
+    public synchronized boolean scheduleTargetPersistence(ChunkPos target) {
+        Objects.requireNonNull(target, "target");
+        return activeTargetFinalizations.containsKey(target)
+                && pendingFinalizations.containsKey(target)
+                && scheduledTargetPersistence.add(target);
+    }
+
+    /** Releases a post-generation persistence callback so a failed target can be retried. */
+    public synchronized void clearScheduledTargetPersistence(ChunkPos target) {
+        scheduledTargetPersistence.remove(Objects.requireNonNull(target, "target"));
+        notifyAll();
+    }
     /** Read a prepared target without relinquishing ownership before durable persistence succeeds. */
     @SuppressWarnings("unchecked")
     public synchronized <T extends ChunkFinalizationCoordinator.ChunkHandle> ChunkFinalizationCoordinator.Prepared<T> getPendingFinalization(ChunkPos target) {
@@ -158,6 +209,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         if (removed) {
             // The prepared handle is published only after prepare has finished.
             activeTargetFinalizations.remove(target);
+            scheduledTargetPersistence.remove(target);
             notifyAll();
         }
         return removed;
@@ -172,6 +224,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         boolean removed = pendingFinalizations.remove(target, prepared);
         if (removed) {
             activeTargetFinalizations.remove(target);
+            scheduledTargetPersistence.remove(target);
             notifyAll();
         }
         return removed;
@@ -214,12 +267,18 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
 
     /** Non-blocking, queue-aware source-anchor request. False means PNX's generation queue was full. */
     private boolean requestAnchor(ChunkPos anchor){
-        if(journal.isAnchorCompleted(worldKey,anchor))return true;
+        if(journal.isAnchorCompleted(worldKey,anchor)){
+            traceAnchorRequest(anchor, "journal-complete");
+            return true;
+        }
         // A chunk may already be queued for normal player/world generation when it enters
         // this dependency envelope. Do not re-submit it as a dependency-only populate request:
         // doing so can mark the live full-generation request as dependencyPrefetch and make
         // PopulateStage skip its own target barrier, leaving CrossChunkApplyStage unfinalized.
-        if(level.isChunkGenerating(anchor.x(),anchor.z()))return true;
+        if(level.isChunkGenerating(anchor.x(),anchor.z())){
+            traceAnchorRequest(anchor, "already-owned-by-pnx");
+            return true;
+        }
         IChunk loaded=level.getChunkIfLoaded(anchor.x(),anchor.z());
         if(loaded!=null&&loaded.getChunkState().canSend()){
             if (journal.isAnchorStarted(worldKey, anchor) && !journal.isAnchorCompleted(worldKey, anchor)) {
@@ -236,15 +295,36 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         // The standalone Core models generation as stable state transitions. TerraGenerator
         // exposes NEEDS_POPULATION as the boundary immediately after terra_populate, so source
         // anchors stop before cross-chunk target finalization and do not recursively activate it.
+        traceAnchorRequest(anchor, "submitted-to-needs-population");
         level.requestChunkGenerationToState(anchor.x(), anchor.z(), ChunkGenerationState.NEEDS_POPULATION)
                 .whenComplete((chunk, failure) -> {
-                    if (failure != null) dependencyPrefetch.remove(anchor);
+                    if (failure != null) {
+                        dependencyPrefetch.remove(anchor);
+                        traceAnchorRequest(anchor, "request-failed-" + failure.getClass().getSimpleName());
+                    } else {
+                        traceAnchorRequest(anchor, "pnx-state-reached-" + chunk.getGenerationState());
+                    }
                 });
         return true;
     }
 
+    private static void traceAnchorRequest(ChunkPos anchor, String outcome) {
+        if (!TRACE_ANCHOR_REQUESTS) return;
+        int line = ANCHOR_TRACE_LINES.incrementAndGet();
+        if (line <= MAX_ANCHOR_TRACE_LINES) {
+            LOGGER.log(System.Logger.Level.INFO, "[PNX-Terra] Anchor request trace #{0} anchor={1} outcome={2}",
+                    line, anchor, outcome);
+        } else if (line == MAX_ANCHOR_TRACE_LINES + 1) {
+            LOGGER.log(System.Logger.Level.INFO, "[PNX-Terra] Anchor request trace capped at {0} lines",
+                    MAX_ANCHOR_TRACE_LINES);
+        }
+    }
+
     private void ensureOpen() {
-        if (state != State.OPEN) throw new IllegalStateException("Generation journal runtime is " + state);
+        if (state != State.OPEN || shutdownStarted) {
+            throw new IllegalStateException("Generation journal runtime is "
+                    + (shutdownStarted ? "shutting down" : state));
+        }
     }
 
     private static String sha256(String value){
@@ -270,19 +350,47 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         boolean closedSuccessfully = false;
         try {
             // Reject new sessions/tickets and fail barriers that cannot finish during shutdown.
-            // Existing tickets and target persist operations remain allowed to drain.
-            scheduler.beginClose();
+            // Existing target persist operations remain allowed to drain. Prepared targets are
+            // synchronously saved and acknowledged here because their normal generation task may
+            // have been cancelled after prepare completed but before the persist stage ran.
+            beginShutdown();
 
             long deadline = System.nanoTime() + CLOSE_TIMEOUT_NANOS;
-            synchronized (this) {
-                while (!activeTargetFinalizations.isEmpty() || activePersistOperations != 0) {
+            while (true) {
+                PnxLevelExecutor.drainForClosing(level);
+                java.util.List<java.util.Map.Entry<ChunkPos, ChunkFinalizationCoordinator.Prepared<?>>> pending;
+                synchronized (this) {
+                    pending = pendingFinalizations.entrySet().stream()
+                            .filter(entry -> !persistingTargets.contains(entry.getKey())).toList();
+                }
+                boolean persistedAny = false;
+                for (var entry : pending) {
+                    ChunkPos target = entry.getKey();
+                    ChunkFinalizationCoordinator.Prepared<?> prepared = entry.getValue();
+                    if (prepared.alreadyApplied()) {
+                        persistedAny |= deferPreparedTargetDuringClose(target, prepared,
+                                "already durably acknowledged");
+                    } else if (!prepared.chunk().isGenerationComplete()) {
+                        persistedAny |= deferPreparedTargetDuringClose(target, prepared,
+                                "chunk generation is incomplete; WAL replay will retry it");
+                    } else {
+                        persistedAny |= persistPreparedTargetDuringClose(target, prepared);
+                    }
+                }
+
+                synchronized (this) {
+                    if (activeTargetFinalizations.isEmpty() && activePersistOperations == 0
+                            && pendingFinalizations.isEmpty()) break;
+                    if (persistedAny) continue;
+
                     long remaining = deadline - System.nanoTime();
                     if (remaining <= 0) {
                         throw new IOException("Timed out draining target finalizations before WAL close: activeTargets="
-                                + activeTargetFinalizations.size() + ", activePersistOperations=" + activePersistOperations);
+                                + activeTargetFinalizations.size() + ", pendingTargets=" + pendingFinalizations.size()
+                                + ", activePersistOperations=" + activePersistOperations);
                     }
                     long millis = Math.max(1L, TimeUnit.NANOSECONDS.toMillis(remaining));
-                    try { wait(millis); }
+                    try { wait(Math.min(millis, 100L)); }
                     catch (InterruptedException interrupted) {
                         Thread.currentThread().interrupt();
                         throw new IOException("Interrupted while draining target finalizations", interrupted);
@@ -296,6 +404,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 throw new IOException("Dependency scheduler did not drain; WAL left open", failure);
             }
             journal.close();
+            PnxLevelExecutor.release(level);
             AutoCloseable registration = levelCloseRegistration;
             levelCloseRegistration = null;
             if (registration != null) {
@@ -307,6 +416,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             synchronized (this) {
                 pendingFinalizations.clear();
                 activeTargetFinalizations.clear();
+                scheduledTargetPersistence.clear();
                 dependencyPrefetch.clear();
                 state = State.CLOSED;
                 closedSuccessfully = true;
@@ -318,6 +428,50 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 notifyAll();
                 if (!closedSuccessfully && state == State.CLOSED) state = State.CLOSING;
             }
+        }
+    }
+
+    private boolean deferPreparedTargetDuringClose(
+            ChunkPos target, ChunkFinalizationCoordinator.Prepared<?> prepared, String reason) throws IOException {
+        synchronized (this) {
+            if (pendingFinalizations.get(target) != prepared) return false;
+            if (!activeTargetFinalizations.containsKey(target))
+                throw new IOException("Prepared target lost lifecycle ownership during shutdown: " + target);
+            if (persistingTargets.contains(target)) return false;
+            pendingFinalizations.remove(target, prepared);
+            activeTargetFinalizations.remove(target);
+            scheduledTargetPersistence.remove(target);
+            notifyAll();
+        }
+        LOGGER.log(System.Logger.Level.INFO,
+                "[PNX-Terra] Prepared target deferred at shutdown chunk={0} reason={1}", target, reason);
+        return true;
+    }
+
+    @SuppressWarnings("unchecked")
+    private boolean persistPreparedTargetDuringClose(
+            ChunkPos target, ChunkFinalizationCoordinator.Prepared<?> prepared) throws IOException {
+        synchronized (this) {
+            if (pendingFinalizations.get(target) != prepared) return false;
+            if (!activeTargetFinalizations.containsKey(target))
+                throw new IOException("Prepared target lost lifecycle ownership during shutdown: " + target);
+            if (!persistingTargets.add(target)) return false;
+            activePersistOperations++;
+        }
+        ChunkFinalizationCoordinator.Prepared<ChunkFinalizationCoordinator.ChunkHandle> typed =
+                (ChunkFinalizationCoordinator.Prepared<ChunkFinalizationCoordinator.ChunkHandle>) prepared;
+        ChunkFinalizationCoordinator<ChunkFinalizationCoordinator.ChunkHandle> coordinator =
+                new ChunkFinalizationCoordinator<>(worldKey, journal, Runnable::run);
+        try {
+            coordinator.persist(typed, typed::chunk);
+            if (!clearPendingFinalization(target, prepared)) {
+                throw new IOException("Prepared target was not retained during shutdown persistence: " + target);
+            }
+            LOGGER.log(System.Logger.Level.INFO,
+                    "[PNX-Terra] Prepared target durably persisted during shutdown chunk={0}", target);
+            return true;
+        } finally {
+            endTargetPersistence(target);
         }
     }
 }

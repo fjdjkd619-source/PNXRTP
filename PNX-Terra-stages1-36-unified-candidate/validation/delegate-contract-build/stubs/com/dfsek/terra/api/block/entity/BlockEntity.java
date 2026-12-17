@@ -1,0 +1,1 @@
+package com.dfsek.terra.api.block.entity; import com.dfsek.terra.api.util.vector.Vector3; import com.dfsek.terra.api.block.state.BlockState; public interface BlockEntity{boolean update(boolean physics);default void applyState(String state){}Vector3 getPosition();int getX();int getY();int getZ();BlockState getBlockState();Object getHandle();}

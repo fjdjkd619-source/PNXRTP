@@ -10,6 +10,14 @@ public final class Stage29PropertyAliasTest {
         var defaults=BlockStatePropertyBridge.vanillaDefaults();
         if(!defaults.toPnxIdentifier("minecraft:cobblestone_stairs").equals("minecraft:stone_stairs") || !defaults.toPnxIdentifier("minecraft:stone_stairs").equals("minecraft:normal_stone_stairs")) throw new AssertionError("stair identifiers");
         if(!defaults.toTerraIdentifier("minecraft:stone_stairs").equals("minecraft:cobblestone_stairs") || !defaults.toTerraIdentifier("minecraft:normal_stone_stairs").equals("minecraft:stone_stairs")) throw new AssertionError("stair identifier reverse");
+        var singleChest = defaults.translate(new CanonicalBlockState("minecraft:chest", new java.util.TreeMap<>(Map.of("type", "single"))),
+                Set.of("facing", "type"), Map.of("facing", Set.of("north", "east", "south", "west"), "type", Set.of("single", "left", "right")));
+        if(!singleChest.properties().isEmpty()) throw new AssertionError("default chest type was not hidden");
+        try {
+            defaults.translate(new CanonicalBlockState("minecraft:chest", new java.util.TreeMap<>(Map.of("type", "left"))),
+                    Set.of("facing", "type"), Map.of("facing", Set.of("north", "east", "south", "west"), "type", Set.of("single", "left", "right")));
+            throw new AssertionError("non-default chest type was silently discarded");
+        } catch(IllegalArgumentException expected) { }
         bridge.mapIdentifier("minecraft:old_log","minecraft:oak_log");
         bridge.mapPropertyValue("minecraft:old_log","axis","vertical","pillar_axis","y");
         var translated=bridge.translate(new CanonicalBlockState("minecraft:old_log",new java.util.TreeMap<>(Map.of("axis","vertical"))),

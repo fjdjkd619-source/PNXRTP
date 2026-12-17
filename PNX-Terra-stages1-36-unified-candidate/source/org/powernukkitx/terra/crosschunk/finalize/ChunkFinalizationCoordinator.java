@@ -5,6 +5,7 @@ import org.powernukkitx.terra.crosschunk.journal.PlacementDigest;
 import org.powernukkitx.terra.crosschunk.journal.PlacementJournal;
 import org.powernukkitx.terra.crosschunk.journal.PlacementProjection;
 import org.powernukkitx.terra.crosschunk.journal.PlacementRecord;
+import org.powernukkitx.terra.crosschunk.journal.PhysicsIntent;
 
 import java.io.IOException;
 import java.util.List;
@@ -61,7 +62,6 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
             return new Pending<>(worldKey, target, digest, chunk, alreadyApplied, records);
         }, executor).thenApplyAsync(pending -> {
             if (!pending.alreadyApplied) {
-                boolean durableSaved = false;
                 try {
                     NavigableMap<PlacementProjection.Position, PlacementProjection.EntityWinner> blockEntities =
                             PlacementProjection.resolveBlockEntities(pending.records, target);
@@ -70,40 +70,26 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
                             PlacementProjection.resolveEntitySpawns(pending.records, target);
                     pending.chunk.applyEntitySpawnIntents(entitySpawns);
                     if (!entitySpawns.isEmpty()) pending.chunk.prepareEntitySpawnIntentsForSave();
-                    List<org.powernukkitx.terra.crosschunk.journal.PhysicsIntent> physics =
-                            PlacementProjection.resolvePhysics(pending.records, target);
 
-                    // Persist the complete projection before queuing physics or exposing staged
-                    // BlockEntities/entities. Empty targets need no pre-light save; the persist
-                    // stage will save them after lighting.
-                    if (!blockEntities.isEmpty() || !entitySpawns.isEmpty() || !physics.isEmpty()) {
-                        pending.chunk.saveDurably();
-                        durableSaved = true;
-                        pending.chunk.confirmEntitySpawnIntents();
-                        pending.chunk.confirmBlockEntityIntents();
-                    }
-                    if (!physics.isEmpty()) pending.chunk.applyPhysicsIntents(physics);
+                    // This stage runs before PNX transitions the chunk to COMPLETE. Keep the
+                    // intents staged until persist(), which runs only after that transition.
                 } catch (Throwable failure) {
-                    // Once the durable save succeeds, these intents are committed. Do not tear down
-                    // entities/BlockEntities from the live chunk if a later physics queue operation
-                    // fails; the unacknowledged WAL will replay them idempotently on retry.
-                    if (!durableSaved) {
-                        try {
-                            pending.chunk.rollbackEntitySpawnIntents();
-                        } catch (Throwable cleanupFailure) {
-                            if (cleanupFailure != failure) failure.addSuppressed(cleanupFailure);
-                        }
-                        try {
-                            pending.chunk.rollbackBlockEntityIntents();
-                        } catch (Throwable cleanupFailure) {
-                            if (cleanupFailure != failure) failure.addSuppressed(cleanupFailure);
-                        }
+                    try {
+                        pending.chunk.rollbackEntitySpawnIntents();
+                    } catch (Throwable cleanupFailure) {
+                        if (cleanupFailure != failure) failure.addSuppressed(cleanupFailure);
+                    }
+                    try {
+                        pending.chunk.rollbackBlockEntityIntents();
+                    } catch (Throwable cleanupFailure) {
+                        if (cleanupFailure != failure) failure.addSuppressed(cleanupFailure);
                     }
                     if (failure instanceof Error error) throw error;
-                    throw new FinalizationException("Could not apply and durably save complete journal intents to " + target, failure);
+                    throw new FinalizationException("Could not stage journal intents for " + target, failure);
                 }
             }
-            return new Prepared<>(pending.worldKey, pending.target, pending.digest, pending.chunk, pending.alreadyApplied);
+            return new Prepared<>(pending.worldKey, pending.target, pending.digest, pending.chunk,
+                    pending.alreadyApplied, pending.records);
         }, intentExecutor);
     }
 
@@ -120,11 +106,14 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
         if (journal.isChunkApplied(worldKey, prepared.target, prepared.digest)) return;
         try {
             current.saveDurably();
+            current.confirmEntitySpawnIntents();
+            current.confirmBlockEntityIntents();
+            List<PhysicsIntent> physics = PlacementProjection.resolvePhysics(prepared.records, prepared.target);
+            if (!physics.isEmpty()) current.applyPhysicsIntents(physics);
+            journal.appendChunkApplied(worldKey, prepared.target, prepared.digest);
         } catch (Exception failure) {
-            throw new IOException("Target chunk save failed; applied acknowledgement withheld for " + prepared.target, failure);
+            throw new IOException("Target finalization failed; applied acknowledgement withheld for " + prepared.target, failure);
         }
-        // This method rechecks the digest under the journal lock to close the apply/save/ack race.
-        journal.appendChunkApplied(worldKey, prepared.target, prepared.digest);
     }
 
     private static void validate(ChunkPos target, ChunkHandle chunk) {
@@ -136,6 +125,7 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
 
     public interface ChunkHandle {
         ChunkPos position();
+        boolean isGenerationComplete();
         boolean isLoaded();
         boolean isGenerated();
         boolean isInitiated();
@@ -167,15 +157,17 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
         private final String digest;
         private final C chunk;
         private final boolean alreadyApplied;
-        private Prepared(String worldKey, ChunkPos target, String digest, C chunk, boolean alreadyApplied) {
+        private final List<PlacementRecord> records;
+        private Prepared(String worldKey, ChunkPos target, String digest, C chunk, boolean alreadyApplied,
+                         List<PlacementRecord> records) {
             this.worldKey = worldKey; this.target = target; this.digest = digest;
-            this.chunk = chunk; this.alreadyApplied = alreadyApplied;
+            this.chunk = chunk; this.alreadyApplied = alreadyApplied; this.records = List.copyOf(records);
         }
         /** Exact handle mutated during prepare; persistence must retain this same handle. */
         public C chunk() { return chunk; }
+        public boolean alreadyApplied() { return alreadyApplied; }
         public ChunkPos target() { return target; }
         public String digest() { return digest; }
-        public boolean alreadyApplied() { return alreadyApplied; }
     }
 
     public static final class FinalizationException extends RuntimeException {

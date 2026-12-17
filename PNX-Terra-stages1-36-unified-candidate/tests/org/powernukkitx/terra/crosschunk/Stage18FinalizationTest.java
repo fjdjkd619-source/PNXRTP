@@ -168,6 +168,7 @@ public final class Stage18FinalizationTest {
         private NavigableMap<PlacementProjection.Position, PlacementProjection.Winner> lastProjection;
         FakeChunk(ChunkPos position) { this.position = position; }
         @Override public ChunkPos position() { return position; }
+        @Override public boolean isGenerationComplete() { return true; }
         @Override public boolean isLoaded() { return true; }
         @Override public boolean isGenerated() { return true; }
         @Override public boolean isInitiated() { return true; }

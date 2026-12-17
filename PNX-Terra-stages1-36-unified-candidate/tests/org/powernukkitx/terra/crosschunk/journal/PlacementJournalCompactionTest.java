@@ -6,6 +6,7 @@ import java.nio.file.Path;
 public final class PlacementJournalCompactionTest {
     public static void main(String[] args) throws Exception {
         compactsWalAndReplaysNewerEvents();
+        compactsPlacementRecordsAndRebuildsTargetIndexesAfterReopen();
         removesAbandonedCompactionScratchOnOpen();
         externalCompactorBoundsMergeFanInAndCleansIntermediateRuns();
         rebuildsDiskBackedPlacementRecordsFromWal();
@@ -92,6 +93,44 @@ public final class PlacementJournalCompactionTest {
             require(restored.isAnchorCompleted("world", first), "checkpoint state was not recovered");
             require(restored.isAnchorStarted("world", second), "post-checkpoint WAL event was not replayed");
             require(restored.lastSequence() == 3L, "recovered sequence watermark is incorrect");
+        }
+    }
+
+    private static void compactsPlacementRecordsAndRebuildsTargetIndexesAfterReopen() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
+        Path directory = Files.createTempDirectory("journal-compaction-placement-recovery");
+        Path wal = directory.resolve("world.wal");
+        ChunkPos anchor = new ChunkPos(-2, 3);
+        ChunkPos target = new ChunkPos(-1, 3);
+        PlacementRecord expected = new PlacementRecord(
+                new PlacementKey("world", 88L, anchor, "compaction", "cross-chunk", -1, 70, 48, 0, 7L),
+                java.util.List.of(new BlockWrite(-1, 70, 48, 0,
+                        "minecraft:waterlogged_stairs".getBytes(java.nio.charset.StandardCharsets.UTF_8))),
+                java.util.List.of(), java.util.List.of(), java.util.List.of());
+        long sequence;
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            sequence = journal.appendPlacement(expected);
+            journal.appendAnchorStarted("world", anchor);
+            journal.appendAnchorCompleted("world", anchor);
+            journal.compact();
+            require(Files.exists(directory.resolve("world.wal.checkpoint")),
+                    "compaction did not publish the placement checkpoint");
+            require(journal.placementsFor(target).equals(java.util.List.of(expected)),
+                    "compaction lost cross-chunk placement target membership");
+        }
+
+        try (PlacementJournal restored = new PlacementJournal(wal)) {
+            require(restored.placementsFor(target).equals(java.util.List.of(expected)),
+                    "checkpoint recovery lost placement payload or target index membership");
+            require(restored.isAnchorStarted("world", anchor)
+                            && restored.isAnchorCompleted("world", anchor),
+                    "checkpoint recovery lost anchor lifecycle indexes");
+            require(restored.stats().placementCount() == 1,
+                    "checkpoint recovery rebuilt an incorrect placement count");
+            require(restored.appendPlacement(expected) == sequence,
+                    "checkpoint recovery changed the placement sequence or idempotency key");
+            require(restored.placementsFor(target).equals(java.util.List.of(expected)),
+                    "idempotent post-reopen append duplicated or corrupted placement data");
         }
     }
 

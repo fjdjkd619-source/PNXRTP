@@ -1079,10 +1079,6 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
     public void close() {
         this.closing.set(true);
-        // Drain world-scoped integrations (for example Terra WAL/checkpoint owners)
-        // while the provider and scheduler are still available. A failed hook aborts
-        // close before storage resources are released, allowing an explicit retry.
-        LevelLifecycleHooks.fire(this);
         this.chunkIoTaskTracker.stopAccepting();
 
         if (isThreadRunning()) {
@@ -1096,12 +1092,17 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             // Ensure any concurrent tick has finished before removing level resources
             synchronized (this.baseTickGameLoop.getTickLock()) {
                 synchronized (this.subTickGameLoop.getTickLock()) {
+                    // Drain integrations on a stable level context: ticking has stopped, while
+                    // the scheduler and provider are still available to their close hooks.
+                    LevelLifecycleHooks.fire(this);
                     if (this.provider.get() != null) {
                         remove();
                     }
                 }
             }
         } else {
+            // Drain world-scoped integrations before storage resources are released.
+            LevelLifecycleHooks.fire(this);
             remove();
         }
     }
@@ -7426,6 +7427,32 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
     public boolean isChunkGenerating(int x, int z) {
         return this.chunkGenerationManager.isGenerating(x, z);
+    }
+
+    /**
+     * Checks whether a full-completion request currently owns the chunk. The answer is a
+     * thread-safe snapshot and becomes false after the request completes or fails.
+     *
+     * @param x chunk X
+     * @param z chunk Z
+     * @return whether the active generation demand targets {@link ChunkGenerationState#COMPLETE}
+     */
+    @ApiStatus.Internal
+    public boolean hasCompleteChunkGenerationDemand(int x, int z) {
+        return this.chunkGenerationManager.hasCompleteDemand(x, z);
+    }
+
+    /**
+     * Returns a best-effort, non-atomic snapshot for generation diagnostics. Fields may reflect
+     * adjacent scheduling instants; callers must not use this snapshot to make generation decisions.
+     *
+     * @param x chunk X
+     * @param z chunk Z
+     * @return independently sampled demand, chunk, and scheduler state
+     */
+    @ApiStatus.Internal
+    public ChunkGenerationManager.GenerationDiagnostic getChunkGenerationDiagnostic(int x, int z) {
+        return this.chunkGenerationManager.getGenerationDiagnostic(x, z);
     }
 
     public void generateChunk(int x, int z) {

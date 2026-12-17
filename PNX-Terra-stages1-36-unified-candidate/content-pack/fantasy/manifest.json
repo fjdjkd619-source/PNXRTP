@@ -53,10 +53,10 @@
   "features_note": "Surface and underground PADDED_GRID placement spacing has been retuned for materially denser discovery: ordinary surface landmarks use 320–640 block active regions with 64–96 block gaps, while ancient-city districts remain deliberately rare at 2048/512; cave landmarks use 192–384 block regions with 64–96 block gaps. Stage 50 validates every exact width/padding pair. These are configuration-level density targets; actual placement rates still require runtime sampling. Floating-island placement ceiling remains Y=280. The village hamlet includes four three-block-wide gravel approach roads extending to 30 blocks from its center. The installer verifies byte-identical copies of all 13 feature definitions, 13 structure scripts and 12 biome files by SHA-256 after migration. Ancient-city districts now include four continuous three-wide gravel approach roads to local coordinate ±32; Stage 50 checks their complete geometry. Catacombs, halls and crypts now have four cardinal carved entry corridors connected to an ADJACENT_PATTERN natural-cave-air locator; Stage 50 verifies every corridor cell and locator clearance. Seven surface structure locators also intersect SURFACE with a four-sided MATCH_SOLID footing guard. The homestead's main room now has four standing lanterns supported by the cobblestone floor; Stage 50 checks all four final block writes and their cobblestone floor supports. The ruined watchtower now uses an 18-rung east-facing ladder attached to its inner west wall, replacing the former unsupported central ladder columns; Stage 50 checks each rung and its backing block. The watchtower's east wall now has a two-wide, two-block-high ground entrance, preserving the stone sill and clear route to the wall-mounted ladder; Stage 50 checks all four opening cells.",
   "continental_model": {
     "continental_scale": 2,
-    "continental_offset": 0.35,
+    "continental_offset": 0,
     "continental_spread": 1,
-    "target_land_fraction_percent": 67.5,
-    "note": "Offset controls land/ocean ratio; scale controls horizontal continent size. Runtime sampling is still required to measure the realized ratio."
+    "target_land_fraction_percent": 50,
+    "note": "The target is the nominal continental-noise fraction. At the fixed runtime smoke seed, offset 0 produced 67.19% land-biome IDs and 9 fantasy-biome hits; offset 0.35 produced 90.23%. Runtime provider sampling remains the realized-ratio acceptance check."
   },
   "terrain_profiles": {
     "CRYSTAL_HIGHLANDS": "EQ_MOUNTAINS",

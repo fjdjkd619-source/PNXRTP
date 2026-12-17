@@ -51,6 +51,35 @@ public final class Stage15AdapterGuardContractTest {
         check(fallback == OrigenBoundsCatalog.boundedFallbackProfile(),
                 "unknown structures resolve to the shared fallback");
 
+        ScriptBoundsProfile singleton = OrigenBoundsCatalog.resolveRuntimeProfile(
+                "LAVA_FLOOR", "com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure");
+        check(singleton.maxBlockWrites() == 1 && singleton.maxBlockReads() == 0
+                        && singleton.maxEntitySpawns() == 0
+                        && singleton.writeBounds().minX() == 0 && singleton.writeBounds().maxX() == 0,
+                "pinned singleton structure has one origin-only read/write and no entity budget");
+        PlacementRuntimeGuard singletonGuard = new PlacementRuntimeGuard(
+                singleton, 0, 64, 0, Bounds3i.QuarterTurn.NONE);
+        singletonGuard.beforeWrite(0, 64, 0);
+        singletonGuard.beforeImplicitWriteRead(0, 64, 0, true);
+        check(singletonGuard.snapshot().writes() == 1 && singletonGuard.snapshot().reads() == 0,
+                "singleton wrapper remains within its exact operation budget");
+        check(OrigenBoundsCatalog.resolveRuntimeProfile("UNKNOWN_FEATURE",
+                        "com.dfsek.terra.addons.ore.ores.VanillaOre")
+                        == OrigenBoundsCatalog.boundedFallbackProfile(),
+                "unknown vanilla ore feature remains deny-all");
+        check(OrigenBoundsCatalog.resolveRuntimeProfile("IRON_ORE_HIGH",
+                        "com.dfsek.terra.addons.ore.ores.VanillaOre")
+                        == OrigenBoundsCatalog.find("IRON_ORE").orElseThrow(),
+                "known high iron ore feature uses its underlying audited structure profile");
+        check(OrigenBoundsCatalog.resolveRuntimeProfile("GRAVEL_DEPOSITS",
+                        "com.dfsek.terra.addons.ore.ores.VanillaOre")
+                        == OrigenBoundsCatalog.find("GRAVEL_DEPOSIT").orElseThrow(),
+                "known deposit feature uses its underlying audited structure profile");
+        check(OrigenBoundsCatalog.resolveRuntimeProfile("MOUNTAIN_RIVER_DRIPSTONE_DEPOSITS",
+                        "com.dfsek.terra.addons.ore.ores.VanillaOre")
+                        == OrigenBoundsCatalog.find("DRIPSTONE_DEPOSIT").orElseThrow(),
+                "mountain river dripstone feature uses its audited deposit profile");
+
         if (fallback.evidence().contains("UNVERIFIED_DENY_ALL")) {
             check(fallback.writeBounds().minX() == 0 && fallback.writeBounds().maxX() == 0
                             && fallback.writeBounds().minY() == 0 && fallback.writeBounds().maxY() == 0
@@ -80,8 +109,13 @@ public final class Stage15AdapterGuardContractTest {
                 "runtime fallback has finite operation budgets and disables entity spawning");
         check(fallback.allowsNestedStructure("dynamic_nested_structure"),
                 "nested scripts share the same bounded root guard");
-        check(OrigenBoundsCatalog.maxHorizontalReach() >= 32,
-                "scheduler prefetch horizon covers the fallback envelope");
+        int verifiedReach = OrigenBoundsCatalog.allVerified().values().stream()
+                .mapToInt(profile -> Math.max(
+                        Math.max(Math.abs(profile.writeBounds().minX()), Math.abs(profile.writeBounds().maxX())),
+                        Math.max(Math.abs(profile.writeBounds().minZ()), Math.abs(profile.writeBounds().maxZ()))))
+                .max().orElse(0);
+        check(OrigenBoundsCatalog.maxHorizontalReach() == verifiedReach && verifiedReach < 256,
+                "dependency barrier uses only statically verified profile reach");
 
         PlacementRuntimeGuard guard = new PlacementRuntimeGuard(fallback, 0, 64, 0, Bounds3i.QuarterTurn.NONE);
         guard.beforeWrite(32, 64, -32);

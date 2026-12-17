@@ -208,6 +208,15 @@ install -D "$ROOT/source/org/powernukkitx/terra/PNXPlatform.java" \
 cmp "$ROOT/source/org/powernukkitx/terra/PNXPlatform.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/PNXPlatform.java"
 
+install -D "$ROOT/source/resources/terra_default_config.yml" \
+  "$ADAPTER/src/main/resources/terra_default_config.yml"
+cmp "$ROOT/source/resources/terra_default_config.yml" \
+  "$ADAPTER/src/main/resources/terra_default_config.yml"
+install -D "$ROOT/source/resources/resources.yml" \
+  "$ADAPTER/src/main/resources/resources.yml"
+cmp "$ROOT/source/resources/resources.yml" \
+  "$ADAPTER/src/main/resources/resources.yml"
+
 install -D "$ROOT/source/org/powernukkitx/terra/handles/PNXWorldHandle.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/handles/PNXWorldHandle.java"
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/state/SpongeBlockStateSanitizer.java" \

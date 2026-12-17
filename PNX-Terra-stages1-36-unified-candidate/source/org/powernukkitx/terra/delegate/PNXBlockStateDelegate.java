@@ -18,15 +18,46 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 /** Terra state view over a canonical PNX state, including explicit property aliases. */
 public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlockState) implements BlockState {
     private static final BlockStatePropertyBridge BLOCK_ALIASES = BlockStatePropertyBridge.vanillaDefaults();
+    private static final Map<String, Boolean> REGISTERED_SCHEMAS = new ConcurrentHashMap<>();
 
     public PNXBlockStateDelegate {
         Objects.requireNonNull(innerBlockState, "innerBlockState");
-        registerSchemaAliases(BLOCK_ALIASES.toTerraIdentifier(innerBlockState.getIdentifier()),
-                Registries.BLOCK.getBlockProperties(innerBlockState.getIdentifier()));
+        String terraId = terraIdentifier(innerBlockState);
+        REGISTERED_SCHEMAS.computeIfAbsent(terraId, ignored -> {
+            registerSchemaAliases(terraId, Registries.BLOCK.getBlockProperties(innerBlockState.getIdentifier()));
+            return Boolean.TRUE;
+        });
+    }
+
+    private static String terraIdentifier(org.powernukkitx.block.BlockState state) {
+        if (state.getIdentifier().equals("minecraft:big_dripleaf")) {
+            BlockProperties properties = Registries.BLOCK.getBlockProperties(state.getIdentifier());
+            BlockPropertyType<?> head = properties.getPropertyTypeSet().stream()
+                    .filter(property -> property.getName().equals("big_dripleaf_head"))
+                    .findFirst().orElse(null);
+            if (head != null && "false".equalsIgnoreCase(String.valueOf(state.getPropertyValue(head)))) {
+                return "minecraft:big_dripleaf_stem";
+            }
+            return "minecraft:big_dripleaf";
+        }
+        return BLOCK_ALIASES.toTerraIdentifier(state.getIdentifier());
+    }
+
+    /** Reconstructs Terra waterlogged state from PNX's base and fluid layers without loading chunks. */
+    public static BlockState fromLayers(org.powernukkitx.block.BlockState base,
+                                        org.powernukkitx.block.BlockState fluidLayer) {
+        Objects.requireNonNull(base, "base");
+        Objects.requireNonNull(fluidLayer, "fluidLayer");
+        PNXBlockStateDelegate adapted = new PNXBlockStateDelegate(base);
+        if (base.toBlock().getWaterloggingLevel() <= 0) return adapted;
+        String fluidId = fluidLayer.getIdentifier();
+        boolean waterlogged = fluidId.equals("minecraft:water") || fluidId.equals("minecraft:flowing_water");
+        return new Waterlogged(adapted, waterlogged, waterlogged ? fluidLayer : null);
     }
 
     /** Register only semantic aliases whose target PNX schema proves the expected value domain. */
@@ -95,12 +126,59 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
             BLOCK_ALIASES.mapPropertyValue(terraId, "half", "lower", "upper_block_bit", "false");
             BLOCK_ALIASES.mapPropertyValue(terraId, "half", "upper", "upper_block_bit", "true");
         }
-        if (terraId.equals("minecraft:chest")) {
+        if (!names.contains("facing") && allowed.getOrDefault("minecraft:cardinal_direction", Set.of())
+                .equals(Set.of("east", "west", "north", "south"))) {
+            for (String direction : Set.of("east", "west", "north", "south")) {
+                BLOCK_ALIASES.mapPropertyValue(terraId, "facing", direction, "minecraft:cardinal_direction", direction);
+            }
+        }
+        if ((terraId.equals("minecraft:bee_nest") || terraId.equals("minecraft:bee_hive"))
+                && !names.contains("facing")
+                && allowed.getOrDefault("direction", Set.of()).equals(Set.of("0", "1", "2", "3"))) {
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "south", "direction", "0");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "west", "direction", "1");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "north", "direction", "2");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "east", "direction", "3");
+        }
+        if (terraId.equals("minecraft:pink_petals") || terraId.equals("minecraft:wildflowers")) {
             if (!names.contains("facing") && allowed.getOrDefault("minecraft:cardinal_direction", Set.of())
                     .equals(Set.of("east", "west", "north", "south"))) {
                 for (String direction : Set.of("east", "west", "north", "south")) {
                     BLOCK_ALIASES.mapPropertyValue(terraId, "facing", direction, "minecraft:cardinal_direction", direction);
                 }
+            }
+            if (!names.contains("flower_amount") && allowed.getOrDefault("growth", Set.of())
+                    .containsAll(Set.of("0", "1", "2", "3"))) {
+                for (int amount = 1; amount <= 4; amount++) {
+                    BLOCK_ALIASES.mapPropertyValue(terraId, "flower_amount", Integer.toString(amount),
+                            "growth", Integer.toString(amount - 1));
+                }
+            }
+        }
+        if (terraId.equals("minecraft:leaf_litter") && !names.contains("segment_amount")
+                && allowed.getOrDefault("growth", Set.of()).containsAll(Set.of("0", "1", "2", "3"))) {
+            for (int amount = 1; amount <= 4; amount++) {
+                BLOCK_ALIASES.mapPropertyValue(terraId, "segment_amount", Integer.toString(amount),
+                        "growth", Integer.toString(amount - 1));
+            }
+        }
+        if (terraId.equals("minecraft:big_dripleaf")
+                && allowed.getOrDefault("big_dripleaf_tilt", Set.of())
+                .equals(Set.of("none", "unstable", "partial_tilt", "full_tilt"))) {
+            BLOCK_ALIASES.mapPropertyValue(terraId, "tilt", "none", "big_dripleaf_tilt", "none");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "tilt", "unstable", "big_dripleaf_tilt", "unstable");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "tilt", "partial", "big_dripleaf_tilt", "partial_tilt");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "tilt", "full", "big_dripleaf_tilt", "full_tilt");
+        }
+        if ((terraId.equals("minecraft:amethyst_cluster")
+                || terraId.equals("minecraft:small_amethyst_bud")
+                || terraId.equals("minecraft:medium_amethyst_bud")
+                || terraId.equals("minecraft:large_amethyst_bud"))
+                && !names.contains("facing")
+                && allowed.getOrDefault("minecraft:block_face", Set.of())
+                .equals(Set.of("down", "up", "north", "south", "west", "east"))) {
+            for (String face : Set.of("down", "up", "north", "south", "west", "east")) {
+                BLOCK_ALIASES.mapPropertyValue(terraId, "facing", face, "minecraft:block_face", face);
             }
         }
         if (terraId.equals("minecraft:ladder") && !names.contains("facing")
@@ -134,6 +212,9 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
             }
             if (!names.contains("thickness") && allowed.getOrDefault("dripstone_thickness", Set.of())
                     .equals(Set.of("base", "frustum", "merge", "middle", "tip"))) {
+                for (String thickness : Set.of("base", "frustum", "middle", "tip")) {
+                    BLOCK_ALIASES.mapPropertyValue(terraId, "thickness", thickness, "dripstone_thickness", thickness);
+                }
                 BLOCK_ALIASES.mapPropertyValue(terraId, "thickness", "tip_merge", "dripstone_thickness", "merge");
             }
         }
@@ -142,7 +223,32 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
             BLOCK_ALIASES.mapPropertyValue(terraId, "lit", "true", "extinguished", "false");
             BLOCK_ALIASES.mapPropertyValue(terraId, "lit", "false", "extinguished", "true");
         }
-        if (terraId.startsWith("minecraft:") && !names.contains("age")
+        if (terraId.equals("minecraft:tall_seagrass") && !names.contains("half")
+                && allowed.getOrDefault("sea_grass_type", Set.of()).equals(Set.of("default", "double_top", "double_bot"))) {
+            BLOCK_ALIASES.mapPropertyValue(terraId, "half", "lower", "sea_grass_type", "double_bot");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "half", "upper", "sea_grass_type", "double_top");
+        }
+        if (terraId.endsWith("_sign") && !terraId.endsWith("_wall_sign") && !names.contains("rotation")
+                && allowed.getOrDefault("ground_sign_direction", Set.of()).size() == 16) {
+            for (int rotation = 0; rotation <= 15; rotation++) {
+                String value = Integer.toString(rotation);
+                if (allowed.get("ground_sign_direction").contains(value)) {
+                    BLOCK_ALIASES.mapPropertyValue(terraId, "rotation", value, "ground_sign_direction", value);
+                }
+            }
+        }
+        if (terraId.equals("minecraft:pale_moss_carpet")) {
+            for (String direction : Set.of("north", "east", "south", "west")) {
+                String pnxProperty = "pale_moss_carpet_side_" + direction;
+                if (!names.contains(direction) && allowed.getOrDefault(pnxProperty, Set.of())
+                        .equals(Set.of("none", "short", "tall"))) {
+                    BLOCK_ALIASES.mapPropertyValue(terraId, direction, "none", pnxProperty, "none");
+                    BLOCK_ALIASES.mapPropertyValue(terraId, direction, "low", pnxProperty, "short");
+                    BLOCK_ALIASES.mapPropertyValue(terraId, direction, "tall", pnxProperty, "tall");
+                }
+            }
+        }
+        if (terraId.startsWith("minecraft:") && !terraId.equals("minecraft:pink_petals") && !names.contains("age")
                 && allowed.getOrDefault("growth", Set.of()).equals(Set.of("0", "1", "2", "3", "4", "5", "6", "7"))) {
             for (int age = 0; age <= 7; age++) {
                 String value = Integer.toString(age);
@@ -155,6 +261,15 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
                 String value = Integer.toString(age);
                 if (allowed.get("age_16").contains(value)) {
                     BLOCK_ALIASES.mapPropertyValue(terraId, "age", value, "age_16", value);
+                }
+            }
+        }
+        if (terraId.equals("minecraft:kelp") && !names.contains("age")
+                && allowed.getOrDefault("kelp_age", Set.of()).size() == 26) {
+            for (int age = 0; age <= 25; age++) {
+                String value = Integer.toString(age);
+                if (allowed.get("kelp_age").contains(value)) {
+                    BLOCK_ALIASES.mapPropertyValue(terraId, "age", value, "kelp_age", value);
                 }
             }
         }
@@ -194,20 +309,35 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
     public static final class Waterlogged implements BlockState {
         private final PNXBlockStateDelegate base;
         private final boolean waterlogged;
+        private final org.powernukkitx.block.BlockState waterState;
 
         /** Wrap a native state, preserving an explicit second-layer water decision. */
         public Waterlogged(PNXBlockStateDelegate base, boolean waterlogged) {
+            this(base, waterlogged, null);
+        }
+
+        /** Wrap a native state and retain the exact PNX fluid state when read from a world layer. */
+        public Waterlogged(PNXBlockStateDelegate base, boolean waterlogged,
+                           org.powernukkitx.block.BlockState waterState) {
             this.base = Objects.requireNonNull(base, "base");
             this.waterlogged = waterlogged;
+            if (waterState != null && (!waterlogged || !Set.of("minecraft:water", "minecraft:flowing_water")
+                    .contains(waterState.getIdentifier()))) {
+                throw new IllegalArgumentException("Water state must be a water layer for a waterlogged block");
+            }
+            this.waterState = waterState;
         }
 
         /** The native base state, without its separately represented fluid layer. */
         public PNXBlockStateDelegate base() { return base; }
         /** Whether the water layer must be present. */
         public boolean waterlogged() { return waterlogged; }
+        /** Exact PNX water state read from layer one, or null when the water state came from Terra intent. */
+        public org.powernukkitx.block.BlockState waterState() { return waterState; }
 
         @Override public boolean matches(BlockState other) {
-            return other instanceof Waterlogged state && waterlogged == state.waterlogged && base.matches(state.base);
+            return other instanceof Waterlogged state && waterlogged == state.waterlogged
+                    && base.matches(state.base) && Objects.equals(waterState, state.waterState);
         }
         private static <T extends Comparable<T>> boolean isWaterProperty(Property<T> property) {
             return property.getID().equals("waterlogged") && property.getType().equals(Boolean.class)
@@ -222,9 +352,9 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
         @Override public <T extends Comparable<T>> BlockState set(Property<T> property, T value) {
             if (isWaterProperty(property)) {
                 if (!property.values().contains(value)) throw new IllegalArgumentException("Invalid waterlogged value");
-                return new Waterlogged(base, (Boolean) value);
+                return new Waterlogged(base, (Boolean) value, (Boolean) value ? waterState : null);
             }
-            return new Waterlogged((PNXBlockStateDelegate) base.set(property, value), waterlogged);
+            return new Waterlogged((PNXBlockStateDelegate) base.set(property, value), waterlogged, waterState);
         }
         @Override public BlockType getBlockType() { return base.getBlockType(); }
         @Override public String getAsString(boolean properties) {
@@ -245,7 +375,7 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
     @Override
     public <T extends Comparable<T>> T get(Property<T> property) {
         BlockPropertyType<T> pnxProperty = requireProperty(property);
-        String terraBlock = BLOCK_ALIASES.toTerraIdentifier(innerBlockState.getIdentifier());
+        String terraBlock = terraIdentifier(innerBlockState);
         if (terraBlock.equals("minecraft:chest") && property.getID().equals("type")) {
             @SuppressWarnings("unchecked") T single = (T) "single";
             return single;
@@ -268,7 +398,7 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
     @Override
     public <T extends Comparable<T>> BlockState set(Property<T> property, T value) {
         BlockPropertyType<T> pnxProperty = requireProperty(property);
-        String terraBlock = BLOCK_ALIASES.toTerraIdentifier(innerBlockState.getIdentifier());
+        String terraBlock = terraIdentifier(innerBlockState);
         if (terraBlock.equals("minecraft:chest") && property.getID().equals("type")) {
             if (!property.values().contains(value)) throw new IllegalArgumentException("Invalid Java chest type");
             return this;
@@ -308,7 +438,7 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
     private <T extends Comparable<T>> BlockPropertyType<T> resolveProperty(Property<T> property) {
         Objects.requireNonNull(property, "property");
         BlockProperties properties = Registries.BLOCK.getBlockProperties(innerBlockState.getIdentifier());
-        String terraBlock = BLOCK_ALIASES.toTerraIdentifier(innerBlockState.getIdentifier());
+        String terraBlock = terraIdentifier(innerBlockState);
         if (terraBlock.equals("minecraft:chest") && property.getID().equals("type")
                 && new HashSet<>(property.values()).equals(Set.of("single", "left", "right"))) {
             @SuppressWarnings("unchecked")
@@ -350,15 +480,16 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
 
     @Override
     public String getAsString(boolean properties) {
-        String name = BLOCK_ALIASES.toTerraIdentifier(innerBlockState.getIdentifier());
+        String name = terraIdentifier(innerBlockState);
         if (!properties || innerBlockState.getBlockPropertyValues().isEmpty()) return name;
         List<String> encoded = new ArrayList<>();
         innerBlockState.getBlockPropertyValues().stream()
                 .sorted(Comparator.comparing(value -> value.getPropertyType().getName()))
                 .forEach(value -> {
+                    if (value.getPropertyType().getName().equals("big_dripleaf_head")) return;
                     String valueName = canonicalValue(value.getValue());
                     Map.Entry<String, String> terraProperty = BLOCK_ALIASES.toTerraProperty(
-                            innerBlockState.getIdentifier(), value.getPropertyType().getName(), valueName);
+                            innerBlockState.getIdentifier(), name, value.getPropertyType().getName(), valueName);
                     if (terraProperty != null) {
                         encoded.add(terraProperty.getKey() + "=" + terraProperty.getValue());
                     }

@@ -15,15 +15,30 @@ public enum ChunkState { NEW, STARTED, GENERATED, POPULATED, FINISHED; public bo
 JAVA
 cat > "$STUB/org/powernukkitx/level/format/IChunk.java" <<'JAVA'
 package org.powernukkitx.level.format;
-public interface IChunk { int getX(); int getZ(); ChunkState getChunkState(); void setChunkState(ChunkState state); void setChanged(); }
+public interface IChunk { int getX(); int getZ(); ChunkState getChunkState(); org.powernukkitx.level.generator.ChunkGenerationState getGenerationState(); void setChunkState(ChunkState state); void setChanged(); }
 JAVA
 cat > "$STUB/org/powernukkitx/level/Level.java" <<'JAVA'
 package org.powernukkitx.level;
 import org.powernukkitx.level.format.IChunk;
 public class Level {
+  private boolean closing;
+  private final Scheduler scheduler = new Scheduler();
+  public record GenerationDiagnostic(org.powernukkitx.level.generator.ChunkGenerationState chunkState,
+      org.powernukkitx.level.generator.ChunkGenerationState demandTarget,
+      org.powernukkitx.level.generator.ChunkGenerationState requestState,
+      boolean queued, int pendingCount, int inFlightCount) { }
   public String getName(){return "test";} public long getSeed(){return 1L;}
+  public boolean isClosing(){return closing;} public void beginClosing(){closing=true;}
+  public Scheduler getScheduler(){return scheduler;}
+  public static final class Scheduler {
+    private final java.util.List<Runnable> tasks = new java.util.ArrayList<>();
+    public void scheduleTask(Runnable task){tasks.add(task);}
+    public int queuedTasks(){return tasks.size();}
+    public void runScheduledTasks(){for (Runnable task : java.util.List.copyOf(tasks)) task.run(); tasks.clear();}
+  }
   public IChunk getChunkIfLoaded(int x,int z){return null;}
   public boolean isChunkGenerating(int x,int z){return false;}
+  public GenerationDiagnostic getChunkGenerationDiagnostic(int x,int z){return new GenerationDiagnostic(null,null,null,false,0,0);}
   public boolean generateChunkToStage(int x,int z,String stage,boolean recover){return true;}
   public java.util.concurrent.CompletableFuture<IChunk> requestChunkGenerationToState(int x,int z,org.powernukkitx.level.generator.ChunkGenerationState state){return java.util.concurrent.CompletableFuture.completedFuture(null);}
 }
@@ -43,7 +58,6 @@ find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' \
   | grep -v '/finalize/PnxChunkHandle.java$' \
   | grep -v '/finalize/PnxCrossChunkFinalizer.java$' \
   | grep -v '/journal/pnx/' \
-  | grep -v '/runtime/PnxLevelExecutor.java$' \
   | grep -v '/delegate/PNXStagedBlockEntityDelegate.java$' \
   | grep -v '/delegate/PNXStagedSignDelegate.java$' \
   | grep -v '/delegate/PNXStagedMobSpawnerDelegate.java$' \
@@ -56,5 +70,6 @@ mapfile -t SOURCES < "$SOURCE_LIST"
 mkdir -p "$BUILD/classes"
 javac --release 21 -Xlint:all -Werror -d "$BUILD/classes" "${SOURCES[@]}"
 java -cp "$BUILD/classes" org.powernukkitx.level.LevelLifecycleHooksTest
+java -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PnxLevelExecutorLifecycleTest
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntimeLifecycleTest
 echo "PnxGenerationJournalRuntime Java 21 contract compile: PASS (Level.isChunkGenerating API)"

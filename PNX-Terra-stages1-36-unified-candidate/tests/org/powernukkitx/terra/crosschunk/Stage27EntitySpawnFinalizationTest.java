@@ -56,7 +56,7 @@ public final class Stage27EntitySpawnFinalizationTest {
             reopened.saved = true;
             return reopened;
         }
-        public ChunkPos position(){return new ChunkPos(chunkX,chunkZ);} public boolean isLoaded(){return true;} public boolean isGenerated(){return true;} public boolean isInitiated(){return true;}
+        public ChunkPos position(){return new ChunkPos(chunkX,chunkZ);} public boolean isGenerationComplete(){return true;} public boolean isLoaded(){return true;} public boolean isGenerated(){return true;} public boolean isInitiated(){return true;}
         public void applyProjection(NavigableMap<PlacementProjection.Position,PlacementProjection.Winner> p) { }
         public void applyEntitySpawnIntents(List<EntitySpawnIntent> intents) {
             for(EntitySpawnIntent intent:intents) if(!persistedSpawns.contains(intent.stableUuid())) {

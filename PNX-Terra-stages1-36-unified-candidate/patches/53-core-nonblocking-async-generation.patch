@@ -1,0 +1,145 @@
+diff --git a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
+index a808dd4c..7720e780 100644
+--- a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
++++ b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
+@@ -1001,12 +1085,30 @@ public final class ChunkGenerationManager {
+             return;
+         }
+ 
+-        final ChunkGenerationState resultState;
++        final CompletableFuture<ChunkGenerationState> execution;
+         try {
+-            resultState = executeTask(chunk, task);
++            execution = executeTaskAsync(chunk, task);
+         } catch (Throwable throwable) {
++            finishTaskExecution(request, chunk, task, null, throwable, false);
++            return;
++        }
++
++        boolean suspended = !execution.isDone();
++        if (suspended) {
++            // Async barriers must not occupy a generation worker or prevent their dependency
++            // chunks from being dispatched through this same manager.
++            inFlight.decrementAndGet();
++            schedule();
++        }
++        execution.whenComplete((resultState, failure) ->
++                finishTaskExecution(request, chunk, task, resultState, failure, suspended));
++    }
++
++    private void finishTaskExecution(GenerationRequest request, Chunk chunk, ChunkGenerationTask task,
++                                     ChunkGenerationState resultState, Throwable failure, boolean suspended) {
++        if (failure != null) {
+             if (!isSameChunkIdentity(chunk)) {
+-                finishTask(request);
++                finishTask(request, suspended);
+                 return;
+             }
+ 
+@@ -1071,13 +1173,13 @@ public final class ChunkGenerationManager {
+         }
+ 
+         reevaluateAround(request.chunkX, request.chunkZ);
+-        finishTask(request);
++        finishTask(request, suspended);
+     }
+ 
+-    private ChunkGenerationState executeTask(Chunk chunk, ChunkGenerationTask task) {
++    private CompletableFuture<ChunkGenerationState> executeTaskAsync(Chunk chunk, ChunkGenerationTask task) {
+         if (task.stableState() == ChunkGenerationState.NEEDS_GENERATION && !chunk.isStorageResolved()) {
+             boolean loadedFromStorage = chunk.getProvider().loadPersistentChunk(chunk);
+-            if (!isSameChunkIdentity(chunk)) return null;
++            if (!isSameChunkIdentity(chunk)) return CompletableFuture.completedFuture(null);
+ 
+             if (!chunk.isStorageResolved()) {
+                 throw new IllegalStateException(
+@@ -1085,20 +1187,24 @@ public final class ChunkGenerationManager {
+             }
+ 
+             if (loadedFromStorage) {
+-                return ChunkGenerationState.NEEDS_CFRD;
++                return CompletableFuture.completedFuture(ChunkGenerationState.NEEDS_CFRD);
+             }
+         } else if (!chunk.isInitiated()) {
+             level.initializeAcquiredChunk(chunk);
+         }
+ 
+         if (task.stableState() == ChunkGenerationState.NEEDS_LIGHTING) {
+-            return level.getInitialLightingManager().process(chunk) ? task.successState() : null;
++            return CompletableFuture.completedFuture(
++                    level.getInitialLightingManager().process(chunk) ? task.successState() : null);
+         }
+ 
+-        if (task.firstStage() == null) return task.successState();
++        if (task.firstStage() == null) return CompletableFuture.completedFuture(task.successState());
+ 
+-        generator.runGenerationTask(chunk, task);
+-        return task.successState();
++        return generator.runGenerationTaskAsync(chunk, task).thenApply(ignored -> task.successState());
++    }
++
++    private ChunkGenerationState executeTask(Chunk chunk, ChunkGenerationTask task) {
++        return executeTaskAsync(chunk, task).join();
+     }
+ 
+     private void submitCompletion(GenerationRequest request, Chunk chunk) {
+@@ -1162,7 +1268,11 @@ public final class ChunkGenerationManager {
+     }
+ 
+     private void finishTask(GenerationRequest request) {
+-        inFlight.decrementAndGet();
++        finishTask(request, false);
++    }
++
++    private void finishTask(GenerationRequest request, boolean suspended) {
++        if (!suspended) inFlight.decrementAndGet();
+         level.releaseGenerationTask(request.chunkHash);
+         schedule();
+     }
+diff --git a/src/main/java/org/powernukkitx/level/generator/Generator.java b/src/main/java/org/powernukkitx/level/generator/Generator.java
+index bb9692d4..a1f32440 100644
+--- a/src/main/java/org/powernukkitx/level/generator/Generator.java
++++ b/src/main/java/org/powernukkitx/level/generator/Generator.java
+@@ -111,6 +111,20 @@ public abstract class Generator implements BlockID {
+      * @param task generation task
+      */
+     public final void runGenerationTask(IChunk chunk, ChunkGenerationTask task) {
++        runGenerationTaskAsync(chunk, task).join();
++    }
++
++    /**
++     * Executes a generation task as an asynchronous stage chain. Synchronous stages execute on
++     * the calling thread; an asynchronous stage releases that thread until its completion signal
++     * resolves, then the remaining stages continue on the thread that completes the signal.
++     *
++     * @param chunk target chunk
++     * @param task generation task
++     * @return completion signal for the task
++     */
++    public final @NotNull CompletableFuture<Void> runGenerationTaskAsync(
++            @NotNull IChunk chunk, @NotNull ChunkGenerationTask task) {
+         Preconditions.checkNotNull(chunk);
+ 
+         Preconditions.checkNotNull(task);
+@@ -123,14 +137,17 @@ public abstract class Generator implements BlockID {
+             throw new IllegalStateException("Generation stage '" + task.firstStage() + "' does not exist in generator '" + getName() + "'");
+         }
+ 
++        CompletableFuture<Void> completion = CompletableFuture.completedFuture(null);
+         while (stage != null) {
+-            stage.applyAsync(context).join();
+-            if (stage.name().equals(task.lastStage())) return;
++            GenerateStage current = stage;
++            completion = completion.thenCompose(ignored -> current.applyAsync(context));
++            if (current.name().equals(task.lastStage())) return completion;
+ 
+-            stage = stage.getNextStage();
++            stage = current.getNextStage();
+         }
+ 
+-        throw new IllegalStateException("Generation task '" + task.name() + "' reached the end of generator '" + getName() + "' before stage '" + task.lastStage() + "'");
++        return CompletableFuture.failedFuture(new IllegalStateException("Generation task '" + task.name()
++                + "' reached the end of generator '" + getName() + "' before stage '" + task.lastStage() + "'"));
+     }
+ 
+     private GenerateStage findStage(String name) {

@@ -64,7 +64,7 @@ JAVA
 cat > "$STUB/org/powernukkitx/level/Level.java" <<'JAVA'
 package org.powernukkitx.level;
 import org.powernukkitx.scheduler.ServerScheduler;
-public final class Level {private final ServerScheduler scheduler=new ServerScheduler();private int blockEntities;public ServerScheduler getScheduler(){return scheduler;}public void tick(){scheduler.drain();}public void addBlockEntity(){blockEntities++;}public void removeBlockEntity(){blockEntities--;}public int blockEntityCount(){return blockEntities;}}
+public final class Level {private final ServerScheduler scheduler=new ServerScheduler();private int blockEntities;public ServerScheduler getScheduler(){return scheduler;}public boolean isClosing(){return false;}public void tick(){scheduler.drain();}public void addBlockEntity(){blockEntities++;}public void removeBlockEntity(){blockEntities--;}public int blockEntityCount(){return blockEntities;}}
 JAVA
 cat > "$STUB/org/powernukkitx/level/DimensionData.java" <<'JAVA'
 package org.powernukkitx.level;

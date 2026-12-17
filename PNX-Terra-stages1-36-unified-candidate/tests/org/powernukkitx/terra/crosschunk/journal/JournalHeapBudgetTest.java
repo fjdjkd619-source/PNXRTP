@@ -1,6 +1,7 @@
 package org.powernukkitx.terra.crosschunk.journal;
 
 import java.io.IOException;
+import java.util.concurrent.atomic.AtomicReference;
 
 /** Deterministic checks for weighted process-wide heap admission. */
 public final class JournalHeapBudgetTest {
@@ -12,6 +13,7 @@ public final class JournalHeapBudgetTest {
         estimatesConservativeWeightsWithoutOverflow();
         tracksAndReleasesProcessWideReservations();
         configuredNonJournalFloorFailsClosed();
+        heapSnapshotRemainsValidDuringConcurrentAllocation();
         System.out.println("JournalHeapBudgetTest: PASS");
     }
 
@@ -56,6 +58,32 @@ public final class JournalHeapBudgetTest {
             if (previous == null) System.clearProperty(FLOOR_PROPERTY);
             else System.setProperty(FLOOR_PROPERTY, previous);
         }
+    }
+
+    private static void heapSnapshotRemainsValidDuringConcurrentAllocation() throws Exception {
+        AtomicReference<Throwable> allocationFailure = new AtomicReference<>();
+        java.util.concurrent.atomic.AtomicLong checksum = new java.util.concurrent.atomic.AtomicLong();
+        Thread allocator = new Thread(() -> {
+            try {
+                for (int i = 0; i < 512; i++) {
+                    byte[] pressure = new byte[64 * 1024];
+                    pressure[0] = (byte) i;
+                    checksum.addAndGet(pressure[0]);
+                }
+            } catch (Throwable failure) {
+                allocationFailure.set(failure);
+            }
+        }, "journal-heap-snapshot-test");
+        allocator.start();
+        for (int i = 0; i < 256; i++) {
+            require(JournalHeapBudget.availableBytesForTest() >= 0L,
+                    "heap admission returned a negative available-byte count");
+        }
+        allocator.join();
+        if (allocationFailure.get() != null) {
+            throw new AssertionError("concurrent heap allocation failed", allocationFailure.get());
+        }
+        require(checksum.get() != 0L, "allocation pressure was not observed");
     }
 
     private static void expectIOException(IoAction action) throws Exception {

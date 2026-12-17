@@ -263,7 +263,13 @@ public final class LevelDBStorage {
     }
 
     private void writeChunk(IChunk chunk, boolean synchronous) throws IOException {
-        if (chunk.getGenerationState() != ChunkGenerationState.COMPLETE) return;
+        if (chunk.getGenerationState() != ChunkGenerationState.COMPLETE) {
+            if (synchronous) {
+                throw new IOException("Cannot durably persist chunk " + chunk.getX() + "," + chunk.getZ()
+                        + " before generation completes: " + chunk.getGenerationState());
+            }
+            return;
+        }
 
         LevelChunkMetaData persistedMetaData = null;
         BiomeState biomeState = chunk.getBiomeState();

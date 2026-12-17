@@ -111,6 +111,20 @@ public abstract class Generator implements BlockID {
      * @param task generation task
      */
     public final void runGenerationTask(IChunk chunk, ChunkGenerationTask task) {
+        runGenerationTaskAsync(chunk, task).join();
+    }
+
+    /**
+     * Executes a generation task as an asynchronous stage chain. Synchronous stages execute on
+     * the calling thread; an asynchronous stage releases that thread until its completion signal
+     * resolves, then the remaining stages continue on the thread that completes the signal.
+     *
+     * @param chunk target chunk
+     * @param task generation task
+     * @return completion signal for the task
+     */
+    public final @NotNull CompletableFuture<Void> runGenerationTaskAsync(
+            @NotNull IChunk chunk, @NotNull ChunkGenerationTask task) {
         Preconditions.checkNotNull(chunk);
 
         Preconditions.checkNotNull(task);
@@ -123,14 +137,17 @@ public abstract class Generator implements BlockID {
             throw new IllegalStateException("Generation stage '" + task.firstStage() + "' does not exist in generator '" + getName() + "'");
         }
 
+        CompletableFuture<Void> completion = CompletableFuture.completedFuture(null);
         while (stage != null) {
-            stage.applyAsync(context).join();
-            if (stage.name().equals(task.lastStage())) return;
+            GenerateStage current = stage;
+            completion = completion.thenCompose(ignored -> current.applyAsync(context));
+            if (current.name().equals(task.lastStage())) return completion;
 
-            stage = stage.getNextStage();
+            stage = current.getNextStage();
         }
 
-        throw new IllegalStateException("Generation task '" + task.name() + "' reached the end of generator '" + getName() + "' before stage '" + task.lastStage() + "'");
+        return CompletableFuture.failedFuture(new IllegalStateException("Generation task '" + task.name()
+                + "' reached the end of generator '" + getName() + "' before stage '" + task.lastStage() + "'"));
     }
 
     private GenerateStage findStage(String name) {

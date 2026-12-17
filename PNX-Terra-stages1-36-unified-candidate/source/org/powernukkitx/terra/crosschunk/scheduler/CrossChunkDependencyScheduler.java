@@ -18,6 +18,10 @@ import java.util.concurrent.locks.ReentrantLock;
  */
 public final class CrossChunkDependencyScheduler implements AutoCloseable {
     private static final System.Logger LOGGER = System.getLogger(CrossChunkDependencyScheduler.class.getName());
+    private static final boolean TRACE_IN_FLIGHT_ANCHORS = Boolean.getBoolean("pnx.terra.traceGenerationDemand");
+    private static final int MAX_IN_FLIGHT_DIAGNOSTIC_LOGS = 512;
+    private static final java.util.concurrent.atomic.AtomicInteger IN_FLIGHT_DIAGNOSTIC_LOGS =
+            new java.util.concurrent.atomic.AtomicInteger();
     private static final int MAX_REACH_BLOCKS = 4096;
     // Bound per-target memory and dependency fan-out before constructing the anchor set.
     // The 256-block runtime fallback requires 1,089 anchors and remains supported.
@@ -89,11 +93,18 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                     barriersByAnchor.computeIfAbsent(anchor, ignored -> new HashSet<>()).add(barrier);
                 }
             }
+        }finally{lock.unlock();}
+
+        refreshCompletedAnchors(barrier);
+        lock.lock();try{
+            ensureOpen();
+            if(targets.get(target)!=barrier)
+                throw new IllegalStateException("Target barrier changed while registration was in progress");
             if(requestDependencies){
                 for(ChunkPos anchor:expected){
                     // A source anchor already being populated in this runtime will publish its own
                     // completion marker. Re-requesting it can recursively queue/reset its stage.
-                    if(!journal.isAnchorCompleted(worldKey,anchor)&&!sessions.containsKey(anchor)
+                    if(!barrier.completedAnchors.contains(anchor)&&!sessions.containsKey(anchor)
                             &&requestedAnchors.add(anchor)) {
                         submittingAnchors.add(anchor);
                         toRequest.add(anchor);
@@ -226,7 +237,11 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
     }
 
     private void retryMissingAnchors(TargetBarrier barrier) {
+        // Recovered durable completions are loaded at registration. Live completions are published
+        // by AnchorSession.tryComplete through refreshDependents, so retry polling must not reread
+        // every incomplete anchor from the disk-backed index on each 250 ms retry cycle.
         List<ChunkPos> missing = new ArrayList<>();
+        List<ChunkPos> inFlightSamples = new ArrayList<>(8);
         int acceptedRequestsStillInFlight = 0;
         int completedAnchors = 0;
         lock.lock();
@@ -234,19 +249,28 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
             barrier.retryScheduled = false;
             if (closed || barrier.ready.isDone()) return;
             for (ChunkPos anchor : barrier.expected) {
-                if (journal.isAnchorCompleted(worldKey, anchor)) completedAnchors++;
+                boolean anchorCompleted = barrier.completedAnchors.contains(anchor);
+                if (anchorCompleted) completedAnchors++;
                 // An accepted generation request is already in PNX's queue or running. Reissuing
                 // it can reset a live anchor back to GENERATED in the runtime requester, causing
                 // duplicate population and invalidating its active AnchorSession. Retry only
                 // requests that were rejected (queue full) or never accepted.
-                if (journal.isAnchorCompleted(worldKey, anchor) || sessions.containsKey(anchor)) continue;
+                if (anchorCompleted || sessions.containsKey(anchor)) continue;
                 if (requestedAnchors.contains(anchor)) {
                     // A requester invocation reserved by another target is not yet visible to
                     // PNX queue inspection. Never reclaim it while that call is still executing.
-                    if (submittingAnchors.contains(anchor)) { acceptedRequestsStillInFlight++; continue; }
+                    if (submittingAnchors.contains(anchor)) {
+                        acceptedRequestsStillInFlight++;
+                        addInFlightSample(inFlightSamples, anchor);
+                        continue;
+                    }
                     // Requests are shared across overlapping target barriers. Keep the shared
                     // lease while PNX owns the queue slot; reclaim it only after PNX releases it.
-                    if (requester.isInFlight(anchor)) { acceptedRequestsStillInFlight++; continue; }
+                    if (requester.isInFlight(anchor)) {
+                        acceptedRequestsStillInFlight++;
+                        addInFlightSample(inFlightSamples, anchor);
+                        continue;
+                    }
                     requestedAnchors.remove(anchor);
                 }
                 if (requestedAnchors.add(anchor)) {
@@ -257,9 +281,17 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
             activeRequesterCalls += missing.size();
         } finally { lock.unlock(); }
         if (barrier.firstRetryDiagnostic.compareAndSet(false, true)) {
-            LOGGER.log(System.Logger.Level.INFO, String.format("[PNX-Terra] Cross-chunk barrier pending target=%s expected=%d completed=%d acceptedInFlight=%d retryableMissing=%d firstMissing=%s",
+            int diagnosticLog = TRACE_IN_FLIGHT_ANCHORS ? IN_FLIGHT_DIAGNOSTIC_LOGS.incrementAndGet() : 0;
+            String inFlightDetails = diagnosticLog > 0 && diagnosticLog <= MAX_IN_FLIGHT_DIAGNOSTIC_LOGS
+                    ? inFlightSamples.stream().map(anchor -> anchor + "{" + requester.describe(anchor) + "}").toList().toString()
+                    : "[]";
+            LOGGER.log(System.Logger.Level.INFO, String.format("[PNX-Terra] Cross-chunk barrier pending target=%s expected=%d completed=%d acceptedInFlight=%d retryableMissing=%d firstMissing=%s inFlightSamples=%s",
                     barrier.target, barrier.expected.size(), completedAnchors, acceptedRequestsStillInFlight,
-                    missing.size(), missing.stream().limit(12).toList()));
+                    missing.size(), missing.stream().limit(12).toList(), inFlightDetails));
+            if (diagnosticLog == MAX_IN_FLIGHT_DIAGNOSTIC_LOGS + 1) {
+                LOGGER.log(System.Logger.Level.INFO,
+                        "[PNX-Terra] In-flight anchor diagnostic capped at {0} entries", MAX_IN_FLIGHT_DIAGNOSTIC_LOGS);
+            }
         }
         for (int requestIndex=0;requestIndex<missing.size();requestIndex++) {
             ChunkPos anchor=missing.get(requestIndex);
@@ -308,14 +340,41 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
 
     private void refresh(TargetBarrier barrier){
         if(barrier.ready.isDone())return;
-        for(ChunkPos anchor:barrier.expected)if(!journal.isAnchorCompleted(worldKey,anchor))return;
+        if(barrier.completedAnchors.size()!=barrier.expected.size())return;
         barrier.ready.complete(null);
     }
+
+    /** Reads durable completion state outside the scheduler lock, then merges only positive results. */
+    private void refreshCompletedAnchors(TargetBarrier barrier){
+        List<ChunkPos> candidates=new ArrayList<>();
+        lock.lock();try{
+            if(closed||barrier.ready.isDone()||targets.get(barrier.target)!=barrier)return;
+            for(ChunkPos anchor:barrier.expected){
+                if(!barrier.completedAnchors.contains(anchor))candidates.add(anchor);
+            }
+        }finally{lock.unlock();}
+        if(candidates.isEmpty())return;
+
+        Set<ChunkPos> completed=new HashSet<>();
+        for(ChunkPos anchor:candidates){
+            if(journal.isAnchorCompleted(worldKey,anchor))completed.add(anchor);
+        }
+        if(completed.isEmpty())return;
+        lock.lock();try{
+            if(closed||barrier.ready.isDone()||targets.get(barrier.target)!=barrier)return;
+            barrier.completedAnchors.addAll(completed);
+            refresh(barrier);
+        }finally{lock.unlock();}
+    }
+
     private void refreshDependents(ChunkPos completedAnchor) {
         Set<TargetBarrier> dependents = barriersByAnchor.get(completedAnchor);
         if (dependents == null || dependents.isEmpty()) return;
         // Completing a future can synchronously unregister its barrier; iterate a stable snapshot.
-        for (TargetBarrier barrier : List.copyOf(dependents)) refresh(barrier);
+        for (TargetBarrier barrier : List.copyOf(dependents)) {
+            barrier.completedAnchors.add(completedAnchor);
+            refresh(barrier);
+        }
     }
 
     private void unregisterBarrier(TargetBarrier barrier) {
@@ -340,12 +399,20 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
 
         /** True only when the requester can reliably inspect its external generation queue. */
         default boolean canObserveInFlight() { return false; }
+
+        /** Returns a bounded diagnostic snapshot for an accepted in-flight anchor. */
+        default String describe(ChunkPos anchor) { return "in-flight"; }
+    }
+
+    private static void addInFlightSample(List<ChunkPos> samples, ChunkPos anchor) {
+        if (samples.size() < 8) samples.add(anchor);
     }
 
     private final class TargetBarrier{
         final ChunkPos target;
         final java.util.concurrent.atomic.AtomicBoolean firstRetryDiagnostic = new java.util.concurrent.atomic.AtomicBoolean();
         final Set<ChunkPos> expected;final int maxReachX,maxReachZ;
+        final Set<ChunkPos> completedAnchors=new HashSet<>();
         final CompletableFuture<Void> ready=new CompletableFuture<>();
         boolean retryScheduled;
         TargetBarrier(ChunkPos target,Set<ChunkPos> expected,int maxReachX,int maxReachZ){this.target=target;this.expected=expected;this.maxReachX=maxReachX;this.maxReachZ=maxReachZ;}

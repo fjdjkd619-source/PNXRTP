@@ -135,6 +135,28 @@ public final class Stage37WalRecoveryTest {
             JournalStatsCheck.check(reopened.stats());
         }
 
+        Path waterLayers = directory.resolve("water-layers.wal");
+        ChunkPos waterTarget = new ChunkPos(1, 0);
+        byte[] baseState = new byte[]{0x11, 0x22};
+        byte[] flowingWaterState = new byte[]{0x33, 0x44};
+        PlacementRecord crossChunkWater = new PlacementRecord(
+                new PlacementKey("water-world", 123L, new ChunkPos(0, 0), "water-test", "test:waterlogged",
+                        15, 64, 8, 0, 0),
+                List.of(new BlockWrite(16, 64, 8, 0, baseState),
+                        new BlockWrite(16, 64, 8, 1, flowingWaterState)));
+        try (PlacementJournal journal = new PlacementJournal(waterLayers)) {
+            journal.appendPlacement(crossChunkWater);
+        }
+        try (PlacementJournal recovered = new PlacementJournal(waterLayers)) {
+            var projection = PlacementProjection.resolve(recovered.placementsFor(waterTarget), waterTarget);
+            var base = projection.get(new PlacementProjection.Position(16, 64, 8, 0));
+            var fluid = projection.get(new PlacementProjection.Position(16, 64, 8, 1));
+            check(base != null && Arrays.equals(base.write().canonicalState(), baseState),
+                    "cross-chunk WAL recovery preserves the base state at layer zero");
+            check(fluid != null && Arrays.equals(fluid.write().canonicalState(), flowingWaterState),
+                    "cross-chunk WAL recovery preserves exact flowing-water bytes at layer one");
+        }
+
         Path closed = directory.resolve("closed.wal");
         PlacementJournal journal = new PlacementJournal(closed);
         journal.close();

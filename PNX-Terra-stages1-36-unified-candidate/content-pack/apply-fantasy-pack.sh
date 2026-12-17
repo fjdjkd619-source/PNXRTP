@@ -270,9 +270,10 @@ PY
 # R5 continental rebalance + R4 terrain parameters for Terra 6.6.1.
 # The pinned TerraOverworldConfig baseline uses continental-scale=2 and
 # continental-offset=0.15. Scale controls continent size, not land ratio;
-# offset controls land ratio (land% ~= 50 * (offset + 1)). Keep large,
-# coherent continents and bias the target toward roughly 67.5% land.
-# This is a config correction, not a runtime-certified land/ocean percentage.
+# offset controls the continental noise distribution. The pinned formula is a
+# theoretical reference, so retain the runtime provider sample as the land-share
+# acceptance check. At the fixed smoke seed, offset 0.35 produced 90.23% land;
+# offset 0 produced 67.19% while retaining fantasy-biome hits.
 python3 - "$TERRA_CONFIG/customization.yml" "$TERRA_CONFIG/R5-OVERLAY-APPLIED.txt" <<'PY'
 from pathlib import Path
 import re
@@ -285,7 +286,7 @@ values = {
     "terrain-height": "230",
     "terrain-ocean-base-y-level": "60",
     "terrain-ocean-depth": "100",
-    "continental-offset": "0.35",
+    "continental-offset": "0",
     "continental-spread": "1",
     "continental-scale": "2",
     "elevation-scale": "1.05",
@@ -325,7 +326,7 @@ import re
 import sys
 
 text = Path(sys.argv[1]).read_text(encoding="utf-8")
-expected = {"continental-scale": "2", "continental-offset": "0.35"}
+expected = {"continental-scale": "2", "continental-offset": "0"}
 for key, value in expected.items():
     matches = re.findall(rf"(?m)^{re.escape(key)}:\s*([^#\r\n]+)", text)
     if len(matches) != 1 or matches[0].strip() != value:

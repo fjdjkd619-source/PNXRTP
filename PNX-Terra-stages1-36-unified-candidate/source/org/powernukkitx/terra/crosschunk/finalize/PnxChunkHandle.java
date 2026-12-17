@@ -4,6 +4,7 @@ import org.powernukkitx.block.BlockState;
 import org.powernukkitx.level.Level;
 import org.powernukkitx.level.format.IChunk;
 import org.powernukkitx.level.format.leveldb.LevelDBProvider;
+import org.powernukkitx.level.generator.ChunkGenerationState;
 import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
 import org.powernukkitx.terra.crosschunk.journal.PlacementProjection;
 import org.powernukkitx.terra.crosschunk.journal.EntitySpawnIntent;
@@ -31,6 +32,7 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
 
     public IChunk chunk() { return chunk; }
     @Override public ChunkPos position() { return new ChunkPos(chunk.getX(), chunk.getZ()); }
+    @Override public boolean isGenerationComplete() { return chunk.getGenerationState() == ChunkGenerationState.COMPLETE; }
     @Override public boolean isLoaded() { return chunk.isLoaded(); }
     @Override public boolean isGenerated() { return chunk.isGenerated(); }
     @Override public boolean isInitiated() { return chunk.isInitiated(); }
@@ -182,6 +184,10 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
 
     @Override
     public void saveDurably() throws IOException {
+        if (chunk.getGenerationState() != ChunkGenerationState.COMPLETE) {
+            throw new IOException("Target chunk has not completed PNX generation: " + position()
+                    + " state=" + chunk.getGenerationState());
+        }
         if (chunk.getProvider() == null) throw new IOException("Target chunk has no storage provider");
         if (!(chunk.getProvider() instanceof LevelDBProvider provider)) {
             throw new IOException("Durable Terra finalization requires the pinned LevelDBProvider; refusing a non-durable fallback");

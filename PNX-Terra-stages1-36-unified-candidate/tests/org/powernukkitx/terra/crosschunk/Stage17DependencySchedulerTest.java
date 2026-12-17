@@ -61,13 +61,30 @@ public final class Stage17DependencySchedulerTest {
             check(ready.isDone(),"completed dependencies restored after restart");
         }
         Path wideWal=journalRoot.resolve("wide-world.wal");
+        Set<ChunkPos> wideAnchors=CrossChunkDependencyScheduler.expectedAnchors(new ChunkPos(0,0),16,16);
+        check(wideAnchors.size()==9,"wide dependency envelope includes all overlapping anchor chunks");
+        try(PlacementJournal journal=new PlacementJournal(wideWal)){
+            CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal);
+            int precompleted=0;
+            for(ChunkPos anchor:wideAnchors){
+                if(precompleted==4)break;
+                scheduler.openAnchor(anchor).finishPopulation();
+                precompleted++;
+            }
+            check(precompleted==4,"four source anchors are durably complete before restart");
+        }
         try(PlacementJournal journal=new PlacementJournal(wideWal)){
             CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal);
             var ready=scheduler.registerTarget(new ChunkPos(0,0),16,16,false);
-            Set<ChunkPos> anchors=CrossChunkDependencyScheduler.expectedAnchors(new ChunkPos(0,0),16,16);
-            check(anchors.size()==9,"wide dependency envelope includes all overlapping anchor chunks");
-            int completed=0;
-            for(ChunkPos anchor:anchors){var session=scheduler.openAnchor(anchor);session.finishPopulation();completed++;if(completed<anchors.size())check(!ready.isDone(),"target remains blocked until every source anchor completes");}
+            check(!ready.isDone(),"recovered completed anchors do not release an incomplete target barrier");
+            int completed=4;
+            for(ChunkPos anchor:wideAnchors){
+                if(completed>=wideAnchors.size())break;
+                if(journal.isAnchorCompleted("world",anchor))continue;
+                scheduler.openAnchor(anchor).finishPopulation();
+                completed++;
+                if(completed<wideAnchors.size())check(!ready.isDone(),"target remains blocked until every source anchor completes");
+            }
             check(ready.isDone(),"wide target barrier releases after final source anchor");
         }
 

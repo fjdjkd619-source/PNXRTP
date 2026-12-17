@@ -25,10 +25,30 @@ public final class BlockStatePropertyBridge {
         bridge.mapIdentifier("minecraft:cobblestone_stairs", "minecraft:stone_stairs");
         bridge.mapIdentifier("minecraft:stone_stairs", "minecraft:normal_stone_stairs");
         bridge.mapIdentifier("minecraft:spawner", "minecraft:mob_spawner");
+        bridge.mapIdentifier("minecraft:big_dripleaf_stem", "minecraft:big_dripleaf");
+        bridge.mapIdentifier("minecraft:small_dripleaf", "minecraft:small_dripleaf_block");
         bridge.mapIdentifier("minecraft:flowering_azalea_leaves", "minecraft:azalea_leaves_flowered");
         bridge.mapIdentifier("minecraft:cobweb", "minecraft:web");
         bridge.mapIdentifier("minecraft:sugar_cane", "minecraft:reeds");
+        bridge.mapIdentifier("minecraft:magma_block", "minecraft:magma");
+        bridge.mapIdentifier("minecraft:tall_seagrass", "minecraft:seagrass");
+        bridge.mapIdentifier("minecraft:kelp_plant", "minecraft:kelp");
+        bridge.mapIdentifier("minecraft:beetroots", "minecraft:beetroot");
+        bridge.mapIdentifier("minecraft:melon", "minecraft:melon_block");
+        bridge.mapIdentifier("minecraft:terracotta", "minecraft:hardened_clay");
+        bridge.mapIdentifier("minecraft:rooted_dirt", "minecraft:dirt_with_roots");
+        bridge.mapIdentifier("minecraft:dead_bush", "minecraft:deadbush");
+        bridge.mapIdentifier("minecraft:lily_pad", "minecraft:waterlily");
+        bridge.mapIdentifier("minecraft:cave_vines_plant", "minecraft:cave_vines");
+        bridge.mapIdentifier("minecraft:oak_sign", "minecraft:standing_sign");
+        for (String wood : Set.of("spruce", "birch", "jungle", "acacia", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped", "poplar")) {
+            bridge.mapIdentifier("minecraft:" + wood + "_sign", "minecraft:" + wood + "_standing_sign");
+        }
+        bridge.mapIdentifier("minecraft:dark_oak_sign", "minecraft:darkoak_standing_sign");
         bridge.hideProperty("minecraft:chest", "type", "single");
+        bridge.hideProperty("minecraft:campfire", "signal_fire", "true");
+        bridge.hideProperty("minecraft:pale_moss_carpet", "bottom", "false");
+        bridge.hideProperty("minecraft:grass_block", "snowy", "true");
         bridge.hideProperty("minecraft:bamboo", "age", "1");
         for (String mushroom : Set.of("minecraft:brown_mushroom_block", "minecraft:red_mushroom_block", "minecraft:mushroom_stem")) {
             for (String face : Set.of("up", "down", "north", "east", "south", "west")) {
@@ -110,23 +130,58 @@ public final class BlockStatePropertyBridge {
         Objects.requireNonNull(pnxPropertyNames, "pnxPropertyNames");
         Objects.requireNonNull(pnxAllowedValues, "pnxAllowedValues");
         String pnxId = identifiers.getOrDefault(terra.identifier(), terra.identifier());
+        if (terra.identifier().equals("minecraft:cave_vines") || terra.identifier().equals("minecraft:cave_vines_plant")) {
+            boolean berries = "true".equals(terra.properties().get("berries"));
+            if (terra.properties().containsKey("berries") && !berries && !"false".equals(terra.properties().get("berries"))) {
+                throw new IllegalArgumentException("Invalid cave vines berries property: " + terra.properties().get("berries"));
+            }
+            if (berries) {
+                pnxId = terra.identifier().endsWith("_plant")
+                        ? "minecraft:cave_vines_body_with_berries" : "minecraft:cave_vines_head_with_berries";
+            }
+        }
         if (pnxBlockIdentifiers != null && !pnxBlockIdentifiers.contains(pnxId)) {
             throw new IllegalArgumentException("PNX block identifier is not registered: " + pnxId);
         }
         TreeMap<String, String> translated = new TreeMap<>();
-        if (terra.identifier().equals("minecraft:sculk_vein")) {
+        if (terra.identifier().equals("minecraft:big_dripleaf")
+                || terra.identifier().equals("minecraft:big_dripleaf_stem")) {
+            Set<String> headValues = pnxAllowedValues.get("big_dripleaf_head");
+            String headValue = terra.identifier().endsWith("_stem") ? "false" : "true";
+            if (!pnxPropertyNames.contains("big_dripleaf_head")
+                    || headValues == null || !headValues.equals(Set.of("false", "true"))) {
+                throw new IllegalArgumentException("PNX big dripleaf schema cannot represent head/stem variants");
+            }
+            translated.put("big_dripleaf_head", headValue);
+        }
+        if (terra.identifier().equals("minecraft:sculk_vein")
+                || terra.identifier().equals("minecraft:glow_lichen")) {
             int faceBits = 0;
             Map<String, Integer> faces = Map.of("down", 0, "up", 1, "south", 2, "west", 3, "north", 4, "east", 5);
             for (var entry : terra.properties().entrySet()) {
                 Integer bit = faces.get(entry.getKey());
                 if (bit == null || (!entry.getValue().equals("true") && !entry.getValue().equals("false"))) {
-                    throw new IllegalArgumentException("Invalid sculk vein face property: " + entry);
+                    throw new IllegalArgumentException("Invalid multi-face block property for " + terra.identifier() + ": " + entry);
                 }
                 if (entry.getValue().equals("true")) faceBits |= 1 << bit;
             }
             translated.put("multi_face_direction_bits", Integer.toString(faceBits));
         }
+        if (terra.identifier().equals("minecraft:vine")) {
+            int faceBits = 0;
+            Map<String, Integer> faces = Map.of("south", 1, "west", 2, "north", 4, "east", 8);
+            for (var entry : terra.properties().entrySet()) {
+                Integer bit = faces.get(entry.getKey());
+                if (bit == null || (!entry.getValue().equals("true") && !entry.getValue().equals("false"))) {
+                    throw new IllegalArgumentException("Invalid vine face property: " + entry);
+                }
+                if (entry.getValue().equals("true")) faceBits |= bit;
+            }
+            translated.put("vine_direction_bits", Integer.toString(faceBits));
+        }
         for (var entry : terra.properties().entrySet()) {
+            if ((terra.identifier().equals("minecraft:cave_vines") || terra.identifier().equals("minecraft:cave_vines_plant"))
+                    && entry.getKey().equals("berries")) continue;
             if (terra.identifier().endsWith("_leaves") && entry.getKey().equals("distance")) {
                 try {
                     int distance = Integer.parseInt(entry.getValue());
@@ -136,8 +191,11 @@ public final class BlockStatePropertyBridge {
                 }
                 continue;
             }
-            if (terra.identifier().equals("minecraft:sculk_vein")
+            if ((terra.identifier().equals("minecraft:sculk_vein")
+                    || terra.identifier().equals("minecraft:glow_lichen"))
                     && Set.of("down", "up", "south", "west", "north", "east").contains(entry.getKey())) continue;
+            if (terra.identifier().equals("minecraft:vine")
+                    && Set.of("south", "west", "north", "east").contains(entry.getKey())) continue;
             String hiddenDefault = hiddenProperties.get(new HiddenPropertyKey(terra.identifier(), entry.getKey()));
             if (hiddenDefault != null) {
                 if (!hiddenDefault.equals(entry.getValue())) {
@@ -213,11 +271,18 @@ public final class BlockStatePropertyBridge {
     public synchronized Map.Entry<String, String> toTerraProperty(String pnxBlockId, String pnxPropertyName,
                                                                     String pnxValue) {
         requireId(pnxBlockId);
+        return toTerraProperty(pnxBlockId, toTerraIdentifier(pnxBlockId), pnxPropertyName, pnxValue);
+    }
+
+    /** Reverse a PNX property using the Terra identifier resolved from the full state. */
+    public synchronized Map.Entry<String, String> toTerraProperty(String pnxBlockId, String terraBlock,
+                                                                    String pnxPropertyName, String pnxValue) {
+        requireId(pnxBlockId);
+        requireId(terraBlock);
         if (pnxPropertyName == null || !pnxPropertyName.matches("(?:[a-z0-9_.-]+:)?[a-z0-9_]+")
                 || pnxValue == null || pnxValue.isBlank()) {
             throw new IllegalArgumentException("Invalid PNX property");
         }
-        String terraBlock = toTerraIdentifier(pnxBlockId);
         String hiddenDefault = hiddenProperties.get(new HiddenPropertyKey(terraBlock, pnxPropertyName));
         if (hiddenDefault != null) {
             if (hiddenDefault.equals(pnxValue)) return null;

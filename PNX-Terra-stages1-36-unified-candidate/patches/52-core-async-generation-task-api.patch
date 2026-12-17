@@ -14,9 +14,12 @@ diff --git a/src/main/java/org/powernukkitx/level/generator/GenerateStage.java b
      public abstract void apply(ChunkGenerateContext context);
  
 +    /**
-+     * Executes this stage through an asynchronous completion boundary.
-+     * The default keeps existing stages synchronous on the generation worker;
-+     * stages with asynchronous dependencies may override this method.
++     * Executes this stage through an asynchronous completion boundary. The default keeps
++     * existing stages synchronous on the generation worker; stages with asynchronous
++     * dependencies may override this method.
++     *
++     * @param context generation context
++     * @return completion signal for this stage
 +     */
 +    public CompletableFuture<Void> applyAsync(ChunkGenerateContext context) {
 +        try {

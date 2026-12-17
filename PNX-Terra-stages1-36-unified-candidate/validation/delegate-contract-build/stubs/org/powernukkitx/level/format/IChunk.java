@@ -1,0 +1,1 @@
+package org.powernukkitx.level.format; import org.powernukkitx.block.BlockState; public interface IChunk{int getX();int getZ();void setBlockState(int x,int y,int z,BlockState s);BlockState getBlockState(int x,int y,int z);}

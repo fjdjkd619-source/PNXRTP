@@ -4,7 +4,6 @@ import org.powernukkitx.block.BlockFlowingWater;
 import org.powernukkitx.block.BlockAir;
 import org.powernukkitx.block.BlockID;
 import org.powernukkitx.level.format.IChunk;
-import org.powernukkitx.terra.PNXAdapter;
 import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec;
 import org.powernukkitx.terra.crosschunk.water.WaterLayerPolicy;
 import com.dfsek.terra.api.block.state.BlockState;
@@ -24,8 +23,9 @@ public record PNXProtoChunk(IChunk chunk) implements ProtoChunk {
 
     @Override
     public void setBlock(int x, int y, int z, @NotNull BlockState blockState) {
-        var wrapped = blockState instanceof PNXBlockStateDelegate.Waterlogged state ? state : null;
-        var innerBlockState = (wrapped != null ? wrapped.base() : (PNXBlockStateDelegate) blockState).innerBlockState();
+        BlockState nativeState = blockState instanceof PNXBlockEntityState entityState ? entityState.base() : blockState;
+        var wrapped = nativeState instanceof PNXBlockStateDelegate.Waterlogged state ? state : null;
+        var innerBlockState = (wrapped != null ? wrapped.base() : (PNXBlockStateDelegate) nativeState).innerBlockState();
         org.powernukkitx.block.BlockState oldBase = chunk.getBlockState(x, y, z);
         org.powernukkitx.block.BlockState oldLayerOne = chunk.getBlockState(x, y, z, 1);
         boolean oldBaseFluid = isWaterIdentifier(oldBase.getIdentifier());
@@ -51,13 +51,16 @@ public record PNXProtoChunk(IChunk chunk) implements ProtoChunk {
         boolean waterlogged = WaterLayerPolicy.selectWaterlogged(
                 hasWaterloggedProperty ? explicitWaterlogged : null, supportsWaterlogging, previousFluid);
 
-        byte[] waterState;
-        try {
-            org.powernukkitx.block.BlockState preserved = oldLayerOneFluid ? oldLayerOne
-                    : oldBaseFluid ? oldBase : water;
-            waterState = PnxBlockStateCodec.encode(preserved);
-        } catch (IOException invalidWaterState) {
-            throw new IllegalStateException("Could not encode canonical/preserved PNX water state", invalidWaterState);
+        byte[] waterState = null;
+        if (intrinsicWaterPlant || waterlogged) {
+            try {
+                org.powernukkitx.block.BlockState preserved = wrapped != null && wrapped.waterState() != null
+                        ? wrapped.waterState() : oldLayerOneFluid ? oldLayerOne
+                        : oldBaseFluid ? oldBase : water;
+                waterState = PnxBlockStateCodec.encode(preserved);
+            } catch (IOException invalidWaterState) {
+                throw new IllegalStateException("Could not encode canonical/preserved PNX water state", invalidWaterState);
+            }
         }
 
         WaterLayerPolicy.Result policy = WaterLayerPolicy.resolve(identifier,
@@ -89,7 +92,7 @@ public record PNXProtoChunk(IChunk chunk) implements ProtoChunk {
     @Override
     public @NotNull
     BlockState getBlock(int i, int i1, int i2) {
-        return PNXAdapter.adapt(chunk.getBlockState(i, i1, i2));
+        return PNXBlockStateDelegate.fromLayers(chunk.getBlockState(i, i1, i2), chunk.getBlockState(i, i1, i2, 1));
     }
 
     @Override

@@ -12,14 +12,20 @@ public abstract class GenerateStage {
     public abstract void apply(ChunkGenerateContext context);
 
     /**
-     * Asynchronous entry point for stages with cross-chunk dependencies or durable
-     * finalization barriers. The default preserves existing synchronous stage behavior.
+     * Executes this stage through an asynchronous completion boundary. The default keeps
+     * existing stages synchronous on the generation worker; stages with asynchronous
+     * dependencies may override this method.
      *
      * @param context generation context
      * @return completion signal for this stage
      */
     public CompletableFuture<Void> applyAsync(ChunkGenerateContext context) {
-        return CompletableFuture.runAsync(() -> apply(context), getExecutor());
+        try {
+            apply(context);
+            return CompletableFuture.completedFuture(null);
+        } catch (Throwable failure) {
+            return CompletableFuture.failedFuture(failure);
+        }
     }
 
     public abstract String name();
