@@ -1030,10 +1030,19 @@ def main() -> None:
     require(sanitizer.is_file(), "Sponge block-entity SNBT sanitizer is missing")
     require("stripBlockEntityNbt" in sanitizer.read_text(encoding="utf-8"),
             "Sponge block-entity SNBT sanitizer method is missing")
-    require("SpongeBlockStateSanitizer.stripBlockEntityNbt(normalized)" in world_handle.read_text(encoding="utf-8"),
-            "PNXWorldHandle does not invoke the Sponge SNBT sanitizer")
+    world_handle_text = world_handle.read_text(encoding="utf-8")
+    require("SpongeBlockStateSanitizer.splitBlockEntityNbt(normalized)" in world_handle_text
+            and "new PNXBlockEntityState(finalState, parts[1])" in world_handle_text,
+            "PNXWorldHandle must normalize Sponge palette SNBT while preserving its BlockEntity payload")
     require("handles/PNXWorldHandle.java" in apply_script.read_text(encoding="utf-8"),
             "PNXWorldHandle compatibility overlay is not installed into the adapter")
+    full_overlay_runner = candidate / "apply-stages1-55.sh"
+    require(full_overlay_runner.is_file(), "full Stage 1–55 upstream overlay runner is missing")
+    full_overlay_text = full_overlay_runner.read_text(encoding="utf-8")
+    require('"$ROOT/apply-stages1-48.sh" "$@"' in full_overlay_text
+            and "54-sponge-blockentity-capture.patch" in full_overlay_text
+            and "55-terra-placement-guard-wiring.patch" in full_overlay_text,
+            "full upstream overlay runner must apply the Stage 54 and 55 Terra integrations after Stage 1–48")
     fantasy_installer = candidate / "content-pack" / "apply-fantasy-pack.sh"
     require(fantasy_installer.is_file(), "fantasy ConfigPack installer is missing")
     fantasy_installer_text = fantasy_installer.read_text(encoding="utf-8")
@@ -1045,6 +1054,10 @@ def main() -> None:
     bounds_generator = candidate / "tools" / "generate_bounds_profiles.py"
     require(bounds_generator.is_file(), "Origen bounds generator is missing")
     bounds_generator_text = bounds_generator.read_text(encoding="utf-8")
+    require('public static ScriptBoundsProfile resolveRuntimeProfile(String featureId, String structureId)' in bounds_generator_text
+            and "com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure" in bounds_generator_text
+            and "com.dfsek.terra.addons.ore.ores.VanillaOre" in bounds_generator_text,
+            "bounds generator must preserve audited profile resolution for Terra wrapper types")
     require('ap.add_argument("--minimum-roots", type=int, default=228' in bounds_generator_text
             and "expected at least {args.minimum_roots}" in bounds_generator_text,
             "Origen bounds generation must reject incomplete post-overlay inventories below 228 roots")

@@ -31,7 +31,8 @@ public final class JournalEventExternalCompactorDiskAdmissionTest {
 
             FileStore store = Files.getFileStore(directory);
             long safetyReserve = Math.max(2L * GIB, store.getTotalSpace() / 5L);
-            long available = store.getUsableSpace() - safetyReserve - 1536L * 1024L * 1024L;
+            long available = store.getUsableSpace() - safetyReserve - 1536L * 1024L * 1024L
+                    - JournalDiskBudget.reservedBytesForTest(directory);
             if (available <= 2) {
                 expectIOException(() -> JournalDiskBudget.reserve(directory, 1));
                 return;
@@ -69,7 +70,8 @@ public final class JournalEventExternalCompactorDiskAdmissionTest {
         try {
             FileStore store = Files.getFileStore(directory);
             long safetyReserve = Math.max(2L * GIB, store.getTotalSpace() / 5L);
-            long available = store.getUsableSpace() - safetyReserve - 1536L * 1024L * 1024L;
+            long available = store.getUsableSpace() - safetyReserve - 1536L * 1024L * 1024L
+                    - JournalDiskBudget.reservedBytesForTest(directory);
             if (available <= 2) {
                 expectIOException(() -> JournalEventExternalCompactor.mergeSortedRunGroup(
                         List.of(first, second), scratch, order));

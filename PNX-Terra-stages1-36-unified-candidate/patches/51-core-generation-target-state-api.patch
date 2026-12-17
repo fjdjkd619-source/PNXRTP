@@ -31,10 +31,18 @@ index dd77ca3..69e9b23 100644
          this.chunkGenerationManager.request(x, z, force);
      }
 diff --git a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
-index 7cb5570..2b94bf4 100644
+index 7cb5570..6f9679b 100644
 --- a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
 +++ b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
-@@ -179,8 +179,14 @@ public final class ChunkGenerationManager {
+@@ -10,6 +10,7 @@ import org.powernukkitx.level.Level;
+ import org.powernukkitx.level.format.Chunk;
+ import org.powernukkitx.level.format.IChunk;
+ import org.powernukkitx.level.tickingarea.TickingArea;
++import org.powernukkitx.scheduler.Task;
+
+ import java.util.ArrayDeque;
+ import java.util.ArrayList;
+@@ -179,8 +180,14 @@ public final class ChunkGenerationManager {
          schedule();
      }
  
@@ -50,7 +58,7 @@ index 7cb5570..2b94bf4 100644
          final long chunkHash = Level.chunkHash(chunkX, chunkZ);
          final GenerationDemand demand = demands.compute(
                  chunkHash,
-@@ -191,6 +197,7 @@ public final class ChunkGenerationManager {
+@@ -191,6 +198,7 @@ public final class ChunkGenerationManager {
                      }
                      return new GenerationDemand(chunkX, chunkZ, chunkHash, targetState);
                  });
@@ -58,7 +66,7 @@ index 7cb5570..2b94bf4 100644
  
          IChunk loaded = level.getPhysicalChunkIfLoaded(chunkX, chunkZ);
          if (loaded instanceof Chunk chunk) {
-@@ -198,7 +205,7 @@ public final class ChunkGenerationManager {
+@@ -198,7 +206,7 @@ public final class ChunkGenerationManager {
              if (hasReachedTarget(chunk, demand)) {
                  completeDemand(demand, chunk);
              } else {
@@ -67,7 +75,7 @@ index 7cb5570..2b94bf4 100644
                      driveDemand(demand);
                  }
                  tryEnqueueStableState(chunk);
-@@ -208,13 +215,13 @@ public final class ChunkGenerationManager {
+@@ -208,29 +216,60 @@ public final class ChunkGenerationManager {
              failDemand(demand, new IllegalStateException(
                      "Chunk generation manager requires Chunk, got " + loaded.getClass().getName()));
          } else {
@@ -83,16 +91,59 @@ index 7cb5570..2b94bf4 100644
      }
  
      /**
-@@ -225,7 +232,7 @@ public final class ChunkGenerationManager {
-      * that are being driven, and driving from there would spread without bound.
+-     * Starts driving a forced complete demand. Without this a chunk that no player can see never
+-     * completes, because nothing else drives its neighbours, and whoever waits for it waits forever.
++     * Retains a demand and schedules its current dependency frontier to be reevaluated. This is
++     * required for forced complete demands whose chunks have no player-driven view.
+      * <p>
+-     * Skipped on generation workers: a stage that demands another chunk is already inside chunks
+-     * that are being driven, and driving from there would spread without bound.
++     * Calls from generation workers are handed to the Level scheduler so demand ownership and
++     * dependency reevaluation begin on the Level owner thread instead of being lost.
       */
      private void driveDemand(GenerationDemand demand) {
 -        if (isGenerationWorker() || !retainDriven(demand, demand.chunkHash, ChunkGenerationState.COMPLETE.getNativeId())) {
-+        if (isGenerationWorker() || !retainDriven(demand, demand.chunkHash, demand.targetNativeId.get())) {
++        if (isGenerationWorker()) {
++            if (!demand.driveScheduled.compareAndSet(false, true)) return;
++            try {
++                level.getScheduler().scheduleTask(new Task() {
++                    @Override
++                    public void onRun(int currentTick) {
++                        demand.driveScheduled.set(false);
++                        if (level.isClosing()) {
++                            failDemand(demand, new IllegalStateException(
++                                    "Level closed before generation demand could be driven"));
++                            return;
++                        }
++                        if (demands.get(demand.chunkHash) == demand) {
++                            driveDemand(demand);
++                        }
++                    }
++
++                    @Override
++                    public void onCancel() {
++                        demand.driveScheduled.set(false);
++                        failDemand(demand, new IllegalStateException(
++                                "Level scheduler cancelled generation demand handoff"));
++                    }
++                });
++            } catch (RuntimeException schedulingFailure) {
++                demand.driveScheduled.set(false);
++                failDemand(demand, new IllegalStateException(
++                        "Could not schedule generation demand on the level scheduler", schedulingFailure));
++            }
              return;
          }
++        retainDriven(demand, demand.chunkHash, demand.targetNativeId.get());
          if (demands.get(demand.chunkHash) != demand) {
-@@ -429,6 +436,48 @@ public final class ChunkGenerationManager {
+             releaseDriven(demand);
++            return;
+         }
++        reevaluateAround(demand.chunkX, demand.chunkZ);
+     }
+
+     /**
+@@ -429,6 +468,54 @@ public final class ChunkGenerationManager {
          }
      }
  
@@ -107,6 +158,10 @@ index 7cb5570..2b94bf4 100644
 +        long chunkHash = Level.chunkHash(chunkX, chunkZ);
 +        GenerationDemand demand = demands.get(chunkHash);
 +        ChunkGenerationState demandTarget = demand == null ? null : stateForNativeId(demand.targetNativeId.get());
++        int drivenChunkCount;
++        synchronized (drivenChunks) {
++            drivenChunkCount = demand == null ? 0 : demand.driven.size();
++        }
 +        IChunk physicalChunk = level.getPhysicalChunkIfLoaded(chunkX, chunkZ);
 +        ChunkGenerationState chunkState = physicalChunk instanceof Chunk chunk ? chunk.getGenerationState() : null;
 +        ChunkGenerationState requestState = null;
@@ -124,7 +179,9 @@ index 7cb5570..2b94bf4 100644
 +        } finally {
 +            generationQueueLock.unlock();
 +        }
-+        return new GenerationDiagnostic(chunkState, demandTarget, requestState, queued, pendingCount.get(), inFlight.get());
++        return new GenerationDiagnostic(chunkState, demandTarget, requestState, queued,
++                pendingCount.get(), inFlight.get(), drivenChunkCount,
++                demand != null && demand.driveScheduled.get());
 +    }
 +
 +    private static ChunkGenerationState stateForNativeId(int nativeId) {
@@ -136,12 +193,12 @@ index 7cb5570..2b94bf4 100644
 +
 +    public record GenerationDiagnostic(ChunkGenerationState chunkState, ChunkGenerationState demandTarget,
 +                                       ChunkGenerationState requestState, boolean queued, int pendingCount,
-+                                       int inFlightCount) { }
++                                       int inFlightCount, int drivenChunkCount, boolean driveScheduled) { }
 +
      /**
       * Returns the active generation job count.
       * @return the requested value
-@@ -1147,6 +1196,9 @@ public final class ChunkGenerationManager {
+@@ -1147,6 +1234,9 @@ public final class ChunkGenerationManager {
          final int state = chunk.getGenerationState().getNativeId();
          if (state >= terrainReadyState.getNativeId()) demand.terrainFuture.complete(chunk);
          if (state >= ChunkGenerationState.COMPLETE.getNativeId()) demand.completionFuture.complete(chunk);
@@ -151,7 +208,7 @@ index 7cb5570..2b94bf4 100644
      }
  
      private void completeDemand(GenerationDemand demand, Chunk chunk) {
-@@ -1161,6 +1213,7 @@ public final class ChunkGenerationManager {
+@@ -1161,6 +1251,7 @@ public final class ChunkGenerationManager {
              releaseDriven(demand);
              demand.terrainFuture.completeExceptionally(throwable);
              demand.completionFuture.completeExceptionally(throwable);
@@ -159,7 +216,7 @@ index 7cb5570..2b94bf4 100644
          }
          failDemandsDriving(chunkHash, throwable);
      }
-@@ -1193,6 +1246,7 @@ public final class ChunkGenerationManager {
+@@ -1193,6 +1284,7 @@ public final class ChunkGenerationManager {
          releaseDriven(demand);
          demand.terrainFuture.completeExceptionally(throwable);
          demand.completionFuture.completeExceptionally(throwable);
@@ -167,15 +224,17 @@ index 7cb5570..2b94bf4 100644
      }
  
      private List<ViewSource> snapshotViewSources() {
-@@ -1319,6 +1373,7 @@ public final class ChunkGenerationManager {
+@@ -1319,7 +1411,9 @@ public final class ChunkGenerationManager {
          private final long chunkHash;
          private final CompletableFuture<IChunk> terrainFuture = new CompletableFuture<>();
          private final CompletableFuture<IChunk> completionFuture = new CompletableFuture<>();
 +        private final ConcurrentHashMap<ChunkGenerationState, CompletableFuture<IChunk>> stateFutures = new ConcurrentHashMap<>();
          private final AtomicInteger targetNativeId;
++        private final AtomicBoolean driveScheduled = new AtomicBoolean();
          /** The state each chunk this demand drives has to reach; guarded by {@code drivenChunks}. */
          private final Long2IntOpenHashMap driven = new Long2IntOpenHashMap();
-@@ -1337,6 +1392,11 @@ public final class ChunkGenerationManager {
+         /** Whether the driven chunks were released; guarded by {@code drivenChunks}. */
+@@ -1337,6 +1431,11 @@ public final class ChunkGenerationManager {
              this.driven.defaultReturnValue(-1);
          }
  

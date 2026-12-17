@@ -149,6 +149,7 @@ final class JournalShardedIndex implements AutoCloseable {
                 Map<Path, Long> initialShardSizes = new HashMap<>();
                 for (Map.Entry<Path, List<Mutation>> group : byShard.entrySet()) {
                     Path path = group.getKey();
+                    validateShardPath(path);
                     TreeMap<String, byte[]> shard = readShard(path);
                     long oldSize = JournalFileSystem.exists(path) ? Files.size(path) : 0L;
                     initialShardSizes.put(path, oldSize);
@@ -573,6 +574,26 @@ final class JournalShardedIndex implements AutoCloseable {
         FileStore expectedStore = Files.getFileStore(parent);
         requireSameFileStore(root, expectedStore);
         return expectedStore;
+    }
+
+    private void validateShardPath(Path shard) throws IOException {
+        Path parent = shard.getParent();
+        while (parent != null && parent.startsWith(root)) {
+            if (JournalFileSystem.exists(parent, LinkOption.NOFOLLOW_LINKS)) {
+                BasicFileAttributes attributes = Files.readAttributes(
+                        parent, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+                if (attributes.isSymbolicLink() || !attributes.isDirectory())
+                    throw new IOException("Journal shard path contains a non-directory entry: " + parent);
+            }
+            if (parent.equals(root)) break;
+            parent = parent.getParent();
+        }
+        if (JournalFileSystem.exists(shard, LinkOption.NOFOLLOW_LINKS)) {
+            BasicFileAttributes attributes = Files.readAttributes(
+                    shard, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+            if (attributes.isSymbolicLink() || !attributes.isRegularFile())
+                throw new IOException("Journal shard path contains a non-regular entry: " + shard);
+        }
     }
 
     private static void validateOwnedTree(Path root, FileStore expectedStore) throws IOException {

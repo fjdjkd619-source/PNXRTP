@@ -73,7 +73,9 @@
 
 11. Stage 26 — `26-stage26-deterministic-placement-ordinal.patch`: добавляет ограниченный монотонный ordinal корневого размещения в пределах AnchorSession, включает его в PlacementKey и проверяет уникальность ordinal при нескольких корневых размещениях. Патч размещён в правильных Maven roots (`src/main/java`, `src/test/java`).
 
-Запуск: `./apply-stages1-26.sh --pnx /path/to/PowerNukkitX --terra /path/to/Terra --adapter /path/to/PNX-Terra`. Скрипт проверяет точные исходные commit SHA и чистоту трёх checkout, затем применяет патчи по порядку. Он **не** означает, что последующая Gradle-сборка уже прошла. Важно: исходный PNX `c574993` пока имеет отдельный Protocol API build blocker; успешный baseline с PNX successor `ff86b15` был собран с неизменённым PNX-Terra, но применение всей этой patch-chain к successor ещё не проверено.
+Для полной актуальной цепочки используйте `./apply-stages1-55.sh --pnx /path/to/PowerNukkitX --terra /path/to/Terra --adapter /path/to/PNX-Terra` (добавьте `--standalone-core`, если собираете отдельный Core). Она накладывает Stage 1–48, затем Sponge BlockEntity capture и Terra placement guard (Stages 54–55). Скрипт проверяет pinned Terra revision перед этими последними патчами. Успешное наложение патчей **не** означает, что Gradle-сборка, headless runtime или gameplay-проверка уже прошли.
+
+Скрипт `apply-stages1-26.sh` остаётся для исторического среза Stage 1–26. Он не включает поздние Core API и блоки интеграции.
 
 Повторяющиеся копии патчей и вспомогательная выборка Stage 15 перемещены в `history/duplicate-patches/`. Экспериментальные варианты Stage 26 сохранены в `history/experimental-stage26/`; проверенный ordinal-патч Stage 26 включён в активную цепочку.
 

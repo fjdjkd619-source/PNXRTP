@@ -1,46 +1,60 @@
 diff --git a/common/addons/generation-stage-feature/src/main/java/com/dfsek/terra/addons/generation/feature/FeatureGenerationStage.java b/common/addons/generation-stage-feature/src/main/java/com/dfsek/terra/addons/generation/feature/FeatureGenerationStage.java
-index eaa8341ef..3a811f6c5 100644
+index eabf1d6ee..8d760903e 100644
 --- a/common/addons/generation-stage-feature/src/main/java/com/dfsek/terra/addons/generation/feature/FeatureGenerationStage.java
 +++ b/common/addons/generation-stage-feature/src/main/java/com/dfsek/terra/addons/generation/feature/FeatureGenerationStage.java
-@@ -13,7 +13,9 @@ import com.dfsek.terra.api.noise.NoiseSampler;
- import com.dfsek.terra.api.properties.PropertyKey;
- import com.dfsek.terra.api.registry.key.StringIdentifiable;
- import com.dfsek.terra.api.util.Rotation;
-+import com.dfsek.terra.api.structure.Structure;
- import com.dfsek.terra.api.util.vector.Vector3Int;
-+import com.dfsek.terra.api.world.PlacementGuardHost;
+@@ -17,6 +17,7 @@ import com.dfsek.terra.api.util.vector.Vector3Int;
  import com.dfsek.terra.api.world.WritableWorld;
+ import com.dfsek.terra.api.world.PlacementGuardHost;
+ import com.dfsek.terra.api.structure.IdentifiedStructure;
++import com.dfsek.terra.api.structure.Structure;
  import com.dfsek.terra.api.world.chunk.generation.ProtoWorld;
  import com.dfsek.terra.api.world.chunk.generation.stage.GenerationStage;
-@@ -80,11 +82,10 @@ public class FeatureGenerationStage implements GenerationStage, StringIdentifiab
+ import com.dfsek.terra.api.world.chunk.generation.util.Column;
+@@ -82,28 +83,9 @@ public class FeatureGenerationStage implements GenerationStage, StringIdentifiab
                                          if(feature.getDistributor().matches(x, z, seed)) {
                                              feature.getLocator()
                                                  .getSuitableCoordinates(column.clamp(min, max))
--                                                .forEach(y -> feature.getStructure(world, x, y, z)
--                                                    .generate(Vector3Int.of(x, y, z),
--                                                        world,
--                                                        new Random(coordinateSeed * 31 + y),
--                                                        Rotation.NONE)
+-                                                .forEach(y -> {
+-                                                    var structure = feature.getStructure(world, x, y, z);
+-                                                    var origin = Vector3Int.of(x, y, z);
+-                                                    var random = new Random(coordinateSeed * 31 + y);
+-                                                    String structureId = structure instanceof IdentifiedStructure identified
+-                                                        ? identified.getID()
+-                                                        : structure instanceof StringIdentifiable identifiable
+-                                                            ? identifiable.getID()
+-                                                            : structure.getClass().getName();
+-                                                    if (world instanceof PlacementGuardHost host) {
+-                                                        try (PlacementGuardHost.PlacementScope placement =
+-                                                                     host.beginPlacement(feature.getID(), structureId, origin, Rotation.NONE)) {
+-                                                            if (placement.accepted() && structure.generate(origin, world, random, Rotation.NONE)) {
+-                                                                placement.commit();
+-                                                            } else {
+-                                                                placement.abort();
+-                                                            }
+-                                                        }
+-                                                    } else {
+-                                                        structure.generate(origin, world, random, Rotation.NONE);
+-                                                    }
+-                                                });
 +                                                .forEach(y -> generateFeatureStructure(feature.getID(),
-+                                                    feature.getStructure(world, x, y, z),
-+                                                    Vector3Int.of(x, y, z), world,
-+                                                    new Random(coordinateSeed * 31 + y))
-                                                 );
++                                                    feature.getStructure(world, x, y, z), Vector3Int.of(x, y, z), world,
++                                                    new Random(coordinateSeed * 31 + y)));
                                          }
                                          platform.getProfiler().pop(feature.getID());
-@@ -97,6 +98,30 @@ public class FeatureGenerationStage implements GenerationStage, StringIdentifiab
+                                     });
+@@ -115,6 +97,30 @@ public class FeatureGenerationStage implements GenerationStage, StringIdentifiab
          platform.getProfiler().pop(profile);
      }
  
-+
-+    static void generateFeatureStructure(String featureId, Structure structure, Vector3Int origin,
-+                                         ProtoWorld world, Random random) {
++    static void generateFeatureStructure(String featureId, Structure structure,
++                                         Vector3Int origin, ProtoWorld world, Random random) {
 +        if (!(world instanceof PlacementGuardHost host)) {
 +            structure.generate(origin, world, random, Rotation.NONE);
 +            return;
 +        }
-+        String structureId = structure instanceof StringIdentifiable identifiable
-+            ? identifiable.getID() : featureId;
++        String structureId = structure instanceof IdentifiedStructure identified
++            ? identified.getID()
++            : structure instanceof StringIdentifiable identifiable ? identifiable.getID() : featureId;
 +        try (PlacementGuardHost.PlacementScope placement = host.beginPlacement(
 +                featureId, structureId, origin, Rotation.NONE)) {
 +            if (!placement.accepted()) return;
@@ -59,79 +73,6 @@ index eaa8341ef..3a811f6c5 100644
      @Override
      public String getID() {
          return id;
-diff --git a/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/functions/StructureFunction.java b/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/functions/StructureFunction.java
-index 9b2523086..79e7f481c 100644
---- a/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/functions/StructureFunction.java
-+++ b/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/functions/StructureFunction.java
-@@ -25,6 +25,9 @@ import com.dfsek.terra.api.structure.Structure;
- import com.dfsek.terra.api.util.Rotation;
- import com.dfsek.terra.api.util.RotationUtil;
- import com.dfsek.terra.api.util.vector.Vector2;
-+import com.dfsek.terra.api.world.BufferedWorld;
-+import com.dfsek.terra.api.world.PlacementGuardHost;
-+import com.dfsek.terra.api.world.WritableWorld;
- 
- 
- public class StructureFunction implements Function<Boolean> {
-@@ -75,28 +78,43 @@ public class StructureFunction implements Function<Boolean> {
-                 return false;
-             }
- 
--            if(script instanceof StructureScript structureScript) {
--                return structureScript.generate(arguments.getOrigin(),
--                    arguments.getWorld()
--                        .buffer((int) Math.round(xz.getX()),
--                            y.apply(implementationArguments, scope).intValue(),
--                            (int) Math.round(xz.getZ())),
--                    arguments.getRandom(),
--                    arguments.getRotation().rotate(rotation1), arguments.getRecursions() + 1);
-+            WritableWorld parentWorld = arguments.getWorld();
-+            WritableWorld placementWorld = parentWorld;
-+            while (placementWorld instanceof BufferedWorld buffered) placementWorld = buffered.getDelegate();
-+            WritableWorld targetWorld = parentWorld.buffer((int) Math.round(xz.getX()),
-+                y.apply(implementationArguments, scope).intValue(), (int) Math.round(xz.getZ()));
-+            Rotation finalRotation = arguments.getRotation().rotate(rotation1);
-+            if (placementWorld instanceof PlacementGuardHost host) {
-+                try (PlacementGuardHost.PlacementScope nested = host.beginNestedPlacement(app)) {
-+                    if (!nested.accepted()) return false;
-+                    try {
-+                        boolean generated = generate(script, arguments, targetWorld, finalRotation);
-+                        if (generated) return nested.commit();
-+                        nested.abort();
-+                        return false;
-+                    } catch (RuntimeException | Error failure) {
-+                        nested.abort();
-+                        throw failure;
-+                    }
-+                }
-             }
--            return script.generate(arguments.getOrigin(),
--                arguments.getWorld()
--                    .buffer((int) Math.round(xz.getX()),
--                        y.apply(implementationArguments, scope).intValue(),
--                        (int) Math.round(xz.getZ())),
--                arguments.getRandom(),
--                arguments.getRotation().rotate(rotation1));
-+            return generate(script, arguments, targetWorld, finalRotation);
-         }).orElseGet(() -> {
-             LOGGER.error("No such structure {}", app);
-             return false;
-         });
-     }
- 
-+
-+    private static boolean generate(Structure script, TerraImplementationArguments arguments,
-+                                    WritableWorld world, Rotation rotation) {
-+        if (script instanceof StructureScript structureScript) {
-+            return structureScript.generate(arguments.getOrigin(), world, arguments.getRandom(), rotation,
-+                arguments.getRecursions() + 1);
-+        }
-+        return script.generate(arguments.getOrigin(), world, arguments.getRandom(), rotation);
-+    }
-+
-     @Override
-     public Position getPosition() {
-         return position;
 diff --git a/common/addons/generation-stage-feature/src/test/java/com/dfsek/terra/addons/generation/feature/FeaturePlacementGuardTest.java b/common/addons/generation-stage-feature/src/test/java/com/dfsek/terra/addons/generation/feature/FeaturePlacementGuardTest.java
 new file mode 100644
 index 000000000..ba000a118
@@ -265,3 +206,47 @@ index 000000000..ba000a118
 +        @Override public void close() { }
 +    }
 +}
+diff --git a/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/functions/StructureFunction.java b/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/functions/StructureFunction.java
+index 4fd278caf..de9eef55f 100644
+--- a/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/functions/StructureFunction.java
++++ b/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/functions/StructureFunction.java
+@@ -22,7 +22,6 @@ import com.dfsek.terra.addons.terrascript.tokenizer.Position;
+ import com.dfsek.terra.api.Platform;
+ import com.dfsek.terra.api.registry.Registry;
+ import com.dfsek.terra.api.structure.Structure;
+-import com.dfsek.terra.api.structure.IdentifiedStructure;
+ import com.dfsek.terra.api.world.PlacementGuardHost;
+ import com.dfsek.terra.api.util.Rotation;
+ import com.dfsek.terra.api.util.RotationUtil;
+@@ -81,18 +80,20 @@ public class StructureFunction implements Function<Boolean> {
+                 y.apply(implementationArguments, scope).intValue(), (int) Math.round(xz.getZ()));
+             Rotation childRotation = arguments.getRotation().rotate(rotation1);
+             if (arguments.getWorld() instanceof PlacementGuardHost host) {
+-                String nestedStructureId = script instanceof IdentifiedStructure identified
+-                    ? identified.getID()
+-                    : script instanceof com.dfsek.terra.api.registry.key.StringIdentifiable identifiable
+-                        ? identifiable.getID()
+-                        : script.getClass().getName();
+-                try (PlacementGuardHost.PlacementScope nested = host.beginNestedPlacement(nestedStructureId)) {
++                try (PlacementGuardHost.PlacementScope nested = host.beginNestedPlacement(app)) {
+                     if (!nested.accepted()) return false;
+-                    boolean generated = script instanceof StructureScript structureScript
+-                        ? structureScript.generate(arguments.getOrigin(), childWorld, arguments.getRandom(),
+-                            childRotation, arguments.getRecursions() + 1)
+-                        : script.generate(arguments.getOrigin(), childWorld, arguments.getRandom(), childRotation);
+-                    return generated && nested.commit();
++                    try {
++                        boolean generated = script instanceof StructureScript structureScript
++                            ? structureScript.generate(arguments.getOrigin(), childWorld, arguments.getRandom(),
++                                childRotation, arguments.getRecursions() + 1)
++                            : script.generate(arguments.getOrigin(), childWorld, arguments.getRandom(), childRotation);
++                        if (generated) return nested.commit();
++                        nested.abort();
++                        return false;
++                    } catch (RuntimeException | Error failure) {
++                        nested.abort();
++                        throw failure;
++                    }
+                 }
+             }
+             if (script instanceof StructureScript structureScript) {

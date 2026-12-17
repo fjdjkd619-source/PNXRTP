@@ -967,6 +967,10 @@ public final class OrigenBoundsCatalog {{
             0, 0, 0, 0, 0, 0,
             0, 0, 0, List.of(),
             "UNVERIFIED_DENY_ALL; unknown structure id");
+    private static final ScriptBoundsProfile SINGLETON_RUNTIME_PROFILE = profile(
+            "TERRA_SINGLETON_RUNTIME", 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 1, 0, 0, List.of(),
+            "Terra 6.6.1 SingletonStructure.generate bytecode: one setBlockState at supplied origin; adapter implicit prior-state inspection is bounded at the same coordinate and charged to the write budget");
 
     private OrigenBoundsCatalog() {{}}
 
@@ -994,6 +998,24 @@ public final class OrigenBoundsCatalog {{
 
     public static ScriptBoundsProfile resolveRuntimeProfile(String structureId) {{
         return PROFILES.getOrDefault(normalize(structureId), BOUNDED_FALLBACK);
+    }}
+
+    /** Resolve only pinned Terra wrapper types whose placement contract has an audited envelope. */
+    public static ScriptBoundsProfile resolveRuntimeProfile(String featureId, String structureId) {{
+        if ("com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure".equals(structureId)) {{
+            return SINGLETON_RUNTIME_PROFILE;
+        }}
+        if ("com.dfsek.terra.addons.ore.ores.VanillaOre".equals(structureId)
+                && featureId != null && !featureId.isBlank()) {{
+            String profileId = featureId;
+            if (profileId.startsWith("MOUNTAIN_RIVER_")) profileId = profileId.substring("MOUNTAIN_RIVER_".length());
+            if (profileId.endsWith("_HIGH")) profileId = profileId.substring(0, profileId.length() - 5);
+            else if (profileId.endsWith("_UNIFORM")) profileId = profileId.substring(0, profileId.length() - 8);
+            else if (profileId.endsWith("_DEPOSITS")) profileId = profileId.substring(0, profileId.length() - 1);
+            if (profileId.startsWith("UNDERGROUND_")) profileId = profileId.substring("UNDERGROUND_".length());
+            return PROFILES.getOrDefault(normalize(profileId), BOUNDED_FALLBACK);
+        }}
+        return resolveRuntimeProfile(structureId);
     }}
 
     public static ScriptBoundsProfile boundedFallbackProfile() {{ return BOUNDED_FALLBACK; }}

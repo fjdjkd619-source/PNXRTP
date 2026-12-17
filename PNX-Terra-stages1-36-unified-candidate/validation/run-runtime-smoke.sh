@@ -308,6 +308,9 @@ fi
 if [[ "${PNX_TERRA_TRACE_GENERATION_DEMAND:-false}" == "true" ]]; then
   TRACE_ARGS+=(-Dpnx.terra.traceGenerationDemand=true)
 fi
+if [[ "${PNX_TERRA_TRACE_GENERATION_MANAGER:-false}" == "true" ]]; then
+  TRACE_ARGS+=(-Dpnx.trace.generationManager=true)
+fi
 if [[ -n "${PNX_TERRA_SMOKE_TARGET_CHUNK_X:-}" || -n "${PNX_TERRA_SMOKE_TARGET_CHUNK_Z:-}" ]]; then
   [[ "${PNX_TERRA_SMOKE_TARGET_CHUNK_X:-}" =~ ^-?[0-9]+$ \
       && "${PNX_TERRA_SMOKE_TARGET_CHUNK_Z:-}" =~ ^-?[0-9]+$ ]] || {

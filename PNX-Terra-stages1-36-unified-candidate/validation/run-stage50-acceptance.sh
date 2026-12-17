@@ -28,6 +28,21 @@ for value in "$CANDIDATE" "$TERRA_CONFIG" "$PNX_ROOT" "$INVENTORY" "$BOUNDS_CATA
 done
 [[ -d "$CANDIDATE" && -d "$TERRA_CONFIG" && -d "$PNX_ROOT" ]] || { echo "Stage 50 checkout directory missing" >&2; exit 2; }
 
+PNX_JAR="$PNX_ROOT/build/powernukkitx.jar"
+[[ -s "$PNX_JAR" ]] || { echo "Stage 50 requires the built pinned Core JAR: $PNX_JAR" >&2; exit 2; }
+JAVA_MAJOR="$(javac -version 2>&1 | awk '{print $2}' | cut -d. -f1)"
+[[ "$JAVA_MAJOR" =~ ^[0-9]+$ && "$JAVA_MAJOR" -ge 25 ]] || {
+  echo "Stage 50 requires javac 25 or newer to read the pinned Core class files (major 69)." >&2
+  exit 2
+}
+export JAVA_RELEASE="${JAVA_RELEASE:-25}"
+[[ "$JAVA_RELEASE" == "25" ]] || {
+  echo "Stage 50 pinned Core regression compilation requires JAVA_RELEASE=25." >&2
+  exit 2
+}
+export PNX_CLASSPATH="${PNX_CLASSPATH:-$PNX_JAR}"
+export PNX_RUNTIME_CLASSPATH="${PNX_RUNTIME_CLASSPATH:-$PNX_JAR}"
+
 echo "== Stage 50: content and bounds acceptance =="
 python3 "$ROOT/validation/stage50_acceptance.py" \
   --candidate "$CANDIDATE" \
@@ -56,7 +71,7 @@ bash -n "$ROOT/validation/run-runtime-contract-compile.sh"
 bash "$ROOT/validation/check-stage37-42-patch.sh"
 PNX_ROOT="$PNX_ROOT" bash "$ROOT/validation/run-stage36-pnx-api-patch-test.sh"
 
-echo "== Stage 50: Java 21 core regression suites =="
+echo "== Stage 50: pinned Core regression suites (Java $JAVA_RELEASE) =="
 bash "$ROOT/validation/run-core-tests.sh"
 
 echo "== Stage 50: adapter and PNX contract suites =="

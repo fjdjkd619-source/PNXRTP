@@ -18,8 +18,10 @@ require(
 )
 require(
     "src/main/java/org/powernukkitx/level/generator/Generator.java",
-    "stage.applyAsync(context).join();",
-    'throw new IllegalStateException("Generation task \'" + task.name() + "\' reached the end of generator \'" + getName() + "\' before stage \'" + task.lastStage() + "\'")',
+    "runGenerationTaskAsync(chunk, task).join();",
+    "public final @NotNull CompletableFuture<Void> runGenerationTaskAsync(",
+    "completion = completion.thenCompose(ignored -> current.applyAsync(context));",
+    "return CompletableFuture.failedFuture(new IllegalStateException(",
 )
 manager = require(
     "src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java",

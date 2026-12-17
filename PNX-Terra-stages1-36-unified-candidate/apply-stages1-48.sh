@@ -96,6 +96,7 @@ PY
 # Stage 51 persistence lifecycle sources are the canonical adapter implementation.
 for file in \
   "crosschunk/runtime/PnxGenerationJournalRuntime.java" \
+  "crosschunk/runtime/PnxLevelExecutor.java" \
   "crosschunk/scheduler/CrossChunkDependencyScheduler.java" \
   "crosschunk/finalize/ChunkFinalizationCoordinator.java" \
   "crosschunk/finalize/PnxCrossChunkFinalizer.java" \
@@ -105,6 +106,7 @@ for file in \
 done
 for file in \
   "crosschunk/runtime/PnxGenerationJournalRuntime.java" \
+  "crosschunk/runtime/PnxLevelExecutor.java" \
   "crosschunk/scheduler/CrossChunkDependencyScheduler.java" \
   "crosschunk/finalize/ChunkFinalizationCoordinator.java" \
   "crosschunk/finalize/PnxCrossChunkFinalizer.java" \
@@ -221,17 +223,23 @@ install -D "$ROOT/source/org/powernukkitx/terra/handles/PNXWorldHandle.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/handles/PNXWorldHandle.java"
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/state/SpongeBlockStateSanitizer.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/SpongeBlockStateSanitizer.java"
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/state/SpongeSnbtParser.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/SpongeSnbtParser.java"
 cmp "$ROOT/source/org/powernukkitx/terra/TerraGenerator.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/TerraGenerator.java"
 cmp "$ROOT/source/org/powernukkitx/terra/handles/PNXWorldHandle.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/handles/PNXWorldHandle.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/state/SpongeBlockStateSanitizer.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/SpongeBlockStateSanitizer.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/state/SpongeSnbtParser.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/SpongeSnbtParser.java"
 
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBridge.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBridge.java"
 install -D "$ROOT/source/org/powernukkitx/terra/delegate/PNXBlockStateDelegate.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXBlockStateDelegate.java"
+install -D "$ROOT/source/org/powernukkitx/terra/delegate/PNXBlockEntityState.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXBlockEntityState.java"
 install -D "$ROOT/source/org/powernukkitx/terra/delegate/PNXProtoChunk.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXProtoChunk.java"
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/state/CanonicalBlockState.java" \
@@ -249,6 +257,8 @@ cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBrid
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/state/BlockStatePropertyBridge.java"
 cmp "$ROOT/source/org/powernukkitx/terra/delegate/PNXBlockStateDelegate.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXBlockStateDelegate.java"
+cmp "$ROOT/source/org/powernukkitx/terra/delegate/PNXBlockEntityState.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXBlockEntityState.java"
 cmp "$ROOT/source/org/powernukkitx/terra/delegate/PNXProtoChunk.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/delegate/PNXProtoChunk.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/state/CanonicalBlockState.java" \

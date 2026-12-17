@@ -2,6 +2,9 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD="${BUILD_DIR:-$ROOT/validation/build}"
+PNX_CLASSPATH="${PNX_CLASSPATH:-}"
+PNX_RUNTIME_CLASSPATH="${PNX_RUNTIME_CLASSPATH:-}"
+JAVA_RELEASE="${JAVA_RELEASE:-21}"
 rm -rf "$BUILD"
 mkdir -p "$BUILD"
 SOURCE_LIST="$(mktemp)"
@@ -21,6 +24,7 @@ find "$ROOT/source" "$ROOT/tests" -name '*.java' \
   | grep -v '/runtime/PnxGenerationJournalRuntime.java$' \
   | grep -v '/runtime/PnxGenerationJournalRuntimeLifecycleTest.java$' \
   | grep -v '/runtime/PnxLevelExecutor.java$' \
+  | grep -v '/runtime/PnxLevelExecutorLifecycleTest.java$' \
   | grep -v '/delegate/PNXStagedBlockEntityDelegate.java$' \
   | grep -v '/delegate/PNXStagedSignDelegate.java$' \
   | grep -v '/delegate/PNXStagedMobSpawnerDelegate.java$' \
@@ -34,10 +38,17 @@ find "$ROOT/source" "$ROOT/tests" -name '*.java' \
   | grep -v '/terra/PNXAdapter.java$' \
   | grep -v '/terra/TerraPlugin.java$' > "$SOURCE_LIST"
 mapfile -t SOURCES < "$SOURCE_LIST"
-javac --release 21 -Xlint:all -Werror -d "$BUILD" "${SOURCES[@]}"
+if [[ -n "$PNX_CLASSPATH" ]]; then
+  javac --release "$JAVA_RELEASE" -Xlint:all -Werror -classpath "$PNX_CLASSPATH" -d "$BUILD" "${SOURCES[@]}"
+else
+  javac --release "$JAVA_RELEASE" -Xlint:all -Werror -d "$BUILD" "${SOURCES[@]}"
+fi
 for test in $(find "$ROOT/tests" -name '*Test.java' | sort); do
-  [[ "$test" == *"/level/LevelLifecycleHooksTest.java" || "$test" == *"/runtime/PnxGenerationJournalRuntimeLifecycleTest.java" ]] && continue
+  [[ "$test" == *"/level/LevelLifecycleHooksTest.java" || "$test" == *"/runtime/PnxGenerationJournalRuntimeLifecycleTest.java" || "$test" == *"/runtime/PnxLevelExecutorLifecycleTest.java" || "$test" == *"/terra/delegate/PNXProtoWorldBlockEntityDelegationTest.java" ]] && continue
   package="$(sed -n 's/^package \(.*\);/\1/p' "$test" | head -n 1)"
   class="$(basename "$test" .java)"
-  java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$BUILD" "$package.$class"
+  RUNTIME_CLASSPATH="$BUILD"
+  [[ -z "$PNX_RUNTIME_CLASSPATH" ]] || RUNTIME_CLASSPATH="$RUNTIME_CLASSPATH:$PNX_RUNTIME_CLASSPATH"
+  [[ -z "$PNX_CLASSPATH" ]] || RUNTIME_CLASSPATH="$RUNTIME_CLASSPATH:$PNX_CLASSPATH"
+  java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$RUNTIME_CLASSPATH" "$package.$class"
 done

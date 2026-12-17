@@ -104,14 +104,23 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
         if (!currentDigest.equals(prepared.digest))
             throw new IOException("Projection changed after prepare; refusing to publish stale target " + prepared.target);
         if (journal.isChunkApplied(worldKey, prepared.target, prepared.digest)) return;
+        boolean durableSaved = false;
         try {
             current.saveDurably();
+            durableSaved = true;
             current.confirmEntitySpawnIntents();
             current.confirmBlockEntityIntents();
             List<PhysicsIntent> physics = PlacementProjection.resolvePhysics(prepared.records, prepared.target);
             if (!physics.isEmpty()) current.applyPhysicsIntents(physics);
             journal.appendChunkApplied(worldKey, prepared.target, prepared.digest);
         } catch (Exception failure) {
+            if (!durableSaved) {
+                try {
+                    current.rollbackEntitySpawnIntents();
+                } catch (Throwable rollbackFailure) {
+                    if (rollbackFailure != failure) failure.addSuppressed(rollbackFailure);
+                }
+            }
             throw new IOException("Target finalization failed; applied acknowledgement withheld for " + prepared.target, failure);
         }
     }

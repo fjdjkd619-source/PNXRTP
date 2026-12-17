@@ -58,6 +58,10 @@ find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' \
   | grep -v '/finalize/PnxChunkHandle.java$' \
   | grep -v '/finalize/PnxCrossChunkFinalizer.java$' \
   | grep -v '/journal/pnx/' \
+  | grep -v '/state/SpongeSnbtParser.java$' \
+  | grep -v '/state/SpongeSnbtParserTest.java$' \
+  | grep -v '/delegate/PNXBlockEntityState.java$' \
+  | grep -v '/terra/delegate/PNXProtoWorldBlockEntityDelegationTest.java$' \
   | grep -v '/delegate/PNXStagedBlockEntityDelegate.java$' \
   | grep -v '/delegate/PNXStagedSignDelegate.java$' \
   | grep -v '/delegate/PNXStagedMobSpawnerDelegate.java$' \

@@ -122,11 +122,21 @@ class ForcedGenerationTest {
         this.level.initLevel();
 
         final Level level = this.level;
-        IChunk populated = CompletableFuture.supplyAsync(
+        CompletableFuture<CompletableFuture<IChunk>> workerRequest = CompletableFuture.supplyAsync(
                         () -> level.requestChunkGenerationToState(CHUNK_X, CHUNK_Z, ChunkGenerationState.NEEDS_POPULATION),
-                        ServerMockFixture.server.getComputeThreadPool())
-                .thenCompose(future -> future)
-                .get(60, TimeUnit.SECONDS);
+                        ServerMockFixture.server.getComputeThreadPool());
+        CompletableFuture<IChunk> population = workerRequest.get(60, TimeUnit.SECONDS);
+        assertTrue(level.getChunkGenerationDiagnostic(CHUNK_X, CHUNK_Z).driveScheduled(),
+                "generation worker did not hand its demand to the Level scheduler");
+        final long populationDeadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(60);
+        int tick = level.getTick();
+        while (!population.isDone() && System.nanoTime() < populationDeadline) {
+            level.getScheduler().mainThreadHeartbeat(tick++);
+            Thread.sleep(50);
+        }
+        assertTrue(population.isDone(), "intermediate worker demand did not complete: "
+                + level.getChunkGenerationDiagnostic(CHUNK_X, CHUNK_Z));
+        IChunk populated = population.join();
 
         assertEquals(ChunkGenerationState.NEEDS_POPULATION, populated.getGenerationState());
         for (int dx = -1; dx <= 1; dx++) {
@@ -157,7 +167,7 @@ class ForcedGenerationTest {
         this.level.initLevel();
 
         final Level level = this.level;
-        CompletableFuture<IChunk> population = CompletableFuture.supplyAsync(() -> {
+        CompletableFuture<CompletableFuture<IChunk>> workerRequest = CompletableFuture.supplyAsync(() -> {
                     CompletableFuture<IChunk> intermediate = level.requestChunkGenerationToState(
                             CHUNK_X, CHUNK_Z, ChunkGenerationState.NEEDS_POPULATION);
                     assertFalse(level.hasCompleteChunkGenerationDemand(CHUNK_X, CHUNK_Z));
@@ -168,14 +178,22 @@ class ForcedGenerationTest {
                     assertEquals(ChunkGenerationState.COMPLETE,
                             level.getChunkGenerationDiagnostic(CHUNK_X, CHUNK_Z).demandTarget());
                     return intermediate;
-                }, ServerMockFixture.server.getComputeThreadPool())
-                .thenCompose(future -> future);
+                }, ServerMockFixture.server.getComputeThreadPool());
+        CompletableFuture<IChunk> population = workerRequest.get(60, TimeUnit.SECONDS);
 
-        IChunk populated = population.get(60, TimeUnit.SECONDS);
+        CompletableFuture<Void> complete = CompletableFuture.runAsync(
+                () -> level.syncGenerateChunkFully(CHUNK_X, CHUNK_Z), task -> new Thread(task).start());
+        final long populationDeadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(60);
+        int tick = level.getTick();
+        while ((!population.isDone() || !complete.isDone()) && System.nanoTime() < populationDeadline) {
+            level.getScheduler().mainThreadHeartbeat(tick++);
+            Thread.sleep(50);
+        }
+        assertTrue(population.isDone(), "upgraded intermediate worker demand did not complete");
+        IChunk populated = population.join();
+        complete.get(1, TimeUnit.SECONDS);
         assertTrue(populated.getGenerationState().getNativeId()
                 >= ChunkGenerationState.NEEDS_POPULATION.getNativeId());
-        CompletableFuture.runAsync(() -> level.syncGenerateChunkFully(CHUNK_X, CHUNK_Z), task -> new Thread(task).start())
-                .get(60, TimeUnit.SECONDS);
         assertEquals(ChunkGenerationState.COMPLETE,
                 level.getPhysicalChunkIfLoaded(CHUNK_X, CHUNK_Z).getGenerationState());
     }
