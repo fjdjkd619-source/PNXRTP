@@ -4,6 +4,8 @@ import org.powernukkitx.nbt.tag.*;
 
 /** Parses the SNBT subset used by Sponge block-entity payloads into native PNX tags. */
 public final class SpongeSnbtParser {
+    private static final int MAX_INPUT_LENGTH = 1_048_576;
+
     private SpongeSnbtParser() { }
 
     public static CompoundTag parseCompound(String input) {
@@ -22,6 +24,7 @@ public final class SpongeSnbtParser {
 
         private Parser(String input) {
             if (input == null || input.isBlank()) throw new IllegalArgumentException("SNBT payload is empty");
+            if (input.length() > MAX_INPUT_LENGTH) throw new IllegalArgumentException("SNBT payload is too large");
             this.input = input;
         }
 
@@ -98,7 +101,9 @@ public final class SpongeSnbtParser {
                 if (lower.equals("true")) return new ByteTag((byte) 1);
                 if (lower.equals("false")) return new ByteTag((byte) 0);
                 if (token.matches("[-+]?[0-9]+")) return new IntTag(Integer.parseInt(token));
-                if (token.matches("[-+]?(?:[0-9]+\\.[0-9]*|[0-9]*\\.[0-9]+)(?:[eE][-+]?[0-9]+)?")) return new DoubleTag(Double.parseDouble(token));
+                if (token.matches("[-+]?(?:(?:[0-9]+\\.[0-9]*|[0-9]*\\.[0-9]+)(?:[eE][-+]?[0-9]+)?|[0-9]+[eE][-+]?[0-9]+)")) {
+                    return new DoubleTag(Double.parseDouble(token));
+                }
                 return new StringTag(token);
             } catch (NumberFormatException exception) { throw error("Invalid SNBT scalar " + token); }
         }
@@ -123,12 +128,16 @@ public final class SpongeSnbtParser {
             char quote = input.charAt(index++); StringBuilder result = new StringBuilder(); boolean escaped = false;
             while (!atEnd()) {
                 char c = input.charAt(index++);
-                if (escaped) { result.append(c); escaped = false; }
+                if (escaped) {
+                    if (c != quote && c != '\\') result.append('\\');
+                    result.append(c);
+                    escaped = false;
+                }
                 else if (c == '\\') escaped = true;
                 else if (c == quote) return result.toString();
                 else result.append(c);
             }
-            throw error("Unterminated quoted SNBT string");
+            throw error(escaped ? "Unterminated escape in quoted SNBT string" : "Unterminated quoted SNBT string");
         }
 
         private String stripSuffix(String value, String suffix) {

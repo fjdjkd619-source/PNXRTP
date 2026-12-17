@@ -1,0 +1,267 @@
+diff --git a/common/addons/generation-stage-feature/src/main/java/com/dfsek/terra/addons/generation/feature/FeatureGenerationStage.java b/common/addons/generation-stage-feature/src/main/java/com/dfsek/terra/addons/generation/feature/FeatureGenerationStage.java
+index eaa8341ef..3a811f6c5 100644
+--- a/common/addons/generation-stage-feature/src/main/java/com/dfsek/terra/addons/generation/feature/FeatureGenerationStage.java
++++ b/common/addons/generation-stage-feature/src/main/java/com/dfsek/terra/addons/generation/feature/FeatureGenerationStage.java
+@@ -13,7 +13,9 @@ import com.dfsek.terra.api.noise.NoiseSampler;
+ import com.dfsek.terra.api.properties.PropertyKey;
+ import com.dfsek.terra.api.registry.key.StringIdentifiable;
+ import com.dfsek.terra.api.util.Rotation;
++import com.dfsek.terra.api.structure.Structure;
+ import com.dfsek.terra.api.util.vector.Vector3Int;
++import com.dfsek.terra.api.world.PlacementGuardHost;
+ import com.dfsek.terra.api.world.WritableWorld;
+ import com.dfsek.terra.api.world.chunk.generation.ProtoWorld;
+ import com.dfsek.terra.api.world.chunk.generation.stage.GenerationStage;
+@@ -80,11 +82,10 @@ public class FeatureGenerationStage implements GenerationStage, StringIdentifiab
+                                         if(feature.getDistributor().matches(x, z, seed)) {
+                                             feature.getLocator()
+                                                 .getSuitableCoordinates(column.clamp(min, max))
+-                                                .forEach(y -> feature.getStructure(world, x, y, z)
+-                                                    .generate(Vector3Int.of(x, y, z),
+-                                                        world,
+-                                                        new Random(coordinateSeed * 31 + y),
+-                                                        Rotation.NONE)
++                                                .forEach(y -> generateFeatureStructure(feature.getID(),
++                                                    feature.getStructure(world, x, y, z),
++                                                    Vector3Int.of(x, y, z), world,
++                                                    new Random(coordinateSeed * 31 + y))
+                                                 );
+                                         }
+                                         platform.getProfiler().pop(feature.getID());
+@@ -97,6 +98,30 @@ public class FeatureGenerationStage implements GenerationStage, StringIdentifiab
+         platform.getProfiler().pop(profile);
+     }
+ 
++
++    static void generateFeatureStructure(String featureId, Structure structure, Vector3Int origin,
++                                         ProtoWorld world, Random random) {
++        if (!(world instanceof PlacementGuardHost host)) {
++            structure.generate(origin, world, random, Rotation.NONE);
++            return;
++        }
++        String structureId = structure instanceof StringIdentifiable identifiable
++            ? identifiable.getID() : featureId;
++        try (PlacementGuardHost.PlacementScope placement = host.beginPlacement(
++                featureId, structureId, origin, Rotation.NONE)) {
++            if (!placement.accepted()) return;
++            try {
++                if (structure.generate(origin, world, random, Rotation.NONE)) {
++                    if (!placement.commit()) throw new IllegalStateException(
++                        "Guarded Terra feature placement did not commit: " + featureId + "/" + structureId);
++                } else placement.abort();
++            } catch (RuntimeException | Error failure) {
++                placement.abort();
++                throw failure;
++            }
++        }
++    }
++
+     @Override
+     public String getID() {
+         return id;
+diff --git a/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/functions/StructureFunction.java b/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/functions/StructureFunction.java
+index 9b2523086..79e7f481c 100644
+--- a/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/functions/StructureFunction.java
++++ b/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/functions/StructureFunction.java
+@@ -25,6 +25,9 @@ import com.dfsek.terra.api.structure.Structure;
+ import com.dfsek.terra.api.util.Rotation;
+ import com.dfsek.terra.api.util.RotationUtil;
+ import com.dfsek.terra.api.util.vector.Vector2;
++import com.dfsek.terra.api.world.BufferedWorld;
++import com.dfsek.terra.api.world.PlacementGuardHost;
++import com.dfsek.terra.api.world.WritableWorld;
+ 
+ 
+ public class StructureFunction implements Function<Boolean> {
+@@ -75,28 +78,43 @@ public class StructureFunction implements Function<Boolean> {
+                 return false;
+             }
+ 
+-            if(script instanceof StructureScript structureScript) {
+-                return structureScript.generate(arguments.getOrigin(),
+-                    arguments.getWorld()
+-                        .buffer((int) Math.round(xz.getX()),
+-                            y.apply(implementationArguments, scope).intValue(),
+-                            (int) Math.round(xz.getZ())),
+-                    arguments.getRandom(),
+-                    arguments.getRotation().rotate(rotation1), arguments.getRecursions() + 1);
++            WritableWorld parentWorld = arguments.getWorld();
++            WritableWorld placementWorld = parentWorld;
++            while (placementWorld instanceof BufferedWorld buffered) placementWorld = buffered.getDelegate();
++            WritableWorld targetWorld = parentWorld.buffer((int) Math.round(xz.getX()),
++                y.apply(implementationArguments, scope).intValue(), (int) Math.round(xz.getZ()));
++            Rotation finalRotation = arguments.getRotation().rotate(rotation1);
++            if (placementWorld instanceof PlacementGuardHost host) {
++                try (PlacementGuardHost.PlacementScope nested = host.beginNestedPlacement(app)) {
++                    if (!nested.accepted()) return false;
++                    try {
++                        boolean generated = generate(script, arguments, targetWorld, finalRotation);
++                        if (generated) return nested.commit();
++                        nested.abort();
++                        return false;
++                    } catch (RuntimeException | Error failure) {
++                        nested.abort();
++                        throw failure;
++                    }
++                }
+             }
+-            return script.generate(arguments.getOrigin(),
+-                arguments.getWorld()
+-                    .buffer((int) Math.round(xz.getX()),
+-                        y.apply(implementationArguments, scope).intValue(),
+-                        (int) Math.round(xz.getZ())),
+-                arguments.getRandom(),
+-                arguments.getRotation().rotate(rotation1));
++            return generate(script, arguments, targetWorld, finalRotation);
+         }).orElseGet(() -> {
+             LOGGER.error("No such structure {}", app);
+             return false;
+         });
+     }
+ 
++
++    private static boolean generate(Structure script, TerraImplementationArguments arguments,
++                                    WritableWorld world, Rotation rotation) {
++        if (script instanceof StructureScript structureScript) {
++            return structureScript.generate(arguments.getOrigin(), world, arguments.getRandom(), rotation,
++                arguments.getRecursions() + 1);
++        }
++        return script.generate(arguments.getOrigin(), world, arguments.getRandom(), rotation);
++    }
++
+     @Override
+     public Position getPosition() {
+         return position;
+diff --git a/common/addons/generation-stage-feature/src/test/java/com/dfsek/terra/addons/generation/feature/FeaturePlacementGuardTest.java b/common/addons/generation-stage-feature/src/test/java/com/dfsek/terra/addons/generation/feature/FeaturePlacementGuardTest.java
+new file mode 100644
+index 000000000..ba000a118
+--- /dev/null
++++ b/common/addons/generation-stage-feature/src/test/java/com/dfsek/terra/addons/generation/feature/FeaturePlacementGuardTest.java
+@@ -0,0 +1,127 @@
++package com.dfsek.terra.addons.generation.feature;
++
++import org.junit.jupiter.api.Test;
++
++import java.lang.reflect.Proxy;
++import java.util.Random;
++import java.util.concurrent.atomic.AtomicInteger;
++import java.util.concurrent.atomic.AtomicReference;
++
++import com.dfsek.terra.api.registry.key.StringIdentifiable;
++import com.dfsek.terra.api.structure.Structure;
++import com.dfsek.terra.api.util.Rotation;
++import com.dfsek.terra.api.util.vector.Vector3Int;
++import com.dfsek.terra.api.world.PlacementGuardHost;
++import com.dfsek.terra.api.world.WritableWorld;
++import com.dfsek.terra.api.world.chunk.generation.ProtoWorld;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++class FeaturePlacementGuardTest {
++    @Test
++    void generatedFeatureCommitsInsideItsPlacementScope() {
++        AtomicReference<PlacementGuardHost.PlacementScope> scope = new AtomicReference<>(new Scope(true));
++        AtomicInteger generated = new AtomicInteger();
++        AtomicReference<String[]> placement = new AtomicReference<>();
++        ProtoWorld world = guardedWorld(scope, placement);
++        Vector3Int origin = Vector3Int.of(17, 64, -3);
++        Structure structure = (location, writable, random, rotation) -> {
++            generated.incrementAndGet();
++            assertEquals(origin.getX(), location.getX());
++            assertSame(world, writable);
++            assertSame(Rotation.NONE, rotation);
++            return true;
++        };
++
++        FeatureGenerationStage.generateFeatureStructure("FANTASY_KEEP", structure, origin, world, new Random(7));
++
++        assertEquals(1, generated.get());
++        assertArrayEquals(new String[]{"FANTASY_KEEP", "FANTASY_KEEP"}, placement.get());
++        assertTrue(((Scope) scope.get()).committed);
++        assertFalse(((Scope) scope.get()).aborted);
++    }
++
++    @Test
++    void keyedStructureIdIsPassedToItsPlacementGuard() {
++        AtomicReference<PlacementGuardHost.PlacementScope> scope = new AtomicReference<>(new Scope(true));
++        AtomicReference<String[]> placement = new AtomicReference<>();
++        ProtoWorld world = guardedWorld(scope, placement);
++
++        FeatureGenerationStage.generateFeatureStructure("FANTASY_KEEP", new IdentifiedStructure(),
++                Vector3Int.of(0, 64, 0), world, new Random(7));
++
++        assertArrayEquals(new String[]{"FANTASY_KEEP", "castle_keep"}, placement.get());
++        assertTrue(((Scope) scope.get()).committed);
++    }
++
++    @Test
++    void rejectedFeatureDoesNotRunItsStructure() {
++        Scope rejected = new Scope(false);
++        AtomicReference<PlacementGuardHost.PlacementScope> scope = new AtomicReference<>(rejected);
++        AtomicInteger generated = new AtomicInteger();
++        ProtoWorld world = guardedWorld(scope, new AtomicReference<>());
++        Structure structure = (location, writable, random, rotation) -> {
++            generated.incrementAndGet();
++            return true;
++        };
++
++        FeatureGenerationStage.generateFeatureStructure("FANTASY_KEEP", structure,
++                Vector3Int.of(0, 64, 0), world, new Random(7));
++
++        assertEquals(0, generated.get());
++        assertFalse(rejected.committed);
++        assertFalse(rejected.aborted);
++    }
++
++    @Test
++    void failedFeatureAbortsItsPlacementScope() {
++        Scope accepted = new Scope(true);
++        AtomicReference<PlacementGuardHost.PlacementScope> scope = new AtomicReference<>(accepted);
++        ProtoWorld world = guardedWorld(scope, new AtomicReference<>());
++        Structure structure = (location, writable, random, rotation) -> false;
++
++        FeatureGenerationStage.generateFeatureStructure("FANTASY_KEEP", structure,
++                Vector3Int.of(0, 64, 0), world, new Random(7));
++
++        assertFalse(accepted.committed);
++        assertTrue(accepted.aborted);
++    }
++
++    private static ProtoWorld guardedWorld(AtomicReference<PlacementGuardHost.PlacementScope> scope,
++                                           AtomicReference<String[]> placement) {
++        return (ProtoWorld) Proxy.newProxyInstance(ProtoWorld.class.getClassLoader(),
++                new Class<?>[]{ProtoWorld.class, PlacementGuardHost.class},
++                (proxy, method, args) -> {
++                    if (method.getName().equals("beginPlacement")) {
++                        placement.set(new String[]{(String) args[0], (String) args[1]});
++                        return scope.get();
++                    }
++                    if (method.getReturnType() == boolean.class) return false;
++                    if (method.getReturnType() == int.class) return 0;
++                    if (method.getReturnType() == long.class) return 0L;
++                    return null;
++                });
++    }
++
++    private static final class IdentifiedStructure implements Structure, StringIdentifiable {
++        @Override public String getID() { return "castle_keep"; }
++        @Override public boolean generate(Vector3Int location, WritableWorld world, Random random, Rotation rotation) {
++            return true;
++        }
++    }
++
++    private static final class Scope implements PlacementGuardHost.PlacementScope {
++        private final boolean accepted;
++        private boolean committed;
++        private boolean aborted;
++
++        private Scope(boolean accepted) {
++            this.accepted = accepted;
++        }
++
++        @Override public boolean accepted() { return accepted; }
++        @Override public boolean commit() { committed = true; return true; }
++        @Override public void abort() { aborted = true; }
++        @Override public void close() { }
++    }
++}

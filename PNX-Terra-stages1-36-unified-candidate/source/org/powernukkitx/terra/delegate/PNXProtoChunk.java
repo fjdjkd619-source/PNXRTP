@@ -23,7 +23,11 @@ public record PNXProtoChunk(IChunk chunk) implements ProtoChunk {
 
     @Override
     public void setBlock(int x, int y, int z, @NotNull BlockState blockState) {
-        BlockState nativeState = blockState instanceof PNXBlockEntityState entityState ? entityState.base() : blockState;
+        if (blockState instanceof PNXBlockEntityState entityState) {
+            throw new IllegalStateException("ProtoChunk cannot materialize BlockEntity NBT at "
+                    + x + "," + y + "," + z + "; place BlockEntity states through the transactional world pipeline");
+        }
+        BlockState nativeState = blockState;
         var wrapped = nativeState instanceof PNXBlockStateDelegate.Waterlogged state ? state : null;
         var innerBlockState = (wrapped != null ? wrapped.base() : (PNXBlockStateDelegate) nativeState).innerBlockState();
         org.powernukkitx.block.BlockState oldBase = chunk.getBlockState(x, y, z);

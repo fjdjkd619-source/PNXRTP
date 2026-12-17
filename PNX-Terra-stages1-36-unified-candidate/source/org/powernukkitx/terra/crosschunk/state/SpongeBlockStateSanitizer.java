@@ -18,42 +18,49 @@ public final class SpongeBlockStateSanitizer {
         if (state == null || state.isBlank()) {
             throw new IllegalArgumentException("Sponge block state is required");
         }
-        StringBuilder result = new StringBuilder(state.length());
+        int payloadStart = state.indexOf('{');
+        if (payloadStart < 0) {
+            if (state.indexOf('}') >= 0) {
+                throw new IllegalArgumentException("Unexpected closing brace in Sponge block state: " + state);
+            }
+            return new String[]{state.trim(), null};
+        }
+
         int depth = 0;
         char quote = 0;
         boolean escaped = false;
-        for (int i = 0; i < state.length(); i++) {
+        int payloadEnd = -1;
+        for (int i = payloadStart; i < state.length(); i++) {
             char c = state.charAt(i);
-            if (depth > 0) {
-                if (quote != 0) {
-                    if (escaped) escaped = false;
-                    else if (c == '\\') escaped = true;
-                    else if (c == quote) quote = 0;
-                } else if (c == '\'' || c == '"') {
-                    quote = c;
-                } else if (c == '{') {
-                    depth++;
-                } else if (c == '}') {
-                    depth--;
-                }
-                continue;
-            }
-            if (c == '{') {
-                depth = 1;
+            if (quote != 0) {
+                if (escaped) escaped = false;
+                else if (c == '\\') escaped = true;
+                else if (c == quote) quote = 0;
+            } else if (c == '\'' || c == '"') {
+                quote = c;
+            } else if (c == '{') {
+                depth++;
             } else if (c == '}') {
-                throw new IllegalArgumentException("Unexpected closing brace in Sponge block state: " + state);
-            } else {
-                result.append(c);
+                if (--depth < 0) {
+                    throw new IllegalArgumentException("Unexpected closing brace in Sponge block state: " + state);
+                }
+                if (depth == 0) {
+                    payloadEnd = i + 1;
+                    break;
+                }
             }
         }
-        if (depth != 0 || quote != 0) {
+        if (payloadEnd < 0 || quote != 0 || escaped) {
             throw new IllegalArgumentException("Unterminated Sponge block-entity payload: " + state);
         }
-        String normalized = result.toString().trim();
-        int payloadStart = state.indexOf('{');
-        if (payloadStart < 0) return new String[]{normalized, null};
-        String raw = state.substring(payloadStart).trim();
-        if (!raw.endsWith("}")) throw new IllegalArgumentException("Trailing data after Sponge block-entity payload: " + state);
-        return new String[]{normalized, raw};
+        String suffix = state.substring(payloadEnd).trim();
+        if (suffix.indexOf('{') >= 0 || suffix.indexOf('}') >= 0) {
+            throw new IllegalArgumentException("Multiple Sponge block-entity payloads are not supported: " + state);
+        }
+        String normalized = (state.substring(0, payloadStart) + suffix).trim();
+        if (normalized.isEmpty()) {
+            throw new IllegalArgumentException("Sponge block state is missing its block identifier: " + state);
+        }
+        return new String[]{normalized, state.substring(payloadStart, payloadEnd)};
     }
 }

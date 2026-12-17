@@ -1,26 +1,19 @@
 diff --git a/src/main/java/org/powernukkitx/level/generator/GenerateStage.java b/src/main/java/org/powernukkitx/level/generator/GenerateStage.java
+index 8472556..bb952dd 100644
 --- a/src/main/java/org/powernukkitx/level/generator/GenerateStage.java
 +++ b/src/main/java/org/powernukkitx/level/generator/GenerateStage.java
-@@ -3,6 +3,7 @@
- import org.powernukkitx.Server;
+@@ -4,12 +4,23 @@ import org.powernukkitx.Server;
  import com.google.common.base.Preconditions;
  
-+import java.util.concurrent.CompletableFuture;
  import java.util.concurrent.Executor;
++import java.util.concurrent.CompletableFuture;
  
  public abstract class GenerateStage {
-@@ -10,6 +11,20 @@
+     private GenerateStage next;
  
      public abstract void apply(ChunkGenerateContext context);
  
-+    /**
-+     * Executes this stage through an asynchronous completion boundary. The default keeps
-+     * existing stages synchronous on the generation worker; stages with asynchronous
-+     * dependencies may override this method.
-+     *
-+     * @param context generation context
-+     * @return completion signal for this stage
-+     */
++    /** Executes synchronously by default, while allowing stages to expose async barriers. */
 +    public CompletableFuture<Void> applyAsync(ChunkGenerateContext context) {
 +        try {
 +            apply(context);
@@ -34,14 +27,46 @@ diff --git a/src/main/java/org/powernukkitx/level/generator/GenerateStage.java b
  
      public Executor getExecutor() {
 diff --git a/src/main/java/org/powernukkitx/level/generator/Generator.java b/src/main/java/org/powernukkitx/level/generator/Generator.java
+index 2365b06..47e1bb6 100644
 --- a/src/main/java/org/powernukkitx/level/generator/Generator.java
 +++ b/src/main/java/org/powernukkitx/level/generator/Generator.java
-@@ -125,6 +125,6 @@
+@@ -111,26 +111,28 @@ public abstract class Generator implements BlockID {
+      * @param task generation task
+      */
+     public final void runGenerationTask(IChunk chunk, ChunkGenerationTask task) {
+-        Preconditions.checkNotNull(chunk);
++        runGenerationTaskAsync(chunk, task).join();
++    }
  
++    /** Executes a generation task as an asynchronous chain of generation stages. */
++    public final @NotNull CompletableFuture<Void> runGenerationTaskAsync(
++            @NotNull IChunk chunk, @NotNull ChunkGenerationTask task) {
++        Preconditions.checkNotNull(chunk);
+         Preconditions.checkNotNull(task);
+-
+         final ChunkGenerateContext context = new ChunkGenerateContext(this, level, chunk);
+-
+         GenerateStage stage = findStage(task.firstStage());
+-
+         if (stage == null) {
+             throw new IllegalStateException("Generation stage '" + task.firstStage() + "' does not exist in generator '" + getName() + "'");
+         }
+-
++        CompletableFuture<Void> completion = CompletableFuture.completedFuture(null);
          while (stage != null) {
 -            stage.apply(context);
-+            stage.applyAsync(context).join();
-             if (stage.name().equals(task.lastStage())) return;
- 
-             stage = stage.getNextStage();
+-            if (stage.name().equals(task.lastStage())) return;
+-
+-            stage = stage.getNextStage();
++            GenerateStage current = stage;
++            completion = completion.thenCompose(ignored -> current.applyAsync(context));
++            if (current.name().equals(task.lastStage())) return completion;
++            stage = current.getNextStage();
          }
+-
+-        throw new IllegalStateException("Generation task '" + task.name() + "' reached the end of generator '" + getName() + "' before stage '" + task.lastStage() + "'");
++        return CompletableFuture.failedFuture(new IllegalStateException("Generation task '" + task.name()
++                + "' reached the end of generator '" + getName() + "' before stage '" + task.lastStage() + "'"));
+     }
+ 
+     private GenerateStage findStage(String name) {

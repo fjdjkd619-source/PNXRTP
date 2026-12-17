@@ -343,13 +343,29 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
     @Override
     public void setBlockState(int x, int y, int z, BlockState blockState, boolean physics) {
         PlacementTransaction tx = requirePlacement();
-        tx.guard.beforeWrite(x, y, z);
-        if (physics) tx.physics.add(new PhysicsIntent(x, y, z, true));
-
         PNXBlockEntityState blockEntityState = blockState instanceof PNXBlockEntityState state ? state : null;
         BlockState nativeState = blockEntityState == null ? blockState : blockEntityState.base();
         var wrapped = nativeState instanceof PNXBlockStateDelegate.Waterlogged state ? state : null;
         var innerBlockState = (wrapped != null ? wrapped.base() : (PNXBlockStateDelegate) nativeState).innerBlockState();
+        BlockEntityIntent inlineIntent = null;
+        if (blockEntityState != null) {
+            Block block = innerBlockState.toBlock();
+            if (!(block instanceof BlockEntityHolder<?> holder) || holder.getBlockEntityClass() == null
+                    || holder.getBlockEntityType() == null) {
+                throw new IllegalArgumentException("Inline Sponge NBT is attached to a block without a registered PNX BlockEntity: "
+                        + innerBlockState.getIdentifier());
+            }
+            try {
+                CompoundTag tag = SpongeSnbtParser.parseCompound(blockEntityState.snbt());
+                inlineIntent = PnxBlockEntityNbtCodec.toIntent(x, y, z, holder.getBlockEntityType(), tag);
+            } catch (IOException failure) {
+                throw new IllegalStateException("Could not stage inline Sponge BlockEntity NBT at "
+                        + x + "," + y + "," + z, failure);
+            }
+        }
+
+        tx.guard.beforeWrite(x, y, z);
+        if (physics) tx.physics.add(new PhysicsIntent(x, y, z, true));
         Block old = readOldBlock(tx, x, y, z);
         String oldBaseId = old.getId();
         BlockVector3 stagedPosition = new BlockVector3(x, y, z);
@@ -401,22 +417,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                 intrinsicWaterPlant, waterlogged, canonicalWaterState);
         boolean newStateIsLiquid = isWaterIdentifier(identifier);
         tx.staged.setBlockStateAt(x, y, z, innerBlockState);
-        if (blockEntityState != null) {
-            Block block = innerBlockState.toBlock();
-            if (!(block instanceof BlockEntityHolder<?> holder) || holder.getBlockEntityClass() == null
-                    || holder.getBlockEntityType() == null) {
-                throw new IllegalArgumentException("Inline Sponge NBT is attached to a block without a registered PNX BlockEntity: "
-                        + innerBlockState.getIdentifier());
-            }
-            try {
-                CompoundTag tag = SpongeSnbtParser.parseCompound(blockEntityState.snbt());
-                recordBlockEntityIntent(tx, PnxBlockEntityNbtCodec.toIntent(x, y, z,
-                        holder.getBlockEntityType(), tag));
-            } catch (IOException failure) {
-                throw new IllegalStateException("Could not stage inline Sponge BlockEntity NBT at "
-                        + x + "," + y + "," + z, failure);
-            }
-        }
+        if (inlineIntent != null) recordBlockEntityIntent(tx, inlineIntent);
         if (water.writeWaterLayer() && !newStateIsLiquid) {
             try {
                 tx.staged.setBlockStateAt(x, y, z, 1, PnxBlockStateCodec.decode(water.canonicalWaterState()));
