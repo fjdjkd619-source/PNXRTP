@@ -106,7 +106,7 @@ The old stage reports, dossers, validation outputs, scripts, patch files and run
 ## Непосредственный порядок работы
 
 1. Read-only диагностика state124 раннего exit 143 в сохранённых server.log, runner-status и preserved world; установи источник сигнала и почему процесс завершился после terrain generation.
-2. Убрать только проверенные trailing spaces из patch51 строк 42 и 144, затем проверить application на новом чистом точном Core pin и добиться успешного root git diff --check; не менять другие пользовательские изменения.
+2. После удаления двух проверенных trailing spaces из patch51 root `git diff --check` прошёл до commit `8546618d`; осталось подтвердить application patch51 на новом чистом точном Core pin, не меняя внешний dirty Core checkout.
 3. После объяснения раннего exit провести новый сохранённый smoke в уникальной директории на том же seed и исходном критерии 420s/5 targets. Затем выполнить restart на той же копии мира и подтвердить LevelDB/WAL reload/replay.
 4. Продолжить BE/NBT/container/loot/entity и cross-chunk fixture end-to-end, multi-region biome/structure sampling, fault/soak и целевое memory/disk измерение.
 5. Передать конкретный Bedrock gameplay acceptance plan человеку с клиентом. Не объявлять проект принятым до реального gameplay, save/reload и stability доказательств.
@@ -124,7 +124,7 @@ The old stage reports, dossers, validation outputs, scripts, patch files and run
 ## Непосредственный порядок работы
 
 1. Read-only диагностика state124 раннего exit 143 в сохранённых server.log, runner-status и preserved world; установи источник сигнала и почему процесс завершился после terrain generation.
-2. Убрать только проверенные trailing spaces из patch51 строк 42 и 144, затем проверить application на новом чистом точном Core pin и добиться успешного root git diff --check; не менять другие пользовательские изменения.
+2. После удаления двух проверенных trailing spaces из patch51 root `git diff --check` прошёл до commit `8546618d`; осталось подтвердить application patch51 на новом чистом точном Core pin, не меняя внешний dirty Core checkout.
 3. После объяснения раннего exit провести новый сохранённый smoke в уникальной директории на том же seed и исходном критерии 420s/5 targets. Затем выполнить restart на той же копии мира и подтвердить LevelDB/WAL reload/replay.
 4. Продолжить BE/NBT/container/loot/entity и cross-chunk fixture end-to-end, multi-region biome/structure sampling, fault/soak и целевое memory/disk измерение.
 5. Передать конкретный Bedrock gameplay acceptance plan человеку с клиентом. Не объявлять проект принятым до реального gameplay, save/reload и stability доказательств.

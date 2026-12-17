@@ -1,18 +1,18 @@
 # PNXRTP — точка восстановления
 
 
-Обновлено: 2026-12-17, state124 continuation. Генератор НЕ ЗАВЕРШЁН / NOT ACCEPTED.
+Обновлено: 2026-12-17, после commit/push `8546618d`. Генератор НЕ ЗАВЕРШЁН / NOT ACCEPTED.
 
 ## Актуальный авторитетный checkpoint
 
 ### Git и сохранность
 
 - Директория: /workspaces/PNXRTP; branch: pnx-terra-standalone-integration.
-- HEAD и upstream: a9df449bdff145bfdbfb8eab3c5c05d0169d5ecd; upstream origin/pnx-terra-standalone-integration указывает на тот же commit.
-- Index/staged пуст. Commit/push не создавались. Все изменения остались в рабочем дереве.
-- Текущий worktree dirty. Сохранены предшествовавшие пользовательские изменения и тестовые resource dirs; не делать reset/clean/stash/checkout и не удалять временные доказательства.
-- В этот цикл дополнительно изменены ChunkGenerationManager.java, ForcedGenerationTest.java, patch51, apply-stages1-48.sh, run-stage50-acceptance.sh и три главных документа. Остальные dirty файлы в candidate tree и CONTRIBUTORS.md не включать в эти изменения без отдельного анализа.
-- Root git diff --check сейчас НЕ PASS: whitespace-only строки в изменённом patch51 на строках 42 и 144. Не фиксировать до изучения; новый exact-Core apply ранее проходил.
+- HEAD: `8546618d` (`fix: hand off forced generation demands to level scheduler`); commit pushed to `origin/pnx-terra-standalone-integration`.
+- Ветка и upstream: `pnx-terra-standalone-integration`; push завершился успешно (`a9df449b..8546618d`).
+- Все согласованные source, patch, validation и documentation changes закоммичены в `8546618d`; staged index пуст. `git diff --check` прошёл перед commit.
+- В рабочем дереве остались только два untracked test-world LevelDB resource directories: `src/test/resources/intermediate_generation_88503_16892303717311/` и `src/test/resources/upgraded_generation_87575_16604002711391/`. Это сохранённые результаты тестов, не включались в commit и не удалялись.
+- Не выполнять reset/clean/stash/force checkout и не удалять эти resource dirs или сохранённые runtime evidence.
 - Нет активных Gradle build/test/runtime команд или ожидающих command sessions. Resident GradleDaemon JVM оставлены без вмешательства.
 
 ### Текущая архитектура и выполненный handoff fix
@@ -34,13 +34,13 @@ Worker-origin GenerationDemand handoff in ChunkGenerationManager now queues to L
 ### Текущий блокер и точный следующий шаг
 
 1. Read only the state124 server.log, runner-status.txt and preserved workdir to establish why the PNX PID ended with status 143 after attachment/terrain and whether the signal came from server lifecycle, harness, or environment. Existing log: /tmp/PNXRTP-continuation/state124/runtime-smoke-seed-20261220-posthandoff/server.log. Do not start a smoke in that world.
-2. Inspect patch51 lines 42 and 144, remove only confirmed trailing spaces, then run git apply --check and git diff --check on a new exact pinned Core scratch clone. Keep unrelated dirty files unstaged.
+2. Verify the repaired patch51 applies cleanly to a fresh exact pinned Core checkout; root `git diff --check` passed before commit. Keep the existing external dirty Core checkout untouched.
 3. Only after explaining early exit, run same seed 20261220 in a new unique output/workdir with preserved data and unchanged 420-second/five durable-target criteria. Then verify LevelDB + WAL acknowledgement and fresh-process reload/replay.
 4. Continue remaining BE/NBT/container/loot/entity, multi-region structure/biome, fault/soak, target-memory and Bedrock gameplay acceptance gates. Do not report the generator complete.
 
 Подробная последовательность событий находится в PROJECT_EXECUTION_LEDGER.md; статусы gates и критерии — в PROJECT_COMPLETION_ROADMAP.md. Исторический state123 recovery snapshot и ранний следующий шаг ниже superseded этим checkpoint.
 
-Обновлено: 2026-12-17, после исправления scheduler handoff и focused regression run. Генератор не завершён и не принят.
+Исторический checkpoint ниже отражает состояние до commit `8546618d`; текущие Git facts и следующие шаги приведены в актуальном checkpoint выше. Генератор не завершён и не принят.
 
 ## Репозиторий и Git
 
