@@ -1,3 +1,44 @@
+# Актуализация документации — 2026-12-18
+
+Эта точка относится к консолидации дерева `89ccc25272d96ada24a50cfc2eabb16c25f27ea1`
+в ветке **`codespace-special-engine-x9p9577r6jpf9vwr`**. Работать только в ней.
+`pnx-terra-standalone-integration` запрещено изменять, сливать, rebаse или
+перезаписывать; её исходный remote SHA — `f34890a372fb2225bb73894228899dc529d3f93d`.
+Старые branch/HEAD/workdir/dirty сведения ниже — исторические checkpoints.
+Текущий фактический commit всегда проверять через Git, не подставлять старый HEAD.
+
+Вход: [PROJECT_MASTER.md](PROJECT_MASTER.md); [ТЗ](GENERATOR_REQUIREMENTS.md),
+[архитектура](GENERATOR_ARCHITECTURE.md), [техническая история](GENERATOR_TECHNICAL_HISTORY.md),
+[методика](GENERATOR_VALIDATION.md), [результаты](GENERATOR_TEST_EVIDENCE.md).
+Четыре обязательных документа остаются отдельными. Старые отчёты доступны по
+точным исходным Git permalinks в тематических документах; архивных копий не создавалось.
+
+**Генератор NOT COMPLETE / NOT ACCEPTED.** Последний Ledger state125 новее
+верхнего state124 checkpoint ниже. На CPU quota200%/4GiB/swap0 (дисковый лимит
+не эмулирован) state125 отказал до первого terrain: maintenance reservation
+1111490560 > available1041372587 bytes, cgroup peak1499881472, OOM0.
+Сохранены `/tmp/PNXRTP-continuation/state125-rPmtGa/baseline` и мир
+`/tmp/tmp.BzYPbV4uGV` в прежней среде; их наличие в новом Cloud не подтверждено.
+State123 остаётся FAIL0/5 за420s. State124 exit143 около16s — отдельный неполный
+запуск, отправитель SIGTERM не установлен. Не объяснять его поздним shutdown bug.
+
+В экспортированном source уже есть отдельный16MiB empty-WAL open и исправление
+`Server.forceShutdown` на `getTick()` вместо milliseconds. После них успешного
+runtime recheck в исходных документах нет. Source наличие staged entity capture
+и physics wiring заменяет раннюю фразу «spawnEntity всегда disabled» только на
+уровне реализации; durable activation/save/reload/gameplay остаются не приняты.
+
+Следующая разработка: read-only сверить сохранённые state125 diagnostics и exact
+exported source; затем на новом уникальном мире и проверенных артефактах подтвердить
+empty-WAL admission, корректный stop, исходный критерий5durable targets/420s,
+LevelDB+WAL ack и fresh-process reload/replay. Не перезаписывать прежние миры/логи.
+Продолжить BE/NBT/container/loot/entity fixtures, multi-region content, fault/soak
+и ручную Bedrock-приёмку по дорожной карте. В рамках консолидации сборки и сервер
+не запускались. Действующий target — Nexuz.ru/Ryzen5700X/CPU200%/4096МБ/15ГБ/
+два игрока/Pterodactyl/собственная Java/`start.sh`.
+
+---
+
 # PNXRTP — точка восстановления
 
 

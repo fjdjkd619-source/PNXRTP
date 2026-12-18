@@ -1,10 +1,36 @@
+# Указатель и уточнение текущего статуса — 2026-12-18
+
+Документация консолидирована на исходном дереве `89ccc25272d96ada24a50cfc2eabb16c25f27ea1`.
+Текущая разрешённая ветка — `codespace-special-engine-x9p9577r6jpf9vwr`;
+историческую `pnx-terra-standalone-integration` не изменять.
+[PROJECT_MASTER.md](PROJECT_MASTER.md) содержит карту десяти основных документов;
+[GENERATOR_REQUIREMENTS.md](GENERATOR_REQUIREMENTS.md) — полное ТЗ R16;
+[GENERATOR_VALIDATION.md](GENERATOR_VALIDATION.md) — acceptance gates;
+[GENERATOR_TEST_EVIDENCE.md](GENERATOR_TEST_EVIDENCE.md) — точные результаты.
+Технические stage reports перенесены в [архитектуру](GENERATOR_ARCHITECTURE.md)
+и [историю](GENERATOR_TECHNICAL_HISTORY.md), полные первичные протоколы доступны
+по точным исходным Git-ссылкам. Нижеследующий план и прежние статусы сохранены;
+эти уточнения заменяют только более ранние сведения об очередном шаге.
+
+Последний state125 FAIL до terrain из-за heap admission пустого WAL новее state124.
+Текущий exported source содержит16MiB empty-open и shutdown `getTick()` correction;
+успешного повторного runtime доказательства нет. Первые проверки следующей
+разработки: admission/stop на exact final artifacts,5durable targets/420s,
+WAL+LevelDB acknowledgment и отдельный process reload/replay. Далее сохраняются
+все content/BE/entity/границы/crash/нагрузка/Bedrock gates ниже. Не запускать новый
+тест поверх сохранённых миров. Для текущей документационной задачи сборки/сервер
+не требуются. Проект **NOT COMPLETE / NOT ACCEPTED**; цель≥60биомов/≥150структур
+и Nexuz15ГБ/4096МБ/CPU200%/два игрока остаются обязательными.
+
+---
+
 # PNXRTP — дорожная карта завершения генератора
 
 Обновлено: 2026-12-17. Это план и реестр критериев приёмки, а не журнал ежедневных работ. Подтверждённое состояние checkout и непосредственный следующий шаг находятся в [CODEX_RECOVERY_STATE.md](CODEX_RECOVERY_STATE.md); последовательность событий и ссылки на доказательства — в [PROJECT_EXECUTION_LEDGER.md](PROJECT_EXECUTION_LEDGER.md).
 
 ## Цель и границы
 
-Создать работающий генератор Minecraft Bedrock Edition на PowerNukkitX, использующий Terra 6.6.1 и совместимый ConfigPack, с детерминированным безопасным размещением структур через границы чанков, корректными BlockStates, BlockEntities/NBT и содержимым контейнеров, сущностями и физикой, WAL/LevelDB сохранением, восстановлением после перезапуска и достаточным fantasy-контентом. Проектная спецификация требует не менее 60 биомов (30 базовых и 30 редких), не менее 150 структур, региональное разнообразие, сезоны и локальные климат/погоду; эти требования не выполнены нынешним частичным паком из 12 биомов и 13 feature/structure roots. См. [R16 world-generation requirements](docs/R16_WORLD_GENERATION_REQUIREMENTS.md).
+Создать работающий генератор Minecraft Bedrock Edition на PowerNukkitX, использующий Terra 6.6.1 и совместимый ConfigPack, с детерминированным безопасным размещением структур через границы чанков, корректными BlockStates, BlockEntities/NBT и содержимым контейнеров, сущностями и физикой, WAL/LevelDB сохранением, восстановлением после перезапуска и достаточным fantasy-контентом. Проектная спецификация требует не менее 60 биомов (30 базовых и 30 редких), не менее 150 структур, региональное разнообразие, сезоны и локальные климат/погоду; эти требования не выполнены нынешним частичным паком из 12 биомов и 13 feature/structure roots. См. [R16 world-generation requirements](GENERATOR_REQUIREMENTS.md).
 
 В корне также существует отдельный исторический плагин `PNXRTP/` (RTP/поиск чанков), самостоятельный PNX Core и исследования поведения PNX. Их нельзя смешивать с PNX-Terra адаптером и приёмкой генератора. BDS research выведен из активного scope 2026-12-15.
 
@@ -91,7 +117,13 @@ Project acceptance requires all of the following with preserved artifact/hash/lo
 
 No current evidence meets all acceptance criteria. Generator status: **NOT COMPLETE / NOT ACCEPTED**.
 
-## Evidence and retained source documents
+## Evidence and retained source documents (historical retention decision)
+
+> Следующий абзац описывает прежнее решение о сохранении файлов до консолидации
+> 2026-12-18. Теперь115исходных документов заменены6тематическими документами,
+> а полные протоколы закреплены точными Git-ссылками. Машинные манифесты, код,
+> scripts/tests/patches, ConfigPack, реестры и миры сохранены. Существование прежних
+> внешних `/tmp` путей в новом Cloud не утверждается.
 
 The old stage reports, dossers, validation outputs, scripts, patch files and runtime artifacts are retained. The Ledger summarizes their dated unique findings and links to primary evidence. Exact technical inventories, full per-test logs, archived source snapshots and hash manifests remain in place because copying their entire text into a daily ledger would duplicate and detach the underlying evidence. No technical evidence is designated disposable by this roadmap.
 

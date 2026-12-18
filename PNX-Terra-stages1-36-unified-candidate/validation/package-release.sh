@@ -2,8 +2,9 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${1:-$ROOT/dist}"
-if grep -Eq 'BLOCKED|not a complete integrated build|Do not deploy' "$ROOT/STATUS.md"; then
-  echo "Release refused: STATUS.md still marks production integration as blocked." >&2
+STATUS_DOCUMENT="$ROOT/../PROJECT_MASTER.md"
+if [[ ! -f "$STATUS_DOCUMENT" ]] || ! grep -Fxq '**Production/release gate: ACCEPTED**' "$STATUS_DOCUMENT" || grep -Eq 'BLOCKED|not a complete integrated build|Do not deploy' "$STATUS_DOCUMENT"; then
+  echo "Release refused: PROJECT_MASTER.md must explicitly accept production integration and contain no blocked status." >&2
   exit 1
 fi
 if [[ ! -f "$ROOT/validation/UPSTREAM-BUILD-PASS" || ! -f "$ROOT/validation/RUNTIME-CERTIFICATION-PASS" ]]; then
@@ -11,8 +12,10 @@ if [[ ! -f "$ROOT/validation/UPSTREAM-BUILD-PASS" || ! -f "$ROOT/validation/RUNT
   exit 1
 fi
 mkdir -p "$OUT"
+OUT="$(cd "$OUT" && pwd)"
 (cd "$ROOT" && ./validation/run-core-tests.sh)
 (cd "$ROOT" && find source -name '*.java' -print0 | sort -z | xargs -0 sha256sum > "$OUT/SOURCE-SHA256SUMS.txt")
-(cd "$ROOT" && zip -qr "$OUT/PNX-Terra-integrated-release.zip" source patches tests validation README.md STATUS.md)
+(cd "$ROOT" && zip -qr "$OUT/PNX-Terra-integrated-release.zip" source patches tests validation)
+(cd "$ROOT/.." && zip -q "$OUT/PNX-Terra-integrated-release.zip" PROJECT_MASTER.md GENERATOR_ARCHITECTURE.md GENERATOR_TECHNICAL_HISTORY.md GENERATOR_VALIDATION.md GENERATOR_TEST_EVIDENCE.md GENERATOR_REQUIREMENTS.md)
 sha256sum "$OUT/PNX-Terra-integrated-release.zip" > "$OUT/PNX-Terra-integrated-release.zip.sha256"
 echo "RELEASE_PACKAGE=PASS"

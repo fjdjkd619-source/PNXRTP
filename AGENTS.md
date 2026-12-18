@@ -1,5 +1,18 @@
 # AGENTS.md
 
+## Documentation consolidation branch override (2026-12-18)
+
+For the authorized documentation consolidation, work exclusively on
+`codespace-special-engine-x9p9577r6jpf9vwr`. Never modify, merge, rebase or rewrite
+`pnx-terra-standalone-integration`. Historical branch names below describe earlier
+work; they do not authorize changing those refs. Commit and ordinary push are
+explicitly authorized for this task. Do not run Gradle builds or a server for
+this documentation-only change. The project entry point is [PROJECT_MASTER.md](PROJECT_MASTER.md),
+with the full [generator requirements](GENERATOR_REQUIREMENTS.md),
+[architecture](GENERATOR_ARCHITECTURE.md), [validation](GENERATOR_VALIDATION.md),
+[test evidence](GENERATOR_TEST_EVIDENCE.md) and [technical history](GENERATOR_TECHNICAL_HISTORY.md).
+The four recovery/execution/instruction documents remain independent.
+
 ## PNXRTP standalone integration
 
 The target is a private Nexuz Pterodactyl container on a Ryzen 7 5700X, CPU quota 200%,
@@ -9,7 +22,7 @@ runtime. Keep Java 21 sources and build Terra with JDK 21. Check the actual Grad
 toolchain of each checkout. Never assume root access or dedicated cores.
 
 - Prioritize world integrity, resource limits, stable play and all of
-  [R16](docs/R16_WORLD_GENERATION_REQUIREMENTS.md) before throughput. Preserve the
+  [R16](GENERATOR_REQUIREMENTS.md) before throughput. Preserve the
   full content requirements unless the user approves changes. Slow new requests
   under pressure while allowing dependencies, saves and recovery to finish.
 - Measure before changing architecture. Require a demonstrated need for extra
