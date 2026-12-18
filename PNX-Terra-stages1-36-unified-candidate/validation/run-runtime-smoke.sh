@@ -213,22 +213,58 @@ if grep -Eq '^    - FANTASY_' "$CONFIG_PACK/biomes/abstract/base.yml"; then
 fi
 
 mkdir -p "$OUTPUT_DIR"
+OUTPUT_DIR="$(realpath "$OUTPUT_DIR")"
+SERVER_JAR="$(realpath "$SERVER_JAR")"
+(set -C; : > "$OUTPUT_DIR/server.log") || {
+  echo "Use a fresh smoke output directory. Existing evidence must be preserved." >&2
+  exit 2
+}
 WORK="$(mktemp -d)"
+printf '%s\n' "$WORK" > "$OUTPUT_DIR/runtime-workdir.txt"
 PID=""
-CONSOLE_PID=""
+server_exit_status=unknown
 SMOKE_PHASE="server_prepared"
 CLEANUP_ACTION="none"
 CONSOLE_PIPE="$WORK/console.in"
 mkfifo "$CONSOLE_PIPE"
-tail -f /dev/null > "$CONSOLE_PIPE" &
-CONSOLE_PID=$!
+# Keep the pipe open even if the child dies between the liveness check and stop.
+exec 3<>"$CONSOLE_PIPE"
+record_event() {
+  printf '%s elapsed=%s phase=%s pid=%s event=%s\n' "$(date -u +%FT%TZ)" \
+    "$SECONDS" "$SMOKE_PHASE" "${PID:-none}" "$1" >> "$OUTPUT_DIR/lifecycle.log"
+}
+dump_profile() {
+  # PNX uses Runtime.halt on normal shutdown, so dumponexit alone can leave a zero-byte JFR.
+  if [[ "${PNX_TERRA_PROFILE_SMOKE:-false}" == true && -n "$PID" ]] && kill -0 "$PID" 2>/dev/null; then
+    timeout 10s jcmd "$PID" JFR.dump "filename=$OUTPUT_DIR/before-stop.jfr" \
+      > "$OUTPUT_DIR/profile-status.txt" 2>&1 || record_event profile_dump_failed
+  fi
+}
+capture_limits() {
+  local relative group metric
+  [[ -r /proc/self/cgroup ]] || return 0
+  relative="$(sed -n 's/^0:://p' /proc/self/cgroup)"
+  [[ "$relative" == /* && "$relative" != *..* ]] || return 0
+  group="/sys/fs/cgroup$relative"
+  {
+    printf 'cgroup=%s\n' "$relative"
+    for metric in cpu.max cpu.stat memory.max memory.current memory.peak memory.events memory.swap.max io.stat; do
+      if [[ -r "$group/$metric" ]]; then
+        printf '[%s]\n' "$metric"
+        cat "$group/$metric"
+      fi
+    done
+  } > "$OUTPUT_DIR/cgroup-$1.txt"
+}
 cleanup() {
   local runner_exit_status=$?
-  trap - EXIT
-  printf 'runner_exit=%s\nphase=%s\n' "$runner_exit_status" "$SMOKE_PHASE" > "$OUTPUT_DIR/runner-status.txt"
+  trap - EXIT TERM INT HUP
+  record_event "cleanup_exit_$runner_exit_status"
   if [[ -n "$PID" ]] && kill -0 "$PID" 2>/dev/null; then
+    dump_profile
     CLEANUP_ACTION="graceful_stop"
-    printf 'stop\n' > "$CONSOLE_PIPE" 2>/dev/null || true
+    record_event stop
+    printf 'stop\n' >&3
     for _ in $(seq 1 30); do
       kill -0 "$PID" 2>/dev/null || break
       sleep 1
@@ -236,34 +272,38 @@ cleanup() {
     if kill -0 "$PID" 2>/dev/null; then
       CLEANUP_ACTION="sigterm_after_graceful_stop_timeout"
       echo "Runtime smoke cleanup: graceful stop did not exit within 30 seconds; sending SIGTERM" >&2
+      record_event sending_SIGTERM
       kill -TERM "$PID" 2>/dev/null || true
       for _ in $(seq 1 5); do
         kill -0 "$PID" 2>/dev/null || break
         sleep 1
       done
-      kill -KILL "$PID" 2>/dev/null || true
+      if kill -0 "$PID" 2>/dev/null; then
+        record_event sending_SIGKILL
+        kill -KILL "$PID" 2>/dev/null || true
+      fi
     fi
   fi
   if [[ -n "$PID" ]]; then
     server_exit_status=0
     wait "$PID" 2>/dev/null || server_exit_status=$?
     printf '%s\n' "$server_exit_status" > "$OUTPUT_DIR/server.exit"
-    printf 'runner_exit=%s\nphase=%s\ncleanup_action=%s\nchild_exit=%s\n' \
-      "$runner_exit_status" "$SMOKE_PHASE" "$CLEANUP_ACTION" "$server_exit_status" \
-      > "$OUTPUT_DIR/runner-status.txt"
     PID=""
   fi
-  if [[ -n "$CONSOLE_PID" ]] && kill -0 "$CONSOLE_PID" 2>/dev/null; then
-    kill -TERM "$CONSOLE_PID" 2>/dev/null || true
-    wait "$CONSOLE_PID" 2>/dev/null || true
-  fi
-  if [[ "${PNX_TERRA_PRESERVE_SMOKE_WORK:-false}" == "true" ]]; then
-    printf '%s\n' "$WORK" | tee "$OUTPUT_DIR/runtime-workdir.txt"
-  else
+  exec 3>&-
+  printf 'runner_exit=%s\nphase=%s\ncleanup_action=%s\nchild_exit=%s\n' \
+    "$runner_exit_status" "$SMOKE_PHASE" "$CLEANUP_ACTION" "$server_exit_status" \
+    > "$OUTPUT_DIR/runner-status.txt"
+  capture_limits end
+  if [[ "${PNX_TERRA_PRESERVE_SMOKE_WORK:-true}" == "false" && "$runner_exit_status" == 0 ]]; then
     rm -rf "$WORK"
   fi
 }
 trap cleanup EXIT
+trap 'record_event runner_SIGTERM; exit 143' TERM
+trap 'record_event runner_SIGINT; exit 130' INT
+trap 'record_event runner_SIGHUP; exit 129' HUP
+capture_limits start
 
 mkdir -p "$WORK/plugins/PNX-Terra/packs/OVERWORLD"
 cp "$ADAPTER_JAR" "$WORK/plugins/PNX-Terra-1.0.0.jar"
@@ -275,24 +315,29 @@ cat > "$WORK/server.properties" <<EOF
 server-port=$SMOKE_PORT
 server-portv6=$((SMOKE_PORT + 1))
 motd=PNXRTP Terra runtime smoke
-max-players=1
+max-players=2
 white-list=false
 spawn-protection=0
 level-name=world
 level-type=DEFAULT
-view-distance=4
+view-distance=6
 EOF
 cat > "$WORK/pnx.yml" <<EOF
 settings:
+  ip: 127.0.0.1
   port: $SMOKE_PORT
-  maxPlayers: 1
+  maxPlayers: 2
   defaultLevelName: world
   language: eng
 player-settings:
   spawnRadius: 2
 gameplay-settings:
-  viewDistance: 4
+  viewDistance: 6
   spawnProtection: 0
+level-settings:
+  levelThread: false
+chunk-settings:
+  tickRadius: 4
 EOF
 EFFECTIVE_SEED="$(python3 - "$WORK/worlds/world/config.json" <<'PY'
 import json
@@ -322,7 +367,10 @@ if [[ -n "${PNX_TERRA_SMOKE_TARGET_CHUNK_X:-}" || -n "${PNX_TERRA_SMOKE_TARGET_C
     "-Dpnx.terra.smoke.target-chunk-z=${PNX_TERRA_SMOKE_TARGET_CHUNK_Z}"
   )
 fi
-: > "$OUTPUT_DIR/server.log"
+if [[ "${PNX_TERRA_PROFILE_SMOKE:-false}" == true ]]; then
+  TRACE_ARGS+=(-XX:NativeMemoryTracking=summary "-Xlog:gc*,safepoint:file=$OUTPUT_DIR/gc.log:uptime,level,tags:filecount=3,filesize=8m"
+    "-XX:StartFlightRecording=filename=$OUTPUT_DIR/smoke.jfr,settings=default,maxsize=64m,dumponexit=true")
+fi
 phase() {
   SMOKE_PHASE="$1"
   printf 'phase=%s\nseed=%s\nutc=%s\n' "$SMOKE_PHASE" "$EFFECTIVE_SEED" "$(date -u +%FT%TZ)" \
@@ -333,12 +381,14 @@ phase() {
 phase server_start
 (
   cd "$WORK"
-  exec > >(tee -a "$OUTPUT_DIR/server.log" >/dev/null) 2>&1
-  exec java "${TRACE_ARGS[@]}" -Xms512m -Xmx4g -Djava.awt.headless=true \
+  exec >> "$OUTPUT_DIR/server.log" 2>&1
+  exec java "${TRACE_ARGS[@]}" -Xms512m -Xmx2560m -XX:+UseG1GC -XX:ActiveProcessorCount=2 -Djava.awt.headless=true \
     -Dpnx.terra.smoke.generate-neighbors=true \
-    -jar "$SERVER_JAR" < "$CONSOLE_PIPE"
+    -jar "$SERVER_JAR" < "$CONSOLE_PIPE" 3>&-
 ) &
 PID=$!
+record_event started
+printf '%s\n' "$PID" > "$OUTPUT_DIR/server.pid"
 
 deadline=$((SECONDS + 300))
 terra_addons_logged=false
@@ -346,6 +396,10 @@ config_pack_logged=false
 generator_attached_logged=false
 generation_logged=false
 while (( SECONDS < deadline )); do
+  if grep -Fq 'Cannot open durable Terra cross-chunk journal' "$OUTPUT_DIR/server.log"; then
+    echo "Durable journal could not open during terrain generation" >&2
+    exit 1
+  fi
   if [[ "$terra_addons_logged" == false ]] \
       && grep -Fq 'Terra addons successfully loaded.' "$OUTPUT_DIR/server.log"; then
     phase terra_addons_loaded
@@ -376,6 +430,7 @@ while (( SECONDS < deadline )); do
     server_exit_status=0
     wait "$PID" || server_exit_status=$?
     printf '%s\n' "$server_exit_status" > "$OUTPUT_DIR/server.exit"
+    record_event "early_child_exit_$server_exit_status"
     PID=""
     echo "PNX server exited before Terra smoke acceptance (exit ${server_exit_status})" >&2
     tail -n 250 "$OUTPUT_DIR/server.log" >&2 || true
@@ -472,10 +527,18 @@ phase cross_chunk_target_persistence
 persist_deadline=$((SECONDS + 420))
 persisted_targets=0
 while (( SECONDS < persist_deadline )); do
-  # grep returns 1 before the first persistence event; tolerate that expected state
-  # under set -euo pipefail so the bounded wait can continue.
-  persisted_targets="$( (grep -F "[PNX-Terra] Cross-chunk target persisted chunk=" "$OUTPUT_DIR/server.log" || true) \
-    | sed 's/.*chunk=//' | sort -u | wc -l | tr -d ' ')"
+  # Incidental spawn chunks and repeated log lines cannot satisfy the five requested positions.
+  persisted_targets="$(awk '
+    /\[PNX-Terra\] Runtime smoke requesting target neighborhood center=\(/ {
+      sub(/^.*center=\(/, ""); split($0, c, ", "); cx=c[1]+0; cz=c[2]+0; haveCenter=1
+    }
+    /\[PNX-Terra\] Cross-chunk target persisted chunk=ChunkPos\[x=-?[0-9]+, z=-?[0-9]+\]/ {
+      sub(/^.*ChunkPos\[x=/, ""); split($0, c, ", z="); seen[c[1]+0, c[2]+0]=1
+    }
+    END {
+      if (!haveCenter) { print 0; exit }
+      print seen[cx,cz]+seen[cx-1,cz]+seen[cx+1,cz]+seen[cx,cz-1]+seen[cx,cz+1]
+    }' "$OUTPUT_DIR/server.log")"
   if (( persisted_targets >= 5 )); then break; fi
   if ! kill -0 "$PID" 2>/dev/null; then
     echo "PNX server exited before five cross-chunk targets were durably persisted" >&2
@@ -538,13 +601,21 @@ if grep -Fq "placement skipped (fail-closed)" "$OUTPUT_DIR/server.log"     || gr
 fi
 
 phase graceful_server_shutdown
-printf 'stop\n' > "$CONSOLE_PIPE"
+dump_profile
+record_event stop
+printf 'stop\n' >&3
+for _ in {1..60}; do
+  kill -0 "$PID" 2>/dev/null || break
+  sleep 1
+done
+if kill -0 "$PID" 2>/dev/null; then
+  echo "Server failed to stop cleanly within 60 seconds" >&2
+  exit 1
+fi
 server_exit_status=0
 wait "$PID" || server_exit_status=$?
 PID=""
 printf '%s\n' "$server_exit_status" > "$OUTPUT_DIR/server.exit"
-printf 'runner_exit=0\nphase=graceful_server_shutdown\ncleanup_action=none\nchild_exit=%s\n' \
-  "$server_exit_status" > "$OUTPUT_DIR/runner-status.txt"
 if (( server_exit_status != 0 )); then
   echo "PNX did not exit cleanly after runtime acceptance (exit $server_exit_status)" >&2
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
@@ -585,9 +656,9 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "successfully_populated_chunks_required": 5,
   "feature_stage_execution_observed": true,
   "generation_diagnostic_count": $generation_diagnostic_count,
-  "generation_diagnostics_logged": true,
+  "generation_diagnostics_logged": $([[ "$generation_diagnostic_count" -gt 0 ]] && echo true || echo false),
   "committed_structure_placement_count": $structure_placement_count,
-  "structure_placement_log_observed": true,
+  "structure_placement_log_observed": $([[ "$structure_placement_count" -gt 0 ]] && echo true || echo false),
   "cross_chunk_targets_durably_persisted": $persisted_targets,
   "script_files_present_in_pack": $structure_count,
   "script_load_errors_observed": false,

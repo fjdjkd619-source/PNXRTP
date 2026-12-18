@@ -1,0 +1,17 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -8,4 +8,8 @@
+ version = "1.0.0"
+
++lombok {
++    version.set("1.18.48")
++}
++
+ java.sourceCompatibility = JavaVersion.VERSION_21
+ java.targetCompatibility = JavaVersion.VERSION_21
+@@ -21,3 +25,3 @@
+ dependencies {
+-    compileOnly("org.powernukkitx:server:nightly-SNAPSHOT")
++    compileOnly(files(providers.gradleProperty("pnxJar").get()))
+     compileOnly("org.jetbrains:annotations:26.0.2")

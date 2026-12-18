@@ -15,6 +15,8 @@ final class JournalMaintenanceGate {
     // Source-derived compaction/recovery live-set envelope; exact target-JDK calibration is
     // retained as a Stage 10 runtime acceptance item.
     private static final long MAINTENANCE_HEAP_RESERVATION_BYTES = 1060L * 1024L * 1024L;
+    // Opening an empty WAL creates buffers and an empty index, with no records to decode.
+    private static final long EMPTY_OPEN_HEAP_BYTES = 16L * 1024L * 1024L;
     private static final Semaphore GATE = new Semaphore(1, true);
     private static volatile Thread owner;
 
@@ -22,14 +24,18 @@ final class JournalMaintenanceGate {
 
     /** Test-only lock admission without a filesystem reservation. Production callers pass a path. */
     static Lease acquire() throws IOException {
-        return acquireInternal(null);
+        return acquireInternal(null, 0L);
     }
 
     static Lease acquire(Path path) throws IOException {
-        return acquireInternal(path);
+        return acquireInternal(path, MAINTENANCE_HEAP_RESERVATION_BYTES);
     }
 
-    private static Lease acquireInternal(Path path) throws IOException {
+    static Lease acquireEmptyOpen(Path path) throws IOException {
+        return acquireInternal(path, EMPTY_OPEN_HEAP_BYTES);
+    }
+
+    private static Lease acquireInternal(Path path, long heapBytes) throws IOException {
         try {
             GATE.acquire();
         } catch (InterruptedException interrupted) {
@@ -43,7 +49,7 @@ final class JournalMaintenanceGate {
             diskReservation = path == null
                     ? null : JournalDiskBudget.reserveMaintenance(path, MAINTENANCE_RESERVATION_BYTES);
             heapReservation = path == null
-                    ? null : JournalHeapBudget.reserve(MAINTENANCE_HEAP_RESERVATION_BYTES);
+                    ? null : JournalHeapBudget.reserve(heapBytes);
             return new Lease(diskReservation, heapReservation);
         } catch (IOException | RuntimeException | Error failure) {
             if (heapReservation != null) heapReservation.close();

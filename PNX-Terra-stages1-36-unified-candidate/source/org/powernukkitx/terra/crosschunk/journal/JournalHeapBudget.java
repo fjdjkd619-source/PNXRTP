@@ -100,17 +100,12 @@ final class JournalHeapBudget {
      * interface is an error, not permission to assume unlimited container memory.
      */
     private static Long cgroupAvailableBytes() throws IOException {
-        Path v2Limit = Path.of("/sys/fs/cgroup/memory.max");
-        Path v2Current = Path.of("/sys/fs/cgroup/memory.current");
-        boolean v2Present = Files.exists(v2Limit) || Files.exists(v2Current);
-        if (v2Present) {
-            if (!Files.isRegularFile(v2Limit) || !Files.isRegularFile(v2Current))
-                throw new IOException("cgroup v2 memory limit/current pair is incomplete");
-            String limitText = Files.readString(v2Limit).trim();
-            long current = parseCgroupBytes(Files.readString(v2Current), "cgroup v2 current");
-            if ("max".equals(limitText)) return null;
-            long limit = parseCgroupBytes(limitText, "cgroup v2 limit");
-            return limit > current ? limit - current : 0L;
+        Path root = Path.of("/sys/fs/cgroup");
+        if (Files.exists(root.resolve("cgroup.controllers"))) {
+            for (String line : Files.readAllLines(Path.of("/proc/self/cgroup"))) {
+                if (line.startsWith("0::/")) return v2AvailableBytes(root, line.substring(4));
+            }
+            throw new IOException("Missing cgroup v2 process membership");
         }
 
         Path v1Limit = Path.of("/sys/fs/cgroup/memory/memory.limit_in_bytes");
@@ -126,6 +121,29 @@ final class JournalHeapBudget {
         }
         if (Boolean.getBoolean(TEST_HEAP_ONLY_PROPERTY)) return null;
         throw new IOException("Container cgroup memory limit/current interface is unavailable");
+    }
+
+    // A delegated child can have a finite quota while its mount root reports "max".
+    // Each ancestor's usage includes siblings, so compare headroom at the same level.
+    static Long v2AvailableBytes(Path root, String membership) throws IOException {
+        Path group = root.resolve(membership).normalize();
+        if (!group.startsWith(root)) throw new IOException("Invalid cgroup v2 membership");
+        Long available = null;
+        boolean found = false;
+        for (; group.startsWith(root); group = group.getParent()) {
+            Path limitPath = group.resolve("memory.max");
+            Path currentPath = group.resolve("memory.current");
+            if (Files.notExists(limitPath) && Files.notExists(currentPath)) continue;
+            String limitText = Files.readString(limitPath).trim();
+            long current = parseCgroupBytes(Files.readString(currentPath), "cgroup v2 current");
+            found = true;
+            if ("max".equals(limitText)) continue;
+            long limit = parseCgroupBytes(limitText, "cgroup v2 limit");
+            long remaining = limit > current ? limit - current : 0L;
+            if (available == null || available > remaining) available = remaining;
+        }
+        if (!found) throw new IOException("Missing cgroup v2 memory accounting");
+        return available;
     }
 
     private static long parseCgroupBytes(String value, String label) throws IOException {

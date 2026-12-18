@@ -90,7 +90,11 @@ public final class PlacementJournal implements AutoCloseable {
         try {
             // Recovery may replay a large checkpoint/WAL and rebuild every derived index.
             // Serialize it with compaction and standalone checkpoint publication.
-            maintenanceLease = JournalMaintenanceGate.acquire(path);
+            boolean empty = hasNoRecoveryInput();
+            maintenanceLease = empty ? JournalMaintenanceGate.acquireEmptyOpen(path)
+                    : JournalMaintenanceGate.acquire(path);
+            if (empty && !hasNoRecoveryInput())
+                throw new IOException("Recovery input changed while awaiting journal admission");
             // Scratch files are never authoritative. The exclusive WAL lock makes it safe
             // to discard residue from an interrupted compaction before rebuilding history.
             clearScratchDirectory(scratchDirectory);
@@ -114,6 +118,12 @@ public final class PlacementJournal implements AutoCloseable {
         } finally {
             if (maintenanceLease != null) maintenanceLease.close();
         }
+    }
+
+    // The exclusive process lock is held from this probe through recovery.
+    private boolean hasNoRecoveryInput() throws IOException {
+        return channel.size() == 0L && !JournalFileSystem.exists(checkpointPath)
+                && !JournalFileSystem.exists(compactionMarkerPath);
     }
 
     /** Best-effort failed-construction cleanup; every resource is attempted independently. */

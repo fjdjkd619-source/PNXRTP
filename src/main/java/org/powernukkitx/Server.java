@@ -1151,7 +1151,7 @@ public class Server {
         try {
             log.debug("Stopping all tasks");
             this.scheduler.cancelAllTasks();
-            this.scheduler.mainThreadHeartbeat((int) (this.getNextTick() + 10000));
+            this.scheduler.mainThreadHeartbeat(this.getTick() + 10000);
         } catch (Throwable e) {
             log.error("Exception while stopping tasks", e);
         }

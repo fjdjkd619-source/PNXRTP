@@ -1,6 +1,8 @@
 package org.powernukkitx.terra.crosschunk.journal;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.concurrent.atomic.AtomicReference;
 
 /** Deterministic checks for weighted process-wide heap admission. */
@@ -11,10 +13,35 @@ public final class JournalHeapBudgetTest {
 
     public static void main(String[] args) throws Exception {
         estimatesConservativeWeightsWithoutOverflow();
+        respectsNestedMemoryLimits();
         tracksAndReleasesProcessWideReservations();
         configuredNonJournalFloorFailsClosed();
         heapSnapshotRemainsValidDuringConcurrentAllocation();
         System.out.println("JournalHeapBudgetTest: PASS");
+    }
+
+    private static void respectsNestedMemoryLimits() throws Exception {
+        Path root = Files.createTempDirectory("journal-cgroup");
+        Path child = Files.createDirectory(root.resolve("child"));
+        try {
+            Files.writeString(root.resolve("memory.max"), "max");
+            Files.writeString(root.resolve("memory.current"), "500");
+            Files.writeString(child.resolve("memory.max"), "400");
+            Files.writeString(child.resolve("memory.current"), "100");
+            require(JournalHeapBudget.v2AvailableBytes(root, "child") == 300L, "child quota ignored");
+            require(JournalHeapBudget.v2AvailableBytes(root, "") == null, "unlimited root misread");
+            Files.writeString(root.resolve("memory.max"), "600");
+            require(JournalHeapBudget.v2AvailableBytes(root, "child") == 100L, "parent usage ignored");
+            Files.delete(child.resolve("memory.current"));
+            expectIOException(() -> JournalHeapBudget.v2AvailableBytes(root, "child"));
+            expectIOException(() -> JournalHeapBudget.v2AvailableBytes(root, "../other"));
+        } finally {
+            for (Path dir : new Path[]{child, root}) {
+                Files.deleteIfExists(dir.resolve("memory.current"));
+                Files.deleteIfExists(dir.resolve("memory.max"));
+                Files.delete(dir);
+            }
+        }
     }
 
     private static void estimatesConservativeWeightsWithoutOverflow() throws Exception {

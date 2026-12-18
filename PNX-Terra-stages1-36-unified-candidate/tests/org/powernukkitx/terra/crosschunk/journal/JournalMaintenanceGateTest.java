@@ -20,10 +20,41 @@ public final class JournalMaintenanceGateTest {
         try {
             checkpointPublicationWaitsForGlobalMaintenanceAdmission(sharedRoot);
             startupRecoveryWaitsForGlobalMaintenanceAdmission(sharedRoot);
+            onlyEmptyOpenUsesSmallReservation(sharedRoot);
         } finally {
             deleteTree(sharedRoot);
         }
         System.out.println("JournalMaintenanceGateTest: PASS");
+    }
+
+    private static void onlyEmptyOpenUsesSmallReservation(Path directory) throws Exception {
+        long available = JournalHeapBudget.availableBytesForTest();
+        long held = Math.max(0L, available - 256L * 1024 * 1024);
+        JournalHeapBudget.Lease pressure = JournalHeapBudget.reserve(held);
+        Path wal = directory.resolve("empty.wal");
+        try {
+            try (PlacementJournal journal = new PlacementJournal(wal)) {
+                require(journal.checkpointSnapshot().events().isEmpty(), "new WAL had events");
+            }
+            for (String suffix : new String[]{".checkpoint", ".compact", ""}) {
+                Path input = directory.resolve("empty.wal" + suffix);
+                Files.write(input, new byte[]{1});
+                try {
+                    try (PlacementJournal journal = new PlacementJournal(wal)) {
+                        throw new AssertionError("recovery bypassed full admission: " + journal);
+                    }
+                } catch (IOException expected) {
+                    require(expected.getMessage().contains("journal heap admission denied"),
+                            "recovery started without full admission: " + expected);
+                    require(Files.size(input) == 1, "denied recovery modified input");
+                } finally {
+                    Files.delete(input);
+                }
+            }
+        } finally {
+            pressure.close();
+        }
+        require(JournalHeapBudget.reservedBytesForTest() == 0, "leaked startup reservation");
     }
 
     private static void serializesConcurrentMaintenanceAcrossThreads() throws Exception {

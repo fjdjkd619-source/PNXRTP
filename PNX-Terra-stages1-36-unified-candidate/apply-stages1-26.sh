@@ -107,6 +107,8 @@ if (( STANDALONE_CORE )); then
   apply_patch "$PNX" "$PATCH/52-core-async-generation-task-api.patch"
   # Suspend tasks awaiting async barriers so dependency chunks remain dispatchable.
   apply_patch "$PNX" "$PATCH/53-core-nonblocking-async-generation.patch"
+  apply_patch "$PNX" "$PATCH/53b-core-shutdown-tick.patch"
+  apply_patch "$ADAPTER" "$PATCH/53c-standalone-adapter-toolchain.patch"
 fi
 
 for dir in "$PNX" "$TERRA" "$ADAPTER"; do

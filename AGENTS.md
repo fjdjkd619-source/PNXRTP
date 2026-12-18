@@ -1,5 +1,30 @@
 # AGENTS.md
 
+## PNXRTP standalone integration
+
+The target is a private Nexuz Pterodactyl container on a Ryzen 7 5700X, CPU quota 200%,
+4096 MiB total memory, 15 GB total disk, two players. Use the operator's Java via
+`start.sh`. Check its version. The pinned standalone server requires Java 25 at
+runtime. Keep Java 21 sources and build Terra with JDK 21. Check the actual Gradle
+toolchain of each checkout. Never assume root access or dedicated cores.
+
+- Prioritize world integrity, resource limits, stable play and all of
+  [R16](docs/R16_WORLD_GENERATION_REQUIREMENTS.md) before throughput. Preserve the
+  full content requirements unless the user approves changes. Slow new requests
+  under pressure while allowing dependencies, saves and recovery to finish.
+- Measure before changing architecture. Require a demonstrated need for extra
+  pools, queues, caches, indices or services. Prove equivalent durability and
+  replay before replacing a transaction mechanism. Keep prior worlds and logs.
+- Start with one compute worker, view 6, tick radius 4, G1, 512–2560 MiB heap,
+  two visible processors and 2–3 GB free disk reserve. These are trial settings.
+  Verify effective cgroup limits and usage, including native memory and page cache.
+  Account for Java, logs, backups and temporary files in the server disk quota.
+- Separate static, contract, build, component, headless runtime, constrained
+  runtime, Nexuz, and human Bedrock evidence. Codespace speed cannot certify Nexuz.
+  Require five durable targets within 420 s, restart/replay, two-player measurements,
+  60 minutes under load and a 6–24 h soak. Report TPS and tick percentiles separately
+  for play and exploration. Preserve failed attempts in PROJECT_EXECUTION_LEDGER.md.
+
 Instructions for AI coding agents working in the PowerNukkitX repository.
 
 If you are a human, read [CONTRIBUTING.md](CONTRIBUTING.md) instead - it is the authoritative document. This file exists so that agents produce work that passes review instead of getting closed unread. Where the two disagree, CONTRIBUTING.md wins.
