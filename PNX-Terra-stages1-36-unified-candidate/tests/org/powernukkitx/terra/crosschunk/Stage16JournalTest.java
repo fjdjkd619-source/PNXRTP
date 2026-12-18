@@ -49,6 +49,10 @@ public final class Stage16JournalTest {
         catch(java.io.IOException expected){crcRejected=true;}
         check(crcRejected,"complete final frame with bad CRC fails closed");
         check(Arrays.equals(damaged,Files.readAllBytes(corrupt)),"bad-CRC WAL remains byte-for-byte unchanged");
+        boolean retryRejected=false;
+        try(PlacementJournal ignored=new PlacementJournal(corrupt)){ ignored.events(); }
+        catch(java.io.IOException expected){retryRejected=true;}
+        check(retryRejected,"reopening a corrupt WAL did not fail closed");
         check(ChunkPos.fromBlock(-1,-17).equals(new ChunkPos(-1,-2)),"negative block-to-chunk mapping");
 
         Path concurrentWal=dir.resolve("concurrent.wal");

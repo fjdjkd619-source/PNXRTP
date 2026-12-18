@@ -37,6 +37,14 @@ LevelDB+WAL ack и fresh-process reload/replay. Не перезаписыват�
 не запускались. Действующий target — Nexuz.ru/Ryzen5700X/CPU200%/4096МБ/15ГБ/
 два игрока/Pterodactyl/собственная Java/`start.sh`.
 
+## Текущая работа — lifecycle WAL disk reserves
+
+В рабочей копии ветки `codespace-special-engine-x9p9577r6jpf9vwr` устраняется дефект, найденный после checkpoint 1c093d5: неудачный PlacementJournal open/checkpoint/compaction удерживал целиком maintenance lease 1.5 GiB несмотря на то, что gate уже освобождался. Повторные corrupt-WAL opens могли накапливать такие leases; требование около 5 GiB было следствием lifecycle bug (2 GiB safety + maintenance lease + ранее удержанный lease), а не отдельной защитной нормой. Защита `R` и единичный временный `S=1.5 GiB` не снижены.
+
+Реализовано path-scoped registry для retained per-file leases, verified release после cleanup/reconciliation, startup cleanup под recovery lock до повторного admission и exact checkpoint sizing по реально сериализуемому disk spool с reserve для двух одновременно живых temp files. `JournalCheckpointTest`, `JournalDiskBudgetTest`, `JournalMaintenanceGateTest`, `Stage16JournalTest`, failed-open/reopen, failed-open-cleanup, close-failure и poisoned fail-closed contracts прошли на JDK25. Полный core runner после этих успешных suites остановился в намеренно 80 MiB `JournalShardedIndexTest` fixture: текущий Cloud FileStore не позволяет выделить temp replacement, сохраняя неизменные 2 GiB + 1.5 GiB. Это ресурсный отказ admission, не основание уменьшать policy.
+
+На целевом 15 GB mount baseline защищённая область составляет примерно 4.61 GB при decimal 15,000,000,000 bytes (`R=3,000,000,000` + `S=1,610,612,736`), либо 4.5 GiB при 15 GiB capacity. Реальную quota/free space Nexuz нужно измерить на Pterodactyl; арифметика capacity не доказывает достаточность текущего свободного места. 4 GiB runtime calibration остаётся открытой.
+
 ---
 
 # PNXRTP — точка восстановления

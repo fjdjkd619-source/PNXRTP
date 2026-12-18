@@ -137,6 +137,16 @@ final class JournalEventSpool implements AutoCloseable {
         return bytesWritten;
     }
 
+    long checkpointPayloadBytes() throws IOException {
+        long recordOverhead;
+        try {
+            recordOverhead = Math.multiplyExact((long) eventCount, 2L * Integer.BYTES);
+            return Math.addExact(Long.BYTES + Integer.BYTES, bytesWritten - recordOverhead);
+        } catch (ArithmeticException overflow) {
+            throw new IOException("Checkpoint payload size overflow", overflow);
+        }
+    }
+
     void forEach(JournalCheckpoint.EventConsumer consumer) throws IOException {
         Objects.requireNonNull(consumer, "consumer");
         if (closed) throw new IOException("Event spool is closed");

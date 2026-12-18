@@ -54,6 +54,18 @@ public final class JournalCheckpoint {
 
     private JournalCheckpoint() {}
 
+    static long fileBytesForPayload(long payloadBytes) throws IOException {
+        if (payloadBytes < Long.BYTES + Integer.BYTES || payloadBytes > MAX_CHECKPOINT_BYTES)
+            throw new IOException("Checkpoint payload size is outside the accepted range");
+        return HEADER_BYTES + payloadBytes + HASH_BYTES;
+    }
+
+    static long temporaryPeakBytes(long payloadBytes) throws IOException {
+        long fileBytes = fileBytesForPayload(payloadBytes);
+        // Payload spool remains present while the complete header+payload+digest temp is forced.
+        return Math.addExact(payloadBytes, fileBytes);
+    }
+
     /** Immutable logical journal snapshot. Event sequence numbers must be strictly increasing. */
     public record Snapshot(long lastSequence, List<JournalEvent> events) {
         public Snapshot {

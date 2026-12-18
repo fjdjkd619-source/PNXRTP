@@ -1,0 +1,84 @@
+--- a/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java
++++ b/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java
+@@ -53,6 +53,18 @@
+     private static final int CHUNK_APPLIED = 4;
+ 
+     private JournalCheckpoint() {}
++
++    static long fileBytesForPayload(long payloadBytes) throws IOException {
++        if (payloadBytes < Long.BYTES + Integer.BYTES || payloadBytes > MAX_CHECKPOINT_BYTES)
++            throw new IOException("Checkpoint payload size is outside the accepted range");
++        return HEADER_BYTES + payloadBytes + HASH_BYTES;
++    }
++
++    static long temporaryPeakBytes(long payloadBytes) throws IOException {
++        long fileBytes = fileBytesForPayload(payloadBytes);
++        // Payload spool remains present while the complete header+payload+digest temp is forced.
++        return Math.addExact(payloadBytes, fileBytes);
++    }
+ 
+     /** Immutable logical journal snapshot. Event sequence numbers must be strictly increasing. */
+     public record Snapshot(long lastSequence, List<JournalEvent> events) {
+--- a/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java
++++ b/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java
+@@ -135,6 +135,16 @@
+ 
+     long bytesWritten() {
+         return bytesWritten;
++    }
++
++    long checkpointPayloadBytes() throws IOException {
++        long recordOverhead;
++        try {
++            recordOverhead = Math.multiplyExact((long) eventCount, 2L * Integer.BYTES);
++            return Math.addExact(Long.BYTES + Integer.BYTES, bytesWritten - recordOverhead);
++        } catch (ArithmeticException overflow) {
++            throw new IOException("Checkpoint payload size overflow", overflow);
++        }
+     }
+ 
+     void forEach(JournalCheckpoint.EventConsumer consumer) throws IOException {
+--- a/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -27,7 +27,6 @@
+     private static final int HEADER_BYTES = 8;
+     private static final int TRAILER_BYTES = 4;
+     private static final int MAX_FRAME = 64 * 1024 * 1024;
+-    private static final long MAX_CHECKPOINT_FILE_BYTES = 12L + 256L * 1024L * 1024L + 32L;
+     private static final long MAX_COMPACTION_MARKER_BYTES = 64L;
+     // Durable placement retention is bounded by the disk-backed shard quota.
+     private static final int MAX_RETAINED_ANCHORS = 100_000;
+@@ -1017,13 +1016,21 @@
+         Path absolute = destination.toAbsolutePath().normalize();
+         long oldSize = JournalFileSystem.exists(absolute, LinkOption.NOFOLLOW_LINKS)
+                 ? Files.size(absolute) : 0L;
+-        long committedGrowth = Math.max(0L, MAX_CHECKPOINT_FILE_BYTES - oldSize);
++        long payloadBytes = source.checkpointPayloadBytes();
++        long newSize = JournalCheckpoint.fileBytesForPayload(payloadBytes);
++        long committedGrowth = Math.max(0L, newSize - oldSize);
++        long temporaryPeak = JournalCheckpoint.temporaryPeakBytes(payloadBytes);
++        long transientPeak = Math.max(0L, temporaryPeak - Math.max(0L, newSize - oldSize));
+         JournalDiskBudget.Lease reservation =
+                 JournalDiskBudget.reserveCommitted(absolute, committedGrowth);
+-        try {
++        JournalDiskBudget.Lease transientReservation = null;
++        try {
++            transientReservation = JournalDiskBudget.reserveTransient(absolute, transientPeak);
+             JournalCheckpoint.writeAtomically(absolute, watermark, source);
+-            long newSize = Files.size(absolute);
+-            JournalCommittedDiskUsage.adjustCommitted(absolute, newSize - oldSize);
++            long publishedSize = Files.size(absolute);
++            if (publishedSize != newSize)
++                throw new IOException("Published checkpoint size differs from admitted size");
++            JournalCommittedDiskUsage.adjustCommitted(absolute, publishedSize - oldSize);
+         } catch (IOException | RuntimeException | Error failure) {
+             try {
+                 JournalCommittedDiskUsage.reconcileRoot();
+@@ -1033,6 +1040,7 @@
+             }
+             throw failure;
+         } finally {
++            if (transientReservation != null) transientReservation.close();
+             reservation.close();
+         }
+     }

@@ -27,7 +27,6 @@ public final class PlacementJournal implements AutoCloseable {
     private static final int HEADER_BYTES = 8;
     private static final int TRAILER_BYTES = 4;
     private static final int MAX_FRAME = 64 * 1024 * 1024;
-    private static final long MAX_CHECKPOINT_FILE_BYTES = 12L + 256L * 1024L * 1024L + 32L;
     private static final long MAX_COMPACTION_MARKER_BYTES = 64L;
     // Durable placement retention is bounded by the disk-backed shard quota.
     private static final int MAX_RETAINED_ANCHORS = 100_000;
@@ -89,17 +88,22 @@ public final class PlacementJournal implements AutoCloseable {
         JournalMaintenanceGate.Lease maintenanceLease = null;
         try {
             // Recovery may replay a large checkpoint/WAL and rebuild every derived index.
-            // Serialize it with compaction and standalone checkpoint publication.
+            // Serialize cleanup/recovery with compaction and checkpoint publication. Cleanup
+            // is deletion-only and runs before reacquiring the 1.5 GiB envelope, so retained
+            // reservations for verified-deleted scratch cannot block the recovery that clears it.
             boolean empty = hasNoRecoveryInput();
-            maintenanceLease = empty ? JournalMaintenanceGate.acquireEmptyOpen(path)
-                    : JournalMaintenanceGate.acquire(path);
+            maintenanceLease = JournalMaintenanceGate.acquireForRecovery();
             if (empty && !hasNoRecoveryInput())
                 throw new IOException("Recovery input changed while awaiting journal admission");
             // Scratch files are never authoritative. The exclusive WAL lock makes it safe
             // to discard residue from an interrupted compaction before rebuilding history.
             clearScratchDirectory(scratchDirectory);
+            JournalDiskBudget.releaseRetainedUnder(scratchDirectory);
             JournalCommittedDiskUsage.registerActiveScratch(scratchDirectory);
             clearDerivedIndexDirectory(indexDirectory);
+            JournalDiskBudget.releaseRetainedUnder(indexDirectory);
+            maintenanceLease.reserveForRecovery(path, empty
+                    ? 16L * 1024L * 1024L : 1060L * 1024L * 1024L);
             // Reconcile once after startup cleanup and before recovery writes. This captures
             // every unopened sibling WAL while excluding this world's active scratch tree.
             JournalCommittedDiskUsage.reconcileRoot();
@@ -110,8 +114,16 @@ public final class PlacementJournal implements AutoCloseable {
             recover();
             channel.position(channel.size());
             reconcileCommittedDiskUsage();
+            // Reconciliation plus successful replay proves that retained WAL/checkpoint/marker
+            // reservations from an earlier failed operation are no longer protecting unknown
+            // bytes. Keep each journal's retained leases scoped to that journal's own paths.
+            JournalDiskBudget.releaseRetainedFor(path);
+            JournalDiskBudget.releaseRetainedFor(checkpointPath);
+            JournalDiskBudget.releaseRetainedFor(compactionMarkerPath);
         } catch (IOException | RuntimeException | Error failure) {
-            if (maintenanceLease != null) maintenanceLease.retainDiskReservation();
+            // The maintenance envelope is transient admission headroom. Uncertain files have
+            // their own retained, path-scoped leases; keeping 1.5 GiB after every failed open
+            // would leak capacity even when cleanup fully succeeded.
             cleanupFailedOpen(failure, history, placementStore, processLock, channel);
             JournalCommittedDiskUsage.unregisterActiveScratch(scratchDirectory);
             throw failure;
@@ -414,11 +426,11 @@ public final class PlacementJournal implements AutoCloseable {
                 // Stream the retained history from disk; only compatibility snapshot APIs materialize it.
                 writeCheckpointWithAdmission(destination, nextSequence - 1, history);
                 reconcileCommittedDiskUsage();
+                JournalDiskBudget.releaseRetainedFor(destination);
             } finally {
                 lock.unlock();
             }
         } catch (IOException | RuntimeException | Error failure) {
-            maintenanceLease.retainDiskReservation();
             throw failure;
         } finally {
             maintenanceLease.close();
@@ -467,6 +479,10 @@ public final class PlacementJournal implements AutoCloseable {
                         throw cleanupFailure;
                     }
                     reconcileCommittedDiskUsage();
+                    JournalDiskBudget.releaseRetainedUnder(scratchDirectory);
+                    JournalDiskBudget.releaseRetainedFor(path);
+                    JournalDiskBudget.releaseRetainedFor(checkpointPath);
+                    JournalDiskBudget.releaseRetainedFor(compactionMarkerPath);
                 } finally {
                     if (!installed) compacted.close();
                 }
@@ -474,7 +490,6 @@ public final class PlacementJournal implements AutoCloseable {
                 lock.unlock();
             }
         } catch (IOException | RuntimeException | Error failure) {
-            maintenanceLease.retainDiskReservation();
             throw failure;
         } finally {
             maintenanceLease.close();
@@ -1001,13 +1016,21 @@ public final class PlacementJournal implements AutoCloseable {
         Path absolute = destination.toAbsolutePath().normalize();
         long oldSize = JournalFileSystem.exists(absolute, LinkOption.NOFOLLOW_LINKS)
                 ? Files.size(absolute) : 0L;
-        long committedGrowth = Math.max(0L, MAX_CHECKPOINT_FILE_BYTES - oldSize);
+        long payloadBytes = source.checkpointPayloadBytes();
+        long newSize = JournalCheckpoint.fileBytesForPayload(payloadBytes);
+        long committedGrowth = Math.max(0L, newSize - oldSize);
+        long temporaryPeak = JournalCheckpoint.temporaryPeakBytes(payloadBytes);
+        long transientPeak = Math.max(0L, temporaryPeak - Math.max(0L, newSize - oldSize));
         JournalDiskBudget.Lease reservation =
                 JournalDiskBudget.reserveCommitted(absolute, committedGrowth);
+        JournalDiskBudget.Lease transientReservation = null;
         try {
+            transientReservation = JournalDiskBudget.reserveTransient(absolute, transientPeak);
             JournalCheckpoint.writeAtomically(absolute, watermark, source);
-            long newSize = Files.size(absolute);
-            JournalCommittedDiskUsage.adjustCommitted(absolute, newSize - oldSize);
+            long publishedSize = Files.size(absolute);
+            if (publishedSize != newSize)
+                throw new IOException("Published checkpoint size differs from admitted size");
+            JournalCommittedDiskUsage.adjustCommitted(absolute, publishedSize - oldSize);
         } catch (IOException | RuntimeException | Error failure) {
             try {
                 JournalCommittedDiskUsage.reconcileRoot();
@@ -1017,6 +1040,7 @@ public final class PlacementJournal implements AutoCloseable {
             }
             throw failure;
         } finally {
+            if (transientReservation != null) transientReservation.close();
             reservation.close();
         }
     }

@@ -1,0 +1,266 @@
+--- a/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalDiskBudget.java
++++ b/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalDiskBudget.java
+@@ -21,6 +21,7 @@
+     private static final long MAINTENANCE_HEADROOM = 1536L * 1024L * 1024L;
+     private static final Object MONITOR = new Object();
+     private static final Map<StoreKey, Reservations> RESERVED = new HashMap<>();
++    private static final Map<Path, java.util.Set<Lease>> RETAINED = new HashMap<>();
+ 
+     private JournalDiskBudget() { }
+ 
+@@ -75,7 +76,7 @@
+                 ensurePhysicalCapacity(usable, safetyReserve, activePhysical, bytes);
+                 RESERVED.put(key, active.withCommitted(addExact(active.committed(), bytes)));
+             }
+-            return new Lease(key, bytes, ReservationKind.COMMITTED);
++            return new Lease(key, bytes, ReservationKind.COMMITTED, scope(path));
+         });
+     }
+ 
+@@ -130,7 +131,32 @@
+             };
+             RESERVED.put(key, updated);
+         }
+-        return new Lease(key, bytes, kind);
++        return new Lease(key, bytes, kind, scope(path));
++    }
++
++    /** Release reservations only after the caller has verified the scoped files are reconciled. */
++    static void releaseRetainedFor(Path path) {
++        releaseRetainedMatching(scope(path), false);
++    }
++
++    /** Release retained scratch/index reservations only after the complete owned tree was cleaned. */
++    static void releaseRetainedUnder(Path directory) {
++        releaseRetainedMatching(scope(directory), true);
++    }
++
++    private static Path scope(Path path) {
++        return Objects.requireNonNull(path, "path").toAbsolutePath().normalize();
++    }
++
++    private static void releaseRetainedMatching(Path path, boolean descendants) {
++        java.util.List<Lease> release = new java.util.ArrayList<>();
++        synchronized (MONITOR) {
++            for (Map.Entry<Path, java.util.Set<Lease>> entry : RETAINED.entrySet()) {
++                boolean matches = descendants ? entry.getKey().startsWith(path) : entry.getKey().equals(path);
++                if (matches) release.addAll(entry.getValue());
++            }
++        }
++        for (Lease lease : release) lease.releaseRetained();
+     }
+ 
+     private static long addExact(long left, long right) throws IOException {
+@@ -187,6 +213,21 @@
+         return reservedForTest(StoreKey.of(path)).committed();
+     }
+ 
++    static long retainedBytesForTest(Path path, boolean descendants) throws IOException {
++        Path expected = scope(path);
++        synchronized (MONITOR) {
++            long total = 0L;
++            for (Map.Entry<Path, java.util.Set<Lease>> entry : RETAINED.entrySet()) {
++                boolean matches = descendants ? entry.getKey().startsWith(expected)
++                        : entry.getKey().equals(expected);
++                if (matches) {
++                    for (Lease lease : entry.getValue()) total = Math.addExact(total, lease.bytes);
++                }
++            }
++            return total;
++        }
++    }
++
+     private static Reservations reservedForTest(StoreKey key) {
+         synchronized (MONITOR) {
+             return RESERVED.getOrDefault(key, Reservations.ZERO);
+@@ -212,33 +253,52 @@
+         private final StoreKey key;
+         private final long bytes;
+         private final ReservationKind kind;
++        private final Path scope;
+         private boolean closed;
+         private boolean retained;
+ 
+-        private Lease(StoreKey key, long bytes, ReservationKind kind) {
++        private Lease(StoreKey key, long bytes, ReservationKind kind, Path scope) {
+             this.key = key;
+             this.bytes = bytes;
+             this.kind = kind;
++            this.scope = scope;
+         }
+ 
+         /** Keeps a failed-cleanup reservation charged until verified deletion or JVM exit. */
+         void retain() {
+-            if (!closed) retained = true;
++            synchronized (MONITOR) {
++                if (!closed && !retained) {
++                    retained = true;
++                    RETAINED.computeIfAbsent(scope, ignored -> new java.util.HashSet<>()).add(this);
++                }
++            }
+         }
+ 
+         /** Releases a retained reservation only after the caller has verified file deletion. */
+         void releaseRetained() {
+-            if (closed || !retained) return;
+-            retained = false;
+-            closed = true;
+-            releaseBytes();
++            synchronized (MONITOR) {
++                if (closed || !retained) return;
++                retained = false;
++                removeRetained();
++                closed = true;
++                releaseBytes();
++            }
+         }
+ 
+         @Override
+         public void close() {
+-            if (closed || retained) return;
+-            closed = true;
+-            releaseBytes();
++            synchronized (MONITOR) {
++                if (closed || retained) return;
++                closed = true;
++                releaseBytes();
++            }
++        }
++
++        private void removeRetained() {
++            java.util.Set<Lease> leases = RETAINED.get(scope);
++            if (leases == null) return;
++            leases.remove(this);
++            if (leases.isEmpty()) RETAINED.remove(scope);
+         }
+ 
+         private void releaseBytes() {
+--- a/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalMaintenanceGate.java
++++ b/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalMaintenanceGate.java
+@@ -31,8 +31,9 @@
+         return acquireInternal(path, MAINTENANCE_HEAP_RESERVATION_BYTES);
+     }
+ 
+-    static Lease acquireEmptyOpen(Path path) throws IOException {
+-        return acquireInternal(path, EMPTY_OPEN_HEAP_BYTES);
++    /** Serializes restart cleanup before its disk envelope is reserved again. */
++    static Lease acquireForRecovery() throws IOException {
++        return acquireInternal(null, 0L);
+     }
+ 
+     private static Lease acquireInternal(Path path, long heapBytes) throws IOException {
+@@ -97,8 +98,8 @@
+     }
+ 
+     static final class Lease implements AutoCloseable {
+-        private final JournalDiskBudget.Lease diskReservation;
+-        private final JournalHeapBudget.Lease heapReservation;
++        private JournalDiskBudget.Lease diskReservation;
++        private JournalHeapBudget.Lease heapReservation;
+         private boolean closed;
+ 
+         private Lease(JournalDiskBudget.Lease diskReservation, JournalHeapBudget.Lease heapReservation) {
+@@ -106,9 +107,22 @@
+             this.heapReservation = heapReservation;
+         }
+ 
+-        /** Retain the reserved bytes if a failed operation may have left unaccounted files. */
+-        void retainDiskReservation() {
+-            if (diskReservation != null) diskReservation.retain();
++        /** Must be called by the gate owner after deletion-only stale-state cleanup. */
++        void reserveForRecovery(Path path, long heapBytes) throws IOException {
++            if (closed || owner != Thread.currentThread())
++                throw new IllegalMonitorStateException("Journal recovery admission requires gate ownership");
++            if (diskReservation != null || heapReservation != null)
++                throw new IllegalStateException("Journal recovery admission was already reserved");
++            JournalDiskBudget.Lease disk = JournalDiskBudget.reserveMaintenance(path,
++                    MAINTENANCE_RESERVATION_BYTES);
++            try {
++                JournalHeapBudget.Lease heap = JournalHeapBudget.reserve(heapBytes);
++                diskReservation = disk;
++                heapReservation = heap;
++            } catch (IOException | RuntimeException | Error failure) {
++                disk.close();
++                throw failure;
++            }
+         }
+ 
+         @Override
+--- a/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -89,17 +89,22 @@
+         JournalMaintenanceGate.Lease maintenanceLease = null;
+         try {
+             // Recovery may replay a large checkpoint/WAL and rebuild every derived index.
+-            // Serialize it with compaction and standalone checkpoint publication.
++            // Serialize cleanup/recovery with compaction and checkpoint publication. Cleanup
++            // is deletion-only and runs before reacquiring the 1.5 GiB envelope, so retained
++            // reservations for verified-deleted scratch cannot block the recovery that clears it.
+             boolean empty = hasNoRecoveryInput();
+-            maintenanceLease = empty ? JournalMaintenanceGate.acquireEmptyOpen(path)
+-                    : JournalMaintenanceGate.acquire(path);
++            maintenanceLease = JournalMaintenanceGate.acquireForRecovery();
+             if (empty && !hasNoRecoveryInput())
+                 throw new IOException("Recovery input changed while awaiting journal admission");
+             // Scratch files are never authoritative. The exclusive WAL lock makes it safe
+             // to discard residue from an interrupted compaction before rebuilding history.
+             clearScratchDirectory(scratchDirectory);
++            JournalDiskBudget.releaseRetainedUnder(scratchDirectory);
+             JournalCommittedDiskUsage.registerActiveScratch(scratchDirectory);
+             clearDerivedIndexDirectory(indexDirectory);
++            JournalDiskBudget.releaseRetainedUnder(indexDirectory);
++            maintenanceLease.reserveForRecovery(path, empty
++                    ? 16L * 1024L * 1024L : 1060L * 1024L * 1024L);
+             // Reconcile once after startup cleanup and before recovery writes. This captures
+             // every unopened sibling WAL while excluding this world's active scratch tree.
+             JournalCommittedDiskUsage.reconcileRoot();
+@@ -110,8 +115,16 @@
+             recover();
+             channel.position(channel.size());
+             reconcileCommittedDiskUsage();
++            // Reconciliation plus successful replay proves that retained WAL/checkpoint/marker
++            // reservations from an earlier failed operation are no longer protecting unknown
++            // bytes. Keep each journal's retained leases scoped to that journal's own paths.
++            JournalDiskBudget.releaseRetainedFor(path);
++            JournalDiskBudget.releaseRetainedFor(checkpointPath);
++            JournalDiskBudget.releaseRetainedFor(compactionMarkerPath);
+         } catch (IOException | RuntimeException | Error failure) {
+-            if (maintenanceLease != null) maintenanceLease.retainDiskReservation();
++            // The maintenance envelope is transient admission headroom. Uncertain files have
++            // their own retained, path-scoped leases; keeping 1.5 GiB after every failed open
++            // would leak capacity even when cleanup fully succeeded.
+             cleanupFailedOpen(failure, history, placementStore, processLock, channel);
+             JournalCommittedDiskUsage.unregisterActiveScratch(scratchDirectory);
+             throw failure;
+@@ -414,11 +427,11 @@
+                 // Stream the retained history from disk; only compatibility snapshot APIs materialize it.
+                 writeCheckpointWithAdmission(destination, nextSequence - 1, history);
+                 reconcileCommittedDiskUsage();
++                JournalDiskBudget.releaseRetainedFor(destination);
+             } finally {
+                 lock.unlock();
+             }
+         } catch (IOException | RuntimeException | Error failure) {
+-            maintenanceLease.retainDiskReservation();
+             throw failure;
+         } finally {
+             maintenanceLease.close();
+@@ -467,6 +480,10 @@
+                         throw cleanupFailure;
+                     }
+                     reconcileCommittedDiskUsage();
++                    JournalDiskBudget.releaseRetainedUnder(scratchDirectory);
++                    JournalDiskBudget.releaseRetainedFor(path);
++                    JournalDiskBudget.releaseRetainedFor(checkpointPath);
++                    JournalDiskBudget.releaseRetainedFor(compactionMarkerPath);
+                 } finally {
+                     if (!installed) compacted.close();
+                 }
+@@ -474,7 +491,6 @@
+                 lock.unlock();
+             }
+         } catch (IOException | RuntimeException | Error failure) {
+-            maintenanceLease.retainDiskReservation();
+             throw failure;
+         } finally {
+             maintenanceLease.close();

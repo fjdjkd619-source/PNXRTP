@@ -21,6 +21,7 @@ final class JournalDiskBudget {
     private static final long MAINTENANCE_HEADROOM = 1536L * 1024L * 1024L;
     private static final Object MONITOR = new Object();
     private static final Map<StoreKey, Reservations> RESERVED = new HashMap<>();
+    private static final Map<Path, java.util.Set<Lease>> RETAINED = new HashMap<>();
 
     private JournalDiskBudget() { }
 
@@ -75,7 +76,7 @@ final class JournalDiskBudget {
                 ensurePhysicalCapacity(usable, safetyReserve, activePhysical, bytes);
                 RESERVED.put(key, active.withCommitted(addExact(active.committed(), bytes)));
             }
-            return new Lease(key, bytes, ReservationKind.COMMITTED);
+            return new Lease(key, bytes, ReservationKind.COMMITTED, scope(path));
         });
     }
 
@@ -130,7 +131,32 @@ final class JournalDiskBudget {
             };
             RESERVED.put(key, updated);
         }
-        return new Lease(key, bytes, kind);
+        return new Lease(key, bytes, kind, scope(path));
+    }
+
+    /** Release reservations only after the caller has verified the scoped files are reconciled. */
+    static void releaseRetainedFor(Path path) {
+        releaseRetainedMatching(scope(path), false);
+    }
+
+    /** Release retained scratch/index reservations only after the complete owned tree was cleaned. */
+    static void releaseRetainedUnder(Path directory) {
+        releaseRetainedMatching(scope(directory), true);
+    }
+
+    private static Path scope(Path path) {
+        return Objects.requireNonNull(path, "path").toAbsolutePath().normalize();
+    }
+
+    private static void releaseRetainedMatching(Path path, boolean descendants) {
+        java.util.List<Lease> release = new java.util.ArrayList<>();
+        synchronized (MONITOR) {
+            for (Map.Entry<Path, java.util.Set<Lease>> entry : RETAINED.entrySet()) {
+                boolean matches = descendants ? entry.getKey().startsWith(path) : entry.getKey().equals(path);
+                if (matches) release.addAll(entry.getValue());
+            }
+        }
+        for (Lease lease : release) lease.releaseRetained();
     }
 
     private static long addExact(long left, long right) throws IOException {
@@ -187,6 +213,21 @@ final class JournalDiskBudget {
         return reservedForTest(StoreKey.of(path)).committed();
     }
 
+    static long retainedBytesForTest(Path path, boolean descendants) throws IOException {
+        Path expected = scope(path);
+        synchronized (MONITOR) {
+            long total = 0L;
+            for (Map.Entry<Path, java.util.Set<Lease>> entry : RETAINED.entrySet()) {
+                boolean matches = descendants ? entry.getKey().startsWith(expected)
+                        : entry.getKey().equals(expected);
+                if (matches) {
+                    for (Lease lease : entry.getValue()) total = Math.addExact(total, lease.bytes);
+                }
+            }
+            return total;
+        }
+    }
+
     private static Reservations reservedForTest(StoreKey key) {
         synchronized (MONITOR) {
             return RESERVED.getOrDefault(key, Reservations.ZERO);
@@ -212,33 +253,52 @@ final class JournalDiskBudget {
         private final StoreKey key;
         private final long bytes;
         private final ReservationKind kind;
+        private final Path scope;
         private boolean closed;
         private boolean retained;
 
-        private Lease(StoreKey key, long bytes, ReservationKind kind) {
+        private Lease(StoreKey key, long bytes, ReservationKind kind, Path scope) {
             this.key = key;
             this.bytes = bytes;
             this.kind = kind;
+            this.scope = scope;
         }
 
         /** Keeps a failed-cleanup reservation charged until verified deletion or JVM exit. */
         void retain() {
-            if (!closed) retained = true;
+            synchronized (MONITOR) {
+                if (!closed && !retained) {
+                    retained = true;
+                    RETAINED.computeIfAbsent(scope, ignored -> new java.util.HashSet<>()).add(this);
+                }
+            }
         }
 
         /** Releases a retained reservation only after the caller has verified file deletion. */
         void releaseRetained() {
-            if (closed || !retained) return;
-            retained = false;
-            closed = true;
-            releaseBytes();
+            synchronized (MONITOR) {
+                if (closed || !retained) return;
+                retained = false;
+                removeRetained();
+                closed = true;
+                releaseBytes();
+            }
         }
 
         @Override
         public void close() {
-            if (closed || retained) return;
-            closed = true;
-            releaseBytes();
+            synchronized (MONITOR) {
+                if (closed || retained) return;
+                closed = true;
+                releaseBytes();
+            }
+        }
+
+        private void removeRetained() {
+            java.util.Set<Lease> leases = RETAINED.get(scope);
+            if (leases == null) return;
+            leases.remove(this);
+            if (leases.isEmpty()) RETAINED.remove(scope);
         }
 
         private void releaseBytes() {

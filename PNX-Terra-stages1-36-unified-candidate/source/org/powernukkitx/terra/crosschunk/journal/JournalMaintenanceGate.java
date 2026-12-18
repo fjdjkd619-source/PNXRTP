@@ -31,8 +31,9 @@ final class JournalMaintenanceGate {
         return acquireInternal(path, MAINTENANCE_HEAP_RESERVATION_BYTES);
     }
 
-    static Lease acquireEmptyOpen(Path path) throws IOException {
-        return acquireInternal(path, EMPTY_OPEN_HEAP_BYTES);
+    /** Serializes restart cleanup before its disk envelope is reserved again. */
+    static Lease acquireForRecovery() throws IOException {
+        return acquireInternal(null, 0L);
     }
 
     private static Lease acquireInternal(Path path, long heapBytes) throws IOException {
@@ -97,8 +98,8 @@ final class JournalMaintenanceGate {
     }
 
     static final class Lease implements AutoCloseable {
-        private final JournalDiskBudget.Lease diskReservation;
-        private final JournalHeapBudget.Lease heapReservation;
+        private JournalDiskBudget.Lease diskReservation;
+        private JournalHeapBudget.Lease heapReservation;
         private boolean closed;
 
         private Lease(JournalDiskBudget.Lease diskReservation, JournalHeapBudget.Lease heapReservation) {
@@ -106,9 +107,22 @@ final class JournalMaintenanceGate {
             this.heapReservation = heapReservation;
         }
 
-        /** Retain the reserved bytes if a failed operation may have left unaccounted files. */
-        void retainDiskReservation() {
-            if (diskReservation != null) diskReservation.retain();
+        /** Must be called by the gate owner after deletion-only stale-state cleanup. */
+        void reserveForRecovery(Path path, long heapBytes) throws IOException {
+            if (closed || owner != Thread.currentThread())
+                throw new IllegalMonitorStateException("Journal recovery admission requires gate ownership");
+            if (diskReservation != null || heapReservation != null)
+                throw new IllegalStateException("Journal recovery admission was already reserved");
+            JournalDiskBudget.Lease disk = JournalDiskBudget.reserveMaintenance(path,
+                    MAINTENANCE_RESERVATION_BYTES);
+            try {
+                JournalHeapBudget.Lease heap = JournalHeapBudget.reserve(heapBytes);
+                diskReservation = disk;
+                heapReservation = heap;
+            } catch (IOException | RuntimeException | Error failure) {
+                disk.close();
+                throw failure;
+            }
         }
 
         @Override

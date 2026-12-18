@@ -347,13 +347,33 @@ public final class JournalDiskBudgetTest {
     private static void retainedReservationsSurviveCloseUntilVerifiedRelease() throws Exception {
         Path directory = Files.createTempDirectory("journal-disk-budget-retained");
         Path alias = Files.createDirectories(directory.resolve("alias"));
+        Path sibling = Files.createTempDirectory(directory.getParent(), "journal-disk-budget-sibling");
         JournalDiskBudget.Lease retained = JournalDiskBudget.reserve(directory, 1);
         retained.retain();
         retained.close();
         require(JournalDiskBudget.reservedBytesForTest(alias) == 1,
                 "close released a reservation that had been retained");
+        require(JournalDiskBudget.retainedBytesForTest(directory, false) == 1L,
+                "retained lease was not registered to its exact scope");
 
-        retained.releaseRetained();
+        JournalDiskBudget.Lease siblingRetained = JournalDiskBudget.reserve(sibling, 1);
+        siblingRetained.retain();
+        siblingRetained.close();
+        JournalDiskBudget.releaseRetainedFor(directory);
+        require(JournalDiskBudget.retainedBytesForTest(directory, false) == 0,
+                "verified path reconciliation did not release its retained reservation");
+        require(JournalDiskBudget.retainedBytesForTest(sibling, false) == 1,
+                "path reconciliation released a retained reservation for a sibling journal");
+        siblingRetained.releaseRetained();
+
+        Path ownedTree = Files.createDirectories(directory.resolve("scratch/nested"));
+        JournalDiskBudget.Lease childRetained = JournalDiskBudget.reserve(ownedTree, 1);
+        childRetained.retain();
+        childRetained.close();
+        JournalDiskBudget.releaseRetainedUnder(directory.resolve("scratch"));
+        require(JournalDiskBudget.retainedBytesForTest(directory.resolve("scratch"), true) == 0,
+                "verified scratch cleanup did not release a nested retained reservation");
+
         require(JournalDiskBudget.reservedBytesForTest(directory) == 0,
                 "verified cleanup did not release the retained reservation");
     }

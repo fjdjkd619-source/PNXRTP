@@ -45,10 +45,22 @@ public final class JournalCheckpointTest {
                 new JournalEvent.ChunkApplied(4L, "world|seed=77|dimension=0", new ChunkPos(-1, 3), digest)));
 
         JournalCheckpoint.writeAtomically(file, snapshot);
+        require(Files.size(file) == JournalCheckpoint.fileBytesForPayload(
+                        checkpointPayloadBytes(snapshot.events())),
+                "checkpoint admission size calculation differs from PXCP encoding");
         JournalCheckpoint.Snapshot restored = JournalCheckpoint.read(file);
         require(snapshot.equals(restored), "checkpoint round-trip changed logical state");
         try (var files = Files.list(directory)) {
             require(files.count() == 1L, "temporary checkpoint file was left behind");
+        }
+    }
+
+    private static long checkpointPayloadBytes(List<JournalEvent> events) throws Exception {
+        Path directory = Files.createTempDirectory("journal-checkpoint-size");
+        Path spoolPath = directory.resolve("events.spool");
+        try (JournalEventSpool spool = new JournalEventSpool(spoolPath)) {
+            for (JournalEvent event : events) spool.append(event);
+            return spool.checkpointPayloadBytes();
         }
     }
 
