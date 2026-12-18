@@ -206,8 +206,14 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                 ensureOwner();
                 if (finished) return false;
                 try {
-                if (transaction.guard.snapshot().state() != PlacementRuntimeGuard.State.OPEN) {
+                PlacementRuntimeGuard.Snapshot guardState = transaction.guard.snapshot();
+                if (guardState.state() != PlacementRuntimeGuard.State.OPEN) {
+                    String reason = transaction.guard.failureReason();
                     abort();
+                    if (reason != null) {
+                        throw new IllegalStateException("Placement guard rejected " + transaction.featureId + "/"
+                                + transaction.structureId + ": " + reason);
+                    }
                     return false;
                 }
                 if (!root) {
@@ -607,7 +613,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
     }
 
     private static void recordBlockEntityIntent(PlacementTransaction transaction, BlockEntityIntent intent) {
-        transaction.guard.beforeWrite(intent.x(), intent.y(), intent.z());
+        transaction.guard.beforeBlockEntityIntent(intent.x(), intent.y(), intent.z());
         transaction.blockEntities.removeIf(existing -> existing.x() == intent.x()
                 && existing.y() == intent.y() && existing.z() == intent.z());
         transaction.blockEntities.add(intent);

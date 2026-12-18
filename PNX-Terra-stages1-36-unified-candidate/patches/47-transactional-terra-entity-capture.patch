@@ -1,7 +1,7 @@
 diff --git a/src/main/java/org/powernukkitx/terra/delegate/PNXServerWorld.java b/src/main/java/org/powernukkitx/terra/delegate/PNXServerWorld.java
 --- a/src/main/java/org/powernukkitx/terra/delegate/PNXServerWorld.java
 +++ b/src/main/java/org/powernukkitx/terra/delegate/PNXServerWorld.java
-@@ -1,451 +1,464 @@
+@@ -1,451 +1,469 @@
 -package org.powernukkitx.terra.delegate;
 -
 -import org.powernukkitx.block.Block;
@@ -614,6 +614,11 @@ diff --git a/src/main/java/org/powernukkitx/terra/delegate/PNXServerWorld.java b
 +                ensureOwner();
 +                if (finished) return false;
 +                if (transaction.guard.snapshot().state() != PlacementRuntimeGuard.State.OPEN) {
++                    String reason = transaction.guard.failureReason();
++                    if (reason != null) {
++                        throw new IllegalStateException("Placement guard rejected " + transaction.featureId + "/"
++                                + transaction.structureId + ": " + reason);
++                    }
 +                    abort();
 +                    return false;
 +                }
@@ -886,7 +891,7 @@ diff --git a/src/main/java/org/powernukkitx/terra/delegate/PNXServerWorld.java b
 +    }
 +
 +    private static void recordBlockEntityIntent(PlacementTransaction transaction, BlockEntityIntent intent) {
-+        transaction.guard.beforeWrite(intent.x(), intent.y(), intent.z());
++        transaction.guard.beforeBlockEntityIntent(intent.x(), intent.y(), intent.z());
 +        transaction.blockEntities.removeIf(existing -> existing.x() == intent.x()
 +                && existing.y() == intent.y() && existing.z() == intent.z());
 +        transaction.blockEntities.add(intent);
@@ -1039,7 +1044,7 @@ diff --git a/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxPlac
 diff --git a/src/main/java/org/powernukkitx/terra/crosschunk/bounds/PlacementRuntimeGuard.java b/src/main/java/org/powernukkitx/terra/crosschunk/bounds/PlacementRuntimeGuard.java
 --- a/src/main/java/org/powernukkitx/terra/crosschunk/bounds/PlacementRuntimeGuard.java
 +++ b/src/main/java/org/powernukkitx/terra/crosschunk/bounds/PlacementRuntimeGuard.java
-@@ -1,124 +1,130 @@
+@@ -1,125 +1,140 @@
 -package org.powernukkitx.terra.crosschunk.bounds;
 -
 -import java.util.Objects;
@@ -1177,7 +1182,7 @@ diff --git a/src/main/java/org/powernukkitx/terra/crosschunk/bounds/PlacementRun
 +    private final ScriptBoundsProfile profile;
 +    private final int originX, originY, originZ;
 +    private State state = State.OPEN;
-+    private int writes, reads, entities;
++    private int writes, blockEntityIntents, reads, entities;
 +    private final MutableBounds observedWrites = new MutableBounds();
 +    private final MutableBounds observedReads = new MutableBounds();
 +
@@ -1200,6 +1205,15 @@ diff --git a/src/main/java/org/powernukkitx/terra/crosschunk/bounds/PlacementRun
 +        ensureOpen();
 +        if (!writeWorldBounds.contains(x, y, z)) fail("write", x, y, z, writeWorldBounds);
 +        if (++writes > profile.maxBlockWrites()) fail("write budget", x, y, z, writeWorldBounds);
++        observedWrites.include(x, y, z);
++    }
+ +    /** BE intents have their own per-root count, bounded by the audited write ceiling. */
++    public void beforeBlockEntityIntent(int x, int y, int z) {
++        ensureOpen();
++        if (!writeWorldBounds.contains(x, y, z)) fail("block entity intent", x, y, z, writeWorldBounds);
++        if (++blockEntityIntents > profile.maxBlockWrites()) {
++            reject(profile.structureId() + " block entity intent budget exceeded at " + x + "," + y + "," + z);
++        }
 +        observedWrites.include(x, y, z);
 +    }
 +
@@ -1267,6 +1281,7 @@ diff --git a/src/main/java/org/powernukkitx/terra/crosschunk/bounds/PlacementRun
 +    }
 +
 +    public ScriptBoundsProfile profile() { return profile; }
++    public String failureReason() { return failureReason; }
 +
 +    private void fail(String operation, int x, int y, int z, Bounds3i bounds) {
 +        state = State.FAILED;

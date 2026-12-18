@@ -50,6 +50,19 @@ public final class PlacementDigestStreamingTest {
             String emptyStreaming = journal.placementDigestFor(emptyTarget);
             require(emptyMaterialized.equals(emptyStreaming),
                     "streaming empty-target digest differs from the canonical empty digest");
+
+            JournalHeapBudget.Lease pressure = JournalHeapBudget.reserve(
+                    JournalHeapBudget.availableBytesForTest() / 3L);
+            try {
+                String pressured = journal.placementDigestFor(target);
+                require(streaming.equals(pressured),
+                        "streaming digest changed while the process heap budget was occupied");
+                journal.appendChunkApplied("world", target, pressured);
+                require(journal.isChunkApplied("world", target, pressured),
+                        "ChunkApplied acknowledgement failed under bounded heap pressure");
+            } finally {
+                pressure.close();
+            }
         }
         System.out.println("PlacementDigestStreamingTest: PASS");
     }

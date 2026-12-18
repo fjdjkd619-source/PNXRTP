@@ -183,8 +183,15 @@ public final class PlacementJournal implements AutoCloseable {
                 payload = encodePlacement(sequence, record);
                 ensurePlacementCapacity(record);
                 ensureEventCapacity();
-                indexMutations = preflightPlacementIndexes(id, payload, record);
-                appendFrame(payload); // durable before visible in memory / return
+                long frameBytes = HEADER_BYTES + (long) payload.length + TRAILER_BYTES;
+                JournalDiskBudget.Lease walAdmission = JournalDiskBudget.reserveCommitted(path, frameBytes);
+                try {
+                    indexMutations = preflightPlacementIndexes(id, payload, record);
+                    appendFrame(payload, walAdmission); // durable before visible in memory / return
+                    walAdmission = null; // appendFrame owns and releases or retains the lease
+                } finally {
+                    if (walAdmission != null) walAdmission.close();
+                }
             } finally {
                 encodingReservation.close();
             }
@@ -539,36 +546,50 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private String placementDigestForUnsafe(ChunkPos target) throws IOException {
-        long heapWeight = JournalHeapBudget.estimateWeight(MAX_FRAME, 4L, 16L * 1024L * 1024L);
-        JournalHeapBudget.Lease heapReservation = JournalHeapBudget.reserve(heapWeight);
+        // A target index and one placement are streamed from disk. Their declared format
+        // limits are not simultaneous allocation sizes: reserve for the data actually read,
+        // then let the shard gate independently account for each encoded shard and decoded copy.
+        byte[] encoded = placementStore.get("targets", targetIndexKey(target));
+        if (encoded == null)
+            return PlacementDigest.computeStreaming(target, 0, consumer -> { });
+        try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(encoded))) {
+            int count = input.readInt();
+            if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES)
+                throw new IOException("Invalid target-index placement count: " + count);
+            String digest = PlacementDigest.computeStreaming(target, count, consumer -> {
+                String previous = null;
+                for (int index = 0; index < count; index++) {
+                    String id = input.readUTF();
+                    if (!isLowerHexSha256(id)
+                            || (previous != null && previous.compareTo(id) >= 0))
+                        throw new IOException("Target placement index is not unique stable-id order");
+                    PlacementRecord record = loadPlacementForDigest(id);
+                    if (record == null)
+                        throw new IOException("Target placement index references a missing placement: " + id);
+                    consumer.accept(record);
+                    previous = id;
+                }
+            });
+            if (input.read() != -1)
+                throw new IOException("Trailing bytes in target placement index");
+            return digest;
+        }
+    }
+
+    private PlacementRecord loadPlacementForDigest(String placementId) throws IOException {
+        byte[] placement = placementStore.get("placements", placementId);
+        if (placement == null) return null;
+        long heapWeight = JournalHeapBudget.estimateWeight(placement.length, 2L, 64L * 1024L);
+        JournalHeapBudget.Lease reservation = JournalHeapBudget.reserve(heapWeight);
         try {
-            byte[] encoded = placementStore.get("targets", targetIndexKey(target));
-            if (encoded == null)
-                return PlacementDigest.computeStreaming(target, 0, consumer -> { });
-            try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(encoded))) {
-                int count = input.readInt();
-                if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES)
-                    throw new IOException("Invalid target-index placement count: " + count);
-                String digest = PlacementDigest.computeStreaming(target, count, consumer -> {
-                    String previous = null;
-                    for (int index = 0; index < count; index++) {
-                        String id = input.readUTF();
-                        if (!isLowerHexSha256(id)
-                                || (previous != null && previous.compareTo(id) >= 0))
-                            throw new IOException("Target placement index is not unique stable-id order");
-                        PlacementRecord record = loadPlacement(id);
-                        if (record == null)
-                            throw new IOException("Target placement index references a missing placement: " + id);
-                        consumer.accept(record);
-                        previous = id;
-                    }
-                });
-                if (input.read() != -1)
-                    throw new IOException("Trailing bytes in target placement index");
-                return digest;
+            JournalEvent event = decode(placement);
+            if (!(event instanceof JournalEvent.PlacementCommitted committed)
+                    || !committed.record().key().stableId().equals(placementId)) {
+                throw new IOException("Disk-backed placement index identity mismatch: " + placementId);
             }
+            return committed.record();
         } finally {
-            heapReservation.close();
+            reservation.close();
         }
     }
 
@@ -1076,6 +1097,10 @@ public final class PlacementJournal implements AutoCloseable {
     public Path path() { return path; }
 
     private void appendFrame(byte[] payload) throws IOException {
+        appendFrame(payload, null);
+    }
+
+    private void appendFrame(byte[] payload, JournalDiskBudget.Lease admittedReservation) throws IOException {
         ensureOpen();
         if (payload.length > MAX_FRAME) throw new IOException("Journal frame exceeds maximum size");
         CRC32C crc = new CRC32C(); crc.update(payload, 0, payload.length);
@@ -1087,7 +1112,8 @@ public final class PlacementJournal implements AutoCloseable {
         long start = channel.size();
         channel.position(start);
         long frameBytes = HEADER_BYTES + (long) payload.length + TRAILER_BYTES;
-        JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserveCommitted(path, frameBytes);
+        JournalDiskBudget.Lease diskReservation = admittedReservation == null
+                ? JournalDiskBudget.reserveCommitted(path, frameBytes) : admittedReservation;
         boolean retainReservation = false;
         try {
             // Write the existing payload array directly. Allocating one combined frame buffer

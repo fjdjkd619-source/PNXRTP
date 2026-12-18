@@ -221,6 +221,12 @@ final class PNXDelegateContractTest {
       if (!mapped.equals(Map.entry("direction",entry.getValue()))) throw new AssertionError("bee nest facing: "+entry);
       if (!bridge.toTerraProperty("minecraft:bee_nest",mapped.getKey(),mapped.getValue()).equals(Map.entry("facing",entry.getKey()))) throw new AssertionError("bee nest facing reverse: "+entry);
     }
+    PNXBlockStateDelegate.registerSchemaAliases("minecraft:cocoa",new BlockProperties(Set.of(new SchemaProperty("direction",List.of("0","1","2","3")),new SchemaProperty("age",List.of("0","1","2")))));
+    for (var entry:Map.of("south","0","west","1","north","2","east","3").entrySet()) {
+      var mapped=bridge.toPnxProperty("minecraft:cocoa","facing",entry.getKey());
+      if (!mapped.equals(Map.entry("direction",entry.getValue()))) throw new AssertionError("cocoa facing: "+entry);
+      if (!bridge.toTerraProperty("minecraft:cocoa",mapped.getKey(),mapped.getValue()).equals(Map.entry("facing",entry.getKey()))) throw new AssertionError("cocoa facing reverse: "+entry);
+    }
     PNXBlockStateDelegate.registerSchemaAliases("minecraft:pink_petals",new BlockProperties(Set.of(new SchemaProperty("minecraft:cardinal_direction",List.of("east","west","north","south")),new SchemaProperty("growth",List.of("0","1","2","3","4","5","6","7")))));
     if (!bridge.toPnxProperty("minecraft:pink_petals","flower_amount","4").equals(Map.entry("growth","3"))) throw new AssertionError("pink petals amount mapping");
     if (!bridge.toTerraProperty("minecraft:pink_petals","growth","0").equals(Map.entry("flower_amount","1"))) throw new AssertionError("pink petals amount reverse mapping");

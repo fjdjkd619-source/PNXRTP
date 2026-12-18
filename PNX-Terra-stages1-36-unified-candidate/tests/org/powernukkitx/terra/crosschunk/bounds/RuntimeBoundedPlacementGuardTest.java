@@ -17,6 +17,15 @@ public final class RuntimeBoundedPlacementGuardTest {
         if (snapshot.writes() != 1 || snapshot.reads() != 1 || snapshot.entitySpawns() != 1)
             throw new AssertionError("runtime guard did not account for bounded operations");
 
+        var entityGuard = new PlacementRuntimeGuard(profile, 0, 0, 0, Bounds3i.QuarterTurn.NONE);
+        entityGuard.beforeWrite(0, 0, 0);
+        entityGuard.beforeBlockEntityIntent(0, 0, 0);
+        entityGuard.beforeBlockEntityIntent(1, 0, 0);
+        boolean entityRejected = false;
+        try { entityGuard.beforeBlockEntityIntent(2, 0, 0); }
+        catch (BoundsViolationException expected) { entityRejected = true; }
+        if (!entityRejected) throw new AssertionError("block entity intents escaped their independent bounded budget");
+
         var outOfBounds = new PlacementRuntimeGuard(profile, 0, 0, 0, Bounds3i.QuarterTurn.NONE);
         boolean rejected = false;
         try { outOfBounds.beforeWrite(3, 0, 0); }

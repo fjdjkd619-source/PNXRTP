@@ -12,7 +12,7 @@ public final class PlacementRuntimeGuard {
     private final int originX, originY, originZ;
     private State state = State.OPEN;
     private String failureReason;
-    private int writes, reads, entities;
+    private int writes, blockEntityIntents, reads, entities;
     private final MutableBounds observedWrites = new MutableBounds();
     private final MutableBounds observedReads = new MutableBounds();
 
@@ -35,6 +35,16 @@ public final class PlacementRuntimeGuard {
         ensureOpen();
         if (!writeWorldBounds.contains(x, y, z)) fail("write", x, y, z, writeWorldBounds);
         if (++writes > profile.maxBlockWrites()) fail("write budget", x, y, z, writeWorldBounds);
+        observedWrites.include(x, y, z);
+    }
+
+    /** BE intents have their own per-root count, bounded by the audited write ceiling. */
+    public void beforeBlockEntityIntent(int x, int y, int z) {
+        ensureOpen();
+        if (!writeWorldBounds.contains(x, y, z)) fail("block entity intent", x, y, z, writeWorldBounds);
+        if (++blockEntityIntents > profile.maxBlockWrites()) {
+            reject(profile.structureId() + " block entity intent budget exceeded at " + x + "," + y + "," + z);
+        }
         observedWrites.include(x, y, z);
     }
 
@@ -126,6 +136,7 @@ public final class PlacementRuntimeGuard {
     }
 
     public ScriptBoundsProfile profile() { return profile; }
+    public String failureReason() { return failureReason; }
 
     private void fail(String operation, int x, int y, int z, Bounds3i bounds) {
         reject(profile.structureId() + " " + operation + " outside declared bounds: "

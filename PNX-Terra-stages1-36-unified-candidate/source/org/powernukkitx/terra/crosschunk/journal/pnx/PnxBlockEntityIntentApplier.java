@@ -18,17 +18,32 @@ import java.util.List;
 import java.util.Set;
 import java.util.NavigableMap;
 import java.util.Objects;
+import java.util.IdentityHashMap;
+import java.util.Map;
 
 /** Applies a fully prevalidated, deterministic batch of BlockEntity intents to one loaded PNX chunk. */
 public final class PnxBlockEntityIntentApplier {
     private PnxBlockEntityIntentApplier() { }
 
-    public static List<BlockEntity> apply(IChunk chunk,
+    /** Reversible in-memory mutations staged before the chunk's durable save. */
+    public static final class Batch {
+        private final List<BlockEntity> created;
+        private final Map<BlockEntity, CompoundTag> previousNbt;
+
+        private Batch(List<BlockEntity> created, Map<BlockEntity, CompoundTag> previousNbt) {
+            this.created = List.copyOf(created);
+            this.previousNbt = new IdentityHashMap<>(previousNbt);
+        }
+
+        public static Batch empty() { return new Batch(List.of(), Map.of()); }
+    }
+
+    public static Batch apply(IChunk chunk,
                              NavigableMap<PlacementProjection.Position, PlacementProjection.EntityWinner> intents)
             throws IOException {
         Objects.requireNonNull(chunk, "chunk");
         Objects.requireNonNull(intents, "intents");
-        if (intents.isEmpty()) return List.of();
+        if (intents.isEmpty()) return Batch.empty();
         if (!chunk.isLoaded() || !chunk.isGenerated() || !chunk.isInitiated()) {
             throw new IOException("BlockEntity intents require a loaded, generated, initiated target chunk");
         }
@@ -40,9 +55,21 @@ public final class PnxBlockEntityIntentApplier {
         Set<BlockEntity> preexisting = Collections.newSetFromMap(new IdentityHashMap<>());
         preexisting.addAll(chunk.getBlockEntities().values());
         List<BlockEntity> created = new ArrayList<>();
+        Map<BlockEntity, CompoundTag> previousNbt = new IdentityHashMap<>();
         try {
             for (PreparedEntity entity : prepared) {
-                if (entity.alreadyPresent) continue;
+                if (entity.alreadyPresent && !entity.mergeDurableBeeData) continue;
+                if (entity.mergeDurableBeeData) {
+                    BlockEntity existing = entity.existing;
+                    previousNbt.put(existing, existing.getNbt().copy());
+                    existing.getNbt().putAll(entity.tag);
+                    existing.saveNBT();
+                    if (!sameCanonicalIntent(entity.tag, existing.getNbt(), entity.canonicalType)) {
+                        throw new IOException("PNX could not retain durable beehive payload at "
+                                + entity.x + "," + entity.y + "," + entity.z);
+                    }
+                    continue;
+                }
                 BlockEntity blockEntity = BlockEntity.createBlockEntity(entity.canonicalType, chunk, entity.tag.copy());
                 if (blockEntity == null) {
                     throw new IOException("PNX factory returned null for BlockEntity type " + entity.canonicalType);
@@ -62,7 +89,7 @@ public final class PnxBlockEntityIntentApplier {
                             + entity.x + "," + entity.y + "," + entity.z);
                 }
             }
-            return List.copyOf(created);
+            return new Batch(created, previousNbt);
         } catch (Throwable failure) {
             // The PNX factory can fail after the base constructor has already registered the
             // object. Snapshot the chunk registry so even an object whose constructor never
@@ -78,9 +105,44 @@ public final class PnxBlockEntityIntentApplier {
                     failure.addSuppressed(rollbackFailure);
                 }
             }
+            try {
+                restorePreviousNbt(previousNbt);
+            } catch (Throwable rollbackFailure) {
+                failure.addSuppressed(rollbackFailure);
+            }
             if (failure instanceof IOException ioFailure) throw ioFailure;
             if (failure instanceof Error error) throw error;
             throw new IOException("Could not apply BlockEntity intent batch; created entities were rolled back", failure);
+        }
+    }
+
+    public static void rollback(Batch batch) {
+        Objects.requireNonNull(batch, "batch");
+        Throwable firstFailure = null;
+        for (int i = batch.created.size() - 1; i >= 0; i--) {
+            try {
+                batch.created.get(i).close();
+            } catch (Throwable failure) {
+                if (firstFailure == null) firstFailure = failure;
+                else if (firstFailure != failure) firstFailure.addSuppressed(failure);
+            }
+        }
+        try {
+            restorePreviousNbt(batch.previousNbt);
+        } catch (Throwable failure) {
+            if (firstFailure == null) firstFailure = failure;
+            else if (firstFailure != failure) firstFailure.addSuppressed(failure);
+        }
+        if (firstFailure instanceof Error error) throw error;
+        if (firstFailure instanceof RuntimeException runtimeFailure) throw runtimeFailure;
+        if (firstFailure != null) throw new IllegalStateException("BlockEntity intent rollback failed", firstFailure);
+    }
+
+    private static void restorePreviousNbt(Map<BlockEntity, CompoundTag> previousNbt) {
+        for (var entry : previousNbt.entrySet()) {
+            CompoundTag current = entry.getKey().getNbt();
+            for (String key : List.copyOf(current.getTags().keySet())) current.remove(key);
+            current.putAll(entry.getValue());
         }
     }
 
@@ -110,23 +172,145 @@ public final class PnxBlockEntityIntentApplier {
             String intentHash = tag.getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG);
             BlockEntity existing = chunk.getTile(position.x() & 15, position.y(), position.z() & 15);
             boolean alreadyPresent = false;
+            boolean mergeDurableBeeData = false;
             if (existing != null) {
                 if (!type.isInstance(existing) || existing.chunk != chunk || existing.getLevel() != level) {
                     throw new IOException("Conflicting BlockEntity already occupies " + position);
                 }
                 existing.saveNBT();
-                if (!intentHash.equals(existing.getNbt().getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG))) {
-                    throw new IOException("Existing BlockEntity differs from the durable intent at " + position);
+                if (!sameCanonicalIntent(tag, existing.getNbt(), canonicalType)) {
+                    mergeDurableBeeData = isUninitializedBeehive(existing.getNbt(), tag, canonicalType);
+                }
+                if (!sameCanonicalIntent(tag, existing.getNbt(), canonicalType) && !mergeDurableBeeData) {
+                    throw new IOException("Existing BlockEntity differs from the durable intent at " + position
+                            + " type=" + canonicalType + " expected=" + tag + " actual=" + existing.getNbt());
                 }
                 alreadyPresent = true;
             }
             prepared.add(new PreparedEntity(position.x(), position.y(), position.z(), type, canonicalType,
-                    tag, intentHash, alreadyPresent));
+                    tag, intentHash, alreadyPresent, existing, mergeDurableBeeData));
         }
         return List.copyOf(prepared);
     }
 
+    private static boolean isUninitializedBeehive(CompoundTag current, CompoundTag intended, String type) {
+        if (!type.toLowerCase(java.util.Locale.ROOT).contains("beehive")
+                || !intended.containsList("bees") || intended.getList("bees").size() == 0) return false;
+        CompoundTag defaults = current.copy();
+        defaults.remove(PnxBlockEntityNbtCodec.INTENT_HASH_TAG);
+        defaults.remove("BlockEntityVersion");
+        defaults.remove("id");
+        defaults.remove("x");
+        defaults.remove("y");
+        defaults.remove("z");
+        if (defaults.containsByte("ShouldSpawnBees") && defaults.getByte("ShouldSpawnBees") == 0) {
+            defaults.remove("ShouldSpawnBees");
+        }
+        if (defaults.containsList("Occupants") && defaults.getList("Occupants").size() == 0) {
+            defaults.remove("Occupants");
+        }
+        return defaults.getTags().isEmpty();
+    }
+
+    private static boolean sameCanonicalIntent(CompoundTag intended, CompoundTag current, String type) {
+        CompoundTag expected = intended.copy();
+        CompoundTag actual = current.copy();
+        expected.remove(PnxBlockEntityNbtCodec.INTENT_HASH_TAG);
+        actual.remove(PnxBlockEntityNbtCodec.INTENT_HASH_TAG);
+        expected.remove("BlockEntityVersion");
+        actual.remove("BlockEntityVersion");
+        String normalized = type.toLowerCase(java.util.Locale.ROOT);
+        if (normalized.contains("sign")) {
+            actual.remove("LockedForEditingBy");
+            normalizeSignText(expected, "FrontText", true);
+            normalizeSignText(expected, "BackText", true);
+            normalizeSignText(actual, "FrontText", true);
+            normalizeSignText(actual, "BackText", true);
+        }
+        if (normalized.contains("spawner")) {
+            normalizeSpawnerDefaults(expected);
+            normalizeSpawnerDefaults(actual);
+        }
+        if (normalized.contains("beehive")) {
+            normalizeBeehiveDefaults(expected);
+            normalizeBeehiveDefaults(actual);
+        }
+        if (isContainer(normalized)) {
+            normalizeEmptyItems(expected);
+            normalizeEmptyItems(actual);
+            normalizeEmptyLoot(expected);
+            normalizeEmptyLoot(actual);
+            normalizeContainerDefaults(expected, normalized);
+            normalizeContainerDefaults(actual, normalized);
+        }
+        return expected.equals(actual);
+    }
+
+    private static boolean isContainer(String type) {
+        return type.contains("chest") || type.contains("barrel") || type.contains("shulker")
+                || type.contains("dispenser") || type.contains("dropper") || type.contains("crafter")
+                || type.contains("hopper") || type.contains("furnace") || type.contains("smoker")
+                || type.contains("brewingstand");
+    }
+
+    private static void normalizeEmptyItems(CompoundTag tag) {
+        if (tag.containsList("Items") && tag.getList("Items").size() == 0) tag.remove("Items");
+    }
+
+    private static void normalizeEmptyLoot(CompoundTag tag) {
+        if (tag.containsString("LootTable") && tag.getString("LootTable").isEmpty()) {
+            tag.remove("LootTable");
+            tag.remove("LootTableSeed");
+        }
+    }
+
+    private static void normalizeContainerDefaults(CompoundTag tag, String type) {
+        if ((type.contains("chest") || type.contains("barrel") || type.contains("shulker"))
+                && !tag.containsByte("Findable")) {
+            tag.putByte("Findable", (byte) 0);
+        }
+        if (type.contains("shulker") && !tag.containsByte("facing")) {
+            tag.putByte("facing", (byte) 0);
+        }
+    }
+
+    private static void normalizeBeehiveDefaults(CompoundTag tag) {
+        if (!tag.containsByte("ShouldSpawnBees")) tag.putByte("ShouldSpawnBees", (byte) 0);
+        if (tag.containsList("Occupants") && tag.getList("Occupants").size() == 0) {
+            tag.remove("Occupants");
+        }
+    }
+
+    private static void normalizeSpawnerDefaults(CompoundTag tag) {
+        if (tag.containsString("EntityIdentifier") && tag.getString("EntityIdentifier").isEmpty()) {
+            tag.remove("EntityIdentifier");
+        }
+        if (!tag.containsShort("SpawnRange")) tag.putShort("SpawnRange", (short) 4);
+        if (!tag.containsShort("MinSpawnDelay")) tag.putShort("MinSpawnDelay", (short) 200);
+        if (!tag.containsShort("MaxSpawnDelay")) tag.putShort("MaxSpawnDelay", (short) 800);
+        if (!tag.containsShort("MaxNearbyEntities")) tag.putShort("MaxNearbyEntities", (short) 6);
+        if (!tag.containsShort("RequiredPlayerRange")) tag.putShort("RequiredPlayerRange", (short) 16);
+        if (!tag.containsShort("Delay")) tag.putShort("Delay", (short) 20);
+        if (!tag.containsShort("SpawnCount")) tag.putShort("SpawnCount", (short) 4);
+        if (!tag.containsFloat("DisplayEntityWidth")) tag.putFloat("DisplayEntityWidth", 0.8f);
+        if (!tag.containsFloat("DisplayEntityHeight")) tag.putFloat("DisplayEntityHeight", 1.8f);
+        if (!tag.containsFloat("DisplayEntityScale")) tag.putFloat("DisplayEntityScale", 1.0f);
+    }
+
+    private static void normalizeSignText(CompoundTag tag, String key, boolean defaultsAllowed) {
+        if (!tag.containsCompound(key)) {
+            if (defaultsAllowed) {
+                tag.putCompound(key, new CompoundTag().putString("FilteredText", "")
+                        .putByte("HideGlowOutline", (byte) 0).putByte("IgnoreLighting", (byte) 0)
+                        .putByte("PersistFormatting", (byte) 1).putInt("SignTextColor", 0xFF000000)
+                        .putString("Text", "").putString("TextOwner", ""));
+            }
+            return;
+        }
+        tag.getCompound(key).remove("PersistFormatting");
+    }
+
     private record PreparedEntity(int x, int y, int z, Class<? extends BlockEntity> type,
                                   String canonicalType, CompoundTag tag, String intentHash,
-                                  boolean alreadyPresent) { }
+                                  boolean alreadyPresent, BlockEntity existing, boolean mergeDurableBeeData) { }
 }

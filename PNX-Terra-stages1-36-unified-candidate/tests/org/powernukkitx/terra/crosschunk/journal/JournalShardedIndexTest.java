@@ -41,6 +41,8 @@ public final class JournalShardedIndexTest {
                 "incoming shard bytes were omitted from the reservation");
         require(JournalShardGate.heapReservationBytes(80L * mib) == 320L * mib,
                 "maximum shard reservation did not preserve the maximum expansion bound");
+        require(JournalShardGate.heapReservationBytes(64L * 1024L * 1024L) <= 256L * mib,
+                "one bounded WAL record unexpectedly requires a maximum shard reservation");
         expectIOException(() -> JournalShardGate.heapReservationBytes(-1L));
         expectIOException(() -> JournalShardGate.heapReservationBytes(Long.MAX_VALUE, 1L));
     }

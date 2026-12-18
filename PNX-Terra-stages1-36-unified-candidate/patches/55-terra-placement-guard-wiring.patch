@@ -42,7 +42,7 @@ index eabf1d6ee..8d760903e 100644
                                          }
                                          platform.getProfiler().pop(feature.getID());
                                      });
-@@ -115,6 +97,30 @@ public class FeatureGenerationStage implements GenerationStage, StringIdentifiab
+@@ -115,6 +97,34 @@ public class FeatureGenerationStage implements GenerationStage, StringIdentifiab
          platform.getProfiler().pop(profile);
      }
  
@@ -54,7 +54,7 @@ index eabf1d6ee..8d760903e 100644
 +        }
 +        String structureId = structure instanceof IdentifiedStructure identified
 +            ? identified.getID()
-+            : structure instanceof StringIdentifiable identifiable ? identifiable.getID() : featureId;
++            : structure instanceof StringIdentifiable identifiable ? identifiable.getID() : structure.getClass().getName();
 +        try (PlacementGuardHost.PlacementScope placement = host.beginPlacement(
 +                featureId, structureId, origin, Rotation.NONE)) {
 +            if (!placement.accepted()) return;
@@ -64,7 +64,11 @@ index eabf1d6ee..8d760903e 100644
 +                        "Guarded Terra feature placement did not commit: " + featureId + "/" + structureId);
 +                } else placement.abort();
 +            } catch (RuntimeException | Error failure) {
-+                placement.abort();
++                try {
++                    placement.abort();
++                } catch (RuntimeException | Error cleanupFailure) {
++                    failure.addSuppressed(cleanupFailure);
++                }
 +                throw failure;
 +            }
 +        }
@@ -117,7 +121,7 @@ index 000000000..ba000a118
 +        FeatureGenerationStage.generateFeatureStructure("FANTASY_KEEP", structure, origin, world, new Random(7));
 +
 +        assertEquals(1, generated.get());
-+        assertArrayEquals(new String[]{"FANTASY_KEEP", "FANTASY_KEEP"}, placement.get());
++        assertArrayEquals(new String[]{"FANTASY_KEEP", structure.getClass().getName()}, placement.get());
 +        assertTrue(((Scope) scope.get()).committed);
 +        assertFalse(((Scope) scope.get()).aborted);
 +    }
@@ -218,7 +222,7 @@ index 4fd278caf..de9eef55f 100644
  import com.dfsek.terra.api.world.PlacementGuardHost;
  import com.dfsek.terra.api.util.Rotation;
  import com.dfsek.terra.api.util.RotationUtil;
-@@ -81,18 +80,20 @@ public class StructureFunction implements Function<Boolean> {
+@@ -81,18 +80,24 @@ public class StructureFunction implements Function<Boolean> {
                  y.apply(implementationArguments, scope).intValue(), (int) Math.round(xz.getZ()));
              Rotation childRotation = arguments.getRotation().rotate(rotation1);
              if (arguments.getWorld() instanceof PlacementGuardHost host) {
@@ -244,7 +248,11 @@ index 4fd278caf..de9eef55f 100644
 +                        nested.abort();
 +                        return false;
 +                    } catch (RuntimeException | Error failure) {
-+                        nested.abort();
++                        try {
++                            nested.abort();
++                        } catch (RuntimeException | Error cleanupFailure) {
++                            failure.addSuppressed(cleanupFailure);
++                        }
 +                        throw failure;
 +                    }
                  }

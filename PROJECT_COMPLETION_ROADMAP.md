@@ -162,3 +162,33 @@ The old stage reports, dossers, validation outputs, scripts, patch files and run
 5. Передать конкретный Bedrock gameplay acceptance plan человеку с клиентом. Не объявлять проект принятым до реального gameplay, save/reload и stability доказательств.
 
 Генератор остаётся **NOT COMPLETE / NOT ACCEPTED**: статические и компонентные gates прошли, а последняя live попытка завершилась до проверки feature placement и durable cross-chunk save.
+
+## Live evidence update — state126d (2026-12-18)
+
+- Adapter candidate builds on pinned refs with JDK25/Gradle9.9.3 and Java21 target; BE contract compile harness 4/4 PASS. This is component evidence only.
+- State126d reached real Terra terrain generation and cross-chunk validation, but journal disk admission failed at projected 3,869,069 vs permitted 3,868,740 bytes. The configured 2 GiB safety reserve and 1.5 GiB maintenance headroom were preserved. Journal append rollback poisoned the WAL and later demand/index reads failed. No five target chunks reached confirmed durable application; restart recovery acceptance remains open.
+- Server exited cleanly after console stop (exit0); runner acceptance failed (exit1). cgroup memory peak ~5.45 GiB / 8 GiB; OOM counters zero. CPU quota exactly 200%; target runtime has 4 GiB RAM and 15 GB disk, so target-equivalent acceptance is still pending.
+- State126d world, WAL, LevelDB, logs and JFR are retained at `/workspace/PNXRTP-run-state126`. Do not use that path for another smoke or delete diagnostics. Next gate: diagnose accounting/quota failure and the subsequent LIFO rollback symptom without lowering reserve; then rerun only after a source or resource change. Independently resolve missing audited bounds and partial biome/structure content.
+
+**Status remains NOT COMPLETE / NOT ACCEPTED.**
+
+## Live evidence update — state126e–f (2026-12-18)
+
+- Running the server under tmpfs removed the overlay quota denial while preserving the 2 GiB disk reserve and 1.5 GiB maintenance headroom. The unchanged 420 s smoke still failed five-target persistence: state126e had no accepted 5-target result; state126f persisted only one requested cardinal target. State126e/f workdirs, WAL and LevelDB retained under `/workspace/PNXRTP-run-state126/runtime-smoke-state126{e,f}-retained`.
+- The live cocoa mapping error was fixed at the PNX/Terra delegate boundary and covered in a forward/reverse delegate contract. Contract passed and no cocoa schema error appeared in the subsequent live run.
+- A durable BE mismatch at azalea-tree beehive `(-32,69,47)` persists after normalizing Core's verified empty-hive defaults. State126f now has diagnostic expected/current tags on mismatch; inspect them before any additional normalization. The `ShouldSpawnBees` patch has not yet been validated end-to-end.
+- state126f runner sent SIGTERM only after its 420 s acceptance timeout and 30 s graceful-stop timeout. Child exit143 is an explicit harness cleanup result; cgroup `oom=0`, `oom_kill=0`. RAM and CPU values are cloud runtime measurements (8 GiB cgroup, 200% CPU, JVM RSS ~2.1 GiB), not acceptance under target 4 GiB.
+- Remaining release blockers: BE replay and durable target 5/5, server shutdown, WAL/LevelDB restart recovery, audited feature bounds, full R16 biome/structure/content requirements, multi-seed/regional generation and target resource acceptance. **NOT COMPLETE / NOT ACCEPTED.**
+
+### State126g–l acceptance update
+
+- Runtime class identity fix: 0 audited-bounds skips in state126i and 5/5 requested target chunks became durable, but overall runtime acceptance failed on population errors.
+- Current candidate separately bounds BlockEntity intents; `RuntimeBoundedPlacementGuardTest` passes. Must rebuild complete adapter and rerun live generation before accepting.
+- Unresolved: index disk admission can fail after authoritative WAL append, poison journal and fail cross-chunk demands. Need ensure disk admission is atomic/preflighted before WAL commit or safely recover derived indexes without losing transaction semantics. Do not lower 2 GiB + 1.5 GiB protections.
+- Focused heap/digest/quota tests pass; full core suite cannot fit the current Cloud FileStore under its retained-reserve policy. State126h–l diagnostics retained. R16 biome/structure inventory, restart recovery, graceful shutdown, target 4 GiB runtime, and end-to-end acceptance remain open. **NOT COMPLETE / NOT ACCEPTED.**
+
+### Disk preflight follow-up — 2026-12-18
+
+- `JournalShardedIndex.preflightBatch` now models ordered shard replacements before WAL commit and applies committed-growth plus temporary-file FileStore admission for each projected write. Placement append now reserves the WAL frame first and holds that committed reservation while projected index growth and temporary replacements are admitted. The frame lease is handed to the durable append, so the capacity check includes both WAL growth and derived-index work before the record becomes authoritative. Index admissions are checked and then released before publication; another process can still race free space after the check, so derived-index recovery/crash correctness remains an acceptance item.
+- `patches/56-journal-disk-preflight.patch` applies cleanly to the pinned adapter source and exactly reproduces the candidate `PlacementJournal` and `JournalShardedIndex`. Adapter `testClasses shadowJar` passed on JDK25/Gradle9.9.3; all 12 adapter main tests and both PNX BE/delegate contract compiles passed. Java 25 also compiled the candidate core/test source set with `--release 21 -Xlint:all -Werror`; `RuntimeBoundedPlacementGuardTest` and `JournalHeapBudgetTest` passed. A bounded package-level probe confirmed insufficient FileStore headroom is denied by shard preflight before any shard is published and leaves no disk reservation leaked. The full runner stops at `Stage16JournalTest` because this Cloud FileStore cannot satisfy the unchanged empty-open maintenance reservation; `PlacementDigestStreamingTest` hits the same disk admission refusal. This is an environment-limited run, not a passing full suite. No disk reserve was reduced. The candidate patch checksum manifest was refreshed and verifies cleanly.
+- Next: get a test/runtime FileStore with sufficient free capacity or exercise admission via an injected store without weakening production policy; run the sharded-index and WAL rollback/recovery contracts, rebuild Core/Adapter, then run a fresh bounded world smoke. Generator remains **NOT COMPLETE / NOT ACCEPTED**.

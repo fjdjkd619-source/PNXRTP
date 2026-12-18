@@ -140,6 +140,14 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
             BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "north", "direction", "2");
             BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "east", "direction", "3");
         }
+        if (terraId.equals("minecraft:cocoa") && !names.contains("facing")
+                && allowed.getOrDefault("direction", Set.of()).equals(Set.of("0", "1", "2", "3"))) {
+            // Bedrock's cocoa direction uses the same cardinal mapping as PNX's BlockCocoa.
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "south", "direction", "0");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "west", "direction", "1");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "north", "direction", "2");
+            BLOCK_ALIASES.mapPropertyValue(terraId, "facing", "east", "direction", "3");
+        }
         if (terraId.equals("minecraft:pink_petals") || terraId.equals("minecraft:wildflowers")) {
             if (!names.contains("facing") && allowed.getOrDefault("minecraft:cardinal_direction", Set.of())
                     .equals(Set.of("east", "west", "north", "south"))) {

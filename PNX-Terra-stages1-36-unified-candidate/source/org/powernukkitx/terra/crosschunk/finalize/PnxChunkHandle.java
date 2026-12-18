@@ -23,7 +23,7 @@ import java.util.NavigableMap;
 /** PNX 3.0.6 chunk adapter. It only ever mutates the already-loaded target chunk instance. */
 public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkHandle {
     private final IChunk chunk;
-    private List<org.powernukkitx.blockentity.BlockEntity> pendingBlockEntityRollback = List.of();
+    private PnxBlockEntityIntentApplier.Batch pendingBlockEntityRollback = PnxBlockEntityIntentApplier.Batch.empty();
     private PnxEntitySpawnIntentApplier.Batch pendingEntitySpawnBatch = new PnxEntitySpawnIntentApplier.Batch(List.of(), List.of());
 
     public PnxChunkHandle(IChunk chunk) {
@@ -77,27 +77,14 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
 
     @Override
     public void rollbackBlockEntityIntents() {
-        List<org.powernukkitx.blockentity.BlockEntity> rollback = pendingBlockEntityRollback;
-        pendingBlockEntityRollback = List.of();
-        Throwable firstFailure = null;
-        for (int i = rollback.size() - 1; i >= 0; i--) {
-            try {
-                rollback.get(i).close();
-            } catch (Throwable rollbackFailure) {
-                // Continue closing every object; the coordinator attaches this cleanup failure
-                // to the original pre-save failure without replacing it.
-                if (firstFailure == null) firstFailure = rollbackFailure;
-                else if (firstFailure != rollbackFailure) firstFailure.addSuppressed(rollbackFailure);
-            }
-        }
-        if (firstFailure instanceof Error error) throw error;
-        if (firstFailure instanceof RuntimeException runtimeFailure) throw runtimeFailure;
-        if (firstFailure != null) throw new IllegalStateException("BlockEntity rollback failed", firstFailure);
+        PnxBlockEntityIntentApplier.Batch rollback = pendingBlockEntityRollback;
+        pendingBlockEntityRollback = PnxBlockEntityIntentApplier.Batch.empty();
+        PnxBlockEntityIntentApplier.rollback(rollback);
     }
 
     @Override
     public void confirmBlockEntityIntents() {
-        pendingBlockEntityRollback = List.of();
+        pendingBlockEntityRollback = PnxBlockEntityIntentApplier.Batch.empty();
     }
 
     /**

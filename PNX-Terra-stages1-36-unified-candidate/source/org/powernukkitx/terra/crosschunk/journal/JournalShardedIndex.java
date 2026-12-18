@@ -172,16 +172,36 @@ final class JournalShardedIndex implements AutoCloseable {
                 long projectedTotal = totalBytes;
                 Map<Path, Long> currentShardSizes = new HashMap<>(initialShardSizes);
                 Map<Path, Integer> positions = new HashMap<>();
-                for (Mutation mutation : mutations) {
-                    Path path = shardPath(mutation.family, shardId(mutation.family, mutation.key));
-                    int position = positions.getOrDefault(path, 0);
-                    long newSize = intermediateShardSizes.get(path).get(position);
-                    positions.put(path, position + 1);
-                    long oldSize = currentShardSizes.get(path);
-                    if (oldSize > projectedTotal || newSize > MAX_TOTAL_BYTES - projectedTotal)
-                        throw new IOException("Journal shard index replacement peak quota exceeded during preflight");
-                    projectedTotal = projectedTotal - oldSize + newSize;
-                    currentShardSizes.put(path, newSize);
+                List<JournalDiskBudget.Lease> committedAdmissions = new ArrayList<>();
+                try {
+                    for (Mutation mutation : mutations) {
+                        Path path = shardPath(mutation.family, shardId(mutation.family, mutation.key));
+                        int position = positions.getOrDefault(path, 0);
+                        long newSize = intermediateShardSizes.get(path).get(position);
+                        positions.put(path, position + 1);
+                        long oldSize = currentShardSizes.get(path);
+                        if (oldSize > projectedTotal || newSize > MAX_TOTAL_BYTES - projectedTotal)
+                            throw new IOException("Journal shard index replacement peak quota exceeded during preflight");
+
+                        // Publication replaces the old shard atomically, so the old bytes and
+                        // complete new temporary file coexist. Admit that exact physical peak
+                        // before the authoritative WAL frame is appended. Retain committed
+                        // growth reservations across the batch so successive shards cannot each
+                        // independently spend the same FileStore headroom.
+                        Path parent = path.getParent();
+                        Files.createDirectories(parent);
+                        long committedGrowth = Math.max(0L, newSize - oldSize);
+                        committedAdmissions.add(JournalDiskBudget.reserveCommitted(parent, committedGrowth));
+                        JournalDiskBudget.Lease temporary =
+                                JournalDiskBudget.reserveTransient(parent, newSize);
+                        // Admission only: publishBatch performs the actual serialized write.
+                        temporary.close();
+
+                        projectedTotal = projectedTotal - oldSize + newSize;
+                        currentShardSizes.put(path, newSize);
+                    }
+                } finally {
+                    for (JournalDiskBudget.Lease admission : committedAdmissions) admission.close();
                 }
             } finally {
                 lock.unlock();

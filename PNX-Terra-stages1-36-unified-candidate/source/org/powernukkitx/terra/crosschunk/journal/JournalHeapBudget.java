@@ -20,6 +20,7 @@ final class JournalHeapBudget {
     private static final String FLOOR_PROPERTY = "pnxterra.journal.heap.nonJournalFloorBytes";
     private static final String TEST_HEAP_ONLY_PROPERTY = "pnxterra.journal.heap.testOnlyAllowHeapOnly";
     private static final Object MONITOR = new Object();
+    private static final Object RECLAIM_MONITOR = new Object();
     private static long activeReservations;
 
     private JournalHeapBudget() { }
@@ -27,18 +28,57 @@ final class JournalHeapBudget {
     static Lease reserve(long estimatedBytes) throws IOException {
         if (estimatedBytes < 0L)
             throw new IOException("Journal heap reservation must be non-negative");
+        IOException firstDenial;
         synchronized (MONITOR) {
+            Lease admitted = tryReserveUnsafe(estimatedBytes);
+            if (admitted != null) return admitted;
             long available = availableBeforeReservations();
-            if (activeReservations > available || estimatedBytes > available - activeReservations)
-                throw new IOException("Process-wide journal heap admission denied (requested="
-                        + estimatedBytes + ", available=" + Math.max(0L, available - activeReservations) + ")");
-            try {
-                activeReservations = Math.addExact(activeReservations, estimatedBytes);
-            } catch (ArithmeticException overflow) {
-                throw new IOException("Journal heap reservation accounting overflow", overflow);
+            long remaining = Math.max(0L, available - activeReservations);
+            firstDenial = admissionDenied(estimatedBytes, remaining);
+        }
+
+        // Allocation pressure may be transient (for example, during population bursts). A
+        // single serialized reclamation attempt keeps the admission floor intact and avoids
+        // turning reclaimable garbage into a failed, partially staged generation transaction.
+        synchronized (RECLAIM_MONITOR) {
+            synchronized (MONITOR) {
+                Lease admitted = tryReserveUnsafe(estimatedBytes);
+                if (admitted != null) return admitted;
+                long available = availableBeforeReservations();
+                if (available - activeReservations >= estimatedBytes) {
+                    throw admissionDenied(estimatedBytes, Math.max(0L, available - activeReservations));
+                }
+            }
+            System.gc();
+            synchronized (MONITOR) {
+                Lease admitted = tryReserveUnsafe(estimatedBytes);
+                if (admitted != null) return admitted;
+                long available = availableBeforeReservations();
+                throw admissionDenied(estimatedBytes, Math.max(0L, available - activeReservations), firstDenial);
             }
         }
+    }
+
+    private static Lease tryReserveUnsafe(long estimatedBytes) throws IOException {
+        long available = availableBeforeReservations();
+        if (activeReservations > available || estimatedBytes > available - activeReservations) return null;
+        try {
+            activeReservations = Math.addExact(activeReservations, estimatedBytes);
+        } catch (ArithmeticException overflow) {
+            throw new IOException("Journal heap reservation accounting overflow", overflow);
+        }
         return new Lease(estimatedBytes);
+    }
+
+    private static IOException admissionDenied(long requested, long available) {
+        return new IOException("Process-wide journal heap admission denied (requested="
+                + requested + ", available=" + available + ")");
+    }
+
+    private static IOException admissionDenied(long requested, long available, IOException previous) {
+        IOException failure = admissionDenied(requested, available);
+        failure.addSuppressed(previous);
+        return failure;
     }
 
     static long estimateWeight(long encodedBytes, long expansionMultiplier, long fixedOverhead)
