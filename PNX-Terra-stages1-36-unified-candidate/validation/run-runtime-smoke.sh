@@ -229,6 +229,9 @@ grep -Fq -- '- FROZEN_BEACH: 3' "$NATIVE_CLIMATE_DISTRIBUTION" || {
 grep -Fq -- '- YELLOWSTONE: 1' "$SPOT_DISTRIBUTION" || {
   echo "Hydrothermal Yellowstone region is not connected to rare spot selection" >&2; exit 1;
 }
+grep -Fq 'ENVIRONMENT_LAND_CONTINENTAL_HUMID' "$YELLOWSTONE_FILE" || {
+  echo "Yellowstone climate model assumption differs from its pinned humid-continental parent" >&2; exit 1;
+}
 grep -Fq -- '- TREE_SNOW' "$FROZEN_MARSH_FILE" && grep -Fq -- '- BLEND_SNOW' "$FROZEN_MARSH_FILE" || {
   echo "Frozen marsh lost its native seasonal snow processors" >&2; exit 1;
 }

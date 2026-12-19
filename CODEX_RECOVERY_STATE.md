@@ -243,6 +243,7 @@ Worker-origin GenerationDemand handoff in ChunkGenerationManager now queues to L
 - Это визуальный per-player weather слой, а не полная симуляция сезонной экологии: сезонные изменения растительности/снега/воды, эффекты погоды для блоков/сущностей, частоты после реальной Terra генерации и Bedrock packet acceptance не подтверждены. R16 и проект остаются **NOT COMPLETE / NOT ACCEPTED**.
 - Следующим доступным ретестом проверен уже внесённый state126l fix: `RuntimeBoundedPlacementGuardTest` отдельно собран/выполнен (Java 21, ECJ 3.41.0, tmpfs) и прошёл для раздельных budgets block writes и BE intents. Свежая server generation после этой правки не выполнялась из-за прежней runtime disk admission блокировки; причина и сохранённые WAL/миры не менялись.
 - В той же climate model проверке исправлены неверные классификации `YELLOWSTONE` и `OAK_SAVANNA`: текущие имена ошибочно выдавали cold/arid climate вопреки pinned humid-continental и temperate-oceanic родителям. Добавлены явные overrides и регрессионные проверки; ECJ Java 21 test прошёл. Это climate heuristic validation, не runtime weather proof.
+- ConfigPack-only preflight теперь проверяет Yellowstone humid-continental parent, на котором основано исключение в сезонной модели; прошёл с 9 native profiles и 14 fantasy assets.
 
 
 ### ConfigPack content integration — 2026-12-19
