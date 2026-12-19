@@ -58,6 +58,7 @@ FEATURE_FILES=(
   underground_catacombs.yml
   villages.yml
   water_bridges.yml
+  charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
   fantasy_ancient_city.tesf
@@ -73,6 +74,7 @@ STRUCTURE_FILES=(
   fantasy_underground_catacombs.tesf
   fantasy_village.tesf
   fantasy_water_bridge.tesf
+  fantasy_charcoal_kiln.tesf
 )
 for file in "${FEATURE_FILES[@]}"; do
   [[ -s "$PACK/features/fantasy/$file" ]] || { echo "Missing fantasy feature source: $file" >&2; exit 1; }
@@ -416,10 +418,10 @@ biome_targets = {
 
 feature_names = sorted(p.name for p in (source / "features/fantasy").glob("*.yml"))
 structure_names = sorted(p.name for p in (source / "structures/fantasy").glob("*.tesf"))
-if len(feature_names) != 13:
-    raise SystemExit(f"Expected thirteen fantasy feature definitions, found {len(feature_names)}")
-if len(structure_names) != 13:
-    raise SystemExit(f"Expected thirteen fantasy structure scripts, found {len(structure_names)}")
+if len(feature_names) != 14:
+    raise SystemExit(f"Expected fourteen fantasy feature definitions, found {len(feature_names)}")
+if len(structure_names) != 14:
+    raise SystemExit(f"Expected fourteen fantasy structure scripts, found {len(structure_names)}")
 pairs = [(source / "features/fantasy" / name, target / "features/fantasy" / name) for name in feature_names]
 pairs += [(source / "structures/fantasy" / name, target / "structures/fantasy" / name) for name in structure_names]
 pairs += [(source / "biomes" / name, target / destination) for name, destination in biome_targets.items()]
@@ -597,6 +599,7 @@ assignments = {
     },
     "enchanted_grove.yml": {
         "structures": [
+            "FANTASY_CHARCOAL_KILNS",
             "FANTASY_LAKES",
             "FANTASY_VILLAGES",
             "FANTASY_HOMESTEADS",
@@ -884,7 +887,7 @@ grep -Fq -- "- TRAVERTINE_WATERFALLS" "$VALLEYS_BIOME" || { echo "Missing valley
 for feature in FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_WATER_BRIDGES; do
   grep -Fq -- "- $feature" "$PLAINS_BIOME" || { echo "Missing $feature in Whispering Plains" >&2; exit 1; }
 done
-for feature in FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES; do
+for feature in FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES FANTASY_CHARCOAL_KILNS; do
   grep -Fq -- "- $feature" "$GROVE_BIOME" || { echo "Missing $feature in Enchanted Grove" >&2; exit 1; }
 done
 for feature in FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS FANTASY_CASTLE_KEEPS FANTASY_ANCIENT_SANCTUARIES FANTASY_WATER_BRIDGES; do

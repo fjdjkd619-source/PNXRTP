@@ -60,6 +60,7 @@ FEATURE_FILES=(
   underground_catacombs.yml
   villages.yml
   water_bridges.yml
+  charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
   fantasy_ancient_city.tesf
@@ -75,6 +76,7 @@ STRUCTURE_FILES=(
   fantasy_underground_catacombs.tesf
   fantasy_village.tesf
   fantasy_water_bridge.tesf
+  fantasy_charcoal_kiln.tesf
 )
 for feature_file in "${FEATURE_FILES[@]}"; do
   [[ -s "$CONFIG_PACK/features/fantasy/$feature_file" ]] || {

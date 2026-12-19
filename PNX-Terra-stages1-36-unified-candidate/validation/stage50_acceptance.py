@@ -23,6 +23,7 @@ EXPECTED = {
     "FANTASY_VILLAGES": "fantasy_village",
     "FANTASY_ANCIENT_CITIES": "fantasy_ancient_city",
     "FANTASY_LAKES": "fantasy_lake",
+    "FANTASY_CHARCOAL_KILNS": "fantasy_charcoal_kiln",
 }
 EXPECTED_BIOMES = {
     "CRYSTAL_HIGHLANDS": "biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml",
@@ -43,6 +44,7 @@ EXPECTED_FANTASY_BOUNDS = {
     "fantasy_ancient_city": (-32, 0, -32, 32, 15, 32),
     "fantasy_ancient_sanctuary": (-10, -3, -10, 10, 13, 10),
     "fantasy_castle_keep": (-16, 0, -16, 16, 14, 16),
+    "fantasy_charcoal_kiln": (-7, 0, -5, 6, 8, 5),
     "fantasy_crystal_cluster": (-7, -7, -7, 7, 7, 7),
     "fantasy_floating_island": (-17, -23, -17, 17, 9, 17),
     "fantasy_homestead": (-8, 0, -8, 8, 7, 8),
@@ -65,6 +67,7 @@ EXPECTED_DISTRIBUTOR_LAYOUTS = {
     "FANTASY_ANCIENT_CITIES": (2048, 512),
     "FANTASY_ANCIENT_SANCTUARIES": (384, 64),
     "FANTASY_CASTLE_KEEPS": (640, 96),
+    "FANTASY_CHARCOAL_KILNS": (768, 192),
     "FANTASY_CRYSTAL_CLUSTERS": (48, 20),
     "FANTASY_FLOATING_ISLANDS": (512, 64),
     "FANTASY_HOMESTEADS": (320, 64),
@@ -89,6 +92,7 @@ SURFACE_SUPPORT_FEATURES = {
     "FANTASY_ANCIENT_SANCTUARIES",
     "FANTASY_RUINED_WATCHTOWERS",
     "FANTASY_LAKES",
+    "FANTASY_CHARCOAL_KILNS",
 }
 
 def require(condition: bool, message: str) -> None:
@@ -357,6 +361,26 @@ def main() -> None:
         structure_features = biome_data.get("features", {}).get("structures", [])
         require("FANTASY_VILLAGES" in structure_features,
                 f"{biome_id}: medieval village feature is not wired into the biome")
+
+    require("FANTASY_CHARCOAL_KILNS" in (yaml.safe_load((config / EXPECTED_BIOMES["ENCHANTED_GROVE"]).read_text(encoding="utf-8")) or {}).get("features", {}).get("structures", []),
+            "ENCHANTED_GROVE: charcoal kiln feature is not wired")
+    kiln_data = yaml.safe_load((config / "features" / "fantasy" / "charcoal_kilns.yml").read_text(encoding="utf-8")) or {}
+    require(kiln_data.get("id") == "FANTASY_CHARCOAL_KILNS", "charcoal kiln feature ID mismatch")
+    kiln_distribution = kiln_data.get("distributor", {})
+    require(kiln_distribution.get("type") == "PADDED_GRID"
+            and (kiln_distribution.get("width"), kiln_distribution.get("padding")) == (768, 192),
+            "charcoal kiln must remain a low-frequency separated surface landmark")
+    kiln_script = (config / "structures" / "fantasy" / "fantasy_charcoal_kiln.tesf").read_text(encoding="utf-8")
+    kiln_writes = {(int(x), int(y), int(z)): block for x, y, z, block in re.findall(
+        r'block\((-?\d+),\s*(-?\d+),\s*(-?\d+),\s*"(minecraft:[a-z0-9_]+)"\);', kiln_script)}
+    require(kiln_writes.get((3, 1, 0)) is None and kiln_writes.get((3, 2, 0)) is None,
+            "charcoal kiln furnace arch must retain a two-block entrance")
+    require(kiln_writes.get((0, 8, 0)) == "minecraft:bricks",
+            "charcoal kiln chimney must terminate at Y=8")
+    require({"minecraft:bricks", "minecraft:stone_bricks", "minecraft:spruce_log", "minecraft:coal_block"}
+            <= set(kiln_writes.values()), "charcoal kiln is missing distinct masonry, timber or charcoal materials")
+    require(len(kiln_writes) == len(re.findall(r'(?m)^block\(', kiln_script)),
+            "charcoal kiln script contains duplicate coordinates")
 
     for biome_id in ("ENCHANTED_GROVE", "FANTASY_CANYONLANDS"):
         biome_data = yaml.safe_load((config / EXPECTED_BIOMES[biome_id]).read_text(encoding="utf-8")) or {}
@@ -833,9 +857,10 @@ def main() -> None:
     block_entity_applier_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "pnx" / "PnxBlockEntityIntentApplier.java").read_text(encoding="utf-8")
     require("position.y() > chunk.getDimensionData().getMaxHeight()" in block_entity_applier_text,
             "BlockEntity intent validation must honor PNX's inclusive maximum dimension Y")
-    require("Throwable firstFailure = null;" in chunk_finalizer_text
-            and "catch (Throwable rollbackFailure)" in chunk_finalizer_text
-            and "if (firstFailure instanceof Error error) throw error;" in chunk_finalizer_text,
+    block_entity_applier_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "pnx" / "PnxBlockEntityIntentApplier.java").read_text(encoding="utf-8")
+    require("Throwable firstFailure = null;" in block_entity_applier_text
+            and "catch (Throwable rollbackFailure)" in block_entity_applier_text
+            and "if (firstFailure instanceof Error error) throw error;" in block_entity_applier_text,
             "BlockEntity rollback must continue closing every staged object and preserve cleanup failures")
     entity_applier_text = (candidate / "source" / "org" / "powernukkitx" / "terra" / "crosschunk" / "journal" / "pnx" / "PnxEntitySpawnIntentApplier.java").read_text(encoding="utf-8")
     entity_confirm_start = entity_applier_text.index("public static void confirm(Batch batch)")
@@ -997,7 +1022,7 @@ def main() -> None:
             and "journalFailure.addSuppressed(cleanupFailure)" in nested_merge
             and "abort();" in nested_merge,
             "root placement commit failures must abort the scope and preserve the original failure")
-    require("try {\n                if (transaction.guard.snapshot().state()" in nested_merge
+    require("if (guardState.state() != PlacementRuntimeGuard.State.OPEN)" in nested_merge
             and "catch (RuntimeException | Error commitFailure)" in nested_merge
             and "commitFailure.addSuppressed(cleanupFailure)" in nested_merge
             and "if (!finished)" in nested_merge,
@@ -1048,9 +1073,9 @@ def main() -> None:
     fantasy_installer_text = fantasy_installer.read_text(encoding="utf-8")
     require("from hashlib import sha256" in fantasy_installer_text
             and "byte-identical installation" in fantasy_installer_text
-            and "len(feature_names) != 13" in fantasy_installer_text
-            and "len(structure_names) != 13" in fantasy_installer_text,
-            "fantasy installer must verify all thirteen feature and structure assets by SHA-256")
+            and "len(feature_names) != 14" in fantasy_installer_text
+            and "len(structure_names) != 14" in fantasy_installer_text,
+            "fantasy installer must verify all fourteen feature and structure assets by SHA-256")
     bounds_generator = candidate / "tools" / "generate_bounds_profiles.py"
     require(bounds_generator.is_file(), "Origen bounds generator is missing")
     bounds_generator_text = bounds_generator.read_text(encoding="utf-8")
@@ -1092,7 +1117,7 @@ def main() -> None:
         "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
         "fantasy_lake", "fantasy_ruined_watchtower", "fantasy_underground_crypt",
         "fantasy_underground_hall", "fantasy_underground_catacombs",
-        "fantasy_village", "fantasy_water_bridge",
+        "fantasy_village", "fantasy_water_bridge", "fantasy_charcoal_kiln",
     ):
         require(required_root in bounds_generator_text,
                 f"Origen bounds generator static-root gate is missing {required_root}")

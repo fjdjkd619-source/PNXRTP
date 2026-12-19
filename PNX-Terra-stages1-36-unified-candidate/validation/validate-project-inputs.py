@@ -87,14 +87,14 @@ def validate_manifest(candidate: pathlib.Path) -> dict:
     features = manifest.get("features")
     structures = manifest.get("structures")
     biomes = manifest.get("biomes")
-    if not isinstance(features, list) or len(features) != 13 or len(set(features)) != 13:
-        raise ValueError("fantasy manifest must contain exactly 13 unique feature roots")
-    if not isinstance(structures, list) or len(structures) != 13 or len(set(structures)) != 13:
-        raise ValueError("fantasy manifest must contain exactly 13 unique structure scripts")
+    if not isinstance(features, list) or len(features) != 14 or len(set(features)) != 14:
+        raise ValueError("fantasy manifest must contain exactly 14 unique feature roots")
+    if not isinstance(structures, list) or len(structures) != 14 or len(set(structures)) != 14:
+        raise ValueError("fantasy manifest must contain exactly 14 unique structure scripts")
     if not isinstance(biomes, list) or len(biomes) != 12 or len(set(biomes)) != 12:
         raise ValueError("fantasy manifest must contain exactly 12 unique biome definitions")
-    if manifest.get("version") != "0.9.21":
-        raise ValueError(f"fantasy manifest version drift: expected 0.9.21, got {manifest.get('version')!r}")
+    if manifest.get("version") != "0.9.22":
+        raise ValueError(f"fantasy manifest version drift: expected 0.9.22, got {manifest.get('version')!r}")
     if manifest.get("terra_runtime") != "6.6.1":
         raise ValueError("fantasy manifest does not target Terra 6.6.1")
     if manifest.get("base_pack") != "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681":
