@@ -19,7 +19,7 @@ bc76dad2e9f63c3c5e11cfd28b4129238beb0cf5bc70c0570ad23c5bbd28065d  ./apply-stages
 5a1c6a131b6fad5506d9b04208e2b7918ff4211abaf066c9e87d8e25e9a5b016  ./apply-stages1-48.sh
 c771c9f734377234d9d61102ca5416df88246f9a76b2a8edccb42f73c6393f83  ./apply-stages1-55.sh
 caef7e3d5ad1661359afe3cc928cf1f153b29d12d296c494e7c7806d85f7d508  ./apply-stages27-34-overlay.sh
-cec132b486db49060d931569f27d1a7812978510f3b486f5f3e7882224fe8e86  ./content-pack/apply-fantasy-pack.sh
+4e875191fce548fccdf43bff768fddfd4c8c0afcee626fe85a0d08da5c87257e  ./content-pack/apply-fantasy-pack.sh
 9e5c4f4ae5c9689226cc036180b0ea33ae329eec3964fce339cb6db654a1b45b  ./content-pack/fantasy/biomes/ancient_highlands.yml
 998a3a4ff797d43d97ff5a036176b9372da4606f87cae789746451a890f18cd0  ./content-pack/fantasy/biomes/ancient_highlands_mediterranean.yml
 74c5c48e765653064a409a11a33b5154cf58c665c63e216db642c251c7e23b12  ./content-pack/fantasy/biomes/crystal_highlands.yml

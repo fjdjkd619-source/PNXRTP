@@ -280,7 +280,10 @@ spot_blocks = list(re.finditer(
 if len(spot_blocks) != 1:
     raise SystemExit(f"Expected one root spot-selection stage, found {len(spot_blocks)}")
 spot_block = spot_blocks[0].group(0)
-if re.search(r"(?m)^      - ALIEN_MARSH: 1$", spot_block):
+alien_spot_count = len(re.findall(r"(?m)^      - ALIEN_MARSH: 1$", spot_block))
+if alien_spot_count > 1:
+    raise SystemExit("ALIEN_MARSH must appear once in root spot selection")
+if alien_spot_count == 1:
     if not re.search(r"(?m)^      - volcano: 4$", spot_block) or not re.search(r"(?m)^      - mesa: 4$", spot_block):
         raise SystemExit("Existing native spot weights changed after ALIEN_MARSH integration")
 else:
@@ -331,7 +334,11 @@ island_block = island_blocks[0].group(0)
 default_choices = re.search(r"(?ms)^    default-to:\n((?:      - [^\n]+\n)+)", island_block)
 if not default_choices:
     raise SystemExit("Pinned island stage has no default land-core choices")
-if "      - ARCHIPELAGO: 1\n" not in default_choices.group(1):
+default_archipelago_entry = "      - ARCHIPELAGO: 1\n"
+default_archipelago_count = default_choices.group(1).count(default_archipelago_entry)
+if default_archipelago_count > 1:
+    raise SystemExit("ARCHIPELAGO must appear once in default island selection")
+if default_archipelago_count == 0:
     island_block = island_block[:default_choices.end()] + "      - ARCHIPELAGO: 1\n" + island_block[default_choices.end():]
 for bucket, biome_id in (
     ("island-coast", "ARCHIPELAGO"),
