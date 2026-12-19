@@ -100,6 +100,7 @@ public final class OrigenBoundsCatalog {
             Map.entry("fantasy_ancient_city", profile("fantasy_ancient_city", -32, 0, -32, 32, 15, 32, -32, 0, -32, 32, 15, 32, 3012, 3012, 0, List.of("fantasy_ancient_city"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("fantasy_ancient_sanctuary", profile("fantasy_ancient_sanctuary", -10, -3, -10, 10, 13, 10, -10, -3, -10, 10, 13, 10, 1587, 1587, 0, List.of("fantasy_ancient_sanctuary"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("fantasy_castle_keep", profile("fantasy_castle_keep", -16, 0, -16, 16, 14, 16, -16, 0, -16, 16, 14, 16, 4984, 4984, 0, List.of("fantasy_castle_keep"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
+            Map.entry("fantasy_charcoal_kiln", profile("fantasy_charcoal_kiln", -7, 0, -5, 6, 8, 5, -7, 0, -5, 6, 8, 5, 176, 176, 0, List.of("fantasy_charcoal_kiln"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("fantasy_crystal_cluster", profile("fantasy_crystal_cluster", -7, -7, -7, 7, 7, 7, -7, -7, -7, 7, 7, 7, 1183, 1183, 0, List.of("fantasy_crystal_cluster"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("fantasy_floating_island", profile("fantasy_floating_island", -17, -23, -17, 17, 9, 17, -17, -23, -17, 17, 9, 17, 6581, 6581, 0, List.of("fantasy_floating_island"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
             Map.entry("fantasy_homestead", profile("fantasy_homestead", -8, 0, -8, 8, 7, 8, -8, 0, -8, 8, 7, 8, 595, 595, 0, List.of("fantasy_homestead"), "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681; generated static interval proof")),
@@ -312,9 +313,8 @@ public final class OrigenBoundsCatalog {
     }
 
     public static int maxHorizontalReach() {
-        // Every catalog profile is admitted by PNXServerWorld, including finite
-        // runtime-bounded profiles. The general BOUNDED_FALLBACK sentinel is not in
-        // PROFILES and is rejected before a transaction, so only admitted roots count.
+        // Every admitted profile can write within its own envelope. Include finite
+        // runtime-bounded roots so dependency barriers cannot finalize too early.
         return PROFILES.values().stream()
                 .mapToInt(p -> Math.max(
                 Math.max(Math.abs(p.writeBounds().minX()), Math.abs(p.writeBounds().maxX())),

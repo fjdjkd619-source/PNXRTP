@@ -345,3 +345,7 @@ R16 исправления test/tooling:Comparator import в PlacementDigest; St
 ### Scheduler barrier compaction — 2026-12-19
 
 `TargetBarrier` хранит границы прямоугольника и count вместо persistent expected `TreeSet`; completed anchors кодируются row-major `BitSet`. Геометрия/порядок сохранены, публичный `expectedAnchors()` строится из того же envelope. Повторная регистрация пропускает повторную durable lookup: начальная recovery lookup выполнена при создании barrier, live markers доставляются reverse index. Это уменьшает объектный граф и повторные чтения, но не fan-out anchors и не общий reverse index. Stage17 compare-to-reference geometry assertions прошли; WAL lifecycle не завершён из-за известного physical disk reservation gate. Точного biome filter всё ещё нет: Gaussian stage blending не доказан ограниченным по offset.
+
+### Bounds-generator reach invariant — 2026-12-19
+
+The generated `maxHorizontalReach()` must include every admitted profile, including roots carrying finite `RUNTIME_BOUNDED_FALLBACK` evidence. The runtime guard is what makes such profiles finite; filtering them from the planner horizon would permit target finalization before valid ±256 writes. Regression coverage now inspects freshly generated Java; the regenerated 236-root catalog was compiled and a runtime probe returned 256. The generator no longer differs from checked-in catalog reach semantics.

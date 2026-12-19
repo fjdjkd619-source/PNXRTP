@@ -6,8 +6,8 @@ The analyzer is conservative:
 * TerraScript loops and coordinate expressions are interval-evaluated.
 * Literal nested calls are recursively analyzed and translated per axis.
 * YAML structure definitions are parsed and inheritance is resolved.
-* Anything not proven statically is excluded from the verified runtime catalog. The
-  PlacementRuntimeGuard must be installed at the common adapter boundary.
+* Anything not proven statically remains behind a finite runtime guard. Its full
+  conservative envelope still contributes to cross-chunk dependency planning.
 """
 from __future__ import annotations
 
@@ -1027,11 +1027,9 @@ public final class OrigenBoundsCatalog {{
     }}
 
     public static int maxHorizontalReach() {{
-        // Runtime-bounded fallbacks are rejected by PNXServerWorld before a placement
-        // transaction is opened. They therefore cannot contribute cross-chunk writes
-        // and must not expand every target's dependency barrier.
+        // Every admitted profile can write within its own envelope. Include finite
+        // runtime-bounded roots so dependency barriers cannot finalize too early.
         return PROFILES.values().stream()
-                .filter(p -> !p.evidence().contains("RUNTIME_BOUNDED_FALLBACK"))
                 .mapToInt(p -> Math.max(
                 Math.max(Math.abs(p.writeBounds().minX()), Math.abs(p.writeBounds().maxX())),
                 Math.max(Math.abs(p.writeBounds().minZ()), Math.abs(p.writeBounds().maxZ()))))

@@ -467,3 +467,10 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 
 - После предыдущего push найден ещё один unconditional per-target cost: каждый registration строил `String.format` и писал INFO, включая обычные повторные registrations. Подробный “barrier registered” переведён на DEBUG с `isLoggable` guard; INFO diagnostics о pending/retry остались.
 - Java25 `--release 25 -Xlint:all -Werror` compile scheduler PASS; `git diff --check` PASS. Эффект на фактический TPS/CPU и поведение конфигураций логирования не измерен.
+
+### Синхронизация bounds generator и runtime horizon — 2026-12-19
+
+- Свежая генерация на pinned ConfigPack `445848bc9f9f28fab1d760f01f9a552d93944681` обнаружила drift: checked-in catalog включал 113 finite runtime-bounded roots в `maxHorizontalReach`, а генератор `tools/generate_bounds_profiles.py` исключал их. Перегенерация могла вернуть dependency horizon к 46 блокам, несмотря на допуск этих корней runtime guard.
+- Удалён небезопасный фильтр из generated `maxHorizontalReach()` и обновлено описание fail-closed profiles; added regression test `test_generated_dependency_horizon_includes_runtime_bounded_profiles`.
+- На свежем disposable pinned ConfigPack получена inventory: 236 roots, 123 static + 113 runtime-bounded; в regenerated catalog теперь включён недостающий профиль `fantasy_charcoal_kiln`. `Stage50 content/bounds acceptance` PASS; сгенерированный Java catalog собран JDK25 с `-Xlint:all -Werror`; runtime probe подтвердил `maxHorizontalReach=256`; `Stage15AdapterGuardContractTest` PASS; bounds analyzer suite 27/27 PASS.
+- Не запускались сервер/WAL tests. Изменённые generator/source артефакты требуют коммита и публикации, последующие patch parity/full Adapter build и реальный runtime остаются открытыми.

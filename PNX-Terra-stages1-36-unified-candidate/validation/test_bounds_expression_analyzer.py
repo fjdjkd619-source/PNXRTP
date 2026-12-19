@@ -12,6 +12,25 @@ import generate_bounds_profiles as analyzer
 
 
 class TerraScriptIntervalTests(unittest.TestCase):
+    def test_generated_dependency_horizon_includes_runtime_bounded_profiles(self):
+        source = analyzer.generate_catalog([
+            analyzer.fallback_profile("runtime_bounded_root", "unresolved loop"),
+            analyzer.Profile(
+                "small_static_root",
+                analyzer.Bounds(analyzer.Interval(-8, 8), analyzer.Interval(0, 4), analyzer.Interval(-6, 6)),
+                analyzer.Bounds(analyzer.Interval(-9, 9), analyzer.Interval(-1, 5), analyzer.Interval(-7, 7)),
+                64, 128, 0, set(), "generated static interval proof",
+            ),
+        ])
+        horizon = source.split("public static int maxHorizontalReach() {", 1)[1].split(
+            "public static ScriptBoundsProfile requireProfile", 1
+        )[0]
+        self.assertNotIn("RUNTIME_BOUNDED_FALLBACK", horizon)
+        self.assertNotIn(".filter(", horizon)
+        self.assertIn("Math.abs(p.writeBounds().maxX())", horizon)
+        self.assertIn("Math.abs(p.writeBounds().maxZ())", horizon)
+        self.assertIn(".max().orElse(0)", horizon)
+
     def test_math_and_random_functions(self):
         env = {
             "radius": analyzer.Interval(4, 6),

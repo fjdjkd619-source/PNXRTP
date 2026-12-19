@@ -305,3 +305,8 @@ The old stage reports, dossers, validation outputs, scripts, patch files and run
 - Candidate scheduler теперь хранит прежний conservative rectangular dependency envelope компактно (`AnchorEnvelope`) и учёт completion в `BitSet`; повторная регистрация не строит объектный набор и не повторяет full durable lookup. Геометрия/порядок anchors сохранены; тест сравнивает 847 координатных/радиусных комбинаций с независимым reference formula.
 - Это сокращает per-target retained object graph и повторную работу, но **не сокращает полный набор source requests или reverse-index memberships**. Целевая throughput/heap/latency ещё не измерена. Следующее безопасное направление — доказательство конечного mapping для feature-stage biome blending; пока Gaussian sampler остается без ограниченного радиуса, должен действовать полный global reach.
 - Stage17 достиг WAL open, но остановлен физическим disk-reserve admission. Не закрыты real-server runtime, multi-target durability, chunk save/restart и целевые характеристики. Полнота генератора остаётся **NOT COMPLETE / NOT ACCEPTED**.
+
+### Синхронизация генератора bounds-каталога — 2026-12-19
+
+- Исправлен воспроизводимый defect: bounds generator исключал finite `RUNTIME_BOUNDED_FALLBACK` profiles из `maxHorizontalReach()`, хотя adapter допускает их размещение внутри жёсткого ±256 guard. Fresh catalog regenerated with all 236 roots (123 static, 113 finite runtime-bounded) and the full envelope preserved at 256.
+- Stage50 content/bounds acceptance, 27 bounds-analyzer tests, generated-catalog Java25 compile/probe (256) and Stage15 guard contract pass. No runtime generation or save/restart evidence was created. Preserve this generated source and generator parity when applying adapter patches.

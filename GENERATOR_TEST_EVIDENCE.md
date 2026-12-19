@@ -482,3 +482,9 @@ State125 evidence `/tmp/PNXRTP-continuation/state125-rPmtGa/baseline`, world `/t
 - Новый compact representation сохраняет count и все source anchors; существующий `barriersByAnchor` reverse index остается объектным edge map и пока является значительной частью стоимости при большом числе target chunks. Runtime heap/time savings не измерены.
 
 - Follow-up performance check: unconditional per-target `String.format`/INFO registration diagnostic is now gated at DEBUG and only formatted when DEBUG is enabled. Modified scheduler recompiles cleanly on Java25 with `-Xlint:all -Werror`; no runtime throughput measurement is claimed.
+
+### Bounds generator parity repair — 2026-12-19
+
+- Fresh pinned ConfigPack audit/regeneration: 236 roots, 123 static profiles, 113 runtime-bounded profiles. Generator no longer drops the finite ±256 profiles from the dependency maximum; generated catalog also now contains the static 176-write `fantasy_charcoal_kiln` profile that was missing from the checked-in generated source.
+- Full Stage50 content/bounds Python acceptance PASS on current disposable ConfigPack/inventory/catalog. 27/27 `test_bounds_expression_analyzer.py` tests PASS, including new generator regression. Java25 `--release 25 -Xlint:all -Werror` compiled the fresh generated catalog; probe returned `maxHorizontalReach=256`; Stage15AdapterGuardContractTest PASS.
+- These are static/generator/component contracts; live dependency closure, WAL completion, placement, target-server performance and restart durability remain untested.
