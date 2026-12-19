@@ -486,3 +486,8 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 - Вывод по pinned Terra `WhiteNoiseSampler`/`GaussianNoiseSampler` формализован в существующем Python contract suite: шаг белого шума `2^-51`, принятое `s>=2^-102`, Box–Muller `|G|<12`, ConfigPack amplitude30 → integer displacement не более359, selection-coordinate chunk offset ±23. Новый тест проверяет численную границу; suite теперь 28/28 PASS.
 - `validate-project-inputs.py --repo-root /workspace/PNXRTP` PASS (`yaml=67 json=55 python=15 toml=1 xml=286 runner_patch_refs=40`, manifest 0.9.29).
 - Это доказывает только смещение coordinate, в котором stage запрашивает biome. Пространственная окрестность самого biome provider, наследование feature roots, locator/placement relations и nested bounds ещё не смоделированы; global envelope ±256 остаётся без изменений.
+
+### Повторная проверка восстановленного состояния — 2026-12-19
+
+- Подтверждён чистый active repo на `29711ad`, совпадающем с origin. `test_native_biome_routes.py` повторно проверил 13 конкретных routes, inherited feature closures, Red Desert Wells, cave flora/pools/bee sequence на disposable pinned ConfigPack: PASS.
+- 28/28 bounds analyzer tests и R16 input validation PASS. Gradle 8.13 full Adapter build остаётся недоступным из-за отсутствующего wrapper distribution и network refusal; exact scheduler/catalog source compile на JDK25 прошёл.
