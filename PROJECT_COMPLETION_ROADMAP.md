@@ -1,5 +1,23 @@
 # Указатель и уточнение текущего статуса — 2026-12-18
 
+## Накопительный зачёт R16 для 0.9.33
+
+| Категория | Интегрировано по именному реестру | Подтверждено в готовых чанках |
+|---|---:|---:|
+| Самостоятельные биомы | 32/60 | 0 |
+| Уникальные структуры | 16/150 | 0 |
+
+Зачёт ограничен перечисленными зонами и сооружениями с маршрутом в установленном пакете. Это нижняя граница. Остальные определения ожидают индивидуальной проверки. Частоты 30 постоянных и 30 редких требуют измерений на нескольких seed. Для правой колонки нужны seed, координаты и проверка готового чанка. Выборка провайдера и попытки размещения не учитываются.
+
+- Наземные зоны (11) — `TEMPERATE_GRASSLAND`, `OAK_SAVANNA`, `SNOWY_PLAINS`, `ALIEN_MARSH`, `MARSH`, `SWAMP`, `GALLERY_FOREST`, `RED_DRY_PALM_FOREST`, `TRAVERTINE_TERRACES`, `MANGROVE_SWAMP`, `YELLOWSTONE`.
+- Рельеф Fantasy (5) — `ANCIENT_HIGHLANDS`, `CRYSTAL_HIGHLANDS`, `ENCHANTED_GROVE`, `FANTASY_CANYONLANDS`, `FANTASY_WHISPERING_VALLEYS`.
+- Побережья и океан (9) — `ARCHIPELAGO`, `SHALE_BEACH`, `PALM_BEACH`, `TEMPERATE_SEA_ARCHES`, `MUDDY_COASTS`, `KELP_FOREST`, `CORAL_OCEAN`, `ICEBERG_OCEAN`, `SUBTROPICAL_OCEAN`.
+- Подземные зоны (7) — `SPIDER_CAVES`, `JUNGLE_CAVES`, `ANCIENT_CAVES`, `ICE_CAVES`, `LUSH_CAVES`, `DRIPSTONE_CAVES`, `FANTASY_CRYSTAL_CAVES`.
+- Сооружения (16) — `fantasy_ruined_watchtower`, `fantasy_castle_keep`, `fantasy_homestead`, `fantasy_underground_crypt`, `fantasy_ancient_sanctuary`, `fantasy_water_bridge`, `fantasy_underground_hall`, `fantasy_underground_catacombs`, `fantasy_village`, `fantasy_ancient_city`, `fantasy_charcoal_kiln`, `fantasy_coastal_beacon`, `fantasy_grain_market`, `desert_well`, `mob_room`, `phantom_nest`.
+
+Один тип колодца и одна комната мобов независимо от схем и поворотов. Исключены кристаллы, озёра, острова как сооружения, повторные климатические варианты, отдельные русла, варианты океанского рельефа и близкие аналоги уже учтённых лугов и пещер.
+
+
 ### Исправлен PNX biome mapping Yellowstone — 2026-12-19
 
 - Pinned ConfigPack определял Yellowstone как humid continental `0.8/0.4`, но его PNX delegate `minecraft:taiga` выдавал `0.25/0.8`. Installer теперь меняет delegate на `minecraft:plains`, значения которого совпадают с parent climate, сохраняя террасы, гидротермальную воду и палитру. Изменение idempotent, проверяется валидатором всех 13 native profiles.

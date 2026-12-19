@@ -58,6 +58,8 @@ FEATURE_FILES=(
   underground_catacombs.yml
   villages.yml
   water_bridges.yml
+  coastal_beacons.yml
+  grain_markets.yml
   charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
@@ -74,6 +76,8 @@ STRUCTURE_FILES=(
   fantasy_underground_catacombs.tesf
   fantasy_village.tesf
   fantasy_water_bridge.tesf
+  fantasy_coastal_beacon.tesf
+  fantasy_grain_market.tesf
   fantasy_charcoal_kiln.tesf
 )
 for file in "${FEATURE_FILES[@]}"; do
@@ -628,10 +632,10 @@ biome_targets = {
 
 feature_names = sorted(p.name for p in (source / "features/fantasy").glob("*.yml"))
 structure_names = sorted(p.name for p in (source / "structures/fantasy").glob("*.tesf"))
-if len(feature_names) != 14:
-    raise SystemExit(f"Expected fourteen fantasy feature definitions, found {len(feature_names)}")
-if len(structure_names) != 14:
-    raise SystemExit(f"Expected fourteen fantasy structure scripts, found {len(structure_names)}")
+if len(feature_names) != 16:
+    raise SystemExit(f"Expected sixteen fantasy feature definitions, found {len(feature_names)}")
+if len(structure_names) != 16:
+    raise SystemExit(f"Expected sixteen fantasy structure scripts, found {len(structure_names)}")
 pairs = [(source / "features/fantasy" / name, target / "features/fantasy" / name) for name in feature_names]
 pairs += [(source / "structures/fantasy" / name, target / "structures/fantasy" / name) for name in structure_names]
 pairs += [(source / "biomes" / name, target / destination) for name, destination in biome_targets.items()]
@@ -916,6 +920,10 @@ for path in sorted(land_root.rglob("*.yml")):
         continue
     add_feature_list(path, "landforms", worldwide_land_landforms)
     add_feature_list(path, "structures", worldwide_land_structures)
+    if re.search(r"(?m)^id: (SHALE_BEACH|SHRUB_BEACH|PALM_BEACH)$", text):
+        add_feature_list(path, "structures", ["FANTASY_COASTAL_BEACONS"])
+    if re.search(r"(?m)^id: (TEMPERATE_GRASSLAND|FANTASY_WHISPERING_PLAINS|OAK_SAVANNA)$", text):
+        add_feature_list(path, "structures", ["FANTASY_GRAIN_MARKETS"])
     worldwide_biome_count += 1
 if worldwide_biome_count < 100:
     raise SystemExit(f"Expected broad surface-land coverage, found only {worldwide_biome_count} biome files")

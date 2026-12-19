@@ -506,3 +506,5 @@ JDK25 напрямую скомпилировал изменённые клас�
 0.9.31. Реальный Chunk с тестовым LevelProvider прошёл freeze, stale ownership, защиту установленного льда, big-endian NBT через LevelDBChunkSerializer и оттаивание после чтения extraData. Config-only, Stage50 Python с прежним inventory и bounds, R16 inputs PASS.
 
 0.9.32. Config-only PASS для 21 маршрута и трёх пещерных связей. Fresh pinned inventory и Stage50 Python PASS. 236 корней, 123 статических и 113 с runtime guard. Каталог байт-в-байт совпал. 206 динамических выражений не разрешены статически.
+
+0.9.33. Два самостоятельных сооружения дополняют pinned ресурсы. Маяк на трёх побережьях и рынок на трёх равнинах. Stage50 Python проверяет маршруты, опоры, доступ и статические границы. Fresh inventory 238 roots, 125 static, 113 guarded. Config-only PASS. Новых runtime-доказательств нет.

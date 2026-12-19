@@ -47,6 +47,8 @@ required = {
     "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
     "fantasy_lake", "fantasy_ruined_watchtower", "fantasy_underground_crypt",
     "fantasy_underground_hall", "fantasy_underground_catacombs",
+    "fantasy_coastal_beacon",
+    "fantasy_grain_market",
     "fantasy_village", "fantasy_water_bridge",
 }
 missing = sorted(required - set(entries))

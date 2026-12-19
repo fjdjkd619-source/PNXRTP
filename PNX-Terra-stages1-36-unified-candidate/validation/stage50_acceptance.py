@@ -23,6 +23,8 @@ EXPECTED = {
     "FANTASY_VILLAGES": "fantasy_village",
     "FANTASY_ANCIENT_CITIES": "fantasy_ancient_city",
     "FANTASY_LAKES": "fantasy_lake",
+    "FANTASY_COASTAL_BEACONS": "fantasy_coastal_beacon",
+    "FANTASY_GRAIN_MARKETS": "fantasy_grain_market",
     "FANTASY_CHARCOAL_KILNS": "fantasy_charcoal_kiln",
 }
 EXPECTED_BIOMES = {
@@ -44,6 +46,8 @@ EXPECTED_FANTASY_BOUNDS = {
     "fantasy_ancient_city": (-32, 0, -32, 32, 15, 32),
     "fantasy_ancient_sanctuary": (-10, -3, -10, 10, 13, 10),
     "fantasy_castle_keep": (-16, 0, -16, 16, 14, 16),
+    "fantasy_coastal_beacon": (-4, 0, -3, 4, 13, 3),
+    "fantasy_grain_market": (-4, 0, -3, 4, 6, 3),
     "fantasy_charcoal_kiln": (-7, 0, -5, 6, 8, 5),
     "fantasy_crystal_cluster": (-7, -7, -7, 7, 7, 7),
     "fantasy_floating_island": (-17, -23, -17, 17, 9, 17),
@@ -67,6 +71,8 @@ EXPECTED_DISTRIBUTOR_LAYOUTS = {
     "FANTASY_ANCIENT_CITIES": (2048, 512),
     "FANTASY_ANCIENT_SANCTUARIES": (384, 64),
     "FANTASY_CASTLE_KEEPS": (640, 96),
+    "FANTASY_COASTAL_BEACONS": (608, 128),
+    "FANTASY_GRAIN_MARKETS": (704, 128),
     "FANTASY_CHARCOAL_KILNS": (768, 192),
     "FANTASY_CRYSTAL_CLUSTERS": (48, 20),
     "FANTASY_FLOATING_ISLANDS": (512, 64),
@@ -92,6 +98,8 @@ SURFACE_SUPPORT_FEATURES = {
     "FANTASY_ANCIENT_SANCTUARIES",
     "FANTASY_RUINED_WATCHTOWERS",
     "FANTASY_LAKES",
+    "FANTASY_COASTAL_BEACONS",
+    "FANTASY_GRAIN_MARKETS",
     "FANTASY_CHARCOAL_KILNS",
 }
 
@@ -200,6 +208,11 @@ def main() -> None:
     manifest_surface_scope = manifest.get("surface_feature_scope", {})
     require(set(manifest_surface_scope.get("feature_roots", [])) == set(worldwide_land_features),
             "manifest worldwide surface feature roots differ from the installed land-biome overlay")
+    regional_sites = {
+        "FANTASY_COASTAL_BEACONS": {"SHALE_BEACH", "SHRUB_BEACH", "PALM_BEACH"},
+        "FANTASY_GRAIN_MARKETS": {"TEMPERATE_GRASSLAND", "FANTASY_WHISPERING_PLAINS", "OAK_SAVANNA"},
+    }
+    installed_sites = {key: set() for key in regional_sites}
     worldwide_land_biome_count = 0
     for biome_path in sorted((config / "biomes" / "land").rglob("*.yml")):
         biome_text = biome_path.read_text(encoding="utf-8")
@@ -211,7 +224,13 @@ def main() -> None:
             stage_match = re.search(rf"(?ms)^  {stage}:\s*\n((?:(?!^  [A-Za-z0-9_-]+:).)*)", biome_text)
             require(stage_match is not None and re.search(rf"(?m)^    - {feature_id}\s*$", stage_match.group(1)) is not None,
                     f"{biome_path.relative_to(config)}: worldwide {stage} feature {feature_id} missing")
+        for root in regional_sites:
+            if root in biome_text:
+                profile = yaml.safe_load(biome_text)
+                require(profile["features"]["structures"].count(root) == 1, f"{root}: duplicate or misplaced route")
+                installed_sites[root].add(profile["id"])
         worldwide_land_biome_count += 1
+    require(installed_sites == regional_sites, f"Unexpected regional sites {installed_sites}")
     require(worldwide_land_biome_count >= 100,
             f"worldwide medieval feature wiring covers only {worldwide_land_biome_count} land biomes")
     for biome_id, relative_path in EXPECTED_BIOMES.items():
@@ -629,6 +648,18 @@ def main() -> None:
         final_block_by_coordinate = {
             coordinate: writes[-1] for coordinate, writes in writes_by_coordinate.items()
         }
+        if structure_id == "fantasy_coastal_beacon":
+            require(all(final_block_by_coordinate.get((-1, y, 0)) == "minecraft:ladder[waterlogged=false,facing=east]"
+                        and final_block_by_coordinate.get((-2, y, 0)) in {"minecraft:stone_bricks", "minecraft:bricks"}
+                        for y in range(1, 11)), "Beacon ladder or backing missing")
+            require(all(final_block_by_coordinate.get((x, y, 0)) == "minecraft:air"
+                        for x in range(3) for y in (1, 2)) and final_block_by_coordinate.get((0, 12, 0)) == "minecraft:glowstone",
+                    "Beacon entrance or light missing")
+        if structure_id == "fantasy_grain_market":
+            require(all(final_block_by_coordinate.get((x, y, z)) == "minecraft:air"
+                        for x in range(-4, 5) for z in range(-1, 2) for y in (1, 2, 3)), "Market aisle blocked")
+            require(all(final_block_by_coordinate.get((x, y, z)) == "minecraft:oak_log"
+                        for x in (-3, 0, 3) for z in (-2, 2) for y in range(1, 5)), "Missing market roof supports")
         literal_bounds = (
             min(point[0] for point in coordinates),
             min(point[1] for point in coordinates),
@@ -1098,9 +1129,9 @@ def main() -> None:
     fantasy_installer_text = fantasy_installer.read_text(encoding="utf-8")
     require("from hashlib import sha256" in fantasy_installer_text
             and "byte-identical installation" in fantasy_installer_text
-            and "len(feature_names) != 14" in fantasy_installer_text
-            and "len(structure_names) != 14" in fantasy_installer_text,
-            "fantasy installer must verify all fourteen feature and structure assets by SHA-256")
+            and "len(feature_names) != 16" in fantasy_installer_text
+            and "len(structure_names) != 16" in fantasy_installer_text,
+            "fantasy installer must verify all sixteen feature and structure assets by SHA-256")
     bounds_generator = candidate / "tools" / "generate_bounds_profiles.py"
     require(bounds_generator.is_file(), "Origen bounds generator is missing")
     bounds_generator_text = bounds_generator.read_text(encoding="utf-8")
@@ -1142,7 +1173,7 @@ def main() -> None:
         "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
         "fantasy_lake", "fantasy_ruined_watchtower", "fantasy_underground_crypt",
         "fantasy_underground_hall", "fantasy_underground_catacombs",
-        "fantasy_village", "fantasy_water_bridge", "fantasy_charcoal_kiln",
+        "fantasy_village", "fantasy_coastal_beacon", "fantasy_grain_market", "fantasy_water_bridge", "fantasy_charcoal_kiln",
     ):
         require(required_root in bounds_generator_text,
                 f"Origen bounds generator static-root gate is missing {required_root}")
