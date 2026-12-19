@@ -474,3 +474,9 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 - Удалён небезопасный фильтр из generated `maxHorizontalReach()` и обновлено описание fail-closed profiles; added regression test `test_generated_dependency_horizon_includes_runtime_bounded_profiles`.
 - На свежем disposable pinned ConfigPack получена inventory: 236 roots, 123 static + 113 runtime-bounded; в regenerated catalog теперь включён недостающий профиль `fantasy_charcoal_kiln`. `Stage50 content/bounds acceptance` PASS; сгенерированный Java catalog собран JDK25 с `-Xlint:all -Werror`; runtime probe подтвердил `maxHorizontalReach=256`; `Stage15AdapterGuardContractTest` PASS; bounds analyzer suite 27/27 PASS.
 - Сервер/WAL tests не запускались. Изменения сохранены коммитом `cf342c9` и опубликованы в активную ветку; patch parity/full Adapter build и реальный runtime остаются открытыми.
+
+### Adapter overlay compile after scheduler/catalog fixes — 2026-12-19
+
+- Синхронизированы scheduler и Origen catalog из active candidate в pinned Adapter checkout по штатному overlay contract; source parity проверен `cmp`.
+- Попытка полного `testClasses shadowJar --offline` заблокирована до конфигурации проекта: pinned Gradle wrapper 8.13 отсутствует в cache и wrapper download получил `ConnectException: Connection refused`. Wrapper/Gradle versions не менялись и новый Gradle не устанавливался.
+- Обходной source compile точных Adapter copies на JDK25, `--release 25 -Xlint:all -Werror`, против собранных Adapter classes и pinned Core JAR прошёл. Это не заменяет Gradle Adapter build/tests.
