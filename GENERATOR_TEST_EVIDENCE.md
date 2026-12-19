@@ -466,3 +466,11 @@ State125 evidence `/tmp/PNXRTP-continuation/state125-rPmtGa/baseline`, world `/t
 - Removed clay-dependent `LUSH_CAVE_WATER_POOLS` from `FANTASY_CRYSTAL_CAVES` after confirming its `ANCIENT_CAVES` palette contains no clay. Installer removes the legacy route on migrated pack copies; validator confirms pools stay in Moss Grotto, whose `LUSH_CAVES` palette provides clay and moss. Repeated installer application and config-only smoke passed.
 
 - Pinned PNX Core registry probe showed `minecraft:snowy_plains` and `minecraft:snowy_beach` both expose temperature/downfall 0.5/0.5. Native Terra parents are polar; installed ConfigPack now maps Snowy Plains to `minecraft:snowy_slopes` (-0.3/0.9) and Frozen Archipelago to `minecraft:frozen_river` (0.0/0.5). The overlay validator and smoke reject drift. Config-only checks pass at manifest `0.9.29`; this is registry/config evidence, not a Bedrock client observation.
+
+
+### Dependency fan-out static audit — after bounds catalog fix
+
+- Reused the compiled pinned bounds catalog: 235 profiles, 122 static and 113 runtime-bounded. Static subset maximum horizontal write reach is 46 blocks (49 anchors for one target); admitted maximum remains 256 blocks (1,089 anchors). Ratio: 22.22× geometric candidates for one target.
+- Source inspection: `requestedAnchors` plus `sessions` deduplicate normal overlapping submissions; rejected/failed requests can be retried. Every target still keeps its own barrier membership and reverse-index edges. No queue, memory, generation-throughput, or finalization-latency measurements are available.
+- Exact biome/profile selection needs resolved inherited biome-feature-root mapping and proof covering every possible origin within each source chunk. Reducing reach without that proof would risk missed structures.
+- Runtime benchmark not run because the previously established physical WAL reservation gate is unchanged. No attempts to bypass it or repeat disk diagnostics were made.

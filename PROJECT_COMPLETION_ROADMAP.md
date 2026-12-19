@@ -292,3 +292,10 @@ The old stage reports, dossers, validation outputs, scripts, patch files and run
 - Config audit removed a clay-dependent lush water-pool feature from the clay-free ancient cave palette and retained it only in Moss Grotto, whose palette provides clay/moss. Runtime cave generation remains unverified.
 
 - Corrected the PNX Bedrock climate delegates for two polar profiles whose named vanilla IDs were actually registered as warm (0.5/0.5). Pinned registry values and config-level route checks are documented; visual snow/precipitation still needs a live Bedrock check.
+
+
+### Scheduler fan-out для безопасного ±256 reach
+
+- Для pinned catalog 235 admitted profiles, среди них 113 runtime-bounded: static maximum 46 blocks/49 anchors, полный reach 256 blocks/1,089 anchors на target (22.22× геометрических кандидатов). Это статический расчёт, не измерение runtime performance.
+- Shared requester set и active anchor sessions предотвращают обычные повторные enqueue для overlapping targets; per-target barrier membership остаётся. Queue size, peak memory и finalization latency не измерены из-за прежнего физического WAL disk-reserve gate.
+- Уменьшать reach нельзя. Профильный точный отбор требует доказанного mapping resolved biomes → inherited features → nested roots и полного покрытия возможных biome origins в source chunk. Runtime performance gates открыты.

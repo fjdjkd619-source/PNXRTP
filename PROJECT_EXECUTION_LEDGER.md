@@ -446,3 +446,11 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 
 - Read the pinned PNX 3.0.6 biome registry with JDK 25. It reports `snowy_plains` and `snowy_beach` at 0.5/0.5, conflicting with the native Terra polar parent values (-0.25/0.3 and 0.05/0.3). The idempotent ConfigPack migration now maps `SNOWY_PLAINS` to `snowy_slopes` (-0.3/0.9) and `FROZEN_ARCHIPELAGO` to `frozen_river` (0.0/0.5), the available cold delegates nearest to those intended profiles. Upstream source remains untouched.
 - Validator, runtime-smoke preflight and Stage50 now enforce both mappings; config-only integration passes on manifest `0.9.29`. This does not confirm client snow display or world appearance.
+
+
+### Статический аудит цены полного bounds envelope
+
+- На compiled pinned catalog подсчитаны 235 admitted profiles: 122 static, 113 runtime-bounded. Максимум static subset — 46 блоков; это 49 expected anchors. Runtime-bounded envelope ±256 даёт 1,089 anchors/target, отношение геометрических кандидатов 22.22×.
+- Пересекающиеся target barriers используют общий `requestedAnchors` и активные `sessions`, поэтому обычный overlap не должен вызывать повторный enqueue одного source anchor; requester rejection и завершившиеся/ошибочные сессии освобождают retry lease. Это вывод из кода, не runtime telemetry. Каждый target всё равно создаёт собственный barrier/reverse-index membership; объём очереди, heap и задержки финализации не измерены.
+- Точный профильный отбор требует доказанного mapping biome → inherited feature roots → nested bounds и покрытия всех возможных origin positions source chunk; текущий scheduler получает лишь global reach. Сокращать радиус без такого proof небезопасно.
+- Runtime benchmark не повторялся: физическое WAL disk-reserve ограничение не изменилось. Runtime-стоимость fan-out, повторная обработка после ошибок и target-server latency остаются непроверенными.

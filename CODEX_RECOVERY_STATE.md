@@ -324,3 +324,19 @@ Worker-origin GenerationDemand handoff in ChunkGenerationManager now queues to L
 - Manifest `0.9.28` follow-up: removed `LUSH_CAVE_WATER_POOLS` from Crystal Caves because its ancient-cave palette has no clay; it remains in clay/moss-bearing Moss Grotto. Migration removes the old route idempotently; config-only checks pass.
 
 - Manifest `0.9.29`: PNX registry inspection found the named `snowy_plains`/`snowy_beach` delegates are 0.5/0.5. The disposable migration remaps the two polar profiles to measured cold delegates (`snowy_slopes`, `frozen_river`); config smoke checks enforce this. Bedrock rendering remains unverified.
+
+
+### Аудит fan-out после полного bounds reach
+
+Для текущего pinned catalog (235 admitted profiles: 122 static, 113 runtime-bounded)
+computed static-only reach был 46 блоков/49 source anchors; полный безопасный
+runtime-bounded reach 256 блоков даёт 1,089 anchors на target, то есть 22.22× больше
+геометрических кандидатов для одного target. Это не измерение времени/памяти. Scheduler
+глобально дедуплицирует submissions через `requestedAnchors` и активные sessions; rejected/
+failed anchors намеренно доступны для retry. Однако каждый target сохраняет отдельные
+expected/completed sets и reverse-index memberships, а регистрация может инициировать до
+1,089 unique source requests. Поэтому очередь, barrier heap и latency на целевом сервере
+остаются неизвестны. Точный профильный выбор требует доказанного mapping inherited
+biome → feature → nested root bounds и полного покрытия возможных origin positions; текущий
+API принимает лишь global reach. Ранее установленный disk admission gate не менялся, runtime
+тесты не повторялись.
