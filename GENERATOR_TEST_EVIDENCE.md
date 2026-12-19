@@ -1,5 +1,13 @@
 # PNXRTP — доказательства проверок генератора
 
+## Pinned Core/Adapter build и все 13 native biome routes — 2026-12-19
+
+- Полный тест pinned PowerNukkitX Core под Temurin JDK 25: Gradle 9.9.3 `test`, BUILD SUCCESSFUL, 1,442 tests / 272 suites / 0 failures / 0 errors / 0 skipped. Сборка `shadowJar` успешна; 97,653,299 bytes, SHA-256 `90e000aa78674f63983ea092765940c1afd6374faa7c25bbc0ae0c189bd4ab4e`, Java class major 69.
+- Pinned adapter `testClasses shadowJar`: BUILD SUCCESSFUL; 13 main-based adapter tests PASS. JAR SHA-256 `046874f2234b14b46c23dd99390bb8cd97f390d96390ef08b1a83e629f66b220`.
+- Расширенный `test_native_biome_routes.py` проверил 13 профилей — климатические bucket’ы, островные `ARCHIPELAGO`/`FROZEN_ARCHIPELAGO` и редкий spot выбор `ALIEN_MARSH`/`YELLOWSTONE`. Валидируются единичность маршрута, concrete YAML/color, inheritance closure, nested feature resolution, специфичные ecology/terrain/palette и неповторяющиеся signatures. Полный список PASS и `run-runtime-smoke.sh --validate-config-only` завершился `profiles=13`, `features=14`, `structures=14`.
+- `validate-project-inputs.py`: PASS (`yaml=67 json=55 python=15 toml=1 xml=286 runner_patch_refs=40 manifest=0.9.22`); seasonal wiring integration contract: 7/7 PASS при корректном candidate path.
+- Это pinned компонентная сборка и конфигурационная проверка, не live Terra terrain, not frequency sampling or target server acceptance. Runtime placement/save/restart, full ≥60/≥150 R16, Bedrock QA и Nexuz 4 GiB/CPU200% остаются открытыми.
+
 ## Новое доказательство — четыре native biome route profiles (2026-12-19)
 
 - Installer batch `MARSH`, `SWAMP`, `GALLERY_FOREST`, `RED_DRY_PALM_FOREST` использует pinned ConfigPack definitions. На disposable ConfigPack copy: два последовательных применения успешно; hashes climate-distribution и выбранных source definitions стабильны между прогонами. Проверены точный climate bucket, ID/color, distinctive terrain/features и для red-palm — наследуемый `DRY_PALM_FOREST` tree/butte profile.

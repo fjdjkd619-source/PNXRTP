@@ -1,5 +1,11 @@
 # Указатель и уточнение текущего статуса — 2026-12-18
 
+### Проверка pinned Core и покрытия native маршрутов — 2026-12-19
+
+- Полный Core suite на pinned PNX / JDK25: 1,442 теста, 272 suite, ноль failures/errors/skips; `shadowJar` собран. Adapter `testClasses shadowJar` и 13 adapter main-tests прошли.
+- Все 13 дополнительно подключённых native ConfigPack profiles теперь проходят общий валидатор с проверкой route kind/bucket (включая острова и rare spots), полного inheritance closure, nested features, требуемых palette/ecology markers и уникальности подписи. Config-only smoke и input validation проходят.
+- Подтверждено качество конфигурационных маршрутов, не их визуальное появление, частотность или независимость в игровом мире. Следующие обязательные content gates: сезонное воздействие на окружающую среду, содержательный каталог ≥60 независимых биомов/≥150 структур, многосидовый runtime sampling, cross-chunk/save/restart и target resource acceptance. Реальный runtime не запускался из-за сохранения неизменного disk reserve. **NOT COMPLETE / NOT ACCEPTED.**
+
 ### Очередная content group — 2026-12-19
 
 - Подключены через installer четыре native профиля из pinned ConfigPack: `MARSH`, `SWAMP`, `GALLERY_FOREST`, `RED_DRY_PALM_FOREST`; каждое направление сохраняет отличающийся terrain/ecology stack и наследование. Конфигурационная проверка на disposable копии проходит, включая повторное применение.

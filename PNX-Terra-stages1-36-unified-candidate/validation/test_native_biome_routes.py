@@ -10,15 +10,37 @@ import yaml
 
 
 ROUTES = {
-    "MARSH": ("temperate-warm-flat", "biomes/land/maritime/wet/marsh.yml", "EQ_WARPED_WETLANDS",
-              ("SMALL_DRIPLEAF", "BIG_DRIPLEAF"), ("GRASS_MARSH",)),
-    "SWAMP": ("temperate-warm-flat", "biomes/land/maritime/wet/swamp.yml", "EQ_SWAMP",
-              ("LILY_PADS", "DENSE_SWAMP_TREES"), ("GRASS_MUDDY",)),
-    "GALLERY_FOREST": ("tropical-rainforest-flat", "biomes/land/maritime/wet/gallery_forest.yml",
-                       "EQ_WARPED_WETLANDS", ("DENSE_PALM_TREES", "SUBTROPICAL_BUSHES"), ("GRASS_MARSH",)),
-    "RED_DRY_PALM_FOREST": (
-        "temperate-hot-dry-flat", "biomes/land/dry/warm_semi_arid/plain/red/red_dry_palm_forest.yml",
-        "DRY_PALM_FOREST", ("DENSE_PALM_TREES", "DEAD_TREES_SPARSE"), ("RED_SANDY_GRASS", "RED_SAND_SLANT")),
+    # route kind, bucket, source, defining parents, defining features, palettes
+    "OAK_SAVANNA": ("climate", "temperate-hot-flat", "biomes/land/temperate/oceanic/plain/oak_savanna.yml",
+                    ("ENVIRONMENT_LAND_TEMPERATE_OCEANIC",), ("DRY_GRASS", "PUMPKIN_PATCHES"), ("GRASS_VARIATION",)),
+    "SNOWY_PLAINS": ("climate", "tundra-flat", "biomes/land/polar/tundra/plain/snowy_plains.yml",
+                     ("ENVIRONMENT_LAND_POLAR_TUNDRA",), ("SNOW_LAYERS", "BLEND_SNOW"), ("SNOW",)),
+    "ALIEN_MARSH": ("spot", "spot", "biomes/land/continental/humid_continental/plain/alien_marsh.yml",
+                    ("ENVIRONMENT_LAND_CONTINENTAL_HUMID", "EQ_CELL_MARSH"), ("OVERHANG_STONE_COLUMNS",), ("GRASS", "MUD")),
+    "ARCHIPELAGO": ("island", "default-to", "biomes/land/maritime/wet/archipelago.yml",
+                    ("ENVIRONMENT_LAND_MARITIME_WET", "EQ_ERODED_COAST"), ("KELP", "SEAGRASS"), ("MUDDY_BEACH", "SAND")),
+    "FROZEN_ARCHIPELAGO": ("island", "polar-island", "biomes/land/maritime/frozen/frozen_archipelago.yml",
+                           ("ENVIRONMENT_LAND_MARITIME_FROZEN", "EQ_ERODED_COAST"), ("ICE_COASTLINE", "SNOW_LAYERS"), ("SNOW",)),
+    "MARSH": ("climate", "temperate-warm-flat", "biomes/land/maritime/wet/marsh.yml",
+              ("ENVIRONMENT_LAND_MARITIME_WET", "EQ_WARPED_WETLANDS"), ("SMALL_DRIPLEAF", "BIG_DRIPLEAF"), ("GRASS_MARSH",)),
+    "SWAMP": ("climate", "temperate-warm-flat", "biomes/land/maritime/wet/swamp.yml",
+              ("ENVIRONMENT_LAND_MARITIME_WET", "EQ_SWAMP"), ("LILY_PADS", "DENSE_SWAMP_TREES"), ("GRASS_MUDDY",)),
+    "GALLERY_FOREST": ("climate", "tropical-rainforest-flat", "biomes/land/maritime/wet/gallery_forest.yml",
+                       ("ENVIRONMENT_LAND_MARITIME_WET", "EQ_WARPED_WETLANDS"), ("DENSE_PALM_TREES", "SUBTROPICAL_BUSHES"), ("GRASS_MARSH",)),
+    "RED_DRY_PALM_FOREST": ("climate", "temperate-hot-dry-flat", "biomes/land/dry/warm_semi_arid/plain/red/red_dry_palm_forest.yml",
+                            ("DRY_PALM_FOREST", "ENVIRONMENT_LAND_DRY_WARM_SEMI_ARID", "EQ_BUTTES"),
+                            ("DENSE_PALM_TREES", "DEAD_TREES_SPARSE"), ("RED_SANDY_GRASS", "RED_SAND_SLANT")),
+    "TRAVERTINE_TERRACES": ("climate", "temperate-warm-highlands", "biomes/land/unique/travertine_terraces.yml",
+                            ("ENVIRONMENT_LAND_TEMPERATE_OCEANIC", "EQ_TRAVERTINE_TERRACES"),
+                            ("TRAVERTINE_WATER", "TRAVERTINE_WATERFALLS"), ()),
+    "FROZEN_MARSH": ("climate", "polar-coast-flat", "biomes/land/maritime/frozen/frozen_marsh.yml",
+                     ("ENVIRONMENT_LAND_MARITIME_FROZEN", "EQ_WARPED_WETLANDS"), ("ICE_COASTLINE", "SNOW_LAYERS", "BLEND_SNOW"), ("GRASS",)),
+    "MANGROVE_SWAMP": ("climate", "tropical-rainforest-flat", "biomes/land/maritime/wet/mangrove_swamp.yml",
+                       ("ENVIRONMENT_LAND_MARITIME_WET", "EQ_MANGROVE_SWAMP"), ("MANGROVE_SEAGRASS", "MANGROVE_TREES"), ("MUD", "MUDDY_GRASS")),
+    "YELLOWSTONE": ("spot", "spot", "biomes/land/continental/humid_continental/plain/yellowstone.yml",
+                    ("ENVIRONMENT_LAND_CONTINENTAL_HUMID", "EQ_MULTI_TERRACED_LAND"),
+                    ("SPARSE_OAK_TREES", "SPARSE_FALLEN_OAK_TREES"),
+                    ("CALCITE", "YELLOWSTONE", "YELLOWSTONE_BASALT", "YELLOWSTONE_RED_SAND", "YELLOWSTONE_WATER")),
 }
 
 
@@ -74,6 +96,14 @@ def palette_references(node) -> set[str]:
     return found
 
 
+def choices_with_id(node, biome_id: str) -> int:
+    if isinstance(node, dict):
+        return int(biome_id in node) + sum(choices_with_id(value, biome_id) for key, value in node.items() if key != biome_id)
+    if isinstance(node, list):
+        return sum(choices_with_id(value, biome_id) for value in node)
+    return 0
+
+
 def resolve_biome(key: str, definitions: dict, active: tuple[str, ...] = ()) -> list[tuple[Path, dict]]:
     lowered = key.lower()
     if lowered in active:
@@ -98,17 +128,29 @@ def validate(config: Path) -> None:
     colors = yaml.safe_load((biome_root / "colors.yml").read_text(encoding="utf-8"))
     terrain_signatures = set()
 
-    for biome_id, (bucket, relative, terrain, required_features, required_palettes) in ROUTES.items():
+    for biome_id, (route_kind, bucket, relative, required_parents, required_features, required_palettes) in ROUTES.items():
         path = config / relative
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
         if data.get("id") != biome_id or data.get("type") != "BIOME":
             raise ValueError(f"{biome_id}: source is not the expected concrete biome definition")
-        choices = sequence(climate.get(bucket))
-        route_ids = [str(key) for choice in choices for key in choice] if all(
-            isinstance(choice, dict) for choice in choices
-        ) else [str(choice) for choice in choices if isinstance(choice, str)]
-        if route_ids.count(biome_id) != 1:
-            raise ValueError(f"{biome_id}: expected exactly one route in {bucket}, found {route_ids.count(biome_id)}")
+        if route_kind == "climate":
+            distribution = climate
+            route_count = choices_with_id(distribution.get(bucket, []), biome_id)
+        elif route_kind == "spot":
+            distribution = yaml.safe_load((config / "biome-distribution/stages/add_spots.yml").read_text(encoding="utf-8"))
+            matches = [stage for stage in distribution["stages"] if stage.get("type") == "REPLACE" and stage.get("from") == bucket]
+            if len(matches) != 1:
+                raise ValueError(f"{biome_id}: expected exactly one {bucket} replacement stage, found {len(matches)}")
+            route_count = choices_with_id(matches[0].get("to", []), biome_id)
+        elif route_kind == "island":
+            distribution = yaml.safe_load((config / "biome-distribution/stages/add_islands.yml").read_text(encoding="utf-8"))
+            root = distribution["stages"][0]
+            choices = root.get("default-to", []) if bucket == "default-to" else root.get("to", {}).get(bucket, [])
+            route_count = choices_with_id(choices, biome_id)
+        else:
+            raise ValueError(f"{biome_id}: unsupported route kind {route_kind}")
+        if route_count != 1:
+            raise ValueError(f"{biome_id}: expected exactly one {route_kind}/{bucket} route, found {route_count}")
 
         color_ref = data.get("color")
         if not isinstance(color_ref, str) or not color_ref.startswith("$biomes/colors.yml:"):
@@ -119,8 +161,9 @@ def validate(config: Path) -> None:
 
         closure = resolve_biome(biome_id, biome_defs)
         inherited = [parent for _, definition in closure for parent in sequence(definition.get("extends"))]
-        if terrain not in inherited and terrain not in sequence(data.get("extends")):
-            raise ValueError(f"{biome_id}: expected terrain/climate parent {terrain} is absent")
+        for parent in required_parents:
+            if parent not in inherited and parent not in sequence(data.get("extends")):
+                raise ValueError(f"{biome_id}: expected terrain/climate parent {parent} is absent")
         feature_refs = {ref for _, definition in closure for ref in named_references(definition, "features")}
         pending = list(feature_refs)
         while pending:
@@ -137,11 +180,11 @@ def validate(config: Path) -> None:
         missing_palettes = sorted(ref for ref in required_palettes if ref.lower() not in palette_defs)
         if missing_palettes or not set(required_palettes).issubset(palette_keys):
             raise ValueError(f"{biome_id}: missing referenced palette definitions/usage: {missing_palettes or sorted(set(required_palettes) - palette_keys)}")
-        signature = (terrain, tuple(sorted(feature_refs)))
+        signature = (tuple(sorted(required_parents)), tuple(sorted(feature_refs)))
         if signature in terrain_signatures:
             raise ValueError(f"{biome_id}: route duplicates another selected ecosystem signature")
         terrain_signatures.add(signature)
-        print(f"{biome_id}: route={bucket} inheritance={len(closure)} feature_refs={len(feature_refs)} PASS")
+        print(f"{biome_id}: route={route_kind}/{bucket} inheritance={len(closure)} feature_refs={len(feature_refs)} PASS")
 
 
 def main() -> int:
