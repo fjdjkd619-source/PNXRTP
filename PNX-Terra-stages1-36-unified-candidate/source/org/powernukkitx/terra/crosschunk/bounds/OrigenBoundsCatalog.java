@@ -312,11 +312,10 @@ public final class OrigenBoundsCatalog {
     }
 
     public static int maxHorizontalReach() {
-        // Runtime-bounded fallbacks are rejected by PNXServerWorld before a placement
-        // transaction is opened. They therefore cannot contribute cross-chunk writes
-        // and must not expand every target's dependency barrier.
+        // Every catalog profile is admitted by PNXServerWorld, including finite
+        // runtime-bounded profiles. The general BOUNDED_FALLBACK sentinel is not in
+        // PROFILES and is rejected before a transaction, so only admitted roots count.
         return PROFILES.values().stream()
-                .filter(p -> !p.evidence().contains("RUNTIME_BOUNDED_FALLBACK"))
                 .mapToInt(p -> Math.max(
                 Math.max(Math.abs(p.writeBounds().minX()), Math.abs(p.writeBounds().maxX())),
                 Math.max(Math.abs(p.writeBounds().minZ()), Math.abs(p.writeBounds().maxZ()))))

@@ -1,5 +1,12 @@
 # PNXRTP — журнал исполнения и восстановленная хронология
 
+### Полнота dependency horizon для finite runtime-bounded roots
+
+- Аудит подтвердил дефект реализации: `PNXServerWorld.beginPlacement()` принимал профили из ConfigPack catalog с конечным `RUNTIME_BOUNDED_FALLBACK` envelope, а `OrigenBoundsCatalog.maxHorizontalReach()` исключал их. Поэтому target barrier мог не включить source anchors, чьи размещения были разрешены guard’ом.
+- Исправление включает в reach все catalog profiles; общий bounded fallback sentinel остаётся вне map и fail-closed до открытия транзакции. Самый широкий включённый профиль имеет ±256 блоков; `CrossChunkDependencyScheduler.expectedAnchors(target,256,256)` даёт 33×33 = 1,089 anchors, ниже действующего лимита 8,192.
+- Regression `Stage15AdapterGuardContractTest` прошёл, включая сравнение reach со всеми профилями и геометрию anchors. Цепочка supplemental patch теперь синтаксически разбирается `git apply --numstat`. Общий Java25 core runner был запущен с pinned Core classpath: первые `Stage15AdapterGuardContractTest` и `SeasonalClimateModelTest` PASS, затем `Stage16JournalTest` завершился ожидаемым физическим WAL reservation отказом; это не failure исправленного теста и не доказательство runtime.
+- Изменены каталог bounds, Stage15 contract, supplemental patch и документы требований/валидации/восстановления. Остались runtime-проверка scheduler completion и нагрузочный fan-out на целевой конфигурации; физический disk-reserve blocker не обходился.
+
 ### Пакетное подключение четырёх native ConfigPack биомов — 2026-12-19
 
 - В pinned ConfigPack `445848bc9f9f28fab1d760f01f9a552d93944681` восстановлены и подключены в совместимые климатические bucket’ы существующие профили `MARSH`, `SWAMP`, `GALLERY_FOREST`, `RED_DRY_PALM_FOREST`; исходные upstream определения не копировались и не менялись. MARSH/SWAMP добавлены в temperate warm lowlands, Gallery Forest — tropical rainforest lowlands, Red Dry Palm Forest — hot dry temperate flats.

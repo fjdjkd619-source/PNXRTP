@@ -1,7 +1,7 @@
 diff --git a/src/main/java/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java b/src/main/java/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java
 --- a/src/main/java/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java
 +++ b/src/main/java/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java
-@@ -24,20 +24,56 @@
+@@ -24,20 +24,55 @@
                      java.util.List.of("mangrove_leaves_clump", "propagule", "place_vines", "is_leaf", "spore_blossom", "bee_nest"),
                      "mangrove_tree_procedural.tesf: root path length<=30 gives |x|,|z|<=30; branch/leaf/vine closures fit inside that horizontal envelope; y lower bound conservatively -30, top branch/leaf closure envelope <=28; root neighbor reads add one block; bee_nest spawns three entities"));
  
@@ -48,18 +48,17 @@ diff --git a/src/main/java/org/powernukkitx/terra/crosschunk/bounds/OrigenBounds
      public static Map<String, ScriptBoundsProfile> allVerified() { return PROFILES; }
  
 -    /** Maximum horizontal write reach across profiles currently accepted by the fail-closed adapter. */
-+    /** Maximum horizontal write/read reach used to prefetch all possible source anchors. */
++    /** Maximum horizontal write reach across every catalog profile admitted by the placement guard. */
      public static int maxHorizontalReach() {
 -        return PROFILES.values().stream().filter(profile -> profile.maxEntitySpawns() == 0).mapToInt(profile -> Math.max(
 -                Math.max(Math.abs(profile.writeBounds().minX()), Math.abs(profile.writeBounds().maxX())),
 -                Math.max(Math.abs(profile.writeBounds().minZ()), Math.abs(profile.writeBounds().maxZ()))
 -        )).max().orElse(0);
-+        return Math.max(FALLBACK_HORIZONTAL_REACH, PROFILES.values().stream()
-+                .filter(profile -> profile.maxEntitySpawns() == 0)
++        return PROFILES.values().stream()
 +                .mapToInt(profile -> Math.max(
 +                        Math.max(Math.abs(profile.writeBounds().minX()), Math.abs(profile.writeBounds().maxX())),
 +                        Math.max(Math.abs(profile.writeBounds().minZ()), Math.abs(profile.writeBounds().maxZ()))))
-+                .max().orElse(0));
++                .max().orElse(0);
      }
  
      /** Unknown scripts remain unbounded and must not be scheduled for finalization. */

@@ -914,8 +914,22 @@
 +                "runtime fallback has finite operation budgets and disables entity spawning");
 +        check(fallback.allowsNestedStructure("dynamic_nested_structure"),
 +                "nested scripts share the same bounded root guard");
-+        check(OrigenBoundsCatalog.maxHorizontalReach() >= 32,
-+                "scheduler prefetch horizon covers the fallback envelope");
++        int admittedReach = OrigenBoundsCatalog.allProfiles().values().stream()
++                .mapToInt(profile -> Math.max(
++                        Math.max(Math.abs(profile.writeBounds().minX()), Math.abs(profile.writeBounds().maxX())),
++                        Math.max(Math.abs(profile.writeBounds().minZ()), Math.abs(profile.writeBounds().maxZ()))))
++                .max().orElse(0);
++        check(OrigenBoundsCatalog.maxHorizontalReach() == admittedReach,
++                "dependency barrier covers every admitted catalog profile");
++        if (OrigenBoundsCatalog.allProfiles().values().stream()
++                .anyMatch(profile -> profile.evidence().contains("RUNTIME_BOUNDED_FALLBACK"))) {
++            check(OrigenBoundsCatalog.maxHorizontalReach() >= 256,
++                    "dependency barrier includes the admitted 256-block runtime-bounded envelope");
++            check(org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler
++                            .expectedAnchors(new org.powernukkitx.terra.crosschunk.journal.ChunkPos(0, 0), 256, 256)
++                            .size() == 1089,
++                    "256-block envelope includes every source anchor that can overlap a target");
++        }
 +
 +        PlacementRuntimeGuard guard = new PlacementRuntimeGuard(fallback, 0, 64, 0, Bounds3i.QuarterTurn.NONE);
 +        guard.beforeWrite(32, 64, -32);

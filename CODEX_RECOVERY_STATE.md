@@ -36,6 +36,19 @@
 Старые branch/HEAD/workdir/dirty сведения ниже — исторические checkpoints.
 Текущий фактический commit всегда проверять через Git, не подставлять старый HEAD.
 
+### Продолжение: полный scheduler reach для runtime-bounded корней
+
+В активной ветке исправлено расхождение между admission и dependency horizon:
+`PNXServerWorld.beginPlacement()` разрешает catalog finite runtime-bounded profiles,
+поэтому `OrigenBoundsCatalog.maxHorizontalReach()` теперь включает все catalog roots.
+Общий fallback sentinel не хранится в catalog и отклоняется до транзакции.
+`Stage15AdapterGuardContractTest` проверяет вычисленный максимум против всех профилей и
+проверяет 1,089 anchors для envelope ±256. Этот source-level regression PASS.
+Полный `run-core-tests.sh` остановился позже на существующем физическом WAL-reserve gate
+в `Stage16JournalTest`; тесты до этого шага (`Stage15AdapterGuardContractTest`, seasonal
+model) прошли. Runtime generation/dependency/restart проверки по-прежнему заблокированы
+ранее установленным дисковым резервом; требований резерва не меняли.
+
 Вход: [PROJECT_MASTER.md](PROJECT_MASTER.md); [ТЗ](GENERATOR_REQUIREMENTS.md),
 [архитектура](GENERATOR_ARCHITECTURE.md), [техническая история](GENERATOR_TECHNICAL_HISTORY.md),
 [методика](GENERATOR_VALIDATION.md), [результаты](GENERATOR_TEST_EVIDENCE.md).

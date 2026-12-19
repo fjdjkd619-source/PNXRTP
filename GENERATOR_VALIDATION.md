@@ -186,7 +186,7 @@ Bounds expression analyzer обязан fail-closed при loop-dependent coordi
 - Watchtower:18 supported rungs `(-4,y,1),y1..18`, backing west wall `(-5,y,1)`, stone bricksY1..17/wallY18; проход через landingsY5/11/17, прежние32 unsupported central ladders запрещены. Исторический `facing_direction=5` позже superseded R16 state `minecraft:ladder[waterlogged=false,facing=east]`; актуальный resolver/pack проверять на exact pin.
 - Watchtower east entrance X5,Z0..1,Y1..2 четыреair, sillY0 дваstone-brick; clear passage Z1,X-3..4,Y1..2. Counts/AABB прежние; climb/terrain suitability проверяются runtime.
 
-Требуется отдельно проверить dependency horizon: текущий `OrigenBoundsCatalog.maxHorizontalReach()` фильтрует runtime-bounded profiles, тогда как `PNXServerWorld.beginPlacement` допускает их (отвергает sentinel). Sound coverage всех source anchors для таких finite profiles runtime не доказана; наличие guard не заменяет полноту межчанковой dependency barrier.
+Dependency horizon source-level исправлен: reach выводится из всех admitted profiles, включая finite runtime-bounded roots; общий fallback sentinel не входит в catalog и отвергается до транзакции. Stage15 contract сверяет вычисленный максимум по полному catalog и подтверждает, что 256-block reach даёт 1,089 expected anchors. Source-level контракт PASS; runtime sampling всех source anchors, scheduler completion на загруженных/незагруженных чанках и производительность на целевом сервере остаются открытыми.
 
 Редкая структура не считается проверенной по маленькому spawn smoke. Нужны deterministic fixture placements по каждой семье, seed/region sampling, rotations, соседние чанки loaded/unloaded, bounds rejection/rollback и restart для BE.
 
