@@ -11,6 +11,11 @@
 - Direct inspection of pinned PNX registry with JDK25 JShell found `minecraft:taiga` = temperature 0.25/downfall 0.8, while `minecraft:plains` = 0.8/0.4. Pinned ConfigPack Yellowstone inherits `ENVIRONMENT_LAND_CONTINENTAL_HUMID` at 0.8/0.4 but delegated to taiga. The disposable pack installer now changes that one delegate to plains and remains idempotent.
 - Reapplied installer twice and ran all 13 native route checks and config-only smoke: PASS. Input validation now confirms manifest `0.9.23` (`yaml=67 json=55 python=15 toml=1 xml=286 runner_patch_refs=40`). No bedrock client or live world was used; geothermal appearance/weather remains unverified in-world.
 
+## Native RED_DESERT_WELLS route — 2026-12-19
+
+- Existing ConfigPack root `RED_DESERT_WELLS` is now enabled through `DRY_PALM_FOREST` inheritance and `FANTASY_CANYONLANDS`. Validator resolves it to the pinned `red_desert_well.tesf`, verifies the `TOP` surface locator, PADDED_GRID width 100/padding 45, and both unique biome links. No duplicate TESF/feature file was created.
+- Installer run twice; native biome route validator, `--validate-config-only`, and input validation passed with manifest `0.9.24`. The last Stage50 global bounds inventory (236 roots, zero deny-all) still applies because only biome feature references changed. We have no measured placement frequency, generated-world view or terrain-fit result for these routes.
+
 ## Pinned Core/Adapter build и все 13 native biome routes — 2026-12-19
 
 - Полный тест pinned PowerNukkitX Core под Temurin JDK 25: Gradle 9.9.3 `test`, BUILD SUCCESSFUL, 1,442 tests / 272 suites / 0 failures / 0 errors / 0 skipped. Сборка `shadowJar` успешна; 97,653,299 bytes, SHA-256 `90e000aa78674f63983ea092765940c1afd6374faa7c25bbc0ae0c189bd4ab4e`, Java class major 69.

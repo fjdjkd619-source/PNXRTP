@@ -29,7 +29,7 @@ ROUTES = {
                        ("ENVIRONMENT_LAND_MARITIME_WET", "EQ_WARPED_WETLANDS"), ("DENSE_PALM_TREES", "SUBTROPICAL_BUSHES"), ("GRASS_MARSH",)),
     "RED_DRY_PALM_FOREST": ("climate", "temperate-hot-dry-flat", "biomes/land/dry/warm_semi_arid/plain/red/red_dry_palm_forest.yml",
                             ("DRY_PALM_FOREST", "ENVIRONMENT_LAND_DRY_WARM_SEMI_ARID", "EQ_BUTTES"),
-                            ("DENSE_PALM_TREES", "DEAD_TREES_SPARSE"), ("RED_SANDY_GRASS", "RED_SAND_SLANT")),
+                            ("DENSE_PALM_TREES", "DEAD_TREES_SPARSE", "RED_DESERT_WELLS"), ("RED_SANDY_GRASS", "RED_SAND_SLANT")),
     "TRAVERTINE_TERRACES": ("climate", "temperate-warm-highlands", "biomes/land/unique/travertine_terraces.yml",
                             ("ENVIRONMENT_LAND_TEMPERATE_OCEANIC", "EQ_TRAVERTINE_TERRACES"),
                             ("TRAVERTINE_WATER", "TRAVERTINE_WATERFALLS"), ()),
@@ -187,6 +187,34 @@ def validate(config: Path) -> None:
             raise ValueError(f"{biome_id}: route duplicates another selected ecosystem signature")
         terrain_signatures.add(signature)
         print(f"{biome_id}: route={route_kind}/{bucket} inheritance={len(closure)} feature_refs={len(feature_refs)} PASS")
+
+    # Reuse the pinned archaeology feature in two arid ecosystems; ensure it
+    # resolves to the existing red-well TESF rather than an unattached alias.
+    well_feature = feature_defs.get("red_desert_wells")
+    structure_config = well_feature[1].get("structures", {}) if well_feature else {}
+    if structure_config.get("structures") != "red_desert_well":
+        raise ValueError("RED_DESERT_WELLS must remain connected to the native red_desert_well structure")
+    well_source = config / "structures/misc/red_desert_well/red_desert_well.tesf"
+    if not well_source.is_file() or not str(well_feature[1].get("id")) == "RED_DESERT_WELLS":
+        raise ValueError("Pinned red desert well TerraScript source is unavailable")
+    well_locator = well_feature[1].get("locator", {})
+    well_distributor = well_feature[1].get("distributor", {})
+    if well_locator.get("type") != "TOP" or well_distributor.get("type") != "PADDED_GRID":
+        raise ValueError("RED_DESERT_WELLS must retain its surface locator and spacing control")
+    if well_distributor.get("width") != 100 or well_distributor.get("padding") != 45:
+        raise ValueError("RED_DESERT_WELLS placement spacing changed from its pinned values")
+
+    candidate_root = Path(__file__).resolve().parents[1]
+    canyon_path = candidate_root / "content-pack/fantasy/biomes/fantasy_canyonlands.yml"
+    canyon = yaml.safe_load(canyon_path.read_text(encoding="utf-8"))
+    canyon_structures = sequence(canyon.get("features", {}).get("structures"))
+    if canyon_structures.count("RED_DESERT_WELLS") != 1:
+        raise ValueError("FANTASY_CANYONLANDS must use the native red desert well exactly once")
+    dry_palm_closure = resolve_biome("RED_DRY_PALM_FOREST", biome_defs)
+    dry_palm_features = {ref for _, definition in dry_palm_closure for ref in named_references(definition, "features")}
+    if "RED_DESERT_WELLS" not in dry_palm_features:
+        raise ValueError("RED_DRY_PALM_FOREST must inherit the native red desert well feature")
+    print("RED_DESERT_WELLS: native TESF, dry-palm inheritance and canyonlands route PASS")
 
 
 def main() -> int:

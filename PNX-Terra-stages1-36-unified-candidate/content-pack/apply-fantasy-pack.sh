@@ -426,6 +426,15 @@ dry_palm_source = dry_palm_parent.read_text(encoding="utf-8")
 for required in ("id: DRY_PALM_FOREST", "- DENSE_PALM_TREES", "- DEAD_TREES_SPARSE", "EQ_BUTTES"):
     if required not in dry_palm_source:
         raise SystemExit(f"Pinned RED_DRY_PALM_FOREST parent is missing required inherited content: {required}")
+if "RED_DESERT_WELLS" not in dry_palm_source:
+    dry_palm_lines = dry_palm_source.splitlines()
+    features_positions = [index for index, line in enumerate(dry_palm_lines) if line == "features:"]
+    if len(features_positions) != 1 or not any(line == "  landforms:" for line in dry_palm_lines[features_positions[0] + 1:]):
+        raise SystemExit("Pinned DRY_PALM_FOREST feature block changed; refusing unsafe native well insertion")
+    if any(line and not line.startswith(" ") for line in dry_palm_lines[features_positions[0] + 1:]):
+        raise SystemExit("Pinned DRY_PALM_FOREST has a root field after features; refusing unsafe insertion")
+    dry_palm_source = dry_palm_source.rstrip() + "\n  structures:\n    - RED_DESERT_WELLS\n"
+    dry_palm_parent.write_text(dry_palm_source, encoding="utf-8")
 
 # The pinned Yellowstone YAML inherits a humid-continental climate at 0.8/0.4,
 # but delegates its Bedrock biome to cold taiga (0.25/0.8). PNX sends that

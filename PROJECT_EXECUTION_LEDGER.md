@@ -409,3 +409,9 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 - Audited the native ConfigPack `YELLOWSTONE` climate parent against the pinned Core biome registry. Its humid-continental Terra parent specifies 0.8 temperature / 0.4 downfall, but the source had `vanilla: minecraft:taiga`; pinned PNX exposes taiga as 0.25 / 0.8 and plains as 0.8 / 0.4.
 - The idempotent installer now rewrites only the disposable ConfigPack copy's Yellowstone delegate to plains. It retains Yellowstone's native geothermal terrain, water and palette and avoids editing the pinned upstream checkout. The all-profile validator asserts the compatibility mapping.
 - Bumped Fantasy content manifest to 0.9.23. Two repeated installer runs, all 13 native route checks, config-only smoke and input validation passed. Runtime palette, climate/weather display and snowfall still require a live Bedrock check.
+
+### Native arid well integration — 2026-12-19
+
+- Reused ConfigPack's existing `RED_DESERT_WELLS` feature/TerraScript in the inherited native `DRY_PALM_FOREST` profile (therefore available to its red palm child) and in the authored red-rock `FANTASY_CANYONLANDS`. Existing artifacts remain upstream; no schematic/script clone or duplicate feature definition was introduced.
+- Route validation checks the native feature resolves to `red_desert_well.tesf`, retains `TOP` surface locator and its PADDED_GRID 100/45 spacing, appears once in the dry-palm inheritance and once in Canyonlands. Installer passed twice; all native routes, config-only smoke and input validation passed. Red-palm closure: 61 feature refs.
+- Manifest is `0.9.24`. All-root Stage50's last evidence covers 236 roots with static proof or a finite runtime guard and zero deny-all; the native well/TESF itself is unchanged. Biome-specific routes and in-world structure placement still require runtime/visual sampling.
