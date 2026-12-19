@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Focused interval-analysis tests for the TerraScript syntax used by the pinned pack."""
 import sys
+import math
 import tempfile
 import unittest
 from types import SimpleNamespace
@@ -12,6 +13,18 @@ import generate_bounds_profiles as analyzer
 
 
 class TerraScriptIntervalTests(unittest.TestCase):
+    def test_pinned_gaussian_blend_quantization_has_finite_coordinate_bound(self):
+        # Pinned Terra WhiteNoiseSampler maps a 52-bit mantissa to increments of
+        # 2^-51. For accepted Box-Muller samples, s >= 2^-102 and v1^2 <= s.
+        gaussian_abs_bound = math.sqrt(204 * math.log(2))
+        self.assertLess(gaussian_abs_bound, 12)
+        amplitude = 30
+        self.assertLess(gaussian_abs_bound * amplitude, 360)
+        maximum_integer_offset = math.ceil(amplitude * 12) - 1
+        self.assertEqual(maximum_integer_offset, 359)
+        self.assertEqual((-maximum_integer_offset) // 16, -23)
+        self.assertEqual((15 + maximum_integer_offset) // 16, 23)
+
     def test_generated_dependency_horizon_includes_runtime_bounded_profiles(self):
         source = analyzer.generate_catalog([
             analyzer.fallback_profile("runtime_bounded_root", "unresolved loop"),

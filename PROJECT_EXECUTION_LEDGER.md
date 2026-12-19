@@ -460,7 +460,7 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 - В candidate scheduler убраны полные ожидаемые `TreeSet<ChunkPos>` на каждый target и per-target `HashSet<ChunkPos>` завершений; вместо них используется компактный прямоугольный envelope и `BitSet`. Reverse-index рёбра, anchor request dedupe, глобальный reach и проверка завершения всех anchors сохранены.
 - Re-registration существующего target/reach больше не повторяет durable completion lookup каждого anchor. Новый barrier по-прежнему восстанавливает WAL completion markers при первом создании.
 - Точечный Java25 compile (`--release 25 -Xlint:all -Werror`) PASS. Geometry regression (847 combinations) прошла в Stage17 до первой операции WAL. Полный Stage17 не прошёл setup: `Journal FileStore physical disk reservation denied`, известный blocker; scheduler lifecycle тесты не запускались этим прогоном.
-- Exact biome/root source filtering оставлен open: Gaussian biome blend не имеет доказанного конечного displacement, следовательно текущая точность недостаточна для безопасного сужения envelope.
+- Исправление технического обоснования: pinned Terra `GaussianNoiseSampler` использует `WhiteNoiseSampler`, чьи значения имеют шаг `2^-51` и минимальное ненулевое абсолютное значение `2^-51`. Для принятого Box–Muller sample `s>=2^-102`; поскольку `v1²<=s`, `|G|²<=-2 ln(s)<=204 ln(2)<144`, значит `|G|<12`. При ConfigPack amplitude 30 смещение `<360` блоков, а Java cast к `int` даёт не более 359; origin tile `[0,15]` читает selection coordinates в соседних chunk indices ±23. Это конечная граница sampler coordinate, не полная biome/root mapping: provider neighbourhood и inherited/nested feature closure ещё требуется доказать. Поэтому envelope 256 не уменьшался.
 - Изменены candidate `CrossChunkDependencyScheduler.java`, `Stage17DependencySchedulerTest.java`, recovery state, validation/evidence, roadmap и technical history. Изменения пока не закоммичены/не опубликованы на момент записи.
 
 ### Снижение обычного scheduler log overhead — 2026-12-19
@@ -472,7 +472,7 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 
 - Свежая генерация на pinned ConfigPack `445848bc9f9f28fab1d760f01f9a552d93944681` обнаружила drift: checked-in catalog включал 113 finite runtime-bounded roots в `maxHorizontalReach`, а генератор `tools/generate_bounds_profiles.py` исключал их. Перегенерация могла вернуть dependency horizon к 46 блокам, несмотря на допуск этих корней runtime guard.
 - Удалён небезопасный фильтр из generated `maxHorizontalReach()` и обновлено описание fail-closed profiles; added regression test `test_generated_dependency_horizon_includes_runtime_bounded_profiles`.
-- На свежем disposable pinned ConfigPack получена inventory: 236 roots, 123 static + 113 runtime-bounded; в regenerated catalog теперь включён недостающий профиль `fantasy_charcoal_kiln`. `Stage50 content/bounds acceptance` PASS; сгенерированный Java catalog собран JDK25 с `-Xlint:all -Werror`; runtime probe подтвердил `maxHorizontalReach=256`; `Stage15AdapterGuardContractTest` PASS; bounds analyzer suite 27/27 PASS.
+- На свежем disposable pinned ConfigPack получена inventory: 236 roots, 123 static + 113 runtime-bounded; в regenerated catalog теперь включён недостающий профиль `fantasy_charcoal_kiln`. `Stage50 content/bounds acceptance` PASS; сгенерированный Java catalog собран JDK25 с `-Xlint:all -Werror`; runtime probe подтвердил `maxHorizontalReach=256`; `Stage15AdapterGuardContractTest` PASS; bounds analyzer suite 28/28 PASS.
 - Сервер/WAL tests не запускались. Изменения сохранены коммитом `cf342c9` и опубликованы в активную ветку; patch parity/full Adapter build и реальный runtime остаются открытыми.
 
 ### Adapter overlay compile after scheduler/catalog fixes — 2026-12-19
@@ -480,3 +480,9 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 - Синхронизированы scheduler и Origen catalog из active candidate в pinned Adapter checkout по штатному overlay contract; source parity проверен `cmp`.
 - Попытка полного `testClasses shadowJar --offline` заблокирована до конфигурации проекта: pinned Gradle wrapper 8.13 отсутствует в cache и wrapper download получил `ConnectException: Connection refused`. Wrapper/Gradle versions не менялись и новый Gradle не устанавливался.
 - Обходной source compile точных Adapter copies на JDK25, `--release 25 -Xlint:all -Werror`, против собранных Adapter classes и pinned Core JAR прошёл. Это не заменяет Gradle Adapter build/tests.
+
+### Регрессионный тест конечного Gaussian blend bound — 2026-12-19
+
+- Вывод по pinned Terra `WhiteNoiseSampler`/`GaussianNoiseSampler` формализован в существующем Python contract suite: шаг белого шума `2^-51`, принятое `s>=2^-102`, Box–Muller `|G|<12`, ConfigPack amplitude30 → integer displacement не более359, selection-coordinate chunk offset ±23. Новый тест проверяет численную границу; suite теперь 28/28 PASS.
+- `validate-project-inputs.py --repo-root /workspace/PNXRTP` PASS (`yaml=67 json=55 python=15 toml=1 xml=286 runner_patch_refs=40`, manifest 0.9.29).
+- Это доказывает только смещение coordinate, в котором stage запрашивает biome. Пространственная окрестность самого biome provider, наследование feature roots, locator/placement relations и nested bounds ещё не смоделированы; global envelope ±256 остаётся без изменений.
