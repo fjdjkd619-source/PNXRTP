@@ -310,3 +310,8 @@ The old stage reports, dossers, validation outputs, scripts, patch files and run
 
 - Исправлен воспроизводимый defect: bounds generator исключал finite `RUNTIME_BOUNDED_FALLBACK` profiles из `maxHorizontalReach()`, хотя adapter допускает их размещение внутри жёсткого ±256 guard. Fresh catalog regenerated with all 236 roots (123 static, 113 finite runtime-bounded) and the full envelope preserved at 256.
 - Stage50 content/bounds acceptance, 28 bounds-analyzer tests, generated-catalog Java25 compile/probe (256) and Stage15 guard contract pass. No runtime generation or save/restart evidence was created. Preserve this generated source and generator parity when applying adapter patches.
+
+
+### Current environment note — 2026-12-19
+
+The current cloud session has 2.6 GiB free and only Java 21 runtime (no compiler); existing seasonal test classes target Java 25. Seasonal static wiring and pinned ConfigPack route validation pass, but Java model rerun/full Adapter compilation and live regional physical precipitation remain open. Keep the disk reserve and target server requirements unchanged. Per-player weather display does not feed Core's global biome-snow accumulation, so seasonal physical snow requires a separately designed and runtime-verified bridge; do not toggle global rain as a shortcut.

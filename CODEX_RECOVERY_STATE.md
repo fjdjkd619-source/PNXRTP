@@ -334,6 +334,12 @@ Worker-origin GenerationDemand handoff in ChunkGenerationManager now queues to L
 
 - Manifest `0.9.29`: PNX registry inspection found the named `snowy_plains`/`snowy_beach` delegates are 0.5/0.5. The disposable migration remaps the two polar profiles to measured cold delegates (`snowy_slopes`, `frozen_river`); config smoke checks enforce this. Bedrock rendering remains unverified.
 
+### Сезонный контур: проверка продолжена — 2026-12-19
+
+- Сохранённые class files `SeasonalClimateModelTest` собраны для Java 25 (class version 69), но текущая рабочая среда предоставляет только Java 21 runtime без `javac`; из-за этого запуск этих class files и локальная перекомпиляция здесь невозможны. Системную JDK не устанавливал: свободно 2.6 GiB, дополнительный toolchain не должен съесть установленный дисковый резерв.
+- Проверка `test_seasonal_climate_integration.py` и контроль SHA256 candidate прошли. Native biome route test прошёл на уже мигрированной disposable копии pinned ConfigPack; запуск на неизменённом upstream checkout не содержит candidate-маршрута `OAK_SAVANNA` и не проверяет установленный overlay.
+- Исходники показывают, что адаптер меняет отображаемую погоду индивидуально для игроков, тогда как физическое накопление снега в Core питается глобальным `Level.rainLevel` и статическими Bedrock climate values. Регионально-сезонная физическая смена снега не доказана; не имитировать её глобальным переключением погоды. Runtime snow/season implementation remains open; source changes and runtime claims were not made in this checkpoint.
+
 
 ### Аудит fan-out после полного bounds reach
 

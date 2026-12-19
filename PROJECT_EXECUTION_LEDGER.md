@@ -491,3 +491,10 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 
 - Подтверждён чистый active repo на `29711ad`, совпадающем с origin. `test_native_biome_routes.py` повторно проверил 13 конкретных routes, inherited feature closures, Red Desert Wells, cave flora/pools/bee sequence на disposable pinned ConfigPack: PASS.
 - 28/28 bounds analyzer tests и R16 input validation PASS. Gradle 8.13 full Adapter build остаётся недоступным из-за отсутствующего wrapper distribution и network refusal; exact scheduler/catalog source compile на JDK25 прошёл.
+
+
+### Продолжение seasonal/content work — 2026-12-19
+
+- Seasonal integration contract и candidate SHA256 прошли; повторный Java model run остановлен до теста: в текущей среде есть только Java 21 runtime, нет `javac`, а сохранённые классы Java 25 несовместимы с Java 21. Не расходовать диск ниже 2 GiB резерва на установку дополнительных JDK.
+- Config route validator прошёл на `/tmp/pnx-stage50-source-config` (уже мигрированный pinned pack). Чистый pinned checkout не содержит изменений candidate migration и не заменяет runtime validation.
+- Исходники подтверждают functional gap: per-player local weather display не управляет world-global snow accumulation/precipitation Core, использующими global rain level и фиксированный Bedrock biome climate. Безопасный мост локализованных физических сезонов не установлен; не менять глобальный дождь или семантику размещения. Physical seasonal effects и runtime acceptance остаются открытыми.
