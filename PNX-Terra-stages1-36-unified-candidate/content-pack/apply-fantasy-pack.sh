@@ -716,6 +716,27 @@ def add_feature_list(path: Path, stage: str, feature_ids: list[str]) -> None:
     ]
     path.write_text("".join(lines), encoding="utf-8")
 
+def remove_feature_list(path: Path, stage: str, feature_id: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    pattern = re.compile(
+        rf"(?ms)^(  {re.escape(stage)}:\s*\n)(.*?)(?=^  [A-Za-z0-9_-]+:\s*(?:#.*)?$|\Z)"
+    )
+    matches = list(pattern.finditer(text))
+    if len(matches) > 1:
+        raise SystemExit(f"Duplicate {stage} stage in {path}")
+    if not matches:
+        return
+    block = matches[0]
+    lines = block.group(2).splitlines(keepends=True)
+    exact = [i for i, line in enumerate(lines)
+             if re.fullmatch(rf"    - {re.escape(feature_id)}\s*(?:\r?\n)?", line)]
+    if len(exact) > 1:
+        raise SystemExit(f"Duplicate {feature_id} in {path}:{stage}")
+    if exact:
+        del lines[exact[0]]
+        text = text[:block.start(2)] + "".join(lines) + text[block.end(2):]
+        path.write_text(text, encoding="utf-8")
+
 assignments = {
     "crystal_highlands.yml": {
         "preprocessors": ["TRAVERTINE_WATER"],
@@ -785,7 +806,7 @@ assignments = {
     "fantasy_crystal_caves.yml": {
         "preprocessors": ["LUSH_CAVE_WATER_POOLS"],
         "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
-        "flora": ["CAVE_GLOW_LICHEN", "CAVE_SPORE_BLOSSOMS", "CAVE_GLOW_BERRIES", "SMALL_DRIPLEAF_CAVES", "BIG_DRIPLEAF_CAVES"],
+        "flora": ["CAVE_SPORE_BLOSSOMS", "CAVE_GLOW_BERRIES", "SMALL_DRIPLEAF_CAVES", "BIG_DRIPLEAF_CAVES"],
         "structures": ["FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_UNDERGROUND_CATACOMBS"],
     },
 }
@@ -808,6 +829,11 @@ for filename, stages in assignments.items():
     for stage, feature_ids in stages.items():
         add_feature_list(path, stage, feature_ids)
     print(f"Biome-specific fantasy features wired: {filename}")
+
+# BASE already runs this cave root for every descendant. Remove the legacy
+# direct entries from previously migrated pack copies to avoid double attempts.
+for filename in ("fantasy_crystal_caves.yml", "fantasy_moss_grotto.yml"):
+    remove_feature_list(cave_root / filename, "flora", "CAVE_GLOW_LICHEN")
 
 # Make medieval discoveries available in every non-abstract surface-land biome,
 # not only the new temperate fantasy variants. Each feature keeps its own
@@ -990,11 +1016,17 @@ for feature_file in \
     echo "Required pinned cave feature is missing: $feature_file" >&2; exit 1;
   }
 done
-for feature in LUSH_CAVE_WATER_POOLS CAVE_GLOW_LICHEN CAVE_SPORE_BLOSSOMS CAVE_GLOW_BERRIES SMALL_DRIPLEAF_CAVES BIG_DRIPLEAF_CAVES; do
+for feature in LUSH_CAVE_WATER_POOLS CAVE_SPORE_BLOSSOMS CAVE_GLOW_BERRIES SMALL_DRIPLEAF_CAVES BIG_DRIPLEAF_CAVES; do
   grep -Fq -- "- $feature" "$CAVE_BIOME" || {
     echo "Missing native cave feature $feature in fantasy crystal cave biome" >&2; exit 1;
   }
 done
+grep -Fq -- "- CAVE_GLOW_LICHEN" "$TERRA_CONFIG/biomes/abstract/base.yml" || {
+  echo "Pinned BASE no longer supplies global cave glow lichen" >&2; exit 1;
+}
+if grep -Fq -- "- CAVE_GLOW_LICHEN" "$CAVE_BIOME" "$MOSS_GROTTO"; then
+  echo "Fantasy cave variants must not duplicate BASE's global CAVE_GLOW_LICHEN root" >&2; exit 1;
+fi
 if grep -Fq -- "  - LAND_CAVES" "$CAVE_BIOME"; then
   echo "Fantasy cave biome must not recursively opt into LAND_CAVES replacement" >&2; exit 1;
 fi

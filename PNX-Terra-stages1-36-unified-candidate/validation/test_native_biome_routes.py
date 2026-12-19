@@ -250,7 +250,6 @@ def validate(config: Path) -> None:
     moss_batch = {
         "LUSH_CAVE_WATER_POOLS": ("preprocessors", "clay"),
         "CAVE_GLOW_BERRIES": ("flora", "MATCH_AIR"),
-        "CAVE_GLOW_LICHEN": ("flora", "MATCH_SOLID"),
         "CAVE_SPORE_BLOSSOMS": ("flora", "minecraft:spore_blossom"),
         "SMALL_DRIPLEAF_CAVES": ("flora", "minecraft:clay"),
         "BIG_DRIPLEAF_CAVES": ("flora", "dripleaf-plantable-blocks"),
@@ -269,11 +268,20 @@ def validate(config: Path) -> None:
     dripleaf_blocks = sequence(dripleaf_meta.get("dripleaf-plantable-blocks"))
     if "minecraft:clay" not in dripleaf_blocks or "minecraft:moss_block" not in dripleaf_blocks:
         raise ValueError("Native dripleaf substrate dependency must include clay and moss blocks")
+    base_closure = resolve_biome("BASE", biome_defs)
+    base_features = {ref for _, definition in base_closure for ref in named_references(definition, "features")}
+    if "CAVE_GLOW_LICHEN" not in base_features:
+        raise ValueError("CAVE_GLOW_LICHEN must remain inherited from the pinned BASE global preprocessor")
+    for cave_name in ("fantasy_moss_grotto", "fantasy_crystal_caves"):
+        cave_path = candidate_root / f"content-pack/fantasy/biomes/{cave_name}.yml"
+        cave = yaml.safe_load(cave_path.read_text(encoding="utf-8"))
+        if "CAVE_GLOW_LICHEN" in named_references(cave.get("features", {}), "features"):
+            raise ValueError(f"{cave_name} must not duplicate BASE's inherited CAVE_GLOW_LICHEN root")
     lichen_locator = feature_defs["cave_glow_lichen"][1]["locator"]
     lichen_text = str(lichen_locator)
     if "bottom-y" not in lichen_text or "ocean-level" not in lichen_text:
         raise ValueError("CAVE_GLOW_LICHEN must remain vertically constrained to underground levels")
-    print("LUSH_CAVE_WATER_POOLS + cave flora + bee nest/honey sequence: moss-grotto integration PASS")
+    print("LUSH_CAVE_WATER_POOLS + cave flora + inherited glow-lichen + bee nest/honey sequence: moss-grotto integration PASS")
 
 
 def main() -> int:

@@ -425,5 +425,5 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 
 ### Expanded Moss Grotto cave ecology — 2026-12-19
 
-- Connected the existing pinned `CAVE_GLOW_LICHEN` root to Moss Grotto cave flora. Added route-level checks for lush-cave water/spore/glow-berry/glow-lichen/dripleaf features: native definitions, locators/distributors, vertical bounds, and nested dripleaf plantable-block metadata (including clay/moss). Existing upstream assets and feature rates remain unchanged.
-- Manifest is `0.9.26`. All 13 native biome routes, red-well routing, bee postprocessing plus the six lush-cave roots, input validation, and config-only smoke passed. Cave appearance and runtime performance remain unproven.
+- The first cave flora follow-up exposed a duplicate: pinned `BASE` already runs `CAVE_GLOW_LICHEN` globally. Removed the direct entries from Moss Grotto and Crystal Caves; added a contract proving the inherited root exists and forbidding duplicate direct routes. The rest of the Moss Grotto water/spore/glow-berry/dripleaf group retains native locators, vertical bounds and the clay/moss dripleaf dependency.
+- Manifest is `0.9.27`. All 13 native routes, red-well routing, bee postprocessing, cave ecology checks, input validation and config-only smoke passed. Cave appearance and runtime performance remain unproven.

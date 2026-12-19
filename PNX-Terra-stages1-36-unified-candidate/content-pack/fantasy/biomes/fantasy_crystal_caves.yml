@@ -29,7 +29,6 @@ features:
   landforms:
     - FANTASY_CRYSTAL_CLUSTERS
   flora:
-    - CAVE_GLOW_LICHEN
     - CAVE_SPORE_BLOSSOMS
     - CAVE_GLOW_BERRIES
     - SMALL_DRIPLEAF_CAVES

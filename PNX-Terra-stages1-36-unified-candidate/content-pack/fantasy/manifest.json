@@ -1,6 +1,6 @@
 {
   "pack_id": "pnx-terra-fantasy-overlay",
-  "version": "0.9.26",
+  "version": "0.9.27",
   "base_pack": "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681",
   "terra_runtime": "6.6.1",
   "features": [
@@ -106,7 +106,6 @@
       "features": [
         "FANTASY_CRYSTAL_CLUSTERS",
         "LUSH_CAVE_WATER_POOLS",
-        "CAVE_GLOW_LICHEN",
         "CAVE_SPORE_BLOSSOMS",
         "CAVE_GLOW_BERRIES",
         "SMALL_DRIPLEAF_CAVES",
@@ -115,7 +114,7 @@
         "FANTASY_UNDERGROUND_HALLS",
         "FANTASY_UNDERGROUND_CATACOMBS"
       ],
-      "palette": "Pinned ANCIENT_CAVES and ANCIENT_CAVES_DEEPSLATE palettes",
+      "palette": "Pinned ANCIENT_CAVES and ANCIENT_CAVES_DEEPSLATE palettes; CAVE_GLOW_LICHEN inherited from BASE global preprocessors",
       "runtime_status": "Config-level biome and extrusion wiring only; Terra 6.6.1 / PNX 3.0.6 runtime selection and structure placement are not certified.",
       "placement": "Crypt, hall and catacomb locators each sample twelve candidate heights and require a solid cave ceiling at the anchor with air immediately below; their templates extend downward from that anchor. Configuration-level constraints only; runtime placement still requires sampling."
     },

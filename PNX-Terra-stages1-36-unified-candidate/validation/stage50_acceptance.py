@@ -275,9 +275,16 @@ def main() -> None:
             "FANTASY_CRYSTAL_CAVES: native lush-cave water pools missing")
     require("FANTASY_CRYSTAL_CLUSTERS" in cave_features.get("landforms", []),
             "FANTASY_CRYSTAL_CAVES: crystal clusters missing")
-    for feature_id in ("CAVE_GLOW_LICHEN", "CAVE_SPORE_BLOSSOMS", "CAVE_GLOW_BERRIES", "SMALL_DRIPLEAF_CAVES", "BIG_DRIPLEAF_CAVES"):
+    for feature_id in ("CAVE_SPORE_BLOSSOMS", "CAVE_GLOW_BERRIES", "SMALL_DRIPLEAF_CAVES", "BIG_DRIPLEAF_CAVES"):
         require(feature_id in cave_features.get("flora", []),
                 f"FANTASY_CRYSTAL_CAVES: native cave flora {feature_id} missing")
+    base_biome = yaml.safe_load((config / "biomes/abstract/base.yml").read_text(encoding="utf-8")) or {}
+    require("CAVE_GLOW_LICHEN" in base_biome.get("features", {}).get("global-preprocessors", []),
+            "pinned BASE must retain the global CAVE_GLOW_LICHEN route")
+    for cave_id in ("FANTASY_CRYSTAL_CAVES", "FANTASY_MOSS_GROTTO"):
+        cave_data = yaml.safe_load((config / EXPECTED_BIOMES[cave_id]).read_text(encoding="utf-8")) or {}
+        require("CAVE_GLOW_LICHEN" not in cave_data.get("features", {}).get("flora", []),
+                f"{cave_id}: duplicate CAVE_GLOW_LICHEN direct route")
     for feature_id in ("FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_UNDERGROUND_CATACOMBS"):
         require(feature_id in cave_features.get("structures", []),
                 f"FANTASY_CRYSTAL_CAVES: underground landmark {feature_id} missing")

@@ -325,7 +325,7 @@ require_features "$SUBTROPICAL_DIR/enchanted_grove_subtropical.yml" \
   FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES
 require_features "$CAVE_DIR/fantasy_crystal_caves.yml" \
   FANTASY_CRYSTAL_CLUSTERS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS \
-  FANTASY_UNDERGROUND_CATACOMBS LUSH_CAVE_WATER_POOLS CAVE_GLOW_LICHEN \
+  FANTASY_UNDERGROUND_CATACOMBS LUSH_CAVE_WATER_POOLS \
   CAVE_SPORE_BLOSSOMS CAVE_GLOW_BERRIES SMALL_DRIPLEAF_CAVES BIG_DRIPLEAF_CAVES
 require_features "$CAVE_DIR/fantasy_moss_grotto.yml" \
   LUSH_CAVE_WATER_POOLS FANTASY_CRYSTAL_CLUSTERS GREAT_AZALEA_TREES \
@@ -336,6 +336,12 @@ require_features "$CAVE_DIR/fantasy_deepslate_abyss.yml" \
   ANCIENT_FLOWER_COVER SUSPICIOUS_SAND_DEPOSITS SUSPICIOUS_GRAVEL_DEPOSITS \
   TRIAL_RUIN_REMNANTS SUSPICIOUS_SAND SUSPICIOUS_GRAVEL FANTASY_CRYSTAL_CLUSTERS \
   FOSSILS FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_CATACOMBS
+grep -Fq -- "- CAVE_GLOW_LICHEN" "$CONFIG_PACK/biomes/abstract/base.yml" || {
+  echo "Pinned BASE no longer supplies global cave glow lichen" >&2; exit 1;
+}
+if grep -Fq -- "- CAVE_GLOW_LICHEN" "$CAVE_DIR/fantasy_crystal_caves.yml" "$CAVE_DIR/fantasy_moss_grotto.yml"; then
+  echo "Cave biomes must not duplicate BASE's CAVE_GLOW_LICHEN root" >&2; exit 1;
+fi
 
 structure_count="$(find "$CONFIG_PACK/structures/fantasy" -maxdepth 1 -type f -name '*.tesf' | wc -l | tr -d ' ')"
 [[ "$structure_count" -ge "${#STRUCTURE_FILES[@]}" ]] || {
