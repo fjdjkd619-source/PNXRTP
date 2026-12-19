@@ -351,6 +351,8 @@ if grep -Eq '^    - FANTASY_' "$CONFIG_PACK/biomes/abstract/base.yml"; then
   exit 1
 fi
 
+python3 "$ROOT/validation/test_native_biome_routes.py" --config-pack "$CONFIG_PACK"
+
 if [[ "$VALIDATE_CONFIG_ONLY" == true ]]; then
   echo "PNX_TERRA_CONFIG_VALIDATION=PASS features=${#FEATURE_FILES[@]} structures=${#STRUCTURE_FILES[@]} native_profiles=13"
   exit 0

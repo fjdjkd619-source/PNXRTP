@@ -6,6 +6,8 @@
 - Количество достижимых профилей в статической конфигурации теперь 13 native route profiles (не количество подтверждённых в игровом мире самостоятельных биомов). Требования R16 ≥60 биомов/≥150 самостоятельных структур всё ещё не закрыты доказательствами: нет измеренного частотного распределения, репрезентативного многосидового sampling, реального Terra server runtime и Bedrock проверки.
 - Следующая работа: следующие осмысленные группы уникальных ConfigPack ecosystems/structure roots с разрешением inheritance/nested references и bounds, затем построение проверяемого runtime sampling/seasonal ecology; не считать сырые IDs или статические route counts приемкой.
 - Подключение выявило climate-model name heuristic gap для `GALLERY_FOREST` и дочернего `RED_DRY_PALM_FOREST`; он исправлен explicit climate-parent mappings и regression coverage на температурный порядок/сезонную осадочность. Runtime климатические эффекты всё ещё не подтверждены.
+- Добавлена fail-closed static route/inheritance validator: четыре новых профиля проверяются до smoke и Stage50, включая nested feature availability и уникальные ecological/terrain signatures. Runtime sampling остаётся обязательным открытым gate.
+- Core regressions выполнены целевым ECJ/Java21 harness на tmpfs; journal lifecycle включая неуспешный corrupt-WAL open и capacity test PASS. Полный штатный runner остаётся ограничен отсутствием JDK25: PNX Core dependencies содержат class-file v69, не загружаемый текущим JRE21; отдельный Java21 NBT compatibility run прошёл, но не является заменой JDK25 acceptance.
 
 Документация консолидирована на исходном дереве `89ccc25272d96ada24a50cfc2eabb16c25f27ea1`.
 Текущая разрешённая ветка — `codespace-special-engine-x9p9577r6jpf9vwr`;

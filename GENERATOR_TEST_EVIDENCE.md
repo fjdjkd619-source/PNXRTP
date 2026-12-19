@@ -6,6 +6,13 @@
 - `validation/run-runtime-smoke.sh --config-pack <copy> --validate-config-only`: PASS, вывод `features=14 structures=14 native_profiles=13`. `validation/validate-project-inputs.py --repo-root /workspace/PNXRTP`: PASS (`yaml=67 json=55 python=14 toml=1 xml=286 runner_patch_refs=40`). `bash -n` для изменённых shell scripts и `git diff --check`: PASS.
 - Scope: config-level link/inheritance assumptions and installer idempotency only. Не выполнялись build pinned Terra/Adapter, runtime biome distribution sampling, target resource test или Bedrock client review; результаты не закрывают R16 content/runtime gates.
 - Follow-up climate-model regression: identified that newly integrated `GALLERY_FOREST` (maritime-wet) and `RED_DRY_PALM_FOREST` (inherits xeric `DRY_PALM_FOREST`) fell through to generic climate heuristics. Added explicit profiles and regression checks. ECJ 3.41.0 Java 21 isolated model/test compile and `SeasonalClimateModelTest`: PASS; `test_seasonal_climate_integration.py --candidate ...`: PASS. No real-world climate or player weather runtime was measured.
+- Added and exercised `test_native_biome_routes.py`: verifies per-profile climate route, map color, acyclic inheritance closure, nested feature reference resolution, terrain/ecology/palette expectations, and unique signatures for these four profiles. Config-only smoke reports inheritance closure 7/7/7/9 and 55/65/57/60 feature refs, PASS. This targeted proof does not replace the all-content Terra runtime sample.
+
+## Core regression continuation — Java 21 runtime boundary (2026-12-19)
+
+- `run-core-tests.sh` source set compiled with Eclipse Compiler 3.41.0 at Java 21 against the pinned PNX build classes/dependencies, with ECJ lint incompatibilities removed. All tests executed before `SpongeSnbtParserTest` passed, including the corrupt-WAL open lease, disk-backed capacity, scheduler, finalization, recovery, water physics and bounded placement suites.
+- Runner stopped with `UnsupportedClassVersionError` at pinned `org.powernukkitx.nbt.tag.CompoundTag` v69, because only Java 21 runtime is present. Recompiling the pinned NBT source group for Java 21 in tmpfs and putting those class files first on the isolated test classpath let `SpongeSnbtParserTest` pass; `Stage31BoundsCatalogValidatorTest` also passed separately. This compatibility fixture does not verify the exact Java25-built Core NBT binaries.
+- Full command exit remained 1; strict JDK javac/lint, JDK25, actual server launch and native disk runtime requirements remain open. Tests were in RAM-backed tmpfs and do not model target server disk quota.
 
 ## Область и правила чтения результатов
 
