@@ -349,3 +349,4 @@ expected/completed sets и reverse-index memberships, а регистрация 
 biome → feature → nested root bounds и полного покрытия возможных origin positions; текущий
 API принимает лишь global reach. Ранее установленный disk admission gate не менялся, runtime
 тесты не повторялись.
+- Follow-up after commit `6cc09a9` (pushed to origin): routine per-target registration logging now uses DEBUG and checks `isLoggable` before `String.format`; INFO remains for a barrier that is actually pending. Java25 warning-as-error compile of the modified scheduler passed. This avoids unconditional format/string work and routine INFO log writes on each registered target. It is a source-level reduction; target-server throughput has not been measured.

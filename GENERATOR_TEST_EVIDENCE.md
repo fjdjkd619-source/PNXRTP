@@ -480,3 +480,5 @@ State125 evidence `/tmp/PNXRTP-continuation/state125-rPmtGa/baseline`, world `/t
 - JDK25 `javac --release 25 -Xlint:all -Werror`: candidate `CrossChunkDependencyScheduler` и обновлённый Stage17 test компилируются.
 - Stage17 geometry assertions сравнили результат с независимым floor/ceil reference для 847 комбинаций coordinates/reaches, включая отрицательные координаты, reach 46 и 256. Assertions прошли; затем запуск остановился на открытии WAL (`Journal FileStore physical disk reservation denied`), до barrier/recovery lifecycle. Это geometry/compile evidence, не полный test PASS.
 - Новый compact representation сохраняет count и все source anchors; существующий `barriersByAnchor` reverse index остается объектным edge map и пока является значительной частью стоимости при большом числе target chunks. Runtime heap/time savings не измерены.
+
+- Follow-up performance check: unconditional per-target `String.format`/INFO registration diagnostic is now gated at DEBUG and only formatted when DEBUG is enabled. Modified scheduler recompiles cleanly on Java25 with `-Xlint:all -Werror`; no runtime throughput measurement is claimed.

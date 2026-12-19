@@ -78,8 +78,9 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         if(maxReachX<0||maxReachZ<0)throw new IllegalArgumentException("reach cannot be negative");
         if(maxReachX>MAX_REACH_BLOCKS||maxReachZ>MAX_REACH_BLOCKS)throw new IllegalArgumentException("reach exceeds safety limit");
         AnchorEnvelope expected=anchorEnvelope(target,maxReachX,maxReachZ);
-        LOGGER.log(System.Logger.Level.INFO, String.format("[PNX-Terra] Cross-chunk barrier registered target=%s expectedAnchors=%d reachX=%d reachZ=%d requestDependencies=%s",
-                target, expected.size, maxReachX, maxReachZ, requestDependencies));
+        if(LOGGER.isLoggable(System.Logger.Level.DEBUG))
+            LOGGER.log(System.Logger.Level.DEBUG, String.format("[PNX-Terra] Cross-chunk barrier registered target=%s expectedAnchors=%d reachX=%d reachZ=%d requestDependencies=%s",
+                    target, expected.size, maxReachX, maxReachZ, requestDependencies));
         List<ChunkPos> toRequest=new ArrayList<>();
         TargetBarrier barrier;
         boolean created=false;

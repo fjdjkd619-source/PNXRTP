@@ -462,3 +462,8 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 - Точечный Java25 compile (`--release 25 -Xlint:all -Werror`) PASS. Geometry regression (847 combinations) прошла в Stage17 до первой операции WAL. Полный Stage17 не прошёл setup: `Journal FileStore physical disk reservation denied`, известный blocker; scheduler lifecycle тесты не запускались этим прогоном.
 - Exact biome/root source filtering оставлен open: Gaussian biome blend не имеет доказанного конечного displacement, следовательно текущая точность недостаточна для безопасного сужения envelope.
 - Изменены candidate `CrossChunkDependencyScheduler.java`, `Stage17DependencySchedulerTest.java`, recovery state, validation/evidence, roadmap и technical history. Изменения пока не закоммичены/не опубликованы на момент записи.
+
+### Снижение обычного scheduler log overhead — 2026-12-19
+
+- После предыдущего push найден ещё один unconditional per-target cost: каждый registration строил `String.format` и писал INFO, включая обычные повторные registrations. Подробный “barrier registered” переведён на DEBUG с `isLoggable` guard; INFO diagnostics о pending/retry остались.
+- Java25 `--release 25 -Xlint:all -Werror` compile scheduler PASS; `git diff --check` PASS. Эффект на фактический TPS/CPU и поведение конфигураций логирования не измерен.
