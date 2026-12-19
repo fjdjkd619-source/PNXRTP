@@ -38,8 +38,8 @@ public final class SeasonalClimateModelTest {
     }
 
     private static void seasonalTemperatureAndAridityChangeWeatherRates() {
-        Map<SeasonalClimateModel.Weather, Integer> humidSpring = counts("MANGROVE_SWAMP", 0, 1_000);
-        Map<SeasonalClimateModel.Weather, Integer> aridSummer = counts("FANTASY_CANYONLANDS", 7, 1_000);
+        Map<SeasonalClimateModel.Weather, Integer> humidSpring = regionCounts("MANGROVE_SWAMP", 0, 1_000);
+        Map<SeasonalClimateModel.Weather, Integer> aridSummer = regionCounts("FANTASY_CANYONLANDS", 7, 1_000);
         int humidWet = humidSpring.get(SeasonalClimateModel.Weather.RAIN)
                 + humidSpring.get(SeasonalClimateModel.Weather.THUNDER);
         int dryWet = aridSummer.get(SeasonalClimateModel.Weather.RAIN)
@@ -48,12 +48,12 @@ public final class SeasonalClimateModelTest {
         check(dryWet < 100, "arid summer must retain frequent dry weather");
     }
 
-    private static Map<SeasonalClimateModel.Weather, Integer> counts(String biome, int firstDay, int windows) {
+    private static Map<SeasonalClimateModel.Weather, Integer> regionCounts(String biome, int firstDay, int regionSamples) {
         Map<SeasonalClimateModel.Weather, Integer> counts = new EnumMap<>(SeasonalClimateModel.Weather.class);
         for (var weather : SeasonalClimateModel.Weather.values()) counts.put(weather, 0);
         long worldTime = (long) firstDay * 24_000L + 1_200L;
-        for (int i = 0; i < windows; i++) {
-            var state = SeasonalClimateModel.resolve(biome, 123_456L, worldTime, i - windows / 2, -8);
+        for (int i = 0; i < regionSamples; i++) {
+            var state = SeasonalClimateModel.resolve(biome, 123_456L, worldTime, i - regionSamples / 2, -8);
             counts.compute(state.weather(), (ignored, count) -> count + 1);
         }
         return counts;
