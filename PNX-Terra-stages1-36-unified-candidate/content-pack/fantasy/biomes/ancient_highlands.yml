@@ -8,7 +8,7 @@ extends:
 color: $biomes/colors.yml:ANCIENT_HIGHLANDS
 
 tags:
-  - LAND_CAVES
+  - ANCIENT_CAVES
   - USE_RIVER
 
 vanilla: minecraft:windswept_hills

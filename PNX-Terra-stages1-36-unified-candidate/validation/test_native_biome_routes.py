@@ -224,6 +224,25 @@ def validate(config: Path) -> None:
         terrain_signatures.add(signature)
         print(f"{biome_id}: route={route_kind}/{bucket} inheritance={len(closure)} feature_refs={len(feature_refs)} PASS")
 
+    extrusions = yaml.safe_load((config / "biome-distribution/extrusions/add_cave_biomes.yml").read_text())["extrusions"]
+    for surface, cave, weights, required in (
+        ("ANCIENT_HIGHLANDS", "ANCIENT_CAVES", (3, 1), {"TRIAL_RUIN_REMNANTS", "FOSSILS",
+            "SUSPICIOUS_SAND_DEPOSITS", "SUSPICIOUS_GRAVEL_DEPOSITS"}),
+        ("ENCHANTED_GROVE", "SPIDER_CAVES", (5, 1), {"SPIDER_NESTS", "WEB_CROSS_STRANDS", "HANGING_WEB_STRANDS"}),
+        ("ENCHANTED_GROVE_SUBTROPICAL", "JUNGLE_CAVES", (3, 7), {"LARGE_UNDERGROUND_BEE_NESTS", "HONEY_DRIPS"}),
+    ):
+        tags = biome_defs[surface.lower()][1]["tags"]
+        routes = [e for e in extrusions if e["from"] in tags]
+        if len(routes) != 1 or routes[0]["from"] != cave or routes[0]["sampler"]["type"] != "CELLULAR":
+            raise ValueError(f"{surface}: missing or competing cave route")
+        if routes[0]["to"] != [{"SELF": weights[0]}, {cave: weights[1]}]:
+            raise ValueError(f"{surface}: cave frequency changed")
+        closure = resolve_biome(cave, biome_defs)
+        refs = {ref for _, definition in closure for ref in named_references(definition, "features")}
+        if not required <= refs or any(ref.lower() not in feature_defs for ref in refs):
+            raise ValueError(f"{surface}: incomplete {cave} ecosystem")
+        print(f"{surface} -> {cave}: native cellular route and features PASS")
+
     # Reuse the pinned archaeology feature in two arid ecosystems; ensure it
     # resolves to the existing red-well TESF rather than an unattached alias.
     well_feature = feature_defs.get("red_desert_wells")

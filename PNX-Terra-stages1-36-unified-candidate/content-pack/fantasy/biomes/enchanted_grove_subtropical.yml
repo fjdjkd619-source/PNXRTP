@@ -8,7 +8,7 @@ extends:
 color: $biomes/colors.yml:ENCHANTED_GROVE_SUBTROPICAL
 
 tags:
-  - LAND_CAVES
+  - JUNGLE_CAVES
   - USE_RIVER
 
 vanilla: minecraft:dark_forest
