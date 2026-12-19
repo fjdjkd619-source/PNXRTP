@@ -28,6 +28,9 @@ def main() -> int:
         "four seasons and bounded weather window": all(
             token in model for token in ("DAYS_PER_SEASON = 7", "WEATHER_WINDOW_TICKS = 2_400", "enum Season", "enum Weather")
         ),
+        "native Yellowstone and Oak Savanna parents override misleading biome names": all(
+            token in model for token in ("yellowstone", "oak_savanna", "humid continental", "temperate oceanic")
+        ) and "nativeClimateOverridesMatchPinnedParents" in test_path.read_text(encoding="utf-8"),
         "weather samples Terra base biome before vertical fallback": all(
             token in controller for token in ("getBaseBiome(x, z, level.getSeed())", "orElseGet", "SeasonalClimateModel.resolve")
         ),

@@ -57,6 +57,11 @@ public final class SeasonalClimateModel {
     }
 
     private static Climate classify(String id) {
+        // These pinned native profiles use climate parents that their display names do not
+        // reveal: Yellowstone is humid continental and Oak Savanna is temperate oceanic.
+        if (has(id, "yellowstone", "oak_savanna")) {
+            return new Climate(0.50, 34, 12, false, false);
+        }
         if (has(id, "frozen", "snow", "ice", "tundra", "glacier", "polar", "arctic")) {
             return new Climate(-0.72, 52, 3, true, false);
         }
@@ -66,7 +71,7 @@ public final class SeasonalClimateModel {
         if (has(id, "marsh", "swamp", "mangrove", "rainforest", "jungle", "wetland", "lush", "oasis")) {
             return new Climate(0.66, 57, 19, false, false);
         }
-        if (has(id, "boreal", "taiga", "pine", "fir", "highlands", "mountain", "alpine", "yellowstone")) {
+        if (has(id, "boreal", "taiga", "pine", "fir", "highlands", "mountain", "alpine")) {
             return new Climate(0.12, 38, 11, false, false);
         }
         if (has(id, "ocean", "coast", "archipelago", "sea_cave", "beach")) {

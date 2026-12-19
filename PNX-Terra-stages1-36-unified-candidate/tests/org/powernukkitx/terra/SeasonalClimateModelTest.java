@@ -8,6 +8,7 @@ public final class SeasonalClimateModelTest {
         seasonsAdvanceInFourSevenDayBands();
         choicesAreDeterministicAndSpatiallyLocalized();
         seasonalTemperatureAndAridityChangeWeatherRates();
+        nativeClimateOverridesMatchPinnedParents();
         rejectsInvalidInputs();
         System.out.println("SeasonalClimateModelTest: PASS");
     }
@@ -62,6 +63,19 @@ public final class SeasonalClimateModelTest {
     private static void rejectsInvalidInputs() {
         expectIllegal(() -> SeasonalClimateModel.resolve(" ", 0L, 0L, 0, 0));
         expectIllegal(() -> SeasonalClimateModel.resolve("plains", 0L, -1L, 0, 0));
+    }
+
+    private static void nativeClimateOverridesMatchPinnedParents() {
+        double temperateSpring = SeasonalClimateModel.resolve("minecraft:plains", 9L, 0L, 0, 0)
+                .effectiveTemperature();
+        double yellowstoneSpring = SeasonalClimateModel.resolve("YELLOWSTONE", 9L, 0L, 0, 0)
+                .effectiveTemperature();
+        double oakSavannaSpring = SeasonalClimateModel.resolve("OAK_SAVANNA", 9L, 0L, 0, 0)
+                .effectiveTemperature();
+        check(yellowstoneSpring == temperateSpring,
+                "humid-continental Yellowstone must not be classified as cold boreal terrain");
+        check(oakSavannaSpring == temperateSpring,
+                "temperate-oceanic Oak Savanna must not be classified as arid tropical savanna");
     }
 
     private static void expectIllegal(Runnable action) {
