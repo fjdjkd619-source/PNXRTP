@@ -5,6 +5,7 @@
 - Подключены через installer четыре native профиля из pinned ConfigPack: `MARSH`, `SWAMP`, `GALLERY_FOREST`, `RED_DRY_PALM_FOREST`; каждое направление сохраняет отличающийся terrain/ecology stack и наследование. Конфигурационная проверка на disposable копии проходит, включая повторное применение.
 - Количество достижимых профилей в статической конфигурации теперь 13 native route profiles (не количество подтверждённых в игровом мире самостоятельных биомов). Требования R16 ≥60 биомов/≥150 самостоятельных структур всё ещё не закрыты доказательствами: нет измеренного частотного распределения, репрезентативного многосидового sampling, реального Terra server runtime и Bedrock проверки.
 - Следующая работа: следующие осмысленные группы уникальных ConfigPack ecosystems/structure roots с разрешением inheritance/nested references и bounds, затем построение проверяемого runtime sampling/seasonal ecology; не считать сырые IDs или статические route counts приемкой.
+- Подключение выявило climate-model name heuristic gap для `GALLERY_FOREST` и дочернего `RED_DRY_PALM_FOREST`; он исправлен explicit climate-parent mappings и regression coverage на температурный порядок/сезонную осадочность. Runtime климатические эффекты всё ещё не подтверждены.
 
 Документация консолидирована на исходном дереве `89ccc25272d96ada24a50cfc2eabb16c25f27ea1`.
 Текущая разрешённая ветка — `codespace-special-engine-x9p9577r6jpf9vwr`;

@@ -5,6 +5,7 @@
 - Installer batch `MARSH`, `SWAMP`, `GALLERY_FOREST`, `RED_DRY_PALM_FOREST` использует pinned ConfigPack definitions. На disposable ConfigPack copy: два последовательных применения успешно; hashes climate-distribution и выбранных source definitions стабильны между прогонами. Проверены точный climate bucket, ID/color, distinctive terrain/features и для red-palm — наследуемый `DRY_PALM_FOREST` tree/butte profile.
 - `validation/run-runtime-smoke.sh --config-pack <copy> --validate-config-only`: PASS, вывод `features=14 structures=14 native_profiles=13`. `validation/validate-project-inputs.py --repo-root /workspace/PNXRTP`: PASS (`yaml=67 json=55 python=14 toml=1 xml=286 runner_patch_refs=40`). `bash -n` для изменённых shell scripts и `git diff --check`: PASS.
 - Scope: config-level link/inheritance assumptions and installer idempotency only. Не выполнялись build pinned Terra/Adapter, runtime biome distribution sampling, target resource test или Bedrock client review; результаты не закрывают R16 content/runtime gates.
+- Follow-up climate-model regression: identified that newly integrated `GALLERY_FOREST` (maritime-wet) and `RED_DRY_PALM_FOREST` (inherits xeric `DRY_PALM_FOREST`) fell through to generic climate heuristics. Added explicit profiles and regression checks. ECJ 3.41.0 Java 21 isolated model/test compile and `SeasonalClimateModelTest`: PASS; `test_seasonal_climate_integration.py --candidate ...`: PASS. No real-world climate or player weather runtime was measured.
 
 ## Область и правила чтения результатов
 

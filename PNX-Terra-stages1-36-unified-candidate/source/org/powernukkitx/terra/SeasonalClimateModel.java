@@ -62,6 +62,16 @@ public final class SeasonalClimateModel {
         if (has(id, "yellowstone", "oak_savanna")) {
             return new Climate(0.50, 34, 12, false, false);
         }
+        // The red-palm child biome inherits its xeric climate and butte terrain
+        // from DRY_PALM_FOREST; the child ID alone does not say "desert".
+        if (has(id, "red_dry_palm_forest")) {
+            return new Climate(0.86, 12, 3, false, true);
+        }
+        // Gallery forest is a pinned maritime-wet ecosystem with subtropical
+        // vegetation; its ID does not contain the usual wet-climate keywords.
+        if (has(id, "gallery_forest")) {
+            return new Climate(0.66, 55, 17, false, false);
+        }
         if (has(id, "frozen", "snow", "ice", "tundra", "glacier", "polar", "arctic")) {
             return new Climate(-0.72, 52, 3, true, false);
         }

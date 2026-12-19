@@ -9,6 +9,7 @@ public final class SeasonalClimateModelTest {
         choicesAreDeterministicAndSpatiallyLocalized();
         seasonalTemperatureAndAridityChangeWeatherRates();
         nativeClimateOverridesMatchPinnedParents();
+        nativeBatchBiomeClimateOverridesMatchPinnedParents();
         rejectsInvalidInputs();
         System.out.println("SeasonalClimateModelTest: PASS");
     }
@@ -76,6 +77,24 @@ public final class SeasonalClimateModelTest {
                 "humid-continental Yellowstone must not be classified as cold boreal terrain");
         check(oakSavannaSpring == temperateSpring,
                 "temperate-oceanic Oak Savanna must not be classified as arid tropical savanna");
+    }
+
+    private static void nativeBatchBiomeClimateOverridesMatchPinnedParents() {
+        double gallerySummer = SeasonalClimateModel.resolve("GALLERY_FOREST", 17L, 7 * 24_000L, 0, 0)
+                .effectiveTemperature();
+        double dryPalmSummer = SeasonalClimateModel.resolve("RED_DRY_PALM_FOREST", 17L, 7 * 24_000L, 0, 0)
+                .effectiveTemperature();
+        check(dryPalmSummer > gallerySummer,
+                "xeric red palm forest should have a higher effective temperature than maritime gallery forest");
+
+        Map<SeasonalClimateModel.Weather, Integer> galleryWet = regionCounts("GALLERY_FOREST", 0, 1_000);
+        Map<SeasonalClimateModel.Weather, Integer> dryPalmWet = regionCounts("RED_DRY_PALM_FOREST", 7, 1_000);
+        int wetGalleryRegions = galleryWet.get(SeasonalClimateModel.Weather.RAIN)
+                + galleryWet.get(SeasonalClimateModel.Weather.THUNDER);
+        int wetDryPalmRegions = dryPalmWet.get(SeasonalClimateModel.Weather.RAIN)
+                + dryPalmWet.get(SeasonalClimateModel.Weather.THUNDER);
+        check(wetGalleryRegions > wetDryPalmRegions * 2,
+                "maritime-wet gallery forest must receive substantially more precipitation than dry palm forest");
     }
 
     private static void expectIllegal(Runnable action) {
