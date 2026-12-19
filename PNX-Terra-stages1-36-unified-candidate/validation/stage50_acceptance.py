@@ -27,6 +27,10 @@ EXPECTED = {
     "FANTASY_GRAIN_MARKETS": "fantasy_grain_market",
     "FANTASY_WINDMILLS": "fantasy_windmill",
     "FANTASY_AMPHITHEATRES": "fantasy_amphitheatre",
+    "FANTASY_SNOW_SHELTERS": "fantasy_snow_shelter",
+    "FANTASY_ASTRAL_GATES": "fantasy_astral_gate",
+    "FANTASY_CARAVAN_CAMPS": "fantasy_caravan_camp",
+    "FANTASY_AQUEDUCTS": "fantasy_aqueduct",
     "FANTASY_CHARCOAL_KILNS": "fantasy_charcoal_kiln",
 }
 EXPECTED_BIOMES = {
@@ -55,6 +59,10 @@ EXPECTED_FANTASY_BOUNDS = {
     "fantasy_grain_market": (-4, 0, -3, 4, 6, 3),
     "fantasy_windmill": (-4, 0, -3, 4, 11, 3),
     "fantasy_amphitheatre": (-4, 0, -3, 4, 5, 3),
+    "fantasy_snow_shelter": (-3, 0, -3, 4, 4, 3),
+    "fantasy_astral_gate": (-4, 0, -3, 4, 7, 3),
+    "fantasy_caravan_camp": (-4, 0, -3, 4, 4, 3),
+    "fantasy_aqueduct": (-4, 0, -3, 4, 6, 3),
     "fantasy_charcoal_kiln": (-7, 0, -5, 6, 8, 5),
     "fantasy_crystal_cluster": (-7, -7, -7, 7, 7, 7),
     "fantasy_floating_island": (-17, -23, -17, 17, 9, 17),
@@ -82,6 +90,10 @@ EXPECTED_DISTRIBUTOR_LAYOUTS = {
     "FANTASY_GRAIN_MARKETS": (704, 128),
     "FANTASY_WINDMILLS": (864, 128),
     "FANTASY_AMPHITHEATRES": (992, 128),
+    "FANTASY_SNOW_SHELTERS": (640, 128),
+    "FANTASY_ASTRAL_GATES": (1024, 128),
+    "FANTASY_CARAVAN_CAMPS": (800, 128),
+    "FANTASY_AQUEDUCTS": (896, 128),
     "FANTASY_CHARCOAL_KILNS": (768, 192),
     "FANTASY_CRYSTAL_CLUSTERS": (48, 20),
     "FANTASY_FLOATING_ISLANDS": (512, 64),
@@ -111,6 +123,10 @@ SURFACE_SUPPORT_FEATURES = {
     "FANTASY_GRAIN_MARKETS",
     "FANTASY_WINDMILLS",
     "FANTASY_AMPHITHEATRES",
+    "FANTASY_SNOW_SHELTERS",
+    "FANTASY_ASTRAL_GATES",
+    "FANTASY_CARAVAN_CAMPS",
+    "FANTASY_AQUEDUCTS",
     "FANTASY_CHARCOAL_KILNS",
 }
 
@@ -222,6 +238,10 @@ def main() -> None:
     regional_sites = {
         "FANTASY_WINDMILLS": {"TEMPERATE_GRASSLAND", "FANTASY_WHISPERING_PLAINS"},
         "FANTASY_AMPHITHEATRES": {"XERIC_SHRUBLAND", "DRYBRUSH", "GRASS_SAVANNA"},
+        "FANTASY_SNOW_SHELTERS": {"TUNDRA", "SNOWY_PLAINS"},
+        "FANTASY_ASTRAL_GATES": {"ENCHANTED_GROVE", "CRYSTAL_HIGHLANDS"},
+        "FANTASY_CARAVAN_CAMPS": {"SAVANNA", "GRASS_SAVANNA", "XERIC_SHRUBLAND"},
+        "FANTASY_AQUEDUCTS": {"ANCIENT_HIGHLANDS", "MESQUITE_RIFTS"},
         "FANTASY_COASTAL_BEACONS": {"SHALE_BEACH", "SHRUB_BEACH", "PALM_BEACH"},
         "FANTASY_GRAIN_MARKETS": {"TEMPERATE_GRASSLAND", "FANTASY_WHISPERING_PLAINS", "OAK_SAVANNA"},
     }
@@ -661,6 +681,21 @@ def main() -> None:
         final_block_by_coordinate = {
             coordinate: writes[-1] for coordinate, writes in writes_by_coordinate.items()
         }
+        if structure_id == "fantasy_snow_shelter":
+            require(all(final_block_by_coordinate.get((x, y, 0)) == "minecraft:air"
+                        for x in range(5) for y in (1, 2)), "Snow tunnel blocked")
+        if structure_id == "fantasy_astral_gate":
+            require(all(final_block_by_coordinate.get((x, y, 0)) == "minecraft:air"
+                        for x in (-1, 0, 1) for y in range(2, 7)), "Astral ring obstructed")
+        if structure_id == "fantasy_caravan_camp":
+            require(all(final_block_by_coordinate.get((0, y, z)) == "minecraft:air"
+                        for z in range(-3, 4) for y in range(1, 4)), "Camp aisle blocked")
+        if structure_id == "fantasy_aqueduct":
+            require(all(final_block_by_coordinate.get((x, y, z)) == "minecraft:air"
+                        for x in (-2, 2) for y in range(1, 5) for z in (-1, 0, 1)),
+                    "Aqueduct arch blocked")
+            require(all(final_block_by_coordinate.get((x, 5, 0)) == "minecraft:bricks"
+                        for x in range(-4, 5)), "Aqueduct channel discontinuous")
         if structure_id == "fantasy_windmill":
             require(all(final_block_by_coordinate.get(pos) == "minecraft:oak_log"
                         for i in range(-4, 5) for pos in ((i, 7, -3), (0, 7 + i, -3), (0, 7, -2))),
@@ -1155,9 +1190,9 @@ def main() -> None:
     fantasy_installer_text = fantasy_installer.read_text(encoding="utf-8")
     require("from hashlib import sha256" in fantasy_installer_text
             and "byte-identical installation" in fantasy_installer_text
-            and "len(feature_names) != 18" in fantasy_installer_text
-            and "len(structure_names) != 18" in fantasy_installer_text,
-            "fantasy installer must verify all eighteen feature and structure assets by SHA-256")
+            and "len(feature_names) != 22" in fantasy_installer_text
+            and "len(structure_names) != 22" in fantasy_installer_text,
+            "fantasy installer must verify all twenty-two feature and structure assets by SHA-256")
     bounds_generator = candidate / "tools" / "generate_bounds_profiles.py"
     require(bounds_generator.is_file(), "Origen bounds generator is missing")
     bounds_generator_text = bounds_generator.read_text(encoding="utf-8")
@@ -1199,7 +1234,7 @@ def main() -> None:
         "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
         "fantasy_lake", "fantasy_ruined_watchtower", "fantasy_underground_crypt",
         "fantasy_underground_hall", "fantasy_underground_catacombs",
-        "fantasy_village", "fantasy_coastal_beacon", "fantasy_grain_market", "fantasy_windmill", "fantasy_amphitheatre", "fantasy_water_bridge", "fantasy_charcoal_kiln",
+        "fantasy_village", "fantasy_coastal_beacon", "fantasy_grain_market", "fantasy_windmill", "fantasy_amphitheatre", "fantasy_snow_shelter", "fantasy_astral_gate", "fantasy_caravan_camp", "fantasy_aqueduct", "fantasy_water_bridge", "fantasy_charcoal_kiln",
     ):
         require(required_root in bounds_generator_text,
                 f"Origen bounds generator static-root gate is missing {required_root}")

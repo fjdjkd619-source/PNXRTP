@@ -62,6 +62,10 @@ FEATURE_FILES=(
   grain_markets.yml
   windmills.yml
   amphitheatres.yml
+  snow_shelters.yml
+  astral_gates.yml
+  caravan_camps.yml
+  aqueducts.yml
   charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
@@ -82,6 +86,10 @@ STRUCTURE_FILES=(
   fantasy_grain_market.tesf
   fantasy_windmill.tesf
   fantasy_amphitheatre.tesf
+  fantasy_snow_shelter.tesf
+  fantasy_astral_gate.tesf
+  fantasy_caravan_camp.tesf
+  fantasy_aqueduct.tesf
   fantasy_charcoal_kiln.tesf
 )
 for file in "${FEATURE_FILES[@]}"; do
@@ -662,10 +670,10 @@ biome_targets = {
 
 feature_names = sorted(p.name for p in (source / "features/fantasy").glob("*.yml"))
 structure_names = sorted(p.name for p in (source / "structures/fantasy").glob("*.tesf"))
-if len(feature_names) != 18:
-    raise SystemExit(f"Expected eighteen fantasy feature definitions, found {len(feature_names)}")
-if len(structure_names) != 18:
-    raise SystemExit(f"Expected eighteen fantasy structure scripts, found {len(structure_names)}")
+if len(feature_names) != 22:
+    raise SystemExit(f"Expected twenty-two fantasy feature definitions, found {len(feature_names)}")
+if len(structure_names) != 22:
+    raise SystemExit(f"Expected twenty-two fantasy structure scripts, found {len(structure_names)}")
 pairs = [(source / "features/fantasy" / name, target / "features/fantasy" / name) for name in feature_names]
 pairs += [(source / "structures/fantasy" / name, target / "structures/fantasy" / name) for name in structure_names]
 pairs += [(source / "biomes" / name, target / destination) for name, destination in biome_targets.items()]
@@ -958,6 +966,14 @@ for path in sorted(land_root.rglob("*.yml")):
         add_feature_list(path, "structures", ["FANTASY_WINDMILLS"])
     if re.search(r"(?m)^id: (XERIC_SHRUBLAND|DRYBRUSH|GRASS_SAVANNA)$", text):
         add_feature_list(path, "structures", ["FANTASY_AMPHITHEATRES"])
+    if re.search(r"(?m)^id: (TUNDRA|SNOWY_PLAINS)$", text):
+        add_feature_list(path, "structures", ["FANTASY_SNOW_SHELTERS"])
+    if re.search(r"(?m)^id: (ENCHANTED_GROVE|CRYSTAL_HIGHLANDS)$", text):
+        add_feature_list(path, "structures", ["FANTASY_ASTRAL_GATES"])
+    if re.search(r"(?m)^id: (SAVANNA|GRASS_SAVANNA|XERIC_SHRUBLAND)$", text):
+        add_feature_list(path, "structures", ["FANTASY_CARAVAN_CAMPS"])
+    if re.search(r"(?m)^id: (ANCIENT_HIGHLANDS|MESQUITE_RIFTS)$", text):
+        add_feature_list(path, "structures", ["FANTASY_AQUEDUCTS"])
     worldwide_biome_count += 1
 if worldwide_biome_count < 100:
     raise SystemExit(f"Expected broad surface-land coverage, found only {worldwide_biome_count} biome files")

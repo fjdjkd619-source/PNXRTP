@@ -51,6 +51,10 @@ required = {
     "fantasy_grain_market",
     "fantasy_windmill",
     "fantasy_amphitheatre",
+    "fantasy_snow_shelter",
+    "fantasy_astral_gate",
+    "fantasy_caravan_camp",
+    "fantasy_aqueduct",
     "fantasy_village", "fantasy_water_bridge",
 }
 missing = sorted(required - set(entries))

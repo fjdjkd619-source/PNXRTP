@@ -75,6 +75,10 @@ FEATURE_FILES=(
   grain_markets.yml
   windmills.yml
   amphitheatres.yml
+  snow_shelters.yml
+  astral_gates.yml
+  caravan_camps.yml
+  aqueducts.yml
   charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
@@ -95,6 +99,10 @@ STRUCTURE_FILES=(
   fantasy_grain_market.tesf
   fantasy_windmill.tesf
   fantasy_amphitheatre.tesf
+  fantasy_snow_shelter.tesf
+  fantasy_astral_gate.tesf
+  fantasy_caravan_camp.tesf
+  fantasy_aqueduct.tesf
   fantasy_charcoal_kiln.tesf
 )
 for feature_file in "${FEATURE_FILES[@]}"; do
