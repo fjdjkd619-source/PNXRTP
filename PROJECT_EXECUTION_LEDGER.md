@@ -454,3 +454,11 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 - Пересекающиеся target barriers используют общий `requestedAnchors` и активные `sessions`, поэтому обычный overlap не должен вызывать повторный enqueue одного source anchor; requester rejection и завершившиеся/ошибочные сессии освобождают retry lease. Это вывод из кода, не runtime telemetry. Каждый target всё равно создаёт собственный barrier/reverse-index membership; объём очереди, heap и задержки финализации не измерены.
 - Точный профильный отбор требует доказанного mapping biome → inherited feature roots → nested bounds и покрытия всех возможных origin positions source chunk; текущий scheduler получает лишь global reach. Сокращать радиус без такого proof небезопасно.
 - Runtime benchmark не повторялся: физическое WAL disk-reserve ограничение не изменилось. Runtime-стоимость fan-out, повторная обработка после ошибок и target-server latency остаются непроверенными.
+
+### Компактные барьеры cross-chunk зависимостей — 2026-12-19
+
+- В candidate scheduler убраны полные ожидаемые `TreeSet<ChunkPos>` на каждый target и per-target `HashSet<ChunkPos>` завершений; вместо них используется компактный прямоугольный envelope и `BitSet`. Reverse-index рёбра, anchor request dedupe, глобальный reach и проверка завершения всех anchors сохранены.
+- Re-registration существующего target/reach больше не повторяет durable completion lookup каждого anchor. Новый barrier по-прежнему восстанавливает WAL completion markers при первом создании.
+- Точечный Java25 compile (`--release 25 -Xlint:all -Werror`) PASS. Geometry regression (847 combinations) прошла в Stage17 до первой операции WAL. Полный Stage17 не прошёл setup: `Journal FileStore physical disk reservation denied`, известный blocker; scheduler lifecycle тесты не запускались этим прогоном.
+- Exact biome/root source filtering оставлен open: Gaussian biome blend не имеет доказанного конечного displacement, следовательно текущая точность недостаточна для безопасного сужения envelope.
+- Изменены candidate `CrossChunkDependencyScheduler.java`, `Stage17DependencySchedulerTest.java`, recovery state, validation/evidence, roadmap и technical history. Изменения пока не закоммичены/не опубликованы на момент записи.

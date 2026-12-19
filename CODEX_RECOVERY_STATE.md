@@ -1,5 +1,14 @@
 # Актуализация документации — 2026-12-18
 
+### Checkpoint разработки — 2026-12-19, компактный cross-chunk barrier
+
+- Активная ветка `codespace-special-engine-x9p9577r6jpf9vwr`; исходный HEAD `c1901ce` (`docs: record dependency fanout audit`). Проверено: рабочие изменения относятся только к кандидату; ветка upstream совпадала с этим HEAD перед текущими изменениями.
+- В `CrossChunkDependencyScheduler` заменено сохраняемое на каждый target полное `TreeSet<ChunkPos>` на компактный прямоугольный `AnchorEnvelope` (четыре границы и count), а множество завершённых anchors — на `BitSet` с row-major индексом. Перебор и `expectedAnchors()` сохраняют прежнюю геометрию, порядок `x` затем `z` и весь консервативный envelope. Reverse index `barriersByAnchor` и дедупликация запросов не ослаблены.
+- Повторная регистрация того же target/reach (в частности, между cross-chunk apply и populate stages) больше не строит 1,089-элементный набор и не повторно опрашивает durable completion state для каждого anchor. Первый созданный barrier по-прежнему восстанавливает подтверждённые WAL anchors; текущие завершения и дальше поступают через тот же reverse index.
+- Биомно-профильный отбор источников не включён: pinned ConfigPack использует GAUSSIAN blending с неограниченным sampler displacement, поэтому конечное доказательство всех возможных biome→inherited roots→nested bounds→origins пока отсутствует. В этом случае сохраняется full conservative global reach; envelope не уменьшался.
+- Проверка: scheduler и его Stage17 test sources скомпилированы на JDK25 с `--release 25 -Xlint:all -Werror`. Stage17 geometry regression сравнила новый публичный набор с независимым reference formula для 847 комбинаций target/reach (−5…5, reaches 0/1/15/16/30/46/256); assertions завершились до WAL setup. Полный Stage17 сценарий остановился на ранее известном `Journal FileStore physical disk reservation denied` при открытии WAL, до scheduler lifecycle assertions; это не принято за успех runtime.
+- Незавершённые gates: новые изменения ещё не перенесены на pinned adapter через `apply-stages1-48.sh`, Stage17 full journal lifecycle, constrained Nexuz-like runtime, durable target finalization, R16 full content, физические сезонные изменения и реальная проверка сохранения/перезапуска. Свободно на workspace было 2.6 GiB; известный WAL disk-reserve блокер не повторно диагностировался.
+
 ### Checkpoint разработки — 2026-12-19, после core/adapter проверки
 
 - Активная ветка `codespace-special-engine-x9p9577r6jpf9vwr`; исходный HEAD перед этой группой — `fd0e9ec` (`test: verify native biome inheritance routes`). Рабочее изменение: расширен `test_native_biome_routes.py` со 4 до всех 13 подключённых native profiles; записать отдельным commit после повторных локальных проверок.

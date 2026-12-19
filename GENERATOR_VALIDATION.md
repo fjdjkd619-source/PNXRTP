@@ -341,3 +341,7 @@ R16 исправления test/tooling:Comparator import в PlacementDigest; St
 - [build-tasks.md](https://github.com/fjdjkd619-source/PNXRTP/blob/89ccc25272d96ada24a50cfc2eabb16c25f27ea1/PNX-Terra-stages1-36-unified-candidate/validation/build-tasks.md)
 - [BUILD-001.md](https://github.com/fjdjkd619-source/PNXRTP/blob/89ccc25272d96ada24a50cfc2eabb16c25f27ea1/validation/evidence/BUILD-001.md)
 - [STEP-1-OPEN-ITEMS.md](https://github.com/fjdjkd619-source/PNXRTP/blob/89ccc25272d96ada24a50cfc2eabb16c25f27ea1/validation/evidence/STEP-1-OPEN-ITEMS.md)
+
+### Scheduler barrier compaction — 2026-12-19
+
+`TargetBarrier` хранит границы прямоугольника и count вместо persistent expected `TreeSet`; completed anchors кодируются row-major `BitSet`. Геометрия/порядок сохранены, публичный `expectedAnchors()` строится из того же envelope. Повторная регистрация пропускает повторную durable lookup: начальная recovery lookup выполнена при создании barrier, live markers доставляются reverse index. Это уменьшает объектный граф и повторные чтения, но не fan-out anchors и не общий reverse index. Stage17 compare-to-reference geometry assertions прошли; WAL lifecycle не завершён из-за известного physical disk reservation gate. Точного biome filter всё ещё нет: Gaussian stage blending не доказан ограниченным по offset.

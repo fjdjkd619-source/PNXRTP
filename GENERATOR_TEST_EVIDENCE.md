@@ -474,3 +474,9 @@ State125 evidence `/tmp/PNXRTP-continuation/state125-rPmtGa/baseline`, world `/t
 - Source inspection: `requestedAnchors` plus `sessions` deduplicate normal overlapping submissions; rejected/failed requests can be retried. Every target still keeps its own barrier membership and reverse-index edges. No queue, memory, generation-throughput, or finalization-latency measurements are available.
 - Exact biome/profile selection needs resolved inherited biome-feature-root mapping and proof covering every possible origin within each source chunk. Reducing reach without that proof would risk missed structures.
 - Runtime benchmark not run because the previously established physical WAL reservation gate is unchanged. No attempts to bypass it or repeat disk diagnostics were made.
+
+### Компактное представление target barriers — 2026-12-19
+
+- JDK25 `javac --release 25 -Xlint:all -Werror`: candidate `CrossChunkDependencyScheduler` и обновлённый Stage17 test компилируются.
+- Stage17 geometry assertions сравнили результат с независимым floor/ceil reference для 847 комбинаций coordinates/reaches, включая отрицательные координаты, reach 46 и 256. Assertions прошли; затем запуск остановился на открытии WAL (`Journal FileStore physical disk reservation denied`), до barrier/recovery lifecycle. Это geometry/compile evidence, не полный test PASS.
+- Новый compact representation сохраняет count и все source anchors; существующий `barriersByAnchor` reverse index остается объектным edge map и пока является значительной частью стоимости при большом числе target chunks. Runtime heap/time savings не измерены.

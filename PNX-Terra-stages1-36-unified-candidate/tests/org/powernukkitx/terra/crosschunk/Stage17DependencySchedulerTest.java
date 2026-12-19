@@ -23,6 +23,13 @@ public final class Stage17DependencySchedulerTest {
         check(excessiveEnvelopeRejected,"extreme dependency envelope is rejected before anchor-set allocation");
         Set<ChunkPos> neg=CrossChunkDependencyScheduler.expectedAnchors(new ChunkPos(-1,-1),16,16);
         check(neg.contains(new ChunkPos(-2,-2))&&neg.contains(new ChunkPos(-1,-1))&&neg.contains(new ChunkPos(0,0)),"negative and positive overlap envelope");
+        for(int targetX=-5;targetX<=5;targetX++)for(int targetZ=-5;targetZ<=5;targetZ++)
+            for(int reach:new int[]{0,1,15,16,30,46,256}){
+                ChunkPos target=new ChunkPos(targetX,targetZ);
+                check(CrossChunkDependencyScheduler.expectedAnchors(target,reach,reach)
+                                .equals(referenceAnchors(target,reach,reach)),
+                        "compact envelope preserves conservative geometry at "+target+" reach="+reach);
+            }
 
         Path journalRoot=Files.createTempDirectory("pnx-stage17-");
         Path wal=journalRoot.resolve("world.wal");
@@ -224,6 +231,16 @@ public final class Stage17DependencySchedulerTest {
         }
 
         System.out.println("Stage17DependencySchedulerTest: PASS");
+    }
+    private static Set<ChunkPos> referenceAnchors(ChunkPos target,int reachX,int reachZ){
+        long minX=(long)target.x()*16,maxX=minX+15,minZ=(long)target.z()*16,maxZ=minZ+15;
+        int firstX=Math.toIntExact(-Math.floorDiv(-(minX-reachX-15),16));
+        int lastX=Math.toIntExact(Math.floorDiv(maxX+reachX,16));
+        int firstZ=Math.toIntExact(-Math.floorDiv(-(minZ-reachZ-15),16));
+        int lastZ=Math.toIntExact(Math.floorDiv(maxZ+reachZ,16));
+        Set<ChunkPos> anchors=new TreeSet<>();
+        for(int x=firstX;x<=lastX;x++)for(int z=firstZ;z<=lastZ;z++)anchors.add(new ChunkPos(x,z));
+        return anchors;
     }
     static void check(boolean value,String message){if(!value)throw new AssertionError(message);}
 }

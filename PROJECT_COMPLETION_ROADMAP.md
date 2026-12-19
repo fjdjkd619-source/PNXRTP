@@ -299,3 +299,9 @@ The old stage reports, dossers, validation outputs, scripts, patch files and run
 - Для pinned catalog 235 admitted profiles, среди них 113 runtime-bounded: static maximum 46 blocks/49 anchors, полный reach 256 blocks/1,089 anchors на target (22.22× геометрических кандидатов). Это статический расчёт, не измерение runtime performance.
 - Shared requester set и active anchor sessions предотвращают обычные повторные enqueue для overlapping targets; per-target barrier membership остаётся. Queue size, peak memory и finalization latency не измерены из-за прежнего физического WAL disk-reserve gate.
 - Уменьшать reach нельзя. Профильный точный отбор требует доказанного mapping resolved biomes → inherited features → nested roots и полного покрытия возможных biome origins в source chunk. Runtime performance gates открыты.
+
+### Проверка реализации scheduler fan-out — 2026-12-19
+
+- Candidate scheduler теперь хранит прежний conservative rectangular dependency envelope компактно (`AnchorEnvelope`) и учёт completion в `BitSet`; повторная регистрация не строит объектный набор и не повторяет full durable lookup. Геометрия/порядок anchors сохранены; тест сравнивает 847 координатных/радиусных комбинаций с независимым reference formula.
+- Это сокращает per-target retained object graph и повторную работу, но **не сокращает полный набор source requests или reverse-index memberships**. Целевая throughput/heap/latency ещё не измерена. Следующее безопасное направление — доказательство конечного mapping для feature-stage biome blending; пока Gaussian sampler остается без ограниченного радиуса, должен действовать полный global reach.
+- Stage17 достиг WAL open, но остановлен физическим disk-reserve admission. Не закрыты real-server runtime, multi-target durability, chunk save/restart и целевые характеристики. Полнота генератора остаётся **NOT COMPLETE / NOT ACCEPTED**.
