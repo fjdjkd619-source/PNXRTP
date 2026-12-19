@@ -1,0 +1,24 @@
+id: TIDAL_GROTTO_CLIFFS
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_MARITIME_DRY
+  - EQ_SEA_CAVES
+  - CARVING_OCEAN
+  - BASE
+color: $biomes/colors.yml:TIDAL_GROTTO_CLIFFS
+vanilla: minecraft:stony_shore
+
+tags:
+  - LAND_CAVES
+  - USE_RIVER
+
+palette:
+  - BLOCK:minecraft:stone: $meta.yml:top-y
+  - SHALE_BEACH: ${meta.yml:ocean-level} + 14
+  - << meta.yml:palette-bottom
+
+features:
+  landforms:
+    - RIVER_BOULDERS
+  postprocessors:
+    - COASTAL_WATER_POOLS

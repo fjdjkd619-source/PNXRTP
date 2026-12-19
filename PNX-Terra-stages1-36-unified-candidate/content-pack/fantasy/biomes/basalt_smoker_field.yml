@@ -1,0 +1,17 @@
+id: BASALT_SMOKER_FIELD
+type: BIOME
+extends:
+  - ENVIRONMENT_MARINE_OCEAN
+  - EQ_SUBMERGED_SPIKES
+  - CARVING_OCEAN
+  - BASE
+color: $biomes/colors.yml:BASALT_SMOKER_FIELD
+vanilla: minecraft:deep_ocean
+
+palette:
+  - BASALT_TUFF_OCEAN: $meta.yml:top-y
+  - << meta.yml:palette-bedrock
+
+features:
+  landforms:
+    - HYDROTHERMAL_VENTS

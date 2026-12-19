@@ -10,6 +10,9 @@ import yaml
 
 
 ROUTES = {
+    "BASALT_SMOKER_FIELD": ("climate", "temperate-deep-ocean", "biomes/ocean/temperate/fantasy/basalt_smoker_field.yml", ('ENVIRONMENT_MARINE_OCEAN', 'EQ_SUBMERGED_SPIKES', 'CARVING_OCEAN'), ('HYDROTHERMAL_VENTS',), ("BASALT_TUFF_OCEAN",)),
+    "MESQUITE_RIFTS": ("climate", "temperate-steppe-flat", "biomes/land/dry/fantasy/mesquite_rifts.yml", ('ENVIRONMENT_LAND_DRY_WARM_SEMI_ARID', 'EQ_CRACKED_FLATS', 'CARVING_LAND'), ('DEAD_BUSHES', 'CACTUS_SPARSE', 'MESQUITE_TREES', 'DEAD_TREES_SPARSE'), ("XERIC",)),
+    "TIDAL_GROTTO_CLIFFS": ("climate", "boreal-coast-highlands", "biomes/land/maritime/dry/fantasy/tidal_grotto_cliffs.yml", ('ENVIRONMENT_LAND_MARITIME_DRY', 'EQ_SEA_CAVES', 'CARVING_OCEAN'), ('RIVER_BOULDERS', 'COASTAL_WATER_POOLS'), ("SHALE_BEACH",)),
     "TEMPERATE_GRASSLAND": ("climate", "temperate-warm-flat", "biomes/land/temperate/oceanic/plain/temperate_grassland.yml",
                             ("EQ_LAND", "ENVIRONMENT_LAND_TEMPERATE_OCEANIC"), ("SPARSE_OAK_TREES", "POPPY_PATCH"), ("GRASS", "MUD")),
     "SWAMP_RIVER": ("river", "USE_SWAMP_RIVER", "biomes/river/unique/swamp_river.yml",
@@ -147,6 +150,14 @@ def validate(config: Path) -> None:
         (config / "biome-distribution/stages/set_biomes_in_climates.yml").read_text(encoding="utf-8")
     )["stages"][0]["to"]
     colors = yaml.safe_load((biome_root / "colors.yml").read_text(encoding="utf-8"))
+    regional_choices = {
+        "boreal-coast-highlands": [{"ROCKY_SEA_CAVES": 5}, {"TIDAL_GROTTO_CLIFFS": 1}],
+        "temperate-steppe-flat": [{"XERIC_SHRUBLAND": 4}, {"DRYBRUSH": 4}, {"MESQUITE_RIFTS": 1}],
+        "temperate-deep-ocean": [{"DEEP_OCEAN": 6}, {"DEEP_DEPTHS": 6}, {"BASALT_SMOKER_FIELD": 1}],
+    }
+    for bucket, expected in regional_choices.items():
+        if climate.get(bucket) != expected:
+            raise ValueError(f"{bucket}: regional choices or weights changed")
     terrain_signatures = set()
 
     for biome_id, (route_kind, bucket, relative, required_parents, required_features, required_palettes) in ROUTES.items():

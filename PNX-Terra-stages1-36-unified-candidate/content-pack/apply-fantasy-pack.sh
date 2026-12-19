@@ -88,6 +88,9 @@ for file in "${STRUCTURE_FILES[@]}"; do
 done
 
 BIOME_FILES=(
+  basalt_smoker_field.yml
+  mesquite_rifts.yml
+  tidal_grotto_cliffs.yml
   crystal_highlands.yml
   enchanted_grove.yml
   ancient_highlands.yml
@@ -123,6 +126,9 @@ install -m 0644 "$PACK/biomes/fantasy_moss_grotto.yml" \
 install -m 0644 "$PACK/biomes/fantasy_deepslate_abyss.yml" \
   "$TERRA_CONFIG/biomes/cave/fantasy/fantasy_deepslate_abyss.yml"
 
+install -D -m 0644 "$PACK/biomes/tidal_grotto_cliffs.yml" "$TERRA_CONFIG/biomes/land/maritime/dry/fantasy/tidal_grotto_cliffs.yml"
+install -D -m 0644 "$PACK/biomes/mesquite_rifts.yml" "$TERRA_CONFIG/biomes/land/dry/fantasy/mesquite_rifts.yml"
+install -D -m 0644 "$PACK/biomes/basalt_smoker_field.yml" "$TERRA_CONFIG/biomes/ocean/temperate/fantasy/basalt_smoker_field.yml"
 # Register all fantasy cave variants in Terra's native LAND_CAVES extrusion.
 # Keep the upstream cellular sampler and cave-height interval unchanged.
 python3 - "$TERRA_CONFIG/biome-distribution/extrusions/add_cave_biomes.yml" <<'PY'
@@ -173,6 +179,9 @@ import re, sys
 colors_path, climates_path = map(Path, sys.argv[1:])
 colors = colors_path.read_text(encoding="utf-8")
 color_entries = {
+    "BASALT_SMOKER_FIELD": "0x19394d",
+    "MESQUITE_RIFTS": "0xba9757",
+    "TIDAL_GROTTO_CLIFFS": "0x657c87",
     "CRYSTAL_HIGHLANDS": "0x72b8c9",
     "ENCHANTED_GROVE": "0x477a52",
     "ANCIENT_HIGHLANDS": "0x8c8065",
@@ -218,6 +227,20 @@ def add_to_bucket(bucket, biome):
     if re.search(rf"(?m)^        - {re.escape(biome)}:", match.group(2)):
         return
     climates = climates[:match.end()] + f"        - {biome}: 1\n" + climates[match.end():]
+def regional_bucket(bucket, biome, native):
+    global climates
+    match = re.search(rf"(?m)^      {bucket}:\n((?:        - [^\n]+\n)+)", climates)
+    if not match:
+        raise SystemExit(f"Missing regional bucket {bucket}")
+    original = "".join(f"        - {key}: 1\n" for key in native)
+    installed = "".join(f"        - {key}: {value}\n" for key, value in native.items()) + f"        - {biome}: 1\n"
+    if match[1] not in (original, installed):
+        raise SystemExit(f"Unexpected regional choices in {bucket}")
+    climates = climates[:match.start(1)] + installed + climates[match.end(1):]
+
+regional_bucket("boreal-coast-highlands", "TIDAL_GROTTO_CLIFFS", {'ROCKY_SEA_CAVES': 5})
+regional_bucket("temperate-steppe-flat", "MESQUITE_RIFTS", {'XERIC_SHRUBLAND': 4, 'DRYBRUSH': 4})
+regional_bucket("temperate-deep-ocean", "BASALT_SMOKER_FIELD", {'DEEP_OCEAN': 6, 'DEEP_DEPTHS': 6})
 # Keep the tropical choices dominant, preserving their relative weights.
 add_to_bucket("temperate-warm-flat", "TEMPERATE_GRASSLAND")
 for bucket, additions in {
@@ -616,6 +639,9 @@ import sys
 
 source, target = map(Path, sys.argv[1:])
 biome_targets = {
+    "basalt_smoker_field.yml": "biomes/ocean/temperate/fantasy/basalt_smoker_field.yml",
+    "mesquite_rifts.yml": "biomes/land/dry/fantasy/mesquite_rifts.yml",
+    "tidal_grotto_cliffs.yml": "biomes/land/maritime/dry/fantasy/tidal_grotto_cliffs.yml",
     "crystal_highlands.yml": "biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml",
     "enchanted_grove.yml": "biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml",
     "ancient_highlands.yml": "biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml",

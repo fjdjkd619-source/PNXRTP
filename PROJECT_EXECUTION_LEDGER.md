@@ -1,5 +1,7 @@
 # PNXRTP — журнал исполнения и восстановленная хронология
 
+0.9.34 — TIDAL_GROTTO_CLIFFS, MESQUITE_RIFTS и BASALT_SMOKER_FIELD. Веса внутри списков 1/6, 1/9 и 1/13 соответственно. Повторная установка, 24 маршрута, R16 inputs и Stage50 Python PASS. Каталог 238 корней совпал побайтово. Runtime открыт.
+
 ### Полнота dependency horizon для finite runtime-bounded roots
 
 - Аудит подтвердил дефект реализации: `PNXServerWorld.beginPlacement()` принимал профили из ConfigPack catalog с конечным `RUNTIME_BOUNDED_FALLBACK` envelope, а `OrigenBoundsCatalog.maxHorizontalReach()` исключал их. Поэтому target barrier мог не включить source anchors, чьи размещения были разрешены guard’ом.

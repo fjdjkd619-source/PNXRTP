@@ -28,6 +28,9 @@ EXPECTED = {
     "FANTASY_CHARCOAL_KILNS": "fantasy_charcoal_kiln",
 }
 EXPECTED_BIOMES = {
+    "BASALT_SMOKER_FIELD": "biomes/ocean/temperate/fantasy/basalt_smoker_field.yml",
+    "MESQUITE_RIFTS": "biomes/land/dry/fantasy/mesquite_rifts.yml",
+    "TIDAL_GROTTO_CLIFFS": "biomes/land/maritime/dry/fantasy/tidal_grotto_cliffs.yml",
     "CRYSTAL_HIGHLANDS": "biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml",
     "ENCHANTED_GROVE": "biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml",
     "ANCIENT_HIGHLANDS": "biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml",
