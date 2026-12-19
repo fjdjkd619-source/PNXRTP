@@ -11,6 +11,7 @@ public final class SeasonalClimateModelTest {
         nativeClimateOverridesMatchPinnedParents();
         nativeBatchBiomeClimateOverridesMatchPinnedParents();
         mappedBiomeClimateDrivesWeather();
+        surfaceCycle();
         rejectsInvalidInputs();
         System.out.println("SeasonalClimateModelTest: PASS");
     }
@@ -60,6 +61,42 @@ public final class SeasonalClimateModelTest {
             counts.compute(state.weather(), (ignored, count) -> count + 1);
         }
         return counts;
+    }
+
+    private static void surfaceCycle() {
+        for (int cx = -16; cx <= 16; cx++) {
+            boolean[] visited = new boolean[256];
+            for (long tick = 0; tick < 4096; tick++) {
+                if (((tick + 31L * cx - 17L) & 15) != 0) continue;
+                int index = SeasonalClimateModel.surfaceColumn(tick, cx, -1);
+                check(!visited[index], "duplicate column");
+                visited[index] = true;
+            }
+            for (boolean hit : visited) check(hit, "missed column");
+        }
+        var winter = new SeasonalClimateModel.State(SeasonalClimateModel.Season.WINTER,
+                SeasonalClimateModel.Weather.RAIN, -0.07);
+        var summer = SeasonalClimateModel.resolve("taiga", 0.25, 0.8, 41L, 168000L, -2, 3);
+        int snow = 0;
+        for (int i = 1; i <= 6; i++) {
+            snow = SeasonalClimateModel.nextCover(winter, snow, false, 0);
+            check(snow == Math.min(i, 4), "snow depth");
+        }
+        for (int i = 3; i >= 0; i--) {
+            snow = SeasonalClimateModel.nextCover(summer, snow, false, 0);
+            check(snow == i, "gradual melt");
+        }
+        check(SeasonalClimateModel.nextCover(winter, 0, true, 0) == 5, "freeze");
+        check(SeasonalClimateModel.nextCover(summer, 5, false, 0) == 0, "thaw");
+        check(SeasonalClimateModel.nextCover(winter, 0, true, 12) == 0, "lit source");
+        check(SeasonalClimateModel.nextCover(summer, -1, false, 0) == -1, "protected surface");
+        for (int i = 0; i < 256; i++) {
+            var dry = SeasonalClimateModel.resolve("dry", 0.25, 0, i, 504000L, -1, 0);
+            check(SeasonalClimateModel.nextCover(dry, 0, false, 0) == 0, "dry snowfall");
+            check(SeasonalClimateModel.resolve("surface", 0.25, 0.8, i, 504000L, -1, 0)
+                    .equals(SeasonalClimateModel.resolve("taiga", 0.25, 0.8, i, 504000L, -1, 0)),
+                    "player and surface weather disagree");
+        }
     }
 
     private static void rejectsInvalidInputs() {

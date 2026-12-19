@@ -1,0 +1,126 @@
+--- a/src/main/java/org/powernukkitx/level/format/Chunk.java
++++ b/src/main/java/org/powernukkitx/level/format/Chunk.java
+@@ -782,6 +782,7 @@
+             }
+ 
+             section.setBlockState(x, localY, z, blockstate, layer, oldState);
++            if (oldState != blockstate) protectSeasonalColumn(x, z);
+ 
+             if (oldState != blockstate && ChunkRainHeightMap.isCached(this, x, z) && (ChunkRainHeightMap.obstructsRain(blockstate) != ChunkRainHeightMap.obstructsRain(oldState))) {
+                 ChunkRainHeightMap.invalidateAfterBlockChange(this, x, y, z);
+@@ -806,14 +807,43 @@
+ 
+     @Override
+     public void setBlockState(int x, int y, int z, BlockState blockstate, int layer) {
++        writeState(x, y, z, blockstate, layer, null, 0, 0);
++    }
++
++    public interface RegionalClimate {
++        void tickSurface(Level level, Chunk chunk);
++    }
++
++    public static final String SURFACE_KEY = "terra:seasonal_surface_v1";
++
++    void protectSeasonalColumn(int x, int z) {
++        if (!isGenerationComplete() || !extraData.containsIntArray(SURFACE_KEY)) return;
++        int[] columns = extraData.getIntArray(SURFACE_KEY);
++        if (columns.length == 256) columns[z * 16 + x] = -1;
++    }
++
++    public boolean changeSurface(int x, int y, int z, BlockState expected, BlockState replacement,
++                                 int previous, int next) {
++        return writeState(x, y, z, replacement, 0, expected, previous, next);
++    }
++
++    private boolean writeState(int x, int y, int z, BlockState blockstate, int layer,
++                               BlockState expected, int previous, int next) {
+         long blockStamp = blockLock.writeLock();
+         long heightAndBiomeStamp = 0L;
+ 
+         try {
+-            setChangedForSave();
++
+             ChunkSection section = getOrCreateSection(y >> 4);
+             int localY = y & 0x0f;
+             BlockState oldState = section.getBlockState(x, localY, z, layer);
++            int[] columns = null;
++            if (expected != null) {
++                columns = extraData.getIntArray(SURFACE_KEY);
++                if (columns.length != 256 || columns[z * 16 + x] != previous || previous < 0
++                        || oldState != expected || section.getBlockState(x, localY, z, 1) != BlockAir.STATE) return false;
++            }
++            setChangedForSave();
+             int oldHeightMask = 0;
+             int newHeightMask = 0;
+ 
+@@ -827,6 +857,8 @@
+             }
+ 
+             section.setBlockState(x, localY, z, blockstate, layer, oldState);
++            if (columns != null) columns[z * 16 + x] = next;
++            else if (oldState != blockstate) protectSeasonalColumn(x, z);
+ 
+             if (oldState != blockstate && ChunkRainHeightMap.isCached(this, x, z) && (ChunkRainHeightMap.obstructsRain(blockstate) != ChunkRainHeightMap.obstructsRain(oldState))) {
+                 ChunkRainHeightMap.invalidateAfterBlockChange(this, x, y, z);
+@@ -837,6 +869,7 @@
+             }
+ 
+             updateBorderBlockMap(x, z, oldState, blockstate);
++            return true;
+         } finally {
+             if (heightAndBiomeStamp != 0L) {
+                 heightAndBiomeLock.unlockWrite(heightAndBiomeStamp);
+--- a/src/main/java/org/powernukkitx/level/format/UnsafeChunk.java
++++ b/src/main/java/org/powernukkitx/level/format/UnsafeChunk.java
+@@ -168,6 +168,7 @@
+         }
+ 
+         section.setBlockState(x, localY, z, blockstate, layer, oldState);
++        if (oldState != blockstate) chunk.protectSeasonalColumn(x, z);
+ 
+         if (oldState != blockstate) {
+             if (ChunkRainHeightMap.isCached(chunk, x, z) && (ChunkRainHeightMap.obstructsRain(blockstate) != ChunkRainHeightMap.obstructsRain(oldState))) {
+@@ -198,6 +199,7 @@
+         }
+ 
+         section.setBlockState(x, localY, z, blockstate, layer, oldState);
++        if (oldState != blockstate) chunk.protectSeasonalColumn(x, z);
+ 
+         if (oldState != blockstate) {
+             if (ChunkRainHeightMap.isCached(chunk, x, z) && (ChunkRainHeightMap.obstructsRain(blockstate) != ChunkRainHeightMap.obstructsRain(oldState))) {
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -3094,7 +3094,14 @@
+         if (tickSpeed <= 0) return;
+ 
+         if (requireProvider() instanceof LevelDBProvider levelDBProvider) {
+-            levelDBProvider.tickBiomeSnowPrecipitation(chunk, tickSpeed);
++            if (generator instanceof Chunk.RegionalClimate climate && chunk.getExtraData().containsIntArray(Chunk.SURFACE_KEY) && getDimensionData().getDimensionId() == DIMENSION_OVERWORLD) {
++                if (chunk instanceof Chunk live && live.isGenerationComplete() && live.isAvailable()
++                        && ((getCurrentTick() + 31L * live.getX() + 17L * live.getZ()) & 15) == 0) {
++                    climate.tickSurface(this, live);
++                }
++            } else {
++                levelDBProvider.tickBiomeSnowPrecipitation(chunk, tickSpeed);
++            }
+         }
+ 
+         long randomTick = chunk.getRandomBlockUpdateScheduler().getLastTick() + tickSpeed;
+@@ -5895,6 +5902,17 @@
+         queueRuntimeLightingUpdate(chunk, x, blockY, z, layer, statePrevious, state, oldSkyStart);
+     }
+ 
++    public void changeRegionalSurface(Chunk chunk, int x, int y, int z, BlockState expected,
++                                      BlockState replacement, int previous, int next) {
++        if (isClosing() || getChunkIfLoaded(x >> 4, z >> 4) != chunk || !chunk.isGenerationComplete()
++                || !chunk.isAvailable() || expected == null || replacement == null) return;
++        int sky = getRuntimeDirectSkyStart(chunk, x & 15, z & 15);
++        if (chunk.changeSurface(x & 15, y, z & 15, expected, replacement, previous, next)) {
++            addBlockChange(x, y, z, 0);
++            queueRuntimeLightingUpdate(chunk, x, y, z, 0, expected, replacement, sky);
++        }
++    }
++
+     /**
+      * @param x the x
+      * @param y the y

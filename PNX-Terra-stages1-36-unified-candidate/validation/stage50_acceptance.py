@@ -406,6 +406,7 @@ def main() -> None:
     plains_data = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_WHISPERING_PLAINS"]).read_text(encoding="utf-8")) or {}
     require("EQ_FLAT_BUMPY" in plains_data.get("extends", []),
             "FANTASY_WHISPERING_PLAINS: pinned EQ_FLAT_BUMPY terrain inheritance missing")
+    require(plains_data["features"]["trees"].count("SPARSE_OAK_TREES") == 1, "Whispering Plains sparse oak route")
     plains_structures = plains_data.get("features", {}).get("structures", [])
     for feature_id in ("FANTASY_LAKES", "FANTASY_VILLAGES", "FANTASY_HOMESTEADS", "FANTASY_WATER_BRIDGES"):
         require(feature_id in plains_structures,
@@ -417,6 +418,7 @@ def main() -> None:
     require("USE_RIVER" in valleys_data.get("tags", []),
             "FANTASY_WHISPERING_VALLEYS: river integration tag missing")
     valleys_features = valleys_data.get("features", {})
+    require(valleys_features["landforms"].count("SMALL_MOSSY_BOULDER_PATCHES") == 1, "Whispering Valleys boulder route")
     require("TRAVERTINE_WATER" in valleys_features.get("preprocessors", []),
             "FANTASY_WHISPERING_VALLEYS: waterfall water preprocessor missing")
     require("TRAVERTINE_WATERFALLS" in valleys_features.get("postprocessors", []),

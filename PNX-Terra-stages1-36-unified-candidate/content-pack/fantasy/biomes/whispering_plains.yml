@@ -19,6 +19,8 @@ palette:
   - << meta.yml:palette-bottom
 
 features:
+  trees:
+    - SPARSE_OAK_TREES
   flora:
     - TALL_GRASS
     - WHITE_FLOWER_COVER

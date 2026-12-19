@@ -18,7 +18,7 @@ public final class SeasonalClimateModel {
         if (biomeId == null || biomeId.isBlank()) throw new IllegalArgumentException("biomeId is blank");
         if (worldTime < 0) throw new IllegalArgumentException("worldTime must be non-negative");
         String id = biomeId.toLowerCase(Locale.ROOT);
-        return resolve(id, classify(id), worldSeed, worldTime, regionX, regionZ);
+        return resolve(classify(id), worldSeed, worldTime, regionX, regionZ);
     }
 
     /** Resolves weather from the climate values of the biome actually mapped to Bedrock. */
@@ -35,10 +35,10 @@ public final class SeasonalClimateModel {
         int rainChance = (int) Math.round(downfall * 75.0);
         boolean arid = downfall < 0.15 && baseTemperature > 0.5;
         Climate climate = new Climate(baseTemperature, rainChance, Math.min(25, rainChance / 3), arid);
-        return resolve(biomeId.toLowerCase(Locale.ROOT), climate, worldSeed, worldTime, regionX, regionZ);
+        return resolve(climate, worldSeed, worldTime, regionX, regionZ);
     }
 
-    private static State resolve(String id, Climate climate, long worldSeed, long worldTime,
+    private static State resolve(Climate climate, long worldSeed, long worldTime,
                                  int regionX, int regionZ) {
         long day = worldTime / 24_000L;
         long seasonIndex = (day / DAYS_PER_SEASON) & 3L;
@@ -55,8 +55,7 @@ public final class SeasonalClimateModel {
                 ^ (long) regionX * 0x9E3779B97F4A7C15L
                 ^ (long) regionZ * 0xC2B2AE3D27D4EB4FL
                 ^ weatherWindow * 0x165667B19E3779F9L
-                ^ (long) season.ordinal() * 0x85EBCA77C2B2AE63L
-                ^ (long) id.hashCode() * 0x27D4EB2F165667C5L);
+                ^ (long) season.ordinal() * 0x85EBCA77C2B2AE63L);
         int roll = (int) Long.remainderUnsigned(sample, 100);
         int rainChance = climate.rainChance + switch (season) {
             case SPRING -> 8;
@@ -64,7 +63,7 @@ public final class SeasonalClimateModel {
             case AUTUMN -> 2;
             case WINTER -> temperature <= 0.15 ? 12 : -10;
         };
-        if (roll >= clamp(rainChance, 0, 85)) return new State(season, Weather.CLEAR, temperature);
+        if (climate.rainChance == 0 || roll >= clamp(rainChance, 0, 85)) return new State(season, Weather.CLEAR, temperature);
         int thunderChance = climate.thunderChance + switch (season) {
             case SPRING -> 1;
             case SUMMER -> 8;
@@ -75,6 +74,20 @@ public final class SeasonalClimateModel {
         Weather weather = thunderRoll < clamp(thunderChance, 0, 35) && temperature > -0.2
                 ? Weather.THUNDER : Weather.RAIN;
         return new State(season, weather, temperature);
+    }
+
+    // A coprime stride visits all columns once per 4096 level ticks.
+    static int surfaceColumn(long tick, int cx, int cz) {
+        return (int) ((tick >>> 4) * 157 + cx * 73L + cz * 113L) & 255;
+    }
+
+    // Zero denotes an untouched surface, 1..4 snow layers, 5 frozen source water.
+    static int nextCover(State climate, int cover, boolean water, int light) {
+        if (cover < 0 || cover > 5) return cover;
+        double temperature = climate.effectiveTemperature();
+        if (light > 11 || temperature > 0.15) return cover == 5 ? 0 : Math.max(0, cover - 1);
+        if (water || cover == 5) return temperature <= 0.05 ? 5 : cover;
+        return climate.weather() == Weather.CLEAR ? cover : Math.min(4, cover + 1);
     }
 
     private static Climate classify(String id) {

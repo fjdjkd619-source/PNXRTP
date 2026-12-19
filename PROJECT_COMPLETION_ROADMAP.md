@@ -315,3 +315,7 @@ The old stage reports, dossers, validation outputs, scripts, patch files and run
 ### Current environment note — 2026-12-19
 
 The current cloud session has 2.6 GiB free and only Java 21 runtime (no compiler); existing seasonal test classes target Java 25. Seasonal static wiring and pinned ConfigPack route validation pass, but Java model rerun/full Adapter compilation and live regional physical precipitation remain open. Keep the disk reserve and target server requirements unchanged. Per-player weather display does not feed Core's global biome-snow accumulation, so seasonal physical snow requires a separately designed and runtime-verified bridge; do not toggle global rain as a shortcut.
+
+### Региональные снег и лёд, ConfigPack 0.9.30
+
+Проверить физику поверхности новых чанков при включённых случайных тиках. Раз в 16 тиков активного чанка выбирается одна колонка. После внешней правки колонка исключается до конца жизни чанка на диске. Проверить защиту построек, границы регионов, освещение, два игрока и перезапуск. Замеры нагрузки, старые миры и полная R16 остаются открыты.

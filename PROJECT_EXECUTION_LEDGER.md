@@ -498,3 +498,7 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 - Seasonal integration contract и candidate SHA256 прошли; повторный Java model run остановлен до теста: в текущей среде есть только Java 21 runtime, нет `javac`, а сохранённые классы Java 25 несовместимы с Java 21. Не расходовать диск ниже 2 GiB резерва на установку дополнительных JDK.
 - Config route validator прошёл на `/tmp/pnx-stage50-source-config` (уже мигрированный pinned pack). Чистый pinned checkout не содержит изменений candidate migration и не заменяет runtime validation.
 - Исходники подтверждают functional gap: per-player local weather display не управляет world-global snow accumulation/precipitation Core, использующими global rain level и фиксированный Bedrock biome climate. Безопасный мост локализованных физических сезонов не установлен; не менять глобальный дождь или семантику размещения. Physical seasonal effects и runtime acceptance остаются открытыми.
+
+### Региональные снег и лёд, ConfigPack 0.9.30
+
+JDK25 напрямую скомпилировал изменённые классы Core и Adapter. SeasonalClimateModelTest, wiring, config-only, Stage50 Python с прежними inventory/bounds и R16 inputs после синхронизации версии 0.9.30 прошли. Whispering Plains и Valleys используют SPARSE_OAK_TREES и SMALL_MOSSY_BOULDER_PATCHES. Новых уникальных типов не засчитывали.

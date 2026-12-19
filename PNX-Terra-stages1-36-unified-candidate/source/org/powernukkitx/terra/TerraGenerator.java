@@ -2,6 +2,13 @@ package org.powernukkitx.terra;
 
 import it.unimi.dsi.fastutil.objects.ObjectArraySet;
 import org.powernukkitx.block.BlockID;
+import org.powernukkitx.block.BlockAir;
+import org.powernukkitx.block.BlockIce;
+import org.powernukkitx.block.BlockSnowLayer;
+import org.powernukkitx.block.BlockState;
+import org.powernukkitx.block.BlockWater;
+import org.powernukkitx.block.property.CommonBlockProperties;
+import org.powernukkitx.level.format.Chunk;
 import org.powernukkitx.level.DimensionData;
 import org.powernukkitx.level.Level;
 import org.powernukkitx.level.format.IChunk;
@@ -54,7 +61,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Slf4j
-public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapper, BiomedGenerator {
+public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapper, BiomedGenerator, Chunk.RegionalClimate {
     private final BiomeProvider biomeProvider;
     private final ConfigPack configPack;
     private final WorldProperties worldProperties;
@@ -303,6 +310,53 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 fantasy, spacing);
     }
 
+    @Override
+    public void tickSurface(Level world, Chunk chunk) {
+        if (!chunk.getExtraData().containsIntArray(Chunk.SURFACE_KEY)) return;
+        int[] columns = chunk.getExtraData().getIntArray(Chunk.SURFACE_KEY);
+        int index = SeasonalClimateModel.surfaceColumn(world.getCurrentTick(), chunk.getX(), chunk.getZ());
+        if (columns.length != 256 || columns[index] < 0) return;
+        int previous = columns[index];
+        int cover = previous & 7;
+        if (previous != 0 && (cover == 0 || cover > 5)) return;
+        int x = index & 15, z = index >>> 4;
+        int min = dimensionData.getMinHeight();
+        int top = Math.max(chunk.getRainHeight(x, z), chunk.getHeightMap(x, z));
+        if (top <= min + 1 || top >= dimensionData.getMaxHeight()) return;
+        BlockState source = BlockWater.PROPERTIES.getDefaultState();
+        boolean water = chunk.getBlockState(x, top - 1, z) == source;
+        int y = previous == 0 ? (water ? top - 1 : top) : min + (previous >>> 3);
+        if (y <= min || y < top - 1 || y > top || chunk.getBlockState(x, y + 1, z) != BlockAir.STATE
+                || chunk.getBlockState(x, y + 1, z, 1) != BlockAir.STATE) return;
+        BlockState expected = cover == 0 && water ? source : surfaceBlock(cover);
+        if (chunk.getBlockState(x, y, z) != expected || chunk.getBlockState(x, y, z, 1) != BlockAir.STATE) return;
+        BlockState below = chunk.getBlockState(x, y - 1, z);
+        if (water || cover == 5) {
+            if (below != source || chunk.getBlockState(x, y - 1, z, 1) != BlockAir.STATE) return;
+        } else if (!switch (below.getIdentifier()) {
+            case "minecraft:grass_block", "minecraft:dirt", "minecraft:podzol", "minecraft:stone",
+                    "minecraft:gravel", "minecraft:moss_block" -> true;
+            default -> false;
+        }) return;
+        var mapped = Registries.BIOME.get(chunk.getBiomeId(x, y, z));
+        if (mapped == null) return;
+        int wx = (chunk.getX() << 4) + x, wz = (chunk.getZ() << 4) + z;
+        var climate = SeasonalClimateModel.resolve("surface", mapped.second().getTemperature(),
+                mapped.second().getDownfall(), world.getSeed(), Math.max(0L, world.getTime()), wx >> 8, wz >> 8);
+        int next = SeasonalClimateModel.nextCover(climate, cover, water, chunk.getBlockLight(x, y, z));
+        if (next == cover) return;
+        BlockState replacement = cover == 5 ? source : surfaceBlock(next);
+        world.changeRegionalSurface(chunk, wx, y, wz, expected, replacement, previous,
+                next == 0 ? 0 : ((y - min) << 3) | next);
+    }
+
+    private static BlockState surfaceBlock(int cover) {
+        if (cover == 0) return BlockAir.STATE;
+        if (cover == 5) return BlockIce.PROPERTIES.getDefaultState();
+        return BlockSnowLayer.PROPERTIES.getDefaultState()
+                .setPropertyValue(BlockSnowLayer.PROPERTIES, CommonBlockProperties.HEIGHT, cover - 1);
+    }
+
     class TerrainStage extends GenerateStage {
         @Override public void apply(ChunkGenerateContext context) {
             final IChunk chunk=context.getChunk();final int chunkX=chunk.getX(),chunkZ=chunk.getZ();
@@ -351,6 +405,9 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                             int biomeId=(Integer)biome.getPlatformBiome().getHandle();
                             for(int y=fromY;y<toY;y++)chunk.setBiomeId(localX,y,localZ,biomeId);
                         });
+            }
+            if (dimensionData.getDimensionId() == Level.DIMENSION_OVERWORLD && !chunk.getExtraData().contains(Chunk.SURFACE_KEY)) {
+                chunk.getExtraData().putIntArray(Chunk.SURFACE_KEY, new int[256]);
             }
         }
         @Override public String name(){return "terra_terrain";}

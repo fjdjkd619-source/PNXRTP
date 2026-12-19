@@ -789,11 +789,12 @@ assignments = {
     "whispering_valleys.yml": {
         "preprocessors": ["TRAVERTINE_WATER"],
         "postprocessors": ["TRAVERTINE_WATERFALLS"],
-        "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
+        "landforms": ["FANTASY_CRYSTAL_CLUSTERS", "SMALL_MOSSY_BOULDER_PATCHES"],
         "flora": ["TALL_GRASS", "WHITE_FLOWER_COVER", "BUSH"],
         "structures": ["FANTASY_LAKES", "FANTASY_VILLAGES", "FANTASY_WATER_BRIDGES", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_ANCIENT_SANCTUARIES"],
     },
     "whispering_plains.yml": {
+        "trees": ["SPARSE_OAK_TREES"],
         "flora": ["TALL_GRASS", "WHITE_FLOWER_COVER", "BUSH"],
         "structures": ["FANTASY_LAKES", "FANTASY_VILLAGES", "FANTASY_HOMESTEADS", "FANTASY_WATER_BRIDGES"],
     },

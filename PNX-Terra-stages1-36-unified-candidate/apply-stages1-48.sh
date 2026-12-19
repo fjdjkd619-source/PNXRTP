@@ -70,6 +70,9 @@ echo "[PNX-Terra] Applying Stages 1–47: start"
 bash "$ROOT/apply-stages1-47.sh" "$@"
 echo "[PNX-Terra] Applying Stages 1–47: complete"
 
+git -C "$PNX" apply --check "$ROOT/patches/56-regional-surface.patch"
+git -C "$PNX" apply "$ROOT/patches/56-regional-surface.patch"
+
 # Register a Level.close() bridge so world unload and server shutdown drain
 # world-scoped persistence owners before the Level provider is released.
 echo "[PNX-Terra] Installing Stage 48 Core lifecycle and default-world integration"
