@@ -366,6 +366,26 @@ island_path.write_text(island_text, encoding="utf-8")
 # Keep them in their matching thermal/geographic regions and verify their
 # defining terrain/features before enabling any route.
 native_profiles = {
+    "MARSH": (
+        "biomes/land/maritime/wet/marsh.yml",
+        ("id: MARSH", "- ENVIRONMENT_LAND_MARITIME_WET",
+         "- EQ_WARPED_WETLANDS", "GRASS_MARSH", "SMALL_DRIPLEAF", "BIG_DRIPLEAF"),
+    ),
+    "SWAMP": (
+        "biomes/land/maritime/wet/swamp.yml",
+        ("id: SWAMP", "- ENVIRONMENT_LAND_MARITIME_WET", "- EQ_SWAMP",
+         "GRASS_MUDDY", "LILY_PADS", "DENSE_SWAMP_TREES", "USE_SWAMP_RIVER"),
+    ),
+    "GALLERY_FOREST": (
+        "biomes/land/maritime/wet/gallery_forest.yml",
+        ("id: GALLERY_FOREST", "- ENVIRONMENT_LAND_MARITIME_WET",
+         "- EQ_WARPED_WETLANDS", "DENSE_PALM_TREES", "SUBTROPICAL_BUSHES"),
+    ),
+    "RED_DRY_PALM_FOREST": (
+        "biomes/land/dry/warm_semi_arid/plain/red/red_dry_palm_forest.yml",
+        ("id: RED_DRY_PALM_FOREST", "extends: DRY_PALM_FOREST",
+         "RED_SANDY_GRASS", "RED_SAND_SLANT"),
+    ),
     "TRAVERTINE_TERRACES": (
         "biomes/land/unique/travertine_terraces.yml",
         ("id: TRAVERTINE_TERRACES", "- EQ_TRAVERTINE_TERRACES",
@@ -399,8 +419,20 @@ for biome_id, (relative_path, required_lines) in native_profiles.items():
     if not re.search(rf"(?m)^{re.escape(biome_id)}:\s*", colors):
         raise SystemExit(f"Pinned ConfigPack {biome_id} map color is missing")
 
+dry_palm_parent = climates_path.parents[2] / "biomes/land/dry/warm_semi_arid/plain/white/dry_palm_forest.yml"
+if not dry_palm_parent.is_file():
+    raise SystemExit("Pinned RED_DRY_PALM_FOREST inheritance parent is missing")
+dry_palm_source = dry_palm_parent.read_text(encoding="utf-8")
+for required in ("id: DRY_PALM_FOREST", "- DENSE_PALM_TREES", "- DEAD_TREES_SPARSE", "EQ_BUTTES"):
+    if required not in dry_palm_source:
+        raise SystemExit(f"Pinned RED_DRY_PALM_FOREST parent is missing required inherited content: {required}")
+
 add_to_bucket("temperate-warm-highlands", "TRAVERTINE_TERRACES")
 add_to_bucket("tropical-rainforest-flat", "MANGROVE_SWAMP")
+add_to_bucket("temperate-warm-flat", "MARSH")
+add_to_bucket("temperate-warm-flat", "SWAMP")
+add_to_bucket("tropical-rainforest-flat", "GALLERY_FOREST")
+add_to_bucket("temperate-hot-dry-flat", "RED_DRY_PALM_FOREST")
 
 # Frozen marsh is a less common polar lowland outcome; keep frozen beach as
 # the dominant coastal plain profile with a 3:1 beach:marsh selection.
@@ -444,6 +476,10 @@ spots = spots[:spot_blocks[0].start()] + spot_block + spots[spot_blocks[0].end()
 spots_path.write_text(spots, encoding="utf-8")
 
 for bucket, biome_id in (
+    ("temperate-warm-flat", "MARSH"),
+    ("temperate-warm-flat", "SWAMP"),
+    ("tropical-rainforest-flat", "GALLERY_FOREST"),
+    ("temperate-hot-dry-flat", "RED_DRY_PALM_FOREST"),
     ("temperate-warm-highlands", "TRAVERTINE_TERRACES"),
     ("tropical-rainforest-flat", "MANGROVE_SWAMP"),
     ("polar-coast-flat", "FROZEN_MARSH"),

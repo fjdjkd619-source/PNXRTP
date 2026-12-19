@@ -207,13 +207,45 @@ grep -Fq 'OVERHANG_STONE_COLUMNS' "$ALIEN_MARSH_FILE" || {
   echo "ALIEN_MARSH landform feature is missing" >&2; exit 1;
 }
 NATIVE_CLIMATE_DISTRIBUTION="$CONFIG_PACK/biome-distribution/stages/set_biomes_in_climates.yml"
+MARSH_FILE="$CONFIG_PACK/biomes/land/maritime/wet/marsh.yml"
+SWAMP_FILE="$CONFIG_PACK/biomes/land/maritime/wet/swamp.yml"
+GALLERY_FOREST_FILE="$CONFIG_PACK/biomes/land/maritime/wet/gallery_forest.yml"
+RED_DRY_PALM_FOREST_FILE="$CONFIG_PACK/biomes/land/dry/warm_semi_arid/plain/red/red_dry_palm_forest.yml"
 TRAVERTINE_FILE="$CONFIG_PACK/biomes/land/unique/travertine_terraces.yml"
 FROZEN_MARSH_FILE="$CONFIG_PACK/biomes/land/maritime/frozen/frozen_marsh.yml"
 MANGROVE_FILE="$CONFIG_PACK/biomes/land/maritime/wet/mangrove_swamp.yml"
 YELLOWSTONE_FILE="$CONFIG_PACK/biomes/land/continental/humid_continental/plain/yellowstone.yml"
-for native_file in "$TRAVERTINE_FILE" "$FROZEN_MARSH_FILE" "$MANGROVE_FILE" "$YELLOWSTONE_FILE"; do
+for native_file in "$MARSH_FILE" "$SWAMP_FILE" "$GALLERY_FOREST_FILE" "$RED_DRY_PALM_FOREST_FILE" "$TRAVERTINE_FILE" "$FROZEN_MARSH_FILE" "$MANGROVE_FILE" "$YELLOWSTONE_FILE"; do
   [[ -s "$native_file" ]] || { echo "Pinned native biome source is missing: $native_file" >&2; exit 1; }
 done
+grep -Fq -- '- MARSH: 1' "$NATIVE_CLIMATE_DISTRIBUTION" || {
+  echo "Native MARSH wetland is not connected to temperate lowlands" >&2; exit 1;
+}
+grep -Fq -- '- SWAMP: 1' "$NATIVE_CLIMATE_DISTRIBUTION" || {
+  echo "Native SWAMP terrain/ecosystem is not connected to temperate lowlands" >&2; exit 1;
+}
+grep -Fq -- '- GALLERY_FOREST: 1' "$NATIVE_CLIMATE_DISTRIBUTION" || {
+  echo "Native GALLERY_FOREST ecosystem is not connected to humid tropical lowlands" >&2; exit 1;
+}
+grep -Fq -- '- RED_DRY_PALM_FOREST: 1' "$NATIVE_CLIMATE_DISTRIBUTION" || {
+  echo "Native red dry-palm ecosystem is not connected to hot semi-arid lowlands" >&2; exit 1;
+}
+grep -Fq 'EQ_WARPED_WETLANDS' "$MARSH_FILE" && grep -Fq -- '- BIG_DRIPLEAF' "$MARSH_FILE" || {
+  echo "Native MARSH terrain or wetland flora is missing" >&2; exit 1;
+}
+grep -Fq 'EQ_SWAMP' "$SWAMP_FILE" && grep -Fq -- '- DENSE_SWAMP_TREES' "$SWAMP_FILE" || {
+  echo "Native SWAMP terrain or characteristic tree cover is missing" >&2; exit 1;
+}
+grep -Fq -- '- DENSE_PALM_TREES' "$GALLERY_FOREST_FILE" && grep -Fq -- '- SUBTROPICAL_BUSHES' "$GALLERY_FOREST_FILE" || {
+  echo "Native GALLERY_FOREST plant communities are missing" >&2; exit 1;
+}
+grep -Fq 'extends: DRY_PALM_FOREST' "$RED_DRY_PALM_FOREST_FILE" && grep -Fq 'RED_SAND_SLANT' "$RED_DRY_PALM_FOREST_FILE" || {
+  echo "Native red dry-palm biome lost its inherited palm profile or red terrain palette" >&2; exit 1;
+}
+DRY_PALM_PARENT="$CONFIG_PACK/biomes/land/dry/warm_semi_arid/plain/white/dry_palm_forest.yml"
+grep -Fq -- '- DENSE_PALM_TREES' "$DRY_PALM_PARENT" && grep -Fq 'EQ_BUTTES' "$DRY_PALM_PARENT" || {
+  echo "Native red dry-palm biome inheritance lost its parent tree community or butte terrain" >&2; exit 1;
+}
 grep -Fq -- '- TRAVERTINE_TERRACES: 1' "$NATIVE_CLIMATE_DISTRIBUTION" || {
   echo "Travertine terraces are not connected to temperate highlands" >&2; exit 1;
 }
@@ -320,7 +352,7 @@ if grep -Eq '^    - FANTASY_' "$CONFIG_PACK/biomes/abstract/base.yml"; then
 fi
 
 if [[ "$VALIDATE_CONFIG_ONLY" == true ]]; then
-  echo "PNX_TERRA_CONFIG_VALIDATION=PASS features=${#FEATURE_FILES[@]} structures=${#STRUCTURE_FILES[@]} native_profiles=9"
+  echo "PNX_TERRA_CONFIG_VALIDATION=PASS features=${#FEATURE_FILES[@]} structures=${#STRUCTURE_FILES[@]} native_profiles=13"
   exit 0
 fi
 

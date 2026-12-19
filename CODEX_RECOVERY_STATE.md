@@ -1,5 +1,12 @@
 # Актуализация документации — 2026-12-18
 
+### Рабочая точка 2026-12-19: очередная группа native biome routes
+
+- Активная ветка `codespace-special-engine-x9p9577r6jpf9vwr`; перед этим блоком рабочее дерево было чистым на `1e53c0c`. Не переключаться на историческую `pnx-terra-standalone-integration`.
+- В overlay installer подключены четыре существующих профиля pinned ConfigPack: `MARSH`, `SWAMP`, `GALLERY_FOREST`, `RED_DRY_PALM_FOREST` в климатически подходящие равнинные bucket’ы. Переиспользуются upstream YAML и наследование; ConfigPack checkout не изменён. Installer и config-only smoke проверяют профиль/parent, конкретную terrain/ecology fingerprint и единственную route registration.
+- Установка на существующую временную копию ConfigPack прошла дважды с идентичными SHA-256 ключевых distribution и biome files. `run-runtime-smoke.sh --validate-config-only`: PASS, 14 feature assets, 14 structure assets, 13 native profiles; `validate-project-inputs.py`: PASS; shell syntax/diff whitespace: PASS. Это не полноценный Terra build или runtime sampling.
+- Необходимо продолжить проверку широких групп биомов и структур, интеграции сезонов с поверхностной экологией и качеством в реальном Bedrock мире. Метрики частоты/разнообразия новых профилей отсутствуют; acceptance остаётся **NOT COMPLETE / NOT ACCEPTED**. Ограничение runtime/storage сохраняется без изменений; дисковые/WAL сценарии не повторялись.
+
 Эта точка относится к консолидации дерева `89ccc25272d96ada24a50cfc2eabb16c25f27ea1`
 в ветке **`codespace-special-engine-x9p9577r6jpf9vwr`**. Работать только в ней.
 `pnx-terra-standalone-integration` запрещено изменять, сливать, rebаse или

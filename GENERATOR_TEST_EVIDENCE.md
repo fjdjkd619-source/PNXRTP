@@ -1,5 +1,11 @@
 # PNXRTP — доказательства проверок генератора
 
+## Новое доказательство — четыре native biome route profiles (2026-12-19)
+
+- Installer batch `MARSH`, `SWAMP`, `GALLERY_FOREST`, `RED_DRY_PALM_FOREST` использует pinned ConfigPack definitions. На disposable ConfigPack copy: два последовательных применения успешно; hashes climate-distribution и выбранных source definitions стабильны между прогонами. Проверены точный climate bucket, ID/color, distinctive terrain/features и для red-palm — наследуемый `DRY_PALM_FOREST` tree/butte profile.
+- `validation/run-runtime-smoke.sh --config-pack <copy> --validate-config-only`: PASS, вывод `features=14 structures=14 native_profiles=13`. `validation/validate-project-inputs.py --repo-root /workspace/PNXRTP`: PASS (`yaml=67 json=55 python=14 toml=1 xml=286 runner_patch_refs=40`). `bash -n` для изменённых shell scripts и `git diff --check`: PASS.
+- Scope: config-level link/inheritance assumptions and installer idempotency only. Не выполнялись build pinned Terra/Adapter, runtime biome distribution sampling, target resource test или Bedrock client review; результаты не закрывают R16 content/runtime gates.
+
 ## Область и правила чтения результатов
 
 Этот документ систематизирует все **64 TXT-источника** из `PNX-Terra-stages1-36-unified-candidate/validation/` на исходном коммите **`89ccc25272d96ada24a50cfc2eabb16c25f27ea1`**, включая машинный манифест `SHA256SUMS.txt`. Полный текст каждого исходного доказательства доступен по точному Git permalink в реестре ниже; это сохраняет воспроизводимость исходных stdout, списков путей и контрольных сумм после удаления отдельных отчётов. Манифест остаётся функциональным файлом. Ссылки на его историческую редакцию относятся именно к указанному коммиту, а не к обновлённому манифесту рабочего дерева.
