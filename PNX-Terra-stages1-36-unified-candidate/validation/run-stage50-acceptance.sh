@@ -73,6 +73,10 @@ python3 "$ROOT/validation/test_native_biome_routes.py" --config-pack "$TERRA_CON
 bash "$ROOT/validation/check-stage37-42-patch.sh"
 PNX_ROOT="$PNX_ROOT" bash "$ROOT/validation/run-stage36-pnx-api-patch-test.sh"
 
+surface_classes="$(mktemp -d)"
+javac --release 25 -cp "$PNX_CLASSPATH" -d "$surface_classes" "$ROOT/validation/SeasonalSurfaceContract.java"
+java -cp "$surface_classes:$PNX_RUNTIME_CLASSPATH" org.powernukkitx.level.format.SeasonalSurfaceContract
+
 echo "== Stage 50: pinned Core regression suites (Java $JAVA_RELEASE) =="
 bash "$ROOT/validation/run-core-tests.sh"
 

@@ -403,6 +403,14 @@ def main() -> None:
         require("FANTASY_LAKES" in structure_features,
                 f"{biome_id}: natural lake feature is not wired into the biome")
 
+    for biome, stage, feature in (
+        ("ANCIENT_HIGHLANDS", "flora", "FERNS"),
+        ("CRYSTAL_HIGHLANDS", "trees", "SPARSE_FALLEN_OAK_TREES"),
+        ("FANTASY_CANYONLANDS", "landforms", "SMALL_SANDSTONE_BOULDER_PATCHES"),
+    ):
+        profile = yaml.safe_load((config / EXPECTED_BIOMES[biome]).read_text(encoding="utf-8"))
+        require(profile["features"][stage].count(feature) == 1, f"{biome}: missing or duplicate {feature}")
+
     plains_data = yaml.safe_load((config / EXPECTED_BIOMES["FANTASY_WHISPERING_PLAINS"]).read_text(encoding="utf-8")) or {}
     require("EQ_FLAT_BUMPY" in plains_data.get("extends", []),
             "FANTASY_WHISPERING_PLAINS: pinned EQ_FLAT_BUMPY terrain inheritance missing")

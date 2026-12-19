@@ -502,3 +502,5 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 ### Региональные снег и лёд, ConfigPack 0.9.30
 
 JDK25 напрямую скомпилировал изменённые классы Core и Adapter. SeasonalClimateModelTest, wiring, config-only, Stage50 Python с прежними inventory/bounds и R16 inputs после синхронизации версии 0.9.30 прошли. Whispering Plains и Valleys используют SPARSE_OAK_TREES и SMALL_MOSSY_BOULDER_PATCHES. Новых уникальных типов не засчитывали.
+
+0.9.31. Реальный Chunk с тестовым LevelProvider прошёл freeze, stale ownership, защиту установленного льда, big-endian NBT через LevelDBChunkSerializer и оттаивание после чтения extraData. Config-only, Stage50 Python с прежним inventory и bounds, R16 inputs PASS.

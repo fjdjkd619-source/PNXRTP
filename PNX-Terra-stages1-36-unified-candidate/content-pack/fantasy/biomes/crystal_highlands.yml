@@ -43,4 +43,5 @@ features:
   flora:
     - GRASS
   trees:
+    - SPARSE_FALLEN_OAK_TREES
     - SPARSE_OAK_TREES

@@ -364,3 +364,5 @@ API принимает лишь global reach. Ранее установленн�
 ### Региональные снег и лёд, ConfigPack 0.9.30
 
 JDK 21 и 25 доступны в /workspace/.pnx-toolchains. Использовать 25 для Core. Патч 56-regional-surface применяется через apply-stages1-48.sh. Старый черновик пересчёта биома исключён. Новые чанки получают 256 int в extraData, старые сохраняют штатные осадки. Проверить запись и повторную загрузку маркеров и состояний блоков в LevelDB.
+
+0.9.31. SeasonalSurfaceContract запускается с patched Core. Вручную проверен на JDK25 с /workspace/season-classes перед Core JAR. Сохранение мира и повторный запуск ещё открыты.

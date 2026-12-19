@@ -42,6 +42,7 @@ features:
   postprocessors:
     - TRAVERTINE_WATERFALLS
   flora:
+    - FERNS
     - GRASS
   trees:
     - SPARSE_OAK_TREES

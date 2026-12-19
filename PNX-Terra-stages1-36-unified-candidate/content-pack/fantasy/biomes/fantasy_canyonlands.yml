@@ -41,6 +41,7 @@ slant:
 
 features:
   landforms:
+    - SMALL_SANDSTONE_BOULDER_PATCHES
     - FANTASY_CRYSTAL_CLUSTERS
   flora:
     - CACTUS_SPARSE
