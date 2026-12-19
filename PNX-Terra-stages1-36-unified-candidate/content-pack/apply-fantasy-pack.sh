@@ -361,6 +361,101 @@ for bucket, biome_id in (
 island_text = island_text[:island_blocks[0].start()] + island_block + island_text[island_blocks[0].end():]
 island_path.write_text(island_text, encoding="utf-8")
 
+# Restore four independently authored native ecosystems that are defined in
+# the pinned pack but are not selected by its default climate/spot routes.
+# Keep them in their matching thermal/geographic regions and verify their
+# defining terrain/features before enabling any route.
+native_profiles = {
+    "TRAVERTINE_TERRACES": (
+        "biomes/land/unique/travertine_terraces.yml",
+        ("id: TRAVERTINE_TERRACES", "- EQ_TRAVERTINE_TERRACES",
+         "- ENVIRONMENT_LAND_TEMPERATE_OCEANIC", "TRAVERTINE_WATER", "TRAVERTINE_WATERFALLS"),
+    ),
+    "FROZEN_MARSH": (
+        "biomes/land/maritime/frozen/frozen_marsh.yml",
+        ("id: FROZEN_MARSH", "- ENVIRONMENT_LAND_MARITIME_FROZEN",
+         "- EQ_WARPED_WETLANDS", "USE_FROZEN_RIVER_FROZEN_MARSH",
+         "SNOW_LAYERS", "TREE_SNOW", "BLEND_SNOW"),
+    ),
+    "MANGROVE_SWAMP": (
+        "biomes/land/maritime/wet/mangrove_swamp.yml",
+        ("id: MANGROVE_SWAMP", "- ENVIRONMENT_LAND_MARITIME_WET",
+         "- EQ_MANGROVE_SWAMP", "MANGROVE_SEAGRASS", "MANGROVE_TREES"),
+    ),
+    "YELLOWSTONE": (
+        "biomes/land/continental/humid_continental/plain/yellowstone.yml",
+        ("id: YELLOWSTONE", "- ENVIRONMENT_LAND_CONTINENTAL_HUMID",
+         "- EQ_MULTI_TERRACED_LAND", "YELLOWSTONE_WATER", "CALCITE"),
+    ),
+}
+for biome_id, (relative_path, required_lines) in native_profiles.items():
+    profile_path = climates_path.parents[2] / relative_path
+    if not profile_path.is_file():
+        raise SystemExit(f"Pinned ConfigPack {biome_id} biome definition is missing")
+    profile = profile_path.read_text(encoding="utf-8")
+    for required in required_lines:
+        if required not in profile:
+            raise SystemExit(f"Pinned {biome_id} profile is missing audited content: {required}")
+    if not re.search(rf"(?m)^{re.escape(biome_id)}:\s*", colors):
+        raise SystemExit(f"Pinned ConfigPack {biome_id} map color is missing")
+
+add_to_bucket("temperate-warm-highlands", "TRAVERTINE_TERRACES")
+add_to_bucket("tropical-rainforest-flat", "MANGROVE_SWAMP")
+
+# Frozen marsh is a less common polar lowland outcome; keep frozen beach as
+# the dominant coastal plain profile with a 3:1 beach:marsh selection.
+frozen_coast = re.search(r"(?ms)^      polar-coast-flat:\n((?:        - [^\n]+\n)+)", climates)
+if frozen_coast is None:
+    raise SystemExit("Missing polar-coast-flat climate bucket")
+frozen_body = frozen_coast.group(1)
+marsh_entry = "        - FROZEN_MARSH: 1\n"
+marsh_count = frozen_body.count(marsh_entry)
+beach_one = "        - FROZEN_BEACH: 1\n"
+beach_three = "        - FROZEN_BEACH: 3\n"
+if marsh_count > 1:
+    raise SystemExit("FROZEN_MARSH must be registered only once in polar-coast-flat")
+if marsh_count == 0:
+    if beach_one not in frozen_body or beach_three in frozen_body:
+        raise SystemExit("polar-coast-flat baseline no longer matches the audited FROZEN_BEACH weight")
+    frozen_body = frozen_body.replace(beach_one, beach_three, 1) + marsh_entry
+elif beach_three not in frozen_body or beach_one in frozen_body:
+    raise SystemExit("FROZEN_MARSH requires the verified 3:1 FROZEN_BEACH weight")
+climates = climates[:frozen_coast.start(1)] + frozen_body + climates[frozen_coast.end(1):]
+
+# Yellowstone is a rare hydrothermal region, so it enters the existing spot
+# route rather than diluting ordinary continental lowland climate choices.
+spot_blocks = list(re.finditer(
+    r"(?ms)^  - type: REPLACE\n(?:(?!^  - type: REPLACE\n).)*?^    from: spot\n(?:(?!^  - type: REPLACE\n).)*?(?=^  - type: REPLACE\n|\Z)",
+    spots,
+))
+if len(spot_blocks) != 1:
+    raise SystemExit(f"Expected one root spot-selection stage, found {len(spot_blocks)}")
+spot_block = spot_blocks[0].group(0)
+yellowstone_entry = "      - YELLOWSTONE: 1\n"
+yellowstone_count = spot_block.count(yellowstone_entry)
+if yellowstone_count > 1:
+    raise SystemExit("YELLOWSTONE must occur only once in root spot selection")
+if yellowstone_count == 0:
+    marsh_entry_spot = "      - ALIEN_MARSH: 1\n"
+    if marsh_entry_spot not in spot_block:
+        raise SystemExit("Root spot-selection baseline is missing the audited ALIEN_MARSH route")
+    spot_block = spot_block.replace(marsh_entry_spot, marsh_entry_spot + yellowstone_entry, 1)
+spots = spots[:spot_blocks[0].start()] + spot_block + spots[spot_blocks[0].end():]
+spots_path.write_text(spots, encoding="utf-8")
+
+for bucket, biome_id in (
+    ("temperate-warm-highlands", "TRAVERTINE_TERRACES"),
+    ("tropical-rainforest-flat", "MANGROVE_SWAMP"),
+    ("polar-coast-flat", "FROZEN_MARSH"),
+):
+    registered = re.search(
+        rf"(?ms)^      {re.escape(bucket)}:\n((?:        - [^\n]+\n)+)", climates
+    )
+    if registered is None or len(re.findall(rf"(?m)^        - {re.escape(biome_id)}: 1$", registered.group(1))) != 1:
+        raise SystemExit(f"{biome_id} must be registered exactly once in {bucket}")
+if len(re.findall(r"(?m)^      - YELLOWSTONE: 1$", spot_block)) != 1:
+    raise SystemExit("YELLOWSTONE must be registered exactly once in root spot selection")
+
 # Keep fantasy highlands available across the full temperate elevation band.
 for bucket in ("temperate-hot-highlands", "temperate-warm-highlands", "temperate-cold-highlands"):
     add_to_bucket(bucket, "FANTASY_WHISPERING_VALLEYS")

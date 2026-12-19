@@ -20,6 +20,7 @@ CONFIG_PACK=""
 OUTPUT_DIR=""
 SMOKE_SEED=""
 SMOKE_PORT="${PNX_TERRA_SMOKE_PORT:-19132}"
+VALIDATE_CONFIG_ONLY=false
 while (($#)); do
   case "$1" in
     --server-jar) SERVER_JAR="${2:-}"; shift 2 ;;
@@ -27,24 +28,34 @@ while (($#)); do
     --config-pack) CONFIG_PACK="${2:-}"; shift 2 ;;
     --output) OUTPUT_DIR="${2:-}"; shift 2 ;;
     --seed) SMOKE_SEED="${2:-}"; shift 2 ;;
+    --validate-config-only) VALIDATE_CONFIG_ONLY=true; shift ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
 done
 
-for value in "$SERVER_JAR" "$ADAPTER_JAR" "$CONFIG_PACK" "$OUTPUT_DIR"; do
-  [[ -n "$value" ]] || { echo "Missing required runtime smoke argument" >&2; exit 2; }
-done
+[[ -n "$CONFIG_PACK" ]] || { echo "Missing required --config-pack argument" >&2; exit 2; }
+if [[ "$VALIDATE_CONFIG_ONLY" != true ]]; then
+  for value in "$SERVER_JAR" "$ADAPTER_JAR" "$OUTPUT_DIR"; do
+    [[ -n "$value" ]] || { echo "Missing required runtime smoke argument" >&2; exit 2; }
+  done
+fi
 [[ "$SMOKE_PORT" =~ ^[0-9]{1,5}$ ]] && (( SMOKE_PORT >= 1024 && SMOKE_PORT <= 65534 )) || {
   echo "PNX_TERRA_SMOKE_PORT must be an integer from 1024 through 65534" >&2; exit 2;
 }
-[[ -s "$SERVER_JAR" && -s "$ADAPTER_JAR" && -f "$CONFIG_PACK/pack.yml" ]] || {
-  echo "Runtime smoke input missing: executable server JAR, adapter JAR, or ConfigPack" >&2
+[[ -f "$CONFIG_PACK/pack.yml" ]] || {
+  echo "ConfigPack input missing: $CONFIG_PACK/pack.yml" >&2
   exit 2
 }
-unzip -p "$SERVER_JAR" META-INF/MANIFEST.MF | grep -Fq 'Main-Class: org.powernukkitx.JarStart' || {
-  echo "The supplied PNX JAR is not the runnable ShadowJar (expected org.powernukkitx.JarStart)" >&2
-  exit 2
-}
+if [[ "$VALIDATE_CONFIG_ONLY" != true ]]; then
+  [[ -s "$SERVER_JAR" && -s "$ADAPTER_JAR" ]] || {
+    echo "Runtime smoke input missing: executable server JAR or adapter JAR" >&2
+    exit 2
+  }
+  unzip -p "$SERVER_JAR" META-INF/MANIFEST.MF | grep -Fq 'Main-Class: org.powernukkitx.JarStart' || {
+    echo "The supplied PNX JAR is not the runnable ShadowJar (expected org.powernukkitx.JarStart)" >&2
+    exit 2
+  }
+fi
 
 FEATURE_FILES=(
   ancient_cities.yml
@@ -195,6 +206,41 @@ grep -Fq 'light_blue_terracotta' "$ALIEN_MARSH_FILE" || { echo "ALIEN_MARSH mine
 grep -Fq 'OVERHANG_STONE_COLUMNS' "$ALIEN_MARSH_FILE" || {
   echo "ALIEN_MARSH landform feature is missing" >&2; exit 1;
 }
+NATIVE_CLIMATE_DISTRIBUTION="$CONFIG_PACK/biome-distribution/stages/set_biomes_in_climates.yml"
+TRAVERTINE_FILE="$CONFIG_PACK/biomes/land/unique/travertine_terraces.yml"
+FROZEN_MARSH_FILE="$CONFIG_PACK/biomes/land/maritime/frozen/frozen_marsh.yml"
+MANGROVE_FILE="$CONFIG_PACK/biomes/land/maritime/wet/mangrove_swamp.yml"
+YELLOWSTONE_FILE="$CONFIG_PACK/biomes/land/continental/humid_continental/plain/yellowstone.yml"
+for native_file in "$TRAVERTINE_FILE" "$FROZEN_MARSH_FILE" "$MANGROVE_FILE" "$YELLOWSTONE_FILE"; do
+  [[ -s "$native_file" ]] || { echo "Pinned native biome source is missing: $native_file" >&2; exit 1; }
+done
+grep -Fq -- '- TRAVERTINE_TERRACES: 1' "$NATIVE_CLIMATE_DISTRIBUTION" || {
+  echo "Travertine terraces are not connected to temperate highlands" >&2; exit 1;
+}
+grep -Fq -- '- MANGROVE_SWAMP: 1' "$NATIVE_CLIMATE_DISTRIBUTION" || {
+  echo "Mangrove swamp is not connected to tropical rainforest lowlands" >&2; exit 1;
+}
+grep -Fq -- '- FROZEN_MARSH: 1' "$NATIVE_CLIMATE_DISTRIBUTION" || {
+  echo "Frozen marsh is not connected to polar coastal lowlands" >&2; exit 1;
+}
+grep -Fq -- '- FROZEN_BEACH: 3' "$NATIVE_CLIMATE_DISTRIBUTION" || {
+  echo "Frozen marsh coastal registration lost its rare 3:1 frozen-beach weighting" >&2; exit 1;
+}
+grep -Fq -- '- YELLOWSTONE: 1' "$SPOT_DISTRIBUTION" || {
+  echo "Hydrothermal Yellowstone region is not connected to rare spot selection" >&2; exit 1;
+}
+grep -Fq -- '- TREE_SNOW' "$FROZEN_MARSH_FILE" && grep -Fq -- '- BLEND_SNOW' "$FROZEN_MARSH_FILE" || {
+  echo "Frozen marsh lost its native seasonal snow processors" >&2; exit 1;
+}
+grep -Fq -- '- MANGROVE_TREES' "$MANGROVE_FILE" || {
+  echo "Mangrove swamp lost its native mangrove-tree ecosystem" >&2; exit 1;
+}
+grep -Fq -- 'TRAVERTINE_WATERFALLS' "$TRAVERTINE_FILE" || {
+  echo "Travertine terraces lost its native waterfall processor" >&2; exit 1;
+}
+grep -Fq -- 'YELLOWSTONE_WATER' "$YELLOWSTONE_FILE" || {
+  echo "Yellowstone lost its geothermal water palette" >&2; exit 1;
+}
 
 require_features() {
   local biome_file="$1"
@@ -228,7 +274,7 @@ require_features "$OCEANIC_DIR/whispering_valleys.yml" \
 require_features "$OCEANIC_DIR/whispering_plains.yml" \
   FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_WATER_BRIDGES
 require_features "$OCEANIC_DIR/enchanted_grove.yml" \
-  FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS \
+  FANTASY_CHARCOAL_KILNS FANTASY_LAKES FANTASY_VILLAGES FANTASY_HOMESTEADS FANTASY_RUINED_WATCHTOWERS \
   FANTASY_UNDERGROUND_CRYPTS FANTASY_UNDERGROUND_HALLS FANTASY_WATER_BRIDGES
 require_features "$MEDITERRANEAN_DIR/crystal_highlands_mediterranean.yml" \
   FANTASY_FLOATING_ISLANDS FANTASY_CRYSTAL_CLUSTERS FANTASY_RUINED_WATCHTOWERS \
@@ -268,6 +314,11 @@ grep -Eq '^continental-offset:[[:space:]]*0([[:space:]]|$)' "$CONFIG_PACK/custom
 if grep -Eq '^    - FANTASY_' "$CONFIG_PACK/biomes/abstract/base.yml"; then
   echo "Fantasy features must remain biome-scoped, not globally enabled through BASE" >&2
   exit 1
+fi
+
+if [[ "$VALIDATE_CONFIG_ONLY" == true ]]; then
+  echo "PNX_TERRA_CONFIG_VALIDATION=PASS features=${#FEATURE_FILES[@]} structures=${#STRUCTURE_FILES[@]} native_profiles=9"
+  exit 0
 fi
 
 mkdir -p "$OUTPUT_DIR"
