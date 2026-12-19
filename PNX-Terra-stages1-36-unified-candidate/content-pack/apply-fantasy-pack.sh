@@ -186,6 +186,23 @@ for key, value in color_entries.items():
 colors_path.write_text(colors, encoding="utf-8")
 
 climates = climates_path.read_text(encoding="utf-8")
+native_oak_savanna = climates_path.parents[2] / "biomes/land/temperate/oceanic/plain/oak_savanna.yml"
+if not native_oak_savanna.is_file():
+    raise SystemExit("Pinned ConfigPack OAK_SAVANNA biome definition is missing")
+oak_savanna = native_oak_savanna.read_text(encoding="utf-8")
+for required in (
+    "id: OAK_SAVANNA",
+    "- ENVIRONMENT_LAND_TEMPERATE_OCEANIC",
+    "- EQ_LAND",
+    "- DRY_GRASS",
+    "- PUMPKIN_PATCHES",
+    "- SPARSE_DARK_OAK_TREE_PATCHES",
+):
+    if required not in oak_savanna:
+        raise SystemExit(f"Pinned OAK_SAVANNA profile is missing required native content: {required}")
+if not re.search(r"(?m)^OAK_SAVANNA:\s*", colors):
+    raise SystemExit("Pinned ConfigPack OAK_SAVANNA map color is missing")
+
 def add_to_bucket(bucket, biome):
     global climates
     pattern = re.compile(rf"(?m)^(      {re.escape(bucket)}:\n)((?:        - [^\n]+\n)+)")
@@ -195,6 +212,89 @@ def add_to_bucket(bucket, biome):
     if re.search(rf"(?m)^        - {re.escape(biome)}:", match.group(2)):
         return
     climates = climates[:match.end()] + f"        - {biome}: 1\n" + climates[match.end():]
+# Restore the pinned ConfigPack's distinct oak-savanna ecosystem to the
+# ordinary climate pipeline. The definition exists and resolves cleanly, but
+# the upstream default distribution never selects it (only the single-biome
+# debug preset does). Its oceanic-temperate climate and flat EQ_LAND profile
+# make the hot-temperate flat bucket the closest native fit.
+add_to_bucket("temperate-hot-flat", "OAK_SAVANNA")
+oak_savanna_bucket = re.search(
+    r"(?ms)^      temperate-hot-flat:\n((?:        - [^\n]+\n)+)", climates
+)
+if not oak_savanna_bucket or len(re.findall(r"(?m)^        - OAK_SAVANNA: 1$", oak_savanna_bucket.group(1))) != 1:
+    raise SystemExit("OAK_SAVANNA must be registered exactly once in temperate-hot-flat")
+
+# The cold tundra bucket previously exposed only the mixed grass/snow TUNDRA.
+# Add the existing fully snow-covered plain to the same polar lowland climate,
+# retaining its native snow accumulation and freeze/blend processors.
+snowy_plains_path = climates_path.parents[2] / "biomes/land/polar/tundra/plain/snowy_plains.yml"
+if not snowy_plains_path.is_file():
+    raise SystemExit("Pinned ConfigPack SNOWY_PLAINS biome definition is missing")
+snowy_plains = snowy_plains_path.read_text(encoding="utf-8")
+for required in (
+    "id: SNOWY_PLAINS",
+    "- ENVIRONMENT_LAND_POLAR_TUNDRA",
+    "- EQ_LAND",
+    "- SNOW_LAYERS",
+    "- POWDER_SNOW_DEPOSITS",
+    "- TREE_SNOW",
+    "- BLEND_SNOW",
+):
+    if required not in snowy_plains:
+        raise SystemExit(f"Pinned SNOWY_PLAINS profile is missing required native content: {required}")
+if not re.search(r"(?m)^SNOWY_PLAINS:\s*", colors):
+    raise SystemExit("Pinned ConfigPack SNOWY_PLAINS map color is missing")
+add_to_bucket("tundra-flat", "SNOWY_PLAINS")
+snowy_tundra_bucket = re.search(r"(?ms)^      tundra-flat:\n((?:        - [^\n]+\n)+)", climates)
+if not snowy_tundra_bucket or len(re.findall(r"(?m)^        - SNOWY_PLAINS: 1$", snowy_tundra_bucket.group(1))) != 1:
+    raise SystemExit("SNOWY_PLAINS must be registered exactly once in tundra-flat")
+
+# Make the existing alien marsh a rare native spot biome. Its cell-marsh
+# terrain, colored mineral slopes and overhang columns form a separate wetland
+# ecosystem; a low spot-choice weight avoids turning it into an ordinary biome.
+alien_marsh_path = climates_path.parents[2] / "biomes/land/continental/humid_continental/plain/alien_marsh.yml"
+if not alien_marsh_path.is_file():
+    raise SystemExit("Pinned ConfigPack ALIEN_MARSH biome definition is missing")
+alien_marsh = alien_marsh_path.read_text(encoding="utf-8")
+for required in (
+    "id: ALIEN_MARSH",
+    "- ENVIRONMENT_LAND_CONTINENTAL_HUMID",
+    "- EQ_CELL_MARSH",
+    "- CARVING_OCEAN",
+    "BLOCK:minecraft:light_blue_terracotta",
+    "BLOCK:minecraft:pink_terracotta",
+    "- OVERHANG_STONE_COLUMNS",
+):
+    if required not in alien_marsh:
+        raise SystemExit(f"Pinned ALIEN_MARSH profile is missing required content: {required}")
+if not re.search(r"(?m)^ALIEN_MARSH:\s*", colors):
+    raise SystemExit("Pinned ConfigPack ALIEN_MARSH map color is missing")
+spots_path = climates_path.parents[1] / "stages/add_spots.yml"
+if not spots_path.is_file():
+    raise SystemExit("Pinned ConfigPack spot distribution is missing")
+spots = spots_path.read_text(encoding="utf-8")
+spot_blocks = list(re.finditer(
+    r"(?ms)^  - type: REPLACE\n(?:(?!^  - type: REPLACE\n).)*?^    from: spot\n(?:(?!^  - type: REPLACE\n).)*?(?=^  - type: REPLACE\n|\Z)",
+    spots,
+))
+if len(spot_blocks) != 1:
+    raise SystemExit(f"Expected one root spot-selection stage, found {len(spot_blocks)}")
+spot_block = spot_blocks[0].group(0)
+if re.search(r"(?m)^      - ALIEN_MARSH: 1$", spot_block):
+    if not re.search(r"(?m)^      - volcano: 4$", spot_block) or not re.search(r"(?m)^      - mesa: 4$", spot_block):
+        raise SystemExit("Existing native spot weights changed after ALIEN_MARSH integration")
+else:
+    old_choices = "      - volcano: 1\n      - mesa: 1\n"
+    if old_choices not in spot_block:
+        raise SystemExit("Pinned root spot choices no longer match the audited volcano/mesa baseline")
+    spot_block = spot_block.replace(
+        old_choices,
+        "      - volcano: 4\n      - mesa: 4\n      - ALIEN_MARSH: 1\n",
+        1,
+    )
+    spots = spots[:spot_blocks[0].start()] + spot_block + spots[spot_blocks[0].end():]
+spots_path.write_text(spots, encoding="utf-8")
+
 # Keep fantasy highlands available across the full temperate elevation band.
 for bucket in ("temperate-hot-highlands", "temperate-warm-highlands", "temperate-cold-highlands"):
     add_to_bucket(bucket, "FANTASY_WHISPERING_VALLEYS")

@@ -212,3 +212,11 @@ The old stage reports, dossers, validation outputs, scripts, patch files and run
 
 
 Уточнение после разрешения следующих ConfigPack stages: 158 прямых climate IDs + 9 outputs для трёх alias keys = 167 конкретных ID после color-variant stage; 118 находятся в land definitions, но туда входят производные coast/shore и geometry variants. Прямые biome→feature references проверены статически: 298 различных ID, пропусков среди 322 feature definitions не найдено. Эти цифры не являются runtime/landscape uniqueness acceptance.
+
+
+### ConfigPack native biome wiring — 2026-12-19
+
+- Added three existing pinned ConfigPack ecosystems to reachable generation: `OAK_SAVANNA` in `temperate-hot-flat`, `SNOWY_PLAINS` in `tundra-flat`, and rare `ALIEN_MARSH` in the existing spot-selection stage at weights volcano:mesa:marsh = 4:4:1. No YAML was duplicated and the upstream checkout was not changed. Oak savanna carries its native dry-grass, pumpkin and sparse-dark-oak feature set; snowy plains enables its snow/powder-snow/ice processors beside the existing mixed `TUNDRA`; alien marsh retains cell-marsh terrain, colored mineral slopes and stone-overhang landform.
+- Installer validates concrete biome definitions, climate/terrain parents, characteristic features and map colors, then verifies unique registration. Runtime smoke now checks that both native definitions remain connected. Two consecutive installs passed.
+- Inheritance closure resolved for all three biome trees; required native feature definitions were present. Pinned ConfigPack/PNX audit reported 0 block-ID mismatches, 0 unresolved meta references, 0 unresolved feature YAML, 0 unmatched feature roots. Bounds profiles remained complete at 235/235 with no deny-all. Input validation and checksum manifest passed.
+- These are config-level integrations only: actual regional shape, spot frequency, Bedrock appearance and runtime performance remain unverified. R16 remains open, including the 60/150 independent-content minima, seasons/local weather and end-to-end multi-seed/save/restart/target resource acceptance.

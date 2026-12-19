@@ -138,6 +138,46 @@ for entry in "${FANTASY_BIOMES[@]}"; do
   fi
 done
 
+# This native ConfigPack biome is intentionally wired by the overlay installer:
+# its distinct dry-grass / pumpkin / sparse-dark-oak ecosystem was present in
+# the pinned pack but absent from the ordinary climate buckets.
+OAK_SAVANNA_FILE="$CONFIG_PACK/biomes/land/temperate/oceanic/plain/oak_savanna.yml"
+[[ -s "$OAK_SAVANNA_FILE" ]] || { echo "Pinned native OAK_SAVANNA definition is missing" >&2; exit 1; }
+grep -Fq -- '- OAK_SAVANNA: 1' "$BIOME_DISTRIBUTION" || {
+  echo "Native OAK_SAVANNA is not wired into the climate distribution" >&2; exit 1;
+}
+grep -Fq -- '- DRY_GRASS' "$OAK_SAVANNA_FILE" || { echo "OAK_SAVANNA dry-grass ecology is missing" >&2; exit 1; }
+grep -Fq -- '- PUMPKIN_PATCHES' "$OAK_SAVANNA_FILE" || { echo "OAK_SAVANNA pumpkin patches are missing" >&2; exit 1; }
+grep -Fq -- '- SPARSE_DARK_OAK_TREE_PATCHES' "$OAK_SAVANNA_FILE" || {
+  echo "OAK_SAVANNA dark-oak canopy is missing" >&2; exit 1;
+}
+grep -Fq 'ENVIRONMENT_LAND_TEMPERATE_OCEANIC' "$OAK_SAVANNA_FILE" || {
+  echo "OAK_SAVANNA climate parent is incompatible with its registration" >&2; exit 1;
+}
+SNOWY_PLAINS_FILE="$CONFIG_PACK/biomes/land/polar/tundra/plain/snowy_plains.yml"
+[[ -s "$SNOWY_PLAINS_FILE" ]] || { echo "Pinned native SNOWY_PLAINS definition is missing" >&2; exit 1; }
+grep -Fq -- '- SNOWY_PLAINS: 1' "$BIOME_DISTRIBUTION" || {
+  echo "Native SNOWY_PLAINS is not connected to the tundra climate distribution" >&2; exit 1;
+}
+for native_feature in POWDER_SNOW_DEPOSITS TREE_SNOW BLEND_SNOW; do
+  grep -Fq -- "- $native_feature" "$SNOWY_PLAINS_FILE" || {
+    echo "SNOWY_PLAINS native seasonal/snow feature is missing: $native_feature" >&2; exit 1;
+  }
+done
+ALIEN_MARSH_FILE="$CONFIG_PACK/biomes/land/continental/humid_continental/plain/alien_marsh.yml"
+SPOT_DISTRIBUTION="$CONFIG_PACK/biome-distribution/stages/add_spots.yml"
+[[ -s "$ALIEN_MARSH_FILE" && -s "$SPOT_DISTRIBUTION" ]] || {
+  echo "Pinned native ALIEN_MARSH definition or spot distribution is missing" >&2; exit 1;
+}
+grep -Fq -- '- ALIEN_MARSH: 1' "$SPOT_DISTRIBUTION" || {
+  echo "Native ALIEN_MARSH is not connected to rare spot selection" >&2; exit 1;
+}
+grep -Fq 'EQ_CELL_MARSH' "$ALIEN_MARSH_FILE" || { echo "ALIEN_MARSH cellular terrain profile is missing" >&2; exit 1; }
+grep -Fq 'light_blue_terracotta' "$ALIEN_MARSH_FILE" || { echo "ALIEN_MARSH mineral palette is missing" >&2; exit 1; }
+grep -Fq 'OVERHANG_STONE_COLUMNS' "$ALIEN_MARSH_FILE" || {
+  echo "ALIEN_MARSH landform feature is missing" >&2; exit 1;
+}
+
 require_features() {
   local biome_file="$1"
   shift
