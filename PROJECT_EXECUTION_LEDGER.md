@@ -415,3 +415,9 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 - Reused ConfigPack's existing `RED_DESERT_WELLS` feature/TerraScript in the inherited native `DRY_PALM_FOREST` profile (therefore available to its red palm child) and in the authored red-rock `FANTASY_CANYONLANDS`. Existing artifacts remain upstream; no schematic/script clone or duplicate feature definition was introduced.
 - Route validation checks the native feature resolves to `red_desert_well.tesf`, retains `TOP` surface locator and its PADDED_GRID 100/45 spacing, appears once in the dry-palm inheritance and once in Canyonlands. Installer passed twice; all native routes, config-only smoke and input validation passed. Red-palm closure: 61 feature refs.
 - Manifest is `0.9.24`. All-root Stage50's last evidence covers 236 roots with static proof or a finite runtime guard and zero deny-all; the native well/TESF itself is unchanged. Biome-specific routes and in-world structure placement still require runtime/visual sampling.
+
+### Native underground bee ecosystem in Moss Grotto — 2026-12-19
+
+- Added the existing `LARGE_UNDERGROUND_BEE_NESTS` root to Moss Grotto landforms and the existing `HONEY_DRIPS` root to its postprocessors. The latter runs after nest placement and is guarded by the actual `minecraft:bee_nest` block, preserving the ConfigPack's intended structure→postprocessing dependency.
+- Validator checks both unique routes, native feature definitions, `large_bee_nest` / `honey_drip` TerraScript files, bee-nest block condition, and native PADDED_GRID spacing 85/45. No new duplicate TESF asset was generated.
+- Manifest is `0.9.25`; 13 native profiles plus arid well and cave bee dependencies, config-only smoke and input validation all passed. Runtime completion order, nest rate, BlockEntity behavior and in-world appearance remain open.

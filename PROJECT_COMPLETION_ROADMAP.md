@@ -10,6 +10,11 @@
 - Pinned `RED_DESERT_WELLS` теперь участвует в красном сухом palm forest (через его родительский профиль) и в красных Fantasy Canyonlands. Проверки подтверждают настоящий TESF, surface anchor, spacing 100/45 и отдельные route links без копий исходника.
 - Installer дважды idempotent; 13 native ecosystem checks + well integration, config-only smoke и input validation проходят; manifest `0.9.24`. Мир ещё не запускался, поэтому естественность placement и частота в ландшафте не приняты. **NOT COMPLETE / NOT ACCEPTED.**
 
+### Native bee-nest ecology in Moss Grotto — 2026-12-19
+
+- Использованы исходные ConfigPack `LARGE_UNDERGROUND_BEE_NESTS` и `HONEY_DRIPS`: nests проходят как подземные landforms, honey-drip как postprocessor, ищущий уже существующий bee nest. Зависимости, TESF и дистанция появления проверяются конфигурационно.
+- Config-only и input validation проходят; manifest `0.9.25`. Runtime generation, факт появления/сохранение BlockEntity и визуальный приёмочный просмотр не выполнены. **NOT COMPLETE / NOT ACCEPTED.**
+
 ### Климатическая модель использует PNX mapping для Bedrock — 2026-12-19
 
 - Персональная локальная погода теперь получает температуру и downfall из PNX biome registry, на который ссылается Terra `PlatformBiome`; этот же biome ID отправляется Bedrock-клиенту. Расчёт зимних осадков проверяет эффективную температуру уже после seasonal shift.

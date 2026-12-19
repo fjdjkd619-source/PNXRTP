@@ -32,6 +32,7 @@ features:
   landforms:
     - FANTASY_CRYSTAL_CLUSTERS
     - GREAT_AZALEA_TREES
+    - LARGE_UNDERGROUND_BEE_NESTS
   flora:
     - LARGE_LEAF_VINES_UNDERGROUND
     - MOSS_CARPET
@@ -44,3 +45,5 @@ features:
     - FLOWERING_AZALEA_BLOCK
   structures:
     - FANTASY_UNDERGROUND_HALLS
+  postprocessors:
+    - HONEY_DRIPS

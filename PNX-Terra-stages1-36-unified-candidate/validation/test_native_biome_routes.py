@@ -216,6 +216,35 @@ def validate(config: Path) -> None:
         raise ValueError("RED_DRY_PALM_FOREST must inherit the native red desert well feature")
     print("RED_DESERT_WELLS: native TESF, dry-palm inheritance and canyonlands route PASS")
 
+    moss_path = candidate_root / "content-pack/fantasy/biomes/fantasy_moss_grotto.yml"
+    moss = yaml.safe_load(moss_path.read_text(encoding="utf-8"))
+    moss_features = moss.get("features", {})
+    if sequence(moss_features.get("landforms")).count("LARGE_UNDERGROUND_BEE_NESTS") != 1:
+        raise ValueError("FANTASY_MOSS_GROTTO must route the native large underground bee nest once")
+    if sequence(moss_features.get("postprocessors")).count("HONEY_DRIPS") != 1:
+        raise ValueError("FANTASY_MOSS_GROTTO must run native honey drips after underground nest placement")
+    bee_nests = feature_defs.get("large_underground_bee_nests")
+    honey_drips = feature_defs.get("honey_drips")
+    nest_choices = sequence(bee_nests[1].get("structures", {}).get("structures")) if bee_nests else []
+    nest_distributor = bee_nests[1].get("distributor", {}) if bee_nests else {}
+    if (bee_nests is None
+            or {next(iter(choice)) for choice in nest_choices if isinstance(choice, dict)}.isdisjoint({"large_bee_nest"})
+            or nest_distributor.get("type") != "PADDED_GRID"
+            or nest_distributor.get("width") != 85
+            or nest_distributor.get("padding") != 45):
+        raise ValueError("Native bee-nest feature no longer resolves to its large bee nest structure")
+    if honey_drips is None or honey_drips[1].get("structures", {}).get("structures") != "honey_drip":
+        raise ValueError("Native honey-drip postprocessor no longer resolves to its TerraScript structure")
+    if "minecraft:bee_nest" not in named_references(honey_drips[1], "block"):
+        raise ValueError("HONEY_DRIPS must remain guarded by an existing bee-nest block")
+    for relative in (
+        "structures/misc/bee-nest/large_bee_nest.tesf",
+        "structures/misc/bee-nest/honey_drip.tesf",
+    ):
+        if not (config / relative).is_file():
+            raise ValueError(f"Pinned underground bee ecosystem structure is missing: {relative}")
+    print("LARGE_UNDERGROUND_BEE_NESTS + HONEY_DRIPS: moss-grotto postprocessing route PASS")
+
 
 def main() -> int:
     parser = argparse.ArgumentParser()

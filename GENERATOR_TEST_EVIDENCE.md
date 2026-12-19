@@ -16,6 +16,11 @@
 - Existing ConfigPack root `RED_DESERT_WELLS` is now enabled through `DRY_PALM_FOREST` inheritance and `FANTASY_CANYONLANDS`. Validator resolves it to the pinned `red_desert_well.tesf`, verifies the `TOP` surface locator, PADDED_GRID width 100/padding 45, and both unique biome links. No duplicate TESF/feature file was created.
 - Installer run twice; native biome route validator, `--validate-config-only`, and input validation passed with manifest `0.9.24`. The last Stage50 global bounds inventory (236 roots, zero deny-all) still applies because only biome feature references changed. We have no measured placement frequency, generated-world view or terrain-fit result for these routes.
 
+## Native bee-nest and honey postprocessing route — 2026-12-19
+
+- `FANTASY_MOSS_GROTTO` now references existing ConfigPack `LARGE_UNDERGROUND_BEE_NESTS` at `landforms` and `HONEY_DRIPS` at `postprocessors`. Validation confirms feature roots point to pinned `large_bee_nest.tesf` and `honey_drip.tesf`; honey drips require an existing `minecraft:bee_nest`; nest grid remains width 85/padding 45.
+- Native route/structure validator, config-only smoke and input validation passed with manifest `0.9.25`. This is dependency/configuration proof only; no generated-world frequency, transactional placement, block-entity state or Bedrock rendering was measured.
+
 ## Pinned Core/Adapter build и все 13 native biome routes — 2026-12-19
 
 - Полный тест pinned PowerNukkitX Core под Temurin JDK 25: Gradle 9.9.3 `test`, BUILD SUCCESSFUL, 1,442 tests / 272 suites / 0 failures / 0 errors / 0 skipped. Сборка `shadowJar` успешна; 97,653,299 bytes, SHA-256 `90e000aa78674f63983ea092765940c1afd6374faa7c25bbc0ae0c189bd4ab4e`, Java class major 69.
