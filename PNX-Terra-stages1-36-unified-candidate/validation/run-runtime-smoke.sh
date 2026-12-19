@@ -79,6 +79,10 @@ FEATURE_FILES=(
   astral_gates.yml
   caravan_camps.yml
   aqueducts.yml
+  sawmills.yml
+  moon_pavilions.yml
+  witch_huts.yml
+  stone_circles.yml
   charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
@@ -103,6 +107,10 @@ STRUCTURE_FILES=(
   fantasy_astral_gate.tesf
   fantasy_caravan_camp.tesf
   fantasy_aqueduct.tesf
+  fantasy_sawmill.tesf
+  fantasy_moon_pavilion.tesf
+  fantasy_witch_hut.tesf
+  fantasy_stone_circle.tesf
   fantasy_charcoal_kiln.tesf
 )
 for feature_file in "${FEATURE_FILES[@]}"; do
@@ -385,7 +393,7 @@ fi
 python3 "$ROOT/validation/test_native_biome_routes.py" --config-pack "$CONFIG_PACK"
 
 if [[ "$VALIDATE_CONFIG_ONLY" == true ]]; then
-  echo "PNX_TERRA_CONFIG_VALIDATION=PASS features=${#FEATURE_FILES[@]} structures=${#STRUCTURE_FILES[@]} native_profiles=24"
+  echo "PNX_TERRA_CONFIG_VALIDATION=PASS features=${#FEATURE_FILES[@]} structures=${#STRUCTURE_FILES[@]} native_profiles=27"
   exit 0
 fi
 

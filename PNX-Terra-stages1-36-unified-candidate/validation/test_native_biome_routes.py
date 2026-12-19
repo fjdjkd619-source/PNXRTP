@@ -10,6 +10,12 @@ import yaml
 
 
 ROUTES = {
+    "SAKURA_GROVE": ("climate", "temperate-warm-flat", "biomes/land/temperate/oceanic/forest/sakura_grove.yml",
+                   ("EQ_MULTI_TERRACED_LAND", "TEMPERATE_MOUNTAINS"), ("SAKURA_TREES", "FANTASY_MOON_PAVILIONS"), ("MOSS_STONE",)),
+    "DARK_FOREST": ("climate", "temperate-warm-flat", "biomes/land/temperate/oceanic/forest/dark_forest.yml",
+                   ("EQ_MULTI_TERRACED_LAND", "ENVIRONMENT_LAND_TEMPERATE_OCEANIC"), ("DENSE_DARK_FOREST_TREES", "FANTASY_WITCH_HUTS"), ("COARSE_DIRT",)),
+    "OAK_FOREST": ("climate", "temperate-warm-flat", "biomes/land/temperate/oceanic/forest/oak_forest.yml",
+                   ("EQ_MULTI_TERRACED_LAND", "ENVIRONMENT_LAND_TEMPERATE_OCEANIC"), ("DENSE_OAK_TREE_PATCHES", "FANTASY_SAWMILLS"), ("GRASS",)),
     "BASALT_SMOKER_FIELD": ("climate", "temperate-deep-ocean", "biomes/ocean/temperate/fantasy/basalt_smoker_field.yml", ('ENVIRONMENT_MARINE_OCEAN', 'EQ_SUBMERGED_SPIKES', 'CARVING_OCEAN'), ('HYDROTHERMAL_VENTS',), ("BASALT_TUFF_OCEAN",)),
     "MESQUITE_RIFTS": ("climate", "temperate-steppe-flat", "biomes/land/dry/fantasy/mesquite_rifts.yml", ('ENVIRONMENT_LAND_DRY_WARM_SEMI_ARID', 'EQ_CRACKED_FLATS', 'CARVING_LAND'), ('DEAD_BUSHES', 'CACTUS_SPARSE', 'MESQUITE_TREES', 'DEAD_TREES_SPARSE'), ("XERIC",)),
     "TIDAL_GROTTO_CLIFFS": ("climate", "boreal-coast-highlands", "biomes/land/maritime/dry/fantasy/tidal_grotto_cliffs.yml", ('ENVIRONMENT_LAND_MARITIME_DRY', 'EQ_SEA_CAVES', 'CARVING_OCEAN'), ('RIVER_BOULDERS', 'COASTAL_WATER_POOLS'), ("SHALE_BEACH",)),
