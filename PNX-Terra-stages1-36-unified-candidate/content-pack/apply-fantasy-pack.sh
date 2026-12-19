@@ -427,6 +427,20 @@ for required in ("id: DRY_PALM_FOREST", "- DENSE_PALM_TREES", "- DEAD_TREES_SPAR
     if required not in dry_palm_source:
         raise SystemExit(f"Pinned RED_DRY_PALM_FOREST parent is missing required inherited content: {required}")
 
+# The pinned Yellowstone YAML inherits a humid-continental climate at 0.8/0.4,
+# but delegates its Bedrock biome to cold taiga (0.25/0.8). PNX sends that
+# delegate's climate to clients and uses it for snow accumulation. Plains has
+# the matching pinned PNX climate, while the geothermal terrain/palette stays
+# in the Terra profile. Change only the disposable installed pack and remain
+# idempotent on a second migration.
+yellowstone_path = climates_path.parents[2] / "biomes/land/continental/humid_continental/plain/yellowstone.yml"
+yellowstone = yellowstone_path.read_text(encoding="utf-8")
+if yellowstone.count("vanilla: minecraft:taiga") == 1:
+    yellowstone = yellowstone.replace("vanilla: minecraft:taiga", "vanilla: minecraft:plains", 1)
+elif yellowstone.count("vanilla: minecraft:plains") != 1:
+    raise SystemExit("Pinned YELLOWSTONE Bedrock delegate no longer matches the audited taiga/plains migration")
+yellowstone_path.write_text(yellowstone, encoding="utf-8")
+
 add_to_bucket("temperate-warm-highlands", "TRAVERTINE_TERRACES")
 add_to_bucket("tropical-rainforest-flat", "MANGROVE_SWAMP")
 add_to_bucket("temperate-warm-flat", "MARSH")

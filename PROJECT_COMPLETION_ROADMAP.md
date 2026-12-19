@@ -1,5 +1,10 @@
 # Указатель и уточнение текущего статуса — 2026-12-18
 
+### Исправлен PNX biome mapping Yellowstone — 2026-12-19
+
+- Pinned ConfigPack определял Yellowstone как humid continental `0.8/0.4`, но его PNX delegate `minecraft:taiga` выдавал `0.25/0.8`. Installer теперь меняет delegate на `minecraft:plains`, значения которого совпадают с parent climate, сохраняя террасы, гидротермальную воду и палитру. Изменение idempotent, проверяется валидатором всех 13 native profiles.
+- Manifest повышен до `0.9.23`; два повторных применения installer, native route validation, config-only smoke и input validation прошли. Bedrock визуальная и in-world проверка остаётся открытой. **NOT COMPLETE / NOT ACCEPTED.**
+
 ### Климатическая модель использует PNX mapping для Bedrock — 2026-12-19
 
 - Персональная локальная погода теперь получает температуру и downfall из PNX biome registry, на который ссылается Terra `PlatformBiome`; этот же biome ID отправляется Bedrock-клиенту. Расчёт зимних осадков проверяет эффективную температуру уже после seasonal shift.

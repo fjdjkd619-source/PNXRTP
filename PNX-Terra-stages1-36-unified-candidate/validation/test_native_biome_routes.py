@@ -133,6 +133,8 @@ def validate(config: Path) -> None:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
         if data.get("id") != biome_id or data.get("type") != "BIOME":
             raise ValueError(f"{biome_id}: source is not the expected concrete biome definition")
+        if biome_id == "YELLOWSTONE" and data.get("vanilla") != "minecraft:plains":
+            raise ValueError("YELLOWSTONE must use the PNX plains delegate matching its humid-continental 0.8/0.4 climate")
         if route_kind == "climate":
             distribution = climate
             route_count = choices_with_id(distribution.get(bucket, []), biome_id)
