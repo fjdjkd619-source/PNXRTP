@@ -220,3 +220,10 @@ The old stage reports, dossers, validation outputs, scripts, patch files and run
 - Installer validates concrete biome definitions, climate/terrain parents, characteristic features and map colors, then verifies unique registration. Runtime smoke now checks that both native definitions remain connected. Two consecutive installs passed.
 - Inheritance closure resolved for all five biome trees and 19 parent nodes; required native feature definitions were present. PyYAML parsed all nine affected Terra configs and PNX maps both beach biome names. Pinned ConfigPack/PNX audit reported 0 block-ID mismatches, 0 unresolved meta references, 0 unresolved feature YAML, 0 unmatched feature roots. Bounds profiles remained complete at 235/235 with no deny-all. Input validation and checksum manifest passed.
 - These are config-level integrations only: actual regional shape, spot frequency, Bedrock appearance and runtime performance remain unverified. R16 remains open, including the 60/150 independent-content minima, seasons/local weather and end-to-end multi-seed/save/restart/target resource acceptance.
+
+
+### Runtime gate capacity checkpoint — 2026-12-19
+
+- Current cloud overlay free space is 3,766,853,632 bytes (3.508 GiB). Existing `R + S` protection requires 2 GiB physical reserve + 1.5 GiB maintenance reserve = 3.5 GiB; only 8,757,248 bytes (8.35 MiB) remain above policy. A runtime smoke would first need a disposable server tree/JAR copies and LevelDB/WAL/world writes, so it cannot be safely started while maintaining the reserve. No test reserve was reduced and diagnostic worlds/WALs were kept.
+- Cloud runtime cgroup reports `cpu.max=200000 100000` (200% CPU) and `memory.max=8589934592` (8 GiB). The target remains Nexuz 200% CPU / 4096 MiB; cloud RAM is not target evidence. This content integration has static/ConfigPack verification only; it has no runtime generation/save/restart acceptance.
+- Continue with source/config work and targeted static checks until there is enough additional scratch capacity for a bounded run that preserves policy, then repeat real generation and WAL/LevelDB checks.
