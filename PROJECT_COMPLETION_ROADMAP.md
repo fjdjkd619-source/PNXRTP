@@ -13,7 +13,7 @@
 ### Native bee-nest ecology in Moss Grotto — 2026-12-19
 
 - Использованы исходные ConfigPack `LARGE_UNDERGROUND_BEE_NESTS` и `HONEY_DRIPS`: nests проходят как подземные landforms, honey-drip как postprocessor, ищущий уже существующий bee nest. Зависимости, TESF и дистанция появления проверяются конфигурационно.
-- Config-only и input validation проходят; manifest `0.9.25`. Runtime generation, факт появления/сохранение BlockEntity и визуальный приёмочный просмотр не выполнены. **NOT COMPLETE / NOT ACCEPTED.**
+- Config-only и input validation проходят; manifest `0.9.26`. Runtime generation, факт появления/сохранение BlockEntity и визуальный приёмочный просмотр не выполнены. **NOT COMPLETE / NOT ACCEPTED.**
 
 ### Климатическая модель использует PNX mapping для Bedrock — 2026-12-19
 
@@ -286,3 +286,5 @@ The old stage reports, dossers, validation outputs, scripts, patch files and run
 - Expanded the existing runtime-smoke script with a `--validate-config-only` preflight mode. It verifies the migrated ConfigPack, 14 fantasy structures/features, 9 native-biome routes/ecologies, climate parent mappings, bounds-related shape checks and scoped feature wiring, then exits before output/world creation. Full server smoke behavior and its acceptance criteria remain unchanged.
 - On a disposable copy of pinned ConfigPack `445848bc9f9f28fab1d760f01f9a552d93944681`, the expanded installer passed twice with identical hashes across every file; the four new biome routes were unique and their concrete definitions resolved. `run-runtime-smoke.sh --validate-config-only` passed. Stage 50 passed with 236 roots (123 static, 113 runtime-bounded, zero deny-all), and input validation passed. The pinned ConfigPack/PNX audit remains at zero block identifier/property mismatches, zero unresolved metadata and feature YAML, and zero unmatched feature roots.
 - The ordinary 60/150 content catalog, four dynamic seasons, localized weather effects, target-server placement/save/restart, and gameplay acceptance remain unfinished. Native ecosystem routes are configuration-level only; appearance, selection rate and performance still need runtime sampling.
+
+- Moss Grotto feature group now includes pinned cave glow lichen and validates its water/vegetation dependencies and cave locators. In-world appearance/rates/performance remain unverified.

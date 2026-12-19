@@ -243,7 +243,37 @@ def validate(config: Path) -> None:
     ):
         if not (config / relative).is_file():
             raise ValueError(f"Pinned underground bee ecosystem structure is missing: {relative}")
-    print("LARGE_UNDERGROUND_BEE_NESTS + HONEY_DRIPS: moss-grotto postprocessing route PASS")
+
+    # Validate the complete lush-cave plant/water batch against its native
+    # locators. These constraints prevent cave-only features from spilling
+    # onto unsupported surfaces or bypassing their water/moss substrates.
+    moss_batch = {
+        "LUSH_CAVE_WATER_POOLS": ("preprocessors", "clay"),
+        "CAVE_GLOW_BERRIES": ("flora", "MATCH_AIR"),
+        "CAVE_GLOW_LICHEN": ("flora", "MATCH_SOLID"),
+        "CAVE_SPORE_BLOSSOMS": ("flora", "minecraft:spore_blossom"),
+        "SMALL_DRIPLEAF_CAVES": ("flora", "minecraft:clay"),
+        "BIG_DRIPLEAF_CAVES": ("flora", "dripleaf-plantable-blocks"),
+    }
+    for feature_id, (stage, marker) in moss_batch.items():
+        if sequence(moss_features.get(stage)).count(feature_id) != 1:
+            raise ValueError(f"FANTASY_MOSS_GROTTO must route {feature_id} once in {stage}")
+        feature = feature_defs.get(feature_id.lower())
+        if feature is None:
+            raise ValueError(f"Pinned ConfigPack feature definition is missing: {feature_id}")
+        if marker not in named_references(feature[1], "block") and marker not in str(feature[1]):
+            raise ValueError(f"{feature_id}: native locator no longer contains expected substrate/structure marker {marker}")
+        if not isinstance(feature[1].get("locator"), dict) or not isinstance(feature[1].get("distributor"), dict):
+            raise ValueError(f"{feature_id}: native bounded locator/distributor is missing")
+    dripleaf_meta = yaml.safe_load((config / "features/vegetation/meta.yml").read_text(encoding="utf-8"))
+    dripleaf_blocks = sequence(dripleaf_meta.get("dripleaf-plantable-blocks"))
+    if "minecraft:clay" not in dripleaf_blocks or "minecraft:moss_block" not in dripleaf_blocks:
+        raise ValueError("Native dripleaf substrate dependency must include clay and moss blocks")
+    lichen_locator = feature_defs["cave_glow_lichen"][1]["locator"]
+    lichen_text = str(lichen_locator)
+    if "bottom-y" not in lichen_text or "ocean-level" not in lichen_text:
+        raise ValueError("CAVE_GLOW_LICHEN must remain vertically constrained to underground levels")
+    print("LUSH_CAVE_WATER_POOLS + cave flora + bee nest/honey sequence: moss-grotto integration PASS")
 
 
 def main() -> int:

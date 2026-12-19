@@ -19,7 +19,7 @@
 ## Native bee-nest and honey postprocessing route — 2026-12-19
 
 - `FANTASY_MOSS_GROTTO` now references existing ConfigPack `LARGE_UNDERGROUND_BEE_NESTS` at `landforms` and `HONEY_DRIPS` at `postprocessors`. Validation confirms feature roots point to pinned `large_bee_nest.tesf` and `honey_drip.tesf`; honey drips require an existing `minecraft:bee_nest`; nest grid remains width 85/padding 45.
-- Native route/structure validator, config-only smoke and input validation passed with manifest `0.9.25`. This is dependency/configuration proof only; no generated-world frequency, transactional placement, block-entity state or Bedrock rendering was measured.
+- Native route/structure validator, config-only smoke and input validation passed with manifest `0.9.26`. This is dependency/configuration proof only; no generated-world frequency, transactional placement, block-entity state or Bedrock rendering was measured.
 
 ## Pinned Core/Adapter build и все 13 native biome routes — 2026-12-19
 
@@ -460,3 +460,5 @@ State125 evidence `/tmp/PNXRTP-continuation/state125-rPmtGa/baseline`, world `/t
 - PASS: an isolated Java 21 compile/run using Eclipse Compiler 3.41.0 from `/dev/shm`: `SeasonalClimateModel`, `SeasonalClimateController`, candidate `TerraPlugin`, and `SeasonalClimateModelTest` compiled against the pinned PNX Core JAR; minimal stubs supplied only the Terra API/plugin runtime types. `SeasonalClimateModelTest: PASS`. Compiler and classes were temporary and did not consume workspace disk. This does not replace the full Terra/Adapter compile.
 - NOT RUN: full core Java test runner, adapter compile and full Stage 50. This container has Java 21 runtime without `javac`; Stage 50 requires JDK 25. No server runtime, Bedrock weather, save/restart, or target-resource evidence was produced.
 - Added source behavior: 4 seven-day seasonal bands, deterministic 2,400-tick regional weather windows, climate-family precipitation weighting and per-player Bedrock weather transitions every 100 ticks, scheduled only for Terra worlds. Biome classification uses Terra base biome with a vertical-biome fallback. This is visual weather only; ecological seasonal effects remain unimplemented/unverified.
+
+- Moss Grotto config batch now connects native `CAVE_GLOW_LICHEN`; the route validator checks the lush-cave water, spore, berry, lichen and dripleaf features, source locators/distributors, underground height range and dripleaf substrate dependency. Config-only smoke and R16 input validation pass at manifest `0.9.26`; no live cave placement was observed.

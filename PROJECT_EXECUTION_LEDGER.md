@@ -421,3 +421,9 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 - Added the existing `LARGE_UNDERGROUND_BEE_NESTS` root to Moss Grotto landforms and the existing `HONEY_DRIPS` root to its postprocessors. The latter runs after nest placement and is guarded by the actual `minecraft:bee_nest` block, preserving the ConfigPack's intended structure→postprocessing dependency.
 - Validator checks both unique routes, native feature definitions, `large_bee_nest` / `honey_drip` TerraScript files, bee-nest block condition, and native PADDED_GRID spacing 85/45. No new duplicate TESF asset was generated.
 - Manifest is `0.9.25`; 13 native profiles plus arid well and cave bee dependencies, config-only smoke and input validation all passed. Runtime completion order, nest rate, BlockEntity behavior and in-world appearance remain open.
+
+
+### Expanded Moss Grotto cave ecology — 2026-12-19
+
+- Connected the existing pinned `CAVE_GLOW_LICHEN` root to Moss Grotto cave flora. Added route-level checks for lush-cave water/spore/glow-berry/glow-lichen/dripleaf features: native definitions, locators/distributors, vertical bounds, and nested dripleaf plantable-block metadata (including clay/moss). Existing upstream assets and feature rates remain unchanged.
+- Manifest is `0.9.26`. All 13 native biome routes, red-well routing, bee postprocessing plus the six lush-cave roots, input validation, and config-only smoke passed. Cave appearance and runtime performance remain unproven.
