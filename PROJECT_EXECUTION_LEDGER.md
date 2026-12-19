@@ -427,3 +427,9 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 
 - The first cave flora follow-up exposed a duplicate: pinned `BASE` already runs `CAVE_GLOW_LICHEN` globally. Removed the direct entries from Moss Grotto and Crystal Caves; added a contract proving the inherited root exists and forbidding duplicate direct routes. The rest of the Moss Grotto water/spore/glow-berry/dripleaf group retains native locators, vertical bounds and the clay/moss dripleaf dependency.
 - Manifest is `0.9.27`. All 13 native routes, red-well routing, bee postprocessing, cave ecology checks, input validation and config-only smoke passed. Cave appearance and runtime performance remain unproven.
+
+
+### Match lush-cave water feature to its substrate — 2026-12-19
+
+- Audited the native `LUSH_CAVE_WATER_POOLS` locator against both cave palettes. It requires clay; Moss Grotto uses `LUSH_CAVES` with clay/moss layers, while Crystal Caves uses `ANCIENT_CAVES` (terracotta/sand/gravel/rooted dirt) without clay. Removed the inert route from Crystal Caves and made the installer clean it from already migrated copies. Added contracts for palette/feature fit.
+- Manifest is `0.9.28`. Native cave route validation, input validation, seasonal wiring contract, repeated installer idempotence, and config-only smoke passed. Runtime water placement has not been observed.

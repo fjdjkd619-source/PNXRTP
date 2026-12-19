@@ -161,14 +161,14 @@ Stage35 задерживал только `spawnToAll()`, но обычный `E
 
 ## Fantasy ConfigPack: биомы и устройство мира
 
-Manifest 0.9.27 содержит14 custom feature roots/14 TerraScript structures и12 biome definitions. Это частичный авторский overlay; 235 upstream feature roots не равны235 завершённым fantasy structures и не закрывают требования≥60 biomes/≥150 structures. Подключены существующие native RED_DESERT_WELLS и underground bee-nest/honey-drip и lush-cave feature roots в совместимые arid/cave ecosystems. Локальный controller выбора погоды использует PNX biome registry temperature/downfall через Terra `PlatformBiome`, а четыре сезона меняют модель температуры/осадков; физическое сезонное изменение блоков/растительности и in-world региональное качество не приняты. Нет доказанной полной региональной системы или всемирной сети дорог. Номинальная continental модель scale2, offset0, spread1, target land50% требует измерения: biome IDs и generated terrain blocks — разные выборки.
+Manifest 0.9.28 содержит14 custom feature roots/14 TerraScript structures и12 biome definitions. Это частичный авторский overlay; 235 upstream feature roots не равны235 завершённым fantasy structures и не закрывают требования≥60 biomes/≥150 structures. Подключены существующие native RED_DESERT_WELLS и underground bee-nest/honey-drip и lush-cave feature roots в совместимые arid/cave ecosystems. Локальный controller выбора погоды использует PNX biome registry temperature/downfall через Terra `PlatformBiome`, а четыре сезона меняют модель температуры/осадков; физическое сезонное изменение блоков/растительности и in-world региональное качество не приняты. Нет доказанной полной региональной системы или всемирной сети дорог. Номинальная continental модель scale2, offset0, spread1, target land50% требует измерения: biome IDs и generated terrain blocks — разные выборки.
 
 | Биом/семейство | Terrain и размещение |
 |---|---|
 | Oceanic temperate |`CRYSTAL_HIGHLANDS` EQ_MOUNTAINS; `ANCIENT_HIGHLANDS` EQ_ROCKY; `ENCHANTED_GROVE` EQ_MULTI_TERRACED_LAND; `FANTASY_WHISPERING_PLAINS` EQ_FLAT_BUMPY; `FANTASY_WHISPERING_VALLEYS` EQ_ERODED_MOUNTAINS. |
 | Mediterranean |`CRYSTAL_HIGHLANDS_MEDITERRANEAN`, `ANCIENT_HIGHLANDS_MEDITERRANEAN`, `FANTASY_CANYONLANDS` EQ_ROCKY_BUTTES, red-sand/terracotta slants. Dry highlands включаются только в matching climate buckets. |
 | Subtropical humid |`ENCHANTED_GROVE_SUBTROPICAL`, matching lowland bucket и multi-terraced terrain. |
-| Crystal Caves |`FANTASY_CRYSTAL_CAVES`, CAVE/BASE, ancient/deepslate palettes, crystals, crypts/halls/catacombs, water pools, glow lichen/spore blossoms/berries/dripleaf. |
+| Crystal Caves |`FANTASY_CRYSTAL_CAVES`, CAVE/BASE, ancient/deepslate palettes, crystals, crypts/halls/catacombs, spore blossoms/berries/dripleaf; glow lichen is inherited from BASE. |
 | Moss Grotto |`FANTASY_MOSS_GROTTO`, native lush/deepslate palette, pools, azalea landforms, moss/vines/dripleaf, underground hall. |
 | Deepslate Abyss |`FANTASY_DEEPSLATE_ABYSS`, ancient/deepslate palettes, fossils, suspicious deposits, trial remnants, crypts/catacombs. |
 

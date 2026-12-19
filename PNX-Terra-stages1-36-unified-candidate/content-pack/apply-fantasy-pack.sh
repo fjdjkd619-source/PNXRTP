@@ -804,7 +804,6 @@ assignments = {
         "structures": ["FANTASY_LAKES", "FANTASY_ANCIENT_CITIES", "FANTASY_RUINED_WATCHTOWERS", "FANTASY_WATER_BRIDGES"],
     },
     "fantasy_crystal_caves.yml": {
-        "preprocessors": ["LUSH_CAVE_WATER_POOLS"],
         "landforms": ["FANTASY_CRYSTAL_CLUSTERS"],
         "flora": ["CAVE_SPORE_BLOSSOMS", "CAVE_GLOW_BERRIES", "SMALL_DRIPLEAF_CAVES", "BIG_DRIPLEAF_CAVES"],
         "structures": ["FANTASY_UNDERGROUND_CRYPTS", "FANTASY_UNDERGROUND_HALLS", "FANTASY_UNDERGROUND_CATACOMBS"],
@@ -834,6 +833,7 @@ for filename, stages in assignments.items():
 # direct entries from previously migrated pack copies to avoid double attempts.
 for filename in ("fantasy_crystal_caves.yml", "fantasy_moss_grotto.yml"):
     remove_feature_list(cave_root / filename, "flora", "CAVE_GLOW_LICHEN")
+remove_feature_list(cave_root / "fantasy_crystal_caves.yml", "preprocessors", "LUSH_CAVE_WATER_POOLS")
 
 # Make medieval discoveries available in every non-abstract surface-land biome,
 # not only the new temperate fantasy variants. Each feature keeps its own
@@ -1016,11 +1016,17 @@ for feature_file in \
     echo "Required pinned cave feature is missing: $feature_file" >&2; exit 1;
   }
 done
-for feature in LUSH_CAVE_WATER_POOLS CAVE_SPORE_BLOSSOMS CAVE_GLOW_BERRIES SMALL_DRIPLEAF_CAVES BIG_DRIPLEAF_CAVES; do
+for feature in CAVE_SPORE_BLOSSOMS CAVE_GLOW_BERRIES SMALL_DRIPLEAF_CAVES BIG_DRIPLEAF_CAVES; do
   grep -Fq -- "- $feature" "$CAVE_BIOME" || {
     echo "Missing native cave feature $feature in fantasy crystal cave biome" >&2; exit 1;
   }
 done
+grep -Fq -- "- LUSH_CAVE_WATER_POOLS" "$MOSS_GROTTO" || {
+  echo "Moss Grotto must route lush-cave pools on a compatible palette" >&2; exit 1;
+}
+if grep -Fq -- "- LUSH_CAVE_WATER_POOLS" "$CAVE_BIOME"; then
+  echo "Crystal Caves has no clay substrate for lush-cave water pools" >&2; exit 1;
+fi
 grep -Fq -- "- CAVE_GLOW_LICHEN" "$TERRA_CONFIG/biomes/abstract/base.yml" || {
   echo "Pinned BASE no longer supplies global cave glow lichen" >&2; exit 1;
 }

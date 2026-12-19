@@ -271,8 +271,8 @@ def main() -> None:
     require({"CAVE", "BASE"}.issubset(set(cave_biome.get("extends", []))),
             "FANTASY_CRYSTAL_CAVES: CAVE/BASE inheritance missing")
     cave_features = cave_biome.get("features", {})
-    require("LUSH_CAVE_WATER_POOLS" in cave_features.get("preprocessors", []),
-            "FANTASY_CRYSTAL_CAVES: native lush-cave water pools missing")
+    require("LUSH_CAVE_WATER_POOLS" not in cave_features.get("preprocessors", []),
+            "FANTASY_CRYSTAL_CAVES: clay-dependent lush-cave water pools cannot target ancient-cave palette")
     require("FANTASY_CRYSTAL_CLUSTERS" in cave_features.get("landforms", []),
             "FANTASY_CRYSTAL_CAVES: crystal clusters missing")
     for feature_id in ("CAVE_SPORE_BLOSSOMS", "CAVE_GLOW_BERRIES", "SMALL_DRIPLEAF_CAVES", "BIG_DRIPLEAF_CAVES"):
@@ -295,6 +295,9 @@ def main() -> None:
     moss_features = moss_grotto.get("features", {})
     require("LUSH_CAVE_WATER_POOLS" in moss_features.get("preprocessors", []),
             "FANTASY_MOSS_GROTTO: native water pools missing")
+    lush_palette = yaml.safe_load((config / "palettes/cave/lush-caves/lush_caves.yml").read_text(encoding="utf-8")) or {}
+    require("minecraft:clay" in str(lush_palette) and "minecraft:moss_block" in str(lush_palette),
+            "FANTASY_MOSS_GROTTO: lush palette no longer supplies water-pool/dripleaf substrates")
     for feature_id in ("GREAT_AZALEA_TREES", "MOSS_CARPET", "CAVE_GLOW_BERRIES",
                        "CAVE_SPORE_BLOSSOMS", "SMALL_DRIPLEAF_CAVES", "BIG_DRIPLEAF_CAVES"):
         require(feature_id in moss_features.get("landforms", []) + moss_features.get("flora", []),

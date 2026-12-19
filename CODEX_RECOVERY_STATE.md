@@ -307,3 +307,5 @@ Worker-origin GenerationDemand handoff in ChunkGenerationManager now queues to L
 - The ordinary 60/150 content catalog, four dynamic seasons, localized weather effects, target-server placement/save/restart, and gameplay acceptance remain unfinished. Native ecosystem routes are configuration-level only; appearance, selection rate and performance still need runtime sampling.
 
 - Follow-up on manifest `0.9.27`: corrected the cave flora route after confirming pinned `BASE` already applies `CAVE_GLOW_LICHEN` as a global preprocessor. Removed duplicate direct feature entries from Moss Grotto and Crystal Caves; validator now proves inheritance and rejects duplicate roots. No live cave run has been performed.
+
+- Manifest `0.9.28` follow-up: removed `LUSH_CAVE_WATER_POOLS` from Crystal Caves because its ancient-cave palette has no clay; it remains in clay/moss-bearing Moss Grotto. Migration removes the old route idempotently; config-only checks pass.

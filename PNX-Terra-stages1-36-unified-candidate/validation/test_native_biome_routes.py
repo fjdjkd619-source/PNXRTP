@@ -219,6 +219,22 @@ def validate(config: Path) -> None:
     moss_path = candidate_root / "content-pack/fantasy/biomes/fantasy_moss_grotto.yml"
     moss = yaml.safe_load(moss_path.read_text(encoding="utf-8"))
     moss_features = moss.get("features", {})
+    crystal_path = candidate_root / "content-pack/fantasy/biomes/fantasy_crystal_caves.yml"
+    crystal = yaml.safe_load(crystal_path.read_text(encoding="utf-8"))
+    crystal_features = crystal.get("features", {})
+    if "LUSH_CAVE_WATER_POOLS" in sequence(crystal_features.get("preprocessors")):
+        raise ValueError("FANTASY_CRYSTAL_CAVES uses an ancient-cave palette without the clay substrate required by LUSH_CAVE_WATER_POOLS")
+    crystal_palette_refs = palette_references(crystal)
+    moss_palette_refs = palette_references(moss)
+    ancient_palette = palette_defs.get("ancient_caves")
+    lush_palette = palette_defs.get("lush_caves")
+    if ("ANCIENT_CAVES" not in crystal_palette_refs or ancient_palette is None
+            or "minecraft:clay" in str(ancient_palette[1])):
+        raise ValueError("FANTASY_CRYSTAL_CAVES must retain its clay-free ancient-cave palette contract")
+    if ("LUSH_CAVES" not in moss_palette_refs or lush_palette is None
+            or "minecraft:clay" not in str(lush_palette[1])
+            or "minecraft:moss_block" not in str(lush_palette[1])):
+        raise ValueError("FANTASY_MOSS_GROTTO must provide native clay/moss substrates for its lush features")
     if sequence(moss_features.get("landforms")).count("LARGE_UNDERGROUND_BEE_NESTS") != 1:
         raise ValueError("FANTASY_MOSS_GROTTO must route the native large underground bee nest once")
     if sequence(moss_features.get("postprocessors")).count("HONEY_DRIPS") != 1:

@@ -24,8 +24,6 @@ palette:
   - << meta.yml:palette-bedrock
 
 features:
-  preprocessors:
-    - LUSH_CAVE_WATER_POOLS
   landforms:
     - FANTASY_CRYSTAL_CLUSTERS
   flora:
