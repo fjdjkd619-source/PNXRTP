@@ -214,6 +214,37 @@ def add_to_bucket(bucket, biome):
     if re.search(rf"(?m)^        - {re.escape(biome)}:", match.group(2)):
         return
     climates = climates[:match.end()] + f"        - {biome}: 1\n" + climates[match.end():]
+# Keep the tropical choices dominant, preserving their relative weights.
+add_to_bucket("temperate-warm-flat", "TEMPERATE_GRASSLAND")
+for bucket, additions in {
+    "hot-ocean": ("SUBTROPICAL_OCEAN", "SUBTROPICAL_OCEAN_SLOPES"),
+    "hot-shallow-ocean-midlands": ("SUBTROPICAL_OCEAN_OVERHANGS",),
+    "island-hot-shallow-ocean": ("SUBTROPICAL_ISLAND_SHALLOWS",),
+    "hot-deep-ocean": ("SUBTROPICAL_DEEP_OCEAN", "SUBTROPICAL_DEEP_DEPTHS"),
+}.items():
+    for biome in additions:
+        add_to_bucket(bucket, biome)
+    match = re.search(rf"(?m)^      {bucket}:\n((?:        - [^\n]+\n)+)", climates)
+    choices = match[1]
+    for name in re.findall(r"(?m)^        - ([A-Z_]+):", choices):
+        if name not in additions:
+            choices = choices.replace(f"- {name}: 1\n", f"- {name}: 4\n")
+    climates = climates[:match.start(1)] + choices + climates[match.end(1):]
+
+rivers = climates_path.with_name("add_rivers.yml")
+river_text = rivers.read_text()
+anchor = "  # Regular rivers with temperate marshes"
+if "from: USE_SWAMP_RIVER" not in river_text:
+    if river_text.count(anchor) != 1:
+        raise SystemExit("Missing river insertion point")
+    rivers.write_text(river_text.replace(anchor, """  - type: REPLACE
+    from: USE_SWAMP_RIVER
+    to:
+      - SELF: 1
+      - SWAMP_RIVER: 1
+    sampler: *riverSampler
+""" + anchor))
+
 # Restore the pinned ConfigPack's distinct oak-savanna ecosystem to the
 # ordinary climate pipeline. The definition exists and resolves cleanly, but
 # the upstream default distribution never selects it (only the single-biome

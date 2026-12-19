@@ -10,6 +10,11 @@ import yaml
 
 
 ROUTES = {
+    "TEMPERATE_GRASSLAND": ("climate", "temperate-warm-flat", "biomes/land/temperate/oceanic/plain/temperate_grassland.yml",
+                            ("EQ_LAND", "ENVIRONMENT_LAND_TEMPERATE_OCEANIC"), ("SPARSE_OAK_TREES", "POPPY_PATCH"), ("GRASS", "MUD")),
+    "SWAMP_RIVER": ("river", "USE_SWAMP_RIVER", "biomes/river/unique/swamp_river.yml",
+                    ("SWAMP", "EQ_GLOBAL_RIVER"), ("DENSE_SWAMP_TREES",), ()),
+
     # route kind, bucket, source, defining parents, defining features, palettes
     "OAK_SAVANNA": ("climate", "temperate-hot-flat", "biomes/land/temperate/oceanic/plain/oak_savanna.yml",
                     ("ENVIRONMENT_LAND_TEMPERATE_OCEANIC",), ("DRY_GRASS", "PUMPKIN_PATCHES"), ("GRASS_VARIATION",)),
@@ -42,6 +47,22 @@ ROUTES = {
                     ("SPARSE_OAK_TREES", "SPARSE_FALLEN_OAK_TREES"),
                     ("CALCITE", "YELLOWSTONE", "YELLOWSTONE_BASALT", "YELLOWSTONE_RED_SAND", "YELLOWSTONE_WATER")),
 }
+
+
+# Related ocean profiles are checked individually, never counted as independent ecosystems.
+for suffix, bucket, parent in (
+    ("OCEAN", "hot-ocean", "ENVIRONMENT_MARINE_OCEAN_LUKEWARM"),
+    ("OCEAN_SLOPES", "hot-ocean", "EQ_SUBMERGED_SPIKES"),
+    ("OCEAN_OVERHANGS", "hot-shallow-ocean-midlands", "EQ_SUBMERGED_OVERHANGS"),
+    ("ISLAND_SHALLOWS", "island-hot-shallow-ocean", "EQ_SHALLOW_OCEAN"),
+    ("DEEP_OCEAN", "hot-deep-ocean", "SUBTROPICAL_OCEAN"),
+    ("DEEP_DEPTHS", "hot-deep-ocean", "SUBTROPICAL_DEEP_OCEAN"),
+):
+    name = "SUBTROPICAL_" + suffix
+    folder = "deep-ocean/" if suffix.startswith("DEEP_") else ""
+    roots = ("PHANTOM_NESTS", "UNDERWATER_SCULK_PATCHES") if suffix == "DEEP_DEPTHS" else ("SPARSE_GIANT_CLAMS", "OCEAN_BOULDERS")
+    ROUTES[name] = ("climate", bucket, f"biomes/ocean/lukewarm/{folder}{name.lower()}.yml",
+                    (parent, "PALETTE_SAND_OCEAN"), roots, ())
 
 
 def load_definitions(directory: Path) -> dict[str, tuple[Path, dict]]:
@@ -142,6 +163,17 @@ def validate(config: Path) -> None:
         if route_kind == "climate":
             distribution = climate
             route_count = choices_with_id(distribution.get(bucket, []), biome_id)
+            if biome_id.startswith("SUBTROPICAL_"):
+                for choice in climate[bucket]:
+                    for name, weight in choice.items():
+                        if weight != (1 if name.startswith("SUBTROPICAL_") else 4):
+                            raise ValueError(f"{bucket}: unexpected weight for {name}")
+        elif route_kind == "river":
+            stages = yaml.safe_load((config / "biome-distribution/stages/add_rivers.yml").read_text())["stages"]
+            routes = [stage for stage in stages if stage.get("from") == bucket]
+            if len(routes) != 1 or routes[0]["to"] != [{"SELF": 1}, {"SWAMP_RIVER": 1}] or bucket not in biome_defs["swamp"][1]["tags"]:
+                raise ValueError("Invalid swamp channel")
+            route_count = choices_with_id(routes[0]["to"], biome_id)
         elif route_kind == "spot":
             distribution = yaml.safe_load((config / "biome-distribution/stages/add_spots.yml").read_text(encoding="utf-8"))
             matches = [stage for stage in distribution["stages"] if stage.get("type") == "REPLACE" and stage.get("from") == bucket]
