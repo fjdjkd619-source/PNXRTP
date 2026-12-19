@@ -295,6 +295,63 @@ else:
     spots = spots[:spot_blocks[0].start()] + spot_block + spots[spot_blocks[0].end():]
 spots_path.write_text(spots, encoding="utf-8")
 
+
+# The pinned ConfigPack creates island/coast climate categories but the island
+# stage replaced every land core with mushroom fields. Add its existing wet
+# and frozen archipelago profiles as concrete alternatives without cloning
+# their source YAML or changing the pinned upstream checkout.
+island_biomes = {
+    "ARCHIPELAGO": ("biomes/land/maritime/wet/archipelago.yml", (
+        "id: ARCHIPELAGO", "- ENVIRONMENT_LAND_MARITIME_WET", "- EQ_ERODED_COAST", "MUDDY_BEACH")),
+    "FROZEN_ARCHIPELAGO": ("biomes/land/maritime/frozen/frozen_archipelago.yml", (
+        "id: FROZEN_ARCHIPELAGO", "- ENVIRONMENT_LAND_MARITIME_FROZEN", "- EQ_ERODED_COAST", "- SNOW_LAYERS", "- ICE_COASTLINE")),
+}
+for biome_id, (relative_path, required_lines) in island_biomes.items():
+    biome_path = climates_path.parents[2] / relative_path
+    if not biome_path.is_file():
+        raise SystemExit(f"Pinned ConfigPack {biome_id} biome definition is missing")
+    source = biome_path.read_text(encoding="utf-8")
+    for required in required_lines:
+        if required not in source:
+            raise SystemExit(f"Pinned {biome_id} profile is missing required native content: {required}")
+    if not re.search(rf"(?m)^{re.escape(biome_id)}:\s*", colors):
+        raise SystemExit(f"Pinned ConfigPack {biome_id} map color is missing")
+
+island_path = climates_path.parents[1] / "stages/add_islands.yml"
+if not island_path.is_file():
+    raise SystemExit("Pinned ConfigPack island distribution is missing")
+island_text = island_path.read_text(encoding="utf-8").rstrip() + "\n"
+island_blocks = list(re.finditer(
+    r"(?ms)^  - type: REPLACE_LIST\n(?:(?!^  - type: REPLACE_LIST\n).)*?^    default-from: island\n(?:(?!^  - type: REPLACE_LIST\n).)*?(?=^  - type: REPLACE_LIST\n|\Z)",
+    island_text,
+))
+if len(island_blocks) != 1:
+    raise SystemExit(f"Expected one root island-selection stage, found {len(island_blocks)}")
+island_block = island_blocks[0].group(0)
+default_choices = re.search(r"(?ms)^    default-to:\n((?:      - [^\n]+\n)+)", island_block)
+if not default_choices:
+    raise SystemExit("Pinned island stage has no default land-core choices")
+if "      - ARCHIPELAGO: 1\n" not in default_choices.group(1):
+    island_block = island_block[:default_choices.end()] + "      - ARCHIPELAGO: 1\n" + island_block[default_choices.end():]
+for bucket, biome_id in (
+    ("island-coast", "ARCHIPELAGO"),
+    ("polar-island", "FROZEN_ARCHIPELAGO"),
+    ("polar-island-coast", "FROZEN_ARCHIPELAGO"),
+    ("tropical-island", "ARCHIPELAGO"),
+    ("tropical-island-coast", "ARCHIPELAGO"),
+):
+    match = re.search(rf"(?m)^(      {re.escape(bucket)}:\n)((?:        - [^\n]+\n)+)", island_block)
+    if not match:
+        raise SystemExit(f"Pinned island stage is missing climate bucket: {bucket}")
+    entry = f"        - {biome_id}: 1\n"
+    count = match.group(2).count(entry)
+    if count > 1:
+        raise SystemExit(f"Duplicate native island selection: {bucket} -> {biome_id}")
+    if count == 0:
+        island_block = island_block[:match.end()] + entry + island_block[match.end():]
+island_text = island_text[:island_blocks[0].start()] + island_block + island_text[island_blocks[0].end():]
+island_path.write_text(island_text, encoding="utf-8")
+
 # Keep fantasy highlands available across the full temperate elevation band.
 for bucket in ("temperate-hot-highlands", "temperate-warm-highlands", "temperate-cold-highlands"):
     add_to_bucket(bucket, "FANTASY_WHISPERING_VALLEYS")

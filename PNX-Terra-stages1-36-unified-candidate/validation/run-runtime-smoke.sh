@@ -164,6 +164,22 @@ for native_feature in POWDER_SNOW_DEPOSITS TREE_SNOW BLEND_SNOW; do
     echo "SNOWY_PLAINS native seasonal/snow feature is missing: $native_feature" >&2; exit 1;
   }
 done
+ISLAND_DISTRIBUTION="$CONFIG_PACK/biome-distribution/stages/add_islands.yml"
+ARCHIPELAGO_FILE="$CONFIG_PACK/biomes/land/maritime/wet/archipelago.yml"
+FROZEN_ARCHIPELAGO_FILE="$CONFIG_PACK/biomes/land/maritime/frozen/frozen_archipelago.yml"
+[[ -s "$ISLAND_DISTRIBUTION" && -s "$ARCHIPELAGO_FILE" && -s "$FROZEN_ARCHIPELAGO_FILE" ]] || {
+  echo "Pinned native archipelago definitions or island distribution are missing" >&2; exit 1;
+}
+grep -Fq -- '- ARCHIPELAGO: 1' "$ISLAND_DISTRIBUTION" || {
+  echo "Native ARCHIPELAGO is not reachable from island selection" >&2; exit 1;
+}
+grep -Fq -- '- FROZEN_ARCHIPELAGO: 1' "$ISLAND_DISTRIBUTION" || {
+  echo "Native FROZEN_ARCHIPELAGO is not reachable from polar island selection" >&2; exit 1;
+}
+grep -Fq 'EQ_ERODED_COAST' "$ARCHIPELAGO_FILE" || { echo "ARCHIPELAGO coast terrain profile is missing" >&2; exit 1; }
+grep -Fq 'ENVIRONMENT_LAND_MARITIME_FROZEN' "$FROZEN_ARCHIPELAGO_FILE" || {
+  echo "FROZEN_ARCHIPELAGO climate parent is missing" >&2; exit 1;
+}
 ALIEN_MARSH_FILE="$CONFIG_PACK/biomes/land/continental/humid_continental/plain/alien_marsh.yml"
 SPOT_DISTRIBUTION="$CONFIG_PACK/biome-distribution/stages/add_spots.yml"
 [[ -s "$ALIEN_MARSH_FILE" && -s "$SPOT_DISTRIBUTION" ]] || {
