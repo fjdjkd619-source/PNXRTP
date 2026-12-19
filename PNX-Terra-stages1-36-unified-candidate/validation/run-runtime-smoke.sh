@@ -172,6 +172,9 @@ SNOWY_PLAINS_FILE="$CONFIG_PACK/biomes/land/polar/tundra/plain/snowy_plains.yml"
 grep -Fq -- '- SNOWY_PLAINS: 1' "$BIOME_DISTRIBUTION" || {
   echo "Native SNOWY_PLAINS is not connected to the tundra climate distribution" >&2; exit 1;
 }
+grep -Fq 'vanilla: minecraft:snowy_slopes' "$SNOWY_PLAINS_FILE" || {
+  echo "SNOWY_PLAINS Bedrock delegate does not match its cold Terra profile" >&2; exit 1;
+}
 for native_feature in POWDER_SNOW_DEPOSITS TREE_SNOW BLEND_SNOW; do
   grep -Fq -- "- $native_feature" "$SNOWY_PLAINS_FILE" || {
     echo "SNOWY_PLAINS native seasonal/snow feature is missing: $native_feature" >&2; exit 1;
@@ -192,6 +195,9 @@ grep -Fq -- '- FROZEN_ARCHIPELAGO: 1' "$ISLAND_DISTRIBUTION" || {
 grep -Fq 'EQ_ERODED_COAST' "$ARCHIPELAGO_FILE" || { echo "ARCHIPELAGO coast terrain profile is missing" >&2; exit 1; }
 grep -Fq 'ENVIRONMENT_LAND_MARITIME_FROZEN' "$FROZEN_ARCHIPELAGO_FILE" || {
   echo "FROZEN_ARCHIPELAGO climate parent is missing" >&2; exit 1;
+}
+grep -Fq 'vanilla: minecraft:frozen_river' "$FROZEN_ARCHIPELAGO_FILE" || {
+  echo "FROZEN_ARCHIPELAGO Bedrock delegate does not match its cold Terra profile" >&2; exit 1;
 }
 ALIEN_MARSH_FILE="$CONFIG_PACK/biomes/land/continental/humid_continental/plain/alien_marsh.yml"
 SPOT_DISTRIBUTION="$CONFIG_PACK/biome-distribution/stages/add_spots.yml"

@@ -135,6 +135,10 @@ def validate(config: Path) -> None:
             raise ValueError(f"{biome_id}: source is not the expected concrete biome definition")
         if biome_id == "YELLOWSTONE" and data.get("vanilla") != "minecraft:plains":
             raise ValueError("YELLOWSTONE must use the PNX plains delegate matching its humid-continental 0.8/0.4 climate")
+        if biome_id == "SNOWY_PLAINS" and data.get("vanilla") != "minecraft:snowy_slopes":
+            raise ValueError("SNOWY_PLAINS must use a cold PNX delegate; pinned snowy_plains maps to 0.5/0.5")
+        if biome_id == "FROZEN_ARCHIPELAGO" and data.get("vanilla") != "minecraft:frozen_river":
+            raise ValueError("FROZEN_ARCHIPELAGO must use a cold PNX delegate; pinned snowy_beach maps to 0.5/0.5")
         if route_kind == "climate":
             distribution = climate
             route_count = choices_with_id(distribution.get(bucket, []), biome_id)

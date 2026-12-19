@@ -309,3 +309,5 @@ Worker-origin GenerationDemand handoff in ChunkGenerationManager now queues to L
 - Follow-up on manifest `0.9.27`: corrected the cave flora route after confirming pinned `BASE` already applies `CAVE_GLOW_LICHEN` as a global preprocessor. Removed duplicate direct feature entries from Moss Grotto and Crystal Caves; validator now proves inheritance and rejects duplicate roots. No live cave run has been performed.
 
 - Manifest `0.9.28` follow-up: removed `LUSH_CAVE_WATER_POOLS` from Crystal Caves because its ancient-cave palette has no clay; it remains in clay/moss-bearing Moss Grotto. Migration removes the old route idempotently; config-only checks pass.
+
+- Manifest `0.9.29`: PNX registry inspection found the named `snowy_plains`/`snowy_beach` delegates are 0.5/0.5. The disposable migration remaps the two polar profiles to measured cold delegates (`snowy_slopes`, `frozen_river`); config smoke checks enforce this. Bedrock rendering remains unverified.

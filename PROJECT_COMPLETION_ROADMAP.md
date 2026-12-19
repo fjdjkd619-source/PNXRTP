@@ -13,7 +13,7 @@
 ### Native bee-nest ecology in Moss Grotto — 2026-12-19
 
 - Использованы исходные ConfigPack `LARGE_UNDERGROUND_BEE_NESTS` и `HONEY_DRIPS`: nests проходят как подземные landforms, honey-drip как postprocessor, ищущий уже существующий bee nest. Зависимости, TESF и дистанция появления проверяются конфигурационно.
-- Config-only и input validation проходят; manifest `0.9.28`. Runtime generation, факт появления/сохранение BlockEntity и визуальный приёмочный просмотр не выполнены. **NOT COMPLETE / NOT ACCEPTED.**
+- Config-only и input validation проходят; manifest `0.9.29`. Runtime generation, факт появления/сохранение BlockEntity и визуальный приёмочный просмотр не выполнены. **NOT COMPLETE / NOT ACCEPTED.**
 
 ### Климатическая модель использует PNX mapping для Bedrock — 2026-12-19
 
@@ -290,3 +290,5 @@ The old stage reports, dossers, validation outputs, scripts, patch files and run
 - Cave ecology preflight now protects the inherited global glow-lichen root from duplicate registration while validating the native Moss Grotto plant/water dependencies. In-world appearance/rates/performance remain unverified.
 
 - Config audit removed a clay-dependent lush water-pool feature from the clay-free ancient cave palette and retained it only in Moss Grotto, whose palette provides clay/moss. Runtime cave generation remains unverified.
+
+- Corrected the PNX Bedrock climate delegates for two polar profiles whose named vanilla IDs were actually registered as warm (0.5/0.5). Pinned registry values and config-level route checks are documented; visual snow/precipitation still needs a live Bedrock check.

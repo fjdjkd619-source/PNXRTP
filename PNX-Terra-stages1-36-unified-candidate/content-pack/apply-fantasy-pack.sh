@@ -450,6 +450,31 @@ elif yellowstone.count("vanilla: minecraft:plains") != 1:
     raise SystemExit("Pinned YELLOWSTONE Bedrock delegate no longer matches the audited taiga/plains migration")
 yellowstone_path.write_text(yellowstone, encoding="utf-8")
 
+# PNX's pinned Bedrock registry exposes minecraft:snowy_plains and
+# minecraft:snowy_beach at 0.5/0.5, despite their names. Use cold delegates
+# whose measured registry climate matches these native polar profiles.
+def align_bedrock_delegate(relative_path: str, biome_id: str, old: str, new: str) -> None:
+    path = climates_path.parents[2] / relative_path
+    if not path.is_file():
+        raise SystemExit(f"Pinned {biome_id} source is missing: {path}")
+    text = path.read_text(encoding="utf-8")
+    old_line = f"vanilla: {old}"
+    new_line = f"vanilla: {new}"
+    if text.count(old_line) == 1:
+        text = text.replace(old_line, new_line, 1)
+    elif text.count(new_line) != 1:
+        raise SystemExit(f"Pinned {biome_id} Bedrock delegate drifted from audited values")
+    path.write_text(text, encoding="utf-8")
+
+align_bedrock_delegate(
+    "biomes/land/polar/tundra/plain/snowy_plains.yml",
+    "SNOWY_PLAINS", "minecraft:snowy_plains", "minecraft:snowy_slopes",
+)
+align_bedrock_delegate(
+    "biomes/land/maritime/frozen/frozen_archipelago.yml",
+    "FROZEN_ARCHIPELAGO", "minecraft:snowy_beach", "minecraft:frozen_river",
+)
+
 add_to_bucket("temperate-warm-highlands", "TRAVERTINE_TERRACES")
 add_to_bucket("tropical-rainforest-flat", "MANGROVE_SWAMP")
 add_to_bucket("temperate-warm-flat", "MARSH")

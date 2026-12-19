@@ -281,6 +281,11 @@ def main() -> None:
     base_biome = yaml.safe_load((config / "biomes/abstract/base.yml").read_text(encoding="utf-8")) or {}
     require("CAVE_GLOW_LICHEN" in base_biome.get("features", {}).get("global-preprocessors", []),
             "pinned BASE must retain the global CAVE_GLOW_LICHEN route")
+    for relative, delegate in (("biomes/land/polar/tundra/plain/snowy_plains.yml", "minecraft:snowy_slopes"),
+                              ("biomes/land/maritime/frozen/frozen_archipelago.yml", "minecraft:frozen_river")):
+        native_profile = yaml.safe_load((config / relative).read_text(encoding="utf-8")) or {}
+        require(native_profile.get("vanilla") == delegate,
+                f"{native_profile.get('id', relative)}: cold Bedrock delegate mapping is incompatible")
     for cave_id in ("FANTASY_CRYSTAL_CAVES", "FANTASY_MOSS_GROTTO"):
         cave_data = yaml.safe_load((config / EXPECTED_BIOMES[cave_id]).read_text(encoding="utf-8")) or {}
         require("CAVE_GLOW_LICHEN" not in cave_data.get("features", {}).get("flora", []),

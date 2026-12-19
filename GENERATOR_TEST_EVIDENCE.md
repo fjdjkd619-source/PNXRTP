@@ -19,7 +19,7 @@
 ## Native bee-nest and honey postprocessing route — 2026-12-19
 
 - `FANTASY_MOSS_GROTTO` now references existing ConfigPack `LARGE_UNDERGROUND_BEE_NESTS` at `landforms` and `HONEY_DRIPS` at `postprocessors`. Validation confirms feature roots point to pinned `large_bee_nest.tesf` and `honey_drip.tesf`; honey drips require an existing `minecraft:bee_nest`; nest grid remains width 85/padding 45.
-- Native route/structure validator, config-only smoke and input validation passed with manifest `0.9.28`. This is dependency/configuration proof only; no generated-world frequency, transactional placement, block-entity state or Bedrock rendering was measured.
+- Native route/structure validator, config-only smoke and input validation passed with manifest `0.9.29`. This is dependency/configuration proof only; no generated-world frequency, transactional placement, block-entity state or Bedrock rendering was measured.
 
 ## Pinned Core/Adapter build и все 13 native biome routes — 2026-12-19
 
@@ -461,6 +461,8 @@ State125 evidence `/tmp/PNXRTP-continuation/state125-rPmtGa/baseline`, world `/t
 - NOT RUN: full core Java test runner, adapter compile and full Stage 50. This container has Java 21 runtime without `javac`; Stage 50 requires JDK 25. No server runtime, Bedrock weather, save/restart, or target-resource evidence was produced.
 - Added source behavior: 4 seven-day seasonal bands, deterministic 2,400-tick regional weather windows, climate-family precipitation weighting and per-player Bedrock weather transitions every 100 ticks, scheduled only for Terra worlds. Biome classification uses Terra base biome with a vertical-biome fallback. This is visual weather only; ecological seasonal effects remain unimplemented/unverified.
 
-- Cave ecology validation confirms that `CAVE_GLOW_LICHEN` is inherited once from pinned `BASE`, not redundantly registered by Moss Grotto or Crystal Caves. It checks the lush-cave water, spore, berry and dripleaf roots, locators/distributors, underground height range and nested dripleaf substrate dependency. Config-only smoke and R16 input validation pass at manifest `0.9.28`; no live cave placement was observed.
+- Cave ecology validation confirms that `CAVE_GLOW_LICHEN` is inherited once from pinned `BASE`, not redundantly registered by Moss Grotto or Crystal Caves. It checks the lush-cave water, spore, berry and dripleaf roots, locators/distributors, underground height range and nested dripleaf substrate dependency. Config-only smoke and R16 input validation pass at manifest `0.9.29`; no live cave placement was observed.
 
 - Removed clay-dependent `LUSH_CAVE_WATER_POOLS` from `FANTASY_CRYSTAL_CAVES` after confirming its `ANCIENT_CAVES` palette contains no clay. Installer removes the legacy route on migrated pack copies; validator confirms pools stay in Moss Grotto, whose `LUSH_CAVES` palette provides clay and moss. Repeated installer application and config-only smoke passed.
+
+- Pinned PNX Core registry probe showed `minecraft:snowy_plains` and `minecraft:snowy_beach` both expose temperature/downfall 0.5/0.5. Native Terra parents are polar; installed ConfigPack now maps Snowy Plains to `minecraft:snowy_slopes` (-0.3/0.9) and Frozen Archipelago to `minecraft:frozen_river` (0.0/0.5). The overlay validator and smoke reject drift. Config-only checks pass at manifest `0.9.29`; this is registry/config evidence, not a Bedrock client observation.

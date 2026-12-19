@@ -433,3 +433,9 @@ The Terra class-name fallback eliminated audited-profile skips in state126i, and
 
 - Audited the native `LUSH_CAVE_WATER_POOLS` locator against both cave palettes. It requires clay; Moss Grotto uses `LUSH_CAVES` with clay/moss layers, while Crystal Caves uses `ANCIENT_CAVES` (terracotta/sand/gravel/rooted dirt) without clay. Removed the inert route from Crystal Caves and made the installer clean it from already migrated copies. Added contracts for palette/feature fit.
 - Manifest is `0.9.28`. Native cave route validation, input validation, seasonal wiring contract, repeated installer idempotence, and config-only smoke passed. Runtime water placement has not been observed.
+
+
+### Align polar biome delegates with pinned PNX climate — 2026-12-19
+
+- Read the pinned PNX 3.0.6 biome registry with JDK 25. It reports `snowy_plains` and `snowy_beach` at 0.5/0.5, conflicting with the native Terra polar parent values (-0.25/0.3 and 0.05/0.3). The idempotent ConfigPack migration now maps `SNOWY_PLAINS` to `snowy_slopes` (-0.3/0.9) and `FROZEN_ARCHIPELAGO` to `frozen_river` (0.0/0.5), the available cold delegates nearest to those intended profiles. Upstream source remains untouched.
+- Validator, runtime-smoke preflight and Stage50 now enforce both mappings; config-only integration passes on manifest `0.9.29`. This does not confirm client snow display or world appearance.
