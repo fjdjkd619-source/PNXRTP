@@ -1,5 +1,7 @@
 # PNXRTP — журнал исполнения и восстановленная хронология
 
+0.9.35 — мельница для двух луговых зон и амфитеатр для трёх сухих зон. 302 и 287 записей. Проверены ось, лопасти, вход, ряды, проход и сцена. Config-only, R16 inputs, Python Stage50 и javac 25 каталога PASS. Из 240 профилей 127 статических, 113 с runtime guard. Серверный тест открыт.
+
 0.9.34 — TIDAL_GROTTO_CLIFFS, MESQUITE_RIFTS и BASALT_SMOKER_FIELD. Веса внутри списков 1/6, 1/9 и 1/13 соответственно. Повторная установка, 24 маршрута, R16 inputs и Stage50 Python PASS. Каталог 238 корней совпал побайтово. Runtime открыт.
 
 ### Полнота dependency horizon для finite runtime-bounded roots

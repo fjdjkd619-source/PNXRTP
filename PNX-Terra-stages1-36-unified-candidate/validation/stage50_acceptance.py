@@ -25,6 +25,8 @@ EXPECTED = {
     "FANTASY_LAKES": "fantasy_lake",
     "FANTASY_COASTAL_BEACONS": "fantasy_coastal_beacon",
     "FANTASY_GRAIN_MARKETS": "fantasy_grain_market",
+    "FANTASY_WINDMILLS": "fantasy_windmill",
+    "FANTASY_AMPHITHEATRES": "fantasy_amphitheatre",
     "FANTASY_CHARCOAL_KILNS": "fantasy_charcoal_kiln",
 }
 EXPECTED_BIOMES = {
@@ -51,6 +53,8 @@ EXPECTED_FANTASY_BOUNDS = {
     "fantasy_castle_keep": (-16, 0, -16, 16, 14, 16),
     "fantasy_coastal_beacon": (-4, 0, -3, 4, 13, 3),
     "fantasy_grain_market": (-4, 0, -3, 4, 6, 3),
+    "fantasy_windmill": (-4, 0, -3, 4, 11, 3),
+    "fantasy_amphitheatre": (-4, 0, -3, 4, 5, 3),
     "fantasy_charcoal_kiln": (-7, 0, -5, 6, 8, 5),
     "fantasy_crystal_cluster": (-7, -7, -7, 7, 7, 7),
     "fantasy_floating_island": (-17, -23, -17, 17, 9, 17),
@@ -76,6 +80,8 @@ EXPECTED_DISTRIBUTOR_LAYOUTS = {
     "FANTASY_CASTLE_KEEPS": (640, 96),
     "FANTASY_COASTAL_BEACONS": (608, 128),
     "FANTASY_GRAIN_MARKETS": (704, 128),
+    "FANTASY_WINDMILLS": (864, 128),
+    "FANTASY_AMPHITHEATRES": (992, 128),
     "FANTASY_CHARCOAL_KILNS": (768, 192),
     "FANTASY_CRYSTAL_CLUSTERS": (48, 20),
     "FANTASY_FLOATING_ISLANDS": (512, 64),
@@ -103,6 +109,8 @@ SURFACE_SUPPORT_FEATURES = {
     "FANTASY_LAKES",
     "FANTASY_COASTAL_BEACONS",
     "FANTASY_GRAIN_MARKETS",
+    "FANTASY_WINDMILLS",
+    "FANTASY_AMPHITHEATRES",
     "FANTASY_CHARCOAL_KILNS",
 }
 
@@ -212,6 +220,8 @@ def main() -> None:
     require(set(manifest_surface_scope.get("feature_roots", [])) == set(worldwide_land_features),
             "manifest worldwide surface feature roots differ from the installed land-biome overlay")
     regional_sites = {
+        "FANTASY_WINDMILLS": {"TEMPERATE_GRASSLAND", "FANTASY_WHISPERING_PLAINS"},
+        "FANTASY_AMPHITHEATRES": {"XERIC_SHRUBLAND", "DRYBRUSH", "GRASS_SAVANNA"},
         "FANTASY_COASTAL_BEACONS": {"SHALE_BEACH", "SHRUB_BEACH", "PALM_BEACH"},
         "FANTASY_GRAIN_MARKETS": {"TEMPERATE_GRASSLAND", "FANTASY_WHISPERING_PLAINS", "OAK_SAVANNA"},
     }
@@ -651,6 +661,19 @@ def main() -> None:
         final_block_by_coordinate = {
             coordinate: writes[-1] for coordinate, writes in writes_by_coordinate.items()
         }
+        if structure_id == "fantasy_windmill":
+            require(all(final_block_by_coordinate.get(pos) == "minecraft:oak_log"
+                        for i in range(-4, 5) for pos in ((i, 7, -3), (0, 7 + i, -3), (0, 7, -2))),
+                    "Windmill rotor or axle interrupted")
+            require(all(final_block_by_coordinate.get((0, y, z)) == "minecraft:air"
+                        for z in range(3) for y in (1, 2)), "Windmill doorway obstructed")
+        if structure_id == "fantasy_amphitheatre":
+            require(all(final_block_by_coordinate.get((x, tier, -tier)) == "minecraft:bricks"
+                        for tier in range(1, 4) for x in (-1, 1)), "Missing stepped seating")
+            require(all(final_block_by_coordinate.get((0, y, z)) == "minecraft:air"
+                        for z in range(-3, 2) for y in (1, 2)), "Amphitheatre aisle obstructed")
+            require(all(final_block_by_coordinate.get((x, 1, 2)) == "minecraft:oak_planks"
+                        for x in range(-2, 3)), "Stage interrupted")
         if structure_id == "fantasy_coastal_beacon":
             require(all(final_block_by_coordinate.get((-1, y, 0)) == "minecraft:ladder[waterlogged=false,facing=east]"
                         and final_block_by_coordinate.get((-2, y, 0)) in {"minecraft:stone_bricks", "minecraft:bricks"}
@@ -1132,9 +1155,9 @@ def main() -> None:
     fantasy_installer_text = fantasy_installer.read_text(encoding="utf-8")
     require("from hashlib import sha256" in fantasy_installer_text
             and "byte-identical installation" in fantasy_installer_text
-            and "len(feature_names) != 16" in fantasy_installer_text
-            and "len(structure_names) != 16" in fantasy_installer_text,
-            "fantasy installer must verify all sixteen feature and structure assets by SHA-256")
+            and "len(feature_names) != 18" in fantasy_installer_text
+            and "len(structure_names) != 18" in fantasy_installer_text,
+            "fantasy installer must verify all eighteen feature and structure assets by SHA-256")
     bounds_generator = candidate / "tools" / "generate_bounds_profiles.py"
     require(bounds_generator.is_file(), "Origen bounds generator is missing")
     bounds_generator_text = bounds_generator.read_text(encoding="utf-8")
@@ -1176,7 +1199,7 @@ def main() -> None:
         "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
         "fantasy_lake", "fantasy_ruined_watchtower", "fantasy_underground_crypt",
         "fantasy_underground_hall", "fantasy_underground_catacombs",
-        "fantasy_village", "fantasy_coastal_beacon", "fantasy_grain_market", "fantasy_water_bridge", "fantasy_charcoal_kiln",
+        "fantasy_village", "fantasy_coastal_beacon", "fantasy_grain_market", "fantasy_windmill", "fantasy_amphitheatre", "fantasy_water_bridge", "fantasy_charcoal_kiln",
     ):
         require(required_root in bounds_generator_text,
                 f"Origen bounds generator static-root gate is missing {required_root}")

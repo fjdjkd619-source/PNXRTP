@@ -73,6 +73,8 @@ FEATURE_FILES=(
   water_bridges.yml
   coastal_beacons.yml
   grain_markets.yml
+  windmills.yml
+  amphitheatres.yml
   charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
@@ -91,6 +93,8 @@ STRUCTURE_FILES=(
   fantasy_water_bridge.tesf
   fantasy_coastal_beacon.tesf
   fantasy_grain_market.tesf
+  fantasy_windmill.tesf
+  fantasy_amphitheatre.tesf
   fantasy_charcoal_kiln.tesf
 )
 for feature_file in "${FEATURE_FILES[@]}"; do
