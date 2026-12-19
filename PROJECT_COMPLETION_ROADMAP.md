@@ -209,3 +209,6 @@ The old stage reports, dossers, validation outputs, scripts, patch files and run
 ### Уточнение статуса биомов
 
 Показатель 158 относится только к статическому сопоставлению ID climate replacement с YAML `id`; он не подтверждает 158 уникальных природных наборов или их фактическое появление. Не учитывать однотипные water-depth/color/shore variants как самостоятельные полноценные биомы без обоснования. Перед R16 content acceptance разрешить inheritance/environment/terrain/features и проверить runtime sampling; три неразрешённых прямым поиском identifier отдельно исследовать как возможные aliases.
+
+
+Уточнение после разрешения следующих ConfigPack stages: 158 прямых climate IDs + 9 outputs для трёх alias keys = 167 конкретных ID после color-variant stage; 118 находятся в land definitions, но туда входят производные coast/shore и geometry variants. Прямые biome→feature references проверены статически: 298 различных ID, пропусков среди 322 feature definitions не найдено. Эти цифры не являются runtime/landscape uniqueness acceptance.
