@@ -36,6 +36,7 @@ find "$ROOT/source" "$ROOT/tests" -name '*.java' \
   | grep -v '/terra/handles/' \
   | grep -v '/terra/PNXPlatform.java$' \
   | grep -v '/terra/PNXAdapter.java$' \
+  | grep -v '/terra/SeasonalClimateController.java$' \
   | grep -v '/terra/TerraPlugin.java$' > "$SOURCE_LIST"
 mapfile -t SOURCES < "$SOURCE_LIST"
 if [[ -n "$PNX_CLASSPATH" ]]; then

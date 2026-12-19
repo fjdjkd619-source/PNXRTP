@@ -1,0 +1,101 @@
+package org.powernukkitx.terra;
+
+import org.cloudburstmc.math.vector.Vector3f;
+import org.cloudburstmc.protocol.bedrock.data.LevelEvent;
+import org.cloudburstmc.protocol.bedrock.packet.LevelEventPacket;
+import org.powernukkitx.Player;
+import org.powernukkitx.Server;
+import org.powernukkitx.level.Level;
+
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/** Applies deterministic local weather to active players in Terra worlds without saving weather state. */
+public final class SeasonalClimateController implements Runnable {
+    private static final int RAIN_INTENSITY = 36_000;
+    private static final int THUNDER_INTENSITY = 58_000;
+    private static final AtomicBoolean REPORTED_FAILURE = new AtomicBoolean();
+
+    @Override
+    public void run() {
+        for (Level level : Server.getInstance().getLevels().values()) {
+            if (!(level.getGenerator() instanceof TerraGenerator generator)) continue;
+            for (Player player : level.getPlayers().values()) {
+                try {
+                    apply(level, generator, player);
+                } catch (RuntimeException failure) {
+                    reportFailure(failure);
+                }
+            }
+        }
+    }
+
+    public static void resetOnlinePlayers() {
+        try {
+            for (Level level : Server.getInstance().getLevels().values()) {
+                if (!(level.getGenerator() instanceof TerraGenerator)) continue;
+                for (Player player : level.getPlayers().values()) {
+                    try {
+                        level.sendWeather(player);
+                    } catch (RuntimeException failure) {
+                        reportFailure(failure);
+                    }
+                }
+            }
+        } catch (RuntimeException failure) {
+            reportFailure(failure);
+        }
+    }
+
+    private static void apply(Level level, TerraGenerator generator, Player player) {
+        int x = player.getFloorX();
+        int y = Math.max(level.getDimensionData().getMinHeight(), Math.min(player.getFloorY(), level.getDimensionData().getMaxHeight()));
+        int z = player.getFloorZ();
+        var biomeProvider = generator.getBiomeProvider();
+        String biomeId = biomeProvider.getBaseBiome(x, z, level.getSeed())
+                .map(biome -> biome.getID())
+                .orElseGet(() -> biomeProvider.getBiome(x, y, z, level.getSeed()).getID());
+        SeasonalClimateModel.State climate = SeasonalClimateModel.resolve(
+                biomeId, level.getSeed(), Math.max(0L, level.getTime()), x >> 8, z >> 8);
+        Level.WeatherDisplay desired = switch (climate.weather()) {
+            case CLEAR -> Level.WeatherDisplay.NONE;
+            case RAIN -> Level.WeatherDisplay.RAIN;
+            case THUNDER -> Level.WeatherDisplay.THUNDER;
+        };
+        transition(player, desired);
+    }
+
+    private static void transition(Player player, Level.WeatherDisplay desired) {
+        Level.WeatherDisplay current = player.getShownWeather();
+        if (current == desired) return;
+        if (current == Level.WeatherDisplay.THUNDER && desired != Level.WeatherDisplay.THUNDER) {
+            send(player, LevelEvent.STOP_THUNDERSTORM, 0);
+        }
+        if (desired == Level.WeatherDisplay.NONE) {
+            if (current != Level.WeatherDisplay.NONE) send(player, LevelEvent.STOP_RAINING, 0);
+            player.setShownWeather(Level.WeatherDisplay.NONE);
+            return;
+        }
+        if (current == Level.WeatherDisplay.NONE) {
+            send(player, LevelEvent.START_RAINING, RAIN_INTENSITY);
+        }
+        if (desired == Level.WeatherDisplay.THUNDER) {
+            send(player, LevelEvent.START_THUNDERSTORM, THUNDER_INTENSITY);
+        }
+        player.setShownWeather(desired);
+    }
+
+    private static void send(Player player, LevelEvent type, int intensity) {
+        LevelEventPacket packet = new LevelEventPacket();
+        packet.setType(type);
+        packet.setPosition(Vector3f.ZERO);
+        if (intensity > 0) packet.setData(intensity);
+        player.sendPacket(packet);
+    }
+
+    private static void reportFailure(RuntimeException failure) {
+        TerraPlugin plugin = TerraPlugin.getInstance();
+        if (plugin != null && REPORTED_FAILURE.compareAndSet(false, true)) {
+            plugin.getLogger().error("[PNX-Terra] Local climate update failed; future cycles will retry", failure);
+        }
+    }
+}

@@ -68,6 +68,7 @@ bash -n "$ROOT/validation/run-delegate-contract-compile.sh"
 bash -n "$ROOT/validation/run-entity-spawn-contract-compile.sh"
 bash -n "$ROOT/validation/run-pnx-be-contract-compile.sh"
 bash -n "$ROOT/validation/run-runtime-contract-compile.sh"
+python3 "$ROOT/validation/test_seasonal_climate_integration.py" --candidate "$ROOT"
 bash "$ROOT/validation/check-stage37-42-patch.sh"
 PNX_ROOT="$PNX_ROOT" bash "$ROOT/validation/run-stage36-pnx-api-patch-test.sh"
 

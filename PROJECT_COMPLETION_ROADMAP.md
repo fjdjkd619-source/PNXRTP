@@ -133,6 +133,12 @@ The old stage reports, dossers, validation outputs, scripts, patch files and run
 - **Stage50:** полный static/source/Java regression/contract runner PASS на Terra ConfigPack pin 445848b. Текущий inventory: 235 roots, 122 static + 113 runtime-bounded profiles, 300 scripts. Оценка не обещает реального размещения каждого root и не закрывает неполный content pack.
 - **Stages 2–4:** worker-to-Level-scheduler fix реализован и root focused tests PASS 3/3. В state124 live smoke PNX загрузил addons и ConfigPack, прикрепил terra к overworld и начал terrain chunks, затем завершился с exit 143 примерно через 16 секунд. Feature-stage completion и durable target отсутствуют; причина process exit не установлена. Runtime gate BLOCKED/FAIL, исправление handoff не считается доказанным.
 - **Stages 5, 9:** 12 fantasy biomes и 13 feature/structure roots остаются частичным паком против требований ≥60 biomes/≥150 structures; actual structure placement, biome distribution по нескольким регионам/seeds и 4 GiB server memory acceptance не подтверждены.
+
+### Seasonal weather implementation status — 2026-12-19
+
+- A first runtime integration layer now provides deterministic 4×7-day seasons and localized per-player clear/rain/thunder selection from pinned Terra base-biome climate groups. The plugin schedules updates every 100 ticks and restores world weather on shutdown. This covers only visual weather packets; it does not yet implement surface precipitation/snow accumulation, seasonal vegetation, ecological effects, or runtime-verified regional weather boundaries.
+- The dependency-free climate model has a main-based Java test wired into `validation/run-core-tests.sh`. Local environment lacks `javac` and the full JDK 25 required by Stage 50, so neither the new Java test nor adapter compile has run here. Static syntax/input/bounds tests pass; runtime weather acceptance remains open.
+- R16 remains open: independently verified biome/structure content scope, ecological seasons/local weather, real Bedrock generation and placement, cross-chunk durability/restart recovery, and target Nexuz 4 GiB / CPU-200% performance.
 - **Stages 6, 10:** state123 остаётся действительным FAIL 0/5 durable cross-chunk targets за 420 секунд. State124 post-handoff smoke остановился раньше и не проходил этот критерий. LevelDB + WAL target acknowledgement, new-process reload/replay и Bedrock gameplay по-прежнему NOT ACCEPTED.
 
 ## Непосредственный порядок работы

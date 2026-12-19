@@ -234,6 +234,14 @@ Worker-origin GenerationDemand handoff in ChunkGenerationManager now queues to L
 - Пользователь запросил полный каталог названий и особенностей. Непроверенный каталог не выдан: требуется разрешить наследование, climate buckets, extrusion, environment/elevation profiles и feature references, а также отличать визуальные/геометрические варианты от самостоятельных ландшафтов. Runtime frequency/compatibility остаётся отдельной непроверенной проверкой.
 - Генератор **NOT COMPLETE / NOT ACCEPTED**. Target Nexuz runtime, durable save/restart, R16 content acceptance и Bedrock gameplay не закрыты.
 
+### Сезонная и региональная погода — первый интеграционный слой (2026-12-19)
+
+- Добавлены `SeasonalClimateModel` и `SeasonalClimateController`: четыре семидневных сезона игрового года, детерминированные погодные окна на регионах 256×256 блоков, локальный выбор CLEAR/RAIN/THUNDER с учётом климатической группы биома. Контроллер раз в 100 тиков применяет погоду per-player только в Terra-мировых измерениях; состояние не записывается в чанки/WAL/LevelDB. При выключении задачи отменяются, игрокам восстанавливается погода мира.
+- Климат берётся из `BiomeProvider.getBaseBiome(x,z,seed)`, чтобы пещерная экструзия не переклассифицировала погоду поверхности; fallback использует биом в текущем измерении на высоте игрока. Подключены исходники и main-based тест к установленной цепочке adapter overlay. Core test runner теперь собирает модель, но исключает контроллер из standalone набора, так как тот зависит от pinned PNX/Terra API.
+- Локально прошли shell syntax checks, `validate-project-inputs.py` (67 YAML, 55 JSON, 13 Python, 286 XML) и 26 bounds-expression tests. Отдельный Stage 50 content/bounds acceptance прошёл на 236 roots (123 static, 113 runtime-bounded, 0 deny-all; zero block/property mismatch). Это не компиляция новых Java-файлов: в текущем облачном окружении доступна только JRE 21 без `javac`, а полный Stage 50 требует JDK 25. Runtime-проверка погоды и живого сервера не выполнялась; известная disk-reserve/runtime блокировка без изменения условий остаётся открытой.
+- `test_seasonal_climate_integration.py` подтверждает wiring/install/test discovery и сохранение существующего journal shutdown hook; `run-runtime-smoke.sh --validate-config-only` остаётся PASS для 14 fantasy assets и 9 native profiles. Это статические проверки.
+- Это визуальный per-player weather слой, а не полная симуляция сезонной экологии: сезонные изменения растительности/снега/воды, эффекты погоды для блоков/сущностей, частоты после реальной Terra генерации и Bedrock packet acceptance не подтверждены. R16 и проект остаются **NOT COMPLETE / NOT ACCEPTED**.
+
 
 ### ConfigPack content integration — 2026-12-19
 
