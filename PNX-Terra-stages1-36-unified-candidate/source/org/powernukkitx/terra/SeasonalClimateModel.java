@@ -18,10 +18,31 @@ public final class SeasonalClimateModel {
         if (biomeId == null || biomeId.isBlank()) throw new IllegalArgumentException("biomeId is blank");
         if (worldTime < 0) throw new IllegalArgumentException("worldTime must be non-negative");
         String id = biomeId.toLowerCase(Locale.ROOT);
+        return resolve(id, classify(id), worldSeed, worldTime, regionX, regionZ);
+    }
+
+    /** Resolves weather from the climate values of the biome actually mapped to Bedrock. */
+    public static State resolve(String biomeId, double baseTemperature, double downfall,
+                                long worldSeed, long worldTime, int regionX, int regionZ) {
+        if (biomeId == null || biomeId.isBlank()) throw new IllegalArgumentException("biomeId is blank");
+        if (!Double.isFinite(baseTemperature) || baseTemperature < -1.0 || baseTemperature > 3.0) {
+            throw new IllegalArgumentException("baseTemperature is outside supported Bedrock biome range");
+        }
+        if (!Double.isFinite(downfall) || downfall < 0.0 || downfall > 1.0) {
+            throw new IllegalArgumentException("downfall must be between 0 and 1");
+        }
+        if (worldTime < 0) throw new IllegalArgumentException("worldTime must be non-negative");
+        int rainChance = (int) Math.round(downfall * 75.0);
+        boolean arid = downfall < 0.15 && baseTemperature > 0.5;
+        Climate climate = new Climate(baseTemperature, rainChance, Math.min(25, rainChance / 3), arid);
+        return resolve(biomeId.toLowerCase(Locale.ROOT), climate, worldSeed, worldTime, regionX, regionZ);
+    }
+
+    private static State resolve(String id, Climate climate, long worldSeed, long worldTime,
+                                 int regionX, int regionZ) {
         long day = worldTime / 24_000L;
         long seasonIndex = (day / DAYS_PER_SEASON) & 3L;
         Season season = Season.values()[(int) seasonIndex];
-        Climate climate = classify(id);
         double temperature = climate.temperature + switch (season) {
             case SPRING -> 0.05;
             case SUMMER -> 0.28;
@@ -41,7 +62,7 @@ public final class SeasonalClimateModel {
             case SPRING -> 8;
             case SUMMER -> climate.arid ? -8 : -2;
             case AUTUMN -> 2;
-            case WINTER -> climate.cold ? 12 : -10;
+            case WINTER -> temperature <= 0.15 ? 12 : -10;
         };
         if (roll >= clamp(rainChance, 0, 85)) return new State(season, Weather.CLEAR, temperature);
         int thunderChance = climate.thunderChance + switch (season) {
@@ -60,34 +81,34 @@ public final class SeasonalClimateModel {
         // These pinned native profiles use climate parents that their display names do not
         // reveal: Yellowstone is humid continental and Oak Savanna is temperate oceanic.
         if (has(id, "yellowstone", "oak_savanna")) {
-            return new Climate(0.50, 34, 12, false, false);
+            return new Climate(0.50, 34, 12, false);
         }
         // The red-palm child biome inherits its xeric climate and butte terrain
         // from DRY_PALM_FOREST; the child ID alone does not say "desert".
         if (has(id, "red_dry_palm_forest")) {
-            return new Climate(0.86, 12, 3, false, true);
+            return new Climate(0.86, 12, 3, true);
         }
         // Gallery forest is a pinned maritime-wet ecosystem with subtropical
         // vegetation; its ID does not contain the usual wet-climate keywords.
         if (has(id, "gallery_forest")) {
-            return new Climate(0.66, 55, 17, false, false);
+            return new Climate(0.66, 55, 17, false);
         }
         if (has(id, "frozen", "snow", "ice", "tundra", "glacier", "polar", "arctic")) {
-            return new Climate(-0.72, 52, 3, true, false);
+            return new Climate(-0.72, 52, 3, false);
         }
         if (has(id, "desert", "arid", "xeric", "savanna", "badlands", "canyon", "steppe", "salt_flats")) {
-            return new Climate(0.91, 10, 2, false, true);
+            return new Climate(0.91, 10, 2, true);
         }
         if (has(id, "marsh", "swamp", "mangrove", "rainforest", "jungle", "wetland", "lush", "oasis")) {
-            return new Climate(0.66, 57, 19, false, false);
+            return new Climate(0.66, 57, 19, false);
         }
         if (has(id, "boreal", "taiga", "pine", "fir", "highlands", "mountain", "alpine")) {
-            return new Climate(0.12, 38, 11, false, false);
+            return new Climate(0.12, 38, 11, false);
         }
         if (has(id, "ocean", "coast", "archipelago", "sea_cave", "beach")) {
-            return new Climate(0.42, 48, 15, false, false);
+            return new Climate(0.42, 48, 15, false);
         }
-        return new Climate(0.50, 34, 12, false, false);
+        return new Climate(0.50, 34, 12, false);
     }
 
     private static boolean has(String value, String... needles) {
@@ -105,5 +126,5 @@ public final class SeasonalClimateModel {
         return value ^ (value >>> 31);
     }
 
-    private record Climate(double temperature, int rainChance, int thunderChance, boolean cold, boolean arid) { }
+    private record Climate(double temperature, int rainChance, int thunderChance, boolean arid) { }
 }

@@ -161,7 +161,7 @@ Stage35 задерживал только `spawnToAll()`, но обычный `E
 
 ## Fantasy ConfigPack: биомы и устройство мира
 
-Manifest0.9.21 содержит13 custom feature roots/13 literal-coordinate TerraScript structures и12 biome definitions. Это частичный авторский overlay; 235 upstream feature roots не равны235 завершённым fantasy structures и не закрывают требования≥60 biomes/≥150 structures. Нет доказанной полной региональной системы, сезонов, local weather или всемирной сети дорог. Номинальная continental модель scale2, offset0, spread1, target land50% требует измерения: biome IDs и generated terrain blocks — разные выборки.
+Manifest 0.9.22 содержит14 custom feature roots/14 TerraScript structures и12 biome definitions. Это частичный авторский overlay; 235 upstream feature roots не равны235 завершённым fantasy structures и не закрывают требования≥60 biomes/≥150 structures. Локальный controller выбора погоды использует PNX biome registry temperature/downfall через Terra `PlatformBiome`, а четыре сезона меняют модель температуры/осадков; физическое сезонное изменение блоков/растительности и in-world региональное качество не приняты. Нет доказанной полной региональной системы или всемирной сети дорог. Номинальная continental модель scale2, offset0, spread1, target land50% требует измерения: biome IDs и generated terrain blocks — разные выборки.
 
 | Биом/семейство | Terrain и размещение |
 |---|---|

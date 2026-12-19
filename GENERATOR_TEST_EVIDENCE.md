@@ -1,5 +1,11 @@
 # PNXRTP — доказательства проверок генератора
 
+## Климат с PNX biome registry — 2026-12-19
+
+- Controller получает Terra biome по координате и читает `temperature`/`downfall` из PNX `Registries.BIOME` через `PlatformBiome` handle; это Bedrock biome mapping. Если mapping отсутствует, остается старый deterministic ID-based fallback. Seasonal winter precipitation теперь использует уже сдвинутую effective temperature.
+- Проверки валидируют NaN/range отказ, различие влажных/засушливых mapped climates и увеличение зимних осадков при прохождении порога замерзания. JDK25 pinned adapter `testClasses shadowJar`: BUILD SUCCESSFUL; `SeasonalClimateModelTest`: PASS; adapter main suite: 13/13 PASS.
+- Adapter artifact 12,105,440 bytes; SHA-256 `325d9063b6594575322a50308ab27756a5f06fb3195b5cc5e71183bf385cfd0f`. Это не доказывает реальный Bedrock packet/снег на поверхности, физику сезонных блоков, LevelDB persistence или target-server acceptance.
+
 ## Pinned Core/Adapter build и все 13 native biome routes — 2026-12-19
 
 - Полный тест pinned PowerNukkitX Core под Temurin JDK 25: Gradle 9.9.3 `test`, BUILD SUCCESSFUL, 1,442 tests / 272 suites / 0 failures / 0 errors / 0 skipped. Сборка `shadowJar` успешна; 97,653,299 bytes, SHA-256 `90e000aa78674f63983ea092765940c1afd6374faa7c25bbc0ae0c189bd4ab4e`, Java class major 69.

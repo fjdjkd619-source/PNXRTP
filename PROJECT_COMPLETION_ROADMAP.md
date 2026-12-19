@@ -1,5 +1,11 @@
 # Указатель и уточнение текущего статуса — 2026-12-18
 
+### Климатическая модель использует PNX mapping для Bedrock — 2026-12-19
+
+- Персональная локальная погода теперь получает температуру и downfall из PNX biome registry, на который ссылается Terra `PlatformBiome`; этот же biome ID отправляется Bedrock-клиенту. Расчёт зимних осадков проверяет эффективную температуру уже после seasonal shift.
+- Java25 compile `testClasses shadowJar`, `SeasonalClimateModelTest` и все 13 adapter main tests прошли на pinned API/JAR. Это проверка component integration, не ручная/серверная климатическая приёмка.
+- Не закрыты: физические сезонные изменения блоков и растительности, связанная с локальной погодой серверная физика, полный content/runtime/save/restart и целевой ресурсный тест. **NOT COMPLETE / NOT ACCEPTED.**
+
 ### Проверка pinned Core и покрытия native маршрутов — 2026-12-19
 
 - Полный Core suite на pinned PNX / JDK25: 1,442 теста, 272 suite, ноль failures/errors/skips; `shadowJar` собран. Adapter `testClasses shadowJar` и 13 adapter main-tests прошли.

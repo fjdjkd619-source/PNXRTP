@@ -6,6 +6,7 @@ import org.cloudburstmc.protocol.bedrock.packet.LevelEventPacket;
 import org.powernukkitx.Player;
 import org.powernukkitx.Server;
 import org.powernukkitx.level.Level;
+import org.powernukkitx.registry.Registries;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -51,11 +52,16 @@ public final class SeasonalClimateController implements Runnable {
         int y = Math.max(level.getDimensionData().getMinHeight(), Math.min(player.getFloorY(), level.getDimensionData().getMaxHeight()));
         int z = player.getFloorZ();
         var biomeProvider = generator.getBiomeProvider();
-        String biomeId = biomeProvider.getBaseBiome(x, z, level.getSeed())
-                .map(biome -> biome.getID())
-                .orElseGet(() -> biomeProvider.getBiome(x, y, z, level.getSeed()).getID());
-        SeasonalClimateModel.State climate = SeasonalClimateModel.resolve(
-                biomeId, level.getSeed(), Math.max(0L, level.getTime()), x >> 8, z >> 8);
+        var biome = biomeProvider.getBaseBiome(x, z, level.getSeed())
+                .orElseGet(() -> biomeProvider.getBiome(x, y, z, level.getSeed()));
+        String biomeId = biome.getID();
+        Object platformBiomeId = biome.getPlatformBiome().getHandle();
+        var registeredBiome = platformBiomeId instanceof Number number
+                ? Registries.BIOME.get(number.intValue()) : null;
+        SeasonalClimateModel.State climate = registeredBiome == null
+                ? SeasonalClimateModel.resolve(biomeId, level.getSeed(), Math.max(0L, level.getTime()), x >> 8, z >> 8)
+                : SeasonalClimateModel.resolve(biomeId, registeredBiome.second().getTemperature(),
+                registeredBiome.second().getDownfall(), level.getSeed(), Math.max(0L, level.getTime()), x >> 8, z >> 8);
         Level.WeatherDisplay desired = switch (climate.weather()) {
             case CLEAR -> Level.WeatherDisplay.NONE;
             case RAIN -> Level.WeatherDisplay.RAIN;

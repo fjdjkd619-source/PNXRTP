@@ -34,6 +34,13 @@ def main() -> int:
         "weather samples Terra base biome before vertical fallback": all(
             token in controller for token in ("getBaseBiome(x, z, level.getSeed())", "orElseGet", "SeasonalClimateModel.resolve")
         ),
+        "runtime weather uses the mapped Bedrock biome climate": all(
+            token in controller for token in (
+                "getPlatformBiome().getHandle()", "Registries.BIOME.get(number.intValue())",
+                "registeredBiome.second().getTemperature()", "registeredBiome.second().getDownfall()",
+            )
+        ) and "double baseTemperature, double downfall" in model
+        and "downfall * 75.0" in model,
         "adapter overlay idempotently installs model/controller/test": all(
             name in overlay for name in ("SeasonalClimateModel.java", "SeasonalClimateController.java", "SeasonalClimateModelTest.java")
         ) and "if schedule not in source" in overlay and "if cancel not in source" in overlay,

@@ -10,6 +10,7 @@ public final class SeasonalClimateModelTest {
         seasonalTemperatureAndAridityChangeWeatherRates();
         nativeClimateOverridesMatchPinnedParents();
         nativeBatchBiomeClimateOverridesMatchPinnedParents();
+        mappedBiomeClimateDrivesWeather();
         rejectsInvalidInputs();
         System.out.println("SeasonalClimateModelTest: PASS");
     }
@@ -64,6 +65,8 @@ public final class SeasonalClimateModelTest {
     private static void rejectsInvalidInputs() {
         expectIllegal(() -> SeasonalClimateModel.resolve(" ", 0L, 0L, 0, 0));
         expectIllegal(() -> SeasonalClimateModel.resolve("plains", 0L, -1L, 0, 0));
+        expectIllegal(() -> SeasonalClimateModel.resolve("plains", Double.NaN, 0.5, 0L, 0L, 0, 0));
+        expectIllegal(() -> SeasonalClimateModel.resolve("plains", 0.5, 1.1, 0L, 0L, 0, 0));
     }
 
     private static void nativeClimateOverridesMatchPinnedParents() {
@@ -95,6 +98,44 @@ public final class SeasonalClimateModelTest {
                 + dryPalmWet.get(SeasonalClimateModel.Weather.THUNDER);
         check(wetGalleryRegions > wetDryPalmRegions * 2,
                 "maritime-wet gallery forest must receive substantially more precipitation than dry palm forest");
+    }
+
+    private static void mappedBiomeClimateDrivesWeather() {
+        Map<SeasonalClimateModel.Weather, Integer> wet = mappedRegionCounts("GALLERY_FOREST", 0.75, 0.8, 0);
+        Map<SeasonalClimateModel.Weather, Integer> dry = mappedRegionCounts("RED_DRY_PALM_FOREST", 1.5, 0.1, 0);
+        int wetRegions = wet.get(SeasonalClimateModel.Weather.RAIN) + wet.get(SeasonalClimateModel.Weather.THUNDER);
+        int dryRegions = dry.get(SeasonalClimateModel.Weather.RAIN) + dry.get(SeasonalClimateModel.Weather.THUNDER);
+        check(wetRegions > dryRegions * 3,
+                "actual mapped downfall must make maritime wet regions substantially rainier than xeric regions");
+
+        double summer = SeasonalClimateModel.resolve("minecraft:taiga", 0.25, 0.5, 51L,
+                7L * 24_000L, 0, 0).effectiveTemperature();
+        double winter = SeasonalClimateModel.resolve("minecraft:taiga", 0.25, 0.5, 51L,
+                21L * 24_000L, 0, 0).effectiveTemperature();
+        check(summer > winter, "mapped biome temperature must still receive the seasonal cycle");
+        int summerWet = countMappedWetRegions(0.25, 0.5, 7);
+        int winterWet = countMappedWetRegions(0.25, 0.5, 21);
+        check(winterWet > summerWet,
+                "a mild biome that crosses the freezing threshold in winter must receive more precipitation");
+    }
+
+    private static Map<SeasonalClimateModel.Weather, Integer> mappedRegionCounts(
+            String biome, double temperature, double downfall, int firstDay) {
+        Map<SeasonalClimateModel.Weather, Integer> counts = new EnumMap<>(SeasonalClimateModel.Weather.class);
+        for (var weather : SeasonalClimateModel.Weather.values()) counts.put(weather, 0);
+        long worldTime = (long) firstDay * 24_000L + 1_200L;
+        for (int i = 0; i < 1_000; i++) {
+            var state = SeasonalClimateModel.resolve(biome, temperature, downfall, 123_456L,
+                    worldTime, i - 500, -8);
+            counts.compute(state.weather(), (ignored, count) -> count + 1);
+        }
+        return counts;
+    }
+
+    private static int countMappedWetRegions(double temperature, double downfall, int firstDay) {
+        Map<SeasonalClimateModel.Weather, Integer> counts = mappedRegionCounts(
+                "minecraft:taiga", temperature, downfall, firstDay);
+        return counts.get(SeasonalClimateModel.Weather.RAIN) + counts.get(SeasonalClimateModel.Weather.THUNDER);
     }
 
     private static void expectIllegal(Runnable action) {
