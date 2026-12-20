@@ -111,6 +111,32 @@ public final class SeasonalClimateModel {
         return (int) ((tick >>> 4) * 157 + cx * 73L + cz * 113L) & 255;
     }
 
+    // Reconstruct dry history only on eligible grass. No per-chunk weather journal.
+    static boolean drought(State now, double base, double humidity, long seed, long time, int rx, int rz) {
+        if (now.season() != Season.SUMMER || now.weather() != Weather.CLEAR
+                || humidity > 0.35 || now.effectiveTemperature() < 1.0 || time < 4 * WEATHER_WINDOW_TICKS) return false;
+        for (int i = 1; i <= 4; i++) {
+            State prior = resolve("surface", base, humidity, seed, time - i * WEATHER_WINDOW_TICKS, rx, rz);
+            if (prior.season() != Season.SUMMER || prior.weather() != Weather.CLEAR) return false;
+        }
+        return true;
+    }
+
+    static boolean drySite(long seed, int x, int z) {
+        return (mix64(seed ^ x * 0x9E3779B97F4A7C15L ^ z * 0xC2B2AE3D27D4EB4FL) & 7) == 0;
+    }
+
+    static int meadow(State state, int cover, double humidity, long seed, int x, int z, boolean drought) {
+        if (cover == 6) return state.season() != Season.SUMMER || state.weather() != Weather.CLEAR ? 0 : 6;
+        if (cover == 7) return drought || state.effectiveTemperature() <= 0.15
+                || state.season() == Season.AUTUMN || state.season() == Season.WINTER ? 0 : 7;
+        if (drought && drySite(seed, x, z)) return 6;
+
+        if (state.season() == Season.SPRING && state.weather() != Weather.CLEAR
+                && state.effectiveTemperature() > 0.15 && humidity >= 0.3 && (mix64(seed ^ x * 0x9E3779B97F4A7C15L ^ z * 0xC2B2AE3D27D4EB4FL) & 15) == 0) return 7;
+        return 0;
+    }
+
     // Zero denotes an untouched surface, 1..4 snow layers, 5 frozen source water.
     static int nextCover(State climate, int cover, boolean water, int light) {
         if (cover < 0 || cover > 5) return cover;

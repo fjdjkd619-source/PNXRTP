@@ -14,6 +14,7 @@ public final class SeasonalClimateModelTest {
         mappedBiomeClimateDrivesWeather();
         surfaceCycle();
         stormWindows();
+        meadowCycle();
         var dawn = new SeasonalClimateModel.State(SeasonalClimateModel.Season.AUTUMN,
                 SeasonalClimateModel.Weather.CLEAR, 0.4);
         int valley = 0, grove = 0;
@@ -214,6 +215,25 @@ public final class SeasonalClimateModelTest {
         } catch (IllegalArgumentException expected) {
             // expected
         }
+    }
+
+    private static void meadowCycle() {
+        long time = 9 * 24000L;
+        var summer = SeasonalClimateModel.resolve("surface", 1, 0, 31, time, 0, 0);
+        var spring = new SeasonalClimateModel.State(SeasonalClimateModel.Season.SPRING, SeasonalClimateModel.Weather.RAIN, .7);
+        var autumn = new SeasonalClimateModel.State(SeasonalClimateModel.Season.AUTUMN, SeasonalClimateModel.Weather.CLEAR, .6);
+        check(SeasonalClimateModel.drought(summer, 1, 0, 31, time, 0, 0), "sustained heat");
+        check(!SeasonalClimateModel.drought(summer, 1, 0, 31, 7 * 24000L, 0, 0), "premature drought");
+        check(!SeasonalClimateModel.drought(summer, 1, .8, 31, time, 0, 0), "humid drought");
+        int bare = 0, shoots = 0;
+        for (int x = -512; x < 512; x++) {
+            if (SeasonalClimateModel.meadow(summer, 0, 0, 31, x, 0, true) == 6) bare++;
+            if (SeasonalClimateModel.meadow(spring, 0, .8, 31, x, 0, false) == 7) shoots++;
+        }
+        check(bare > 0 && bare < 200 && shoots > 0 && shoots < 110, "patch density");
+        check(SeasonalClimateModel.meadow(spring, 6, .8, 31, 0, 0, false) == 0, "soil recovery");
+        check(SeasonalClimateModel.meadow(summer, 7, .8, 31, 0, 0, false) == 7, "summer foliage");
+        check(SeasonalClimateModel.meadow(autumn, 7, .8, 31, 0, 0, false) == 0, "autumn dieback");
     }
 
     private static void stormWindows() {

@@ -30,6 +30,7 @@ public final class SeasonalSurfaceContract {
         var water = org.powernukkitx.block.BlockWater.PROPERTIES.getDefaultState();
         var ice = org.powernukkitx.block.BlockIce.PROPERTIES.getDefaultState();
         chunk.setBlockState(0, 63, 0, water, 0);
+        chunk.setBlockState(2, 64, 0, org.powernukkitx.block.BlockGrassBlock.PROPERTIES.getDefaultState(), 0);
         if (!chunk.compareAndSetGenerationState(chunk.getGenerationState(), ChunkGenerationState.COMPLETE))
             throw new AssertionError("generation state");
         int frozen = (127 << 3) | 5;
@@ -44,7 +45,16 @@ public final class SeasonalSurfaceContract {
         int mark = (128 << 3) | 2;
         if (!chunk.changeSurface(1, 64, 0, BlockAir.STATE, two, 0, mark))
             throw new AssertionError("storm snow");
+        var turf = org.powernukkitx.block.BlockGrassBlock.PROPERTIES.getDefaultState();
+        var dry = org.powernukkitx.block.BlockCoarseDirt.PROPERTIES.getDefaultState();
+        var shoot = org.powernukkitx.block.BlockShortGrass.PROPERTIES.getDefaultState();
+        int soilMark = (128 << 3) | 6;
+        if (!chunk.changeSurface(2, 64, 0, turf, dry, 0, soilMark)
+                || !chunk.changeSurface(3, 64, 0, BlockAir.STATE, shoot, 0, soilMark + 1))
+            throw new AssertionError("meadow ownership");
         int[] expected = columns.clone();
+        expected[2] = soilMark;
+        expected[3] = soilMark + 1;
         expected[1] = mark;
         expected[0] = (127 << 3) | 5;
         expected[83] = -1;
@@ -54,6 +64,9 @@ public final class SeasonalSurfaceContract {
             chunk.setExtraData(restored);
             if (!Arrays.equals(expected, restored.getIntArray(Chunk.SURFACE_KEY)) || restored.getInt("other") != 19)
                 throw new AssertionError("seasonal chunk metadata");
+            if (!chunk.changeSurface(2, 64, 0, dry, turf, soilMark, 0)
+                    || !chunk.changeSurface(3, 64, 0, shoot, BlockAir.STATE, soilMark + 1, 0))
+                throw new AssertionError("meadow restore");
             if (!chunk.changeSurface(1, 64, 0, two, snow, mark, mark - 1))
                 throw new AssertionError("snow melt after reload");
             chunk.setBlockState(1, 64, 0, BlockAir.STATE, 0);

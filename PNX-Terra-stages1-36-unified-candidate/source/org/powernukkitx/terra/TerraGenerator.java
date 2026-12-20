@@ -4,6 +4,9 @@ import it.unimi.dsi.fastutil.objects.ObjectArraySet;
 import org.powernukkitx.block.BlockID;
 import org.powernukkitx.block.BlockAir;
 import org.powernukkitx.block.BlockIce;
+import org.powernukkitx.block.BlockCoarseDirt;
+import org.powernukkitx.block.BlockGrassBlock;
+import org.powernukkitx.block.BlockShortGrass;
 import org.powernukkitx.block.BlockSnowLayer;
 import org.powernukkitx.block.BlockState;
 import org.powernukkitx.block.BlockWater;
@@ -318,7 +321,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         if (columns.length != 256 || columns[index] < 0) return;
         int previous = columns[index];
         int cover = previous & 7;
-        if (previous != 0 && (cover == 0 || cover > 5)) return;
+        if (previous != 0 && cover == 0) return;
         int x = index & 15, z = index >>> 4;
         int min = dimensionData.getMinHeight();
         int top = Math.max(chunk.getRainHeight(x, z), chunk.getHeightMap(x, z));
@@ -343,6 +346,26 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         int wx = (chunk.getX() << 4) + x, wz = (chunk.getZ() << 4) + z;
         var climate = SeasonalClimateModel.resolve("surface", mapped.second().getTemperature(),
                 mapped.second().getDownfall(), world.getSeed(), Math.max(0L, world.getTime()), wx >> 8, wz >> 8);
+        // 6 owns a dried grass block, 7 owns only the new shoot above it.
+        BlockState grass = BlockGrassBlock.PROPERTIES.getDefaultState();
+        if (cover == 6 || cover == 7 || (cover == 0 && !water && below == grass)) {
+            double humidity = mapped.second().getDownfall();
+            boolean dry = cover != 6 && climate.season() == SeasonalClimateModel.Season.SUMMER
+                    && humidity <= 0.35 && SeasonalClimateModel.drySite(world.getSeed(), wx, wz)
+                    && SeasonalClimateModel.drought(climate, mapped.second().getTemperature(),
+                    humidity, world.getSeed(), Math.max(0L, world.getTime()), wx >> 8, wz >> 8);
+            int target = SeasonalClimateModel.meadow(climate, cover, humidity, world.getSeed(), wx, wz, dry);
+            if (cover != 0 || target != 0) {
+                if (target == cover) return;
+                int at = target == 6 ? y - 1 : y;
+                if (target == 6 && (at <= min || chunk.getBlockState(x, at, z, 1) != BlockAir.STATE
+                        || !chunk.getBlockState(x, at - 1, z).getIdentifier().equals("minecraft:dirt"))) return;
+                world.changeRegionalSurface(chunk, wx, at, wz, target == 6 ? grass : expected,
+                        cover == 6 ? grass : surfaceBlock(target), previous,
+                        target == 0 ? 0 : ((at - min) << 3) | target);
+                return;
+            }
+        }
         int next = SeasonalClimateModel.nextCover(climate, cover, water, chunk.getBlockLight(x, y, z));
         if (next == cover) return;
         BlockState replacement = cover == 5 ? source : surfaceBlock(next);
@@ -352,6 +375,8 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
 
     private static BlockState surfaceBlock(int cover) {
         if (cover == 0) return BlockAir.STATE;
+        if (cover == 6) return BlockCoarseDirt.PROPERTIES.getDefaultState();
+        if (cover == 7) return BlockShortGrass.PROPERTIES.getDefaultState();
         if (cover == 5) return BlockIce.PROPERTIES.getDefaultState();
         return BlockSnowLayer.PROPERTIES.getDefaultState()
                 .setPropertyValue(BlockSnowLayer.PROPERTIES, CommonBlockProperties.HEIGHT, cover - 1);
