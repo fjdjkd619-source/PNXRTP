@@ -6,6 +6,8 @@ import java.util.Set;
 
 public final class Stage29PropertyAliasTest {
     public static void main(String[] args) {
+        verifyGrammar();
+        verifyReverseRegistration();
         for (int i = 0; i < 4; i++) {
             checkMarine("minecraft:sea_pickle", "pickles", String.valueOf(i + 1), "cluster_count", i);
             for (String coral : Set.of("brain", "bubble", "fire", "horn", "tube")) {
@@ -48,6 +50,60 @@ public final class Stage29PropertyAliasTest {
         try { bridge.translate(new CanonicalBlockState("minecraft:old_log",new java.util.TreeMap<>(Map.of("axis","sideways"))),Set.of("axis"),Map.of("axis",Set.of("x","y","z"))); throw new AssertionError("unknown value coerced"); }
         catch(IllegalArgumentException expected) { }
         System.out.println("Stage29PropertyAliasTest: PASS");
+    }
+
+    private static void verifyGrammar() {
+        var ids = java.util.regex.Pattern.compile("[a-z0-9_.-]+:[a-z0-9_./-]+");
+        var keys = java.util.regex.Pattern.compile("(?:[a-z0-9_.-]+:)?[a-z0-9_]+");
+        var bridge = new BlockStatePropertyBridge();
+        var names = new java.util.ArrayList<>(java.util.List.of("", ":", "a:", ":b", "a::b",
+                "a:b:c", "a/b:c", "a.b-1:b/c", "abc", "a:b.c", "x:y-z", "x:雪", "a:z\n", "a:😀"));
+        for (char c = 0; c < 128; c++) {
+            names.add("x" + c + ":name");
+            names.add("x:n" + c);
+            names.add("k" + c);
+        }
+        for (String name : names) {
+            try {
+                bridge.toTerraIdentifier(name);
+                if (!ids.matcher(name).matches()) throw new AssertionError("invalid id accepted: " + name);
+            } catch (IllegalArgumentException ex) {
+                if (ids.matcher(name).matches()) throw new AssertionError(name, ex);
+            }
+            try {
+                bridge.toPnxProperty("test:block", name, "1");
+                if (!keys.matcher(name).matches()) throw new AssertionError("invalid key accepted: " + name);
+            } catch (IllegalArgumentException ex) {
+                if (keys.matcher(name).matches()) throw new AssertionError(name, ex);
+            }
+        }
+    }
+
+    private static void verifyReverseRegistration() {
+        var bridge = new BlockStatePropertyBridge();
+        for (int i = 0; i < 2; i++) {
+            bridge.mapIdentifier("test:a", "test:target");
+            bridge.mapPropertyValue("test:a", "left", "0", "test:facing", "x");
+        }
+        if (!bridge.toTerraProperty("test:target", "test:facing", "x").equals(Map.entry("left", "0")))
+            throw new AssertionError("duplicate registration changed reverse property");
+        try {
+            bridge.mapIdentifier("test:a", "test:other");
+            throw new AssertionError("conflicting registration accepted");
+        } catch (IllegalArgumentException expected) { }
+        if (!bridge.toTerraIdentifier("test:other").equals("test:other"))
+            throw new AssertionError("rejected registration polluted reverse index");
+        bridge.mapPropertyValue("test:a", "right", "0", "test:facing", "x");
+        try {
+            bridge.toTerraProperty("test:target", "test:facing", "x");
+            throw new AssertionError("ambiguous reverse property accepted");
+        } catch (IllegalStateException expected) { }
+        bridge.mapIdentifier("test:b", "test:target");
+        bridge.mapIdentifier("test:a", "test:target");
+        try {
+            bridge.toTerraIdentifier("test:target");
+            throw new AssertionError("ambiguous reverse id accepted");
+        } catch (IllegalStateException expected) { }
     }
 
     private static void checkMarine(String id, String key, String value, String property, int n) {

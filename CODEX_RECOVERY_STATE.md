@@ -1,5 +1,7 @@
 # PNXRTP — предварительный пакет восстановления Codex
 
+После 7f8059e. JFR state126g выявил горячий поиск идентификаторов. CanonicalBlockState и BlockStatePropertyBridge используют общую ASCII-грамматику и обратные таблицы зарегистрированных псевдонимов. Кэш пользовательских строк не создаётся.
+
 После bea557d. JournalPlacementProbe.java измеряет 256 размещений в новый каталог на диске журнала (JDK25, -Xmx2560m -XX:ActiveProcessorCount=2). Реализованы компактное чтение cgroup, проверка пространства без разбора mount table при положительных значениях на Linux, упаковка малых шардов. Данные не кэшируются.
 
 После a961b1c. В следующий безопасный smoke включить PNX_TERRA_TRACE_GENERATION_DEMAND=true. Начальная и периодические выборки содержат activeSessions, acceptedInFlight, retryableMissing и до 8 описаний GenerationDemand. Сравнить с WAL через InspectSmokeWal. Актуальный локальный adapter.jar в /workspace/accept56 пересобран инкрементально. При ~3.61 GiB свободно не хватает места для повтора с сохранением 3.5 GiB.

@@ -8,6 +8,10 @@ import java.util.*;
  */
 public final class BlockStatePropertyBridge {
     private final Map<String,String> identifiers = new HashMap<>();
+    // Reverse entries exist only for registered aliases. An empty Optional means
+    // multiple source names map to the same target. Reject only on reverse use.
+    private final Map<String,Optional<String>> reverseIdentifiers = new HashMap<>();
+    private final Map<PropertyKey,Optional<Map.Entry<String,String>>> reverseProperties = new HashMap<>();
     private final Map<PropertyKey,Map<String,String>> propertyAliases = new HashMap<>();
     private final Map<HiddenPropertyKey, String> hiddenProperties = new HashMap<>();
 
@@ -80,8 +84,10 @@ public final class BlockStatePropertyBridge {
             throw new IllegalArgumentException("Conflicting block identifier alias for " + terraId
                     + ": " + previous + " versus " + pnxId);
         }
+        if (previous == null) {
+            reverseIdentifiers.merge(pnxId, Optional.of(terraId), (old, added) -> Optional.empty());
+        }
     }
-
 
     /** Resolve the exact PNX-facing identifier for a Terra block name. */
     public synchronized String toPnxIdentifier(String terraId) {
@@ -92,21 +98,16 @@ public final class BlockStatePropertyBridge {
     /** Return the Terra-facing identifier for a PNX block ID, rejecting ambiguous reverse aliases. */
     public synchronized String toTerraIdentifier(String pnxId) {
         requireId(pnxId);
-        String result = null;
-        for (Map.Entry<String, String> entry : identifiers.entrySet()) {
-            if (!entry.getValue().equals(pnxId)) continue;
-            if (result != null && !result.equals(entry.getKey())) {
-                throw new IllegalStateException("Ambiguous reverse block identifier alias for " + pnxId);
-            }
-            result = entry.getKey();
-        }
-        return result == null ? pnxId : result;
+        var alias = reverseIdentifiers.get(pnxId);
+        if (alias == null) return pnxId;
+        if (alias.isEmpty()) throw new IllegalStateException("Ambiguous reverse block identifier alias for " + pnxId);
+        return alias.get();
     }
 
     public synchronized void mapPropertyValue(String terraBlock, String terraProperty, String terraValue,
                                                String pnxProperty, String pnxValue) {
         requireId(terraBlock);
-        if (!terraProperty.matches("(?:[a-z0-9_.-]+:)?[a-z0-9_]+") || !pnxProperty.matches("(?:[a-z0-9_.-]+:)?[a-z0-9_]+")
+        if (!CanonicalBlockState.validProperty(terraProperty) || !CanonicalBlockState.validProperty(pnxProperty)
                 || terraValue == null || terraValue.isBlank()
                 || pnxValue == null || pnxValue.isBlank()) {
             throw new IllegalArgumentException("Invalid property alias");
@@ -117,6 +118,10 @@ public final class BlockStatePropertyBridge {
         if (previous != null && !previous.equals(pnxValue)) {
             throw new IllegalArgumentException("Conflicting property value alias for "
                     + terraBlock + "[" + terraProperty + "=" + terraValue + "]");
+        }
+        if (previous == null) {
+            reverseProperties.merge(new PropertyKey(terraBlock, pnxProperty, pnxValue),
+                    Optional.of(Map.entry(terraProperty, terraValue)), (old, added) -> Optional.empty());
         }
     }
 
@@ -249,7 +254,7 @@ public final class BlockStatePropertyBridge {
     /** Mark a PNX-only property as omitted from Terra serialization when it is at its default. */
     public synchronized void hideProperty(String terraBlock, String pnxProperty, String defaultValue) {
         requireId(terraBlock);
-        if (pnxProperty == null || !pnxProperty.matches("(?:[a-z0-9_.-]+:)?[a-z0-9_]+")
+        if (!CanonicalBlockState.validProperty(pnxProperty)
                 || defaultValue == null || defaultValue.isBlank()) {
             throw new IllegalArgumentException("Invalid hidden property declaration");
         }
@@ -266,7 +271,7 @@ public final class BlockStatePropertyBridge {
     public synchronized Map.Entry<String, String> toPnxProperty(String terraBlock, String terraProperty,
                                                                   String terraValue) {
         requireId(terraBlock);
-        if (terraProperty == null || !terraProperty.matches("(?:[a-z0-9_.-]+:)?[a-z0-9_]+")
+        if (!CanonicalBlockState.validProperty(terraProperty)
                 || terraValue == null || terraValue.isBlank()) {
             throw new IllegalArgumentException("Invalid Terra property");
         }
@@ -277,7 +282,7 @@ public final class BlockStatePropertyBridge {
             throw new IllegalArgumentException("Ambiguous property mapping for " + terraBlock
                     + "[" + terraProperty + "=" + terraValue + "]");
         }
-        return aliases.entrySet().iterator().next();
+        return Map.Entry.copyOf(aliases.entrySet().iterator().next());
     }
 
     /** Reverse a PNX property name/value to the Terra-facing alias, if one was registered. */
@@ -292,7 +297,7 @@ public final class BlockStatePropertyBridge {
                                                                     String pnxPropertyName, String pnxValue) {
         requireId(pnxBlockId);
         requireId(terraBlock);
-        if (pnxPropertyName == null || !pnxPropertyName.matches("(?:[a-z0-9_.-]+:)?[a-z0-9_]+")
+        if (!CanonicalBlockState.validProperty(pnxPropertyName)
                 || pnxValue == null || pnxValue.isBlank()) {
             throw new IllegalArgumentException("Invalid PNX property");
         }
@@ -302,25 +307,17 @@ public final class BlockStatePropertyBridge {
             throw new IllegalStateException("Cannot serialize non-default PNX-only property "
                     + terraBlock + "[" + pnxPropertyName + "=" + pnxValue + "]");
         }
-        String terraName = null;
-        String terraValue = null;
-        for (Map.Entry<PropertyKey, Map<String, String>> entry : propertyAliases.entrySet()) {
-            PropertyKey key = entry.getKey();
-            if (!key.block().equals(terraBlock)) continue;
-            String mappedValue = entry.getValue().get(pnxPropertyName);
-            if (!Objects.equals(mappedValue, pnxValue)) continue;
-            if (terraName != null && (!terraName.equals(key.property()) || !terraValue.equals(key.value()))) {
-                throw new IllegalStateException("Ambiguous reverse property alias for "
-                        + pnxBlockId + "[" + pnxPropertyName + "=" + pnxValue + "]");
-            }
-            terraName = key.property();
-            terraValue = key.value();
+        var alias = reverseProperties.get(new PropertyKey(terraBlock, pnxPropertyName, pnxValue));
+        if (alias == null) return Map.entry(pnxPropertyName, pnxValue);
+        if (alias.isEmpty()) {
+            throw new IllegalStateException("Ambiguous reverse property alias for "
+                    + pnxBlockId + "[" + pnxPropertyName + "=" + pnxValue + "]");
         }
-        return terraName == null ? Map.entry(pnxPropertyName, pnxValue) : Map.entry(terraName, terraValue);
+        return alias.get();
     }
 
     private static void requireId(String id) {
-        if (id == null || !id.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")) {
+        if (!CanonicalBlockState.validIdentifier(id)) {
             throw new IllegalArgumentException("Invalid namespaced identifier: " + id);
         }
     }
