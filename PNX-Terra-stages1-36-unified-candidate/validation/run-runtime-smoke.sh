@@ -123,6 +123,21 @@ FEATURE_FILES=(
   ice_docks.yml
   net_lofts.yml
   basalt_furnaces.yml
+  stepped_ziggurats.yml
+  river_weirs.yml
+  bamboo_dojos.yml
+  hanging_gardens.yml
+  rain_courts.yml
+  potter_workshops.yml
+  glacier_rifts.yml
+  caravan_sleds.yml
+  salt_blossom_fields.yml
+  canyon_stations.yml
+  sand_oracles.yml
+  woodland_schools.yml
+  fur_traders.yml
+  canopy_walks.yml
+  spore_gardens.yml
   charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
@@ -191,6 +206,21 @@ STRUCTURE_FILES=(
   fantasy_ice_dock.tesf
   fantasy_net_loft.tesf
   fantasy_basalt_furnace.tesf
+  fantasy_stepped_ziggurat.tesf
+  fantasy_river_weir.tesf
+  fantasy_bamboo_dojo.tesf
+  fantasy_hanging_garden.tesf
+  fantasy_rain_court.tesf
+  fantasy_potter_workshop.tesf
+  fantasy_glacier_rift.tesf
+  fantasy_caravan_sled.tesf
+  fantasy_salt_blossom_field.tesf
+  fantasy_canyon_station.tesf
+  fantasy_sand_oracle.tesf
+  fantasy_woodland_school.tesf
+  fantasy_fur_trader.tesf
+  fantasy_canopy_walk.tesf
+  fantasy_spore_garden.tesf
   fantasy_charcoal_kiln.tesf
 )
 for feature_file in "${FEATURE_FILES[@]}"; do
@@ -473,7 +503,7 @@ fi
 python3 "$ROOT/validation/test_native_biome_routes.py" --config-pack "$CONFIG_PACK"
 
 if [[ "$VALIDATE_CONFIG_ONLY" == true ]]; then
-  echo "PNX_TERRA_CONFIG_VALIDATION=PASS features=${#FEATURE_FILES[@]} structures=${#STRUCTURE_FILES[@]} native_profiles=40"
+  echo "PNX_TERRA_CONFIG_VALIDATION=PASS features=${#FEATURE_FILES[@]} structures=${#STRUCTURE_FILES[@]} native_profiles=48"
   exit 0
 fi
 

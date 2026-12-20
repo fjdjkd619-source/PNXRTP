@@ -10,6 +10,22 @@ import yaml
 
 
 ROUTES = {
+    "TROPICAL_MUSHROOM_FIELDS": ("climate", "tropical-mushroom", "biomes/land/unique/mushroom/tropical/tropical_mushroom_fields.yml",
+                   ("EQ_ERODED_MOUNTAINS",), ("LARGE_MUSHROOMS", "FANTASY_SPORE_GARDENS"), ("MYCELIUM",)),
+    "SEQUOIA_FOREST": ("climate", "boreal-warm", "biomes/land/continental/humid_continental/forest/sequoia_forest.yml",
+                   ("EQ_MULTI_TERRACED_LAND",), ("SEQUOIA_FOREST_TREES", "FANTASY_CANOPY_WALKS"), ("GRASS_PODZOL",)),
+    "SNOWY_DUNES": ("climate", "cold-desert", "biomes/land/dry/desert/cold/snowy_dunes.yml",
+                   ("EQ_GLOBAL_DUNES",), ("BLEND_SNOW", "FANTASY_CARAVAN_SLEDS"), ("SNOW",)),
+    "LAND_GLACIER": ("climate", "ice-cap", "biomes/land/polar/ice_cap/plain/land_glacier.yml",
+                   ("EQ_ELEVATED_LANDSCAPES",), ("STONE_SLABS", "FANTASY_GLACIER_RIFTS"), ("SNOW_ICE_MIX",)),
+    "MONSOON_FOREST": ("climate", "tropical-monsoon-flat", "biomes/land/tropical/monsoon/forest/monsoon_forest.yml",
+                   ("EQ_MULTI_TERRACED_LAND",), ("MONSOON_TREES", "FANTASY_RAIN_COURTS"), ("GRASS_MOSSY",)),
+    "BAMBOO_JUNGLE": ("climate", "tropical-rainforest-flat", "biomes/land/tropical/equatorial/forest/bamboo_jungle.yml",
+                   ("EQ_MULTI_TERRACED_LAND",), ("BAMBOO_PATCHES", "FANTASY_BAMBOO_DOJOS"), ("GRASS",)),
+    "TROPICAL_FLOODPLAIN": ("climate", "tropical-rainforest-flat", "biomes/land/tropical/equatorial/forest/tropical_floodplain.yml",
+                   ("EQ_MANGROVE_SWAMP",), ("PALM_TREES", "FANTASY_RIVER_WEIRS"), ("BAMBOO_PONDS",)),
+    "TROPICAL_RAINFOREST": ("climate", "tropical-rainforest-flat", "biomes/land/tropical/equatorial/forest/tropical_rainforest.yml",
+                   ("EQ_LAND",), ("SPARSE_JUNGLE_TREES", "FANTASY_STEPPED_ZIGGURATS"), ("GRASS",)),
     "WET_SAVANNA": ("climate", "tropical-savanna-wet-flat", "biomes/land/tropical/savanna/plain/wet_savanna.yml",
                    ("SAVANNA",), ("TALL_GRASS", "FANTASY_RAISED_GRANARIES"), ("GRASS",)),
     "BLACK_SAND_BEACH": ("climate", "volcano-coast", "biomes/land/maritime/dry/black_sand_beach.yml",
@@ -182,6 +198,20 @@ def validate(config: Path) -> None:
         (config / "biome-distribution/stages/set_biomes_in_climates.yml").read_text(encoding="utf-8")
     )["stages"][0]["to"]
     colors = yaml.safe_load((biome_root / "colors.yml").read_text(encoding="utf-8"))
+    # Terra hashes seed, cell and salt. Distinct sites on the same grid
+    # can nominate the same column even when inherited from separate parents.
+    shared = {d["id"] for _, d in feature_defs.values()
+              if isinstance(d.get("distributor"), dict) and d["distributor"].get("salt") == 48500}
+    if len(shared) != 30:
+        raise ValueError(f"Expected 30 regional sites on shared grid, found {len(shared)}")
+    for key, (_, biome) in biome_defs.items():
+        if biome.get("abstract") or biome.get("type") != "BIOME":
+            continue
+        candidates = {f for _, parent in resolve_biome(key, biome_defs)
+                      for f in sequence(parent.get("features", {}).get("structures"))
+                      if isinstance(f, str) and f in shared}
+        if len(candidates) > 1:
+            raise ValueError(f"{key}: competing inherited regional sites {sorted(candidates)}")
     regional_choices = {
         "boreal-coast-highlands": [{"ROCKY_SEA_CAVES": 5}, {"TIDAL_GROTTO_CLIFFS": 1}],
         "temperate-steppe-flat": [{"XERIC_SHRUBLAND": 4}, {"DRYBRUSH": 4}, {"MESQUITE_RIFTS": 1}],

@@ -110,6 +110,21 @@ FEATURE_FILES=(
   ice_docks.yml
   net_lofts.yml
   basalt_furnaces.yml
+  stepped_ziggurats.yml
+  river_weirs.yml
+  bamboo_dojos.yml
+  hanging_gardens.yml
+  rain_courts.yml
+  potter_workshops.yml
+  glacier_rifts.yml
+  caravan_sleds.yml
+  salt_blossom_fields.yml
+  canyon_stations.yml
+  sand_oracles.yml
+  woodland_schools.yml
+  fur_traders.yml
+  canopy_walks.yml
+  spore_gardens.yml
   charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
@@ -178,6 +193,21 @@ STRUCTURE_FILES=(
   fantasy_ice_dock.tesf
   fantasy_net_loft.tesf
   fantasy_basalt_furnace.tesf
+  fantasy_stepped_ziggurat.tesf
+  fantasy_river_weir.tesf
+  fantasy_bamboo_dojo.tesf
+  fantasy_hanging_garden.tesf
+  fantasy_rain_court.tesf
+  fantasy_potter_workshop.tesf
+  fantasy_glacier_rift.tesf
+  fantasy_caravan_sled.tesf
+  fantasy_salt_blossom_field.tesf
+  fantasy_canyon_station.tesf
+  fantasy_sand_oracle.tesf
+  fantasy_woodland_school.tesf
+  fantasy_fur_trader.tesf
+  fantasy_canopy_walk.tesf
+  fantasy_spore_garden.tesf
   fantasy_charcoal_kiln.tesf
 )
 for file in "${FEATURE_FILES[@]}"; do
@@ -758,10 +788,10 @@ biome_targets = {
 
 feature_names = sorted(p.name for p in (source / "features/fantasy").glob("*.yml"))
 structure_names = sorted(p.name for p in (source / "structures/fantasy").glob("*.tesf"))
-if len(feature_names) != 66:
-    raise SystemExit(f"Expected sixty-six fantasy feature definitions, found {len(feature_names)}")
-if len(structure_names) != 66:
-    raise SystemExit(f"Expected sixty-six fantasy structure scripts, found {len(structure_names)}")
+if len(feature_names) != 81:
+    raise SystemExit(f"Expected eighty-one fantasy feature definitions, found {len(feature_names)}")
+if len(structure_names) != 81:
+    raise SystemExit(f"Expected eighty-one fantasy structure scripts, found {len(structure_names)}")
 pairs = [(source / "features/fantasy" / name, target / "features/fantasy" / name) for name in feature_names]
 pairs += [(source / "structures/fantasy" / name, target / "structures/fantasy" / name) for name in structure_names]
 pairs += [(source / "biomes" / name, target / destination) for name, destination in biome_targets.items()]
@@ -1152,6 +1182,36 @@ for path in sorted(land_root.rglob("*.yml")):
         add_feature_list(path, "structures", ["FANTASY_NET_LOFTS"])
     if re.search(r"(?m)^id: (BLACK_SAND_BEACH)$", text):
         add_feature_list(path, "structures", ["FANTASY_BASALT_FURNACES"])
+    if re.search(r"(?m)^id: (TROPICAL_RAINFOREST)$", text):
+        add_feature_list(path, "structures", ["FANTASY_STEPPED_ZIGGURATS"])
+    if re.search(r"(?m)^id: (TROPICAL_FLOODPLAIN)$", text):
+        add_feature_list(path, "structures", ["FANTASY_RIVER_WEIRS"])
+    if re.search(r"(?m)^id: (BAMBOO_JUNGLE)$", text):
+        add_feature_list(path, "structures", ["FANTASY_BAMBOO_DOJOS"])
+    if re.search(r"(?m)^id: (OVERGROWN_CLIFFS)$", text):
+        add_feature_list(path, "structures", ["FANTASY_HANGING_GARDENS"])
+    if re.search(r"(?m)^id: (MONSOON_FOREST)$", text):
+        add_feature_list(path, "structures", ["FANTASY_RAIN_COURTS"])
+    if re.search(r"(?m)^id: (DRY_WOODLANDS)$", text):
+        add_feature_list(path, "structures", ["FANTASY_POTTER_WORKSHOPS"])
+    if re.search(r"(?m)^id: (LAND_GLACIER)$", text):
+        add_feature_list(path, "structures", ["FANTASY_GLACIER_RIFTS"])
+    if re.search(r"(?m)^id: (SNOWY_DUNES)$", text):
+        add_feature_list(path, "structures", ["FANTASY_CARAVAN_SLEDS"])
+    if re.search(r"(?m)^id: (SALT_FLATS)$", text):
+        add_feature_list(path, "structures", ["FANTASY_SALT_BLOSSOM_FIELDS"])
+    if re.search(r"(?m)^id: (BADLANDS_BUTTES)$", text):
+        add_feature_list(path, "structures", ["FANTASY_CANYON_STATIONS"])
+    if re.search(r"(?m)^id: (DESERT_PILLARS)$", text):
+        add_feature_list(path, "structures", ["FANTASY_SAND_ORACLES"])
+    if re.search(r"(?m)^id: (ASPEN_FOREST)$", text):
+        add_feature_list(path, "structures", ["FANTASY_WOODLAND_SCHOOLS"])
+    if re.search(r"(?m)^id: (TAIGA)$", text):
+        add_feature_list(path, "structures", ["FANTASY_FUR_TRADERS"])
+    if re.search(r"(?m)^id: (SEQUOIA_FOREST)$", text):
+        add_feature_list(path, "structures", ["FANTASY_CANOPY_WALKS"])
+    if re.search(r"(?m)^id: (TROPICAL_MUSHROOM_FIELDS)$", text):
+        add_feature_list(path, "structures", ["FANTASY_SPORE_GARDENS"])
     worldwide_biome_count += 1
 if worldwide_biome_count < 100:
     raise SystemExit(f"Expected broad surface-land coverage, found only {worldwide_biome_count} biome files")
