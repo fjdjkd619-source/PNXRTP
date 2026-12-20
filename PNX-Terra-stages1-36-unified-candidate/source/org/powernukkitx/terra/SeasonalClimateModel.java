@@ -143,6 +143,10 @@ public final class SeasonalClimateModel {
         return true;
     }
 
+    static boolean litterSeason(State state) {
+        return state.season() == Season.AUTUMN && state.effectiveTemperature() > 0.15;
+    }
+
     static boolean drySite(long seed, int x, int z) {
         return (mix64(seed ^ x * 0x9E3779B97F4A7C15L ^ z * 0xC2B2AE3D27D4EB4FL) & 7) == 0;
     }

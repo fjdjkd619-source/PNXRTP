@@ -333,7 +333,10 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         int index = SeasonalClimateModel.surfaceColumn(world.getCurrentTick(), chunk.getX(), chunk.getZ());
         if (columns.length != 256 || columns[index] < 0) return;
         int previous = columns[index];
-        int cover = previous & 7;
+        // Bit 16 distinguishes litter from the original three-bit cover codes.
+        boolean litter = (previous & 0x10000) != 0;
+        if (litter && (previous & 7) != 0) return;
+        int cover = litter ? 8 : previous & 7;
         if (previous != 0 && cover == 0) return;
         int x = index & 15, z = index >>> 4;
         int min = dimensionData.getMinHeight();
@@ -341,7 +344,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         if (top <= min + 1 || top >= dimensionData.getMaxHeight()) return;
         BlockState source = BlockWater.PROPERTIES.getDefaultState();
         boolean water = chunk.getBlockState(x, top - 1, z) == source;
-        int y = previous == 0 ? (water ? top - 1 : top) : min + (previous >>> 3);
+        int y = previous == 0 ? (water ? top - 1 : top) : min + ((previous & ~0x10000) >>> 3);
         if (y <= min || y < top - 1 || y > top || chunk.getBlockState(x, y + 1, z) != BlockAir.STATE
                 || chunk.getBlockState(x, y + 1, z, 1) != BlockAir.STATE) return;
         BlockState expected = cover == 0 && water ? source : surfaceBlock(cover);
@@ -361,6 +364,15 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 mapped.second().getDownfall(), world.getSeed(), Math.max(0L, world.getTime()), wx >> 8, wz >> 8);
         // 6 owns a dried grass block, 7 owns only the new shoot above it.
         BlockState grass = BlockGrassBlock.PROPERTIES.getDefaultState();
+        if (litter || (cover == 0 && !water && below == grass
+                && SeasonalClimateModel.litterSeason(climate) && belowCanopy(chunk, x, y, z))) {
+            boolean retain = SeasonalClimateModel.litterSeason(climate);
+            if (retain != litter) {
+                world.changeRegionalSurface(chunk, wx, y, wz, expected, retain ? surfaceBlock(8) : BlockAir.STATE,
+                        previous, retain ? (0x10000 | ((y - min) << 3)) : 0);
+            }
+            return;
+        }
         if (cover == 6 || cover == 7 || (cover == 0 && !water && below == grass)) {
             double humidity = mapped.second().getDownfall();
             boolean dry = cover != 6 && climate.season() == SeasonalClimateModel.Season.SUMMER
@@ -386,9 +398,29 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 next == 0 ? 0 : ((y - min) << 3) | next);
     }
 
+    private static boolean belowCanopy(Chunk chunk, int x, int y, int z) {
+        // Foliage may be absent from both height maps. Stop at roofs and intervening blocks.
+        int limit = Math.min(y + 9, chunk.getDimensionData().getMaxHeight());
+        for (int crown = y + 2; crown <= limit; crown++) {
+            BlockState leaves = chunk.getBlockState(x, crown, z);
+            if (leaves == BlockAir.STATE) continue;
+            switch (leaves.getIdentifier()) {
+                case "minecraft:oak_leaves", "minecraft:dark_oak_leaves", "minecraft:birch_leaves",
+                        "minecraft:cherry_leaves" -> {
+                    return !leaves.getPropertyValue(CommonBlockProperties.PERSISTENT_BIT);
+                }
+                default -> {
+                    return false;
+                }
+            }
+        }
+        return false;
+    }
+
     private static BlockState surfaceBlock(int cover) {
         if (cover == 0) return BlockAir.STATE;
         if (cover == 6) return BlockCoarseDirt.PROPERTIES.getDefaultState();
+        if (cover == 8) return org.powernukkitx.block.BlockLeafLitter.PROPERTIES.getDefaultState();
         if (cover == 7) return BlockShortGrass.PROPERTIES.getDefaultState();
         if (cover == 5) return BlockIce.PROPERTIES.getDefaultState();
         return BlockSnowLayer.PROPERTIES.getDefaultState()

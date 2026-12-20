@@ -31,6 +31,10 @@ public final class SeasonalSurfaceContract {
         var ice = org.powernukkitx.block.BlockIce.PROPERTIES.getDefaultState();
         chunk.setBlockState(0, 63, 0, water, 0);
         chunk.setBlockState(2, 64, 0, org.powernukkitx.block.BlockGrassBlock.PROPERTIES.getDefaultState(), 0);
+        var leaves = org.powernukkitx.block.BlockOakLeaves.PROPERTIES.getDefaultState();
+        chunk.setBlockState(4, 69, 0, leaves, 0);
+        if (chunk.getBlockState(4, 69, 0) != leaves || leaves.getPropertyValue(CommonBlockProperties.PERSISTENT_BIT))
+            throw new AssertionError("natural oak crown");
         if (!chunk.compareAndSetGenerationState(chunk.getGenerationState(), ChunkGenerationState.COMPLETE))
             throw new AssertionError("generation state");
         int frozen = (127 << 3) | 5;
@@ -52,7 +56,12 @@ public final class SeasonalSurfaceContract {
         if (!chunk.changeSurface(2, 64, 0, turf, dry, 0, soilMark)
                 || !chunk.changeSurface(3, 64, 0, BlockAir.STATE, shoot, 0, soilMark + 1))
             throw new AssertionError("meadow ownership");
+        var litter = org.powernukkitx.block.BlockLeafLitter.PROPERTIES.getDefaultState();
+        int autumn = 0x10000 | (128 << 3);
+        if (!chunk.changeSurface(4, 64, 0, BlockAir.STATE, litter, 0, autumn))
+            throw new AssertionError("leaf litter");
         int[] expected = columns.clone();
+        expected[4] = autumn;
         expected[2] = soilMark;
         expected[3] = soilMark + 1;
         expected[1] = mark;
@@ -64,6 +73,8 @@ public final class SeasonalSurfaceContract {
             chunk.setExtraData(restored);
             if (!Arrays.equals(expected, restored.getIntArray(Chunk.SURFACE_KEY)) || restored.getInt("other") != 19)
                 throw new AssertionError("seasonal chunk metadata");
+            if (!chunk.changeSurface(4, 64, 0, litter, BlockAir.STATE, autumn, 0))
+                throw new AssertionError("leaf litter after reload");
             if (!chunk.changeSurface(2, 64, 0, dry, turf, soilMark, 0)
                     || !chunk.changeSurface(3, 64, 0, shoot, BlockAir.STATE, soilMark + 1, 0))
                 throw new AssertionError("meadow restore");

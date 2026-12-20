@@ -231,6 +231,10 @@ public final class SeasonalClimateModelTest {
         check("minecraft:cherry_leaves_particle".equals(SeasonalClimateModel.precipitation(
                 spring, "FANTASY_WHISPERING_VALLEYS")), "spring petals");
         check(SeasonalClimateModel.precipitation(spring, "CRYSTAL_HIGHLANDS") == null, "warm snow");
+        check(SeasonalClimateModel.litterSeason(autumn), "autumn litter");
+        check(!SeasonalClimateModel.litterSeason(summer), "summer litter");
+        check(!SeasonalClimateModel.litterSeason(new SeasonalClimateModel.State(
+                SeasonalClimateModel.Season.AUTUMN, SeasonalClimateModel.Weather.RAIN, .1)), "snow priority");
         int bare = 0, shoots = 0;
         for (int x = -512; x < 512; x++) {
             if (SeasonalClimateModel.meadow(summer, 0, 0, 31, x, 0, true) == 6) bare++;
