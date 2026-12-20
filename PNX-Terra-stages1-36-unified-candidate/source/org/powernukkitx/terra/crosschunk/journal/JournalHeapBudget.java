@@ -3,6 +3,8 @@ package org.powernukkitx.terra.crosschunk.journal;
 import java.io.IOException;
 import java.lang.management.ManagementFactory;
 import java.lang.management.MemoryUsage;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -135,6 +137,26 @@ final class JournalHeapBudget {
         }
     }
 
+    // procfs reports zero and sysfs often reports a page for a few bytes of text.
+    // Read through EOF on every admission, including short reads. No quota is cached.
+    private static String readControl(Path path) throws IOException {
+        byte[] bytes = new byte[128];
+        int used = 0;
+        try (var input = Files.newInputStream(path)) {
+            while (true) {
+                if (used == bytes.length) {
+                    if (used >= 65536) throw new IOException("Oversized cgroup control: " + path);
+                    bytes = java.util.Arrays.copyOf(bytes, used * 2);
+                }
+                int n = input.read(bytes, used, bytes.length - used);
+                if (n < 0) break;
+                if (n == 0) throw new IOException("Stalled cgroup read: " + path);
+                used += n;
+            }
+        }
+        return StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes, 0, used)).toString();
+    }
+
     /**
      * Returns null when no cgroup memory limit is exposed. A partially readable cgroup
      * interface is an error, not permission to assume unlimited container memory.
@@ -142,7 +164,7 @@ final class JournalHeapBudget {
     private static Long cgroupAvailableBytes() throws IOException {
         Path root = Path.of("/sys/fs/cgroup");
         if (Files.exists(root.resolve("cgroup.controllers"))) {
-            for (String line : Files.readAllLines(Path.of("/proc/self/cgroup"))) {
+            for (String line : readControl(Path.of("/proc/self/cgroup")).split("\n")) {
                 if (line.startsWith("0::/")) return v2AvailableBytes(root, line.substring(4));
             }
             throw new IOException("Missing cgroup v2 process membership");
@@ -154,8 +176,8 @@ final class JournalHeapBudget {
         if (v1Present) {
             if (!Files.isRegularFile(v1Limit) || !Files.isRegularFile(v1Current))
                 throw new IOException("cgroup v1 memory limit/current pair is incomplete");
-            long limit = parseCgroupBytes(Files.readString(v1Limit), "cgroup v1 limit");
-            long current = parseCgroupBytes(Files.readString(v1Current), "cgroup v1 current");
+            long limit = parseCgroupBytes(readControl(v1Limit), "cgroup v1 limit");
+            long current = parseCgroupBytes(readControl(v1Current), "cgroup v1 current");
             if (limit >= (1L << 60)) return null;
             return limit > current ? limit - current : 0L;
         }
@@ -174,8 +196,8 @@ final class JournalHeapBudget {
             Path limitPath = group.resolve("memory.max");
             Path currentPath = group.resolve("memory.current");
             if (Files.notExists(limitPath) && Files.notExists(currentPath)) continue;
-            String limitText = Files.readString(limitPath).trim();
-            long current = parseCgroupBytes(Files.readString(currentPath), "cgroup v2 current");
+            String limitText = readControl(limitPath).trim();
+            long current = parseCgroupBytes(readControl(currentPath), "cgroup v2 current");
             found = true;
             if ("max".equals(limitText)) continue;
             long limit = parseCgroupBytes(limitText, "cgroup v2 limit");

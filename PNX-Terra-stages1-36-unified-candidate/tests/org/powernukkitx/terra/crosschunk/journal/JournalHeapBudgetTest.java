@@ -32,6 +32,12 @@ public final class JournalHeapBudgetTest {
             require(JournalHeapBudget.v2AvailableBytes(root, "") == null, "unlimited root misread");
             Files.writeString(root.resolve("memory.max"), "600");
             require(JournalHeapBudget.v2AvailableBytes(root, "child") == 100L, "parent usage ignored");
+            Files.writeString(child.resolve("memory.current"), " ".repeat(128) + "390");
+            require(JournalHeapBudget.v2AvailableBytes(root, "child") == 10L, "short control read");
+            Files.writeString(child.resolve("memory.current"), "390" + " ".repeat(128) + "x");
+            expectIOException(() -> JournalHeapBudget.v2AvailableBytes(root, "child"));
+            Files.write(child.resolve("memory.current"), new byte[]{'1', (byte) 0xff});
+            expectIOException(() -> JournalHeapBudget.v2AvailableBytes(root, "child"));
             Files.delete(child.resolve("memory.current"));
             expectIOException(() -> JournalHeapBudget.v2AvailableBytes(root, "child"));
             expectIOException(() -> JournalHeapBudget.v2AvailableBytes(root, "../other"));

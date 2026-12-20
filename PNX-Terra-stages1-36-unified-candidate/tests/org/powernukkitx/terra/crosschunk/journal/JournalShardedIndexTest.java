@@ -21,6 +21,7 @@ public final class JournalShardedIndexTest {
     public static void run() throws Exception {
         sizesShardHeapReservationToEncodedData();
         roundTripsAndUpdatesPartitionedEntries();
+        crossesPackedWriteBoundary();
         removesAbandonedTemporaryFilesOnOpen();
         rejectsCorruptShardWithoutReturningPartialValues();
         rejectsTruncatedShardWithoutReturningPartialValues();
@@ -29,6 +30,22 @@ public final class JournalShardedIndexTest {
         reservesTemporaryReplacementBytesAgainstRootQuota();
         preflightBatchChecksSequentialSameShardReplacementPeak();
         serializesShardReadsAcrossIndexInstances();
+    }
+
+    private static void crossesPackedWriteBoundary() throws Exception {
+        Path directory = newRegisteredDirectory("journal-shard-packed");
+        String key = "test";
+        for (int size : new int[]{8191, 8192, 8193, 8192}) {
+            byte[] value = new byte[size - 16 - 8 - key.length() - 4];
+            new java.util.Random(size).nextBytes(value);
+            try (var index = new JournalShardedIndex(directory)) {
+                index.put("anchors", key, value);
+                require(Files.size(index.shardPathForTest("anchors", key)) == size, "wrong boundary size");
+            }
+            try (var index = new JournalShardedIndex(directory)) {
+                require(java.util.Arrays.equals(value, index.get("anchors", key)), "boundary read failed");
+            }
+        }
     }
 
     private static void sizesShardHeapReservationToEncodedData() throws Exception {

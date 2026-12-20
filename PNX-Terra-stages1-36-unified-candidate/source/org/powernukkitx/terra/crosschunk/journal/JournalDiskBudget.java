@@ -46,11 +46,11 @@ final class JournalDiskBudget {
     static Lease reserveCommitted(Path path, long bytes) throws IOException {
         Objects.requireNonNull(path, "path");
         if (bytes < 0) throw new IOException("Journal committed reservation must be non-negative");
-        FileStore store = findFileStore(path, Files::getFileStore);
         StoreKey key = StoreKey.of(path);
         return JournalCommittedDiskUsage.withSnapshotForAdmission(path, inventory -> {
-            long capacity = store.getTotalSpace();
-            long usable = store.getUsableSpace();
+            Space space = querySpace(path);
+            long capacity = space.capacity();
+            long usable = space.usable();
             if (capacity <= 0 || usable < 0)
                 throw new IOException("Journal FileStore capacity/usable-space query is unavailable");
             long safetyReserve = Math.max(MINIMUM_SAFETY_RESERVE, capacity / 5L);
@@ -103,9 +103,9 @@ final class JournalDiskBudget {
             throws IOException {
         Objects.requireNonNull(path, "path");
         if (bytes < 0) throw new IOException("Journal disk reservation must be non-negative");
-        FileStore store = findFileStore(path, Files::getFileStore);
-        long capacity = store.getTotalSpace();
-        long usable = store.getUsableSpace();
+        Space space = querySpace(path);
+        long capacity = space.capacity();
+        long usable = space.usable();
         if (capacity <= 0 || usable < 0)
             throw new IOException("Journal FileStore capacity/usable-space query is unavailable");
         long safetyReserve = Math.max(MINIMUM_SAFETY_RESERVE, capacity / 5L);
@@ -174,6 +174,23 @@ final class JournalDiskBudget {
         long available = usable - safetyReserve;
         if (active > available || requested > available - active)
             throw new IOException("Journal FileStore physical disk reservation denied");
+    }
+
+    record Space(long capacity, long usable) {}
+
+    // On the default Linux filesystem File queries statvfs directly. Resolving a
+    // FileStore on every lease also parses the mount table. Never cache free space.
+    // Zero is ambiguous (missing, inaccessible or full): let NIO distinguish them.
+    static Space querySpace(Path path) throws IOException {
+        if (path.getFileSystem() == java.nio.file.FileSystems.getDefault()
+                && "Linux".equals(System.getProperty("os.name"))) {
+            var file = path.toAbsolutePath().normalize().toFile();
+            long capacity = file.getTotalSpace();
+            long usable = file.getUsableSpace();
+            if (capacity > 0 && usable > 0) return new Space(capacity, usable);
+        }
+        FileStore store = findFileStore(path, Files::getFileStore);
+        return new Space(store.getTotalSpace(), store.getUsableSpace());
     }
 
     /**

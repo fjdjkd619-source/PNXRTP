@@ -357,20 +357,33 @@ final class JournalShardedIndex implements AutoCloseable {
             temporary = Files.createTempFile(parent, destination.getFileName().toString(), ".tmp");
             try (FileChannel output = FileChannel.open(temporary,
                     StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING)) {
-                writeChecked(output, crc, header);
-                for (Map.Entry<String, byte[]> entry : entries.entrySet()) {
-                    byte[] key = entry.getKey().getBytes(StandardCharsets.UTF_8);
-                    byte[] value = entry.getValue();
-                    ByteBuffer lengths = ByteBuffer.allocate(Integer.BYTES * 2)
-                            .putInt(key.length).putInt(value.length);
-                    lengths.flip();
-                    writeChecked(output, crc, lengths);
-                    writeChecked(output, crc, ByteBuffer.wrap(key));
-                    writeChecked(output, crc, ByteBuffer.wrap(value));
+                // Pack small shards in one bounded write. Large values keep the streaming path.
+                if (newSize <= 8192) {
+                    ByteBuffer packed = ByteBuffer.allocate((int) newSize).put(header);
+                    for (var entry : entries.entrySet()) {
+                        byte[] key = entry.getKey().getBytes(StandardCharsets.UTF_8);
+                        byte[] value = entry.getValue();
+                        packed.putInt(key.length).putInt(value.length).put(key).put(value);
+                    }
+                    crc.update(packed.array(), 0, packed.position());
+                    packed.putInt((int) crc.getValue()).flip();
+                    writeFully(output, packed);
+                } else {
+                    writeChecked(output, crc, header);
+                    for (Map.Entry<String, byte[]> entry : entries.entrySet()) {
+                        byte[] key = entry.getKey().getBytes(StandardCharsets.UTF_8);
+                        byte[] value = entry.getValue();
+                        ByteBuffer lengths = ByteBuffer.allocate(Integer.BYTES * 2)
+                                .putInt(key.length).putInt(value.length);
+                        lengths.flip();
+                        writeChecked(output, crc, lengths);
+                        writeChecked(output, crc, ByteBuffer.wrap(key));
+                        writeChecked(output, crc, ByteBuffer.wrap(value));
+                    }
+                    ByteBuffer trailer = ByteBuffer.allocate(TRAILER_BYTES).putInt((int) crc.getValue());
+                    trailer.flip();
+                    writeFully(output, trailer);
                 }
-                ByteBuffer trailer = ByteBuffer.allocate(TRAILER_BYTES).putInt((int) crc.getValue());
-                trailer.flip();
-                writeFully(output, trailer);
                 if (output.size() != newSize)
                     throw new IOException("Journal shard encoded size changed during publication");
                 output.force(true);
@@ -472,7 +485,7 @@ final class JournalShardedIndex implements AutoCloseable {
 
         CRC32C crc = new CRC32C();
         try (DataInputStream input = new DataInputStream(
-                new BufferedInputStream(Files.newInputStream(path)))) {
+                new BufferedInputStream(Files.newInputStream(path), (int) Math.min(8192L, size)))) {
             byte[] headerBytes = new byte[HEADER_BYTES];
             input.readFully(headerBytes);
             crc.update(headerBytes, 0, headerBytes.length);
@@ -531,8 +544,8 @@ final class JournalShardedIndex implements AutoCloseable {
     }
 
     private Path shardPath(String family, int shard) {
-        String high = String.format(java.util.Locale.ROOT, "%02x", shard >>> 8);
-        String low = String.format(java.util.Locale.ROOT, "%02x.idx", shard & 0xff);
+        String high = java.util.HexFormat.of().toHexDigits((byte) (shard >>> 8));
+        String low = java.util.HexFormat.of().toHexDigits((byte) shard) + ".idx";
         return root.resolve(family).resolve(high).resolve(low);
     }
 
@@ -556,8 +569,11 @@ final class JournalShardedIndex implements AutoCloseable {
             throw new IOException("Journal shard key length outside accepted range");
     }
 
+    private static final java.util.regex.Pattern FAMILY =
+            java.util.regex.Pattern.compile("[a-z][a-z0-9_-]{0,31}");
+
     private static void validateFamily(String family) throws IOException {
-        if (family == null || !family.matches("[a-z][a-z0-9_-]{0,31}"))
+        if (family == null || !FAMILY.matcher(family).matches())
             throw new IOException("Invalid journal shard family name");
     }
 
