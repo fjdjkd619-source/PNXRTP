@@ -30,6 +30,19 @@ public final class BlockStatePropertyBridge {
         bridge.mapIdentifier("minecraft:flowering_azalea_leaves", "minecraft:azalea_leaves_flowered");
         bridge.mapIdentifier("minecraft:cobweb", "minecraft:web");
         bridge.mapIdentifier("minecraft:sugar_cane", "minecraft:reeds");
+        bridge.mapIdentifier("minecraft:bricks", "minecraft:brick_block");
+        for (int i = 0; i < 4; i++) {
+            bridge.mapPropertyValue("minecraft:sea_pickle", "pickles", Integer.toString(i + 1),
+                    "cluster_count", Integer.toString(i));
+        }
+        // BlockCoralWallFan.getBlockFace() returns the outward face, opposite the support.
+        for (String coral : Set.of("brain", "bubble", "fire", "horn", "tube")) {
+            String id = "minecraft:" + coral + "_coral_wall_fan";
+            bridge.mapPropertyValue(id, "facing", "west", "coral_direction", "0");
+            bridge.mapPropertyValue(id, "facing", "east", "coral_direction", "1");
+            bridge.mapPropertyValue(id, "facing", "north", "coral_direction", "2");
+            bridge.mapPropertyValue(id, "facing", "south", "coral_direction", "3");
+        }
         bridge.mapIdentifier("minecraft:magma_block", "minecraft:magma");
         bridge.mapIdentifier("minecraft:tall_seagrass", "minecraft:seagrass");
         bridge.mapIdentifier("minecraft:kelp_plant", "minecraft:kelp");

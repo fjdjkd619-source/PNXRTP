@@ -221,6 +221,11 @@ def check_catalog(config: Path, definitions: dict) -> None:
 
 
 def validate(config: Path) -> None:
+    addons = yaml.safe_load((config / "pack.yml").read_text(encoding="utf-8"))["addons"]
+    if ({"config-attributes", "minecraft-attributes", "biome-provider-pipeline"} & addons.keys()
+            or addons.get("biome-provider-pipeline-v2") != "1.+"
+            or addons.get("biome-provider-extrusion") != "1.+"):
+        raise ValueError("Incompatible Terra addons: run migrate-terra-661-configpack.py before the Fantasy overlay")
     biome_root = config / "biomes"
     biome_defs = load_definitions(biome_root)
     check_catalog(config, biome_defs)

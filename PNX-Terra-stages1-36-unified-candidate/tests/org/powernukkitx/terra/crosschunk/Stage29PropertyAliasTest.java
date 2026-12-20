@@ -6,8 +6,18 @@ import java.util.Set;
 
 public final class Stage29PropertyAliasTest {
     public static void main(String[] args) {
+        for (int i = 0; i < 4; i++) {
+            checkMarine("minecraft:sea_pickle", "pickles", String.valueOf(i + 1), "cluster_count", i);
+            for (String coral : Set.of("brain", "bubble", "fire", "horn", "tube")) {
+                checkMarine("minecraft:" + coral + "_coral_wall_fan", "facing",
+                        java.util.List.of("west", "east", "north", "south").get(i), "coral_direction", i);
+            }
+        }
         var bridge=new BlockStatePropertyBridge();
         var defaults=BlockStatePropertyBridge.vanillaDefaults();
+        if (!defaults.toPnxIdentifier("minecraft:bricks").equals("minecraft:brick_block")
+                || !defaults.toTerraIdentifier("minecraft:brick_block").equals("minecraft:bricks"))
+            throw new AssertionError("brick identifier round trip");
         if(!defaults.toPnxIdentifier("minecraft:cobblestone_stairs").equals("minecraft:stone_stairs") || !defaults.toPnxIdentifier("minecraft:stone_stairs").equals("minecraft:normal_stone_stairs")) throw new AssertionError("stair identifiers");
         if(!defaults.toTerraIdentifier("minecraft:stone_stairs").equals("minecraft:cobblestone_stairs") || !defaults.toTerraIdentifier("minecraft:normal_stone_stairs").equals("minecraft:stone_stairs")) throw new AssertionError("stair identifier reverse");
         var singleChest = defaults.translate(new CanonicalBlockState("minecraft:chest", new java.util.TreeMap<>(Map.of("type", "single"))),
@@ -38,5 +48,14 @@ public final class Stage29PropertyAliasTest {
         try { bridge.translate(new CanonicalBlockState("minecraft:old_log",new java.util.TreeMap<>(Map.of("axis","sideways"))),Set.of("axis"),Map.of("axis",Set.of("x","y","z"))); throw new AssertionError("unknown value coerced"); }
         catch(IllegalArgumentException expected) { }
         System.out.println("Stage29PropertyAliasTest: PASS");
+    }
+
+    private static void checkMarine(String id, String key, String value, String property, int n) {
+        var bridge = BlockStatePropertyBridge.vanillaDefaults();
+        var result = bridge.translate(CanonicalBlockState.parse(id + "[" + key + "=" + value + "]"),
+                Set.of(property), Map.of(property, Set.of("0", "1", "2", "3")));
+        if (!result.properties().equals(Map.of(property, String.valueOf(n)))
+                || !bridge.toTerraProperty(id, property, String.valueOf(n)).equals(Map.entry(key, value)))
+            throw new AssertionError(id + " " + value);
     }
 }
