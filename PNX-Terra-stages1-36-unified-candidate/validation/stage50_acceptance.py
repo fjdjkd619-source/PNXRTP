@@ -1734,6 +1734,23 @@ def main() -> None:
                     require(blocks[x,0,z] == "minecraft:redstone_lamp"
                             and blocks[x,1,z] == "minecraft:stone_pressure_plate", "missing trial signal")
                 previous_z = z
+            # The inlay opposite each plate gives the next orthogonal mosaic step.
+            paths = [((4,2),)]
+            for x,z in ((-5,-2),(-2,-1),(1,0),(4,1),(7,2)):
+                key = blocks[x+1,0,z+1]
+                paths = [path + ((u,v),) for path in paths
+                         for a,b in (path[-1],)
+                         for u,v in ((a+1,b),(a-1,b),(a,b+1),(a,b-1))
+                         if 2 <= u <= 6 and 1 <= v <= 3 and (u,v) not in path
+                         and blocks[u,v,-5] == key]
+            require(blocks[4,2,-5] == "minecraft:amethyst_block" and len(paths) == 1
+                    and paths[0][-2:] == ((6,2),(6,1)), f"ambiguous vault path: {paths}")
+            gallery = ([(10,z) for z in range(-4,3)] + [(x,-4) for x in range(2,10)]
+                       + [(x,-6) for x in range(3,7)])
+            require(all(blocks[x,0,z] != "minecraft:air" and
+                        all(blocks[x,y,z] == "minecraft:air" for y in (1,2))
+                        for x,z in gallery), "vault access blocked")
+            require(blocks[3,1,-7] == "minecraft:gold_block", "missing vault reward")
         if structure_id in ("fantasy_castle_keep", "fantasy_ancient_city", "fantasy_underground_catacombs"):
             castle = structure_id == "fantasy_castle_keep"
             city = structure_id == "fantasy_ancient_city"
