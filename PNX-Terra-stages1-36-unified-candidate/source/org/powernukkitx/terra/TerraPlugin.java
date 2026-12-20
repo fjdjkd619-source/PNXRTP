@@ -38,6 +38,8 @@ public final class TerraPlugin extends PluginBase {
             }
             SeasonalClimateController.resetOnlinePlayers();
             TerraCrossChunkRuntime.closeAll();
+            getLogger().info("[PNX-Terra] Structure placement total count="
+                    + org.powernukkitx.terra.delegate.PNXServerWorld.committedPlacementCount());
         } catch (IOException failure) {
             throw new UncheckedIOException("Failed to close Terra cross-chunk journals", failure);
         } finally {

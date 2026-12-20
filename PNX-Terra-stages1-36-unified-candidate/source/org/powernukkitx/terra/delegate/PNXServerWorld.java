@@ -55,6 +55,13 @@ import java.util.concurrent.atomic.AtomicLong;
 @lombok.extern.slf4j.Slf4j
 public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
 
+    // Shared across short-lived world delegates. This counts loggable placements, not WAL records.
+    private static final AtomicLong COMMITTED_PLACEMENTS = new AtomicLong();
+
+    public static long committedPlacementCount() {
+        return COMMITTED_PLACEMENTS.get();
+    }
+
     private final AtomicLong unavailableTerrainReads = new AtomicLong();
 
     private final TerraGenerator generatorWrapper;
@@ -300,7 +307,11 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                 int committedWrites = transaction.staged.getBlocks().size();
                 if (committedWrites > 0 || !transaction.blockEntities.isEmpty()
                         || !transaction.physics.isEmpty() || !transaction.entitySpawns.isEmpty()) {
-                    log.info("[PNX-Terra] Structure placement committed feature={} structure={} origin=({}, {}, {}) writes={} blockEntities={} physics={} entities={}",
+                    long count = COMMITTED_PLACEMENTS.incrementAndGet();
+                    if (count == 1 || count % 1024 == 0) {
+                        log.info("[PNX-Terra] Structure placement progress count={}", count);
+                    }
+                    log.debug("[PNX-Terra] Structure placement committed feature={} structure={} origin=({}, {}, {}) writes={} blockEntities={} physics={} entities={}",
                             transaction.featureId, transaction.structureId,
                             transaction.originX, transaction.originY, transaction.originZ,
                             committedWrites, transaction.blockEntities.size(),

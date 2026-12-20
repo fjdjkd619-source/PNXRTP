@@ -972,6 +972,10 @@ while (( SECONDS < persist_deadline )); do
       if (!haveCenter) { print 0; exit }
       print seen[cx,cz]+seen[cx-1,cz]+seen[cx+1,cz]+seen[cx,cz-1]+seen[cx,cz+1]
     }' "$OUTPUT_DIR/server.log")"
+  if grep -Fq 'Failed to generate structure at' "$OUTPUT_DIR/server.log"; then
+    echo "Terra reported a structure generation failure before target persistence" >&2
+    exit 1
+  fi
   if (( persisted_targets >= 5 )); then break; fi
   if ! kill -0 "$PID" 2>/dev/null; then
     echo "PNX server exited before five cross-chunk targets were durably persisted" >&2
@@ -1019,14 +1023,13 @@ grep -Eq '\[PNX-Terra\] Terra feature stages completed count=[1-9][0-9]*' "$OUTP
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
   exit 1
 }
-if grep -Eq '\[PNX-Terra\].*(ERROR|failed)|Terra population failed|Could not durably finalize Terra' "$OUTPUT_DIR/server.log"; then
+if grep -Eq '\[PNX-Terra\].*(ERROR|failed)|Terra population failed|Could not durably finalize Terra|Failed to generate structure at' "$OUTPUT_DIR/server.log"; then
   echo "PNX-Terra runtime error detected" >&2
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
   exit 1
 fi
 
 generation_diagnostic_count="$( (grep -F "[PNX-Terra] Generation diagnostic " "$OUTPUT_DIR/server.log" || true) | wc -l | tr -d ' ')"
-structure_placement_count="$( (grep -F "[PNX-Terra] Structure placement committed " "$OUTPUT_DIR/server.log" || true) | wc -l | tr -d ' ')"
 if grep -Fq "placement skipped (fail-closed)" "$OUTPUT_DIR/server.log"     || grep -Fq "Structure has no usable identifier" "$OUTPUT_DIR/server.log"; then
   echo "A Terra feature root was rejected because its bounds profile or structure ID is missing" >&2
   grep -En "placement skipped \(fail-closed\)|Structure has no usable identifier" "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
@@ -1054,12 +1057,22 @@ if (( server_exit_status != 0 )); then
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
   exit 1
 fi
-if grep -Eqi 'Exception while unloading/saving level|Level close aborted|Timed out draining target finalizations|Could not durably finalize Terra|WAL close failed' "$OUTPUT_DIR/server.log"; then
+if grep -Eqi 'Exception while unloading/saving level|Level close aborted|Timed out draining target finalizations|Could not durably finalize Terra|WAL close failed|Failed to generate structure at' "$OUTPUT_DIR/server.log"; then
   echo "PNX exited with code 0 but reported a world persistence or lifecycle shutdown failure" >&2
-  grep -Ein 'Exception while unloading/saving level|Level close aborted|Timed out draining target finalizations|Could not durably finalize Terra|WAL close failed' "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
+  grep -Ein 'Exception while unloading/saving level|Level close aborted|Timed out draining target finalizations|Could not durably finalize Terra|WAL close failed|Failed to generate structure at' "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
   exit 1
 fi
 phase server_stopped_cleanly
+# Only the post-close snapshot is exact. Never count sampled INFO messages as commits.
+structure_placement_count="$(sed -n 's/.*\[PNX-Terra\] Structure placement total count=\([0-9][0-9]*\).*/\1/p' "$OUTPUT_DIR/server.log" | tail -1)"
+if [[ -z "$structure_placement_count" ]]; then
+  if grep -Fq '[PNX-Terra] Structure placement progress count=' "$OUTPUT_DIR/server.log"; then
+    echo "Missing final placement count after shutdown" >&2
+    exit 1
+  fi
+  # Compatibility with older adapters which logged every placement.
+  structure_placement_count="$(grep -Fc '[PNX-Terra] Structure placement committed ' "$OUTPUT_DIR/server.log" || true)"
+fi
 
 cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
 {
