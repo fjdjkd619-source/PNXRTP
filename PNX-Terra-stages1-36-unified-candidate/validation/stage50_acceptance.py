@@ -333,7 +333,6 @@ EXPECTED_FANTASY_BOUNDS = {
 }
 EXPECTED_OVERLAP_COUNTS = {
     # (duplicate coordinates, conflicting block IDs, identical repeated writes)
-    "fantasy_ancient_city": (313, 313, 0),
     "fantasy_lake": (8, 8, 0),
     "fantasy_underground_catacombs": (42, 12, 30),
     "fantasy_village": (174, 165, 9),
@@ -1735,15 +1734,18 @@ def main() -> None:
                     require(blocks[x,0,z] == "minecraft:redstone_lamp"
                             and blocks[x,1,z] == "minecraft:stone_pressure_plate", "missing trial signal")
                 previous_z = z
-        if structure_id in ("fantasy_castle_keep", "fantasy_underground_catacombs"):
+        if structure_id in ("fantasy_castle_keep", "fantasy_ancient_city", "fantasy_underground_catacombs"):
             castle = structure_id == "fantasy_castle_keep"
+            city = structure_id == "fantasy_ancient_city"
             def clear(x, y, z):
                 block = final_block_by_coordinate.get((x,y,z))
-                return block == "minecraft:air" or (castle and block is None)
+                return block == "minecraft:air" or ((castle or city) and block is None)
 
             # Feet positions. Check the higher head clearance during a one-block step.
             reachable = set()
             pending = [(0,1,-15)] if castle else [(0,-6,-8)]
+            if city:
+                pending = [(0,1,-32)]
             while pending:
                 x,y,z = pending.pop()
                 if (x,y,z) in reachable or not clear(x,y,z) or not clear(x,y+1,z):
@@ -1760,7 +1762,10 @@ def main() -> None:
                         if dy == -1 and not clear(x+dx,y+1,z+dz):
                             continue
                         pending.append((x+dx,y+dy,z+dz))
-            if castle:
+            if city:
+                goals = {(0,1,32),(-32,1,0),(32,1,0),(0,4,0),(0,9,0),(0,14,-3)}
+                goals.update((x,1,z) for x in (-9,9) for z in (-22,-9,9,22))
+            elif castle:
                 goals = {(0,2,-3),(0,6,0),(0,10,0),(-13,8,0),(13,8,0)}
                 goals.update((x,y,z) for x in (-13,13) for z in (-12,12) for y in (4,8,12))
             else:
