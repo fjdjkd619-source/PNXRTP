@@ -296,7 +296,7 @@ EXPECTED_FANTASY_BOUNDS = {
     "fantasy_clam_bed": (-5, 0, -3, 5, 3, 3),
     "fantasy_broken_drydock": (-6, 0, -3, 6, 5, 3),
     "fantasy_frost_seal": (-4, 0, -2, 4, 5, 2),
-    "fantasy_echo_labyrinth": (-5, 0, -4, 5, 3, 4),
+    "fantasy_echo_labyrinth": (-6, 0, -4, 10, 8, 4),
     "fantasy_resin_workshop": (-4, 0, -2, 4, 4, 2),
     "fantasy_crystal_choir": (-5, 0, -2, 5, 6, 2),
     "fantasy_spore_terrace": (-4, 0, -3, 4, 4, 3),
@@ -1391,6 +1391,31 @@ def main() -> None:
                 reached.add((x, z))
                 frontier.update(((x+1,z), (x-1,z), (x,z+1), (x,z-1)))
             require(((0, 0) if snow else (5, -3) if echo else (5, 3)) in reached, f"{structure_id}: goal unreachable")
+        if structure_id == "fantasy_echo_labyrinth":
+            # Walk on solid floors with two empty blocks above. No mining or diagonal jumps.
+            def traverse(blocked=None):
+                frontier = {(-5, 0, 3)}
+                visited = set()
+                while frontier:
+                    x, y, z = pos = frontier.pop()
+                    if pos in visited or pos == blocked:
+                        continue
+                    if final_block_by_coordinate.get(pos) in (None, "minecraft:air"):
+                        continue
+                    if any(final_block_by_coordinate.get((x, y+h, z)) != "minecraft:air" for h in (1, 2)):
+                        continue
+                    visited.add(pos)
+                    for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        for dy in (-1, 0, 1):
+                            low_x, low_z = (x+dx, z+dz) if dy < 0 else (x, z)
+                            if dy and final_block_by_coordinate.get((low_x, min(y,y+dy)+3, low_z)) != "minecraft:air":
+                                continue
+                            frontier.add((x+dx, y+dy, z+dz))
+                return visited
+            goal = (-4, 4, -3)
+            require(goal in traverse(), "Echo labyrinth upper goal unreachable")
+            for point in ((7, 2, -3), (6, 4, 1), (2, 4, -2), (-2, 4, 2)):
+                require(goal not in traverse(point), f"Echo route bypasses {point}")
         if structure_id == "fantasy_canopy_walk":
             for x in range(-7, 8):
                 deck = min(6, 7 - abs(x))

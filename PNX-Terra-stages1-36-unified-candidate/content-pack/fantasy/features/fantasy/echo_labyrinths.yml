@@ -25,6 +25,16 @@ locator:
         offset: 2
       - type: MATCH_AIR
         offset: 3
+      - type: MATCH_AIR
+        offset: 4
+      - type: MATCH_AIR
+        offset: 5
+      - type: MATCH_AIR
+        offset: 6
+      - type: MATCH_AIR
+        offset: 7
+      - type: MATCH_AIR
+        offset: 8
   - type: ADJACENT_PATTERN
     range: *id001
     pattern:
