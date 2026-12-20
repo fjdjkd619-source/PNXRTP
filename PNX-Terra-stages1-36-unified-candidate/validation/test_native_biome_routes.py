@@ -232,18 +232,29 @@ def validate(config: Path) -> None:
     colors = yaml.safe_load((biome_root / "colors.yml").read_text(encoding="utf-8"))
     # Terra hashes seed, cell and salt. Distinct sites on the same grid
     # can nominate the same column even when inherited from separate parents.
-    shared = {d["id"] for _, d in feature_defs.values()
-              if isinstance(d.get("distributor"), dict) and d["distributor"].get("salt") == 48500}
+    grids = {}
+    for _, feature in feature_defs.values():
+        distributor = feature.get("distributor")
+        if not feature["id"].startswith("FANTASY_") or not isinstance(distributor, dict):
+            continue
+        if distributor.get("type") == "PADDED_GRID":
+            grids[feature["id"]] = tuple(distributor[field] for field in ("width", "padding", "salt"))
+    shared = {name for name, grid in grids.items() if grid == (1088, 128, 48500)}
     if len(shared) != 63:
         raise ValueError(f"Expected 63 regional sites on shared grid, found {len(shared)}")
     for key, (_, biome) in biome_defs.items():
         if biome.get("abstract") or biome.get("type") != "BIOME":
             continue
-        candidates = {f for _, parent in resolve_biome(key, biome_defs)
-                      for f in sequence(parent.get("features", {}).get("structures"))
-                      if isinstance(f, str) and f in shared}
-        if len(candidates) > 1:
-            raise ValueError(f"{key}: competing inherited regional sites {sorted(candidates)}")
+        candidates = {name for _, parent in resolve_biome(key, biome_defs)
+                      for name in named_references(parent, "features") if name in grids}
+        occupied = {}
+        for name in sorted(candidates):
+            grid = grids[name]
+            if grid in occupied:
+                raise ValueError(f"{key}: competing inherited regional sites on {grid}: "
+                                 f"{occupied[grid]} and {name}")
+            occupied[grid] = name
+    print(f"Checked {len(grids)} direct Fantasy grids across inherited biome stages")
     regional_choices = {
         "boreal-coast-highlands": [{"ROCKY_SEA_CAVES": 5}, {"TIDAL_GROTTO_CLIFFS": 1}],
         "temperate-steppe-flat": [{"XERIC_SHRUBLAND": 4}, {"DRYBRUSH": 4}, {"MESQUITE_RIFTS": 1}],
