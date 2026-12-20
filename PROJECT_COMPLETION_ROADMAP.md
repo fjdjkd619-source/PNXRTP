@@ -1,19 +1,19 @@
 # Указатель и уточнение текущего статуса — 2026-12-18
 
-## Накопительный зачёт R16 для 0.9.38
+## Накопительный зачёт R16 для 0.9.39
 
 | Категория | Интегрировано по именному реестру | Подтверждено в готовых чанках |
 |---|---:|---:|
-| Самостоятельные биомы | 43/60 | 0 |
-| Уникальные структуры | 36/150 | 0 |
+| Самостоятельные биомы | 47/60 | 0 |
+| Уникальные структуры | 51/150 | 0 |
 
 Зачёт ограничен перечисленными зонами и сооружениями с маршрутом в установленном пакете. Это нижняя граница. Остальные определения ожидают индивидуальной проверки. Частоты 30 постоянных и 30 редких требуют измерений на нескольких seed. Для правой колонки нужны seed, координаты и проверка готового чанка. Выборка провайдера и попытки размещения не учитываются.
 
-- Наземные зоны (20) — `COLD_STEPPE`, `PINE_BARRENS`, `TAIGA_CLEARING`, `SUNFLOWER_PRAIRIE`, `FLOWERING_FOREST`, `OAK_FOREST`, `DARK_FOREST`, `SAKURA_GROVE`, `MESQUITE_RIFTS`, `TEMPERATE_GRASSLAND`, `OAK_SAVANNA`, `SNOWY_PLAINS`, `ALIEN_MARSH`, `MARSH`, `SWAMP`, `GALLERY_FOREST`, `RED_DRY_PALM_FOREST`, `TRAVERTINE_TERRACES`, `MANGROVE_SWAMP`, `YELLOWSTONE`.
+- Наземные зоны (21) — `ERUPTED_VOLCANO`, `COLD_STEPPE`, `PINE_BARRENS`, `TAIGA_CLEARING`, `SUNFLOWER_PRAIRIE`, `FLOWERING_FOREST`, `OAK_FOREST`, `DARK_FOREST`, `SAKURA_GROVE`, `MESQUITE_RIFTS`, `TEMPERATE_GRASSLAND`, `OAK_SAVANNA`, `SNOWY_PLAINS`, `ALIEN_MARSH`, `MARSH`, `SWAMP`, `GALLERY_FOREST`, `RED_DRY_PALM_FOREST`, `TRAVERTINE_TERRACES`, `MANGROVE_SWAMP`, `YELLOWSTONE`.
 - Рельеф Fantasy (5) — `ANCIENT_HIGHLANDS`, `CRYSTAL_HIGHLANDS`, `ENCHANTED_GROVE`, `FANTASY_CANYONLANDS`, `FANTASY_WHISPERING_VALLEYS`.
-- Побережья и океан (11) — `TIDAL_GROTTO_CLIFFS`, `BASALT_SMOKER_FIELD`, `ARCHIPELAGO`, `SHALE_BEACH`, `PALM_BEACH`, `TEMPERATE_SEA_ARCHES`, `MUDDY_COASTS`, `KELP_FOREST`, `CORAL_OCEAN`, `ICEBERG_OCEAN`, `SUBTROPICAL_OCEAN`.
-- Подземные зоны (7) — `SPIDER_CAVES`, `JUNGLE_CAVES`, `ANCIENT_CAVES`, `ICE_CAVES`, `LUSH_CAVES`, `DRIPSTONE_CAVES`, `FANTASY_CRYSTAL_CAVES`.
-- Сооружения (36) — `fantasy_sun_tomb`, `fantasy_burial_mound`, `fantasy_forge`, `fantasy_glasshouse`, `fantasy_timber_stockade`, `fantasy_smokehouse`, `fantasy_hunting_lodge`, `fantasy_hay_barn`, `fantasy_beached_cutter`, `fantasy_salt_pan`, `fantasy_sawmill`, `fantasy_moon_pavilion`, `fantasy_witch_hut`, `fantasy_stone_circle`, `fantasy_snow_shelter`, `fantasy_astral_gate`, `fantasy_caravan_camp`, `fantasy_aqueduct`, `fantasy_windmill`, `fantasy_amphitheatre`, `fantasy_ruined_watchtower`, `fantasy_castle_keep`, `fantasy_homestead`, `fantasy_underground_crypt`, `fantasy_ancient_sanctuary`, `fantasy_water_bridge`, `fantasy_underground_hall`, `fantasy_underground_catacombs`, `fantasy_village`, `fantasy_ancient_city`, `fantasy_charcoal_kiln`, `fantasy_coastal_beacon`, `fantasy_grain_market`, `desert_well`, `mob_room`, `phantom_nest`.
+- Побережья и океан (13) — `ROCKY_SHALLOW_OCEAN`, `OCEAN_OVERHANGS`, `TIDAL_GROTTO_CLIFFS`, `BASALT_SMOKER_FIELD`, `ARCHIPELAGO`, `SHALE_BEACH`, `PALM_BEACH`, `TEMPERATE_SEA_ARCHES`, `MUDDY_COASTS`, `KELP_FOREST`, `CORAL_OCEAN`, `ICEBERG_OCEAN`, `SUBTROPICAL_OCEAN`.
+- Подземные зоны (8) — `LAVA_TUBES`, `SPIDER_CAVES`, `JUNGLE_CAVES`, `ANCIENT_CAVES`, `ICE_CAVES`, `LUSH_CAVES`, `DRIPSTONE_CAVES`, `FANTASY_CRYSTAL_CAVES`.
+- Сооружения (51) — `fantasy_drowned_colonnade`, `fantasy_wrecked_galley`, `fantasy_tide_temple`, `fantasy_whale_skeleton`, `fantasy_pearl_vault`, `fantasy_vent_foundry`, `fantasy_abyssal_spire`, `fantasy_submerged_lock`, `fantasy_fossil_gallery`, `fantasy_root_library`, `fantasy_frost_throne`, `fantasy_abandoned_mine`, `fantasy_silk_prison`, `fantasy_moss_cistern`, `fantasy_magma_conduit`, `fantasy_sun_tomb`, `fantasy_burial_mound`, `fantasy_forge`, `fantasy_glasshouse`, `fantasy_timber_stockade`, `fantasy_smokehouse`, `fantasy_hunting_lodge`, `fantasy_hay_barn`, `fantasy_beached_cutter`, `fantasy_salt_pan`, `fantasy_sawmill`, `fantasy_moon_pavilion`, `fantasy_witch_hut`, `fantasy_stone_circle`, `fantasy_snow_shelter`, `fantasy_astral_gate`, `fantasy_caravan_camp`, `fantasy_aqueduct`, `fantasy_windmill`, `fantasy_amphitheatre`, `fantasy_ruined_watchtower`, `fantasy_castle_keep`, `fantasy_homestead`, `fantasy_underground_crypt`, `fantasy_ancient_sanctuary`, `fantasy_water_bridge`, `fantasy_underground_hall`, `fantasy_underground_catacombs`, `fantasy_village`, `fantasy_ancient_city`, `fantasy_charcoal_kiln`, `fantasy_coastal_beacon`, `fantasy_grain_market`, `desert_well`, `mob_room`, `phantom_nest`.
 
 Один тип колодца и одна комната мобов независимо от схем и поворотов. Исключены кристаллы, озёра, острова как сооружения, повторные климатические варианты, отдельные русла, варианты океанского рельефа и близкие аналоги уже учтённых лугов и пещер.
 

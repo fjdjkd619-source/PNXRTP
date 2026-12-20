@@ -45,6 +45,21 @@ EXPECTED = {
     "FANTASY_HAY_BARNS": "fantasy_hay_barn",
     "FANTASY_BEACHED_CUTTERS": "fantasy_beached_cutter",
     "FANTASY_SALT_PANS": "fantasy_salt_pan",
+    "FANTASY_DROWNED_COLONNADES": "fantasy_drowned_colonnade",
+    "FANTASY_WRECKED_GALLEYS": "fantasy_wrecked_galley",
+    "FANTASY_TIDE_TEMPLES": "fantasy_tide_temple",
+    "FANTASY_WHALE_SKELETONS": "fantasy_whale_skeleton",
+    "FANTASY_PEARL_VAULTS": "fantasy_pearl_vault",
+    "FANTASY_VENT_FOUNDRIES": "fantasy_vent_foundry",
+    "FANTASY_ABYSSAL_SPIRES": "fantasy_abyssal_spire",
+    "FANTASY_SUBMERGED_LOCKS": "fantasy_submerged_lock",
+    "FANTASY_FOSSIL_GALLERIES": "fantasy_fossil_gallery",
+    "FANTASY_ROOT_LIBRARIES": "fantasy_root_library",
+    "FANTASY_FROST_THRONES": "fantasy_frost_throne",
+    "FANTASY_ABANDONED_MINES": "fantasy_abandoned_mine",
+    "FANTASY_SILK_PRISONS": "fantasy_silk_prison",
+    "FANTASY_MOSS_CISTERNS": "fantasy_moss_cistern",
+    "FANTASY_MAGMA_CONDUITS": "fantasy_magma_conduit",
     "FANTASY_CHARCOAL_KILNS": "fantasy_charcoal_kiln",
 }
 EXPECTED_BIOMES = {
@@ -91,6 +106,21 @@ EXPECTED_FANTASY_BOUNDS = {
     "fantasy_hay_barn": (-4, 0, -3, 4, 7, 3),
     "fantasy_beached_cutter": (-4, 0, -3, 4, 8, 3),
     "fantasy_salt_pan": (-4, 0, -3, 4, 4, 3),
+    "fantasy_drowned_colonnade": (-4, 0, -2, 4, 5, 2),
+    "fantasy_wrecked_galley": (-4, 0, -3, 4, 5, 3),
+    "fantasy_tide_temple": (-4, 0, -3, 4, 6, 3),
+    "fantasy_whale_skeleton": (-4, 0, -2, 4, 3, 2),
+    "fantasy_pearl_vault": (-4, 0, -3, 4, 4, 3),
+    "fantasy_vent_foundry": (-3, 0, -2, 3, 6, 2),
+    "fantasy_abyssal_spire": (-3, 0, -3, 3, 8, 3),
+    "fantasy_submerged_lock": (-4, 0, -2, 4, 5, 2),
+    "fantasy_fossil_gallery": (-3, 0, -2, 3, 4, 2),
+    "fantasy_root_library": (-3, 0, -2, 3, 4, 2),
+    "fantasy_frost_throne": (-3, 0, -2, 3, 5, 2),
+    "fantasy_abandoned_mine": (-3, 0, -2, 3, 4, 2),
+    "fantasy_silk_prison": (-3, 0, -2, 3, 3, 2),
+    "fantasy_moss_cistern": (-3, 0, -2, 3, 5, 2),
+    "fantasy_magma_conduit": (-3, 0, -2, 3, 4, 2),
     "fantasy_charcoal_kiln": (-7, 0, -5, 6, 8, 5),
     "fantasy_crystal_cluster": (-7, -7, -7, 7, 7, 7),
     "fantasy_floating_island": (-17, -23, -17, 17, 9, 17),
@@ -136,6 +166,21 @@ EXPECTED_DISTRIBUTOR_LAYOUTS = {
     "FANTASY_HAY_BARNS": (992, 128),
     "FANTASY_BEACHED_CUTTERS": (1024, 128),
     "FANTASY_SALT_PANS": (1056, 128),
+    "FANTASY_DROWNED_COLONNADES": (512, 128),
+    "FANTASY_WRECKED_GALLEYS": (528, 128),
+    "FANTASY_TIDE_TEMPLES": (544, 128),
+    "FANTASY_WHALE_SKELETONS": (560, 128),
+    "FANTASY_PEARL_VAULTS": (576, 128),
+    "FANTASY_VENT_FOUNDRIES": (592, 128),
+    "FANTASY_ABYSSAL_SPIRES": (608, 128),
+    "FANTASY_SUBMERGED_LOCKS": (624, 128),
+    "FANTASY_FOSSIL_GALLERIES": (640, 128),
+    "FANTASY_ROOT_LIBRARIES": (656, 128),
+    "FANTASY_FROST_THRONES": (672, 128),
+    "FANTASY_ABANDONED_MINES": (688, 128),
+    "FANTASY_SILK_PRISONS": (704, 128),
+    "FANTASY_MOSS_CISTERNS": (720, 128),
+    "FANTASY_MAGMA_CONDUITS": (736, 128),
     "FANTASY_CHARCOAL_KILNS": (768, 192),
     "FANTASY_CRYSTAL_CLUSTERS": (48, 20),
     "FANTASY_FLOATING_ISLANDS": (512, 64),
@@ -152,6 +197,27 @@ CAVE_LANDMARK_FEATURES = {
     "FANTASY_UNDERGROUND_CRYPTS",
     "FANTASY_UNDERGROUND_HALLS",
     "FANTASY_UNDERGROUND_CATACOMBS",
+}
+SEABED_SITES = {
+    "ROCKY_SHALLOW_OCEAN", "KELP_FOREST", "CORAL_OCEAN", "ICEBERG_OCEAN",
+    "SUBTROPICAL_OCEAN", "DEEP_OCEAN_VENTS", "BASALT_SMOKER_FIELD", "OCEAN_OVERHANGS",
+}
+SUBSURFACE_SITES = {
+    "FANTASY_DROWNED_COLONNADES": "ROCKY_SHALLOW_OCEAN",
+    "FANTASY_WRECKED_GALLEYS": "KELP_FOREST",
+    "FANTASY_TIDE_TEMPLES": "CORAL_OCEAN",
+    "FANTASY_WHALE_SKELETONS": "ICEBERG_OCEAN",
+    "FANTASY_PEARL_VAULTS": "SUBTROPICAL_OCEAN",
+    "FANTASY_VENT_FOUNDRIES": "DEEP_OCEAN_VENTS",
+    "FANTASY_ABYSSAL_SPIRES": "BASALT_SMOKER_FIELD",
+    "FANTASY_SUBMERGED_LOCKS": "OCEAN_OVERHANGS",
+    "FANTASY_FOSSIL_GALLERIES": "DRIPSTONE_CAVES",
+    "FANTASY_ROOT_LIBRARIES": "JUNGLE_CAVES",
+    "FANTASY_FROST_THRONES": "ICE_CAVES",
+    "FANTASY_ABANDONED_MINES": "ANCIENT_CAVES",
+    "FANTASY_SILK_PRISONS": "SPIDER_CAVES",
+    "FANTASY_MOSS_CISTERNS": "LUSH_CAVES",
+    "FANTASY_MAGMA_CONDUITS": "LAVA_TUBES"
 }
 SURFACE_SUPPORT_FEATURES = {
     "FANTASY_VILLAGES",
@@ -315,6 +381,17 @@ def main() -> None:
         "FANTASY_COASTAL_BEACONS": {"SHALE_BEACH", "SHRUB_BEACH", "PALM_BEACH"},
         "FANTASY_GRAIN_MARKETS": {"TEMPERATE_GRASSLAND", "FANTASY_WHISPERING_PLAINS", "OAK_SAVANNA"},
     }
+    actual = {}
+    for path in (config / "biomes").rglob("*.yml"):
+        text = path.read_text(encoding="utf-8")
+        for root in SUBSURFACE_SITES:
+            if root not in text:
+                continue
+            profile = yaml.safe_load(text)
+            require(root not in actual and profile["features"]["structures"].count(root) == 1,
+                    f"{root}: repeated or misplaced structure")
+            actual[root] = profile["id"]
+    require(actual == SUBSURFACE_SITES, f"Unexpected subsurface routes {actual}")
     installed_sites = {key: set() for key in regional_sites}
     worldwide_land_biome_count = 0
     for biome_path in sorted((config / "biomes" / "land").rglob("*.yml")):
@@ -614,17 +691,29 @@ def main() -> None:
                 f"{feature_id}: open cave clearance below anchor missing")
 
     checks = []
+    by_id = {}
+    for path in sorted((config / "features" / "fantasy").glob("*.yml")):
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        by_id.setdefault(data.get("id"), []).append((path, data))
     for feature_id, structure_id in EXPECTED.items():
-        # Feature filenames use descriptive suffixes; resolve by declared YAML id.
-        candidates = sorted((config / "features" / "fantasy").glob("*.yml"))
-        matched = []
-        for path in candidates:
-            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-            if data.get("id") == feature_id:
-                matched.append((path, data))
+        matched = by_id.get(feature_id, [])
         require(len(matched) == 1, f"{feature_id}: expected exactly one YAML feature definition")
         path, data = matched[0]
         require(data.get("type") == "FEATURE", f"{feature_id}: type must be FEATURE")
+        if feature_id in SUBSURFACE_SITES:
+            sea = SUBSURFACE_SITES[feature_id] in SEABED_SITES
+            top = EXPECTED_FANTASY_BOUNDS[structure_id][4]
+            span = {"min": "${meta.yml:bottom-y} + 8",
+                    "max": "${meta.yml:ocean-level} - " + str(top + 2 if sea else 12)}
+            footing = {"type": "MATCH_SOLID", "offset": -1}
+            column = [{"type": "MATCH", "block": "minecraft:water", "offset": y}
+                      if sea else {"type": "MATCH_AIR", "offset": y} for y in range(top + 1)]
+            expected = {"type": "AND", "locators": [
+                {"type": "PATTERN", "range": span,
+                 "pattern": {"type": "AND", "patterns": [footing, *column]}},
+                {"type": "ADJACENT_PATTERN", "range": span, "match-all": True, "pattern": footing}
+            ]}
+            require(data.get("locator") == expected, f"{feature_id}: unsafe substrate or clearance")
         if feature_id in SURFACE_SUPPORT_FEATURES:
             locator = data.get("locator", {})
             locators = locator.get("locators", []) if isinstance(locator, dict) else []
@@ -751,6 +840,21 @@ def main() -> None:
         final_block_by_coordinate = {
             coordinate: writes[-1] for coordinate, writes in writes_by_coordinate.items()
         }
+        if feature_id in SUBSURFACE_SITES:
+            if SUBSURFACE_SITES[feature_id] in SEABED_SITES:
+                require("minecraft:air" not in final_block_by_coordinate.values(),
+                        f"{structure_id}: must not drain the surrounding sea")
+            # Every connected component needs at least one base contact.
+            solid = {pos for pos, block in final_block_by_coordinate.items() if block != "minecraft:air"}
+            pending = {pos for pos in solid if pos[1] == 0}
+            seen = set()
+            while pending:
+                x, y, z = pos = pending.pop()
+                seen.add(pos)
+                for neighbor in ((x-1,y,z), (x+1,y,z), (x,y-1,z), (x,y+1,z), (x,y,z-1), (x,y,z+1)):
+                    if neighbor in solid and neighbor not in seen:
+                        pending.add(neighbor)
+            require(len(seen) == len(solid), f"{structure_id}: floating component")
         landmarks = {
             "fantasy_sun_tomb": ((0, 1, -1), "chiseled_sandstone"),
             "fantasy_burial_mound": ((0, 4, 0), "grass_block"),
@@ -1296,9 +1400,9 @@ def main() -> None:
     fantasy_installer_text = fantasy_installer.read_text(encoding="utf-8")
     require("from hashlib import sha256" in fantasy_installer_text
             and "byte-identical installation" in fantasy_installer_text
-            and "len(feature_names) != 36" in fantasy_installer_text
-            and "len(structure_names) != 36" in fantasy_installer_text,
-            "fantasy installer must verify all thirty-six feature and structure assets by SHA-256")
+            and "len(feature_names) != 51" in fantasy_installer_text
+            and "len(structure_names) != 51" in fantasy_installer_text,
+            "fantasy installer must verify all fifty-one feature and structure assets by SHA-256")
     bounds_generator = candidate / "tools" / "generate_bounds_profiles.py"
     require(bounds_generator.is_file(), "Origen bounds generator is missing")
     bounds_generator_text = bounds_generator.read_text(encoding="utf-8")
@@ -1340,7 +1444,7 @@ def main() -> None:
         "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
         "fantasy_lake", "fantasy_ruined_watchtower", "fantasy_underground_crypt",
         "fantasy_underground_hall", "fantasy_underground_catacombs",
-        "fantasy_village", "fantasy_coastal_beacon", "fantasy_grain_market", "fantasy_windmill", "fantasy_amphitheatre", "fantasy_snow_shelter", "fantasy_astral_gate", "fantasy_caravan_camp", "fantasy_aqueduct", "fantasy_sawmill", "fantasy_moon_pavilion", "fantasy_witch_hut", "fantasy_stone_circle", "fantasy_sun_tomb", "fantasy_burial_mound", "fantasy_forge", "fantasy_glasshouse", "fantasy_timber_stockade", "fantasy_smokehouse", "fantasy_hunting_lodge", "fantasy_hay_barn", "fantasy_beached_cutter", "fantasy_salt_pan", "fantasy_water_bridge", "fantasy_charcoal_kiln",
+        "fantasy_village", "fantasy_coastal_beacon", "fantasy_grain_market", "fantasy_windmill", "fantasy_amphitheatre", "fantasy_snow_shelter", "fantasy_astral_gate", "fantasy_caravan_camp", "fantasy_aqueduct", "fantasy_sawmill", "fantasy_moon_pavilion", "fantasy_witch_hut", "fantasy_stone_circle", "fantasy_sun_tomb", "fantasy_burial_mound", "fantasy_forge", "fantasy_glasshouse", "fantasy_timber_stockade", "fantasy_smokehouse", "fantasy_hunting_lodge", "fantasy_hay_barn", "fantasy_beached_cutter", "fantasy_salt_pan", "fantasy_drowned_colonnade", "fantasy_wrecked_galley", "fantasy_tide_temple", "fantasy_whale_skeleton", "fantasy_pearl_vault", "fantasy_vent_foundry", "fantasy_abyssal_spire", "fantasy_submerged_lock", "fantasy_fossil_gallery", "fantasy_root_library", "fantasy_frost_throne", "fantasy_abandoned_mine", "fantasy_silk_prison", "fantasy_moss_cistern", "fantasy_magma_conduit", "fantasy_water_bridge", "fantasy_charcoal_kiln",
     ):
         require(required_root in bounds_generator_text,
                 f"Origen bounds generator static-root gate is missing {required_root}")

@@ -10,6 +10,12 @@ import yaml
 
 
 ROUTES = {
+    "ROCKY_SHALLOW_OCEAN": ("climate", "temperate-shallow-ocean-midlands", "biomes/ocean/temperate/rocky_shallow_ocean.yml",
+        ("OCEAN", "EQ_GLOBAL_OCEAN"), ("UNDERWATER_STONE_SPIKES", "RIVER_BOULDERS", "FANTASY_DROWNED_COLONNADES"), ("SAND_GRAVEL_OCEAN",)),
+    "OCEAN_OVERHANGS": ("climate", "temperate-shallow-ocean-midlands", "biomes/ocean/temperate/ocean_overhangs.yml",
+        ("OCEAN", "EQ_SUBMERGED_OVERHANGS"), ("OCEAN_BOULDERS", "FANTASY_SUBMERGED_LOCKS"), ("SAND_GRAVEL_OCEAN",)),
+    "ERUPTED_VOLCANO": ("climate", "live-volcano", "biomes/spot/volcano/erupted_volcano.yml",
+        ("EQ_VOLCANO", "CARVING_NONE"), ("VOLCANO_LAVA", "MOLTEN_ROCKS", "VOLCANO_SMOKE"), ("LAVA_CRACKS",)),
     "FLOWERING_FOREST": ("climate", "temperate-warm-flat", "biomes/land/temperate/subtropical_humid/forest/flowering_forest.yml",
                    ("BROADLEAF_FOREST",), ("MIXED_FLOWER_COVER", "FANTASY_GLASSHOUSES"), ("GRASS",)),
     "SUNFLOWER_PRAIRIE": ("climate", "boreal-hot-flat", "biomes/land/continental/humid_continental/plain/sunflower_prairie.yml",
@@ -252,6 +258,19 @@ def validate(config: Path) -> None:
         print(f"{biome_id}: route={route_kind}/{bucket} inheritance={len(closure)} feature_refs={len(feature_refs)} PASS")
 
     extrusions = yaml.safe_load((config / "biome-distribution/extrusions/add_cave_biomes.yml").read_text())["extrusions"]
+    spots = yaml.safe_load((config / "biome-distribution/stages/add_spots.yml").read_text())["stages"]
+    if not any(stage.get("from") == "active-volcano" and {"live-volcano": 4} in stage.get("to", [])
+               for stage in spots):
+        raise ValueError("Missing active volcano source")
+    lava = [e for e in extrusions if e["from"] == "LAVA_TUBES"]
+    if ("LAVA_TUBES" not in biome_defs["erupted_volcano"][1]["tags"] or len(lava) != 1
+            or lava[0]["to"] != [{"LAVA_TUBES": 1}]):
+        raise ValueError("Broken volcanic cave extrusion")
+    tube = biome_defs["lava_tubes"][1]
+    if ("LAVA_CRACKS" not in palette_references(tube)
+            or not {"LAVA_TUNNEL", "HORNITOS"}.issubset(tube["features"]["landforms"])
+            or tube["features"]["structures"].count("FANTASY_MAGMA_CONDUITS") != 1):
+        raise ValueError("Volcanic cave palette or structure missing")
     for surface, cave, weights, required in (
         ("ANCIENT_HIGHLANDS", "ANCIENT_CAVES", (3, 1), {"TRIAL_RUIN_REMNANTS", "FOSSILS",
             "SUSPICIOUS_SAND_DEPOSITS", "SUSPICIOUS_GRAVEL_DEPOSITS"}),

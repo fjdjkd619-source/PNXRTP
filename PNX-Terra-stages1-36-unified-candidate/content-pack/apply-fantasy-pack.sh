@@ -80,6 +80,21 @@ FEATURE_FILES=(
   hay_barns.yml
   beached_cutters.yml
   salt_pans.yml
+  drowned_colonnades.yml
+  wrecked_galleys.yml
+  tide_temples.yml
+  whale_skeletons.yml
+  pearl_vaults.yml
+  vent_foundries.yml
+  abyssal_spires.yml
+  submerged_locks.yml
+  fossil_galleries.yml
+  root_libraries.yml
+  frost_thrones.yml
+  abandoned_mines.yml
+  silk_prisons.yml
+  moss_cisterns.yml
+  magma_conduits.yml
   charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
@@ -118,6 +133,21 @@ STRUCTURE_FILES=(
   fantasy_hay_barn.tesf
   fantasy_beached_cutter.tesf
   fantasy_salt_pan.tesf
+  fantasy_drowned_colonnade.tesf
+  fantasy_wrecked_galley.tesf
+  fantasy_tide_temple.tesf
+  fantasy_whale_skeleton.tesf
+  fantasy_pearl_vault.tesf
+  fantasy_vent_foundry.tesf
+  fantasy_abyssal_spire.tesf
+  fantasy_submerged_lock.tesf
+  fantasy_fossil_gallery.tesf
+  fantasy_root_library.tesf
+  fantasy_frost_throne.tesf
+  fantasy_abandoned_mine.tesf
+  fantasy_silk_prison.tesf
+  fantasy_moss_cistern.tesf
+  fantasy_magma_conduit.tesf
   fantasy_charcoal_kiln.tesf
 )
 for file in "${FEATURE_FILES[@]}"; do
@@ -698,10 +728,10 @@ biome_targets = {
 
 feature_names = sorted(p.name for p in (source / "features/fantasy").glob("*.yml"))
 structure_names = sorted(p.name for p in (source / "structures/fantasy").glob("*.tesf"))
-if len(feature_names) != 36:
-    raise SystemExit(f"Expected thirty-six fantasy feature definitions, found {len(feature_names)}")
-if len(structure_names) != 36:
-    raise SystemExit(f"Expected thirty-six fantasy structure scripts, found {len(structure_names)}")
+if len(feature_names) != 51:
+    raise SystemExit(f"Expected fifty-one fantasy feature definitions, found {len(feature_names)}")
+if len(structure_names) != 51:
+    raise SystemExit(f"Expected fifty-one fantasy structure scripts, found {len(structure_names)}")
 pairs = [(source / "features/fantasy" / name, target / "features/fantasy" / name) for name in feature_names]
 pairs += [(source / "structures/fantasy" / name, target / "structures/fantasy" / name) for name in structure_names]
 pairs += [(source / "biomes" / name, target / destination) for name, destination in biome_targets.items()]
@@ -977,6 +1007,38 @@ worldwide_land_structures = [
     "FANTASY_LAKES",
     "FANTASY_WATER_BRIDGES",
 ]
+subsurface_sites = {
+    "FANTASY_DROWNED_COLONNADES": "ROCKY_SHALLOW_OCEAN",
+    "FANTASY_WRECKED_GALLEYS": "KELP_FOREST",
+    "FANTASY_TIDE_TEMPLES": "CORAL_OCEAN",
+    "FANTASY_WHALE_SKELETONS": "ICEBERG_OCEAN",
+    "FANTASY_PEARL_VAULTS": "SUBTROPICAL_OCEAN",
+    "FANTASY_VENT_FOUNDRIES": "DEEP_OCEAN_VENTS",
+    "FANTASY_ABYSSAL_SPIRES": "BASALT_SMOKER_FIELD",
+    "FANTASY_SUBMERGED_LOCKS": "OCEAN_OVERHANGS",
+    "FANTASY_FOSSIL_GALLERIES": "DRIPSTONE_CAVES",
+    "FANTASY_ROOT_LIBRARIES": "JUNGLE_CAVES",
+    "FANTASY_FROST_THRONES": "ICE_CAVES",
+    "FANTASY_ABANDONED_MINES": "ANCIENT_CAVES",
+    "FANTASY_SILK_PRISONS": "SPIDER_CAVES",
+    "FANTASY_MOSS_CISTERNS": "LUSH_CAVES",
+    "FANTASY_MAGMA_CONDUITS": "LAVA_TUBES"
+}
+remaining = set(subsurface_sites)
+for zone in ("ocean", "cave"):
+    for path in sorted((land_root.parent / zone).rglob("*.yml")):
+        match = re.search(r"(?m)^id: ([A-Z0-9_]+)$", path.read_text(encoding="utf-8"))
+        if not match:
+            continue
+        for feature, biome in subsurface_sites.items():
+            if match[1] == biome:
+                if feature not in remaining:
+                    raise SystemExit(f"Duplicate subsurface biome {biome}")
+                add_feature_list(path, "structures", [feature])
+                remaining.remove(feature)
+if remaining:
+    raise SystemExit(f"Missing subsurface routes {sorted(remaining)}")
+
 worldwide_biome_count = 0
 for path in sorted(land_root.rglob("*.yml")):
     text = path.read_text(encoding="utf-8")
