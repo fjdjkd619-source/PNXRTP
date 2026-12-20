@@ -255,13 +255,25 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         // by AnchorSession.tryComplete through refreshDependents, so retry polling must not reread
         // every incomplete anchor from the disk-backed index on each 250 ms retry cycle.
         List<ChunkPos> missing = new ArrayList<>();
-        List<ChunkPos> inFlightSamples = new ArrayList<>(8);
+        List<ChunkPos> inFlightSamples;
+        boolean report;
+        int diagnosticLog;
+        int activeSessions = 0;
         int acceptedRequestsStillInFlight = 0;
         int completedAnchors = 0;
         lock.lock();
         try {
             barrier.retryScheduled = false;
             if (closed || barrier.ready.isDone()) return;
+            // Retry runs every 250 ms or slower. Sample at most once per 30 s after the
+            // initial snapshot, only when requested. Never allocate samples on normal polls.
+            boolean first = barrier.retryPolls++ == 0;
+            boolean trace = TRACE_IN_FLIGHT_ANCHORS && (first || (barrier.retryPolls - 1) % 120 == 0)
+                    && IN_FLIGHT_DIAGNOSTIC_LOGS.get() <= MAX_IN_FLIGHT_DIAGNOSTIC_LOGS;
+            diagnosticLog = trace ? IN_FLIGHT_DIAGNOSTIC_LOGS.incrementAndGet() : 0;
+            boolean sample = trace && diagnosticLog <= MAX_IN_FLIGHT_DIAGNOSTIC_LOGS;
+            report = first || trace;
+            inFlightSamples = sample ? new ArrayList<>(8) : null;
             completedAnchors = barrier.completedCount;
             for (int i = barrier.completedAnchors.nextClearBit(0); i < barrier.envelope.size;
                  i = barrier.completedAnchors.nextClearBit(i + 1)) {
@@ -270,7 +282,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                 // it can reset a live anchor back to GENERATED in the runtime requester, causing
                 // duplicate population and invalidating its active AnchorSession. Retry only
                 // requests that were rejected (queue full) or never accepted.
-                if (sessions.containsKey(anchor)) continue;
+                if (sessions.containsKey(anchor)) { activeSessions++; continue; }
                 if (requestedAnchors.contains(anchor)) {
                     // A requester invocation reserved by another target is not yet visible to
                     // PNX queue inspection. Never reclaim it while that call is still executing.
@@ -295,14 +307,13 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
             }
             activeRequesterCalls += missing.size();
         } finally { lock.unlock(); }
-        if (barrier.firstRetryDiagnostic.compareAndSet(false, true)) {
-            int diagnosticLog = TRACE_IN_FLIGHT_ANCHORS ? IN_FLIGHT_DIAGNOSTIC_LOGS.incrementAndGet() : 0;
+        if (report) {
             String inFlightDetails = diagnosticLog > 0 && diagnosticLog <= MAX_IN_FLIGHT_DIAGNOSTIC_LOGS
                     ? inFlightSamples.stream().map(anchor -> anchor + "{" + requester.describe(anchor) + "}").toList().toString()
                     : "[]";
-            LOGGER.log(System.Logger.Level.INFO, String.format("[PNX-Terra] Cross-chunk barrier pending target=%s expected=%d completed=%d acceptedInFlight=%d retryableMissing=%d firstMissing=%s inFlightSamples=%s",
+            LOGGER.log(System.Logger.Level.INFO, String.format("[PNX-Terra] Cross-chunk barrier pending target=%s expected=%d completed=%d acceptedInFlight=%d retryableMissing=%d activeSessions=%d firstMissing=%s inFlightSamples=%s",
                     barrier.target, barrier.envelope.size, completedAnchors, acceptedRequestsStillInFlight,
-                    missing.size(), missing.stream().limit(12).toList(), inFlightDetails));
+                    missing.size(), activeSessions, missing.stream().limit(12).toList(), inFlightDetails));
             if (diagnosticLog == MAX_IN_FLIGHT_DIAGNOSTIC_LOGS + 1) {
                 LOGGER.log(System.Logger.Level.INFO,
                         "[PNX-Terra] In-flight anchor diagnostic capped at {0} entries", MAX_IN_FLIGHT_DIAGNOSTIC_LOGS);
@@ -421,12 +432,12 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
     }
 
     private static void addInFlightSample(List<ChunkPos> samples, ChunkPos anchor) {
-        if (samples.size() < 8) samples.add(anchor);
+        if (samples != null && samples.size() < 8) samples.add(anchor);
     }
 
     private final class TargetBarrier{
         final ChunkPos target;
-        final java.util.concurrent.atomic.AtomicBoolean firstRetryDiagnostic = new java.util.concurrent.atomic.AtomicBoolean();
+        long retryPolls; // guarded by the scheduler lock
         final AnchorEnvelope envelope;final int maxReachX,maxReachZ;
         final BitSet completedAnchors;
         int completedCount;

@@ -1142,9 +1142,12 @@ public final class PlacementJournal implements AutoCloseable {
         try {
             // Write the existing payload array directly. Allocating one combined frame buffer
             // duplicated up to MAX_FRAME bytes for every concurrent append.
-            while (header.hasRemaining()) channel.write(header);
-            while (body.hasRemaining()) channel.write(body);
-            while (trailer.hasRemaining()) channel.write(trailer);
+            // Gathering writes consume buffers in order, even when a short write ends
+            // inside a buffer. Only a drained trailer permits the durability fence.
+            ByteBuffer[] frame = {header, body, trailer};
+            while (trailer.hasRemaining()) {
+                if (channel.write(frame) == 0) throw new IOException("WAL append made no progress");
+            }
             channel.force(true);
             JournalCommittedDiskUsage.adjustCommitted(path, frameBytes);
         } catch (IOException | RuntimeException | Error failure) {

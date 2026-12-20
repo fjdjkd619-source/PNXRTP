@@ -1,5 +1,7 @@
 # PNXRTP — предварительный пакет восстановления Codex
 
+После a961b1c. В следующий безопасный smoke включить PNX_TERRA_TRACE_GENERATION_DEMAND=true. Начальная и периодические выборки содержат activeSessions, acceptedInFlight, retryableMissing и до 8 описаний GenerationDemand. Сравнить с WAL через InspectSmokeWal. Актуальный локальный adapter.jar в /workspace/accept56 пересобран инкрементально. При ~3.61 GiB свободно не хватает места для повтора с сохранением 3.5 GiB.
+
 После f4a205d. Для остановленного smoke3 без checkpoint запустить JDK 25 из candidate — java validation/InspectSmokeWal.java /workspace/accept56/runtime/*/plugins/*/journal/*.wal 'world|20261220|dimension=0' 0 0 256. Только чтение. Барьер (-1,0) недополучил 820 завершений. Исправление обхода BitSet проверено компонентно, не считать runtime PASS.
 
 Продолжение 1bd7873. Логи smoke3/server.log и runtime/tmp.vCfNmHMJbL/logs/server.log в accept56 сжаты без потерь, проверены cmp. Для чтения zstd -dcq FILE.zst. Новая сборка Adapter выводит прогресс INFO и итог после закрытия, подробности DEBUG. До нового прогона проверить свободное место с учётом роста журнала.
