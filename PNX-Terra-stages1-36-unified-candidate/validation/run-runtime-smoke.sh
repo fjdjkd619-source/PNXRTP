@@ -138,6 +138,21 @@ FEATURE_FILES=(
   fur_traders.yml
   canopy_walks.yml
   spore_gardens.yml
+  gatehouses.yml
+  bandit_dens.yml
+  sundial_plazas.yml
+  olive_presses.yml
+  peat_cuttings.yml
+  apothecary_halls.yml
+  rope_bridges.yml
+  paper_mills.yml
+  winter_arenas.yml
+  ranger_outposts.yml
+  resin_distillerys.yml
+  archery_ranges.yml
+  ancient_rib_vaults.yml
+  fishing_blinds.yml
+  cliff_signals.yml
   charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
@@ -221,6 +236,21 @@ STRUCTURE_FILES=(
   fantasy_fur_trader.tesf
   fantasy_canopy_walk.tesf
   fantasy_spore_garden.tesf
+  fantasy_gatehouse.tesf
+  fantasy_bandit_den.tesf
+  fantasy_sundial_plaza.tesf
+  fantasy_olive_press.tesf
+  fantasy_peat_cutting.tesf
+  fantasy_apothecary_hall.tesf
+  fantasy_rope_bridge.tesf
+  fantasy_paper_mill.tesf
+  fantasy_winter_arena.tesf
+  fantasy_ranger_outpost.tesf
+  fantasy_resin_distillery.tesf
+  fantasy_archery_range.tesf
+  fantasy_ancient_rib_vault.tesf
+  fantasy_fishing_blind.tesf
+  fantasy_cliff_signal.tesf
   fantasy_charcoal_kiln.tesf
 )
 for feature_file in "${FEATURE_FILES[@]}"; do

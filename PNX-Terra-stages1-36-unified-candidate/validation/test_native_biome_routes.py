@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 import yaml
@@ -189,9 +190,40 @@ def resolve_biome(key: str, definitions: dict, active: tuple[str, ...] = ()) -> 
     return closure
 
 
+def check_catalog(config: Path, definitions: dict) -> None:
+    """Reject disconnected or identical ecology profiles, without estimating area from weights."""
+    roadmap = Path(__file__).resolve().parents[2] / "PROJECT_COMPLETION_ROADMAP.md"
+    rows = roadmap.read_text(encoding="utf-8").split("- Сооружения (", 1)[0].splitlines()
+    catalog = [name for row in rows if row.startswith("- ") and ") — " in row
+               for name in re.findall(r"`([A-Z_]+)`", row)]
+    if len(set(catalog)) < 60 or len(set(catalog)) != len(catalog):
+        raise ValueError("R16 biome register incomplete or repeated")
+    targets = set()
+    for path in (config / "biome-distribution").rglob("*.yml"):
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        for group in ("stages", "extrusions"):
+            for stage in data.get(group, []) if isinstance(data, dict) else []:
+                if isinstance(stage, dict):
+                    targets.update(re.findall(r"\b[A-Z][A-Z_]+\b", str(stage.get("to", []))))
+    signatures = {}
+    for key in catalog:
+        chain = [item for _, item in resolve_biome(key, definitions)]
+        if key not in targets or chain[0].get("abstract"):
+            raise ValueError(f"{key}: missing concrete biome or distribution target")
+        parents = frozenset(d["id"] for d in chain if d["id"].startswith(("EQ_", "ENVIRONMENT_")))
+        ecology = frozenset(f for d in chain for f in named_references(d, "features")
+                            if not f.startswith("FANTASY_"))
+        signature = parents, ecology, str(chain[0].get("palette"))
+        if signature in signatures:
+            raise ValueError(f"{key}: same ecological signature as {signatures[signature]}")
+        signatures[signature] = key
+    print(f"R16 static catalog: {len(signatures)} distinct signatures, frequencies unverified")
+
+
 def validate(config: Path) -> None:
     biome_root = config / "biomes"
     biome_defs = load_definitions(biome_root)
+    check_catalog(config, biome_defs)
     feature_defs = load_definitions(config / "features")
     palette_defs = load_definitions(config / "palettes")
     climate = yaml.safe_load(
@@ -202,8 +234,8 @@ def validate(config: Path) -> None:
     # can nominate the same column even when inherited from separate parents.
     shared = {d["id"] for _, d in feature_defs.values()
               if isinstance(d.get("distributor"), dict) and d["distributor"].get("salt") == 48500}
-    if len(shared) != 30:
-        raise ValueError(f"Expected 30 regional sites on shared grid, found {len(shared)}")
+    if len(shared) != 45:
+        raise ValueError(f"Expected 45 regional sites on shared grid, found {len(shared)}")
     for key, (_, biome) in biome_defs.items():
         if biome.get("abstract") or biome.get("type") != "BIOME":
             continue
