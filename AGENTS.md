@@ -1,3 +1,10 @@
+# Codex Instructions
+DO NOT send optional commentary.
+Start working directly when the task is clear.
+Do not provide routine progress updates.
+Do not explain self-evident code.
+Report only blockers, important decisions, test results, and the final outcome.
+
 # AGENTS.md
 
 ## Documentation consolidation branch override (2026-12-18)
