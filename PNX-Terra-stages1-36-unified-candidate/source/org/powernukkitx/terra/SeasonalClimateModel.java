@@ -93,13 +93,34 @@ public final class SeasonalClimateModel {
 
     enum Mist { NONE, VALLEY, GROVE, WHITEOUT }
 
+    private static String region(String biome) {
+        String id = biome.substring(biome.lastIndexOf(':') + 1).toUpperCase(Locale.ROOT);
+        return switch (id) {
+            case "ENCHANTED_GROVE_SUBTROPICAL" -> "ENCHANTED_GROVE";
+            case "CRYSTAL_HIGHLANDS_MEDITERRANEAN" -> "CRYSTAL_HIGHLANDS";
+            default -> id;
+        };
+    }
+
+    static String precipitation(State state, String biome) {
+        if (state.weather() == Weather.CLEAR) return null;
+        if (state.intense() && state.effectiveTemperature() <= 0.05) return "minecraft:snowflake_particle";
+        return switch (region(biome)) {
+            case "ENCHANTED_GROVE" -> "minecraft:spore_blossom_shower_particle";
+            case "FANTASY_WHISPERING_VALLEYS", "FANTASY_WHISPERING_PLAINS" ->
+                    state.season() == Season.SPRING ? "minecraft:cherry_leaves_particle" : null;
+            case "CRYSTAL_HIGHLANDS" -> state.effectiveTemperature() <= 0.15 ? "minecraft:snowflake_particle" : null;
+            default -> null;
+        };
+    }
+
     static Mist mist(State state, String biome, double humidity, long time, long seed, int rx, int rz) {
         if (state.intense() && state.effectiveTemperature() <= 0.05) return Mist.WHITEOUT;
         long clock = Math.floorMod(time, 24000L);
         if (state.weather() == Weather.THUNDER || (clock >= 2400 && clock < 21600)) return Mist.NONE;
         int roll = (int) mix64(seed ^ (long) rx * 0x9E3779B97F4A7C15L
                 ^ (long) rz * 0xC2B2AE3D27D4EB4FL ^ ((time + 2400) / 24000L)) & 15;
-        String id = biome.substring(biome.lastIndexOf(':') + 1).toUpperCase(Locale.ROOT);
+        String id = region(biome);
         if (id.equals("ENCHANTED_GROVE") && roll < 10
                 || id.equals("CRYSTAL_HIGHLANDS") && roll < 5) return Mist.GROVE;
         return humidity >= 0.65 && roll < (state.season() == Season.AUTUMN ? 8 : 4)

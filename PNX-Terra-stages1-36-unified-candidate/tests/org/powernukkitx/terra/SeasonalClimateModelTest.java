@@ -225,6 +225,12 @@ public final class SeasonalClimateModelTest {
         check(SeasonalClimateModel.drought(summer, 1, 0, 31, time, 0, 0), "sustained heat");
         check(!SeasonalClimateModel.drought(summer, 1, 0, 31, 7 * 24000L, 0, 0), "premature drought");
         check(!SeasonalClimateModel.drought(summer, 1, .8, 31, time, 0, 0), "humid drought");
+        check(SeasonalClimateModel.precipitation(summer, "ENCHANTED_GROVE") == null, "clear spores");
+        check("minecraft:spore_blossom_shower_particle".equals(SeasonalClimateModel.precipitation(
+                spring, "terra:ENCHANTED_GROVE_SUBTROPICAL")), "subtropical spores");
+        check("minecraft:cherry_leaves_particle".equals(SeasonalClimateModel.precipitation(
+                spring, "FANTASY_WHISPERING_VALLEYS")), "spring petals");
+        check(SeasonalClimateModel.precipitation(spring, "CRYSTAL_HIGHLANDS") == null, "warm snow");
         int bare = 0, shoots = 0;
         for (int x = -512; x < 512; x++) {
             if (SeasonalClimateModel.meadow(summer, 0, 0, 31, x, 0, true) == 6) bare++;
