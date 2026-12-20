@@ -1734,6 +1734,20 @@ def main() -> None:
                 require(partition_wall_cells.issubset(placed_coordinates),
                         f"fantasy_underground_catacombs: chamber partition at x={doorway_x} is incomplete")
         if structure_id == "fantasy_village":
+            # Walk the final placement with two blocks of clearance and a continuous floor.
+            reached = set()
+            pending = [(0, -30)]
+            while pending:
+                x, z = pending.pop()
+                if (x, z) in reached or final_block_by_coordinate.get((x, 0, z)) in (None, "minecraft:air"):
+                    continue
+                if any(final_block_by_coordinate.get((x, y, z)) not in (None, "minecraft:air") for y in (1, 2)):
+                    continue
+                reached.add((x, z))
+                pending.extend(((x+1,z),(x-1,z),(x,z+1),(x,z-1)))
+            destinations = {(30,0),(-30,0),(0,30),(-12,-11),(12,-11),(0,13)}
+            destinations.update((x,z) for x in (-12,12) for z in (-22,22))
+            require(destinations <= reached, f"village disconnected: {destinations - reached}")
             gravel_cells = {
                 tuple(int(value) for value in match.groups())
                 for match in re.finditer(
