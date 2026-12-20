@@ -10,6 +10,16 @@ import yaml
 
 
 ROUTES = {
+    "WET_SAVANNA": ("climate", "tropical-savanna-wet-flat", "biomes/land/tropical/savanna/plain/wet_savanna.yml",
+                   ("SAVANNA",), ("TALL_GRASS", "FANTASY_RAISED_GRANARIES"), ("GRASS",)),
+    "BLACK_SAND_BEACH": ("climate", "volcano-coast", "biomes/land/maritime/dry/black_sand_beach.yml",
+                   ("EQ_FLAT_BUMPY",), ("FANTASY_BASALT_FURNACES",), ("BLACK_SAND", "BLACKSTONE", "SAND")),
+    "CLOUD_FOREST": ("climate", "tropical-rainforest", "biomes/land/tropical/equatorial/mountain/cloud_forest.yml",
+                   ("EQ_GLOBAL_ERODED_PILLARS",), ("CLOUD_FOREST_TREES", "FANTASY_ORCHID_CLOISTERS"), ("MOSS_TUFF",)),
+    "DIKSAM_PLATEAU": ("climate", "hot-steppe-highlands-white", "biomes/land/dry/warm_semi_arid/mountain/white/diksam_plateau.yml",
+                   ("EQ_ROCKY_BUTTES",), ("BOULDERS_FLAT", "FANTASY_STAR_DOMES"), ("SOCOTRA",)),
+    "SNOWY_MOUNTAINS": ("climate", "boreal-snowy-highlands", "biomes/land/polar/tundra/mountain/snowy_mountains.yml",
+                   ("EQ_LAND",), ("SNOW_LAYERS", "FANTASY_ALPINE_CHAPELS"), ("SNOW",)),
     "ROCKY_SHALLOW_OCEAN": ("climate", "temperate-shallow-ocean-midlands", "biomes/ocean/temperate/rocky_shallow_ocean.yml",
         ("OCEAN", "EQ_GLOBAL_OCEAN"), ("UNDERWATER_STONE_SPIKES", "RIVER_BOULDERS", "FANTASY_DROWNED_COLONNADES"), ("SAND_GRAVEL_OCEAN",)),
     "OCEAN_OVERHANGS": ("climate", "temperate-shallow-ocean-midlands", "biomes/ocean/temperate/ocean_overhangs.yml",

@@ -1,6 +1,6 @@
 {
   "pack_id": "pnx-terra-fantasy-overlay",
-  "version": "0.9.39",
+  "version": "0.9.40",
   "base_pack": "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681",
   "terra_runtime": "6.6.1",
   "features": [
@@ -54,7 +54,22 @@
     "FANTASY_ABANDONED_MINES",
     "FANTASY_SILK_PRISONS",
     "FANTASY_MOSS_CISTERNS",
-    "FANTASY_MAGMA_CONDUITS"
+    "FANTASY_MAGMA_CONDUITS",
+    "FANTASY_ALPINE_CHAPELS",
+    "FANTASY_STAR_DOMES",
+    "FANTASY_QUARRY_CRANES",
+    "FANTASY_MOUNTAIN_VIADUCTS",
+    "FANTASY_BELL_TOWERS",
+    "FANTASY_TERMITE_CATHEDRALS",
+    "FANTASY_RAISED_GRANARIES",
+    "FANTASY_ORCHID_CLOISTERS",
+    "FANTASY_CAMEL_CORRALS",
+    "FANTASY_SANDSTONE_MAZES",
+    "FANTASY_FALCON_ROOSTS",
+    "FANTASY_JOUSTING_FIELDS",
+    "FANTASY_ICE_DOCKS",
+    "FANTASY_NET_LOFTS",
+    "FANTASY_BASALT_FURNACES"
   ],
   "structures": [
     "fantasy_floating_island",
@@ -107,7 +122,22 @@
     "fantasy_abandoned_mine",
     "fantasy_silk_prison",
     "fantasy_moss_cistern",
-    "fantasy_magma_conduit"
+    "fantasy_magma_conduit",
+    "fantasy_alpine_chapel",
+    "fantasy_star_dome",
+    "fantasy_quarry_crane",
+    "fantasy_mountain_viaduct",
+    "fantasy_bell_tower",
+    "fantasy_termite_cathedral",
+    "fantasy_raised_granary",
+    "fantasy_orchid_cloister",
+    "fantasy_camel_corral",
+    "fantasy_sandstone_maze",
+    "fantasy_falcon_roost",
+    "fantasy_jousting_field",
+    "fantasy_ice_dock",
+    "fantasy_net_loft",
+    "fantasy_basalt_furnace"
   ],
   "status": "partial-stage49-content-slice",
   "bounds_policy": "Enable roots only with a static proof or a finite runtime-enforced placement envelope; unknown and unverified roots remain deny-all.",
@@ -128,8 +158,8 @@
     "MESQUITE_RIFTS",
     "BASALT_SMOKER_FIELD"
   ],
-  "structure_scope": "All fifty-one overlay structures have expanded literal TerraScript geometry; nine surface discovery roots are wired across every concrete land biome, while cave-only landmarks remain scoped to underground biome variants. The three underground complexes now have four cardinal 3-wide cave corridors and ADJACENT_PATTERN placement checks requiring natural cave air beside the anchor. Runtime placement and actual cave connection are not yet certified. Seven surface structure roots now require solid support in all four cardinal neighboring columns at the anchor elevation. Bounds catalog generation also now requires complete read and write envelopes for every feature root. The homestead interior now includes four floor-supported lanterns for room lighting. The ruined watchtower ladder has been moved from unsupported central air to the inner west wall, with an explicit east-facing attachment state and continuous access through the upper parapet. The watchtower now has a two-wide, two-block-high east-wall ground entrance with a clear interior route to the ladder; Stage 50 checks the opening, sill and passage. One additional low-frequency charcoal-kiln landmark is restricted to ENCHANTED_GROVE; it uses a finite 14×11×9 write envelope and four-sided solid footing checks. Coastal beacons and covered grain markets are regional surface landmarks. Windmills and amphitheatres are regional surface landmarks. Snow shelters, astral gates, caravan camps and dry aqueducts are regional surface landmarks. Sawmills, moon pavilions, witch huts and stone circles are regional surface landmarks. Regional crafts, funerary sites and coastal works are regional surface landmarks. Eight seabed and seven cave sites use local substrate and clearance checks.",
-  "features_note": "Surface and underground PADDED_GRID placement spacing has been retuned for materially denser discovery: ordinary surface landmarks use 320–640 block active regions with 64–96 block gaps, while ancient-city districts remain deliberately rare at 2048/512; cave landmarks use 192–384 block regions with 64–96 block gaps. Stage 50 validates every exact width/padding pair. These are configuration-level density targets; actual placement rates still require runtime sampling. Floating-island placement ceiling remains Y=280. The village hamlet includes four three-block-wide gravel approach roads extending to 30 blocks from its center. The installer verifies byte-identical copies of all 51 feature definitions, 51 structure scripts and 15 biome files by SHA-256 after migration. Ancient-city districts now include four continuous three-wide gravel approach roads to local coordinate ±32; Stage 50 checks their complete geometry. Catacombs, halls and crypts now have four cardinal carved entry corridors connected to an ADJACENT_PATTERN natural-cave-air locator; Stage 50 verifies every corridor cell and locator clearance. Seven surface structure locators also intersect SURFACE with a four-sided MATCH_SOLID footing guard. The homestead's main room now has four standing lanterns supported by the cobblestone floor; Stage 50 checks all four final block writes and their cobblestone floor supports. The ruined watchtower now uses an 18-rung east-facing ladder attached to its inner west wall, replacing the former unsupported central ladder columns; Stage 50 checks each rung and its backing block. The watchtower's east wall now has a two-wide, two-block-high ground entrance, preserving the stone sill and clear route to the wall-mounted ladder; Stage 50 checks all four opening cells. A single low-frequency charcoal-burner kiln is scoped only to ENCHANTED_GROVE; its masonry dome, chimney, timber feedstock and coal yard add a distinct rural craft landmark without global structure spam. Runtime terrain fit and Bedrock appearance remain unverified.",
+  "structure_scope": "All sixty-six overlay structures have expanded literal TerraScript geometry; nine surface discovery roots are wired across every concrete land biome, while cave-only landmarks remain scoped to underground biome variants. The three underground complexes now have four cardinal 3-wide cave corridors and ADJACENT_PATTERN placement checks requiring natural cave air beside the anchor. Runtime placement and actual cave connection are not yet certified. Seven surface structure roots now require solid support in all four cardinal neighboring columns at the anchor elevation. Bounds catalog generation also now requires complete read and write envelopes for every feature root. The homestead interior now includes four floor-supported lanterns for room lighting. The ruined watchtower ladder has been moved from unsupported central air to the inner west wall, with an explicit east-facing attachment state and continuous access through the upper parapet. The watchtower now has a two-wide, two-block-high east-wall ground entrance with a clear interior route to the ladder; Stage 50 checks the opening, sill and passage. One additional low-frequency charcoal-kiln landmark is restricted to ENCHANTED_GROVE; it uses a finite 14×11×9 write envelope and four-sided solid footing checks. Coastal beacons and covered grain markets are regional surface landmarks. Windmills and amphitheatres are regional surface landmarks. Snow shelters, astral gates, caravan camps and dry aqueducts are regional surface landmarks. Sawmills, moon pavilions, witch huts and stone circles are regional surface landmarks. Regional crafts, funerary sites and coastal works are regional surface landmarks. Eight seabed and seven cave sites use local substrate and clearance checks. Highland, savanna, desert and shore sites are regional surface landmarks.",
+  "features_note": "Surface and underground PADDED_GRID placement spacing has been retuned for materially denser discovery: ordinary surface landmarks use 320–640 block active regions with 64–96 block gaps, while ancient-city districts remain deliberately rare at 2048/512; cave landmarks use 192–384 block regions with 64–96 block gaps. Stage 50 validates every exact width/padding pair. These are configuration-level density targets; actual placement rates still require runtime sampling. Floating-island placement ceiling remains Y=280. The village hamlet includes four three-block-wide gravel approach roads extending to 30 blocks from its center. The installer verifies byte-identical copies of all 66 feature definitions, 66 structure scripts and 15 biome files by SHA-256 after migration. Ancient-city districts now include four continuous three-wide gravel approach roads to local coordinate ±32; Stage 50 checks their complete geometry. Catacombs, halls and crypts now have four cardinal carved entry corridors connected to an ADJACENT_PATTERN natural-cave-air locator; Stage 50 verifies every corridor cell and locator clearance. Seven surface structure locators also intersect SURFACE with a four-sided MATCH_SOLID footing guard. The homestead's main room now has four standing lanterns supported by the cobblestone floor; Stage 50 checks all four final block writes and their cobblestone floor supports. The ruined watchtower now uses an 18-rung east-facing ladder attached to its inner west wall, replacing the former unsupported central ladder columns; Stage 50 checks each rung and its backing block. The watchtower's east wall now has a two-wide, two-block-high ground entrance, preserving the stone sill and clear route to the wall-mounted ladder; Stage 50 checks all four opening cells. A single low-frequency charcoal-burner kiln is scoped only to ENCHANTED_GROVE; its masonry dome, chimney, timber feedstock and coal yard add a distinct rural craft landmark without global structure spam. Runtime terrain fit and Bedrock appearance remain unverified.",
   "continental_model": {
     "continental_scale": 2,
     "continental_offset": 0,
