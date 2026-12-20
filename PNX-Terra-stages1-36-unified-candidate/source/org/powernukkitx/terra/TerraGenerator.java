@@ -284,6 +284,19 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     }
 
     private void logContinentalSample(long seed) {
+        // Opt-in diagnostics on the existing one-shot worker. No Level/chunk lookups.
+        if (Boolean.getBoolean("pnx.terra.r16Grid") && dimensionData.getDimensionId() == Level.DIMENSION_OVERWORLD) {
+            for (int height : new int[]{-32, 16, 64}) {
+                for (int row = 0; row < 64; row++) {
+                    if (Thread.currentThread().isInterrupted()) return;
+                    var ids = new java.util.StringJoiner(",");
+                    for (int col = 0; col < 64; col++) {
+                        ids.add(biomeProvider.getBiome((row - 32) * 509, height, (col - 32) * 509, seed).getID());
+                    }
+                    log.info("[PNX-Terra] R16GRID1 seed={} y={} gx={} ids={}", seed, height, row, ids);
+                }
+            }
+        }
         final int gridSize = 16;
         final int spacing = 2048;
         final int origin = -(gridSize / 2) * spacing;

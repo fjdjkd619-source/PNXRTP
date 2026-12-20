@@ -484,11 +484,59 @@ def validate(config: Path) -> None:
     print("LUSH_CAVE_WATER_POOLS + cave flora + inherited glow-lichen + bee nest/honey sequence: moss-grotto integration PASS")
 
 
+def survey(logs, rare_limit):
+    """Check complete grids, rejecting mixed reruns and incomplete samples."""
+    from collections import Counter
+    import json
+    if not 0 < rare_limit < 1:
+        raise ValueError("choose an explicit rare area fraction between zero and one")
+    roadmap = (Path(__file__).resolve().parents[2] / "PROJECT_COMPLETION_ROADMAP.md").read_text()
+    groups = [re.findall(r"`([A-Z0-9_]+)`", line) for line in roadmap.splitlines()
+              if line.startswith(("- Наземные зоны (", "- Рельеф Fantasy (", "- Побережья и океан (", "- Подземные зоны ("))]
+    catalog = set().union(*groups)
+    if len(catalog) != 60 or len(groups) != 4:
+        raise ValueError("R16 catalog mismatch")
+    caves = set(groups[-1])
+    rows = {}
+    for path in logs:
+        with path.open(errors="replace") as stream:
+            for line in stream:
+                match = re.search(r"R16GRID1 seed=(-?\d+) y=(-?\d+) gx=(\d+) ids=([\w:,.-]+)", line)
+                if not match:
+                    continue
+                key = tuple(map(int, match.groups()[:3]))
+                cells = tuple(item.split(":")[-1].upper() for item in match[4].split(","))
+                if len(cells) != 64 or not all(cells) or rows.setdefault(key, cells) != cells:
+                    raise ValueError(f"malformed or nondeterministic row {key}")
+    seeds = sorted({key[0] for key in rows})
+    if len(seeds) < 3 or set(rows) != {(s,y,x) for s in seeds for y in (-32,16,64) for x in range(64)}:
+        raise ValueError("need complete grids from at least three distinct seeds")
+    counts = {(s,y): Counter(b for x in range(64) for b in rows[s,y,x]) for s in seeds for y in (-32,16,64)}
+    result = {}
+    for name in sorted(catalog):
+        levels = (-32,16) if name in caves else (64,)
+        hits = [sum(counts[s,y][name] for y in levels) for s in seeds]
+        share = sum(hits) / (4096 * len(seeds) * len(levels))
+        group = "absent" if not sum(hits) else "rare" if share < rare_limit else "regular" if min(hits) else "inconsistent"
+        witness = next(((s, (x-32)*509, y, (cells.index(name)-32)*509)
+                        for (s,y,x),cells in sorted(rows.items()) if y in levels and name in cells), None)
+        result[name] = dict(hits=hits, fraction=share, group=group, seed_xyz=witness)
+    totals = Counter(row["group"] for row in result.values())
+    print(json.dumps(dict(scope="provider only", seeds=seeds, rare_limit=rare_limit, totals=totals, biomes=result)))
+    return int(totals["regular"] < 30 or totals["rare"] < 30)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config-pack", required=True, type=Path)
+    parser.add_argument("--survey", nargs="+", type=Path)
+    parser.add_argument("--rare-limit", type=float)
     args = parser.parse_args()
+    if args.survey and args.rare_limit is None:
+        parser.error("--survey requires --rare-limit")
     validate(args.config_pack)
+    if args.survey:
+        return survey(args.survey, args.rare_limit)
     print(f"NATIVE_BIOME_ROUTE_VALIDATION=PASS profiles={len(ROUTES)}")
     return 0
 
