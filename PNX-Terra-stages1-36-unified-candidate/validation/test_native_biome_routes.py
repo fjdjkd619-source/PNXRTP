@@ -234,8 +234,8 @@ def validate(config: Path) -> None:
     # can nominate the same column even when inherited from separate parents.
     shared = {d["id"] for _, d in feature_defs.values()
               if isinstance(d.get("distributor"), dict) and d["distributor"].get("salt") == 48500}
-    if len(shared) != 45:
-        raise ValueError(f"Expected 45 regional sites on shared grid, found {len(shared)}")
+    if len(shared) != 63:
+        raise ValueError(f"Expected 63 regional sites on shared grid, found {len(shared)}")
     for key, (_, biome) in biome_defs.items():
         if biome.get("abstract") or biome.get("type") != "BIOME":
             continue

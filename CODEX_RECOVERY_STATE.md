@@ -1,6 +1,8 @@
 # PNXRTP — предварительный пакет восстановления Codex
 
-## Точка входа · Fantasy 0.9.42
+## Точка входа · Fantasy 0.9.43
+
+0.9.43 — 18 объектов на общей сетке (63 маршрута). Проверены связность с основанием, проход снежного лабиринта и индивидуальные блоки. Добавлены балки под кровлю зала клятв. R16 inputs, повторная установка, config-only и Stage50 Python PASS. 336 профилей (223 статических, 113 с runtime guard). Проверить пригодность склонов, проходимость и пересечения в мире. Разделение 30+30 не подтверждено.
 
 После 4e86613 исправлен резервный климат COLD_STEPPE, MESQUITE_RIFTS, DIKSAM_PLATEAU и DRY_WOODLANDS по родителям ConfigPack. Климат зарегистрированного биома Bedrock сохраняет приоритет. JDK 25 SeasonalClimateModelTest (включая 2048 сравнений состояний) и проверка подключения прошли. Проверить переходы на границах регионов и сохранение льда на сервере.
 
@@ -30,7 +32,7 @@
 | Категория | В именном реестре | До минимума | Подтверждено в готовых чанках |
 |---|---:|---:|---:|
 | Самостоятельные биомы | 60/60 | 0 по числу | 0 |
-| Уникальные структуры | 96/150 | 54 | 0 |
+| Уникальные структуры | 114/150 | 36 | 0 |
 
 Это нижняя граница интеграции по реестру. Нули означают отсутствие зачётных свидетельств по объектам этого списка. Предыдущие старты сервера, попытки генерации и выборки провайдера сохраняют диагностическую ценность. Требуются минимум 30 постоянных и 30 редких биомов. Распределение по этим группам ещё нужно измерить. Именной список хранить в одном месте, в начале дорожной карты. Не складывать с ним число файлов, профилей bounds, цветов, вариаций, декора или повторных маршрутов.
 
@@ -91,7 +93,7 @@ python3 validation/audit-terra-pack.py --root "$pack" \
   --output "$out/inventory.json"
 python3 tools/generate_bounds_profiles.py --inventory "$out/inventory.json" \
   --source-root "$pack" --output "$out/OrigenBoundsCatalog.java" \
-  --minimum-roots 318 > "$out/summary.json"
+  --minimum-roots 336 > "$out/summary.json"
 cmp "$out/OrigenBoundsCatalog.java" source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java
 python3 validation/stage50_acceptance.py --candidate . --terra-config "$pack" \
   --inventory "$out/inventory.json" --bounds-catalog "$out/OrigenBoundsCatalog.java" \

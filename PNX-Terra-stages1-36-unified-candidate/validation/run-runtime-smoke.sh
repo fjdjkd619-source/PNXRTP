@@ -153,6 +153,24 @@ FEATURE_FILES=(
   ancient_rib_vaults.yml
   fishing_blinds.yml
   cliff_signals.yml
+  wind_harps.yml
+  tar_extractors.yml
+  avalanche_shelters.yml
+  hunting_pits.yml
+  dragon_roosts.yml
+  mirage_pools.yml
+  toll_barriers.yml
+  charcoal_depots.yml
+  cliff_dwellings.yml
+  fairy_rings.yml
+  prism_engines.yml
+  oath_halls.yml
+  snow_labyrinths.yml
+  tidal_traps.yml
+  reed_weavers.yml
+  mangrove_boardwalks.yml
+  wreckers_coves.yml
+  sea_organs.yml
   charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
@@ -251,6 +269,24 @@ STRUCTURE_FILES=(
   fantasy_ancient_rib_vault.tesf
   fantasy_fishing_blind.tesf
   fantasy_cliff_signal.tesf
+  fantasy_wind_harp.tesf
+  fantasy_tar_extractor.tesf
+  fantasy_avalanche_shelter.tesf
+  fantasy_hunting_pit.tesf
+  fantasy_dragon_roost.tesf
+  fantasy_mirage_pool.tesf
+  fantasy_toll_barrier.tesf
+  fantasy_charcoal_depot.tesf
+  fantasy_cliff_dwelling.tesf
+  fantasy_fairy_ring.tesf
+  fantasy_prism_engine.tesf
+  fantasy_oath_hall.tesf
+  fantasy_snow_labyrinth.tesf
+  fantasy_tidal_trap.tesf
+  fantasy_reed_weaver.tesf
+  fantasy_mangrove_boardwalk.tesf
+  fantasy_wreckers_cove.tesf
+  fantasy_sea_organ.tesf
   fantasy_charcoal_kiln.tesf
 )
 for feature_file in "${FEATURE_FILES[@]}"; do

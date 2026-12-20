@@ -105,6 +105,24 @@ EXPECTED = {
     "FANTASY_ANCIENT_RIB_VAULTS": "fantasy_ancient_rib_vault",
     "FANTASY_FISHING_BLINDS": "fantasy_fishing_blind",
     "FANTASY_CLIFF_SIGNALS": "fantasy_cliff_signal",
+    "FANTASY_WIND_HARPS": "fantasy_wind_harp",
+    "FANTASY_TAR_EXTRACTORS": "fantasy_tar_extractor",
+    "FANTASY_AVALANCHE_SHELTERS": "fantasy_avalanche_shelter",
+    "FANTASY_HUNTING_PITS": "fantasy_hunting_pit",
+    "FANTASY_DRAGON_ROOSTS": "fantasy_dragon_roost",
+    "FANTASY_MIRAGE_POOLS": "fantasy_mirage_pool",
+    "FANTASY_TOLL_BARRIERS": "fantasy_toll_barrier",
+    "FANTASY_CHARCOAL_DEPOTS": "fantasy_charcoal_depot",
+    "FANTASY_CLIFF_DWELLINGS": "fantasy_cliff_dwelling",
+    "FANTASY_FAIRY_RINGS": "fantasy_fairy_ring",
+    "FANTASY_PRISM_ENGINES": "fantasy_prism_engine",
+    "FANTASY_OATH_HALLS": "fantasy_oath_hall",
+    "FANTASY_SNOW_LABYRINTHS": "fantasy_snow_labyrinth",
+    "FANTASY_TIDAL_TRAPS": "fantasy_tidal_trap",
+    "FANTASY_REED_WEAVERS": "fantasy_reed_weaver",
+    "FANTASY_MANGROVE_BOARDWALKS": "fantasy_mangrove_boardwalk",
+    "FANTASY_WRECKERS_COVES": "fantasy_wreckers_cove",
+    "FANTASY_SEA_ORGANS": "fantasy_sea_organ",
     "FANTASY_CHARCOAL_KILNS": "fantasy_charcoal_kiln",
 }
 EXPECTED_BIOMES = {
@@ -211,6 +229,24 @@ EXPECTED_FANTASY_BOUNDS = {
     "fantasy_ancient_rib_vault": (-5, 0, -3, 5, 5, 3),
     "fantasy_fishing_blind": (-4, 0, -2, 2, 6, 2),
     "fantasy_cliff_signal": (-3, 0, -2, 3, 7, 2),
+    "fantasy_wind_harp": (-4, 0, -1, 4, 8, 1),
+    "fantasy_tar_extractor": (-4, 0, -3, 4, 6, 3),
+    "fantasy_avalanche_shelter": (-3, 0, -5, 2, 6, 5),
+    "fantasy_hunting_pit": (-4, 0, -3, 4, 2, 3),
+    "fantasy_dragon_roost": (-4, 0, -4, 4, 3, 4),
+    "fantasy_mirage_pool": (-5, 0, -3, 5, 5, 3),
+    "fantasy_toll_barrier": (-6, 0, -2, 6, 6, 2),
+    "fantasy_charcoal_depot": (-5, 0, -3, 5, 6, 3),
+    "fantasy_cliff_dwelling": (-6, 0, -3, 6, 6, 3),
+    "fantasy_fairy_ring": (-5, 0, -5, 5, 4, 5),
+    "fantasy_prism_engine": (-4, 0, -4, 4, 9, 4),
+    "fantasy_oath_hall": (-4, 0, -6, 4, 8, 6),
+    "fantasy_snow_labyrinth": (-5, 0, -5, 5, 2, 5),
+    "fantasy_tidal_trap": (-4, 0, -3, 4, 2, 3),
+    "fantasy_reed_weaver": (-4, 0, -2, 4, 5, 2),
+    "fantasy_mangrove_boardwalk": (-7, 0, -4, 7, 5, 3),
+    "fantasy_wreckers_cove": (-4, 0, -3, 4, 5, 3),
+    "fantasy_sea_organ": (-5, 0, -2, 5, 8, 2),
     "fantasy_charcoal_kiln": (-7, 0, -5, 6, 8, 5),
     "fantasy_crystal_cluster": (-7, -7, -7, 7, 7, 7),
     "fantasy_floating_island": (-17, -23, -17, 17, 9, 17),
@@ -316,6 +352,24 @@ EXPECTED_DISTRIBUTOR_LAYOUTS = {
     "FANTASY_ANCIENT_RIB_VAULTS": (1088, 128),
     "FANTASY_FISHING_BLINDS": (1088, 128),
     "FANTASY_CLIFF_SIGNALS": (1088, 128),
+    "FANTASY_WIND_HARPS": (1088, 128),
+    "FANTASY_TAR_EXTRACTORS": (1088, 128),
+    "FANTASY_AVALANCHE_SHELTERS": (1088, 128),
+    "FANTASY_HUNTING_PITS": (1088, 128),
+    "FANTASY_DRAGON_ROOSTS": (1088, 128),
+    "FANTASY_MIRAGE_POOLS": (1088, 128),
+    "FANTASY_TOLL_BARRIERS": (1088, 128),
+    "FANTASY_CHARCOAL_DEPOTS": (1088, 128),
+    "FANTASY_CLIFF_DWELLINGS": (1088, 128),
+    "FANTASY_FAIRY_RINGS": (1088, 128),
+    "FANTASY_PRISM_ENGINES": (1088, 128),
+    "FANTASY_OATH_HALLS": (1088, 128),
+    "FANTASY_SNOW_LABYRINTHS": (1088, 128),
+    "FANTASY_TIDAL_TRAPS": (1088, 128),
+    "FANTASY_REED_WEAVERS": (1088, 128),
+    "FANTASY_MANGROVE_BOARDWALKS": (1088, 128),
+    "FANTASY_WRECKERS_COVES": (1088, 128),
+    "FANTASY_SEA_ORGANS": (1088, 128),
     "FANTASY_CHARCOAL_KILNS": (768, 192),
     "FANTASY_CRYSTAL_CLUSTERS": (48, 20),
     "FANTASY_FLOATING_ISLANDS": (512, 64),
@@ -429,6 +483,24 @@ SURFACE_SUPPORT_FEATURES = {
     "FANTASY_ANCIENT_RIB_VAULTS",
     "FANTASY_FISHING_BLINDS",
     "FANTASY_CLIFF_SIGNALS",
+    "FANTASY_WIND_HARPS",
+    "FANTASY_TAR_EXTRACTORS",
+    "FANTASY_AVALANCHE_SHELTERS",
+    "FANTASY_HUNTING_PITS",
+    "FANTASY_DRAGON_ROOSTS",
+    "FANTASY_MIRAGE_POOLS",
+    "FANTASY_TOLL_BARRIERS",
+    "FANTASY_CHARCOAL_DEPOTS",
+    "FANTASY_CLIFF_DWELLINGS",
+    "FANTASY_FAIRY_RINGS",
+    "FANTASY_PRISM_ENGINES",
+    "FANTASY_OATH_HALLS",
+    "FANTASY_SNOW_LABYRINTHS",
+    "FANTASY_TIDAL_TRAPS",
+    "FANTASY_REED_WEAVERS",
+    "FANTASY_MANGROVE_BOARDWALKS",
+    "FANTASY_WRECKERS_COVES",
+    "FANTASY_SEA_ORGANS",
     "FANTASY_CHARCOAL_KILNS",
 }
 
@@ -603,6 +675,24 @@ def main() -> None:
         "FANTASY_ANCIENT_RIB_VAULTS": {"BOREAL_SHRUBLAND"},
         "FANTASY_FISHING_BLINDS": {"FROZEN_MARSH"},
         "FANTASY_CLIFF_SIGNALS": {"ROCKY_ARCHIPELAGO"},
+        "FANTASY_WIND_HARPS": {"ARID_SPIKES"},
+        "FANTASY_TAR_EXTRACTORS": {"TAR_PITS"},
+        "FANTASY_AVALANCHE_SHELTERS": {"SNOWY_BADLANDS"},
+        "FANTASY_HUNTING_PITS": {"DRY_FIR_FIELDS"},
+        "FANTASY_DRAGON_ROOSTS": {"FIRMIHIN_FOREST"},
+        "FANTASY_MIRAGE_POOLS": {"PEARLESCENT_DESERT"},
+        "FANTASY_TOLL_BARRIERS": {"TEMPERATE_OVERPASS"},
+        "FANTASY_CHARCOAL_DEPOTS": {"DENSELY_WOODED_HIGHLANDS"},
+        "FANTASY_CLIFF_DWELLINGS": {"FANTASY_CANYONLANDS"},
+        "FANTASY_FAIRY_RINGS": {"ENCHANTED_GROVE"},
+        "FANTASY_PRISM_ENGINES": {"CRYSTAL_HIGHLANDS"},
+        "FANTASY_OATH_HALLS": {"ANCIENT_HIGHLANDS"},
+        "FANTASY_SNOW_LABYRINTHS": {"SNOWY_BIRCH_FOREST"},
+        "FANTASY_TIDAL_TRAPS": {"MUDDY_COASTS"},
+        "FANTASY_REED_WEAVERS": {"MARSH"},
+        "FANTASY_MANGROVE_BOARDWALKS": {"MANGROVE_SWAMP"},
+        "FANTASY_WRECKERS_COVES": {"ROCKY_SEA_CAVES"},
+        "FANTASY_SEA_ORGANS": {"TEMPERATE_SEA_ARCHES"},
         "FANTASY_COASTAL_BEACONS": {"SHALE_BEACH", "SHRUB_BEACH", "PALM_BEACH"},
         "FANTASY_GRAIN_MARKETS": {"TEMPERATE_GRASSLAND", "FANTASY_WHISPERING_PLAINS", "OAK_SAVANNA"},
     }
@@ -1072,6 +1162,14 @@ def main() -> None:
             if SUBSURFACE_SITES[feature_id] in SEABED_SITES:
                 require("minecraft:air" not in final_block_by_coordinate.values(),
                         f"{structure_id}: must not drain the surrounding sea")
+        if feature_id in SUBSURFACE_SITES or feature_id in {
+            "FANTASY_WIND_HARPS", "FANTASY_TAR_EXTRACTORS", "FANTASY_AVALANCHE_SHELTERS",
+            "FANTASY_HUNTING_PITS", "FANTASY_DRAGON_ROOSTS", "FANTASY_MIRAGE_POOLS",
+            "FANTASY_TOLL_BARRIERS", "FANTASY_CHARCOAL_DEPOTS", "FANTASY_CLIFF_DWELLINGS",
+            "FANTASY_FAIRY_RINGS", "FANTASY_PRISM_ENGINES", "FANTASY_OATH_HALLS",
+            "FANTASY_SNOW_LABYRINTHS", "FANTASY_TIDAL_TRAPS", "FANTASY_REED_WEAVERS",
+            "FANTASY_MANGROVE_BOARDWALKS", "FANTASY_WRECKERS_COVES", "FANTASY_SEA_ORGANS",
+        }:
             # Every connected component needs at least one base contact.
             solid = {pos for pos, block in final_block_by_coordinate.items() if block != "minecraft:air"}
             pending = {pos for pos in solid if pos[1] == 0}
@@ -1083,9 +1181,10 @@ def main() -> None:
                     if neighbor in solid and neighbor not in seen:
                         pending.add(neighbor)
             require(len(seen) == len(solid), f"{structure_id}: floating component")
-        if structure_id == "fantasy_sandstone_maze":
+        if structure_id in {"fantasy_sandstone_maze", "fantasy_snow_labyrinth"}:
             # Check two-block headroom along a connected west-east route.
-            frontier = {(-5, -3)}
+            snow = structure_id == "fantasy_snow_labyrinth"
+            frontier = {(0, 5) if snow else (-5, -3)}
             reached = set()
             while frontier:
                 x, z = frontier.pop()
@@ -1094,7 +1193,7 @@ def main() -> None:
                     continue
                 reached.add((x, z))
                 frontier.update(((x+1,z), (x-1,z), (x,z+1), (x,z-1)))
-            require((5, 3) in reached, "Maze exit unreachable")
+            require(((0, 0) if snow else (5, 3)) in reached, f"{structure_id}: goal unreachable")
         if structure_id == "fantasy_canopy_walk":
             for x in range(-7, 8):
                 deck = min(6, 7 - abs(x))
@@ -1109,6 +1208,24 @@ def main() -> None:
             require(all(final_block_by_coordinate.get((0, 6-z, z)) == "minecraft:chiseled_stone_bricks"
                         for z in range(2, 7)), "Broken ziggurat stair")
         landmarks = {
+            "fantasy_wind_harp": ((0, 5, 0), "iron_bars"),
+            "fantasy_tar_extractor": ((0, 5, 0), "iron_bars"),
+            "fantasy_avalanche_shelter": ((0, 6, 0), "snow_block"),
+            "fantasy_hunting_pit": ((0, 1, 0), "hay_block"),
+            "fantasy_dragon_roost": ((0, 3, -1), "obsidian"),
+            "fantasy_mirage_pool": ((0, 0, 0), "light_blue_stained_glass"),
+            "fantasy_toll_barrier": ((0, 2, 0), "white_wool"),
+            "fantasy_charcoal_depot": ((1, 3, 0), "black_wool"),
+            "fantasy_cliff_dwelling": ((0, 2, 1), "air"),
+            "fantasy_fairy_ring": ((0, 3, 0), "glowstone"),
+            "fantasy_prism_engine": ((0, 5, 0), "glowstone"),
+            "fantasy_oath_hall": ((0, 2, -5), "quartz_block"),
+            "fantasy_snow_labyrinth": ((0, 0, 0), "sea_lantern"),
+            "fantasy_tidal_trap": ((-3, 1, 0), "cobweb"),
+            "fantasy_reed_weaver": ((0, 4, -1), "green_wool"),
+            "fantasy_mangrove_boardwalk": ((0, 2, 0), "oak_planks"),
+            "fantasy_wreckers_cove": ((2, 2, 1), "crafting_table"),
+            "fantasy_sea_organ": ((5, 8, 0), "sea_lantern"),
             "fantasy_gatehouse": ((0, 4, 0), "oak_log[axis=x]"),
             "fantasy_bandit_den": ((-2, 5, 0), "air"),
             "fantasy_sundial_plaza": ((0, 5, 0), "obsidian"),
@@ -1699,9 +1816,9 @@ def main() -> None:
     fantasy_installer_text = fantasy_installer.read_text(encoding="utf-8")
     require("from hashlib import sha256" in fantasy_installer_text
             and "byte-identical installation" in fantasy_installer_text
-            and "len(feature_names) != 96" in fantasy_installer_text
-            and "len(structure_names) != 96" in fantasy_installer_text,
-            "fantasy installer must verify all ninety-six feature and structure assets by SHA-256")
+            and "len(feature_names) != 114" in fantasy_installer_text
+            and "len(structure_names) != 114" in fantasy_installer_text,
+            "fantasy installer must verify all one hundred ninety-six feature and structure assets by SHA-256")
     bounds_generator = candidate / "tools" / "generate_bounds_profiles.py"
     require(bounds_generator.is_file(), "Origen bounds generator is missing")
     bounds_generator_text = bounds_generator.read_text(encoding="utf-8")
@@ -1743,7 +1860,7 @@ def main() -> None:
         "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
         "fantasy_lake", "fantasy_ruined_watchtower", "fantasy_underground_crypt",
         "fantasy_underground_hall", "fantasy_underground_catacombs",
-        "fantasy_village", "fantasy_coastal_beacon", "fantasy_grain_market", "fantasy_windmill", "fantasy_amphitheatre", "fantasy_snow_shelter", "fantasy_astral_gate", "fantasy_caravan_camp", "fantasy_aqueduct", "fantasy_sawmill", "fantasy_moon_pavilion", "fantasy_witch_hut", "fantasy_stone_circle", "fantasy_sun_tomb", "fantasy_burial_mound", "fantasy_forge", "fantasy_glasshouse", "fantasy_timber_stockade", "fantasy_smokehouse", "fantasy_hunting_lodge", "fantasy_hay_barn", "fantasy_beached_cutter", "fantasy_salt_pan", "fantasy_drowned_colonnade", "fantasy_wrecked_galley", "fantasy_tide_temple", "fantasy_whale_skeleton", "fantasy_pearl_vault", "fantasy_vent_foundry", "fantasy_abyssal_spire", "fantasy_submerged_lock", "fantasy_fossil_gallery", "fantasy_root_library", "fantasy_frost_throne", "fantasy_abandoned_mine", "fantasy_silk_prison", "fantasy_moss_cistern", "fantasy_magma_conduit", "fantasy_alpine_chapel", "fantasy_star_dome", "fantasy_quarry_crane", "fantasy_mountain_viaduct", "fantasy_bell_tower", "fantasy_termite_cathedral", "fantasy_raised_granary", "fantasy_orchid_cloister", "fantasy_camel_corral", "fantasy_sandstone_maze", "fantasy_falcon_roost", "fantasy_jousting_field", "fantasy_ice_dock", "fantasy_net_loft", "fantasy_basalt_furnace", "fantasy_stepped_ziggurat", "fantasy_river_weir", "fantasy_bamboo_dojo", "fantasy_hanging_garden", "fantasy_rain_court", "fantasy_potter_workshop", "fantasy_glacier_rift", "fantasy_caravan_sled", "fantasy_salt_blossom_field", "fantasy_canyon_station", "fantasy_sand_oracle", "fantasy_woodland_school", "fantasy_fur_trader", "fantasy_canopy_walk", "fantasy_spore_garden", "fantasy_gatehouse", "fantasy_bandit_den", "fantasy_sundial_plaza", "fantasy_olive_press", "fantasy_peat_cutting", "fantasy_apothecary_hall", "fantasy_rope_bridge", "fantasy_paper_mill", "fantasy_winter_arena", "fantasy_ranger_outpost", "fantasy_resin_distillery", "fantasy_archery_range", "fantasy_ancient_rib_vault", "fantasy_fishing_blind", "fantasy_cliff_signal", "fantasy_water_bridge", "fantasy_charcoal_kiln",
+        "fantasy_village", "fantasy_coastal_beacon", "fantasy_grain_market", "fantasy_windmill", "fantasy_amphitheatre", "fantasy_snow_shelter", "fantasy_astral_gate", "fantasy_caravan_camp", "fantasy_aqueduct", "fantasy_sawmill", "fantasy_moon_pavilion", "fantasy_witch_hut", "fantasy_stone_circle", "fantasy_sun_tomb", "fantasy_burial_mound", "fantasy_forge", "fantasy_glasshouse", "fantasy_timber_stockade", "fantasy_smokehouse", "fantasy_hunting_lodge", "fantasy_hay_barn", "fantasy_beached_cutter", "fantasy_salt_pan", "fantasy_drowned_colonnade", "fantasy_wrecked_galley", "fantasy_tide_temple", "fantasy_whale_skeleton", "fantasy_pearl_vault", "fantasy_vent_foundry", "fantasy_abyssal_spire", "fantasy_submerged_lock", "fantasy_fossil_gallery", "fantasy_root_library", "fantasy_frost_throne", "fantasy_abandoned_mine", "fantasy_silk_prison", "fantasy_moss_cistern", "fantasy_magma_conduit", "fantasy_alpine_chapel", "fantasy_star_dome", "fantasy_quarry_crane", "fantasy_mountain_viaduct", "fantasy_bell_tower", "fantasy_termite_cathedral", "fantasy_raised_granary", "fantasy_orchid_cloister", "fantasy_camel_corral", "fantasy_sandstone_maze", "fantasy_falcon_roost", "fantasy_jousting_field", "fantasy_ice_dock", "fantasy_net_loft", "fantasy_basalt_furnace", "fantasy_stepped_ziggurat", "fantasy_river_weir", "fantasy_bamboo_dojo", "fantasy_hanging_garden", "fantasy_rain_court", "fantasy_potter_workshop", "fantasy_glacier_rift", "fantasy_caravan_sled", "fantasy_salt_blossom_field", "fantasy_canyon_station", "fantasy_sand_oracle", "fantasy_woodland_school", "fantasy_fur_trader", "fantasy_canopy_walk", "fantasy_spore_garden", "fantasy_gatehouse", "fantasy_bandit_den", "fantasy_sundial_plaza", "fantasy_olive_press", "fantasy_peat_cutting", "fantasy_apothecary_hall", "fantasy_rope_bridge", "fantasy_paper_mill", "fantasy_winter_arena", "fantasy_ranger_outpost", "fantasy_resin_distillery", "fantasy_archery_range", "fantasy_ancient_rib_vault", "fantasy_fishing_blind", "fantasy_cliff_signal", "fantasy_wind_harp", "fantasy_tar_extractor", "fantasy_avalanche_shelter", "fantasy_hunting_pit", "fantasy_dragon_roost", "fantasy_mirage_pool", "fantasy_toll_barrier", "fantasy_charcoal_depot", "fantasy_cliff_dwelling", "fantasy_fairy_ring", "fantasy_prism_engine", "fantasy_oath_hall", "fantasy_snow_labyrinth", "fantasy_tidal_trap", "fantasy_reed_weaver", "fantasy_mangrove_boardwalk", "fantasy_wreckers_cove", "fantasy_sea_organ", "fantasy_water_bridge", "fantasy_charcoal_kiln",
     ):
         require(required_root in bounds_generator_text,
                 f"Origen bounds generator static-root gate is missing {required_root}")
