@@ -12,6 +12,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Applies deterministic local weather to active players in Terra worlds without saving weather state. */
 public final class SeasonalClimateController implements Runnable {
+    // Accessed only by the synchronous controller task. Never retain disconnected players.
+    private final java.util.Set<Player> intensePlayers =
+            java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
     private static final int RAIN_INTENSITY = 36_000;
     private static final int THUNDER_INTENSITY = 58_000;
     private static final AtomicBoolean REPORTED_FAILURE = new AtomicBoolean();
@@ -47,7 +50,7 @@ public final class SeasonalClimateController implements Runnable {
         }
     }
 
-    private static void apply(Level level, TerraGenerator generator, Player player) {
+    private void apply(Level level, TerraGenerator generator, Player player) {
         int x = player.getFloorX();
         int y = Math.max(level.getDimensionData().getMinHeight(), Math.min(player.getFloorY(), level.getDimensionData().getMaxHeight()));
         int z = player.getFloorZ();
@@ -67,27 +70,31 @@ public final class SeasonalClimateController implements Runnable {
             case RAIN -> Level.WeatherDisplay.RAIN;
             case THUNDER -> Level.WeatherDisplay.THUNDER;
         };
-        transition(player, desired);
+        transition(player, desired, climate.intense());
     }
 
-    private static void transition(Player player, Level.WeatherDisplay desired) {
+    private void transition(Player player, Level.WeatherDisplay desired, boolean intense) {
         Level.WeatherDisplay current = player.getShownWeather();
-        if (current == desired) return;
+        boolean changed = intensePlayers.contains(player) != intense;
+        if (current == desired && !changed) return;
         if (current == Level.WeatherDisplay.THUNDER && desired != Level.WeatherDisplay.THUNDER) {
             send(player, LevelEvent.STOP_THUNDERSTORM, 0);
         }
         if (desired == Level.WeatherDisplay.NONE) {
             if (current != Level.WeatherDisplay.NONE) send(player, LevelEvent.STOP_RAINING, 0);
             player.setShownWeather(Level.WeatherDisplay.NONE);
+            intensePlayers.remove(player);
             return;
         }
-        if (current == Level.WeatherDisplay.NONE) {
-            send(player, LevelEvent.START_RAINING, RAIN_INTENSITY);
+        if (current == Level.WeatherDisplay.NONE || changed) {
+            send(player, LevelEvent.START_RAINING, intense ? 60_000 : RAIN_INTENSITY);
         }
         if (desired == Level.WeatherDisplay.THUNDER) {
-            send(player, LevelEvent.START_THUNDERSTORM, THUNDER_INTENSITY);
+            send(player, LevelEvent.START_THUNDERSTORM, intense ? 65_535 : THUNDER_INTENSITY);
         }
         player.setShownWeather(desired);
+        if (intense) intensePlayers.add(player);
+        else intensePlayers.remove(player);
     }
 
     private static void send(Player player, LevelEvent type, int intensity) {

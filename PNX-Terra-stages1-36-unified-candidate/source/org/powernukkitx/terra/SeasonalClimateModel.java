@@ -12,7 +12,11 @@ public final class SeasonalClimateModel {
     public enum Season { SPRING, SUMMER, AUTUMN, WINTER }
     public enum Weather { CLEAR, RAIN, THUNDER }
 
-    public record State(Season season, Weather weather, double effectiveTemperature) { }
+    public record State(Season season, Weather weather, double effectiveTemperature, boolean intense) {
+        public State(Season season, Weather weather, double effectiveTemperature) {
+            this(season, weather, effectiveTemperature, false);
+        }
+    }
 
     public static State resolve(String biomeId, long worldSeed, long worldTime, int regionX, int regionZ) {
         if (biomeId == null || biomeId.isBlank()) throw new IllegalArgumentException("biomeId is blank");
@@ -79,9 +83,12 @@ public final class SeasonalClimateModel {
             case WINTER -> -8;
         };
         int thunderRoll = (int) Long.remainderUnsigned(mix64(sample ^ 0xD6E8FEB86659FD93L), 100);
-        Weather weather = thunderRoll < clamp(thunderChance, 0, 35) && temperature > -0.2
+        Weather weather = thunderRoll < clamp(thunderChance, 0, 35) && temperature > 0.15
                 ? Weather.THUNDER : Weather.RAIN;
-        return new State(season, weather, temperature);
+        // Separate draw keeps the frequency of wet windows unchanged.
+        boolean intense = (temperature <= 0.05 || weather == Weather.THUNDER)
+                && (mix64(sample ^ 0xA0761D6478BD642FL) & 3L) == 0;
+        return new State(season, weather, temperature, intense);
     }
 
     // A coprime stride visits all columns once per 4096 level ticks.
@@ -95,7 +102,7 @@ public final class SeasonalClimateModel {
         double temperature = climate.effectiveTemperature();
         if (light > 11 || temperature > 0.15) return cover == 5 ? 0 : Math.max(0, cover - 1);
         if (water || cover == 5) return temperature <= 0.05 ? 5 : cover;
-        return climate.weather() == Weather.CLEAR ? cover : Math.min(4, cover + 1);
+        return climate.weather() == Weather.CLEAR ? cover : Math.min(4, cover + (climate.intense() && temperature <= 0.05 ? 2 : 1));
     }
 
     private static Climate classify(String id) {

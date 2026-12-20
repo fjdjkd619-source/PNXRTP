@@ -13,6 +13,7 @@ public final class SeasonalClimateModelTest {
         pinnedFallbackClimates();
         mappedBiomeClimateDrivesWeather();
         surfaceCycle();
+        stormWindows();
         rejectsInvalidInputs();
         System.out.println("SeasonalClimateModelTest: PASS");
     }
@@ -204,6 +205,27 @@ public final class SeasonalClimateModelTest {
         } catch (IllegalArgumentException expected) {
             // expected
         }
+    }
+
+    private static void stormWindows() {
+        int cold = 0, hot = 0;
+        for (int x = -2048; x < 2048; x++) {
+            var snow = SeasonalClimateModel.resolve("surface", -0.5, 1, 31L, 504000L, x, -1);
+            var warm = SeasonalClimateModel.resolve("surface", 1, 1, 31L, 168000L, x, -1);
+            if (snow.intense()) {
+                cold++;
+                check(snow.weather() == SeasonalClimateModel.Weather.RAIN, "cold thunder");
+                check(SeasonalClimateModel.nextCover(snow, 0, false, 0) == 2, "storm depth");
+                check(SeasonalClimateModel.nextCover(snow, 3, false, 0) == 4, "storm cap");
+                check(SeasonalClimateModel.nextCover(snow, 0, false, 12) == 0, "lit surface");
+                check(snow.equals(SeasonalClimateModel.resolve("surface", -0.5, 1, 31L, 504001L, x, -1)), "unstable window");
+            }
+            if (warm.intense()) {
+                hot++;
+                check(warm.weather() == SeasonalClimateModel.Weather.THUNDER, "warm storm");
+            }
+        }
+        check(cold > 0 && hot > 0, "unreachable storms");
     }
 
     private static void check(boolean condition, String message) {
