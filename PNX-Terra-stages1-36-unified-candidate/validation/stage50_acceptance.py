@@ -1712,18 +1712,22 @@ def main() -> None:
             require(all(final_block_by_coordinate.get(cell) == "minecraft:deepslate_bricks"
                         for cell in crypt_lintel_cells),
                     "fantasy_underground_crypt: connector lintels are missing or altered")
-        if structure_id == "fantasy_underground_catacombs":
+        if structure_id in ("fantasy_castle_keep", "fantasy_underground_catacombs"):
+            castle = structure_id == "fantasy_castle_keep"
             def clear(x, y, z):
-                return final_block_by_coordinate.get((x,y,z)) == "minecraft:air"
+                block = final_block_by_coordinate.get((x,y,z))
+                return block == "minecraft:air" or (castle and block is None)
 
             # Feet positions. Check the higher head clearance during a one-block step.
             reachable = set()
-            pending = [(0,-6,-8)]
+            pending = [(0,1,-15)] if castle else [(0,-6,-8)]
             while pending:
                 x,y,z = pending.pop()
                 if (x,y,z) in reachable or not clear(x,y,z) or not clear(x,y+1,z):
                     continue
-                if final_block_by_coordinate.get((x,y-1,z)) in (None, "minecraft:air"):
+                floor = final_block_by_coordinate.get((x,y-1,z))
+                if floor in (None, "minecraft:air", "minecraft:water", "minecraft:lantern",
+                             "minecraft:stone_brick_wall", "minecraft:oak_sign", "minecraft:iron_bars"):
                     continue
                 reachable.add((x,y,z))
                 for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):
@@ -1733,8 +1737,13 @@ def main() -> None:
                         if dy == -1 and not clear(x+dx,y+1,z+dz):
                             continue
                         pending.append((x+dx,y+dy,z+dz))
-            goals = {(0,-6,8),(-13,-6,1),(13,-6,1),(-12,-2,5),(12,-2,5)}
-            require(goals <= reachable, f"catacomb passages or galleries inaccessible: {goals - reachable}")
+            if castle:
+                goals = {(0,2,-3),(0,6,0),(0,10,0),(-13,8,0),(13,8,0)}
+                goals.update((x,y,z) for x in (-13,13) for z in (-12,12) for y in (4,8,12))
+            else:
+                goals = {(0,-6,8),(-13,-6,1),(13,-6,1),(-12,-2,5),(12,-2,5)}
+            require(goals <= reachable, f"{structure_id} inaccessible: {goals - reachable}")
+        if structure_id == "fantasy_underground_catacombs":
             placed_coordinates = set(coordinates)
             # The three chambers must remain joined by two unobstructed,
             # three-wide doorways through the full six-block interior height.
