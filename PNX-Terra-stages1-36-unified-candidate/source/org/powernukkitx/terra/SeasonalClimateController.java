@@ -86,14 +86,20 @@ public final class SeasonalClimateController implements Runnable {
                 registeredBiome == null ? 0 : registeredBiome.second().getDownfall(),
                 Math.max(0L, level.getTime()), level.getSeed(), x >> 8, z >> 8));
         String effect = SeasonalClimateModel.precipitation(climate, biomeId);
+        if (effect == null) {
+            effect = SeasonalClimateModel.ambient(climate, biomeId,
+                    registeredBiome == null ? 0 : registeredBiome.second().getDownfall(),
+                    Math.max(0L, level.getTime()));
+        }
         if (effect == null) return;
         if (!(level.getChunkIfLoaded(x >> 4, z >> 4) instanceof org.powernukkitx.level.format.Chunk chunk)
                 || !chunk.isGenerationComplete() || !chunk.isAvailable()
                 || y < chunk.getRainHeight(x & 15, z & 15)) return;
         // One bounded burst per controller pass. Never query neighbouring chunks.
+        boolean fireflies = effect.equals("minecraft:firefly_particle");
         for (int i = 0; i < 4; i++) {
             level.addParticleEffect(new org.powernukkitx.math.Vector3(
-                    x + .5 + (i % 2 == 0 ? -.4 : .4), y + 2.5 + i * .35,
+                    x + .5 + (i % 2 == 0 ? -.4 : .4), y + (fireflies ? .4 : 2.5) + i * .35,
                     z + .5 + (i < 2 ? -.4 : .4)), effect, -1L, null, player);
         }
     }

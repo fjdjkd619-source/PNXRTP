@@ -235,6 +235,12 @@ public final class SeasonalClimateModelTest {
         check(!SeasonalClimateModel.litterSeason(summer), "summer litter");
         check(!SeasonalClimateModel.litterSeason(new SeasonalClimateModel.State(
                 SeasonalClimateModel.Season.AUTUMN, SeasonalClimateModel.Weather.RAIN, .1)), "snow priority");
+        check("minecraft:firefly_particle".equals(SeasonalClimateModel.ambient(
+                summer, "ALIEN_MARSH", .8, 15000)), "wetland evening");
+        check(SeasonalClimateModel.ambient(summer, "ALIEN_MARSH", .2, 15000) == null, "dry fireflies");
+        check(SeasonalClimateModel.ambient(summer, "MARSH", .8, 6000) == null, "daylight fireflies");
+        check(SeasonalClimateModel.ambient(autumn, "OAK_FOREST", .5, 4000) != null, "autumn leaves");
+        check(SeasonalClimateModel.ambient(spring, "SAKURA_GROVE", .7, 4000) == null, "rain priority");
         int bare = 0, shoots = 0;
         for (int x = -512; x < 512; x++) {
             if (SeasonalClimateModel.meadow(summer, 0, 0, 31, x, 0, true) == 6) bare++;

@@ -114,6 +114,26 @@ public final class SeasonalClimateModel {
         };
     }
 
+    static String ambient(State state, String biome, double humidity, long time) {
+        if (state.weather() != Weather.CLEAR || state.effectiveTemperature() <= 0.15) return null;
+        long clock = Math.floorMod(time, 24000L);
+        if (clock >= 12500 && clock < 19000 && state.season() == Season.SUMMER
+                && humidity >= 0.6 && state.effectiveTemperature() >= 0.55) {
+            return switch (region(biome)) {
+                case "ALIEN_MARSH", "MARSH", "SWAMP", "MANGROVE_SWAMP", "GALLERY_FOREST",
+                        "ENCHANTED_GROVE" -> "minecraft:firefly_particle";
+                default -> null;
+            };
+        }
+        if (clock >= 12000) return null;
+        return switch (region(biome)) {
+            case "SAKURA_GROVE" -> state.season() == Season.SPRING ? "minecraft:cherry_leaves_particle" : null;
+            case "OAK_FOREST", "DARK_FOREST", "FLOWERING_FOREST", "ENCHANTED_GROVE" ->
+                    state.season() == Season.AUTUMN ? "minecraft:orange_poplar_leaves_particle" : null;
+            default -> null;
+        };
+    }
+
     static Mist mist(State state, String biome, double humidity, long time, long seed, int rx, int rz) {
         if (state.intense() && state.effectiveTemperature() <= 0.05) return Mist.WHITEOUT;
         long clock = Math.floorMod(time, 24000L);
@@ -121,6 +141,10 @@ public final class SeasonalClimateModel {
         int roll = (int) mix64(seed ^ (long) rx * 0x9E3779B97F4A7C15L
                 ^ (long) rz * 0xC2B2AE3D27D4EB4FL ^ ((time + 2400) / 24000L)) & 15;
         String id = region(biome);
+        if (id.equals("ALIEN_MARSH") && humidity >= 0.6 && roll < 7) return Mist.GROVE;
+        if (id.equals("CLOUD_FOREST") && roll < 12) return Mist.VALLEY;
+        if ((id.equals("TIDAL_GROTTO_CLIFFS") || id.equals("TEMPERATE_SEA_ARCHES"))
+                && state.effectiveTemperature() < 0.7 && roll < 6) return Mist.VALLEY;
         if (id.equals("ENCHANTED_GROVE") && roll < 10
                 || id.equals("CRYSTAL_HIGHLANDS") && roll < 5) return Mist.GROVE;
         return humidity >= 0.65 && roll < (state.season() == Season.AUTUMN ? 8 : 4)
