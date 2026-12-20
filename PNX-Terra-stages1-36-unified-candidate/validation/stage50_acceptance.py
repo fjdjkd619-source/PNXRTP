@@ -323,7 +323,7 @@ EXPECTED_FANTASY_BOUNDS = {
     "fantasy_crystal_cluster": (-7, -7, -7, 7, 7, 7),
     "fantasy_floating_island": (-17, -23, -17, 17, 9, 17),
     "fantasy_homestead": (-8, 0, -8, 8, 7, 8),
-    "fantasy_lake": (-7, -2, -8, 7, 1, 8),
+    "fantasy_lake": (-7, -3, -8, 7, 1, 8),
     "fantasy_ruined_watchtower": (-5, 0, -5, 5, 20, 5),
     "fantasy_underground_crypt": (-18, -6, -8, 18, 2, 8),
     "fantasy_underground_hall": (-12, -5, -8, 12, 5, 8),
@@ -333,7 +333,6 @@ EXPECTED_FANTASY_BOUNDS = {
 }
 EXPECTED_OVERLAP_COUNTS = {
     # (duplicate coordinates, conflicting block IDs, identical repeated writes)
-    "fantasy_lake": (8, 8, 0),
     "fantasy_underground_catacombs": (42, 12, 30),
     "fantasy_village": (174, 165, 9),
 }
@@ -1634,6 +1633,18 @@ def main() -> None:
             require(all(final_block_by_coordinate.get((x, y - 1, z)) == "minecraft:cobblestone"
                         for x, y, z in lantern_cells),
                     "fantasy_homestead: each floor lantern must remain supported by the cobblestone floor")
+        if structure_id in ("fantasy_lake", "fantasy_underground_crypt"):
+            basin = final_block_by_coordinate
+            sources = [pos for pos,b in basin.items() if b == "minecraft:water"]
+            require(len(sources) == (147 if structure_id == "fantasy_lake" else 15), "basin volume drift")
+            for x,y,z in sources:
+                for dx,dy,dz in ((1,0,0),(-1,0,0),(0,0,1),(0,0,-1),(0,-1,0)):
+                    require(basin.get((x+dx,y+dy,z+dz)) not in (None, "minecraft:air"),
+                            f"open basin next to {x,y,z}")
+            for (x,y,z),b in basin.items():
+                if b == "minecraft:gravel":
+                    require(basin.get((x,y-1,z)) not in (None, "minecraft:air", "minecraft:water"),
+                            "unsupported gravel")
         if structure_id == "fantasy_floating_island":
             island = final_block_by_coordinate
             spring = {pos for pos, b in island.items() if b == "minecraft:water"}
@@ -1771,7 +1782,7 @@ def main() -> None:
                         all(blocks[x,y,z] == "minecraft:air" for y in (1,2))
                         for x,z in gallery), "vault access blocked")
             require(blocks[3,1,-7] == "minecraft:gold_block", "missing vault reward")
-        if structure_id in ("fantasy_castle_keep", "fantasy_ancient_city", "fantasy_underground_catacombs"):
+        if structure_id in ("fantasy_castle_keep", "fantasy_ancient_city", "fantasy_underground_catacombs", "fantasy_underground_crypt"):
             castle = structure_id == "fantasy_castle_keep"
             city = structure_id == "fantasy_ancient_city"
             def check_routes(layout, side):
@@ -1782,6 +1793,8 @@ def main() -> None:
                 # Feet positions. Check the higher head clearance during a one-block step.
                 reachable = set()
                 pending = [(0,1,-15)] if castle else [(0,-6,-8)]
+                if structure_id == "fantasy_underground_crypt":
+                    pending = [(0,-3,8)]
                 if city:
                     pending = [(0,1,-32)]
                 while pending:
@@ -1806,6 +1819,8 @@ def main() -> None:
                     goals.update((side*24,y,-side*25) for y in (1,5,9))
                     require((-side*24,0,side*25) not in layout, "two royal precincts selected")
                     goals.update((x,1,z) for x in (-9,9) for z in (-22,-9,9,22))
+                elif structure_id == "fantasy_underground_crypt":
+                    goals = {(0,-3,-8),(-18,-3,0),(18,-3,0),(-16,-4,2),(16,-4,2)}
                 elif castle:
                     goals = {(0,2,-3),(0,6,0),(0,10,0),(-13,8,0),(13,8,0)}
                     goals.update((x,y,z) for x in (-13,13) for z in (-12,12) for y in (4,8,12))
