@@ -1634,6 +1634,26 @@ def main() -> None:
             require(all(final_block_by_coordinate.get((x, y - 1, z)) == "minecraft:cobblestone"
                         for x, y, z in lantern_cells),
                     "fantasy_homestead: each floor lantern must remain supported by the cobblestone floor")
+        if structure_id == "fantasy_floating_island":
+            island = final_block_by_coordinate
+            spring = {pos for pos, b in island.items() if b == "minecraft:water"}
+            require(len(spring) == 13, "island spring size")
+            for x,y,z in spring:
+                require(island.get((x,y-1,z)) in ("minecraft:grass_block","minecraft:moss_block"),
+                        "missing spring floor")
+                for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):
+                    require(island.get((x+dx,y,z+dz)) in ("minecraft:water","minecraft:stone_bricks"),
+                            f"open spring rim at {x+dx},{z+dz}")
+            roots = {(x,z) for (x,y,z),b in island.items() if b.startswith("minecraft:pointed_dripstone")}
+            require(len(roots) == 7, "island dripstone count")
+            for x,z in roots:
+                bottom = min(y for i,y,k in island if i == x and k == z)
+                require(all(island.get((x,y,z)) in ("minecraft:stone","minecraft:andesite","minecraft:dripstone_block")
+                            for y in range(-16,-3)), "detached island root")
+                for y in range(-17,bottom-1,-1):
+                    kind = "tip" if y == bottom else "frustum" if y == bottom+1 else "base" if y == -17 else "middle"
+                    require(island[x,y,z] == f"minecraft:pointed_dripstone[vertical_direction=down,thickness={kind}]",
+                            "incorrect stalactite orientation or taper")
         if structure_id == "fantasy_ancient_city":
             gravel_cells = {
                 tuple(int(value) for value in match.groups())
