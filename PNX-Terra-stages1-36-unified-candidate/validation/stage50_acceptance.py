@@ -1712,6 +1712,29 @@ def main() -> None:
             require(all(final_block_by_coordinate.get(cell) == "minecraft:deepslate_bricks"
                         for cell in crypt_lintel_cells),
                     "fantasy_underground_crypt: connector lintels are missing or altered")
+        if structure_id == "fantasy_underground_hall":
+            blocks = final_block_by_coordinate
+            for x in range(-11, -7):
+                for z in (-3, -2):
+                    require(blocks[x,x+8,z] == ("minecraft:chiseled_deepslate" if x == -8 else "minecraft:polished_deepslate")
+                            and all(blocks[x,x+8+h,z] == "minecraft:air" for h in (1,2,3)),
+                            f"broken west stair at {x},{z}")
+            previous_z = -3
+            for x,z in ((-8,-3),(-5,-2),(-2,-1),(1,0),(4,1),(7,2),(10,2)):
+                require(abs(z-previous_z) <= 1, "jump lacks aligned lane")
+                for u in (x,x+1):
+                    for v in (z,z+1):
+                        require(blocks[u,0,v] not in ("minecraft:air", "minecraft:water")
+                                and blocks[u,1,v] in ("minecraft:air","minecraft:stone_pressure_plate")
+                                and all(blocks[u,h,v] == "minecraft:air" for h in (2,3,4)),
+                                f"blocked trial platform {u},{v}")
+                if x != -8:
+                    require(all(blocks[x-1,h,z] == "minecraft:air" for h in range(5)),
+                            f"jump gap blocked at {x-1},{z}")
+                if x not in (-8,10):
+                    require(blocks[x,0,z] == "minecraft:redstone_lamp"
+                            and blocks[x,1,z] == "minecraft:stone_pressure_plate", "missing trial signal")
+                previous_z = z
         if structure_id in ("fantasy_castle_keep", "fantasy_underground_catacombs"):
             castle = structure_id == "fantasy_castle_keep"
             def clear(x, y, z):
