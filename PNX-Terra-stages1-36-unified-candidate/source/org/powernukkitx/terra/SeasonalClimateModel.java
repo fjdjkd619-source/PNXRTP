@@ -18,7 +18,15 @@ public final class SeasonalClimateModel {
         if (biomeId == null || biomeId.isBlank()) throw new IllegalArgumentException("biomeId is blank");
         if (worldTime < 0) throw new IllegalArgumentException("worldTime must be non-negative");
         String id = biomeId.toLowerCase(Locale.ROOT);
-        return resolve(classify(id), worldSeed, worldTime, regionX, regionZ);
+        // Use pinned Terra parent values only when Bedrock did not supply a climate.
+        // Match whole registry keys before broad keyword rules such as "steppe".
+        return switch (id.substring(id.lastIndexOf(':') + 1)) {
+            case "cold_steppe" -> resolve(id, 0.25, 0.5, worldSeed, worldTime, regionX, regionZ);
+            case "mesquite_rifts", "diksam_plateau" ->
+                    resolve(id, 1.5, 0.1, worldSeed, worldTime, regionX, regionZ);
+            case "dry_woodlands" -> resolve(id, 0.9, 0.9, worldSeed, worldTime, regionX, regionZ);
+            default -> resolve(classify(id), worldSeed, worldTime, regionX, regionZ);
+        };
     }
 
     /** Resolves weather from the climate values of the biome actually mapped to Bedrock. */

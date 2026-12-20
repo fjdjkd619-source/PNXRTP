@@ -10,6 +10,7 @@ public final class SeasonalClimateModelTest {
         seasonalTemperatureAndAridityChangeWeatherRates();
         nativeClimateOverridesMatchPinnedParents();
         nativeBatchBiomeClimateOverridesMatchPinnedParents();
+        pinnedFallbackClimates();
         mappedBiomeClimateDrivesWeather();
         surfaceCycle();
         rejectsInvalidInputs();
@@ -135,6 +136,27 @@ public final class SeasonalClimateModelTest {
                 + dryPalmWet.get(SeasonalClimateModel.Weather.THUNDER);
         check(wetGalleryRegions > wetDryPalmRegions * 2,
                 "maritime-wet gallery forest must receive substantially more precipitation than dry palm forest");
+    }
+
+    private static void pinnedFallbackClimates() {
+        record Profile(String id, double temperature, double downfall) {}
+        for (var p : new Profile[]{new Profile("overworld:COLD_STEPPE", 0.25, 0.5),
+                new Profile("MESQUITE_RIFTS", 1.5, 0.1), new Profile("DIKSAM_PLATEAU", 1.5, 0.1),
+                new Profile("DRY_WOODLANDS", 0.9, 0.9)}) {
+            for (int day = 0; day < 28; day += 7) {
+                for (int x = -64; x < 64; x++) {
+                    long time = day * 24_000L;
+                    var actual = SeasonalClimateModel.resolve(p.id(), 17L, time, x, -3);
+                    var expected = SeasonalClimateModel.resolve(p.id(), p.temperature(), p.downfall(), 17L, time, x, -3);
+                    check(actual.equals(expected), "fallback mismatch for " + p.id());
+                }
+            }
+        }
+        long winter = 21 * 24_000L;
+        check(SeasonalClimateModel.resolve("COLD_STEPPE", 17L, winter, 0, 0).effectiveTemperature() < 0,
+                "cold steppe should freeze in winter");
+        check(SeasonalClimateModel.resolve("COLD_STEPPE", 1.5, 0.1, 17L, winter, 0, 0).effectiveTemperature() > 0,
+                "explicit Bedrock climate must override fallback");
     }
 
     private static void mappedBiomeClimateDrivesWeather() {
