@@ -158,6 +158,24 @@ FEATURE_FILES=(
   mangrove_boardwalks.yml
   wreckers_coves.yml
   sea_organs.yml
+  sunken_forums.yml
+  anchor_graveyards.yml
+  glacial_chimneys.yml
+  drowned_greenhouses.yml
+  mosaic_baths.yml
+  basalt_causeways.yml
+  ice_fang_rings.yml
+  pearl_stairs.yml
+  leviathan_cages.yml
+  sunken_astrolabes.yml
+  clam_beds.yml
+  broken_drydocks.yml
+  frost_seals.yml
+  echo_labyrinths.yml
+  resin_workshops.yml
+  crystal_choirs.yml
+  spore_terraces.yml
+  abyss_checkpoints.yml
   charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
@@ -274,6 +292,24 @@ STRUCTURE_FILES=(
   fantasy_mangrove_boardwalk.tesf
   fantasy_wreckers_cove.tesf
   fantasy_sea_organ.tesf
+  fantasy_sunken_forum.tesf
+  fantasy_anchor_graveyard.tesf
+  fantasy_glacial_chimney.tesf
+  fantasy_drowned_greenhouse.tesf
+  fantasy_mosaic_bath.tesf
+  fantasy_basalt_causeway.tesf
+  fantasy_ice_fang_ring.tesf
+  fantasy_pearl_stair.tesf
+  fantasy_leviathan_cage.tesf
+  fantasy_sunken_astrolabe.tesf
+  fantasy_clam_bed.tesf
+  fantasy_broken_drydock.tesf
+  fantasy_frost_seal.tesf
+  fantasy_echo_labyrinth.tesf
+  fantasy_resin_workshop.tesf
+  fantasy_crystal_choir.tesf
+  fantasy_spore_terrace.tesf
+  fantasy_abyss_checkpoint.tesf
   fantasy_charcoal_kiln.tesf
 )
 for file in "${FEATURE_FILES[@]}"; do
@@ -854,10 +890,10 @@ biome_targets = {
 
 feature_names = sorted(p.name for p in (source / "features/fantasy").glob("*.yml"))
 structure_names = sorted(p.name for p in (source / "structures/fantasy").glob("*.tesf"))
-if len(feature_names) != 114:
-    raise SystemExit(f"Expected one hundred ninety-six fantasy feature definitions, found {len(feature_names)}")
-if len(structure_names) != 114:
-    raise SystemExit(f"Expected one hundred ninety-six fantasy structure scripts, found {len(structure_names)}")
+if len(feature_names) != 132:
+    raise SystemExit(f"Expected one hundred thirty-two fantasy feature definitions, found {len(feature_names)}")
+if len(structure_names) != 132:
+    raise SystemExit(f"Expected one hundred thirty-two fantasy structure scripts, found {len(structure_names)}")
 pairs = [(source / "features/fantasy" / name, target / "features/fantasy" / name) for name in feature_names]
 pairs += [(source / "structures/fantasy" / name, target / "structures/fantasy" / name) for name in structure_names]
 pairs += [(source / "biomes" / name, target / destination) for name, destination in biome_targets.items()]
@@ -1135,6 +1171,24 @@ worldwide_land_structures = [
     "FANTASY_WATER_BRIDGES",
 ]
 subsurface_sites = {
+    "FANTASY_SUNKEN_FORUMS": "DEEP_DEPTHS",
+    "FANTASY_ANCHOR_GRAVEYARDS": "COLD_DEEP_DEPTHS",
+    "FANTASY_GLACIAL_CHIMNEYS": "FROZEN_DEEP_DEPTHS",
+    "FANTASY_DROWNED_GREENHOUSES": "TROPICAL_DEEP_DEPTHS",
+    "FANTASY_MOSAIC_BATHS": "SUBTROPICAL_DEEP_DEPTHS",
+    "FANTASY_BASALT_CAUSEWAYS": "COLD_OCEAN_SLOPES",
+    "FANTASY_ICE_FANG_RINGS": "FROZEN_OCEAN_SLOPES",
+    "FANTASY_PEARL_STAIRS": "SUBTROPICAL_OCEAN_SLOPES",
+    "FANTASY_LEVIATHAN_CAGES": "OCEAN_SLOPES",
+    "FANTASY_SUNKEN_ASTROLABES": "TROPICAL_OCEAN_SLOPES",
+    "FANTASY_CLAM_BEDS": "SEAGRASS_MEADOW",
+    "FANTASY_BROKEN_DRYDOCKS": "COLD_OCEAN_OVERHANGS",
+    "FANTASY_FROST_SEALS": "FROZEN_OCEAN_OVERHANGS",
+    "FANTASY_ECHO_LABYRINTHS": "DEEP_DARK",
+    "FANTASY_RESIN_WORKSHOPS": "RESIN_ROOTS",
+    "FANTASY_CRYSTAL_CHOIRS": "FANTASY_CRYSTAL_CAVES",
+    "FANTASY_SPORE_TERRACES": "FANTASY_MOSS_GROTTO",
+    "FANTASY_ABYSS_CHECKPOINTS": "FANTASY_DEEPSLATE_ABYSS",
     "FANTASY_DROWNED_COLONNADES": "ROCKY_SHALLOW_OCEAN",
     "FANTASY_WRECKED_GALLEYS": "KELP_FOREST",
     "FANTASY_TIDE_TEMPLES": "CORAL_OCEAN",

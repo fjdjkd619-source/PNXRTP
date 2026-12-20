@@ -171,6 +171,24 @@ FEATURE_FILES=(
   mangrove_boardwalks.yml
   wreckers_coves.yml
   sea_organs.yml
+  sunken_forums.yml
+  anchor_graveyards.yml
+  glacial_chimneys.yml
+  drowned_greenhouses.yml
+  mosaic_baths.yml
+  basalt_causeways.yml
+  ice_fang_rings.yml
+  pearl_stairs.yml
+  leviathan_cages.yml
+  sunken_astrolabes.yml
+  clam_beds.yml
+  broken_drydocks.yml
+  frost_seals.yml
+  echo_labyrinths.yml
+  resin_workshops.yml
+  crystal_choirs.yml
+  spore_terraces.yml
+  abyss_checkpoints.yml
   charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
@@ -287,6 +305,24 @@ STRUCTURE_FILES=(
   fantasy_mangrove_boardwalk.tesf
   fantasy_wreckers_cove.tesf
   fantasy_sea_organ.tesf
+  fantasy_sunken_forum.tesf
+  fantasy_anchor_graveyard.tesf
+  fantasy_glacial_chimney.tesf
+  fantasy_drowned_greenhouse.tesf
+  fantasy_mosaic_bath.tesf
+  fantasy_basalt_causeway.tesf
+  fantasy_ice_fang_ring.tesf
+  fantasy_pearl_stair.tesf
+  fantasy_leviathan_cage.tesf
+  fantasy_sunken_astrolabe.tesf
+  fantasy_clam_bed.tesf
+  fantasy_broken_drydock.tesf
+  fantasy_frost_seal.tesf
+  fantasy_echo_labyrinth.tesf
+  fantasy_resin_workshop.tesf
+  fantasy_crystal_choir.tesf
+  fantasy_spore_terrace.tesf
+  fantasy_abyss_checkpoint.tesf
   fantasy_charcoal_kiln.tesf
 )
 for feature_file in "${FEATURE_FILES[@]}"; do
