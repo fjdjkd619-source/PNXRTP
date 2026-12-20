@@ -35,6 +35,16 @@ EXPECTED = {
     "FANTASY_MOON_PAVILIONS": "fantasy_moon_pavilion",
     "FANTASY_WITCH_HUTS": "fantasy_witch_hut",
     "FANTASY_STONE_CIRCLES": "fantasy_stone_circle",
+    "FANTASY_SUN_TOMBS": "fantasy_sun_tomb",
+    "FANTASY_BURIAL_MOUNDS": "fantasy_burial_mound",
+    "FANTASY_FORGES": "fantasy_forge",
+    "FANTASY_GLASSHOUSES": "fantasy_glasshouse",
+    "FANTASY_TIMBER_STOCKADES": "fantasy_timber_stockade",
+    "FANTASY_SMOKEHOUSES": "fantasy_smokehouse",
+    "FANTASY_HUNTING_LODGES": "fantasy_hunting_lodge",
+    "FANTASY_HAY_BARNS": "fantasy_hay_barn",
+    "FANTASY_BEACHED_CUTTERS": "fantasy_beached_cutter",
+    "FANTASY_SALT_PANS": "fantasy_salt_pan",
     "FANTASY_CHARCOAL_KILNS": "fantasy_charcoal_kiln",
 }
 EXPECTED_BIOMES = {
@@ -71,6 +81,16 @@ EXPECTED_FANTASY_BOUNDS = {
     "fantasy_moon_pavilion": (-4, 0, -3, 4, 7, 3),
     "fantasy_witch_hut": (-4, 0, -3, 4, 7, 3),
     "fantasy_stone_circle": (-4, 0, -3, 4, 4, 3),
+    "fantasy_sun_tomb": (-4, 0, -3, 4, 4, 3),
+    "fantasy_burial_mound": (-4, 0, -3, 4, 4, 3),
+    "fantasy_forge": (-4, 0, -3, 4, 7, 3),
+    "fantasy_glasshouse": (-4, 0, -3, 4, 6, 3),
+    "fantasy_timber_stockade": (-4, 0, -3, 4, 5, 3),
+    "fantasy_smokehouse": (-4, 0, -3, 4, 8, 3),
+    "fantasy_hunting_lodge": (-4, 0, -3, 4, 6, 3),
+    "fantasy_hay_barn": (-4, 0, -3, 4, 7, 3),
+    "fantasy_beached_cutter": (-4, 0, -3, 4, 8, 3),
+    "fantasy_salt_pan": (-4, 0, -3, 4, 4, 3),
     "fantasy_charcoal_kiln": (-7, 0, -5, 6, 8, 5),
     "fantasy_crystal_cluster": (-7, -7, -7, 7, 7, 7),
     "fantasy_floating_island": (-17, -23, -17, 17, 9, 17),
@@ -106,6 +126,16 @@ EXPECTED_DISTRIBUTOR_LAYOUTS = {
     "FANTASY_MOON_PAVILIONS": (928, 128),
     "FANTASY_WITCH_HUTS": (704, 128),
     "FANTASY_STONE_CIRCLES": (1008, 128),
+    "FANTASY_SUN_TOMBS": (768, 128),
+    "FANTASY_BURIAL_MOUNDS": (800, 128),
+    "FANTASY_FORGES": (832, 128),
+    "FANTASY_GLASSHOUSES": (864, 128),
+    "FANTASY_TIMBER_STOCKADES": (896, 128),
+    "FANTASY_SMOKEHOUSES": (928, 128),
+    "FANTASY_HUNTING_LODGES": (960, 128),
+    "FANTASY_HAY_BARNS": (992, 128),
+    "FANTASY_BEACHED_CUTTERS": (1024, 128),
+    "FANTASY_SALT_PANS": (1056, 128),
     "FANTASY_CHARCOAL_KILNS": (768, 192),
     "FANTASY_CRYSTAL_CLUSTERS": (48, 20),
     "FANTASY_FLOATING_ISLANDS": (512, 64),
@@ -143,6 +173,16 @@ SURFACE_SUPPORT_FEATURES = {
     "FANTASY_MOON_PAVILIONS",
     "FANTASY_WITCH_HUTS",
     "FANTASY_STONE_CIRCLES",
+    "FANTASY_SUN_TOMBS",
+    "FANTASY_BURIAL_MOUNDS",
+    "FANTASY_FORGES",
+    "FANTASY_GLASSHOUSES",
+    "FANTASY_TIMBER_STOCKADES",
+    "FANTASY_SMOKEHOUSES",
+    "FANTASY_HUNTING_LODGES",
+    "FANTASY_HAY_BARNS",
+    "FANTASY_BEACHED_CUTTERS",
+    "FANTASY_SALT_PANS",
     "FANTASY_CHARCOAL_KILNS",
 }
 
@@ -262,6 +302,16 @@ def main() -> None:
         "FANTASY_MOON_PAVILIONS": {"SAKURA_GROVE"},
         "FANTASY_WITCH_HUTS": {"DARK_FOREST", "SWAMP"},
         "FANTASY_STONE_CIRCLES": {"WOODED_BUTTES", "ROCKY_GRASSLAND"},
+        "FANTASY_SUN_TOMBS": {"DESERT"},
+        "FANTASY_BURIAL_MOUNDS": {"COLD_STEPPE"},
+        "FANTASY_FORGES": {"ROCKY_GRASSLAND"},
+        "FANTASY_GLASSHOUSES": {"FLOWERING_FOREST"},
+        "FANTASY_TIMBER_STOCKADES": {"PINE_BARRENS"},
+        "FANTASY_SMOKEHOUSES": {"SNOWY_TAIGA"},
+        "FANTASY_HUNTING_LODGES": {"TAIGA_CLEARING"},
+        "FANTASY_HAY_BARNS": {"SUNFLOWER_PRAIRIE"},
+        "FANTASY_BEACHED_CUTTERS": {"PALM_BEACH"},
+        "FANTASY_SALT_PANS": {"SHALE_BEACH"},
         "FANTASY_COASTAL_BEACONS": {"SHALE_BEACH", "SHRUB_BEACH", "PALM_BEACH"},
         "FANTASY_GRAIN_MARKETS": {"TEMPERATE_GRASSLAND", "FANTASY_WHISPERING_PLAINS", "OAK_SAVANNA"},
     }
@@ -701,6 +751,31 @@ def main() -> None:
         final_block_by_coordinate = {
             coordinate: writes[-1] for coordinate, writes in writes_by_coordinate.items()
         }
+        landmarks = {
+            "fantasy_sun_tomb": ((0, 1, -1), "chiseled_sandstone"),
+            "fantasy_burial_mound": ((0, 4, 0), "grass_block"),
+            "fantasy_forge": ((3, 7, 0), "bricks"),
+            "fantasy_glasshouse": ((1, 6, 0), "glass"),
+            "fantasy_timber_stockade": ((4, 5, 3), "oak_log"),
+            "fantasy_smokehouse": ((0, 8, -1), "bricks"),
+            "fantasy_hunting_lodge": ((-3, 1, -2), "crafting_table"),
+            "fantasy_hay_barn": ((0, 3, 2), "hay_block"),
+            "fantasy_beached_cutter": ((1, 8, 0), "oak_log"),
+            "fantasy_salt_pan": ((-3, 1, 2), "crafting_table"),
+        }
+        if structure_id in landmarks:
+            point, material = landmarks[structure_id]
+            require(final_block_by_coordinate.get(point) == "minecraft:" + material,
+                    f"{structure_id}: missing landmark at {point}")
+            if structure_id == "fantasy_beached_cutter":
+                require(all(final_block_by_coordinate.get((0, 2, z)) == "minecraft:oak_planks"
+                            for z in (-3, 3)), "Missing hull sides")
+            elif structure_id in {"fantasy_glasshouse", "fantasy_hay_barn", "fantasy_burial_mound"}:
+                require(all(final_block_by_coordinate.get((x, y, 0)) == "minecraft:air"
+                            for x in range(5) for y in (1, 2)), f"{structure_id}: blocked aisle")
+            elif structure_id in {"fantasy_sun_tomb", "fantasy_smokehouse", "fantasy_timber_stockade"}:
+                require(all(final_block_by_coordinate.get((0, y, 3)) == "minecraft:air"
+                            for y in (1, 2)), f"{structure_id}: blocked entrance")
         if structure_id == "fantasy_sawmill":
             require(all(final_block_by_coordinate.get((1, y, -1)) == "minecraft:iron_block"
                         for y in range(2, 5)), "Saw blade incomplete")
@@ -1221,9 +1296,9 @@ def main() -> None:
     fantasy_installer_text = fantasy_installer.read_text(encoding="utf-8")
     require("from hashlib import sha256" in fantasy_installer_text
             and "byte-identical installation" in fantasy_installer_text
-            and "len(feature_names) != 26" in fantasy_installer_text
-            and "len(structure_names) != 26" in fantasy_installer_text,
-            "fantasy installer must verify all twenty-six feature and structure assets by SHA-256")
+            and "len(feature_names) != 36" in fantasy_installer_text
+            and "len(structure_names) != 36" in fantasy_installer_text,
+            "fantasy installer must verify all thirty-six feature and structure assets by SHA-256")
     bounds_generator = candidate / "tools" / "generate_bounds_profiles.py"
     require(bounds_generator.is_file(), "Origen bounds generator is missing")
     bounds_generator_text = bounds_generator.read_text(encoding="utf-8")
@@ -1265,7 +1340,7 @@ def main() -> None:
         "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
         "fantasy_lake", "fantasy_ruined_watchtower", "fantasy_underground_crypt",
         "fantasy_underground_hall", "fantasy_underground_catacombs",
-        "fantasy_village", "fantasy_coastal_beacon", "fantasy_grain_market", "fantasy_windmill", "fantasy_amphitheatre", "fantasy_snow_shelter", "fantasy_astral_gate", "fantasy_caravan_camp", "fantasy_aqueduct", "fantasy_sawmill", "fantasy_moon_pavilion", "fantasy_witch_hut", "fantasy_stone_circle", "fantasy_water_bridge", "fantasy_charcoal_kiln",
+        "fantasy_village", "fantasy_coastal_beacon", "fantasy_grain_market", "fantasy_windmill", "fantasy_amphitheatre", "fantasy_snow_shelter", "fantasy_astral_gate", "fantasy_caravan_camp", "fantasy_aqueduct", "fantasy_sawmill", "fantasy_moon_pavilion", "fantasy_witch_hut", "fantasy_stone_circle", "fantasy_sun_tomb", "fantasy_burial_mound", "fantasy_forge", "fantasy_glasshouse", "fantasy_timber_stockade", "fantasy_smokehouse", "fantasy_hunting_lodge", "fantasy_hay_barn", "fantasy_beached_cutter", "fantasy_salt_pan", "fantasy_water_bridge", "fantasy_charcoal_kiln",
     ):
         require(required_root in bounds_generator_text,
                 f"Origen bounds generator static-root gate is missing {required_root}")

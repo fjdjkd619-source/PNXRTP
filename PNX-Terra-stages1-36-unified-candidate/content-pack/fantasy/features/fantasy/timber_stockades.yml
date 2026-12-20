@@ -1,0 +1,27 @@
+id: FANTASY_TIMBER_STOCKADES
+type: FEATURE
+
+distributor:
+  type: PADDED_GRID
+  width: 896
+  padding: 128
+  salt: 48304
+
+locator:
+  type: AND
+  locators:
+    - type: SURFACE
+      range: &surface_range
+        min: ${meta.yml:ocean-level} + 3
+        max: $meta.yml:top-y
+    - type: ADJACENT_PATTERN
+      range: *surface_range
+      match-all: true
+      pattern:
+        type: MATCH_SOLID
+        offset: -1
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_timber_stockade

@@ -1104,7 +1104,7 @@ def main():
         "fantasy_crystal_cluster", "fantasy_floating_island", "fantasy_homestead",
         "fantasy_lake", "fantasy_ruined_watchtower", "fantasy_underground_crypt",
         "fantasy_underground_hall", "fantasy_underground_catacombs",
-        "fantasy_village", "fantasy_coastal_beacon", "fantasy_grain_market", "fantasy_windmill", "fantasy_amphitheatre", "fantasy_snow_shelter", "fantasy_astral_gate", "fantasy_caravan_camp", "fantasy_aqueduct", "fantasy_sawmill", "fantasy_moon_pavilion", "fantasy_witch_hut", "fantasy_stone_circle", "fantasy_water_bridge", "fantasy_charcoal_kiln",
+        "fantasy_village", "fantasy_coastal_beacon", "fantasy_grain_market", "fantasy_windmill", "fantasy_amphitheatre", "fantasy_snow_shelter", "fantasy_astral_gate", "fantasy_caravan_camp", "fantasy_aqueduct", "fantasy_sawmill", "fantasy_moon_pavilion", "fantasy_witch_hut", "fantasy_stone_circle", "fantasy_sun_tomb", "fantasy_burial_mound", "fantasy_forge", "fantasy_glasshouse", "fantasy_timber_stockade", "fantasy_smokehouse", "fantasy_hunting_lodge", "fantasy_hay_barn", "fantasy_beached_cutter", "fantasy_salt_pan", "fantasy_water_bridge", "fantasy_charcoal_kiln",
     }
     present_fantasy_roots = {sid.casefold() for sid in roots} & required_fantasy_roots
     missing_fantasy_roots = sorted(required_fantasy_roots - present_fantasy_roots)

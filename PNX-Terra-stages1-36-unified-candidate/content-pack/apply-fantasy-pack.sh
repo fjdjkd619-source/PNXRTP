@@ -70,6 +70,16 @@ FEATURE_FILES=(
   moon_pavilions.yml
   witch_huts.yml
   stone_circles.yml
+  sun_tombs.yml
+  burial_mounds.yml
+  forges.yml
+  glasshouses.yml
+  timber_stockades.yml
+  smokehouses.yml
+  hunting_lodges.yml
+  hay_barns.yml
+  beached_cutters.yml
+  salt_pans.yml
   charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
@@ -98,6 +108,16 @@ STRUCTURE_FILES=(
   fantasy_moon_pavilion.tesf
   fantasy_witch_hut.tesf
   fantasy_stone_circle.tesf
+  fantasy_sun_tomb.tesf
+  fantasy_burial_mound.tesf
+  fantasy_forge.tesf
+  fantasy_glasshouse.tesf
+  fantasy_timber_stockade.tesf
+  fantasy_smokehouse.tesf
+  fantasy_hunting_lodge.tesf
+  fantasy_hay_barn.tesf
+  fantasy_beached_cutter.tesf
+  fantasy_salt_pan.tesf
   fantasy_charcoal_kiln.tesf
 )
 for file in "${FEATURE_FILES[@]}"; do
@@ -678,10 +698,10 @@ biome_targets = {
 
 feature_names = sorted(p.name for p in (source / "features/fantasy").glob("*.yml"))
 structure_names = sorted(p.name for p in (source / "structures/fantasy").glob("*.tesf"))
-if len(feature_names) != 26:
-    raise SystemExit(f"Expected twenty-six fantasy feature definitions, found {len(feature_names)}")
-if len(structure_names) != 26:
-    raise SystemExit(f"Expected twenty-six fantasy structure scripts, found {len(structure_names)}")
+if len(feature_names) != 36:
+    raise SystemExit(f"Expected thirty-six fantasy feature definitions, found {len(feature_names)}")
+if len(structure_names) != 36:
+    raise SystemExit(f"Expected thirty-six fantasy structure scripts, found {len(structure_names)}")
 pairs = [(source / "features/fantasy" / name, target / "features/fantasy" / name) for name in feature_names]
 pairs += [(source / "structures/fantasy" / name, target / "structures/fantasy" / name) for name in structure_names]
 pairs += [(source / "biomes" / name, target / destination) for name, destination in biome_targets.items()]
@@ -990,6 +1010,26 @@ for path in sorted(land_root.rglob("*.yml")):
         add_feature_list(path, "structures", ["FANTASY_WITCH_HUTS"])
     if re.search(r"(?m)^id: (WOODED_BUTTES|ROCKY_GRASSLAND)$", text):
         add_feature_list(path, "structures", ["FANTASY_STONE_CIRCLES"])
+    if re.search(r"(?m)^id: (DESERT)$", text):
+        add_feature_list(path, "structures", ["FANTASY_SUN_TOMBS"])
+    if re.search(r"(?m)^id: (COLD_STEPPE)$", text):
+        add_feature_list(path, "structures", ["FANTASY_BURIAL_MOUNDS"])
+    if re.search(r"(?m)^id: (ROCKY_GRASSLAND)$", text):
+        add_feature_list(path, "structures", ["FANTASY_FORGES"])
+    if re.search(r"(?m)^id: (FLOWERING_FOREST)$", text):
+        add_feature_list(path, "structures", ["FANTASY_GLASSHOUSES"])
+    if re.search(r"(?m)^id: (PINE_BARRENS)$", text):
+        add_feature_list(path, "structures", ["FANTASY_TIMBER_STOCKADES"])
+    if re.search(r"(?m)^id: (SNOWY_TAIGA)$", text):
+        add_feature_list(path, "structures", ["FANTASY_SMOKEHOUSES"])
+    if re.search(r"(?m)^id: (TAIGA_CLEARING)$", text):
+        add_feature_list(path, "structures", ["FANTASY_HUNTING_LODGES"])
+    if re.search(r"(?m)^id: (SUNFLOWER_PRAIRIE)$", text):
+        add_feature_list(path, "structures", ["FANTASY_HAY_BARNS"])
+    if re.search(r"(?m)^id: (PALM_BEACH)$", text):
+        add_feature_list(path, "structures", ["FANTASY_BEACHED_CUTTERS"])
+    if re.search(r"(?m)^id: (SHALE_BEACH)$", text):
+        add_feature_list(path, "structures", ["FANTASY_SALT_PANS"])
     worldwide_biome_count += 1
 if worldwide_biome_count < 100:
     raise SystemExit(f"Expected broad surface-land coverage, found only {worldwide_biome_count} biome files")

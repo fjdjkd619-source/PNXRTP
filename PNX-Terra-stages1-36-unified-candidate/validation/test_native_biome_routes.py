@@ -10,6 +10,16 @@ import yaml
 
 
 ROUTES = {
+    "FLOWERING_FOREST": ("climate", "temperate-warm-flat", "biomes/land/temperate/subtropical_humid/forest/flowering_forest.yml",
+                   ("BROADLEAF_FOREST",), ("MIXED_FLOWER_COVER", "FANTASY_GLASSHOUSES"), ("GRASS",)),
+    "SUNFLOWER_PRAIRIE": ("climate", "boreal-hot-flat", "biomes/land/continental/humid_continental/plain/sunflower_prairie.yml",
+                   ("PRAIRIE",), ("SUNFLOWER_COVER", "FANTASY_HAY_BARNS"), ("GRASS",)),
+    "TAIGA_CLEARING": ("climate", "boreal-warm", "biomes/land/continental/humid_continental/plain/taiga_clearing.yml",
+                   ("EQ_LAND",), ("MOSSY_BOULDERS", "FANTASY_HUNTING_LODGES"), ("STONY_GRASS",)),
+    "PINE_BARRENS": ("climate", "boreal-coast-flat", "biomes/land/maritime/dry/pine_barrens.yml",
+                   ("EQ_FLAT_ERODED",), ("FERNS", "FANTASY_TIMBER_STOCKADES"), ("PINE_BARRENS",)),
+    "COLD_STEPPE": ("climate", "cold-steppe-flat", "biomes/land/dry/cold_semi_arid/cold_steppe.yml",
+                   ("EQ_LAND",), ("DRY_GRASS", "FANTASY_BURIAL_MOUNDS"), ("PACKED_MUDDY_GRASS",)),
     "SAKURA_GROVE": ("climate", "temperate-warm-flat", "biomes/land/temperate/oceanic/forest/sakura_grove.yml",
                    ("EQ_MULTI_TERRACED_LAND", "TEMPERATE_MOUNTAINS"), ("SAKURA_TREES", "FANTASY_MOON_PAVILIONS"), ("MOSS_STONE",)),
     "DARK_FOREST": ("climate", "temperate-warm-flat", "biomes/land/temperate/oceanic/forest/dark_forest.yml",

@@ -59,6 +59,16 @@ required = {
     "fantasy_moon_pavilion",
     "fantasy_witch_hut",
     "fantasy_stone_circle",
+    "fantasy_sun_tomb",
+    "fantasy_burial_mound",
+    "fantasy_forge",
+    "fantasy_glasshouse",
+    "fantasy_timber_stockade",
+    "fantasy_smokehouse",
+    "fantasy_hunting_lodge",
+    "fantasy_hay_barn",
+    "fantasy_beached_cutter",
+    "fantasy_salt_pan",
     "fantasy_village", "fantasy_water_bridge",
 }
 missing = sorted(required - set(entries))
