@@ -107,10 +107,12 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
             if(targets.get(target)!=barrier)
                 throw new IllegalStateException("Target barrier changed while registration was in progress");
             if(requestDependencies){
-                for(ChunkPos anchor:barrier.envelope){
+                for (int i = barrier.completedAnchors.nextClearBit(0); i < barrier.envelope.size;
+                     i = barrier.completedAnchors.nextClearBit(i + 1)) {
+                    ChunkPos anchor = barrier.envelope.at(i);
                     // A source anchor already being populated in this runtime will publish its own
                     // completion marker. Re-requesting it can recursively queue/reset its stage.
-                    if(!barrier.isCompleted(anchor)&&!sessions.containsKey(anchor)
+                    if(!sessions.containsKey(anchor)
                             &&requestedAnchors.add(anchor)) {
                         submittingAnchors.add(anchor);
                         toRequest.add(anchor);
@@ -260,14 +262,15 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         try {
             barrier.retryScheduled = false;
             if (closed || barrier.ready.isDone()) return;
-            for (ChunkPos anchor : barrier.envelope) {
-                boolean anchorCompleted = barrier.isCompleted(anchor);
-                if (anchorCompleted) completedAnchors++;
+            completedAnchors = barrier.completedCount;
+            for (int i = barrier.completedAnchors.nextClearBit(0); i < barrier.envelope.size;
+                 i = barrier.completedAnchors.nextClearBit(i + 1)) {
+                ChunkPos anchor = barrier.envelope.at(i);
                 // An accepted generation request is already in PNX's queue or running. Reissuing
                 // it can reset a live anchor back to GENERATED in the runtime requester, causing
                 // duplicate population and invalidating its active AnchorSession. Retry only
                 // requests that were rejected (queue full) or never accepted.
-                if (anchorCompleted || sessions.containsKey(anchor)) continue;
+                if (sessions.containsKey(anchor)) continue;
                 if (requestedAnchors.contains(anchor)) {
                     // A requester invocation reserved by another target is not yet visible to
                     // PNX queue inspection. Never reclaim it while that call is still executing.
@@ -361,8 +364,9 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         List<ChunkPos> candidates=new ArrayList<>();
         lock.lock();try{
             if(closed||barrier.ready.isDone()||targets.get(barrier.target)!=barrier)return;
-            for(ChunkPos anchor:barrier.envelope){
-                if(!barrier.isCompleted(anchor))candidates.add(anchor);
+            for (int i = barrier.completedAnchors.nextClearBit(0); i < barrier.envelope.size;
+                 i = barrier.completedAnchors.nextClearBit(i + 1)) {
+                candidates.add(barrier.envelope.at(i));
             }
         }finally{lock.unlock();}
         if(candidates.isEmpty())return;
@@ -429,7 +433,6 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         final CompletableFuture<Void> ready=new CompletableFuture<>();
         boolean retryScheduled;
         TargetBarrier(ChunkPos target,AnchorEnvelope envelope,int maxReachX,int maxReachZ){this.target=target;this.envelope=envelope;this.maxReachX=maxReachX;this.maxReachZ=maxReachZ;this.completedAnchors=new BitSet(envelope.size);}
-        boolean isCompleted(ChunkPos anchor){return completedAnchors.get(envelope.indexOf(anchor));}
         void markCompleted(ChunkPos anchor){int index=envelope.indexOf(anchor);if(!completedAnchors.get(index)){completedAnchors.set(index);completedCount++;}}
     }
 
@@ -439,6 +442,10 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         AnchorEnvelope(int minX,int maxX,int minZ,int maxZ,int size){
             this.minX=minX;this.maxX=maxX;this.minZ=minZ;this.maxZ=maxZ;this.size=size;
             this.width=Math.addExact(Math.subtractExact(maxZ,minZ),1);
+        }
+        // Inverse of indexOf. Skip completed runs directly without retaining a coordinate array.
+        ChunkPos at(int index) {
+            return new ChunkPos(minX + index / width, minZ + index % width);
         }
         int indexOf(ChunkPos pos){
             if(pos.x()<minX||pos.x()>maxX||pos.z()<minZ||pos.z()>maxZ)

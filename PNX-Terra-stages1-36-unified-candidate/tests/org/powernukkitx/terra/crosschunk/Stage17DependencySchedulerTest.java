@@ -95,6 +95,29 @@ public final class Stage17DependencySchedulerTest {
             check(ready.isDone(),"wide target barrier releases after final source anchor");
         }
 
+        // Non-square envelope crosses multiple BitSet words. Preserve holes and row order.
+        var offsetTarget = new ChunkPos(-21, 7);
+        var ordered = new ArrayList<>(CrossChunkDependencyScheduler.expectedAnchors(offsetTarget, 256, 32));
+        var pending = new ArrayList<>(ordered);
+        List<ChunkPos> submitted = new CopyOnWriteArrayList<>();
+        try (var journal = new PlacementJournal(journalRoot.resolve("holes.wal"));
+             var scheduler = new CrossChunkDependencyScheduler("world", journal, anchor -> submitted.add(anchor))) {
+            for (int index : new int[]{0, 4, 5, 63, 64, 65, 127, 128, 164}) {
+                ChunkPos anchor = ordered.get(index);
+                scheduler.openAnchor(anchor).finishPopulation();
+                pending.remove(anchor);
+            }
+            var ready = scheduler.registerTarget(offsetTarget, 256, 32, true);
+            check(submitted.equals(pending), "only clear bits requested in row order");
+            scheduler.registerTarget(offsetTarget, 256, 32, true);
+            check(submitted.equals(pending), "no repeated accepted requests");
+            for (ChunkPos anchor : pending) {
+                check(!ready.isDone(), "missing source must block asymmetric barrier");
+                scheduler.openAnchor(anchor).finishPopulation();
+            }
+            ready.get(2, TimeUnit.SECONDS);
+        }
+
         Path requestWal=journalRoot.resolve("request-world.wal");
         try(PlacementJournal journal=new PlacementJournal(requestWal)){
             AtomicInteger attempts=new AtomicInteger();
