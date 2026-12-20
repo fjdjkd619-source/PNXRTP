@@ -95,9 +95,9 @@
  
          if (requireProvider() instanceof LevelDBProvider levelDBProvider) {
 -            levelDBProvider.tickBiomeSnowPrecipitation(chunk, tickSpeed);
-+            if (generator instanceof Chunk.RegionalClimate climate && chunk.getExtraData().containsIntArray(Chunk.SURFACE_KEY) && getDimensionData().getDimensionId() == DIMENSION_OVERWORLD) {
++            if (generator instanceof Chunk.RegionalClimate climate && getDimensionData().getDimensionId() == DIMENSION_OVERWORLD) {
 +                if (chunk instanceof Chunk live && live.isGenerationComplete() && live.isAvailable()
-+                        && ((getCurrentTick() + 31L * live.getX() + 17L * live.getZ()) & 15) == 0) {
++                        && ((getCurrentTick() + 31L * live.getX() + 17L * live.getZ()) & 15) == 0 && live.getExtraData().containsIntArray(Chunk.SURFACE_KEY)) {
 +                    climate.tickSurface(this, live);
 +                }
 +            } else {

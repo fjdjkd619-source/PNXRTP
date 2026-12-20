@@ -1,5 +1,8 @@
 package org.powernukkitx.level.format;
 
+import org.powernukkitx.block.BlockAir;
+import org.powernukkitx.block.BlockSnowLayer;
+import org.powernukkitx.block.property.CommonBlockProperties;
 import java.io.ByteArrayInputStream;
 import java.lang.reflect.Proxy;
 import java.util.Arrays;
@@ -36,7 +39,13 @@ public final class SeasonalSurfaceContract {
         chunk.setBlockState(3, 64, 5, ice, 0);
         if (chunk.changeSurface(3, 64, 5, ice, water, -1, 0))
             throw new AssertionError("player ice overwritten");
+        var snow = BlockSnowLayer.PROPERTIES.getDefaultState();
+        var two = snow.setPropertyValue(BlockSnowLayer.PROPERTIES, CommonBlockProperties.HEIGHT, 1);
+        int mark = (128 << 3) | 2;
+        if (!chunk.changeSurface(1, 64, 0, BlockAir.STATE, two, 0, mark))
+            throw new AssertionError("storm snow");
         int[] expected = columns.clone();
+        expected[1] = mark;
         expected[0] = (127 << 3) | 5;
         expected[83] = -1;
         byte[] bytes = LevelDBChunkSerializer.INSTANCE.writeBigEndian(chunk.getExtraData());
@@ -45,6 +54,13 @@ public final class SeasonalSurfaceContract {
             chunk.setExtraData(restored);
             if (!Arrays.equals(expected, restored.getIntArray(Chunk.SURFACE_KEY)) || restored.getInt("other") != 19)
                 throw new AssertionError("seasonal chunk metadata");
+            if (!chunk.changeSurface(1, 64, 0, two, snow, mark, mark - 1))
+                throw new AssertionError("snow melt after reload");
+            chunk.setBlockState(1, 64, 0, BlockAir.STATE, 0);
+            chunk.setBlockState(1, 64, 0, snow, 0);
+            if (chunk.changeSurface(1, 64, 0, snow, BlockAir.STATE, mark - 1, 0)
+                    || restored.getIntArray(Chunk.SURFACE_KEY)[1] != -1)
+                throw new AssertionError("replaced snow still owned");
             if (!chunk.changeSurface(0, 63, 0, ice, water, frozen, 0)
                     || chunk.getBlockState(0, 63, 0) != water || restored.getIntArray(Chunk.SURFACE_KEY)[0] != 0)
                 throw new AssertionError("thaw after metadata reload");
