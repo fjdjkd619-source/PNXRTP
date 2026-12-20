@@ -1737,40 +1737,56 @@ def main() -> None:
         if structure_id in ("fantasy_castle_keep", "fantasy_ancient_city", "fantasy_underground_catacombs"):
             castle = structure_id == "fantasy_castle_keep"
             city = structure_id == "fantasy_ancient_city"
-            def clear(x, y, z):
-                block = final_block_by_coordinate.get((x,y,z))
-                return block == "minecraft:air" or ((castle or city) and block is None)
+            def check_routes(layout, side):
+                def clear(x, y, z):
+                    block = layout.get((x,y,z))
+                    return block == "minecraft:air" or ((castle or city) and block is None)
 
-            # Feet positions. Check the higher head clearance during a one-block step.
-            reachable = set()
-            pending = [(0,1,-15)] if castle else [(0,-6,-8)]
+                # Feet positions. Check the higher head clearance during a one-block step.
+                reachable = set()
+                pending = [(0,1,-15)] if castle else [(0,-6,-8)]
+                if city:
+                    pending = [(0,1,-32)]
+                while pending:
+                    x,y,z = pending.pop()
+                    if (x,y,z) in reachable or not clear(x,y,z) or not clear(x,y+1,z):
+                        continue
+                    floor = layout.get((x,y-1,z))
+                    if floor in (None, "minecraft:air", "minecraft:water", "minecraft:lantern",
+                                 "minecraft:stone_brick_wall", "minecraft:oak_sign", "minecraft:iron_bars"):
+                        continue
+                    reachable.add((x,y,z))
+                    for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):
+                        for dy in (-1,0,1):
+                            if dy == 1 and not clear(x,y+2,z):
+                                continue
+                            if dy == -1 and not clear(x+dx,y+1,z+dz):
+                                continue
+                            pending.append((x+dx,y+dy,z+dz))
+                if city:
+                    goals = {(0,1,32),(-32,1,0),(32,1,0),(0,4,0),(0,9,0),(0,14,-3)}
+                    goals.update((x,1,z) for x in (-25,25) for z in (-9,9))
+                    goals.update((side*24,y,-side*25) for y in (1,5,9))
+                    require((-side*24,0,side*25) not in layout, "two royal precincts selected")
+                    goals.update((x,1,z) for x in (-9,9) for z in (-22,-9,9,22))
+                elif castle:
+                    goals = {(0,2,-3),(0,6,0),(0,10,0),(-13,8,0),(13,8,0)}
+                    goals.update((x,y,z) for x in (-13,13) for z in (-12,12) for y in (4,8,12))
+                else:
+                    goals = {(0,-6,8),(-13,-6,1),(13,-6,1),(-12,-2,5),(12,-2,5)}
+                require(goals <= reachable, f"{structure_id} inaccessible: {goals - reachable}")
             if city:
-                pending = [(0,1,-32)]
-            while pending:
-                x,y,z = pending.pop()
-                if (x,y,z) in reachable or not clear(x,y,z) or not clear(x,y+1,z):
-                    continue
-                floor = final_block_by_coordinate.get((x,y-1,z))
-                if floor in (None, "minecraft:air", "minecraft:water", "minecraft:lantern",
-                             "minecraft:stone_brick_wall", "minecraft:oak_sign", "minecraft:iron_bars"):
-                    continue
-                reachable.add((x,y,z))
-                for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):
-                    for dy in (-1,0,1):
-                        if dy == 1 and not clear(x,y+2,z):
-                            continue
-                        if dy == -1 and not clear(x+dx,y+1,z+dz):
-                            continue
-                        pending.append((x+dx,y+dy,z+dz))
-            if city:
-                goals = {(0,1,32),(-32,1,0),(32,1,0),(0,4,0),(0,9,0),(0,14,-3)}
-                goals.update((x,1,z) for x in (-9,9) for z in (-22,-9,9,22))
-            elif castle:
-                goals = {(0,2,-3),(0,6,0),(0,10,0),(-13,8,0),(13,8,0)}
-                goals.update((x,y,z) for x in (-13,13) for z in (-12,12) for y in (4,8,12))
+                common, variants = script_text.split("num court = randomInt(2);")
+                require(variants.strip().startswith("if (court == 0) {") and variants.strip().endswith("}"),
+                        "missing royal precinct selector")
+                west, east = variants.split("} else {")
+                for side, branch in ((-1, west), (1, east)):
+                    layout = {}
+                    for match in re.finditer(r'block\((-?\d+), (-?\d+), (-?\d+), "([^"]+)"\);', common + branch):
+                        layout[tuple(map(int, match.groups()[:3]))] = match[4]
+                    check_routes(layout, side)
             else:
-                goals = {(0,-6,8),(-13,-6,1),(13,-6,1),(-12,-2,5),(12,-2,5)}
-            require(goals <= reachable, f"{structure_id} inaccessible: {goals - reachable}")
+                check_routes(final_block_by_coordinate, 0)
         if structure_id == "fantasy_underground_catacombs":
             placed_coordinates = set(coordinates)
             # The three chambers must remain joined by two unobstructed,
