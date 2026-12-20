@@ -14,6 +14,15 @@ public final class SeasonalClimateModelTest {
         mappedBiomeClimateDrivesWeather();
         surfaceCycle();
         stormWindows();
+        var dawn = new SeasonalClimateModel.State(SeasonalClimateModel.Season.AUTUMN,
+                SeasonalClimateModel.Weather.CLEAR, 0.4);
+        int valley = 0, grove = 0;
+        for (int x = -128; x < 128; x++) {
+            if (SeasonalClimateModel.mist(dawn, "forest", .8, 0, 42, x, 1) == SeasonalClimateModel.Mist.VALLEY) valley++;
+            if (SeasonalClimateModel.mist(dawn, "terra:ENCHANTED_GROVE", .8, 0, 42, x, 1) == SeasonalClimateModel.Mist.GROVE) grove++;
+            check(SeasonalClimateModel.mist(dawn, "forest", .8, 6000, 42, x, 1) == SeasonalClimateModel.Mist.NONE, "midday mist");
+        }
+        check(valley > 0 && grove > valley && grove < 256, "regional mist");
         rejectsInvalidInputs();
         System.out.println("SeasonalClimateModelTest: PASS");
     }

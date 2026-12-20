@@ -91,6 +91,21 @@ public final class SeasonalClimateModel {
         return new State(season, weather, temperature, intense);
     }
 
+    enum Mist { NONE, VALLEY, GROVE, WHITEOUT }
+
+    static Mist mist(State state, String biome, double humidity, long time, long seed, int rx, int rz) {
+        if (state.intense() && state.effectiveTemperature() <= 0.05) return Mist.WHITEOUT;
+        long clock = Math.floorMod(time, 24000L);
+        if (state.weather() == Weather.THUNDER || (clock >= 2400 && clock < 21600)) return Mist.NONE;
+        int roll = (int) mix64(seed ^ (long) rx * 0x9E3779B97F4A7C15L
+                ^ (long) rz * 0xC2B2AE3D27D4EB4FL ^ ((time + 2400) / 24000L)) & 15;
+        String id = biome.substring(biome.lastIndexOf(':') + 1).toUpperCase(Locale.ROOT);
+        if (id.equals("ENCHANTED_GROVE") && roll < 10
+                || id.equals("CRYSTAL_HIGHLANDS") && roll < 5) return Mist.GROVE;
+        return humidity >= 0.65 && roll < (state.season() == Season.AUTUMN ? 8 : 4)
+                ? Mist.VALLEY : Mist.NONE;
+    }
+
     // A coprime stride visits all columns once per 4096 level ticks.
     static int surfaceColumn(long tick, int cx, int cz) {
         return (int) ((tick >>> 4) * 157 + cx * 73L + cz * 113L) & 255;

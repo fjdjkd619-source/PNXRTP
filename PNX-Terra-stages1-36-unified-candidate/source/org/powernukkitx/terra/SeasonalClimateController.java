@@ -15,6 +15,7 @@ public final class SeasonalClimateController implements Runnable {
     // Accessed only by the synchronous controller task. Never retain disconnected players.
     private final java.util.Set<Player> intensePlayers =
             java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+    private static final java.util.Map<Player, SeasonalClimateModel.Mist> mists = new java.util.WeakHashMap<>();
     private static final int RAIN_INTENSITY = 36_000;
     private static final int THUNDER_INTENSITY = 58_000;
     private static final AtomicBoolean REPORTED_FAILURE = new AtomicBoolean();
@@ -22,7 +23,16 @@ public final class SeasonalClimateController implements Runnable {
     @Override
     public void run() {
         for (Level level : Server.getInstance().getLevels().values()) {
-            if (!(level.getGenerator() instanceof TerraGenerator generator)) continue;
+            if (!(level.getGenerator() instanceof TerraGenerator generator)) {
+                if (!mists.isEmpty()) for (Player player : level.getPlayers().values()) {
+                    try {
+                        fog(player, SeasonalClimateModel.Mist.NONE);
+                    } catch (RuntimeException failure) {
+                        reportFailure(failure);
+                    }
+                }
+                continue;
+            }
             for (Player player : level.getPlayers().values()) {
                 try {
                     apply(level, generator, player);
@@ -36,10 +46,11 @@ public final class SeasonalClimateController implements Runnable {
     public static void resetOnlinePlayers() {
         try {
             for (Level level : Server.getInstance().getLevels().values()) {
-                if (!(level.getGenerator() instanceof TerraGenerator)) continue;
+
                 for (Player player : level.getPlayers().values()) {
                     try {
-                        level.sendWeather(player);
+                        fog(player, SeasonalClimateModel.Mist.NONE);
+                        if (level.getGenerator() instanceof TerraGenerator) level.sendWeather(player);
                     } catch (RuntimeException failure) {
                         reportFailure(failure);
                     }
@@ -71,6 +82,29 @@ public final class SeasonalClimateController implements Runnable {
             case THUNDER -> Level.WeatherDisplay.THUNDER;
         };
         transition(player, desired, climate.intense());
+        fog(player, SeasonalClimateModel.mist(climate, biomeId,
+                registeredBiome == null ? 0 : registeredBiome.second().getDownfall(),
+                Math.max(0L, level.getTime()), level.getSeed(), x >> 8, z >> 8));
+    }
+
+    // Overlay a vanilla preset without writing transient climate to player NBT.
+    private static void fog(Player player, SeasonalClimateModel.Mist desired) {
+        if (mists.getOrDefault(player, SeasonalClimateModel.Mist.NONE) == desired) return;
+        if (desired == SeasonalClimateModel.Mist.NONE) {
+            player.sendFogStack();
+            mists.remove(player);
+            return;
+        }
+        var packet = new org.cloudburstmc.protocol.bedrock.packet.PlayerFogPacket();
+        packet.getFogStack().addAll(player.getFogStack());
+        packet.getFogStack().add(switch (desired) {
+            case GROVE -> "minecraft:fog_warped_forest";
+            case WHITEOUT -> "minecraft:fog_basalt_deltas";
+            case VALLEY -> "minecraft:fog_pale_garden";
+            default -> throw new IllegalArgumentException();
+        });
+        player.sendPacketImmediately(packet);
+        mists.put(player, desired);
     }
 
     private void transition(Player player, Level.WeatherDisplay desired, boolean intense) {
