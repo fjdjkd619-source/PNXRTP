@@ -1713,6 +1713,28 @@ def main() -> None:
                         for cell in crypt_lintel_cells),
                     "fantasy_underground_crypt: connector lintels are missing or altered")
         if structure_id == "fantasy_underground_catacombs":
+            def clear(x, y, z):
+                return final_block_by_coordinate.get((x,y,z)) == "minecraft:air"
+
+            # Feet positions. Check the higher head clearance during a one-block step.
+            reachable = set()
+            pending = [(0,-6,-8)]
+            while pending:
+                x,y,z = pending.pop()
+                if (x,y,z) in reachable or not clear(x,y,z) or not clear(x,y+1,z):
+                    continue
+                if final_block_by_coordinate.get((x,y-1,z)) in (None, "minecraft:air"):
+                    continue
+                reachable.add((x,y,z))
+                for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):
+                    for dy in (-1,0,1):
+                        if dy == 1 and not clear(x,y+2,z):
+                            continue
+                        if dy == -1 and not clear(x+dx,y+1,z+dz):
+                            continue
+                        pending.append((x+dx,y+dy,z+dz))
+            goals = {(0,-6,8),(-13,-6,1),(13,-6,1),(-12,-2,5),(12,-2,5)}
+            require(goals <= reachable, f"catacomb passages or galleries inaccessible: {goals - reachable}")
             placed_coordinates = set(coordinates)
             # The three chambers must remain joined by two unobstructed,
             # three-wide doorways through the full six-block interior height.
