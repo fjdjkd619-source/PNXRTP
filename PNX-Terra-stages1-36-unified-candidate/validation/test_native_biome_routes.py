@@ -240,8 +240,8 @@ def validate(config: Path) -> None:
         if distributor.get("type") == "PADDED_GRID":
             grids[feature["id"]] = tuple(distributor[field] for field in ("width", "padding", "salt"))
     shared = {name for name, grid in grids.items() if grid == (1088, 128, 48500)}
-    if len(shared) != 63:
-        raise ValueError(f"Expected 63 regional sites on shared grid, found {len(shared)}")
+    if len(shared) != 81:
+        raise ValueError(f"Expected 81 regional sites on shared grid, found {len(shared)}")
     for key, (_, biome) in biome_defs.items():
         if biome.get("abstract") or biome.get("type") != "BIOME":
             continue

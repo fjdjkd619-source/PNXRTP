@@ -189,6 +189,24 @@ FEATURE_FILES=(
   crystal_choirs.yml
   spore_terraces.yml
   abyss_checkpoints.yml
+  spring_bathhouses.yml
+  cacao_dryers.yml
+  jaguar_courts.yml
+  polar_survey_camps.yml
+  avalanche_fences.yml
+  dark_citadels.yml
+  hide_tannerys.yml
+  spore_bells.yml
+  caravanserais.yml
+  oil_cisterns.yml
+  tree_forts.yml
+  sky_burials.yml
+  rune_librarys.yml
+  harvest_fairs.yml
+  ice_boathouses.yml
+  cliff_kilns.yml
+  pearl_diver_camps.yml
+  tidal_clocks.yml
   charcoal_kilns.yml
 )
 STRUCTURE_FILES=(
@@ -323,6 +341,24 @@ STRUCTURE_FILES=(
   fantasy_crystal_choir.tesf
   fantasy_spore_terrace.tesf
   fantasy_abyss_checkpoint.tesf
+  fantasy_spring_bathhouse.tesf
+  fantasy_cacao_dryer.tesf
+  fantasy_jaguar_court.tesf
+  fantasy_polar_survey_camp.tesf
+  fantasy_avalanche_fence.tesf
+  fantasy_dark_citadel.tesf
+  fantasy_hide_tannery.tesf
+  fantasy_spore_bell.tesf
+  fantasy_caravanserai.tesf
+  fantasy_oil_cistern.tesf
+  fantasy_tree_fort.tesf
+  fantasy_sky_burial.tesf
+  fantasy_rune_library.tesf
+  fantasy_harvest_fair.tesf
+  fantasy_ice_boathouse.tesf
+  fantasy_cliff_kiln.tesf
+  fantasy_pearl_diver_camp.tesf
+  fantasy_tidal_clock.tesf
   fantasy_charcoal_kiln.tesf
 )
 for feature_file in "${FEATURE_FILES[@]}"; do
