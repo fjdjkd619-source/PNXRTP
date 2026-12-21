@@ -34,7 +34,8 @@ for patch in \
   "$ROOT/patches/55-terra-placement-guard-wiring.patch" \
   "$ROOT/patches/59-compact-biome-grid.patch" \
   "$ROOT/patches/60-inline-extrusion-range.patch" \
-  "$ROOT/patches/61-publish-context-and-biome-tags.patch"; do
+  "$ROOT/patches/61-publish-context-and-biome-tags.patch" \
+  "$ROOT/patches/62-registry-replacement-and-views.patch"; do
   echo "Applying $(basename "$patch")"
   git -C "$TERRA" apply --check "$patch"
   git -C "$TERRA" apply "$patch"

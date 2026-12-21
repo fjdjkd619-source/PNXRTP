@@ -490,15 +490,15 @@ The original A01–A201 findings above are hypotheses, including follow-up lines
 |A114|P1|K|PENDING| |
 |A115|P1|K|PENDING| |
 |A116|P1|K|PENDING| |
-|A117|P0|R|PENDING| |
-|A118|P3|R|PENDING| |
-|A119|P3|R|PENDING| |
-|A120|P0|R|PENDING| |
-|A121|P3|R|PENDING| |
+|A117|P0|R|FIXED|Terra 62 OpenRegistryImpl indexes keys once and resolves their current values. TerraRegistryTest verified one retained key after 1000 equal-key replacements, fresh access state, clear and checked rejection.|
+|A118|P3|R|FIXED|Terra 62 OpenRegistryImpl drops the global miss sentinel and per-read counter. Only first access matters to getDeadEntries. TerraRegistryTest verified misses, replacements and first use through wrappers.|
+|A119|P3|R|FIXED|Terra 62 uses direct empty and single-key lookup through Open, Checked and Locked registries. TerraRegistryTest verified qualified names, namespace collisions and custom reducers. No server speedup inferred.|
+|A120|P0|R|FIXED|Terra 62 protects live key views in LockedRegistryImpl and OpenRegistryImpl. TerraRegistryTest reproduced mutation through the old wrapper, then verified rejection without index divergence in the patched jar.|
+|A121|P3|R|NOT_REPRODUCIBLE|JDK 21 warmed -Xbatch, 4096 keys, 3 x 2000000 RegistryKey.hashCode calls. ThreadMXBean measured zero allocated bytes in both original and arithmetic versions, equal checksums. Retained original. TerraRegistryTest checks hash parity.|
 |A122|P1|K|PENDING| |
 |A123|P0|K|PENDING| |
 |A124|P2|P|PENDING| |
-|A125|P4|R|PENDING| |
+|A125|P4|R|FIXED|Terra 62 Registry and OpenRegistryImpl use joining with unchanged separators, sort policy and empty-list branch. TerraRegistryTest verified both candidates and exactly three diagnostic lines for ambiguity.|
 |A126|P1|E|PENDING| |
 |A127|P1|E|PENDING| |
 |A128|P0|E|PENDING| |
@@ -508,7 +508,7 @@ The original A01–A201 findings above are hypotheses, including follow-up lines
 |A132|P4|E|PENDING| |
 |A133|P3|E|PENDING| |
 |A134|P4|E|PENDING| |
-|A135|P0|R|FIXED|Terra 61 Lazy publishes after success, drops its captured supplier and handles null. TerraContextTagTest raced six readers and recovered from a throwing factory.|
+|A135|P0|R|FIXED|1c5d78e. Terra 61 Lazy publishes after success, drops its captured supplier and handles null. TerraContextTagTest raced six readers and recovered from a throwing factory.|
 |A136|P1|I|PENDING| |
 |A137|P1|I|PENDING| |
 |A138|P3|N|PENDING| |
@@ -555,21 +555,21 @@ The original A01–A201 findings above are hypotheses, including follow-up lines
 |A179|P2|B|PENDING| |
 |A180|P1|B|PENDING| |
 |A181|P1|B|PENDING| |
-|A182|P2|G|FIXED|Terra 61 BiomeTagFlattener snapshots the first unique occurrence in a pack-local map. TerraContextTagTest reduced six input entries to three stable boolean slots and changed the source list.|
-|A183|P2|G|FIXED|Terra 61 BiomeTagFlattener snapshots the first unique occurrence in a pack-local map. TerraContextTagTest reduced six input entries to three stable boolean slots and changed the source list.|
-|A184|P2|G|FIXED|Terra 61 BiomeTagFlattener snapshots the first unique occurrence in a pack-local map. TerraContextTagTest reduced six input entries to three stable boolean slots and changed the source list.|
-|A185|P0|G|FIXED|Terra 61 SingleTagQuery reads one holder, handles unknown tags and has no shared index. TerraContextTagTest passed 100000 mixed queries across differently ordered packs, a missing tag and a pre-index biome.|
-|A186|P0|G|FIXED|Terra 61 SingleTagQuery reads one holder, handles unknown tags and has no shared index. TerraContextTagTest passed 100000 mixed queries across differently ordered packs, a missing tag and a pre-index biome.|
-|A187|P2|G|FIXED|Terra 61 SingleTagQuery reads one holder, handles unknown tags and has no shared index. TerraContextTagTest passed 100000 mixed queries across differently ordered packs, a missing tag and a pre-index biome.|
-|A188|P0|G|FIXED|Terra 61 SingleTagQuery reads one holder, handles unknown tags and has no shared index. TerraContextTagTest passed 100000 mixed queries across differently ordered packs, a missing tag and a pre-index biome.|
+|A182|P2|G|FIXED|1c5d78e. Terra 61 BiomeTagFlattener snapshots the first unique occurrence in a pack-local map. TerraContextTagTest reduced six input entries to three stable boolean slots and changed the source list.|
+|A183|P2|G|FIXED|1c5d78e. Terra 61 BiomeTagFlattener snapshots the first unique occurrence in a pack-local map. TerraContextTagTest reduced six input entries to three stable boolean slots and changed the source list.|
+|A184|P2|G|FIXED|1c5d78e. Terra 61 BiomeTagFlattener snapshots the first unique occurrence in a pack-local map. TerraContextTagTest reduced six input entries to three stable boolean slots and changed the source list.|
+|A185|P0|G|FIXED|1c5d78e. Terra 61 SingleTagQuery reads one holder, handles unknown tags and has no shared index. TerraContextTagTest passed 100000 mixed queries across differently ordered packs, a missing tag and a pre-index biome.|
+|A186|P0|G|FIXED|1c5d78e. Terra 61 SingleTagQuery reads one holder, handles unknown tags and has no shared index. TerraContextTagTest passed 100000 mixed queries across differently ordered packs, a missing tag and a pre-index biome.|
+|A187|P2|G|FIXED|1c5d78e. Terra 61 SingleTagQuery reads one holder, handles unknown tags and has no shared index. TerraContextTagTest passed 100000 mixed queries across differently ordered packs, a missing tag and a pre-index biome.|
+|A188|P0|G|FIXED|1c5d78e. Terra 61 SingleTagQuery reads one holder, handles unknown tags and has no shared index. TerraContextTagTest passed 100000 mixed queries across differently ordered packs, a missing tag and a pre-index biome.|
 |A189|P2|I|PENDING| |
 |A190|P2|I|PENDING| |
 |A191|P4|I|PENDING| |
-|A192|P0|R|FIXED|Terra 61 Context uses concurrent key creation, serialized resize and published slot writes. TerraContextTagTest passed late keys and six writers across 2000 contexts. Keyed and class-based properties remain independent.|
-|A193|P0|R|FIXED|Terra 61 Context uses concurrent key creation, serialized resize and published slot writes. TerraContextTagTest passed late keys and six writers across 2000 contexts. Keyed and class-based properties remain independent.|
-|A194|P0|R|FIXED|Terra 61 Context uses concurrent key creation, serialized resize and published slot writes. TerraContextTagTest passed late keys and six writers across 2000 contexts. Keyed and class-based properties remain independent.|
-|A195|P3|R|FIXED|Terra 61 Context starts with shared empties, grows on the requested key with geometric spare capacity, and has no wrapper per array. TerraContextTagTest verified absent keys, independent registrations and growth. No JVM allocation claim.|
-|A196|P3|R|FIXED|Terra 61 Context starts with shared empties, grows on the requested key with geometric spare capacity, and has no wrapper per array. TerraContextTagTest verified absent keys, independent registrations and growth. No JVM allocation claim.|
+|A192|P0|R|FIXED|1c5d78e. Terra 61 Context uses concurrent key creation, serialized resize and published slot writes. TerraContextTagTest passed late keys and six writers across 2000 contexts. Keyed and class-based properties remain independent.|
+|A193|P0|R|FIXED|1c5d78e. Terra 61 Context uses concurrent key creation, serialized resize and published slot writes. TerraContextTagTest passed late keys and six writers across 2000 contexts. Keyed and class-based properties remain independent.|
+|A194|P0|R|FIXED|1c5d78e. Terra 61 Context uses concurrent key creation, serialized resize and published slot writes. TerraContextTagTest passed late keys and six writers across 2000 contexts. Keyed and class-based properties remain independent.|
+|A195|P3|R|FIXED|1c5d78e. Terra 61 Context starts with shared empties, grows on the requested key with geometric spare capacity, and has no wrapper per array. TerraContextTagTest verified absent keys, independent registrations and growth. No JVM allocation claim.|
+|A196|P3|R|FIXED|1c5d78e. Terra 61 Context starts with shared empties, grows on the requested key with geometric spare capacity, and has no wrapper per array. TerraContextTagTest verified absent keys, independent registrations and growth. No JVM allocation claim.|
 |A197|P3|U|PENDING| |
 |A198|P3|U|PENDING| |
 |A199|P3|U|PENDING| |
