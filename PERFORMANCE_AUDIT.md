@@ -37,3 +37,11 @@ Coverage increment: four complete small files (PlacementKey, BlockWrite, Placeme
 - A23 Medium: PNXServerWorld inline Sponge NBT parses SNBT on every block write; investigate bounded immutable parsed-template cache with deep-copy ownership and coordinate-specific intents.
 - A24 Medium: PnxPlacementRecordFactory grows an un-sized ArrayList of BlockWrite and then PlacementRecord copies it. Investigate exact capacity and immutable ownership; codec and payload costs covered by A14/A16.
 Coverage: additional PNXServerWorld read/write and entity methods, PNXProtoWorld (thin forwarding, no material finding), PnxPlacementRecordFactory, PnxPlacementCommitter (thin bridge, no independent finding), partial PNXBlockStateDelegate. No runtime changes or benchmark results. Next inspect guard and seasonal hot paths.
+
+## Guard and climate
+- A25 Low: PlacementGuardContext allocates an ArrayDeque per root lifecycle despite disallowing nested root guards; use a single ThreadLocal guard slot with same owner and close checks.
+- A26 Medium: PlacementRuntimeGuard.snapshot freezes two bounds objects and creates snapshot even when caller only checks state; complete also returns snapshot. Separate cheap state access from evidence snapshot, preserve counters and observed bounds.
+- A27 Medium: SeasonalClimateController.apply queries procedural biome provider on each player pass; investigate bounded cache keyed by world, exact relevant coordinates and pack lifecycle, not coarse region alone. Measure on two players before prioritizing.
+- A28 Low: SeasonalClimateModel repeatedly normalizes biome IDs, allocates varargs arrays and Climate/State objects, calls Season.values() per resolve. Precompute immutable biome metadata and enum array; preserve weather/time semantics.
+- A29 Medium: SeasonalClimateModel.drought reconstructs four previous weather windows for eligible grass. Investigate bounded reuse keyed by seed, region, climate inputs and weather window; preserve exact season boundaries.
+Coverage: four complete files PlacementRuntimeGuard, PlacementGuardContext, SeasonalClimateController, SeasonalClimateModel. Guard checks themselves are simple primitive operations; do not remove safety checks. Climate findings lower priority than WAL and generation fan-out. No runtime changes or measurements.
