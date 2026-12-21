@@ -34,8 +34,19 @@ public final class Stage25IntentFinalizationTest {
             List<Runnable> levelTasks=new ArrayList<>();
             ChunkFinalizationCoordinator<FakeChunk> splitCoordinator =
                     new ChunkFinalizationCoordinator<>("world",journal,Runnable::run,levelTasks::add);
+            String projected = splitCoordinator.projectForLighting(target, () -> supported);
+            check(supported.blocks == 1 && supported.entities == 0 && !supported.saved && levelTasks.isEmpty(),
+                    "a passive neighbour only supplies the lighting projection");
+            check(!journal.isChunkApplied("world",target,projected), "passive target cannot be acknowledged");
+            try {
+                splitCoordinator.prepareProjected(target, () -> supported, "different").join();
+                throw new AssertionError("a changed projection was promoted");
+            } catch (CompletionException expected) {
+                check(expected.getCause() instanceof ChunkFinalizationCoordinator.FinalizationException,
+                        "projection mismatch must fail before any actor work");
+            }
             CompletableFuture<ChunkFinalizationCoordinator.Prepared<FakeChunk>> prepareFuture =
-                    splitCoordinator.prepare(target,CompletableFuture.completedFuture(null),()->supported);
+                    splitCoordinator.prepareProjected(target, () -> supported, projected);
             check(supported.blocks==1&&supported.entities==0&&supported.physics==0,
                     "block projection runs before PNX-owned intent executor");
             check(!prepareFuture.isDone()&&levelTasks.size()==1,

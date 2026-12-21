@@ -374,11 +374,11 @@ The original A01–A201 findings above are hypotheses, including follow-up lines
 
 |ID|Priority|Group|Status|Evidence / disposition|
 |---|---|---|---|---|
-|A001|P0|A|IN_PROGRESS| |
+|A001|P0|A|FIXED|53e + TerraGenerator. Target registration now belongs only to apply. Smoke9 exercised 21 lighting projections with exactly the necessary 165 sources. Earlier duplicate registration alone was not the cause.|
 |A002|P1|A|PENDING| |
 |A003|P1|A|PENDING| |
 |A004|P1|A|PENDING| |
-|A005|P0|A|IN_PROGRESS| |
+|A005|P0|A|FIXED|53e + PnxCrossChunkFinalizer. Only lit chunks stage actors and schedule a sync save after COMPLETE. Stage18/25/27 and Smoke9 WAL + DB matched 5/5. Tick latency remains a separate measurement.|
 |A006|P4|S|PENDING| |
 |A007|P1|J|PENDING| |
 |A008|P1|J|PENDING| |
@@ -393,9 +393,9 @@ The original A01–A201 findings above are hypotheses, including follow-up lines
 |A017|P1|T|PENDING| |
 |A018|P1|T|PENDING| |
 |A019|P1|T|PENDING| |
-|A020|P1|T|PENDING| |
+|A020|P1|T|IN_PROGRESS|Smoke8 vs Smoke9 differed at 65 of 165 shared anchor fingerprints, often on boundary reads. Isolate neighbour terrain and staged water layers before declaring deterministic parity.|
 |A021|P2|T|PENDING| |
-|A022|P0|T|PENDING| |
+|A022|P0|T|IN_PROGRESS|Smoke8 vs Smoke9 differed at 65 of 165 shared anchor fingerprints, often on boundary reads. Isolate neighbour terrain and staged water layers before declaring deterministic parity.|
 |A023|P2|T|PENDING| |
 |A024|P2|T|PENDING| |
 |A025|P3|T|PENDING| |
@@ -416,13 +416,13 @@ The original A01–A201 findings above are hypotheses, including follow-up lines
 |A040|P1|J|PENDING| |
 |A041|P1|J|PENDING| |
 |A042|P1|J|PENDING| |
-|A043|P1|J|PENDING| |
+|A043|P1|J|CONFIRMED|restart71 worker stack reaches forceDirectory while rebuilding derived shards from 72103 frames. Need byte-identical bounded rebuild and validated interrupted recovery.|
 |A044|P0|J|PENDING| |
 |A045|P2|T|PENDING| |
 |A046|P2|T|PENDING| |
 |A047|P3|T|PENDING| |
-|A048|P0|A|FIXED|PnxLevelExecutor now hands off at four FIFO commands or 2 ms between commands. PnxLevelExecutorLifecycleTest passed rejection, thrown command, re-arm and close. Live tick latency still requires measurement.|
-|A049|P1|A|PENDING| |
+|A048|P0|A|FIXED|af20cf3. PnxLevelExecutor now hands off at four FIFO commands or 2 ms between commands. PnxLevelExecutorLifecycleTest passed rejection, thrown command, re-arm and close. Live tick latency still requires measurement.|
+|A049|P1|A|FIXED|ChunkFinalizationCoordinator releases records before the owner queue, retaining only resolved intents and digest. Stage18 stale/replaced handle rejection and Stage25/27 physics, rollback and replay passed.|
 |A050|P2|T|PENDING| |
 |A051|P2|T|PENDING| |
 |A052|P1|D|PENDING| |
@@ -434,17 +434,17 @@ The original A01–A201 findings above are hypotheses, including follow-up lines
 |A058|P2|D|PENDING| |
 |A059|P3|D|PENDING| |
 |A060|P1|T|PENDING| |
-|A061|P0|A|FIXED|PnxGenerationJournalRuntime checks its deadline between writes and bounded closing batches. Expired-batch and blocked-save/reopen lifecycle tests passed. In-flight atomic I/O can still outlast the budget. Smoke8 attribution unproven.|
-|A062|P3|A|FIXED|PnxGenerationJournalRuntime selects one eligible handle without rebuilding a filtered list. Runtime lifecycle passed concurrent save, incomplete deferral and durable replay.|
+|A061|P0|A|FIXED|af20cf3. PnxGenerationJournalRuntime checks its deadline between writes and bounded closing batches. Expired-batch and blocked-save/reopen lifecycle tests passed. In-flight atomic I/O can still outlast the budget. Smoke8 attribution unproven.|
+|A062|P3|A|FIXED|af20cf3. PnxGenerationJournalRuntime selects one eligible handle without rebuilding a filtered list. Runtime lifecycle passed concurrent save, incomplete deferral and durable replay.|
 |A063|P3|D|PENDING| |
 |A064|P4|D|PENDING| |
-|A065|P1|A|PENDING| |
-|A066|P0|A|IN_PROGRESS| |
+|A065|P1|A|FIXED|53e driveDemand reevaluates on ownership expansion. Atomic upgrade/removal and worker scheduling tested by BoundedGenerationDemandTest and Smoke9.|
+|A066|P0|A|IN_PROGRESS|53e counts suspended tasks separately. One-worker test dispatched a source with a suspended light dependency. Smoke9 stayed within 21 projected targets. Multiple player views and sustained admission remain to test.|
 |A067|P3|A|PENDING| |
 |A068|P1|A|PENDING| |
-|A069|P0|A|IN_PROGRESS| |
-|A070|P1|A|PENDING| |
-|A071|P0|A|IN_PROGRESS| |
+|A069|P0|A|FIXED|53e opt-in checks direct, view and maximum driven ceiling at enqueue, selection and launch. BoundedGenerationDemandTest verified passive neighbours, overlapping requests and balanced release, Smoke9 had no extraneous sources.|
+|A070|P1|A|FIXED|53e reuses physical neighbours after retaining generation ownership. BoundedGenerationDemandTest counted nine acquisitions for the separate 3x3 population source and none for the loaded lighting ring.|
+|A071|P0|A|FIXED|53e honours NONE only at opt-in projection and resume. Normal retains parity and Terra still requires generated terrain and the lighting ring. One-worker and Smoke9 tests passed.|
 |A072|P1|L|PENDING| |
 |A073|P1|L|PENDING| |
 |A074|P1|L|PENDING| |
@@ -452,7 +452,7 @@ The original A01–A201 findings above are hypotheses, including follow-up lines
 |A076|P2|L|PENDING| |
 |A077|P2|L|PENDING| |
 |A078|P2|L|PENDING| |
-|A079|P1|W|PENDING| |
+|A079|P1|W|CONFIRMED|LevelDBProvider clears dirty flags before parallel serialization without failure restoration. Chunk.batchProcess also catches serializer exceptions. Test failed batch publication before acknowledgement.|
 |A080|P0|W|PENDING| |
 |A081|P2|W|PENDING| |
 |A082|P1|W|PENDING| |

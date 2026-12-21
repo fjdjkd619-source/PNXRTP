@@ -42,6 +42,8 @@ import lombok.extern.slf4j.Slf4j;
 public final class ChunkGenerationManager {
     private final Level level;
     private final Generator generator;
+    private final boolean boundedDemand;
+    private final AtomicInteger suspendedTasks = new AtomicInteger();
     private final ForkJoinPool executor;
     private final int refillLowWater;
     private final int refillHighWater;
@@ -67,6 +69,7 @@ public final class ChunkGenerationManager {
     public ChunkGenerationManager(Level level, Generator generator) {
         this.level = level;
         this.generator = generator;
+        this.boundedDemand = generator.usesBoundedGenerationDemand();
         this.executor = level.getServer().getComputeThreadPool();
 
         final int workerCount = Math.max(1, executor.getParallelism());
@@ -211,11 +214,13 @@ public final class ChunkGenerationManager {
         final GenerationDemand demand = demands.compute(
                 chunkHash,
                 (hash, existing) -> {
-                    if (existing != null) {
-                        existing.upgradeTarget(targetState);
-                        return existing;
-                    }
-                    return new GenerationDemand(chunkX, chunkZ, chunkHash, targetState);
+                    GenerationDemand current = existing == null
+                            ? new GenerationDemand(chunkX, chunkZ, chunkHash, targetState) : existing;
+                    // Publish the waiter before releasing the per-coordinate map lock. A concurrent
+                    // completion or failure must not detach a demand with an unregistered waiter.
+                    current.futureFor(targetState);
+                    if (existing != null) current.upgradeTarget(targetState);
+                    return current;
                 });
         CompletableFuture<IChunk> targetFuture = demand.futureFor(targetState);
         if (targetState != ChunkGenerationState.COMPLETE) {
@@ -286,12 +291,16 @@ public final class ChunkGenerationManager {
             }
             return;
         }
-        retainDriven(demand, demand.chunkHash, demand.targetNativeId.get());
+        boolean expanded = retainDriven(demand, demand.chunkHash, demand.targetNativeId.get());
         if (demands.get(demand.chunkHash) != demand) {
             releaseDriven(demand);
             return;
         }
-        reevaluateAround(demand.chunkX, demand.chunkZ);
+        if (expanded) {
+            reevaluateAround(demand.chunkX, demand.chunkZ);
+            // A worker handoff can run after the originating scheduler refill has already exited.
+            schedule();
+        }
     }
 
     /**
@@ -300,7 +309,9 @@ public final class ChunkGenerationManager {
      * is loaded and driven to the state the stage needs.
      */
     private void driveDependencies(Chunk chunk) {
-        final int state = chunk.getGenerationState().getNativeId();
+        final ChunkGenerationState stable = chunk.getGenerationState();
+        if (stable.isActive() || independentStage(stable)) return;
+        final int state = stable.getNativeId();
         final GenerationDemand[] owners = demandsDrivingPast(chunk.getIndex(), state);
         if (owners == null) return;
 
@@ -344,7 +355,9 @@ public final class ChunkGenerationManager {
 
         final IChunk acquired;
         try {
-            acquired = level.acquireGenerationChunk(chunkX, chunkZ);
+            IChunk existing = level.getPhysicalChunkIfLoaded(chunkX, chunkZ);
+            acquired = existing instanceof Chunk loaded && !loaded.isDiscarded()
+                    ? existing : level.acquireGenerationChunk(chunkX, chunkZ);
         } catch (Throwable throwable) {
             failDemand(demand, new IllegalStateException("Could not load chunk (" + chunkX + ", " + chunkZ
                     + ") needed by demanded chunk (" + demand.chunkX + ", " + demand.chunkZ + ")", throwable));
@@ -526,7 +539,8 @@ public final class ChunkGenerationManager {
         ChunkGenerationState chunkState = physicalChunk instanceof Chunk chunk ? chunk.getGenerationState() : null;
         ChunkGenerationState requestState = null;
         boolean queued = false;
-
+        long ageMillis = 0;
+        int deferrals = 0;
         generationQueueLock.lock();
         try {
             for (Map.Entry<ChunkGenerationState, Long2ObjectOpenHashMap<GenerationRequest>> entry
@@ -535,6 +549,8 @@ public final class ChunkGenerationManager {
                 if (request != null) {
                     requestState = entry.getKey();
                     queued = request.queued;
+                    ageMillis = (System.nanoTime() - request.createdNanos) / 1_000_000L;
+                    deferrals = request.deferrals;
                     break;
                 }
             }
@@ -542,7 +558,27 @@ public final class ChunkGenerationManager {
             generationQueueLock.unlock();
         }
         return new GenerationDiagnostic(chunkState, demandTarget, requestState, queued,
-                pendingCount.get(), inFlight.get(), drivenChunkCount, driveScheduled);
+                pendingCount.get(), inFlight.get(), drivenChunkCount, driveScheduled, drivenCeiling(chunkHash),
+                level.isChunkViewRetained(chunkHash), suspendedTasks.get(), ageMillis, deferrals,
+                describeDependency(chunkX, chunkZ, chunkState));
+    }
+
+    /** One bounded, loaded-only diagnostic sample. Never drives dependencies or schedules work. */
+    private String describeDependency(int x, int z, ChunkGenerationState state) {
+        if (state == null) return "unloaded";
+        if (state.isActive()) return "executing";
+        if (independentStage(state)) return "independent";
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (dx == 0 && dz == 0) continue;
+                int need = requiredNeighborState(x, z, state.getNativeId(), dx, dz);
+                if (need < 0) return "none";
+                IChunk loaded = level.getPhysicalChunkIfLoaded(x + dx, z + dz);
+                int actual = loaded instanceof Chunk c && !c.isDiscarded() ? c.getGenerationState().getNativeId() : -1;
+                if (actual < need) return (x + dx) + "," + (z + dz) + "@" + actual + "/" + need;
+            }
+        }
+        return "ready";
     }
 
     private static ChunkGenerationState stateForNativeId(int nativeId) {
@@ -569,7 +605,9 @@ public final class ChunkGenerationManager {
                                        @Nullable ChunkGenerationState demandTarget,
                                        @Nullable ChunkGenerationState requestState,
                                        boolean queued, int pendingCount, int inFlightCount,
-                                       int drivenChunkCount, boolean driveScheduled) {
+                                       int drivenChunkCount, boolean driveScheduled,
+                                       int drivenCeiling, boolean view, int suspended, long ageMillis,
+                                       int deferrals, String dependency) {
     }
 
     /**
@@ -777,6 +815,7 @@ public final class ChunkGenerationManager {
 
     /** The caller has already verified that the chunk is current and its state has a task. */
     private void enqueueStableStateChecked(Chunk chunk, ChunkGenerationState state) {
+        if (!needsProgress(chunk, state)) return;
         final long chunkHash = chunk.getIndex();
 
         generationQueueLock.lock();
@@ -796,7 +835,7 @@ public final class ChunkGenerationManager {
     private void tryEnqueueStableState(Chunk chunk) {
         ChunkGenerationState state = chunk.getGenerationState();
         if (state.isActive() || !tasksByState.containsKey(state)) return;
-        if (!isCurrentChunk(chunk)) return;
+        if (!isCurrentChunk(chunk) || !needsProgress(chunk, state)) return;
 
         if (!dependenciesSatisfied(chunk, state)) {
             driveDependencies(chunk);
@@ -880,7 +919,15 @@ public final class ChunkGenerationManager {
         }
     }
 
+    private boolean independentStage(ChunkGenerationState state) {
+        if (!boundedDemand || (state != ChunkGenerationState.NEEDS_POPULATION
+                && state != ChunkGenerationState.NEEDS_CFRD)) return false;
+        ChunkGenerationTask task = tasksByState.get(state);
+        return task != null && task.dependency() == ChunkGenerationDependency.NONE;
+    }
+
     private boolean dependenciesSatisfied(Chunk center, ChunkGenerationState state) {
+        if (independentStage(state)) return true;
         return switch (state.getNativeId()) {
             case 0 -> true;
             case 2, 6, 8 -> hasNeighborhoodState(center.getX(), center.getZ(), state.getNativeId());
@@ -1048,6 +1095,7 @@ public final class ChunkGenerationManager {
         }
 
         for (GenerationRequest deferredRequest : deferred) {
+            deferredRequest.deferrals++;
             enqueue(deferredRequest);
         }
 
@@ -1073,7 +1121,7 @@ public final class ChunkGenerationManager {
             return null;
         }
 
-        return isCurrentChunk(chunk) ? chunk : null;
+        return isCurrentChunk(chunk) && needsProgress(chunk, request.state) ? chunk : null;
     }
 
     private boolean isSameChunkIdentity(Chunk chunk) {
@@ -1087,12 +1135,34 @@ public final class ChunkGenerationManager {
                 || isDriven(chunk.getIndex()));
     }
 
+    /** A retained reference protects identity, but by itself is not a request for another stage. */
+    private boolean needsProgress(Chunk chunk, ChunkGenerationState state) {
+        if (!boundedDemand || level.isChunkViewRetained(chunk.getIndex())) return true;
+        GenerationDemand direct = demands.get(chunk.getIndex());
+        int boundary = state.getNativeId();
+        return (direct != null && direct.targetNativeId.get() > boundary)
+                || drivenCeiling(chunk.getIndex()) > boundary;
+    }
+
+    private int drivenCeiling(long hash) {
+        synchronized (drivenChunks) {
+            List<GenerationDemand> owners = drivenChunks.get(hash);
+            int highest = -1;
+            if (owners != null) {
+                for (int i = 0; i < owners.size(); i++) {
+                    highest = Math.max(highest, owners.get(i).driven.get(hash));
+                }
+            }
+            return highest;
+        }
+    }
+
     private boolean launch(Candidate candidate) {
         final GenerationRequest request = candidate.request();
         final Chunk chunk = candidate.chunk();
         final ChunkGenerationTask task = candidate.task();
         if (level.isClosing()) return false;
-        if (!isCurrentChunk(chunk)) return false;
+        if (!isCurrentChunk(chunk) || !needsProgress(chunk, task.stableState())) return false;
         if (!chunk.compareAndSetGenerationState(task.stableState(), task.activeState())) return false;
 
         inFlight.incrementAndGet();
@@ -1130,6 +1200,7 @@ public final class ChunkGenerationManager {
 
         boolean suspended = !execution.isDone();
         if (suspended) {
+            suspendedTasks.incrementAndGet();
             // Async barriers must not occupy a generation worker or prevent their dependency
             // chunks from being dispatched through this same manager.
             inFlight.decrementAndGet();
@@ -1229,8 +1300,9 @@ public final class ChunkGenerationManager {
         }
 
         if (task.stableState() == ChunkGenerationState.NEEDS_LIGHTING) {
-            return CompletableFuture.completedFuture(
-                    level.getInitialLightingManager().process(chunk) ? task.successState() : null);
+            if (!level.getInitialLightingManager().process(chunk)) return CompletableFuture.completedFuture(null);
+            if (boundedDemand) return generator.afterInitialLighting(chunk).thenApply(ignored -> task.successState());
+            return CompletableFuture.completedFuture(task.successState());
         }
 
         if (task.firstStage() == null) return CompletableFuture.completedFuture(task.successState());
@@ -1307,7 +1379,8 @@ public final class ChunkGenerationManager {
     }
 
     private void finishTask(GenerationRequest request, boolean suspended) {
-        if (!suspended) inFlight.decrementAndGet();
+        if (suspended) suspendedTasks.decrementAndGet();
+        else inFlight.decrementAndGet();
         level.releaseGenerationTask(request.chunkHash);
         schedule();
     }
@@ -1322,7 +1395,15 @@ public final class ChunkGenerationManager {
     }
 
     private void completeDemand(GenerationDemand demand, Chunk chunk) {
-        if (!demands.remove(demand.chunkHash, demand)) return;
+        // Recheck the ceiling atomically with respect to a concurrent terrain -> COMPLETE upgrade.
+        // User callbacks and release of driven references must remain outside the map lock.
+        AtomicBoolean detached = new AtomicBoolean();
+        demands.computeIfPresent(demand.chunkHash, (hash, current) -> {
+            if (current != demand || !hasReachedTarget(chunk, demand)) return current;
+            detached.set(true);
+            return null;
+        });
+        if (!detached.get()) return;
         completeReachedWaiters(demand, chunk);
         releaseDriven(demand);
     }
@@ -1469,6 +1550,8 @@ public final class ChunkGenerationManager {
         private final int chunkX;
         private final int chunkZ;
         private final ChunkGenerationState state;
+        private final long createdNanos = System.nanoTime();
+        private volatile int deferrals;
         /** Protected by generationQueueLock. */
         private boolean queued;
 

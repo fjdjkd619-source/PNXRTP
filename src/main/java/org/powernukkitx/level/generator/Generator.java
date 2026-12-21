@@ -70,6 +70,16 @@ public abstract class Generator implements BlockID {
         return this.structureBoundsCache;
     }
 
+    /** Opt in only when a generator defines explicit, independently resumable stage boundaries. */
+    public boolean usesBoundedGenerationDemand() {
+        return false;
+    }
+
+    /** Called on the generation worker only for chunks whose own initial lighting succeeded. */
+    public CompletableFuture<Void> afterInitialLighting(IChunk chunk) {
+        return CompletableFuture.completedFuture(null);
+    }
+
     /**
      * Returns the ordered generation tasks provided by this generator.
      *

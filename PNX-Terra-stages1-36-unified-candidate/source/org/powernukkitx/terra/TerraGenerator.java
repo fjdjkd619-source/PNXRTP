@@ -99,6 +99,12 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         };
     }
 
+    @Override public boolean usesBoundedGenerationDemand() { return true; }
+
+    @Override public CompletableFuture<Void> afterInitialLighting(IChunk chunk) {
+        return PnxCrossChunkFinalizer.afterLighting(getJournalRuntime(chunk.getLevel()), chunk.getLevel(), chunk);
+    }
+
     /**
      * Splits Terra generation at the durable anchor-population boundary. Dependency-only
      * requests can stop after terra_populate (NEEDS_POPULATION), while player/world
@@ -150,6 +156,15 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                         finalizationStart.name(),
                         end.name(),
                         ChunkGenerationDependency.NONE
+                ),
+                // Core restores complete LevelDB chunks at NEEDS_CFRD. Never regenerate their terrain.
+                new ChunkGenerationTask(
+                        "Terra Resume From Storage",
+                        ChunkGenerationState.NEEDS_CFRD,
+                        ChunkGenerationState.CFRD,
+                        ChunkGenerationState.NEEDS_LIGHTING,
+                        ChunkGenerationState.NEEDS_CFRD,
+                        null, null, ChunkGenerationDependency.NONE
                 )
         );
     }
@@ -172,7 +187,6 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         builder.next(new PopulateStage());
         builder.next(new CrossChunkApplyStage());
         builder.next(Registries.GENERATE_STAGE.get(LightPopulationStage.NAME));
-        builder.next(new CrossChunkPersistStage());
         builder.next(Registries.GENERATE_STAGE.get(FinishedStage.NAME));
     }
 
@@ -430,6 +444,23 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 .setPropertyValue(BlockSnowLayer.PROPERTIES, CommonBlockProperties.HEIGHT, cover - 1);
     }
 
+    private void traceSmokeTargets(int x, int z, int samplesLeft) {
+        if (samplesLeft <= 0 || level.isClosing() || !level.getServer().isRunning()) return;
+        level.getScheduler().scheduleDelayedTask(() -> {
+            if (level.isClosing() || !level.getServer().isRunning()) return;
+            boolean waiting = false;
+            for (int i = 0; i < 5; i++) {
+                int cx = x + (i == 1 ? -1 : i == 2 ? 1 : 0);
+                int cz = z + (i == 3 ? -1 : i == 4 ? 1 : 0);
+                var sample = level.getChunkGenerationDiagnostic(cx, cz);
+                if (sample.chunkState() == ChunkGenerationState.COMPLETE) continue;
+                waiting = true;
+                log.info("[PNX-Terra] Smoke target ({},{}) {}", cx, cz, sample);
+            }
+            if (waiting) traceSmokeTargets(x, z, samplesLeft - 1);
+        }, 400);
+    }
+
     class TerrainStage extends GenerateStage {
         @Override public void apply(ChunkGenerateContext context) {
             final IChunk chunk=context.getChunk();final int chunkX=chunk.getX(),chunkZ=chunk.getZ();
@@ -464,6 +495,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                     level.generateChunk(targetX + 1, targetZ, true);
                     level.generateChunk(targetX, targetZ - 1, true);
                     level.generateChunk(targetX, targetZ + 1, true);
+                    if (Boolean.getBoolean("pnx.terra.smoke.generate-neighbors")) traceSmokeTargets(targetX, targetZ, 22);
                 }).whenComplete((ignored, failure) -> {
                     if (failure != null) log.error("[PNX-Terra] Runtime smoke neighbor generation failed", failure);
                 });
@@ -507,7 +539,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
             log.info("[PNX-Terra] Cross-chunk apply waiting chunk={}", target);
             PnxGenerationJournalRuntime runtime = getJournalRuntime(context.getLevel());
             return runtime.registerTarget(target, dependencyReach, true)
-                    .thenCompose(ignored -> PnxCrossChunkFinalizer.applyTarget(runtime, context.getLevel(), context.getChunk()))
+                    .thenCompose(ignored -> PnxCrossChunkFinalizer.projectTarget(runtime, context.getLevel(), context.getChunk()))
                     .whenComplete((ignored, failure) -> {
                         if (failure == null) log.info("[PNX-Terra] Cross-chunk apply ready chunk={}", target);
                         else log.error("[PNX-Terra] Cross-chunk apply failed chunk={}", target, failure);
@@ -516,37 +548,15 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         @Override public String name() { return "terra_cross_chunk_apply"; }
     }
 
-    /** Waits for PNX completion before durably saving the target and acknowledging its WAL digest. */
-    class CrossChunkPersistStage extends GenerateStage {
-        @Override public void apply(ChunkGenerateContext context) {
-            log.info("[PNX-Terra] Cross-chunk persist waiting for COMPLETE chunk=({}, {})",
-                    context.getChunk().getX(), context.getChunk().getZ());
-            PnxCrossChunkFinalizer.persistTargetAfterGeneration(
-                    getJournalRuntime(context.getLevel()), context.getLevel(), context.getChunk());
-        }
-        @Override public String name() { return "terra_cross_chunk_persist"; }
-    }
-
     class PopulateStage extends GenerateStage {
         @Override public void apply(ChunkGenerateContext context) {
             final IChunk chunk=context.getChunk();
             final int chunkX=chunk.getX(),chunkZ=chunk.getZ();
             PnxGenerationJournalRuntime runtime=getJournalRuntime(context.getLevel());
             ChunkPos anchor=new ChunkPos(chunkX,chunkZ);
-            // Source-anchor-only chunks do not recursively prefetch their own neighbours.
-            boolean dependencyPrefetch = runtime.consumeDependencyPrefetch(anchor)
-                    && !context.getLevel().hasCompleteChunkGenerationDemand(chunkX, chunkZ);
-            // A prior attempt may have durably completed population and then crashed before target
-            // projection/save acknowledgement. Reuse its WAL; do not execute the feature graph twice.
-            if (runtime.journal().isAnchorCompleted(runtime.worldKey(), anchor)) {
-                if (!dependencyPrefetch) {
-                    runtime.registerTarget(anchor, dependencyReach, true);
-                }
-                return;
-            }
-            // Open the session before registering dependencies. The target anchor is part of its own
-            // overlap envelope; the scheduler must see it as in-flight and wait for this session,
-            // not enqueue/reset the chunk whose PopulateStage is currently executing.
+            // Only CrossChunkApplyStage owns a target barrier. A dependency stopping at
+            // NEEDS_POPULATION must not prefetch a new ring, even if it first entered as terrain.
+            if (runtime.journal().isAnchorCompleted(runtime.worldKey(), anchor)) return;
             var anchorSession=runtime.openAnchor(anchor);
             try {
                 var serverWorld=new PNXServerWorld(TerraGenerator.this,context.getLevel(),anchorSession,runtime.worldKey(),
@@ -555,9 +565,6 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                                 diagnostic.anchor(), diagnostic.x(), diagnostic.y(), diagnostic.z(),
                                 diagnostic.message(), diagnostic.causeType()));
                 var protoWorld=new PNXProtoWorld(serverWorld,chunkX,chunkZ);
-                if (!dependencyPrefetch) {
-                    runtime.registerTarget(anchor, dependencyReach, true);
-                }
                 int completedFeatureStages = 0;
                 for (var generationStage : configPack.getStages()) {
                     generationStage.populate(protoWorld);

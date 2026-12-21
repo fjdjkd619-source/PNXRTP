@@ -1,5 +1,7 @@
 package org.powernukkitx.terra.crosschunk.journal;
 
+import org.cloudburstmc.nbt.NbtMap;
+import org.cloudburstmc.nbt.NbtUtils;
 import org.iq80.leveldb.CompressionType;
 import org.iq80.leveldb.DB;
 import org.iq80.leveldb.ReadOptions;
@@ -144,7 +146,19 @@ public final class VerifySmokePersistence {
         for (var type : List.of(LevelDBKeyUtil.VERSION, LevelDBKeyUtil.DATA_3D, LevelDBKeyUtil.PNX_EXTRA_DATA)) {
             byte[] value = copy.get(type.getKey(x, z), reads);
             require(value != null && value.length > 0, "missing " + type + " for " + pos);
-            if (type != LevelDBKeyUtil.PNX_EXTRA_DATA) hash.update(value);
+            if (type == LevelDBKeyUtil.PNX_EXTRA_DATA) {
+                try (var reader = NbtUtils.createReader(new ByteArrayInputStream(value))) {
+                    Object tag = reader.readTag();
+                    require(tag instanceof NbtMap, "invalid extra data " + pos);
+                    NbtMap extra = (NbtMap) tag;
+                    String key = "pnxterra:projection-v1";
+                    if (extra.containsKey(key) || !Boolean.getBoolean("pnx.verify.legacyWithoutProjection")) {
+                        require(applied.get(pos).equals(extra.getString(key)), "LevelDB/WAL projection mismatch " + pos);
+                    }
+                }
+            } else {
+                hash.update(value);
+            }
         }
         int sections = 0;
         for (int y = -4; y <= 19; y++) {

@@ -33,7 +33,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     private final Level level;
     private final PlacementJournal journal;
     private final CrossChunkDependencyScheduler scheduler;
-    private final Set<ChunkPos> dependencyPrefetch = ConcurrentHashMap.newKeySet();
+    private int activeProjections;
     private final ConcurrentHashMap<ChunkPos, ChunkFinalizationCoordinator.Prepared<?>> pendingFinalizations = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<ChunkPos, CompletableFuture<Void>> activeTargetFinalizations = new ConcurrentHashMap<>();
     private final Set<ChunkPos> scheduledTargetPersistence = ConcurrentHashMap.newKeySet();
@@ -63,12 +63,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             @Override public boolean canObserveInFlight() { return true; }
             @Override public String describe(ChunkPos anchor) {
                 var diagnostic = level.getChunkGenerationDiagnostic(anchor.x(), anchor.z());
-                return "chunkState=" + diagnostic.chunkState()
-                        + ",demandTarget=" + diagnostic.demandTarget()
-                        + ",requestState=" + diagnostic.requestState()
-                        + ",queued=" + diagnostic.queued()
-                        + ",pending=" + diagnostic.pendingCount()
-                        + ",inFlight=" + diagnostic.inFlightCount();
+                return diagnostic.toString();
             }
         });
     }
@@ -268,8 +263,21 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         return (ChunkFinalizationCoordinator.Prepared<T>) pendingFinalizations.get(target);
     }
 
-    /** True once for chunks queued only as source anchors; prevents infinite recursive prefetch. */
-    public boolean consumeDependencyPrefetch(ChunkPos anchor){return dependencyPrefetch.remove(anchor);}
+    /** Count only executing projections. A task still in the pool must pass this gate on entry. */
+    public void projectWhileOpen(Runnable projection) {
+        synchronized (this) {
+            ensureOpen();
+            activeProjections++;
+        }
+        try {
+            projection.run();
+        } finally {
+            synchronized (this) {
+                activeProjections--;
+                notifyAll();
+            }
+        }
+    }
 
     /** Non-blocking, queue-aware source-anchor request. False means PNX's generation queue was full. */
     private boolean requestAnchor(ChunkPos anchor){
@@ -277,14 +285,8 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             traceAnchorRequest(anchor, "journal-complete");
             return true;
         }
-        // A chunk may already be queued for normal player/world generation when it enters
-        // this dependency envelope. Do not re-submit it as a dependency-only populate request:
-        // doing so can mark the live full-generation request as dependencyPrefetch and make
-        // PopulateStage skip its own target barrier, leaving CrossChunkApplyStage unfinalized.
-        if(level.isChunkGenerating(anchor.x(),anchor.z())){
-            traceAnchorRequest(anchor, "already-owned-by-pnx");
-            return true;
-        }
+        // A retained terrain neighbour is not a population request. requestToState coalesces
+        // with existing owners and atomically raises a lower ceiling, never downgrading a view.
         IChunk loaded=level.getChunkIfLoaded(anchor.x(),anchor.z());
         if(loaded!=null&&loaded.getChunkState().canSend()){
             if (journal.isAnchorStarted(worldKey, anchor) && !journal.isAnchorCompleted(worldKey, anchor)) {
@@ -297,7 +299,6 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                         ". Refusing to treat an unjournaled chunk as a complete dependency.");
             }
         }
-        dependencyPrefetch.add(anchor);
         // The standalone Core models generation as stable state transitions. TerraGenerator
         // exposes NEEDS_POPULATION as the boundary immediately after terra_populate, so source
         // anchors stop before cross-chunk target finalization and do not recursively activate it.
@@ -305,7 +306,6 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         level.requestChunkGenerationToState(anchor.x(), anchor.z(), ChunkGenerationState.NEEDS_POPULATION)
                 .whenComplete((chunk, failure) -> {
                     if (failure != null) {
-                        dependencyPrefetch.remove(anchor);
                         traceAnchorRequest(anchor, "request-failed-" + failure.getClass().getSimpleName());
                     } else {
                         traceAnchorRequest(anchor, "pnx-state-reached-" + chunk.getGenerationState());
@@ -387,7 +387,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 }
 
                 synchronized (this) {
-                    if (!queued && activeTargetFinalizations.isEmpty() && activePersistOperations == 0
+                    if (!queued && activeTargetFinalizations.isEmpty() && activePersistOperations == 0 && activeProjections == 0
                             && pendingFinalizations.isEmpty()) break;
                     long remaining = deadline - System.nanoTime();
                     if (remaining <= 0) {
@@ -427,7 +427,6 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 pendingFinalizations.clear();
                 activeTargetFinalizations.clear();
                 scheduledTargetPersistence.clear();
-                dependencyPrefetch.clear();
                 state = State.CLOSED;
                 closedSuccessfully = true;
                 notifyAll();
@@ -447,7 +446,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 .filter(entry -> !pendingFinalizations.containsKey(entry.getKey())).limit(4)
                 .map(entry -> entry.getKey() + "/done=" + entry.getValue().isDone()).toList();
         return "activeTargets=" + activeTargetFinalizations.size() + ", pendingTargets=" + pendingFinalizations.size()
-                + ", activePersistOperations=" + activePersistOperations + ", levelWork=" + queued
+                + ", activePersistOperations=" + activePersistOperations + ", projections=" + activeProjections + ", levelWork=" + queued
                 + ", unprepared=" + samples;
     }
 

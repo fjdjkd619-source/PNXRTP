@@ -109,6 +109,7 @@ if (( STANDALONE_CORE )); then
   apply_patch "$PNX" "$PATCH/53-core-nonblocking-async-generation.patch"
   apply_patch "$PNX" "$PATCH/53b-core-shutdown-tick.patch"
   apply_patch "$PNX" "$PATCH/53d-stop-generation-refill.patch"
+  apply_patch "$PNX" "$PATCH/53e-bounded-generation-demand.patch"
   apply_patch "$ADAPTER" "$PATCH/53c-standalone-adapter-toolchain.patch"
 fi
 

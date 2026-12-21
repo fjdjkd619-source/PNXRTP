@@ -41,6 +41,38 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
 
     public CompletableFuture<Prepared<C>> prepare(ChunkPos target, CompletableFuture<Void> dependencyBarrier,
                                                    Supplier<C> loadedOnlyLookup) {
+        return prepare(target, dependencyBarrier, loadedOnlyLookup, null);
+    }
+
+    /** Lighting neighbours require the final blocks, but must not acquire actor or save ownership. */
+    public String projectForLighting(ChunkPos target, Supplier<C> loadedOnlyLookup) {
+        C chunk = loadedOnlyLookup.get();
+        validate(target, chunk);
+        List<PlacementRecord> records = journal.placementsFor(target);
+        String digest = PlacementDigest.compute(records, target);
+        if (journal.isChunkApplied(worldKey, target, digest)) {
+            throw new FinalizationException("Refusing to regenerate an acknowledged target without storage: " + target);
+        }
+        applyBlocks(target, chunk, records);
+        return digest;
+    }
+
+    private static void applyBlocks(ChunkPos target, ChunkHandle chunk, List<PlacementRecord> records) {
+        try {
+            chunk.applyProjection(PlacementProjection.resolve(records, target));
+        } catch (Exception failure) {
+            throw new FinalizationException("Could not apply block projection to " + target, failure);
+        }
+    }
+
+    public CompletableFuture<Prepared<C>> prepareProjected(ChunkPos target, Supplier<C> loadedOnlyLookup,
+                                                           String projectedDigest) {
+        return prepare(target, CompletableFuture.completedFuture(null), loadedOnlyLookup,
+                Objects.requireNonNull(projectedDigest, "projectedDigest"));
+    }
+
+    private CompletableFuture<Prepared<C>> prepare(ChunkPos target, CompletableFuture<Void> dependencyBarrier,
+                                                   Supplier<C> loadedOnlyLookup, String projectedDigest) {
         Objects.requireNonNull(target, "target");
         Objects.requireNonNull(dependencyBarrier, "dependencyBarrier");
         Objects.requireNonNull(loadedOnlyLookup, "loadedOnlyLookup");
@@ -49,27 +81,23 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
             validate(target, chunk);
             List<PlacementRecord> records = journal.placementsFor(target);
             String digest = PlacementDigest.compute(records, target);
-            boolean alreadyApplied = journal.isChunkApplied(worldKey, target, digest);
-            if (!alreadyApplied) {
-                NavigableMap<PlacementProjection.Position, PlacementProjection.Winner> projection =
-                        PlacementProjection.resolve(records, target);
-                try {
-                    chunk.applyProjection(projection);
-                } catch (Exception failure) {
-                    throw new FinalizationException("Could not apply block projection to " + target, failure);
-                }
+            if (projectedDigest != null && !projectedDigest.equals(digest)) {
+                throw new FinalizationException("Projection changed before lighting promotion: " + target);
             }
-            return new Pending<>(worldKey, target, digest, chunk, alreadyApplied, records);
+            boolean alreadyApplied = journal.isChunkApplied(worldKey, target, digest);
+            if (!alreadyApplied && projectedDigest == null) applyBlocks(target, chunk, records);
+            // Resolve before touching actors. No decoded record graph is needed by the level queue.
+            return new Pending<>(worldKey, target, digest, chunk, alreadyApplied,
+                    alreadyApplied ? java.util.Collections.emptyNavigableMap()
+                            : PlacementProjection.resolveBlockEntities(records, target),
+                    alreadyApplied ? List.of() : PlacementProjection.resolveEntitySpawns(records, target),
+                    alreadyApplied ? List.of() : PlacementProjection.resolvePhysics(records, target));
         }, executor).thenApplyAsync(pending -> {
             if (!pending.alreadyApplied) {
                 try {
-                    NavigableMap<PlacementProjection.Position, PlacementProjection.EntityWinner> blockEntities =
-                            PlacementProjection.resolveBlockEntities(pending.records, target);
-                    pending.chunk.applyBlockEntityIntents(blockEntities);
-                    List<org.powernukkitx.terra.crosschunk.journal.EntitySpawnIntent> entitySpawns =
-                            PlacementProjection.resolveEntitySpawns(pending.records, target);
-                    pending.chunk.applyEntitySpawnIntents(entitySpawns);
-                    if (!entitySpawns.isEmpty()) pending.chunk.prepareEntitySpawnIntentsForSave();
+                    pending.chunk.applyBlockEntityIntents(pending.blockEntities);
+                    pending.chunk.applyEntitySpawnIntents(pending.spawns);
+                    if (!pending.spawns.isEmpty()) pending.chunk.prepareEntitySpawnIntentsForSave();
 
                     // This stage runs before PNX transitions the chunk to COMPLETE. Keep the
                     // intents staged until persist(), which runs only after that transition.
@@ -89,7 +117,7 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
                 }
             }
             return new Prepared<>(pending.worldKey, pending.target, pending.digest, pending.chunk,
-                    pending.alreadyApplied, pending.records);
+                    pending.alreadyApplied, pending.physics);
         }, intentExecutor);
     }
 
@@ -100,7 +128,7 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
         C current = loadedOnlyLookup.get();
         validate(prepared.target, current);
         if (current != prepared.chunk) throw new IOException("Target chunk instance changed before persistence: " + prepared.target);
-        String currentDigest = PlacementDigest.compute(journal.placementsFor(prepared.target), prepared.target);
+        String currentDigest = journal.placementDigestFor(prepared.target);
         if (!currentDigest.equals(prepared.digest))
             throw new IOException("Projection changed after prepare; refusing to publish stale target " + prepared.target);
         if (journal.isChunkApplied(worldKey, prepared.target, prepared.digest)) return;
@@ -110,8 +138,7 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
             durableSaved = true;
             current.confirmEntitySpawnIntents();
             current.confirmBlockEntityIntents();
-            List<PhysicsIntent> physics = PlacementProjection.resolvePhysics(prepared.records, prepared.target);
-            if (!physics.isEmpty()) current.applyPhysicsIntents(physics);
+            if (!prepared.physics.isEmpty()) current.applyPhysicsIntents(prepared.physics);
             journal.appendChunkApplied(worldKey, prepared.target, prepared.digest);
         } catch (Exception failure) {
             if (!durableSaved) {
@@ -158,7 +185,9 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
     }
 
     private record Pending<C extends ChunkHandle>(String worldKey, ChunkPos target, String digest,
-                                                   C chunk, boolean alreadyApplied, List<PlacementRecord> records) { }
+            C chunk, boolean alreadyApplied,
+            NavigableMap<PlacementProjection.Position, PlacementProjection.EntityWinner> blockEntities,
+            List<org.powernukkitx.terra.crosschunk.journal.EntitySpawnIntent> spawns, List<PhysicsIntent> physics) { }
 
     public static final class Prepared<C extends ChunkHandle> {
         private final String worldKey;
@@ -166,11 +195,11 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
         private final String digest;
         private final C chunk;
         private final boolean alreadyApplied;
-        private final List<PlacementRecord> records;
+        private final List<PhysicsIntent> physics;
         private Prepared(String worldKey, ChunkPos target, String digest, C chunk, boolean alreadyApplied,
-                         List<PlacementRecord> records) {
+                         List<PhysicsIntent> physics) {
             this.worldKey = worldKey; this.target = target; this.digest = digest;
-            this.chunk = chunk; this.alreadyApplied = alreadyApplied; this.records = List.copyOf(records);
+            this.chunk = chunk; this.alreadyApplied = alreadyApplied; this.physics = List.copyOf(physics);
         }
         /** Exact handle mutated during prepare; persistence must retain this same handle. */
         public C chunk() { return chunk; }

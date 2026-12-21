@@ -18,10 +18,39 @@ import java.util.concurrent.CompletableFuture;
 public final class PnxCrossChunkFinalizer {
     private static final Logger LOGGER = LoggerFactory.getLogger(PnxCrossChunkFinalizer.class);
 
+    // Stored in PNX's existing per-chunk extra data with the same LevelDB batch as the blocks.
+    // It is evidence of projection only. It is never a substitute for the WAL acknowledgement.
+    private static final String PROJECTION = "pnxterra:projection-v1";
+
     private PnxCrossChunkFinalizer() {}
 
-    public static CompletableFuture<Void> applyTarget(PnxGenerationJournalRuntime runtime, Level level, IChunk generatingChunk) {
+    public static CompletableFuture<Void> projectTarget(PnxGenerationJournalRuntime runtime, Level level,
+                                                         IChunk generatingChunk) {
         ChunkPos target = new ChunkPos(generatingChunk.getX(), generatingChunk.getZ());
+        return runtime.activateTarget(target).thenRunAsync(() -> runtime.projectWhileOpen(() -> {
+            ChunkFinalizationCoordinator<PnxChunkHandle> coordinator = new ChunkFinalizationCoordinator<>(
+                    runtime.worldKey(), runtime.journal(), Runnable::run);
+            String digest = coordinator.projectForLighting(target, () -> loadedHandle(level, target, generatingChunk));
+            generatingChunk.getExtraData().putString(PROJECTION, digest);
+        }), Server.getInstance().getComputeThreadPool());
+    }
+
+    /** Only the chunk being lit reaches this hook. Its neighbours remain passive at NEEDS_LIGHTING. */
+    public static CompletableFuture<Void> afterLighting(PnxGenerationJournalRuntime runtime, Level level, IChunk chunk) {
+        // Pre-existing worlds may have chunks without a projection marker. Never regenerate over them.
+        if (!chunk.getExtraData().contains(PROJECTION)) return CompletableFuture.completedFuture(null);
+        String digest = chunk.getExtraData().getString(PROJECTION);
+        ChunkPos target = new ChunkPos(chunk.getX(), chunk.getZ());
+        if (!runtime.journal().isAnchorCompleted(runtime.worldKey(), target))
+            return CompletableFuture.failedFuture(new IllegalStateException("Projection without durable anchor " + target));
+        if (runtime.journal().isChunkApplied(runtime.worldKey(), target, digest))
+            return CompletableFuture.completedFuture(null);
+        return prepareTarget(runtime, level, chunk, target, digest)
+                .thenRun(() -> persistTargetAfterGeneration(runtime, level, chunk));
+    }
+
+    private static CompletableFuture<Void> prepareTarget(PnxGenerationJournalRuntime runtime, Level level,
+                                                           IChunk generatingChunk, ChunkPos target, String digest) {
         Prepared<PnxChunkHandle> retained = runtime.getPendingFinalization(target);
         if (retained != null) {
             if (retained.chunk().chunk() != generatingChunk) {
@@ -48,10 +77,8 @@ public final class PnxCrossChunkFinalizer {
             Prepared<PnxChunkHandle> current = runtime.getPendingFinalization(target);
             if (current != null) return CompletableFuture.completedFuture(null);
             ChunkFinalizationCoordinator<PnxChunkHandle> coordinator = new ChunkFinalizationCoordinator<>(
-                    runtime.worldKey(), runtime.journal(), Server.getInstance().getComputeThreadPool(),
-                    PnxLevelExecutor.forLevel(level));
-            return coordinator.prepare(target, runtime.activateTarget(target),
-                            () -> loadedHandle(level, target, generatingChunk))
+                    runtime.worldKey(), runtime.journal(), Runnable::run, PnxLevelExecutor.forLevel(level));
+            return coordinator.prepareProjected(target, () -> loadedHandle(level, target, generatingChunk), digest)
                     .thenAccept(prepared -> {
                         runtime.putPendingFinalization(target, prepared);
                         LOGGER.info("[PNX-Terra] Cross-chunk target prepared chunk={}", target);
@@ -85,7 +112,7 @@ public final class PnxCrossChunkFinalizer {
     }
 
     /** Defers the durable acknowledgement until PNX has transitioned this chunk to COMPLETE. */
-    public static void persistTargetAfterGeneration(PnxGenerationJournalRuntime runtime, Level level, IChunk generatingChunk) {
+    private static void persistTargetAfterGeneration(PnxGenerationJournalRuntime runtime, Level level, IChunk generatingChunk) {
         ChunkPos target = new ChunkPos(generatingChunk.getX(), generatingChunk.getZ());
         if (!runtime.scheduleTargetPersistence(target)) return;
         level.requestChunkGenerationToState(target.x(), target.z(), ChunkGenerationState.COMPLETE)
