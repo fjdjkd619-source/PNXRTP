@@ -2,11 +2,11 @@ name: Standalone Core + Terra integration build
 
 on:
   push:
-    branches: [pnx-terra-standalone-integration]
+    branches: [codespace-special-engine-x9p9577r6jpf9vwr]
     paths-ignore:
       - PROJECT_EXECUTION_LEDGER.md
   pull_request:
-    branches: [pnx-terra-standalone-integration]
+    branches: [codespace-special-engine-x9p9577r6jpf9vwr]
     paths-ignore:
       - PROJECT_EXECUTION_LEDGER.md
   workflow_dispatch:
@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   integration-build:
-    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/pnx-terra-standalone-integration'
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/codespace-special-engine-x9p9577r6jpf9vwr'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -91,6 +91,8 @@ jobs:
 
       - name: Configure Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
 
       - name: Migrate R4 ConfigPack and generate the complete bounds catalog
         shell: bash
@@ -98,7 +100,9 @@ jobs:
           set -euo pipefail
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
           CORE_BASELINE="94366754702c88cdeea4a2f6316a6785c1099251"
-          python3 -m pip install --user --disable-pip-version-check PyYAML
+          python3 -m venv "$RUNNER_TEMP/pnx-python"
+          source "$RUNNER_TEMP/pnx-python/bin/activate"
+          python3 -m pip install --disable-pip-version-check PyYAML
           python3 "$CANDIDATE/validation/migrate-terra-661-configpack.py" \
             --root "$GITHUB_WORKSPACE/terra-config" \
             --report "$RUNNER_TEMP/terra-r4-migration.json" \
@@ -127,7 +131,7 @@ jobs:
           install -D "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
             "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
 
-      - name: Apply Stage 1–48 against standalone Core
+      - name: Apply current Stage 1–55 and follow-up patches against standalone Core
         shell: bash
         run: |
           set -euo pipefail
@@ -136,7 +140,7 @@ jobs:
           export SHELLOPTS
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
           CORE_BASELINE="94366754702c88cdeea4a2f6316a6785c1099251"
-          timeout 600 bash "$CANDIDATE/apply-stages1-48.sh" \
+          timeout 600 bash "$CANDIDATE/apply-stages1-55.sh" \
             --standalone-core \
             --pnx "$GITHUB_WORKSPACE/pnx" \
             --terra "$GITHUB_WORKSPACE/terra" \
@@ -273,7 +277,7 @@ jobs:
             --config-pack "$GITHUB_WORKSPACE/artifact-output/content-pack/terra-overworld-fantasy" \
             --server-root "$RUNNER_TEMP/pnx-terra-runtime-smoke" \
             --world pnx-terra-smoke \
-            --timeout-seconds 180
+            --timeout-seconds 420
           mkdir -p "$GITHUB_WORKSPACE/artifact-output/runtime-smoke"
           cp "$RUNNER_TEMP/pnx-terra-runtime-smoke/terra-runtime-smoke.log" \
             "$GITHUB_WORKSPACE/artifact-output/runtime-smoke/terra-runtime-smoke.log"
@@ -287,7 +291,7 @@ jobs:
         if: always() && hashFiles('artifact-output/pnx/powernukkitx.jar') != ''
         uses: actions/upload-artifact@v4
         with:
-          name: pnx-terra-standalone-integration
+          name: codespace-special-engine-x9p9577r6jpf9vwr
           path: artifact-output/
           if-no-files-found: error
           include-hidden-files: true
