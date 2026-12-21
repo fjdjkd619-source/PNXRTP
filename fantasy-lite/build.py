@@ -50,6 +50,27 @@ def sanitize(path):
         raise ValueError(f"Unexpected schematic change: {path}")
     return len(replacements)
 
+
+def adapt_scripts(pack):
+    import re
+    pattern = re.compile(r"minecraft:(chest|suspicious_sand|suspicious_gravel)\{LootTable:'[^']+'\}")
+    replacements = {
+        "chest": "minecraft:chest[facing=north,type=single,waterlogged=false]",
+        "suspicious_sand": "minecraft:suspicious_sand[dusted=0]",
+        "suspicious_gravel": "minecraft:suspicious_gravel[dusted=0]",
+    }
+    changes = {}
+    for path in sorted(pack.rglob("*.tesf")):
+        source = path.read_text(encoding="utf-8")
+        updated, count = pattern.subn(lambda m: replacements[m[1]], source)
+        if re.search(r"minecraft:[a-z_]+\{", updated):
+            raise ValueError(f"Unconverted inline block NBT: {path}")
+        if count:
+            path.write_text(updated, encoding="utf-8")
+            changes[path.relative_to(pack).as_posix()] = count
+    return changes
+
+
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", required=True, type=Path, help="Clean pinned TerraOverworldConfig git checkout")
@@ -75,6 +96,7 @@ def run():
         missing = (set(manifest["structures"]) | {"spruce_tree_procedural"}) - set(ids)
         if missing:
             raise ValueError(f"Missing scripts: {sorted(missing)}")
+        script_changes = adapt_scripts(pack)
         changes = {}
         for path in sorted(pack.rglob("*.schem")):
             count = sanitize(path)
@@ -86,12 +108,12 @@ def run():
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "x", zipfile.ZIP_DEFLATED) as archive:
             for path in sorted(pack.rglob("*")):
-                if path.is_file():
-                    archive.write(path, path.relative_to(pack))
+                if path.is_file() and not any(part.startswith('.') for part in path.relative_to(pack).parts):
+                    archive.write(path, path.relative_to(pack).as_posix())
         with zipfile.ZipFile(output) as archive:
             if archive.testzip() or "pack.yml" not in archive.namelist():
                 raise ValueError("Invalid archive")
-        print(json.dumps({"scripts": len(ids), "fantasy_structures": len(manifest["structures"]), "sanitized_palettes": changes, "output": str(output), "runtime_verified": False}, indent=2))
+        print(json.dumps({"scripts": len(ids), "fantasy_structures": len(manifest["structures"]), "sanitized_palettes": changes, "sanitized_scripts": script_changes, "output": str(output), "runtime_verified": False}, indent=2))
 
 if __name__ == "__main__":
     run()

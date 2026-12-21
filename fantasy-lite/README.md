@@ -23,3 +23,5 @@ The builder removes inline block-entity SNBT from Sponge palette names,
 preserving indices and geometry, rejecting collisions. Loot and archaeology
 metadata are not guaranteed on stock adapter. No claim of runtime compatibility,
 successful spawn, or cross-chunk integrity. Runtime test on stock JAR required.
+
+2026-12-22: actual artifact 17456058844 was inspected and repackaged locally: 437 unique TerraScripts including all 150 Fantasy scripts and spruce_tree_procedural; YAML parsing and ZIP CRC checks passed. Twelve inline LootTable states in four scripts converted to explicit mapped chest/suspicious block states. Stock runtime remains untested (local Java 21 only, no stock server JAR). Loot metadata is lost. No claim that the missing registry entry is fixed at runtime.
