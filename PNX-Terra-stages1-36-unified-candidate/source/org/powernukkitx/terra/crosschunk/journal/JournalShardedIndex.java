@@ -59,6 +59,16 @@ final class JournalShardedIndex implements AutoCloseable {
     private final ReentrantLock lock = new ReentrantLock();
     private long totalBytes;
     private boolean closed;
+    // One bounded scratch area per index, shared only under lock. No cached shard
+    // contents: every lookup rereads the file and verifies lengths, order and CRC.
+    private static final int BUFFER_LIMIT = 32 * 1024;
+    private ByteBuffer scratch;
+
+    private ByteBuffer scratchBuffer() {
+        if (!lock.isHeldByCurrentThread()) throw new IllegalStateException("Shard lock required");
+        if (scratch == null) scratch = ByteBuffer.allocate(BUFFER_LIMIT);
+        return scratch.clear();
+    }
 
     JournalShardedIndex(Path root) throws IOException {
         this.root = Objects.requireNonNull(root, "root").toAbsolutePath().normalize();
@@ -358,8 +368,8 @@ final class JournalShardedIndex implements AutoCloseable {
             try (FileChannel output = FileChannel.open(temporary,
                     StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING)) {
                 // Pack small shards in one bounded write. Large values keep the streaming path.
-                if (newSize <= 8192) {
-                    ByteBuffer packed = ByteBuffer.allocate((int) newSize).put(header);
+                if (newSize <= BUFFER_LIMIT) {
+                    ByteBuffer packed = scratchBuffer().limit((int) newSize).put(header);
                     for (var entry : entries.entrySet()) {
                         byte[] key = entry.getKey().getBytes(StandardCharsets.UTF_8);
                         byte[] value = entry.getValue();
@@ -476,6 +486,19 @@ final class JournalShardedIndex implements AutoCloseable {
         writeFully(output, buffer);
     }
 
+    private DataInputStream openShard(Path path, long size) throws IOException {
+        if (size > BUFFER_LIMIT)
+            return new DataInputStream(new BufferedInputStream(Files.newInputStream(path), 8192));
+        ByteBuffer bytes = scratchBuffer().limit((int) size);
+        try (FileChannel input = FileChannel.open(path, StandardOpenOption.READ)) {
+            while (bytes.hasRemaining()) {
+                if (input.read(bytes) <= 0) throw new IOException("Short shard read: " + path);
+            }
+            if (input.size() != size) throw new IOException("Shard size changed: " + path);
+        }
+        return new DataInputStream(new java.io.ByteArrayInputStream(bytes.array(), 0, (int) size));
+    }
+
     private TreeMap<String, byte[]> readShard(Path path) throws IOException {
         TreeMap<String, byte[]> result = new TreeMap<>();
         if (!JournalFileSystem.exists(path)) return result;
@@ -484,8 +507,7 @@ final class JournalShardedIndex implements AutoCloseable {
             throw new IOException("Journal shard file size outside accepted range: " + path);
 
         CRC32C crc = new CRC32C();
-        try (DataInputStream input = new DataInputStream(
-                new BufferedInputStream(Files.newInputStream(path), (int) Math.min(8192L, size)))) {
+        try (DataInputStream input = openShard(path, size)) {
             byte[] headerBytes = new byte[HEADER_BYTES];
             input.readFully(headerBytes);
             crc.update(headerBytes, 0, headerBytes.length);
@@ -498,15 +520,16 @@ final class JournalShardedIndex implements AutoCloseable {
                     || payloadLength < 0 || size != HEADER_BYTES + (long) payloadLength + TRAILER_BYTES)
                 throw new IOException("Invalid journal shard header: " + path);
 
+            byte[] lengthsBytes = new byte[Integer.BYTES * 2];
+            ByteBuffer lengths = ByteBuffer.wrap(lengthsBytes);
             long consumedPayloadBytes = 0;
             String previous = null;
             for (int index = 0; index < count; index++) {
                 if (payloadLength - consumedPayloadBytes < Integer.BYTES * 2L)
                     throw new IOException("Journal shard entry lengths exceed declared payload: " + path);
-                byte[] lengthsBytes = new byte[Integer.BYTES * 2];
                 input.readFully(lengthsBytes);
                 crc.update(lengthsBytes, 0, lengthsBytes.length);
-                ByteBuffer lengths = ByteBuffer.wrap(lengthsBytes);
+                lengths.clear();
                 int keyLength = lengths.getInt();
                 int valueLength = lengths.getInt();
                 consumedPayloadBytes += lengthsBytes.length;
@@ -777,7 +800,7 @@ final class JournalShardedIndex implements AutoCloseable {
     @Override
     public void close() {
         lock.lock();
-        try { closed = true; }
+        try { closed = true; scratch = null; }
         finally { lock.unlock(); }
     }
 

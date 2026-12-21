@@ -1,5 +1,7 @@
 # PNXRTP — предварительный пакет восстановления Codex
 
+Smoke7, /workspace/accept56/artifacts67.sha256. Индексы остановленных прогонов до Smoke6 и копии плагина перенесены в проверенные архивы /workspace/.pnx-archive/derived63-* и retained-plugins67.tar.zst. Перед запуском свободно 4476706816 байт.
+
 Smoke6 (097c7a3) 0/5. После него Core 53d и Adapter из artifacts66.sha256 прошли stop66 и restart66 на копии мира. Остановленный тест не считать проходом smoke. Повторить полный прогон после ускорения публикации шардов. Данные и логи /workspace/accept56.
 
 Smoke6 — artifacts63.sha256 в /workspace/accept56. Производные индексы остановленных запусков упакованы в /workspace/.pnx-archive/derived63-tmp.*.tar.zst с tar -df и SHA-256. Сохранились WAL, spool и LevelDB. Для отдельного старого индекса извлечь нужный архив из / в свободный путь без перезаписи. Открытие журнала перестраивает индекс.

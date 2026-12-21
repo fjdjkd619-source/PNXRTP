@@ -35,7 +35,7 @@ public final class JournalShardedIndexTest {
     private static void crossesPackedWriteBoundary() throws Exception {
         Path directory = newRegisteredDirectory("journal-shard-packed");
         String key = "test";
-        for (int size : new int[]{8191, 8192, 8193, 8192}) {
+        for (int size : new int[]{8191, 8192, 8193, 32767, 32768, 32769, 32768, 128}) {
             byte[] value = new byte[size - 16 - 8 - key.length() - 4];
             new java.util.Random(size).nextBytes(value);
             try (var index = new JournalShardedIndex(directory)) {
