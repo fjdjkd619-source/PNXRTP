@@ -279,3 +279,16 @@ Reviewed 16 new pinned Terra files: CacheSamplerTemplate, GaborNoiseSampler, Gau
 - A150 Medium correctness: LinearMapNormalizer divides by zero when source endpoints equal; reject invalid range at load.
 - A151 Medium investigation: BrownianMotionSampler derivative path requests a fresh result array per octave and allocates accumulator; investigate caller-owned scratch API and exact derivative parity.
 12 new pinned Terra files reviewed: ExpressionNormalizer, ImageSamplerTemplate, PosterizationNormalizer, NormalNormalizer, LinearMapNormalizer, BrownianMotionSampler, ProbabilityNormalizer, PingPongSampler, RidgedFractalSampler, FractalNoiseFunction, DistanceTransformNoiseSamplerTemplate, DistanceTransform. Optional image module usage unverified; static findings only. Total 151 findings. No source changes or new build requested.
+
+## Pinned Terra locators and distributors
+- A152 Medium investigation: PointSetDistributor creates Point per membership probe; packed primitive coordinate set could avoid allocation (measure escape analysis).
+- A153 Medium: Point hash 31*x+z produces systematic collisions for diagonal coordinate sets; mix full coordinates.
+- A154 Medium: RandomLocator and GaussianRandomLocator create Random per column; investigate reusable exact Java RNG state, preserving Gaussian reset and seed sequence. Distinct from A108 grid distributor.
+- A155 Medium correctness: both random locators seed with 31*x+z, so (x+1,z-31) has identical random sequence for fixed world seed/salt; assess content compatibility before changing.
+- A156 Medium correctness: AdjacentPatternLocator uses raw search range instead of intersecting clamped column bounds, unlike PatternLocator; can evaluate outside allowed vertical range.
+- A157 Medium: composed Pattern default world overload constructs a column per neighbor probe; direct world-coordinate composition may avoid allocation while preserving short circuit.
+- A158 Medium investigation: MatchPattern repeatedly scans overlapping vertical windows for consecutive candidate heights; sliding-window optimization only for stable pure predicates and read semantics.
+- A159 Medium: SlantLocator retrieves invariant world, generator, provider and coordinates inside per-height predicate; hoist stable values per column.
+- A160 Medium correctness: generation util Column.forEach ignores its clamped min/max and iterates entire world height; verify callers before fixing.
+- A161 Medium correctness: api util Column.forRanges accepts zero/negative resolution (nontermination or invalid reads), and reads first element even for empty range; validate inputs.
+21 pinned Terra files reviewed (13 locator/distributor/structure implementations plus 8 API/pattern files). Static findings; effective patch parity, actual Fantasy usage and benchmarks pending. Total 161 findings. No runtime source changes.
