@@ -344,3 +344,11 @@ Image provider applicability unverified. Total 191.
 - A200 fileName fails for directory path without extension.
 - A201 ReflectionUtil recursive stream/array allocation (cold path).
 Static candidates; verify concurrency contracts and actual usage. Total 201.
+
+## Engineering disposition — 2026-12-21
+
+A01 and A05 are confirmed blockers requiring a target lifecycle notification that does not create an unbounded COMPLETE dependency demand for every prepared source chunk. Smoke8 prepared 21 targets; no durable acknowledgement exists. Shutdown timed out at runtime close. Do not infer a single cause from the signal or preparation count: instrument exact state/demand transitions before claiming the fix.
+
+The pinned-pack XZ write envelope has a separate reviewed certificate, checked at startup against exact Fantasy 0.9.56 input digests and stage inventory. This only controls cross-chunk placement sources; it does not resolve Core completion/lighting demand fan-out. Keep the 256 fallback for any unrecognized pack.
+
+Status inventory: A01–A201 are all present and individually enumerated above. No A-item is marked FIXED by this disposition. The current session has only validated A01/A05 evidence and A01–A06 scheduler/lifecycle scope; remaining audit items are PENDING, subject to source applicability review.
