@@ -1,0 +1,19 @@
+name: FantasyCommands
+main: fantasy.commands.FantasyCommands
+version: "0.1.0"
+api: ["3.0.0"]
+depend: ["PNX-Terra"]
+commands:
+  fantasylist:
+    description: List fantasy structures
+    usage: "/fantasylist [page]"
+    permission: fantasy.list
+  fantasygenerate:
+    description: Generate a fantasy structure at your position
+    usage: "/fantasygenerate <id> [seed]"
+    permission: fantasy.generate
+permissions:
+  fantasy.list:
+    default: true
+  fantasy.generate:
+    default: op
