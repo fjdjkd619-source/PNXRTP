@@ -51,7 +51,8 @@ public record PNXProtoChunk(IChunk chunk) implements ProtoChunk {
             hasWaterloggedProperty = true;
             explicitWaterlogged = wrapped.waterlogged();
         }
-        boolean supportsWaterlogging = innerBlockState.toBlock().getWaterloggingLevel() > 0;
+        boolean supportsWaterlogging = !hasWaterloggedProperty && previousFluid
+                && innerBlockState.toBlock().getWaterloggingLevel() > 0;
         boolean waterlogged = WaterLayerPolicy.selectWaterlogged(
                 hasWaterloggedProperty ? explicitWaterlogged : null, supportsWaterlogging, previousFluid);
 

@@ -1,5 +1,7 @@
 # PNXRTP — журнал исполнения и восстановленная хронология
 
+BiomeGridProbe на JDK21, 136 сеток с 0–7 расширениями, общий хеш 5028346955265108289. Аллокации потока 284708200 → 121645088 байт. Stage23 PASS. В новых JAR сверены байты классов Core и четырёх дополнений. До прогона 4418826240 байт свободно.
+
 Smoke4 diagnostic only. WAL 70253 frames, 69734 placements, 260 starts, 259 completed, 0 repeats, 829 unstarted, 0 ChunkApplied. At line 987 the old read offset 38842 landed inside “share” after the live script was edited, causing hare/127. Cleanup sent SIGTERM after 30 s (143). Bash now parses one compound command before starting. Config validation passed, old adapter rejected and rebuilt adapter accepted.
 
 state126g (старый запуск) — первые кадры PNX/Terra у 6671+1427 из 19353 ExecutionSample относились к requireId и toTerraIdentifier. JDK25, 2 CPU, Xmx512m, после прогрева 3 серии по 500000 обратных поисков (air, water, stone, dirt, brick_block, stone_stairs, kelp, oak_leaves) — медиана 297 → 14 мс и 792000056 → 32 выделенных байта, одинаковые суммы hashCode. Stage21/29 с неоднозначными и повторными псевдонимами и сверкой ASCII-грамматики PASS, реестр PNX 317/317. Измерение относится только к поиску.
