@@ -470,6 +470,25 @@ cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/validation/BoundsCatalogVali
 git -C "$PNX" diff --check
 git -C "$ADAPTER" diff --check
 
+# Restore upstream spawn threshold without bypassing the standalone respawn handshake.
+python3 - "$PNX/src/main/java/org/powernukkitx/Player.java" <<'PY'
+from pathlib import Path
+import sys
+path = Path(sys.argv[1])
+source = path.read_text(encoding="utf-8")
+old = '''        if (!this.loggedIn || this.spawned || !this.initialRespawnReady) return false;
+        if (this.playerChunkManager.getInitialLoadedChunksScore() <= INITIAL_SPAWN_CHUNK_LIMIT) return false;
+        return this.playerChunkManager.getLevelChunksSentSinceStart() > INITIAL_SPAWN_CHUNK_LIMIT;'''
+new = '''        // Restore the upstream configurable sent-chunk threshold while preserving
+        // the standalone Core's respawn handshake and accepted-packet accounting.
+        return this.loggedIn && !this.spawned && this.initialRespawnReady
+                && this.chunkLoadCount >= this.spawnThreshold;'''
+if source.count(old) != 1:
+    raise SystemExit("Unexpected initial spawn gate; refusing unsafe compatibility change")
+path.write_text(source.replace(old, new, 1), encoding="utf-8")
+PY
+git -C "$PNX" diff --check
+
 echo "Stages 1–48 source overlays applied. Unknown structures are deny-all; full manifest certification remains open."
 
 echo "[PNX-Terra] Stage 1–48 source overlay complete"
