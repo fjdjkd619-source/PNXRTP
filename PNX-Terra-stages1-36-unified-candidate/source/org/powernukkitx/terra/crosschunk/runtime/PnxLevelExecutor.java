@@ -3,12 +3,11 @@ package org.powernukkitx.terra.crosschunk.runtime;
 import org.powernukkitx.level.Level;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayDeque;
 import java.util.Map;
 import java.util.Objects;
 import java.util.WeakHashMap;
-import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Executor for mutations that must run on the owning PNX level scheduler context.
@@ -34,7 +33,19 @@ public final class PnxLevelExecutor {
         synchronized (EXECUTORS) {
             executor = EXECUTORS.get(level);
         }
-        if (executor != null) executor.drain();
+        if (executor != null) executor.drain(Integer.MAX_VALUE, Long.MAX_VALUE);
+    }
+
+    /** The runtime rechecks its close deadline between batches, including when work keeps arriving. */
+    static boolean drainClosingBatch(Level level, long deadline) {
+        if (!level.isClosing()) return false;
+        LevelExecutor executor;
+        synchronized (EXECUTORS) {
+            executor = EXECUTORS.get(level);
+        }
+        if (executor == null) return false;
+        executor.drain(LevelExecutor.BATCH, deadline);
+        return executor.hasWork();
     }
 
     /** Releases queued executor state after its owning journal runtime has closed successfully. */
@@ -47,46 +58,70 @@ public final class PnxLevelExecutor {
 
     private static final class LevelExecutor implements Executor {
         private final WeakReference<Level> level;
-        private final ConcurrentLinkedQueue<Runnable> pending = new ConcurrentLinkedQueue<>();
-        private final AtomicBoolean drainScheduled = new AtomicBoolean();
+        private static final int BATCH = 4;
+        private static final long TICK_NANOS = 2_000_000L;
+        private final ArrayDeque<Runnable> pending = new ArrayDeque<>();
+        private boolean scheduled;
+        private boolean draining;
 
         private LevelExecutor(Level level) {
             this.level = new WeakReference<>(level);
         }
 
         @Override
-        public void execute(Runnable command) {
+        public synchronized void execute(Runnable command) {
             Objects.requireNonNull(command, "command");
             Level current = level.get();
             if (current == null) throw new IllegalStateException("Owning Level was released");
-            pending.add(command);
-            if (current.isClosing()) return;
-            schedule(current, command);
-        }
-
-        private void schedule(Level current, Runnable command) {
-            if (!drainScheduled.compareAndSet(false, true)) return;
-            try {
+            // Publish only once the scheduler accepts the first wakeup. An exception cannot
+            // strand a second producer behind a wakeup that was never actually submitted.
+            if (!scheduled && !current.isClosing()) {
                 current.getScheduler().scheduleTask(this::drainScheduled);
-            } catch (RuntimeException failure) {
-                drainScheduled.set(false);
-                if (!current.isClosing()) pending.remove(command);
-                throw failure;
+                scheduled = true;
             }
+            pending.addLast(command);
         }
 
         private void drainScheduled() {
-            drain();
-            drainScheduled.set(false);
-            Level current = level.get();
-            if (current != null && !current.isClosing() && !pending.isEmpty()) {
-                schedule(current, pending.peek());
+            try {
+                drain(BATCH, System.nanoTime() + TICK_NANOS);
+            } finally {
+                synchronized (this) {
+                    scheduled = false;
+                    Level current = level.get();
+                    if (current != null && !current.isClosing() && !pending.isEmpty()) {
+                        // A delay of one prevents another batch in the very same heartbeat.
+                        current.getScheduler().scheduleDelayedTask(this::drainScheduled, 1);
+                        scheduled = true;
+                    }
+                }
             }
         }
 
-        private void drain() {
-            Runnable command;
-            while ((command = pending.poll()) != null) command.run();
+        private synchronized boolean hasWork() {
+            return draining || !pending.isEmpty();
+        }
+
+        private void drain(int limit, long deadline) {
+            synchronized (this) {
+                if (draining) return;
+                draining = true;
+            }
+            try {
+                for (int i = 0; i < limit; i++) {
+                    if (deadline != Long.MAX_VALUE && System.nanoTime() - deadline >= 0) return;
+                    Runnable command;
+                    synchronized (this) {
+                        command = pending.pollFirst();
+                    }
+                    if (command == null) return;
+                    command.run();
+                }
+            } finally {
+                synchronized (this) {
+                    draining = false;
+                }
+            }
         }
     }
 }

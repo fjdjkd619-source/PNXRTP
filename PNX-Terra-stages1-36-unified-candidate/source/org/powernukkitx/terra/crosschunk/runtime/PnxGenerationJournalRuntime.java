@@ -362,38 +362,42 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             beginShutdown();
 
             long deadline = System.nanoTime() + CLOSE_TIMEOUT_NANOS;
+            boolean waitReported = false;
             while (true) {
-                PnxLevelExecutor.drainForClosing(level);
-                java.util.List<java.util.Map.Entry<ChunkPos, ChunkFinalizationCoordinator.Prepared<?>>> pending;
+                boolean queued = PnxLevelExecutor.drainClosingBatch(level, deadline);
+                ChunkPos target = null;
+                ChunkFinalizationCoordinator.Prepared<?> prepared = null;
                 synchronized (this) {
-                    pending = pendingFinalizations.entrySet().stream()
-                            .filter(entry -> !persistingTargets.contains(entry.getKey())).toList();
+                    for (var entry : pendingFinalizations.entrySet()) {
+                        if (persistingTargets.contains(entry.getKey())) continue;
+                        target = entry.getKey();
+                        prepared = entry.getValue();
+                        break;
+                    }
                 }
-                boolean persistedAny = false;
-                for (var entry : pending) {
-                    ChunkPos target = entry.getKey();
-                    ChunkFinalizationCoordinator.Prepared<?> prepared = entry.getValue();
+                if (prepared != null && System.nanoTime() - deadline < 0) {
                     if (prepared.alreadyApplied()) {
-                        persistedAny |= deferPreparedTargetDuringClose(target, prepared,
-                                "already durably acknowledged");
+                        deferPreparedTargetDuringClose(target, prepared, "already durably acknowledged");
                     } else if (!prepared.chunk().isGenerationComplete()) {
-                        persistedAny |= deferPreparedTargetDuringClose(target, prepared,
+                        deferPreparedTargetDuringClose(target, prepared,
                                 "chunk generation is incomplete; WAL replay will retry it");
                     } else {
-                        persistedAny |= persistPreparedTargetDuringClose(target, prepared);
+                        persistPreparedTargetDuringClose(target, prepared);
                     }
                 }
 
                 synchronized (this) {
-                    if (activeTargetFinalizations.isEmpty() && activePersistOperations == 0
+                    if (!queued && activeTargetFinalizations.isEmpty() && activePersistOperations == 0
                             && pendingFinalizations.isEmpty()) break;
-                    if (persistedAny) continue;
-
                     long remaining = deadline - System.nanoTime();
                     if (remaining <= 0) {
-                        throw new IOException("Timed out draining target finalizations before WAL close: activeTargets="
-                                + activeTargetFinalizations.size() + ", pendingTargets=" + pendingFinalizations.size()
-                                + ", activePersistOperations=" + activePersistOperations);
+                        throw new IOException("Timed out draining target finalizations before WAL close: "
+                                + closeDiagnostic(queued));
+                    }
+                    if (prepared != null || queued) continue;
+                    if (!waitReported) {
+                        waitReported = true;
+                        LOGGER.log(System.Logger.Level.INFO, "[PNX-Terra] Shutdown waiting: " + closeDiagnostic(false));
                     }
                     long millis = Math.max(1L, TimeUnit.NANOSECONDS.toMillis(remaining));
                     try { wait(Math.min(millis, 100L)); }
@@ -435,6 +439,16 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 if (!closedSuccessfully && state == State.CLOSED) state = State.CLOSING;
             }
         }
+    }
+
+    /** Called under the runtime monitor. No I/O, chunk lookup or scheduler lock. */
+    private String closeDiagnostic(boolean queued) {
+        var samples = activeTargetFinalizations.entrySet().stream()
+                .filter(entry -> !pendingFinalizations.containsKey(entry.getKey())).limit(4)
+                .map(entry -> entry.getKey() + "/done=" + entry.getValue().isDone()).toList();
+        return "activeTargets=" + activeTargetFinalizations.size() + ", pendingTargets=" + pendingFinalizations.size()
+                + ", activePersistOperations=" + activePersistOperations + ", levelWork=" + queued
+                + ", unprepared=" + samples;
     }
 
     private boolean deferPreparedTargetDuringClose(

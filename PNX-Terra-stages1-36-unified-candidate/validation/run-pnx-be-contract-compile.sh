@@ -61,7 +61,7 @@ JAVA
 cat > "$STUB/org/powernukkitx/scheduler/ServerScheduler.java" <<'JAVA'
 package org.powernukkitx.scheduler;
 import java.util.ArrayDeque;
-public final class ServerScheduler {private final ArrayDeque<Runnable> tasks=new ArrayDeque<>();public void scheduleTask(Runnable r){tasks.add(r);}public void drain(){while(!tasks.isEmpty())tasks.remove().run();}}
+public final class ServerScheduler {private final ArrayDeque<Runnable> tasks=new ArrayDeque<>();public void scheduleTask(Runnable r){tasks.add(r);}public void scheduleDelayedTask(Runnable r,int ticks){tasks.add(r);}public void drain(){while(!tasks.isEmpty())tasks.remove().run();}}
 JAVA
 cat > "$STUB/org/powernukkitx/level/Level.java" <<'JAVA'
 package org.powernukkitx.level;

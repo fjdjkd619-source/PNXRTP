@@ -7,7 +7,7 @@ rm -rf "$BUILD"
 mkdir -p "$STUB/org/powernukkitx/level/format" "$STUB/org/powernukkitx/level/generator" "$STUB/org/powernukkitx/level"
 cat > "$STUB/org/powernukkitx/level/generator/ChunkGenerationState.java" <<'JAVA'
 package org.powernukkitx.level.generator;
-public enum ChunkGenerationState { NEEDS_POPULATION }
+public enum ChunkGenerationState { NEEDS_POPULATION; public boolean isActive(){return false;} }
 JAVA
 cat > "$STUB/org/powernukkitx/level/format/ChunkState.java" <<'JAVA'
 package org.powernukkitx.level.format;
@@ -29,12 +29,23 @@ public class Level {
       boolean queued, int pendingCount, int inFlightCount) { }
   public String getName(){return "test";} public long getSeed(){return 1L;}
   public boolean isClosing(){return closing;} public void beginClosing(){closing=true;}
+  public record Server(boolean isRunning) {}
+  public Server getServer(){return new Server(!closing);}
   public Scheduler getScheduler(){return scheduler;}
   public static final class Scheduler {
     private final java.util.List<Runnable> tasks = new java.util.ArrayList<>();
-    public void scheduleTask(Runnable task){tasks.add(task);}
+    private boolean rejecting;
+    public void reject(boolean value){rejecting=value;}
+    public void scheduleTask(Runnable task){
+      if(rejecting)throw new java.util.concurrent.RejectedExecutionException();
+      tasks.add(task);
+    }
+    public void scheduleDelayedTask(Runnable task,int delay){
+      if(delay!=1)throw new AssertionError("not a next tick");
+      scheduleTask(task);
+    }
     public int queuedTasks(){return tasks.size();}
-    public void runScheduledTasks(){for (Runnable task : java.util.List.copyOf(tasks)) task.run(); tasks.clear();}
+    public void runScheduledTasks(){var batch=java.util.List.copyOf(tasks);tasks.clear();for(Runnable task:batch)task.run();}
   }
   public IChunk getChunkIfLoaded(int x,int z){return null;}
   public boolean isChunkGenerating(int x,int z){return false;}
@@ -49,7 +60,7 @@ JAVA
 SOURCE_LIST="$(mktemp)"
 trap 'rm -f "$SOURCE_LIST"' EXIT
 find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' \
-  | grep -v '/TerraGenerator.java$' \
+  | grep -vE '/(TerraGenerator|SeasonalClimateController)\.java$' \
   | grep -v '/handles/PNXWorldHandle.java$' \
   | grep -v '/delegate/PNXServerWorld.java$' \
   | grep -v '/delegate/PNXBlockStateDelegate.java$' \

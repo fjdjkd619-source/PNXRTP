@@ -347,8 +347,231 @@ Static candidates; verify concurrency contracts and actual usage. Total 201.
 
 ## Engineering disposition — 2026-12-21
 
-A01 and A05 remain IN_PROGRESS. Smoke8 confirms delayed target barriers (target 0,0 reached 78/81 anchors at 10:11:07, then 80/81 by 10:12:20; no apply-ready event was logged for that target). Core diagnostics report the remaining anchors queued at NEEDS_STRUCTURE_PP, with demandTarget=NEEDS_POPULATION. The 11 apply failures logged at shutdown are consequences of scheduler close; they do not explain the pre-shutdown delay. Smoke8 therefore disproves a simple theory that all missing target completion comes from already prepared targets waiting in the persistence callback. Complete anchors include the requested target itself; population-stage registration is the current leading suspected expansion path, but its exact contribution is not isolated. Runtime.close independently hit its 60 s deadline with active finalizations/pending prepared handles and scheduler close failed; this is not a proven single root cause either. Keep both as BLOCKED pending instrumentation or a controlled diagnostic run that separates PopulateStage registrations, target demands, and executor drain. Do not claim an implementation fix from the observed symptoms.
+The original A01–A201 findings above are hypotheses, including follow-up lines with reused IDs. The table uses zero-padded IDs for the same findings. A group links related rows with a shared component, target risk and verification plan. Priority reflects potential impact on a two-CPU, 4096 MiB server. PENDING means applicability and impact have yet to be verified against the patched path. A status applies to the stated finding only, never to full server acceptance.
 
-The pinned-pack XZ write envelope has a separate reviewed certificate, checked at startup against exact Fantasy 0.9.56 input digests and stage inventory. This only controls cross-chunk placement sources; it does not resolve Core completion/lighting demand fan-out. Keep the 256 fallback for any unrecognized pack.
+**Smoke8 evidence correction** (supersedes the interpretation in 42550ea). At 10:12:30 the saved server log records both apply ready and target prepared for (0,0). An earlier partial count cannot explain the remaining wait. Its lighting neighbourhood lacked (0,-1) among the targets entering apply before stop. Distinguish the 21 prepared targets, the 11 apply failures after shutdown began, and the unfinished callbacks. The runner interrupted close after its own 30 s grace. A thread sample inside the 60 s runtime wait does not establish that this deadline elapsed. The exact Fantasy 0.9.56 reach certificate limits write-source selection to 64 blocks. Reads, unrecognized packs and the general 256 fallback are unchanged.
 
-Status inventory: A01–A201 are all present and individually enumerated above. No A-item is marked FIXED by this disposition. A01 and A05 are BLOCKED pending the discriminating runtime data above. A02–A201 remain PENDING, with individual static review notes preserved in their existing sections.
+|Group|Component|Impact|Checks|
+|---|---|---|---|
+|A|Core generation / adapter barriers|completion, worker starvation, retained references|owner ceilings, promotion races, shutdown, 5 durable targets|
+|J|WAL / indexes|disk, heap and recovery|byte equality, fsync, admission, crash and restart|
+|T|adapter transactions|placement cost and world integrity|canonical writes, rollback, intent order, projection digest|
+|D|adapter delegates|conversion cost and fidelity|state registry round trip, layers, metadata and malformed input|
+|S|adapter sampling / climate|level tick latency|bounded loaded-only sampling, climate parity|
+|L|Core lighting / palette|heap and light propagation|lighting edges, storage byte parity, reload|
+|W|Core storage / level|save and unload stalls|dirty ordering, unload fairness, reload and network payload|
+|N|Terra noise / pipeline|terrain CPU and allocation|fixed-seed output and allocation comparison|
+|F|Terra features / script|feature cost and determinism|script result, range and adjacency oracles, parallel replay|
+|P|Terra pack / collections|loading, retained heap and selection|pack load, resources, weighted iteration and boundaries|
+|K|Terra cache|cache correctness and capacity|resolution, thread confinement, key equality, eviction|
+|R|Terra properties / registry|aliasing and data races|parallel mutation, missing keys, snapshot, failure retry|
+|E|Terra profiler / events|races, unbounded samples|concurrent reset, dispatch and order|
+|I|Terra image / normalizers|invalid config and edge coordinates|usage, non-square image, invalid domains|
+|O|Terra loot|reward integrity and seed parity|inventory boundaries, metadata and seeded draws|
+|B|Terra biome pipeline|invalid sizing or palette results|invalid grid inputs, immutable snapshots, seed parity|
+|G|Terra tags|cross-pack leakage and lookup cost|missing, duplicate, reordered and concurrent tags|
+|U|Terra utility|key behavior and cold paths|usage, negative coordinates, equality and file names|
+
+|ID|Priority|Group|Status|Evidence / disposition|
+|---|---|---|---|---|
+|A001|P0|A|IN_PROGRESS| |
+|A002|P1|A|PENDING| |
+|A003|P1|A|PENDING| |
+|A004|P1|A|PENDING| |
+|A005|P0|A|IN_PROGRESS| |
+|A006|P4|S|PENDING| |
+|A007|P1|J|PENDING| |
+|A008|P1|J|PENDING| |
+|A009|P1|J|PENDING| |
+|A010|P2|J|PENDING| |
+|A011|P1|J|PENDING| |
+|A012|P2|J|PENDING| |
+|A013|P1|J|PENDING| |
+|A014|P2|J|PENDING| |
+|A015|P2|J|PENDING| |
+|A016|P1|T|PENDING| |
+|A017|P1|T|PENDING| |
+|A018|P1|T|PENDING| |
+|A019|P1|T|PENDING| |
+|A020|P1|T|PENDING| |
+|A021|P2|T|PENDING| |
+|A022|P0|T|PENDING| |
+|A023|P2|T|PENDING| |
+|A024|P2|T|PENDING| |
+|A025|P3|T|PENDING| |
+|A026|P2|T|PENDING| |
+|A027|P2|S|PENDING| |
+|A028|P3|S|PENDING| |
+|A029|P3|S|PENDING| |
+|A030|P1|J|PENDING| |
+|A031|P1|J|PENDING| |
+|A032|P1|J|PENDING| |
+|A033|P1|J|PENDING| |
+|A034|P1|J|PENDING| |
+|A035|P0|J|PENDING| |
+|A036|P1|J|PENDING| |
+|A037|P1|J|PENDING| |
+|A038|P1|J|PENDING| |
+|A039|P1|J|PENDING| |
+|A040|P1|J|PENDING| |
+|A041|P1|J|PENDING| |
+|A042|P1|J|PENDING| |
+|A043|P1|J|PENDING| |
+|A044|P0|J|PENDING| |
+|A045|P2|T|PENDING| |
+|A046|P2|T|PENDING| |
+|A047|P3|T|PENDING| |
+|A048|P0|A|FIXED|PnxLevelExecutor now hands off at four FIFO commands or 2 ms between commands. PnxLevelExecutorLifecycleTest passed rejection, thrown command, re-arm and close. Live tick latency still requires measurement.|
+|A049|P1|A|PENDING| |
+|A050|P2|T|PENDING| |
+|A051|P2|T|PENDING| |
+|A052|P1|D|PENDING| |
+|A053|P1|D|PENDING| |
+|A054|P1|D|PENDING| |
+|A055|P2|D|PENDING| |
+|A056|P2|D|PENDING| |
+|A057|P3|D|PENDING| |
+|A058|P2|D|PENDING| |
+|A059|P3|D|PENDING| |
+|A060|P1|T|PENDING| |
+|A061|P0|A|FIXED|PnxGenerationJournalRuntime checks its deadline between writes and bounded closing batches. Expired-batch and blocked-save/reopen lifecycle tests passed. In-flight atomic I/O can still outlast the budget. Smoke8 attribution unproven.|
+|A062|P3|A|FIXED|PnxGenerationJournalRuntime selects one eligible handle without rebuilding a filtered list. Runtime lifecycle passed concurrent save, incomplete deferral and durable replay.|
+|A063|P3|D|PENDING| |
+|A064|P4|D|PENDING| |
+|A065|P1|A|PENDING| |
+|A066|P0|A|IN_PROGRESS| |
+|A067|P3|A|PENDING| |
+|A068|P1|A|PENDING| |
+|A069|P0|A|IN_PROGRESS| |
+|A070|P1|A|PENDING| |
+|A071|P0|A|IN_PROGRESS| |
+|A072|P1|L|PENDING| |
+|A073|P1|L|PENDING| |
+|A074|P1|L|PENDING| |
+|A075|P2|L|PENDING| |
+|A076|P2|L|PENDING| |
+|A077|P2|L|PENDING| |
+|A078|P2|L|PENDING| |
+|A079|P1|W|PENDING| |
+|A080|P0|W|PENDING| |
+|A081|P2|W|PENDING| |
+|A082|P1|W|PENDING| |
+|A083|P1|W|PENDING| |
+|A084|P1|W|PENDING| |
+|A085|P2|W|PENDING| |
+|A086|P2|W|PENDING| |
+|A087|P1|W|PENDING| |
+|A088|P1|A|PENDING| |
+|A089|P2|A|PENDING| |
+|A090|P2|N|PENDING| |
+|A091|P2|N|PENDING| |
+|A092|P2|N|PENDING| |
+|A093|P2|N|PENDING| |
+|A094|P2|N|PENDING| |
+|A095|P2|N|PENDING| |
+|A096|P2|N|PENDING| |
+|A097|P2|N|PENDING| |
+|A098|P2|N|PENDING| |
+|A099|P2|F|PENDING| |
+|A100|P2|F|PENDING| |
+|A101|P1|F|PENDING| |
+|A102|P2|F|PENDING| |
+|A103|P2|F|PENDING| |
+|A104|P1|F|PENDING| |
+|A105|P2|F|PENDING| |
+|A106|P2|F|PENDING| |
+|A107|P2|F|PENDING| |
+|A108|P2|F|PENDING| |
+|A109|P2|P|PENDING| |
+|A110|P2|P|PENDING| |
+|A111|P2|P|PENDING| |
+|A112|P1|P|PENDING| |
+|A113|P1|P|PENDING| |
+|A114|P1|K|PENDING| |
+|A115|P1|K|PENDING| |
+|A116|P1|K|PENDING| |
+|A117|P0|R|PENDING| |
+|A118|P3|R|PENDING| |
+|A119|P3|R|PENDING| |
+|A120|P0|R|PENDING| |
+|A121|P3|R|PENDING| |
+|A122|P1|K|PENDING| |
+|A123|P0|K|PENDING| |
+|A124|P2|P|PENDING| |
+|A125|P4|R|PENDING| |
+|A126|P1|E|PENDING| |
+|A127|P1|E|PENDING| |
+|A128|P0|E|PENDING| |
+|A129|P1|E|PENDING| |
+|A130|P0|E|PENDING| |
+|A131|P0|E|PENDING| |
+|A132|P4|E|PENDING| |
+|A133|P3|E|PENDING| |
+|A134|P4|E|PENDING| |
+|A135|P0|R|PENDING| |
+|A136|P1|I|PENDING| |
+|A137|P1|I|PENDING| |
+|A138|P3|N|PENDING| |
+|A139|P2|P|PENDING| |
+|A140|P2|P|PENDING| |
+|A141|P2|P|PENDING| |
+|A142|P2|I|PENDING| |
+|A143|P3|I|PENDING| |
+|A144|P3|I|PENDING| |
+|A145|P3|I|PENDING| |
+|A146|P3|I|PENDING| |
+|A147|P3|I|PENDING| |
+|A148|P2|I|PENDING| |
+|A149|P2|I|PENDING| |
+|A150|P2|I|PENDING| |
+|A151|P2|N|PENDING| |
+|A152|P3|F|PENDING| |
+|A153|P3|F|PENDING| |
+|A154|P2|F|PENDING| |
+|A155|P2|F|PENDING| |
+|A156|P2|F|PENDING| |
+|A157|P2|F|PENDING| |
+|A158|P2|F|PENDING| |
+|A159|P2|F|PENDING| |
+|A160|P2|F|PENDING| |
+|A161|P0|F|PENDING| |
+|A162|P2|O|PENDING| |
+|A163|P2|O|PENDING| |
+|A164|P2|O|PENDING| |
+|A165|P2|O|PENDING| |
+|A166|P0|O|PENDING| |
+|A167|P2|O|PENDING| |
+|A168|P3|O|PENDING| |
+|A169|P2|O|PENDING| |
+|A170|P3|P|PENDING| |
+|A171|P3|P|PENDING| |
+|A172|P3|B|PENDING| |
+|A173|P0|B|PENDING| |
+|A174|P0|B|PENDING| |
+|A175|P2|B|PENDING| |
+|A176|P2|B|PENDING| |
+|A177|P4|B|PENDING| |
+|A178|P2|B|PENDING| |
+|A179|P2|B|PENDING| |
+|A180|P1|B|PENDING| |
+|A181|P1|B|PENDING| |
+|A182|P2|G|PENDING| |
+|A183|P2|G|PENDING| |
+|A184|P2|G|PENDING| |
+|A185|P0|G|PENDING| |
+|A186|P0|G|PENDING| |
+|A187|P2|G|PENDING| |
+|A188|P0|G|PENDING| |
+|A189|P2|I|PENDING| |
+|A190|P2|I|PENDING| |
+|A191|P4|I|PENDING| |
+|A192|P0|R|PENDING| |
+|A193|P0|R|PENDING| |
+|A194|P0|R|PENDING| |
+|A195|P3|R|PENDING| |
+|A196|P3|R|PENDING| |
+|A197|P3|U|PENDING| |
+|A198|P3|U|PENDING| |
+|A199|P3|U|PENDING| |
+|A200|P4|U|PENDING| |
+|A201|P4|U|PENDING| |
