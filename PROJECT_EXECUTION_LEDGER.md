@@ -1,5 +1,7 @@
 # PNXRTP — журнал исполнения и восстановленная хронология
 
+Smoke4 diagnostic only. WAL 70253 frames, 69734 placements, 260 starts, 259 completed, 0 repeats, 829 unstarted, 0 ChunkApplied. At line 987 the old read offset 38842 landed inside “share” after the live script was edited, causing hare/127. Cleanup sent SIGTERM after 30 s (143). Bash now parses one compound command before starting. Config validation passed, old adapter rejected and rebuilt adapter accepted.
+
 state126g (старый запуск) — первые кадры PNX/Terra у 6671+1427 из 19353 ExecutionSample относились к requireId и toTerraIdentifier. JDK25, 2 CPU, Xmx512m, после прогрева 3 серии по 500000 обратных поисков (air, water, stone, dirt, brick_block, stone_stairs, kelp, oak_leaves) — медиана 297 → 14 мс и 792000056 → 32 выделенных байта, одинаковые суммы hashCode. Stage21/29 с неоднозначными и повторными псевдонимами и сверкой ASCII-грамматики PASS, реестр PNX 317/317. Измерение относится только к поиску.
 
 Медианы 3 JVM, bea557d → оптимизированный журнал. 2041 → 1703 мс, CPU 2360 → 2030 мс, выделено потоком 162317816 → 62956776 байт, VmHWM 138084 → 113960 KiB. Отдельный strace по выбранным вызовам 85312 → 47066, fsync 1284 → 1284. Четыре пары деревьев WAL и индексов идентичны. HeapBudget, DiskBudget, ShardedIndexStartupSafety и PublicationCleanup PASS. JournalShardedIndexTest с 8191/8192/8193 и 80 MiB PASS на tmpfs (только компонентная проверка).

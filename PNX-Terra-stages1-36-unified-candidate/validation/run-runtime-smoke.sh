@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Parse the entire run before starting the child. Editing the checkout during a
+# long wait must never splice a different script into Bash's next read.
+{
 set -Eeuo pipefail
 
 on_error() {
@@ -55,6 +58,32 @@ if [[ "$VALIDATE_CONFIG_ONLY" != true ]]; then
     echo "The supplied PNX JAR is not the runnable ShadowJar (expected org.powernukkitx.JarStart)" >&2
     exit 2
   }
+  for tool in java python3 awk timeout grep sed mktemp mkfifo realpath; do
+    command -v "$tool" >/dev/null || { echo "Missing smoke dependency $tool" >&2; exit 2; }
+  done
+  # Validate the actual embedded add-ons before creating a world. A successful
+  # adapter compile alone does not establish that the final Terra patches shipped.
+  python3 - "$ADAPTER_JAR" <<'PYADDONS'
+import io
+import sys
+import zipfile
+
+checks = {
+    "structure-sponge-loader": ("sponge/SpongeSchematicAddon", b"BlockEntities entry is not a compound"),
+    "generation-stage-feature": ("generation/feature/FeatureGenerationStage", b"generateFeatureStructure"),
+    "structure-terrascript-loader": ("terrascript/script/functions/StructureFunction", b"abort"),
+}
+with zipfile.ZipFile(sys.argv[1]) as plugin:
+    resources = plugin.read("resources.yml").decode()
+    for module, (name, marker) in checks.items():
+        paths = [p for p in plugin.namelist() if p.startswith("addons/Terra-" + module + "-") and p.endswith(".jar")]
+        if len(paths) != 1 or paths[0].split("/")[-1] not in resources:
+            sys.exit(f"Expected one registered Terra add-on for {module}, got {paths}")
+        with zipfile.ZipFile(io.BytesIO(plugin.read(paths[0]))) as addon:
+            bytecode = addon.read("com/dfsek/terra/addons/" + name + ".class")
+            if marker not in bytecode:
+                sys.exit(f"Missing Terra guard or NBT patch in {module}. Build with apply-stages1-55.sh")
+PYADDONS
 fi
 
 FEATURE_FILES=(
@@ -954,9 +983,7 @@ phase biome_and_generated_terrain_sampled
 # Population is not the end of the generation transaction: cross-chunk WAL
 # projections must be applied and the target chunk durably persisted afterwards.
 phase cross_chunk_target_persistence
-# The fixed-seed runtime measurement needed 169 seconds for one 49-anchor target.
-# Five cardinal targets share most anchors but require up to an 81-anchor union;
-# 420 seconds covers that measured work with bounded headroom.
+# Keep the acceptance deadline independent of the current dependency envelope.
 persist_deadline=$((SECONDS + 420))
 persisted_targets=0
 while (( SECONDS < persist_deadline )); do
@@ -1117,3 +1144,4 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
 }
 EOF
 echo "PNX_TERRA_RUNTIME_SMOKE=PASS"
+}
