@@ -374,11 +374,11 @@ The original A01–A201 findings above are hypotheses, including follow-up lines
 
 |ID|Priority|Group|Status|Evidence / disposition|
 |---|---|---|---|---|
-|A001|P0|A|FIXED|53e + TerraGenerator. Target registration now belongs only to apply. Smoke9 exercised 21 lighting projections with exactly the necessary 165 sources. Earlier duplicate registration alone was not the cause.|
+|A001|P0|A|FIXED|983948e. 53e + TerraGenerator. Target registration now belongs only to apply. Smoke9 exercised 21 lighting projections with exactly the necessary 165 sources. Earlier duplicate registration alone was not the cause.|
 |A002|P1|A|PENDING| |
 |A003|P1|A|PENDING| |
 |A004|P1|A|PENDING| |
-|A005|P0|A|FIXED|53e + PnxCrossChunkFinalizer. Only lit chunks stage actors and schedule a sync save after COMPLETE. Stage18/25/27 and Smoke9 WAL + DB matched 5/5. Tick latency remains a separate measurement.|
+|A005|P0|A|FIXED|983948e. 53e + PnxCrossChunkFinalizer. Only lit chunks stage actors and schedule a sync save after COMPLETE. Stage18/25/27 and Smoke9 WAL + DB matched 5/5. Tick latency remains a separate measurement.|
 |A006|P4|S|PENDING| |
 |A007|P1|J|PENDING| |
 |A008|P1|J|PENDING| |
@@ -422,7 +422,7 @@ The original A01–A201 findings above are hypotheses, including follow-up lines
 |A046|P2|T|PENDING| |
 |A047|P3|T|PENDING| |
 |A048|P0|A|FIXED|af20cf3. PnxLevelExecutor now hands off at four FIFO commands or 2 ms between commands. PnxLevelExecutorLifecycleTest passed rejection, thrown command, re-arm and close. Live tick latency still requires measurement.|
-|A049|P1|A|FIXED|ChunkFinalizationCoordinator releases records before the owner queue, retaining only resolved intents and digest. Stage18 stale/replaced handle rejection and Stage25/27 physics, rollback and replay passed.|
+|A049|P1|A|FIXED|983948e. ChunkFinalizationCoordinator releases records before the owner queue, retaining only resolved intents and digest. Stage18 stale/replaced handle rejection and Stage25/27 physics, rollback and replay passed.|
 |A050|P2|T|PENDING| |
 |A051|P2|T|PENDING| |
 |A052|P1|D|PENDING| |
@@ -438,13 +438,13 @@ The original A01–A201 findings above are hypotheses, including follow-up lines
 |A062|P3|A|FIXED|af20cf3. PnxGenerationJournalRuntime selects one eligible handle without rebuilding a filtered list. Runtime lifecycle passed concurrent save, incomplete deferral and durable replay.|
 |A063|P3|D|PENDING| |
 |A064|P4|D|PENDING| |
-|A065|P1|A|FIXED|53e driveDemand reevaluates on ownership expansion. Atomic upgrade/removal and worker scheduling tested by BoundedGenerationDemandTest and Smoke9.|
+|A065|P1|A|FIXED|983948e. 53e driveDemand reevaluates on ownership expansion. Atomic upgrade/removal and worker scheduling tested by BoundedGenerationDemandTest and Smoke9.|
 |A066|P0|A|IN_PROGRESS|53e counts suspended tasks separately. One-worker test dispatched a source with a suspended light dependency. Smoke9 stayed within 21 projected targets. Multiple player views and sustained admission remain to test.|
 |A067|P3|A|PENDING| |
 |A068|P1|A|PENDING| |
-|A069|P0|A|FIXED|53e opt-in checks direct, view and maximum driven ceiling at enqueue, selection and launch. BoundedGenerationDemandTest verified passive neighbours, overlapping requests and balanced release, Smoke9 had no extraneous sources.|
-|A070|P1|A|FIXED|53e reuses physical neighbours after retaining generation ownership. BoundedGenerationDemandTest counted nine acquisitions for the separate 3x3 population source and none for the loaded lighting ring.|
-|A071|P0|A|FIXED|53e honours NONE only at opt-in projection and resume. Normal retains parity and Terra still requires generated terrain and the lighting ring. One-worker and Smoke9 tests passed.|
+|A069|P0|A|FIXED|983948e. 53e opt-in checks direct, view and maximum driven ceiling at enqueue, selection and launch. BoundedGenerationDemandTest verified passive neighbours, overlapping requests and balanced release, Smoke9 had no extraneous sources.|
+|A070|P1|A|FIXED|983948e. 53e reuses physical neighbours after retaining generation ownership. BoundedGenerationDemandTest counted nine acquisitions for the separate 3x3 population source and none for the loaded lighting ring.|
+|A071|P0|A|FIXED|983948e. 53e honours NONE only at opt-in projection and resume. Normal retains parity and Terra still requires generated terrain and the lighting ring. One-worker and Smoke9 tests passed.|
 |A072|P1|L|PENDING| |
 |A073|P1|L|PENDING| |
 |A074|P1|L|PENDING| |
@@ -508,7 +508,7 @@ The original A01–A201 findings above are hypotheses, including follow-up lines
 |A132|P4|E|PENDING| |
 |A133|P3|E|PENDING| |
 |A134|P4|E|PENDING| |
-|A135|P0|R|PENDING| |
+|A135|P0|R|FIXED|Terra 61 Lazy publishes after success, drops its captured supplier and handles null. TerraContextTagTest raced six readers and recovered from a throwing factory.|
 |A136|P1|I|PENDING| |
 |A137|P1|I|PENDING| |
 |A138|P3|N|PENDING| |
@@ -555,21 +555,21 @@ The original A01–A201 findings above are hypotheses, including follow-up lines
 |A179|P2|B|PENDING| |
 |A180|P1|B|PENDING| |
 |A181|P1|B|PENDING| |
-|A182|P2|G|PENDING| |
-|A183|P2|G|PENDING| |
-|A184|P2|G|PENDING| |
-|A185|P0|G|PENDING| |
-|A186|P0|G|PENDING| |
-|A187|P2|G|PENDING| |
-|A188|P0|G|PENDING| |
+|A182|P2|G|FIXED|Terra 61 BiomeTagFlattener snapshots the first unique occurrence in a pack-local map. TerraContextTagTest reduced six input entries to three stable boolean slots and changed the source list.|
+|A183|P2|G|FIXED|Terra 61 BiomeTagFlattener snapshots the first unique occurrence in a pack-local map. TerraContextTagTest reduced six input entries to three stable boolean slots and changed the source list.|
+|A184|P2|G|FIXED|Terra 61 BiomeTagFlattener snapshots the first unique occurrence in a pack-local map. TerraContextTagTest reduced six input entries to three stable boolean slots and changed the source list.|
+|A185|P0|G|FIXED|Terra 61 SingleTagQuery reads one holder, handles unknown tags and has no shared index. TerraContextTagTest passed 100000 mixed queries across differently ordered packs, a missing tag and a pre-index biome.|
+|A186|P0|G|FIXED|Terra 61 SingleTagQuery reads one holder, handles unknown tags and has no shared index. TerraContextTagTest passed 100000 mixed queries across differently ordered packs, a missing tag and a pre-index biome.|
+|A187|P2|G|FIXED|Terra 61 SingleTagQuery reads one holder, handles unknown tags and has no shared index. TerraContextTagTest passed 100000 mixed queries across differently ordered packs, a missing tag and a pre-index biome.|
+|A188|P0|G|FIXED|Terra 61 SingleTagQuery reads one holder, handles unknown tags and has no shared index. TerraContextTagTest passed 100000 mixed queries across differently ordered packs, a missing tag and a pre-index biome.|
 |A189|P2|I|PENDING| |
 |A190|P2|I|PENDING| |
 |A191|P4|I|PENDING| |
-|A192|P0|R|PENDING| |
-|A193|P0|R|PENDING| |
-|A194|P0|R|PENDING| |
-|A195|P3|R|PENDING| |
-|A196|P3|R|PENDING| |
+|A192|P0|R|FIXED|Terra 61 Context uses concurrent key creation, serialized resize and published slot writes. TerraContextTagTest passed late keys and six writers across 2000 contexts. Keyed and class-based properties remain independent.|
+|A193|P0|R|FIXED|Terra 61 Context uses concurrent key creation, serialized resize and published slot writes. TerraContextTagTest passed late keys and six writers across 2000 contexts. Keyed and class-based properties remain independent.|
+|A194|P0|R|FIXED|Terra 61 Context uses concurrent key creation, serialized resize and published slot writes. TerraContextTagTest passed late keys and six writers across 2000 contexts. Keyed and class-based properties remain independent.|
+|A195|P3|R|FIXED|Terra 61 Context starts with shared empties, grows on the requested key with geometric spare capacity, and has no wrapper per array. TerraContextTagTest verified absent keys, independent registrations and growth. No JVM allocation claim.|
+|A196|P3|R|FIXED|Terra 61 Context starts with shared empties, grows on the requested key with geometric spare capacity, and has no wrapper per array. TerraContextTagTest verified absent keys, independent registrations and growth. No JVM allocation claim.|
 |A197|P3|U|PENDING| |
 |A198|P3|U|PENDING| |
 |A199|P3|U|PENDING| |
