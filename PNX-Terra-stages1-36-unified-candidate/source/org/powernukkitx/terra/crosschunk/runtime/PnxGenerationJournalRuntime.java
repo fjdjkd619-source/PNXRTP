@@ -52,6 +52,12 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         this.scheduler=new CrossChunkDependencyScheduler(worldKey,journal,new CrossChunkDependencyScheduler.AnchorRequester() {
             @Override public boolean request(ChunkPos anchor) { return requestAnchor(anchor); }
             @Override public boolean isInFlight(ChunkPos anchor) {
+                // Once server refill stops, queued demands cannot execute. Keep waiting
+                // for every dispatched task, including asynchronous continuations.
+                if (shutdownStarted && !level.getServer().isRunning()) {
+                    var state = level.getChunkGenerationDiagnostic(anchor.x(), anchor.z()).chunkState();
+                    return state != null && state.isActive();
+                }
                 return level.isChunkGenerating(anchor.x(), anchor.z());
             }
             @Override public boolean canObserveInFlight() { return true; }

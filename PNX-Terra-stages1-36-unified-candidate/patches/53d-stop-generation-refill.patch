@@ -1,0 +1,23 @@
+--- a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
++++ b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
+@@ -885,8 +885,10 @@
+         return true;
+     }
+ 
++    // Server.forceShutdown waits for compute quiescence before closing levels.
++    // Let admitted tasks drain, but do not keep refilling the pool from the backlog.
+     private void schedule() {
+-        if (level.isClosing()) return;
++        if (level.isClosing() || !level.getServer().isRunning()) return;
+         schedulerRequested.set(true);
+ 
+         if (!schedulerRunning.compareAndSet(false, true)) return;
+@@ -903,7 +905,7 @@
+     private void runScheduler() {
+         try {
+             do {
+-                if (level.isClosing()) return;
++                if (level.isClosing() || !level.getServer().isRunning()) return;
+                 schedulerRequested.set(false);
+                 refill();
+             } while (schedulerRequested.get() && !level.isClosing());

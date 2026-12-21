@@ -108,6 +108,7 @@ if (( STANDALONE_CORE )); then
   # Suspend tasks awaiting async barriers so dependency chunks remain dispatchable.
   apply_patch "$PNX" "$PATCH/53-core-nonblocking-async-generation.patch"
   apply_patch "$PNX" "$PATCH/53b-core-shutdown-tick.patch"
+  apply_patch "$PNX" "$PATCH/53d-stop-generation-refill.patch"
   apply_patch "$ADAPTER" "$PATCH/53c-standalone-adapter-toolchain.patch"
 fi
 
