@@ -134,7 +134,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 java -version
 
 echo "[BUILD] Terra 6.6.1 Bukkit-common shaded artifact (Java 21)"
-run_gradle_retry "$TERRA" terra ./gradlew --no-daemon --build-cache --parallel --max-workers=2 assemble :platforms:bukkit:common:shadowJar --stacktrace
+run_gradle_retry "$TERRA" terra ./gradlew --daemon --build-cache --parallel --max-workers=2 assemble :platforms:bukkit:common:shadowJar --stacktrace
 TERRA_JARS=()
 for jar in "$TERRA/platforms/bukkit/common/build/libs/"*-shaded.jar; do
   [[ -f "$jar" ]] && TERRA_JARS+=("$jar")
@@ -166,7 +166,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 java -version
 
 echo "[BUILD] Standalone PowerNukkitX Core (Java 25)"
-run_gradle_retry "$PNX" pnx ./gradlew --no-daemon --build-cache --parallel --max-workers=2 assemble buildForGithubAction --stacktrace
+run_gradle_retry "$PNX" pnx ./gradlew --daemon --build-cache --parallel --max-workers=2 assemble buildForGithubAction --stacktrace
 PNX_BUILT_JAR="$PNX/build/powernukkitx.jar"
 [[ -s "$PNX_BUILT_JAR" ]] || { echo "Missing standalone Core runnable JAR: $PNX_BUILT_JAR" >&2; exit 1; }
 
@@ -180,7 +180,7 @@ grep -Fq 'compileOnly(files(providers.gradleProperty("pnxJar").get()))' "$ADAPTE
   }
 
 echo "[BUILD] PNX-Terra adapter against standalone Core JAR"
-run_gradle_retry "$ADAPTER" adapter "$PNX/gradlew" --no-daemon --build-cache --parallel --max-workers=2 -p "$ADAPTER" assemble shadowJar -PpnxJar="$PNX_BUILT_JAR" --stacktrace
+run_gradle_retry "$ADAPTER" adapter "$PNX/gradlew" --daemon --build-cache --parallel --max-workers=2 -p "$ADAPTER" assemble shadowJar -PpnxJar="$PNX_BUILT_JAR" --stacktrace
 
 ADAPTER_JAR="$ADAPTER/build/libs/PNX-Terra-1.0.0.jar"
 [[ -s "$ADAPTER_JAR" ]] || {
