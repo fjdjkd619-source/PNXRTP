@@ -248,7 +248,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
      * spawn and must not be interpreted as a world-scale land/ocean percentage.
      */
     private void sampleGeneratedTerrainColumns(IChunk chunk) {
-        if (!Boolean.getBoolean("pnx.terra.smoke.generate-neighbors")) return;
+        if (!Boolean.getBoolean("pnx.terra.smoke.generate-neighbors") || terrainSurfaceSampleLogged.get()) return;
         long chunkKey = ((long) chunk.getX() << 32) ^ (chunk.getZ() & 0xffffffffL);
         if (!terrainSurfaceSampledChunks.add(chunkKey)) return;
 
