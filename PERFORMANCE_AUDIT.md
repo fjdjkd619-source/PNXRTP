@@ -229,3 +229,27 @@ Five pinned Terra files fully read: PaddedGridDistributor, PointSetDistributor, 
 - A112 Medium: FolderLoader/ZIPLoader eagerly open all matching streams into LoaderImpl map, close only after consumer completes. Peak open descriptors/ZIP inflater resources scale with file count; sequential or bounded scoped opening with guaranteed cleanup, preserve consumer ordering and error semantics. ZIPLoader.get also scans all entries per named lookup; indexed lookup with duplicate-name semantics verified. Startup/resource path, not chunk hot path.
 - A113 Medium investigation: ConfigPackImpl retains selfLoader and abstractConfigLoader, registers five meta preprocessors holding discovered Configuration map (MetaPreprocessor confirms strong reference). Parsed source configuration may remain alongside compiled runtime objects. Trace post-load consumers, reload/events/shortcuts before releasing source graph; measure retained heap. No proven leak or safe unconditional clear.
 Seven pinned Terra files fully read: SpongeSchematicAddon, ConfigPackImpl, FolderLoader, ZIPLoader, LoaderImpl, MetaStringPreprocessor, MetaPreprocessor. Patch54 fully reviewed including test. Actual pack format, schematic counts and effective full patch parity pending. Total 113 findings. No runtime changes or benchmarks.
+
+## Pinned Terra registries and caches
+- A114 High investigation: CachingBiomeProvider allocates per-thread 3D caches with initial and maximum capacity 981504; verify actual use and aggregate heap.
+- A115 High investigation: CacheSampler repeats that capacity per 3D sampler/thread and boxes results; verify configured use.
+- A116 Medium investigation: CacheUtils single-thread executor has unbounded queue and no local shutdown API; trace lifecycle.
+- A117 Medium: OpenRegistryImpl replacement retains old entries in objectIDs.
+- A118 Medium: registry access increments atomic counter even for shared missing sentinel; only zero test observed.
+- A119 Medium: getMatches builds stream and map for single-ID lookup.
+- A120 Medium: LockedRegistryImpl.keys exposes mutable backing key set, allowing index divergence.
+- A121 Low: RegistryKey.hashCode uses varargs for immutable fields; measure escape elimination.
+Nine pinned Terra files reviewed in preceding pass.
+
+## Pinned Terra cache keys, palette and diagnostics
+- A122 High investigation: DoubleSeededVector2Key/3Key truncate double bits to low 32 bits; integer coordinates collide heavily for fixed seed. Use full-bit mixing, verify cache workload.
+- A123 High correctness investigation: CachingBiomeProvider multiplies coordinates by resolution on miss without dividing incoming coordinates; verify delegate resolution and callers before changing.
+- A124 Medium: PaletteImpl expands layer references by thickness, with temporary ArrayList and final array; compact runs for large thickness, preserve depth selection.
+- A125 Medium: OpenRegistryImpl.getItemsFormatted and Registry.getByID ambiguity diagnostic use repeated string concatenation in reduce, quadratic copying on large registries.
+- A126 Medium: ProfilerImpl retains every timing as boxed Long in unbounded lists while profiling enabled; bounded or streaming statistics with equivalent reporting contract.
+- A127 Medium: ProfilerImpl.getTimings copies every timing list and replays every sample; aggregate incrementally if exact reporting permits.
+- A128 Medium correctness investigation: profiler writers mutate HashMap/ArrayList without the monitor used by getTimings; concurrent snapshots/reset may race.
+- A129 Medium: profiler reset clears maps but retains accessibleThreadMaps entries; next sample adds same map again, duplicating reporting and retained references across resets.
+- A130 Medium correctness investigation: profiler stop only resets SAFE for calling thread; push/pop gated by running can leave stale stack/depth across stop/start. Test cross-thread lifecycle.
+- A131 Medium investigation: EventManagerImpl iterates mutable HashMap while registerHandler mutates it without synchronization; verify registration freeze before concurrent dispatch.
+Eleven additional pinned Terra files read (Registry, PaletteTemplate, PaletteImpl, four vector keys, BiomeColumn, FunctionalEventHandler, EventManagerImpl, ProfilerImpl). OpenRegistryImpl and CachingBiomeProvider revisited from preceding pass. No runtime source changes or measurements. Actual Fantasy usage and effective patch parity pending. Total 131 findings. Latest pre-documentation CI run 50813779516 success at 3f1d846; no local build access. Findings are static candidates, not measured acceptance.
