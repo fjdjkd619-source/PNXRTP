@@ -331,3 +331,16 @@ Static candidates; runtime relevance pending. Total 181.
 - A190 Negative coordinate truncation (verify intended semantics).
 - A191 Legacy image provider scans palette per query.
 Image provider applicability unverified. Total 191.
+
+## Context and utilities
+- A192 Context.create unsynchronized static map.
+- A193 Context.put writes after atomic array update; concurrent resize can lose writes.
+- A194 Context.get late key can exceed array bounds.
+- A195 Context eagerly allocates map, atomic reference and array.
+- A196 Context exact-size growth copies arrays on successive key registrations.
+- A197 Vector3Int identity equality; verify value-key consumers.
+- A198 Vector2Int systematic coordinate hash collisions (distinct from Point).
+- A199 hashToLong temporary char array.
+- A200 fileName fails for directory path without extension.
+- A201 ReflectionUtil recursive stream/array allocation (cold path).
+Static candidates; verify concurrency contracts and actual usage. Total 201.
