@@ -19,3 +19,12 @@ Baseline ad216858d5eb195e3ade608ed5c48561d95fa224. Target 2 CPU / 4096 MiB / 15 
 
 ## Coverage
 Reviewed TerraGenerator, scheduler/runtime/finalizer sections, JournalShardedIndex preflight/publication, PlacementJournal digest/materialization, PlacementDigest streaming, PlacementProjection. Not a full audit of 84 Java files or Core/Terra patches. Next: journal codecs, placement records, PNXServerWorld and block delegates, then Core generation/light patches. No runtime source modifications in this audit.
+
+## Placement identity and block adapter review
+- A13 High: PlacementKey.stableId recomputes canonical strings, UTF-8 bytes and SHA-256 on every call. Cache immutable identity per placement, preserving exact digest bytes.
+- A14 Medium: BlockWrite clones canonical payload on construction and every accessor; chunk() creates coordinate objects. Investigate immutable payload sharing and direct coordinate comparisons without exposing mutable arrays.
+- A15 Medium: PlacementRecord.targetChunks builds a TreeSet by traversing every intent each invocation; reuse validated immutable target set where repeated. Skip empty duplicate-check collections.
+- A16 High: PnxBlockStateCodec.encode repeatedly allocates property lists, sorts, converts strings and serializes identical states. Investigate bounded registry-scoped canonical encoding cache with safe ownership.
+- A17 High: PnxBlockStateCodec.decode repeatedly parses strings, allocates maps/lists and resolves registry properties. Investigate bounded canonical payload cache and property-free fast path, retaining validation and registry lifecycle.
+- A18 High: PNXServerWorld root/nested transactions allocate BlockManager and intent lists; after WAL commit anchor-local blocks are copied into another BlockManager then merged. Investigate compact staging and direct filtered merge with identical savepoint/rollback and WAL-first semantics.
+Coverage increment: four complete small files (PlacementKey, BlockWrite, PlacementRecord, PnxBlockStateCodec), partial PNXServerWorld (transaction setup/commit). No runtime code changes; no measured performance claims.
