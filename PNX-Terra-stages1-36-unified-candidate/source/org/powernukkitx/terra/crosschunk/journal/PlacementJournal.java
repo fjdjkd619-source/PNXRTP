@@ -32,7 +32,12 @@ public final class PlacementJournal implements AutoCloseable {
     private static final int MAX_RETAINED_ANCHORS = 100_000;
     private static final int MAX_RETAINED_APPLIED_CHUNKS = 100_000;
     private static final int MAX_RETAINED_ENTITY_UUIDS = 100_000;
-    private static final int MAX_TARGET_INDEX_ENTRIES = 250_000;
+    private static final int MAX_TARGET_INDEX_ENTRIES = 250_000; // per-target materialization bound
+    private static final int TARGET_ID_BYTES = 32;
+    // Preserve the original aggregate ID payload budget (writeUTF length + 64 hex digits).
+    // Only the derived projection changes. Opening a journal rebuilds it from WAL/checkpoint.
+    private static final long TARGET_ID_BUDGET = 250_000L * (Short.BYTES + 64);
+    static final long MAX_TARGET_LINKS = TARGET_ID_BUDGET / TARGET_ID_BYTES;
     private static final int MAX_RETAINED_EVENTS = 450_000;
     private static final int MAX_WORLD_KEY_BYTES = 256;
     private static final long MAX_RETAINED_IDENTITY_BYTES = 32L * 1024 * 1024;
@@ -568,13 +573,15 @@ public final class PlacementJournal implements AutoCloseable {
         if (encoded == null)
             return PlacementDigest.computeStreaming(target, 0, consumer -> { });
         try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(encoded))) {
-            int count = input.readInt();
-            if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES)
+            int count = ~input.readInt();
+            byte[] rawId = new byte[TARGET_ID_BYTES];
+            if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES || encoded.length != Integer.BYTES + count * TARGET_ID_BYTES)
                 throw new IOException("Invalid target-index placement count: " + count);
             String digest = PlacementDigest.computeStreaming(target, count, consumer -> {
                 String previous = null;
                 for (int index = 0; index < count; index++) {
-                    String id = input.readUTF();
+                    input.readFully(rawId);
+                    String id = HexFormat.of().formatHex(rawId);
                     if (!isLowerHexSha256(id)
                             || (previous != null && previous.compareTo(id) >= 0))
                         throw new IOException("Target placement index is not unique stable-id order");
@@ -719,9 +726,9 @@ public final class PlacementJournal implements AutoCloseable {
     private void publishTargetPlacementIndexes(List<JournalShardedIndex.Mutation> mutations) throws IOException {
         for (JournalShardedIndex.Mutation mutation : mutations) {
             if (!"targets".equals(mutation.family())) continue;
-            if (retainedTargetIndexEntries >= MAX_TARGET_INDEX_ENTRIES)
+            if (retainedTargetIndexEntries >= MAX_TARGET_LINKS)
                 throw capacityExceeded("placement-to-target index entries",
-                        retainedTargetIndexEntries + 1, MAX_TARGET_INDEX_ENTRIES);
+                        retainedTargetIndexEntries + 1, MAX_TARGET_LINKS);
             placementStore.put(mutation.family(), mutation.key(), mutation.value());
             retainedTargetIndexEntries++;
         }
@@ -732,9 +739,9 @@ public final class PlacementJournal implements AutoCloseable {
         for (ChunkPos target : record.targetChunks()) {
             byte[] updated = insertTargetId(placementStore.get("targets", targetIndexKey(target)), placementId);
             if (updated != null) {
-                if (retainedTargetIndexEntries >= MAX_TARGET_INDEX_ENTRIES)
+                if (retainedTargetIndexEntries >= MAX_TARGET_LINKS)
                     throw capacityExceeded("placement-to-target index entries",
-                            retainedTargetIndexEntries + 1, MAX_TARGET_INDEX_ENTRIES);
+                            retainedTargetIndexEntries + 1, MAX_TARGET_LINKS);
                 placementStore.put("targets", targetIndexKey(target), updated);
                 retainedTargetIndexEntries++;
             }
@@ -745,13 +752,15 @@ public final class PlacementJournal implements AutoCloseable {
         byte[] encoded = placementStore.get("targets", targetIndexKey(target));
         if (encoded == null) return new TreeSet<>();
         try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(encoded))) {
-            int count = input.readInt();
-            if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES)
+            int count = ~input.readInt();
+            byte[] rawId = new byte[TARGET_ID_BYTES];
+            if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES || encoded.length != Integer.BYTES + count * TARGET_ID_BYTES)
                 throw new IOException("Invalid target-index placement count: " + count);
             Set<String> ids = new TreeSet<>();
             String previous = null;
             for (int index = 0; index < count; index++) {
-                String id = input.readUTF();
+                input.readFully(rawId);
+                String id = HexFormat.of().formatHex(rawId);
                 if (!isLowerHexSha256(id) || (previous != null && previous.compareTo(id) >= 0))
                     throw new IOException("Invalid or unordered placement identity in target index");
                 if (!ids.add(id)) throw new IOException("Duplicate placement identity in target index");
@@ -764,44 +773,34 @@ public final class PlacementJournal implements AutoCloseable {
         }
     }
 
-    // Existing format: big-endian count, then writeUTF of each sorted ASCII SHA-256.
-    // Validate the entire entry even on a duplicate. Avoid rebuilding a TreeSet and
-    // re-encoding all prior IDs on each placement and on every replayed frame.
+    // Complemented count distinguishes these entries from legacy positive counts.
+    // Unsigned byte order is identical to lexicographic lower-case hex order.
     static byte[] insertTargetId(byte[] old, String id) throws IOException {
         if (!isLowerHexSha256(id)) throw new IOException("Invalid target placement identity");
-        final int width = Short.BYTES + 64;
-        if (old == null) old = new byte[Integer.BYTES];
+        byte[] key = HexFormat.of().parseHex(id);
+        if (old == null) return ByteBuffer.allocate(Integer.BYTES + TARGET_ID_BYTES).putInt(~1).put(key).array();
         if (old.length < Integer.BYTES) throw new IOException("Truncated target index entry");
-        int count = ByteBuffer.wrap(old).getInt();
-        if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES || old.length != Integer.BYTES + count * width)
+        int count = ~ByteBuffer.wrap(old).getInt();
+        if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES || old.length != Integer.BYTES + count * TARGET_ID_BYTES)
             throw new IOException("Invalid target-index size");
-        byte[] key = id.getBytes(StandardCharsets.US_ASCII);
         int insertion = old.length;
         boolean duplicate = false;
-        for (int offset = Integer.BYTES; offset < old.length; offset += width) {
-            if (old[offset] != 0 || old[offset + 1] != 64)
-                throw new IOException("Invalid target-index identity length");
-            int start = offset + Short.BYTES;
-            int end = offset + width;
-            for (int i = start; i < end; i++) {
-                byte c = old[i];
-                if ((c < '0' || c > '9') && (c < 'a' || c > 'f'))
-                    throw new IOException("Invalid target-index identity");
-            }
-            if (offset > Integer.BYTES && Arrays.compare(old, start - width, end - width, old, start, end) >= 0)
+        for (int start = Integer.BYTES; start < old.length; start += TARGET_ID_BYTES) {
+            int end = start + TARGET_ID_BYTES;
+            if (start > Integer.BYTES && Arrays.compareUnsigned(old, start - TARGET_ID_BYTES, start, old, start, end) >= 0)
                 throw new IOException("Unordered target-index identities");
             if (insertion == old.length) {
-                int cmp = Arrays.compare(old, start, end, key, 0, key.length);
-                if (cmp >= 0) insertion = offset;
+                int cmp = Arrays.compareUnsigned(old, start, end, key, 0, key.length);
+                if (cmp >= 0) insertion = start;
                 duplicate = cmp == 0;
             }
         }
         if (duplicate) return null;
         if (count == MAX_TARGET_INDEX_ENTRIES) throw new IOException("Target index full");
-        byte[] result = new byte[old.length + width];
+        byte[] result = new byte[old.length + TARGET_ID_BYTES];
         System.arraycopy(old, Integer.BYTES, result, Integer.BYTES, insertion - Integer.BYTES);
-        ByteBuffer.wrap(result).putInt(count + 1).position(insertion).putShort((short) 64).put(key);
-        System.arraycopy(old, insertion, result, insertion + width, old.length - insertion);
+        ByteBuffer.wrap(result).putInt(~(count + 1)).position(insertion).put(key);
+        System.arraycopy(old, insertion, result, insertion + TARGET_ID_BYTES, old.length - insertion);
         return result;
     }
 
@@ -823,9 +822,9 @@ public final class PlacementJournal implements AutoCloseable {
             throw capacityExceeded("entity UUID ownership index",
                     retainedEntityOwnerCount + record.entitySpawns().size(), MAX_RETAINED_ENTITY_UUIDS);
         int targetCount = record.targetChunks().size();
-        if (targetCount > MAX_TARGET_INDEX_ENTRIES - retainedTargetIndexEntries)
+        if (targetCount > MAX_TARGET_LINKS - retainedTargetIndexEntries)
             throw capacityExceeded("placement-to-target index entries",
-                    retainedTargetIndexEntries + targetCount, MAX_TARGET_INDEX_ENTRIES);
+                    retainedTargetIndexEntries + targetCount, MAX_TARGET_LINKS);
     }
 
     private void ensureIdentityCapacity(int identityBytes) throws IOException {

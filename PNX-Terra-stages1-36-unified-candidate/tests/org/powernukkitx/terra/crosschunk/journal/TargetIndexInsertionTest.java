@@ -16,8 +16,8 @@ public final class TargetIndexInsertionTest {
             entry = PlacementJournal.insertTargetId(entry, key);
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (DataOutputStream out = new DataOutputStream(bytes)) {
-                out.writeInt(ids.size());
-                for (String id : ids) out.writeUTF(id);
+                out.writeInt(~ids.size());
+                for (String id : ids) out.write(HexFormat.of().parseHex(id));
             }
             if (!Arrays.equals(entry, bytes.toByteArray())) throw new AssertionError(i);
             if (PlacementJournal.insertTargetId(entry, key) != null) throw new AssertionError("duplicate");
@@ -25,9 +25,10 @@ public final class TargetIndexInsertionTest {
         reject(Arrays.copyOf(entry, entry.length - 1), ids.first());
         reject(Arrays.copyOf(entry, entry.length + 1), ids.first());
         byte[] unordered = entry.clone();
-        System.arraycopy(entry, 4, unordered, 70, 66);
+        System.arraycopy(entry, 4, unordered, 36, 32);
         reject(unordered, ids.first());
-        entry[entry.length - 1] = 'G';
+        if (PlacementJournal.MAX_TARGET_LINKS != 515625L) throw new AssertionError("budget");
+        entry[0] = 0; // invalid count encoding
         reject(entry, ids.first());
         System.out.println("TargetIndexInsertionTest PASS");
     }
