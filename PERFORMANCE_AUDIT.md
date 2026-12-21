@@ -266,3 +266,16 @@ Eleven additional pinned Terra files read (Registry, PaletteTemplate, PaletteImp
 - A140 Medium correctness: ProbabilityCollection.clear does not reset size; subsequent size remains stale. Singleton also needs separate mutation contract review.
 - A141 Medium correctness: ProbabilityCollection.add increments per-item count by one rather than supplied weight; getProbability reports insertion count instead of weight. Verify consumers before changing; preserve selection array semantics.
 Reviewed 16 new pinned Terra files: CacheSamplerTemplate, GaborNoiseSampler, GaussianNoiseSampler, CubicSplineNoiseSampler, PaletteLayerHolder, ImageCache, TypeKey, Timings, FunctionalEventHandlerImpl, EventContextImpl, CubicSpline, NoiseFunction, ImageLibraryPackConfigTemplate, WhiteNoiseSampler, BufferedImageWrapper, SuppliedImage, plus Lazy (17 total); ProbabilityCollection revisited. No runtime changes or benchmarks. Optional addon usage and effective patch parity pending. Total 141 findings.
+
+## Pinned Terra distance transform and noise normalizers
+- A142 High correctness: DistanceTransform.calculateDistance2D row pass uses height as x bound instead of width; rectangular images can crash or yield incomplete distances.
+- A143 Medium: DistanceTransform always builds binary and edge masks even for Channel cost; Threshold also does not need edge mask.
+- A144 Medium: DistanceTransform allocates full output matrix then replaces every column with newly allocated arrays.
+- A145 Medium: calculateDistance1D allocates three scratch/output arrays per row and column; reuse bounded scratch buffers with ownership preserved.
+- A146 Medium: DistanceTransform.normalize(None) still traverses entire matrix and rescans range; skip no-op normalization.
+- A147 Medium: DistanceTransform repeatedly queries image dimensions in pixel loops; SuppliedImage may perform cache lookup each time. Capture stable dimensions per operation.
+- A148 Medium correctness: PosterizationNormalizer steps=1 produces infinite step and NaN output; validate configuration before generation.
+- A149 Medium correctness: NormalNormalizer accepts zero buckets then indexes empty lookup; validate positive size and bound allocation.
+- A150 Medium correctness: LinearMapNormalizer divides by zero when source endpoints equal; reject invalid range at load.
+- A151 Medium investigation: BrownianMotionSampler derivative path requests a fresh result array per octave and allocates accumulator; investigate caller-owned scratch API and exact derivative parity.
+12 new pinned Terra files reviewed: ExpressionNormalizer, ImageSamplerTemplate, PosterizationNormalizer, NormalNormalizer, LinearMapNormalizer, BrownianMotionSampler, ProbabilityNormalizer, PingPongSampler, RidgedFractalSampler, FractalNoiseFunction, DistanceTransformNoiseSamplerTemplate, DistanceTransform. Optional image module usage unverified; static findings only. Total 151 findings. No source changes or new build requested.
