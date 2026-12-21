@@ -292,3 +292,16 @@ Reviewed 16 new pinned Terra files: CacheSamplerTemplate, GaborNoiseSampler, Gau
 - A160 Medium correctness: generation util Column.forEach ignores its clamped min/max and iterates entire world height; verify callers before fixing.
 - A161 Medium correctness: api util Column.forRanges accepts zero/negative resolution (nontermination or invalid reads), and reads first element even for empty range; validate inputs.
 21 pinned Terra files reviewed (13 locator/distributor/structure implementations plus 8 API/pattern files). Static findings; effective patch parity, actual Fantasy usage and benchmarks pending. Total 161 findings. No runtime source changes.
+
+## Loot and ranges
+- A162 LootTableImpl allocates items before slot validation.
+- A163 Loot merging ignores metadata differences.
+- A164 Loot merging lacks stack limit check.
+- A165 Ten attempts per stack can discard loot despite free slots.
+- A166 EnchantFunction shuffle ignores supplied RNG.
+- A167 Zero enchant level can call nextInt(0).
+- A168 Disabled enchantments use linear membership lookup.
+- A169 Loot amount and roll ranges lack validation.
+- A170 ConstantRange.intersects uses exceptions for disjoint ranges.
+- A171 ConstantRange iterator boxes its counter.
+Nine pinned Terra files reviewed; static candidates, effective usage pending. Total 171.
