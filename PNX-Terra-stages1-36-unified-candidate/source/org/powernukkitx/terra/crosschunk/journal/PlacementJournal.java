@@ -198,12 +198,12 @@ public final class PlacementJournal implements AutoCloseable {
             JournalHeapBudget.Lease encodingReservation = JournalHeapBudget.reserve(encodingWeight);
             try {
                 payload = encodePlacement(sequence, record);
-                ensurePlacementCapacity(record);
+                Set<ChunkPos> targets = checkedTargets(record);
                 ensureEventCapacity();
                 long frameBytes = HEADER_BYTES + (long) payload.length + TRAILER_BYTES;
                 JournalDiskBudget.Lease walAdmission = JournalDiskBudget.reserveCommitted(path, frameBytes);
                 try {
-                    indexMutations = preflightPlacementIndexes(id, payload, record);
+                    indexMutations = preflightPlacementIndexes(id, payload, record, targets);
                     appendFrame(payload, walAdmission); // durable before visible in memory / return
                     walAdmission = null; // appendFrame owns and releases or retains the lease
                 } finally {
@@ -648,7 +648,7 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private List<JournalShardedIndex.Mutation> preflightPlacementIndexes(String placementId, byte[] encoded,
-                                                                         PlacementRecord record) throws IOException {
+                                                                         PlacementRecord record, Set<ChunkPos> targets) throws IOException {
         List<JournalShardedIndex.Mutation> mutations = new ArrayList<>();
         mutations.add(new JournalShardedIndex.Mutation("placements", placementId, encoded, false));
         for (EntitySpawnIntent spawn : record.entitySpawns()) {
@@ -658,7 +658,7 @@ public final class PlacementJournal implements AutoCloseable {
                         placementId.getBytes(StandardCharsets.UTF_8), true));
             }
         }
-        for (ChunkPos target : record.targetChunks()) {
+        for (ChunkPos target : targets) {
             byte[] updated = insertTargetId(placementStore.get("targets", targetIndexKey(target)), placementId);
             if (updated != null) {
                 mutations.add(new JournalShardedIndex.Mutation("targets", targetIndexKey(target),
@@ -734,9 +734,8 @@ public final class PlacementJournal implements AutoCloseable {
         }
     }
 
-    private void indexPlacement(PlacementRecord record) throws IOException {
-        String placementId = record.key().stableId();
-        for (ChunkPos target : record.targetChunks()) {
+    private void indexPlacement(String placementId, Set<ChunkPos> targets) throws IOException {
+        for (ChunkPos target : targets) {
             byte[] updated = insertTargetId(placementStore.get("targets", targetIndexKey(target)), placementId);
             if (updated != null) {
                 if (retainedTargetIndexEntries >= MAX_TARGET_LINKS)
@@ -817,14 +816,16 @@ public final class PlacementJournal implements AutoCloseable {
         return true;
     }
 
-    private void ensurePlacementCapacity(PlacementRecord record) throws IOException {
+    private Set<ChunkPos> checkedTargets(PlacementRecord record) throws IOException {
         if (record.entitySpawns().size() > MAX_RETAINED_ENTITY_UUIDS - retainedEntityOwnerCount)
             throw capacityExceeded("entity UUID ownership index",
                     retainedEntityOwnerCount + record.entitySpawns().size(), MAX_RETAINED_ENTITY_UUIDS);
-        int targetCount = record.targetChunks().size();
+        Set<ChunkPos> targets = record.targetChunks();
+        int targetCount = targets.size();
         if (targetCount > MAX_TARGET_LINKS - retainedTargetIndexEntries)
             throw capacityExceeded("placement-to-target index entries",
                     retainedTargetIndexEntries + targetCount, MAX_TARGET_LINKS);
+        return targets;
     }
 
     private void ensureIdentityCapacity(int identityBytes) throws IOException {
@@ -1296,7 +1297,7 @@ public final class PlacementJournal implements AutoCloseable {
                 if (sequence != nextSequence)
                     throw corruption(offset, "unexpected sequence " + sequence + ", expected " + nextSequence);
                 sawPostCheckpoint = true;
-                acceptRecovered(event);
+                acceptRecovered(event, payload);
                 nextSequence++;
                 lastWalSequence = sequence;
                 offset += frameBytes;
@@ -1427,6 +1428,10 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private void acceptRecovered(JournalEvent event) throws IOException {
+        acceptRecovered(event, null);
+    }
+
+    private void acceptRecovered(JournalEvent event, byte[] validatedFrame) throws IOException {
         if (history.eventCount() >= MAX_RETAINED_EVENTS)
             throw capacityExceeded("recovered journal event history", history.eventCount(), MAX_RETAINED_EVENTS);
         if (event instanceof JournalEvent.PlacementCommitted p) {
@@ -1436,13 +1441,16 @@ public final class PlacementJournal implements AutoCloseable {
             if (previous != null && !sameRecord(previous, p.record()))
                 throw new IOException("Duplicate placement key collision in WAL");
             if (previous == null) {
-                byte[] encoded = encodePlacement(p.sequence(), p.record());
-                ensurePlacementCapacity(p.record());
+                // WAL recovery has already checked CRC, decoded every intent and verified
+                // the sequence. Checkpoint and older formats still need v4 encoding.
+                byte[] encoded = validatedFrame != null && validatedFrame[0] == VERSION
+                        ? validatedFrame : encodePlacement(p.sequence(), p.record());
+                Set<ChunkPos> targets = checkedTargets(p.record());
                 validateEntitySpawnOwnership(id, p.record());
                 placementStore.put("placements", id, encoded);
                 placementCount++;
                 publishEntitySpawnOwners(id, p.record());
-                indexPlacement(p.record());
+                indexPlacement(id, targets);
             }
         } else if (event instanceof JournalEvent.AnchorStarted a) {
             int identityBytes = worldKeyBytes(a.worldKey());
