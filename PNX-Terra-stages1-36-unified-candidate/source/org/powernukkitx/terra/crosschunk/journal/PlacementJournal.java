@@ -652,10 +652,10 @@ public final class PlacementJournal implements AutoCloseable {
             }
         }
         for (ChunkPos target : record.targetChunks()) {
-            Set<String> ids = readTargetPlacementIds(target);
-            if (ids.add(placementId)) {
+            byte[] updated = insertTargetId(placementStore.get("targets", targetIndexKey(target)), placementId);
+            if (updated != null) {
                 mutations.add(new JournalShardedIndex.Mutation("targets", targetIndexKey(target),
-                        encodeTargetPlacementIds(ids), false));
+                        updated, false));
             }
         }
         placementStore.preflightBatch(mutations);
@@ -730,12 +730,12 @@ public final class PlacementJournal implements AutoCloseable {
     private void indexPlacement(PlacementRecord record) throws IOException {
         String placementId = record.key().stableId();
         for (ChunkPos target : record.targetChunks()) {
-            Set<String> ids = readTargetPlacementIds(target);
-            if (ids.add(placementId)) {
+            byte[] updated = insertTargetId(placementStore.get("targets", targetIndexKey(target)), placementId);
+            if (updated != null) {
                 if (retainedTargetIndexEntries >= MAX_TARGET_INDEX_ENTRIES)
                     throw capacityExceeded("placement-to-target index entries",
                             retainedTargetIndexEntries + 1, MAX_TARGET_INDEX_ENTRIES);
-                placementStore.put("targets", targetIndexKey(target), encodeTargetPlacementIds(ids));
+                placementStore.put("targets", targetIndexKey(target), updated);
                 retainedTargetIndexEntries++;
             }
         }
@@ -764,14 +764,45 @@ public final class PlacementJournal implements AutoCloseable {
         }
     }
 
-    private static byte[] encodeTargetPlacementIds(Set<String> ids) throws IOException {
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-        try (DataOutputStream output = new DataOutputStream(
-                new BoundedOutputStream(bytes, 64L * 1024 * 1024))) {
-            output.writeInt(ids.size());
-            for (String id : new TreeSet<>(ids)) output.writeUTF(id);
+    // Existing format: big-endian count, then writeUTF of each sorted ASCII SHA-256.
+    // Validate the entire entry even on a duplicate. Avoid rebuilding a TreeSet and
+    // re-encoding all prior IDs on each placement and on every replayed frame.
+    static byte[] insertTargetId(byte[] old, String id) throws IOException {
+        if (!isLowerHexSha256(id)) throw new IOException("Invalid target placement identity");
+        final int width = Short.BYTES + 64;
+        if (old == null) old = new byte[Integer.BYTES];
+        if (old.length < Integer.BYTES) throw new IOException("Truncated target index entry");
+        int count = ByteBuffer.wrap(old).getInt();
+        if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES || old.length != Integer.BYTES + count * width)
+            throw new IOException("Invalid target-index size");
+        byte[] key = id.getBytes(StandardCharsets.US_ASCII);
+        int insertion = old.length;
+        boolean duplicate = false;
+        for (int offset = Integer.BYTES; offset < old.length; offset += width) {
+            if (old[offset] != 0 || old[offset + 1] != 64)
+                throw new IOException("Invalid target-index identity length");
+            int start = offset + Short.BYTES;
+            int end = offset + width;
+            for (int i = start; i < end; i++) {
+                byte c = old[i];
+                if ((c < '0' || c > '9') && (c < 'a' || c > 'f'))
+                    throw new IOException("Invalid target-index identity");
+            }
+            if (offset > Integer.BYTES && Arrays.compare(old, start - width, end - width, old, start, end) >= 0)
+                throw new IOException("Unordered target-index identities");
+            if (insertion == old.length) {
+                int cmp = Arrays.compare(old, start, end, key, 0, key.length);
+                if (cmp >= 0) insertion = offset;
+                duplicate = cmp == 0;
+            }
         }
-        return bytes.toByteArray();
+        if (duplicate) return null;
+        if (count == MAX_TARGET_INDEX_ENTRIES) throw new IOException("Target index full");
+        byte[] result = new byte[old.length + width];
+        System.arraycopy(old, Integer.BYTES, result, Integer.BYTES, insertion - Integer.BYTES);
+        ByteBuffer.wrap(result).putInt(count + 1).position(insertion).putShort((short) 64).put(key);
+        System.arraycopy(old, insertion, result, insertion + width, old.length - insertion);
+        return result;
     }
 
     private static String targetIndexKey(ChunkPos target) {

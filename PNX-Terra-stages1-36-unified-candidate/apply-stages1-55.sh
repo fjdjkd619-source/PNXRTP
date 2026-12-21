@@ -32,7 +32,8 @@ actual_terra="$(git -C "$TERRA" rev-parse HEAD)"
 for patch in \
   "$ROOT/patches/54-sponge-blockentity-capture.patch" \
   "$ROOT/patches/55-terra-placement-guard-wiring.patch" \
-  "$ROOT/patches/59-compact-biome-grid.patch"; do
+  "$ROOT/patches/59-compact-biome-grid.patch" \
+  "$ROOT/patches/60-inline-extrusion-range.patch"; do
   echo "Applying $(basename "$patch")"
   git -C "$TERRA" apply --check "$patch"
   git -C "$TERRA" apply "$patch"
