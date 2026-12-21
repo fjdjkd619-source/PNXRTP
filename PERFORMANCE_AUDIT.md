@@ -305,3 +305,16 @@ Reviewed 16 new pinned Terra files: CacheSamplerTemplate, GaborNoiseSampler, Gau
 - A170 ConstantRange.intersects uses exceptions for disjoint ranges.
 - A171 ConstantRange iterator boxes its counter.
 Nine pinned Terra files reviewed; static candidates, effective usage pending. Total 171.
+
+## Biome pipeline and extrusion
+- A172 PipelineImpl recomputes invariant grid origin during sizing.
+- A173 Grid sizing lacks integer overflow validation.
+- A174 Pipeline resolution lacks positive validation.
+- A175 ReplaceListStage and BorderListStage duplicate map lookups.
+- A176 BorderListStage possible biome set includes SELF.
+- A177 Stage biome enumeration creates intermediate lists (cold path).
+- A178 SetExtrusion captures lambda per query; measure allocation.
+- A179 Patched ReplaceExtrusion checks tag before height.
+- A180 BiomeExtrusionProvider retains mutable rule list.
+- A181 BiomeExtrusionProvider exposes mutable biome set.
+Static candidates; runtime relevance pending. Total 181.
