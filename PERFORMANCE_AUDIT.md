@@ -490,15 +490,15 @@ The original A01–A201 findings above are hypotheses, including follow-up lines
 |A114|P1|K|PENDING| |
 |A115|P1|K|PENDING| |
 |A116|P1|K|PENDING| |
-|A117|P0|R|FIXED|Terra 62 OpenRegistryImpl indexes keys once and resolves their current values. TerraRegistryTest verified one retained key after 1000 equal-key replacements, fresh access state, clear and checked rejection.|
-|A118|P3|R|FIXED|Terra 62 OpenRegistryImpl drops the global miss sentinel and per-read counter. Only first access matters to getDeadEntries. TerraRegistryTest verified misses, replacements and first use through wrappers.|
-|A119|P3|R|FIXED|Terra 62 uses direct empty and single-key lookup through Open, Checked and Locked registries. TerraRegistryTest verified qualified names, namespace collisions and custom reducers. No server speedup inferred.|
-|A120|P0|R|FIXED|Terra 62 protects live key views in LockedRegistryImpl and OpenRegistryImpl. TerraRegistryTest reproduced mutation through the old wrapper, then verified rejection without index divergence in the patched jar.|
-|A121|P3|R|NOT_REPRODUCIBLE|JDK 21 warmed -Xbatch, 4096 keys, 3 x 2000000 RegistryKey.hashCode calls. ThreadMXBean measured zero allocated bytes in both original and arithmetic versions, equal checksums. Retained original. TerraRegistryTest checks hash parity.|
+|A117|P0|R|FIXED|f2ad203. Terra 62 OpenRegistryImpl indexes keys once and resolves their current values. TerraRegistryTest verified one retained key after 1000 equal-key replacements, fresh access state, clear and checked rejection.|
+|A118|P3|R|FIXED|f2ad203. Terra 62 OpenRegistryImpl drops the global miss sentinel and per-read counter. Only first access matters to getDeadEntries. TerraRegistryTest verified misses, replacements and first use through wrappers.|
+|A119|P3|R|FIXED|f2ad203. Terra 62 uses direct empty and single-key lookup through Open, Checked and Locked registries. TerraRegistryTest verified qualified names, namespace collisions and custom reducers. No server speedup inferred.|
+|A120|P0|R|FIXED|f2ad203. Terra 62 protects live key views in LockedRegistryImpl and OpenRegistryImpl. TerraRegistryTest reproduced mutation through the old wrapper, then verified rejection without index divergence in the patched jar.|
+|A121|P3|R|NOT_REPRODUCIBLE|f2ad203. JDK 21 warmed -Xbatch, 4096 keys, 3 x 2000000 RegistryKey.hashCode calls. ThreadMXBean measured zero allocated bytes in both original and arithmetic versions, equal checksums. Retained original. TerraRegistryTest checks hash parity.|
 |A122|P1|K|PENDING| |
 |A123|P0|K|PENDING| |
 |A124|P2|P|PENDING| |
-|A125|P4|R|FIXED|Terra 62 Registry and OpenRegistryImpl use joining with unchanged separators, sort policy and empty-list branch. TerraRegistryTest verified both candidates and exactly three diagnostic lines for ambiguity.|
+|A125|P4|R|FIXED|f2ad203. Terra 62 Registry and OpenRegistryImpl use joining with unchanged separators, sort policy and empty-list branch. TerraRegistryTest verified both candidates and exactly three diagnostic lines for ambiguity.|
 |A126|P1|E|PENDING| |
 |A127|P1|E|PENDING| |
 |A128|P0|E|PENDING| |

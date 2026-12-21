@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+# Exercise the five fixed target requests against an isolated, stopped smoke fixture.
+# Never launch on the original world or open the original LevelDB for writing.
+set -euo pipefail
+root=$(cd "$(dirname "$0")" && pwd)
+: "${PNX_JAR:?supply the tested Core jar}"
+: "${ADAPTER_JAR:?supply the tested adapter jar}"
+core=$(realpath "$PNX_JAR")
+adapter=$(realpath "$ADAPTER_JAR")
+source_run=$(realpath "${1:?stopped smoke evidence directory}")
+out=$(realpath -m "${2:?new output directory}")
+mode=${3:-restart}
+case "$mode" in restart|crash|missing-ack) ;; *) echo "Unknown restart mode" >&2; exit 2 ;; esac
+pid_before=$(cat "$source_run/server.pid")
+[[ $pid_before =~ ^[0-9]+$ && ! -d /proc/$pid_before ]] || { echo "Source process may still be active"; exit 2; }
+src=$(realpath "$(cat "$source_run/runtime-workdir.txt")")
+[[ "$out/" != "$src/"* && ! -e "$out" && -d "$src/worlds/world/db" && -s "$core" && -s "$adapter" ]]
+old_log=("$src"/plugins/PNX-Terra/journal/*.wal)
+[[ ${#old_log[@]} == 1 && -s ${old_log[0]} && -d "$src/plugins/PNX-Terra/packs" ]]
+old=${old_log[0]}
+# Allow for the WAL, rebuilt indexes, scratch space, logs and the copied fixture in addition
+# to the journal's mandatory headroom. The runtime enforces the physical quota independently.
+bytes=$(stat -c%s "$old")
+available=$(df --output=avail -B1 "$(dirname "$out")" | tail -1)
+fixture=$(du -sb "$src/worlds" "$src/plugins/PNX-Terra/packs" "$adapter" | awk '{total+=$1}END{print total}')
+(( available > 3758096384 + fixture + 5*bytes + 67108864 )) || { echo "Insufficient space for a separate replay" >&2; exit 1; }
+mkdir "$out"
+cd "$out"
+mkdir -p plugins/PNX-Terra/journal
+cp -a "$src"/{pnx.yml,server.properties,worlds} .
+cp -a "$src/plugins/PNX-Terra/"{packs,config.yml} plugins/PNX-Terra/
+cp "$adapter" plugins/PNX-Terra-1.0.0.jar
+wal="plugins/PNX-Terra/journal/$(basename "$old")"
+if [[ $mode == missing-ack ]]; then
+  # Model interruption between synchronous storage and final acknowledgement. Create a
+  # separate, complete-frame WAL prefix, never truncate an existing file.
+  python3 - "$old" "$wal" <<'PY'
+from pathlib import Path
+import struct, sys
+with open(sys.argv[1],'rb') as src, open(sys.argv[2],'xb') as dst:
+    previous = None
+    while header := src.read(8):
+        magic,n=struct.unpack('>II', header)
+        if magic!=0x50584a31 or not 10<=n<=64*1024*1024: raise ValueError('invalid frame')
+        data=src.read(n+4)
+        if len(data)!=n+4 or data[0]!=4: raise ValueError('invalid frame')
+        if previous: dst.write(previous)
+        previous=header+data
+    if previous is None or previous[9]!=4: raise ValueError('last frame must be ChunkApplied')
+PY
+else
+  cp "$old" "$wal"
+fi
+mkdir probe
+javac -proc:none -J-XX:ActiveProcessorCount=1 -d probe -cp "$core" "$root/SmokeRestartProbe.java"
+cat >probe/plugin.yml <<'YML'
+name: ResumeProbe
+version: "1.0.0"
+main: org.powernukkitx.terra.validation.SmokeRestartProbe
+api: 3.0.0
+load: POSTWORLD
+depend: [PNX-Terra]
+YML
+jar cf plugins/ResumeProbe.jar -C probe .
+sha256sum "$core" "$adapter" "$old" >input.sha256
+pwd >runtime-workdir.txt
+mkfifo console.in
+exec 3<>console.in
+start=$SECONDS
+java -Xms512m -Xmx2560m -XX:+UseG1GC -XX:ActiveProcessorCount=2 -Djava.awt.headless=true \
+  -Dpnx.terra.smoke.target-chunk-x="${TARGET_X:-0}" -Dpnx.terra.smoke.target-chunk-z="${TARGET_Z:-0}" \
+  "-Xlog:gc*,safepoint:file=gc.log:uptime,level,tags:filecount=2,filesize=8m" \
+  -jar "$core" <console.in 3>&- >server.log 2>&1 &
+pid=$!
+echo "$pid" >server.pid
+cleanup() {
+  if kill -0 "$pid" 2>/dev/null; then
+    printf 'stop\n' >&3
+    for i in {1..60};do kill -0 "$pid" 2>/dev/null || break; sleep 1;done
+    if kill -0 "$pid" 2>/dev/null; then kill -TERM "$pid"; fi
+    wait "$pid" || true
+  fi
+}
+trap cleanup EXIT
+until grep -Fq 'RESTART COMPLETE 5/5' server.log; do
+  kill -0 "$pid" && (( SECONDS - start < 420 )) || { tail -20 server.log;exit 1; }
+  if grep -Eq 'RESTART FAILED|Cannot open durable|Failed to load chunk|Failed to generate structure at|Chunk generation task .* failed' server.log;then tail -25 server.log;exit 1;fi
+  sleep 1
+done
+echo "complete_seconds=$((SECONDS-start))" >runner-status.txt
+if [[ $mode == crash ]]; then
+  # The pid is the child started above, on a new disposable copy and after all five requests.
+  kill -KILL "$pid"
+  rc=0;wait "$pid" || rc=$?
+  [[ $rc == 137 ]]
+  echo 'isolated_crash_exit=137' >>runner-status.txt
+else
+  printf 'status\n' >&3
+  sleep 3
+  stop=$SECONDS
+  printf 'stop\n' >&3
+  while kill -0 "$pid" 2>/dev/null; do
+    (( SECONDS - stop < 60 )) || { echo "Shutdown timeout" >&2; exit 1; }
+    sleep 1
+  done
+  wait "$pid"
+  echo "stop_seconds=$((SECONDS-stop))" >>runner-status.txt
+fi
+trap - EXIT
+if grep -Eq 'Anchor population durably completed|Terra population failed|Failed to generate structure at|Chunk generation task .* failed|Durable target persistence failed|Shutdown waiting.*Timed out|RESTART FAILED' server.log; then
+  echo "Repeated population or runtime failure" >&2; exit 1
+fi
+cmp "$old" "$wal"
+cat runner-status.txt
+grep -E 'Placement journal recovered|RESUMED |RESTART COMPLETE|Cross-chunk target persisted' server.log
+echo "PASS $mode: identical WAL, no repeat population"
