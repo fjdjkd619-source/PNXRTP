@@ -318,3 +318,16 @@ Nine pinned Terra files reviewed; static candidates, effective usage pending. To
 - A180 BiomeExtrusionProvider retains mutable rule list.
 - A181 BiomeExtrusionProvider exposes mutable biome set.
 Static candidates; runtime relevance pending. Total 181.
+
+## Biome tags and image providers
+- A182 Duplicate tags retained in flattener.
+- A183 Per-biome boolean arrays sized by duplicate-inclusive tag count.
+- A184 Linear tag index lookup.
+- A185 Missing tag indexes array at -1.
+- A186 Query index cached without pack identity.
+- A187 Duplicate context lookup on first query.
+- A188 Unsynchronized lazy tag index (assess shared use).
+- A189 Image provider zero resolution division.
+- A190 Negative coordinate truncation (verify intended semantics).
+- A191 Legacy image provider scans palette per query.
+Image provider applicability unverified. Total 191.
