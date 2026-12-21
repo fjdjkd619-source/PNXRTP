@@ -24,6 +24,16 @@ public final class PnxPlacementCommitter {
                               java.util.List<org.powernukkitx.terra.crosschunk.journal.PhysicsIntent> physics,
                               java.util.List<org.powernukkitx.terra.crosschunk.journal.EntitySpawnIntent> entitySpawns)throws IOException{
         Objects.requireNonNull(ticket,"ticket");
-        return ticket.commit(PnxPlacementRecordFactory.fromBlockManager(key,staged,entities,physics,entitySpawns));
+        return ticket.commit(PnxPlacementRecordFactory.fromBlockManager(key, staged, entities, physics, entitySpawns));
+    }
+    public static long commit(CrossChunkDependencyScheduler.PlacementTicket ticket, PlacementKey key,
+                              BlockManager staged, java.util.List<org.powernukkitx.terra.crosschunk.journal.BlockEntityIntent> entities,
+                              java.util.List<org.powernukkitx.terra.crosschunk.journal.PhysicsIntent> physics,
+                              java.util.List<org.powernukkitx.terra.crosschunk.journal.EntitySpawnIntent> entitySpawns,
+                              int dependencyReach)throws IOException{
+        Objects.requireNonNull(ticket,"ticket");
+        var record = PnxPlacementRecordFactory.fromBlockManager(key, staged, entities, physics, entitySpawns);
+        record.verifyDependencyReach(dependencyReach);
+        return ticket.commit(record);
     }
 }

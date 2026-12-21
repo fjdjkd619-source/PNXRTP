@@ -274,7 +274,8 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                             entityIntents.add(transaction.entitySpawns.get(ordinal).toIntent(transaction.journalKey, ordinal));
                         }
                         PnxPlacementCommitter.commit(transaction.journalTicket, transaction.journalKey,
-                                transaction.staged, transaction.blockEntities, transaction.physics, entityIntents);
+                                transaction.staged, transaction.blockEntities, transaction.physics, entityIntents,
+                                generatorWrapper.dependencyReach());
                     } catch (IOException | RuntimeException | Error journalFailure) {
                         try {
                             diagnostics.publish(GenerationDiagnostic.failure("terra_populate", transaction.featureId,

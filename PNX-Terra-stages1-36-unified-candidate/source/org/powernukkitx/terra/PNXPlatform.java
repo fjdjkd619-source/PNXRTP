@@ -10,6 +10,8 @@ import org.powernukkitx.terra.handles.PNXItemHandle;
 import org.powernukkitx.terra.handles.PNXWorldHandle;
 import com.dfsek.tectonic.api.TypeRegistry;
 import com.dfsek.terra.AbstractPlatform;
+import com.dfsek.terra.api.config.ConfigPack;
+import org.powernukkitx.terra.crosschunk.bounds.PinnedPackReach;
 import com.dfsek.terra.api.event.events.platform.PlatformInitializationEvent;
 import com.dfsek.terra.api.handle.ItemHandle;
 import com.dfsek.terra.api.handle.WorldHandle;
@@ -24,6 +26,7 @@ import java.nio.file.StandardCopyOption;
 /** Terra 6.6.1 platform bootstrap adapted to the standalone PNX lifecycle. */
 public final class PNXPlatform extends AbstractPlatform {
     private static volatile PNXPlatform instance;
+    private volatile ConfigPack verifiedPack;
     private static final PNXWorldHandle WORLD_HANDLE = new PNXWorldHandle();
     private static final PNXItemHandle ITEM_HANDLE = new PNXItemHandle();
     public static final File DATA_PATH;
@@ -60,7 +63,9 @@ public final class PNXPlatform extends AbstractPlatform {
         if (instance == null) {
             PNXPlatform created = new PNXPlatform();
             created.load();
+            var before = PinnedPackReach.capture(DATA_PATH.toPath().resolve("packs"));
             created.getEventManager().callEvent(new PlatformInitializationEvent());
+            created.verifyPack(before);
             instance = created;
         }
         return instance;
@@ -78,11 +83,34 @@ public final class PNXPlatform extends AbstractPlatform {
         return PNXAdapter.adapt(id);
     }
 
+    private void verifyPack(java.util.Optional<String> before) {
+        if (before.isEmpty() || !before.equals(PinnedPackReach.capture(DATA_PATH.toPath().resolve("packs")))) return;
+        var loaded = getConfigRegistry().entries();
+        if (loaded.size() != 1) return;
+        ConfigPack pack = loaded.iterator().next();
+        if (!pack.getLoader().getClass().getName().equals("com.dfsek.terra.config.fileloaders.FolderLoader")
+                || pack.getStages().size() != 13) return;
+        // FeatureGenerationStage generates inside its source chunk (resolution divides 16).
+        // Biome blending changes the sampled column, never the root placement origin.
+        for (var stage : pack.getStages()) {
+            if (!stage.getClass().getName().equals("com.dfsek.terra.addons.generation.feature.FeatureGenerationStage")) return;
+        }
+        verifiedPack = pack;
+    }
+
+    int dependencyReach(ConfigPack pack) {
+        return PinnedPackReach.forPack(pack == verifiedPack);
+    }
+
     @Override
-    public boolean reload() {
+    public synchronized boolean reload() {
+        verifiedPack = null;
         getTerraConfig().load(this);
         getRawConfigRegistry().clear();
-        return getRawConfigRegistry().loadAll(this);
+        var before = PinnedPackReach.capture(DATA_PATH.toPath().resolve("packs"));
+        boolean loaded = getRawConfigRegistry().loadAll(this);
+        if (loaded) verifyPack(before);
+        return loaded;
     }
 
     @Override @NotNull public String platformName() { return "PowerNukkitX"; }

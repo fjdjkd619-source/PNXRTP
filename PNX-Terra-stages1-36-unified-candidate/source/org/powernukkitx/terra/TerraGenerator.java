@@ -34,7 +34,6 @@ import org.powernukkitx.level.generator.stages.LightPopulationStage;
 import org.powernukkitx.level.generator.stages.FinishedStage;
 import org.powernukkitx.level.generator.stages.PopulatorStage;
 import org.powernukkitx.level.generator.stages.normal.NormalPopulatorStage;
-import org.powernukkitx.terra.crosschunk.bounds.OrigenBoundsCatalog;
 import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
 import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
 import org.powernukkitx.terra.crosschunk.finalize.PnxCrossChunkFinalizer;
@@ -67,6 +66,7 @@ import java.util.concurrent.atomic.AtomicLong;
 public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapper, BiomedGenerator, Chunk.RegionalClimate {
     private final BiomeProvider biomeProvider;
     private final ConfigPack configPack;
+    private final int dependencyReach;
     private final WorldProperties worldProperties;
     private final ChunkGenerator chunkGenerator;
     private final String packName;
@@ -88,7 +88,9 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         this.configPack = createConfigPack(this.packName);
         this.chunkGenerator = createGenerator(this.configPack);
         this.biomeProvider = this.configPack.getBiomeProvider();
-        log.info("[PNX-Terra] ConfigPack ready: id={} generationStages={}", this.packName, this.configPack.getStages().size());
+        this.dependencyReach = PNXPlatform.getInstance().dependencyReach(configPack);
+        log.info("[PNX-Terra] ConfigPack ready: id={} generationStages={} dependencyReach={}",
+                this.packName, this.configPack.getStages().size(), dependencyReach);
         this.worldProperties = new WorldProperties() {
             @Override public long getSeed() { return level.getSeed(); }
             @Override public int getMaxHeight() { return dimensionData.getMaxHeight(); }
@@ -175,6 +177,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     }
 
     public ConfigPack getConfigPack() { return configPack; }
+    public int dependencyReach() { return dependencyReach; }
 
     private synchronized PnxGenerationJournalRuntime getJournalRuntime(Level currentLevel) {
         String expectedWorldKey = currentLevel.getName() + "|" + currentLevel.getSeed() + "|dimension=" + dimensionData.getDimensionId();
@@ -503,7 +506,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
             ChunkPos target = new ChunkPos(context.getChunk().getX(), context.getChunk().getZ());
             log.info("[PNX-Terra] Cross-chunk apply waiting chunk={}", target);
             PnxGenerationJournalRuntime runtime = getJournalRuntime(context.getLevel());
-            return runtime.registerTarget(target, OrigenBoundsCatalog.maxHorizontalReach(), true)
+            return runtime.registerTarget(target, dependencyReach, true)
                     .thenCompose(ignored -> PnxCrossChunkFinalizer.applyTarget(runtime, context.getLevel(), context.getChunk()))
                     .whenComplete((ignored, failure) -> {
                         if (failure == null) log.info("[PNX-Terra] Cross-chunk apply ready chunk={}", target);
@@ -537,7 +540,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
             // projection/save acknowledgement. Reuse its WAL; do not execute the feature graph twice.
             if (runtime.journal().isAnchorCompleted(runtime.worldKey(), anchor)) {
                 if (!dependencyPrefetch) {
-                    runtime.registerTarget(anchor, OrigenBoundsCatalog.maxHorizontalReach(), true);
+                    runtime.registerTarget(anchor, dependencyReach, true);
                 }
                 return;
             }
@@ -553,7 +556,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                                 diagnostic.message(), diagnostic.causeType()));
                 var protoWorld=new PNXProtoWorld(serverWorld,chunkX,chunkZ);
                 if (!dependencyPrefetch) {
-                    runtime.registerTarget(anchor, OrigenBoundsCatalog.maxHorizontalReach(), true);
+                    runtime.registerTarget(anchor, dependencyReach, true);
                 }
                 int completedFeatureStages = 0;
                 for (var generationStage : configPack.getStages()) {

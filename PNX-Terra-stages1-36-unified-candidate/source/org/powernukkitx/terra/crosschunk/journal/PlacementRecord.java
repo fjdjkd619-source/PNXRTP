@@ -33,6 +33,24 @@ public record PlacementRecord(PlacementKey key, List<BlockWrite> writes,
 
     private static final int MAX_TARGET_CHUNKS_PER_PLACEMENT = 256;
 
+    /** Final pre-WAL invariant, including child writes and non-block intents. */
+    public void verifyDependencyReach(int reach) {
+        if (reach < 0 || (key.originX() >> 4) != key.anchor().x() || (key.originZ() >> 4) != key.anchor().z()) {
+            throw new IllegalArgumentException("Placement origin outside source anchor: " + key);
+        }
+        for (var w : writes) verifyPosition(w.x(), w.z(), reach);
+        for (var b : blockEntities) verifyPosition(b.x(), b.z(), reach);
+        for (var p : physics) verifyPosition(p.x(), p.z(), reach);
+        for (var e : entitySpawns) verifyPosition((int) Math.floor(e.x()), (int) Math.floor(e.z()), reach);
+    }
+
+    private void verifyPosition(int x, int z, int reach) {
+        if (Math.abs((long) x - key.originX()) > reach || Math.abs((long) z - key.originZ()) > reach) {
+            throw new IllegalStateException("Placement exceeds dependency proof reach=" + reach
+                    + " position=" + x + "," + z + " key=" + key);
+        }
+    }
+
     public Set<ChunkPos> targetChunks() {
         TreeSet<ChunkPos> result = new TreeSet<>();
         writes.forEach(w -> addTarget(result, w.chunk()));

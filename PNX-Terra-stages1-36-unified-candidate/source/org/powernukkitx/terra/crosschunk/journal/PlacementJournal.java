@@ -1500,7 +1500,8 @@ public final class PlacementJournal implements AutoCloseable {
         history.append(event);
     }
 
-    private JournalEvent decode(byte[] payload) throws IOException {
+    // Shared with the offline smoke verifier. Does not open a journal or rebuild derived files.
+    static JournalEvent decode(byte[] payload) throws IOException {
         try (DataInputStream in = new DataInputStream(new ByteArrayInputStream(payload))) {
             int version = in.readUnsignedByte(), type = in.readUnsignedByte(); long seq = in.readLong();
             if (version < 1 || version > VERSION) throw new IOException("Unsupported journal version " + version);
