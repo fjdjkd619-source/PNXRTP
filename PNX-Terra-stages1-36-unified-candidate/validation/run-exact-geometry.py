@@ -22,7 +22,7 @@ def run(args):
                     p=work/'terra'/n;p.parent.mkdir(parents=True,exist_ok=True)
                     p.write_bytes(z.read(n))
         ids_path=work/'ids.txt';ids_path.write_text('\n'.join(ids)+'\n')
-        subprocess.run(['javac','-J-XX:ActiveProcessorCount=1','-proc:none','-d',str(classes),'-cp',str(core)+':'+str(adapter),str(HERE/'ExactGeometryProbe.java')],check=True)
+        subprocess.run(['javac','-J-XX:ActiveProcessorCount=1','-proc:none','-d',str(classes),'-cp',str(core)+':'+str(adapter),str(HERE/'ExactGeometryProbe.java'),str(HERE/'ExactBiomeProviderProbe.java')],check=True)
         summary={'scope':'real compiled scripts; flat synthetic fixture, not natural placement, artistry or production','inputs':{},'runs':{}}
         for artifact,name in ((core,'core'),(adapter,'adapter')):
             with artifact.open('rb') as f:summary['inputs'][name]=hashlib.file_digest(f,'sha256').hexdigest()
@@ -41,9 +41,17 @@ def run(args):
                 if x['script_result']=='true' and x['recording_error']=='none' and int(x['occupied_nonair'])>0:groups[x['material_blind_d4']].append(x['id'])
             summary['runs'][seed]={'returned_true_nonempty_no_recording_error':sum(map(len,groups.values())),
                  'distinct_occupied_shapes':len(groups),'material_blind_collision_groups':[ns for ns in groups.values() if len(ns)>1]}
+        if args.biome_panel:
+            scope=json.loads((HERE/'exact-r16-v2.biome-scope.json').read_text())
+            scope_path=work/'scope.tsv';scope_path.write_text(''.join(i+'\t'+c+'\n' for c in ('ordinary','rare') for i in scope[c]))
+            with (out/'biome-panel.log').open('wb') as stream:
+                subprocess.run(['java','-XX:ActiveProcessorCount=1','-Xmx840m','-XX:+UseG1GC','-cp',':'.join(map(str,(classes,core,adapter))),
+                    'org.powernukkitx.terra.ExactBiomeProviderProbe',str(scope_path),str(out/'biomes.tsv'),*map(str,args.seed)],
+                    cwd=work,stdout=stream,stderr=subprocess.STDOUT,check=True,timeout=240)
         (out/'summary.json').write_text(json.dumps(summary,indent=2,sort_keys=True)+'\n')
         print(json.dumps({s:(v['returned_true_nonempty_no_recording_error'],v['distinct_occupied_shapes']) for s,v in summary['runs'].items()}))
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('pack','core','adapter','output'):p.add_argument('--'+name,required=True,type=Path)
+    p.add_argument('--biome-panel',action='store_true',help='Also inventory the real provider across a stratified coordinate/elevation panel')
     p.add_argument('--seed',type=int,nargs='+',default=[20261227,20261228]);run(p.parse_args())
