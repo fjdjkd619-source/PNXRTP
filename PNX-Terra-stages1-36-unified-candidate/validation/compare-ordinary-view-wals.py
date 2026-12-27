@@ -16,7 +16,7 @@ def run(a,b):
  for cells,name in zip(diffs,('leftOnly','rightOnly','stateDifferent')):
   for x,y,z,layer in cells:
    bucket=pieces.setdefault(f'{x>>4},{z>>4}',{});bucket[name]=bucket.get(name,0)+1
- j.update(verifiedProjectionClosures=len(complete),projectionWinnerCellDifferences=sum(map(len,diffs)),perProjectionDeltas=pieces,scope='pre-network fixed 2-view test; CRC, native finalization and DB physical payload must be verified separately in each closed world')
+ j.update(verifiedProjectionClosures=len(complete),physicalWinnerCellsLeft=len(aw),physicalWinnerCellsRight=len(bw),layer1WinnerCellsLeft=sum(c[3]==1 for c in aw),layer1WinnerCellsRight=sum(c[3]==1 for c in bw),projectionWinnerCellDifferences=sum(map(len,diffs)),perProjectionDeltas=pieces,scope='pre-network fixed 2-view test; CRC, native finalization and DB physical payload must be verified separately in each closed world')
  j['equalInCompleteOrdinaryViewScope']=not any(j[x] for x in ('missingSourceLeft','missingSourceRight','differingRequiredSourceHistories','missingVisibleReceipts','differentVisibleReceipts','projectionWinnerCellDifferences')) and len(complete)==56
  return j
 if __name__=='__main__':

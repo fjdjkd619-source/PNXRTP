@@ -28,7 +28,6 @@
     "members": 44296
   },
   "adapterSHA256": "273a266df31d0b1af628b015ce5eb0f982e41289154617c8f4e9bfbc2813ee7f",
-  "probeSourceSHA256": "f1cd1d28d9035b9932d2d42006506e48d71ff0a83ed58304523b2d0e664e9d99",
   "packTree": "8c5ba0a2dc72a7b1e5078095abf6d5372678b4a78e56437c37e231ed48501e06",
   "strictLimitSeconds": 420,
   "activeProcessors": 3,
@@ -70,5 +69,7 @@
     "backgroundApplyClosingFailures": 18,
     "matchingNativeRollbacksOutsideVisible": 18,
     "errorFreeStop": false
-  }
+  },
+  "probeJarSHA256": "f1cd1d28d9035b9932d2d42006506e48d71ff0a83ed58304523b2d0e664e9d99",
+  "probeSourceSHA256": "020d91433c630acf309839c6094314d07e4daff6fadde2dc17ce649c21819e50"
 }
