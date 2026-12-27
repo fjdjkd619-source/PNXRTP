@@ -11,6 +11,12 @@ import org.powernukkitx.level.format.ChunkFinalizationState;
 import org.powernukkitx.level.util.LevelDBKeyUtil;
 import org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler;
 
+import io.netty.buffer.Unpooled;
+import org.powernukkitx.block.BlockAir;
+import org.powernukkitx.block.BlockState;
+import org.powernukkitx.level.format.ChunkSection;
+import org.powernukkitx.registry.Registries;
+import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec;
 import java.io.*;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -52,6 +58,7 @@ public final class VerifySmokePersistence {
             if (args.length == 7) throw new IllegalArgumentException("comparison requires two databases");
             return;
         }
+        if (Boolean.getBoolean("pnx.verify.physicalBlocks")) Registries.BLOCK.init();
         var original = check.verifyDB(Path.of(args[5]));
         if (args.length == 7) {
             var resumed = check.verifyDB(Path.of(args[6]));
@@ -177,18 +184,91 @@ public final class VerifySmokePersistence {
             }
         }
         int sections = 0;
+        var physical = Boolean.getBoolean("pnx.verify.physicalBlocks") ? new HashMap<Integer,ChunkSection>() : null;
         for (int y = -4; y <= 19; y++) {
             byte[] value = copy.get(LevelDBKeyUtil.CHUNK_SECTION_PREFIX.getKey(x, z, y), reads);
             if (value == null) continue;
             require(value.length > 0, "empty subchunk " + pos);
+            if (physical != null) physical.put(y, decodePhysicalSection(value, y));
             hash.update((byte)y);
             updateField(hash, value);
             sections++;
         }
         require(sections > 0, "no subchunks " + pos);
+        if (physical != null) comparePhysicalCells(pos, physical);
         String fingerprint = hex(hash);
         System.out.printf("LevelDB %s sections=%d terrain=%s%n", pos, sections, fingerprint);
         return fingerprint;
+    }
+
+    static void validateStoredPalettes(io.netty.buffer.ByteBuf raw,int layers) throws IOException {
+        // The native runtime is deliberately tolerant: it catches an IOException during palette load
+        // and substitutes index zero for an out-of-range slot. Neither is acceptable as a test oracle.
+        for(int layer=0;layer<layers;layer++){
+            int header=raw.readUnsignedByte(), bits=header>>>1;
+            if((header&1)!=0 || !Set.of(0,1,2,3,4,5,6,8,16).contains(bits))throw new IOException("invalid persistent palette header "+header);
+            var format=org.powernukkitx.level.format.bitarray.BitArrayVersion.get(bits,true);
+            int count=1;
+            if(bits!=0){
+                int[] words=new int[format.getWordsForSize(4096)];
+                for(int i=0;i<words.length;i++)words[i]=raw.readIntLE();
+                count=raw.readIntLE();
+                if(count<1||count>format.maxEntryValue+1||count>65_536)throw new IOException("invalid palette cardinality "+count);
+                var indexes=format.createArray(4096,words);
+                for(int i=0;i<4096;i++)if(indexes.get(i)>=count)throw new IOException("out-of-range palette slot at local index "+i);
+            }
+            try(var nbt=NbtUtils.createReaderLE(new io.netty.buffer.ByteBufInputStream(raw))){
+                for(int i=0;i<count;i++){
+                    Object x=nbt.readTag();if(!(x instanceof NbtMap m)||m.getString("name").isEmpty()||!m.containsKey("states"))
+                        throw new IOException("missing canonical block palette NBT "+i);
+                }
+            }
+        }
+        if(raw.isReadable())throw new IOException("trailing bytes in persistent palettes");
+    }
+
+    /** Strictly limited to the actual emitted Bedrock v9 section layout of this pinned fresh-world fixture. */
+    static ChunkSection decodePhysicalSection(byte[] value, int y) throws IOException {
+        var buffer = Unpooled.wrappedBuffer(value);
+        try {
+            int version=buffer.readUnsignedByte(), layers=buffer.readUnsignedByte(), storedY=buffer.readByte();
+            if(version!=9 || storedY!=y || layers<1 || layers>2) throw new IOException("unexpected subchunk header at "+y);
+            validateStoredPalettes(buffer.duplicate(),layers);
+            var section=new ChunkSection((byte)y);
+            for (int layer=0;layer<layers;layer++) {
+                section.blockLayer()[layer].readFromStoragePersistent(buffer, hash -> {
+                    BlockState result=Registries.BLOCKSTATE.get(hash);
+                    if (result==null || result.getIdentifier().equals("minecraft:unknown"))
+                        throw new IllegalStateException("unknown persisted palette block state "+hash);
+                    return result;
+                });
+            }
+            if(buffer.isReadable()) throw new IOException("trailing bytes in subchunk "+y);
+            return section;
+        } catch (RuntimeException e) { throw new IOException("cannot decode subchunk "+y,e); }
+        finally { buffer.release(); }
+    }
+
+    private void comparePhysicalCells(ChunkPos pos, Map<Integer,ChunkSection> physical) throws IOException {
+        var winners=PlacementProjection.resolve(targets.get(pos),pos);
+        require(!winners.isEmpty(),"no projected cells for physical comparison "+pos);
+        int[] counts=new int[2]; var failures=new ArrayList<String>();int differences=0;
+        var codes=new IdentityHashMap<BlockState,byte[]>();
+        for(var e:winners.entrySet()) {
+            var c=e.getKey();
+            require(c.y()>=-64 && c.y()<=319, "write out of checked native height "+c);
+            ChunkSection section=physical.get(Math.floorDiv(c.y(),16));
+            BlockState actual=section==null?BlockAir.STATE:section.getBlockState(c.x()&15,c.y()&15,c.z()&15,c.layer());
+            byte[] canonical=codes.get(actual);
+            if(canonical==null){canonical=PnxBlockStateCodec.encode(actual);codes.put(actual,canonical);}
+            byte[] expected=e.getValue().write().canonicalState();counts[c.layer()]++;
+            if(!Arrays.equals(canonical,expected)){
+                differences++;
+                if(failures.size()<5)failures.add(c+" expected="+PnxBlockStateCodec.decode(expected)+" stored="+actual);
+            }
+        }
+        System.out.printf("Physical WAL/LevelDB %s cells=%d layer0=%d layer1=%d differences=%d%n",pos,winners.size(),counts[0],counts[1],differences);
+        require(differences==0,"physical WAL winner mismatch "+pos+" differences="+differences+" examples="+failures);
     }
 
     private static void updateField(MessageDigest hash, byte[] value) {

@@ -1,5 +1,7 @@
 # PNXRTP — журнал исполнения и восстановленная хронология
 
+Closed-storage test now verifies every projected native block for five goal chunks, including 296 actual secondary-layer water states in wet panel. No host/production or live gameplay proof. See actual-wal-to-leveldb-physical-blocks.json and private-wide147-closed-runtime.json.
+
 2026-12-27 — One original 36×17×41 spring hospice replaces an actual D4 duplicate; strict hostile base and matched guard prove 7 connected waypoints. Entire 169-root/2-seed/4-rotation panel re-executed, including all five real conditional alternatives. Native max-height -1 confirmed in all three actual Core dims using real Terra terrain; optional fix and separate evidence. No private art or original user archives published here; no production enablement.
 
 2026-12-27 — Optional pinned Terra check-noise module correction captures returned rotation and negative domain lower bound. Actual old/new addon fingerprints and two-seed asymmetric sampler controls published separately; not active in existing server proof or private 147 runtime.

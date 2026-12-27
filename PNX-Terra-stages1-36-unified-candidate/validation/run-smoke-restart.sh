@@ -124,10 +124,11 @@ mapfile -t reaches < <(sed -n 's/.*ConfigPack ready: id=overworld generationStag
 # iq80 can write even during recovery for a nominal read. VerifySmokePersistence
 # opens one disposable copy at a time; keep temp space on the checked filesystem.
 java -Xmx2560m "-XX:ActiveProcessorCount=$active_processors" "-Djava.io.tmpdir=$out/offline-verify" \
-  -Dpnx.verify.legacyWithoutProjection=false -cp "$out/offline-verify:$verify_cp" \
+  -Dpnx.verify.physicalBlocks=true -Dpnx.verify.legacyWithoutProjection=false -cp "$out/offline-verify:$verify_cp" \
   org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence \
   "$wal" "${world_keys[0]}" "${TARGET_X:-0}" "${TARGET_Z:-0}" "${reaches[0]}" \
   "$src/worlds/world/db" "$out/worlds/world/db" >offline-verify.txt
+test "$(grep -cE '^Physical WAL/LevelDB .* differences=0$' offline-verify.txt)" -eq 10 || { echo "Missing before/after five-target physical map evidence" >&2; exit 1; }
 cat runner-status.txt
 grep -E 'Placement journal recovered|RESUMED |RESTART COMPLETE|Cross-chunk target persisted' server.log
 tail -1 offline-verify.txt

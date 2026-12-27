@@ -1180,12 +1180,13 @@ if [[ "$EXACT_R16" == true ]]; then
   read -r target_x target_z <<<"${centers[0]}"
   offline_dir="$OUTPUT_DIR/offline-verify"; mkdir -p "$offline_dir"
   javac -proc:none -J-XX:ActiveProcessorCount=1 -d "$offline_dir" -cp "$SERVER_JAR:$ADAPTER_JAR" "$ROOT/validation/VerifySmokePersistence.java"
-  java -Xmx1800m -XX:ActiveProcessorCount=1 "-Djava.io.tmpdir=$offline_dir" -Dpnx.verify.legacyWithoutProjection=false \
+  java -Xmx1800m -XX:ActiveProcessorCount=1 "-Djava.io.tmpdir=$offline_dir" -Dpnx.verify.physicalBlocks=true -Dpnx.verify.legacyWithoutProjection=false \
     -cp "$offline_dir:$SERVER_JAR:$ADAPTER_JAR" org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence \
     "${wals[0]}" "${world_keys[0]}" "$target_x" "$target_z" "${reaches[0]}" "$WORK/worlds/world/db" > "$OUTPUT_DIR/offline-persistence.txt"
   grep -Fxq 'PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements' "$OUTPUT_DIR/offline-persistence.txt" || {
     echo "Missing proof of offline target storage" >&2; exit 1;
   }
+  test "$(grep -cE '^Physical WAL/LevelDB .* differences=0$' "$OUTPUT_DIR/offline-persistence.txt")" -eq 5 || { echo "Missing proof of actual five target block projections" >&2; exit 1; }
   offline_target_storage_verified=true
 fi
 
@@ -1254,6 +1255,7 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "structure_placement_log_observed": $([[ "$structure_placement_count" -gt 0 ]] && echo true || echo false),
   "cross_chunk_targets_durably_persisted": $persisted_targets,
   "offline_wal_leveldb_checked": $offline_target_storage_verified,
+  "actual_wal_winner_block_states_checked": $offline_target_storage_verified,
   "script_files_present_in_pack": $all_script_files,
   "script_load_errors_observed": false,
   "script_execution_scope": "runtime log contains no observed TerraScript load errors; successful parsing and execution of every script are not independently instrumented",
