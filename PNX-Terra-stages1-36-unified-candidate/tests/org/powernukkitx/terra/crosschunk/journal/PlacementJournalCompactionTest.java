@@ -298,7 +298,7 @@ public final class PlacementJournalCompactionTest {
         ChunkPos appliedTarget = new ChunkPos(0, 0);
         String finalDigest = null;
         try (PlacementJournal journal = new PlacementJournal(wal)) {
-            var limitField = PlacementJournal.class.getDeclaredField("MAX_RETAINED_EVENTS");
+            var limitField = PlacementJournal.class.getDeclaredField("COMPACTION_EVENT_INTERVAL");
             limitField.setAccessible(true);
             maximumEvents = limitField.getInt(null);
             var historyField = PlacementJournal.class.getDeclaredField("history");

@@ -45,8 +45,7 @@ final class JournalEventSpool implements AutoCloseable {
     }
 
     void append(JournalEvent event) throws IOException {
-        ensureWritable();
-        if (eventCount >= MAX_EVENTS) throw new IOException("Event spool event-count limit exceeded");
+        ensureEventCapacity();
         JournalEvent checkedEvent = Objects.requireNonNull(event, "event");
         long estimatedBytes;
         JournalHeapBudget.Lease estimateGuard = JournalHeapBudget.reserve(2L * 1024L * 1024L);
@@ -145,6 +144,12 @@ final class JournalEventSpool implements AutoCloseable {
 
     int eventCount() {
         return eventCount;
+    }
+
+    /** Shared hard format bound, also checked by PlacementJournal before durable append. */
+    void ensureEventCapacity() throws IOException {
+        ensureWritable();
+        if (eventCount >= MAX_EVENTS) throw new IOException("Event spool event-count limit exceeded");
     }
 
     long bytesWritten() {

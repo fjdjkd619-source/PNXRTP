@@ -38,7 +38,10 @@ public final class PlacementJournal implements AutoCloseable {
     // Only the derived projection changes. Opening a journal rebuilds it from WAL/checkpoint.
     private static final long TARGET_ID_BUDGET = 250_000L * (Short.BYTES + 64);
     static final long MAX_TARGET_LINKS = TARGET_ID_BUDGET / TARGET_ID_BYTES;
-    private static final int MAX_RETAINED_EVENTS = 450_000;
+    // Maintenance cadence, not a lifetime identity limit. Compaction cannot discard unique
+    // committed placements. The disk-backed spool, checkpoint codec and disk/shard quotas
+    // retain their independent hard bounds.
+    private static final int COMPACTION_EVENT_INTERVAL = 450_000;
     private static final int MAX_WORLD_KEY_BYTES = 256;
     private static final long MAX_RETAINED_IDENTITY_BYTES = 32L * 1024 * 1024;
     private static final byte PLACEMENT = 1, ANCHOR_COMPLETE = 2, ANCHOR_STARTED = 3, CHUNK_APPLIED = 4;
@@ -62,6 +65,7 @@ public final class PlacementJournal implements AutoCloseable {
     private long retainedTargetIndexEntries;
     private long retainedIdentityBytes;
     private long checkpointWatermark;
+    private IOException automaticCompactionFailure;
     private long recoveryDurationNanos;
     private long recoveredTailBytes;
     private boolean closed;
@@ -478,6 +482,10 @@ public final class PlacementJournal implements AutoCloseable {
      * the WAL. Recovery completes the truncate if the process stops after marker publication.
      */
     public void compact() throws IOException {
+        compact(false);
+    }
+
+    private void compact(boolean automatic) throws IOException {
         boolean journalLockAlreadyHeld = lock.isHeldByCurrentThread();
         JournalMaintenanceGate.Lease maintenanceLease = journalLockAlreadyHeld
                 ? JournalMaintenanceGate.tryAcquire(path) : JournalMaintenanceGate.acquire(path);
@@ -519,13 +527,18 @@ public final class PlacementJournal implements AutoCloseable {
                     JournalDiskBudget.releaseRetainedFor(path);
                     JournalDiskBudget.releaseRetainedFor(checkpointPath);
                     JournalDiskBudget.releaseRetainedFor(compactionMarkerPath);
+                    automaticCompactionFailure = null;
                 } finally {
                     if (!installed) compacted.close();
                 }
             } finally {
                 lock.unlock();
             }
-        } catch (IOException | RuntimeException | Error failure) {
+        } catch (IOException failure) {
+            // Do not run the same full external sort on every rejected generation request.
+            // Explicit successful maintenance (or reopen/recovery) is required to resume.
+            // A busy maintenance gate returns above, before this latch is entered.
+            if (automatic) automaticCompactionFailure = failure;
             throw failure;
         } finally {
             maintenanceLease.close();
@@ -1152,9 +1165,16 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private void ensureEventCapacity() throws IOException {
-        if (history.eventCount() >= MAX_RETAINED_EVENTS) compact();
-        if (history.eventCount() >= MAX_RETAINED_EVENTS)
-            throw capacityExceeded("retained journal event history", history.eventCount(), MAX_RETAINED_EVENTS);
+        // Check the actual spool bound before any WAL append or expensive maintenance.
+        history.ensureEventCapacity();
+        if (automaticCompactionFailure != null)
+            throw new IOException("Automatic journal compaction is paused after a maintenance failure; "
+                    + "resolve the cause and explicitly compact or reopen before resuming generation",
+                    automaticCompactionFailure);
+        // A large *retained* checkpoint is already compacted. Counting it again caused a
+        // full no-progress sort at every append, holding the journal lock across shutdown.
+        if (nextSequence - 1L - checkpointWatermark >= COMPACTION_EVENT_INTERVAL)
+            compact(true);
     }
 
     private static IOException capacityExceeded(String index, long current, long maximum) {
@@ -1303,8 +1323,6 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private void acceptBlockOnlyV4(byte[] raw) throws IOException {
-        if(history.eventCount()>=MAX_RETAINED_EVENTS)
-            throw capacityExceeded("recovered journal event history",history.eventCount(),MAX_RETAINED_EVENTS);
         var targets=new TreeSet<ChunkPos>();
         final PlacementKey key;
         try(var in=new DataInputStream(new ByteArrayInputStream(raw))){
@@ -1543,8 +1561,6 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private void acceptRecovered(JournalEvent event, byte[] validatedFrame) throws IOException {
-        if (history.eventCount() >= MAX_RETAINED_EVENTS)
-            throw capacityExceeded("recovered journal event history", history.eventCount(), MAX_RETAINED_EVENTS);
         if (event instanceof JournalEvent.PlacementCommitted p) {
             worldKeyBytes(p.record().key().worldKey());
             String id = p.record().key().stableId();
