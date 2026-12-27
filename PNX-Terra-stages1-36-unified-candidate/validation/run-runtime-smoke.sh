@@ -858,10 +858,6 @@ config_pack_logged=false
 generator_attached_logged=false
 generation_logged=false
 while (( SECONDS < deadline )); do
-  if grep -Fq 'Cannot open durable Terra cross-chunk journal' "$OUTPUT_DIR/server.log"; then
-    echo "Durable journal could not open during terrain generation" >&2
-    exit 1
-  fi
   if [[ "$terra_addons_logged" == false ]] \
       && grep -Fq 'Terra addons successfully loaded.' "$OUTPUT_DIR/server.log"; then
     phase terra_addons_loaded
@@ -881,6 +877,10 @@ while (( SECONDS < deadline )); do
       && grep -Fq '[PNX-Terra] Terra features populated chunk count=5' "$OUTPUT_DIR/server.log"; then
     phase terra_chunk_generation_observed
     generation_logged=true
+  fi
+  if grep -Fq 'Cannot open durable Terra cross-chunk journal' "$OUTPUT_DIR/server.log"; then
+    echo "Durable journal could not open during terrain generation" >&2
+    exit 1
   fi
   if grep -Fq "[PNX-Terra] Terra features populated chunk count=5" "$OUTPUT_DIR/server.log" \
       && grep -Fq "[PNX-Terra] ConfigPack ready: id=overworld" "$OUTPUT_DIR/server.log" \

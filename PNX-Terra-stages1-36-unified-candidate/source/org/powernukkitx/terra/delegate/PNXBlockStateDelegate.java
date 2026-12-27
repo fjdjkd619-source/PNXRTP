@@ -71,6 +71,14 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
             allowed.put(property.getName(), Set.copyOf(values));
         }
 
+        if ((terraId.equals("minecraft:suspicious_sand") || terraId.equals("minecraft:suspicious_gravel"))
+                && !names.contains("dusted") && allowed.getOrDefault("brushed_progress", Set.of())
+                .equals(Set.of("0", "1", "2", "3"))) {
+            for (int stage = 0; stage <= 3; stage++) {
+                String value = Integer.toString(stage);
+                BLOCK_ALIASES.mapPropertyValue(terraId, "dusted", value, "brushed_progress", value);
+            }
+        }
         if (!names.contains("axis") && names.contains("pillar_axis")
                 && allowed.getOrDefault("pillar_axis", Set.of()).containsAll(Set.of("x", "y", "z"))) {
             for (String axis : Set.of("x", "y", "z")) {
@@ -495,6 +503,15 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
                 .sorted(Comparator.comparing(value -> value.getPropertyType().getName()))
                 .forEach(value -> {
                     if (value.getPropertyType().getName().equals("big_dripleaf_head")) return;
+                    if (BlockStatePropertyBridge.isMultiface(name)
+                            && value.getPropertyType().getName().equals("multi_face_direction_bits")) {
+                        int mask = ((Number) value.getValue()).intValue();
+                        if (mask < 0 || mask > 63) throw new IllegalStateException("Invalid PNX multiface mask " + mask);
+                        for (int bit = 0; bit < BlockStatePropertyBridge.MULTIFACE_BITS.size(); bit++) {
+                            encoded.add(BlockStatePropertyBridge.MULTIFACE_BITS.get(bit) + "=" + ((mask & (1 << bit)) != 0));
+                        }
+                        return;
+                    }
                     String valueName = canonicalValue(value.getValue());
                     Map.Entry<String, String> terraProperty = BLOCK_ALIASES.toTerraProperty(
                             innerBlockState.getIdentifier(), name, value.getPropertyType().getName(), valueName);

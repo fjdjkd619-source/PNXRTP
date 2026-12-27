@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-usage(){ echo "Usage: $0 --pnx DIR --terra DIR --adapter DIR [--pnx-ref SHA]" >&2; exit 2; }
+usage(){ echo "Usage: $0 --pnx DIR --terra DIR --adapter DIR [--pnx-ref SHA] [--exact-r16-inventory JSON]" >&2; exit 2; }
 
 run_gradle_retry() {
   local workdir="$1"; shift
@@ -32,13 +32,14 @@ run_gradle_retry() {
   done
   return "$status"
 }
-PNX=""; TERRA=""; ADAPTER=""
+PNX=""; TERRA=""; ADAPTER=""; EXACT_INVENTORY=""
 PNX_REF="${PNX_EXPECTED_REF:-94366754702c88cdeea4a2f6316a6785c1099251}"
 while (($#)); do
   case "$1" in
     --pnx) PNX="${2:-}"; shift 2 ;;
     --terra) TERRA="${2:-}"; shift 2 ;;
     --adapter) ADAPTER="${2:-}"; shift 2 ;;
+    --exact-r16-inventory) EXACT_INVENTORY="${2:-}"; [[ -s "$EXACT_INVENTORY" ]] || usage; EXACT_INVENTORY="$(realpath "$EXACT_INVENTORY")"; shift 2 ;;
     --pnx-ref) PNX_REF="${2:-}"; shift 2 ;;
     *) usage ;;
   esac
@@ -196,6 +197,9 @@ ADAPTER_JAR="$ADAPTER/build/libs/PNX-Terra-1.0.0.jar"
 
 unzip -p "$PNX_BUILT_JAR" META-INF/MANIFEST.MF | grep -Fq 'Main-Class: org.powernukkitx.JarStart'
 python3 "$ROOT/validation/verify-pinned-addon-bundle.py" "$ADAPTER_JAR"
+if [[ -n "$EXACT_INVENTORY" ]]; then
+  python3 "$ROOT/validation/verify-pack-block-states.py" --inventory "$EXACT_INVENTORY" --core "$PNX_BUILT_JAR" --adapter "$ADAPTER_JAR"
+fi
 echo "STANDALONE_CORE_INTEGRATION_BUILD=PASS"
 echo "PNX_JAR=$PNX_BUILT_JAR"
 echo "TERRA_JAR=${TERRA_JARS[0]}"

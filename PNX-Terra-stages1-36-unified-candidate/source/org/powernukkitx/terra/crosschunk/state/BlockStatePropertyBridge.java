@@ -18,6 +18,16 @@ public final class BlockStatePropertyBridge {
     /** Known Terra-facing names already used by the pinned PNX adapter. */
     private static final BlockStatePropertyBridge VANILLA_DEFAULTS = createVanillaDefaults();
 
+    // PowerNukkitX BlockFace#getDUSWNEIndex and pinned mappings/blocks.json.
+    public static final List<String> MULTIFACE_BITS = List.of("down", "up", "south", "west", "north", "east");
+
+    public static boolean isMultiface(String id) {
+        return switch (id) {
+            case "minecraft:sculk_vein", "minecraft:glow_lichen", "minecraft:resin_clump" -> true;
+            default -> false;
+        };
+    }
+
     public static BlockStatePropertyBridge vanillaDefaults() {
         return VANILLA_DEFAULTS;
     }
@@ -172,18 +182,23 @@ public final class BlockStatePropertyBridge {
             }
             translated.put("big_dripleaf_head", headValue);
         }
-        if (terra.identifier().equals("minecraft:sculk_vein")
-                || terra.identifier().equals("minecraft:glow_lichen")) {
-            int faceBits = 0;
-            Map<String, Integer> faces = Map.of("down", 0, "up", 1, "south", 2, "west", 3, "north", 4, "east", 5);
+        boolean multiface = isMultiface(terra.identifier());
+        if (multiface && !terra.properties().isEmpty()
+                && !terra.properties().keySet().equals(Set.of("multi_face_direction_bits"))) {
+            int bits = 0;
             for (var entry : terra.properties().entrySet()) {
-                Integer bit = faces.get(entry.getKey());
-                if (bit == null || (!entry.getValue().equals("true") && !entry.getValue().equals("false"))) {
-                    throw new IllegalArgumentException("Invalid multi-face block property for " + terra.identifier() + ": " + entry);
+                int bit = MULTIFACE_BITS.indexOf(entry.getKey());
+                if (bit < 0 || (!entry.getValue().equals("true") && !entry.getValue().equals("false"))) {
+                    throw new IllegalArgumentException("Invalid multi-face property for " + terra.identifier() + ": " + entry);
                 }
-                if (entry.getValue().equals("true")) faceBits |= 1 << bit;
+                if (entry.getValue().equals("true")) bits |= 1 << bit;
             }
-            translated.put("multi_face_direction_bits", Integer.toString(faceBits));
+            String mask = Integer.toString(bits);
+            if (!pnxPropertyNames.contains("multi_face_direction_bits")
+                    || !pnxAllowedValues.getOrDefault("multi_face_direction_bits", Set.of()).contains(mask)) {
+                throw new IllegalArgumentException("PNX schema cannot represent multi-face mask " + mask);
+            }
+            translated.put("multi_face_direction_bits", mask);
         }
         if (terra.identifier().equals("minecraft:vine")) {
             int faceBits = 0;
@@ -209,9 +224,7 @@ public final class BlockStatePropertyBridge {
                 }
                 continue;
             }
-            if ((terra.identifier().equals("minecraft:sculk_vein")
-                    || terra.identifier().equals("minecraft:glow_lichen"))
-                    && Set.of("down", "up", "south", "west", "north", "east").contains(entry.getKey())) continue;
+            if (multiface && MULTIFACE_BITS.contains(entry.getKey())) continue;
             if (terra.identifier().equals("minecraft:vine")
                     && Set.of("south", "west", "north", "east").contains(entry.getKey())) continue;
             String hiddenDefault = hiddenProperties.get(new HiddenPropertyKey(terra.identifier(), entry.getKey()));
