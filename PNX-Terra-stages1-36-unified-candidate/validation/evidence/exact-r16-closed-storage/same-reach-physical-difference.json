@@ -1,0 +1,84 @@
+{
+  "scope": "stopped v4 semantic test; CRC/LevelDB separately required",
+  "old_frames": {
+    "3": 221,
+    "1": 99323,
+    "2": 221,
+    "4": 5
+  },
+  "new_frames": {
+    "3": 221,
+    "1": 99341,
+    "2": 221,
+    "4": 5
+  },
+  "unfinished": [
+    0,
+    0
+  ],
+  "common_completed_anchors": 221,
+  "matching_anchor_content": 198,
+  "differing_anchor_content": 23,
+  "different_placement_multisets_ignoring_ordinal": 23,
+  "different_last_per_anchor_block_maps": 23,
+  "per_anchor_cell_delta": {
+    "first_only": 85,
+    "second_only": 157,
+    "different_state": 2
+  },
+  "distinct_changed_cell_positions": 244,
+  "affected_structure_payloads": [
+    [
+      "first",
+      "com.dfsek.terra.addons.ore.ores.VanillaOre",
+      22
+    ],
+    [
+      "second",
+      "com.dfsek.terra.addons.ore.ores.VanillaOre",
+      22
+    ],
+    [
+      "second",
+      "com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure",
+      19
+    ],
+    [
+      "first",
+      "glow_berries",
+      2
+    ],
+    [
+      "second",
+      "glow_berries",
+      2
+    ],
+    [
+      "first",
+      "com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure",
+      1
+    ],
+    [
+      "first",
+      "oak_tree_procedural",
+      1
+    ],
+    [
+      "second",
+      "oak_tree_procedural",
+      1
+    ]
+  ],
+  "complete_lighting_projection_targets": 21,
+  "physical_winner_differences_by_target": {
+    "1,1": {
+      "second_only": 32
+    },
+    "1,2": {
+      "second_only": 13
+    }
+  },
+  "five_target_receipts_match": true,
+  "five_target_winners_match": true,
+  "full_repeat_match": false
+}
