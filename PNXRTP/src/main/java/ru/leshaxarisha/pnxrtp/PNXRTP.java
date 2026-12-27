@@ -7,11 +7,11 @@ import org.powernukkitx.command.Command;
 import org.powernukkitx.command.CommandSender;
 import org.powernukkitx.event.player.PlayerTeleportEvent;
 import org.powernukkitx.level.Level;
-import org.powernukkitx.level.generator.ChunkGenerationState;
 import org.powernukkitx.level.Location;
 import org.powernukkitx.level.Position;
 import org.powernukkitx.level.format.leveldb.LevelDBProvider;
 import org.powernukkitx.level.format.leveldb.LevelDBStorage;
+import org.powernukkitx.level.generator.ChunkGenerationState;
 import org.powernukkitx.level.util.LevelDBKeyUtil;
 import org.powernukkitx.plugin.PluginBase;
 
@@ -156,6 +156,11 @@ public class PNXRTP extends PluginBase {
                 send(sender, english, "§cНедостаточно прав. Требуется pnxrtp.admin.");
                 return true;
             }
+            if (hasUnsettledGeneration(sender, english)) return true;
+            if (generating) {
+                send(sender, english, "§cСначала останови генератор перед перезагрузкой конфигурации.");
+                return true;
+            }
             loadConfig();
             journal("INFO", "Configuration reloaded");
             send(sender, english, "§aКонфигурация PNXRTP перезагружена.");
@@ -271,12 +276,13 @@ public class PNXRTP extends PluginBase {
                 {"Статус:", "Status:"}, {"Автопауза", "Auto-paused"}, {"Пауза", "Paused"},
                 {"Работает", "Running"}, {"Остановлен автоматически", "Stopped automatically"}, {"Остановлен", "Stopped"},
                 {"Мир:", "World:"}, {"Радиус:", "Radius:"}, {"Скорость:", "Speed:"},
+                {"Сначала останови генератор перед перезагрузкой конфигурации.", "Stop the generator before reloading configuration."},
                 {"Подтверждено известных чанков:", "Known chunks verified:"},
                 {"Дождись завершения COMPLETE-запросов перед сменой мира, региона, радиуса или сбросом:", "Wait for COMPLETE requests before changing world, region, radius or resetting:"},
                 {"Позиция спирали:", "Spiral position:"}, {"кольцо ", "ring "}, {", сторона ", ", side "}, {", смещение ", ", offset "},
                 {"Попыток запросов:", "Request attempts:"}, {"Принято очередью:", "Accepted by queue:"},
-                {"Отклонено/не подтверждено:", "Rejected/unconfirmed:"}, {"В обработке по наблюдению:", "Observed in progress:"},
-                {"Вышли из очереди (завершение не гарантирует сохранение):", "Left the queue (completion does not guarantee saving):"},
+                {"Отклонено/не подтверждено:", "Rejected/unconfirmed:"}, {"Ожидают COMPLETE:", "Awaiting COMPLETE:"},
+                {"Подтверждено COMPLETE (не доказательство записи на диск):", "Confirmed COMPLETE (not a durable-save proof):"},
                 {"Порог автопаузы:", "Auto-pause threshold:"}, {"%, автопродолжения:", "%, auto-resume:"}, {"%, остановки:", "%, stop:"},
                 {"Регион генерации обновлён:", "Generation region updated:"}, {"Использование: /rtpgen region <circle|square> [centerX centerZ]", "Usage: /rtpgen region <circle|square> [centerX centerZ]"},
                 {"Укажи обе координаты центра: /rtpgen region <circle|square> <X> <Z>", "Provide both center coordinates: /rtpgen region <circle|square> <X> <Z>"},
@@ -1677,6 +1683,7 @@ public class PNXRTP extends PluginBase {
     }
 
     private void sendGeneratorStatus(CommandSender sender, boolean english) {
+        updateFinishedChunks();
         send(sender, english, "§e----- RTPGen -----");
         send(sender, english, "§eСтатус: " + (generating ? paused ? autoPaused ? "§6Автопауза" : "§eПауза" : "§aРаботает" : autoStopped ? "§6Остановлен автоматически" : "§cОстановлен"));
         send(sender, english, "§eМир: §f" + (generationLevel == null ? getServer().getDefaultLevel() == null ? "нет" : worldKey(getServer().getDefaultLevel()) : worldKey(generationLevel)));
@@ -1688,8 +1695,8 @@ public class PNXRTP extends PluginBase {
         send(sender, english, "§eПопыток запросов: §f" + requestAttempts);
         send(sender, english, "§eПринято очередью: §f" + acceptedRequests);
         send(sender, english, "§eОтклонено/не подтверждено: §f" + rejectedRequests);
-        send(sender, english, "§eВ обработке по наблюдению: §f" + pendingCount());
-        send(sender, english, "§eВышли из очереди (завершение не гарантирует сохранение): §f" + finishedQueueEntries);
+        send(sender, english, "§eОжидают COMPLETE: §f" + pendingCount() + "/" + pendingLimit());
+        send(sender, english, "§eПодтверждено COMPLETE (не доказательство записи на диск): §f" + finishedQueueEntries);
         send(sender, english, "§eПамять контейнера/JVM: §f" + memoryPercent() + "%");
         send(sender, english, "§eРегион: §f" + regionShape + ", центр " + (customRegionCenter ? regionCenterX + "," + regionCenterZ : "spawn"));
         long elapsed = generationStartedAt > 0 ? Math.max(1L, System.currentTimeMillis() - generationStartedAt) : 0L;
@@ -1866,6 +1873,7 @@ public class PNXRTP extends PluginBase {
             String checkpointFormat = in.readLine();
             if (!"complete-future-v1".equals(checkpointFormat)) {
                 ring = side = offset = 0;
+                requestAttempts = acceptedRequests = rejectedRequests = finishedQueueEntries = skippedExistingChunks = 0;
                 completedRegionNames.clear();
                 config.setProperty("generator.regions.completed", "");
                 getLogger().warning("PNXRTP: replaying legacy generator cursor from region origin; old queue observations did not prove COMPLETE.");

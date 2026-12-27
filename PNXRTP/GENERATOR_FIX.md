@@ -21,7 +21,8 @@ Base: `pnxrtp-1.5.1-chunkguard-fix` / `4d9dc6076c0ed280ddc5cfa45b964ee7e959d8ab`
   the failed coordinate is checkpointed for a later manual start, not marked complete.
 - Saved progress rewinds to the earliest pending coordinate. Legacy progress has no reliable
   completion evidence: it is replayed from the current region origin once on upgrade.
-  `complete-future-v1` marks the new format; the previous eleven lines stay compatible.
+  Legacy observation counters are reset too. `complete-future-v1` marks the new format;
+  the previous eleven lines stay compatible.
 - `/rtpgen stop` stops new submissions, not core work. World/region/radius changes and reset
   wait for existing requests; these commands poll completed futures even while stopped.
 
@@ -35,7 +36,7 @@ cd PNXRTP && mvn -B -ntp clean package
 ```
 
 The script compiles the real queue/cursor with `javac --release 21 -Xlint:all -Werror`,
-runs executable Java regressions, then five Python source-integration contracts.
+runs executable Java regressions, then seven Python source-integration contracts.
 Cases include exact circle/square coverage, radius 100 (120/225 targets), dependency-only
 requests, a delayed final future, hard capacity and duplicate suppression, asynchronous/
 synchronous failure, cancellation, null results, out-of-order completion and restart checkpoint.

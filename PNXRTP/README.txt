@@ -1,12 +1,12 @@
-PNXRTP 1.5.0-dev - PowerNukkitX API 3.0.6
+PNXRTP 1.5.2 - bounded COMPLETE generation
 
 1.4.2 RTP fix: uses the PNX height-map Y coordinate directly. The previous extra -1 treated the surface block as the player's feet block, rejecting otherwise safe locations.
 
 1.4.1 RTP fix: searches a filtered set of indexed chunks instead of only 40 random samples, inspects multiple candidate positions per chunk, and records useful failure diagnostics. RTP still never generates new chunks.
 
 Target platform
-- PowerNukkitX 3.0.6 API (server-local dependency and Java compiler settings remain unchanged).
-- Build with the existing Maven project and local PowerNukkitX jar at ${user.home}/storage/downloads/powernukkitx.jar.
+- Exact Nexuz runtime API from CI run 52140570974; see GENERATOR_FIX.md. Not the public 3.0.6 release jar.
+- Build with the existing Maven project and pinned PowerNukkitX jar at ${user.home}/storage/downloads/powernukkitx.jar. JDK 25 reads the core classes; the plugin targets Java 21. See GENERATOR_FIX.md for regressions and runtime acceptance.
 
 Language output
 - Russian is the default for player and command responses.
@@ -32,14 +32,14 @@ Chunk generator
 - Named regions: /rtpgen region add <name> <circle|square> <centerX> <centerZ> <radius>, /rtpgen region list, /rtpgen region use <name>, /rtpgen region remove <name>. Once a named region is selected, the generator advances to the next saved region after completing the current region. Rotation order follows the saved profile list; after one complete pass it stops. Use /rtpgen reset to clear completed-region state and start the saved sequence again.
 - /rtpgen exclude <rtp|generator> add <x1> <z1> <x2> <z2> adds a rectangular exclusion zone in block coordinates; use /rtpgen exclude <rtp|generator> clear to clear global exclusions.
 - /rtpgen status reports counters, current session completion rate, memory use, and queue observations.
-- Uses PNX isChunkGenerating observations to track in-flight requests separately for each world. Leaving the generation queue does NOT prove that LevelDB has flushed a chunk to disk.
+- Requests explicit COMPLETE futures, including saved and dependency-only coordinates. Only successful non-null futures count as COMPLETE; this does NOT prove that LevelDB has flushed a chunk to disk.
 - Memory policy defaults: slow down at 65%, auto-pause at 75%, auto-resume at 60%, stop at 85%. Thresholds are configurable in config.properties.
 - TPS-aware control reads PowerNukkitX average TPS and tick usage. It throttles generation below generator.tps.throttle-below (default 18 TPS), pauses below generator.tps.pause-below (default 14 TPS), and resumes above generator.tps.resume-above (default 18 TPS). Hysteresis prevents rapid pause/resume oscillation.
 - Daily schedule: /rtpgen schedule <HH:mm> <HH:mm> or /rtpgen schedule off. The schedule uses the server JVM's local timezone and supports windows crossing midnight.
 - Optional hourly generation request cap: generator.max-requests-per-hour; 0 disables the cap. The counter resets hourly in memory and is not persisted across restarts.
 - Progress, configuration, and RTP history are written through temporary files and replace operations.
 - Progress checkpoints are throttled by generator ticks and request count.
-- Scheduler/runtime failures are journaled and stop generation safely. Individual chunk-request exceptions restore the spiral cursor for retry.
+- Scheduler/runtime failures are journaled and stop generation safely. Request exceptions/future failures restore the spiral cursor for later retry. Radius completion and named-region rotation require a drained queue.
 - Automatic continuation after restart is optional: /rtpgen autostart on|off. It is disabled by default. When enabled, the plugin attempts to start the selected world's generator using the saved progress during plugin enable. Run /rtpgen start manually if the selected world is unavailable during startup.
 
 Administration and diagnostics
@@ -50,13 +50,13 @@ Administration and diagnostics
 - /rtpgen biome <ID|here|off> selects an exact numeric biome ID for RTP; here reads the biome at the admin's current position; -1/off allows any biome. Per-world override: world.<folder>.target-biome-id.
 - /rtpgen autostart on|off controls optional generator continuation after a server restart; it is disabled by default.
 - /rtpgen map preview renders a 21x21 text map around the active generation center (# indexed, + pending, . not indexed). /rtpgen map still exports CSV.
-- The generator now reduces its effective request rate when the observed in-flight chunk queue grows (12+ pending: cap speed at 2; 24+: cap at 1), in addition to the existing memory-based slowdown.
+- Hard max-pending limit: generator.max-pending=1 (range 1-8). The cursor does not advance at capacity. The limit bounds explicit plugin demands, not the core dependency fanout.
 - /rtpgen history displays the last ten event-log entries.
 - /rtpgen backup creates a timestamped backup of config, progress, RTP history, and events.log under the plugin data folder.
 - /rtpgen map exports the saved-chunk index and currently pending chunk observations to a CSV file in the plugin data folder. This is a CSV data export; the in-game preview is a compact text map, not a graphical map.
 - events.log records plugin lifecycle and generator events.
 - Memory reads cgroup v2/v1 when available; otherwise it falls back to JVM heap usage. The fallback is not total host/container memory.
-- The index is a startup snapshot. Newly completed queue entries are added to the in-memory index, but queue completion is not proof of durable disk save; pending entries are not serialized.
+- The index is a startup existence snapshot, not completion evidence. Successful COMPLETE futures update it. Progress rewinds to the earliest pending coordinate; legacy progress is replayed once from the current region origin. COMPLETE success is not proof of durable disk save.
 - Biome filtering uses the numeric biome ID returned by Level.getBiomeId(x,y,z); biome names are not resolved by this command. Use /rtpgen biome here while standing in the desired biome to read and select its numeric ID.
 - Exclusion zones are rectangular block-coordinate regions stored in config.properties. Global keys are rtp.exclusions and generator.exclusions; RTP supports world.<folder>.rtp-exclusions overrides.
 - Named region profiles are stored in generator.regions. The active profile is stored in generator.region.active.

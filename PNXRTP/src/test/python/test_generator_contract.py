@@ -35,6 +35,18 @@ class GeneratorContract(unittest.TestCase):
     def test_safe_pending_checkpoint(self):
         self.assertTrue("generationQueue.checkpoint(currentCursor())" in self.source, "unsafe restart cursor")
 
+    def test_legacy_cursor_replayed_on_upgrade(self):
+        self.assertTrue('if (!"complete-future-v1".equals(checkpointFormat))' in self.source,
+                        "legacy skipped coordinates would remain skipped after upgrade")
+
+    def test_pending_ownership_cannot_be_reset(self):
+        self.assertFalse("pendingChunksByWorld.clear()" in self.source, "reset forgets in-flight demands")
+        for method in ("selectGeneratorWorld", "setRadius", "handleRegionCommand", "setRegion"):
+            start = self.source.index("private void " + method + "(")
+            end = self.source.find("\n    private ", start + 1)
+            self.assertTrue("hasUnsettledGeneration(sender, english)" in self.source[start:end],
+                            method + " can invalidate an unfinished checkpoint")
+
 
 if __name__ == "__main__":
     unittest.main()
