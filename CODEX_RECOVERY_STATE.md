@@ -1,5 +1,7 @@
 # PNXRTP — предварительный пакет восстановления Codex
 
+**P0 not accepted:** ordinary physical-view fixture actually returned 30/30 load callbacks, but at 420s 0/30 lighting-and-availability ready, origin cross 0/5; all held leases returned. Without real player centers native priority is neutral, not a measured login. First synthetic-score attempt also missed 420s and logged two errors from a too-wide fixture predicate; corrected opt-in now gates Terra Overworld dimension0. Continue clean paired scoring runs; no real Bedrock/Nexuz acceptance. Original four-tile independent Hearthglass .mcpack is privately archived, not a client test or replacement of original Pastel; see deployment/HEARTHGLASS_OVERLAY.md and evidence.
+
 **Next: ordinary retained-view callback, lighting and availability gate; then audited CI/target/correctly authorized client, not deployment.** New offline strict decoder compares actual v9 native palette winner cells against WAL, not just receipt: original/graceful-restarted/post-SIGKILL 7441/7441, secondary wet 3114/3114 (296 layer1). Single changed tuff→stone with unchanged marker fails actual block test. Private147 conservative256 fresh: strict 420s FAIL 0/5; late 5/5 at 1258s from initial request with 1365 source anchors; 7441/7441 sampled winner cells match, no rich-root/natural placement claim. See both new physical/wide147 evidence JSONs.
 
 ## Latest: original spring hospice, all-root recertification and native height gate

@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Exercise ordinary pre-network PNX view/lighting prerequisites in a fresh loopback-only process.
+No account, socket client, auth change or packet send; five headless target requests are forbidden.
+Only an exact private pair on an empty test world, not a production/server launcher.
+"""
+import argparse,hashlib,json,os,re,shutil,subprocess,sys,time
+from pathlib import Path
+H=Path(__file__).resolve().parent
+def sha(f):
+ with f.open('rb') as s:return hashlib.file_digest(s,'sha256').hexdigest()
+def verify_closed_log(raw,port):
+ """Check the complete closed record, including delayed plugin-disable failures after stop."""
+ raw=re.sub(r'\x1b\[[0-9;]*m','',raw)
+ if 'Chunk generation scheduler failed for level' in raw:return 'scheduler failure contaminates ordinary diagnostic'
+ if 'Runtime smoke requesting target neighborhood' in raw:return 'headless smoke contaminated ordinary view'
+ binds=re.findall(r'Opening server on ([^\s]+)',raw)
+ if not binds or any(b!=f'127.0.0.1:{port}' for b in binds):return 'wrong or unverified listener '+repr(binds)
+ if re.search(r'ORDINARY_VIEW_(?:FAILED|RELEASE_FAILED)\b',raw):return 'fixture or lease release failed'
+ starts=re.findall(r'ORDINARY_VIEW_START [^\r\n]+',raw)
+ if len(starts)!=1:return 'missing or repeated ordinary view start'
+ expected={'owners':'2','physicalUnion':'462','visibleUnion':'30','physicalRadius':'10','testedViewDistance':'2','noRealPlayers':'true','noForcedComplete':'true'}
+ startFields=dict(re.findall(r'(\w+)=([^\s]+)',starts[0]))
+ if any(startFields.get(k)!=v for k,v in expected.items()):return 'incorrect ordinary test profile'
+ endings=re.findall(r'ORDINARY_VIEW_(PASS|TIMEOUT) ([^\r\n]+)',raw)
+ if len(endings)!=1:return 'missing or repeated ordinary view verdict'
+ kind,line=endings[0]
+ if not re.search(r'(?:^|\s)actualNetworkPackets=0(?:\s|$)',line) or not re.search(r'(?:^|\s)returnedLeases=true(?:\s|$)',line):return 'failed lease/accounting controls'
+ tm=re.search(r'(?:^|\s)elapsed=(\d+)(?:\s|$)',line)
+ if not tm:return 'missing elapsed time'
+ if kind=='TIMEOUT':return 'ORDINARY_VIEW_TIMEOUT'
+ if int(tm[1])>420:return 'ready only after 420s; strict ordinary gate failed'
+ m=re.search(r'getChunkAsyncCallbacks=(\d+) visible=(\d+) ready=(\d+) readyOriginCross=(\d+)/5',line)
+ if not m or not(int(m[1])==int(m[2])==int(m[3])==30 and int(m[4])==5):return 'invalid complete state or callback census'
+ return 'ORDINARY_VIEW_PASS'
+def main():
+ ap=argparse.ArgumentParser(description=__doc__)
+ for name in ('core','adapter','pack','out'):ap.add_argument('--'+name,required=True,type=Path)
+ ap.add_argument('--port',required=True,type=int);ap.add_argument('--test-only-heap-admission',action='store_true')
+ ap.add_argument("--diagnostic-native-priority-centers",action="store_true",help="exact fixture-only Core; pass two read-only ViewSource score centers, not player objects or packets")
+ a=ap.parse_args();a.core=a.core.resolve();a.adapter=a.adapter.resolve();a.pack=a.pack.resolve();d=a.out.resolve();d.mkdir(exist_ok=False,parents=True)
+ if not 1024<=a.port<=65534:raise ValueError('bad loopback port')
+ wanted_core='bac43bbc213f25670d1a7013df73c946791d3f4ca450e7e6611bec1c73d7216a' if a.diagnostic_native_priority_centers else '85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496'
+ if sha(a.core)!=wanted_core or sha(a.adapter)!='fd9b5ecacf97a376e776ce0fb199d5c35fb40c9bb98c379201186919fc72c7bf':raise ValueError('unsupported engine/adapter fingerprints')
+ if any(os.environ.get(k,'') for k in ('JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS')):raise ValueError('refuse inherited JVM flags for this witness')
+ subprocess.run([sys.executable,H/'validate-exact-r16-input.py',a.pack,'--adapter',a.adapter],check=True)
+ subprocess.run([sys.executable,H/'verify-pinned-addon-bundle.py',a.adapter],check=True)
+ w=d/'world-fixture';w.mkdir();(w/'.pnxterra-ordinary-view-fixture').write_text('private-ordinary-view-v1\n'+str(w.resolve())+'\n')
+ plugin=w/'plugins';plugin.mkdir();shutil.copyfile(a.adapter,plugin/'PNX-Terra-1.0.0.jar');shutil.copytree(a.pack,plugin/'PNX-Terra/packs/OVERWORLD')
+ subprocess.run(['bash',H.parent/'deployment/configure-terra-world.sh','--server-root',w,'--world','world','--seed','20261227'],check=True)
+ (w/'server.properties').write_text(f'server-ip=127.0.0.1\nserver-port={a.port}\nserver-portv6={a.port+1}\nmotd=PNXRTP isolated local functional fixture\nmax-players=2\nwhite-list=true\nlevel-name=world\nview-distance=6\n')
+ (w/'pnx.yml').write_text(f'settings:\n  ip: 127.0.0.1\n  port: {a.port}\n  maxPlayers: 2\n  allowList: true\n  defaultLevelName: world\n  language: eng\nplayer-settings:\n  spawnRadius: 2\ngameplay-settings:\n  viewDistance: 6\n  spawnProtection: 0\nlevel-settings:\n  levelThread: false\nchunk-settings:\n  tickRadius: 4\n')
+ cl=d/'probe-classes';cl.mkdir()
+ subprocess.run(['javac','-proc:none','-d',cl,'-cp',a.core,H/'OrdinaryRetainedViewProbe.java'],check=True)
+ (cl/'plugin.yml').write_text('name: OrdinaryRetainedViewProbe\nversion: "1.0.0"\nmain: org.powernukkitx.terra.validation.OrdinaryRetainedViewProbe\napi: 3.0.0\nload: POSTWORLD\ndepend: [PNX-Terra]\n')
+ subprocess.run(['jar','cf',plugin/'OrdinaryRetainedViewProbe.jar','-C',cl,'.'],check=True)
+ args=['java','-Xms512m','-Xmx2560m','-XX:+UseG1GC','-XX:ActiveProcessorCount=3','-Djava.awt.headless=true','-Dpnxterra.testOnly.exactR16WriteReach=true']
+ if a.diagnostic_native_priority_centers:args+=['-Dpnxterra.testOnly.ordinaryViewPriority=true']
+ if a.test_only_heap_admission:args+=['-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true']
+ args+=['-jar',str(a.core)]
+ start=time.monotonic();log=d/'server.log';seen=[];status='server exited without verdict';explicit=False;pos=0;peak=0;last=0;stop='none'
+ with log.open('wb') as f:
+  proc=subprocess.Popen(args,stdin=subprocess.PIPE,stdout=f,stderr=subprocess.STDOUT,cwd=w)
+  try:
+   with log.open('rb') as live:
+    while proc.poll() is None and time.monotonic()-start<550:
+     time.sleep(1)
+     try:
+      lines=Path(f'/proc/{proc.pid}/status').read_text();peak=max(peak,int(re.search(r'^VmHWM:\s+(\d+)',lines,re.M).group(1)))
+     except (FileNotFoundError,AttributeError):pass
+     while True:
+      at=live.tell();line=live.readline()
+      if not line.endswith(b'\n'):live.seek(at);break
+      t=line.decode(errors='replace');t=re.sub(r'\x1b\[[0-9;]*m','',t)
+      if 'Runtime smoke requesting target neighborhood' in t:raise AssertionError('headless smoke contaminated ordinary view test')
+      for token in ('ORDINARY_VIEW_START ','ORDINARY_VIEW_PROGRESS ','ORDINARY_VIEW_PASS ','ORDINARY_VIEW_TIMEOUT ','ORDINARY_VIEW_FAILED ','ORDINARY_VIEW_RELEASE_FAILED'):
+       if token in t:
+        row=token+t.split(token,1)[1].strip();seen.append(row)
+        if token not in ('ORDINARY_VIEW_START ','ORDINARY_VIEW_PROGRESS '):status=token.strip();explicit=True
+     if explicit:break
+   if proc.poll() is None and not explicit:status='wall watchdog before view verdict'
+  finally:
+   if proc.poll() is None:
+    try:proc.stdin.write(b'stop\n');proc.stdin.flush();stop='console stop';proc.wait(timeout=45)
+    except (BrokenPipeError,subprocess.TimeoutExpired):
+     proc.terminate();stop='fixture SIGTERM after stop timeout'
+     try:proc.wait(timeout=15)
+     except subprocess.TimeoutExpired:proc.kill();stop='fixture SIGKILL after stop/TERM timeout';proc.wait()
+ raw=log.read_text(errors='replace');closedVerdict=verify_closed_log(raw,a.port)
+ if explicit or closedVerdict not in ('missing or repeated ordinary view verdict','missing or repeated ordinary view start'):status=closedVerdict
+ reach={int(v) for v in re.findall(r'ConfigPack ready: id=overworld generationStages=13 dependencyReach=(\d+)',raw)}
+ if reach!={80}:status='wrong experimental physical-source radius '+str(reach)
+ if raw.count('TEST-ONLY NORMAL VIEW PRIORITY two synthetic scoring centers')!=int(a.diagnostic_native_priority_centers):status='synthetic view-priority source activation mismatch'
+ samples=[l for l in seen if l.startswith('ORDINARY_VIEW_PROGRESS ')]
+ out={'scope':'real Level physical view hooks and normal async/lighting methods; no actual Bedrock sessions, network packets, client auth, client visuals or Player.isInitialSpawnReady result','verdict':status,'worldSeed':20261227,'startedFresh':True,'headlessTargetsTriggered':'Runtime smoke requesting target neighborhood' in raw,'closedLogVerdict':closedVerdict,'targetVerified':False,'prioritySource':'two synthetic native ViewSource scoring inputs; not Player/session' if a.diagnostic_native_priority_centers else 'no player ViewSource; neutral FIFO among equal scores','allowHeapOnlyDiagnostic':a.test_only_heap_admission,'sourceReach':sorted(reach),'childExit':proc.returncode,'stop':stop,'processVmHWMKiB':peak,'elapsedSeconds':round(time.monotonic()-start,1),'start':[l for l in seen if l.startswith('ORDINARY_VIEW_START ')],'firstAndLastProgress':samples[:1]+samples[-1:],'terminal':[l for l in seen if not l.startswith(('ORDINARY_VIEW_START ','ORDINARY_VIEW_PROGRESS '))],'coreSHA256':sha(a.core),'adapterSHA256':sha(a.adapter),'probeSHA256':sha(plugin/'OrdinaryRetainedViewProbe.jar')}
+ (d/'ordinary-view.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out,indent=2));sys.exit(0 if status=='ORDINARY_VIEW_PASS' and proc.returncode==0 and stop=='console stop' else 1)
+if __name__=='__main__':main()

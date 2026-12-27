@@ -1,0 +1,92 @@
+{
+  "scope": "Pre-network only. No Player objects, login, score, packets or client. Calls actual native Level retained views/release, getChunkAsync, lighting/availability. Two nearby centers with vd2, physical padding10,462 physical / 30 visible. Frozen old scorer hit unrelated dimension errors; do not report clean. Clean corrected score-only trial pending.",
+  "runs": {
+    "nullPlayerViewSources": {
+      "scope": "real Level physical view hooks and normal async/lighting methods; no actual Bedrock sessions, network packets, client auth, client visuals or Player.isInitialSpawnReady result",
+      "rawFrozenVerdict": "ORDINARY_VIEW_TIMEOUT",
+      "strictFullLogVerdict": "ORDINARY_VIEW_TIMEOUT",
+      "closedLogSHA256": "4e6f4a7d2d6f6b201b0454ed1d4b49621160692344d1cb1aa261ebf67e199a35",
+      "childExit": 0,
+      "cleanConsoleStop": true,
+      "vmHwmKiB": 1771532,
+      "initial": [
+        "ORDINARY_VIEW_START owners=2 physicalUnion=462 visibleUnion=30 physicalRadius=10 testedViewDistance=2 configuredSpawnThreshold=56 noRealPlayers=true noForcedComplete=true"
+      ],
+      "terminal": [
+        "ORDINARY_VIEW_TIMEOUT elapsed=420 getChunkAsyncCallbacks=30 visible=30 ready=0 readyOriginCross=0/5 states={NEEDS_POPULATION:light=false:available=false=30} returnedLeases=true actualNetworkPackets=0"
+      ],
+      "uniqueCompletedSourceCoordinatesAtServerStop": 365,
+      "observedCentralClosureByServerStop": {
+        "5-source": 121,
+        "6-source-plus-light": 169
+      },
+      "loggedDurableTargetSaves": 0,
+      "loggedProjectionReady": 0,
+      "capturedSchedulerFailures": 0,
+      "actualClients": 0
+    },
+    "firstScoringAttemptWrongOtherDimensions": {
+      "scope": "real Level physical view hooks and normal async/lighting methods; no actual Bedrock sessions, network packets, client auth, client visuals or Player.isInitialSpawnReady result",
+      "rawFrozenVerdict": "ORDINARY_VIEW_TIMEOUT",
+      "strictFullLogVerdict": "scheduler failure contaminates ordinary diagnostic",
+      "closedLogSHA256": "21f88934faeabb5113593038b3485133d736092d205564ded80d070adaa4bb9a",
+      "childExit": 0,
+      "cleanConsoleStop": true,
+      "vmHwmKiB": 1709964,
+      "initial": [
+        "ORDINARY_VIEW_START owners=2 physicalUnion=462 visibleUnion=30 physicalRadius=10 testedViewDistance=2 configuredSpawnThreshold=56 noRealPlayers=true noForcedComplete=true"
+      ],
+      "terminal": [
+        "ORDINARY_VIEW_TIMEOUT elapsed=420 getChunkAsyncCallbacks=30 visible=30 ready=0 readyOriginCross=0/5 states={NEEDS_LIGHTING:light=false:available=false=5, POPULATING:light=false:available=false=25} returnedLeases=true actualNetworkPackets=0"
+      ],
+      "uniqueCompletedSourceCoordinatesAtServerStop": 470,
+      "observedCentralClosureByServerStop": {
+        "5-source": 121,
+        "6-source-plus-light": 165
+      },
+      "loggedDurableTargetSaves": 3,
+      "loggedProjectionReady": 60,
+      "capturedSchedulerFailures": 2,
+      "actualClients": 0
+    }
+  },
+  "cleanedOptInFixture": {
+    "originalJar": "85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496",
+    "fixtureJar": "bac43bbc213f25670d1a7013df73c946791d3f4ca450e7e6611bec1c73d7216a",
+    "totalEntries": 44295,
+    "onlyDifferentMembers": {
+      "org/powernukkitx/level/generator/ChunkGenerationManager$Candidate.class": [
+        "761ad861e026ac455166bd1cc5e9a4d71c2781c0eb494d3bf8d00f3646d67dc4",
+        "c92861584225699606360864395fbc4dde6f220fb5c5a3cfb21c0ac482a8dc10"
+      ],
+      "org/powernukkitx/level/generator/ChunkGenerationManager$GenerationDemand.class": [
+        "41d1f1ba8b0e478dc4d95d329730f1d0c713c2f3d1569a6d25d594796288a251",
+        "a39024f5c27b57527fd1b9c876262a251fd160fa4017b917c1e54d9ab63c0ad4"
+      ],
+      "org/powernukkitx/level/generator/ChunkGenerationManager$GenerationRequest.class": [
+        "79d689dd4d00507a97047fc387073d96fba3834e0cdae5f897ada2d8df98a9e9",
+        "0cd9509295157749e8a1c8c9aba692202be0771de319ef103c513f46fc78ae8f"
+      ],
+      "org/powernukkitx/level/generator/ChunkGenerationManager$SpatialKey.class": [
+        "84c91d87645e29f2f62efeb940fd82691ae955cbcd9e40974b293698df1ebe13",
+        "c42958d35b16cbf578382c8dbf4745ad947adb91bee38e25b1df0cf50c608d25"
+      ],
+      "org/powernukkitx/level/generator/ChunkGenerationManager$ViewSource.class": [
+        "dbe4070b1fcd094b355ef73e2635c27d95f476ce0b960ed601e01d73a0891843",
+        "e31e07d0c63aba5251a3f670015e74aff9fa1fead633c5c3f3ff58c6420fdda0"
+      ],
+      "org/powernukkitx/level/generator/ChunkGenerationManager.class": [
+        "2ac3c346e56b1487af5e769760acd96d99db8b1350c21c6228344423187491f1",
+        "3a079eae8651a94a58ab617bbb17fbe1936318487469a2319ff37072e5354f7d"
+      ]
+    },
+    "innerDisassembliesEqualIgnoringSourceLineTables": {
+      "org/powernukkitx/level/generator/ChunkGenerationManager$Candidate.class": true,
+      "org/powernukkitx/level/generator/ChunkGenerationManager$GenerationDemand.class": true,
+      "org/powernukkitx/level/generator/ChunkGenerationManager$GenerationRequest.class": true,
+      "org/powernukkitx/level/generator/ChunkGenerationManager$SpatialKey.class": true,
+      "org/powernukkitx/level/generator/ChunkGenerationManager$ViewSource.class": true
+    }
+  },
+  "policy": "Production Core unchanged. The optional scorer may only operate in the marked loopback Terra Overworld, other dimensions use unchanged native scoring. No smoke headless target requests. No real player/spawn-acceptance claim. Timing is functional local diagnostic not Nexuz."
+}

@@ -1,5 +1,7 @@
 # PNXRTP / Fantasy R16 – проверяемая матрица текущей приёмки
 
+Actual native retained view/lighting functional subgate still FAIL in neutral fixture (30 callbacks, 0/30 ready/0 of 5 at 420s). Packet/client remains NOT TESTED. Separate original Pastel-compatible overlay: four 32² art paths checked vs Mojang official atlas, archive+preview private; client visuals/priority/performance NOT VERIFIED.
+
 P0 persistence functional subcase: 7441/7441 actual dry winner cells before/after graceful restart and after disposable SIGKILL recovery; 3114/3114 secondary wet, 296 layer1. Rich147 conservative256 late-only 5/5, strict420 FAIL. Not proof for later physics/user edits/BE payloads, content quality or whole-world recovery. Fully accepted architecture and biome counts unchanged.
 
 **Оригинальная купальня и высота мира.** Новый приватный кандидат устраняет последний измеренный архитектурный дубль на двух seed: 155 различных форм из 155 кандидатов, но не 155 готовых зданий. Явно вырезаны оба блока свободной высоты на 715 клетках маршрута; 7 контрольных точек доступны на намеренно сплошном каменном фоне. [Что проверялось](PNX-Terra-stages1-36-unified-candidate/validation/evidence/exact-r16-geometry/original-spring-hospice-and-full-panel.json). Отдельно воспроизведена потеря верхнего слоя во всех трёх измерениях; исправление подтверждено на синтетической положительной плотности, не применено к сохранённым мирам. [Контракт границ](PNX-Terra-stages1-36-unified-candidate/validation/evidence/exact-r16-geometry/optional-native-terra-height-contract.json).
