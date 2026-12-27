@@ -1,0 +1,8 @@
+name: Probe
+main: probe.Probe
+version: "1"
+api: ["3.0.0"]
+commands:
+  pgen: {description: p}
+  pmap: {description: p}
+  pbiomes: {description: p}
