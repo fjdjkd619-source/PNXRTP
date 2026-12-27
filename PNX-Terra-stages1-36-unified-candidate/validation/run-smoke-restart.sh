@@ -11,6 +11,8 @@ source_run=$(realpath "${1:?stopped smoke evidence directory}")
 out=$(realpath -m "${2:?new output directory}")
 mode=${3:-restart}
 case "$mode" in restart|crash|missing-ack) ;; *) echo "Unknown restart mode" >&2; exit 2 ;; esac
+active_processors="${PNX_TERRA_ACTIVE_PROCESSORS:-2}"
+[[ "$active_processors" =~ ^[1-9][0-9]?$ ]] || { echo "Invalid PNX_TERRA_ACTIVE_PROCESSORS" >&2; exit 2; }
 pid_before=$(cat "$source_run/server.pid")
 [[ $pid_before =~ ^[0-9]+$ && ! -d /proc/$pid_before ]] || { echo "Source process may still be active"; exit 2; }
 src=$(realpath "$(cat "$source_run/runtime-workdir.txt")")
@@ -70,7 +72,7 @@ pwd >runtime-workdir.txt
 mkfifo console.in
 exec 3<>console.in
 start=$SECONDS
-java -Xms512m -Xmx2560m -XX:+UseG1GC -XX:ActiveProcessorCount=2 -Djava.awt.headless=true \
+java -Xms512m -Xmx2560m -XX:+UseG1GC "-XX:ActiveProcessorCount=$active_processors" -Djava.awt.headless=true \
   -Dpnx.terra.smoke.target-chunk-x="${TARGET_X:-0}" -Dpnx.terra.smoke.target-chunk-z="${TARGET_Z:-0}" \
   "-Xlog:gc*,safepoint:file=gc.log:uptime,level,tags:filecount=2,filesize=8m" \
   -jar "$core" <console.in 3>&- >server.log 2>&1 &
@@ -121,7 +123,7 @@ mapfile -t reaches < <(sed -n 's/.*ConfigPack ready: id=overworld generationStag
 [[ ${#world_keys[@]} == 1 && ${#reaches[@]} == 1 ]] || { echo "Missing or ambiguous restart world key or dependency reach" >&2; exit 1; }
 # iq80 can write even during recovery for a nominal read. VerifySmokePersistence
 # opens one disposable copy at a time; keep temp space on the checked filesystem.
-java -Xmx2560m -XX:ActiveProcessorCount=2 "-Djava.io.tmpdir=$out/offline-verify" \
+java -Xmx2560m "-XX:ActiveProcessorCount=$active_processors" "-Djava.io.tmpdir=$out/offline-verify" \
   -Dpnx.verify.legacyWithoutProjection=false -cp "$out/offline-verify:$verify_cp" \
   org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence \
   "$wal" "${world_keys[0]}" "${TARGET_X:-0}" "${TARGET_Z:-0}" "${reaches[0]}" \

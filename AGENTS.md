@@ -22,8 +22,8 @@ The four recovery/execution/instruction documents remain independent.
 
 ## PNXRTP standalone integration
 
-The target is a private Nexuz Pterodactyl container on a Ryzen 7 5700X, CPU quota 200%,
-4096 MiB total memory, 15 GB total disk, two players. Use the operator's Java via
+The target is a private Nexuz Pterodactyl container on a Ryzen 7 5700X, CPU quota 300% (three cores worth of CPU time, not reserved cores),
+6144 MB total memory, 25 GB total disk, two players. Use the operator's Java via
 `start.sh`. Check its version. The pinned standalone server requires Java 25 at
 runtime. Keep Java 21 sources and build Terra with JDK 21. Check the actual Gradle
 toolchain of each checkout. Never assume root access or dedicated cores.
@@ -36,7 +36,7 @@ toolchain of each checkout. Never assume root access or dedicated cores.
   pools, queues, caches, indices or services. Prove equivalent durability and
   replay before replacing a transaction mechanism. Keep prior worlds and logs.
 - Start with one compute worker, view 6, tick radius 4, G1, 512–2560 MiB heap,
-  two visible processors and 2–3 GB free disk reserve. These are trial settings.
+  up to three visible processors and 2–3 GB initial free disk reserve. These are trial settings.
   Verify effective cgroup limits and usage, including native memory and page cache.
   Account for Java, logs, backups and temporary files in the server disk quota.
 - Separate static, contract, build, component, headless runtime, constrained

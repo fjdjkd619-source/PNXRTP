@@ -13,9 +13,9 @@
 | Параметр | Обязательное ограничение |
 |---|---|
 | Хостинг | Nexuz.ru, контейнер Pterodactyl |
-| CPU | AMD Ryzen 7 5700X; CPU quota 200%, без предположения о выделенных ядрах |
-| Память | 4096 МБ; измерять фактический cgroup limit, heap, native/direct memory, stacks и page cache |
-| Диск | Всего 15 ГБ, включая Java, мир, WAL, индексы, логи, backups и temporaries |
+| CPU | AMD Ryzen 7 5700X; CPU quota 300% (эквивалент трёх ядер), без предположения о выделенных ядрах |
+| Память | 6144 МБ; измерять фактический cgroup limit, heap, native/direct memory, stacks и page cache |
+| Диск | Всего 25 ГБ, включая Java, мир, WAL, индексы, логи, backups и temporaries |
 | Игроки | Два игрока, включая одновременное исследование |
 | Запуск | Собственная Java оператора, через `start.sh`; проверять реальную версию |
 | Toolchain | Java 21 source contract/Terra; текущий standalone Core artifact требует Java 25 runtime; точные toolchain каждого компонента проверяются отдельно |
@@ -197,7 +197,7 @@ Compatibility APIs `events()`, `checkpointSnapshot()`, `JournalCheckpoint.read()
 | World key | ≤256 UTF-8 bytes; строгий UTF-8; aggregate anchor/applied identity bytes ≤32 MiB |
 | WAL frame | Payload bounded 64 MiB |
 | Shards | 4096 partitions; ≤4096 entries и ≤80 MiB shard; текущий root ≤320 MiB |
-| Scratch spool | Source guards 5 000 000 events, 16 GiB spool, 64 MiB event; это не разрешение занять 16 GiB на сервере 15 ГБ |
+| Scratch spool | Source guards 5 000 000 events, 16 GiB spool, 64 MiB event; это не разрешение занять 16 GiB на сервере 25 ГБ |
 | External sort | ≤16 384 records и ≤64 MiB estimated encoded bytes на run, merge fan-in 2; ограничивать одновременно records и bytes |
 | Checkpoint | Source guards 5 000 000 events и encoded payload 256 MiB; считать обе temporaries и старый destination |
 
@@ -215,7 +215,7 @@ projectedCommitted = Jc + activeCommittedReservations + requestedCommittedBytes
 admit only if projectedCommitted <= Jmax
 ```
 
-Старое `F−R−S` без `Jc` было incremental/free-space выражением, не стабильной total quota. Отдельно проверить physical free space для active transient/maintenance reservations и текущей записи, не расходуя `R`. `S` не committed класс и не должен учитываться дважды. При номинальных 15 GB 20% ceiling ≤3 GB; это верхняя policy оценка, фактический admission может быть ниже и GB/GiB требуют согласованных единиц.
+Старое `F−R−S` без `Jc` было incremental/free-space выражением, не стабильной total quota. Отдельно проверить physical free space для active transient/maintenance reservations и текущей записи, не расходуя `R`. `S` не committed класс и не должен учитываться дважды. При номинальных 25 GB 20% ceiling ≤5 GB (в старом профиле 15 GB было ≤3 GB); это верхняя policy оценка, фактический admission может быть ниже и GB/GiB требуют согласованных единиц.
 
 `R` и `S` — независимые части baseline, их нельзя снижать ради прохождения тестов или особенностей Cloud. Целевую фактическую FileStore quota и свободное место нужно измерить на Pterodactyl mount: при capacity 15,000,000,000 bytes `R=3,000,000,000 bytes`, плюс `S=1,610,612,736 bytes` (≈4.61 GB суммарной защищённой области); при 15 GiB это 4.5 GiB. Это не означает, что сервер гарантированно имеет столько свободного пространства: admission также учитывает уже занятый объём и journals.
 
@@ -260,7 +260,7 @@ Weighted reservation получается **до** allocate/decode/serialize: у
 | Data | Full states и оба слоя, BE/NBT/sign/spawner/container/nonempty loot/entity UUID сохраняются; корректны rollback/factory/save/cancel/replay/activation/client publication |
 | Durability | LevelDB + WAL согласованы при save/restart, torn tail/complete corruption, checkpoint/compaction/shard failure; fresh-process idempotency, no lost committed facts, no duplicates |
 | Capacity/faults | Count/byte/fan-out limits, every owned-temp publication/force/rename/delete boundary, ENOSPC/permission/quota/cgroup отказ, multi-world physical budget и bounded heap/rebuild с histories больше heap |
-| Performance/stability | CPU200%/4096МБ/15ГБ, два игрока, play/exploration metrics, 5 targets/420s, 60min load, 6–24h soak, стабильный save/recovery и actionable backpressure; измерить стоимость dependency fan-out ±256, repeated enqueue, peak queue, barrier memory и target-finalization latency |
+| Performance/stability | CPU300%/6144МБ/25ГБ, два игрока, play/exploration metrics, 5 targets/420s, 60min load, 6–24h soak, стабильный save/recovery и actionable backpressure; измерить стоимость dependency fan-out ±256, repeated enqueue, peak queue, barrier memory и target-finalization latency |
 | Human Bedrock | Человек проверил appearance/interaction, terrain/biome/structures/BE/loot/entities/water/physics/lighting, chunk edges, save/reload и отсутствие corruption; headless server не заменяет client gameplay |
 
 Полный test/fault план находится в [GENERATOR_VALIDATION.md](GENERATOR_VALIDATION.md); actual successes/failures — в [GENERATOR_TEST_EVIDENCE.md](GENERATOR_TEST_EVIDENCE.md). Исторические R15 правила «75% перед сборкой», первая compile/package `-x test` и старые branch restrictions отражают прошлые задачи; они не отменяют текущий отдельный build/test/runtime gates и не разрешают менять ветку вне текущего задания. No-tests Gradle packaging может закрыть только compilation/package.
