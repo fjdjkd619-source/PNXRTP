@@ -1,0 +1,22 @@
+diff --git a/common/addons/terrascript-function-check-noise-3d/src/main/java/com/dfsek/terra/addon/terrascript/check/CheckFunction.java b/common/addons/terrascript-function-check-noise-3d/src/main/java/com/dfsek/terra/addon/terrascript/check/CheckFunction.java
+index 64d24b3..e42795c 100644
+--- a/common/addons/terrascript-function-check-noise-3d/src/main/java/com/dfsek/terra/addon/terrascript/check/CheckFunction.java
++++ b/common/addons/terrascript-function-check-noise-3d/src/main/java/com/dfsek/terra/addon/terrascript/check/CheckFunction.java
+@@ -44,7 +44,7 @@ public class CheckFunction implements Function<String> {
+         Vector2 xz = Vector2.of(x.apply(implementationArguments, scope).doubleValue(),
+             z.apply(implementationArguments, scope).doubleValue());
+ 
+-        RotationUtil.rotateVector(xz, arguments.getRotation());
++        xz = RotationUtil.rotateVector(xz, arguments.getRotation());
+ 
+         Vector3 location = arguments.getOrigin().toVector3Mutable().add(
+             Vector3.of((int) Math.round(xz.getX()), y.apply(implementationArguments, scope).doubleValue(),
+@@ -65,7 +65,7 @@ public class CheckFunction implements Function<String> {
+ 
+     private String apply(Vector3 vector, WritableWorld world) {
+         int y = vector.getBlockY();
+-        if(y >= world.getMaxHeight() || y < 0) return "AIR";
++        if(y >= world.getMaxHeight() || y < world.getMinHeight()) return "AIR";
+         SamplerProvider cache = ((NoiseChunkGenerator3D) world.getGenerator()).samplerProvider();
+         double comp = sample(vector.getX(), vector.getY(), vector.getZ(), cache, world);
+ 

@@ -1,0 +1,58 @@
+{
+  "mode": "isolated optional dependency patch; outside existing pack/addon certificate; no production enablement",
+  "core": "85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496",
+  "adapter": "96e271c41e6d56481c898c7763d33900906fcc00d8e585b1db631862d4bf64df",
+  "runs": {
+    "original": {
+      "addonSha256": "bec6f469f02fb243b525d62b4e93155d7c041305c5d3864ea3d5b17ab118718e",
+      "controls": [
+        {
+          "seed": 20261227,
+          "asymmetric": [
+            "ASYMMETRIC mode=original origin=-96,67,-85 normalLand=false rotated90Land=true",
+            "ASYMMETRIC mode=original origin=-96,67,-52 normalLand=true rotated90Land=false"
+          ],
+          "result": "CHECK_NOISE_CONTROLS=PASS mode=original seed=20261227 asymmetricSites=2 rotationsPerSite=4 negativeLand=3 rejectedVerticalLimits=2 conservativeReach=256"
+        },
+        {
+          "seed": 20261228,
+          "asymmetric": [
+            "ASYMMETRIC mode=original origin=-96,61,-96 normalLand=true rotated90Land=false",
+            "ASYMMETRIC mode=original origin=-96,67,-74 normalLand=false rotated90Land=true"
+          ],
+          "result": "CHECK_NOISE_CONTROLS=PASS mode=original seed=20261228 asymmetricSites=2 rotationsPerSite=4 negativeLand=3 rejectedVerticalLimits=2 conservativeReach=256"
+        }
+      ]
+    },
+    "corrected": {
+      "addonSha256": "475bee5557178c134fcbd61cb6cc9c2f9f88156ed3cebc2ced84d18a2f9ac779",
+      "controls": [
+        {
+          "seed": 20261227,
+          "asymmetric": [
+            "ASYMMETRIC mode=corrected origin=-96,67,-85 normalLand=false rotated90Land=true",
+            "ASYMMETRIC mode=corrected origin=-96,67,-52 normalLand=true rotated90Land=false"
+          ],
+          "result": "CHECK_NOISE_CONTROLS=PASS mode=corrected seed=20261227 asymmetricSites=2 rotationsPerSite=4 negativeLand=3 rejectedVerticalLimits=2 conservativeReach=256"
+        },
+        {
+          "seed": 20261228,
+          "asymmetric": [
+            "ASYMMETRIC mode=corrected origin=-96,61,-96 normalLand=true rotated90Land=false",
+            "ASYMMETRIC mode=corrected origin=-96,67,-74 normalLand=false rotated90Land=true"
+          ],
+          "result": "CHECK_NOISE_CONTROLS=PASS mode=corrected seed=20261228 asymmetricSites=2 rotationsPerSite=4 negativeLand=3 rejectedVerticalLimits=2 conservativeReach=256"
+        }
+      ]
+    }
+  },
+  "sourcePin": "016961c19",
+  "sourceBlobBefore": "64d24b3d84fed21299b38e1788293d4dba585a7d",
+  "build": "Gradle 8.12 + Temurin 21, :common:addons:terrascript-function-check-noise-3d:shadowJar, 10 executed tasks, 18s; offline disposable checkout.",
+  "scopeNotes": [
+    "Only the optional patch file and original red/green harness are in Git. Neither the default patch chain nor a live addon folder was changed. Do not copy this jar over a running server.",
+    "The independently queried sampler coordinates use floorDiv at negative X/Z, the exact quarter turns (z,-x),(-x,-z),(-z,x), and signed world minimum. Corrected compiled TerraScript results match both asymmetric signs on all four rotations and valid subsurface samples y=-64,-33,-1. Out of bounds -65 and 320 correctly return AIR in a fixture with domain [-64,320).",
+    "Actual PNX adapters may expose an inclusive top vs Terra API exclusive maximum. This change keeps the original upper comparison intentionally; verify physical top of actual dimension separately. A sampler support query is not a loaded-world terrain, water, slope or collision guarantee.",
+    "Actual current release/certificates fingerprint the old addon. Replacement changes corpus and must have new version/clean install, fallback256 unless freshly verified for exact complete set. Claimed no client or target hosting test."
+  ]
+}

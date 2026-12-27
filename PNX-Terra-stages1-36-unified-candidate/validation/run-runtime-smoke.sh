@@ -25,6 +25,7 @@ SMOKE_SEED=""
 SMOKE_PORT="${PNX_TERRA_SMOKE_PORT:-19132}"
 VALIDATE_CONFIG_ONLY=false
 EXACT_R16=false
+R16_INPUT_PROFILE=legacy
 STABLE_TERRAIN=false
 WET_TERRAIN=false
 OBSERVE_AFTER_DEADLINE=0
@@ -37,7 +38,8 @@ while (($#)); do
     --output) OUTPUT_DIR="${2:-}"; shift 2 ;;
     --seed) SMOKE_SEED="${2:-}"; shift 2 ;;
     --validate-config-only) VALIDATE_CONFIG_ONLY=true; shift ;;
-    --exact-r16) EXACT_R16=true; shift ;;
+    --exact-r16) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE=phone-exact-v2; shift ;;
+    --diagnostic-private-wide-147) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE=private-wide-147; shift ;;
     --diagnostic-stable-terrain) STABLE_TERRAIN=true; shift ;;
     --diagnostic-wet-terrain) WET_TERRAIN=true; shift ;;
     --observe-after-deadline) OBSERVE_AFTER_DEADLINE="${2:-}"; shift 2 ;;
@@ -85,12 +87,16 @@ all_script_files=$(find "$CONFIG_PACK" -type f -name '*.tesf' | wc -l | tr -d ' 
 if [[ "$EXACT_R16" == true ]]; then
   addon_args=()
   if [[ "$VALIDATE_CONFIG_ONLY" != true ]]; then addon_args=(--adapter "$ADAPTER_JAR"); fi
+  if [[ "$R16_INPUT_PROFILE" == private-wide-147 ]]; then
+    [[ "$STABLE_TERRAIN" == false && "$WET_TERRAIN" == false ]] || { echo "No immutable base or wet fixture certificate for this private pack" >&2; exit 2; }
+    addon_args+=(--diagnostic-private-wide-147)
+  fi
   summary=$(python3 "$ROOT/validation/validate-exact-r16-input.py" "$CONFIG_PACK" "${addon_args[@]}")
   read -r fantasy_feature_count fantasy_biome_definition_count structure_count <<< "$summary"
   # This static contract measures direct biome/feature edges, not all surface reachability.
   surface_biome_count=null
   if [[ "$VALIDATE_CONFIG_ONLY" == true ]]; then
-    echo "PNX_TERRA_EXACT_R16_INPUT=PASS direct_features=$fantasy_feature_count direct_biomes=$fantasy_biome_definition_count fantasy_scripts=$structure_count all_scripts=$all_script_files"
+    echo "PNX_TERRA_EXACT_R16_INPUT=PASS profile=$R16_INPUT_PROFILE direct_features=$fantasy_feature_count direct_biomes=$fantasy_biome_definition_count fantasy_scripts=$structure_count all_scripts=$all_script_files"
     exit 0
   fi
 else
@@ -1163,6 +1169,9 @@ if [[ "$EXACT_R16" == true ]]; then
   phase independent_stopped_storage_verification
   mapfile -t world_keys < <(sed -n 's/.*Placement journal recovered world=\([^ ]*\) walBytes=.*/\1/p' "$OUTPUT_DIR/server.log" | sort -u)
   mapfile -t reaches < <(sed -n 's/.*ConfigPack ready: id=overworld generationStages=[0-9][0-9]* dependencyReach=\([0-9][0-9]*\).*/\1/p' "$OUTPUT_DIR/server.log" | sort -u)
+  if [[ "$R16_INPUT_PROFILE" == private-wide-147 ]]; then
+    [[ ${#reaches[@]} == 1 && "${reaches[0]}" == 256 ]] || { echo "Private rich candidate must not inherit a narrow source certificate" >&2; exit 1; }
+  fi
   mapfile -t centers < <(sed -nE 's/.*Runtime smoke requesting target neighborhood center=\((-?[0-9]+), (-?[0-9]+)\).*/\1 \2/p' "$OUTPUT_DIR/server.log" | sort -u)
   wals=("$WORK"/plugins/PNX-Terra/journal/*.wal)
   [[ ${#world_keys[@]} == 1 && ${#reaches[@]} == 1 && ${#centers[@]} == 1 && ${#wals[@]} == 1 && -s "${wals[0]}" ]] || {
@@ -1190,6 +1199,9 @@ case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
   *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true*)
     runtime_scope="heap-only-functional-diagnostic"; runtime_verdict=FUNCTIONAL_ONLY_PASS ;;
 esac
+if [[ "$R16_INPUT_PROFILE" == private-wide-147 ]]; then
+  runtime_scope="private-wide-147-functional-diagnostic"; runtime_verdict=FUNCTIONAL_ONLY_PASS
+fi
 if [[ "$STABLE_TERRAIN" == true ]]; then
   runtime_scope="test-only-immutable-base-functional-diagnostic"; runtime_verdict=FUNCTIONAL_ONLY_PASS
   for coord in '0, 0' '-1, 0' '0, -1'; do
@@ -1206,6 +1218,7 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
 {
   "result": "$runtime_verdict",
   "test_scope": "$runtime_scope",
+  "input_profile": "$R16_INPUT_PROFILE",
   "target_host_verified": false,
   "process_rss_high_water_kib_at_pre_stop_sample": $rss_hwm,
   "persistence_deadline_seconds": 420,

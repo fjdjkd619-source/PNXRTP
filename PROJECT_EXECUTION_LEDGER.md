@@ -1,5 +1,7 @@
 # PNXRTP — журнал исполнения и восстановленная хронология
 
+2026-12-27 — Optional pinned Terra check-noise module correction captures returned rotation and negative domain lower bound. Actual old/new addon fingerprints and two-seed asymmetric sampler controls published separately; not active in existing server proof or private 147 runtime.
+
 2026-12-27 — Collected two-seed large natural geometry, 3 original closed single-transaction WAL fixtures and measured normal 1700/2560 vs package-private bounded v4 copy replay. Corrected private medium spruce leaf Z, two-seed actual compiled 49→278 final positions; no distribution or scale cuts. 55/55 strict core contracts. See the latest recovery entry for exact scope and next tests.
 
 2026-12-27: 147-root private reconciliation archived separately, 643 registered states; actual 5×2 eligibility successes AND rejections, 4-orientation real guard 1,352/1,352 after reproducing old burial_mound underbound at all 4 orientations. 200 actual nested Terra parser checks, 54/54 platform-neutral journal/adapter suites. [Details, checksums and limits](PNX-Terra-stages1-36-unified-candidate/validation/evidence/exact-r16-geometry/private-wide-147-guarded-comparison.json).

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exact R16 static input/edge gate. It does not certify geometric quality or in-game reachability."""
 import argparse
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -16,10 +17,16 @@ def require(test,msg):
     if not test: raise ValueError(msg)
 
 
-def validate(pack, jar=None):
+def validate(pack, jar=None, private_wide_147=False):
     contract=json.loads((ROOT/'exact-r16-v2.acceptance.json').read_text())
     tree=audit.archive_tree_sha256(pack)
-    require(tree==contract['tree_sha256'],'exact R16 content hash mismatch; historical rules cannot substitute')
+    if private_wide_147:
+        # Fixed disposable diagnostic pair. Normal exact-phone v2 remains strictly pinned.
+        require(tree=='982d48a86c653c073d89dff6a94877920034f778273d8c7894f6a2f0f67a281a','wrong private wide-147 tree')
+        if jar:
+            with jar.open('rb') as f:require(hashlib.file_digest(f,'sha256').hexdigest()=='96e271c41e6d56481c898c7763d33900906fcc00d8e585b1db631862d4bf64df','wrong corrected wide-147 adapter')
+    else:
+        require(tree==contract['tree_sha256'],'exact R16 content hash mismatch; historical rules cannot substitute')
     conf=yaml.safe_load((pack/'pack.yml').read_bytes())
     require((conf['id'],conf['version'])==(contract['pack_id'],contract['pack_version']),'wrong pack identity')
     require(conf['generator']=='NOISE_3D' and len(conf['stages'])==contract['generation_stages'],'wrong generator/stages')
@@ -47,7 +54,7 @@ def validate(pack, jar=None):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('pack',type=Path);p.add_argument('--adapter',type=Path)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('pack',type=Path);p.add_argument('--adapter',type=Path);p.add_argument('--diagnostic-private-wide-147',action='store_true')
     a=p.parse_args()
-    try: print(*validate(a.pack,a.adapter))
+    try: print(*validate(a.pack,a.adapter,a.diagnostic_private_wide_147))
     except (ValueError, KeyError, zipfile.BadZipFile) as exc: p.exit(1,f'Invalid exact R16 input: {exc}\n')
