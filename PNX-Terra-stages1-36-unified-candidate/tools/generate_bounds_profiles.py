@@ -1062,6 +1062,7 @@ def main():
                     help="fail if any root lacks a static bounds proof")
     ap.add_argument("--minimum-roots", type=int, default=228,
                     help="fail closed when the post-overlay inventory has fewer feature roots")
+    ap.add_argument("--private-scoped-block-proofs",action="store_true",help="Additional closed pure-block language proof for a private candidate only. Does not alter default exact/legacy catalogs.")
     args = ap.parse_args()
     if args.minimum_roots < 1:
         raise AnalysisError("--minimum-roots must be positive")
@@ -1135,7 +1136,17 @@ def main():
             if sid.casefold() in ambiguous_scripts:
                 raise AnalysisError("ambiguous case-insensitive TerraScript ID")
             if sid.casefold() in script_files:
-                p = static_script(sid, script_files, schematics=schematic_candidates)
+                if args.private_scoped_block_proofs and tree and sid.startswith("fantasy_"):
+                    from scoped_block_proof import analyze
+                    try:
+                        # Old syntactic analysis sometimes *succeeds with an underbound*,
+                        # e.g. earlier burial_mound Y max 7 vs actual 9. Use the complete
+                        # typed proof first, never collapse its result to a smaller old box.
+                        p = analyze(script_files[sid.casefold()].read_text(encoding="utf-8"), sid, sys.modules[__name__])
+                    except AnalysisError:
+                        p = static_script(sid, script_files, schematics=schematic_candidates)
+                else:
+                    p = static_script(sid, script_files, schematics=schematic_candidates)
             elif sid.casefold() in yaml_defs:
                 p = static_yaml_ore(sid, yaml_defs)
             else:

@@ -1,5 +1,7 @@
 # Указатель и уточнение текущего статуса — 2026-12-18
 
+Next: preserve the 147-replacement private baseline and compare variants explicitly; do not accept duplicate baths or shrink larger conceptually sound halls by default. Fix and independently verify the rotated check-noise sampler on a NEW version (changed addon binaries invalidate old reach certificates); verify historical medium/giant flying islands/elder tree with real bounded recording. Paired Bedrock beds/colour metadata and actual terrain-aware foundations/distribution, hosted two-player join and longer endurance remain open. No old-world deployment.
+
 2026-12-27 update: complete cross-worker/order and positive water/vanilla-structure evidence for opt-in fresh snapshots; compare/preserve rich GitLab architecture against phone fixes under regenerated bounds; validate ordinary player view and actual Nexuz before claiming deployment. See active recovery header for closed gates.
 
 2026-12-27 — For exact Fantasy v2: complete the isolated extended diagnostic, independently verify closed WAL and LevelDB and restart if possible. Re-prove exact dynamic/transitive XZ reach against the pack tree before reducing anchor fan-out. A historical smoke on a different pack is not evidence that these exact targets persist. Check [current matrix](PNXRTP_ACCEPTANCE_MATRIX.md) before resuming historical items below.

@@ -38,7 +38,7 @@ def load_delta(base, repo, index):
  return delta
 INDEX_SHA256='542be61afd7c368e7e339beb1bdbe4e7ec990c8d3be9c71e207b7d2e7938dd8a'
 def main():
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--base',required=True,type=Path);source=ap.add_mutually_exclusive_group(required=True);source.add_argument('--git',type=Path);source.add_argument('--connector-dir',type=Path);ap.add_argument('--connector-index',type=Path);ap.add_argument('--core-source',required=True,type=Path);ap.add_argument('--output',required=True,type=Path);ap.add_argument('--root',action='append',help='Only select listed IDs. Default: require all 169 rich scripts and all 143 associated changed distributors.');a=ap.parse_args()
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--base',required=True,type=Path);source=ap.add_mutually_exclusive_group(required=True);source.add_argument('--git',type=Path);source.add_argument('--connector-dir',type=Path);ap.add_argument('--connector-index',type=Path);ap.add_argument('--core-source',required=True,type=Path);ap.add_argument('--output',required=True,type=Path);ap.add_argument('--root',action='append',help='Only select listed IDs. Default: require all 169 rich scripts and all 143 associated changed distributors.');ap.add_argument('--scoped-proof',action='store_true',help='Opt into additional closed, fail-closed pure-block proof (no existing certificate reused)');ap.add_argument('--registered-sanctuary-material',action='store_true',help='Fix the unregistered mud-brick carving only in the independently pinned termite-cathedral source');a=ap.parse_args()
  base=a.base.resolve();dest=a.output.resolve()
  if dest.exists() or dest==base or base in dest.parents:ap.error('new output outside the verified input required')
  if audit.archive_tree_sha256(base)!=PHONE:ap.error('wrong base: preserve exact phone improvements')
@@ -52,7 +52,7 @@ def main():
  if features.keys()!=all_ids:raise ValueError('expected one matching feature per root')
  selected=all_ids if not a.root else set(a.root)
  if not selected or not selected<=all_ids:raise ValueError('unknown root')
- effective={};matrix=[];missing=[]
+ effective={};matrix=[];missing=[];repairs=[]
  for sid in sorted(all_ids):
   script='structures/fantasy/'+sid+'.tesf';feat=features[sid];changed=feat in delta
   status='not selected; phone originals retained'
@@ -68,6 +68,10 @@ def main():
      raw=local.read_bytes()
     if not raw or len(raw)>512*1024 or blob(raw)!=new_id:raise ValueError('rich source mismatch: '+path)
     if path==feat and yaml.safe_load(raw)['structures']['structures']!=sid:raise ValueError('changed feature no longer owns named root: '+sid)
+    if a.registered_sanctuary_material and sid=='fantasy_termite_cathedral' and path==script:
+     old=b'"minecraft:chiseled_mud_bricks"';new=b'"minecraft:chiseled_sandstone"'
+     if new_id!='82071bdf1aea68664352b5e168f512803c6b8b93' or raw.count(old)!=1:raise ValueError('review exact material change again')
+     raw=raw.replace(old,new);repairs.append({'id':sid,'originalBlob':new_id,'newBlob':blob(raw),'replacements':1,'reason':'Unregistered carved mud brick on 7x7 sanctuary floor; use existing registered carved warm sandstone, not air. No coordinates or distribution changed.'})
     effective[path]=raw
   matrix.append({'id':sid,'script':script,'phoneScriptBlob':delta[script][0],'privateScriptBlob':delta[script][1],'feature':feat,'pairedFeatureChanged':changed,'sourceSelection':status,'artisticAcceptance':False})
  if missing:raise ValueError('missing verified private sources; NO partial substitution: '+', '.join(missing))
@@ -80,11 +84,13 @@ def main():
    if path.startswith('biomes/') and (base/path).read_bytes()!=(pack/path).read_bytes():raise ValueError('phone biome regression')
   h=audit.archive_tree_sha256(pack);inv=staging/'inventory.json';cat=staging/'OrigenBoundsCatalog.java'
   subprocess.run([sys.executable,str(HERE/'audit-terra-pack.py'),'--root',str(pack),'--expected-tree-sha256',h,'--pnx-root',str(core),'--pnx-expected-head',CORE,'--output',str(inv)],check=True)
-  cproc=subprocess.run([sys.executable,str(HERE.parent/'tools/generate_bounds_profiles.py'),'--inventory',str(inv),'--source-root',str(pack),'--minimum-roots','391','--output',str(cat)],check=True,capture_output=True,text=True)
+  cproc=subprocess.run([sys.executable,str(HERE.parent/'tools/generate_bounds_profiles.py'),*(['--private-scoped-block-proofs'] if a.scoped_proof else []),'--inventory',str(inv),'--source-root',str(pack),'--minimum-roots','391','--output',str(cat)],capture_output=True,text=True)
+  if cproc.returncode:
+   print(cproc.stderr,file=sys.stderr);raise ValueError('catalog generation failed with code '+str(cproc.returncode)+'; no candidate committed')
   report=json.loads(cproc.stdout);profiles=set(re.findall(r'Map\.entry\("([^"]+)", profile',cat.read_text()))
   if len(profiles)!=391 or not all_ids<=profiles:raise ValueError('catalog coverage regression')
-  report={k:v for k,v in report.items() if k!='runtime_bounded_reasons'}
-  report.update(baseTree=PHONE,candidateTree=h,privateGitCommit=RICH,changedPrivateScripts=len(selected),pairedPrivateFeatures=len(effective)-len(selected),phoneBiomeCorrectionsRetained=20,catalogSHA256=digest(cat),selectionQualityAccepted=0,narrowedReachCertified=False,scope='Private composition and static catalog; compile, live placement, distribution, collisions, durability, performance and quality remain separate gates.')
+  report={k:v for k,v in report.items() if k not in ('runtime_bounded_reasons','output')}
+  report.update(materialRepairs=repairs,extraScopedProofEnabled=a.scoped_proof,baseTree=PHONE,candidateTree=h,privateGitCommit=RICH,changedPrivateScripts=len(selected),pairedPrivateFeatures=len(effective)-len(selected),phoneBiomeCorrectionsRetained=20,catalogSHA256=digest(cat),selectionQualityAccepted=0,narrowedReachCertified=False,scope='Private composition and static catalog; compile, live placement, distribution, collisions, durability, performance and quality remain separate gates.')
   (staging/'composition.json').write_text(json.dumps(report,indent=2)+'\n');(staging/'per-root-matrix.json').write_text(json.dumps(matrix,indent=2)+'\n');staging.rename(dest)
  print(json.dumps(report))
 if __name__=='__main__':main()

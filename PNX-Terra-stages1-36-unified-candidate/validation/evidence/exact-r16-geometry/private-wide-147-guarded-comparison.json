@@ -1,0 +1,119 @@
+{
+  "sourceTree": "982d48a86c653c073d89dff6a94877920034f778273d8c7894f6a2f0f67a281a",
+  "sourceCommit": "44acd2934ee3543b63805b70124fcc678bbf3204",
+  "originalPhoneTree": "8c5ba0a2dc72a7b1e5078095abf6d5372678b4a78e56437c37e231ed48501e06",
+  "packSHA256": "f88fcc5e41b1060bc6d02fff98ff89d84f50440b71759dd574f9f876477843b2",
+  "archivedFiles": 1545,
+  "changedScripts": 147,
+  "pairedDistributors": 125,
+  "phoneBiomesRetained": 20,
+  "correctedEngineCatalogSHA256": "85b021f17913ae4ab4204c3260378cdbdb3695c8c97f11253cda6a7e6365f453",
+  "subgroup_counts": {
+    "20261227": {
+      "sameOriginNonemptyAll": 164,
+      "mixedOriginsNonemptyAll": 169,
+      "sameOriginNonemptyArchitecture": 150,
+      "sameOriginDistinctArchitecture": 149,
+      "mixedOriginsArchitecture": 155,
+      "mixedOriginsDistinctArchitecture": 154,
+      "mixedOriginsCoincidentGroups": [
+        [
+          "fantasy_mosaic_bath",
+          "fantasy_spring_bathhouse"
+        ]
+      ],
+      "actualCompiledGuardCases": 676,
+      "actualCompleted": 676,
+      "totalGuardedReads": 2289520,
+      "totalGuardedWrites": 2289520,
+      "relativeFixture": "Five sampler-guarded roots used verified solid dry surface origins and actual generator base queries. Other roots used the synthetic flat recording domain. All four rotations. This does not test feature distribution or rotated support correctness.",
+      "guardTableSHA256": "4f54b149a420f0614f116d9aa08e847f195f00cc037ad0bc3c060aa09fb17050"
+    },
+    "20261228": {
+      "sameOriginNonemptyAll": 164,
+      "mixedOriginsNonemptyAll": 169,
+      "sameOriginNonemptyArchitecture": 150,
+      "sameOriginDistinctArchitecture": 149,
+      "mixedOriginsArchitecture": 155,
+      "mixedOriginsDistinctArchitecture": 154,
+      "mixedOriginsCoincidentGroups": [
+        [
+          "fantasy_mosaic_bath",
+          "fantasy_spring_bathhouse"
+        ]
+      ],
+      "actualCompiledGuardCases": 676,
+      "actualCompleted": 676,
+      "totalGuardedReads": 2287364,
+      "totalGuardedWrites": 2287364,
+      "relativeFixture": "Five sampler-guarded roots used verified solid dry surface origins and actual generator base queries. Other roots used the synthetic flat recording domain. All four rotations. This does not test feature distribution or rotated support correctness.",
+      "guardTableSHA256": "891609b62818345136a9b86c9816da65896dc264266956a8af04a71bab08000e"
+    }
+  },
+  "acceptedStructures": 0,
+  "acceptedBiomes": 0,
+  "compatibility": {
+    "material": [
+      {
+        "id": "fantasy_termite_cathedral",
+        "originalBlob": "82071bdf1aea68664352b5e168f512803c6b8b93",
+        "newBlob": "6ddb39402533391e74e4191239c2de74018e3c9b",
+        "replacements": 1,
+        "reason": "Unregistered carved mud brick on 7x7 sanctuary floor; use existing registered carved warm sandstone, not air. No coordinates or distribution changed."
+      }
+    ],
+    "unresolvedBed": "A prior 148-alternative source has a historical bandit den using single Java red_bed cells, but Bedrock needs correctly linked foot/head states and color BE metadata. The 147-alternative source deliberately retains the original phone bandit den; do not convert the new source to AIR/white.",
+    "statesWithActualRegistry": 643,
+    "distinctQuartTurnTrials": 1352
+  },
+  "oldBurialControl": {
+    "attemptedRotations": 4,
+    "guardFailures": 4,
+    "TerraReturnTrueDespiteGuardFailure": 4,
+    "olderCompiledArtifact": "bc5dd9f0f76896de28bf17c5667b46dce108cfb1dc5090fc5a1cb16c2d79f82a",
+    "firstInvalidLocalY": 9,
+    "oldProfileY": [
+      -1,
+      7
+    ],
+    "newProfileY": [
+      -1,
+      11
+    ],
+    "tableSHA256": "c554dae381bb36301b770925141ba9517595a4df999cca98ebd21310e2cc9747"
+  },
+  "correctedCompiledArtifact": "96e271c41e6d56481c898c7763d33900906fcc00d8e585b1db631862d4bf64df",
+  "scopedProof": {
+    "closedPureRoots": 146,
+    "otherRoots": {
+      "retainedPhoneRandom": 17,
+      "terrainNoisePredicate": 5,
+      "historicalSmallIslandSampler": 1
+    },
+    "arithmeticControls": 200,
+    "parserAddonSHA256": "cf16b2201c20a3fcb92b066d45502efddaef30e3dec456fee88eaf79005f1530",
+    "unitMethods": 7,
+    "defaultExactAndLegacyCatalogSourceNotChanged": true,
+    "pureSuiteResult": {
+      "withCoreOnlyNbt": 54,
+      "exit": 0,
+      "unusableInvocations": [
+        "without Core provided no NBT classes",
+        "adding the entire shaded adapter exposed duplicate older crosschunk classes"
+      ]
+    }
+  },
+  "notAcceptance": [
+    "geometry is synthetic and per-surface, not natural distribution, overlap, terrain foundations, interiors, player behavior, every biome or aesthetics",
+    "actual pinned check-noise addon ignores the return value of rotation and treats all y<0 as AIR; do not infer correct rotated support from four guard tests",
+    "source 155 architecture candidates, no approved structures; 22 phone alternatives and 20 phone biome changes retained",
+    "unchanged private tree graph, general conservative reach 256, no exact 80/legacy 64 override; no Nexuz/client or production deployment",
+    "old source and 147 candidate coexist privately; 143 or 147 bigger sources would not establish artistic completion"
+  ],
+  "accepted": {
+    "structures": 0,
+    "biomes": 0,
+    "ordinary": 0,
+    "rare": 0
+  }
+}
