@@ -1,0 +1,122 @@
+{
+  "archive": {
+    "filename": "Fantasy-R16-hospice-01-private-diagnostic.zip",
+    "size": 990991,
+    "sha256": "86715700f5b3bc5c7a3b1eddbd56f3c16d8d782c019440cb56b130aa6bc5d56d",
+    "packMembers": 1545,
+    "source": "7c34f580fd50565da9349358e1098c64d0f8cd97eb05e12157793624125f89d6",
+    "private": true,
+    "serverReady": false
+  },
+  "blueprint": {
+    "concept": "Cold Spring Hospice, original plan; not either historical dome",
+    "sha256": "a86083f8aee8b2ec50a4ce8879286467948522d8fec5e32d40b1792fdc22e7bf",
+    "finalWrites": 8151,
+    "bbox": [
+      [
+        -18,
+        17
+      ],
+      [
+        -2,
+        14
+      ],
+      [
+        -20,
+        20
+      ]
+    ],
+    "solidOrFluid": 5299,
+    "uniqueMaterials": 23,
+    "walkableFloorCells": 715,
+    "joinedWaypoints": {
+      "north_entry": [
+        0,
+        -18
+      ],
+      "covered_walk": [
+        0,
+        0
+      ],
+      "warm_bath_door": [
+        -4,
+        2
+      ],
+      "poolside": [
+        -5,
+        5
+      ],
+      "outside_plunge": [
+        6,
+        1
+      ],
+      "boiler_service": [
+        -5,
+        13
+      ],
+      "changing_lodge": [
+        5,
+        13
+      ]
+    },
+    "terrainSupportVisualSeasonalAndInWorldAcceptance": false
+  },
+  "engineSource": "3a74e3a-derived isolated recovery branch",
+  "catalogSHA256": "7d29c226168f24b46ff9304d33677fa08b41608d1e3842804b0eac60e2577c3b",
+  "adapterSHA256": "bd273b199087e9f058ec819a66615de704ab93c5bffa53fca9d72fb197c81f8d",
+  "previousPackTree": "982d48a86c653c073d89dff6a94877920034f778273d8c7894f6a2f0f67a281a",
+  "actualNewPackTree": "7c34f580fd50565da9349358e1098c64d0f8cd97eb05e12157793624125f89d6",
+  "changedPaths": 1,
+  "unchangedPaths": 1544,
+  "sourceSelection": "146 privately recovered rich selected roots (one repaired carved material), 1 project-original hospice, 22 phone roots; unchanged 125 paired modified distributors and all repaired phone biomes. Different rich natural prototypes in earlier closed-WAL proof are NOT part of this archive.",
+  "hostileWorldRoute": {
+    "scope": "real compiled TerraScript material/geometry + explicit headroom route on an otherwise entirely solid hostile fixture, real matching runtime guard, not proof of natural site, protected client, texture appearance, or artistic acceptance",
+    "originalAuthoredSHA256": "a86083f8aee8b2ec50a4ce8879286467948522d8fec5e32d40b1792fdc22e7bf",
+    "candidateTree": "7c34f580fd50565da9349358e1098c64d0f8cd97eb05e12157793624125f89d6",
+    "inputSpringSourceSHA256": "a86083f8aee8b2ec50a4ce8879286467948522d8fec5e32d40b1792fdc22e7bf",
+    "originalHistoricalSpringSHA256": "25a72982eec19d5ff8b763158b3018ada53f2b876da9e8eadf150a9ebdff224c",
+    "unchangedPrivateMosaicSHA256": "a4fa4de0a0808836b07783ebd8c60180761627377a4817b5e4992956aae1a248",
+    "coreSHA256": "85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496",
+    "adapterSHA256": "bd273b199087e9f058ec819a66615de704ab93c5bffa53fca9d72fb197c81f8d",
+    "authenticatedTestRows": [
+      "BATHHOUSE_PASS seed=20261227 rotation=CW_90 writes=8151 nonair=5299 materials=23 walkable=715 waypoints=7 d4=0b1a6240dea8c88bac5ec8c2d9d088b06c8ce9ea29d304fa10da37bbe1d11399 unchangedMosaicD4=9780d55856ae6f814d10dda30d3a596e8c8d7eabca9e771da2c153b2ec0a39ef reach=256 explicitHostileClearance=true matchedPlacementGuard=COMPLETE",
+      "BATHHOUSE_PASS seed=20261227 rotation=CW_180 writes=8151 nonair=5299 materials=23 walkable=715 waypoints=7 d4=0b1a6240dea8c88bac5ec8c2d9d088b06c8ce9ea29d304fa10da37bbe1d11399 unchangedMosaicD4=9780d55856ae6f814d10dda30d3a596e8c8d7eabca9e771da2c153b2ec0a39ef reach=256 explicitHostileClearance=true matchedPlacementGuard=COMPLETE",
+      "BATHHOUSE_PASS seed=20261227 rotation=CCW_90 writes=8151 nonair=5299 materials=23 walkable=715 waypoints=7 d4=0b1a6240dea8c88bac5ec8c2d9d088b06c8ce9ea29d304fa10da37bbe1d11399 unchangedMosaicD4=9780d55856ae6f814d10dda30d3a596e8c8d7eabca9e771da2c153b2ec0a39ef reach=256 explicitHostileClearance=true matchedPlacementGuard=COMPLETE",
+      "BATHHOUSE_PASS seed=20261227 rotation=NONE writes=8151 nonair=5299 materials=23 walkable=715 waypoints=7 d4=0b1a6240dea8c88bac5ec8c2d9d088b06c8ce9ea29d304fa10da37bbe1d11399 unchangedMosaicD4=9780d55856ae6f814d10dda30d3a596e8c8d7eabca9e771da2c153b2ec0a39ef reach=256 explicitHostileClearance=true matchedPlacementGuard=COMPLETE",
+      "BATHHOUSE_PASS seed=20261228 rotation=CW_90 writes=8151 nonair=5299 materials=23 walkable=715 waypoints=7 d4=0b1a6240dea8c88bac5ec8c2d9d088b06c8ce9ea29d304fa10da37bbe1d11399 unchangedMosaicD4=9780d55856ae6f814d10dda30d3a596e8c8d7eabca9e771da2c153b2ec0a39ef reach=256 explicitHostileClearance=true matchedPlacementGuard=COMPLETE",
+      "BATHHOUSE_PASS seed=20261228 rotation=CW_180 writes=8151 nonair=5299 materials=23 walkable=715 waypoints=7 d4=0b1a6240dea8c88bac5ec8c2d9d088b06c8ce9ea29d304fa10da37bbe1d11399 unchangedMosaicD4=9780d55856ae6f814d10dda30d3a596e8c8d7eabca9e771da2c153b2ec0a39ef reach=256 explicitHostileClearance=true matchedPlacementGuard=COMPLETE",
+      "BATHHOUSE_PASS seed=20261228 rotation=CCW_90 writes=8151 nonair=5299 materials=23 walkable=715 waypoints=7 d4=0b1a6240dea8c88bac5ec8c2d9d088b06c8ce9ea29d304fa10da37bbe1d11399 unchangedMosaicD4=9780d55856ae6f814d10dda30d3a596e8c8d7eabca9e771da2c153b2ec0a39ef reach=256 explicitHostileClearance=true matchedPlacementGuard=COMPLETE",
+      "BATHHOUSE_PASS seed=20261228 rotation=NONE writes=8151 nonair=5299 materials=23 walkable=715 waypoints=7 d4=0b1a6240dea8c88bac5ec8c2d9d088b06c8ce9ea29d304fa10da37bbe1d11399 unchangedMosaicD4=9780d55856ae6f814d10dda30d3a596e8c8d7eabca9e771da2c153b2ec0a39ef reach=256 explicitHostileClearance=true matchedPlacementGuard=COMPLETE"
+    ]
+  },
+  "seeds": {
+    "20261227": {
+      "allActualGuardedRotations": 676,
+      "oneFlatOriginNonempty": 164,
+      "realTerrainConditionAlternativeOrigins": 5,
+      "distinctNonemptyD4AtApplicableOrigins": 169,
+      "distinctArchitectureD4Among155Candidates": 155,
+      "excludedNaturalRoots": 14,
+      "rawGuardTSVSHA256": "e35c8c45e89f951263f4a873fb089d8ed5e0ed3f2aa4bbad0cd6b450bec45f14",
+      "flatTSVSHA256": "2abbf4f3e28e4e9c881b39923f600e3a539d5c46e33e493c99b18ba9070f87b5",
+      "conditionalTSVSHA256": "5518cf4a999419590f62a61c120161fd23e4fbba0449203f31d223e3164cc4f2"
+    },
+    "20261228": {
+      "allActualGuardedRotations": 676,
+      "oneFlatOriginNonempty": 164,
+      "realTerrainConditionAlternativeOrigins": 5,
+      "distinctNonemptyD4AtApplicableOrigins": 169,
+      "distinctArchitectureD4Among155Candidates": 155,
+      "excludedNaturalRoots": 14,
+      "rawGuardTSVSHA256": "56c7eb30ec59d903e5a234d79decf693e34653877f6120de90f16dca2b97424b",
+      "flatTSVSHA256": "ca01abcc697fc44e705a2ee774539cf958b47e2a5b3a84a0de1d15808e9f782e",
+      "conditionalTSVSHA256": "9d3d04922751cad51c83221e77f2993aa0b97b811211e904e449b97aa6832d33"
+    }
+  },
+  "limits": [
+    "A combined panel across deliberate suitable origins, not a single natural-world location or proof of scale/artistry/rarity. Distinct material-blind cell silhouettes exclude only geometric duplicates; no automated quality acceptance.",
+    "Original red planar design assumed ambient air. Only 117 walkable cells on explicitly cleared positive reference remained and 2/7 waypoints under hostile interpretation. Added exactly 324 explicit AIR writes over 162 floor positions, no occupied voxel additions/removals; 715 explicitly supported/cleared floor cells and 7 control waypoints now reachable in all 8 hostile tests. This is not a two-player, navmesh, flood wave or live placement test.",
+    "No private scripts, derived private layout arrays or archive bytes in public source; the optional authored blueprint is the project\u2019s own geometry. The upper height fix and modified terrain-check addon are separate artifacts, not bundled.",
+    "Still 0/150 architectural and 0/60 biome full quality approvals."
+  ]
+}

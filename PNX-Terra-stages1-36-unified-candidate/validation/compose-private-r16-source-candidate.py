@@ -38,7 +38,7 @@ def load_delta(base, repo, index):
  return delta
 INDEX_SHA256='542be61afd7c368e7e339beb1bdbe4e7ec990c8d3be9c71e207b7d2e7938dd8a'
 def main():
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--base',required=True,type=Path);source=ap.add_mutually_exclusive_group(required=True);source.add_argument('--git',type=Path);source.add_argument('--connector-dir',type=Path);ap.add_argument('--connector-index',type=Path);ap.add_argument('--core-source',required=True,type=Path);ap.add_argument('--output',required=True,type=Path);ap.add_argument('--root',action='append',help='Only select listed IDs. Default: require all 169 rich scripts and all 143 associated changed distributors.');ap.add_argument('--scoped-proof',action='store_true',help='Opt into additional closed, fail-closed pure-block proof (no existing certificate reused)');ap.add_argument('--registered-sanctuary-material',action='store_true',help='Fix the unregistered mud-brick carving only in the independently pinned termite-cathedral source');ap.add_argument('--island-canopy-axis',action='store_true',help='Repair only the two reviewed missing Z offsets in the pinned rich medium island spruce canopy');a=ap.parse_args()
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--base',required=True,type=Path);source=ap.add_mutually_exclusive_group(required=True);source.add_argument('--git',type=Path);source.add_argument('--connector-dir',type=Path);ap.add_argument('--connector-index',type=Path);ap.add_argument('--core-source',required=True,type=Path);ap.add_argument('--output',required=True,type=Path);ap.add_argument('--root',action='append',help='Only select listed IDs. Default: require all 169 rich scripts and all 143 associated changed distributors.');ap.add_argument('--scoped-proof',action='store_true',help='Opt into additional closed, fail-closed pure-block proof (no existing certificate reused)');ap.add_argument('--registered-sanctuary-material',action='store_true',help='Fix the unregistered mud-brick carving only in the independently pinned termite-cathedral source');ap.add_argument('--island-canopy-axis',action='store_true',help='Repair only the two reviewed missing Z offsets in the pinned rich medium island spruce canopy');ap.add_argument('--original-spring-hospice',action='store_true',help='Replace the selected rich duplicate spring bath with the project-original asymmetric hospice. Both original private inputs stay untouched.');a=ap.parse_args()
  base=a.base.resolve();dest=a.output.resolve()
  if dest.exists() or dest==base or base in dest.parents:ap.error('new output outside the verified input required')
  if audit.archive_tree_sha256(base)!=PHONE:ap.error('wrong base: preserve exact phone improvements')
@@ -52,7 +52,7 @@ def main():
  if features.keys()!=all_ids:raise ValueError('expected one matching feature per root')
  selected=all_ids if not a.root else set(a.root)
  if not selected or not selected<=all_ids:raise ValueError('unknown root')
- effective={};matrix=[];missing=[];repairs=[]
+ effective={};matrix=[];missing=[];repairs=[];authored=[]
  for sid in sorted(all_ids):
   script='structures/fantasy/'+sid+'.tesf';feat=features[sid];changed=feat in delta
   status='not selected; phone originals retained'
@@ -76,6 +76,13 @@ def main():
      old=b'block(x+dx,y+h,z,"minecraft:spruce_leaves",true);';new=old.replace(b',z,',b',z+dz,')
      if new_id!='85eaea465288c8ae642c346d4dbc2a4148d12cf0' or raw.count(old)!=2:raise ValueError('review exact spruce crown sources again')
      raw=raw.replace(old,new);repairs.append({'id':sid,'originalBlob':new_id,'newBlob':blob(raw),'replacements':2,'reason':'Apply both horizontal loop offsets to canopy leaves, instead of collapsing the crown onto one Z coordinate. Spruce eligibility, density, soils, trunk, and island geometry are unchanged.'})
+    if a.original_spring_hospice and sid=='fantasy_spring_bathhouse' and path==script:
+     if new_id!='136e2f176041d2b8e5b6c0a461ca5b159626d837':raise ValueError('review previous spring bath version before replacing')
+     spec=importlib.util.spec_from_file_location('r16_author_bath',HERE.parent/'tools/original-content/spring_bathhouse.py')
+     author=importlib.util.module_from_spec(spec);spec.loader.exec_module(author);cells=author.build()
+     if not set(author.GOALS.values())<=author.flood(cells):raise ValueError('original hospice route invalid')
+     raw=author.emit(cells);authored.append({'id':sid,'previousPrivateBlob':new_id,'newOriginalBlob':blob(raw),'source':'tools/original-content/spring_bathhouse.py','reason':'Two rich baths produced identical normalized block geometry. Retain the old mosaic bath; introduce this independent accessible thermal hospice with unflooded boiler, outdoor plunge and covered bath hall.'})
+     status='project-original asymmetric hospice; all private inputs otherwise retained; not in-world or artistic acceptance'
     effective[path]=raw
   matrix.append({'id':sid,'script':script,'phoneScriptBlob':delta[script][0],'privateScriptBlob':delta[script][1],'feature':feat,'pairedFeatureChanged':changed,'sourceSelection':status,'artisticAcceptance':False})
  if missing:raise ValueError('missing verified private sources; NO partial substitution: '+', '.join(missing))
@@ -95,6 +102,7 @@ def main():
   if len(profiles)!=391 or not all_ids<=profiles:raise ValueError('catalog coverage regression')
   report={k:v for k,v in report.items() if k not in ('runtime_bounded_reasons','output')}
   report.update(materialRepairs=repairs,extraScopedProofEnabled=a.scoped_proof,baseTree=PHONE,candidateTree=h,privateGitCommit=RICH,changedPrivateScripts=len(selected),pairedPrivateFeatures=len(effective)-len(selected),phoneBiomeCorrectionsRetained=20,catalogSHA256=digest(cat),selectionQualityAccepted=0,narrowedReachCertified=False,scope='Private composition and static catalog; compile, live placement, distribution, collisions, durability, performance and quality remain separate gates.')
+  if authored:report.update(originalAuthoredReplacements=authored,selectedHistoricalRoots=len(selected),changedPrivateScripts=len(selected)-len(authored))
   (staging/'composition.json').write_text(json.dumps(report,indent=2)+'\n');(staging/'per-root-matrix.json').write_text(json.dumps(matrix,indent=2)+'\n');staging.rename(dest)
  print(json.dumps(report))
 if __name__=='__main__':main()

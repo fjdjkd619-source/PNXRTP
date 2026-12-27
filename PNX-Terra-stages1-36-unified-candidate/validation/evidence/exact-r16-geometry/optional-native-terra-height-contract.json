@@ -1,0 +1,29 @@
+{
+  "core": "85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496",
+  "scope": "native exported heights and actual pinned generator/check in positive synthetic terrain; no production enablement, migration, or host claim",
+  "runs": {
+    "original": {
+      "adapter": "96e271c41e6d56481c898c7763d33900906fcc00d8e585b1db631862d4bf64df",
+      "nativeDimensionWitnesses": [
+        "NATIVE_HEIGHT_PASS mode=original dimension=OVERWORLD nativeInclusive=-64..319 exposedMaximum=319 topMinus1=256 top=0 outOfRangeWrites=0 actualCheckTop=false nativeLocalTopAccepted=true reach=256",
+        "NATIVE_HEIGHT_PASS mode=original dimension=NETHER nativeInclusive=0..127 exposedMaximum=127 topMinus1=256 top=0 outOfRangeWrites=0 actualCheckTop=false nativeLocalTopAccepted=true reach=256",
+        "NATIVE_HEIGHT_PASS mode=original dimension=THE_END nativeInclusive=0..255 exposedMaximum=255 topMinus1=256 top=0 outOfRangeWrites=0 actualCheckTop=false nativeLocalTopAccepted=true reach=256"
+      ]
+    },
+    "corrected": {
+      "adapter": "1b5e8029d242a5997edfb5c4886410311839791948a5bda508c4ac86c759768b",
+      "nativeDimensionWitnesses": [
+        "NATIVE_HEIGHT_PASS mode=corrected dimension=OVERWORLD nativeInclusive=-64..319 exposedMaximum=320 topMinus1=256 top=256 outOfRangeWrites=0 actualCheckTop=true nativeLocalTopAccepted=true reach=256",
+        "NATIVE_HEIGHT_PASS mode=corrected dimension=NETHER nativeInclusive=0..127 exposedMaximum=128 topMinus1=256 top=256 outOfRangeWrites=0 actualCheckTop=true nativeLocalTopAccepted=true reach=256",
+        "NATIVE_HEIGHT_PASS mode=corrected dimension=THE_END nativeInclusive=0..255 exposedMaximum=256 topMinus1=256 top=256 outOfRangeWrites=0 actualCheckTop=true nativeLocalTopAccepted=true reach=256"
+      ]
+    }
+  },
+  "limits": [
+    "A separately rebuilt optional adapter only. Do not mix into saved worlds or reuse previously verified generator artifacts/acceptance without versioning, migration, staged source parity and load tests.",
+    "Native inclusive dimension/world storage bounds unchanged; only Terra-facing three accessors and dependent internal checks in four separate staged adapter files are changed. All three native dims are positive synthetic one-chunk probes, not a server that migrated three ordinary worlds.",
+    "Unchanged addon corpus; production check-noise negative-Y defect is a separate optional patch. Actual lower/end of native read-write bounds and prior regular Core contracts must remain in subsequent integration.",
+    "First standalone probe attempt failed because Core stage registry had not been initialized. Corrected harness uses the real registry init and both process tests exited zero."
+  ],
+  "optionalPatchSHA256": "a2bbc849aca320fe84295fb41d49da0c3b8cb86f28999c120c77386831263c4e"
+}
