@@ -603,7 +603,14 @@
   },
   "limits": [
     "Hardcoded test stencil for 80-block reach, vd2, one lighting ring and two synthetic centers. No candidate release build uses this policy.",
-    "Fresh marked test-only deterministic reads and heap-only diagnostic, not target total memory limits.",
+    "Fresh marked ordinary fixture with mutable native reads and heap-only diagnostic, not target total memory limits. The fd9b5eca adapter contains the stable-read experiment but this invocation did NOT enable it.",
     "Not a packet/real login or proof of normal gameplay. Next: bounded real requestView-derived recomputable priorities, real leases/cancellation and real-client fixture."
-  ]
+  ],
+  "independentCrossOrderComparison": {
+    "versus": "original ordinary five headless targets, mutable reads at same seed and reach",
+    "centerCrossWinnerCellStateDifferences": 3,
+    "centerCrossReceiptDifferences": 3,
+    "kind": "2 tuff versus deepslate redstone ore, 1 magma versus redstone ore",
+    "conclusion": "Thirty stored results match their own WAL; storage integrity does not imply deterministic generation. Must repeat with same-artifact marked stable reads."
+  }
 }
