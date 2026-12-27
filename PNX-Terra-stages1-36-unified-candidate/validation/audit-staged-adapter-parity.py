@@ -10,7 +10,9 @@ def inspect(candidate,staged,manifest,catalog=None):
     original=collect(candidate);actual=collect(staged);recorded=json.loads(manifest.read_text())
     if catalog:
         if not catalog.is_file():raise ValueError('missing selected exact catalog')
-        original['crosschunk/bounds/OrigenBoundsCatalog.java']=hashlib.sha256(catalog.read_bytes()).hexdigest()
+        digest=hashlib.sha256(catalog.read_bytes()).hexdigest()
+        if digest!='70e9be6999edf081a7a713345c752fcb9880d25399d1682a57eef6d94f08cd08':raise ValueError('unreviewed exact generated catalog')
+        original['crosschunk/bounds/OrigenBoundsCatalog.java']=digest
     out={}; errors=[]
     for path in sorted(original.keys()|actual.keys()|recorded.keys()):
         want,got=original.get(path),actual.get(path); row=recorded.get(path)

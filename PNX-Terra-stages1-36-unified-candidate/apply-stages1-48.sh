@@ -391,45 +391,9 @@ install -D "$ROOT/tests/org/powernukkitx/terra/SeasonalClimateModelTest.java" \
   "$ADAPTER/src/test/java/org/powernukkitx/terra/SeasonalClimateModelTest.java"
 cmp "$ROOT/tests/org/powernukkitx/terra/SeasonalClimateModelTest.java" \
   "$ADAPTER/src/test/java/org/powernukkitx/terra/SeasonalClimateModelTest.java"
-python3 - "$ADAPTER/src/main/java/org/powernukkitx/terra/TerraPlugin.java" <<'PY'
-from pathlib import Path
-import sys
-
-path = Path(sys.argv[1])
-source = path.read_text(encoding="utf-8")
-task_import = "import org.powernukkitx.scheduler.TaskHandler;\n"
-if task_import not in source:
-    marker = "import org.powernukkitx.plugin.PluginBase;\n"
-    if source.count(marker) != 1:
-        raise SystemExit("TerraPlugin import layout changed; refusing seasonal-climate wiring")
-    source = source.replace(marker, marker + task_import, 1)
-field = "    private TaskHandler seasonalClimateTask;\n"
-if field not in source:
-    marker = "private static TerraPlugin instance;"
-    if source.count(marker) != 1:
-        raise SystemExit("TerraPlugin singleton field changed; refusing seasonal-climate wiring")
-    source = source.replace(marker, marker + "\n" + field.rstrip(), 1)
-schedule = '''        seasonalClimateTask = getServer().getScheduler().scheduleRepeatingTask(
-                this, new SeasonalClimateController(), 100);
-'''
-if schedule not in source:
-    marker = "        PNXPlatform.getInstance();\n"
-    if source.count(marker) != 1:
-        raise SystemExit("TerraPlugin onEnable layout changed; refusing seasonal-climate scheduling")
-    source = source.replace(marker, marker + schedule, 1)
-cancel = '''        if (seasonalClimateTask != null) {
-            seasonalClimateTask.cancel();
-            seasonalClimateTask = null;
-        }
-        SeasonalClimateController.resetOnlinePlayers();
-'''
-if cancel not in source:
-    marker = "    public void onDisable() {\n"
-    if source.count(marker) != 1:
-        raise SystemExit("TerraPlugin onDisable lifecycle hook is missing; refusing incomplete climate cleanup")
-    source = source.replace(marker, marker + cancel, 1)
-path.write_text(source, encoding="utf-8")
-PY
+# Current TerraPlugin owns seasonal task setup and finally-safe journal drain. The
+# legacy string rewriter injected a second cleanup *after* this source was verified.
+cmp "$ROOT/source/org/powernukkitx/terra/TerraPlugin.java" "$ADAPTER/src/main/java/org/powernukkitx/terra/TerraPlugin.java"
 
 install -D "$ROOT/source/resources/terra_default_config.yml" \
   "$ADAPTER/src/main/resources/terra_default_config.yml"
@@ -498,7 +462,8 @@ cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/validation/BoundsCatalogVali
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/validation/BoundsCatalogValidator.java"
 # Direct native writes bypass placement transactions; retrying an already persisted
 # generation entity must prepare/activate it without creating it a second time.
-for adapter_source in delegate/PNXChunkDelegate.java crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java; do
+for adapter_source in delegate/PNXChunkDelegate.java crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java \
+  PNXAdapter.java delegate/{PNXBiomeDelegate,PNXBlockType,PNXDamageableItemMeta,PNXEnchantmentDelegate,PNXItemDelegate,PNXItemMeta,PNXItemStack,PNXProtoWorld}.java handles/PNXItemHandle.java; do
   install -D "$ROOT/source/org/powernukkitx/terra/$adapter_source" "$ADAPTER/src/main/java/org/powernukkitx/terra/$adapter_source"
   cmp "$ROOT/source/org/powernukkitx/terra/$adapter_source" "$ADAPTER/src/main/java/org/powernukkitx/terra/$adapter_source"
 done

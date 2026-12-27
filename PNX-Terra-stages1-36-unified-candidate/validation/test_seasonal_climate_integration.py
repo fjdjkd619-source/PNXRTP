@@ -41,9 +41,11 @@ def main() -> int:
             )
         ) and "double baseTemperature, double downfall" in model
         and "downfall * 75.0" in model,
-        "adapter overlay idempotently installs model/controller/test": all(
+        "adapter overlay installs model/controller/test and preserves canonical entrypoint": all(
             name in overlay for name in ("SeasonalClimateModel.java", "SeasonalClimateController.java", "SeasonalClimateModelTest.java")
-        ) and "if schedule not in source" in overlay and "if cancel not in source" in overlay,
+        ) and 'install -D "$ROOT/source/org/powernukkitx/terra/TerraPlugin.java"' in overlay
+        and 'cmp "$ROOT/source/org/powernukkitx/terra/TerraPlugin.java"' in overlay
+        and 'python3 - "$ADAPTER/src/main/java/org/powernukkitx/terra/TerraPlugin.java"' not in overlay,
         "core runner compiles model and executes its test": 'find "$ROOT/source" "$ROOT/tests" -name \'*.java\'' in runner
         and "SeasonalClimateModel.java$" not in runner
         and "SeasonalClimateModelTest.java$" not in runner,
@@ -55,7 +57,7 @@ def main() -> int:
                 "new SeasonalClimateController(), 100",
                 "seasonalClimateTask.cancel()",
                 "SeasonalClimateController.resetOnlinePlayers()",
-                "TerraCrossChunkRuntime.closeAll()",
+                "try (java.io.Closeable drain = TerraCrossChunkRuntime::closeAll)",
             )
         ),
     }

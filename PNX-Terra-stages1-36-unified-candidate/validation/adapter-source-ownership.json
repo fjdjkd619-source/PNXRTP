@@ -1,9 +1,4 @@
 {
-  "PNXAdapter.java": {
-    "candidate": "284f50f30bbb8a4b7ed973b380423e208c24e8ee6f398e20bcde23e38f8e26ef",
-    "staged": "9b1a663a5c822b496228a05af0894b1abaeed7d83e6434ffd4ed1859222e09c5",
-    "status": "open-reviewed-drift"
-  },
   "crosschunk/AppliedChunkLedger.java": {
     "candidate": null,
     "staged": "2313853877fbf30b762a2f427e1b9921682b8c8d4434be2471dd6db800b3eb33",
@@ -79,54 +74,9 @@
     "staged": "9e6f0e91e16f2c3f4ea0792794f2696a4fa461476d9f555e689ebbee5d718e46",
     "status": "upstream-only"
   },
-  "delegate/PNXBiomeDelegate.java": {
-    "candidate": "fc7b5070b50a111ed975dd8cb4686a53ec20d7b33f6f9d1e257303d25435d6c5",
-    "staged": "0f42d7b8ac24c9824881693b5a00ed1533c8bcb38b1fe0335e13802904c4e1d5",
-    "status": "open-reviewed-drift"
-  },
-  "delegate/PNXBlockType.java": {
-    "candidate": "735d783f183125e6715e51fdfa910534bc44ed78063fac5612ec4f20c24d18e8",
-    "staged": "4eb73d827558e663ca4ce7a7476e42759db459f6c7f5de22f0ac24851349c705",
-    "status": "open-reviewed-drift"
-  },
-  "delegate/PNXDamageableItemMeta.java": {
-    "candidate": "b76348c31bbf74971c850016827f4332db2b4971957149dffd41b3de4231a94c",
-    "staged": null,
-    "status": "open-missing"
-  },
-  "delegate/PNXEnchantmentDelegate.java": {
-    "candidate": "7388b7543288031e6bf4c5e8d1e32b4ca840d74c5638a31fc4609420af4c37b6",
-    "staged": "cb9194d02729e81478babf1fc1f129d621d47e76323cf31fcd19aa4f1b5ebd03",
-    "status": "open-reviewed-drift"
-  },
   "delegate/PNXEntity.java": {
     "candidate": null,
     "staged": "5d0bde6d37571a6b5ea493095e4c0673df7959cc0c00bc5c69066c32f000de2f",
     "status": "upstream-only"
-  },
-  "delegate/PNXItemDelegate.java": {
-    "candidate": "cbad47b704cc4a982ef54c879e472685d0ae6d194b56f1980dd2dc983fb7591c",
-    "staged": "6c5224ae7022df8caba3e59f4b9335b0edc968b0b7cd4b3e113d4414ed703388",
-    "status": "open-reviewed-drift"
-  },
-  "delegate/PNXItemMeta.java": {
-    "candidate": "43935cfab51df583038345bcf708b100f4e6352b4b489363d4f5dcce4a3fd091",
-    "staged": "d7460eb1ef37ef5e9dc2b03e23290bf1138ce3dc5e2766ddeff7c3371ef695e9",
-    "status": "open-reviewed-drift"
-  },
-  "delegate/PNXItemStack.java": {
-    "candidate": "6b8e3d5b14c099ab108134a63927918773102b24a608e6cd86e6d18313e0b795",
-    "staged": "d1d53070392d216246770b87a4174ba5fd6533fd12cf12bae2d52770e0e52b54",
-    "status": "open-reviewed-drift"
-  },
-  "delegate/PNXProtoWorld.java": {
-    "candidate": "5d36a94a4667147d9fe37161744ca5e0c39c1d00489dfd031173d33fde527beb",
-    "staged": "13496b7a884ac6d93d34ad2f4e288968539ef7b795759d38b04c500600e2c245",
-    "status": "open-reviewed-drift"
-  },
-  "handles/PNXItemHandle.java": {
-    "candidate": "2c7809f09a676b2efcf03d1adaa4b757647bfdbf4806c824f2f1cf922b3a1a01",
-    "staged": "93e6971c9d1e1dfc555fcde1cff7ac9082aa49e0eaef4639073fac00216afb96",
-    "status": "open-reviewed-drift"
   }
 }

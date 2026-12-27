@@ -1,6 +1,5 @@
 package org.powernukkitx.terra.delegate;
 
-import lombok.extern.slf4j.Slf4j;
 import com.dfsek.terra.api.block.entity.BlockEntity;
 import com.dfsek.terra.api.block.state.BlockState;
 import com.dfsek.terra.api.config.ConfigPack;
@@ -14,18 +13,19 @@ import com.dfsek.terra.api.world.PlacementGuardHost;
 import com.dfsek.terra.api.util.Rotation;
 import com.dfsek.terra.api.util.vector.Vector3Int;
 
-@Slf4j
 public record PNXProtoWorld(ServerWorld serverWorld, int centerChunkX, int centerChunkZ)
         implements ProtoWorld, PlacementGuardHost {
 
     @Override
     public PlacementScope beginPlacement(String featureId, String structureId, Vector3Int origin, Rotation rotation) {
-        return ((PlacementGuardHost) serverWorld).beginPlacement(featureId, structureId, origin, rotation);
+        if (!(serverWorld instanceof PNXServerWorld pnxWorld)) return PlacementScope.rejected();
+        return pnxWorld.beginPlacement(featureId, structureId, origin, rotation);
     }
 
     @Override
     public PlacementScope beginNestedPlacement(String structureId) {
-        return ((PlacementGuardHost) serverWorld).beginNestedPlacement(structureId);
+        if (!(serverWorld instanceof PNXServerWorld pnxWorld)) return PlacementScope.rejected();
+        return pnxWorld.beginNestedPlacement(structureId);
     }
 
     @Override

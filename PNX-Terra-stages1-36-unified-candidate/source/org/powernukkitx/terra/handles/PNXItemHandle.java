@@ -25,18 +25,12 @@ public final class PNXItemHandle implements ItemHandle {
 
     @Override
     public com.dfsek.terra.api.inventory.item.Enchantment getEnchantment(String id) {
-        String requested = id == null ? "" : id.trim();
-        if (requested.isEmpty()) throw new IllegalArgumentException("Enchantment identifier is empty");
-        String unqualified = requested.startsWith("minecraft:")
-                ? requested.substring("minecraft:".length()) : requested;
-        for (Enchantment enchantment : Enchantment.getRegisteredEnchantments(true)) {
-            var identifier = enchantment.getIdentifier();
-            if ((identifier != null && identifier.toString().equalsIgnoreCase(requested))
-                    || enchantment.getOriginalName().equalsIgnoreCase(unqualified)) {
-                return new PNXEnchantmentDelegate(enchantment);
-            }
-        }
-        throw new IllegalArgumentException("Unknown Terra enchantment identifier in PNX registry: " + requested);
+        String requested = normalize(id);
+        // Built-in PNX enchantments have numeric IDs and display/localization keys
+        // ("damage.all" etc). Look up the actual registered names, not a display label.
+        if (!Enchantment.getEnchantmentName2IDMap().containsKey(requested))
+            throw new IllegalArgumentException("Unknown Terra enchantment identifier in PNX registry: " + requested);
+        return new PNXEnchantmentDelegate(Enchantment.getEnchantment(requested));
     }
 
     @Override

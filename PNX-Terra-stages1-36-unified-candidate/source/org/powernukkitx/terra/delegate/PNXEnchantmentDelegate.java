@@ -34,10 +34,18 @@ public record PNXEnchantmentDelegate(org.powernukkitx.item.enchantment.Enchantme
 
     @Override
     public String getID() {
-        return innerEnchantment.getIdentifier() == null
-                ? innerEnchantment.getOriginalName()
-                : innerEnchantment.getIdentifier().toString();
+        if (innerEnchantment.getIdentifier() != null) return innerEnchantment.getIdentifier().toString();
+        int id = innerEnchantment.getId();
+        return org.powernukkitx.item.enchantment.Enchantment.getEnchantmentName2IDMap().entrySet().stream()
+                .filter(row -> row.getValue() == id).map(java.util.Map.Entry::getKey).sorted().findFirst()
+                .orElseThrow(() -> new IllegalStateException("Unregistered PNX enchantment " + id));
     }
+
+    // Metadata maps must recognize the same enchantment across detached PNX clones.
+    @Override public boolean equals(Object other) {
+        return other instanceof PNXEnchantmentDelegate d && getID().equals(d.getID());
+    }
+    @Override public int hashCode() { return getID().hashCode(); }
 
     @Override
     public int getMaxLevel() {

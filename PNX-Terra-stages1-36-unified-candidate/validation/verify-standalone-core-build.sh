@@ -188,7 +188,7 @@ grep -Fq 'compileOnly(files(providers.gradleProperty("pnxJar").get()))' "$ADAPTE
 
 parity_opts=()
 if [[ -n "${PNX_TERRA_EXACT_CATALOG:-}" ]]; then parity_opts+=(--catalog "$PNX_TERRA_EXACT_CATALOG"); fi
-python3 "$ROOT/validation/audit-staged-adapter-parity.py" "$ADAPTER" "${parity_opts[@]}"
+python3 "$ROOT/validation/audit-staged-adapter-parity.py" "$ADAPTER" --strict-release "${parity_opts[@]}"
 echo "[BUILD] PNX-Terra adapter against standalone Core JAR"
 run_gradle_retry "$ADAPTER" adapter "$PNX/gradlew" --daemon --build-cache --parallel --max-workers=2 -p "$ADAPTER" assemble shadowJar -PpnxJar="$PNX_BUILT_JAR" --stacktrace
 
@@ -203,6 +203,7 @@ python3 "$ROOT/validation/verify-pinned-addon-bundle.py" "$ADAPTER_JAR"
 python3 "$ROOT/validation/verify-adapter-shutdown.py" "$ADAPTER_JAR"
 java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/validation/ShippedJournalGuardProbe.java"
 java -XX:ActiveProcessorCount=2 -Xmx384m -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/validation/ShippedChunkAccessProbe.java"
+java -XX:ActiveProcessorCount=2 -Xmx512m -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/validation/ShippedRegistryDelegateProbe.java"
 if [[ -n "$EXACT_INVENTORY" ]]; then
   python3 "$ROOT/validation/verify-pack-block-states.py" --inventory "$EXACT_INVENTORY" --core "$PNX_BUILT_JAR" --adapter "$ADAPTER_JAR"
 fi
