@@ -23,7 +23,8 @@ old=${old_log[0]}
 bytes=$(stat -c%s "$old")
 available=$(df --output=avail -B1 "$(dirname "$out")" | tail -1)
 fixture=$(du -sb "$src/worlds" "$src/plugins/PNX-Terra/packs" "$adapter" | awk '{total+=$1}END{print total}')
-(( available > 3758096384 + fixture + 5*bytes + 67108864 )) || { echo "Insufficient space for a separate replay" >&2; exit 1; }
+db_bytes=$(du -sb "$src/worlds/world/db" | cut -f1)
+(( available > 3758096384 + fixture + db_bytes + 5*bytes + 67108864 )) || { echo "Insufficient space for a separate replay" >&2; exit 1; }
 mkdir "$out"
 cd "$out"
 mkdir -p plugins/PNX-Terra/journal
@@ -51,7 +52,9 @@ PY
 else
   cp "$old" "$wal"
 fi
-mkdir probe
+mkdir probe offline-verify
+verify_cp="$core:$adapter"
+javac -proc:none -J-XX:ActiveProcessorCount=1 -d offline-verify -cp "$verify_cp" "$root/VerifySmokePersistence.java"
 javac -proc:none -J-XX:ActiveProcessorCount=1 -d probe -cp "$core" "$root/SmokeRestartProbe.java"
 cat >probe/plugin.yml <<'YML'
 name: ResumeProbe
@@ -111,6 +114,19 @@ if grep -Eq 'Anchor population durably completed|Terra population failed|Failed 
   echo "Repeated population or runtime failure" >&2; exit 1
 fi
 cmp "$old" "$wal"
+# Read the runtime's actual journal identity and pack reach, not a hard-coded
+# seed or a best-case bound for a different version of Fantasy. Ambiguity fails.
+mapfile -t world_keys < <(sed -n 's/.*Placement journal recovered world=\([^ ]*\) walBytes=.*/\1/p' server.log | sort -u)
+mapfile -t reaches < <(sed -n 's/.*ConfigPack ready: id=overworld generationStages=[0-9][0-9]* dependencyReach=\([0-9][0-9]*\).*/\1/p' server.log | sort -u)
+[[ ${#world_keys[@]} == 1 && ${#reaches[@]} == 1 ]] || { echo "Missing or ambiguous restart world key or dependency reach" >&2; exit 1; }
+# iq80 can write even during recovery for a nominal read. VerifySmokePersistence
+# opens one disposable copy at a time; keep temp space on the checked filesystem.
+java -Xmx2560m -XX:ActiveProcessorCount=2 "-Djava.io.tmpdir=$out/offline-verify" \
+  -Dpnx.verify.legacyWithoutProjection=false -cp "$out/offline-verify:$verify_cp" \
+  org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence \
+  "$wal" "${world_keys[0]}" "${TARGET_X:-0}" "${TARGET_Z:-0}" "${reaches[0]}" \
+  "$src/worlds/world/db" "$out/worlds/world/db" >offline-verify.txt
 cat runner-status.txt
 grep -E 'Placement journal recovered|RESUMED |RESTART COMPLETE|Cross-chunk target persisted' server.log
-echo "PASS $mode: identical WAL, no repeat population"
+tail -1 offline-verify.txt
+echo "PASS $mode: identical WAL, five matching on-disk targets, no repeat population"

@@ -1,5 +1,17 @@
 # PNXRTP — предварительный пакет восстановления Codex
 
+## 2026-12-27 — strict restart gate; base 3a74e3a
+
+The restart runner now compares the five terrain fingerprints on two stopped LevelDB
+snapshots as a mandatory condition for PASS, in addition to the prior WAL and
+projection-receipt checks. The regression uses five synthetic targets and a real
+LevelDB backend; unchanged targets pass, an altered subchunk fails despite its
+unchanged WAL receipt, and a missing finalization marker fails. This is not a new
+server smoke result. See the latest entry in PROJECT_EXECUTION_LEDGER.md.
+The phone checkpoint describes f34890a; do not import its initial-login score logic
+into this branch. Next reproduce the ordinary player view (not a forced request)
+before altering demand lifetimes. No real Bedrock login or Nexuz run is claimed.
+
 Ветка синхронизирована с 4f9d2ac поверх 1c5d78e. Включены реестры f2ad203 и проверки восстановления. На копии Smoke9 (983948e) replay72 исключил последнее подтверждение из входного WAL. После открытия 5/5, добавлено ровно одно подтверждение, исходный WAL восстановлен побайтно. Следующая задача — исследование подключения Bedrock на базе 4f9d2ac.
 
 Реестры Terra, патч 62. Проверка JDK 21 на встроенных классах адаптера прошла. Команда ADAPTER_JAR=... bash validation/run-terra-api-tests.sh запускает два теста. Серверные результаты Smoke9 относятся к 983948e до патчей 61–62.
@@ -574,3 +586,14 @@ JDK 21 и 25 доступны в /workspace/.pnx-toolchains. Использов�
 0.9.32. Маршруты лугов, болотного русла и субтропического океана в d1b2621. Ancient Highlands, Enchanted Grove и его субтропический вариант получили профильные пещеры. Проверить реальные частоты и доступность сооружений на нескольких seed.
 
 0.9.33. Именной реестр R16 находится в начале PROJECT_COMPLETION_ROADMAP.md. Обновлять вместе с маршрутами и результатами проверки чанков. Проекты маяка и рынка требуют натурной проверки склона, высоты и проходов.
+
+## 2026-12-27 — replayed Core gate / exact phone archive
+
+The active integration workflow is `.github/workflows/standalone-terra-compat.yml`; it replays the candidate overlays onto Core `94366754702c88cdeea4a2f6316a6785c1099251`, Terra `016961c19c41c2501737599175937ae40699beb1` and adapter `74318b4a1eae95322550f12d5eb8a76d92a93731`. The stale `build.yml` branch chain remains different. Direct Gradle builds in this checkout do not attest the replayed artifact. Stage 1–55 including 54/55/59–62 applied to the three pinned checkouts; source comparison found semantic differences in request/retention/shutdown and seasonal hooks. Never overwrite this whole Core with an older Android checkout. The targeted `53f` patch preserves newer atomic completion detachment, shutdown backpressure and seasonal seams, while synchronizing only the definition and driving of registered intermediate targets. A compiled real replayed manager accepted an illegal transient target and timed out on a no-view intermediate request before this patch; the two cases and three existing scenarios pass after it. `ReplayedBoundedGenerationTest` is installed in the Core by the overlay and wired into `verify-standalone-core-build.sh`. Separate Android lifecycle candidate and public-base notes have different ancestry.
+
+The exact user ZIP SHA-256 is `90df084b0c5b7dd83de68cf047bcdbf88dd2eb1028f7e9808970d813f7cd05b5`. Do not substitute any default pack or publish the ZIP. Given this input and the original Core pin, run `python3 PNX-Terra-stages1-36-unified-candidate/validation/prepare-exact-phone-r16.py --zip /path/Fantasy-R16-config-pack.zip --pnx-root /path/to/9436675 --output /new/path/exact-result`. Requires Python 3.11+ and PyYAML. The output contains regenerated `OrigenBoundsCatalog.java`, the source-backed inventory, and `catalog-report.json`. Source tree digest `8c5ba0a2dc72a7b1e5078095abf6d5372678b4a78e56437c37e231ed48501e06`, generated Java digest `70e9be6999edf081a7a713345c752fcb9880d25399d1682a57eef6d94f08cd08`: 391 feature roots, 391 profiles (276 static, 115 runtime-bounded), all 169 fantasy script IDs represented. Changed ZIP, changed decoded tree or pre-existing output directory are rejected; original Core Git-pinned audit remains supported. `PinnedPackReach` remains unchanged; a 64-block historical reach is **not** authorized by these counts. No structure/biome quality, game client, or integrated server acceptance is conferred. Do not copy the candidate catalog over a differently sourced pack. Integrating a locally generated catalog and exact ZIP together, verifying actual addon bytecode, cold creation/real player view and restart equality on the target remain mandatory.
+
+
+Independent review found an explicit `Level.requestChunkGenerationToState(..., COMPLETE)` must drive neighbor lighting on a previously stored target with no player view; the initially copied direct-source force policy could time out. Reproduced on `NEEDS_CFRD` with missing neighbours, then kept the prior forced behavior exclusively for explicit COMPLETE and kept intermediate driving bounded. The replayed Core built with Gradle 9.9.3/Temurin 25.0.5.1 and ran the real Level delegate/manager gate (all six embedded scenarios passed), runnable JAR SHA-256 `85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496`. This is not a real persisted-world reopen. Current known concurrency follow-up: a partial requester sharing an ordinary pre-existing COMPLETE demand can observe a higher shared target; no two-player acceptance from this test.
+
+The full Terra monorepo build in this environment fails when the optional Java Fabric Loom platform tries an unavailable Unix socket. A PNX-only assembly, isolating Bukkit-common and **retaining all common addons**, succeeded on the same patched Terra pin with Gradle 8.12/Temurin 21.0.13.1 (125 Gradle tasks, 2m34); applicable aggregate and module build files were adjusted only in the isolated checkout. Bukkit-common SHA-256 `821dfb4d00e6ecdf09872922a93261d645a0ba4515919f999fcf1af33eeff573`. The generated exact-pack Java now embeds `archive-sha256:8c5ba0a2...` in per-profile evidence instead of the upstream repository label. Audit reads the mapping file only when its Git blob matches the pinned Core commit. Inventory remains static: 456 scripts marked UNKNOWN, 205 unresolved dynamic expressions, one unmatched property spelling `farmland[moisturized_amount=0]` in six crop scripts. Pack compilation and full world acceptance are separate gates.

@@ -1,5 +1,11 @@
 # Указатель и уточнение текущего статуса — 2026-12-18
 
+2026-12-27. Restart acceptance now enforces a pre/post pair of offline DB
+fingerprints (synthetic regression passed). Run the gate on a freshly built,
+integrated server plus the exact provided pack; then verify initial join, reload
+and two-player exploration at the operator’s updated 300% CPU, 6144 MB total
+memory and 25 GB disk. Measurements and production acceptance remain open.
+
 Обычный перезапуск и потеря последнего ChunkApplied проверены на копиях Smoke9. Реальное прерывание записи, клиент Bedrock, повторный вход на Nexuz и полная проверка текущей сборки остаются открытыми.
 
 Реестры Terra A117–A120 и A125 проверены на JDK 21. A121 не воспроизведено в замере аллокаций. Полная серверная проверка 61–62 на новой сборке остаётся открытой.

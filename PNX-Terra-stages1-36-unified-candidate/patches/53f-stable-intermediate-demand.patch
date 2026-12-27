@@ -1,0 +1,52 @@
+--- a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
++++ b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
+@@ -191,6 +191,9 @@
+     public CompletableFuture<IChunk> requestToState(
+             int chunkX, int chunkZ, ChunkGenerationState targetState, boolean force) {
+         Preconditions.checkNotNull(targetState, "targetState");
++        if (targetState != ChunkGenerationState.COMPLETE && !tasksByState.containsKey(targetState)) {
++            throw new IllegalArgumentException("Generation target is not a registered stable state: " + targetState);
++        }
+         final long chunkHash = Level.chunkHash(chunkX, chunkZ);
+         final GenerationDemand demand = demands.compute(
+                 chunkHash,
+@@ -205,13 +208,17 @@
+                 });
+         final CompletableFuture<IChunk> targetFuture = demand.futureFor(targetState);
+
++        // Partial requests have a bounded frontier of their own even without a player view.
++        // Force is reserved for completion of a whole chunk; it must not promote a partial target.
++        if (targetState != ChunkGenerationState.COMPLETE) driveDemand(demand);
++
+         IChunk loaded = level.getPhysicalChunkIfLoaded(chunkX, chunkZ);
+         if (loaded instanceof Chunk chunk) {
+             completeReachedWaiters(demand, chunk);
+             if (hasReachedTarget(chunk, demand)) {
+                 completeDemand(demand, chunk);
+             } else {
+-                if (force) {
++                if (force && targetState == ChunkGenerationState.COMPLETE) {
+                     driveDemand(demand);
+                 }
+                 tryEnqueueStableState(chunk);
+@@ -221,7 +228,7 @@
+             failDemand(demand, new IllegalStateException(
+                     "Chunk generation manager requires Chunk, got " + loaded.getClass().getName()));
+         } else {
+-            if (force) {
++            if (force && targetState == ChunkGenerationState.COMPLETE) {
+                 driveDemand(demand);
+             }
+             ensureDemandChunkAcquired(demand);
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -7461,7 +7461,8 @@
+      */
+     public CompletableFuture<IChunk> requestChunkGenerationToState(
+             int x, int z, ChunkGenerationState targetState) {
+-        return this.chunkGenerationManager.requestToState(x, z, targetState, true);
++        // A headless explicit COMPLETE (e.g. restart verification) must drive lighting neighbours.
++        return this.chunkGenerationManager.requestToState(x, z, targetState, targetState == ChunkGenerationState.COMPLETE);
+     }
+
+     public void generateChunk(int x, int z, boolean force) {

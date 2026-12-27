@@ -30,7 +30,8 @@ except ImportError:
     yaml = None
 
 PACK_ID = "overworld"
-PACK_SOURCE = "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681"
+UPSTREAM_PACK_SOURCE = "PolyhedralDev/TerraOverworldConfig@445848bc9f9f28fab1d760f01f9a552d93944681"
+PACK_SOURCE = UPSTREAM_PACK_SOURCE
 FALLBACK_RADIUS = 256
 MAX_CALL_DEPTH = 48
 MAX_OPERATIONS = 2_000_000
@@ -953,7 +954,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/** Generated from the pinned TerraOverworldConfig inventory. Do not edit manually. */
+/** Generated from the {"pinned TerraOverworldConfig inventory" if PACK_SOURCE == UPSTREAM_PACK_SOURCE else "identified extracted archive inventory"}. Do not edit manually. */
 public final class OrigenBoundsCatalog {{
     public static final String PACK_ID = "overworld";
     public static final String PACK_SOURCE = "{PACK_SOURCE}";
@@ -1066,6 +1067,11 @@ def main():
         raise AnalysisError("--minimum-roots must be positive")
 
     inventory = json.loads(args.inventory.read_text(encoding="utf-8"))
+    global PACK_SOURCE
+    tree = inventory.get("summary", {}).get("config_pack_tree_sha256")
+    if tree is not None and (not isinstance(tree, str) or not re.fullmatch(r"[0-9a-f]{64}", tree)):
+        raise AnalysisError("invalid archive-tree provenance in inventory")
+    PACK_SOURCE = f"archive-sha256:{tree}" if tree else UPSTREAM_PACK_SOURCE
     script_files = {}
     ambiguous_scripts = set()
     for item in inventory.get("scripts", []):

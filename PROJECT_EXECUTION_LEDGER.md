@@ -1,5 +1,39 @@
 # PNXRTP — журнал исполнения и восстановленная хронология
 
+2026-12-27. Comparison baseline only, not the operator's unpublished checkout.
+Core Java 25.0.5.1/Gradle 9.9.3 compiled; ForcedGenerationTest: 3/3 tests,
+no failures or skips (preloaded Mockito agent; automatic JVM attachment failed
+before running any test on the first attempt). The adapter component script
+returned zero with 53 PASS lines (2304 MiB test heap, 2 visible processors,
+release JAR providing NBT). These are not measurements of target-host performance.
+The independent BoundedGenerationDemandTest uses the actual manager, controlled
+storage/lighting/generator and one worker. A fresh 7x7 retained support view
+passed without forcing a demand, without acquiring any extra coordinates, and
+without bypassing the delayed neighbour. The center completed, became available
+and ran its post-lighting hook once. Not a Bedrock login, packet test, or Terra
+world test. Do not prescribe an additional view demand without reproducing
+the remaining stall on the exact build and ownership path.
+
+2026-12-27. Isolated branch from 3a74e3a. The restart runner previously required
+identical WAL and five completed requests, but invoked no offline comparison of
+the stored terrain. Historical manually compared Smoke9 evidence remains valid
+only for those old fixtures. Now the runner checks both stopped DBs against the
+same verified WAL and compares the five terrain hashes. The temporary DB is on
+the preflighted filesystem; the originals are never opened by iq80. Framing
+each hashed value with its length changes fingerprint values relative to old
+printed hashes; never compare a historical text digest with these, rerun both
+DBs with the same verifier. The check covers version, DATA_3D, section payloads,
+finalized-state marker and WAL/DB projection receipt, not entities or playability.
+
+Regression: compile validation/{VerifySmokePersistence,RestartStorageRegression}.java
+with the patched standalone core and adapter jars, then run
+`java -Xmx2304m -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$classes:$core:$adapter" org.powernukkitx.terra.crosschunk.journal.RestartStorageRegression`.
+The heap-only flag in this isolated synthetic test is never passed to the live server.
+Executed with JDK 25.0.5.1, actual adapter journal classes built from this tree,
+release JAR providing iq80/NBT and the current ChunkFinalizationState enum: unchanged
+targets PASS, altered subchunk and missing finalization marker both rejected.
+No production server or live Bedrock client was involved.
+
 2026-12-21. validation/run-smoke-restart.sh c PNX_JAR и ADAPTER_JAR, аргументы — остановленная копия smoke, новый каталог и режим restart или missing-ack. restart71 — 260 с, replay72 — 307 с. В обоих случаях 5/5, stop 1 с, результат validation/VerifySmokePersistence совпал с исходным по всем 5 хешам LevelDB. Вход клиента и режим crash не проверены.
 
 2026-12-21. TerraRegistryTest раньше допускал удаление через LockedRegistryImpl.keys. Теперь удаление запрещено, после 1000 замен в индексе один ключ. Проверены пропуски, коллизии имён, сброс, диагностика и независимые ключи. На JDK 21 исходный RegistryKey.hashCode не выделял памяти в прогретом тесте, поэтому его не меняли. Сборка GitHub Actions 50842811194 для 983948e прошла.

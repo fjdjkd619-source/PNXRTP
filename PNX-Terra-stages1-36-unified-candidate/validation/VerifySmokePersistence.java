@@ -43,11 +43,25 @@ public final class VerifySmokePersistence {
     }
 
     public static void main(String[] args) throws IOException {
-        if (args.length != 6) throw new IllegalArgumentException("wal worldKey centerX centerZ reachBlocks dbDir-or--");
+        if (args.length != 6 && args.length != 7)
+            throw new IllegalArgumentException("wal worldKey centerX centerZ reachBlocks dbDir-or-- [otherStoppedDbDir]");
         var check = new VerifySmokePersistence(args[1], Integer.parseInt(args[2]), Integer.parseInt(args[3]),
                 Integer.parseInt(args[4]));
         check.scan(Path.of(args[0]));
-        if (!args[5].equals("-")) check.verifyDB(Path.of(args[5]));
+        if (args[5].equals("-")) {
+            if (args.length == 7) throw new IllegalArgumentException("comparison requires two databases");
+            return;
+        }
+        var original = check.verifyDB(Path.of(args[5]));
+        if (args.length == 7) {
+            var resumed = check.verifyDB(Path.of(args[6]));
+            for (var entry : original.entrySet()) {
+                var pos = entry.getKey();
+                check.require(entry.getValue().equals(resumed.get(pos)), "terrain changed after restart " + pos
+                        + ": " + entry.getValue() + " -> " + resumed.get(pos));
+            }
+            System.out.println("PASS 5/5 matching before/after LevelDB terrain fingerprints");
+        }
     }
 
     private void scan(Path wal) throws IOException {
@@ -112,7 +126,8 @@ public final class VerifySmokePersistence {
         }
     }
 
-    private void verifyDB(Path db) throws IOException {
+    private Map<ChunkPos, String> verifyDB(Path db) throws IOException {
+        Map<ChunkPos, String> hashes = new TreeMap<>();
         require(applied.keySet().containsAll(targets.keySet()), "missing acknowledgements");
         Path temp = Files.createTempDirectory("pnx-verify-db-");
         try {
@@ -125,7 +140,7 @@ public final class VerifySmokePersistence {
             Options opts = new Options().createIfMissing(false).compressionType(CompressionType.ZLIB_RAW)
                     .paranoidChecks(true);
             try (DB copy = new Iq80DBFactory().open(temp.toFile(), opts)) {
-                for (var pos : targets.keySet()) verifyTarget(copy, pos);
+                for (var pos : targets.keySet()) hashes.put(pos, verifyTarget(copy, pos));
             }
         } finally {
             try (var files = Files.walk(temp)) {
@@ -133,9 +148,10 @@ public final class VerifySmokePersistence {
             }
         }
         System.out.println("PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements");
+        return hashes;
     }
 
-    private void verifyTarget(DB copy, ChunkPos pos) throws IOException {
+    private String verifyTarget(DB copy, ChunkPos pos) throws IOException {
         int x = pos.x(), z = pos.z();
         var reads = new ReadOptions().verifyChecksums(true);
         byte[] state = copy.get(LevelDBKeyUtil.CHUNK_FINALIZED_STATE.getKey(x, z), reads);
@@ -157,7 +173,7 @@ public final class VerifySmokePersistence {
                     }
                 }
             } else {
-                hash.update(value);
+                updateField(hash, value);
             }
         }
         int sections = 0;
@@ -166,11 +182,18 @@ public final class VerifySmokePersistence {
             if (value == null) continue;
             require(value.length > 0, "empty subchunk " + pos);
             hash.update((byte)y);
-            hash.update(value);
+            updateField(hash, value);
             sections++;
         }
         require(sections > 0, "no subchunks " + pos);
-        System.out.printf("LevelDB %s sections=%d terrain=%s%n", pos, sections, hex(hash));
+        String fingerprint = hex(hash);
+        System.out.printf("LevelDB %s sections=%d terrain=%s%n", pos, sections, fingerprint);
+        return fingerprint;
+    }
+
+    private static void updateField(MessageDigest hash, byte[] value) {
+        hash.update(ByteBuffer.allocate(Integer.BYTES).putInt(value.length).array());
+        hash.update(value);
     }
 
     private void require(boolean ok, String reason) throws IOException {

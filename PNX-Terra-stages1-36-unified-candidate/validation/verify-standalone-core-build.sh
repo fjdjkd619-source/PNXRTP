@@ -166,7 +166,8 @@ export PATH="$JAVA_HOME/bin:$PATH"
 java -version
 
 echo "[BUILD] Standalone PowerNukkitX Core (Java 25)"
-run_gradle_retry "$PNX" pnx ./gradlew --daemon --build-cache --parallel --max-workers=2 assemble buildForGithubAction --stacktrace
+run_gradle_retry "$PNX" pnx ./gradlew --daemon --build-cache --parallel --max-workers=2 assemble buildForGithubAction test \
+  --tests org.powernukkitx.level.generator.ReplayedBoundedGenerationTest --stacktrace
 PNX_BUILT_JAR="$PNX/build/powernukkitx.jar"
 [[ -s "$PNX_BUILT_JAR" ]] || { echo "Missing standalone Core runnable JAR: $PNX_BUILT_JAR" >&2; exit 1; }
 

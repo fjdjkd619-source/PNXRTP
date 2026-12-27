@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -31,6 +32,22 @@ YAML_FIELD = {
     "extends": re.compile(r"(?m)^extends:\s*([A-Za-z0-9_.:/-]+)\s*$"),
     "size": re.compile(r"(?m)^size:\s*([0-9]+)\s*$"),
 }
+
+
+def archive_tree_sha256(root: Path) -> str:
+    """Hash every regular file in a clean extracted pack; never follow links or skip content."""
+    digest = hashlib.sha256()
+    for path in sorted(root.rglob("*"), key=lambda p: p.relative_to(root).as_posix()):
+        if path.is_symlink():
+            raise ValueError(f"Link in extracted pack: {path.relative_to(root)}")
+        if path.is_dir():
+            continue
+        if not path.is_file():
+            raise ValueError(f"Non-regular entry in extracted pack: {path.relative_to(root)}")
+        digest.update(path.relative_to(root).as_posix().encode("utf-8") + b"\0")
+        with path.open("rb") as stream:
+            digest.update(hashlib.file_digest(stream, "sha256").digest())
+    return digest.hexdigest()
 
 
 def git_head(root: Path) -> str:
@@ -169,7 +186,9 @@ def parse_structure_yaml(path: Path, root: Path) -> dict | None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", required=True, type=Path)
-    parser.add_argument("--expected-head", required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--expected-head", help="expected Git revision of the upstream checkout")
+    source.add_argument("--expected-tree-sha256", help="exact file tree SHA-256 of a clean extracted archive (no .git)")
     parser.add_argument("--pnx-root", required=True, type=Path)
     parser.add_argument("--pnx-expected-head", required=True)
     parser.add_argument("--output", required=True, type=Path)
@@ -179,9 +198,15 @@ def main() -> int:
     if not root.is_dir() or not pnx_root.is_dir():
         raise SystemExit("ConfigPack and PNX checkout directories must exist")
 
-    actual_head = git_head(root)
-    if actual_head != args.expected_head:
-        raise SystemExit(f"ConfigPack HEAD mismatch: expected {args.expected_head}, got {actual_head}")
+    actual_head = actual_tree = None
+    if args.expected_head is not None:
+        actual_head = git_head(root)
+        if actual_head == "unknown" or actual_head != args.expected_head:
+            raise SystemExit(f"ConfigPack HEAD mismatch: expected {args.expected_head}, got {actual_head}")
+    else:
+        actual_tree = archive_tree_sha256(root)
+        if actual_tree != args.expected_tree_sha256:
+            raise SystemExit(f"ConfigPack tree SHA-256 mismatch: expected {args.expected_tree_sha256}, got {actual_tree}")
     pnx_head = git_head(pnx_root)
     if pnx_head != args.pnx_expected_head:
         raise SystemExit(f"PNX HEAD mismatch: expected {args.pnx_expected_head}, got {pnx_head}")
@@ -189,6 +214,11 @@ def main() -> int:
     mapping_path = pnx_root / "src/main/resources/mappings/blocks.json"
     if not mapping_path.is_file():
         raise SystemExit(f"Pnx block mapping registry missing: {mapping_path}")
+    mapping_blob = subprocess.check_output(
+        ["git", "-C", str(pnx_root), "rev-parse", "HEAD:src/main/resources/mappings/blocks.json"], text=True).strip()
+    working_blob = subprocess.check_output(["git", "-C", str(pnx_root), "hash-object", str(mapping_path)], text=True).strip()
+    if working_blob != mapping_blob:
+        raise SystemExit("PNX mapping resource differs from the verified Core revision")
     pnx_mapping = json.loads(mapping_path.read_text(encoding="utf-8"))
     pnx_state_keys = set(pnx_mapping)
     pnx_normalized_keys = {normalize_block_state(value) for value in pnx_state_keys}
@@ -399,9 +429,11 @@ def main() -> int:
     )
     status_counts = Counter(record["status"] for record in script_records)
     summary = {
-        "config_pack": "PolyhedralDev/TerraOverworldConfig",
+        "config_pack": "PolyhedralDev/TerraOverworldConfig" if actual_head else "extracted archive",
         "config_pack_head": actual_head,
+        "config_pack_tree_sha256": actual_tree,
         "pnx_head": pnx_head,
+        "pnx_mapping_blob": mapping_blob,
         "terra_script_count": len(scripts),
         "sponge_schematic_count": len(schematics),
         "sponge_schematic_palette_state_count": schematic_palette_state_count,

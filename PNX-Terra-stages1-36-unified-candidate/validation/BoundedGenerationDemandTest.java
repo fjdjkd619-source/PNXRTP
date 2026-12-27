@@ -34,8 +34,12 @@ public final class BoundedGenerationDemandTest {
 
     public static void main(String[] args) throws Exception {
         try (ForkJoinPool pool = new ForkJoinPool(1)) {
+            new BoundedGenerationDemandTest(pool, true).testTargetValidation();
+            new BoundedGenerationDemandTest(pool, true).testPassiveIntermediateDriving(pool);
+            new BoundedGenerationDemandTest(pool, true).testHeadlessRestartComplete(pool);
             new BoundedGenerationDemandTest(pool, true).test(pool);
             new BoundedGenerationDemandTest(pool, false).testDefaultNeighbourhood();
+            new BoundedGenerationDemandTest(pool, true).testFreshRetainedView(pool);
         }
         System.out.println("BoundedGenerationDemandTest: PASS");
     }
@@ -112,6 +116,45 @@ public final class BoundedGenerationDemandTest {
         return new ChunkGenerationTask(from.name(), from, active, to, from, "first", "last", dependency);
     }
 
+    private void testTargetValidation() {
+        try {
+            manager.requestToState(50, 50, GENERATING, false);
+            throw new AssertionError("active generation state accepted as a stable target");
+        } catch (IllegalArgumentException expected) {
+            check(acquisitions.get() == 0, "an invalid target acquired a chunk");
+        }
+    }
+
+    private void testPassiveIntermediateDriving(ForkJoinPool pool) throws Exception {
+        int x = 20, z = 20;
+        Chunk target = chunk(x, z, NEEDS_STRUCTURE_PP);
+        var result = manager.requestToState(x, z, NEEDS_POPULATION, false);
+        check(result.get(5, TimeUnit.SECONDS) == target, "unforced intermediate result");
+        check(pool.awaitQuiescence(10, TimeUnit.SECONDS), "unforced intermediate did not drain");
+        check(target.getGenerationState() == NEEDS_POPULATION, "drove beyond requested boundary");
+        check(acquisitions.get() == 8, "unforced eligible dependency frontier expected 8, got " + acquisitions);
+        check(promotions.get() == 0 && !manager.hasCompleteDemand(x, z), "unexpected COMPLETE demand");
+        for (var n : references.values()) check(n.get() == 0, "unforced intermediate leaked a hold");
+    }
+
+    private void testHeadlessRestartComplete(ForkJoinPool pool) throws Exception {
+        // A restart probe uses Level's explicit generation API, not a physical player view.
+        // Invoke its real delegate against this fixture manager, including the argument that
+        // controls dependency driving. Mockito fixture suppresses unrelated full-server boot.
+        var field = Level.class.getDeclaredField("chunkGenerationManager");
+        field.setAccessible(true);
+        field.set(level, manager);
+        doCallRealMethod().when(level).requestChunkGenerationToState(anyInt(), anyInt(), any());
+        int x = 20, z = 20;
+        Chunk target = chunk(x, z, NEEDS_CFRD);
+        var ready = level.requestChunkGenerationToState(x, z, COMPLETE);
+        check(ready.get(5, TimeUnit.SECONDS) == target, "resumed headless COMPLETE result");
+        check(pool.awaitQuiescence(10, TimeUnit.SECONDS), "headless restart work did not drain");
+        check(target.getGenerationState() == COMPLETE, "resumed target not COMPLETE");
+        check(acquisitions.get() > 0 && views.isEmpty(), "restart fixture must drive missing neighbours with no view");
+        for (var n : references.values()) check(n.get() == 0, "headless completion leaked a hold");
+    }
+
     private void test(ForkJoinPool pool) throws Exception {
         Chunk center = chunk(0, 0, NEEDS_POPULATION);
         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) chunk(x, z, NEEDS_POPULATION);
@@ -145,6 +188,33 @@ public final class BoundedGenerationDemandTest {
         manager.requestView(-9, -10);
         check(pool.awaitQuiescence(10, TimeUnit.SECONDS), "resumed queue");
         check(resumed.getGenerationState() == COMPLETE && promotions.get() == 2, "view failed to resume storage");
+    }
+
+    /** No direct COMPLETE waiter, no pre-generated neighbours and no forced neighbourhood. */
+    private void testFreshRetainedView(ForkJoinPool pool) throws Exception {
+        final int radius = 3;
+        for (int x = -radius; x <= radius; x++) for (int z = -radius; z <= radius; z++) {
+            views.add(Level.chunkHash(x, z));
+            chunk(x, z, NEEDS_GENERATION);
+        }
+        // Acquire the physical support view as a batch, as during an ordinary player view
+        // update. Do not feed COMPLETE neighbours, which would mask a blocked frontier.
+        for (Chunk c : chunks.values()) manager.onChunkViewAcquired(c);
+        manager.onChunkViewAcquisitionComplete();
+        manager.requestView(0, 0);
+        entered.get(15, TimeUnit.SECONDS);
+        check(!manager.hasCompleteDemand(0, 0), "test must not force a direct COMPLETE waiter");
+        check(chunks.get(Level.chunkHash(0, 0)).getGenerationState() != COMPLETE,
+                "view completed before its last lighting neighbour");
+        pending.complete(null);
+        check(pool.awaitQuiescence(15, TimeUnit.SECONDS), "fresh retained view did not drain");
+        Chunk center = chunks.get(Level.chunkHash(0, 0));
+        check(center.getGenerationState() == COMPLETE, "fresh retained view stalled: "
+                + manager.getGenerationDiagnostic(0, 0));
+        verify(generator, times(1)).afterInitialLighting(center);
+        verify(center, atLeastOnce()).setAvailable(true);
+        check(acquisitions.get() == 0, "test expanded beyond its provided support view");
+        for (var value : references.values()) check(value.get() == 0, "leaked view generation task");
     }
 
     private void testDefaultNeighbourhood() {

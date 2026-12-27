@@ -208,6 +208,19 @@ echo "[PNX-Terra] Applying Stages 1–47: complete"
 
 git -C "$PNX" apply --check "$ROOT/patches/56-regional-surface.patch"
 git -C "$PNX" apply "$ROOT/patches/56-regional-surface.patch"
+# This contract belongs to the standalone scheduler; do not install it in a legacy Core.
+for arg in "${args[@]}"; do
+  [[ "$arg" == "--standalone-core" ]] || continue
+  # Keep the replayed CI Core aligned with registered intermediate target semantics.
+  git -C "$PNX" apply --check "$ROOT/patches/53f-stable-intermediate-demand.patch"
+  git -C "$PNX" apply "$ROOT/patches/53f-stable-intermediate-demand.patch"
+  # These tests must execute on the replayed Core, not a separate source checkout.
+  for test in BoundedGenerationDemandTest ReplayedBoundedGenerationTest; do
+    install -D "$ROOT/validation/$test.java" \
+      "$PNX/src/test/java/org/powernukkitx/level/generator/$test.java"
+  done
+  break
+done
 
 # Register a Level.close() bridge so world unload and server shutdown drain
 # world-scoped persistence owners before the Level provider is released.

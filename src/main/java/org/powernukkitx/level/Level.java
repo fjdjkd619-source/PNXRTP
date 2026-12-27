@@ -7476,7 +7476,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
      */
     public CompletableFuture<IChunk> requestChunkGenerationToState(
             int x, int z, ChunkGenerationState targetState) {
-        return this.chunkGenerationManager.requestToState(x, z, targetState, false);
+        // A headless explicit COMPLETE (e.g. restart verification) must drive lighting neighbours.
+        return this.chunkGenerationManager.requestToState(x, z, targetState, targetState == ChunkGenerationState.COMPLETE);
     }
 
     public void syncGenerateChunk(int x, int z) {
