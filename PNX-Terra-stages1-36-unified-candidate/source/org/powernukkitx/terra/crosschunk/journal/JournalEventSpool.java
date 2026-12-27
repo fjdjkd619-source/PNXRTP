@@ -64,33 +64,47 @@ final class JournalEventSpool implements AutoCloseable {
                 JournalCheckpoint.writeEvent(encoded, checkedEvent);
             }
             byte[] payload = bytes.toByteArray();
-            if (payload.length == 0 || payload.length > MAX_EVENT_BYTES)
-                throw new IOException("Event spool record length is outside the accepted range");
-            long recordBytes = Integer.BYTES + (long) payload.length + Integer.BYTES;
-            if (recordBytes > MAX_SPOOL_BYTES - bytesWritten)
-                throw new IOException("Event spool disk quota exceeded");
-            CRC32C crc = new CRC32C();
-            crc.update(payload, 0, payload.length);
-            // The maintenance envelope is headroom for other scratch artifacts, not a substitute
-            // for admitting each spool record against the FileStore's current usable space.
-            JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserve(path, recordBytes);
-            try {
-                output.writeInt(payload.length);
-                output.write(payload);
-                output.writeInt((int) crc.getValue());
-                output.flush();
-                bytesWritten += recordBytes;
-                eventCount++;
-            } catch (IOException | RuntimeException | Error failure) {
-                poisoned = true;
-                diskReservation.retain();
-                retainedDiskReservation = diskReservation;
-                throw failure;
-            } finally {
-                diskReservation.close();
-            }
+            appendEncoded(payload, 0, payload.length);
         } finally {
             heapReservation.close();
+        }
+    }
+
+    /** Only the already-validated v4 placement subset: checkpoint/spool placement fields
+     * are exactly v4 WAL placement bytes after the version octet. Caller owns the independent
+     * frame reservation; no event materialization or re-encoding. */
+    void appendValidatedBlockOnlyV4(byte[] frame) throws IOException {
+        ensureWritable();
+        if (eventCount >= MAX_EVENTS || frame.length < 11 || frame[0] != 4 || frame[1] != 1)
+            throw new IOException("Invalid validated v4 placement history");
+        appendEncoded(frame, 1, frame.length - 1);
+    }
+
+    private void appendEncoded(byte[] payload, int from, int length) throws IOException {
+        if (length == 0 || length > MAX_EVENT_BYTES)
+            throw new IOException("Event spool record length is outside the accepted range");
+        long recordBytes = Integer.BYTES + (long) length + Integer.BYTES;
+        if (recordBytes > MAX_SPOOL_BYTES - bytesWritten)
+            throw new IOException("Event spool disk quota exceeded");
+        CRC32C crc = new CRC32C();
+        crc.update(payload, from, length);
+        // The maintenance envelope is headroom for other scratch artifacts, not a substitute
+        // for admitting each spool record against the FileStore's current usable space.
+        JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserve(path, recordBytes);
+        try {
+            output.writeInt(length);
+            output.write(payload, from, length);
+            output.writeInt((int) crc.getValue());
+            output.flush();
+            bytesWritten += recordBytes;
+            eventCount++;
+        } catch (IOException | RuntimeException | Error failure) {
+            poisoned = true;
+            diskReservation.retain();
+            retainedDiskReservation = diskReservation;
+            throw failure;
+        } finally {
+            diskReservation.close();
         }
     }
 

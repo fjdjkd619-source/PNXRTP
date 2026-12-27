@@ -76,6 +76,18 @@ public final class PlacementJournal implements AutoCloseable {
     }
     PlacementJournal(Path path,boolean groupedDerivedRecovery,
                      JournalShardedIndex.RecoveryBarrierObserver recoveryObserver) throws IOException {
+        this(path, groupedDerivedRecovery, recoveryObserver, false);
+    }
+
+    /** Package-private coalesced-v4 replay experiment. No production caller can select it.
+     * Only complete WAL-only inputs, block-only placements, and ordinary compact metadata events.
+     * Complex/older records, checkpoints, in-progress compaction or torn tails refuse; they are
+     * never discarded or silently skipped. The normal public constructor remains unchanged. */
+    static PlacementJournal openBlockOnlyCopyForTest(Path path) throws IOException {
+        return new PlacementJournal(path, false, JournalShardedIndex.RecoveryBarrierObserver.NONE, true);
+    }
+    private PlacementJournal(Path path,boolean groupedDerivedRecovery,
+                     JournalShardedIndex.RecoveryBarrierObserver recoveryObserver, boolean blockOnly) throws IOException {
         this.path = Objects.requireNonNull(path, "path");
         this.checkpointPath = path.resolveSibling(path.getFileName() + ".checkpoint");
         this.compactionMarkerPath = path.resolveSibling(path.getFileName() + ".compact");
@@ -106,6 +118,9 @@ public final class PlacementJournal implements AutoCloseable {
             // reservations for verified-deleted scratch cannot block the recovery that clears it.
             boolean empty = hasNoRecoveryInput();
             maintenanceLease = JournalMaintenanceGate.acquireForRecovery();
+            if (blockOnly && (JournalFileSystem.exists(checkpointPath, LinkOption.NOFOLLOW_LINKS)
+                    || JournalFileSystem.exists(compactionMarkerPath, LinkOption.NOFOLLOW_LINKS)))
+                throw new IOException("Block-only replay requires a WAL-only copy without checkpoint/marker");
             if (empty && !hasNoRecoveryInput())
                 throw new IOException("Recovery input changed while awaiting journal admission");
             // Scratch files are never authoritative. The exclusive WAL lock makes it safe
@@ -115,7 +130,7 @@ public final class PlacementJournal implements AutoCloseable {
             JournalCommittedDiskUsage.registerActiveScratch(scratchDirectory);
             clearDerivedIndexDirectory(indexDirectory);
             JournalDiskBudget.releaseRetainedUnder(indexDirectory);
-            maintenanceLease.reserveForRecovery(path, empty
+            maintenanceLease.reserveForRecovery(path, empty || blockOnly
                     ? 16L * 1024L * 1024L : 1060L * 1024L * 1024L);
             // Reconcile once after startup cleanup and before recovery writes. This captures
             // every unopened sibling WAL while excluding this world's active scratch tree.
@@ -124,9 +139,13 @@ public final class PlacementJournal implements AutoCloseable {
             placementStore = group ? JournalShardedIndex.createUnpublished(indexDirectory)
                                    : new JournalShardedIndex(indexDirectory);
             history = createHistorySpool();
-            loadCheckpoint();
-            finishInterruptedCompaction();
-            recover();
+            if (blockOnly) {
+                recoverBlockOnlyCopy();
+            } else {
+                loadCheckpoint();
+                finishInterruptedCompaction();
+                recover();
+            }
             if(group)placementStore=placementStore.publishRecoveredTree(recoveryObserver);
             channel.position(channel.size());
             if(group)recoveryObserver.before("final-reconcile",indexDirectory);
@@ -1238,6 +1257,86 @@ public final class PlacementJournal implements AutoCloseable {
         channel.force(true);
         Files.delete(compactionMarkerPath);
         forceDirectory(path.toAbsolutePath().getParent());
+    }
+
+    /** Linear validation of opaque block bytes, never materializing one object per write.
+     * Unlike ordinary restart, this opt-in experiment accepts no checkpoint/marker or tail
+     * repair and cannot replay a complex placement. Final live mutations still use ordinary
+     * journal code. Exact persisted/derived bytes are compared in separate JVM tests. */
+    private void recoverBlockOnlyCopy() throws IOException {
+        long start = System.nanoTime(), size = channel.size();
+        var header=ByteBuffer.allocate(HEADER_BYTES); var trailer=ByteBuffer.allocate(TRAILER_BYTES);
+        for(long offset=0;offset<size;){
+            header.clear(); if(size-offset<HEADER_BYTES || !readFully(channel,header,offset))
+                throw corruption(offset,"block-only copy requires complete header");
+            header.flip(); if(header.getInt()!=MAGIC)throw corruption(offset,"bad block-only frame magic");
+            int len=header.getInt();
+            if(len<10 || len>MAX_FRAME || size-offset<HEADER_BYTES+(long)len+TRAILER_BYTES)
+                throw corruption(offset,"block-only copy requires complete bounded frame");
+            // Hold the raw input and reserve capacity for one previously indexed maximum
+            // value (duplicate comparison), decoded UTF-8 keys, bounded 256-target set,
+            // metadata scratch and frame copies. The separate shard lock/reservation still
+            // covers actual shard read/rewrite. Do not retain frame buffers across iterations.
+            long envelope = JournalHeapBudget.estimateWeight(len,2,MAX_FRAME+24L*1024*1024);
+            var held=JournalHeapBudget.reserve(envelope);
+            try {
+                byte[] raw=new byte[len];trailer.clear();
+                if(!readFully(channel,ByteBuffer.wrap(raw),offset+HEADER_BYTES)
+                        || !readFully(channel,trailer,offset+HEADER_BYTES+(long)len))
+                    throw corruption(offset,"short block-only payload");
+                var crc=new CRC32C();crc.update(raw,0,len);trailer.flip();
+                if((int)crc.getValue()!=trailer.getInt())throw corruption(offset,"CRC32C mismatch");
+                if(raw[0]!=VERSION || rawSequence(raw)!=nextSequence)
+                    throw corruption(offset,"unsupported version or sequence");
+                if(raw[1]==PLACEMENT)acceptBlockOnlyV4(raw);
+                else {
+                    if(raw[1]!=ANCHOR_STARTED && raw[1]!=ANCHOR_COMPLETE && raw[1]!=CHUNK_APPLIED)
+                        throw corruption(offset,"unsupported nonplacement event");
+                    if(len>2*1024*1024)throw corruption(offset,"oversized nonplacement metadata");
+                    acceptRecovered(decode(raw),raw);
+                }
+                nextSequence++;offset+=HEADER_BYTES+(long)len+TRAILER_BYTES;
+            } catch(EOFException | IllegalArgumentException ex) {throw new IOException("Invalid block-only frame at "+offset,ex);}
+            finally {held.close();}
+        }
+        recoveryDurationNanos=System.nanoTime()-start;
+    }
+
+    private void acceptBlockOnlyV4(byte[] raw) throws IOException {
+        if(history.eventCount()>=MAX_RETAINED_EVENTS)
+            throw capacityExceeded("recovered journal event history",history.eventCount(),MAX_RETAINED_EVENTS);
+        var targets=new TreeSet<ChunkPos>();
+        final PlacementKey key;
+        try(var in=new DataInputStream(new ByteArrayInputStream(raw))){
+            in.skipNBytes(10);key=new PlacementKey(readWorldKey(in),in.readLong(),new ChunkPos(in.readInt(),in.readInt()),
+                readString(in),readString(in),in.readInt(),in.readInt(),in.readInt(),in.readInt(),in.readLong());
+            int count=in.readInt();
+            if(count<=0 || count>2_000_000)throw new IOException("Invalid block-only write count");
+            int lastX=0,lastZ=0;
+            for(int i=0;i<count;i++){
+                int x=in.readInt();in.readInt();int z=in.readInt(),layer=in.readUnsignedByte(),n=in.readInt();
+                if(layer>1 || n<1 || n>65536)throw new IOException("Invalid block-only layer/state payload");
+                in.skipNBytes(n);int cx=x>>4,cz=z>>4;
+                if(i==0 || cx!=lastX || cz!=lastZ){
+                    PlacementRecord.addTarget(targets,new ChunkPos(cx,cz));lastX=cx;lastZ=cz;
+                }
+            }
+            if(in.readInt()!=0 || in.readInt()!=0 || in.readInt()!=0 || in.read()!=-1)
+                throw new IOException("Block-only replay refuses auxiliary intents or trailing bytes");
+        }
+        String id=key.stableId();byte[] prior=placementStore.get("placements",id);
+        if(prior!=null) {
+            // Every previous row here came from this same validated v4 block-only parser;
+            // encoded strict UTF-8 + all fields are canonical. Seq is not placement identity.
+            if(prior.length<10 || prior[0]!=VERSION || prior[1]!=PLACEMENT
+                || !Arrays.equals(prior,10,prior.length,raw,10,raw.length))
+                throw new IOException("Duplicate placement key collision in WAL");
+        } else {
+            if(targets.size()>MAX_TARGET_LINKS-retainedTargetIndexEntries)
+                throw capacityExceeded("placement-to-target index entries",retainedTargetIndexEntries+targets.size(),MAX_TARGET_LINKS);
+            placementStore.put("placements",id,raw);placementCount++;indexPlacement(id,targets);
+        }
+        history.appendValidatedBlockOnlyV4(raw);
     }
 
     private void recover() throws IOException {

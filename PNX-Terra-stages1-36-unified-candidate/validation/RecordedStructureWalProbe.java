@@ -23,10 +23,12 @@ public final class RecordedStructureWalProbe {
         }
         return HexFormat.of().formatHex(digest.digest());
     }
-    static void coldRead(Path out) throws Exception {
+    @FunctionalInterface public interface JournalOpener { PlacementJournal open(Path file) throws IOException; }
+    static void coldRead(Path out) throws Exception { coldRead(out, PlacementJournal::new); }
+    public static void coldRead(Path out, JournalOpener opener) throws Exception {
         Properties p=new Properties();try(var stream=Files.newInputStream(out.resolve("expected.properties"))){p.load(stream);}
         var anchor=new ChunkPos(0,0);String name="private-geometry-diagnostic";long begin=System.nanoTime();int samples=0;boolean full=false;
-        try(var j=new PlacementJournal(out.resolve("segmented-record.wal"))){
+        try(var j=opener.open(out.resolve("segmented-record.wal"))){
             if(!j.isAnchorCompleted(name,anchor))throw new AssertionError("incomplete anchor");
             for(String key:p.stringPropertyNames().stream().filter(k->k.startsWith("target.")).sorted().toList()){
                 String[] xz=key.substring(7).split(",");var t=new ChunkPos(Integer.parseInt(xz[0]),Integer.parseInt(xz[1]));var rows=j.placementsFor(t);

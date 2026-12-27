@@ -60,7 +60,7 @@ public record PlacementRecord(PlacementKey key, List<BlockWrite> writes,
         return Collections.unmodifiableSet(result);
     }
 
-    private static void addTarget(Set<ChunkPos> targets, ChunkPos target) {
+    static void addTarget(Set<ChunkPos> targets, ChunkPos target) {
         targets.add(target);
         if (targets.size() > MAX_TARGET_CHUNKS_PER_PLACEMENT)
             throw new IllegalArgumentException("Placement spans more than " + MAX_TARGET_CHUNKS_PER_PLACEMENT

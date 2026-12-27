@@ -38,7 +38,7 @@ def load_delta(base, repo, index):
  return delta
 INDEX_SHA256='542be61afd7c368e7e339beb1bdbe4e7ec990c8d3be9c71e207b7d2e7938dd8a'
 def main():
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--base',required=True,type=Path);source=ap.add_mutually_exclusive_group(required=True);source.add_argument('--git',type=Path);source.add_argument('--connector-dir',type=Path);ap.add_argument('--connector-index',type=Path);ap.add_argument('--core-source',required=True,type=Path);ap.add_argument('--output',required=True,type=Path);ap.add_argument('--root',action='append',help='Only select listed IDs. Default: require all 169 rich scripts and all 143 associated changed distributors.');ap.add_argument('--scoped-proof',action='store_true',help='Opt into additional closed, fail-closed pure-block proof (no existing certificate reused)');ap.add_argument('--registered-sanctuary-material',action='store_true',help='Fix the unregistered mud-brick carving only in the independently pinned termite-cathedral source');a=ap.parse_args()
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--base',required=True,type=Path);source=ap.add_mutually_exclusive_group(required=True);source.add_argument('--git',type=Path);source.add_argument('--connector-dir',type=Path);ap.add_argument('--connector-index',type=Path);ap.add_argument('--core-source',required=True,type=Path);ap.add_argument('--output',required=True,type=Path);ap.add_argument('--root',action='append',help='Only select listed IDs. Default: require all 169 rich scripts and all 143 associated changed distributors.');ap.add_argument('--scoped-proof',action='store_true',help='Opt into additional closed, fail-closed pure-block proof (no existing certificate reused)');ap.add_argument('--registered-sanctuary-material',action='store_true',help='Fix the unregistered mud-brick carving only in the independently pinned termite-cathedral source');ap.add_argument('--island-canopy-axis',action='store_true',help='Repair only the two reviewed missing Z offsets in the pinned rich medium island spruce canopy');a=ap.parse_args()
  base=a.base.resolve();dest=a.output.resolve()
  if dest.exists() or dest==base or base in dest.parents:ap.error('new output outside the verified input required')
  if audit.archive_tree_sha256(base)!=PHONE:ap.error('wrong base: preserve exact phone improvements')
@@ -72,6 +72,10 @@ def main():
      old=b'"minecraft:chiseled_mud_bricks"';new=b'"minecraft:chiseled_sandstone"'
      if new_id!='82071bdf1aea68664352b5e168f512803c6b8b93' or raw.count(old)!=1:raise ValueError('review exact material change again')
      raw=raw.replace(old,new);repairs.append({'id':sid,'originalBlob':new_id,'newBlob':blob(raw),'replacements':1,'reason':'Unregistered carved mud brick on 7x7 sanctuary floor; use existing registered carved warm sandstone, not air. No coordinates or distribution changed.'})
+    if a.island_canopy_axis and sid=='fantasy_floating_island' and path==script:
+     old=b'block(x+dx,y+h,z,"minecraft:spruce_leaves",true);';new=old.replace(b',z,',b',z+dz,')
+     if new_id!='85eaea465288c8ae642c346d4dbc2a4148d12cf0' or raw.count(old)!=2:raise ValueError('review exact spruce crown sources again')
+     raw=raw.replace(old,new);repairs.append({'id':sid,'originalBlob':new_id,'newBlob':blob(raw),'replacements':2,'reason':'Apply both horizontal loop offsets to canopy leaves, instead of collapsing the crown onto one Z coordinate. Spruce eligibility, density, soils, trunk, and island geometry are unchanged.'})
     effective[path]=raw
   matrix.append({'id':sid,'script':script,'phoneScriptBlob':delta[script][0],'privateScriptBlob':delta[script][1],'feature':feat,'pairedFeatureChanged':changed,'sourceSelection':status,'artisticAcceptance':False})
  if missing:raise ValueError('missing verified private sources; NO partial substitution: '+', '.join(missing))
