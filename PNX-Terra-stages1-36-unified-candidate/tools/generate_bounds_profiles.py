@@ -1142,7 +1142,11 @@ def main():
                         # Old syntactic analysis sometimes *succeeds with an underbound*,
                         # e.g. earlier burial_mound Y max 7 vs actual 9. Use the complete
                         # typed proof first, never collapse its result to a smaller old box.
-                        p = analyze(script_files[sid.casefold()].read_text(encoding="utf-8"), sid, sys.modules[__name__])
+                        from r16_roost_profile import profile as bounded_roost
+                        text = script_files[sid.casefold()].read_text(encoding="utf-8")
+                        p = bounded_roost(text, sid, sys.modules[__name__])
+                        if p is None:
+                            p = analyze(text, sid, sys.modules[__name__])
                     except AnalysisError:
                         p = static_script(sid, script_files, schematics=schematic_candidates)
                 else:
