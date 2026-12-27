@@ -26,7 +26,8 @@ import java.nio.file.StandardCopyOption;
 /** Terra 6.6.1 platform bootstrap adapted to the standalone PNX lifecycle. */
 public final class PNXPlatform extends AbstractPlatform {
     private static volatile PNXPlatform instance;
-    private volatile ConfigPack verifiedPack;
+    private record VerifiedPack(ConfigPack pack, PinnedPackReach.Snapshot snapshot) {}
+    private volatile VerifiedPack verifiedPack;
     private static final PNXWorldHandle WORLD_HANDLE = new PNXWorldHandle();
     private static final PNXItemHandle ITEM_HANDLE = new PNXItemHandle();
     public static final File DATA_PATH;
@@ -71,6 +72,16 @@ public final class PNXPlatform extends AbstractPlatform {
         return instance;
     }
 
+    private java.util.Optional<String> verifiedAddonStamp = java.util.Optional.empty();
+    @Override
+    protected com.dfsek.terra.addon.InternalAddon loadAddons() {
+        var path = DATA_PATH.toPath().resolve("addons");
+        var before = PinnedPackReach.captureAddons(path);
+        var addon = super.loadAddons();
+        if (before.isPresent() && before.equals(PinnedPackReach.captureAddons(path))) verifiedAddonStamp = before;
+        return addon;
+    }
+
     private static PNXBiomeDelegate parseBiome(String identifier) {
         int registeredId = Registries.BIOME.getBiomeId(identifier);
         if (identifier.equals("minecraft:" + Registries.BIOME.getBiomeName(registeredId))) {
@@ -83,8 +94,9 @@ public final class PNXPlatform extends AbstractPlatform {
         return PNXAdapter.adapt(id);
     }
 
-    private void verifyPack(java.util.Optional<String> before) {
-        if (before.isEmpty() || !before.equals(PinnedPackReach.capture(DATA_PATH.toPath().resolve("packs")))) return;
+    private void verifyPack(java.util.Optional<PinnedPackReach.Snapshot> before) {
+        if (verifiedAddonStamp.isEmpty() || !verifiedAddonStamp.equals(PinnedPackReach.captureAddons(DATA_PATH.toPath().resolve("addons")))
+                || before.isEmpty() || !before.equals(PinnedPackReach.capture(DATA_PATH.toPath().resolve("packs")))) return;
         var loaded = getConfigRegistry().entries();
         if (loaded.size() != 1) return;
         ConfigPack pack = loaded.iterator().next();
@@ -95,11 +107,12 @@ public final class PNXPlatform extends AbstractPlatform {
         for (var stage : pack.getStages()) {
             if (!stage.getClass().getName().equals("com.dfsek.terra.addons.generation.feature.FeatureGenerationStage")) return;
         }
-        verifiedPack = pack;
+        verifiedPack = new VerifiedPack(pack, before.orElseThrow());
     }
 
     int dependencyReach(ConfigPack pack) {
-        return PinnedPackReach.forPack(pack == verifiedPack);
+        var selection = verifiedPack;
+        return PinnedPackReach.forPack(selection != null && selection.pack() == pack ? selection.snapshot() : null);
     }
 
     @Override
