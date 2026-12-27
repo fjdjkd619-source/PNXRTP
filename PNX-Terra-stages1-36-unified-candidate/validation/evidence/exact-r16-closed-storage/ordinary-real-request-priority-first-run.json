@@ -1,0 +1,74 @@
+{
+  "scope": "Experimental fresh-world real request-coordinate priority. No synthetic scoring positions, real client, packets, host-limit or production readiness claim. Strict offline LevelDB+WAL and same-artifact control/reverse runs recorded separately once complete.",
+  "coreBinaryDelta": {
+    "base": "85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496",
+    "candidate": "bd415aab4eb68e1dba250155236fa0a9d1be429a8257a175de520e894319496d",
+    "updated": {
+      "org/powernukkitx/level/Level.class": "e254cb23c790a3b954c7824b5543b338e6795057781819aef6fa0cc736c57ce6",
+      "org/powernukkitx/level/generator/ChunkGenerationManager.class": "7e589d892326637e464dced43adb034cec1dd2d8da3ff4ba8993f73aaa91844f",
+      "org/powernukkitx/level/generator/Generator.class": "0753b18deb62013949dbacf2f0f108ee0bc8e98690b32bcc7cbe9367c613cd92"
+    },
+    "added": {
+      "org/powernukkitx/level/generator/ViewRequestPriority.class": "11ce3e8936df0edbe9c4061154207adeb4b8b6e5ddf4ca73022b5c607250886d"
+    },
+    "nestedBytecodeEquivalentCanonicalMembersRetained": [
+      "org/powernukkitx/level/Level$ChunkPrewarmView.class",
+      "org/powernukkitx/level/Level$EntityBuffer.class",
+      "org/powernukkitx/level/Level$QueuedUpdate.class",
+      "org/powernukkitx/level/Level$WeatherDisplay.class",
+      "org/powernukkitx/level/generator/ChunkGenerationManager$1.class",
+      "org/powernukkitx/level/generator/ChunkGenerationManager$Candidate.class",
+      "org/powernukkitx/level/generator/ChunkGenerationManager$GenerationDemand.class",
+      "org/powernukkitx/level/generator/ChunkGenerationManager$GenerationDiagnostic.class",
+      "org/powernukkitx/level/generator/ChunkGenerationManager$GenerationRequest.class",
+      "org/powernukkitx/level/generator/ChunkGenerationManager$SpatialKey.class",
+      "org/powernukkitx/level/generator/ChunkGenerationManager$ViewSource.class"
+    ],
+    "unchangedAllOtherJarMembers": 44292,
+    "members": 44296
+  },
+  "adapterSHA256": "273a266df31d0b1af628b015ce5eb0f982e41289154617c8f4e9bfbc2813ee7f",
+  "probeSourceSHA256": "f1cd1d28d9035b9932d2d42006506e48d71ff0a83ed58304523b2d0e664e9d99",
+  "packTree": "8c5ba0a2dc72a7b1e5078095abf6d5372678b4a78e56437c37e231ed48501e06",
+  "strictLimitSeconds": 420,
+  "activeProcessors": 3,
+  "javaHeapMiB": 2560,
+  "containerAdmissionVerified": false,
+  "resourcesReportedByProcessOnly": true,
+  "strictElapsedSeconds": 369,
+  "wallSeconds": 377.4,
+  "VmHWMKiB": 1884548,
+  "transportPackets": 0,
+  "physicalRetained462Visible30": true,
+  "terminal": "ORDINARY_VIEW_PASS elapsed=369 getChunkAsyncCallbacks=30 visible=30 ready=30 readyOriginCross=5/5 states={COMPLETE:light=true:available=true=30} returnedLeases=true actualNetworkPackets=0",
+  "hintLifecycle": "ORDINARY_HINT_LIFECYCLE_PASS physicalOnlyNoHint=true twoHolders=true movedOldRetired=true newRetained=true finalReleased=true noForcedComplete=true",
+  "actualDetachedWitnesses": [
+    "Fresh detached base matches native chunk=(0, 0) cellsAndLayers=196608 water=0 undergroundAir=4633",
+    "Fresh detached base matches native chunk=(-1, 0) cellsAndLayers=196608 water=0 undergroundAir=5025",
+    "Fresh detached base matches native chunk=(0, -1) cellsAndLayers=196608 water=0 undergroundAir=5324"
+  ],
+  "coreUnitControls": "PASS real-request provenance, caps, TTL, overlap/teleport/release/shutdown, 80/256 dynamic radius, signed coords, 624 fairness permutations, 32/32 oldest serviced, controlled race",
+  "runnerExit": 0,
+  "childExit": 0,
+  "sourceAnchorCompletions": 309,
+  "walSize": 43519220,
+  "walSHA256": "b191961297cfc9fb718b4ddf64da7b6564ee738bbd9e9503d3a1c1da22b42d24",
+  "requestGate": "ORDINARY_VIEW_PASS",
+  "stop": "console stop",
+  "privateSourceInventory": {
+    "sourceGitLabHeadPrefix": "44acd293",
+    "allChangedHistoricalTESFByGitBlob": 169,
+    "allChangedHistoricalDistributorYAMLByGitBlob": 143,
+    "deliberatelyRetainedPhoneBiomeYAMLChanges": 20,
+    "idManifestSHA256": "542be61afd7c368e7e339beb1bdbe4e7ec990c8d3be9c71e207b7d2e7938dd8a",
+    "sha256SortedPathNulFileSHA256": "a5949c28139cd998dfac9452f18cf6ee3af4cc7785cc8748779c3e6ef437f7fa",
+    "allSourceFilesIncludedInPack": false
+  },
+  "shutdownLogQualification": {
+    "errorLinesBeforeReadiness": 0,
+    "errorLinesAfterReadinessDuringStop": 36,
+    "backgroundApplyClosingFailures": 18,
+    "matchingNativeRollbacksOutsideVisible": 18,
+    "errorFreeStop": false
+  }
+}

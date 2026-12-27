@@ -55,6 +55,7 @@ public final class OrdinaryRetainedViewProbe extends PluginBase {
                 done.invoke(level);
             }
             visible=new ArrayList<>(visibleSet);visible.sort(Comparator.comparingLong(k->{long x=Level.getHashX(k),z=Level.getHashZ(k);return Math.min(x*x+z*z,(x-1)*(x-1)+z*z);}));
+            if(Boolean.getBoolean("pnxterra.testOnly.reverseActualViewRequests"))Collections.reverse(visible);
             started=true;getLogger().info("ORDINARY_VIEW_START owners=2 physicalUnion="+union.size()+" visibleUnion="+visible.size()+" physicalRadius="+radius+" testedViewDistance=2 configuredSpawnThreshold="+threshold+" noRealPlayers=true noForcedComplete=true");
             getServer().getScheduler().scheduleRepeatingTask(this,this::tick,2);
         }catch(Throwable e){failure(e);}
@@ -89,10 +90,34 @@ public final class OrdinaryRetainedViewProbe extends PluginBase {
             boolean all=cross==5&&ready==30&&visible.size()==30;
             if(seconds>=420 && (!all || seconds>420) && !deadlineMarked){deadlineMarked=true;
                 getLogger().warning("ORDINARY_VIEW_DEADLINE_MISSED "+lastCounts+" extraObservationSeconds="+observe);}
-            if(all && seconds<=420){boolean refs=releaseOwners();if(!refs)throw new IllegalStateException("lease mismatch");finished=true;getLogger().info("ORDINARY_VIEW_PASS "+lastCounts+" returnedLeases=true actualNetworkPackets=0");}
-            else if(all && seconds>420 && observe>0){boolean refs=releaseOwners();finished=true;getLogger().warning("ORDINARY_VIEW_LATE "+lastCounts+" returnedLeases="+refs+" actualNetworkPackets=0");}
-            else if(seconds>=420+observe){boolean refs=releaseOwners();finished=true;getLogger().error("ORDINARY_VIEW_TIMEOUT "+lastCounts+" returnedLeases="+refs+" actualNetworkPackets=0");}
+            if(all && seconds<=420){exerciseTransientMembership();boolean refs=releaseOwners();if(!refs)throw new IllegalStateException("lease mismatch");finished=true;getLogger().info("ORDINARY_VIEW_PASS "+lastCounts+" returnedLeases=true actualNetworkPackets=0");}
+            else if(all && seconds>420 && observe>0){exerciseTransientMembership();boolean refs=releaseOwners();finished=true;getLogger().warning("ORDINARY_VIEW_LATE "+lastCounts+" returnedLeases="+refs+" actualNetworkPackets=0");}
+            else if(seconds>=420+observe){exerciseTransientMembership();boolean refs=releaseOwners();finished=true;getLogger().error("ORDINARY_VIEW_TIMEOUT "+lastCounts+" returnedLeases="+refs+" actualNetworkPackets=0");}
         }catch(Throwable e){failure(e);}
+    }
+    /** After the timed readiness observation only. Real Level membership and normal non-forced
+     * requestView path; deliberately no assertion of packet send or actual player teleport. */
+    void exerciseTransientMembership()throws Exception{
+        if(!Boolean.getBoolean("pnxterra.testOnly.realViewRequests"))return;
+        var field=Level.class.getDeclaredField("chunkGenerationManager");field.setAccessible(true);
+        var manager=field.get(level);var has=method(manager.getClass(),"diagnosticHasViewPriority",long.class);
+        long a=Level.chunkHash(70,-81),b=Level.chunkHash(-86,79);int aa=0,bb=0;
+        if(level.isChunkViewRetained(a)||level.isChunkViewRetained(b))throw new IllegalStateException("movement fixture already owned");
+        try{
+            retain.invoke(level,a);aa++;retain.invoke(level,a);aa++;
+            if((Boolean)has.invoke(manager,a))throw new IllegalStateException("physical padding alone created a hint");
+            // No forced COMPLETE or synthetic manager annotation. These are the same inputs as normal sends.
+            level.prepareChunkLightingForSend(70,-81,false);
+            if(!(Boolean)has.invoke(manager,a))throw new IllegalStateException("ordinary waiter not represented");
+            release.invoke(level,a);aa--;
+            if(!(Boolean)has.invoke(manager,a)||!level.isChunkViewRetained(a))throw new IllegalStateException("one owner erroneously cancelled another");
+            retain.invoke(level,b);bb++;level.prepareChunkLightingForSend(-86,79,false);
+            if(!(Boolean)has.invoke(manager,b))throw new IllegalStateException("moved view not represented");
+            release.invoke(level,a);aa--;
+            if((Boolean)has.invoke(manager,a)||level.isChunkViewRetained(a)||!(Boolean)has.invoke(manager,b))throw new IllegalStateException("old view not dropped or new lost");
+            release.invoke(level,b);bb--;if((Boolean)has.invoke(manager,b)||level.isChunkViewRetained(b))throw new IllegalStateException("disconnect left hint");
+            getLogger().info("ORDINARY_HINT_LIFECYCLE_PASS physicalOnlyNoHint=true twoHolders=true movedOldRetired=true newRetained=true finalReleased=true noForcedComplete=true");
+        }finally{while(aa-->0)release.invoke(level,a);while(bb-->0)release.invoke(level,b);}
     }
     boolean releaseOwners()throws Exception{
         if(level==null)return true;
