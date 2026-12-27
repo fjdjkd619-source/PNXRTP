@@ -1,0 +1,35 @@
+// R16 redesign: subtropical orchid cloister with a 31x31 quadrangle,
+// covered galleries, central garden, chapel, dormitory wing and bell tower.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-15; z <= 15; z=z+1) { block(x,0,z,"minecraft:mossy_stone_bricks",true); } }
+// Central cloister garden and covered walkways.
+for (num x=-7; x <= 7; x=x+1) { for (num z=-7; z <= 7; z=z+1) { block(x,1,z,"minecraft:grass_block",true); } }
+for (num x=-10; x <= 10; x=x+1) { block(x,1,-10,"minecraft:stone_bricks",true); block(x,1,10,"minecraft:stone_bricks",true); }
+for (num z=-9; z <= 9; z=z+1) { block(-10,1,z,"minecraft:stone_bricks",true); block(10,1,z,"minecraft:stone_bricks",true); }
+// Four gallery wings.
+for (num y=2; y <= 7; y=y+1) {
+  for (num x=-10; x <= 10; x=x+1) { block(x,y,-10,"minecraft:mangrove_planks",true); block(x,y,10,"minecraft:mangrove_planks",true); }
+  for (num z=-9; z <= 9; z=z+1) { block(-10,y,z,"minecraft:mangrove_planks",true); block(10,y,z,"minecraft:mangrove_planks",true); }
+}
+for (num x=-11; x <= 11; x=x+1) { block(x,8,-11,"minecraft:spruce_log",true); block(x,8,11,"minecraft:spruce_log",true); }
+for (num z=-10; z <= 10; z=z+1) { block(-11,8,z,"minecraft:spruce_log",true); block(11,8,z,"minecraft:spruce_log",true); }
+// Chapel to the north.
+for (num x=-6; x <= 6; x=x+1) { for (num z=-15; z <= -11; z=z+1) { block(x,1,z,"minecraft:stone_bricks",true); } }
+for (num y=2; y <= 9; y=y+1) {
+  for (num x=-6; x <= 6; x=x+1) { block(x,y,-15,"minecraft:stone_bricks",true); block(x,y,-11,"minecraft:stone_bricks",true); }
+  for (num z=-14; z <= -12; z=z+1) { block(-6,y,z,"minecraft:stone_bricks",true); block(6,y,z,"minecraft:stone_bricks",true); }
+}
+for (num x=-2; x <= 2; x=x+1) { for (num y=2; y <= 5; y=y+1) { block(x,y,-11,"minecraft:air",true); } }
+// Dormitory wing to the south.
+for (num x=-6; x <= 6; x=x+1) { for (num z=11; z <= 15; z=z+1) { block(x,1,z,"minecraft:mangrove_planks",true); } }
+for (num y=2; y <= 6; y=y+1) {
+  for (num x=-6; x <= 6; x=x+1) { block(x,y,11,"minecraft:mangrove_planks",true); block(x,y,15,"minecraft:mangrove_planks",true); }
+  for (num z=12; z <= 14; z=z+1) { block(-6,y,z,"minecraft:mangrove_planks",true); block(6,y,z,"minecraft:mangrove_planks",true); }
+}
+// Orchid beds and central reflecting pool.
+for (num x=-6; x <= 6; x=x+3) { for (num z=-6; z <= 6; z=z+3) { block(x,2,z,"minecraft:water",true); } }
+for (num x=-4; x <= 4; x=x+2) { for (num z=-4; z <= 4; z=z+2) { block(x,2,z,"minecraft:oak_leaves",true); } }
+// Bell tower on the eastern corner.
+for (num y=2; y <= 18; y=y+1) { block(12,y,-12,"minecraft:stone_bricks",true); block(15,y,-12,"minecraft:stone_bricks",true); block(12,y,-9,"minecraft:stone_bricks",true); block(15,y,-9,"minecraft:stone_bricks",true); }
+for (num x=12; x <= 15; x=x+1) { block(x,19,-13,"minecraft:polished_andesite",true); block(x,19,-8,"minecraft:polished_andesite",true); }
+for (num z=-12; z <= -9; z=z+1) { block(11,19,z,"minecraft:polished_andesite",true); block(16,19,z,"minecraft:polished_andesite",true); }
+block(13,20,-10,"minecraft:sea_lantern",true);

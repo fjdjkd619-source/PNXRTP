@@ -1,0 +1,13 @@
+// R16 redesign: monumental submerged civic forum with a 31x31 plaza,
+// central reflecting pool, basilica hall, four colonnades and corner towers.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-15; z <= 15; z=z+1) { block(x,0,z,"minecraft:prismarine_bricks",true); } }
+for (num x=-11; x <= 11; x=x+1) { for (num z=-11; z <= 11; z=z+1) { block(x,1,z,"minecraft:dark_prismarine",true); } }
+for (num x=-5; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,2,z,"minecraft:water",true); } }
+for (num x=-8; x <= 8; x=x+1) { for (num z=-14; z <= -8; z=z+1) { block(x,1,z,"minecraft:prismarine",true); } }
+for (num y=2; y <= 11; y=y+1) {
+  for (num x=-8; x <= 8; x=x+1) { block(x,y,-14,"minecraft:prismarine_bricks",true); block(x,y,-8,"minecraft:prismarine_bricks",true); }
+  for (num z=-13; z <= -9; z=z+1) { block(-8,y,z,"minecraft:prismarine_bricks",true); block(8,y,z,"minecraft:prismarine_bricks",true); }
+}
+for (num x=-3; x <= 3; x=x+1) { for (num y=2; y <= 7; y=y+1) { block(x,y,-8,"minecraft:air",true); } }
+for (num n=-10; n <= 10; n=n+4) { for (num y=2; y <= 10; y=y+1) { block(n,y,-10,"minecraft:prismarine",true); block(n,y,10,"minecraft:prismarine",true); block(-10,y,n,"minecraft:prismarine",true); block(10,y,n,"minecraft:prismarine",true); } }
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) { for (num y=2; y <= 18; y=y+1) { block(sx*13,y,sz*13,"minecraft:prismarine_bricks",true); } block(sx*13,19,sz*13,"minecraft:sea_lantern",true); } }

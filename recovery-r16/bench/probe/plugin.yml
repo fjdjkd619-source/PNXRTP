@@ -6,3 +6,6 @@ commands:
   pgen: {description: p}
   pmap: {description: p}
   pbiomes: {description: p}
+  psnap: {description: snapshot existing chunks without generation}
+  pstatus: {description: generation diagnostics}
+  psave: {description: force level save}

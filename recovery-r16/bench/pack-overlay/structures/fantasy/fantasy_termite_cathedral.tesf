@@ -1,0 +1,15 @@
+// R16 redesign: colossal termite-mound cathedral with a 29x29 base,
+// stepped nave, twin spires, side chapels and high central sanctuary.
+for (num x=-14; x <= 14; x=x+1) { for (num z=-14; z <= 14; z=z+1) { block(x,0,z,"minecraft:packed_mud",true); } }
+for (num tier=0; tier < 4; tier=tier+1) {
+  num radius=13-tier*3;
+  num y=1+tier*3;
+  for (num x=-13; x <= 13; x=x+1) { for (num z=-13; z <= 13; z=z+1) { if ((x >= (0-radius)) && (x <= radius) && (z >= (0-radius)) && (z <= radius)) { block(x,y,z,"minecraft:mud_bricks",true); } } }
+}
+for (num y=2; y <= 18; y=y+1) {
+  for (num x=-6; x <= 6; x=x+1) { block(x,y,-6,"minecraft:mud_bricks",true); block(x,y,6,"minecraft:mud_bricks",true); }
+  for (num z=-5; z <= 5; z=z+1) { block(-6,y,z,"minecraft:mud_bricks",true); block(6,y,z,"minecraft:mud_bricks",true); }
+}
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num y=4; y <= 23; y=y+1) { block(sx*10,y,0,"minecraft:mud_bricks",true); block(sx*12,y,0,"minecraft:mud_bricks",true); } block(sx*11,24,0,"minecraft:sea_lantern",true); }
+for (num x=-3; x <= 3; x=x+1) { for (num z=-3; z <= 3; z=z+1) { block(x,3,z,"minecraft:packed_mud",true); } }
+block(0,19,0,"minecraft:sea_lantern",true);

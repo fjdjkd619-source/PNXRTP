@@ -1,0 +1,17 @@
+// R16 redesign: riverside paper-mill compound with main mill hall,
+// drying loft, water channel, storage wing and raised loading gallery.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-13; z <= 13; z=z+1) { block(x,0,z,"minecraft:stone_bricks",true); } }
+for (num x=-7; x <= 7; x=x+1) { for (num z=-6; z <= 6; z=z+1) { block(x,1,z,"minecraft:oak_planks",true); } }
+for (num y=2; y <= 8; y=y+1) {
+  for (num x=-7; x <= 7; x=x+1) { block(x,y,-6,"minecraft:spruce_planks",true); block(x,y,6,"minecraft:spruce_planks",true); }
+  for (num z=-5; z <= 5; z=z+1) { block(-7,y,z,"minecraft:spruce_planks",true); block(7,y,z,"minecraft:spruce_planks",true); }
+}
+for (num x=-8; x <= 8; x=x+1) { block(x,9,-7,"minecraft:spruce_log",true); block(x,9,7,"minecraft:spruce_log",true); }
+// Water channel and wheel housing.
+for (num z=-12; z <= 12; z=z+1) { for (num x=9; x <= 12; x=x+1) { block(x,1,z,"minecraft:water",true); } }
+for (num y=2; y <= 9; y=y+1) { block(8,y,0,"minecraft:oak_log",true); block(13,y,0,"minecraft:oak_log",true); }
+for (num x=9; x <= 12; x=x+1) { block(x,10,-1,"minecraft:oak_log",true); block(x,10,1,"minecraft:oak_log",true); }
+// Drying loft and storage wing.
+for (num x=-14; x <= -9; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,1,z,"minecraft:stone_bricks",true); } }
+for (num y=2; y <= 7; y=y+1) { for (num z=-5; z <= 5; z=z+1) { block(-14,y,z,"minecraft:stone_bricks",true); block(-9,y,z,"minecraft:stone_bricks",true); } }
+for (num x=-5; x <= 5; x=x+1) { for (num z=8; z <= 12; z=z+1) { block(x,1,z,"minecraft:oak_planks",true); } }

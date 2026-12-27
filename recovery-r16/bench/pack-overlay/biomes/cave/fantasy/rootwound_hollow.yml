@@ -1,0 +1,34 @@
+id: ROOTWOUND_HOLLOW
+type: BIOME
+extends:
+- CAVE
+- BASE
+color: $biomes/colors.yml:ROOTWOUND_HOLLOW
+vanilla: minecraft:dripstone_caves
+palette:
+- RESIN_ROOTS: $meta.yml:top-y
+- RESIN_ROOTS_DEEPSLATE: $meta.yml:deepslate-top
+- << meta.yml:palette-bedrock
+attributes:
+  minecraft:visual/fog_color: '#2b362d'
+  terra:biome/water_color: '#405e55'
+  minecraft:visual/water_fog_color: '#405e55'
+  minecraft:visual/sky_color: '#1b241f'
+  terra:biome/grass_color: '#637c5a'
+  terra:biome/foliage_color: '#657a4e'
+  terra:biome/has_precipitation: false
+  terra:biome/temperature: 0.55
+  terra:biome/downfall: 0.0
+features:
+  flora:
+  - PALE_HANGING_MOSS_CAVES
+  - PALE_MOSS_CARPET_CAVES
+  - LARGE_OAK_LEAF_VINES_UNDERGROUND
+  landforms:
+  - MOSSY_BOULDERS
+  structures:
+  - FANTASY_ROOT_LIBRARIES
+  - FANTASY_UNDERGROUND_CATACOMBS
+  - FANTASY_ECHO_LABYRINTHS
+  - FANTASY_UNDERGROUND_CRYPTS
+  - FANTASY_UNDERGROUND_HALLS

@@ -1,0 +1,17 @@
+// R16 redesign: subterranean rib-vault cathedral with a 31x27 hall,
+// repeated stone arches, side crypt galleries and a central memorial chamber.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-13; z <= 13; z=z+1) { block(x,0,z,"minecraft:deepslate_bricks",true); } }
+for (num y=1; y <= 10; y=y+1) {
+  for (num x=-15; x <= 15; x=x+1) { block(x,y,-13,"minecraft:deepslate_bricks",true); block(x,y,13,"minecraft:deepslate_bricks",true); }
+  for (num z=-12; z <= 12; z=z+1) { block(-15,y,z,"minecraft:deepslate_bricks",true); block(15,y,z,"minecraft:deepslate_bricks",true); }
+}
+for (num x=-12; x <= 12; x=x+4) {
+  for (num y=2; y <= 14; y=y+1) { block(x,y,-10,"minecraft:bone_block",true); block(x,y,10,"minecraft:bone_block",true); }
+  for (num z=-10; z <= 10; z=z+1) { block(x,14,z,"minecraft:bone_block",true); }
+}
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num x=0; x <= 5; x=x+1) { for (num z=-8; z <= 8; z=z+1) { block(sx*(8+x),1,z,"minecraft:polished_deepslate",true); } }
+  for (num y=2; y <= 8; y=y+1) { for (num z=-8; z <= 8; z=z+1) { block(sx*8,y,z,"minecraft:deepslate_bricks",true); block(sx*13,y,z,"minecraft:deepslate_bricks",true); } }
+}
+for (num x=-5; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,2,z,"minecraft:chiseled_deepslate",true); } }
+for (num y=3; y <= 15; y=y+1) { block(0,y,0,"minecraft:sea_lantern",true); }

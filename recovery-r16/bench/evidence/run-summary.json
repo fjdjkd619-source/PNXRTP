@@ -1,0 +1,28 @@
+{
+  "generation_targets": 9,
+  "success": 9,
+  "failed": 0,
+  "generation_seconds": 310,
+  "anchor_population_durably_completed": 1369,
+  "target_persisted_messages": 9,
+  "generation_errors": 0,
+  "duplicate_entry_exceptions": 0,
+  "pack_generation_stages": 13,
+  "dependency_reach": 256,
+  "seed": 20261220,
+  "biome_map": {
+    "width": 129,
+    "height": 129,
+    "sample_step_blocks": 16,
+    "y": 64,
+    "x_min": -1024,
+    "x_max": 1024,
+    "z_min": -1024,
+    "z_max": 1024,
+    "kinds": 41,
+    "samples": 16641
+  },
+  "structures_runtime_counter": [
+    "22:31:59 [main] [INFO] [PNX-Terra]: [PNX-Terra] Structure placement total count=381898"
+  ]
+}

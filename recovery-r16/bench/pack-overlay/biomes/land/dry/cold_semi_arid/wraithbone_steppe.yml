@@ -1,0 +1,44 @@
+id: WRAITHBONE_STEPPE
+type: BIOME
+extends:
+- ENVIRONMENT_LAND_DRY_COLD_SEMI_ARID
+- EQ_STRATIFIED_LAND
+- CARVING_LAND
+- BASE
+color: $biomes/colors.yml:WRAITHBONE_STEPPE
+vanilla: minecraft:windswept_savanna
+tags:
+- LAND_CAVES
+- USE_DESERT_RIVER
+palette:
+- GRASS_PODZOL: $meta.yml:top-y
+- SNOW_ICE_STONE_MIX: ${meta.yml:ocean-level} - 1
+- << meta.yml:palette-bottom
+attributes:
+  minecraft:visual/fog_color: '#777b7a'
+  terra:biome/water_color: '#607e89'
+  minecraft:visual/water_fog_color: '#607e89'
+  minecraft:visual/sky_color: '#a6afb1'
+  terra:biome/grass_color: '#989b83'
+  terra:biome/foliage_color: '#8c947e'
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: 0.15
+  terra:biome/downfall: 0.2
+features:
+  landforms:
+  - SPARSE_FOSSILS
+  - SANDSTONE_BOULDERS
+  - SMALL_BOULDER_PATCHES
+  flora:
+  - DRY_GRASS
+  - DEAD_BUSHES
+  trees:
+  - DEAD_TREES_SPARSE
+  - SPARSE_FALLEN_SPRUCE_TREES
+  structures:
+  - FANTASY_FOSSIL_GALLERIES
+  - FANTASY_BURIAL_MOUNDS
+  - FANTASY_FROST_THRONES
+  - FANTASY_POLAR_SURVEY_CAMPS
+  - FANTASY_ANCIENT_RIB_VAULTS
+  - FANTASY_WRAITHBONE_OSSUARIES

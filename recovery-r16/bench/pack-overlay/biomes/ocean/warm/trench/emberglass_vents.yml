@@ -1,0 +1,34 @@
+id: EMBERGLASS_VENTS
+type: BIOME
+extends:
+- ENVIRONMENT_MARINE_OCEAN_WARM
+- EQ_SUBMERGED_SPIKES
+- CARVING_OCEAN
+- BASE
+color: $biomes/colors.yml:EMBERGLASS_VENTS
+vanilla: minecraft:warm_ocean
+tags:
+- USE_TRENCH
+palette:
+- BASALT_TUFF_OCEAN: $meta.yml:top-y
+- << meta.yml:palette-bedrock
+attributes:
+  minecraft:visual/fog_color: '#6d3e37'
+  terra:biome/water_color: '#7b554d'
+  minecraft:visual/water_fog_color: '#7b554d'
+  minecraft:visual/sky_color: '#865447'
+  terra:biome/grass_color: '#806346'
+  terra:biome/foliage_color: '#91634d'
+  terra:biome/has_precipitation: false
+  terra:biome/temperature: 1.35
+  terra:biome/downfall: 0.0
+features:
+  landforms:
+  - HYDROTHERMAL_VENTS
+  - UNDERWATER_STONE_SPIKES
+  structures:
+  - FANTASY_ABYSSAL_SPIRES
+  - FANTASY_MAGMA_CONDUITS
+  - FANTASY_VENT_FOUNDRIES
+  - FANTASY_SUBMERGED_LOCKS
+  - FANTASY_TIDE_TEMPLES

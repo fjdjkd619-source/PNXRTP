@@ -1,1 +1,1 @@
-Bench only, not for deployment. Apply runtime.patch from Fantasy-pack 4afda3b pack root. Terra 2.0.0 loaded 13 stages; generation blocked by missing cgroup v2 accounting. Probe for isolated machines only. Nexuz r16persist: 1 chunk at 21:46 UTC; restart not verified.
+Актуальное восстановление и принятый изолированный P0: [bench/README.md](bench/README.md). Старый runtime.patch — только аудит, для восстановления использовать byte-exact overlay и manifest. Nexuz этим checkpoint не менялся.

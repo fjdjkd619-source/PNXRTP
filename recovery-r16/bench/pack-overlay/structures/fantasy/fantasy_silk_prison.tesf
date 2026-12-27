@@ -1,0 +1,24 @@
+// R16 redesign: subterranean silk prison complex with a 29x29 perimeter,
+// central guard hall, four cell wings, inner court and upper watch towers.
+for (num x=-14; x <= 14; x=x+1) { for (num z=-14; z <= 14; z=z+1) { block(x,0,z,"minecraft:deepslate_bricks",true); } }
+// Perimeter and central court.
+for (num y=1; y <= 9; y=y+1) {
+  for (num x=-14; x <= 14; x=x+1) { block(x,y,-14,"minecraft:deepslate_bricks",true); block(x,y,14,"minecraft:deepslate_bricks",true); }
+  for (num z=-13; z <= 13; z=z+1) { block(-14,y,z,"minecraft:deepslate_bricks",true); block(14,y,z,"minecraft:deepslate_bricks",true); }
+}
+for (num x=-4; x <= 4; x=x+1) { for (num z=-4; z <= 4; z=z+1) { block(x,1,z,"minecraft:polished_deepslate",true); } }
+// Four cell wings with repeated door openings and cell dividers.
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) {
+  for (num x=0; x <= 7; x=x+1) { for (num z=0; z <= 7; z=z+1) { block(sx*(5+x),1,sz*(5+z),"minecraft:deepslate_bricks",true); } }
+  for (num y=2; y <= 7; y=y+1) {
+    for (num x=0; x <= 7; x=x+1) { block(sx*(5+x),y,sz*5,"minecraft:deepslate_bricks",true); block(sx*(5+x),y,sz*12,"minecraft:deepslate_bricks",true); }
+    for (num z=1; z <= 6; z=z+1) { block(sx*5,y,sz*(5+z),"minecraft:deepslate_bricks",true); block(sx*12,y,sz*(5+z),"minecraft:deepslate_bricks",true); }
+  }
+} }
+// Central guard hall and upper gallery.
+for (num x=-5; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,2,z,"minecraft:stone_bricks",true); } }
+for (num y=3; y <= 10; y=y+1) { block(-5,y,0,"minecraft:stone_bricks",true); block(5,y,0,"minecraft:stone_bricks",true); block(0,y,-5,"minecraft:stone_bricks",true); block(0,y,5,"minecraft:stone_bricks",true); }
+for (num x=-5; x <= 5; x=x+1) { block(x,11,-5,"minecraft:polished_deepslate",true); block(x,11,5,"minecraft:polished_deepslate",true); }
+for (num z=-4; z <= 4; z=z+1) { block(-5,11,z,"minecraft:polished_deepslate",true); block(5,11,z,"minecraft:polished_deepslate",true); }
+// Four watch towers.
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) { for (num y=2; y <= 15; y=y+1) { block(sx*12,y,sz*12,"minecraft:deepslate_bricks",true); } block(sx*12,16,sz*12,"minecraft:sea_lantern",true); } }

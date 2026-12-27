@@ -6,6 +6,9 @@ public class Probe extends PluginBase {
   static final Set<String> SKIP=Set.of("minecraft:air");
   @Override public boolean onCommand(CommandSender s,Command c,String l,String[] a){
     try{switch(c.getName()){
+      case "psnap"->snapshot(level(a,4),a[0],i(a,1),i(a,2),i(a,3));
+      case "pstatus"->status(level(a,3),i(a,0),i(a,1),i(a,2));
+      case "psave"->{var lv=level(a,0);log("save result="+lv.save(true));}
       case "pgen"->gen(level(a,3),i(a,0),i(a,1),i(a,2));
       case "pmap"->map(level(a,3),i(a,0),i(a,1),i(a,2));
       case "pbiomes"->biomes(level(a,2),i(a,0),i(a,1));
@@ -18,15 +21,18 @@ public class Probe extends PluginBase {
     long t0=System.nanoTime();List<int[]> l=new ArrayList<>();
     for(int x=-r;x<=r;x++)for(int z=-r;z<=r;z++)l.add(new int[]{cx+x,cz+z});
     l.sort(Comparator.comparingInt(p->(p[0]-cx)*(p[0]-cx)+(p[1]-cz)*(p[1]-cz)));
-    var n=new AtomicInteger();int total=l.size();
+    var n=new AtomicInteger();var ok=new AtomicInteger();var fail=new AtomicInteger();int total=l.size();
     log("gen start total="+total);
     for(int[] p:l)lv.requestChunkGenerationToState(p[0],p[1],ChunkGenerationState.COMPLETE).whenComplete((ch,e)->{
-      int k=n.incrementAndGet();if(e!=null)getLogger().error("PROBE chunk "+p[0]+","+p[1],e);
-      if(k==1||k%Math.max(1,total/10)==0||k==total)log("gen done="+k+"/"+total+" sec="+(System.nanoTime()-t0)/1000000000L);
-      if(k==total)getServer().getScheduler().scheduleTask(this,()->{try{map(lv,cx,cz,r);}catch(Exception x){getLogger().error("PROBE map",x);}});
+      int k=n.incrementAndGet();
+      if(e==null && ch!=null && ch.getGenerationState()==ChunkGenerationState.COMPLETE
+          && ch.getFinalizationState()==ChunkFinalizationState.DONE)ok.incrementAndGet();else fail.incrementAndGet();
+      if(e!=null)getLogger().error("PROBE chunk "+p[0]+","+p[1],e);
+      if(k==1||k%Math.max(1,total/10)==0||k==total)log("gen terminal="+k+"/"+total+" success="+ok.get()+" failed="+fail.get()+" sec="+(System.nanoTime()-t0)/1000000000L);
+      if(k==total && fail.get()==0)getServer().getScheduler().scheduleTask(this,()->{try{map(lv,cx,cz,r);}catch(Exception x){getLogger().error("PROBE map",x);}});
     });
   }
-  int color(BlockState st){try{var c=Block.get(st).getColor();return c.getRed()<<16|c.getGreen()<<8|c.getBlue();}catch(Throwable t){return 0xff00ff;}}
+  int color(BlockState st,Level lv,int x,int y,int z){try{var c=Block.get(st,new org.powernukkitx.level.Position(x,y,z,lv)).getColor();return c.getRed()<<16|c.getGreen()<<8|c.getBlue();}catch(Throwable t){return 0xff00ff;}}
   final Map<BlockState,Integer> cc=new HashMap<>();
   void map(Level lv,int cx,int cz,int r)throws Exception{
     int n=(2*r+1)*16;var img=new BufferedImage(n,n,1);int[][] h=new int[n][n];Map<String,Integer> cnt=new TreeMap<>();int miss=0;
@@ -35,8 +41,8 @@ public class Probe extends PluginBase {
       for(int s=0;s<ch.getDimensionData().getChunkSectionCount();s++){var sec=ch.getSection(ch.getDimensionData().getMinSectionY()+s);if(sec==null||sec.isEmpty())continue;
         for(int k=0;k<4096;k++){var id=sec.getBlockState(k>>8&15,k&15,k>>4&15).getIdentifier();cnt.merge(id,1,Integer::sum);}}
       for(int bx=0;bx<16;bx++)for(int bz=0;bz<16;bz++){int px=(x+r)*16+bx,pz=(z+r)*16+bz;
-        for(int y=lv.getMaxHeight()-1;y>=lv.getMinHeight();y--){var st=ch.getBlockState(bx,y,bz);if(st==BlockAir.STATE)continue;
-          int col=cc.computeIfAbsent(st,this::color);if(col==0)continue;h[px][pz]=y;img.setRGB(px,pz,col);break;}}
+        for(int y=lv.getMaxHeight();y>=lv.getMinHeight();y--){var st=ch.getBlockState(bx,y,bz);if(st.getIdentifier().equals("minecraft:air"))continue;
+          int col=color(st,lv,(cx+x)*16+bx,y,(cz+z)*16+bz);if(col==0)continue;h[px][pz]=y;img.setRGB(px,pz,col);break;}}
     }
     for(int x=n-1;x>0;x--)for(int z=n-1;z>0;z--){int d=h[x][z]-(h[x-1][z]+h[x][z-1])/2.0>0?1:h[x][z]*2<h[x-1][z]+h[x][z-1]?-1:0;double f=1+d*.18;int c=img.getRGB(x,z);
       img.setRGB(x,z,Math.min(255,(int)((c>>16&255)*f))<<16|Math.min(255,(int)((c>>8&255)*f))<<8|Math.min(255,(int)((c&255)*f)));}
@@ -56,5 +62,50 @@ public class Probe extends PluginBase {
     javax.imageio.ImageIO.write(img,"png",new File("biomes_"+lv.getName()+".png"));
     try(var w=new java.io.PrintWriter("biomes_"+lv.getName()+".txt")){cnt.forEach((k,v)->w.println(v[0]+" "+k+" "+v[1]+" "+v[2]));}
     log("biomes kinds="+cnt.size());
+  }
+
+  void status(Level lv,int cx,int cz,int r){
+    for(int x=cx-r;x<=cx+r;x++)for(int z=cz-r;z<=cz+r;z++)
+      log("diagnostic "+x+","+z+" "+lv.getChunkGenerationDiagnostic(x,z));
+  }
+  void snapshot(Level lv,String phase,int cx,int cz,int r)throws Exception{
+    if(!phase.matches("[a-zA-Z0-9_-]+"))throw new IllegalArgumentException("Invalid phase");
+    var dir=java.nio.file.Path.of("snapshots");java.nio.file.Files.createDirectories(dir);
+    var rows=new ArrayList<String>();rows.add("x\tz\tstate\tfinalization\tnonAir\tblockStatesSHA256\tbiomesSHA256\tminSurface\tmaxSurface");
+    int valid=0;
+    Map<BlockState,byte[]> encoded=new HashMap<>();
+    for(int x=cx-r;x<=cx+r;x++)for(int z=cz-r;z<=cz+r;z++){
+      // false: read an existing stored/loaded chunk; never request generation.
+      IChunk ch=lv.getChunk(x,z,false);
+      if(ch==null){rows.add(x+"\t"+z+"\tMISSING");continue;}
+      var blocks=java.security.MessageDigest.getInstance("SHA-256");
+      var biomes=java.security.MessageDigest.getInstance("SHA-256");
+      long[] nonAir={0};int[] surface={Integer.MAX_VALUE,Integer.MIN_VALUE};
+      ch.readBlockStates(reader->{
+        for(int bx=0;bx<16;bx++)for(int bz=0;bz<16;bz++){
+          int top=Integer.MIN_VALUE;
+          for(int y=lv.getMinHeight();y<=lv.getMaxHeight();y++){
+            for(int layer=0;layer<2;layer++){
+              BlockState st=reader.getBlockState(bx,y,bz,layer);
+              byte[] bytes=encoded.computeIfAbsent(st,k->(k.getIdentifier()+" "+new java.util.TreeMap<>(k.getBlockStateTag().getCompound("states"))+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+              blocks.update(bytes);
+              if(layer==0 && !st.getIdentifier().equals("minecraft:air")){nonAir[0]++;top=y;}
+            }
+            int biome=ch.getBiomeId(bx,y,bz);
+            biomes.update((byte)(biome>>>24));biomes.update((byte)(biome>>>16));
+            biomes.update((byte)(biome>>>8));biomes.update((byte)biome);
+          }
+          surface[0]=Math.min(surface[0],top);surface[1]=Math.max(surface[1],top);
+        }
+        return null;
+      });
+      // Runtime generation-tree state is transient across reload; finalization is durable.
+      if(ch.getFinalizationState()==ChunkFinalizationState.DONE && nonAir[0]>0)valid++;
+      rows.add(x+"\t"+z+"\t"+ch.getGenerationState()+"\t"+ch.getFinalizationState()+"\t"+nonAir[0]+"\t"+
+        java.util.HexFormat.of().formatHex(blocks.digest())+"\t"+
+        java.util.HexFormat.of().formatHex(biomes.digest())+"\t"+surface[0]+"\t"+surface[1]);
+    }
+    java.nio.file.Files.write(dir.resolve(phase+".tsv"),rows);
+    log("snapshot "+phase+" valid="+valid+"/"+((2*r+1)*(2*r+1))+" file="+dir.resolve(phase+".tsv"));
   }
 }

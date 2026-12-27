@@ -1,0 +1,26 @@
+// R16 redesign: monumental astral gate sanctuary with a 31x31 precinct,
+// twin gate towers, processional court, observatory gallery and inner shrine.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-15; z <= 15; z=z+1) { block(x,0,z,"minecraft:polished_deepslate",true); } }
+for (num y=1; y <= 5; y=y+1) {
+  for (num x=-15; x <= 15; x=x+1) { if ((x < -3) || (x > 3)) { block(x,y,-15,"minecraft:deepslate_bricks",true); block(x,y,15,"minecraft:deepslate_bricks",true); } }
+  for (num z=-14; z <= 14; z=z+1) { if ((z < -3) || (z > 3)) { block(-15,y,z,"minecraft:deepslate_bricks",true); block(15,y,z,"minecraft:deepslate_bricks",true); } }
+}
+for (num z=-14; z <= 14; z=z+1) { for (num x=-2; x <= 2; x=x+1) { block(x,1,z,"minecraft:polished_andesite",true); } }
+// Twin monumental gate towers.
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num y=1; y <= 22; y=y+1) {
+    for (num x=0; x <= 5; x=x+1) { block(sx*(3+x),y,-5,"minecraft:deepslate_bricks",true); block(sx*(3+x),y,5,"minecraft:deepslate_bricks",true); }
+    for (num z=-4; z <= 4; z=z+1) { block(sx*3,y,z,"minecraft:deepslate_bricks",true); block(sx*8,y,z,"minecraft:deepslate_bricks",true); }
+  }
+  for (num x=0; x <= 5; x=x+1) { block(sx*(3+x),23,-6,"minecraft:amethyst_block",true); block(sx*(3+x),23,6,"minecraft:amethyst_block",true); }
+}
+for (num x=-3; x <= 3; x=x+1) { block(x,18,-5,"minecraft:amethyst_block",true); block(x,18,5,"minecraft:amethyst_block",true); }
+for (num y=6; y <= 18; y=y+1) { block(0,y,-5,"minecraft:purple_stained_glass",true); block(0,y,5,"minecraft:purple_stained_glass",true); }
+block(0,19,0,"minecraft:sea_lantern",true);
+// Inner shrine and observatory.
+for (num x=-7; x <= 7; x=x+1) { for (num z=7; z <= 13; z=z+1) { block(x,1,z,"minecraft:polished_deepslate",true); } }
+for (num y=2; y <= 8; y=y+1) {
+  for (num x=-7; x <= 7; x=x+1) { block(x,y,7,"minecraft:deepslate_bricks",true); block(x,y,13,"minecraft:deepslate_bricks",true); }
+  for (num z=8; z <= 12; z=z+1) { block(-7,y,z,"minecraft:deepslate_bricks",true); block(7,y,z,"minecraft:deepslate_bricks",true); }
+}
+for (num x=-3; x <= 3; x=x+1) { for (num z=9; z <= 11; z=z+1) { block(x,2,z,"minecraft:amethyst_block",true); } }
