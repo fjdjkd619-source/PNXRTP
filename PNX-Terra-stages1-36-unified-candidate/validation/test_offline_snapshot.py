@@ -52,6 +52,20 @@ class TestOfflineSnapshot(unittest.TestCase):
  def test_reject_incomplete_source(self):
   (self.root/mod.INCOMPLETE).touch()
   with self.assertRaises(ValueError):self.backup()
+ def test_stale_fifo_lock_and_archive_refuse_before_read(self):
+  (self.root/'server.lock').unlink();os.mkfifo(self.root/'server.lock')
+  result=subprocess.run([sys.executable,str(P),'backup',str(self.root),str(self.a)],capture_output=True,timeout=2)
+  self.assertNotEqual(result.returncode,0);self.assertIn(b'regular file required',result.stderr);self.assertFalse(self.a.exists())
+  os.mkfifo(self.a);result=subprocess.run([sys.executable,str(P),'verify',str(self.a)],capture_output=True,timeout=2)
+  self.assertNotEqual(result.returncode,0);self.assertIn(b'regular file required',result.stderr)
+ def test_open_only_the_captured_parent(self):
+  old=mod.inventory(self.root);name='worlds/world/db/CURRENT';d=self.root/'worlds/world/db';d.rename(self.root/'saved-db');d.symlink_to(self.root/'saved-db',target_is_directory=True)
+  with self.assertRaises((OSError,ValueError)):
+   with mod.source_file(self.root,name,old):self.fail('replaced parent accepted')
+ def test_member_changed_to_pipe_does_not_read(self):
+  name='worlds/world/db/CURRENT';old=mod.inventory(self.root);p=self.root/name;p.unlink();os.mkfifo(p)
+  with self.assertRaises((ValueError,OSError)):
+   with mod.source_file(self.root,name,old):self.fail('nonregular source opened for reading')
  def test_manifest_controls(self):
   for name in ('../outside','a/../b','/root','a//b','a\\b','server.lock','city/\x00'):
    with self.subTest(name=name),self.assertRaises(ValueError):mod.safe(name)

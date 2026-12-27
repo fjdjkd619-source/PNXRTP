@@ -11,6 +11,31 @@ def safe(name):
     if name.split('/')[0] in (LOCK,INCOMPLETE,READY):fail('reserved snapshot control file')
     return name
 def regular(f):return stat.S_ISREG(f.st_mode)
+def open_regular(path):
+    # O_NONBLOCK matters even for the short window between inventory and open: a FIFO
+    # would have blocked before fstat. Only regular files can reach any read operation.
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    try:
+        if not regular(os.fstat(fd)):fail('regular file required: '+Path(path).name)
+    except BaseException:os.close(fd);raise
+    return fd
+@contextlib.contextmanager
+def source_file(root,n,before):
+    # Descend relative to already-open directories. Recheck each parent identity
+    # against the captured directory inventory; never follow intervening symlinks.
+    fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:
+        rel=[]
+        for part in n.split('/')[:-1]:
+            rel.append(part);child=os.open(part,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd)
+            os.close(fd);fd=child
+            if signature(os.fstat(fd))!=before['/'.join(rel)][1]:fail('source directory changed during capture')
+        item=os.open(n.split('/')[-1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=fd)
+        with os.fdopen(item,'rb') as f:
+            if not regular(os.fstat(item)) or signature(os.fstat(item))!=before[n][1]:fail('source changed before read: '+n)
+            yield f
+    finally:os.close(fd)
+
 def signature(st):return st.st_dev,st.st_ino,st.st_mode,st.st_size,st.st_mtime_ns,st.st_ctime_ns
 def checkspace(where,size,reserve):
     if not 0<=reserve<=1024**4 or shutil.disk_usage(where).free<size+reserve:fail('insufficient local free space for this snapshot plus requested reserve')
@@ -22,7 +47,7 @@ def directorysync(d):
 def stopped(root):
     # Matches the pinned Core FileChannel.tryLock (exclusive POSIX record lock). Do not
     # open/close a second descriptor on server.lock: POSIX would drop this process's lock.
-    fd=os.open(root/LOCK,os.O_RDONLY|os.O_NOFOLLOW)
+    fd=open_regular(root/LOCK)
     try:
         if not regular(os.fstat(fd)):fail('server.lock must be a regular file')
         fcntl.lockf(fd,fcntl.LOCK_SH|fcntl.LOCK_NB)
@@ -85,6 +110,8 @@ def compare_index(z):
         if parent and (parent not in rows or rows[parent][1]!='d'):fail('file ancestor absent or not a directory')
     return m,rows
 def verify(archive):
+    if isinstance(archive,(str,os.PathLike)):
+        with os.fdopen(open_regular(archive),'rb') as stream:return verify(stream)
     with zipfile.ZipFile(archive) as z:
         m,rows=compare_index(z)
         for n,t,size,digest,_ in rows.values():
@@ -106,7 +133,7 @@ def backup(src,dst,reserve):
                 for n,(t,sig) in sorted(before.items()):
                     if t=='d':rows.append([n,'d',0,None,False]);continue
                     f=src/n
-                    with os.fdopen(os.open(f,os.O_RDONLY|os.O_NOFOLLOW),'rb') as a,z.open('data/'+n,'w',force_zip64=True) as b:
+                    with source_file(src,n,before) as a,z.open('data/'+n,'w',force_zip64=True) as b:
                         if signature(os.fstat(a.fileno()))!=sig:fail('source changed before read: '+n)
                         length,h=copyhash(a,b,sig[3])
                         if signature(os.fstat(a.fileno()))!=sig:fail('source changed during read: '+n)
@@ -121,11 +148,11 @@ def backup(src,dst,reserve):
     finally:
         if tmp is not None:tmp.unlink(missing_ok=True)
 def restore(archive,dest,reserve):
-    a=Path(archive).resolve(strict=True);d=Path(dest).absolute();parent=d.parent.resolve(strict=True);d=parent/d.name
+    a=Path(archive).absolute();d=Path(dest).absolute();parent=d.parent.resolve(strict=True);d=parent/d.name
     if d.exists() or d.is_symlink():fail('restore will never overwrite a directory or file')
     if any((v/LOCK).exists() or (v/INCOMPLETE).exists() or ((v/'worlds').is_dir() and (v/'plugins').is_dir()) for v in (parent,*parent.parents)):fail('restore destination must not be inside an existing server root')
     # Bind both verification and restore to one open file (not two path lookups).
-    fd=os.open(a,os.O_RDONLY|os.O_NOFOLLOW)
+    fd=open_regular(a)
     with os.fdopen(fd,'rb') as f:
         ident=signature(os.fstat(fd));result=verify(f);f.seek(0);checkspace(parent,result[1]+result[0]*8192,reserve)
         with zipfile.ZipFile(f) as z:

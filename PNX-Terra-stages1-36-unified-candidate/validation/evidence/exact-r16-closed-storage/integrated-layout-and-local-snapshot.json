@@ -35,7 +35,7 @@
     ]
   },
   "offlineSnapshotLocalTests": {
-    "passed": 10,
+    "passed": 13,
     "failed": 0,
     "via": "python3 validation/test_offline_snapshot.py -v",
     "roundtrip": "world+WAL bytes, empty directories, owner execute bit, local-only verified marker",
@@ -49,8 +49,17 @@
       "missing server.lock",
       "altered bytes",
       "incomplete marker",
-      "invalid member path"
-    ]
+      "invalid member path",
+      "FIFO lock or archive before blocking open (two-second deadline)",
+      "source member replaced by FIFO after inventory",
+      "captured source parent changed before read"
+    ],
+    "baselinePassed": 10,
+    "nativeLockControl": {
+      "runningCore": "85b7aaaa… refused shared POSIX lock, errno=11 before enumeration",
+      "closedCore": "allowed shared lock; no file contents read"
+    },
+    "scope": "Trusted stopped source and private destination; regular bytes, directories and owner executable bit. Not an adversarial filesystem, permissions/ACL, timestamp, sparse-file or crash-consistency guarantee."
   },
   "actualLargeWorldOrNexuzBackupVerified": false
 }
