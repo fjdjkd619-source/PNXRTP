@@ -1,3 +1,4 @@
+package org.powernukkitx.terra;
 import com.dfsek.terra.api.block.state.BlockState;
 import com.dfsek.terra.api.config.ConfigPack;
 import com.dfsek.terra.api.structure.Structure;
@@ -62,6 +63,9 @@ public final class ExactGeometryProbe {
         Registries.BLOCK.init();Registries.BIOME.init();
         var platform=PNXPlatform.getInstance();var loaded=platform.getConfigRegistry().entries();
         if(loaded.size()!=1)throw new IllegalStateException("pack count "+loaded.size());ConfigPack pack=loaded.iterator().next();
+        int reach=platform.dependencyReach(pack);
+        System.out.println("ACTUAL PACK REACH "+reach);
+        if(args.length>3 && reach!=Integer.parseInt(args[3]))throw new IllegalStateException("pack/certificate identity did not fail closed: "+reach);
         var structs=pack.getRegistry(Structure.class);
         var gen=pack.getGeneratorProvider().newInstance(pack);
         var bh=platform.getWorldHandle(); var air=bh.air();var stone=bh.createBlockState("minecraft:stone");

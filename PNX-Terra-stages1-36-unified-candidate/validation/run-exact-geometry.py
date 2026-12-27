@@ -26,11 +26,11 @@ def run(args):
         summary={'scope':'real compiled scripts; flat synthetic fixture, not natural placement, artistry or production','inputs':{},'runs':{}}
         for artifact,name in ((core,'core'),(adapter,'adapter')):
             with artifact.open('rb') as f:summary['inputs'][name]=hashlib.file_digest(f,'sha256').hexdigest()
-        for seed in args.seed:
+        for seed in ([] if args.biome_only else args.seed):
             target=out/f'{seed}.tsv';log=out/f'{seed}.log'
             with log.open('wb') as stream:
                 subprocess.run(['java','-XX:ActiveProcessorCount=1','-Xmx840m','-XX:+UseG1GC','-cp',':'.join(map(str,(classes,core,adapter))),
-                    'ExactGeometryProbe',str(seed),str(ids_path),str(target)],cwd=work,stdout=stream,stderr=subprocess.STDOUT,check=True,timeout=140)
+                    'org.powernukkitx.terra.ExactGeometryProbe',str(seed),str(ids_path),str(target)],cwd=work,stdout=stream,stderr=subprocess.STDOUT,check=True,timeout=140)
             text=log.read_text(errors='replace')
             if 'GEOMETRY_PROBE_COMPLETE' not in text or any(s in text for s in ('Failed to place block at location','Failed to generate structure at')):
                 raise ValueError(f'partial structure execution at seed {seed}')
@@ -41,17 +41,29 @@ def run(args):
                 if x['script_result']=='true' and x['recording_error']=='none' and int(x['occupied_nonair'])>0:groups[x['material_blind_d4']].append(x['id'])
             summary['runs'][seed]={'returned_true_nonempty_no_recording_error':sum(map(len,groups.values())),
                  'distinct_occupied_shapes':len(groups),'material_blind_collision_groups':[ns for ns in groups.values() if len(ns)>1]}
-        if args.biome_panel:
+        if args.biome_panel or args.biome_only:
             scope=json.loads((HERE/'exact-r16-v2.biome-scope.json').read_text())
             scope_path=work/'scope.tsv';scope_path.write_text(''.join(i+'\t'+c+'\n' for c in ('ordinary','rare') for i in scope[c]))
             with (out/'biome-panel.log').open('wb') as stream:
                 subprocess.run(['java','-XX:ActiveProcessorCount=1','-Xmx840m','-XX:+UseG1GC','-cp',':'.join(map(str,(classes,core,adapter))),
                     'org.powernukkitx.terra.ExactBiomeProviderProbe',str(scope_path),str(out/'biomes.tsv'),*map(str,args.seed)],
-                    cwd=work,stdout=stream,stderr=subprocess.STDOUT,check=True,timeout=240)
+                    cwd=work,stdout=stream,stderr=subprocess.STDOUT,check=True,timeout=min(900,90+25*len(args.seed)))
+            with (out/'biomes.tsv').open() as panel:
+                rows=list(csv.DictReader(panel,delimiter='\t'))
+            witnesses={}
+            for row in rows:
+                if row['category'] in ('ordinary','rare') and int(row['whole_panel_hits'])>0:
+                    witnesses.setdefault(row['biome'],{'category':row['category'],'seed':int(row['seed']),'xyz':list(map(int,row['first_observed_xyz'].split(',')))})
+            summary['biomes']={'scope':'real biome provider selections; not rendered biome or frequency acceptance',
+                'actual_provider_queries':sum(int(r['whole_panel_hits']) for r in rows),
+                'declared_scope_counts':{k:len(scope[k]) for k in ('ordinary','rare')},
+                'observed_count':len(witnesses),'missing':{k:sorted(set(scope[k])-witnesses.keys()) for k in ('ordinary','rare')},
+                'first_witnesses':dict(sorted(witnesses.items()))}
         (out/'summary.json').write_text(json.dumps(summary,indent=2,sort_keys=True)+'\n')
         print(json.dumps({s:(v['returned_true_nonempty_no_recording_error'],v['distinct_occupied_shapes']) for s,v in summary['runs'].items()}))
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('pack','core','adapter','output'):p.add_argument('--'+name,required=True,type=Path)
+    p.add_argument('--biome-only',action='store_true',help='sample only the real provider across seed list, without re-running all geometry')
     p.add_argument('--biome-panel',action='store_true',help='Also inventory the real provider across a stratified coordinate/elevation panel')
     p.add_argument('--seed',type=int,nargs='+',default=[20261227,20261228]);run(p.parse_args())
