@@ -84,6 +84,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
 
     public TerraGenerator(DimensionData dimensionData, Map<String, Object> options) {
         super(dimensionData, options);
+        this.diagnosticStableTerrain = diagnosticFreshWorldRequested(dimensionData);
         this.packName = options.getOrDefault("pack", "overworld").toString();
         this.configPack = createConfigPack(this.packName);
         this.chunkGenerator = createGenerator(this.configPack);
@@ -501,6 +502,19 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 });
             }
             chunkGenerator.generateChunkData(new PNXProtoChunk(chunk),worldProperties,biomeProvider,chunkX,chunkZ);
+            if (diagnosticStableTerrain && ((chunkX==0 && (chunkZ==0 || chunkZ==-1)) || (chunkX==-1 && chunkZ==0))) {
+                // Compare native output on *both* layers before biome/structure/population writes,
+                // using a small bounded set of columns/chunks incl negative positions and deep caves.
+                BaseTerrain detached=testOnlyBaseTerrain(chunkX,chunkZ);int inspected=0,wet=0,undergroundAir=0;
+                for(int x=0;x<16;x++)for(int z=0;z<16;z++)
+                    for(int y=dimensionData.getMinHeight();y<=dimensionData.getMaxHeight();y++)for(int layer=0;layer<=1;layer++){
+                        BlockState actual=chunk.getBlockState(x,y,z,layer), recorded=detached.get(x,y,z,layer);
+                        if (!actual.equals(recorded)) throw new IllegalStateException("Detached terrain differs: "+chunkX+","+chunkZ+" local="+x+","+y+","+z+" layer="+layer);
+                        inspected++;
+                        if(layer==0){if(isWaterIdentifier(actual.getIdentifier()))wet++; if(y<40 && isAirIdentifier(actual.getIdentifier()))undergroundAir++;}
+                    }
+                log.info("[PNX-Terra] Fresh detached base matches native chunk=({}, {}) cellsAndLayers={} water={} undergroundAir={}",chunkX,chunkZ,inspected,wet,undergroundAir);
+            }
             sampleGeneratedTerrainColumns(chunk);
             final int minHeight=level.getMinHeight(),maxHeight=level.getMaxHeight();
             for(int x=0;x<16;x++)for(int z=0;z<16;z++) {
@@ -604,6 +618,51 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     }
 
     public String getName(){return "terra";}
+    private final boolean diagnosticStableTerrain;
+    public boolean diagnosticStableTerrain() { return diagnosticStableTerrain; }
+    private static boolean diagnosticFreshWorldRequested(DimensionData dimension) {
+        if (!Boolean.getBoolean("pnxterra.testOnly.stableAnchorTerrain")) return false;
+        if (!Boolean.getBoolean("pnx.terra.smoke.generate-neighbors") || dimension.getDimensionId()!=0
+                || dimension.getMinHeight()!=-64 || dimension.getMaxHeight()!=319)
+            throw new IllegalStateException("Stable terrain reads are restricted to exact disposable Overworld smoke fixtures");
+        try {
+            var root=java.nio.file.Path.of(".").toRealPath();
+            var marker=root.resolve(".pnxterra-fresh-world-diagnostic");
+            if (!java.nio.file.Files.isRegularFile(marker,java.nio.file.LinkOption.NOFOLLOW_LINKS)
+                    || java.nio.file.Files.size(marker)>8192
+                    || !java.nio.file.Files.readString(marker).equals("pnxterra-fresh-test-v1\n"+root+"\n"))
+                throw new IllegalStateException("Refusing stable-terrain diagnostics outside the disposable fixture which created this marker");
+        } catch(java.io.IOException e) {throw new java.io.UncheckedIOException("Cannot verify fresh-world fixture",e);}
+        return true;
+    }
+
+    /** Diagnostic only: a full Terra terrain-only generation, never a world ticket, scheduled
+     * request, stored world read, or LevelDB mutation. The actual ProtoChunk preserves both layers
+     * and the carver, whereas ChunkGenerator.getBlock() alone is not equivalent to generateChunkData.
+     * Each generator owns its cache, so seed, pack, and dimension are not shared across instances. */
+    @FunctionalInterface public interface BaseTerrain { BlockState get(int lx,int y,int lz,int layer); }
+    private final java.util.LinkedHashMap<Long,BaseTerrain> testBaseTerrainCache=
+            new java.util.LinkedHashMap<>(16,0.75f,true);
+    public BaseTerrain testOnlyBaseTerrain(int cx, int cz) {
+        if (!diagnosticStableTerrain)
+            throw new IllegalStateException("Detached terrain diagnostic not enabled");
+        long key=((long)cx<<32)^(cz&0xffffffffL);
+        synchronized(testBaseTerrainCache) {
+            BaseTerrain hit=testBaseTerrainCache.get(key); if(hit!=null) return hit;
+        }
+        // Build outside the cache lock. Duplicate races do bounded work rather than waiting
+        // inside the scheduler. No reference is published before all terrain writes finish.
+        var chunk=Chunk.builder().levelProvider(level.getProvider()).emptyChunk(cx,cz);
+        chunkGenerator.generateChunkData(new PNXProtoChunk(chunk),worldProperties,biomeProvider,cx,cz);
+        BaseTerrain built=chunk::getBlockState;
+        synchronized(testBaseTerrainCache) {
+            BaseTerrain hit=testBaseTerrainCache.get(key); if(hit!=null) return hit;
+            testBaseTerrainCache.put(key,built);
+            if(testBaseTerrainCache.size()>16)testBaseTerrainCache.remove(testBaseTerrainCache.keySet().iterator().next());
+            return built;
+        }
+    }
+
     @Override public ChunkGenerator getHandle(){return chunkGenerator;}
     public BiomeProvider getBiomeProvider(){return biomeProvider;}
     @Override public BiomePicker<? extends BiomeResult> createBiomePicker(Level currentLevel) {

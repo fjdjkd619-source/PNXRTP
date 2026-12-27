@@ -25,6 +25,7 @@ SMOKE_SEED=""
 SMOKE_PORT="${PNX_TERRA_SMOKE_PORT:-19132}"
 VALIDATE_CONFIG_ONLY=false
 EXACT_R16=false
+STABLE_TERRAIN=false
 OBSERVE_AFTER_DEADLINE=0
 ACTIVE_PROCESSORS="${PNX_TERRA_ACTIVE_PROCESSORS:-2}"
 while (($#)); do
@@ -36,6 +37,7 @@ while (($#)); do
     --seed) SMOKE_SEED="${2:-}"; shift 2 ;;
     --validate-config-only) VALIDATE_CONFIG_ONLY=true; shift ;;
     --exact-r16) EXACT_R16=true; shift ;;
+    --diagnostic-stable-terrain) STABLE_TERRAIN=true; shift ;;
     --observe-after-deadline) OBSERVE_AFTER_DEADLINE="${2:-}"; shift 2 ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
@@ -77,6 +79,7 @@ if [[ "$VALIDATE_CONFIG_ONLY" != true ]]; then
 fi
 
 [[ "$ACTIVE_PROCESSORS" =~ ^[1-9][0-9]?$ ]] || { echo "Invalid PNX_TERRA_ACTIVE_PROCESSORS" >&2; exit 2; }
+all_script_files=$(find "$CONFIG_PACK" -type f -name '*.tesf' | wc -l | tr -d ' ')
 if [[ "$EXACT_R16" == true ]]; then
   addon_args=()
   if [[ "$VALIDATE_CONFIG_ONLY" != true ]]; then addon_args=(--adapter "$ADAPTER_JAR"); fi
@@ -85,7 +88,7 @@ if [[ "$EXACT_R16" == true ]]; then
   # This static contract measures direct biome/feature edges, not all surface reachability.
   surface_biome_count=null
   if [[ "$VALIDATE_CONFIG_ONLY" == true ]]; then
-    echo "PNX_TERRA_EXACT_R16_INPUT=PASS direct_features=$fantasy_feature_count direct_biomes=$fantasy_biome_definition_count scripts=$structure_count"
+    echo "PNX_TERRA_EXACT_R16_INPUT=PASS direct_features=$fantasy_feature_count direct_biomes=$fantasy_biome_definition_count fantasy_scripts=$structure_count all_scripts=$all_script_files"
     exit 0
   fi
 else
@@ -689,6 +692,12 @@ SERVER_JAR="$(realpath "$SERVER_JAR")"
   exit 2
 }
 WORK="$(mktemp -d)"
+STABLE_TERRAIN_ARGS=()
+if [[ "$STABLE_TERRAIN" == true ]]; then
+  [[ "$EXACT_R16" == true && ! -e "$WORK/worlds" ]] || { echo "Stable reads require a fresh exact-pack fixture" >&2; exit 2; }
+  printf 'pnxterra-fresh-test-v1\n%s\n' "$(realpath "$WORK")" > "$WORK/.pnxterra-fresh-world-diagnostic"
+  STABLE_TERRAIN_ARGS=(-Dpnxterra.testOnly.stableAnchorTerrain=true -Dpnxterra.testOnly.exactR16WriteReach=true)
+fi
 printf '%s\n' "$WORK" > "$OUTPUT_DIR/runtime-workdir.txt"
 PID=""
 server_exit_status=unknown
@@ -702,7 +711,14 @@ record_event() {
   printf '%s elapsed=%s phase=%s pid=%s event=%s\n' "$(date -u +%FT%TZ)" \
     "$SECONDS" "$SMOKE_PHASE" "${PID:-none}" "$1" >> "$OUTPUT_DIR/lifecycle.log"
 }
+capture_process_memory() {
+  # Kernel high-water at this pre-stop sample, not the machine/cgroup total or a host claim.
+  if [[ -n "${PID:-}" && -r "/proc/$PID/status" ]]; then
+    awk '/^(VmHWM|VmRSS|VmPeak|Threads):/ {print}' "/proc/$PID/status" > "$OUTPUT_DIR/process-memory-before-stop.txt" || true
+  fi
+}
 dump_profile() {
+  capture_process_memory
   # PNX uses Runtime.halt on normal shutdown, so dumponexit alone can leave a zero-byte JFR.
   if [[ "${PNX_TERRA_PROFILE_SMOKE:-false}" == true && -n "$PID" ]] && kill -0 "$PID" 2>/dev/null; then
     timeout 10s jcmd "$PID" JFR.dump "filename=$OUTPUT_DIR/before-stop.jfr" \
@@ -851,7 +867,7 @@ phase server_start
 (
   cd "$WORK"
   exec >> "$OUTPUT_DIR/server.log" 2>&1
-  exec java "${TRACE_ARGS[@]}" -Xms512m -Xmx2560m -XX:+UseG1GC "-XX:ActiveProcessorCount=$ACTIVE_PROCESSORS" -Djava.awt.headless=true \
+  exec java "${TRACE_ARGS[@]}" "${STABLE_TERRAIN_ARGS[@]}" -Xms512m -Xmx2560m -XX:+UseG1GC "-XX:ActiveProcessorCount=$ACTIVE_PROCESSORS" -Djava.awt.headless=true \
     -Dpnx.terra.smoke.generate-neighbors=true \
     -jar "$SERVER_JAR" < "$CONSOLE_PIPE" 3>&-
 ) &
@@ -1156,12 +1172,24 @@ case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
   *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true*)
     runtime_scope="heap-only-functional-diagnostic"; runtime_verdict=FUNCTIONAL_ONLY_PASS ;;
 esac
+if [[ "$STABLE_TERRAIN" == true ]]; then
+  runtime_scope="test-only-immutable-base-functional-diagnostic"; runtime_verdict=FUNCTIONAL_ONLY_PASS
+  for coord in '0, 0' '-1, 0' '0, -1'; do
+    grep -Fq "Fresh detached base matches native chunk=($coord) cellsAndLayers=196608" "$OUTPUT_DIR/server.log" || { echo "Missing real native-vs-detached equality proof for $coord" >&2;exit 1; }
+  done
+fi
 if [[ "$missed_persistence_deadline" == true ]]; then runtime_verdict=DIAGNOSTIC_ONLY_MISSED_DEADLINE; fi
+rss_hwm=null
+if [[ -f "$OUTPUT_DIR/process-memory-before-stop.txt" ]]; then
+  value=$(awk '$1=="VmHWM:" && $2~/^[0-9]+$/ && $3=="kB" {print $2;exit}' "$OUTPUT_DIR/process-memory-before-stop.txt")
+  if [[ "$value" =~ ^[0-9]+$ ]];then rss_hwm=$value;fi
+fi
 cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
 {
   "result": "$runtime_verdict",
   "test_scope": "$runtime_scope",
   "target_host_verified": false,
+  "process_rss_high_water_kib_at_pre_stop_sample": $rss_hwm,
   "persistence_deadline_seconds": 420,
   "persistence_deadline_missed": $missed_persistence_deadline,
   "generator": "terra",
@@ -1195,13 +1223,13 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "structure_placement_log_observed": $([[ "$structure_placement_count" -gt 0 ]] && echo true || echo false),
   "cross_chunk_targets_durably_persisted": $persisted_targets,
   "offline_wal_leveldb_checked": $offline_target_storage_verified,
-  "script_files_present_in_pack": $structure_count,
+  "script_files_present_in_pack": $all_script_files,
   "script_load_errors_observed": false,
   "script_execution_scope": "runtime log contains no observed TerraScript load errors; successful parsing and execution of every script are not independently instrumented",
   "fantasy_feature_definitions_wired": $fantasy_feature_count,
   "fantasy_biome_definitions_wired": $fantasy_biome_definition_count,
   "surface_biome_definitions_wired": $surface_biome_count,
-  "fantasy_structure_scripts_loaded_in_pack": $structure_count,
+  "fantasy_structure_script_files_present": $structure_count,
   "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
 }
 EOF

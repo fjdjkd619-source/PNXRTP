@@ -62,6 +62,25 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
         return COMMITTED_PLACEMENTS.get();
     }
 
+    // Per-worker journal delegate, never shared across generator/population sessions.
+    private TerraGenerator.BaseTerrain lastBaseTerrain;
+    private int lastBaseX,lastBaseZ;
+    private boolean stableReads() { return anchorSession!=null && generatorWrapper.diagnosticStableTerrain(); }
+    private org.powernukkitx.block.BlockState stableLayer(PlacementTransaction tx,int x,int y,int z,int layer) {
+        if(y<getMinHeight()||y>getMaxHeight())return BlockAir.STATE;
+        var pos=new BlockVector3(x,y,z);
+        // Only written state for THIS layer is authoritative. Looking up the other
+        // layer from an unmodified BlockManager would fall through to mutable Level state.
+        for(var cursor=tx;cursor!=null;cursor=cursor.parent)
+            if(cursor.staged.isCached(pos,layer))return cursor.staged.getBlockStateAt(x,y,z,layer);
+        if(level.isCached(pos,layer))return level.getBlockStateAt(x,y,z,layer);
+        int cx=x>>4,cz=z>>4;
+        if(lastBaseTerrain==null||cx!=lastBaseX||cz!=lastBaseZ){
+            lastBaseTerrain=generatorWrapper.testOnlyBaseTerrain(cx,cz);lastBaseX=cx;lastBaseZ=cz;
+        }
+        return lastBaseTerrain.get(x&15,y,z&15,layer);
+    }
+
     private final AtomicLong unavailableTerrainReads = new AtomicLong();
 
     private final TerraGenerator generatorWrapper;
@@ -387,9 +406,10 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
         Block old = readOldBlock(tx, x, y, z);
         String oldBaseId = old.getId();
         BlockVector3 stagedPosition = new BlockVector3(x, y, z);
-        boolean layerOneAvailable = tx.staged.isCached(stagedPosition, 1)
+        boolean layerOneAvailable = stableReads() || tx.staged.isCached(stagedPosition, 1)
                 || level.getLevel().isChunkLoaded(x >> 4, z >> 4);
-        String oldLayerOneId = layerOneAvailable
+        org.powernukkitx.block.BlockState immutableFluid=stableReads()?stableLayer(tx,x,y,z,1):null;
+        String oldLayerOneId = immutableFluid!=null?immutableFluid.getIdentifier():layerOneAvailable
                 ? tx.staged.getBlockIdAt(x, y, z, 1) : "minecraft:air";
         boolean oldLayerOneFluid = isWaterIdentifier(oldLayerOneId);
         boolean oldBaseFluid = isWaterIdentifier(oldBaseId);
@@ -422,7 +442,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                 if (wrapped != null && wrapped.waterState() != null) {
                     waterState = wrapped.waterState();
                 } else if (oldLayerOneFluid) {
-                    waterState = tx.staged.getBlockStateAt(x, y, z, 1);
+                    waterState = immutableFluid!=null?immutableFluid:tx.staged.getBlockStateAt(x, y, z, 1);
                 } else if (oldBaseFluid) {
                     waterState = old.getBlockState();
                 }
@@ -461,6 +481,10 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
     }
 
     private Block readOldBlock(PlacementTransaction tx, int x, int y, int z) {
+        if(stableReads()){
+            tx.guard.beforeImplicitWriteRead(x,y,z,true);
+            return stableLayer(tx,x,y,z,0).toBlock();
+        }
         BlockVector3 position = new BlockVector3(x, y, z);
         PlacementTransaction cachedIn = findCached(tx, position);
         boolean inBatch = level.isCached(position);
@@ -505,6 +529,13 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
     @Override
     public BlockState getBlockState(int x, int y, int z) {
         PlacementTransaction tx = activePlacement;
+        if(stableReads()){
+            if(tx!=null){
+                if(Thread.currentThread()!=tx.owner)throw new IllegalStateException("Placement accessed from another thread");
+                tx.guard.beforeRead(x,y,z,true);
+            } else if(y<getMinHeight()||y>getMaxHeight())throw new IllegalArgumentException("Terrain scan outside world height: "+y);
+            return PNXBlockStateDelegate.fromLayers(stableLayer(tx,x,y,z,0),stableLayer(tx,x,y,z,1));
+        }
         if (tx == null) {
             // Terra's PatternLocator/MatchPattern performs read-only terrain scans before
             // a feature has selected an origin and opened its guarded placement scope.
@@ -579,8 +610,8 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
             BlockVector3 position = new BlockVector3(x, y, z);
             PlacementTransaction cachedIn = findCached(transaction, position);
             boolean inBatch = level.isCached(position);
-            boolean loaded = level.getLevel().isChunkLoaded(x >> 4, z >> 4);
-            transaction.guard.beforeRead(x, y, z, cachedIn != null || inBatch || loaded);
+            boolean loaded = !stableReads() && level.getLevel().isChunkLoaded(x >> 4, z >> 4);
+            transaction.guard.beforeRead(x, y, z, stableReads() || cachedIn != null || inBatch || loaded);
             Block block = cachedIn != null ? cachedIn.staged.getCachedBlock(x, y, z)
                     : inBatch ? level.getCachedBlock(x, y, z)
                     : loaded ? level.getBlockIfCachedOrLoaded(x, y, z) : null;
@@ -606,6 +637,9 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                 }
             }
         }
+        // Raw terrain generation contains no live tile entities. Only explicitly staged
+        // placement intents are visible to a diagnostic worker, never another owner's Level tiles.
+        if (stableReads()) return null;
         IChunk chunk = level.getLevel().getChunkIfLoaded(x >> 4, z >> 4);
         if (chunk == null || !chunk.isLoaded() || !chunk.isInitiated()) {
             throw new IllegalStateException("Terra requested a block entity from an unloaded/uninitiated chunk; refusing force-load at "
@@ -664,6 +698,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
     @Override public int getMinHeight() { return generatorWrapper.getDimensionData().getMinHeight(); }
     @Override public Level getHandle() { return level.getLevel(); }
     @Override public Chunk getChunkAt(int x, int z) {
+        if (stableReads()) throw new UnsupportedOperationException("Mutable chunk handles unavailable to isolated terrain-read diagnostic");
         // Level.getChunk(x,z) calls forceLoadChunk when the chunk is absent, even with create=false.
         // Terra's guarded placement path must never synchronously load a neighbour from a worker.
         IChunk chunk = level.getLevel().getChunkIfLoaded(x, z);

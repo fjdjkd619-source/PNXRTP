@@ -1,5 +1,7 @@
 # PNXRTP — журнал исполнения и восстановленная хронология
 
+2026-12-27: newer measured milestones and actual unresolved content/determinism risks are at the top of `CODEX_RECOVERY_STATE.md` and in `PNXRTP_ACCEPTANCE_MATRIX.md`; old 0/5 baselines below are preserved, not latest results.
+
 2026-12-27 — exact v2 strict functional smoke: **0/5 at 420s**, 487/1089 completed sources in the closed center WAL, 0 ChunkApplied. Separate scheduler retry regression fixed; full executable adapter suite 53/53 on an isolated scratch volume. Exact static comparison of both packs establishes why the prior scheduling certificate is inapplicable. See current [recovery state](CODEX_RECOVERY_STATE.md) and [acceptance matrix](PNXRTP_ACCEPTANCE_MATRIX.md); no successful restart, release or production claim at this checkpoint.
 
 2026-12-27. Comparison baseline only, not the operator's unpublished checkout.
