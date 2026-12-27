@@ -140,6 +140,11 @@ class Client:
         _guard_remote(file)
         self.j("POST", f"/servers/{self.sid}/files/write", json={"file": file, "contents": contents})
 
+    def make_dir(self, root: str, name: str) -> None:
+        _guard_remote(root); _guard_remote(root.rstrip("/") + "/" + name)
+        self.j("POST", f"/servers/{self.sid}/files/create-folder",
+               json={"root": root, "name": name})
+
     def delete_files(self, root: str, files: Iterable[str]) -> None:
         _guard_remote(root)
         self.j("POST", f"/servers/{self.sid}/files/delete",
@@ -147,8 +152,8 @@ class Client:
 
     def rename_file(self, root: str, from_: str, to: str) -> None:
         _guard_remote(root); _guard_remote(from_); _guard_remote(to)
-        self.j("POST", f"/servers/{self.sid}/files/rename",
-               json={"root": root, "from": from_, "to": to})
+        self.j("PUT", f"/servers/{self.sid}/files/rename",
+               json={"root": root, "files": [{"from": from_, "to": to}]})
 
     def compress(self, root: str, files: Iterable[str]) -> dict:
         _guard_remote(root)
@@ -203,9 +208,40 @@ class Client:
         self.j("POST", f"/servers/{self.sid}/power", json={"signal": action})
         if not wait:
             return action
-        want = {"start": {"running"}, "stop": {"offline"}, "kill": {"offline"},
-                "restart": {"running"}}.get(action, set())
-        return self.wait_state(want, timeout=timeout)
+        if action in ("stop", "kill"):
+            return self.wait_state({"offline"}, timeout=timeout)
+        # На этом egg панель может долго держать state=starting после успешного
+        # запуска; реальный признак готовности — строка "Done (" в логе.
+        return self.wait_running(timeout=timeout)
+
+    def wait_running(self, timeout: int = 300, interval: float = 2.0,
+                     log_path: str = f"{GENERATOR_ROOT}/logs/server.log") -> str:
+        """Ждёт реальной готовности: state=running ИЛИ маркер "Done (" в свежем логе."""
+        start = time.time()
+        baseline = None
+        with contextlib.suppress(NexuzError):
+            baseline = len(self.read_file(log_path, binary=True))
+        deadline = start + timeout
+        last = None
+        while time.time() < deadline:
+            try:
+                last = self.state()
+                if last == "running":
+                    return last
+                # если лог обновился/переписан и содержит Done ( — сервер поднялся
+                try:
+                    body = self.read_file(log_path, binary=True)
+                    if baseline is not None and len(body) < baseline:
+                        baseline = 0  # лог переписан новым запуском
+                    fresh = body[baseline or 0:].decode("utf-8", "replace")
+                    if "Done (" in fresh and "Opening server" in fresh:
+                        return "running(log)"
+                except NexuzError:
+                    pass
+            except NexuzError:
+                pass
+            time.sleep(interval)
+        raise NexuzError(f"ожидание запуска истекло (последнее состояние: {last})")
 
     def state(self) -> str:
         return self.resources().get("current_state", "unknown")
@@ -361,8 +397,13 @@ def local_snapshot(c: Client, remote_dir: str, dest: Path) -> Path:
     names = [f["name"] for f in listing if f.get("is_file")]
     if not names:
         raise NexuzError(f"в {remote_dir} нет файлов для снимка")
-    archive = f"nexuz-snapshot-{_now()}.zip"
     c.compress(remote_dir, names)
+    # compress создаёт архив сам; находим появившийся файл
+    after = {f["name"] for f in c.list_files(remote_dir)}
+    archives = sorted(n for n in after - set(names) if n.endswith((".zip", ".tar.gz", ".tar")))
+    if not archives:
+        raise NexuzError("compress не создал архив")
+    archive = archives[-1]
     remote_zip = f"{remote_dir.rstrip('/')}/{archive}"
     local = dest / archive
     c.download_file(remote_zip, local)
@@ -379,23 +420,48 @@ def unpack_local(zip_path: Path, dest: Path) -> Path:
 
 def upload_build(c: Client, zip_path: Path, remote_dir: str, unpack: bool = True,
                  strip_root: bool = True) -> dict:
-    """Загрузка сборки: zip на сервер, распаковка в remote_dir."""
+    """Загрузка сборки: zip -> сервер -> распаковка.
+
+    Факт Nexuz: upload игнорирует directory и кладёт файл в корень "/",
+    поэтому zip грузим в "/", распаковываем с root="/".
+    Если remote_dir != "/", после распаковки переносим содержимое в remote_dir
+    (или возвращаем список того, что появилось, если перенос невозможен).
+    """
     _guard_remote(remote_dir)
     zip_path = Path(zip_path)
     if not zip_path.is_file():
         raise NexuzError(f"нет файла сборки: {zip_path}")
-    res = c.upload_file(zip_path, remote_dir)
-    remote_zip = res["file"]
+    before = {f["name"] for f in c.list_files("/")}
+    c.upload_file(zip_path, "/", zip_path.name)
     if not unpack:
-        return {"uploaded": remote_zip, "unpacked": False}
-    try:
-        c.decompress(remote_dir, remote_zip)
-    except NexuzError:
-        # некоторые панели ждут имя файла, а не полный путь
-        c.decompress(remote_dir, remote_zip.rsplit("/", 1)[-1])
-    out = {"uploaded": remote_zip, "unpacked": True, "dir": remote_dir}
-    if strip_root:
-        out["note"] = "проверь содержимое: возможен лишний корневой каталог"
+        return {"uploaded": "/" + zip_path.name, "unpacked": False, "dir": remote_dir}
+    # распаковка по факту работает только из корня
+    c.decompress("/", zip_path.name)
+    after = {f["name"] for f in c.list_files("/")}
+    new_items = sorted(after - before)
+    out: dict[str, Any] = {
+        "uploaded": "/" + zip_path.name,
+        "unpacked": True,
+        "remote_dir": remote_dir,
+        "new_root_items": new_items,
+    }
+    if remote_dir.rstrip("/") not in ("", "/"):
+        # создать каталог и перенести в него новые элементы
+        parent = remote_dir.rstrip("/").rsplit("/", 1)[0] or "/"
+        leaf = remote_dir.rstrip("/").rsplit("/", 1)[-1]
+        with contextlib.suppress(NexuzError):
+            c.make_dir(parent, leaf)
+        moved, errors = [], []
+        for name in new_items:
+            if name == zip_path.name:
+                continue
+            try:
+                c.rename_file("/", name, f"{remote_dir.rstrip('/')}/{name}")
+                moved.append(name)
+            except NexuzError as e:
+                errors.append({"name": name, "error": str(e)[:120]})
+        out["moved_to_target"] = moved
+        out["move_errors"] = errors
     return out
 
 
@@ -667,6 +733,7 @@ def main(argv: list[str] | None = None) -> int:
                 zip_path = Path(args.zip)
                 if not zip_path.is_file():
                     raise NexuzError(f"нет архива отката: {zip_path}")
+                # откат: архив снимка содержит относительные пути -> распаковать в корень
                 res = upload_build(c, zip_path, args.directory, unpack=True)
                 _out({"rolled_back": args.directory, **res})
 
