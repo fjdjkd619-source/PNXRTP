@@ -16,13 +16,8 @@ import java.nio.file.FileVisitResult;
 import java.nio.file.LinkOption;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.nio.file.FileStore;
-import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
-import java.nio.file.LinkOption;
 import java.nio.file.Path;
-import java.nio.file.SimpleFileVisitor;
-import java.nio.file.attribute.BasicFileAttributes;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.security.MessageDigest;
@@ -59,6 +54,9 @@ final class JournalShardedIndex implements AutoCloseable {
     private final ReentrantLock lock = new ReentrantLock();
     private long totalBytes;
     private boolean closed;
+    // True ONLY for an isolated, newly created, unpublished directory. No caller
+    // can get this instance from a normally opened journal.
+    private final boolean unpublishedRecovery;
     // One bounded scratch area per index, shared only under lock. No cached shard
     // contents: every lookup rereads the file and verifies lengths, order and CRC.
     private static final int BUFFER_LIMIT = 32 * 1024;
@@ -70,7 +68,14 @@ final class JournalShardedIndex implements AutoCloseable {
         return scratch.clear();
     }
 
-    JournalShardedIndex(Path root) throws IOException {
+    JournalShardedIndex(Path root) throws IOException { this(root,false); }
+
+    static JournalShardedIndex createUnpublished(Path ownedIndexDirectory) throws IOException {
+        Path staging = Files.createDirectory(ownedIndexDirectory.resolve(".unpublished"));
+        return new JournalShardedIndex(staging,true);
+    }
+    private JournalShardedIndex(Path root, boolean unpublishedRecovery) throws IOException {
+        this.unpublishedRecovery=unpublishedRecovery;
         this.root = Objects.requireNonNull(root, "root").toAbsolutePath().normalize();
         FileStore expectedStore = prepareOwnedRoot(this.root);
         removeAbandonedTemporaryFiles(this.root, expectedStore);
@@ -325,6 +330,62 @@ final class JournalShardedIndex implements AutoCloseable {
         }
     }
 
+    /** Barrier for the exclusive startup path, not a way to relax a live shard write.
+     * Always discard ALL indexes on next open; neither the private nor ready tree is a checkpoint.
+     * Traversal is streamed and using NOFOLLOW; no dirty set grows with WAL length.
+     * Every final file is forced and each parent directory is forced bottom-up prior to
+     * the sole atomic directory publication. A force/move failure prevents journal return.
+     */
+    @FunctionalInterface interface RecoveryBarrierObserver {
+        void before(String barrier,Path path) throws IOException;
+        RecoveryBarrierObserver NONE = (barrier,path) -> {};
+    }
+    JournalShardedIndex publishRecoveredTree(RecoveryBarrierObserver observer) throws IOException {
+        lock.lock();
+        try {
+            ensureOpen();
+            if (!unpublishedRecovery || !root.getFileName().toString().equals(".unpublished"))
+                throw new IllegalStateException("Only a new private derived index can be published");
+            Path container=root.getParent(), ready=container.resolve(".ready");
+            if (JournalFileSystem.exists(ready,LinkOption.NOFOLLOW_LINKS))
+                throw new IOException("Recovered index destination already exists");
+            FileStore store=Files.getFileStore(container);
+            Files.walkFileTree(root,new SimpleFileVisitor<>() {
+                @Override public FileVisitResult preVisitDirectory(Path dir,BasicFileAttributes a)throws IOException {
+                    Path r=root.relativize(dir);
+                    if (a.isSymbolicLink() || !a.isDirectory() || (!dir.equals(root) &&
+                        (r.getNameCount()>2 || !FAMILY.matcher(r.getName(0).toString()).matches()
+                         || (r.getNameCount()==2 && !r.getName(1).toString().matches("[0-9a-f]{2}")))))
+                        throw new IOException("Unexpected recovered directory: "+dir);
+                    requireSameFileStore(dir,store);return FileVisitResult.CONTINUE;
+                }
+                @Override public FileVisitResult visitFile(Path file,BasicFileAttributes a)throws IOException {
+                    if(a.isSymbolicLink()||!a.isRegularFile()||root.relativize(file).getNameCount()!=3
+                      || !file.getFileName().toString().matches("[0-9a-f]{2}\\.idx"))
+                        throw new IOException("Unexpected recovered shard: "+file);
+                    requireSameFileStore(file,store);
+                    observer.before("shard-force",file);
+                    try(var chan=FileChannel.open(file,StandardOpenOption.WRITE,LinkOption.NOFOLLOW_LINKS)){chan.force(true);}
+                    return FileVisitResult.CONTINUE;
+                }
+                @Override public FileVisitResult postVisitDirectory(Path dir,IOException failure)throws IOException{
+                    if(failure!=null)throw failure;
+                    observer.before(dir.equals(root)?"staging-root-force":
+                            root.relativize(dir).getNameCount()==1?"family-directory-force":"shard-directory-force",dir);
+                    forceDirectory(dir);return FileVisitResult.CONTINUE;
+                }
+            });
+            observer.before("atomic-move",root);
+            Files.move(root,ready,StandardCopyOption.ATOMIC_MOVE);
+            observer.before("index-container-force",container);forceDirectory(container);
+            observer.before("journal-parent-force",container.getParent());forceDirectory(container.getParent());
+            closed=true;scratch=null;
+            // Do not leak the special publication mode into any live WAL append.
+            observer.before("ready-open",ready);
+            return new JournalShardedIndex(ready);
+        } finally {lock.unlock();}
+    }
+
     Path shardPathForTest(String family, String key) throws IOException {
         validateIdentity(family, key);
         return shardPath(family, shardId(family, key));
@@ -396,7 +457,7 @@ final class JournalShardedIndex implements AutoCloseable {
                 }
                 if (output.size() != newSize)
                     throw new IOException("Journal shard encoded size changed during publication");
-                output.force(true);
+                if (!unpublishedRecovery) output.force(true);
             }
             try {
                 Files.move(temporary, destination, StandardCopyOption.ATOMIC_MOVE,
@@ -406,7 +467,7 @@ final class JournalShardedIndex implements AutoCloseable {
             }
             published = true;
             totalBytes += newSize - oldSize;
-            forceDirectory(parent);
+            if (!unpublishedRecovery) forceDirectory(parent);
             JournalCommittedDiskUsage.adjustCommitted(destination, newSize - oldSize);
         } catch (IOException | RuntimeException | Error failure) {
             primaryFailure = failure;

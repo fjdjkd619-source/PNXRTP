@@ -67,7 +67,15 @@ public final class PlacementJournal implements AutoCloseable {
     private boolean closed;
     private boolean poisoned;
 
-    public PlacementJournal(Path path) throws IOException {
+    public PlacementJournal(Path path) throws IOException { this(path,false); }
+
+    /** Package-private experiment for an isolated copied WAL; deployed servers still take
+     * the conservative per-mutation force path. Never read a previous .ready index. */
+    PlacementJournal(Path path,boolean groupedDerivedRecovery) throws IOException {
+        this(path,groupedDerivedRecovery,JournalShardedIndex.RecoveryBarrierObserver.NONE);
+    }
+    PlacementJournal(Path path,boolean groupedDerivedRecovery,
+                     JournalShardedIndex.RecoveryBarrierObserver recoveryObserver) throws IOException {
         this.path = Objects.requireNonNull(path, "path");
         this.checkpointPath = path.resolveSibling(path.getFileName() + ".checkpoint");
         this.compactionMarkerPath = path.resolveSibling(path.getFileName() + ".compact");
@@ -112,12 +120,16 @@ public final class PlacementJournal implements AutoCloseable {
             // Reconcile once after startup cleanup and before recovery writes. This captures
             // every unopened sibling WAL while excluding this world's active scratch tree.
             JournalCommittedDiskUsage.reconcileRoot();
-            placementStore = new JournalShardedIndex(indexDirectory);
+            boolean group = groupedDerivedRecovery && !empty;
+            placementStore = group ? JournalShardedIndex.createUnpublished(indexDirectory)
+                                   : new JournalShardedIndex(indexDirectory);
             history = createHistorySpool();
             loadCheckpoint();
             finishInterruptedCompaction();
             recover();
+            if(group)placementStore=placementStore.publishRecoveredTree(recoveryObserver);
             channel.position(channel.size());
+            if(group)recoveryObserver.before("final-reconcile",indexDirectory);
             reconcileCommittedDiskUsage();
             // Reconciliation plus successful replay proves that retained WAL/checkpoint/marker
             // reservations from an earlier failed operation are no longer protecting unknown
