@@ -1,5 +1,13 @@
 # PNXRTP — предварительный пакет восстановления Codex
 
+## 2026-12-27 — exact Fantasy R16, deterministic Terra distribution, first real boot
+
+Resume on `r16/integration-recovery-20261227`, not the Android base or main. Full user specification: [PNXRTP_FULL_COMPLETION_SPEC.md](PNXRTP_FULL_COMPLETION_SPEC.md). The staged Core JAR SHA256 is `85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496`; Terra `35f58cf39a1ae4c9d63d22599fb0a7b8b4d8c020d1a0b26a3c836c960542cbf2`; shaded adapter `afbc371a0f5c048ef52acdcd706a4319affa57477ffd47fcc05f5914fd825e46`. These identify local diagnostic builds, **not** release downloads.
+
+Two failures reproduced: git’s variable short revision packaged 37 addons with a seven-character suffix instead of the pinned nine; a naive filename-only correction then retained stale versions in inner manifests. Patch 63 fixes revision length, manifest task inputs and nested-content refresh. Gate `validation/verify-pinned-addon-bundle.py <adapter.jar>` rejected both broken artifacts and passed the corrected adapter: 37 unique pinned resource paths, 35 standard manifests and 2 actual bootstrap entrypoints. An opt-in standalone dependency profile (`PNX_TERRA_STANDALONE_ONLY=1`) avoids bootstrapping unrelated Fabric components; the old full build remains available. The exact v2 input has its own versioned acceptance manifest; do not graft a legacy watchtower feature onto its Crystal Highlands. It has 169 fantasy feature registrations linked to 199 concrete biome definitions, not 169 admitted structures or 199 approved biomes.
+
+Runtime on a fresh isolated world, seed 20261227, exact input SHA256 `90df084b0c5b7dd83de68cf047bcdbf88dd2eb1028f7e9808970d813f7cd05b5`: `--exact-r16`, all 37 Terra addons now loaded. Pack compilation **failed** at `minecraft:suspicious_sand[dusted=…]` in the Java→PNX block property bridge. World creation fails after this; child's exit code 0 is not a successful boot: runner exit 1, last phase terra_addons_loaded. Next: verify pinned Core state rows for brushable blocks, implement/test a strict translation preserving registered defaults, recompile the adapter and repeat the same fresh-world gate. No chunks/persistence/restart/latest-client acceptance claimed. Total target remains Nexuz: CPU 300%, RAM 6144 MB, disk 25 GB, two players. No live host was used. Full acceptance: structures 0/150, biomes 0/60 (ordinary 0/30, rare 0/30).
+
 ## 2026-12-27 — strict restart gate; base 3a74e3a
 
 The restart runner now compares the five terrain fingerprints on two stopped LevelDB

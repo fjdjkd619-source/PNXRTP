@@ -134,9 +134,14 @@ export PATH="$JAVA_HOME/bin:$PATH"
 java -version
 
 echo "[BUILD] Terra 6.6.1 Bukkit-common shaded artifact (Java 21)"
-run_gradle_retry "$TERRA" terra ./gradlew --daemon --build-cache --parallel --max-workers=2 assemble :platforms:bukkit:common:shadowJar --stacktrace
+terra_tasks=(assemble :platforms:bukkit:common:shadowJar)
+if [[ "${PNX_TERRA_STANDALONE_ONLY:-0}" == 1 ]]; then
+  python3 "$ROOT/validation/prepare-pnx-only-terra-build.py" "$TERRA"
+  terra_tasks=(:platforms:bukkit:common:shadowJar)
+fi
+run_gradle_retry "$TERRA" terra ./gradlew --daemon --build-cache --parallel --max-workers=2 "${terra_tasks[@]}" --stacktrace
 TERRA_JARS=()
-for jar in "$TERRA/platforms/bukkit/common/build/libs/"*-shaded.jar; do
+for jar in "$TERRA/platforms/bukkit/common/build/libs/"*+016961c19-shaded.jar; do
   [[ -f "$jar" ]] && TERRA_JARS+=("$jar")
 done
 [[ "${#TERRA_JARS[@]}" -eq 1 ]] || {
@@ -190,6 +195,7 @@ ADAPTER_JAR="$ADAPTER/build/libs/PNX-Terra-1.0.0.jar"
 [[ -n "$ADAPTER_JAR" && -s "$ADAPTER_JAR" ]] || { echo "Missing assembled PNX-Terra adapter JAR" >&2; exit 1; }
 
 unzip -p "$PNX_BUILT_JAR" META-INF/MANIFEST.MF | grep -Fq 'Main-Class: org.powernukkitx.JarStart'
+python3 "$ROOT/validation/verify-pinned-addon-bundle.py" "$ADAPTER_JAR"
 echo "STANDALONE_CORE_INTEGRATION_BUILD=PASS"
 echo "PNX_JAR=$PNX_BUILT_JAR"
 echo "TERRA_JAR=${TERRA_JARS[0]}"

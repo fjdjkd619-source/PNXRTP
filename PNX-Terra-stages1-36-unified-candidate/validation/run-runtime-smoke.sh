@@ -24,6 +24,8 @@ OUTPUT_DIR=""
 SMOKE_SEED=""
 SMOKE_PORT="${PNX_TERRA_SMOKE_PORT:-19132}"
 VALIDATE_CONFIG_ONLY=false
+EXACT_R16=false
+ACTIVE_PROCESSORS="${PNX_TERRA_ACTIVE_PROCESSORS:-2}"
 while (($#)); do
   case "$1" in
     --server-jar) SERVER_JAR="${2:-}"; shift 2 ;;
@@ -32,6 +34,7 @@ while (($#)); do
     --output) OUTPUT_DIR="${2:-}"; shift 2 ;;
     --seed) SMOKE_SEED="${2:-}"; shift 2 ;;
     --validate-config-only) VALIDATE_CONFIG_ONLY=true; shift ;;
+    --exact-r16) EXACT_R16=true; shift ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -63,29 +66,22 @@ if [[ "$VALIDATE_CONFIG_ONLY" != true ]]; then
   done
   # Validate the actual embedded add-ons before creating a world. A successful
   # adapter compile alone does not establish that the final Terra patches shipped.
-  python3 - "$ADAPTER_JAR" <<'PYADDONS'
-import io
-import sys
-import zipfile
-
-checks = {
-    "structure-sponge-loader": ("sponge/SpongeSchematicAddon", b"BlockEntities entry is not a compound"),
-    "generation-stage-feature": ("generation/feature/FeatureGenerationStage", b"generateFeatureStructure"),
-    "structure-terrascript-loader": ("terrascript/script/functions/StructureFunction", b"abort"),
-}
-with zipfile.ZipFile(sys.argv[1]) as plugin:
-    resources = plugin.read("resources.yml").decode()
-    for module, (name, marker) in checks.items():
-        paths = [p for p in plugin.namelist() if p.startswith("addons/Terra-" + module + "-") and p.endswith(".jar")]
-        if len(paths) != 1 or paths[0].split("/")[-1] not in resources:
-            sys.exit(f"Expected one registered Terra add-on for {module}, got {paths}")
-        with zipfile.ZipFile(io.BytesIO(plugin.read(paths[0]))) as addon:
-            bytecode = addon.read("com/dfsek/terra/addons/" + name + ".class")
-            if marker not in bytecode:
-                sys.exit(f"Missing Terra guard or NBT patch in {module}. Build with apply-stages1-55.sh")
-PYADDONS
+  python3 "$ROOT/validation/verify-pinned-addon-bundle.py" "$ADAPTER_JAR"
 fi
 
+[[ "$ACTIVE_PROCESSORS" =~ ^[1-9][0-9]?$ ]] || { echo "Invalid PNX_TERRA_ACTIVE_PROCESSORS" >&2; exit 2; }
+if [[ "$EXACT_R16" == true ]]; then
+  addon_args=()
+  if [[ "$VALIDATE_CONFIG_ONLY" != true ]]; then addon_args=(--adapter "$ADAPTER_JAR"); fi
+  summary=$(python3 "$ROOT/validation/validate-exact-r16-input.py" "$CONFIG_PACK" "${addon_args[@]}")
+  read -r fantasy_feature_count fantasy_biome_definition_count structure_count <<< "$summary"
+  # This static contract measures direct biome/feature edges, not all surface reachability.
+  surface_biome_count=null
+  if [[ "$VALIDATE_CONFIG_ONLY" == true ]]; then
+    echo "PNX_TERRA_EXACT_R16_INPUT=PASS direct_features=$fantasy_feature_count direct_biomes=$fantasy_biome_definition_count scripts=$structure_count"
+    exit 0
+  fi
+else
 FEATURE_FILES=(
   ancient_cities.yml
   ancient_sanctuaries.yml
@@ -674,6 +670,10 @@ if [[ "$VALIDATE_CONFIG_ONLY" == true ]]; then
   exit 0
 fi
 
+fantasy_feature_count=${#FEATURE_FILES[@]}
+fantasy_biome_definition_count=${#FANTASY_BIOMES[@]}
+fi
+
 mkdir -p "$OUTPUT_DIR"
 OUTPUT_DIR="$(realpath "$OUTPUT_DIR")"
 SERVER_JAR="$(realpath "$SERVER_JAR")"
@@ -844,7 +844,7 @@ phase server_start
 (
   cd "$WORK"
   exec >> "$OUTPUT_DIR/server.log" 2>&1
-  exec java "${TRACE_ARGS[@]}" -Xms512m -Xmx2560m -XX:+UseG1GC -XX:ActiveProcessorCount=2 -Djava.awt.headless=true \
+  exec java "${TRACE_ARGS[@]}" -Xms512m -Xmx2560m -XX:+UseG1GC "-XX:ActiveProcessorCount=$ACTIVE_PROCESSORS" -Djava.awt.headless=true \
     -Dpnx.terra.smoke.generate-neighbors=true \
     -jar "$SERVER_JAR" < "$CONSOLE_PIPE" 3>&-
 ) &
@@ -1136,8 +1136,8 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "script_files_present_in_pack": $structure_count,
   "script_load_errors_observed": false,
   "script_execution_scope": "runtime log contains no observed TerraScript load errors; successful parsing and execution of every script are not independently instrumented",
-  "fantasy_feature_definitions_wired": ${#FEATURE_FILES[@]},
-  "fantasy_biome_definitions_wired": ${#FANTASY_BIOMES[@]},
+  "fantasy_feature_definitions_wired": $fantasy_feature_count,
+  "fantasy_biome_definitions_wired": $fantasy_biome_definition_count,
   "surface_biome_definitions_wired": $surface_biome_count,
   "fantasy_structure_scripts_loaded_in_pack": $structure_count,
   "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
