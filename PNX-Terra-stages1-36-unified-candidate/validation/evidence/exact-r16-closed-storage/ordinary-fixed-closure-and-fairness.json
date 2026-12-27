@@ -1,0 +1,609 @@
+{
+  "scope": "two retained native views; no client network, login, spawn threshold, Nexuz, mobile, generator-default or production priority claim",
+  "pairedControl": {
+    "scope": "real Level physical view hooks and normal async/lighting methods; no actual Bedrock sessions, network packets, client auth, client visuals or Player.isInitialSpawnReady result",
+    "verdict": "ORDINARY_VIEW_TIMEOUT",
+    "worldSeed": 20261227,
+    "startedFresh": true,
+    "headlessTargetsTriggered": false,
+    "closedLogVerdict": "ORDINARY_VIEW_TIMEOUT",
+    "targetVerified": false,
+    "prioritySource": "two synthetic native ViewSource scoring inputs; not Player/session",
+    "allowHeapOnlyDiagnostic": true,
+    "sourceReach": [
+      80
+    ],
+    "childExit": 0,
+    "stop": "console stop",
+    "processVmHWMKiB": 1611032,
+    "elapsedSeconds": 433.9,
+    "terminal": [
+      "ORDINARY_VIEW_TIMEOUT elapsed=420 getChunkAsyncCallbacks=30 visible=30 ready=0 readyOriginCross=0/5 states={POPULATING:light=false:available=false=30} returnedLeases=true actualNetworkPackets=0"
+    ],
+    "coreSHA256": "bac43bbc213f25670d1a7013df73c946791d3f4ca450e7e6611bec1c73d7216a",
+    "adapterSHA256": "fd9b5ecacf97a376e776ce0fb199d5c35fb40c9bb98c379201186919fc72c7bf",
+    "probeSHA256": "e08c5ac60d3a9876fb70df305f7ee7521d19c0c3d35dbd98b95df4b200bb9ce3",
+    "serverLogSHA256": "8978998de28a96e11811cd36cac902c311cc9ef75eedfdf67a331782c777cff1",
+    "runnerExit": 1,
+    "closedAnchorLogCount": 466,
+    "crossChunkReadyLines": 36,
+    "targetPersistedLines": 2,
+    "schedulerFailures": 0,
+    "nativeTimeSamples": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        20,
+        0,
+        0
+      ],
+      [
+        40,
+        0,
+        0
+      ],
+      [
+        60,
+        0,
+        0
+      ],
+      [
+        80,
+        0,
+        0
+      ],
+      [
+        100,
+        0,
+        0
+      ],
+      [
+        120,
+        0,
+        0
+      ],
+      [
+        140,
+        0,
+        0
+      ],
+      [
+        160,
+        0,
+        0
+      ],
+      [
+        180,
+        0,
+        0
+      ],
+      [
+        200,
+        0,
+        0
+      ],
+      [
+        220,
+        0,
+        0
+      ],
+      [
+        240,
+        0,
+        0
+      ],
+      [
+        260,
+        0,
+        0
+      ],
+      [
+        280,
+        0,
+        0
+      ],
+      [
+        300,
+        0,
+        0
+      ],
+      [
+        320,
+        0,
+        0
+      ],
+      [
+        340,
+        0,
+        0
+      ],
+      [
+        360,
+        0,
+        0
+      ],
+      [
+        380,
+        0,
+        0
+      ],
+      [
+        400,
+        0,
+        0
+      ],
+      [
+        420,
+        0,
+        0
+      ]
+    ]
+  },
+  "diagnosticFixedClosure": {
+    "scope": "real Level physical view hooks and normal async/lighting methods; no actual Bedrock sessions, network packets, client auth, client visuals or Player.isInitialSpawnReady result",
+    "verdict": "ORDINARY_VIEW_PASS",
+    "worldSeed": 20261227,
+    "startedFresh": true,
+    "headlessTargetsTriggered": false,
+    "closedLogVerdict": "ORDINARY_VIEW_PASS",
+    "closureOrderingTestOnly": true,
+    "extraObservationSeconds": 300,
+    "strictDeadlineSeconds": 420,
+    "targetVerified": false,
+    "prioritySource": "two synthetic native ViewSource scoring inputs; not Player/session",
+    "allowHeapOnlyDiagnostic": true,
+    "sourceReach": [
+      80
+    ],
+    "childExit": 0,
+    "stop": "console stop",
+    "processVmHWMKiB": 1510664,
+    "elapsedSeconds": 404.0,
+    "terminal": [
+      "ORDINARY_VIEW_PASS elapsed=392 getChunkAsyncCallbacks=30 visible=30 ready=30 readyOriginCross=5/5 states={COMPLETE:light=true:available=true=30} returnedLeases=true actualNetworkPackets=0"
+    ],
+    "coreSHA256": "9d7690d13776e14cfaff7539fa870f72ca58b4f2ed2205ddac860dc52c200826",
+    "adapterSHA256": "fd9b5ecacf97a376e776ce0fb199d5c35fb40c9bb98c379201186919fc72c7bf",
+    "probeSHA256": "9c7a8788ee06c924b78ce34706030cd702a75ff5ae8047a0e8b4264fce1d3056",
+    "serverLogSHA256": "9a8bb4b217afaabd37768e30e361ab40de876ab48c72eadc6e39c896cae00c92",
+    "runnerExit": 0,
+    "closedAnchorLogCount": 385,
+    "crossChunkReadyLines": 58,
+    "targetPersistedLines": 30,
+    "schedulerFailures": 0,
+    "nativeTimeSamples": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        20,
+        0,
+        0
+      ],
+      [
+        40,
+        0,
+        0
+      ],
+      [
+        60,
+        0,
+        0
+      ],
+      [
+        80,
+        0,
+        0
+      ],
+      [
+        100,
+        0,
+        0
+      ],
+      [
+        120,
+        0,
+        0
+      ],
+      [
+        140,
+        0,
+        0
+      ],
+      [
+        160,
+        0,
+        0
+      ],
+      [
+        180,
+        0,
+        0
+      ],
+      [
+        200,
+        0,
+        0
+      ],
+      [
+        220,
+        0,
+        0
+      ],
+      [
+        240,
+        1,
+        1
+      ],
+      [
+        260,
+        3,
+        3
+      ],
+      [
+        280,
+        3,
+        3
+      ],
+      [
+        300,
+        9,
+        5
+      ],
+      [
+        320,
+        15,
+        5
+      ],
+      [
+        340,
+        15,
+        5
+      ],
+      [
+        360,
+        22,
+        5
+      ],
+      [
+        380,
+        25,
+        5
+      ]
+    ]
+  },
+  "fairnessUnit": "WARNING: A restricted method in java.lang.System has been called\nWARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/workspace/scratch/b80cb01a06ab/evidence/normal-view-closure-order-KWop4L/powernukkitx-ordinary-view-fair-closure.jar)\nWARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module\nWARNING: Restricted methods will be blocked in a future release unless native access is enabled\n\nPASS known stencil and overflow; 768 phase/refill permutations; 32 old continuously runnable tickets served during 256 adversarial single-slot refills; no request removed from queue",
+  "closureCoreIdentity": {
+    "originalJar": "85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496",
+    "fixtureJar": "9d7690d13776e14cfaff7539fa870f72ca58b4f2ed2205ddac860dc52c200826",
+    "totalEntries": 44295,
+    "onlyDifferentMembers": {
+      "org/powernukkitx/level/generator/ChunkGenerationManager$Candidate.class": [
+        "761ad861e026ac455166bd1cc5e9a4d71c2781c0eb494d3bf8d00f3646d67dc4",
+        "0e6223e9c0f244e0cab42d97baadeccf6b93c937f350b94d55f7cff7b014126e"
+      ],
+      "org/powernukkitx/level/generator/ChunkGenerationManager$GenerationDemand.class": [
+        "41d1f1ba8b0e478dc4d95d329730f1d0c713c2f3d1569a6d25d594796288a251",
+        "49d46a01d121541094ddc2158ace7baf9d44f4c214a56f1e8182b299d755ff2c"
+      ],
+      "org/powernukkitx/level/generator/ChunkGenerationManager$GenerationRequest.class": [
+        "79d689dd4d00507a97047fc387073d96fba3834e0cdae5f897ada2d8df98a9e9",
+        "0ef32c1d455c8a3423ea0a79a49c8b86ce62244cafcd04c90d6fca9043eaaf2b"
+      ],
+      "org/powernukkitx/level/generator/ChunkGenerationManager$SpatialKey.class": [
+        "84c91d87645e29f2f62efeb940fd82691ae955cbcd9e40974b293698df1ebe13",
+        "90ee4224297d5016a1b7e0d4ac54bf96cbdbfa5ffb3e820582dddd7166329e49"
+      ],
+      "org/powernukkitx/level/generator/ChunkGenerationManager$ViewSource.class": [
+        "dbe4070b1fcd094b355ef73e2635c27d95f476ce0b960ed601e01d73a0891843",
+        "4de28109e38b99a67c71073ed1b4783aa735be29bb29c51a4b3bfcdbb37c4a71"
+      ],
+      "org/powernukkitx/level/generator/ChunkGenerationManager.class": [
+        "2ac3c346e56b1487af5e769760acd96d99db8b1350c21c6228344423187491f1",
+        "282d726954b0a4f1261aa9f2ff3b5f4b3b2c3021b3446b3ba4639a6e6e40520a"
+      ]
+    },
+    "innerDisassembliesEqualIgnoringSourceLineTables": {
+      "org/powernukkitx/level/generator/ChunkGenerationManager$Candidate.class": true,
+      "org/powernukkitx/level/generator/ChunkGenerationManager$GenerationDemand.class": true,
+      "org/powernukkitx/level/generator/ChunkGenerationManager$GenerationRequest.class": true,
+      "org/powernukkitx/level/generator/ChunkGenerationManager$SpatialKey.class": true,
+      "org/powernukkitx/level/generator/ChunkGenerationManager$ViewSource.class": true
+    }
+  },
+  "offlineVerification": {
+    "walBytes": 49405347,
+    "walSHA256": "d8fab1e4319bb526ace788c005f44fd3496f9f2a48dfc32c91c81bb6c05f7ae7",
+    "stoppedPhysicalReportSHA256": "5b08e1cd3aada5ed2b06b03f53450d0fb1ef4b055803fe6bcfb519103af6d460",
+    "ordinaryVisibleTargetUnion": 30,
+    "acknowledgementsAndLevelDBFinalizationVerified": 30,
+    "physicalWinnerCells": 37998,
+    "physicalWinnerLayer0": 37992,
+    "physicalWinnerLayer1": 6,
+    "differences": 0,
+    "perTarget": [
+      [
+        -2,
+        -2,
+        721,
+        721,
+        0,
+        0
+      ],
+      [
+        -2,
+        -1,
+        947,
+        947,
+        0,
+        0
+      ],
+      [
+        -2,
+        0,
+        1341,
+        1341,
+        0,
+        0
+      ],
+      [
+        -2,
+        1,
+        2206,
+        2206,
+        0,
+        0
+      ],
+      [
+        -2,
+        2,
+        2056,
+        2050,
+        6,
+        0
+      ],
+      [
+        -1,
+        -2,
+        558,
+        558,
+        0,
+        0
+      ],
+      [
+        -1,
+        -1,
+        691,
+        691,
+        0,
+        0
+      ],
+      [
+        -1,
+        0,
+        1875,
+        1875,
+        0,
+        0
+      ],
+      [
+        -1,
+        1,
+        2583,
+        2583,
+        0,
+        0
+      ],
+      [
+        -1,
+        2,
+        2207,
+        2207,
+        0,
+        0
+      ],
+      [
+        0,
+        -2,
+        501,
+        501,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        746,
+        746,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1801,
+        1801,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1746,
+        1746,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2022,
+        2022,
+        0,
+        0
+      ],
+      [
+        1,
+        -2,
+        688,
+        688,
+        0,
+        0
+      ],
+      [
+        1,
+        -1,
+        954,
+        954,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1273,
+        1273,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1611,
+        1611,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1609,
+        1609,
+        0,
+        0
+      ],
+      [
+        2,
+        -2,
+        799,
+        799,
+        0,
+        0
+      ],
+      [
+        2,
+        -1,
+        713,
+        713,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        755,
+        755,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        644,
+        644,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        2475,
+        2475,
+        0,
+        0
+      ],
+      [
+        3,
+        -2,
+        1094,
+        1094,
+        0,
+        0
+      ],
+      [
+        3,
+        -1,
+        692,
+        692,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        673,
+        673,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        657,
+        657,
+        0,
+        0
+      ],
+      [
+        3,
+        2,
+        1360,
+        1360,
+        0,
+        0
+      ]
+    ],
+    "nativeSectionsPerTarget": [
+      9,
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      11,
+      11,
+      9,
+      9,
+      9
+    ]
+  },
+  "limits": [
+    "Hardcoded test stencil for 80-block reach, vd2, one lighting ring and two synthetic centers. No candidate release build uses this policy.",
+    "Fresh marked test-only deterministic reads and heap-only diagnostic, not target total memory limits.",
+    "Not a packet/real login or proof of normal gameplay. Next: bounded real requestView-derived recomputable priorities, real leases/cancellation and real-client fixture."
+  ]
+}

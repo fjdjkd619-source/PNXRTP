@@ -19,6 +19,11 @@ class ClosedOrdinaryWitness(unittest.TestCase):
   for a,b in [('ready=30','ready=24'),('=5/5','=0/5'),('getChunkAsyncCallbacks=30','getChunkAsyncCallbacks=3'),('returnedLeases=true','returnedLeases=false')]:self.assertNotEqual(v(LOG.replace(a,b)),v(LOG))
  def test_wrong_profile_or_elapsed(self):
   for x in (LOG.replace('owners=2','owners=20'),LOG.replace('physicalUnion=462','physicalUnion=50'),LOG.replace('30','5'),LOG.replace('elapsed=200','elapsed=421'),LOG.replace('Packets=0','Packets=01'),LOG.replace('ready=30','ready=5')):self.assertNotEqual(v(x),v(LOG))
+ def test_late_never_passes_strict(self):
+  late=LOG.replace('ORDINARY_VIEW_PASS ','ORDINARY_VIEW_DEADLINE_MISSED elapsed=420 extraObservationSeconds=180\nORDINARY_VIEW_LATE ').replace('elapsed=200','elapsed=560')
+  self.assertEqual(v(late),'DIAGNOSTIC_ONLY_LATE_READY')
+  self.assertNotEqual(v(late.replace('DEADLINE_MISSED','UNEXPECTED')),v(late))
+  self.assertNotEqual(v(late.replace('ready=30','ready=1')),v(late))
  def test_exact_deadline(self):self.assertEqual(v(LOG.replace('elapsed=200','elapsed=420')),v(LOG))
  def test_timeout_remains_failure(self):self.assertEqual(v(LOG.replace('VIEW_PASS','VIEW_TIMEOUT').replace('ready=30','ready=0')),'ORDINARY_VIEW_TIMEOUT')
 if __name__=='__main__':unittest.main()

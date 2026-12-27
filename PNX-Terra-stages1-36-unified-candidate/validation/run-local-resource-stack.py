@@ -17,6 +17,12 @@ def main():
  shutil.copyfile(src,rp/'PastelCuteWorld.mcpack');shutil.copyfile(add,rp/'PNXRTP-Hearthglass.mcpack')
  (w/'.pnxterra-resource-stack-test').write_text('hearthglass-private-stack-v1\n'+str(w.resolve())+'\n'+sha(add)+'\n')
  (w/'pnx.yml').write_text(f'settings:\n  ip: 127.0.0.1\n  port: {a.port}\n  maxPlayers: 1\n  allowList: true\n  defaultLevelName: world\n  language: eng\nlevel-settings:\n  levelThread: false\n')
+ # The matched integration core defaults a new Overworld to Terra; this resource-only
+ # test deliberately does not install Terra. Select a registered native generator on a NEW world.
+ world=w/'worlds/world';world.mkdir(parents=True)
+ (world/'config.json').write_text(json.dumps({'format':'leveldb','enable':True,'generators':{'0':{
+   'name':'flat','seed':20261227,'enableAntiXray':False,'antiXrayMode':'LOW','preDeobfuscate':True,
+   'dimensionData':{'dimensionName':'minecraft:overworld','dimensionId':0,'minHeight':-64,'maxHeight':319,'height':384,'chunkSectionCount':24},'preset':{}}}}))
  (w/'server.properties').write_text(f'server-ip=127.0.0.1\nserver-port={a.port}\nwhite-list=true\nxbox-auth=true\nlevel-name=world\n')
  cl=d/'classes';cl.mkdir();subprocess.run(['javac','-proc:none','-d',str(cl),'-cp',str(core),str(HERE/'OriginalOverlayStackProbe.java')],check=True)
  (cl/'plugin.yml').write_text('name: OriginalOverlayStackProbe\nversion: "1.0.0"\nmain: org.powernukkitx.terra.validation.OriginalOverlayStackProbe\napi: 3.0.0\nload: POSTWORLD\n')

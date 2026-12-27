@@ -20,7 +20,7 @@ public final class OrdinaryRetainedViewProbe extends PluginBase {
     private final Set<Long> firstFlag=new HashSet<>(); private List<Long> visible=List.of();
     private Method retain,release,done,physical,display; private Level level;
     private boolean started,finished; private long begin, nextReport;
-    private int threshold, perTick; private String lastCounts="";
+    private int threshold, perTick, observe; private boolean deadlineMarked; private String lastCounts="";
     @Override public void onEnable(){
         try{
             String marker=Files.readString(Path.of(MARKER));String expected="private-ordinary-view-v1\n"+Path.of(".").toRealPath()+"\n";
@@ -37,6 +37,7 @@ public final class OrdinaryRetainedViewProbe extends PluginBase {
         try{
             if(!getServer().getIp().equals("127.0.0.1")||!getServer().getOnlinePlayers().isEmpty()||!getServer().hasWhitelist())throw new IllegalStateException("loopback/allow-list/zero-player witness violated");
             level=getServer().getDefaultLevel();if(level==null||level.getSeed()!=20261227L||!level.getGenerator().getClass().getName().equals("org.powernukkitx.terra.TerraGenerator"))throw new IllegalStateException("wrong generator/seed");
+            observe=Integer.getInteger("pnxterra.testOnly.observeOrdinaryAfter420",0);if(observe<0||observe>600)throw new IllegalStateException("invalid bounded observation");
             threshold=getServer().getSettings().chunkSettings().spawnThreshold();
             perTick=Math.max(1,getServer().getSettings().chunkSettings().maxChunkLoadsPerPlayerTick());
             int vd=2;int td=Math.max(constant("MIN_SERVER_TICK_DISTANCE"),Math.min(constant("MAX_SERVER_TICK_DISTANCE"),getServer().getSettings().chunkSettings().tickRadius()));
@@ -85,8 +86,12 @@ public final class OrdinaryRetainedViewProbe extends PluginBase {
             long seconds=(System.nanoTime()-begin)/1000000000L;lastCounts="elapsed="+seconds+" getChunkAsyncCallbacks="+callbacks.size()+" visible="+visible.size()+" ready="+ready+" readyOriginCross="+cross+"/5 states="+census;
             if(seconds>=nextReport){nextReport=seconds+20;getLogger().info("ORDINARY_VIEW_PROGRESS "+lastCounts+" originDiagnostic="+level.getChunkGenerationDiagnostic(0,0));}
             // This measures real prerequisites, not the Player.sentChunks network counter.
-            if(seconds<=420&&cross==5&&ready==visible.size()&&visible.size()==30){boolean refs=releaseOwners();if(!refs)throw new IllegalStateException("lease mismatch");finished=true;getLogger().info("ORDINARY_VIEW_PASS "+lastCounts+" returnedLeases=true actualNetworkPackets=0");}
-            else if(seconds>=420){boolean refs=releaseOwners();finished=true;getLogger().error("ORDINARY_VIEW_TIMEOUT "+lastCounts+" returnedLeases="+refs+" actualNetworkPackets=0");}
+            boolean all=cross==5&&ready==30&&visible.size()==30;
+            if(seconds>=420 && (!all || seconds>420) && !deadlineMarked){deadlineMarked=true;
+                getLogger().warning("ORDINARY_VIEW_DEADLINE_MISSED "+lastCounts+" extraObservationSeconds="+observe);}
+            if(all && seconds<=420){boolean refs=releaseOwners();if(!refs)throw new IllegalStateException("lease mismatch");finished=true;getLogger().info("ORDINARY_VIEW_PASS "+lastCounts+" returnedLeases=true actualNetworkPackets=0");}
+            else if(all && seconds>420 && observe>0){boolean refs=releaseOwners();finished=true;getLogger().warning("ORDINARY_VIEW_LATE "+lastCounts+" returnedLeases="+refs+" actualNetworkPackets=0");}
+            else if(seconds>=420+observe){boolean refs=releaseOwners();finished=true;getLogger().error("ORDINARY_VIEW_TIMEOUT "+lastCounts+" returnedLeases="+refs+" actualNetworkPackets=0");}
         }catch(Throwable e){failure(e);}
     }
     boolean releaseOwners()throws Exception{
