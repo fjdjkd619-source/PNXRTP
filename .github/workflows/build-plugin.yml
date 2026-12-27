@@ -5,10 +5,12 @@ on:
       - pnxrtp-1.4.2
       - pnxrtp-1.5.0-dev
       - pnxrtp-1.5.1-chunkguard-fix
+      - fix/rtpgen-complete-bounded-queue
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   build:
@@ -18,36 +20,56 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java 21
+      - name: Set up Java 25 (core API class version; plugin targets Java 21)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
           cache: maven
 
-      - name: Download exact PowerNukkitX 3.0.6 server API jar
+      - name: Download exact deployed runtime API
+        uses: actions/download-artifact@v4
+        with:
+          name: nexuz-fresh-artifacts
+          run-id: 52140570974
+          github-token: ${{ github.token }}
+          path: runtime-api
+
+      - name: Verify and install runtime API
         run: |
+          echo "dab6d7f9f9c7bc152c298a6706bb013d9cf623110bf67b510da108bacc4529cf  runtime-api/pnx/powernukkitx.jar" > /tmp/api.sha256
+          sha256sum -c /tmp/api.sha256
           mkdir -p "$HOME/storage/downloads"
-          curl --fail --location --retry 3 --connect-timeout 20 \
-            https://github.com/PowerNukkitX/PowerNukkitX/releases/download/3.0.6/powernukkitx.jar \
-            -o "$HOME/storage/downloads/powernukkitx.jar"
-          test -s "$HOME/storage/downloads/powernukkitx.jar"
-          sha256sum "$HOME/storage/downloads/powernukkitx.jar"
+          cp runtime-api/pnx/powernukkitx.jar "$HOME/storage/downloads/powernukkitx.jar"
+          javap -classpath "$HOME/storage/downloads/powernukkitx.jar" org.powernukkitx.level.Level \
+            | grep -F 'requestChunkGenerationToState'
+
+      - name: Generator regressions (no new test dependencies)
+        run: |
+          bash PNXRTP/test-generator.sh
 
       - name: Build plugin
         run: |
           cd PNXRTP
           mvn -B -ntp clean package
-          test -s target/PNXRTP-1.5.1.jar
-          jar tf target/PNXRTP-1.5.1.jar | grep -Fx 'plugin.yml'
-          jar tf target/PNXRTP-1.5.1.jar | grep -Fx 'ru/leshaxarisha/pnxrtp/PNXRTP.class'
-          jar tf target/PNXRTP-1.5.1.jar | grep -Fx 'ru/leshaxarisha/pnxrtp/OfflineChunkCleaner.class'
-          jar tf target/PNXRTP-1.5.1.jar | grep -Fx 'ru/leshaxarisha/pnxrtp/OfflineChunkIntegrityScanner.class'
-          jar tf target/PNXRTP-1.5.1.jar | grep -Fx 'ru/leshaxarisha/pnxrtp/OfflineWorldPurger.class'
+          test -s target/PNXRTP-1.5.2.jar
+          for entry in plugin.yml \
+            ru/leshaxarisha/pnxrtp/PNXRTP.class \
+            ru/leshaxarisha/pnxrtp/GenerationQueue.class \
+            ru/leshaxarisha/pnxrtp/GenerationCursor.class \
+            ru/leshaxarisha/pnxrtp/OfflineChunkCleaner.class \
+            ru/leshaxarisha/pnxrtp/OfflineChunkIntegrityScanner.class \
+            ru/leshaxarisha/pnxrtp/OfflineWorldPurger.class; do
+            jar tf target/PNXRTP-1.5.2.jar | grep -Fx "$entry"
+          done
+          sha256sum target/PNXRTP-1.5.2.jar > target/PNXRTP-1.5.2.jar.sha256
 
-      - name: Upload plugin jar
+      - name: Upload plugin jar and regression evidence
         uses: actions/upload-artifact@v4
         with:
-          name: PNXRTP-1.5.1
-          path: PNXRTP/target/PNXRTP-1.5.1.jar
+          name: PNXRTP-1.5.2
+          path: |
+            PNXRTP/target/PNXRTP-1.5.2.jar
+            PNXRTP/target/PNXRTP-1.5.2.jar.sha256
+            PNXRTP/test-results/
           if-no-files-found: error

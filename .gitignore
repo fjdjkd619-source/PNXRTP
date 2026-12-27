@@ -1,3 +1,6 @@
 target/
 *.jar
 .env
+
+__pycache__/
+PNXRTP/test-results/

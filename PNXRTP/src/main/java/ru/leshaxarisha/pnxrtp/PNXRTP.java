@@ -11,6 +11,7 @@ import org.powernukkitx.level.Location;
 import org.powernukkitx.level.Position;
 import org.powernukkitx.level.format.leveldb.LevelDBProvider;
 import org.powernukkitx.level.format.leveldb.LevelDBStorage;
+import org.powernukkitx.level.generator.ChunkGenerationState;
 import org.powernukkitx.level.util.LevelDBKeyUtil;
 import org.powernukkitx.plugin.PluginBase;
 
@@ -92,7 +93,7 @@ public class PNXRTP extends PluginBase {
     private long rejectedRequests;
     private long finishedQueueEntries;
     private long tickCounter;
-    private final Map<String, Set<Long>> pendingChunksByWorld = new ConcurrentHashMap<>();
+    private final GenerationQueue generationQueue = new GenerationQueue();
 
     @Override
     public void onEnable() {
@@ -109,7 +110,7 @@ public class PNXRTP extends PluginBase {
         loadProgress();
         purgeResetPending = consumeWorldPurgeMarker();
         loadHistory();
-        getLogger().info("PNXRTP 1.5.0 enabled for PowerNukkitX API 3.0.6");
+        getLogger().info("PNXRTP 1.5.2 enabled for PowerNukkitX API 3.0.6");
         journal("INFO", "Plugin enabled");
         Level defaultLevel = getServer().getDefaultLevel();
         if (defaultLevel != null) buildIndex(defaultLevel);
@@ -153,6 +154,11 @@ public class PNXRTP extends PluginBase {
         if (args.length > 0 && args[0].equalsIgnoreCase("reload")) {
             if (!sender.hasPermission("pnxrtp.admin")) {
                 send(sender, english, "§cНедостаточно прав. Требуется pnxrtp.admin.");
+                return true;
+            }
+            if (hasUnsettledGeneration(sender, english)) return true;
+            if (generating) {
+                send(sender, english, "§cСначала останови генератор перед перезагрузкой конфигурации.");
                 return true;
             }
             loadConfig();
@@ -270,11 +276,13 @@ public class PNXRTP extends PluginBase {
                 {"Статус:", "Status:"}, {"Автопауза", "Auto-paused"}, {"Пауза", "Paused"},
                 {"Работает", "Running"}, {"Остановлен автоматически", "Stopped automatically"}, {"Остановлен", "Stopped"},
                 {"Мир:", "World:"}, {"Радиус:", "Radius:"}, {"Скорость:", "Speed:"},
-                {"Пропущено существующих чанков:", "Existing chunks skipped:"},
+                {"Сначала останови генератор перед перезагрузкой конфигурации.", "Stop the generator before reloading configuration."},
+                {"Подтверждено известных чанков:", "Known chunks verified:"},
+                {"Дождись завершения COMPLETE-запросов перед сменой мира, региона, радиуса или сбросом:", "Wait for COMPLETE requests before changing world, region, radius or resetting:"},
                 {"Позиция спирали:", "Spiral position:"}, {"кольцо ", "ring "}, {", сторона ", ", side "}, {", смещение ", ", offset "},
                 {"Попыток запросов:", "Request attempts:"}, {"Принято очередью:", "Accepted by queue:"},
-                {"Отклонено/не подтверждено:", "Rejected/unconfirmed:"}, {"В обработке по наблюдению:", "Observed in progress:"},
-                {"Вышли из очереди (завершение не гарантирует сохранение):", "Left the queue (completion does not guarantee saving):"},
+                {"Отклонено/не подтверждено:", "Rejected/unconfirmed:"}, {"Ожидают COMPLETE:", "Awaiting COMPLETE:"},
+                {"Подтверждено COMPLETE (не доказательство записи на диск):", "Confirmed COMPLETE (not a durable-save proof):"},
                 {"Порог автопаузы:", "Auto-pause threshold:"}, {"%, автопродолжения:", "%, auto-resume:"}, {"%, остановки:", "%, stop:"},
                 {"Регион генерации обновлён:", "Generation region updated:"}, {"Использование: /rtpgen region <circle|square> [centerX centerZ]", "Usage: /rtpgen region <circle|square> [centerX centerZ]"},
                 {"Укажи обе координаты центра: /rtpgen region <circle|square> <X> <Z>", "Provide both center coordinates: /rtpgen region <circle|square> <X> <Z>"},
@@ -645,10 +653,11 @@ public class PNXRTP extends PluginBase {
                 else exportChunkMap(sender, english);
             }
             case "reset" -> {
+                if (hasUnsettledGeneration(sender, english)) return;
                 if (generating) stopGenerator(false);
                 ring = side = offset = 0;
                 requestAttempts = acceptedRequests = rejectedRequests = finishedQueueEntries = skippedExistingChunks = 0;
-                pendingChunksByWorld.clear();
+
                 completedRegionNames.clear();
                 config.setProperty("generator.regions.completed", "");
                 List<String> profiles = regionProfiles();
@@ -770,6 +779,7 @@ public class PNXRTP extends PluginBase {
             journal("INFO", "Generation auto-resumed: memory=" + memory + "%");
         }
         updateFinishedChunks();
+        if (!generating) return;
         if (isScheduleEnabled() && !isInsideSchedule()) {
             if (!schedulePaused) {
                 schedulePaused = true;
@@ -798,9 +808,7 @@ public class PNXRTP extends PluginBase {
         if (tickCounter % 25 == 0) saveProgress();
         int adaptiveSpeed = speed;
         if (tps > 0 && tps < parseFloat(config.getProperty("generator.tps.throttle-below", "18.0"), 18.0f, 5.0f, 20.0f)) adaptiveSpeed = 1;
-        int observedPending = pendingCount();
-        if (observedPending >= 24) adaptiveSpeed = 1;
-        else if (observedPending >= 12) adaptiveSpeed = Math.min(adaptiveSpeed, 2);
+        if (pendingCount() >= pendingLimit()) return;
         int interval = memory >= 65 ? Math.max(2, 4 / adaptiveSpeed) : Math.max(1, 2 / adaptiveSpeed);
         if (tickCounter % interval != 0) return;
 
@@ -817,102 +825,78 @@ public class PNXRTP extends PluginBase {
         int centerX = (customRegionCenter ? regionCenterX : spawn.getFloorX()) >> 4;
         int centerZ = (customRegionCenter ? regionCenterZ : spawn.getFloorZ()) >> 4;
         for (int checked = 0; checked < 64; checked++) {
-        int oldRing = ring;
-        int oldSide = side;
-        int oldOffset = offset;
-        int dx;
-        int dz;
-        if (ring == 0) {
-            dx = 0; dz = 0; ring = 1;
-        } else {
-            switch (side) {
-                case 0 -> { dx = ring; dz = -ring + offset; }
-                case 1 -> { dx = ring - offset; dz = ring; }
-                case 2 -> { dx = -ring; dz = ring - offset; }
-                default -> { dx = -ring + offset; dz = -ring; }
-            }
-            offset++;
-            if (offset >= ring * 2) {
-                offset = 0;
-                side++;
-                if (side >= 4) { side = 0; ring++; }
-            }
-        }
-        if (ring > maxRing + 1) {
-            if (advanceRegionProfile()) {
-                getLogger().info("RTPGen completed a region and advanced to the next saved region.");
+            GenerationCursor cursor = currentCursor();
+            GenerationCursor.Step step = cursor.next(maxRing);
+            if (step == null) {
+                // Traversal exhaustion is not generation completion. Keep polling the tail.
+                if (pendingCount() != 0) return;
+                if (advanceRegionProfile()) {
+                    getLogger().info("RTPGen completed a region and advanced to the next saved region.");
+                    return;
+                }
+                getLogger().info("RTPGen reached configured radius.");
+                stopGenerator(false);
                 return;
             }
-            getLogger().info("RTPGen reached configured radius.");
-            stopGenerator(false);
+            restoreCursor(step.next());
+            int x = centerX + step.x();
+            int z = centerZ + step.z();
+            int blockX = step.x() * 16 + 8;
+            int blockZ = step.z() * 16 + 8;
+            if (regionShape.equals("circle")
+                    && (long) blockX * blockX + (long) blockZ * blockZ > (long) generationRadius * generationRadius) {
+                continue;
+            }
+            long packed = pack(x, z);
+            if (isChunkIntersectingExclusion(config.getProperty("generator.exclusions", ""), x, z)) continue;
+            if (generationQueue.contains(packed)) continue;
+            // A VERSION index record or dependency-only generation is not evidence of COMPLETE.
+            // Explicit COMPLETE promotes existing demands and drives headless lighting neighbours.
+            requestAttempts++;
+            quotaRequests++;
+            try {
+                boolean accepted = generationQueue.submit(packed, cursor, pendingLimit(),
+                        () -> generationLevel.requestChunkGenerationToState(x, z, ChunkGenerationState.COMPLETE));
+                if (accepted) {
+                    acceptedRequests++;
+                } else {
+                    restoreCursor(cursor);
+                }
+            } catch (RuntimeException error) {
+                rejectedRequests++;
+                restoreCursor(cursor);
+                journal("ERROR", "COMPLETE request failed at " + x + "," + z + ": " + error.getClass().getSimpleName());
+                getLogger().error("PNXRTP: COMPLETE request failed; stopped with retry checkpoint", error);
+                stopGenerator(true);
+            }
+            if (requestAttempts % 25 == 0) saveProgress();
             return;
         }
-        int blockX = dx * 16 + 8;
-        int blockZ = dz * 16 + 8;
-        if (regionShape.equals("circle")
-                && (long) blockX * blockX + (long) blockZ * blockZ > (long) generationRadius * generationRadius) {
-            continue;
-        }
-        long packed = pack(centerX + dx, centerZ + dz);
-        if (isChunkIntersectingExclusion(config.getProperty("generator.exclusions", ""), centerX + dx, centerZ + dz)) continue;
-        if (index.chunkSet.contains(packed)) {
-            skippedExistingChunks++;
-            continue;
-        }
-        if (generationLevel.isChunkGenerating(centerX + dx, centerZ + dz)) {
-            continue;
-        }
-        requestAttempts++;
-        quotaRequests++;
-        try {
-            generationLevel.generateChunk(centerX + dx, centerZ + dz);
-            if (generationLevel.isChunkGenerating(centerX + dx, centerZ + dz)) {
-                acceptedRequests++;
-                pendingChunksByWorld.computeIfAbsent(worldKey(generationLevel), key -> ConcurrentHashMap.newKeySet()).add(packed);
-            } else {
-                // A request that is no longer in the queue may already be finished/sendable.
-                // Record it as existing instead of rewinding the cursor and retrying forever.
-                rejectedRequests++;
-                skippedExistingChunks++;
-                markChunkAsExisting(index, packed);
-                journal("WARN", "Skipped chunk already available or not queued at " + (centerX + dx) + "," + (centerZ + dz));
-            }
-        } catch (RuntimeException error) {
-            rejectedRequests++;
-            if (isAlreadySendableChunkGuard(error)) {
-                // PowerNukkitX throws this guard when the chunk has already reached FINISHED.
-                // Treat that chunk as existing; never roll the spiral cursor back to it.
-                skippedExistingChunks++;
-                markChunkAsExisting(index, packed);
-                journal("WARN", "Skipped already-sendable chunk " + (centerX + dx) + "," + (centerZ + dz)
-                        + " after PowerNukkitX generation guard");
-                saveProgress();
-            } else {
-                ring = oldRing;
-                side = oldSide;
-                offset = oldOffset;
-                journal("ERROR", "Chunk request failed at " + (centerX + dx) + "," + (centerZ + dz) + ": " + error.getClass().getSimpleName());
-                getLogger().error("PNXRTP: generateChunk request failed", error);
-            }
-        }
-        if (requestAttempts % 25 == 0) saveProgress();
-        return;
     }
 
+    private GenerationCursor currentCursor() {
+        return new GenerationCursor(ring, side, offset);
     }
+
+    private void restoreCursor(GenerationCursor cursor) {
+        ring = cursor.ring();
+        side = cursor.side();
+        offset = cursor.offset();
+    }
+
     private int pendingCount() {
-        return generationLevel == null ? 0 : pendingChunksByWorld.getOrDefault(worldKey(generationLevel), Set.of()).size();
+        return generationQueue.size();
     }
 
-    private boolean isAlreadySendableChunkGuard(Throwable error) {
-        for (Throwable current = error; current != null; current = current.getCause()) {
-            String message = current.getMessage();
-            if (message != null && (message.contains("generateChunk guard triggered")
-                    || message.contains("already-sendable chunk"))) {
-                return true;
-            }
-        }
-        return false;
+    private int pendingLimit() {
+        return parseInt(config.getProperty("generator.max-pending", "1"), 1, 1, 8);
+    }
+
+    private boolean hasUnsettledGeneration(CommandSender sender, boolean english) {
+        updateFinishedChunks();
+        if (pendingCount() == 0) return false;
+        send(sender, english, "§cДождись завершения COMPLETE-запросов перед сменой мира, региона, радиуса или сбросом: " + pendingCount());
+        return true;
     }
 
     private void markChunkAsExisting(WorldIndex index, long packed) {
@@ -931,28 +915,26 @@ public class PNXRTP extends PluginBase {
 
     private void updateFinishedChunks() {
         if (generationLevel == null) return;
-        String currentWorld = worldKey(generationLevel);
-        Set<Long> pending = pendingChunksByWorld.get(currentWorld);
-        if (pending == null || pending.isEmpty()) return;
-        WorldIndex index = indexes.get(currentWorld);
-        for (Long packed : new ArrayList<>(pending)) {
-            int x = (int) (packed >> 32);
-            int z = (int) (long) packed;
-            if (!generationLevel.isChunkGenerating(x, z)) {
-                pending.remove(packed);
+        WorldIndex index = indexes.get(worldKey(generationLevel));
+        boolean failed = false;
+        for (GenerationQueue.Completion completion : generationQueue.poll()) {
+            if (completion.failure() != null) {
+                rejectedRequests++;
+                if (completion.checkpoint().compareTo(currentCursor()) < 0) restoreCursor(completion.checkpoint());
+                failed = true;
+                journal("ERROR", "COMPLETE future failed for chunk=" + completion.chunk()
+                        + ": " + completion.failure().getClass().getSimpleName());
+                getLogger().error("PNXRTP: generation failed; stopped with retry checkpoint", completion.failure());
+            } else {
+                // Runtime completion only: durable save still requires a separate restart/readback proof.
                 finishedQueueEntries++;
-                if (index != null) {
-                    List<Long> current = index.chunks;
-                    if (!index.chunkSet.contains(packed)) {
-                        List<Long> updated = new ArrayList<>(current);
-                        updated.add(packed);
-                        index.chunks = List.copyOf(updated);
-                        Set<Long> updatedSet = new java.util.HashSet<>(index.chunkSet);
-                        updatedSet.add(packed);
-                        index.chunkSet = Set.copyOf(updatedSet);
-                    }
-                }
+                if (index != null && index.chunkSet.contains(completion.chunk())) skippedExistingChunks++;
+                markChunkAsExisting(index, completion.chunk());
             }
+        }
+        if (failed) {
+            if (generating) stopGenerator(true);
+            else saveProgress();
         }
     }
 
@@ -977,6 +959,7 @@ public class PNXRTP extends PluginBase {
             send(sender, english, "§cМир не найден среди загруженных. Проверь имя мира.");
             return;
         }
+        if (hasUnsettledGeneration(sender, english)) return;
         if (generating) stopGenerator(false);
         generationLevel = found;
         generationRadius = intConfig(worldKey(found), "generator-radius", generationRadius, 100, MAX_GENERATION_RADIUS);
@@ -999,6 +982,7 @@ public class PNXRTP extends PluginBase {
 
     private void setRadius(CommandSender sender, String[] args, boolean english) {
         if (args.length < 2) { send(sender, english, "§eИспользование: /rtpgen radius <100-10000>"); return; }
+        if (hasUnsettledGeneration(sender, english)) return;
         try {
             int value = Integer.parseInt(args[1]);
             if (value < 100 || value > MAX_GENERATION_RADIUS) throw new NumberFormatException();
@@ -1043,6 +1027,7 @@ public class PNXRTP extends PluginBase {
             send(sender, english, "§cОстанови генератор перед изменением профилей регионов.");
             return;
         }
+        if (hasUnsettledGeneration(sender, english)) return;
         if (action.equals("add")) {
             if (args.length != 7 || !args[3].matches("(?i)circle|square") || !args[2].matches("[A-Za-z0-9_-]{1,24}")) {
                 send(sender, english, "§eИспользование: /rtpgen region add <name> <circle|square> <centerX> <centerZ> <radius>");
@@ -1197,6 +1182,7 @@ public class PNXRTP extends PluginBase {
     }
 
     private void setRegion(CommandSender sender, String[] args, boolean english) {
+        if (hasUnsettledGeneration(sender, english)) return;
         if (generating) {
             send(sender, english, "§cСначала останови генератор перед изменением региона.");
             return;
@@ -1568,7 +1554,7 @@ public class PNXRTP extends PluginBase {
         Position spawn = generationLevel.getSpawnLocation();
         int centerX = (customRegionCenter ? regionCenterX : spawn.getFloorX()) >> 4;
         int centerZ = (customRegionCenter ? regionCenterZ : spawn.getFloorZ()) >> 4;
-        Set<Long> pending = pendingChunksByWorld.getOrDefault(worldKey(generationLevel), Set.of());
+        Set<Long> pending = generationQueue.chunks();
         send(sender, english, "§eКарта 21x21 чанков: §a# §7известен индексу, §6+ §7в очереди, §8. §7не отмечен");
         for (int z = centerZ - 10; z <= centerZ + 10; z++) {
             StringBuilder row = new StringBuilder("§7");
@@ -1603,7 +1589,7 @@ public class PNXRTP extends PluginBase {
                     writer.write(((int) (packed >> 32)) + "," + ((int) packed) + ",indexed");
                     writer.newLine();
                 }
-                for (long packed : pendingChunksByWorld.getOrDefault(worldKey(generationLevel), Set.of())) {
+                for (long packed : generationQueue.chunks()) {
                     if (index.chunkSet.contains(packed)) continue;
                     writer.write(((int) (packed >> 32)) + "," + ((int) packed) + ",pending");
                     writer.newLine();
@@ -1697,19 +1683,20 @@ public class PNXRTP extends PluginBase {
     }
 
     private void sendGeneratorStatus(CommandSender sender, boolean english) {
+        updateFinishedChunks();
         send(sender, english, "§e----- RTPGen -----");
         send(sender, english, "§eСтатус: " + (generating ? paused ? autoPaused ? "§6Автопауза" : "§eПауза" : "§aРаботает" : autoStopped ? "§6Остановлен автоматически" : "§cОстановлен"));
         send(sender, english, "§eМир: §f" + (generationLevel == null ? getServer().getDefaultLevel() == null ? "нет" : worldKey(getServer().getDefaultLevel()) : worldKey(generationLevel)));
         send(sender, english, "§eРадиус: §f" + generationRadius + " блоков");
         send(sender, english, "§eСкорость: §f" + speed + " (1-4)");
         send(sender, english, "§eАктивный регион: §f" + (activeRegionName.isBlank() ? regionShape : activeRegionName));
-        send(sender, english, "§eПропущено существующих чанков: §f" + skippedExistingChunks);
+        send(sender, english, "§eПодтверждено известных чанков: §f" + skippedExistingChunks);
         send(sender, english, "§eПозиция спирали: §fкольцо " + ring + ", сторона " + side + ", смещение " + offset);
         send(sender, english, "§eПопыток запросов: §f" + requestAttempts);
         send(sender, english, "§eПринято очередью: §f" + acceptedRequests);
         send(sender, english, "§eОтклонено/не подтверждено: §f" + rejectedRequests);
-        send(sender, english, "§eВ обработке по наблюдению: §f" + pendingCount());
-        send(sender, english, "§eВышли из очереди (завершение не гарантирует сохранение): §f" + finishedQueueEntries);
+        send(sender, english, "§eОжидают COMPLETE: §f" + pendingCount() + "/" + pendingLimit());
+        send(sender, english, "§eПодтверждено COMPLETE (не доказательство записи на диск): §f" + finishedQueueEntries);
         send(sender, english, "§eПамять контейнера/JVM: §f" + memoryPercent() + "%");
         send(sender, english, "§eРегион: §f" + regionShape + ", центр " + (customRegionCenter ? regionCenterX + "," + regionCenterZ : "spawn"));
         long elapsed = generationStartedAt > 0 ? Math.max(1L, System.currentTimeMillis() - generationStartedAt) : 0L;
@@ -1743,6 +1730,7 @@ public class PNXRTP extends PluginBase {
         config.clear();
         config.setProperty("generator.radius", String.valueOf(DEFAULT_GENERATION_RADIUS));
         config.setProperty("generator.speed", "1");
+        config.setProperty("generator.max-pending", "1");
         config.setProperty("generator.region.shape", "circle");
         config.setProperty("generator.region.custom-center", "false");
         config.setProperty("generator.region.center-x", "0");
@@ -1834,7 +1822,7 @@ public class PNXRTP extends PluginBase {
             config.setProperty("generator.world", worldFolder);
             ring = side = offset = 0;
             requestAttempts = acceptedRequests = rejectedRequests = finishedQueueEntries = skippedExistingChunks = 0;
-            pendingChunksByWorld.clear();
+
             completedRegionNames.clear();
             config.setProperty("generator.regions.completed", "");
             savePluginConfig();
@@ -1882,6 +1870,14 @@ public class PNXRTP extends PluginBase {
                     || skippedExistingChunks < 0 || finishedQueueEntries < 0) {
                 throw new IllegalArgumentException("Invalid saved spiral cursor");
             }
+            String checkpointFormat = in.readLine();
+            if (!"complete-future-v1".equals(checkpointFormat)) {
+                ring = side = offset = 0;
+                requestAttempts = acceptedRequests = rejectedRequests = finishedQueueEntries = skippedExistingChunks = 0;
+                completedRegionNames.clear();
+                config.setProperty("generator.regions.completed", "");
+                getLogger().warning("PNXRTP: replaying legacy generator cursor from region origin; old queue observations did not prove COMPLETE.");
+            }
         } catch (Exception e) {
             ring = side = offset = 0;
             requestAttempts = acceptedRequests = rejectedRequests = 0;
@@ -1893,7 +1889,8 @@ public class PNXRTP extends PluginBase {
         if (progressFile == null) return;
         try {
             String savedWorld = generationLevel == null ? config.getProperty("generator.world", "default") : generationLevel.getFolderName();
-            String content = ring + "\n" + side + "\n" + offset + "\n" + requestAttempts + "\n" + acceptedRequests + "\n" + rejectedRequests + "\n" + savedWorld + "\n" + generationRadius + "\n" + speed + "\n" + skippedExistingChunks + "\n" + finishedQueueEntries + "\n";
+            GenerationCursor checkpoint = generationQueue.checkpoint(currentCursor());
+            String content = checkpoint.ring() + "\n" + checkpoint.side() + "\n" + checkpoint.offset() + "\n" + requestAttempts + "\n" + acceptedRequests + "\n" + rejectedRequests + "\n" + savedWorld + "\n" + generationRadius + "\n" + speed + "\n" + skippedExistingChunks + "\n" + finishedQueueEntries + "\ncomplete-future-v1\n";
             atomicWrite(progressFile, content);
         } catch (IOException e) { getLogger().error("Could not save generator progress", e); }
     }
