@@ -1,0 +1,30 @@
+{
+  "scope": "Historical Android working-copy fix only. Not a current Core overlay; do not apply on main or the newer recovery branch. No user worlds, archived uncommitted phone source, or credentials included.",
+  "publicAncestor": "f34890a372fb2225bb73894228899dc529d3f93d",
+  "logicalReconstructedInput": "ffeb24b9c7bce6ef38971180c6312d513e79c35e",
+  "logicalCorrectedTree": "3a89db9ae775e95bb1ddf9b88a9be3cf29dbec4e",
+  "targetedFiles": 3,
+  "roundtripMatchesAllFinalGitBlobs": true,
+  "patchSHA256": "90c42decbe5fd6ff14d8d587d387beda6678130008bf8ac2d88ea9cf50902029",
+  "actualJUnit": {
+    "ViewDependencyDrivingTest": {
+      "tests": 3,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "ForcedGenerationTest": {
+      "tests": 3,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "ViewDriverCleanupTest": {
+      "tests": 9,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "next": "In SEPARATE copy of the exact phone revision and supplied local delta: git apply --check view-ownership-on-supplied-android.patch. No claim that success ports this fix to later demand scheduling or live Bedrock join."
+}
