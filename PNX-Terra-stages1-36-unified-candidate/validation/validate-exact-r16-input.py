@@ -17,10 +17,15 @@ def require(test,msg):
     if not test: raise ValueError(msg)
 
 
-def validate(pack, jar=None, private_wide_147=False):
+def validate(pack, jar=None, private_wide_147=False, hospice_diagnostic=False):
     contract=json.loads((ROOT/'exact-r16-v2.acceptance.json').read_text())
     tree=audit.archive_tree_sha256(pack)
-    if private_wide_147:
+    if hospice_diagnostic and private_wide_147: raise ValueError('select one private input profile')
+    if hospice_diagnostic:
+        require(tree=='efeb3ca48dc62d84fd2c36fd9787cc70fbb02156fabf9e17975873c6cdafd170','wrong private rich/flat tree')
+        if jar:
+            with jar.open('rb') as f:require(hashlib.file_digest(f,'sha256').hexdigest()=='dc3d14043db538bf1df7ed77d6fdb431a36a7ccc1b8f62040d967d23689b65a4','wrong experimentally matched private rich adapter')
+    elif private_wide_147:
         # Fixed disposable diagnostic pair. Normal exact-phone v2 remains strictly pinned.
         require(tree=='982d48a86c653c073d89dff6a94877920034f778273d8c7894f6a2f0f67a281a','wrong private wide-147 tree')
         if jar:
@@ -55,6 +60,6 @@ def validate(pack, jar=None, private_wide_147=False):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('pack',type=Path);p.add_argument('--adapter',type=Path);p.add_argument('--diagnostic-private-wide-147',action='store_true')
-    a=p.parse_args()
-    try: print(*validate(a.pack,a.adapter,a.diagnostic_private_wide_147))
+    p.add_argument('--diagnostic-private-hospice',action='store_true'); a=p.parse_args()
+    try: print(*validate(a.pack,a.adapter,a.diagnostic_private_wide_147,a.diagnostic_private_hospice))
     except (ValueError, KeyError, zipfile.BadZipFile) as exc: p.exit(1,f'Invalid exact R16 input: {exc}\n')

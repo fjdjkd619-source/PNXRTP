@@ -40,6 +40,7 @@ while (($#)); do
     --validate-config-only) VALIDATE_CONFIG_ONLY=true; shift ;;
     --exact-r16) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE=phone-exact-v2; shift ;;
     --diagnostic-private-wide-147) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE=private-wide-147; shift ;;
+    --diagnostic-private-hospice-112|--diagnostic-private-hospice-256) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE="private-hospice-${1##*-}"; shift ;;
     --diagnostic-stable-terrain) STABLE_TERRAIN=true; shift ;;
     --diagnostic-wet-terrain) WET_TERRAIN=true; shift ;;
     --observe-after-deadline) OBSERVE_AFTER_DEADLINE="${2:-}"; shift 2 ;;
@@ -90,6 +91,9 @@ if [[ "$EXACT_R16" == true ]]; then
   if [[ "$R16_INPUT_PROFILE" == private-wide-147 ]]; then
     [[ "$STABLE_TERRAIN" == false && "$WET_TERRAIN" == false ]] || { echo "No immutable base or wet fixture certificate for this private pack" >&2; exit 2; }
     addon_args+=(--diagnostic-private-wide-147)
+  elif [[ "$R16_INPUT_PROFILE" == private-hospice-* ]]; then
+    [[ "$STABLE_TERRAIN" == true && "$WET_TERRAIN" == false ]] || { echo "Private rich comparison requires explicitly marked fresh stable terrain" >&2;exit 2; }
+    addon_args+=(--diagnostic-private-hospice)
   fi
   summary=$(python3 "$ROOT/validation/validate-exact-r16-input.py" "$CONFIG_PACK" "${addon_args[@]}")
   read -r fantasy_feature_count fantasy_biome_definition_count structure_count <<< "$summary"
@@ -704,7 +708,12 @@ STABLE_TERRAIN_ARGS=()
 if [[ "$STABLE_TERRAIN" == true ]]; then
   [[ "$EXACT_R16" == true && ! -e "$WORK/worlds" ]] || { echo "Stable reads require a fresh exact-pack fixture" >&2; exit 2; }
   printf 'pnxterra-fresh-test-v1\n%s\n' "$(realpath "$WORK")" > "$WORK/.pnxterra-fresh-world-diagnostic"
-  STABLE_TERRAIN_ARGS=(-Dpnxterra.testOnly.stableAnchorTerrain=true -Dpnxterra.testOnly.exactR16WriteReach=true)
+  STABLE_TERRAIN_ARGS=(-Dpnxterra.testOnly.stableAnchorTerrain=true)
+  case "$R16_INPUT_PROFILE" in
+    private-hospice-112) STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.privateHospiceWriteReach=true) ;;
+    private-hospice-256) ;; # Identical private binary/pack; no physical-envelope opt-in.
+    *) STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.exactR16WriteReach=true) ;;
+  esac
 fi
 printf '%s\n' "$WORK" > "$OUTPUT_DIR/runtime-workdir.txt"
 PID=""
@@ -1171,6 +1180,8 @@ if [[ "$EXACT_R16" == true ]]; then
   mapfile -t reaches < <(sed -n 's/.*ConfigPack ready: id=overworld generationStages=[0-9][0-9]* dependencyReach=\([0-9][0-9]*\).*/\1/p' "$OUTPUT_DIR/server.log" | sort -u)
   if [[ "$R16_INPUT_PROFILE" == private-wide-147 ]]; then
     [[ ${#reaches[@]} == 1 && "${reaches[0]}" == 256 ]] || { echo "Private rich candidate must not inherit a narrow source certificate" >&2; exit 1; }
+  elif [[ "$R16_INPUT_PROFILE" == private-hospice-* ]]; then
+    [[ ${#reaches[@]} == 1 && "${reaches[0]}" == "${R16_INPUT_PROFILE##*-}" ]] || { echo "Wrong rich/flat runtime physical source reach" >&2;exit 1; }
   fi
   mapfile -t centers < <(sed -nE 's/.*Runtime smoke requesting target neighborhood center=\((-?[0-9]+), (-?[0-9]+)\).*/\1 \2/p' "$OUTPUT_DIR/server.log" | sort -u)
   wals=("$WORK"/plugins/PNX-Terra/journal/*.wal)
@@ -1208,6 +1219,9 @@ if [[ "$STABLE_TERRAIN" == true ]]; then
   for coord in '0, 0' '-1, 0' '0, -1'; do
     grep -Fq "Fresh detached base matches native chunk=($coord) cellsAndLayers=196608" "$OUTPUT_DIR/server.log" || { echo "Missing real native-vs-detached equality proof for $coord" >&2;exit 1; }
   done
+fi
+if [[ "$R16_INPUT_PROFILE" == private-hospice-* ]]; then
+  runtime_scope="$R16_INPUT_PROFILE-fresh-immutable-functional-diagnostic"; runtime_verdict=FUNCTIONAL_ONLY_PASS
 fi
 if [[ "$missed_persistence_deadline" == true ]]; then runtime_verdict=DIAGNOSTIC_ONLY_MISSED_DEADLINE; fi
 rss_hwm=null
