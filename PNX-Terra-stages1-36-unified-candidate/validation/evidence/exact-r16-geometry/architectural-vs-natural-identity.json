@@ -1,0 +1,95 @@
+{
+  "scope": "Private source manifest classification at 44acd293; all 169 user-ZIP roots were executed separately. A class ignores material, translation and horizontal symmetries; not natural placement, interior or aesthetic acceptance.",
+  "matchedRoots": 169,
+  "naturalExcluded": [
+    "fantasy_clam_bed",
+    "fantasy_crystal_cluster",
+    "fantasy_elder_tree",
+    "fantasy_floating_island",
+    "fantasy_floating_island_giant",
+    "fantasy_floating_island_small",
+    "fantasy_glacial_chimney",
+    "fantasy_glacier_rift",
+    "fantasy_lake",
+    "fantasy_mirage_pool",
+    "fantasy_salt_blossom_field",
+    "fantasy_tidal_trap",
+    "fantasy_whale_skeleton",
+    "fantasy_wreckers_cove"
+  ],
+  "runs": {
+    "20261227": {
+      "architecturalCandidates": 155,
+      "uniqueNormalizedNonAirShapes": 147,
+      "excessCandidates": 8,
+      "groupsWithRepeats": [
+        [
+          "fantasy_amphitheatre",
+          "fantasy_salt_pan",
+          "fantasy_surface_crystal_garden"
+        ],
+        [
+          "fantasy_apothecary_hall",
+          "fantasy_underground_hall"
+        ],
+        [
+          "fantasy_camel_corral",
+          "fantasy_hunting_pit"
+        ],
+        [
+          "fantasy_crystal_cathedral",
+          "fantasy_orchid_cloister"
+        ],
+        [
+          "fantasy_fishing_blind",
+          "fantasy_hunting_lodge"
+        ],
+        [
+          "fantasy_frost_throne",
+          "fantasy_tide_temple"
+        ],
+        [
+          "fantasy_hanging_garden",
+          "fantasy_rain_court"
+        ]
+      ]
+    },
+    "20261228": {
+      "architecturalCandidates": 155,
+      "uniqueNormalizedNonAirShapes": 147,
+      "excessCandidates": 8,
+      "groupsWithRepeats": [
+        [
+          "fantasy_amphitheatre",
+          "fantasy_salt_pan",
+          "fantasy_surface_crystal_garden"
+        ],
+        [
+          "fantasy_apothecary_hall",
+          "fantasy_underground_hall"
+        ],
+        [
+          "fantasy_camel_corral",
+          "fantasy_hunting_pit"
+        ],
+        [
+          "fantasy_crystal_cathedral",
+          "fantasy_orchid_cloister"
+        ],
+        [
+          "fantasy_fishing_blind",
+          "fantasy_hunting_lodge"
+        ],
+        [
+          "fantasy_frost_throne",
+          "fantasy_tide_temple"
+        ],
+        [
+          "fantasy_hanging_garden",
+          "fantasy_rain_court"
+        ]
+      ]
+    }
+  },
+  "qualityAccepted": 0
+}

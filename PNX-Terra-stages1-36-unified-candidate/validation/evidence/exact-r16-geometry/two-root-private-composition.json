@@ -1,0 +1,48 @@
+{
+  "feature_roots": 391,
+  "profiles_generated": 391,
+  "static_profiles": 276,
+  "runtime_bounded_profiles": 115,
+  "yaml_static_profiles": 24,
+  "unverified_deny_all_profiles": 0,
+  "yaml_definitions_parsed": 28,
+  "yaml_parse_errors": 0,
+  "baseTree": "8c5ba0a2dc72a7b1e5078095abf6d5372678b4a78e56437c37e231ed48501e06",
+  "candidateTree": "e6991d91fc35f712be7b7746eb9d1ce0e968fb5e2e5a5714f38dd67344cd00c7",
+  "privateGitCommit": "44acd2934ee3543b63805b70124fcc678bbf3204",
+  "changedPrivateScripts": 2,
+  "pairedPrivateFeatures": 2,
+  "phoneBiomeCorrectionsRetained": 20,
+  "catalogSHA256": "0fe5223473f4a688e9e5efa548b6c4f8ac1f111bc46c7e7e69daddb648f466d0",
+  "selectionQualityAccepted": 0,
+  "narrowedReachCertified": false,
+  "scope": "Private composition and static catalog; compile, live placement, distribution, collisions, durability, performance and quality remain separate gates.",
+  "compiledRegisteredMaterials": "626 inventory states, 8 brush-progress round trips, 192 multiface round trips, registered defaults and rejection controls: PASS",
+  "sourceBoundsXZ": {
+    "fantasy_ancient_city": [
+      -85,
+      85,
+      -85,
+      85
+    ],
+    "fantasy_archery_range": [
+      -16,
+      16,
+      -13,
+      13
+    ]
+  },
+  "distributor": {
+    "city": {
+      "type": "PADDED_GRID",
+      "width": 4096,
+      "padding": 256
+    },
+    "archery": {
+      "type": "PADDED_GRID",
+      "width": 1088,
+      "padding": 128
+    }
+  },
+  "pending": "Real assembled candidate/terrain placement, foundation fit, conflict checks, persistence and Bedrock visuals"
+}
