@@ -1,0 +1,32 @@
+{
+  "scope": "stopped v4 semantic test; CRC/LevelDB separately required",
+  "old_frames": {
+    "3": 221,
+    "1": 31509,
+    "2": 221,
+    "4": 5
+  },
+  "new_frames": {
+    "3": 390,
+    "1": 107580,
+    "2": 390,
+    "4": 6
+  },
+  "unfinished": [
+    0,
+    0
+  ],
+  "common_completed_anchors": 221,
+  "matching_anchor_content": 221,
+  "differing_anchor_content": 0,
+  "different_placement_multisets_ignoring_ordinal": 0,
+  "different_last_per_anchor_block_maps": 0,
+  "per_anchor_cell_delta": {},
+  "distinct_changed_cell_positions": 0,
+  "affected_structure_payloads": [],
+  "complete_lighting_projection_targets": 21,
+  "physical_winner_differences_by_target": {},
+  "five_target_receipts_match": true,
+  "five_target_winners_match": true,
+  "full_repeat_match": false
+}

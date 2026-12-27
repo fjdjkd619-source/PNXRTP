@@ -26,6 +26,7 @@ SMOKE_PORT="${PNX_TERRA_SMOKE_PORT:-19132}"
 VALIDATE_CONFIG_ONLY=false
 EXACT_R16=false
 STABLE_TERRAIN=false
+WET_TERRAIN=false
 OBSERVE_AFTER_DEADLINE=0
 ACTIVE_PROCESSORS="${PNX_TERRA_ACTIVE_PROCESSORS:-2}"
 while (($#)); do
@@ -38,6 +39,7 @@ while (($#)); do
     --validate-config-only) VALIDATE_CONFIG_ONLY=true; shift ;;
     --exact-r16) EXACT_R16=true; shift ;;
     --diagnostic-stable-terrain) STABLE_TERRAIN=true; shift ;;
+    --diagnostic-wet-terrain) WET_TERRAIN=true; shift ;;
     --observe-after-deadline) OBSERVE_AFTER_DEADLINE="${2:-}"; shift 2 ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
@@ -792,6 +794,22 @@ capture_limits start
 
 mkdir -p "$WORK/plugins/PNX-Terra/packs/OVERWORLD"
 cp "$ADAPTER_JAR" "$WORK/plugins/PNX-Terra-1.0.0.jar"
+if [[ "$WET_TERRAIN" == true ]]; then
+  [[ "$STABLE_TERRAIN" == true && "$EXACT_R16" == true && "$SMOKE_SEED" == 20261227 ]] || {
+    echo 'Wet terrain probe requires a fresh marked exact fixture with seed 20261227' >&2; exit 2; }
+  mkdir "$WORK/wet-probe-classes"
+  javac -proc:none -J-XX:ActiveProcessorCount=1 -d "$WORK/wet-probe-classes" -cp "$SERVER_JAR:$ADAPTER_JAR" "$ROOT/validation/SmokeWetTerrainProbe.java"
+  cat >"$WORK/wet-probe-classes/plugin.yml" <<'YML'
+name: WetTerrainProbe
+version: "1.0.0"
+main: org.powernukkitx.terra.validation.SmokeWetTerrainProbe
+api: 3.0.0
+load: POSTWORLD
+depend: [PNX-Terra]
+YML
+  jar cf "$WORK/plugins/WetTerrainProbe.jar" -C "$WORK/wet-probe-classes" .
+fi
+
 cp -a "$CONFIG_PACK/." "$WORK/plugins/PNX-Terra/packs/OVERWORLD/"
 CONFIG_ARGS=()
 if [[ -n "$SMOKE_SEED" ]]; then CONFIG_ARGS+=(--seed "$SMOKE_SEED"); fi
@@ -1236,6 +1254,11 @@ EOF
 if [[ "$missed_persistence_deadline" == true ]]; then
   echo "PNX_TERRA_RUNTIME_SMOKE=FAIL: targets reached only during diagnostic observation" >&2
   exit 1
+fi
+if [[ "$WET_TERRAIN" == true ]]; then
+  grep -F 'WET-TERRAIN PASS seed=20261227 chunk=-1012,-585 cellsAndLayers=196608' "$OUTPUT_DIR/server.log" >"$OUTPUT_DIR/wet-terrain-result.txt" || {
+    echo 'Missing positive independently sampled native/detached ocean-terrain equality' >&2; exit 1; }
+  if grep -Fq 'WET-TERRAIN FAILED' "$OUTPUT_DIR/server.log"; then echo 'Wet terrain probe failed' >&2; exit 1; fi
 fi
 echo "PNX_TERRA_RUNTIME_SMOKE=$runtime_verdict"
 }
