@@ -5,6 +5,8 @@ name: Nexuz fresh adapter + R16StructureRegistry artifacts
 # Never touches main; intended for branch work/nexuz-runtime-20261227.
 
 on:
+  push:
+    branches: [work/nexuz-runtime-20261227]
   workflow_dispatch:
 
 permissions:
