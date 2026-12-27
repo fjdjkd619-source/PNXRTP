@@ -77,11 +77,24 @@ package org.powernukkitx.level.format;
 import org.powernukkitx.level.Level;
 public final class LevelProvider {private final Level level;public LevelProvider(Level level){this.level=level;}public Level getLevel(){return level;}}
 JAVA
+mkdir -p "$STUB/org/powernukkitx/block"
+cat > "$STUB/org/powernukkitx/block/BlockEntityHolder.java" <<'JAVA'
+package org.powernukkitx.block;
+public interface BlockEntityHolder<E extends org.powernukkitx.blockentity.BlockEntity> {Class<? extends E> getBlockEntityClass();String getBlockEntityType();}
+JAVA
+cat > "$STUB/org/powernukkitx/block/BlockState.java" <<'JAVA'
+package org.powernukkitx.block;
+public record BlockState(Object block){public Object toBlock(){return block;}}
+JAVA
+cat > "$STUB/org/powernukkitx/level/format/ChunkFinalizationState.java" <<'JAVA'
+package org.powernukkitx.level.format;
+public enum ChunkFinalizationState { NEEDS_INSTATICKING,DONE }
+JAVA
 cat > "$STUB/org/powernukkitx/level/format/IChunk.java" <<'JAVA'
 package org.powernukkitx.level.format;
 import org.powernukkitx.blockentity.BlockEntity;
 import org.powernukkitx.level.DimensionData;
-public interface IChunk {int getX();int getZ();boolean isLoaded();boolean isGenerated();boolean isInitiated();LevelProvider getProvider();DimensionData getDimensionData();BlockEntity getTile(int x,int y,int z);java.util.Map<Long,BlockEntity> getBlockEntities();void addBlockEntity(BlockEntity entity);void removeBlockEntity(BlockEntity entity);}
+public interface IChunk {org.powernukkitx.block.BlockState getBlockState(int x,int y,int z,int layer);int getX();int getZ();boolean isLoaded();ChunkFinalizationState getFinalizationState();boolean isInitiated();LevelProvider getProvider();DimensionData getDimensionData();BlockEntity getTile(int x,int y,int z);java.util.Map<Long,BlockEntity> getBlockEntities();void addBlockEntity(BlockEntity entity);void removeBlockEntity(BlockEntity entity);}
 JAVA
 mkdir -p "$STUB/org/powernukkitx/registry" "$STUB/org/powernukkitx/blockentity" "$STUB/org/powernukkitx/terra/crosschunk/journal"
 cat > "$STUB/org/powernukkitx/registry/Registries.java" <<'JAVA'
@@ -155,7 +168,14 @@ public final class PnxBlockEntityIntentApplierContractTest {
  public static final class Sign extends BlockEntity {public Sign(IChunk c,CompoundTag n){super(c,n);} @Override public void saveNBT(){getNbt().putInt("BlockEntityVersion",0).putCompound("FrontText",defaults()).putCompound("BackText",defaults());}private static CompoundTag defaults(){return new CompoundTag().putString("FilteredText","").putByte("HideGlowOutline",(byte)0).putByte("IgnoreLighting",(byte)0).putByte("PersistFormatting",(byte)1).putInt("SignTextColor",0xff000000).putString("Text","").putString("TextOwner","");}}
  public static final class Beehive extends BlockEntity {public Beehive(IChunk c,CompoundTag n){super(c,n);if(!n.contains("ShouldSpawnBees"))n.putByte("ShouldSpawnBees",(byte)0);} @Override public void saveNBT(){getNbt().putInt("BlockEntityVersion",0);}}
  public static final class Failing extends BlockEntity {public Failing(IChunk c,CompoundTag n){super(c,n);throw new IllegalStateException("simulated constructor failure");}}
- static final class Chunk implements IChunk {final int x=-1,z=2;final Level level=new Level();final LevelProvider provider=new LevelProvider(level);final DimensionData dimension=new DimensionData();final Map<Long,BlockEntity> tiles=new HashMap<>();public int getX(){return x;}public int getZ(){return z;}public boolean isLoaded(){return true;}public boolean isGenerated(){return true;}public boolean isInitiated(){return true;}public LevelProvider getProvider(){return provider;}public DimensionData getDimensionData(){return dimension;}String key(int x,int y,int z){return x+":"+y+":"+z;}public BlockEntity getTile(int x,int y,int z){return tiles.values().stream().filter(e->(((int)e.getX())&15)==x&&(int)e.getY()==y&&(((int)e.getZ())&15)==z).findFirst().orElse(null);}public Map<Long,BlockEntity> getBlockEntities(){return tiles;}public void addBlockEntity(BlockEntity e){tiles.put(e.getId(),e);}public void removeBlockEntity(BlockEntity e){tiles.remove(e.getId(),e);}}
+ private record Holder(Class<? extends BlockEntity> type,String name) implements org.powernukkitx.block.BlockEntityHolder<BlockEntity> {public Class<? extends BlockEntity> getBlockEntityClass(){return type;}public String getBlockEntityType(){return name;}}
+ static final class Chunk implements IChunk {
+ public org.powernukkitx.block.BlockState getBlockState(int x,int y,int z,int layer){
+  if(x!=15||z!=1||layer!=0)throw new AssertionError("incorrect native cell");
+  Object holder=switch(y){case 64,65->new Holder(Chest.class,"Chest");case 66->new Holder(Failing.class,"Fail");case 68,69->new Holder(Beehive.class,"Beehive");default->new Object();};
+  return new org.powernukkitx.block.BlockState(holder);
+ }
+ final int x=-1,z=2;final Level level=new Level();final LevelProvider provider=new LevelProvider(level);final DimensionData dimension=new DimensionData();final Map<Long,BlockEntity> tiles=new HashMap<>();public int getX(){return x;}public int getZ(){return z;}public boolean isLoaded(){return true;}public ChunkFinalizationState getFinalizationState(){return ChunkFinalizationState.DONE;}public boolean isInitiated(){return true;}public LevelProvider getProvider(){return provider;}public DimensionData getDimensionData(){return dimension;}String key(int x,int y,int z){return x+":"+y+":"+z;}public BlockEntity getTile(int x,int y,int z){return tiles.values().stream().filter(e->(((int)e.getX())&15)==x&&(int)e.getY()==y&&(((int)e.getZ())&15)==z).findFirst().orElse(null);}public Map<Long,BlockEntity> getBlockEntities(){return tiles;}public void addBlockEntity(BlockEntity e){tiles.put(e.getId(),e);}public void removeBlockEntity(BlockEntity e){tiles.remove(e.getId(),e);}}
  public static void main(String[] args)throws Exception{
   Registries.BLOCKENTITY.register("Chest",Chest.class);Registries.BLOCKENTITY.register("Sign",Sign.class);Registries.BLOCKENTITY.register("Beehive",Beehive.class);Registries.BLOCKENTITY.register("Fail",Failing.class);
   Chunk chunk=new Chunk();BlockEntityIntent chest=PnxBlockEntityNbtCodec.toIntent(-1,64,33,"Chest",new CompoundTag());
@@ -170,6 +190,10 @@ public final class PnxBlockEntityIntentApplierContractTest {
   BlockEntityIntent hive=PnxBlockEntityNbtCodec.toIntent(-1,68,33,"Beehive",new CompoundTag());TreeMap<Position,EntityWinner> hiveIntent=new TreeMap<>();hiveIntent.put(new Position(-1,68,33,0),new EntityWinner("p-hive",hive));PnxBlockEntityIntentApplier.apply(chunk,hiveIntent);chunk.getTile(15,68,1).getNbt().remove("PNXTerraIntentHash");PnxBlockEntityIntentApplier.apply(chunk,hiveIntent);check(chunk.level.blockEntityCount()==2,"Core-added ShouldSpawnBees default is idempotent");chunk.getTile(15,68,1).getNbt().putByte("ShouldSpawnBees",(byte)1);rejected=false;try{PnxBlockEntityIntentApplier.apply(chunk,hiveIntent);}catch(java.io.IOException expected){rejected=true;}check(rejected,"nondefault beehive state remains conflict checked");
   CompoundTag bee=new CompoundTag().putString("id","minecraft:bee");org.powernukkitx.nbt.tag.ListTag<CompoundTag> bees=new org.powernukkitx.nbt.tag.ListTag<>(org.powernukkitx.nbt.tag.Tag.TAG_Compound);bees.add(bee);BlockEntityIntent populatedHive=PnxBlockEntityNbtCodec.toIntent(-1,69,33,"Beehive",new CompoundTag().putList("bees",bees));TreeMap<Position,EntityWinner> populatedHiveIntent=new TreeMap<>();populatedHiveIntent.put(new Position(-1,69,33,0),new EntityWinner("p-hive-data",populatedHive));PnxBlockEntityIntentApplier.apply(chunk,hiveIntentAt(-1,69,33));BlockEntity existingHive=chunk.getTile(15,69,1);PnxBlockEntityIntentApplier.Batch stagedHive=PnxBlockEntityIntentApplier.apply(chunk,populatedHiveIntent);check(chunk.getTile(15,69,1)==existingHive&&existingHive.getNbt().containsList("bees"),"durable beehive payload merges into Core's precreated empty entity");PnxBlockEntityIntentApplier.rollback(stagedHive);check(!existingHive.getNbt().containsList("bees"),"beehive payload mutation rolls back before durable save");PnxBlockEntityIntentApplier.apply(chunk,populatedHiveIntent);check(existingHive.getNbt().getList("bees").size()==1,"beehive payload replays after rollback");
   BlockEntityIntent first=PnxBlockEntityNbtCodec.toIntent(-1,65,33,"Chest",new CompoundTag());BlockEntityIntent fails=PnxBlockEntityNbtCodec.toIntent(-1,66,33,"Fail",new CompoundTag());TreeMap<Position,EntityWinner> batch=new TreeMap<>();batch.put(new Position(-1,65,33,0),new EntityWinner("p3",first));batch.put(new Position(-1,66,33,0),new EntityWinner("p3",fails));rejected=false;try{PnxBlockEntityIntentApplier.apply(chunk,batch);}catch(java.io.IOException expected){rejected=true;}check(rejected&&chunk.level.blockEntityCount()==3&&chunk.getTile(15,65,1)==null,"failed batch rolls back entities already created");
+  BlockEntityIntent nonholder=PnxBlockEntityNbtCodec.toIntent(-1,67,33,"Chest",new CompoundTag());
+  TreeMap<Position,EntityWinner> mixed=new TreeMap<>();mixed.put(new Position(-1,65,33,0),new EntityWinner("x",first));mixed.put(new Position(-1,67,33,0),new EntityWinner("x",nonholder));
+  rejected=false;try{PnxBlockEntityIntentApplier.apply(chunk,mixed);}catch(java.io.IOException expected){rejected=expected.getMessage().contains("Final base block cannot host");}
+  check(rejected&&chunk.level.blockEntityCount()==3&&chunk.getTile(15,65,1)==null,"preflight rejects final inert block before any tile is created");
   System.out.println("PnxBlockEntityIntentApplierContractTest: PASS");
  }
  private static TreeMap<Position,EntityWinner> hiveIntentAt(int x,int y,int z)throws Exception{BlockEntityIntent empty=PnxBlockEntityNbtCodec.toIntent(x,y,z,"Beehive",new CompoundTag());TreeMap<Position,EntityWinner> map=new TreeMap<>();map.put(new Position(x,y,z,0),new EntityWinner("empty-hive",empty));return map;}

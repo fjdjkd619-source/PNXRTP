@@ -86,6 +86,7 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
             }
             boolean alreadyApplied = journal.isChunkApplied(worldKey, target, digest);
             if (!alreadyApplied && projectedDigest == null) applyBlocks(target, chunk, records);
+            if (!alreadyApplied) chunk.rememberProjectedBaseWrites(records);
             // Resolve before touching actors. No decoded record graph is needed by the level queue.
             return new Pending<>(worldKey, target, digest, chunk, alreadyApplied,
                     alreadyApplied ? java.util.Collections.emptyNavigableMap()
@@ -165,6 +166,9 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
         boolean isLoaded();
         boolean isGenerated();
         boolean isInitiated();
+        /** Native adapters can retain a target-local write mask, never the whole records, so
+         * post-lighting/presave checks do not reject unrelated, untouched native actors. */
+        default void rememberProjectedBaseWrites(List<PlacementRecord> records) { }
         void applyProjection(NavigableMap<PlacementProjection.Position, PlacementProjection.Winner> projection) throws Exception;
         default void applyBlockEntityIntents(NavigableMap<PlacementProjection.Position, PlacementProjection.EntityWinner> intents) throws Exception {
             if (!intents.isEmpty()) throw new UnsupportedOperationException("Block entity intents are not supported by this chunk adapter");

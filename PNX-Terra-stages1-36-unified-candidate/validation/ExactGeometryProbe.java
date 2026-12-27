@@ -73,7 +73,7 @@ public final class ExactGeometryProbe {
             w.write("id\tscript_result\treads\twrites\toccupied_nonair\tsizeX\tsizeY\tsizeZ\tnonair_footprint_chunks\tmaterial_blind_d4\trecording_error\n");
             for(String id:Files.readAllLines(list)){
                 var rec=new Recorder(pack,gen,air,stone,seed);
-                var world=(WritableWorld)Proxy.newProxyInstance(ExactGeometryProbe.class.getClassLoader(),new Class[]{WritableWorld.class},rec);
+                var world=(WritableWorld)Proxy.newProxyInstance(ExactGeometryProbe.class.getClassLoader(),new Class<?>[]{WritableWorld.class},rec);
                 var obj=structs.getByID(id).orElseThrow(()->new IllegalStateException("missing "+id));
                 boolean ok=obj.generate(Vector3Int.of(0,96,0),world,new Random(seed),Rotation.NONE);
                 List<Pos> occ=rec.writes.entrySet().stream().filter(e->!e.getValue().isAir()).map(Map.Entry::getKey).toList();

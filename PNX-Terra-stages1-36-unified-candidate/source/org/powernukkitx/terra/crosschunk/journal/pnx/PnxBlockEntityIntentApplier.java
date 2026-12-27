@@ -1,8 +1,10 @@
 package org.powernukkitx.terra.crosschunk.journal.pnx;
 
 import org.powernukkitx.blockentity.BlockEntity;
+import org.powernukkitx.block.BlockEntityHolder;
 import org.powernukkitx.level.Level;
 import org.powernukkitx.level.format.IChunk;
+import org.powernukkitx.level.format.ChunkFinalizationState;
 import org.powernukkitx.nbt.tag.CompoundTag;
 import org.powernukkitx.registry.Registries;
 import org.powernukkitx.terra.crosschunk.journal.BlockEntityIntent;
@@ -18,7 +20,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.NavigableMap;
 import java.util.Objects;
-import java.util.IdentityHashMap;
 import java.util.Map;
 
 /** Applies a fully prevalidated, deterministic batch of BlockEntity intents to one loaded PNX chunk. */
@@ -44,7 +45,7 @@ public final class PnxBlockEntityIntentApplier {
         Objects.requireNonNull(chunk, "chunk");
         Objects.requireNonNull(intents, "intents");
         if (intents.isEmpty()) return Batch.empty();
-        if (!chunk.isLoaded() || !chunk.isGenerated() || !chunk.isInitiated()) {
+        if (!chunk.isLoaded() || chunk.getFinalizationState() == ChunkFinalizationState.NEEDS_INSTATICKING || !chunk.isInitiated()) {
             throw new IOException("BlockEntity intents require a loaded, generated, initiated target chunk");
         }
         if (chunk.getProvider() == null || chunk.getProvider().getLevel() == null) {
@@ -84,6 +85,8 @@ public final class PnxBlockEntityIntentApplier {
                     throw new IOException("PNX BlockEntity factory returned an object with mismatched type, world, or coordinates");
                 }
                 blockEntity.saveNBT();
+                if ("Bed".equals(entity.canonicalType) && !sameCanonicalIntent(entity.tag, blockEntity.getNbt(), entity.canonicalType))
+                    throw new IOException("PNX Bed did not retain the authoritative tile payload at " + entity.x + "," + entity.y + "," + entity.z);
                 if (!entity.intentHash.equals(blockEntity.getNbt().getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG))) {
                     throw new IOException("PNX BlockEntity constructor discarded its durable intent hash at "
                             + entity.x + "," + entity.y + "," + entity.z);
@@ -168,7 +171,17 @@ public final class PnxBlockEntityIntentApplier {
             if (canonicalType == null || canonicalType.isBlank() || !canonicalType.equals(intent.type())) {
                 throw new IOException("BlockEntity intent must use the canonical PNX save ID: " + intent.type());
             }
+            // Look up only the already-owned target chunk, not Level (which could load a neighbour).
+            // Validate every member before the factory can register even the first actor.
+            var block = chunk.getBlockState(position.x() & 15, position.y(), position.z() & 15, 0).toBlock();
+            if (!(block instanceof BlockEntityHolder<?> holder) || holder.getBlockEntityClass() == null
+                    || !holder.getBlockEntityClass().isAssignableFrom(type)) {
+                throw new IOException("Final base block cannot host " + canonicalType + " at " + position);
+            }
             CompoundTag tag = PnxBlockEntityNbtCodec.fromIntent(intent);
+            if ("Bed".equals(canonicalType) && tag.contains("color")
+                    && (!tag.containsByte("color") || tag.getByte("color") < 0 || tag.getByte("color") > 15))
+                throw new IOException("Bed color must be a native dye byte 0..15 at " + position);
             String intentHash = tag.getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG);
             BlockEntity existing = chunk.getTile(position.x() & 15, position.y(), position.z() & 15);
             boolean alreadyPresent = false;
@@ -220,6 +233,10 @@ public final class PnxBlockEntityIntentApplier {
         expected.remove("BlockEntityVersion");
         actual.remove("BlockEntityVersion");
         String normalized = type.toLowerCase(java.util.Locale.ROOT);
+        if (normalized.equals("bed")) {
+            if (!expected.contains("color")) expected.putByte("color", (byte) 0);
+            if (!actual.contains("color")) actual.putByte("color", (byte) 0);
+        }
         if (normalized.contains("sign")) {
             actual.remove("LockedForEditingBy");
             normalizeSignText(expected, "FrontText", true);

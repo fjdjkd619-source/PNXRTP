@@ -26,6 +26,33 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
     private PnxBlockEntityIntentApplier.Batch pendingBlockEntityRollback = PnxBlockEntityIntentApplier.Batch.empty();
     private PnxEntitySpawnIntentApplier.Batch pendingEntitySpawnBatch = new PnxEntitySpawnIntentApplier.Batch(List.of(), List.of());
 
+    private final java.util.BitSet projectedBaseCells = new java.util.BitSet();
+    private int index(int x, int y, int z) {
+        return Math.addExact(Math.multiplyExact(Math.subtractExact(y,chunk.getDimensionData().getMinHeight()),256),((x & 15) << 4) | (z & 15));
+    }
+    @Override public void rememberProjectedBaseWrites(List<org.powernukkitx.terra.crosschunk.journal.PlacementRecord> records) {
+        projectedBaseCells.clear();
+        for (var record : records) for (var w : record.writes()) {
+            if (w.layer()!=0 || (w.x()>>4)!=chunk.getX() || (w.z()>>4)!=chunk.getZ()) continue;
+            if (w.y()<chunk.getDimensionData().getMinHeight() || w.y()>chunk.getDimensionData().getMaxHeight())
+                throw new IllegalArgumentException("Projection write outside declared height");
+            projectedBaseCells.set(index(w.x(),w.y(),w.z()));
+        }
+    }
+    private static void requireCompatibleTile(org.powernukkitx.blockentity.BlockEntity tile, BlockState state) throws IOException {
+        var block = state.toBlock();
+        if (!(block instanceof org.powernukkitx.block.BlockEntityHolder<?> holder) || holder.getBlockEntityClass()==null
+                || !holder.getBlockEntityClass().isInstance(tile))
+            throw new IOException("Existing tile incompatible with winning base at " + tile.getFloorX()+","+tile.getFloorY()+","+tile.getFloorZ()+"; refusing mutation/ack");
+    }
+    private void checkCurrentTouchedTiles() throws IOException {
+        for (var tile : chunk.getBlockEntities().values()) {
+            int x=tile.getFloorX(), y=tile.getFloorY(), z=tile.getFloorZ();
+            if ((x>>4)!=chunk.getX() || (z>>4)!=chunk.getZ() || y<chunk.getDimensionData().getMinHeight() || y>chunk.getDimensionData().getMaxHeight()) continue;
+            if (projectedBaseCells.get(index(x,y,z))) requireCompatibleTile(tile,chunk.getBlockState(x&15,y,z&15,0));
+        }
+    }
+
     public PnxChunkHandle(IChunk chunk) {
         this.chunk = java.util.Objects.requireNonNull(chunk, "chunk");
     }
@@ -48,6 +75,13 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
                 throw new IOException("Projection write is outside world height: " + pos);
             BlockState state = PnxBlockStateCodec.decode(entry.getValue().write().canonicalState());
             decoded.add(new DecodedWrite(pos.x() & 15, pos.y(), pos.z() & 15, pos.layer(), state));
+        }
+        // UnsafeChunk.setBlockState does not perform native stale-tile removal. Never delete
+        // or recolor pre-existing actors: reject before any winning state is installed.
+        for (var tile : chunk.getBlockEntities().values()) {
+            var pos = new PlacementProjection.Position(tile.getFloorX(),tile.getFloorY(),tile.getFloorZ(),0);
+            var expected = projection.get(pos);
+            if (expected != null) requireCompatibleTile(tile,PnxBlockStateCodec.decode(expected.write().canonicalState()));
         }
         // Decode and validate the entire projection before taking the chunk write lock.
         chunk.batchProcess(unsafe -> {
@@ -72,6 +106,7 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
     @Override
     public void applyBlockEntityIntents(NavigableMap<PlacementProjection.Position, PlacementProjection.EntityWinner> intents)
             throws IOException {
+        checkCurrentTouchedTiles();
         pendingBlockEntityRollback = PnxBlockEntityIntentApplier.apply(chunk, intents);
     }
 
@@ -175,6 +210,7 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
             throw new IOException("Target chunk has not completed PNX generation: " + position()
                     + " state=" + chunk.getGenerationState());
         }
+        checkCurrentTouchedTiles();
         if (chunk.getProvider() == null) throw new IOException("Target chunk has no storage provider");
         if (!(chunk.getProvider() instanceof LevelDBProvider provider)) {
             throw new IOException("Durable Terra finalization requires the pinned LevelDBProvider; refusing a non-durable fallback");

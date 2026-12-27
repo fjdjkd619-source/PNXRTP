@@ -49,6 +49,8 @@ import java.io.IOException;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -120,12 +122,28 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
     public void apply(IChunk chunk) {
         // The WAL owns cross-chunk writes. This stage-local manager may contain only anchor writes.
         // Never force-load a neighbouring chunk from this generation worker; Stage18 applies WAL projections.
-        for (Block block : level.getBlocks()) {
+        List<Block> finalWrites = level.getBlocks();
+        for (Block block : finalWrites) {
             if (block.getChunkX() != chunk.getX() || block.getChunkZ() != chunk.getZ()) {
                 throw new IllegalStateException("Cross-chunk Terra writes reached PNX apply before journal integration");
             }
         }
+        if (anchorSession != null) {
+            // Every staged write on this delegate was already journaled.  Keep beds
+            // visible to this anchor's later script reads until its last stage, but
+            // do not let BlockManager precreate its own white Bed before finalization.
+            // Both the winning base AND its (possibly colored) tile are applied by
+            // the authoritative cross-chunk projector. Never recolor an existing bed.
+            deferJournaledBeds(level, finalWrites);
+        }
         level.applySubChunkUpdate();
+    }
+
+    static void deferJournaledBeds(BlockManager manager, Iterable<Block> finalWrites) {
+        for (Block block : finalWrites) {
+            if (block.layer == 0 && block instanceof org.powernukkitx.block.BlockBed)
+                manager.unsetBlockStateAt(block);
+        }
     }
 
     /** Begin a root feature placement. Structures without a static or runtime-bounded profile are rejected before staging. */
@@ -168,7 +186,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                     origin.getX(), origin.getY(), origin.getZ(), turn.ordinal(), journalTicket.ordinal());
             PlacementTransaction root = new PlacementTransaction(featureId, structureId,
                     origin.getX(), origin.getY(), origin.getZ(), guard, new BlockManager(level.getLevel()),
-                    null, new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), guardScope,
+                    null, new StagedTiles(null), new ArrayList<>(), new ArrayList<>(), guardScope,
                     Thread.currentThread(), journalTicket, journalKey);
             PlacementGuardHost.PlacementScope placementScope = scopeFor(root, true);
             activePlacement = root;
@@ -215,7 +233,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
         }
         PlacementTransaction child = new PlacementTransaction(parent.featureId, structureId,
                 parent.originX, parent.originY, parent.originZ, parent.guard, new BlockManager(level.getLevel()), parent,
-                new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), null, parent.owner,
+                new StagedTiles(parent.tiles), new ArrayList<>(), new ArrayList<>(), null, parent.owner,
                 parent.journalTicket, parent.journalKey);
         activePlacement = child;
         return scopeFor(child, false);
@@ -245,7 +263,8 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                 if (!root) {
                     try {
                         transaction.parent.staged.merge(transaction.staged);
-                        for (BlockEntityIntent intent : transaction.blockEntities) {
+                        transaction.tiles.mergeInvalidations();
+                        for (BlockEntityIntent intent : transaction.tiles.local.values()) {
                             recordBlockEntityIntent(transaction.parent, intent);
                         }
                         transaction.parent.physics.addAll(transaction.physics);
@@ -265,13 +284,18 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                     return true;
                 }
                 if (transaction.journalTicket != null) {
-                    captureDefaultBlockEntityIntents(transaction);
+                    var finalWrites = transaction.staged.getBlocks();
+                    var finalIntents = new ArrayList<>(transaction.tiles.local.values());
+                    reconcileTileIntents(finalIntents, finalWrites);
+                    transaction.tiles.local.clear();
+                    for (var intent : finalIntents) transaction.tiles.put(intent);
+                    captureDefaultBlockEntityIntents(transaction, finalWrites);
                 }
                 int anchorChunkX = transaction.originX >> 4;
                 int anchorChunkZ = transaction.originZ >> 4;
                 if (transaction.journalTicket == null) {
                     // Legacy construction remains fail-closed until the PopulateStage journal service is supplied.
-                    if (!transaction.blockEntities.isEmpty() || !transaction.physics.isEmpty()
+                    if (!transaction.tiles.local.isEmpty() || !transaction.physics.isEmpty()
                             || !transaction.entitySpawns.isEmpty()) { abort(); return false; }
                     for (Block block : transaction.staged.getBlocks()) {
                         if (block.getChunkX() != anchorChunkX || block.getChunkZ() != anchorChunkZ) {
@@ -281,7 +305,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                     }
                     level.merge(transaction.staged);
                 } else if (transaction.staged.getBlocks().isEmpty()
-                        && transaction.blockEntities.isEmpty() && transaction.physics.isEmpty()
+                        && transaction.tiles.local.isEmpty() && transaction.physics.isEmpty()
                         && transaction.entitySpawns.isEmpty()) {
                     transaction.journalTicket.abort();
                 } else {
@@ -293,7 +317,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                             entityIntents.add(transaction.entitySpawns.get(ordinal).toIntent(transaction.journalKey, ordinal));
                         }
                         PnxPlacementCommitter.commit(transaction.journalTicket, transaction.journalKey,
-                                transaction.staged, transaction.blockEntities, transaction.physics, entityIntents,
+                                transaction.staged, List.copyOf(transaction.tiles.local.values()), transaction.physics, entityIntents,
                                 generatorWrapper.dependencyReach());
                     } catch (IOException | RuntimeException | Error journalFailure) {
                         try {
@@ -325,7 +349,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                 }
                 transaction.guard.complete();
                 int committedWrites = transaction.staged.getBlocks().size();
-                if (committedWrites > 0 || !transaction.blockEntities.isEmpty()
+                if (committedWrites > 0 || !transaction.tiles.local.isEmpty()
                         || !transaction.physics.isEmpty() || !transaction.entitySpawns.isEmpty()) {
                     long count = COMMITTED_PLACEMENTS.incrementAndGet();
                     if (count == 1 || count % 1024 == 0) {
@@ -334,7 +358,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                     log.debug("[PNX-Terra] Structure placement committed feature={} structure={} origin=({}, {}, {}) writes={} blockEntities={} physics={} entities={}",
                             transaction.featureId, transaction.structureId,
                             transaction.originX, transaction.originY, transaction.originZ,
-                            committedWrites, transaction.blockEntities.size(),
+                            committedWrites, transaction.tiles.local.size(),
                             transaction.physics.size(), transaction.entitySpawns.size());
                 }
                 finish();
@@ -455,6 +479,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
         WaterLayerPolicy.Result water = WaterLayerPolicy.resolve(identifier,
                 intrinsicWaterPlant, waterlogged, canonicalWaterState);
         boolean newStateIsLiquid = isWaterIdentifier(identifier);
+        tx.tiles.beforeBaseWrite(stagedPosition, innerBlockState);
         tx.staged.setBlockStateAt(x, y, z, innerBlockState);
         if (inlineIntent != null) recordBlockEntityIntent(tx, inlineIntent);
         if (water.writeWaterLayer() && !newStateIsLiquid) {
@@ -619,23 +644,35 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                 Class<? extends org.powernukkitx.blockentity.BlockEntity> blockEntityClass = holder.getBlockEntityClass();
                 if (blockEntityClass != null) {
                     String type = holder.getBlockEntityType();
-                    CompoundTag initial = new CompoundTag();
+                    var pending = transaction.tiles.lookup(position);
+                    CompoundTag initial;
+                    try { initial = pending == null ? new CompoundTag() : PnxBlockEntityNbtCodec.fromIntent(pending); }
+                    catch (IOException invalid) { throw new IllegalStateException("Invalid staged tile read", invalid); }
+                    var lease = transaction.tiles.observe(position, type);
+                    java.util.function.Consumer<BlockEntityIntent> sink = intent -> {
+                        if (activePlacement != transaction || transaction.tiles.leases.get(position) != lease)
+                            throw new IllegalStateException("Stale staged tile handle after replacement or scope exit");
+                        recordBlockEntityIntent(transaction, intent);
+                    };
                     if (BlockEntitySign.class.isAssignableFrom(blockEntityClass)) {
                         return new PNXStagedSignDelegate(x, y, z, type, PNXAdapter.adapt(block.getBlockState()),
-                                initial, intent -> recordBlockEntityIntent(transaction, intent));
+                                initial, sink);
                     }
                     if (BlockEntityMobSpawner.class.isAssignableFrom(blockEntityClass)) {
                         return new PNXStagedMobSpawnerDelegate(x, y, z, type, PNXAdapter.adapt(block.getBlockState()),
-                                initial, intent -> recordBlockEntityIntent(transaction, intent));
+                                initial, sink);
                     }
                     if (BlockEntityInventoryHolder.class.isAssignableFrom(blockEntityClass)) {
                         int inventorySize = stagedInventorySize(blockEntityClass);
                         return new PNXStagedContainerDelegate(x, y, z, type, PNXAdapter.adapt(block.getBlockState()),
                                 initial, inventorySize, null,
-                                intent -> recordBlockEntityIntent(transaction, intent));
+                                sink);
                     }
                 }
             }
+            // A staged non-holder (or unsupported holder) shadows any live actor from this
+            // coordinate; handing it to a worker could mutate an unrelated/obsolete tile.
+            if (cachedIn != null || inBatch || transaction.tiles.invalidated.contains(position)) return null;
         }
         // Raw terrain generation contains no live tile entities. Only explicitly staged
         // placement intents are visible to a diagnostic worker, never another owner's Level tiles.
@@ -659,25 +696,94 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
         throw new UnsupportedOperationException("No safe Terra inventory size mapping for PNX BlockEntity " + type.getName());
     }
 
-    private static void recordBlockEntityIntent(PlacementTransaction transaction, BlockEntityIntent intent) {
-        transaction.guard.beforeBlockEntityIntent(intent.x(), intent.y(), intent.z());
-        transaction.blockEntities.removeIf(existing -> existing.x() == intent.x()
-                && existing.y() == intent.y() && existing.z() == intent.z());
-        transaction.blockEntities.add(intent);
+    /** Sparse tile ownership savepoint. No per-block map for ordinary stone/vegetation.
+     * An intervening incompatible base invalidates old payloads/handles even if a later
+     * write restores the same holder class. Abandoning a child has no effect on a parent. */
+    static final class StagedTiles {
+        private record Lease(String type) { }
+        private final StagedTiles parent;
+        final java.util.LinkedHashMap<BlockVector3,BlockEntityIntent> local = new java.util.LinkedHashMap<>();
+        final HashSet<BlockVector3> invalidated = new HashSet<>();
+        final HashMap<BlockVector3,Lease> leases = new HashMap<>();
+        StagedTiles(StagedTiles parent) { this.parent=parent; }
+        BlockEntityIntent lookup(BlockVector3 pos) {
+            var value=local.get(pos);
+            return value!=null || parent==null || invalidated.contains(pos) ? value : parent.lookup(pos);
+        }
+        private Lease lookupLease(BlockVector3 pos) {
+            var value=leases.get(pos);
+            return value!=null || parent==null || invalidated.contains(pos) ? value : parent.lookupLease(pos);
+        }
+        Lease observe(BlockVector3 pos,String type) {
+            var old=leases.get(pos);if(old!=null && type.equals(old.type())) return old;
+            var next=new Lease(type);leases.put(pos,next);return next;
+        }
+        void put(BlockEntityIntent i) {local.put(new BlockVector3(i.x(),i.y(),i.z()),i);}
+        private void invalidate(BlockVector3 pos) {
+            local.remove(pos);leases.remove(pos);
+            if(parent!=null && (parent.lookup(pos)!=null || parent.lookupLease(pos)!=null)) invalidated.add(pos);
+        }
+        private static boolean accepts(Block block,String name) {
+            var type=org.powernukkitx.registry.Registries.BLOCKENTITY.get(name);
+            if(type==null || !name.equals(org.powernukkitx.registry.Registries.BLOCKENTITY.getSaveId(type)))
+                throw new IllegalStateException("Unknown/noncanonical staged tile type: "+name);
+            return block instanceof BlockEntityHolder<?> h && h.getBlockEntityClass()!=null && h.getBlockEntityClass().isAssignableFrom(type);
+        }
+        void beforeBaseWrite(BlockVector3 pos,org.powernukkitx.block.BlockState state) {
+            var intent=lookup(pos);var lease=lookupLease(pos);
+            if(intent==null && lease==null)return;
+            var next=state.toBlock();
+            if(intent!=null && !accepts(next,intent.type()) || lease!=null && !accepts(next,lease.type())) invalidate(pos);
+        }
+        void mergeInvalidations() {
+            if(parent==null)throw new IllegalStateException("Root has no parent");
+            for(var pos:invalidated) parent.invalidate(pos);
+        }
     }
 
-    private static void captureDefaultBlockEntityIntents(PlacementTransaction transaction) {
-        for (Block block : transaction.staged.getBlocks()) {
+    private static void recordBlockEntityIntent(PlacementTransaction transaction, BlockEntityIntent intent) {
+        transaction.guard.beforeBlockEntityIntent(intent.x(), intent.y(), intent.z());
+        transaction.tiles.put(intent);
+    }
+
+    /** Reconcile only layer-zero writes actually owned by this root (including merged children).
+     * Unknown/noncanonical metadata is malformed, not a stale record to silently discard.
+     * An independent tile-only mutation still undergoes native holder/intent preflight. */
+    static void reconcileTileIntents(List<BlockEntityIntent> intents, Iterable<Block> finalWrites) {
+        if (intents.isEmpty()) return;
+        var local = new HashMap<BlockVector3, BlockEntityIntent>();
+        for (var intent : intents) {
+            var type = org.powernukkitx.registry.Registries.BLOCKENTITY.get(intent.type());
+            if (type == null || !intent.type().equals(org.powernukkitx.registry.Registries.BLOCKENTITY.getSaveId(type)))
+                throw new IllegalStateException("Unknown/noncanonical staged tile type: " + intent.type());
+            try { PnxBlockEntityNbtCodec.fromIntent(intent); }
+            catch (IOException invalid) { throw new IllegalStateException("Invalid staged tile payload", invalid); }
+            var prev = local.put(new BlockVector3(intent.x(), intent.y(), intent.z()), intent);
+            if (prev != null) throw new IllegalStateException("Duplicate staged tile coordinate");
+        }
+        var stale = new HashSet<BlockEntityIntent>();
+        for (Block block : finalWrites) {
+            if (block.layer != 0) continue;
+            var intent = local.get(block.asBlockVector3());
+            if (intent == null) continue;
+            var type = org.powernukkitx.registry.Registries.BLOCKENTITY.get(intent.type());
+            if (!(block instanceof BlockEntityHolder<?> h) || h.getBlockEntityClass() == null
+                    || !h.getBlockEntityClass().isAssignableFrom(type)) stale.add(intent);
+        }
+        intents.removeIf(stale::contains);
+    }
+
+    private static void captureDefaultBlockEntityIntents(PlacementTransaction transaction, List<Block> finalWrites) {
+        for (Block block : finalWrites) {
             if (block.layer != 0 || !(block instanceof BlockEntityHolder<?> holder)) continue;
-            if (block.getChunkX() == (transaction.originX >> 4)
+            boolean bed = block instanceof org.powernukkitx.block.BlockBed;
+            if (!bed && block.getChunkX() == (transaction.originX >> 4)
                     && block.getChunkZ() == (transaction.originZ >> 4)) continue;
             Class<? extends org.powernukkitx.blockentity.BlockEntity> type = holder.getBlockEntityClass();
-            if (type == null || (!BlockEntitySign.class.isAssignableFrom(type)
+            if (type == null || (!bed && !BlockEntitySign.class.isAssignableFrom(type)
                     && !BlockEntityMobSpawner.class.isAssignableFrom(type)
                     && !BlockEntityInventoryHolder.class.isAssignableFrom(type))) continue;
-            boolean alreadyStaged = transaction.blockEntities.stream().anyMatch(intent ->
-                    intent.x() == block.getFloorX() && intent.y() == block.getFloorY()
-                            && intent.z() == block.getFloorZ());
+            boolean alreadyStaged = transaction.tiles.lookup(block.asBlockVector3()) != null;
             if (alreadyStaged) continue;
             try {
                 recordBlockEntityIntent(transaction, org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockEntityNbtCodec
@@ -711,7 +817,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
 
     private record PlacementTransaction(String featureId, String structureId, int originX, int originY, int originZ,
                                         PlacementRuntimeGuard guard, BlockManager staged, PlacementTransaction parent,
-                                        List<BlockEntityIntent> blockEntities, List<PhysicsIntent> physics,
+                                        StagedTiles tiles, List<PhysicsIntent> physics,
                                         List<PNXStagedEntityDelegate> entitySpawns,
                                         PlacementGuardContext.Scope guardScope, Thread owner,
                                         CrossChunkDependencyScheduler.PlacementTicket journalTicket, PlacementKey journalKey) { }

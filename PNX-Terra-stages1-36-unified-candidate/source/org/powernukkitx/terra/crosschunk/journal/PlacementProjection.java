@@ -47,17 +47,37 @@ public final class PlacementProjection {
         return Collections.unmodifiableNavigableMap(winners);
     }
 
-    /** Stable entity intent resolution: lowest placement id wins at a coordinate. */
+    /**
+     * Resolve tile metadata at layer zero. When an intent belongs to a base-block write
+     * from the same root it cannot outlive that write losing to another root. An
+     * auxiliary-only intent still competes normally and must fit the actual native
+     * holder at application time. Do not construct another full target block map:
+     * collect owners only for coordinates which have a tile intent.
+     */
     public static NavigableMap<Position, EntityWinner> resolveBlockEntities(Collection<PlacementRecord> records, ChunkPos target) {
         Objects.requireNonNull(target, "target");
+        var ordered = orderedRecords(records);
+        Set<Position> tileCells = new HashSet<>();
+        for (var record : ordered) for (var i : record.blockEntities())
+            if (i.chunk().equals(target)) tileCells.add(new Position(i.x(), i.y(), i.z(), 0));
+        if (tileCells.isEmpty()) return Collections.emptyNavigableMap();
+
+        Map<Position, String> baseOwners = new HashMap<>();
         TreeMap<Position, EntityWinner> winners = new TreeMap<>();
-        for (PlacementRecord record : orderedRecords(records)) {
-            String placementId = record.key().stableId();
-            for (BlockEntityIntent intent : record.blockEntities()) {
-                if (intent.chunk().equals(target)) {
-                    Position position = new Position(intent.x(), intent.y(), intent.z(), 0);
-                    winners.putIfAbsent(position, new EntityWinner(placementId, intent));
-                }
+        for (var record : ordered) {
+            String id = record.key().stableId();
+            Set<Position> losingBaseWrites = new HashSet<>();
+            for (var w : record.writes()) {
+                if (w.layer() != 0 || (w.x() >> 4) != target.x() || (w.z() >> 4) != target.z()) continue;
+                var cell = new Position(w.x(), w.y(), w.z(), 0);
+                if (!tileCells.contains(cell)) continue;
+                String owner = baseOwners.putIfAbsent(cell, id);
+                if (owner != null && !owner.equals(id)) losingBaseWrites.add(cell);
+            }
+            for (var i : record.blockEntities()) {
+                if (!i.chunk().equals(target)) continue;
+                var cell = new Position(i.x(), i.y(), i.z(), 0);
+                if (!losingBaseWrites.contains(cell)) winners.putIfAbsent(cell, new EntityWinner(id, i));
             }
         }
         return Collections.unmodifiableNavigableMap(winners);
