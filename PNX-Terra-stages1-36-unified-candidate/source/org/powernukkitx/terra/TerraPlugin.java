@@ -32,12 +32,15 @@ public final class TerraPlugin extends PluginBase {
     @Override
     public void onDisable() {
         try {
-            if (seasonalClimateTask != null) {
-                seasonalClimateTask.cancel();
-                seasonalClimateTask = null;
+            // Run closeAll even if seasonal cleanup fails; try-with-resources preserves
+            // both causes if cleanup and drain/close fail. Never log success prematurely.
+            try (java.io.Closeable drain = TerraCrossChunkRuntime::closeAll) {
+                if (seasonalClimateTask != null) {
+                    seasonalClimateTask.cancel();
+                    seasonalClimateTask = null;
+                }
+                SeasonalClimateController.resetOnlinePlayers();
             }
-            SeasonalClimateController.resetOnlinePlayers();
-            TerraCrossChunkRuntime.closeAll();
             getLogger().info("[PNX-Terra] Structure placement total count="
                     + org.powernukkitx.terra.delegate.PNXServerWorld.committedPlacementCount());
         } catch (IOException failure) {

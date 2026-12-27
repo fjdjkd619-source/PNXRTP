@@ -354,6 +354,22 @@ PY
 install -D "$ROOT/source/org/powernukkitx/terra/TerraGenerator.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/TerraGenerator.java"
 
+# Stage 48 used to keep the older season-only entrypoint, silently losing the
+# post-close placement counter required by the actual runtime smoke harness.
+install -D "$ROOT/source/org/powernukkitx/terra/TerraPlugin.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/TerraPlugin.java"
+cmp "$ROOT/source/org/powernukkitx/terra/TerraPlugin.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/TerraPlugin.java"
+
+# Candidate pure journal records contain the validated identity and coordinate gates.
+# Compiling them only in the component suite did not update the actual shaded adapter.
+for file in PlacementKey.java EntitySpawnIntent.java; do
+  src="$ROOT/source/org/powernukkitx/terra/crosschunk/journal/$file"
+  dst="$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/$file"
+  install -D "$src" "$dst"
+  cmp "$src" "$dst"
+done
+
 # Use the project-owned PNXPlatform lifecycle/data-folder bridge, not the
 # upstream ./terra fallback. ConfigRegistry.loadAll() reads
 # Platform.getDataFolder()/packs, which must be the plugin's data directory.
@@ -480,6 +496,12 @@ cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/bounds/PinnedPackReach.java"
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/bounds/PinnedPackReach.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/validation/BoundsCatalogValidator.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/validation/BoundsCatalogValidator.java"
+# Direct native writes bypass placement transactions; retrying an already persisted
+# generation entity must prepare/activate it without creating it a second time.
+for adapter_source in delegate/PNXChunkDelegate.java crosschunk/journal/pnx/PnxEntitySpawnIntentApplier.java; do
+  install -D "$ROOT/source/org/powernukkitx/terra/$adapter_source" "$ADAPTER/src/main/java/org/powernukkitx/terra/$adapter_source"
+  cmp "$ROOT/source/org/powernukkitx/terra/$adapter_source" "$ADAPTER/src/main/java/org/powernukkitx/terra/$adapter_source"
+done
 git -C "$PNX" diff --check
 git -C "$ADAPTER" diff --check
 

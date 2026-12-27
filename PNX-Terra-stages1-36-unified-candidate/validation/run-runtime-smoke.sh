@@ -73,6 +73,7 @@ if [[ "$VALIDATE_CONFIG_ONLY" != true ]]; then
   # Validate the actual embedded add-ons before creating a world. A successful
   # adapter compile alone does not establish that the final Terra patches shipped.
   python3 "$ROOT/validation/verify-pinned-addon-bundle.py" "$ADAPTER_JAR"
+  python3 "$ROOT/validation/verify-adapter-shutdown.py" "$ADAPTER_JAR"
 fi
 
 [[ "$ACTIVE_PROCESSORS" =~ ^[1-9][0-9]?$ ]] || { echo "Invalid PNX_TERRA_ACTIVE_PROCESSORS" >&2; exit 2; }
@@ -1120,11 +1121,38 @@ if [[ -z "$structure_placement_count" ]]; then
   structure_placement_count="$(grep -Fc '[PNX-Terra] Structure placement committed ' "$OUTPUT_DIR/server.log" || true)"
 fi
 
+# For the operator's exact pack, log lines alone are not positivity evidence. The child
+# is stopped. The Java verifier inspects a read-only WAL and a separate temporary LevelDB
+# copy; never open the original DB with iq80. A nonzero/absent result aborts acceptance.
+offline_target_storage_verified=false
+if [[ "$EXACT_R16" == true ]]; then
+  phase independent_stopped_storage_verification
+  mapfile -t world_keys < <(sed -n 's/.*Placement journal recovered world=\([^ ]*\) walBytes=.*/\1/p' "$OUTPUT_DIR/server.log" | sort -u)
+  mapfile -t reaches < <(sed -n 's/.*ConfigPack ready: id=overworld generationStages=[0-9][0-9]* dependencyReach=\([0-9][0-9]*\).*/\1/p' "$OUTPUT_DIR/server.log" | sort -u)
+  mapfile -t centers < <(sed -nE 's/.*Runtime smoke requesting target neighborhood center=\((-?[0-9]+), (-?[0-9]+)\).*/\1 \2/p' "$OUTPUT_DIR/server.log" | sort -u)
+  wals=("$WORK"/plugins/PNX-Terra/journal/*.wal)
+  [[ ${#world_keys[@]} == 1 && ${#reaches[@]} == 1 && ${#centers[@]} == 1 && ${#wals[@]} == 1 && -s "${wals[0]}" ]] || {
+    echo 'Missing/ambiguous stopped WAL, target center, world key or dependency reach' >&2; exit 1;
+  }
+  read -r target_x target_z <<<"${centers[0]}"
+  offline_dir="$OUTPUT_DIR/offline-verify"; mkdir -p "$offline_dir"
+  javac -proc:none -J-XX:ActiveProcessorCount=1 -d "$offline_dir" -cp "$SERVER_JAR:$ADAPTER_JAR" "$ROOT/validation/VerifySmokePersistence.java"
+  java -Xmx1800m -XX:ActiveProcessorCount=1 "-Djava.io.tmpdir=$offline_dir" -Dpnx.verify.legacyWithoutProjection=false \
+    -cp "$offline_dir:$SERVER_JAR:$ADAPTER_JAR" org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence \
+    "${wals[0]}" "${world_keys[0]}" "$target_x" "$target_z" "${reaches[0]}" "$WORK/worlds/world/db" > "$OUTPUT_DIR/offline-persistence.txt"
+  grep -Fxq 'PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements' "$OUTPUT_DIR/offline-persistence.txt" || {
+    echo "Missing proof of offline target storage" >&2; exit 1;
+  }
+  offline_target_storage_verified=true
+fi
+
 runtime_verdict=PASS
 runtime_scope="isolated-functional-smoke"
 # A local functional test may use this explicit test-only admission mode.
 # Neither a heap-only run nor simply having cgroups authenticates a Nexuz deployment.
 case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
+  *-Dpnxterra.testOnly.exactR16WriteReach=true*)
+    runtime_scope="test-only-exact-write-envelope-diagnostic"; runtime_verdict=FUNCTIONAL_ONLY_PASS ;;
   *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true*)
     runtime_scope="heap-only-functional-diagnostic"; runtime_verdict=FUNCTIONAL_ONLY_PASS ;;
 esac
@@ -1162,9 +1190,11 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "feature_stage_execution_observed": true,
   "generation_diagnostic_count": $generation_diagnostic_count,
   "generation_diagnostics_logged": $([[ "$generation_diagnostic_count" -gt 0 ]] && echo true || echo false),
+  "placement_count_scope": "All committed non-empty placement transactions, including ores and flora; not distinct architectural structures",
   "committed_structure_placement_count": $structure_placement_count,
   "structure_placement_log_observed": $([[ "$structure_placement_count" -gt 0 ]] && echo true || echo false),
   "cross_chunk_targets_durably_persisted": $persisted_targets,
+  "offline_wal_leveldb_checked": $offline_target_storage_verified,
   "script_files_present_in_pack": $structure_count,
   "script_load_errors_observed": false,
   "script_execution_scope": "runtime log contains no observed TerraScript load errors; successful parsing and execution of every script are not independently instrumented",

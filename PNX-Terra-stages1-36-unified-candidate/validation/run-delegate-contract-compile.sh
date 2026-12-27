@@ -27,6 +27,7 @@ cat > "$STUB/com/dfsek/terra/api/world/ServerWorld.java" <<'JAVA'
 package com.dfsek.terra.api.world;
 import com.dfsek.terra.api.block.state.BlockState;
 public interface ServerWorld {
+  default int getMinHeight(){return -64;} default int getMaxHeight(){return 319;}
   default void setBlockState(int x,int y,int z,BlockState state,boolean physics) { throw new UnsupportedOperationException(); }
   default BlockState getBlockState(int x,int y,int z) { throw new UnsupportedOperationException(); }
 }
@@ -69,7 +70,7 @@ public interface BlockState{
 }
 JAVA
 cat > "$STUB/org/powernukkitx/block/BlockAir.java" <<'JAVA'
-package org.powernukkitx.block; public final class BlockAir{public static final BlockState STATE=null;}
+package org.powernukkitx.block; public final class BlockAir{public static BlockState STATE;}
 JAVA
 cat > "$STUB/org/powernukkitx/registry/Registries.java" <<'JAVA'
 package org.powernukkitx.registry; import java.util.*; import org.powernukkitx.block.BlockProperties; public final class Registries{public static final Registry BLOCK=new Registry();public static final class Registry{private final Map<String,BlockProperties> map=new HashMap<>();public BlockProperties getBlockProperties(String id){return map.get(id);}public void register(String id,BlockProperties p){map.put(id,p);}}}
@@ -317,20 +318,38 @@ final class PNXDelegateContractTest {
     if(changed.has(incompatible))throw new AssertionError("incompatible value schema was accepted");
     Chunk chunk=new Chunk(); chunk.state=new State("y",axis);
     final class RecordingWorld implements ServerWorld {
-      int writes; int reads; boolean physics;
+      int writes; int reads; boolean physics; int wx,wy,wz;
       com.dfsek.terra.api.block.state.BlockState written;
       com.dfsek.terra.api.block.state.BlockState read=new PNXBlockStateDelegate(chunk.state);
-      public void setBlockState(int x,int y,int z,com.dfsek.terra.api.block.state.BlockState s,boolean p){writes++;written=s;physics=p;}
-      public com.dfsek.terra.api.block.state.BlockState getBlockState(int x,int y,int z){reads++;return read;}
+      public void setBlockState(int x,int y,int z,com.dfsek.terra.api.block.state.BlockState s,boolean p){writes++;written=s;physics=p;wx=x;wy=y;wz=z;}
+      public com.dfsek.terra.api.block.state.BlockState getBlockState(int x,int y,int z){reads++;wx=x;wy=y;wz=z;return read;}
     }
+    BlockAir.STATE=new State("minecraft:air","y",axis);
     RecordingWorld world=new RecordingWorld();
     PNXChunkDelegate delegate=new PNXChunkDelegate(world,chunk);
     if(delegate.getX()!=12||delegate.getZ()!=-4)throw new AssertionError("chunk coordinates are not delegated");
     delegate.setBlock(1,70,2,state,true);
     if(world.writes!=1||!world.physics||world.written!=state)throw new AssertionError("chunk write bypassed world transaction API");
+    if(world.wx!=193||world.wy!=70||world.wz!=-62)throw new AssertionError("local-to-world lost: "+world.wx+","+world.wy+","+world.wz);
     delegate.setBlock(1,70,2,state);
     if(world.writes!=2||world.physics)throw new AssertionError("default chunk write physics flag was not preserved");
     if(delegate.getBlock(1,70,2)!=world.read||world.reads!=1)throw new AssertionError("chunk read bypassed staged world view");
+    if(world.wx!=193||world.wy!=70||world.wz!=-62)throw new AssertionError("staged read not translated");
+    delegate.setBlock(0,-64,15,state,true);
+    if(world.wx!=192||world.wy!=-64||world.wz!=-49)throw new AssertionError("negative Y/lower corner");
+    delegate.setBlock(15,319,0,state);
+    if(world.wx!=207||world.wy!=319||world.wz!=-64)throw new AssertionError("physical top/upper corner");
+    int nw=world.writes,nr=world.reads;
+    for(int[] p:new int[][]{{-1,70,0},{16,70,0},{0,70,-1},{0,70,16},{0,-65,0},{0,320,0}}){
+      delegate.setBlock(p[0],p[1],p[2],state,true);
+      if(!delegate.getBlock(p[0],p[1],p[2]).isAir())throw new AssertionError("invalid chunk read is not air");
+    }
+    for(int cx:new int[]{Integer.MIN_VALUE,Integer.MAX_VALUE}){
+      chunk.x=cx;delegate.setBlock(0,70,0,state);
+      if(!delegate.getBlock(0,70,0).isAir())throw new AssertionError("overflowed world coordinates");
+    }
+    if(nw!=world.writes||nr!=world.reads)throw new AssertionError("invalid request reached the world");
+    chunk.x=12;
     org.powernukkitx.blockentity.BlockEntity rawEntity=new org.powernukkitx.blockentity.BlockEntity(); rawEntity.block=new org.powernukkitx.block.Block(chunk.state);
     PNXBlockEntityDelegate be=new PNXBlockEntityDelegate(rawEntity);
     if(be.getX()!=4||be.getY()!=70||be.getZ()!=9||be.getBlockState()==null)throw new AssertionError("block entity read adapter failed");

@@ -145,6 +145,10 @@ public final class PinnedPackReach {
         int general = OrigenBoundsCatalog.maxHorizontalReach();
         if (snapshot == null) return general;
         final boolean legacy = INPUTS.equals(snapshot.content);
+        // A certified physical write radius does not stabilize cross-anchor terrain reads.
+        // On this exact pack the same seed produced different physical writes in 75/221
+        // common anchors. Keep production on its conservative contract; testing only.
+        if (!legacy && !Boolean.getBoolean("pnxterra.testOnly.exactR16WriteReach")) return general;
         final String expectedSource = legacy ? LEGACY_SOURCE : "archive-sha256:" + V2_INPUTS;
         if (!expectedSource.equals(OrigenBoundsCatalog.PACK_SOURCE)
                 || !(legacy ? LEGACY_ROWS : V2_ROWS).equals(CatalogIdentity.ROWS)) return general;

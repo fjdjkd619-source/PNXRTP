@@ -78,9 +78,12 @@ public final class PinnedPackReachTest {
             boolean v2 = Files.readAllLines(root.resolve("pack.yml")).contains("id: overworld");
             boolean exactCatalog = OrigenBoundsCatalog.PACK_SOURCE.startsWith("archive-sha256:");
             int expected = Boolean.getBoolean("testMutatedRows") || v2 != exactCatalog ? 256 : v2 ? 80 : 64;
-            System.out.printf("fixture=%s catalog=%s expected=%d actual=%d%n", v2?"exact":"legacy",
+            System.out.printf("fixture=%s catalog=%s cappedDiagnostic=%d production=%d%n", v2?"exact":"legacy",
                     exactCatalog?"exact":"legacy", expected, PinnedPackReach.forPack(stamp));
-            require(PinnedPackReach.forPack(stamp) == expected);
+            require(PinnedPackReach.forPack(stamp) == (v2 ? 256 : expected));
+            System.setProperty("pnxterra.testOnly.exactR16WriteReach", "true");
+            try { require(PinnedPackReach.forPack(stamp) == expected); }
+            finally { System.clearProperty("pnxterra.testOnly.exactR16WriteReach"); }
             require(PinnedPackReach.capture(dir).orElseThrow().equals(stamp));
             var sampler = root.resolve("math/samplers/simplex.yml");
             var original = Files.readAllBytes(sampler);

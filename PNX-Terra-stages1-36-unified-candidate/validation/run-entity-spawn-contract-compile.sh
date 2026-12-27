@@ -15,7 +15,7 @@ public final class CompoundTag { private String uuid; private double x,y,z; priv
 JAVA
 cat > "$STUB/org/powernukkitx/level/DimensionData.java" <<'JAVA'
 package org.powernukkitx.level;
-public final class DimensionData { public int getMinHeight(){return -64;} public int getMaxHeight(){return 320;} }
+public final class DimensionData { public int getMinHeight(){return -64;} public int getMaxHeight(){return 319;} }
 JAVA
 cat > "$STUB/org/powernukkitx/level/format/LevelProvider.java" <<'JAVA'
 package org.powernukkitx.level.format;
@@ -43,7 +43,7 @@ public final class Entity {
  private Entity(IChunk c,String t,CompoundTag n,double x,double y,double z,float yaw,float pitch){chunk=c;type=t;uuid=UUID.fromString(n.uuid());this.x=x;this.y=y;this.z=z;this.yaw=yaw;this.pitch=pitch;}
  public static CompoundTag getDefaultNBT(Vector3 p,Vector3 motion,float yaw,float pitch){return new CompoundTag().pos(p.x(),p.y(),p.z(),yaw,pitch);}
  public static Entity createEntityForGeneration(String type,IChunk chunk,CompoundTag nbt){Entity e=new Entity(chunk,type,nbt,nbt.x(),nbt.y(),nbt.z(),nbt.yaw(),nbt.pitch());if(cancelNext){cancelNext=false;e.closed=true;e.pending=false;}return e;}
- public boolean registerForGenerationSave(){if(closed||!pending||registered)return false;registered=true;((TestChunk)chunk).add(this);return true;}
+ public boolean registerForGenerationSave(){if(closed||!pending)return false;if(registered)return true;registered=true;((TestChunk)chunk).add(this);return true;}
  public boolean activateAfterGenerationCommit(){if(closed)return false;if(active)return true;if(!pending||!registered)return false;active=true;spawnToAll();pending=false;return true;}
  public UUID getUniqueId(){return uuid;} public String getIdentifier(){return type;} public double getX(){return x;} public double getY(){return y;} public double getZ(){return z;} public float getYaw(){return yaw;} public float getPitch(){return pitch;} public boolean isClosed(){return closed;} public boolean isGenerationActivationPending(){return pending;} public boolean isGenerationRegisteredForSave(){return registered;} public void spawnToAll(){if(!closed&&active)spawned++;} public void closeForGenerationRollback(){if(!closed){closed=true;if(registered)((TestChunk)chunk).remove(this);}}
 }
@@ -73,6 +73,12 @@ public final class EntitySpawnContractTest {
   rejected=false;try{PnxEntitySpawnIntentApplier.apply(c,List.of(new EntitySpawnIntent(id,"minecraft:cow",-1.5,64,33.5,90,0,new byte[0])));}catch(java.io.IOException expected){rejected=true;}check(rejected&&c.getEntities().size()==1,"UUID collision with a different entity type rejected");
   Entity.cancelNext=true;rejected=false;try{PnxEntitySpawnIntentApplier.apply(c,List.of(new EntitySpawnIntent(UUID.randomUUID(),"minecraft:horse",-1.5,64,33.5,0,0,new byte[0])));}catch(java.io.IOException expected){rejected=true;}check(rejected&&c.getEntities().size()==1,"cancelled entity spawn fails closed without leaking a registry entry");
   UUID rollbackOnBatchFailure=UUID.randomUUID();rejected=false;try{PnxEntitySpawnIntentApplier.apply(c,List.of(new EntitySpawnIntent(rollbackOnBatchFailure,"minecraft:pig",-1.5,64,33.5,0,0,new byte[0]),new EntitySpawnIntent(UUID.randomUUID(),"minecraft:pig",-1.5,64,33.5,0,0,new byte[]{9})));}catch(java.io.IOException expected){rejected=true;}check(rejected&&c.getEntities().size()==1,"later invalid intent rolls back earlier creations in the same batch");
+  var fresh=new TestChunk();var top=new EntitySpawnIntent(UUID.randomUUID(),"minecraft:sheep",-1.5,319,33.5,0,0,new byte[0]);
+  var first=PnxEntitySpawnIntentApplier.apply(fresh,List.of(top));PnxEntitySpawnIntentApplier.prepareForDurableSave(first);
+  var retry=PnxEntitySpawnIntentApplier.apply(fresh,List.of(top));check(retry.created().isEmpty()&&retry.all().size()==1,"retry uses prior staged UUID, no duplicate");
+  PnxEntitySpawnIntentApplier.prepareForDurableSave(retry);PnxEntitySpawnIntentApplier.confirm(retry);
+  check(fresh.getEntities().size()==1&&first.created().get(0).spawned==1,"retry activates already staged entity on inclusive upper boundary");
+  rejected=false;try{PnxEntitySpawnIntentApplier.apply(fresh,List.of(new EntitySpawnIntent(UUID.randomUUID(),"minecraft:sheep",-1.5,320,33.5,0,0,new byte[0])));}catch(java.io.IOException expected){rejected=true;}check(rejected,"reject Y above PNX inclusive top");
   System.out.println("PnxEntitySpawnIntentApplierContractTest: PASS");
  }
  private static void check(boolean ok,String message){if(!ok)throw new AssertionError(message);}

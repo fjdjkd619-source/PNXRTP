@@ -2,7 +2,7 @@ name: Standalone Core + Terra integration build
 
 on:
   push:
-    branches: [codespace-special-engine-x9p9577r6jpf9vwr]
+    branches: [codespace-special-engine-x9p9577r6jpf9vwr, r16/integration-recovery-20261227]
     paths-ignore:
       - PROJECT_EXECUTION_LEDGER.md
   pull_request:
@@ -21,12 +21,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: terra-standalone-integration-build
+  group: terra-standalone-integration-build-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   integration-build:
-    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/codespace-special-engine-x9p9577r6jpf9vwr'
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/codespace-special-engine-x9p9577r6jpf9vwr' || github.ref == 'refs/heads/r16/integration-recovery-20261227'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
