@@ -22,7 +22,7 @@ import org.powernukkitx.blockentity.BlockEntityBed;
 /** Never install on a live world. Two process loopback/flat, one selected audited root.
  * This is not a full demand closure, player login, or multi-root pair collision proof. */
 public final class NativeBedOwnershipFixture extends PluginBase{
- static final String WORLD="bounded-bandit-native-flat-fixture",ID="fantasy_bandit_den", PACK="archive-sha256:13300b3109d1e15ed8ba33c117bce113d0034705284800c1048175303e24cb0b";
+ static final String WORLD="bounded-bandit-native-flat-fixture",ID="fantasy_bandit_den", PRIOR="13300b3109d1e15ed8ba33c117bce113d0034705284800c1048175303e24cb0b", COAST="6c622a74684d409c5c74ab5bc905cc6f7ed1487fcc46d4e8641d90532b26c3b1";
  static final int X=15,Y=96,Z=-16;
  static void check(boolean b,String m){if(!b)throw new AssertionError(m);}
  static void scope(boolean b,String m){check(b,"scope "+m);}
@@ -34,7 +34,8 @@ public final class NativeBedOwnershipFixture extends PluginBase{
    check(getServer().getIp().equals("127.0.0.1")&&getServer().hasWhitelist()&&getServer().getOnlinePlayers().isEmpty(),"not loopback-only");
    boolean write=switch(Files.readString(d.resolve(".r16-private-bed-phase")).trim()){case "write"->true;case "verify"->false;default->throw new AssertionError("phase");};
    Level l=getServer().getDefaultLevel();check(l!=null&&l.getSeed()==20261227&&l.getGenerator().getClass().getName().toLowerCase(Locale.ROOT).contains("flat"),"non-fixture world");
-   check(PACK.equals(OrigenBoundsCatalog.class.getField("PACK_SOURCE").get(null)),"wrong candidate catalog");
+   String tree=Files.readString(d.resolve(".r16-private-bed-pack")).trim();
+   check(Set.of(PRIOR,COAST).contains(tree)&&("archive-sha256:"+tree).equals(OrigenBoundsCatalog.class.getField("PACK_SOURCE").get(null)),"wrong candidate catalog");
    var fs=new ArrayList<CompletableFuture<IChunk>>();for(int x=-1;x<=1;x++)for(int z=-2;z<=-1;z++)fs.add(l.requestChunkGenerationToState(x,z,ChunkGenerationState.COMPLETE));
    fs.add(l.requestChunkGenerationToState(4,-2,ChunkGenerationState.COMPLETE));
    CompletableFuture.allOf(fs.toArray(CompletableFuture<?>[]::new)).whenComplete((ok,err)->getServer().getScheduler().scheduleTask(this,()->{
