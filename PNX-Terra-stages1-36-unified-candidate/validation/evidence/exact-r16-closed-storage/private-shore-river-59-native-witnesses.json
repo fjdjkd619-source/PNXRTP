@@ -1,0 +1,495 @@
+{
+  "scope": "Actual default final Terra biome provider in three forked JVMs: new natural search, baseline at those same coordinates, fresh second evaluation of new input. A coordinate witness is not a full naturally placed terrain block, rarity estimate, distinct art direction or client proof.",
+  "inputs": {
+    "shore": {
+      "input": "c84ffd1964fc87aed9a842065dcbfafd1878b686df0572283e289dfc502cf95a",
+      "result": "9451b4fd41b25a8d5014c72f49a609e5cd9ee9fa4ab2620d00e8b919ebbe8b51",
+      "changed": {
+        "biome-distribution/stages/add_large_spot_coast.yml": "b5842c4e49a02af4193c58ce18cd3ff68a2674be3374a41cf62e6450c3c0744e"
+      },
+      "forestBorderStages": 4,
+      "forestOceanPlaceholderKeysPerStage": 16,
+      "preservedSamplerWeights": true,
+      "typoIndependentlySelected": false,
+      "badlandsOnlyProtectedFromLaterGenericPass": false,
+      "scope": "New worlds only. Requires native final provider tests; no previous reach certificate or existing-world compatibility."
+    },
+    "river": {
+      "input": "c84ffd1964fc87aed9a842065dcbfafd1878b686df0572283e289dfc502cf95a",
+      "result": "5948055f7bd9f3feb34942feadd2c3a04a90be42eba4d7f86c99e002adc1638c",
+      "changed": {
+        "biome-distribution/stages/add_rivers.yml": "8abcf65d272f5bd65cbcbb600436f7992d42ed0d2bc79e1965d3432b464e8d25"
+      },
+      "forestBorderStages": 0,
+      "forestOceanPlaceholderKeysPerStage": 0,
+      "preservedSamplerWeights": true,
+      "typoIndependentlySelected": false,
+      "badlandsOnlyProtectedFromLaterGenericPass": true,
+      "scope": "New worlds only. Requires native final provider tests; no previous reach certificate or existing-world compatibility."
+    },
+    "typo": {
+      "input": "c84ffd1964fc87aed9a842065dcbfafd1878b686df0572283e289dfc502cf95a",
+      "result": "39a1e05d9b2a0aee4efe5ae618c40115a7e241d31f3667ceb73d89fac73a92ca",
+      "changed": {
+        "biome-distribution/stages/add_large_spot_coast.yml": "853ab6202ada366faa0b49980293768ace97fb14ef8fa9303908f3a4c2a15c00"
+      },
+      "forestBorderStages": 0,
+      "forestOceanPlaceholderKeysPerStage": 0,
+      "preservedSamplerWeights": true,
+      "typoIndependentlySelected": true,
+      "badlandsOnlyProtectedFromLaterGenericPass": false,
+      "scope": "New worlds only. Requires native final provider tests; no previous reach certificate or existing-world compatibility."
+    },
+    "combined": {
+      "input": "c84ffd1964fc87aed9a842065dcbfafd1878b686df0572283e289dfc502cf95a",
+      "result": "2ca016ec27c7dec9d082c58eaa12bd9b94f01e4d87b771041cf03d3122bee817",
+      "changed": {
+        "biome-distribution/stages/add_large_spot_coast.yml": "9e4e90ef57943cbb8a5615753853579f579ce956e5491755cfd90eb55d163aa2",
+        "biome-distribution/stages/add_rivers.yml": "8abcf65d272f5bd65cbcbb600436f7992d42ed0d2bc79e1965d3432b464e8d25"
+      },
+      "forestBorderStages": 4,
+      "forestOceanPlaceholderKeysPerStage": 16,
+      "preservedSamplerWeights": true,
+      "typoIndependentlySelected": true,
+      "badlandsOnlyProtectedFromLaterGenericPass": true,
+      "scope": "New worlds only. Requires native final provider tests; no previous reach certificate or existing-world compatibility."
+    }
+  },
+  "realScan": {
+    "anchors": 294,
+    "nearbyQueries": 8610,
+    "savedDistinctCoordinates": 323,
+    "repeatIdentical": true,
+    "unchangedInOldAndNew": 289
+  },
+  "fullFinalProviderTSVSHA256": {
+    "anchor-input.tsv": "aeb797af1ffd9988804eaa8f9f5ac17dae180da0fdd22deb042722d36cbe6a58",
+    "prior.tsv": "d5c739dc9170b198862cb6071128f4bbe2dd4e3484a67b3f9a4776dfbffcd148",
+    "repeat.tsv": "73402f96a40892d110e6a9245f75336c3818779ed461ceb0503398e0369f6f3c",
+    "discovered.tsv": "73402f96a40892d110e6a9245f75336c3818779ed461ceb0503398e0369f6f3c"
+  },
+  "oldTargetCountOnSamePanel": 57,
+  "newTargetCount": 59,
+  "newSplit": {
+    "ordinary": 30,
+    "rare": 29
+  },
+  "stillUnobserved": [
+    "TIDAL_GROTTO_CLIFFS"
+  ],
+  "actualTransitions": [
+    {
+      "old": "KELP_FOREST",
+      "new": "PALE_GARDEN_COAST",
+      "count": 5
+    },
+    {
+      "old": "KELP_FOREST_GRAVEL",
+      "new": "POLAR_PALE_GARDEN_COAST",
+      "count": 3
+    },
+    {
+      "old": "RED_DESERT_RIVER",
+      "new": "BADLANDS_RIVER",
+      "count": 6
+    },
+    {
+      "old": "SEAGRASS_MEADOW",
+      "new": "ORANGE_ARID_PALE_GARDEN_COAST",
+      "count": 3
+    },
+    {
+      "old": "SEAGRASS_MEADOW",
+      "new": "RED_ARID_PALE_GARDEN_COAST",
+      "count": 1
+    },
+    {
+      "old": "SHALLOW_CORAL_OCEAN",
+      "new": "ARID_PALE_GARDEN_COAST",
+      "count": 4
+    },
+    {
+      "old": "SHALLOW_CORAL_OCEAN",
+      "new": "ORANGE_ARID_PALE_GARDEN_COAST",
+      "count": 5
+    },
+    {
+      "old": "SHALLOW_CORAL_OCEAN",
+      "new": "PALE_GARDEN_COAST",
+      "count": 2
+    },
+    {
+      "old": "SHALLOW_CORAL_OCEAN",
+      "new": "RED_ARID_PALE_GARDEN_COAST",
+      "count": 2
+    },
+    {
+      "old": "TROPICAL_OCEAN",
+      "new": "ARID_PALE_GARDEN_COAST",
+      "count": 3
+    }
+  ],
+  "oneNaturalWitnessPerTarget": {
+    "ANCIENT_HIGHLANDS": {
+      "seed": -1,
+      "x": 1047,
+      "y": -48,
+      "z": -11370
+    },
+    "ANCIENT_HIGHLANDS_MEDITERRANEAN": {
+      "seed": 9223372036854775807,
+      "x": 9750,
+      "y": 96,
+      "z": -1771
+    },
+    "ARCHIPELAGO": {
+      "seed": -9223372036854775808,
+      "x": -16214,
+      "y": 96,
+      "z": 3545
+    },
+    "ARID_PALE_GARDEN": {
+      "seed": -15371,
+      "x": -4668,
+      "y": -48,
+      "z": -602
+    },
+    "ARID_PALE_GARDEN_COAST": {
+      "seed": -15371,
+      "x": -4572,
+      "y": 96,
+      "z": -410
+    },
+    "ARID_PALE_GARDEN_RIVER": {
+      "seed": 1,
+      "x": 393,
+      "y": -48,
+      "z": -8004
+    },
+    "ARID_SPIKES": {
+      "seed": 1,
+      "x": -12277,
+      "y": -48,
+      "z": 1533
+    },
+    "ASPEN_FOREST": {
+      "seed": 0,
+      "x": -1996,
+      "y": -48,
+      "z": 8937
+    },
+    "AZALEA_FOREST": {
+      "seed": 0,
+      "x": -15438,
+      "y": -48,
+      "z": 8134
+    },
+    "AZURE_MIST_FEN": {
+      "seed": 0,
+      "x": -14700,
+      "y": -48,
+      "z": 5130
+    },
+    "BADLANDS": {
+      "seed": -8589934592,
+      "x": -9561,
+      "y": -48,
+      "z": -3819
+    },
+    "BADLANDS_BUTTES": {
+      "seed": -8589934592,
+      "x": -5007,
+      "y": -48,
+      "z": -1795
+    },
+    "BADLANDS_RIVER": {
+      "seed": -8589934592,
+      "x": -12409,
+      "y": -48,
+      "z": 7571
+    },
+    "BAMBOO_JUNGLE": {
+      "seed": 0,
+      "x": -16085,
+      "y": -48,
+      "z": 4733
+    },
+    "BASALT_SMOKER_FIELD": {
+      "seed": -1,
+      "x": 8765,
+      "y": -48,
+      "z": -13119
+    },
+    "BEACH": {
+      "seed": 0,
+      "x": -8403,
+      "y": -48,
+      "z": -16244
+    },
+    "BIRCH_FOREST": {
+      "seed": 0,
+      "x": -16065,
+      "y": -48,
+      "z": -13559
+    },
+    "BLACK_SAND_BEACH": {
+      "seed": -1,
+      "x": -14483,
+      "y": -48,
+      "z": 15492
+    },
+    "BOREAL_SHRUBLAND": {
+      "seed": 1,
+      "x": 342,
+      "y": -48,
+      "z": 8808
+    },
+    "BROADLEAF_FOREST": {
+      "seed": 0,
+      "x": -16368,
+      "y": -48,
+      "z": -11951
+    },
+    "CHAPARRAL": {
+      "seed": 0,
+      "x": -10293,
+      "y": -48,
+      "z": -2014
+    },
+    "CLOUD_FOREST": {
+      "seed": 0,
+      "x": -13776,
+      "y": 64,
+      "z": -13999
+    },
+    "COLD_RIVER": {
+      "seed": 0,
+      "x": -14991,
+      "y": -48,
+      "z": 6626
+    },
+    "COLD_STEPPE": {
+      "seed": 0,
+      "x": -16248,
+      "y": -48,
+      "z": 6728
+    },
+    "CRYSTAL_HIGHLANDS": {
+      "seed": -15371,
+      "x": 5567,
+      "y": -48,
+      "z": -7741
+    },
+    "CRYSTAL_HIGHLANDS_MEDITERRANEAN": {
+      "seed": 1,
+      "x": 638,
+      "y": -48,
+      "z": 569
+    },
+    "DARK_FOREST": {
+      "seed": 0,
+      "x": -12277,
+      "y": -48,
+      "z": 1533
+    },
+    "DENSELY_WOODED_HIGHLANDS": {
+      "seed": 1,
+      "x": -11491,
+      "y": 32,
+      "z": 12463
+    },
+    "DESERT": {
+      "seed": 0,
+      "x": -12563,
+      "y": -48,
+      "z": 8618
+    },
+    "DESERT_PILLARS": {
+      "seed": 1,
+      "x": -10783,
+      "y": -48,
+      "z": -5447
+    },
+    "DESERT_RIVER": {
+      "seed": 0,
+      "x": -8824,
+      "y": -48,
+      "z": 12687
+    },
+    "DESERT_SPIKES": {
+      "seed": 0,
+      "x": -9505,
+      "y": -48,
+      "z": -3138
+    },
+    "DESERT_SPIKES_GOLD": {
+      "seed": 0,
+      "x": -15966,
+      "y": -48,
+      "z": 1242
+    },
+    "DESERT_TERRACES": {
+      "seed": 0,
+      "x": -11068,
+      "y": -48,
+      "z": -13206
+    },
+    "DIKSAM_PLATEAU": {
+      "seed": 777,
+      "x": 7458,
+      "y": 32,
+      "z": 10140
+    },
+    "DRYBRUSH": {
+      "seed": 0,
+      "x": -15950,
+      "y": -48,
+      "z": -617
+    },
+    "EMBERGLASS_VENTS": {
+      "seed": 1,
+      "x": 4930,
+      "y": -48,
+      "z": -5181
+    },
+    "ENCHANTED_GROVE": {
+      "seed": 0,
+      "x": -11705,
+      "y": -48,
+      "z": -290
+    },
+    "ENCHANTED_GROVE_SUBTROPICAL": {
+      "seed": 0,
+      "x": -2308,
+      "y": -48,
+      "z": 4199
+    },
+    "FANTASY_CANYONLANDS": {
+      "seed": -15371,
+      "x": -9300,
+      "y": -48,
+      "z": -1696
+    },
+    "FANTASY_CRYSTAL_CAVES": {
+      "seed": 0,
+      "x": -16368,
+      "y": 0,
+      "z": -11951
+    },
+    "FANTASY_DEEPSLATE_ABYSS": {
+      "seed": 0,
+      "x": -15500,
+      "y": 0,
+      "z": -13852
+    },
+    "FANTASY_MOSS_GROTTO": {
+      "seed": 0,
+      "x": -16328,
+      "y": 0,
+      "z": -5134
+    },
+    "FANTASY_WHISPERING_PLAINS": {
+      "seed": 0,
+      "x": -16209,
+      "y": -48,
+      "z": -2478
+    },
+    "FANTASY_WHISPERING_VALLEYS": {
+      "seed": -1,
+      "x": -862,
+      "y": -48,
+      "z": -5536
+    },
+    "FROSTFIRE_CALDERA": {
+      "seed": 0,
+      "x": 12283,
+      "y": -48,
+      "z": 9157
+    },
+    "GLASSWIND_BADLANDS": {
+      "seed": 0,
+      "x": -10512,
+      "y": -48,
+      "z": 6477
+    },
+    "GLOAMFATHOM_TRENCH": {
+      "seed": 0,
+      "x": -2545,
+      "y": -48,
+      "z": -5640
+    },
+    "GOLDEN_ASPEN_SANCTUM": {
+      "seed": -1,
+      "x": 1358,
+      "y": -48,
+      "z": -9678
+    },
+    "LUMEN_MYCOGLEN": {
+      "seed": 0,
+      "x": -15931,
+      "y": 32,
+      "z": -15378
+    },
+    "MESQUITE_RIFTS": {
+      "seed": 1,
+      "x": 4,
+      "y": -48,
+      "z": -15059
+    },
+    "MOONLIT_CYPRESS_MARSH": {
+      "seed": -1,
+      "x": -3617,
+      "y": -48,
+      "z": 12789
+    },
+    "OBSIDIAN_CROWN_RANGE": {
+      "seed": 20261227,
+      "x": -11379,
+      "y": -48,
+      "z": 9045
+    },
+    "ROOTWOUND_HOLLOW": {
+      "seed": 0,
+      "x": -16306,
+      "y": 0,
+      "z": 5137
+    },
+    "SAPPHIRE_TIDAL_REACH": {
+      "seed": 0,
+      "x": -13207,
+      "y": -48,
+      "z": 6128
+    },
+    "SKYFALL_MEADOW": {
+      "seed": 314159265,
+      "x": 3380,
+      "y": -48,
+      "z": 12153
+    },
+    "SUNKEN_KELP_CATHEDRAL": {
+      "seed": 0,
+      "x": -14268,
+      "y": -48,
+      "z": 12459
+    },
+    "THUNDERROOT_WOODLAND": {
+      "seed": 0,
+      "x": -6570,
+      "y": -48,
+      "z": 3468
+    },
+    "WRAITHBONE_STEPPE": {
+      "seed": -1,
+      "x": 4494,
+      "y": -48,
+      "z": 1639
+    }
+  },
+  "requirementsNotGranted": [
+    "world-scale prevalence",
+    "biome terrain/material/ecosystem quality",
+    "other output caused by the spelling correction in isolation",
+    "old-world compatibility",
+    "normal Bedrock gameplay"
+  ]
+}
