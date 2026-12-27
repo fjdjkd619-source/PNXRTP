@@ -188,6 +188,75 @@ public final class Stage17DependencySchedulerTest {
             scheduler.close();
         }
 
+        // A requester may dispatch and durably finish an anchor before its own retry
+        // call returns. Its callback already released the lease; do not resurrect it.
+        try (var journal = new PlacementJournal(journalRoot.resolve("synchronous-retry.wal"))) {
+            var owner = new java.util.concurrent.atomic.AtomicReference<CrossChunkDependencyScheduler>();
+            var calls = new AtomicInteger();
+            var checks = new AtomicInteger();
+            var requester = new CrossChunkDependencyScheduler.AnchorRequester() {
+                public boolean request(ChunkPos anchor) {
+                    if (calls.incrementAndGet() == 1) return false;
+                    try { owner.get().openAnchor(anchor).finishPopulation(); }
+                    catch (java.io.IOException failed) { throw new java.io.UncheckedIOException(failed); }
+                    return true;
+                }
+                public boolean canObserveInFlight() { return true; }
+                public boolean isInFlight(ChunkPos anchor) { checks.incrementAndGet(); return false; }
+            };
+            try (var scheduler = new CrossChunkDependencyScheduler("world", journal, requester)) {
+                owner.set(scheduler);
+                scheduler.registerTarget(new ChunkPos(0,0), 0, 0).get(4, TimeUnit.SECONDS);
+            }
+            check(calls.get() == 2, "one rejection followed by one synchronous durable completion");
+            check(checks.get() == 0, "completed retry resurrected an outstanding source lease");
+        }
+
+        // A failed session can hand the same coordinate to a newer in-flight submit
+        // before the previous requester returns false. Exercise that exact ordering.
+        try (var journal = new PlacementJournal(journalRoot.resolve("concurrent-retry.wal"))) {
+            var owner = new java.util.concurrent.atomic.AtomicReference<CrossChunkDependencyScheduler>();
+            var calls = new AtomicInteger();
+            var firstEntered = new CountDownLatch(1);
+            var secondEntered = new CountDownLatch(1);
+            var releaseFirst = new CountDownLatch(1);
+            var releaseSecond = new CountDownLatch(1);
+            try (var scheduler = new CrossChunkDependencyScheduler("world", journal, anchor -> {
+                int call = calls.incrementAndGet();
+                if (call == 1) {
+                    var abandoned = owner.get().openAnchor(anchor);
+                    abandoned.close();
+                    firstEntered.countDown();
+                    awaitLatch(releaseFirst);
+                    return false;
+                }
+                if (call == 2) { secondEntered.countDown(); awaitLatch(releaseSecond); }
+                return true;
+            })) {
+                owner.set(scheduler);
+                var executor = Executors.newFixedThreadPool(2);
+                var target = new ChunkPos(-3, 5);
+                try {
+                    var older = executor.submit(() -> scheduler.registerTarget(target, 0, 0));
+                    awaitLatch(firstEntered);
+                    var newer = executor.submit(() -> scheduler.registerTarget(target, 0, 0));
+                    awaitLatch(secondEntered);
+                    releaseFirst.countDown();
+                    older.get(4, TimeUnit.SECONDS);
+                    scheduler.registerTarget(target, 0, 0);
+                    check(calls.get() == 2, "stale rejection discarded a newer submission lease");
+                    releaseSecond.countDown();
+                    var ready = newer.get(4, TimeUnit.SECONDS);
+                    scheduler.openAnchor(target).finishPopulation();
+                    ready.get(4, TimeUnit.SECONDS);
+                } finally {
+                    releaseFirst.countDown(); releaseSecond.countDown();
+                    executor.shutdownNow();
+                    check(executor.awaitTermination(4, TimeUnit.SECONDS), "request threads did not drain");
+                }
+            }
+        }
+
         Path abortWal=journalRoot.resolve("abort-world.wal");
         try(PlacementJournal journal=new PlacementJournal(abortWal)){
             CrossChunkDependencyScheduler scheduler=new CrossChunkDependencyScheduler("world",journal);
@@ -266,4 +335,12 @@ public final class Stage17DependencySchedulerTest {
         return anchors;
     }
     static void check(boolean value,String message){if(!value)throw new AssertionError(message);}
+    private static void awaitLatch(CountDownLatch latch) {
+        try {
+            check(latch.await(4, TimeUnit.SECONDS), "request handoff timed out");
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(interrupted);
+        }
+    }
 }

@@ -25,6 +25,7 @@ SMOKE_SEED=""
 SMOKE_PORT="${PNX_TERRA_SMOKE_PORT:-19132}"
 VALIDATE_CONFIG_ONLY=false
 EXACT_R16=false
+OBSERVE_AFTER_DEADLINE=0
 ACTIVE_PROCESSORS="${PNX_TERRA_ACTIVE_PROCESSORS:-2}"
 while (($#)); do
   case "$1" in
@@ -35,10 +36,15 @@ while (($#)); do
     --seed) SMOKE_SEED="${2:-}"; shift 2 ;;
     --validate-config-only) VALIDATE_CONFIG_ONLY=true; shift ;;
     --exact-r16) EXACT_R16=true; shift ;;
+    --observe-after-deadline) OBSERVE_AFTER_DEADLINE="${2:-}"; shift 2 ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
 done
 
+# Extra time is for diagnosis only. A 420-second deadline miss remains a nonzero result.
+[[ "$OBSERVE_AFTER_DEADLINE" =~ ^(0|[1-9][0-9]{0,3})$ ]] && (( OBSERVE_AFTER_DEADLINE <= 3600 )) || {
+  echo "Diagnostic observation must be 0..3600 seconds" >&2; exit 2;
+}
 [[ -n "$CONFIG_PACK" ]] || { echo "Missing required --config-pack argument" >&2; exit 2; }
 if [[ "$VALIDATE_CONFIG_ONLY" != true ]]; then
   for value in "$SERVER_JAR" "$ADAPTER_JAR" "$OUTPUT_DIR"; do
@@ -984,9 +990,12 @@ phase biome_and_generated_terrain_sampled
 # projections must be applied and the target chunk durably persisted afterwards.
 phase cross_chunk_target_persistence
 # Keep the acceptance deadline independent of the current dependency envelope.
-persist_deadline=$((SECONDS + 420))
+persist_start=$SECONDS
+persist_deadline=$((persist_start + 420))
+observation_deadline=$((persist_deadline + OBSERVE_AFTER_DEADLINE))
+missed_persistence_deadline=false
 persisted_targets=0
-while (( SECONDS < persist_deadline )); do
+while (( SECONDS < observation_deadline )); do
   # Incidental spawn chunks and repeated log lines cannot satisfy the five requested positions.
   persisted_targets="$(awk '
     /\[PNX-Terra\] Runtime smoke requesting target neighborhood center=\(/ {
@@ -999,9 +1008,15 @@ while (( SECONDS < persist_deadline )); do
       if (!haveCenter) { print 0; exit }
       print seen[cx,cz]+seen[cx-1,cz]+seen[cx+1,cz]+seen[cx,cz-1]+seen[cx,cz+1]
     }' "$OUTPUT_DIR/server.log")"
-  if grep -Fq 'Failed to generate structure at' "$OUTPUT_DIR/server.log"; then
+  if grep -Eq 'Failed to generate structure at|Failed to place block at location' "$OUTPUT_DIR/server.log"; then
     echo "Terra reported a structure generation failure before target persistence" >&2
     exit 1
+  fi
+  if (( SECONDS >= persist_deadline )) && [[ "$missed_persistence_deadline" == false ]]; then
+    # Poll granularity is conservative: never call a first post-deadline observation a timely PASS.
+    missed_persistence_deadline=true
+    printf 'strict_deadline=FAIL\ndeadline_seconds=420\nfirst_observed_targets_after_deadline=%d\n' \
+      "$persisted_targets" > "$OUTPUT_DIR/persistence-deadline.txt"
   fi
   if (( persisted_targets >= 5 )); then break; fi
   if ! kill -0 "$PID" 2>/dev/null; then
@@ -1012,6 +1027,10 @@ while (( SECONDS < persist_deadline )); do
   sleep 2
 done
 if (( persisted_targets < 5 )); then
+  if [[ ! -s "$OUTPUT_DIR/persistence-deadline.txt" ]]; then
+    printf 'strict_deadline=FAIL\ndeadline_seconds=420\nlast_observed_targets=%d\n' \
+      "$persisted_targets" > "$OUTPUT_DIR/persistence-deadline.txt"
+  fi
   echo "Timed out waiting for five durably persisted cross-chunk targets; observed $persisted_targets" >&2
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
   exit 1
@@ -1050,7 +1069,7 @@ grep -Eq '\[PNX-Terra\] Terra feature stages completed count=[1-9][0-9]*' "$OUTP
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
   exit 1
 }
-if grep -Eq '\[PNX-Terra\].*(ERROR|failed)|Terra population failed|Could not durably finalize Terra|Failed to generate structure at' "$OUTPUT_DIR/server.log"; then
+if grep -Eq '\[PNX-Terra\].*(ERROR|failed)|Terra population failed|Could not durably finalize Terra|Failed to generate structure at|Failed to place block at location' "$OUTPUT_DIR/server.log"; then
   echo "PNX-Terra runtime error detected" >&2
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
   exit 1
@@ -1084,9 +1103,9 @@ if (( server_exit_status != 0 )); then
   tail -n 300 "$OUTPUT_DIR/server.log" >&2 || true
   exit 1
 fi
-if grep -Eqi 'Exception while unloading/saving level|Level close aborted|Timed out draining target finalizations|Could not durably finalize Terra|WAL close failed|Failed to generate structure at' "$OUTPUT_DIR/server.log"; then
+if grep -Eqi 'Exception while unloading/saving level|Level close aborted|Timed out draining target finalizations|Could not durably finalize Terra|WAL close failed|Failed to generate structure at|Failed to place block at location' "$OUTPUT_DIR/server.log"; then
   echo "PNX exited with code 0 but reported a world persistence or lifecycle shutdown failure" >&2
-  grep -Ein 'Exception while unloading/saving level|Level close aborted|Timed out draining target finalizations|Could not durably finalize Terra|WAL close failed|Failed to generate structure at' "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
+  grep -Ein 'Exception while unloading/saving level|Level close aborted|Timed out draining target finalizations|Could not durably finalize Terra|WAL close failed|Failed to generate structure at|Failed to place block at location' "$OUTPUT_DIR/server.log" | tail -n 80 >&2 || true
   exit 1
 fi
 phase server_stopped_cleanly
@@ -1101,9 +1120,22 @@ if [[ -z "$structure_placement_count" ]]; then
   structure_placement_count="$(grep -Fc '[PNX-Terra] Structure placement committed ' "$OUTPUT_DIR/server.log" || true)"
 fi
 
+runtime_verdict=PASS
+runtime_scope="isolated-functional-smoke"
+# A local functional test may use this explicit test-only admission mode.
+# Neither a heap-only run nor simply having cgroups authenticates a Nexuz deployment.
+case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
+  *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true*)
+    runtime_scope="heap-only-functional-diagnostic"; runtime_verdict=FUNCTIONAL_ONLY_PASS ;;
+esac
+if [[ "$missed_persistence_deadline" == true ]]; then runtime_verdict=DIAGNOSTIC_ONLY_MISSED_DEADLINE; fi
 cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
 {
-  "result": "PASS",
+  "result": "$runtime_verdict",
+  "test_scope": "$runtime_scope",
+  "target_host_verified": false,
+  "persistence_deadline_seconds": 420,
+  "persistence_deadline_missed": $missed_persistence_deadline,
   "generator": "terra",
   "seed": $EFFECTIVE_SEED,
   "default_world_attached": true,
@@ -1143,5 +1175,9 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
 }
 EOF
-echo "PNX_TERRA_RUNTIME_SMOKE=PASS"
+if [[ "$missed_persistence_deadline" == true ]]; then
+  echo "PNX_TERRA_RUNTIME_SMOKE=FAIL: targets reached only during diagnostic observation" >&2
+  exit 1
+fi
+echo "PNX_TERRA_RUNTIME_SMOKE=$runtime_verdict"
 }

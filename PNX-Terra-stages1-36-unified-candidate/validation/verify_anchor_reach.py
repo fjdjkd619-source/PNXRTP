@@ -246,7 +246,7 @@ def certified_reaches():
     return caps
 
 
-def check_effects(pack, roots):
+def check_effects(pack, roots, visited=None):
     scripts = {p.stem: p for p in pack.rglob("*.tesf")}
     schematics = {p.stem: p for p in pack.rglob("*.schem")}
     seen = set()
@@ -295,6 +295,8 @@ def check_effects(pack, roots):
 
     for root in roots:
         visit(root)
+    if visited is not None:
+        visited.update(seen)
     return len(seen - roots.keys()), counts
 
 

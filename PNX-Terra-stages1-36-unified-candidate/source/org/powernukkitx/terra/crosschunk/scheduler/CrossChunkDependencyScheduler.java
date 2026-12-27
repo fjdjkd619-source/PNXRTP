@@ -44,7 +44,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
     /** Shared across target barriers so overlapping envelopes submit each source anchor once. */
     private final Set<ChunkPos> requestedAnchors = new HashSet<>();
     /** Reserved while the requester call itself is executing; prevents cross-barrier retry races. */
-    private final Set<ChunkPos> submittingAnchors = new HashSet<>();
+    private final Map<ChunkPos, Object> submittingAnchors = new HashMap<>();
 
     public CrossChunkDependencyScheduler(String worldKey, PlacementJournal journal) {
         this(worldKey, journal, anchor -> true);
@@ -82,6 +82,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
             LOGGER.log(System.Logger.Level.DEBUG, String.format("[PNX-Terra] Cross-chunk barrier registered target=%s expectedAnchors=%d reachX=%d reachZ=%d requestDependencies=%s",
                     target, expected.size, maxReachX, maxReachZ, requestDependencies));
         List<ChunkPos> toRequest=new ArrayList<>();
+        Object submission = new Object();
         TargetBarrier barrier;
         boolean created=false;
         lock.lock();try{
@@ -114,7 +115,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                     // completion marker. Re-requesting it can recursively queue/reset its stage.
                     if(!sessions.containsKey(anchor)
                             &&requestedAnchors.add(anchor)) {
-                        submittingAnchors.add(anchor);
+                        submittingAnchors.put(anchor, submission);
                         toRequest.add(anchor);
                     }
                 }
@@ -128,18 +129,14 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                 boolean accepted = requester.request(anchor);
                 lock.lock();
                 try {
-                    submittingAnchors.remove(anchor);
-                    if (!accepted) {
-                        requestedAnchors.remove(anchor);
-                    }
+                    finishSubmission(anchor, submission, accepted);
                 } finally { lock.unlock(); }
             } catch(RuntimeException failure){
                 lock.lock();
                 try {
                     for (int pending=requestIndex;pending<toRequest.size();pending++) {
                         ChunkPos unsent=toRequest.get(pending);
-                        requestedAnchors.remove(unsent);
-                        submittingAnchors.remove(unsent);
+                        finishSubmission(unsent, submission, false);
                     }
                 } finally { lock.unlock(); }
                 requesterCallsFinished(toRequest.size() - requestIndex);
@@ -255,6 +252,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         // by AnchorSession.tryComplete through refreshDependents, so retry polling must not reread
         // every incomplete anchor from the disk-backed index on each 250 ms retry cycle.
         List<ChunkPos> missing = new ArrayList<>();
+        Object submission = new Object();
         List<ChunkPos> inFlightSamples;
         boolean report;
         int diagnosticLog;
@@ -286,7 +284,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                 if (requestedAnchors.contains(anchor)) {
                     // A requester invocation reserved by another target is not yet visible to
                     // PNX queue inspection. Never reclaim it while that call is still executing.
-                    if (submittingAnchors.contains(anchor)) {
+                    if (submittingAnchors.containsKey(anchor)) {
                         acceptedRequestsStillInFlight++;
                         addInFlightSample(inFlightSamples, anchor);
                         continue;
@@ -301,7 +299,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                     requestedAnchors.remove(anchor);
                 }
                 if (requestedAnchors.add(anchor)) {
-                    submittingAnchors.add(anchor);
+                    submittingAnchors.put(anchor, submission);
                     missing.add(anchor);
                 }
             }
@@ -325,20 +323,14 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                 boolean accepted = requester.request(anchor);
                 lock.lock();
                 try {
-                    submittingAnchors.remove(anchor);
-                    if (accepted) {
-                        requestedAnchors.add(anchor);
-                    } else {
-                        requestedAnchors.remove(anchor);
-                    }
+                    finishSubmission(anchor, submission, accepted);
                 } finally { lock.unlock(); }
             } catch (RuntimeException failure) {
                 lock.lock();
                 try {
                     for (int pending=requestIndex;pending<missing.size();pending++) {
                         ChunkPos unsent=missing.get(pending);
-                        requestedAnchors.remove(unsent);
-                        submittingAnchors.remove(unsent);
+                        finishSubmission(unsent, submission, false);
                     }
                 } finally { lock.unlock(); }
                 requesterCallsFinished(missing.size() - requestIndex);
@@ -348,6 +340,13 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
             requesterCallsFinished(1);
         }
         if (!barrier.ready.isDone()) scheduleRetry(barrier);
+    }
+
+    /** Under lock. The initial reservation is already in requestedAnchors. A requester
+     * can synchronously open/finish a session (or fail and be retried) before returning.
+     * Its old callback must neither resurrect a released lease nor remove a newer one. */
+    private void finishSubmission(ChunkPos anchor, Object submission, boolean accepted) {
+        if (submittingAnchors.remove(anchor, submission) && !accepted) requestedAnchors.remove(anchor);
     }
 
     private void requesterCallsFinished(int count) {

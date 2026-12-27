@@ -1,5 +1,7 @@
 # Указатель и уточнение текущего статуса — 2026-12-18
 
+2026-12-27 — For exact Fantasy v2: complete the isolated extended diagnostic, independently verify closed WAL and LevelDB and restart if possible. Re-prove exact dynamic/transitive XZ reach against the pack tree before reducing anchor fan-out. A historical smoke on a different pack is not evidence that these exact targets persist. Check [current matrix](PNXRTP_ACCEPTANCE_MATRIX.md) before resuming historical items below.
+
 2026-12-27. Restart acceptance now enforces a pre/post pair of offline DB
 fingerprints (synthetic regression passed). Run the gate on a freshly built,
 integrated server plus the exact provided pack; then verify initial join, reload
