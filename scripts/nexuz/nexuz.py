@@ -533,6 +533,102 @@ def runtime_test(c: Client, markers: list[str], timeout: int = 600, stop: bool =
 
 
 # ==========================================================================
+# Runtime-проверка долговременного сохранения (spec 13/42)
+# ==========================================================================
+def _dir_size(c: Client, directory: str) -> int:
+    total = 0
+    stack = [directory]
+    seen = set()
+    while stack:
+        d = stack.pop()
+        if d in seen:
+            continue
+        seen.add(d)
+        try:
+            entries = c.list_files(d)
+        except NexuzError:
+            continue
+        for f in entries:
+            p = d.rstrip("/") + "/" + f["name"]
+            if f.get("is_file"):
+                total += int(f.get("size") or 0)
+            else:
+                stack.append(p)
+    return total
+
+
+def _wal_files(c: Client) -> list:
+    out = []
+    try:
+        for f in c.list_files(f"{GENERATOR_ROOT}/plugins/PNX-Terra/journal"):
+            if f.get("is_file") and f["name"].endswith(".wal"):
+                out.append((f["name"], int(f.get("size") or 0), f.get("modified_at")))
+    except NexuzError:
+        pass
+    return out
+
+
+def persistence_probe(c: Client, world: str, timeout: int = 420,
+                     stop_after: bool = True) -> dict:
+    """Проверка долговременного сохранения: объём LevelDB и WAL до/после.
+
+    Мир должен существовать; сервер должен быть запущен.
+    """
+    rep: dict[str, Any] = {"world": world, "ts": _dt.datetime.now(_dt.timezone.utc).isoformat()}
+    db_dir = f"{GENERATOR_ROOT}/worlds/{world}/db"
+    rep["db_bytes_before"] = _dir_size(c, db_dir)
+    rep["wal_before"] = _wal_files(c)
+    rep["db_bytes_after"] = rep["db_bytes_before"]
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        time.sleep(20)
+        rep["db_bytes_after"] = _dir_size(c, db_dir)
+        rep["wal_after"] = _wal_files(c)
+        rep["ts"] = _dt.datetime.now(_dt.timezone.utc).isoformat()
+    rep["db_growth"] = rep["db_bytes_after"] - rep["db_bytes_before"]
+    rep["wal_after"] = _wal_files(c)
+    rep["ok"] = rep["db_growth"] > 0
+    return rep
+
+
+def runtime_persist_test(c: Client, world: str = "r16persist", seed: int = 20261227,
+                         radius: int = 32, speed: int = 1, timeout: int = 420) -> dict:
+    """Полный цикл: создать мир -> запустить генерацию -> измерить сохранение ->
+    перезапуск -> измерить сохранённый объём -> (опционально) удалить тестовый мир."""
+    rep: dict[str, Any] = {"world": world, "seed": seed, "radius": radius, "speed": speed}
+    state = c.state()
+    if state == "offline":
+        rep["power"] = c.power("start", wait=True, timeout=180)
+    # создать мир, если нет
+    try:
+        names = [f["name"] for f in c.list_files(f"{GENERATOR_ROOT}/worlds")]
+    except NexuzError:
+        names = []
+    if world not in names:
+        c.send_command(f"world create {world} {seed} terra")
+        time.sleep(6)
+        rep["created"] = True
+    else:
+        rep["created"] = False
+    c.send_command(f"rtpgen world {world}")
+    time.sleep(2)
+    c.send_command(f"rtpgen radius {radius}")
+    c.send_command(f"rtpgen speed {speed}")
+    c.send_command("rtpgen start")
+    time.sleep(3)
+    rep["status"] = c.read_file(f"{GENERATOR_ROOT}/logs/server.log", binary=True).decode("utf-8", "replace").splitlines()[-40:]
+    rep["probe"] = persistence_probe(c, world, timeout=timeout)
+    # перезапуск и повторное измерение
+    c.power("restart", wait=True, timeout=180)
+    time.sleep(8)
+    rep["db_bytes_after_restart"] = _dir_size(c, f"{GENERATOR_ROOT}/worlds/{world}/db")
+    rep["wal_after_restart"] = _wal_files(c)
+    rep["finished_at"] = _dt.datetime.now(_dt.timezone.utc).isoformat()
+    rep["ok"] = bool(rep["probe"].get("ok"))
+    return rep
+
+
+# ==========================================================================
 # CLI
 # ==========================================================================
 def _out(obj: Any) -> None:
@@ -609,6 +705,14 @@ def build_parser() -> argparse.ArgumentParser:
     dep = sub.add_parser("deploy", help="загрузить и распаковать сборку")
     dep.add_argument("zip"); dep.add_argument("directory"); dep.add_argument("--no-unpack", action="store_true")
     dep.add_argument("--no-backup", action="store_true")
+
+    pp = sub.add_parser("persist", help="runtime-проверка долговременного сохранения (WAL/LevelDB)")
+    pp.add_argument("--world", default="r16persist")
+    pp.add_argument("--seed", type=int, default=20261227)
+    pp.add_argument("--radius", type=int, default=32)
+    pp.add_argument("--speed", type=int, default=1)
+    pp.add_argument("--timeout", type=int, default=420)
+    pp.add_argument("--probe-only", action="store_true", help="только замер, без создания мира")
 
     t = sub.add_parser("test", help="автоматическое runtime-тестирование")
     t.add_argument("--marker", action="append", default=None, help="маркер в логе (можно повторять)")
@@ -742,6 +846,18 @@ def main(argv: list[str] | None = None) -> int:
             if args.no_unpack:
                 res = upload_build(c, Path(args.zip), args.directory, unpack=False)
             _out(res)
+
+        elif cmd == "persist":
+            if args.probe_only:
+                rep = {"world": args.world,
+                       "db_bytes": _dir_size(c, f"{GENERATOR_ROOT}/worlds/{args.world}/db"),
+                       "wal": _wal_files(c),
+                       "state": c.state()}
+            else:
+                rep = runtime_persist_test(c, args.world, args.seed, args.radius,
+                                           args.speed, args.timeout)
+            _out(rep)
+            return 0 if rep.get("ok") else 1
 
         elif cmd == "test":
             markers = args.marker or ["Done ("]
