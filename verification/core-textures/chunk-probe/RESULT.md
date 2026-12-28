@@ -9,3 +9,9 @@ Actual incremental JAR SHA256 990e00bdc61bf1ac1c6f0bfdba6b973ce622934edc5a4a5606
 - No real client login; external Minecraft service unreachable in test environment. Full clean build blocked by external Maven repository.
 
 Reproduction: compile CoreChunkProbe.java against the pinned output JAR, include plugin.yml in a separate test plugin JAR, place in plugins/ of a new loopback-only server. Run until CORE_PROBE_PASS GENERATED, then graceful stop. Restart the same directory; verify read-only hashes and subsequent COMPLETE. Never put this probe into a production server or existing world.
+
+## New unified baseline diagnostic (separate binary)
+
+Exact full CI Core `d29c43f6…` from run 52274689632 (not the Core-only binary). Java 25.0.5.1, seed 20261228, normal generator explicitly selected in a new disposable world. First unconfigured attempt refused missing `terra` generator (expected for original unified Core without adapter). No cap weakened. The enhanced probe compares every block-state hash in both layers; 983040 total. All 5/5 were COMPLETE and DONE, all cold NEEDS_CFRD/DONE hashes identical and 5/5 returned to COMPLETE/DONE with zero changes. See unified-normal-resume-20261228.json. This does not resolve the isolated Core-only mismatch on a different binary/seed; repeat that exact seed/artifact and use the enhanced diagnostics. Native state check independently passed 659 exact art states on the pinned prior unified Core+adapter. No new build, live server, client, or full Terra persistence claim.
+
+Reproduce: compile the updated probe as before; `python3 run_normal_diff.py /path/core.jar /path/probe.jar /path/jdk25 /new/disposable/world`. This harness refuses an existing output, enforces graceful shutdown, and independently compares all binary snapshots; probe writes snapshot files only in that directory.
