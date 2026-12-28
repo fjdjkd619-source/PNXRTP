@@ -20,6 +20,7 @@ import contextlib
 import datetime as _dt
 import json
 import os
+import re
 import sys
 import time
 import zipfile
@@ -568,64 +569,104 @@ def _wal_files(c: Client) -> list:
     return out
 
 
-def persistence_probe(c: Client, world: str, timeout: int = 420,
-                     stop_after: bool = True) -> dict:
-    """Проверка долговременного сохранения: объём LevelDB и WAL до/после.
+def persistence_probe(c: Client, world: str, timeout: int = 420) -> dict:
+    """Замер размеров LevelDB и WAL до/после ожидания. Только справочные данные.
 
-    Мир должен существовать; сервер должен быть запущен.
+    Рост db НЕ доказывает сохранение чанков: LevelDB заранее выделяет .log и MANIFEST
+    по 1 МиБ, а ядро пишет туда метаданные мира. Доказательство — число записей чанков
+    после перезапуска (см. runtime_persist_test).
     """
-    rep: dict[str, Any] = {"world": world, "ts": _dt.datetime.now(_dt.timezone.utc).isoformat()}
     db_dir = f"{GENERATOR_ROOT}/worlds/{world}/db"
-    rep["db_bytes_before"] = _dir_size(c, db_dir)
-    rep["wal_before"] = _wal_files(c)
-    rep["db_bytes_after"] = rep["db_bytes_before"]
+    rep: dict[str, Any] = {"world": world, "db_bytes_before": _dir_size(c, db_dir),
+                           "wal_before": _wal_files(c)}
+    time.sleep(timeout)
+    rep["db_bytes_after"] = _dir_size(c, db_dir)
+    rep["wal_after"] = _wal_files(c)
+    rep["db_growth"] = rep["db_bytes_after"] - rep["db_bytes_before"]
+    rep["ts"] = _dt.datetime.now(_dt.timezone.utc).isoformat()
+    return rep
+
+
+SERVER_LOG = f"{GENERATOR_ROOT}/logs/server.log"
+RTP_CONFIG = f"{GENERATOR_ROOT}/plugins/PNXRTP/config.properties"
+MIN_RTPGEN_RADIUS = 100  # PNXRTP отклоняет меньшие значения
+
+
+def _wait_saved_chunks(c: Client, world: str, since: int, timeout: int = 120) -> int | None:
+    """Число чанков, которое PNXRTP прочитал из LevelDB (строка "indexed N ..."), или None."""
+    pattern = re.compile(rf"indexed (\d+) saved chunk records in world {re.escape(world)}\s*$")
     deadline = time.time() + timeout
     while time.time() < deadline:
-        time.sleep(20)
-        rep["db_bytes_after"] = _dir_size(c, db_dir)
-        rep["wal_after"] = _wal_files(c)
-        rep["ts"] = _dt.datetime.now(_dt.timezone.utc).isoformat()
-    rep["db_growth"] = rep["db_bytes_after"] - rep["db_bytes_before"]
-    rep["wal_after"] = _wal_files(c)
-    rep["ok"] = rep["db_growth"] > 0
-    return rep
+        with contextlib.suppress(NexuzError):
+            body = c.read_file(SERVER_LOG, binary=True)
+            if len(body) < since:
+                since = 0  # лог переписан новым запуском
+            for line in body[since:].decode("utf-8", "replace").splitlines():
+                m = pattern.search(line)
+                if m:
+                    return int(m.group(1))
+        time.sleep(4)
+    return None
+
+
+def _log_size(c: Client) -> int:
+    return len(c.read_file(SERVER_LOG, binary=True))
+
+
+def _rtpgen_settings(c: Client) -> dict:
+    """Текущие глобальные настройки генератора, чтобы вернуть их после теста."""
+    props = dict(line.split("=", 1) for line in c.read_file(RTP_CONFIG).splitlines()
+                 if "=" in line and not line.startswith("#"))
+    world = props.get("generator.world", "default")
+    return {"world": "world" if world == "default" else world,
+            "radius": props.get("generator.radius", "1000"),
+            "speed": props.get("generator.speed", "1")}
 
 
 def runtime_persist_test(c: Client, world: str = "r16persist", seed: int = 20261227,
-                         radius: int = 32, speed: int = 1, timeout: int = 420) -> dict:
-    """Полный цикл: создать мир -> запустить генерацию -> измерить сохранение ->
-    перезапуск -> измерить сохранённый объём -> (опционально) удалить тестовый мир."""
-    rep: dict[str, Any] = {"world": world, "seed": seed, "radius": radius, "speed": speed}
-    state = c.state()
-    if state == "offline":
+                         radius: int = MIN_RTPGEN_RADIUS, speed: int = 1,
+                         timeout: int = 1800) -> dict:
+    """Создать мир -> генерация -> перезапуск -> посчитать чанки, прочитанные из LevelDB.
+
+    ok=True только если после перезапуска в LevelDB есть записи чанков.
+    """
+    if radius < MIN_RTPGEN_RADIUS:
+        raise NexuzError(f"радиус {radius} < {MIN_RTPGEN_RADIUS}: PNXRTP отклонит команду")
+    rep: dict[str, Any] = {"world": world, "seed": seed, "radius": radius, "speed": speed, "ok": False}
+    if c.state() == "offline":
         rep["power"] = c.power("start", wait=True, timeout=180)
-    # создать мир, если нет
-    try:
-        names = [f["name"] for f in c.list_files(f"{GENERATOR_ROOT}/worlds")]
-    except NexuzError:
-        names = []
-    if world not in names:
+    previous = _rtpgen_settings(c)
+    names = [f["name"] for f in c.list_files(f"{GENERATOR_ROOT}/worlds")]
+    rep["created"] = world not in names
+    if rep["created"]:
         c.send_command(f"world create {world} {seed} terra")
         time.sleep(6)
-        rep["created"] = True
-    else:
-        rep["created"] = False
-    c.send_command(f"rtpgen world {world}")
-    time.sleep(2)
-    c.send_command(f"rtpgen radius {radius}")
-    c.send_command(f"rtpgen speed {speed}")
-    c.send_command("rtpgen start")
-    time.sleep(3)
-    rep["status"] = c.read_file(f"{GENERATOR_ROOT}/logs/server.log", binary=True).decode("utf-8", "replace").splitlines()[-40:]
-    rep["probe"] = persistence_probe(c, world, timeout=timeout)
-    # перезапуск и повторное измерение
-    c.power("restart", wait=True, timeout=180)
-    time.sleep(8)
-    rep["db_bytes_after_restart"] = _dir_size(c, f"{GENERATOR_ROOT}/worlds/{world}/db")
-    rep["wal_after_restart"] = _wal_files(c)
-    rep["finished_at"] = _dt.datetime.now(_dt.timezone.utc).isoformat()
-    rep["ok"] = bool(rep["probe"].get("ok"))
-    return rep
+    try:
+        since = _log_size(c)
+        for cmd in (f"rtpgen world {world}", f"rtpgen radius {radius}", f"rtpgen speed {speed}",
+                    "rtpgen start"):
+            c.send_command(cmd)
+            time.sleep(2)
+        rep["saved_chunks_before"] = _wait_saved_chunks(c, world, since)
+        if rep["saved_chunks_before"] is None:
+            rep["error"] = "генератор не запустился в тестовом мире"
+            return rep
+        rep["probe"] = persistence_probe(c, world, timeout=timeout)
+        c.send_command("rtpgen stop")
+        time.sleep(2)
+        # Индекс в памяти считает и несохранённые чанки, поэтому читаем его только после перезапуска.
+        c.power("restart", wait=True, timeout=180)
+        c.send_command("rtpgen start")
+        rep["saved_chunks_after_restart"] = _wait_saved_chunks(c, world, since=0)
+        rep["wal_after_restart"] = _wal_files(c)
+        rep["ok"] = (rep["saved_chunks_after_restart"] or 0) > rep["saved_chunks_before"]
+        return rep
+    finally:
+        for cmd in ("rtpgen stop", f"rtpgen world {previous['world']}",
+                    f"rtpgen radius {previous['radius']}", f"rtpgen speed {previous['speed']}"):
+            c.send_command(cmd)
+            time.sleep(1)
+        rep["finished_at"] = _dt.datetime.now(_dt.timezone.utc).isoformat()
 
 
 # ==========================================================================
@@ -709,9 +750,9 @@ def build_parser() -> argparse.ArgumentParser:
     pp = sub.add_parser("persist", help="runtime-проверка долговременного сохранения (WAL/LevelDB)")
     pp.add_argument("--world", default="r16persist")
     pp.add_argument("--seed", type=int, default=20261227)
-    pp.add_argument("--radius", type=int, default=32)
+    pp.add_argument("--radius", type=int, default=MIN_RTPGEN_RADIUS)
     pp.add_argument("--speed", type=int, default=1)
-    pp.add_argument("--timeout", type=int, default=420)
+    pp.add_argument("--timeout", type=int, default=1800, help="сколько секунд идёт генерация")
     pp.add_argument("--probe-only", action="store_true", help="только замер, без создания мира")
 
     t = sub.add_parser("test", help="автоматическое runtime-тестирование")
@@ -853,6 +894,8 @@ def main(argv: list[str] | None = None) -> int:
                        "db_bytes": _dir_size(c, f"{GENERATOR_ROOT}/worlds/{args.world}/db"),
                        "wal": _wal_files(c),
                        "state": c.state()}
+                _out(rep)
+                return 0
             else:
                 rep = runtime_persist_test(c, args.world, args.seed, args.radius,
                                            args.speed, args.timeout)
