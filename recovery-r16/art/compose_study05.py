@@ -15,16 +15,16 @@ FEATURES={'fantasy_dark_citadel':'dark_citadels','fantasy_mountain_viaduct':'mou
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
-def compose(source,output,proof):
-    if tree(source)!=(BASE,1591):raise ValueError('wrong routed art baseline')
+def compose(source,output,proof,*,base=BASE,designs=STUDY05,features=FEATURES,study="05"):
+    if tree(source)!=(base,1591):raise ValueError('wrong routed art baseline')
     if output.exists() or proof.exists():raise ValueError('destination already exists')
     shutil.copytree(source,output);proof.mkdir();records={};delta={}
-    for id,design in STUDY05.items():
+    for id,design in designs.items():
         v=design();r=metrics(v);r.update(check_geometry(v));bounds=full_bounds(v);r['bounds_all_writes']=bounds;r['routes']=route_audit(v)
         failures=[g['label'] for g in r['routes']['goals'] if not g['reachable']]
         if failures:raise ValueError(f'{id}: unreachable goals {failures}')
         script=output/'structures/fantasy'/f'{id}.tesf';r['cuboids']=write_script(v,script);r['script_sha256']=sha(script)
-        maximum=319-bounds[4];feature=output/'features/fantasy'/f'{FEATURES[id]}.yml';text=feature.read_text()
+        maximum=319-bounds[4];feature=output/'features/fantasy'/f'{features[id]}.yml';text=feature.read_text()
         if id=='fantasy_echo_labyrinth':
             old_min='      min: ${meta.yml:bottom-y} + 8';old_max='      max: ${meta.yml:ocean-level} - 12'
             if text.count(old_min)!=1 or text.count(old_max)!=1:raise ValueError('unexpected cave locator')
@@ -46,7 +46,7 @@ def compose(source,output,proof):
         print(id,r['dimensions'],r['occupied_nonair'],len(r['routes']['goals']),cap);records[id]=r
     actual={p.relative_to(source).as_posix():{'before':sha(p),'after':sha(output/p.relative_to(source))} for p in source.rglob('*') if p.is_file() and sha(p)!=sha(output/p.relative_to(source))}
     if actual!={k:v for k,v in delta.items() if v['before']!=v['after']}:raise AssertionError('unexpected study delta')
-    candidate,count=tree(output);result={'scope':'separate draft, authored study05, not natural placement/client acceptance','base_tree_sha256':BASE,'candidate_tree_sha256':candidate,'candidate_files':count,'files':delta,'structures':records}
+    candidate,count=tree(output);result={'scope':f'separate draft, authored study{study}, not natural placement/client acceptance','base_tree_sha256':base,'candidate_tree_sha256':candidate,'candidate_files':count,'files':delta,'structures':records}
     (proof/'manifest.json').write_text(json.dumps(result,indent=2)+'\n');(proof/'profiles.tsv').write_text(''.join(i+'\t'+'\t'.join(map(str,r['bounds_all_writes']))+'\t'+str(r['explicit_cells'])+'\n' for i,r in records.items()))
     print('tree',candidate,count,'delta',len(actual))
 

@@ -1,0 +1,854 @@
+{
+  "scope": "separate draft, authored study06, not natural placement/client acceptance",
+  "base_tree_sha256": "a3bd07ca880323b2d6b2325801d5e14833bedaacbf9ee78887865d0ef9bcbdef",
+  "candidate_tree_sha256": "3e6d70e2f8034db5385a1be30dfe430301750e220b0523f4c7e6a4c4a634b08b",
+  "candidate_files": 1591,
+  "files": {
+    "structures/fantasy/fantasy_windmill.tesf": {
+      "before": "296d57c6484d94fba7c5f81e1164f7c105dfdf7615ef1bea9be71a013371a070",
+      "after": "0b7b70b1bf78921fe5fa3e932594f979b015e33ae6abdeab6052aaae9c5a1483"
+    },
+    "features/fantasy/windmills.yml": {
+      "before": "010e41f8c665981288694cf3484156d1b15fb6ff8555ec02bd9f07fd827d80ac",
+      "after": "479fac896b5563d15dbb418f932afb6b67741756e6a3a22a76a62c8ad314b20b"
+    },
+    "structures/fantasy/fantasy_forge.tesf": {
+      "before": "6fbb27b0154dd41bff113b09edc7d62ad5f7e0383a52f989f270befe10a5759a",
+      "after": "ae14cb8527605d9730507a22969f3bed3558cb676cff27b3ebc6d0d03d9110de"
+    },
+    "features/fantasy/forges.yml": {
+      "before": "c70a2d51ba199d1c1e3508601a12a66351d2458d5118c8e0ad4b9ad5181756b3",
+      "after": "8a00ec7c880fc64d60009d817fb58675f50863b29a261dbe4ec951b3cbeed096"
+    },
+    "structures/fantasy/fantasy_grain_market.tesf": {
+      "before": "01994d6902fc3a1605349632f6c8c9b016ffad9c56207f1da535d99af5933377",
+      "after": "537f380d6d3209db5d5e75e7a6f69c8fc7c57060af53f9ede13dfe45601da3df"
+    },
+    "features/fantasy/grain_markets.yml": {
+      "before": "d415a3a61b8937148cd7543483f77a9e699c23ff0370f5395fb466fa92bab763",
+      "after": "f35a11cc55435f4970a5584a3029c45c1ae34aaac9bc4ff4f165a4285e8e3871"
+    },
+    "structures/fantasy/fantasy_hanging_garden.tesf": {
+      "before": "4a4a45ea22a1eba60e3251e8dac494d6018ce7e67828bde23121a577e00aeaad",
+      "after": "f598f871eb1aa743a1ab61d6586ffe4274e9a563c401079fa39a7ae92f6c40b5"
+    },
+    "features/fantasy/hanging_gardens.yml": {
+      "before": "49a6459bc3fb18452707e902ad5483da781b3f0e490c40ccbd309b42cd1b012c",
+      "after": "421e83bb10d5b62e3012800ed197c22ba80946fb00d2c78cb48951fdec717887"
+    },
+    "structures/fantasy/fantasy_ruined_watchtower.tesf": {
+      "before": "46dcd3bbdef976bf091faae71a222c6d80dc12d996d570c6329cbefcaf2c1e5d",
+      "after": "597b147883fb6c662e4724a83b648b6cdcb5d120ccbcf09cf45e5ca51f649a6b"
+    },
+    "features/fantasy/ruined_watchtowers.yml": {
+      "before": "ce2dcf5ebc33049236dab22d074a519aeb33cb03f797ff598480f52c73e791bf",
+      "after": "bcb396b13d04b814a7da24e4edcc97489ecf8d19c87fbedfc173a4cf2ea139a7"
+    }
+  },
+  "structures": {
+    "fantasy_windmill": {
+      "bounds_nonair": [
+        -25,
+        -2,
+        -23,
+        25,
+        53,
+        23
+      ],
+      "dimensions": [
+        51,
+        56,
+        47
+      ],
+      "explicit_cells": 20057,
+      "occupied_nonair": 17566,
+      "air_clearance": 2491,
+      "distinct_materials": 15,
+      "counts": {
+        "air": 2491,
+        "bookshelf": 3,
+        "bricks": 548,
+        "dark_oak_planks": 1331,
+        "dark_prismarine": 957,
+        "gold_block": 2,
+        "light_blue_stained_glass": 294,
+        "polished_andesite": 1732,
+        "polished_deepslate": 250,
+        "quartz_bricks": 690,
+        "sea_lantern": 5,
+        "smooth_quartz": 47,
+        "smooth_sandstone": 1182,
+        "stone_bricks": 10273,
+        "stripped_dark_oak_log": 20,
+        "white_wool": 232
+      },
+      "voxel_sha256": "cc3ea8356fab2179c6793c94aa7d1062dadfba7430b891128e07c591ea3942a1",
+      "goals": [
+        [
+          "mill approach",
+          0,
+          2,
+          -20
+        ],
+        [
+          "mill door",
+          0,
+          2,
+          -6
+        ],
+        [
+          "grinding floor",
+          0,
+          2,
+          4
+        ],
+        [
+          "grain loft",
+          -1,
+          13,
+          0
+        ],
+        [
+          "grain annexe",
+          17,
+          2,
+          -5
+        ],
+        [
+          "receiving court",
+          15,
+          2,
+          -15
+        ]
+      ],
+      "connected_components_6": 1,
+      "largest_component": 17566,
+      "water_cells": 0,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "bounds_all_writes": [
+        -25,
+        -2,
+        -23,
+        25,
+        53,
+        23
+      ],
+      "routes": {
+        "flat_walkable_cells": 3918,
+        "reachable_from_entry": 2362,
+        "goals": [
+          {
+            "label": "mill approach",
+            "position": [
+              0,
+              2,
+              -20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "mill door",
+            "position": [
+              0,
+              2,
+              -6
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "grinding floor",
+            "position": [
+              0,
+              2,
+              4
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "grain loft",
+            "position": [
+              -1,
+              13,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "grain annexe",
+            "position": [
+              17,
+              2,
+              -5
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "receiving court",
+            "position": [
+              15,
+              2,
+              -15
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "cuboids": 614,
+      "script_sha256": "0b7b70b1bf78921fe5fa3e932594f979b015e33ae6abdeab6052aaae9c5a1483",
+      "maximum_origin_y": 266
+    },
+    "fantasy_forge": {
+      "bounds_nonair": [
+        -33,
+        -3,
+        -26,
+        33,
+        38,
+        26
+      ],
+      "dimensions": [
+        67,
+        42,
+        53
+      ],
+      "explicit_cells": 43752,
+      "occupied_nonair": 29729,
+      "air_clearance": 14023,
+      "distinct_materials": 19,
+      "counts": {
+        "air": 14023,
+        "anvil": 1,
+        "bricks": 3902,
+        "cut_copper": 868,
+        "dark_oak_planks": 514,
+        "dark_prismarine": 3,
+        "deepslate_tiles": 2134,
+        "grindstone": 1,
+        "light_blue_stained_glass": 309,
+        "magma_block": 9,
+        "polished_andesite": 6,
+        "polished_deepslate": 16736,
+        "quartz_bricks": 690,
+        "sea_lantern": 8,
+        "smithing_table": 1,
+        "smooth_quartz": 38,
+        "stone_bricks": 4442,
+        "stonecutter": 1,
+        "stripped_dark_oak_log": 42,
+        "water": 24
+      },
+      "voxel_sha256": "15bcf46f4ce3364c83995648a37a067c81571ab7edd69b3dcc98966ac24438fc",
+      "goals": [
+        [
+          "works gate",
+          0,
+          2,
+          -24
+        ],
+        [
+          "unloading apron",
+          0,
+          2,
+          -18
+        ],
+        [
+          "smithy aisle",
+          -9,
+          2,
+          -7
+        ],
+        [
+          "hearth station",
+          -10,
+          2,
+          14
+        ],
+        [
+          "quench station",
+          3,
+          2,
+          14
+        ],
+        [
+          "ore store",
+          20,
+          2,
+          3
+        ]
+      ],
+      "connected_components_6": 1,
+      "largest_component": 29729,
+      "water_cells": 24,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "bounds_all_writes": [
+        -33,
+        -3,
+        -26,
+        33,
+        39,
+        26
+      ],
+      "routes": {
+        "flat_walkable_cells": 6913,
+        "reachable_from_entry": 3059,
+        "goals": [
+          {
+            "label": "works gate",
+            "position": [
+              0,
+              2,
+              -24
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "unloading apron",
+            "position": [
+              0,
+              2,
+              -18
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "smithy aisle",
+            "position": [
+              -9,
+              2,
+              -7
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "hearth station",
+            "position": [
+              -10,
+              2,
+              14
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "quench station",
+            "position": [
+              3,
+              2,
+              14
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "ore store",
+            "position": [
+              20,
+              2,
+              3
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "cuboids": 570,
+      "script_sha256": "ae14cb8527605d9730507a22969f3bed3558cb676cff27b3ebc6d0d03d9110de",
+      "maximum_origin_y": 280
+    },
+    "fantasy_grain_market": {
+      "bounds_nonair": [
+        -37,
+        -2,
+        -39,
+        37,
+        34,
+        37
+      ],
+      "dimensions": [
+        75,
+        37,
+        77
+      ],
+      "explicit_cells": 30091,
+      "occupied_nonair": 30091,
+      "air_clearance": 0,
+      "distinct_materials": 14,
+      "counts": {
+        "bookshelf": 20,
+        "bricks": 1596,
+        "cut_copper": 627,
+        "dark_oak_planks": 2624,
+        "dark_prismarine": 1705,
+        "gold_block": 134,
+        "polished_andesite": 2575,
+        "quartz_bricks": 2141,
+        "quartz_pillar": 88,
+        "sea_lantern": 20,
+        "smooth_quartz": 3350,
+        "smooth_sandstone": 14705,
+        "stone_bricks": 466,
+        "stripped_dark_oak_log": 40
+      },
+      "voxel_sha256": "f996ac6c5607411aca528087451d9e5fce476c6c238aadde4636be9874a02d02",
+      "goals": [
+        [
+          "south entry",
+          0,
+          2,
+          -38
+        ],
+        [
+          "exchange center",
+          0,
+          2,
+          0
+        ],
+        [
+          "north entry",
+          0,
+          2,
+          34
+        ],
+        [
+          "western arcade",
+          -24,
+          2,
+          4
+        ],
+        [
+          "eastern arcade",
+          24,
+          2,
+          4
+        ],
+        [
+          "southwest weighing court",
+          -22,
+          2,
+          -22
+        ],
+        [
+          "northeast weighing court",
+          22,
+          2,
+          22
+        ]
+      ],
+      "connected_components_6": 1,
+      "largest_component": 30091,
+      "water_cells": 0,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "bounds_all_writes": [
+        -37,
+        -2,
+        -39,
+        37,
+        34,
+        37
+      ],
+      "routes": {
+        "flat_walkable_cells": 8564,
+        "reachable_from_entry": 5667,
+        "goals": [
+          {
+            "label": "south entry",
+            "position": [
+              0,
+              2,
+              -38
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "exchange center",
+            "position": [
+              0,
+              2,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "north entry",
+            "position": [
+              0,
+              2,
+              34
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "western arcade",
+            "position": [
+              -24,
+              2,
+              4
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "eastern arcade",
+            "position": [
+              24,
+              2,
+              4
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "southwest weighing court",
+            "position": [
+              -22,
+              2,
+              -22
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "northeast weighing court",
+            "position": [
+              22,
+              2,
+              22
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "cuboids": 906,
+      "script_sha256": "537f380d6d3209db5d5e75e7a6f69c8fc7c57060af53f9ede13dfe45601da3df",
+      "maximum_origin_y": 285
+    },
+    "fantasy_hanging_garden": {
+      "bounds_nonair": [
+        -34,
+        -6,
+        -32,
+        34,
+        47,
+        32
+      ],
+      "dimensions": [
+        69,
+        54,
+        65
+      ],
+      "explicit_cells": 66247,
+      "occupied_nonair": 65614,
+      "air_clearance": 633,
+      "distinct_materials": 15,
+      "counts": {
+        "air": 633,
+        "amethyst_block": 1,
+        "azalea_leaves": 24,
+        "dark_prismarine": 594,
+        "flowering_azalea_leaves": 120,
+        "gold_block": 1,
+        "moss_block": 430,
+        "mossy_stone_bricks": 32967,
+        "prismarine_bricks": 532,
+        "quartz_bricks": 4271,
+        "quartz_pillar": 88,
+        "sea_lantern": 1,
+        "smooth_quartz": 2257,
+        "stone_bricks": 24130,
+        "stripped_dark_oak_log": 48,
+        "water": 150
+      },
+      "voxel_sha256": "2def6a0c180e1cb58e5e62c9d0c5d20f57503a911df099245e0b0248afc13056",
+      "goals": [
+        [
+          "entry",
+          0,
+          2,
+          -29
+        ],
+        [
+          "lower promenade",
+          0,
+          2,
+          -20
+        ],
+        [
+          "middle landing",
+          0,
+          10,
+          -6
+        ],
+        [
+          "middle gallery",
+          0,
+          10,
+          0
+        ],
+        [
+          "upper landing",
+          0,
+          19,
+          17
+        ],
+        [
+          "belvedere",
+          0,
+          19,
+          25
+        ]
+      ],
+      "connected_components_6": 1,
+      "largest_component": 65614,
+      "water_cells": 150,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "bounds_all_writes": [
+        -34,
+        -6,
+        -32,
+        34,
+        47,
+        32
+      ],
+      "routes": {
+        "flat_walkable_cells": 5271,
+        "reachable_from_entry": 3799,
+        "goals": [
+          {
+            "label": "entry",
+            "position": [
+              0,
+              2,
+              -29
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "lower promenade",
+            "position": [
+              0,
+              2,
+              -20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "middle landing",
+            "position": [
+              0,
+              10,
+              -6
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "middle gallery",
+            "position": [
+              0,
+              10,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "upper landing",
+            "position": [
+              0,
+              19,
+              17
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "belvedere",
+            "position": [
+              0,
+              19,
+              25
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "cuboids": 840,
+      "script_sha256": "f598f871eb1aa743a1ab61d6586ffe4274e9a563c401079fa39a7ae92f6c40b5",
+      "maximum_origin_y": 272
+    },
+    "fantasy_ruined_watchtower": {
+      "bounds_nonair": [
+        -22,
+        -4,
+        -20,
+        22,
+        37,
+        20
+      ],
+      "dimensions": [
+        45,
+        42,
+        41
+      ],
+      "explicit_cells": 21998,
+      "occupied_nonair": 16040,
+      "air_clearance": 5958,
+      "distinct_materials": 11,
+      "counts": {
+        "air": 5958,
+        "cracked_stone_bricks": 30,
+        "dark_oak_planks": 155,
+        "dark_prismarine": 15,
+        "deepslate_tiles": 98,
+        "light_blue_stained_glass": 27,
+        "moss_block": 45,
+        "mossy_stone_bricks": 10248,
+        "polished_andesite": 2000,
+        "polished_deepslate": 62,
+        "stone_bricks": 3356,
+        "stripped_dark_oak_log": 4
+      },
+      "voxel_sha256": "e96c1f22b8fd85f6dfcd7ec9ce6834a402b761ef40ef9a3d4e57aa2366d8ec9e",
+      "goals": [
+        [
+          "ruin approach",
+          0,
+          2,
+          -18
+        ],
+        [
+          "broken gateway",
+          0,
+          2,
+          -16
+        ],
+        [
+          "yard",
+          0,
+          2,
+          -7
+        ],
+        [
+          "tower entrance",
+          0,
+          2,
+          0
+        ],
+        [
+          "watch room",
+          0,
+          2,
+          7
+        ],
+        [
+          "lookout",
+          0,
+          13,
+          14
+        ]
+      ],
+      "connected_components_6": 1,
+      "largest_component": 16040,
+      "water_cells": 0,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "bounds_all_writes": [
+        -22,
+        -4,
+        -20,
+        22,
+        37,
+        20
+      ],
+      "routes": {
+        "flat_walkable_cells": 2565,
+        "reachable_from_entry": 1701,
+        "goals": [
+          {
+            "label": "ruin approach",
+            "position": [
+              0,
+              2,
+              -18
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "broken gateway",
+            "position": [
+              0,
+              2,
+              -16
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "yard",
+            "position": [
+              0,
+              2,
+              -7
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "tower entrance",
+            "position": [
+              0,
+              2,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "watch room",
+            "position": [
+              0,
+              2,
+              7
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "lookout",
+            "position": [
+              0,
+              13,
+              14
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "cuboids": 408,
+      "script_sha256": "597b147883fb6c662e4724a83b648b6cdcb5d120ccbcf09cf45e5ca51f649a6b",
+      "maximum_origin_y": 282
+    }
+  }
+}

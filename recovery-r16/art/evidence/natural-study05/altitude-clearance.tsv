@@ -1,0 +1,13 @@
+root	seed	x	z	original_y	min_clear_all_rotations_y	proposed_y	cap	rotated_union_columns	minimum_vertical_distance	verdict
+fantasy_floating_island	20261227	-60208	-55440	194	120	194	245	9421	75	KEEP
+fantasy_floating_island	20261227	-60184	-48376	224	158	224	245	9421	67	KEEP
+fantasy_floating_island	20261227	-60305	-39470	177	118	177	245	9421	60	KEEP
+fantasy_floating_island	20261228	-59905	-62979	183	116	183	245	9421	68	KEEP
+fantasy_floating_island	20261228	-60184	-47274	200	140	200	245	9421	61	KEEP
+fantasy_floating_island	20261228	-62339	-45041	197	147	197	245	9421	51	KEEP
+fantasy_floating_island_giant	20261227	-119730	-28867	211	162	211	250	33297	50	KEEP
+fantasy_floating_island_giant	20261227	-117408	-16072	161	211	219	250	33297	9	PROPOSE_RAISE
+fantasy_floating_island_giant	20261227	-119461	-1300	168	131	168	250	33297	38	KEEP
+fantasy_floating_island_giant	20261228	-118491	-116324	197	149	197	250	33297	49	KEEP
+fantasy_floating_island_giant	20261228	-122762	-83641	195	142	195	250	33297	54	KEEP
+fantasy_floating_island_giant	20261228	-122824	-35190	173	153	173	250	33297	21	KEEP

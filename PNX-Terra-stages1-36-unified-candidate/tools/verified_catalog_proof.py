@@ -10,9 +10,10 @@ BENCH_PACK = "archive-sha256:d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b
 ART_PACK = "archive-sha256:335d9d1072765bc6bac2a05af3ea94d8de2e0b5853002831d8ebebca6fca9c57"
 ROUTED_ART_PACK = "archive-sha256:1c321b925ce9796fc46eb5bcfc1bb224752f5b6ada6a0d54b8522c351dc7ad63"
 STUDY03_ART_PACK = "archive-sha256:0938753d0232ffe77f6ffcf92600a8b9adc01613f7dfd656118df2ccdc54ba6e"
+STUDY06_ART_PACK = "archive-sha256:3e6d70e2f8034db5385a1be30dfe430301750e220b0523f4c7e6a4c4a634b08b"
 STUDY05_ART_PACK = "archive-sha256:a3bd07ca880323b2d6b2325801d5e14833bedaacbf9ee78887865d0ef9bcbdef"
 STUDY04_ART_PACK = "archive-sha256:c0137703b8f87ffe0780d5573cc5c364471ac697633e19dbd7dda659687c296c"
-ART_PACKS = (ART_PACK, ROUTED_ART_PACK, STUDY03_ART_PACK, STUDY04_ART_PACK, STUDY05_ART_PACK)
+ART_PACKS = (ART_PACK, ROUTED_ART_PACK, STUDY03_ART_PACK, STUDY04_ART_PACK, STUDY05_ART_PACK, STUDY06_ART_PACK)
 # Routed art changes only four feature lists and pinned addon constraints, not any script.
 ART_SCRIPTS = {
     'fantasy_star_dome': ('cf991181ad09613db322d67bacc5e4f752ecac82283947b215d2a77abf73637e', 66635),
@@ -52,6 +53,14 @@ STUDY05_SCRIPTS = {
     'fantasy_echo_labyrinth': ('a05432397bcc7b7ceb0cd823178e3a2512c16656c7e549b51dda2138670fde47', 122370),
 }
 
+STUDY06_SCRIPTS = {
+    'fantasy_windmill': ('0b7b70b1bf78921fe5fa3e932594f979b015e33ae6abdeab6052aaae9c5a1483', 20057),
+    'fantasy_forge': ('ae14cb8527605d9730507a22969f3bed3558cb676cff27b3ebc6d0d03d9110de', 43752),
+    'fantasy_grain_market': ('537f380d6d3209db5d5e75e7a6f69c8fc7c57060af53f9ede13dfe45601da3df', 30091),
+    'fantasy_hanging_garden': ('f598f871eb1aa743a1ab61d6586ffe4274e9a563c401079fa39a7ae92f6c40b5', 66247),
+    'fantasy_ruined_watchtower': ('597b147883fb6c662e4724a83b648b6cdcb5d120ccbcf09cf45e5ca51f649a6b', 21998),
+}
+
 def verified_static_entry(pack_source: str, structure_id: str, entry: str | None) -> bool:
     if entry is None or "RUNTIME_BOUNDED_FALLBACK" in entry or "UNVERIFIED_DENY_ALL" in entry:
         return False
@@ -60,6 +69,8 @@ def verified_static_entry(pack_source: str, structure_id: str, entry: str | None
         authored = {**ART_SCRIPTS, **STUDY03_SCRIPTS, **STUDY04_SCRIPTS}
     if pack_source == STUDY05_ART_PACK:
         authored = {**ART_SCRIPTS, **STUDY03_SCRIPTS, **STUDY04_SCRIPTS, **STUDY05_SCRIPTS}
+    if pack_source == STUDY06_ART_PACK:
+        authored = {**ART_SCRIPTS, **STUDY03_SCRIPTS, **STUDY04_SCRIPTS, **STUDY05_SCRIPTS, **STUDY06_SCRIPTS}
     if pack_source in ART_PACKS and structure_id in authored:
         sha, count = authored[structure_id]
         return (f"{pack_source}; exact literal authored voxel proof sha256={sha};" in entry
