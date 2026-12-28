@@ -40,3 +40,7 @@ CI 52358408522 и 52359104458 отказали на Stage48 `fantasy_abandoned_m
 ## Exact crop semantics
 
 Native reverse equality alone did not guarantee the intended logical crop stage. Pinned native mapping table gives beetroot age 0..3 → growth 0,3,4,7; pitcher crop 0..4 → 0,1,3,5,7; torchflower 0..1 → 0,4; sweet berry 0..3 → 0,1,2,3; shelf mushroom 0..1 → 0,1. Actual old binary failed 9/17 legal cases, including R16 beetroot_patch age=2 (native growth was 2, should be 4). Mapped exact domains before generic crop alias and preserved other native growth values. Diagnostic source-compiled adapter `8169d027…` passes all 17 exact roundtrips and 5 out-of-domain rejection controls; previous 659/659 raw-state reverse, vine and flower tests still passed. New clean CI required; current runtime started on previous disk-fixed binary before this mapping patch. See crop-age-mapping.json.
+
+## Strict 420-second result on 20GB workspace
+
+Actual retry with flower/vine/disk-fix adapter `61a3dc21…` on 20GB workspace (not Nexuz), explicit heap-only diagnostic, seed 20261228 and full reach256: strict deadline **FAIL 0/5**. No prior flower/structure failure or committed disk quota denial observed at the first post-deadline sample; native anchor progress continues. Diagnostics can observe 600 extra seconds but do not change gate. Newer crop patch is not included in this binary. See strict-420-miss-20gb.json; final stopped-storage verification remains pending. Performance needs measurement, not reach/safety reductions.

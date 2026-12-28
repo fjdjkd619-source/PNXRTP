@@ -1,0 +1,16 @@
+{
+  "scope": "isolated 20GB workspace FileStore, heap-only functional diagnostic, not Nexuz; strict deadline miss independently recorded",
+  "seed": 20261228,
+  "pack_tree": "1c321b925ce9796fc46eb5bcfc1bb224752f5b6ada6a0d54b8522c351dc7ad63",
+  "core_sha256": "5c6feb78e6e9b372b5e4dbfa95a9fde157f180c3e45712c8ce900a799363fbdc",
+  "adapter_sha256": "61a3dc21cf55844273ea16765f00a31aea8a22ef8eeb8c138f03c9753263ced7",
+  "deadline_receipt": "strict_deadline=FAIL\ndeadline_seconds=420\nfirst_observed_targets_after_deadline=0\n",
+  "sample_utc": "2026-12-28T18:47:28.436473+00:00",
+  "anchors_at_post_deadline_sample": 540,
+  "target_markers_at_sample": 0,
+  "structure_failures_at_sample": 0,
+  "disk_quota_denials_at_sample": 0,
+  "late_observation": "still running, up to 600 additional seconds; never upgrades strict result",
+  "newer_crop_fix_not_in_test": true,
+  "latest_code_head": "f65e132317f6f12f322ac47ea2e135eb42b8e743"
+}

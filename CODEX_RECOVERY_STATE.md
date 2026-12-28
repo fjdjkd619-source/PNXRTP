@@ -1,5 +1,9 @@
 # PNXRTP — предварительный пакет восстановления Codex
 
+## 2026-12-28 — strict 420s gate missed on 20GB workspace
+
+Exact routed art, Core 5c6feb78… and diagnostic flower/vine/disk-fixed adapter 61a3dc21… (not newer crop patch), seed 20261228, 20GB workspace, explicit heap-only test admission, reach256. Strict receipt FAIL at 420s, first observed targets 0/5. No structure failure or disk quota denial at post-deadline sample; 500+ anchors completed, generation continues. 600s extra diagnostic observation only, never upgrades strict verdict. See validation/evidence/routed-art-runtime/strict-420-miss-20gb.json. Need stopped-storage/restart only if all targets complete; no Nexuz/client claim. CI prior vine branch 52359688301 passed clean; latest crop branch run 52360947934 pending/compiling. Next performance diagnosis use profile flag and exact host/resource measurements, do not reduce reach or bypass durability.
+
 ## 2026-12-28 — exact crop age semantics
 
 Native mapping table at Core pin 9436675 proved nine incorrect/missing crop age conversions on the prior disk-fixed adapter. Beetroot age2 in actual R16 crop script mapped native growth2, expected4. Registered explicit domain mappings for beetroots (0,3,4,7), pitcher crop (0,1,3,5,7), torchflower (0,4), sweet berry (0..3), shelf mushroom (0,1); generic crop age alias no longer overlaps them. Diagnostic adapter 8169d027… 17/17 legal, 5 invalid rejected, 659/659 reverse and prior vine/flower checks PASS. Permanent native gate in VerifyPackBlockStates. Current full 420s smoke on prior disk-fixed adapter 61a3dc21… tests the earlier patches only. Full latest CI/runtime pending. Evidence routed-art-runtime/crop-age-mapping.json.
