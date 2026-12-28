@@ -778,3 +778,15 @@ Cold copy 184s, recovery 164289ms, stop1s; actual 5/5 ResumeProbe digests, stric
 ## Study06 fresh current integrated artifact — runtime evidence
 
 Exact clean Study06 current c5df6201 on 4.9GB tmpfs, fresh seed20261228, full reach256: five target save markers at 163s, 6567/6567 raw synchronous before physics, independent after-stop strict FAIL with 20 gravel differences, child0 runner1. 325499 CRC-valid WAL frames, 1365 completed anchors and 5 ACK. Controlled native diagnostic confirms 10/10 same-ID moves, native persisted raw pre/post states invariant; full-world trace pending. Same binaries on real workspace disk running, no Nexuz. Preserve strict gate, don't put production worlds on tmpfs. Validation-only trace binary changes only two Core classes, never packaged. See study06-fresh-profile.md.
+
+## Study06 disk A/B; Study07 draft
+
+Clean exact Study06 20GB workspace disk strict FAIL0/5 in 420s; 484/1089 anchors per target after stop, 96211 CRC-valid frames, no unfinished/repeated, 0 ACK, runner1/child0. Same artifact tmpfs markers 5/5 at 163s but strict physical FAIL; JFR storage-path force sensitivity (11,705 derived and 2,259 WAL >=1ms on disk; 1 derived, 0 WAL tmpfs). No weakening of WAL/index barriers. Full trace refused insufficient tmpfs free headroom while prior fixture present; moved verified stopped fixture, retried fresh with unchanged limits. Moon Pavilion separate art draft 8/8 native checks, 9 routes and 391 generated catalog, no change to main pack/CI; see study06-fresh-profile.md, STUDY07_RU.md.
+
+## Study07 integration
+
+Full restored benchmark compose matches separate tested Moon Pavilion candidate exact tree b7dfccdd…, 31 independently authored models with 248/248 native geometry trials, 230 reachable proxy goals, 43 native materials, 169 native routed roots, 391 profiles/658 reverse states. Previous 30 architecture and 53 biome profiles preserved. Updated Stage48 and exact input/state pins; clean CI next. No real terrain/client/host acceptance claimed. Study06 separately matched full native trace running.
+
+## Actual current Study06 gravity causal proof
+
+Separate fresh trace-only test: 37/37 native source/landing events, all 20 actual post-save strict differences attributable to exactly 12 same-entity moves in five columns (two intermediate cells net unchanged). Original direct-pair explain script refused the refill chain; chronological complete-component validator confirms net state sequence, rejects inconsistent transition. Prephysics 6567/6567, strict after-stop runner1/child0, WAL CRC325487/1365 anchors/5 ACK. Full proof of the particular native gravity mismatch, NOT general acceptance. See study06-full-native-gravel-trace-*.txt; preserve strict verifier, build robust postphysics acceptance and restart. Disk latency issue remains.

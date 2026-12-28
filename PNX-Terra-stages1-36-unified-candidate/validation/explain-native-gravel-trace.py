@@ -5,7 +5,6 @@ This explains a scoped failure, NEVER returns a persistence PASS or exempts a st
 The caller must establish the same-run log, WAL, DB and prephysics receipts.
 """
 import argparse
-from collections import Counter
 from pathlib import Path
 import re
 
@@ -23,29 +22,44 @@ def explain(log, mismatches, world):
         if layer!=0 or (x,y,z) in claimed: raise ValueError('nonprimary or duplicate mismatch')
         claimed[x,y,z]=(before,after)
     if not claimed: raise ValueError('no strict mismatch rows to explain')
-    moves={};seen=set()
+    moves={};seen=set();events=[]
     for m in TRACE.finditer(log):
         kind,num,w,x,y,z,replaced=m.groups(); pos=tuple(map(int,(x,y,z)))
         if w!=world: continue
         if (kind=='SOURCE') != (replaced is None): raise ValueError('malformed source/landing row')
         k=(kind,num)
         if k in seen: raise ValueError('duplicate event for native runtime ID')
-        seen.add(k);moves.setdefault(num,{})[kind]=(pos,replaced)
-    accounted=Counter(); pairs=[]
-    for num,move in moves.items():
-        if not any(row[0] in claimed for row in move.values()): continue
-        if set(move)!={'SOURCE','LANDING'}: raise ValueError('unpaired traced move affecting a mismatch')
-        src,_=move['SOURCE'];dst,replaced=move['LANDING']
-        if src[0]!=dst[0] or src[2]!=dst[2] or src[1]<=dst[1]: raise ValueError('not same-column downward motion')
-        if claimed.get(src)!=(GRAVEL,AIR) or claimed.get(dst)!=(replaced,GRAVEL): raise ValueError('trace endpoint differs from strict before/after state')
-        accounted[src]+=1;accounted[dst]+=1;pairs.append((num,src,dst,replaced))
-    if set(accounted)!=set(claimed) or any(v!=1 for v in accounted.values()): raise ValueError('strict difference set is not a one-to-one trace match')
-    return sorted(pairs,key=lambda p:(p[1],p[2]))
+        if kind=='LANDING' and ('SOURCE',num) not in seen: raise ValueError('landing without earlier source')
+        seen.add(k);moves.setdefault(num,{})[kind]=(pos,replaced);events.append((kind,num,pos,replaced))
+    # A cascade may vacate an intermediate cell and refill it with gravel from
+    # higher in the same column. That cell is correctly absent from the strict
+    # difference report. Include the complete connected move component, not
+    # just entities with one endpoint in the reported difference set.
+    relevant=set();cells=set(claimed)
+    changed=True
+    while changed:
+        changed=False
+        for num,move in moves.items():
+            if num in relevant or not any(row[0] in cells for row in move.values()): continue
+            if set(move)!={'SOURCE','LANDING'}: raise ValueError('unpaired traced move affecting a mismatch')
+            src,_=move['SOURCE'];dst,_=move['LANDING']
+            if src[0]!=dst[0] or src[2]!=dst[2] or src[1]<=dst[1]: raise ValueError('not same-column downward motion')
+            relevant.add(num);cells.update((src,dst));changed=True
+    initial={};current={}
+    for kind,num,pos,replaced in events:
+        if num not in relevant:continue
+        before,after=(GRAVEL,AIR) if kind=='SOURCE' else (replaced,GRAVEL)
+        if pos in current and current[pos]!=before:raise ValueError('inconsistent native trace state sequence')
+        initial.setdefault(pos,before);current[pos]=after
+    net={pos:(initial[pos],after) for pos,after in current.items() if initial[pos]!=after}
+    if net!=claimed:raise ValueError('strict difference set is not the exact net traced transition set')
+    pairs=[(num,moves[num]['SOURCE'][0],moves[num]['LANDING'][0],moves[num]['LANDING'][1]) for num in relevant]
+    return sorted(pairs,key=lambda p:(p[1],p[2])),len(net)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('native_log',type=Path);p.add_argument('strict_diff',type=Path);p.add_argument('--world',required=True);a=p.parse_args()
-    pairs=explain(a.native_log.read_text(errors='replace'),a.strict_diff.read_text(),a.world)
+    pairs,net=explain(a.native_log.read_text(errors='replace'),a.strict_diff.read_text(),a.world)
     for num,src,dst,before in pairs: print(f'{num}\t{src}\t{dst}\t{before}')
-    print(f'NATIVE_GRAVEL_TRACE_EXPLAINS {len(pairs)*2} strict differences by {len(pairs)} same-run moves; strict persistence verdict UNCHANGED')
+    print(f'NATIVE_GRAVEL_TRACE_EXPLAINS {net} strict differences by {len(pairs)} same-run moves; strict persistence verdict UNCHANGED')
 
 if __name__=='__main__':main()

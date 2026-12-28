@@ -5256,6 +5256,209 @@
       },
       "maximum_origin_y": 282,
       "script_sha256": "597b147883fb6c662e4724a83b648b6cdcb5d120ccbcf09cf45e5ca51f649a6b"
+    },
+    "fantasy_moon_pavilion": {
+      "bounds_nonair": [
+        -43,
+        -3,
+        -44,
+        43,
+        58,
+        43
+      ],
+      "dimensions": [
+        87,
+        62,
+        88
+      ],
+      "explicit_cells": 44073,
+      "occupied_nonair": 43953,
+      "air_clearance": 120,
+      "distinct_materials": 16,
+      "counts": {
+        "air": 120,
+        "amethyst_block": 8,
+        "azalea_leaves": 10,
+        "bookshelf": 96,
+        "dark_oak_planks": 252,
+        "dark_prismarine": 3727,
+        "deepslate_tiles": 528,
+        "flowering_azalea_leaves": 26,
+        "gold_block": 267,
+        "moss_block": 202,
+        "polished_andesite": 1526,
+        "polished_deepslate": 28760,
+        "quartz_bricks": 2577,
+        "sea_lantern": 69,
+        "smooth_quartz": 5481,
+        "stone_bricks": 36,
+        "water": 388
+      },
+      "voxel_sha256": "72955217cacfe2a1a7741843cd9c3562b40355cd52e216d6b89b1e7995ec831a",
+      "goals": [
+        [
+          "south approach",
+          0,
+          2,
+          -40
+        ],
+        [
+          "moon court",
+          0,
+          2,
+          -7
+        ],
+        [
+          "west pool promenade",
+          -28,
+          2,
+          -18
+        ],
+        [
+          "east pool promenade",
+          28,
+          2,
+          -18
+        ],
+        [
+          "west gallery",
+          -32,
+          2,
+          6
+        ],
+        [
+          "east gallery",
+          32,
+          2,
+          6
+        ],
+        [
+          "rear shrine",
+          0,
+          2,
+          25
+        ],
+        [
+          "west archives",
+          -25,
+          3,
+          17
+        ],
+        [
+          "east archives",
+          25,
+          3,
+          17
+        ]
+      ],
+      "bounds_all_writes": [
+        -43,
+        -3,
+        -44,
+        43,
+        58,
+        43
+      ],
+      "cuboids": 2297,
+      "routes": {
+        "flat_walkable_cells": 9316,
+        "reachable_from_entry": 7461,
+        "goals": [
+          {
+            "label": "south approach",
+            "position": [
+              0,
+              2,
+              -40
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "moon court",
+            "position": [
+              0,
+              2,
+              -7
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west pool promenade",
+            "position": [
+              -28,
+              2,
+              -18
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east pool promenade",
+            "position": [
+              28,
+              2,
+              -18
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west gallery",
+            "position": [
+              -32,
+              2,
+              6
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east gallery",
+            "position": [
+              32,
+              2,
+              6
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "rear shrine",
+            "position": [
+              0,
+              2,
+              25
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west archives",
+            "position": [
+              -25,
+              3,
+              17
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east archives",
+            "position": [
+              25,
+              3,
+              17
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "maximum_origin_y": 261,
+      "script_sha256": "fa87cdd079e9d135dca89ef18d3b656baa894d11f2fe56ee74113f3ee307b8bc"
     }
   },
   "files": {
@@ -5498,6 +5701,14 @@
     "features/fantasy/ruined_watchtowers.yml": {
       "before": "ce2dcf5ebc33049236dab22d074a519aeb33cb03f797ff598480f52c73e791bf",
       "after": "bcb396b13d04b814a7da24e4edcc97489ecf8d19c87fbedfc173a4cf2ea139a7"
+    },
+    "structures/fantasy/fantasy_moon_pavilion.tesf": {
+      "before": "ce503ef3d45eb022306f6079e6a87beaed8114ea0fc8337d15216318af335be4",
+      "after": "fa87cdd079e9d135dca89ef18d3b656baa894d11f2fe56ee74113f3ee307b8bc"
+    },
+    "features/fantasy/moon_pavilions.yml": {
+      "before": "84e638b0cf73a3ad2aff4ad110082da403740581299512fb4f92f336a8fcca5d",
+      "after": "77bd489ec6c98ac0901aecd9d7c0c5b93775e72c9a12643989446a645ef92108"
     },
     "biomes/cave/fantasy/fantasy_moss_grotto.yml": {
       "before": "5cdd9f6402e58e09e17bfaa37ce2c1aea2f6743158829663ab0cc91a2a9c01f0",
@@ -5856,8 +6067,8 @@
       "after": "1e01f364508de65c43fae85479ef7050bc9acac6eafcb6c5277828cd106181c0"
     }
   },
-  "candidate_tree_sha256": "3e6d70e2f8034db5385a1be30dfe430301750e220b0523f4c7e6a4c4a634b08b",
+  "candidate_tree_sha256": "b7dfccdd5990d4008576878a46c09aacbdf2c03410e6076ee52908dc2fbda07f",
   "candidate_files": 1591,
-  "changed_or_new_paths": 147,
-  "base_unchanged_files": 1444
+  "changed_or_new_paths": 149,
+  "base_unchanged_files": 1442
 }

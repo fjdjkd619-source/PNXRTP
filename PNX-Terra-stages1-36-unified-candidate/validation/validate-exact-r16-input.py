@@ -17,6 +17,7 @@ def require(test,msg):
     if not test: raise ValueError(msg)
 
 
+STUDY07_ART_TREE = "b7dfccdd5990d4008576878a46c09aacbdf2c03410e6076ee52908dc2fbda07f"
 STUDY06_ART_TREE = "3e6d70e2f8034db5385a1be30dfe430301750e220b0523f4c7e6a4c4a634b08b"
 STUDY05_ART_TREE = "a3bd07ca880323b2d6b2325801d5e14833bedaacbf9ee78887865d0ef9bcbdef"
 STUDY04_ART_TREE = "c0137703b8f87ffe0780d5573cc5c364471ac697633e19dbd7dda659687c296c"
@@ -37,7 +38,7 @@ def validate(pack, jar=None, private_wide_147=False, hospice_diagnostic=False, r
         if jar:
             with jar.open('rb') as f:require(hashlib.file_digest(f,'sha256').hexdigest()=='96e271c41e6d56481c898c7763d33900906fcc00d8e585b1db631862d4bf64df','wrong corrected wide-147 adapter')
     elif routed_art:
-        require(tree in (ART_ROUTED_TREE, STUDY03_ART_TREE, STUDY04_ART_TREE, STUDY05_ART_TREE, STUDY06_ART_TREE),'wrong routed R16 art tree')
+        require(tree in (ART_ROUTED_TREE, STUDY03_ART_TREE, STUDY04_ART_TREE, STUDY05_ART_TREE, STUDY06_ART_TREE, STUDY07_ART_TREE),'wrong routed R16 art tree')
     else:
         require(tree==contract['tree_sha256'],'exact R16 content hash mismatch; historical rules cannot substitute')
     conf=yaml.safe_load((pack/'pack.yml').read_bytes())
