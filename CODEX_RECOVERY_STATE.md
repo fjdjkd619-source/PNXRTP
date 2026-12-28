@@ -847,3 +847,8 @@ Remote prior build b6249bb2/CI 52388411754 PASS (parity restored for durable pre
 ## Study04 fresh full reach, prephysics and closed storage
 
 Strict 420s FAIL 0/5; late 5/5 ~1485s. 5 synchronous raw prephysics exact hashes, 6567/6567; independently closed physical LevelDB exact 6567/6567 and 5 ACK. 325547 CRC-valid frames, 1365 anchors, child0, runner1 solely late acceptance. Verified private stopped fixture PNXRTP-study04-fresh-stopped-wal-leveldb-fixture.zip (SHA a415f3ee…), restorable with exact content/Core; cold copy running. See validation/evidence/routed-art-runtime/study04-fresh-prephysics.md. No Nexuz, no client, do not claim throughput. Study05 clean CI 52390974681 PASS; Study06 52392223159 pending.
+
+
+## Fresh Study04 cold restart PASS; Study06 clean CI PASS
+
+Cold copy 184s, recovery 164289ms, stop1s; actual 5/5 ResumeProbe digests, strict native 6567/6567 states before and after, 5/5 terrain fingerprints exact, WAL SHA70defbca… byte identical, runner EXIT0, no repeated population. Fresh gate remains FAIL 1485s vs420. CI 52392223159 SUCCESS on c5df6201 (Study06 30 models); artifact18088554837 metadata SHA034a4a0bf46e07add5e2bdb7b08b7c10330f87f2822b291dc6d826f0f07816d1. Download exact new CI, run fresh isolated profile using Study06 pack, do not mix with old fixture. Retained exact prior stopped Study04 fixture in private Library with documented name/hash. Prioritize real throughput at full reach and art terrain fit. No Nexuz/client.

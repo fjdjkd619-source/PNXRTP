@@ -1,5 +1,7 @@
 # PNXRTP / Fantasy R16 – проверяемая матрица текущей приёмки
 
+**Холодный запуск новой изолированной копии PASS:** 5/5 на 184s, штатная остановка 1s, WAL байт-в-байт, 6567/6567 строгих состояний до и после, совпали все 5 raw terrain hashes. Fresh gate 420s всё ещё FAIL. Чистая сборка Study06 CI 52392223159 SUCCESS, артефакт 18088554837. [Полные доказательства](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/study04-fresh-prephysics.md).
+
 **Свежий Study04, локальная проверка:** 5/5 реальных raw readback до физики, все 6567/6567 projected states; после штатной остановки строгая физическая LevelDB проверка также 6567/6567. WAL 325547 CRC frames, 1365 anchors, 5 ACK. Строгий 420s дедлайн 0/5 FAIL, поздние 5/5 за ~1485s. Холодная копия проверяется. [Доказательства](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/study04-fresh-prephysics.md).
 
 **Study06:** 30 авторских архитектур, 240/240 native guard, 221 proxy goals, 169 маршрутов, 391 профилей, 658 native reverse. 53 биомных профиля прежней редакции сохранены. Отдельно реальный sky locator: 11/12 чистых мест; одно пересечение 20 674 клеток, предложен безопасный Y=219. [Study06](recovery-r16/art/STUDY06_RU.md). 0/150 и 0/60 полной приёмки. Не ставить на Nexuz.
