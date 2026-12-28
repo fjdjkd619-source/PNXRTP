@@ -70,6 +70,16 @@ public abstract class Generator implements BlockID {
         return this.structureBoundsCache;
     }
 
+    /** Opt in only when a generator defines explicit, independently resumable stage boundaries. */
+    public boolean usesBoundedGenerationDemand() {
+        return false;
+    }
+
+    /** Called on the generation worker only for chunks whose own initial lighting succeeded. */
+    public CompletableFuture<Void> afterInitialLighting(IChunk chunk) {
+        return CompletableFuture.completedFuture(null);
+    }
+
     /**
      * Returns the ordered generation tasks provided by this generator.
      *
@@ -111,26 +121,28 @@ public abstract class Generator implements BlockID {
      * @param task generation task
      */
     public final void runGenerationTask(IChunk chunk, ChunkGenerationTask task) {
+        runGenerationTaskAsync(chunk, task).join();
+    }
+
+    /** Executes a generation task as an asynchronous chain of generation stages. */
+    public final @NotNull CompletableFuture<Void> runGenerationTaskAsync(
+            @NotNull IChunk chunk, @NotNull ChunkGenerationTask task) {
         Preconditions.checkNotNull(chunk);
-
         Preconditions.checkNotNull(task);
-
         final ChunkGenerateContext context = new ChunkGenerateContext(this, level, chunk);
-
         GenerateStage stage = findStage(task.firstStage());
-
         if (stage == null) {
             throw new IllegalStateException("Generation stage '" + task.firstStage() + "' does not exist in generator '" + getName() + "'");
         }
-
+        CompletableFuture<Void> completion = CompletableFuture.completedFuture(null);
         while (stage != null) {
-            stage.apply(context);
-            if (stage.name().equals(task.lastStage())) return;
-
-            stage = stage.getNextStage();
+            GenerateStage current = stage;
+            completion = completion.thenCompose(ignored -> current.applyAsync(context));
+            if (current.name().equals(task.lastStage())) return completion;
+            stage = current.getNextStage();
         }
-
-        throw new IllegalStateException("Generation task '" + task.name() + "' reached the end of generator '" + getName() + "' before stage '" + task.lastStage() + "'");
+        return CompletableFuture.failedFuture(new IllegalStateException("Generation task '" + task.name()
+                + "' reached the end of generator '" + getName() + "' before stage '" + task.lastStage() + "'"));
     }
 
     private GenerateStage findStage(String name) {

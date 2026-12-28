@@ -128,6 +128,7 @@ public abstract class Entity extends Location implements Metadatable, EntityID {
     public static final Entity[] EMPTY_ARRAY = new Entity[0];
     protected final ActorDataMap actorDataMap = new ActorDataMap();
     public static AtomicLong entityCount = new AtomicLong(1);
+    private static final ThreadLocal<Boolean> GENERATION_ENTITY_CREATION = ThreadLocal.withInitial(() -> false);
     public final List<Entity> passengers = new ArrayList<>();
     public final AxisAlignedBB offsetBoundingBox = new SimpleAxisAlignedBB(0, 0, 0, 0, 0, 0);
     protected final Map<Integer, Player> hasSpawned = new ConcurrentHashMap<>();
@@ -281,6 +282,9 @@ public abstract class Entity extends Location implements Metadatable, EntityID {
     private int maxHealth = 20;
     protected String name;
     private volatile boolean initialized;
+    private boolean generationActivationPending;
+    private boolean generationRegisteredForSave;
+    private boolean generationActivationComplete;
     protected volatile boolean saveWithChunk = true;
     private final Map<String, Integer> intProperties = new LinkedHashMap<>();
     private final Map<String, Float> floatProperties = new LinkedHashMap<>();
@@ -563,6 +567,19 @@ public abstract class Entity extends Location implements Metadatable, EntityID {
     public static Entity createEntity(@NotNull String identifier, @NotNull IChunk chunk, @NotNull CompoundTag nbt, @Nullable Object... args) {
         Identifier.assertValid(identifier);
         return Registries.ENTITY.provideEntity(identifier, chunk, nbt, args);
+    }
+    /** Construct an entity for a durable generation transaction without registering or scheduling it. */
+    @Nullable
+    public static Entity createEntityForGeneration(@NotNull String identifier, @NotNull IChunk chunk,
+                                                   @NotNull CompoundTag nbt) {
+        boolean previous = GENERATION_ENTITY_CREATION.get();
+        GENERATION_ENTITY_CREATION.set(true);
+        try {
+            return createEntity(identifier, chunk, nbt);
+        } finally {
+            if (previous) GENERATION_ENTITY_CREATION.set(true);
+            else GENERATION_ENTITY_CREATION.remove();
+        }
     }
 
     /**
@@ -1041,6 +1058,7 @@ public abstract class Entity extends Location implements Metadatable, EntityID {
         this.temporalVector = new Vector3();
         this.justCreated = true;
         this.nbt = nbt;
+        this.generationActivationPending = GENERATION_ENTITY_CREATION.get();
 
         ListTag<StringTag> definitionsTag = this.nbt.getList("definitions", StringTag.class);
         for (StringTag definition : definitionsTag.getAll()) {
@@ -1129,6 +1147,12 @@ public abstract class Entity extends Location implements Metadatable, EntityID {
             this.initEntity();
             if (this.closed || this.initialized) return;
             this.initialized = true;
+            if (this.generationActivationPending) {
+                EntitySpawnEvent event = new EntitySpawnEvent(this);
+                this.server.getPluginManager().callEvent(event);
+                if (event.isCancelled()) this.close(false);
+                return;
+            }
 
             this.chunk.addEntity(this);
             this.level.addEntity(this);
@@ -1148,6 +1172,38 @@ public abstract class Entity extends Location implements Metadatable, EntityID {
         }
     }
 
+    /** Register in the chunk save set without exposing the entity to Level ticking or clients. */
+    public final boolean registerForGenerationSave() {
+        if (this.closed || !this.generationActivationPending) return false;
+        if (this.generationRegisteredForSave) return true;
+        this.chunk.addEntity(this);
+        this.generationRegisteredForSave = true;
+        return true;
+    }
+
+    /** Activate a staged entity only after its owning chunk save succeeds. */
+    public final boolean activateAfterGenerationCommit() {
+        if (this.closed) return false;
+        if (this.generationActivationComplete) return true;
+        if (!this.generationActivationPending || !this.generationRegisteredForSave) return false;
+        this.level.addEntity(this);
+        this.scheduleUpdate();
+        this.lastUpdate = this.level.getTick();
+        this.spawnToAll();
+        this.generationActivationPending = false;
+        this.generationActivationComplete = true;
+        return true;
+    }
+
+    /** True while the entity is staged and not yet exposed to Level ticking. */
+    public final boolean isGenerationActivationPending() {
+        return this.generationActivationPending;
+    }
+
+    /** True after the entity has been inserted into its chunk's durable save set. */
+    public final boolean isGenerationRegisteredForSave() {
+        return this.generationRegisteredForSave;
+    }
     public Set<String> typeFamily() {
         if (isCustomEntity()) {
             return meta().getStringSet(CustomEntityComponents.TYPE_FAMILY);
@@ -6446,6 +6502,14 @@ public abstract class Entity extends Location implements Metadatable, EntityID {
 
     public void close() {
         close(true);
+    }
+
+    /**
+     * Remove an entity created by a generation transaction without firing a cancellable
+     * EntityDespawnEvent. This is reserved for rollback before the generation WAL is acknowledged.
+     */
+    public final void closeForGenerationRollback() {
+        close(false);
     }
 
     private void close(boolean despawn) {

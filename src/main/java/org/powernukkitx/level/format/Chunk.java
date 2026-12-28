@@ -782,6 +782,7 @@ public class Chunk implements IChunk {
             }
 
             section.setBlockState(x, localY, z, blockstate, layer, oldState);
+            if (oldState != blockstate) protectSeasonalColumn(x, z);
 
             if (oldState != blockstate && ChunkRainHeightMap.isCached(this, x, z) && (ChunkRainHeightMap.obstructsRain(blockstate) != ChunkRainHeightMap.obstructsRain(oldState))) {
                 ChunkRainHeightMap.invalidateAfterBlockChange(this, x, y, z);
@@ -806,14 +807,43 @@ public class Chunk implements IChunk {
 
     @Override
     public void setBlockState(int x, int y, int z, BlockState blockstate, int layer) {
+        writeState(x, y, z, blockstate, layer, null, 0, 0);
+    }
+
+    public interface RegionalClimate {
+        void tickSurface(Level level, Chunk chunk);
+    }
+
+    public static final String SURFACE_KEY = "terra:seasonal_surface_v1";
+
+    void protectSeasonalColumn(int x, int z) {
+        if (!isGenerationComplete() || !extraData.containsIntArray(SURFACE_KEY)) return;
+        int[] columns = extraData.getIntArray(SURFACE_KEY);
+        if (columns.length == 256) columns[z * 16 + x] = -1;
+    }
+
+    public boolean changeSurface(int x, int y, int z, BlockState expected, BlockState replacement,
+                                 int previous, int next) {
+        return writeState(x, y, z, replacement, 0, expected, previous, next);
+    }
+
+    private boolean writeState(int x, int y, int z, BlockState blockstate, int layer,
+                               BlockState expected, int previous, int next) {
         long blockStamp = blockLock.writeLock();
         long heightAndBiomeStamp = 0L;
 
         try {
-            setChangedForSave();
+
             ChunkSection section = getOrCreateSection(y >> 4);
             int localY = y & 0x0f;
             BlockState oldState = section.getBlockState(x, localY, z, layer);
+            int[] columns = null;
+            if (expected != null) {
+                columns = extraData.getIntArray(SURFACE_KEY);
+                if (columns.length != 256 || columns[z * 16 + x] != previous || previous < 0
+                        || oldState != expected || section.getBlockState(x, localY, z, 1) != BlockAir.STATE) return false;
+            }
+            setChangedForSave();
             int oldHeightMask = 0;
             int newHeightMask = 0;
 
@@ -827,6 +857,8 @@ public class Chunk implements IChunk {
             }
 
             section.setBlockState(x, localY, z, blockstate, layer, oldState);
+            if (columns != null) columns[z * 16 + x] = next;
+            else if (oldState != blockstate) protectSeasonalColumn(x, z);
 
             if (oldState != blockstate && ChunkRainHeightMap.isCached(this, x, z) && (ChunkRainHeightMap.obstructsRain(blockstate) != ChunkRainHeightMap.obstructsRain(oldState))) {
                 ChunkRainHeightMap.invalidateAfterBlockChange(this, x, y, z);
@@ -837,6 +869,7 @@ public class Chunk implements IChunk {
             }
 
             updateBorderBlockMap(x, z, oldState, blockstate);
+            return true;
         } finally {
             if (heightAndBiomeStamp != 0L) {
                 heightAndBiomeLock.unlockWrite(heightAndBiomeStamp);

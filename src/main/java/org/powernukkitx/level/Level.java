@@ -1078,6 +1078,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     }
 
     public void close() {
+        LevelLifecycleHooks.fire(this);
         this.closing.set(true);
         this.chunkIoTaskTracker.stopAccepting();
 
@@ -3093,7 +3094,14 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         if (tickSpeed <= 0) return;
 
         if (requireProvider() instanceof LevelDBProvider levelDBProvider) {
-            levelDBProvider.tickBiomeSnowPrecipitation(chunk, tickSpeed);
+            if (generator instanceof Chunk.RegionalClimate climate && getDimensionData().getDimensionId() == DIMENSION_OVERWORLD) {
+                if (chunk instanceof Chunk live && live.isGenerationComplete() && live.isAvailable()
+                        && ((getCurrentTick() + 31L * live.getX() + 17L * live.getZ()) & 15) == 0 && live.getExtraData().containsIntArray(Chunk.SURFACE_KEY)) {
+                    climate.tickSurface(this, live);
+                }
+            } else {
+                levelDBProvider.tickBiomeSnowPrecipitation(chunk, tickSpeed);
+            }
         }
 
         long randomTick = chunk.getRandomBlockUpdateScheduler().getLastTick() + tickSpeed;
@@ -5894,6 +5902,17 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         queueRuntimeLightingUpdate(chunk, x, blockY, z, layer, statePrevious, state, oldSkyStart);
     }
 
+    public void changeRegionalSurface(Chunk chunk, int x, int y, int z, BlockState expected,
+                                      BlockState replacement, int previous, int next) {
+        if (isClosing() || getChunkIfLoaded(x >> 4, z >> 4) != chunk || !chunk.isGenerationComplete()
+                || !chunk.isAvailable() || expected == null || replacement == null) return;
+        int sky = getRuntimeDirectSkyStart(chunk, x & 15, z & 15);
+        if (chunk.changeSurface(x & 15, y, z & 15, expected, replacement, previous, next)) {
+            addBlockChange(x, y, z, 0);
+            queueRuntimeLightingUpdate(chunk, x, y, z, 0, expected, replacement, sky);
+        }
+    }
+
     /**
      * @param x the x
      * @param y the y
@@ -7424,8 +7443,37 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         return this.chunkGenerationManager.isGenerating(x, z);
     }
 
+    public boolean hasCompleteChunkGenerationDemand(int x, int z) {
+        return this.chunkGenerationManager.hasCompleteDemand(x, z);
+    }
+
+    public ChunkGenerationManager.GenerationDiagnostic getChunkGenerationDiagnostic(int x, int z) {
+        return this.chunkGenerationManager.getGenerationDiagnostic(x, z);
+    }
+
     public void generateChunk(int x, int z) {
         generateChunk(x, z, false);
+    }
+
+    /**
+     * Halts generation for this Level lifetime after a confirmed permanent durable-state failure.
+     * Closing/reopening the Level is the recovery boundary. Ordinary transient failures must not
+     * call this API. Existing generation futures fail; no completion state is synthesized.
+     *
+     * @param failure explicit permanent marker preserving the original durable-state cause
+     */
+    public void haltChunkGeneration(org.powernukkitx.level.generator.PermanentGenerationException failure) {
+        chunkGenerationManager.haltPermanently(failure);
+    }
+
+    /**
+     * Requests generation through a stable stage boundary. Used by Terra dependency anchors
+     * to stop after durable population without entering cross-chunk target finalization.
+     */
+    public CompletableFuture<IChunk> requestChunkGenerationToState(
+            int x, int z, ChunkGenerationState targetState) {
+        // A headless explicit COMPLETE (e.g. restart verification) must drive lighting neighbours.
+        return this.chunkGenerationManager.requestToState(x, z, targetState, targetState == ChunkGenerationState.COMPLETE);
     }
 
     public void generateChunk(int x, int z, boolean force) {

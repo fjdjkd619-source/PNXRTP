@@ -3081,9 +3081,10 @@ public class Player extends EntityHuman implements CommandSender, ChunkLoader, I
     }
 
     protected boolean isInitialSpawnReady() {
-        if (!this.loggedIn || this.spawned || !this.initialRespawnReady) return false;
-        if (this.playerChunkManager.getInitialLoadedChunksScore() <= INITIAL_SPAWN_CHUNK_LIMIT) return false;
-        return this.playerChunkManager.getLevelChunksSentSinceStart() > INITIAL_SPAWN_CHUNK_LIMIT;
+        // Restore the upstream configurable sent-chunk threshold while preserving
+        // the standalone Core's respawn handshake and accepted-packet accounting.
+        return this.loggedIn && !this.spawned && this.initialRespawnReady
+                && this.chunkLoadCount >= this.spawnThreshold;
     }
 
     /**

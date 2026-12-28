@@ -4,11 +4,22 @@ import org.powernukkitx.Server;
 import com.google.common.base.Preconditions;
 
 import java.util.concurrent.Executor;
+import java.util.concurrent.CompletableFuture;
 
 public abstract class GenerateStage {
     private GenerateStage next;
 
     public abstract void apply(ChunkGenerateContext context);
+
+    /** Executes synchronously by default, while allowing stages to expose async barriers. */
+    public CompletableFuture<Void> applyAsync(ChunkGenerateContext context) {
+        try {
+            apply(context);
+            return CompletableFuture.completedFuture(null);
+        } catch (Throwable failure) {
+            return CompletableFuture.failedFuture(failure);
+        }
+    }
 
     public abstract String name();
 

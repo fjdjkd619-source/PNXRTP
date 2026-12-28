@@ -168,6 +168,7 @@ public class UnsafeChunk {
         }
 
         section.setBlockState(x, localY, z, blockstate, layer, oldState);
+        if (oldState != blockstate) chunk.protectSeasonalColumn(x, z);
 
         if (oldState != blockstate) {
             if (ChunkRainHeightMap.isCached(chunk, x, z) && (ChunkRainHeightMap.obstructsRain(blockstate) != ChunkRainHeightMap.obstructsRain(oldState))) {
@@ -198,6 +199,7 @@ public class UnsafeChunk {
         }
 
         section.setBlockState(x, localY, z, blockstate, layer, oldState);
+        if (oldState != blockstate) chunk.protectSeasonalColumn(x, z);
 
         if (oldState != blockstate) {
             if (ChunkRainHeightMap.isCached(chunk, x, z) && (ChunkRainHeightMap.obstructsRain(blockstate) != ChunkRainHeightMap.obstructsRain(oldState))) {

@@ -246,6 +246,15 @@ public final class LevelDBStorage {
     }
 
     public void writeChunk(IChunk chunk) throws IOException {
+        writeChunk(chunk, false);
+    }
+
+    /** Writes the complete chunk/actor/metadata batch with LevelDB's synchronous durability boundary. */
+    public void writeChunkDurable(IChunk chunk) throws IOException {
+        writeChunk(chunk, true);
+    }
+
+    private void writeChunk(IChunk chunk, boolean durable) throws IOException {
         if (chunk.getGenerationState() != ChunkGenerationState.COMPLETE) return;
 
         LevelChunkMetaData persistedMetaData = null;
@@ -264,7 +273,7 @@ public final class LevelDBStorage {
             writeChunkActorData(writeBatch, chunk);
             persistedMetaData = prepareChunkMetaData(writeBatch, chunk);
             writeLevelChunkMetaDataDictionary(writeBatch);
-            writeBatch(writeBatch);
+            writeBatch(writeBatch, durable);
         }
 
         if (biomeStateVersion >= 0) {
@@ -483,8 +492,12 @@ public final class LevelDBStorage {
      * @param writeBatch batch to commit
      */
     public void writeBatch(WriteBatch writeBatch) {
+        writeBatch(writeBatch, false);
+    }
+
+    private void writeBatch(WriteBatch writeBatch, boolean sync) {
         WriteOptions writeOptions = new WriteOptions();
-        writeOptions.sync(false);
+        writeOptions.sync(sync);
         this.db.write(writeBatch, writeOptions);
     }
 

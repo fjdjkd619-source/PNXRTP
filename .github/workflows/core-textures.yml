@@ -1,0 +1,46 @@
+name: Standalone Core with resource packs
+on:
+  push:
+    branches: [work/core-textures-20261228]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build and core regression tests
+        run: ./gradlew --build-cache --parallel --max-workers=2 buildForGithubAction test --tests org.powernukkitx.level.generator.ReplayedBoundedGenerationTest --stacktrace
+      - name: Package runnable server
+        run: |
+          mkdir -p build/core-textures
+          cp build/powernukkitx.jar CORE_TEXTURES_RU.md build/core-textures/
+          cp -r resource_packs optional_resource_packs build/core-textures/
+          cd build/core-textures
+          sha256sum powernukkitx.jar resource_packs/*.mcpack optional_resource_packs/*.mcpack > SHA256SUMS
+      - name: Upload standalone server
+        uses: actions/upload-artifact@v4
+        with:
+          name: PNXRTP-Core-Textures
+          path: build/core-textures/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Native fresh-world and restart smoke
+        run: python3 tools/ci/core_texture_smoke.py build/powernukkitx.jar build/core-texture-smoke
+      - name: Upload test and runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PNXRTP-Core-Textures-Verification
+          path: |
+            build/test-results/test/
+            build/core-texture-smoke/*.log
+            build/core-texture-smoke/result.json
+          if-no-files-found: warn
