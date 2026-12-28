@@ -1,0 +1,5 @@
+# Height predicate before tag predicate — experimental patch66
+
+The post-cache JFR showed 820/4235 first relevant execution samples in ReplaceExtrusion.extrude. Patch66 applies after patch60, moving the existing pure vertical range check before tag lookup. Does not change the half-open range, sampler, tag, biome weights, geometry or seed. Not activated in apply-stages1-55.sh yet.
+
+Native addon contract: original patch60 addon failed on 384000 height/tag context requests (expected 48000); candidate source-compiled ReplaceExtrusion class passed 48000 context queries and unchanged 24000 noise samples, all 384000 resulting biome identities, lower/upper boundary and self cases. Same exact native API, no mocked extrusion. Diagnostic adapter for Study03 differs from cache+catalog baseline only by one embedded Terra-biome-provider-extrusion addon; bundle verification 37/37. Exact 51200 provider coordinate +16 terrain-only comparison on Study03 started; do not activate patch66 until it passes. Next: if equivalent, append to apply stages and native CI gate, then run strict full reach smoke (no host or client claim).
