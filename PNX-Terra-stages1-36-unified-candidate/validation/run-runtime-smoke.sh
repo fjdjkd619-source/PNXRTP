@@ -742,8 +742,19 @@ dump_profile() {
   capture_process_memory
   # PNX uses Runtime.halt on normal shutdown, so dumponexit alone can leave a zero-byte JFR.
   if [[ "${PNX_TERRA_PROFILE_SMOKE:-false}" == true && -n "$PID" ]] && kill -0 "$PID" 2>/dev/null; then
-    timeout 10s jcmd "$PID" JFR.dump "filename=$OUTPUT_DIR/before-stop.jfr" \
-      > "$OUTPUT_DIR/profile-status.txt" 2>&1 || record_event profile_dump_failed
+    # Sandbox attach sockets can be unavailable. Ask the in-process diagnostic
+    # agent first; a periodic snapshot is retained even if the request times out.
+    : > "$OUTPUT_DIR/profile.request"
+    for _ in {1..10}; do
+      [[ -e "$OUTPUT_DIR/profile.request" ]] || break
+      sleep 1
+    done
+    if [[ -s "$OUTPUT_DIR/before-stop.jfr" ]]; then
+      printf 'in-process snapshot available\n' > "$OUTPUT_DIR/profile-status.txt"
+    else
+      timeout 10s jcmd "$PID" JFR.dump "filename=$OUTPUT_DIR/before-stop.jfr" \
+        > "$OUTPUT_DIR/profile-status.txt" 2>&1 || record_event profile_dump_failed
+    fi
   fi
 }
 capture_limits() {
@@ -890,8 +901,13 @@ if [[ -n "${PNX_TERRA_SMOKE_TARGET_CHUNK_X:-}" || -n "${PNX_TERRA_SMOKE_TARGET_C
   )
 fi
 if [[ "${PNX_TERRA_PROFILE_SMOKE:-false}" == true ]]; then
+  profile_agent="$OUTPUT_DIR/profile-agent"; mkdir -p "$profile_agent/classes"
+  javac --release 21 -proc:none -d "$profile_agent/classes" "$ROOT/validation/RuntimeProfileSnapshotAgent.java"
+  printf 'Premain-Class: RuntimeProfileSnapshotAgent\n\n' > "$profile_agent/MANIFEST.MF"
+  jar cfm "$profile_agent/agent.jar" "$profile_agent/MANIFEST.MF" -C "$profile_agent/classes" .
   TRACE_ARGS+=(-XX:NativeMemoryTracking=summary "-Xlog:gc*,safepoint:file=$OUTPUT_DIR/gc.log:uptime,level,tags:filecount=3,filesize=8m"
-    "-XX:StartFlightRecording=filename=$OUTPUT_DIR/smoke.jfr,settings=default,maxsize=64m,dumponexit=true")
+    "-XX:StartFlightRecording=settings=default,maxsize=64m,dumponexit=false,jdk.FileForce#threshold=1ms"
+    "-javaagent:$profile_agent/agent.jar=$OUTPUT_DIR")
 fi
 phase() {
   SMOKE_PHASE="$1"

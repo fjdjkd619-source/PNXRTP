@@ -207,6 +207,23 @@ jobs:
             --adapter "$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar" \
             | tee "$RUNNER_TEMP/r16-native-states.log"
 
+      - name: Verify native biome query pack-identity cache
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          export JAVA_HOME="$JAVA_HOME_25_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          ADAPTER="$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
+          WORK="$(mktemp -d "$RUNNER_TEMP/biome-cache-contract.XXXXXXXX")"
+          python3 "$CANDIDATE/validation/verify-pinned-addon-bundle.py" "$ADAPTER"
+          unzip -q "$ADAPTER" 'addons/*.jar' -d "$WORK"
+          mkdir "$WORK/classes"
+          CP="$ADAPTER:$WORK/addons/*:$WORK/addons/bootstrap/*"
+          javac --release 21 -proc:none -cp "$CP" -d "$WORK/classes" "$CANDIDATE/validation/BiomeTagQueryCacheTest.java"
+          java -Xmx256m -XX:ActiveProcessorCount=2 -cp "$WORK/classes:$CP" BiomeTagQueryCacheTest
+
       - name: Verify native disk quota and permanent journal failure contracts
         if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
         shell: bash

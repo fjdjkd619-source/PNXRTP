@@ -36,7 +36,8 @@ for patch in \
   "$ROOT/patches/60-inline-extrusion-range.patch" \
   "$ROOT/patches/61-publish-context-and-biome-tags.patch" \
   "$ROOT/patches/62-registry-replacement-and-views.patch" \
-  "$ROOT/patches/63-fixed-terra-addon-build-identity.patch"; do
+  "$ROOT/patches/63-fixed-terra-addon-build-identity.patch" \
+  "$ROOT/patches/65-biome-tag-query-identity-cache.patch"; do
   echo "Applying $(basename "$patch")"
   git -C "$TERRA" apply --check "$patch"
   git -C "$TERRA" apply "$patch"
