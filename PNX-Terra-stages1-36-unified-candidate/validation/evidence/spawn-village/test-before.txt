@@ -1,0 +1,3 @@
+Exception in thread "main" java.lang.AssertionError: original village bounds are stale
+	at org.powernukkitx.terra.crosschunk.bounds.SpawnVillageBoundsProfileTest.require(SpawnVillageBoundsProfileTest.java:67)
+	at org.powernukkitx.terra.crosschunk.bounds.SpawnVillageBoundsProfileTest.main(SpawnVillageBoundsProfileTest.java:11)
