@@ -112,6 +112,16 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         scheduler.beginClose();
     }
 
+    /**
+     * Report a late persistence failure, outside scheduler/runtime locks. Task failures already
+     * reach Core through their futures; a post-COMPLETE acknowledgement needs this explicit bridge.
+     */
+    public void reportJournalFailure(Throwable failure) {
+        scheduler.observeFailure(failure);
+        var permanent = org.powernukkitx.level.generator.PermanentGenerationException.find(failure);
+        if (permanent != null) level.haltChunkGeneration(permanent);
+    }
+
     public String worldKey(){return worldKey;}
     public CrossChunkDependencyScheduler scheduler(){return scheduler;}
     public CompletableFuture<Void> registerTarget(ChunkPos target,int maxReachBlocks,boolean requestDependencies){
