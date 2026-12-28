@@ -6,6 +6,7 @@ and the eight paired-bed candidate states are exercised by the native adapter.
 This separate gate does not change the pinned-phone inventory validator.
 """
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -13,12 +14,16 @@ import subprocess
 import tempfile
 
 TREE = "d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0"
+ART_TREE = "335d9d1072765bc6bac2a05af3ea94d8de2e0b5853002831d8ebebca6fca9c57"
+ART_STATE_SHA256 = "509c1959d2fde75ee9520f55df1b1ea01a7529e3e0c62647e2eb9f3385dd2eb0"
 EXPECTED_MISSING = {"minecraft:bed": ["structures/fantasy/fantasy_bandit_den.tesf"]}
 
 
 def states_for_inventory(data):
-    if data["summary"]["config_pack_tree_sha256"] != TREE:
-        raise ValueError("Wrong exact restored bench pack inventory")
+    tree = data["summary"]["config_pack_tree_sha256"]
+    if tree not in (TREE, ART_TREE):
+        raise ValueError("Wrong exact restored bench/art pack inventory")
+    expected_count = 647 if tree == TREE else 651
     audit = data["block_mapping_audit"]
     if audit["missing_block_identifiers"] != EXPECTED_MISSING or audit["dynamic_block_unknown_identifiers"]:
         raise ValueError("Unexpected mapping-table omissions; re-audit before native checks")
@@ -27,12 +32,14 @@ def states_for_inventory(data):
                                              "missing_block_identifiers")))
     for schematic in data["schematics"]:
         states.update(schematic["palette_states"])
-    if len(states) != 647 or "minecraft:bed" not in states:
+    if len(states) != expected_count or "minecraft:bed" not in states:
         raise ValueError("Unexpected exact restored bench state count or missing native bed")
+    if tree == ART_TREE and hashlib.sha256(("\n".join(sorted(states)) + "\n").encode()).hexdigest() != ART_STATE_SHA256:
+        raise ValueError("Exact art inventory state identities have changed")
     for direction in range(4):
         for head in ("false", "true"):
             states.add(f"minecraft:bed[direction={direction},head_piece_bit={head},occupied_bit=false]{{color:14b}}")
-    if len(states) != 655:
+    if len(states) != expected_count + 8:
         raise ValueError("Expected eight additional candidate bed states")
     return sorted(states)
 

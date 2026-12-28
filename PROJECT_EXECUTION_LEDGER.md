@@ -707,3 +707,8 @@ JDK25 напрямую скомпилировал изменённые клас�
 0.9.32. Config-only PASS для 21 маршрута и трёх пещерных связей. Fresh pinned inventory и Stage50 Python PASS. 236 корней, 123 статических и 113 с runtime guard. Каталог байт-в-байт совпал. 206 динамических выражений не разрешены статически.
 
 0.9.33. Два самостоятельных сооружения дополняют pinned ресурсы. Маяк на трёх побережьях и рынок на трёх равнинах. Stage50 Python проверяет маршруты, опоры, доступ и статические границы. Fresh inventory 238 roots, 125 static, 113 guarded. Config-only PASS. Новых runtime-доказательств нет.
+
+
+## 2026-12-28 full integration resumed
+
+Reconstructed exact art Study02 from latest art branch; 1591 files, 391/391 bounds; 84 local Python tests passed (79 candidate + 2 architecture + 3 biome). New full CI runs exact art/native registry and geometry; standalone Core-only tests imported only as scoped evidence, not proof of new runtime. See CODEX_RECOVERY_STATE.md. Core-only cold reload 5/5 but COMPLETE-resume hash mismatch OPEN. No deployment.

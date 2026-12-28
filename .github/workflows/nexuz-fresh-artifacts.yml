@@ -6,7 +6,7 @@ name: Nexuz fresh adapter + R16StructureRegistry artifacts
 
 on:
   push:
-    branches: [work/nexuz-runtime-20261227, work/r16-unified-20261228]
+    branches: [work/nexuz-runtime-20261227, work/r16-unified-20261228, work/r16-full-20261228]
   workflow_dispatch:
 
 permissions:
@@ -51,7 +51,7 @@ jobs:
           path: adapter
 
       - name: Checkout pinned TerraOverworldConfig
-        if: github.ref != 'refs/heads/work/r16-unified-20261228'
+        if: github.ref != 'refs/heads/work/r16-unified-20261228' && github.ref != 'refs/heads/work/r16-full-20261228'
         uses: actions/checkout@v4
         with:
           repository: PolyhedralDev/TerraOverworldConfig
@@ -76,7 +76,7 @@ jobs:
           cache-read-only: false
 
       - name: Migrate R4 ConfigPack and generate the complete bounds catalog
-        if: github.ref != 'refs/heads/work/r16-unified-20261228'
+        if: github.ref != 'refs/heads/work/r16-unified-20261228' && github.ref != 'refs/heads/work/r16-full-20261228'
         shell: bash
         run: |
           set -euo pipefail
@@ -115,7 +115,7 @@ jobs:
             "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
 
       - name: Restore exact R16 bench sources and generate bounded catalog (staging only)
-        if: github.ref == 'refs/heads/work/r16-unified-20261228'
+        if: github.ref == 'refs/heads/work/r16-unified-20261228' || github.ref == 'refs/heads/work/r16-full-20261228'
         shell: bash
         run: |
           set -euo pipefail
@@ -135,6 +135,19 @@ jobs:
           PACK_DIR="$GITHUB_WORKSPACE/terra-config-r16"
           python3 "$GITHUB_WORKSPACE/candidate/recovery-r16/bench/restore_pack.py" \
             --source "$RUNNER_TEMP/r16-source" --destination "$PACK_DIR"
+          PACK_MANIFEST="$GITHUB_WORKSPACE/candidate/recovery-r16/bench/pack-manifest.json"
+          if [[ "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then
+            python3 -m pip install --disable-pip-version-check numpy==2.3.5 Pillow
+            mv "$PACK_DIR" "$RUNNER_TEMP/bench-OVERWORLD"
+            python3 "$GITHUB_WORKSPACE/candidate/recovery-r16/art/compose.py" \
+              "$RUNNER_TEMP/bench-OVERWORLD" "$PACK_DIR" "$RUNNER_TEMP/art-proof"
+            PACK_MANIFEST="$GITHUB_WORKSPACE/candidate/recovery-r16/art/manifest.json"
+            PACK_TREE="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["candidate_tree_sha256"])' "$PACK_MANIFEST")"
+            cmp "$PACK_MANIFEST" "$RUNNER_TEMP/art-proof/manifest.json"
+            python3 -m unittest discover -s "$GITHUB_WORKSPACE/candidate/recovery-r16/art" -p test_architecture.py
+            R16_BENCH_BASE="$RUNNER_TEMP/bench-OVERWORLD" python3 -m unittest discover -s "$GITHUB_WORKSPACE/candidate/recovery-r16/art/biomes" -p test_overlay.py
+          fi
+          echo "PNX_R16_STAGING_PACK_MANIFEST=$PACK_MANIFEST" >> "$GITHUB_ENV"
           python3 "$CANDIDATE/validation/audit-terra-pack.py" \
             --root "$PACK_DIR" --expected-tree-sha256 "$PACK_TREE" \
             --pnx-root "$GITHUB_WORKSPACE/pnx" --pnx-expected-head "$CORE_BASELINE" \
@@ -176,7 +189,7 @@ jobs:
             --pnx-ref 94366754702c88cdeea4a2f6316a6785c1099251
 
       - name: Verify native registry for exact R16 staging pack and paired-bed candidate
-        if: success() && github.ref == 'refs/heads/work/r16-unified-20261228'
+        if: success() && (github.ref == 'refs/heads/work/r16-unified-20261228' || github.ref == 'refs/heads/work/r16-full-20261228')
         shell: bash
         run: |
           set -euo pipefail
@@ -188,6 +201,17 @@ jobs:
             --core "$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" \
             --adapter "$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar" \
             | tee "$RUNNER_TEMP/r16-native-states.log"
+
+      - name: Re-run native geometry on the exact composed art pack
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$GITHUB_WORKSPACE/candidate/recovery-r16/art/run_native.py" \
+            "$PNX_R16_STAGING_PACK_DIR" "$RUNNER_TEMP/art-proof" \
+            "$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" \
+            "$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar" \
+            "$JAVA_HOME_25_X64" "$RUNNER_TEMP/art-native"
 
       - name: Collect executable JARs and ConfigPack
         if: success()
@@ -201,9 +225,14 @@ jobs:
           find adapter -type f -path '*/build/libs/PNX-Terra-1.0.0.jar' -exec cp -t artifact-output/adapter {} +
           if [[ -n "${PNX_R16_STAGING_PACK_DIR:-}" ]]; then
             cp -a "$PNX_R16_STAGING_PACK_DIR/." artifact-output/content-pack/terra-overworld-fantasy/
-            cp "$GITHUB_WORKSPACE/candidate/recovery-r16/bench/pack-manifest.json" artifact-output/content-pack/manifest.json
+            cp "$PNX_R16_STAGING_PACK_MANIFEST" artifact-output/content-pack/manifest.json
             cp "$RUNNER_TEMP/r16-native-states.log" artifact-output/content-pack/
-            printf '%s\n' 'STAGING ONLY: exact restored R16 bench pack, not production/client/Nexuz acceptance. Native actor placement, full content and player checks remain open.' > artifact-output/STAGING-ONLY.txt
+            printf '%s\n' 'STAGING ONLY: exact restored or composed R16 pack, not production/client/Nexuz acceptance. Native actor placement, full content and player checks remain open.' > artifact-output/STAGING-ONLY.txt
+            if [[ "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then
+              cp -a candidate/resource_packs artifact-output/
+              cp -a candidate/optional_resource_packs artifact-output/
+              cp "$RUNNER_TEMP/art-native/"{native.tsv,inputs.json,native.log} artifact-output/content-pack/
+            fi
           else
             cp -a terra-config/. artifact-output/content-pack/terra-overworld-fantasy/
             rm -rf artifact-output/content-pack/terra-overworld-fantasy/.git
@@ -251,15 +280,17 @@ jobs:
         run: |
           set -euo pipefail
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          minimum=228
+          if [[ "$GITHUB_REF" == refs/heads/work/r16-unified-20261228 || "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then minimum=391; fi
           bash "$CANDIDATE/validation/check-bounds-catalog-jar.sh" \
             --adapter-jar "$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar" \
-            --minimum-profiles 228
+            --minimum-profiles "$minimum"
 
       - name: Upload fresh artifacts
-        if: always() && hashFiles('artifact-output/pnx/powernukkitx.jar') != ''
+        if: always() && hashFiles('artifact-output/pnx/powernukkitx.jar') != '' && (github.ref != 'refs/heads/work/r16-full-20261228' || success())
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ github.ref == 'refs/heads/work/r16-unified-20261228' && 'r16-unified-staging-artifacts' || 'nexuz-fresh-artifacts' }}
+          name: ${{ github.ref == 'refs/heads/work/r16-full-20261228' && 'r16-full-staging-artifacts' || github.ref == 'refs/heads/work/r16-unified-20261228' && 'r16-unified-staging-artifacts' || 'nexuz-fresh-artifacts' }}
           path: artifact-output/
           if-no-files-found: error
           include-hidden-files: true
