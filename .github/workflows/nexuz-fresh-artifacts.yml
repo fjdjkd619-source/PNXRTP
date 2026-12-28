@@ -221,8 +221,9 @@ jobs:
           unzip -q "$ADAPTER" 'addons/*.jar' -d "$WORK"
           mkdir "$WORK/classes"
           CP="$ADAPTER:$WORK/addons/*:$WORK/addons/bootstrap/*"
-          javac --release 21 -proc:none -cp "$CP" -d "$WORK/classes" "$CANDIDATE/validation/BiomeTagQueryCacheTest.java"
+          javac --release 21 -proc:none -cp "$CP" -d "$WORK/classes" "$CANDIDATE/validation/BiomeTagQueryCacheTest.java" "$CANDIDATE/validation/BiomeExtrusionHeightGateTest.java"
           java -Xmx256m -XX:ActiveProcessorCount=2 -cp "$WORK/classes:$CP" BiomeTagQueryCacheTest
+          java -Xmx256m -XX:ActiveProcessorCount=2 -cp "$WORK/classes:$CP" BiomeExtrusionHeightGateTest
 
       - name: Verify native disk quota and permanent journal failure contracts
         if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
