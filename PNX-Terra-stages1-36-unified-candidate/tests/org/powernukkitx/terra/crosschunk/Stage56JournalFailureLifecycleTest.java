@@ -1,7 +1,14 @@
 package org.powernukkitx.terra.crosschunk;
 
 import org.powernukkitx.terra.crosschunk.finalize.ChunkFinalizationCoordinator;
-import org.powernukkitx.terra.crosschunk.journal.*;
+import org.powernukkitx.terra.crosschunk.journal.BlockWrite;
+import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
+import org.powernukkitx.terra.crosschunk.journal.JournalCapacityException;
+import org.powernukkitx.terra.crosschunk.journal.PlacementDigest;
+import org.powernukkitx.terra.crosschunk.journal.PlacementJournal;
+import org.powernukkitx.terra.crosschunk.journal.PlacementKey;
+import org.powernukkitx.terra.crosschunk.journal.PlacementProjection;
+import org.powernukkitx.terra.crosschunk.journal.PlacementRecord;
 import org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler;
 
 import java.io.IOException;
