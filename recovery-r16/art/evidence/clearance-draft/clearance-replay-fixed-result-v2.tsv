@@ -1,0 +1,8 @@
+root	seed	x	y	z	biome	added_explicit_air	old_goals	new_goals	total_goals	old_reachable	new_reachable	failed_after	base_chunks
+fantasy_coastal_beacon	20261227	-1470	78	-1404	SAPPHIRE_TIDAL_REACH	212	0	6	6	0	4540		25
+fantasy_coastal_beacon	20261228	-954	66	9883	SHRUB_BEACH	212	6	6	6	4591	4591		30
+fantasy_frost_throne	20261227	-10995	1	-19610	ICE_CAVES	0	6	6	6	2214	2214		4
+fantasy_frost_throne	20261228	-10708	9	-46059	ICE_CAVES	0	6	6	6	2426	2426		6
+fantasy_glasswind_wayhouse	20261227	-633	66	-3427	GLASSWIND_BADLANDS	473	0	8	8	0	5974		36
+fantasy_glasswind_wayhouse	20261228	-14582	74	21789	GLASSWIND_BADLANDS	473	0	8	8	0	5026		31
+fantasy_gatehouse	20261227	-1918	82	12591	HIGHLANDS	258	0	8	8	0	2259		9
