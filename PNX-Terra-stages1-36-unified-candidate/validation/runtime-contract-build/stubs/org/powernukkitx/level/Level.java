@@ -7,6 +7,7 @@ public class Level {
       org.powernukkitx.level.generator.ChunkGenerationState demandTarget,
       org.powernukkitx.level.generator.ChunkGenerationState requestState,
       boolean queued, int pendingCount, int inFlightCount) { }
+  public void haltChunkGeneration(org.powernukkitx.level.generator.PermanentGenerationException failure){}
   public String getName(){return "test";} public long getSeed(){return 1L;}
   public boolean isClosing(){return closing;} public void beginClosing(){closing=true;}
   public record Server(boolean isRunning) {}
