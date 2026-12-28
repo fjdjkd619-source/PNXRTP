@@ -108,7 +108,58 @@ The new manager/marker tests independently compile with all lint except processo
 Actual adapter/world/runtime/finalizer bindings compile with all lint except processor and
 existing removal warnings from legacy `ChunkState` calls. These exclusions do not edit source.
 
-The Core overlay patch passes `git apply --check` against the branch's unmodified Core
-sources; install/copy lists and the replayed JUnit wrapper include the new marker/test.
-Full pinned-source CI replay and paired deployable artifacts are owned by the integrator.
+The first Core overlay patch passed only against the branch's unmodified Core sources;
+that was insufficient: the actual pinned pipeline has important source differences.
+The final corrected patch and actual relevant-file replay proof are described below.
+Install/copy lists and the replayed JUnit wrapper include the new marker/test.
+Full all-files pinned-source CI replay and paired deployable artifacts are owned by the integrator.
 No Nexuz, production world or other worker was accessed in this run.
+
+## Final combined source proof
+
+- Full standalone suite after dependency `e5979a5b`: **exit 0, 61 PASS lines**.
+  This resolves the earlier corruption-fixture failure described above.
+- Java 21 runtime contracts: all three PASS.
+- Real native-binding `PNXServerWorldScopeProof`: **PASS**. This invokes the real private
+  `scopeFor` via a test-only reflected transaction, verifies a completed nested child can
+  be aborted/committed/closed while its parent or a fresh root is active, rejects live
+  out-of-order and wrong-thread completion, and injects real typed WAL event quota into a
+  root commit. Cleanup keeps the original cause with **zero suppressed exceptions**,
+  releases the thread-local root guard, and never publishes the rejected placement or DONE.
+- Same real world proof against the old class at dependency `d4eb0bef` fails as expected:
+
+```text
+IllegalStateException: Placement scopes must close LIFO
+  at PNXServerWorld$1.ensureOwner
+  at PNXServerWorld$1.abort
+  at PNXServerWorldScopeProof.main  # completed child while parent is active
+```
+
+### Correct pinned Core replay
+
+Replayed only the two relevant files (`Level`, `ChunkGenerationManager`) from pinned
+`94366754702c88cdeea4a2f6316a6785c1099251` through the actual standalone patch order:
+11, 51, 52, 53, 53b, 53d, 53e, 46, 47, 56, 53f, then corrected 64.
+The root-only version of patch64 did not apply. It was regenerated as a semantic-only
+diff against the actual replayed files, **not** by copying the root over them.
+In particular it preserves the pinned pipeline's server-stop refill guards, the
+three-argument request overload and enum-keyed state-future map.
+
+The existing Stage48 `LevelLifecycleHooks.fire(this)` injection was then applied exactly
+as the script does after patch64. Both actual final-pair main regressions pass:
+
+```text
+PermanentGenerationFailureTest: PASS
+BoundedGenerationDemandTest: PASS
+```
+
+Post64 script audit: the rest of Stage48 changes Core `Server`/`Player` and installs
+the Level close bridge; Stage55's remaining patches target Terra only. No further change
+to the manager or Level was omitted from the two-file export.
+
+The integrator received actual before/after sources, corrected patch, and raw proof logs
+in `history-fix/core-replayed/` on the shared workspace. These sources preserve regional
+surface and stop-refill changes absent from the branch root. Root files are not a safe
+whole-class overlay substitute. This is relevant-file replay, **not** a full all-repository
+Gradle build or proof that every baseline artifact class matches all replayed sources.
+The paired deployable artifact build and SHA256 evidence remain the integrator's step.
