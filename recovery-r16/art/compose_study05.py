@@ -25,13 +25,19 @@ def compose(source,output,proof,*,base=BASE,designs=STUDY05,features=FEATURES,st
         if failures:raise ValueError(f'{id}: unreachable goals {failures}')
         script=output/'structures/fantasy'/f'{id}.tesf';r['cuboids']=write_script(v,script);r['script_sha256']=sha(script)
         maximum=319-bounds[4];feature=output/'features/fantasy'/f'{features[id]}.yml';text=feature.read_text()
-        if id=='fantasy_echo_labyrinth':
+        if id in ('fantasy_echo_labyrinth','fantasy_frost_throne'):
             old_min='      min: ${meta.yml:bottom-y} + 8';old_max='      max: ${meta.yml:ocean-level} - 12'
             if text.count(old_min)!=1 or text.count(old_max)!=1:raise ValueError('unexpected cave locator')
             clearance=max(8,-bounds[1]);feature.write_text(text.replace(old_min,'      min: ${meta.yml:bottom-y} + '+str(clearance)))
             cap=50
             if cap>maximum:raise ValueError('cave roof exceeds world height')
             r['minimum_origin_y']=-64+clearance
+        elif id=='fantasy_coastal_beacon':
+            expr='        max: ${meta.yml:ocean-level} + 18'
+            if text.count(expr)!=1:raise ValueError('unexpected coastal locator')
+            sea=yaml.safe_load((output/'meta.yml').read_text())['ocean-level'];cap=sea+18
+            if cap>maximum:raise ValueError('coastal lighthouse exceeds height cap')
+            r['maximum_origin_y']=cap
         else:
             matches=re.findall(r'(?m)^        max: (.+)$',text)
             if len(matches)!=1:raise ValueError(id+' unexpected feature cap')

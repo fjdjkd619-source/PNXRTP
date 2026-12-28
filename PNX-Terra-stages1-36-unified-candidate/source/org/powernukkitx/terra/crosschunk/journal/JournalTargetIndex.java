@@ -24,10 +24,18 @@ final class JournalTargetIndex {
     // The former aggregate RAM quota now bounds live mutation payload, not disk history.
     static final long MAX_MUTATION_BYTES = 250_000L * (Short.BYTES + 64);
 
-    private final JournalShardedIndex store;
+    @FunctionalInterface
+    interface IndexReader { byte[] get(String family, String key) throws IOException; }
+
+    private final IndexReader store;
 
     JournalTargetIndex(JournalShardedIndex store) {
-        this.store = store;
+        this(store::get);
+    }
+
+    /** Test-only backend witnesses reuse the exact existing target-page planner. */
+    JournalTargetIndex(IndexReader store) {
+        this.store = java.util.Objects.requireNonNull(store, "store");
     }
 
     List<JournalShardedIndex.Mutation> plan(String id, Set<ChunkPos> targets) throws IOException {

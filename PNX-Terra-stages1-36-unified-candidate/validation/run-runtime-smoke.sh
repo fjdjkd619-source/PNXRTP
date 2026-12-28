@@ -28,6 +28,7 @@ EXACT_R16=false
 R16_INPUT_PROFILE=legacy
 STABLE_TERRAIN=false
 WET_TERRAIN=false
+DERIVED_BATCH_FIXTURE=false
 OBSERVE_AFTER_DEADLINE=0
 ACTIVE_PROCESSORS="${PNX_TERRA_ACTIVE_PROCESSORS:-2}"
 while (($#)); do
@@ -44,6 +45,7 @@ while (($#)); do
     --diagnostic-private-hospice-112|--diagnostic-private-hospice-256) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE="private-hospice-${1##*-}"; shift ;;
     --diagnostic-stable-terrain) STABLE_TERRAIN=true; shift ;;
     --diagnostic-wet-terrain) WET_TERRAIN=true; shift ;;
+    --diagnostic-derived-batch) DERIVED_BATCH_FIXTURE=true; shift ;;
     --observe-after-deadline) OBSERVE_AFTER_DEADLINE="${2:-}"; shift 2 ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
@@ -708,6 +710,12 @@ SERVER_JAR="$(realpath "$SERVER_JAR")"
   exit 2
 }
 WORK="$(mktemp -d)"
+if [[ "$DERIVED_BATCH_FIXTURE" == true ]]; then
+  [[ "$EXACT_R16" == true && "$R16_INPUT_PROFILE" == routed-art && "$STABLE_TERRAIN" == false && "$WET_TERRAIN" == false ]] || { echo "Derived batch diagnostic requires fresh routed art" >&2; exit 2; }
+  [[ "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* ]] || { echo "Derived batch diagnostic requires explicit test-only admission" >&2; exit 2; }
+  unzip -Z1 "$ADAPTER_JAR" | grep -Fx 'org/powernukkitx/terra/crosschunk/journal/FixtureLevelDbDerivedIndex.class' >/dev/null || { echo "Diagnostic adapter required" >&2; exit 2; }
+  printf 'pnxterra-derived-batch-v1\n%s\n' "$(realpath "$WORK")" > "$WORK/.pnxterra-derived-batch-fixture"
+fi
 STABLE_TERRAIN_ARGS=()
 if [[ "$STABLE_TERRAIN" == true ]]; then
   [[ "$EXACT_R16" == true && ! -e "$WORK/worlds" ]] || { echo "Stable reads require a fresh exact-pack fixture" >&2; exit 2; }
@@ -880,6 +888,7 @@ with open(sys.argv[1], encoding="utf-8") as config_file:
 PY
 )"
 TRACE_ARGS=()
+if [[ "$DERIVED_BATCH_FIXTURE" == true ]]; then TRACE_ARGS+=(-Dpnxterra.testOnly.levelDbDerivedFixture=true); fi
 if [[ "${PNX_TERRA_TRACE_ANCHOR_REQUESTS:-false}" == "true" ]]; then
   TRACE_ARGS+=(-Dpnx.terra.traceAnchorRequests=true)
 fi
@@ -1247,6 +1256,7 @@ fi
 if [[ "$R16_INPUT_PROFILE" == private-hospice-* ]]; then
   runtime_scope="$R16_INPUT_PROFILE-fresh-immutable-functional-diagnostic"; runtime_verdict=FUNCTIONAL_ONLY_PASS
 fi
+if [[ "$DERIVED_BATCH_FIXTURE" == true ]]; then runtime_scope="test-only-derived-batch-fixture"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$missed_persistence_deadline" == true ]]; then runtime_verdict=DIAGNOSTIC_ONLY_MISSED_DEADLINE; fi
 rss_hwm=null
 if [[ -f "$OUTPUT_DIR/process-memory-before-stop.txt" ]]; then

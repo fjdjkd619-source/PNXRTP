@@ -10,11 +10,12 @@ BENCH_PACK = "archive-sha256:d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b
 ART_PACK = "archive-sha256:335d9d1072765bc6bac2a05af3ea94d8de2e0b5853002831d8ebebca6fca9c57"
 ROUTED_ART_PACK = "archive-sha256:1c321b925ce9796fc46eb5bcfc1bb224752f5b6ada6a0d54b8522c351dc7ad63"
 STUDY03_ART_PACK = "archive-sha256:0938753d0232ffe77f6ffcf92600a8b9adc01613f7dfd656118df2ccdc54ba6e"
+STUDY08_ART_PACK = "archive-sha256:d4607f34ccc5cfb75152c027779505e995041294d6f68ea29911fd175acdd9d0"
 STUDY07_ART_PACK = "archive-sha256:b7dfccdd5990d4008576878a46c09aacbdf2c03410e6076ee52908dc2fbda07f"
 STUDY06_ART_PACK = "archive-sha256:3e6d70e2f8034db5385a1be30dfe430301750e220b0523f4c7e6a4c4a634b08b"
 STUDY05_ART_PACK = "archive-sha256:a3bd07ca880323b2d6b2325801d5e14833bedaacbf9ee78887865d0ef9bcbdef"
 STUDY04_ART_PACK = "archive-sha256:c0137703b8f87ffe0780d5573cc5c364471ac697633e19dbd7dda659687c296c"
-ART_PACKS = (ART_PACK, ROUTED_ART_PACK, STUDY03_ART_PACK, STUDY04_ART_PACK, STUDY05_ART_PACK, STUDY06_ART_PACK, STUDY07_ART_PACK)
+ART_PACKS = (ART_PACK, ROUTED_ART_PACK, STUDY03_ART_PACK, STUDY04_ART_PACK, STUDY05_ART_PACK, STUDY06_ART_PACK, STUDY07_ART_PACK, STUDY08_ART_PACK)
 # Routed art changes only four feature lists and pinned addon constraints, not any script.
 ART_SCRIPTS = {
     'fantasy_star_dome': ('cf991181ad09613db322d67bacc5e4f752ecac82283947b215d2a77abf73637e', 66635),
@@ -64,6 +65,14 @@ STUDY06_SCRIPTS = {
 
 STUDY07_SCRIPTS = {'fantasy_moon_pavilion': ('fa87cdd079e9d135dca89ef18d3b656baa894d11f2fe56ee74113f3ee307b8bc', 44073)}
 
+STUDY08_SCRIPTS = {
+    'fantasy_coastal_beacon': ('1e6a60d072dfd7c4a7d9094cee946e8fa9f4cfefe336ded06442c422fc31d77b', 51587),
+    'fantasy_frost_throne': ('00d788a4d3f89c6f61db3037f439b8b0e330eb98ac81247a76132fee8627530e', 122001),
+    'fantasy_glasswind_wayhouse': ('6469fce5624032eb70a869bfe69ecc0df7a60adea86b861fe0ba77e4cc964360', 52452),
+    'fantasy_gatehouse': ('e72051250b6adac8a88be8a80928a3eff4a9293252892f36cf3fbf7911f0cc7f', 80359),
+    'fantasy_bell_tower': ('483ca8ddbd610754ac61812f2bb7c93c1d7c8632f20533b309371a88df37157c', 35910),
+}
+
 def verified_static_entry(pack_source: str, structure_id: str, entry: str | None) -> bool:
     if entry is None or "RUNTIME_BOUNDED_FALLBACK" in entry or "UNVERIFIED_DENY_ALL" in entry:
         return False
@@ -76,6 +85,8 @@ def verified_static_entry(pack_source: str, structure_id: str, entry: str | None
         authored = {**ART_SCRIPTS, **STUDY03_SCRIPTS, **STUDY04_SCRIPTS, **STUDY05_SCRIPTS, **STUDY06_SCRIPTS}
     if pack_source == STUDY07_ART_PACK:
         authored = {**ART_SCRIPTS, **STUDY03_SCRIPTS, **STUDY04_SCRIPTS, **STUDY05_SCRIPTS, **STUDY06_SCRIPTS, **STUDY07_SCRIPTS}
+    if pack_source == STUDY08_ART_PACK:
+        authored = {**ART_SCRIPTS, **STUDY03_SCRIPTS, **STUDY04_SCRIPTS, **STUDY05_SCRIPTS, **STUDY06_SCRIPTS, **STUDY07_SCRIPTS, **STUDY08_SCRIPTS}
     if pack_source in ART_PACKS and structure_id in authored:
         sha, count = authored[structure_id]
         return (f"{pack_source}; exact literal authored voxel proof sha256={sha};" in entry
