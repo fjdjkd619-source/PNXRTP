@@ -7,7 +7,7 @@ import re
 
 HEADER='// Original Fantasy R16 architecture: deterministic, disjoint cells; authoring source recovery-r16/art/architecture.py.'
 LOOP=re.compile(r'for\(num ([xyz])=(-?\d+);\1<=(-?\d+);\1=\1\+1\)\{')
-BLOCK=re.compile(r'block\(([xyz]|-?\d+),([xyz]|-?\d+),([xyz]|-?\d+),"minecraft:[a-z0-9_]+",true\);')
+BLOCK=re.compile(r'block\(([xyz]|-?\d+),([xyz]|-?\d+),([xyz]|-?\d+),"minecraft:[a-z0-9_]+(?:\[[a-z0-9_]+=[a-z0-9_-]+(?:,[a-z0-9_]+=[a-z0-9_-]+)*\])?",true\);')
 
 
 def profile(data, sid, generator):
