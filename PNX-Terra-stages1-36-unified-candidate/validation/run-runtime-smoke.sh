@@ -27,6 +27,7 @@ VALIDATE_CONFIG_ONLY=false
 EXACT_R16=false
 R16_INPUT_PROFILE=legacy
 STABLE_TERRAIN=false
+ART_IMMUTABLE_BASE=false
 WET_TERRAIN=false
 DERIVED_BATCH_FIXTURE=false
 OBSERVE_AFTER_DEADLINE=0
@@ -44,6 +45,7 @@ while (($#)); do
     --diagnostic-private-wide-147) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE=private-wide-147; shift ;;
     --diagnostic-private-hospice-112|--diagnostic-private-hospice-256) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE="private-hospice-${1##*-}"; shift ;;
     --diagnostic-stable-terrain) STABLE_TERRAIN=true; shift ;;
+    --diagnostic-art-immutable-base) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; shift ;;
     --diagnostic-wet-terrain) WET_TERRAIN=true; shift ;;
     --diagnostic-derived-batch) DERIVED_BATCH_FIXTURE=true; shift ;;
     --observe-after-deadline) OBSERVE_AFTER_DEADLINE="${2:-}"; shift 2 ;;
@@ -55,6 +57,14 @@ done
 [[ "$OBSERVE_AFTER_DEADLINE" =~ ^(0|[1-9][0-9]{0,3})$ ]] && (( OBSERVE_AFTER_DEADLINE <= 3600 )) || {
   echo "Diagnostic observation must be 0..3600 seconds" >&2; exit 2;
 }
+if [[ "$ART_IMMUTABLE_BASE" == true ]]; then
+  [[ "$R16_INPUT_PROFILE" == routed-art && "$WET_TERRAIN" == false && "$DERIVED_BATCH_FIXTURE" == false ]] || {
+    echo "Immutable art probe requires routed art alone, without wet or derived fixture variants" >&2; exit 2;
+  }
+  case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
+    *exactR16WriteReach*|*privateHospiceWriteReach*) echo "Immutable art probe cannot enable a narrower reach" >&2; exit 2 ;;
+  esac
+fi
 [[ -n "$CONFIG_PACK" ]] || { echo "Missing required --config-pack argument" >&2; exit 2; }
 if [[ "$VALIDATE_CONFIG_ONLY" != true ]]; then
   for value in "$SERVER_JAR" "$ADAPTER_JAR" "$OUTPUT_DIR"; do
@@ -92,7 +102,7 @@ if [[ "$EXACT_R16" == true ]]; then
   addon_args=()
   if [[ "$VALIDATE_CONFIG_ONLY" != true ]]; then addon_args=(--adapter "$ADAPTER_JAR"); fi
   if [[ "$R16_INPUT_PROFILE" == routed-art ]]; then
-    [[ "$STABLE_TERRAIN" == false && "$WET_TERRAIN" == false ]] || { echo "Routed art has no narrow/immutable terrain certificate" >&2; exit 2; }
+    [[ "$WET_TERRAIN" == false && ( "$STABLE_TERRAIN" == false || "$ART_IMMUTABLE_BASE" == true ) ]] || { echo "Routed art has no narrow/immutable terrain certificate; use explicit full-reach diagnostic only" >&2; exit 2; }
     addon_args+=(--routed-art)
   elif [[ "$R16_INPUT_PROFILE" == private-wide-147 ]]; then
     [[ "$STABLE_TERRAIN" == false && "$WET_TERRAIN" == false ]] || { echo "No immutable base or wet fixture certificate for this private pack" >&2; exit 2; }
@@ -723,7 +733,7 @@ if [[ "$STABLE_TERRAIN" == true ]]; then
   STABLE_TERRAIN_ARGS=(-Dpnxterra.testOnly.stableAnchorTerrain=true)
   case "$R16_INPUT_PROFILE" in
     private-hospice-112) STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.privateHospiceWriteReach=true) ;;
-    private-hospice-256) ;; # Identical private binary/pack; no physical-envelope opt-in.
+    private-hospice-256|routed-art) ;; # No physical-envelope opt-in; conservative full reach.
     *) STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.exactR16WriteReach=true) ;;
   esac
 fi
@@ -1256,6 +1266,7 @@ fi
 if [[ "$R16_INPUT_PROFILE" == private-hospice-* ]]; then
   runtime_scope="$R16_INPUT_PROFILE-fresh-immutable-functional-diagnostic"; runtime_verdict=FUNCTIONAL_ONLY_PASS
 fi
+if [[ "$ART_IMMUTABLE_BASE" == true ]]; then runtime_scope="test-only-routed-art-immutable-base-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$DERIVED_BATCH_FIXTURE" == true ]]; then runtime_scope="test-only-derived-batch-fixture"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$missed_persistence_deadline" == true ]]; then runtime_verdict=DIAGNOSTIC_ONLY_MISSED_DEADLINE; fi
 rss_hwm=null
