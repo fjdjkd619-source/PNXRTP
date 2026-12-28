@@ -1,12 +1,12 @@
 name: Nexuz fresh adapter + R16StructureRegistry artifacts
-# Manual only. Builds the current candidate (apply-stages1-55.sh) against the
+# Builds the current candidate (apply-stages1-55.sh) against the
 # pinned standalone Core/Terra/adapter, then compiles the optional
 # R16StructureRegistry companion with build.sh and uploads all three JARs.
-# Never touches main; intended for branch work/nexuz-runtime-20261227.
+# Never touches main or a live server; the unified branch is a test candidate.
 
 on:
   push:
-    branches: [work/nexuz-runtime-20261227]
+    branches: [work/nexuz-runtime-20261227, work/r16-unified-20261228]
   workflow_dispatch:
 
 permissions:
@@ -51,6 +51,7 @@ jobs:
           path: adapter
 
       - name: Checkout pinned TerraOverworldConfig
+        if: github.ref != 'refs/heads/work/r16-unified-20261228'
         uses: actions/checkout@v4
         with:
           repository: PolyhedralDev/TerraOverworldConfig
@@ -75,6 +76,7 @@ jobs:
           cache-read-only: false
 
       - name: Migrate R4 ConfigPack and generate the complete bounds catalog
+        if: github.ref != 'refs/heads/work/r16-unified-20261228'
         shell: bash
         run: |
           set -euo pipefail
@@ -83,6 +85,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/pnx-python"
           source "$RUNNER_TEMP/pnx-python/bin/activate"
           python3 -m pip install --disable-pip-version-check PyYAML
+          python3 -m unittest discover -s "$CANDIDATE/validation" -p 'test_*.py'
           python3 "$CANDIDATE/validation/migrate-terra-661-configpack.py" \
             --root "$GITHUB_WORKSPACE/terra-config" \
             --report "$RUNNER_TEMP/terra-r4-migration.json" \
@@ -110,6 +113,40 @@ jobs:
             | tee "$RUNNER_TEMP/bounds-profile-summary.json"
           install -D "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
             "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
+
+      - name: Restore exact R16 bench sources and generate bounded catalog (staging only)
+        if: github.ref == 'refs/heads/work/r16-unified-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          CORE_BASELINE="94366754702c88cdeea4a2f6316a6785c1099251"
+          PACK_COMMIT="4afda3bc0b1782aa2d26e5bbf00ec2bd7c145e6224ae339a0a01fd086bd4bc11"
+          PACK_TREE="d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0"
+          mkdir "$RUNNER_TEMP/r16-source"
+          git -C "$RUNNER_TEMP/r16-source" init --object-format=sha256
+          git -C "$RUNNER_TEMP/r16-source" fetch --depth=1 https://github.com/fjdjkd619-source/Fantasy-pack.git refs/heads/r16/fantasy-content-completion
+          git -C "$RUNNER_TEMP/r16-source" checkout --detach "$PACK_COMMIT"
+          test "$(git -C "$RUNNER_TEMP/r16-source" rev-parse HEAD)" = "$PACK_COMMIT"
+          python3 -m venv "$RUNNER_TEMP/pnx-python"
+          source "$RUNNER_TEMP/pnx-python/bin/activate"
+          python3 -m pip install --disable-pip-version-check PyYAML
+          python3 -m unittest discover -s "$CANDIDATE/validation" -p 'test_*.py'
+          PACK_DIR="$GITHUB_WORKSPACE/terra-config-r16"
+          python3 "$GITHUB_WORKSPACE/candidate/recovery-r16/bench/restore_pack.py" \
+            --source "$RUNNER_TEMP/r16-source" --destination "$PACK_DIR"
+          python3 "$CANDIDATE/validation/audit-terra-pack.py" \
+            --root "$PACK_DIR" --expected-tree-sha256 "$PACK_TREE" \
+            --pnx-root "$GITHUB_WORKSPACE/pnx" --pnx-expected-head "$CORE_BASELINE" \
+            --output "$RUNNER_TEMP/terra-configpack-inventory.json"
+          python3 "$CANDIDATE/tools/generate_bounds_profiles.py" \
+            --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
+            --source-root "$PACK_DIR" --minimum-roots 391 --private-scoped-block-proofs \
+            --output "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            | tee "$RUNNER_TEMP/bounds-profile-summary.json"
+          install -D "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
+          echo "PNX_R16_STAGING_PACK_DIR=$PACK_DIR" >> "$GITHUB_ENV"
 
       - name: Apply current Stage 1-55 and follow-up patches against standalone Core
         shell: bash
@@ -148,13 +185,19 @@ jobs:
           install -D pnx/build/powernukkitx.jar artifact-output/pnx/powernukkitx.jar
           find terra/platforms/bukkit/common/build/libs -maxdepth 1 -type f -name '*shaded.jar' -exec cp -t artifact-output/terra {} +
           find adapter -type f -path '*/build/libs/PNX-Terra-1.0.0.jar' -exec cp -t artifact-output/adapter {} +
-          cp -a terra-config/. artifact-output/content-pack/terra-overworld-fantasy/
-          rm -rf artifact-output/content-pack/terra-overworld-fantasy/.git
-          cp "$CANDIDATE/content-pack/fantasy/manifest.json" artifact-output/content-pack/manifest.json
+          if [[ -n "${PNX_R16_STAGING_PACK_DIR:-}" ]]; then
+            cp -a "$PNX_R16_STAGING_PACK_DIR/." artifact-output/content-pack/terra-overworld-fantasy/
+            cp "$GITHUB_WORKSPACE/candidate/recovery-r16/bench/pack-manifest.json" artifact-output/content-pack/manifest.json
+            printf '%s\n' 'STAGING ONLY: exact restored R16 bench pack, not production/client/Nexuz acceptance. Native bed mapping and actor/content checks remain open.' > artifact-output/STAGING-ONLY.txt
+          else
+            cp -a terra-config/. artifact-output/content-pack/terra-overworld-fantasy/
+            rm -rf artifact-output/content-pack/terra-overworld-fantasy/.git
+            cp "$CANDIDATE/content-pack/fantasy/manifest.json" artifact-output/content-pack/manifest.json
+            cp "$RUNNER_TEMP/terra-r4-migration.json" artifact-output/content-pack/
+            cp "$RUNNER_TEMP/terra-r4-migration.log" artifact-output/content-pack/
+          fi
           cp -a "$CANDIDATE/deployment/." artifact-output/deployment/
           cp "$RUNNER_TEMP/terra-configpack-inventory.json" artifact-output/content-pack/
-          cp "$RUNNER_TEMP/terra-r4-migration.json" artifact-output/content-pack/
-          cp "$RUNNER_TEMP/terra-r4-migration.log" artifact-output/content-pack/
           cp "$RUNNER_TEMP/bounds-profile-summary.json" artifact-output/content-pack/
           test -s artifact-output/pnx/powernukkitx.jar
           test -s artifact-output/adapter/PNX-Terra-1.0.0.jar
@@ -201,7 +244,7 @@ jobs:
         if: always() && hashFiles('artifact-output/pnx/powernukkitx.jar') != ''
         uses: actions/upload-artifact@v4
         with:
-          name: nexuz-fresh-artifacts
+          name: ${{ github.ref == 'refs/heads/work/r16-unified-20261228' && 'r16-unified-staging-artifacts' || 'nexuz-fresh-artifacts' }}
           path: artifact-output/
           if-no-files-found: error
           include-hidden-files: true

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import hashlib
 import json
 import math
 import re
@@ -1053,6 +1054,29 @@ public final class OrigenBoundsCatalog {{
 
 
 
+def exact_spawn_profiles(script_files: dict[str, Path]) -> dict[str, Profile]:
+    """Use the native-read-aware audit on the exact village and matching wrapper.
+
+    This is deliberately separate from the generic interval analyzer. The
+    legacy build and edited scripts retain their existing analysis path; an
+    ambiguous/missing script ID can never inherit a fixture's proof.
+    """
+    from audit_spawn_village_bounds import HASHES, audit_sources, evidence
+    paths = {name: script_files[name] for name in HASHES
+             if name in script_files and
+             hashlib.sha256(script_files[name].read_bytes()).hexdigest() == HASHES[name]}
+    # The audited child stands alone; a wrapper proof requires both sources.
+    if "fantasy_village" not in paths:
+        return {}
+    result = {}
+    for name, audited in audit_sources(paths).items():
+        lo_x, lo_y, lo_z, hi_x, hi_y, hi_z = audited["bounds"]
+        bounds = Bounds(Interval(lo_x, hi_x), Interval(lo_y, hi_y), Interval(lo_z, hi_z))
+        result[name] = Profile(name, bounds, bounds, audited["writes"], audited["reads"],
+                               0, set(audited["dependencies"]), evidence(audited))
+    return result
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inventory", required=True, type=Path)
@@ -1127,6 +1151,7 @@ def main():
             )
         root_ids_by_casefold[key] = sid
 
+    exact_spawn = exact_spawn_profiles(script_files)
     profiles = []
     runtime_bounded_count = 0
     yaml_static_count = 0
@@ -1135,7 +1160,9 @@ def main():
         try:
             if sid.casefold() in ambiguous_scripts:
                 raise AnalysisError("ambiguous case-insensitive TerraScript ID")
-            if sid.casefold() in script_files:
+            if sid in exact_spawn:
+                p = exact_spawn[sid]
+            elif sid.casefold() in script_files:
                 if args.private_scoped_block_proofs and tree and sid.startswith("fantasy_"):
                     from scoped_block_proof import analyze
                     try:
@@ -1143,8 +1170,12 @@ def main():
                         # e.g. earlier burial_mound Y max 7 vs actual 9. Use the complete
                         # typed proof first, never collapse its result to a smaller old box.
                         from r16_roost_profile import profile as bounded_roost
-                        text = script_files[sid.casefold()].read_text(encoding="utf-8")
-                        p = bounded_roost(text, sid, sys.modules[__name__])
+                        from r16_bench_natural_profiles import profile as bench_natural
+                        data = script_files[sid.casefold()].read_bytes()
+                        text = data.decode("utf-8")
+                        p = bench_natural(data, sid, sys.modules[__name__])
+                        if p is None:
+                            p = bounded_roost(text, sid, sys.modules[__name__])
                         if p is None:
                             p = analyze(text, sid, sys.modules[__name__])
                     except AnalysisError:

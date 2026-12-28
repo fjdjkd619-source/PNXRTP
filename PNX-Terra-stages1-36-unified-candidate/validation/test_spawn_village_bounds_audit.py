@@ -3,12 +3,16 @@
 import importlib.util
 from pathlib import Path
 import tempfile
+import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
     "spawn_audit", ROOT / "tools/audit_spawn_village_bounds.py"
 )
+sys.path.insert(0, str(ROOT / "tools"))
+import generate_bounds_profiles as generator
+
 AUDIT = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(AUDIT)
 
@@ -48,6 +52,35 @@ class SpawnAuditTest(unittest.TestCase):
             if not line.startswith('            Map.entry("fantasy_spawn_village"')
         )
         self.assertEqual(source, AUDIT.update_catalog(simulated_old, AUDIT.audit()))
+
+    def test_exact_profiles_survive_catalog_regeneration(self):
+        paths = {name: AUDIT.FIXTURES / (name + ".tesf") for name in AUDIT.HASHES}
+        audited = AUDIT.audit()
+        generated = generator.exact_spawn_profiles(paths)
+        self.assertEqual(set(generated), set(audited))
+        # The old generic call clamps the wrapper below its proven native ceiling.
+        old = generator.static_script("fantasy_spawn_village", paths)
+        self.assertLess(old.max_writes, generated["fantasy_spawn_village"].max_writes)
+        self.assertLess(old.max_reads, generated["fantasy_spawn_village"].max_reads)
+        for name, profile in generated.items():
+            self.assertEqual(generator.profile_entry(profile) + ",", AUDIT.entry(name, audited[name]))
+            self.assertFalse(profile.bounded_fallback)
+        unrelated = generator.fallback_profile("unrelated", "unresolved")
+        catalog = generator.generate_catalog([unrelated, *generated.values()])
+        for profile in generated.values():
+            self.assertIn(generator.profile_entry(profile), catalog)
+        self.assertIn(generator.profile_entry(unrelated), catalog)
+
+    def test_legacy_or_incomplete_inventory_does_not_inherit_the_fixture(self):
+        paths = {name: AUDIT.FIXTURES / (name + ".tesf") for name in AUDIT.HASHES}
+        self.assertEqual(set(generator.exact_spawn_profiles({"fantasy_village": paths["fantasy_village"]})), {"fantasy_village"})
+        self.assertEqual(generator.exact_spawn_profiles({"fantasy_spawn_village": paths["fantasy_spawn_village"]}), {})
+        for changed in paths:
+            with self.subTest(changed=changed), tempfile.TemporaryDirectory() as directory:
+                modified = Path(directory) / (changed + ".tesf")
+                modified.write_bytes(paths[changed].read_bytes() + b"\n")
+                expected = {"fantasy_village"} if changed == "fantasy_spawn_village" else set()
+                self.assertEqual(set(generator.exact_spawn_profiles({**paths, changed: modified})), expected)
 
 
 if __name__ == "__main__":
