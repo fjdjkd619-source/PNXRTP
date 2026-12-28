@@ -15,13 +15,14 @@ import tempfile
 
 TREE = "d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0"
 ART_TREE = "335d9d1072765bc6bac2a05af3ea94d8de2e0b5853002831d8ebebca6fca9c57"
+ART_ROUTED_TREE = "1c321b925ce9796fc46eb5bcfc1bb224752f5b6ada6a0d54b8522c351dc7ad63"
 ART_STATE_SHA256 = "509c1959d2fde75ee9520f55df1b1ea01a7529e3e0c62647e2eb9f3385dd2eb0"
 EXPECTED_MISSING = {"minecraft:bed": ["structures/fantasy/fantasy_bandit_den.tesf"]}
 
 
 def states_for_inventory(data):
     tree = data["summary"]["config_pack_tree_sha256"]
-    if tree not in (TREE, ART_TREE):
+    if tree not in (TREE, ART_TREE, ART_ROUTED_TREE):
         raise ValueError("Wrong exact restored bench/art pack inventory")
     expected_count = 647 if tree == TREE else 651
     audit = data["block_mapping_audit"]
@@ -34,7 +35,7 @@ def states_for_inventory(data):
         states.update(schematic["palette_states"])
     if len(states) != expected_count or "minecraft:bed" not in states:
         raise ValueError("Unexpected exact restored bench state count or missing native bed")
-    if tree == ART_TREE and hashlib.sha256(("\n".join(sorted(states)) + "\n").encode()).hexdigest() != ART_STATE_SHA256:
+    if tree in (ART_TREE, ART_ROUTED_TREE) and hashlib.sha256(("\n".join(sorted(states)) + "\n").encode()).hexdigest() != ART_STATE_SHA256:
         raise ValueError("Exact art inventory state identities have changed")
     for direction in range(4):
         for head in ("false", "true"):

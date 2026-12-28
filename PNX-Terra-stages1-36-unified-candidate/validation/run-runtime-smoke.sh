@@ -38,6 +38,7 @@ while (($#)); do
     --output) OUTPUT_DIR="${2:-}"; shift 2 ;;
     --seed) SMOKE_SEED="${2:-}"; shift 2 ;;
     --validate-config-only) VALIDATE_CONFIG_ONLY=true; shift ;;
+    --art-r16) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE=routed-art; shift ;;
     --exact-r16) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE=phone-exact-v2; shift ;;
     --diagnostic-private-wide-147) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE=private-wide-147; shift ;;
     --diagnostic-private-hospice-112|--diagnostic-private-hospice-256) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE="private-hospice-${1##*-}"; shift ;;
@@ -88,7 +89,10 @@ all_script_files=$(find "$CONFIG_PACK" -type f -name '*.tesf' | wc -l | tr -d ' 
 if [[ "$EXACT_R16" == true ]]; then
   addon_args=()
   if [[ "$VALIDATE_CONFIG_ONLY" != true ]]; then addon_args=(--adapter "$ADAPTER_JAR"); fi
-  if [[ "$R16_INPUT_PROFILE" == private-wide-147 ]]; then
+  if [[ "$R16_INPUT_PROFILE" == routed-art ]]; then
+    [[ "$STABLE_TERRAIN" == false && "$WET_TERRAIN" == false ]] || { echo "Routed art has no narrow/immutable terrain certificate" >&2; exit 2; }
+    addon_args+=(--routed-art)
+  elif [[ "$R16_INPUT_PROFILE" == private-wide-147 ]]; then
     [[ "$STABLE_TERRAIN" == false && "$WET_TERRAIN" == false ]] || { echo "No immutable base or wet fixture certificate for this private pack" >&2; exit 2; }
     addon_args+=(--diagnostic-private-wide-147)
   elif [[ "$R16_INPUT_PROFILE" == private-hospice-* ]]; then
@@ -1178,7 +1182,7 @@ if [[ "$EXACT_R16" == true ]]; then
   phase independent_stopped_storage_verification
   mapfile -t world_keys < <(sed -n 's/.*Placement journal recovered world=\([^ ]*\) walBytes=.*/\1/p' "$OUTPUT_DIR/server.log" | sort -u)
   mapfile -t reaches < <(sed -n 's/.*ConfigPack ready: id=overworld generationStages=[0-9][0-9]* dependencyReach=\([0-9][0-9]*\).*/\1/p' "$OUTPUT_DIR/server.log" | sort -u)
-  if [[ "$R16_INPUT_PROFILE" == private-wide-147 ]]; then
+  if [[ "$R16_INPUT_PROFILE" == private-wide-147 || "$R16_INPUT_PROFILE" == routed-art ]]; then
     [[ ${#reaches[@]} == 1 && "${reaches[0]}" == 256 ]] || { echo "Private rich candidate must not inherit a narrow source certificate" >&2; exit 1; }
   elif [[ "$R16_INPUT_PROFILE" == private-hospice-* ]]; then
     [[ ${#reaches[@]} == 1 && "${reaches[0]}" == "${R16_INPUT_PROFILE##*-}" ]] || { echo "Wrong rich/flat runtime physical source reach" >&2;exit 1; }

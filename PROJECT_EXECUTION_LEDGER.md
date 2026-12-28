@@ -712,3 +712,8 @@ JDK25 напрямую скомпилировал изменённые клас�
 ## 2026-12-28 full integration resumed
 
 Reconstructed exact art Study02 from latest art branch; 1591 files, 391/391 bounds; 84 local Python tests passed (79 candidate + 2 architecture + 3 biome). New full CI runs exact art/native registry and geometry; standalone Core-only tests imported only as scoped evidence, not proof of new runtime. See CODEX_RECOVERY_STATE.md. Core-only cold reload 5/5 but COMPLETE-resume hash mismatch OPEN. No deployment.
+
+
+## 2026-12-28 — full clean CI + four missing feature routes
+
+Full CI 52352322816 passed; artifact 18074048620 hash verified, normal diff 5/5 on fresh CI Core. Recovered 4/4 missing biome feature links (native 165→169), exact 22 addon pins; only five YAML files changed. 391 bounds, 659 state registry, 80/80 geometry, 84 Python tests PASS. New exact routed-art smoke gate. See recovery-r16/art/FEATURE_ROUTES_RU.md. New clean CI and real Terra persistence pending. Nexuz and client untouched.

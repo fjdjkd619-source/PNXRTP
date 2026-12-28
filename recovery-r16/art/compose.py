@@ -6,6 +6,7 @@ import yaml
 import numpy as np
 from architecture import DESIGNS, write_script, metrics
 from preview import route_audit
+from feature_routes import apply_routes, pin_addons
 from biomes.biome_art_recipe import build as build_biomes,apply as apply_biomes,tree
 
 BASE='d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0'
@@ -56,6 +57,8 @@ def compose(source,output,proof):
             for x,y,z,m in sorted(v.entries()):f.write(f'{x}\t{y}\t{z}\tminecraft:{m}\n')
         print(id,info['dimensions'],info['occupied_nonair'],info['explicit_cells'],cap)
     for rel,rec in json.loads((HERE/'biomes/manifest.json').read_text())['files'].items():result['files'][rel]=rec
+    for rel in [*apply_routes(output),pin_addons(output)]:
+        result['files'][rel]={'before':sha(source/rel),'after':sha(output/rel)}
     actual={p.relative_to(source).as_posix():sha(p) for p in source.rglob('*') if p.is_file()}
     new={p.relative_to(output).as_posix():sha(p) for p in output.rglob('*') if p.is_file()}
     delta={k:{'before':actual.get(k),'after':new.get(k)} for k in actual.keys()|new.keys() if actual.get(k)!=new.get(k)}

@@ -144,7 +144,8 @@ jobs:
             PACK_MANIFEST="$GITHUB_WORKSPACE/candidate/recovery-r16/art/manifest.json"
             PACK_TREE="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["candidate_tree_sha256"])' "$PACK_MANIFEST")"
             cmp "$PACK_MANIFEST" "$RUNNER_TEMP/art-proof/manifest.json"
-            python3 -m unittest discover -s "$GITHUB_WORKSPACE/candidate/recovery-r16/art" -p test_architecture.py
+            bash "$CANDIDATE/validation/run-runtime-smoke.sh" --art-r16 --config-pack "$PACK_DIR" --validate-config-only
+            python3 -m unittest discover -s "$GITHUB_WORKSPACE/candidate/recovery-r16/art" -p 'test_*.py'
             R16_BENCH_BASE="$RUNNER_TEMP/bench-OVERWORLD" python3 -m unittest discover -s "$GITHUB_WORKSPACE/candidate/recovery-r16/art/biomes" -p test_overlay.py
           fi
           echo "PNX_R16_STAGING_PACK_MANIFEST=$PACK_MANIFEST" >> "$GITHUB_ENV"
@@ -196,6 +197,10 @@ jobs:
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
           export JAVA_HOME="$JAVA_HOME_25_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
+          if [[ "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then
+            python3 "$CANDIDATE/validation/validate-exact-r16-input.py" "$PNX_R16_STAGING_PACK_DIR" --routed-art \
+              --adapter "$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
+          fi
           python3 "$CANDIDATE/validation/verify-bench-r16-states.py" \
             --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
             --core "$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" \
@@ -211,7 +216,7 @@ jobs:
             "$PNX_R16_STAGING_PACK_DIR" "$RUNNER_TEMP/art-proof" \
             "$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" \
             "$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar" \
-            "$JAVA_HOME_25_X64" "$RUNNER_TEMP/art-native"
+            "$JAVA_HOME_25_X64" "$RUNNER_TEMP/art-native" --verify-routed-features
 
       - name: Collect executable JARs and ConfigPack
         if: success()
@@ -231,7 +236,7 @@ jobs:
             if [[ "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then
               cp -a candidate/resource_packs artifact-output/
               cp -a candidate/optional_resource_packs artifact-output/
-              cp "$RUNNER_TEMP/art-native/"{native.tsv,inputs.json,native.log} artifact-output/content-pack/
+              cp "$RUNNER_TEMP/art-native/"{native.tsv,inputs.json,native.log,feature-routes.log} artifact-output/content-pack/
             fi
           else
             cp -a terra-config/. artifact-output/content-pack/terra-overworld-fantasy/

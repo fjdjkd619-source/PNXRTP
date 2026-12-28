@@ -1990,7 +1990,7 @@
     },
     "biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml": {
       "before": "ca8b8c3f71629f2231b6b981e50db5ec743c34122c74b154afe25495c8a42002",
-      "after": "101dc16115c7cbd1d9134b3aa0efd25040c81e5819f360c30fe8ca5050b55051"
+      "after": "3ad25ee9d6e7a779fb4fc180b161c8e7176659a0db319073c9a8af363aa3abf3"
     },
     "biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml": {
       "before": "71ba67ef73911d639313fad8ed8ac02d3ec5cdae02365e24e3fcc0ca06ef5521",
@@ -2010,7 +2010,7 @@
     },
     "biomes/land/temperate/oceanic/fantasy/whispering_valleys.yml": {
       "before": "d0eebef8f1ed865fe462ba30536fecd616addb26fefa35edb30f9b4cafc45e5e",
-      "after": "e85abb848b4ecdbdfb94c4b755d195cb2190ac66d1f265419414adbc7ff93523"
+      "after": "315fb6eee2a08ef965703a388ecd34b35de87d68db49385df542abdf206358f7"
     },
     "biomes/land/temperate/oceanic/forest/broadleaf_forest.yml": {
       "before": "d0f8f9429a9c42185c7d3b2047a08bb9701c8178ed810185db0ffe896d19caa8",
@@ -2022,7 +2022,7 @@
     },
     "biomes/land/temperate/oceanic/mountain/densely_wooded_highlands.yml": {
       "before": "7d4c956b27f65613fc1e17181b42bd586b20379940823af1c23beca034473935",
-      "after": "7b5639a6a3077562956a92cad050c3dc8f99c1ad1c8ef6280c910863c4930353"
+      "after": "7fdb3cee4324617850e345930180a1dc036bf6ef0b3a2d23886740db53c0a8db"
     },
     "biomes/land/temperate/subtropical_humid/fantasy/azure_mist_fen.yml": {
       "before": "9a071683f29e9e98c63545a9dff702547a65047776dfda9ca6b8fb3c92b27a05",
@@ -2219,10 +2219,18 @@
     "palettes/r16_art/r16_art_wraithbone_chalk_steppe.yml": {
       "before": null,
       "after": "10be0a2db497d61a2602ad2e854fc3ed606e5556823e72afa921631fe3905d70"
+    },
+    "biomes/land/temperate/oceanic/forest/oak_forest.yml": {
+      "before": "a055adebfdbd3088b7a1a9cf725bf1418d9b159cfb3c3dcd4dea56b83fddc1ea",
+      "after": "717a7203324cdd10dd2cba724027f644bec0a8cd3e9a8175537df3f2b8d20388"
+    },
+    "pack.yml": {
+      "before": "36827b49697e5543be00a56b27788ceaf4704f815f61a1b0aab3643e188a5755",
+      "after": "1e01f364508de65c43fae85479ef7050bc9acac6eafcb6c5277828cd106181c0"
     }
   },
-  "candidate_tree_sha256": "335d9d1072765bc6bac2a05af3ea94d8de2e0b5853002831d8ebebca6fca9c57",
+  "candidate_tree_sha256": "1c321b925ce9796fc46eb5bcfc1bb224752f5b6ada6a0d54b8522c351dc7ad63",
   "candidate_files": 1591,
-  "changed_or_new_paths": 107,
-  "base_unchanged_files": 1484
+  "changed_or_new_paths": 109,
+  "base_unchanged_files": 1482
 }

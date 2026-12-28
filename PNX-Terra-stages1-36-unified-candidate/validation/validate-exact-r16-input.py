@@ -17,10 +17,12 @@ def require(test,msg):
     if not test: raise ValueError(msg)
 
 
-def validate(pack, jar=None, private_wide_147=False, hospice_diagnostic=False):
+ART_ROUTED_TREE = "1c321b925ce9796fc46eb5bcfc1bb224752f5b6ada6a0d54b8522c351dc7ad63"
+
+def validate(pack, jar=None, private_wide_147=False, hospice_diagnostic=False, routed_art=False):
     contract=json.loads((ROOT/'exact-r16-v2.acceptance.json').read_text())
     tree=audit.archive_tree_sha256(pack)
-    if hospice_diagnostic and private_wide_147: raise ValueError('select one private input profile')
+    if sum(map(bool, (hospice_diagnostic, private_wide_147, routed_art)))>1: raise ValueError('select one exact input profile')
     if hospice_diagnostic:
         require(tree=='efeb3ca48dc62d84fd2c36fd9787cc70fbb02156fabf9e17975873c6cdafd170','wrong private rich/flat tree')
         if jar:
@@ -30,6 +32,8 @@ def validate(pack, jar=None, private_wide_147=False, hospice_diagnostic=False):
         require(tree=='982d48a86c653c073d89dff6a94877920034f778273d8c7894f6a2f0f67a281a','wrong private wide-147 tree')
         if jar:
             with jar.open('rb') as f:require(hashlib.file_digest(f,'sha256').hexdigest()=='96e271c41e6d56481c898c7763d33900906fcc00d8e585b1db631862d4bf64df','wrong corrected wide-147 adapter')
+    elif routed_art:
+        require(tree==ART_ROUTED_TREE,'wrong routed R16 art tree')
     else:
         require(tree==contract['tree_sha256'],'exact R16 content hash mismatch; historical rules cannot substitute')
     conf=yaml.safe_load((pack/'pack.yml').read_bytes())
@@ -60,6 +64,6 @@ def validate(pack, jar=None, private_wide_147=False, hospice_diagnostic=False):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('pack',type=Path);p.add_argument('--adapter',type=Path);p.add_argument('--diagnostic-private-wide-147',action='store_true')
-    p.add_argument('--diagnostic-private-hospice',action='store_true'); a=p.parse_args()
-    try: print(*validate(a.pack,a.adapter,a.diagnostic_private_wide_147,a.diagnostic_private_hospice))
+    p.add_argument('--diagnostic-private-hospice',action='store_true'); p.add_argument('--routed-art',action='store_true'); a=p.parse_args()
+    try: print(*validate(a.pack,a.adapter,a.diagnostic_private_wide_147,a.diagnostic_private_hospice,a.routed_art))
     except (ValueError, KeyError, zipfile.BadZipFile) as exc: p.exit(1,f'Invalid exact R16 input: {exc}\n')
