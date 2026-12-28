@@ -1,0 +1,11 @@
+test_accepted (test_history_v3.HistoryV3Tests.test_accepted) ... ok
+test_content_changes_rejected (test_history_v3.HistoryV3Tests.test_content_changes_rejected) ... ok
+test_duplicate_rejected (test_history_v3.HistoryV3Tests.test_duplicate_rejected) ... ok
+test_invalid_target_data_rejected (test_history_v3.HistoryV3Tests.test_invalid_target_data_rejected) ... ok
+test_missing_target_rejected (test_history_v3.HistoryV3Tests.test_missing_target_rejected) ... ok
+test_transient_runtime_state_may_change (test_history_v3.HistoryV3Tests.test_transient_runtime_state_may_change) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.039s
+
+OK
