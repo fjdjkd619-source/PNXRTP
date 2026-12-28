@@ -26,6 +26,14 @@ class StaticGateTest(unittest.TestCase):
         self.assertFalse(gate.verified_static_entry(gate.BENCH_PACK, "fantasy_dragon_roost", natural))
         self.assertFalse(gate.verified_static_entry(gate.BENCH_PACK, "fantasy_floating_island", natural.replace(ISLAND, "0" * 64)))
 
+    def test_art_pack_requires_exact_authored_hash_and_count(self):
+        for sid,(sha,n) in gate.ART_SCRIPTS.items():
+            good=f'{n}, {n}, 0, {gate.ART_PACK}; exact literal authored voxel proof sha256={sha};'
+            self.assertTrue(gate.verified_static_entry(gate.ART_PACK,sid,good))
+            self.assertFalse(gate.verified_static_entry(gate.ART_PACK,sid,"generated static interval proof"))
+            self.assertFalse(gate.verified_static_entry(gate.BENCH_PACK,sid,good))
+            self.assertFalse(gate.verified_static_entry(gate.ART_PACK,sid,good.replace(sha,'0'*64)))
+
 
 if __name__ == "__main__":
     unittest.main()

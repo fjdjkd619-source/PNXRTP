@@ -1,0 +1,1375 @@
+{
+  "scope": "real authored candidate, NOT natural placement, Bedrock client or production acceptance",
+  "base_tree_sha256": "d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0",
+  "structures": {
+    "fantasy_star_dome": {
+      "bounds_nonair": [
+        -38,
+        -3,
+        -38,
+        38,
+        51,
+        38
+      ],
+      "dimensions": [
+        77,
+        55,
+        77
+      ],
+      "explicit_cells": 66635,
+      "occupied_nonair": 44960,
+      "air_clearance": 21675,
+      "distinct_materials": 14,
+      "counts": {
+        "air": 21675,
+        "amethyst_block": 8,
+        "azalea_leaves": 20,
+        "cyan_stained_glass": 1744,
+        "dark_prismarine": 2569,
+        "flowering_azalea_leaves": 120,
+        "gold_block": 45,
+        "light_blue_stained_glass": 1768,
+        "moss_block": 52,
+        "polished_deepslate": 4629,
+        "quartz_bricks": 9264,
+        "sea_lantern": 91,
+        "smooth_quartz": 15285,
+        "stone_bricks": 9357,
+        "stripped_dark_oak_log": 8
+      },
+      "voxel_sha256": "25a1f7177c6c66294abde713566d35d3d902146c6af7242bc51e947c60a6e5b8",
+      "goals": [
+        [
+          "north approach",
+          0,
+          4,
+          -30
+        ],
+        [
+          "south approach",
+          0,
+          4,
+          30
+        ],
+        [
+          "west approach",
+          -30,
+          4,
+          0
+        ],
+        [
+          "east approach",
+          30,
+          4,
+          0
+        ],
+        [
+          "orrery aisle",
+          0,
+          4,
+          7
+        ],
+        [
+          "upper observatory gallery",
+          0,
+          14,
+          16
+        ]
+      ],
+      "bounds_all_writes": [
+        -38,
+        -3,
+        -38,
+        38,
+        51,
+        38
+      ],
+      "cuboids": 4999,
+      "routes": {
+        "flat_walkable_cells": 9344,
+        "reachable_from_entry": 6342,
+        "goals": [
+          {
+            "label": "north approach",
+            "position": [
+              0,
+              4,
+              -30
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "south approach",
+            "position": [
+              0,
+              4,
+              30
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west approach",
+            "position": [
+              -30,
+              4,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east approach",
+            "position": [
+              30,
+              4,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "orrery aisle",
+            "position": [
+              0,
+              4,
+              7
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "upper observatory gallery",
+            "position": [
+              0,
+              14,
+              16
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "maximum_origin_y": 268,
+      "script_sha256": "cf991181ad09613db322d67bacc5e4f752ecac82283947b215d2a77abf73637e"
+    },
+    "fantasy_astral_gate": {
+      "bounds_nonair": [
+        -40,
+        -3,
+        -31,
+        40,
+        52,
+        31
+      ],
+      "dimensions": [
+        81,
+        56,
+        63
+      ],
+      "explicit_cells": 53168,
+      "occupied_nonair": 39242,
+      "air_clearance": 13926,
+      "distinct_materials": 16,
+      "counts": {
+        "air": 13926,
+        "amethyst_block": 58,
+        "azalea_leaves": 10,
+        "blue_stained_glass": 84,
+        "cyan_stained_glass": 128,
+        "dark_prismarine": 841,
+        "flowering_azalea_leaves": 60,
+        "gold_block": 52,
+        "light_blue_stained_glass": 291,
+        "moss_block": 162,
+        "polished_deepslate": 3402,
+        "purple_stained_glass": 986,
+        "quartz_bricks": 6202,
+        "sea_lantern": 83,
+        "smooth_quartz": 10695,
+        "stone_bricks": 16184,
+        "stripped_dark_oak_log": 4
+      },
+      "voxel_sha256": "7f9fa1e0672703c68a36e0eb6ee05de16af33e997a65775366649f82dcd50126",
+      "goals": [
+        [
+          "processional entrance",
+          0,
+          2,
+          -27
+        ],
+        [
+          "portal passage",
+          0,
+          2,
+          0
+        ],
+        [
+          "sanctuary forecourt",
+          0,
+          2,
+          12
+        ],
+        [
+          "left pool court",
+          -26,
+          2,
+          -12
+        ],
+        [
+          "right pool court",
+          26,
+          2,
+          -12
+        ],
+        [
+          "altar aisle",
+          0,
+          4,
+          17
+        ],
+        [
+          "upper connecting gallery",
+          0,
+          35,
+          0
+        ]
+      ],
+      "bounds_all_writes": [
+        -40,
+        -3,
+        -31,
+        40,
+        52,
+        31
+      ],
+      "cuboids": 2769,
+      "routes": {
+        "flat_walkable_cells": 7595,
+        "reachable_from_entry": 5413,
+        "goals": [
+          {
+            "label": "processional entrance",
+            "position": [
+              0,
+              2,
+              -27
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "portal passage",
+            "position": [
+              0,
+              2,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "sanctuary forecourt",
+            "position": [
+              0,
+              2,
+              12
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "left pool court",
+            "position": [
+              -26,
+              2,
+              -12
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "right pool court",
+            "position": [
+              26,
+              2,
+              -12
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "altar aisle",
+            "position": [
+              0,
+              4,
+              17
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "upper connecting gallery",
+            "position": [
+              0,
+              35,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "maximum_origin_y": 267,
+      "script_sha256": "12283592c49f77bb3eb710c2bb44b086c22ee0dde01ec4dc705c76544044168e"
+    },
+    "fantasy_ancient_sanctuary": {
+      "bounds_nonair": [
+        -30,
+        -3,
+        -33,
+        30,
+        36,
+        33
+      ],
+      "dimensions": [
+        61,
+        40,
+        67
+      ],
+      "explicit_cells": 42809,
+      "occupied_nonair": 32079,
+      "air_clearance": 10730,
+      "distinct_materials": 19,
+      "counts": {
+        "air": 10730,
+        "amethyst_block": 4,
+        "azalea_leaves": 15,
+        "bookshelf": 4,
+        "cut_copper": 169,
+        "cyan_stained_glass": 338,
+        "dark_oak_planks": 70,
+        "dark_prismarine": 3332,
+        "flowering_azalea_leaves": 94,
+        "gold_block": 16,
+        "light_blue_stained_glass": 130,
+        "moss_block": 160,
+        "polished_deepslate": 153,
+        "quartz_bricks": 1810,
+        "quartz_pillar": 64,
+        "sea_lantern": 54,
+        "smooth_quartz": 5996,
+        "smooth_sandstone": 13126,
+        "stone_bricks": 6538,
+        "stripped_dark_oak_log": 6
+      },
+      "voxel_sha256": "c9ace227ea681b7ac3f551d57aae3d8af0911113f62f483d120b64a67afa245a",
+      "goals": [
+        [
+          "front avenue",
+          0,
+          3,
+          -26
+        ],
+        [
+          "nave entrance",
+          0,
+          4,
+          -12
+        ],
+        [
+          "nave centre",
+          0,
+          4,
+          0
+        ],
+        [
+          "altar",
+          0,
+          4,
+          7
+        ],
+        [
+          "west cloister",
+          -18,
+          3,
+          -7
+        ],
+        [
+          "east cloister",
+          18,
+          3,
+          7
+        ],
+        [
+          "rear garden",
+          0,
+          3,
+          23
+        ],
+        [
+          "west transept",
+          -18,
+          4,
+          0
+        ],
+        [
+          "east transept",
+          18,
+          4,
+          0
+        ]
+      ],
+      "bounds_all_writes": [
+        -30,
+        -3,
+        -33,
+        30,
+        36,
+        33
+      ],
+      "cuboids": 1765,
+      "routes": {
+        "flat_walkable_cells": 5833,
+        "reachable_from_entry": 3828,
+        "goals": [
+          {
+            "label": "front avenue",
+            "position": [
+              0,
+              3,
+              -26
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "nave entrance",
+            "position": [
+              0,
+              4,
+              -12
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "nave centre",
+            "position": [
+              0,
+              4,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "altar",
+            "position": [
+              0,
+              4,
+              7
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west cloister",
+            "position": [
+              -18,
+              3,
+              -7
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east cloister",
+            "position": [
+              18,
+              3,
+              7
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "rear garden",
+            "position": [
+              0,
+              3,
+              23
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west transept",
+            "position": [
+              -18,
+              4,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east transept",
+            "position": [
+              18,
+              4,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "maximum_origin_y": 283,
+      "script_sha256": "eb3379adcdb6cb47679caabafe5203489b3c8423507097b25a011e6505e8fd08"
+    },
+    "fantasy_ancient_city": {
+      "bounds_nonair": [
+        -85,
+        -5,
+        -85,
+        85,
+        66,
+        85
+      ],
+      "dimensions": [
+        171,
+        72,
+        171
+      ],
+      "explicit_cells": 370695,
+      "occupied_nonair": 270379,
+      "air_clearance": 100316,
+      "distinct_materials": 23,
+      "counts": {
+        "air": 100316,
+        "amethyst_block": 1,
+        "azalea_leaves": 65,
+        "blue_stained_glass": 918,
+        "bookshelf": 35,
+        "bricks": 764,
+        "cut_copper": 730,
+        "cyan_stained_glass": 2068,
+        "dark_oak_planks": 1415,
+        "dark_prismarine": 9442,
+        "deepslate_tiles": 1227,
+        "flowering_azalea_leaves": 390,
+        "gold_block": 34,
+        "light_blue_stained_glass": 2790,
+        "moss_block": 377,
+        "polished_andesite": 19158,
+        "polished_deepslate": 4460,
+        "prismarine_bricks": 1,
+        "quartz_bricks": 71024,
+        "sea_lantern": 171,
+        "smooth_quartz": 39991,
+        "smooth_sandstone": 3240,
+        "stone_bricks": 111727,
+        "stripped_dark_oak_log": 351
+      },
+      "voxel_sha256": "f33b1a6d6602386f60e6c769c1ccf1ebc20edc5352fff036cabe52b51db700c2",
+      "goals": [
+        [
+          "south gate",
+          0,
+          2,
+          80
+        ],
+        [
+          "north gate",
+          0,
+          2,
+          -80
+        ],
+        [
+          "west gate",
+          -80,
+          2,
+          0
+        ],
+        [
+          "east gate",
+          80,
+          2,
+          0
+        ],
+        [
+          "west market",
+          -38,
+          2,
+          -20
+        ],
+        [
+          "east archive",
+          38,
+          2,
+          -18
+        ],
+        [
+          "south inn district",
+          -19,
+          2,
+          38
+        ],
+        [
+          "palace forecourt",
+          0,
+          2,
+          -11
+        ],
+        [
+          "palace entrance",
+          0,
+          5,
+          -24
+        ],
+        [
+          "palace hall",
+          0,
+          5,
+          -51
+        ],
+        [
+          "palace upper hall",
+          0,
+          16,
+          -56
+        ]
+      ],
+      "bounds_all_writes": [
+        -85,
+        -5,
+        -85,
+        85,
+        66,
+        85
+      ],
+      "cuboids": 13326,
+      "routes": {
+        "flat_walkable_cells": 48627,
+        "reachable_from_entry": 28999,
+        "goals": [
+          {
+            "label": "south gate",
+            "position": [
+              0,
+              2,
+              80
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "north gate",
+            "position": [
+              0,
+              2,
+              -80
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west gate",
+            "position": [
+              -80,
+              2,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east gate",
+            "position": [
+              80,
+              2,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west market",
+            "position": [
+              -38,
+              2,
+              -20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east archive",
+            "position": [
+              38,
+              2,
+              -18
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "south inn district",
+            "position": [
+              -19,
+              2,
+              38
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "palace forecourt",
+            "position": [
+              0,
+              2,
+              -11
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "palace entrance",
+            "position": [
+              0,
+              5,
+              -24
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "palace hall",
+            "position": [
+              0,
+              5,
+              -51
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "palace upper hall",
+            "position": [
+              0,
+              16,
+              -56
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "maximum_origin_y": 253,
+      "script_sha256": "015b11bbab7a76eef60d2b3e8f614a4d4529814cd7a92486f4fb5edf888f19c5"
+    },
+    "fantasy_ashen_sky_observatory": {
+      "bounds_nonair": [
+        -45,
+        -4,
+        -45,
+        45,
+        96,
+        45
+      ],
+      "dimensions": [
+        91,
+        101,
+        91
+      ],
+      "explicit_cells": 127036,
+      "occupied_nonair": 87974,
+      "air_clearance": 39062,
+      "distinct_materials": 16,
+      "counts": {
+        "air": 39062,
+        "amethyst_block": 75,
+        "azalea_leaves": 20,
+        "cyan_stained_glass": 790,
+        "dark_prismarine": 84,
+        "deepslate_tiles": 12547,
+        "flowering_azalea_leaves": 120,
+        "gold_block": 756,
+        "light_blue_stained_glass": 1298,
+        "moss_block": 196,
+        "polished_basalt": 1895,
+        "polished_deepslate": 16794,
+        "quartz_bricks": 18511,
+        "sea_lantern": 219,
+        "smooth_quartz": 27334,
+        "stone_bricks": 7327,
+        "stripped_dark_oak_log": 8
+      },
+      "voxel_sha256": "cbc0d4172466b0acba8beff82239c2672f79c0d26f73a95274a508d9d1528ccc",
+      "goals": [
+        [
+          "north approach",
+          0,
+          3,
+          -37
+        ],
+        [
+          "south approach",
+          0,
+          3,
+          37
+        ],
+        [
+          "east approach",
+          37,
+          3,
+          0
+        ],
+        [
+          "west approach",
+          -37,
+          3,
+          0
+        ],
+        [
+          "central shaft",
+          0,
+          3,
+          -5
+        ],
+        [
+          "first ring walk",
+          20,
+          19,
+          0
+        ],
+        [
+          "second ring walk",
+          20,
+          37,
+          0
+        ],
+        [
+          "third ring walk",
+          20,
+          55,
+          0
+        ],
+        [
+          "instrument balcony",
+          0,
+          68,
+          8
+        ]
+      ],
+      "bounds_all_writes": [
+        -45,
+        -4,
+        -45,
+        45,
+        96,
+        45
+      ],
+      "cuboids": 9004,
+      "routes": {
+        "flat_walkable_cells": 17601,
+        "reachable_from_entry": 11760,
+        "goals": [
+          {
+            "label": "north approach",
+            "position": [
+              0,
+              3,
+              -37
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "south approach",
+            "position": [
+              0,
+              3,
+              37
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east approach",
+            "position": [
+              37,
+              3,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west approach",
+            "position": [
+              -37,
+              3,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "central shaft",
+            "position": [
+              0,
+              3,
+              -5
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "first ring walk",
+            "position": [
+              20,
+              19,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "second ring walk",
+            "position": [
+              20,
+              37,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "third ring walk",
+            "position": [
+              20,
+              55,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "instrument balcony",
+            "position": [
+              0,
+              68,
+              8
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "maximum_origin_y": 223,
+      "script_sha256": "3ab63ba161d285c32002e5f84b864812e5f1088d8575ee5db76019a7f62bfa3d"
+    }
+  },
+  "files": {
+    "structures/fantasy/fantasy_star_dome.tesf": {
+      "before": "6724b90d4696bf6654b68bb1471a68efd16d5bfda4cb249450a0c17572062865",
+      "after": "cf991181ad09613db322d67bacc5e4f752ecac82283947b215d2a77abf73637e"
+    },
+    "features/fantasy/star_domes.yml": {
+      "before": "4c6064b3c6f846aa2a601eea4826fba289c76a3ca0ca46393c796e00cd05b610",
+      "after": "63491fd584eb46dc6b0bec8952f754d1e3becb0646bf165658df68d7ab1e0fd1"
+    },
+    "structures/fantasy/fantasy_astral_gate.tesf": {
+      "before": "e45e2a422ca4f11ef6963f59094db82fec729b945afb0981bfbeaed84826068b",
+      "after": "12283592c49f77bb3eb710c2bb44b086c22ee0dde01ec4dc705c76544044168e"
+    },
+    "features/fantasy/astral_gates.yml": {
+      "before": "590f739482661ce2d610f01763f439aa5502d7370f36883421b1d32d9c61d652",
+      "after": "6529a2794a992e034e375b87b9507134148a6972ca96a51a0ba5c81a540011f2"
+    },
+    "structures/fantasy/fantasy_ancient_sanctuary.tesf": {
+      "before": "774af8751d9b7012e649c18ba5db821ee625de564744f9ef4b27e91e0d043002",
+      "after": "eb3379adcdb6cb47679caabafe5203489b3c8423507097b25a011e6505e8fd08"
+    },
+    "features/fantasy/ancient_sanctuaries.yml": {
+      "before": "022f9e0a1700dfb016502c844fbae9b7f61990096c9108a1409a44d454bf974c",
+      "after": "2520cd00ca48f74f164a4186e8d6c58421d9abc3b96ef26f743d506b53816971"
+    },
+    "structures/fantasy/fantasy_ancient_city.tesf": {
+      "before": "0ca4046749c3bec5008db06b618a435fce86145333918282e49424fc332391a3",
+      "after": "015b11bbab7a76eef60d2b3e8f614a4d4529814cd7a92486f4fb5edf888f19c5"
+    },
+    "features/fantasy/ancient_cities.yml": {
+      "before": "26babbebe58194c0a41e451447dd91fb372dc922aeb470dbb3ac69dca5271803",
+      "after": "94c3686dd93d805821beabc04dcb08d27928b78085ba9f38749be16b294e4965"
+    },
+    "structures/fantasy/fantasy_ashen_sky_observatory.tesf": {
+      "before": "96929f08d535a5e8440d7e0d84545057391ed6b2e4e9d40f6c0d7ae915da417f",
+      "after": "3ab63ba161d285c32002e5f84b864812e5f1088d8575ee5db76019a7f62bfa3d"
+    },
+    "features/fantasy/ashen_sky_observatories.yml": {
+      "before": "422735d77ced97b333a84dad0fd89b5affa6c5a42e767eade2ecb61dae4e8393",
+      "after": "ec08ea2cc8558fb85186373e275d60601304fb9fb0d9b9ffed0b27229c0fe1be"
+    },
+    "biomes/cave/fantasy/fantasy_moss_grotto.yml": {
+      "before": "5cdd9f6402e58e09e17bfaa37ce2c1aea2f6743158829663ab0cc91a2a9c01f0",
+      "after": "739bb45d0a0deea392f0f4dfd187d3849e9d5538e2c82fc1700d25470b93ddc8"
+    },
+    "biomes/cave/fantasy/lumen_mycoglen.yml": {
+      "before": "598dbfb049962f710444359e8fe9d5a68ef0f4ca6ca5bb83c85380da6004a188",
+      "after": "ab3999e616c23783abbc337c7aa5e2e07b943444fb6422addc2c05d1d32d565d"
+    },
+    "biomes/cave/fantasy/rootwound_hollow.yml": {
+      "before": "0653faa7d7b877f64fa497b2283d6e6012f4cb728da686a69f845b03780f53e6",
+      "after": "6f0d9be4c0bf4b01ca83d14c494b281c685602cfb895d320ea9a90d4412b745f"
+    },
+    "biomes/land/continental/humid_continental/forest/golden_aspen_sanctum.yml": {
+      "before": "b3f13261e0795428de5e1e1e565e0cc3ffe12e11271363f4af366025e2c7e6ec",
+      "after": "1c485e2c7a96e6e976a92b808484e7ad1ab1e9a5515e6916b3efc2fa777a688e"
+    },
+    "biomes/land/continental/humid_continental/plain/boreal_shrubland.yml": {
+      "before": "28ed1beacad8fd25ca9f4a3459722dfc4daffde436ed28ddab1d00ce0702d626",
+      "after": "6c027c025c4cba479b0af8f5fb8dbaeb6360590ca522e4a9a0ca1d507b879053"
+    },
+    "biomes/land/continental/monsoon_continental/forest/aspen_forest.yml": {
+      "before": "e8af060dd7ac6a0fb428ff440965a465f6996b270febffc98756b7b004736262",
+      "after": "e081bf571d8a3ea2238db46ca8a0b0e21cb3b075765aae0c6029e326f75866ed"
+    },
+    "biomes/land/continental/monsoon_continental/forest/birch_forest.yml": {
+      "before": "b028f5d819bbf390ef4b09c0310209b12e2d75c9b22fdac4028572af0cc72cf8",
+      "after": "03583cf3b0c201cd0cdf4c4ef1e1d19c56cf1e404e5a4ae658aed123ed8ea867"
+    },
+    "biomes/land/dry/cold_semi_arid/cold_steppe.yml": {
+      "before": "767c59b170521fab3a130402e7d4c9c72fd6fcac6c8e39e3f34aa3926ed22fbd",
+      "after": "4561faee04a5f4ced7bd225f41e1e47c184b660d9aaa412deae894416c86354a"
+    },
+    "biomes/land/dry/cold_semi_arid/wraithbone_steppe.yml": {
+      "before": "9347e056d6e7d2efdf685eaa0b37fd04283aa9fcbcd7d81236462c591b4d6639",
+      "after": "0064f065a215d1a406a97793ae8948e1146cd18a2777ffdf85fe46b9f1fe4a08"
+    },
+    "biomes/land/dry/desert/red/arid_spikes.yml": {
+      "before": "8889f88667075084d26f7b470ad91e731dcf326fb1d7d1e58fddfb447ab7ee06",
+      "after": "7ed80507f1eb0d59799c3f8342483bda64d4d920c6c2d1305cfc86ac534944d3"
+    },
+    "biomes/land/dry/desert/red/badlands.yml": {
+      "before": "2764022b1c042b2058fda1ce0d655f96b8b1a6032bbdfde6dfa022619c4c79c7",
+      "after": "d99f00910e1350947f8d09f7001b2086dbb7fb12a2ee1947686a9b853efc3aa2"
+    },
+    "biomes/land/dry/desert/red/badlands_buttes.yml": {
+      "before": "4f59c96c8f514e76a642469dda3022443a0df3903feb476dd7115715a09add28",
+      "after": "380d964cc5c94daab0a591172a883c7bb3f429f1006d0022d6614d2ca7161da9"
+    },
+    "biomes/land/dry/desert/white/desert.yml": {
+      "before": "e92366297e6c9fdbe60eb382d21c633a171a024ae5774c4a0eae0a14f893929c",
+      "after": "de77d9adfb00777f0d348a78d547c1995b22d6c3c9781140d4ff316f0eeef408"
+    },
+    "biomes/land/dry/desert/white/desert_pillars.yml": {
+      "before": "85ec434d7a35de8874afa0b71bfe96367aee3417ec7cead77fbd0d281b61034d",
+      "after": "fa91e08340ff856a442cf356d289b871b2c7bb05e74de2ad01cc6386d3146459"
+    },
+    "biomes/land/dry/desert/white/desert_spikes.yml": {
+      "before": "8a3811ca0e763d48360ee6b5feb1283500eecee5f26bf7cd9851534ac831ac4b",
+      "after": "bc4bef6d887bca31b774d77b784e0b9460e0287a680357c5f672f43a4bb0a5e0"
+    },
+    "biomes/land/dry/desert/white/desert_spikes_gold.yml": {
+      "before": "6169827ac13c0a101011b9c9e7815050f652a4a4fe1e0d91d9c8e34ecaf09f0f",
+      "after": "6ab9847f5f5436c69ec147ef6927906fb21fcfbe6ccb772eabe65b77cb4b07bc"
+    },
+    "biomes/land/dry/desert/white/desert_terraces.yml": {
+      "before": "8ddb4baf00a7616d5c05f1c4ec3f7c2987e22c36bbbb255df70faedc2a7ab65b",
+      "after": "d3d30750af312a752dc853592f8e3037169a6c1d992a80429911af7cdce21fae"
+    },
+    "biomes/land/dry/warm_semi_arid/mountain/white/diksam_plateau.yml": {
+      "before": "71e5cb1d1072df3478b415b1c30d0ee04883a7f0186e27edce86193a3f9456d8",
+      "after": "0a8882b859dae310512434230d159691665b03016a523bf61e3395e2f95e20cd"
+    },
+    "biomes/land/dry/warm_semi_arid/plain/white/drybrush.yml": {
+      "before": "267c6129a0e50d5cdda6d2c42fed3460d505fc64ec88f21a725b3e5539559ce4",
+      "after": "ed4bcdad360cd81a816fb0bfa6435b89d6363ee7fa992f161992ccf27ddeff61"
+    },
+    "biomes/land/maritime/dry/black_sand_beach.yml": {
+      "before": "0605af9dc6c3b11e89a8378b7272e879e0afb4f38a2668aafa65c097ed4f2293",
+      "after": "cfdd93c8712278a5c6123366acf000818ad8bf036873cc03cd023b7b6afccbdf"
+    },
+    "biomes/land/maritime/dry/fantasy/tidal_grotto_cliffs.yml": {
+      "before": "88515ca2e34d63debbcc1b29cc5c269430d6499f5b180ea820e5c4e1c745002c",
+      "after": "9e404de08a88773d6b10849a6589c94b23dbc9306a4944b10b8fae51579eb9e0"
+    },
+    "biomes/land/maritime/wet/archipelago.yml": {
+      "before": "23b70a351b5ac988b74fee2153303e7a4821b500e53a8a7db799e927bd7be13c",
+      "after": "d58cfa8323e8a0f779cd124127d99b5b87084eef243efc1778f033629a15627c"
+    },
+    "biomes/land/maritime/wet/beach.yml": {
+      "before": "c7e2b2080b843d1cd3d2f49f0cab0548a484db84649507eabb3c2b7dece7f5eb",
+      "after": "28c9caa2712d8addb2e0e1f9ac11ff24465be2910358b884c8ddfd439ae7f16c"
+    },
+    "biomes/land/maritime/wet/moonlit_cypress_marsh.yml": {
+      "before": "97e9bad2fdf3c4aede7144f4fca13157a4e4e526fc274004dac650b33d73fe0c",
+      "after": "e0bb98dd24936263a9a5563a718dd0437dacc0b2f98cc0a342cbf5d213534801"
+    },
+    "biomes/land/maritime/wet/sapphire_tidal_reach.yml": {
+      "before": "836bb9ebd99300428a8b184e0b2829eb362a4075b20659e04c9c082b9b31d34e",
+      "after": "57ee6318e217d1ab5da44adcdad38482d232cd3eb6aa9d3315dd793f8f4ffbd0"
+    },
+    "biomes/land/temperate/mediterranean/fantasy/ancient_highlands_mediterranean.yml": {
+      "before": "62badad0874716539609a4b9aefbbb2f05e32a0e2cfada6fd61be15e5118b7cc",
+      "after": "ea16a97d35edb9e1287836728dd65b7b96d5ee5a6aa6b74b9bc67f5edb47f612"
+    },
+    "biomes/land/temperate/mediterranean/fantasy/crystal_highlands_mediterranean.yml": {
+      "before": "71419bc5133fad5dd4bdb2137218d7fec9a5d9cfaaed487b627943242dd4921b",
+      "after": "3817da2312435e034443ef344b141b71412833b4f412669088af9a2e99e01702"
+    },
+    "biomes/land/temperate/mediterranean/plain/chaparral.yml": {
+      "before": "38e286c49c11306f648362bc81b3aad2ab2e83efbeb1728c480cf9904516c02a",
+      "after": "780e937cb6e4467cdfac77db5ce11fe163eb2c9647ed4093a07964bd37b732c8"
+    },
+    "biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml": {
+      "before": "7628a221136b4f9d61c0497f02cafbb18296659d23ab633b06d339aded98b58d",
+      "after": "dc37220f53499b90460ccea42d1edebf07edbea729f9644e6d2fafe17c5865c8"
+    },
+    "biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml": {
+      "before": "ca8b8c3f71629f2231b6b981e50db5ec743c34122c74b154afe25495c8a42002",
+      "after": "101dc16115c7cbd1d9134b3aa0efd25040c81e5819f360c30fe8ca5050b55051"
+    },
+    "biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml": {
+      "before": "71ba67ef73911d639313fad8ed8ac02d3ec5cdae02365e24e3fcc0ca06ef5521",
+      "after": "fc72ac2fddcd58ac4eb35cbc9f64594386e31ff42a48d98e22120a31904a61d2"
+    },
+    "biomes/land/temperate/oceanic/fantasy/skyfall_meadow.yml": {
+      "before": "b572dff5687be10e3a559123db55767c5d2cb6854dc181e80d782b0223d684b6",
+      "after": "6e2275dd965c5617b65d2c62af038e93dea2a0bf34d63a427eb3593e3dff34a1"
+    },
+    "biomes/land/temperate/oceanic/fantasy/thunderroot_woodland.yml": {
+      "before": "2606712ea77c41c5effcd97b5b8aa62c838a51e45aad0e4a334e3d23b58f106a",
+      "after": "6f2f86d61741cf989f27ef40e0043fc2983ab6b1e4b9774c63f48bdcaeb2adb8"
+    },
+    "biomes/land/temperate/oceanic/fantasy/whispering_plains.yml": {
+      "before": "940a7f3d0d525f82e0090effecded1e678c743278dc476f800b9ca2167a91d5b",
+      "after": "0c037fd393355ab1a455ec65a2df1656cf74e3b89bd1e3e2f4102d8a52eb51bc"
+    },
+    "biomes/land/temperate/oceanic/fantasy/whispering_valleys.yml": {
+      "before": "d0eebef8f1ed865fe462ba30536fecd616addb26fefa35edb30f9b4cafc45e5e",
+      "after": "e85abb848b4ecdbdfb94c4b755d195cb2190ac66d1f265419414adbc7ff93523"
+    },
+    "biomes/land/temperate/oceanic/forest/broadleaf_forest.yml": {
+      "before": "d0f8f9429a9c42185c7d3b2047a08bb9701c8178ed810185db0ffe896d19caa8",
+      "after": "19badf2e38cf564205c4397c5e21c262432435c86c024ce0752eae8ff17f17eb"
+    },
+    "biomes/land/temperate/oceanic/forest/dark_forest.yml": {
+      "before": "aa476b620c629d590e2cace50a2208efbba23ff5027f82d578ea419c64f0e94a",
+      "after": "65c6455b8c3ce4dbf4a912528e2dcc1156a93b93488e58f6677e1d8b4781c583"
+    },
+    "biomes/land/temperate/oceanic/mountain/densely_wooded_highlands.yml": {
+      "before": "7d4c956b27f65613fc1e17181b42bd586b20379940823af1c23beca034473935",
+      "after": "7b5639a6a3077562956a92cad050c3dc8f99c1ad1c8ef6280c910863c4930353"
+    },
+    "biomes/land/temperate/subtropical_humid/fantasy/azure_mist_fen.yml": {
+      "before": "9a071683f29e9e98c63545a9dff702547a65047776dfda9ca6b8fb3c92b27a05",
+      "after": "138b56904ce37fa993e849797b82a21879ad61e2eb831f02dff1f108f6bd8108"
+    },
+    "biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml": {
+      "before": "9ea4e68f397472fe019574d6057c28c4a0e71557c05e61e85a0c47c5d501d288",
+      "after": "493e3007d63630490a82ff5f04a405ec38e9aea63fccd6dc56dd113350497742"
+    },
+    "biomes/land/temperate/subtropical_humid/forest/azalea_forest.yml": {
+      "before": "9188261ccbd324727a66422a0afb4181b2f201aa97a83c6dd15825fc93071938",
+      "after": "826a5d9d23f4c9c1941de8eef05a7f3d45fdfd34caafeb4c3552798a4abd5acc"
+    },
+    "biomes/land/tropical/equatorial/forest/bamboo_jungle.yml": {
+      "before": "c1c7bdd5778195e00438763729b040c93206472e944e8c4589058a4d2c9230b5",
+      "after": "c6799bce40bf6641eeec03415ce68442d1b309512aae27574d8a9b6b89fc5fe7"
+    },
+    "biomes/land/tropical/equatorial/mountain/cloud_forest.yml": {
+      "before": "6f2d04c26f34ef13671502700055f1b5662284001c73240e8d9161679e0b2a70",
+      "after": "ee6825ff14ca89ee2d1f2b7a7db5d2d12f1cbcc9be53c0743f1454c89e7226db"
+    },
+    "biomes/land/unique/pale_garden/dry/arid_pale_garden.yml": {
+      "before": "919ad2b8a5487f91ec7570613e0549c5cb436beca7cb710a3d438b0fde903a5b",
+      "after": "13edf0d8df0ffdc4f32e589ea5d200e05d1393ca610fcfc4724efa68f5072954"
+    },
+    "biomes/land/unique/pale_garden/dry/arid_pale_garden_coast.yml": {
+      "before": "a17b2f635a4361215daab896211a3456d914b636abda4194b74cc6ea3e85a25e",
+      "after": "8f5a06636741f5be0aeb6be2982898a9480a96b5e79a0e8403c567e8848dc534"
+    },
+    "biomes/ocean/cold/trench/gloamfathom_trench.yml": {
+      "before": "5651b05aebae32dbac735b530e2dccdd1b1610245e973f06a1c645e300e3c28a",
+      "after": "3e376b2ccc555d38cb561fc3dfb10b799293df9a82486a682f275b0dde6c3ef1"
+    },
+    "biomes/ocean/temperate/fantasy/basalt_smoker_field.yml": {
+      "before": "3c904a2528986e032e8a6aecab96a65c5ddb77a2394209b7277fcf1666d58d82",
+      "after": "f5f56a7172808804691f1ea01a637dfa014f54ab445a22fa988d8f11d0758c2e"
+    },
+    "biomes/ocean/temperate/fantasy/sunken_kelp_cathedral.yml": {
+      "before": "50e6a07c1c0c1c321bdbff51668a69d461f3eb3648b7c1749fc17dacf27d312a",
+      "after": "3ad67e0413a35a97ecd041bc0c547546214c0c70ff7282d0b8e0201a490804d8"
+    },
+    "biomes/ocean/warm/trench/emberglass_vents.yml": {
+      "before": "e7eba420518d4a2b36064ea18fc6a2b30948511787fd57ac6f01aefeed961bc6",
+      "after": "a0b11facbc10b8b8c1e5c5c59e751741a2deee1db4d44277fde42e064ebb8e27"
+    },
+    "biomes/river/continental/cold_river.yml": {
+      "before": "6dcabacef58d8ddba5bd20e3323528a15c6806df75f4b1f69eb726b0a53ad62b",
+      "after": "c9116f4ae3f623dc4b41e23ce3e5f395189ba1e074f2d6da2f3376195b74fc9b"
+    },
+    "biomes/river/dry/desert/badlands_river.yml": {
+      "before": "5563b9c291ea461a18acac08087d2186a4fd2987af9a9eca205557006b5e2b3d",
+      "after": "45e55d8439fb0d4a703dd7c94addf525a579a9ce5ef3c5cca5775eaf75b6dfc8"
+    },
+    "biomes/river/dry/desert/white/desert_river.yml": {
+      "before": "24c5e87709a4250e985adda20e074b0a0ff16a542e478544d55ad94a303f1542",
+      "after": "cfa3170bb5ff70ce936c9ed66f4b3dc659736574fa2cd701ce3092fc1b317928"
+    },
+    "biomes/river/unique/dry/arid_pale_garden_river.yml": {
+      "before": "38b1f1f9420d91b952c666fc0fba3f7d7001621cf1665e54c55fe442a0787156",
+      "after": "b17f6a48caaf81c602c092f7bd435ba9b50f3989baf1f1da6c31d28a4f42decd"
+    },
+    "palettes/r16_art/r16_art_ancient_emerald.yml": {
+      "before": null,
+      "after": "d4e46f9540d230c5c5f7ac8fe8a767388dcf3ad5a8a5fee3162101a04dddaebb"
+    },
+    "palettes/r16_art/r16_art_ancient_limestone.yml": {
+      "before": null,
+      "after": "e71dd33561fd275419c83d14f30eb7c6c4c8e572fdc65c1cd7e00c088f0e6bb5"
+    },
+    "palettes/r16_art/r16_art_archipelago_coastal_sod.yml": {
+      "before": null,
+      "after": "e6e80964943e0a8187f7a0f64b0cfd1524a4df593fe69000eb146efd6af4f7dd"
+    },
+    "palettes/r16_art/r16_art_aspen_amber_floor.yml": {
+      "before": null,
+      "after": "fa3b1a45b9d23b3ec079adc3c3accf881d26d1c5bbc299d6e93da993b8ed8ea0"
+    },
+    "palettes/r16_art/r16_art_azure_reed_marsh.yml": {
+      "before": null,
+      "after": "f7d0b90fb12ecbf59e6147ad1c60c4df07cd97a534825dcb7ccd8b78b102d4f4"
+    },
+    "palettes/r16_art/r16_art_bamboo_humid_soil.yml": {
+      "before": null,
+      "after": "78de310873d1cddaca239891eea47f7763ef44b9ccc57e9c6ab4903ce332cc4c"
+    },
+    "palettes/r16_art/r16_art_birch_litter_floor.yml": {
+      "before": null,
+      "after": "33672ddd72f486b032a9207746a5d06a3e2c2d0b8bf27812f729a8dc9bcc1d4a"
+    },
+    "palettes/r16_art/r16_art_black_sand_shingle.yml": {
+      "before": null,
+      "after": "a4aa48cfb10f0399d95f920a37407a88fc3c3876a7ff432021ee89841e480aa3"
+    },
+    "palettes/r16_art/r16_art_broadleaf_humus.yml": {
+      "before": null,
+      "after": "3cb269e4dd46e699fd9a45281a60fd6d8914be45169c6cf3924a6ecacde6c622"
+    },
+    "palettes/r16_art/r16_art_cold_steppe_stony_pasture.yml": {
+      "before": null,
+      "after": "1a6045ea9ec32ea56f339153168230556c02ac09dad4d8ab40be910316753ffc"
+    },
+    "palettes/r16_art/r16_art_crystal_glacial.yml": {
+      "before": null,
+      "after": "4d207dc8751606769e7e37f58b0cdcefe9fbc505fb7c0e32de8bcf9bee09c499"
+    },
+    "palettes/r16_art/r16_art_crystal_sunlit.yml": {
+      "before": null,
+      "after": "bd0b0c5485d8f2374689a8d6eb2e28771abbc598ab958612df45a15d57291e31"
+    },
+    "palettes/r16_art/r16_art_desert_terraces_ochre.yml": {
+      "before": null,
+      "after": "8d614d574605688879eccd341b9fff57dfb86cb938a650c1f6f0f1e1f5def133"
+    },
+    "palettes/r16_art/r16_art_emberglass_blackstone.yml": {
+      "before": null,
+      "after": "3fdef0e554e0a650f562d047d44c3fd895304486ba2cac55a984932872a27205"
+    },
+    "palettes/r16_art/r16_art_gloamfathom_deep.yml": {
+      "before": null,
+      "after": "e212fe91b9e1254b26bac17672d666aa831c6b721369cb1d1703ee76cc863cde"
+    },
+    "palettes/r16_art/r16_art_grove_fernwood.yml": {
+      "before": null,
+      "after": "a702254765fe123aba99993900e929905621af2baa71a8115b37b0380a27785e"
+    },
+    "palettes/r16_art/r16_art_grove_orchid.yml": {
+      "before": null,
+      "after": "cb8832b830eb69554dbfe8275e4a8c94235bc09282d3172faaf79f62756d4322"
+    },
+    "palettes/r16_art/r16_art_kelp_chalk_bed.yml": {
+      "before": null,
+      "after": "5adbac646008dd928748a898e6f95517a54e74819a32d5465b090d96808ee7f4"
+    },
+    "palettes/r16_art/r16_art_lumen_sporewood.yml": {
+      "before": null,
+      "after": "0bada8121ee58bfdae2f52cace357c7b7deb6175bba12be7a767c9f54288f261"
+    },
+    "palettes/r16_art/r16_art_lumen_sporewood_deep.yml": {
+      "before": null,
+      "after": "80b415613f692df03300654b3b22852555bb070e23119c2ac52d7240d0579759"
+    },
+    "palettes/r16_art/r16_art_moonlit_cypress_soil.yml": {
+      "before": null,
+      "after": "9b0e7c8ed3a9edfbebe6883aff3c1d1d54b8e68aa40ccac27fa6f31e9afb94dd"
+    },
+    "palettes/r16_art/r16_art_moss_grotto_jade.yml": {
+      "before": null,
+      "after": "0e5036c8cd1c35e879b88094e27125fd9b6414875116d330aa635b22fb2bd87b"
+    },
+    "palettes/r16_art/r16_art_moss_grotto_jade_deep.yml": {
+      "before": null,
+      "after": "d580e9520d88ac18b7481232a11206c4bbabae053c157c7ecd2a33279cb0b0ba"
+    },
+    "palettes/r16_art/r16_art_pale_garden_oasis.yml": {
+      "before": null,
+      "after": "d9a053ee53143fdc90020c2c1219c1d6471098d224047fb6d9011bd89e660bb9"
+    },
+    "palettes/r16_art/r16_art_rootwound_ancient_roots.yml": {
+      "before": null,
+      "after": "a81c05cd322c6c1bd512789d932010cfac99889ae77ed6ded8c1f3967b3ad273"
+    },
+    "palettes/r16_art/r16_art_rootwound_ancient_roots_deep.yml": {
+      "before": null,
+      "after": "3277219d8fc36add21899ceed0005027c74e3f0ac7c6801396c18f58cd3955dd"
+    },
+    "palettes/r16_art/r16_art_sapphire_pearl_shore.yml": {
+      "before": null,
+      "after": "ce4614a059d69d4a799c99e253258636cba05ab26a0d106557d9652167548322"
+    },
+    "palettes/r16_art/r16_art_skyfall_pale_alpine.yml": {
+      "before": null,
+      "after": "6d890ac494a7578939d351caad6093599eeabcd0f7a5259a9f3854ec1232b8cc"
+    },
+    "palettes/r16_art/r16_art_smoker_volcanic_silt.yml": {
+      "before": null,
+      "after": "a620079fe926ffa10f9f6f127f886d69ed11a9aec12a5110f8b1ed923af090f9"
+    },
+    "palettes/r16_art/r16_art_thunderroot_forest_floor.yml": {
+      "before": null,
+      "after": "41ee319ab8bbef7988762fa8b51cc72db8cf656e0b694aeca6352790875da042"
+    },
+    "palettes/r16_art/r16_art_tidal_chalk_cliff.yml": {
+      "before": null,
+      "after": "4122fe82909b6bcd8f8125178f477ac1b77befbd0819a72559b99a3c88e52ecb"
+    },
+    "palettes/r16_art/r16_art_whispering_golden_meadow.yml": {
+      "before": null,
+      "after": "cc979fdab7c3c24369f78e947e394a9c73bf5a26d6cdefc9f38f242f3f0430a7"
+    },
+    "palettes/r16_art/r16_art_whispering_river_vale.yml": {
+      "before": null,
+      "after": "d84011d2221fa762f89254284f3a76ea0e996c0840ba1a843a0c78d3d8065235"
+    },
+    "palettes/r16_art/r16_art_wraithbone_chalk_steppe.yml": {
+      "before": null,
+      "after": "10be0a2db497d61a2602ad2e854fc3ed606e5556823e72afa921631fe3905d70"
+    }
+  },
+  "candidate_tree_sha256": "cf68083d052a085f7f0bb23c3ad4904aa867fa47f56bbc4f2bbf06df34b513b8",
+  "candidate_files": 1591,
+  "changed_or_new_paths": 97,
+  "base_unchanged_files": 1494
+}

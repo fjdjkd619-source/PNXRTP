@@ -1,0 +1,604 @@
+{
+  "scope": "native pinned Terra pack and sampler, natural provider query panels and generated base chunk blocks; not client, population, complete biome visuals, frequency estimate, or Nexuz",
+  "core_sha256": "d29c43f6b49542c6e41809526f4f7754db6cf9ee8987b13806824aac0fcd0437",
+  "adapter_sha256": "c2eb835c3e317810f5533ccf08ff0f9419fb78aac862373d6d72619383f17d19",
+  "baseline": [
+    "d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0",
+    1557
+  ],
+  "candidate": [
+    "3eecc81559a3205e2388f4587e3e31608bdeaf0343b85b5753a34adda219f908",
+    1591
+  ],
+  "seeds": [
+    "20261227",
+    "20261228",
+    "0",
+    "1"
+  ],
+  "samples_per_version": 51200,
+  "provider_equal": true,
+  "target_declared": 60,
+  "target_observed": 47,
+  "observed_categories": {
+    "ordinary": 26,
+    "rare": 21
+  },
+  "material_witnesses": 23,
+  "material_changes": 17,
+  "material_details": [
+    {
+      "biome": "ANCIENT_HIGHLANDS",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:bedrock": 759,
+        "minecraft:calcite": 144,
+        "minecraft:deepslate": 15645,
+        "minecraft:moss_block": 8,
+        "minecraft:mossy_cobblestone": 299,
+        "minecraft:stone": 34858,
+        "minecraft:tuff": 112
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 759,
+        "minecraft:calcite": 144,
+        "minecraft:deepslate": 15645,
+        "minecraft:mossy_cobblestone": 307,
+        "minecraft:stone": 34858,
+        "minecraft:tuff": 112
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "ARID_PALE_GARDEN",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:bedrock": 771,
+        "minecraft:deepslate": 14178,
+        "minecraft:dirt": 1,
+        "minecraft:grass_block": 4,
+        "minecraft:pale_moss_block": 11138,
+        "minecraft:pale_oak_wood": 45,
+        "minecraft:sand": 517,
+        "minecraft:sandstone": 503,
+        "minecraft:stone": 3952
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 771,
+        "minecraft:deepslate": 14178,
+        "minecraft:dirt_with_roots": 31,
+        "minecraft:grass_block": 29,
+        "minecraft:pale_moss_block": 11138,
+        "minecraft:pale_oak_wood": 45,
+        "minecraft:sand": 462,
+        "minecraft:sandstone": 503,
+        "minecraft:stone": 3952
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "BAMBOO_JUNGLE",
+      "material_changed": false,
+      "baseline_materials": {
+        "minecraft:bedrock": 731,
+        "minecraft:coarse_dirt": 22,
+        "minecraft:deepslate": 15066,
+        "minecraft:dirt": 193,
+        "minecraft:grass_block": 166,
+        "minecraft:moss_block": 812,
+        "minecraft:mud": 1598,
+        "minecraft:podzol": 28,
+        "minecraft:sand": 4,
+        "minecraft:stone": 14704
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 731,
+        "minecraft:coarse_dirt": 22,
+        "minecraft:deepslate": 15066,
+        "minecraft:dirt": 193,
+        "minecraft:grass_block": 166,
+        "minecraft:moss_block": 812,
+        "minecraft:mud": 1598,
+        "minecraft:podzol": 28,
+        "minecraft:sand": 4,
+        "minecraft:stone": 14704
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "BASALT_SMOKER_FIELD",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:basalt": 648,
+        "minecraft:bedrock": 734,
+        "minecraft:deepslate": 6647,
+        "minecraft:tuff": 323
+      },
+      "candidate_materials": {
+        "minecraft:basalt": 810,
+        "minecraft:bedrock": 734,
+        "minecraft:deepslate": 6339,
+        "minecraft:tuff": 469
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "BIRCH_FOREST",
+      "material_changed": false,
+      "baseline_materials": {
+        "minecraft:bedrock": 767,
+        "minecraft:deepslate": 13358,
+        "minecraft:dirt": 256,
+        "minecraft:grass_block": 256,
+        "minecraft:stone": 16622
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 767,
+        "minecraft:deepslate": 13358,
+        "minecraft:dirt": 256,
+        "minecraft:grass_block": 256,
+        "minecraft:stone": 16622
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "BLACK_SAND_BEACH",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:basalt": 713,
+        "minecraft:bedrock": 801,
+        "minecraft:black_concrete_powder": 31,
+        "minecraft:blackstone": 3073,
+        "minecraft:deepslate": 16543,
+        "minecraft:sand": 606,
+        "minecraft:sandstone": 499,
+        "minecraft:stone": 7256
+      },
+      "candidate_materials": {
+        "minecraft:basalt": 735,
+        "minecraft:bedrock": 801,
+        "minecraft:black_concrete_powder": 9,
+        "minecraft:blackstone": 3073,
+        "minecraft:deepslate": 16543,
+        "minecraft:sand": 606,
+        "minecraft:sandstone": 499,
+        "minecraft:stone": 7256
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "BROADLEAF_FOREST",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:bedrock": 711,
+        "minecraft:deepslate": 13251,
+        "minecraft:dirt": 256,
+        "minecraft:dripstone_block": 5858,
+        "minecraft:grass_block": 256,
+        "minecraft:light_gray_terracotta": 24,
+        "minecraft:stone": 13477
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 711,
+        "minecraft:deepslate": 13251,
+        "minecraft:dirt": 240,
+        "minecraft:dirt_with_roots": 16,
+        "minecraft:dripstone_block": 5858,
+        "minecraft:grass_block": 123,
+        "minecraft:light_gray_terracotta": 24,
+        "minecraft:moss_block": 133,
+        "minecraft:stone": 13477
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "COLD_STEPPE",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:bedrock": 737,
+        "minecraft:deepslate": 15583,
+        "minecraft:dirt": 255,
+        "minecraft:grass_block": 255,
+        "minecraft:moss_block": 32,
+        "minecraft:sand": 2,
+        "minecraft:sandstone": 2,
+        "minecraft:stone": 17035
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 737,
+        "minecraft:deepslate": 15583,
+        "minecraft:dirt": 25,
+        "minecraft:grass_block": 128,
+        "minecraft:moss_block": 32,
+        "minecraft:packed_mud": 357,
+        "minecraft:sand": 2,
+        "minecraft:sandstone": 2,
+        "minecraft:stone": 17035
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "CRYSTAL_HIGHLANDS",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:bedrock": 757,
+        "minecraft:calcite": 320,
+        "minecraft:deepslate": 14691,
+        "minecraft:stone": 27817,
+        "minecraft:tuff": 113
+      },
+      "candidate_materials": {
+        "minecraft:amethyst_block": 27,
+        "minecraft:bedrock": 757,
+        "minecraft:calcite": 366,
+        "minecraft:deepslate": 14691,
+        "minecraft:diorite": 3,
+        "minecraft:stone": 27831,
+        "minecraft:tuff": 23
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "CRYSTAL_HIGHLANDS_MEDITERRANEAN",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:bedrock": 713,
+        "minecraft:calcite": 798,
+        "minecraft:clay": 7,
+        "minecraft:deepslate": 15102,
+        "minecraft:moss_block": 990,
+        "minecraft:stone": 26027,
+        "minecraft:tuff": 197
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 713,
+        "minecraft:calcite": 937,
+        "minecraft:clay": 7,
+        "minecraft:deepslate": 15102,
+        "minecraft:moss_block": 990,
+        "minecraft:sandstone": 19,
+        "minecraft:stone": 26009,
+        "minecraft:tuff": 57
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "DESERT_TERRACES",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:bedrock": 740,
+        "minecraft:clay": 162,
+        "minecraft:deepslate": 9398,
+        "minecraft:dirt": 238,
+        "minecraft:grass_block": 79,
+        "minecraft:moss_block": 6087,
+        "minecraft:sand": 407,
+        "minecraft:sandstone": 401,
+        "minecraft:stone": 7364
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 740,
+        "minecraft:clay": 162,
+        "minecraft:deepslate": 9398,
+        "minecraft:dirt": 238,
+        "minecraft:grass_block": 79,
+        "minecraft:hardened_clay": 3,
+        "minecraft:moss_block": 6087,
+        "minecraft:sand": 407,
+        "minecraft:sandstone": 386,
+        "minecraft:smooth_sandstone": 12,
+        "minecraft:stone": 7364
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "EMBERGLASS_VENTS",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:basalt": 560,
+        "minecraft:bedrock": 773,
+        "minecraft:deepslate": 10440,
+        "minecraft:sand": 72,
+        "minecraft:sandstone": 48,
+        "minecraft:tuff": 254
+      },
+      "candidate_materials": {
+        "minecraft:basalt": 92,
+        "minecraft:bedrock": 773,
+        "minecraft:blackstone": 266,
+        "minecraft:deepslate": 10094,
+        "minecraft:obsidian": 496,
+        "minecraft:sand": 72,
+        "minecraft:sandstone": 48,
+        "minecraft:tuff": 306
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "ENCHANTED_GROVE",
+      "material_changed": false,
+      "baseline_materials": {
+        "minecraft:bedrock": 757,
+        "minecraft:deepslate": 13937,
+        "minecraft:moss_block": 1232,
+        "minecraft:mossy_cobblestone": 512,
+        "minecraft:mud": 1237,
+        "minecraft:stone": 11083
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 757,
+        "minecraft:deepslate": 13937,
+        "minecraft:moss_block": 1232,
+        "minecraft:mossy_cobblestone": 512,
+        "minecraft:mud": 1237,
+        "minecraft:stone": 11083
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "ENCHANTED_GROVE_SUBTROPICAL",
+      "material_changed": false,
+      "baseline_materials": {
+        "minecraft:bedrock": 778,
+        "minecraft:deepslate": 14594,
+        "minecraft:moss_block": 7450,
+        "minecraft:mossy_cobblestone": 512,
+        "minecraft:mud": 4259,
+        "minecraft:stone": 9915
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 778,
+        "minecraft:deepslate": 14594,
+        "minecraft:moss_block": 7450,
+        "minecraft:mossy_cobblestone": 512,
+        "minecraft:mud": 4259,
+        "minecraft:stone": 9915
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "FANTASY_MOSS_GROTTO",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:andesite": 12,
+        "minecraft:bedrock": 797,
+        "minecraft:clay": 51,
+        "minecraft:deepslate": 13420,
+        "minecraft:dirt": 751,
+        "minecraft:granite": 189,
+        "minecraft:grass_block": 68,
+        "minecraft:hardened_clay": 486,
+        "minecraft:light_gray_terracotta": 35,
+        "minecraft:moss_block": 12158,
+        "minecraft:orange_terracotta": 395,
+        "minecraft:packed_mud": 21,
+        "minecraft:red_sand": 732,
+        "minecraft:smooth_red_sandstone": 465,
+        "minecraft:stone": 13251
+      },
+      "candidate_materials": {
+        "minecraft:andesite": 12,
+        "minecraft:bedrock": 797,
+        "minecraft:clay": 69,
+        "minecraft:deepslate": 16035,
+        "minecraft:dirt": 751,
+        "minecraft:dirt_with_roots": 1,
+        "minecraft:granite": 189,
+        "minecraft:grass_block": 68,
+        "minecraft:hardened_clay": 486,
+        "minecraft:light_gray_terracotta": 35,
+        "minecraft:moss_block": 7866,
+        "minecraft:orange_terracotta": 395,
+        "minecraft:packed_mud": 21,
+        "minecraft:red_sand": 732,
+        "minecraft:smooth_red_sandstone": 465,
+        "minecraft:stone": 14909
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "FANTASY_WHISPERING_VALLEYS",
+      "material_changed": false,
+      "baseline_materials": {
+        "minecraft:bedrock": 791,
+        "minecraft:clay": 104,
+        "minecraft:deepslate": 13145,
+        "minecraft:moss_block": 11969,
+        "minecraft:mossy_cobblestone": 512,
+        "minecraft:stone": 9407
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 791,
+        "minecraft:clay": 104,
+        "minecraft:deepslate": 13145,
+        "minecraft:moss_block": 11969,
+        "minecraft:mossy_cobblestone": 512,
+        "minecraft:stone": 9407
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "GLOAMFATHOM_TRENCH",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:basalt": 362,
+        "minecraft:bedrock": 782,
+        "minecraft:deepslate": 7195,
+        "minecraft:sand": 351,
+        "minecraft:sandstone": 234,
+        "minecraft:tuff": 172
+      },
+      "candidate_materials": {
+        "minecraft:basalt": 103,
+        "minecraft:bedrock": 782,
+        "minecraft:deepslate": 7598,
+        "minecraft:sand": 351,
+        "minecraft:sandstone": 234,
+        "minecraft:tuff": 28
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "GOLDEN_ASPEN_SANCTUM",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:bedrock": 780,
+        "minecraft:clay": 16,
+        "minecraft:coarse_dirt": 207,
+        "minecraft:deepslate": 14238,
+        "minecraft:dirt": 419,
+        "minecraft:grass_block": 86,
+        "minecraft:gravel": 21,
+        "minecraft:moss_block": 10557,
+        "minecraft:podzol": 11,
+        "minecraft:sand": 223,
+        "minecraft:stone": 6211
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 780,
+        "minecraft:clay": 20,
+        "minecraft:coarse_dirt": 140,
+        "minecraft:deepslate": 13493,
+        "minecraft:dirt": 289,
+        "minecraft:dirt_with_roots": 4570,
+        "minecraft:grass_block": 2,
+        "minecraft:gravel": 21,
+        "minecraft:moss_block": 7734,
+        "minecraft:podzol": 162,
+        "minecraft:sand": 223,
+        "minecraft:stone": 3864,
+        "minecraft:tuff": 1471
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "LUMEN_MYCOGLEN",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:bedrock": 757,
+        "minecraft:coarse_dirt": 5,
+        "minecraft:deepslate": 12108,
+        "minecraft:dirt": 2079,
+        "minecraft:dripstone_block": 917,
+        "minecraft:grass_block": 26,
+        "minecraft:mud": 10,
+        "minecraft:mycelium": 12,
+        "minecraft:sand": 247,
+        "minecraft:snow": 127,
+        "minecraft:stone": 13805,
+        "minecraft:tuff": 1511
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 757,
+        "minecraft:coarse_dirt": 5,
+        "minecraft:deepslate": 12108,
+        "minecraft:dirt": 2073,
+        "minecraft:dripstone_block": 917,
+        "minecraft:grass_block": 26,
+        "minecraft:mud": 10,
+        "minecraft:mycelium": 7,
+        "minecraft:sand": 247,
+        "minecraft:shroomlight": 2,
+        "minecraft:snow": 127,
+        "minecraft:stone": 13805,
+        "minecraft:tuff": 1520
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "ROOTWOUND_HOLLOW",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:bedrock": 758,
+        "minecraft:coarse_dirt": 14,
+        "minecraft:deepslate": 14114,
+        "minecraft:dirt": 226,
+        "minecraft:grass_block": 213,
+        "minecraft:pale_moss_block": 11886,
+        "minecraft:pale_oak_wood": 6,
+        "minecraft:podzol": 1,
+        "minecraft:stone": 17593
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 758,
+        "minecraft:coarse_dirt": 14,
+        "minecraft:deepslate": 14235,
+        "minecraft:dirt": 226,
+        "minecraft:dirt_with_roots": 2201,
+        "minecraft:grass_block": 213,
+        "minecraft:pale_moss_block": 5050,
+        "minecraft:podzol": 1,
+        "minecraft:stone": 22113
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "SAPPHIRE_TIDAL_REACH",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:bedrock": 748,
+        "minecraft:coarse_dirt": 24,
+        "minecraft:deepslate": 15518,
+        "minecraft:dirt": 120,
+        "minecraft:grass_block": 24,
+        "minecraft:mud": 18,
+        "minecraft:podzol": 7,
+        "minecraft:sand": 841,
+        "minecraft:sandstone": 12,
+        "minecraft:stone": 19016
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 748,
+        "minecraft:coarse_dirt": 24,
+        "minecraft:deepslate": 15518,
+        "minecraft:dirt": 283,
+        "minecraft:grass_block": 24,
+        "minecraft:podzol": 7,
+        "minecraft:sand": 696,
+        "minecraft:sandstone": 12,
+        "minecraft:stone": 19016
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "SUNKEN_KELP_CATHEDRAL",
+      "material_changed": true,
+      "baseline_materials": {
+        "minecraft:bedrock": 810,
+        "minecraft:deepslate": 18474,
+        "minecraft:sand": 768,
+        "minecraft:sandstone": 512,
+        "minecraft:stone": 10723
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 810,
+        "minecraft:calcite": 724,
+        "minecraft:deepslate": 18474,
+        "minecraft:gravel": 6,
+        "minecraft:sand": 410,
+        "minecraft:sandstone": 140,
+        "minecraft:stone": 10723
+      },
+      "mask_unchanged": true
+    },
+    {
+      "biome": "THUNDERROOT_WOODLAND",
+      "material_changed": false,
+      "baseline_materials": {
+        "minecraft:bedrock": 782,
+        "minecraft:deepslate": 14338,
+        "minecraft:moss_block": 512,
+        "minecraft:mossy_cobblestone": 512,
+        "minecraft:stone": 16530
+      },
+      "candidate_materials": {
+        "minecraft:bedrock": 782,
+        "minecraft:deepslate": 14338,
+        "minecraft:moss_block": 512,
+        "minecraft:mossy_cobblestone": 512,
+        "minecraft:stone": 16530
+      },
+      "mask_unchanged": true
+    }
+  ]
+}

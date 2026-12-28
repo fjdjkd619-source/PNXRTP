@@ -1171,9 +1171,12 @@ def main():
                         # typed proof first, never collapse its result to a smaller old box.
                         from r16_roost_profile import profile as bounded_roost
                         from r16_bench_natural_profiles import profile as bench_natural
+                        from r16_art_literal_profile import profile as art_literal
                         data = script_files[sid.casefold()].read_bytes()
                         text = data.decode("utf-8")
-                        p = bench_natural(data, sid, sys.modules[__name__])
+                        p = art_literal(data, sid, sys.modules[__name__])
+                        if p is None:
+                            p = bench_natural(data, sid, sys.modules[__name__])
                         if p is None:
                             p = bounded_roost(text, sid, sys.modules[__name__])
                         if p is None:

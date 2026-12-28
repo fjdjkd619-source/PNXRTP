@@ -1,5 +1,10 @@
 # PNXRTP — журнал исполнения и восстановленная хронология
 
+## 2026-12-28 — R16 художественная работа, art study 01 (сначала искусство, потом Nexuz)
+
+Владелец потребовал довести архитектуру и биомы до уровня приложенных детализированных фэнтезийных мегапостроек; не тестировать на реальном сервере до окончания художественной части. Отдельная ветка `work/r16-art-direction-20261228` сохранит старый unified HEAD `4c77cd1f`. См. [художественная итерация 01](recovery-r16/art/README_RU.md), [реестр 169 корней](recovery-r16/art/art_registry.tsv), [точный manifest](recovery-r16/art/manifest.json). Пять новые архитектурные концепции 474634 непустых блоков, 42/42 выбранные маршруты, 40/40 реальных нативных guarded flat прогонов (полное совпадение координат/ID, не сервер). 53/60 биомов художественно обновлены без изменения provider distribution и terrain equations. 34 палитры; отдельная biome-композиция 51200 native provider запросов на версию равны, 23/23 base masks equal, 17/23 material differences. Luminara Atelier 73 оригинальных 32x32 PNG, отдельный overlay. Точное art tree cf68083d… 1591 файлом; 391 profile generated, Stage48 preflight PASS. Все 62 раздела сохраняются. Полная художественная/естественная/клиентская приёмка остаётся открытой: 5/150 заново переработаны + 150 других архитектурных кандидатов требуют независимой проверки; не заявлять 100%. Исходные R16, старые ветки, Nexuz неизменны.
+
+
 ## 2026-12-28 — unified integration and exact restored R16 catalog
 
 See [recovery state](CODEX_RECOVERY_STATE.md#2026-12-28--unified-r16-integration-candidate-not-production) for merge identities, 1557-file restoration, 391 generated bounds profiles, 70 Python tests and Java contract results. Source/catalog acceptance is not native, host, or artistic acceptance.

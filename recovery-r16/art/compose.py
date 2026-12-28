@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Build the exact art candidate without touching original 1557-file R16 or a server."""
+import argparse, gzip, hashlib, json, re, shutil, tempfile
+from pathlib import Path
+import yaml
+import numpy as np
+from architecture import DESIGNS, write_script, metrics
+from preview import route_audit
+from biomes.biome_art_recipe import build as build_biomes,apply as apply_biomes,tree
+
+BASE='d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0'
+HERE=Path(__file__).resolve().parent
+FEATURES={'fantasy_star_dome':'star_domes','fantasy_astral_gate':'astral_gates','fantasy_ancient_sanctuary':'ancient_sanctuaries','fantasy_ancient_city':'ancient_cities','fantasy_ashen_sky_observatory':'ashen_sky_observatories'}
+
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def full_bounds(v):
+    yy,zz,xx=np.where(v.a!=0);return [int(xx.min()-v.radius),int(yy.min()+v.low),int(zz.min()-v.radius),int(xx.max()-v.radius),int(yy.max()+v.low),int(zz.max()-v.radius)]
+
+def compose(source,output,proof):
+    if tree(source)!=(BASE,1557):raise ValueError('wrong restored benchmark source tree')
+    if output.exists() or proof.exists():raise ValueError('destination already exists')
+    with tempfile.TemporaryDirectory() as t:
+        t=Path(t); build_biomes(source,t/'biomes')
+        if (t/'biomes/manifest.json').read_bytes()!=(HERE/'biomes/manifest.json').read_bytes():raise ValueError('biome recipe drift')
+        apply_biomes(source,t/'biomes',output)
+    proof.mkdir(parents=True)
+    result={'scope':'real authored candidate, NOT natural placement, Bedrock client or production acceptance','base_tree_sha256':BASE,'structures':{},'files':{}}
+    for id,design in DESIGNS.items():
+        v=design();bounds=full_bounds(v);info=metrics(v);info['bounds_all_writes']=bounds;info['cuboids']=write_script(v,output/'structures/fantasy'/f'{id}.tesf')
+        info['routes']=route_audit(v)
+        if not all(row['reachable'] for row in info['routes']['goals']):raise ValueError('unreachable authored route '+id)
+        limit=319-bounds[4]
+        if not 64<=limit<=319:raise ValueError('feature exceeds world height')
+        feature_rel=f'features/fantasy/{FEATURES[id]}.yml';feature=output/feature_rel
+        text=feature.read_text();matches=re.findall(r'(?m)^        max: (.+)$',text)
+        if len(matches)!=1:raise ValueError('unexpected height locator '+feature_rel)
+        old=matches[0];cap=min(int(old),limit) if old.isdigit() else limit
+        text=re.sub(r'(?m)^        max: .+$',f'        max: {cap}',text);feature.write_text(text)
+        info['maximum_origin_y']=cap;info['script_sha256']=sha(output/'structures/fantasy'/f'{id}.tesf')
+        result['structures'][id]=info
+        for rel in (f'structures/fantasy/{id}.tesf',feature_rel):
+            result['files'][rel]={'before':sha(source/rel),'after':sha(output/rel)}
+        # Full exact source cells for actual Terra compiled-recorder verification.
+        with gzip.open(proof/f'{id}.tsv.gz','wt',encoding='utf-8',newline='\n') as f:
+            for x,y,z,m in sorted(v.entries()):f.write(f'{x}\t{y}\t{z}\tminecraft:{m}\n')
+        print(id,info['dimensions'],info['occupied_nonair'],info['explicit_cells'],cap)
+    for rel,rec in json.loads((HERE/'biomes/manifest.json').read_text())['files'].items():result['files'][rel]=rec
+    actual={p.relative_to(source).as_posix():sha(p) for p in source.rglob('*') if p.is_file()}
+    new={p.relative_to(output).as_posix():sha(p) for p in output.rglob('*') if p.is_file()}
+    delta={k:{'before':actual.get(k),'after':new.get(k)} for k in actual.keys()|new.keys() if actual.get(k)!=new.get(k)}
+    expected={k:v for k,v in result['files'].items() if v['before']!=v['after']}
+    if delta!=expected:raise AssertionError('unexpected pack delta')
+    for path in output.rglob('*.yml'):yaml.safe_load(path.read_text(encoding='utf-8'))
+    result['candidate_tree_sha256'],result['candidate_files']=tree(output)
+    result['changed_or_new_paths']=len(delta);result['base_unchanged_files']=sum(actual.get(k)==new.get(k) for k in actual)
+    (proof/'manifest.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
+    with (proof/'profiles.tsv').open('w') as f:
+        for sid,info in result['structures'].items():f.write(sid+'\t'+'\t'.join(map(str,info['bounds_all_writes']))+'\t'+str(info['explicit_cells'])+'\n')
+    print('tree', result['candidate_tree_sha256'],result['candidate_files'],'delta',len(delta))
+    return result
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('output',type=Path);p.add_argument('proof',type=Path);a=p.parse_args();compose(a.source,a.output,a.proof)
+if __name__=='__main__':main()
