@@ -16,7 +16,7 @@
     "before.tsv": "1239814f2ad07a6ef0079c4ae62fb94a5f49d568ff412c271b158dcd3871443c",
     "after.tsv": "ec6a5dfc76856252b94d2bc464916a3d143e5b99ae4bb9376863ba43bd7b9fde"
   },
-  "separate_recovery_confirmed": false,
+  "separate_recovery_tested_by_this_cli": false,
   "full_square_png_identical": false,
   "nexuz_tested": false
 }

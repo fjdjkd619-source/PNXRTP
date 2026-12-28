@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "scope": "Independent streaming check of full exported sorted identity dumps; not a new constructor run",
+  "results": {
+    "primary": {
+      "identities": 598759,
+      "sorted_identity_digest": "ae56b3be2b5a9c4d22d03647226bc43d85db4cb46d1a8ead2e4832c386e82d23"
+    },
+    "backend": {
+      "identities": 598759,
+      "sorted_identity_digest": "ae56b3be2b5a9c4d22d03647226bc43d85db4cb46d1a8ead2e4832c386e82d23"
+    }
+  }
+}

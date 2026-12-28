@@ -3,7 +3,19 @@
 Изолированный стенд координатора; связанная CI-сборка
 [52201134071](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/52201134071).
 Это сохранение переданного проверенного результата, **не Nexuz/deploy**.
-Git worker повторил только offline-сравнение TSV, не генерацию Java.
+Git worker повторил offline-проверки данных (ниже), не генерацию Java.
+
+## Дополнено: runtime/export и public-constructor recovery PASS
+
+Новый неизменяемый экспорт стендового запуска завершён после первоначального
+TSV checkpoint. Его source-only часть сохранена в `runtime-export/`, подробности
+и команды: [RUNTIME-EVIDENCE.md](RUNTIME-EVIDENCE.md).
+Это обновляет прежнюю отметку «отдельный recovery не подтверждён»:
+теперь получен **BENCH-ONLY public-constructor recovery PASS** на отдельной
+primary-копии — 603063 событий / 598759 уникальных placement identities.
+Git worker независимо повторил offline-проверки 120 canonical целей,
+1532 raw records / 1172 subchunks и полных sorted identity digests, но не
+запускал Java-конструктор повторно.
 
 ## Повторить проверку из Git
 
@@ -37,15 +49,16 @@ persisted finalization; принимаются только известные p
 хеш 3D-биомов. TSV хранит результаты измерений, а не сами блоки. Offline CLI
 проверяет формат и равенство этих записанных хешей; без внешнего мира/Probe
 он не может заново вычислить их из LevelDB или доказать полноту измерения.
-Методика исходного R16 Probe сохранена в `../../probe/Probe.java`;
-это не утверждение о byte identity Probe между разными стендовыми запусками.
+Фактический V3 Probe: `runtime-export/Probe.java`, `plugin.yml` рядом.
+Он не открывает новый journal runtime в read-only `pjournal` диагностике.
 
 ## Границы
 
 - Полная PNG квадратной области **не совпала**. Её нельзя выдавать за
   идентичность карты после restart. PNG как бинарники в этот checkpoint не входят.
-- Отдельный **recovery не подтверждён**. Равенство TSV не доказывает replay WAL,
-  аварийное восстановление, отсутствие регенерации или корректность actor/entity.
+- Само равенство TSV не доказывает recovery. Отдельный public-constructor
+  recovery PASS сохранён в runtime-export; он не доказывает аварийное
+  восстановление после power loss или корректность actor/entity.
 - Этот checkpoint не включает мир, JAR, приватные конфиги или player data;
   полный runtime повторить из этих файлов нельзя.
 - Нет приёмки Bedrock-клиентом, lighting, extra NBT, ticks, power loss,

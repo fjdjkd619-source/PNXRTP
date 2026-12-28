@@ -6,6 +6,6 @@ test_missing_target_rejected (test_history_v3.HistoryV3Tests.test_missing_target
 test_transient_runtime_state_may_change (test_history_v3.HistoryV3Tests.test_transient_runtime_state_may_change) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.039s
+Ran 6 tests in 0.038s
 
 OK

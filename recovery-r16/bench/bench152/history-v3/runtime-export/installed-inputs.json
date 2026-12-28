@@ -1,0 +1,19 @@
+{
+  "full_gradle_ci_run": 52201134071,
+  "source_commit": "cd2499f24de3cdf9b713ff5d97fb2783d9504e55",
+  "regression_test_head": "10f5624dfcecf6c02d91be019a9521b0023b2a8e",
+  "core_sha256": "223f6ecbc18aec985d68cc7f2768dcb26fa3d1f41cb1b23ca18f589cc8c430c8",
+  "core_byte_identical_to_ci": true,
+  "raw_ci_adapter_sha256": "9540bb4567c61ae1346a189da3b9aae953f79c6367cb0d0cc71739ea10ac90ff",
+  "bench_adapter_sha256": "6119f81dfa64a2b75fdc5583fd38ecb87e6a07375196ee305c6e123c18edebda",
+  "pnxrtp_sha256": "1f8e7e044a2af067a5fba653b733d4f76e164a765b9cc82a811149fa3d9d85cc",
+  "changed_ci_entries": [
+    "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget$Lease.class",
+    "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget.class"
+  ],
+  "added_entry": "META-INF/PNX-TERRA-BENCH-ONLY-v3.txt",
+  "all_other_ci_adapter_entries_byte_identical": true,
+  "production_guard_bytes_match_original_baseline": true,
+  "bench_guard_bytes_match_accepted_bench": true,
+  "production_cgroup_memory_admission_tested": false
+}

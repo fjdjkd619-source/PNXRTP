@@ -81,7 +81,7 @@ def verify(before_path, after_path):
             "before.tsv": hashlib.sha256(before_path.read_bytes()).hexdigest(),
             "after.tsv": hashlib.sha256(after_path.read_bytes()).hexdigest(),
         },
-        "separate_recovery_confirmed": False,
+        "separate_recovery_tested_by_this_cli": False,
         "full_square_png_identical": False,
         "nexuz_tested": False,
     }
