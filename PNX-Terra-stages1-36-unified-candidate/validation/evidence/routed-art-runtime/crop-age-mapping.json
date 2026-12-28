@@ -1,0 +1,27 @@
+{
+  "scope": "native registry semantic crop ages, not natural placement or player gameplay",
+  "before_adapter": "61a3dc21cf55844273ea16765f00a31aea8a22ef8eeb8c138f03c9753263ced7",
+  "after_source_compiled_adapter": "8169d0277cff60ee8579af439726a9794cd6af4ad0f2c6c463263e32fb547455",
+  "mapping_source": "Core pinned 94366754702c88cdeea4a2f6316a6785c1099251 mappings/blocks.json",
+  "before": [
+    "CROP_AGE_FAIL torchflower_crop age=1 java.lang.IllegalStateException: native growth=1 expected=4",
+    "CROP_AGE_FAIL pitcher_crop age=2 java.lang.IllegalStateException: native growth=2 expected=3",
+    "CROP_AGE_FAIL pitcher_crop age=3 java.lang.IllegalStateException: native growth=3 expected=5",
+    "CROP_AGE_FAIL pitcher_crop age=4 java.lang.IllegalStateException: native growth=4 expected=7",
+    "CROP_AGE_FAIL shelf_mushroom age=0 java.lang.IllegalArgumentException: PNX block minecraft:shelf_mushroom has no property age",
+    "CROP_AGE_FAIL shelf_mushroom age=1 java.lang.IllegalArgumentException: PNX block minecraft:shelf_mushroom has no property age",
+    "CROP_AGE_FAIL beetroots age=1 java.lang.IllegalStateException: native growth=1 expected=3",
+    "CROP_AGE_FAIL beetroots age=2 java.lang.IllegalStateException: native growth=2 expected=4",
+    "CROP_AGE_FAIL beetroots age=3 java.lang.IllegalStateException: native growth=3 expected=7",
+    "CROP_AGE_REPORT pass=8 fail=9"
+  ],
+  "after": [
+    "FLOWER_GROWTH_PASS state_roundtrips=60 crop=8 rejected=9",
+    "VINE_MASK_PASS masks=16 native_and_canonical=32 rejected=3",
+    "CROP_AGE_PASS exact=17 rejected=5",
+    "REVERSE_AUDIT states=659 pass=659 fail=0",
+    "659 inventory states, 8 brush-progress round trips, 192 multiface round trips, registered defaults and rejection controls: PASS",
+    "BENCH_NATIVE_BED_STATE_PASS bare=1 directionalColorStates=8; no placement claim"
+  ],
+  "actual_pack_reference": "structures/vegetation/crops/beetroot_patch.tesf uses beetroots[age=2], previously native growth=2 instead of 4"
+}

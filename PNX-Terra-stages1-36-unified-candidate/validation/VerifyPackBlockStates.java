@@ -2,6 +2,7 @@ import static org.powernukkitx.block.property.CommonBlockProperties.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import org.powernukkitx.registry.Registries;
 import org.powernukkitx.terra.handles.PNXWorldHandle;
@@ -74,11 +75,36 @@ public final class VerifyPackBlockStates {
         System.out.println("VINE_MASK_PASS masks=16 native_and_canonical=32 rejected=3");
     }
 
+    private static void verifyNonlinearCropGrowth(PNXWorldHandle world) {
+        Map<String, int[]> mappings = Map.of(
+                "beetroots", new int[]{0, 3, 4, 7}, "pitcher_crop", new int[]{0, 1, 3, 5, 7},
+                "torchflower_crop", new int[]{0, 4}, "sweet_berry_bush", new int[]{0, 1, 2, 3},
+                "shelf_mushroom", new int[]{0, 1});
+        int count = 0;
+        for (var entry : mappings.entrySet()) {
+            String id = "minecraft:" + entry.getKey();
+            int[] growth = entry.getValue();
+            for (int age = 0; age < growth.length; age++) {
+                var state = world.createBlockState(id + "[age=" + age + "]");
+                int value = ((Number)raw(state).getBlockPropertyValues().stream()
+                        .filter(v -> v.getPropertyType().getName().equals("growth")).findFirst().orElseThrow().getValue()).intValue();
+                String reverse = state.getAsString(true);
+                require(value == growth[age] && reverse.contains("age=" + age), "wrong crop mapping " + id + " age=" + age);
+                require(raw(state).equals(raw(world.createBlockState(reverse))), "crop reverse changed native state " + id);
+                require(raw(state).equals(raw(world.createBlockState(id + "[growth=" + value + "]"))), "crop native state changed " + id);
+                count++;
+            }
+            rejects(world, id + "[age=" + growth.length + "]");
+        }
+        System.out.printf("CROP_AGE_PASS exact=%d rejected=5%n", count);
+    }
+
     public static void main(String[] args) throws Exception {
         Registries.BLOCK.init();
         var world = new PNXWorldHandle();
         verifyFlowerGrowth(world);
         verifyVineMasks(world);
+        verifyNonlinearCropGrowth(world);
         boolean reverseAudit = args.length == 2 && args[1].equals("--verify-reverse");
         int count = 0, rejected = 0;
         for (String id : Files.readAllLines(Path.of(args[0]))) {

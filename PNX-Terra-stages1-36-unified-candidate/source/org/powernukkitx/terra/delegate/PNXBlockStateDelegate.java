@@ -264,10 +264,28 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
                 }
             }
         }
-        // Bedrock reuses the 0..7 growth storage for flower/leaf piles, but their
-        // Java/Terra semantic property is a 1..4 amount, not crop age. Registering
-        // both made reverse serialization ambiguous for every valid amount.
-        if (terraId.startsWith("minecraft:")
+        // Exact Java-to-Bedrock growth values from pinned PNX mappings/blocks.json.
+        // A shared 0..7 native property is not evidence that Java age is 0..7 or
+        // that the age-to-growth conversion is an identity mapping.
+        int[] cropGrowth = switch (terraId) {
+            case "minecraft:beetroots" -> new int[]{0, 3, 4, 7};
+            case "minecraft:pitcher_crop" -> new int[]{0, 1, 3, 5, 7};
+            case "minecraft:torchflower_crop" -> new int[]{0, 4};
+            case "minecraft:sweet_berry_bush" -> new int[]{0, 1, 2, 3};
+            case "minecraft:shelf_mushroom" -> new int[]{0, 1};
+            default -> null;
+        };
+        if (cropGrowth != null && !names.contains("age")) {
+            for (int age = 0; age < cropGrowth.length; age++) {
+                String value = Integer.toString(cropGrowth[age]);
+                if (!allowed.getOrDefault("growth", Set.of()).contains(value)) {
+                    throw new IllegalStateException("PNX growth schema does not represent " + terraId + " age=" + age);
+                }
+                BLOCK_ALIASES.mapPropertyValue(terraId, "age", Integer.toString(age), "growth", value);
+            }
+        }
+        // Flower/leaf piles use a 1..4 amount instead of crop age.
+        if (cropGrowth == null && terraId.startsWith("minecraft:")
                 && !Set.of("minecraft:pink_petals", "minecraft:wildflowers", "minecraft:leaf_litter").contains(terraId)
                 && !names.contains("age")
                 && allowed.getOrDefault("growth", Set.of()).equals(Set.of("0", "1", "2", "3", "4", "5", "6", "7"))) {

@@ -732,3 +732,8 @@ Inventory native reverse audit 654/659 on flower-only adapter; fixed vine canoni
 ## 2026-12-28 — disk quota exhaustion
 
 Tmpfs 4.9GB protected quota maximum=0; repeat flower smoke induced substantial log amplification; child stopped gracefully, runner1, no target persistence. Durable quota exhaustion uses existing capacity latch; transient competing reservations retained, smoke fail-fast. JournalDiskBudgetTest and Stage56JournalFailureLifecycleTest pass on diagnostic 61a3dc21…; new CI contracts. Full retry on 20GB workspace pending, not Nexuz.
+
+
+## 2026-12-28 — crop age semantic mappings
+
+9/17 native age values incorrect/missing on previous binary; implemented exact Core mapping table conversion for five species; 17/17 and 5 rejects, previous 659/659 raw reverse states PASS on source-compiled 8169d027… . New CI and actual placement after patch still pending.
