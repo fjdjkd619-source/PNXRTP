@@ -10,7 +10,8 @@ BENCH_PACK = "archive-sha256:d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b
 ART_PACK = "archive-sha256:335d9d1072765bc6bac2a05af3ea94d8de2e0b5853002831d8ebebca6fca9c57"
 ROUTED_ART_PACK = "archive-sha256:1c321b925ce9796fc46eb5bcfc1bb224752f5b6ada6a0d54b8522c351dc7ad63"
 STUDY03_ART_PACK = "archive-sha256:0938753d0232ffe77f6ffcf92600a8b9adc01613f7dfd656118df2ccdc54ba6e"
-ART_PACKS = (ART_PACK, ROUTED_ART_PACK, STUDY03_ART_PACK)
+STUDY04_ART_PACK = "archive-sha256:c0137703b8f87ffe0780d5573cc5c364471ac697633e19dbd7dda659687c296c"
+ART_PACKS = (ART_PACK, ROUTED_ART_PACK, STUDY03_ART_PACK, STUDY04_ART_PACK)
 # Routed art changes only four feature lists and pinned addon constraints, not any script.
 ART_SCRIPTS = {
     'fantasy_star_dome': ('cf991181ad09613db322d67bacc5e4f752ecac82283947b215d2a77abf73637e', 66635),
@@ -33,11 +34,21 @@ STUDY03_SCRIPTS = {
     'fantasy_alpine_chapel': ('17dc0f5a52138071720a2931b1ddec8bd07ba2cbda83465310c72e3f763c2b72', 27210),
 }
 
+STUDY04_SCRIPTS = {
+    'fantasy_crystal_cathedral': ('c9e15837a918256f2a78f60907a6c7306929c44e3c8be5b78af8d9e4e57be1c1', 193969),
+    'fantasy_amphitheatre': ('823cd92b3dfcb8a3059714da6c63ed7d95c098fc40d44ce7dfeaa297aa433958', 83760),
+    'fantasy_caravanserai': ('7a0d325e542b26059d50789d55d92f45dcb87afbcb159fc69d776ef2c9d6f503', 141295),
+    'fantasy_ancient_rib_vault': ('ab9b4b62ab76bb411864c622f2a413dc110f3c9046b4079c60de7501ae6a47bf', 105542),
+    'fantasy_glasshouse': ('159ac9aef5fea0838e3ba9eeed66aa3f59e2bd7fdf09e85bef92a7e336f645d2', 112071),
+}
+
 
 def verified_static_entry(pack_source: str, structure_id: str, entry: str | None) -> bool:
     if entry is None or "RUNTIME_BOUNDED_FALLBACK" in entry or "UNVERIFIED_DENY_ALL" in entry:
         return False
     authored = {**ART_SCRIPTS, **STUDY03_SCRIPTS} if pack_source == STUDY03_ART_PACK else ART_SCRIPTS
+    if pack_source == STUDY04_ART_PACK:
+        authored = {**ART_SCRIPTS, **STUDY03_SCRIPTS, **STUDY04_SCRIPTS}
     if pack_source in ART_PACKS and structure_id in authored:
         sha, count = authored[structure_id]
         return (f"{pack_source}; exact literal authored voxel proof sha256={sha};" in entry

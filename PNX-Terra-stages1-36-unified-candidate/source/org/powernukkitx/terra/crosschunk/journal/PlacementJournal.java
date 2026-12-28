@@ -68,10 +68,12 @@ public final class PlacementJournal implements AutoCloseable {
     private boolean closed;
     private boolean poisoned;
 
-    public PlacementJournal(Path path) throws IOException { this(path,false); }
+    /** Rebuilds nonempty derived indexes privately from authoritative WAL/checkpoint,
+     * forces each final shard and directory before atomic publication, then resumes
+     * ordinary per-mutation durability. Never trusts a previously published index. */
+    public PlacementJournal(Path path) throws IOException { this(path,true); }
 
-    /** Package-private experiment for an isolated copied WAL; deployed servers still take
-     * the conservative per-mutation force path. Never read a previous .ready index. */
+    /** Package-private comparison path retains the conservative per-mutation replay. */
     PlacementJournal(Path path,boolean groupedDerivedRecovery) throws IOException {
         this(path,groupedDerivedRecovery,JournalShardedIndex.RecoveryBarrierObserver.NONE);
     }

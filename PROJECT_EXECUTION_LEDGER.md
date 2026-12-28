@@ -1,5 +1,9 @@
 # PNXRTP — журнал исполнения и восстановленная хронология
 
+## 2026-12-28 — Study04, grouped derived recovery
+
+Clean patch66 runtime fresh 534 anchors, 0/5 strict 420s, child0. Full actual WAL 105365 CRC frames: legacy replay 382448ms, grouped 52494ms locally, 9302/9302 shards byte-identical. Public default candidate grouped preserves exact WAL and all 32 native journal tests; 2 SIGKILL +9 injected force/move/reconcile failures, stale derived discard, checkpoint and live append forces verified. Real copied world resume pending. 20 authored architectures integrated in exact Study04 c0137703…, 160/160 native guarded, 149 proxy goals, 658 states, 169 routes, 391 bounds; clean combined CI next. No host/client or full art acceptance.
+
 ## 2026-12-28 — Study03 / profiling
 
 Full branch recomposed exact art tree 0938753d…: 15 independent authored models, 120/120 flat native trials, 111 reachable proxy goals, 806191 occupied, 1193806 explicit cells. 391/391 profiles, 169/169 routes, 658/658 reverse native states, exact tree equals prior separate draft. Cache clean CI 52371402203 PASS; 51200 native provider observations/16 terrain checks unchanged. Strict 420s full reach still 0/5, 515 anchors, child graceful0, no proven end-to-end acceleration; former BiomeTagFlattener.index hot frame not sampled after cache. New integrated clean CI pending. No server deployment or full acceptance. Preserve 62 gates.

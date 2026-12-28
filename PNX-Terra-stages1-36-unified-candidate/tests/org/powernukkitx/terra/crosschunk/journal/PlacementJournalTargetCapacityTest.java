@@ -36,12 +36,12 @@ public final class PlacementJournalTargetCapacityTest {
             require(digest.equals(PlacementDigest.compute(expected, new ChunkPos(0, 0))),
                     "paged digest differs from canonical digest");
         }
-        // Production, grouped-derived and specialized block-only recovery must
+        // Production grouped-derived, legacy and specialized block-only recovery must
         // rebuild the exact same projection. Existing derived files are never trusted.
         try (PlacementJournal journal = PlacementJournal.openBlockOnlyCopyForTest(wal)) {
             check(journal, first, expected, digest);
         }
-        try (PlacementJournal journal = new PlacementJournal(wal, true)) {
+        try (PlacementJournal journal = new PlacementJournal(wal, false)) {
             check(journal, first, expected, digest);
             journal.compact();
         }

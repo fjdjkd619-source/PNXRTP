@@ -1,5 +1,11 @@
 # PNXRTP / Fantasy R16 – проверяемая матрица текущей приёмки
 
+**Восстановление производных индексов (локальная лабораторная проверка):** полный реальный WAL 105365 кадров, обычное открытие 382,448 с, grouped 52,494 с, 9302/9302 файла (56 924 570 байт) идентичны; public constructor candidate 79,419 с при конкурирующем тесте. 32/32 native journal tests, 2 SIGKILL и 9 fault controls. [Доказательства](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/full-105365-recovery.md). WAL/LevelDB sync не ослаблен, нет заявления о Nexuz или полной 5/5 runtime-приёмке; clean CI новой ветки и отдельный actual resume впереди.
+
+
+**2026-12-28 — Study04, строго ограниченная приёмка:** 20 авторских моделей нового R16 (точное дерево c0137703…), 160/160 native guard, 149 proxy goals, 658/658 reverse states, 169 routes. [Study04](recovery-r16/art/STUDY04_RU.md). Предыдущие 15 и 53 профиля сохранены; 0/150 полная архитектурная и 0/60 полная биомная приёмка. Чистая CI patch66 52374479449 PASS; fresh reach256 420s остаётся 0/5, 534 durable anchors, graceful child0. Реальный хост не использован.
+
+
 **2026-12-28, full integration branch staging:** 15 авторских архитектур в новом точном routed pack 0938753d…; 120/120 native guarded flat trials, 111 reachable proxy goals, 169/169 маршрутов, 391 профилей и 658/658 reverse native states. [Study03](recovery-r16/art/STUDY03_RU.md). Чистая интегрированная CI ещё не проверена. Предыдущая чистая CI для Terra cache 52371402203 PASS; 51200 биомных проб и 16 terrain-only чанков эквивалентны. Strict 420s reach 256 по-прежнему 0/5, 515 durable anchors, graceful child exit 0; не подтверждает реальную производительность. Ни один статус полной приёмки не повышен; 0/150 и 0/60, Nexuz/Bedrock не проверялись.
 
 

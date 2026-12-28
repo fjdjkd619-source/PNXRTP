@@ -238,9 +238,12 @@ jobs:
           mkdir "$WORK/classes" "$WORK/tmp"
           javac -proc:none --release 21 -cp "$CP" -d "$WORK/classes" \
             "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/JournalDiskBudgetTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/GroupedRecoveryPublicationTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/PlacementJournalCompactionTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/PlacementJournalTargetCapacityTest.java" \
             "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/Stage56JournalFailureLifecycleTest.java"
           cd "$WORK"
-          for test in org.powernukkitx.terra.crosschunk.journal.JournalDiskBudgetTest org.powernukkitx.terra.crosschunk.Stage56JournalFailureLifecycleTest; do
+          for test in org.powernukkitx.terra.crosschunk.journal.JournalDiskBudgetTest org.powernukkitx.terra.crosschunk.journal.GroupedRecoveryPublicationTest org.powernukkitx.terra.crosschunk.journal.PlacementJournalCompactionTest org.powernukkitx.terra.crosschunk.journal.PlacementJournalTargetCapacityTest org.powernukkitx.terra.crosschunk.Stage56JournalFailureLifecycleTest; do
             java -Xmx2560m -XX:ActiveProcessorCount=2 -Djava.io.tmpdir="$WORK/tmp" \
               -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$WORK/classes:$CP" "$test"
           done

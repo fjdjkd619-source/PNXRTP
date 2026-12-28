@@ -2662,6 +2662,887 @@
       },
       "maximum_origin_y": 265,
       "script_sha256": "17dc0f5a52138071720a2931b1ddec8bd07ba2cbda83465310c72e3f763c2b72"
+    },
+    "fantasy_crystal_cathedral": {
+      "bounds_nonair": [
+        -42,
+        -3,
+        -48,
+        42,
+        74,
+        43
+      ],
+      "dimensions": [
+        85,
+        78,
+        92
+      ],
+      "explicit_cells": 193969,
+      "occupied_nonair": 79593,
+      "air_clearance": 114376,
+      "distinct_materials": 13,
+      "counts": {
+        "air": 114376,
+        "amethyst_block": 10314,
+        "cyan_stained_glass": 158,
+        "dark_oak_planks": 168,
+        "dark_prismarine": 42,
+        "deepslate_tiles": 2791,
+        "gold_block": 15,
+        "light_blue_stained_glass": 742,
+        "polished_deepslate": 36280,
+        "purple_stained_glass": 2080,
+        "quartz_bricks": 14945,
+        "sea_lantern": 91,
+        "smooth_quartz": 7494,
+        "stone_bricks": 4473
+      },
+      "voxel_sha256": "21a436df4d63decb11ab7ebdf584bdb02de0ce81245eb7a5928a8472dd0d2aa0",
+      "goals": [
+        [
+          "portal",
+          0,
+          2,
+          -39
+        ],
+        [
+          "central aisle",
+          0,
+          2,
+          -23
+        ],
+        [
+          "crossing",
+          0,
+          2,
+          0
+        ],
+        [
+          "west transept",
+          -33,
+          2,
+          0
+        ],
+        [
+          "east transept",
+          33,
+          2,
+          0
+        ],
+        [
+          "altar approach",
+          0,
+          2,
+          29
+        ],
+        [
+          "left shrine",
+          -11,
+          2,
+          28
+        ],
+        [
+          "right shrine",
+          11,
+          2,
+          28
+        ]
+      ],
+      "bounds_all_writes": [
+        -42,
+        -3,
+        -48,
+        42,
+        74,
+        43
+      ],
+      "cuboids": 4413,
+      "routes": {
+        "flat_walkable_cells": 15183,
+        "reachable_from_entry": 7387,
+        "goals": [
+          {
+            "label": "portal",
+            "position": [
+              0,
+              2,
+              -39
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "central aisle",
+            "position": [
+              0,
+              2,
+              -23
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "crossing",
+            "position": [
+              0,
+              2,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west transept",
+            "position": [
+              -33,
+              2,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east transept",
+            "position": [
+              33,
+              2,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "altar approach",
+            "position": [
+              0,
+              2,
+              29
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "left shrine",
+            "position": [
+              -11,
+              2,
+              28
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "right shrine",
+            "position": [
+              11,
+              2,
+              28
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "maximum_origin_y": 245,
+      "script_sha256": "c9e15837a918256f2a78f60907a6c7306929c44e3c8be5b78af8d9e4e57be1c1"
+    },
+    "fantasy_amphitheatre": {
+      "bounds_nonair": [
+        -54,
+        -3,
+        -44,
+        54,
+        35,
+        46
+      ],
+      "dimensions": [
+        109,
+        39,
+        91
+      ],
+      "explicit_cells": 83760,
+      "occupied_nonair": 77176,
+      "air_clearance": 6584,
+      "distinct_materials": 10,
+      "counts": {
+        "air": 6584,
+        "cyan_stained_glass": 64,
+        "dark_prismarine": 1148,
+        "gold_block": 38,
+        "light_blue_stained_glass": 128,
+        "polished_deepslate": 14355,
+        "quartz_bricks": 8224,
+        "sea_lantern": 56,
+        "smooth_quartz": 4963,
+        "smooth_sandstone": 3984,
+        "stone_bricks": 44216
+      },
+      "voxel_sha256": "206238685c4bfe672972f88bb35d8c73e9825b6c66815520b2a9e6d65f921e7f",
+      "goals": [
+        [
+          "south entry",
+          0,
+          2,
+          42
+        ],
+        [
+          "arena throat",
+          0,
+          2,
+          22
+        ],
+        [
+          "arena centre",
+          0,
+          2,
+          0
+        ],
+        [
+          "stage foot",
+          0,
+          2,
+          -11
+        ],
+        [
+          "stage",
+          0,
+          4,
+          -21
+        ],
+        [
+          "east aisle",
+          38,
+          7,
+          0
+        ],
+        [
+          "west aisle",
+          -38,
+          7,
+          0
+        ]
+      ],
+      "bounds_all_writes": [
+        -54,
+        -3,
+        -44,
+        54,
+        35,
+        46
+      ],
+      "cuboids": 4345,
+      "routes": {
+        "flat_walkable_cells": 11779,
+        "reachable_from_entry": 9813,
+        "goals": [
+          {
+            "label": "south entry",
+            "position": [
+              0,
+              2,
+              42
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "arena throat",
+            "position": [
+              0,
+              2,
+              22
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "arena centre",
+            "position": [
+              0,
+              2,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "stage foot",
+            "position": [
+              0,
+              2,
+              -11
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "stage",
+            "position": [
+              0,
+              4,
+              -21
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east aisle",
+            "position": [
+              38,
+              7,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west aisle",
+            "position": [
+              -38,
+              7,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "maximum_origin_y": 284,
+      "script_sha256": "823cd92b3dfcb8a3059714da6c63ed7d95c098fc40d44ce7dfeaa297aa433958"
+    },
+    "fantasy_caravanserai": {
+      "bounds_nonair": [
+        -46,
+        -3,
+        -39,
+        46,
+        37,
+        36
+      ],
+      "dimensions": [
+        93,
+        41,
+        76
+      ],
+      "explicit_cells": 141295,
+      "occupied_nonair": 77103,
+      "air_clearance": 64192,
+      "distinct_materials": 13,
+      "counts": {
+        "air": 64192,
+        "cut_copper": 1010,
+        "cyan_stained_glass": 552,
+        "dark_oak_planks": 776,
+        "dark_prismarine": 3438,
+        "gold_block": 6,
+        "light_blue_stained_glass": 336,
+        "polished_deepslate": 766,
+        "quartz_bricks": 10932,
+        "sea_lantern": 63,
+        "smooth_quartz": 5793,
+        "smooth_sandstone": 45725,
+        "stone_bricks": 7642,
+        "stripped_dark_oak_log": 64
+      },
+      "voxel_sha256": "4236487c882bd1337bf161a79e09fd9d250dff4033854e878c13cca8919a9bb3",
+      "goals": [
+        [
+          "caravan gate",
+          0,
+          2,
+          -30
+        ],
+        [
+          "court",
+          0,
+          2,
+          -19
+        ],
+        [
+          "fountain approach",
+          0,
+          2,
+          -5
+        ],
+        [
+          "west merchant wing",
+          -30,
+          2,
+          -17
+        ],
+        [
+          "east merchant wing",
+          30,
+          2,
+          -17
+        ],
+        [
+          "west gallery",
+          -20,
+          10,
+          -12
+        ],
+        [
+          "east gallery",
+          20,
+          10,
+          -12
+        ],
+        [
+          "rear stable",
+          0,
+          2,
+          26
+        ]
+      ],
+      "bounds_all_writes": [
+        -46,
+        -3,
+        -39,
+        46,
+        37,
+        36
+      ],
+      "cuboids": 4290,
+      "routes": {
+        "flat_walkable_cells": 13604,
+        "reachable_from_entry": 7068,
+        "goals": [
+          {
+            "label": "caravan gate",
+            "position": [
+              0,
+              2,
+              -30
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "court",
+            "position": [
+              0,
+              2,
+              -19
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "fountain approach",
+            "position": [
+              0,
+              2,
+              -5
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west merchant wing",
+            "position": [
+              -30,
+              2,
+              -17
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east merchant wing",
+            "position": [
+              30,
+              2,
+              -17
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west gallery",
+            "position": [
+              -20,
+              10,
+              -12
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east gallery",
+            "position": [
+              20,
+              10,
+              -12
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "rear stable",
+            "position": [
+              0,
+              2,
+              26
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "maximum_origin_y": 282,
+      "script_sha256": "7a0d325e542b26059d50789d55d92f45dcb87afbcb159fc69d776ef2c9d6f503"
+    },
+    "fantasy_ancient_rib_vault": {
+      "bounds_nonair": [
+        -30,
+        -27,
+        -57,
+        30,
+        13,
+        34
+      ],
+      "dimensions": [
+        61,
+        41,
+        92
+      ],
+      "explicit_cells": 105542,
+      "occupied_nonair": 45602,
+      "air_clearance": 59940,
+      "distinct_materials": 7,
+      "counts": {
+        "air": 59940,
+        "amethyst_block": 39,
+        "deepslate_tiles": 2496,
+        "polished_deepslate": 30198,
+        "quartz_bricks": 4452,
+        "sea_lantern": 11,
+        "smooth_quartz": 2948,
+        "stone_bricks": 5458
+      },
+      "voxel_sha256": "600d92ec65fd8305c4b02c2122a1ad5c4c65714a27128025277e17dc36966775",
+      "goals": [
+        [
+          "surface entry",
+          0,
+          1,
+          -57
+        ],
+        [
+          "lower stair",
+          0,
+          -24,
+          -32
+        ],
+        [
+          "main nave",
+          0,
+          -24,
+          -20
+        ],
+        [
+          "memorial dais",
+          0,
+          -22,
+          25
+        ],
+        [
+          "left crypt",
+          -23,
+          -22,
+          24
+        ],
+        [
+          "right crypt",
+          23,
+          -22,
+          24
+        ],
+        [
+          "left upper",
+          -23,
+          -9,
+          10
+        ],
+        [
+          "right upper",
+          23,
+          -9,
+          10
+        ]
+      ],
+      "bounds_all_writes": [
+        -30,
+        -27,
+        -57,
+        30,
+        13,
+        34
+      ],
+      "cuboids": 1372,
+      "routes": {
+        "flat_walkable_cells": 11221,
+        "reachable_from_entry": 10218,
+        "goals": [
+          {
+            "label": "surface entry",
+            "position": [
+              0,
+              1,
+              -57
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "lower stair",
+            "position": [
+              0,
+              -24,
+              -32
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "main nave",
+            "position": [
+              0,
+              -24,
+              -20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "memorial dais",
+            "position": [
+              0,
+              -22,
+              25
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "left crypt",
+            "position": [
+              -23,
+              -22,
+              24
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "right crypt",
+            "position": [
+              23,
+              -22,
+              24
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "left upper",
+            "position": [
+              -23,
+              -9,
+              10
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "right upper",
+            "position": [
+              23,
+              -9,
+              10
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "maximum_origin_y": 306,
+      "script_sha256": "ab9b4b62ab76bb411864c622f2a413dc110f3c9046b4079c60de7501ae6a47bf"
+    },
+    "fantasy_glasshouse": {
+      "bounds_nonair": [
+        -37,
+        -3,
+        -31,
+        37,
+        39,
+        31
+      ],
+      "dimensions": [
+        75,
+        43,
+        63
+      ],
+      "explicit_cells": 112071,
+      "occupied_nonair": 51553,
+      "air_clearance": 60518,
+      "distinct_materials": 15,
+      "counts": {
+        "air": 60518,
+        "azalea_leaves": 46,
+        "cut_copper": 4579,
+        "cyan_stained_glass": 3926,
+        "dark_prismarine": 6,
+        "flowering_azalea_leaves": 180,
+        "glass": 9388,
+        "gold_block": 2,
+        "light_blue_stained_glass": 2678,
+        "moss_block": 502,
+        "polished_deepslate": 12,
+        "quartz_bricks": 8101,
+        "sea_lantern": 7,
+        "smooth_quartz": 3436,
+        "stone_bricks": 18670,
+        "stripped_dark_oak_log": 20
+      },
+      "voxel_sha256": "7d2fd69fdad111136262de5668d07f1d286be2ab44a12c4e3af18da2e9a3e196",
+      "goals": [
+        [
+          "south entry",
+          0,
+          2,
+          27
+        ],
+        [
+          "main aisle",
+          0,
+          2,
+          17
+        ],
+        [
+          "west botany court",
+          -7,
+          2,
+          4
+        ],
+        [
+          "east botany court",
+          7,
+          2,
+          -4
+        ],
+        [
+          "north entry",
+          0,
+          2,
+          -27
+        ],
+        [
+          "west service gallery",
+          -28,
+          11,
+          -22
+        ],
+        [
+          "east service gallery",
+          28,
+          11,
+          -22
+        ]
+      ],
+      "bounds_all_writes": [
+        -37,
+        -3,
+        -31,
+        37,
+        39,
+        31
+      ],
+      "cuboids": 2869,
+      "routes": {
+        "flat_walkable_cells": 9723,
+        "reachable_from_entry": 5314,
+        "goals": [
+          {
+            "label": "south entry",
+            "position": [
+              0,
+              2,
+              27
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "main aisle",
+            "position": [
+              0,
+              2,
+              17
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west botany court",
+            "position": [
+              -7,
+              2,
+              4
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east botany court",
+            "position": [
+              7,
+              2,
+              -4
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "north entry",
+            "position": [
+              0,
+              2,
+              -27
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west service gallery",
+            "position": [
+              -28,
+              11,
+              -22
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east service gallery",
+            "position": [
+              28,
+              11,
+              -22
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "maximum_origin_y": 280,
+      "script_sha256": "159ac9aef5fea0838e3ba9eeed66aa3f59e2bd7fdf09e85bef92a7e336f645d2"
     }
   },
   "files": {
@@ -2784,6 +3665,46 @@
     "features/fantasy/alpine_chapels.yml": {
       "before": "d31db477788a6d78472423427258fa1cde4c74b8f5c7bf5ebbc5d65828192ec9",
       "after": "2502ca03b8469a564086850ff0484ae367bc4e195506f327abba3cac3ffaf31a"
+    },
+    "structures/fantasy/fantasy_crystal_cathedral.tesf": {
+      "before": "d572f1209dd3fc431ff9ef8dffb5168b74937277cb1373d5230bc4847558d244",
+      "after": "c9e15837a918256f2a78f60907a6c7306929c44e3c8be5b78af8d9e4e57be1c1"
+    },
+    "features/fantasy/crystal_cathedrals.yml": {
+      "before": "aba9baadc5f806bf11696392e642a4bfddcf980c49649e38b773cbffeac40759",
+      "after": "30f74bfedd5ecf42a87796d150d47cfc85ee1c05ceb38f486bbde15398335df6"
+    },
+    "structures/fantasy/fantasy_amphitheatre.tesf": {
+      "before": "5f7901c3930358c4ac460116b1fe1a76067624c8cf1e5d6b8e976554d8f4e37b",
+      "after": "823cd92b3dfcb8a3059714da6c63ed7d95c098fc40d44ce7dfeaa297aa433958"
+    },
+    "features/fantasy/amphitheatres.yml": {
+      "before": "6f94e4577063a81ab6d675485ffba89c8be51190b47236755b31aa14adced372",
+      "after": "e1d4a2f5ca8429eaf4d886db98a342c67564a174e0c2338a1e02c89fe3b0f9e2"
+    },
+    "structures/fantasy/fantasy_caravanserai.tesf": {
+      "before": "a363a150a13415dd5f0e943f55f5c7271ef021ee15eb8578218c11b3fdae771e",
+      "after": "7a0d325e542b26059d50789d55d92f45dcb87afbcb159fc69d776ef2c9d6f503"
+    },
+    "features/fantasy/caravanserais.yml": {
+      "before": "7cf2054eb499caf221cbb59e305c9aa2f1c3a3f3bd64e973d2f6734d50a916a7",
+      "after": "7df5bd02d8eeb6aee4e685933d08b9872f72777c223c36b0ca3065e47fe6444a"
+    },
+    "structures/fantasy/fantasy_ancient_rib_vault.tesf": {
+      "before": "32767346fc166b9edc97ad45ba91a957b29dbe6bb9398b89cd6434be0a2004e2",
+      "after": "ab9b4b62ab76bb411864c622f2a413dc110f3c9046b4079c60de7501ae6a47bf"
+    },
+    "features/fantasy/ancient_rib_vaults.yml": {
+      "before": "7c129702a3cc399d9007c89ab02e25dc67dec40e422706412523070e0b3334e3",
+      "after": "90ed50ea690de571e268ecfc0487173331b6d5c43eb97c8d06dba2c3e630a3b5"
+    },
+    "structures/fantasy/fantasy_glasshouse.tesf": {
+      "before": "8693cbe9af57bc78841b63f070d449810730e9e98ddd5b392ee594c2fd1e1001",
+      "after": "159ac9aef5fea0838e3ba9eeed66aa3f59e2bd7fdf09e85bef92a7e336f645d2"
+    },
+    "features/fantasy/glasshouses.yml": {
+      "before": "f90e1292fc32020f3178d1664bd65601c51f808b298fc00407c16b052c6f10cd",
+      "after": "34c3f085be56a7bca1eda7f3aaf0773278e548f01ee22083023956ec88ef741f"
     },
     "biomes/cave/fantasy/fantasy_moss_grotto.yml": {
       "before": "5cdd9f6402e58e09e17bfaa37ce2c1aea2f6743158829663ab0cc91a2a9c01f0",
@@ -3142,8 +4063,8 @@
       "after": "1e01f364508de65c43fae85479ef7050bc9acac6eafcb6c5277828cd106181c0"
     }
   },
-  "candidate_tree_sha256": "0938753d0232ffe77f6ffcf92600a8b9adc01613f7dfd656118df2ccdc54ba6e",
+  "candidate_tree_sha256": "c0137703b8f87ffe0780d5573cc5c364471ac697633e19dbd7dda659687c296c",
   "candidate_files": 1591,
-  "changed_or_new_paths": 118,
-  "base_unchanged_files": 1473
+  "changed_or_new_paths": 128,
+  "base_unchanged_files": 1463
 }

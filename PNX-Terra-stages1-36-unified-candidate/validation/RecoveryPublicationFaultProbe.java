@@ -33,7 +33,7 @@ public class RecoveryPublicationFaultProbe {
       if(!Arrays.equals(initial,Files.readAllBytes(wal)))throw new AssertionError("WAL changed on failed "+step);
       // Same process, same root and same path. Verifies process lock released, old derived tree
       // actually discarded, repeated reservations do not block healthy reopen.
-      try(var recovered=new PlacementJournal(wal)){
+      try(var recovered=new PlacementJournal(wal,false)){
         if(recovered.stats().lastSequence()!=128||recovered.stats().eventCount()!=128||Files.exists(dir.resolve("fixture.pnxterra.wal.indexes/.ready")))throw new AssertionError(step);
       }
       if(!Arrays.equals(initial,Files.readAllBytes(wal)))throw new AssertionError("WAL changed on recovery");

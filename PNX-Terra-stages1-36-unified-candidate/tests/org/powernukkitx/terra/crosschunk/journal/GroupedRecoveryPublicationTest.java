@@ -4,7 +4,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 
-/** The grouped constructor is test-only. Never enable it to paper over a WAL/LevelDB failure. */
+/** Public recovery rebuilds privately without changing normal live durability. */
 public final class GroupedRecoveryPublicationTest {
     private GroupedRecoveryPublicationTest() { }
     public static void main(String[] args) throws Exception {
@@ -27,8 +27,23 @@ public final class GroupedRecoveryPublicationTest {
             grouped.appendAnchorCompleted("test",second);grouped.compact();
             require(grouped.isAnchorCompleted("test",second),"post-publication compaction lost second target");
         }
-        try(var normal=new PlacementJournal(wal)){
-            require(normal.isAnchorCompleted("test",first) && normal.isAnchorCompleted("test",second),"normal reopen did not recover grouped-to-live compaction");
+        // Corrupt a published derived shard after close: the next public open must
+        // discard it and recover authoritative checkpoint/WAL, not trust .ready.
+        Path ready=dir.resolve("world.wal.indexes/.ready");
+        Path stale;
+        try(var files=Files.walk(ready.resolve("completed-anchors"))){
+            stale=files.filter(Files::isRegularFile).findFirst().orElseThrow();
+        }
+        byte[] valid=Files.readAllBytes(stale), invalid=valid.clone();
+        invalid[0]^=0x40;Files.write(stale,invalid);
+        byte[] afterHistory=Files.readAllBytes(wal), afterSnapshot=Files.readAllBytes(checkpoint);
+        try(var published=new PlacementJournal(wal)){
+            require(published.isAnchorCompleted("test",first) && published.isAnchorCompleted("test",second),"public reopen did not recover grouped-to-live compaction");
+            require(Files.isDirectory(ready) && Arrays.equals(Files.readAllBytes(stale),valid),"public reopen trusted stale derived shard");
+            require(Arrays.equals(afterHistory,Files.readAllBytes(wal)) && Arrays.equals(afterSnapshot,Files.readAllBytes(checkpoint)),"public replay changed authoritative input");
+        }
+        try(var normal=new PlacementJournal(wal,false)){
+            require(normal.isAnchorCompleted("test",first) && normal.isAnchorCompleted("test",second),"legacy reopen did not recover grouped-to-live compaction");
             require(!Files.exists(dir.resolve("world.wal.indexes/.ready")),"stale grouped tree not discarded");
         }
         // A regular file appearing outside the known shard layout must fail closed,
@@ -42,7 +57,7 @@ public final class GroupedRecoveryPublicationTest {
             catch(IOException expected){require(expected.getMessage().contains("Unexpected recovered shard"),"wrong failure: "+expected);}
             require(!Files.exists(detached.resolve(".ready")),"bad tree became visible");
         }
-        System.out.println("GroupedRecoveryPublicationTest: PASS checkpoint+WAL, post-publication compaction, normal reopen, malformed unpublished tree");
+        System.out.println("GroupedRecoveryPublicationTest: PASS checkpoint+WAL, post-publication compaction, public stale derived rebuild, legacy reopen, malformed unpublished tree");
     }
     private static void require(boolean valid,String message){if(!valid)throw new AssertionError(message);}
 }

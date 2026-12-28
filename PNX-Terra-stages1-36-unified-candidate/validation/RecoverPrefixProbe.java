@@ -9,9 +9,11 @@ import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
 /** Internal fixture consumer; NEVER use on live WALs. Writes restricted to a fresh, test-created prefixed directory. */
 public class RecoverPrefixProbe {
   static PlacementJournal open(Path wal)throws Exception{
-    if(!Boolean.getBoolean("pnxterra.probe.groupDerived"))return new PlacementJournal(wal);
+    return openMode(wal,Boolean.getBoolean("pnxterra.probe.groupDerived"));
+  }
+  static PlacementJournal openMode(Path wal, boolean grouped)throws Exception{
     var ctor=PlacementJournal.class.getDeclaredConstructor(Path.class,boolean.class);ctor.setAccessible(true);
-    try{return ctor.newInstance(wal,true);}catch(java.lang.reflect.InvocationTargetException x){
+    try{return ctor.newInstance(wal,grouped);}catch(java.lang.reflect.InvocationTargetException x){
         if(x.getCause() instanceof Exception e)throw e;if(x.getCause() instanceof Error e)throw e;throw x;
     }
   }
@@ -62,7 +64,7 @@ public class RecoverPrefixProbe {
       }
     }
     if(append){
-      try(var normal=new PlacementJournal(wal)){
+      try(var normal=openMode(wal,false)){
         if(normal.stats().lastSequence()!=events+1||!normal.isAnchorStarted(controlWorld,controlPos))throw new AssertionError("normal reopen failed to recover grouped-to-live append");
       }
       System.out.println("PASS ordinary ungated reopen recovered extra live record and discarded experimental indexes");
