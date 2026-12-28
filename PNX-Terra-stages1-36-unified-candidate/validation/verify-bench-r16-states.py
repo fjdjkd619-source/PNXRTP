@@ -50,7 +50,9 @@ def main():
     for name in ("inventory", "core", "adapter"):
         parser.add_argument("--" + name, required=True, type=Path)
     args = parser.parse_args()
-    states = states_for_inventory(json.loads(args.inventory.read_text(encoding="utf-8")))
+    data = json.loads(args.inventory.read_text(encoding="utf-8"))
+    states = states_for_inventory(data)
+    reverse = ["--verify-reverse"] if data["summary"]["config_pack_tree_sha256"] == ART_ROUTED_TREE else []
     cp = os.pathsep.join(str(j.resolve(strict=True)) for j in (args.core, args.adapter))
     here = Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory(prefix="bench-r16-native-registry-") as temporary:
@@ -59,7 +61,7 @@ def main():
         subprocess.run(["javac", "-proc:none", "-cp", cp, "-d", temporary,
                         str(here / "VerifyPackBlockStates.java"), str(here / "VerifyBenchR16States.java")], check=True)
         subprocess.run(["java", "-Xmx1g", "-cp", temporary + os.pathsep + cp,
-                        "VerifyBenchR16States", str(root / "states.txt")], check=True)
+                        "VerifyBenchR16States", str(root / "states.txt"), *reverse], check=True)
 
 
 if __name__ == "__main__":

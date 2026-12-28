@@ -722,3 +722,8 @@ Full CI 52352322816 passed; artifact 18074048620 hash verified, normal diff 5/5 
 ## 2026-12-28 — P0 reverse property collision
 
 Exact routed Terra runtime failed at 92s, child graceful 0: wildflowers growth=3 ambiguous reverse property. Fixed generic crop alias exclusion, old native repro fails / source-compiled diagnostic new PASS 60 roundtrips, 8 wheat ages, 9 negative, 659 inventory states, alias/delegate contracts. New smoke and full CI pending. No changed bounds or storage safeguards.
+
+
+## 2026-12-28 — systematic reverse and Stage48
+
+Inventory native reverse audit 654/659 on flower-only adapter; fixed vine canonical/native mask mapping; 659/659, 16 masks ×2, 3 negative tests on source-compiled diagnostics. CI Stage48 exact routed hash scope fixed (52358408522/52359104458 rejected previously), actual preflight 391 PASS; 80 Python tests PASS. New clean CI and full latest runtime pending.

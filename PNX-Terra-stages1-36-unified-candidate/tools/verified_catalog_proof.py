@@ -8,6 +8,9 @@ BENCH_PACK = "archive-sha256:d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b
 
 
 ART_PACK = "archive-sha256:335d9d1072765bc6bac2a05af3ea94d8de2e0b5853002831d8ebebca6fca9c57"
+ROUTED_ART_PACK = "archive-sha256:1c321b925ce9796fc46eb5bcfc1bb224752f5b6ada6a0d54b8522c351dc7ad63"
+ART_PACKS = (ART_PACK, ROUTED_ART_PACK)
+# Routed art changes only four feature lists and pinned addon constraints, not any script.
 ART_SCRIPTS = {
     'fantasy_star_dome': ('cf991181ad09613db322d67bacc5e4f752ecac82283947b215d2a77abf73637e', 66635),
     'fantasy_astral_gate': ('12283592c49f77bb3eb710c2bb44b086c22ee0dde01ec4dc705c76544044168e', 53168),
@@ -25,13 +28,13 @@ ART_SCRIPTS = {
 def verified_static_entry(pack_source: str, structure_id: str, entry: str | None) -> bool:
     if entry is None or "RUNTIME_BOUNDED_FALLBACK" in entry or "UNVERIFIED_DENY_ALL" in entry:
         return False
-    if pack_source == ART_PACK and structure_id in ART_SCRIPTS:
+    if pack_source in ART_PACKS and structure_id in ART_SCRIPTS:
         sha, count = ART_SCRIPTS[structure_id]
-        return (f"{ART_PACK}; exact literal authored voxel proof sha256={sha};" in entry
+        return (f"{pack_source}; exact literal authored voxel proof sha256={sha};" in entry
                 and f"{count}, {count}, 0," in entry)
     if "generated static interval proof" in entry:
         return True
-    if pack_source not in (BENCH_PACK, ART_PACK):
+    if pack_source not in (BENCH_PACK, *ART_PACKS):
         return False
     if pack_source + "; closed scoped pure-block interval proof incl both conditional outcomes" in entry:
         return True

@@ -20,6 +20,7 @@ public final class BlockStatePropertyBridge {
 
     // PowerNukkitX BlockFace#getDUSWNEIndex and pinned mappings/blocks.json.
     public static final List<String> MULTIFACE_BITS = List.of("down", "up", "south", "west", "north", "east");
+    public static final List<String> VINE_BITS = List.of("south", "west", "north", "east");
 
     public static boolean isMultiface(String id) {
         return switch (id) {
@@ -200,17 +201,22 @@ public final class BlockStatePropertyBridge {
             }
             translated.put("multi_face_direction_bits", mask);
         }
-        if (terra.identifier().equals("minecraft:vine")) {
+        if (terra.identifier().equals("minecraft:vine")
+                && !terra.properties().keySet().equals(Set.of("vine_direction_bits"))) {
             int faceBits = 0;
-            Map<String, Integer> faces = Map.of("south", 1, "west", 2, "north", 4, "east", 8);
             for (var entry : terra.properties().entrySet()) {
-                Integer bit = faces.get(entry.getKey());
-                if (bit == null || (!entry.getValue().equals("true") && !entry.getValue().equals("false"))) {
+                int bit = VINE_BITS.indexOf(entry.getKey());
+                if (bit < 0 || (!entry.getValue().equals("true") && !entry.getValue().equals("false"))) {
                     throw new IllegalArgumentException("Invalid vine face property: " + entry);
                 }
-                if (entry.getValue().equals("true")) faceBits |= bit;
+                if (entry.getValue().equals("true")) faceBits |= 1 << bit;
             }
-            translated.put("vine_direction_bits", Integer.toString(faceBits));
+            String mask = Integer.toString(faceBits);
+            if (!pnxPropertyNames.contains("vine_direction_bits")
+                    || !pnxAllowedValues.getOrDefault("vine_direction_bits", Set.of()).contains(mask)) {
+                throw new IllegalArgumentException("PNX schema cannot represent vine mask " + mask);
+            }
+            translated.put("vine_direction_bits", mask);
         }
         for (var entry : terra.properties().entrySet()) {
             if ((terra.identifier().equals("minecraft:cave_vines") || terra.identifier().equals("minecraft:cave_vines_plant"))
@@ -226,7 +232,7 @@ public final class BlockStatePropertyBridge {
             }
             if (multiface && MULTIFACE_BITS.contains(entry.getKey())) continue;
             if (terra.identifier().equals("minecraft:vine")
-                    && Set.of("south", "west", "north", "east").contains(entry.getKey())) continue;
+                    && VINE_BITS.contains(entry.getKey())) continue;
             String hiddenDefault = hiddenProperties.get(new HiddenPropertyKey(terra.identifier(), entry.getKey()));
             if (hiddenDefault != null) {
                 if (!hiddenDefault.equals(entry.getValue())) {

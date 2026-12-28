@@ -517,6 +517,14 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
                         }
                         return;
                     }
+                    if (name.equals("minecraft:vine") && value.getPropertyType().getName().equals("vine_direction_bits")) {
+                        int mask = ((Number) value.getValue()).intValue();
+                        if (mask < 0 || mask > 15) throw new IllegalStateException("Invalid PNX vine mask " + mask);
+                        for (int bit = 0; bit < BlockStatePropertyBridge.VINE_BITS.size(); bit++) {
+                            encoded.add(BlockStatePropertyBridge.VINE_BITS.get(bit) + "=" + ((mask & (1 << bit)) != 0));
+                        }
+                        return;
+                    }
                     String valueName = canonicalValue(value.getValue());
                     Map.Entry<String, String> terraProperty = BLOCK_ALIASES.toTerraProperty(
                             innerBlockState.getIdentifier(), name, value.getPropertyType().getName(), valueName);

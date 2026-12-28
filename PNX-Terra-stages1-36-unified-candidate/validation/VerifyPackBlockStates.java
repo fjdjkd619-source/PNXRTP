@@ -57,15 +57,43 @@ public final class VerifyPackBlockStates {
         System.out.printf("FLOWER_GROWTH_PASS state_roundtrips=%d crop=8 rejected=9%n", count);
     }
 
+    private static void verifyVineMasks(PNXWorldHandle world) {
+        var faces = List.of("south", "west", "north", "east");
+        for (int mask = 0; mask < 16; mask++) {
+            var props = new StringJoiner(",", "minecraft:vine[", "]");
+            for (int bit = 0; bit < 4; bit++) props.add(faces.get(bit) + "=" + ((mask & (1 << bit)) != 0));
+            var state = world.createBlockState(props.toString());
+            require(raw(state).getPropertyValue(VINE_DIRECTION_BITS) == mask, "vine mask order: " + props);
+            String reverse = state.getAsString(true);
+            require(!reverse.contains("vine_direction_bits") && raw(state).equals(raw(world.createBlockState(reverse))), "vine reverse: " + reverse);
+            require(raw(state).equals(raw(world.createBlockState("minecraft:vine[vine_direction_bits=" + mask + "]"))), "native vine mask: " + mask);
+        }
+        rejects(world, "minecraft:vine[vine_direction_bits=16]");
+        rejects(world, "minecraft:vine[north=maybe]");
+        rejects(world, "minecraft:vine[vine_direction_bits=0,north=true]");
+        System.out.println("VINE_MASK_PASS masks=16 native_and_canonical=32 rejected=3");
+    }
+
     public static void main(String[] args) throws Exception {
         Registries.BLOCK.init();
         var world = new PNXWorldHandle();
         verifyFlowerGrowth(world);
+        verifyVineMasks(world);
+        boolean reverseAudit = args.length == 2 && args[1].equals("--verify-reverse");
         int count = 0, rejected = 0;
         for (String id : Files.readAllLines(Path.of(args[0]))) {
-            try { world.createBlockState(id); count++; }
-            catch (RuntimeException error) { System.err.println(id + ": " + error); rejected++; }
+            try {
+                var state = world.createBlockState(id);
+                if (reverseAudit) {
+                    String reverse = state.getAsString(true);
+                    if (!raw(state).equals(raw(world.createBlockState(reverse)))) {
+                        throw new IllegalStateException("native state changed: " + reverse);
+                    }
+                }
+                count++;
+            } catch (RuntimeException error) { System.err.println(id + ": " + error); rejected++; }
         }
+        if (reverseAudit) System.out.printf("REVERSE_AUDIT states=%d pass=%d fail=%d%n", count+rejected,count,rejected);
         require(rejected == 0, "registered states: " + count + " valid; " + rejected + " rejected");
         for (String kind : List.of("suspicious_sand", "suspicious_gravel")) {
             for (int i = 0; i < 4; i++) {

@@ -34,6 +34,17 @@ class StaticGateTest(unittest.TestCase):
             self.assertFalse(gate.verified_static_entry(gate.BENCH_PACK,sid,good))
             self.assertFalse(gate.verified_static_entry(gate.ART_PACK,sid,good.replace(sha,'0'*64)))
 
+    def test_routed_tree_requires_its_own_exact_proofs(self):
+        scoped=gate.ROUTED_ART_PACK + "; closed scoped pure-block interval proof incl both conditional outcomes"
+        self.assertTrue(gate.verified_static_entry(gate.ROUTED_ART_PACK,"fantasy_abandoned_mine",scoped))
+        self.assertFalse(gate.verified_static_entry(gate.ART_PACK,"fantasy_abandoned_mine",scoped))
+        for sid,(sha,n) in gate.ART_SCRIPTS.items():
+            good=f'{n}, {n}, 0, {gate.ROUTED_ART_PACK}; exact literal authored voxel proof sha256={sha};'
+            self.assertTrue(gate.verified_static_entry(gate.ROUTED_ART_PACK,sid,good))
+            self.assertFalse(gate.verified_static_entry(gate.ROUTED_ART_PACK,sid,good.replace(gate.ROUTED_ART_PACK,gate.ART_PACK)))
+            self.assertFalse(gate.verified_static_entry(gate.ROUTED_ART_PACK,sid,good.replace(sha,'0'*64)))
+            self.assertFalse(gate.verified_static_entry(gate.ROUTED_ART_PACK,sid,good.replace(f'{n}, {n}, 0,','1, 1, 0,')))
+
 
 if __name__ == "__main__":
     unittest.main()
