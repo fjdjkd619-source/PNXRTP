@@ -81,7 +81,7 @@ final class JournalShardedIndex implements AutoCloseable {
         removeAbandonedTemporaryFiles(this.root, expectedStore);
         totalBytes = measureBytes(this.root, expectedStore);
         if (totalBytes > MAX_TOTAL_BYTES)
-            throw new IOException("Journal shard index exceeds total disk quota");
+            throw new JournalCapacityException("Journal shard index exceeds total disk quota");
     }
 
     byte[] get(String family, String key) throws IOException {
@@ -173,10 +173,10 @@ final class JournalShardedIndex implements AutoCloseable {
                         if (mutation.onlyIfAbsent) shard.putIfAbsent(mutation.key, mutation.value);
                         else shard.put(mutation.key, mutation.value);
                         if (shard.size() > MAX_SHARD_ENTRIES)
-                            throw new IOException("Journal shard entry quota exceeded during preflight");
+                            throw new JournalCapacityException("Journal shard entry quota exceeded during preflight");
                         long newSize = HEADER_BYTES + encodedPayloadLength(shard) + TRAILER_BYTES;
                         if (newSize > MAX_SHARD_BYTES)
-                            throw new IOException("Journal shard byte quota exceeded during preflight");
+                            throw new JournalCapacityException("Journal shard byte quota exceeded during preflight");
                         sizes.add(newSize);
                     }
                     intermediateShardSizes.put(path, sizes);
@@ -196,7 +196,7 @@ final class JournalShardedIndex implements AutoCloseable {
                         positions.put(path, position + 1);
                         long oldSize = currentShardSizes.get(path);
                         if (oldSize > projectedTotal || newSize > MAX_TOTAL_BYTES - projectedTotal)
-                            throw new IOException("Journal shard index replacement peak quota exceeded during preflight");
+                            throw new JournalCapacityException("Journal shard index replacement peak quota exceeded during preflight");
 
                         // Publication replaces the old shard atomically, so the old bytes and
                         // complete new temporary file coexist. Admit that exact physical peak
@@ -393,15 +393,15 @@ final class JournalShardedIndex implements AutoCloseable {
 
     private void publishShard(Path destination, TreeMap<String, byte[]> entries) throws IOException {
         if (entries.size() > MAX_SHARD_ENTRIES)
-            throw new IOException("Journal shard entry quota exceeded");
+            throw new JournalCapacityException("Journal shard entry quota exceeded");
 
         long payloadLength = encodedPayloadLength(entries);
         long newSize = HEADER_BYTES + payloadLength + TRAILER_BYTES;
         if (newSize > MAX_SHARD_BYTES)
-            throw new IOException("Journal shard byte quota exceeded");
+            throw new JournalCapacityException("Journal shard byte quota exceeded");
         long oldSize = JournalFileSystem.exists(destination) ? Files.size(destination) : 0L;
         if (oldSize > totalBytes || newSize > MAX_TOTAL_BYTES - totalBytes)
-            throw new IOException("Journal shard index total disk quota exceeded");
+            throw new JournalCapacityException("Journal shard index total disk quota exceeded");
 
         ByteBuffer header = ByteBuffer.allocate(HEADER_BYTES)
                 .putInt(MAGIC).putInt(VERSION).putInt(entries.size()).putInt((int) payloadLength);
@@ -533,7 +533,7 @@ final class JournalShardedIndex implements AutoCloseable {
                 payloadLength = Math.addExact(payloadLength,
                         Integer.BYTES * 2L + key.length + (long) value.length);
                 if (payloadLength > MAX_SHARD_BYTES - HEADER_BYTES - TRAILER_BYTES)
-                    throw new IOException("Journal shard byte quota exceeded");
+                    throw new JournalCapacityException("Journal shard byte quota exceeded");
             }
         } catch (ArithmeticException overflow) {
             throw new IOException("Journal shard encoded size overflow", overflow);
@@ -791,7 +791,7 @@ final class JournalShardedIndex implements AutoCloseable {
                 requireSameFileStore(file, expectedStore);
                 long size = attributes.size();
                 if (size > MAX_TOTAL_BYTES - total[0])
-                    throw new IOException("Journal shard index total disk quota exceeded");
+                    throw new JournalCapacityException("Journal shard index total disk quota exceeded");
                 total[0] += size;
                 return FileVisitResult.CONTINUE;
             }

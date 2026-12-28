@@ -74,7 +74,8 @@ final class JournalEventSpool implements AutoCloseable {
      * frame reservation; no event materialization or re-encoding. */
     void appendValidatedBlockOnlyV4(byte[] frame) throws IOException {
         ensureWritable();
-        if (eventCount >= MAX_EVENTS || frame.length < 11 || frame[0] != 4 || frame[1] != 1)
+        ensureEventCapacity();
+        if (frame.length < 11 || frame[0] != 4 || frame[1] != 1)
             throw new IOException("Invalid validated v4 placement history");
         appendEncoded(frame, 1, frame.length - 1);
     }
@@ -84,7 +85,7 @@ final class JournalEventSpool implements AutoCloseable {
             throw new IOException("Event spool record length is outside the accepted range");
         long recordBytes = Integer.BYTES + (long) length + Integer.BYTES;
         if (recordBytes > MAX_SPOOL_BYTES - bytesWritten)
-            throw new IOException("Event spool disk quota exceeded");
+            throw new JournalCapacityException("Event spool disk quota exceeded");
         CRC32C crc = new CRC32C();
         crc.update(payload, from, length);
         // The maintenance envelope is headroom for other scratch artifacts, not a substitute
@@ -149,7 +150,7 @@ final class JournalEventSpool implements AutoCloseable {
     /** Shared hard format bound, also checked by PlacementJournal before durable append. */
     void ensureEventCapacity() throws IOException {
         ensureWritable();
-        if (eventCount >= MAX_EVENTS) throw new IOException("Event spool event-count limit exceeded");
+        if (eventCount >= MAX_EVENTS) throw new JournalCapacityException("Event spool event-count limit exceeded");
     }
 
     long bytesWritten() {

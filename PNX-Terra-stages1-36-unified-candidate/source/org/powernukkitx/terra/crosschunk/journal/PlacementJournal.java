@@ -32,12 +32,8 @@ public final class PlacementJournal implements AutoCloseable {
     private static final int MAX_RETAINED_ANCHORS = 100_000;
     private static final int MAX_RETAINED_APPLIED_CHUNKS = 100_000;
     private static final int MAX_RETAINED_ENTITY_UUIDS = 100_000;
-    private static final int MAX_TARGET_INDEX_ENTRIES = 250_000; // per-target materialization bound
+    private static final int MAX_TARGET_INDEX_ENTRIES = JournalTargetIndex.MAX_TARGET_ENTRIES;
     private static final int TARGET_ID_BYTES = 32;
-    // Preserve the original aggregate ID payload budget (writeUTF length + 64 hex digits).
-    // Only the derived projection changes. Opening a journal rebuilds it from WAL/checkpoint.
-    private static final long TARGET_ID_BUDGET = 250_000L * (Short.BYTES + 64);
-    static final long MAX_TARGET_LINKS = TARGET_ID_BUDGET / TARGET_ID_BYTES;
     // Maintenance cadence, not a lifetime identity limit. Compaction cannot discard unique
     // committed placements. The disk-backed spool, checkpoint codec and disk/shard quotas
     // retain their independent hard bounds.
@@ -56,6 +52,7 @@ public final class PlacementJournal implements AutoCloseable {
     private final ReentrantLock lock = new ReentrantLock();
     private JournalEventSpool history;
     private JournalShardedIndex placementStore;
+    private JournalTargetIndex targetIndex;
     private int placementCount;
     private int retainedEntityOwnerCount;
     private int startedAnchorCount;
@@ -142,6 +139,7 @@ public final class PlacementJournal implements AutoCloseable {
             boolean group = groupedDerivedRecovery && !empty;
             placementStore = group ? JournalShardedIndex.createUnpublished(indexDirectory)
                                    : new JournalShardedIndex(indexDirectory);
+            targetIndex = new JournalTargetIndex(placementStore);
             history = createHistorySpool();
             if (blockOnly) {
                 recoverBlockOnlyCopy();
@@ -150,7 +148,10 @@ public final class PlacementJournal implements AutoCloseable {
                 finishInterruptedCompaction();
                 recover();
             }
-            if(group)placementStore=placementStore.publishRecoveredTree(recoveryObserver);
+            if(group) {
+                placementStore=placementStore.publishRecoveredTree(recoveryObserver);
+                targetIndex = new JournalTargetIndex(placementStore);
+            }
             channel.position(channel.size());
             if(group)recoveryObserver.before("final-reconcile",indexDirectory);
             reconcileCommittedDiskUsage();
@@ -216,6 +217,7 @@ public final class PlacementJournal implements AutoCloseable {
         Objects.requireNonNull(record, "record");
         worldKeyBytes(record.key().worldKey());
         lock.lock();
+        JournalHeapBudget.Lease targetReservation = null;
         try {
             ensureOpen();
             String id = record.key().stableId();
@@ -225,6 +227,8 @@ public final class PlacementJournal implements AutoCloseable {
                 throw new IOException("Placement key collision with different payload: " + id);
             }
             validateEntitySpawnOwnership(id, record);
+            targetReservation = JournalHeapBudget.reserve(JournalHeapBudget.estimateWeight(
+                    JournalTargetIndex.MAX_MUTATION_BYTES, 3L, 64L * 1024L));
             long sequence = nextSequence;
             byte[] payload;
             List<JournalShardedIndex.Mutation> indexMutations;
@@ -259,7 +263,10 @@ public final class PlacementJournal implements AutoCloseable {
             }
             nextSequence++;
             return sequence;
-        } finally { lock.unlock(); }
+        } finally {
+            if (targetReservation != null) targetReservation.close();
+            lock.unlock();
+        }
     }
 
     public long appendAnchorStarted(String worldKey, ChunkPos anchor) throws IOException {
@@ -610,36 +617,13 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private String placementDigestForUnsafe(ChunkPos target) throws IOException {
-        // A target index and one placement are streamed from disk. Their declared format
-        // limits are not simultaneous allocation sizes: reserve for the data actually read,
-        // then let the shard gate independently account for each encoded shard and decoded copy.
-        byte[] encoded = placementStore.get("targets", targetIndexKey(target));
-        if (encoded == null)
-            return PlacementDigest.computeStreaming(target, 0, consumer -> { });
-        try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(encoded))) {
-            int count = ~input.readInt();
-            byte[] rawId = new byte[TARGET_ID_BYTES];
-            if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES || encoded.length != Integer.BYTES + count * TARGET_ID_BYTES)
-                throw new IOException("Invalid target-index placement count: " + count);
-            String digest = PlacementDigest.computeStreaming(target, count, consumer -> {
-                String previous = null;
-                for (int index = 0; index < count; index++) {
-                    input.readFully(rawId);
-                    String id = HexFormat.of().formatHex(rawId);
-                    if (!isLowerHexSha256(id)
-                            || (previous != null && previous.compareTo(id) >= 0))
-                        throw new IOException("Target placement index is not unique stable-id order");
+        return PlacementDigest.computeStreaming(target, targetIndex.count(target), consumer ->
+                targetIndex.forEach(target, id -> {
                     PlacementRecord record = loadPlacementForDigest(id);
                     if (record == null)
                         throw new IOException("Target placement index references a missing placement: " + id);
                     consumer.accept(record);
-                    previous = id;
-                }
-            });
-            if (input.read() != -1)
-                throw new IOException("Trailing bytes in target placement index");
-            return digest;
-        }
+                }));
     }
 
     private PlacementRecord loadPlacementForDigest(String placementId) throws IOException {
@@ -702,13 +686,7 @@ public final class PlacementJournal implements AutoCloseable {
                         placementId.getBytes(StandardCharsets.UTF_8), true));
             }
         }
-        for (ChunkPos target : targets) {
-            byte[] updated = insertTargetId(placementStore.get("targets", targetIndexKey(target)), placementId);
-            if (updated != null) {
-                mutations.add(new JournalShardedIndex.Mutation("targets", targetIndexKey(target),
-                        updated, false));
-            }
-        }
+        mutations.addAll(targetIndex.plan(placementId, targets));
         placementStore.preflightBatch(mutations);
         return List.copyOf(mutations);
     }
@@ -769,51 +747,31 @@ public final class PlacementJournal implements AutoCloseable {
 
     private void publishTargetPlacementIndexes(List<JournalShardedIndex.Mutation> mutations) throws IOException {
         for (JournalShardedIndex.Mutation mutation : mutations) {
-            if (!"targets".equals(mutation.family())) continue;
-            if (retainedTargetIndexEntries >= MAX_TARGET_LINKS)
-                throw capacityExceeded("placement-to-target index entries",
-                        retainedTargetIndexEntries + 1, MAX_TARGET_LINKS);
+            if (!JournalTargetIndex.isMutation(mutation)) continue;
             placementStore.put(mutation.family(), mutation.key(), mutation.value());
-            retainedTargetIndexEntries++;
+            if (JournalTargetIndex.isLinkMutation(mutation)) retainedTargetIndexEntries++;
         }
     }
 
     private void indexPlacement(String placementId, Set<ChunkPos> targets) throws IOException {
-        for (ChunkPos target : targets) {
-            byte[] updated = insertTargetId(placementStore.get("targets", targetIndexKey(target)), placementId);
-            if (updated != null) {
-                if (retainedTargetIndexEntries >= MAX_TARGET_LINKS)
-                    throw capacityExceeded("placement-to-target index entries",
-                            retainedTargetIndexEntries + 1, MAX_TARGET_LINKS);
-                placementStore.put("targets", targetIndexKey(target), updated);
-                retainedTargetIndexEntries++;
+        JournalHeapBudget.Lease reservation = JournalHeapBudget.reserve(JournalHeapBudget.estimateWeight(
+                JournalTargetIndex.MAX_MUTATION_BYTES, 3L, 64L * 1024L));
+        try {
+            for (JournalShardedIndex.Mutation mutation : targetIndex.plan(placementId, targets)) {
+                placementStore.put(mutation.family(), mutation.key(), mutation.value());
+                if (JournalTargetIndex.isLinkMutation(mutation)) retainedTargetIndexEntries++;
             }
+        } finally {
+            reservation.close();
         }
     }
 
     private Set<String> readTargetPlacementIds(ChunkPos target) throws IOException {
-        byte[] encoded = placementStore.get("targets", targetIndexKey(target));
-        if (encoded == null) return new TreeSet<>();
-        try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(encoded))) {
-            int count = ~input.readInt();
-            byte[] rawId = new byte[TARGET_ID_BYTES];
-            if (count < 0 || count > MAX_TARGET_INDEX_ENTRIES || encoded.length != Integer.BYTES + count * TARGET_ID_BYTES)
-                throw new IOException("Invalid target-index placement count: " + count);
-            Set<String> ids = new TreeSet<>();
-            String previous = null;
-            for (int index = 0; index < count; index++) {
-                input.readFully(rawId);
-                String id = HexFormat.of().formatHex(rawId);
-                if (!isLowerHexSha256(id) || (previous != null && previous.compareTo(id) >= 0))
-                    throw new IOException("Invalid or unordered placement identity in target index");
-                if (!ids.add(id)) throw new IOException("Duplicate placement identity in target index");
-                previous = id;
-            }
-            if (input.read() != -1) throw new IOException("Trailing bytes in target index entry");
-            return ids;
-        } catch (EOFException truncated) {
-            throw new IOException("Truncated target index entry", truncated);
-        }
+        Set<String> ids = new TreeSet<>();
+        targetIndex.forEach(target, id -> {
+            if (!ids.add(id)) throw new IOException("Duplicate placement identity in target index");
+        });
+        return ids;
     }
 
     // Complemented count distinguishes these entries from legacy positive counts.
@@ -839,16 +797,12 @@ public final class PlacementJournal implements AutoCloseable {
             }
         }
         if (duplicate) return null;
-        if (count == MAX_TARGET_INDEX_ENTRIES) throw new IOException("Target index full");
+        if (count == MAX_TARGET_INDEX_ENTRIES) throw new JournalCapacityException("Target index full");
         byte[] result = new byte[old.length + TARGET_ID_BYTES];
         System.arraycopy(old, Integer.BYTES, result, Integer.BYTES, insertion - Integer.BYTES);
         ByteBuffer.wrap(result).putInt(~(count + 1)).position(insertion).put(key);
         System.arraycopy(old, insertion, result, insertion + TARGET_ID_BYTES, old.length - insertion);
         return result;
-    }
-
-    private static String targetIndexKey(ChunkPos target) {
-        return target.x() + ":" + target.z();
     }
 
     static boolean isLowerHexSha256(String value) {
@@ -864,12 +818,7 @@ public final class PlacementJournal implements AutoCloseable {
         if (record.entitySpawns().size() > MAX_RETAINED_ENTITY_UUIDS - retainedEntityOwnerCount)
             throw capacityExceeded("entity UUID ownership index",
                     retainedEntityOwnerCount + record.entitySpawns().size(), MAX_RETAINED_ENTITY_UUIDS);
-        Set<ChunkPos> targets = record.targetChunks();
-        int targetCount = targets.size();
-        if (targetCount > MAX_TARGET_LINKS - retainedTargetIndexEntries)
-            throw capacityExceeded("placement-to-target index entries",
-                    retainedTargetIndexEntries + targetCount, MAX_TARGET_LINKS);
-        return targets;
+        return record.targetChunks();
     }
 
     private void ensureIdentityCapacity(int identityBytes) throws IOException {
@@ -1178,7 +1127,7 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private static IOException capacityExceeded(String index, long current, long maximum) {
-        return new IOException("WAL retained-index capacity reached for " + index + " (current="
+        return new JournalCapacityException("WAL retained-index capacity reached for " + index + " (current="
                 + current + ", maximum=" + maximum + "). Generation is paused fail-closed; "
                 + "no committed identity was evicted. Resolve the configured journal quota before resuming.");
     }
@@ -1350,8 +1299,6 @@ public final class PlacementJournal implements AutoCloseable {
                 || !Arrays.equals(prior,10,prior.length,raw,10,raw.length))
                 throw new IOException("Duplicate placement key collision in WAL");
         } else {
-            if(targets.size()>MAX_TARGET_LINKS-retainedTargetIndexEntries)
-                throw capacityExceeded("placement-to-target index entries",retainedTargetIndexEntries+targets.size(),MAX_TARGET_LINKS);
             placementStore.put("placements",id,raw);placementCount++;indexPlacement(id,targets);
         }
         history.appendValidatedBlockOnlyV4(raw);
@@ -1876,6 +1823,21 @@ public final class PlacementJournal implements AutoCloseable {
         if (failure instanceof IOException ioFailure) throw ioFailure;
         if (failure instanceof RuntimeException runtimeFailure) throw runtimeFailure;
         if (failure instanceof Error errorFailure) throw errorFailure;
+    }
+
+    /**
+     * Whether this instance has latched an uncertain mutation or failed automatic
+     * maintenance. Retrying generation cannot repair it: reopen/recovery (or, for
+     * an automatic-maintenance failure, successful explicit maintenance) is needed.
+     * Ordinary pre-WAL heap/free-space admission failures do not set this state.
+     */
+    public boolean requiresMaintenance() {
+        lock.lock();
+        try {
+            return poisoned || automaticCompactionFailure != null;
+        } finally {
+            lock.unlock();
+        }
     }
 
     private void ensureOpen() throws IOException {
