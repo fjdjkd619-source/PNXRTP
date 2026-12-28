@@ -43,6 +43,7 @@ import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec;
 import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockEntityNbtCodec;
 import org.powernukkitx.terra.crosschunk.state.SpongeSnbtParser;
 import org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler;
+import org.powernukkitx.terra.crosschunk.lifecycle.PlacementScopeLifecycle;
 import org.powernukkitx.terra.crosschunk.water.WaterLayerPolicy;
 
 import java.io.IOException;
@@ -241,14 +242,14 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
 
     private PlacementGuardHost.PlacementScope scopeFor(PlacementTransaction transaction, boolean root) {
         return new PlacementGuardHost.PlacementScope() {
-            private boolean finished;
+            private final PlacementScopeLifecycle lifecycle = new PlacementScopeLifecycle(
+                    transaction.owner, () -> activePlacement == transaction);
 
-            @Override public boolean accepted() { return !finished && activePlacement == transaction; }
+            @Override public boolean accepted() { return !lifecycle.finished() && activePlacement == transaction; }
 
             @Override
             public boolean commit() {
-                ensureOwner();
-                if (finished) return false;
+                if (!lifecycle.beginCompletion()) return false;
                 try {
                 PlacementRuntimeGuard.Snapshot guardState = transaction.guard.snapshot();
                 if (guardState.state() != PlacementRuntimeGuard.State.OPEN) {
@@ -321,7 +322,8 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                                 generatorWrapper.dependencyReach());
                     } catch (IOException | RuntimeException | Error journalFailure) {
                         try {
-                            diagnostics.publish(GenerationDiagnostic.failure("terra_populate", transaction.featureId,
+                            if (!CrossChunkDependencyScheduler.isJournalFailure(journalFailure))
+                                diagnostics.publish(GenerationDiagnostic.failure("terra_populate", transaction.featureId,
                                     transaction.structureId, new ChunkPos(anchorChunkX, anchorChunkZ),
                                     transaction.originX, transaction.originY, transaction.originZ, journalFailure));
                         } catch (RuntimeException | Error diagnosticFailure) {
@@ -364,7 +366,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                 finish();
                 return true;
                 } catch (RuntimeException | Error commitFailure) {
-                    if (!finished) {
+                    if (!lifecycle.finished()) {
                         try {
                             abort();
                         } catch (RuntimeException | Error cleanupFailure) {
@@ -377,24 +379,21 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
 
             @Override
             public void abort() {
-                ensureOwner();
-                if (finished) return;
+                if (!lifecycle.beginCompletion()) return;
                 if (root && transaction.guard.snapshot().state() != PlacementRuntimeGuard.State.COMPLETED) {
                     transaction.guard.abort();
                 }
-                if (root && transaction.journalTicket != null) transaction.journalTicket.abort();
-                finish();
+                try {
+                    if (root && transaction.journalTicket != null) transaction.journalTicket.abort();
+                } finally {
+                    finish();
+                }
             }
 
-            @Override public void close() { if (!finished) abort(); }
-
-            private void ensureOwner() {
-                if (Thread.currentThread() != transaction.owner) throw new IllegalStateException("Placement is thread-confined");
-                if (activePlacement != transaction) throw new IllegalStateException("Placement scopes must close LIFO");
-            }
+            @Override public void close() { abort(); }
 
             private void finish() {
-                finished = true;
+                lifecycle.finish();
                 activePlacement = transaction.parent;
                 if (root) transaction.guardScope.close();
             }

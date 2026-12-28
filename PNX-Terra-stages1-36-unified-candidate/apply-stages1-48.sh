@@ -214,8 +214,12 @@ for arg in "${args[@]}"; do
   # Keep the replayed CI Core aligned with registered intermediate target semantics.
   git -C "$PNX" apply --check "$ROOT/patches/53f-stable-intermediate-demand.patch"
   git -C "$PNX" apply "$ROOT/patches/53f-stable-intermediate-demand.patch"
+  install -D "$ROOT/source/org/powernukkitx/level/generator/PermanentGenerationException.java" \
+    "$PNX/src/main/java/org/powernukkitx/level/generator/PermanentGenerationException.java"
+  git -C "$PNX" apply --check "$ROOT/patches/64-core-permanent-generation-failure.patch"
+  git -C "$PNX" apply "$ROOT/patches/64-core-permanent-generation-failure.patch"
   # These tests must execute on the replayed Core, not a separate source checkout.
-  for test in BoundedGenerationDemandTest ReplayedBoundedGenerationTest; do
+  for test in BoundedGenerationDemandTest ReplayedBoundedGenerationTest PermanentGenerationFailureTest; do
     install -D "$ROOT/validation/$test.java" \
       "$PNX/src/test/java/org/powernukkitx/level/generator/$test.java"
   done
@@ -252,6 +256,7 @@ for file in \
   "crosschunk/scheduler/CrossChunkDependencyScheduler.java" \
   "crosschunk/finalize/ChunkFinalizationCoordinator.java" \
   "crosschunk/finalize/PnxCrossChunkFinalizer.java" \
+  "crosschunk/lifecycle/PlacementScopeLifecycle.java" \
   "crosschunk/lifecycle/RuntimeCloseSequence.java"; do
   install -D "$ROOT/source/org/powernukkitx/terra/$file" \
     "$ADAPTER/src/main/java/org/powernukkitx/terra/$file"
@@ -262,6 +267,7 @@ for file in \
   "crosschunk/scheduler/CrossChunkDependencyScheduler.java" \
   "crosschunk/finalize/ChunkFinalizationCoordinator.java" \
   "crosschunk/finalize/PnxCrossChunkFinalizer.java" \
+  "crosschunk/lifecycle/PlacementScopeLifecycle.java" \
   "crosschunk/lifecycle/RuntimeCloseSequence.java"; do
   cmp "$ROOT/source/org/powernukkitx/terra/$file" \
     "$ADAPTER/src/main/java/org/powernukkitx/terra/$file"
@@ -277,7 +283,7 @@ install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalCheckp
 # Stage 51 adds these disk-backed journal implementations. They are canonical
 # candidate sources and must be overlaid alongside PlacementJournal; otherwise
 # the pinned adapter compiles references to classes that are absent upstream.
-for journal_class in JournalDiskBudget.java JournalMaintenanceGate.java JournalCommittedDiskUsage.java JournalFileSystem.java JournalHeapBudget.java JournalShardGate.java JournalEventSpool.java JournalShardedIndex.java JournalEventExternalCompactor.java PlacementProjection.java PlacementDigest.java; do
+for journal_class in JournalDiskBudget.java JournalMaintenanceGate.java JournalCommittedDiskUsage.java JournalFileSystem.java JournalHeapBudget.java JournalShardGate.java JournalEventSpool.java JournalShardedIndex.java JournalTargetIndex.java JournalCapacityException.java JournalEventExternalCompactor.java PlacementProjection.java PlacementDigest.java; do
   install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/$journal_class" \
     "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/$journal_class"
 done
@@ -301,6 +307,10 @@ cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.ja
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalTargetIndex.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalTargetIndex.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalCapacityException.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalCapacityException.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalEventExternalCompactor.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalEventExternalCompactor.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java" \

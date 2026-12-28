@@ -10,6 +10,8 @@ import org.powernukkitx.terra.crosschunk.runtime.PnxLevelExecutor;
 import org.powernukkitx.level.generator.ChunkGenerationState;
 
 import java.io.IOException;
+import static org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.journalOperation;
+import static org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.journalRead;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.concurrent.CompletableFuture;
@@ -41,10 +43,16 @@ public final class PnxCrossChunkFinalizer {
         if (!chunk.getExtraData().contains(PROJECTION)) return CompletableFuture.completedFuture(null);
         String digest = chunk.getExtraData().getString(PROJECTION);
         ChunkPos target = new ChunkPos(chunk.getX(), chunk.getZ());
-        if (!runtime.journal().isAnchorCompleted(runtime.worldKey(), target))
-            return CompletableFuture.failedFuture(new IllegalStateException("Projection without durable anchor " + target));
-        if (runtime.journal().isChunkApplied(runtime.worldKey(), target, digest))
-            return CompletableFuture.completedFuture(null);
+        try {
+            runtime.scheduler().ensureHealthy();
+            if (!journalRead(runtime.journal(), () -> runtime.journal().isAnchorCompleted(runtime.worldKey(), target)))
+                return CompletableFuture.failedFuture(new IllegalStateException("Projection without durable anchor " + target));
+            if (journalRead(runtime.journal(), () -> runtime.journal().isChunkApplied(runtime.worldKey(), target, digest)))
+                return CompletableFuture.completedFuture(null);
+        } catch (RuntimeException failure) {
+            runtime.scheduler().observeFailure(failure);
+            return CompletableFuture.failedFuture(failure);
+        }
         return prepareTarget(runtime, level, chunk, target, digest)
                 .thenRun(() -> persistTargetAfterGeneration(runtime, level, chunk));
     }
@@ -59,8 +67,9 @@ public final class PnxCrossChunkFinalizer {
             }
             final String currentDigest;
             try {
-                currentDigest = runtime.journal().placementDigestFor(target);
-            } catch (IOException failure) {
+                currentDigest = journalOperation(runtime.journal(), () -> runtime.journal().placementDigestFor(target));
+            } catch (IOException | RuntimeException failure) {
+                runtime.scheduler().observeFailure(failure);
                 return CompletableFuture.failedFuture(failure);
             }
             if (!currentDigest.equals(retained.digest())) {
@@ -106,6 +115,9 @@ public final class PnxCrossChunkFinalizer {
             // Clear operation ownership only after save and durable WAL acknowledgement.
             runtime.clearPendingFinalization(target, prepared);
             LOGGER.info("[PNX-Terra] Cross-chunk target persisted chunk={}", target);
+        } catch (IOException | RuntimeException failure) {
+            runtime.reportJournalFailure(failure);
+            throw failure;
         } finally {
             runtime.endTargetPersistence(target);
         }

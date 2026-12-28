@@ -7,5 +7,6 @@ public final class ReplayedBoundedGenerationTest {
     @Test
     public void verifiedAssemblySupportsTheBoundedDemandContract() throws Exception {
         BoundedGenerationDemandTest.main(new String[0]);
+        PermanentGenerationFailureTest.main(new String[0]);
     }
 }

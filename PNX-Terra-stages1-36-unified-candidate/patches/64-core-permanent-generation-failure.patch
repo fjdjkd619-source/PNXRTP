@@ -1,0 +1,262 @@
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -7455,6 +7455,17 @@
+     }
+
+     /**
++     * Halts generation for this Level lifetime after a confirmed permanent durable-state failure.
++     * Closing/reopening the Level is the recovery boundary. Ordinary transient failures must not
++     * call this API. Existing generation futures fail; no completion state is synthesized.
++     *
++     * @param failure explicit permanent marker preserving the original durable-state cause
++     */
++    public void haltChunkGeneration(org.powernukkitx.level.generator.PermanentGenerationException failure) {
++        chunkGenerationManager.haltPermanently(failure);
++    }
++
++    /**
+      * Requests generation through a stable stage boundary. Used by Terra dependency anchors
+      * to stop after durable population without entering cross-chunk target finalization.
+      */
+--- a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
++++ b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
+@@ -39,6 +39,9 @@
+  */
+ @Slf4j
+ public final class ChunkGenerationManager {
++    private final java.util.concurrent.atomic.AtomicReference<PermanentGenerationException> permanentFailure =
++            new java.util.concurrent.atomic.AtomicReference<>();
++    private final java.util.concurrent.atomic.AtomicLong suppressedPermanentFailures = new java.util.concurrent.atomic.AtomicLong();
+     private final Level level;
+     private final Generator generator;
+     private final boolean boundedDemand;
+@@ -158,6 +161,7 @@
+      */
+     @ApiStatus.Internal
+     public void requestView(int chunkX, int chunkZ) {
++        if (permanentFailure.get() != null) { suppressedPermanentFailures.incrementAndGet(); return; }
+         final long chunkHash = Level.chunkHash(chunkX, chunkZ);
+         if (!level.isChunkViewRetained(chunkHash)) return;
+
+@@ -190,6 +194,11 @@
+
+     public CompletableFuture<IChunk> requestToState(
+             int chunkX, int chunkZ, ChunkGenerationState targetState, boolean force) {
++        PermanentGenerationException halted = permanentFailure.get();
++        if (halted != null) {
++            suppressedPermanentFailures.incrementAndGet();
++            return CompletableFuture.failedFuture(halted);
++        }
+         Preconditions.checkNotNull(targetState, "targetState");
+         if (targetState != ChunkGenerationState.COMPLETE && !tasksByState.containsKey(targetState)) {
+             throw new IllegalArgumentException("Generation target is not a registered stable state: " + targetState);
+@@ -207,6 +216,12 @@
+                     return current;
+                 });
+         final CompletableFuture<IChunk> targetFuture = demand.futureFor(targetState);
++        halted = permanentFailure.get();
++        if (halted != null) {
++            suppressedPermanentFailures.incrementAndGet();
++            failDemand(demand, halted);
++            return targetFuture;
++        }
+
+         // Partial requests have a bounded frontier of their own even without a player view.
+         // Force is reserved for completion of a whole chunk; it must not promote a partial target.
+@@ -245,6 +260,8 @@
+      * dependency reevaluation begin on the Level owner thread instead of being lost.
+      */
+     private void driveDemand(GenerationDemand demand) {
++        PermanentGenerationException halted = permanentFailure.get();
++        if (halted != null) { failDemand(demand, halted); return; }
+         if (isGenerationWorker()) {
+             if (!demand.driveScheduled.compareAndSet(false, true)) return;
+             try {
+@@ -294,6 +311,7 @@
+      * is loaded and driven to the state the stage needs.
+      */
+     private void driveDependencies(Chunk chunk) {
++        if (permanentFailure.get() != null) return;
+         final ChunkGenerationState stable = chunk.getGenerationState();
+         if (stable.isActive() || independentStage(stable)) return;
+         final int state = stable.getNativeId();
+@@ -481,6 +499,7 @@
+
+         generationQueueLock.lock();
+         try {
++            if (permanentFailure.get() != null) return false;
+             Long2ObjectOpenHashMap<GenerationRequest> byChunk = requestsByState.get(state);
+             return byChunk != null && byChunk.containsKey(chunkHash);
+         } finally {
+@@ -594,6 +613,8 @@
+      * @return the requested value
+      */
+     public IChunk generateTerrainSynchronously(IChunk inputChunk) {
++        PermanentGenerationException halted = permanentFailure.get();
++        if (halted != null) { suppressedPermanentFailures.incrementAndGet(); throw halted; }
+         if (!(inputChunk instanceof Chunk chunk)) {
+             throw new IllegalArgumentException("Chunk generation manager requires Chunk, got " + inputChunk.getClass().getName());
+         }
+@@ -626,6 +647,8 @@
+         try {
+             resultState = executeTask(chunk, task);
+         } catch (Throwable throwable) {
++            PermanentGenerationException permanent = PermanentGenerationException.find(throwable);
++            if (permanent != null) haltPermanently(permanent);
+             if (chunk.compareAndSetGenerationState(task.activeState(), task.failureState())) {
+                 enqueueStableState(chunk);
+             }
+@@ -750,6 +773,7 @@
+     }
+
+     private void enqueueLocked(GenerationRequest request) {
++        if (permanentFailure.get() != null) return;
+         if (requestsByState.get(request.state).get(request.chunkHash) != request || request.queued) return;
+
+         request.queued = true;
+@@ -767,11 +791,12 @@
+
+     /** The caller has already verified that the chunk is current and its state has a task. */
+     private void enqueueStableStateChecked(Chunk chunk, ChunkGenerationState state) {
+-        if (!needsProgress(chunk, state)) return;
++        if (permanentFailure.get() != null || !needsProgress(chunk, state)) return;
+         final long chunkHash = chunk.getIndex();
+
+         generationQueueLock.lock();
+         try {
++            if (permanentFailure.get() != null) return;
+             Long2ObjectOpenHashMap<GenerationRequest> byChunk = requestsByState.get(state);
+             GenerationRequest request = byChunk.get(chunkHash);
+             if (request == null) {
+@@ -844,6 +869,7 @@
+     }
+
+     private void reevaluateAround(int chunkX, int chunkZ) {
++        if (permanentFailure.get() != null) return;
+         dirtyCenters.add(new SpatialKey(Level.chunkHash(chunkX, chunkZ)));
+         schedule();
+     }
+@@ -943,7 +969,7 @@
+     // Server.forceShutdown waits for compute quiescence before closing levels.
+     // Let admitted tasks drain, but do not keep refilling the pool from the backlog.
+     private void schedule() {
+-        if (level.isClosing() || !level.getServer().isRunning()) return;
++        if (level.isClosing() || !level.getServer().isRunning() || permanentFailure.get() != null) return;
+         schedulerRequested.set(true);
+
+         if (!schedulerRunning.compareAndSet(false, true)) return;
+@@ -960,7 +986,7 @@
+     private void runScheduler() {
+         try {
+             do {
+-                if (level.isClosing() || !level.getServer().isRunning()) return;
++                if (level.isClosing() || !level.getServer().isRunning() || permanentFailure.get() != null) return;
+                 schedulerRequested.set(false);
+                 refill();
+             } while (schedulerRequested.get() && !level.isClosing());
+@@ -973,7 +999,7 @@
+     }
+
+     private void refill() {
+-        if (level.isClosing()) return;
++        if (level.isClosing() || permanentFailure.get() != null) return;
+
+         processReevaluations();
+
+@@ -1115,7 +1141,7 @@
+         final GenerationRequest request = candidate.request();
+         final Chunk chunk = candidate.chunk();
+         final ChunkGenerationTask task = candidate.task();
+-        if (level.isClosing()) return false;
++        if (level.isClosing() || permanentFailure.get() != null) return false;
+         if (!isCurrentChunk(chunk) || !needsProgress(chunk, task.stableState())) return false;
+         if (!chunk.compareAndSetGenerationState(task.stableState(), task.activeState())) return false;
+
+@@ -1144,6 +1170,11 @@
+             return;
+         }
+
++        PermanentGenerationException halted = permanentFailure.get();
++        if (halted != null) {
++            finishTaskExecution(request, chunk, task, null, halted, false);
++            return;
++        }
+         final CompletableFuture<ChunkGenerationState> execution;
+         try {
+             execution = executeTaskAsync(chunk, task);
+@@ -1166,7 +1197,10 @@
+
+     private void finishTaskExecution(GenerationRequest request, Chunk chunk, ChunkGenerationTask task,
+                                      ChunkGenerationState resultState, Throwable failure, boolean suspended) {
++        if (failure == null) failure = permanentFailure.get();
+         if (failure != null) {
++            PermanentGenerationException permanent = PermanentGenerationException.find(failure);
++            if (permanent != null) haltPermanently(permanent);
+             if (!isSameChunkIdentity(chunk)) {
+                 finishTask(request, suspended);
+                 return;
+@@ -1181,9 +1215,11 @@
+                         task.name(), task.activeState(), chunk.getGenerationState());
+             }
+
+-            log.error("Chunk generation task '{}' failed for chunk ({}, {}) in level '{}'; rolled back {} -> {}",
+-                    task.name(), request.chunkX, request.chunkZ, level.getFolderName(), task.activeState(),
+-                    task.failureState(), failure);
++            if (permanentFailure.get() == null) {
++                log.error("Chunk generation task '{}' failed for chunk ({}, {}) in level '{}'; rolled back {} -> {}",
++                        task.name(), request.chunkX, request.chunkZ, level.getFolderName(), task.activeState(),
++                        task.failureState(), failure);
++            }
+             failDemand(request.chunkHash, failure);
+             finishTask(request, suspended);
+             return;
+@@ -1287,6 +1323,8 @@
+     }
+
+     private void completeChunk(GenerationRequest request, Chunk chunk) {
++        PermanentGenerationException halted = permanentFailure.get();
++        if (halted != null) { failDemand(request.chunkHash, halted); return; }
+         if (!isSameChunkIdentity(chunk)) {
+             schedule();
+             return;
+@@ -1339,7 +1377,40 @@
+         schedule();
+     }
+
++    /** First permanent cause for this Level manager, or null while generation remains available. */
++    public PermanentGenerationException getPermanentFailure() { return permanentFailure.get(); }
++
++    /** Count of repeated failed tasks and rejected demands; repeats do not emit stack traces. */
++    public long getSuppressedPermanentFailureCount() { return suppressedPermanentFailures.get(); }
++
++    /**
++     * Stops this Level's generation after an explicitly permanent durable-state failure.
++     * Existing worker ownership drains normally; no chunk is declared complete by this method.
++     * @param failure explicit permanent marker, not a transient I/O/admission failure
++     */
++    public void haltPermanently(PermanentGenerationException failure) {
++        java.util.Objects.requireNonNull(failure, "failure");
++        if (!permanentFailure.compareAndSet(null, failure)) {
++            suppressedPermanentFailures.incrementAndGet();
++            return;
++        }
++        generationQueueLock.lock();
++        try {
++            pending.clear();
++            pendingCount.set(0);
++            requestsByState.values().forEach(Map::clear);
++            dirtyCenters.clear();
++            schedulerRequested.set(false);
++        } finally { generationQueueLock.unlock(); }
++        // No callbacks under the queue lock. A racing request rechecks the latch after registration.
++        for (GenerationDemand demand : List.copyOf(demands.values())) failDemand(demand, failure);
++        log.error("Permanent chunk generation failure in level '{}'; generation halted until Level reopen/recovery; "
++                + "repeated failures are counted without further stack traces", level.getFolderName(), failure);
++    }
++
+     private void completeReachedWaiters(GenerationDemand demand, Chunk chunk) {
++        PermanentGenerationException halted = permanentFailure.get();
++        if (halted != null) { failDemand(demand, halted); return; }
+         final int state = chunk.getGenerationState().getNativeId();
+         if (state >= terrainReadyState.getNativeId()) demand.terrainFuture.complete(chunk);
+         if (state >= ChunkGenerationState.COMPLETE.getNativeId()) demand.completionFuture.complete(chunk);

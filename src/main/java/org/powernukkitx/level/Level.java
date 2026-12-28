@@ -7464,6 +7464,17 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     }
 
     /**
+     * Halts generation for this Level lifetime after a confirmed permanent durable-state failure.
+     * Closing/reopening the Level is the recovery boundary. Ordinary transient failures must not
+     * call this API. Existing generation futures fail; no completion state is synthesized.
+     *
+     * @param failure explicit permanent marker preserving the original durable-state cause
+     */
+    public void haltChunkGeneration(org.powernukkitx.level.generator.PermanentGenerationException failure) {
+        chunkGenerationManager.haltPermanently(failure);
+    }
+
+    /**
      * Requests generation through a registered stable pipeline state.
      *
      * <p>Used by cross-chunk generators to prepare a dependency without forcing it
