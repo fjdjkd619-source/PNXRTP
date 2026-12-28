@@ -68,6 +68,7 @@ find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' \
   | grep -v '/delegate/PNXChunkDelegate.java$' \
   | grep -v '/delegate/PNXBlockEntityDelegate.java$' \
   | grep -v '/finalize/PnxChunkHandle.java$' \
+  | grep -v '/finalize/PnxDurableProjectionReadback.java$' \
   | grep -v '/finalize/PnxCrossChunkFinalizer.java$' \
   | grep -v '/journal/pnx/' \
   | grep -v '/state/SpongeSnbtParser.java$' \

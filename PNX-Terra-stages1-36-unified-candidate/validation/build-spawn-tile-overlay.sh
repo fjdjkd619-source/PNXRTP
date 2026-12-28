@@ -30,6 +30,7 @@ javac --release 21 -g -parameters -Xlint:all,-removal,-processing -Werror \
     -cp "$CP:$LOMBOK_JAR" -processorpath "$LOMBOK_JAR" -d "$CLASSES" \
     "$S/delegate/PNXServerWorld.java" \
     "$S/crosschunk/finalize/PnxChunkHandle.java" \
+    "$S/crosschunk/finalize/PnxDurableProjectionReadback.java" \
     "$S/crosschunk/bounds/OrigenBoundsCatalog.java" > "$OUT/compile.txt" 2>&1
 javac --release 21 -g -parameters -Xlint:all -Werror -proc:none -cp "$CP" \
     -d "$CLASSES" "$ROOT/validation/BoundsCatalogSnapshot.java"
@@ -47,18 +48,21 @@ import hashlib, json, pathlib, subprocess, sys, zipfile
 adapter, core, classes, out, root = map(pathlib.Path, sys.argv[1:])
 digest = lambda b: hashlib.sha256(b).hexdigest()
 world = "org/powernukkitx/terra/delegate/PNXServerWorld"
-entries = sorted(str(p.relative_to(classes)) for p in classes.rglob("*.class")
-                 if str(p.relative_to(classes)).startswith(world))
-entries += [
-    "org/powernukkitx/terra/crosschunk/finalize/PnxChunkHandle.class",
-    "org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.class",
-]
+world_entries = sorted(str(p.relative_to(classes)) for p in classes.rglob("*.class")
+                       if str(p.relative_to(classes)).startswith(world))
+helper_prefix = "org/powernukkitx/terra/crosschunk/finalize/PnxDurableProjectionReadback"
+helper_entries = sorted(str(p.relative_to(classes)) for p in classes.rglob("*.class")
+                        if str(p.relative_to(classes)).startswith(helper_prefix))
+handle = "org/powernukkitx/terra/crosschunk/finalize/PnxChunkHandle.class"
+diagnostic_entries = [handle, *helper_entries]
+entries = [*world_entries, *diagnostic_entries, "org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.class"]
 with zipfile.ZipFile(adapter) as baseline:
     original_world = sorted(n for n in baseline.namelist()
                             if n.startswith(world) and n.endswith(".class"))
-    if entries[:-2] != original_world:
-        raise SystemExit(f"STOP unexpected world-adapter nest delta: {entries[:-2]} vs {original_world}")
-    changes = {n: {"before": digest(baseline.read(n)), "after": digest((classes/n).read_bytes())}
+    if world_entries != original_world:
+        raise SystemExit(f"STOP unexpected world-adapter nest delta: {world_entries} vs {original_world}")
+    changes = {n: {"before": (None if n in helper_entries and n not in baseline.namelist() else digest(baseline.read(n))),
+                   "after": digest((classes/n).read_bytes())}
                for n in entries}
 before, after = [dict(line.split("\t", 1) for line in (out/name).read_text().splitlines())
                  for name in ("catalog-before.tsv", "catalog-after.tsv")]
@@ -74,7 +78,7 @@ def archive(path, names):
 candidate = out/"spawn-tile-staging-candidate.BENCH-ONLY.zip"
 diagnostic = out/"tile-conflict-diagnostic-CIv3.BENCH-ONLY.zip"
 archive(candidate, entries)
-archive(diagnostic, [entries[-2]])
+archive(diagnostic, diagnostic_entries)
 manifest = {
     "kind": "BENCH-ONLY generation candidate, not a deployment or native acceptance",
     "baseCiRun": 52201134071,
@@ -87,7 +91,7 @@ manifest = {
     "scopeLifecycleAndJournalClassesReplaced": False,
     "heapGuardClassesReplaced": False, "coreEntriesReplaced": False,
     "overlaySha256": digest(candidate.read_bytes()), "diagnosticSha256": digest(diagnostic.read_bytes()),
-    "diagnosticReplacesOnly": entries[-2], "nativeWorldVerified": False,
+    "diagnosticReplacesOnly": handle, "diagnosticAdditionalSupportClasses": helper_entries, "nativeWorldVerified": False,
 }
 (out/"provenance.json").write_text(json.dumps(manifest, indent=2)+"\n")
 print(json.dumps(manifest, indent=2))

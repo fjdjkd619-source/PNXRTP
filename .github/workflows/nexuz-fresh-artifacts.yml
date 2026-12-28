@@ -248,6 +248,22 @@ jobs:
               -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$WORK/classes:$CP" "$test"
           done
 
+      - name: Verify native gravel physics and durable prephysics readback
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          export JAVA_HOME="$JAVA_HOME_25_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          CORE="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar"
+          ADAPTER="$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
+          WORK="$(mktemp -d "$RUNNER_TEMP/gravel-proof.XXXXXXXX")"
+          python3 "$CANDIDATE/validation/run-native-gravel-physics.py" "$CORE" "$JAVA_HOME" "$WORK/native"
+          mkdir "$WORK/witness"
+          javac --release 21 -proc:none -cp "$CORE:$ADAPTER" -d "$WORK/witness" "$CANDIDATE/validation/NativeProjectionReadbackWitness.java"
+          java -Xmx1g -XX:ActiveProcessorCount=2 -cp "$WORK/witness:$CORE:$ADAPTER" org.powernukkitx.terra.crosschunk.finalize.NativeProjectionReadbackWitness "$WORK/native"
+
       - name: Re-run native geometry on the exact composed art pack
         if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
         shell: bash

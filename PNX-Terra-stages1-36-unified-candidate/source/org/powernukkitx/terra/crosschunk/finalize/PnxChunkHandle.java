@@ -28,11 +28,20 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
     private PnxEntitySpawnIntentApplier.Batch pendingEntitySpawnBatch = new PnxEntitySpawnIntentApplier.Batch(List.of(), List.of());
 
     private final java.util.BitSet projectedBaseCells = new java.util.BitSet();
+    private PnxDurableProjectionReadback.Proof diagnosticDurableProjection;
     private int index(int x, int y, int z) {
         return Math.addExact(Math.multiplyExact(Math.subtractExact(y,chunk.getDimensionData().getMinHeight()),256),((x & 15) << 4) | (z & 15));
     }
     @Override public void rememberProjectedBaseWrites(List<org.powernukkitx.terra.crosschunk.journal.PlacementRecord> records) {
         projectedBaseCells.clear();
+        diagnosticDurableProjection = null;
+        if (Boolean.getBoolean("pnxterra.testOnly.verifyDurableProjection")) {
+            if (!Boolean.getBoolean("pnxterra.journal.heap.testOnlyAllowHeapOnly"))
+                throw new IllegalStateException("Durable projection diagnostic requires explicit isolated test admission");
+            diagnosticDurableProjection = PnxDurableProjectionReadback.capture(position(),
+                    chunk.getDimensionData().getMinHeight(),chunk.getDimensionData().getMaxHeight(),
+                    PlacementProjection.resolve(records,position()));
+        }
         for (var record : records) for (var w : record.writes()) {
             if (w.layer()!=0 || (w.x()>>4)!=chunk.getX() || (w.z()>>4)!=chunk.getZ()) continue;
             if (w.y()<chunk.getDimensionData().getMinHeight() || w.y()>chunk.getDimensionData().getMaxHeight())
@@ -236,6 +245,13 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
             // Bypass LevelDBProvider.saveChunk(): it deliberately uses sync(false) for autosaves.
             // The WAL acknowledgement must never precede a synchronous LevelDB write.
             provider.getStorage().writeChunkDurable(chunk);
+            if(diagnosticDurableProjection != null){
+                var reads=new org.iq80.leveldb.ReadOptions().verifyChecksums(true);
+                PnxDurableProjectionReadback.verify(diagnosticDurableProjection,y -> provider.getStorage().getDb().get(
+                        org.powernukkitx.level.util.LevelDBKeyUtil.CHUNK_SECTION_PREFIX.getKey(chunk.getX(),chunk.getZ(),y,chunk.getDimensionData()),reads));
+                java.util.logging.Logger.getLogger(PnxChunkHandle.class.getName()).info(
+                        "DURABLE_PREPHYSICS_PROJECTION_PASS "+position()+" cells="+diagnosticDurableProjection.cells()+" sha256="+diagnosticDurableProjection.sha256());
+            }
         } catch (IOException failure) {
             chunk.setChanged(true);
             throw failure;
