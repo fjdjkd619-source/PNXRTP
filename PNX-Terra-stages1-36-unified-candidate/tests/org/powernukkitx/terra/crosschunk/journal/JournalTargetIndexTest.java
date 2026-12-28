@@ -15,6 +15,7 @@ public final class JournalTargetIndexTest {
         streamsMoreThanOldWorldCeilingWithBoundedPages();
         rejectsCorruptAndFullTargets();
         liveBatchQuotaRejectsBeforeWal();
+        spoolByteQuotaRejectsEveryEventBeforeWal();
         System.out.println("JournalTargetIndexTest: PASS");
     }
 
@@ -83,7 +84,7 @@ public final class JournalTargetIndexTest {
             expectIOException(() -> index.count(target));
             store.put("target-directory", key(target), directory(250_000, 0));
             store.put("target-pages", key(target) + "/0", page(0, 250_000));
-            expectIOException(() -> index.plan(id(0, 999_999), Set.of(target)));
+            expectCapacity(() -> index.plan(id(0, 999_999), Set.of(target)));
             require(index.plan(id(0, 1), Set.of(target)).isEmpty(),
                     "full-target duplicate must remain idempotent");
         }
@@ -108,13 +109,46 @@ public final class JournalTargetIndexTest {
                 store.put("target-directory", key(target), directory(8_000, prefix));
             }
             long before = Files.size(wal);
-            expectIOException(() -> journal.appendPlacement(record));
+            expectCapacity(() -> journal.appendPlacement(record));
             require(Files.size(wal) == before, "live mutation quota failed after durable WAL append");
             require(journal.lastSequence() == 0L, "rejection advanced sequence");
+            require(!journal.requiresMaintenance(), "pre-WAL rejection poisoned journal");
         }
         // Fake derived fixture is discarded, not adopted as authoritative history.
         try (PlacementJournal restored = new PlacementJournal(wal)) {
             require(restored.appendPlacement(record) == 1L, "recovery trusted old derived files");
+        }
+    }
+
+    private static void spoolByteQuotaRejectsEveryEventBeforeWal() throws Exception {
+        JournalCommittedDiskUsage.resetForTest();
+        Path wal = Files.createTempDirectory("target-spool-bytes").resolve("world.wal");
+        ChunkPos target = new ChunkPos(0, 0);
+        PlacementRecord record = new PlacementRecord(new PlacementKey("world", 1L, target,
+                "spool", "quota", 0, 70, 0, 0, 0),
+                List.of(new BlockWrite(0, 70, 0, 0, new byte[]{1})));
+        try (PlacementJournal journal = new PlacementJournal(wal)) {
+            Field historyField = PlacementJournal.class.getDeclaredField("history");
+            historyField.setAccessible(true);
+            JournalEventSpool spool = (JournalEventSpool) historyField.get(journal);
+            Field bytes = JournalEventSpool.class.getDeclaredField("bytesWritten");
+            bytes.setAccessible(true);
+            Field maximum = JournalEventSpool.class.getDeclaredField("MAX_SPOOL_BYTES");
+            maximum.setAccessible(true);
+            bytes.setLong(spool, maximum.getLong(null));
+            String digest = PlacementDigest.compute(List.of(), target);
+            for (IoAction action : List.<IoAction>of(
+                    () -> journal.appendPlacement(record),
+                    () -> journal.appendAnchorStarted("world", target),
+                    () -> journal.appendAnchorCompleted("world", target),
+                    () -> journal.appendChunkApplied("world", target, digest))) {
+                expectCapacity(action);
+                require(Files.size(wal) == 0L, "spool byte quota checked after WAL append");
+                require(journal.lastSequence() == 0L, "spool rejection advanced sequence");
+                require(!journal.requiresMaintenance(), "pre-WAL spool rejection poisoned journal");
+            }
+            bytes.setLong(spool, 0L);
+            require(journal.appendPlacement(record) == 1L, "rejected WAL frame became visible");
         }
     }
 
@@ -155,6 +189,15 @@ public final class JournalTargetIndexTest {
             throw new AssertionError("expected IOException");
         } catch (IOException expected) {
             // Fail closed; no approximate membership or eviction.
+        }
+    }
+
+    private static void expectCapacity(IoAction action) throws Exception {
+        try {
+            action.run();
+            throw new AssertionError("expected fixed-quota exception");
+        } catch (JournalCapacityException expected) {
+            // Precisely distinguish a hard quota from transient IO/heap/free space.
         }
     }
 
