@@ -717,3 +717,8 @@ Reconstructed exact art Study02 from latest art branch; 1591 files, 391/391 boun
 ## 2026-12-28 — full clean CI + four missing feature routes
 
 Full CI 52352322816 passed; artifact 18074048620 hash verified, normal diff 5/5 on fresh CI Core. Recovered 4/4 missing biome feature links (native 165→169), exact 22 addon pins; only five YAML files changed. 391 bounds, 659 state registry, 80/80 geometry, 84 Python tests PASS. New exact routed-art smoke gate. See recovery-r16/art/FEATURE_ROUTES_RU.md. New clean CI and real Terra persistence pending. Nexuz and client untouched.
+
+
+## 2026-12-28 — P0 reverse property collision
+
+Exact routed Terra runtime failed at 92s, child graceful 0: wildflowers growth=3 ambiguous reverse property. Fixed generic crop alias exclusion, old native repro fails / source-compiled diagnostic new PASS 60 roundtrips, 8 wheat ages, 9 negative, 659 inventory states, alias/delegate contracts. New smoke and full CI pending. No changed bounds or storage safeguards.

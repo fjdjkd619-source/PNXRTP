@@ -264,7 +264,12 @@ public record PNXBlockStateDelegate(org.powernukkitx.block.BlockState innerBlock
                 }
             }
         }
-        if (terraId.startsWith("minecraft:") && !terraId.equals("minecraft:pink_petals") && !names.contains("age")
+        // Bedrock reuses the 0..7 growth storage for flower/leaf piles, but their
+        // Java/Terra semantic property is a 1..4 amount, not crop age. Registering
+        // both made reverse serialization ambiguous for every valid amount.
+        if (terraId.startsWith("minecraft:")
+                && !Set.of("minecraft:pink_petals", "minecraft:wildflowers", "minecraft:leaf_litter").contains(terraId)
+                && !names.contains("age")
                 && allowed.getOrDefault("growth", Set.of()).equals(Set.of("0", "1", "2", "3", "4", "5", "6", "7"))) {
             for (int age = 0; age <= 7; age++) {
                 String value = Integer.toString(age);

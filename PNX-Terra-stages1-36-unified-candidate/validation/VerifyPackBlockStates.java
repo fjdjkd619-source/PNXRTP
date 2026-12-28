@@ -19,9 +19,48 @@ public final class VerifyPackBlockStates {
         catch (IllegalArgumentException expected) { return; }
         throw new AssertionError("Invalid property accepted: " + state);
     }
+    /** Native growth schema is eight-valued, but flower/leaf placement amount is only 1..4. */
+    private static void verifyFlowerGrowth(PNXWorldHandle world) {
+        int count = 0;
+        for (String kind : List.of("wildflowers", "leaf_litter", "pink_petals")) {
+            String id = "minecraft:" + kind;
+            String key = kind.equals("leaf_litter") ? "segment_amount" : "flower_amount";
+            for (String facing : List.of("north", "east", "south", "west")) {
+                for (int amount = 1; amount <= 4; amount++) {
+                    String in = id + "[facing=" + facing + "," + key + "=" + amount + "]";
+                    var state = world.createBlockState(in);
+                    String reverse = state.getAsString(true);
+                    require(reverse.contains(key + "=" + amount) && reverse.contains("facing=" + facing)
+                                    && !reverse.contains("age="), "incorrect flower reverse alias: " + reverse);
+                    require(raw(state).equals(raw(world.createBlockState(reverse))), "flower round trip: " + in);
+                    require(raw(state).equals(raw(world.createBlockState(id + "[minecraft:cardinal_direction="
+                            + facing + ",growth=" + (amount - 1) + "]"))), "wrong native growth: " + in);
+                    count++;
+                }
+            }
+            // Preserve uncommon native states with no defined Java amount rather than guessing.
+            for (int growth = 4; growth <= 7; growth++) {
+                var state = world.createBlockState(id + "[growth=" + growth + "]");
+                String reverse = state.getAsString(true);
+                require(reverse.contains("growth=" + growth)
+                        && raw(state).equals(raw(world.createBlockState(reverse))), "wrong native growth: " + reverse);
+                count++;
+            }
+            for (String invalid : List.of(key + "=0", key + "=5", "age=3")) {
+                rejects(world, id + "[" + invalid + "]");
+            }
+        }
+        for (int age = 0; age < 8; age++) {
+            var state = world.createBlockState("minecraft:wheat[age=" + age + "]");
+            require(state.getAsString(true).contains("age=" + age), "crop age alias regression");
+        }
+        System.out.printf("FLOWER_GROWTH_PASS state_roundtrips=%d crop=8 rejected=9%n", count);
+    }
+
     public static void main(String[] args) throws Exception {
         Registries.BLOCK.init();
         var world = new PNXWorldHandle();
+        verifyFlowerGrowth(world);
         int count = 0, rejected = 0;
         for (String id : Files.readAllLines(Path.of(args[0]))) {
             try { world.createBlockState(id); count++; }
