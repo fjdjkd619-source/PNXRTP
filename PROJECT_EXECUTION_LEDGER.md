@@ -764,3 +764,8 @@ Remote prior build b6249bb2/CI 52388411754 PASS (parity restored for durable pre
 ## 2026-12-28 — Study06 exact integrated development checkpoint
 
 30 authored architecture models, exact source tree 3e6d70e2f8034db5385a1be30dfe430301750e220b0523f4c7e6a4c4a634b08b (1591 files, 147 delta to benchmark), 240/240 guarded real Terra geometry trials, 221 flat proxy goals, 169 routes, 391 bounds, 658 native reverse states. Previous 25 authored models and 53 biome profiles preserved. Historic forge functional workstations retained. Separate natural draft: medium/giant six natural native sites each; 11/12 clear, one giant overlaps native terrain 20,674 cells. All-rotation detached altitude plan proposes y161→219 with eight intervening clear air cells, 11/12 unchanged, no production activation. See STUDY06_RU.md and NATURAL_DRAFT.md. Prior remote Study05 CI 52390974681 in progress; new full CI pending. Fresh Study04 full-reach runtime strict deadline already missed; late bounded observation in progress. No Nexuz/client.
+
+
+## Study04 fresh full reach, prephysics and closed storage
+
+Strict 420s FAIL 0/5; late 5/5 ~1485s. 5 synchronous raw prephysics exact hashes, 6567/6567; independently closed physical LevelDB exact 6567/6567 and 5 ACK. 325547 CRC-valid frames, 1365 anchors, child0, runner1 solely late acceptance. Verified private stopped fixture PNXRTP-study04-fresh-stopped-wal-leveldb-fixture.zip (SHA a415f3ee…), restorable with exact content/Core; cold copy running. See validation/evidence/routed-art-runtime/study04-fresh-prephysics.md. No Nexuz, no client, do not claim throughput. Study05 clean CI 52390974681 PASS; Study06 52392223159 pending.
