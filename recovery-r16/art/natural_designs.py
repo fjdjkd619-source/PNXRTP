@@ -20,6 +20,23 @@ def leaf_cluster(v,cx,cy,cz,rx,ry,rz,theme=0):
                 if h(x,y,z)<.08:m=LEAF2
                 v.set(x,y,z,m)
 
+def elder_crown_lobe(v,cx,cy,cz,rx,ry,rz,theme=0):
+    """Layered ragged oak foliage: broad crown, hanging skirts and irregular edges."""
+    for y in range(cy-ry-2,cy+ry+2):
+        for z in range(cz-rz-2,cz+rz+2):
+            for x in range(cx-rx-2,cx+rx+2):
+                if v.at(x,y,z)>1:continue
+                q=((x-cx)/rx)**2+((y-cy)/ry)**2+((z-cz)/rz)**2
+                # Several scales avoid the spherical/checkered silhouette of an ellipsoid.
+                r=.19*math.sin(x*.31+z*.48)+.12*math.cos(z*.65-y*.37)+.08*math.sin(y*.92+x*.67)
+                taper=.08 if y>cy+ry*.55 else 0
+                if q>1+r-taper:continue
+                if q>.72 and h(x,y,z)<.11:continue
+                m='oak_leaves' if theme==0 else LEAF if theme==1 else LEAF2
+                if h(x,y,z)<.06:m=LEAF2
+                v.set(x,y,z,m)
+
+
 def thick_branch(v,points,m='oak_log'):
     for a,b,r in points:
         steps=max(abs(b[k]-a[k]) for k in range(3));steps=max(1,steps)
@@ -48,7 +65,8 @@ def elder_tree():
         thick_branch(v,[((0,5,0),(round(dx*.4),2,round(dz*.4)),3),((round(dx*.4),2,round(dz*.4)),(round(dx*.75),0,round(dz*.75)),2),((round(dx*.75),0,round(dz*.75)),(dx,-2,dz),1)])
         for k in range(3):
             x,z=round(dx*(.6+k*.15)),round(dz*(.6+k*.15))
-            v.set(x,-2,z,'rooted_dirt')
+            if any(v.at(x+dx,-2+dy,z+dz)>1 for dx,dy,dz in ((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1))):
+                v.set(x,-2,z,'rooted_dirt')
     # Nine crooked branches deliberately differ in height, length and curvature.
     tips=[(27,43,9),(-26,38,10),(7,49,28),(-10,52,-24),(24,55,-16),(-23,58,-14),(13,63,18),(-17,66,2),(4,70,-3)]
     for i,(x,y,z) in enumerate(tips):
@@ -57,9 +75,16 @@ def elder_tree():
         # Forks hold leaves even at canopy edge; no disconnected spheres.
         fork=(x+round(4*math.sin(i*1.7)),y-1,z+round(5*math.cos(i*1.4)))
         thick_branch(v,[((x,y,z),fork,1)])
-        leaf_cluster(v,x,y+1,z,8+i%3,6+i%3,8+(i+1)%3,i%3)
-        leaf_cluster(v,*fork,6,5,7,(i+1)%3)
-    leaf_cluster(v,2,64,0,13,9,12,0)
+        elder_crown_lobe(v,x,y+1,z,10+i%3,4+i%3,9+(i+1)%3,i%3)
+        elder_crown_lobe(v,*fork,7,5,8,(i+1)%3)
+        # A lateral, lower fork overlaps the primary lobe and breaks the ball-on-a-stick look.
+        side=(round(x*.8+5*math.sin(i*1.1)),y-4,round(z*.78-5*math.cos(i*1.2)))
+        thick_branch(v,[(elbow,side,1)])
+        elder_crown_lobe(v,*side,8+i%2,4,8,(i+1)%3)
+    # Broad central umbrella with overlapping lower lobes and supporting forks.
+    for i,(cx,cy,cz) in enumerate(((2,66,0),(-8,65,6),(10,63,-7),(-10,59,-7),(8,58,8))):
+        thick_branch(v,[((0,48,0),(cx,cy-2,cz),2 if i==0 else 1)])
+        elder_crown_lobe(v,cx,cy,cz,14 if i==0 else 10,7 if i==0 else 5,13 if i==0 else 10,i%3)
     # A few natural drooping clusters, supported by boughs above.
     for x,y,z in tips[:5]:
         for dx,dz in ((3,2),(-2,3),(-4,-2)):
