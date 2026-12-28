@@ -1,0 +1,17 @@
+PinnedPackReachTest: PASS general=1089, legacy=81 / 5-target union=117, exact=121 / 5-target union=165
+Stage15AdapterGuardContractTest: PASS
+SeasonalClimateModelTest: PASS
+BlockEntityProjectionOwnershipTest: PASS
+Exception in thread "main" java.io.IOException: Missing cgroup v2 memory accounting
+	at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.v2AvailableBytes(JournalHeapBudget.java:207)
+	at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.cgroupAvailableBytes(JournalHeapBudget.java:168)
+	at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.availableBeforeReservations(JournalHeapBudget.java:119)
+	at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.tryReserveUnsafe(JournalHeapBudget.java:65)
+	at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.reserve(JournalHeapBudget.java:35)
+	at org.powernukkitx.terra.crosschunk.journal.JournalMaintenanceGate$Lease.reserveForRecovery(JournalMaintenanceGate.java:119)
+	at org.powernukkitx.terra.crosschunk.journal.PlacementJournal.<init>(PlacementJournal.java:133)
+	at org.powernukkitx.terra.crosschunk.journal.PlacementJournal.<init>(PlacementJournal.java:79)
+	at org.powernukkitx.terra.crosschunk.journal.PlacementJournal.<init>(PlacementJournal.java:75)
+	at org.powernukkitx.terra.crosschunk.journal.PlacementJournal.<init>(PlacementJournal.java:70)
+	at org.powernukkitx.terra.crosschunk.Stage16JournalTest.main(Stage16JournalTest.java:14)
+EXIT_CODE=1
