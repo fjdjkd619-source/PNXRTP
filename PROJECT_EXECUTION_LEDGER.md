@@ -737,3 +737,8 @@ Tmpfs 4.9GB protected quota maximum=0; repeat flower smoke induced substantial l
 ## 2026-12-28 — crop age semantic mappings
 
 9/17 native age values incorrect/missing on previous binary; implemented exact Core mapping table conversion for five species; 17/17 and 5 rejects, previous 659/659 raw reverse states PASS on source-compiled 8169d027… . New CI and actual placement after patch still pending.
+
+
+## 2026-12-28 final partial WAL + clean CI
+
+Latest full clean CI 52360947934 success, artifact 18078970109 ZIP/member checks verified. Prior disk-fixed runtime strict 420 + 600 late, runner1/child0, 0/5 applied; 1047 complete anchors / 231799 CRC frames / 0 unfinished, no structure or disk denial; no storage target proof. Natural draft 12 actual native terrain witness sites with zero foliage/sky island overlap. Next profile exact latest CI and continue art. See evidence files; no Nexuz/client.

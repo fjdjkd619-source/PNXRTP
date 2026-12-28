@@ -16,12 +16,12 @@ import java.util.zip.GZIPInputStream;
 /** Natural distributor + real native locator + terrain-only intersection diagnostic; not decorated world placement. */
 public final class NaturalPlacementWitness {
     record Spec(String root,String feature,String stage,int width,int padding,int salt){}
-    record Cell(int x,int y,int z){}
+    record Cell(int x,int y,int z,String material){}
     record Point(int x,int z){}
     static List<Cell> cells(Path p)throws IOException {
         List<Cell> result=new ArrayList<>();
         try(var r=new BufferedReader(new InputStreamReader(new GZIPInputStream(Files.newInputStream(p))))){
-            for(String l;(l=r.readLine())!=null;){String[] t=l.split("\t");result.add(new Cell(Integer.parseInt(t[0]),Integer.parseInt(t[1]),Integer.parseInt(t[2])));}
+            for(String l;(l=r.readLine())!=null;){String[] t=l.split("\t");result.add(new Cell(Integer.parseInt(t[0]),Integer.parseInt(t[1]),Integer.parseInt(t[2]),t[3]));}
         }return result;
     }
     @SuppressWarnings({"rawtypes","unchecked"})
@@ -29,7 +29,7 @@ public final class NaturalPlacementWitness {
         Path proof=Path.of(args[0]),output=Path.of(args[1]);
         Registries.BLOCK.init();Registries.BIOME.init();var platform=PNXPlatform.getInstance();var loaded=platform.getConfigRegistry().entries();if(loaded.size()!=1)throw new AssertionError("pack count");var pack=loaded.iterator().next();var provider=pack.getBiomeProvider();var gen=pack.getGeneratorProvider().newInstance(pack);var air=platform.getWorldHandle().air();
         try(var out=Files.newBufferedWriter(output,StandardOpenOption.CREATE_NEW)){
-            out.write("root\tseed\tx\ty\tz\tbiome\toccupied_draft_cells\tbase_terrain_overlap\troot_bottom_connected_to_solid\n");
+            out.write("root\tseed\tx\ty\tz\tbiome\toccupied_draft_cells\tbase_terrain_overlap\toverlap_above_origin\tfoliage_overlap\thighest_overlap_relative_y\troot_bottom_connected_to_solid\n");
             for(var sp:List.of(new Spec("fantasy_elder_tree","FANTASY_ELDER_TREE","trees",192,40,49301),new Spec("fantasy_floating_island_small","FANTASY_FLOATING_ISLANDS_SMALL","landforms",3072,128,48052))){
                 var shape=cells(proof.resolve(sp.root+".tsv.gz"));
                 var stage=pack.getStages().stream().filter(s->s instanceof StringIdentifiable i&&i.getID().equals(sp.stage)).findFirst().orElseThrow();
@@ -59,9 +59,12 @@ public final class NaturalPlacementWitness {
                                 default -> throw new IllegalStateException("unexpected locator world access "+m.getName());};});
                         List<Integer> ys=new ArrayList<>();feature.getLocator().getSuitableCoordinates(new Column<>(x,z,world)).forEach(ys::add);
                         for(int y:ys){String biome=provider.getBiome(x,y,z,seed).getID();if(!allowed.contains(biome))continue;
-                            int overlap=0;for(var c:shape){var b=world.getBlockState(x+c.x,y+c.y,z+c.z);if(!b.isAir())overlap++;}
+                            int overlap=0,above=0,foliage=0,highest=Integer.MIN_VALUE;
+                            for(var c:shape){var b=world.getBlockState(x+c.x,y+c.y,z+c.z);if(!b.isAir()){
+                                overlap++;if(c.y>0)above++;if(c.material.endsWith("_leaves"))foliage++;highest=Math.max(highest,c.y);
+                            }}
                             boolean rootSupport=!world.getBlockState(x,y-1,z).isAir();
-                            out.write(String.join("\t",sp.root,""+seed,""+x,""+y,""+z,biome,""+shape.size(),""+overlap,""+rootSupport)+"\n");out.flush();seedMatches++;matched++;break;
+                            out.write(String.join("\t",sp.root,""+seed,""+x,""+y,""+z,biome,""+shape.size(),""+overlap,""+above,""+foliage,highest==Integer.MIN_VALUE?"-":Integer.toString(highest),""+rootSupport)+"\n");out.flush();seedMatches++;matched++;break;
                         }
                     }
                 }
