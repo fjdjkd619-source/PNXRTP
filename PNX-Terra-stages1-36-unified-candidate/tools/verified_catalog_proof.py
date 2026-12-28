@@ -7,13 +7,18 @@ only in the exact restored bench catalog. No runtime fallback is a proof.
 BENCH_PACK = "archive-sha256:d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0"
 
 
-ART_PACK = "archive-sha256:cf68083d052a085f7f0bb23c3ad4904aa867fa47f56bbc4f2bbf06df34b513b8"
+ART_PACK = "archive-sha256:335d9d1072765bc6bac2a05af3ea94d8de2e0b5853002831d8ebebca6fca9c57"
 ART_SCRIPTS = {
     'fantasy_star_dome': ('cf991181ad09613db322d67bacc5e4f752ecac82283947b215d2a77abf73637e', 66635),
     'fantasy_astral_gate': ('12283592c49f77bb3eb710c2bb44b086c22ee0dde01ec4dc705c76544044168e', 53168),
     'fantasy_ancient_sanctuary': ('eb3379adcdb6cb47679caabafe5203489b3c8423507097b25a011e6505e8fd08', 42809),
     'fantasy_ancient_city': ('015b11bbab7a76eef60d2b3e8f614a4d4529814cd7a92486f4fb5edf888f19c5', 370695),
     'fantasy_ashen_sky_observatory': ('3ab63ba161d285c32002e5f84b864812e5f1088d8575ee5db76019a7f62bfa3d', 127036),
+    'fantasy_cliffside_library': ('34f4594add770570b0d8748454b40c412b95c639b730823b8204dfa1940c6fa3', 70140),
+    'fantasy_aspen_moot_hall': ('bd3b21453b138eba840aa4d9ac0c907d7417869953e97c83a592af714bf2d734', 26256),
+    'fantasy_aqueduct': ('8d3c3eec946edebfbf0f945053f50a917457c6566792f4468b7cc951bc4e6b87', 42346),
+    'fantasy_sky_burial': ('35e7d740b60e5f6f5297c22412149f40640fc02d2219b714b5c1405b56646115', 53332),
+    'fantasy_silk_prison': ('241e7cea6e386a6efa882bd1a3b3f2fddb995f32326794e132049d8e06adbbdf', 51936),
 }
 
 

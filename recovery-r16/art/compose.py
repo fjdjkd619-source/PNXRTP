@@ -10,7 +10,7 @@ from biomes.biome_art_recipe import build as build_biomes,apply as apply_biomes,
 
 BASE='d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0'
 HERE=Path(__file__).resolve().parent
-FEATURES={'fantasy_star_dome':'star_domes','fantasy_astral_gate':'astral_gates','fantasy_ancient_sanctuary':'ancient_sanctuaries','fantasy_ancient_city':'ancient_cities','fantasy_ashen_sky_observatory':'ashen_sky_observatories'}
+FEATURES={'fantasy_star_dome':'star_domes','fantasy_astral_gate':'astral_gates','fantasy_ancient_sanctuary':'ancient_sanctuaries','fantasy_ancient_city':'ancient_cities','fantasy_ashen_sky_observatory':'ashen_sky_observatories','fantasy_cliffside_library':'cliffside_libraries','fantasy_aspen_moot_hall':'aspen_moot_halls','fantasy_aqueduct':'aqueducts','fantasy_sky_burial':'sky_burials','fantasy_silk_prison':'silk_prisons'}
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def full_bounds(v):
@@ -32,10 +32,21 @@ def compose(source,output,proof):
         limit=319-bounds[4]
         if not 64<=limit<=319:raise ValueError('feature exceeds world height')
         feature_rel=f'features/fantasy/{FEATURES[id]}.yml';feature=output/feature_rel
-        text=feature.read_text();matches=re.findall(r'(?m)^        max: (.+)$',text)
-        if len(matches)!=1:raise ValueError('unexpected height locator '+feature_rel)
-        old=matches[0];cap=min(int(old),limit) if old.isdigit() else limit
-        text=re.sub(r'(?m)^        max: .+$',f'        max: {cap}',text);feature.write_text(text)
+        text=feature.read_text()
+        if id=='fantasy_silk_prison':
+            # Existing cave-floor distribution: do not widen its original ocean-level-12 maximum.
+            old_min='      min: ${meta.yml:bottom-y} + 8';old_max='      max: ${meta.yml:ocean-level} - 12'
+            if text.count(old_min)!=1 or text.count(old_max)!=1:raise ValueError('unexpected cave locator')
+            clearance=max(8,-bounds[1]);text=text.replace(old_min,'      min: ${meta.yml:bottom-y} + '+str(clearance))
+            cap=50
+            if cap>limit:raise ValueError('cave roof exceeds world height')
+            info['minimum_origin_y']=-64+clearance
+        else:
+            matches=re.findall(r'(?m)^        max: (.+)$',text)
+            if len(matches)!=1:raise ValueError('unexpected height locator '+feature_rel)
+            old=matches[0];cap=min(int(old),limit) if old.isdigit() else limit
+            text=re.sub(r'(?m)^        max: .+$',f'        max: {cap}',text)
+        feature.write_text(text)
         info['maximum_origin_y']=cap;info['script_sha256']=sha(output/'structures/fantasy'/f'{id}.tesf')
         result['structures'][id]=info
         for rel in (f'structures/fantasy/{id}.tesf',feature_rel):

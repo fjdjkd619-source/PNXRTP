@@ -663,7 +663,273 @@ def ashen_observatory():
     for label,x,y,z in [('north approach',0,3,-37),('south approach',0,3,37),('east approach',37,3,0),('west approach',-37,3,0),('central shaft',0,3,-5),('first ring walk',20,19,0),('second ring walk',20,37,0),('third ring walk',20,55,0),('instrument balcony',0,68,8)]:v.goal(label,x,y,z)
     return v
 
-DESIGNS={'fantasy_star_dome':star_dome,'fantasy_astral_gate':astral_gate,'fantasy_ancient_sanctuary':sanctuary,'fantasy_ancient_city':ancient_city,'fantasy_ashen_sky_observatory':ashen_observatory}
+
+def cliffside_library():
+    v=Voxels(radius=42,low=-18,high=68)
+    # Windscript Archive: asymmetrical terraced archive cut into a stone escarpment.
+    v.box(-29,-4,-22,29,-1,22,STONE);v.box(-30,0,-23,30,0,23,IVORY)
+    for y in range(-10,30):
+        reach=8 if y<5 else 6 if y<15 else 3
+        for x in range(-29,30):
+            dz=round(2*math.sin(x*.31)+math.sin(x*.77))
+            v.box(x,y,-24+dz,x,y,-24+reach+dz,MOSS if (x+y)%11==0 else STONE)
+    v.box(-24,1,-17,24,1,18,CUT);v.box(-22,2,-14,22,10,14,AIR)
+    for x in (-23,23):
+        v.box(x,2,-16,x,12,16,IVORY)
+        for z in range(-12,13,6):
+            v.box(x,4,z-1,x,9,z+1,ICE);pillar(v,x+(-1 if x<0 else 1),z-3,2,12,COLUMN,STONE)
+    v.box(-23,2,-16,23,12,-16,CUT)
+    for z in (-12,0,12):
+        for x in (-17,17):
+            v.box(x-2,2,z-2,x+2,6,z-1,BOOK);v.box(x-2,2,z+2,x+2,2,z+3,WOOD)
+    for x in (-18,-9,0,9,18):
+        pillar(v,x,16,2,12,IVORY,STONE)
+        if x<18:arch(v,x+4,2,16,3,9,1,IVORY,TEAL)
+        v.set(x,12,17,LIGHT)
+    # Three inhabited floors, balconies and ramps. Facade shape follows the rock terrace.
+    v.box(-24,13,-17,24,13,16,IVORY);v.box(-20,14,-14,20,24,12,AIR)
+    for x in (-21,21):
+        v.box(x,14,-15,x,25,13,CUT)
+        for z in (-10,-3,4,11):
+            v.box(x,16,z-1,x,21,z+1,CYAN);v.set(x,22,z,LIGHT)
+    v.box(-21,14,-15,21,25,-15,STONE)
+    for x in range(-18,20,6):
+        pillar(v,x,13,14,25,COLUMN,STONE);v.box(x-1,15,12,x+1,21,12,ICE)
+    for x in (-15,15):
+        for z in (-10,-4,2,8):v.box(x-1,14,z-1,x+1,18,z,BOOK)
+    v.box(-16,26,-14,16,26,10,IVORY);v.box(-15,27,-13,15,36,9,AIR)
+    for x in (-16,16):v.box(x,27,-14,x,36,10,CUT)
+    v.box(-16,27,-14,16,36,-14,CUT)
+    for x in (-12,-6,0,6,12):pillar(v,x,10,27,36,IVORY,CUT)
+    for t in range(10):
+        xx=16-t;y=37+t
+        for x in (-xx,xx):v.box(x-1,y,-15,x+1,y,11,TEAL)
+        for z in (-14,10):v.box(-xx,y,z,xx,y,z,STONE)
+        if t%3==0:
+            for x in (-xx,xx):v.box(x,y+1,-15,x,y+1,11,IVORY)
+    v.box(-7,46,-15,7,46,11,CUT)
+    for x in (-6,0,6):finial(v,x,-3,47,TEAL)
+    v.box(-6,13,-11,0,13,10,AIR);stair(v,-3,10,-3,-5,1,13,3);v.box(-4,13,-8,0,13,-5,IVORY)
+    v.box(-1,26,-10,5,26,12,AIR);stair(v,2,-7,2,9,13,26,3);v.box(0,26,9,5,26,12,IVORY)
+    for x in (-26,26):
+        v.box(x-2,0,20,x+2,0,23,IVORY);garden(v,x,20,1,3)
+    stair(v,0,23,0,16,0,1,5);v.box(-3,2,15,3,9,18,AIR)
+    v.box(-21,13,14,21,13,18,IVORY);v.box(-21,14,18,21,14,18,TEAL)
+    v.box(-15,26,11,15,26,16,IVORY);v.box(-15,27,16,15,27,16,TEAL)
+    for x in range(-18,19,6):v.set(x,15,18,LIGHT)
+    for x in range(-12,13,6):v.set(x,28,16,LIGHT)
+    for label,x,y,z in [('terrace entry',0,2,18),('west book aisle',-12,2,-5),('east book aisle',12,2,5),('second floor',4,14,-7),('second balcony',4,14,15),('upper reading room',7,27,2),('upper lookout',7,27,13)]:v.goal(label,x,y,z)
+    return v
+
+
+def aspen_moot_hall():
+    v=Voxels(radius=34,high=48)
+    # Amberleaf, a welcoming forest meeting hall with hand-hewn timber, carved roof ridge,
+    # inset hearth, side porches, council chamber and mezzanine.
+    v.box(-25,-3,-17,25,-1,17,STONE);v.box(-26,0,-18,26,0,18,MOSS)
+    v.box(-21,1,-12,21,1,12,WOOD);v.box(-20,2,-11,20,15,11,AIR)
+    for z in (-12,12):
+        v.box(-21,2,z,21,13,z,SAND)
+        for x in range(-20,21,5):
+            v.column(x,z,2,14,LOG);v.box(x-1,2,z-1,x+1,3,z+1,STONE)
+            if x+3<=20:v.box(x+1,5,z,x+3,9,z,CYAN)
+        v.box(-22,10,z,22,10,z,LOG);v.box(-22,14,z,22,14,z,WOOD)
+    for x in (-21,21):
+        v.box(x,2,-12,x,13,12,SAND)
+        for z in (-10,-5,5,10):v.column(x,z,2,14,LOG);v.box(x,5,z-1,x,8,z+1,ICE)
+        v.box(x,2,-2,x,7,2,AIR)
+    for t in range(13):
+        zz=12-t;y=15+t
+        for z in (-zz,zz):
+            v.box(-23,y,z,23,y,z,WOOD)
+            for x in (-22,-15,-7,0,7,15,22):v.box(x,y+1,z,x,y+1,z,LOG)
+        for x in (-21,21):v.box(x,y,-zz,x,y,zz,SAND)
+    v.box(-24,28,0,24,28,0,LOG)
+    for x in (-24,-18,-9,0,9,18,24):v.set(x,29,0,GOLD if x%9==0 else COPPER)
+    for x in (-22,22):
+        for z in range(-5,6):
+            yy=17+abs(z);v.set(x,yy,z,COPPER);v.set(x,yy+1,z,GOLD if z%2 else IVORY)
+        v.box(x,18,-2,x,22,2,ICE);v.column(x,0,18,22,LOG)
+    # Safe luminous hearth, community benches and council dais.
+    v.box(-4,1,-4,4,1,4,STONE);v.box(-3,2,-3,3,2,3,DARK);v.box(-2,3,-2,2,3,2,LIGHT)
+    for x in (-7,7):
+        v.box(x-1,2,-9,x+1,2,9,WOOD)
+        for z in (-8,-4,4,8):v.column(x,z,3,4,LOG)
+    v.box(12,2,-8,19,2,8,CUT);v.box(16,3,-3,18,3,3,WOOD);v.box(18,4,-3,18,5,3,LOG)
+    v.box(-19,9,-10,-10,9,10,WOOD);v.box(-19,10,-10,-10,14,10,AIR)
+    for z in range(-10,11):v.set(-10,10,z,LOG)
+    v.box(-12,9,-8,-10,9,1,AIR);stair(v,-11,2,-11,-7,1,9,3);v.box(-14,9,-10,-10,9,-7,WOOD)
+    for s in (-1,1):
+        v.box(s*22,1,-6,s*26,1,6,WOOD)
+        for z in (-5,5):pillar(v,s*25,z,2,8,LOG,STONE)
+        v.box(s*22,8,-7,s*27,8,7,WOOD)
+        stair(v,s*28,0,s*23,0,0,1,5);v.box(s*20,2,-2,s*25,6,2,AIR)
+    for x,z in ((-19,-16),(19,-16),(-19,16),(19,16)):
+        garden(v,x,z,1,3)
+        v.disk(x,z,5,6,2,LEAF);v.disk(x,z,7,7,1,LEAF2)
+    for x in (-13,13):
+        for z in (-15,15):
+            lantern(v,x,z,1);v.box(x,4,z-1,x,6,z,'yellow_wool' if x<0 else 'orange_wool')
+    for label,x,y,z in [('west entrance',-23,2,0),('east entrance',23,2,0),('hearth aisle',0,2,6),('council',15,3,6),('loft',-16,10,-6),('north porch',-23,2,4)]:v.goal(label,x,y,z)
+    return v
+
+
+def aqueduct():
+    v=Voxels(radius=67,low=-12,high=55)
+    # Silver Run: a long two-tier aqueduct, functional enclosed water channel and separate
+    # pedestrian ridge. Each pier is ornamented and grounded, arches have actual openings.
+    for x in range(-54,55,18):
+        v.box(x-4,-6,-5,x+4,0,5,STONE);v.box(x-3,1,-4,x+3,26,4,CUT)
+        v.box(x-4,2,-5,x+4,3,5,IVORY);v.box(x-4,12,-5,x+4,13,5,STONE)
+        v.box(x-4,23,-5,x+4,24,5,IVORY)
+        for z in (-5,5):
+            pillar(v,x,z,4,12,COLUMN,STONE);pillar(v,x,z,14,23,IVORY,CUT)
+            v.set(x,13,z,LIGHT);v.set(x,24,z,TEAL)
+    # Vaults in every span, separated by the upper arcade cornice.
+    for x in range(-45,46,18):
+        for z in (-3,3):
+            arch(v,x,1,z,6,12,1,STONE,IVORY)
+            arch(v,x,14,z,6,10,1,CUT,TEAL)
+        # Clear the complete vault depth, preserve both arch surrounds above.
+        v.box(x-4,1,-4,x+4,7,4,AIR);v.box(x-4,14,-4,x+4,19,4,AIR)
+    v.box(-58,25,-6,58,25,6,STONE)
+    v.box(-59,26,-7,59,26,7,IVORY);v.box(-58,27,-4,58,27,4,CUT)
+    # Retained water channel with bottom/end caps, no free-flowing unsupported source.
+    v.box(-55,28,-1,55,28,1,WATER)
+    v.box(-56,28,-2,56,28,-2,TEAL);v.box(-56,28,2,56,28,2,TEAL)
+    v.box(-56,28,-1,-56,28,1,CUT);v.box(56,28,-1,56,28,1,CUT)
+    for z in (-5,5):
+        v.box(-58,27,z-1,58,27,z+1,IVORY)
+        v.box(-58,28,z+(-1 if z<0 else 1),58,28,z+(-1 if z<0 else 1),CUT)
+        for x in range(-54,55,6):v.set(x,29,z+(-1 if z<0 else 1),LIGHT)
+    # Independent end towers/stair cores with landings leading to both top walks.
+    for x in (-60,60):
+        v.octagon(x,0,-1,29,6,CUT,4);v.octagon(x,0,1,26,4,AIR);v.octagon(x,0,0,0,6,IVORY)
+        v.box(x-2,1,-7,x+2,6,-3,AIR);v.octagon(x,0,27,27,6,IVORY)
+        spiral(v,x,0,1,27,3,STONE)
+        for y in (8,17,25):
+            for z in (-6,6):v.box(x-1,y,z,x+1,y+4,z,ICE);v.set(x,y+5,z,LIGHT)
+        v.box(x-6,28,-5,x+6,30,5,AIR)
+        v.box(x-6,27,-5,x+6,27,5,IVORY)
+        for z in (-6,6):pillar(v,x,z,28,36,IVORY,STONE)
+        v.box(x-6,36,-7,x+6,36,7,TEAL);finial(v,x,0,37,TEAL)
+        spiral(v,x,0,1,27,3,STONE)
+    # Lower inspection path along south side links bases; piers remain solid.
+    v.box(-62,0,-9,62,0,-7,ANDESITE)
+    for x in (-54,-18,18,54):lantern(v,x,-10,0)
+    for label,x,y,z in [('west base',-60,1,-7),('lower inspection path',0,1,-8),('east base',60,1,-7),('west stair landing',-60,28,-3),('ridge walk',0,28,-5),('east ridge',55,28,-5)]:v.goal(label,x,y,z)
+    return v
+
+
+def sky_burial():
+    v=Voxels(radius=38,low=-22,high=62)
+    # Whitewind Necropolis: a high plateau memorial, open processional court, seven crypt
+    # chambers and a lower pilgrimage vault. Monument is not a recolored tower.
+    v.octagon(0,0,-4,0,33,STONE);v.octagon(0,0,1,1,31,IVORY)
+    for y,r,m in ((2,28,CUT),(3,25,IVORY),(4,22,STONE)):
+        v.octagon(0,0,y,y,r,m)
+    mosaic(v,0,0,5,20,IVORY,SLATE)
+    # Central stepped obelisk and four winged open shrine niches.
+    for y,r in ((6,8),(7,7),(8,6),(9,5),(10,4)):
+        v.octagon(0,0,y,y,r,CUT)
+    for y in range(11,39):
+        r=3 if y<22 else 2 if y<33 else 1;v.box(-r,y,-r,r,y,r,IVORY)
+        if y%5==0:v.box(-r-1,y,-r-1,r+1,y,r+1,TEAL)
+    v.box(-1,39,-1,1,39,1,AMETHYST);v.set(0,40,0,LIGHT);v.set(0,41,0,GOLD)
+    for s1,s2 in ((1,1),(1,-1),(-1,1),(-1,-1)):
+        x,z=s1*13,s2*13
+        v.box(x-4,5,z-4,x+4,5,z+4,STONE)
+        for dx,dz in ((-3,-3),(-3,3),(3,-3),(3,3)):pillar(v,x+dx,z+dz,6,14,IVORY,CUT)
+        for y,r in ((14,4),(15,3),(16,2),(17,1)):v.octagon(x,z,y,y,r,TEAL,max(0,r-1))
+        v.box(x-1,6,z-2,x+1,6,z+2,IVORY);v.set(x,7,z,AMETHYST);finial(v,x,z,18,TEAL)
+    for s in (-1,1):
+        stair(v,0,s*34,0,s*18,0,5,5);stair(v,s*34,0,s*18,0,0,5,5)
+    # Underground tombs with supported stone floors and complete explicit carving.
+    v.box(-20,-17,-18,20,-7,18,DARK);v.box(-18,-16,-16,18,-8,16,AIR)
+    v.box(-19,-16,-2,19,-8,2,AIR);v.box(-2,-16,-17,2,-8,17,AIR)
+    for x in (-12,0,12):
+        for z in (-10,10):
+            v.box(x-4,-17,z-4,x+4,-17,z+4,CUT)
+            v.box(x-3,-16,z-3,x+3,-9,z+3,AIR)
+            for dx,dz in ((-3,-3),(-3,3),(3,-3),(3,3)):pillar(v,x+dx,z+dz,-16,-9,COLUMN,STONE)
+            v.box(x-1,-16,z-1,x+1,-16,z+1,IVORY);v.set(x,-15,z,LIGHT)
+    # Lower axial corridor and a stair from south court into the burial vault.
+    v.box(-3,-16,-18,3,-5,-9,AIR)
+    v.box(-3,-17,7,3,6,31,AIR);stair(v,0,30,0,7,0,-17,5);v.box(-2,1,31,2,1,31,IVORY);v.box(-2,2,31,2,4,31,AIR)
+    # Keep a roof above crypt. Stair enters via an isolated south-side trench.
+    v.box(-3,-16,3,3,-12,7,AIR);v.box(-3,-17,3,3,-17,7,IVORY)
+    # Entrance under a stone gate and paths toward raised shrines.
+    arch(v,0,1,29,4,10,1,IVORY,TEAL)
+    for x,z in ((-23,-18),(23,-18),(-23,18),(23,18)):lantern(v,x,z,1)
+    for label,x,y,z in [('south court',0,1,33),('east terrace',18,6,0),('west terrace',-18,6,0),('upper memorial',0,6,-12),('crypt lower landing',0,-16,6),('west burial chamber',-12,-16,-13),('east burial chamber',12,-16,13)]:v.goal(label,x,y,z)
+    return v
+
+
+def silk_prison():
+    v=Voxels(radius=35,low=-24,high=27)
+    # The Silken Bastille: two full underground levels, guard's court, cell corridors,
+    # service escape passage and a lower ritual chamber. Not a one-room box.
+    for yy in (-19,-10,-1):
+        v.box(-26,yy,-22,26,yy,22,SLATE)
+    # Outer retaining masonry, sealed roofs and individually separated inmate chambers.
+    v.box(-26,-18,-22,-25,-2,22,DARK);v.box(25,-18,-22,26,-2,22,DARK)
+    v.box(-24,-18,-22,24,-2,-21,DARK);v.box(-24,-18,21,24,-2,22,DARK)
+    for base in (-19,-10):
+        v.box(-24,base+1,-20,24,base+8,20,AIR)
+        v.box(-24,base+8,-20,24,base+8,20,STONE)
+        v.box(-4,base,-20,4,base,20,CUT)
+        for x in (-18,-8,8,18):
+            # Four-by-two actual cells, with movable player clearance and iron bar partitions.
+            for z in (-12,12):
+                v.box(x-4,base+1,z-5,x+4,base+7,z+5,STONE)
+                v.box(x-3,base+1,z-4,x+3,base+6,z+4,AIR)
+                front=z+(-5 if z>0 else 5)
+                for xx in range(x-3,x+4,2):v.column(xx,front,base+1,base+4,'iron_bars')
+                v.box(x-1,base+1,front,x+1,base+3,front,AIR)
+                v.box(x-2,base+1,z-2,x,base+1,z-1,WOOD)
+                v.set(x,base+5,z,LIGHT)
+        for z in (-18,-6,6,18):
+            for x in (-5,5):pillar(v,x,z,base+1,base+7,COLUMN,STONE);v.set(x,base+6,z,LIGHT)
+        # Wide cross corridor remains unblocked, even in completely solid host terrain.
+        v.box(-24,base+1,-3,24,base+5,3,AIR);v.box(-3,base+1,-20,3,base+5,20,AIR)
+    # Individual cell niches: broken webs, reading shelves, stone benches and varying
+    # floor insets keep the underground plan legible without adding unverified actors.
+    for base in (-19,-10):
+        for x in (-18,-8,8,18):
+            for z in (-12,12):
+                if (x*z)>0:
+                    v.box(x+2,base+1,z-2,x+2,base+2,z,BOOK)
+                    v.set(x-2,base+5,z+3,'cobweb')
+                else:
+                    v.box(x+1,base+1,z-2,x+2,base+1,z-1,CUT)
+                    v.set(x+2,base+5,z+3,'cobweb')
+                v.set(x,base,z,SLATE)
+        for z in (-16,-10,10,16):
+            v.box(-2,base,z,2,base,z,IVORY)
+            v.set(0,base,z,TEAL if base==-10 else AMETHYST)
+    # Isolated watch desk and checkered lower seal. No untested loot or mob actors.
+    v.box(-2,-9,12,2,-9,14,WOOD);v.set(0,-8,14,LIGHT)
+    for x in range(-23,-16):
+        for z in range(-3,4):
+            if (x+z)%2==0:v.set(x,-19,z,SLATE)
+            else:v.set(x,-19,z,AMETHYST)
+    # Surface forecourt with an actual entrance pavilion and stairs through both slabs.
+    v.box(-13,0,-16,13,0,16,CUT);v.box(-12,1,-15,12,6,15,AIR)
+    for x in (-10,10):
+        for z in (-12,12):pillar(v,x,z,1,10,IVORY,DARK)
+    v.box(-12,10,-14,12,10,14,SLATE);arch(v,0,1,-15,5,8,1,STONE,TEAL)
+    v.box(-3,-10,-17,3,-1,2,AIR);stair(v,0,-16,0,-3,0,-10,5)
+    # Next flight turns east, separate from the first stair, down to lower prison.
+    v.box(2,-18,3,16,-9,7,AIR);stair(v,2,5,16,5,-10,-19,5)
+    # Lower ceremonial hall with escape corridor at north edge and central seal.
+    v.box(-24,-18,-4,-16,-12,4,AIR)
+    v.box(-23,-19,-3,-17,-19,3,CUT);v.box(-22,-18,-2,-20,-18,2,AMETHYST);v.set(-21,-17,0,LIGHT)
+    v.box(15,-18,-22,19,-14,-19,AIR);v.box(15,-19,-26,19,-19,-21,STONE)
+    v.box(15,-18,-26,19,-14,-19,AIR)
+    for label,x,y,z in [('entry',0,1,-16),('first lower floor',-4,-9,-3),('first cell wing',-18,-9,0),('lower level',16,-18,5),('lower west corridor',-12,-18,0),('ritual chamber',-19,-18,2),('escape passage',17,-18,-25)]:v.goal(label,x,y,z)
+    return v
+
+DESIGNS={'fantasy_star_dome':star_dome,'fantasy_astral_gate':astral_gate,'fantasy_ancient_sanctuary':sanctuary,'fantasy_ancient_city':ancient_city,'fantasy_ashen_sky_observatory':ashen_observatory,'fantasy_cliffside_library':cliffside_library,'fantasy_aspen_moot_hall':aspen_moot_hall,'fantasy_aqueduct':aqueduct,'fantasy_sky_burial':sky_burial,'fantasy_silk_prison':silk_prison}
 
 
 def cuboids(v):

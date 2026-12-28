@@ -62,7 +62,7 @@ def render(v,path,angle=0,compact=False):
 def main():
     p=argparse.ArgumentParser();p.add_argument('out',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False)
     report={};images=[]
-    for sid,fn in DESIGNS.items():
+    for sid,fn in list(DESIGNS.items())[:5]:
         v=fn();report[sid]=route_audit(v);print(sid,report[sid]);im=render(v,a.out/(sid+'.png'));images.append((sid,im))
     (a.out/'routes.json').write_text(json.dumps(report,indent=2)+'\n')
     W=1500;H=1480;sheet=Image.new('RGB',(W,H),(18,28,40));d=ImageDraw.Draw(sheet);font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',29);small=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',15)
