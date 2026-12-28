@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Run exact restored bench inventory, including the native-only bed, on actual JARs.
+
+Java's mapping-table omission is not silently discarded. All inventory states
+and the eight paired-bed candidate states are exercised by the native adapter.
+This separate gate does not change the pinned-phone inventory validator.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+TREE = "d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0"
+EXPECTED_MISSING = {"minecraft:bed": ["structures/fantasy/fantasy_bandit_den.tesf"]}
+
+
+def states_for_inventory(data):
+    if data["summary"]["config_pack_tree_sha256"] != TREE:
+        raise ValueError("Wrong exact restored bench pack inventory")
+    audit = data["block_mapping_audit"]
+    if audit["missing_block_identifiers"] != EXPECTED_MISSING or audit["dynamic_block_unknown_identifiers"]:
+        raise ValueError("Unexpected mapping-table omissions; re-audit before native checks")
+    states = set().union(*(audit[k] for k in ("exact_or_normalized_matches", "property_order_only_matches",
+                                             "property_subset_compatible_states", "unmatched_property_variants",
+                                             "missing_block_identifiers")))
+    for schematic in data["schematics"]:
+        states.update(schematic["palette_states"])
+    if len(states) != 647 or "minecraft:bed" not in states:
+        raise ValueError("Unexpected exact restored bench state count or missing native bed")
+    for direction in range(4):
+        for head in ("false", "true"):
+            states.add(f"minecraft:bed[direction={direction},head_piece_bit={head},occupied_bit=false]{{color:14b}}")
+    if len(states) != 655:
+        raise ValueError("Expected eight additional candidate bed states")
+    return sorted(states)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("inventory", "core", "adapter"):
+        parser.add_argument("--" + name, required=True, type=Path)
+    args = parser.parse_args()
+    states = states_for_inventory(json.loads(args.inventory.read_text(encoding="utf-8")))
+    cp = os.pathsep.join(str(j.resolve(strict=True)) for j in (args.core, args.adapter))
+    here = Path(__file__).resolve().parent
+    with tempfile.TemporaryDirectory(prefix="bench-r16-native-registry-") as temporary:
+        root = Path(temporary)
+        (root / "states.txt").write_text("\n".join(states) + "\n", encoding="utf-8")
+        subprocess.run(["javac", "-proc:none", "-cp", cp, "-d", temporary,
+                        str(here / "VerifyPackBlockStates.java"), str(here / "VerifyBenchR16States.java")], check=True)
+        subprocess.run(["java", "-Xmx1g", "-cp", temporary + os.pathsep + cp,
+                        "VerifyBenchR16States", str(root / "states.txt")], check=True)
+
+
+if __name__ == "__main__":
+    main()
