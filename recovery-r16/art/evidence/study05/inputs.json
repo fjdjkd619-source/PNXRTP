@@ -1,0 +1,6 @@
+{
+  "core_sha256": "9904641270762d6d85bf53a49e55d2dee2162441b66627abee924cfb4197b75f",
+  "adapter_sha256": "e495c997df8f9654231bb84838adf6cadfb2e95491ef8e290f35ab1ae6f1999b",
+  "candidate_tree_sha256": "a3bd07ca880323b2d6b2325801d5e14833bedaacbf9ee78887865d0ef9bcbdef",
+  "scope": "real compiled scripts, guarded flat native recorder; no client or natural world"
+}

@@ -137,7 +137,7 @@ jobs:
             --source "$RUNNER_TEMP/r16-source" --destination "$PACK_DIR"
           PACK_MANIFEST="$GITHUB_WORKSPACE/candidate/recovery-r16/bench/pack-manifest.json"
           if [[ "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then
-            python3 -m pip install --disable-pip-version-check numpy==2.3.5 Pillow
+            python3 -m pip install --disable-pip-version-check numpy==2.3.5 scipy==1.17.0 Pillow
             mv "$PACK_DIR" "$RUNNER_TEMP/bench-OVERWORLD"
             python3 "$GITHUB_WORKSPACE/candidate/recovery-r16/art/compose.py" \
               "$RUNNER_TEMP/bench-OVERWORLD" "$PACK_DIR" "$RUNNER_TEMP/art-proof"

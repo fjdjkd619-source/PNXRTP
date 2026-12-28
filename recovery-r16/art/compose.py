@@ -7,15 +7,16 @@ import numpy as np
 from architecture import DESIGNS as STUDY01_02, write_script, metrics
 from architecture_study03 import STUDY03
 from architecture_study04 import STUDY04
+from architecture_study05 import STUDY05
 
-DESIGNS={**STUDY01_02, **STUDY03, **STUDY04}
+DESIGNS={**STUDY01_02, **STUDY03, **STUDY04, **STUDY05}
 from preview import route_audit
 from feature_routes import apply_routes, pin_addons
 from biomes.biome_art_recipe import build as build_biomes,apply as apply_biomes,tree
 
 BASE='d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0'
 HERE=Path(__file__).resolve().parent
-FEATURES={'fantasy_star_dome':'star_domes','fantasy_astral_gate':'astral_gates','fantasy_ancient_sanctuary':'ancient_sanctuaries','fantasy_ancient_city':'ancient_cities','fantasy_ashen_sky_observatory':'ashen_sky_observatories','fantasy_cliffside_library':'cliffside_libraries','fantasy_aspen_moot_hall':'aspen_moot_halls','fantasy_aqueduct':'aqueducts','fantasy_sky_burial':'sky_burials','fantasy_silk_prison':'silk_prisons','fantasy_castle_keep':'castle_keeps','fantasy_royal_archive':'royal_archives','fantasy_pilgrim_hospice':'pilgrim_hospices','fantasy_charcoal_kiln':'charcoal_kilns','fantasy_alpine_chapel':'alpine_chapels','fantasy_crystal_cathedral':'crystal_cathedrals','fantasy_amphitheatre':'amphitheatres','fantasy_caravanserai':'caravanserais','fantasy_ancient_rib_vault':'ancient_rib_vaults','fantasy_glasshouse':'glasshouses'}
+FEATURES={'fantasy_star_dome':'star_domes','fantasy_astral_gate':'astral_gates','fantasy_ancient_sanctuary':'ancient_sanctuaries','fantasy_ancient_city':'ancient_cities','fantasy_ashen_sky_observatory':'ashen_sky_observatories','fantasy_cliffside_library':'cliffside_libraries','fantasy_aspen_moot_hall':'aspen_moot_halls','fantasy_aqueduct':'aqueducts','fantasy_sky_burial':'sky_burials','fantasy_silk_prison':'silk_prisons','fantasy_castle_keep':'castle_keeps','fantasy_royal_archive':'royal_archives','fantasy_pilgrim_hospice':'pilgrim_hospices','fantasy_charcoal_kiln':'charcoal_kilns','fantasy_alpine_chapel':'alpine_chapels','fantasy_crystal_cathedral':'crystal_cathedrals','fantasy_amphitheatre':'amphitheatres','fantasy_caravanserai':'caravanserais','fantasy_ancient_rib_vault':'ancient_rib_vaults','fantasy_glasshouse':'glasshouses','fantasy_dark_citadel':'dark_citadels','fantasy_mountain_viaduct':'mountain_viaducts','fantasy_high_pass_monastery':'high_pass_monasteries','fantasy_harbor_guildhall':'harbor_guildhalls','fantasy_echo_labyrinth':'echo_labyrinths'}
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def full_bounds(v):
@@ -38,7 +39,7 @@ def compose(source,output,proof):
         if not 64<=limit<=319:raise ValueError('feature exceeds world height')
         feature_rel=f'features/fantasy/{FEATURES[id]}.yml';feature=output/feature_rel
         text=feature.read_text()
-        if id=='fantasy_silk_prison':
+        if id in ('fantasy_silk_prison','fantasy_echo_labyrinth'):
             # Existing cave-floor distribution: do not widen its original ocean-level-12 maximum.
             old_min='      min: ${meta.yml:bottom-y} + 8';old_max='      max: ${meta.yml:ocean-level} - 12'
             if text.count(old_min)!=1 or text.count(old_max)!=1:raise ValueError('unexpected cave locator')

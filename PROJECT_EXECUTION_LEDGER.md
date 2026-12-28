@@ -754,3 +754,8 @@ Tmpfs 4.9GB protected quota maximum=0; repeat flower smoke induced substantial l
 ## 2026-12-28 final partial WAL + clean CI
 
 Latest full clean CI 52360947934 success, artifact 18078970109 ZIP/member checks verified. Prior disk-fixed runtime strict 420 + 600 late, runner1/child0, 0/5 applied; 1047 complete anchors / 231799 CRC frames / 0 unfinished, no structure or disk denial; no storage target proof. Natural draft 12 actual native terrain witness sites with zero foliage/sky island overlap. Next profile exact latest CI and continue art. See evidence files; no Nexuz/client.
+
+
+## 2026-12-28 — Study05 exact integrated development checkpoint
+
+Remote prior build b6249bb2/CI 52388411754 PASS (parity restored for durable prephysics verifier). Study05 now includes 25 authored architectural models on exact tree a3bd07ca880323b2d6b2325801d5e14833bedaacbf9ee78887865d0ef9bcbdef: 1591 files, 137 delta to benchmark, 200/200 guarded Terra native trials, 190 proxy routes, 169/169 routes, 391 Stage48 profiles, native reverse 658/658. All previous 20 model hashes and 53 biome profiles preserved. Separate natural-draft tree 54923df1… with 4/4 independent natural geometry passes and 32/32 exact guarded native trials including 1,065,990-block giant. Do not activate natural draft pending suitable natural terrain/altitude/variation checks. Terrain support witness on Study04: 4/16 bounded proposals, 12 refused, no live write. Fresh Study04 full reach 420s FAILED 0/5; late diagnostic still running; no Nexuz/client. New integration clean CI pending.

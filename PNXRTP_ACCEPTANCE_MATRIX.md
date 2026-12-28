@@ -1,5 +1,7 @@
 # PNXRTP / Fantasy R16 – проверяемая матрица текущей приёмки
 
+**Study05:** 25 авторских архитектур, 200/200 точных flat native guards, 190 proxy goals, 658 reverse states, 169 routes. Отдельно 4 природных объекта с 32/32 guards, большой остров 1 065 990 блоков. Native terrain support: 4/16 допустимых проектов, 12/16 отклонены. [Study05](recovery-r16/art/STUDY05_RU.md). 0/150 и 0/60 полной приёмки. Не ставить на Nexuz.
+
 **Сохранение и восстановление (новый реальный локальный диагностический результат):** два последовательных перезапуска изоляционной копии после fresh failure, 1365/1365 anchors, 5 ACK; затем отдельное холодное подключение серверных targets 5/5 с идентичными digest, WAL и всеми пятью raw terrain section fingerprints. Строгий physical winner check по-прежнему FAIL20/6567 в east chunk, четыре target exact. Все разницы совместимы с десятью перемещениями гравия вниз в пяти колоннах; причинный тест ещё нужен. [Доказательства](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/second-resume-physical.md). Не считать fresh deadline, физическую или реальную серверную приёмку закрытой.
 
 
