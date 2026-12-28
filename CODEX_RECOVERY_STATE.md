@@ -1,5 +1,9 @@
 # PNXRTP — предварительный пакет восстановления Codex
 
+## 2026-12-28 — actual natural locator/terrain witness on draft
+
+Separate natural draft 8b2758c6… additionally tested using actual loaded feature membership, verified native padded-grid matches, native locators and terrain-only generateChunkData. 6 tree anchors on 2 seeds had central solid support; 734–991 occupied cells overlap base terrain (classify above/below origin before integration). 6 small island anchors on 2 seeds had zero base terrain overlap. This is native terrain witness, not actual decorated-world placement/collision/Bedrock. Preserve draft separate; next classify tree root vs crown clipping, investigate variability, real stage placement and integrate only after tests. Source NaturalPlacementWitness.java + natural-placement.tsv. Current full main composition unchanged.
+
 ## 2026-12-28 — separate natural landmark draft v2
 
 Preserved main routed art pack while developing actual natural geometry. New elder canopy/root draft 75×81×72, 46323 occupied, single connected component; small Zephyr island 70×68×60, 101596 occupied, 338 water cells, 0 exposed lateral/bottom water faces, connected geography. Separate exact draft tree 8b2758c694ece88ce4c2673ec9cfc9e0cfbe38cc9a9551463d479bf44663dea4; two TESF and elder locator max242 (world max319) only, 391 catalog profiles, 16/16 native compiled guarded geometry coordinate matches on separate source-compiled catalog adapter. Visual voxel previews and manifest in recovery-r16/art/evidence/natural-draft-v2. 2 draft tests pass. Main pack unchanged; do not activate draft before natural placement/terrain fit and shape variation tests; do not add natural objects to architectural acceptance. 10 art studies and 53 biome profiles retained, full acceptance counters unchanged. While draft was authored the prior runtime had already missed strict 420s; late observation remains diagnostic only.
