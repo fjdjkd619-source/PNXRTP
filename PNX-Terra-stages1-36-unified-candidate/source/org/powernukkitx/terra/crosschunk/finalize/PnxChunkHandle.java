@@ -12,6 +12,7 @@ import org.powernukkitx.terra.crosschunk.journal.PhysicsIntent;
 import org.powernukkitx.terra.crosschunk.physics.PhysicsIntentBatch;
 import org.powernukkitx.terra.crosschunk.journal.pnx.PnxEntitySpawnIntentApplier;
 import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockEntityIntentApplier;
+import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockEntityNbtCodec;
 import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec;
 
 import java.io.IOException;
@@ -43,7 +44,12 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
         var block = state.toBlock();
         if (!(block instanceof org.powernukkitx.block.BlockEntityHolder<?> holder) || holder.getBlockEntityClass()==null
                 || !holder.getBlockEntityClass().isInstance(tile))
-            throw new IOException("Existing tile incompatible with winning base at " + tile.getFloorX()+","+tile.getFloorY()+","+tile.getFloorZ()+"; refusing mutation/ack");
+            throw new IOException("Existing tile incompatible with winning base at "
+                    + tile.getFloorX()+","+tile.getFloorY()+","+tile.getFloorZ()+"; refusing mutation/ack"
+                    + " existingTileClass=" + tile.getClass().getName()
+                    + " existingTileType=" + tile.getNbt().getString("id")
+                    + " existingIntentHash=" + tile.getNbt().getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG)
+                    + " winningBase=" + state.getIdentifier());
     }
     private void checkCurrentTouchedTiles() throws IOException {
         for (var tile : chunk.getBlockEntities().values()) {
@@ -81,7 +87,15 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
         for (var tile : chunk.getBlockEntities().values()) {
             var pos = new PlacementProjection.Position(tile.getFloorX(),tile.getFloorY(),tile.getFloorZ(),0);
             var expected = projection.get(pos);
-            if (expected != null) requireCompatibleTile(tile,PnxBlockStateCodec.decode(expected.write().canonicalState()));
+            if (expected != null) {
+                try {
+                    requireCompatibleTile(tile,PnxBlockStateCodec.decode(expected.write().canonicalState()));
+                } catch (IOException incompatible) {
+                    throw new IOException(incompatible.getMessage()
+                            + " currentBase=" + chunk.getBlockState(pos.x() & 15, pos.y(), pos.z() & 15, 0).getIdentifier()
+                            + " winningPlacementId=" + expected.placementId(), incompatible);
+                }
+            }
         }
         // Decode and validate the entire projection before taking the chunk write lock.
         chunk.batchProcess(unsafe -> {

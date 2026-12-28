@@ -1,0 +1,11 @@
+{
+  "kind": "READ-ONLY-ON-FAILURE diagnostics; no tile mutation/rejection changes",
+  "baseAdapterSha256": "378e92e52672b9794fc1740ccbfaf8c2f7587483bd9541219a7f192182953e9a",
+  "coreSha256": "73e7c4c774515951a84977c9397459b5984eef29f9a4aeddc52fa4511172a0ed",
+  "baseClassSha256": "4e1f2dab7803d50d3761d842a1e7c04e55f2e529f5c990e852526d01f955a495",
+  "class": "org/powernukkitx/terra/crosschunk/finalize/PnxChunkHandle.class",
+  "classSha256": "a42c56603a7152d83e42666d9dff15617888409e618691f7a6497d660603556d",
+  "overlaySha256": "9c68da36865c90fc1f6cc12b5c01259856a165338b2fb72a70ab03f604af8c56",
+  "publicApiUnchanged": true,
+  "nativeWorldTested": false
+}

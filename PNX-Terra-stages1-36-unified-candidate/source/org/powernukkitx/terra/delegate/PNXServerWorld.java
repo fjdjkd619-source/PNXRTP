@@ -130,20 +130,29 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
             }
         }
         if (anchorSession != null) {
-            // Every staged write on this delegate was already journaled.  Keep beds
-            // visible to this anchor's later script reads until its last stage, but
-            // do not let BlockManager precreate its own white Bed before finalization.
-            // Both the winning base AND its (possibly colored) tile are applied by
-            // the authoritative cross-chunk projector. Never recolor an existing bed.
-            deferJournaledBeds(level, finalWrites);
+            // All feature stages have finished and every staged write is already in
+            // the WAL. BlockManager would create default tiles for losing holders,
+            // or close a foreign tile overwritten by an early inert block. Defer
+            // both cases to the authoritative winner preflight; never remove or
+            // rewrite an actor here.
+            deferJournaledBlockEntities(level, finalWrites, chunk);
         }
         level.applySubChunkUpdate();
     }
 
+    /** Compatibility entry for the existing native validation witness. */
     static void deferJournaledBeds(BlockManager manager, Iterable<Block> finalWrites) {
+        deferJournaledBlockEntities(manager, finalWrites, null);
+    }
+
+    /** Remove pending writes only, never actors, NBT, or already-applied states. */
+    static void deferJournaledBlockEntities(BlockManager manager, Iterable<Block> finalWrites, IChunk anchor) {
         for (Block block : finalWrites) {
-            if (block.layer == 0 && block instanceof org.powernukkitx.block.BlockBed)
+            if (block.layer == 0 && (block instanceof BlockEntityHolder<?>
+                    || (anchor != null && anchor.getTile(block.getFloorX() & 15,
+                    block.getFloorY(), block.getFloorZ() & 15) != null))) {
                 manager.unsetBlockStateAt(block);
+            }
         }
     }
 
@@ -775,13 +784,8 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
     private static void captureDefaultBlockEntityIntents(PlacementTransaction transaction, List<Block> finalWrites) {
         for (Block block : finalWrites) {
             if (block.layer != 0 || !(block instanceof BlockEntityHolder<?> holder)) continue;
-            boolean bed = block instanceof org.powernukkitx.block.BlockBed;
-            if (!bed && block.getChunkX() == (transaction.originX >> 4)
-                    && block.getChunkZ() == (transaction.originZ >> 4)) continue;
             Class<? extends org.powernukkitx.blockentity.BlockEntity> type = holder.getBlockEntityClass();
-            if (type == null || (!bed && !BlockEntitySign.class.isAssignableFrom(type)
-                    && !BlockEntityMobSpawner.class.isAssignableFrom(type)
-                    && !BlockEntityInventoryHolder.class.isAssignableFrom(type))) continue;
+            if (type == null) throw new IllegalStateException("Journaled holder has no BlockEntity class");
             boolean alreadyStaged = transaction.tiles.lookup(block.asBlockVector3()) != null;
             if (alreadyStaged) continue;
             try {
