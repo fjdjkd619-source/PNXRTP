@@ -1,0 +1,7 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/tmp/spawn-input/v2/powernukkitx-permanent-journal-fix.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-28T01:26:46.195593300Z main WARN Advanced terminal features are not available in this environment
+ProjectionConflictDiagnosticsTest: PASS foreign NBT/base untouched; zero writes; bounded identity fields

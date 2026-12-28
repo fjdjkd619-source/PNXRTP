@@ -1,0 +1,15 @@
+{
+  "kind": "BENCH-ONLY one-class overlay; not a complete adapter or deployment",
+  "baseJarSha256": "d0c69956fd676269186a8c1ab711c874e11770e3565ba38de12a5d01fc5ea99c",
+  "class": "org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.class",
+  "classSha256": "7ffa12f53a39d022aa3c99b830abb9e58c3b9ab6abbc7946b5f6ba437139e7ac",
+  "overlaySha256": "e242f6ea329ea35730d0609919d39b1b111a3fe2ee1d6d9a44b2a620e225e5b8",
+  "changedProfileIds": [
+    "fantasy_spawn_village",
+    "fantasy_village"
+  ],
+  "unchangedOriginalProfileCount": 371,
+  "fallbackSingletonReachUnchanged": true,
+  "publicApiUnchanged": true,
+  "nativeGenerationTestedByThisBuild": false
+}

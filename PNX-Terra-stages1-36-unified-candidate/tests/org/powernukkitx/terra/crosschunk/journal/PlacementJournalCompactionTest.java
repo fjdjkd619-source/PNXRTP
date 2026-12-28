@@ -157,7 +157,8 @@ public final class PlacementJournalCompactionTest {
                     "disk-backed placement was not indexed for its target chunk");
         }
         corruptFirstShard(indexRoot.resolve("placements"), "placement record");
-        corruptFirstShard(indexRoot.resolve("targets"), "target membership");
+        corruptFirstShard(indexRoot.resolve("target-directory"), "target directory");
+        corruptFirstShard(indexRoot.resolve("target-pages"), "target membership pages");
         corruptFirstShard(indexRoot.resolve("entity-owners"), "entity-owner");
         try (PlacementJournal restored = new PlacementJournal(wal)) {
             java.util.List<PlacementRecord> records = restored.placementsFor(new ChunkPos(3, -2));
@@ -298,7 +299,7 @@ public final class PlacementJournalCompactionTest {
         ChunkPos appliedTarget = new ChunkPos(0, 0);
         String finalDigest = null;
         try (PlacementJournal journal = new PlacementJournal(wal)) {
-            var limitField = PlacementJournal.class.getDeclaredField("MAX_RETAINED_EVENTS");
+            var limitField = PlacementJournal.class.getDeclaredField("COMPACTION_EVENT_INTERVAL");
             limitField.setAccessible(true);
             maximumEvents = limitField.getInt(null);
             var historyField = PlacementJournal.class.getDeclaredField("history");

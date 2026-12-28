@@ -1,0 +1,56 @@
+{
+  "kind": "BENCH-ONLY generation candidate, not a deployment or native acceptance",
+  "baseCiRun": 52201134071,
+  "baseAdapterSha256": "9540bb4567c61ae1346a189da3b9aae953f79c6367cb0d0cc71739ea10ac90ff",
+  "baseCoreSha256": "223f6ecbc18aec985d68cc7f2768dcb26fa3d1f41cb1b23ca18f589cc8c430c8",
+  "sourceHead": "3c94d29d17fbe2a40beeb1675b2f1064bae35b8a",
+  "sourceDirty": true,
+  "compiler": "JDK25 --release21 -g -parameters",
+  "classDelta": {
+    "org/powernukkitx/terra/delegate/PNXServerWorld$1.class": {
+      "before": "2818760440a408e03ec0ba2530809cb38b90cc3c60d0f48c4c9b6306b8e25d11",
+      "after": "8d0e821311339660dfb3bddae7bde28121da985293ec71b82f01d368402b76ba"
+    },
+    "org/powernukkitx/terra/delegate/PNXServerWorld$2.class": {
+      "before": "3a8091457f3626be43ff72ac893ccd9acc3903048be17be8395fec35cea775b8",
+      "after": "73fc32207b678a52f2d97e5b661cc22c25d817d9be257d72eec0f51835fae446"
+    },
+    "org/powernukkitx/terra/delegate/PNXServerWorld$PlacementTransaction.class": {
+      "before": "1997932f8597bfd6b162858282d5f0f8ab8bb8bdb88195092683d55e5c34a875",
+      "after": "38937c5e579010140c9c145414d565fa3d55243434b459a6fee730abadfca85d"
+    },
+    "org/powernukkitx/terra/delegate/PNXServerWorld$StagedTiles$Lease.class": {
+      "before": "a8606e8f7afb8918f341ec843f5094c15b4f6b2eebea057b83ecb018a54f6dfc",
+      "after": "fdd8297a8413e71dd9a7ea23eb2f2fee64f3c9d5715b8c0376b8b270d9a2931d"
+    },
+    "org/powernukkitx/terra/delegate/PNXServerWorld$StagedTiles.class": {
+      "before": "569b38c874d6758da04cfedb2cd5d1c463fe667504b2f43eece7d8ac8e9c2307",
+      "after": "8b28134169a3713e8acd38da7fb85f4b362a75aebe91c778d4bf147622468d06"
+    },
+    "org/powernukkitx/terra/delegate/PNXServerWorld.class": {
+      "before": "0307e54941458a3acd389177bbb678fe7b63d0fa28d1867c2fe24c982990bbaf",
+      "after": "820d10c125e3f0961c1dc219ad3bb1676b7d175916e216a1c2bf2f93683e295e"
+    },
+    "org/powernukkitx/terra/crosschunk/finalize/PnxChunkHandle.class": {
+      "before": "4e1f2dab7803d50d3761d842a1e7c04e55f2e529f5c990e852526d01f955a495",
+      "after": "ffa056312f7975a5451e37de6e20b8fdca9057392068b04bd3f31c4ff1358ecc"
+    },
+    "org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.class": {
+      "before": "716d97650bdd99b592e1f2df3ef42a79a0c5cd1f845f591a4b8622297c13e73a",
+      "after": "9812f838a230d1c615cc48bfa5c2719b46c92b3d86aeb6757c20d266b90c708c"
+    }
+  },
+  "changedProfileIds": [
+    "fantasy_spawn_village",
+    "fantasy_village"
+  ],
+  "publicApiUnchanged": true,
+  "unchangedOriginalProfileCount": 371,
+  "scopeLifecycleAndJournalClassesReplaced": false,
+  "heapGuardClassesReplaced": false,
+  "coreEntriesReplaced": false,
+  "overlaySha256": "b9deccdfd6dc7700a1395659b38a2c88ba5b1f1fff3bf49f038dce1d9d0e3ed6",
+  "diagnosticSha256": "fd5278fcde9c9325fd335acd9d738f62555eb74d23d9e3542c2acb6156d400ee",
+  "diagnosticReplacesOnly": "org/powernukkitx/terra/crosschunk/finalize/PnxChunkHandle.class",
+  "nativeWorldVerified": false
+}

@@ -112,6 +112,16 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         scheduler.beginClose();
     }
 
+    /**
+     * Report a late persistence failure, outside scheduler/runtime locks. Task failures already
+     * reach Core through their futures; a post-COMPLETE acknowledgement needs this explicit bridge.
+     */
+    public void reportJournalFailure(Throwable failure) {
+        scheduler.observeFailure(failure);
+        var permanent = org.powernukkitx.level.generator.PermanentGenerationException.find(failure);
+        if (permanent != null) level.haltChunkGeneration(permanent);
+    }
+
     public String worldKey(){return worldKey;}
     public CrossChunkDependencyScheduler scheduler(){return scheduler;}
     public CompletableFuture<Void> registerTarget(ChunkPos target,int maxReachBlocks,boolean requestDependencies){
@@ -137,6 +147,8 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         Objects.requireNonNull(starter, "starter");
         CompletableFuture<Void> created;
         synchronized (this) {
+            try { scheduler.ensureHealthy(); }
+            catch (RuntimeException failure) { return CompletableFuture.failedFuture(failure); }
             if (state != State.OPEN || shutdownStarted) return CompletableFuture.failedFuture(
                     new IllegalStateException("Generation journal runtime is "
                             + (shutdownStarted ? "shutting down" : state)));
@@ -150,6 +162,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         try {
             started = Objects.requireNonNull(starter.get(), "target finalization future");
         } catch (Throwable failure) {
+            scheduler.observeFailure(failure);
             synchronized (this) {
                 activeTargetFinalizations.remove(target, created);
                 notifyAll();
@@ -158,8 +171,9 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             return created;
         }
         started.whenComplete((ignored, failure) -> {
+            scheduler.observeFailure(failure);
             synchronized (PnxGenerationJournalRuntime.this) {
-                if (failure != null) activeTargetFinalizations.remove(target, created);
+                if (failure != null && !pendingFinalizations.containsKey(target)) activeTargetFinalizations.remove(target, created);
                 PnxGenerationJournalRuntime.this.notifyAll();
             }
             // Complete outside the runtime monitor: dependent callbacks are external code.
@@ -236,6 +250,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             ChunkPos target, ChunkFinalizationCoordinator.Prepared<?> prepared) throws IOException {
         Objects.requireNonNull(target, "target");
         Objects.requireNonNull(prepared, "prepared");
+        scheduler.ensureHealthy();
         if (state == State.CLOSED || !activeTargetFinalizations.containsKey(target)
                 || pendingFinalizations.get(target) != prepared) {
             throw new IOException("Target finalization is no longer owned by this runtime: " + target);
@@ -271,6 +286,9 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         }
         try {
             projection.run();
+        } catch (RuntimeException failure) {
+            scheduler.observeFailure(failure);
+            throw failure;
         } finally {
             synchronized (this) {
                 activeProjections--;
@@ -281,7 +299,8 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
 
     /** Non-blocking, queue-aware source-anchor request. False means PNX's generation queue was full. */
     private boolean requestAnchor(ChunkPos anchor){
-        if(journal.isAnchorCompleted(worldKey,anchor)){
+        ensureOpen();
+        if(scheduler.isAnchorComplete(anchor)){
             traceAnchorRequest(anchor, "journal-complete");
             return true;
         }
@@ -289,7 +308,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         // with existing owners and atomically raises a lower ceiling, never downgrading a view.
         IChunk loaded=level.getChunkIfLoaded(anchor.x(),anchor.z());
         if(loaded!=null&&loaded.getChunkState().canSend()){
-            if (journal.isAnchorStarted(worldKey, anchor) && !journal.isAnchorCompleted(worldKey, anchor)) {
+            if (readAnchorStarted(anchor) && !scheduler.isAnchorComplete(anchor)) {
                 // Crash recovery: this exact anchor had entered Terra population but never committed
                 // its completion marker. Re-run only the population tail from GENERATED.
                 loaded.setChunkState(org.powernukkitx.level.format.ChunkState.GENERATED);
@@ -306,12 +325,22 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         level.requestChunkGenerationToState(anchor.x(), anchor.z(), ChunkGenerationState.NEEDS_POPULATION)
                 .whenComplete((chunk, failure) -> {
                     if (failure != null) {
+                        scheduler.observeFailure(failure);
                         traceAnchorRequest(anchor, "request-failed-" + failure.getClass().getSimpleName());
                     } else {
                         traceAnchorRequest(anchor, "pnx-state-reached-" + chunk.getGenerationState());
                     }
                 });
         return true;
+    }
+
+    private boolean readAnchorStarted(ChunkPos anchor) {
+        try {
+            return CrossChunkDependencyScheduler.journalRead(journal, () -> journal.isAnchorStarted(worldKey, anchor));
+        } catch (RuntimeException failure) {
+            scheduler.observeFailure(failure);
+            throw failure;
+        }
     }
 
     private static void traceAnchorRequest(ChunkPos anchor, String outcome) {
@@ -327,6 +356,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     }
 
     private void ensureOpen() {
+        scheduler.ensureHealthy();
         if (state != State.OPEN || shutdownStarted) {
             throw new IllegalStateException("Generation journal runtime is "
                     + (shutdownStarted ? "shutting down" : state));
@@ -376,7 +406,9 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                     }
                 }
                 if (prepared != null && System.nanoTime() - deadline < 0) {
-                    if (prepared.alreadyApplied()) {
+                    if (scheduler.hasJournalFailure()) {
+                        deferPreparedTargetDuringClose(target, prepared, "journal failed; WAL replay required");
+                    } else if (prepared.alreadyApplied()) {
                         deferPreparedTargetDuringClose(target, prepared, "already durably acknowledged");
                     } else if (!prepared.chunk().isGenerationComplete()) {
                         deferPreparedTargetDuringClose(target, prepared,

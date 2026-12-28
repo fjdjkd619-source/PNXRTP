@@ -45,8 +45,7 @@ final class JournalEventSpool implements AutoCloseable {
     }
 
     void append(JournalEvent event) throws IOException {
-        ensureWritable();
-        if (eventCount >= MAX_EVENTS) throw new IOException("Event spool event-count limit exceeded");
+        ensureEventCapacity();
         JournalEvent checkedEvent = Objects.requireNonNull(event, "event");
         long estimatedBytes;
         JournalHeapBudget.Lease estimateGuard = JournalHeapBudget.reserve(2L * 1024L * 1024L);
@@ -75,17 +74,15 @@ final class JournalEventSpool implements AutoCloseable {
      * frame reservation; no event materialization or re-encoding. */
     void appendValidatedBlockOnlyV4(byte[] frame) throws IOException {
         ensureWritable();
-        if (eventCount >= MAX_EVENTS || frame.length < 11 || frame[0] != 4 || frame[1] != 1)
+        ensureEventCapacity();
+        if (frame.length < 11 || frame[0] != 4 || frame[1] != 1)
             throw new IOException("Invalid validated v4 placement history");
         appendEncoded(frame, 1, frame.length - 1);
     }
 
     private void appendEncoded(byte[] payload, int from, int length) throws IOException {
-        if (length == 0 || length > MAX_EVENT_BYTES)
-            throw new IOException("Event spool record length is outside the accepted range");
+        ensureEncodedCapacity(length);
         long recordBytes = Integer.BYTES + (long) length + Integer.BYTES;
-        if (recordBytes > MAX_SPOOL_BYTES - bytesWritten)
-            throw new IOException("Event spool disk quota exceeded");
         CRC32C crc = new CRC32C();
         crc.update(payload, from, length);
         // The maintenance envelope is headroom for other scratch artifacts, not a substitute
@@ -145,6 +142,22 @@ final class JournalEventSpool implements AutoCloseable {
 
     int eventCount() {
         return eventCount;
+    }
+
+    /** Shared hard format bound, also checked by PlacementJournal before durable append. */
+    void ensureEventCapacity() throws IOException {
+        ensureWritable();
+        if (eventCount >= MAX_EVENTS) throw new JournalCapacityException("Event spool event-count limit exceeded");
+    }
+
+    /** Exact encoded-record admission, shared with the WAL preflight. */
+    void ensureEncodedCapacity(int length) throws IOException {
+        ensureEventCapacity();
+        if (length <= 0 || length > MAX_EVENT_BYTES)
+            throw new JournalCapacityException("Event spool record length is outside the accepted range");
+        long recordBytes = Integer.BYTES + (long) length + Integer.BYTES;
+        if (recordBytes > MAX_SPOOL_BYTES - bytesWritten)
+            throw new JournalCapacityException("Event spool disk quota exceeded");
     }
 
     long bytesWritten() {
