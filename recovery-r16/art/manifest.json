@@ -6937,10 +6937,26 @@
     "pack.yml": {
       "before": "36827b49697e5543be00a56b27788ceaf4704f815f61a1b0aab3643e188a5755",
       "after": "1e01f364508de65c43fae85479ef7050bc9acac6eafcb6c5277828cd106181c0"
+    },
+    "biome-distribution/stages/climate/elevation.yml": {
+      "before": "0989b1e16603772753d2edd850ce97baaa4a5650ffa8fd8c2ca61e3e9795f2c1",
+      "after": "06e737fc2658b3be90cb1a28aad72b44d0ba0c20f042227ef1eb8162637bf2ce"
+    },
+    "biome-distribution/stages/add_islands.yml": {
+      "before": "e683b663e8fbd21979745bacf5b09f04301973c06f1dc922ae4f1add452e7f0a",
+      "after": "99d693865f9662f7e47b0e4b360c83c9c9be3f680d6e792f2d60000a49961e9f"
+    },
+    "biome-distribution/stages/add_large_spot_coast.yml": {
+      "before": "f4df67967df3fb49b5efd353999223ec8026fffee9d184801540405cedaa0084",
+      "after": "9e4e90ef57943cbb8a5615753853579f579ce956e5491755cfd90eb55d163aa2"
+    },
+    "biome-distribution/stages/add_rivers.yml": {
+      "before": "a57809c4c84a23c0fa5594353881a20af0a9e3e03e70b923e37b3cbf5652db9d",
+      "after": "8abcf65d272f5bd65cbcbb600436f7992d42ed0d2bc79e1965d3432b464e8d25"
     }
   },
-  "candidate_tree_sha256": "d4607f34ccc5cfb75152c027779505e995041294d6f68ea29911fd175acdd9d0",
+  "candidate_tree_sha256": "d3ab7b2901b8b768e118d6307e48ecda07f21add8b912e4a25cc2cb68043824f",
   "candidate_files": 1591,
-  "changed_or_new_paths": 157,
-  "base_unchanged_files": 1434
+  "changed_or_new_paths": 161,
+  "base_unchanged_files": 1430
 }

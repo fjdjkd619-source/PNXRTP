@@ -97,6 +97,15 @@ class StaticGateTest(unittest.TestCase):
             self.assertFalse(gate.verified_static_entry(gate.STUDY08_ART_PACK,sid,good.replace(f'{n}, {n}, 0,','1, 1, 0,')))
             self.assertFalse(gate.verified_static_entry(gate.STUDY07_ART_PACK,sid,good))
 
+    def test_provider_recovery_requires_its_own_exact_provenance(self):
+        authors={**gate.ART_SCRIPTS, **gate.STUDY03_SCRIPTS, **gate.STUDY04_SCRIPTS, **gate.STUDY05_SCRIPTS, **gate.STUDY06_SCRIPTS, **gate.STUDY07_SCRIPTS, **gate.STUDY08_SCRIPTS}
+        for sid,(sha,n) in authors.items():
+            row=f'{n}, {n}, 0, {gate.PROVIDER_RECOVERY_ART_PACK}; exact literal authored voxel proof sha256={sha};'
+            self.assertTrue(gate.verified_static_entry(gate.PROVIDER_RECOVERY_ART_PACK,sid,row))
+            self.assertFalse(gate.verified_static_entry(gate.STUDY08_ART_PACK,sid,row))
+            self.assertFalse(gate.verified_static_entry(gate.PROVIDER_RECOVERY_ART_PACK,sid,row.replace(sha,'0'*64)))
+            self.assertFalse(gate.verified_static_entry(gate.PROVIDER_RECOVERY_ART_PACK,sid,row.replace(f'{n}, {n}, 0,','1, 1, 0,')))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -16,6 +16,7 @@ DESIGNS={**STUDY01_02, **STUDY03, **STUDY04, **STUDY05, **STUDY06, **STUDY07, **
 from preview import route_audit
 from feature_routes import apply_routes, pin_addons
 from biomes.biome_art_recipe import build as build_biomes,apply as apply_biomes,tree
+from biomes.compose_provider_recovery import compose as recover_provider
 
 BASE='d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0'
 HERE=Path(__file__).resolve().parent
@@ -25,7 +26,7 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def full_bounds(v):
     yy,zz,xx=np.where(v.a!=0);return [int(xx.min()-v.radius),int(yy.min()+v.low),int(zz.min()-v.radius),int(xx.max()-v.radius),int(yy.max()+v.low),int(zz.max()-v.radius)]
 
-def compose(source,output,proof):
+def compose(source,output,proof,provider_recovery=True):
     if tree(source)!=(BASE,1557):raise ValueError('wrong restored benchmark source tree')
     if output.exists() or proof.exists():raise ValueError('destination already exists')
     with tempfile.TemporaryDirectory() as t:
@@ -75,6 +76,17 @@ def compose(source,output,proof):
     for rel,rec in json.loads((HERE/'biomes/manifest.json').read_text())['files'].items():result['files'][rel]=rec
     for rel in [*apply_routes(output),pin_addons(output)]:
         result['files'][rel]={'before':sha(source/rel),'after':sha(output/rel)}
+    if provider_recovery:
+        # Only the exact Study08 tree can receive the previous provider repairs.
+        # The independently composed candidate has precisely four changed files.
+        with tempfile.TemporaryDirectory() as t:
+            recovered=Path(t)/'provider'
+            route_proof=recover_provider(output,recovered)
+            for rel,expected_sha in route_proof['changed'].items():
+                if sha(recovered/rel)!=expected_sha:raise AssertionError('provider source checksum')
+                shutil.copyfile(recovered/rel,output/rel)
+                result['files'][rel]={'before':sha(source/rel),'after':sha(output/rel)}
+        if tree(output)[0]!=route_proof['candidate']:raise AssertionError('provider recovery composition mismatch')
     actual={p.relative_to(source).as_posix():sha(p) for p in source.rglob('*') if p.is_file()}
     new={p.relative_to(output).as_posix():sha(p) for p in output.rglob('*') if p.is_file()}
     delta={k:{'before':actual.get(k),'after':new.get(k)} for k in actual.keys()|new.keys() if actual.get(k)!=new.get(k)}
@@ -90,5 +102,5 @@ def compose(source,output,proof):
     return result
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('output',type=Path);p.add_argument('proof',type=Path);a=p.parse_args();compose(a.source,a.output,a.proof)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('output',type=Path);p.add_argument('proof',type=Path);p.add_argument('--legacy-study08',action='store_true');a=p.parse_args();compose(a.source,a.output,a.proof,provider_recovery=not a.legacy_study08)
 if __name__=='__main__':main()
