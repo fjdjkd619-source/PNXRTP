@@ -27,7 +27,7 @@ public final class TargetIndexInsertionTest {
         byte[] unordered = entry.clone();
         System.arraycopy(entry, 4, unordered, 36, 32);
         reject(unordered, ids.first());
-        if (PlacementJournal.MAX_TARGET_LINKS != 515625L) throw new AssertionError("budget");
+        if (JournalTargetIndex.MAX_MUTATION_BYTES != 16_500_000L) throw new AssertionError("budget");
         entry[0] = 0; // invalid count encoding
         reject(entry, ids.first());
         System.out.println("TargetIndexInsertionTest PASS");
