@@ -1,5 +1,9 @@
 # PNXRTP — предварительный пакет восстановления Codex
 
+## 2026-12-28 — Study03 architecture drafts
+
+Five additional independent architectural models, 36/36 flat proxy goals, 5/5 connected geometry, 40/40 guard-native trials (2×4 per model), 391/391 bounds, 25 native materials. Separate draft tree 0938753d…; production routed tree remains 1c321b92… and prior 10 are preserved. See recovery-r16/art/STUDY03_RU.md, compose_study03.py and evidence/study03. Next combine after exact pin regeneration/clean CI, then natural placement and art acceptance. Accepted structures 0/150, biomes 0/60; no client or Nexuz.
+
 ## 2026-12-28 — profile hot path, pack identity regression
 
 Current full reach strict 420s local gating still 0/5. In-process opt-in JFR succeeds without jcmd; exact CI adapter baseline 2796/6084 execution samples on BiomeTagFlattener.index. Terra patch65 restores an identity-safe tag index cache, native old/new test 200000 lookups → 1 for same pack, preserves missing tags and cross-pack/concurrent answers. New CI contract; clean build, exact full provider/terrain hash equivalence and profile comparison pending. Details in validation/evidence/routed-art-runtime/biome-cache-profile.md. No WAL durability or bounds changes, no Nexuz deployment. Continue from full branch, preserve art and all 62 sections.
