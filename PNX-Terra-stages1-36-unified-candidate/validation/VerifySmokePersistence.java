@@ -260,6 +260,10 @@ public final class VerifySmokePersistence {
         require(!winners.isEmpty(),"no projected cells for physical comparison "+pos);
         int[] counts=new int[2]; var failures=new ArrayList<String>();int differences=0;
         var codes=new IdentityHashMap<BlockState,byte[]>();
+        boolean verbose=Boolean.getBoolean("pnx.verify.verbosePhysicalFailures");
+        Map<String,PlacementRecord> byId=new HashMap<>();
+        List<PhysicsIntent> physics=verbose?PlacementProjection.resolvePhysics(targets.get(pos),pos):List.of();
+        if(verbose)for(var record:targets.get(pos))byId.put(record.key().stableId(),record);
         for(var e:winners.entrySet()) {
             var c=e.getKey();
             require(c.y()>=-64 && c.y()<=319, "write out of checked native height "+c);
@@ -271,6 +275,14 @@ public final class VerifySmokePersistence {
             if(!Arrays.equals(canonical,expected)){
                 differences++;
                 if(failures.size()<5)failures.add(c+" expected="+PnxBlockStateCodec.decode(expected)+" stored="+actual);
+                if(verbose && differences<=2048){
+                    var record=byId.get(e.getValue().placementId());
+                    long adjacent=physics.stream().filter(PhysicsIntent::applyPhysics).filter(i->Math.abs(i.x()-c.x())+Math.abs(i.y()-c.y())+Math.abs(i.z()-c.z())<=1).count();
+                    long column=physics.stream().filter(PhysicsIntent::applyPhysics).filter(i->i.x()==c.x()&&i.z()==c.z()).count();
+                    System.out.printf("PHYSICAL_MISMATCH x=%d y=%d z=%d layer=%d expected=%s actual=%s root=%s feature=%s key=%s adjacentPhysics=%d columnPhysics=%d%n",
+                        c.x(),c.y(),c.z(),c.layer(),PnxBlockStateCodec.decode(expected).getIdentifier(),actual.getIdentifier(),
+                        record.key().structureId(),record.key().featureId(),e.getValue().placementId(),adjacent,column);
+                }
             }
         }
         System.out.printf("Physical WAL/LevelDB %s cells=%d layer0=%d layer1=%d differences=%d%n",pos,winners.size(),counts[0],counts[1],differences);

@@ -1,5 +1,9 @@
 # PNXRTP — предварительный пакет восстановления Codex
 
+## 2026-12-28 — real second copied resume reached five ACK, physical gate found gravel physics
+
+On isolated copy from first resume, 295s after targets requested reached 5/5 native persisted logs and graceful stop. Not a fresh-run pass. Raw CRC 325511 frames, 322776 placements, 1365/1365 completed anchors, 5 actual ACK, all five full 1089 envelopes. WAL ff299c0d…, source prefix unchanged. Independent raw LevelDB strict verifier FAIL 20 of 6567 mismatched; 4 chunks exact, east 20 differences. All ten gravel source removals map to ten lower gravel additions in same 5 columns (GRAVEL_DEPOSITS + UNDERGROUND_WATER_LAKES physics intents), strong compatible falling physics evidence; no blanket exception/acceptance. Added verbose diagnostic only. Next controlled native physics and prephysics synchronous physical snapshot, prove genuine transition without weakening strict gate. Separate cold copied reopen in progress. Full 5-root locator witness 16 observations for four roots, vault no sample (bounded search); site fit still open; patch67 inactive. See second-resume-physical.md, second-resume-gravel-conservation.json, and study04-natural-fit.tsv.
+
 ## 2026-12-28 — clean 20-model CI and real copied-world resume
 
 CI 52381890934 SUCCESS on b91ee971, public grouped recovery now clean-built and 20 art models in exact c0137703… pack. First actual copy opened 105365 events/534 anchors (55.608s recovery), resumed 607 additional to total 1141, CRC261764, original WAL prefix identical, child0; 0/5 at 420+660s, north barrier 1089/1089 and apply-ready but no durable target before stop. Second copy restart started using validated stopped source; continue actual evidence, do not claim fresh runtime acceptance. See validation/evidence/routed-art-runtime/first-copied-world-resume.md.
