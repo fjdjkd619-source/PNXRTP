@@ -214,8 +214,12 @@ for arg in "${args[@]}"; do
   # Keep the replayed CI Core aligned with registered intermediate target semantics.
   git -C "$PNX" apply --check "$ROOT/patches/53f-stable-intermediate-demand.patch"
   git -C "$PNX" apply "$ROOT/patches/53f-stable-intermediate-demand.patch"
+  install -D "$ROOT/source/org/powernukkitx/level/generator/PermanentGenerationException.java" \
+    "$PNX/src/main/java/org/powernukkitx/level/generator/PermanentGenerationException.java"
+  git -C "$PNX" apply --check "$ROOT/patches/64-core-permanent-generation-failure.patch"
+  git -C "$PNX" apply "$ROOT/patches/64-core-permanent-generation-failure.patch"
   # These tests must execute on the replayed Core, not a separate source checkout.
-  for test in BoundedGenerationDemandTest ReplayedBoundedGenerationTest; do
+  for test in BoundedGenerationDemandTest ReplayedBoundedGenerationTest PermanentGenerationFailureTest; do
     install -D "$ROOT/validation/$test.java" \
       "$PNX/src/test/java/org/powernukkitx/level/generator/$test.java"
   done

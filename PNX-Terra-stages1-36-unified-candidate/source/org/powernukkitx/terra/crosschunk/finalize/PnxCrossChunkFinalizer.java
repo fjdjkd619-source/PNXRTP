@@ -116,7 +116,7 @@ public final class PnxCrossChunkFinalizer {
             runtime.clearPendingFinalization(target, prepared);
             LOGGER.info("[PNX-Terra] Cross-chunk target persisted chunk={}", target);
         } catch (IOException | RuntimeException failure) {
-            runtime.scheduler().observeFailure(failure);
+            runtime.reportJournalFailure(failure);
             throw failure;
         } finally {
             runtime.endTargetPersistence(target);

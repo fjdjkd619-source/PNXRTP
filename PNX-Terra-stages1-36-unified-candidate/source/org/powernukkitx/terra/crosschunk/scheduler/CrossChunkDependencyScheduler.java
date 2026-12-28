@@ -695,7 +695,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
     }
 
     /** Permanent for this scheduler instance: recovery requires closing and reopening the journal. */
-    public static final class JournalFailureException extends RuntimeException {
+    public static final class JournalFailureException extends org.powernukkitx.level.generator.PermanentGenerationException {
         private static final long serialVersionUID = 1L;
         private JournalFailureException(Throwable cause) {
             super("Generation journal failed; dependency generation halted until reopen/recovery", cause);
