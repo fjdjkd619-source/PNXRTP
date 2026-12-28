@@ -1,0 +1,31 @@
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import verified_catalog_proof as gate
+from audit_spawn_village_bounds import HASHES
+from r16_bench_natural_profiles import ISLAND
+
+
+class StaticGateTest(unittest.TestCase):
+    def test_existing_proof_and_reject_fallback(self):
+        self.assertTrue(gate.verified_static_entry("legacy", "fantasy_village", "generated static interval proof"))
+        self.assertFalse(gate.verified_static_entry(gate.BENCH_PACK, "fantasy_village", "generated static interval proof RUNTIME_BOUNDED_FALLBACK"))
+        self.assertFalse(gate.verified_static_entry(gate.BENCH_PACK, "fantasy_village", None))
+
+    def test_exact_pack_scoped_and_pinned_proofs(self):
+        scoped = gate.BENCH_PACK + "; closed scoped pure-block interval proof incl both conditional outcomes"
+        self.assertTrue(gate.verified_static_entry(gate.BENCH_PACK, "fantasy_abandoned_mine", scoped))
+        self.assertFalse(gate.verified_static_entry("archive-sha256:" + "0" * 64, "fantasy_abandoned_mine", scoped))
+        village = "22666, 22666, 0, fantasy_village.tesf sha256=" + HASHES["fantasy_village"] + "; exact literal-cuboid audit + hash-pinned wrapper"
+        self.assertTrue(gate.verified_static_entry(gate.BENCH_PACK, "fantasy_village", village))
+        self.assertFalse(gate.verified_static_entry(gate.BENCH_PACK, "fantasy_village", village.replace("22666", "1")))
+        natural = "1489427, 1489427, 0, " + gate.BENCH_PACK + f"; Terra 016961c19; exact bench script sha256={ISLAND};"
+        self.assertTrue(gate.verified_static_entry(gate.BENCH_PACK, "fantasy_floating_island", natural))
+        self.assertFalse(gate.verified_static_entry(gate.BENCH_PACK, "fantasy_dragon_roost", natural))
+        self.assertFalse(gate.verified_static_entry(gate.BENCH_PACK, "fantasy_floating_island", natural.replace(ISLAND, "0" * 64)))
+
+
+if __name__ == "__main__":
+    unittest.main()

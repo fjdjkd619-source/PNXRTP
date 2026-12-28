@@ -30,15 +30,20 @@ done
 # CI must first migrate the pinned ConfigPack, audit its full inventory and
 # generate this catalog from the exact post-overlay TerraScript sources.
 echo "[PNX-Terra] Stage 48 catalog preflight: start"
-python3 - "$ROOT/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java" <<'PY'
+python3 - "$ROOT/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java" "$ROOT/tools" <<'PY'
 from pathlib import Path
 import re
 import sys
+sys.path.insert(0, sys.argv[2])
+from verified_catalog_proof import verified_static_entry
 
 path = Path(sys.argv[1])
 if not path.is_file():
     raise SystemExit(f"Missing generated Origen bounds catalog: {path}")
 source = path.read_text(encoding="utf-8")
+pack = re.search(r'public static final String PACK_SOURCE = "([^"\n]+)";', source)
+if pack is None:
+    raise SystemExit("Generated Origen catalog has no source provenance")
 if re.search(r"private static final Map<String, ScriptBoundsProfile> PROFILES = Map\.of\(\);", source):
     raise SystemExit("OrigenBoundsCatalog is the deny-all placeholder; generate it from the migrated ConfigPack before applying patches")
 entries = re.findall(r'Map\.entry\("([^"]+)", profile\("\1",', source)
@@ -191,8 +196,8 @@ if missing:
 for structure_id in sorted(required):
     entry = next((line for line in source.splitlines()
                   if f'Map.entry("{structure_id}", profile("{structure_id}",' in line), None)
-    if entry is None or "generated static interval proof" not in entry:
-        raise SystemExit(f"{structure_id} lacks a generated static interval proof; refusing to build")
+    if not verified_static_entry(pack.group(1), structure_id, entry):
+        raise SystemExit(f"{structure_id} lacks a recognized generated static proof; refusing to build")
 if "UNVERIFIED_DENY_ALL; unknown structure id" not in source:
     raise SystemExit("Origen catalog is missing the required unknown-ID deny-all fallback")
 if 'Map.entry("<unverified-deny-all>"' in source:
