@@ -1,5 +1,8 @@
 # PNXRTP / Fantasy R16 – проверяемая матрица текущей приёмки
 
+**Сохранение и восстановление (новый реальный локальный диагностический результат):** два последовательных перезапуска изоляционной копии после fresh failure, 1365/1365 anchors, 5 ACK; затем отдельное холодное подключение серверных targets 5/5 с идентичными digest, WAL и всеми пятью raw terrain section fingerprints. Строгий physical winner check по-прежнему FAIL20/6567 в east chunk, четыре target exact. Все разницы совместимы с десятью перемещениями гравия вниз в пяти колоннах; причинный тест ещё нужен. [Доказательства](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/second-resume-physical.md). Не считать fresh deadline, физическую или реальную серверную приёмку закрытой.
+
+
 **Восстановление производных индексов (локальная лабораторная проверка):** полный реальный WAL 105365 кадров, обычное открытие 382,448 с, grouped 52,494 с, 9302/9302 файла (56 924 570 байт) идентичны; public constructor candidate 79,419 с при конкурирующем тесте. 32/32 native journal tests, 2 SIGKILL и 9 fault controls. [Доказательства](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/full-105365-recovery.md). WAL/LevelDB sync не ослаблен, нет заявления о Nexuz или полной 5/5 runtime-приёмке; clean CI новой ветки и отдельный actual resume впереди.
 
 

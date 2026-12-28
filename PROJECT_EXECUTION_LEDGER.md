@@ -1,5 +1,9 @@
 # PNXRTP — журнал исполнения и восстановленная хронология
 
+## 2026-12-28 — first real resumed 5/5 and cold reload
+
+Three successive isolated runs with unchanged exact pack, 1365/1365 anchors, 325511 WAL frames, 5 ACK; third native resume 295s to 5/5, then cold probe 194s to RESTART COMPLETE with all five exact digests, byte-identical WAL and five raw terrain hashes. Strict physical winner comparison fails 20/6567 cells in east chunk, 4/5 chunks exact; all 20 fit ten falling gravel moves across five columns after water physics, still requires controlled proof. Not fresh 420s pass; no Nexuz or client. Terrain placement fit diagnostic on 4 Study04 roots reveals unsupported foundations; rare vault not sampled. Patch67 exact detached solid surface experiment 8704/8704 columns matched, inactive.
+
 ## 2026-12-28 — Study04, grouped derived recovery
 
 Clean patch66 runtime fresh 534 anchors, 0/5 strict 420s, child0. Full actual WAL 105365 CRC frames: legacy replay 382448ms, grouped 52494ms locally, 9302/9302 shards byte-identical. Public default candidate grouped preserves exact WAL and all 32 native journal tests; 2 SIGKILL +9 injected force/move/reconcile failures, stale derived discard, checkpoint and live append forces verified. Real copied world resume pending. 20 authored architectures integrated in exact Study04 c0137703…, 160/160 native guarded, 149 proxy goals, 658 states, 169 routes, 391 bounds; clean combined CI next. No host/client or full art acceptance.
