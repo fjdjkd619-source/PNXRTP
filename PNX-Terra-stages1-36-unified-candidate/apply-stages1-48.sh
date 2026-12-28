@@ -252,6 +252,7 @@ for file in \
   "crosschunk/scheduler/CrossChunkDependencyScheduler.java" \
   "crosschunk/finalize/ChunkFinalizationCoordinator.java" \
   "crosschunk/finalize/PnxCrossChunkFinalizer.java" \
+  "crosschunk/lifecycle/PlacementScopeLifecycle.java" \
   "crosschunk/lifecycle/RuntimeCloseSequence.java"; do
   install -D "$ROOT/source/org/powernukkitx/terra/$file" \
     "$ADAPTER/src/main/java/org/powernukkitx/terra/$file"
@@ -262,6 +263,7 @@ for file in \
   "crosschunk/scheduler/CrossChunkDependencyScheduler.java" \
   "crosschunk/finalize/ChunkFinalizationCoordinator.java" \
   "crosschunk/finalize/PnxCrossChunkFinalizer.java" \
+  "crosschunk/lifecycle/PlacementScopeLifecycle.java" \
   "crosschunk/lifecycle/RuntimeCloseSequence.java"; do
   cmp "$ROOT/source/org/powernukkitx/terra/$file" \
     "$ADAPTER/src/main/java/org/powernukkitx/terra/$file"

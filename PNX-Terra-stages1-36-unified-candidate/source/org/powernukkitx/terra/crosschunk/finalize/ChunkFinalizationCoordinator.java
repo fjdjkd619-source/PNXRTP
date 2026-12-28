@@ -8,6 +8,9 @@ import org.powernukkitx.terra.crosschunk.journal.PlacementRecord;
 import org.powernukkitx.terra.crosschunk.journal.PhysicsIntent;
 
 import java.io.IOException;
+
+import static org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.journalOperation;
+import static org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.journalRead;
 import java.util.List;
 import java.util.NavigableMap;
 import java.util.Objects;
@@ -48,9 +51,9 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
     public String projectForLighting(ChunkPos target, Supplier<C> loadedOnlyLookup) {
         C chunk = loadedOnlyLookup.get();
         validate(target, chunk);
-        List<PlacementRecord> records = journal.placementsFor(target);
+        List<PlacementRecord> records = journalRead(journal, () -> journal.placementsFor(target));
         String digest = PlacementDigest.compute(records, target);
-        if (journal.isChunkApplied(worldKey, target, digest)) {
+        if (journalRead(journal, () -> journal.isChunkApplied(worldKey, target, digest))) {
             throw new FinalizationException("Refusing to regenerate an acknowledged target without storage: " + target);
         }
         applyBlocks(target, chunk, records);
@@ -79,12 +82,12 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
         return dependencyBarrier.thenApplyAsync(ignored -> {
             C chunk = loadedOnlyLookup.get();
             validate(target, chunk);
-            List<PlacementRecord> records = journal.placementsFor(target);
+            List<PlacementRecord> records = journalRead(journal, () -> journal.placementsFor(target));
             String digest = PlacementDigest.compute(records, target);
             if (projectedDigest != null && !projectedDigest.equals(digest)) {
                 throw new FinalizationException("Projection changed before lighting promotion: " + target);
             }
-            boolean alreadyApplied = journal.isChunkApplied(worldKey, target, digest);
+            boolean alreadyApplied = journalRead(journal, () -> journal.isChunkApplied(worldKey, target, digest));
             if (!alreadyApplied && projectedDigest == null) applyBlocks(target, chunk, records);
             if (!alreadyApplied) chunk.rememberProjectedBaseWrites(records);
             // Resolve before touching actors. No decoded record graph is needed by the level queue.
@@ -129,10 +132,10 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
         C current = loadedOnlyLookup.get();
         validate(prepared.target, current);
         if (current != prepared.chunk) throw new IOException("Target chunk instance changed before persistence: " + prepared.target);
-        String currentDigest = journal.placementDigestFor(prepared.target);
+        String currentDigest = journalOperation(journal, () -> journal.placementDigestFor(prepared.target));
         if (!currentDigest.equals(prepared.digest))
             throw new IOException("Projection changed after prepare; refusing to publish stale target " + prepared.target);
-        if (journal.isChunkApplied(worldKey, prepared.target, prepared.digest)) return;
+        if (journalRead(journal, () -> journal.isChunkApplied(worldKey, prepared.target, prepared.digest))) return;
         boolean durableSaved = false;
         try {
             current.saveDurably();
@@ -140,7 +143,7 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
             current.confirmEntitySpawnIntents();
             current.confirmBlockEntityIntents();
             if (!prepared.physics.isEmpty()) current.applyPhysicsIntents(prepared.physics);
-            journal.appendChunkApplied(worldKey, prepared.target, prepared.digest);
+            journalOperation(journal, () -> journal.appendChunkApplied(worldKey, prepared.target, prepared.digest));
         } catch (Exception failure) {
             if (!durableSaved) {
                 try {
