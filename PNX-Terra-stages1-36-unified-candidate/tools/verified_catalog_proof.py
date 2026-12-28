@@ -9,7 +9,8 @@ BENCH_PACK = "archive-sha256:d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b
 
 ART_PACK = "archive-sha256:335d9d1072765bc6bac2a05af3ea94d8de2e0b5853002831d8ebebca6fca9c57"
 ROUTED_ART_PACK = "archive-sha256:1c321b925ce9796fc46eb5bcfc1bb224752f5b6ada6a0d54b8522c351dc7ad63"
-ART_PACKS = (ART_PACK, ROUTED_ART_PACK)
+STUDY03_ART_PACK = "archive-sha256:0938753d0232ffe77f6ffcf92600a8b9adc01613f7dfd656118df2ccdc54ba6e"
+ART_PACKS = (ART_PACK, ROUTED_ART_PACK, STUDY03_ART_PACK)
 # Routed art changes only four feature lists and pinned addon constraints, not any script.
 ART_SCRIPTS = {
     'fantasy_star_dome': ('cf991181ad09613db322d67bacc5e4f752ecac82283947b215d2a77abf73637e', 66635),
@@ -24,12 +25,21 @@ ART_SCRIPTS = {
     'fantasy_silk_prison': ('241e7cea6e386a6efa882bd1a3b3f2fddb995f32326794e132049d8e06adbbdf', 51936),
 }
 
+STUDY03_SCRIPTS = {
+    'fantasy_castle_keep': ('2b04e4188d9e96b4b1eccf20d9feec26d5962dec934fd50a893a7933d0c999af', 147486),
+    'fantasy_royal_archive': ('f3f2e5ac52f4dc0f725eb914e7a05cdbf5bde5e6d62f7c2deda1220cd4d01bdc', 77777),
+    'fantasy_pilgrim_hospice': ('bfdc1c91ca4c2bec6f1a225b5ed888b805965ea9de6e235d4bdd3ffe1d9192dd', 28276),
+    'fantasy_charcoal_kiln': ('95bd0a9ffd12c9f7fcf8fc0679dbf64584a21144f5c95b18cb5e0ef5b2e4d1b0', 8704),
+    'fantasy_alpine_chapel': ('17dc0f5a52138071720a2931b1ddec8bd07ba2cbda83465310c72e3f763c2b72', 27210),
+}
+
 
 def verified_static_entry(pack_source: str, structure_id: str, entry: str | None) -> bool:
     if entry is None or "RUNTIME_BOUNDED_FALLBACK" in entry or "UNVERIFIED_DENY_ALL" in entry:
         return False
-    if pack_source in ART_PACKS and structure_id in ART_SCRIPTS:
-        sha, count = ART_SCRIPTS[structure_id]
+    authored = {**ART_SCRIPTS, **STUDY03_SCRIPTS} if pack_source == STUDY03_ART_PACK else ART_SCRIPTS
+    if pack_source in ART_PACKS and structure_id in authored:
+        sha, count = authored[structure_id]
         return (f"{pack_source}; exact literal authored voxel proof sha256={sha};" in entry
                 and f"{count}, {count}, 0," in entry)
     if "generated static interval proof" in entry:

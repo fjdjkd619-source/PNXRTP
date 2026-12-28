@@ -1,5 +1,9 @@
 # PNXRTP — журнал исполнения и восстановленная хронология
 
+## 2026-12-28 — Study03 / profiling
+
+Full branch recomposed exact art tree 0938753d…: 15 independent authored models, 120/120 flat native trials, 111 reachable proxy goals, 806191 occupied, 1193806 explicit cells. 391/391 profiles, 169/169 routes, 658/658 reverse native states, exact tree equals prior separate draft. Cache clean CI 52371402203 PASS; 51200 native provider observations/16 terrain checks unchanged. Strict 420s full reach still 0/5, 515 anchors, child graceful0, no proven end-to-end acceleration; former BiomeTagFlattener.index hot frame not sampled after cache. New integrated clean CI pending. No server deployment or full acceptance. Preserve 62 gates.
+
 ## 2026-12-28 — art study 02: 10 самостоятельных архитектур
 
 Новая группа: cliffside library, aspen moot hall, aqueduct, sky burial, silk prison. Exact art tree 335d9d10…; 1591 files, 107 delta paths, 10 авторских переделок, 618326 occupied, 904353 explicit cells, 75 reachable goals, 80/80 full native geometry/guard trials on pinned unified CI JAR. 391 profiles/276 static/115 runtime bounded, Stage48 preflight PASS. Все пять прежних скриптов и биомный overlay неизменны. Обновлены art registry, manifest и README. Полная художественная/естественная/клиентская приёмка 0/150 и 0/60; не зачитывать flat proof за эксплуатацию. Nexuz не изменён. Следующая группа: замки/крепости, крупные города, отдельные природные структуры и оставшиеся малые типовые корни.

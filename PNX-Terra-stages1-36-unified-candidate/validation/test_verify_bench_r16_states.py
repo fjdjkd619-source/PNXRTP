@@ -42,6 +42,18 @@ class BenchRegistryGateTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 GATE.states_for_inventory(data)
 
+    def test_study03_exact_inventory_identity(self):
+        data = self.fixture()
+        data["summary"]["config_pack_tree_sha256"] = GATE.STUDY03_ART_TREE
+        ids = data["block_mapping_audit"]["exact_or_normalized_matches"]
+        ids.extend(f"fixture:{n}" for n in range(646, 649))
+        fingerprint = hashlib.sha256(("\n".join(sorted([*ids, "minecraft:bed"])) + "\n").encode()).hexdigest()
+        with patch.object(GATE, "STUDY03_STATE_SHA256", fingerprint):
+            self.assertEqual(len(GATE.states_for_inventory(data)), 658)
+            ids[0] = "fixture:substituted"
+            with self.assertRaises(ValueError):
+                GATE.states_for_inventory(data)
+
     def test_refuses_new_unknown_and_wrong_tree(self):
         data = self.fixture()
         data["block_mapping_audit"]["missing_block_identifiers"]["minecraft:new_missing"] = ["other"]

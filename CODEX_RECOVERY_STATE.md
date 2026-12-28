@@ -1,12 +1,16 @@
 # PNXRTP — предварительный пакет восстановления Codex
 
+## 2026-12-28 — Study03 integrated and cache gate
+
+Recomposed from exact SHA256 Git base 4afda3bc… and restored 1557-file bench. New routed art tree 0938753d0232ffe77f6ffcf92600a8b9adc01613f7dfd656118df2ccdc54ba6e, 1591 files/118 deltas, exactly equals Study03 draft. All 15 art geometries 120/120 guarded native, 111/111 proxy goals, 658/658 native reverse states, 169 routes, 391 profiles (276 static, 115 finite runtime). Core 5c6feb78…, catalog-only diagnostic adapter 683bc3e2…; clean combined CI to be checked. Prior clean cache CI 52371402203 SUCCESS, 51200 coordinate hashes + 16 terrain chunks byte-identical across old/new. Full reach 256, strict 420s diagnostic 515 anchors, 0/5 targets, child0; old 475 profiled/518 unprofiled, no reliable end-to-end speed improvement. Tag index first-frame samples 2796/6084 → 0/4235; derived-index fsync and extrusion/noise next measured hotspots. See validation/evidence/routed-art-runtime/biome-cache-profile.md. No Nexuz or client; full acceptance 0/150 and 0/60. Next: clean integrated CI, bounded journal/placement performance tests, continue all remaining art.
+
 ## 2026-12-28 — Study03 architecture drafts
 
 Five additional independent architectural models, 36/36 flat proxy goals, 5/5 connected geometry, 40/40 guard-native trials (2×4 per model), 391/391 bounds, 25 native materials. Separate draft tree 0938753d…; production routed tree remains 1c321b92… and prior 10 are preserved. See recovery-r16/art/STUDY03_RU.md, compose_study03.py and evidence/study03. Next combine after exact pin regeneration/clean CI, then natural placement and art acceptance. Accepted structures 0/150, biomes 0/60; no client or Nexuz.
 
 ## 2026-12-28 — profile hot path, pack identity regression
 
-Current full reach strict 420s local gating still 0/5. In-process opt-in JFR succeeds without jcmd; exact CI adapter baseline 2796/6084 execution samples on BiomeTagFlattener.index. Terra patch65 restores an identity-safe tag index cache, native old/new test 200000 lookups → 1 for same pack, preserves missing tags and cross-pack/concurrent answers. New CI contract; clean build, exact full provider/terrain hash equivalence and profile comparison pending. Details in validation/evidence/routed-art-runtime/biome-cache-profile.md. No WAL durability or bounds changes, no Nexuz deployment. Continue from full branch, preserve art and all 62 sections.
+Current full reach strict 420s local gating still 0/5. In-process opt-in JFR succeeds without jcmd; exact CI adapter baseline 2796/6084 execution samples on BiomeTagFlattener.index. Terra patch65 restores an identity-safe tag index cache, native old/new test 200000 lookups → 1 for same pack, preserves missing tags and cross-pack/concurrent answers. New CI contract; exact provider/terrain equivalence PASS (51,200 coordinate observations, 16 native terrain-only chunks, identical output d3d111b6…); clean CI 52371402203 and strict profile comparison pending. Details in validation/evidence/routed-art-runtime/biome-cache-profile.md. No WAL durability or bounds changes, no Nexuz deployment. Continue from full branch, preserve art and all 62 sections.
 
 ## 2026-12-28 — clean latest build and final partial WAL checkpoint
 

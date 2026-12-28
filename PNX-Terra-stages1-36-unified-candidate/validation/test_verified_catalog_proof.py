@@ -45,6 +45,14 @@ class StaticGateTest(unittest.TestCase):
             self.assertFalse(gate.verified_static_entry(gate.ROUTED_ART_PACK,sid,good.replace(sha,'0'*64)))
             self.assertFalse(gate.verified_static_entry(gate.ROUTED_ART_PACK,sid,good.replace(f'{n}, {n}, 0,','1, 1, 0,')))
 
+    def test_study03_only_accepts_new_exact_tree_and_counts(self):
+        for sid,(sha,n) in {**gate.ART_SCRIPTS, **gate.STUDY03_SCRIPTS}.items():
+            good=f'{n}, {n}, 0, {gate.STUDY03_ART_PACK}; exact literal authored voxel proof sha256={sha};'
+            self.assertTrue(gate.verified_static_entry(gate.STUDY03_ART_PACK,sid,good))
+            self.assertFalse(gate.verified_static_entry(gate.STUDY03_ART_PACK,sid,good.replace(sha,'0'*64)))
+            self.assertFalse(gate.verified_static_entry(gate.STUDY03_ART_PACK,sid,good.replace(f'{n}, {n}, 0,','1, 1, 0,')))
+            self.assertFalse(gate.verified_static_entry(gate.ROUTED_ART_PACK,sid,good))
+
 
 if __name__ == "__main__":
     unittest.main()

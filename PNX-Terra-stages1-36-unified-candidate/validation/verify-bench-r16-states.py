@@ -16,15 +16,17 @@ import tempfile
 TREE = "d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0"
 ART_TREE = "335d9d1072765bc6bac2a05af3ea94d8de2e0b5853002831d8ebebca6fca9c57"
 ART_ROUTED_TREE = "1c321b925ce9796fc46eb5bcfc1bb224752f5b6ada6a0d54b8522c351dc7ad63"
+STUDY03_ART_TREE = "0938753d0232ffe77f6ffcf92600a8b9adc01613f7dfd656118df2ccdc54ba6e"
+STUDY03_STATE_SHA256 = "0f3a8fcf41ebc476dd86f42bdc547541044fc8ac0a75fe441fddd616e5a9c0d9"
 ART_STATE_SHA256 = "509c1959d2fde75ee9520f55df1b1ea01a7529e3e0c62647e2eb9f3385dd2eb0"
 EXPECTED_MISSING = {"minecraft:bed": ["structures/fantasy/fantasy_bandit_den.tesf"]}
 
 
 def states_for_inventory(data):
     tree = data["summary"]["config_pack_tree_sha256"]
-    if tree not in (TREE, ART_TREE, ART_ROUTED_TREE):
+    if tree not in (TREE, ART_TREE, ART_ROUTED_TREE, STUDY03_ART_TREE):
         raise ValueError("Wrong exact restored bench/art pack inventory")
-    expected_count = 647 if tree == TREE else 651
+    expected_count = 647 if tree == TREE else 650 if tree == STUDY03_ART_TREE else 651
     audit = data["block_mapping_audit"]
     if audit["missing_block_identifiers"] != EXPECTED_MISSING or audit["dynamic_block_unknown_identifiers"]:
         raise ValueError("Unexpected mapping-table omissions; re-audit before native checks")
@@ -37,6 +39,8 @@ def states_for_inventory(data):
         raise ValueError("Unexpected exact restored bench state count or missing native bed")
     if tree in (ART_TREE, ART_ROUTED_TREE) and hashlib.sha256(("\n".join(sorted(states)) + "\n").encode()).hexdigest() != ART_STATE_SHA256:
         raise ValueError("Exact art inventory state identities have changed")
+    if tree == STUDY03_ART_TREE and hashlib.sha256(("\n".join(sorted(states)) + "\n").encode()).hexdigest() != STUDY03_STATE_SHA256:
+        raise ValueError("Exact Study03 inventory state identities have changed")
     for direction in range(4):
         for head in ("false", "true"):
             states.add(f"minecraft:bed[direction={direction},head_piece_bit={head},occupied_bit=false]{{color:14b}}")
@@ -52,7 +56,7 @@ def main():
     args = parser.parse_args()
     data = json.loads(args.inventory.read_text(encoding="utf-8"))
     states = states_for_inventory(data)
-    reverse = ["--verify-reverse"] if data["summary"]["config_pack_tree_sha256"] == ART_ROUTED_TREE else []
+    reverse = ["--verify-reverse"] if data["summary"]["config_pack_tree_sha256"] in (ART_ROUTED_TREE, STUDY03_ART_TREE) else []
     cp = os.pathsep.join(str(j.resolve(strict=True)) for j in (args.core, args.adapter))
     here = Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory(prefix="bench-r16-native-registry-") as temporary:

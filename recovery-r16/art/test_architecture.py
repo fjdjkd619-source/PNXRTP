@@ -2,7 +2,8 @@
 import collections,hashlib,json,tempfile,unittest
 from pathlib import Path
 import numpy as np
-from architecture import DESIGNS,cuboids,metrics,write_script
+from architecture import cuboids,metrics,write_script
+from compose import DESIGNS
 from preview import route_audit
 HERE=Path(__file__).resolve().parent
 class ArtGeometryTest(unittest.TestCase):
