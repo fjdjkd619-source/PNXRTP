@@ -1157,7 +1157,10 @@ public final class PlacementJournal implements AutoCloseable {
 
     private void appendFrame(byte[] payload, JournalDiskBudget.Lease admittedReservation) throws IOException {
         ensureOpen();
-        if (payload.length > MAX_FRAME) throw new IOException("Journal frame exceeds maximum size");
+        if (payload.length > MAX_FRAME) throw new JournalCapacityException("Journal frame exceeds maximum size");
+        // Current v4 WAL and checkpoint/spool event encoding differ only by the
+        // leading WAL version octet. Reject a full spool before authoritative fsync.
+        history.ensureEncodedCapacity(payload.length - 1);
         CRC32C crc = new CRC32C(); crc.update(payload, 0, payload.length);
         ByteBuffer header = ByteBuffer.allocate(HEADER_BYTES);
         header.putInt(MAGIC).putInt(payload.length).flip();
@@ -1671,7 +1674,7 @@ public final class PlacementJournal implements AutoCloseable {
 
         private void reserve(int length) throws IOException {
             if (length > maximumBytes - writtenBytes)
-                throw new IOException("Journal frame exceeds maximum size while encoding (limit "
+                throw new JournalCapacityException("Journal frame exceeds maximum size while encoding (limit "
                         + maximumBytes + " bytes)");
             writtenBytes += length;
         }

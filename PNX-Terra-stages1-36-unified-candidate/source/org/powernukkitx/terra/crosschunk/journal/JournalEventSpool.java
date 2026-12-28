@@ -81,11 +81,8 @@ final class JournalEventSpool implements AutoCloseable {
     }
 
     private void appendEncoded(byte[] payload, int from, int length) throws IOException {
-        if (length == 0 || length > MAX_EVENT_BYTES)
-            throw new IOException("Event spool record length is outside the accepted range");
+        ensureEncodedCapacity(length);
         long recordBytes = Integer.BYTES + (long) length + Integer.BYTES;
-        if (recordBytes > MAX_SPOOL_BYTES - bytesWritten)
-            throw new JournalCapacityException("Event spool disk quota exceeded");
         CRC32C crc = new CRC32C();
         crc.update(payload, from, length);
         // The maintenance envelope is headroom for other scratch artifacts, not a substitute
@@ -151,6 +148,16 @@ final class JournalEventSpool implements AutoCloseable {
     void ensureEventCapacity() throws IOException {
         ensureWritable();
         if (eventCount >= MAX_EVENTS) throw new JournalCapacityException("Event spool event-count limit exceeded");
+    }
+
+    /** Exact encoded-record admission, shared with the WAL preflight. */
+    void ensureEncodedCapacity(int length) throws IOException {
+        ensureEventCapacity();
+        if (length <= 0 || length > MAX_EVENT_BYTES)
+            throw new JournalCapacityException("Event spool record length is outside the accepted range");
+        long recordBytes = Integer.BYTES + (long) length + Integer.BYTES;
+        if (recordBytes > MAX_SPOOL_BYTES - bytesWritten)
+            throw new JournalCapacityException("Event spool disk quota exceeded");
     }
 
     long bytesWritten() {
