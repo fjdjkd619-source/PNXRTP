@@ -36,6 +36,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
     private int activeTickets;
     private int activeRequesterCalls;
     private volatile boolean closed;
+    private volatile JournalFailureException journalFailure;
     private static final long CLOSE_TIMEOUT_NANOS = TimeUnit.SECONDS.toNanos(45);
     private final Map<ChunkPos, AnchorSession> sessions = new HashMap<>();
     private final Map<ChunkPos, TargetBarrier> targets = new HashMap<>();
@@ -126,6 +127,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         for(int requestIndex=0;requestIndex<toRequest.size();requestIndex++){
             ChunkPos anchor=toRequest.get(requestIndex);
             try {
+                ensureOpen();
                 boolean accepted = requester.request(anchor);
                 lock.lock();
                 try {
@@ -169,20 +171,21 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         ensureOpen();
         lock.lock();try{
             ensureOpen();
-            if(journal.isAnchorCompleted(worldKey,anchor))throw new IllegalStateException("Anchor already durably completed: "+anchor);
+            if(isAnchorComplete(anchor))throw new IllegalStateException("Anchor already durably completed: "+anchor);
             if(sessions.containsKey(anchor))throw new IllegalStateException("Anchor session already active: "+anchor);
-            try {
-                journal.appendAnchorStarted(worldKey, anchor);
-            } catch (IOException failure) {
-                throw new JournalCommitException(failure);
-            }
+            try { accessJournal(() -> journal.appendAnchorStarted(worldKey, anchor)); }
+            catch (IOException failure) { throw new JournalCommitException(failure); }
             requestedAnchors.remove(anchor);
             submittingAnchors.remove(anchor);
             AnchorSession session=new AnchorSession(anchor);sessions.put(anchor,session);return session;
         }finally{lock.unlock();}
     }
 
-    public boolean isAnchorComplete(ChunkPos anchor){return journal.isAnchorCompleted(worldKey,anchor);}
+    public boolean isAnchorComplete(ChunkPos anchor) {
+        ensureHealthy();
+        try { return accessJournal(() -> journal.isAnchorCompleted(worldKey, anchor)); }
+        catch (IOException impossible) { throw new AssertionError("read-only journal call threw checked I/O", impossible); }
+    }
 
     /** Exact conservative geometry, using floor division so negative coordinates are correct. */
     public static Set<ChunkPos> expectedAnchors(ChunkPos target,int reachX,int reachZ){
@@ -221,7 +224,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
     private void scheduleRetry(TargetBarrier barrier) {
         lock.lock();
         try {
-            if (closed || barrier.ready.isDone() || barrier.retryScheduled) return;
+            if (closed || journalFailure != null || barrier.ready.isDone() || barrier.retryScheduled) return;
             barrier.retryScheduled = true;
             final ScheduledFuture<?>[] holder = new ScheduledFuture<?>[1];
             try {
@@ -262,7 +265,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         lock.lock();
         try {
             barrier.retryScheduled = false;
-            if (closed || barrier.ready.isDone()) return;
+            if (closed || journalFailure != null || barrier.ready.isDone()) return;
             // Retry runs every 250 ms or slower. Sample at most once per 30 s after the
             // initial snapshot, only when requested. Never allocate samples on normal polls.
             boolean first = barrier.retryPolls++ == 0;
@@ -320,6 +323,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         for (int requestIndex=0;requestIndex<missing.size();requestIndex++) {
             ChunkPos anchor=missing.get(requestIndex);
             try {
+                ensureOpen();
                 boolean accepted = requester.request(anchor);
                 lock.lock();
                 try {
@@ -373,7 +377,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
     private void refreshCompletedAnchors(TargetBarrier barrier){
         List<ChunkPos> candidates=new ArrayList<>();
         lock.lock();try{
-            if(closed||barrier.ready.isDone()||targets.get(barrier.target)!=barrier)return;
+            if(closed||journalFailure != null||barrier.ready.isDone()||targets.get(barrier.target)!=barrier)return;
             for (int i = barrier.completedAnchors.nextClearBit(0); i < barrier.envelope.size;
                  i = barrier.completedAnchors.nextClearBit(i + 1)) {
                 candidates.add(barrier.envelope.at(i));
@@ -383,11 +387,11 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
 
         Set<ChunkPos> completed=new HashSet<>();
         for(ChunkPos anchor:candidates){
-            if(journal.isAnchorCompleted(worldKey,anchor))completed.add(anchor);
+            if(isAnchorComplete(anchor))completed.add(anchor);
         }
         if(completed.isEmpty())return;
         lock.lock();try{
-            if(closed||barrier.ready.isDone()||targets.get(barrier.target)!=barrier)return;
+            if(closed||journalFailure != null||barrier.ready.isDone()||targets.get(barrier.target)!=barrier)return;
             for(ChunkPos anchor:completed)barrier.markCompleted(anchor);
             refresh(barrier);
         }finally{lock.unlock();}
@@ -497,7 +501,10 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         }
         /** Called only after Terra PopulateStage has finished selecting/running all features for this anchor. */
         public void finishPopulation() throws IOException{
-            lock.lock();try{ensureOpen();populationFinished=true;tryComplete();}finally{lock.unlock();}
+            lock.lock();try{
+                CrossChunkDependencyScheduler.this.ensureHealthy();
+                ensureOpen();populationFinished=true;tryComplete();
+            }finally{lock.unlock();}
         }
         private void ticketFinished(){
             lock.lock();
@@ -512,13 +519,21 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                 submittingAnchors.remove(anchor);
                 quiescent.signalAll();
                 throw new JournalCommitException(failure);
+            } catch (JournalFailureException failure) {
+                failed = true;
+                sessions.remove(anchor, this);
+                requestedAnchors.remove(anchor);
+                submittingAnchors.remove(anchor);
+                quiescent.signalAll();
+                throw failure;
             } finally {
                 lock.unlock();
             }
         }
         private void tryComplete() throws IOException{
-            if(populationFinished&&inFlight==0&&!completed&&!failed){
-                journal.appendAnchorCompleted(worldKey,anchor);
+            if(populationFinished&&inFlight==0&&!completed&&!failed&&journalFailure==null){
+                CrossChunkDependencyScheduler.this.ensureHealthy();
+                accessJournal(() -> journal.appendAnchorCompleted(worldKey,anchor));
                 completed=true;
                 sessions.remove(anchor, this);
                 refreshDependents(anchor);
@@ -551,12 +566,12 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         public synchronized long commit(PlacementRecord record) throws IOException{
             if(finished)throw new IllegalStateException("Ticket already finished");
             lock.lock();
-            try { session.ensureOpen(); } finally { lock.unlock(); }
+            try { ensureHealthy(); session.ensureOpen(); } finally { lock.unlock(); }
             if(!record.key().worldKey().equals(worldKey)||!record.key().anchor().equals(session.anchor))
                 throw new IllegalArgumentException("Placement key does not belong to this world/anchor session");
             if(record.key().placementOrdinal()!=ordinal)
                 throw new IllegalArgumentException("Placement key ordinal does not match its ticket");
-            long sequence=journal.appendPlacement(record);
+            long sequence = accessJournal(() -> journal.appendPlacement(record));
             finished=true;
             try { session.ticketFinished(); }
             finally { ticketReleased(); }
@@ -583,7 +598,108 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
     }
 
     private void ensureOpen() {
+        ensureHealthy();
         if (closed) throw new IllegalStateException("Cross-chunk dependency scheduler is closed");
+    }
+
+    /** Whether this instance requires journal reopen/recovery rather than another retry. */
+    public boolean hasJournalFailure() { return journalFailure != null; }
+
+    /** Reject new work with the original marker, without another journal access or log line. */
+    public void ensureHealthy() {
+        JournalFailureException failure = journalFailure;
+        if (failure != null) throw failure;
+    }
+
+    /** True only for failures explicitly marked at a journal-owned operation boundary. */
+    public static boolean isJournalFailure(Throwable failure) {
+        return findJournalFailure(failure) != null;
+    }
+
+    private static JournalFailureException findJournalFailure(Throwable failure) {
+        Set<Throwable> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (Throwable current = failure; current != null && seen.add(current); current = current.getCause()) {
+            if (current instanceof JournalFailureException marker) return marker;
+        }
+        return null;
+    }
+
+    /** Propagate an already-classified asynchronous journal failure into this world's latch. */
+    public void observeFailure(Throwable failure) {
+        JournalFailureException marker = findJournalFailure(failure);
+        if (marker != null) failJournal(marker);
+    }
+
+    /** A checked journal-owned operation; arbitrary chunk/save failures must not enter this boundary. */
+    @FunctionalInterface
+    public interface JournalOperation<T> {
+        T run() throws IOException;
+    }
+
+    /**
+     * Classify only at a journal-owned boundary. Fixed capacity or uncertain durability
+     * requires reopen/maintenance; pre-WAL heap/free-space admission remains retryable.
+     */
+    public static <T> T journalOperation(PlacementJournal journal, JournalOperation<T> operation) throws IOException {
+        try {
+            return operation.run();
+        } catch (IOException failure) {
+            if (requiresRecovery(journal, failure)) throw new JournalFailureException(failure);
+            throw failure;
+        } catch (RuntimeException failure) {
+            JournalFailureException existing = findJournalFailure(failure);
+            if (existing != null) throw existing;
+            if (requiresRecovery(journal, failure)) throw new JournalFailureException(failure);
+            throw failure;
+        }
+    }
+
+    /** Unchecked index/read boundary; ordinary non-journal failures are not reclassified. */
+    public static <T> T journalRead(PlacementJournal journal, java.util.function.Supplier<T> operation) {
+        try { return journalOperation(journal, operation::get); }
+        catch (IOException impossible) { throw new AssertionError("read-only journal call threw checked I/O", impossible); }
+    }
+
+    private static boolean requiresRecovery(PlacementJournal journal, Throwable failure) {
+        if (journal.requiresMaintenance()) return true;
+        Set<Throwable> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (Throwable current = failure; current != null && seen.add(current); current = current.getCause()) {
+            if (current instanceof JournalCapacityException) return true;
+        }
+        return false;
+    }
+
+    private <T> T accessJournal(JournalOperation<T> operation) throws IOException {
+        try { return journalOperation(journal, operation); }
+        catch (JournalFailureException failure) { throw failJournal(failure); }
+    }
+
+    private JournalFailureException failJournal(Throwable cause) {
+        List<TargetBarrier> pending;
+        JournalFailureException marker;
+        lock.lock();
+        try {
+            if (journalFailure != null) return journalFailure;
+            marker = cause instanceof JournalFailureException existing ? existing : new JournalFailureException(cause);
+            journalFailure = marker;
+            for (ScheduledFuture<?> retry : scheduledRetries) retry.cancel(false);
+            scheduledRetries.clear();
+            retryExecutor.shutdown();
+            pending = List.copyOf(targets.values());
+        } finally { lock.unlock(); }
+        LOGGER.log(System.Logger.Level.ERROR,
+                "[PNX-Terra] Journal failure halted generation dependencies for world=" + worldKey
+                        + "; reopen/recovery required (subsequent failures suppressed)", marker);
+        for (TargetBarrier barrier : pending) barrier.ready.completeExceptionally(marker);
+        return marker;
+    }
+
+    /** Permanent for this scheduler instance: recovery requires closing and reopening the journal. */
+    public static final class JournalFailureException extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+        private JournalFailureException(Throwable cause) {
+            super("Generation journal failed; dependency generation halted until reopen/recovery", cause);
+        }
     }
 
     /** Rejects new dependency work and cancels retries without invalidating active sessions/tickets. */

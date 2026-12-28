@@ -138,6 +138,30 @@ public final class PnxGenerationJournalRuntimeLifecycleTest {
         if (deferredReopened.journal().isChunkApplied(deferredReopened.worldKey(), deferredTarget, deferredDigest))
             throw new AssertionError("shutdown acknowledged an incomplete target instead of leaving WAL replayable");
         deferredReopened.close();
+        PnxGenerationJournalRuntime failedRuntime = PnxGenerationJournalRuntime.open(directory, level, 0);
+        CompletableFuture<Void> failedBarrier = failedRuntime.registerTarget(new ChunkPos(9, 9), 0, false);
+        RuntimeException originalFailure = null;
+        try {
+            failedRuntime.projectWhileOpen(() ->
+                    org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.journalRead(
+                            failedRuntime.journal(), () -> {
+                                throw new IllegalStateException("index quota",
+                                        new org.powernukkitx.terra.crosschunk.journal.JournalCapacityException("fixed quota"));
+                            }));
+        } catch (RuntimeException expected) { originalFailure = expected; }
+        if (originalFailure == null || !failedBarrier.isCompletedExceptionally())
+            throw new AssertionError("runtime projection journal failure did not fail dependencies");
+        CompletableFuture<Void> rejected = failedRuntime.startTargetFinalization(new ChunkPos(9, 9), () -> {
+            throw new AssertionError("failed runtime executed another target starter");
+        });
+        try { rejected.join(); throw new AssertionError("failed runtime accepted another target"); }
+        catch (java.util.concurrent.CompletionException expected) {
+            if (expected.getCause() != originalFailure) throw new AssertionError("first journal cause was lost");
+        }
+        failedRuntime.close();
+        PnxGenerationJournalRuntime recoveredRuntime = PnxGenerationJournalRuntime.open(directory, level, 0);
+        if (recoveredRuntime.scheduler().hasJournalFailure()) throw new AssertionError("reopened runtime retained old latch");
+        recoveredRuntime.close();
         System.out.println("PnxGenerationJournalRuntimeLifecycleTest: PASS");
     }
 
