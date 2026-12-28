@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Build ONLY a disposable trace Core from the exact clean Study06 binary and source pin."""
+import argparse
+import hashlib
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import zipfile
+
+CORE_PIN = "94366754702c88cdeea4a2f6316a6785c1099251"
+CORE_SHA = "5c6feb78e6e9b372b5e4dbfa95a9fde157f180c3e45712c8ce900a799363fbdc"
+SOURCES = {
+    "org/powernukkitx/block/BlockFallable": "1ebbb58894603c7a63b8cb640b1170bf8781e49712b6f008a6adb816680b3fdb",
+    "org/powernukkitx/entity/item/EntityFallingBlock": "bae5d7429efc74f9211cd3363ac09530455c0e6d3dcd296c9474b4278dbbca78",
+}
+
+def sha(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+def require(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for key in ("core", "source", "jdk", "output"):
+        p.add_argument("--"+key, required=True,type=Path)
+    a=p.parse_args(); core,source,jdk,out=[getattr(a,k).resolve() for k in ("core","source","jdk","output")]
+    require(not out.exists(), "existing output refused")
+    require(sha(core)==CORE_SHA, "unexpected clean binary")
+    require(subprocess.check_output(["git","-C",str(source),"rev-parse","HEAD"],text=True).strip()==CORE_PIN,"unexpected Core pin")
+    with tempfile.TemporaryDirectory() as t:
+        work=Path(t); classes=work/"classes"; classes.mkdir(); src=[]
+        for name,digest in SOURCES.items():
+            rel=Path("src/main/java")/(name+".java"); original=source/rel
+            require(original.is_file() and not original.is_symlink() and sha(original)==digest,"unexpected source: "+name)
+            dest=work/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(original,dest);src.append(str(dest))
+        subprocess.run(["patch","--batch","--fuzz=0","-p1","-i",str(Path(__file__).with_name("native-gravel-trace-fixture.patch"))],cwd=work,check=True)
+        subprocess.run([str(jdk/"bin/javac"),"--release","21","-proc:none","-J-XX:ActiveProcessorCount=1","-Xlint:all","-Werror","-cp",str(core),"-d",str(classes),*src],check=True)
+        replacements={n+".class" for n in SOURCES};found={f.relative_to(classes).as_posix() for f in classes.rglob("*.class")}
+        require(found==replacements,"unexpected compiled class set")
+        candidate=work/"core.jar"
+        # jar uf rewrites versioned module descriptors; preserve every unrelated
+        # uncompressed member and its metadata rather than using that updater.
+        with zipfile.ZipFile(core) as old,zipfile.ZipFile(candidate,"x") as new:
+            new.comment=old.comment
+            for info in old.infolist():
+                new.writestr(info,(classes/info.filename).read_bytes() if info.filename in replacements else old.read(info))
+        with zipfile.ZipFile(core) as old,zipfile.ZipFile(candidate) as new:
+            require(set(old.namelist())==set(new.namelist()),"unexpected JAR member changes")
+            require(len(old.namelist())==len(set(old.namelist())) and len(new.namelist())==len(set(new.namelist())),"duplicate member")
+            delta={n for n in old.namelist() if old.read(n)!=new.read(n)}
+            require(delta==replacements,"unexpected JAR byte delta: "+str(delta))
+        with out.open("xb") as f,candidate.open("rb") as g: shutil.copyfileobj(g,f)
+    print("NATIVE_GRAVEL_TRACE_FIXTURE_ONLY sha256="+sha(out)+" changed="+str(sorted(replacements)))
+
+if __name__=="__main__": main()

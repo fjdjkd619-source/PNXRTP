@@ -774,3 +774,7 @@ Strict 420s FAIL 0/5; late 5/5 ~1485s. 5 synchronous raw prephysics exact hashes
 ## Fresh Study04 cold restart PASS; Study06 clean CI PASS
 
 Cold copy 184s, recovery 164289ms, stop1s; actual 5/5 ResumeProbe digests, strict native 6567/6567 states before and after, 5/5 terrain fingerprints exact, WAL SHA70defbca… byte identical, runner EXIT0, no repeated population. Fresh gate remains FAIL 1485s vs420. CI 52392223159 SUCCESS on c5df6201 (Study06 30 models); artifact18088554837 metadata SHA034a4a0bf46e07add5e2bdb7b08b7c10330f87f2822b291dc6d826f0f07816d1. Download exact new CI, run fresh isolated profile using Study06 pack, do not mix with old fixture. Retained exact prior stopped Study04 fixture in private Library with documented name/hash. Prioritize real throughput at full reach and art terrain fit. No Nexuz/client.
+
+## Study06 fresh current integrated artifact — runtime evidence
+
+Exact clean Study06 current c5df6201 on 4.9GB tmpfs, fresh seed20261228, full reach256: five target save markers at 163s, 6567/6567 raw synchronous before physics, independent after-stop strict FAIL with 20 gravel differences, child0 runner1. 325499 CRC-valid WAL frames, 1365 completed anchors and 5 ACK. Controlled native diagnostic confirms 10/10 same-ID moves, native persisted raw pre/post states invariant; full-world trace pending. Same binaries on real workspace disk running, no Nexuz. Preserve strict gate, don't put production worlds on tmpfs. Validation-only trace binary changes only two Core classes, never packaged. See study06-fresh-profile.md.
