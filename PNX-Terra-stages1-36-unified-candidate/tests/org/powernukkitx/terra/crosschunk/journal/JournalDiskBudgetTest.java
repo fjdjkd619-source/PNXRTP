@@ -22,6 +22,7 @@ public final class JournalDiskBudgetTest {
     public static void main(String[] args) throws Exception {
         rejectsInvalidAndImpossibleReservations();
         stableTotalQuotaDoesNotShrinkAsBytesCommit();
+        exhaustedDurableQuotaRequiresMaintenance();
         committedAdmissionIncludesUnopenedSiblingWorlds();
         committedAdmissionSerializesSnapshotWithDurableDeltas();
         concurrentWritersShareTheCommittedQuota();
@@ -42,6 +43,25 @@ public final class JournalDiskBudgetTest {
         nearestExisting.close();
     }
 
+
+    private static void exhaustedDurableQuotaRequiresMaintenance() throws Exception {
+        // Actual smoke failure: existing authoritative bytes exceed a zero ceiling.
+        for (long[] values : new long[][] {{1000, 100, 1, 101, 0}, {1000, 0, 1, 1, 0},
+                {1000, 199, 2, 201, 200}, {1000, 100, 1, 101, 100}}) {
+            try {
+                JournalDiskBudget.ensureCommittedCapacity(values[0], values[1], values[2], values[3], values[4]);
+                throw new AssertionError("exhausted durable quota was admitted");
+            } catch (JournalCapacityException expected) { }
+        }
+        // Active reservations can release; transient pressure must not poison generation.
+        try {
+            JournalDiskBudget.ensureCommittedCapacity(1000, 100, 1, 201, 200);
+            throw new AssertionError("competing quota was admitted");
+        } catch (JournalCapacityException wrong) {
+            throw new AssertionError("competing reservation was latched permanently", wrong);
+        } catch (IOException expected) { }
+        JournalDiskBudget.ensureCommittedCapacity(1000, 100, 1, 101, 200);
+    }
 
     private static void stableTotalQuotaDoesNotShrinkAsBytesCommit() throws Exception {
         long first = JournalDiskBudget.calculateMaximumCommittedBytes(1_000L, 700L, 100L, 200L, 100L);

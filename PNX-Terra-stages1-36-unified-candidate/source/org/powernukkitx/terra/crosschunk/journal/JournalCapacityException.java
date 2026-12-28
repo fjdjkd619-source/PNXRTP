@@ -3,7 +3,8 @@ package org.powernukkitx.terra.crosschunk.journal;
 import java.io.IOException;
 
 /**
- * A fixed journal format/index/retention quota cannot admit the requested operation.
+ * A fixed journal format/index/retention quota, or already exhausted durable
+ * FileStore quota requiring operator recovery, cannot admit the requested operation.
  * Unlike transient FileStore free-space or heap admission failures, blindly retrying
  * the same operation cannot succeed. No message matching is required by callers.
  */

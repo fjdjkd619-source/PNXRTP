@@ -70,14 +70,29 @@ final class JournalDiskBudget {
                 } catch (ArithmeticException overflow) {
                     throw new IOException("Journal disk admission accounting overflow", overflow);
                 }
-                if (projectedCommitted > maximumCommitted)
-                    throw new IOException("Journal FileStore committed J quota denied (projected="
-                            + projectedCommitted + ", maximum=" + maximumCommitted + ")");
+                ensureCommittedCapacity(capacity, committed, bytes, projectedCommitted, maximumCommitted);
                 ensurePhysicalCapacity(usable, safetyReserve, activePhysical, bytes);
                 RESERVED.put(key, active.withCommitted(addExact(active.committed(), bytes)));
             }
             return new Lease(key, bytes, ReservationKind.COMMITTED, scope(path));
         });
+    }
+
+    /** Distinguish an exhausted durable quota from competing in-flight reservations.
+     * When committed bytes alone already occupy/exceed the admissible ceiling, retrying
+     * generation cannot make progress without free-space recovery or maintenance. Fail
+     * closed through the existing capacity latch, while preserving retryable pressure
+     * if some quota still remains and concurrent reservations may be released.
+     */
+    static void ensureCommittedCapacity(long capacity, long committed, long bytes,
+                                        long projected, long maximum) throws IOException {
+        if (projected <= maximum) return;
+        String message = "Journal FileStore committed J quota denied (projected=" + projected
+                + ", maximum=" + maximum + ")";
+        if (committed >= maximum || bytes > capacity / 5L - committed) {
+            throw new JournalCapacityException(message + "; durable quota exhausted; free space/maintenance and reopen required");
+        }
+        throw new IOException(message);
     }
 
     static long calculateMaximumCommittedBytes(long capacity, long usable, long committed,

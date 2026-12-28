@@ -207,6 +207,26 @@ jobs:
             --adapter "$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar" \
             | tee "$RUNNER_TEMP/r16-native-states.log"
 
+      - name: Verify native disk quota and permanent journal failure contracts
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          export JAVA_HOME="$JAVA_HOME_25_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          CP="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar:$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
+          WORK="$(mktemp -d "$RUNNER_TEMP/journal-contract.XXXXXXXX")"
+          mkdir "$WORK/classes" "$WORK/tmp"
+          javac -proc:none --release 21 -cp "$CP" -d "$WORK/classes" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/JournalDiskBudgetTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/Stage56JournalFailureLifecycleTest.java"
+          cd "$WORK"
+          for test in org.powernukkitx.terra.crosschunk.journal.JournalDiskBudgetTest org.powernukkitx.terra.crosschunk.Stage56JournalFailureLifecycleTest; do
+            java -Xmx2560m -XX:ActiveProcessorCount=2 -Djava.io.tmpdir="$WORK/tmp" \
+              -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$WORK/classes:$CP" "$test"
+          done
+
       - name: Re-run native geometry on the exact composed art pack
         if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
         shell: bash

@@ -727,3 +727,8 @@ Exact routed Terra runtime failed at 92s, child graceful 0: wildflowers growth=3
 ## 2026-12-28 — systematic reverse and Stage48
 
 Inventory native reverse audit 654/659 on flower-only adapter; fixed vine canonical/native mask mapping; 659/659, 16 masks ×2, 3 negative tests on source-compiled diagnostics. CI Stage48 exact routed hash scope fixed (52358408522/52359104458 rejected previously), actual preflight 391 PASS; 80 Python tests PASS. New clean CI and full latest runtime pending.
+
+
+## 2026-12-28 — disk quota exhaustion
+
+Tmpfs 4.9GB protected quota maximum=0; repeat flower smoke induced substantial log amplification; child stopped gracefully, runner1, no target persistence. Durable quota exhaustion uses existing capacity latch; transient competing reservations retained, smoke fail-fast. JournalDiskBudgetTest and Stage56JournalFailureLifecycleTest pass on diagnostic 61a3dc21…; new CI contracts. Full retry on 20GB workspace pending, not Nexuz.

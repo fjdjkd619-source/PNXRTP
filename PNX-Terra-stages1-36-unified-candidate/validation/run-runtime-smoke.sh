@@ -1062,6 +1062,10 @@ while (( SECONDS < observation_deadline )); do
       if (!haveCenter) { print 0; exit }
       print seen[cx,cz]+seen[cx-1,cz]+seen[cx+1,cz]+seen[cx,cz-1]+seen[cx,cz+1]
     }' "$OUTPUT_DIR/server.log")"
+  if grep -Eq 'Journal FileStore committed J quota denied|Journal FileStore physical disk reservation denied' "$OUTPUT_DIR/server.log"; then
+    echo "Journal disk admission refused; stopping disposable smoke rather than flooding disk with retries" >&2
+    exit 1
+  fi
   if grep -Eq 'Failed to generate structure at|Failed to place block at location' "$OUTPUT_DIR/server.log"; then
     echo "Terra reported a structure generation failure before target persistence" >&2
     exit 1
