@@ -586,8 +586,9 @@ public final class PlacementJournal implements AutoCloseable {
         }
     }
     /**
-     * Compatibility list API for tests/offline diagnostics. Production finalization and
-     * acknowledgement use placementDigestFor(target) to avoid target-sized materialization.
+     * Per-target bounded list API, also used for block/actor projection during finalization.
+     * Digest-only acknowledgement uses placementDigestFor(target) to avoid target-sized
+     * record materialization. This API must never be used to collect world-wide history.
      */
     public List<PlacementRecord> placementsFor(ChunkPos target) {
         lock.lock();
