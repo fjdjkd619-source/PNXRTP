@@ -2,6 +2,7 @@
 Static court architecture; no court gameplay or custom NPC behaviour claimed.
 """
 from architecture import *
+from architecture_study08 import supported_spiral
 ROOT="fantasy_oathglass_tribunal"
 CHESTS={
     (-14,1,7):("Oathglass Clerk's Records",[(4,"paper",3),(13,"book",2),(22,"gold_ingot",1)]),
@@ -12,8 +13,18 @@ SPAWNERS={}
 
 def oathglass_tribunal():
     v=Voxels(radius=42,low=-12,high=40)
-    v.box(-28,-3,-23,28,0,23,STONE)
-    v.box(-27,0,-22,27,0,22,CUT)
+    # Individually founded civic buildings and a terraced hill, rather than a rectangular platform.
+    for cx,cz,r in ((0,1,23),(-18,1,14),(18,-1,15),(0,-15,14),(0,17,10)):
+        for y in range(-4,1):
+            v.octagon(cx,cz,y,y,r+(1 if y<-1 else 0),STONE if y<0 else CUT)
+    v.box(-2,-3,-24,2,0,23,STONE)
+    # Rough retaining slopes and staggered gardens outside the chambers.
+    for cx,cz,r in ((-28,-12,7),(-24,17,8),(23,-19,7),(28,15,8),(-11,24,5),(12,-23,6)):
+        for y in range(-4,1):
+            v.disk(cx,cz,y,y,max(2,r-(y+4)//2),STONE if y<-2 else MOSS)
+        v.disk(cx,cz,1,1,max(2,r-3),GARDEN)
+    v.box(-28,-3,-6,-10,0,9,STONE)
+    v.box(11,-3,-10,26,0,10,STONE)
     # Semicircular open council hall with a three-tier bench profile.
     v.disk(0,0,0,0,15,IVORY)
     mosaic(v,0,-2,0,11,IVORY,TEAL)
@@ -129,8 +140,71 @@ def oathglass_tribunal():
         v.set(x,22,-18,GOLD)
         v.box(x,21,-18,x,23,-18,COLUMN)
         v.box(min(x,0),23,-18,max(x,0),23,-18,GOLD)
+    # Tall asymmetric municipal record tower above the western hall.
+    # The upper archive is connected by a supported staircase inside its own wing.
+    v.box(-33,-2,-5,-25,0,5,STONE)
+    v.octagon(-30,0,1,15,5,SLATE,3)
+    v.octagon(-30,0,1,14,3,AIR)
+    v.box(-27,1,-1,-24,4,1,AIR)
+    for z in (-3,3):
+        pillar(v,-34,z,1,16,COLUMN,COPPER)
+        for y in (5,10):
+            v.box(-35,y,z-1,-33,y+2,z+1,CUT)
+            v.box(-36,y+1,z,-35,y+2,z,GLASS)
+    for y in range(16,25):
+        r=max(1,6-(y-16)//2)
+        v.octagon(-30,0,y,y,r,SLATE,max(1,r-2))
+        if y%3==0:v.octagon(-30,0,y,y,r+1,COPPER,r)
+    v.column(-30,0,15,25,COLUMN);finial(v,-30,0,25,GOLD)
+    v.box(-33,1,-3,-32,2,3,BOOK)
+    v.box(-31,1,2,-28,1,3,WOOD);v.set(-30,2,2,LIGHT)
+    # Deep side-facing courtroom niches and varied, carved spectator seats.
+    for t in range(15,166,30):
+        a=t*math.pi/180;x=round(21*math.cos(a));z=round(21*math.sin(a))
+        v.box(x-2,-2,z-2,x+2,0,z+2,STONE)
+        v.box(x-2,1,z-2,x+2,2,z+2,CUT)
+        pillar(v,x,z,3,8,COLUMN,GOLD)
+        v.box(x-2,9,z-2,x+2,10,z+2,IVORY)
+        v.box(x-1,11,z-1,x+1,12,z+1,SLATE)
+        v.set(x,13,z,LIGHT)
+        # ornamental stone flower within the arch's outside spandrel
+        v.set(x,12,z,AMETHYST)
+    # Open eastern colonnaded garden and intimate witness room on separate terrace.
+    v.box(24,0,11,33,0,20,CUT)
+    for x in (25,32):
+        for z in (12,19):pillar(v,x,z,1,8,COLUMN,TEAL)
+    for x in (26,31):
+        for z in (12,19):v.box(x,8,z-1,x,9,z+1,IVORY)
+    for x in range(24,34):
+        y=9+round(4*(1-((x-28.5)/5.5)**2))
+        v.box(x,y-1,11,x,y,20,COPPER if x%3 else CUT)
+    v.box(26,1,17,30,1,18,WOOD);v.set(28,2,17,BOOK)
+    v.box(25,1,12,25,1,16,GARDEN);v.set(25,2,13,LEAF2)
+    v.box(24,0,7,28,0,12,CUT)
+    # Richer clerical interior: shelving, reading alcoves and brass lamps.
+    for z in (-3,1,5):
+        v.box(-24,1,z,-23,3,z,BOOK)
+        v.box(-24,4,z-1,-22,4,z+1,CUT);v.set(-23,3,z,LIGHT)
+    for z in (-4,0,4):v.box(-19,1,z,-18,1,z,WOOD);v.set(-19,2,z,SAND)
+    # Paths and local banks ornament, never a full uniform perimeter wall.
+    for cx,cz in ((-29,-12),(-24,17),(23,-19),(30,14),(-11,24),(12,-23)):
+        v.column(cx,cz,2,5,LOG)
+        v.disk(cx,cz,4,5,2,LEAF);v.set(cx,6,cz,LEAF2)
     for label,x,y,z in [('Court road',0,1,-22),('Central public forum',0,1,0),('Judge dais',-3,3,-11),('West clerk hall',-16,1,6),('Eastern advocate stair',6,1,-7),('Eastern advocate chamber',18,7,2),('North spectators',0,4,16),('Verdict descent',0,1,21),('Sealed verdict chamber',0,-5,10)]:
         v.goal(label,x,y,z)
+    # Solid access to the record tower from the clerk hall; bridge the recess.
+    v.box(-30,0,-1,-19,0,1,CUT)
+    v.box(-32,1,-1,-17,3,1,AIR)
+    v.box(23,0,7,30,0,16,CUT)
+    v.box(27,1,10,29,3,16,AIR)
+    v.box(-24,-4,-20,-19,0,-16,STONE)
+    v.box(-33,12,-3,-27,12,3,CUT)
+    ex,ez=supported_spiral(v,-30,0,1,12,2)
+    v.box(ex,13,ez,ex,15,ez,AIR)
+    v.box(-31,13,1,-29,14,1,BOOK);v.set(-30,13,-1,LIGHT)
+    v.goal('Municipal record tower',-30,1,0)
+    v.goal('Upper civic archive',ex,13,ez)
+    v.goal('Witness garden',28,1,14)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
