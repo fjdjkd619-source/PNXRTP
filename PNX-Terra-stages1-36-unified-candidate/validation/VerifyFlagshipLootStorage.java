@@ -21,11 +21,11 @@ public final class VerifyFlagshipLootStorage {
     record Cell(int x,int y,int z){}
     static void must(boolean good,String msg)throws IOException{if(!good)throw new IOException(msg);}
     public static void main(String[] args)throws Exception{
-        if((args.length!=4&&args.length!=5&&args.length!=6)||!Set.of("verify","mutate","mutate-enchant").contains(args[0]))throw new IllegalArgumentException("verify|mutate|mutate-enchant WAL stopped-db fresh-copy [exact-wal-sha256 [expected-spawners]]");
+        if((args.length!=4&&args.length!=5&&args.length!=6)||!Set.of("verify","mutate","mutate-enchant","mutate-trial").contains(args[0]))throw new IllegalArgumentException("verify|mutate|mutate-enchant WAL stopped-db fresh-copy [exact-wal-sha256 [expected-spawners]]");
         String expectedWalHash=args.length>=5?args[4]:"36cd6affe58855f9e7f7ea4f5aec8c86e85ced9c84bc466c60a688dec6994248";
         must(expectedWalHash.matches("[0-9a-f]{64}"),"invalid exact fixture hash");
-        int expectedSpawners=args.length==6?Integer.parseInt(args[5]):2;must(expectedSpawners==2||expectedSpawners==4,"explicit valid spawner count");
-        boolean mutate=args[0].startsWith("mutate"),mutateEnchant=args[0].equals("mutate-enchant");Path source=Path.of(args[2]).toRealPath(),out=Path.of(args[3]).toAbsolutePath().normalize();
+        int expectedSpawners=args.length==6?Integer.parseInt(args[5]):2;must(expectedSpawners==1||expectedSpawners==2||expectedSpawners==4,"explicit valid spawner count");
+        boolean mutate=args[0].startsWith("mutate"),mutateEnchant=args[0].equals("mutate-enchant"),mutateTrial=args[0].equals("mutate-trial");Path source=Path.of(args[2]).toRealPath(),out=Path.of(args[3]).toAbsolutePath().normalize();
         must(!out.startsWith(source)&&!Files.exists(out),"require fresh stopped DB copy outside original");
         Files.createDirectory(out);try(var stream=Files.list(source)){for(var p:stream.toList()){
             must(Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS),"unexpected DB path");Files.copy(p,out.resolve(p.getFileName()));
@@ -40,8 +40,9 @@ public final class VerifyFlagshipLootStorage {
         }
         Map<Cell,BlockEntityIntent> expected=new HashMap<>();
         for(var i:record.blockEntities())must(expected.put(new Cell(i.x(),i.y(),i.z()),i)==null,"duplicate source");
-        must(expected.size()==6+expectedSpawners,"expected actor count");Registries.BLOCK.init();
-        int cells=0,chests=0,stacks=0,spawners=0,named=0,enchanted=0;boolean changed=false;
+        boolean boreal=expectedSpawners==1&&record.key().structureId().equals("fantasy_snow_labyrinth");
+        must((expectedSpawners!=1||boreal)&&(!mutateTrial||boreal)&&expected.size()==(boreal?9:6+expectedSpawners),"expected actor count");Registries.BLOCK.init();
+        int cells=0,chests=0,stacks=0,spawners=0,named=0,enchanted=0,trials=0,vaults=0;boolean changed=false;
         try(DB db=new Iq80DBFactory().open(out.toFile(),new Options().createIfMissing(false).paranoidChecks(true).compressionType(CompressionType.ZLIB_RAW))){
             var read=new ReadOptions().verifyChecksums(true);
             for(var chunk:record.targetChunks()){
@@ -78,7 +79,7 @@ public final class VerifyFlagshipLootStorage {
                         }
                         must(got.equals(want),"raw loot stack differs "+pos+" "+got+" != "+want);
                         chests++;stacks+=got.size();
-                        if(mutate&&!changed){
+                        if(mutate&&!mutateTrial&&!changed){
                             var items=new ArrayList<NbtMap>(rawItems);
                             if(mutateEnchant){
                                 for(int j=0;j<items.size();j++){
@@ -98,6 +99,27 @@ public final class VerifyFlagshipLootStorage {
                                 db.put(key,VerifyBanditTileStorage.encode(maps),new WriteOptions().sync(true));
                             }
                         }
+                    }else if(boreal&&intent.type().equals("TrialSpawner")){
+                        var cfg=actual.getCompound("normal_config");var expectedCfg=tag.getCompound("normal_config");
+                        must(actual.getCompound("spawn_data").getString("TypeId").equals(tag.getCompound("spawn_data").getString("TypeId"))
+                            &&actual.getInt("required_player_range")==tag.getInt("required_player_range")
+                            &&cfg.getInt("spawn_range")==expectedCfg.getInt("spawn_range")
+                            &&cfg.getInt("ticks_between_spawn")==expectedCfg.getInt("ticks_between_spawn")
+                            &&cfg.getFloat("total_mobs")==expectedCfg.getFloat("total_mobs")
+                            &&cfg.getFloat("simultaneous_mobs")==expectedCfg.getFloat("simultaneous_mobs")
+                            &&actual.getInt("total_mobs_spawned")==0,"raw trial config mismatch "+pos);
+                        if(mutateTrial&&!changed){
+                            maps.set(idx,actual.toBuilder().putCompound("normal_config",cfg.toBuilder().putFloat("total_mobs",cfg.getFloat("total_mobs")+1).build()).build());
+                            db.put(key,VerifyBanditTileStorage.encode(maps),new WriteOptions().sync(true));changed=true;
+                        }
+                        trials++;
+                    }else if(boreal&&intent.type().equals("Vault")){
+                        var cfg=actual.getCompound("config");var expectedCfg=tag.getCompound("config");
+                        must(cfg.getString("loot_table").equals(expectedCfg.getString("loot_table"))
+                            &&cfg.getCompound("key_item").getString("Name").equals(expectedCfg.getCompound("key_item").getString("Name"))
+                            &&cfg.getFloat("activation_range")==expectedCfg.getFloat("activation_range")
+                            &&actual.getCompound("data").getList("rewarded_players",NbtType.LONG).isEmpty(),"raw vault config mismatch "+pos);
+                        vaults++;
                     }else{
                         must(actual.getString("EntityIdentifier").equals(tag.getString("EntityIdentifier"))
                                 && actual.getShort("SpawnCount")==1&&actual.getShort("MinSpawnDelay")==300
@@ -107,7 +129,7 @@ public final class VerifyFlagshipLootStorage {
                 }
             }
         }
-        must(cells==6+expectedSpawners&&chests==6&&stacks==18&&spawners==expectedSpawners&&expected.isEmpty()&&(!mutate||changed),"incomplete raw cells / actors");
-        System.out.printf("%s nativeBlocks=%d chests=%d lootStacks=%d spawners=%d namedRelics=%d enchantedRelics=%d unchanged WAL%n",mutate?"FLAGSHIP_LOOT_MUTATED_COPY":"FLAGSHIP_LOOT_RAW_STORAGE_PASS",cells,chests,stacks,spawners,named,enchanted);
+        must(cells==(boreal?9:6+expectedSpawners)&&chests==6&&stacks==18&&spawners==expectedSpawners&&trials==(boreal?1:0)&&vaults==(boreal?1:0)&&expected.isEmpty()&&(!mutate||changed),"incomplete raw cells / actors");
+        System.out.printf("%s nativeBlocks=%d chests=%d lootStacks=%d spawners=%d namedRelics=%d enchantedRelics=%d trials=%d vaults=%d unchanged WAL%n",mutate?"FLAGSHIP_LOOT_MUTATED_COPY":"FLAGSHIP_LOOT_RAW_STORAGE_PASS",cells,chests,stacks,spawners,named,enchanted,trials,vaults);
     }
 }

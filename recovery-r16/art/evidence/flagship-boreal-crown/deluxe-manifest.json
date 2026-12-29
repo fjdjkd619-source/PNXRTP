@@ -1,0 +1,685 @@
+{
+  "scope": "separate Boreal Crown deluxe two-level labyrinth, giant heart and native trial/vault; no final artistic acceptance",
+  "base_tree_sha256": "74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8",
+  "candidate_tree_sha256": "5480b9dc652db60b3d1d09fc3d3faef2a016ffa6d783d5036e13201845cb5036",
+  "candidate_files": 1591,
+  "delta": [
+    "features/fantasy/snow_labyrinths.yml",
+    "structures/fantasy/fantasy_snow_labyrinth.tesf"
+  ],
+  "structures": {
+    "fantasy_snow_labyrinth": {
+      "bounds_nonair": [
+        -79,
+        -29,
+        -45,
+        79,
+        88,
+        69
+      ],
+      "dimensions": [
+        159,
+        118,
+        115
+      ],
+      "explicit_cells": 296000,
+      "occupied_nonair": 177965,
+      "air_clearance": 118035,
+      "distinct_materials": 18,
+      "counts": {
+        "air": 118035,
+        "amethyst_block": 10,
+        "blue_ice": 24943,
+        "bookshelf": 240,
+        "calcite": 158,
+        "chest": 6,
+        "deepslate_tiles": 16008,
+        "gold_block": 20,
+        "iron_block": 3139,
+        "light_blue_stained_glass": 11944,
+        "mob_spawner": 1,
+        "packed_ice": 568,
+        "polished_deepslate": 35939,
+        "quartz_bricks": 24051,
+        "quartz_pillar": 3161,
+        "sea_lantern": 1138,
+        "smooth_quartz": 56637,
+        "trial_spawner": 1,
+        "vault": 1
+      },
+      "voxel_sha256": "b7c159e28065467dede0245ca078d90b9741779fbeb9850ddd7397181a590319",
+      "goals": [
+        [
+          "arrival",
+          0,
+          1,
+          66
+        ],
+        [
+          "gate",
+          0,
+          1,
+          43
+        ],
+        [
+          "heart_threshold",
+          0,
+          1,
+          18
+        ],
+        [
+          "west_court",
+          -53,
+          1,
+          1
+        ],
+        [
+          "east_court",
+          57,
+          1,
+          1
+        ],
+        [
+          "west_archive",
+          -42,
+          1,
+          -16
+        ],
+        [
+          "east_archive",
+          42,
+          1,
+          -16
+        ],
+        [
+          "upper_meridian",
+          9,
+          21,
+          9
+        ],
+        [
+          "west_aurora",
+          -19,
+          21,
+          1
+        ],
+        [
+          "east_aurora",
+          19,
+          21,
+          1
+        ],
+        [
+          "north_gallery",
+          0,
+          21,
+          -33
+        ],
+        [
+          "south_gallery",
+          0,
+          21,
+          32
+        ],
+        [
+          "under_entry",
+          -8,
+          -12,
+          6
+        ],
+        [
+          "crossroads",
+          3,
+          -12,
+          0
+        ],
+        [
+          "exiled_frostwright",
+          -26,
+          -12,
+          -24
+        ],
+        [
+          "winter_secret",
+          18,
+          -26,
+          -15
+        ],
+        [
+          "guardian",
+          -15,
+          -12,
+          17
+        ],
+        [
+          "trial",
+          12,
+          -26,
+          9
+        ],
+        [
+          "vault",
+          22,
+          -26,
+          5
+        ],
+        [
+          "north_tomb",
+          0,
+          -12,
+          -34
+        ],
+        [
+          "south_passage",
+          0,
+          -12,
+          28
+        ],
+        [
+          "lower_landing",
+          -2,
+          -26,
+          -19
+        ],
+        [
+          "west_memorial",
+          -16,
+          -26,
+          -7
+        ],
+        [
+          "royal_altar",
+          0,
+          -26,
+          -10
+        ],
+        [
+          "lower_arena",
+          17,
+          -26,
+          2
+        ],
+        [
+          "north_tomb_antechamber",
+          8,
+          -26,
+          -16
+        ]
+      ],
+      "connected_components_6": 1,
+      "largest_component": 177965,
+      "water_cells": 0,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "bounds_all_writes": [
+        -79,
+        -29,
+        -45,
+        79,
+        88,
+        69
+      ],
+      "routes": {
+        "flat_walkable_cells": 43785,
+        "reachable_from_entry": 28660,
+        "goals": [
+          {
+            "label": "arrival",
+            "position": [
+              0,
+              1,
+              66
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "gate",
+            "position": [
+              0,
+              1,
+              43
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "heart_threshold",
+            "position": [
+              0,
+              1,
+              18
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west_court",
+            "position": [
+              -53,
+              1,
+              1
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east_court",
+            "position": [
+              57,
+              1,
+              1
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west_archive",
+            "position": [
+              -42,
+              1,
+              -16
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east_archive",
+            "position": [
+              42,
+              1,
+              -16
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "upper_meridian",
+            "position": [
+              9,
+              21,
+              9
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west_aurora",
+            "position": [
+              -19,
+              21,
+              1
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east_aurora",
+            "position": [
+              19,
+              21,
+              1
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "north_gallery",
+            "position": [
+              0,
+              21,
+              -33
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "south_gallery",
+            "position": [
+              0,
+              21,
+              32
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "under_entry",
+            "position": [
+              -8,
+              -12,
+              6
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "crossroads",
+            "position": [
+              3,
+              -12,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "exiled_frostwright",
+            "position": [
+              -26,
+              -12,
+              -24
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "winter_secret",
+            "position": [
+              18,
+              -26,
+              -15
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "guardian",
+            "position": [
+              -15,
+              -12,
+              17
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "trial",
+            "position": [
+              12,
+              -26,
+              9
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "vault",
+            "position": [
+              22,
+              -26,
+              5
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "north_tomb",
+            "position": [
+              0,
+              -12,
+              -34
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "south_passage",
+            "position": [
+              0,
+              -12,
+              28
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "lower_landing",
+            "position": [
+              -2,
+              -26,
+              -19
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west_memorial",
+            "position": [
+              -16,
+              -26,
+              -7
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "royal_altar",
+            "position": [
+              0,
+              -26,
+              -10
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "lower_arena",
+            "position": [
+              17,
+              -26,
+              2
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "north_tomb_antechamber",
+            "position": [
+              8,
+              -26,
+              -16
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "cuboids": 14478,
+      "script_sha256": "5197070c1f7a61e4e66f0eaf8292982127a0660f07b5cf5beb5c35e705fb32c8",
+      "terrain_clearance": {
+        "applied": true,
+        "failed": [],
+        "added": 1049,
+        "walkable_routes": 26,
+        "explicit_path_cells": 2438
+      },
+      "loot_and_guardian_intents": [
+        {
+          "position": [
+            -26,
+            -12,
+            -25
+          ],
+          "type": "Chest",
+          "name": "The Exiled Frostwright",
+          "items": [
+            [
+              4,
+              "diamond_pickaxe",
+              1
+            ],
+            [
+              13,
+              "packed_ice",
+              16
+            ],
+            [
+              22,
+              "echo_shard",
+              4
+            ]
+          ]
+        },
+        {
+          "position": [
+            -42,
+            1,
+            -17
+          ],
+          "type": "Chest",
+          "name": "Keeper of the Frozen Gardens",
+          "items": [
+            [
+              4,
+              "enchanted_book",
+              1
+            ],
+            [
+              13,
+              "amethyst_shard",
+              5
+            ],
+            [
+              22,
+              "emerald",
+              6
+            ]
+          ]
+        },
+        {
+          "position": [
+            42,
+            1,
+            -17
+          ],
+          "type": "Chest",
+          "name": "The White Sentinel",
+          "items": [
+            [
+              4,
+              "diamond_sword",
+              1
+            ],
+            [
+              13,
+              "ice",
+              12
+            ],
+            [
+              22,
+              "gold_ingot",
+              4
+            ]
+          ]
+        },
+        {
+          "position": [
+            -19,
+            21,
+            0
+          ],
+          "type": "Chest",
+          "name": "Aurora Chamber",
+          "items": [
+            [
+              4,
+              "spyglass",
+              1
+            ],
+            [
+              13,
+              "quartz",
+              12
+            ],
+            [
+              22,
+              "lapis_lazuli",
+              8
+            ]
+          ]
+        },
+        {
+          "position": [
+            19,
+            21,
+            0
+          ],
+          "type": "Chest",
+          "name": "The Heart of the Winter Crown",
+          "items": [
+            [
+              4,
+              "bow",
+              1
+            ],
+            [
+              13,
+              "echo_shard",
+              6
+            ],
+            [
+              22,
+              "diamond",
+              3
+            ]
+          ]
+        },
+        {
+          "position": [
+            18,
+            -26,
+            -16
+          ],
+          "type": "Chest",
+          "name": "Winter Kings Secret",
+          "items": [
+            [
+              4,
+              "diamond_helmet",
+              1
+            ],
+            [
+              13,
+              "gold_ingot",
+              8
+            ],
+            [
+              22,
+              "diamond",
+              2
+            ]
+          ]
+        },
+        {
+          "position": [
+            -15,
+            -12,
+            16
+          ],
+          "type": "MobSpawner",
+          "entity": "minecraft:skeleton"
+        },
+        {
+          "position": [
+            12,
+            -26,
+            8
+          ],
+          "type": "TrialSpawner",
+          "entity": "minecraft:stray"
+        },
+        {
+          "position": [
+            22,
+            -26,
+            4
+          ],
+          "type": "Vault",
+          "key": "minecraft:trial_key"
+        }
+      ],
+      "named_relics": 6
+    }
+  }
+}

@@ -4,6 +4,10 @@ import org.powernukkitx.level.generator.ChunkGenerationState;
 import org.powernukkitx.level.format.IChunk;
 import org.powernukkitx.blockentity.BlockEntityInventoryHolder;
 import org.powernukkitx.blockentity.BlockEntityMobSpawner;
+import org.powernukkitx.blockentity.BlockEntityTrialSpawner;
+import org.powernukkitx.blockentity.BlockEntityVault;
+import org.powernukkitx.item.Item;
+import org.powernukkitx.level.format.leveldb.LevelDBProvider;
 import org.powernukkitx.nbt.tag.CompoundTag;
 import org.powernukkitx.utils.ItemHelper;
 import org.powernukkitx.terra.crosschunk.journal.*;
@@ -46,7 +50,11 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                 // without opening another journal under the running server's heap.
                 List<PlacementRecord> records=readActorFixture();
                 int expectedSpawners=Integer.getInteger("rift.loot.spawners",2);
-                require((expectedSpawners==2||expectedSpawners==4)&&records.size()==1 && records.getFirst().blockEntities().size()==6+expectedSpawners,"wrong fixture data");
+                boolean boreal=Boolean.getBoolean("rift.loot.boreal");
+                if(boreal)require(Files.readString(Path.of(".pnxterra-boreal-fixture")).equals("boreal-actor-fixture-v1\n"+Path.of("").toRealPath()+"\n")
+                    &&getServer().getOnlinePlayers().isEmpty(),"marked actor-only private fixture");
+                require(records.size()==1 && (boreal?expectedSpawners==1&&records.getFirst().blockEntities().size()==9
+                    &&records.getFirst().key().structureId().equals("fantasy_snow_labyrinth"):(expectedSpawners==2||expectedSpawners==4)&&records.getFirst().blockEntities().size()==6+expectedSpawners),"wrong fixture data");
                 var record=records.getFirst();
                 Map<ChunkPos,CompletableFuture<IChunk>> pending=new TreeMap<>();
                 for(var target:record.targetChunks()) pending.put(target,level.requestChunkGenerationToState(target.x(),target.z(),ChunkGenerationState.COMPLETE));
@@ -54,7 +62,7 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                     if(failure!=null){getLogger().error("RIFT_LOOT_FAILURE",failure);return;}
                     getServer().getScheduler().scheduleTask(this,()->{
                         try{
-                            int chests=0,stacks=0,spawners=0,named=0,enchanted=0;
+                            int chests=0,stacks=0,spawners=0,named=0,enchanted=0,trials=0,vaults=0;
                             for(var entry:pending.entrySet()){
                                 var target=entry.getKey();var chunk=entry.getValue().join();
                                 require(chunk.isInitiated()&&chunk.isLoaded(),"native target not initiated");
@@ -70,6 +78,10 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                                     var holder=chunk.getTile(intent.x()&15,intent.y(),intent.z()&15);
                                     require(holder!=null,"missing native actor "+intent.x()+","+intent.y()+","+intent.z());
                                     holder.saveNBT();
+                                    if(boreal){
+                                        var bw=record.writes().stream().filter(b->b.x()==intent.x()&&b.y()==intent.y()&&b.z()==intent.z()).findFirst().orElseThrow();
+                                        require(chunk.getBlockState(intent.x()&15,intent.y(),intent.z()&15,bw.layer()).equals(PnxBlockStateCodec.decode(bw.canonicalState())),"native full block property mismatch");
+                                    }
                                     require(holder.getNbt().getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG).equals(tag.getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG)),"durable actor hash");
                                     if(intent.type().equals("Chest")){
                                         require(holder instanceof BlockEntityInventoryHolder,"not real chest inventory");
@@ -90,6 +102,17 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                                             stacks++;
                                         }
                                         chests++;
+                                    }else if(boreal&&holder instanceof BlockEntityTrialSpawner trial){
+                                        require(trial.getSpawnEntityType().equals("minecraft:stray")&&org.powernukkitx.registry.Registries.ENTITY.getEntityNetworkId(trial.getSpawnEntityType())>0,"Boreal native trial mob");
+                                        var n=trial.getNbt();var cfg=n.getCompound("normal_config");
+                                        require(n.getInt("required_player_range")==10&&cfg.getInt("spawn_range")==4&&cfg.getInt("ticks_between_spawn")==60
+                                            &&cfg.getFloat("total_mobs")==6f&&cfg.getFloat("simultaneous_mobs")==2f&&n.getInt("total_mobs_spawned")==0,"Boreal trial native config");
+                                        trials++;
+                                    }else if(boreal&&holder instanceof BlockEntityVault vault){
+                                        require(vault.getLootTable().equals("loot_tables/chests/trial_chambers/reward.json")
+                                            &&vault.matchesKey(Item.get("minecraft:trial_key"),false)&&!vault.matchesKey(Item.get("minecraft:diamond"),false)
+                                            &&vault.getRewardedPlayers().isEmpty(),"Boreal real vault key/loot config");
+                                        vaults++;
                                     }else{
                                         require(holder instanceof BlockEntityMobSpawner,"not real spawner");
                                         require(org.powernukkitx.registry.Registries.ENTITY.getEntityNetworkId(tag.getString("EntityIdentifier"))>0,"spawner entity not registered in actual Server");
@@ -100,10 +123,10 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                                         spawners++;
                                     }
                                 }
-                                if(write)level.getProvider().saveChunk(target.x(),target.z(),chunk);
+                                if(write){if(boreal)((LevelDBProvider)level.getProvider()).getStorage().writeChunkDurable(chunk);else level.getProvider().saveChunk(target.x(),target.z(),chunk);}
                             }
-                            require(chests==6&&stacks==18&&spawners==expectedSpawners,"actor totals");
-                            getLogger().info("RIFT_NATIVE_LOOT_"+(write?"WRITE":"RESTART")+"_PASS chests="+chests+" stacks="+stacks+" spawners="+spawners+" namedRelics="+named+" enchantedRelics="+enchanted);
+                            require(chests==6&&stacks==18&&spawners==expectedSpawners&&trials==(boreal?1:0)&&vaults==(boreal?1:0),"actor totals");
+                            getLogger().info("RIFT_NATIVE_LOOT_"+(write?"WRITE":"RESTART")+"_PASS chests="+chests+" stacks="+stacks+" spawners="+spawners+" namedRelics="+named+" enchantedRelics="+enchanted+" trials="+trials+" vaults="+vaults);
                         }catch(Throwable problem){getLogger().error("RIFT_LOOT_FAILURE",problem);}
                     });
                 });

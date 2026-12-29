@@ -1,0 +1,8 @@
+STRICT_BOREAL_BEARING_PASS mode=flat original=296000 support=0 reads=614846 total=296000 actors=9
+STRICT_BOREAL_BEARING_PASS mode=dry-gap original=296000 support=22232 reads=681542 total=318232 actors=9
+STRICT_BOREAL_BEARING_PASS mode=snow-flat original=296000 support=0 reads=614846 total=296000 actors=9
+STRICT_BOREAL_BEARING_REFUSAL mode=powder reads=1 writes=0 baseChunks=0
+STRICT_BOREAL_BEARING_REFUSAL mode=wet reads=1 writes=0 baseChunks=0
+STRICT_BOREAL_BEARING_REFUSAL mode=void reads=13 writes=0 baseChunks=0
+STRICT_BOREAL_BEARING_REFUSAL mode=slope reads=34082 writes=0 baseChunks=0
+STRICT_BOREAL_BEARING_REFUSAL mode=isolated-foot reads=13 writes=0 baseChunks=0
