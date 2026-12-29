@@ -213,6 +213,9 @@ public final class ChunkFinalizationCoordinator<C extends ChunkFinalizationCoord
         public boolean alreadyApplied() { return alreadyApplied; }
         public ChunkPos target() { return target; }
         public String digest() { return digest; }
+        public String worldKey(){return worldKey;}
+        /** Immutable, already-resolved winning WAL physics intents. */
+        public List<PhysicsIntent> physicsIntents(){return physics;}
     }
 
     public static final class FinalizationException extends RuntimeException {

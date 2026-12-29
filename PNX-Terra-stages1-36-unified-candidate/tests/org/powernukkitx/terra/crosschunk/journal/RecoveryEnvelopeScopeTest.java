@@ -10,6 +10,7 @@ import java.util.concurrent.TimeUnit;
 public final class RecoveryEnvelopeScopeTest {
     private static final long MIB = 1024L * 1024L;
 
+    @SuppressWarnings("try") // Explicit double close verifies idempotence; not accidental resource cleanup.
     public static void main(String[] args) throws Exception {
         long initial = JournalHeapBudget.reservedBytesForTest();
         try (var gate = JournalMaintenanceGate.acquire();

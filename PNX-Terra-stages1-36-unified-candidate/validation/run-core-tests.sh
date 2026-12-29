@@ -24,6 +24,7 @@ find "$ROOT/source" "$ROOT/tests" -name '*.java' \
   | grep -v '/journal/pnx/' \
   | grep -v '/runtime/PnxGenerationJournalRuntime.java$' \
   | grep -v '/runtime/PnxGenerationJournalRuntimeLifecycleTest.java$' \
+  | grep -v '/runtime/PreparedGroupOwnershipTest.java$' \
   | grep -v '/runtime/PnxLevelExecutor.java$' \
   | grep -v '/runtime/PnxLevelExecutorLifecycleTest.java$' \
   | grep -v '/delegate/PNXStagedBlockEntityDelegate.java$' \
@@ -46,7 +47,7 @@ else
   javac --release "$JAVA_RELEASE" -Xlint:all -Werror -d "$BUILD" "${SOURCES[@]}"
 fi
 for test in $(find "$ROOT/tests" -name '*Test.java' | sort); do
-  [[ "$test" == *"/level/LevelLifecycleHooksTest.java" || "$test" == *"/runtime/PnxGenerationJournalRuntimeLifecycleTest.java" || "$test" == *"/runtime/PnxLevelExecutorLifecycleTest.java" || "$test" == *"/terra/delegate/PNXProtoWorldBlockEntityDelegationTest.java" ]] && continue
+  [[ "$test" == *"/level/LevelLifecycleHooksTest.java" || "$test" == *"/runtime/PnxGenerationJournalRuntimeLifecycleTest.java" || "$test" == *"/runtime/PreparedGroupOwnershipTest.java" || "$test" == *"/runtime/PnxLevelExecutorLifecycleTest.java" || "$test" == *"/terra/delegate/PNXProtoWorldBlockEntityDelegationTest.java" ]] && continue
   package="$(sed -n 's/^package \(.*\);/\1/p' "$test" | head -n 1)"
   class="$(basename "$test" .java)"
   RUNTIME_CLASSPATH="$BUILD"

@@ -34,6 +34,7 @@ public final class LegacyGenerationPolicyRefusalTest {
         try(var journal=new PlacementJournal(plain)){require(journal.lastSequence()==0,"unbound legacy refusal");}
         System.out.println("LEGACY_POLICY_REFUSAL_PASS malformedExisting=1 boundNew=1 dangling=1 ordinaryUnbound=1 noDataMutation");
     }
+    @SuppressWarnings("try") // Opening itself is the negative control; body must not be reached.
     private static void refuse(Path wal)throws IOException{
         try(var opened=new PlacementJournal(wal)){throw new AssertionError("legacy bound open succeeded");}
         catch(IOException expected){if(!expected.getMessage().contains("generation policy receipt"))throw expected;}

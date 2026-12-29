@@ -169,7 +169,7 @@ public final class ColdPendingNativePreflight {
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
             Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks)throws IOException{
         Objects.requireNonNull(expected);frozenTicks=Map.copyOf(frozenTicks);
-        require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&expected.hasFrozenTicks()==!frozenTicks.isEmpty(),"native PENDING receipt/queue mode mismatch");
+        require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&!expected.hasWalProjections()&&expected.hasFrozenTicks()==!frozenTicks.isEmpty(),"native PENDING receipt/queue mode mismatch");
         physical=Map.copyOf(physical);
         require(physical.keySet().equals(Set.copyOf(expected.owners())),"exact reservation owners missing or extra");
         var hold=GenerationPublicationHold.create(hashString(expected.encode()),expected.owners().stream()
@@ -194,13 +194,23 @@ public final class ColdPendingNativePreflight {
 
     public static Proof verify(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical)throws IOException{
+        require(!expected.hasWalProjections(),"v3 requires independent WAL-bound read-only verification");
         return verify(level,expected,requested,independentlyClosedRoots,physical,Map.of());
     }
     public static Proof verifyFrozen(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
             Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks)throws IOException{
-        require(!frozenTicks.isEmpty(),"missing independent frozen tick receipt");
+        require(!frozenTicks.isEmpty()&&!expected.hasWalProjections(),"v2 frozen receipt required");
         return verify(level,expected,requested,independentlyClosedRoots,physical,frozenTicks);
+    }
+    /** Native half of v3 observation; only the separate WAL-bound verifier
+     * combines this with independently revalidated placement roots/digests.
+     * No dispatch or lease authorization. */
+    static Proof verifyWalBoundNativeReadOnly(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,List<PhysicsIntent>> roots,Map<ChunkPos,Chunk> physical,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks)throws IOException{
+        require(expected.hasWalProjections(),"v3 native proof required");
+        return verify(level,expected,requested,roots,physical,frozenTicks);
     }
     private static boolean hasFrozenQueue(Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks,LevelDBKeyUtil key){
         return !frozenTicks.isEmpty()&&(key==LevelDBKeyUtil.PENDING_TICKS||key==LevelDBKeyUtil.RANDOM_TICKS);

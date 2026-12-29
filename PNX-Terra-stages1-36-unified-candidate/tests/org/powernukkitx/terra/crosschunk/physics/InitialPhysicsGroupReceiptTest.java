@@ -57,6 +57,13 @@ public final class InitialPhysicsGroupReceiptTest {
         yes(recover(bound,copies(pending))==Recovery.INCOMPLETE_OR_DIVERGENT,"legacy is not bound");
         yes(recover(bound,copies(pending.bindFrozenTicks(A)))==Recovery.INCOMPLETE_OR_DIVERGENT,"different tick binding");
         reject(()->decode(bound.encode().replace(B,"-")));
+        var wal=Map.of(C,A,N,A,E,B,D,B);var w=bound.bindWalProjections(wal);
+        yes(w.hasWalProjections()&&w.encode().startsWith("pnxterra-initial-physics-group-v3|"),"v3 WAL identity");
+        yes(w.equals(decode(w.encode())),"v3 roundtrip");w.verifyWalProjections(wal);checks++;
+        reject(()->bound.bindWalProjections(Map.of(C,A)));reject(()->pending.bindWalProjections(wal));
+        reject(()->w.bindWalProjections(wal));reject(()->w.verifyWalProjections(Map.of(C,B,N,A,E,B,D,B)));
+        yes(recover(w,copies(bound))==Recovery.INCOMPLETE_OR_DIVERGENT,"v2 is not WAL bound");
+        yes(recover(w,copies(w.beginNativeEffects().settleWithNativeEffects(A)))==Recovery.NATIVE_EFFECTS_SETTLED,"v3 phases preserve binding");
         System.out.println("INITIAL_PHYSICS_GROUP_RECEIPT_PASS checks="+checks+" metadata only");
     }
 }
