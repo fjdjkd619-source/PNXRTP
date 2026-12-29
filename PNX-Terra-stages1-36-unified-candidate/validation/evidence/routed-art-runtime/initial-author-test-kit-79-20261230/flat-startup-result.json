@@ -1,0 +1,14 @@
+{
+  "verdict": "PASS",
+  "seconds": 24.5,
+  "childExit": 0,
+  "resourcePackServerOrder": [
+    "00-PastelCuteWorld.mcpack",
+    "10-PNXRTP-Luminara-Atelier.mcpack",
+    "20-PNXRTP-Hearthglass.mcpack"
+  ],
+  "authorPages": 10,
+  "authorAliasesListed": 79,
+  "placementWalsCreated": 0,
+  "scope": "actual boot of same full pack/adapter/core/resources on fresh FLAT world; no generator terrain or player/client proof"
+}

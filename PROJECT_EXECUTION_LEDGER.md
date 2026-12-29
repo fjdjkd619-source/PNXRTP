@@ -1108,3 +1108,6 @@ Actual312.21s native held12,990 callbacks,60 changed cells,380 scheduled; 2 abse
 
 ### Stage130 — actual native member metadata atomically bound
 Actual374.31s native held12, exact phase commitment to initial/final member proofs; independent stopped600 raw keys20 expected changes,12 terrain380 schedules17 columns1 frozen Beehive. Three durable metadata mutations rejected. Actual detached no external TSV cold11.08s safely refused real pending exterior tile lifecycle, unchanged WAL ACK0. Next certify retained exact cold Beehive, not arbitrary actor bypass.
+
+### Clean79 initial diagnostic server assembly
+Exact full1749 file pack,79 native aliases,470 bounded catalog roots,38 guarded natural/41 lab,60 previous provider observations,328 chest tables/992 alternatives/20992 exact independent native draws. Same fresh FLAT boot24.50s graceful0 list79 and all3 sorted .mcpack. Verified full private archive, no natural placement, ordinary Terra gameplay, client or Nexuz.

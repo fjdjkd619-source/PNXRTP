@@ -118,6 +118,30 @@ AUTHOR_REV3_PINS={
     'fantasy_r16_author_velvetstar_marionette_theatre': '38622c3a53a4d22c617ccbd6d2081a9a80aaf77351233448207a44be0754dda6',
     'fantasy_r16_author_windlace_crane_court': '701b5892f65ac8b121fbbde498e3a08ee0553ba5509a470e01f4563f7b693b81',
 }
+# Exact independently composed 79-author successor d9eaaba4…, tree 08316525….
+AUTHOR_REV4_PINS={
+    'fantasy_r16_author_ashenbell_foundry': '9c16fb8e8995b3ca8c919a4dc89214966b7d3b2f7ae0d7dfa5b74025dd34676b',
+    'fantasy_r16_author_aurewind_skyport': '5317e1854d8d05183c370a4810a43fe54cbf366f404203cc7637f7d565345e3a',
+    'fantasy_r16_author_blueglass_icehouse': '020d397099ee49bfa0f3e2b60be9ed0ee6ad42ea194020d821b255b4a8a7ed09',
+    'fantasy_r16_author_cloudbarley_pass': '680cd8fe70fe54400794b536fdf180c14fa47cf74adc59720d7a58a9c7144ced',
+    'fantasy_r16_author_copperleaf_royal_mint': '7ec01095c6c6df7f0c34e3315713b74ae454189cc1efabbc69bc2655c62128df',
+    'fantasy_r16_author_duskpetal_lantern_district': '904d3f86a2ca5383d6f7a6479217e2d57063831ec3bce2d8e7c772ac8a34cfa6',
+    'fantasy_r16_author_hearthroot_feast_hall': 'ee8823932099548a047f3a91076ddeff5051b095d93cd17f25f55586f6de9171',
+    'fantasy_r16_author_inkspire_arcane_academy': 'eb0868f68a4f3a60a8060afaf1c80a1d2c178e2c4c51fe0725c1f3ed54d729c8',
+    'fantasy_r16_author_jadefall_ruins': 'c4b5f04845a1b610fa0bfb3255faaf5fe1b715fa3a2a6d4ad781bbef531fce56',
+    'fantasy_r16_author_marblewake_quarry': 'db7cba80188d068fabc1da1eeb8a22e21f07c7ead39bf4a5996df600cf346bb4',
+    'fantasy_r16_author_marigold_archive_stepwell': '63ad50a9579f14620782ec2bbf00b801b882c922543597114c7c6966311e2328',
+    'fantasy_r16_author_moonlit_aqueduct_gardens': '072d52cfcb64355bf725edc6205bddb3f4a7c141093fec1774ca58a10c74edb0',
+    'fantasy_r16_author_onyx_ivory_stratagem_court': '7859bb1dbc00ce660d7606d05ccdb3bd5995703bbb6bc8356432c2770e018ebf',
+    'fantasy_r16_author_opaline_shell_court': '375f43b29bc3d44c2ed470562e04809ce9e8f1f3abd170058ab2b633abd1c781',
+    'fantasy_r16_author_orichalcum_orrery': '3ece091200dce685f2208629d06ed2b3d67d5d2e6be397576aab4a11120806d8',
+    'fantasy_r16_author_rosethorn_labyrinth': '1cce1966fe62ad6e7a98282bc8f08f841f3cba9c65d26b24c804c6210e03276e',
+    'fantasy_r16_author_sleeping_stone_warden': 'b557d6ad192248289a66fc6397f792a15940a3b9f12db4e5c1d251f2dd8311b1',
+    'fantasy_r16_author_thornsorrow_gaol': 'fb54d7529402f47dd04fd9ee29d1f566ed23789cc23e2a46f58fd6487f897ec7',
+    'fantasy_r16_author_tidebreak_harbour': '7507b2d8186993223e0c19de6cb601dc81d1269fdc164733a73c6770a951979d',
+    'fantasy_r16_author_valewine_estate': '3ea4cf277039f8ab294be7659cd8a97514b70e77f24243e5d58e8dc62e804746',
+    'fantasy_r16_author_zephyra_singing_arch': '76368d7cc2ef9a2841a8767dabce456f55b81b56a99a37172cb059d25dda7e0c',
+}
 # Keep offsets identical when masking comments and all string/SNBT literals.
 MASK=re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*')
 TOKEN=re.compile(r'\bfor\b|\bwhile\b|\b(?:getBlock|block|structure|structureAt)\s*\(|[{}]')
@@ -139,7 +163,7 @@ def interval(expr,domains):
 
 def analyze(data,sid):
     digest=hashlib.sha256(data).hexdigest()
-    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid)):return None
+    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid),AUTHOR_REV4_PINS.get(sid)):return None
     raw=data.decode('utf-8')
     text=MASK.sub(lambda m:' '*len(m[0]),raw)
     # Leviathan's exact only externally carried coordinate variable is

@@ -1,0 +1,2 @@
+NATIVE_AUTHOR_COUNTS aliases=79 natural=38 lab=41 historical=169 ordinary=30 rare=30
+ACTUAL_AUTHOR_OVERLAY_REGISTRY_PASS aliases=79 naturalRoutes=38 labOnly=41 historicalRouted=169 previousBiomeWitnesses=30+30 reach=256 stages=13 no placement/client
