@@ -61,7 +61,7 @@
             "Min": 1,
             "Max": 1,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-1-compass",
+              "Name": "minecraft:compass",
               "Damage": "0s"
             }
           },
@@ -72,7 +72,7 @@
             "Min": 8,
             "Max": 16,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-1-torch",
+              "Name": "minecraft:torch",
               "Damage": "0s"
             }
           },
@@ -83,7 +83,7 @@
             "Min": 2,
             "Max": 5,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-1-bread",
+              "Name": "minecraft:bread",
               "Damage": "0s"
             }
           }
@@ -143,7 +143,7 @@
             "Min": 1,
             "Max": 1,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-2-spyglass",
+              "Name": "minecraft:spyglass",
               "Damage": "0s"
             }
           },
@@ -154,7 +154,7 @@
             "Min": 2,
             "Max": 5,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-2-book",
+              "Name": "minecraft:book",
               "Damage": "0s"
             }
           },
@@ -165,7 +165,7 @@
             "Min": 3,
             "Max": 8,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-2-amethyst-shard",
+              "Name": "minecraft:amethyst_shard",
               "Damage": "0s"
             }
           }
@@ -198,8 +198,15 @@
             {
               "id": 9,
               "level": [
-                1,
+                3,
                 3
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                2,
+                2
               ]
             }
           ]
@@ -235,7 +242,7 @@
             "Min": 1,
             "Max": 1,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-3-diamond-sword",
+              "Name": "minecraft:diamond_sword",
               "Damage": "0s",
               "tag": {
                 "display": {
@@ -244,6 +251,10 @@
                 "ench": [
                   {
                     "id": "9s",
+                    "lvl": "3s"
+                  },
+                  {
+                    "id": "17s",
                     "lvl": "2s"
                   }
                 ]
@@ -257,7 +268,7 @@
             "Min": 8,
             "Max": 24,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-3-arrow",
+              "Name": "minecraft:arrow",
               "Damage": "0s"
             }
           },
@@ -268,7 +279,7 @@
             "Min": 2,
             "Max": 5,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-3-gold-ingot",
+              "Name": "minecraft:gold_ingot",
               "Damage": "0s"
             }
           }
@@ -299,10 +310,17 @@
           "displayName": "Whisperbow",
           "enchantments": [
             {
-              "id": 9,
+              "id": 19,
               "level": [
-                1,
+                3,
                 3
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                2,
+                2
               ]
             }
           ]
@@ -338,7 +356,7 @@
             "Min": 1,
             "Max": 1,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-4-bow",
+              "Name": "minecraft:bow",
               "Damage": "0s",
               "tag": {
                 "display": {
@@ -346,7 +364,11 @@
                 },
                 "ench": [
                   {
-                    "id": "9s",
+                    "id": "19s",
+                    "lvl": "3s"
+                  },
+                  {
+                    "id": "17s",
                     "lvl": "2s"
                   }
                 ]
@@ -360,7 +382,7 @@
             "Min": 2,
             "Max": 5,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-4-experience-bottle",
+              "Name": "minecraft:experience_bottle",
               "Damage": "0s"
             }
           },
@@ -371,7 +393,7 @@
             "Min": 1,
             "Max": 4,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-4-echo-shard",
+              "Name": "minecraft:echo_shard",
               "Damage": "0s"
             }
           }
@@ -402,9 +424,16 @@
           "displayName": "Starbreaker",
           "enchantments": [
             {
-              "id": 9,
+              "id": 15,
               "level": [
-                1,
+                5,
+                5
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                3,
                 3
               ]
             }
@@ -441,7 +470,7 @@
             "Min": 1,
             "Max": 1,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-5-diamond-pickaxe",
+              "Name": "minecraft:diamond_pickaxe",
               "Damage": "0s",
               "tag": {
                 "display": {
@@ -449,8 +478,12 @@
                 },
                 "ench": [
                   {
-                    "id": "9s",
-                    "lvl": "2s"
+                    "id": "15s",
+                    "lvl": "5s"
+                  },
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
                   }
                 ]
               }
@@ -463,7 +496,7 @@
             "Min": 1,
             "Max": 3,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-5-diamond",
+              "Name": "minecraft:diamond",
               "Damage": "0s"
             }
           },
@@ -474,7 +507,7 @@
             "Min": 4,
             "Max": 10,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-5-amethyst-shard",
+              "Name": "minecraft:amethyst_shard",
               "Damage": "0s"
             }
           }
@@ -505,9 +538,16 @@
           "displayName": "Veil of the Hollow",
           "enchantments": [
             {
-              "id": 9,
+              "id": 0,
               "level": [
-                1,
+                4,
+                4
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                3,
                 3
               ]
             }
@@ -544,7 +584,7 @@
             "Min": 1,
             "Max": 1,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-6-diamond-helmet",
+              "Name": "minecraft:diamond_helmet",
               "Damage": "0s",
               "tag": {
                 "display": {
@@ -552,8 +592,12 @@
                 },
                 "ench": [
                   {
-                    "id": "9s",
-                    "lvl": "2s"
+                    "id": "0s",
+                    "lvl": "4s"
+                  },
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
                   }
                 ]
               }
@@ -566,7 +610,7 @@
             "Min": 2,
             "Max": 6,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-6-emerald",
+              "Name": "minecraft:emerald",
               "Damage": "0s"
             }
           },
@@ -577,7 +621,7 @@
             "Min": 3,
             "Max": 9,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-6-gold-ingot",
+              "Name": "minecraft:gold_ingot",
               "Damage": "0s"
             }
           }
@@ -608,9 +652,16 @@
           "displayName": "Mantle of Last Light",
           "enchantments": [
             {
-              "id": 9,
+              "id": 0,
               "level": [
-                1,
+                4,
+                4
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                3,
                 3
               ]
             }
@@ -647,7 +698,7 @@
             "Min": 1,
             "Max": 1,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-7-diamond-chestplate",
+              "Name": "minecraft:diamond_chestplate",
               "Damage": "0s",
               "tag": {
                 "display": {
@@ -655,8 +706,12 @@
                 },
                 "ench": [
                   {
-                    "id": "9s",
-                    "lvl": "2s"
+                    "id": "0s",
+                    "lvl": "4s"
+                  },
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
                   }
                 ]
               }
@@ -669,7 +724,7 @@
             "Min": 2,
             "Max": 7,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-7-echo-shard",
+              "Name": "minecraft:echo_shard",
               "Damage": "0s"
             }
           },
@@ -680,7 +735,7 @@
             "Min": 4,
             "Max": 12,
             "Item": {
-              "Name": "minecraft:hollow_star_abyss-7-gold-ingot",
+              "Name": "minecraft:gold_ingot",
               "Damage": "0s"
             }
           }
