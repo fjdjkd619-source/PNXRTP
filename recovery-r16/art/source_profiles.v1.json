@@ -368,7 +368,7 @@
     {
       "profileId": "mirrorwater_abbey",
       "sourcePath": "recovery-r16/art/flagship_mirrorwater_abbey.py",
-      "gitBlobSha1": "4e0debf539b89d898a7eefcb314a928ec2f6fd8a",
+      "gitBlobSha1": "d4ff577476051c879dca27e731920825e53b0fce",
       "featureRootId": "fantasy_mirrorwater_abbey",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/mirrorwater_abbey.v1.authoring.json",
@@ -378,10 +378,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=313; exposed lateral or bottom faces=0",
-          "terrain_clearance_applied=true; failed=[]; added=501",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=91x61x95; explicit_cells=97580; occupied_nonair=54548",
-          "independent new concept: cloisters, waterkeeper scriptorium, astronomical chapter house, water gardens, underground cistern shrine and upper accessible instrument platform"
+          "terrain_clearance_applied=true; failed=[]; added=604",
+          "route_goals=13/13 walkable and reachable (11+2)",
+          "dimensions=91x61x95; explicit_cells=114605; occupied_nonair=66027",
+          "deep redesign: asymmetric monumental bell/clock portal, gabled abbot chapel and round reading annex, raised arcade canopies/detailed roof lantern, deep exterior window bays, benches and reading stands",
+          "exterior and low interior cutaway visually inspected before final furnishing pass; native/client/final artistic acceptance remains open"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -392,7 +393,7 @@
     {
       "profileId": "silversong_lyric_house",
       "sourcePath": "recovery-r16/art/flagship_silversong_lyric_house.py",
-      "gitBlobSha1": "f8742d4d0f1a6870e25cda5c67d6bac50b3a544b",
+      "gitBlobSha1": "68826cae8d05c4f10c288d2f251d38a0521ddc68",
       "featureRootId": "fantasy_silversong_lyric_house",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/silversong_lyric_house.v1.authoring.json",
@@ -402,10 +403,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=88",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=79x62x75; explicit_cells=136841; occupied_nonair=59736",
-          "independent new concept: grand civic theater, triple entrance portal and rosette, vaulted hall, stepped seating, raised stage, dressing rooms, reachable balcony and concealed conductor archive"
+          "terrain_clearance_applied=true; failed=[]; added=112",
+          "route_goals=13/13 walkable and reachable (11+2)",
+          "dimensions=100x78x75; explicit_cells=169719; occupied_nonair=79227",
+          "deep redesign: asymmetrical domed music salon and gabled guild rehearsal annex, multi-depth carved loggia, projecting wall buttresses, roof lantern, deep gilded rosette, stage drapery/orchestra benches and balcony box seats",
+          "exterior and auditorium cutaway visually inspected before final stage furnishing pass; native/client/final artistic acceptance remains open"
         ],
         "claims": [
           "synthetic author geometry only",
