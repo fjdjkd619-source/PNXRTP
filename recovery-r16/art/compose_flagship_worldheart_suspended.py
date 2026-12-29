@@ -8,12 +8,15 @@ from compose_natural_draft import check_geometry
 from terrain_clearance import clear_supported_paths
 from preview import route_audit, render, PALETTE
 from flagship_worldheart_suspended import suspended_worldheart, CHESTS, SPAWNERS
+from validate_source_profiles import validate as validate_source_profiles
 from biomes.biome_art_recipe import tree
 
 BASE='74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8'
 ROOT='fantasy_basalt_furnace'
 
 def compose(source, output, proof):
+    profile_errors=validate_source_profiles()
+    assert not profile_errors, f"source profile validation failed: {profile_errors}"
     if tree(source)!=(BASE,1591): raise ValueError('exact Study11 source required')
     if output.exists() or proof.exists(): raise ValueError('fresh output required')
     shutil.copytree(source,output);proof.mkdir()
@@ -62,8 +65,10 @@ def compose(source, output, proof):
     new,count=tree(output)
     delta=sorted(p.relative_to(source).as_posix() for p in source.rglob('*') if p.is_file() and p.read_bytes()!=(output/p.relative_to(source)).read_bytes())
     assert delta==['structures/fantasy/'+ROOT+'.tesf']
+    profile_doc=Path(__file__).with_name('source_profiles.v1.json')
+    profile_entry=next(p for p in json.loads(profile_doc.read_text(encoding='utf-8'))['profiles'] if p['profileId']=='worldheart_suspended')
     result={'scope':'separate suspended flagship forge draft, no final artistic or production acceptance',
-            'base_tree_sha256':BASE,'candidate_tree_sha256':new,'candidate_files':count,'delta':delta,'structures':{ROOT:r}}
+            'base_tree_sha256':BASE,'candidate_tree_sha256':new,'candidate_files':count,'delta':delta,'authoring_source_profile':{'profileId':profile_entry['profileId'],'sourcePath':profile_entry['sourcePath'],'gitBlobSha1':profile_entry['gitBlobSha1'],'manifestSha256':hashlib.sha256(profile_doc.read_bytes()).hexdigest(),'stagingRoot':ROOT,'intendedRegisteredRoot':profile_entry['featureRootId']},'structures':{ROOT:r}}
     (proof/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     (proof/'profiles.tsv').write_text(ROOT+'\t'+'\t'.join(map(str,bounds))+'\t'+str(r['explicit_cells'])+'\n')
     lines=[]
