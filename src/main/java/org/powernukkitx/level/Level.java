@@ -3299,7 +3299,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                     if(!isYInRange(y))continue;
                     requireOwnedSubject(scoped,x,z);
                     Block direct=getBlock(x,y,z,0,false);
-                    if(scoped.warmEffects()!=null||scoped.nativeEnvelope()!=null)requirePrivateColdNormalMaterial(direct,0);
+                    if(scoped.warmEffects()!=null||scoped.nativeEnvelope()!=null)requirePrivateColdNormalMaterial(direct,0,scoped.nativeEnvelope());
                     descendants.add(new QueuedUpdate(direct,face,scoped,true,actorDerived));
                     if(getBlockState(x,y,z,1,false)!=BlockAir.STATE){
                         if(scoped.warmEffects()!=null||scoped.nativeEnvelope()!=null)throw new IllegalStateException("Unsupported private warm normal layer");
@@ -3379,7 +3379,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                 if (!isYInRange(y)) continue;
                 requireOwnedNormalChunk(owned,x,z);
                 Block direct=getBlock(x,y,z,0,false);
-                if(cold!=null||warm!=null||envelope!=null)requirePrivateColdNormalMaterial(direct,0);
+                if(cold!=null||warm!=null||envelope!=null)requirePrivateColdNormalMaterial(direct,0,envelope);
                 subjects.add(new QueuedUpdate(direct,face));
                 if (getBlockState(x,y,z,1,false)!=BlockAir.STATE){
                     if(cold!=null||warm!=null||envelope!=null)throw new IllegalStateException("Unsupported private native normal layer");
@@ -3402,7 +3402,9 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
     /** Initial cold admission is only the proven dry gravel material family.
      * Actual foreign fluid/redstone/actor/scheduled protocols are not enabled. */
-    private static void requirePrivateColdNormalMaterial(Block block,int layer){
+    private static void requirePrivateColdNormalMaterial(Block block,int layer,ColdNativeEnvelopeReservation envelope){
+        if(layer==0&&envelope!=null&&envelope.captureLiquidSchedule&&block instanceof BlockFlowingWater
+                &&(block.getId().equals(BlockID.WATER)||block.getId().equals(BlockID.FLOWING_WATER)))return;
         if(layer!=0||!Set.of(BlockID.AIR,BlockID.STONE,BlockID.GRAVEL).contains(block.getId()))
             throw new IllegalStateException("Unsupported private cold normal material");
     }
@@ -3461,7 +3463,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             if(queued.actorCausal)ownedActorNormalEffect.set(Boolean.TRUE);
             try {
                 Block block=getBlock(x,y,z,subject.layer(),false);
-                if(owner.restrictedNativeEffects())requirePrivateColdNormalMaterial(block,subject.layer());
+                if(owner.restrictedNativeEffects())requirePrivateColdNormalMaterial(block,subject.layer(),owner.nativeEnvelope());
                 if((owner.warmEffects()!=null||owner.nativeEnvelope()!=null)&&getBlockState(x,y,z,1,false)!=BlockAir.STATE)throw new IllegalStateException("Warm native secondary layer changed");
                 boolean cancelled=false;
                 if(!BlockUpdateEvent.getHandlers().isEmpty()){
@@ -3700,6 +3702,9 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     /** Short read-only observation scope. Closing drops only the volatile
      * exact physical pins; every serialized hold remains closed. No ordinary
      * initialization, native mutation, ACK, effect activation or release. */
+    /** Exact emitted native water schedule, not an installed or durable tick. */
+    public record NativeLiquidScheduledIntent(int x,int y,int z,int layer,BlockState state,int delay,int priority,boolean checkBlockWhenUpdate) {}
+
     public static final class ColdNativeEnvelopeReservation implements AutoCloseable {
         private final Level level;
         private final GenerationPublicationHold hold;
@@ -3708,6 +3713,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private final Thread ownerThread;
         private boolean closed,activationPreparing,inspectionActive,dispatchActive,settlementAttempted,settling;
         private OwnedNormalUpdateBatch batch;
+        private boolean captureLiquidSchedule;
+        private final List<NativeLiquidScheduledIntent> capturedLiquidSchedules=new ArrayList<>();
         private GenerationEnvelopePhaseReceipt runningPhase,requestedSettled,settledPhase;
         private OwnedNormalUpdateBatch.BeforeFirstEffect settlementWitness;
         private boolean releaseAttempted,durableReleased;
@@ -3819,6 +3826,33 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             try{T result=operation.call();requireDispatchRoles();return result;}
             finally{level.nativeEnvelopeAccess.remove();}
         }
+        /** Marked diagnostic only. Capture real layer-zero water NORMAL callback
+         * schedule requests without changing its frozen queue or publishing.
+         * Settlement is prohibited until a distinct durable queue seal exists. */
+        public void enableLiquidScheduleCaptureForFixture(){
+            requireInspection();
+            if(!warm()||captureLiquidSchedule||dispatchActive||batch!=null||!Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidCaptureTest")
+                    ||!level.getGameplaySettings().enableLiquidFlow())throw new IllegalStateException("Marked warm native liquid capture required");
+            captureLiquidSchedule=true;
+        }
+        private void captureLiquidSchedule(Block block,Vector3 position,int delay,int priority,boolean checkArea,boolean checkBlockWhenUpdate){
+            requireDispatchRoles();
+            if(!captureLiquidSchedule||batch==null||level.ownedNormalEffect.get()!=batch||Boolean.TRUE.equals(level.ownedActorNormalEffect.get())
+                    ||!(block instanceof BlockFlowingWater)||!(block.getId().equals(BlockID.WATER)||block.getId().equals(BlockID.FLOWING_WATER))
+                    ||block.getLevel()!=level||block.layer!=0||!checkArea||!checkBlockWhenUpdate||priority!=0||delay!=block.tickRate()||delay!=5
+                    ||block.getFloorX()!=position.getFloorX()||block.getFloorY()!=position.getFloorY()||block.getFloorZ()!=position.getFloorZ()
+                    ||capturedLiquidSchedules.size()>=8192)
+                throw new IllegalStateException("Unsupported private native scheduled effect");
+            int x=position.getFloorX(),y=position.getFloorY(),z=position.getFloorZ();
+            level.requireOwnedSubject(batch,x,z);
+            if(!level.isYInRange(y)||!level.getBlockState(x,y,z,0,false).equals(block.getBlockState()))
+                throw new IllegalStateException("Native liquid scheduled subject changed");
+            capturedLiquidSchedules.add(new NativeLiquidScheduledIntent(x,y,z,0,block.getBlockState(),delay,priority,checkBlockWhenUpdate));
+        }
+        public List<NativeLiquidScheduledIntent> capturedLiquidScheduleForFixture(){
+            if(!captureLiquidSchedule||!effectsDrained())throw new IllegalStateException("Native liquid capture not drained");
+            return List.copyOf(capturedLiquidSchedules);
+        }
         /** One exact batch from the same live verified RUNNING scope. No generic
          * callable is exposed to the adapter; native callbacks own write authority. */
         public OwnedNormalUpdateBatch enqueueEffectOwnerBatch(List<OwnedNormalUpdateBatch.Root> roots,
@@ -3867,6 +3901,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         public GenerationEnvelopePhaseReceipt settleEffectsDurable(String effectsSha256,
                 OwnedNormalUpdateBatch.BeforeFirstEffect verifyFinal)throws Exception{
             requireDispatchRoles();Objects.requireNonNull(verifyFinal,"independent final witness");
+            if(captureLiquidSchedule)throw new IllegalStateException("Captured liquid schedules lack a durable queue seal");
             if(settlementAttempted||level.nativeEnvelopeAccess.get()!=null||level.coldGenerationAccess.get()!=null
                     ||!effectsDrained()||!(level.getProvider() instanceof LevelDBProvider provider))
                 throw new IllegalStateException("Native envelope not ready for held settlement");
@@ -4510,6 +4545,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     }
 
     public void scheduleUpdate(Block block, Vector3 pos, int delay, int priority, boolean checkArea, boolean checkBlockWhenUpdate) {
+        var envelope=nativeEnvelopeAccess.get();
+        if(envelope!=null){envelope.captureLiquidSchedule(block,pos,delay,priority,checkArea,checkBlockWhenUpdate);return;}
         int chunkX = NukkitMath.floorDouble(pos.x) >> 4;
         int chunkZ = NukkitMath.floorDouble(pos.z) >> 4;
         if (block.getId().equals(BlockID.AIR) || (checkArea && !this.isChunkLoaded(chunkX, chunkZ))) {

@@ -192,6 +192,17 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
             checkNotTerminal();
             if(level.isClosing()||System.nanoTime()-deadline>=0)throw new IOException("Warm native envelope effect deadline");
             if(!warmEnvelope.ready()){level.getScheduler().scheduleDelayedTask(this::pollWarmEnvelope,1);return;}
+            if(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidCaptureTest")){
+                var captured=warmEnvelope.verifyLiquidCaptureFixture();
+                var rows=new ArrayList<String>();
+                for(var i:captured)rows.add(i.x()+"\t"+i.y()+"\t"+i.z()+"\t"+i.layer()+"\t"+i.delay()+"\t"+i.priority()+"\t"+i.checkBlockWhenUpdate()+"\t"+HexFormat.of().formatHex(org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec.encode(i.state())));
+                Collections.sort(rows);var expected=new ArrayList<>(Files.readAllLines(Path.of("native-liquid-expected.tsv")));Collections.sort(expected);
+                if(rows.isEmpty()||!rows.equals(expected)||nativeBatch.drained().join()!=24||nativeBatch.synchronousCascadesDrained().join()!=0||nativeBatch.actorCascadesProcessed()!=0)
+                    throw new IOException("Native liquid captured schedule differs from independent expected multiset");
+                Files.write(Path.of("native-liquid-captured.tsv"),rows,StandardOpenOption.CREATE_NEW);
+                System.out.printf("FIXTURE_WARM_NATIVE_LIQUID_CAPTURE_PASS direct=24 intents=%d nativeCells=2359296 rawLiveBaseline=12 ACK=0 all held pins=12 no queue change or settlement%n",rows.size());
+                return; // controlled fixture termination; explicitly no callback publication.
+            }
             var phase=warmEnvelope.complete(finalTerrain);
             for(var c:frontierPins.values())level.releaseGenerationTask(c.getIndex());
             frontierPins.clear();

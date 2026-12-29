@@ -35,6 +35,9 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static final boolean MUTATE_BOUNDARY=Boolean.getBoolean("pnxterra.privategroup.boundaryMutationTest");
     static final boolean ENVELOPE_ONLY=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeOnlyTest");
     static final boolean ENVELOPE_WARM=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWarmTest");
+    static final boolean LIQUID_CAPTURE=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidCaptureTest");
+    static final boolean LIQUID_REFUSED=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidRefusedTest");
+    static final boolean LIQUID_MATERIAL=LIQUID_CAPTURE||LIQUID_REFUSED;
     static final boolean ENVELOPE_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeMutationTest");
     static final boolean ENVELOPE_RUNNING=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeRunningTest");
     static final boolean ENVELOPE_DISPATCH=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeDispatchTest");
@@ -56,6 +59,21 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static List<ChunkPos> all(){var out=new TreeSet<>(OWNERS);out.addAll(BOUNDARY);return List.copyOf(out);}
     static final String PROJECTION="pnxterra:projection-v1";
     static void yes(boolean v,String m){if(!v)throw new AssertionError(m);}
+    static BlockState fixtureState(int x,int y,int z,int layer,boolean landed){
+        var baseline=NativeFencedInitialPhysicsGroupProbe.expected(x,y,z,layer,landed);
+        if(!LIQUID_MATERIAL||layer!=0)return baseline;
+        for(var col:NativeFencedInitialPhysicsGroupProbe.COLUMNS)if(x==col.x()&&z==col.z()&&y>=col.start()&&y<col.start()+col.count())
+            return y==col.start()?org.powernukkitx.block.BlockWater.PROPERTIES.getDefaultState():org.powernukkitx.block.BlockAir.STATE;
+        return baseline;
+    }
+    static void writeIndependentLiquidSchedule()throws Exception{
+        var rows=new ArrayList<String>();
+        for(var root:NativeFencedInitialPhysicsGroupProbe.ROOTS)for(var d:List.of(new int[]{1,0,0},new int[]{-1,0,0},new int[]{0,1,0},new int[]{0,-1,0},new int[]{0,0,1},new int[]{0,0,-1})){
+            int x=root.x()+d[0],y=root.y()+d[1],z=root.z()+d[2];var state=fixtureState(x,y,z,0,false);
+            if(state.getIdentifier().equals("minecraft:water"))rows.add(x+"\t"+y+"\t"+z+"\t0\t5\t0\ttrue\t"+HexFormat.of().formatHex(PnxBlockStateCodec.encode(state)));
+        }
+        yes(!rows.isEmpty(),"independent native liquid expected nonempty");Collections.sort(rows);Files.write(Path.of("native-liquid-expected.tsv"),rows,StandardOpenOption.CREATE_NEW);
+    }
     private static String hash(Chunk c,boolean predict,boolean raw)throws Exception{
         var h=MessageDigest.getInstance("SHA-256");h.update("pnxterra-group-native-terrain-v1\0".getBytes(StandardCharsets.US_ASCII));
         var memo=new IdentityHashMap<BlockState,byte[]>();var ints=ByteBuffer.allocate(20);
@@ -68,8 +86,8 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                     int wx=c.getX()*16+x,wz=c.getZ()*16+z,y=sy*16+ly;
                     var state=raw?(section==null?org.powernukkitx.block.BlockAir.STATE:section.getBlockState(x,ly,z,layer)):c.getBlockState(x,y,z,layer);
                     if(predict&&NativeFencedInitialPhysicsGroupProbe.pool(wx,y,wz)){
-                        yes(state.equals(NativeFencedInitialPhysicsGroupProbe.expected(wx,y,wz,layer,false)),"independent pool baseline mismatch "+wx+","+y+","+wz);
-                        state=NativeFencedInitialPhysicsGroupProbe.expected(wx,y,wz,layer,true);
+                        yes(state.equals(fixtureState(wx,y,wz,layer,false)),"independent pool baseline mismatch "+wx+","+y+","+wz);
+                        state=fixtureState(wx,y,wz,layer,true);
                     }
                     byte[] canonical=memo.get(state);if(canonical==null){canonical=PnxBlockStateCodec.encode(state);memo.put(state,canonical);}
                     ints.clear();ints.putInt(wx).putInt(y).putInt(wz).putInt(layer).putInt(canonical.length);
@@ -111,7 +129,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                     for(int z=NativeFencedInitialPhysicsGroupProbe.LOW_Z;z<=NativeFencedInitialPhysicsGroupProbe.HIGH_Z;z++){
                         if((x>>4)!=p.x()||(z>>4)!=p.z())continue;
                         for(int y=NativeFencedInitialPhysicsGroupProbe.FLOOR;y<=NativeFencedInitialPhysicsGroupProbe.TOP;y++)
-                            for(int l=0;l<=1;l++)chunk.setBlockState(x&15,y,z&15,NativeFencedInitialPhysicsGroupProbe.expected(x,y,z,l,false),l);
+                            for(int l=0;l<=1;l++)chunk.setBlockState(x&15,y,z&15,fixtureState(x,y,z,l,false),l);
                     }
                 String digest=runtime.journal().placementDigestFor(p);
                 chunk.getExtraData().putString(PROJECTION,digest);
@@ -145,8 +163,9 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             var gen=(HookGenerator)level.getGenerator();
             gen.runtime=PnxGenerationJournalRuntime.open(Path.of("fixture-wal"),level,0);
             boolean cold=System.getProperty("pnxterra.privategroup.mode","").equals("actual-hook-cold");
-            if(cold){if(ENVELOPE_WARM)coldWarmEnvelopePublished(level,gen);else if(ENVELOPE_ONLY)coldEnvelope(level,gen);else if(RECEIPT_ONLY)coldReceipt(level,gen);else cold(level,gen);return;}
+            if(cold){if(ENVELOPE_WARM&&!LIQUID_MATERIAL)coldWarmEnvelopePublished(level,gen);else if(ENVELOPE_ONLY)coldEnvelope(level,gen);else if(RECEIPT_ONLY)coldReceipt(level,gen);else cold(level,gen);return;}
             var j=gen.runtime.journal();var world=gen.runtime.worldKey();
+            if(LIQUID_MATERIAL)writeIndependentLiquidSchedule();
             for(var p:ALL){
                 if(BOUNDARY.contains(p)){j.appendAnchorStarted(world,p);j.appendAnchorCompleted(world,p);continue;}
                 var roots=NativeFencedInitialPhysicsGroupProbe.ROOTS.stream().filter(r->r.chunk().equals(p)).toList();var r=roots.getFirst();
@@ -158,7 +177,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             }
             FixtureWarmGroupPublication.install(level,gen.runtime,REQUESTED,OWNERS,BOUNDARY,exact->{
                 var expected=new TreeMap<ChunkPos,String>();
-                for(var e:exact.entrySet())expected.put(e.getKey(),hash(e.getValue(),!RECEIPT_ONLY||ENVELOPE_DISPATCH||ENVELOPE_WARM,false));
+                for(var e:exact.entrySet())expected.put(e.getKey(),hash(e.getValue(),!LIQUID_MATERIAL&&(!RECEIPT_ONLY||ENVELOPE_DISPATCH||ENVELOPE_WARM),false));
                 yes(gen.boundaryBaseline.keySet().equals(BOUNDARY),"native frontier actual storage callbacks missing");var allExpected=new TreeMap<>(expected);allExpected.putAll(gen.boundaryBaseline);
                 StringBuilder rows=new StringBuilder();for(var e:allExpected.entrySet())rows.append(e.getKey().x()).append('\t').append(e.getKey().z()).append('\t').append(e.getValue()).append('\n');
                 Files.writeString(Path.of("independent-final.tsv"),rows,StandardOpenOption.CREATE_NEW);
@@ -174,6 +193,17 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             var p=REQUESTED.getFirst();
             level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE).whenComplete((c,failure)->{
                 if(failure!=null){
+                    if(LIQUID_REFUSED){getServer().getScheduler().scheduleTask(this,()->{
+                        try{
+                            String reason=failure.toString();for(Throwable cause=failure.getCause();cause!=null;cause=cause.getCause())reason+=" "+cause;
+                            yes(reason.contains("Unsupported private cold normal material"),"unexpected dry-scope water refusal "+reason);
+                            yes(j.stats().appliedChunkCount()==0&&!Files.exists(Path.of("native-liquid-captured.tsv")),"dry scope emitted ACK or captured water");
+                            var expected=readIndependentFinal();
+                            for(var q:ALL){var heldChunk=(Chunk)level.getPhysicalChunkIfLoaded(q.x(),q.z());yes(heldChunk!=null&&heldChunk.hasPersistentGenerationPublicationHold()&&heldChunk.hasGenerationCheckpointPin()&&!heldChunk.isAvailable()
+                                &&hash(heldChunk,false,true).equals(expected.get(q))&&hash(heldChunk,false,false).equals(expected.get(q)),"dry refusal changed held baseline "+q);}
+                            getLogger().info("ACTUAL_NATIVE_LIQUID_DRY_SCOPE_REFUSED rawLiveBaseline=12 ACK=0 all held pins=12 no capture");
+                        }catch(Throwable bad){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",bad);}
+                    });return;}
                     if(MUTATE_BOUNDARY){getServer().getScheduler().scheduleTask(this,()->{
                         try{
                             yes(j.stats().appliedChunkCount()==0,"changed frontier caused native ACK");

@@ -1050,3 +1050,6 @@ Warm exact initialized owner/exterior retained; no restart/demotion/reinit befor
 
 ### Stage119a — independent native scheduled queue witness
 14 concrete numerical/canonical tests pass; preserve baseline duplicates and remaining delays, bounded exact additional schedule intents under one seal clock, independent before/after proof. New test wired to clean standalone CI. No native admission enabled; actual callback capture, durable queue mutation, raw restart proof and post-release flow remain next.
+
+### Stage119b — actual native water scheduling capture
+Cloud restarted; exact GitHub Stage119a restored, pinned patch replay and clean CI Stage117/118 artifacts CRC+1630 hashes. Actual marked warm layer0 water NORMAL native direct24, captured8 scheduled intents with exact independent duplicate multiplicity, delay5. Baseline22 scheduled ticks (4 exterior) raw NBT, full2,359,296 native states and 588 physical keys unchanged across cold controlled restart, WAL28 CRC ACK0; RUNNING replay refused. Dry material gate negative actual baseline intact, no captured/ACK; legacy dry warm/public cold12 green. No new ticks durable or water flow yet; next exact queue seal and persistence.

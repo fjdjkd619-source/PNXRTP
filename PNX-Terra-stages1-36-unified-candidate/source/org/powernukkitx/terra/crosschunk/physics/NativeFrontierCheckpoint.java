@@ -142,6 +142,25 @@ public final class NativeFrontierCheckpoint {
             return lease.dispatchForFixture();
         }
         public boolean ready()throws IOException{return lease.dispatchDrainedForFixture();}
+        public List<Level.NativeLiquidScheduledIntent> verifyLiquidCaptureFixture()throws Exception{
+            must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidCaptureTest")&&ready(),"marked liquid capture required");
+            // No block changes or actual scheduled queue mutations are allowed
+            // in this capture-only diagnostic. In particular no ACK/release.
+            var db=((LevelDBProvider)level.getProvider()).getStorage().getDb();
+            try(var snapshot=db.getSnapshot()){
+                var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+                for(var e:lease.physical.entrySet()){
+                    var c=e.getValue();var m=lease.members.get(e.getKey());
+                    must(c.hasPersistentGenerationPublicationHold()&&c.hasGenerationCheckpointPin()&&!c.isAvailable()
+                        &&ColdPendingNativePreflight.terrainDigest(e.getKey(),c,db,opt,false).equals(m.terrain()),"liquid capture changed live baseline "+e.getKey());
+                }
+            }
+            try{lease.nativeScope.settleEffectsDurable("0".repeat(64),()->{throw new AssertionError("unsafe liquid seal witness entered");});
+                throw new IOException("Unsealed liquid capture admitted SETTLED");}
+            catch(IllegalStateException refused){must(refused.getMessage().contains("lack a durable queue seal"),"unexpected liquid seal refusal "+refused);}
+            must(lease.journal.stats().appliedChunkCount()==0,"liquid capture minted ACK");
+            return lease.nativeScope.capturedLiquidScheduleForFixture();
+        }
         public GenerationEnvelopePhaseReceipt complete(Map<ChunkPos,String> expected)throws Exception{
             var phase=lease.settleForFixture(expected);var ack=lease.acknowledgeSettledForFixture();
             must(ack.phase().equals(phase),"warm native envelope ACK phase differs");
@@ -245,6 +264,7 @@ public final class NativeFrontierCheckpoint {
                     &&plan.activeRoots().size()==runningObservation.receipt().owners().activeRootCount(),"exact dispatch roots differ");
             ColdBoundaryWalEvidence.verifyAgain(journal,source);
             nativeScope.beginEffectOwnerInspection(phase);
+            if(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidCaptureTest"))nativeScope.enableLiquidScheduleCaptureForFixture();
             // Reject both an exterior root and a direct crossing into an
             // exterior subject before any effect batch can be admitted.
             var outside=physical.keySet().stream().filter(p->!plan.owners().contains(p)).sorted().findFirst().orElseThrow();
