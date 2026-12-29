@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 75,
-  "expectedChestCount": 311,
-  "expectedEntryCount": 941,
+  "expectedFileCount": 77,
+  "expectedChestCount": 319,
+  "expectedEntryCount": 965,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -606,6 +606,22 @@
       "tableCount": 5,
       "entryCount": 15,
       "sourcePath": "recovery-r16/art/flagship_duskpetal_lantern_district.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/onyx_ivory_stratagem_court.v1.authoring.json",
+      "structureId": "fantasy_onyx_ivory_stratagem_court",
+      "name": "Onyx Ivory Stratagem Court",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_onyx_ivory_stratagem_court.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/hearthroot_feast_hall.v1.authoring.json",
+      "structureId": "fantasy_hearthroot_feast_hall",
+      "name": "Hearthroot Great Feast Hall",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_hearthroot_feast_hall.py"
     }
   ]
 }
