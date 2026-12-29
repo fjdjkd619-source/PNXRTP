@@ -30,6 +30,7 @@ STABLE_TERRAIN=false
 GROUPED_ANCHOR=false
 GROUPED_NATIVE=false
 NATIVE_DERIVED_ONLY=false
+BOUND_IMMUTABLE=false
 ART_IMMUTABLE_BASE=false
 COMBINED_IMMUTABLE_DERIVED=false
 WET_TERRAIN=false
@@ -51,6 +52,7 @@ while (($#)); do
     --diagnostic-private-hospice-112|--diagnostic-private-hospice-256) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE="private-hospice-${1##*-}"; shift ;;
     --diagnostic-stable-terrain) STABLE_TERRAIN=true; shift ;;
     --diagnostic-art-immutable-group-native) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; GROUPED_ANCHOR=true; GROUPED_NATIVE=true; shift ;;
+    --diagnostic-art-bound-immutable) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; BOUND_IMMUTABLE=true; shift ;;
     --diagnostic-art-native-derived-only) GROUPED_NATIVE=true; NATIVE_DERIVED_ONLY=true; shift ;;
     --diagnostic-art-immutable-group) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; GROUPED_ANCHOR=true; shift ;;
     --diagnostic-art-immutable-base) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; shift ;;
@@ -70,6 +72,24 @@ done
 [[ "$POST_RECEIPT_SETTLE" =~ ^(0|[1-9][0-9]?)$ ]] && (( POST_RECEIPT_SETTLE <= 60 )) || {
   echo "Post-receipt observation must be 0..60 seconds" >&2; exit 2;
 }
+# Bound receipt tests select only immutable base; no competing optimization can be inherited.
+case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
+  *boundImmutablePolicy*|*captureGenerationIdentity*)
+    if [[ "$BOUND_IMMUTABLE" == true || "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" == *boundImmutablePolicy* ]]; then
+      echo "Select receipt-bound input capture only through the explicit runner flag" >&2; exit 2
+    fi ;;
+esac
+if [[ "$BOUND_IMMUTABLE" == true ]]; then
+  [[ "$R16_INPUT_PROFILE" == routed-art && "$GROUPED_ANCHOR" == false && "$GROUPED_NATIVE" == false \
+     && "$DERIVED_BATCH_FIXTURE" == false && "$WET_TERRAIN" == false && "$VALIDATE_CONFIG_ONLY" == false \
+     && "$POST_RECEIPT_SETTLE" == 0 && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* ]] || {
+    echo "Receipt-bound diagnostic requires a fresh routed-art full-reach runtime with explicit test-only admission and no other variants" >&2; exit 2
+  }
+  case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
+    *groupedNativeDerivedFixture*|*groupedAnchorPlacement*|*levelDbDerivedFixture*|*stableAnchorTerrain*|*exactR16WriteReach*|*privateHospiceWriteReach*)
+      echo "Conflicting inherited property for receipt-bound immutable diagnostic" >&2; exit 2 ;;
+  esac
+fi
 if [[ "$NATIVE_DERIVED_ONLY" == true ]]; then
   [[ "$R16_INPUT_PROFILE" == routed-art && "$GROUPED_ANCHOR" == false && "$STABLE_TERRAIN" == false      && "$DERIVED_BATCH_FIXTURE" == false && "$WET_TERRAIN" == false && "$POST_RECEIPT_SETTLE" == 0      && "$ART_IMMUTABLE_BASE" == false && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* ]] || {
     echo "Native-derived-only diagnostic requires ordinary terrain, full reach, per-placement force, and isolated heap admission" >&2; exit 2;
@@ -779,6 +799,7 @@ if [[ "$STABLE_TERRAIN" == true ]]; then
   [[ "$EXACT_R16" == true && ! -e "$WORK/worlds" ]] || { echo "Stable reads require a fresh exact-pack fixture" >&2; exit 2; }
   printf 'pnxterra-fresh-test-v1\n%s\n' "$(realpath "$WORK")" > "$WORK/.pnxterra-fresh-world-diagnostic"
   STABLE_TERRAIN_ARGS=(-Dpnxterra.testOnly.stableAnchorTerrain=true)
+  if [[ "$BOUND_IMMUTABLE" == true ]]; then STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.boundImmutablePolicy=true -Dpnx.terra.captureGenerationIdentity=true); fi
   if [[ "$GROUPED_ANCHOR" == true ]]; then STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.groupedAnchorPlacement=true); fi
   if [[ "$GROUPED_NATIVE" == true ]]; then STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.groupedNativeDerivedFixture=true); fi
   case "$R16_INPUT_PROFILE" in
@@ -947,6 +968,22 @@ with open(sys.argv[1], encoding="utf-8") as config_file:
     print(json.load(config_file)["generators"]["0"]["seed"])
 PY
 )"
+if [[ "$BOUND_IMMUTABLE" == true ]]; then
+  mkdir "$WORK/bound-provision-classes"
+  python3 - "$WORK/plugins/PNX-Terra-1.0.0.jar" "$WORK/plugins/PNX-Terra" <<'PY2'
+import sys,zipfile
+from pathlib import Path
+jar,root=map(Path,sys.argv[1:]); (root/'addons').mkdir()
+with zipfile.ZipFile(jar) as z:
+    names=[n for n in z.namelist() if n.startswith('addons/') and n.endswith('.jar')]
+    if len(names)!=37 or len(set(names))!=37 or any(len(Path(n).parts)!=2 or '..' in Path(n).parts for n in names):raise SystemExit('unexpected addon inventory')
+    for n in names:
+        with (root/n).open('xb') as f:f.write(z.read(n))
+    with (root/'config.yml').open('xb') as f:f.write(z.read('terra_default_config.yml'))
+PY2
+  javac --release 21 -proc:none -cp "$SERVER_JAR:$ADAPTER_JAR" -d "$WORK/bound-provision-classes" "$ROOT/validation/PrepareBoundImmutableFixture.java"
+  java -cp "$WORK/bound-provision-classes:$SERVER_JAR:$ADAPTER_JAR" org.powernukkitx.terra.crosschunk.identity.PrepareBoundImmutableFixture "$WORK" "$SERVER_JAR" "$EFFECTIVE_SEED" > "$OUTPUT_DIR/bound-receipt-provision.txt"
+fi
 TRACE_ARGS=()
 if [[ "$DERIVED_BATCH_FIXTURE" == true ]]; then TRACE_ARGS+=(-Dpnxterra.testOnly.levelDbDerivedFixture=true); fi
 if [[ "${PNX_TERRA_TRACE_ANCHOR_REQUESTS:-false}" == "true" ]]; then
@@ -1328,6 +1365,10 @@ if [[ "$R16_INPUT_PROFILE" == private-hospice-* ]]; then
   runtime_scope="$R16_INPUT_PROFILE-fresh-immutable-functional-diagnostic"; runtime_verdict=FUNCTIONAL_ONLY_PASS
 fi
 if [[ "$ART_IMMUTABLE_BASE" == true ]]; then runtime_scope="test-only-routed-art-immutable-base-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
+if [[ "$BOUND_IMMUTABLE" == true ]]; then
+  grep -Fq 'BOUND_IMMUTABLE_RUNTIME_OPEN world=' "$OUTPUT_DIR/server.log" || { echo "Missing exact native receipt-bound runtime open" >&2; exit 1; }
+  runtime_scope="test-only-routed-art-receipt-bound-immutable-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS
+fi
 if [[ "$DERIVED_BATCH_FIXTURE" == true ]]; then runtime_scope="test-only-derived-batch-fixture"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$GROUPED_ANCHOR" == true ]]; then runtime_scope="test-only-routed-art-immutable-group-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$GROUPED_NATIVE" == true ]]; then runtime_scope="test-only-routed-art-immutable-group-native-v5-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi

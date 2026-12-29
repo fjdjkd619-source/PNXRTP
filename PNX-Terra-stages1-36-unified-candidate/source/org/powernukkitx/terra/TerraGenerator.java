@@ -86,6 +86,14 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         super(dimensionData, options);
         this.diagnosticStableTerrain = diagnosticFreshWorldRequested(dimensionData);
         this.diagnosticGroupedPlacement = Boolean.getBoolean("pnxterra.testOnly.groupedAnchorPlacement");
+        this.diagnosticBoundImmutable = Boolean.getBoolean("pnxterra.testOnly.boundImmutablePolicy");
+        if(diagnosticBoundImmutable && (!diagnosticStableTerrain || diagnosticGroupedPlacement
+                || !Boolean.getBoolean("pnx.terra.captureGenerationIdentity")
+                || Boolean.getBoolean("pnxterra.testOnly.exactR16WriteReach")
+                || Boolean.getBoolean("pnxterra.testOnly.privateHospiceWriteReach")
+                || Boolean.getBoolean("pnxterra.testOnly.levelDbDerivedFixture")
+                || Boolean.getBoolean("pnxterra.testOnly.groupedNativeDerivedFixture")))
+            throw new IllegalStateException("Receipt-bound immutable policy requires an isolated full-reach stable diagnostic and actual loaded input capture");
         if(diagnosticGroupedPlacement && (!diagnosticStableTerrain
                 || Boolean.getBoolean("pnxterra.testOnly.exactR16WriteReach")
                 || Boolean.getBoolean("pnxterra.testOnly.privateHospiceWriteReach")
@@ -215,7 +223,14 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         }
         Path directory = Path.of(options.getOrDefault("cross-chunk-journal-dir", "plugins/PNX-Terra/journal").toString());
         try {
-            journalRuntime = PnxGenerationJournalRuntime.open(directory, currentLevel, dimensionData.getDimensionId());
+            if(diagnosticBoundImmutable){
+                Path exactDirectory=Path.of(".").toRealPath().resolve("plugins/PNX-Terra/journal");
+                if(!directory.toRealPath().equals(exactDirectory))throw new IOException("Receipt-bound diagnostic needs the exact prebound fixture journal directory");
+                var evidence=PNXPlatform.getInstance().verifiedGenerationInputs(configPack)
+                        .orElseThrow(()->new IOException("Actual loaded pack/addons/config/engine identity could not be revalidated"));
+                journalRuntime=PnxGenerationJournalRuntime.openPolicyBound(directory,currentLevel,dimensionData.getDimensionId(),evidence);
+                log.info("[PNX-Terra] BOUND_IMMUTABLE_RUNTIME_OPEN world={} pack={} engine={}",expectedWorldKey,evidence.packSha256(),evidence.engineSemanticsSha256());
+            }else journalRuntime = PnxGenerationJournalRuntime.open(directory, currentLevel, dimensionData.getDimensionId());
             return journalRuntime;
         } catch (IOException e) {
             throw new IllegalStateException("Cannot open durable Terra cross-chunk journal at " + directory, e);
@@ -635,6 +650,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     public String getName(){return "terra";}
     private final boolean diagnosticGroupedPlacement;
     public boolean diagnosticGroupedPlacement() {return diagnosticGroupedPlacement;}
+    private final boolean diagnosticBoundImmutable;
     private final boolean diagnosticStableTerrain;
     public boolean diagnosticStableTerrain() { return diagnosticStableTerrain; }
     private static boolean diagnosticFreshWorldRequested(DimensionData dimension) {
