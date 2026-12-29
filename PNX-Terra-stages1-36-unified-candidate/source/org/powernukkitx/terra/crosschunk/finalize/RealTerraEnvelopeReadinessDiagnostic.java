@@ -172,6 +172,22 @@ public final class RealTerraEnvelopeReadinessDiagnostic implements PnxGeneration
             System.out.printf("ACTUAL_REAL_TERRA_MIXED_TRACE callbacks=%d%n",trace.size());
             long changed=observations.stream().filter(s->s.startsWith("DIFF\t")).count(),scheduled=observations.stream().filter(s->s.startsWith("SCHEDULE\t")).count();
             System.out.printf("ACTUAL_REAL_TERRA_MIXED_CAPTURED direct=%d changed=%d capturedSchedules=%d ACK=0 no settlement or publication%n",batch.total(),changed,scheduled);
+            if(Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedSeal")){
+                // Exact independently produced offline terrain + twice matched
+                // actual callback trace sequence. This marked test does not
+                // grant general settlement or ACK/publication authority.
+                var terrainFile=Path.of("actual-mixed-expected-terrain.tsv");
+                var scheduleFile=Path.of("actual-mixed-expected-schedules.tsv");
+                must(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(terrainFile))).equals("1ff14de7613e742928f0e630232b1acc6ee614179c13c49072d566dc3603afc4"),"wrong independent actual expected terrain");
+                must(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(scheduleFile))).equals("67c792edd2f7f30af078a5a19e83f322088d25931e256b9baf46069ea9e49fae"),"wrong exact trace-derived schedule sequence");
+                var expected=new TreeMap<ChunkPos,String>();
+                for(var row:Files.readAllLines(terrainFile)){
+                    var f=row.split("\\t");must(f.length==3&&f[2].matches("[0-9a-f]{64}")&&expected.put(new ChunkPos(Integer.parseInt(f[0]),Integer.parseInt(f[1])),f[2])==null,"bad expected member terrain");
+                }
+                var matched=Files.readAllLines(scheduleFile);
+                var sealed=warm.sealActualMixedFixture(expected,matched);
+                System.out.printf("ACTUAL_REAL_TERRA_MIXED_SETTLED members=%d schedules=%d identity=%s ACK=0 no publication%n",sealed.finalTicks().size(),sealed.finalTicks().values().stream().mapToInt(p->p.scheduled().count()).sum(),sealed.phase().groupIdentity());
+            }
         }catch(Throwable failure){
             System.err.println("ACTUAL_REAL_TERRA_MIXED_BLOCKED "+failure);failure.printStackTrace();
         }

@@ -1,0 +1,13 @@
+META -1,0 mapEqual=true bytesEqual=true ordinaryKeyDiff=[terra:seasonal_surface_v1:[I] deepDiff=[] surfaceLength=256 zero=256 protected=0
+META -1,1 mapEqual=true bytesEqual=true ordinaryKeyDiff=[terra:seasonal_surface_v1:[I] deepDiff=[] surfaceLength=256 zero=256 protected=0
+META 0,-1 mapEqual=true bytesEqual=true ordinaryKeyDiff=[terra:seasonal_surface_v1:[I] deepDiff=[] surfaceLength=256 zero=256 protected=0
+META 0,0 mapEqual=true bytesEqual=true ordinaryKeyDiff=[terra:seasonal_surface_v1:[I] deepDiff=[] surfaceLength=256 zero=256 protected=0
+META 0,1 mapEqual=true bytesEqual=true ordinaryKeyDiff=[terra:seasonal_surface_v1:[I] deepDiff=[] surfaceLength=256 zero=256 protected=0
+META 0,2 mapEqual=true bytesEqual=true ordinaryKeyDiff=[terra:seasonal_surface_v1:[I] deepDiff=[] surfaceLength=256 zero=256 protected=0
+META 1,-1 mapEqual=true bytesEqual=true ordinaryKeyDiff=[terra:seasonal_surface_v1:[I] deepDiff=[] surfaceLength=256 zero=256 protected=0
+META 1,0 mapEqual=true bytesEqual=true ordinaryKeyDiff=[terra:seasonal_surface_v1:[I] deepDiff=[] surfaceLength=256 zero=256 protected=0
+META 1,1 mapEqual=true bytesEqual=true ordinaryKeyDiff=[terra:seasonal_surface_v1:[I] deepDiff=[] surfaceLength=256 zero=256 protected=0
+META 1,2 mapEqual=true bytesEqual=true ordinaryKeyDiff=[terra:seasonal_surface_v1:[I] deepDiff=[] surfaceLength=256 zero=256 protected=0
+META 2,0 mapEqual=true bytesEqual=true ordinaryKeyDiff=[terra:seasonal_surface_v1:[I] deepDiff=[] surfaceLength=256 zero=256 protected=0
+META 2,1 mapEqual=true bytesEqual=true ordinaryKeyDiff=[terra:seasonal_surface_v1:[I] deepDiff=[] surfaceLength=256 zero=256 protected=0
+ROUNDTRIP members=12 mapEqual=12 bytesEqual=12 deepEqual=12

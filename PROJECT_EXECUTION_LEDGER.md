@@ -1090,3 +1090,6 @@ Full actual composed tree1713 paths and 452 native catalog roots, all61 register
 
 ### Stage126 — exact repeated mixed native callback and schedule trace
 Actual260.2s full radius,990 observed callbacks,380 ordered native schedule rows derived independently from actual state trace and exact across two fresh runs,60 changed cells and all12 final live terrain hashes match independent gravity prediction. Raw baseline588 physical exact, metadata phase only, WAL source1440 histories same ACK0. Distinct marked actual native SETTLED next. Clean CI Stage124-125 SUCCESS all1632 artifact files verified.
+
+### Stage127 — real mixed queue seal refusal without partial raw commit
+Actual full reach repeated capture990/60/380 all exact, marked actual SETTLED attempt265.21s refused at strict raw/live metadata preflight. Raw physical588 baseline, raw queues0, WAL ACK0, phase RUNNING preserved. Actual raw metadata roundtrip12/12 proves equality, seasonal arrays256 zero. Native protectSeasonalColumn on actual gravity edits likely sets17 independently predicted -1 entries; validate exact delta and preserve atomic metadata with terrain/ticks next. No actual durable SETTLED claim.

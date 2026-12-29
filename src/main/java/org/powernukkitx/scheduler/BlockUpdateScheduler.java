@@ -180,9 +180,16 @@ public class BlockUpdateScheduler {
         if(!(chunk instanceof Chunk c)||!chunk.getLevel().allowsNativeEnvelopeScheduleSeal(scope,c)||expected.clock()!=lastTick
                 ||sealClock<lastTick||sealClock!=chunk.getLevel().getCurrentTick())throw new IllegalStateException("Foreign native scheduled queue seal");
         var added=new java.util.ArrayList<ScheduledBlockUpdate>(intents.size());
+        boolean actualMixed=chunk.getLevel().allowsActualMixedNativeEnvelopeScheduleSeal(scope,c);
         for(var i:List.copyOf(intents)){
+            String id=i.state().getIdentifier();
+            boolean water=i.delay()==5&&(id.equals("minecraft:water")||id.equals("minecraft:flowing_water"));
+            boolean lava=actualMixed&&i.layer()==0&&i.delay()==30&&(id.equals("minecraft:lava")||id.equals("minecraft:flowing_lava"));
+            // Do not filter by the current cell state: check=true is native
+            // due-time identifier validation. A captured water request may
+            // be stale after an admitted gravel landing; preserve it exactly.
             if(i.x()>>4!=chunk.getX()||i.z()>>4!=chunk.getZ()||i.y()<chunk.getDimensionData().getMinHeight()||i.y()>chunk.getDimensionData().getMaxHeight()
-                    ||(i.layer()!=0&&!(i.layer()==1&&Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWaterloggedCaptureTest")))||i.delay()!=5||i.priority()!=0||!i.checkBlockWhenUpdate()||!(i.state().getIdentifier().equals("minecraft:water")||i.state().getIdentifier().equals("minecraft:flowing_water")))
+                    ||(i.layer()!=0&&!(i.layer()==1&&Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWaterloggedCaptureTest")))||i.priority()!=0||!i.checkBlockWhenUpdate()||!water&&!lava)
                 throw new IllegalStateException("Foreign or unsupported native liquid queue intent");
             added.add(new ScheduledBlockUpdate(i.x(),i.y(),i.z(),i.layer(),i.priority(),Math.addExact(sealClock,i.delay()),i.state(),i.checkBlockWhenUpdate()));
         }

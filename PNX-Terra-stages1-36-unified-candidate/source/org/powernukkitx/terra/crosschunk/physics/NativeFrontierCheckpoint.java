@@ -232,7 +232,33 @@ public final class NativeFrontierCheckpoint {
          * liquid requests. Persist final schedules and final native terrain in
          * one held SETTLED sync; abort before ACK or publication. */
         public LiquidSettlement sealLiquidFixture(Map<ChunkPos,String> expected,List<Level.NativeLiquidScheduledIntent> matched)throws Exception{
-            must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidSealTest")&&matched.equals(verifyLiquidCaptureFixture()),"independent matched captured liquid queue required");
+            must(!lease.realTerra&&Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidSealTest")&&matched.equals(verifyLiquidCaptureFixture()),"independent matched captured liquid queue required");
+            return sealMatchedLiquidFixture(expected,matched,false);
+        }
+        /** Actual full-reach marked settlement only, with preexisting
+         * independently predicted full terrain and twice matched ordered
+         * trace-derived schedule evidence. Never grants actual ACK/release. */
+        public LiquidSettlement sealActualMixedFixture(Map<ChunkPos,String> expected,List<String> expectedSchedules)throws Exception{
+            must(lease.realTerra&&Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedSeal")
+                &&expected.keySet().equals(lease.physical.keySet())&&ready(),"marked actual mixed settlement required");
+            var seenTerrain=new TreeMap<ChunkPos,String>();
+            for(var row:captureActualMixedTerrainDigests()){
+                var f=row.split("\\t");must(f.length==3&&seenTerrain.put(new ChunkPos(Integer.parseInt(f[0]),Integer.parseInt(f[1])),f[2])==null,"actual mixed final terrain shape");
+            }
+            must(seenTerrain.equals(expected),"actual live terrain differs from independent predicted full terrain");
+            var observed=captureActualMixedFixture().stream().filter(r->r.startsWith("SCHEDULE\t")).toList();
+            must(observed.equals(List.copyOf(expectedSchedules))&&observed.size()==380,"actual ordered native schedule evidence differs");
+            lease.nativeScope.capturedActualMixedCallbacksForFixture();
+            try{lease.nativeScope.settleEffectsDurable("0".repeat(64),()->{throw new AssertionError("unsealed actual mixed witness entered");});throw new IOException("Unsealed actual mixed capture admitted SETTLED");}
+            catch(IllegalStateException refused){must(refused.getMessage().contains("lack a durable queue seal"),"unexpected mixed seal refusal "+refused);}
+            return sealMatchedLiquidFixture(expected,lease.nativeScope.capturedLiquidScheduleForFixture(),true);
+        }
+        private void sealNativeSchedules(long clock,List<Level.NativeLiquidScheduledIntent> matched,boolean actual)throws Exception{
+            if(actual)lease.nativeScope.sealCapturedActualMixedScheduleForFixture(clock,matched);
+            else lease.nativeScope.sealCapturedLiquidScheduleForFixture(clock,matched);
+        }
+        private LiquidSettlement sealMatchedLiquidFixture(Map<ChunkPos,String> expected,List<Level.NativeLiquidScheduledIntent> matched,boolean actual)throws Exception{
+            must(actual==lease.realTerra&&expected.keySet().equals(lease.physical.keySet()),"foreign exact settlement request");
             var receipt=lease.runningObservation.receipt();var clock=level.getCurrentTick();
             var grouped=new TreeMap<ChunkPos,List<NativeFrozenTickCheckpoint.ScheduledIntent>>();
             for(var i:matched)grouped.computeIfAbsent(new ChunkPos(i.x()>>4,i.z()>>4),p->new ArrayList<>()).add(
@@ -259,12 +285,12 @@ public final class NativeFrontierCheckpoint {
             }
             Files.writeString(Path.of("native-liquid-sealed.tsv"),rows,StandardOpenOption.CREATE_NEW);
             var source=ColdBoundaryWalEvidence.readPending(lease.journal,receipt.owners(),lease.world,lease.requested,receipt.reach());
-            receipt.verify(lease.journal,lease.world,lease.requested,0,fixturePolicy(level,lease.world),frontier(receipt.owners(),lease.members));
-            try{lease.nativeScope.sealCapturedLiquidScheduleForFixture(clock,matched.subList(1,matched.size()));throw new IOException("Incomplete captured schedule admitted");}
+            receipt.verify(lease.journal,lease.world,lease.requested,actual?256:0,actual?actualTerraPolicy(level,lease.journal,lease.world):fixturePolicy(level,lease.world),frontier(receipt.owners(),lease.members));
+            try{sealNativeSchedules(clock,matched.subList(1,matched.size()),actual);throw new IOException("Incomplete captured schedule admitted");}
             catch(IllegalStateException refused){must(refused.getMessage().contains("Unverified native liquid queue seal"),"unexpected partial liquid seal rejection "+refused);}
-            try{lease.nativeScope.sealCapturedLiquidScheduleForFixture(Math.addExact(clock,1),matched);throw new IOException("Wrong seal clock admitted");}
+            try{sealNativeSchedules(Math.addExact(clock,1),matched,actual);throw new IOException("Wrong seal clock admitted");}
             catch(IllegalStateException refused){must(refused.getMessage().contains("Unverified native liquid queue seal"),"unexpected liquid seal clock rejection "+refused);}
-            must(verifyLiquidCaptureFixture().equals(matched),"rejected liquid seal mutated baseline");
+            must((actual?(ready()?lease.nativeScope.capturedLiquidScheduleForFixture():List.<Level.NativeLiquidScheduledIntent>of()):verifyLiquidCaptureFixture()).equals(matched),"rejected liquid seal mutated baseline");
             // Same-run checksummed raw snapshot. A separate generated world
             // can have different native due times even for identical terrain.
             var rawDb=((LevelDBProvider)level.getProvider()).getStorage().getDb();var rawRows=new StringBuilder();
@@ -279,8 +305,8 @@ public final class NativeFrontierCheckpoint {
                 }
             }
             Files.writeString(Path.of("native-liquid-running-raw.tsv"),rawRows,StandardOpenOption.CREATE_NEW);
-            lease.nativeScope.sealCapturedLiquidScheduleForFixture(clock,matched);
-            try{lease.nativeScope.sealCapturedLiquidScheduleForFixture(clock,matched);throw new IOException("Duplicate captured liquid seal admitted");}
+            sealNativeSchedules(clock,matched,actual);
+            try{sealNativeSchedules(clock,matched,actual);throw new IOException("Duplicate captured liquid seal admitted");}
             catch(IllegalStateException refused){must(refused.getMessage().contains("Unverified native liquid queue seal"),"unexpected duplicate liquid seal rejection "+refused);}
             org.powernukkitx.level.OwnedNormalUpdateBatch.BeforeFirstEffect witness=()->{
                 must(lease.nativeScope.effectsDrained(),"liquid effects not drained after seal");
@@ -298,7 +324,7 @@ public final class NativeFrontierCheckpoint {
             };
             var persisted=lease.nativeScope.settleEffectsDurable(digest,witness);
             must(persisted.equals(phase),"native liquid SETTLED identity differs");
-            verifySettled(level,lease.journal,lease.world,lease.requested,receipt,lease.physical,lease.members,expectedCopy,phase,true,true,lease.warmPins,ColdBoundaryWalEvidence.AckMode.NONE,ticks);
+            verifySettled(level,lease.journal,lease.world,lease.requested,receipt,lease.physical,lease.members,expectedCopy,phase,true,true,lease.warmPins,ColdBoundaryWalEvidence.AckMode.NONE,ticks,actual);
             lease.nativeScope.requireSettledHold(phase);
             must(lease.journal.stats().appliedChunkCount()==0,"liquid seal minted ACK");
             lease.settledObservation=phase;lease.settledExpected=expectedCopy;lease.settledFinalTicks=ticks;
@@ -313,6 +339,7 @@ public final class NativeFrontierCheckpoint {
             return completeVerifiedSettlement(lease.settleForFixture(expected));
         }
         private GenerationEnvelopePhaseReceipt completeVerifiedSettlement(GenerationEnvelopePhaseReceipt phase)throws Exception{
+            must(!lease.realTerra,"actual mixed fixture has no ACK/release authority");
             var ack=lease.acknowledgeSettledForFixture();
             must(ack.phase().equals(phase),"warm native envelope ACK phase differs");
             lease.releaseWarmAckedFixture();
@@ -492,8 +519,8 @@ public final class NativeFrontierCheckpoint {
          * fixture, generated before any native effects. All exact members
          * remain held after the actual synchronous native SETTLED write. */
         public GenerationEnvelopePhaseReceipt settleForFixture(Map<ChunkPos,String> expected)throws Exception{
-            must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeSettledTest")&&runningObservation!=null,
-                    "marked SETTLED fixture required");
+            must(!realTerra&&Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeSettledTest")&&runningObservation!=null,
+                    "marked legacy SETTLED fixture required");
             var expectedCopy=Map.copyOf(expected);var receipt=runningObservation.receipt();
             String digest=settledDigest(receipt,members,expectedCopy);
             org.powernukkitx.level.OwnedNormalUpdateBatch.BeforeFirstEffect witness=()->{
@@ -517,8 +544,8 @@ public final class NativeFrontierCheckpoint {
          * exact envelope projections while every native hold remains closed.
          * No native release or public COMPLETE follows here. */
         public Acknowledgement acknowledgeSettledForFixture()throws IOException{
-            must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeAckTest")&&settledObservation!=null,
-                    "marked SETTLED ACK fixture required");
+            must(!realTerra&&Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeAckTest")&&settledObservation!=null,
+                    "marked legacy SETTLED ACK fixture required");
             nativeScope.requireSettledHold(settledObservation);
             var receipt=runningObservation.receipt();
             var before=verifySettled(level,journal,world,requested,receipt,physical,members,settledExpected,settledObservation,true,true,warmPins,ColdBoundaryWalEvidence.AckMode.ANY,settledFinalTicks);
@@ -529,7 +556,7 @@ public final class NativeFrontierCheckpoint {
             return new Acknowledgement(settledObservation,ack);
         }
         private void releaseWarmAckedFixture()throws Exception{
-            must(!warmPins.isEmpty()&&settledObservation!=null&&Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWarmTest"),"marked warm release required");
+            must(!realTerra&&!warmPins.isEmpty()&&settledObservation!=null&&Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWarmTest"),"marked legacy warm release required");
             var receipt=runningObservation.receipt();
             var before=verifySettled(level,journal,world,requested,receipt,physical,members,settledExpected,settledObservation,true,true,warmPins,ColdBoundaryWalEvidence.AckMode.ALL,settledFinalTicks);
             nativeScope.releaseVerifiedAckedWarmSettlement(settledObservation,()->{
@@ -731,12 +758,19 @@ public final class NativeFrontierCheckpoint {
             InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,
             Map<ChunkPos,String> expected,GenerationEnvelopePhaseReceipt phase,boolean active,boolean pinned,Map<Chunk,Object> warmPins,ColdBoundaryWalEvidence.AckMode mode,
             Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> finalTicks)throws IOException{
+        return verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,active,pinned,warmPins,mode,finalTicks,false);
+    }
+    private static ColdBoundaryWalEvidence.SettledProof verifySettled(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+            InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,
+            Map<ChunkPos,String> expected,GenerationEnvelopePhaseReceipt phase,boolean active,boolean pinned,Map<Chunk,Object> warmPins,ColdBoundaryWalEvidence.AckMode mode,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> finalTicks,boolean actual)throws IOException{
         marked(level);must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeSettledTest"),"marked SETTLED proof required");
         var hold=hold(receipt);boolean warm=!warmPins.isEmpty();
+        if(actual)must(warm&&active&&pinned&&mode==ColdBoundaryWalEvidence.AckMode.NONE&&Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedSeal"),"actual sealed readback scope only");
         String digest=finalTicks==null?settledDigest(receipt,members,expected):liquidSettledDigest(receipt,members,expected,finalTicks);
         must(phase.equals(GenerationEnvelopePhaseReceipt.pending(hold).begin().settle(digest))
                 &&physical.keySet().equals(expected.keySet()),"independent SETTLED phase/shape differs");
-        var source=receipt.verifySettled(journal,world,requested,0,fixturePolicy(level,world),frontier(receipt.owners(),members),mode);
+        var source=receipt.verifySettled(journal,world,requested,actual?256:0,actual?actualTerraPolicy(level,journal,world):fixturePolicy(level,world),frontier(receipt.owners(),members),mode);
         var storage=((LevelDBProvider)level.getProvider()).getStorage();var db=storage.getDb();
         try(var snapshot=db.getSnapshot()){
             var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
@@ -758,8 +792,15 @@ public final class NativeFrontierCheckpoint {
                 byte[] av=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.ACTOR_DIGEST_VERSION.getKey(p.x(),p.z()),1,"actor version");
                 byte[] actors=db.get(LevelDBActorStorage.getDigestKey(p.x(),p.z(),c.getDimensionData()),opt);
                 must(ver.length==1&&(ver[0]&255)==IChunk.VERSION&&fin.length==4&&ByteBuffer.wrap(fin).order(ByteOrder.LITTLE_ENDIAN).getInt()==2&&av.length==1&&av[0]==0&&actors!=null&&actors.length==0,"native SETTLED raw chunk/actor version "+p);
-                for(var unsupported:List.of(LevelDBKeyUtil.BLOCK_ENTITIES,LevelDBKeyUtil.ENTITIES,LevelDBKeyUtil.LEGACY_TERRAIN))
+                for(var unsupported:List.of(LevelDBKeyUtil.ENTITIES,LevelDBKeyUtil.LEGACY_TERRAIN))
                     must(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"native SETTLED unsupported actors/terrain "+p);
+                var tileBytes=db.get(LevelDBKeyUtil.BLOCK_ENTITIES.getKey(p.x(),p.z()),opt);
+                if(m.frozenExteriorActorSha256()==null)must(tileBytes==null,"native SETTLED unexpected tile "+p);
+                else{
+                    must(actual&&!owner&&tileBytes!=null&&sha(tileBytes).equals(m.frozenExteriorActorSha256()),"native SETTLED changed exterior tile "+p);
+                    var frozen=c.getFrozenWarmExteriorBeehiveNbt(warmPins.get(c));
+                    must(frozen!=null&&org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockEntityNbtCodec.decode(tileBytes).equals(frozen),"native SETTLED raw/live exterior tile differs "+p);
+                }
                 NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,finalTicks==null?m.ticks():finalTicks.get(p));
                 must(ColdPendingNativePreflight.terrainDigest(p,c,db,opt,true).equals(expected.get(p))
                     &&ColdPendingNativePreflight.terrainDigest(p,c,db,opt,false).equals(expected.get(p)),"raw/live independent SETTLED terrain differs "+p);

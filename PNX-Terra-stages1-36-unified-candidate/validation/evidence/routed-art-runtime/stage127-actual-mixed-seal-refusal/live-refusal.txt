@@ -1,0 +1,5 @@
+> ACTUAL_REAL_TERRA_ENVELOPE_HELD owners=4 boundary=8 rawCells=2359296 reach=256 identity=943ecc8d62a3bddcd1867bf49526cc3bd7c32c9968dd40186a35d111674ba251 ACK=0 no native effects or publication
+ACTUAL_REAL_TERRA_MIXED_RUNNING direct=546 identity=943ecc8d62a3bddcd1867bf49526cc3bd7c32c9968dd40186a35d111674ba251 ACK=0
+> ACTUAL_REAL_TERRA_MIXED_TRACE callbacks=990
+ACTUAL_REAL_TERRA_MIXED_CAPTURED direct=546 changed=60 capturedSchedules=380 ACK=0 no settlement or publication
+ACTUAL_REAL_TERRA_MIXED_BLOCKED java.io.IOException: Native raw/live phase metadata not exact RUNNING

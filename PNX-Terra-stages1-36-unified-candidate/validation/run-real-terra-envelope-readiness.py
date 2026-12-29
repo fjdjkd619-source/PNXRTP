@@ -11,9 +11,10 @@ def main():
  modes.add_argument('--immutable-native',action='store_true',help='separate marked receipt-bound stable detached Terra terrain and grouped native WAL diagnostic; not ordinary semantics')
  parser.add_argument('--native-hold',action='store_true',help='after real immutable readiness, exact marked native PENDING checkpoint only; no effects or ACK')
  parser.add_argument('--exterior-beehive',action='store_true',help='one verified frozen exterior Beehive NBT only, no actor dispatch')
- parser.add_argument('--mixed-capture',action='store_true',help='marked actual native mixed RUNNING capture only; never settle or ACK')
+ parser.add_argument('--mixed-capture',action='store_true',help='marked actual native mixed RUNNING capture only, no ACK')
+ parser.add_argument('--mixed-settle',action='store_true',help='distinct marked held actual native SETTLED using exact independent pinned terrain and ordered callback evidence; no ACK or release')
  parser.add_argument('--resource-packs',type=pathlib.Path,help='optional owner-private exact three resource packs for actual server stack load witness')
- args=parser.parse_args();assert not args.native_hold or args.immutable_native;assert not args.exterior_beehive or args.native_hold;assert not args.mixed_capture or args.exterior_beehive;use_native=args.native_derived or args.immutable_native;
+ args=parser.parse_args();assert not args.native_hold or args.immutable_native;assert not args.exterior_beehive or args.native_hold;assert not args.mixed_capture or args.exterior_beehive;assert not args.mixed_settle or args.mixed_capture;use_native=args.native_derived or args.immutable_native;
  for key in ('JDK_JAVA_OPTIONS','JAVA_TOOL_OPTIONS','_JAVA_OPTIONS'):
   if 'pnxterra.' in os.environ.get(key,'') or 'pnx.terra.' in os.environ.get(key,''):raise ValueError('Conflicting inherited diagnostic property in '+key)
  core,adapter,pack,jdk,lombok,out=(getattr(args,n).resolve() for n in ('core','adapter','pack','jdk','lombok','output'));assert not out.exists();out.mkdir();cl=out/'adapter-classes';cl.mkdir()
@@ -49,6 +50,10 @@ def main():
   diffs={n for n in old if a.read(n)!=b.read(n)}|new-old;assert diffs<=changed.keys()
  print('REAL_TERRA_READINESS_ADAPTER_OVERLAY',hashlib.sha256(patched.read_bytes()).hexdigest(),len(diffs),flush=True)
  work=out/'world-fixture';work.mkdir();data=work/'plugins/PNX-Terra';data.mkdir(parents=True);shutil.copy2(patched,work/'plugins/PNX-Terra-1.0.0.jar');shutil.copytree(pack,data/'packs/OVERWORLD')
+ if args.mixed_settle:
+  evidence=HERE/'evidence/routed-art-runtime'
+  for src,target,digest in ((evidence/'stage124-actual-mixed-capture/predicted-terrain.tsv','actual-mixed-expected-terrain.tsv','1ff14de7613e742928f0e630232b1acc6ee614179c13c49072d566dc3603afc4'),(evidence/'stage126-actual-mixed-callback-trace/expected-actual-schedules.tsv','actual-mixed-expected-schedules.tsv','67c792edd2f7f30af078a5a19e83f322088d25931e256b9baf46069ea9e49fae')):
+   assert hashlib.sha256(src.read_bytes()).hexdigest()==digest;shutil.copy2(src,work/target)
  if args.resource_packs:
   resources=work/'resource_packs';resources.mkdir()
   packs=[('PastelCuteWorld.mcpack','00-PastelCuteWorld.mcpack','8a744ea9fd8c403e52be7fcd4457d2b7e593cf606083b10548d49fb5891910b4'),('PNXRTP-Luminara-Atelier-1.0.0.mcpack','10-PNXRTP-Luminara-Atelier.mcpack','123be282ee002af3fe758fc3e4a650a60ab474a0e5ad5963a617189f0d79be61'),('PNXRTP-Hearthglass-1.0.0-original-overlay.mcpack','20-PNXRTP-Hearthglass.mcpack','418084fc25c1df2b3f55f2f834aa4a171ad653d26a2ac88973c691a6d2944f23')]
@@ -75,6 +80,7 @@ def main():
   if args.native_hold:native_flags+=['-Dpnxterra.testOnly.realEnvelopeHold=true','-Dpnxterra.privategroup.nativeHookTest=true','-Dpnxterra.privategroup.boundaryReceiptOnlyTest=true','-Dpnxterra.privategroup.nativeEnvelopeOnlyTest=true']
   if args.exterior_beehive:native_flags+=['-Dpnxterra.testOnly.realEnvelopeExteriorBeehive=true']
   if args.mixed_capture:native_flags+=['-Dpnxterra.testOnly.realEnvelopeMixedCapture=true','-Dpnxterra.privategroup.nativeEnvelopeWarmTest=true','-Dpnxterra.privategroup.nativeEnvelopeRunningTest=true','-Dpnxterra.privategroup.nativeEnvelopeDispatchTest=true']
+  if args.mixed_settle:native_flags+=['-Dpnxterra.testOnly.realEnvelopeMixedSeal=true','-Dpnxterra.privategroup.nativeEnvelopeSettledTest=true']
   proc=subprocess.Popen([str(jdk/'bin/java'),*native_flags,'-XX:ActiveProcessorCount=3','-Xms512m','-Xmx2560m','-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true','-Dpnx.terra.captureGenerationIdentity=true','-Dpnxterra.testOnly.realEnvelopeReadiness=true','-jar',str(core),'--disable-ansi'],cwd=work,stdin=subprocess.PIPE,stdout=f,stderr=subprocess.STDOUT)
   try:
    # Capture actual process resource counters every ten seconds from the runner's
@@ -83,7 +89,8 @@ def main():
    while time.monotonic()-start<500:
     with log.open('rb') as current:
      current.seek(offset);data=carry+current.read().decode(errors='replace');offset=current.tell()
-    if args.mixed_capture and 'ACTUAL_REAL_TERRA_MIXED_CAPTURED ' in data:verdict='CAPTURED';break
+    if args.mixed_settle and 'ACTUAL_REAL_TERRA_MIXED_SETTLED ' in data:verdict='SETTLED';break
+    if args.mixed_capture and not args.mixed_settle and 'ACTUAL_REAL_TERRA_MIXED_CAPTURED ' in data:verdict='CAPTURED';break
     if args.mixed_capture and 'ACTUAL_REAL_TERRA_MIXED_BLOCKED ' in data:verdict='MIXED_REFUSAL';break
     if args.native_hold and not args.mixed_capture and 'ACTUAL_REAL_TERRA_ENVELOPE_HELD ' in data:verdict='HELD';break
     if not args.native_hold and 'ACTUAL_REAL_TERRA_ENVELOPE_READY ' in data:verdict='READY';break
@@ -104,8 +111,8 @@ def main():
      (out/'process-memory.txt').write_text('\n'.join(l for l in status.read_text().splitlines() if l.startswith(('VmHWM:','VmRSS:','Threads:')))+'\n')
      assert pathlib.Path(f'/proc/{proc.pid}/cwd').resolve()==work and str(core).encode() in pathlib.Path(f'/proc/{proc.pid}/cmdline').read_bytes().split(b'\0')
     finally:proc.kill();proc.wait(timeout=30)
-   result={'verdict':verdict,'seconds':round(time.monotonic()-start,2),'child_exit':proc.returncode,'scope':'disposable actual full-reach mixed RUNNING capture only; no settlement, ACK, release or host' if args.mixed_capture else 'disposable full-reach Terra readiness only, no host or native effects','native_hold':args.native_hold,'exterior_beehive':args.exterior_beehive,'mode':'immutable-group-native' if args.immutable_native else 'ordinary-native-derived' if args.native_derived else 'ordinary-canonical'};(out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
+   result={'verdict':verdict,'seconds':round(time.monotonic()-start,2),'child_exit':proc.returncode,'scope':'disposable actual full-reach held SETTLED only; no ACK, release or host' if args.mixed_settle else 'disposable actual full-reach mixed RUNNING capture only; no settlement, ACK, release or host' if args.mixed_capture else 'disposable full-reach Terra readiness only, no host or native effects','mixed_capture':args.mixed_capture,'mixed_settle':args.mixed_settle,'native_hold':args.native_hold,'exterior_beehive':args.exterior_beehive,'mode':'immutable-group-native' if args.immutable_native else 'ordinary-native-derived' if args.native_derived else 'ordinary-canonical'};(out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
   finally:
    if proc.poll() is None:proc.kill();proc.wait(timeout=30)
- assert verdict==('CAPTURED' if args.mixed_capture else 'HELD' if args.native_hold else 'READY'), 'real Terra readiness not accepted; inspect exact diagnostic result'
+ assert verdict==('SETTLED' if args.mixed_settle else 'CAPTURED' if args.mixed_capture else 'HELD' if args.native_hold else 'READY'), 'real Terra readiness not accepted; inspect exact diagnostic result'
 if __name__=='__main__':main()

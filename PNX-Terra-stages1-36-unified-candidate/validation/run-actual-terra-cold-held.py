@@ -12,10 +12,15 @@ def main():
  for n in ('core','held','jdk','output'):p.add_argument(n,type=pathlib.Path)
  p.add_argument('--detached',action='store_true',help='separate default flat bootstrap; inspect actual held Level without invoking initLevel; not ordinary startup')
  p.add_argument('--expect-startup-refusal',action='store_true',help='negative control only: held spawn must produce exit1 before network, with unchanged WAL; not cold recovery')
- a=p.parse_args();assert not (a.detached and a.expect_startup_refusal);core,held,jdk,out=(getattr(a,n).resolve() for n in ('core','held','jdk','output'));assert not out.exists()
- result=json.loads((held/'result.json').read_text());assert result['verdict']=='HELD' and result['native_hold'] and result['exterior_beehive'] and result['child_exit']==-9
+ p.add_argument('--settled',action='store_true',help='actual SETTLED detached cold observational witness only; no ACK or release')
+ a=p.parse_args();assert not (a.detached and a.expect_startup_refusal);assert not a.settled or a.detached;core,held,jdk,out=(getattr(a,n).resolve() for n in ('core','held','jdk','output'));assert not out.exists()
+ result=json.loads((held/'result.json').read_text());assert result['verdict']==('SETTLED' if a.settled else 'HELD') and result['native_hold'] and result['exterior_beehive'] and result['child_exit']==-9
  source=held/'world-fixture';adapter=held/'PNX-Terra-1.0.0.jar';assert sha(adapter)==sha(source/'plugins/PNX-Terra-1.0.0.jar')
- out.mkdir();w=out/'world-fixture';w.mkdir();shutil.copytree(source/'worlds/world',w/('held-level/world' if a.detached else 'worlds/world'));shutil.copytree(source/'resource_packs',w/'resource_packs')
+ out.mkdir();w=out/'world-fixture';w.mkdir();shutil.copytree(source/'worlds/world',w/('held-level/world' if a.detached else 'worlds/world'))
+ if (source/'resource_packs').is_dir():shutil.copytree(source/'resource_packs',w/'resource_packs')
+ isolated=out/'core-identity';isolated.mkdir();copied=isolated/core.name;shutil.copy2(core,copied);assert sha(core)==sha(copied);core=copied
+ if a.settled:
+  for name in ('native-liquid-sealed.tsv','actual-mixed-expected-terrain.tsv'):shutil.copy2(source/name,w/name)
  if a.detached:
   bootstrap=w/'worlds/bootstrap';bootstrap.mkdir(parents=True)
   cfg=json.loads((source/'worlds/world/config.json').read_text());cfg['generators']['0']['name']='flat';cfg['generators']['0']['preset']={};(bootstrap/'config.json').write_text(json.dumps(cfg))
@@ -34,6 +39,7 @@ def main():
  log=out/'server.log';start=time.monotonic();verdict='PROCESS_TIMEOUT';proc=None
  flags=['-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true','-Dpnx.terra.captureGenerationIdentity=true','-Dpnxterra.testOnly.actualTerraColdHeld=true','-Dpnxterra.testOnly.groupedNativeDerivedFixture=true','-Dpnxterra.testOnly.groupedNativeColdRecovery=true','-Dpnxterra.testOnly.groupedNativeColdPlan=true','-Dpnxterra.testOnly.bufferedNativeColdRead=true','-Dpnxterra.testOnly.groupedNativeColdBorrow=true']
  if a.detached:flags.append('-Dpnxterra.testOnly.actualTerraColdHeldDetached=true')
+ if a.settled:flags.append('-Dpnxterra.testOnly.actualTerraColdSettled=true')
  with log.open('wb') as f:
   proc=subprocess.Popen([str(jdk/'bin/java'),'-XX:ActiveProcessorCount=3','-Xms512m','-Xmx2560m',*flags,'-jar',str(core),'--disable-ansi'],cwd=w,stdin=subprocess.PIPE,stdout=f,stderr=subprocess.STDOUT)
   try:
@@ -51,7 +57,7 @@ def main():
      status=pathlib.Path(f'/proc/{proc.pid}/status');(out/'process-memory.txt').write_text('\n'.join(l for l in status.read_text().splitlines() if l.startswith(('VmHWM:','VmRSS:','Threads:')))+'\n')
      assert pathlib.Path(f'/proc/{proc.pid}/cwd').resolve()==w
     finally:proc.kill();proc.wait(timeout=30)
-   res={'verdict':verdict,'seconds':round(time.monotonic()-start,2),'childExit':proc.returncode,'coreSHA':sha(core),'adapterSHA':sha(adapter),'walBefore':before,'walAfter':sha(wal),'originalWalUnchanged':sha(orig)==before,'mode':'detached-not-normal-startup' if a.detached else 'ordinary-cold-startup','scope':'copied actual cold hold only; no effects, ACK, native release, player or host'}
+   res={'verdict':verdict,'seconds':round(time.monotonic()-start,2),'childExit':proc.returncode,'coreSHA':sha(core),'adapterSHA':sha(adapter),'walBefore':before,'walAfter':sha(wal),'originalWalUnchanged':sha(orig)==before,'mode':'detached-not-normal-startup' if a.detached else 'ordinary-cold-startup','scope':'copied actual cold SETTLED held observation; no ACK, native release, player or host' if a.settled else 'copied actual cold hold only; no effects, ACK, native release, player or host'}
    (out/'result.json').write_text(json.dumps(res,indent=2));print(json.dumps(res),flush=True);assert verdict==('HELD_STARTUP_REFUSED' if a.expect_startup_refusal else 'PASS') and res['walBefore']==res['walAfter'] and res['originalWalUnchanged']
   finally:
    if proc.poll() is None:proc.kill();proc.wait(timeout=30)

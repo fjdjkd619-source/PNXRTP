@@ -1,0 +1,81 @@
+diff --git a/src/main/java/org/powernukkitx/level/Level.java b/src/main/java/org/powernukkitx/level/Level.java
+index 5404a05..22f5681 100644
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -3764,7 +3764,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+         private final Thread ownerThread;
+         private boolean closed,activationPreparing,inspectionActive,dispatchActive,settlementAttempted,settling;
+         private OwnedNormalUpdateBatch batch;
+-        private boolean captureLiquidSchedule,captureWaterloggedSchedule,captureActualMixed,liquidSealAttempted,liquidSchedulesSealed,scheduleSealing;
++        private boolean captureLiquidSchedule,captureWaterloggedSchedule,captureActualMixed,actualMixedSealAuthorized,liquidSealAttempted,liquidSchedulesSealed,scheduleSealing;
+         private Chunk scheduleSealMember;
+         private final List<NativeLiquidScheduledIntent> capturedLiquidSchedules=new ArrayList<>();
+         private final List<NativeActualMixedCallback> capturedActualMixedCallbacks=new ArrayList<>();
+@@ -3951,10 +3951,23 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+         /** Marked same-live queue seal. No scheduled execution or persistence
+          * occurs here; the separate held SETTLED sync owns durability. */
+         public void sealCapturedLiquidScheduleForFixture(long sealClock,List<NativeLiquidScheduledIntent> independentlyMatched)throws Exception{
++            sealMatchedNativeSchedules(sealClock,independentlyMatched,false);
++        }
++        /** Distinct explicitly marked actual mixed test, never implicit capture
++         * authority. Every exact callback, duplicate and stale checked intent
++         * must be retained, and final terrain is separately independently proven. */
++        public void sealCapturedActualMixedScheduleForFixture(long sealClock,List<NativeLiquidScheduledIntent> independentlyMatched)throws Exception{
++            sealMatchedNativeSchedules(sealClock,independentlyMatched,true);
++        }
++        private void sealMatchedNativeSchedules(long sealClock,List<NativeLiquidScheduledIntent> independentlyMatched,boolean actual)throws Exception{
+             requireDispatchRoles();
+-            if(captureActualMixed||!Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidSealTest")||!captureLiquidSchedule||liquidSealAttempted||liquidSchedulesSealed||scheduleSealing
++            if((actual?(!captureActualMixed||!Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedSeal")):(captureActualMixed||!Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidSealTest")))||!captureLiquidSchedule||liquidSealAttempted||liquidSchedulesSealed||scheduleSealing
+                     ||settlementAttempted||!effectsDrained()||sealClock!=level.getCurrentTick()||!capturedLiquidSchedules.equals(List.copyOf(independentlyMatched))
+                     ||capturedLiquidSchedules.isEmpty())throw new IllegalStateException("Unverified native liquid queue seal");
++            if(actual){
++                capturedActualMixedCallbacksForFixture();
++                actualMixedSealAuthorized=true;
++            }
+             var byOwner=new TreeMap<Long,List<NativeLiquidScheduledIntent>>();
+             for(var i:capturedLiquidSchedules)byOwner.computeIfAbsent(chunkHash(i.x()>>4,i.z()>>4),ignored->new ArrayList<>()).add(i);
+             liquidSealAttempted=true;scheduleSealing=true;
+@@ -4017,7 +4030,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+         public GenerationEnvelopePhaseReceipt settleEffectsDurable(String effectsSha256,
+                 OwnedNormalUpdateBatch.BeforeFirstEffect verifyFinal)throws Exception{
+             requireDispatchRoles();Objects.requireNonNull(verifyFinal,"independent final witness");
+-            if(captureActualMixed||captureLiquidSchedule&&!liquidSchedulesSealed)throw new IllegalStateException("Captured liquid schedules lack a durable queue seal");
++            if(captureActualMixed&&!actualMixedSealAuthorized||captureLiquidSchedule&&!liquidSchedulesSealed)throw new IllegalStateException("Captured liquid schedules lack a durable queue seal");
+             if(settlementAttempted||level.nativeEnvelopeAccess.get()!=null||level.coldGenerationAccess.get()!=null
+                     ||!effectsDrained()||!(level.getProvider() instanceof LevelDBProvider provider))
+                 throw new IllegalStateException("Native envelope not ready for held settlement");
+@@ -4214,6 +4227,11 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+                 &&scope.ownerThread==Thread.currentThread()&&getServer().isPrimaryThread()&&scope.members.get(c.getIndex())==c
+                 &&scope.isEffectRole(c)&&scope.liquidSealAttempted&&!scope.settlementAttempted&&!scope.liquidSchedulesSealed;
+     }
++    @ApiStatus.Internal public boolean allowsActualMixedNativeEnvelopeScheduleSeal(Object token,Chunk c){
++        var scope=coldNativeEnvelopeReservation;
++        return allowsNativeEnvelopeScheduleSeal(token,c)&&scope.captureActualMixed&&scope.actualMixedSealAuthorized
++                &&Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedSeal");
++    }
+     /** Only the actual owned native block update or admitted exact vertical
+      * actor tick can write an active effect member. Preflight cannot mutate. */
+     @ApiStatus.Internal
+diff --git a/src/main/java/org/powernukkitx/scheduler/BlockUpdateScheduler.java b/src/main/java/org/powernukkitx/scheduler/BlockUpdateScheduler.java
+index 444a289..42576c7 100644
+--- a/src/main/java/org/powernukkitx/scheduler/BlockUpdateScheduler.java
++++ b/src/main/java/org/powernukkitx/scheduler/BlockUpdateScheduler.java
+@@ -180,9 +180,16 @@ public class BlockUpdateScheduler {
+         if(!(chunk instanceof Chunk c)||!chunk.getLevel().allowsNativeEnvelopeScheduleSeal(scope,c)||expected.clock()!=lastTick
+                 ||sealClock<lastTick||sealClock!=chunk.getLevel().getCurrentTick())throw new IllegalStateException("Foreign native scheduled queue seal");
+         var added=new java.util.ArrayList<ScheduledBlockUpdate>(intents.size());
++        boolean actualMixed=chunk.getLevel().allowsActualMixedNativeEnvelopeScheduleSeal(scope,c);
+         for(var i:List.copyOf(intents)){
++            String id=i.state().getIdentifier();
++            boolean water=i.delay()==5&&(id.equals("minecraft:water")||id.equals("minecraft:flowing_water"));
++            boolean lava=actualMixed&&i.layer()==0&&i.delay()==30&&(id.equals("minecraft:lava")||id.equals("minecraft:flowing_lava"));
++            // Do not filter by the current cell state: check=true is native
++            // due-time identifier validation. A captured water request may
++            // be stale after an admitted gravel landing; preserve it exactly.
+             if(i.x()>>4!=chunk.getX()||i.z()>>4!=chunk.getZ()||i.y()<chunk.getDimensionData().getMinHeight()||i.y()>chunk.getDimensionData().getMaxHeight()
+-                    ||(i.layer()!=0&&!(i.layer()==1&&Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWaterloggedCaptureTest")))||i.delay()!=5||i.priority()!=0||!i.checkBlockWhenUpdate()||!(i.state().getIdentifier().equals("minecraft:water")||i.state().getIdentifier().equals("minecraft:flowing_water")))
++                    ||(i.layer()!=0&&!(i.layer()==1&&Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWaterloggedCaptureTest")))||i.priority()!=0||!i.checkBlockWhenUpdate()||!water&&!lava)
+                 throw new IllegalStateException("Foreign or unsupported native liquid queue intent");
+             added.add(new ScheduledBlockUpdate(i.x(),i.y(),i.z(),i.layer(),i.priority(),Math.addExact(sealClock,i.delay()),i.state(),i.checkBlockWhenUpdate()));
+         }
