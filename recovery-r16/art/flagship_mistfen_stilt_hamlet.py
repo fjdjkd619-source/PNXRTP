@@ -191,8 +191,66 @@ def mistfen_hamlet():
         for x,z in ((cx-2,cz-1),(cx+1,cz+2),(cx,cz)):
             v.set(x,1,z,GARDEN)
             v.set(x,2,z,LEAF2 if (x+z)%2 else FLOWER)
+    # Raised willow-root boatwright's workshop, distinct low curved hull roof,
+    # open working jetty and a small real skiff mooring. Landings follow local banks.
+    v.box(-32,4,3,-23,4,12,WOOD)
+    for x,z in ((-31,4),(-24,4),(-31,11),(-24,11)):
+        v.box(x-1,0,z-1,x+1,3,z+1,LOG)
+        pillar(v,x,z,5,10,LOG,WOOD)
+    for z in range(2,14):
+        y=10+round(3*(1-((z-7.5)/6)**2))
+        v.box(-33,y-1,z,-23,y,z,'spruce_planks')
+        v.set(-33,y,z,LOG);v.set(-23,y,z,LOG)
+    v.box(-31,5,5,-29,5,10,WOOD)
+    v.box(-26,5,9,-25,5,10,BOOK)
+    for x in (-31,-29,-27,-25):
+        v.set(x,5,5,WOOD);v.set(x,6,5,LANTERN)
+    v.box(-25,4,4,-18,4,6,WOOD)
+    for x in (-24,-20):v.box(x,0,5,x,3,5,LOG)
+    v.box(-18,4,5,-18,4,7,WOOD)
+    # Water-edge landing with a curved boat-shaped sculpture resting on real posts.
+    v.box(-31,0,13,-29,3,14,LOG);v.box(-24,0,13,-22,3,14,LOG)
+    for x in range(-32,-22):
+        half=1 if x in (-32,-23) else 2
+        v.box(x,3,15-half,x,3,15+half,'spruce_planks')
+        v.set(x,4,15-half,LOG);v.set(x,4,15+half,LOG)
+    v.box(-30,3,13,-30,3,15,WOOD);v.box(-23,3,13,-23,3,15,WOOD)
+    # Replace generic roofs with distinguished eaves and side-facing timber tracery,
+    # porch seating, lantern hooks and lower storage balconies.
+    for cx,cz,rx,rz,style in ((-18,7,5,4,0),(18,-4,5,4,2),(-17,-12,4,4,1),(17,13,4,4,0),(-5,17,4,4,2),(6,-15,4,4,1)):
+        for side in (-1,1):
+            x=cx+side*rx
+            for z in (cz-2,cz+2):
+                v.box(x,6,z-1,x+side,8,z+1,LOG)
+                v.box(x+side,7,z,x+side,8,z,GLASS)
+                v.box(x+side,6,z-1,x+2*side,6,z+1,WOOD)
+                v.box(x+side,9,z-1,x+2*side,9,z+1,CUT)
+            v.box(x,10,cz-rz-1,x+side,10,cz+rz+1,WOOD)
+            for z in range(cz-rz,cz+rz+1,2):v.set(x+side,9,z,LOG)
+        # Individual muted roofs with pronounced edge rafters.
+        if style==0:
+            for x in range(cx-rx-1,cx+rx+2):
+                y=10+max(0,rx+1-abs(x-cx))
+                v.box(x,y-1,cz-rz-1,x,y,cz+rz+1,'spruce_planks' if cz<10 else 'mangrove_planks')
+                v.set(x,y,cz-rz-2,LOG);v.set(x,y,cz+rz+2,LOG)
+        elif style==2:
+            for z in range(cz-rz-1,cz+rz+2):
+                y=10+round(4*(1-((z-cz)/(rz+1))**2))
+                v.box(cx-rx-1,y-1,z,cx+rx+1,y,z,COPPER if z%3 else WOOD)
+        # Habitable different interiors at the edge, with the old doors intact.
+        v.box(cx+rx-2,5,cz-1,cx+rx-2,5,cz+1,WOOD)
+        v.set(cx+rx-2,6,cz,LIGHT)
+    # Irregular reed beds and root masses cover the broad exposed water rim.
+    for cx,cz in ((-21,-25),(26,-10),(-27,-2),(24,17),(5,30),(-13,26)):
+        for i in range(-3,4):
+            x=cx+i;z=cz+round(2*math.sin(i+cx))
+            v.box(x,-2,z,x,0,z,MOSS)
+            v.box(min(x,cx),-3,min(z,cz),max(x,cx),-3,max(z,cz),STONE)
+            v.box(cx,-3,cz,cx,-2,cz,MOSS)
+            v.set(x,1,z,GARDEN);v.set(x,2,z,LEAF if i%2 else LEAF2)
     for label,x,y,z in [('Marsh road',0,1,-34),('Main boardwalk',0,5,-8),('Market',2,5,0),('Weaver cottage',-18,5,9),('Fisher cottage',18,5,-2),('Herbalist cottage',-17,5,-10),('South dwelling',17,5,15),('North dwelling',6,5,-13),('Offering descent',0,5,25),('Buried rain shrine',0,-5,10)]:
         v.goal(label,x,y,z)
+    v.goal('Boatwright workshop',-27,5,7)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
