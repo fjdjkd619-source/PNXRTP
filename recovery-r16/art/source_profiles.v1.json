@@ -32,7 +32,7 @@
     {
       "profileId": "hollow_star_abyss",
       "sourcePath": "recovery-r16/art/flagship_hollow_star_abyss.py",
-      "gitBlobSha1": "4d0f7407b5ab6a96e572aad1dd06d4ae8d44446f",
+      "gitBlobSha1": "7ee988ed539b559ac650b233d60ec1a11bb53ba8",
       "featureRootId": "fantasy_echo_labyrinth",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/hollow_star_abyss.v1.authoring.json",
@@ -42,9 +42,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=8",
           "route_goals=25/25 walkable and reachable",
-          "twelve glass lancets structurally tied to wall piers",
-          "segmented aureole closed and connected"
+          "dimensions=123x97x121; explicit_cells=452566; occupied_nonair=168803",
+          "new sculpted north cavern gate with asymmetric pylons, layered archivolts and raised star relief, rooted flying ribs; differentiated midlevel maze memorial, armory and cartographer niches; previous chests/route coordinates preserved",
+          "actual opposite-view exterior and isolated middle/lower stratum rendered and inspected before final furnishing pass; native/client/final artistic acceptance remains open"
         ],
         "claims": [
           "synthetic author geometry only",
