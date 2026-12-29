@@ -18,6 +18,8 @@ def main():
          '22057151c38b9722ed63171ec682a3cfaf308a7422a6b35d6469d095150da12d'),
         ('15a0cbc9a96d65a95ca6f907a3db85e2f5c63cfc246392cda0a24ce8a004532b',
          'c6eb8904a0e2198435e83f3f5c6e533b91e38df84ade52246b828fd5a8d3df33'),
+        ('ee1af3f334e49b6ad5861e40af8fd3fbc3ff15a27811c92231c75fc80111bd81',
+         'c6eb8904a0e2198435e83f3f5c6e533b91e38df84ade52246b828fd5a8d3df33'),
     }, 'unreviewed Core/adapter identity'
     assert sha(a.lombok)=='85477a4655ebb2c074a9099cfb749be454449fee564d4282610df1b85f7c508b'
     assert not a.output.exists()

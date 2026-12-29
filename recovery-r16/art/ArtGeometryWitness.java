@@ -54,8 +54,20 @@ public final class ArtGeometryWitness {
                     boolean ok=obj.generate(Vector3Int.of(0,96,0),world,new Random(seed),rot);
                     check(ok && rec.failure.isEmpty() && guard.failureReason()==null,"compiled script failed "+id+" "+rot+" "+rec.failure+" "+guard.failureReason());guard.complete();
                     check(rec.writes.size()==count && rec.attempts==count && rec.reads==count,"unexpected write/read cardinality "+id+" "+rot+" "+rec.writes.size()+"/"+count);
-                    int matched=0,nonair=0;
-                    for(var e:expected){int[] p=rotate(e.x,e.z,rot);var state=rec.writes.get(new ExactGeometryProbe.Pos(p[0],e.y+96,p[1]));check(state!=null && identifier(state).equals(e.material),"native mismatch "+id+" "+rot+" expected="+e+" got="+(state==null?"missing":identifier(state)));matched++;if(!state.isAir())nonair++;}
+                    int matched=0,nonair=0,persistentLeaves=0;
+                    Path leafProof=input.resolve(id+"-persistent-leaf-count.txt");
+                    boolean verifyLeaves=Files.isRegularFile(leafProof);
+                    for(var e:expected){int[] p=rotate(e.x,e.z,rot);var state=rec.writes.get(new ExactGeometryProbe.Pos(p[0],e.y+96,p[1]));check(state!=null && identifier(state).equals(e.material),"native mismatch "+id+" "+rot+" expected="+e+" got="+(state==null?"missing":identifier(state)));matched++;if(!state.isAir())nonair++;
+                        if(verifyLeaves && Set.of("minecraft:oak_leaves","minecraft:azalea_leaves","minecraft:azalea_leaves_flowered").contains(e.material)){
+                            var nativeState=(org.powernukkitx.block.BlockState)state.getHandle();
+                            check(nativeState.getPropertyValue(org.powernukkitx.block.property.CommonBlockProperties.PERSISTENT_BIT),
+                                  "authored leaf can decay: "+e);persistentLeaves++;
+                        }
+                    }
+                    if(verifyLeaves){int countLeaves=Integer.parseInt(Files.readString(leafProof).trim());
+                        check(countLeaves>0 && persistentLeaves==countLeaves,"persistent leaf count mismatch");
+                        System.out.printf("ART_NATIVE_PERSISTENT_LEAVES %s %d %s %d%n",id,seed,rot,persistentLeaves);
+                    }
                     w.write(String.join("\t",id,""+seed,rot.toString(),"PASS",""+rec.reads,""+rec.attempts,""+nonair,""+matched,guard.snapshot().state().name())+"\n");w.flush();
                     System.out.printf("ART_NATIVE_PASS %s %d %s %d cells%n",id,seed,rot,matched);passed++;
                 }

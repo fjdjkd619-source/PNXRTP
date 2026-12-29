@@ -1,0 +1,21 @@
+{
+  "base": "ac853468016e77604cd5a065c5895cc7172d95e8edb0770196973e04d5dfa3c2",
+  "candidate": "a13354b818a23f7d863935a03d1cf642983cc21adbe18b9dec10786f5028e698",
+  "candidate_files": 1591,
+  "root": "fantasy_canopy_walk",
+  "authored_cells": 279734,
+  "base_columns": 1897,
+  "max_support_depth": 12,
+  "max_added_support": 22764,
+  "upper_read_cells": 262099,
+  "lower_read_cells": 17635,
+  "bounds": [
+    -86,
+    -9,
+    -80,
+    88,
+    150,
+    75
+  ],
+  "script_sha256": "77db8a1b629fa0a676b061c2cbb5af9ec3822f5b7923366297db2047ff545589"
+}

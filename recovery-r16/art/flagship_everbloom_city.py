@@ -1,0 +1,323 @@
+"""Everbloom, living crown city in a colossal ancient tree.
+Original architecture built in four distinct branch districts, not a hollow
+tree recolor: root crypt, municipal ring, archive, hanging orchard, temple,
+astronomer's crown and staircase through the trunk.
+"""
+from architecture import *
+from architecture_study03 import supported_stair
+from architecture_study08 import supported_spiral
+from architecture_study05 import gabled_hall
+from natural_designs import thick_branch,elder_crown_lobe,h
+
+ROOT='fantasy_canopy_walk'
+BARK='dark_oak_log';HEART='stripped_dark_oak_log';FOLIAGE='oak_leaves'
+CHESTS={
+    (3,-6,9):("Rootbound Royal Crypt",[(4,"diamond_sword",1),(13,"echo_shard",3),(22,"gold_ingot",4)]),
+    (-49,43,9):("Archivist's Oath",[(4,"book",2),(13,"enchanted_book",1),(22,"lapis_lazuli",8)]),
+    (50,53,8):("Guild of the Verdant Ring",[(4,"diamond_pickaxe",1),(13,"emerald",7),(22,"bread",5)]),
+    (7,77,-47):("Sanctuary of the Bloom",[(4,"golden_helmet",1),(13,"amethyst_shard",5),(22,"gold_ingot",3)]),
+    (6,97,48):("Astronomer's Leafglass Cabinet",[(4,"spyglass",1),(13,"ender_pearl",3),(22,"echo_shard",2)]),
+    (2,123,3):("Crown of the First Arbor",[(4,"bow",1),(13,"diamond",2),(22,"emerald",3)]),
+}
+SPAWNERS={(-4,-6,10):"minecraft:skeleton",(4,3,-10):"minecraft:stray"}
+
+def ring(v,cx,cz,y,r,width=5,accent=TEAL):
+    v.disk(cx,cz,y-2,y,r,HEART,r-width-1)
+    v.disk(cx,cz,y,y,r,WOOD,r-width)
+    v.disk(cx,cz,y,y,r,CUT,r-1)
+    for k,(x,z) in enumerate(circle_points(cx,cz,r)):
+        if k%5==0:
+            v.column(x,z,y+1,y+2,COLUMN);v.set(x,y+3,z,LIGHT)
+        else:v.set(x,y+1,z,accent)
+    # radial struts tie the ring to its supporting wooden trunk
+    for a in range(0,360,45):
+        dx=math.cos(math.radians(a));dz=math.sin(math.radians(a))
+        v.line((cx+round((r-width-2)*dx),y-6,cz+round((r-width-2)*dz)),
+               (cx+round((r-1)*dx),y-2,cz+round((r-1)*dz)),HEART,1)
+
+def branch_deck(v,cx,cz,y,r,accent):
+    # A supported tapered district platform shaped like a carved petal.
+    for dy in range(-8,1):
+        radius=max(4,round(r*((dy+10)/10)**.68))
+        v.octagon(cx,cz,y+dy,y+dy,radius,BARK if dy<-2 else HEART)
+        if dy in (-6,-3,-1):v.octagon(cx,cz,y+dy,y+dy,radius+1,CUT,radius-1)
+    v.octagon(cx,cz,y,y,r,WOOD)
+    v.octagon(cx,cz,y,y,r,IVORY,r-2)
+    for a in range(0,360,45):
+        t=math.radians(a);x=cx+round((r-1)*math.cos(t));z=cz+round((r-1)*math.sin(t))
+        v.column(x,z,y+1,y+3,COLUMN);v.set(x,y+4,z,accent);v.set(x,y+5,z,LIGHT)
+
+def branch_bridge(v,axis,a,b,y,accent):
+    lo,hi=sorted((a,b));along=axis=='x'
+    for k in range(lo,hi+1):
+        if along:
+            v.box(k,y-2,-4,k,y,4,HEART);v.box(k,y,-2,k,y,2,WOOD)
+        else:
+            v.box(-4,y-2,k,4,y,k,HEART);v.box(-2,y,k,2,y,k,WOOD)
+        for side in (-1,1):
+            x,z=(k,side*4) if along else (side*4,k)
+            v.set(x,y+1,z,accent)
+            if k%7==0:v.column(x,z,y+2,y+4,COLUMN);v.set(x,y+5,z,LIGHT)
+    # Suspended ropes are carved timber arches and structural supports, not
+    # gravity-defying isolated strings of floating decoration.
+    prev=None
+    for k in range(lo,hi+1):
+        p=(k,y-3-round(8*math.sin(math.pi*(k-lo)/max(1,hi-lo))),0) if along else (0,y-3-round(8*math.sin(math.pi*(k-lo)/max(1,hi-lo))),k)
+        if prev:v.line(prev,p,BARK,2)
+        if k%5==0:
+            x,yy,z=p;v.column(x,z,yy,y-2,HEART)
+        prev=p
+
+def arbor_city():
+    v=Voxels(radius=105,low=-12,high=160)
+    # Monumental rooted trunk with noncylindrical external bark ribs and a
+    # continuous inner living shaft; lower crypt is stone-lined actual volume.
+    for y in range(-4,135):
+        rad=round(19-7*min(1,max(0,y)/133))
+        for z in range(-rad-2,rad+3):
+            for x in range(-rad-2,rad+3):
+                d=math.hypot(x,z);a=math.atan2(z,x)
+                limit=rad+1.5*math.sin(5*a+y*.052)
+                if d<=limit:
+                    m=BARK if d>limit-2 else HEART
+                    if d>limit-2 and y<36 and h(x,y,z)<.06:m=GARDEN
+                    v.set(x,y,z,m)
+        # Keep a generous inner trunk for four-level spiral and rings.
+        if y>=1 and y<=124:
+            v.disk(0,0,y,y,10,AIR)
+    roots=[(-35,14),(-25,-26),(13,-37),(38,-11),(31,26),(-6,37)]
+    for i,(x,z) in enumerate(roots):
+        thick_branch(v,[((0,5,0),(round(x*.45),0,round(z*.45)),5),
+            ((round(x*.45),0,round(z*.45)),(round(x*.8),-2,round(z*.8)),3),
+            ((round(x*.8),-2,round(z*.8)),(x,-3,z),2)],BARK)
+        for k in range(5):
+            p=(round(x*(.35+k*.13)),-2,round(z*(.35+k*.13)))
+            if v.at(*p)>1:v.set(*p,GARDEN)
+    # Six trunk-level municipal floor discs. A real broad opening connects
+    # the root crypt and the upper spiral instead of treating balconies as scenery.
+    for y in (2,42,52,76,96,122):
+        v.disk(0,0,y,y,11,WOOD);v.disk(0,0,y,y,10,IVORY,9)
+        for x,z in circle_points(0,0,9)[::6]:
+            v.column(x,z,y+1,y+4,COLUMN);v.set(x,y+5,z,LIGHT)
+    # Ground cathedral entrance and underground root crypt on a connected plinth.
+    v.octagon(0,0,-9,-8,14,STONE);v.octagon(0,0,-7,-5,14,SLATE)
+    v.octagon(0,0,-7,-5,11,AIR)
+    v.box(-6,-8,7,6,-8,15,STONE)
+    v.box(-8,-7,8,8,-5,13,AIR)
+    v.box(-8,-4,8,8,-4,13,SLATE)
+    supported_stair(v,0,15,0,5,2,-8,5,IVORY)
+    v.box(-4,3,14,4,11,25,AIR);v.box(-5,2,12,5,2,26,STONE);arch(v,0,3,19,5,10,2,IVORY,GOLD)
+    v.box(-4,3,14,4,9,25,AIR)
+    # Separate dark root cells. Entrances are around a stone dogleg beneath
+    # the massive trunk, not an open sunlit spawner in the tree canopy.
+    v.box(-8,-5,5,8,-4,14,SLATE)
+    v.box(-7,-7,6,-7,-5,13,SLATE);v.box(7,-7,6,7,-5,13,SLATE)
+    v.box(-7,-7,6,7,-5,6,SLATE);v.box(-7,-7,14,7,-5,14,SLATE)
+    v.box(-2,-7,12,2,-5,14,AIR)
+    # Massive natural branch shelves support four architectural districts.
+    districts=[(-50,0,42,18,TEAL),(50,0,52,18,GOLD),(0,-50,76,18,AMETHYST),(0,50,96,17,CYAN)]
+    for cx,cz,y,r,accent in districts:
+        thick_branch(v,[((0,y-22,0),(round(cx*.36),y-12,round(cz*.36)),6),
+            ((round(cx*.36),y-12,round(cz*.36)),(round(cx*.7),y-7,round(cz*.7)),5),
+            ((round(cx*.7),y-7,round(cz*.7)),(cx,y-6,cz),4)],BARK)
+        branch_deck(v,cx,cz,y,r,accent)
+        if cx:branch_bridge(v,'x',0,cx,y,accent)
+        else:branch_bridge(v,'z',0,cz,y,accent)
+    # Municipal rings integrate the radial routes with actual trunk access.
+    for y,r in ((42,23),(52,22),(76,20),(96,18),(122,14)):ring(v,0,0,y,r,7,TEAL)
+    # West archive: a tall gabled library with book-lined aisles and open porch.
+    gabled_hall(v,-64,-36,3,13,42,55,64,CUT,TEAL)
+    v.box(-51,43,3,-47,49,6,AIR)
+    for x in range(-62,-37,6):
+        v.box(x,43,11,x+1,48,12,BOOK);v.box(x,43,4,x+1,47,5,BOOK)
+    for x in (-62,-55,-45,-38):pillar(v,x,15,43,55,COLUMN,TEAL)
+    # East merchant hall: open arcade, two roofs and leafy central market plaza.
+    v.box(37,53,-9,63,53,9,IVORY)
+    for x in range(38,63,6):
+        for z in (-8,8):
+            pillar(v,x,z,54,62,COLUMN,GOLD)
+            v.box(x-2,63,z-2,x+2,63,z+2,CUT)
+        arch(v,x,55,-8,2,6,1,IVORY,GOLD)
+        arch(v,x,55,8,2,6,1,IVORY,GOLD)
+    v.box(36,64,-10,64,64,10,HEART)
+    for y in range(65,72):
+        span=max(2,11-(y-65));v.box(36,y,-span,64,y,span,TEAL if y%3 else CUT)
+    v.box(39,53,-3,61,57,3,AIR);v.box(39,52,-3,61,52,3,WOOD)
+    for x,z in ((42,-5),(48,-5),(54,-5),(60,-5),(42,5),(54,5)):
+        v.box(x-1,53,z-1,x+1,53,z+1,WOOD);v.box(x-1,55,z-1,x+1,55,z+1,GOLD)
+    # North sanctuary: rounded stained-glass rotunda with living blossom altar.
+    v.disk(0,-50,76,76,14,IVORY)
+    v.disk(0,-50,77,91,13,CUT,11)
+    for y in range(77,91):
+        for a in range(0,360,45):
+            t=math.radians(a);x=round(13*math.cos(t));z=-50+round(13*math.sin(t))
+            if y>=80 and y<=88:v.set(x,y,z,PURPLE if y%4 else AMETHYST)
+            if y in (78,89):v.set(x,y,z,GOLD)
+    for y in range(92,105):
+        rr=max(1,round(13*math.sqrt(max(0,1-((y-91)/14)**2))))
+        v.disk(0,-50,y,y,rr,AMETHYST if y%3 else IVORY,max(0,rr-2))
+    finial(v,0,-50,105,GOLD)
+    v.box(-3,77,-39,3,84,-35,AIR)
+    v.disk(0,-50,77,77,4,GARDEN);v.disk(0,-50,77,77,4,IVORY,3)
+    v.column(0,-50,78,82,LOG);v.disk(0,-50,83,84,4,LEAF2);v.set(0,85,-50,LIGHT)
+    # South observatory: a different open, jeweled celestial pavilion.
+    v.disk(0,50,96,96,13,IVORY)
+    for a in range(0,360,45):
+        t=math.radians(a);x=round(12*math.cos(t));z=50+round(12*math.sin(t))
+        pillar(v,x,z,97,111,COLUMN,CUT)
+        v.line((x,108,z),(round(x*.5),118,50+round((z-50)*.5)),CYAN,1)
+    v.disk(0,50,112,113,13,CUT,11);v.disk(0,50,118,119,7,TEAL,5)
+    v.disk(0,50,120,121,3,GOLD);finial(v,0,50,122,AMETHYST)
+    v.column(0,50,97,106,HEART);v.disk(0,50,105,106,3,LIGHT)
+    for a in range(0,360,60):
+        t=math.radians(a);x=round(8*math.cos(t));z=50+round(8*math.sin(t));v.set(x,97,z,GOLD)
+    # An enormous living crown elevated above the four districts. Organic,
+    # distinct bulges, forks and hanging vines, not centrally symmetric balls.
+    branches=[(-72,107,13),(69,116,-12),(-22,120,-65),(18,129,62),(-54,135,-42),(50,138,39),(7,141,-16)]
+    for i,(x,y,z) in enumerate(branches):
+        elbow=(round(x*.52),y-10,round(z*.52))
+        thick_branch(v,[((0,79+i*5,0),elbow,4),(elbow,(x,y,z),3)],BARK)
+        elder_crown_lobe(v,x,y+3,z,14+i%3,6+i%3,12+(i+1)%3,i%3)
+        fork=(x+round(9*math.sin(i*1.7)),y-3,z+round(7*math.cos(i*1.4)))
+        thick_branch(v,[((x,y,z),fork,2)],BARK)
+        elder_crown_lobe(v,*fork,10,5,9,(i+1)%3)
+    for cx,cy,cz in ((0,142,0),(-12,140,11),(13,141,-9),(-8,136,-15),(16,135,13)):
+        thick_branch(v,[((0,124,0),(cx,cy-2,cz),3)],BARK)
+        elder_crown_lobe(v,cx,cy,cz,17,8,16,2)
+    # Inhabited diagonal boughs: separate residential cottages and a hanging
+    # herbalist tower. Join each to its existing civic ring with a walkable
+    # timber route, arched corbels, roof ridges, balconies and tiny gardens.
+    # This turns the central monument into several actual residential streets.
+    residences=[(-29,-28,42,TEAL), (29,-29,52,AMETHYST),(-27,30,76,TEAL),(26,26,96,GOLD)]
+    for j,(cx,cz,y,accent) in enumerate(residences):
+        sx=1 if cx>0 else -1;sz=1 if cz>0 else -1
+        # The carved terrace joins trunk circumference without hanging in air.
+        thick_branch(v,[((sx*10,y-17,sz*10),(sx*20,y-9,sz*20),3),
+                        ((sx*20,y-9,sz*20),(cx,y-4,cz),3)],BARK)
+        v.octagon(cx,cz,y-3,y-2,8,HEART);v.octagon(cx,cz,y-1,y,9,WOOD)
+        v.octagon(cx,cz,y,y,9,CUT,7)
+        # Diagonal walkway exactly from the circular ring to the terrace.
+        for k in range(12,abs(cx)+1):
+            x=sx*k;z=round(cz*k/abs(cx))
+            v.box(x-2,y-1,z-2,x+2,y,z+2,HEART)
+            v.box(x-1,y,z-1,x+1,y,z+1,IVORY)
+            for dx,dz in ((2,-sx*sz*2),(-2,sx*sz*2)):
+                v.set(x+dx,y+1,z+dz,accent)
+                if k%4==0:
+                    v.column(x+dx,z+dz,y+2,y+3,COLUMN);v.set(x+dx,y+4,z+dz,LIGHT)
+        # Offset building so the central diagonal promenade remains open.
+        hx=cx+sx*2;hz=cz-sz*4
+        v.box(hx-4,y+1,hz-3,hx+4,y+7,hz+3,HEART)
+        v.box(hx-3,y+1,hz-2,hx+3,y+6,hz+2,AIR)
+        for dx in (-4,0,4):
+            for dz in (-3,3):
+                v.column(hx+dx,hz+dz,y+1,y+7,COLUMN)
+                v.set(hx+dx,y+8,hz+dz,GOLD)
+        for dx in (-2,2):
+            for dz in (-3,3):
+                v.column(hx+dx,hz+dz,y+3,y+5,PURPLE if j==1 else CYAN)
+        # Arched bay entrance on the side adjacent to the terrace.
+        v.box(hx-1,y+1,hz+sz*3,hx+1,y+4,hz+sz*3,AIR)
+        for dy in range(5):
+            span=4-dy
+            v.box(hx-5,y+8+dy,hz-span,hx+5,y+8+dy,hz+span,accent)
+            v.box(hx-5,y+8+dy,hz-span,hx-5,y+8+dy,hz+span,CUT)
+            v.box(hx+5,y+8+dy,hz-span,hx+5,y+8+dy,hz+span,CUT)
+        v.box(hx-5,y+13,hz,hx+5,y+13,hz,GOLD)
+        for dx in (-5,5):v.column(hx+dx,hz,y+14,y+15,LIGHT)
+        # Hanging balcony with a planted railing and a two-block-wide entrance.
+        for x in range(cx-6,cx+7):
+            z=cz+sz*6
+            v.set(x,y+1,z,CUT)
+            if x%3==0:
+                v.set(x,y+2,z,GARDEN);v.set(x,y+3,z,LEAF2)
+        v.box(cx-2,y+1,cz-2,cx+2,y+3,cz+2,AIR)
+        for k in range(14,abs(cx)+1):
+            x=sx*k;z=round(cz*k/abs(cx))
+            v.box(x-1,y+1,z-1,x+1,y+3,z+1,AIR)
+        # A visible descending lantern and shaped structural corbel on the
+        # underside of each residence, tied to the terrace rather than floating.
+        v.column(cx,cz,y-10,y-3,COLUMN);v.disk(cx,cz,y-11,y-10,2,accent)
+        v.set(cx,y-12,cz,LIGHT)
+        v.goal(f"hanging residence {j+1}",cx,y+1,cz)
+    # Illuminated vertical runic doors on the broad lower bark; local ribs
+    # and contrasting inset panels emphasize the monumental trunk's height.
+    for a in range(0,360,45):
+        if a in (90,270):continue
+        t=math.radians(a);x=round(18*math.cos(t));z=round(18*math.sin(t))
+        for y in range(12,35):
+            if y%7 in (0,1):
+                v.box(round(x*.72),y,round(z*.72),x,y,z,GOLD)
+            else:
+                v.box(round(x*.72),y,round(z*.72),x,y,z,CUT)
+            if y%7==3:v.set(x,y,z,AMETHYST)
+    # Clear all intended bridge headroom after branch authoring. Lower trunk
+    # portal cut-outs lead to actual bridges; no blanket clearing of canopy.
+    for cx,cz,y,r,accent in districts:
+        if cx:
+            xlo,xhi=sorted((0,cx));v.box(xlo,y+1,-2,xhi,y+3,2,AIR)
+        else:
+            zlo,zhi=sorted((0,cz));v.box(-2,y+1,zlo,2,y+3,zhi,AIR)
+    # Natural root and branch authoring must not obstruct the interior
+    # staircase. Hollow only the intended axial trunk volume, then restore
+    # the six actual authored civic floors before constructing the spiral.
+    floors={2,42,52,76,96,122}
+    for y in range(3,123):
+        if y not in floors:v.disk(0,0,y,y,10,AIR)
+    for y in floors:
+        v.disk(0,0,y,y,11,WOOD);v.disk(0,0,y,y,10,IVORY,9)
+    # Main root entrance has a continuous floor and wide headroom up to shaft.
+    v.box(-4,2,7,4,2,26,STONE);v.box(-4,3,7,4,9,25,AIR)
+    # Crypt stair branches off the root hall, not down the main entrance aisle.
+    v.box(-10,-8,-1,8,-8,14,STONE);v.box(-10,-7,-1,8,-5,13,AIR)
+    v.box(-7,-4,6,7,-4,14,SLATE)
+    v.box(-8,2,9,-3,2,13,IVORY);v.box(-8,3,9,-3,6,13,AIR)
+    v.box(-7,-8,1,-1,-8,4,STONE);v.box(-7,-7,1,-1,-5,5,AIR)
+    supported_stair(v,-6,12,-6,2,2,-8,3,IVORY)
+    # Actual solid bases for the lower chest and spawner.
+    v.set(3,-7,9,STONE);v.set(-4,-7,10,STONE)
+    # True continuous interior spiral connecting every district landing.
+    ex,ez=supported_spiral(v,0,0,2,122,7)
+    # Exact stair landings connect to the floor without blocking step headroom.
+    square=[(x,-7) for x in range(-7,8)]+[(7,z) for z in range(-6,8)]+[(x,7) for x in range(6,-8,-1)]+[(-7,z) for z in range(6,-7,-1)]
+    for y in (42,52,76,96,122):
+        x,z=square[(y-2)%len(square)]
+        # Bridge from radial staircase tread to trunk floor centre.
+        dx=-1 if x>0 else 1 if x<0 else 0;dz=-1 if z>0 else 1 if z<0 else 0
+        if abs(x)>=abs(z):
+            v.box(x+dx,y,z,x+dx*3,y,z,IVORY);v.box(x+dx,y+1,z,x+dx*3,y+3,z,AIR)
+        else:
+            v.box(x,y,z+dz,x,y,z+dz*3,IVORY);v.box(x,y+1,z+dz,x,y+3,z+dz*3,AIR)
+    # Upper crown reliquary is a playable room in the trunk, not an inaccessible topper.
+    v.box(-4,123,-4,4,129,4,AIR);v.box(-5,122,-5,5,122,5,CUT)
+    v.box(-4,130,-4,4,131,4,TEAL);v.set(0,130,0,LIGHT)
+    # Dark gate chamber tucked behind the lower bark.
+    v.box(1,3,-13,7,9,-7,SLATE);v.box(2,4,-12,6,8,-8,AIR)
+    v.box(3,4,-10,5,6,-7,AIR);v.box(3,3,-7,5,6,-5,AIR);v.box(3,2,-7,5,2,-5,STONE)
+    # Attach the decorative crowns and instrument to their structural load
+    # paths after the bridge clearance; no floating embellishment fragments.
+    v.column(1,-50,77,82,LOG)
+    v.disk(0,-50,104,104,3,CUT)
+    v.box(-5,119,49,5,119,51,TEAL);v.column(0,50,119,122,GOLD)
+    v.column(1,50,97,105,HEART)
+    # The merchant stash opens under a deliberately cut canopy alcove.
+    v.box(49,53,6,51,54,7,AIR);v.set(50,54,8,AIR)
+    # Move four inner-deck lantern groups onto supported rail positions;
+    # previously their support had been carved away by the arterial passage.
+    for x,y,z,accent in ((-33,46,0,TEAL),(33,56,0,GOLD),(0,100,34,CYAN),(0,80,-33,AMETHYST)):
+        v.set(x,y,z,AIR);v.set(x,y+1,z,AIR)
+        xx=x if x else 3;zz=z if z else 3
+        v.column(xx,zz,y-3,y,COLUMN);v.set(xx,y+1,zz,accent);v.set(xx,y+2,zz,LIGHT)
+    for x,z in ((-14,-17),(14,17),(-17,-14),(17,14),(14,-17),(17,-14),(-14,17),(-17,14)):
+        v.box(x-1,52,z-1,x+1,52,z+1,IVORY)
+    for (x,y,z) in CHESTS:v.set(x,y,z,'chest')
+    for x,y,z in SPAWNERS:v.set(x,y,z,'mob_spawner')
+    for g in [('root entrance',0,3,25),('root hall',0,3,12),('lower spiral',-7,3,-7),
+              ('crypt foot',-6,-7,2),('crypt treasure',3,-7,8),('ground chamber',4,4,-9),
+              ('west trunk',-8,43,0),('west bridge',-26,43,0),('archive entrance',-49,43,7),('archive cache',-49,43,8),
+              ('east trunk',8,53,0),('east bridge',25,53,0),('market square',50,53,0),('guild cache',50,53,6),
+              ('north trunk',0,77,-8),('north bridge',0,77,-25),('temple entrance',0,77,-39),('sanctuary cache',7,77,-46),
+              ('south trunk',0,97,8),('south bridge',0,97,25),('observatory terrace',0,97,40),('observatory cache',6,97,47),
+              ('upper landing',ex,123,ez),('arbor crown',2,123,2)]:
+        v.goal(*g)
+    return v
