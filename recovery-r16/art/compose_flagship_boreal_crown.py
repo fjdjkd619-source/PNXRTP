@@ -9,6 +9,7 @@ from terrain_clearance import clear_supported_paths
 from preview import route_audit,render,PALETTE
 from flagship_boreal_crown import boreal_crown,CHESTS,SPAWNER,TRIAL,VAULT,ROOT,FROST,DEEP,WHITE,SILVER
 from compose_stormglass_trial_variant import rotate_facing,TRIAL_LITERAL,VAULT_LITERAL
+from validate_source_profiles import validate as validate_source_profiles
 from biomes.biome_art_recipe import tree
 BASE='74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8'
 RELICS={
@@ -25,6 +26,8 @@ def replace_actor(text,pos,ident,literal,rotate=False):
     line=f'block({x},{y},{z},"{literal}",true);'
     return text.replace(base,rotate_facing(line) if rotate else line)
 def compose(source,output,proof,*,deluxe=False):
+    profile_errors=validate_source_profiles()
+    assert not profile_errors, f"source profile validation failed: {profile_errors}"
     assert tree(source)==(BASE,1591) and not output.exists() and not proof.exists()
     shutil.copytree(source,output);proof.mkdir()
     if deluxe:
@@ -81,6 +84,10 @@ def compose(source,output,proof,*,deluxe=False):
     delta=sorted(p.relative_to(source).as_posix() for p in source.rglob('*') if p.is_file() and p.read_bytes()!=(output/p.relative_to(source)).read_bytes())
     assert delta==['features/fantasy/snow_labyrinths.yml','structures/fantasy/'+ROOT+'.tesf']
     result={'scope':'separate Boreal Crown '+('deluxe two-level ' if deluxe else '')+'labyrinth, giant heart and native trial/vault; no final artistic acceptance','base_tree_sha256':BASE,'candidate_tree_sha256':digest,'candidate_files':count,'delta':delta,'structures':{ROOT:r}}
+    if not deluxe:
+        profile_doc=Path(__file__).with_name('source_profiles.v1.json')
+        profile_entry=next(p for p in json.loads(profile_doc.read_text(encoding='utf-8'))['profiles'] if p['profileId']=='boreal_crown')
+        result['authoring_source_profile']={'profileId':profile_entry['profileId'],'sourcePath':profile_entry['sourcePath'],'gitBlobSha1':profile_entry['gitBlobSha1'],'manifestSha256':hashlib.sha256(profile_doc.read_bytes()).hexdigest()}
     (proof/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     print('BOREAL_CROWN_DRAFT',digest,count,r['dimensions'],r['explicit_cells'],r['occupied_nonair'],len(actors),'actors')
 if __name__=='__main__':
