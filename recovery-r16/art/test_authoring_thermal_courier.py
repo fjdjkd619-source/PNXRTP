@@ -5,12 +5,13 @@ from pathlib import Path
 from architecture import metrics,write_script
 from compose_natural_draft import check_geometry
 from terrain_clearance import clear_supported_paths
-from preview import route_audit,render
+from preview import route_audit,render,PALETTE
+PALETTE.update({'yellow_terracotta':(191,142,58),'orange_terracotta':(181,110,56),'orange_stained_glass':(220,137,68),'yellow_stained_glass':(218,184,100),'spruce_planks':(115,82,53),'stripped_spruce_log':(155,113,70),'stripped_birch_log':(235,213,167),'spruce_leaves':(54,85,62)})
 from validate_source_profiles import git_blob_sha1
 
 CASES={
     'cinderwake_thermal_baths':('thermal_baths',[59,36,47],27255,24140,9,191,'ef47ea4175d8b034035a3e638204e3a59534ac2c','2cc57e3ffe32aa654edde3f62a7396fd1a0500c3660065840fa1d5ba6426af09'),
-    'saltglass_caravanserai':('caravanserai',[61,35,48],29192,23925,11,2,'f6cc49c5f9de8b5e05783fa51009eb967f138434','0eaab47ebb8257850537ba30ae9385b7539abd376d2c0b8d38c901302b519a3c'),
+    'saltglass_caravanserai':('caravanserai',[83,37,67],60686,52997,14,2,'17a279c5f0a07c7d1b306972e8dcb6846d03cd02','4f937f609c57a7aa834bdff8380ab828370135869a030df6a5e48e9e21d15665'),
     'thornveil_courier_aerie':('courier_aerie',[45,55,37],19174,15549,10,0,'a3f1c12ae40fc2276f7334e73bce9b9e44e7bc05','2d0a53438830c00985ceba90669c3d8fd7d76da570d3ed6816e543605074d823'),
 }
 
@@ -54,6 +55,7 @@ def main(output=None):
             write_script(v,out/(module.ROOT+'.tesf'))
             render(v,out/(module.ROOT+'.png'));render(v,out/(module.ROOT+'-opposite.png'),angle=2)
             cut=copy.deepcopy(v);cut.a[:,cut.radius+1:,:]=0;render(cut,out/(module.ROOT+'-section.png'))
+            cut=copy.deepcopy(v);cut.a[:,:,cut.radius+1:]=0;render(cut,out/(module.ROOT+'-section-orthogonal.png'))
             (out/'manifest.json').write_text(json.dumps(r,indent=2)+'\n')
         print('AUTHOR_RESULT',key,r['dimensions'],r['explicit_cells'],r['occupied_nonair'],len(r['routes']['goals']),r['rows_sha256'])
 if __name__=='__main__':
