@@ -7,12 +7,13 @@ from compose_natural_draft import check_geometry
 from terrain_clearance import clear_supported_paths
 from preview import route_audit,render,PALETTE
 PALETTE.update({'yellow_terracotta':(191,142,58),'orange_terracotta':(181,110,56),'orange_stained_glass':(220,137,68),'yellow_stained_glass':(218,184,100),'spruce_planks':(115,82,53),'stripped_spruce_log':(155,113,70),'stripped_birch_log':(235,213,167),'spruce_leaves':(54,85,62)})
+PALETTE.update({'orange_stained_glass':(220,137,68),'red_terracotta':(155,65,41),'spruce_planks':(115,82,53),'stripped_spruce_log':(155,113,70),'spruce_leaves':(54,85,62),'oxidized_copper':(80,151,117)})
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'cinderwake_thermal_baths':('thermal_baths',[59,36,47],27255,24140,9,191,'ef47ea4175d8b034035a3e638204e3a59534ac2c','2cc57e3ffe32aa654edde3f62a7396fd1a0500c3660065840fa1d5ba6426af09'),
+    'cinderwake_thermal_baths':('thermal_baths',[79,50,67],62981,57058,12,289,'a160ab30f9688b6c86ab2f2b02373fbae475063d','beefd4878f7186ce0e11ab99a4b1db43adbb85b1d1087c1ab46918e2932b5ebb'),
     'saltglass_caravanserai':('caravanserai',[83,37,67],60686,52997,14,2,'17a279c5f0a07c7d1b306972e8dcb6846d03cd02','4f937f609c57a7aa834bdff8380ab828370135869a030df6a5e48e9e21d15665'),
-    'thornveil_courier_aerie':('courier_aerie',[45,55,37],19174,15549,10,0,'a3f1c12ae40fc2276f7334e73bce9b9e44e7bc05','2d0a53438830c00985ceba90669c3d8fd7d76da570d3ed6816e543605074d823'),
+    'thornveil_courier_aerie':('courier_aerie',[68,82,51],34479,29778,11,0,'3cd26e26989b9fd82805bb2bbc1f4bdeb39fc96f','087b3decef00f5f3d64fc045f8d3e7d4220131c630f4cd8ce31bed3ae1fe8359'),
 }
 
 def generate(key,module):
