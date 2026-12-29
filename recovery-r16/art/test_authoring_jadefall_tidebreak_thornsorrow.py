@@ -10,7 +10,7 @@ PALETTE.update({'packed_mud':(137,106,82),'mossy_stone_bricks':(107,128,100),'da
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'jadefall_ruins':('jadefall_ruins',[102,45,91],63690,58623,16,162,'1e34f20d0d67f9b254ea999e19f65e39129b4156','71708e0fe29fa2b5fdfccc109f71cbbe923a4584e58a4bc07ef5c8dd3f6329ab'),
+    'jadefall_ruins':('jadefall_ruins',[102,45,97],69863,64104,18,162,'ac1572d73ddedd3700952db1602c44ab0c10de95','04240e146aeb08806e29f91288cc032c8dafa1dd011d744f85beecd90f50deb6'),
     'tidebreak_harbour':('tidebreak_harbour',[97,56,73],49837,43236,18,2441,'6d1f95b083685a459f560b3ff7e227814d77d4e1','0c7b2fc391562e50c12a3cce5bfa4eb68b88c10374dddbb8d200dde2db2fe080'),
     'thornsorrow_gaol':('thornsorrow_gaol',[66,30,59],40897,29883,13,0,'b2cb2583ee5b1b44a14bfcb0a6a33aacefc82bd4','1c9a889f69a1559b1194423e5fd728935e4ec26befd898d11a743f40b272ed3e'),
 }
@@ -42,7 +42,7 @@ def main(output=None):
         except ValueError as exc:assert 'disconnected' in str(exc)
         else:raise AssertionError('disconnected negative accepted')
         if key in ('jadefall_ruins','tidebreak_harbour'):
-            wet=(-16,0,-20) if key=='jadefall_ruins' else (30,0,22)
+            wet=(-16,0,-25) if key=='jadefall_ruins' else (30,0,22)
             leak=copy.deepcopy(v);assert leak.names[leak.at(*wet)]=='water'
             leak.set(wet[0],wet[1]-1,wet[2],'air')
             try:check_geometry(leak)
