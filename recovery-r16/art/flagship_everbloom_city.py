@@ -399,7 +399,7 @@ def arbor_city():
                             ((hx,y-3,sign*7),(hx,y-3,hz),2)],BARK)
             for step in range(0,abs(hz)+1):
                 zz=sign*step
-                v.box(hx-2,y-2,zz-1,hx+2,y,zz+1,HEART)
+                v.box(hx-3,y-2,zz-1,hx+3,y,zz+1,HEART)
                 v.box(hx-1,y,zz-1,hx+1,y,zz+1,WOOD)
                 if step%5==0:
                     for side in (-1,1):
@@ -412,7 +412,7 @@ def arbor_city():
                             ((sign*7,y-3,hz),(hx,y-3,hz),2)],BARK)
             for step in range(0,abs(hx)+1):
                 xx=sign*step
-                v.box(xx-1,y-2,hz-2,xx+1,y,hz+2,HEART)
+                v.box(xx-1,y-2,hz-3,xx+1,y,hz+3,HEART)
                 v.box(xx-1,y, hz-1,xx+1,y,hz+1,WOOD)
                 if step%5==0:
                     for side in (-1,1):
