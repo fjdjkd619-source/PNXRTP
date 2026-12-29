@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 36,
-  "expectedChestCount": 158,
-  "expectedEntryCount": 482,
+  "expectedFileCount": 37,
+  "expectedChestCount": 161,
+  "expectedEntryCount": 491,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -294,6 +294,14 @@
       "tableCount": 5,
       "entryCount": 15,
       "sourcePath": "recovery-r16/art/flagship_aureate_reliquary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/mistfen_stilt_hamlet.v1.authoring.json",
+      "structureId": "fantasy_mistfen_stilt_hamlet",
+      "name": "Mistfen Stilt Hamlet",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_mistfen_stilt_hamlet.py"
     }
   ]
 }
