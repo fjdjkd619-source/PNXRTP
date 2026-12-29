@@ -12,7 +12,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'vesper_loom_archive':([100,77,63],104743,72996,11,'24cbc5719a0cc107ec94ea12c45bbaf363865017'),
-    'sable_tide_sanctuary':([67,51,68],72567,36237,7,'828c8e4bab815baf26098da3fb666f1b516c2093'),
+    'sable_tide_sanctuary':([86,61,68],91290,47847,9,'9a5270b55f142b178a8c3aa31406546dce043b8b'),
     'sunscar_pilgrimage':([81,73,94],159403,75423,8,'af7121c1e87e00b5060168ece408154723fcd546'),
 }
 
@@ -56,6 +56,8 @@ def main(output=None):
             write_script(v,out/(module.ROOT+'.tesf'))
             render(v,out/(module.ROOT+'.png'));render(v,out/(module.ROOT+'-opposite.png'),angle=2)
             cut=copy.deepcopy(v);cut.a[:,cut.radius+1:,:]=0;render(cut,out/(module.ROOT+'-cutaway.png'))
+            if key=='sable_tide_sanctuary':
+                deck=copy.deepcopy(v);deck.a[12-v.low:,:,:]=0;render(deck,out/(module.ROOT+'-pressure-interior.png'))
             (out/'manifest.json').write_text(json.dumps(r,indent=2)+'\n')
         print('AUTHOR_RESULT',key,json.dumps({'dimensions':r['dimensions'],'explicit_cells':r['explicit_cells'],'occupied':r['occupied_nonair'],'routes':len(r['routes']['goals']),'rows_sha256':r['rows_sha256'],'negative_controls':1}))
 if __name__=='__main__':
