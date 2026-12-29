@@ -1096,3 +1096,6 @@ Actual full reach repeated capture990/60/380 all exact, marked actual SETTLED at
 
 ### Clean65 expanded initial diagnostic assembly
 Full exact clean CI engine and 1721 path pack, native65 aliases,456 roots,32 guarded natural/33 lab, 60 prior provider observations, 269 tables/815 alternatives exact all17,216 independent native outcomes. Same exact clean65 flat boot and graceful exit0, no WAL. Full private diagnostic archive verified, not playable acceptance.
+
+### Stage128 — actual real seasonal metadata proof
+Actual full radius mixed retry283.28s, exact two effect owners'17 seasonal column changes and all other keys identical. Refused before native SETTLED due pending actor deletion; stopped independent RUNNING raw588/191, exact frozen actor, queues0, WAL352570 valid frames 1440 completed sources ACK0. Next certify only provable no-op deletions; normal recovery remains open.

@@ -3766,6 +3766,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private OwnedNormalUpdateBatch batch;
         private boolean captureLiquidSchedule,captureWaterloggedSchedule,captureActualMixed,actualMixedSealAuthorized,liquidSealAttempted,liquidSchedulesSealed,scheduleSealing;
         private Chunk scheduleSealMember;
+        private Map<Long,Set<Integer>> actualMixedProtectedColumns;
         private final List<NativeLiquidScheduledIntent> capturedLiquidSchedules=new ArrayList<>();
         private final List<NativeActualMixedCallback> capturedActualMixedCallbacks=new ArrayList<>();
         private GenerationEnvelopePhaseReceipt runningPhase,requestedSettled,settledPhase;
@@ -3953,6 +3954,24 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         public void sealCapturedLiquidScheduleForFixture(long sealClock,List<NativeLiquidScheduledIntent> independentlyMatched)throws Exception{
             sealMatchedNativeSchedules(sealClock,independentlyMatched,false);
         }
+        /** Independently predicted native seasonal protection from the exact
+         * held gravity edit columns. This is not permission for any other
+         * metadata change. The raw storage gate proves the transformation. */
+        public void authorizeActualMixedMetadataForFixture(Map<Long,Set<Integer>> independentlyExpected){
+            requireDispatchRoles();
+            if(!captureActualMixed||!Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedSeal")
+                    ||actualMixedProtectedColumns!=null||liquidSealAttempted||!effectsDrained())
+                throw new IllegalStateException("Actual mixed metadata proof not admissible");
+            var expected=new HashMap<Long,Set<Integer>>();int columns=0;
+            for(var e:independentlyExpected.entrySet()){
+                var c=members.get(e.getKey());var indices=Set.copyOf(e.getValue());
+                if(c==null||!isEffectRole(c)||indices.isEmpty()||indices.stream().anyMatch(i->i<0||i>=256))
+                    throw new IllegalStateException("Foreign or invalid seasonal protection column proof");
+                columns=Math.addExact(columns,indices.size());expected.put(e.getKey(),indices);
+            }
+            if(columns!=17||expected.size()!=2)throw new IllegalStateException("Actual mixed independent protection scope differs");
+            actualMixedProtectedColumns=Map.copyOf(expected);
+        }
         /** Distinct explicitly marked actual mixed test, never implicit capture
          * authority. Every exact callback, duplicate and stale checked intent
          * must be retained, and final terrain is separately independently proven. */
@@ -3961,7 +3980,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         }
         private void sealMatchedNativeSchedules(long sealClock,List<NativeLiquidScheduledIntent> independentlyMatched,boolean actual)throws Exception{
             requireDispatchRoles();
-            if((actual?(!captureActualMixed||!Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedSeal")):(captureActualMixed||!Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidSealTest")))||!captureLiquidSchedule||liquidSealAttempted||liquidSchedulesSealed||scheduleSealing
+            if((actual?(!captureActualMixed||actualMixedProtectedColumns==null||!Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedSeal")):(captureActualMixed||!Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidSealTest")))||!captureLiquidSchedule||liquidSealAttempted||liquidSchedulesSealed||scheduleSealing
                     ||settlementAttempted||!effectsDrained()||sealClock!=level.getCurrentTick()||!capturedLiquidSchedules.equals(List.copyOf(independentlyMatched))
                     ||capturedLiquidSchedules.isEmpty())throw new IllegalStateException("Unverified native liquid queue seal");
             if(actual){
@@ -4058,6 +4077,15 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         @ApiStatus.Internal public GenerationPublicationHold settlementHold(){requireSettlementAdmission();return hold;}
         @ApiStatus.Internal public GenerationEnvelopePhaseReceipt settlementRunning(){requireSettlementAdmission();return runningPhase;}
         @ApiStatus.Internal public GenerationEnvelopePhaseReceipt settlementRequested(){requireSettlementAdmission();return requestedSettled;}
+        /** Null means legacy exact raw/live metadata equality. Actual mixed
+         * mode exposes only previously independently authorized indices. */
+        @ApiStatus.Internal public Set<Integer> settlementProtectedColumns(Chunk c){
+            requireSettlementAdmission();
+            if(members.get(c.getIndex())!=c)throw new IllegalStateException("Foreign settlement metadata member");
+            if(!captureActualMixed)return null;
+            if(!actualMixedSealAuthorized||actualMixedProtectedColumns==null)throw new IllegalStateException("Missing actual mixed metadata witness");
+            return actualMixedProtectedColumns.getOrDefault(c.getIndex(),Set.of());
+        }
         @ApiStatus.Internal public void verifySettlementWitnessBeforeSync()throws Exception{
             requireSettlementAdmission();settlementWitness.run();requireSettlementAdmission();
         }

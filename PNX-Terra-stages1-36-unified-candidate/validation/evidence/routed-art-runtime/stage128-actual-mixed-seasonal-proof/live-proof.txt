@@ -1,0 +1,4 @@
+ACTUAL_MIXED_NATIVE_METADATA_PROOF owner=(1,1) protected=[1, 2, 3, 4, 16, 17, 18, 19, 20, 33, 34, 35] changed=12 otherKeysExact=true
+ACTUAL_MIXED_NATIVE_METADATA_PROOF owner=(1,0) protected=[227, 241, 242, 243, 244] changed=5 otherKeysExact=true
+ACTUAL_REAL_TERRA_MIXED_BLOCKED java.io.IOException: Uncertified actor deletion before native envelope settlement
+java.io.IOException: Uncertified actor deletion before native envelope settlement

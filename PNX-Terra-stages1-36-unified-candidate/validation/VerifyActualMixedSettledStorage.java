@@ -42,10 +42,11 @@ public final class VerifyActualMixedSettledStorage {
         for(var line:Files.readAllLines(Path.of(args[5]))){var f=line.split("\\t");must(f.length==3&&f[2].matches("[0-9a-f]{64}")&&terrain.put(new ChunkPos(Integer.parseInt(f[0]),Integer.parseInt(f[1])),f[2])==null,"bad independent terrain row");}
         must(terrain.keySet().equals(all),"wrong independent terrain scope");
         var sectionKeys=new HashSet<K>();
+        var protection=new TreeMap<ChunkPos,Set<Integer>>();
         for(var line:Files.readAllLines(Path.of(args[6]))){
             var f=line.split("\\t");must(f.length==9&&f[0].equals("DIFF")&&f[4].equals("0"),"bad predicted diff row");
             int x=Integer.parseInt(f[1]),y=Integer.parseInt(f[2]),z=Integer.parseInt(f[3]);var p=ChunkPos.fromBlock(x,z);must(effect.contains(p),"predicted diff outside effect role");
-            sectionKeys.add(key(p,LevelDBKeyUtil.CHUNK_SECTION_PREFIX.getKey(p.x(),p.z(),y>>4)));
+            sectionKeys.add(key(p,LevelDBKeyUtil.CHUNK_SECTION_PREFIX.getKey(p.x(),p.z(),y>>4)));protection.computeIfAbsent(p,k->new TreeSet<>()).add((z&15)*16+(x&15));
         }
         var expectedSchedules=new TreeMap<ChunkPos,List<String>>();var expectedSourceRows=Files.readAllLines(Path.of(args[7]));must(expectedSourceRows.size()==380,"exact observed schedule count");
         for(var line:expectedSourceRows){
@@ -63,14 +64,21 @@ public final class VerifyActualMixedSettledStorage {
         var expectedChanged=new HashSet<K>(sectionKeys);for(var p:all)expectedChanged.add(key(p,LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z())));
         for(var p:expectedSchedules.keySet())expectedChanged.add(key(p,LevelDBKeyUtil.PENDING_TICKS.getKey(p.x(),p.z())));
         var copy=Path.of(args[1]);VerifyNativeEnvelopePhaseStorage.copy(Path.of(args[0]),copy);
-        Registries.BLOCK.init();var changed=new HashSet<K>();int checked=0,stale=0,tiles=0,total=0;
+        Registries.BLOCK.init();var changed=new HashSet<K>();int checked=0,stale=0,tiles=0,total=0,protectedColumns=0;
         try(DB db=new Iq80DBFactory().open(copy.toFile(),VerifyNativeEnvelopePhaseStorage.options());var s=db.getSnapshot()){
             var opt=new ReadOptions().verifyChecksums(true).snapshot(s);var raw=new PredictActualR16MixedGravity.Raw(db,opt,all,effect);
             for(var p:all){
                 int x=p.x(),z=p.z();var expected=queueProof.get(p);var initial=baseline.get(p);
                 var meta=LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(x,z);
                 var a=VerifyNativeEnvelopePhaseStorage.nbt(old.get(key(p,meta)));var b=VerifyNativeEnvelopePhaseStorage.nbt(db.get(meta,opt));
-                must(a.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(running.encode())&&b.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(phase.encode())&&b.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode())&&b.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())&&VerifyNativeEnvelopePhaseStorage.withoutPhase(a).equals(VerifyNativeEnvelopePhaseStorage.withoutPhase(b)),"phase-only metadata mismatch "+p);
+                var expectedMeta=VerifyNativeEnvelopePhaseStorage.withoutPhase(a);
+                var indices=protection.getOrDefault(p,Set.of());
+                if(!indices.isEmpty()){
+                    var rawSurface=a.getIntArray("terra:seasonal_surface_v1");must(rawSurface.length==256,"missing baseline seasonal surface");
+                    var updated=rawSurface.clone();for(var index:indices){must(updated[index]==0,"unexpected baseline protection state");updated[index]=-1;protectedColumns++;}
+                    expectedMeta=expectedMeta.toBuilder().putIntArray("terra:seasonal_surface_v1",updated).build();
+                }
+                must(a.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(running.encode())&&b.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(phase.encode())&&b.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode())&&b.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())&&expectedMeta.equals(VerifyNativeEnvelopePhaseStorage.withoutPhase(b)),"independently predicted phase/seasonal metadata mismatch "+p);
                 must(raw.digest(p).equals(terrain.get(p)),"full independent settled raw terrain differs "+p);
                 must(Integer.parseInt(initial[3])==0&&Integer.parseInt(initial[7])==0,"unexpected baseline queues");
                 var ticks=VerifyNativeLiquidCaptureStorage.checkQueue(db.get(LevelDBKeyUtil.PENDING_TICKS.getKey(x,z),opt),"scheduled",expected,2,x,z);
@@ -90,7 +98,7 @@ public final class VerifyActualMixedSettledStorage {
                 if(!state.getIdentifier().equals(f[5])){must(f[5].equals("minecraft:water")&&state.getIdentifier().equals("minecraft:gravel"),"unexpected stale native schedule");stale++;}
             }
         }
-        must(checked==600&&total==380&&tiles==1&&stale==126&&changed.equals(expectedChanged),"native raw SETTLED key shape/count differs changed="+changed+" expected="+expectedChanged);
-        System.out.printf("ACTUAL_MIXED_RAW_SETTLED_PASS members=12 fullTerrain=12 schedules=%d checkedStale=%d rawKeys=%d changedKeys=%d sections=%d queues=%d metadata=12 frozenExteriorTiles=%d identity=%s%n",total,stale,checked,changed.size(),sectionKeys.size(),expectedSchedules.size(),tiles,receipt.identity());
+        must(checked==600&&total==380&&tiles==1&&stale==126&&protectedColumns==17&&changed.equals(expectedChanged),"native raw SETTLED key shape/count differs changed="+changed+" expected="+expectedChanged);
+        System.out.printf("ACTUAL_MIXED_RAW_SETTLED_PASS members=12 fullTerrain=12 schedules=%d checkedStale=%d rawKeys=%d changedKeys=%d sections=%d queues=%d metadata=12 protectedColumns=%d frozenExteriorTiles=%d identity=%s%n",total,stale,checked,changed.size(),sectionKeys.size(),expectedSchedules.size(),protectedColumns,tiles,receipt.identity());
     }
 }

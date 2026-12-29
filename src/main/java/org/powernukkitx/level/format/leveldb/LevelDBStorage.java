@@ -575,9 +575,27 @@ public final class LevelDBStorage {
                 if(raw==null||raw.length==0||raw.length>1024*1024)throw new IOException("Missing native RUNNING settlement metadata");
                 try(var input=new ByteArrayInputStream(raw);var reader=NbtUtils.createReader(input)){
                     Object value=reader.readTag();
-                    if(!(value instanceof NbtMap map)||input.available()!=0||!map.equals(c.getExtraData().toNetwork())
+                    if(!(value instanceof NbtMap map)||input.available()!=0
                             ||!running.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY)))
                         throw new IOException("Native raw/live phase metadata not exact RUNNING");
+                    var protectedColumns=reservation.settlementProtectedColumns(c);
+                    NbtMap expected=map;
+                    if(protectedColumns!=null&&!protectedColumns.isEmpty()){
+                        // The native Stage56 seasonal protection is a real
+                        // effect of any complete-chunk block edit. Preserve
+                        // only the independently predicted column writes.
+                        final String seasonalKey="terra:seasonal_surface_v1";
+                        if(!map.containsKey(seasonalKey)||!(map.get(seasonalKey) instanceof int[] surface)||surface.length!=256)
+                            throw new IOException("Missing exact native seasonal metadata for actual mixed effect");
+                        var updated=surface.clone();int changedColumns=0;
+                        for(var index:protectedColumns){if(updated[index]!=-1)changedColumns++;updated[index]=-1;}
+                        expected=map.toBuilder().putIntArray(seasonalKey,updated).build();
+                        if(!expected.equals(c.getExtraData().toNetwork()))
+                            throw new IOException("Actual mixed live metadata differs from independently predicted seasonal protection at "+c.getX()+","+c.getZ()+" indices="+new java.util.TreeSet<>(protectedColumns));
+                        System.out.printf("ACTUAL_MIXED_NATIVE_METADATA_PROOF owner=(%d,%d) protected=%s changed=%d otherKeysExact=true%n",c.getX(),c.getZ(),new java.util.TreeSet<>(protectedColumns),changedColumns);
+                    }
+                    if(!expected.equals(c.getExtraData().toNetwork()))
+                        throw new IOException("Native raw/live metadata differs outside certified seasonal columns at "+c.getX()+","+c.getZ());
                     metadata.put(c,c.getExtraData().copy().putString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY,settled.encode()));
                 }
             }

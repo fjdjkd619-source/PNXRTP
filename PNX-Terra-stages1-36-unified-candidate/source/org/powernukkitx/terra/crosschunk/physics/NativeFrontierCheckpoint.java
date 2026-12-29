@@ -238,7 +238,7 @@ public final class NativeFrontierCheckpoint {
         /** Actual full-reach marked settlement only, with preexisting
          * independently predicted full terrain and twice matched ordered
          * trace-derived schedule evidence. Never grants actual ACK/release. */
-        public LiquidSettlement sealActualMixedFixture(Map<ChunkPos,String> expected,List<String> expectedSchedules)throws Exception{
+        public LiquidSettlement sealActualMixedFixture(Map<ChunkPos,String> expected,List<String> expectedSchedules,List<String> independentlyPredictedDiff)throws Exception{
             must(lease.realTerra&&Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedSeal")
                 &&expected.keySet().equals(lease.physical.keySet())&&ready(),"marked actual mixed settlement required");
             var seenTerrain=new TreeMap<ChunkPos,String>();
@@ -246,8 +246,19 @@ public final class NativeFrontierCheckpoint {
                 var f=row.split("\\t");must(f.length==3&&seenTerrain.put(new ChunkPos(Integer.parseInt(f[0]),Integer.parseInt(f[1])),f[2])==null,"actual mixed final terrain shape");
             }
             must(seenTerrain.equals(expected),"actual live terrain differs from independent predicted full terrain");
-            var observed=captureActualMixedFixture().stream().filter(r->r.startsWith("SCHEDULE\t")).toList();
+            var observations=captureActualMixedFixture();
+            var observed=observations.stream().filter(r->r.startsWith("SCHEDULE\t")).toList();
             must(observed.equals(List.copyOf(expectedSchedules))&&observed.size()==380,"actual ordered native schedule evidence differs");
+            var observedDiff=observations.stream().filter(r->r.startsWith("DIFF\t")).toList();
+            must(observedDiff.size()==60&&independentlyPredictedDiff.size()==60&&Set.copyOf(observedDiff).equals(Set.copyOf(independentlyPredictedDiff)),"independent actual mixed changed-state set differs");
+            var protection=new HashMap<Long,Set<Integer>>();
+            for(var row:independentlyPredictedDiff){
+                var f=row.split("\\t");must(f.length==9&&f[0].equals("DIFF")&&f[4].equals("0"),"invalid independent metadata delta row");
+                int x=Integer.parseInt(f[1]),z=Integer.parseInt(f[3]);
+                must(lease.proof.receipt().owners().owners().contains(ChunkPos.fromBlock(x,z)),"metadata protection outside effect role");
+                protection.computeIfAbsent(Level.chunkHash(x>>4,z>>4),ignored->new HashSet<>()).add((z&15)*16+(x&15));
+            }
+            lease.nativeScope.authorizeActualMixedMetadataForFixture(protection);
             lease.nativeScope.capturedActualMixedCallbacksForFixture();
             try{lease.nativeScope.settleEffectsDurable("0".repeat(64),()->{throw new AssertionError("unsealed actual mixed witness entered");});throw new IOException("Unsealed actual mixed capture admitted SETTLED");}
             catch(IllegalStateException refused){must(refused.getMessage().contains("lack a durable queue seal"),"unexpected mixed seal refusal "+refused);}

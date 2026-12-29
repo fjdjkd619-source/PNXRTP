@@ -52,7 +52,7 @@ def main():
  work=out/'world-fixture';work.mkdir();data=work/'plugins/PNX-Terra';data.mkdir(parents=True);shutil.copy2(patched,work/'plugins/PNX-Terra-1.0.0.jar');shutil.copytree(pack,data/'packs/OVERWORLD')
  if args.mixed_settle:
   evidence=HERE/'evidence/routed-art-runtime'
-  for src,target,digest in ((evidence/'stage124-actual-mixed-capture/predicted-terrain.tsv','actual-mixed-expected-terrain.tsv','1ff14de7613e742928f0e630232b1acc6ee614179c13c49072d566dc3603afc4'),(evidence/'stage126-actual-mixed-callback-trace/expected-actual-schedules.tsv','actual-mixed-expected-schedules.tsv','67c792edd2f7f30af078a5a19e83f322088d25931e256b9baf46069ea9e49fae')):
+  for src,target,digest in ((evidence/'stage124-actual-mixed-capture/predicted-terrain.tsv','actual-mixed-expected-terrain.tsv','1ff14de7613e742928f0e630232b1acc6ee614179c13c49072d566dc3603afc4'),(evidence/'stage126-actual-mixed-callback-trace/expected-actual-schedules.tsv','actual-mixed-expected-schedules.tsv','67c792edd2f7f30af078a5a19e83f322088d25931e256b9baf46069ea9e49fae'),(evidence/'stage124-actual-mixed-capture/predicted-diff.tsv','actual-mixed-expected-diff.tsv','00cb7a18c33bd82e09591173551cab78d870841f139f73816c6a80e6783d6b8a')):
    assert hashlib.sha256(src.read_bytes()).hexdigest()==digest;shutil.copy2(src,work/target)
  if args.resource_packs:
   resources=work/'resource_packs';resources.mkdir()

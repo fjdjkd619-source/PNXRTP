@@ -178,6 +178,8 @@ public final class RealTerraEnvelopeReadinessDiagnostic implements PnxGeneration
                 // grant general settlement or ACK/publication authority.
                 var terrainFile=Path.of("actual-mixed-expected-terrain.tsv");
                 var scheduleFile=Path.of("actual-mixed-expected-schedules.tsv");
+                var diffFile=Path.of("actual-mixed-expected-diff.tsv");
+                must(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(diffFile))).equals("00cb7a18c33bd82e09591173551cab78d870841f139f73816c6a80e6783d6b8a"),"wrong exact independently predicted gravity diff");
                 must(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(terrainFile))).equals("1ff14de7613e742928f0e630232b1acc6ee614179c13c49072d566dc3603afc4"),"wrong independent actual expected terrain");
                 must(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(scheduleFile))).equals("67c792edd2f7f30af078a5a19e83f322088d25931e256b9baf46069ea9e49fae"),"wrong exact trace-derived schedule sequence");
                 var expected=new TreeMap<ChunkPos,String>();
@@ -185,7 +187,7 @@ public final class RealTerraEnvelopeReadinessDiagnostic implements PnxGeneration
                     var f=row.split("\\t");must(f.length==3&&f[2].matches("[0-9a-f]{64}")&&expected.put(new ChunkPos(Integer.parseInt(f[0]),Integer.parseInt(f[1])),f[2])==null,"bad expected member terrain");
                 }
                 var matched=Files.readAllLines(scheduleFile);
-                var sealed=warm.sealActualMixedFixture(expected,matched);
+                var sealed=warm.sealActualMixedFixture(expected,matched,Files.readAllLines(diffFile));
                 System.out.printf("ACTUAL_REAL_TERRA_MIXED_SETTLED members=%d schedules=%d identity=%s ACK=0 no publication%n",sealed.finalTicks().size(),sealed.finalTicks().values().stream().mapToInt(p->p.scheduled().count()).sum(),sealed.phase().groupIdentity());
             }
         }catch(Throwable failure){
