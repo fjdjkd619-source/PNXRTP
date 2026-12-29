@@ -65,7 +65,7 @@
         },
         {
           "id": "maker-map",
-          "item": "minecraft:map",
+          "item": "minecraft:filled_map",
           "slot": 18,
           "chance": 2500,
           "count": [
@@ -118,7 +118,7 @@
             "Min": 1,
             "Max": 1,
             "Item": {
-              "Name": "minecraft:map",
+              "Name": "minecraft:filled_map",
               "Damage": "0s",
               "tag": {
                 "display": {
