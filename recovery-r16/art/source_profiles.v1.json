@@ -558,7 +558,7 @@
     {
       "profileId": "sunscar_pilgrimage",
       "sourcePath": "recovery-r16/art/flagship_sunscar_pilgrimage.py",
-      "gitBlobSha1": "af7121c1e87e00b5060168ece408154723fcd546",
+      "gitBlobSha1": "f8c09995c65f8c85577e4a9f9e978adaaa7756fc",
       "featureRootId": "fantasy_sunscar_pilgrimage",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/sunscar_pilgrimage.v1.authoring.json",
@@ -567,12 +567,12 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=161; exposed lateral or bottom faces=0",
+          "water_cells=161; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=326",
-          "route_goals=8/8 walkable and reachable",
-          "dimensions=81x73x94; explicit_cells=159403; occupied_nonair=75423",
-          "deep redesign: carved arcaded terrace retaining facades, projecting upper clerestory galleries and radial dome ribs, sculpted asymmetric solar pylons, layered sun-disc relief, west lodge portico/roof, east open colonnade and contained landscaped reflecting pools",
-          "authored isometric render visually inspected, still no native/client/final artistic acceptance"
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=81x73x94; explicit_cells=159403; occupied_nonair=75802",
+          "two exact repeated row SHA256 2b660ff74d70c05fc65c8faea56547ea2d83ff13bec088990aa35c1937a2b188",
+          "Negative disconnected and deliberate pool breach rejected. Existing Sunscar terraces, pools and old chest identities retained, actual upper pilgrim lodge quarters and hidden astronomer's cell carved with separate walkable path and furniture."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2414,6 +2414,60 @@
           "two exact repeated row SHA256 987dbda134ee47f9d47cc8ea78bf6f1aaf6a59c703432fff1f0756c979ab5663",
           "negative disconnected rejected",
           "Flower-inspired lavender-white glass fan-shaped dome, eight flared petal brows, separate furnished infirmary and medicine wings, raised research gallery, healing gardens and secret manuscript cellar. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "emerald_peacock_court",
+      "sourcePath": "recovery-r16/art/flagship_emerald_peacock_court.py",
+      "gitBlobSha1": "70eadd7dedff87833591801d1b7a2cd6a8983574",
+      "featureRootId": "fantasy_emerald_peacock_court",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/emerald_peacock_court.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=195",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=75x76x58; explicit_cells=47994; occupied_nonair=28822",
+          "occupied_bounds=[-37,-9,-22,37,66,35]",
+          "two exact repeated row SHA256 d45d719c43b0374d05b76b14218562850375afceaa5a1e1a9ede8e96dc80ed77",
+          "negative disconnected rejected",
+          "Monumental peacock body, long neck and a nine-feather sculptural fan with individually coloured eye reliefs, court wings, carved layered entrance, raised throne gallery and hidden treasury. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "quillstone_postal_exchange",
+      "sourcePath": "recovery-r16/art/flagship_quillstone_postal_exchange.py",
+      "gitBlobSha1": "11ec4aa9e729725af34cd412f207c5efe1854b50",
+      "featureRootId": "fantasy_quillstone_postal_exchange",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/quillstone_postal_exchange.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=0",
+          "route_goals=8/8 walkable and reachable",
+          "dimensions=88x63x51; explicit_cells=71140; occupied_nonair=53578",
+          "occupied_bounds=[-44,-9,-30,43,53,20]",
+          "two exact repeated row SHA256 159c4bf52572c7f3e57302fda9c040f3c18de8282f9f7c4b13695e4ddfae89ad",
+          "negative disconnected rejected",
+          "Three stepped alpine crags with irregular rock buttresses, actual rising roads, lower courier inn, central sorting rotunda and upper dispatch guild with balconies, lower hidden lost-letter vault. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
