@@ -1320,6 +1320,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "thornsorrow_gaol",
+      "sourcePath": "recovery-r16/art/flagship_thornsorrow_gaol.py",
+      "gitBlobSha1": "b2cb2583ee5b1b44a14bfcb0a6a33aacefc82bd4",
+      "featureRootId": "fantasy_thornsorrow_gaol",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/thornsorrow_gaol.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=280",
+          "route_goals=13/13 walkable and reachable; actual skeleton spawner holder approach",
+          "dimensions=66x30x59; explicit_cells=40897; occupied_nonair=29883",
+          "two exact repeated row SHA256 1c9a889f69a1559b1194423e5fd728935e4ec26befd898d11a743f40b272ed3e",
+          "negative disconnected rejected",
+          "abandoned ruin with four individually passable dark cell rooms, central yard, raised watch balcony, real alternate escape stairs and postern, roof breach and collapsed tower, iron-barred niches and organic ivy. Initial exterior inspected and actual ruin detail tested"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
