@@ -48,3 +48,12 @@ Reproduce Stage75 against exact clean pre-hold Core:
 Reproduce Stage76 after full source replay and patch76, not root checkout:
 `python validation/build-persistent-generation-hold-core.py CORE STAGED_PNX JDK LOMBOK NEW_JAR`
 then `python validation/run-native-persistent-generation-hold.py NEW_JAR JDK FRESH_OUTPUT`.
+
+**Clean CI repeat:** source 9d049c05…, run52492614501 SUCCESS, artifact
+18133576750, zip SHA256 bbed3c90a76481a670718c9e2674a0fc770c6f03f815e7bdfc51b38d2798a6a6,
+114117461 bytes, 1630/1630 SHA paths and ZIP CRC verified.
+Core 3d0f64b689c315845e44fb9ca307f2e8dc527a476acf56a1f9964466c8ab39a4,
+adapter 966ee83b70513143b66735488d75c75297e304ec2126455e52f603a88b4b9c7a.
+Same four native JVM fixture repeated successfully on the clean independent
+artifact: PENDING child137 12.81s, cold held 8.80s, release child137 11.59s,
+cold released 12.02s. See stage76-clean-ci-native.txt.
