@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 105,
-  "expectedChestCount": 440,
-  "expectedEntryCount": 1328,
+  "expectedFileCount": 107,
+  "expectedChestCount": 448,
+  "expectedEntryCount": 1352,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -846,6 +846,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_violet_geode_mountain_academy.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/serpentcoil_canal_citadel.v1.authoring.json",
+      "structureId": "fantasy_serpentcoil_canal_citadel",
+      "name": "Serpentcoil Canal Citadel",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_serpentcoil_canal_citadel.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/heliodor_lantern_citadel.v1.authoring.json",
+      "structureId": "fantasy_heliodor_lantern_citadel",
+      "name": "Heliodor Lantern Citadel",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_heliodor_lantern_citadel.py"
     }
   ]
 }
