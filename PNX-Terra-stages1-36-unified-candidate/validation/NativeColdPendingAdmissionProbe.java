@@ -3,6 +3,7 @@ package org.powernukkitx.terra.validation;
 import org.cloudburstmc.nbt.*;
 import org.iq80.leveldb.*;
 import org.powernukkitx.block.BlockStone;
+import org.powernukkitx.block.Block;
 import org.powernukkitx.entity.Entity;
 import org.powernukkitx.level.Level;
 import org.powernukkitx.level.format.*;
@@ -92,6 +93,45 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
         return Entity.getDefaultNBT(new Vector3(TARGET.x()*16+8.5,195,TARGET.z()*16+8.5))
                 .putString("identifier","minecraft:armor_stand").putLong("UniqueID",-4294967295L).putByte("LimboVersion",2);
     }
+    void normalControls(ColdPendingNativePreflight.Proof initial,boolean red)throws Exception{
+        int x=TARGET.x()*16+8,z=TARGET.z()*16+8;
+        var normal=new CompoundTag().putInt("x",x).putInt("y",195).putInt("z",z).putInt("layer",0).putString("id","minecraft:stone");
+        var list=new ListTag<CompoundTag>();list.add(normal);
+        byte[] rawKey=key(LevelDBKeyUtil.PNX_EXTRA_DATA),before=db.get(rawKey,new ReadOptions().verifyChecksums(true));
+        byte[] changed=encode(decode(before,false).putList("pendingNormalTickBlocks",list),false);
+        try{
+            db.put(rawKey,changed,new WriteOptions().sync(true));
+            if(red){must(verify().equals(initial),"old raw normal tick admission did not reproduce");getLogger().info("COLD_NORMAL_RED raw persisted normal tick ignored");}
+            else reject("raw-pending-normal-tick","unsupported persisted/loaded normal tick records");
+        }finally{db.put(rawKey,before,new WriteOptions().sync(true));}
+        var extra=chunks.get(TARGET).getExtraData();
+        must(!extra.contains("pendingNormalTickBlocks"),"unexpected initial live normal records");
+        try{
+            extra.putList("pendingNormalTickBlocks",list);
+            if(red){must(verify().equals(initial),"old live normal tick admission did not reproduce");getLogger().info("COLD_NORMAL_RED loaded normal tick ignored");}
+            else reject("loaded-pending-normal-tick","unsupported persisted/loaded normal tick records");
+        }finally{extra.remove("pendingNormalTickBlocks");}
+        var foreign=new Level.QueuedUpdate(Block.get(BlockStone.PROPERTIES.getDefaultState(),level,x+256,195,z,0),null);
+        var owned=new Level.QueuedUpdate(Block.get(BlockStone.PROPERTIES.getDefaultState(),level,x,195,z,0),null);
+        var queue=level.getNormalUpdateQueue();
+        try{
+            queue.add(foreign);must(verify().equals(initial),"unrelated normal queue should not block exact group");
+            queue.add(owned);
+            if(red){must(verify().equals(initial),"old native global normal queue gap did not reproduce");getLogger().info("COLD_NORMAL_RED exact-owner Level normal queue ignored");}
+            else reject("runtime-global-normal-queue","runtime normal queue contains a cold owner");
+            must(queue.contains(foreign)&&queue.contains(owned),"preflight consumed a normal queue entry");
+        }finally{queue.remove(owned);queue.remove(foreign);}
+        if(!red){
+            try{
+                for(int i=0;i<24577;i++)queue.add(foreign);
+                reject("runtime-normal-queue-budget","Cold normal queue inspection budget exceeded");
+                must(queue.stream().filter(q->q==foreign).count()==24577,"bounded inspection consumed queued records");
+            }finally{queue.removeIf(q->q==foreign);}
+        }
+        must(verify().equals(initial),"proof changed after restored controls");
+        inaccessible();
+        getLogger().info(red?"COLD_NORMAL_SCOPE_RED three missing normal-tick checks":"COLD_NORMAL_SCOPE_GREEN raw/live/global normal records refused; unrelated queue preserved");
+    }
     void run()throws Exception{
         inaccessible();
         for(var e:chunks.entrySet()){
@@ -114,6 +154,9 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
         }
         var proof=verify();must(proof.inspectedCells()==786432&&proof.terrainSha256().size()==4,"exact full native proof");
         inaccessible();
+        if(mode.equals("cold-normal-scope-red")||mode.equals("cold-normal-scope-green")){
+            normalControls(proof,mode.endsWith("red"));return;
+        }
         if(mode.equals("cold-generation-queue")){
             chunks.get(TARGET).getGenerationBlockUpdateQueue().add(BlockStone.PROPERTIES.getDefaultState(),TARGET.x()*16,195,TARGET.z()*16,1,0);
             reject("runtime-generation-queue","not exact empty cold-held native owner");

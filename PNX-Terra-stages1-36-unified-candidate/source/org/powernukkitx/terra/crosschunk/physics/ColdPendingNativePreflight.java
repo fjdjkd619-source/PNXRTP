@@ -70,6 +70,7 @@ public final class ColdPendingNativePreflight {
         require(physical.keySet().equals(keys)&&independentlyClosedRoots.keySet().equals(keys),"exact owner set missing or extra");
         var hold=GenerationPublicationHold.create(hashString(expected.encode()),expected.owners().stream()
                 .map(p->new GenerationPublicationHold.Owner(p.x(),p.z())).toList());
+        require(!level.hasQueuedNormalUpdatesForColdOwners(physical.values()),"runtime normal queue contains a cold owner");
         var storage=provider.getStorage();DB db=storage.getDb();
         var receipts=new TreeMap<ChunkPos,String>();
         var terrains=new TreeMap<ChunkPos,String>();
@@ -87,6 +88,7 @@ public final class ColdPendingNativePreflight {
                 var rawExtra=required(db,options,LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z()),MAX_METADATA,"extra data");
                 CompoundTag extra=compound(rawExtra,false);
                 require(LevelDBMigrationVersionStore.isRuntimeCurrent(extra),"unsupported native chunk migration");
+                require(!extra.contains("pendingNormalTickBlocks")&&!c.getExtraData().contains("pendingNormalTickBlocks"),"unsupported persisted/loaded normal tick records "+p);
                 require(extra.containsString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY)&&extra.containsString(GenerationPublicationHold.EXTRA_DATA_KEY),"missing native receipt/hold strings");
                 String receipt=extra.getString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY);
                 String encodedHold=extra.getString(GenerationPublicationHold.EXTRA_DATA_KEY);
@@ -121,6 +123,7 @@ public final class ColdPendingNativePreflight {
                     &&c.requireGenerationPublicationHold().equals(hold)
                     &&!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"native cold owner changed during preflight "+p);
         }
+        require(!level.hasQueuedNormalUpdatesForColdOwners(physical.values()),"runtime normal queue changed during preflight");
         return new Proof(expected,hold,terrains,(long)keys.size()*24L*4096L*2L);
     }
 
