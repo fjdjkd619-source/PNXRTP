@@ -2,6 +2,7 @@
 No custom NPC, food production, or fire simulation claim.
 """
 from architecture import *
+from architecture_study08 import supported_spiral
 ROOT="fantasy_frosthollow_clan_hall"
 TIMBER='dark_oak_log'; SPRUCE='spruce_planks'; SNOW2='snow_block'
 CHESTS={
@@ -13,8 +14,13 @@ SPAWNERS={}
 
 def frosthollow_clan_hall():
     v=Voxels(radius=42,low=-12,high=40)
-    v.box(-26,-3,-23,26,0,23,STONE)
-    v.box(-25,0,-22,25,0,22,SNOW2)
+    # Uneven snowy banks beneath the longhouse, separate workshop yards,
+    # and organically scalloped rocky shoulders instead of a flat slab.
+    for cx,cz,r in ((0,-10,17),(0,10,17),(-18,1,13),(18,1,13),(-21,-16,7),(21,-15,7),(-23,17,8),(23,17,8)):
+        for y in range(-3,1):
+            v.disk(cx,cz,y,y,r+(1 if y<-1 else 0),STONE if y<0 else SNOW2)
+    v.box(-15,-3,-19,15,0,19,STONE);v.box(-24,-3,-8,24,0,11,STONE)
+    v.box(-2,-3,-24,2,0,-19,STONE);v.box(-2,-3,19,2,0,23,STONE)
     # Large timber roof and broad useful interior; ridge is sharply pitched
     # and the projecting carved animal-head eaves distinguish this style.
     v.box(-13,0,-17,13,0,17,WOOD)
@@ -159,8 +165,71 @@ def frosthollow_clan_hall():
         for y in range(-3,1):v.disk(cx,cz,y,y,max(2,r-(y+3)//2),STONE)
         v.disk(cx,cz,1,1,max(1,r-2),SNOW2)
         v.set(cx,2,cz,SNOW2)
+    # A separate brewhouse and low covered smith's winter yard, each
+    # different entry, roof profile and internal fixtures.
+    v.box(-32,-3,0,-23,0,13,STONE)
+    v.box(-31,0,1,-24,0,12,WOOD)
+    for x in (-30,-25):
+        for z in (2,11):pillar(v,x,z,1,7,TIMBER,STONE)
+    for z in range(0,14):
+        y=8+round(4*(1-((z-6.5)/7)**2))
+        v.box(-32,y-1,z,-23,y,z,SPRUCE if z%3 else LOG)
+        if z%2==0:v.set(-32,y+1,z,SNOW2)
+    v.box(-30,1,4,-28,1,6,WOOD);v.set(-29,2,5,LANTERN)
+    v.box(-30,1,8,-28,2,9,WOOD);v.set(-29,3,9,SAND)
+    v.box(-26,0,4,-21,0,6,WOOD);v.box(-26,1,4,-21,4,6,AIR)
+    # Covered forge yard against east wall with chimney and stone bench.
+    v.box(24,-3,7,33,0,17,STONE)
+    for x in (25,32):
+        for z in (8,16):pillar(v,x,z,1,8,TIMBER,STONE)
+    for x in range(24,34):
+        y=9+round(4*(1-((x-28.5)/5)**2))
+        v.box(x,y-1,7,x,y,17,LOG if x%3 else SPRUCE)
+        if x%2==0:v.set(x,y+1,7,SNOW2)
+    v.box(29,1,12,32,3,15,SLATE);v.box(30,2,11,31,2,12,LIGHT)
+    v.column(31,15,3,14,STONE);v.box(30,15,14,32,15,16,SLATE)
+    v.box(26,1,11,27,1,14,WOOD);v.set(26,2,13,STONE)
+    v.box(21,0,8,28,0,10,WOOD);v.box(21,1,8,28,4,10,AIR)
+    # Raised sleeping loft inside the great hall with functional ladder-like
+    # supported stair, beds represented by furniture only (no extra actors).
+    v.box(-10,8,7,-4,8,14,WOOD)
+    for z in range(-1,8):
+        y=z+1
+        v.box(-9,y-1,z,-7,y,z,WOOD);v.box(-9,y+1,z,-7,y+3,z,AIR)
+    v.box(-9,8,7,-7,8,10,WOOD);v.box(-9,9,7,-7,11,10,AIR)
+    for z in (8,12):
+        v.box(-6,9,z-1,-5,9,z+1,SPRUCE)
+        v.set(-6,10,z+1,IVORY)
+    v.box(-10,9,13,-8,9,13,BOOK);v.set(-10,10,12,LANTERN)
+    # Thick individual ridge dormers with timber trusses, not just
+    # white straight rows of snow. Upper openings light the clan hall.
+    for side in (-1,1):
+        for z in (-11,0,10):
+            x=side*10
+            v.box(x-2,16,z-2,x+2,19,z+2,LOG)
+            v.box(x-side,17,z-1,x+side*2,18,z+1,GLASS)
+            for i in range(-3,4):
+                y=20+3-abs(i)
+                v.box(x-3,y,z+i,x+3,y,z+i,WOOD)
+                if i%2==0:v.set(x+side*3,y+1,z+i,SNOW2)
+            v.box(x-side*3,19,z-3,x+side*3,19,z-3,TIMBER)
+            for i in range(-3,4):
+                y=23-abs(i)
+                v.box(x-side*2,16,z+i,x-side*1,y,z+i,TIMBER)
+                v.box(x-side*2,y-1,z+i,x+side*2,y-1,z+i,LOG)
+    # Irregular smaller snowy boulders and pine growth around the new buildings.
+    for cx,cz,h in ((-28,-10,2),(27,-10,3),(-28,17,2),(26,21,3),(14,-25,2),(-14,-25,2)):
+        for y in range(-3,h+1):
+            r=max(2,5-(y+3)//2)
+            v.disk(cx,cz,y,y,r,STONE if y<0 else SNOW2)
+        v.column(cx,cz,h+1,h+6,TIMBER)
+        for y,r in ((h+3,3),(h+5,2),(h+7,1)):
+            v.disk(cx,cz,y,y,r,LEAF);v.disk(cx,cz,y+1,y+1,max(1,r-1),SNOW2)
     for label,x,y,z in [('Winter road',0,1,-23),('Clan entrance',0,1,-18),('Main hearth',0,1,-7),('West steward annex',-17,1,7),('East store chamber',18,1,0),('Clan dais',0,2,12),('Ancestor descent',0,1,22),('Ancestor chamber',0,-5,10)]:
         v.goal(label,x,y,z)
+    v.goal('Winter brewhouse',-27,1,5)
+    v.goal('East forge yard',28,1,9)
+    v.goal('Sleeping loft',-8,9,9)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
