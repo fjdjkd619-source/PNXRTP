@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 89,
-  "expectedChestCount": 373,
-  "expectedEntryCount": 1127,
+  "expectedFileCount": 91,
+  "expectedChestCount": 381,
+  "expectedEntryCount": 1151,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -718,6 +718,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_ashwood_dragon_stave_church.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/mossback_turtle_caravan_hall.v1.authoring.json",
+      "structureId": "fantasy_mossback_turtle_caravan_hall",
+      "name": "Mossback Turtle Caravan Hall",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_mossback_turtle_caravan_hall.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/thistlewick_crooked_apothecary.v1.authoring.json",
+      "structureId": "fantasy_thistlewick_crooked_apothecary",
+      "name": "Thistlewick Crooked Apothecary",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_thistlewick_crooked_apothecary.py"
     }
   ]
 }
