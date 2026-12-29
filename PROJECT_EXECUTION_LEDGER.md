@@ -859,3 +859,6 @@ Clean scoped recovery CI52434102607 SUCCESS, 1630 artifact files hash checked. R
 
 ### Active Study11 fresh diagnostics and staging correction
 Fresh full reach V9 5 target receipts at185s, clean child0, strict raw physical FAIL20/6567 east-chunk gravel pattern, 1365/1365 semantic anchor histories and all five ACK/winners match Study10 prior. Exact stopped world privately preserved, current same-run native trace repeat pending. New identity clean CI failed at source parity due omitted helper file; Gradle compile succeeded. Exact candidate helper now install/cmp staged, strict parity retained; full CI repeat required.
+
+### Active Study11 exact-native fresh and cold proof
+Separate trace 177s 5/5, all five actual raw prephysics receipts, 6567/6567 stopped cells; no trace gravel moves in this run. Actual cold47s/33.642s replay, ten exact before/after raw checks, WAL unchanged. Red and green same-world semantics 1365 history/21 projections/five ACK identical. Earlier strict20 physical mismatch remains retained, extra post-receipt native observation pending. No production host/client acceptance.

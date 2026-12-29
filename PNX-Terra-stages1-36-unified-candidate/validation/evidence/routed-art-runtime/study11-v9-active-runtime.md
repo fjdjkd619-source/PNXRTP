@@ -44,3 +44,32 @@ plus actual prephysics durable LevelDB hash verification, same active
 Study11 and V9 marker. Do not waive strict physical comparison. If trace
 explains all net differences, verify actual cold settled-world restart as
 a distinct diagnostic; strict still red, no production hosting/client.
+
+## Exact separate trace fresh and cold restart PASS
+Fresh trace Core a8848044… with identical V9 adapter and Study11 pack,
+target phase02:50:15 to five persisted02:53:12 (177s), child0 runner0,
+strict420 FUNCTIONAL_ONLY_PASS. All five DURABLE_PREPHYSICS_PROJECTION
+receipts read actual LevelDB block hashes before physics; 6567/6567
+actual stopped physical winners, no differences. Same 1365 completed,
+325410 placements,328145 frames and five ACK. WAL137699893 bytes,
+d0886ee41798bdb305c0f92d9c618305031bc717f8a768056ae7800b9249aedc.
+Peak VmHWM1855220KiB, RSS1817188KiB, 52 threads (not full container).
+No native gravel source/landing events observed in this particular trace
+run. It does NOT explain the earlier run's 20 mismatches causally.
+Semantic comparison across the strict failed and strict passed Study11
+runs: all 1365 complete anchor histories, 21 complete projections and
+five receipts/winner maps exact. Different order of raw frames and
+post-physics evolution, not content divergence.
+
+Actual cold restart (separate copied stopped same trace source, V9
+cold-group/plan/buffer/borrow flags) 47s to five RESUMED, 33.642s
+journal recovery, 424 synced native groups,351742 exact derived keys,
+4 Full GC, graceful stop1s, no repeat population, identical raw WAL.
+Before/after independently checked all ten target physical comparisons
+(6567/6567 twice), all five raw terrain hashes/digests match. New private
+exact restart source PNXRTP-Study11-V9-private-restart-source.zip
+16670648 bytes SHA9198cadde7f2f32d6b364cc080efbc9c51d2118ac616d77a90f20418fba9e7ad,
+1620 SHA-verified data members. Still isolated heap-only, not production
+Nexuz/client, active-generation crash or complete content acceptance.
+Additional explicit post-receipt observation tests native settling rather
+than treating absence of a particular timing event as a fix.
