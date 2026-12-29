@@ -402,7 +402,7 @@
     {
       "profileId": "silversong_lyric_house",
       "sourcePath": "recovery-r16/art/flagship_silversong_lyric_house.py",
-      "gitBlobSha1": "68826cae8d05c4f10c288d2f251d38a0521ddc68",
+      "gitBlobSha1": "93d9ebdc58628e07811ca0947d94892d62a4fb7e",
       "featureRootId": "fantasy_silversong_lyric_house",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/silversong_lyric_house.v1.authoring.json",
@@ -411,16 +411,18 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
+          "water_cells=0; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=112",
-          "route_goals=13/13 walkable and reachable (11+2)",
-          "dimensions=100x78x75; explicit_cells=169719; occupied_nonair=79227",
-          "deep redesign: asymmetrical domed music salon and gabled guild rehearsal annex, multi-depth carved loggia, projecting wall buttresses, roof lantern, deep gilded rosette, stage drapery/orchestra benches and balcony box seats",
-          "exterior and auditorium cutaway visually inspected before final stage furnishing pass; native/client/final artistic acceptance remains open"
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=100x78x75; explicit_cells=170912; occupied_nonair=81008",
+          "occupied_bounds=[-50,-10,-32,49,67,42]",
+          "two exact repeated row SHA256 8c7df4dd6ba17279bf3eae61ce122ed85aca48d930667978856a9ad32aacc5b8",
+          "negative disconnected rejected",
+          "Actually accessible upper score school, carved rail, separate desks and music library; backstage prop room and roof dormers, exact exterior/cut viewed."
         ],
         "claims": [
           "synthetic author geometry only",
-          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+          "preserved three chest identities; not native acceptance"
         ]
       }
     },
@@ -2140,6 +2142,60 @@
           "two exact repeated row SHA256 eccfac3885cb5f13c2cca992c3640760a1e546632eb0ecfd5763ab497fbe3506",
           "negative disconnected rejected; water breach rejected",
           "Tiered celadon rice shrine village with contained irrigated paddy rows and elevated sealed trough, dry graded stairs, carved curved tea-house roof and torii, granary/threshing shelter, high pagoda-style shrine and secret seed cellar. Actual exterior/cut viewed."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "gossamer_spire_silk_guild",
+      "sourcePath": "recovery-r16/art/flagship_gossamer_spire_silk_guild.py",
+      "gitBlobSha1": "0f14a9120ae80d898c8f63695b7e01b6eceeb2b0",
+      "featureRootId": "fantasy_gossamer_spire_silk_guild",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/gossamer_spire_silk_guild.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=152",
+          "route_goals=14/14 walkable and reachable",
+          "dimensions=90x80x81; explicit_cells=67486; occupied_nonair=54901",
+          "occupied_bounds=[-44,-8,-38,45,71,42]",
+          "two exact repeated row SHA256 a3dd2878b0f8140e35f999b94f821efcb0bb9e5c6bb8fc91f243c0b73a9e4d43",
+          "negative disconnected rejected",
+          "Monumental static giant loom with twin fluted unequal towers, sculpted plum/rose/gold woven tapestry and sweeping forward pennants, dye/spindle workshops, accessible raised pattern hall and 26-block high spiral gallery, hidden pattern archive. Actual exterior and cut viewed."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "winters_crown_ice_palace",
+      "sourcePath": "recovery-r16/art/flagship_winters_crown_ice_palace.py",
+      "gitBlobSha1": "649af3bf556d64beb98d7a468cb028b4f1e1b98e",
+      "featureRootId": "fantasy_winters_crown_ice_palace",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/winters_crown_ice_palace.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=214",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=117x87x105; explicit_cells=214139; occupied_nonair=183459",
+          "occupied_bounds=[-59,-8,-62,57,78,42]",
+          "two exact repeated row SHA256 db6951c1cd3d1624f8775b8213dd8e00173fa4383ee66e9ed4165c69eaaee841",
+          "negative disconnected rejected",
+          "Giant glacial royal palace with interlinked faceted crystal crown and irregular ice ridges, deep silver lancets, unequal gate towers, guard chamber/crystal archive, accessible raised throne hall and high crown balcony, secret ice vault. Actual exterior/cut viewed."
         ],
         "claims": [
           "synthetic author geometry only",
