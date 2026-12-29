@@ -67,10 +67,16 @@ def crown_of_asteria():
     v=Voxels(radius=82,low=-13,high=90)
     # Three broad interlocking foundations, lower civic square and two
     # higher garden neighbourhoods; the formal site has an axial hierarchy.
-    v.octagon(0,0,-4,0,57,DARK)
-    v.octagon(0,0,0,0,55,CUT)
-    v.box(-53,-3,-43,53,0,43,STONE)
-    v.box(-51,0,-41,51,0,41,CUT)
+    # Each palace district has its own terraced foundation. Streets
+    # are paved, but no universal rectangular foundation surrounds the city.
+    for cx,cz,r in ((0,-7,31),(-36,-7,20),(36,-7,20),(-30,25,24),(30,25,23),(0,26,18),(0,-36,23),(-23,-28,18),(23,-28,18)):
+        for y in range(-4,1):
+            v.octagon(cx,cz,y,y,r+(2 if y<-2 else 0),DARK if y<0 else CUT)
+    for cx,cz,r in ((-48,-32,7),(48,-32,7),(-48,33,7),(48,33,7),(-41,-24,8),(33,-35,7),(-39,38,10),(41,39,9)):
+        for y in range(-4,1):
+            v.disk(cx,cz,y,y,max(2,r-(y+4)//2),STONE if y<-1 else MOSS)
+    v.box(-52,-3,-18,52,-1,36,STONE)
+    v.box(-27,-3,-40,27,0,-20,STONE)
     mosaic(v,0,-1,0,15,IVORY,TEAL)
     # Great southern approach with carved colonnade, deep arches and ponds.
     v.box(-8,-2,-56,8,0,-39,STONE)
@@ -355,8 +361,98 @@ def crown_of_asteria():
     for x in (-13,13):
         v.box(x,5,-22,x,5,-20,CUT)
         v.box(x,8,-22,x,8,-20,CUT)
+    # Distinct regal crown: asymmetrical slender towers with open upper arches.
+    # Three dimensional buttresses flare high above the two lower stair towers.
+    for cx,cz,base,h in ((-15,-19,25,53),(15,-19,25,49),(-17,5,23,44),(17,5,23,47)):
+        v.box(cx-2,base-3,cz-2,cx+2,base,cz+2,CUT)
+        for y in range(base+1,h-8):
+            v.box(cx-2,y,cz-2,cx+2,y,cz+2,COLUMN if y%5 else CUT)
+            if y%7 in (2,3,4):
+                v.set(cx,y,cz-2,PURPLE);v.set(cx+2,y,cz,GLASS)
+            if y%7==5:v.box(cx-3,y,cz-3,cx+3,y,cz+3,IVORY)
+        for y in range(h-8,h):
+            r=max(1,3-(y-(h-8))//3)
+            v.octagon(cx,cz,y,y,r,SLATE,max(1,r-2))
+        v.column(cx,cz,h-8,h,CUT);finial(v,cx,cz,h,GOLD)
+        for i in range(7):
+            x=round(cx*(1-i/12));z=round(cz+( -7-cz)*i/10);y=base+i
+            v.box(x-1,y-1,z-1,x+1,y+1,z+1,IVORY)
+    # South-west garden reception, not a copy of the palace wing: a low
+    # pavilion with irregular courtyard, open roof trellis and fountain.
+    v.box(-44,-3,-36,-29,0,-23,STONE)
+    v.box(-43,0,-35,-30,0,-24,CUT)
+    for x,z in ((-42,-34),(-31,-34),(-42,-25),(-31,-25)):
+        pillar(v,x,z,1,7,COLUMN,GOLD)
+    for z in (-34,-25):arch(v,-36,1,z,5,6,1,IVORY,COPPER)
+    for x in range(-43,-29,2):
+        v.box(x,8,-35,x,8,-24,LOG)
+        for z in (-34,-30,-26):
+            v.set(x,9,z,LEAF);v.set(x,8,z+1,LEAF2)
+    v.box(-38,0,-31,-34,0,-27,PRISM)
+    v.box(-38,1,-31,-34,1,-27,CUT);v.box(-37,1,-30,-35,1,-28,WATER)
+    v.box(-40,1,-33,-39,1,-31,WOOD);v.set(-40,2,-32,LIGHT)
+    # Eastern embassy courtyard receives an attached conservatory and
+    # continuous street entrance, in contrast to the western reception.
+    v.box(30,-3,-36,43,0,-25,STONE)
+    v.box(31,0,-35,42,0,-26,CUT)
+    for x in (32,41):
+        for z in (-34,-27):pillar(v,x,z,1,8,COLUMN,COPPER)
+    for x in range(30,44):
+        y=9+round(5*(1-((x-36.5)/7)**2))
+        v.box(x,y-1,-35,x,y,-26,GLASS)
+        if x%3==0:v.box(x,y+1,-35,x,y+1,-26,LOG)
+    v.box(33,1,-33,34,1,-29,GARDEN);v.box(39,1,-33,40,1,-29,GARDEN)
+    for z in (-32,-30):v.set(33,2,z,LEAF2);v.set(40,2,z,FLOWER)
+    v.box(36,1,-33,38,1,-32,WOOD);v.set(37,2,-33,LIGHT)
+    # Distinct public paths into both new courts, with smaller natural
+    # escarpments around the original corner towers.
+    v.box(-36,0,-24,-20,0,-22,CUT);v.box(-37,0,-27,-35,0,-24,CUT)
+    v.box(20,0,-24,37,0,-22,CUT);v.box(35,0,-27,37,0,-24,CUT)
+    for cx,cz,h in ((-46,-23,3),(46,-21,4),(-50,25,4),(48,27,5),(-23,46,3),(33,46,4)):
+        for y in range(-3,h+1):
+            r=max(2,7-(y+3)//2)
+            v.disk(cx,cz,y,y,r,STONE if y<0 else MOSS)
+        v.column(cx,cz,h+1,h+5,LOG)
+        v.disk(cx,cz,h+4,h+5,2,LEAF);v.set(cx,h+6,cz,LEAF2)
+    # Functional throne nave seating and side alcove lamps, preserving the axis.
+    for side in (-1,1):
+        for z in (-13,-9,-5,-1):
+            v.box(side*6-1,1,z,side*6+1,1,z+1,WOOD)
+            v.set(side*6,2,z+1,CUT)
+    ex,ez=supported_spiral(v,20,-11,1,24,3)
+    v.box(ex,25,ez,ex,27,ez,AIR)
     for name,x,y,z in [('Main road',0,1,-55),('Imperial forecourt',0,1,-26),('West treasury',-37,1,-4),('East embassy',37,1,-4),('Throne hall',0,1,-10),('Throne dais',0,3,2),('West garden ramp',-20,1,7),('East garden ramp',20,1,7),('West garden hall',-30,9,29),('East garden hall',32,9,25),('North bridge',0,9,31),('Regent tower stair',17,2,-14),('Regent landing',ex,25,ez),('Regent chamber',0,25,-18),('Founder descent',0,1,33),('Founder chamber',0,-7,16)]:
         v.goal(name,x,y,z)
+    v.box(-42,8,-35,-31,8,-34,LOG);v.box(-42,8,-25,-31,8,-24,LOG)
+    for side in (-1,1):
+        cx=side*37
+        v.box(min(cx,side*20),0,-5,max(cx,side*20),0,-3,CUT)
+        v.box(min(cx,side*20),1,-5,max(cx,side*20),3,-3,AIR)
+    # Secondary royal roof crowns are structurally different and have
+    # contrasting patinated copper/slate skins instead of identical teal domes.
+    for x,z,h in ((-48,-32,23),(48,-32,25),(-48,33,20),(48,33,23)):
+        for y in range(h+1,h+6):
+            r=max(1,6-(y-h))
+            v.octagon(x,z,y,y,r,SLATE if x<0 else COPPER,max(1,r-2))
+        for dx,dz in ((5,0),(-5,0),(0,5),(0,-5)):
+            pillar(v,x+dx,z+dz,1,h,COLUMN,TEAL)
+            for y in (6,13):
+                if y+3<h:
+                    v.box(x+dx-1,y,z+dz-1,x+dx+1,y+2,z+dz+1,SLATE)
+                    v.set(x+dx,y+1,z+dz,GLASS)
+                    v.box(x+dx-1,y+3,z+dz-1,x+dx+1,y+3,z+dz+1,IVORY)
+        for dx,dz in ((4,4),(-4,-4)):
+            v.box(x+dx-1,2,z+dz-1,x+dx+1,5,z+dz+1,CUT)
+    # Deep roof joints form a crown of clasped metal ribs, with stained
+    # glass louvres between, not the original repeated turquoise stripes.
+    for y in range(40,54):
+        r=max(3,14-round((y-40)*0.8))
+        v.octagon(0,-7,y,y,r,'blue_terracotta',max(2,r-2))
+        if y%3==0:v.octagon(0,-7,y,y,r+1,CUT,r)
+        for dx,dz in ((r,0),(-r,0),(0,r),(0,-r)):
+            v.box(dx-1,y,-7+dz-1,dx+1,y,-7+dz+1,COPPER if y%3 else GOLD)
+    v.goal('West garden reception',-36,1,-26)
+    v.goal('Embassy conservatory',36,1,-28)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
