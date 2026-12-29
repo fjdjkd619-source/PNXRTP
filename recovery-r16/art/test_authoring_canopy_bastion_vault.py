@@ -11,7 +11,7 @@ from preview import route_audit,render
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'nacre_canopy_conservatory':([81,36,69],51608,41930,10,'41ef42f1006cf60a7e47761bf0807bb135851c97'),
+    'nacre_canopy_conservatory':([81,36,69],51661,42121,12,'c8515094a38ae9dca1fc0e175b62e36ace664503'),
     'rookscar_bastion':([87,75,61],98997,68976,9,'18f7ad08238e4308e3ae55688a50fe555e9c07a2'),
     'kintsugi_ledger_vault':([61,64,64],116087,66104,10,'c2246f491705891ec80377faf07a362876d86392'),
 }
