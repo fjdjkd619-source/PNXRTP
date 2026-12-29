@@ -874,3 +874,6 @@ CI52436662698 success incl actual loaded-input identity; clean artifact181106253
 
 ### Native controlled reproduction distinguishes physics from storage corruption
 On exact Study11 PASS generated copy the retained native normal update mechanism produced 12 paired gravel falls, 20/20 strict mismatch rows identical to prior red. Before native retention normal queue discarded updates and changed0; two intermediate extra gravel blocks found via raw section dump. Real native settled cold restart45s/replay32.162s, both strict FAIL20 explained, identical five raw terrain hashes and WAL, no repeat. Full private evidence archived. Actual clean Core fresh-world guard CI success and native creation1/refusal7 with bytes preserved. Production stable policy, physics lifecycle and target host/player gates open.
+
+### Fresh Core creation guard integrated + Worldheart conservative site guard
+Clean Core ca4435d6… latest diagnostic real fresh172s 5/5 strict6567, cold45s same five raw terrain hashes/6567 both clips, WAL unchanged. Worldheart separate dry guard actual flat original166985+16 support, dry gap+6320, actual wet/void/slope and both native coastal q0 refuse before any write, preserves8 typed actors. Does not yet prove positive natural placement or production frequency. Controlled active-generation crash test pending.

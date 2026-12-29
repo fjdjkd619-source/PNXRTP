@@ -1,0 +1,15 @@
+{
+  "scope": "separate bounded dry foundation/overlap guard, no production activation",
+  "base": "459d7335649bb0b2f805568a8f3558bfa6f9f7a0a84027931fcedb57b419c79e",
+  "candidate": "091d5d2311a7080473d59eda89623ddf6531d5ff43e963a93fe3a205f3ac22d1",
+  "files": 1591,
+  "authored_cells": 166985,
+  "base_columns": 9029,
+  "foot_rectangles": 212,
+  "upper_read_cells": 71834,
+  "lower_read_cells": 95151,
+  "upper_cuboids": 4471,
+  "lower_cuboids": 373,
+  "max_added_support": 72232,
+  "script_sha256": "cac23a5067ba35ae077fa7835a6dfb8728858e47ce2c2dfa4a7b6813e540b073"
+}

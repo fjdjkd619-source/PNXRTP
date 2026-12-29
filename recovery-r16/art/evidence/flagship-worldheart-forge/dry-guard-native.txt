@@ -1,0 +1,7 @@
+WORLDHEART_DRY_PASS mode=flat original=166985 support=16 reads=352168 total=167001 actors=8
+WORLDHEART_DRY_PASS mode=dry-gap original=166985 support=6320 reads=382434 total=173305 actors=8
+WORLDHEART_DRY_REFUSAL mode=wet reads=1 writes=0 baseChunks=0
+WORLDHEART_DRY_REFUSAL mode=void reads=10 writes=0 baseChunks=0
+WORLDHEART_DRY_REFUSAL mode=slope reads=49050 writes=0 baseChunks=0
+WORLDHEART_DRY_REFUSAL mode=natural-deep reads=1 writes=0 baseChunks=1
+WORLDHEART_DRY_REFUSAL mode=natural-wet-rise reads=6470 writes=0 baseChunks=36
