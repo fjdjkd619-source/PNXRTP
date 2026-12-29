@@ -37,6 +37,29 @@ def subterranean_house(v,cx,cz,floor,role):
         v.box(cx-4,floor+1,cz-2,cx-2,floor+2,cz+2,SLATE)
         v.set(cx-3,floor+3,cz,AMETHYST)
         v.box(cx+3,floor+1,cz-2,cx+4,floor+1,cz+2,BOOK)
+    # Each role also has a different structural facade and furniture,
+    # not merely alternative materials on one box.
+    if role==0:
+        for xx in (cx-4,cx+4):
+            pillar(v,xx,cz+5,floor+1,floor+7,COLUMN,IVORY)
+            v.box(xx-1,floor+3,cz+6,xx+1,floor+5,cz+6,PURPLE)
+        arch(v,cx,floor+1,cz+6,3,5,1,IVORY,COPPER)
+        for z in (cz-2,cz+1):
+            v.box(cx+2,floor+1,z,cx+4,floor+1,z,WOOD);v.set(cx+3,floor+2,z,LANTERN)
+    elif role==1:
+        v.box(cx-4,floor+1,cz+5,cx+4,floor+4,cz+5,AIR)
+        for xx in (cx-4,cx+4):pillar(v,xx,cz+5,floor+1,floor+6,LOG,COPPER)
+        v.box(cx-5,floor+5,cz+5,cx+5,floor+6,cz+7,COPPER)
+        for xx in (cx-3,cx+3):
+            v.box(xx-1,floor+1,cz+4,xx+1,floor+1,cz+5,WOOD)
+            v.set(xx,floor+2,cz+4,GOLD)
+    else:
+        for x in (cx-5,cx+5):
+            v.box(x-1,floor+1,cz+4,x+1,floor+5,cz+6,SLATE)
+            v.box(x,floor+2,cz+6,x,floor+4,cz+6,AMBER)
+            v.box(x-2,floor+6,cz+4,x+2,floor+6,cz+7,COPPER)
+        v.column(cx+4,cz-2,floor+3,floor+7,BLACK)
+        v.box(cx+3,floor+7,cz-3,cx+5,floor+7,cz-1,STONE)
     v.box(cx-2,floor+7,cz-6,cx+2,floor+7,cz+6,COPPER)
 
 def gloamvault_undercity():
@@ -195,8 +218,76 @@ def gloamvault_undercity():
         y=-24+round(2*(1-(x/5)**2))
         v.box(x,y-1,32,x,y,34,AMETHYST)
         v.box(x,y+1,33,x,y+1,34,SLATE)
+    # Real elevated municipal terrace within the upper cavern. Separate
+    # supported stair, lantern rail, benches, and open market pavilion.
+    v.box(-11,1,19,11,1,31,CUT)
+    for x in (-10,10):
+        for z in (20,29):
+            v.box(x-1,-3,z-1,x+1,0,z+1,STONE)
+            pillar(v,x,z,2,4,COLUMN,IVORY)
+    for z in (20,29):
+        for x in range(-10,11,3):v.set(x,2,z,COPPER)
+    v.box(-8,2,25,-5,2,27,WOOD);v.set(-7,3,26,LANTERN)
+    v.box(5,2,25,8,2,27,WOOD);v.set(6,3,26,BOOK)
+    for z in range(14,20):
+        y=-4+(z-14)
+        v.box(-2,-4,z,2,y,z,STONE);v.box(-2,y+1,z,2,y+3,z,AIR)
+    v.box(-2,1,19,2,1,22,CUT);v.box(-2,2,19,2,4,22,AIR)
+    # Lower workshop hall has individual deep ore-carved bays and
+    # suspended copper reliefs on the ceiling, not the same house modules.
+    for cx in (-18,18):
+        for z in (2,18):
+            v.box(cx-4,-15,z-2,cx+4,-13,z+2,SLATE)
+            v.box(cx-3,-15,z-1,cx+3,-14,z+1,AIR)
+            for x in (cx-3,cx+3):pillar(v,x,z,-15,-9,COLUMN,COPPER)
+            arch(v,cx,-15,z+3,3,5,1,IVORY,AMBER)
+            v.box(cx-2,-15,z-1,cx+2,-15,z-1,WOOD)
+            v.set(cx,-14,z-1,AMETHYST)
+    # Independent central trade-room annex with side entrances, high
+    # shelves around a lower reading gallery and split roof ribs.
+    v.box(-7,-16,3,7,-16,12,CUT)
+    for x in (-6,6):
+        for z in (4,11):pillar(v,x,z,-15,-9,COLUMN,SLATE)
+    for z in (4,11):arch(v,0,-15,z,5,5,1,IVORY,COPPER)
+    for x in (-5,5):
+        v.box(x,-15,6,x,-12,9,BOOK)
+        v.box(x-1,-11,6,x+1,-11,9,CUT)
+    v.box(-2,-16,3,2,-16,7,CUT);v.box(-2,-15,3,2,-13,7,AIR)
+    # Real sculptural entrance-side stone terraces; improve the visible
+    # skyline without breaking the rock enclosure of the lower wards.
+    for side in (-1,1):
+        cx=side*19
+        v.box(cx-3,-2,-23,cx+3,0,-11,STONE)
+        for x in (cx-2,cx+2):pillar(v,x,-21,1,13,SLATE,COPPER)
+        v.box(cx-3,14,-23,cx+3,14,-19,CUT)
+        for y in range(15,22):
+            r=max(1,3-(y-15)//3)
+            v.octagon(cx,-21,y,y,r,SLATE)
+        finial(v,cx,-21,22,AMETHYST)
+        for z in (-19,-15):
+            v.box(cx-3,2,z,cx+3,5,z,BLACK)
+            v.box(cx-2,3,z,cx+2,4,z,AMBER)
+    # Keep the third shrine's two actors and surrounding darkness exactly
+    # as authored, adding only non-luminous carved material relief away
+    # from their walkable approach lanes.
+    for cx in (-20,20):
+        for z in (16,32):
+            v.box(cx-1,-29,z-1,cx+1,-25,z+1,SLATE)
+            v.box(cx-2,-24,z-2,cx+2,-24,z+2,IVORY)
+            v.set(cx,-23,z,AMETHYST)
     for label,x,y,z in [('Mountain mouth road',0,1,-26),('Lower civic avenue',0,-3,-10),('West market',-22,-3,6),('Eastern inn',22,-3,13),('West descent',-35,-3,-4),('East descent',35,-3,-4),('Lower workshop',-23,-15,12),('Lower archive',22,-15,11),('West shrine descent',-21,-15,5),('East shrine descent',21,-15,5),('Buried crown chamber',1,-29,24)]:
         v.goal(label,x,y,z)
+    for x in (-21,21):
+        for z in range(5,20):
+            y=-16-round(14*(z-5)/14)
+            v.box(x-1,-30,z,x+1,y,z,STONE)
+            v.box(x-1,y+1,z,x+1,y+3,z,AIR)
+        v.box(x-1,-30,19,x+1,-30,21,CUT)
+        v.box(x-1,-29,19,x+1,-27,21,AIR)
+    v.box(-2,1,19,2,1,25,CUT);v.box(-2,2,19,2,4,25,AIR)
+    for x in (-19,19):v.box(x-3,0,-19,x+3,2,-19,STONE)
+    v.goal('Upper civic terrace',0,2,23)
+    v.goal('Lower covered exchange',0,-15,7)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     for (x,y,z),mob in SPAWNERS.items():
