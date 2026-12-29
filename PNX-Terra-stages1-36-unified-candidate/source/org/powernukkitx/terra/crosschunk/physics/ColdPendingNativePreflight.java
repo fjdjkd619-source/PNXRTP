@@ -135,17 +135,31 @@ public final class ColdPendingNativePreflight {
 
     private static void verifySettlementSnapshot(Level level,Proof initial,Map<ChunkPos,Chunk> physical,
             InitialPhysicsGroupReceipt receipt,Map<ChunkPos,String> finalTerrain,boolean durableFinal,boolean released)throws IOException{
+        verifySettlementSnapshot(level,initial,physical,receipt,finalTerrain,durableFinal,released,null,null);
+    }
+    static void verifyWarmSettlementSnapshot(Level level,Proof initial,Map<ChunkPos,Chunk> physical,
+            InitialPhysicsGroupReceipt receipt,Map<ChunkPos,String> finalTerrain,boolean durableFinal,boolean released,
+            Object token,Level.WarmGenerationEffects beforeFirst)throws IOException{
+        require(initial.receipt().hasWalProjections()&&token!=null,"warm v3 receipt/token required");
+        verifySettlementSnapshot(level,initial,physical,receipt,finalTerrain,durableFinal,released,token,beforeFirst);
+    }
+    private static void verifySettlementSnapshot(Level level,Proof initial,Map<ChunkPos,Chunk> physical,
+            InitialPhysicsGroupReceipt receipt,Map<ChunkPos,String> finalTerrain,boolean durableFinal,boolean released,
+            Object warmToken,Level.WarmGenerationEffects beforeFirst)throws IOException{
         var provider=(LevelDBProvider)level.getProvider();
         var storage=provider.getStorage();DB db=storage.getDb();
-        require(!level.hasQueuedNormalUpdatesForColdOwners(physical.values()),"cold settlement normal queue not empty");
+        if(beforeFirst!=null)beforeFirst.verifyQueuedBeforeFirstEffect();
+        else require(!level.hasQueuedNormalUpdatesForColdOwners(physical.values()),"settlement normal queue not empty");
         try(var snapshot=db.getSnapshot()){
             var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
             verifyRawLimbo(db,opt,physical.keySet());
             for(var p:initial.receipt().owners()){
                 Chunk c=physical.get(p);
-                require(level.isScopedColdGenerationOwner(c)&&!c.isInitiated()&&!c.isAvailable()
+                require((warmToken==null?level.isScopedColdGenerationOwner(c)&&!c.isInitiated():
+                        c.isInitiated()&&c.matchesWarmGenerationCheckpoint(warmToken,released?null:initial.hold()))
+                        &&!c.isAvailable()&&level.getPhysicalChunkIfLoaded(p.x(),p.z())==c
                         &&c.getEntities().isEmpty()&&c.getBlockEntities().isEmpty()
-                        &&!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"cold settlement owner/actor scope changed "+p);
+                        &&!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"settlement owner/actor scope changed "+p);
                 var extra=compound(required(db,opt,LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z()),MAX_METADATA,"settlement extra data"),false);
                 require(LevelDBMigrationVersionStore.isRuntimeCurrent(extra)&&!extra.contains("pendingNormalTickBlocks")
                         &&!c.getExtraData().contains("pendingNormalTickBlocks"),"cold settlement metadata changed "+p);
@@ -166,12 +180,15 @@ public final class ColdPendingNativePreflight {
                 for(var unsupported:UNSUPPORTED)if(!hasFrozenQueue(initial.frozenTicks(),unsupported))
                     require(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"cold settlement raw unsupported "+unsupported+" "+p);
                 if(!initial.frozenTicks().isEmpty())NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,initial.frozenTicks().get(p));
+                if(warmToken!=null&&!released)require(NativeFrozenTickCheckpoint.captureWarm(level,c).equals(initial.frozenTicks().get(p)),"warm settlement full tick identity changed "+p);
                 String raw=terrainDigest(p,c,db,opt,true),live=terrainDigest(p,c,db,opt,false);
                 require(raw.equals(durableFinal?finalTerrain.get(p):initial.terrainSha256().get(p)),"cold settlement raw terrain mismatch "+p);
                 require(live.equals(finalTerrain.get(p)),"cold settlement independent final terrain mismatch "+p);
             }
         }
-        require(!level.hasQueuedNormalUpdatesForColdOwners(physical.values()),"cold settlement normal queue changed during snapshot");
+        if(beforeFirst!=null)beforeFirst.verifyQueuedBeforeFirstEffect();
+        else require(!level.hasQueuedNormalUpdatesForColdOwners(physical.values()),"settlement normal queue changed during snapshot");
+
     }
 
     /** Pin exactly the physical group before the checked raw snapshot. A failed

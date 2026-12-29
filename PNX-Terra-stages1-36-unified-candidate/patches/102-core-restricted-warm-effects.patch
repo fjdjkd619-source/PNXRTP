@@ -1,0 +1,284 @@
+diff --git a/src/main/java/org/powernukkitx/level/Level.java b/src/main/java/org/powernukkitx/level/Level.java
+index a8abb299..df4e6223 100644
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -2321,6 +2321,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+                         if(permission!=null&&permission.batch().coldReservation()!=null)
+                             keepTicking=permission.batch().coldReservation().inPrivateRuntime(()->!entity.closed&&entity.onUpdate(currentTick));
+                         else keepTicking = !entity.closed && entity.onUpdate(currentTick);
++                        if(permission!=null&&permission.batch().warmEffects()!=null)permission.batch().warmEffects().requireExactActive();
+                         if(permission!=null&&!keepTicking&&!entity.closed)
+                             permission.batch().fail(new IllegalStateException("Owned gravel stopped ticking while still alive"));
+                     } catch (Exception | StackOverflowError e) {
+@@ -3294,9 +3295,13 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+                     int z=Math.addExact(pos.getFloorZ(),face.getZOffset());
+                     if(!isYInRange(y))continue;
+                     requireOwnedSubject(scoped,x,z);
+-                    descendants.add(new QueuedUpdate(getBlock(x,y,z,0,false),face,scoped,true,actorDerived));
+-                    if(getBlockState(x,y,z,1,false)!=BlockAir.STATE)
++                    Block direct=getBlock(x,y,z,0,false);
++                    if(scoped.warmEffects()!=null)requirePrivateColdNormalMaterial(direct,0);
++                    descendants.add(new QueuedUpdate(direct,face,scoped,true,actorDerived));
++                    if(getBlockState(x,y,z,1,false)!=BlockAir.STATE){
++                        if(scoped.warmEffects()!=null)throw new IllegalStateException("Unsupported private warm normal layer");
+                         descendants.add(new QueuedUpdate(getBlock(x,y,z,1,false),face,scoped,true,actorDerived));
++                    }
+                 }
+                 if(!descendants.isEmpty()){
+                     if(actorDerived)scoped.reserveActorCausal(descendants.size());else scoped.reserveCausal(descendants.size());
+@@ -3329,6 +3334,10 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+     @ApiStatus.Internal
+     public OwnedNormalUpdateBatch enqueueOwnedNormalUpdates(List<OwnedNormalUpdateBatch.Root> orderedRoots,
+             Map<Long,IChunk> retainedExactChunks, OwnedNormalUpdateBatch.BeforeFirstEffect beforeFirstEffect) {
++        return enqueueOwnedNormalUpdates(orderedRoots,retainedExactChunks,beforeFirstEffect,null);
++    }
++    private OwnedNormalUpdateBatch enqueueOwnedNormalUpdates(List<OwnedNormalUpdateBatch.Root> orderedRoots,
++            Map<Long,IChunk> retainedExactChunks, OwnedNormalUpdateBatch.BeforeFirstEffect beforeFirstEffect,WarmGenerationEffects warm) {
+         orderedRoots=List.copyOf(orderedRoots);
+         Map<Long,IChunk> owned=Map.copyOf(retainedExactChunks);
+         var cold=coldGenerationReservation==null?null:coldGenerationAccess.get();
+@@ -3336,6 +3345,10 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+             cold.requireExactActive();
+             if(!owned.equals(cold.owners)||cold.coldBatch!=null)throw new IllegalStateException("Cold owned normal batch must be the one exact reservation batch");
+         }
++        if(warm!=null){
++            warm.requireExactActive();
++            if(cold!=null||warm.batch!=null||!owned.equals(warm.owners))throw new IllegalStateException("Warm native batch owner mismatch");
++        }
+         if (orderedRoots.isEmpty() || orderedRoots.size()>4096 || owned.isEmpty() || owned.size()>64)
+             throw new IllegalArgumentException("Owned normal update budget");
+         // Prepare the full bounded list before publishing even one update.
+@@ -3349,19 +3362,20 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+                 if (!isYInRange(y)) continue;
+                 requireOwnedNormalChunk(owned,x,z);
+                 Block direct=getBlock(x,y,z,0,false);
+-                if(cold!=null)requirePrivateColdNormalMaterial(direct,0);
++                if(cold!=null||warm!=null)requirePrivateColdNormalMaterial(direct,0);
+                 subjects.add(new QueuedUpdate(direct,face));
+                 if (getBlockState(x,y,z,1,false)!=BlockAir.STATE){
+-                    if(cold!=null)throw new IllegalStateException("Unsupported private cold normal layer");
++                    if(cold!=null||warm!=null)throw new IllegalStateException("Unsupported private native normal layer");
+                     subjects.add(new QueuedUpdate(getBlock(x,y,z,1,false),face));
+                 }
+             }
+         }
+         if(subjects.isEmpty())throw new IllegalArgumentException("No valid direct normal update subjects");
+-        var batch=new OwnedNormalUpdateBatch(owned,subjects.size(),beforeFirstEffect,cold);
++        var batch=new OwnedNormalUpdateBatch(owned,subjects.size(),beforeFirstEffect,cold,warm);
+         synchronized (normalUpdateQueue) {
+             if (isClosing()) throw new RejectedExecutionException("Level is closing");
+             if(cold!=null)cold.coldBatch=batch;
++            if(warm!=null)warm.batch=batch;
+             for (var subject:subjects)
+                 normalUpdateQueue.add(new QueuedUpdate(subject.block,subject.neighbor,batch));
+         }
+@@ -3384,6 +3398,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+     }
+
+     private void requireOwnedSubject(OwnedNormalUpdateBatch owner,int x,int z){
++        if(owner.warmEffects()!=null)owner.warmEffects().requireExactActive();
+         long hash=chunkHash(x>>4,z>>4);
+         IChunk expected=owner.expectedChunk(hash);
+         if(expected==null||getChunkIfLoaded(x>>4,z>>4)!=expected||!expected.isLoaded()||(!expected.isInitiated()&&!isScopedColdGenerationOwner(expected))
+@@ -3405,6 +3420,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+     private void processOwnedNormalUpdateScoped(QueuedUpdate queued) {
+         var owner=queued.owner;
+         try {
++            if(owner.warmEffects()!=null)owner.warmEffects().requireExactActive();
+             var subject=queued.ownedSubject;
+             int x=subject.x(),y=subject.y(),z=subject.z();
+             long hash=chunkHash(x>>4,z>>4);
+@@ -3416,12 +3432,14 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+             if(getChunkIfLoaded(x>>4,z>>4)!=expected||!expected.isLoaded()||(!expected.isInitiated()&&!isScopedColdGenerationOwner(expected))
+                     ||expected.getGenerationState()!=ChunkGenerationState.COMPLETE||!isChunkInUse(hash))
+                 throw new IllegalStateException("Owned normal update lost exact retained chunk during callback");
++            if(owner.warmEffects()!=null)owner.warmEffects().requireExactActive();
+             if(ownedNormalEffect.get()!=null)throw new IllegalStateException("Nested owned normal effect");
+             ownedNormalEffect.set(owner);
+             if(queued.actorCausal)ownedActorNormalEffect.set(Boolean.TRUE);
+             try {
+                 Block block=getBlock(x,y,z,subject.layer(),false);
+-                if(owner.coldReservation()!=null)requirePrivateColdNormalMaterial(block,subject.layer());
++                if(owner.restrictedNativeEffects())requirePrivateColdNormalMaterial(block,subject.layer());
++                if(owner.warmEffects()!=null&&getBlockState(x,y,z,1,false)!=BlockAir.STATE)throw new IllegalStateException("Warm native secondary layer changed");
+                 boolean cancelled=false;
+                 if(!BlockUpdateEvent.getHandlers().isEmpty()){
+                     BlockUpdateEvent event=new BlockUpdateEvent(block);
+@@ -3433,6 +3451,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+                     if(subject.neighbor()!=null)block.onNeighborChange(subject.neighbor().getOpposite());
+                 }
+             } finally { ownedNormalEffect.remove();ownedActorNormalEffect.remove(); }
++            if(owner.warmEffects()!=null)owner.warmEffects().requireExactActive();
+             if(queued.actorCausal)owner.actorCausalProcessed();else if(queued.causal)owner.causalProcessed();else owner.processed();
+         }catch(Throwable failure){
+             owner.fail(failure);
+@@ -3441,6 +3460,123 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+         }
+     }
+
++    // Narrow warm native effects after independently committed PENDING.
++    // The existing warm pins remain held until a checked ACK and native release.
++    private volatile WarmGenerationEffects warmGenerationEffects;
++    private final ThreadLocal<WarmGenerationEffects> warmSettlementAccess=new ThreadLocal<>();
++
++    @ApiStatus.Internal
++    public synchronized WarmGenerationEffects reserveWarmGenerationEffects(Object token,GenerationPublicationHold hold,
++            Collection<? extends Chunk> participants){
++        if(warmGenerationEffects!=null||coldGenerationReservation!=null||isClosing()||!getServer().isPrimaryThread()||getServer().isLevelThreadMode())
++            throw new IllegalStateException("Warm effects require exclusive primary Level");
++        var group=List.copyOf(participants);var map=new HashMap<Long,IChunk>();
++        if(group.size()!=hold.owners().size())throw new IllegalArgumentException("Incomplete warm effects owners");
++        for(var c:group)if(!hold.contains(c.getX(),c.getZ())||getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c
++                ||!c.matchesWarmGenerationCheckpoint(token,hold)||!isChunkInUse(c.getIndex())||map.putIfAbsent(c.getIndex(),c)!=null)
++            throw new IllegalStateException("Invalid exact warm effects owner");
++        var scope=new WarmGenerationEffects(this,token,hold,Map.copyOf(map),Thread.currentThread());
++        warmGenerationEffects=scope;
++        try{scope.requireExactActive();return scope;}catch(RuntimeException|Error failure){warmGenerationEffects=null;throw failure;}
++    }
++    @ApiStatus.Internal
++    public boolean isWarmSettlementScope(Chunk c){
++        var scope=warmSettlementAccess.get();
++        return scope!=null&&scope==warmGenerationEffects&&scope.settling&&scope.ownerThread==Thread.currentThread()
++                &&scope.owners.get(c.getIndex())==c;
++    }
++
++    /** Dry native normal/vertical-gravel scope only, separate from ordinary
++     * warm gameplay effects. Receipt/storage/WAL verification is external. */
++    public static final class WarmGenerationEffects {
++        private final Level level;
++        private final Object token;
++        private final GenerationPublicationHold hold;
++        private final Map<Long,IChunk> owners;
++        private final Thread ownerThread;
++        private OwnedNormalUpdateBatch batch;
++        private boolean settling,released,closed;
++        private WarmGenerationEffects(Level level,Object token,GenerationPublicationHold hold,Map<Long,IChunk> owners,Thread ownerThread){
++            this.level=level;this.token=token;this.hold=hold;this.owners=owners;this.ownerThread=ownerThread;
++        }
++        private void requireExactActive(){
++            if(closed||released||level.warmGenerationEffects!=this||level.isClosing()||Thread.currentThread()!=ownerThread
++                    ||!level.getServer().isPrimaryThread()||level.getServer().isLevelThreadMode()
++                    ||!level.getServer().getOnlinePlayers().isEmpty()||!level.getPlayers().isEmpty()
++                    ||!BlockUpdateEvent.getHandlers().isEmpty()||!BlockChangeEvent.getHandlers().isEmpty()
++                    ||!org.powernukkitx.event.entity.EntityBlockChangeEvent.getHandlers().isEmpty())
++                throw new IllegalStateException("Inactive or unsupported warm native effect scope");
++            for(var e:owners.entrySet()){
++                Chunk c=(Chunk)e.getValue();
++                if(c.getIndex()!=e.getKey()||level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c
++                        ||!level.isChunkInUse(c.getIndex())||!c.matchesWarmGenerationEffectOwner(token,hold))
++                    throw new IllegalStateException("Warm native effect lost exact owner");
++            }
++        }
++        public OwnedNormalUpdateBatch enqueue(List<OwnedNormalUpdateBatch.Root> roots,OwnedNormalUpdateBatch.BeforeFirstEffect before){
++            requireExactActive();
++            return level.enqueueOwnedNormalUpdates(roots,owners,before,this);
++        }
++        /** Independent snapshot may run inside the before-first-effect
++         * callback. Only this one exact direct batch is allowed in the queue;
++         * the first polled subject has not yet executed. */
++        public void verifyQueuedBeforeFirstEffect(){
++            requireExactActive();
++            if(batch==null||batch.hasStarted()||batch.hasFailed())throw new IllegalStateException("Warm direct batch already started");
++            int inspected=0,direct=0;
++            for(var update:level.normalUpdateQueue){
++                if(++inspected>24576)throw new IllegalStateException("Warm normal queue inspection budget exceeded");
++                int x=update.owner==null?update.block.getFloorX():update.ownedSubject.x();
++                int z=update.owner==null?update.block.getFloorZ():update.ownedSubject.z();
++                if(!owners.containsKey(chunkHash(x>>4,z>>4)))continue;
++                if(update.owner!=batch||update.causal||update.actorCausal)throw new IllegalStateException("Foreign warm normal queue subject");
++                direct++;
++            }
++            if(direct!=batch.total()-1)throw new IllegalStateException("Warm before-first queue does not match exact direct batch");
++        }
++        private void requireNativeSettlement(){
++            requireExactActive();
++            if(batch==null||batch.hasFailed()||!batch.hasStarted()
++                    ||!batch.drained().isDone()||batch.drained().isCompletedExceptionally()
++                    ||!batch.synchronousCascadesDrained().isDone()||batch.synchronousCascadesDrained().isCompletedExceptionally()
++                    ||batch.actorCascadesPending()!=0)
++                throw new IllegalStateException("Warm native effects have not drained");
++            for(var p:level.ownedVerticalGravel.values())if(p.batch()==batch||owners.get(p.chunk().getIndex())==p.chunk())
++                throw new IllegalStateException("Warm native actor effects are still active");
++            for(var c:owners.values())if(!((Chunk)c).matchesWarmGenerationCheckpoint(token,hold))
++                throw new IllegalStateException("Warm native owner still has actor/tile/tick work");
++            if(level.hasQueuedNormalUpdatesForColdOwners(owners.values()))throw new IllegalStateException("Warm normal queue not empty");
++        }
++        /** Both native writes and WAL callback are on the owner thread. The
++         * durable hold is only removed AFTER exact held-SETTLED readback and ACK.
++         * Transient generation publication is still closed on return. */
++        public void commitSettled(ColdGenerationReservation.SettlementCheckpoint beforeStorage,
++                ColdGenerationReservation.SettlementCheckpoint acknowledgeHeld,
++                ColdGenerationReservation.SettlementCheckpoint afterReadback)throws Exception{
++            requireNativeSettlement();
++            if(settling||level.warmSettlementAccess.get()!=null||!(level.getProvider() instanceof LevelDBProvider provider))
++                throw new IllegalStateException("Invalid warm settlement scope");
++            settling=true;
++            try{
++                beforeStorage.run();requireNativeSettlement();
++                provider.getStorage().writePrivateGenerationGroupDurable(List.copyOf(owners.values()));
++                acknowledgeHeld.run();requireNativeSettlement();
++                level.warmSettlementAccess.set(this);
++                try{provider.getStorage().writePrivateGenerationGroupDurableAndReleaseHold(List.copyOf(owners.values()),hold);}
++                finally{level.warmSettlementAccess.remove();}
++                released=true;afterReadback.run();
++                for(var owner:owners.values()){
++                    Chunk c=(Chunk)owner;
++                    if(!c.matchesWarmGenerationCheckpoint(token,null)||!c.isGenerationPublicationPending()||c.isAvailable())
++                        throw new IllegalStateException("Warm released owner lost transient fence");
++                }
++                // No ordinary init, no Core confirmGenerationPublication here.
++                for(var owner:owners.values())((Chunk)owner).unpinWarmGenerationCheckpoint(token);
++                closed=true;level.warmGenerationEffects=null;
++            }finally{settling=false;}
++        }
++    }
++
+     // A single short-lived, owner-thread cold recovery reservation per Level.
+     // Physically pins the exact participants, without letting ordinary Level
+     // APIs initialize, generate, send, or publish them.
+@@ -3489,7 +3625,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+     private ColdGenerationReservation reserveColdGenerationOwners(GenerationPublicationHold hold,
+             Collection<? extends Chunk> participants,boolean preserveFrozenTicks){
+         if(!getServer().isPrimaryThread() || getServer().isLevelThreadMode() || isClosing()
+-                || coldGenerationReservation!=null)
++                || coldGenerationReservation!=null || warmGenerationEffects!=null)
+             throw new IllegalStateException("Cold recovery reservation requires exclusive primary Level context");
+         var group=List.copyOf(participants);
+         if(group.size()!=hold.owners().size())throw new IllegalArgumentException("Incomplete cold recovery owners");
+diff --git a/src/main/java/org/powernukkitx/level/format/Chunk.java b/src/main/java/org/powernukkitx/level/format/Chunk.java
+index ff35c6f7..29ba84ad 100644
+--- a/src/main/java/org/powernukkitx/level/format/Chunk.java
++++ b/src/main/java/org/powernukkitx/level/format/Chunk.java
+@@ -516,7 +516,7 @@ public class Chunk implements IChunk {
+      */
+     @ApiStatus.Internal
+     public synchronized void stageGenerationPublicationHoldRelease(GenerationPublicationHold hold) {
+-        if (hasWarmGenerationCheckpointPin() || (hasColdGenerationRecoveryPin()&&!getLevel().isColdSettlementScope(this))
++        if ((hasWarmGenerationCheckpointPin()&&!getLevel().isWarmSettlementScope(this)) || (hasColdGenerationRecoveryPin()&&!getLevel().isColdSettlementScope(this))
+                 || !requireGenerationPublicationHold().equals(hold) || discarded || !isGenerationComplete())
+             throw new IllegalStateException("Generation hold release identity mismatch");
+         generationPublicationPending=true;
+@@ -1830,11 +1830,21 @@ public class Chunk implements IChunk {
+             throw new IllegalStateException("Warm generation checkpoint pin refused");
+         warmCheckpointQueues=captureWarmCheckpointQueues();warmGenerationCheckpointPin=token;
+     }
+-    private boolean isWarmCheckpointBase(){
++    private boolean isWarmCheckpointBase(){return isWarmEffectBase()&&entities.isEmpty();}
++    private boolean isWarmEffectBase(){
+         return isInit&&!isInitializing&&!discarded&&!available&&storageResolved&&isGenerationComplete()
+                 &&generationPublicationPending&&!privateColdRecoveryRuntime
+                 &&(entityNBT==null||entityNBT.isEmpty())&&(blockEntityNBT==null||blockEntityNBT.isEmpty())
+-                &&entities.isEmpty()&&tiles.isEmpty()&&generationBlockUpdateQueue.pendingCount()==0;
++                &&tiles.isEmpty()&&generationBlockUpdateQueue.pendingCount()==0;
++    }
++    /** Active restricted native vertical gravel may temporarily own an actor;
++     * exact physical identity and frozen queue/marker are still mandatory. */
++    @ApiStatus.Internal
++    public synchronized boolean matchesWarmGenerationEffectOwner(Object token,GenerationPublicationHold hold){
++        if(token==null||warmGenerationCheckpointPin!=token||!isWarmEffectBase())return false;
++        try{return hold!=null&&persistentGenerationHold&&requireGenerationPublicationHold().equals(hold)
++                &&warmCheckpointQueues.equals(captureWarmCheckpointQueues());}
++        catch(IllegalStateException changed){return false;}
+     }
+     @ApiStatus.Internal
+     public synchronized boolean matchesWarmGenerationCheckpoint(Object token,GenerationPublicationHold hold){

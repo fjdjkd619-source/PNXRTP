@@ -47,6 +47,15 @@ public final class WalBoundColdPendingPreflight {
         require(original.equals(inputs(level,expected,journal,AckMode.NONE)),"WAL changed during warm native checkpoint");
         return proof;
     }
+    static void verifyWarmWal(Level level,InitialPhysicsGroupReceipt pending,PlacementJournal journal,boolean acknowledged)throws IOException{
+        inputs(level,pending,journal,acknowledged?AckMode.ALL:AckMode.NONE);
+    }
+    static void acknowledgeWarmHeld(Level level,InitialPhysicsGroupReceipt pending,PlacementJournal journal)throws IOException{
+        var original=inputs(level,pending,journal,AckMode.NONE);
+        var ack=journal.appendSettledGroupApplied(original.world(),original.digests());
+        require(ack.keySet().equals(original.digests().keySet()),"incomplete warm durable ACK");
+        require(original.equals(inputs(level,pending,journal,AckMode.ALL)),"warm WAL changed after group ACK");
+    }
     /** Exact v3 private lease. PENDING can activate only against independently
      * checked actual WAL inputs, and publication is fenced by a native held
      * SETTLED sync followed by durable ACKs then a second native hold release.

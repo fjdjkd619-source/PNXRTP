@@ -516,7 +516,7 @@ public class Chunk implements IChunk {
      */
     @ApiStatus.Internal
     public synchronized void stageGenerationPublicationHoldRelease(GenerationPublicationHold hold) {
-        if (hasWarmGenerationCheckpointPin() || (hasColdGenerationRecoveryPin()&&!getLevel().isColdSettlementScope(this))
+        if ((hasWarmGenerationCheckpointPin()&&!getLevel().isWarmSettlementScope(this)) || (hasColdGenerationRecoveryPin()&&!getLevel().isColdSettlementScope(this))
                 || !requireGenerationPublicationHold().equals(hold) || discarded || !isGenerationComplete())
             throw new IllegalStateException("Generation hold release identity mismatch");
         generationPublicationPending=true;
@@ -1830,11 +1830,21 @@ public class Chunk implements IChunk {
             throw new IllegalStateException("Warm generation checkpoint pin refused");
         warmCheckpointQueues=captureWarmCheckpointQueues();warmGenerationCheckpointPin=token;
     }
-    private boolean isWarmCheckpointBase(){
+    private boolean isWarmCheckpointBase(){return isWarmEffectBase()&&entities.isEmpty();}
+    private boolean isWarmEffectBase(){
         return isInit&&!isInitializing&&!discarded&&!available&&storageResolved&&isGenerationComplete()
                 &&generationPublicationPending&&!privateColdRecoveryRuntime
                 &&(entityNBT==null||entityNBT.isEmpty())&&(blockEntityNBT==null||blockEntityNBT.isEmpty())
-                &&entities.isEmpty()&&tiles.isEmpty()&&generationBlockUpdateQueue.pendingCount()==0;
+                &&tiles.isEmpty()&&generationBlockUpdateQueue.pendingCount()==0;
+    }
+    /** Active restricted native vertical gravel may temporarily own an actor;
+     * exact physical identity and frozen queue/marker are still mandatory. */
+    @ApiStatus.Internal
+    public synchronized boolean matchesWarmGenerationEffectOwner(Object token,GenerationPublicationHold hold){
+        if(token==null||warmGenerationCheckpointPin!=token||!isWarmEffectBase())return false;
+        try{return hold!=null&&persistentGenerationHold&&requireGenerationPublicationHold().equals(hold)
+                &&warmCheckpointQueues.equals(captureWarmCheckpointQueues());}
+        catch(IllegalStateException changed){return false;}
     }
     @ApiStatus.Internal
     public synchronized boolean matchesWarmGenerationCheckpoint(Object token,GenerationPublicationHold hold){

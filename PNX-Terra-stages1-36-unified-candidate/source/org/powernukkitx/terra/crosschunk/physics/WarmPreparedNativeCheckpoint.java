@@ -1,6 +1,7 @@
 package org.powernukkitx.terra.crosschunk.physics;
 
 import org.powernukkitx.level.Level;
+import org.powernukkitx.level.OwnedNormalUpdateBatch;
 import org.powernukkitx.level.format.Chunk;
 import org.powernukkitx.level.format.GenerationPublicationHold;
 import org.powernukkitx.level.format.leveldb.LevelDBProvider;
@@ -11,8 +12,9 @@ import java.io.IOException;
 import java.util.*;
 
 /** Narrow warm native PENDING checkpoint of actual storage-COMPLETE prepared
- * PNX handles. No native effects, ACK, publication or production dispatch
- * permission. Physical owners cannot be evicted during checkpoint; after
+ * PNX handles. Restricted dry native effects can be explicitly started in
+ * an isolated player-free scope; no production dispatch/publication permission.
+ * Physical owners cannot be evicted during checkpoint; after
  * irreversible admission a failure deliberately retains claim/physical pins. */
 public final class WarmPreparedNativeCheckpoint {
     private WarmPreparedNativeCheckpoint(){}
@@ -24,6 +26,8 @@ public final class WarmPreparedNativeCheckpoint {
         private final Map<ChunkPos,Chunk> owners;
         private final Object token;
         private final ColdPendingNativePreflight.Proof proof;
+        private Level.WarmGenerationEffects effects;
+        private OwnedNormalUpdateBatch batch;
         private Held(Level level,PnxGenerationJournalRuntime runtime,PnxGenerationJournalRuntime.PreparedGroupClaim claim,
                 Map<ChunkPos,Chunk> owners,Object token,ColdPendingNativePreflight.Proof proof){
             this.level=level;this.runtime=runtime;this.claim=claim;this.owners=Map.copyOf(owners);this.token=token;this.proof=proof;
@@ -32,6 +36,50 @@ public final class WarmPreparedNativeCheckpoint {
             require(claim.nativeCheckpointStarted(),"missing irreversible prepared ownership");
             var checked=WalBoundColdPendingPreflight.verifyWarmPending(level,proof.receipt(),claim.closure().requested(),owners,proof.frozenTicks(),runtime.journal(),token);
             require(checked.equals(proof),"warm held native proof changed");return checked;
+        }
+        /** Enter the previously proved exact dry warm scope. Native RUNNING
+         * is committed and independently checked BEFORE the first direct
+         * normal update. No live player or arbitrary native material admitted. */
+        public OwnedNormalUpdateBatch startDryNativeEffects()throws Exception{
+            require(batch==null&&effects==null,"warm effects already reserved");
+            verify();
+            effects=level.reserveWarmGenerationEffects(token,proof.hold(),owners.values());
+            claim.revokePendingShutdownBeforeEffects();
+            var roots=claim.closure().plan().activeRoots().stream().map(r->new OwnedNormalUpdateBatch.Root(r.x(),r.y(),r.z())).toList();
+            var pending=proof.receipt();var running=pending.beginNativeEffects();
+            batch=effects.enqueue(roots,()->{
+                WalBoundColdPendingPreflight.verifyWarmWal(level,pending,runtime.journal(),false);
+                ColdPendingNativePreflight.verifyWarmSettlementSnapshot(level,proof,owners,pending,proof.terrainSha256(),false,false,token,effects);
+                for(var c:owners.values()){c.getExtraData().putString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY,running.encode());c.setChanged();}
+                ((LevelDBProvider)level.getProvider()).getStorage().writePrivateGenerationGroupDurable(List.copyOf(owners.values()));
+                ColdPendingNativePreflight.verifyWarmSettlementSnapshot(level,proof,owners,running,proof.terrainSha256(),false,false,token,effects);
+                WalBoundColdPendingPreflight.verifyWarmWal(level,pending,runtime.journal(),false);
+            });
+            return batch;
+        }
+        /** Complete exact dry native effects; the caller must supply independently
+         * expected final full terrain. Leaves the Core transient publication
+         * fence closed; production futures are not a part of this scope. */
+        public InitialPhysicsGroupReceipt settleDryNativeEffects(Map<ChunkPos,String> independentlyFinalTerrain)throws Exception{
+            require(batch!=null&&effects!=null,"warm effects not started");
+            var expected=Map.copyOf(independentlyFinalTerrain);
+            require(expected.keySet().equals(owners.keySet())&&expected.values().stream().allMatch(v->v.matches("[0-9a-f]{64}")),"incomplete independent final terrain");
+            var pending=proof.receipt();var running=pending.beginNativeEffects();
+            var settled=running.settleWithNativeEffects(ColdPendingNativePreflight.settledEffectsDigest(expected));
+            effects.commitSettled(()->{
+                WalBoundColdPendingPreflight.verifyWarmWal(level,pending,runtime.journal(),false);
+                ColdPendingNativePreflight.verifyWarmSettlementSnapshot(level,proof,owners,running,expected,false,false,token,null);
+                for(var c:owners.values()){c.getExtraData().putString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY,settled.encode());c.setChanged();}
+            },()->{
+                ColdPendingNativePreflight.verifyWarmSettlementSnapshot(level,proof,owners,settled,expected,true,false,token,null);
+                WalBoundColdPendingPreflight.acknowledgeWarmHeld(level,pending,runtime.journal());
+            },()->{
+                ColdPendingNativePreflight.verifyWarmSettlementSnapshot(level,proof,owners,settled,expected,true,true,token,null);
+                WalBoundColdPendingPreflight.verifyWarmWal(level,pending,runtime.journal(),true);
+            });
+            claim.completeNativeCheckpoint(settled);
+            for(var c:owners.values())level.releaseGenerationTask(c.getIndex());
+            return settled;
         }
         private void handoffPendingShutdown()throws IOException{
             require(level.isClosing()&&level.getServer().isPrimaryThread()&&!level.getServer().isLevelThreadMode(),"only stable primary Level close may hand off held PENDING");

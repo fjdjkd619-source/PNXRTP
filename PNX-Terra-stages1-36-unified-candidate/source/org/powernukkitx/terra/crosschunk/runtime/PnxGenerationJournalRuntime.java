@@ -362,6 +362,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         private final PreparedClosure closure;
         private boolean closed;
         private boolean nativeCheckpointStarted;
+        private InitialPhysicsGroupReceipt nativeBound;
         private VerifiedPendingShutdown pendingShutdown;
         private boolean pendingShutdownRevoked;
         private PreparedGroupClaim(PreparedClosure closure){this.closure=closure;}
@@ -421,7 +422,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 if(nativeCheckpointStarted)throw new IOException("Native checkpoint already begun");
                 for(var prepared:closure.prepared.values())if(!prepared.chunk().isGenerationComplete())
                     throw new IOException("Group target is not storage COMPLETE");
-                nativeCheckpointStarted=true;
+                nativeBound=bound;nativeCheckpointStarted=true;
             }
         }
         public boolean nativeCheckpointStarted(){
@@ -442,6 +443,36 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 requireExact();ensureOpen();
                 if(!nativeCheckpointStarted||pendingShutdown==null)throw new IllegalStateException("No verified pending shutdown handoff");
                 pendingShutdown=null;pendingShutdownRevoked=true;
+            }
+        }
+        /** The warm native bridge invokes this only after exact raw native
+         * final/hold-release readback. Independently validate the current
+         * actual WAL and terminal receipt before releasing any prepared owner. */
+        public void completeNativeCheckpoint(InitialPhysicsGroupReceipt settled)throws IOException{
+            InitialPhysicsGroupReceipt bound;
+            synchronized(PnxGenerationJournalRuntime.this){
+                requireExact();ensureOpen();
+                if(!nativeCheckpointStarted||!pendingShutdownRevoked||pendingShutdown!=null||nativeBound==null)
+                    throw new IOException("Native group has not entered irreversible effect ownership");
+                bound=nativeBound;
+                if(settled.phase()!=InitialPhysicsGroupReceipt.Phase.SETTLED
+                        ||!bound.beginNativeEffects().settleWithNativeEffects(settled.effectsSha256()).equals(settled))
+                    throw new IOException("Foreign native terminal receipt");
+            }
+            Map<ChunkPos,String> digests=new TreeMap<>();
+            for(var e:closure.prepared.entrySet()){
+                String digest=CrossChunkDependencyScheduler.journalOperation(journal,()->journal.placementDigestFor(e.getKey()));
+                if(!e.getValue().digest().equals(digest)||!CrossChunkDependencyScheduler.journalRead(journal,()->journal.isChunkApplied(worldKey,e.getKey(),digest)))
+                    throw new IOException("Native terminal WAL ACK not current "+e.getKey());
+                digests.put(e.getKey(),digest);
+            }
+            settled.verifyWalProjections(digests);
+            synchronized(PnxGenerationJournalRuntime.this){
+                requireExact();ensureOpen();
+                for(var e:closure.prepared.entrySet()){
+                    pendingFinalizations.remove(e.getKey(),e.getValue());activeTargetFinalizations.remove(e.getKey());scheduledTargetPersistence.remove(e.getKey());
+                }
+                finishClaim();
             }
         }
         private boolean hasPendingShutdown(){return nativeCheckpointStarted&&pendingShutdown!=null&&!closed;}

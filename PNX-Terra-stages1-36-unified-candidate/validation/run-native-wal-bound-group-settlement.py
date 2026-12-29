@@ -6,8 +6,8 @@ import hashlib,pathlib,runpy,shutil,subprocess,sys,zipfile
 HERE=pathlib.Path(__file__).resolve().parent
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
-    assert len(sys.argv)==6 or len(sys.argv)==7 and sys.argv[6] in ('--warm-checkpoint','--warm-shutdown')
-    warm=len(sys.argv)==7;shutdown=warm and sys.argv[6]=='--warm-shutdown'
+    assert len(sys.argv)==6 or len(sys.argv)==7 and sys.argv[6] in ('--warm-checkpoint','--warm-shutdown','--warm-effects')
+    warm=len(sys.argv)==7;shutdown=warm and sys.argv[6]=='--warm-shutdown';effects=warm and sys.argv[6]=='--warm-effects'
     core,adapter,pack,jdk,out=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:6])
     assert not out.exists();out.mkdir();cl=out/'adapter-classes';cl.mkdir()
     src=HERE.parent/'source/org/powernukkitx/terra/crosschunk'
@@ -26,6 +26,7 @@ def main():
     classes=out/'classes';classes.mkdir()
     names=['NativeFencedInitialPhysicsGroupProbe','NativeFrozenTickCheckpointProbe','NativeColdPendingAdmissionProbe','NativeWalBoundFrozenSeedProbe','NativeWalBoundFrozenSettlementProbe']
     if warm:names+=['NativeWarmPreparedCheckpointProbe']
+    if effects:names+=['NativeWarmEffectsProbe']
     subprocess.run([str(jdk/'bin/javac'),'--release','21','-Xlint:all,-removal','-Werror','-proc:none','-cp',f'{core}:{patched}','-d',str(classes),*(str(HERE/(n+'.java')) for n in names)],check=True)
     def plugin(name):
         (classes/'plugin.yml').write_text(f'name: {name}\nversion: "1.0.0"\nmain: org.powernukkitx.terra.validation.{name}\napi: 3.0.0\nload: POSTWORLD\ndepend: [PNX-Terra]\n')
@@ -43,15 +44,30 @@ def main():
         exe=out/name;exe.write_text('#!/bin/sh\nexec '+str(jdk/'bin/java')+' -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true '+option+' "$@"\n');exe.chmod(0o700);return exe
     normal=java('java-test','-Dpnxterra.privategroup.warmCleanShutdown=true' if shutdown else '');fault=java('java-fail-ack','-Dpnxterra.privategroup.failAck=true')
     postforce=java('java-fail-postforce','-Dpnxterra.privategroup.failAfterAckForce=true')
-    seed=out/'seed';prepare(seed,plugin('NativeWarmPreparedCheckpointProbe' if warm else 'NativeWalBoundFrozenSeedProbe'))
-    run(seed,core,normal,'frozen-group-seed','FROZEN_TICK_SEED',not shutdown)
-    if warm:assert 'WARM_PREPARED_NATIVE_CHECKPOINT_PASS' in (seed/'frozen-group-seed.log').read_text(errors='replace')
+    seed=out/'seed';prepare(seed,plugin('NativeWarmEffectsProbe' if effects else 'NativeWarmPreparedCheckpointProbe' if warm else 'NativeWalBoundFrozenSeedProbe'))
+    run(seed,core,normal,'frozen-group-seed','WARM_NATIVE_EFFECTS_CORE_CONFIRM_PASS' if effects else 'FROZEN_TICK_SEED',not shutdown)
+    if warm and not effects:assert 'WARM_PREPARED_NATIVE_CHECKPOINT_PASS' in (seed/'frozen-group-seed.log').read_text(errors='replace')
     if shutdown:
         log=(seed/'frozen-group-seed.log').read_text(errors='replace')
         assert 'Verified durable PENDING group handed off for cold recovery, owners=4' in log
         assert 'Timed out draining target finalizations' not in log and 'Level close aborted' not in log
     def hashes(w):return {p.relative_to(w):sha(p) for d in ('worlds','fixture-wal') for p in (w/d).rglob('*') if p.is_file()}
     before=hashes(seed);probe=plugin('NativeWalBoundFrozenSettlementProbe')
+    if effects:
+        cold=out/'settled-cold';prepare(cold,probe,seed)
+        run(cold,core,normal,'cold-private-settled-frozen','COLD_PRIVATE_ATOMIC_SETTLED_COLD_PASS',True)
+        assert hashes(seed)==before
+        mid=out/'warm-mid-crash';prepare(mid,plugin('NativeWarmEffectsProbe'))
+        crash=java('java-warm-mid-crash','-Dpnxterra.privategroup.warmMidCrash=true')
+        run(mid,core,crash,'frozen-group-seed','WARM_NATIVE_EFFECTS_MID_CRASH',True)
+        midBefore=hashes(mid);midCold=out/'warm-mid-cold';prepare(midCold,probe,mid)
+        run(midCold,core,normal,'cold-running-frozen','COLD_PENDING_RUNNING_REFUSED',True)
+        assert hashes(mid)==midBefore
+        unsupported=out/'warm-unsupported';prepare(unsupported,plugin('NativeWarmEffectsProbe'))
+        reject=java('java-warm-unsupported','-Dpnxterra.privategroup.warmUnsupported=true')
+        run(unsupported,core,reject,'frozen-group-seed','FROZEN_TICK_SEED',True)
+        assert 'WARM_NATIVE_UNSUPPORTED_MATERIAL_REFUSED' in (unsupported/'frozen-group-seed.log').read_text(errors='replace')
+        print('WARM_NATIVE_EFFECTS_SOURCES_UNCHANGED');return
     settled=out/'settled';prepare(settled,probe,seed)
     run(settled,core,normal,'cold-private-settle-frozen','COLD_PRIVATE_ATOMIC_SETTLED_PASS',True)
     cold=out/'settled-cold';prepare(cold,probe,settled)
