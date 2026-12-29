@@ -612,7 +612,7 @@
     {
       "profileId": "kintsugi_ledger_vault",
       "sourcePath": "recovery-r16/art/flagship_kintsugi_ledger_vault.py",
-      "gitBlobSha1": "6abf78636ad5c72da1708ee1e08e8c70b8c53e81",
+      "gitBlobSha1": "c2246f491705891ec80377faf07a362876d86392",
       "featureRootId": "fantasy_kintsugi_ledger_vault",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/kintsugi_ledger_vault.v1.authoring.json",
@@ -623,9 +623,10 @@
           "connected_components_6=1",
           "water_cells=0",
           "terrain_clearance_applied=true; failed=[]; added=0",
-          "route_goals=8/8 walkable and reachable",
-          "dimensions=61x54x64; explicit_cells=103611; occupied_nonair=53522",
-          "buried three-level treasury with surface gold relief, accounting hall, deposit galleries, sculpted reserve, concealed oath room and deliberate staircase transitions"
+          "route_goals=10/10 walkable and reachable (8+2)",
+          "dimensions=61x64x64; explicit_cells=116087; occupied_nonair=66104",
+          "deep redesign: asymmetric civic entry towers and arched golden relief, clerk pavilion and assembly loggia, landscaped rooftop court; barrel arch ribs and differentiated deposit/ledger desks, reserve safe bays, oath floor gold mosaic and memorial niches",
+          "surface and three actual isolated-floor renders visually inspected before final landscaped/floor-inlay pass; native/client/final artistic acceptance remains open"
         ],
         "claims": [
           "synthetic author geometry only",
