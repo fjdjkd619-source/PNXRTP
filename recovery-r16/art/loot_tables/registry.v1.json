@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 83,
-  "expectedChestCount": 345,
-  "expectedEntryCount": 1043,
+  "expectedFileCount": 85,
+  "expectedChestCount": 355,
+  "expectedEntryCount": 1073,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -670,6 +670,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_celadon_rice_shrine_village.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/gossamer_spire_silk_guild.v1.authoring.json",
+      "structureId": "fantasy_gossamer_spire_silk_guild",
+      "name": "Gossamer Spire Silk Guild",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_gossamer_spire_silk_guild.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/winters_crown_ice_palace.v1.authoring.json",
+      "structureId": "fantasy_winters_crown_ice_palace",
+      "name": "Winter's Crown Ice Palace",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_winters_crown_ice_palace.py"
     }
   ]
 }
