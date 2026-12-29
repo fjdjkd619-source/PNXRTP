@@ -158,6 +158,21 @@ def hourglass_gardens():
             v.box(-4,level,-23,4,level,23,IVORY)
             v.box(-3,level+1,-22,3,level+3,22,AIR)
             v.box(x0,level+1,z-2,x1,level+4,z+2,AIR)
+        # Seasonal outer loggia: three unequal lancet bays at each gallery,
+        # keyed into the tower's load-bearing ribs, not a pasted glass stripe.
+        for tier,(level,glass) in enumerate(zip((8,32,56,80),(ROSE,JADE,AMBER,ICE))):
+            face=side*66
+            v.box(min(side*65,side*68),level+1,-16,max(side*65,side*68),level+2,16,CUT)
+            for z0,z1,top,material in ((-14,-9,level+9,glass),(-2,2,level+11,SEASONS[(tier+side)%4]),(9,14,level+8,glass)):
+                v.box(face,level+3,z0,face,top,z1,material)
+                v.box(side*65,level+2,z0-1,side*67,top+1,z0-1,COLUMN)
+                v.box(side*65,level+2,z1+1,side*67,top+1,z1+1,COLUMN)
+                v.box(side*65,level+2,z0-1,side*67,level+3,z1+1,BRONZE)
+                v.box(side*65,top,z0-1,side*67,top,z1+1,CUT)
+            # Vary each gallery's crown and put a relief boss over the central bay.
+            v.box(side*65,level+12,-5,side*68,level+13,5,VERDIGRIS if tier%2 else BRONZE)
+            v.box(side*67,level+14,-2,side*68,level+16,2,SEASONS[(tier+1)%4])
+            v.set(side*68,level+17,0,LIGHT)
         # Actual zig-zag broad stairs and landings installed last.
         for start,end,z0,z1,offset in ((0,24,20,-20,1),(24,48,-20,20,-4),(48,72,20,-20,1),(72,96,-20,20,-4)):
             x=cx+side*offset
