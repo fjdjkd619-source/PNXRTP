@@ -13,7 +13,7 @@ from validate_source_profiles import git_blob_sha1
 CASES={
     'vesper_loom_archive':([100,77,63],104748,73552,13,'ad3c8ebe95053c37923a39d4f8d77d83eba6a9e8'),
     'sable_tide_sanctuary':([86,61,68],91331,48228,11,'41ee675c11b69581b5ec75fb47305bf2d2d04ff6'),
-    'sunscar_pilgrimage':([81,73,94],159403,75423,8,'af7121c1e87e00b5060168ece408154723fcd546'),
+    'sunscar_pilgrimage':([81,73,94],159403,75802,10,'f8c09995c65f8c85577e4a9f9e978adaaa7756fc'),
 }
 
 def generate(key,module):
