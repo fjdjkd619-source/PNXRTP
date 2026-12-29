@@ -561,6 +561,11 @@ public class LevelDBProvider implements LevelProvider {
     }
 
     public void putChunk(long index, IChunk chunk) {
+        var previous=this.chunks.get(index);
+        if(previous instanceof Chunk c && c.hasPersistentGenerationPublicationHold()){
+            if(previous==chunk)return;
+            throw new IllegalStateException("Cannot replace persistently held generation owner");
+        }
         if (this.chunks.containsKey(index)) {
             level.getPlayers().values().forEach(player -> {
                 synchronized (player.getPlayerChunkManager()) {
@@ -578,8 +583,13 @@ public class LevelDBProvider implements LevelProvider {
 
     @Override
     public void setChunk(int chunkX, int chunkZ, IChunk chunk) {
-        chunk.setPosition(chunkX, chunkZ);
         long index = Level.chunkHash(chunkX, chunkZ);
+        var previous=this.chunks.get(index);
+        if(previous instanceof Chunk c && c.hasPersistentGenerationPublicationHold()){
+            if(previous==chunk)return;
+            throw new IllegalStateException("Cannot replace persistently held generation owner");
+        }
+        chunk.setPosition(chunkX, chunkZ);
         if (this.chunks.containsKey(index) && !Objects.equals(this.chunks.get(index), chunk)) {
             this.unloadChunk(chunkX, chunkZ, false);
         }

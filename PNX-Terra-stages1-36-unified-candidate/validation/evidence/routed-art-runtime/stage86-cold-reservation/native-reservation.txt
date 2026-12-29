@@ -1,0 +1,2 @@
+>   13:25:08 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_RESERVATION_RED observed proof loses exact owner on forced Level unload
+>   13:25:15 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_RESERVATION_GREEN four exact owners; forced Level/provider/native eviction and replacement refused; wrong-thread/subset/raw-proof failure closed; repeat retained proof exact

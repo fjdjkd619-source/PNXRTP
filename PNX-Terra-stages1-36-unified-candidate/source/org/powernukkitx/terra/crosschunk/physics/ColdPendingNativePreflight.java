@@ -50,6 +50,38 @@ public final class ColdPendingNativePreflight {
     public record Proof(InitialPhysicsGroupReceipt receipt,GenerationPublicationHold hold,Map<ChunkPos,String> terrainSha256,long inspectedCells){
         public Proof{terrainSha256=Map.copyOf(terrainSha256);}
     }
+    /** A short-lived verified retention scope. It cannot initialize chunks or replay effects. */
+    public static final class Reservation implements AutoCloseable {
+        private final Level.ColdGenerationReservation nativeReservation;
+        private final Proof proof;
+        private Reservation(Level.ColdGenerationReservation nativeReservation,Proof proof){
+            this.nativeReservation=nativeReservation;this.proof=proof;
+        }
+        public Proof proof(){nativeReservation.requireExactColdOwners();return proof;}
+        @Override public void close(){nativeReservation.close();}
+    }
+
+    /** Pin exactly the physical group before the checked raw snapshot. A failed
+     * proof closes the pin, never the serialized hold. No native replay is
+     * authorized by this result. */
+    public static Reservation reserve(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical)throws IOException{
+        Objects.requireNonNull(expected);
+        require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING,"only PENDING native baseline can be reserved");
+        physical=Map.copyOf(physical);
+        require(physical.keySet().equals(Set.copyOf(expected.owners())),"exact reservation owners missing or extra");
+        var hold=GenerationPublicationHold.create(hashString(expected.encode()),expected.owners().stream()
+                .map(p->new GenerationPublicationHold.Owner(p.x(),p.z())).toList());
+        var reservation=level.reserveColdGenerationOwners(hold,physical.values());
+        try{
+            Proof proof=verify(level,expected,requested,independentlyClosedRoots,physical);
+            reservation.requireExactColdOwners();
+            return new Reservation(reservation,proof);
+        }catch(IOException|RuntimeException|Error failure){
+            reservation.close();throw failure;
+        }
+    }
+
     private ColdPendingNativePreflight(){}
     private static void require(boolean good,String reason){if(!good)throw new IllegalStateException(reason);}
     private static MessageDigest sha(){try{return MessageDigest.getInstance("SHA-256");}catch(NoSuchAlgorithmException e){throw new AssertionError(e);}}

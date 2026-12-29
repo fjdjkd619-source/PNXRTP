@@ -3402,6 +3402,84 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         }
     }
 
+    // A single short-lived, owner-thread cold recovery reservation per Level.
+    // Physically pins the exact participants, without letting ordinary Level
+    // APIs initialize, generate, send, or publish them.
+    private volatile ColdGenerationReservation coldGenerationReservation;
+
+    @ApiStatus.Internal
+    public synchronized ColdGenerationReservation reserveColdGenerationOwners(
+            GenerationPublicationHold hold, Collection<? extends Chunk> participants){
+        if(!getServer().isPrimaryThread() || getServer().isLevelThreadMode() || isClosing()
+                || coldGenerationReservation!=null)
+            throw new IllegalStateException("Cold recovery reservation requires exclusive primary Level context");
+        var group=List.copyOf(participants);
+        if(group.size()!=hold.owners().size())throw new IllegalArgumentException("Incomplete cold recovery owners");
+        var map=new HashMap<Long,Chunk>();
+        for(Chunk c:group){
+            if(c.getProvider()!=getProvider() || !hold.contains(c.getX(),c.getZ())
+                    || getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c
+                    || map.putIfAbsent(c.getIndex(),c)!=null || !c.isColdHeldRuntimeContentEmpty()
+                    || !c.requireGenerationPublicationHold().equals(hold))
+                throw new IllegalStateException("Invalid cold recovery owner");
+        }
+        var reservation=new ColdGenerationReservation(this,hold,Map.copyOf(map),Thread.currentThread());
+        List<Chunk> pinned=new ArrayList<>(group.size());
+        try{
+            for(Chunk c:group){
+                c.pinColdGenerationRecovery(reservation,hold);pinned.add(c);
+                if(getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c)throw new IllegalStateException("Cold owner identity changed");
+            }
+            coldGenerationReservation=reservation;
+            reservation.requireExactColdOwners();
+            return reservation;
+        }catch(RuntimeException|Error failure){
+            coldGenerationReservation=null;
+            for(Chunk c:pinned)c.unpinColdGenerationRecovery(reservation);
+            throw failure;
+        }
+    }
+
+    /** Retention only. A successful observational proof is still not authority
+     * to initialize or replay native physics. Closing never changes the disk hold. */
+    public static final class ColdGenerationReservation implements AutoCloseable {
+        private final Level level;
+        private final GenerationPublicationHold hold;
+        private final Map<Long,Chunk> owners;
+        private final Thread ownerThread;
+        private boolean closed;
+        private ColdGenerationReservation(Level level,GenerationPublicationHold hold,Map<Long,Chunk> owners,Thread ownerThread){
+            this.level=level;this.hold=hold;this.owners=owners;this.ownerThread=ownerThread;
+        }
+        private void requireThread(){
+            if(Thread.currentThread()!=ownerThread || !level.getServer().isPrimaryThread())
+                throw new IllegalStateException("Foreign cold recovery thread");
+        }
+        @ApiStatus.Internal
+        public void requireExactColdOwners(){
+            requireThread();
+            if(closed || level.coldGenerationReservation!=this || level.isClosing())
+                throw new IllegalStateException("Inactive cold recovery reservation");
+            for(var e:owners.entrySet()){
+                var c=e.getValue();
+                if(c.getIndex()!=e.getKey() || level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c
+                        || !c.matchesColdGenerationRecovery(this,hold))
+                    throw new IllegalStateException("Cold recovery owner changed");
+            }
+        }
+        @Override public void close(){
+            requireThread();
+            synchronized(level){
+                if(closed)return;
+                if(level.coldGenerationReservation!=this)throw new IllegalStateException("Lost cold recovery reservation");
+                // Unpin even when the proof failed; the persistent hold stays closed.
+                for(Chunk c:owners.values())c.unpinColdGenerationRecovery(this);
+                closed=true;
+                level.coldGenerationReservation=null;
+            }
+        }
+    }
+
     /** Bounded read-only queue inspection for exact cold checkpoint owners.
      * An observational result is not an exclusive mutation lease. */
     @ApiStatus.Internal
@@ -6998,6 +7076,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
      * @return the boolean
      */
     public boolean isChunkInUse(long hash) {
+        var cold=coldGenerationReservation;
+        if(cold!=null && cold.owners.containsKey(hash))return true;
         if (isSpawnChunk(getHashX(hash), getHashZ(hash))) {
             return true;
         }
@@ -7311,6 +7391,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         if (chunk == null) {
             return true;
         }
+        if(chunk instanceof Chunk c && c.hasColdGenerationRecoveryPin())return false;
 
         boolean initiated = chunk.isInitiated();
 

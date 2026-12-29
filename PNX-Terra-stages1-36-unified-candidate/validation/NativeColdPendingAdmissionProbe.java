@@ -132,6 +132,60 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
         inaccessible();
         getLogger().info(red?"COLD_NORMAL_SCOPE_RED three missing normal-tick checks":"COLD_NORMAL_SCOPE_GREEN raw/live/global normal records refused; unrelated queue preserved");
     }
+    void refused(Runnable action,String reason){
+        try{action.run();throw new AssertionError("unexpected cold reservation permission "+reason);}
+        catch(IllegalStateException|IllegalArgumentException ex){must(ex.getMessage().contains(reason),"wrong reservation refusal "+ex);}
+    }
+    void reservationControls(ColdPendingNativePreflight.Proof initial)throws Exception{
+        var provider=(LevelDBProvider)level.getProvider();
+        Map<ChunkPos,Chunk> subset=new TreeMap<>(chunks);subset.remove(TARGET);
+        try{ColdPendingNativePreflight.reserve(level,expected,REQUESTED,roots(),subset);throw new AssertionError("subset reserved");}
+        catch(IllegalStateException ex){must(ex.getMessage().contains("exact reservation owners"),"subset refusal");}
+        for(Chunk c:chunks.values())must(!c.hasColdGenerationRecoveryPin(),"failed subset leaked pin");
+        // Mutate raw metadata on the disposable copy: reserve first, then raw proof fails.
+        byte[] rawKey=key(LevelDBKeyUtil.PNX_EXTRA_DATA),before=db.get(rawKey,new ReadOptions().verifyChecksums(true));
+        var wrong=decode(before,false).putString(KEY,expected.beginNativeEffects().encode());
+        try{
+            db.put(rawKey,encode(wrong,false),new WriteOptions().sync(true));
+            try{ColdPendingNativePreflight.reserve(level,expected,REQUESTED,roots(),chunks);throw new AssertionError("raw mismatch reserved");}
+            catch(IllegalStateException ex){must(ex.getMessage().contains("raw/live receipt differs"),"wrong failed proof "+ex);}
+            for(Chunk c:chunks.values())must(!c.hasColdGenerationRecoveryPin(),"failed raw proof leaked pin");
+        }finally{db.put(rawKey,before,new WriteOptions().sync(true));}
+        try(var reservation=ColdPendingNativePreflight.reserve(level,expected,REQUESTED,roots(),chunks)){
+            must(reservation.proof().equals(initial),"pinned proof differs");
+            for(var p:OWNERS){
+                var c=chunks.get(p);
+                must(c.hasColdGenerationRecoveryPin()&&level.isChunkInUse(p.x(),p.z()),"owner not retained");
+                must(!level.unloadChunk(p.x(),p.z(),false,false),"forced Level unload escaped pin");
+                must(!provider.unloadChunk(p.x(),p.z(),false),"forced provider unload escaped pin");
+                must(!c.unload(false,false),"direct native unload escaped pin");
+                refused(()->provider.setChunk(p.x(),p.z(),provider.getEmptyChunk(p.x(),p.z())),"persistently held");
+                refused(()->provider.putChunk(c.getIndex(),provider.getEmptyChunk(p.x(),p.z())),"persistently held");
+                refused(()->c.setX(p.x()+1),"position is pinned");
+                refused(()->c.setZ(p.z()+1),"position is pinned");
+                refused(()->c.stageGenerationPublicationHoldRelease(initial.hold()),"release identity mismatch");
+                c.initChunk();must(!c.isInitiated()&&!c.isAvailable(),"cold native init escaped hold");
+                must(!c.confirmGenerationPublication(),"cold publication escaped hold");
+            }
+            inaccessible();
+            refused(()->level.reserveColdGenerationOwners(initial.hold(),chunks.values()),"exclusive primary Level context");
+            var foreign=CompletableFuture.runAsync(()->{
+                refused(reservation::proof,"Foreign cold recovery thread");
+                refused(reservation::close,"Foreign cold recovery thread");
+                refused(()->level.reserveColdGenerationOwners(initial.hold(),chunks.values()),"exclusive primary Level context");
+            });
+            foreign.get(10,java.util.concurrent.TimeUnit.SECONDS);
+            must(reservation.proof().equals(initial)&&verify().equals(initial),"retained raw/live proof changed");
+        }
+        for(Chunk c:chunks.values())must(!c.hasColdGenerationRecoveryPin(),"successful close leaked pin");
+        inaccessible();
+        try(var repeat=ColdPendingNativePreflight.reserve(level,expected,REQUESTED,roots(),chunks)){
+            must(repeat.proof().equals(initial),"repeat reservation proof changed");
+        }
+        must(verify().equals(initial),"final raw checkpoint changed");
+        for(Chunk c:chunks.values())must(!c.hasColdGenerationRecoveryPin(),"repeat close leaked pin");
+        inaccessible();getLogger().info("COLD_RESERVATION_GREEN four exact owners; forced Level/provider/native eviction and replacement refused; wrong-thread/subset/raw-proof failure closed; repeat retained proof exact");
+    }
     void run()throws Exception{
         inaccessible();
         for(var e:chunks.entrySet()){
@@ -154,6 +208,13 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
         }
         var proof=verify();must(proof.inspectedCells()==786432&&proof.terrainSha256().size()==4,"exact full native proof");
         inaccessible();
+        if(mode.equals("cold-eviction-red")){
+            var c=chunks.get(TARGET);
+            must(level.unloadChunk(TARGET.x(),TARGET.z(),false,false),"old forced unload did not reproduce");
+            must(c.isDiscarded()&&level.getPhysicalChunkIfLoaded(TARGET.x(),TARGET.z())!=c,"old owner identity remained");
+            getLogger().info("COLD_RESERVATION_RED observed proof loses exact owner on forced Level unload");return;
+        }
+        if(mode.equals("cold-reservation-green")){reservationControls(proof);return;}
         if(mode.equals("cold-normal-scope-red")||mode.equals("cold-normal-scope-green")){
             normalControls(proof,mode.endsWith("red"));return;
         }

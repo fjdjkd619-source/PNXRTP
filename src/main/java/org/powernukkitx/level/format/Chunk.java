@@ -156,6 +156,8 @@ public class Chunk implements IChunk {
     // completion fence. It is restored before a cold chunk becomes visible.
     private volatile boolean persistentGenerationHold;
     private volatile boolean deferredBiomeSnowRefresh;
+    // Runtime-only pin for a verified cold recovery reservation. Never a publication or effect permission.
+    private volatile Object coldRecoveryPin;
     private volatile boolean discarded;
     private volatile boolean storageResolved = true;
     private volatile boolean statesUpgraded;
@@ -496,7 +498,7 @@ public class Chunk implements IChunk {
      */
     @ApiStatus.Internal
     public synchronized void stageGenerationPublicationHoldRelease(GenerationPublicationHold hold) {
-        if (!requireGenerationPublicationHold().equals(hold) || discarded || !isGenerationComplete())
+        if (hasColdGenerationRecoveryPin() || !requireGenerationPublicationHold().equals(hold) || discarded || !isGenerationComplete())
             throw new IllegalStateException("Generation hold release identity mismatch");
         generationPublicationPending=true;
         extraData.remove(GenerationPublicationHold.EXTRA_DATA_KEY);
@@ -764,7 +766,8 @@ public class Chunk implements IChunk {
     }
 
     @Override
-    public void setX(int x) {
+    public synchronized void setX(int x) {
+        if(x!=this.x && hasColdGenerationRecoveryPin())throw new IllegalStateException("Cold recovery owner position is pinned");
         this.x = x;
         this.hash = Level.chunkHash(x, getZ());
     }
@@ -775,7 +778,8 @@ public class Chunk implements IChunk {
     }
 
     @Override
-    public void setZ(int z) {
+    public synchronized void setZ(int z) {
+        if(z!=this.z && hasColdGenerationRecoveryPin())throw new IllegalStateException("Cold recovery owner position is pinned");
         this.z = z;
         this.hash = Level.chunkHash(getX(), z);
     }
@@ -1760,6 +1764,7 @@ public class Chunk implements IChunk {
 
     @Override
     public boolean unload(boolean save, boolean safe) {
+        if(hasColdGenerationRecoveryPin()) return false;
         LevelProvider provider = this.getProvider();
         if (provider == null) {
             return true;
@@ -1776,6 +1781,7 @@ public class Chunk implements IChunk {
         }
 
         synchronized (this) {
+            if(hasColdGenerationRecoveryPin())return false;
             this.available = false;
             this.discarded = true;
         }
@@ -1792,6 +1798,32 @@ public class Chunk implements IChunk {
             blockEntity.close();
         }
         return true;
+    }
+
+    /** Pin an exact cold physical chunk without entering its ordinary lifecycle.
+     * Only the Level owning the reservation may release this token. */
+    @ApiStatus.Internal
+    public synchronized void pinColdGenerationRecovery(Object token, GenerationPublicationHold hold){
+        if(token==null || coldRecoveryPin!=null || !isColdHeldRuntimeContentEmpty()
+                || !requireGenerationPublicationHold().equals(hold)
+                || !getLevel().getServer().isPrimaryThread() || getLevel().getServer().isLevelThreadMode())
+            throw new IllegalStateException("Cold recovery pin refused");
+        coldRecoveryPin=token;
+    }
+
+    @ApiStatus.Internal
+    public synchronized boolean matchesColdGenerationRecovery(Object token,GenerationPublicationHold hold){
+        return token!=null && coldRecoveryPin==token && isColdHeldRuntimeContentEmpty()
+                && requireGenerationPublicationHold().equals(hold);
+    }
+
+    @ApiStatus.Internal
+    public boolean hasColdGenerationRecoveryPin(){return coldRecoveryPin!=null;}
+
+    @ApiStatus.Internal
+    public synchronized void unpinColdGenerationRecovery(Object token){
+        if(token==null || coldRecoveryPin!=token)throw new IllegalStateException("Foreign cold recovery pin");
+        coldRecoveryPin=null;
     }
 
     /** Conservative cold-held diagnostic only; does not initialize, expose,
