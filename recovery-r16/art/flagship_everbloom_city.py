@@ -250,9 +250,9 @@ def arbor_city():
         if j==0:
             # Scribe's archive: stacked folios, writing desk, and paired
             # reading lamps set into a dark-oak book alcove.
-            for zz in (-1,0,1):
+            for zz in (-1,1):
                 v.column(hx+3,hz+zz,y+2,y+4,BOOK)
-                v.set(hx+3,y+5,hz+zz,GOLD if zz==0 else TEAL)
+                v.set(hx+3,y+5,hz+zz,GOLD)
             v.box(hx+1,y+2,hz-2,hx+2,y+2,hz-1,HEART)
             v.set(hx+1,y+3,hz-2,LIGHT);v.set(hx+2,y+3,hz-1,AMETHYST)
             v.box(hx+1,y+1,hz+1,hx+2,y+1,hz+2,TEAL)
