@@ -13,8 +13,12 @@ def sha(p):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('core','adapter','jdk','lombok','output'):p.add_argument(n,type=Path)
-    a=p.parse_args(); assert sha(a.core)=='84867ac7440a250ae897dc9115df08aae9d377b6910eecced937587dee46ed6a'
-    assert sha(a.adapter)=='22057151c38b9722ed63171ec682a3cfaf308a7422a6b35d6469d095150da12d'
+    a=p.parse_args(); assert (sha(a.core),sha(a.adapter)) in {
+        ('84867ac7440a250ae897dc9115df08aae9d377b6910eecced937587dee46ed6a',
+         '22057151c38b9722ed63171ec682a3cfaf308a7422a6b35d6469d095150da12d'),
+        ('15a0cbc9a96d65a95ca6f907a3db85e2f5c63cfc246392cda0a24ce8a004532b',
+         'c6eb8904a0e2198435e83f3f5c6e533b91e38df84ade52246b828fd5a8d3df33'),
+    }, 'unreviewed Core/adapter identity'
     assert sha(a.lombok)=='85477a4655ebb2c074a9099cfb749be454449fee564d4282610df1b85f7c508b'
     assert not a.output.exists()
     with tempfile.TemporaryDirectory() as t:
