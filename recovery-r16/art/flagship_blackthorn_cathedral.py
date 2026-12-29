@@ -15,8 +15,17 @@ SPAWNERS={}
 
 def blackthorn_cathedral():
     v=Voxels(radius=65,low=-13,high=90)
-    v.box(-38,-4,-38,38,0,38,DARK)
-    v.box(-36,0,-36,36,0,36,SLATE)
+    # Raised but irregular cathedral grounds: separate foundations for
+    # crossing, towers, choir and graveyards, with stepped rock ledges.
+    for cx,cz,r in ((0,-15,21),(0,10,24),(-24,0,17),(24,0,17),(-26,-22,13),(26,-22,13),(-27,22,12),(27,22,12)):
+        for y in range(-4,1):
+            v.octagon(cx,cz,y,y,r+(2 if y<-2 else 0),DARK if y<0 else SLATE)
+    v.box(-17,-3,-30,17,0,27,DARK);v.box(-30,-3,-10,30,0,11,DARK)
+    v.box(-4,-3,-38,4,0,-28,STONE)
+    for cx,cz,r in ((-34,-4,7),(34,-4,8),(-34,29,6),(34,29,7),(-16,33,6),(16,33,7),(-33,-9,6),(33,0,7),(-32,30,6),(32,30,6)):
+        for y in range(-4,1):
+            v.disk(cx,cz,y,y,max(2,r-(y+4)//2),STONE if y<-1 else MOSS)
+    v.box(-32,-3,11,-22,0,33,DARK);v.box(22,-3,11,32,0,33,DARK)
     # Full cruciform nave, actual clear internal sanctuary and transept.
     v.box(-15,1,-29,15,23,26,BLACK)
     v.box(-12,1,-26,12,22,23,AIR)
@@ -214,8 +223,83 @@ def blackthorn_cathedral():
             v.column(cx,z,2,6,LOG)
             v.disk(cx,z,5,6,2,LEAF);v.disk(cx,z,7,7,2,LEAF2)
     v.box(-3,1,-36,3,5,-25,AIR)
+    # Polygonal apsidal chapel at choir end: deep carved piers, lancet
+    # glazing, roof petals, accessible quiet prayer aisle and furnishings.
+    v.octagon(0,29,-3,0,11,SLATE)
+    v.octagon(0,29,1,16,10,BLACK,8)
+    v.octagon(0,29,1,15,8,AIR)
+    v.box(-4,1,24,4,8,28,AIR)
+    for dx,dz in ((10,0),(-10,0),(7,7),(-7,7),(0,10)):
+        x=dx;z=29+dz
+        pillar(v,x,z,1,17,SLATE,IVORY)
+        for y in (5,10):
+            v.box(x-1,y,z-1,x+1,y+3,z+1,SLATE)
+            v.set(x,y+1,z,RED);v.set(x,y+2,z,RED)
+            v.box(x-2,y+4,z-2,x+2,y+4,z+2,IVORY)
+        v.box(x-2,18,z-2,x+2,18,z+2,STONE)
+        v.column(x,z,19,23,BLACK);v.set(x,24,z,GOLD)
+    for y in range(17,28):
+        r=max(2,10-(y-17)*8//11)
+        v.octagon(0,29,y,y,r,SLATE,max(1,r-2))
+        if y%3==0:
+            for dx,dz in ((r,0),(-r,0),(0,r)):v.set(dx,y,29+dz,IVORY)
+    v.column(0,29,17,28,BLACK);finial(v,0,29,28,RUST)
+    for x in (-5,5):
+        v.box(x-1,1,32,x+1,1,33,WOOD);v.set(x,2,33,LANTERN)
+    # Sacristy roof gables: offset narrow edge crocket clusters and carved
+    # niches under the transept rose windows.
+    for side in (-1,1):
+        cx=side*30
+        for z in (-6,6):
+            pillar(v,cx+side*2,z,1,23,SLATE,IVORY)
+            for y in (5,12,19):v.box(cx+side,y,z-2,cx+side*3,y,z+2,STONE)
+        for z in range(-8,9,4):
+            y=25+round(4*(1-abs(z)/8))
+            v.box(cx,y-1,z-1,cx+side*2,y+1,z+1,BLACK)
+            v.set(cx+side*2,y+2,z,GOLD)
+        # small open side burial garden and an independently supported arched canopy
+        x=side*36
+        v.box(x-3,-3,-5,x+3,0,5,STONE)
+        for xx in (x-2,x+2):
+            for z in (-4,4):pillar(v,xx,z,1,7,SLATE,IVORY)
+        for z in (-4,4):arch(v,x,1,z,2,5,1,IVORY,SLATE)
+        v.box(x-3,8,-5,x+3,8,5,SLATE)
+        v.box(x-1,1,1,x+1,1,3,STONE);v.set(x,2,2,LANTERN)
+    # Broad central crossing filled with floor mosaic and distinct choir stalls,
+    # leaving existing sanctuary access open; clergy's alcoves complement nave.
+    mosaic(v,0,0,0,8,SLATE,RUST)
+    for side in (-1,1):
+        for z in (13,17,21):
+            x=side*9
+            v.box(x-1,1,z-1,x+1,1,z+1,WOOD)
+            v.box(x-1,2,z+1,x+1,2,z+1,WOOD)
+            v.set(x,3,z+1,LANTERN)
+    # New apse is reached from a narrow side passage, not the previously
+    # blocked altar or the crypt access; retain the old rear descent.
+    v.box(7,0,19,9,0,31,CUT);v.box(7,1,19,9,4,31,AIR)
+    v.box(4,0,29,8,0,31,CUT);v.box(4,1,29,8,4,31,AIR)
+    v.box(0,0,30,1,0,32,CUT)
+    for z in range(32,23,-1):
+        y=round(-8*(32-z)/8)
+        v.box(-1,-11,z,1,y,z,STONE);v.box(-1,y+1,z,1,y+3,z,AIR)
     for label,x,y,z in [('Pilgrim road',0,1,-38),('Nave entrance',0,1,-23),('West transept',-18,1,0),('East transept',18,1,0),('Choir altar',0,3,18),('Bell stair',-29,2,-25),('Bell gallery',ex,25,ez),('West cloister',-27,1,12),('East garden',27,1,12),('Sepulchral descent',0,1,32),('Sepulchral chamber',0,-7,16)]:
         v.goal(label,x,y,z)
+    # Tall tower panels have relief slender tracery at all four faces.
+    # Layered arches are not uniform horizontal colored stripes alone.
+    for cx,h in ((-26,48),(26,54)):
+        for side in (-1,1):
+            x=cx+side*8
+            for y in range(12,h-5,10):
+                for z in (-25,-19):pillar(v,x+side*2,z,y-1,y+5,SLATE,IVORY)
+                v.box(x+side*2,y+5,-24,x+side*2,y+5,-20,IVORY)
+                v.box(x+side*2,y+6,-23,x+side*2,y+6,-21,STONE)
+                v.set(x+side*2,y+7,-22,GOLD)
+                v.box(x+side*1,y,-24,x+side*1,y+3,-20,RED)
+                v.column(x+side*2,-22,y,y+4,SLATE)
+    # Restore original bell staircase throat after outer molding.
+    ex,ez=supported_spiral(v,-26,-22,1,24,3)
+    v.box(ex,25,ez,ex,27,ez,AIR)
+    v.goal('Apsidal prayer aisle',6,1,30)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
