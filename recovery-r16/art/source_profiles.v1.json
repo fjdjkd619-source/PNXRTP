@@ -778,7 +778,7 @@
     {
       "profileId": "moonrift_cliff_sanctuary",
       "sourcePath": "recovery-r16/art/flagship_moonrift_cliff_sanctuary.py",
-      "gitBlobSha1": "15dcf2f5a143903640a6547850c1754ec20b305c",
+      "gitBlobSha1": "8d3b7294fc6736f48984103e857820c8daf991ba",
       "featureRootId": "fantasy_moonrift_cliff_sanctuary",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/moonrift_cliff_sanctuary.v1.authoring.json",
@@ -787,13 +787,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=2; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=225",
-          "route_goals=12/12 walkable and reachable",
-          "dimensions=59x62x59; explicit_cells=55903; occupied_nonair=41338",
-          "two exact repeated row SHA256 061c2dd03f0f96c4db52e5f76567cbac36933770767bd3ef87fd0aafa17205e5",
+          "water_cells=77; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=178",
+          "route_goals=14/14 walkable and reachable",
+          "dimensions=71x82x74; explicit_cells=108350; occupied_nonair=92269",
+          "two exact repeated row SHA256 40a4fc05ca8fc8124e0f2e5d78c6491b6b9844766476a4f60eff375956af931e",
           "negative disconnected and water breach rejected",
-          "asymmetric carved rock massif, deep triple arch, relief crescent, tiered rock galleries, internal nave and altar, upper shrine connected by real stair, secret lower star chamber; final exterior and both directional sections visually inspected"
+          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -804,7 +804,7 @@
     {
       "profileId": "rimepass_cliff_town",
       "sourcePath": "recovery-r16/art/flagship_rimepass_cliff_town.py",
-      "gitBlobSha1": "d462b34e53b7707e2ccd9a3fc1027aec29140607",
+      "gitBlobSha1": "0b82b49d9f759ae76bbb6bf40b1d69c47b070cf4",
       "featureRootId": "fantasy_rimepass_cliff_town",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/rimepass_cliff_town.v1.authoring.json",
@@ -813,13 +813,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=418",
-          "route_goals=22/22 walkable and reachable",
-          "dimensions=107x63x77; explicit_cells=166483; occupied_nonair=126404",
-          "two exact repeated row SHA256 90f399e0abd30e0b222bbbb07ffce4855e41796c0c48c2c5252b6219774bd98e",
-          "negative disconnected rejected",
-          "two alpine mountain districts with lower covered commercial streets and upper inhabited terraces, distinct market, artisans, houses, civic hall and winter shrine, three canyon crossings and a lower crypt; earlier authored exterior inspected and improved with additional district buildings"
+          "water_cells=207; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=722",
+          "route_goals=27/27 walkable and reachable",
+          "dimensions=128x69x81; explicit_cells=222169; occupied_nonair=182259",
+          "two exact repeated row SHA256 dcfc9c1a56cd4ff2152942543ad549d27a58256d197a6f6c4f17099931915d34",
+          "negative disconnected and water breach rejected",
+          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -830,7 +830,7 @@
     {
       "profileId": "wyrmjaw_ossuary",
       "sourcePath": "recovery-r16/art/flagship_wyrmjaw_ossuary.py",
-      "gitBlobSha1": "60150b5b07a6f309317b4ac6b3ac201b56997634",
+      "gitBlobSha1": "92122bff5fde0224678980ef36f03e9084f63de2",
       "featureRootId": "fantasy_wyrmjaw_ossuary",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/wyrmjaw_ossuary.v1.authoring.json",
@@ -840,12 +840,12 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=18; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=40",
-          "route_goals=14/14 walkable and reachable; two spawner holder approaches",
-          "dimensions=55x50x60; explicit_cells=36967; occupied_nonair=26649",
-          "two exact repeated row SHA256 413b689b5204d9b328525fe8157c51c174a1e5168dd37a71a31aa11ee87d0fd1",
+          "terrain_clearance_applied=true; failed=[]; added=0",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=65x66x60; explicit_cells=68272; occupied_nonair=56914",
+          "two exact repeated row SHA256 445e06638f91cefb787b0415aea1807bf783a118cd702cd0964833cd1685d245",
           "negative disconnected and water breach rejected",
-          "fossil jaw with sculpted horn silhouette; actual three descending levels, maze, side sarcophagi, concealed treasure shrine and two spawner holders. Initial render inspected and silhouette subsequently improved"
+          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
         ],
         "claims": [
           "synthetic author geometry only",
