@@ -13,8 +13,9 @@ def main():
  parser.add_argument('--exterior-beehive',action='store_true',help='one verified frozen exterior Beehive NBT only, no actor dispatch')
  parser.add_argument('--mixed-capture',action='store_true',help='marked actual native mixed RUNNING capture only, no ACK')
  parser.add_argument('--mixed-settle',action='store_true',help='distinct marked held actual native SETTLED using exact independent pinned terrain and ordered callback evidence; no ACK or release')
+ parser.add_argument('--durable-members',action='store_true',help='additional marked actual member receipt commitment, no ACK')
  parser.add_argument('--resource-packs',type=pathlib.Path,help='optional owner-private exact three resource packs for actual server stack load witness')
- args=parser.parse_args();assert not args.native_hold or args.immutable_native;assert not args.exterior_beehive or args.native_hold;assert not args.mixed_capture or args.exterior_beehive;assert not args.mixed_settle or args.mixed_capture;use_native=args.native_derived or args.immutable_native;
+ args=parser.parse_args();assert not args.native_hold or args.immutable_native;assert not args.exterior_beehive or args.native_hold;assert not args.mixed_capture or args.exterior_beehive;assert not args.mixed_settle or args.mixed_capture;assert not args.durable_members or args.mixed_settle;use_native=args.native_derived or args.immutable_native;
  for key in ('JDK_JAVA_OPTIONS','JAVA_TOOL_OPTIONS','_JAVA_OPTIONS'):
   if 'pnxterra.' in os.environ.get(key,'') or 'pnx.terra.' in os.environ.get(key,''):raise ValueError('Conflicting inherited diagnostic property in '+key)
  core,adapter,pack,jdk,lombok,out=(getattr(args,n).resolve() for n in ('core','adapter','pack','jdk','lombok','output'));assert not out.exists();out.mkdir();cl=out/'adapter-classes';cl.mkdir()
@@ -24,7 +25,7 @@ def main():
  isolated=out/'core-identity';isolated.mkdir();copied=isolated/core.name;shutil.copy2(core,copied)
  assert hashlib.sha256(core.read_bytes()).digest()==hashlib.sha256(copied.read_bytes()).digest();core=copied
  src=HERE.parent/'source/org/powernukkitx/terra'
- names=['TerraGenerator.java','crosschunk/runtime/PnxGenerationJournalRuntime.java','crosschunk/finalize/PnxCrossChunkFinalizer.java','crosschunk/finalize/RealTerraEnvelopeReadinessDiagnostic.java','crosschunk/physics/NativeFrontierCheckpoint.java','crosschunk/physics/ColdPendingNativePreflight.java','crosschunk/physics/InitialPhysicsNativeFrontierReceipt.java','crosschunk/journal/pnx/PnxBlockEntityIntentApplier.java']
+ names=['TerraGenerator.java','crosschunk/runtime/PnxGenerationJournalRuntime.java','crosschunk/finalize/PnxCrossChunkFinalizer.java','crosschunk/finalize/RealTerraEnvelopeReadinessDiagnostic.java','crosschunk/physics/NativeFrontierCheckpoint.java','crosschunk/physics/NativeEnvelopeDurableMemberProof.java','crosschunk/physics/NativeEnvelopeDurableRecoveryProof.java','crosschunk/physics/ColdPendingNativePreflight.java','crosschunk/physics/InitialPhysicsNativeFrontierReceipt.java','crosschunk/journal/pnx/PnxBlockEntityIntentApplier.java']
  sources=[str(src/p) for p in names]
  if use_native:
   # Reapply only the older journal-only diagnostic, to reviewed exact current sources.
@@ -81,6 +82,7 @@ def main():
   if args.exterior_beehive:native_flags+=['-Dpnxterra.testOnly.realEnvelopeExteriorBeehive=true']
   if args.mixed_capture:native_flags+=['-Dpnxterra.testOnly.realEnvelopeMixedCapture=true','-Dpnxterra.privategroup.nativeEnvelopeWarmTest=true','-Dpnxterra.privategroup.nativeEnvelopeRunningTest=true','-Dpnxterra.privategroup.nativeEnvelopeDispatchTest=true']
   if args.mixed_settle:native_flags+=['-Dpnxterra.testOnly.realEnvelopeMixedSeal=true','-Dpnxterra.privategroup.nativeEnvelopeSettledTest=true']
+  if args.durable_members:native_flags+=['-Dpnxterra.testOnly.realEnvelopeDurableMemberSeal=true']
   proc=subprocess.Popen([str(jdk/'bin/java'),*native_flags,'-XX:ActiveProcessorCount=3','-Xms512m','-Xmx2560m','-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true','-Dpnx.terra.captureGenerationIdentity=true','-Dpnxterra.testOnly.realEnvelopeReadiness=true','-jar',str(core),'--disable-ansi'],cwd=work,stdin=subprocess.PIPE,stdout=f,stderr=subprocess.STDOUT)
   try:
    # Capture actual process resource counters every ten seconds from the runner's
@@ -111,7 +113,7 @@ def main():
      (out/'process-memory.txt').write_text('\n'.join(l for l in status.read_text().splitlines() if l.startswith(('VmHWM:','VmRSS:','Threads:')))+'\n')
      assert pathlib.Path(f'/proc/{proc.pid}/cwd').resolve()==work and str(core).encode() in pathlib.Path(f'/proc/{proc.pid}/cmdline').read_bytes().split(b'\0')
     finally:proc.kill();proc.wait(timeout=30)
-   result={'verdict':verdict,'seconds':round(time.monotonic()-start,2),'child_exit':proc.returncode,'scope':'disposable actual full-reach held SETTLED only; no ACK, release or host' if args.mixed_settle else 'disposable actual full-reach mixed RUNNING capture only; no settlement, ACK, release or host' if args.mixed_capture else 'disposable full-reach Terra readiness only, no host or native effects','mixed_capture':args.mixed_capture,'mixed_settle':args.mixed_settle,'native_hold':args.native_hold,'exterior_beehive':args.exterior_beehive,'mode':'immutable-group-native' if args.immutable_native else 'ordinary-native-derived' if args.native_derived else 'ordinary-canonical'};(out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
+   result={'verdict':verdict,'seconds':round(time.monotonic()-start,2),'child_exit':proc.returncode,'scope':'disposable actual full-reach held SETTLED only; no ACK, release or host' if args.mixed_settle else 'disposable actual full-reach mixed RUNNING capture only; no settlement, ACK, release or host' if args.mixed_capture else 'disposable full-reach Terra readiness only, no host or native effects','mixed_capture':args.mixed_capture,'mixed_settle':args.mixed_settle,'durable_members':args.durable_members,'native_hold':args.native_hold,'exterior_beehive':args.exterior_beehive,'mode':'immutable-group-native' if args.immutable_native else 'ordinary-native-derived' if args.native_derived else 'ordinary-canonical'};(out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
   finally:
    if proc.poll() is None:proc.kill();proc.wait(timeout=30)
  assert verdict==('SETTLED' if args.mixed_settle else 'CAPTURED' if args.mixed_capture else 'HELD' if args.native_hold else 'READY'), 'real Terra readiness not accepted; inspect exact diagnostic result'

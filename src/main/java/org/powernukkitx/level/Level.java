@@ -3767,6 +3767,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private boolean captureLiquidSchedule,captureWaterloggedSchedule,captureActualMixed,actualMixedSealAuthorized,liquidSealAttempted,liquidSchedulesSealed,scheduleSealing;
         private Chunk scheduleSealMember;
         private Map<Long,Set<Integer>> actualMixedProtectedColumns;
+        private Map<Long,String> actualDurableMemberProofs;
         private final List<NativeLiquidScheduledIntent> capturedLiquidSchedules=new ArrayList<>();
         private final List<NativeActualMixedCallback> capturedActualMixedCallbacks=new ArrayList<>();
         private GenerationEnvelopePhaseReceipt runningPhase,requestedSettled,settledPhase;
@@ -4085,6 +4086,34 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             if(!captureActualMixed)return null;
             if(!actualMixedSealAuthorized||actualMixedProtectedColumns==null)throw new IllegalStateException("Missing actual mixed metadata witness");
             return actualMixedProtectedColumns.getOrDefault(c.getIndex(),Set.of());
+        }
+        /** A separately marked actual durable receipt extension; the adapter
+         * owes the independent terrain, queue, actor and metadata proof.
+         * Core grants only same-group bounded extra-data storage authority. */
+        public void authorizeActualDurableMemberProofsForFixture(Map<Long,String> independentlyProved){
+            requireDispatchRoles();
+            if(!captureActualMixed||!actualMixedSealAuthorized||actualMixedProtectedColumns==null
+                    ||!liquidSchedulesSealed||settlementAttempted||actualDurableMemberProofs!=null
+                    ||!Boolean.getBoolean("pnxterra.testOnly.realEnvelopeDurableMemberSeal")
+                    ||!independentlyProved.keySet().equals(members.keySet()))
+                throw new IllegalStateException("Unverified actual durable member proof scope");
+            var proof=Map.copyOf(independentlyProved);
+            for(var e:proof.entrySet()){
+                var c=members.get(e.getKey());String value=e.getValue();
+                String prefix="pnxterra-native-envelope-member-proof-v1|"+hold.groupIdentity()+"|"+c.getX()+"|"+c.getZ()+"|";
+                if(value.length()>2048||!value.startsWith(prefix)||!value.contains("|SETTLED|")
+                        ||!value.chars().allMatch(ch->ch>=32&&ch<=126)||c.getExtraData().contains("pnxterra:native-envelope-member-proof-v1"))
+                    throw new IllegalStateException("Foreign or already existing actual durable member proof");
+            }
+            actualDurableMemberProofs=proof;
+        }
+        @ApiStatus.Internal public String settlementDurableMemberProof(Chunk c){
+            requireSettlementAdmission();
+            if(members.get(c.getIndex())!=c)throw new IllegalStateException("Foreign durable member proof");
+            boolean marked=Boolean.getBoolean("pnxterra.testOnly.realEnvelopeDurableMemberSeal");
+            if(captureActualMixed&&marked&&actualDurableMemberProofs==null)
+                throw new IllegalStateException("Missing actual durable member proof");
+            return actualDurableMemberProofs==null?null:actualDurableMemberProofs.get(c.getIndex());
         }
         /** Narrow marked actual fixture permission to prove queued deletions
          * are already native storage no-ops; never authorizes real deletion. */

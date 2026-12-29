@@ -578,7 +578,9 @@ public final class LevelDBStorage {
         if(!(group.getFirst().getProvider() instanceof LevelDBProvider provider)||provider.getStorage()!=this)
             throw new IOException("Foreign native envelope storage");
         var level=group.getFirst().getLevel();
+        final String memberProofKey="pnxterra:native-envelope-member-proof-v1";
         var metadata=new HashMap<Chunk,CompoundTag>();
+        var newMemberProofs=new HashMap<Chunk,String>();
         try(var snapshot=db.getSnapshot()){
             var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
             for(var c:group){
@@ -610,7 +612,14 @@ public final class LevelDBStorage {
                     }
                     if(!expected.equals(c.getExtraData().toNetwork()))
                         throw new IOException("Native raw/live metadata differs outside certified seasonal columns at "+c.getX()+","+c.getZ());
-                    metadata.put(c,c.getExtraData().copy().putString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY,settled.encode()));
+                    var finalMeta=c.getExtraData().copy().putString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY,settled.encode());
+                    String memberProof=reservation.settlementDurableMemberProof(c);
+                    if(memberProof!=null){
+                        if(map.containsKey(memberProofKey)||finalMeta.contains(memberProofKey))
+                            throw new IOException("Unexpected preexisting native member receipt");
+                        finalMeta.putString(memberProofKey,memberProof);newMemberProofs.put(c,memberProof);
+                    }
+                    metadata.put(c,finalMeta);
                 }
             }
         }
@@ -641,7 +650,9 @@ public final class LevelDBStorage {
             // Override the effect-owner serialized RUNNING metadata within
             // this same batch. The remaining members receive only this key.
             for(var c:group){
-                if(!metadata.get(c).copy().putString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY,running.encode()).toNetwork().equals(c.getExtraData().toNetwork()))
+                var before=metadata.get(c).copy().putString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY,running.encode());
+                if(newMemberProofs.containsKey(c))before.remove(memberProofKey);
+                if(!before.toNetwork().equals(c.getExtraData().toNetwork()))
                     throw new IOException("Native envelope metadata changed during serialization");
                 batch.put(LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData()),LevelDBChunkSerializer.INSTANCE.writeBigEndian(metadata.get(c)));
             }
@@ -660,7 +671,10 @@ public final class LevelDBStorage {
         // successful synchronous batch, never on a failed or uncertain commit.
         confirmActorDeletions(certifiedAbsentDeletions);
         // Never restore RUNNING after a potentially committed SETTLED.
-        for(var c:group)c.getExtraData().putString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY,settled.encode());
+        for(var c:group){
+            c.getExtraData().putString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY,settled.encode());
+            if(newMemberProofs.containsKey(c))c.getExtraData().putString(memberProofKey,newMemberProofs.get(c));
+        }
         for(var state:snapshots){
             IChunk c=state.chunk();
             if(state.biomeVersion()>=0)c.getBiomeState().markStorageSaved(state.biomeVersion());

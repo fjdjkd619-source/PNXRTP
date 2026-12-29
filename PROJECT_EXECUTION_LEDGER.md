@@ -1105,3 +1105,6 @@ Real full reach first run1440 source anchors,387.31s refused before PENDING due 
 
 ### Stage129b — real full-reach mixed held SETTLED and detached cold proof
 Actual312.21s native held12,990 callbacks,60 changed cells,380 scheduled; 2 absent actor deletions certified twice. Independent stopped600 keys20 changed,4 predicted sections4 queue12 seasonal+phase metadata,17 protected columns126 stale checked rows1 frozen exterior. Exact cold51.10s, same 600/20 and WAL352570 CRC1440 source anchors ACK0. No publication or ordinary cold recovery. Stage130 atomic per-member proof committed only in next actual marked scope.
+
+### Stage130 — actual native member metadata atomically bound
+Actual374.31s native held12, exact phase commitment to initial/final member proofs; independent stopped600 raw keys20 expected changes,12 terrain380 schedules17 columns1 frozen Beehive. Three durable metadata mutations rejected. Actual detached no external TSV cold11.08s safely refused real pending exterior tile lifecycle, unchanged WAL ACK0. Next certify retained exact cold Beehive, not arbitrary actor bypass.

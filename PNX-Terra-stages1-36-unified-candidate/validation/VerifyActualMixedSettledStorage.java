@@ -12,6 +12,9 @@ import org.powernukkitx.level.DimensionEnum;
 import org.powernukkitx.level.format.leveldb.LevelDBActorStorage;
 import org.powernukkitx.registry.Registries;
 import org.powernukkitx.terra.crosschunk.physics.InitialPhysicsNativeFrontierReceipt;
+import org.powernukkitx.terra.crosschunk.physics.NativeEnvelopeDurableMemberProof;
+import org.powernukkitx.terra.crosschunk.physics.NativeFrozenTickCheckpoint;
+import org.powernukkitx.nbt.tag.CompoundTag;
 
 /** Independent stopped native SETTLED proof for the actual mixed diagnostic.
  * Verify full raw terrain, raw queue multiplicities including stale checked
@@ -30,7 +33,8 @@ public final class VerifyActualMixedSettledStorage {
         return out;
     }
     public static void main(String[] args)throws Exception{
-        must(args.length==8,"stopped SETTLED db, new raw-copy path, PENDING receipt.tsv, sealed queue.tsv, same-run RUNNING raw.tsv, independent terrain.tsv, predicted diff.tsv, expected ordered schedules.tsv");
+        boolean durable=args.length==9&&args[8].equals("--durable-members");
+        must(args.length==8||durable,"stopped SETTLED db, new raw-copy path, PENDING receipt.tsv, sealed queue.tsv, same-run RUNNING raw.tsv, independent terrain.tsv, predicted diff.tsv, expected ordered schedules.tsv [--durable-members]");
         var pending=Path.of(args[2]);var sealed=Path.of(args[3]);var receipt=InitialPhysicsNativeFrontierReceipt.decode(Files.readAllLines(pending).getFirst());
         var hold=GenerationPublicationHold.createEnvelope(receipt.identity(),receipt.owners().owners().stream().map(p->new GenerationPublicationHold.Owner(p.x(),p.z())).toList());
         var phase=GenerationEnvelopePhaseReceipt.decode(Files.readAllLines(sealed).getFirst());var running=GenerationEnvelopePhaseReceipt.pending(hold).begin();
@@ -65,6 +69,7 @@ public final class VerifyActualMixedSettledStorage {
         for(var p:expectedSchedules.keySet())expectedChanged.add(key(p,LevelDBKeyUtil.PENDING_TICKS.getKey(p.x(),p.z())));
         var copy=Path.of(args[1]);VerifyNativeEnvelopePhaseStorage.copy(Path.of(args[0]),copy);
         Registries.BLOCK.init();var changed=new HashSet<K>();int checked=0,stale=0,tiles=0,total=0,protectedColumns=0;
+        var durableProofs=new TreeMap<ChunkPos,NativeEnvelopeDurableMemberProof>();
         try(DB db=new Iq80DBFactory().open(copy.toFile(),VerifyNativeEnvelopePhaseStorage.options());var s=db.getSnapshot()){
             var opt=new ReadOptions().verifyChecksums(true).snapshot(s);var raw=new PredictActualR16MixedGravity.Raw(db,opt,all,effect);
             for(var p:all){
@@ -78,7 +83,21 @@ public final class VerifyActualMixedSettledStorage {
                     var updated=rawSurface.clone();for(var index:indices){must(updated[index]==0,"unexpected baseline protection state");updated[index]=-1;protectedColumns++;}
                     expectedMeta=expectedMeta.toBuilder().putIntArray("terra:seasonal_surface_v1",updated).build();
                 }
-                must(a.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(running.encode())&&b.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(phase.encode())&&b.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode())&&b.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())&&expectedMeta.equals(VerifyNativeEnvelopePhaseStorage.withoutPhase(b)),"independently predicted phase/seasonal metadata mismatch "+p);
+                var finalMeta=VerifyNativeEnvelopePhaseStorage.withoutPhase(b);
+                if(durable){
+                    String key=NativeEnvelopeDurableMemberProof.EXTRA_DATA_KEY;
+                    must(!a.containsKey(key)&&b.containsKey(key),"unexpected durable native proof presence "+p);
+                    var baseTag=CompoundTag.fromNetwork(a);
+                    var initialTicks=new NativeFrozenTickCheckpoint.Proof(new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(initial[3]),Long.parseLong(initial[4]),initial[5],initial[6]),new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(initial[7]),Long.parseLong(initial[8]),initial[9],initial[10]));
+                    var finalTicks=new NativeFrozenTickCheckpoint.Proof(new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(expected[2]),Long.parseLong(expected[3]),expected[4],expected[5]),new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(expected[6]),Long.parseLong(expected[7]),expected[8],expected[9]));
+                    var initialProof=new NativeEnvelopeDurableMemberProof(receipt.identity(),p,new NativeEnvelopeDurableMemberProof.Snapshot(initial[2],initialTicks,initial[11].equals("-")?null:initial[11],NativeEnvelopeDurableMemberProof.metadataIdentity(baseTag)),null);
+                    var predicted=initialProof.settlePredicted(terrain.get(p),finalTicks,baseTag,indices);
+                    var actualProof=NativeEnvelopeDurableMemberProof.decode(b.getString(key));
+                    must(actualProof.equals(predicted)&&actualProof.settled().metadata().equals(NativeEnvelopeDurableMemberProof.metadataIdentity(CompoundTag.fromNetwork(b))),"independent final durable member proof differs "+p);
+                    must(durableProofs.put(p,predicted)==null,"duplicate durable member proof");
+                    var builder=finalMeta.toBuilder();builder.remove(key);finalMeta=builder.build();
+                }
+                must(a.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(running.encode())&&b.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(phase.encode())&&b.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode())&&b.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())&&expectedMeta.equals(finalMeta),"independently predicted phase/seasonal metadata mismatch "+p);
                 must(raw.digest(p).equals(terrain.get(p)),"full independent settled raw terrain differs "+p);
                 must(Integer.parseInt(initial[3])==0&&Integer.parseInt(initial[7])==0,"unexpected baseline queues");
                 var ticks=VerifyNativeLiquidCaptureStorage.checkQueue(db.get(LevelDBKeyUtil.PENDING_TICKS.getKey(x,z),opt),"scheduled",expected,2,x,z);
@@ -99,6 +118,10 @@ public final class VerifyActualMixedSettledStorage {
             }
         }
         must(checked==600&&total==380&&tiles==1&&stale==126&&protectedColumns==17&&changed.equals(expectedChanged),"native raw SETTLED key shape/count differs changed="+changed+" expected="+expectedChanged);
+        if(durable){
+            must(durableProofs.size()==12&&phase.effectsSha256().equals(NativeEnvelopeDurableMemberProof.settlementIdentity(receipt,durableProofs)),"durable native member manifest differs from phase");
+            System.out.printf("ACTUAL_RAW_DURABLE_MEMBER_SETTLEMENT_PASS members=%d identity=%s%n",durableProofs.size(),phase.effectsSha256());
+        }
         System.out.printf("ACTUAL_MIXED_RAW_SETTLED_PASS members=12 fullTerrain=12 schedules=%d checkedStale=%d rawKeys=%d changedKeys=%d sections=%d queues=%d metadata=12 protectedColumns=%d frozenExteriorTiles=%d identity=%s%n",total,stale,checked,changed.size(),sectionKeys.size(),expectedSchedules.size(),protectedColumns,tiles,receipt.identity());
     }
 }

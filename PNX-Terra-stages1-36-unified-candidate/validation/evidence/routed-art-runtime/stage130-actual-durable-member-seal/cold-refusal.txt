@@ -1,0 +1,2 @@
+>   23:53:02 [main] [ERROR] [ActualTerraColdDurableWitness]: ACTUAL_TERRA_COLD_HELD_FAIL
+java.io.IOException: Native durable recovery participant changed ChunkPos[x=0, z=-1]
