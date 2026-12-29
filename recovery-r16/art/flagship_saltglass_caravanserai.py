@@ -2,6 +2,7 @@
 Author geometry only, not a feature registration or a climate-specific native proof.
 """
 from architecture import *
+from architecture_study03 import supported_stair
 ROOT="fantasy_saltglass_caravanserai"
 CHESTS={
     (-19,2,6):("Saltglass Dyer's Assortment",[(4,"lapis_lazuli",3),(13,"string",3),(22,"gold_ingot",1)]),
@@ -214,6 +215,16 @@ def caravanserai():
     for x in (-18,18):
         for z in (-12,12):
             v.box(x-2,2,z-1,x+2,2,z,WOOD);v.set(x-1,3,z,LANTERN)
+    # A true upper lodging gallery on the eastern terrace, and distinct
+    # western dyer loft with drying racks and work benches.
+    v.box(17,7,-12,25,7,-6,CUT)
+    supported_stair(v,18,-5,18,-13,1,7,3,IVORY)
+    v.box(20,8,-11,24,8,-10,WOOD);v.set(22,9,-11,BOOK)
+    v.box(-25,7,-12,-17,7,-5,WOOD)
+    supported_stair(v,-24,-4,-24,-13,1,7,3,CUT)
+    v.box(-21,8,-10,-18,8,-9,WOOD);v.set(-19,9,-10,AMETHYST)
+    v.goal('east lodging mezzanine',22,8,-8)
+    v.goal('west dyer upper drying loft',-21,8,-7)
     v.goal('outer caravan stair',0,-3,-34)
     for name,x,y,z in [('Iwan road',0,1,-23),('Caravan gathering court',0,1,-4),('West shaded arcade',-11,2,-11),('East shaded arcade',11,2,-11),('Dyer room',-21,2,6),('Eastern lodgings',19,2,0),('Northern market',0,2,20),('Hidden cistern',0,-5,13)]:
         v.goal(name,x,y,z)
