@@ -133,6 +133,22 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
                 verifyBoundaryPins();claim.verifyPinnedBoundary();
                 finalTerrain=Map.copyOf(predictor.predict(Map.copyOf(physical)));
                 checkNotTerminal();
+                if(Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptOnlyTest")){
+                    if(boundary.isEmpty())throw new IOException("Marked boundary receipt requires an exterior");
+                    checkpoint=WarmPreparedNativeCheckpoint.armBoundaryReceiptOnly(level,runtime,claim,(receipt,ticks)->{
+                        StringBuilder data=new StringBuilder(receipt.encode()).append('\n');
+                        for(var e:new TreeMap<>(ticks).entrySet()){
+                            var q=e.getValue();data.append(e.getKey().x()).append('\t').append(e.getKey().z());
+                            for(var t:List.of(q.scheduled(),q.random()))data.append('\t').append(t.count()).append('\t').append(t.clock()).append('\t').append(t.nativeIdentity()).append('\t').append(t.delayIdentity());
+                            data.append('\n');
+                        }
+                        Files.writeString(Path.of("boundary-pending-proof.tsv"),data,StandardOpenOption.CREATE_NEW);
+                    });
+                    verifyBoundaryPins();claim.verifyPinnedBoundary();var proof=checkpoint.verify();
+                    if(runtime.journal().stats().appliedChunkCount()!=0)throw new IOException("Receipt-only fixture manufactured ACK");
+                    System.out.printf("FIXTURE_V4_BOUNDARY_PENDING_DURABLE owners=%d boundary=%d rawCells=%d ACK=0%n",owners.size(),boundary.size(),proof.inspectedCells());
+                    return; // controlled fixture termination, no public COMPLETE
+                }
                 checkpoint=WarmPreparedNativeCheckpoint.arm(level,runtime,claim);
                 checkNotTerminal();verifyBoundaryPins();claim.verifyPinnedBoundary();
                 nativeBatch=checkpoint.startDryNativeEffects();

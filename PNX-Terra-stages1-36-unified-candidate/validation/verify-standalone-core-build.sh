@@ -209,6 +209,7 @@ java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/cross
 java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsOwnerClosureTest.java"
 java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsInboundBoundaryTest.java"
 java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsGroupReceiptTest.java"
+java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsBoundaryReceiptTest.java"
 java -XX:ActiveProcessorCount=2 -Xmx384m -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/validation/ShippedChunkAccessProbe.java"
 java -XX:ActiveProcessorCount=2 -Xmx512m -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/validation/ShippedRegistryDelegateProbe.java"
 if [[ -n "$EXACT_INVENTORY" ]]; then

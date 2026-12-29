@@ -33,6 +33,8 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static final List<ChunkPos> REQUESTED=NativeFencedInitialPhysicsGroupProbe.REQUESTED;
     static final boolean BOUNDARY_MODE=Boolean.getBoolean("pnxterra.privategroup.boundaryHookTest");
     static final boolean MUTATE_BOUNDARY=Boolean.getBoolean("pnxterra.privategroup.boundaryMutationTest");
+    static final boolean RECEIPT_ONLY=Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptOnlyTest");
+    static final boolean RECEIPT_MUTATION=Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptMutationTest");
     static final Set<ChunkPos> BOUNDARY=boundary();
     static final List<ChunkPos> ALL=all();
     static Set<ChunkPos> boundary(){var out=new TreeSet<ChunkPos>();if(BOUNDARY_MODE){for(var p:OWNERS)out.addAll(List.of(new ChunkPos(p.x()-1,p.z()),new ChunkPos(p.x()+1,p.z()),new ChunkPos(p.x(),p.z()-1),new ChunkPos(p.x(),p.z()+1)));out.removeAll(OWNERS);}return Set.copyOf(out);}
@@ -128,7 +130,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             var gen=(HookGenerator)level.getGenerator();
             gen.runtime=PnxGenerationJournalRuntime.open(Path.of("fixture-wal"),level,0);
             boolean cold=System.getProperty("pnxterra.privategroup.mode","").equals("actual-hook-cold");
-            if(cold){cold(level,gen);return;}
+            if(cold){if(RECEIPT_ONLY)coldReceipt(level,gen);else cold(level,gen);return;}
             var j=gen.runtime.journal();var world=gen.runtime.worldKey();
             for(var p:ALL){
                 if(BOUNDARY.contains(p)){j.appendAnchorStarted(world,p);j.appendAnchorCompleted(world,p);continue;}
@@ -141,7 +143,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             }
             FixtureWarmGroupPublication.install(level,gen.runtime,REQUESTED,OWNERS,BOUNDARY,exact->{
                 var expected=new TreeMap<ChunkPos,String>();
-                for(var e:exact.entrySet())expected.put(e.getKey(),hash(e.getValue(),true,false));
+                for(var e:exact.entrySet())expected.put(e.getKey(),hash(e.getValue(),!RECEIPT_ONLY,false));
                 yes(gen.boundaryBaseline.keySet().equals(BOUNDARY),"native frontier actual storage callbacks missing");var allExpected=new TreeMap<>(expected);allExpected.putAll(gen.boundaryBaseline);
                 StringBuilder rows=new StringBuilder();for(var e:allExpected.entrySet())rows.append(e.getKey().x()).append('\t').append(e.getKey().z()).append('\t').append(e.getValue()).append('\n');
                 Files.writeString(Path.of("independent-final.tsv"),rows,StandardOpenOption.CREATE_NEW);
@@ -175,6 +177,40 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             });
         }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
     },20);}
+    void coldReceipt(Level level,HookGenerator gen){
+        var futures=OWNERS.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
+        CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{
+            try{
+                yes(error!=null&&futures.stream().allMatch(CompletableFuture::isCompletedExceptionally),"V4 held owner escaped public COMPLETE");
+                var lines=Files.readAllLines(Path.of("boundary-pending-proof.tsv"));var expected=InitialPhysicsGroupReceipt.decode(lines.getFirst());
+                yes(expected.hasBoundaryProjections()&&expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&lines.size()==5,"independent V4 receipt checkpoint");
+                var ticks=new TreeMap<ChunkPos,NativeFrozenTickCheckpoint.Proof>();for(var row:lines.subList(1,lines.size())){
+                    var t=row.split("\t");yes(t.length==10,"exact independent tick proof row");var p=new ChunkPos(Integer.parseInt(t[0]),Integer.parseInt(t[1]));
+                    ticks.put(p,new NativeFrozenTickCheckpoint.Proof(new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(t[2]),Long.parseLong(t[3]),t[4],t[5]),new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(t[6]),Long.parseLong(t[7]),t[8],t[9])));
+                }
+                var physical=new TreeMap<ChunkPos,Chunk>();var nativeInputs=new TreeMap<ChunkPos,InitialPhysicsOwnerClosure.Projection>();var wal=new TreeMap<ChunkPos,InitialPhysicsOwnerClosure.Projection>();var j=gen.runtime.journal();var world=gen.runtime.worldKey();
+                if(RECEIPT_MUTATION){var q=new TreeSet<>(BOUNDARY).getFirst();int x=q.x()*16+8,z=q.z()*16+8;
+                    j.appendPlacement(new PlacementRecord(new PlacementKey(world,20261228,q,"private_group_fixture","cold_boundary_mutation",x,80,z,0,2),List.of(new BlockWrite(x,80,z,0,PnxBlockStateCodec.encode(org.powernukkitx.block.BlockAir.STATE))),List.of(),List.of()));}
+                for(var p:ALL){var records=j.placementsFor(p);var digest=PlacementDigest.compute(records,p);yes(digest.equals(j.placementDigestFor(p))&&j.isAnchorCompleted(world,p)&&!j.isChunkApplied(world,p,digest),"cold WAL envelope differs "+p);wal.put(p,new InitialPhysicsOwnerClosure.Projection(p,digest,PlacementProjection.resolvePhysics(records,p)));}
+                for(var p:OWNERS){
+                    var c=(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z());yes(c!=null&&c.hasPersistentGenerationPublicationHold()&&!c.isAvailable()&&!c.isInitiated(),"actual V4 physical hold missing "+p);
+                    var baseline=expected.members().stream().filter(m->m.target().equals(p)).findFirst().orElseThrow().projectionSha256();
+                    yes(hash(c,false,true).equals(baseline)&&hash(c,false,false).equals(baseline),"V4 raw and hydrated baseline differed "+p);
+                    physical.put(p,c);nativeInputs.put(p,new InitialPhysicsOwnerClosure.Projection(p,baseline,wal.get(p).intents()));
+                }
+                if(RECEIPT_MUTATION){
+                    try{expected.verifyInputsWithBoundary(world,REQUESTED,nativeInputs,wal);throw new AssertionError("changed cold V4 frontier accepted");}
+                    catch(IllegalStateException refusal){yes(refusal.getMessage().contains("independently revalidated owner/boundary"),"unexpected V4 boundary refusal "+refusal);}
+                }else expected.verifyInputsWithBoundary(world,REQUESTED,nativeInputs,wal);
+                yes(NativeFrozenTickCheckpoint.verifyColdBound(level,physical,expected,ticks).equals(ticks),"raw V4 receipt, hold or native queue mismatched");
+                try{WalBoundColdPendingPreflight.verify(level,expected,REQUESTED,physical,ticks,j);throw new AssertionError("legacy v3 bridge admitted V4");}
+                catch(IllegalStateException refusal){yes(refusal.getMessage().contains("V4 requires"),"unexpected old bridge refusal "+refusal);}
+                yes(j.stats().appliedChunkCount()==0,"V4 observation manufactured ACK");
+                for(var c:physical.values())yes(c.hasPersistentGenerationPublicationHold()&&!c.isAvailable()&&!c.isInitiated(),"V4 read-only proof released native owner");
+                getLogger().info((RECEIPT_MUTATION?"ACTUAL_V4_BOUNDARY_CHANGED_REFUSED":"ACTUAL_V4_BOUNDARY_PENDING_COLD_PASS")+" owners=4 boundary=8 rawCells=786432 ACK=0 V3 refusal no native mutation");
+            }catch(Throwable bad){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",bad);}
+        }));
+    }
     void cold(Level level,HookGenerator gen){
         var futures=ALL.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
         CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{

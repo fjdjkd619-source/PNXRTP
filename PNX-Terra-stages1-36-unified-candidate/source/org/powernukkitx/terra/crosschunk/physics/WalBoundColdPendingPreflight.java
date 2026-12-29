@@ -16,7 +16,8 @@ public final class WalBoundColdPendingPreflight {
     private record Inputs(String world,Map<ChunkPos,String> digests,Map<ChunkPos,List<PhysicsIntent>> roots){}
     private enum AckMode{NONE,ALL,ANY}
     private static Inputs inputs(Level level,InitialPhysicsGroupReceipt expected,PlacementJournal journal,AckMode acknowledged)throws IOException{
-        Objects.requireNonNull(journal);require(expected.hasWalProjections()&&expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING,
+        Objects.requireNonNull(journal);require(!expected.hasBoundaryProjections(),"V4 requires an independent cold/warm frontier lease; V3 bridge refused");
+        require(expected.hasWalProjections()&&expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING,
                 "exact WAL-bound PENDING receipt required");
         String world=level.getName()+"|"+level.getSeed()+"|dimension="+level.getDimension();
         var digests=new TreeMap<ChunkPos,String>();var roots=new TreeMap<ChunkPos,List<PhysicsIntent>>();

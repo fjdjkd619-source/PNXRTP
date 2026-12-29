@@ -9,6 +9,7 @@ import org.powernukkitx.terra.crosschunk.identity.GenerationPolicyReceipt;
 import org.powernukkitx.terra.crosschunk.identity.LoadedGenerationInputs;
 import org.powernukkitx.terra.crosschunk.journal.PlacementJournal;
 import org.powernukkitx.terra.crosschunk.journal.PlacementDigest;
+import org.powernukkitx.terra.crosschunk.journal.PlacementProjection;
 import org.powernukkitx.terra.crosschunk.finalize.ChunkFinalizationCoordinator;
 import org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler;
 import org.powernukkitx.terra.crosschunk.physics.InitialPhysicsOwnerClosure;
@@ -558,6 +559,46 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                     ||CrossChunkDependencyScheduler.journalRead(journal,()->journal.isChunkApplied(worldKey,e.getKey(),e.getValue().digest())))
                 throw new IOException("Boundary WAL changed during proof "+e.getKey());
             requireExact();
+        }
+        /** Actual independently revalidated WAL proof of the reserved owner
+         * and read frontier. This is diagnostic only pending cold private
+         * frontier lease support. Must remain under exact claim ownership. */
+        public Map<ChunkPos,InitialPhysicsOwnerClosure.Projection> boundaryWalInputs()throws IOException{
+            requireExact();if(frontier==null)throw new IOException("No exact frontier");
+            verifyPinnedBoundary();var all=new TreeMap<ChunkPos,InitialPhysicsOwnerClosure.Projection>();
+            Map<ChunkPos,ChunkFinalizationCoordinator.Prepared<?>> proof=new TreeMap<>(frontier.owners());proof.putAll(frontier.boundary());
+            for(var e:proof.entrySet()){
+                var p=e.getKey();var records=CrossChunkDependencyScheduler.journalRead(journal,()->journal.placementsFor(p));
+                var anchors=new TreeSet<ChunkPos>();anchors.add(p);
+                for(var record:records){if(!worldKey.equals(record.key().worldKey()))throw new IOException("Foreign boundary proof record");anchors.add(record.key().anchor());}
+                for(var anchor:anchors)if(!CrossChunkDependencyScheduler.journalRead(journal,()->journal.isAnchorCompleted(worldKey,anchor)))throw new IOException("Incomplete boundary proof source "+anchor);
+                String digest=CrossChunkDependencyScheduler.journalOperation(journal,()->journal.placementDigestFor(p));
+                var roots=PlacementProjection.resolvePhysics(records,p);
+                if(!digest.equals(e.getValue().digest())||!digest.equals(PlacementDigest.compute(records,p))||!roots.equals(e.getValue().physicsIntents())
+                        ||CrossChunkDependencyScheduler.journalRead(journal,()->journal.isChunkApplied(worldKey,p,digest)))throw new IOException("Changed or acknowledged reserved proof "+p);
+                all.put(p,new InitialPhysicsOwnerClosure.Projection(p,digest,roots));
+            }
+            for(var e:all.entrySet())if(!e.getValue().projectionSha256().equals(CrossChunkDependencyScheduler.journalOperation(journal,()->journal.placementDigestFor(e.getKey())))
+                    ||CrossChunkDependencyScheduler.journalRead(journal,()->journal.isChunkApplied(worldKey,e.getKey(),e.getValue().projectionSha256())))throw new IOException("Proof changed during full envelope observation "+e.getKey());
+            requireExact();return Map.copyOf(all);
+        }
+        public InitialPhysicsGroupReceipt bindNativeBoundaryReceipt(InitialPhysicsGroupReceipt unbound)throws IOException{
+            if(frontier==null)throw new IOException("No actual prepared frontier");
+            var ownerReceipt=bindNativeReceipt(unbound);
+            return ownerReceipt.bindBoundaryProjections(frontier.requested(),boundaryWalInputs());
+        }
+        public void beginNativeBoundaryCheckpoint(InitialPhysicsGroupReceipt unbound,InitialPhysicsGroupReceipt bound)throws IOException{
+            synchronized(PnxGenerationJournalRuntime.this){
+                if(frontier==null||!Boolean.getBoolean("pnxterra.privategroup.nativeHookTest")||!Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptOnlyTest")
+                        ||fixturePublication==null||!fixtureGroupTargets.containsAll(frontier.owners().keySet())||!fixtureGroupTargets.containsAll(frontier.boundary().keySet()))
+                    throw new IOException("V4 PENDING write is marked observation only; no production native lease");
+            }
+            if(!bindNativeBoundaryReceipt(unbound).equals(bound))throw new IOException("Native boundary checkpoint binding changed");
+            synchronized(PnxGenerationJournalRuntime.this){
+                requireExact();ensureOpen();if(nativeCheckpointStarted)throw new IOException("Native checkpoint already begun");
+                for(var prepared:closure.prepared.values())if(!prepared.chunk().isGenerationComplete())throw new IOException("Group target is not storage COMPLETE");
+                nativeBound=bound;nativeCheckpointStarted=true;
+            }
         }
         /** Before the first native hold mutation, revalidate the exact bound
          * WAL receipt and irrevocably reserve ALL owner handles. A failed

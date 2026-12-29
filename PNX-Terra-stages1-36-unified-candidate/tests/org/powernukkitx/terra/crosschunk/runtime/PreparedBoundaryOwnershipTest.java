@@ -49,9 +49,11 @@ public final class PreparedBoundaryOwnershipTest {
                 yes(!runtime.clearPendingFinalization(pos,handles.get(pos)),"pinned boundary removed");yes(!runtime.discardStaleFinalization(pos,handles.get(pos)),"pinned boundary discarded");reject(()->runtime.endTargetPersistence(pos));
             }
             var bound=claim.bindNativeReceipt(receipt);yes(bound.hasWalProjections(),"owner receipt only bound");
+            var v4=claim.bindNativeBoundaryReceipt(receipt);yes(v4.hasBoundaryProjections(),"actual reserved full WAL frontier bound v4");v4.verifyBoundaryProjections(a.requested(),claim.boundaryWalInputs());checks++;
+            reject(()->claim.beginNativeBoundaryCheckpoint(receipt,v4));yes(!claim.nativeCheckpointStarted(),"marked v4 write not authorized in ordinary runtime");
             reject(()->claim.beginNativeCheckpoint(receipt,bound));yes(!claim.nativeCheckpointStarted(),"production no durable frontier receipt native gate");
             j.appendPlacement(record(w,shared,2,null));
-            reject(claim::verifyPinnedBoundary);reject(()->claim.bindNativeReceipt(receipt));yes(j.stats().appliedChunkCount()==0,"changed frontier caused no fake ACK");
+            reject(claim::verifyPinnedBoundary);reject(()->claim.bindNativeReceipt(receipt));reject(()->claim.bindNativeBoundaryReceipt(receipt));yes(j.stats().appliedChunkCount()==0,"changed frontier caused no fake ACK");
         }
         yes(runtime.scheduleTargetPersistence(shared),"boundary released for ordinary path after reversible abort");runtime.clearScheduledTargetPersistence(shared);
         yes(runtime.discardStaleFinalization(shared,handles.get(shared)),"reversible boundary handle can be replaced");

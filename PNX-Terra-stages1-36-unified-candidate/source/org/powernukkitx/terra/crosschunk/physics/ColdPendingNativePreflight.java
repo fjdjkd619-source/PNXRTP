@@ -146,6 +146,7 @@ public final class ColdPendingNativePreflight {
     private static void verifySettlementSnapshot(Level level,Proof initial,Map<ChunkPos,Chunk> physical,
             InitialPhysicsGroupReceipt receipt,Map<ChunkPos,String> finalTerrain,boolean durableFinal,boolean released,
             Object warmToken,Level.WarmGenerationEffects beforeFirst)throws IOException{
+        require(!initial.receipt().hasBoundaryProjections()&&!receipt.hasBoundaryProjections(),"V4 requires independently pinned frontier settlement");
         var provider=(LevelDBProvider)level.getProvider();
         var storage=provider.getStorage();DB db=storage.getDb();
         if(beforeFirst!=null)beforeFirst.verifyQueuedBeforeFirstEffect();
@@ -216,6 +217,7 @@ public final class ColdPendingNativePreflight {
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
             Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks,WalBinding wal)throws IOException{
         Objects.requireNonNull(expected);frozenTicks=Map.copyOf(frozenTicks);
+        require(!expected.hasBoundaryProjections(),"V4 frontier lease required; legacy native reservation refused");
         require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&expected.hasWalProjections()==(wal!=null)&&expected.hasFrozenTicks()==!frozenTicks.isEmpty(),"native PENDING receipt/queue mode mismatch");
         physical=Map.copyOf(physical);
         require(physical.keySet().equals(Set.copyOf(expected.owners())),"exact reservation owners missing or extra");
@@ -276,6 +278,7 @@ public final class ColdPendingNativePreflight {
             Level.ColdGenerationReservation.SettlementCheckpoint completeOrVerifyAck,
             Level.ColdGenerationReservation.SettlementCheckpoint verifyAck)throws Exception{
         physical=Map.copyOf(physical);ticks=Map.copyOf(ticks);var finalTerrain=Map.copyOf(independentlyFinalTerrain);
+        require(!expected.hasBoundaryProjections(),"V4 frontier lease required; legacy held recovery refused");
         require(expected.hasWalProjections()&&!ticks.isEmpty()&&!finalTerrain.isEmpty()
                 &&physical.keySet().equals(Set.copyOf(expected.owners())),"exact held v3 recovery owners");
         var hold=NativeFrozenTickCheckpoint.requireBoundHold(expected,ticks);
@@ -326,8 +329,25 @@ public final class ColdPendingNativePreflight {
     private static Proof verifyCheckpoint(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
             Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks,Map<ChunkPos,String> finalTerrain,Object warmToken)throws IOException{
+        return verifyCheckpoint(level,expected,requested,independentlyClosedRoots,physical,frozenTicks,finalTerrain,warmToken,null);
+    }
+    /** Read-only warm V4 PENDING proof with independently current complete
+     * WAL frontier. No reserve, release, effects or recovery admission. */
+    static Proof verifyWalBoundWarmBoundaryPending(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,List<PhysicsIntent>> roots,Map<ChunkPos,Chunk> physical,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> ticks,Object warmToken,
+            Map<ChunkPos,InitialPhysicsOwnerClosure.Projection> independentlyExpectedWal)throws IOException{
+        require(expected.hasBoundaryProjections()&&Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptOnlyTest"),"V4 marked observation only");
+        return verifyCheckpoint(level,expected,requested,roots,physical,ticks,Map.of(),Objects.requireNonNull(warmToken),Map.copyOf(independentlyExpectedWal));
+    }
+    private static Proof verifyCheckpoint(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks,Map<ChunkPos,String> finalTerrain,Object warmToken,
+            Map<ChunkPos,InitialPhysicsOwnerClosure.Projection> independentlyExpectedWal)throws IOException{
         Objects.requireNonNull(level);Objects.requireNonNull(expected);frozenTicks=Map.copyOf(frozenTicks);finalTerrain=Map.copyOf(finalTerrain);
         boolean settled=!finalTerrain.isEmpty();
+        require(expected.hasBoundaryProjections()==(independentlyExpectedWal!=null),"V4 frontier proof required; legacy checkpoint verification refused");
+        if(independentlyExpectedWal!=null){require(warmToken!=null&&!settled,"V4 only observational warm PENDING");expected.verifyBoundaryProjections(requested,independentlyExpectedWal);}
         require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&expected.hasFrozenTicks()==!frozenTicks.isEmpty(),"native PENDING receipt/queue mode mismatch");
         if(settled)require(expected.hasWalProjections()&&finalTerrain.keySet().equals(Set.copyOf(expected.owners()))
                 &&finalTerrain.values().stream().allMatch(v->v.matches("[0-9a-f]{64}")),"exact independent held final terrain required");
@@ -390,9 +410,10 @@ public final class ColdPendingNativePreflight {
                 terrains.put(p,raw);
                 projections.put(p,new InitialPhysicsOwnerClosure.Projection(p,baseline,List.copyOf(independentlyClosedRoots.get(p))));
             }
-            require(InitialPhysicsGroupReceipt.recover(expected,receipts)==(settled?InitialPhysicsGroupReceipt.Recovery.NATIVE_EFFECTS_SETTLED:InitialPhysicsGroupReceipt.Recovery.DISPATCH_NOT_STARTED),
+            require((independentlyExpectedWal==null?InitialPhysicsGroupReceipt.recover(expected,receipts):InitialPhysicsGroupReceipt.recoverWithBoundary(expected,receipts,world,requested,projections,independentlyExpectedWal))==(settled?InitialPhysicsGroupReceipt.Recovery.NATIVE_EFFECTS_SETTLED:InitialPhysicsGroupReceipt.Recovery.DISPATCH_NOT_STARTED),
                     settled?"raw common receipt is not exact held SETTLED":"raw common receipt is not exact PENDING");
-            expected.verifyInputs(world,requested,projections);
+            if(independentlyExpectedWal==null)expected.verifyInputs(world,requested,projections);
+            else expected.verifyInputsWithBoundary(world,requested,projections,independentlyExpectedWal);
         }
         // Observational recheck only; there is still no mutation lease.
         for(var p:expected.owners()){

@@ -34,13 +34,15 @@ public final class WarmPreparedNativeCheckpoint {
         }
         public ColdPendingNativePreflight.Proof verify()throws IOException{
             require(claim.nativeCheckpointStarted(),"missing irreversible prepared ownership");
-            var checked=WalBoundColdPendingPreflight.verifyWarmPending(level,proof.receipt(),claim.closure().requested(),owners,proof.frozenTicks(),runtime.journal(),token);
+            var checked=proof.receipt().hasBoundaryProjections()?verifyBoundaryPending(level,claim,owners,proof.receipt(),proof.frozenTicks(),token):
+                    WalBoundColdPendingPreflight.verifyWarmPending(level,proof.receipt(),claim.closure().requested(),owners,proof.frozenTicks(),runtime.journal(),token);
             require(checked.equals(proof),"warm held native proof changed");return checked;
         }
         /** Enter the previously proved exact dry warm scope. Native RUNNING
          * is committed and independently checked BEFORE the first direct
          * normal update. No live player or arbitrary native material admitted. */
         public OwnedNormalUpdateBatch startDryNativeEffects()throws Exception{
+            require(!proof.receipt().hasBoundaryProjections(),"V4 receipt-only checkpoint has no native effect lease");
             require(batch==null&&effects==null,"warm effects already reserved");
             verify();claim.verifyPinnedBoundary();
             effects=level.reserveWarmGenerationEffects(token,proof.hold(),owners.values());
@@ -66,6 +68,7 @@ public final class WarmPreparedNativeCheckpoint {
          * expected final full terrain. Leaves the Core transient publication
          * fence closed; production futures are not a part of this scope. */
         public InitialPhysicsGroupReceipt settleDryNativeEffects(Map<ChunkPos,String> independentlyFinalTerrain)throws Exception{
+            require(!proof.receipt().hasBoundaryProjections(),"V4 receipt-only checkpoint has no settlement lease");
             require(batch!=null&&effects!=null,"warm effects not started");
             var expected=Map.copyOf(independentlyFinalTerrain);
             require(expected.keySet().equals(owners.keySet())&&expected.values().stream().allMatch(v->v.matches("[0-9a-f]{64}")),"incomplete independent final terrain");
@@ -99,6 +102,29 @@ public final class WarmPreparedNativeCheckpoint {
         // Deliberately no ordinary close() or release() for a live durable hold here.
     }
     public static Held arm(Level level,PnxGenerationJournalRuntime runtime,PnxGenerationJournalRuntime.PreparedGroupClaim claim)throws IOException{
+        return arm(level,runtime,claim,null);
+    }
+    @FunctionalInterface public interface BoundaryEvidenceRecorder {
+        void record(InitialPhysicsGroupReceipt receipt,Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> ticks)throws IOException;
+    }
+    /** Marked native observation only. Persist a V4 PENDING checkpoint and
+     * independently reconstruct it after controlled termination. No effect,
+     * publication, graceful handoff or cold activation is admitted here. */
+    public static Held armBoundaryReceiptOnly(Level level,PnxGenerationJournalRuntime runtime,
+            PnxGenerationJournalRuntime.PreparedGroupClaim claim,BoundaryEvidenceRecorder recorder)throws IOException{
+        require(Boolean.getBoolean("pnxterra.privategroup.nativeHookTest")&&Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptOnlyTest")
+                &&claim.frontier()!=null,"Marked receipt-only boundary fixture required");
+        return arm(level,runtime,claim,Objects.requireNonNull(recorder));
+    }
+    private static ColdPendingNativePreflight.Proof verifyBoundaryPending(Level level,PnxGenerationJournalRuntime.PreparedGroupClaim claim,
+            Map<ChunkPos,Chunk> physical,InitialPhysicsGroupReceipt bound,Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> ticks,Object token)throws IOException{
+        var expected=claim.boundaryWalInputs();var roots=new TreeMap<ChunkPos,List<org.powernukkitx.terra.crosschunk.journal.PhysicsIntent>>();
+        for(var p:bound.owners())roots.put(p,expected.get(p).intents());
+        var proof=ColdPendingNativePreflight.verifyWalBoundWarmBoundaryPending(level,bound,claim.frontier().requested(),roots,physical,ticks,token,expected);
+        require(expected.equals(claim.boundaryWalInputs()),"V4 exact envelope changed during native observation");return proof;
+    }
+    private static Held arm(Level level,PnxGenerationJournalRuntime runtime,PnxGenerationJournalRuntime.PreparedGroupClaim claim,
+                            BoundaryEvidenceRecorder recorder)throws IOException{
         Objects.requireNonNull(level);Objects.requireNonNull(runtime);Objects.requireNonNull(claim);
         require(level.getServer().isPrimaryThread()&&!level.getServer().isLevelThreadMode()&&!level.isClosing()
                 &&level.getServer().getOnlinePlayers().isEmpty()&&level.getPlayers().isEmpty(),"exclusive player-free warm diagnostic scope");
@@ -129,9 +155,10 @@ public final class WarmPreparedNativeCheckpoint {
                         ColdPendingNativePreflight.capturePrivateTerrain(level,e.getValue()),closure.prepared().get(e.getKey()).physicsIntents()));
             }
             var unbound=NativeFrozenTickCheckpoint.bind(InitialPhysicsGroupReceipt.prepare(runtime.worldKey(),closure.requested(),projections),ticks);
-            var bound=claim.bindNativeReceipt(unbound);
+            var bound=recorder==null?claim.bindNativeReceipt(unbound):claim.bindNativeBoundaryReceipt(unbound);
             var hold=NativeFrozenTickCheckpoint.requireBoundHold(bound,ticks);
-            claim.beginNativeCheckpoint(unbound,bound);
+            if(recorder==null)claim.beginNativeCheckpoint(unbound,bound);
+            else {recorder.record(bound,Map.copyOf(ticks));claim.beginNativeBoundaryCheckpoint(unbound,bound);}
             for(var c:physical.values()){
                 require(c.matchesWarmGenerationCheckpoint(token,null),"warm owner changed before hold");
                 c.armGenerationPublicationHold(hold);c.getExtraData().putString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY,bound.encode());c.setChanged();
@@ -139,10 +166,10 @@ public final class WarmPreparedNativeCheckpoint {
             for(var e:physical.entrySet())require(e.getValue().matchesWarmGenerationCheckpoint(token,hold)
                     &&NativeFrozenTickCheckpoint.captureWarm(level,e.getValue()).equals(ticks.get(e.getKey())),"warm owner or queue changed before native sync");
             ((LevelDBProvider)level.getProvider()).getStorage().writePrivateGenerationGroupDurable(List.copyOf(physical.values()));
-            var proof=WalBoundColdPendingPreflight.verifyWarmPending(level,bound,closure.requested(),physical,ticks,runtime.journal(),token);
+            var proof=recorder==null?WalBoundColdPendingPreflight.verifyWarmPending(level,bound,closure.requested(),physical,ticks,runtime.journal(),token):verifyBoundaryPending(level,claim,physical,bound,ticks,token);
             require(proof.inspectedCells()==(long)physical.size()*24L*4096L*2L,"incomplete independent native warm terrain");
             var result=new Held(level,runtime,claim,physical,token,proof);
-            claim.registerDurablePendingShutdown(result::handoffPendingShutdown);
+            if(recorder==null)claim.registerDurablePendingShutdown(result::handoffPendingShutdown);
             return result;
         }catch(IOException|RuntimeException|Error failure){
             if(!claim.nativeCheckpointStarted()){
