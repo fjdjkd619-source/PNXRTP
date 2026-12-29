@@ -8,12 +8,13 @@ from terrain_clearance import clear_supported_paths
 from preview import route_audit,render,PALETTE
 PALETTE['yellow_stained_glass']=(218,180,76)
 PALETTE.update({'yellow_terracotta':(191,142,58),'orange_terracotta':(181,110,56),'orange_stained_glass':(220,137,68),'yellow_stained_glass':(218,184,100),'spruce_planks':(115,82,53),'stripped_spruce_log':(155,113,70),'stripped_birch_log':(235,213,167),'spruce_leaves':(54,85,62)})
+PALETTE.update({'spruce_planks':(115,82,53),'stripped_spruce_log':(155,113,70),'spruce_leaves':(54,85,62),'oxidized_copper':(80,151,117),'bone_block':(225,219,196),'tuff':(117,125,109)})
 from validate_source_profiles import git_blob_sha1
 
 CASES={
     'rainspoke_mill':('rainspoke_mill',[72,37,61],48832,40168,15,230,'f44593a0faf5a4dee50fbee2629da22eed080118','2e68dd6961a7502eebc40d843a197a71facf3e8655ccc32e345323eceb7e2a6a'),
     'honeyveil_apiary':('honeyveil_apiary',[57,45,49],34996,28183,13,0,'1174d17052e0ea3e6aec6c3f47b700f88b6934b7','4d14feb9fb5c1901c334063fa57b3106f157f3ad929e3cc3ce4e6b1647359907'),
-    'moonrift_cliff_sanctuary':('moonrift_sanctuary',[59,62,59],55903,41338,12,2,'15dcf2f5a143903640a6547850c1754ec20b305c','061c2dd03f0f96c4db52e5f76567cbac36933770767bd3ef87fd0aafa17205e5'),
+    'moonrift_cliff_sanctuary':('moonrift_sanctuary',[71,82,74],108350,92269,14,77,'8d3b7294fc6736f48984103e857820c8daf991ba','40a4fc05ca8fc8124e0f2e5d78c6491b6b9844766476a4f60eff375956af931e'),
 }
 
 def generate(key,module):
