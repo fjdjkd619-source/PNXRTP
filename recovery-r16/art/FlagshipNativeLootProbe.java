@@ -72,6 +72,7 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                                     require(holder.getNbt().getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG).equals(tag.getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG)),"durable actor hash");
                                     if(intent.type().equals("Chest")){
                                         require(holder instanceof BlockEntityInventoryHolder,"not real chest inventory");
+                                        require(holder.getNbt().getString("CustomName").equals(tag.getString("CustomName")),"actual chest name mismatch");
                                         var inventory=((BlockEntityInventoryHolder)holder).getInventory();
                                         for(var expected:tag.getList("Items",CompoundTag.class).getAll()){
                                             var item=ItemHelper.read(expected);var actual=inventory.getItem(expected.getByte("Slot"));

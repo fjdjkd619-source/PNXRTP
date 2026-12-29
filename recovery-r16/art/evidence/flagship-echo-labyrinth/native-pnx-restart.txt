@@ -1,0 +1,3 @@
+>   03:28:50 [main] [INFO] [RiftNativeLootProbe]: RIFT_NATIVE_LOOT_WRITE_PASS chests=6 stacks=18 spawners=2
+>   03:29:02 [main] [INFO] [RiftNativeLootProbe]: RIFT_NATIVE_LOOT_RESTART_PASS chests=6 stacks=18 spawners=2
+FLAGSHIP_NATIVE_LOOT_FIXTURE_PASS exact_actor_wal=2d6637a116c06b3bbc3f5a3b93a3f1c00201957b92b521382f0b4c12dddd8e36

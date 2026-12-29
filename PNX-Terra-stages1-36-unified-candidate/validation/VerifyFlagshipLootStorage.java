@@ -21,14 +21,16 @@ public final class VerifyFlagshipLootStorage {
     record Cell(int x,int y,int z){}
     static void must(boolean good,String msg)throws IOException{if(!good)throw new IOException(msg);}
     public static void main(String[] args)throws Exception{
-        if(args.length!=4||!Set.of("verify","mutate").contains(args[0]))throw new IllegalArgumentException("verify|mutate WAL stopped-db fresh-copy");
+        if((args.length!=4&&args.length!=5)||!Set.of("verify","mutate").contains(args[0]))throw new IllegalArgumentException("verify|mutate WAL stopped-db fresh-copy [exact-wal-sha256]");
+        String expectedWalHash=args.length==5?args[4]:"36cd6affe58855f9e7f7ea4f5aec8c86e85ced9c84bc466c60a688dec6994248";
+        must(expectedWalHash.matches("[0-9a-f]{64}"),"invalid exact fixture hash");
         boolean mutate=args[0].equals("mutate");Path source=Path.of(args[2]).toRealPath(),out=Path.of(args[3]).toAbsolutePath().normalize();
         must(!out.startsWith(source)&&!Files.exists(out),"require fresh stopped DB copy outside original");
         Files.createDirectory(out);try(var stream=Files.list(source)){for(var p:stream.toList()){
             must(Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS),"unexpected DB path");Files.copy(p,out.resolve(p.getFileName()));
         }}
         byte[] rawWal=Files.readAllBytes(Path.of(args[1]));
-        must(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(rawWal)).equals("36cd6affe58855f9e7f7ea4f5aec8c86e85ced9c84bc466c60a688dec6994248"),"exact actor test WAL");
+        must(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(rawWal)).equals(expectedWalHash),"exact actor test WAL");
         PlacementRecord record=null;
         try(var in=new DataInputStream(new ByteArrayInputStream(rawWal))){
             int seq=0;while(in.available()>0){must(in.readInt()==0x50584a31,"magic");int n=in.readInt();must(n>=11&&n<=in.available()-4,"size");var p=in.readNBytes(n);var crc=new CRC32C();crc.update(p);must((int)crc.getValue()==in.readInt()&&p[0]==4&&ByteBuffer.wrap(p,2,8).getLong()==++seq,"CRC/seq");
@@ -57,6 +59,7 @@ public final class VerifyFlagshipLootStorage {
                     must(actual.getString("id").equalsIgnoreCase(intent.type()),"raw holder type");
                     must(actual.getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG).equals(tag.getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG)),"raw intent hash");
                     if(intent.type().equals("Chest")){
+                        must(actual.getString("CustomName").equals(tag.getString("CustomName")),"raw chest custom name mismatch");
                         var want=new TreeMap<Integer,String>();for(var item:tag.getList("Items",org.powernukkitx.nbt.tag.CompoundTag.class).getAll())want.put((int)item.getByte("Slot"),item.getString("Name")+":"+item.getByte("Count"));
                         var got=new TreeMap<Integer,String>();var rawItems=actual.getList("Items",NbtType.COMPOUND);
                         for(var item:rawItems)must(got.put((int)item.getByte("Slot"),item.getString("Name")+":"+item.getByte("Count"))==null,"duplicate raw slot");

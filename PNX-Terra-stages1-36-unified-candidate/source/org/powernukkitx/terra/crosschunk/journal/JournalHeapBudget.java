@@ -24,12 +24,15 @@ final class JournalHeapBudget {
     private static final Object MONITOR = new Object();
     private static final Object RECLAIM_MONITOR = new Object();
     private static long activeReservations;
+    private static final ThreadLocal<RecoveryScope> RECOVERY_SCOPE = new ThreadLocal<>();
 
     private JournalHeapBudget() { }
 
     static Lease reserve(long estimatedBytes) throws IOException {
         if (estimatedBytes < 0L)
             throw new IOException("Journal heap reservation must be non-negative");
+        RecoveryScope scope = RECOVERY_SCOPE.get();
+        if (scope != null) return scope.reserve(estimatedBytes);
         IOException firstDenial;
         synchronized (MONITOR) {
             Lease admitted = tryReserveUnsafe(estimatedBytes);
@@ -225,20 +228,119 @@ final class JournalHeapBudget {
         }
     }
 
-    static final class Lease implements AutoCloseable {
-        private final long bytes;
+    /**
+     * Constructor-local recovery work consumes an already admitted exclusive maintenance
+     * envelope, not an additional global reservation for the same temporary allocations.
+     * Other threads continue to see the entire parent. Every child checks actual live
+     * heap/cgroup headroom, other global reservations, and the remaining parent capacity.
+     */
+    static RecoveryScope borrowRecoveryEnvelope(Lease parent) {
+        synchronized (MONITOR) {
+            if (parent == null || parent.closed || parent.borrowedFrom != null
+                    || parent.activeScope != null || RECOVERY_SCOPE.get() != null
+                    || !JournalMaintenanceGate.isHeldByCurrentThread())
+                throw new IllegalStateException("No exclusive admitted recovery parent");
+            RecoveryScope scope = new RecoveryScope(parent);
+            parent.activeScope = scope;
+            RECOVERY_SCOPE.set(scope);
+            return scope;
+        }
+    }
+
+    static final class RecoveryScope implements AutoCloseable {
+        private final Lease parent;
+        private final Thread owner = Thread.currentThread();
+        private long borrowed;
+        private long children;
         private boolean closed;
 
-        private Lease(long bytes) {
+        private RecoveryScope(Lease parent) { this.parent = parent; }
+
+        private void requireOwner() {
+            if (closed || owner != Thread.currentThread() || parent.closed
+                    || parent.activeScope != this || RECOVERY_SCOPE.get() != this)
+                throw new IllegalStateException("Recovery reservation owner/lifecycle mismatch");
+        }
+
+        private long availableUnsafe() throws IOException {
+            requireOwner();
+            if (parent.bytes > activeReservations || borrowed > parent.bytes)
+                throw new IllegalStateException("Recovery budget accounting");
+            long other = activeReservations - parent.bytes;
+            long actual = Math.max(0L, availableBeforeReservations() - other);
+            return Math.min(Math.max(0L, actual - borrowed), parent.bytes - borrowed);
+        }
+
+        private Lease admit(long bytes) {
+            borrowed = Math.addExact(borrowed, bytes);
+            children = Math.addExact(children, 1L);
+            return new Lease(bytes, this);
+        }
+
+        private Lease reserve(long bytes) throws IOException {
+            synchronized (MONITOR) {
+                long available = availableUnsafe();
+                if (bytes <= available) return admit(bytes);
+                // GC cannot help a request larger than the parent's remaining cap.
+                if (bytes > parent.bytes - borrowed) throw admissionDenied(bytes, available);
+            }
+            synchronized (RECLAIM_MONITOR) {
+                synchronized (MONITOR) {
+                    long available = availableUnsafe();
+                    if (bytes <= available) return admit(bytes);
+                }
+                System.gc();
+                synchronized (MONITOR) {
+                    long available = availableUnsafe();
+                    if (bytes > available) throw admissionDenied(bytes, available);
+                    return admit(bytes);
+                }
+            }
+        }
+
+        @Override public void close() {
+            synchronized (MONITOR) {
+                requireOwner();
+                if (children != 0L || borrowed != 0L)
+                    throw new IllegalStateException("Recovery child reservation leak: " + children + " / " + borrowed);
+                closed = true;
+                parent.activeScope = null;
+                RECOVERY_SCOPE.remove();
+            }
+        }
+    }
+
+    static final class Lease implements AutoCloseable {
+        private final long bytes;
+        private final RecoveryScope borrowedFrom;
+        private RecoveryScope activeScope;
+        private boolean closed;
+
+        private Lease(long bytes) { this(bytes, null); }
+
+        private Lease(long bytes, RecoveryScope borrowedFrom) {
             this.bytes = bytes;
+            this.borrowedFrom = borrowedFrom;
         }
 
         @Override
         public void close() {
             synchronized (MONITOR) {
                 if (closed) return;
+                // This guard is attached to the parent, not the current thread's
+                // ThreadLocal: another thread also cannot close the active parent.
+                if (activeScope != null)
+                    throw new IllegalStateException("Parent recovery lease still has a scope");
+                if (borrowedFrom != null) {
+                    borrowedFrom.requireOwner();
+                    if (bytes > borrowedFrom.borrowed || borrowedFrom.children <= 0L)
+                        throw new IllegalStateException("Recovery child reservation underflow");
+                    borrowedFrom.borrowed -= bytes;
+                    borrowedFrom.children--;
+                } else {
+                    activeReservations = Math.max(0L, activeReservations - bytes);
+                }
                 closed = true;
-                activeReservations = Math.max(0L, activeReservations - bytes);
             }
         }
     }

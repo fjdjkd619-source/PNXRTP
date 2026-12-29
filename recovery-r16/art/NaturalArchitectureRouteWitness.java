@@ -58,7 +58,7 @@ public final class NaturalArchitectureRouteWitness {
     }
     @SuppressWarnings({"rawtypes","unchecked"})
     public static void main(String[] args)throws Exception{
-        if(args.length!=3&&(args.length!=4||!Set.of("--study09","--study10","--study11","--flagship-rift").contains(args[3])))throw new IllegalArgumentException("proof dir, goals TSV, new output TSV [--study09|--study10|--study11|--flagship-rift]");Path proof=Path.of(args[0]),goalsPath=Path.of(args[1]),out=Path.of(args[2]);
+        if(args.length!=3&&(args.length!=4||!Set.of("--study09","--study10","--study11","--flagship-rift","--flagship-echo").contains(args[3])))throw new IllegalArgumentException("proof dir, goals TSV, new output TSV [--study09|--study10|--study11|--flagship-rift|--flagship-echo]");Path proof=Path.of(args[0]),goalsPath=Path.of(args[1]),out=Path.of(args[2]);
         Map<String,List<Goal>> goalMap=new LinkedHashMap<>();for(String l:Files.readAllLines(goalsPath)){String[] t=l.split("\t");goalMap.computeIfAbsent(t[0],k->new ArrayList<>()).add(new Goal(t[1],new Pos(Integer.parseInt(t[2]),Integer.parseInt(t[3]),Integer.parseInt(t[4]))));}
         Registries.BLOCK.init();Registries.BIOME.init();var platform=PNXPlatform.getInstance();var loaded=platform.getConfigRegistry().entries();if(loaded.size()!=1)throw new AssertionError("pack count");var pack=loaded.iterator().next();var provider=pack.getBiomeProvider();var gen=pack.getGeneratorProvider().newInstance(pack);var air=platform.getWorldHandle().air();
         var stage=pack.getStages().stream().filter(s->s instanceof StringIdentifiable i&&i.getID().equals("structures")).findFirst().orElseThrow();
@@ -69,7 +69,7 @@ public final class NaturalArchitectureRouteWitness {
         }
         try(var writer=Files.newBufferedWriter(out,StandardOpenOption.CREATE_NEW)){
             writer.write("root\tseed\tx\ty\tz\tbiome\tquarter\toccupied_overlap\tauthored_air_solid_overlap\tfoundation_columns\tunsupported_columns\tmaxGap\tgoal_pass\tgoal_total\treachable_cells\tfailed_goals\tbase_chunks\n");
-            var specs=args.length==4&&args[3].equals("--flagship-rift")?List.of(new Spec("fantasy_astral_gate","FANTASY_ASTRAL_GATES",1408,128,48242)):args.length==4&&args[3].equals("--study11")?List.of(new Spec("fantasy_tidal_clock","FANTASY_TIDAL_CLOCKS",1408,128,51134)):args.length==4&&args[3].equals("--study10")?List.of(new Spec("fantasy_apothecary_hall","FANTASY_APOTHECARY_HALLS",1088,128,51009),new Spec("fantasy_canyon_station","FANTASY_CANYON_STATIONS",1088,128,51026),new Spec("fantasy_crystal_choir","FANTASY_CRYSTAL_CHOIRS",1408,128,48600)):args.length==4?List.of(new Spec("fantasy_glacial_spire_sanctuary","FANTASY_GLACIAL_SPIRE_SANCTUARIES",1408,128,49303),new Spec("fantasy_orchid_cloister","FANTASY_ORCHID_CLOISTERS",1408,128,51087),new Spec("fantasy_stepped_ziggurat","FANTASY_STEPPED_ZIGGURATS",1408,128,51124),new Spec("fantasy_rune_library","FANTASY_RUNE_LIBRARYS",1088,128,51107),new Spec("fantasy_village","FANTASY_VILLAGES",1024,96,48110)):
+            var specs=args.length==4&&args[3].equals("--flagship-echo")?List.of(new Spec("fantasy_echo_labyrinth","FANTASY_ECHO_LABYRINTHS",1408,128,48600)):args.length==4&&args[3].equals("--flagship-rift")?List.of(new Spec("fantasy_astral_gate","FANTASY_ASTRAL_GATES",1408,128,48242)):args.length==4&&args[3].equals("--study11")?List.of(new Spec("fantasy_tidal_clock","FANTASY_TIDAL_CLOCKS",1408,128,51134)):args.length==4&&args[3].equals("--study10")?List.of(new Spec("fantasy_apothecary_hall","FANTASY_APOTHECARY_HALLS",1088,128,51009),new Spec("fantasy_canyon_station","FANTASY_CANYON_STATIONS",1088,128,51026),new Spec("fantasy_crystal_choir","FANTASY_CRYSTAL_CHOIRS",1408,128,48600)):args.length==4?List.of(new Spec("fantasy_glacial_spire_sanctuary","FANTASY_GLACIAL_SPIRE_SANCTUARIES",1408,128,49303),new Spec("fantasy_orchid_cloister","FANTASY_ORCHID_CLOISTERS",1408,128,51087),new Spec("fantasy_stepped_ziggurat","FANTASY_STEPPED_ZIGGURATS",1408,128,51124),new Spec("fantasy_rune_library","FANTASY_RUNE_LIBRARYS",1088,128,51107),new Spec("fantasy_village","FANTASY_VILLAGES",1024,96,48110)):
                 List.of(new Spec("fantasy_coastal_beacon","FANTASY_COASTAL_BEACONS",1408,128,48221),new Spec("fantasy_frost_throne","FANTASY_FROST_THRONES",1408,128,48410),new Spec("fantasy_glasswind_wayhouse","FANTASY_GLASSWIND_WAYHOUSES",1408,128,52621),new Spec("fantasy_gatehouse","FANTASY_GATEHOUSES",1408,128,51057),new Spec("fantasy_bell_tower","FANTASY_BELL_TOWERS",1088,128,51020));
             for(var sp:specs){
                 Feature target=nativeFeatures.get(sp.feature);if(target==null)throw new AssertionError("unregistered feature "+sp.feature);boolean foundAny=false;
@@ -99,7 +99,24 @@ public final class NaturalArchitectureRouteWitness {
                                 Shape s=shape(proof,sp.root,q,platform,goalMap.get(sp.root));Map<Point,Integer> bottom=new HashMap<>();int overlap=0,clearance=0,unsupported=0,maxGap=0;
                                 for(var entry:s.cells.entrySet()){Pos p=entry.getKey();BlockState b=entry.getValue(),base=world.getBlockState(x+p.x,y+p.y,z+p.z);if(!b.isAir()&&p.y<=1)bottom.merge(new Point(p.x,p.z),p.y,Math::min);if(p.y>1&&solid(base)){if(b.isAir())clearance++;else overlap++;}}
                                 for(var e:bottom.entrySet()){int bx=x+e.getKey().x,bz=z+e.getKey().z,by=y+e.getValue();if(!solid(world.getBlockState(bx,by,bz))&&!solid(world.getBlockState(bx,by-1,bz))){unsupported++;int gap=0;for(int yy=by-1;yy>=-64&&!solid(world.getBlockState(bx,yy,bz));yy--)gap++;maxGap=Math.max(maxGap,gap);}}
-                                var seen=route(s,world,x,y,z);var failed=s.goals.stream().filter(g->!seen.contains(g.pos)).map(Goal::label).toList();writer.write(String.join("\t",sp.root,""+seed,""+x,""+y,""+z,range.biome,""+q,""+overlap,""+clearance,""+bottom.size(),""+unsupported,""+maxGap,""+(s.goals.size()-failed.size()),""+s.goals.size(),""+seen.size(),String.join(";",failed),""+cache.size())+"\n");writer.flush();
+                                var seen=route(s,world,x,y,z);
+                                if(sp.root.equals("fantasy_echo_labyrinth")) {
+                                    // A cave locator at the origin does not prove a usable
+                                    // exterior entry 57 blocks away. Audit a bounded strip
+                                    // of untouched real base beyond the gate in each turn.
+                                    int open=0,blocked=0,wet=0;
+                                    for(int zz=-60;zz>=-67;zz--)for(int xx=-3;xx<=3;xx++){
+                                        var p=rotate(xx,zz,q);
+                                        BlockState feet=world.getBlockState(x+p.x,y+1,z+p.z);
+                                        BlockState head=world.getBlockState(x+p.x,y+2,z+p.z);
+                                        BlockState floor=world.getBlockState(x+p.x,y,z+p.z);
+                                        if(fluid(feet)||fluid(head))wet++;
+                                        else if(passable(feet)&&passable(head)&&solid(floor))open++;
+                                        else if(solid(feet)||solid(head))blocked++;
+                                    }
+                                    System.out.printf("ECHO_EXTERIOR_ENTRY seed=%d x=%d y=%d z=%d q=%d walkable=%d/56 solid=%d wet=%d%n",seed,x,y,z,q,open,blocked,wet);
+                                }
+                                var failed=s.goals.stream().filter(g->!seen.contains(g.pos)).map(Goal::label).toList();writer.write(String.join("\t",sp.root,""+seed,""+x,""+y,""+z,range.biome,""+q,""+overlap,""+clearance,""+bottom.size(),""+unsupported,""+maxGap,""+(s.goals.size()-failed.size()),""+s.goals.size(),""+seen.size(),String.join(";",failed),""+cache.size())+"\n");writer.flush();
                             }found=true;foundAny=true;break;
                         }
                     }

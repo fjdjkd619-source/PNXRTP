@@ -125,14 +125,20 @@ final class JournalMaintenanceGate {
             }
         }
 
+        JournalHeapBudget.RecoveryScope borrowForRecovery() {
+            if (closed || owner != Thread.currentThread() || heapReservation == null)
+                throw new IllegalStateException("Recovery gate is not admitted");
+            return JournalHeapBudget.borrowRecoveryEnvelope(heapReservation);
+        }
+
         @Override
         public void close() {
             if (closed) return;
             if (owner != Thread.currentThread())
                 throw new IllegalMonitorStateException("Journal maintenance lease must be closed by its owner");
+            if (heapReservation != null) heapReservation.close();
             closed = true;
             try {
-                if (heapReservation != null) heapReservation.close();
                 if (diskReservation != null) diskReservation.close();
             } finally {
                 owner = null;

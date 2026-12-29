@@ -24,6 +24,8 @@ public final class FlagshipRiftLootWitness {
     static void require(boolean good,String reason){if(!good)throw new AssertionError(reason);}
     public static void main(String[] args)throws Exception{
         var proof=Path.of(args[0]);var out=Path.of(args[1]);
+        String root=args.length==3?args[2]:"fantasy_astral_gate";
+        require(root.matches("fantasy_[a-z0-9_]+"),"invalid draft root");
         var expected=new HashMap<ExactGeometryProbe.Pos,Actor>();
         for(String l:Files.readAllLines(proof.resolve("actors.tsv"))){
             var t=l.split("\t");var items=new TreeMap<Integer,String>();
@@ -35,7 +37,7 @@ public final class FlagshipRiftLootWitness {
         Registries.EFFECT.init();Registries.POTION.init();Registries.BLOCK.init();Registries.ITEM.init();org.powernukkitx.item.enchantment.Enchantment.init();Registries.BLOCKENTITY.init();Registries.BIOME.init();
         var platform=PNXPlatform.getInstance();var packs=platform.getConfigRegistry().entries();require(packs.size()==1,"pack");
         var pack=packs.iterator().next();var generator=pack.getGeneratorProvider().newInstance(pack);
-        var structure=pack.getRegistry(Structure.class).getByID("fantasy_astral_gate").orElseThrow();
+        var structure=pack.getRegistry(Structure.class).getByID(root).orElseThrow();
         var h=platform.getWorldHandle();
         Files.createDirectory(out);
         int trials=0,stacks=0,actors=0;
@@ -79,7 +81,7 @@ public final class FlagshipRiftLootWitness {
             // Only the eight actors are written to this isolated WAL; release
             // the 214k-cell diagnostic recorder before cold recovery admission.
             rec.writes.clear();
-            var key=new PlacementKey("rift-loot-fixture",seed,new ChunkPos(0,0),"flagship_draft","fantasy_astral_gate",0,96,0,rotation.ordinal(),0);
+            var key=new PlacementKey("rift-loot-fixture",seed,new ChunkPos(0,0),"flagship_draft",root,0,96,0,rotation.ordinal(),0);
             var record=new PlacementRecord(key,writes,intents,List.of());record.verifyDependencyReach(256);
             Path wal=out.resolve(seed+"-"+rotation+".wal");
             try(var journal=new PlacementJournal(wal)){

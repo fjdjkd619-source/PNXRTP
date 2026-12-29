@@ -149,6 +149,15 @@ public final class PlacementJournal implements AutoCloseable {
             history = createHistorySpool();
             if (blockOnly) {
                 recoverBlockOnlyCopy();
+            } else if (group) {
+                // All nested replay leases are short-lived. The exclusive 1060 MiB
+                // maintenance parent already covers these temporary allocations.
+                // Keep publication callbacks and live writes outside the scope.
+                try (var recoveryScope = maintenanceLease.borrowForRecovery()) {
+                    loadCheckpoint();
+                    finishInterruptedCompaction();
+                    recover();
+                }
             } else {
                 loadCheckpoint();
                 finishInterruptedCompaction();

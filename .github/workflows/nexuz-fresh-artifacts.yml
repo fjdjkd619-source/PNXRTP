@@ -263,10 +263,11 @@ jobs:
             "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/PlacementGroupDurabilityTest.java" \
             "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/WalAppendRollbackFailureTest.java" \
             "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/LegacyGenerationPolicyRefusalTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/RecoveryEnvelopeScopeTest.java" \
             "$CANDIDATE/validation/AnchorLocalGroupBufferWitness.java" \
             "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/Stage56JournalFailureLifecycleTest.java"
           cd "$WORK"
-          for test in org.powernukkitx.terra.crosschunk.journal.JournalDiskBudgetTest org.powernukkitx.terra.crosschunk.journal.GroupedRecoveryPublicationTest org.powernukkitx.terra.crosschunk.journal.PlacementJournalCompactionTest org.powernukkitx.terra.crosschunk.journal.PlacementJournalTargetCapacityTest org.powernukkitx.terra.crosschunk.Stage56JournalFailureLifecycleTest org.powernukkitx.terra.crosschunk.journal.DiagnosticSchedulerGroupingTest org.powernukkitx.terra.crosschunk.journal.PlacementGroupDurabilityTest org.powernukkitx.terra.crosschunk.journal.WalAppendRollbackFailureTest org.powernukkitx.terra.crosschunk.journal.LegacyGenerationPolicyRefusalTest org.powernukkitx.terra.crosschunk.journal.AnchorLocalGroupBufferWitness; do
+          for test in org.powernukkitx.terra.crosschunk.journal.JournalDiskBudgetTest org.powernukkitx.terra.crosschunk.journal.GroupedRecoveryPublicationTest org.powernukkitx.terra.crosschunk.journal.PlacementJournalCompactionTest org.powernukkitx.terra.crosschunk.journal.PlacementJournalTargetCapacityTest org.powernukkitx.terra.crosschunk.Stage56JournalFailureLifecycleTest org.powernukkitx.terra.crosschunk.journal.DiagnosticSchedulerGroupingTest org.powernukkitx.terra.crosschunk.journal.PlacementGroupDurabilityTest org.powernukkitx.terra.crosschunk.journal.WalAppendRollbackFailureTest org.powernukkitx.terra.crosschunk.journal.LegacyGenerationPolicyRefusalTest org.powernukkitx.terra.crosschunk.journal.AnchorLocalGroupBufferWitness org.powernukkitx.terra.crosschunk.journal.RecoveryEnvelopeScopeTest; do
             java -Xmx2560m -XX:ActiveProcessorCount=2 -Djava.io.tmpdir="$WORK/tmp" \
               -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$WORK/classes:$CP" "$test"
           done

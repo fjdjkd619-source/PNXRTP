@@ -846,3 +846,7 @@ Flagship's six real chest inventories and two typed spawners persisted actual is
 
 ### V9 cold replay actual 46s and after-crash 46s
 Same full reach Study10 fresh V5 WAL, V9 scoped envelope cold rebuild33.112s, exact 328145 events/325410 placements/5 ACK, 424 index syncs, 351742 derived keys, 2 full GCs vs V8 timeout2571. Real restart46s, controlled disposable SIGKILL after completed resume, actual after-crash cold46s. All before/after 6567/6567 physical state checks and five terrain hashes exact, same WAL, no repeat. Test-only, production/active-generation crash/host/client still open.
+
+### Canonical scoped recovery and separate Hollow Star draft (2026-12-29)
+Existing public grouped-shard cold recovery owner-local borrow fixes nested double admission under pressure without increasing heap/floor; exact authentic old/new 328145 frames,5 ACK, 11726/11726 ready paths/bytes identical, WAL unchanged. 18 local journal contracts pass after quiet unchanged disk-boundary repeat. Real Echo compiled actor journal Xmx2100 red on old/green scoped8/8. No speed gain claimed, native V5–V9 stays diagnostic.
+Hollow Star separate three-level dungeon,332939 explicit cells,125652 occupied,16 internal goals,8/8 native guards; 6 named actual chests18 stacks2 spawners survive isolated flat PNX restart/raw LevelDB mutation negative. Natural2 sites/8 turns128/128 internal routes but actual external entry blocked both q0, foundations open. Not active, full acceptance0/150 and0/60. Clean CI pending.
