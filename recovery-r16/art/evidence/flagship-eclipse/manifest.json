@@ -1,0 +1,533 @@
+{
+  "scope": "separate flagship eclipse necropolis draft, no final artistic or production acceptance",
+  "base_tree_sha256": "74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8",
+  "candidate_tree_sha256": "43f3fca21591ae8ca8240c2979f7ff25f200cdc6036240e860378b1434c0e0bc",
+  "candidate_files": 1591,
+  "delta": [
+    "features/fantasy/sky_burials.yml",
+    "structures/fantasy/fantasy_sky_burial.tesf"
+  ],
+  "structures": {
+    "fantasy_sky_burial": {
+      "bounds_nonair": [
+        -75,
+        -12,
+        -76,
+        74,
+        101,
+        75
+      ],
+      "dimensions": [
+        150,
+        114,
+        152
+      ],
+      "explicit_cells": 97408,
+      "occupied_nonair": 91471,
+      "air_clearance": 5937,
+      "distinct_materials": 20,
+      "counts": {
+        "air": 5937,
+        "amethyst_block": 75,
+        "azalea_leaves": 490,
+        "blue_stained_glass": 182,
+        "bookshelf": 270,
+        "chest": 6,
+        "dark_prismarine": 16788,
+        "deepslate_tiles": 15265,
+        "flowering_azalea_leaves": 1055,
+        "gold_block": 438,
+        "light_blue_stained_glass": 519,
+        "mob_spawner": 2,
+        "moss_block": 767,
+        "polished_deepslate": 22756,
+        "purple_stained_glass": 1051,
+        "quartz_bricks": 14522,
+        "quartz_pillar": 3570,
+        "sea_lantern": 157,
+        "smooth_quartz": 13426,
+        "stone_bricks": 116,
+        "stripped_dark_oak_log": 16
+      },
+      "voxel_sha256": "e8f2ee46f5a791fc8b945ae4618033e166c957a84285c842b5ec48874d36394f",
+      "goals": [
+        [
+          "pilgrim entry",
+          0,
+          1,
+          -20
+        ],
+        [
+          "lower vault",
+          0,
+          1,
+          5
+        ],
+        [
+          "crypt descent",
+          7,
+          1,
+          -4
+        ],
+        [
+          "hidden reliquary",
+          4,
+          -10,
+          7
+        ],
+        [
+          "first spiral",
+          10,
+          36,
+          4
+        ],
+        [
+          "processional terrace",
+          0,
+          37,
+          -18
+        ],
+        [
+          "north nave",
+          0,
+          37,
+          -56
+        ],
+        [
+          "east archive",
+          49,
+          37,
+          -3
+        ],
+        [
+          "west gardens",
+          -48,
+          37,
+          0
+        ],
+        [
+          "south choir",
+          0,
+          37,
+          54
+        ],
+        [
+          "upper crown",
+          10,
+          65,
+          -3
+        ],
+        [
+          "Buried Pilgrim's Offering approach",
+          -4,
+          -10,
+          6
+        ],
+        [
+          "Regent's Sepulchre approach",
+          0,
+          37,
+          -62
+        ],
+        [
+          "Astronomer's Testament approach",
+          55,
+          37,
+          3
+        ],
+        [
+          "Lantern Keeper's Reliquary approach",
+          -58,
+          37,
+          4
+        ],
+        [
+          "Shadow Choir's Memorial approach",
+          4,
+          37,
+          57
+        ],
+        [
+          "Eclipse Crown approach",
+          7,
+          65,
+          1
+        ]
+      ],
+      "connected_components_6": 1,
+      "largest_component": 91471,
+      "water_cells": 0,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "bounds_all_writes": [
+        -75,
+        -12,
+        -76,
+        74,
+        101,
+        75
+      ],
+      "routes": {
+        "flat_walkable_cells": 39420,
+        "reachable_from_entry": 30114,
+        "goals": [
+          {
+            "label": "pilgrim entry",
+            "position": [
+              0,
+              1,
+              -20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "lower vault",
+            "position": [
+              0,
+              1,
+              5
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "crypt descent",
+            "position": [
+              7,
+              1,
+              -4
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "hidden reliquary",
+            "position": [
+              4,
+              -10,
+              7
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "first spiral",
+            "position": [
+              10,
+              36,
+              4
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "processional terrace",
+            "position": [
+              0,
+              37,
+              -18
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "north nave",
+            "position": [
+              0,
+              37,
+              -56
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east archive",
+            "position": [
+              49,
+              37,
+              -3
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west gardens",
+            "position": [
+              -48,
+              37,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "south choir",
+            "position": [
+              0,
+              37,
+              54
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "upper crown",
+            "position": [
+              10,
+              65,
+              -3
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "Buried Pilgrim's Offering approach",
+            "position": [
+              -4,
+              -10,
+              6
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "Regent's Sepulchre approach",
+            "position": [
+              0,
+              37,
+              -62
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "Astronomer's Testament approach",
+            "position": [
+              55,
+              37,
+              3
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "Lantern Keeper's Reliquary approach",
+            "position": [
+              -58,
+              37,
+              4
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "Shadow Choir's Memorial approach",
+            "position": [
+              4,
+              37,
+              57
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "Eclipse Crown approach",
+            "position": [
+              7,
+              65,
+              1
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "cuboids": 6640,
+      "script_sha256": "398584c95290dc4aa08d16f3f8ef983b9c2bc8efa291d042216d695cfeafca16",
+      "terrain_clearance": {
+        "applied": true,
+        "failed": [],
+        "added": 626,
+        "walkable_routes": 17,
+        "explicit_path_cells": 1066
+      },
+      "loot_and_guardian_intents": [
+        {
+          "position": [
+            -4,
+            -10,
+            7
+          ],
+          "type": "Chest",
+          "name": "Buried Pilgrim\u2019s Offering",
+          "items": [
+            [
+              4,
+              "gold_ingot",
+              3
+            ],
+            [
+              13,
+              "amethyst_shard",
+              3
+            ],
+            [
+              22,
+              "bread",
+              5
+            ]
+          ]
+        },
+        {
+          "position": [
+            0,
+            37,
+            -61
+          ],
+          "type": "Chest",
+          "name": "Regent\u2019s Sepulchre",
+          "items": [
+            [
+              3,
+              "echo_shard",
+              3
+            ],
+            [
+              11,
+              "diamond",
+              1
+            ],
+            [
+              22,
+              "gold_ingot",
+              5
+            ]
+          ]
+        },
+        {
+          "position": [
+            55,
+            37,
+            4
+          ],
+          "type": "Chest",
+          "name": "Astronomer\u2019s Testament",
+          "items": [
+            [
+              4,
+              "spyglass",
+              1
+            ],
+            [
+              13,
+              "book",
+              4
+            ],
+            [
+              22,
+              "amethyst_shard",
+              5
+            ]
+          ]
+        },
+        {
+          "position": [
+            -58,
+            37,
+            5
+          ],
+          "type": "Chest",
+          "name": "Lantern Keeper\u2019s Reliquary",
+          "items": [
+            [
+              3,
+              "glow_berries",
+              6
+            ],
+            [
+              12,
+              "emerald",
+              2
+            ],
+            [
+              21,
+              "experience_bottle",
+              2
+            ]
+          ]
+        },
+        {
+          "position": [
+            4,
+            37,
+            58
+          ],
+          "type": "Chest",
+          "name": "Shadow Choir\u2019s Memorial",
+          "items": [
+            [
+              4,
+              "ender_pearl",
+              2
+            ],
+            [
+              13,
+              "echo_shard",
+              2
+            ],
+            [
+              22,
+              "gold_ingot",
+              4
+            ]
+          ]
+        },
+        {
+          "position": [
+            7,
+            65,
+            2
+          ],
+          "type": "Chest",
+          "name": "Eclipse Crown",
+          "items": [
+            [
+              4,
+              "ender_eye",
+              1
+            ],
+            [
+              13,
+              "diamond",
+              2
+            ],
+            [
+              22,
+              "amethyst_shard",
+              6
+            ]
+          ]
+        },
+        {
+          "position": [
+            -7,
+            37,
+            -55
+          ],
+          "type": "MobSpawner",
+          "entity": "minecraft:skeleton"
+        },
+        {
+          "position": [
+            0,
+            -10,
+            8
+          ],
+          "type": "MobSpawner",
+          "entity": "minecraft:stray"
+        }
+      ]
+    }
+  }
+}

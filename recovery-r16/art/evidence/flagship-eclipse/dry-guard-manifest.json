@@ -1,0 +1,15 @@
+{
+  "scope": "separate bounded Eclipse dry foundation/overlap guard, no production activation",
+  "base": "43f3fca21591ae8ca8240c2979f7ff25f200cdc6036240e860378b1434c0e0bc",
+  "candidate": "a3e7627c7ccb70b4361246176492ae97402acdc27c11dafad18131edb288c145",
+  "files": 1591,
+  "authored_cells": 97408,
+  "base_columns": 1039,
+  "foot_rectangles": 55,
+  "upper_read_cells": 89081,
+  "lower_read_cells": 8327,
+  "upper_cuboids": 4319,
+  "lower_cuboids": 125,
+  "max_added_support": 8312,
+  "script_sha256": "cf67f174dcbdaf1d02b31dcc51b656476336dbd5da0c63bc8adda874fa2b82f3"
+}
