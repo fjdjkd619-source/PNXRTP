@@ -1,0 +1,1 @@
+BOUND_NATIVE_COLD_STRICT_PASS exact WAL/receipt, five raw terrain hashes, no repeat

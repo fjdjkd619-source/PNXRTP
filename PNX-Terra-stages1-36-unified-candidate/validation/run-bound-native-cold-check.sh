@@ -29,11 +29,22 @@ PY2
 else
   [[ $(grep -c 'DURABLE_PREPHYSICS_PROJECTION_PASS' "$source_run/server.log") == 5 ]]
 fi
-grep -Fq 'BOUND_IMMUTABLE_RUNTIME_OPEN world=world|20261228|dimension=0' "$source_run/server.log"
+BOUND_OPEN=BOUND_IMMUTABLE_RUNTIME_OPEN
+RESUME_ARGS=()
+if [[ "${PNX_TERRA_COLD_EXACT_RESUME:-false}" == true ]]; then
+ BOUND_OPEN=BOUND_IMMUTABLE_RESUME_RUNTIME_OPEN
+ RESUME_ARGS=(-Dpnxterra.testOnly.realEnvelopeResume=true -Dpnxterra.testOnly.realEnvelopeImmutableNative=true -Dpnxterra.testOnly.realEnvelopeNativeDerived=true)
+ grep -Fq 'PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements' "$source_run/offline-persistence.txt"
+fi
+grep -Fq "$BOUND_OPEN world=world|20261228|dimension=0" "$source_run/server.log"
 src=$(realpath "$(cat "$source_run/runtime-workdir.txt")"); [[ "$out/" != "$src/"* && -d "$src/worlds/world/db" ]]
 for marker in .pnxterra-fresh-world-diagnostic .pnxterra-grouped-native-derived-fixture; do [[ -f "$src/$marker" && ! -L "$src/$marker" ]]; done
 [[ "$(cat "$src/.pnxterra-fresh-world-diagnostic")" == "$(printf 'pnxterra-fresh-test-v1\n%s' "$src")" ]]
 [[ "$(cat "$src/.pnxterra-grouped-native-derived-fixture")" == "$(printf 'pnxterra-grouped-native-derived-v1\n%s' "$src")" ]]
+if [[ "${PNX_TERRA_COLD_EXACT_RESUME:-false}" == true ]]; then
+ [[ -f "$src/.pnxterra-bound-resume-diagnostic" && ! -L "$src/.pnxterra-bound-resume-diagnostic" ]]
+ [[ "$(cat "$src/.pnxterra-bound-resume-diagnostic")" == "$(printf 'pnxterra-bound-resume-v1\n%s' "$src")" ]]
+fi
 old=("$src"/plugins/PNX-Terra/journal/*.wal); [[ ${#old[@]} == 1 && -s "${old[0]}" && $(sha256sum "${old[0]}" | cut -d' ' -f1) == "$expected" ]]
 receipt="${old[0]}.generation-policy"; [[ -f "$receipt" && ! -L "$receipt" && -s "$receipt" ]]
 cmp "$adapter" "$src/plugins/PNX-Terra-1.0.0.jar"
@@ -58,6 +69,9 @@ sed -E "s/^server-port=.*/server-port=$port/;s/^server-portv6=.*/server-portv6=$
 sed -E "s/^  port: .*/  port: $port/" "$src/pnx.yml" >pnx.yml
 printf 'pnxterra-fresh-test-v1\n%s\n' "$(pwd -P)" >.pnxterra-fresh-world-diagnostic
 printf 'pnxterra-grouped-native-derived-v1\n%s\n' "$(pwd -P)" >.pnxterra-grouped-native-derived-fixture
+if [[ "${PNX_TERRA_COLD_EXACT_RESUME:-false}" == true ]]; then
+ printf 'pnxterra-bound-resume-v1\n%s\n' "$(pwd -P)" >.pnxterra-bound-resume-diagnostic
+fi
 sha256sum "$core" "$adapter" "${old[0]}" "$receipt" >input.sha256
 javac -proc:none --release 21 -cp "$core" -d probe "$here/SmokeRestartProbe.java"
 javac -proc:none -cp "$core:$adapter" -d verify-classes "$here/VerifySmokePersistence.java" "$here/InspectCrashWalPrefix.java"
@@ -80,7 +94,7 @@ mkfifo console.in;exec 3<>console.in
 start=$SECONDS
 TRACE_ARGS=()
 if grep -Fq -- '-Dpnxterra.testOnly.traceNativeGravel=true' "$source_run/server.log";then TRACE_ARGS+=(-Dpnxterra.testOnly.traceNativeGravel=true);fi
-java "${TRACE_ARGS[@]}" -Xms512m -Xmx2560m -XX:+UseG1GC -XX:ActiveProcessorCount="$cpus" \
+java "${TRACE_ARGS[@]}" "${RESUME_ARGS[@]}" -Xms512m -Xmx2560m -XX:+UseG1GC -XX:ActiveProcessorCount="$cpus" \
  -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Dpnxterra.testOnly.groupedNativeDerivedFixture=true \
  -Dpnxterra.testOnly.groupedNativeColdRecovery=true -Dpnxterra.testOnly.groupedNativeColdPlan=true \
  -Dpnxterra.testOnly.bufferedNativeColdRead=true -Dpnxterra.testOnly.groupedNativeColdBorrow=true \
@@ -100,7 +114,7 @@ done
 printf 'complete_seconds=%s\n' "$((SECONDS-start))" >runner-status.txt
 # In a loaded-world restart all five may already be COMPLETE; explicitly verify
 # actual bound journal recovery OPEN (not merely raw chunk load and cached state).
-grep -Fq 'BOUND_IMMUTABLE_RUNTIME_OPEN' server.log || { echo 'Missing actual bound journal open' >&2;exit 1; }
+grep -Fq "$BOUND_OPEN" server.log || { echo 'Missing actual bound journal open' >&2;exit 1; }
 grep -Fq 'GROUPED_NATIVE_COLD_RECOVERY_COMPLETE' server.log
 printf 'stop\n' >&3; for i in {1..45};do kill -0 "$pid" 2>/dev/null||break;sleep 1;done
 ! kill -0 "$pid" 2>/dev/null;wait "$pid";trap - EXIT; exec 3>&-

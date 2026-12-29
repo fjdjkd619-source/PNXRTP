@@ -1,0 +1,28 @@
+[PNX-Terra smoke] PHASE server_start seed=20261228 utc=2026-12-29T23:39:13Z
+> [PNX-Terra smoke] PHASE terra_addons_loaded seed=20261228 utc=2026-12-29T23:39:21Z
+  00:39:25 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] BOUND_IMMUTABLE_RESUME_RUNTIME_OPEN world=world|20261228|dimension=0 pack=74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8 engine=927f68925beefc0c431832bf866b2f746f791f4ff18f3f5f94b3f838e48b2df8
+>   00:39:25 [main] [INFO] Opening server on 127.0.0.1:19241
+>   00:39:25 [main] [INFO] Done (11.434s)! For help, type "help" or "?"
+> [PNX-Terra smoke] PHASE config_pack_registered seed=20261228 utc=2026-12-29T23:39:25Z
+[PNX-Terra smoke] PHASE terra_generator_attached seed=20261228 utc=2026-12-29T23:39:25Z
+> [PNX-Terra smoke] PHASE terra_chunk_generation_observed seed=20261228 utc=2026-12-29T23:39:29Z
+[PNX-Terra smoke] PHASE terra_configpack_attached seed=20261228 utc=2026-12-29T23:39:29Z
+> [PNX-Terra smoke] PHASE biome_and_generated_terrain_sampled seed=20261228 utc=2026-12-29T23:39:33Z
+[PNX-Terra smoke] PHASE cross_chunk_target_persistence seed=20261228 utc=2026-12-29T23:39:33Z
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=1, z=0] cells=1639 sha256=a88e8ff994e02231259b4a2f99df0460b0a2d0d8b349671c9240ed2c8dd6ce94
+  00:42:46 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=1, z=0]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=0] cells=972 sha256=92cf3586c62aab3ce2fc5f8f0397bf50e627aa793bb38021edf227957dddcf44
+  00:42:47 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=0]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=1] cells=1157 sha256=3d7016a315e6c347155240501542af60b2adfa553b9c8d41bd4f6a1dbfdb6790
+  00:42:48 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=-1] cells=1623 sha256=cd259878513ff7e671f12dc5d697ce94f8f56799a9a490a9f46cf54029a84bfd
+  00:42:49 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=-1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=0] cells=1176 sha256=cc906af8d049ee70239c277c337db7b6bc4dfa3be654f35ad1e6c0dfe1ef9b62
+  00:42:49 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-1, z=0]
+> [PNX-Terra smoke] PHASE five_cross_chunk_targets_persisted seed=20261228 utc=2026-12-29T23:42:50Z
+[PNX-Terra smoke] PHASE native_post_receipt_settling_observation seed=20261228 utc=2026-12-29T23:42:50Z
+[PNX-Terra smoke] PHASE native_post_receipt_observation_complete seed=20261228 utc=2026-12-29T23:43:10Z
+[PNX-Terra smoke] PHASE graceful_server_shutdown seed=20261228 utc=2026-12-29T23:43:10Z
+>   00:43:10 [main] [INFO] [PNX-Terra]: [PNX-Terra] Structure placement total count=325410
+[PNX-Terra smoke] PHASE server_stopped_cleanly seed=20261228 utc=2026-12-29T23:43:11Z
+[PNX-Terra smoke] PHASE independent_stopped_storage_verification seed=20261228 utc=2026-12-29T23:43:11Z

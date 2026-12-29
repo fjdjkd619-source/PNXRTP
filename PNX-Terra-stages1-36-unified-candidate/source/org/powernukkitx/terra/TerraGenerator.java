@@ -110,6 +110,9 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
             throw new IllegalStateException("Real-envelope readiness requires explicit isolated full-reach Terra policy and verified loaded inputs");
         if(diagnosticRealEnvelopeResume&&!realImmutable)
             throw new IllegalStateException("Bound stable resume requires exact immutable native generation semantics");
+        if(Boolean.getBoolean("pnxterra.testOnly.realEnvelopeResumeFreshSmoke")
+                &&(!diagnosticRealEnvelopeResume||Boolean.getBoolean("pnxterra.testOnly.actualTerraStartupRecovery")))
+            throw new IllegalStateException("Fresh ordinary bound smoke is distinct from held startup recovery");
         if(diagnosticBoundImmutable && (!diagnosticStableTerrain || (!realImmutable && (diagnosticGroupedPlacement||nativeDerived))
                 || !Boolean.getBoolean("pnx.terra.captureGenerationIdentity")
                 || Boolean.getBoolean("pnxterra.testOnly.exactR16WriteReach")
@@ -554,7 +557,9 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 log.info("[PNX-Terra] Terra terrain chunk count={} pos=({}, {})", generated, chunkX, chunkZ);
             }
             if (Boolean.getBoolean("pnx.terra.smoke.generate-neighbors")
-                    && !diagnosticRealEnvelopeReadiness && !diagnosticRealEnvelopeResume && smokeNeighborhoodRequested.compareAndSet(false, true)) {
+                    && !diagnosticRealEnvelopeReadiness
+                    && (!diagnosticRealEnvelopeResume || Boolean.getBoolean("pnxterra.testOnly.realEnvelopeResumeFreshSmoke"))
+                    && smokeNeighborhoodRequested.compareAndSet(false, true)) {
                 int targetX = smokeTargetCoordinate("pnx.terra.smoke.target-chunk-x", chunkX);
                 int targetZ = smokeTargetCoordinate("pnx.terra.smoke.target-chunk-z", chunkZ);
                 CompletableFuture.runAsync(() -> {
@@ -705,6 +710,13 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
             boolean resume=Boolean.getBoolean("pnxterra.testOnly.realEnvelopeResume");
             var marker=root.resolve(resume?".pnxterra-bound-resume-diagnostic":".pnxterra-fresh-world-diagnostic");
             String markerVersion=resume?"pnxterra-bound-resume-v1":"pnxterra-fresh-test-v1";
+            if(Boolean.getBoolean("pnxterra.testOnly.realEnvelopeResumeFreshSmoke")){
+                var fresh=root.resolve(".pnxterra-fresh-world-diagnostic");
+                if(!resume||!java.nio.file.Files.isRegularFile(fresh,java.nio.file.LinkOption.NOFOLLOW_LINKS)
+                        ||java.nio.file.Files.size(fresh)>8192
+                        ||!java.nio.file.Files.readString(fresh).equals("pnxterra-fresh-test-v1\n"+root+"\n"))
+                    throw new IllegalStateException("Fresh ordinary bound smoke requires both exact isolated markers");
+            }
             if (!java.nio.file.Files.isRegularFile(marker,java.nio.file.LinkOption.NOFOLLOW_LINKS)
                     || java.nio.file.Files.size(marker)>8192
                     || !java.nio.file.Files.readString(marker).equals(markerVersion+"\n"+root+"\n"))

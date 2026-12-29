@@ -32,6 +32,7 @@ GROUPED_NATIVE=false
 NATIVE_DERIVED_ONLY=false
 BOUND_IMMUTABLE=false
 BOUND_NATIVE_OPTIMIZED=false
+BOUND_FRESH_NATIVE=false
 ART_IMMUTABLE_BASE=false
 COMBINED_IMMUTABLE_DERIVED=false
 WET_TERRAIN=false
@@ -55,6 +56,7 @@ while (($#)); do
     --diagnostic-art-immutable-group-native) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; GROUPED_ANCHOR=true; GROUPED_NATIVE=true; shift ;;
     --diagnostic-art-bound-immutable-native) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; BOUND_IMMUTABLE=true; BOUND_NATIVE_OPTIMIZED=true; GROUPED_NATIVE=true; shift ;;
     --diagnostic-art-bound-immutable-group-native) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; BOUND_IMMUTABLE=true; BOUND_NATIVE_OPTIMIZED=true; GROUPED_NATIVE=true; GROUPED_ANCHOR=true; shift ;;
+    --diagnostic-art-bound-immutable-resume-fresh) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; BOUND_IMMUTABLE=true; BOUND_NATIVE_OPTIMIZED=true; GROUPED_NATIVE=true; GROUPED_ANCHOR=true; BOUND_FRESH_NATIVE=true; shift ;;
     --diagnostic-art-bound-immutable) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; BOUND_IMMUTABLE=true; shift ;;
     --diagnostic-art-native-derived-only) GROUPED_NATIVE=true; NATIVE_DERIVED_ONLY=true; shift ;;
     --diagnostic-art-immutable-group) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; GROUPED_ANCHOR=true; shift ;;
@@ -75,6 +77,12 @@ done
 [[ "$POST_RECEIPT_SETTLE" =~ ^(0|[1-9][0-9]?)$ ]] && (( POST_RECEIPT_SETTLE <= 60 )) || {
   echo "Post-receipt observation must be 0..60 seconds" >&2; exit 2;
 }
+if [[ "$BOUND_FRESH_NATIVE" == true ]]; then
+  [[ "$SMOKE_SEED" == 20261228 ]] || { echo "Exact fresh native bound scope requires seed 20261228" >&2; exit 2; }
+  case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
+    *realEnvelope*|*actualTerraStartupRecovery*) echo "Select exact fresh ordinary mode only through runner" >&2;exit 2 ;;
+  esac
+fi
 # Bound receipt tests select only immutable base; no competing optimization can be inherited.
 case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
   *boundImmutablePolicy*|*boundImmutableOptimized*|*captureGenerationIdentity*)
@@ -807,6 +815,11 @@ if [[ "$STABLE_TERRAIN" == true ]]; then
   STABLE_TERRAIN_ARGS=(-Dpnxterra.testOnly.stableAnchorTerrain=true)
   if [[ "$BOUND_IMMUTABLE" == true ]]; then STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.boundImmutablePolicy=true -Dpnx.terra.captureGenerationIdentity=true); fi
   if [[ "$BOUND_NATIVE_OPTIMIZED" == true ]]; then STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.boundImmutableOptimized=true); fi
+  if [[ "$BOUND_FRESH_NATIVE" == true ]]; then
+    printf 'pnxterra-bound-resume-v1\n%s\n' "$(realpath "$WORK")" > "$WORK/.pnxterra-bound-resume-diagnostic"
+    STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.realEnvelopeResume=true -Dpnxterra.testOnly.realEnvelopeResumeFreshSmoke=true
+        -Dpnxterra.testOnly.realEnvelopeImmutableNative=true -Dpnxterra.testOnly.realEnvelopeNativeDerived=true)
+  fi
   if [[ "$GROUPED_ANCHOR" == true ]]; then STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.groupedAnchorPlacement=true); fi
   if [[ "$GROUPED_NATIVE" == true ]]; then STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.groupedNativeDerivedFixture=true); fi
   case "$R16_INPUT_PROFILE" in
@@ -1363,7 +1376,9 @@ if [[ "$R16_INPUT_PROFILE" == private-hospice-* ]]; then
 fi
 if [[ "$ART_IMMUTABLE_BASE" == true ]]; then runtime_scope="test-only-routed-art-immutable-base-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$BOUND_IMMUTABLE" == true ]]; then
-  grep -Fq 'BOUND_IMMUTABLE_RUNTIME_OPEN world=' "$OUTPUT_DIR/server.log" || { echo "Missing exact native receipt-bound runtime open" >&2; exit 1; }
+  bound_open='BOUND_IMMUTABLE_RUNTIME_OPEN world='
+  if [[ "$BOUND_FRESH_NATIVE" == true ]]; then bound_open='BOUND_IMMUTABLE_RESUME_RUNTIME_OPEN world='; fi
+  grep -Fq "$bound_open" "$OUTPUT_DIR/server.log" || { echo "Missing exact native receipt-bound runtime open" >&2; exit 1; }
   runtime_scope="test-only-routed-art-receipt-bound-immutable-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS
 fi
 if [[ "$DERIVED_BATCH_FIXTURE" == true ]]; then runtime_scope="test-only-derived-batch-fixture"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
@@ -1376,6 +1391,7 @@ if [[ "$BOUND_NATIVE_OPTIMIZED" == true ]]; then
   else runtime_scope="test-only-receipt-bound-immutable-native-derived-only-full-reach"; fi
   runtime_verdict=FUNCTIONAL_ONLY_PASS
 fi
+if [[ "$BOUND_FRESH_NATIVE" == true ]]; then runtime_scope="test-only-exact-bound-native-fresh-ordinary-full-reach"; fi
 if [[ "$missed_persistence_deadline" == true ]]; then runtime_verdict=DIAGNOSTIC_ONLY_MISSED_DEADLINE; fi
 rss_hwm=null
 if [[ -f "$OUTPUT_DIR/process-memory-before-stop.txt" ]]; then
