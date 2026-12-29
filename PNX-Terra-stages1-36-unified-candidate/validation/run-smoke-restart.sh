@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Exercise the five fixed target requests against an isolated, stopped smoke fixture.
 # Never launch on the original world or open the original LevelDB for writing.
+{
 set -euo pipefail
 root=$(cd "$(dirname "$0")" && pwd)
 : "${PNX_JAR:?supply the tested Core jar}"
@@ -36,6 +37,14 @@ if [[ "${PNX_TERRA_RESTART_NATIVE_V5:-false}" == true ]]; then
   [[ "$(cat "$src/.pnxterra-grouped-native-derived-fixture")" == "$(printf 'pnxterra-grouped-native-derived-v1\n%s' "$src")" ]]
   unzip -Z1 "$adapter" | grep -Fx org/powernukkitx/terra/crosschunk/journal/FixtureGroupedLevelDbDerivedIndex.class >/dev/null
   V5_ARGS=(-Dpnxterra.testOnly.groupedNativeDerivedFixture=true)
+  if [[ "${PNX_TERRA_RESTART_NATIVE_COLD_GROUP:-false}" == true ]]; then
+    javap -p -classpath "$adapter" org.powernukkitx.terra.crosschunk.journal.FixtureGroupedLevelDbDerivedIndex | grep -F 'void beginColdRecovery()' >/dev/null || {
+      echo "Separate V6 cold-replay diagnostic adapter required" >&2; exit 2;
+    }
+    V5_ARGS+=(-Dpnxterra.testOnly.groupedNativeColdRecovery=true)
+  fi
+elif [[ "${PNX_TERRA_RESTART_NATIVE_COLD_GROUP:-false}" == true ]]; then
+  echo "Cold grouped replay requires the explicit native diagnostic" >&2; exit 2
 fi
 mkdir "$out"
 cd "$out"
@@ -92,16 +101,27 @@ java "${V5_ARGS[@]}" -Xms512m -Xmx2560m -XX:+UseG1GC "-XX:ActiveProcessorCount=$
 pid=$!
 echo "$pid" >server.pid
 cleanup() {
+  rc=$?
+  trap - EXIT
+  action=none
   if kill -0 "$pid" 2>/dev/null; then
+    action=graceful_stop
     printf 'stop\n' >&3
     for i in {1..60};do kill -0 "$pid" 2>/dev/null || break; sleep 1;done
-    if kill -0 "$pid" 2>/dev/null; then kill -TERM "$pid"; fi
-    wait "$pid" || true
+    if kill -0 "$pid" 2>/dev/null; then
+      action=term_after_stop_timeout
+      kill -TERM "$pid"
+      for i in {1..10};do kill -0 "$pid" 2>/dev/null || break; sleep 1;done
+      if kill -0 "$pid" 2>/dev/null;then action=kill_disposable_child_after_term;kill -KILL "$pid";fi
+    fi
   fi
+  child_status=0; wait "$pid" || child_status=$?
+  printf 'runner_exit=%s\ncleanup_action=%s\nchild_exit=%s\n' "$rc" "$action" "$child_status" >>runner-status.txt
+  exit "$rc"
 }
 trap cleanup EXIT
 until grep -Fq 'RESTART COMPLETE 5/5' server.log; do
-  kill -0 "$pid" && (( SECONDS - start < 420 )) || { tail -20 server.log;exit 1; }
+  kill -0 "$pid" && (( SECONDS - start < 420 )) || { echo "RESTART strict420 deadline or child exit without 5/5" >&2; tail -20 server.log;exit 1; }
   if grep -Eq 'RESTART FAILED|Cannot open durable|Failed to load chunk|Failed to generate structure at|Chunk generation task .* failed' server.log;then tail -25 server.log;exit 1;fi
   sleep 1
 done
@@ -146,3 +166,4 @@ cat runner-status.txt
 grep -E 'Placement journal recovered|RESUMED |RESTART COMPLETE|Cross-chunk target persisted' server.log
 tail -1 offline-verify.txt
 echo "PASS $mode: identical WAL, five matching on-disk targets, no repeat population"
+}

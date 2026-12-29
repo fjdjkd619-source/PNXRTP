@@ -18,6 +18,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('core','adapter','jdk','output'):parser.add_argument('--'+name,required=True,type=Path)
     for name in ('core-sha','adapter-sha'):parser.add_argument('--'+name,required=True)
+    parser.add_argument('--cold-recovery',action='store_true',help='separate V6 constructor-only replay grouping')
     a=parser.parse_args(); core,adapter,jdk,out=(getattr(a,k).resolve() for k in ('core','adapter','jdk','output'))
     require(not out.exists() and sha(core)==a.core_sha and sha(adapter)==a.adapter_sha,'exact verified base artifact and fresh output required')
     with zipfile.ZipFile(adapter) as z:
@@ -30,6 +31,8 @@ def main():
             dest=work/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(original,dest);src.append(str(dest))
         subprocess.run(['patch','--batch','--fuzz=0','-p1','-i',str(HERE/'fixture-grouped-native-v5.patch')],cwd=work,check=True)
         fixture=work/PKG/'FixtureGroupedLevelDbDerivedIndex.java';shutil.copy2(HERE/fixture.name,fixture)
+        if a.cold_recovery:
+            subprocess.run(['patch','--batch','--fuzz=0','-p1','-i',str(HERE/'fixture-grouped-native-v6-cold.patch')],cwd=work,check=True)
         subprocess.run([str(jdk/'bin/javac'),'--release','21','-proc:none','-J-XX:ActiveProcessorCount=1','-Xlint:all','-Werror','-cp',str(core)+':'+str(adapter),'-d',str(classes),*src,str(fixture)],check=True)
         replacements={f.relative_to(classes).as_posix() for f in classes.rglob('*.class')}
         allowed=tuple(PKG+n for n in (*SOURCES,'FixtureGroupedLevelDbDerivedIndex'))
@@ -45,5 +48,5 @@ def main():
             delta={n for n in before if old.read(n)!=new.read(n)}|after-before
             require(delta<=replacements and all(PKG+n+'.class' in delta for n in (*SOURCES,'FixtureGroupedLevelDbDerivedIndex')),'unexpected JAR delta')
         with out.open('xb') as f,candidate.open('rb') as g:shutil.copyfileobj(g,f)
-    print('GROUPED_NATIVE_V5_ONLY sha256='+sha(out)+' changedAdded='+str(sorted(delta)))
+    print(('GROUPED_NATIVE_V6_COLD_ONLY' if a.cold_recovery else 'GROUPED_NATIVE_V5_ONLY')+' sha256='+sha(out)+' changedAdded='+str(sorted(delta)))
 if __name__=='__main__':main()
