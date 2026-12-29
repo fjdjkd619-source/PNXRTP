@@ -828,3 +828,6 @@ Authoritative ordinary WAL fault red: unchecked rollback failure replaced initia
 
 ### Explicit grouped anchor lifecycle (2026-12-29)
 Rollback CI 52422377373 success; exact artifact 18102524555, 1630 verified entries. Real scheduler and root-stage diagnostic wiring implemented with bounded owner buffer, checked drain before chunk apply and anchor COMPLETE, ordinary API unchanged. Local real scheduler and buffer tests PASS; new CI and full fresh smoke pending. Still diagnostic, not release acceptance.
+
+### Native grouped transaction candidate and actual Orchid terrain support draft
+V5 separate fixture with original WAL group API verified 107 exact live/recovered native rows, 64 placements, two native sync-boundary failure/recovery cases (32/32 each). No production selection. Orchid compiled dry-support draft preserves 50,328 authored native states and adds 97 air-only cells at real known locator site; wet/void rejection no writes. Discovered noise check is not concrete block query. No activation or art acceptance claim.

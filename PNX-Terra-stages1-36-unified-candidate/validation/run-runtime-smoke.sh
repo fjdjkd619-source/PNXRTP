@@ -28,6 +28,7 @@ EXACT_R16=false
 R16_INPUT_PROFILE=legacy
 STABLE_TERRAIN=false
 GROUPED_ANCHOR=false
+GROUPED_NATIVE=false
 ART_IMMUTABLE_BASE=false
 COMBINED_IMMUTABLE_DERIVED=false
 WET_TERRAIN=false
@@ -47,6 +48,7 @@ while (($#)); do
     --diagnostic-private-wide-147) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE=private-wide-147; shift ;;
     --diagnostic-private-hospice-112|--diagnostic-private-hospice-256) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE="private-hospice-${1##*-}"; shift ;;
     --diagnostic-stable-terrain) STABLE_TERRAIN=true; shift ;;
+    --diagnostic-art-immutable-group-native) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; GROUPED_ANCHOR=true; GROUPED_NATIVE=true; shift ;;
     --diagnostic-art-immutable-group) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; GROUPED_ANCHOR=true; shift ;;
     --diagnostic-art-immutable-base) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; shift ;;
     --diagnostic-art-immutable-derived) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; DERIVED_BATCH_FIXTURE=true; COMBINED_IMMUTABLE_DERIVED=true; shift ;;
@@ -62,8 +64,11 @@ done
   echo "Diagnostic observation must be 0..3600 seconds" >&2; exit 2;
 }
 if [[ "$GROUPED_ANCHOR" == true ]]; then
+  case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
+    *groupedNativeDerivedFixture*) echo "Select V5 only with the explicit runner flag" >&2; exit 2 ;;
+  esac
   [[ "$DERIVED_BATCH_FIXTURE" == false && "$COMBINED_IMMUTABLE_DERIVED" == false && "$WET_TERRAIN" == false ]] || {
-    echo "Grouped anchor diagnostic requires stable ordinary derived storage" >&2; exit 2;
+    echo "Grouped anchor diagnostic cannot mix historic derived or wet variants" >&2; exit 2;
   }
   [[ "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* ]] || {
     echo "Grouped anchor diagnostic requires explicit test-only admission" >&2; exit 2;
@@ -738,12 +743,19 @@ if [[ "$DERIVED_BATCH_FIXTURE" == true ]]; then
   unzip -Z1 "$ADAPTER_JAR" | grep -Fx 'org/powernukkitx/terra/crosschunk/journal/FixtureLevelDbDerivedIndex.class' >/dev/null || { echo "Diagnostic adapter required" >&2; exit 2; }
   printf 'pnxterra-derived-batch-v1\n%s\n' "$(realpath "$WORK")" > "$WORK/.pnxterra-derived-batch-fixture"
 fi
+if [[ "$GROUPED_NATIVE" == true ]]; then
+  unzip -Z1 "$ADAPTER_JAR" | grep -Fx 'org/powernukkitx/terra/crosschunk/journal/FixtureGroupedLevelDbDerivedIndex.class' >/dev/null || {
+    echo "V5 diagnostic adapter required" >&2; exit 2;
+  }
+  printf 'pnxterra-grouped-native-derived-v1\n%s\n' "$(realpath "$WORK")" > "$WORK/.pnxterra-grouped-native-derived-fixture"
+fi
 STABLE_TERRAIN_ARGS=()
 if [[ "$STABLE_TERRAIN" == true ]]; then
   [[ "$EXACT_R16" == true && ! -e "$WORK/worlds" ]] || { echo "Stable reads require a fresh exact-pack fixture" >&2; exit 2; }
   printf 'pnxterra-fresh-test-v1\n%s\n' "$(realpath "$WORK")" > "$WORK/.pnxterra-fresh-world-diagnostic"
   STABLE_TERRAIN_ARGS=(-Dpnxterra.testOnly.stableAnchorTerrain=true)
   if [[ "$GROUPED_ANCHOR" == true ]]; then STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.groupedAnchorPlacement=true); fi
+  if [[ "$GROUPED_NATIVE" == true ]]; then STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.groupedNativeDerivedFixture=true); fi
   case "$R16_INPUT_PROFILE" in
     private-hospice-112) STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.privateHospiceWriteReach=true) ;;
     private-hospice-256|routed-art) ;; # No physical-envelope opt-in; conservative full reach.
@@ -1282,6 +1294,7 @@ fi
 if [[ "$ART_IMMUTABLE_BASE" == true ]]; then runtime_scope="test-only-routed-art-immutable-base-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$DERIVED_BATCH_FIXTURE" == true ]]; then runtime_scope="test-only-derived-batch-fixture"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$GROUPED_ANCHOR" == true ]]; then runtime_scope="test-only-routed-art-immutable-group-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
+if [[ "$GROUPED_NATIVE" == true ]]; then runtime_scope="test-only-routed-art-immutable-group-native-v5-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$COMBINED_IMMUTABLE_DERIVED" == true ]]; then runtime_scope="test-only-routed-art-immutable-derived-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$missed_persistence_deadline" == true ]]; then runtime_verdict=DIAGNOSTIC_ONLY_MISSED_DEADLINE; fi
 rss_hwm=null

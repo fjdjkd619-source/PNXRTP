@@ -1,0 +1,122 @@
+--- a/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -92,6 +92,8 @@
+     private PlacementJournal(Path path,boolean groupedDerivedRecovery,
+                      JournalShardedIndex.RecoveryBarrierObserver recoveryObserver, boolean blockOnly) throws IOException {
+         this.path = Objects.requireNonNull(path, "path");
++        boolean fixture=FixtureGroupedLevelDbDerivedIndex.selected(path);
++        if(fixture&&blockOnly)throw new IOException("fixture cannot combine block-only replay");
+         this.checkpointPath = path.resolveSibling(path.getFileName() + ".checkpoint");
+         this.compactionMarkerPath = path.resolveSibling(path.getFileName() + ".compact");
+         this.scratchDirectory = path.resolveSibling(path.getFileName() + ".scratch");
+@@ -138,9 +140,9 @@
+             // Reconcile once after startup cleanup and before recovery writes. This captures
+             // every unopened sibling WAL while excluding this world's active scratch tree.
+             JournalCommittedDiskUsage.reconcileRoot();
+-            boolean group = groupedDerivedRecovery && !empty;
+-            placementStore = group ? JournalShardedIndex.createUnpublished(indexDirectory)
+-                                   : new JournalShardedIndex(indexDirectory);
++            boolean group = groupedDerivedRecovery && !empty && !fixture;
++            placementStore = fixture ? new FixtureGroupedLevelDbDerivedIndex(indexDirectory)
++                    : group ? JournalShardedIndex.createUnpublished(indexDirectory) : new JournalShardedIndex(indexDirectory);
+             targetIndex = new JournalTargetIndex(placementStore);
+             history = createHistorySpool();
+             if (blockOnly) {
+@@ -253,6 +255,14 @@
+                 // The exact current-format bytes are still covered by the encoding lease.
+                 // Reuse them rather than counting and serializing the same immutable record again.
+                 appendEncodedToHistory(payload);
++                if(placementStore instanceof FixtureGroupedLevelDbDerivedIndex fixture) {
++                    try {
++                        fixture.commitBatch(indexMutations);
++                        countFixturePlacements(1,indexMutations);
++                        nextSequence++;
++                        return sequence;
++                    } catch(IOException|RuntimeException|Error failure){poisoned=true;throw failure;}
++                }
+             } finally {
+                 encodingReservation.close();
+             }
+@@ -268,6 +278,7 @@
+             nextSequence++;
+             return sequence;
+         } finally {
++            if(placementStore instanceof FixtureGroupedLevelDbDerivedIndex fixture)fixture.discardPrepared();
+             if (targetReservation != null) targetReservation.close();
+             lock.unlock();
+         }
+@@ -371,7 +382,11 @@
+                     appendFrameGroupForTest(frames,frameBytes,transferred);
+                 } finally { if(admission!=null)admission.close(); }
+                 try {
+-                    for(var item:prepared) {
++                    if(placementStore instanceof FixtureGroupedLevelDbDerivedIndex fixture) {
++                        for(var item:prepared)appendEncodedToHistory(item.payload);
++                        fixture.commitBatch(ordered);
++                        countFixturePlacements(prepared.size(),ordered);
++                    } else for(var item:prepared) {
+                         String id=item.record.key().stableId();
+                         appendEncodedToHistory(item.payload);appendToPlacementStore(id,item.payload);
+                         placementCount++;
+@@ -382,7 +397,10 @@
+                     poisoned=true;throw failure;
+                 }
+                 return List.copyOf(results);
+-            } finally {groupLease.close();}
++            } finally {
++                if(placementStore instanceof FixtureGroupedLevelDbDerivedIndex fixture)fixture.discardPrepared();
++                groupLease.close();
++            }
+         } finally {lock.unlock();}
+     }
+ 
+@@ -875,6 +893,14 @@
+         }
+     }
+ 
++    private void countFixturePlacements(int count,List<JournalShardedIndex.Mutation> mutations) {
++        placementCount+=count;
++        for(var mutation:mutations) {
++            if(mutation.family().equals("entity-owners"))retainedEntityOwnerCount++;
++            if(JournalTargetIndex.isLinkMutation(mutation))retainedTargetIndexEntries++;
++        }
++    }
++
+     private void publishTargetPlacementIndexes(List<JournalShardedIndex.Mutation> mutations) throws IOException {
+         for (JournalShardedIndex.Mutation mutation : mutations) {
+             if (!JournalTargetIndex.isMutation(mutation)) continue;
+@@ -1656,10 +1682,19 @@
+                         ? validatedFrame : encodePlacement(p.sequence(), p.record());
+                 Set<ChunkPos> targets = checkedTargets(p.record());
+                 validateEntitySpawnOwnership(id, p.record());
+-                placementStore.put("placements", id, encoded);
+-                placementCount++;
+-                publishEntitySpawnOwners(id, p.record());
+-                indexPlacement(id, targets);
++                if(placementStore instanceof FixtureGroupedLevelDbDerivedIndex fixture) {
++                    var lease=JournalHeapBudget.reserve(JournalHeapBudget.estimateWeight(JournalTargetIndex.MAX_MUTATION_BYTES,3L,64L*1024L));
++                    try {
++                        var mutations=preflightPlacementIndexes(id,encoded,p.record(),targets);
++                        fixture.commitBatch(mutations);
++                        countFixturePlacements(1,mutations);
++                    } finally {fixture.discardPrepared();lease.close();}
++                } else {
++                    placementStore.put("placements", id, encoded);
++                    placementCount++;
++                    publishEntitySpawnOwners(id, p.record());
++                    indexPlacement(id, targets);
++                }
+             }
+         } else if (event instanceof JournalEvent.AnchorStarted a) {
+             int identityBytes = worldKeyBytes(a.worldKey());
+--- a/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
++++ b/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
+@@ -38,7 +38,7 @@
+  * rebuild it from validated journal history before enabling reads or writes after a restart.
+  * Only one hash shard is materialized at a time; each shard is size- and entry-bounded.
+  */
+-final class JournalShardedIndex implements AutoCloseable {
++class JournalShardedIndex implements AutoCloseable {
+     private static final int MAGIC = 0x50584A49; // PXJI
+     private static final int VERSION = 1;
+     private static final int SHARD_COUNT = 4096;
