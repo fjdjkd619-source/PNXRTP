@@ -13,10 +13,10 @@ def generate():
     v=mirrorwater_abbey();clearance=clear_supported_paths(v)
     assert clearance['applied'] and not clearance['failed'],clearance
     geometry=check_geometry(v);routes=route_audit(v)
-    assert len(routes['goals'])==11 and all(g['walkable'] and g['reachable'] for g in routes['goals'])
+    assert len(routes['goals'])==13 and all(g['walkable'] and g['reachable'] for g in routes['goals'])
     for pos in CHESTS:assert v.names[v.at(*pos)]=='chest'
     r=metrics(v);r.update(geometry)
-    assert r['dimensions']==[91,61,95] and r['explicit_cells']==97580 and r['occupied_nonair']==54548
+    assert r['dimensions']==[91,61,95] and r['explicit_cells']==114605 and r['occupied_nonair']==66027
     assert r['water_cells']==313 and r['exposed_below_or_horizontal_water_faces']==0
     rows=''.join(f'{x}\t{y}\t{z}\t{m}\n' for x,y,z,m in sorted(v.entries()))
     r.update(routes=routes,clearance=clearance,rows_sha256=hashlib.sha256(rows.encode()).hexdigest())
