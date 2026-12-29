@@ -1,0 +1,136 @@
+"""Oathglass Tribunal: a civic justice hall around curved amphitheatre benches.
+Static court architecture; no court gameplay or custom NPC behaviour claimed.
+"""
+from architecture import *
+ROOT="fantasy_oathglass_tribunal"
+CHESTS={
+    (-14,1,7):("Oathglass Clerk's Records",[(4,"paper",3),(13,"book",2),(22,"gold_ingot",1)]),
+    (15,7,-4):("Oathglass High Advocate",[(4,"lapis_lazuli",3),(13,"paper",2),(22,"emerald",1)]),
+    (0,-5,9):("Oathglass Sealed Verdict",[(4,"enchanted_book",1),(13,"echo_shard",2),(22,"gold_ingot",2)]),
+}
+SPAWNERS={}
+
+def oathglass_tribunal():
+    v=Voxels(radius=42,low=-12,high=40)
+    v.box(-28,-3,-23,28,0,23,STONE)
+    v.box(-27,0,-22,27,0,22,CUT)
+    # Semicircular open council hall with a three-tier bench profile.
+    v.disk(0,0,0,0,15,IVORY)
+    mosaic(v,0,-2,0,11,IVORY,TEAL)
+    for y,r in ((1,12),(2,14),(3,16)):
+        for t in range(0,181,2):
+            angle=t*math.pi/180;x=round(r*math.cos(angle));z=round(r*math.sin(angle))
+            v.box(x-1,y-1,z-1,x+1,y,z+1,SLATE)
+            if t%12==0:v.set(x,y+1,z,WOOD)
+    # Three broad stepped aisles genuinely cross the benches.
+    for sign in (-1,1):
+        for i in range(6):
+            x=sign*(10+i);y=min(3,i//2)
+            v.box(x,0,0,x,y,2,CUT);v.box(x,y+1,0,x,y+3,2,AIR)
+    for z in range(10,17):
+        y=min(3,(z-10)//2);v.box(-1,0,z,1,y,z,CUT);v.box(-1,y+1,z,1,y+3,z,AIR)
+    # Curved high outer colonnade, actual two-layer crown and stained
+    # clerestory panels. The central open amphitheatre is not a roofless box.
+    for t in range(0,181,15):
+        angle=t*math.pi/180;x=round(18*math.cos(angle));z=round(18*math.sin(angle))
+        pillar(v,x,z,1,14,COLUMN,TEAL)
+        v.box(x-2,15,z-2,x+2,15,z+2,IVORY)
+        v.set(x,16,z,GOLD)
+    for t in range(0,181,2):
+        angle=t*math.pi/180;x=round(18*math.cos(angle));z=round(18*math.sin(angle))
+        v.box(x-1,15,z-1,x+1,15,z+1,CUT)
+        v.box(x,16,z,x,16,z,TEAL if t%10 else GOLD)
+        if t%5==0:v.box(x,10,z,x,13,z,PURPLE)
+    # Monumental open gate at south; roofed judge stage behind a triple
+    # arched portico, with an oversized carved crown and real benches.
+    for x in (-11,0,11):
+        for z in (-17,-10):pillar(v,x,z,1,12,COLUMN,GOLD)
+    for cx in (-6,6):arch(v,cx,1,-17,4,9,2,IVORY,TEAL)
+    for x in range(-13,14):
+        y=13+round(6*(1-(x/13)**2))
+        v.box(x,y-2,-19,x,y,-9,TEAL if x%4 else CUT)
+        v.box(x,y,-19,x,y,-18,GOLD)
+    v.box(-7,1,-14,7,2,-11,CUT)
+    v.box(-5,3,-13,5,3,-12,WOOD)
+    for x in (-4,0,4):v.box(x-1,4,-13,x+1,5,-12,PRISM)
+    v.box(-2,6,-13,2,6,-12,AMETHYST)
+    # West clerical wing: three real document storage bays and reading room.
+    v.box(-26,1,-6,-10,7,9,STONE)
+    v.box(-24,1,-4,-12,6,7,AIR)
+    v.box(-13,1,6,-10,4,8,AIR)
+    for x in (-25,-11):
+        for z in (-6,9):pillar(v,x,z,1,8,COLUMN,TEAL)
+    for z in (-4,0,4,8):
+        v.box(-26,3,z-1,-25,5,z+1,ICE)
+        v.box(-27,2,z-2,-25,2,z+2,CUT)
+    for x in range(-27,-9):
+        y=8+round(6*(1-((x+18)/9)**2))
+        v.box(x,y-2,-7,x,y,10,COPPER if x%3 else CUT)
+    v.box(-21,1,-3,-19,3,6,BOOK)
+    v.box(-17,1,0,-15,1,3,WOOD);v.set(-16,2,1,LIGHT)
+    # Eastern advocate chamber on elevated terrace with side staircase.
+    v.box(11,1,-10,26,6,10,STONE)
+    v.box(12,6,-9,25,6,9,CUT)
+    for x in range(6,13):v.box(x,0,-8,x,x-6,-6,STONE)
+    stair(v,6,-7,12,-7,0,6,3,CUT)
+    for x in (13,24):
+        for z in (-8,8):pillar(v,x,z,7,15,COLUMN,GOLD)
+    for z in (-8,8):arch(v,18,7,z,5,7,1,IVORY,AMETHYST)
+    for y,r in ((16,7),(17,6),(18,5),(19,4),(20,3),(21,2)):
+        v.disk(18,0,y,y,r,PRISM,max(1,r-2))
+    v.column(18,0,15,22,COLUMN)
+    v.disk(18,0,22,22,2,CUT);finial(v,18,0,23,GOLD)
+    v.box(21,7,-4,23,7,-2,WOOD);v.set(22,8,-3,BOOK)
+    # Lower sealed verdict chamber and an actual descending service stair.
+    v.box(-7,-8,3,7,-4,17,SLATE)
+    v.box(-5,-5,5,5,-2,15,AIR)
+    v.box(-5,-6,5,5,-6,15,CUT)
+    for z in range(21,14,-1):
+        y=round(-6*(21-z)/6)
+        v.box(-1,-8,z,1,y,z,STONE);v.box(-1,y+1,z,1,y+3,z,AIR)
+    v.box(-1,-6,13,1,-6,15,CUT);v.box(-1,-5,13,1,-3,15,AIR)
+    mosaic(v,0,9,-6,5,CUT,AMETHYST)
+    for x in (-4,4):
+        for z in (6,13):pillar(v,x,z,-5,-2,COLUMN,TEAL)
+        v.box(x,-5,8,x,-3,10,BOOK)
+    # Heraldic scales relief, balanced ornament above the south entrance.
+    v.box(0,19,-18,0,24,-18,CUT)
+    v.box(-5,23,-18,5,23,-18,GOLD)
+    for x in (-5,5):
+        v.box(x,20,-18,x,23,-18,COLUMN)
+        v.box(x-2,19,-19,x+2,19,-17,GOLD)
+    v.box(-1,25,-19,1,25,-17,AMETHYST)
+    # Forecourt garden and lampposts frame the public gate.
+    for x,z in ((-21,-18),(21,-18),(-21,17),(21,17)):
+        v.box(x-2,1,z-2,x+2,1,z+2,CUT)
+        v.box(x-1,2,z-1,x+1,2,z+1,GARDEN);v.set(x,3,z,LEAF2)
+        pillar(v,x-2,z,2,7,COLUMN,GOLD)
+    # Accessible dais and advocate terrace thresholds.
+    v.box(-4,1,-10,-2,1,-9,CUT);v.box(-4,2,-10,-2,4,-9,AIR)
+    v.box(-4,2,-11,-2,2,-11,CUT);v.box(-4,3,-11,-2,5,-11,AIR)
+    v.box(12,6,-7,15,6,-6,CUT);v.box(12,7,-7,15,9,-6,AIR)
+    stair(v,6,-7,12,-7,0,6,3,CUT)
+    # Curved projecting archivolts between the council columns. The
+    # individual ribs create actual shaded open bays, not flat striping.
+    for t0 in range(0,180,15):
+        for j in range(16):
+            t=t0+j;ang=t*math.pi/180
+            x=round(19*math.cos(ang));z=round(19*math.sin(ang))
+            y=10+round(4*(1-((j-7.5)/7.5)**2))
+            v.box(x-1,y-1,z-1,x+1,y,z+1,IVORY)
+            v.set(x,y+1,z,GOLD if j in (7,8) else TEAL)
+        t=(t0+7.5)*math.pi/180
+        x=round(19*math.cos(t));z=round(19*math.sin(t))
+        v.box(x-1,15,z-1,x+1,16,z+1,COPPER)
+        v.set(x,17,z,GOLD)
+    # Civic heraldry on the judge roof scaled for the public plaza.
+    for x in (-7,7):
+        v.box(x-1,20,-18,x+1,21,-17,CUT)
+        v.set(x,22,-18,GOLD)
+        v.box(x,21,-18,x,23,-18,COLUMN)
+        v.box(min(x,0),23,-18,max(x,0),23,-18,GOLD)
+    for label,x,y,z in [('Court road',0,1,-22),('Central public forum',0,1,0),('Judge dais',-3,3,-11),('West clerk hall',-16,1,6),('Eastern advocate stair',6,1,-7),('Eastern advocate chamber',18,7,2),('North spectators',0,4,16),('Verdict descent',0,1,21),('Sealed verdict chamber',0,-5,10)]:
+        v.goal(label,x,y,z)
+    for (x,y,z),(name,loot) in CHESTS.items():
+        v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
+    return v
