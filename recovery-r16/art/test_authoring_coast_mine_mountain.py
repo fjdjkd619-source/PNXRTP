@@ -13,7 +13,7 @@ from validate_source_profiles import git_blob_sha1
 CASES={
     'pearlbreak_shipyard':([79,55,78],84986,64989,12,'acad156ce20dfb8a74635cab54a423d4960818d6'),
     'deepglass_mine_exchange':([79,77,78],208723,79757,11,'5b98187f072178805462ebae3323194d5aac2207'),
-    'cloudbarley_pass':([96,60,75],106383,82800,15,'c197a37298068f21d186b01b8841f91a348f2250'),
+    'cloudbarley_pass':([114,60,84],112099,88872,16,'6268df085b9e747b47136d621df2b1d0ad92e029'),
 }
 def generate(key,module):
     v=getattr(module,key)();clear=clear_supported_paths(v)
