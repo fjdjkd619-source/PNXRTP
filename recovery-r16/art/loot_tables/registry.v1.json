@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 97,
-  "expectedChestCount": 406,
-  "expectedEntryCount": 1226,
+  "expectedFileCount": 99,
+  "expectedChestCount": 415,
+  "expectedEntryCount": 1253,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -782,6 +782,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_coral_starfish_harbor_guild.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/cypress_nine_tier_pagoda.v1.authoring.json",
+      "structureId": "fantasy_cypress_nine_tier_pagoda",
+      "name": "Cypress Nine-Tier Pagoda",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_cypress_nine_tier_pagoda.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/dawnforge_anvil_guild.v1.authoring.json",
+      "structureId": "fantasy_dawnforge_anvil_guild",
+      "name": "Dawnforge Anvil Guild",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_dawnforge_anvil_guild.py"
     }
   ]
 }
