@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 81,
-  "expectedChestCount": 336,
-  "expectedEntryCount": 1016,
+  "expectedFileCount": 83,
+  "expectedChestCount": 345,
+  "expectedEntryCount": 1043,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -654,6 +654,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_roseglass_herbal_cloister.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/sablefire_caldera_fortress.v1.authoring.json",
+      "structureId": "fantasy_sablefire_caldera_fortress",
+      "name": "Sablefire Caldera Fortress",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_sablefire_caldera_fortress.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/celadon_rice_shrine_village.v1.authoring.json",
+      "structureId": "fantasy_celadon_rice_shrine_village",
+      "name": "Celadon Rice Shrine Village",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_celadon_rice_shrine_village.py"
     }
   ]
 }
