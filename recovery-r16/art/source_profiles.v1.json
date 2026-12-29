@@ -127,7 +127,7 @@
     {
       "profileId": "everbloom_city",
       "sourcePath": "recovery-r16/art/flagship_everbloom_city.py",
-      "gitBlobSha1": "37253f677a13cfc1312e9bbc2c18d865dd80ee5a",
+      "gitBlobSha1": "cbac000a4b49c0eae0e7f79292d11dec4a5317fe",
       "featureRootId": "fantasy_canopy_walk",
       "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/everbloom_city.v1.authoring.json",
@@ -137,13 +137,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=851",
-          "route_goals=43/43 walkable and reachable",
-          "bounds_nonair=[-86,-9,-80,88,158,75]",
-          "dimensions=175x168x156; explicit_cells=305682; occupied_nonair=252452",
-          "eight existing inhabited bough courts retained",
-          "two distinct public buildings: exchange with accessible upper counting gallery; southern conservatory with planter beds, counter and copper/glass ribs",
-          "two organic branching crown protrusions; unchanged chest positions and names"
+          "terrain_clearance_applied=true; failed=[]; added=918",
+          "route_goals=44/44 walkable and reachable (43+1)",
+          "dimensions=175x168x156; explicit_cells=322401; occupied_nonair=268744",
+          "new western horticultural ward with reachable herb house, structurally attached living terrace, ornamental benches and planters; four asymmetric organic crown forks and lower sculpted bark ribbons; all prior chest coords and paths preserved",
+          "exact source visually inspected with native-material approximate palette for dark oak bark and oak/azalea leaves; no native/client/final artistic acceptance"
         ],
         "claims": [
           "synthetic author geometry only",
