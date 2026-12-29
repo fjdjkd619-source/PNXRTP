@@ -52,10 +52,22 @@ def approach():
 from compose_dragon_pier_guard import group_plan
 
 def compose(authored,proof,output,guardProof):
-    assert tree(authored)==(BASE,1591) and not output.exists() and not guardProof.exists()
+    manifest=json.loads((proof/'manifest.json').read_text())
+    base=BASE;expected_cells=313329
+    authoring=manifest.get('authoring_source_profile')
+    if authoring is not None:
+        from validate_source_profiles import validate,git_blob_sha1
+        errors=validate();assert not errors,errors
+        profile_file=Path(__file__).with_name('source_profiles.v1.json')
+        actual=next(p for p in json.loads(profile_file.read_text())['profiles'] if p['profileId']=='astral_sky_citadel')
+        assert authoring['profileId']=='astral_sky_citadel' and authoring['sourcePath']==actual['sourcePath']
+        assert authoring['manifestSha256']==hashlib.sha256(profile_file.read_bytes()).hexdigest()
+        assert authoring['gitBlobSha1']==actual['gitBlobSha1']==git_blob_sha1(Path(__file__).with_name('flagship_astral_sky_citadel.py').read_bytes())
+        base=manifest['candidate_tree_sha256'];expected_cells=manifest['structures'][ROOT]['explicit_cells']
+    assert tree(authored)==(base,1591) and not output.exists() and not guardProof.exists()
     v=sky_citadel();assert clear_supported_paths(v)['applied']
     cells={(x,y,z):m for x,y,z,m in v.entries()}
-    assert len(cells)==313329
+    assert len(cells)==expected_cells
     bottoms={}
     for (x,y,z),m in cells.items():
         if m!='air' and y<=0:bottoms[x,z]=min(bottoms.get((x,z),y),y)
@@ -98,7 +110,7 @@ def compose(authored,proof,output,guardProof):
     selected_columns=sum(max(w*w for x,z,w,d in opts) for y,s,opts in groups)
     max_writes=len(cells)+12*selected_columns+55*12+235
     max_reads=len(cells)+13*pad_columns+12*selected_columns+17*(3*3*4+15+55*(4+13))+55*12+max_writes
-    result={'base':BASE,'candidate':digest,'candidate_files':n,'root':ROOT,'authored_cells':len(cells),'base_columns':len(bottoms),'groups':len(groups),'exact_single_columns':sum(len(s)==1 and opts[0][2]==1 for y,s,opts in groups),'candidate_pads':sum(len(opts) for y,s,opts in groups),'max_connected_slab_path':max(o[3] for y,s,opts in groups for o in opts),'max_support_depth':MAX_DEPTH,'max_selected_pad_columns':selected_columns,'bounds':full_bounds(v),'outer_write_max_z':ENTRY+11,'outer_read_max_z':ENTRY+12,'diagnostic_max_writes':max_writes,'diagnostic_max_reads':max_reads,'script_sha256':hashlib.sha256(s.read_bytes()).hexdigest()}
+    result={'base':base,'candidate':digest,'candidate_files':n,'root':ROOT,'authored_cells':len(cells),'base_columns':len(bottoms),'groups':len(groups),'exact_single_columns':sum(len(s)==1 and opts[0][2]==1 for y,s,opts in groups),'candidate_pads':sum(len(opts) for y,s,opts in groups),'max_connected_slab_path':max(o[3] for y,s,opts in groups for o in opts),'max_support_depth':MAX_DEPTH,'max_selected_pad_columns':selected_columns,'bounds':full_bounds(v),'outer_write_max_z':ENTRY+11,'outer_read_max_z':ENTRY+12,'diagnostic_max_writes':max_writes,'diagnostic_max_reads':max_reads,'script_sha256':hashlib.sha256(s.read_bytes()).hexdigest()}
     (guardProof/'manifest.json').write_text(json.dumps(result,indent=2)+'\n');print(result)
 if __name__=='__main__':
     p=argparse.ArgumentParser()
