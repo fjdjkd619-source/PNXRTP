@@ -42,6 +42,40 @@ public final class NativeFrozenTickCheckpoint {
         }
         String encode(long tick){return x+"|"+y+"|"+z+"|"+layer+"|"+order+"|"+(check?1:0)+"|"+tick+"|"+state+"\n";}
     }
+    /** An independently expected native NORMAL-to-scheduled intent. Delay is
+     * relative to the seal tick, because held native queues cannot advance.
+     * This is a proof input, never a permission to execute or enqueue ticks. */
+    record ScheduledIntent(int x,int y,int z,int layer,int order,boolean check,int delay,String state){
+        ScheduledIntent{
+            if(layer<0||layer>1||delay<1||delay>1200||state==null||state.isEmpty()||state.length()>4096
+                    ||(state.length()&1)!=0||!state.chars().allMatch(c->c>='0'&&c<='9'||c>='a'&&c<='f'))throw new IllegalArgumentException("invalid bounded scheduled intent");
+        }
+        Row at(long sealClock){return new Row(x,y,z,layer,order,check,Math.addExact(sealClock,delay),state);}
+    }
+    record ScheduledSeal(QueueProof baseline,QueueProof sealed,List<Row> exactRows){
+        ScheduledSeal{Objects.requireNonNull(baseline);Objects.requireNonNull(sealed);exactRows=List.copyOf(exactRows);}
+    }
+    /** Independent final queue witness. Preserve baseline multiplicities and
+     * remaining delay, including an already-due row, then add exactly the
+     * independently expected callback intents. No elapsed time while held.
+     * One seal clock for the whole queue, no sorting/deduplication of rows. */
+    static ScheduledSeal predictScheduledSeal(ChunkPos owner,int minY,int maxY,long baselineClock,List<Row> baseline,
+            long sealClock,List<ScheduledIntent> intents){
+        Objects.requireNonNull(owner);baseline=List.copyOf(baseline);intents=List.copyOf(intents);
+        must(minY<=maxY&&baselineClock>=0&&sealClock>=baselineClock&&baseline.size()<=MAX_TICKS
+                &&intents.size()<=MAX_TICKS-baseline.size(),"scheduled seal clock or budget");
+        List<Row> next=new ArrayList<>(baseline.size()+intents.size());
+        for(Row r:baseline){
+            must((r.x>>4)==owner.x()&&(r.z>>4)==owner.z()&&r.y>=minY&&r.y<=maxY,"foreign baseline scheduled row");
+            long delay=Math.max(1L,Math.subtractExact(r.time,baselineClock));
+            next.add(new Row(r.x,r.y,r.z,r.layer,r.order,r.check,Math.addExact(sealClock,delay),r.state));
+        }
+        for(ScheduledIntent i:intents){
+            must((i.x>>4)==owner.x()&&(i.z>>4)==owner.z()&&i.y>=minY&&i.y<=maxY,"foreign scheduled intent");
+            next.add(i.at(sealClock));
+        }
+        return new ScheduledSeal(certificate("scheduled",baselineClock,baseline),certificate("scheduled",sealClock,next),next);
+    }
     private static boolean hexHash(String s){return s!=null&&s.matches("[0-9a-f]{64}");}
     private static void must(boolean v,String m){if(!v)throw new IllegalStateException(m);}
     private static MessageDigest sha(){try{return MessageDigest.getInstance("SHA-256");}catch(NoSuchAlgorithmException e){throw new AssertionError(e);}}

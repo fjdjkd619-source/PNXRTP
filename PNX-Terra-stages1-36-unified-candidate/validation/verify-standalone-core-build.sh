@@ -212,6 +212,14 @@ java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/cross
 java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsInboundBoundaryTest.java"
 java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsGroupReceiptTest.java"
 java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsBoundaryReceiptTest.java"
+# The independent queue witness uses package-private proof records. Compile
+# into a real classpath entry rather than a source-launcher classloader.
+(
+  proof_classes="$(mktemp -d "${RUNNER_TEMP:-/tmp}/native-scheduled-seal.XXXXXX")"
+  trap 'rm -rf -- "$proof_classes"' EXIT
+  javac --release 21 -Xlint:all,-removal -Werror -proc:none -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" -d "$proof_classes" "$ROOT/tests/org/powernukkitx/terra/crosschunk/physics/NativeScheduledSealProofTest.java"
+  java -cp "$proof_classes:$ADAPTER_JAR:$PNX_BUILT_JAR" org.powernukkitx.terra.crosschunk.physics.NativeScheduledSealProofTest
+)
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Djava.io.tmpdir="${RUNNER_TEMP:-$ROOT/validation}" -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/physics/ColdBoundaryWalEvidenceTest.java"
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Djava.io.tmpdir="${RUNNER_TEMP:-$ROOT/validation}" -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/journal/DeterministicStructureLootTest.java"
 java -XX:ActiveProcessorCount=2 -Xmx512m -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/journal/pnx/PnxStructureLootTest.java"

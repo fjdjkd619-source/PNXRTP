@@ -1047,3 +1047,6 @@ Native held SETTLED+ACK exact cached source: atomic metadata-only removal, indep
 
 ### Stage118 — real same-live V2 envelope through Core callback
 Warm exact initialized owner/exterior retained; no restart/demotion/reinit before native PENDING→RUNNING→SETTLED→ACK12→verified release→public COMPLETE12. Cold ordinary reopen public12, all2,359,296 actual native cells, independently raw4+8 and588 known state keys unchanged, exact40 CRC WAL frames. Initial red gated access failed closed; fixed warm proof expected visibility once gate armed. Cold V2 regression public12. Production real Terra/water still open: explicit dry material scope does not admit real water callbacks or changed scheduled queues.
+
+### Stage119a — independent native scheduled queue witness
+14 concrete numerical/canonical tests pass; preserve baseline duplicates and remaining delays, bounded exact additional schedule intents under one seal clock, independent before/after proof. New test wired to clean standalone CI. No native admission enabled; actual callback capture, durable queue mutation, raw restart proof and post-release flow remain next.
