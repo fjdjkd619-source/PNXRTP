@@ -1138,6 +1138,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "frosthollow_clan_hall",
+      "sourcePath": "recovery-r16/art/flagship_frosthollow_clan_hall.py",
+      "gitBlobSha1": "287042027004e82a77d96339ee83779718c8e155",
+      "featureRootId": "fantasy_frosthollow_clan_hall",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/frosthollow_clan_hall.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=204",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=60x43x55; explicit_cells=32981; occupied_nonair=24652",
+          "two exact repeated row SHA256 325604e058730453318cb7bc7b055d438a8a44490432e6efb6cfad07739c48a7",
+          "negative disconnected rejected",
+          "contrasting snowy northern timber family: long steep swept roof and carved animal prows, deep receding gable relief/wood trusses, two active thresholds, main hearth and banquet seating, distinct side steward annex and storage canopy, snowbanks and pine silhouettes, hidden ancestral chamber; initial actual geometry render inspected and final facade/landscape detail tested"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
