@@ -1242,6 +1242,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "petalmoon_tea_pavilion",
+      "sourcePath": "recovery-r16/art/flagship_petalmoon_tea_pavilion.py",
+      "gitBlobSha1": "7944a2c4ca568b64ebb9e59b520fb0e7e862895f",
+      "featureRootId": "fantasy_petalmoon_tea_pavilion",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/petalmoon_tea_pavilion.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=65; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=202",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=54x32x52; explicit_cells=20396; occupied_nonair=17279",
+          "two exact repeated row SHA256 1e82440e0974d0735cfebe42e98152ea9876d4002bd96125e7e1d2c2d63b756f",
+          "negative disconnected and water breach rejected",
+          "small cosy blossom palette: dark swept timber roof, cherry and rose trim, real verandas and enclosed tea room, raised private guest chamber with stair, contained pond and curved bridge, organic blossom trees, lantern garden and concealed scroll archive; initial actual geometry render inspected, final ornament pass tested"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
