@@ -831,3 +831,6 @@ Rollback CI 52422377373 success; exact artifact 18102524555, 1630 verified entri
 
 ### Native grouped transaction candidate and actual Orchid terrain support draft
 V5 separate fixture with original WAL group API verified 107 exact live/recovered native rows, 64 placements, two native sync-boundary failure/recovery cases (32/32 each). No production selection. Orchid compiled dry-support draft preserves 50,328 authored native states and adds 97 air-only cells at real known locator site; wet/void rejection no writes. Discovered noise check is not concrete block query. No activation or art acceptance claim.
+
+### Strict420 full reach V5 functional result
+Native grouped V5 diagnostic reached 5/5 at ~192s with 1365 completed anchors, 5 exact ACK, 6567/6567 matching native physical cells after shutdown; 614/614 common anchor histories exact vs 0/5 ordinary grouped baseline. No real host, production index or client acceptance. Real anchor 187 roots and 223/223 exact derived native rows. Separate cold restart pending.

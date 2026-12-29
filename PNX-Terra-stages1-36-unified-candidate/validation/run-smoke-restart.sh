@@ -27,8 +27,21 @@ available=$(df --output=avail -B1 "$(dirname "$out")" | tail -1)
 fixture=$(du -sb "$src/worlds" "$src/plugins/PNX-Terra/packs" "$adapter" | awk '{total+=$1}END{print total}')
 db_bytes=$(du -sb "$src/worlds/world/db" | cut -f1)
 (( available > 3758096384 + fixture + db_bytes + 5*bytes + 67108864 )) || { echo "Insufficient space for a separate replay" >&2; exit 1; }
+V5_ARGS=()
+if [[ "${PNX_TERRA_RESTART_NATIVE_V5:-false}" == true ]]; then
+  [[ "$mode" == restart && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* ]] || { echo "V5 restart is isolated test-only" >&2; exit 2; }
+  grep -Fq '"test_scope": "test-only-routed-art-immutable-group-native-v5-full-reach"' "$source_run/runtime-smoke.json"
+  grep -Fq '"result": "FUNCTIONAL_ONLY_PASS"' "$source_run/runtime-smoke.json"
+  [[ -f "$src/.pnxterra-grouped-native-derived-fixture" && ! -L "$src/.pnxterra-grouped-native-derived-fixture" ]]
+  [[ "$(cat "$src/.pnxterra-grouped-native-derived-fixture")" == "$(printf 'pnxterra-grouped-native-derived-v1\n%s' "$src")" ]]
+  unzip -Z1 "$adapter" | grep -Fx org/powernukkitx/terra/crosschunk/journal/FixtureGroupedLevelDbDerivedIndex.class >/dev/null
+  V5_ARGS=(-Dpnxterra.testOnly.groupedNativeDerivedFixture=true)
+fi
 mkdir "$out"
 cd "$out"
+if (( ${#V5_ARGS[@]} )); then
+  printf 'pnxterra-grouped-native-derived-v1\n%s\n' "$(pwd -P)" > .pnxterra-grouped-native-derived-fixture
+fi
 mkdir -p plugins/PNX-Terra/journal
 cp -a "$src"/{pnx.yml,server.properties,worlds} .
 cp -a "$src/plugins/PNX-Terra/"{packs,config.yml} plugins/PNX-Terra/
@@ -72,7 +85,7 @@ pwd >runtime-workdir.txt
 mkfifo console.in
 exec 3<>console.in
 start=$SECONDS
-java -Xms512m -Xmx2560m -XX:+UseG1GC "-XX:ActiveProcessorCount=$active_processors" -Djava.awt.headless=true \
+java "${V5_ARGS[@]}" -Xms512m -Xmx2560m -XX:+UseG1GC "-XX:ActiveProcessorCount=$active_processors" -Djava.awt.headless=true \
   -Dpnx.terra.smoke.target-chunk-x="${TARGET_X:-0}" -Dpnx.terra.smoke.target-chunk-z="${TARGET_Z:-0}" \
   "-Xlog:gc*,safepoint:file=gc.log:uptime,level,tags:filecount=2,filesize=8m" \
   -jar "$core" <console.in 3>&- >server.log 2>&1 &
