@@ -73,3 +73,21 @@ exact restart source PNXRTP-Study11-V9-private-restart-source.zip
 Nexuz/client, active-generation crash or complete content acceptance.
 Additional explicit post-receipt observation tests native settling rather
 than treating absence of a particular timing event as a fix.
+
+## Explicit post-receipt observation, interrupted attempt
+Added validation-only --diagnostic-observe-settling 0..60: only explicit
+routed-art native fixture, heap-only plus native trace and actual prephysics
+readback flags may select it. It observes after the normal five-receipt
+strict deadline, never alters the 420s gate and never disables independent
+physical comparison. Bash syntax and both refusal controls (missing trace
+flags, >60s) passed; actual 20s-attempt target phase02:54:59 reached
+1037 logged completed anchors before the environment attachment/session
+ended at 02:57:18. No five receipt or runner/child exit proof, no OOM or
+strict deadline verdict, and post-receipt settling branch not reached.
+Next run fresh complete with same Core tracea8848044… + V9 overlay4508876f…
+and Study11 exact pack. Avoid scheduled clock waits while a local child is
+alive (separate turn can interrupt it). If no gravity movement occurs even
+with delayed shutdown, use a separate actual stopped generated-world copy
+and controlled native updateAround at the exact ten gravel source positions,
+record same-run source/landing and raw LevelDB before/after, never claim that
+this retroactively explains a different run. Do not waive strict mismatches.

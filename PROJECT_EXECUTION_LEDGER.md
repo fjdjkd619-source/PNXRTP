@@ -862,3 +862,6 @@ Fresh full reach V9 5 target receipts at185s, clean child0, strict raw physical 
 
 ### Active Study11 exact-native fresh and cold proof
 Separate trace 177s 5/5, all five actual raw prephysics receipts, 6567/6567 stopped cells; no trace gravel moves in this run. Actual cold47s/33.642s replay, ten exact before/after raw checks, WAL unchanged. Red and green same-world semantics 1365 history/21 projections/five ACK identical. Earlier strict20 physical mismatch remains retained, extra post-receipt native observation pending. No production host/client acceptance.
+
+### Post-receipt settling diagnostic provisioned
+Validation-only argument restricts post-receipt observation to explicit native trace/prephysics/heap-only fixture and duration≤60; syntax/refusal controls PASS. First 20s-attempt interrupted by executor detached at 1037 anchors before completion, no result. Strict deadline and physical verifier unchanged; next complete test. New clean identity staging correction CI compile/parity green, whole workflow pending.

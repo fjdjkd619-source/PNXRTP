@@ -34,6 +34,7 @@ COMBINED_IMMUTABLE_DERIVED=false
 WET_TERRAIN=false
 DERIVED_BATCH_FIXTURE=false
 OBSERVE_AFTER_DEADLINE=0
+POST_RECEIPT_SETTLE=0
 ACTIVE_PROCESSORS="${PNX_TERRA_ACTIVE_PROCESSORS:-2}"
 while (($#)); do
   case "$1" in
@@ -55,6 +56,7 @@ while (($#)); do
     --diagnostic-wet-terrain) WET_TERRAIN=true; shift ;;
     --diagnostic-derived-batch) DERIVED_BATCH_FIXTURE=true; shift ;;
     --observe-after-deadline) OBSERVE_AFTER_DEADLINE="${2:-}"; shift 2 ;;
+    --diagnostic-observe-settling) POST_RECEIPT_SETTLE="${2:-}"; shift 2 ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -63,6 +65,17 @@ done
 [[ "$OBSERVE_AFTER_DEADLINE" =~ ^(0|[1-9][0-9]{0,3})$ ]] && (( OBSERVE_AFTER_DEADLINE <= 3600 )) || {
   echo "Diagnostic observation must be 0..3600 seconds" >&2; exit 2;
 }
+[[ "$POST_RECEIPT_SETTLE" =~ ^(0|[1-9][0-9]?)$ ]] && (( POST_RECEIPT_SETTLE <= 60 )) || {
+  echo "Post-receipt observation must be 0..60 seconds" >&2; exit 2;
+}
+if (( POST_RECEIPT_SETTLE > 0 )); then
+  [[ "$GROUPED_NATIVE" == true && "$R16_INPUT_PROFILE" == routed-art \
+     && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* \
+     && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.testOnly.verifyDurableProjection=true* \
+     && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.testOnly.traceNativeGravel=true* ]] || {
+    echo "Post-receipt observation requires explicit isolated native trace and prephysics proof" >&2;exit 2;
+  }
+fi
 if [[ "$GROUPED_ANCHOR" == true ]]; then
   case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
     *groupedNativeDerivedFixture*) echo "Select V5 only with the explicit runner flag" >&2; exit 2 ;;
@@ -1154,6 +1167,17 @@ if (( persisted_targets < 5 )); then
   exit 1
 fi
 phase five_cross_chunk_targets_persisted
+# Hold the already-received disposable server briefly for native physics
+# observations. The strict 420s receipt decision has already been made;
+# the independent physical comparison below remains strict and unchanged.
+if (( POST_RECEIPT_SETTLE > 0 )); then
+  phase native_post_receipt_settling_observation
+  for (( elapsed_settle=0; elapsed_settle<POST_RECEIPT_SETTLE; elapsed_settle++ )); do
+    kill -0 "$PID" 2>/dev/null || { echo "Server stopped during native settling observation" >&2;exit 1; }
+    sleep 1
+  done
+  phase native_post_receipt_observation_complete
+fi
 
 if grep -Fq "Can't find block mapping for" "$OUTPUT_DIR/server.log"; then
   echo "Terra schematic palette contains block states that PNX cannot map; AIR substitution is not accepted" >&2
@@ -1310,6 +1334,7 @@ cat > "$OUTPUT_DIR/runtime-smoke.json" <<EOF
   "target_host_verified": false,
   "process_rss_high_water_kib_at_pre_stop_sample": $rss_hwm,
   "persistence_deadline_seconds": 420,
+  "test_only_post_receipt_settle_seconds": $POST_RECEIPT_SETTLE,
   "persistence_deadline_missed": $missed_persistence_deadline,
   "generator": "terra",
   "seed": $EFFECTIVE_SEED,
