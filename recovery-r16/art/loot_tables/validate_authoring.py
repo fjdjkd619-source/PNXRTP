@@ -22,7 +22,7 @@ TABLE_RE = ID_RE
 ENTRY_RE = ID_RE
 NATIVE_ENTRY_KEYS = {"Id", "Slot", "Chance", "Min", "Max", "Item"}
 NATIVE_ITEM_KEYS = {"Name", "Damage", "tag"}
-EXPECTED_FILES = {
+REQUIRED_BASELINE_FILES = {
     "astral_sky_citadel.v1.authoring.json", "boreal_crown.v1.authoring.json",
     "dawnwater_capital.v1.authoring.json", "dragon_oath.v1.authoring.json",
     "eclipse_necropolis.v1.authoring.json", "everbloom_city.v1.authoring.json",
@@ -95,7 +95,27 @@ def main() -> int:
     if not valid_items:
         fail(errors, str(ITEM_IDS), "could not extract any native Minecraft item IDs")
 
-    expected_paths = {f"recovery-r16/art/loot_tables/{name}" for name in EXPECTED_FILES}
+    # Cross-check three independent inventories, rather than a frozen list
+    # that rejects every legitimate new authored concept. Keep the original
+    # mandatory set as a subset so a missing flagship cannot silently vanish.
+    profile_path = HERE.parent / 'source_profiles.v1.json'
+    profile_doc = json.loads(profile_path.read_text(encoding='utf-8'))
+    if profile_doc.get('schema') != 'pnxterra.r16.authoring-source-profiles' or profile_doc.get('schemaVersion') != 1:
+        fail(errors, str(profile_path), 'unsupported source profile schema/version')
+    profiles = {}
+    for p in profile_doc.get('profiles', []):
+        rel = p.get('lootCompanionPath')
+        if not isinstance(rel, str) or rel in profiles:
+            fail(errors, str(profile_path), f'malformed or duplicate lootCompanionPath {rel!r}')
+            continue
+        profiles[rel] = p
+    expected_paths = set(profiles)
+    disk_paths = {p.relative_to(REPO).as_posix() for p in HERE.glob('*.v1.authoring.json') if p.is_file()}
+    baseline_paths = {f'recovery-r16/art/loot_tables/{name}' for name in REQUIRED_BASELINE_FILES}
+    if not baseline_paths <= expected_paths:
+        fail(errors, str(profile_path), f'mandatory baseline missing: {sorted(baseline_paths-expected_paths)}')
+    if disk_paths != expected_paths:
+        fail(errors, str(profile_path), f'companion files vs profiles mismatch; missing={sorted(expected_paths-disk_paths)}, extra={sorted(disk_paths-expected_paths)}')
     seen_paths: set[str] = set()
     seen_table_ids: set[str] = set()
     seen_entry_ids: set[str] = set()
@@ -108,6 +128,10 @@ def main() -> int:
             fail(errors, rel, "duplicate registry path")
             continue
         seen_paths.add(rel)
+        profile = profiles.get(rel)
+        if profile is not None:
+            if record.get('sourcePath') != profile.get('sourcePath') or record.get('structureId') != profile.get('featureRootId') or record.get('tableCount') != profile.get('expectedChestCount'):
+                fail(errors, rel, 'registry source/structure/chest count differs from source profile')
         if not rel.startswith("recovery-r16/art/loot_tables/") or ".." in Path(rel).parts:
             fail(errors, rel, "path escapes the loot-table directory")
             continue
