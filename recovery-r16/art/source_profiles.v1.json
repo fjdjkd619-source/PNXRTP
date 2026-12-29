@@ -343,7 +343,7 @@
     {
       "profileId": "amber_span",
       "sourcePath": "recovery-r16/art/flagship_amber_span.py",
-      "gitBlobSha1": "1a72e359b3d68b468d3ee3982897d27202d4b0ee",
+      "gitBlobSha1": "3bf5d3879bdf08f0ed1c926e310ee338c3709216",
       "featureRootId": "fantasy_amber_span",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/amber_span.v1.authoring.json",
@@ -353,10 +353,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=384",
-          "route_goals=9/9 walkable and reachable",
-          "dimensions=95x45x37; explicit_cells=19076; occupied_nonair=16235",
-          "independent new concept: two cliff caravanserai wings with inhabited viaduct market, sleeping hall, customs roof lookout"
+          "terrain_clearance_applied=true; failed=[]; added=390",
+          "route_goals=13/13 walkable and reachable (9+4)",
+          "dimensions=100x55x39; explicit_cells=40792; occupied_nonair=29170",
+          "deep redesign: asymmetric inhabited upper hostel/gabled sleeping wing, eastern trade office/round tea room, real upper promenade; layered half-timber relief, oriel-style window boxes, stone balcony, expressive supported viaduct and overlook",
+          "authored two opposing isometric views visually inspected before final facade detail pass; native/client/final artistic acceptance remains open"
         ],
         "claims": [
           "synthetic author geometry only",
