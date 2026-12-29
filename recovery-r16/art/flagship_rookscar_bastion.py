@@ -117,10 +117,88 @@ def rookscar_bastion():
     supported_stair(v,15,11,15,-6,18,28,3,IVORY)
     supported_stair(v,15,-6,15,-20,28,38,3,IVORY)
     supported_stair(v,-8,3,-8,-10,0,-10,3,CUT)
+    # The upper keep gains asymmetrical inhabited corner turrets and
+    # projecting buttresses, rather than a single black square. Two distinct
+    # roof spires are reached from the existing marshal rooftop terrace.
+    for cx,cz,top,accent in ((13,-19,57,TEAL),(40,11,52,COPPER)):
+        v.octagon(cx,cz,38,38,7,CUT)
+        v.octagon(cx,cz,39,top-5,6,SLATE,4)
+        v.octagon(cx,cz,39,top-6,3,AIR)
+        v.box(cx-2,39,cz-6,cx+2,43,cz-3,AIR)
+        for yy in (42,49):
+            if yy>=top-5:continue
+            v.octagon(cx,cz,yy,yy,7,IVORY,5)
+            for k in range(8):
+                a=k*math.tau/8;x=cx+round(6*math.cos(a));z=cz+round(6*math.sin(a))
+                v.box(x-1,yy+1,z-1,x+1,min(top-6,yy+4),z+1,ICE)
+        for yy in range(top-4,top+3):
+            rr=max(1,round(6*(1-(yy-(top-4))/7)**.7))
+            v.octagon(cx,cz,yy,yy,rr,accent if yy%3 else CUT,max(0,rr-2))
+        finial(v,cx,cz,top+3,GOLD)
+    # Layered curtain wall relief: machicolated cornice, recessed lancets,
+    # raised projecting lower buttresses onto the real ridge face.
+    for side in (-1,1):
+        x=10 if side<0 else 43
+        for z in (-18,-8,2,10):
+            v.box(x-side,21,z-2,x+side*2,35,z+2,DARK)
+            v.box(x+side*2,25,z-1,x+side*2,31,z+1,ICE)
+            pillar(v,x+side*3,z-3,19,37,COLUMN,CUT)
+            pillar(v,x+side*3,z+3,19,37,COLUMN,CUT)
+            for yy in (23,33):v.box(x-side,yy,z-3,x+side*4,yy+1,z+3,IVORY)
+            for yy in range(9,19):
+                t=(yy-9)/10;px=x+side*round(4*(1-t))
+                v.box(px-1,yy,z-2,px+1,yy,z+2,SLATE if yy%4 else CUT)
+            v.box(x+side*3,18,z-2,x+side*4,19,z+2,CUT)
+        v.box(x-side,36,-22,x+side*4,37,14,CUT)
+        for z in range(-20,14,4):v.box(x+side*3,35,z,x+side*4,35,z+1,GOLD)
+    # Front gate facade receives a tall double portal, heraldic relief and
+    # a real projecting landing that ties the ramp to both corner masses.
+    for x in (13,39):
+        v.box(x-2,18,14,x+2,18,18,CUT)
+        pillar(v,x,16,19,34,COLUMN,GOLD)
+        v.box(x-2,35,14,x+2,36,18,CUT)
+        finial(v,x,16,37,TEAL)
+    for z in (14,16):
+        arch(v,26,19,z,6,14,1,IVORY,GOLD)
+        v.box(23,19,z-2,29,25,z+2,AIR)
+    for dx in range(-6,7):
+        for dy in range(-5,6):
+            d=math.hypot(dx,dy)
+            if d<=5:v.box(26+dx,35+dy,15,26+dx,35+dy,16,GOLD if d>4 or abs(dx)==abs(dy) else TEAL)
+    # Sculpt the former flat roof into a stepped command pavilion with
+    # visible open arcade, high crenellated walkway retained around its edge.
+    v.box(19,38,-8,34,38,6,IVORY)
+    for x in (20,33):
+        for z in (-7,0,5):pillar(v,x,z,39,46,COLUMN,TEAL)
+    for y in range(47,54):
+        r=max(1,8-(y-47));v.box(26-r-1,y,-9,26-r+1,y,7,TEAL);v.box(26+r-1,y,-9,26+r+1,y,7,TEAL)
+    v.box(23,54,-9,29,54,7,GOLD)
+    v.box(22,39,-6,24,39,-4,WOOD);v.set(23,40,-5,GOLD)
+    # Barracks front has exposed structural beams, colored inset lantern bays
+    # and a lower long verandah that is traversable along the courtyard.
+    for x in (-30,-24,-18,-13):
+        pillar(v,x,10,1,10,COLUMN,TEAL)
+        v.box(x-1,11,9,x+1,12,11,CUT)
+        if x not in (-24,-18):v.box(x-1,5,9,x+1,7,10,ICE)
+    v.box(-32,11,10,-12,11,13,IVORY)
+    for x in range(-31,-12,3):v.set(x,12,13,GOLD)
+    # Geometry: irregular strata are broken by shelves and true buttress
+    # roots, not identical straight bands on a cylinder.
+    for x,z in ((15,-20),(38,-20),(43,0),(26,16)):
+        for yy in range(2,18):
+            off=round((18-yy)*.2);px=x+(off if x>25 else -off)
+            v.box(px-1,yy,z-2,px+1,yy,z+2,ANDESITE if yy%4 else MOSS)
+        v.box(x-2,17,z-2,x+2,18,z+2,SLATE)
+    # A bounded rooftop access aisle from the original west stair outlet
+    # to the signal pavilion remains open through the newer corner turret.
+    v.box(14,38,-20,17,38,-8,CUT);v.box(14,39,-20,17,43,-8,AIR)
+    v.box(16,38,-9,28,38,-7,IVORY);v.box(16,39,-9,28,42,-7,AIR)
+    v.box(27,38,-8,29,38,-4,IVORY);v.box(27,39,-8,29,42,-4,AIR)
     # Protected approach: continuous authored ground from the ridge entry
     # across the gate forecourt to the actual central gate and barracks.
     v.box(-22,0,23,3,0,25,CUT);v.box(-22,1,23,3,4,25,AIR)
     v.box(-23,0,9,-19,0,25,IVORY);v.box(-23,1,9,-19,5,25,AIR)
+    supported_stair(v,15,-6,15,-20,28,38,3,IVORY)
     v.goal('ridge approach',0,1,31)
     v.goal('gate provisions',-21,1,6)
     v.goal('quartermaster',-21,1,-5)
