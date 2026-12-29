@@ -172,9 +172,13 @@ jobs:
           EXPECTED="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["candidate_tree_sha256"])' "$PNX_R16_STAGING_PACK_MANIFEST")"
           "$JAVA_HOME_25_X64/bin/javac" --release 21 -Xlint:all -Werror -d "$WORK" \
             "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/identity/GenerationInputFingerprint.java" \
-            "$CANDIDATE/validation/GenerationInputFingerprintContract.java"
+            "$CANDIDATE/validation/GenerationInputFingerprintContract.java" \
+            "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/identity/GenerationPolicyReceipt.java" \
+            "$CANDIDATE/validation/GenerationPolicyReceiptContract.java"
           "$JAVA_HOME_25_X64/bin/java" -cp "$WORK" org.powernukkitx.terra.crosschunk.identity.GenerationInputFingerprintContract \
             "$PNX_R16_STAGING_PACK_DIR" "$EXPECTED" "$WORK/controls" | tee "$RUNNER_TEMP/generation-identity.log"
+          "$JAVA_HOME_25_X64/bin/java" -cp "$WORK" org.powernukkitx.terra.crosschunk.identity.GenerationPolicyReceiptContract \
+            "$WORK/policy-controls" | tee -a "$RUNNER_TEMP/generation-identity.log"
 
       - name: Apply current Stage 1-55 and follow-up patches against standalone Core
         shell: bash

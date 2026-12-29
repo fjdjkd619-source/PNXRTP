@@ -28,6 +28,7 @@ EXACT_R16=false
 R16_INPUT_PROFILE=legacy
 STABLE_TERRAIN=false
 ART_IMMUTABLE_BASE=false
+COMBINED_IMMUTABLE_DERIVED=false
 WET_TERRAIN=false
 DERIVED_BATCH_FIXTURE=false
 OBSERVE_AFTER_DEADLINE=0
@@ -46,6 +47,7 @@ while (($#)); do
     --diagnostic-private-hospice-112|--diagnostic-private-hospice-256) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE="private-hospice-${1##*-}"; shift ;;
     --diagnostic-stable-terrain) STABLE_TERRAIN=true; shift ;;
     --diagnostic-art-immutable-base) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; shift ;;
+    --diagnostic-art-immutable-derived) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; DERIVED_BATCH_FIXTURE=true; COMBINED_IMMUTABLE_DERIVED=true; shift ;;
     --diagnostic-wet-terrain) WET_TERRAIN=true; shift ;;
     --diagnostic-derived-batch) DERIVED_BATCH_FIXTURE=true; shift ;;
     --observe-after-deadline) OBSERVE_AFTER_DEADLINE="${2:-}"; shift 2 ;;
@@ -58,8 +60,8 @@ done
   echo "Diagnostic observation must be 0..3600 seconds" >&2; exit 2;
 }
 if [[ "$ART_IMMUTABLE_BASE" == true ]]; then
-  [[ "$R16_INPUT_PROFILE" == routed-art && "$WET_TERRAIN" == false && "$DERIVED_BATCH_FIXTURE" == false ]] || {
-    echo "Immutable art probe requires routed art alone, without wet or derived fixture variants" >&2; exit 2;
+  [[ "$R16_INPUT_PROFILE" == routed-art && "$WET_TERRAIN" == false && ( "$DERIVED_BATCH_FIXTURE" == false || "$COMBINED_IMMUTABLE_DERIVED" == true ) ]] || {
+    echo "Immutable art probe requires routed art, without wet or an implicit derived fixture variant" >&2; exit 2;
   }
   case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
     *exactR16WriteReach*|*privateHospiceWriteReach*) echo "Immutable art probe cannot enable a narrower reach" >&2; exit 2 ;;
@@ -721,7 +723,7 @@ SERVER_JAR="$(realpath "$SERVER_JAR")"
 }
 WORK="$(mktemp -d)"
 if [[ "$DERIVED_BATCH_FIXTURE" == true ]]; then
-  [[ "$EXACT_R16" == true && "$R16_INPUT_PROFILE" == routed-art && "$STABLE_TERRAIN" == false && "$WET_TERRAIN" == false ]] || { echo "Derived batch diagnostic requires fresh routed art" >&2; exit 2; }
+  [[ "$EXACT_R16" == true && "$R16_INPUT_PROFILE" == routed-art && ( "$STABLE_TERRAIN" == false || "$COMBINED_IMMUTABLE_DERIVED" == true ) && "$WET_TERRAIN" == false ]] || { echo "Derived batch diagnostic requires fresh routed art" >&2; exit 2; }
   [[ "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* ]] || { echo "Derived batch diagnostic requires explicit test-only admission" >&2; exit 2; }
   unzip -Z1 "$ADAPTER_JAR" | grep -Fx 'org/powernukkitx/terra/crosschunk/journal/FixtureLevelDbDerivedIndex.class' >/dev/null || { echo "Diagnostic adapter required" >&2; exit 2; }
   printf 'pnxterra-derived-batch-v1\n%s\n' "$(realpath "$WORK")" > "$WORK/.pnxterra-derived-batch-fixture"
@@ -1268,6 +1270,7 @@ if [[ "$R16_INPUT_PROFILE" == private-hospice-* ]]; then
 fi
 if [[ "$ART_IMMUTABLE_BASE" == true ]]; then runtime_scope="test-only-routed-art-immutable-base-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$DERIVED_BATCH_FIXTURE" == true ]]; then runtime_scope="test-only-derived-batch-fixture"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
+if [[ "$COMBINED_IMMUTABLE_DERIVED" == true ]]; then runtime_scope="test-only-routed-art-immutable-derived-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$missed_persistence_deadline" == true ]]; then runtime_verdict=DIAGNOSTIC_ONLY_MISSED_DEADLINE; fi
 rss_hwm=null
 if [[ -f "$OUTPUT_DIR/process-memory-before-stop.txt" ]]; then
