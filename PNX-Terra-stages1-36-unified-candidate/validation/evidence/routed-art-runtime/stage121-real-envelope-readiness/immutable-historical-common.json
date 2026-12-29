@@ -1,0 +1,15 @@
+{
+  "scope": "semantic completed-anchor payload history, prior Stage73 receipt-bound immutable vs Stage121 readiness; CRC verified separately; no ordinary equivalence or client proof",
+  "old_anchors": 1365,
+  "new_anchors": 1440,
+  "common": 1365,
+  "matching": 1365,
+  "different": 0,
+  "old_only": 0,
+  "new_only": 75,
+  "old_unfinished": 0,
+  "new_unfinished": 0,
+  "old_ack": 5,
+  "new_ack": 0,
+  "differences_sample": []
+}

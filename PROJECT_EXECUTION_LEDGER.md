@@ -1068,3 +1068,6 @@ Marked native oak slab with still source layer1 exact: direct32, all8 native sch
 
 ### Stage121a — actual loaded Terra full radius deadline
 Bounded actual center storage readiness missing after420s; stopped WAL independently 94,151 exact CRC frames, 93,183 placements, 483/1089 complete anchors, 2 unfinished, ACK0. Explicit current real callback readiness driver, no native effect or publication. Separate optimized receipt-bound actual stable terrain candidate builds/opens, pending dynamic closure proof; production still open. Full matrix validated62/62 without treating evidence as acceptance.
+
+### Stage121b — actual real Terra immutable-native readiness passes with full dependency radius
+Separate marked actual loaded candidate245.22s, 12 original callbacks private (4 owners+8 exterior),91 roots/264 direct native materials,1292 required anchors; raw WAL1440/1440 completed,352570 exact CRC frames,ACK0. Historical same stable input common1365/1365 payload histories identical. Real materials include lava21, magma16, gravel3, water70; effects remain separate safety gate. No production claim.

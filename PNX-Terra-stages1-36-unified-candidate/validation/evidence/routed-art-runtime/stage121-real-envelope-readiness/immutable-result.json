@@ -1,0 +1,7 @@
+{
+  "verdict": "READY",
+  "seconds": 245.22,
+  "child_exit": -9,
+  "scope": "disposable full-reach Terra readiness only, no host or native effects",
+  "mode": "immutable-group-native"
+}

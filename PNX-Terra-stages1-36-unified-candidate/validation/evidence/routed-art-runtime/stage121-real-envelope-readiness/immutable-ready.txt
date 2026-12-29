@@ -1,0 +1,3 @@
+> GROUPED_NATIVE_DERIVED_FIXTURE_ACTIVE: disposable diagnostic ONLY; disk envelope=671088640 heap envelope=67108864
+  21:53:29 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] REAL_ENVELOPE_READINESS_RUNTIME_OPEN world=world|20261228|dimension=0 pack=74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8 engine=098363b4a318baa68e44fbb3562e1dbb72c4f4394083ef61ba317b1528702f39
+> ACTUAL_REAL_TERRA_ENVELOPE_READY owners=4 boundary=8 roots=91 nativeSubjects=264 sourceAnchors=1292 reach=256 pack=74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8 ACK=0 no native effects or publication
