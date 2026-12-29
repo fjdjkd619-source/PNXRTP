@@ -877,3 +877,9 @@ On exact Study11 PASS generated copy the retained native normal update mechanism
 
 ### Fresh Core creation guard integrated + Worldheart conservative site guard
 Clean Core ca4435d6… latest diagnostic real fresh172s 5/5 strict6567, cold45s same five raw terrain hashes/6567 both clips, WAL unchanged. Worldheart separate dry guard actual flat original166985+16 support, dry gap+6320, actual wet/void/slope and both native coastal q0 refuse before any write, preserves8 typed actors. Does not yet prove positive natural placement or production frequency. Controlled active-generation crash test pending.
+
+### New actual early COMPLETE exposure
+Real active-generation killed source69070 valid frames,2 incomplete anchors recovered. First continuation extra center drift, completed future5/5 at345s but only four intended native ACK + three extra on immediate stop, East missing ACK despite COMPLETE/projection marker. Actual source orders persistence after COMPLETE. Two-phase publication fix required; corrected isolated repeat pins center and waits for 5 actual persistence receipts (not a production fix). No client claim.
+
+### Exact active crash recovery second copy
+Pinned original smoke center and waited actual all5 durable receipts, not only COMPLETE. 156s; child0, full valid original prefix retained, exact full CRC328145 placements325410 anchors1365/1365 ACK5; every1365 history and21 projection,5 ACK/winners match latest no-crash baseline. Actual prephysics6567/6567; strict stopped FAIL20 byte-for-byte same historical gravel rows (current nontrace, no same-run causality proof). Production early COMPLETE gap still critical; user informed.

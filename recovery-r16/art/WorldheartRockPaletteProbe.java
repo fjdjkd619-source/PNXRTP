@@ -1,0 +1,2 @@
+import org.powernukkitx.registry.Registries;import org.powernukkitx.block.*;
+public class WorldheartRockPaletteProbe{public static void main(String[] args){Registries.BLOCK.init();for(String id:args){Block b=Block.get("minecraft:"+id);if(!b.getId().equals("minecraft:"+id)||!b.isSolid()||b instanceof BlockFallable)throw new AssertionError("unsafe footing material "+id);System.out.println("NATIVE_STABLE_GEOLOGY "+b.getId()+" "+b.getClass().getSimpleName());}}}
