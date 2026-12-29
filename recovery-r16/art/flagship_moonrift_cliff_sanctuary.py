@@ -2,6 +2,7 @@
 The cliff is authored masonry/rock; no external terrain replacement assumed.
 """
 from architecture import *
+from architecture_study03 import supported_stair
 from architecture_study08 import supported_spiral
 ROOT="fantasy_moonrift_cliff_sanctuary"
 CHESTS={
@@ -267,6 +268,14 @@ def moonrift_sanctuary():
             v.set(x,-6,z,AMETHYST);v.set(x,-5,z,LIGHT)
     for label,x,y,z in [('Moon court',0,1,-22),('Outer nave',0,2,4),('Moon altar approach',0,2,12),('West relic aisle',-10,2,10),('Eastern stair bottom',20,3,3),('Upper gallery',14,13,14),('Upper moon shrine',8,13,10),('Secret descent',0,1,0),('Secret star chamber',0,-7,13)]:
         v.goal(label,x,y,z)
+    # A true upper hermitage study level, tiny script archive and balcony
+    # cut into the existing high monastery wing, preserving old routes.
+    v.box(-1,37,30,5,37,40,WOOD)
+    supported_stair(v,0,39,0,33,32,37,3,CUT)
+    v.box(2,38,31,4,38,32,WOOD);v.set(3,39,31,BOOK)
+    v.box(4,38,37,5,39,39,BOOK)
+    v.box(-3,37,34,-1,37,38,CUT);v.box(-3,38,35,-1,40,37,AIR)
+    v.goal('upper hermitage study',3,38,35)
     v.goal('upper ridge chapel',20,33,35);v.goal('ridge hermitage',2,33,35)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
