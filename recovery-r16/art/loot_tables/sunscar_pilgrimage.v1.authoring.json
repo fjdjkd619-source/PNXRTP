@@ -1,0 +1,300 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_sunscar_pilgrimage",
+    "name": "Sunscar Pilgrimage Steps",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "sunscar_pilgrimage:pilgrim",
+      "version": 1,
+      "chest": {
+        "name": "Sunscar pilgrim offering",
+        "pos": [
+          -26,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "sunscar_pilgrimage-pilgrim-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "sunscar_pilgrimage-pilgrim-bread",
+          "item": "minecraft:bread",
+          "slot": 13,
+          "chance": 8500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "sunscar_pilgrimage-pilgrim-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "sunscar_pilgrimage:pilgrim:v1",
+        "Entries": [
+          {
+            "Id": "sunscar_pilgrimage-pilgrim-gold_ingot",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "sunscar_pilgrimage-pilgrim-bread",
+            "Slot": 13,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "sunscar_pilgrimage-pilgrim-emerald",
+            "Slot": 22,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "sunscar_pilgrimage:zenith",
+      "version": 1,
+      "chest": {
+        "name": "The keeper of the zenith",
+        "pos": [
+          22,
+          14,
+          -4
+        ]
+      },
+      "entries": [
+        {
+          "id": "sunscar_pilgrimage-zenith-clock",
+          "item": "minecraft:clock",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "sunscar_pilgrimage-zenith-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            6
+          ]
+        },
+        {
+          "id": "sunscar_pilgrimage-zenith-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 7500,
+          "count": [
+            2,
+            5
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "sunscar_pilgrimage:zenith:v1",
+        "Entries": [
+          {
+            "Id": "sunscar_pilgrimage-zenith-clock",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:clock",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "sunscar_pilgrimage-zenith-amethyst_shard",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "sunscar_pilgrimage-zenith-gold_ingot",
+            "Slot": 22,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "sunscar_pilgrimage:eclipse",
+      "version": 1,
+      "chest": {
+        "name": "The eclipse initiation",
+        "pos": [
+          -5,
+          -9,
+          -18
+        ]
+      },
+      "entries": [
+        {
+          "id": "sunscar_pilgrimage-eclipse-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "The Zenith Rite",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sunscar_pilgrimage-eclipse-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 3500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "sunscar_pilgrimage-eclipse-diamond",
+          "item": "minecraft:diamond",
+          "slot": 22,
+          "chance": 2500,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "sunscar_pilgrimage:eclipse:v1",
+        "Entries": [
+          {
+            "Id": "sunscar_pilgrimage-eclipse-enchanted_book",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "The Zenith Rite"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "sunscar_pilgrimage-eclipse-echo_shard",
+            "Slot": 13,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "sunscar_pilgrimage-eclipse-diamond",
+            "Slot": 22,
+            "Chance": 2500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
