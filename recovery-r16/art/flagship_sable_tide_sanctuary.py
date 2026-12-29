@@ -12,7 +12,7 @@ CHESTS={
  (0,-11,-16):('The drowned sanctuary oath',[(4,'enchanted_book',1),(13,'echo_shard',3),(22,'diamond',2)])
 }
 def sable_tide_sanctuary():
-    v=Voxels(radius=42,low=-15,high=40)
+    v=Voxels(radius=55,low=-15,high=55)
     # Thick structural lower foundations and two independent dry chambers.
     v.octagon(0,0,-14,-13,28,SLATE)
     v.octagon(0,0,-12,-2,28,DARK,25);v.octagon(0,0,-12,-2,25,AIR)
@@ -98,7 +98,92 @@ def sable_tide_sanctuary():
     # Re-cut only the dry passage and stair to avoid tank edits.
     v.box(-4,1,25,4,5,36,AIR)
     supported_stair(v,-10,24,-10,9,0,-12,3,CUT)
+    # Central cloister is reworked into a submerged fantasy monument:
+    # four large rooted rib towers rise beside the dome, tied by curved
+    # flying stone fins, and a deep sculpted pressure-portico frames arrival.
+    for side in (-1,1):
+        x=side*9
+        v.box(x-3,0,20,x+3,0,32,CUT)
+        pillar(v,x,26,1,18,COLUMN,TEAL)
+        for yy in (5,11,17):v.box(x-2,yy,24,x+2,yy+1,28,IVORY)
+        v.octagon(x,26,19,19,4,CUT)
+        for yy in range(20,29):
+            rr=max(1,round(4*(1-(yy-20)/9)**.7))
+            v.octagon(x,26,yy,yy,rr,TEAL if yy%3 else IVORY)
+        finial(v,x,26,29,GOLD)
+        # Sinuous fins join pressure shell, unlike floating decorative lines.
+        for k in range(15):
+            yy=15+k;px=side*round(9+3*math.sin(math.pi*k/14));z=26-round(14*k/14)
+            v.box(px-1,yy,z-1,px+1,yy,z+1,IVORY)
+            if k%3==0:v.set(px,yy+1,z,GOLD)
+        v.box(x-2,29,11,x+2,30,13,CUT)
+    for z in (25,29):
+        arch(v,0,1,z,6,14,2,IVORY,TEAL)
+        v.box(-4,1,z-2,4,8,z+2,AIR)
+    # A scalloped shell relief is carved into the entrance pediment, with
+    # raised ridges radiating from the luminous pearl boss.
+    for k in range(13):
+        t=math.pi*k/12
+        for rr in range(1,8):
+            x=round(rr*math.cos(t));y=13+round(rr*math.sin(t))
+            v.box(x,y,25,x,y,27,IVORY if k%2==0 else TEAL)
+    v.box(-2,12,27,2,15,28,CUT);v.set(0,14,29,AMETHYST)
+    # Distinct lateral architecture: west pearl keeper gets a layered
+    # scalloped apse and eastern guardian has a taller octagonal lantern keep.
+    v.octagon(-29,-8,0,0,13,CUT)
+    v.octagon(-29,-8,1,18,12,PRISM,10);v.octagon(-29,-8,1,17,9,AIR)
+    v.box(-31,1,-10,-20,6,-6,AIR)
+    for k in range(12):
+        a=k*math.tau/12;x=-29+round(12*math.cos(a));z=-8+round(12*math.sin(a))
+        if x>-20:continue
+        pillar(v,x,z,1,18,COLUMN,TEAL)
+        v.box(x-1,7,z-1,x+1,13,z+1,ICE)
+        for yy in (6,14):v.box(x-2,yy,z-2,x+2,yy,z+2,CUT)
+    for yy in range(19,31):
+        rr=max(1,round(13*math.sqrt(max(.01,1-((yy-19)/12)**2))))
+        v.disk(-29,-8,yy,yy,rr,TEAL,max(0,rr-3))
+        if yy%3==0:v.disk(-29,-8,yy,yy,rr+1,IVORY,rr)
+    v.disk(-29,-8,31,31,6,CUT);finial(v,-29,-8,32,GOLD)
+    # Real prayer seats and pearl altar in the new apse.
+    v.box(-35,1,-12,-32,1,-10,WOOD);v.set(-34,2,-11,GOLD)
+    v.box(-35,1,-3,-32,1,-1,WOOD);v.set(-34,2,-2,LIGHT)
+    v.octagon(-29,-12,1,1,3,CUT);v.column(-29,-12,2,6,AMETHYST);v.set(-29,7,-12,LIGHT)
+    v.octagon(32,-8,0,0,10,CUT)
+    v.octagon(32,-8,1,29,9,DARK,7);v.octagon(32,-8,1,28,6,AIR)
+    v.box(23,1,-10,27,6,-6,AIR)
+    for yy in (8,17,26):
+        v.octagon(32,-8,yy,yy,10,IVORY,8)
+        for k in range(8):
+            a=k*math.tau/8;x=32+round(9*math.cos(a));z=-8+round(9*math.sin(a))
+            v.box(x-1,yy+1,z-1,x+1,min(28,yy+5),z+1,ICE)
+    for yy in range(30,42):
+        rr=max(1,round(10*(1-(yy-30)/12)**.7));v.octagon(32,-8,yy,yy,rr,TEAL,max(0,rr-2))
+    v.disk(32,-8,42,42,4,IVORY);finial(v,32,-8,43,GOLD)
+    for x,z in ((34,-11),(35,-4)):
+        v.box(x-1,1,z-1,x+1,1,z+1,SLATE);v.column(x,z,2,5,COLUMN);v.set(x,6,z,AMETHYST)
+    # Decorative coral garden shelves around entrance, rooted in the
+    # actual solid plinth. Deliberately keep circulation and water basin clear.
+    for i,(cx,cz) in enumerate(((-20,17),(20,17),(-17,26),(17,26))):
+        v.octagon(cx,cz,0,0,5,IVORY);v.disk(cx,cz,1,1,4,PRISM)
+        v.column(cx,cz,2,6,AMETHYST)
+        for dx,dz in ((3,0),(-3,0),(0,3),(0,-3)):
+            v.line((cx,3,cz),(cx+dx,4,cz+dz),TEAL,1)
+            v.set(cx+dx,5,cz+dz,LIGHT if i%2 else ICE)
+    # Restore each original portal and existing hidden cellar path.
+    v.box(-4,1,13,4,5,36,AIR)
+    for side in (-1,1):
+        x0,x1=sorted((side*10,side*16));v.box(x0,0,-3,x1,0,2,CUT);v.box(x0,1,-2,x1,5,1,AIR)
+    v.box(-31,1,-10,-20,6,-6,AIR);v.box(23,1,-10,27,6,-6,AIR)
+    supported_stair(v,-10,24,-10,9,0,-12,3,CUT)
+    v.box(-31,0,-10,-15,0,-6,CUT);v.box(-31,1,-10,-15,5,-6,AIR)
+    v.box(-10,0,24,0,0,27,IVORY);v.box(-10,1,24,0,4,27,AIR)
+    supported_stair(v,-10,24,-10,9,0,-12,3,CUT)
+    # Continuous sculpted pediment backing supports every shell-relief rib.
+    v.box(-7,12,24,7,20,24,CUT)
+    for x in (-3,-2,2,3):v.box(x,7,22,x,9,23,IVORY)
     v.goal('sea cloister entrance',0,1,35)
+    v.goal('pearl keeper apse',-29,1,-3)
+    v.goal('guardian lantern chamber',32,1,-3)
     v.goal('dry tank perimeter',0,1,11)
     v.goal('tidekeeper chamber',-20,1,-8)
     v.goal('gatewarden chamber',20,1,-8)
