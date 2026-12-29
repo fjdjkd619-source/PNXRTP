@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 99,
-  "expectedChestCount": 415,
-  "expectedEntryCount": 1253,
+  "expectedFileCount": 101,
+  "expectedChestCount": 423,
+  "expectedEntryCount": 1277,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -798,6 +798,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_dawnforge_anvil_guild.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/silver_crescent_moon_palace.v1.authoring.json",
+      "structureId": "fantasy_silver_crescent_moon_palace",
+      "name": "Silver Crescent Moon Palace",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_silver_crescent_moon_palace.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/blackamber_cliff_mausoleum.v1.authoring.json",
+      "structureId": "fantasy_blackamber_cliff_mausoleum",
+      "name": "Blackamber Cliff Mausoleum",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_blackamber_cliff_mausoleum.py"
     }
   ]
 }
