@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 31,
-  "expectedChestCount": 139,
-  "expectedEntryCount": 425,
+  "expectedFileCount": 32,
+  "expectedChestCount": 142,
+  "expectedEntryCount": 434,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -254,6 +254,14 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_honeyveil_apiary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/moonrift_cliff_sanctuary.v1.authoring.json",
+      "structureId": "fantasy_moonrift_cliff_sanctuary",
+      "name": "Moonrift Cliff Sanctuary",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_moonrift_cliff_sanctuary.py"
     }
   ]
 }
