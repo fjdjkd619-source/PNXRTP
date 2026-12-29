@@ -7,28 +7,64 @@ def moonmoth_hatchery():
     lavender='purple_terracotta';pale='white_terracotta';pink='pink_terracotta';stem='stripped_birch_log';silk='white_stained_glass'
     v.octagon(0,0,-10,-8,26,STONE)
     v.octagon(0,0,-7,0,24,lavender);v.octagon(0,0,-7,-1,21,AIR)
-    v.octagon(0,0,0,0,25,pale)
+    v.octagon(0,0,0,0,25,GARDEN)
+    v.octagon(0,-5,0,0,13,pale)
+    v.box(-2,0,7,2,0,24,pink)
+    for side in (-1,1):v.box(min(side*4,side*21),0,6,max(side*4,side*21),0,10,pale)
     # central luminous ovoid greenhouse, layered open skeletal ribs
-    for y in range(1,23):
-        r=round(14*math.sqrt(max(0.06,1-((y-10)/14)**2)))
-        v.disk(0,-5,y,y,r,lavender,max(1,r-1))
+    # tall, tapered lantern greenhouse: narrow leaded ribs and transparent panes
+    last=None
+    for y in range(1,30):
+        r=round(13*math.sqrt(max(.018,1-((y-12)/18)**2)))
+        r=max(2,r)
+        v.disk(0,-5,y,y,r,silk,max(1,r-2))
+        if last is not None and r<last:v.disk(0,-5,y,y,last,silk,r)
         for x,z in circle_points(0,-5,r):
             angle=math.atan2(z+5,x)
-            v.set(x,y,z,pale if abs(math.sin(angle*5))<.32 else silk)
-        if y%5==1:v.disk(0,-5,y,y,r+1,pink,r)
-    v.disk(0,-5,21,23,7,pale);v.column(0,-5,24,27,AMETHYST)
+            # alternating eight major ribs and eight minor diagonal lead tracery ribs
+            strong=abs(math.sin(angle*4))<.23
+            minor=abs(math.sin(angle*8))<.20
+            if strong or minor:
+                v.set(x,y,z,pale if strong else pink)
+                if strong and y%4==0:v.set(x,y,z,LIGHT)
+            elif (y+round(angle*8))%7==0:v.set(x,y,z,'pink_stained_glass')
+        if y in (1,9,20):v.disk(0,-5,y,y,r+1,pale,r)
+        last=r
+    v.disk(0,-5,28,30,4,pale);v.column(0,-5,31,34,AMETHYST)
+    # external arcing buttresses, cut crystals and glass petal flutes
+    for t in range(0,360,45):
+        a=math.radians(t);prev=(round(15*math.cos(a)),1,-5+round(15*math.sin(a)))
+        for y in range(2,27):
+            rr=round(15*math.cos((y-1)*math.pi/60))+1
+            q=(round(rr*math.cos(a)),y,-5+round(rr*math.sin(a)))
+            v.line(prev,(prev[0],y,prev[2]),pale);v.line((prev[0],y,prev[2]),(q[0],y,prev[2]),pale);v.line((q[0],y,prev[2]),q,pale)
+            if y%6==0:v.box(q[0]-1,y,q[2]-1,q[0]+1,y,q[2]+1,pink)
+            prev=q
+        v.line(prev,(prev[0],29,prev[2]),pale);v.line((prev[0],29,prev[2]),(0,29,prev[2]),pale);v.line((0,29,prev[2]),(0,29,-5),pale)
+    # real floral interior, petal-shaped cultivation beds and hanging lanterns
+    for x,z in ((-8,-10),(8,-10),(-8,0),(8,0)):
+        v.disk(x,z,0,0,3,GARDEN)
+        for dx,dz in ((-2,0),(2,0),(0,2),(0,-2)):
+            v.set(x+dx,1,z+dz,'allium')
+        v.column(x,z,1,6,stem);v.disk(x,z,6,7,3,LEAF2);v.disk(x,z,8,8,2,LEAF)
+        v.set(x,5,z,LIGHT)
     v.box(-2,1,3,2,6,12,AIR);v.box(-2,1,-20,2,4,-12,AIR)
     # lateral translucent wing nurseries, each composed as a leaf-shaped vaulted pod
     for side in (-1,1):
         cx=side*16
-        for y in range(1,13):
-            r=round(10*math.sqrt(max(.08,1-((y-4)/9)**2)))
-            v.octagon(cx,8,y,y,r,pink,max(1,r-2))
-            if y>=3:
-                for x in range(cx-r+2,cx+r-1):
-                    for z in (8-r,8+r):
-                        if v.at(x,y,z)>1:v.set(x,y,z,silk)
-        v.box(cx-3,13,5,cx+3,13,11,pale);v.column(cx,8,14,17,AMETHYST)
+        last=None
+        top=20 if side>0 else 17
+        for y in range(1,top):
+            r=max(2,round(10*math.sqrt(max(.04,1-((y-5)/(top-4))**2))))
+            v.disk(cx,8,y,y,r,silk,max(1,r-2))
+            if last is not None and r<last:v.disk(cx,8,y,y,last,silk,r)
+            for x,z in circle_points(cx,8,r):
+                angle=math.atan2(z-8,x-cx)
+                if abs(math.sin(angle*5))<.25:v.set(x,y,z,pale if abs(math.sin(angle*2.5))<.3 else pink)
+                elif y%6==0:v.set(x,y,z,'pink_stained_glass')
+            if y in (1,8):v.disk(cx,8,y,y,r+1,pale,r)
+            last=r
+        v.disk(cx,8,top-2,top,5,pale);v.column(cx,8,top+1,top+4,AMETHYST)
         v.box(min(side*6,cx),1,6,max(side*6,cx),4,10,AIR)
         v.box(cx-6,1,10,cx-3,1,13,WOOD)
         v.box(cx+3,1,10,cx+6,1,13,WOOD)
@@ -79,6 +115,44 @@ def moonmoth_hatchery():
             v.column(x,z,1,8,stem);v.disk(x,z,8,9,2,pink);v.set(x,10,z,LIGHT)
     for z in (19,21):
         v.box(-2,0,z,2,0,z,pink);v.set(0,0,z,LIGHT)
+    # staggered natural root terraces (not flat white platform) and ornamental living wing gardens
+    for side in (-1,1):
+        for x,z,h in ((side*22,-14,3),(side*20,-1,2),(side*18,19,3)):
+            for y in range(1,h+1):v.octagon(x,z,y,y,max(2,5-y),GARDEN if y==h else lavender)
+            v.column(x,z,h+1,h+5,stem);v.disk(x,z,h+5,h+6,3,LEAF2)
+            for dx,dz in ((-1,-1),(1,-1),(-1,1),(1,1)):v.set(x+dx,h+1,z+dz,'allium')
+        for z in range(-19,18,6):
+            x=side*23
+            v.box(x-1,0,z-2,x+1,0,z+2,GARDEN)
+            v.column(x,z,1,3,stem);v.set(x,4,z,LIGHT)
+        # entrance wings overhead with real cutwork and transparent panes between ribs
+        for t in range(1,11):
+            x=side*(3+t);z=17-round(t*.35);y=5+round(5*math.sin(math.pi*t/13))
+            v.box(x,y,z+1,x,y,z+3,'pink_stained_glass')
+            if t%2==0:v.box(x,y+1,z+1,x,y+1,z+3,pale)
+    for x in (-5,5):
+        for z in (13,19):
+            v.box(x-2,0,z-2,x+2,0,z+2,GARDEN)
+            for dx,dz in ((-1,0),(1,0),(0,-1),(0,1)):v.set(x+dx,1,z+dz,'pink_petals')
+    # raised leaf-canopy cupola gardens and hanging ornamental external trellises
+    for side in (-1,1):
+        for z in (-12,3):
+            x=side*18
+            for y in range(1,11):v.column(x,z,1,10,stem)
+            for dx in range(-5,6):
+                yy=10+round(3*(1-abs(dx)/5))
+                v.box(x+dx,yy,z-1,x+dx,yy,z+1,pale)
+                v.box(x+dx,yy,z-2,x+dx,yy,z-2,'pink_stained_glass')
+                if dx:
+                    p=10+round(3*(1-abs(dx-(1 if dx>0 else -1))/5))
+                    v.box(x+dx,min(yy,p),z,x+dx,max(yy,p),z,pale)
+                if dx%2==0:v.box(x+dx,yy-2,z,x+dx,yy-1,z,LEAF2)
+            v.set(x,14,z,LIGHT)
+    # a real concealed undercroft floor decoration and benches beside routes
+    for x in (-5,5):
+        v.box(x-2,-7,-4,x-1,-7,-2,WOOD)
+        v.set(x-2,-6,-2,LANTERN)
+        v.box(x,-8,-2,x,-8,2,pink)
     v.goal('entry',0,1,23);v.goal('greenhouse',0,1,-5);v.goal('underground gallery',0,-7,0)
     for (x,y,z),(name,_) in CHESTS.items():
         v.set(x,y-1,z,pale);v.set(x,y,z,'chest');v.goal(name,x,y,z-1)
