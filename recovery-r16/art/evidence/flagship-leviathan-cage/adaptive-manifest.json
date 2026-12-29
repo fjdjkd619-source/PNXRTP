@@ -1,0 +1,39 @@
+{
+  "scope": "separate adaptive wet preflight; exact shape and actors shifted vertically together; not active",
+  "base_tree_sha256": "09ce6a4ef180de832d7a3a060746d00359f540b0c3b775aecfaeab3f3b61089a",
+  "candidate_tree_sha256": "0e40466253e27762dd04e527971c446e2aa149059335a6404a14676983ab794f",
+  "files": 1591,
+  "script_sha256": "11ec086339249d8bd0b5bd9f6e0c6b69b6e598dc267b61a67a94f5fd463f0841",
+  "lifts": [
+    0,
+    4,
+    8,
+    12,
+    16
+  ],
+  "max_bearing_depth": 16,
+  "max_extra_support": 43088,
+  "bounds_write": [
+    -63,
+    -16,
+    -78,
+    63,
+    74,
+    66
+  ],
+  "bounds_read": [
+    -63,
+    -17,
+    -78,
+    63,
+    76,
+    66
+  ],
+  "wet_clearance_reads_per_trial": 75954,
+  "footing_columns": 2693,
+  "loose_only_in_bearing": [
+    "sand",
+    "red_sand",
+    "gravel"
+  ]
+}

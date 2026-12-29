@@ -1,0 +1,9 @@
+scenario	seed	x	y	z	quarter	biome	placed	reads	writes	support	actors	last_read
+native-targeted	20261227	-13386	-15	9838	0	OCEAN_SLOPES	true	248243	105092	29346	10	lift=8
+native-targeted	20261227	-13386	-15	9838	1	OCEAN_SLOPES	true	248849	104593	28847	10	lift=8
+native-targeted	20261227	-13386	-15	9838	2	OCEAN_SLOPES	true	247408	104796	29050	10	lift=8
+native-targeted	20261227	-13386	-15	9838	3	OCEAN_SLOPES	false	160958	0	0	0	Pos[x=-16, y=-1, z=8]:minecraft:gravel
+native-targeted	20261228	9082	-10	1246	0	OCEAN_SLOPES	true	218682	95380	19634	10	lift=0
+native-targeted	20261228	9082	-10	1246	1	OCEAN_SLOPES	true	225267	97580	21834	10	lift=0
+native-targeted	20261228	9082	-10	1246	2	OCEAN_SLOPES	true	219093	95517	19771	10	lift=0
+native-targeted	20261228	9082	-10	1246	3	OCEAN_SLOPES	false	309428	0	0	0	Pos[x=0, y=76, z=0]:minecraft:air

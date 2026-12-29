@@ -1,0 +1,9 @@
+ART_NATIVE_PASS fantasy_leviathan_cage 20261227 CW_90 75746 cells
+ART_NATIVE_PASS fantasy_leviathan_cage 20261227 CW_180 75746 cells
+ART_NATIVE_PASS fantasy_leviathan_cage 20261227 CCW_90 75746 cells
+ART_NATIVE_PASS fantasy_leviathan_cage 20261227 NONE 75746 cells
+ART_NATIVE_PASS fantasy_leviathan_cage 20261228 CW_90 75746 cells
+ART_NATIVE_PASS fantasy_leviathan_cage 20261228 CW_180 75746 cells
+ART_NATIVE_PASS fantasy_leviathan_cage 20261228 CCW_90 75746 cells
+ART_NATIVE_PASS fantasy_leviathan_cage 20261228 NONE 75746 cells
+ART_NATIVE_COMPLETE trials=8 native_materials=15

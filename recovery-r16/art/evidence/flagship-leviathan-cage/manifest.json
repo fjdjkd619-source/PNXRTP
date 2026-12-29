@@ -1,0 +1,656 @@
+{
+  "scope": "separate underwater architectural draft; swim routes geometrically clear, not client swimming or natural frequency; no active changes",
+  "base_tree_sha256": "74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8",
+  "candidate_tree_sha256": "09ce6a4ef180de832d7a3a060746d00359f540b0c3b775aecfaeab3f3b61089a",
+  "candidate_files": 1591,
+  "delta": [
+    "features/fantasy/leviathan_cages.yml",
+    "structures/fantasy/fantasy_leviathan_cage.tesf"
+  ],
+  "structures": {
+    "fantasy_leviathan_cage": {
+      "bounds_nonair": [
+        -63,
+        0,
+        -78,
+        63,
+        58,
+        66
+      ],
+      "dimensions": [
+        127,
+        59,
+        145
+      ],
+      "explicit_cells": 75746,
+      "occupied_nonair": 75746,
+      "air_clearance": 0,
+      "distinct_materials": 15,
+      "counts": {
+        "amethyst_block": 1720,
+        "blue_stained_glass": 1208,
+        "bone_block": 1152,
+        "chest": 6,
+        "cyan_stained_glass": 1376,
+        "dark_prismarine": 9204,
+        "deepslate_tiles": 16547,
+        "gold_block": 356,
+        "mob_spawner": 4,
+        "polished_deepslate": 1608,
+        "prismarine_bricks": 26049,
+        "quartz_bricks": 6736,
+        "quartz_pillar": 1560,
+        "sea_lantern": 233,
+        "smooth_quartz": 7987
+      },
+      "voxel_sha256": "4bb2b5aa3f590df11035989203898217c5c5231aa809d185345eee25e81fbfbf",
+      "goals": [
+        [
+          "sea entrance",
+          0,
+          12,
+          -75
+        ],
+        [
+          "navigator court",
+          0,
+          12,
+          -61
+        ],
+        [
+          "gate arch",
+          0,
+          12,
+          -49
+        ],
+        [
+          "nave",
+          0,
+          12,
+          -21
+        ],
+        [
+          "central floor",
+          5,
+          12,
+          2
+        ],
+        [
+          "west corridor",
+          -27,
+          12,
+          0
+        ],
+        [
+          "west jail",
+          -46,
+          17,
+          0
+        ],
+        [
+          "western cache",
+          -47,
+          16,
+          3
+        ],
+        [
+          "east corridor",
+          27,
+          12,
+          0
+        ],
+        [
+          "east seal",
+          46,
+          17,
+          0
+        ],
+        [
+          "eastern cache",
+          47,
+          16,
+          3
+        ],
+        [
+          "south corridor",
+          0,
+          12,
+          31
+        ],
+        [
+          "south reliquary",
+          0,
+          15,
+          48
+        ],
+        [
+          "southern cache",
+          4,
+          14,
+          48
+        ],
+        [
+          "upper altar",
+          0,
+          34,
+          0
+        ],
+        [
+          "upper treasure",
+          -13,
+          33,
+          0
+        ],
+        [
+          "lower entrance",
+          0,
+          7,
+          11
+        ],
+        [
+          "hidden pearl vault",
+          4,
+          5,
+          17
+        ],
+        [
+          "lower exit",
+          0,
+          7,
+          21
+        ],
+        [
+          "north rib",
+          0,
+          35,
+          -31
+        ],
+        [
+          "west rib",
+          -34,
+          28,
+          -10
+        ],
+        [
+          "east rib",
+          34,
+          28,
+          10
+        ],
+        [
+          "leviathan eye",
+          1,
+          27,
+          -32
+        ],
+        [
+          "crown rings",
+          3,
+          44,
+          0
+        ]
+      ],
+      "connected_components_6": 1,
+      "largest_component": 75746,
+      "water_cells": 0,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "swim_routes": {
+        "goals": [
+          {
+            "label": "sea entrance",
+            "position": [
+              0,
+              12,
+              -75
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "navigator court",
+            "position": [
+              0,
+              12,
+              -61
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "gate arch",
+            "position": [
+              0,
+              12,
+              -49
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "nave",
+            "position": [
+              0,
+              12,
+              -21
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "central floor",
+            "position": [
+              5,
+              12,
+              2
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "west corridor",
+            "position": [
+              -27,
+              12,
+              0
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "west jail",
+            "position": [
+              -46,
+              17,
+              0
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "western cache",
+            "position": [
+              -47,
+              16,
+              3
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "east corridor",
+            "position": [
+              27,
+              12,
+              0
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "east seal",
+            "position": [
+              46,
+              17,
+              0
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "eastern cache",
+            "position": [
+              47,
+              16,
+              3
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "south corridor",
+            "position": [
+              0,
+              12,
+              31
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "south reliquary",
+            "position": [
+              0,
+              15,
+              48
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "southern cache",
+            "position": [
+              4,
+              14,
+              48
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "upper altar",
+            "position": [
+              0,
+              34,
+              0
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "upper treasure",
+            "position": [
+              -13,
+              33,
+              0
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "lower entrance",
+            "position": [
+              0,
+              7,
+              11
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "hidden pearl vault",
+            "position": [
+              4,
+              5,
+              17
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "lower exit",
+            "position": [
+              0,
+              7,
+              21
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "north rib",
+            "position": [
+              0,
+              35,
+              -31
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "west rib",
+            "position": [
+              -34,
+              28,
+              -10
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "east rib",
+            "position": [
+              34,
+              28,
+              10
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "leviathan eye",
+            "position": [
+              1,
+              27,
+              -32
+            ],
+            "clear": true,
+            "reachable": true
+          },
+          {
+            "label": "crown rings",
+            "position": [
+              3,
+              44,
+              0
+            ],
+            "clear": true,
+            "reachable": true
+          }
+        ],
+        "wet_route_cells": 2901,
+        "visited": 575142
+      },
+      "cuboids": 9305,
+      "script_sha256": "1e263b4191483c10b742089b1c8d2c3a578fbba643466c2f4c9f1a5d67b6a720",
+      "bounds_all_writes": [
+        -63,
+        0,
+        -78,
+        63,
+        58,
+        66
+      ],
+      "maximum_origin_y": 2,
+      "loot_and_guardian_intents": [
+        {
+          "position": [
+            3,
+            10,
+            -61
+          ],
+          "type": "Chest",
+          "name": "Drowned Navigator\u2019s Cache",
+          "items": [
+            [
+              4,
+              "spyglass",
+              1
+            ],
+            [
+              13,
+              "prismarine_shard",
+              8
+            ],
+            [
+              22,
+              "gold_ingot",
+              3
+            ]
+          ]
+        },
+        {
+          "position": [
+            -47,
+            15,
+            2
+          ],
+          "type": "Chest",
+          "name": "Jailer of the Western Chain",
+          "items": [
+            [
+              4,
+              "trident",
+              1
+            ],
+            [
+              13,
+              "gold_ingot",
+              4
+            ],
+            [
+              22,
+              "amethyst_shard",
+              6
+            ]
+          ]
+        },
+        {
+          "position": [
+            47,
+            15,
+            2
+          ],
+          "type": "Chest",
+          "name": "Keeper of the Tide Seal",
+          "items": [
+            [
+              4,
+              "diamond_helmet",
+              1
+            ],
+            [
+              13,
+              "nautilus_shell",
+              2
+            ],
+            [
+              22,
+              "prismarine_crystals",
+              6
+            ]
+          ]
+        },
+        {
+          "position": [
+            4,
+            13,
+            47
+          ],
+          "type": "Chest",
+          "name": "Reliquary of the Deep",
+          "items": [
+            [
+              4,
+              "heart_of_the_sea",
+              1
+            ],
+            [
+              13,
+              "echo_shard",
+              4
+            ],
+            [
+              22,
+              "emerald",
+              5
+            ]
+          ]
+        },
+        {
+          "position": [
+            -13,
+            32,
+            -1
+          ],
+          "type": "Chest",
+          "name": "The Captive Crown",
+          "items": [
+            [
+              4,
+              "diamond_sword",
+              1
+            ],
+            [
+              13,
+              "gold_ingot",
+              6
+            ],
+            [
+              22,
+              "netherite_scrap",
+              1
+            ]
+          ]
+        },
+        {
+          "position": [
+            3,
+            5,
+            16
+          ],
+          "type": "Chest",
+          "name": "The Forgotten Pearl Vault",
+          "items": [
+            [
+              4,
+              "diamond_pickaxe",
+              1
+            ],
+            [
+              13,
+              "nautilus_shell",
+              3
+            ],
+            [
+              22,
+              "emerald",
+              6
+            ]
+          ]
+        },
+        {
+          "position": [
+            -46,
+            15,
+            -9
+          ],
+          "type": "MobSpawner",
+          "entity": "minecraft:drowned"
+        },
+        {
+          "position": [
+            46,
+            15,
+            -9
+          ],
+          "type": "MobSpawner",
+          "entity": "minecraft:drowned"
+        },
+        {
+          "position": [
+            9,
+            13,
+            48
+          ],
+          "type": "MobSpawner",
+          "entity": "minecraft:drowned"
+        },
+        {
+          "position": [
+            5,
+            5,
+            20
+          ],
+          "type": "MobSpawner",
+          "entity": "minecraft:drowned"
+        }
+      ],
+      "named_relics": 6,
+      "surface_footing_columns": 2693,
+      "max_added_support": 32316,
+      "wet_clearance_reads": 75954,
+      "guarded_tree_sha256": "571e940306a8e184b53603585e4650522d6677286900f03995bf598df028c28f",
+      "guarded_script_sha256": "5a533c6e976b7e643c4952f4fcb2a5dc10de73872cf7fe302fcd569fe7145515"
+    }
+  }
+}
