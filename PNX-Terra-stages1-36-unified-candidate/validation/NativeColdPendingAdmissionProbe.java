@@ -295,7 +295,9 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
                 ((LevelDBProvider)level.getProvider()).saveChunks(OWNERS.stream().<IChunk>map(chunks::get).toList());
                 getLogger().info("COLD_PRIVATE_MID_NATIVE_EFFECT live="+live+" landed="+landed+" public=0");return;
             }
-            if(!runtimeStarted||!runtimeBatch.drained().isDone()||landed!=8||live!=0){
+            boolean actorLane=mode.equals("cold-private-actor-cascade");
+            if(!runtimeStarted||!runtimeBatch.drained().isDone()||landed!=8||live!=0
+                    ||(actorLane&&runtimeBatch.actorCascadesPending()!=0)){
                 must(round<30,"private native effects not settled: "+landed+" "+live+" started="+runtimeStarted);
                 getServer().getScheduler().scheduleDelayedTask(this,()->observeRuntime(round+1),mode.equals("cold-private-mid")?1:20);return;
             }
@@ -303,9 +305,15 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
             runtimeReceipt(expected.beginNativeEffects());runtimeTerrain(true);
             for(var c:chunks.values())must(c.getEntities().isEmpty()&&c.getBlockEntities().isEmpty(),"unexpected private runtime actor");
             assertRuntimeHidden();
-            getLogger().info("COLD_PRIVATE_POST_EFFECT_QUEUE ownerNormal="+level.hasQueuedNormalUpdatesForColdOwners(chunks.values())
-                    +" scheduled="+chunks.values().stream().mapToInt(c->c.getBlockUpdateScheduler().forEachPending((x,y,z,st,t)->{})).sum()
-                    +" random="+chunks.values().stream().mapToInt(c->c.getRandomBlockUpdateScheduler().forEachPending((x,y,z,st,t)->{})).sum());
+            boolean normal=level.hasQueuedNormalUpdatesForColdOwners(chunks.values());
+            int scheduled=chunks.values().stream().mapToInt(c->c.getBlockUpdateScheduler().forEachPending((x,y,z,st,t)->{})).sum();
+            int random=chunks.values().stream().mapToInt(c->c.getRandomBlockUpdateScheduler().forEachPending((x,y,z,st,t)->{})).sum();
+            getLogger().info("COLD_PRIVATE_POST_EFFECT_QUEUE ownerNormal="+normal+" scheduled="+scheduled+" random="+random);
+            if(actorLane){
+                must(!normal&&scheduled==0&&random==0&&runtimeBatch.actorCascadesPending()==0&&runtimeBatch.actorCascadesProcessed()==48,
+                        "late native actor cascades not exactly consumed");
+                getLogger().info("COLD_PRIVATE_LATE_ACTOR_CASCADE_PASS direct=24 synchronous=48 actorLate=48 pending=0 ownerNormal=false");
+            }
             getLogger().info("COLD_PRIVATE_NATURAL_EFFECTS_PASS direct=24 causal=48 landed=8 fullCells=786432 rawPendingBaseline=4 persistentHold=4 public=0 noRelease");
         }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
     }
@@ -339,7 +347,7 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
             getLogger().info("COLD_RESERVATION_RED observed proof loses exact owner on forced Level unload");return;
         }
         if(mode.equals("cold-reservation-green")){reservationControls(proof);return;}
-        if(Set.of("cold-private-resume","cold-private-mid").contains(mode)){coldRuntime(proof);return;}
+        if(Set.of("cold-private-resume","cold-private-mid","cold-private-actor-cascade").contains(mode)){coldRuntime(proof);return;}
         if(mode.equals("cold-normal-scope-red")||mode.equals("cold-normal-scope-green")){
             normalControls(proof,mode.endsWith("red"));return;
         }

@@ -24,6 +24,9 @@ public final class OwnedNormalUpdateBatch implements AutoCloseable {
     private final CompletableFuture<Integer> synchronousCascadesDrained=new CompletableFuture<>();
     private static final int MAX_CAUSAL_SUBJECTS=24576;
     private int causalQueued,causalProcessed;
+    // Late native actor descendants have different lifetime from synchronous
+    // normal callbacks: an already-drained synchronous future cannot be reopened.
+    private int actorCausalQueued,actorCausalProcessed;
     private boolean failed;
     private boolean started;
     private int processed;
@@ -66,7 +69,7 @@ public final class OwnedNormalUpdateBatch implements AutoCloseable {
     /** Reserve a bounded exact set of descendants emitted synchronously by
      * an admitted native update. This is not a general effect scheduler. */
     synchronized void reserveCausal(int count){
-        if(!started||failed||synchronousCascadesDrained.isDone()||count<1||count>MAX_CAUSAL_SUBJECTS-causalQueued)
+        if(!started||failed||synchronousCascadesDrained.isDone()||count<1||count>MAX_CAUSAL_SUBJECTS-causalQueued-actorCausalQueued)
             throw new IllegalStateException("Invalid or oversized owned synchronous cascade");
         causalQueued+=count;
     }
@@ -83,6 +86,25 @@ public final class OwnedNormalUpdateBatch implements AutoCloseable {
         }
         if(finished)synchronousCascadesDrained.complete(count);
     }
+    /** Only the Level's admitted native actor tick or its own descendants
+     * may reserve late work. The shared cap includes both causal lanes. */
+    synchronized void reserveActorCausal(int count){
+        if(!started||failed||count<1||count>MAX_CAUSAL_SUBJECTS-causalQueued-actorCausalQueued)
+            throw new IllegalStateException("Invalid or oversized owned actor cascade");
+        actorCausalQueued+=count;
+    }
+    synchronized boolean beginActorCausalEffect(){
+        return started&&!failed&&actorCausalProcessed<actorCausalQueued;
+    }
+    synchronized void actorCausalProcessed(){
+        if(failed)return;
+        if(actorCausalProcessed>=actorCausalQueued)throw new IllegalStateException("Unreserved owned actor cascade completion");
+        actorCausalProcessed++;
+    }
+    /** Snapshot only: actors still alive may emit more work later. */
+    public synchronized int actorCascadesPending(){return actorCausalQueued-actorCausalProcessed;}
+    public synchronized int actorCascadesProcessed(){return actorCausalProcessed;}
+
     void fail(Throwable problem){
         Objects.requireNonNull(problem);
         synchronized(this){failed=true;}

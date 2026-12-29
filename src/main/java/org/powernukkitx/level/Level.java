@@ -440,6 +440,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     };
     private final Queue<QueuedUpdate> normalUpdateQueue = new ConcurrentLinkedDeque<>();
     private final ThreadLocal<OwnedNormalUpdateBatch> ownedNormalEffect = new ThreadLocal<>();
+    private final ThreadLocal<Boolean> ownedActorNormalEffect = new ThreadLocal<>();
     // Only native vertical gravel born inside an admitted owned normal effect
     // receives this narrow, in-memory permission. It is not a recovery receipt.
     private record OwnedVerticalGravel(Entity actor, OwnedNormalUpdateBatch batch, Chunk chunk,
@@ -3276,9 +3277,15 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
     public void updateAround(Vector3 pos) {
         OwnedNormalUpdateBatch scoped=ownedNormalEffect.get();
+        boolean actorDerived=Boolean.TRUE.equals(ownedActorNormalEffect.get());
+        if(scoped==null){
+            var permission=ownedVerticalGravelTick.get();
+            if(permission!=null){scoped=permission.batch();actorDerived=true;}
+        }
         if(scoped!=null){
-            // Preserve explicit causality through synchronous native updates
-            // only. Revalidate each exact retained subject before any lookup.
+            // Preserve the explicit origin: synchronous native callbacks and
+            // late admitted actor ticks have separate causal accounting.
+            // Revalidate each exact retained subject before any lookup.
             try {
                 List<QueuedUpdate> descendants=new ArrayList<>(12);
                 for(BlockFace face:BlockFace.getValues()){
@@ -3287,12 +3294,12 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                     int z=Math.addExact(pos.getFloorZ(),face.getZOffset());
                     if(!isYInRange(y))continue;
                     requireOwnedSubject(scoped,x,z);
-                    descendants.add(new QueuedUpdate(getBlock(x,y,z,0,false),face,scoped,true));
+                    descendants.add(new QueuedUpdate(getBlock(x,y,z,0,false),face,scoped,true,actorDerived));
                     if(getBlockState(x,y,z,1,false)!=BlockAir.STATE)
-                        descendants.add(new QueuedUpdate(getBlock(x,y,z,1,false),face,scoped,true));
+                        descendants.add(new QueuedUpdate(getBlock(x,y,z,1,false),face,scoped,true,actorDerived));
                 }
                 if(!descendants.isEmpty()){
-                    scoped.reserveCausal(descendants.size());
+                    if(actorDerived)scoped.reserveActorCausal(descendants.size());else scoped.reserveCausal(descendants.size());
                     normalUpdateQueue.addAll(descendants);
                 }
             } catch(RuntimeException|Error failure){
@@ -3404,12 +3411,13 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             if(expected==null||getChunkIfLoaded(x>>4,z>>4)!=expected||!expected.isLoaded()||(!expected.isInitiated()&&!isScopedColdGenerationOwner(expected))
                     ||expected.getGenerationState()!=ChunkGenerationState.COMPLETE||!isChunkInUse(hash))
                 throw new IllegalStateException("Owned normal update lost exact retained chunk");
-            if(queued.causal?!owner.beginCausalEffect():!owner.beginEffect())return;
+            if(queued.actorCausal?!owner.beginActorCausalEffect():queued.causal?!owner.beginCausalEffect():!owner.beginEffect())return;
             if(getChunkIfLoaded(x>>4,z>>4)!=expected||!expected.isLoaded()||(!expected.isInitiated()&&!isScopedColdGenerationOwner(expected))
                     ||expected.getGenerationState()!=ChunkGenerationState.COMPLETE||!isChunkInUse(hash))
                 throw new IllegalStateException("Owned normal update lost exact retained chunk during callback");
             if(ownedNormalEffect.get()!=null)throw new IllegalStateException("Nested owned normal effect");
             ownedNormalEffect.set(owner);
+            if(queued.actorCausal)ownedActorNormalEffect.set(Boolean.TRUE);
             try {
                 Block block=getBlock(x,y,z,subject.layer(),false);
                 if(owner.coldReservation()!=null)requirePrivateColdNormalMaterial(block,subject.layer());
@@ -3423,8 +3431,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                     block.onUpdate(BLOCK_UPDATE_NORMAL);
                     if(subject.neighbor()!=null)block.onNeighborChange(subject.neighbor().getOpposite());
                 }
-            } finally { ownedNormalEffect.remove(); }
-            if(queued.causal)owner.causalProcessed();else owner.processed();
+            } finally { ownedNormalEffect.remove();ownedActorNormalEffect.remove(); }
+            if(queued.actorCausal)owner.actorCausalProcessed();else if(queued.causal)owner.causalProcessed();else owner.processed();
         }catch(Throwable failure){
             owner.fail(failure);
             if(failure instanceof Error error && !(error instanceof StackOverflowError))throw error;
@@ -3549,7 +3557,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         }
         private void requireDiagnosticContext(){
             if(!level.getServer().getOnlinePlayers().isEmpty()||!level.getPlayers().isEmpty()
-                    ||!BlockUpdateEvent.getHandlers().isEmpty())
+                    ||!BlockUpdateEvent.getHandlers().isEmpty()||!BlockChangeEvent.getHandlers().isEmpty()
+                    ||!org.powernukkitx.event.entity.EntityBlockChangeEvent.getHandlers().isEmpty())
                 throw new IllegalStateException("Private cold runtime only supports player-free, unmodified native block effects");
         }
         private void requireExactActive(){
@@ -7080,6 +7089,10 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
     private void registerOwnedVerticalGravel(Entity entity){
         var batch=ownedNormalEffect.get();
+        if(batch==null){
+            var permission=ownedVerticalGravelTick.get();
+            if(permission!=null)batch=permission.batch();
+        }
         if(batch==null||!isHeldActor(entity.chunk,entity.getFloorX(),entity.getFloorZ()))return;
         try{
             requireOwnedSubject(batch,entity.getFloorX(),entity.getFloorZ());
@@ -8986,13 +8999,19 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private BlockFace neighbor;
         private final OwnedNormalUpdateBatch owner;
         private final boolean causal;
+        private final boolean actorCausal;
         private record Subject(int x,int y,int z,int layer,BlockFace neighbor) {}
         private final Subject ownedSubject;
 
         public QueuedUpdate(Block block, BlockFace neighbor) { this(block,neighbor,null); }
         private QueuedUpdate(Block block, BlockFace neighbor, OwnedNormalUpdateBatch owner) { this(block,neighbor,owner,false); }
         private QueuedUpdate(Block block, BlockFace neighbor, OwnedNormalUpdateBatch owner,boolean causal) {
+            this(block,neighbor,owner,causal,false);
+        }
+        private QueuedUpdate(Block block, BlockFace neighbor, OwnedNormalUpdateBatch owner,boolean causal,boolean actorCausal) {
+            if(actorCausal&&!causal)throw new IllegalArgumentException("Actor descendant must be an owned causal update");
             this.causal=causal;
+            this.actorCausal=actorCausal;
             this.block=Objects.requireNonNull(block,"block");
             this.neighbor=neighbor;
             this.owner=owner;

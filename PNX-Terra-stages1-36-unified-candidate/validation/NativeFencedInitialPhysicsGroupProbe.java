@@ -300,6 +300,16 @@ public final class NativeFencedInitialPhysicsGroupProbe extends PluginBase {
             }catch(NoSuchMethodException legacy){
                 // Old historical fixture still usable for Stage77 red/green.
             }
+            try{
+                var pendingMethod=batch.getClass().getMethod("actorCascadesPending");
+                var processedMethod=batch.getClass().getMethod("actorCascadesProcessed");
+                int pending=(Integer)pendingMethod.invoke(batch);
+                if(pending!=0){must(round<30,"warm actor descendants did not drain");getServer().getScheduler().scheduleDelayedTask(this,()->observe(round+1),20);return;}
+                must((Integer)processedMethod.invoke(batch)==48,"warm real native actor descendant count");
+                getLogger().info("GROUP_FENCED_OWNED_ACTOR_CASCADE_DRAIN subjects=48 pending=0");
+            }catch(NoSuchMethodException legacy){
+                // Old historical Core did not own late actor descendants.
+            }
             // Certify full live owner terrain and no actor before atomic write.
             for(var p:OWNERS){
                 must(terrainDigest(p,false,null).equals(terrainDigest(p,false,true)),"unexpected live state outside exact landed pool");

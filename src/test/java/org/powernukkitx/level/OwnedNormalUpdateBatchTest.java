@@ -47,6 +47,29 @@ final class OwnedNormalUpdateBatchTest {
         assertFalse(batch.beginCausalEffect());
         assertThrows(IllegalStateException.class,()->batch.reserveCausal(1));
     }
+    @Test void lateActorDescendantsNeverReopenSynchronousDrainAndShareBound()throws Exception{
+        var batch=new OwnedNormalUpdateBatch(Map.of(0L,chunk()),1,()->{});
+        assertThrows(IllegalStateException.class,()->batch.reserveActorCausal(1));
+        assertTrue(batch.beginEffect());
+        batch.reserveCausal(2);batch.processed();
+        assertTrue(batch.beginCausalEffect());batch.causalProcessed();
+        assertTrue(batch.beginCausalEffect());batch.causalProcessed();
+        assertEquals(2,batch.synchronousCascadesDrained().join());
+        batch.reserveActorCausal(2);
+        assertEquals(2,batch.actorCascadesPending());
+        assertTrue(batch.beginActorCausalEffect());batch.actorCausalProcessed();
+        batch.reserveActorCausal(1);
+        assertTrue(batch.beginActorCausalEffect());batch.actorCausalProcessed();
+        assertTrue(batch.beginActorCausalEffect());batch.actorCausalProcessed();
+        assertEquals(0,batch.actorCascadesPending());assertEquals(3,batch.actorCascadesProcessed());
+        assertEquals(2,batch.synchronousCascadesDrained().join());
+        assertFalse(batch.beginActorCausalEffect());
+        assertThrows(IllegalStateException.class,()->batch.reserveActorCausal(24572));
+        batch.reserveActorCausal(24571);assertEquals(24571,batch.actorCascadesPending());
+        batch.fail(new IllegalStateException("late actor failed"));
+        assertFalse(batch.beginActorCausalEffect());assertTrue(batch.hasFailed());
+        assertThrows(IllegalStateException.class,()->batch.reserveActorCausal(1));
+    }
     @Test void asynchronousActorFailureRemainsObservableAfterBothDrains()throws Exception{
         var batch=new OwnedNormalUpdateBatch(Map.of(0L,chunk()),1,()->{});
         assertFalse(batch.mayContinueOwnedActor());

@@ -1,0 +1,2 @@
+>   13:48:12 [main] [INFO] [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_OWNED_ACTOR_CASCADE_DRAIN subjects=48 pending=0
+>   13:48:12 [main] [INFO] [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_SETTLED_DURABLE owners=4 gravel=8 cells=786432 effects=1879ace5e694fc361716814f0ecb3c2232e37b35049582f0535cb56c6ec8e685

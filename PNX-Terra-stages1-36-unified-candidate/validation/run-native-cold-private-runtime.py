@@ -12,9 +12,12 @@ def main():
     (cl/'plugin.yml').write_text('name: NativeColdPendingAdmissionProbe\nversion: "1.0.0"\nmain: org.powernukkitx.terra.validation.NativeColdPendingAdmissionProbe\napi: 3.0.0\nload: POSTWORLD\n')
     jar=out/'probe.jar';subprocess.run([str(jdk/'bin/jar'),'cf',str(jar),'-C',str(cl),'.'],check=True)
     original={p.relative_to(pending):hashlib.sha256(p.read_bytes()).hexdigest() for p in (pending/'worlds').rglob('*') if p.is_file()}
-    for mode,expect in [('cold-private-resume','COLD_PRIVATE_NATURAL_EFFECTS_PASS'),('cold-private-mid','COLD_PRIVATE_MID_NATIVE_EFFECT')]:
+    actor_lane=len(sys.argv)==6 and sys.argv[5]=="--actor-cascade"
+    resume="cold-private-actor-cascade" if actor_lane else "cold-private-resume"
+    for mode,expect in [(resume,"COLD_PRIVATE_NATURAL_EFFECTS_PASS"),("cold-private-mid","COLD_PRIVATE_MID_NATIVE_EFFECT")]:
         dest=out/mode;make(dest,jar,pending);run(dest,core,jdk/'bin/java',mode,expect,True)
         cold=out/(mode+'-cold');make(cold,jar,dest);run(cold,core,jdk/'bin/java','cold-running','COLD_PENDING_RUNNING_REFUSED',True)
+    if actor_lane:assert "COLD_PRIVATE_LATE_ACTOR_CASCADE_PASS" in (out/resume/(resume+".log")).read_text(errors="replace")
     assert original=={p.relative_to(pending):hashlib.sha256(p.read_bytes()).hexdigest() for p in (pending/'worlds').rglob('*') if p.is_file()}
     print('COLD_PRIVATE_RUNTIME_SOURCE_UNCHANGED')
 if __name__=='__main__':main()
