@@ -774,6 +774,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "moonrift_cliff_sanctuary",
+      "sourcePath": "recovery-r16/art/flagship_moonrift_cliff_sanctuary.py",
+      "gitBlobSha1": "15dcf2f5a143903640a6547850c1754ec20b305c",
+      "featureRootId": "fantasy_moonrift_cliff_sanctuary",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/moonrift_cliff_sanctuary.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=2; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=225",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=59x62x59; explicit_cells=55903; occupied_nonair=41338",
+          "two exact repeated row SHA256 061c2dd03f0f96c4db52e5f76567cbac36933770767bd3ef87fd0aafa17205e5",
+          "negative disconnected and water breach rejected",
+          "asymmetric carved rock massif, deep triple arch, relief crescent, tiered rock galleries, internal nave and altar, upper shrine connected by real stair, secret lower star chamber; final exterior and both directional sections visually inspected"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
