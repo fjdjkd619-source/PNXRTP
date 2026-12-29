@@ -21,12 +21,6 @@ ENTRY_RE = re.compile(r"^[a-z0-9-]+$")
 NATIVE_ENTRY_KEYS = {"Id", "Slot", "Chance", "Min", "Max", "Item"}
 NATIVE_ITEM_KEYS = {"Name", "Damage", "tag"}
 TAG_KEYS = {"display", "ench"}
-NONSTACKABLE = {
-    "minecraft:bow", "minecraft:crossbow", "minecraft:trident",
-    "minecraft:spyglass", "minecraft:compass", "minecraft:clock",
-    "minecraft:heart_of_the_sea", "minecraft:brewing_stand",
-    "minecraft:enchanted_book",
-}
 ENCHANTABLE_TYPES = {
     "sword": ((9, 3), (17, 2)),
     "pickaxe": ((15, 5), (17, 3)),
@@ -40,6 +34,14 @@ ENCHANTABLE_TYPES = {
 
 def fail(errors: list[str], where: str, message: str) -> None:
     errors.append(f"{where}: {message}")
+
+
+def is_unstackable(item: str) -> bool:
+    tail = item.removeprefix("minecraft:")
+    return (tail in {"bow", "crossbow", "trident", "spyglass", "enchanted_book",
+                     "fishing_rod", "shears", "shield", "elytra", "flint_and_steel"}
+            or tail.endswith(("_sword", "_pickaxe", "_axe", "_shovel", "_hoe",
+                              "_helmet", "_chestplate", "_leggings", "_boots")))
 
 
 def expected_enchants(item: str) -> tuple[tuple[int, int], ...]:
@@ -173,7 +175,7 @@ def main() -> int:
                     count = [0, 0]
                 if count[0] < 1 or count[1] < count[0] or count[1] > 64:
                     fail(errors, ew, "count range must satisfy 1 <= min <= max <= 64")
-                if item in NONSTACKABLE and count[1] > 1:
+                if is_unstackable(item) and count[1] > 1:
                     fail(errors, ew, "non-stackable item count exceeds one")
 
                 if set(ne) != NATIVE_ENTRY_KEYS:
