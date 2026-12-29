@@ -2,6 +2,7 @@
 The bounded water model is not an accepted ocean-site placement.
 """
 from architecture import *
+from architecture_study08 import supported_spiral
 ROOT="fantasy_tidebreak_harbour"
 TIMBER="dark_oak_log"; SPRUCE="spruce_planks"; WHITE2="white_terracotta"
 CHESTS={
@@ -203,8 +204,98 @@ def tidebreak_harbour():
         v.box(-33,0,z,-31,y,z,STONE)
         v.box(-33,y+1,z,-31,y+3,z,AIR)
     v.box(-33,12,-5,-31,12,-3,CUT);v.box(-33,13,-5,-31,15,-3,AIR)
+    # Functional urban trade street: three different storefront volumes
+    # occupy the previously empty quay, with a covered municipal arcade.
+    for cx,rx,style in ((-8,6,0),(4,5,1)):
+        v.box(cx-rx,4,-24,cx+rx,4,-14,CUT)
+        v.box(cx-rx,5,-23,cx+rx,11,-15,STONE if style else SPRUCE)
+        v.box(cx-rx+1,5,-22,cx+rx-1,10,-16,AIR)
+        v.box(cx-1,5,-16,cx+1,8,-14,AIR)
+        for x in (cx-rx,cx+rx):
+            for z in (-22,-15):pillar(v,x,z,5,12,TIMBER,STONE)
+        for x in range(cx-rx-1,cx+rx+2):
+            y=12+round(5*(1-((x-cx)/(rx+1))**2))
+            v.box(x,y-1,-24,x,y,-14,SPRUCE if not style else COPPER)
+            if x%3==0:v.set(x,y+1,-14,CUT)
+        for x in (cx-3,cx+3):
+            v.box(x-1,7,-15,x+1,9,-15,GLASS)
+            v.box(x-2,6,-16,x+2,6,-14,IVORY)
+            v.box(x-2,10,-16,x+2,10,-14,COPPER)
+        v.box(cx-rx+2,5,-21,cx-rx+3,7,-18,BOOK if style else WOOD)
+        v.box(cx+1,5,-20,cx+3,5,-18,WOOD);v.set(cx+2,6,-19,LANTERN)
+    # Continuous open arcade, with contrasting offset awnings at the
+    # eastern and western dock entries.
+    for x in (-12,-5,2,9):
+        for z in (-13,-8):pillar(v,x,z,5,10,TIMBER,COPPER)
+        v.box(x-2,11,-14,x+2,11,-7,CUT)
+        v.set(x,12,-8,LIGHT)
+    for x in range(-13,11):
+        y=12+round(2*(1-((x+1)/12)**2))
+        v.box(x,y-1,-13,x,y,-7,BRICK if x%3 else CUT)
+    # High beacon base gains deep stone arched niches and cliff shoulders.
+    for z in (-1,5,10):
+        for x in (-39,-27):
+            pillar(v,x,z,1,11,COLUMN,PRISM)
+            v.box(x-1,3,z-1,x+1,7,z+1,SLATE)
+            v.box(x,4,z,x,6,z,ICE)
+            v.box(x-2,8,z-2,x+2,8,z+2,IVORY)
+            v.set(x,9,z,COPPER)
+    for cx,cz,r,h in ((-42,-4,7,5),(-40,11,7,4),(-28,-20,7,3),(40,0,6,3),(-40,25,5,2),(39,25,6,2)):
+        for y in range(-3,h+1):
+            rr=max(2,r-(y+3)//2)
+            v.disk(cx,cz,y,y,rr,STONE if y<0 else MOSS)
+    # Genuine lighthouse stairs reach the high lantern gallery, separate
+    # from the original ground-floor beaconkeeper chest.
+    v.octagon(-32,3,28,28,4,CUT)
+    ex,ez=supported_spiral(v,-32,3,13,28,3)
+    v.box(ex,29,ez,ex,31,ez,AIR)
+    v.box(-35,29,0,-29,29,2,CUT);v.box(-35,30,0,-29,32,2,AIR)
+    # Smaller fishing skiff in eastern basin, attached to its own little
+    # dock and dry deck. Nested hull is a unique lower static feature.
+    for z in range(5,19):
+        r=max(1,round(3*(1-abs(z-12)/8)))
+        v.box(32-r,0,z,32+r,1,z,TIMBER)
+        v.box(32-r,2,z,32+r,2,z,SPRUCE)
+        v.set(32-r,3,z,WOOD);v.set(32+r,3,z,WOOD)
+    v.column(32,10,3,12,TIMBER)
+    v.box(29,9,10,35,9,10,LOG)
+    for x in range(29,36):
+        for y in range(6,10):
+            if abs(x-32)+abs(y-8)<5:v.box(x,y,11,x,y,12,WHITE2)
+    v.box(31,10,10,32,10,12,LOG);v.set(32,13,10,GOLD)
+    for x in range(24,33):
+        y=4-round(2*(x-24)/8)
+        v.box(x,y-1,11,x,y,13,WOOD)
+        v.box(x,y+1,11,x,y+3,13,AIR)
+    v.box(31,2,12,33,2,16,WOOD);v.box(31,3,12,33,5,16,AIR)
+    # Ship and cargo yard gain deeper sculptural rafters and decorative
+    # rigging rails, individually carved stern windows.
+    for x in (-4,4):
+        for z in range(4,27,5):
+            v.box(x,2,z-1,x,3,z+1,COPPER)
+            v.set(x,4,z,CUT)
+        v.box(x,6,24,x,8,25,GLASS)
+        v.box(x-1,5,24,x+1,5,26,IVORY)
+    v.box(-4,10,25,4,10,26,LOG)
+    for x in (-3,0,3):v.set(x,11,25,GOLD)
+    # Restore the original public street, descent and connected dock gates
+    # following new construction. Route through open market arcades.
+    v.box(-3,4,-25,3,4,-12,CUT);v.box(-3,5,-25,3,8,-12,AIR)
+    for z in range(-25,-14):
+        y=4-round(10*(z+25)/10)
+        v.box(-1,-8,z,1,y,z,STONE);v.box(-1,y+1,z,1,y+3,z,AIR)
+    for z in range(-13,-4):
+        y=4+(z+13)
+        v.box(-33,0,z,-31,y,z,STONE);v.box(-33,y+1,z,-31,y+3,z,AIR)
+    v.box(-33,12,-5,-31,12,-3,CUT);v.box(-33,13,-5,-31,15,-3,AIR)
+    ex,ez=supported_spiral(v,-32,3,13,28,3)
+    v.box(ex,29,ez,ex,31,ez,AIR)
     for label,x,y,z in [('Coastal road',0,5,-25),('Harbourmaster lodge',-23,5,-12),('Customs warehouse',21,5,-12),('West pier',-21,5,8),('East pier',21,5,8),('Quay centre',0,5,15),('Cargo deck',1,5,14),('Ship cabin',0,5,21),('Beacon stair',-32,5,-13),('Beacon gallery',-32,13,3),('South breakwater',3,3,34),('Vault descent',0,5,-25),('Tide vault',0,-5,-10)]:
         v.goal(label,x,y,z)
+    v.goal('West merchant shop',-8,5,-17)
+    v.goal('East municipal stall',4,5,-17)
+    v.goal('High beacon lantern deck',ex,29,ez)
+    v.goal('Fishing skiff deck',32,3,15)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
