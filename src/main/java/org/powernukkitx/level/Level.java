@@ -3150,7 +3150,11 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     private void tickChunk(IChunk chunk, int tickSpeed) {
         // This is the ordinary simulation path, not an owned generation
         // effect. Do not advance scheduled/random clocks on held owners.
-        if (chunk instanceof Chunk concrete && concrete.isGenerationPublicationPending()) return;
+        if (chunk instanceof Chunk concrete){
+            if(concrete.isGenerationPublicationPending())return;
+            if(concrete.hasDeferredBiomeSnowRefresh()&&requireProvider() instanceof LevelDBProvider weatherProvider)
+                weatherProvider.refreshDeferredBiomeSnowState(chunk);
+        }
         if (chunk.hasEntities()) {
             for (Entity entity : chunk.getEntities().values()) {
                 entity.scheduleUpdate();

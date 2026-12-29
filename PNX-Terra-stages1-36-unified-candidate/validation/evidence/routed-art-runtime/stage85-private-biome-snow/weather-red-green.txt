@@ -1,0 +1,6 @@
+=== snow-red ===
+2026-12-29 12:55:05 [main] INFO - [NativeHeldBiomeSnowProbe]: HELD_BIOME_SNOW_RED biome=140 initial=4 current=5 nativeWeatherTicks=2516 all4 held modified before RUNNING
+=== final-snow-green ===
+2026-12-29 12:56:14 [main] INFO - [NativeHeldBiomeSnowProbe]: HELD_BIOME_SNOW_GREEN biome=140 initial=4 current=5 nativeWeatherTicks=2516 all4 deferred then resumed
+=== pinned-green ===
+2026-12-29 12:56:21 [main] INFO - [NativeHeldBiomeSnowProbe]: HELD_BIOME_SNOW_GREEN biome=140 initial=4 current=5 nativeWeatherTicks=2516 all4 deferred then resumed

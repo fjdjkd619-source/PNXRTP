@@ -207,7 +207,19 @@ public class LevelDBProvider implements LevelProvider {
         }
     }
 
+    /** Catch up a private-owner weather cache only when normal simulation
+     * is admitted again; a permanently held owner is never repeatedly scanned. */
+    public void refreshDeferredBiomeSnowState(IChunk chunk){
+        if(getDimensionData().getDimensionId()==Level.DIMENSION_OVERWORLD
+                &&chunk instanceof Chunk c&&c.hasDeferredBiomeSnowRefresh())refreshBiomeState(chunk);
+    }
+
     private void refreshBiomeState(IChunk chunk) {
+        if(chunk instanceof Chunk c){c.refreshBiomeSnowIfPublic(()->refreshBiomeStateNow(chunk));return;}
+        refreshBiomeStateNow(chunk);
+    }
+
+    private void refreshBiomeStateNow(IChunk chunk) {
         boolean[] changed = {false};
 
         chunk.batchProcess(unsafeChunk -> {

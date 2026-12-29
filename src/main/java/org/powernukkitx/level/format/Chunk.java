@@ -155,6 +155,7 @@ public class Chunk implements IChunk {
     // A group-owned durable quarantine is independent of the transient
     // completion fence. It is restored before a cold chunk becomes visible.
     private volatile boolean persistentGenerationHold;
+    private volatile boolean deferredBiomeSnowRefresh;
     private volatile boolean discarded;
     private volatile boolean storageResolved = true;
     private volatile boolean statesUpgraded;
@@ -540,6 +541,20 @@ public class Chunk implements IChunk {
         generationPublicationPending = false;
         return true;
     }
+
+    /** The ordinary world snow cache is not part of a privately owned first
+     * physics operation. Serialize its check with the publication fence.
+     * Deferred state is runtime-only; a normal cold initialization refreshes it. */
+    @ApiStatus.Internal
+    public synchronized void refreshBiomeSnowIfPublic(Runnable refresh){
+        if(discarded)return;
+        if(isGenerationPublicationPending()){deferredBiomeSnowRefresh=true;return;}
+        refresh.run();
+        deferredBiomeSnowRefresh=false;
+    }
+
+    @ApiStatus.Internal
+    public boolean hasDeferredBiomeSnowRefresh(){return deferredBiomeSnowRefresh;}
 
     /**
      * Claims the generation view request of this chunk for a level tick. Every player waiting for
