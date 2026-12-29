@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
   "structure": {
-    "id": "fantasy_worldheart_forge",
+    "id": "fantasy_basalt_furnace",
     "name": "Worldheart Forge",
     "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
   },
