@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 63,
-  "expectedChestCount": 261,
-  "expectedEntryCount": 791,
+  "expectedFileCount": 65,
+  "expectedChestCount": 269,
+  "expectedEntryCount": 815,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -510,6 +510,22 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_windlace_crane_court.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/starfall_shard_sanctuary.v1.authoring.json",
+      "structureId": "fantasy_starfall_shard_sanctuary",
+      "name": "Starfall Shard Sanctuary",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_starfall_shard_sanctuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/velvetstar_marionette_theatre.v1.authoring.json",
+      "structureId": "fantasy_velvetstar_marionette_theatre",
+      "name": "Velvetstar Marionette Theatre",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_velvetstar_marionette_theatre.py"
     }
   ]
 }
