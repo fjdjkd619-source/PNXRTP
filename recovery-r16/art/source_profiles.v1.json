@@ -173,17 +173,24 @@
     {
       "profileId": "astral_sky_citadel",
       "sourcePath": "recovery-r16/art/flagship_astral_sky_citadel.py",
-      "gitBlobSha1": "802c7fa1aedca01932d96f3978b2bab7b70dc1b0",
+      "gitBlobSha1": "e287e0bf89e0ae92812ff3500f494b7ac44ad5bb",
       "featureRootId": "fantasy_astral_gate",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/astral_sky_citadel.v1.authoring.json",
       "expectedChestCount": 7,
       "evidence": {
-        "status": "draft_unaccepted",
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=109",
+          "route_goals=21/21 walkable and reachable",
+          "occupied_nonair=282221",
+          "distinct guardian memorial and star-chart workroom; layered ascent portal shoulder masonry"
+        ],
         "claims": [
-          "source tracked",
-          "author-side loot companion present",
-          "not native/client artistic acceptance"
+          "synthetic author geometry only",
+          "no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
     },
