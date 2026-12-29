@@ -1,0 +1,9 @@
+{
+  "verdict": "HELD",
+  "seconds": 294.36,
+  "child_exit": -9,
+  "scope": "disposable full-reach Terra readiness only, no host or native effects",
+  "native_hold": true,
+  "exterior_beehive": true,
+  "mode": "immutable-group-native"
+}

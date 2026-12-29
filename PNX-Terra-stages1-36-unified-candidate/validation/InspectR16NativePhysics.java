@@ -110,6 +110,13 @@ public final class InspectR16NativePhysics {
     boolean fall=down.isAir()||down instanceof BlockFire||down instanceof BlockLiquid;
     if(down instanceof BlockBubbleColumn){var q1=new Pos(q.x,q.y,q.z,1);sides.add(q1);fall=raw(db,opts,cache,q1,all).toBlock() instanceof BlockLiquid;}
     potential=fall?"gravity_initial_fall":"gravity_initial_supported";
+    if(fall){
+     var column=new TreeMap<String,Integer>();int y=p.y-1;boolean stop=false;
+     for(;y>=-64;y--){var columnState=raw(db,opts,cache,new Pos(p.x,y,p.z,0),all);column.merge(columnState.getIdentifier(),1,Integer::sum);var below=columnState.toBlock();if(!below.isAir()&&!(below instanceof BlockLiquid)&&!(below instanceof BlockFire)){stop=true;break;}}
+     must(stop,"no support in exact scoped vertical column "+p);var adjacent=new TreeMap<String,Integer>();
+     for(var f:BlockFace.getValues()){int yy=y+1+f.getYOffset();if(yy>=-64&&yy<=319){var neighborState=raw(db,opts,cache,new Pos(p.x+f.getXOffset(),yy,p.z+f.getZOffset(),0),all);adjacent.merge(neighborState.getIdentifier(),1,Integer::sum);}}
+     System.out.printf("INITIAL_GRAVEL_COLUMN %d,%d,%d supportY=%d candidateLandingY=%d initialColumn=%s landingNeighbors=%s (not effect prediction)%n",p.x,p.y,p.z,y,y+1,column,adjacent);
+    }
    }else if(block instanceof BlockFlowingWater)potential="water_schedule";
    count.merge(potential,1,Integer::sum);
    String base=p.x+"\t"+p.y+"\t"+p.z+"\t"+state.getIdentifier()+"\t"+depth+"\t"+potential;

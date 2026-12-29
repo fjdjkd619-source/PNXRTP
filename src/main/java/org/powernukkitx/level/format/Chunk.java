@@ -162,6 +162,8 @@ public class Chunk implements IChunk {
     private volatile Level.NativeEnvelopePublicationFence nativeEnvelopeGroupFence;
     private volatile Object warmGenerationCheckpointPin;
     private ColdFrozenQueues warmCheckpointQueues;
+    private record WarmExteriorBeehive(BlockEntity tile,CompoundTag snapshot) {}
+    private WarmExteriorBeehive warmExteriorBeehive;
     private record ColdFrozenQueues(BlockUpdateScheduler.FrozenQueueStamp scheduled,
                                     BlockUpdateScheduler.FrozenQueueStamp random) {}
     private ColdFrozenQueues coldFrozenQueues;
@@ -1892,6 +1894,35 @@ public class Chunk implements IChunk {
                 +" entities="+entities.size()+" tiles="+tiles.size()+" pendingGenerationTicks="+generationBlockUpdateQueue.pendingCount()
                 +" primary="+getLevel().getServer().isPrimaryThread()+" levelThread="+getLevel().getServer().isLevelThreadMode();
     }
+    /** Marked first exterior tile capability, not a general actor/effect permit.
+     * The adapter must independently verify the exact winning typed WAL intent.
+     * Native storage NBT is frozen before the group receipt; the original actor
+     * remains present and normal ticking remains fenced by publicationPending. */
+    @ApiStatus.Internal
+    public synchronized void pinWarmGenerationCheckpointWithFrozenExteriorBeehive(Object token,BlockEntity expected,CompoundTag independentlyExpected){
+        if(!Boolean.getBoolean("pnxterra.testOnly.realEnvelopeExteriorBeehive")||!Boolean.getBoolean("pnxterra.testOnly.realEnvelopeHold")
+                ||token==null||hasGenerationCheckpointPin()||persistentGenerationHold||!isWarmLifecycleBase()||!entities.isEmpty()
+                ||tiles.size()!=1||expected==null||!tiles.containsValue(expected)||!(expected instanceof org.powernukkitx.blockentity.BlockEntityBeehive)
+                ||expected.closed||expected.chunk!=this||expected.getLevel()!=getLevel()||!expected.getSaveId().equals("Beehive")
+                ||independentlyExpected==null||!getLevel().getServer().isPrimaryThread()||getLevel().getServer().isLevelThreadMode())
+            throw new IllegalStateException("Exterior Beehive checkpoint pin refused: "+warmGenerationCheckpointAdmissionDiagnostic());
+        var snapshot=expected.getStorageNBT().copy();
+        if(!snapshot.equals(independentlyExpected))throw new IllegalStateException("Exterior Beehive native storage NBT changed before pin");
+        var queues=captureWarmCheckpointQueues();
+        warmExteriorBeehive=new WarmExteriorBeehive(expected,snapshot);warmCheckpointQueues=queues;warmGenerationCheckpointPin=token;
+    }
+    private boolean matchesFrozenWarmExteriorBeehive(){
+        var stamp=warmExteriorBeehive;
+        return stamp!=null&&tiles.size()==1&&tiles.containsValue(stamp.tile())&&!stamp.tile().closed&&stamp.tile().chunk==this
+                &&stamp.tile().getLevel()==getLevel()&&stamp.snapshot().equals(stamp.tile().getStorageNBT());
+    }
+    @ApiStatus.Internal
+    public synchronized CompoundTag getFrozenWarmExteriorBeehiveNbt(Object token){
+        if(warmExteriorBeehive==null)return null;
+        if(token==null||warmGenerationCheckpointPin!=token||!isWarmLifecycleBase()||!entities.isEmpty()||!matchesFrozenWarmExteriorBeehive())
+            throw new IllegalStateException("Frozen exterior Beehive pin changed");
+        return warmExteriorBeehive.snapshot().copy();
+    }
     /** Update only this owner's scheduled pin stamp under the Level's exact
      * one-shot captured-water seal capability. Native random queue remains frozen. */
     @ApiStatus.Internal public synchronized void sealWarmNativeLiquidSchedules(Object scope,Object pin,GenerationPublicationHold hold,long sealClock,
@@ -1904,12 +1935,14 @@ public class Chunk implements IChunk {
         if(!old.random().equals(now.random()))throw new IllegalStateException("Random queue changed during native scheduled seal");
         warmCheckpointQueues=now;
     }
-    private boolean isWarmCheckpointBase(){return isWarmEffectBase()&&entities.isEmpty();}
-    private boolean isWarmEffectBase(){
+    private boolean isWarmCheckpointBase(){return isWarmLifecycleBase()&&entities.isEmpty()
+            &&(warmExteriorBeehive==null?tiles.isEmpty():matchesFrozenWarmExteriorBeehive());}
+    private boolean isWarmEffectBase(){return isWarmLifecycleBase()&&tiles.isEmpty()&&warmExteriorBeehive==null;}
+    private boolean isWarmLifecycleBase(){
         return isInit&&!isInitializing&&!discarded&&!available&&storageResolved&&isGenerationComplete()
                 &&generationPublicationPending&&!privateColdRecoveryRuntime
                 &&(entityNBT==null||entityNBT.isEmpty())&&(blockEntityNBT==null||blockEntityNBT.isEmpty())
-                &&tiles.isEmpty()&&generationBlockUpdateQueue.pendingCount()==0;
+                &&generationBlockUpdateQueue.pendingCount()==0;
     }
     /** Active restricted native vertical gravel may temporarily own an actor;
      * exact physical identity and frozen queue/marker are still mandatory. */
@@ -1923,6 +1956,7 @@ public class Chunk implements IChunk {
     @ApiStatus.Internal
     public synchronized boolean matchesWarmGenerationCheckpoint(Object token,GenerationPublicationHold hold){
         if(token==null||warmGenerationCheckpointPin!=token||!isWarmCheckpointBase())return false;
+        if(warmExteriorBeehive!=null&&hold!=null&&(!hold.isNativeEnvelope()||hold.effectOwners().contains(new GenerationPublicationHold.Owner(getX(),getZ()))))return false;
         try{
             return warmCheckpointQueues.equals(captureWarmCheckpointQueues())&&(hold==null?!persistentGenerationHold:
                     persistentGenerationHold&&requireGenerationPublicationHold().equals(hold));
@@ -1934,7 +1968,7 @@ public class Chunk implements IChunk {
     public synchronized void unpinWarmGenerationCheckpoint(Object token){
         if(token==null||warmGenerationCheckpointPin!=token||persistentGenerationHold)
             throw new IllegalStateException("Foreign or durable warm checkpoint pin");
-        warmGenerationCheckpointPin=null;warmCheckpointQueues=null;
+        warmGenerationCheckpointPin=null;warmCheckpointQueues=null;warmExteriorBeehive=null;
     }
     @ApiStatus.Internal
     public boolean hasWarmGenerationCheckpointPin(){return warmGenerationCheckpointPin!=null;}

@@ -19,8 +19,9 @@ public record InitialPhysicsNativeFrontierReceipt(
     public static final String EXTRA_DATA_KEY="pnxterra:initial-physics-native-envelope-v1";
     private static final String VERSION="pnxterra-initial-physics-native-envelope-v1";
     private static final int MAX_BYTES=3000;
-    public record NativeIdentity(String terrainSha256,String frozenTicksSha256) {
-        public NativeIdentity { requireSha(terrainSha256);requireSha(frozenTicksSha256); }
+    public record NativeIdentity(String terrainSha256,String frozenTicksSha256,String frozenExteriorActorSha256) {
+        public NativeIdentity(String terrainSha256,String frozenTicksSha256){this(terrainSha256,frozenTicksSha256,null);}
+        public NativeIdentity { requireSha(terrainSha256);requireSha(frozenTicksSha256);if(frozenExteriorActorSha256!=null)requireSha(frozenExteriorActorSha256); }
     }
     public InitialPhysicsNativeFrontierReceipt{
         Objects.requireNonNull(owners);
@@ -43,8 +44,15 @@ public record InitialPhysicsNativeFrontierReceipt(
         var exterior=new TreeSet<>(proof.projections().keySet());exterior.removeAll(owners.owners());
         var ordered=new TreeMap<>(Map.copyOf(frontier));
         if(exterior.isEmpty()||!ordered.keySet().equals(exterior))throw new IllegalArgumentException("exact native frontier missing or extra");
-        var h=domain("pnxterra-native-frontier-physical-v1");
-        for(var e:ordered.entrySet()){coordinate(h,e.getKey());h.update(unhex(e.getValue().terrainSha256));h.update(unhex(e.getValue().frozenTicksSha256));}
+        // Preserve the original actor-free receipt bytes exactly. A separate
+        // hash domain binds presence and raw frozen actor identity for EVERY
+        // exterior, so actor-bearing receipts can never verify as actor-free.
+        boolean actors=ordered.values().stream().anyMatch(v->v.frozenExteriorActorSha256()!=null);
+        var h=domain(actors?"pnxterra-native-frontier-physical-actor-v1":"pnxterra-native-frontier-physical-v1");
+        for(var e:ordered.entrySet()){
+            coordinate(h,e.getKey());h.update(unhex(e.getValue().terrainSha256));h.update(unhex(e.getValue().frozenTicksSha256));
+            if(actors){String a=e.getValue().frozenExteriorActorSha256();h.update((byte)(a==null?0:1));if(a!=null)h.update(unhex(a));}
+        }
         var anchorHash=domain("pnxterra-native-frontier-complete-sources-v1");
         for(var a:new TreeSet<>(proof.sourceAnchors()))coordinate(anchorHash,a);
         var policyHash=domain("pnxterra-native-frontier-loaded-policy-v1");

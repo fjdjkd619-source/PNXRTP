@@ -1,0 +1,2 @@
+GROUPED_NATIVE_DERIVED_FIXTURE_CLOSED batches=453 rows=1083786 keys=377422 logical=180906754 peakSampledPhysical=93398340 reusedPlans=11606
+  22:27:16 [main] [INFO] [ActualTerraColdHeldWitness]: ACTUAL_TERRA_COLD_HELD_PASS physical12 refusedPublic12 coldTerrain2359296 exactNativeQueues12 frozenExteriorBeehive1 exactBoundWAL ACK=0 no actor activation or effects mode=detached-not-normal-startup

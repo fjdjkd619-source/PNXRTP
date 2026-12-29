@@ -10,12 +10,14 @@ def main():
  modes.add_argument('--native-derived',action='store_true',help='separate marked native derived index experiment; ordinary terrain and per-placement WAL unchanged')
  modes.add_argument('--immutable-native',action='store_true',help='separate marked receipt-bound stable detached Terra terrain and grouped native WAL diagnostic; not ordinary semantics')
  parser.add_argument('--native-hold',action='store_true',help='after real immutable readiness, exact marked native PENDING checkpoint only; no effects or ACK')
- args=parser.parse_args();assert not args.native_hold or args.immutable_native;use_native=args.native_derived or args.immutable_native;
+ parser.add_argument('--exterior-beehive',action='store_true',help='one verified frozen exterior Beehive NBT only, no actor dispatch')
+ parser.add_argument('--resource-packs',type=pathlib.Path,help='optional owner-private exact three resource packs for actual server stack load witness')
+ args=parser.parse_args();assert not args.native_hold or args.immutable_native;assert not args.exterior_beehive or args.native_hold;use_native=args.native_derived or args.immutable_native;
  for key in ('JDK_JAVA_OPTIONS','JAVA_TOOL_OPTIONS','_JAVA_OPTIONS'):
   if 'pnxterra.' in os.environ.get(key,'') or 'pnx.terra.' in os.environ.get(key,''):raise ValueError('Conflicting inherited diagnostic property in '+key)
  core,adapter,pack,jdk,lombok,out=(getattr(args,n).resolve() for n in ('core','adapter','pack','jdk','lombok','output'));assert not out.exists();out.mkdir();cl=out/'adapter-classes';cl.mkdir()
  src=HERE.parent/'source/org/powernukkitx/terra'
- names=['TerraGenerator.java','crosschunk/runtime/PnxGenerationJournalRuntime.java','crosschunk/finalize/PnxCrossChunkFinalizer.java','crosschunk/finalize/RealTerraEnvelopeReadinessDiagnostic.java','crosschunk/physics/NativeFrontierCheckpoint.java']
+ names=['TerraGenerator.java','crosschunk/runtime/PnxGenerationJournalRuntime.java','crosschunk/finalize/PnxCrossChunkFinalizer.java','crosschunk/finalize/RealTerraEnvelopeReadinessDiagnostic.java','crosschunk/physics/NativeFrontierCheckpoint.java','crosschunk/physics/InitialPhysicsNativeFrontierReceipt.java','crosschunk/journal/pnx/PnxBlockEntityIntentApplier.java']
  sources=[str(src/p) for p in names]
  if use_native:
   # Reapply only the older journal-only diagnostic, to reviewed exact current sources.
@@ -41,6 +43,14 @@ def main():
   diffs={n for n in old if a.read(n)!=b.read(n)}|new-old;assert diffs<=changed.keys()
  print('REAL_TERRA_READINESS_ADAPTER_OVERLAY',hashlib.sha256(patched.read_bytes()).hexdigest(),len(diffs),flush=True)
  work=out/'world-fixture';work.mkdir();data=work/'plugins/PNX-Terra';data.mkdir(parents=True);shutil.copy2(patched,work/'plugins/PNX-Terra-1.0.0.jar');shutil.copytree(pack,data/'packs/OVERWORLD')
+ if args.resource_packs:
+  resources=work/'resource_packs';resources.mkdir()
+  packs=[('PastelCuteWorld.mcpack','00-PastelCuteWorld.mcpack','8a744ea9fd8c403e52be7fcd4457d2b7e593cf606083b10548d49fb5891910b4'),('PNXRTP-Luminara-Atelier-1.0.0.mcpack','10-PNXRTP-Luminara-Atelier.mcpack','123be282ee002af3fe758fc3e4a650a60ab474a0e5ad5963a617189f0d79be61'),('PNXRTP-Hearthglass-1.0.0-original-overlay.mcpack','20-PNXRTP-Hearthglass.mcpack','418084fc25c1df2b3f55f2f834aa4a171ad653d26a2ac88973c691a6d2944f23')]
+  # Copy in reverse order to make enumeration-order dependence observable.
+  for name,target,sha in reversed(packs):
+   source=args.resource_packs/name;assert hashlib.sha256(source.read_bytes()).hexdigest()==sha
+   with zipfile.ZipFile(source) as z:assert z.testzip() is None
+   shutil.copy2(source,resources/target)
  (work/'.pnxterra-fresh-world-diagnostic').write_text('pnxterra-fresh-test-v1\n'+str(work)+'\n')
  (work/'.pnxterra-real-envelope-diagnostic').write_text('real-envelope-readiness-v1\n'+str(work)+'\n')
  if args.native_hold:(work/'.pnxterra-private-group-fixture').write_text('private-group-fixture-v1\n'+str(work)+'\n')
@@ -57,6 +67,7 @@ def main():
   native_flags=['-Dpnxterra.testOnly.groupedNativeDerivedFixture=true','-Dpnxterra.testOnly.realEnvelopeNativeDerived=true'] if use_native else []
   if args.immutable_native:native_flags+=['-Dpnxterra.testOnly.realEnvelopeImmutableNative=true','-Dpnxterra.testOnly.stableAnchorTerrain=true','-Dpnxterra.testOnly.boundImmutablePolicy=true','-Dpnxterra.testOnly.groupedAnchorPlacement=true','-Dpnx.terra.smoke.generate-neighbors=true']
   if args.native_hold:native_flags+=['-Dpnxterra.testOnly.realEnvelopeHold=true','-Dpnxterra.privategroup.nativeHookTest=true','-Dpnxterra.privategroup.boundaryReceiptOnlyTest=true','-Dpnxterra.privategroup.nativeEnvelopeOnlyTest=true']
+  if args.exterior_beehive:native_flags+=['-Dpnxterra.testOnly.realEnvelopeExteriorBeehive=true']
   proc=subprocess.Popen([str(jdk/'bin/java'),*native_flags,'-XX:ActiveProcessorCount=3','-Xms512m','-Xmx2560m','-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true','-Dpnx.terra.captureGenerationIdentity=true','-Dpnxterra.testOnly.realEnvelopeReadiness=true','-jar',str(core),'--disable-ansi'],cwd=work,stdin=subprocess.PIPE,stdout=f,stderr=subprocess.STDOUT)
   try:
    # Capture actual process resource counters every ten seconds from the runner's
@@ -84,7 +95,7 @@ def main():
      (out/'process-memory.txt').write_text('\n'.join(l for l in status.read_text().splitlines() if l.startswith(('VmHWM:','VmRSS:','Threads:')))+'\n')
      assert pathlib.Path(f'/proc/{proc.pid}/cwd').resolve()==work and str(core).encode() in pathlib.Path(f'/proc/{proc.pid}/cmdline').read_bytes().split(b'\0')
     finally:proc.kill();proc.wait(timeout=30)
-   result={'verdict':verdict,'seconds':round(time.monotonic()-start,2),'child_exit':proc.returncode,'scope':'disposable full-reach Terra readiness only, no host or native effects','native_hold':args.native_hold,'mode':'immutable-group-native' if args.immutable_native else 'ordinary-native-derived' if args.native_derived else 'ordinary-canonical'};(out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
+   result={'verdict':verdict,'seconds':round(time.monotonic()-start,2),'child_exit':proc.returncode,'scope':'disposable full-reach Terra readiness only, no host or native effects','native_hold':args.native_hold,'exterior_beehive':args.exterior_beehive,'mode':'immutable-group-native' if args.immutable_native else 'ordinary-native-derived' if args.native_derived else 'ordinary-canonical'};(out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
   finally:
    if proc.poll() is None:proc.kill();proc.wait(timeout=30)
  assert verdict==('HELD' if args.native_hold else 'READY'), 'real Terra readiness not accepted; inspect exact diagnostic result'

@@ -23,9 +23,10 @@ import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
  * or publication authority. */
 public final class NativeFrontierCheckpoint {
     private static final String FLAG="pnxterra.privategroup.nativeEnvelopeOnlyTest";
-    public record Member(String terrain,NativeFrozenTickCheckpoint.Proof ticks){
-        public Member{if(terrain==null||!terrain.matches("[0-9a-f]{64}"))throw new IllegalArgumentException("native terrain SHA");Objects.requireNonNull(ticks);}
-        InitialPhysicsNativeFrontierReceipt.NativeIdentity identity(){return new InitialPhysicsNativeFrontierReceipt.NativeIdentity(terrain,NativeFrozenTickCheckpoint.memberIdentity(ticks));}
+    public record Member(String terrain,NativeFrozenTickCheckpoint.Proof ticks,String frozenExteriorActorSha256){
+        public Member(String terrain,NativeFrozenTickCheckpoint.Proof ticks){this(terrain,ticks,null);}
+        public Member{if(terrain==null||!terrain.matches("[0-9a-f]{64}")||frozenExteriorActorSha256!=null&&!frozenExteriorActorSha256.matches("[0-9a-f]{64}"))throw new IllegalArgumentException("native terrain/actor SHA");Objects.requireNonNull(ticks);}
+        InitialPhysicsNativeFrontierReceipt.NativeIdentity identity(){return new InitialPhysicsNativeFrontierReceipt.NativeIdentity(terrain,NativeFrozenTickCheckpoint.memberIdentity(ticks),frozenExteriorActorSha256);}
     }
     public record Observation(InitialPhysicsNativeFrontierReceipt receipt,GenerationPublicationHold hold,GenerationEnvelopePhaseReceipt phase,Map<ChunkPos,Member> members,long cells){
         public Observation{members=Map.copyOf(members);}
@@ -117,7 +118,12 @@ public final class NativeFrontierCheckpoint {
             var members=new TreeMap<ChunkPos,Member>();var ownerTicks=new TreeMap<ChunkPos,NativeFrozenTickCheckpoint.Proof>();var ownerProjections=new TreeMap<ChunkPos,InitialPhysicsOwnerClosure.Projection>();
             for(var e:physical.entrySet()){
                 var c=e.getValue();must(c.matchesWarmGenerationCheckpoint(pins.get(c),null),"warm pin changed");
-                var m=new Member(ColdPendingNativePreflight.capturePrivateTerrain(level,c),NativeFrozenTickCheckpoint.captureBeforeHold(level,c));members.put(e.getKey(),m);
+                String actorSha=null;
+                if(realTerra&&Boolean.getBoolean("pnxterra.testOnly.realEnvelopeExteriorBeehive")){
+                    var frozen=c.getFrozenWarmExteriorBeehiveNbt(pins.get(c));
+                    if(frozen!=null){must(exterior.containsKey(e.getKey()),"effect owner cannot carry frozen exterior actor");actorSha=sha(org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockEntityNbtCodec.encode(frozen));}
+                }
+                var m=new Member(ColdPendingNativePreflight.capturePrivateTerrain(level,c),NativeFrozenTickCheckpoint.captureBeforeHold(level,c),actorSha);members.put(e.getKey(),m);
                 if(closure.prepared().containsKey(e.getKey())){ownerTicks.put(e.getKey(),m.ticks());ownerProjections.put(e.getKey(),new InitialPhysicsOwnerClosure.Projection(e.getKey(),m.terrain(),closure.prepared().get(e.getKey()).physicsIntents()));}
             }
             var unbound=NativeFrozenTickCheckpoint.bind(InitialPhysicsGroupReceipt.prepare(runtime.worldKey(),closure.requested(),ownerProjections),ownerTicks);
@@ -761,7 +767,16 @@ public final class NativeFrontierCheckpoint {
                 byte[] av=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.ACTOR_DIGEST_VERSION.getKey(p.x(),p.z()),1,"actor version");
                 byte[] actors=db.get(LevelDBActorStorage.getDigestKey(p.x(),p.z(),c.getDimensionData()),opt);
                 must(ver.length==1&&(ver[0]&255)==IChunk.VERSION&&fin.length==4&&ByteBuffer.wrap(fin).order(ByteOrder.LITTLE_ENDIAN).getInt()==2&&av.length==1&&av[0]==0&&actors!=null&&actors.length==0,"native envelope raw chunk/actor version "+p);
-                for(var unsupported:List.of(LevelDBKeyUtil.BLOCK_ENTITIES,LevelDBKeyUtil.ENTITIES,LevelDBKeyUtil.LEGACY_TERRAIN))must(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"native envelope unsupported actors/terrain "+p);
+                for(var unsupported:List.of(LevelDBKeyUtil.ENTITIES,LevelDBKeyUtil.LEGACY_TERRAIN))must(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"native envelope unsupported actors/terrain "+p);
+                byte[] rawTiles=db.get(LevelDBKeyUtil.BLOCK_ENTITIES.getKey(p.x(),p.z()),opt);
+                if(m.frozenExteriorActorSha256()==null)must(rawTiles==null,"unexpected native envelope tile "+p);
+                else{
+                    must(realTerra&&warm&&!receipt.owners().owners().contains(p)&&Boolean.getBoolean("pnxterra.testOnly.realEnvelopeExteriorBeehive"),"frozen actor lacks exact actual exterior scope "+p);
+                    var frozen=c.getFrozenWarmExteriorBeehiveNbt(warmPins.get(c));
+                    must(frozen!=null&&rawTiles!=null&&sha(rawTiles).equals(m.frozenExteriorActorSha256())
+                        &&org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockEntityNbtCodec.decode(rawTiles).equals(frozen)
+                        &&sha(org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockEntityNbtCodec.encode(frozen)).equals(m.frozenExteriorActorSha256()),"exact frozen exterior actor raw/live mismatch "+p);
+                }
                 NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,m.ticks());
                 if(warm)must(NativeFrozenTickCheckpoint.captureWarm(level,c).equals(m.ticks()),"warm frontier tick identity changed "+p);
                 must(ColdPendingNativePreflight.terrainDigest(p,c,db,opt,true).equals(m.terrain())&&ColdPendingNativePreflight.terrainDigest(p,c,db,opt,false).equals(m.terrain()),"raw/live envelope physical terrain differs "+p);

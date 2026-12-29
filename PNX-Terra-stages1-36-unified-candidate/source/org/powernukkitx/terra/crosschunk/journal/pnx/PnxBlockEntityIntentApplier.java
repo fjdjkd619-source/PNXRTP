@@ -26,6 +26,24 @@ import java.util.Map;
 public final class PnxBlockEntityIntentApplier {
     private PnxBlockEntityIntentApplier() { }
 
+    /** First marked immutable exterior actor witness. Revalidate actual native
+     * storage NBT against the latest exact typed WAL projection before pinning. */
+    public static CompoundTag requireFrozenExteriorBeehive(IChunk chunk,BlockEntityIntent intent)throws IOException{
+        if(!Boolean.getBoolean("pnxterra.testOnly.realEnvelopeExteriorBeehive")||!intent.type().equals("Beehive")
+                ||!intent.chunk().equals(new ChunkPos(chunk.getX(),chunk.getZ()))||chunk.getBlockEntities().size()!=1||!chunk.getEntities().isEmpty())
+            throw new IOException("Exact marked exterior Beehive projection required");
+        var nativeTile=chunk.getTile(intent.x()&15,intent.y(),intent.z()&15);
+        if(!(nativeTile instanceof org.powernukkitx.blockentity.BlockEntityBeehive)||nativeTile.closed||nativeTile.chunk!=chunk
+                ||nativeTile.getFloorX()!=intent.x()||nativeTile.getFloorY()!=intent.y()||nativeTile.getFloorZ()!=intent.z()
+                ||nativeTile.getLevel()!=chunk.getLevel()||!nativeTile.getSaveId().equals(intent.type()))throw new IOException("Exterior native Beehive identity differs from exact WAL intent");
+        var holder=chunk.getBlockState(intent.x()&15,intent.y(),intent.z()&15,0).toBlock();
+        if(!(holder instanceof org.powernukkitx.block.BlockBeehive))throw new IOException("Exterior Beehive native holder changed");
+        var intended=PnxBlockEntityNbtCodec.fromIntent(intent);var actual=nativeTile.getStorageNBT().copy();
+        if(!sameCanonicalIntent(intended,actual,intent.type())||!intended.getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG).equals(actual.getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG)))
+            throw new IOException("Exterior native Beehive canonical NBT differs from exact WAL intent");
+        return actual;
+    }
+
     /** Reversible in-memory mutations staged before the chunk's durable save. */
     public static final class Batch {
         private final List<BlockEntity> created;

@@ -121,7 +121,16 @@ public final class RealTerraEnvelopeReadinessDiagnostic implements PnxGeneration
         Object exteriorToken=new Object();var exterior=new TreeMap<ChunkPos,Chunk>();
         try{
             for(var p:closure.boundary().keySet()){
-                var c=physical.get(p);c.pinWarmGenerationCheckpoint(exteriorToken);
+                var c=physical.get(p);
+                if(Boolean.getBoolean("pnxterra.testOnly.realEnvelopeExteriorBeehive")&&!c.getBlockEntities().isEmpty()){
+                    var winners=PlacementProjection.resolveBlockEntities(runtime.journal().placementsFor(p),p);
+                    must(winners.size()==1,"exact exterior typed actor winner required "+p);var intent=winners.firstEntry().getValue().intent();
+                    var frozen=org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockEntityIntentApplier.requireFrozenExteriorBeehive(c,intent);
+                    c.pinWarmGenerationCheckpointWithFrozenExteriorBeehive(exteriorToken,c.getTile(intent.x()&15,intent.y(),intent.z()&15),frozen);
+                    // Independently confirm the same exact token and native actor before any storage hold.
+                    try{must(frozen.equals(c.getFrozenWarmExteriorBeehiveNbt(exteriorToken)),"frozen Beehive pin does not retain exact NBT "+p);}
+                    catch(Throwable failure){c.unpinWarmGenerationCheckpoint(exteriorToken);throw failure;}
+                }else c.pinWarmGenerationCheckpoint(exteriorToken);
                 try{level.retainGenerationTask(c.getIndex());exterior.put(p,c);}catch(Throwable failure){c.unpinWarmGenerationCheckpoint(exteriorToken);throw failure;}
             }
             var proof=NativeFrontierCheckpoint.armActualTerraFixture(level,runtime,claim,exterior,exteriorToken,(receipt,members)->{
@@ -129,7 +138,7 @@ public final class RealTerraEnvelopeReadinessDiagnostic implements PnxGeneration
                 for(var e:new TreeMap<>(members).entrySet()){
                     var m=e.getValue();report.append(e.getKey().x()).append('\t').append(e.getKey().z()).append('\t').append(m.terrain());
                     for(var t:List.of(m.ticks().scheduled(),m.ticks().random()))report.append('\t').append(t.count()).append('\t').append(t.clock()).append('\t').append(t.nativeIdentity()).append('\t').append(t.delayIdentity());
-                    report.append('\n');
+                    report.append('\t').append(m.frozenExteriorActorSha256()==null?"-":m.frozenExteriorActorSha256()).append('\n');
                 }
                 Files.writeString(Path.of("real-terra-envelope-pending.tsv"),report.toString(),StandardOpenOption.CREATE_NEW);
             });

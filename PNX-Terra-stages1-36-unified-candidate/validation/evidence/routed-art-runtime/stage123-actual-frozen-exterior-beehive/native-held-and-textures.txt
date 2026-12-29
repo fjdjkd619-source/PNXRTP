@@ -1,0 +1,5 @@
+  22:15:06 [main] [INFO] Resource pack loaded successfully: "00-PastelCuteWorld.mcpack"
+>   22:15:06 [main] [INFO] Resource pack loaded successfully: "10-PNXRTP-Luminara-Atelier.mcpack"
+>   22:15:06 [main] [INFO] Resource pack loaded successfully: "20-PNXRTP-Hearthglass.mcpack"
+>   22:15:06 [main] [INFO] Successfully loaded 3 resource packs
+> ACTUAL_REAL_TERRA_ENVELOPE_HELD owners=4 boundary=8 rawCells=2359296 reach=256 identity=24b119773c96591d92bbc33be858f0c9ccb3e107ab0244cebdc744042bdfc7d6 ACK=0 no native effects or publication

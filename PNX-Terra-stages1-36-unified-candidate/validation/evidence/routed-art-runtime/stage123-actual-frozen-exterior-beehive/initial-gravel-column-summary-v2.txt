@@ -1,0 +1,20 @@
+R16_REFERENCE frames=352570 placements=349690 closedAnchors=1440 completeNearbyProjections=32/49 ack=0 directOwners=[ChunkPos[x=0, z=0], ChunkPos[x=0, z=1], ChunkPos[x=1, z=0], ChunkPos[x=1, z=1]] directRoots=91 inboundComplete=true boundary=[ChunkPos[x=1, z=-1], ChunkPos[x=0, z=-1], ChunkPos[x=2, z=0], ChunkPos[x=-1, z=0], ChunkPos[x=-1, z=1], ChunkPos[x=0, z=2], ChunkPos[x=1, z=2], ChunkPos[x=2, z=1]]
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/tmp/stage123/core123.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+INITIAL_GRAVEL_COLUMN 20,16,15 supportY=13 candidateLandingY=14 initialColumn={minecraft:stone=1, minecraft:water=2} landingNeighbors={minecraft:stone=2, minecraft:water=4} (not effect prediction)
+INITIAL_GRAVEL_COLUMN 20,16,16 supportY=13 candidateLandingY=14 initialColumn={minecraft:stone=1, minecraft:water=2} landingNeighbors={minecraft:stone=3, minecraft:water=3} (not effect prediction)
+INITIAL_GRAVEL_COLUMN 20,16,17 supportY=14 candidateLandingY=15 initialColumn={minecraft:stone=1, minecraft:water=1} landingNeighbors={minecraft:gravel=1, minecraft:stone=3, minecraft:water=2} (not effect prediction)
+STRICT_INITIAL_MIXED_FOOTPRINT {conditional_read_effect=250, gravity_initial_fall=3, lava_schedule_only=21, magma_no_bubble=16, none=154, water_schedule=70} rows=474 no effects/prediction
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::invokeCleaner has been called by org.iq80.leveldb.fileenv.ByteBufferSupport (file:/tmp/stage123/core123.jar)
+WARNING: Please consider reporting this to the maintainers of class org.iq80.leveldb.fileenv.ByteBufferSupport
+WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
+R16_REFERENCE_NATIVE_SUBJECTS uniqueTwoLayers=528 knownNontrivialOrPrimary=264 physicallyStored=[ChunkPos[x=0, z=0], ChunkPos[x=0, z=1], ChunkPos[x=1, z=0], ChunkPos[x=1, z=1]] unknownRaw={} baseMethods=154 fallable=3 otherOverride=107
+MATERIALS {minecraft:air=54, minecraft:granite=2, minecraft:gravel=3, minecraft:lava=21, minecraft:magma=16, minecraft:stone=98, minecraft:water=70}
+LAYER_MATERIALS {0:minecraft:air=54, 0:minecraft:granite=2, 0:minecraft:gravel=3, 0:minecraft:lava=21, 0:minecraft:magma=16, 0:minecraft:stone=98, 0:minecraft:water=70}
+SECONDARY_HOSTS {}
+CALLBACK_CLASSES {Block/Block=154, BlockFallable/Block=3, BlockFlowingLava/Block=21, BlockMagma/Block=16, BlockWater/Block=70}
+This is an offline historical profile; no live effects, no predictor or publication authority.

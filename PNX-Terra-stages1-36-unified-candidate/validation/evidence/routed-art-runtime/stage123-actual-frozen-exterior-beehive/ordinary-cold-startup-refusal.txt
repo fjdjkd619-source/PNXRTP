@@ -1,0 +1,9 @@
+java.lang.IllegalStateException: Persistently held generation chunk requires explicit recovery
+	at org.powernukkitx.level.Level.forceLoadChunk(Level.java:8350)
+	at org.powernukkitx.level.Level.getChunk(Level.java:8127)
+	at org.powernukkitx.level.Level.initLevel(Level.java:984)
+	at org.powernukkitx.Server.loadLevelInternal(Server.java:3495)
+	at org.powernukkitx.Server.loadLevel(Server.java:3448)
+	at org.powernukkitx.Server.loadLevels(Server.java:950)
+	at org.powernukkitx.Server.<init>(Server.java:784)
+	at org.powernukkitx.PowerNukkitX.main(PowerNukkitX.java:249)

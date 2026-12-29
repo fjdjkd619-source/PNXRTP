@@ -1074,3 +1074,6 @@ Separate marked actual loaded candidate245.22s, 12 original callbacks private (4
 
 ### Stage122/122a — actual native exterior actor blocks PENDING pin
 Real dynamic scope twice repeats 12 projections and all1440 common histories. PENDING checkpoint refused before hold: exact Core admission proves exterior(0,-1) native tiles=1 only; all11 others tile-free, all pendingGenerationTicks0, no entity actor/NBT, fully private COMPLETE. Source independently contains sole Beehive(9,70,-13). Next exact typed frozen exterior actor capability and raw/cold proof, not suppression. Morning initial-test kit prepared separately, final acceptance remains open.
+
+### Stage123 — actual typed frozen exterior and cold hold
+Native full reach real PENDING 294.36s, 12 private held chunks 2,359,296 states, sole typed frozen Beehive and exact actor receipt; raw mutation refuses. Actual ordinary cold startup rejects held spawn before network, detached native cold60.15s preserves all600 raw keys and exact WAL. No native effects/ACK; mixed scope and normal restart remain critical. Separate private expanded R16 kit exact 1709 files, native 59/59 aliases and 450 catalog roots, 31 routed/28 lab-only; 60 previous biome provider observations, 3 sorted resource packs, actual full-pack flat boot and list PASS. Not final content or live play acceptance.

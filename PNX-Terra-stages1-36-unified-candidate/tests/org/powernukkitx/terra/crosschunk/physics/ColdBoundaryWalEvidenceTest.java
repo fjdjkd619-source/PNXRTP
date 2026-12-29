@@ -42,6 +42,16 @@ public final class ColdBoundaryWalEvidenceTest {
             reject(()->envelope.verify(j,world,requested,16,policy,changedTerrain));
             var changedTicks=new TreeMap<>(physical);changedTicks.put(physical.firstKey(),new InitialPhysicsNativeFrontierReceipt.NativeIdentity("5".repeat(64),"8".repeat(64)));
             reject(()->envelope.verify(j,world,requested,16,policy,changedTicks));
+            var actorPhysical=new TreeMap<>(physical);actorPhysical.put(actorPhysical.firstKey(),new InitialPhysicsNativeFrontierReceipt.NativeIdentity("5".repeat(64),"6".repeat(64),"a".repeat(64)));
+            var actorEnvelope=InitialPhysicsNativeFrontierReceipt.bind(j,receipt,world,requested,16,policy,actorPhysical);
+            yes(!actorEnvelope.identity().equals(envelope.identity())&&actorEnvelope.equals(InitialPhysicsNativeFrontierReceipt.decode(actorEnvelope.encode())),"actor presence bound to distinct native receipt identity");
+            actorEnvelope.verify(j,world,requested,16,policy,actorPhysical);checks++;
+            reject(()->actorEnvelope.verify(j,world,requested,16,policy,physical));
+            reject(()->envelope.verify(j,world,requested,16,policy,actorPhysical));
+            var changedActor=new TreeMap<>(actorPhysical);changedActor.put(changedActor.firstKey(),new InitialPhysicsNativeFrontierReceipt.NativeIdentity("5".repeat(64),"6".repeat(64),"b".repeat(64)));
+            reject(()->actorEnvelope.verify(j,world,requested,16,policy,changedActor));
+            var movedActor=new TreeMap<>(physical);movedActor.put(movedActor.lastKey(),actorPhysical.firstEntry().getValue());
+            reject(()->actorEnvelope.verify(j,world,requested,16,policy,movedActor));
             var changedPolicy=new org.powernukkitx.terra.crosschunk.identity.GenerationPolicyReceipt.Identity(receipt.worldSha256(),"9".repeat(64),"2".repeat(64),"3".repeat(64),"4".repeat(64));
             reject(()->envelope.verify(j,world,requested,16,changedPolicy,physical));
             reject(()->envelope.verify(j,world,requested,0,policy,physical));

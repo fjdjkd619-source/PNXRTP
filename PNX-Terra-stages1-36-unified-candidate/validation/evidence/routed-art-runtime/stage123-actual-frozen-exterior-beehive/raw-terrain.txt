@@ -1,0 +1,13 @@
+-1,0 frontier version=2a final=02000000 sections=9 exact=true
+-1,1 frontier version=2a final=02000000 sections=9 exact=true
+0,-1 frontier version=2a final=02000000 sections=10 exact=true
+0,0 owner version=2a final=02000000 sections=9 exact=true
+0,1 owner version=2a final=02000000 sections=9 exact=true
+0,2 frontier version=2a final=02000000 sections=10 exact=true
+1,-1 frontier version=2a final=02000000 sections=10 exact=true
+1,0 owner version=2a final=02000000 sections=11 exact=true
+1,1 owner version=2a final=02000000 sections=10 exact=true
+1,2 frontier version=2a final=02000000 sections=11 exact=true
+2,0 frontier version=2a final=02000000 sections=11 exact=true
+2,1 frontier version=2a final=02000000 sections=9 exact=true
+RAW_NATIVE_ENVELOPE_PHYSICAL owners=4/4 frontier=8/8

@@ -1,0 +1,1 @@
+ACTUAL_RAW_NATIVE_PENDING_PASS members=12 owners=4 boundary=8 reach=256 knownKeys=588 present=191 exactScheduled=0 exactRandom=0 frozenExteriorTiles=1 identity=24b119773c96591d92bbc33be858f0c9ccb3e107ab0244cebdc744042bdfc7d6

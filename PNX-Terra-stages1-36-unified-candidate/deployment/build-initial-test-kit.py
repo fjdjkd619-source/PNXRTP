@@ -24,6 +24,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  for n in ('core','adapter','registry','overworld','pastel','luminara','hearthglass','pins','output'):p.add_argument(n,type=Path)
  p.add_argument('--license',action='append',default=[],type=Path,help='exact source license files, original naming preserved')
+ p.add_argument('--evidence',action='append',default=[],type=Path,help='explicit selected test proofs to include in docs/evidence')
  a=p.parse_args();pins=json.loads(a.pins.read_text());out=a.output.absolute();require(not out.exists() and not out.is_symlink(),'fresh private output required')
  expected_keys={'core','adapter','registry','packTree','packFiles','technicalHead','contentHead','status','testEvidence'}
  require(set(pins)==expected_keys and pins['status'] in {'initial-test-only','diagnostic-not-ready'},'explicit scoped evidence/provenance pins required')
@@ -47,6 +48,7 @@ def main():
  for n in ('start.sh','offline-snapshot.py','configure-terra-world.sh','OPERATOR_RECOVERY_RU.md','HEARTHGLASS_OVERLAY.md'):copy(HERE/n,n)
  copy(HERE/'structure-admin/README-RU.md','docs/STRUCTURE_LIST_RU.md');copy(HERE/'INITIAL_TEST_KIT_RU.md','README-START-HERE-RU.md')
  for f in a.license:require(f.is_file() and not f.is_symlink(),'invalid license');copy(f,'licenses/'+f.name)
+ for f in a.evidence:require(f.is_file() and not f.is_symlink(),'invalid evidence');copy(f,'docs/evidence/'+f.name)
  (bundle/'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19132\n  defaultLevelName: world\n  allowList: true\n  xboxAuth: true\n  maxPlayers: 2\n  language: eng\nlevel-settings:\n  levelThread: false\ngameplay-settings:\n  viewDistance: 6\n  forceResources: true\n',encoding='utf-8')
  (bundle/'server.properties').write_text('server-ip=127.0.0.1\nserver-port=19132\nwhite-list=true\nxbox-auth=true\nlevel-name=world\nforce-resources=true\n',encoding='utf-8')
  subprocess.run(['bash',str(HERE/'configure-terra-world.sh'),'--server-root',str(bundle),'--world','world','--seed','20261228'],check=True)

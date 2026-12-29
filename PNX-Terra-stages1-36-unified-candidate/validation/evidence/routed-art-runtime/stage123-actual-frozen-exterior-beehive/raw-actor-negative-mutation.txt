@@ -1,0 +1,1 @@
+ACTUAL_FROZEN_BEEHIVE_NEGATIVE chunk=0,-1 native ShouldSpawnBees 0->1 receipt byte-identical
