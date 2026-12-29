@@ -14,13 +14,16 @@ def require(ok,msg):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('core','adapter','jdk','output'):p.add_argument('--'+key,type=Path,required=True)
-    a=p.parse_args();core,adapter,jdk,out=(getattr(a,k).resolve() for k in ('core','adapter','jdk','output'));require(not out.exists() and sha(core)==CORE and sha(adapter)==ADAPTER,'exact Study07 binaries and fresh output required')
+    p.add_argument('--reuse-preflight',action='store_true',help='separate v4 identity-reuse experiment');a=p.parse_args();core,adapter,jdk,out=(getattr(a,k).resolve() for k in ('core','adapter','jdk','output'));require(not out.exists() and sha(core)==CORE and sha(adapter)==ADAPTER,'exact Study07 binaries and fresh output required')
     with tempfile.TemporaryDirectory() as t:
         work=Path(t);classes=work/'classes';classes.mkdir();src=[]
         for name,digest in SOURCES.items():
             rel=PKG+name+'.java';original=HERE.parent/'source'/rel;require(sha(original)==digest,'unexpected source '+name);dest=work/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(original,dest);src.append(str(dest))
         subprocess.run(['patch','--batch','--fuzz=0','-p1','-i',str(HERE/'fixture-leveldb-derived-index.patch')],cwd=work,check=True)
-        subprocess.run([str(jdk/'bin/javac'),'--release','21','-proc:none','-J-XX:ActiveProcessorCount=1','-Xlint:all','-Werror','-cp',str(core)+':'+str(adapter),'-d',str(classes),*src,str(HERE/'FixtureLevelDbDerivedIndex.java')],check=True)
+        fixture=work/PKG/'FixtureLevelDbDerivedIndex.java';shutil.copy2(HERE/'FixtureLevelDbDerivedIndex.java',fixture)
+        if a.reuse_preflight:
+            subprocess.run(['patch','--batch','--fuzz=0','-p1','-i',str(HERE/'fixture-leveldb-preflight-reuse.patch')],cwd=work,check=True)
+        subprocess.run([str(jdk/'bin/javac'),'--release','21','-proc:none','-J-XX:ActiveProcessorCount=1','-Xlint:all','-Werror','-cp',str(core)+':'+str(adapter),'-d',str(classes),*src,str(fixture)],check=True)
         replacements={f.relative_to(classes).as_posix() for f in classes.rglob('*.class')};allowed=tuple(PKG+n for n in (*SOURCES,'FixtureLevelDbDerivedIndex'))
         require(replacements and all(n.startswith(allowed) for n in replacements),'unexpected compiled classes');candidate=work/'candidate.jar'
         with zipfile.ZipFile(adapter) as old,zipfile.ZipFile(candidate,'x') as new:

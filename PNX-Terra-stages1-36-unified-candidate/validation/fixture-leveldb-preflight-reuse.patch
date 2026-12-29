@@ -1,0 +1,77 @@
+--- a/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -277,6 +277,7 @@
+             nextSequence++;
+             return sequence;
+         } finally {
++            if(placementStore instanceof FixtureLevelDbDerivedIndex fixture)fixture.discardPrepared();
+             if (targetReservation != null) targetReservation.close();
+             lock.unlock();
+         }
+@@ -1545,7 +1546,7 @@
+                             if(mutation.family().equals("entity-owners"))retainedEntityOwnerCount++;
+                             if(JournalTargetIndex.isLinkMutation(mutation))retainedTargetIndexEntries++;
+                         }
+-                    }finally{lease.close();}
++                    }finally{fixture.discardPrepared();lease.close();}
+                 }else{
+                     placementStore.put("placements", id, encoded);
+                     placementCount++;
+--- a/org/powernukkitx/terra/crosschunk/journal/FixtureLevelDbDerivedIndex.java
++++ b/org/powernukkitx/terra/crosschunk/journal/FixtureLevelDbDerivedIndex.java
+@@ -20,7 +20,9 @@
+     private final ReadOptions reads=new ReadOptions().verifyChecksums(true);
+     private final long[][] bytes=new long[FAMILIES.size()][4096];private final int[][] counts=new int[FAMILIES.size()][4096];
+     private final MessageDigest sharder;
+-    private boolean closed;private long logical,peakPhysical,batches,rows,keys;
++    private boolean closed;private long logical,peakPhysical,batches,rows,keys,reusedPlans;
++    private Prepared pending;
++    private record Prepared(Thread owner,List<Mutation> input,Planned plan){}
+     private record Bucket(int family,int hash){}
+     private record Shadow(long bytes,int count){}
+     private record Planned(List<Mutation> rows,Map<Bucket,Shadow> changes,long total,long newKeys,long weight){}
+@@ -87,9 +89,28 @@
+         }
+         require(weight<=80*MIB,"fixture native batch weight");checkPhysical();return new Planned(List.copyOf(actual),Map.copyOf(changes),projected,newKeys,weight);
+     }
+-    @Override void preflightBatch(List<Mutation> input)throws IOException{plan(input);}
++    // PlacementJournal holds its lock throughout preflight -> WAL sync -> publish.
++    // The Mutation objects are immutable defensive copies; exact identity is
++    // required because any reconstructed or competing mutation must replan.
++    void discardPrepared(){pending=null;}
++    private static boolean sameObjects(List<Mutation> a,List<Mutation> b){
++        if(a.size()!=b.size())return false;
++        for(int i=0;i<a.size();i++)if(a.get(i)!=b.get(i))return false;
++        return true;
++    }
++    @Override void preflightBatch(List<Mutation> input)throws IOException{
++        discardPrepared();Planned p=plan(input);
++        if(!input.isEmpty()&&input.getFirst().family().equals("placements"))
++            pending=new Prepared(Thread.currentThread(),List.copyOf(input),p);
++    }
+     void commitBatch(List<Mutation> input)throws IOException{
+-        Planned p=plan(input);if(p.rows.isEmpty())return;
++        Prepared prepared=pending;discardPrepared();
++        Planned p;
++        if(prepared!=null&&prepared.owner==Thread.currentThread()&&sameObjects(prepared.input,input)){
++            // Keep the pre-publication physical checkpoint despite skipping repeated DB reads.
++            checkPhysical();p=prepared.plan;reusedPlans++;
++        }else p=plan(input);
++        if(p.rows.isEmpty())return;
+         var lease=JournalHeapBudget.reserve(JournalHeapBudget.estimateWeight(p.weight,4L,1*MIB));
+         try(WriteBatch b=db.createWriteBatch()){
+             for(var m:p.rows)b.put(key(m.family(),m.key()),m.value());
+@@ -114,11 +135,11 @@
+     }
+     @Override void reset()throws IOException{throw new IOException("fixture derived backend must be discarded and rebuilt, reset unsupported");}
+     @Override public void close(){
+-        if(closed)return;closed=true;Throwable problem=null;
++        if(closed)return;closed=true;discardPrepared();Throwable problem=null;
+         try{checkPhysical();db.close();}catch(IOException|RuntimeException e){problem=e;try{db.close();}catch(IOException|RuntimeException x){e.addSuppressed(x);}}
+         try{JournalCommittedDiskUsage.unregisterActiveScratch(dbPath);JournalCommittedDiskUsage.reconcileRoot();}catch(IOException|RuntimeException e){if(problem!=null)problem.addSuppressed(e);else problem=e;}
+         if(problem!=null)disk.retain();disk.close();memory.close();super.close();
+-        System.out.printf("DERIVED_BATCH_FIXTURE_CLOSED batches=%d rows=%d keys=%d logical=%d peakSampledPhysical=%d%n",batches,rows,keys,logical,peakPhysical);
++        System.out.printf("DERIVED_BATCH_FIXTURE_CLOSED batches=%d rows=%d keys=%d logical=%d peakSampledPhysical=%d reusedPlans=%d%n",batches,rows,keys,logical,peakPhysical,reusedPlans);
+         if(problem!=null)throw new IllegalStateException("fixture DB close/admission uncertainty",problem);
+     }
+ }
