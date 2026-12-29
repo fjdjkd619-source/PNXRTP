@@ -249,6 +249,32 @@ def boreal_crown():
     supported_stair(v,9,36,9,12,0,20,5,IVORY)
     for x in (-18,18):
         v.box(x-3,21,-4,x+3,24,4,AIR)
+    # Four small audience alcoves are built into the outer half of the
+    # upper arcade. Each combines a frost-mosaic floor, a low reading bench,
+    # an inset archive wall and a suspended lamp; the four cardinal routes and
+    # the central heart remain unobstructed.
+    for k in (1,3,5,7):
+        a=k*math.tau/8
+        cx,cz=round(34*math.cos(a)),round(34*math.sin(a))
+        tx,tz=round(-math.sin(a)),round(math.cos(a))
+        for t in range(-2,3):
+            x,z=cx+tx*t,cz+tz*t
+            v.set(x,20,z,DEEP if t in (-2,2) else IVORY)
+            v.set(x,21,z,CUT if t in (-2,2) else WOOD)
+        # Backed seat, arm rests, and a distinct book niche.
+        for t in (-2,2):
+            x,z=cx+tx*t,cz+tz*t
+            v.box(x-1,22,z-1,x+1,23,z+1,IVORY)
+            v.set(x,24,z,CRYSTAL)
+        for t in (-1,0,1):
+            x,z=cx+tx*t,cz+tz*t
+            v.set(x,22,z,WOOD)
+        bx,bz=cx-tx*3,cz-tz*3
+        v.box(bx-1,21,bz-1,bx+1,24,bz+1,BOOK)
+        v.box(bx-2,21,bz-2,bx+2,21,bz+2,CUT)
+        v.set(bx,25,bz,LIGHT)
+        # A visible, small compass seal differs per quadrant.
+        v.set(cx,20,cz,AMETHYST if k in (1,5) else GOLD)
     # Loot and encounters: actual native actors are embedded by the composer.
     for p in CHESTS:v.set(*p,'chest')
     v.set(*SPAWNER,'mob_spawner');v.set(*TRIAL,'trial_spawner');v.set(*VAULT,'vault')
