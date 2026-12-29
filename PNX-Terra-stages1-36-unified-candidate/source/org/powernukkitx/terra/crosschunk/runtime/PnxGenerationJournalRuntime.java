@@ -638,6 +638,49 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 pendingShutdown=null;pendingShutdownRevoked=true;
             }
         }
+        /** Marked V2 same-live fixture: exact native RUNNING has been
+         * committed and read back. No legacy PENDING shutdown handoff may
+         * be manufactured for this irreversible native envelope. */
+        public void enterNativeEnvelopeEffectOwnership(
+                org.powernukkitx.terra.crosschunk.physics.InitialPhysicsNativeFrontierReceipt receipt,
+                org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt phase)throws IOException{
+            synchronized(PnxGenerationJournalRuntime.this){
+                requireExact();ensureOpen();
+                if(!Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWarmTest")||!nativeCheckpointStarted||frontier==null
+                        ||nativeBound==null||!nativeBound.equals(receipt.owners())||pendingShutdown!=null||pendingShutdownRevoked
+                        ||phase.phase()!=org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.Phase.RUNNING||!phase.groupIdentity().equals(receipt.identity()))
+                    throw new IOException("Foreign same-live native envelope RUNNING");
+                pendingShutdownRevoked=true;
+            }
+        }
+        /** Exact envelope ACK and released native proof have already been
+         * independently verified. Release ALL prepared effect and exterior
+         * handles; no exterior individual persistence or second ACK. */
+        public void completeNativeEnvelopeCheckpoint(
+                org.powernukkitx.terra.crosschunk.physics.InitialPhysicsNativeFrontierReceipt receipt,
+                org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt settled)throws IOException{
+            synchronized(PnxGenerationJournalRuntime.this){
+                requireExact();ensureOpen();
+                if(!Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWarmTest")||!nativeCheckpointStarted||!pendingShutdownRevoked||pendingShutdown!=null
+                        ||frontier==null||nativeBound==null||!nativeBound.equals(receipt.owners())
+                        ||settled.phase()!=org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.Phase.SETTLED||!settled.groupIdentity().equals(receipt.identity()))
+                    throw new IOException("Foreign native envelope terminal phase");
+            }
+            var all=new TreeMap<ChunkPos,org.powernukkitx.terra.crosschunk.finalize.ChunkFinalizationCoordinator.Prepared<?>>();
+            all.putAll(closure.prepared());all.putAll(frontier.boundary());
+            for(var e:all.entrySet()){
+                String digest=CrossChunkDependencyScheduler.journalOperation(journal,()->journal.placementDigestFor(e.getKey()));
+                if(!e.getValue().digest().equals(digest)||!CrossChunkDependencyScheduler.journalRead(journal,()->journal.isChunkApplied(worldKey,e.getKey(),digest)))
+                    throw new IOException("Native envelope terminal ACK not current "+e.getKey());
+            }
+            synchronized(PnxGenerationJournalRuntime.this){
+                requireExact();ensureOpen();
+                for(var e:all.entrySet()){
+                    pendingFinalizations.remove(e.getKey(),e.getValue());activeTargetFinalizations.remove(e.getKey());scheduledTargetPersistence.remove(e.getKey());
+                }
+                finishClaim();
+            }
+        }
         /** The warm native bridge invokes this only after exact raw native
          * final/hold-release readback. Independently validate the current
          * actual WAL and terminal receipt before releasing any prepared owner. */

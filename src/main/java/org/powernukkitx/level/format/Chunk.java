@@ -508,6 +508,27 @@ public class Chunk implements IChunk {
         generationPublicationPending=true;available=false;
     }
     @ApiStatus.Internal
+    public synchronized void armWarmNativeEnvelopeGroupFence(Object scope,Object pin,GenerationPublicationHold hold,Level.NativeEnvelopePublicationFence fence){
+        if(nativeEnvelopeGroupFence!=null||fence==null||fence.isOpen()||!matchesWarmGenerationCheckpoint(pin,hold)
+                ||!getLevel().allowsNativeEnvelopeRelease(scope,this,hold,fence))
+            throw new IllegalStateException("Warm native envelope shared fence refused");
+        nativeEnvelopeGroupFence=fence;
+    }
+    @ApiStatus.Internal
+    public synchronized void completeWarmNativeEnvelopeRelease(Object scope,Object pin,GenerationPublicationHold hold,Level.NativeEnvelopePublicationFence fence){
+        if(nativeEnvelopeGroupFence!=fence||!isNativeEnvelopeGroupFenced()||!matchesWarmGenerationCheckpoint(pin,hold)
+                ||!getLevel().allowsNativeEnvelopeRelease(scope,this,hold,fence))
+            throw new IllegalStateException("Warm native envelope release refused");
+        extraData.remove(GenerationPublicationHold.EXTRA_DATA_KEY);persistentGenerationHold=false;
+        generationPublicationPending=true;available=false;
+    }
+    @ApiStatus.Internal
+    public synchronized void clearWarmNativeEnvelopeGroupFence(Object pin,Level.NativeEnvelopePublicationFence fence){
+        if(!matchesWarmGenerationCheckpoint(pin,null)||nativeEnvelopeGroupFence!=fence||!fence.isOpen()||persistentGenerationHold||!generationPublicationPending||!isInitiated())
+            throw new IllegalStateException("Warm native envelope shared fence still closed");
+        nativeEnvelopeGroupFence=null;
+    }
+    @ApiStatus.Internal
     public synchronized void clearNativeEnvelopeGroupFence(Object token,Level.NativeEnvelopePublicationFence fence){
         if(!ownsColdNativeEnvelopePin(token)||nativeEnvelopeGroupFence!=fence||!fence.isOpen()||persistentGenerationHold||generationPublicationPending||!isInitiated())
             throw new IllegalStateException("Native envelope shared fence still closed");

@@ -34,6 +34,7 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
     private boolean scheduled,started,terminal;
     private long deadline;
     private WarmPreparedNativeCheckpoint.Held checkpoint;
+    private NativeFrontierCheckpoint.WarmLease warmEnvelope;
     private volatile org.powernukkitx.level.OwnedNormalUpdateBatch nativeBatch;
     private Map<ChunkPos,String> finalTerrain;
     private FixtureWarmGroupPublication(Level level,PnxGenerationJournalRuntime runtime,List<ChunkPos> requested,
@@ -136,7 +137,7 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
                 checkNotTerminal();
                 if(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeOnlyTest")){
                     if(boundary.isEmpty())throw new IOException("Marked native envelope requires exterior");
-                    var proof=NativeFrontierCheckpoint.armFixture(level,runtime,claim,frontierPins,frontierToken,(receipt,members)->{
+                    NativeFrontierCheckpoint.Recorder recorder=(receipt,members)->{
                         StringBuilder data=new StringBuilder(receipt.encode()).append('\n');
                         for(var e:new TreeMap<>(members).entrySet()){
                             var m=e.getValue();data.append(e.getKey().x()).append('\t').append(e.getKey().z()).append('\t').append(m.terrain());
@@ -144,7 +145,14 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
                             data.append('\n');
                         }
                         Files.writeString(Path.of("native-envelope-pending.tsv"),data,StandardOpenOption.CREATE_NEW);
-                    });
+                    };
+                    if(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWarmTest")){
+                        warmEnvelope=NativeFrontierCheckpoint.armWarmFixture(level,runtime,claim,frontierPins,frontierToken,recorder);
+                        nativeBatch=warmEnvelope.start();
+                        level.getScheduler().scheduleDelayedTask(this::pollWarmEnvelope,1);
+                        return;
+                    }
+                    var proof=NativeFrontierCheckpoint.armFixture(level,runtime,claim,frontierPins,frontierToken,recorder);
                     System.out.printf("FIXTURE_NATIVE_ENVELOPE_PENDING_DURABLE owners=%d boundary=%d rawCells=%d ACK=0%n",owners.size(),boundary.size(),proof.cells());
                     return;
                 }
@@ -177,6 +185,26 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
             }
             System.out.printf("FIXTURE_GROUP_ACTUAL_HOOK_READY owners=%d demanded=%d boundary=%d%n",owners.size(),demanded.size(),boundary.size());
             level.getScheduler().scheduleDelayedTask(this::poll,1);
+        }catch(Throwable failure){fail(failure);}
+    }
+    private void pollWarmEnvelope(){
+        try{
+            checkNotTerminal();
+            if(level.isClosing()||System.nanoTime()-deadline>=0)throw new IOException("Warm native envelope effect deadline");
+            if(!warmEnvelope.ready()){level.getScheduler().scheduleDelayedTask(this::pollWarmEnvelope,1);return;}
+            var phase=warmEnvelope.complete(finalTerrain);
+            for(var c:frontierPins.values())level.releaseGenerationTask(c.getIndex());
+            frontierPins.clear();
+            runtime.finishFixtureGroupPublication(this);
+            List<Arrival> complete;
+            synchronized(this){if(terminal)throw new IOException("Warm envelope already failed");complete=List.copyOf(arrivals.values());}
+            for(var a:complete){var c=(Chunk)a.nativeOwner();
+                if(!c.isGenerationPublicationPending()||c.isAvailable()||c.hasPersistentGenerationPublicationHold()||c.hasGenerationCheckpointPin())
+                    throw new IOException("Warm native envelope escaped before actual Core hook completion");
+            }
+            synchronized(this){if(terminal)throw new IOException("Warm envelope already failed");terminal=true;}
+            System.out.printf("FIXTURE_WARM_NATIVE_ENVELOPE_ACKED owners=%d boundary=%d ACK=%d effects=%s%n",owners.size(),boundary.size(),expected.size(),phase.effectsSha256());
+            complete.forEach(a->a.result().complete(null));
         }catch(Throwable failure){fail(failure);}
     }
     private void poll(){

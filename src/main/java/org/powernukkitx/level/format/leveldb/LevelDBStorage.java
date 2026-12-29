@@ -504,8 +504,8 @@ public final class LevelDBStorage {
             var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
             for(var c:group){
                 if(!(c.getProvider() instanceof LevelDBProvider provider)||provider.getStorage()!=this
-                        ||!c.requireGenerationPublicationHold().equals(hold)||!c.isColdHeldRuntimeContentFrozen())
-                    throw new IOException("Foreign cold envelope member during phase transition");
+                        ||!c.requireGenerationPublicationHold().equals(hold)||!reservation.matchesPhaseTransitionMember(c))
+                    throw new IOException("Foreign exact envelope member during phase transition");
                 byte[] key=LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData());
                 byte[] raw=db.get(key,opt);
                 if(raw==null||raw.length==0||raw.length>1024*1024)throw new IOException("Missing or oversized native phase metadata");
@@ -653,7 +653,7 @@ public final class LevelDBStorage {
             var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
             for(var c:group){
                 if(!(c.getProvider() instanceof LevelDBProvider provider)||provider.getStorage()!=this
-                        ||!c.requireGenerationPublicationHold().equals(hold)||!c.isColdHeldRuntimeContentFrozen())
+                        ||!c.requireGenerationPublicationHold().equals(hold)||!reservation.matchesReleaseMember(c))
                     throw new IOException("Foreign held native envelope release member");
                 byte[] key=LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData());
                 byte[] raw=db.get(key,opt);
@@ -676,7 +676,7 @@ public final class LevelDBStorage {
             reservation.verifyReleaseWitnessBeforeSync();writeBatch(batch,true);
         }
         // Never re-arm a potentially already removed serialized hold.
-        for(var c:group)c.completeColdNativeEnvelopeRelease(reservation,hold,fence);
+        for(var c:group)reservation.completeReleasedMember(c,hold,fence);
         try(var snapshot=db.getSnapshot()){
             var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
             for(var c:group){

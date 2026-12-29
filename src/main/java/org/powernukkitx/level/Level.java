@@ -3654,7 +3654,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         for(var c:group)if(c.getProvider()!=getProvider()||getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c
                 ||map.putIfAbsent(c.getIndex(),c)!=null||!c.isColdHeldRuntimeContentFrozen()||!c.requireGenerationPublicationHold().equals(hold))
             throw new IllegalStateException("Invalid cold envelope member");
-        var scope=new ColdNativeEnvelopeReservation(this,hold,Map.copyOf(map),Thread.currentThread());
+        var scope=new ColdNativeEnvelopeReservation(this,hold,Map.copyOf(map),Map.of(),Thread.currentThread());
         List<Chunk> pinned=new ArrayList<>(group.size());
         try{
             for(var c:group){c.pinColdNativeEnvelopeCheckpoint(scope,hold);pinned.add(c);}
@@ -3666,6 +3666,26 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         }
     }
 
+    /** Warm V2 retains existing exact initialized storage-COMPLETE members;
+     * never unload/reinitialize them or allow the legacy V1 group API. */
+    @ApiStatus.Internal
+    public synchronized ColdNativeEnvelopeReservation reserveWarmNativeEnvelope(
+            GenerationPublicationHold hold,Map<Chunk,Object> pins){
+        if(!hold.isNativeEnvelope()||coldGenerationReservation!=null||warmGenerationEffects!=null||coldNativeEnvelopeReservation!=null
+                ||isClosing()||!getServer().isPrimaryThread()||getServer().isLevelThreadMode())
+            throw new IllegalStateException("Warm native envelope requires exclusive primary Level");
+        pins=Map.copyOf(pins);var map=new TreeMap<Long,Chunk>();
+        if(pins.size()!=hold.owners().size())throw new IllegalArgumentException("Incomplete warm native envelope");
+        for(var e:pins.entrySet()){
+            var c=e.getKey();
+            if(c.getProvider()!=getProvider()||!hold.contains(c.getX(),c.getZ())||getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c
+                    ||!c.matchesWarmGenerationCheckpoint(e.getValue(),hold)||!isChunkInUse(c.getIndex())||map.putIfAbsent(c.getIndex(),c)!=null)
+                throw new IllegalStateException("Invalid exact warm native envelope member");
+        }
+        var scope=new ColdNativeEnvelopeReservation(this,hold,Map.copyOf(map),pins,Thread.currentThread());
+        coldNativeEnvelopeReservation=scope;
+        try{scope.requireExact();return scope;}catch(RuntimeException|Error failure){coldNativeEnvelopeReservation=null;throw failure;}
+    }
     /** Internal gate for Chunk's role-only reversible inspection activation.
      * No Level cold runtime ThreadLocal or normal-effect batch is opened. */
     @ApiStatus.Internal
@@ -3684,6 +3704,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private final Level level;
         private final GenerationPublicationHold hold;
         private final Map<Long,Chunk> members;
+        private final Map<Chunk,Object> warmPins;
         private final Thread ownerThread;
         private boolean closed,activationPreparing,inspectionActive,dispatchActive,settlementAttempted,settling;
         private OwnedNormalUpdateBatch batch;
@@ -3694,8 +3715,18 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private NativeEnvelopePublicationFence releaseFence;
         private GenerationEnvelopePhaseReceipt releasePhase;
         private OwnedNormalUpdateBatch.BeforeFirstEffect releaseWitness;
-        private ColdNativeEnvelopeReservation(Level level,GenerationPublicationHold hold,Map<Long,Chunk> members,Thread ownerThread){
-            this.level=level;this.hold=hold;this.members=members;this.ownerThread=ownerThread;
+        private ColdNativeEnvelopeReservation(Level level,GenerationPublicationHold hold,Map<Long,Chunk> members,Map<Chunk,Object> warmPins,Thread ownerThread){
+            this.level=level;this.hold=hold;this.members=members;this.warmPins=warmPins;this.ownerThread=ownerThread;
+        }
+        private boolean warm(){return !warmPins.isEmpty();}
+        private boolean matchesRetained(Chunk c){
+            return warm()?c.matchesWarmGenerationCheckpoint(warmPins.get(c),hold):c.matchesColdNativeEnvelopeCheckpoint(this,hold);
+        }
+        private boolean matchesActiveEffect(Chunk c){
+            return warm()?c.matchesWarmGenerationEffectOwner(warmPins.get(c),hold):c.matchesPrivateColdGenerationRuntime(this,hold);
+        }
+        @ApiStatus.Internal public boolean matchesPhaseTransitionMember(Chunk c){
+            requireExact();return members.get(c.getIndex())==c&&matchesRetained(c);
         }
         private void requireThread(){
             if(Thread.currentThread()!=ownerThread||!level.getServer().isPrimaryThread())throw new IllegalStateException("Foreign cold native envelope thread");
@@ -3719,7 +3750,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                 throw new IllegalStateException("Inactive cold native envelope reservation");
             for(var e:members.entrySet()){
                 var c=e.getValue();
-                if(c.getIndex()!=e.getKey()||level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c||!c.matchesColdNativeEnvelopeCheckpoint(this,hold))
+                if(c.getIndex()!=e.getKey()||level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c||!matchesRetained(c))
                     throw new IllegalStateException("Cold native envelope member changed");
             }
             if(level.hasQueuedNormalUpdatesForNativeEnvelope(hold,members.values()))throw new IllegalStateException("Cold native envelope normal queue changed");
@@ -3736,10 +3767,10 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                 throw new IllegalStateException("Envelope RUNNING metadata changed");
             var done=new ArrayList<Chunk>();activationPreparing=true;
             try{
-                for(var c:members.values())if(isEffectRole(c)){
+                if(!warm())for(var c:members.values())if(isEffectRole(c)){
                     c.activateColdNativeEnvelopeEffectInspection(this,hold);done.add(c);
                 }
-                activationPreparing=false;inspectionActive=true;requireInspection();return done.size();
+                activationPreparing=false;inspectionActive=true;requireInspection();return warm()?hold.effectOwners().size():done.size();
             }catch(RuntimeException|Error failure){
                 activationPreparing=false;inspectionActive=false;
                 for(var c:done)try{c.cancelColdGenerationActivation(this);}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
@@ -3760,9 +3791,9 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                 throw new IllegalStateException("Inactive effect-owner inspection");
             for(var e:members.entrySet()){
                 var c=e.getValue();
-                if(c.getIndex()!=e.getKey()||level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c||c.isAvailable()||c.isInitiated()
+                if(c.getIndex()!=e.getKey()||level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c||c.isAvailable()||c.isInitiated()!=warm()
                         ||!(settledPhase==null?runningPhase:settledPhase).encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY))
-                        ||!(isEffectRole(c)?c.matchesPrivateColdGenerationRuntime(this,hold):c.matchesColdNativeEnvelopeCheckpoint(this,hold)))
+                        ||!(isEffectRole(c)?matchesActiveEffect(c):matchesRetained(c)))
                     throw new IllegalStateException("Envelope role/phase changed during inspection");
             }
         }
@@ -3774,7 +3805,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private boolean ownsDispatchRole(Chunk c){
             return dispatchActive&&inspectionActive&&!closed&&level.coldNativeEnvelopeReservation==this
                     &&Thread.currentThread()==ownerThread&&members.get(c.getIndex())==c&&isEffectRole(c)
-                    &&level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())==c&&c.matchesPrivateColdGenerationRuntime(this,hold);
+                    &&level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())==c&&matchesActiveEffect(c);
         }
         private void requireDispatchRoles(){
             if(!dispatchActive)throw new IllegalStateException("Native envelope dispatch is closed");
@@ -3823,7 +3854,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             if(batch==null||batch.hasFailed())throw new IllegalStateException("Native envelope batch missing or failed");
             if(!batch.hasStarted()||!batch.drained().isDone()||!batch.synchronousCascadesDrained().isDone()||batch.actorCascadesPending()!=0)return false;
             for(var p:level.ownedVerticalGravel.values())if(p.batch()==batch||members.get(p.chunk().getIndex())==p.chunk())return false;
-            for(var c:members.values())if(isEffectRole(c)&&!c.isPrivateColdRuntimeSettled(this,hold))
+            for(var c:members.values())if(isEffectRole(c)&&!(warm()?matchesRetained(c):c.isPrivateColdRuntimeSettled(this,hold)))
                 throw new IllegalStateException("Native envelope effect owner not settled");
             if(level.hasQueuedNormalUpdatesForNativeEnvelope(hold,members.values()))
                 throw new IllegalStateException("Native envelope normal effects remain queued");
@@ -3883,7 +3914,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                 OwnedNormalUpdateBatch.BeforeFirstEffect verifyBefore,
                 OwnedNormalUpdateBatch.BeforeFirstEffect verifyAfter)throws Exception{
             requireExact();Objects.requireNonNull(verifyBefore);Objects.requireNonNull(verifyAfter);
-            if(releaseAttempted||runningPhase!=null||expected==null||!expected.matches(hold)
+            if(warm()||releaseAttempted||runningPhase!=null||expected==null||!expected.matches(hold)
                     ||expected.phase()!=GenerationEnvelopePhaseReceipt.Phase.SETTLED
                     ||!(level.getProvider() instanceof LevelDBProvider provider))
                 throw new IllegalStateException("Exact cold ACKed SETTLED release required");
@@ -3899,8 +3930,30 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             verifyAfter.run();requireReleasedPhysical();
             finishColdEnvelopePublication();
         }
+        /** Same live initialized warm owners are not cold initialized again.
+         * Original Core storage-COMPLETE callbacks still own final publication. */
+        public void releaseVerifiedAckedWarmSettlement(GenerationEnvelopePhaseReceipt phase,
+                OwnedNormalUpdateBatch.BeforeFirstEffect verifyBefore,
+                OwnedNormalUpdateBatch.BeforeFirstEffect verifyAfter)throws Exception{
+            requireSettledHold(phase);Objects.requireNonNull(verifyBefore);Objects.requireNonNull(verifyAfter);
+            if(!warm()||releaseAttempted||!(level.getProvider() instanceof LevelDBProvider provider))
+                throw new IllegalStateException("Exact same-live ACKed warm SETTLED required");
+            releaseAttempted=true;releasePhase=phase;releaseWitness=verifyBefore;
+            releaseWitness.run();
+            releaseFence=new NativeEnvelopePublicationFence();releasePreparing=true;
+            for(var c:members.values())c.armWarmNativeEnvelopeGroupFence(this,warmPins.get(c),hold,releaseFence);
+            requireReleaseAdmission();
+            provider.getStorage().releasePrivateNativeEnvelopeHoldDurable(this);
+            durableReleased=true;requireReleasedPhysical();
+            verifyAfter.run();requireReleasedPhysical();
+            synchronized(level){
+                releaseFence.open=true;
+                for(var c:members.values()){c.clearWarmNativeEnvelopeGroupFence(warmPins.get(c),releaseFence);c.unpinWarmGenerationCheckpoint(warmPins.get(c));}
+                closed=true;level.coldNativeEnvelopeReservation=null;
+            }
+        }
         @ApiStatus.Internal public void requireReleaseAdmission(){
-            requireExact();
+            if(warm())requireSettledHold(releasePhase);else requireExact();
             if(!releasePreparing||durableReleased||releaseFence==null||releaseFence.isOpen()||releasePhase==null)
                 throw new IllegalStateException("Inactive native envelope release admission");
             for(var c:members.values())if(!c.isNativeEnvelopeGroupFenced()||!releasePhase.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY)))
@@ -3910,6 +3963,13 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         @ApiStatus.Internal public GenerationPublicationHold releaseStorageHold(){requireReleaseAdmission();return hold;}
         @ApiStatus.Internal public GenerationEnvelopePhaseReceipt releaseStoragePhase(){requireReleaseAdmission();return releasePhase;}
         @ApiStatus.Internal public NativeEnvelopePublicationFence releaseStorageFence(){requireReleaseAdmission();return releaseFence;}
+        @ApiStatus.Internal public boolean matchesReleaseMember(Chunk c){
+            requireReleaseAdmission();return members.get(c.getIndex())==c&&matchesRetained(c);
+        }
+        @ApiStatus.Internal public void completeReleasedMember(Chunk c,GenerationPublicationHold expected,NativeEnvelopePublicationFence fence){
+            if(warm())c.completeWarmNativeEnvelopeRelease(this,warmPins.get(c),expected,fence);
+            else c.completeColdNativeEnvelopeRelease(this,expected,fence);
+        }
         @ApiStatus.Internal public void verifyReleaseWitnessBeforeSync()throws Exception{
             requireReleaseAdmission();releaseWitness.run();requireReleaseAdmission();
         }
@@ -3920,8 +3980,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                 throw new IllegalStateException("Inactive group-fenced native release proof");
             for(var e:members.entrySet()){
                 var c=e.getValue();
-                if(c.getIndex()!=e.getKey()||level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c||c.isInitiated()||c.isAvailable()
-                    ||!c.ownsColdNativeEnvelopePin(this)||!c.isNativeEnvelopeGroupFenced()||c.hasPersistentGenerationPublicationHold()
+                if(c.getIndex()!=e.getKey()||level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c||c.isInitiated()!=warm()||c.isAvailable()
+                    ||!(warm()?c.matchesWarmGenerationCheckpoint(warmPins.get(c),null):c.ownsColdNativeEnvelopePin(this))||!c.isNativeEnvelopeGroupFenced()||c.hasPersistentGenerationPublicationHold()
                     ||c.getExtraData().contains(GenerationPublicationHold.EXTRA_DATA_KEY)||!releasePhase.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY))
                     ||!c.isGenerationPublicationPending())
                     throw new IllegalStateException("Released physical native envelope identity changed");
@@ -3960,7 +4020,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         }
         public void finishEffectOwnerInspection(){
             requireInspection();
-            for(var c:members.values())if(isEffectRole(c))c.cancelColdGenerationActivation(this);
+            if(!warm())for(var c:members.values())if(isEffectRole(c))c.cancelColdGenerationActivation(this);
             inspectionActive=false;requireExact();
         }
         @Override public void close(){
@@ -3970,6 +4030,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                 if(level.coldNativeEnvelopeReservation!=this)throw new IllegalStateException("Foreign cold native envelope reservation");
                 // Pin identity is independently checked by each member; do not
                 // require the observations to remain valid to release a failed probe.
+                if(warm())throw new IllegalStateException("Durable warm native envelope requires explicit verified resolution");
                 for(var c:members.values())if(!c.ownsColdNativeEnvelopePin(this))throw new IllegalStateException("Cold native envelope pin identity changed");
                 for(var c:members.values())c.unpinColdNativeEnvelopeCheckpoint(this);
                 closed=true;level.coldNativeEnvelopeReservation=null;

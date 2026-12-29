@@ -17,7 +17,8 @@ import org.powernukkitx.terra.crosschunk.physics.InitialPhysicsNativeFrontierRec
 public final class VerifyNativeEnvelopeReleasedStorage {
     private static void must(boolean v,String s)throws IOException{if(!v)throw new IOException(s);}
     public static void main(String[] args)throws Exception{
-        if(args.length!=4)throw new IllegalArgumentException("held SETTLED db, released db, new copy directory, receipt TSV");
+        if(args.length!=4&&(args.length!=5||!args[4].equals("--already-released")))throw new IllegalArgumentException("held SETTLED db, released db, new copy directory, receipt TSV [--already-released]");
+        boolean alreadyReleased=args.length==5;
         var out=Path.of(args[2]);Files.createDirectory(out);var aPath=out.resolve("held");var bPath=out.resolve("released");
         VerifyNativeEnvelopePhaseStorage.copy(Path.of(args[0]),aPath);VerifyNativeEnvelopePhaseStorage.copy(Path.of(args[1]),bPath);
         var receipt=InitialPhysicsNativeFrontierReceipt.decode(Files.readAllLines(Path.of(args[3])).getFirst());
@@ -36,7 +37,7 @@ public final class VerifyNativeEnvelopeReleasedStorage {
                 if(phaseValue==null)phaseValue=phase;
                 must(phase.equals(phaseValue)&&settled.matches(hold)&&settled.phase()==GenerationEnvelopePhaseReceipt.Phase.SETTLED
                     &&now.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(phase)
-                    &&old.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode())
+                    &&(alreadyReleased?!old.containsKey(GenerationPublicationHold.EXTRA_DATA_KEY):old.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode()))
                     &&!now.containsKey(GenerationPublicationHold.EXTRA_DATA_KEY)
                     &&old.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())
                     &&now.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode()),"wrong raw release metadata "+p);
@@ -53,6 +54,6 @@ public final class VerifyNativeEnvelopeReleasedStorage {
             }
         }
         must(checked==588,"wrong full known-key count");
-        System.out.printf("RAW_NATIVE_ENVELOPE_RELEASE_PASS held12 released12 unchangedKnownKeys=%d present=%d onlyHoldRemoved effects=%s%n",checked,present,GenerationEnvelopePhaseReceipt.decode(phaseValue).effectsSha256());
+        System.out.printf("RAW_NATIVE_ENVELOPE_RELEASE_PASS %s released12 unchangedKnownKeys=%d present=%d %s effects=%s%n",alreadyReleased?"released12":"held12",checked,present,alreadyReleased?"metadataUnchanged":"onlyHoldRemoved",GenerationEnvelopePhaseReceipt.decode(phaseValue).effectsSha256());
     }
 }

@@ -34,6 +34,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static final boolean BOUNDARY_MODE=Boolean.getBoolean("pnxterra.privategroup.boundaryHookTest");
     static final boolean MUTATE_BOUNDARY=Boolean.getBoolean("pnxterra.privategroup.boundaryMutationTest");
     static final boolean ENVELOPE_ONLY=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeOnlyTest");
+    static final boolean ENVELOPE_WARM=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWarmTest");
     static final boolean ENVELOPE_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeMutationTest");
     static final boolean ENVELOPE_RUNNING=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeRunningTest");
     static final boolean ENVELOPE_DISPATCH=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeDispatchTest");
@@ -144,7 +145,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             var gen=(HookGenerator)level.getGenerator();
             gen.runtime=PnxGenerationJournalRuntime.open(Path.of("fixture-wal"),level,0);
             boolean cold=System.getProperty("pnxterra.privategroup.mode","").equals("actual-hook-cold");
-            if(cold){if(ENVELOPE_ONLY)coldEnvelope(level,gen);else if(RECEIPT_ONLY)coldReceipt(level,gen);else cold(level,gen);return;}
+            if(cold){if(ENVELOPE_WARM)coldWarmEnvelopePublished(level,gen);else if(ENVELOPE_ONLY)coldEnvelope(level,gen);else if(RECEIPT_ONLY)coldReceipt(level,gen);else cold(level,gen);return;}
             var j=gen.runtime.journal();var world=gen.runtime.worldKey();
             for(var p:ALL){
                 if(BOUNDARY.contains(p)){j.appendAnchorStarted(world,p);j.appendAnchorCompleted(world,p);continue;}
@@ -157,7 +158,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             }
             FixtureWarmGroupPublication.install(level,gen.runtime,REQUESTED,OWNERS,BOUNDARY,exact->{
                 var expected=new TreeMap<ChunkPos,String>();
-                for(var e:exact.entrySet())expected.put(e.getKey(),hash(e.getValue(),!RECEIPT_ONLY||ENVELOPE_DISPATCH,false));
+                for(var e:exact.entrySet())expected.put(e.getKey(),hash(e.getValue(),!RECEIPT_ONLY||ENVELOPE_DISPATCH||ENVELOPE_WARM,false));
                 yes(gen.boundaryBaseline.keySet().equals(BOUNDARY),"native frontier actual storage callbacks missing");var allExpected=new TreeMap<>(expected);allExpected.putAll(gen.boundaryBaseline);
                 StringBuilder rows=new StringBuilder();for(var e:allExpected.entrySet())rows.append(e.getKey().x()).append('\t').append(e.getKey().z()).append('\t').append(e.getValue()).append('\n');
                 Files.writeString(Path.of("independent-final.tsv"),rows,StandardOpenOption.CREATE_NEW);
@@ -166,7 +167,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                     j.appendPlacement(new PlacementRecord(new PlacementKey(world,20261228,q,"private_group_fixture","boundary_mutation",x,80,z,0,2),
                             List.of(new BlockWrite(x,80,z,0,PnxBlockStateCodec.encode(org.powernukkitx.block.BlockAir.STATE))),List.of(),List.of()));
                 }
-                return expected;
+                return ENVELOPE_WARM?allExpected:expected;
             });
             // Only request the central COMPLETE. Actual storage callback must
             // drive the other three without waiting on this public future.
@@ -185,12 +186,19 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                     getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);return;
                 }
                 getServer().getScheduler().scheduleTask(this,()->{
-                    try{yes(!MUTATE_BOUNDARY,"changed boundary accepted");verifyPublished(level,gen,false);}
+                    try{yes(!MUTATE_BOUNDARY,"changed boundary accepted");if(ENVELOPE_WARM)verifyEnvelopeReleasedPublic(level,gen,readIndependentFinal(),false);else verifyPublished(level,gen,false);}
                     catch(Throwable bad){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",bad);}
                 });
             });
         }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
     },20);}
+    void coldWarmEnvelopePublished(Level level,HookGenerator gen){
+        var futures=ALL.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
+        CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{
+            try{yes(error==null,"warm released cold COMPLETE refused");verifyEnvelopeReleasedPublic(level,gen,readIndependentFinal(),true);}
+            catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
+        }));
+    }
     void coldEnvelope(Level level,HookGenerator gen){
         var futures=ALL.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
         CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{
