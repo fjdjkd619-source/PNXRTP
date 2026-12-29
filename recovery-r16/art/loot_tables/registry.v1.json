@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 65,
-  "expectedChestCount": 269,
-  "expectedEntryCount": 815,
+  "expectedFileCount": 67,
+  "expectedChestCount": 278,
+  "expectedEntryCount": 842,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -526,6 +526,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_velvetstar_marionette_theatre.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/aurewind_skyport.v1.authoring.json",
+      "structureId": "fantasy_aurewind_skyport",
+      "name": "Aurewind Skyport",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_aurewind_skyport.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/marigold_archive_stepwell.v1.authoring.json",
+      "structureId": "fantasy_marigold_archive_stepwell",
+      "name": "Marigold Archive Stepwell",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_marigold_archive_stepwell.py"
     }
   ]
 }
