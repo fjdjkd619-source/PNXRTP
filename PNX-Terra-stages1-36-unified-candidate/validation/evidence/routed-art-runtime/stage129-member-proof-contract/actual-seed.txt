@@ -1,0 +1,6 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/workspace/scratch/b80cb01a06ab/stage128-core.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+ACTUAL_DURABLE_MEMBER_PROOF_SEED_PASS members=12 frontier=8 initialManifest=255e88550bbb01a5321fe0e809eb2a44cd1690f943c0744262500733e553b56e noStorageAuthority

@@ -1,0 +1,2 @@
+> ACTUAL_MIXED_ACTOR_DELETION_QUEUED key=4611686022722355215 thread=main origin=org.powernukkitx.entity.Entity.remove <- org.powernukkitx.entity.EntityLiving.onDeathComplete <- org.powernukkitx.entity.EntityLiving.tickDeath <- org.powernukkitx.entity.EntityLiving.onUpdate <- org.powernukkitx.entity.EntityPhysical.onUpdate <- org.powernukkitx.entity.passive.EntityVillagerV2.onUpdate
+> ACTUAL_REAL_TERRA_ENVELOPE_BLOCKED java.io.IOException: Pending actor deletions are not owner-certified for a private generation group

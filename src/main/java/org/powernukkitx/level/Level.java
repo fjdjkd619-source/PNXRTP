@@ -4086,6 +4086,13 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             if(!actualMixedSealAuthorized||actualMixedProtectedColumns==null)throw new IllegalStateException("Missing actual mixed metadata witness");
             return actualMixedProtectedColumns.getOrDefault(c.getIndex(),Set.of());
         }
+        /** Narrow marked actual fixture permission to prove queued deletions
+         * are already native storage no-ops; never authorizes real deletion. */
+        @ApiStatus.Internal public boolean allowsActualAbsentActorDeletionProof(){
+            requireSettlementAdmission();
+            return captureActualMixed&&actualMixedSealAuthorized&&actualMixedProtectedColumns!=null
+                    &&Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedSeal");
+        }
         @ApiStatus.Internal public void verifySettlementWitnessBeforeSync()throws Exception{
             requireSettlementAdmission();settlementWitness.run();requireSettlementAdmission();
         }

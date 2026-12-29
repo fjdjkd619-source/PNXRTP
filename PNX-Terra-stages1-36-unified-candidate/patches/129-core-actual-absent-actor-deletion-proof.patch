@@ -1,0 +1,161 @@
+diff --git a/src/main/java/org/powernukkitx/level/Level.java b/src/main/java/org/powernukkitx/level/Level.java
+index 10657fab..cedde7d7 100644
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -4086,6 +4086,13 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+             if(!actualMixedSealAuthorized||actualMixedProtectedColumns==null)throw new IllegalStateException("Missing actual mixed metadata witness");
+             return actualMixedProtectedColumns.getOrDefault(c.getIndex(),Set.of());
+         }
++        /** Narrow marked actual fixture permission to prove queued deletions
++         * are already native storage no-ops; never authorizes real deletion. */
++        @ApiStatus.Internal public boolean allowsActualAbsentActorDeletionProof(){
++            requireSettlementAdmission();
++            return captureActualMixed&&actualMixedSealAuthorized&&actualMixedProtectedColumns!=null
++                    &&Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedSeal");
++        }
+         @ApiStatus.Internal public void verifySettlementWitnessBeforeSync()throws Exception{
+             requireSettlementAdmission();settlementWitness.run();requireSettlementAdmission();
+         }
+diff --git a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
+index c2cc9cd2..19c35b0b 100644
+--- a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
++++ b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
+@@ -400,9 +400,6 @@ public final class LevelDBStorage {
+                 }
+             }
+         }
+-        if (!pendingActorDeletions.isEmpty()) {
+-            throw new IOException("Pending actor deletions are not owner-certified for a private generation group");
+-        }
+         // If any participant has an on-disk hold, every exact member must agree
+         // on the same canonical membership. Subset commits cannot advance or
+         // release a hold-bound group even if every subset member is private.
+@@ -428,6 +425,21 @@ public final class LevelDBStorage {
+                 throw new IOException("Native envelope warm initial phase not exact PENDING");
+         }
+ 
++        // The global queue is unrelated to the private group. The marked
++        // actual envelope may prove queued keys are native storage no-ops,
++        // never delete any real actor or reference as part of this batch.
++        final Set<Long> certifiedAbsentDeletions;
++        if(pendingActorDeletions.isEmpty())certifiedAbsentDeletions=Set.of();
++        else{
++            if(envelope==null||release!=null||!Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedSeal")
++                    ||!level.getPlayers().isEmpty()||!level.getServer().getOnlinePlayers().isEmpty())
++                throw new IOException("Pending actor deletions are not owner-certified for a private generation group");
++            certifiedAbsentDeletions=Set.copyOf(pendingActorDeletions);
++            if(!java.util.Collections.disjoint(actorKeys,certifiedAbsentDeletions))
++                throw new IOException("Pending actor deletion overlaps proposed native envelope actors");
++            certifyAbsentPendingActorDeletions(level,certifiedAbsentDeletions);
++        }
++
+         List<GroupSaveState> snapshots = new ArrayList<>(group.size());
+         List<Chunk> stagedRelease = new ArrayList<>(group.size());
+         try (WriteBatch batch = createBatch()) {
+@@ -456,7 +468,8 @@ public final class LevelDBStorage {
+             // Verify exact retained ownership again before exposing a DB write.
+             for (IChunk chunk : group) validatePrivateGenerationParticipant(chunk, provider, level);
+             verifyEnvelopePins(group,envelope,warmPins);
+-            if (!pendingActorDeletions.isEmpty()) throw new IOException("Actor deletions changed during group serialization");
++            if(!pendingActorDeletions.equals(certifiedAbsentDeletions))throw new IOException("Actor deletions changed during group serialization");
++            if(!certifiedAbsentDeletions.isEmpty())certifyAbsentPendingActorDeletions(level,certifiedAbsentDeletions);
+             writeLevelChunkMetaDataDictionary(batch);
+             writeBatch(batch, true);
+         } catch (IOException | RuntimeException | Error failure) {
+@@ -468,6 +481,7 @@ public final class LevelDBStorage {
+             throw failure;
+         }
+ 
++        confirmActorDeletions(certifiedAbsentDeletions);
+         // All released markers and terrain committed atomically. Keep the
+         // transient publication fence until the independent caller confirms.
+         for(Chunk chunk:stagedRelease)chunk.completeGenerationPublicationHoldRelease(release);
+@@ -604,7 +618,14 @@ public final class LevelDBStorage {
+             validatePrivateGenerationParticipant(c,provider,level);
+             if(!c.getEntities().isEmpty()||!c.getBlockEntities().isEmpty())throw new IOException("Native envelope dry settlement has actor data");
+         }
+-        if(!pendingActorDeletions.isEmpty())throw new IOException("Uncertified actor deletion before native envelope settlement");
++        final Set<Long> certifiedAbsentDeletions;
++        if(pendingActorDeletions.isEmpty())certifiedAbsentDeletions=Set.of();
++        else{
++            if(!reservation.allowsActualAbsentActorDeletionProof())
++                throw new IOException("Uncertified actor deletion before native envelope settlement");
++            certifiedAbsentDeletions=Set.copyOf(pendingActorDeletions);
++            certifyAbsentPendingActorDeletions(level,certifiedAbsentDeletions);
++        }
+         var snapshots=new ArrayList<GroupSaveState>();
+         try(var batch=createBatch()){
+             for(var c:owners){
+@@ -625,7 +646,9 @@ public final class LevelDBStorage {
+                 batch.put(LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData()),LevelDBChunkSerializer.INSTANCE.writeBigEndian(metadata.get(c)));
+             }
+             reservation.verifySettlementWitnessBeforeSync();
+-            if(!pendingActorDeletions.isEmpty())throw new IOException("Actor deletions changed during native envelope settlement");
++            if(!pendingActorDeletions.equals(certifiedAbsentDeletions))
++                throw new IOException("Actor deletions changed during native envelope settlement");
++            if(!certifiedAbsentDeletions.isEmpty())certifyAbsentPendingActorDeletions(level,certifiedAbsentDeletions);
+             writeLevelChunkMetaDataDictionary(batch);
+             writeBatch(batch,true);
+         }catch(Exception|Error failure){
+@@ -633,6 +656,9 @@ public final class LevelDBStorage {
+             for(var c:owners)c.setChanged(true);
+             throw failure;
+         }
++        // The exact absent keys required no writes. Confirm only after the
++        // successful synchronous batch, never on a failed or uncertain commit.
++        confirmActorDeletions(certifiedAbsentDeletions);
+         // Never restore RUNNING after a potentially committed SETTLED.
+         for(var c:group)c.getExtraData().putString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY,settled.encode());
+         for(var state:snapshots){
+@@ -719,7 +745,50 @@ public final class LevelDBStorage {
+      */
+     public synchronized void queueActorDeletion(long actorUniqueId) {
+         if (actorUniqueId == 0) return;
+-        pendingActorDeletions.add(LevelDBActorStorage.getActorStorageKey(actorUniqueId));
++        long storageKey=LevelDBActorStorage.getActorStorageKey(actorUniqueId);
++        boolean added=pendingActorDeletions.add(storageKey);
++        if(added&&Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedSeal")){
++            String origin=StackWalker.getInstance().walk(frames->frames.skip(1).limit(6)
++                    .map(frame->frame.getClassName()+"."+frame.getMethodName()).collect(java.util.stream.Collectors.joining(" <- ")));
++            System.out.printf("ACTUAL_MIXED_ACTOR_DELETION_QUEUED key=%d thread=%s origin=%s%n",storageKey,Thread.currentThread().getName(),origin);
++        }
++    }
++
++    /** Exact proof that ordinary deletion would change no actorprefix or
++     * digp key. All callers hold this storage monitor, and no new deletions
++     * may be admitted between revalidation and the durable batch. */
++    private void certifyAbsentPendingActorDeletions(Level level,Set<Long> expected)throws IOException{
++        if(expected.isEmpty()||expected.size()>4096||!pendingActorDeletions.equals(expected)
++                ||!level.getServer().isPrimaryThread())
++            throw new IOException("Unbounded or changed absent-actor deletion proof");
++        for(var loaded:level.getServer().getLevels().values()){
++            if(!(loaded.getProvider() instanceof LevelDBProvider provider)||provider.getStorage()!=this)continue;
++            for(long key:expected)
++                if(loaded.getEntityByUniqueId(LevelDBActorStorage.getActorUniqueId(key))!=null)
++                    throw new IOException("Pending actor deletion still has a live entity: "+key);
++        }
++        int digestRows=0;long references=0;
++        try(var snapshot=db.getSnapshot()){
++            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
++            for(long key:expected)
++                if(db.get(LevelDBActorStorage.getActorKey(key),opt)!=null)
++                    throw new IOException("Pending actor deletion has a persistent actor record: "+key);
++            byte[] prefix=LevelDBActorStorage.getDigestPrefix();
++            try(DBIterator iterator=db.iterator(opt)){
++                for(iterator.seek(prefix);iterator.hasNext();iterator.next()){
++                    var entry=iterator.peekNext();
++                    if(!startsWith(entry.getKey(),prefix))break;
++                    byte[] value=entry.getValue();
++                    if(++digestRows>65536||value.length%Long.BYTES!=0
++                            ||(references+=value.length/Long.BYTES)>1000000)
++                        throw new IOException("Unbounded or malformed native actor digest proof");
++                    for(long key:LevelDBActorStorage.readDigest(value))
++                        if(expected.contains(key))throw new IOException("Pending actor deletion has a persistent digest reference: "+key);
++                }
++            }
++        }
++        if(!pendingActorDeletions.equals(expected))throw new IOException("Pending deletions changed during absence proof");
++        System.out.printf("ACTUAL_MIXED_ABSENT_ACTOR_DELETION_PROOF keys=%d digestRows=%d references=%d%n",expected.size(),digestRows,references);
+     }
+ 
+     synchronized Set<Long> writePendingActorDeletions(WriteBatch writeBatch) throws IOException {

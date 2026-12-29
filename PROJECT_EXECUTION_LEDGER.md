@@ -1099,3 +1099,6 @@ Full exact clean CI engine and 1721 path pack, native65 aliases,456 roots,32 gua
 
 ### Stage128 — actual real seasonal metadata proof
 Actual full radius mixed retry283.28s, exact two effect owners'17 seasonal column changes and all other keys identical. Refused before native SETTLED due pending actor deletion; stopped independent RUNNING raw588/191, exact frozen actor, queues0, WAL352570 valid frames 1440 completed sources ACK0. Next certify only provable no-op deletions; normal recovery remains open.
+
+### Stage129 — actual native queue provenance and absence proof
+Real full reach first run1440 source anchors,387.31s refused before PENDING due unrelated ordinary villager death queued for persistence removal. Exact raw absent actorprefix and zero digest references independently proven; negative actor and digest-reference controls refused. Explicit marked PENDING+SETTLED no-op certification successor compiled, actual repeat pending. Separate durable 12-member receipt 45 contract checks, no storage authority.
