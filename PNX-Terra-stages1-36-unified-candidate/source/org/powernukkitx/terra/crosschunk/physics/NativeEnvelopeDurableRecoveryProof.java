@@ -42,11 +42,23 @@ public record NativeEnvelopeDurableRecoveryProof(
         return verifyColdPhysical(level,physical,false);
     }
     public Map<ChunkPos,InitialPhysicsNativeFrontierReceipt.NativeIdentity> verifyColdPhysical(Level level,Map<ChunkPos,Chunk> physical,boolean pinned)throws IOException{
+        return verifyPhysical(level,physical,pinned,null);
+    }
+    /** Observe exact stopped-release state while the common native gate is
+     * still closed. The separate scope verifies durable release and pin. */
+    public Map<ChunkPos,InitialPhysicsNativeFrontierReceipt.NativeIdentity> verifyFencedReleasedPhysical(Level level,Map<ChunkPos,Chunk> physical,Level.ColdNativeEnvelopeReservation scope)throws IOException{
+        must(Boolean.getBoolean("pnxterra.testOnly.actualTerraColdDurableRelease")&&scope!=null,"Marked actual durable release required");
+        scope.requireReleasedPhysical();
+        var result=verifyPhysical(level,physical,true,scope);
+        scope.requireReleasedPhysical();return result;
+    }
+    private Map<ChunkPos,InitialPhysicsNativeFrontierReceipt.NativeIdentity> verifyPhysical(Level level,Map<ChunkPos,Chunk> physical,boolean pinned,Level.ColdNativeEnvelopeReservation releasedScope)throws IOException{
+        boolean released=releasedScope!=null;
         must(level.getServer().isPrimaryThread()&&level.getDimension()==Level.DIMENSION_OVERWORLD
                 &&level.getProvider() instanceof LevelDBProvider&&physical.keySet().equals(members.keySet()),"Wrong native durable recovery physical scope");
         var storage=((LevelDBProvider)level.getProvider()).getStorage();var db=storage.getDb();
         var seed=new TreeSet<>(members.keySet()).first();
-        must(equals(read(db,seed)),"Durable native recovery metadata changed before physical proof");
+        must(equals(readMetadata(db,seed,!released)),"Durable native recovery metadata changed before physical proof");
         try(var snapshot=db.getSnapshot()){
             var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
             ColdPendingNativePreflight.verifyRawLimbo(db,opt,physical.keySet());
@@ -54,14 +66,16 @@ public record NativeEnvelopeDurableRecoveryProof(
                 var p=e.getKey();var c=e.getValue();var m=members.get(p);var expected=m.settled();
                 must(level.getPhysicalChunkIfLoaded(p.x(),p.z())==c&&level.getChunkIfLoaded(p.x(),p.z())==null
                         &&c.isStorageResolved()&&c.isGenerationComplete()&&!c.isInitiated()&&!c.isAvailable()&&!c.isDiscarded()
-                        &&c.hasPersistentGenerationPublicationHold()&&c.requireGenerationPublicationHold().equals(hold)&&c.hasGenerationCheckpointPin()==pinned
-                        &&(expected.frozenActor()!=null||c.isColdHeldRuntimeContentFrozen())&&c.getBlockEntities().isEmpty()&&c.getEntities().isEmpty()
+                        &&c.hasGenerationCheckpointPin()==pinned
+                        &&(released?!c.hasPersistentGenerationPublicationHold()&&c.isNativeEnvelopeGroupFenced()&&c.isGenerationPublicationPending()
+                                :c.hasPersistentGenerationPublicationHold()&&c.requireGenerationPublicationHold().equals(hold)&&(expected.frozenActor()!=null||c.isColdHeldRuntimeContentFrozen()))
+                        &&c.getBlockEntities().isEmpty()&&c.getEntities().isEmpty()
                         &&!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"Native durable recovery participant changed "+p);
                 var raw=extra(db,opt,p);
                 must(raw.toNetwork().equals(c.getExtraData().toNetwork())
                         &&raw.getString(NativeEnvelopeDurableMemberProof.EXTRA_DATA_KEY).equals(m.encode())
                         &&raw.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(phase.encode())
-                        &&raw.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode())
+                        &&(released?!raw.contains(GenerationPublicationHold.EXTRA_DATA_KEY):raw.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode()))
                         &&raw.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())
                         &&expected.metadata().equals(NativeEnvelopeDurableMemberProof.metadataIdentity(raw)),"Native durable recovery raw/live metadata differs "+p);
                 var version=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.VERSION.getKey(p.x(),p.z()),1,"chunk version");
@@ -73,12 +87,14 @@ public record NativeEnvelopeDurableRecoveryProof(
                 for(var unsupported:List.of(LevelDBKeyUtil.ENTITIES,LevelDBKeyUtil.LEGACY_TERRAIN))
                     must(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"Unsupported durable recovery actor/terrain "+p);
                 var tile=db.get(LevelDBKeyUtil.BLOCK_ENTITIES.getKey(p.x(),p.z()),opt);
+                CompoundTag typed=null;
                 if(expected.frozenActor()==null)must(tile==null,"Unexpected durable recovery tile "+p);
                 else{
                     must(!receipt.owners().owners().contains(p)&&tile!=null&&expected.frozenActor().equals(sha(tile)),"Native durable recovery unsupported frozen tile "+p);
-                    var typed=PnxBlockEntityNbtCodec.decode(tile);
-                    must(typed.getString("id").equals("Beehive")&&c.getColdHeldExteriorBeehiveNbtForFixture().equals(typed),"Native durable recovery pending exterior Beehive differs "+p);
+                    typed=PnxBlockEntityNbtCodec.decode(tile);
+                    must(typed.getString("id").equals("Beehive")&&(released||c.getColdHeldExteriorBeehiveNbtForFixture().equals(typed)),"Native durable recovery pending exterior Beehive differs "+p);
                 }
+                if(released)must(c.matchesReleasedColdNativeContentForFixture(releasedScope,typed),"Native released pending runtime content differs "+p);
                 must(ColdPendingNativePreflight.terrainDigest(p,c,db,opt,true).equals(expected.terrain())
                         &&ColdPendingNativePreflight.terrainDigest(p,c,db,opt,false).equals(expected.terrain()),"Native durable recovery raw/live final terrain differs "+p);
                 // The exact V2 envelope is already bounded by the hold.
@@ -87,8 +103,43 @@ public record NativeEnvelopeDurableRecoveryProof(
                 NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,expected.ticks());
             }
         }
-        must(equals(read(db,seed)),"Durable native recovery metadata changed after physical proof");
+        must(equals(readMetadata(db,seed,!released)),"Durable native recovery metadata changed after physical proof");
         return NativeEnvelopeDurableMemberProof.verifyInitialShape(receipt,members).frontier();
+    }
+    /** Verify ordinary native initialization and typed actor activation
+     * before the common publication gate opens. */
+    public void verifyInitializedClosed(Level level,Map<ChunkPos,Chunk> physical)throws IOException{
+        verifyInitializedPhysical(level,physical,false);
+    }
+    /** Immediate post-gate observation before actual world ticks. */
+    public void verifyImmediatelyPublished(Level level,Map<ChunkPos,Chunk> physical)throws IOException{
+        verifyInitializedPhysical(level,physical,true);
+    }
+    private void verifyInitializedPhysical(Level level,Map<ChunkPos,Chunk> physical,boolean published)throws IOException{
+        must(Boolean.getBoolean("pnxterra.testOnly.actualTerraColdDurableRelease")&&level.getServer().isPrimaryThread()
+                &&physical.keySet().equals(members.keySet()),"Marked immediate native publication proof required");
+        var db=((LevelDBProvider)level.getProvider()).getStorage().getDb();
+        must(equals(readMetadata(db,new TreeSet<>(members.keySet()).first(),false)),"Published durable metadata differs");
+        try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            for(var e:physical.entrySet()){
+                var p=e.getKey();var c=e.getValue();var expected=members.get(p).settled();
+                must(level.getPhysicalChunkIfLoaded(p.x(),p.z())==c&&c.isInitiated()&&!c.hasPersistentGenerationPublicationHold()
+                        &&(published?level.getChunkIfLoaded(p.x(),p.z())==c&&c.isAvailable()&&!c.hasGenerationCheckpointPin()&&!c.isNativeEnvelopeGroupFenced()&&!c.isGenerationPublicationPending()
+                                :!c.isAvailable()&&c.hasGenerationCheckpointPin()&&c.isNativeEnvelopeGroupFenced()&&c.isGenerationPublicationPending())
+                        &&c.getEntities().isEmpty(),"Immediate native initialized participant differs "+p);
+                must(ColdPendingNativePreflight.terrainDigest(p,c,db,opt,true).equals(expected.terrain())
+                        &&ColdPendingNativePreflight.terrainDigest(p,c,db,opt,false).equals(expected.terrain()),"Immediate native published terrain differs "+p);
+                NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,expected.ticks());
+                var tileBytes=db.get(LevelDBKeyUtil.BLOCK_ENTITIES.getKey(p.x(),p.z()),opt);
+                if(expected.frozenActor()==null)must(tileBytes==null&&c.getBlockEntities().isEmpty(),"Unexpected immediate public actor "+p);
+                else{
+                    must(tileBytes!=null&&sha(tileBytes).equals(expected.frozenActor())&&c.getBlockEntities().size()==1,"Immediate public frozen actor differs "+p);
+                    var nativeTile=c.getBlockEntities().values().iterator().next();
+                    must(nativeTile instanceof org.powernukkitx.blockentity.BlockEntityBeehive&&nativeTile.getStorageNBT().equals(PnxBlockEntityNbtCodec.decode(tileBytes)),"Immediate published native Beehive differs "+p);
+                }
+            }
+        }
     }
     /** Return only exact verified retained native pending exterior tile for
      * the bounded marked retention capability. The full physical proof is
@@ -114,6 +165,9 @@ public record NativeEnvelopeDurableRecoveryProof(
     /** Current protocol owns exact overworld-format metadata keys only;
      * callers must separately require the actual overworld provider. */
     public static NativeEnvelopeDurableRecoveryProof read(DB db,ChunkPos seed)throws IOException{
+        return readMetadata(db,seed,true);
+    }
+    private static NativeEnvelopeDurableRecoveryProof readMetadata(DB db,ChunkPos seed,boolean held)throws IOException{
         Objects.requireNonNull(db);Objects.requireNonNull(seed);
         try(var snapshot=db.getSnapshot()){
             var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
@@ -125,7 +179,7 @@ public record NativeEnvelopeDurableRecoveryProof(
             var members=new TreeMap<ChunkPos,NativeEnvelopeDurableMemberProof>();
             for(var owner:hold.owners()){
                 var p=new ChunkPos(owner.x(),owner.z());var raw=extra(db,opt,p);
-                must(raw.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode())
+                must((held?raw.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode()):!raw.contains(GenerationPublicationHold.EXTRA_DATA_KEY))
                         &&raw.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())
                         &&raw.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(phase.encode()),"Native durable recovery group metadata differs "+p);
                 var proof=NativeEnvelopeDurableMemberProof.decode(raw.getString(NativeEnvelopeDurableMemberProof.EXTRA_DATA_KEY));

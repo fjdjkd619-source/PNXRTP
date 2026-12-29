@@ -1,0 +1,12 @@
+Caused by: java.io.IOException: Bound or malformed generation policy receipt; legacy journal open refused: /workspace/scratch/b80cb01a06ab/stage132-normal-released-restart-v3/world-fixture/plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.generation-policy
+java.util.concurrent.CompletionException: java.lang.IllegalStateException: Cannot open durable Terra cross-chunk journal at plugins/PNX-Terra/journal
+Caused by: java.lang.IllegalStateException: Cannot open durable Terra cross-chunk journal at plugins/PNX-Terra/journal
+Caused by: java.io.IOException: Bound or malformed generation policy receipt; legacy journal open refused: /workspace/scratch/b80cb01a06ab/stage132-normal-released-restart-v3/world-fixture/plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.generation-policy
+java.util.concurrent.CompletionException: java.lang.IllegalStateException: Cannot open durable Terra cross-chunk journal at plugins/PNX-Terra/journal
+Caused by: java.lang.IllegalStateException: Cannot open durable Terra cross-chunk journal at plugins/PNX-Terra/journal
+Caused by: java.io.IOException: Bound or malformed generation policy receipt; legacy journal open refused: /workspace/scratch/b80cb01a06ab/stage132-normal-released-restart-v3/world-fixture/plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.generation-policy
+>   00:24:13 [main] [INFO] Done (9.515s)! For help, type "help" or "?"
+>   00:24:13 [main] [ERROR] [ActualReleasedNormalStartupWitness]: ACTUAL_RELEASED_NORMAL_STARTUP_FAIL
+Caused by: java.util.concurrent.CompletionException: java.lang.IllegalStateException: Cannot open durable Terra cross-chunk journal at plugins/PNX-Terra/journal
+Caused by: java.lang.IllegalStateException: Cannot open durable Terra cross-chunk journal at plugins/PNX-Terra/journal
+Caused by: java.io.IOException: Bound or malformed generation policy receipt; legacy journal open refused: /workspace/scratch/b80cb01a06ab/stage132-normal-released-restart-v3/world-fixture/plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.generation-policy

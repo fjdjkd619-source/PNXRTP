@@ -15,7 +15,8 @@ def main():
  p.add_argument('--settled',action='store_true',help='actual SETTLED detached cold observational witness only; no ACK or release')
  p.add_argument('--durable-members',action='store_true',help='read actual committed member proofs without copying any external expected TSV; detached only')
  p.add_argument('--durable-ack',action='store_true',help='marked exact actual cold ACK only on isolated copied held world; no release')
- a=p.parse_args();assert not (a.detached and a.expect_startup_refusal);assert not a.settled or a.detached;assert not a.durable_members or (a.settled and a.detached);assert not a.durable_ack or a.durable_members;core,held,jdk,out=(getattr(a,n).resolve() for n in ('core','held','jdk','output'));assert not out.exists()
+ p.add_argument('--durable-release',action='store_true',help='marked actual cold ACK and group-fenced native release on isolated copied held world')
+ a=p.parse_args();assert not (a.detached and a.expect_startup_refusal);assert not a.settled or a.detached;assert not a.durable_members or (a.settled and a.detached);assert not a.durable_ack or a.durable_members;assert not a.durable_release or a.durable_ack;core,held,jdk,out=(getattr(a,n).resolve() for n in ('core','held','jdk','output'));assert not out.exists()
  result=json.loads((held/'result.json').read_text());assert result['verdict']==('SETTLED' if a.settled else 'HELD') and result['native_hold'] and result['exterior_beehive'] and result['child_exit']==-9
  source=held/'world-fixture';adapter=held/'PNX-Terra-1.0.0.jar';assert sha(adapter)==sha(source/'plugins/PNX-Terra-1.0.0.jar')
  out.mkdir();w=out/'world-fixture';w.mkdir();shutil.copytree(source/'worlds/world',w/('held-level/world' if a.detached else 'worlds/world'))
@@ -47,6 +48,7 @@ def main():
  if a.durable_members:flags.append('-Dpnxterra.testOnly.actualTerraColdDurableMembers=true')
  if a.durable_members:flags.append('-Dpnxterra.testOnly.actualTerraColdExteriorBeehive=true')
  if a.durable_ack:flags.append('-Dpnxterra.testOnly.actualTerraColdDurableAck=true')
+ if a.durable_release:flags.append('-Dpnxterra.testOnly.actualTerraColdDurableRelease=true')
  with log.open('wb') as f:
   proc=subprocess.Popen([str(jdk/'bin/java'),'-XX:ActiveProcessorCount=3','-Xms512m','-Xmx2560m',*flags,'-jar',str(core),'--disable-ansi'],cwd=w,stdin=subprocess.PIPE,stdout=f,stderr=subprocess.STDOUT)
   try:
@@ -64,7 +66,7 @@ def main():
      status=pathlib.Path(f'/proc/{proc.pid}/status');(out/'process-memory.txt').write_text('\n'.join(l for l in status.read_text().splitlines() if l.startswith(('VmHWM:','VmRSS:','Threads:')))+'\n')
      assert pathlib.Path(f'/proc/{proc.pid}/cwd').resolve()==w
     finally:proc.kill();proc.wait(timeout=30)
-   res={'verdict':verdict,'seconds':round(time.monotonic()-start,2),'childExit':proc.returncode,'coreSHA':sha(core),'adapterSHA':sha(adapter),'walBefore':before,'walAfter':sha(wal),'originalWalUnchanged':sha(orig)==before,'mode':'detached-not-normal-startup' if a.detached else 'ordinary-cold-startup','durableMembers':a.durable_members,'durableAck':a.durable_ack,'scope':'copied actual cold SETTLED exact ACK only; no native release, player or host' if a.durable_ack else 'copied actual cold SETTLED held observation; no ACK, native release, player or host' if a.settled else 'copied actual cold hold only; no effects, ACK, native release, player or host'}
+   res={'verdict':verdict,'seconds':round(time.monotonic()-start,2),'childExit':proc.returncode,'coreSHA':sha(core),'adapterSHA':sha(adapter),'walBefore':before,'walAfter':sha(wal),'originalWalUnchanged':sha(orig)==before,'mode':'detached-not-normal-startup' if a.detached else 'ordinary-cold-startup','durableMembers':a.durable_members,'durableAck':a.durable_ack,'durableRelease':a.durable_release,'scope':'copied actual cold SETTLED exact ACK and native release; detached no player or host' if a.durable_release else 'copied actual cold SETTLED exact ACK only; no native release, player or host' if a.durable_ack else 'copied actual cold SETTLED held observation; no ACK, native release, player or host' if a.settled else 'copied actual cold hold only; no effects, ACK, native release, player or host'}
    (out/'result.json').write_text(json.dumps(res,indent=2));print(json.dumps(res),flush=True);assert verdict==('HELD_STARTUP_REFUSED' if a.expect_startup_refusal else 'PASS') and ((res['walBefore']!=res['walAfter']) if a.durable_ack else (res['walBefore']==res['walAfter'])) and res['originalWalUnchanged']
   finally:
    if proc.poll() is None:proc.kill();proc.wait(timeout=30)

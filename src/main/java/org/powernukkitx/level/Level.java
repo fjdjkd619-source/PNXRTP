@@ -4150,7 +4150,16 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         public void releaseVerifiedAckedColdSettlement(GenerationEnvelopePhaseReceipt expected,
                 OwnedNormalUpdateBatch.BeforeFirstEffect verifyBefore,
                 OwnedNormalUpdateBatch.BeforeFirstEffect verifyAfter)throws Exception{
-            requireExact();Objects.requireNonNull(verifyBefore);Objects.requireNonNull(verifyAfter);
+            releaseVerifiedAckedColdSettlement(expected,verifyBefore,verifyAfter,()->{});
+        }
+        /** Additional actual fixture witness after every ordinary native
+         * initializer and actor materialization, before opening the common
+         * group gate. Failure leaves this live gate closed. */
+        public void releaseVerifiedAckedColdSettlement(GenerationEnvelopePhaseReceipt expected,
+                OwnedNormalUpdateBatch.BeforeFirstEffect verifyBefore,
+                OwnedNormalUpdateBatch.BeforeFirstEffect verifyAfter,
+                OwnedNormalUpdateBatch.BeforeFirstEffect verifyInitialized)throws Exception{
+            requireExact();Objects.requireNonNull(verifyBefore);Objects.requireNonNull(verifyAfter);Objects.requireNonNull(verifyInitialized);
             if(warm()||releaseAttempted||runningPhase!=null||expected==null||!expected.matches(hold)
                     ||expected.phase()!=GenerationEnvelopePhaseReceipt.Phase.SETTLED
                     ||!(level.getProvider() instanceof LevelDBProvider provider))
@@ -4165,7 +4174,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             provider.getStorage().releasePrivateNativeEnvelopeHoldDurable(this);
             durableReleased=true;requireReleasedPhysical();
             verifyAfter.run();requireReleasedPhysical();
-            finishColdEnvelopePublication();
+            finishColdEnvelopePublication(verifyInitialized);
         }
         /** Same live initialized warm owners are not cold initialized again.
          * Original Core storage-COMPLETE callbacks still own final publication. */
@@ -4225,7 +4234,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             }
             if(level.hasQueuedNormalUpdatesForNativeEnvelope(hold,members.values()))throw new IllegalStateException("Released native envelope queue changed");
         }
-        private void finishColdEnvelopePublication(){
+        private void finishColdEnvelopePublication(OwnedNormalUpdateBatch.BeforeFirstEffect verifyInitialized)throws Exception{
             requireReleasedPhysical();
             synchronized(level){
                 if(level.nativeEnvelopeInitialization.get()!=null)throw new IllegalStateException("Nested native envelope ordinary initialization");
@@ -4239,6 +4248,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                             throw new IllegalStateException("Native envelope ordinary init escaped group gate");
                         level.notifyLoadedChunkLifecycle(c.getIndex(),c.getX(),c.getZ(),c);
                     }
+                    verifyInitialized.run();
                     for(var c:members.values())if(!c.confirmGenerationPublication())
                         throw new IllegalStateException("Native envelope member publication confirmation failed");
                     for(var c:members.values())if(c.isAvailable()||!c.isGenerationPublicationPending())

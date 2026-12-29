@@ -1117,3 +1117,6 @@ Actual full-reach265.19s held SETTLED12, raw independent600/20/380/17/1. Cold no
 
 ### Stage131b — actual durable held cold ACK12
 Actual258.24s 12 held SETTLED, exact metadata/terrain/queues, no-op actor deletion also before PENDING proven. Actual detached cold no external TSV55.12s exact Beehive pin and 12 durable ACK appended. Independent streaming CRC352582, immutable source prefix352570,12 exact target digests, raw cold600/20/380/17/1 unchanged and holds intact. No publication or ordinary startup. 
+
+### Stage132 — actual native cold PUBLIC12 and ordinary reopen diagnostic
+Actual full reach326.20s held12; actual detached cold59.10s ACK12 plus native shared-gate publication of all12, typed Beehive verified before native gate opened. Independent raw588 keys exact,12 metadata hold-only removed, WAL exact prefix and12 ACK. Ordinary default released copy Done/network; ordinary COMPLETE needed neighbor (-1,-1) fails because bound policy prevents legacy unbound journal. Exact WAL remains. Next explicit immutable policy-bound reopen and held spawn recovery.

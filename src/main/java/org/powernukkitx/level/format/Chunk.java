@@ -2044,6 +2044,19 @@ public class Chunk implements IChunk {
         try{return coldExteriorBeehive!=null&&coldExteriorBeehive.equals(getColdHeldExteriorBeehiveNbtForFixture())&&matchesColdFrozenQueues();}
         catch(IllegalStateException changed){return false;}
     }
+    /** Released metadata is durable but the common gate remains closed.
+     * Retain exact native pending exterior tile for the ordinary init that
+     * follows proof, and reject any new actor/queue effects in the meantime. */
+    @ApiStatus.Internal
+    public synchronized boolean matchesReleasedColdNativeContentForFixture(Object token,CompoundTag independentlyExpectedExterior){
+        if(!Boolean.getBoolean("pnxterra.testOnly.actualTerraColdDurableRelease")||!ownsColdNativeEnvelopePin(token)
+                ||persistentGenerationHold||!isNativeEnvelopeGroupFenced()||isInit||isInitializing||discarded||available
+                ||!storageResolved||!isGenerationComplete()||(entityNBT!=null&&!entityNBT.isEmpty())
+                ||!entities.isEmpty()||!tiles.isEmpty()||generationBlockUpdateQueue.pendingCount()!=0||!matchesColdFrozenQueues())return false;
+        if(independentlyExpectedExterior==null)return coldExteriorBeehive==null&&(blockEntityNBT==null||blockEntityNBT.isEmpty());
+        return coldExteriorBeehive!=null&&coldExteriorBeehive.equals(independentlyExpectedExterior)
+                &&blockEntityNBT!=null&&blockEntityNBT.size()==1&&blockEntityNBT.getFirst().equals(coldExteriorBeehive);
+    }
     @ApiStatus.Internal
     public synchronized boolean ownsColdNativeEnvelopePin(Object token){
         return token!=null&&coldRecoveryPin==token&&coldNativeEnvelopePin&&!privateColdRecoveryRuntime;

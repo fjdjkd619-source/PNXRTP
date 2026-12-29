@@ -1,0 +1,72 @@
+diff --git a/src/main/java/org/powernukkitx/level/Level.java b/src/main/java/org/powernukkitx/level/Level.java
+index f655b953..c2ce5ed7 100644
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -4150,7 +4150,16 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+         public void releaseVerifiedAckedColdSettlement(GenerationEnvelopePhaseReceipt expected,
+                 OwnedNormalUpdateBatch.BeforeFirstEffect verifyBefore,
+                 OwnedNormalUpdateBatch.BeforeFirstEffect verifyAfter)throws Exception{
+-            requireExact();Objects.requireNonNull(verifyBefore);Objects.requireNonNull(verifyAfter);
++            releaseVerifiedAckedColdSettlement(expected,verifyBefore,verifyAfter,()->{});
++        }
++        /** Additional actual fixture witness after every ordinary native
++         * initializer and actor materialization, before opening the common
++         * group gate. Failure leaves this live gate closed. */
++        public void releaseVerifiedAckedColdSettlement(GenerationEnvelopePhaseReceipt expected,
++                OwnedNormalUpdateBatch.BeforeFirstEffect verifyBefore,
++                OwnedNormalUpdateBatch.BeforeFirstEffect verifyAfter,
++                OwnedNormalUpdateBatch.BeforeFirstEffect verifyInitialized)throws Exception{
++            requireExact();Objects.requireNonNull(verifyBefore);Objects.requireNonNull(verifyAfter);Objects.requireNonNull(verifyInitialized);
+             if(warm()||releaseAttempted||runningPhase!=null||expected==null||!expected.matches(hold)
+                     ||expected.phase()!=GenerationEnvelopePhaseReceipt.Phase.SETTLED
+                     ||!(level.getProvider() instanceof LevelDBProvider provider))
+@@ -4165,7 +4174,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+             provider.getStorage().releasePrivateNativeEnvelopeHoldDurable(this);
+             durableReleased=true;requireReleasedPhysical();
+             verifyAfter.run();requireReleasedPhysical();
+-            finishColdEnvelopePublication();
++            finishColdEnvelopePublication(verifyInitialized);
+         }
+         /** Same live initialized warm owners are not cold initialized again.
+          * Original Core storage-COMPLETE callbacks still own final publication. */
+@@ -4225,7 +4234,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+             }
+             if(level.hasQueuedNormalUpdatesForNativeEnvelope(hold,members.values()))throw new IllegalStateException("Released native envelope queue changed");
+         }
+-        private void finishColdEnvelopePublication(){
++        private void finishColdEnvelopePublication(OwnedNormalUpdateBatch.BeforeFirstEffect verifyInitialized)throws Exception{
+             requireReleasedPhysical();
+             synchronized(level){
+                 if(level.nativeEnvelopeInitialization.get()!=null)throw new IllegalStateException("Nested native envelope ordinary initialization");
+@@ -4239,6 +4248,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+                             throw new IllegalStateException("Native envelope ordinary init escaped group gate");
+                         level.notifyLoadedChunkLifecycle(c.getIndex(),c.getX(),c.getZ(),c);
+                     }
++                    verifyInitialized.run();
+                     for(var c:members.values())if(!c.confirmGenerationPublication())
+                         throw new IllegalStateException("Native envelope member publication confirmation failed");
+                     for(var c:members.values())if(c.isAvailable()||!c.isGenerationPublicationPending())
+diff --git a/src/main/java/org/powernukkitx/level/format/Chunk.java b/src/main/java/org/powernukkitx/level/format/Chunk.java
+index c6bd9fbc..bdeef44b 100644
+--- a/src/main/java/org/powernukkitx/level/format/Chunk.java
++++ b/src/main/java/org/powernukkitx/level/format/Chunk.java
+@@ -2044,6 +2044,19 @@ public class Chunk implements IChunk {
+         try{return coldExteriorBeehive!=null&&coldExteriorBeehive.equals(getColdHeldExteriorBeehiveNbtForFixture())&&matchesColdFrozenQueues();}
+         catch(IllegalStateException changed){return false;}
+     }
++    /** Released metadata is durable but the common gate remains closed.
++     * Retain exact native pending exterior tile for the ordinary init that
++     * follows proof, and reject any new actor/queue effects in the meantime. */
++    @ApiStatus.Internal
++    public synchronized boolean matchesReleasedColdNativeContentForFixture(Object token,CompoundTag independentlyExpectedExterior){
++        if(!Boolean.getBoolean("pnxterra.testOnly.actualTerraColdDurableRelease")||!ownsColdNativeEnvelopePin(token)
++                ||persistentGenerationHold||!isNativeEnvelopeGroupFenced()||isInit||isInitializing||discarded||available
++                ||!storageResolved||!isGenerationComplete()||(entityNBT!=null&&!entityNBT.isEmpty())
++                ||!entities.isEmpty()||!tiles.isEmpty()||generationBlockUpdateQueue.pendingCount()!=0||!matchesColdFrozenQueues())return false;
++        if(independentlyExpectedExterior==null)return coldExteriorBeehive==null&&(blockEntityNBT==null||blockEntityNBT.isEmpty());
++        return coldExteriorBeehive!=null&&coldExteriorBeehive.equals(independentlyExpectedExterior)
++                &&blockEntityNBT!=null&&blockEntityNBT.size()==1&&blockEntityNBT.getFirst().equals(coldExteriorBeehive);
++    }
+     @ApiStatus.Internal
+     public synchronized boolean ownsColdNativeEnvelopePin(Object token){
+         return token!=null&&coldRecoveryPin==token&&coldNativeEnvelopePin&&!privateColdRecoveryRuntime;

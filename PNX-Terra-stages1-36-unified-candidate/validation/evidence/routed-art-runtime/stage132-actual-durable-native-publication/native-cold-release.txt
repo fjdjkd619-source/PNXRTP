@@ -1,0 +1,3 @@
+  00:21:23 [main] [INFO] [ActualTerraColdDurableWitness]: ACTUAL_TERRA_COLD_DURABLE_ACK_PASS keys=12 nativeFrozenExterior=1 no publication
+>   00:21:25 [main] [INFO] [ActualTerraColdDurableWitness]: ACTUAL_TERRA_COLD_DURABLE_PUBLICATION_PASS public=12 ACK=12 nativeBeehive=1 allRawAndLive=true noReplay=true detachedFixture=true
+  00:21:25 [main] [INFO] [ActualTerraColdDurableWitness]: ACTUAL_TERRA_COLD_HELD_PASS physical12 public12 coldTerrain2359296 exactNativeQueues12 frozenExteriorBeehive1 exactBoundWAL ACK=12 phase=SETTLED scheduled=380 durableMetadata12 noExternalTsv=true detached-not-normal-startup

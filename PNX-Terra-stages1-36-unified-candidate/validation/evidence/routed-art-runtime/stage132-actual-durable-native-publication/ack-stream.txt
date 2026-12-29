@@ -1,0 +1,1 @@
+ACTUAL_DURABLE_STREAM_WAL_ACK_PASS sourceFrames=352570 placements=349690 sources=1440 relevant=3563 ACK=12 fullFrames=352582 exactImmutablePrefix=true exactDigests=12 sha256=41ca5b5b40128004053f54bbde4800a2014cb88f50dd18391caaf784d9973b96

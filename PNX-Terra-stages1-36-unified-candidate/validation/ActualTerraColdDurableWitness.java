@@ -58,6 +58,8 @@ public final class ActualTerraColdDurableWitness extends PluginBase {
             }
             var frontier=proof.verifyColdPhysical(level,physical);
             boolean acknowledge=Boolean.getBoolean("pnxterra.testOnly.actualTerraColdDurableAck");
+            boolean release=Boolean.getBoolean("pnxterra.testOnly.actualTerraColdDurableRelease");
+            must(!release||acknowledge,"Release requires explicit actual durable ACK proof");
             if(acknowledge){
                 // Exact native private actor retention before the actual ACK.
                 var exterior=proof.verifiedFrozenExterior(level,physical);
@@ -75,6 +77,24 @@ public final class ActualTerraColdDurableWitness extends PluginBase {
                             &&proof.verifyColdPhysical(level,physical,true).equals(frontier),"Actual durable ACK proof differs");
                     scope.requireExact();
                     getLogger().info("ACTUAL_TERRA_COLD_DURABLE_ACK_PASS keys="+acks.size()+" nativeFrozenExterior="+exterior.size()+" no publication");
+                    if(release){
+                        org.powernukkitx.level.OwnedNormalUpdateBatch.BeforeFirstEffect beforeRelease=()->{
+                            scope.requireExact();
+                            var physicalFrontier=proof.verifyColdPhysical(level,physical,true);
+                            must(physicalFrontier.equals(frontier),"Physical proof changed before actual release");
+                            var verified=proof.receipt().verifySettled(j,world,List.of(new ChunkPos(0,0)),256,policy,physicalFrontier,ColdBoundaryWalEvidence.AckMode.ALL);
+                            must(ColdBoundaryWalEvidence.sameInputs(after.inputs(),verified.inputs())&&verified.acknowledged().equals(acks.keySet()),"Actual release ACK inputs changed");
+                        };
+                        org.powernukkitx.level.OwnedNormalUpdateBatch.BeforeFirstEffect afterRelease=()->{
+                            var physicalFrontier=proof.verifyFencedReleasedPhysical(level,physical,scope);
+                            must(physicalFrontier.equals(frontier),"Fenced released physical proof differs");
+                            var verified=proof.receipt().verifySettled(j,world,List.of(new ChunkPos(0,0)),256,policy,physicalFrontier,ColdBoundaryWalEvidence.AckMode.ALL);
+                            must(ColdBoundaryWalEvidence.sameInputs(after.inputs(),verified.inputs())&&verified.acknowledged().equals(acks.keySet()),"Actual fenced release ACK proof differs");
+                        };
+                        scope.releaseVerifiedAckedColdSettlement(proof.phase(),beforeRelease,afterRelease,()->proof.verifyInitializedClosed(level,physical));
+                        proof.verifyImmediatelyPublished(level,physical);
+                        getLogger().info("ACTUAL_TERRA_COLD_DURABLE_PUBLICATION_PASS public=12 ACK=12 nativeBeehive=1 allRawAndLive=true noReplay=true detachedFixture=true");
+                    }
                 }
             }else try(PlacementJournal j=PlacementJournal.openPolicyBound(journal,policy)){
                 proof.receipt().verifySettled(j,world,List.of(new ChunkPos(0,0)),256,policy,frontier,ColdBoundaryWalEvidence.AckMode.NONE);
@@ -82,7 +102,7 @@ public final class ActualTerraColdDurableWitness extends PluginBase {
             }
             must(proof.members().values().stream().mapToInt(m->m.settled().ticks().scheduled().count()).sum()==380
                     &&proof.members().values().stream().filter(m->m.settled().frozenActor()!=null).count()==1,"Actual cold durable member totals differ");
-            getLogger().info("ACTUAL_TERRA_COLD_HELD_PASS physical12 refusedPublic12 coldTerrain2359296 exactNativeQueues12 frozenExteriorBeehive1 exactBoundWAL ACK="+(acknowledge?12:0)+" phase=SETTLED scheduled=380 durableMetadata12 noExternalTsv=true detached-not-normal-startup");
+            getLogger().info("ACTUAL_TERRA_COLD_HELD_PASS physical12 "+(release?"public12":"refusedPublic12")+" coldTerrain2359296 exactNativeQueues12 frozenExteriorBeehive1 exactBoundWAL ACK="+(acknowledge?12:0)+" phase=SETTLED scheduled=380 durableMetadata12 noExternalTsv=true detached-not-normal-startup");
             return;
         }
     }
