@@ -1,0 +1,26 @@
+>   00:54:56 [main] [INFO] Done (18.896s)! For help, type "help" or "?"
+  00:54:57 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] BOUND_IMMUTABLE_RESUME_RUNTIME_OPEN world=world|20261228|dimension=0 pack=a68ed4fcb36eeba06fb8acf530f639710d57c0b747f7172b9f4fbd153ebe7d6a engine=39238d9aa69cdba495c52b1180b4b6d4d4ca83c9b11549a09edf0ad22aa79e8f
+  00:55:55 [ComputeThreadPool-thread-1] [WARN] [PNX-Terra] Generation diagnostic severity=ERROR stage=terra_populate feature=REDSTONE_ORE_UNIFORM structure=com.dfsek.terra.addons.ore.ores.VanillaOre anchor=ChunkPos[x=-15, z=-14] position=(-232, -1, -210) message=Process-wide journal heap admission denied (requested=91574112, available=49039754) cause=java.io.IOException
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=49039754)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=44990202)
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=49039754)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=44990202)
+>   00:55:58 [ComputeThreadPool-thread-1] [WARN] [PNX-Terra] Generation diagnostic severity=ERROR stage=terra_populate feature=GRAVEL_DEPOSITS structure=com.dfsek.terra.addons.ore.ores.VanillaOre anchor=ChunkPos[x=-15, z=-13] position=(-236, -3, -202) message=Process-wide journal heap admission denied (requested=91574112, available=49009245) cause=java.io.IOException
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=49009245)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=38687909)
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=49009245)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=38687909)
+>   00:55:59 [ComputeThreadPool-thread-0] [WARN] [PNX-Terra] Generation diagnostic severity=ERROR stage=terra_populate feature=SEAGRASS structure=com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure anchor=ChunkPos[x=-15, z=-11] position=(-238, 21, -176) message=Process-wide journal heap admission denied (requested=91574112, available=49522209) cause=java.io.IOException
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=49522209)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=22518505)
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=49522209)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=22518505)
+>   00:56:01 [ComputeThreadPool-thread-1] [WARN] [PNX-Terra] Generation diagnostic severity=ERROR stage=terra_populate feature=KELP structure=kelp_low anchor=ChunkPos[x=-15, z=-12] position=(-240, 29, -191) message=Process-wide journal heap admission denied (requested=91574112, available=51597251) cause=java.io.IOException
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=51597251)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=34790627)
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=51597251)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=34790627)
+>   00:56:03 [ComputeThreadPool-thread-1] [WARN] [PNX-Terra] Generation diagnostic severity=ERROR stage=terra_populate feature=LAVA_FLOOR structure=com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure anchor=ChunkPos[x=-15, z=-10] position=(-240, -58, -146) message=Process-wide journal heap admission denied (requested=91574112, available=49487259) cause=java.io.IOException
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=49487259)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=91574112, available=47415163)
+GROUPED_NATIVE_OWNED_READ_WEIGHTS reads=10197 maxReservation=111196 familyMaximum=[22830, 0, 1092, 68, 8, 8, 0]

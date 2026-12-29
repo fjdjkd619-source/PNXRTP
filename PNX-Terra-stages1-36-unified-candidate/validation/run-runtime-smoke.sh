@@ -33,6 +33,7 @@ NATIVE_DERIVED_ONLY=false
 BOUND_IMMUTABLE=false
 BOUND_NATIVE_OPTIMIZED=false
 BOUND_FRESH_NATIVE=false
+BOUND_FRESH_OWNED_READ=false
 ART_IMMUTABLE_BASE=false
 COMBINED_IMMUTABLE_DERIVED=false
 WET_TERRAIN=false
@@ -57,6 +58,7 @@ while (($#)); do
     --diagnostic-art-bound-immutable-native) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; BOUND_IMMUTABLE=true; BOUND_NATIVE_OPTIMIZED=true; GROUPED_NATIVE=true; shift ;;
     --diagnostic-art-bound-immutable-group-native) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; BOUND_IMMUTABLE=true; BOUND_NATIVE_OPTIMIZED=true; GROUPED_NATIVE=true; GROUPED_ANCHOR=true; shift ;;
     --diagnostic-art-bound-immutable-resume-fresh) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; BOUND_IMMUTABLE=true; BOUND_NATIVE_OPTIMIZED=true; GROUPED_NATIVE=true; GROUPED_ANCHOR=true; BOUND_FRESH_NATIVE=true; shift ;;
+    --diagnostic-art-bound-immutable-owned-read-fresh) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; BOUND_IMMUTABLE=true; BOUND_NATIVE_OPTIMIZED=true; GROUPED_NATIVE=true; GROUPED_ANCHOR=true; BOUND_FRESH_NATIVE=true; BOUND_FRESH_OWNED_READ=true; shift ;;
     --diagnostic-art-bound-immutable) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; BOUND_IMMUTABLE=true; shift ;;
     --diagnostic-art-native-derived-only) GROUPED_NATIVE=true; NATIVE_DERIVED_ONLY=true; shift ;;
     --diagnostic-art-immutable-group) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; GROUPED_ANCHOR=true; shift ;;
@@ -819,6 +821,10 @@ if [[ "$STABLE_TERRAIN" == true ]]; then
     printf 'pnxterra-bound-resume-v1\n%s\n' "$(realpath "$WORK")" > "$WORK/.pnxterra-bound-resume-diagnostic"
     STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.realEnvelopeResume=true -Dpnxterra.testOnly.realEnvelopeResumeFreshSmoke=true
         -Dpnxterra.testOnly.realEnvelopeImmutableNative=true -Dpnxterra.testOnly.realEnvelopeNativeDerived=true)
+  fi
+  if [[ "$BOUND_FRESH_OWNED_READ" == true ]]; then
+    unzip -p "$ADAPTER_JAR" org/powernukkitx/terra/crosschunk/journal/FixtureGroupedLevelDbDerivedIndex.class | grep -aFq 'groupedNativeOwnedReadWeight' || { echo "Owned warm derived-read fixture required" >&2;exit 2; }
+    STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.groupedNativeOwnedReadWeight=true)
   fi
   if [[ "$GROUPED_ANCHOR" == true ]]; then STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.groupedAnchorPlacement=true); fi
   if [[ "$GROUPED_NATIVE" == true ]]; then STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.groupedNativeDerivedFixture=true); fi

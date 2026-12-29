@@ -1132,3 +1132,6 @@ Actual unmodified native95 OOM at same 2560MiB. Exact compiler-bound 85258 gener
 
 ### Stage136 — large exact pack stream fingerprint
 220885035-byte pack, distinct pack-only aggregate512MiB total cap, unchanged per-file and generic128MiB, 16KiB buffer; actual full pack digest exact and nine controls under128MiB heap, previous identity regressions. Real author95 bound startup19s then initial generation fail-closed on derived GET 128MiB reservation; no anchors completed, partial WAL preserved, own disposable stop0. Next bounded owned-family read diagnostic, no heap increase.
+
+### Stage137 — actual owned-family native read reservations
+10197 actual native derived GETs max111196B instead of134283264B; tight2MiB and uncertain512KiB post-sync native controls. Actual expanded95 generated5 anchors then group plan91,574,112B reservation failed at49MB remaining due large live parser heap; target0/5, graceful own stop0. Next source-faithful native cuboid AST reduction, not lower group budget.

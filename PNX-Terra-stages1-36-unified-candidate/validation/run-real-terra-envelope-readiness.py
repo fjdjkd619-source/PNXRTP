@@ -41,6 +41,7 @@ def main():
   assert patch.count(old)==1;patch=patch.replace(old,'                     appendBoundedFrameGroup(frames,frameBytes,transferred);')
   patchfile=native/'native-adapted.patch';patchfile.write_text(patch)
   subprocess.run(['patch','--batch','--fuzz=0','-p1','-i',str(patchfile)],cwd=native,check=True)
+  subprocess.run(['patch','--batch','--fuzz=0','-p1','-i',str(HERE/'fixture-native-owned-warm-read-bound.patch')],cwd=native,check=True)
  subprocess.run([str(jdk/'bin/javac'),'--release','21','-Xlint:all,-removal','-cp',f'{core}:{adapter}:{lombok}','-processorpath',str(lombok),'-d',str(cl),*sources],check=True)
  patched=out/'PNX-Terra-1.0.0.jar';changed={p.relative_to(cl).as_posix():p.read_bytes() for p in cl.rglob('*.class')}
  with zipfile.ZipFile(adapter) as a,zipfile.ZipFile(patched,'w') as b:

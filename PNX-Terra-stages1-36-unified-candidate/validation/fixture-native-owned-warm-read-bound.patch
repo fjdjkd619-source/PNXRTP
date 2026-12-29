@@ -1,0 +1,61 @@
+diff --git a/org/powernukkitx/terra/crosschunk/journal/FixtureGroupedLevelDbDerivedIndex.java b/org/powernukkitx/terra/crosschunk/journal/FixtureGroupedLevelDbDerivedIndex.java
+--- a/org/powernukkitx/terra/crosschunk/journal/FixtureGroupedLevelDbDerivedIndex.java
++++ b/org/powernukkitx/terra/crosschunk/journal/FixtureGroupedLevelDbDerivedIndex.java
+@@ -23,6 +23,8 @@
+     // The upper bound for any value we can read is the maximum value ever placed
+     // in the relevant family in this index instance (monotonic across rewrites).
+     private final int[] maximumOwnedValue=new int[FAMILIES.size()];
++    private final boolean warmOwnedReadWeight=Boolean.getBoolean("pnxterra.testOnly.groupedNativeOwnedReadWeight");
++    private long ownedReads,maximumOwnedReadWeight;
+     private final MessageDigest sharder;
+     private boolean closed;private long logical,peakPhysical,batches,rows,keys,reusedPlans;
+     private Prepared pending;
+@@ -88,8 +90,9 @@
+         Mutation staged=coldRows.get(family+'\0'+id);
+         if(staged!=null)return staged.value();
+         int observed=maximumOwnedValue[FAMILIES.indexOf(family)];
+-        long weight=Boolean.getBoolean("pnxterra.testOnly.groupedNativeColdPlan")?
+-                JournalHeapBudget.estimateWeight(observed,2L,64L*1024L):128*MIB+64*1024;
++        boolean owned=warmOwnedReadWeight||Boolean.getBoolean("pnxterra.testOnly.groupedNativeColdPlan");
++        long weight=owned?JournalHeapBudget.estimateWeight(observed,2L,64L*1024L):128*MIB+64*1024;
++        if(warmOwnedReadWeight){ownedReads++;maximumOwnedReadWeight=Math.max(maximumOwnedReadWeight,weight);}
+         var lease=JournalHeapBudget.reserve(weight);
+         try{
+             byte[] value=db.get(k,reads);
+@@ -150,6 +153,10 @@
+             String failure=System.getProperty("pnxterra.testOnly.fixtureBatchFailure", "");
+             if(failure.equals("before"))throw new IOException("injected fixture failure before derived batch sync");
+             require(failure.isEmpty()||failure.equals("after"),"invalid diagnostic failure flag");
++            // Bound before the possibly-visible native commit, even if it
++            // throws after mutation. Owning PlacementJournal lock serializes
++            // normal reads and writes; the upper bound never shrinks.
++            noteOwnedValues(p.rows);
+             db.write(b,new WriteOptions().sync(true));
+             if(failure.equals("after"))throw new IOException("injected fixture failure after derived batch sync");
+             applyLogical(p);batches++;checkPhysical();
+@@ -159,11 +166,14 @@
+         for(var e:p.changes.entrySet()){
+             Bucket k=e.getKey();Shadow v=e.getValue();bytes[k.family][k.hash]=v.bytes;counts[k.family][k.hash]=v.count;
+         }
+-        for(var m:p.rows) {
++        noteOwnedValues(p.rows);
++        logical=p.total;keys+=p.newKeys;rows+=p.rows.size();
++    }
++    private void noteOwnedValues(Collection<Mutation> rows) {
++        for(var m:rows) {
+             int family=FAMILIES.indexOf(m.family());
+             maximumOwnedValue[family]=Math.max(maximumOwnedValue[family],m.value().length);
+         }
+-        logical=p.total;keys+=p.newKeys;rows+=p.rows.size();
+     }
+     void beginColdRecovery()throws IOException {
+         ensureFixtureOpen();require(!coldRecovery&&coldRows.isEmpty(),"cold recovery already active");
+@@ -211,6 +221,8 @@
+         try{JournalCommittedDiskUsage.unregisterActiveScratch(dbPath);JournalCommittedDiskUsage.reconcileRoot();}catch(IOException|RuntimeException e){if(problem!=null)problem.addSuppressed(e);else problem=e;}
+         if(problem!=null)disk.retain();disk.close();memory.close();super.close();
+         System.out.printf("GROUPED_NATIVE_DERIVED_FIXTURE_CLOSED batches=%d rows=%d keys=%d logical=%d peakSampledPhysical=%d reusedPlans=%d%n",batches,rows,keys,logical,peakPhysical,reusedPlans);
++        if(warmOwnedReadWeight)System.out.printf("GROUPED_NATIVE_OWNED_READ_WEIGHTS reads=%d maxReservation=%d familyMaximum=%s%n",
++                ownedReads,maximumOwnedReadWeight,Arrays.toString(maximumOwnedValue));
+         if(problem!=null)throw new IllegalStateException("fixture DB close/admission uncertainty",problem);
+     }
+ }

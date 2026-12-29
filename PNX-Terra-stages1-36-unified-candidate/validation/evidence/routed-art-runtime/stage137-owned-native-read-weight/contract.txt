@@ -1,0 +1,8 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::invokeCleaner has been called by org.iq80.leveldb.fileenv.ByteBufferSupport (file:/workspace/scratch/b80cb01a06ab/stage137-engine/powernukkitx.jar)
+WARNING: Please consider reporting this to the maintainers of class org.iq80.leveldb.fileenv.ByteBufferSupport
+WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
+GROUPED_NATIVE_DERIVED_FIXTURE_ACTIVE: disposable diagnostic ONLY; disk envelope=671088640 heap envelope=67108864
+GROUPED_NATIVE_DERIVED_FIXTURE_CLOSED batches=1 rows=1 keys=1 logical=32 peakSampledPhysical=2097168 reusedPlans=0
+GROUPED_NATIVE_OWNED_READ_WEIGHTS reads=6 maxReservation=1114112 familyMaximum=[524288, 0, 0, 0, 0, 3, 0]
+NATIVE_OWNED_WARM_READ_BOUND_CONTRACT_PASS tiny/missing/unpopulated under 2MiB, uncertain 512KiB visible, no lease leak
