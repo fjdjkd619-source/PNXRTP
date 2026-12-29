@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 14,
-  "expectedChestCount": 89,
-  "expectedEntryCount": 275,
+  "expectedFileCount": 15,
+  "expectedChestCount": 91,
+  "expectedEntryCount": 281,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -118,6 +118,14 @@
       "tableCount": 6,
       "entryCount": 18,
       "sourcePath": "recovery-r16/art/flagship_dawnwater_capital.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/amber_span.v1.authoring.json",
+      "structureId": "fantasy_amber_span",
+      "name": "Amber Span",
+      "tableCount": 2,
+      "entryCount": 6,
+      "sourcePath": "recovery-r16/art/flagship_amber_span.py"
     }
   ]
 }
