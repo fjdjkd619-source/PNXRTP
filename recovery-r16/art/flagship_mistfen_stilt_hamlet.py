@@ -133,6 +133,64 @@ def mistfen_hamlet():
                 v.column(x,cz,8,11,LEAF2)
         v.disk(cx,cz,13,14,4,LEAF)
         v.disk(cx,cz,15,15,2,LEAF2)
+    # Second visual pass: organically shaped moss banks and irregular
+    # sediment shelves break the original perfectly straight octagonal edge.
+    # No existing water cell is allowed to lose its lateral/bottom lining.
+    for cx,cz,r in ((-25,-16,6),(-16,-25,5),(21,-24,7),(27,12,5),(15,26,6),(-24,22,6)):
+        for y in range(-2,2):
+            rr=max(2,r-(y+2)//2)
+            v.disk(cx,cz,y,y,rr,STONE if y<0 else MOSS)
+        v.disk(cx,cz,1,1,max(2,r-2),GARDEN)
+        for i in range(-2,3):
+            xx=cx+i;zz=cz+round(2*math.sin(i+cx))
+            v.set(xx,2,zz,MOSS if i%2 else LEAF)
+            if i%2==0:v.set(xx,3,zz,FLOWER)
+        # willow-like low boughs and layered shoreline plants
+        v.column(cx,cz,2,7,LOG)
+        for sign in (-1,1):
+            for i in range(3):
+                x=cx+sign*i;y=5+i
+                v.box(x,y-1,cz,x,y,cz,LOG)
+            v.disk(cx+sign*2,cz,7,8,2,LEAF)
+            v.column(cx+sign*3,cz,5,7,LEAF2)
+        v.disk(cx,cz,9,9,2,LEAF2)
+    # Smaller shallow stone/moss islands inside the water create natural
+    # reed clusters and leave navigation lanes unobstructed.
+    for cx,cz in ((-9,-8),(9,-8),(-9,9),(10,9),(-21,-1),(20,1),(-1,-21),(2,20)):
+        v.disk(cx,cz,0,0,2,STONE)
+        v.disk(cx,cz,1,1,1,GARDEN)
+        v.set(cx,2,cz,LEAF2)
+        v.set(cx+1,1,cz,LEAF)
+        v.set(cx,3,cz,FLOWER)
+    # Individually carved stilt-house facades: weaver comes with deep trim
+    # and cloth-like coloured glass, while fisher has slatted shutters.
+    for cx,cz,rx,rz,style in ((-18,7,5,4,0),(18,-4,5,4,2),(-17,-12,4,4,1),(17,13,4,4,0),(-5,17,4,4,2),(6,-15,4,4,1)):
+        z=cz-rz
+        for dx in (-2,2):
+            x=cx+dx
+            v.box(x-1,7,z-1,x+1,8,z,CUT)
+            v.box(x,7,z-2,x,8,z-1,PURPLE if style==0 else ICE)
+            v.box(x-1,6,z-2,x+1,6,z,CUT)
+            v.box(x-1,9,z-2,x+1,9,z,COPPER if style==2 else LOG)
+            v.set(x,10,z-1,GOLD)
+        for x in (cx-rx,cx+rx):
+            v.box(x,5,z-1,x,9,z-1,LOG)
+            v.box(x-1,10,z-2,x+1,10,z,CUT)
+        # porch rail with decorative support caps; actual central door stays clear.
+        for x in (cx-2,cx+2):
+            v.box(x,4,cz+rz,x,5,cz+rz+1,WOOD)
+            v.set(x,6,cz+rz+1,GOLD)
+    # Original side entrances/boardwalks retained.
+    # Low, uneven marsh spits along the remaining straight banks: mixed
+    # sediment, damp moss and asymmetric stepping rocks. These shelves
+    # reach out from the artificial platform rather than merely repaint it.
+    for cx,cz,r in ((-28,-5,6),(-30,9,4),(-10,28,5),(25,-4,4),(30,5,4),(7,29,5),(15,-27,5)):
+        for y in range(-3,1):
+            rr=max(2,r-(y+3)//2)
+            v.disk(cx,cz,y,y,rr,STONE if y<-1 else MOSS)
+        for x,z in ((cx-2,cz-1),(cx+1,cz+2),(cx,cz)):
+            v.set(x,1,z,GARDEN)
+            v.set(x,2,z,LEAF2 if (x+z)%2 else FLOWER)
     for label,x,y,z in [('Marsh road',0,1,-34),('Main boardwalk',0,5,-8),('Market',2,5,0),('Weaver cottage',-18,5,9),('Fisher cottage',18,5,-2),('Herbalist cottage',-17,5,-10),('South dwelling',17,5,15),('North dwelling',6,5,-13),('Offering descent',0,5,25),('Buried rain shrine',0,-5,10)]:
         v.goal(label,x,y,z)
     for (x,y,z),(name,loot) in CHESTS.items():
