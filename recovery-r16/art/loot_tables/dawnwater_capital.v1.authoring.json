@@ -12,7 +12,7 @@
       "id": "dawnwater_capital:cache-1",
       "version": 1,
       "chest": {
-        "name": "Founder's Treasury",
+        "name": "Founder’s Treasury",
         "pos": [
           -4,
           9,
@@ -322,7 +322,7 @@
       "id": "dawnwater_capital:cache-4",
       "version": 1,
       "chest": {
-        "name": "Scholars Astral Cabinet",
+        "name": "Scholars’ Astral Cabinet",
         "pos": [
           -76,
           31,
@@ -404,7 +404,7 @@
       "id": "dawnwater_capital:cache-5",
       "version": 1,
       "chest": {
-        "name": "Harbour Ward Offering",
+        "name": "Harbour Ward’s Offering",
         "pos": [
           8,
           31,
@@ -486,7 +486,7 @@
       "id": "dawnwater_capital:cache-6",
       "version": 1,
       "chest": {
-        "name": "High Consul Vault",
+        "name": "High Consul’s Vault",
         "pos": [
           18,
           64,
