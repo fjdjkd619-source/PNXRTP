@@ -244,6 +244,50 @@ public final class ColdPendingNativePreflight {
         require(expected.hasWalProjections(),"v3 native proof required");
         return verify(level,expected,requested,roots,physical,frozenTicks);
     }
+    /** Separate read-only SETTLED+hold proof. Requires independently supplied
+     * final terrain; the observed cold receipt alone is not authority. */
+    static Proof verifyWalBoundHeldSettlement(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,List<PhysicsIntent>> roots,Map<ChunkPos,Chunk> physical,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> ticks,Map<ChunkPos,String> finalTerrain)throws IOException{
+        require(expected.hasWalProjections()&&!ticks.isEmpty()&&!finalTerrain.isEmpty(),"exact held v3 final proof required");
+        return verifyCheckpoint(level,expected,requested,roots,physical,ticks,finalTerrain);
+    }
+    /** Exact pin before observation, no public scope or effect replay. */
+    static InitialPhysicsGroupReceipt recoverWalBoundHeldSettlement(Level level,InitialPhysicsGroupReceipt expected,
+            Collection<ChunkPos> requested,Map<ChunkPos,List<PhysicsIntent>> roots,Map<ChunkPos,Chunk> physical,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> ticks,Map<ChunkPos,String> independentlyFinalTerrain,
+            Level.ColdGenerationReservation.SettlementCheckpoint completeOrVerifyAck,
+            Level.ColdGenerationReservation.SettlementCheckpoint verifyAck)throws Exception{
+        physical=Map.copyOf(physical);ticks=Map.copyOf(ticks);var finalTerrain=Map.copyOf(independentlyFinalTerrain);
+        require(expected.hasWalProjections()&&!ticks.isEmpty()&&!finalTerrain.isEmpty()
+                &&physical.keySet().equals(Set.copyOf(expected.owners())),"exact held v3 recovery owners");
+        var hold=NativeFrozenTickCheckpoint.requireBoundHold(expected,ticks);
+        var reservation=level.reserveColdGenerationOwnersWithFrozenTicks(hold,physical.values());
+        var owners=physical;
+        Proof proof;
+        try{
+            proof=verifyWalBoundHeldSettlement(level,expected,requested,roots,owners,ticks,finalTerrain);
+            reservation.requireExactColdOwners();
+        }catch(IOException|RuntimeException|Error failure){reservation.close();throw failure;}
+        var receipt=expected.beginNativeEffects().settleWithNativeEffects(settledEffectsDigest(finalTerrain));
+        // No try-with-resources after activation: an uncertain active failure
+        // must never drop its pins or fall back to individual persistence.
+        try{
+            reservation.releaseVerifiedHeldSettlement(()->{
+                verifySettlementSnapshot(level,proof,owners,receipt,finalTerrain,true,false);
+                completeOrVerifyAck.run();verifyAck.run();
+            },()->{
+                verifySettlementSnapshot(level,proof,owners,receipt,finalTerrain,true,true);
+                verifyAck.run();
+            });
+            return receipt;
+        }catch(Exception|Error failure){
+            // Pre-activation refusal can safely unpin; activated close rejects
+            // and keeps the durable quarantine. Preserve the primary error.
+            try{reservation.close();}catch(RuntimeException|Error refusal){if(refusal!=failure)failure.addSuppressed(refusal);}
+            throw failure;
+        }
+    }
     private static boolean hasFrozenQueue(Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks,LevelDBKeyUtil key){
         return !frozenTicks.isEmpty()&&(key==LevelDBKeyUtil.PENDING_TICKS||key==LevelDBKeyUtil.RANDOM_TICKS);
     }
@@ -253,8 +297,19 @@ public final class ColdPendingNativePreflight {
     private static Proof verify(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
             Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks)throws IOException{
-        Objects.requireNonNull(level);Objects.requireNonNull(expected);frozenTicks=Map.copyOf(frozenTicks);
+        return verifyCheckpoint(level,expected,requested,independentlyClosedRoots,physical,frozenTicks,Map.of());
+    }
+
+    private static Proof verifyCheckpoint(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks,Map<ChunkPos,String> finalTerrain)throws IOException{
+        Objects.requireNonNull(level);Objects.requireNonNull(expected);frozenTicks=Map.copyOf(frozenTicks);finalTerrain=Map.copyOf(finalTerrain);
+        boolean settled=!finalTerrain.isEmpty();
         require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&expected.hasFrozenTicks()==!frozenTicks.isEmpty(),"native PENDING receipt/queue mode mismatch");
+        if(settled)require(expected.hasWalProjections()&&finalTerrain.keySet().equals(Set.copyOf(expected.owners()))
+                &&finalTerrain.values().stream().allMatch(v->v.matches("[0-9a-f]{64}")),"exact independent held final terrain required");
+        var expectedDurable=settled?expected.beginNativeEffects().settleWithNativeEffects(settledEffectsDigest(finalTerrain)):expected;
+
         require(level.getServer().isPrimaryThread()&&!level.getServer().isLevelThreadMode(),"exclusive primary-thread diagnostic scope only");
         require(level.getDimension()==0&&level.getDimensionData().getMinSectionY()==-4&&level.getDimensionData().getMaxSectionY()==19,"unsupported native dimension/height");
         require(level.getProvider() instanceof LevelDBProvider,"native LevelDB provider required");
@@ -305,12 +360,14 @@ public final class ColdPendingNativePreflight {
                 String raw=terrainDigest(p,c,db,options,true);
                 String live=terrainDigest(p,c,db,options,false);
                 require(raw.equals(live),"raw/live two-layer terrain differs "+p);
-                require(raw.equals(expected.members().stream().filter(m->m.target().equals(p)).findFirst().orElseThrow().projectionSha256()),"native baseline terrain differs "+p);
+                String baseline=expected.members().stream().filter(m->m.target().equals(p)).findFirst().orElseThrow().projectionSha256();
+                require(raw.equals(settled?finalTerrain.get(p):baseline),(settled?"native independent held final terrain differs ":"native baseline terrain differs ")+p);
+                if(settled)require(receipt.equals(expectedDurable.encode()),"native held SETTLED effect receipt differs "+p);
                 terrains.put(p,raw);
-                projections.put(p,new InitialPhysicsOwnerClosure.Projection(p,raw,List.copyOf(independentlyClosedRoots.get(p))));
+                projections.put(p,new InitialPhysicsOwnerClosure.Projection(p,baseline,List.copyOf(independentlyClosedRoots.get(p))));
             }
-            require(InitialPhysicsGroupReceipt.recover(expected,receipts)==InitialPhysicsGroupReceipt.Recovery.DISPATCH_NOT_STARTED,
-                    "raw common receipt is not exact PENDING");
+            require(InitialPhysicsGroupReceipt.recover(expected,receipts)==(settled?InitialPhysicsGroupReceipt.Recovery.NATIVE_EFFECTS_SETTLED:InitialPhysicsGroupReceipt.Recovery.DISPATCH_NOT_STARTED),
+                    settled?"raw common receipt is not exact held SETTLED":"raw common receipt is not exact PENDING");
             expected.verifyInputs(world,requested,projections);
         }
         // Observational recheck only; there is still no mutation lease.

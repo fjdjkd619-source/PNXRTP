@@ -9,12 +9,13 @@ import java.util.*;
 /** Separate journal-aware v3 bridge. Existing empty/frozen native diagnostics
  * remain independently buildable. Only the existing narrow player-free,
  * actor-free, dry-native runtime scope is admitted; generalized production
- * scheduling and SETTLED-with-hold recovery are not yet authorized. */
+ * scheduling remains unauthorized. */
 public final class WalBoundColdPendingPreflight {
     private WalBoundColdPendingPreflight(){}
     private static void require(boolean good,String reason){if(!good)throw new IllegalStateException(reason);}
     private record Inputs(String world,Map<ChunkPos,String> digests,Map<ChunkPos,List<PhysicsIntent>> roots){}
-    private static Inputs inputs(Level level,InitialPhysicsGroupReceipt expected,PlacementJournal journal,boolean acknowledged)throws IOException{
+    private enum AckMode{NONE,ALL,ANY}
+    private static Inputs inputs(Level level,InitialPhysicsGroupReceipt expected,PlacementJournal journal,AckMode acknowledged)throws IOException{
         Objects.requireNonNull(journal);require(expected.hasWalProjections()&&expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING,
                 "exact WAL-bound PENDING receipt required");
         String world=level.getName()+"|"+level.getSeed()+"|dimension="+level.getDimension();
@@ -24,7 +25,8 @@ public final class WalBoundColdPendingPreflight {
             for(var record:records){require(world.equals(record.key().worldKey()),"foreign WAL placement world");anchors.add(record.key().anchor());}
             for(var anchor:anchors)require(journal.isAnchorCompleted(world,anchor),"incomplete WAL source anchor "+anchor);
             String digest=PlacementDigest.compute(records,p);
-            require(digest.equals(journal.placementDigestFor(p))&&journal.isChunkApplied(world,p,digest)==acknowledged,"WAL projection or acknowledgement changed "+p);
+            require(digest.equals(journal.placementDigestFor(p))&&(acknowledged==AckMode.ANY
+                    ||journal.isChunkApplied(world,p,digest)==(acknowledged==AckMode.ALL)),"WAL projection or acknowledgement changed "+p);
             digests.put(p,digest);roots.put(p,PlacementProjection.resolvePhysics(records,p));
         }
         expected.verifyWalProjections(digests);
@@ -33,9 +35,9 @@ public final class WalBoundColdPendingPreflight {
     /** Read-only bridge; cannot by itself authorize a lease. */
     public static ColdPendingNativePreflight.Proof verify(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
             Map<ChunkPos,Chunk> physical,Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks,PlacementJournal journal)throws IOException{
-        var original=inputs(level,expected,journal,false);
+        var original=inputs(level,expected,journal,AckMode.NONE);
         var proof=ColdPendingNativePreflight.verifyWalBoundNativeReadOnly(level,expected,requested,original.roots(),physical,frozenTicks);
-        require(original.equals(inputs(level,expected,journal,false)),"WAL changed during native observation");
+        require(original.equals(inputs(level,expected,journal,AckMode.NONE)),"WAL changed during native observation");
         return proof;
     }
     /** Exact v3 private lease. PENDING can activate only against independently
@@ -46,10 +48,10 @@ public final class WalBoundColdPendingPreflight {
     public static ColdPendingNativePreflight.Reservation reserve(Level level,InitialPhysicsGroupReceipt expected,
             Collection<ChunkPos> requested,Map<ChunkPos,Chunk> physical,
             Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> ticks,PlacementJournal journal)throws IOException{
-        var original=inputs(level,expected,journal,false);
+        var original=inputs(level,expected,journal,AckMode.NONE);
         var binding=new ColdPendingNativePreflight.WalBinding(){
             @Override public void verifyUnacknowledged()throws IOException{
-                require(original.equals(inputs(level,expected,journal,false)),"WAL changed before native group action");
+                require(original.equals(inputs(level,expected,journal,AckMode.NONE)),"WAL changed before native group action");
             }
             @Override public void acknowledgeHeld()throws IOException{
                 verifyUnacknowledged();
@@ -57,9 +59,24 @@ public final class WalBoundColdPendingPreflight {
                 require(ack.keySet().equals(original.digests().keySet()),"incomplete durable group ACK");
             }
             @Override public void verifyAcknowledged()throws IOException{
-                require(original.equals(inputs(level,expected,journal,true)),"WAL changed after group acknowledgement");
+                require(original.equals(inputs(level,expected,journal,AckMode.ALL)),"WAL changed after group acknowledgement");
             }
         };
         return ColdPendingNativePreflight.reserveWalBound(level,expected,requested,original.roots(),physical,ticks,binding);
+    }
+    /** Recover only an independently certified, exact SETTLED+hold group.
+     * Native effects are never replayed. A valid WAL prefix is completed,
+     * already acknowledged members are idempotent, and raw hold removal is
+     * strictly after acknowledgement and before the ordinary lifecycle. */
+    public static InitialPhysicsGroupReceipt recoverHeldSettled(Level level,InitialPhysicsGroupReceipt expected,
+            Collection<ChunkPos> requested,Map<ChunkPos,Chunk> physical,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> ticks,Map<ChunkPos,String> independentlyFinalTerrain,
+            PlacementJournal journal)throws Exception{
+        var original=inputs(level,expected,journal,AckMode.ANY);
+        return ColdPendingNativePreflight.recoverWalBoundHeldSettlement(level,expected,requested,original.roots(),physical,ticks,independentlyFinalTerrain,()->{
+            require(original.equals(inputs(level,expected,journal,AckMode.ANY)),"WAL changed before held recovery ACK");
+            var ack=journal.appendSettledGroupApplied(original.world(),original.digests());
+            require(ack.keySet().equals(original.digests().keySet()),"incomplete held recovery ACK");
+        },()->require(original.equals(inputs(level,expected,journal,AckMode.ALL)),"held recovery WAL ACK changed"));
     }
 }

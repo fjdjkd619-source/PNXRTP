@@ -85,7 +85,7 @@ public class NativeColdPendingAdmissionProbe extends PluginBase {
                 must(!ClassLoader.class.getModule().isOpen("java.lang",getClass().getModule()),"unexpected Java module open flag");
                 getServer().getPluginManager().registerEvents(new LoadListener(this),this);
                 mode="cold-private-settled";
-            }else if(Set.of("cold-private-settle","cold-private-settled","cold-private-precommit","cold-private-postsync","cold-private-postsync-red").contains(mode)){
+            }else if(Set.of("cold-private-settle","cold-private-settled","cold-private-precommit","cold-private-postsync","cold-private-postsync-red","cold-wal-held-recover").contains(mode)){
                 var listener=new LoadListener(this);
                 getServer().getPluginManager().registerEvent(org.powernukkitx.event.level.ChunkLoadEvent.class,listener,
                         org.powernukkitx.event.EventPriority.NORMAL,(l,event)->listener.onChunkLoad((org.powernukkitx.event.level.ChunkLoadEvent)event),this);

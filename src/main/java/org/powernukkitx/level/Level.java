@@ -3668,6 +3668,49 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                 level.coldGenerationAccess.remove();
                 settling=false;
             }
+            finishVerifiedPublication();
+        }
+
+        /** Resume only a separately verified durable SETTLED+hold checkpoint.
+         * No effect batch is reconstructed, scheduled, or run. The caller must
+         * prove exact raw/live native settlement and complete the external
+         * durable acknowledgement while the serialized hold still exists. */
+        @ApiStatus.Internal
+        public void releaseVerifiedHeldSettlement(SettlementCheckpoint beforeRelease,
+                SettlementCheckpoint afterDurableReadback)throws Exception{
+            requireExactColdOwners();
+            if(activated||settling||durableReleased||coldBatch!=null||level.coldGenerationAccess.get()!=null)
+                throw new IllegalStateException("Invalid held settlement recovery reentry");
+            if(!(level.getProvider() instanceof LevelDBProvider provider))
+                throw new IllegalStateException("Cold settlement requires native LevelDB");
+            activate();
+            settling=true;level.coldGenerationAccess.set(this);
+            try{
+                requireIdleRecoveredSettlement();
+                beforeRelease.run();
+                requireIdleRecoveredSettlement();
+                provider.getStorage().writePrivateGenerationGroupDurableAndReleaseHold(List.copyOf(owners.values()),hold);
+                durableReleased=true;
+                afterDurableReadback.run();
+                for(Chunk c:owners.values())if(c.hasPersistentGenerationPublicationHold()||!c.isGenerationPublicationPending())
+                    throw new IllegalStateException("Native recovered settlement retained an invalid hold");
+            }finally{
+                level.coldGenerationAccess.remove();settling=false;
+            }
+            finishVerifiedPublication();
+        }
+        private void requireIdleRecoveredSettlement(){
+            requireExactActive();
+            if(coldBatch!=null)throw new IllegalStateException("Recovered settlement must not have a native effect batch");
+            for(var p:level.ownedVerticalGravel.values())if(owners.get(p.chunk().getIndex())==p.chunk())
+                throw new IllegalStateException("Recovered settlement has an active native effect");
+            for(Chunk c:owners.values())if(!c.isPrivateColdRuntimeSettled(this,hold))
+                throw new IllegalStateException("Recovered settlement still has actor/tile/tick work");
+            if(level.hasQueuedNormalUpdatesForColdOwners(owners.values()))
+                throw new IllegalStateException("Recovered settlement normal queue not empty");
+        }
+
+        private void finishVerifiedPublication(){
             // All raw members committed and independently checked. Standard
             // provider/ChunkLoadEvent/loader lifecycle only runs now, never
             // under the private access scope. Transient availability remains

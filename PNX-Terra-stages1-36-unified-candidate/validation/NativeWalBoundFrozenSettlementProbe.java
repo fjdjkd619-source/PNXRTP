@@ -68,6 +68,43 @@ public final class NativeWalBoundFrozenSettlementProbe extends NativeColdPending
         return null;
     }
     @Override void run()throws Exception{
+        if(mode.equals("cold-wal-held-wrong-wal")){
+            inaccessible();var j=journal();var finalTerrain=finalTerrainProof(true);
+            var settled=expected.beginNativeEffects().settleWithNativeEffects(ColdPendingNativePreflight.settledEffectsDigest(finalTerrain));
+            runtimeReceipt(settled);
+            var p=TARGET;String world=level.getName()+"|"+level.getSeed()+"|dimension="+level.getDimension();
+            var state=org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec.encode(org.powernukkitx.block.BlockDirt.PROPERTIES.getDefaultState());
+            j.appendPlacement(new PlacementRecord(new PlacementKey(world,20261228,p,"private_group_fixture","foreign_late_projection",p.x()*16+8,190,p.z()*16+8,0,9),
+                    java.util.List.of(new BlockWrite(p.x()*16+8,190,p.z()*16+8,0,state))));
+            try{WalBoundColdPendingPreflight.recoverHeldSettled(level,expected,REQUESTED,chunks,frozenTicks,finalTerrain,j);
+                throw new AssertionError("altered held WAL recovered");}
+            catch(IllegalStateException|IllegalArgumentException refused){getLogger().info("WAL_BOUND_CHANGED_RECOVERY_WAL_REFUSED "+refused.getMessage());}
+            inaccessible();runtimeReceipt(settled);must(j.stats().appliedChunkCount()==0,"altered held WAL ACK escaped");
+            getLogger().info("WAL_BOUND_HELD_WRONG_WAL_RECOVERY_REFUSED");return;
+        }
+        if(mode.equals("cold-wal-held-recover")||mode.equals("cold-wal-pending-recovery-refusal")){
+            inaccessible();var j=journal();long oldCount=j.stats().appliedChunkCount();
+            boolean pending=mode.equals("cold-wal-pending-recovery-refusal");
+            var finalTerrain=finalTerrainProof(!pending);
+            if(pending){
+                try{WalBoundColdPendingPreflight.recoverHeldSettled(level,expected,REQUESTED,chunks,frozenTicks,finalTerrain,j);
+                    throw new AssertionError("PENDING entered settled recovery");}
+                catch(IllegalStateException refused){must(refused.getMessage().contains("held final terrain"),"wrong PENDING refusal "+refused);}
+                inaccessible();runtimeReceipt(expected);must(j.stats().appliedChunkCount()==0,"PENDING ACK escaped");
+                getLogger().info("WAL_BOUND_PENDING_SETTLEMENT_RECOVERY_REFUSED");return;
+            }
+            var settled=expected.beginNativeEffects().settleWithNativeEffects(ColdPendingNativePreflight.settledEffectsDigest(finalTerrain));
+            runtimeReceipt(settled);
+            var wrong=new java.util.TreeMap<>(finalTerrain);wrong.put(TARGET,"0".repeat(64));
+            try{WalBoundColdPendingPreflight.recoverHeldSettled(level,expected,REQUESTED,chunks,frozenTicks,wrong,j);
+                throw new AssertionError("incorrect held final proof accepted");}
+            catch(IllegalStateException refused){must(refused.getMessage().contains("held final terrain")||refused.getMessage().contains("held SETTLED effect receipt"),"wrong held final refusal "+refused);}
+            inaccessible();must(j.stats().appliedChunkCount()==oldCount,"wrong held proof appended ACK");
+            var actual=WalBoundColdPendingPreflight.recoverHeldSettled(level,expected,REQUESTED,chunks,frozenTicks,finalTerrain,j);
+            must(actual.equals(settled),"recovered final receipt changed");verifySettled(actual);
+            getLogger().info("WAL_BOUND_HELD_RECOVERY_PASS initialACK="+oldCount+" finalACK=4 nativeEffectsReplayed=0");
+            return;
+        }
         boolean postForce=mode.equals("cold-wal-held-settled-acked");
         if(!postForce&&!mode.equals("cold-wal-held-settled")){super.run();return;}
         inaccessible();
