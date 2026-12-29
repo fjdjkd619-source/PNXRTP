@@ -7,11 +7,12 @@ from compose_natural_draft import check_geometry
 from terrain_clearance import clear_supported_paths
 from preview import route_audit,render,PALETTE
 PALETTE.update({'orange_stained_glass':(220,137,68),'red_terracotta':(155,65,41),'spruce_planks':(115,82,53),'stripped_spruce_log':(155,113,70),'spruce_leaves':(54,85,62),'oxidized_copper':(80,151,117)})
+PALETTE.update({'spruce_planks':(115,82,53),'stripped_spruce_log':(155,113,70),'spruce_leaves':(54,85,62),'oxidized_copper':(80,151,117),'bone_block':(225,219,196),'tuff':(117,125,109)})
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'rimepass_cliff_town':('rimepass_cliff_town',[107,63,77],166483,126404,22,0,'d462b34e53b7707e2ccd9a3fc1027aec29140607','90f399e0abd30e0b222bbbb07ffce4855e41796c0c48c2c5252b6219774bd98e'),
-    'wyrmjaw_ossuary':('wyrmjaw_ossuary',[55,50,60],36967,26649,14,18,'60150b5b07a6f309317b4ac6b3ac201b56997634','413b689b5204d9b328525fe8157c51c174a1e5168dd37a71a31aa11ee87d0fd1'),
+    'rimepass_cliff_town':('rimepass_cliff_town',[128,69,81],222169,182259,27,207,'0b82b49d9f759ae76bbb6bf40b1d69c47b070cf4','dcfc9c1a56cd4ff2152942543ad549d27a58256d197a6f6c4f17099931915d34'),
+    'wyrmjaw_ossuary':('wyrmjaw_ossuary',[65,66,60],68272,56914,15,18,'92122bff5fde0224678980ef36f03e9084f63de2','445e06638f91cefb787b0415aea1807bf783a118cd702cd0964833cd1685d245'),
     'sunring_trials':('sunring_trials',[75,56,76],80143,71628,18,0,'01a8b7afff11647031863d95c3eddb385e099758','b0b93a3b8bb5d4d478e1f55c4009cd8c1e6d2a668f567641d565794f8e738688'),
 }
 
@@ -41,8 +42,8 @@ def main(output=None):
         try:check_geometry(n)
         except ValueError as exc:assert 'disconnected' in str(exc)
         else:raise AssertionError('disconnected negative accepted')
-        if key=='wyrmjaw_ossuary':
-            wet=(9,-21,26)
+        if key in ('wyrmjaw_ossuary','rimepass_cliff_town'):
+            wet=(9,-21,26) if key=='wyrmjaw_ossuary' else (8,-1,0)
             leak=copy.deepcopy(v);assert leak.names[leak.at(*wet)]=='water'
             leak.set(wet[0],wet[1]-1,wet[2],'air')
             try:check_geometry(leak)
