@@ -44,8 +44,13 @@ public final class RegisteredStormglassSiteSearch {
 
     @SuppressWarnings({"rawtypes","unchecked"})
     public static void main(String[] args)throws Exception{
-        if(args.length!=4)throw new IllegalArgumentException("regional proof, guard proof, new TSV, sites-per-seed (1..48)");
+        if(args.length!=4&&args.length!=5&&args.length!=8)throw new IllegalArgumentException("regional proof, guard proof, new TSV, sites-per-seed (1..48)");
         Path proof=Path.of(args[0]),guardProof=Path.of(args[1]),out=Path.of(args[2]);
+        boolean trial=args.length>=5&&args[4].equals("--northern-trial");
+        boolean northern=trial||args.length>=5&&args[4].equals("--northern");must(args.length==4||northern,"unknown mode");
+        boolean targeted=args.length==8;long wantedSeed=targeted?Long.parseLong(args[5]):0;int wantedX=targeted?Integer.parseInt(args[6]):0,wantedZ=targeted?Integer.parseInt(args[7]):0;
+        String featureId=northern?"FANTASY_STORMGLASS_NORTHERN_OBSERVATORIES":FEATURE;
+        int width=northern?1792:WIDTH,padding=northern?256:PADDING,salt=northern?56812:SALT;
         int cap=Integer.parseInt(args[3]);must(cap>=1&&cap<=48,"bounded search");
         Registries.BLOCK.init();Registries.BIOME.init();
         var platform=PNXPlatform.getInstance();var loaded=platform.getConfigRegistry().entries();must(loaded.size()==1,"pack count");
@@ -59,7 +64,7 @@ public final class RegisteredStormglassSiteSearch {
         for(var biome:provider.getBiomes()){
             var props=biome.getContext().get(key);Map<?,?> stageMap=(Map<?,?>)props.getClass().getMethod("getFeatures").invoke(props);
             var items=(List<?>)stageMap.get(stage);if(items==null)continue;
-            for(var item:items){Feature f=(Feature)item;if(f.getID().equals(FEATURE))registered=f;}
+            for(var item:items){Feature f=(Feature)item;if(f.getID().equals(featureId))registered=f;}
         }
         must(registered!=null,"registered feature missing");
         final Feature target=registered;
@@ -80,13 +85,15 @@ public final class RegisteredStormglassSiteSearch {
         try(var writer=Files.newBufferedWriter(out,StandardOpenOption.CREATE_NEW)){
             writer.write("seed\tx\ty\tz\tbiome\tverdict\tunstable_or_unsupported_below_final_foot\tgoals\treads\twrites\tsupport\tbase_chunks\tlast_guard_read\n");
             for(long seed:new long[]{20261227,20261228}){
+                if(targeted&&seed!=wantedSeed)continue;
                 int grid=0,sites=0,accepted=0;
                 SEARCH:for(int ring=0;ring<=35;ring++)for(int gx=-ring;gx<=ring;gx++)for(int gz=-ring;gz<=ring;gz++){
                     if(Math.max(Math.abs(gx),Math.abs(gz))!=ring)continue;
                     grid++;
-                    Random rand=new Random((MathUtil.murmur64(MathUtil.squash(gx,gz))^seed)+SALT);
-                    int x=gx*(WIDTH+PADDING)+rand.nextInt(WIDTH),z=gz*(WIDTH+PADDING)+rand.nextInt(WIDTH);
+                    Random rand=new Random((MathUtil.murmur64(MathUtil.squash(gx,gz))^seed)+salt);
+                    int x=gx*(width+padding)+rand.nextInt(width),z=gz*(width+padding)+rand.nextInt(width);
                     must(target.getDistributor().matches(x,z,seed),"native distributor mismatch");
+                    if(targeted&&(x!=wantedX||z!=wantedZ))continue;
                     int tx=Math.floorDiv(x,resolution)*resolution,tz=Math.floorDiv(z,resolution)*resolution;
                     int bx=tx+(blend?(int)(sampler.noise(seed,tx,tz)*amplitude):0),bz=tz+(blend?(int)(sampler.noise(seed+1,tx,tz)*amplitude):0);
                     Map<Point,NativeTidalTerrain.Capture> cache=new HashMap<>();
@@ -107,7 +114,7 @@ public final class RegisteredStormglassSiteSearch {
                     List<Range> ranges=new ArrayList<>();
                     provider.getColumn(bx,bz,locatorWorld).forRanges(resolution,(min,max,biome)->{
                         try{var props=biome.getContext().get(key);Map<?,?> stageMap=(Map<?,?>)props.getClass().getMethod("getFeatures").invoke(props);
-                            var items=(List<?>)stageMap.get(stage);if(items!=null)for(var item:items){Feature f=(Feature)item;if(f.getID().equals(FEATURE))ranges.add(new Range(min,max,biome.getID(),f));}}
+                            var items=(List<?>)stageMap.get(stage);if(items!=null)for(var item:items){Feature f=(Feature)item;if(f.getID().equals(featureId))ranges.add(new Range(min,max,biome.getID(),f));}}
                         catch(ReflectiveOperationException e){throw new IllegalStateException(e);}
                     });
                     for(var range:ranges){
@@ -154,7 +161,7 @@ public final class RegisteredStormglassSiteSearch {
                                     var want=expected.get(e.getKey());must(want!=null&&NativeTidalTerrain.id(want).equals(NativeTidalTerrain.id(e.getValue())),"actual guarded cell mismatch "+e.getKey());
                                     if(e.getValue() instanceof PNXBlockEntityState)actors++;
                                 }
-                                must(actors==8,"native actor count");
+                                must(actors==(trial?9:8),"native actor count");
                                 var placed=new Shape(writes,goals,shape.minX(),shape.maxX(),shape.minY()-12,shape.maxY(),shape.minZ(),shape.maxZ());
                                 var visited=route(placed,locatorWorld,x,y,z);
                                 reachable=(int)goals.stream().filter(g->visited.contains(g.pos())).count();
