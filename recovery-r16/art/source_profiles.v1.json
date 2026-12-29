@@ -878,6 +878,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "aureate_reliquary",
+      "sourcePath": "recovery-r16/art/flagship_aureate_reliquary.py",
+      "gitBlobSha1": "850e8dc265289c82cc15a80b20c69c15a66609ac",
+      "featureRootId": "fantasy_aureate_reliquary",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/aureate_reliquary.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=351",
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=85x82x85; explicit_cells=87302; occupied_nonair=63254",
+          "two exact repeated row SHA256 13a8d43d8955b1d68c0a7e5d06f6349f908a78490f76c94f83100e98a3f916ab",
+          "negative disconnected rejected",
+          "monumental central hollow spire, suspended galleries at different heights, functional spiral and landings, garden arcades, four flying buttresses, carved window relief and secret buried chamber; exact remote helpers executed after cloud restart; final exterior render inspected"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
