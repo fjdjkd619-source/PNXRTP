@@ -31,14 +31,15 @@ def masonry_house(v,cx,cz,floor,rx,rz,h,theme):
     if theme==0:
         for x in range(cx-rx-1,cx+rx+2):
             y=floor+8+round(h*(1-abs(x-cx)/(rx+1)))
-            v.box(x,y-2,cz-rz-1,x,y,cz+rz+1,TEAL if x%3 else CUT)
-        v.box(cx-1,floor+8+h,cz-rz-1,cx+1,floor+8+h,cz+rz+1,GOLD)
+            v.box(x,y-2,cz-rz-1,x,y,cz+rz+1,'spruce_planks' if x%3 else WOOD)
+        v.box(cx-1,floor+8+h,cz-rz-1,cx+1,floor+8+h,cz+rz+1,COPPER)
         v.box(cx-rx+2,floor+1,cz-rz+2,cx-rx+3,floor+3,cz+rz-2,BOOK)
     elif theme==1:
         v.box(cx-rx-1,floor+8,cz-rz-1,cx+rx+1,floor+8,cz+rz+1,IVORY)
         for y in range(floor+9,floor+9+h):
             q=y-floor-9;r=max(1,int(rx*(1-q/h)))
-            v.octagon(cx,cz,y,y,r,PRISM,max(1,r-2))
+            v.octagon(cx,cz,y,y,r,'oxidized_copper')
+            for dx,dz in ((r,0),(-r,0),(0,r),(0,-r)):v.set(cx+dx,y,cz+dz,IVORY)
         v.disk(cx,cz,floor+9+h,floor+9+h,2,CUT)
         v.column(cx,cz,floor+8,floor+10+h,CUT)
         finial(v,cx,cz,floor+10+h,AMETHYST)
@@ -46,24 +47,62 @@ def masonry_house(v,cx,cz,floor,rx,rz,h,theme):
     else:
         for z in range(cz-rz-1,cz+rz+2):
             y=floor+8+round(h*(1-(abs(z-cz)/(rz+1))**2))
-            v.box(cx-rx-1,y-2,z,cx+rx+1,y,z,COPPER if z%3 else CUT)
-        v.box(cx-rx-1,floor+7+h,cz-1,cx+rx+1,floor+8+h,cz+1,GOLD)
+            v.box(cx-rx-1,y-2,z,cx+rx+1,y,z,BRICK if z%3 else STONE)
+        v.box(cx-rx-1,floor+7+h,cz-1,cx+rx+1,floor+8+h,cz+1,COPPER)
         v.box(cx-rx+2,floor+1,cz-2,cx-rx+4,floor+2,cz+2,WOOD)
     v.box(cx+rx-3,floor+1,cz-rz+2,cx+rx-2,floor+1,cz-rz+4,WOOD)
     v.set(cx+rx-2,floor+2,cz-rz+3,LANTERN)
+    # individual regional wall techniques: exposed timbers, carved stone niches and sculptural frames
+    for z in (cz-rz,cz+rz):
+        for x in range(cx-rx+2,cx+rx-1,4):
+            if abs(x-cx)<3 and z==cz+rz:continue
+            if theme==0:
+                v.line((x-1,floor+2,z),(x+1,floor+6,z),LOG)
+                v.box(x-1,floor+6,z-1,x+1,floor+6,z+1,WOOD)
+            elif theme==1:
+                v.box(x-1,floor+2,z-1,x+1,floor+2,z+1,IVORY)
+                v.box(x-1,floor+6,z-1,x+1,floor+6,z+1,IVORY)
+            else:
+                v.box(x-2,floor+2,z-1,x+2,floor+2,z+1,BRICK)
+                v.box(x-2,floor+6,z-1,x+2,floor+6,z+1,BRICK)
+    # small upper dormers on tall buildings, not repeated on low street roofs
+    if floor>=24 and theme!=1:
+        for zz in (cz-2,cz+2):
+            x=cx+rx-2
+            y=floor+8
+            v.box(x-2,y,zz-1,x+2,y+4,zz+1,WOOD)
+            v.box(x+2,y+1,zz,x+2,y+3,zz,ICE)
+            v.box(x-3,y+5,zz-2,x+3,y+5,zz+2,BRICK)
+            v.box(x-2,y+6,zz-1,x+2,y+6,zz+1,WOOD)
 
 def rimepass_cliff_town():
-    v=Voxels(radius=65,low=-13,high=90)
+    v=Voxels(radius=75,low=-21,high=98)
     # Two distinct mountains separated by a canyon. Flat valley floor and
     # stone ramps protect structural connectivity across the schematic.
-    v.box(-51,-4,-38,51,0,38,DARK)
+    # two independently rooted alpine ridges, irregular eroded edge and narrow valley floor
+    for side in (-1,1):
+        cx=side*33
+        for y in range(-15,1):
+            fac=((y+16)/16)**.64
+            for x in range(cx-25,cx+26):
+                for z in range(-40,41):
+                    d=(x-cx)**2/625+z*z/1600
+                    if d<.94 and d<fac+.06*math.sin(x*.71+z*.43)+.04*math.cos(z*1.1-x*.4):
+                        v.set(x,y,z,BASALT if (x+y+z)%4 else DARK)
+    v.box(-18,-5,-38,18,0,38,STONE)
+    # valley floor is not a vast rectangular plinth; retain a narrow support for roads and bridges
+    for x,z,h in ((-53,-18,6),(-51,16,5),(54,-11,7),(51,25,4)):
+        for y in range(-12,h+1):
+            r=max(2,round(10*((y+13)/(h+13))**.65))
+            v.octagon(x,z,y,y,r,STONE if y<h else SNOW)
+        v.column(x,z,h+1,h+6,LOG);v.disk(x,z,h+6,h+7,3,'spruce_leaves')
     for side in (-1,1):
         cx=side*33
         for x in range(cx-18,cx+19):
             for z in range(-35,36):
                 d=((x-cx)/19)**2+(z/37)**2
                 if d<=1:
-                    h=round(11+14*max(0,1-d)**0.7)
+                    h=min(24,round(11+14*max(0,1-d)**0.7+2*math.sin(x*.7+z*.51)))
                     for y in range(1,h+1):
                         v.set(x,y,z,BASALT if (x+y+z)%4 else DARK)
         # Platform facades step down towards valley; above each a walkable
@@ -114,7 +153,7 @@ def rimepass_cliff_town():
     # Lower inhabited town: six different buildings, open axial streets and
     # markets, placemaking details rather than identical residential rows.
     for cx,cz,rx,rz,h,t in [(-40,16,7,6,6,0),(-40,-17,7,5,4,2),(-24,-17,5,6,5,1),(40,16,7,6,4,2),(40,-17,7,5,6,0),(24,-17,5,6,5,1)]:
-        masonry_house(v,cx,cz,12,rx,rz,min(h,2),t)
+        masonry_house(v,cx,cz,12,rx,rz,min(h,3),t)
     for side in (-1,1):
         cx=side*30
         mosaic(v,cx,0,12,7,CUT,PRISM)
@@ -236,8 +275,122 @@ def rimepass_cliff_town():
     v.box(28,13,-16,42,15,-14,AIR)
     v.box(-33,25,-20,-28,28,-17,AIR);v.box(-33,24,-20,-28,24,-17,CUT)
     v.box(-33,25,-15,-20,27,-14,AIR);v.box(-33,24,-15,-20,24,-14,CUT)
+    # glacier meltwater beside valley road, natural narrowing in banks and real sealed stream
+    for z in range(-35,36):
+        cx=8+round(1.5*math.sin(z/6))
+        v.box(cx-2,-2,z,cx+2,-2,z,PRISM)
+        v.box(cx-1,-1,z,cx+1,-1,z,WATER)
+        if abs(z)>5:v.box(cx-1,0,z,cx+1,0,z,AIR)
+        for x in (cx-2,cx+2):v.column(x,z,-1,0,STONE)
+        if z%4==0:v.set(cx-2,1,z,MOSS)
+    for z in (-35,35):
+        cx=8+round(1.5*math.sin(z/6));v.box(cx-2,-1,z,cx+2,-1,z,PRISM)
+    # seal transitions where the meandering centre changes by one cell
+    for z in range(-34,35):
+        cx=8+round(1.5*math.sin(z/6))
+        for dz in (-1,1):
+            nx=8+round(1.5*math.sin((z+dz)/6))
+            for x in range(cx-1,cx+2):
+                if not nx-1<=x<=nx+1:v.set(x,-1,z+dz,STONE)
+    # local rock-cut balconies on picturesque cliff flanks, real civic observation areas
+    for side in (-1,1):
+        x=side*51
+        for z in (-10,15):
+            v.box(x-3,24,z-5,x+3,24,z+5,WOOD)
+            for dx in (-2,2):
+                for zz in (z-4,z+4):
+                    pillar(v,x+dx,zz,25,32,LOG,IVORY)
+                    v.line((x-side*4,15,zz),(x+dx,24,zz),STONE,1)
+            for zz in range(z-5,z+6):
+                yy=33+round(4*(1-((zz-z)/5)**2))
+                v.box(x-4,yy-2,zz,x+4,yy,zz,'spruce_planks')
+            v.box(x-4,37,z-1,x+4,37,z+1,COPPER)
+            v.box(x-3,25,z-6,x+3,25,z-6,CUT)
+            v.box(x-3,25,z+6,x+3,25,z+6,CUT)
+            v.box(min(x,side*46),24,z-1,max(x,side*46),24,z+1,CUT)
+            v.box(min(x,side*46),25,z-1,max(x,side*46),27,z+1,AIR)
+            if (side,z) in ((-1,-10),(1,15)):pass
+    # additional small gardens climbing below each civic shelf, sculptural local geology
+    for side in (-1,1):
+        for z,h in ((-32,4),(-4,7),(31,3)):
+            cx=side*42
+            for y in range(-5,h+1):
+                rr=max(2,round(8*((y+6)/(h+6))**.65))
+                v.octagon(cx,z,y,y,rr,SNOW if y==h else DARK)
+            v.column(cx,z,h+1,h+5,LOG);v.disk(cx,z,h+5,h+6,3,'spruce_leaves')
+    # bridge archivolts in contrasting dark rock and pale voussoir: preserve both transport levels
+    for x in range(-18,19):
+        for z,y0 in ((-4,5),(4,5),(11,15),(17,15)):
+            yy=y0+round((5 if y0==5 else 7)*(1-(x/18)**2))
+            v.box(x,yy-1,z,x,yy,z,CUT)
+            v.box(x,yy,z+(-1 if z>0 else 1),x,yy,z,BRICK)
+            if x%3==0:v.set(x,yy-1,z,LIGHT)
+    v.set(-15,14,11,AIR)
+    # irregular snow-covered outcrops and actual eaves over accessible lanes
+    for side in (-1,1):
+        for cx,cz,h,rx,rz in ((side*50,-24,8,7,9),(side*49,28,6,9,7),(side*25,33,3,7,8)):
+            for y in range(-8,h+1):
+                f=((y+9)/(h+9))**.61
+                for x in range(cx-rx,cx+rx+1):
+                    for z in range(cz-rz,cz+rz+1):
+                        d=(x-cx)**2/(rx*rx)+(z-cz)**2/(rz*rz)
+                        if d<.94 and d<f+.08*math.sin(x*.71+z*.43)+.05*math.cos(z*1.1-x*.4):
+                            if not v.at(x,y,z):v.set(x,y,z,SNOW if y==h and math.sin(x*.45+z*.31)>-.4 else DARK)
+    # western civic gallery with real loft and descending balcony (not mirrored houses)
+    v.box(-46,24,-3,-35,24,3,CUT)
+    v.box(-46,25,-3,-35,31,3,WOOD);v.box(-45,25,-2,-36,30,2,AIR)
+    v.box(-42,25,3,-39,28,3,AIR)
+    v.box(-36,24,-1,-30,24,1,CUT);v.box(-36,25,-1,-30,28,1,AIR)
+    for x in (-45,-41,-37):
+        pillar(v,x,-3,25,31,LOG,IVORY)
+        v.box(x-1,27,-3,x+1,29,-3,ICE)
+    v.box(-46,32,-4,-35,32,4,WOOD)
+    for i in range(5):v.box(-47+i,32+i,-4+i//2,-34-i,32+i,4-i//2,'spruce_planks')
+    v.box(-42,37,-3,-39,37,3,COPPER)
+    v.box(-44,25,-1,-43,27,1,BOOK);v.box(-39,25,-1,-37,25,1,WOOD)
+    
+    # carved east council side facade, tall lancets with a distinct side arcade
+    for x in (29,36,43):
+        for z in (-23,-8):
+            v.box(x-1,27,z,x+1,32,z,ICE)
+            v.box(x,27,z,x,32,z,COLUMN)
+            v.box(x-2,26,z-1,x+2,26,z+1,IVORY)
+            v.box(x-2,33,z-1,x+2,34,z+1,BRICK)
+    # carved stone lower cliff face supporting markets above
+    for side in (-1,1):
+        for z in range(-21,25,9):
+            x=side*17
+            v.box(x-1,5,z-2,x+1,11,z+2,STONE)
+            v.box(x-2,10,z-3,x+2,11,z+3,IVORY)
+            v.box(x,7,z-1,x,9,z+1,DARK)
+            v.set(x,8,z,LIGHT)
+    # exposed curving meltwater bank with snow-rock irregularity and two walking crossings
+    for z in range(-34,35):
+        cx=8+round(1.5*math.sin(z/6))
+        for side in (-1,1):
+            x=cx+side*3
+            if (z+side)%5==0:
+                v.box(x-1,0,z-1,x+1,0,z+1,MOSS)
+                v.set(x,1,z,STONE if z%3 else SNOW)
+    for z in (-22,22):
+        cx=8+round(1.5*math.sin(z/6))
+        v.box(3,1,z-1,14,1,z+1,WOOD)
+        for x in (4,13):
+            v.box(x-1,0,z-1,x+1,0,z+1,CUT)
+            for zz in (z-1,z+1):pillar(v,x,zz,2,5,LOG,IVORY)
+        for zz in (z-2,z+2):v.box(4,5,zz,13,5,zz,WOOD)
+        v.box(4,1,z,13,1,z,WOOD);v.box(4,2,z,13,4,z,AIR)
+        
+    # gatehouse and city facade motifs distinguish the two communities
+    for x,z,base in ((-48,-27,24),(48,26,24),(-48,27,12),(48,-27,12)):
+        for y in (base+5,base+11):
+            for dx,dz in ((4,0),(-4,0),(0,4),(0,-4)):
+                v.box(x+dx,y,z+dz,x+dx,y+2,z+dz,ICE)
+                v.box(x+dx-1,y-1,z+dz-1,x+dx+1,y-1,z+dz+1,IVORY)
+        v.column(x,z,base+21,base+26,COPPER if x>0 else WOOD);v.set(x,base+27,z,LIGHT)
     for name,x,y,z in [('Valley entrance',0,1,38),('Valley road',0,1,0),('West lower staircase',-15,1,32),('East lower staircase',15,1,32),('West lower market',-30,13,0),('East lower market',30,13,0),('Viaduct summit',0,13,0),('West weaver house',-40,13,20),('East market ward',40,13,-14),('West upper stair',-20,13,-1),('East upper stair',20,13,-1),('High viaduct',0,25,14),('West upper watchhouse',-39,25,-15),('East upper shrine',30,25,12),('Secret descent',0,1,30),('Crypt altar',0,-5,17),('Council hall',36,25,-13)]:
         v.goal(name,x,y,z)
+    v.goal('valley footbridge south',8,2,-22);v.goal('valley footbridge north',8,2,22);v.goal('western civic gallery',-40,25,2);v.goal('west cliff overlook',-51,25,-10);v.goal('east cliff overlook',51,25,15)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
