@@ -3523,31 +3523,47 @@ public class Server {
         Path jpath = Path.of(path);
         path = jpath.toString();
         File config = jpath.resolve("config.json").toFile();
-        if (config.exists()) {
-            try {
-                levelConfig = JSONUtils.from(new FileReader(config), LevelConfig.class);
-                FileUtils.write(config, JSONUtils.toPretty(levelConfig), StandardCharsets.UTF_8);
-            } catch (Exception e) {
-                log.error("The levelConfig is not exists under the {} path", path);
+        boolean existingConfig = java.nio.file.Files.exists(config.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS);
+        if (existingConfig) {
+            if (!java.nio.file.Files.isRegularFile(config.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                log.error("Refusing nonregular world configuration at {}", config);
                 return false;
             }
-        } else if (levelConfig != null) {
-            try {
-                jpath.toFile().mkdirs();
-                config.createNewFile();
-                FileUtils.write(config, JSONUtils.toPretty(levelConfig), StandardCharsets.UTF_8);
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+            try (FileReader reader = new FileReader(config)) {
+                levelConfig = JSONUtils.from(reader, LevelConfig.class);
+            } catch (Exception e) {
+                log.error("The levelConfig is not valid under the {} path", path, e);
+                return false;
             }
-        } else {
-            log.error("The levelConfig is not specified and no config.json exists under the {} path", path);
-            return false;
         }
         if (levelConfig == null) {
             log.error("Could not load level " + name, new LevelException("Level config is not a valid"));
             return false;
         }
-        boolean freshLevelDBStorage = "leveldb".equalsIgnoreCase(levelConfig.format()) && !jpath.resolve("db").toFile().exists();
+        boolean freshLevelDBStorage = "leveldb".equalsIgnoreCase(levelConfig.format());
+        if (freshLevelDBStorage) {
+            try {
+                org.powernukkitx.level.format.leveldb.FreshLevelDBCreation.requirePristine(jpath);
+            } catch (IOException e) {
+                log.error("Refusing to generate over existing/ambiguous LevelDB world {}", path, e);
+                return false;
+            }
+        }
+        try {
+            if (!existingConfig) {
+                java.nio.file.Files.createDirectories(jpath);
+                java.nio.file.Files.writeString(config.toPath(), JSONUtils.toPretty(levelConfig), StandardCharsets.UTF_8,
+                    java.nio.file.StandardOpenOption.CREATE_NEW, java.nio.file.StandardOpenOption.WRITE);
+            } else if (!freshLevelDBStorage) {
+                FileUtils.write(config, JSONUtils.toPretty(levelConfig), StandardCharsets.UTF_8);
+            }
+            if (freshLevelDBStorage) {
+                org.powernukkitx.level.format.leveldb.FreshLevelDBCreation.requirePristine(jpath);
+            }
+        } catch (IOException e) {
+            log.error("Could not prepare new world configuration at {}", path, e);
+            return false;
+        }
         var generatorEntries = levelConfig.generators().entrySet().stream()
                 .sorted(Comparator.comparingInt(entry -> entry.getValue().dimensionData().getDimensionId() == Level.DIMENSION_OVERWORLD ? 0 : 1))
                 .toList();

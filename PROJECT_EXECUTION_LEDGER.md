@@ -865,3 +865,6 @@ Separate trace 177s 5/5, all five actual raw prephysics receipts, 6567/6567 stop
 
 ### Post-receipt settling diagnostic provisioned
 Validation-only argument restricts post-receipt observation to explicit native trace/prephysics/heap-only fixture and duration≤60; syntax/refusal controls PASS. First 20s-attempt interrupted by executor detached at 1037 anchors before completion, no result. Strict deadline and physical verifier unchanged; next complete test. New clean identity staging correction CI compile/parity green, whole workflow pending.
+
+### Clean identity run and native physics settling gate
+CI52436662698 success incl actual loaded-input identity; clean artifact18110625316 all1630 members checked. Latest Study11 disposable V9 full-reach trace5/5 in180s, extra20s settling observed, child0 runner0, independent6567 physical exact. No gravel moves in this independent run; prior strict20 red not waived. Core new-world-only LevelDB admission source now rejects prior/ambiguous data before generation and config rewrite; pure helper local3 positive9 negative, native actual Server CI pending. No migration policy binding or Nexuz.

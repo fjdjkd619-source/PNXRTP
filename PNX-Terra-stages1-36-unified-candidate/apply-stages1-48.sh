@@ -223,6 +223,10 @@ for arg in "${args[@]}"; do
     "$PNX/src/main/java/org/powernukkitx/level/generator/PermanentGenerationException.java"
   git -C "$PNX" apply --check "$ROOT/patches/64-core-permanent-generation-failure.patch"
   git -C "$PNX" apply "$ROOT/patches/64-core-permanent-generation-failure.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/68-core-fresh-world-creation-guard.patch"
+  git -C "$PNX" apply "$ROOT/patches/68-core-fresh-world-creation-guard.patch"
+  install -D "$ROOT/validation/FreshLevelDBCreationTest.java" \
+    "$PNX/src/test/java/org/powernukkitx/level/format/leveldb/FreshLevelDBCreationTest.java"
   # These tests must execute on the replayed Core, not a separate source checkout.
   for test in BoundedGenerationDemandTest ReplayedBoundedGenerationTest PermanentGenerationFailureTest; do
     install -D "$ROOT/validation/$test.java" \
