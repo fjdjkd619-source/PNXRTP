@@ -299,6 +299,29 @@ jobs:
             "$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar" \
             "$JAVA_HOME_25_X64" "$RUNNER_TEMP/art-native" --verify-routed-features --verify-provider-recovery --verify-current-route-sites
 
+      - name: Verify actual loaded generation identity without activating policy
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          CORE="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar"
+          ADAPTER="$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
+          EXPECTED="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["candidate_tree_sha256"])' "$PNX_R16_STAGING_PACK_MANIFEST")"
+          WORK="$(mktemp -d "$RUNNER_TEMP/actual-loaded-identity.XXXXXXXX")"
+          mkdir "$WORK/classes"
+          cp -a "$RUNNER_TEMP/art-native/fixture" "$WORK/fixture"
+          "$JAVA_HOME_25_X64/bin/javac" --release 21 -proc:none -cp "$CORE:$ADAPTER" -d "$WORK/classes" "$CANDIDATE/validation/LoadedGenerationInputsWitness.java"
+          cd "$WORK/fixture"
+          "$JAVA_HOME_25_X64/bin/java" -Xmx1500m -XX:ActiveProcessorCount=2 -Dpnx.terra.captureGenerationIdentity=true -cp "$WORK/classes:$CORE:$ADAPTER" org.powernukkitx.terra.LoadedGenerationInputsWitness "$EXPECTED" | tee -a "$RUNNER_TEMP/generation-identity.log"
+          ENGINE_WORK="$(mktemp -d "$RUNNER_TEMP/actual-engine-identity.XXXXXXXX")"
+          mkdir "$ENGINE_WORK/jars"
+          cp -a "$RUNNER_TEMP/art-native/fixture" "$ENGINE_WORK/fixture"
+          cp "$CORE" "$ENGINE_WORK/jars/core.jar"
+          cp "$ADAPTER" "$ENGINE_WORK/jars/adapter.jar"
+          cd "$ENGINE_WORK/fixture"
+          "$JAVA_HOME_25_X64/bin/java" -Xmx1500m -XX:ActiveProcessorCount=2 -Dpnx.terra.captureGenerationIdentity=true -cp "$WORK/classes:$ENGINE_WORK/jars/core.jar:$ENGINE_WORK/jars/adapter.jar" org.powernukkitx.terra.LoadedGenerationInputsWitness "$EXPECTED" --engine-control | tee -a "$RUNNER_TEMP/generation-identity.log"
+
       - name: Collect executable JARs and ConfigPack
         if: success()
         shell: bash

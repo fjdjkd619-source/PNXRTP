@@ -12,6 +12,9 @@ import com.dfsek.tectonic.api.TypeRegistry;
 import com.dfsek.terra.AbstractPlatform;
 import com.dfsek.terra.api.config.ConfigPack;
 import org.powernukkitx.terra.crosschunk.bounds.PinnedPackReach;
+import org.powernukkitx.terra.crosschunk.identity.GenerationInputFingerprint;
+import org.powernukkitx.terra.crosschunk.identity.LoadedGenerationInputs;
+import java.util.Optional;
 import com.dfsek.terra.api.event.events.platform.PlatformInitializationEvent;
 import com.dfsek.terra.api.handle.ItemHandle;
 import com.dfsek.terra.api.handle.WorldHandle;
@@ -28,6 +31,13 @@ public final class PNXPlatform extends AbstractPlatform {
     private static volatile PNXPlatform instance;
     private record VerifiedPack(ConfigPack pack, PinnedPackReach.Snapshot snapshot) {}
     private volatile VerifiedPack verifiedPack;
+    private static final boolean CAPTURE_GENERATION_IDENTITY=Boolean.getBoolean("pnx.terra.captureGenerationIdentity");
+    private record VerifiedGenerationInputs(ConfigPack pack,LoadedGenerationInputs.Evidence evidence){}
+    private volatile VerifiedGenerationInputs verifiedGenerationInputs;
+    private Optional<GenerationInputFingerprint.Snapshot> loadedAddonIdentity=Optional.empty();
+    private Optional<GenerationInputFingerprint.Snapshot> beforeConfigIdentity=Optional.empty();
+    private Optional<LoadedGenerationInputs.Engine> beforeEngineIdentity=Optional.empty();
+    private boolean identityStarted;
     private static final PNXWorldHandle WORLD_HANDLE = new PNXWorldHandle();
     private static final PNXItemHandle ITEM_HANDLE = new PNXItemHandle();
     public static final File DATA_PATH;
@@ -63,10 +73,13 @@ public final class PNXPlatform extends AbstractPlatform {
     public static synchronized PNXPlatform getInstance() {
         if (instance == null) {
             PNXPlatform created = new PNXPlatform();
+            created.beginGenerationIdentity();
             created.load();
             var before = PinnedPackReach.capture(DATA_PATH.toPath().resolve("packs"));
+            var identityBefore = created.capturePackIdentity();
             created.getEventManager().callEvent(new PlatformInitializationEvent());
             created.verifyPack(before);
+            created.finishGenerationIdentity(identityBefore);
             instance = created;
         }
         return instance;
@@ -77,9 +90,52 @@ public final class PNXPlatform extends AbstractPlatform {
     protected com.dfsek.terra.addon.InternalAddon loadAddons() {
         var path = DATA_PATH.toPath().resolve("addons");
         var before = PinnedPackReach.captureAddons(path);
+        var identityBefore = CAPTURE_GENERATION_IDENTITY ? LoadedGenerationInputs.captureAddons(path)
+                : Optional.<GenerationInputFingerprint.Snapshot>empty();
         var addon = super.loadAddons();
         if (before.isPresent() && before.equals(PinnedPackReach.captureAddons(path))) verifiedAddonStamp = before;
+        if(identityBefore.isPresent()&&identityBefore.equals(LoadedGenerationInputs.captureAddons(path)))
+            loadedAddonIdentity=identityBefore;
+        else loadedAddonIdentity=Optional.empty();
         return addon;
+    }
+
+    private void beginGenerationIdentity(){
+        verifiedGenerationInputs=null;
+        if(!CAPTURE_GENERATION_IDENTITY)return;
+        beforeConfigIdentity=LoadedGenerationInputs.captureConfig(DATA_PATH.toPath().resolve("config.yml"));
+        // A config/pack reload does not reload the actual JVM engine classes.
+        // Never re-attest a replacement executable as if its classes had loaded.
+        if(!identityStarted){
+            identityStarted=true;
+            beforeEngineIdentity=LoadedGenerationInputs.captureEngine(Server.class,PNXPlatform.class);
+        }
+    }
+
+    private Optional<LoadedGenerationInputs.Packs> capturePackIdentity(){
+        return CAPTURE_GENERATION_IDENTITY?LoadedGenerationInputs.capturePacks(DATA_PATH.toPath().resolve("packs")):Optional.empty();
+    }
+
+    private void finishGenerationIdentity(Optional<LoadedGenerationInputs.Packs> before){
+        if(!CAPTURE_GENERATION_IDENTITY)return;
+        var loaded=getConfigRegistry().entries();
+        if(loaded.size()!=1)return;
+        ConfigPack pack=loaded.iterator().next();
+        if(!pack.getLoader().getClass().getName().equals("com.dfsek.terra.config.fileloaders.FolderLoader"))return;
+        LoadedGenerationInputs.complete(before,loadedAddonIdentity,beforeConfigIdentity,beforeEngineIdentity,
+                DATA_PATH.toPath(),Server.class,PNXPlatform.class)
+                .ifPresent(e->verifiedGenerationInputs=new VerifiedGenerationInputs(pack,e));
+    }
+
+    /** Revalidate at an explicit lifecycle boundary, never per chunk.
+     * This does not select immutable base generation or create a world receipt. */
+    public synchronized Optional<LoadedGenerationInputs.Evidence> verifiedGenerationInputs(ConfigPack pack){
+        var verified=verifiedGenerationInputs;
+        if(verified==null||verified.pack()!=pack)return Optional.empty();
+        if(!LoadedGenerationInputs.revalidate(verified.evidence(),DATA_PATH.toPath(),Server.class,PNXPlatform.class)){
+            verifiedGenerationInputs=null;return Optional.empty();
+        }
+        return Optional.of(verified.evidence());
     }
 
     private static PNXBiomeDelegate parseBiome(String identifier) {
@@ -118,11 +174,16 @@ public final class PNXPlatform extends AbstractPlatform {
     @Override
     public synchronized boolean reload() {
         verifiedPack = null;
+        beginGenerationIdentity();
         getTerraConfig().load(this);
         getRawConfigRegistry().clear();
         var before = PinnedPackReach.capture(DATA_PATH.toPath().resolve("packs"));
+        var identityBefore = capturePackIdentity();
         boolean loaded = getRawConfigRegistry().loadAll(this);
-        if (loaded) verifyPack(before);
+        if (loaded) {
+            verifyPack(before);
+            finishGenerationIdentity(identityBefore);
+        }
         return loaded;
     }
 

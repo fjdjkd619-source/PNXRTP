@@ -60,6 +60,33 @@ public final class GenerationInputFingerprint {
     // Python path ordering is Unicode code-point order. Unsigned UTF-8 byte
     // order is equivalent for well-formed names, including supplementary code points.
     private static int compareUtf8(String a,String b){return java.util.Arrays.compareUnsigned(a.getBytes(StandardCharsets.UTF_8),b.getBytes(StandardCharsets.UTF_8));}
+    /** Raw file SHA for a loaded configuration or executable JAR, with the
+     * surrounding directory and inode/ctime checked across the complete read.
+     * This deliberately rejects directories, aliases and symlink ancestry. */
+    public static Snapshot captureFile(Path file)throws IOException{
+        file=file.toAbsolutePath().normalize();
+        Path parent=file.getParent();
+        if(parent==null||Files.isSymbolicLink(file)||!file.toRealPath().equals(file))
+            throw new IOException("generation file ancestry is not canonical");
+        var beforeParent=entry(parent,parent);var before=entry(parent,file);
+        if(!beforeParent.directory||before.directory||before.size<0||before.size>MAX_CONTENT)
+            throw new IOException("invalid generation file or byte limit");
+        var content=hash();var stamp=hash();long actual=0;byte[] buffer=new byte[16384];
+        for(var e:List.of(beforeParent,before)){
+            field(stamp,e.name);field(stamp,e.directory?"D":"F");
+            for(String key:List.of("dev","ino","ctime"))field(stamp,e.identity.get(key).toString());
+        }
+        try(InputStream in=Files.newInputStream(file,LinkOption.NOFOLLOW_LINKS)){
+            for(int n;(n=in.read(buffer))!=-1;){
+                actual+=n;if(actual>before.size||actual>MAX_CONTENT)throw new IOException("generation file grew while hashing");
+                content.update(buffer,0,n);
+            }
+        }
+        if(actual!=before.size||!entry(parent,file).equals(before)||!entry(parent,parent).equals(beforeParent))
+            throw new IOException("generation file changed during hashing");
+        return new Snapshot(HexFormat.of().formatHex(content.digest()),HexFormat.of().formatHex(stamp.digest()),1,actual);
+    }
+
     public static Snapshot capture(Path root)throws IOException{
         root=root.toAbsolutePath().normalize();
         if(Files.isSymbolicLink(root)||!root.toRealPath().equals(root))throw new IOException("generation input ancestry is not a canonical directory");

@@ -853,3 +853,6 @@ Hollow Star separate three-level dungeon,332939 explicit cells,125652 occupied,1
 
 ### Native Echo cave approach diagnostic
 Bounded stepped path search succeeds7/8 actual native turns, both q0; exact proposals repeat byte-identically. Two guarded site-specific scripts keep all332939 original cells, add35 gate air and23/32 dry rock excavations. Actual native compiled guards332997/333006 writes,8 actors,17/17 interior+natural endpoint goals; four wet/void refusal controls zero writes. No active pack changes; dynamic placement, foundation, decorated world/client gates open.
+
+### Actual loaded input attestation (opt-in)
+Clean scoped recovery CI52434102607 SUCCESS, 1630 artifact files hash checked. Real platform-loaded Study11 input attestation now available opt-in, exact pack object/config/addon/JAR digest and stamps, actual pack/config replacement, reload and stale object tests. Prior prototype unsafe engine replacement re-attestation reproduced; final rejects even after config/pack reload. No stable policy activation or world mutation. New clean CI required. First current active Study11 full reach V9 was interrupted by lost executor session; exact fresh repeat separately running, strict gate unchanged.

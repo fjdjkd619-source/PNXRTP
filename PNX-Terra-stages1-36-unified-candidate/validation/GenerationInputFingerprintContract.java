@@ -19,6 +19,16 @@ public final class GenerationInputFingerprintContract {
   Files.createSymbolicLink(r.resolve("link"),original);boolean refused=false;try{GenerationInputFingerprint.capture(r);}catch(IOException expected){refused=true;}if(!refused)throw new AssertionError("link was accepted");Files.delete(r.resolve("link"));
   var linked=r.resolveSibling(r.getFileName()+"-symlink");Files.createSymbolicLink(linked,r);
   refused=false;try{GenerationInputFingerprint.capture(linked);}catch(IOException expected){refused=true;}if(!refused)throw new AssertionError("symlink root was accepted");Files.delete(linked);
-  System.out.println("GENERATION_INPUT_FINGERPRINT_PASS real="+actual+" exact manifest, stable repeat, same-byte replacement, changed content, symlink/ancestry red controls");
+  Path single=r.resolve("file-config.yml");Files.writeString(single,"exact bytes");
+  var fileA=GenerationInputFingerprint.captureFile(single);
+  if(!fileA.equals(GenerationInputFingerprint.captureFile(single))||fileA.files()!=1||fileA.bytes()!=11)throw new AssertionError("single file identity changed");
+  Path fileReplacement=r.resolve("file-config.tmp");Files.writeString(fileReplacement,"exact bytes");Files.move(fileReplacement,single,StandardCopyOption.REPLACE_EXISTING);
+  var fileB=GenerationInputFingerprint.captureFile(single);
+  if(!fileA.contentSha256().equals(fileB.contentSha256())||fileA.loadStampSha256().equals(fileB.loadStampSha256()))throw new AssertionError("same-byte single file replacement accepted");
+  Files.writeString(single,"new bytes");var fileC=GenerationInputFingerprint.captureFile(single);
+  if(fileB.contentSha256().equals(fileC.contentSha256()))throw new AssertionError("single file content substitution accepted");
+  Path fileLink=r.resolve("file-link");Files.createSymbolicLink(fileLink,single);
+  refused=false;try{GenerationInputFingerprint.captureFile(fileLink);}catch(IOException expected){refused=true;}if(!refused)throw new AssertionError("single file symlink accepted");Files.delete(fileLink);
+  System.out.println("GENERATION_INPUT_FINGERPRINT_PASS real="+actual+" exact manifest, stable repeat, same-byte replacement, changed content, symlink/ancestry red controls; single-file stable/replacement/change/link");
  }
 }
