@@ -101,6 +101,11 @@ def abyss():
             xx=x+side*2
             v.column(xx,z,-43,-40,OBSIDIAN)
             v.set(xx,-39,z,CUT)
+            # tie every lancet back to both piers with a shallow carved
+            # lintel; the glass never floats as a detached decoration.
+            angle=a+side*math.pi/12
+            ax=round(31*math.cos(angle));az=round(31*math.sin(angle))
+            v.line((ax,-44,az),(x,-44,z),CUT,1)
     # A segmented aureole frames the suspended heart; offset gold and cyan
     # facets follow its circular housing rather than adding a flat halo.
     for k in range(24):
@@ -108,6 +113,12 @@ def abyss():
         x=round(16*math.cos(a));z=round(16*math.sin(a))
         v.set(x,-42,z,GOLD if k%6==0 else TEAL if k%2 else AMETHYST)
         if k%6==0:v.set(x,-41,z,LIGHT)
+        nxt=(k+1)%24
+        nx=round(16*math.cos(nxt*math.tau/24));nz=round(16*math.sin(nxt*math.tau/24))
+        v.line((x,-42,z),(nx,-42,nz),GOLD if k%6==0 else TEAL,1)
+        if k%6==0:
+            ix=round(15*math.cos(a));iz=round(15*math.sin(a))
+            v.line((x,-42,z),(ix,-42,iz),AMETHYST,1)
     # Trial platform, opposite key vault, and a hidden reliquary behind the
     # south broken wall. Each chamber remains reachable through the ring.
     for side in (-1,1):
