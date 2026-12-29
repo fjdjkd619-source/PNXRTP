@@ -218,6 +218,9 @@ def arbor_city():
                 v.column(hx+dx,hz+dz,y+3,y+5,PURPLE if j==1 else CYAN)
         # Arched bay entrance on the side adjacent to the terrace.
         v.box(hx-1,y+1,hz+sz*3,hx+1,y+4,hz+sz*3,AIR)
+        front=hz+sz*3;lo,hi=sorted((cz,front))
+        v.box(hx-1,y+1,lo,hx+1,y+1,hi,WOOD)
+        v.box(hx-1,y+2,lo,hx+1,y+4,hi,AIR)
         # Give each cottage a true supported interior floor and a distinct
         # civic furnishing package. These are rooms players can enter, not
         # hollow façades: archive desk, guild counter, herbalist's growing
@@ -241,6 +244,7 @@ def arbor_city():
         else:
             v.box(hx-2,y+2,hz-2,hx+2,y+2,hz-2,AMETHYST)
             for dx,dz in ((-2,0),(2,0),(0,-2),(0,2)):
+                if j==3:v.column(hx+dx,hz+dz,y+2,y+3,CUT)
                 v.set(hx+dx,y+3,hz+dz,CYAN if j==3 else TEAL)
             v.set(hx,y+4,hz,GOLD)
         v.set(hx-2,y+5,hz-2,LIGHT)
@@ -251,7 +255,6 @@ def arbor_city():
             v.box(hx+5,y+8+dy,hz-span,hx+5,y+8+dy,hz+span,CUT)
         v.box(hx-5,y+13,hz,hx+5,y+13,hz,GOLD)
         for dx in (-5,5):v.column(hx+dx,hz,y+14,y+15,LIGHT)
-        v.goal(('West archive' if j==0 else 'East guild' if j==1 else 'North herbarium' if j==2 else 'South astronomer')+' residence interior',hx,y+2,hz)
         # Hanging balcony with a planted railing and a two-block-wide entrance.
         for x in range(cx-6,cx+7):
             z=cz+sz*6
@@ -347,4 +350,7 @@ def arbor_city():
               ('south trunk',0,97,8),('south bridge',0,97,25),('observatory terrace',0,97,40),('observatory cache',6,97,47),
               ('upper landing',ex,123,ez),('arbor crown',2,123,2)]:
         v.goal(*g)
+    for j,(cx,cz,y,accent) in enumerate(residences):
+        sx=1 if cx>0 else -1;sz=1 if cz>0 else -1;hx=cx+sx*2;hz=cz-sz*4
+        v.goal(('West archive' if j==0 else 'East guild' if j==1 else 'North herbarium' if j==2 else 'South astronomer')+' residence interior',hx-2,y+2,hz+(1 if j==3 else 0))
     return v
