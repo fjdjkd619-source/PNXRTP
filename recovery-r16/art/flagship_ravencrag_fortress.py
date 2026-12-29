@@ -17,7 +17,12 @@ def ravencrag_fortress():
     v=Voxels(radius=65,low=-12,high=69)
     # Natural stepped crag base and irregular flanks. Upper level is
     # supported by authored rock instead of floating above a rectangular cliff.
-    v.octagon(0,0,-4,0,39,DARK)
+    # Retain continuous outer wall foundation but break its uniform base
+    # with independent rugged rock shoulders and local slope terraces.
+    v.octagon(0,0,-2,0,38,DARK)
+    for cx,cz,r in ((-25,-24,17),(25,-23,18),(-27,20,16),(25,23,17),(0,15,20),(0,-18,20),(-34,1,11),(34,0,11)):
+        for y in range(-7,-2):
+            v.octagon(cx,cz,y,y,r+(1 if y<-5 else 0),TUFF if y%2 else DARK)
     for cx,cz,r in ((-27,19,10),(28,15,9),(-28,-20,9),(28,-19,8)):
         for y in range(-4,1):
             v.disk(cx,cz,y,y,max(3,r-(y+4)//2),TUFF if y%2 else DARK)
@@ -207,8 +212,78 @@ def ravencrag_fortress():
     v.box(23,0,15,27,0,24,CUT);v.box(23,1,16,27,4,23,AIR)
     sx,sz=supported_spiral(v,25,23,1,20,3)
     v.box(sx,21,sz,sx,23,sz,AIR)
+    # Courtyard is occupied by a true smith's covered yard and a small
+    # independent heraldic chapel, with their own streets and interior furnishing.
+    v.box(-19,-3,-23,-9,0,-12,STONE)
+    for x in (-18,-10):
+        for z in (-22,-13):pillar(v,x,z,1,8,SLATE,IVORY)
+    for z in range(-24,-11):
+        y=9+round(4*(1-((z+17.5)/7)**2))
+        v.box(-20,y-1,z,-8,y,z,SLATE if z%3 else BLACK)
+    v.box(-17,1,-20,-14,3,-17,SLATE);v.set(-14,2,-18,LIGHT)
+    v.column(-17,-18,4,14,STONE);v.box(-18,15,-19,-16,15,-17,BLACK)
+    v.box(-12,1,-21,-11,1,-17,WOOD);v.set(-11,2,-19,LANTERN)
+    v.box(-16,0,-12,-12,0,-9,CUT);v.box(-16,1,-12,-12,3,-9,AIR)
+    v.octagon(15,-19,0,0,7,CUT)
+    v.octagon(15,-19,1,11,7,SLATE,5)
+    v.octagon(15,-19,1,10,5,AIR)
+    v.box(13,1,-13,17,5,-11,AIR)
+    for dx,dz in ((7,0),(-7,0),(0,7),(0,-7)):
+        pillar(v,15+dx,-19+dz,1,12,COLUMN,IVORY)
+        v.box(15+dx-1,4,-19+dz-1,15+dx+1,7,-19+dz+1,RED)
+        v.box(15+dx-2,8,-19+dz-2,15+dx+2,8,-19+dz+2,CUT)
+    for y,r in ((12,8),(13,7),(14,6),(15,5),(16,4),(17,3),(18,2)):
+        v.octagon(15,-19,y,y,r,SLATE,max(1,r-2))
+    v.column(15,-19,11,19,CUT);finial(v,15,-19,19,GOLD)
+    v.box(13,1,-22,17,1,-21,WOOD);v.set(15,2,-22,LIGHT)
+    v.box(13,0,-13,17,0,-9,CUT);v.box(13,1,-13,17,3,-9,AIR)
+    # Distinct Gothic rear bastions: tall lancet piers and a carved
+    # lower covered parapet house besides existing open lookout floors.
+    for cx,cz,r,h in ((-26,-25,7,21),(26,-24,8,24),(-29,21,6,17),(25,23,7,20),(-34,1,5,15),(34,0,5,16)):
+        for dx,dz in ((r,0),(-r,0),(0,r),(0,-r)):
+            x=cx+dx;z=cz+dz
+            for y in range(5,h-3,6):
+                v.box(x-1,y,z-1,x+1,y+3,z+1,BLACK)
+                v.box(x,y+1,z,x,y+2,z,RED)
+                v.box(x-2,y-1,z-2,x+2,y-1,z+2,STONE)
+                v.box(x-2,y+4,z-2,x+2,y+4,z+2,IVORY)
+    # Less repetitive roofs on towers with no existing viewpoint goals.
+    for cx,cz,h,r in ((-29,21,17,6),(34,0,16,5)):
+        for y in range(h+3,h+14):
+            rr=max(1,r-(y-h-3)//2)
+            v.octagon(cx,cz,y,y,rr,BLACK if cx<0 else SLATE,max(1,rr-2))
+        v.box(cx-r,h,cz,cx+r,h,cz,CUT)
+        v.column(cx,cz,h,h+15,CUT);finial(v,cx,cz,h+15,GOLD)
+    # Carved exterior supports emerge from irregular crag outcrops and
+    # terraced forest slopes. Local ground profile is not a uniform disk.
+    for cx,cz,r,h in ((-37,-20,9,3),(36,-19,8,2),(-39,9,8,3),(38,13,9,4),(-27,34,8,3),(25,35,8,3)):
+        for y in range(-7,h+1):
+            rr=max(2,r-(y+7)//3)
+            v.disk(cx,cz,y,y,rr,TUFF if y<0 else MOSS)
+        v.column(cx,cz,h+1,h+5,LOG)
+        v.disk(cx,cz,h+4,h+5,2,LEAF);v.set(cx,h+6,cz,LEAF2)
+    for side in (-1,1):
+        for z in (-15,-7,7,14):
+            x=side*33
+            v.box(x-1,-3,z-1,x+1,6,z+1,STONE)
+            v.box(x-2,7,z-2,x+2,8,z+2,SLATE)
+            v.set(x,9,z,IVORY)
+    # Additional keep balconies with pointed roof gables, wood floor,
+    # recessed glass and a true upper command-side observation portico.
+    v.box(-19,14,8,-13,14,19,CUT)
+    for x in (-18,-14):
+        for z in (9,18):pillar(v,x,z,15,23,COLUMN,SLATE)
+    for z in range(8,20):
+        y=24+round(4*(1-((z-13.5)/6)**2))
+        v.box(-19,y-1,z,-12,y,z,SLATE)
+        if z%3==0:v.set(-19,y+1,z,IVORY)
+    v.box(-18,15,14,-16,15,17,WOOD);v.set(-17,16,16,LANTERN)
+    v.box(-16,14,10,-10,14,13,CUT);v.box(-16,15,10,-10,17,13,AIR)
     for label,x,y,z in [('Crag road',0,1,-41),('Gate court',0,1,-25),('Main courtyard',0,1,-5),('West quartermaster',-22,1,9),('East barracks',22,1,1),('Keep main hall',0,1,10),('Command stair',9,2,10),('Command landing',ex,15,ez),('Command chamber',1,15,9),('Parapet stair',-24,1,17),('Wall gallery',-20,11,19),('Raven seal descent',0,1,22),('Seal chamber',0,-5,10)]:
         v.goal(label,x,y,z)
+    v.goal('Blacksmith courtyard shelter',-13,1,-16)
+    v.goal('Heraldic chapel',15,1,-16)
+    v.goal('Command outer portico',-17,15,11)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
