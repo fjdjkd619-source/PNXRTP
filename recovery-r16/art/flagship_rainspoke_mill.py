@@ -11,8 +11,15 @@ CHESTS={
 SPAWNERS={}
 
 def rainspoke_mill():
-    v=Voxels(radius=38,low=-12,high=40)
+    v=Voxels(radius=55,low=-14,high=58)
+    # irregular riverbank terraces and warm mossy stone paths
+    for yy,r in ((-10,23),(-7,26),(-4,28)):
+        v.octagon(0,0,yy,yy+2,r,STONE if yy<-4 else MOSS)
     v.box(-24,-4,-19,25,0,20,STONE)
+    for x in range(-23,25):
+        for z in range(-18,20):
+            if (x*7+z*13)%11==0:v.set(x,0,z,MOSS)
+            elif (x*3+z*19)%17==0:v.set(x,0,z,ANDESITE)
     # Two distinct water levels along a stone lock. Bottom and side lining is
     # explicit. Water does not depend on ungenerated neighbouring terrain.
     v.box(1,-2,-18,8,-2,18,PRISM)
@@ -48,9 +55,9 @@ def rainspoke_mill():
         lift=min(3,max(0,abs(z-1)-9))
         for dx in range(-10,11):
             y=13+max(0,10-abs(dx))+lift
-            v.box(-13+dx,y-1,z,-13+dx,y,z,TEAL if z%4 else PRISM)
+            v.box(-13+dx,y-1,z,-13+dx,y,z,'spruce_planks' if z%4 else WOOD)
             if dx in (-10,10):v.set(-13+dx,y+1,z,CUT)
-        v.box(-14,23+lift,z,-12,23+lift,z,GOLD)
+        v.box(-14,23+lift,z,-12,23+lift,z,'stripped_spruce_log')
     # functional grinding hall: stationary millstone with spindle and work tables
     v.disk(-12,-1,1,2,4,ANDESITE)
     v.disk(-12,-1,3,3,3,CUT)
@@ -96,8 +103,8 @@ def rainspoke_mill():
     for z in (-8,9):arch(v,17,2,z,4,6,1,CUT,GOLD)
     for x in range(10,25):
         y=10+max(0,7-abs(x-17))
-        v.box(x,y-1,-10,x,y,11,COPPER if x%3 else CUT)
-    v.box(15,18,-10,19,18,11,GOLD)
+        v.box(x,y-1,-10,x,y,11,BRICK if x%3 else STONE)
+    v.box(15,18,-10,19,18,11,COPPER)
     v.box(20,2,-6,22,4,-3,BOOK)
     v.box(13,2,4,16,2,6,WOOD)
     # Hidden floodgate cellar reached from south-east stair. A real viewing
@@ -141,6 +148,94 @@ def rainspoke_mill():
         v.box(x,y-1,15,x,y,18,TEAL)
     v.box(-18,1,17,-16,1,18,WOOD);v.set(-17,2,18,SAND)
     v.box(-9,1,17,-7,1,18,WOOD);v.set(-8,2,18,GOLD)
+    # larger asymmetrical mill village: stone kiln on the west, second-frame barn on north
+    # kiln has an actual interior, oven niche and deep vent stack
+    v.octagon(-32,-2,-2,0,8,STONE)
+    v.octagon(-32,-2,1,8,7,BRICK,5)
+    v.octagon(-32,-2,1,7,5,AIR)
+    v.box(-30,1,3,-24,5,5,AIR)
+    for x,z in ((-37,-2),(-27,-2),(-32,-7),(-32,3)):
+        pillar(v,x,z,1,8,STONE,BRICK)
+    for y,r in ((9,8),(10,7),(11,5),(12,4),(13,3)):
+        v.octagon(-32,-2,y,y,r,WOOD)
+    v.box(-34,13,-4,-30,18,0,BRICK)
+    v.box(-35,19,-5,-29,19,1,STONE)
+    v.box(-33,15,-3,-31,19,-1,AIR)
+    v.box(-36,1,-5,-34,3,-3,DARK);v.set(-35,2,-3,LIGHT)
+    v.box(-28,1,-3,-26,1,-1,WOOD)
+    v.goal('kiln chamber',-32,1,0)
+    # attached granary loft offset from existing main gable
+    v.box(-21,0,-28,-5,0,-11,STONE)
+    v.box(-20,1,-27,-6,9,-12,LOG);v.box(-19,1,-26,-7,8,-13,AIR)
+    v.box(-16,1,-12,-10,4,-11,AIR)
+    for x in range(-18,-6,4):
+        for z in (-27,-12):
+            pillar(v,x,z,1,10,LOG,STONE)
+            v.box(x+1,3,z,x+2,6,z,ICE)
+    for y in range(10,21):
+        rx=max(1,round(8*math.sqrt(max(.03,1-((y-10)/11)**2))))
+        v.box(-13-rx,y,-28,-13+rx,y,-11,'spruce_planks')
+        if rx>2:v.box(-12-rx,y,-27,-14+rx,y,-12,AIR)
+        v.box(-13-rx,y,-28,-13+rx,y,-28,BRICK)
+    v.box(-15,20,-28,-11,21,-11,WOOD)
+    for x,z in ((-17,-24),(-9,-24),(-17,-18),(-9,-18)):
+        v.box(x-1,1,z-1,x+1,1,z+1,SAND);v.box(x-1,2,z-1,x+1,2,z,WOOD);v.set(x,3,z,LANTERN)
+    v.box(-21,1,-23,-19,4,-19,AIR);v.box(-24,0,-23,-19,0,-19,STONE);v.goal('granary interior',-13,1,-21)
+    # authentic facade half-timbering: exposed diagonal braces and projected lintels
+    for z in (-10,-4,3,10):
+        for y in (3,9):
+            v.box(-23,y-1,z-2,-23,y-1,z+2,WOOD)
+            v.line((-23,y-1,z-2),(-23,y+2,z+2),LOG)
+            v.line((-23,y-1,z+2),(-23,y+2,z-2),LOG)
+    for x in (-19,-13,-7):
+        for z in (-11,13):
+            v.box(x-2,8,z+(-1 if z<0 else 1),x+2,8,z+(-1 if z<0 else 1),LOG)
+    # a real high observation platform overlooking the wheel and the sluice
+    for z in (-6,6):
+        v.box(9,0,z-1,11,8,z+1,STONE)
+        v.box(8,8,z-2,12,8,z+2,WOOD)
+    v.box(9,8,-6,12,8,6,WOOD)
+    for z in range(-6,7,3):v.column(12,z,9,10,LOG)
+    v.box(12,11,-6,12,11,6,WOOD)
+    stair(v,13,16,13,4,0,8,width=3,m=WOOD)
+    for z in range(4,17):
+        y=round((16-z)*8/12)
+        v.box(12,0,z,14,y,z,STONE);v.box(12,y+1,z,14,y+3,z,AIR)
+    v.box(9,8,4,13,8,6,WOOD);v.box(9,9,4,13,11,6,AIR)
+    v.box(9,9,-4,11,11,4,AIR);v.set(14,7,11,AIR);v.goal('sluice observation',10,9,0)
+    # river rocks, reeds, trees and stepping slopes outside square workshop yard
+    for x,z,h in ((-25,17,3),(24,17,3),(24,-17,4),(-26,-13,4),(10,-24,2)):
+        for y in range(-3,h+1):
+            v.octagon(x,z,y,y,max(2,7-(y+3)//2),MOSS if y==h else STONE)
+        v.column(x,z,h+1,h+6,LOG);v.disk(x,z,h+6,h+7,3,'spruce_leaves')
+    for x in (-6,10):
+        for z in (-18,-13,-8,8,13,18):
+            v.box(x-1,0,z-1,x+1,0,z+1,GARDEN)
+            v.set(x,1,z,'tall_grass')
+    stair(v,-13,29,-13,19,-3,0,width=5,m=STONE)
+    for z in range(19,30):
+        y=round((29-z)*3/10)-3
+        v.box(-15,-7,z,-11,y-1,z,STONE)
+    # ornamented timber dormers and open balcony; roof profile breaks into three recognizable levels
+    for cz in (-7,5):
+        cx=-6
+        v.box(cx-3,13,cz-3,cx+3,18,cz+3,WOOD)
+        v.box(cx-2,14,cz-2,cx+2,17,cz+2,AIR)
+        v.box(cx+3,14,cz-1,cx+3,17,cz+1,ICE)
+        for j in range(4):
+            v.box(cx-4+j,18+j,cz-4+j//2,cx+4-j,18+j,cz+4-j//2,BRICK if j%2==0 else WOOD)
+        v.box(cx+2,13,cz-2,cx+4,13,cz+2,STONE)
+    # final timber porch and actual grain loading area
+    for x in (-19,-7):
+        pillar(v,x,-29,1,7,LOG,STONE)
+        v.box(x-2,6,-30,x+2,7,-27,STONE)
+    v.box(-20,8,-31,-6,8,-27,WOOD)
+    for x in (-18,-14,-10):
+        v.box(x-1,4,-28,x+1,6,-27,ICE);v.box(x-2,3,-29,x+2,3,-27,WOOD)
+    v.box(-18,1,-29,-16,1,-28,WOOD);v.set(-17,2,-28,SAND)
+    v.box(-10,1,-29,-8,1,-28,WOOD);v.set(-9,2,-28,SAND)
+    v.box(-22,0,-31,-5,0,-27,STONE)
+    v.goal('riverside approach',-13,-2,29)
     for name,x,y,z in [('Miller approach',-12,1,17),('Grinding Hall',-7,1,7),('Loft stairs landing',-18,9,2),('Loft workbench',-11,9,5),('South race bridge',4,2,15),('Keeper pavilion',17,2,-1),('Cellar descent',16,1,18),('Floodgate cellar',16,-4,8)]:
         v.goal(name,x,y,z)
     for (x,y,z),(name,loot) in CHESTS.items():
