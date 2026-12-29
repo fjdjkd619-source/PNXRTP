@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 37,
-  "expectedChestCount": 161,
-  "expectedEntryCount": 491,
+  "expectedFileCount": 38,
+  "expectedChestCount": 164,
+  "expectedEntryCount": 500,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -302,6 +302,14 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_mistfen_stilt_hamlet.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/oathglass_tribunal.v1.authoring.json",
+      "structureId": "fantasy_oathglass_tribunal",
+      "name": "Oathglass Tribunal",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_oathglass_tribunal.py"
     }
   ]
 }
