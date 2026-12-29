@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 43,
-  "expectedChestCount": 184,
-  "expectedEntryCount": 560,
+  "expectedFileCount": 44,
+  "expectedChestCount": 187,
+  "expectedEntryCount": 569,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -350,6 +350,14 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_fablecap_canopy_hamlet.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/saffron_sandglass_works.v1.authoring.json",
+      "structureId": "fantasy_saffron_sandglass_works",
+      "name": "Saffron Sandglass Works",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_saffron_sandglass_works.py"
     }
   ]
 }
