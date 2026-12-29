@@ -970,6 +970,7 @@ public class LevelDBProvider implements LevelProvider {
         List<IChunk> changedChunks = chunks.stream()
                 .filter(IChunk::hasChanged)
                 .filter(chunk -> chunk.getGenerationState() == ChunkGenerationState.COMPLETE)
+                .filter(chunk -> !(chunk instanceof Chunk concrete) || !concrete.isGenerationPublicationPending())
                 .toList();
 
         if (changedChunks.isEmpty()) {
@@ -1015,14 +1016,20 @@ public class LevelDBProvider implements LevelProvider {
             helper.write(batch);
             helper.close();
 
-            for (IChunk chunk : changedChunks) {
-                storage.writeChunkActorData(batch, chunk);
-                storage.writeChunkMetaData(batch, chunk);
-            }
+            // Serialize terrain outside the storage monitor as before. Keep
+            // actor/dictionary bookkeeping and commit ordered against explicit
+            // generation group checkpoints sharing the same native database.
+            synchronized (storage) {
+                for (IChunk chunk : changedChunks) {
+                    storage.writeChunkActorData(batch, chunk);
+                    storage.writeChunkMetaData(batch, chunk);
+                }
 
-            storage.writePendingActorDeletions(batch);
-            storage.writeLevelChunkMetaDataDictionary(batch);
-            storage.writeBatch(batch);
+                Set<Long> stagedActorDeletions = storage.writePendingActorDeletions(batch);
+                storage.writeLevelChunkMetaDataDictionary(batch);
+                storage.writeBatch(batch);
+                storage.confirmActorDeletions(stagedActorDeletions);
+            }
 
             for (var entry : biomeStateVersions.entrySet()) {
                 entry.getKey().getBiomeState().markStorageSaved(entry.getValue());
@@ -1036,7 +1043,13 @@ public class LevelDBProvider implements LevelProvider {
                 entry.getKey().getRandomBlockUpdateScheduler().markStorageSaved(entry.getValue());
             }
         } catch (IOException e) {
+            changedChunks.forEach(chunk -> chunk.setChanged(true));
+            storage.markDictionaryDirtyAfterFailedWrite();
             throw new UncheckedIOException(e);
+        } catch (RuntimeException | Error failure) {
+            changedChunks.forEach(chunk -> chunk.setChanged(true));
+            storage.markDictionaryDirtyAfterFailedWrite();
+            throw failure;
         }
     }
 

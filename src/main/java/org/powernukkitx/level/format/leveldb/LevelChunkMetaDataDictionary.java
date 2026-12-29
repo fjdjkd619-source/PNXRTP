@@ -35,15 +35,15 @@ final class LevelChunkMetaDataDictionary {
         }
     }
 
-    boolean contains(long hash) {
+    synchronized boolean contains(long hash) {
         return entries.containsKey(hash);
     }
 
-    NbtMap get(long hash) {
+    synchronized NbtMap get(long hash) {
         return entries.get(hash);
     }
 
-    long register(NbtMap metadata) {
+    synchronized long register(NbtMap metadata) {
         long hash = HashUtils.computeLevelChunkMetaDataHash(metadata);
 
         if (!entries.containsKey(hash)) {
@@ -54,7 +54,7 @@ final class LevelChunkMetaDataDictionary {
         return hash;
     }
 
-    void write(WriteBatch writeBatch) {
+    synchronized void write(WriteBatch writeBatch) {
         if (!dirty) {
             return;
         }
@@ -76,6 +76,11 @@ final class LevelChunkMetaDataDictionary {
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+    }
+
+    /** Force regeneration of the dictionary if a staged group failed to commit. */
+    synchronized void markDirty() {
+        dirty = true;
     }
 
     private void read(byte[] data) {

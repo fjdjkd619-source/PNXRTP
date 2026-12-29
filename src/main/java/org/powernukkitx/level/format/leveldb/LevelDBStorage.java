@@ -262,7 +262,11 @@ public final class LevelDBStorage {
         writeChunk(chunk, true);
     }
 
-    private void writeChunk(IChunk chunk, boolean synchronous) throws IOException {
+    private synchronized void writeChunk(IChunk chunk, boolean synchronous) throws IOException {
+        // A storage-COMPLETE but not yet published generation chunk belongs to
+        // its explicit durability owner, not to ordinary autosave. Automatic
+        // writes must not advance a private group through a partial checkpoint.
+        if (!synchronous && chunk instanceof Chunk concrete && concrete.isGenerationPublicationPending()) return;
         if (chunk.getGenerationState() != ChunkGenerationState.COMPLETE) {
             if (synchronous) {
                 throw new IOException("Cannot durably persist chunk " + chunk.getX() + "," + chunk.getZ()
@@ -282,12 +286,18 @@ public final class LevelDBStorage {
         long randomTickVersion = random.hasStorageChanges() ? random.getStorageChangeVersion() : -1;
 
         try (WriteBatch writeBatch = createBatch()) {
-            LevelDBChunkSerializer.INSTANCE.serialize(writeBatch, chunk);
-            writePendingActorDeletions(writeBatch);
-            writeChunkActorData(writeBatch, chunk);
+            if (synchronous) LevelDBChunkSerializer.INSTANCE.serializeGenerationCheckpoint(writeBatch, chunk);
+            else LevelDBChunkSerializer.INSTANCE.serialize(writeBatch, chunk);
+            Set<Long> stagedActorDeletions = writePendingActorDeletions(writeBatch);
+            writeChunkActorData(writeBatch, chunk, synchronous);
             persistedMetaData = prepareChunkMetaData(writeBatch, chunk);
             writeLevelChunkMetaDataDictionary(writeBatch);
             writeBatch(writeBatch, synchronous);
+            confirmActorDeletions(stagedActorDeletions);
+        } catch (IOException | RuntimeException | Error failure) {
+            levelChunkMetaDataDictionary.markDirty();
+            chunk.setChanged(true);
+            throw failure;
         }
 
         if (biomeStateVersion >= 0) {
@@ -304,6 +314,102 @@ public final class LevelDBStorage {
         }
     }
 
+    /** Maximum simultaneous private participants in the initial group
+     * checkpoint prototype. More than this needs an explicit bounded planner. */
+    private static final int GENERATION_GROUP_LIMIT = 8;
+
+    /**
+     * Synchronously commits the exact, already retained private generation
+     * participants in one native LevelDB batch. This is a storage primitive,
+     * not a scheduler, effect-settlement oracle or publication permission.
+     * The owner must execute this on its stable Level context, with no
+     * concurrent generation/player effects in participants. It deliberately
+     * refuses pending global actor deletions: they need an independently
+     * certified owner-scoped deletion contract before group recovery may run.
+     */
+    public synchronized void writePrivateGenerationGroupDurable(List<? extends IChunk> participants) throws IOException {
+        List<? extends IChunk> group = List.copyOf(participants);
+        if (group.size() < 2 || group.size() > GENERATION_GROUP_LIMIT) {
+            throw new IllegalArgumentException("Invalid bounded private generation group");
+        }
+        IChunk first = group.getFirst();
+        if (!(first.getProvider() instanceof LevelDBProvider provider) || provider.getStorage() != this) {
+            throw new IOException("Foreign generation group storage");
+        }
+        Level level = first.getLevel();
+        Set<Long> chunkKeys = new HashSet<>();
+        Set<Long> actorKeys = new HashSet<>();
+        // Complete admission before any dirty flags or serialization.
+        for (IChunk chunk : group) {
+            validatePrivateGenerationParticipant(chunk, provider, level);
+            if (!chunkKeys.add(Level.chunkHash(chunk.getX(), chunk.getZ()))) {
+                throw new IOException("Duplicate generation group participant");
+            }
+            for (Entity entity : chunk.getEntities().values()) {
+                if (entity instanceof Player) throw new IOException("Player in a private generation group");
+                if (entity.closed || !entity.canBeSavedWithChunk()) continue;
+                if (entity.chunk != chunk || !actorKeys.add(LevelDBActorStorage.getActorStorageKey(entity.uniqueIdLong()))) {
+                    throw new IOException("Ambiguous native actor owner in generation group");
+                }
+            }
+        }
+        if (!pendingActorDeletions.isEmpty()) {
+            throw new IOException("Pending actor deletions are not owner-certified for a private generation group");
+        }
+
+        List<GroupSaveState> snapshots = new ArrayList<>(group.size());
+        try (WriteBatch batch = createBatch()) {
+            for (IChunk chunk : group) {
+                validatePrivateGenerationParticipant(chunk, provider, level);
+                BiomeState biome = chunk.getBiomeState();
+                long bv = biome.hasStorageChanges() ? biome.getStorageChangeVersion() : -1;
+                var scheduled = chunk.getBlockUpdateScheduler();
+                long sv = scheduled.hasStorageChanges() ? scheduled.getStorageChangeVersion() : -1;
+                var random = chunk.getRandomBlockUpdateScheduler();
+                long rv = random.hasStorageChanges() ? random.getStorageChangeVersion() : -1;
+                chunk.setChanged(false);
+                LevelDBChunkSerializer.INSTANCE.serializeGenerationCheckpoint(batch, chunk);
+                writeChunkActorData(batch, chunk, true);
+                LevelChunkMetaData md = prepareChunkMetaData(batch, chunk);
+                snapshots.add(new GroupSaveState(chunk, bv, sv, rv, md));
+            }
+            // Native group snapshot owns no global actor deletions.
+            // Verify exact retained ownership again before exposing a DB write.
+            for (IChunk chunk : group) validatePrivateGenerationParticipant(chunk, provider, level);
+            if (!pendingActorDeletions.isEmpty()) throw new IOException("Actor deletions changed during group serialization");
+            writeLevelChunkMetaDataDictionary(batch);
+            writeBatch(batch, true);
+        } catch (IOException | RuntimeException | Error failure) {
+            // The just-staged dictionary bytes may not have committed.
+            // Preserve all participants as dirty and force a future dictionary write.
+            levelChunkMetaDataDictionary.markDirty();
+            for (IChunk chunk : group) chunk.setChanged(true);
+            throw failure;
+        }
+
+        for (GroupSaveState state : snapshots) {
+            IChunk chunk = state.chunk();
+            if (state.biomeVersion() >= 0) chunk.getBiomeState().markStorageSaved(state.biomeVersion());
+            if (state.scheduledVersion() >= 0) chunk.getBlockUpdateScheduler().markStorageSaved(state.scheduledVersion());
+            if (state.randomVersion() >= 0) chunk.getRandomBlockUpdateScheduler().markStorageSaved(state.randomVersion());
+            if (state.metadata() != null) chunk.setLevelChunkMetaData(state.metadata());
+        }
+    }
+
+    private static void validatePrivateGenerationParticipant(IChunk chunk, LevelDBProvider provider, Level level) throws IOException {
+        if (!(chunk instanceof Chunk concrete) || level == null || level.isClosing()
+                || chunk.getProvider() != provider || chunk.getLevel() != level
+                || level.getChunkIfLoaded(chunk.getX(), chunk.getZ()) != chunk
+                || !concrete.isStorageResolved() || concrete.isDiscarded() || !chunk.isInitiated() || !chunk.isLoaded()
+                || !concrete.isGenerationPublicationPending() || chunk.getGenerationState() != ChunkGenerationState.COMPLETE
+                || !level.isChunkInUse(Level.chunkHash(chunk.getX(), chunk.getZ()))) {
+            throw new IOException("Generation group participant is not an exact retained private COMPLETE chunk");
+        }
+    }
+
+    private record GroupSaveState(IChunk chunk, long biomeVersion, long scheduledVersion,
+                                  long randomVersion, LevelChunkMetaData metadata) {}
+
     /**
      * Queues deletion of persisted actor data.
      *
@@ -314,8 +420,9 @@ public final class LevelDBStorage {
         pendingActorDeletions.add(LevelDBActorStorage.getActorStorageKey(actorUniqueId));
     }
 
-    synchronized void writePendingActorDeletions(WriteBatch writeBatch) throws IOException {
-        if (pendingActorDeletions.isEmpty()) return;
+    synchronized Set<Long> writePendingActorDeletions(WriteBatch writeBatch) throws IOException {
+        if (pendingActorDeletions.isEmpty()) return Set.of();
+        Set<Long> staged = Set.copyOf(pendingActorDeletions);
 
         byte[] digestPrefix = LevelDBActorStorage.getDigestPrefix();
 
@@ -325,20 +432,33 @@ public final class LevelDBStorage {
                 if (!startsWith(entry.getKey(), digestPrefix)) break;
                 List<Long> actorStorageKeys = LevelDBActorStorage.readDigest(entry.getValue());
 
-                if (actorStorageKeys.removeIf(pendingActorDeletions::contains)) {
+                if (actorStorageKeys.removeIf(staged::contains)) {
                     writeBatch.put(entry.getKey(), LevelDBActorStorage.writeDigest(actorStorageKeys));
                 }
             }
         }
 
-        for (long actorStorageKey : pendingActorDeletions) {
+        for (long actorStorageKey : staged) {
             writeBatch.delete(LevelDBActorStorage.getActorKey(actorStorageKey));
         }
 
-        pendingActorDeletions.clear();
+        // Only remove these from the queue after the actual native commit.
+        return staged;
+    }
+
+    synchronized void confirmActorDeletions(Set<Long> staged) {
+        pendingActorDeletions.removeAll(staged);
+    }
+
+    synchronized void markDictionaryDirtyAfterFailedWrite() {
+        levelChunkMetaDataDictionary.markDirty();
     }
 
     void writeChunkActorData(WriteBatch writeBatch, IChunk chunk) {
+        writeChunkActorData(writeBatch, chunk, false);
+    }
+
+    private void writeChunkActorData(WriteBatch writeBatch, IChunk chunk, boolean strictCurrent) {
         List<Entity> entitySnapshot = new ArrayList<>(chunk.getEntities().values());
         List<Long> actorStorageKeys = new ArrayList<>();
 
@@ -348,7 +468,14 @@ public final class LevelDBStorage {
             try {
                 CompoundTag tag = entity.serializationSnapshot;
 
-                if (tag != null) {
+                if (strictCurrent) {
+                    if (entity.chunk != chunk) {
+                        throw new IllegalStateException("Native entity does not belong to exact durable chunk");
+                    }
+                    entity.saveNBT();
+                    tag = entity.getNbt().copy();
+                    entity.serializationSnapshot = null;
+                } else if (tag != null) {
                     entity.serializationSnapshot = null;
                 } else {
                     entity.saveNBT();

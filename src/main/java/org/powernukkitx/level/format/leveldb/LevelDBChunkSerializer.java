@@ -70,12 +70,22 @@ public class LevelDBChunkSerializer {
     }
 
     public void serialize(WriteBatch writeBatch, IChunk chunk) {
+        serialize(writeBatch, chunk, false);
+    }
+
+    /** Owning-Level durability path: serialize current live actor payloads,
+     * never stale asynchronous autosave snapshots or silently omit a holder. */
+    public void serializeGenerationCheckpoint(WriteBatch writeBatch, IChunk chunk) {
+        serialize(writeBatch, chunk, true);
+    }
+
+    private void serialize(WriteBatch writeBatch, IChunk chunk, boolean strictCurrent) {
 
         //Spawning block entities requires call the getSpawnPacket method,
         //which is easy to call Level#getBlock, which can cause a deadlock,
         //so handle it without locking
 
-        serializeTileAndEntity(writeBatch, chunk);
+        serializeTileAndEntity(writeBatch, chunk, strictCurrent);
         chunk.batchProcess(unsafeChunk -> {
             writeBatch.put(LevelDBKeyUtil.VERSION.getKey(unsafeChunk.getX(), unsafeChunk.getZ(), unsafeChunk.getProvider().getDimensionData()), new byte[]{IChunk.VERSION});
             writeBatch.put(
@@ -541,7 +551,7 @@ public class LevelDBChunkSerializer {
         builder.entities(entityTags);
     }
 
-    private void serializeTileAndEntity(WriteBatch writeBatch, IChunk chunk) {
+    private void serializeTileAndEntity(WriteBatch writeBatch, IChunk chunk, boolean strictCurrent) {
         List<BlockEntity> blockEntitySnapshot = new ArrayList<>(chunk.getBlockEntities().values());
         ByteBuf tileBuffer = ByteBufAllocator.DEFAULT.ioBuffer();
         try (final ByteBufOutputStream bufOutputStream = new ByteBufOutputStream(tileBuffer);
@@ -554,7 +564,18 @@ public class LevelDBChunkSerializer {
                         CompoundTag snapshot = blockEntity.serializationSnapshot;
                         CompoundTag tag;
 
-                        if (snapshot != null) {
+                        if (strictCurrent) {
+                            if (blockEntity.closed || blockEntity.chunk != chunk
+                                    || blockEntity.getFloorX() >> 4 != chunk.getX()
+                                    || blockEntity.getFloorZ() >> 4 != chunk.getZ()) {
+                                throw new IllegalStateException("Block entity does not belong to exact durable chunk");
+                            }
+                            // Server autosave may have captured an older NBT
+                            // snapshot before the private generation fence.
+                            // The owning Level must persist current state.
+                            tag = blockEntity.getStorageNBT().copy();
+                            blockEntity.serializationSnapshot = null;
+                        } else if (snapshot != null) {
                             blockEntity.serializationSnapshot = null;
                             tag = blockEntity.getStorageNBT(snapshot);
                         } else {
@@ -563,6 +584,10 @@ public class LevelDBChunkSerializer {
 
                         nbtOutputStream.writeTag(tag.toNetwork());
                     } catch (Exception e) {
+                        if (strictCurrent) {
+                            throw new IllegalStateException("Cannot serialize durable block entity in chunk "
+                                    + chunk.getX() + "," + chunk.getZ(), e);
+                        }
                         log.error("Failed to serialize block entity {} at {},{},{} in chunk [{},{}]",
                                 blockEntity.getSaveId(), (int) blockEntity.x, (int) blockEntity.y, (int) blockEntity.z,
                                 chunk.getX(), chunk.getZ(), e);

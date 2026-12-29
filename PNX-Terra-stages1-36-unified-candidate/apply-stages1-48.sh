@@ -287,6 +287,18 @@ for arg in "${args[@]}"; do
     "$PNX/src/test/java/org/powernukkitx/level/OwnedNormalUpdateBatchTest.java"
   break
 done
+# Stage72: private atomic generation checkpoint and strict current actor NBT.
+# No production Terra group caller; ordinary writes must not publish private chunks.
+for arg in "${args[@]}"; do
+  [[ "$arg" == "--standalone-core" ]] || continue
+  git -C "$PNX" apply --check "$ROOT/patches/72-core-private-group-checkpoint.patch"
+  git -C "$PNX" apply "$ROOT/patches/72-core-private-group-checkpoint.patch"
+  for file in LevelDBStorage LevelDBProvider LevelChunkMetaDataDictionary LevelDBChunkSerializer; do
+    cmp "$ROOT/../src/main/java/org/powernukkitx/level/format/leveldb/$file.java" \
+      "$PNX/src/main/java/org/powernukkitx/level/format/leveldb/$file.java"
+  done
+  break
+done
 # Candidate-owned receipt contract; parity checks must see the actual staged
 # matching source, rather than allowing a missing Java file as reviewed drift.
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsTicket.java" \
