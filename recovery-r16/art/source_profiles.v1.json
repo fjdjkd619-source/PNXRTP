@@ -904,6 +904,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "mistfen_stilt_hamlet",
+      "sourcePath": "recovery-r16/art/flagship_mistfen_stilt_hamlet.py",
+      "gitBlobSha1": "2b7d41bc0f177a2c1d45869ab2029c057bd6805a",
+      "featureRootId": "fantasy_mistfen_stilt_hamlet",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/mistfen_stilt_hamlet.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=1483; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=383",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=62x32x64; explicit_cells=23773; occupied_nonair=21542",
+          "two exact repeated row SHA256 c3c2335f62a5f36e2f759cdd917a5039e3d3ffb9170f8f3b66d0c2e1f81f5f1c",
+          "negative disconnected and water breach rejected",
+          "actual contained marsh basin, six independent dwellings, raised timber lanes, open market, drying deck, willow silhouettes, sealed secret rain shrine; preliminary geometry render inspected, later fishing deck and willow additions tested"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
