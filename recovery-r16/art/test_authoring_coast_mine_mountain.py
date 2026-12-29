@@ -11,8 +11,8 @@ from preview import route_audit,render
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'pearlbreak_shipyard':([77,55,72],76737,59092,9,'5a84e5fd502c207c4bf54fd2fbcbc8dc1547fa0f'),
-    'deepglass_mine_exchange':([77,55,78],178462,62095,8,'fab29c989addb39b50463011e4729250e915bb57'),
+    'pearlbreak_shipyard':([79,55,78],84986,64989,12,'acad156ce20dfb8a74635cab54a423d4960818d6'),
+    'deepglass_mine_exchange':([79,77,78],208723,79757,11,'5b98187f072178805462ebae3323194d5aac2207'),
     'cloudbarley_pass':([96,60,75],106383,82800,15,'c197a37298068f21d186b01b8841f91a348f2250'),
 }
 def generate(key,module):
@@ -45,6 +45,12 @@ def main(output=None):
             write_script(v,out/(module.ROOT+'.tesf'))
             render(v,out/(module.ROOT+'.png'));render(v,out/(module.ROOT+'-opposite.png'),angle=2)
             cut=copy.deepcopy(v);cut.a[:,cut.radius+1:,:]=0;render(cut,out/(module.ROOT+'-cutaway.png'))
+            if key=='deepglass_mine_exchange':
+                for low,high,tag in ((0,v.high+1,'surface'),(-12,-3,'payroll'),(-22,-13,'assay'),(-32,-23,'memorial')):
+                    deck=copy.deepcopy(v);deck.a[:low-v.low,:,:]=0;deck.a[high-v.low:,:,:]=0
+                    render(deck,out/(module.ROOT+'-'+tag+'.png'))
+            elif key=='pearlbreak_shipyard':
+                deck=copy.deepcopy(v);deck.a[8-v.low:,:,:]=0;render(deck,out/(module.ROOT+'-vessel-deck.png'))
             (out/'manifest.json').write_text(json.dumps(r,indent=2)+'\n')
         print('AUTHOR_RESULT',key,json.dumps({'dimensions':r['dimensions'],'explicit_cells':r['explicit_cells'],'occupied':r['occupied_nonair'],'routes':len(r['routes']['goals']),'rows_sha256':r['rows_sha256'],'negative_controls':1}))
 if __name__=='__main__':
