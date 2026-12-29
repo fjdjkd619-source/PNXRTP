@@ -12,7 +12,18 @@ SPAWNERS={}
 
 def runebound_liftworks():
     v=Voxels(radius=42,low=-12,high=69)
-    v.box(-25,-4,-20,25,0,20,DARK)
+    # Separate foundations beneath machine works and the actual local rock cliff.
+    for cx,cz,r in ((-12,0,13),(12,0,13),(-20,5,8),(20,1,9),(0,-13,11),(0,15,16)):
+        for y in range(-4,1):v.octagon(cx,cz,y,y,r+(1 if y<-2 else 0),DARK)
+    v.box(-24,-3,-9,24,0,11,DARK)
+    v.box(-2,-3,-20,2,0,-12,STONE)
+    # Different mineral terraces, sandstone inclusions and broken basalt ledges.
+    for cx,cz,r,h in ((-24,12,8,7),(23,16,11,11),(-13,19,7,9),(14,22,6,6),(-25,-10,5,3),(25,-13,5,4)):
+        for y in range(-3,h+1):
+            rr=max(2,r-(y+3)//2)
+            v.disk(cx,cz,y,y,rr,BASALT if y%3 else DARK)
+        v.disk(cx,cz,h,h,max(1,rr-1),MOSS)
+    v.box(-25,-3,-20,-16,0,-13,DARK);v.box(16,-3,-20,25,0,-13,DARK)
     # Irregular cliff behind the lift mass, so the upper street actually
     # reaches an elevated geological shelf instead of ending in air.
     for x in range(-23,24):
@@ -164,8 +175,57 @@ def runebound_liftworks():
         v.box(x-2,0,z-2,x+2,0,z+2,CUT)
         v.column(x,z,1,5,LOG)
         v.disk(x,z,4,5,2,LEAF);v.disk(x,z,6,6,2,LEAF2)
+    # Exposed, giant toothed transfer wheel on the front, visibly
+    # supported by a separate dark yoke and rendered as true open spokes.
+    for x in (-12,12):
+        v.box(x-2,-2,-13,x+2,0,-8,DARK)
+        pillar(v,x,-11,1,28,SLATE,COPPER)
+        v.box(x-2,27,-13,x+2,29,-9,CUT)
+    yc=24
+    for t in range(0,360,2):
+        a=t*math.pi/180;x=round(11*math.cos(a));y=yc+round(11*math.sin(a))
+        v.box(x-1,y-1,-12,x+1,y+1,-10,COPPER)
+        if t%12==0:v.box(x-1,y-1,-13,x+1,y+1,-12,GOLD)
+    for t in range(0,360,45):
+        a=t*math.pi/180
+        for i in range(12):
+            x=round(i*math.cos(a));y=yc+round(i*math.sin(a))
+            v.box(x,y,-11,x,y+1,-10,LOG)
+    v.box(-2,yc-2,-13,2,yc+2,-9,SLATE)
+    v.box(-1,yc-1,-14,1,yc+1,-13,AMETHYST)
+    v.box(-1,yc-1,-10,1,yc+1,0,LOG)
+    v.box(-12,23,-12,-10,25,-10,COPPER);v.box(10,23,-12,12,25,-10,COPPER)
+    # Open sided maintenance gallery, reachable by an independent stone stair.
+    v.box(-15,12,11,-7,12,18,CUT)
+    for x in (-14,-8):
+        for z in (12,17):pillar(v,x,z,13,19,COLUMN,COPPER)
+    for z in range(11,19):
+        y=20+round(3*(1-((z-14.5)/4)**2))
+        v.box(-15,y-1,z,-7,y,z,SLATE if z%3 else COPPER)
+    v.box(-13,13,16,-10,13,17,WOOD);v.set(-12,14,16,GOLD)
+    # Forge alcove and cable fixtures at the lower loading bay.
+    v.box(-22,1,-1,-20,3,-1,SLATE)
+    v.box(-22,2,-2,-20,3,-2,SLATE)
+    v.box(-22,4,-2,-20,4,0,CUT)
+    for z in (1,4,7):v.box(-18,1,z,-17,1,z,WOOD);v.set(-18,2,z,COPPER)
+    # Rear cliff slopes have visible mineral seams and rooted trees on ledges.
+    for x,z,h in ((-24,12,7),(23,16,11),(-13,19,9),(14,22,6)):
+        v.column(x,z,h+1,h+5,LOG)
+        v.disk(x,z,h+4,h+5,2,LEAF);v.set(x,h+6,z,LEAF2)
+    for x in range(-20,21,5):
+        h=6+round(3*math.sin(x/6))
+        v.box(x,-4,21,x,h,21,BASALT);v.box(x,-4,19,x,-2,21,DARK)
+        v.box(x,2,22,x,h-1,22,DARK)
+    # Preserve the road and original rock-cut descent from late scenic work.
+    v.box(23,0,4,26,0,22,CUT);v.box(23,1,4,26,3,22,AIR)
+    v.box(0,0,21,26,0,23,CUT);v.box(0,1,21,26,3,23,AIR)
+    for z in range(21,14,-1):
+        y=round(-6*(21-z)/6)
+        v.box(-1,-8,z,1,y,z,STONE);v.box(-1,y+1,z,1,y+3,z,AIR)
+    v.box(-14,12,13,-8,12,16,CUT);v.box(-14,13,13,-8,15,16,AIR)
     for label,x,y,z in [('Gate road',0,1,-20),('Lower lift court',0,1,-5),('Work hall',-18,1,8),('Toll ramp bottom',9,1,-10),('Upper toll balcony',11,13,15),('Upper street',0,13,16),('Secret descent',0,1,21),('Lift core',0,-5,10)]:
         v.goal(label,x,y,z)
+    v.goal('Upper mechanic gallery',-11,13,14)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
