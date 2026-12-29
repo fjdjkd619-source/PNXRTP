@@ -181,6 +181,18 @@ def sable_tide_sanctuary():
     # Continuous sculpted pediment backing supports every shell-relief rib.
     v.box(-7,12,24,7,20,24,CUT)
     for x in (-3,-2,2,3):v.box(x,7,22,x,9,23,IVORY)
+    # Accessible second storey of the eastern lantern keep, a distinct
+    # pressure-window navigation library, and a secluded crypt prayer cell.
+    v.octagon(32,-8,12,12,7,CUT)
+    supported_stair(v,28,-15,28,-2,0,12,3,IVORY)
+    for z in (-13,-9,-5):
+        v.box(33,13,z,35,16,z+1,BOOK);v.set(33,17,z,LIGHT)
+    v.box(30,13,-10,32,13,-8,WOOD);v.set(31,14,-9,AMETHYST)
+    v.box(10,-12,-15,16,-12,-6,CUT);v.box(10,-11,-15,16,-7,-6,DARK)
+    v.box(11,-11,-14,15,-8,-7,AIR);v.box(9,-11,-10,11,-8,-8,AIR)
+    v.box(13,-11,-13,15,-11,-12,IVORY);v.set(14,-10,-13,AMETHYST)
+    v.goal('lantern navigation archive',31,13,-5)
+    v.goal('hidden prayer cell',13,-11,-8)
     v.goal('sea cloister entrance',0,1,35)
     v.goal('pearl keeper apse',-29,1,-3)
     v.goal('guardian lantern chamber',32,1,-3)
