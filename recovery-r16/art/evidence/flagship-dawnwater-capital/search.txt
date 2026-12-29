@@ -1,0 +1,2 @@
+REGISTERED_DAWNWATER_SEARCH seed=20261227 grid=11 exactLocatorSites=1 accepted=1
+REGISTERED_DAWNWATER_SEARCH seed=20261228 grid=1 exactLocatorSites=1 accepted=1

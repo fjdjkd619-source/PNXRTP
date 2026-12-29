@@ -54,6 +54,26 @@ public final class GenerationPolicyReceipt {
         }catch(java.nio.file.NoSuchFileException absent){return;}
         throw new IOException("Bound or malformed generation policy receipt; legacy journal open refused: "+receipt);
     }
+    /** Verify an already published policy without creating or replacing it.
+     * The journal calls this before opening and again under its exclusive WAL
+     * lock. A bound open cannot silently choose legacy semantics or a receipt
+     * belonging to a different world filename. No new-world proof is inferred.
+     */
+    public static void verifyBound(Path wal,Identity expected)throws IOException{
+        Objects.requireNonNull(expected,"expected");wal=wal.toAbsolutePath().normalize();
+        Path directory=wal.getParent();
+        if(directory==null||Files.isSymbolicLink(directory)||!Files.isDirectory(directory,LinkOption.NOFOLLOW_LINKS)
+                ||!directory.toRealPath().equals(directory))throw new IOException("trusted canonical journal directory required");
+        String name=wal.getFileName().toString();
+        if(!name.equals(expected.worldKeySha256()+".pnxterra.wal"))
+            throw new IOException("generation policy world identity disagrees with WAL filename");
+        try{
+            var attrs=Files.readAttributes(wal,java.nio.file.attribute.BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);
+            if(!attrs.isRegularFile()||attrs.isSymbolicLink())throw new IOException("invalid bound WAL type");
+        }catch(java.nio.file.NoSuchFileException absent){/* a prebound new WAL may not exist yet */}
+        verify(directory.resolve(name+".generation-policy"),expected);
+    }
+
     public static Result bind(Path wal,Identity expected,boolean independentlyProvenNewWorld)throws IOException{
         Objects.requireNonNull(expected,"expected");wal=wal.toAbsolutePath().normalize();
         Path directory=wal.getParent();if(directory==null||Files.isSymbolicLink(directory)||!Files.isDirectory(directory,LinkOption.NOFOLLOW_LINKS)||!directory.toRealPath().equals(directory))throw new IOException("trusted canonical journal directory required");

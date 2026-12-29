@@ -1,0 +1,16 @@
+{
+  "scope": "separate strict bearing actual registered steppe-only candidate, no active integration or frequency claim",
+  "base": "74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8",
+  "guard": "f8bbce02ab2f83fc27a0408cc576c4fcd1aea5b045160d007cfc294bd82b06c2",
+  "candidate": "c56dfe208ac9b2eddc8b9060759b1f423983f4b251b069d91675fa9d36697806",
+  "files": 1593,
+  "new_root": "fantasy_worldheart_suspended_forge",
+  "feature": "FANTASY_WORLDHEART_SUSPENDED_FORGES",
+  "regions": [
+    "WRAITHBONE_STEPPE"
+  ],
+  "changed_biomes": [
+    "biomes/land/dry/cold_semi_arid/wraithbone_steppe.yml"
+  ],
+  "coastal_original_preserved": true
+}

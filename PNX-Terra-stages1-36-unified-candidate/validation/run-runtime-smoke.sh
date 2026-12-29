@@ -29,6 +29,7 @@ R16_INPUT_PROFILE=legacy
 STABLE_TERRAIN=false
 GROUPED_ANCHOR=false
 GROUPED_NATIVE=false
+NATIVE_DERIVED_ONLY=false
 ART_IMMUTABLE_BASE=false
 COMBINED_IMMUTABLE_DERIVED=false
 WET_TERRAIN=false
@@ -50,6 +51,7 @@ while (($#)); do
     --diagnostic-private-hospice-112|--diagnostic-private-hospice-256) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE="private-hospice-${1##*-}"; shift ;;
     --diagnostic-stable-terrain) STABLE_TERRAIN=true; shift ;;
     --diagnostic-art-immutable-group-native) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; GROUPED_ANCHOR=true; GROUPED_NATIVE=true; shift ;;
+    --diagnostic-art-native-derived-only) GROUPED_NATIVE=true; NATIVE_DERIVED_ONLY=true; shift ;;
     --diagnostic-art-immutable-group) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; GROUPED_ANCHOR=true; shift ;;
     --diagnostic-art-immutable-base) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; shift ;;
     --diagnostic-art-immutable-derived) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; DERIVED_BATCH_FIXTURE=true; COMBINED_IMMUTABLE_DERIVED=true; shift ;;
@@ -68,6 +70,15 @@ done
 [[ "$POST_RECEIPT_SETTLE" =~ ^(0|[1-9][0-9]?)$ ]] && (( POST_RECEIPT_SETTLE <= 60 )) || {
   echo "Post-receipt observation must be 0..60 seconds" >&2; exit 2;
 }
+if [[ "$NATIVE_DERIVED_ONLY" == true ]]; then
+  [[ "$R16_INPUT_PROFILE" == routed-art && "$GROUPED_ANCHOR" == false && "$STABLE_TERRAIN" == false      && "$DERIVED_BATCH_FIXTURE" == false && "$WET_TERRAIN" == false && "$POST_RECEIPT_SETTLE" == 0      && "$ART_IMMUTABLE_BASE" == false && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* ]] || {
+    echo "Native-derived-only diagnostic requires ordinary terrain, full reach, per-placement force, and isolated heap admission" >&2; exit 2;
+  }
+  case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
+    *stableAnchorTerrain*|*groupedAnchorPlacement*|*exactR16WriteReach*|*privateHospiceWriteReach*|*levelDbDerivedFixture*|*groupedNativeDerivedFixture*)
+      echo "Conflicting inherited diagnostic property for ordinary-terrain native-index comparison" >&2;exit 2 ;;
+  esac
+fi
 if (( POST_RECEIPT_SETTLE > 0 )); then
   [[ "$GROUPED_NATIVE" == true && "$R16_INPUT_PROFILE" == routed-art \
      && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* \
@@ -763,6 +774,7 @@ if [[ "$GROUPED_NATIVE" == true ]]; then
   printf 'pnxterra-grouped-native-derived-v1\n%s\n' "$(realpath "$WORK")" > "$WORK/.pnxterra-grouped-native-derived-fixture"
 fi
 STABLE_TERRAIN_ARGS=()
+if [[ "$NATIVE_DERIVED_ONLY" == true ]]; then STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.groupedNativeDerivedFixture=true); fi
 if [[ "$STABLE_TERRAIN" == true ]]; then
   [[ "$EXACT_R16" == true && ! -e "$WORK/worlds" ]] || { echo "Stable reads require a fresh exact-pack fixture" >&2; exit 2; }
   printf 'pnxterra-fresh-test-v1\n%s\n' "$(realpath "$WORK")" > "$WORK/.pnxterra-fresh-world-diagnostic"
@@ -1319,6 +1331,7 @@ if [[ "$ART_IMMUTABLE_BASE" == true ]]; then runtime_scope="test-only-routed-art
 if [[ "$DERIVED_BATCH_FIXTURE" == true ]]; then runtime_scope="test-only-derived-batch-fixture"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$GROUPED_ANCHOR" == true ]]; then runtime_scope="test-only-routed-art-immutable-group-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$GROUPED_NATIVE" == true ]]; then runtime_scope="test-only-routed-art-immutable-group-native-v5-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
+if [[ "$NATIVE_DERIVED_ONLY" == true ]]; then runtime_scope="test-only-routed-art-ordinary-terrain-native-derived-v5-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$COMBINED_IMMUTABLE_DERIVED" == true ]]; then runtime_scope="test-only-routed-art-immutable-derived-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$missed_persistence_deadline" == true ]]; then runtime_verdict=DIAGNOSTIC_ONLY_MISSED_DEADLINE; fi
 rss_hwm=null

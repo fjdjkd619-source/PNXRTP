@@ -1,0 +1,3 @@
+strict_deadline=FAIL
+deadline_seconds=420
+last_observed_targets=0

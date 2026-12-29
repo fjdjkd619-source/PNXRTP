@@ -1,5 +1,7 @@
 package org.powernukkitx.terra.crosschunk.journal;
 
+import org.powernukkitx.terra.crosschunk.identity.GenerationPolicyReceipt;
+
 import java.io.*;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
@@ -43,6 +45,9 @@ public final class PlacementJournal implements AutoCloseable {
     private static final byte PLACEMENT = 1, ANCHOR_COMPLETE = 2, ANCHOR_STARTED = 3, CHUNK_APPLIED = 4;
 
     private final Path path;
+    private final GenerationPolicyReceipt.Identity boundPolicy;
+    // Guarded by the journal lock (or exclusive startup recovery).
+    private String boundWorldKey;
     private final Path checkpointPath;
     private final Path compactionMarkerPath;
     private final Path scratchDirectory;
@@ -79,7 +84,7 @@ public final class PlacementJournal implements AutoCloseable {
     }
     PlacementJournal(Path path,boolean groupedDerivedRecovery,
                      JournalShardedIndex.RecoveryBarrierObserver recoveryObserver) throws IOException {
-        this(path, groupedDerivedRecovery, recoveryObserver, false);
+        this(path, groupedDerivedRecovery, recoveryObserver, false, null);
     }
 
     /** Package-private coalesced-v4 replay experiment. No production caller can select it.
@@ -87,12 +92,24 @@ public final class PlacementJournal implements AutoCloseable {
      * Complex/older records, checkpoints, in-progress compaction or torn tails refuse; they are
      * never discarded or silently skipped. The normal public constructor remains unchanged. */
     static PlacementJournal openBlockOnlyCopyForTest(Path path) throws IOException {
-        return new PlacementJournal(path, false, JournalShardedIndex.RecoveryBarrierObserver.NONE, true);
+        return new PlacementJournal(path, false, JournalShardedIndex.RecoveryBarrierObserver.NONE, true, null);
     }
+    /**
+     * Open only an already independently published immutable-base policy
+     * receipt. This does not bind a legacy world, create a receipt, or establish
+     * fresh-world provenance. The production generator has no caller yet.
+     */
+    public static PlacementJournal openPolicyBound(Path path,GenerationPolicyReceipt.Identity expected)throws IOException{
+        return new PlacementJournal(path,true,JournalShardedIndex.RecoveryBarrierObserver.NONE,false,
+                Objects.requireNonNull(expected,"expected"));
+    }
+    @SuppressWarnings("try") // recoveryScope deliberately owns the recovery lease for its lexical lifetime.
     private PlacementJournal(Path path,boolean groupedDerivedRecovery,
-                     JournalShardedIndex.RecoveryBarrierObserver recoveryObserver, boolean blockOnly) throws IOException {
+                     JournalShardedIndex.RecoveryBarrierObserver recoveryObserver, boolean blockOnly,
+                     GenerationPolicyReceipt.Identity boundPolicy) throws IOException {
         this.path = Objects.requireNonNull(path, "path");
-        org.powernukkitx.terra.crosschunk.identity.GenerationPolicyReceipt.requireLegacyUnbound(path);
+        this.boundPolicy=boundPolicy;
+        verifyPolicyReceipt();
         this.checkpointPath = path.resolveSibling(path.getFileName() + ".checkpoint");
         this.compactionMarkerPath = path.resolveSibling(path.getFileName() + ".compact");
         this.scratchDirectory = path.resolveSibling(path.getFileName() + ".scratch");
@@ -103,7 +120,8 @@ public final class PlacementJournal implements AutoCloseable {
         // All world/dimension WALs share one dedicated process-wide root. Register it before
         // any disk reservation so unopened sibling WALs are included in global admission.
         JournalCommittedDiskUsage.registerRoot(parent);
-        channel = FileChannel.open(path, CREATE, READ, WRITE);
+        channel = boundPolicy==null ? FileChannel.open(path, CREATE, READ, WRITE)
+                : FileChannel.open(path, CREATE, READ, WRITE, LinkOption.NOFOLLOW_LINKS);
         try {
             processLock = channel.tryLock();
         } catch (OverlappingFileLockException alreadyOpen) {
@@ -118,7 +136,7 @@ public final class PlacementJournal implements AutoCloseable {
         try {
             // Future receipt publication must share this WAL lock. Reject a policy
             // appearing after the first check before touching existing derived data.
-            org.powernukkitx.terra.crosschunk.identity.GenerationPolicyReceipt.requireLegacyUnbound(path);
+            verifyPolicyReceipt();
             // Recovery may replay a large checkpoint/WAL and rebuild every derived index.
             // Serialize cleanup/recovery with compaction and checkpoint publication. Cleanup
             // is deletion-only and runs before reacquiring the 1.5 GiB envelope, so retained
@@ -228,6 +246,24 @@ public final class PlacementJournal implements AutoCloseable {
         }
     }
 
+    private void verifyPolicyReceipt()throws IOException{
+        if(boundPolicy==null)GenerationPolicyReceipt.requireLegacyUnbound(path);
+        else GenerationPolicyReceipt.verifyBound(path,boundPolicy);
+    }
+    private void requirePolicyWorld(String worldKey)throws IOException{
+        if(boundPolicy==null)return;
+        if(boundWorldKey!=null){
+            if(!boundWorldKey.equals(worldKey))throw new IOException("foreign world key in policy-bound journal");
+            return;
+        }
+        try{
+            String actual=java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
+                    .digest(worldKey.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+            if(!actual.equals(boundPolicy.worldKeySha256()))throw new IOException("world key hash differs from generation policy receipt");
+            boundWorldKey=worldKey;
+        }catch(java.security.NoSuchAlgorithmException missing){throw new AssertionError(missing);}
+    }
+
     public long appendPlacement(PlacementRecord record) throws IOException {
         Objects.requireNonNull(record, "record");
         worldKeyBytes(record.key().worldKey());
@@ -235,6 +271,7 @@ public final class PlacementJournal implements AutoCloseable {
         JournalHeapBudget.Lease targetReservation = null;
         try {
             ensureOpen();
+            requirePolicyWorld(record.key().worldKey());
             String id = record.key().stableId();
             PlacementRecord old = loadPlacement(id);
             if (old != null) {
@@ -315,7 +352,8 @@ public final class PlacementJournal implements AutoCloseable {
             throw new IllegalArgumentException("Placement group must belong to one anchor");
         lock.lock();
         try {
-            ensureOpen();ensureEventCapacity();
+            ensureOpen();
+            requirePolicyWorld(first.worldKey());ensureEventCapacity();
             // Includes pending row copies, encoded payload, and one independent target planner.
             var groupLease=JournalHeapBudget.reserve(JournalHeapBudget.estimateWeight(TEST_GROUP_BYTES,5L,64L*1024L)
                     +JournalHeapBudget.estimateWeight(JournalTargetIndex.MAX_MUTATION_BYTES,3L,64L*1024L));
@@ -430,6 +468,7 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             ensureOpen();
+            requirePolicyWorld(worldKey);
             AnchorId id = new AnchorId(worldKey, anchor);
             Long existingSequence = readAnchorSequence("started-anchors", id);
             if (existingSequence != null) return existingSequence;
@@ -465,6 +504,7 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             ensureOpen();
+            requirePolicyWorld(worldKey);
             String current = placementDigestForUnsafe(target);
             if (!current.equals(digest)) throw new IOException("Projection changed before applied acknowledgement for " + target);
             ChunkId id = new ChunkId(worldKey, target);
@@ -542,6 +582,7 @@ public final class PlacementJournal implements AutoCloseable {
         lock.lock();
         try {
             ensureOpen();
+            requirePolicyWorld(worldKey);
             AnchorId id = new AnchorId(worldKey, anchor);
             Long completedSequence = readAnchorSequence("completed-anchors", id);
             if (completedSequence != null) return completedSequence;
@@ -1656,6 +1697,12 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private void acceptRecovered(JournalEvent event, byte[] validatedFrame) throws IOException {
+        requirePolicyWorld(switch(event){
+            case JournalEvent.PlacementCommitted p -> p.record().key().worldKey();
+            case JournalEvent.AnchorStarted a -> a.worldKey();
+            case JournalEvent.AnchorCompleted a -> a.worldKey();
+            case JournalEvent.ChunkApplied a -> a.worldKey();
+        });
         if (event instanceof JournalEvent.PlacementCommitted p) {
             worldKeyBytes(p.record().key().worldKey());
             String id = p.record().key().stableId();
