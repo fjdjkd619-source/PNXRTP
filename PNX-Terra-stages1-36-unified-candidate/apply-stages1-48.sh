@@ -396,6 +396,10 @@ for file in \
 done
 
 # Install canonical bounded-retention WAL, checkpoint bounds and placement fan-out guard.
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/pnx/PnxStructureLoot.java" "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxStructureLoot.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/pnx/PnxStructureLoot.java" "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxStructureLoot.java"
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/pnx/PnxBlockEntityNbtCodec.java" "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxBlockEntityNbtCodec.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/pnx/PnxBlockEntityNbtCodec.java" "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/pnx/PnxBlockEntityNbtCodec.java"
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/DeterministicStructureLoot.java" "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/DeterministicStructureLoot.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/DeterministicStructureLoot.java" "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/DeterministicStructureLoot.java"
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java" \

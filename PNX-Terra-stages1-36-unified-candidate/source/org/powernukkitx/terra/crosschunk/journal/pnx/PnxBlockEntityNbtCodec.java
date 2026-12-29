@@ -60,6 +60,7 @@ public final class PnxBlockEntityNbtCodec {
     public static BlockEntityIntent toIntent(int x, int y, int z, String type, CompoundTag source) throws IOException {
         if (type == null || type.isBlank()) throw new IOException("BlockEntity type is blank");
         CompoundTag canonical = Objects.requireNonNull(source, "source").copy();
+        if (canonical.contains(PnxStructureLoot.MARKER)) throw new IOException("Unresolved authored loot marker");
         canonical.remove(INTENT_HASH_TAG);
         canonical.putString("id", type).putInt("x", x).putInt("y", y).putInt("z", z);
         canonical.putString(INTENT_HASH_TAG, sha256(encode(canonical)));
@@ -70,6 +71,7 @@ public final class PnxBlockEntityNbtCodec {
     public static CompoundTag fromIntent(BlockEntityIntent intent) throws IOException {
         Objects.requireNonNull(intent, "intent");
         CompoundTag tag = decode(intent.payload());
+        if (tag.contains(PnxStructureLoot.MARKER)) throw new IOException("Unresolved authored loot marker in durable intent");
         if (!intent.type().equals(tag.getString("id"))) {
             throw new IOException("BlockEntity NBT id does not match journal intent type");
         }

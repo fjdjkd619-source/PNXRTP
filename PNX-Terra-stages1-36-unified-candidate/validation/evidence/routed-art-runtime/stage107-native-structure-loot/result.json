@@ -1,0 +1,30 @@
+{
+  "core": "5132d5dc0943216fc94325b3bf84b8c61657c85465b520c5a6987af2e92ddf45",
+  "adapter": "c4fe7485090ba2d0f7efff8b5d7b1727dbebda89ec6d362688d9588ca75baa0d",
+  "packTree": "74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8",
+  "scope": "new flat disposable world, no client, actual root journal and native actor projection, not natural scheduling/host acceptance",
+  "phases": [
+    {
+      "phase": "write",
+      "pass_": true,
+      "receipt": [
+        "NATIVE_LOOT_FIXTURE_PASS phase=write chests=64 stacks=85 swordA=9 swordB=12 both=2 variants=17 ACK=4 liveClients=0"
+      ],
+      "walSHA256": "06f58c09d1c5229e75b6c354a87660186b25df7a564e703326e696be78371591",
+      "stopped": true,
+      "exit": 0,
+      "elapsed": 22.985
+    },
+    {
+      "phase": "verify",
+      "pass_": true,
+      "receipt": [
+        "NATIVE_LOOT_FIXTURE_PASS phase=verify chests=64 stacks=85 swordA=9 swordB=12 both=2 variants=17 ACK=4 liveClients=0"
+      ],
+      "walSHA256": "06f58c09d1c5229e75b6c354a87660186b25df7a564e703326e696be78371591",
+      "stopped": true,
+      "exit": 0,
+      "elapsed": 14.485
+    }
+  ]
+}

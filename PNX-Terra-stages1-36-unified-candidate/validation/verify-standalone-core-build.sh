@@ -212,6 +212,7 @@ java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/cross
 java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsBoundaryReceiptTest.java"
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Djava.io.tmpdir="${RUNNER_TEMP:-$ROOT/validation}" -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/physics/ColdBoundaryWalEvidenceTest.java"
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Djava.io.tmpdir="${RUNNER_TEMP:-$ROOT/validation}" -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/journal/DeterministicStructureLootTest.java"
+java -XX:ActiveProcessorCount=2 -Xmx512m -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/journal/pnx/PnxStructureLootTest.java"
 java -XX:ActiveProcessorCount=2 -Xmx384m -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/validation/ShippedChunkAccessProbe.java"
 java -XX:ActiveProcessorCount=2 -Xmx512m -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/validation/ShippedRegistryDelegateProbe.java"
 if [[ -n "$EXACT_INVENTORY" ]]; then

@@ -1011,3 +1011,6 @@ Prism Colossus 141×147×81 authored179502/111655,26 supported routes, native8/8
 
 ### Stage106 / 29.12 17:58 UTC
 Cold complete-source evidence and independent seeded loot selection diagnostic; see latest recovery checkpoint. Actual cold lease/production V4 and native loot table integration open. User raises interior/decor and randomized persisted chest acceptance bar. Thirteen guarded art drafts remain unaccepted.
+
+### Stage107 — randomized loot (native root path)
+64 actual journal-owned chests, 17 distinct native outcomes, 85 stacks across 4 ACKs; same exact after ordinary restart and raw LevelDB verification. 1000 origins native item selector with A191/B195 rare swords, strict malformed/ownership rejection. 1 raw count mutation reliably rejected. No natural placement claims. Art-only Luna branch under parallel development; technical branch remains canonical.

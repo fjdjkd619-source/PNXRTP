@@ -41,6 +41,7 @@ import org.powernukkitx.terra.crosschunk.journal.PhysicsIntent;
 import org.powernukkitx.terra.crosschunk.journal.pnx.PnxPlacementCommitter;
 import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec;
 import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockEntityNbtCodec;
+import org.powernukkitx.terra.crosschunk.journal.pnx.PnxStructureLoot;
 import org.powernukkitx.terra.crosschunk.state.SpongeSnbtParser;
 import org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler;
 import org.powernukkitx.terra.crosschunk.lifecycle.PlacementScopeLifecycle;
@@ -433,6 +434,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
             }
             try {
                 CompoundTag tag = SpongeSnbtParser.parseCompound(blockEntityState.snbt());
+                tag = PnxStructureLoot.resolve(tx.journalKey, x, y, z, holder.getBlockEntityType(), tag);
                 inlineIntent = PnxBlockEntityNbtCodec.toIntent(x, y, z, holder.getBlockEntityType(), tag);
             } catch (IOException failure) {
                 throw new IllegalStateException("Could not stage inline Sponge BlockEntity NBT at "
