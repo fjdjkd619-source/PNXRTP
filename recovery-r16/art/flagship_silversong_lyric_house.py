@@ -244,7 +244,38 @@ def silversong_lyric_house():
     v.box(-27,0,9,-23,0,14,CUT);v.box(-27,1,9,-23,6,14,AIR)
     v.box(23,0,10,27,0,14,CUT);v.box(23,1,10,27,6,14,AIR)
     supported_stair(v,-21,23,-21,-1,0,14,3,IVORY)
+    # Rehearsal wing becomes a genuine two-storey music school: real
+    # supported stair, furnished score-library balcony and lit niches.
+    v.box(-46,10,2,-28,10,20,WOOD)
+    v.box(-46,11,2,-28,17,20,AIR)
+    supported_stair(v,-44,21,-44,9,0,10,3,IVORY)
+    v.box(-45,10,7,-42,10,9,CUT);v.box(-45,11,7,-42,13,9,AIR)
+    for x,z in ((-38,5),(-32,5),(-38,16),(-32,16)):
+        v.box(x-2,11,z-1,x+2,11,z+1,WOOD);v.set(x,12,z,LANTERN)
+    v.box(-41,11,3,-30,14,3,BOOK)
+    for x in range(-43,-28,3):v.column(x,20,11,12,COLUMN);v.set(x,13,20,GOLD)
+    for z in range(21,8,-1):
+        y=round((21-z)*10/12)
+        v.box(-45,y+1,z,-43,y+3,z,AIR)
+    # Backstage prop studio now has a specific accessible second room
+    # for instrument storage, not merely a vast empty basement.
+    v.box(-24,-8,-16,-16,-8,-6,CUT)
+    v.box(-17,-7,-13,-17,-5,-9,AIR)
+    for x,z in ((-22,-14),(-21,-9)):
+        v.box(x-1,-7,z-1,x+1,-5,z+1,BOOK);v.set(x,-4,z,LANTERN)
+    v.box(-24,-7,-16,-23,-4,-7,PURPLE)
+    # Decorative roof dormers and heraldic decorative visible spire bases
+    # break the theatre's continuous roof planes without altering hall routes.
+    for side in (-1,1):
+        for z in (-17,10):
+            x=side*17
+            v.box(x-3,35,z-3,x+3,39,z+3,CUT)
+            v.box(x-2,36,z-3,x+2,38,z-3,ICE)
+            v.box(x-4,40,z-4,x+4,40,z+4,TEAL)
+            v.box(x-3,41,z-3,x+3,41,z+3,IVORY)
     v.goal('lyric house entrance',0,1,40)
+    v.goal('upper score school',-37,11,10)
+    v.goal('backstage prop room',-20,-7,-11)
     v.goal('rehearsal guild wing',-37,1,11)
     v.goal('music salon rotunda',35,1,12)
     v.goal('main foyer',0,1,27)
