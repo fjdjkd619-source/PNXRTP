@@ -1,0 +1,111 @@
+from architecture import *
+ROOT='fantasy_sleeping_stone_warden'
+CHESTS={(-34,1,25):('Warden Pilgrim Offering',[(0,'emerald',2)]),(34,1,25):('Warden Mason Chest',[(0,'iron_ingot',4)]),(0,14,0):('Warden Heart Chamber',[(0,'amethyst_shard',4)]),(0,-7,-4):('Ancient Warden Crypt',[(0,'gold_ingot',2)])}
+SPAWNERS={(8,-7,4):'minecraft:zombie'}
+def sleeping_stone_warden():
+    v=Voxels(radius=65,low=-13,high=69)
+    rock='tuff';stone=ANDESITE;trim='polished_diorite';clay='terracotta'
+    # irregular stepped terrace beneath kneeling stone giant
+    for y,r in ((-10,32),(-7,35),(-4,39)):
+        v.octagon(0,0,y,y+2,r,rock)
+    v.octagon(0,0,-1,0,42,MOSS)
+    for x in (-19,19):
+        # bent knee, articulated foreleg, split toe blocks
+        v.box(x-10,1,5,x+10,9,24,stone)
+        v.octagon(x,7,10,17,11,rock)
+        v.box(x-8,1,24,x+8,4,30,stone)
+        for dx in (-6,0,6):
+            v.box(x+dx-2,1,30,x+dx+2,3,33,trim)
+        v.box(x-8,5,21,x+8,6,24,trim)
+        for z in range(10,25,4):v.box(x-10,3,z,x-9,7,z,SLATE);v.box(x+9,3,z,x+10,7,z,SLATE)
+    # central body, sculptured plate armor rather than flat tower
+    for y in range(9,39):
+        r=round(13+3*math.sin(math.pi*(y-9)/30))
+        v.octagon(0,-7,y,y,r,stone)
+        if y%6==0:v.octagon(0,-7,y,y,r+1,SLATE,r-2)
+        v.box(-7,y,-14,7,y,0,AIR)
+        if 14<=y<=20:
+            v.box(-2,y,1,2,y,9,AIR)
+        if 22<=y<=30:
+            for x in (-8,8):v.box(x-2,y,6,x+2,y,8,trim)
+    # suspended right and left arms lean into knees, massive hand fingers
+    for side in (-1,1):
+        for t in range(18):
+            x=side*(15+round(t*.65));y=34-t;z=-7+round(t*1.1);r=5+int(t<5)
+            v.octagon(x,z,y,y,r,rock)
+            if t%5==0:v.octagon(x,z,y,y,r+1,SLATE,r-1)
+        v.box(side*26-6,13,10,side*26+6,17,20,stone)
+        for dx in (-4,-1,2,5):v.box(side*26+dx-1,12,20,side*26+dx+1,15,24,trim)
+        # armored shoulder cap, stone runes
+        v.octagon(side*15,-7,35,38,8,trim)
+        for z in range(-13,0,3):v.column(side*22,z,32,36,SLATE)
+    # distinct sculptured head bowed forward, nested helmet and embossed crown
+    for y in range(39,53):
+        r=round(10*math.sqrt(max(.25,1-((y-45)/9)**2)))
+        v.octagon(0,-4,y,y,r,rock)
+    v.box(-8,43,3,8,49,6,stone)
+    v.box(-7,46,6,-3,47,7,AMETHYST);v.box(3,46,6,7,47,7,AMETHYST)
+    v.box(-2,42,6,2,46,8,trim)
+    v.box(-5,40,4,5,41,7,SLATE)
+    v.box(-9,49,2,9,50,5,trim)
+    for x in (-7,-3,3,7):
+        v.column(x,-4,52,56,SLATE);v.set(x,57,-4,GOLD)
+    v.box(-8,51,-8,8,52,1,SLATE)
+    # heart chamber at torso, broad front steps supported by stone wedges
+    v.box(-9,13,-13,9,13,5,trim)
+    v.box(-8,14,-12,8,20,5,AIR)
+    v.box(-3,14,4,3,19,10,AIR)
+    stair(v,0,31,0,5,0,13,width=5,m=stone)
+    for z in range(5,32):
+        y=round((31-z)*13/26)
+        v.box(-2,0,z,2,y,z,stone);v.box(-2,y+1,z,2,y+3,z,AIR)
+    for x in (-6,6):
+        pillar(v,x,-9,14,20,trim,SLATE);v.set(x,21,-9,LIGHT)
+    for x in (-4,4):v.box(x-1,14,-4,x+1,15,-3,BOOK)
+    # approach courtyard with weathered shrine and wild foliage
+    for x in (-34,34):
+        for z in (23,29):pillar(v,x+4,z,1,6,trim,SLATE)
+        v.box(x-3,6,21,x+5,7,30,rock);v.box(x-2,8,22,x+4,8,29,SLATE)
+    for x,z in ((-33,15),(33,15),(-27,-22),(27,-22),(0,-30)):
+        v.column(x,z,1,7,LOG);v.disk(x,z,7,9,4,LEAF);v.disk(x,z,10,10,2,LEAF2)
+    for x in range(-26,27,4):
+        v.box(x,0,-27,x+2,0,-25,GARDEN)
+    # below statue: excavated crypt hallway and ritual chamber
+    v.box(-18,-8,-12,18,-8,12,STONE);v.box(-17,-7,-11,17,-3,11,AIR)
+    stair(v,-32,23,-32,4,0,-8,width=3,m=stone)
+    for z in range(4,24):
+        y=round((23-z)*-8/19);v.box(-33,y+1,z,-31,3,z,AIR)
+    v.box(-32,-8,2,-17,-8,6,trim);v.box(-32,-7,2,-17,-4,6,AIR)
+    for x in (-12,12):
+        for z in (-8,0,8):pillar(v,x,z,-7,-2,trim,SLATE)
+    v.box(-4,-8,-8,4,-8,-2,AMETHYST)
+    v.set(8,-7,4,'mob_spawner');v.goal('crypt guardian',8,-7,3)
+    # worn plate-armor panels, asymmetric fractured stone sections, creeping vegetation
+    for side in (-1,1):
+        for y in range(19,34):
+            x=side*round(10+2*math.sin((y-19)*math.pi/14))
+            v.box(x-2,y,7,x+2,y,8,trim)
+            if y%3==0:v.box(x-1,y,9,x+1,y,9,SLATE)
+        for z in (11,16,21):
+            x=side*19
+            v.box(x-7,8,z-1,x+7,9,z+1,SLATE)
+            v.box(x-5,10,z,x+5,10,z,trim)
+        for y in range(39,51):
+            x=side*7;v.box(x,y,5,x,y,6,trim)
+        v.box(side*10-1,47,-2,side*10+1,49,1,SLATE)
+    # central engraved face surround and chest banner (not obstruction of heart doorway)
+    v.box(-5,48,7,5,49,7,trim)
+    for x in (-5,-3,3,5):v.set(x,49,8,GOLD)
+    v.box(-4,42,7,4,42,8,SLATE)
+    # uneven wild hillside and low ancient retaining walls
+    for x,z,h in ((-31,-17,4),(30,-20,5),(-34,4,3),(34,3,3),(0,-31,5)):
+        for y in range(1,h+1):
+            v.octagon(x,z,y,y,max(2,7-y),MOSS if y==h else rock)
+        v.column(x,z,h+1,h+4,LOG);v.disk(x,z,h+4,h+5,2,LEAF2)
+    for x in (-24,24):
+        for z in (-24,-18,-12):
+            v.box(x-2,1,z-2,x+2,1,z+2,rock);v.box(x-1,2,z-1,x+1,4,z+1,stone);v.set(x,5,z,LEAF)
+    v.goal('entry',0,1,34);v.goal('heart chamber',0,14,2);v.goal('crypt passage',-22,-7,4);v.goal('crypt altar',0,-7,-6)
+    for (x,y,z),(name,_) in CHESTS.items():
+        v.set(x,y-1,z,trim);v.set(x,y,z,'chest');v.goal(name,x,y,z-1)
+    return v
