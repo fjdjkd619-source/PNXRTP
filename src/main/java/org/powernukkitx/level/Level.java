@@ -2209,38 +2209,53 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
             this.deriveLegacyChunkStates();
 
-            while (!this.normalUpdateQueue.isEmpty()) {
-                QueuedUpdate queuedUpdate = this.normalUpdateQueue.poll();
-                if (queuedUpdate == null) break;
-                if (queuedUpdate.owner != null) {
-                    processOwnedNormalUpdate(queuedUpdate);
-                    continue;
-                }
-                Block block = getBlock(queuedUpdate.block, queuedUpdate.block.layer);
-                int chunkX = block.getFloorX() >> 4;
-                int chunkZ = block.getFloorZ() >> 4;
-                long hash = chunkHash(chunkX, chunkZ);
-
-                // Only tick if the chunk is in use, helps to keep block ticks in sync when reload chunk
-                if (isChunkInUse(hash)) {
-                    boolean cancelled = false;
-                    if (!BlockUpdateEvent.getHandlers().isEmpty()) {
-                        BlockUpdateEvent event = new BlockUpdateEvent(block);
-                        this.server.getPluginManager().callEvent(event);
-                        cancelled = event.isCancelled();
+            // A private generation group owns its first effects. Ordinary
+            // queued updates must neither execute before the durable gate nor
+            // disappear. Requeue only after this drain, never spin on a hold.
+            List<QueuedUpdate> deferredOrdinary = null;
+            try {
+                while (!this.normalUpdateQueue.isEmpty()) {
+                    QueuedUpdate queuedUpdate = this.normalUpdateQueue.poll();
+                    if (queuedUpdate == null) break;
+                    if (queuedUpdate.owner != null) {
+                        processOwnedNormalUpdate(queuedUpdate);
+                        continue;
                     }
+                    IChunk physical = getPhysicalChunkIfLoaded(queuedUpdate.block.getFloorX() >> 4,
+                            queuedUpdate.block.getFloorZ() >> 4);
+                    if (physical instanceof Chunk concrete && concrete.isGenerationPublicationPending()) {
+                        if (deferredOrdinary == null) deferredOrdinary = new ArrayList<>();
+                        deferredOrdinary.add(queuedUpdate);
+                        continue;
+                    }
+                    Block block = getBlock(queuedUpdate.block, queuedUpdate.block.layer);
+                    int chunkX = block.getFloorX() >> 4;
+                    int chunkZ = block.getFloorZ() >> 4;
+                    long hash = chunkHash(chunkX, chunkZ);
 
-                    if (!cancelled) {
-                        try {
-                            block.onUpdate(BLOCK_UPDATE_NORMAL);
-                            if (queuedUpdate.neighbor != null) {
-                                block.onNeighborChange(queuedUpdate.neighbor.getOpposite());
+                    // Only tick if the chunk is in use, helps to keep block ticks in sync when reload chunk
+                    if (isChunkInUse(hash)) {
+                        boolean cancelled = false;
+                        if (!BlockUpdateEvent.getHandlers().isEmpty()) {
+                            BlockUpdateEvent event = new BlockUpdateEvent(block);
+                            this.server.getPluginManager().callEvent(event);
+                            cancelled = event.isCancelled();
+                        }
+
+                        if (!cancelled) {
+                            try {
+                                block.onUpdate(BLOCK_UPDATE_NORMAL);
+                                if (queuedUpdate.neighbor != null) {
+                                    block.onNeighborChange(queuedUpdate.neighbor.getOpposite());
+                                }
+                            } catch (Exception | StackOverflowError e) {
+                                log.error("Error updating block {} at {}, {}, {} in level {}", block.getId(), block.getFloorX(), block.getFloorY(), block.getFloorZ(), this.getName(), e);
                             }
-                        } catch (Exception | StackOverflowError e) {
-                            log.error("Error updating block {} at {}, {}, {} in level {}", block.getId(), block.getFloorX(), block.getFloorY(), block.getFloorZ(), this.getName(), e);
                         }
                     }
                 }
+            } finally {
+                if (deferredOrdinary != null) this.normalUpdateQueue.addAll(deferredOrdinary);
             }
             if (prof) phase[4] = -phaseStart + (phaseStart = System.nanoTime());
             if (!this.updateEntities.isEmpty()) {
@@ -3107,6 +3122,9 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
     /** Per-chunk tick work: entity update scheduling, scheduled block updates, random ticks. */
     private void tickChunk(IChunk chunk, int tickSpeed) {
+        // This is the ordinary simulation path, not an owned generation
+        // effect. Do not advance scheduled/random clocks on held owners.
+        if (chunk instanceof Chunk concrete && concrete.isGenerationPublicationPending()) return;
         if (chunk.hasEntities()) {
             for (Entity entity : chunk.getEntities().values()) {
                 entity.scheduleUpdate();

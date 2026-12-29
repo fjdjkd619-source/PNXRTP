@@ -301,6 +301,8 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/76-core-persistent-generation-hold.patch"
   git -C "$PNX" apply --check "$ROOT/patches/78-core-held-boolean-load.patch"
   git -C "$PNX" apply "$ROOT/patches/78-core-held-boolean-load.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/79-core-held-ordinary-updates.patch"
+  git -C "$PNX" apply "$ROOT/patches/79-core-held-ordinary-updates.patch"
   install -D "$ROOT/../src/main/java/org/powernukkitx/level/format/GenerationPublicationHold.java" \
     "$PNX/src/main/java/org/powernukkitx/level/format/GenerationPublicationHold.java"
   for file in LevelDBStorage LevelDBProvider LevelChunkMetaDataDictionary LevelDBChunkSerializer; do
