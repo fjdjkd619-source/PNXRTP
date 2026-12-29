@@ -2,6 +2,7 @@
 The wheel is static architecture; no mechanical mod or motion is claimed.
 """
 from architecture import *
+from architecture_study03 import supported_stair
 ROOT="fantasy_rainspoke_mill"
 CHESTS={
     (-12,1,7):("Rainspoke Miller's Pantry",[(4,"wheat",4),(13,"bread",2),(22,"iron_ingot",1)]),
@@ -235,6 +236,13 @@ def rainspoke_mill():
     v.box(-18,1,-29,-16,1,-28,WOOD);v.set(-17,2,-28,SAND)
     v.box(-10,1,-29,-8,1,-28,WOOD);v.set(-9,2,-28,SAND)
     v.box(-22,0,-31,-5,0,-27,STONE)
+    # A true upper granary drying deck with workbenches and extra shelves.
+    v.box(-19,7,-26,-7,7,-13,WOOD)
+    v.box(-19,8,-26,-7,11,-13,AIR)
+    supported_stair(v,-18,-15,-18,-24,0,7,3,WOOD)
+    for z in (-23,-19,-15):
+        v.box(-16,8,z,-15,10,z+1,BOOK);v.box(-11,8,z,-9,8,z+1,WOOD);v.set(-10,9,z,SAND)
+    v.goal('granary drying loft',-13,8,-20)
     v.goal('riverside approach',-13,-2,29)
     for name,x,y,z in [('Miller approach',-12,1,17),('Grinding Hall',-7,1,7),('Loft stairs landing',-18,9,2),('Loft workbench',-11,9,5),('South race bridge',4,2,15),('Keeper pavilion',17,2,-1),('Cellar descent',16,1,18),('Floodgate cellar',16,-4,8)]:
         v.goal(name,x,y,z)
