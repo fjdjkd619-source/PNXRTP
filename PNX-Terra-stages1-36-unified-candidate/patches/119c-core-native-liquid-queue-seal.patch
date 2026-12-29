@@ -1,0 +1,143 @@
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -3717,7 +3717,8 @@
+         private final Thread ownerThread;
+         private boolean closed,activationPreparing,inspectionActive,dispatchActive,settlementAttempted,settling;
+         private OwnedNormalUpdateBatch batch;
+-        private boolean captureLiquidSchedule;
++        private boolean captureLiquidSchedule,liquidSealAttempted,liquidSchedulesSealed,scheduleSealing;
++        private Chunk scheduleSealMember;
+         private final List<NativeLiquidScheduledIntent> capturedLiquidSchedules=new ArrayList<>();
+         private GenerationEnvelopePhaseReceipt runningPhase,requestedSettled,settledPhase;
+         private OwnedNormalUpdateBatch.BeforeFirstEffect settlementWitness;
+@@ -3841,7 +3842,7 @@
+         }
+         private void captureLiquidSchedule(Block block,Vector3 position,int delay,int priority,boolean checkArea,boolean checkBlockWhenUpdate){
+             requireDispatchRoles();
+-            if(!captureLiquidSchedule||batch==null||level.ownedNormalEffect.get()!=batch||Boolean.TRUE.equals(level.ownedActorNormalEffect.get())
++            if(!captureLiquidSchedule||liquidSealAttempted||batch==null||level.ownedNormalEffect.get()!=batch||Boolean.TRUE.equals(level.ownedActorNormalEffect.get())
+                     ||!(block instanceof BlockFlowingWater)||!(block.getId().equals(BlockID.WATER)||block.getId().equals(BlockID.FLOWING_WATER))
+                     ||block.getLevel()!=level||block.layer!=0||!checkArea||!checkBlockWhenUpdate||priority!=0||delay!=block.tickRate()||delay!=5
+                     ||block.getFloorX()!=position.getFloorX()||block.getFloorY()!=position.getFloorY()||block.getFloorZ()!=position.getFloorZ()
+@@ -3857,6 +3858,27 @@
+             if(!captureLiquidSchedule||!effectsDrained())throw new IllegalStateException("Native liquid capture not drained");
+             return List.copyOf(capturedLiquidSchedules);
+         }
++        /** Marked same-live queue seal. No scheduled execution or persistence
++         * occurs here; the separate held SETTLED sync owns durability. */
++        public void sealCapturedLiquidScheduleForFixture(long sealClock,List<NativeLiquidScheduledIntent> independentlyMatched)throws Exception{
++            requireDispatchRoles();
++            if(!Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidSealTest")||!captureLiquidSchedule||liquidSealAttempted||liquidSchedulesSealed||scheduleSealing
++                    ||settlementAttempted||!effectsDrained()||sealClock!=level.getCurrentTick()||!capturedLiquidSchedules.equals(List.copyOf(independentlyMatched))
++                    ||capturedLiquidSchedules.isEmpty())throw new IllegalStateException("Unverified native liquid queue seal");
++            var byOwner=new TreeMap<Long,List<NativeLiquidScheduledIntent>>();
++            for(var i:capturedLiquidSchedules)byOwner.computeIfAbsent(chunkHash(i.x()>>4,i.z()>>4),ignored->new ArrayList<>()).add(i);
++            liquidSealAttempted=true;scheduleSealing=true;
++            try{
++                for(var entry:byOwner.entrySet()){
++                    requireDispatchRoles();var c=members.get(entry.getKey());
++                    if(c==null||!isEffectRole(c)||!matchesRetained(c))throw new IllegalStateException("Foreign native schedule seal owner");
++                    scheduleSealMember=c;
++                    c.sealWarmNativeLiquidSchedules(this,warmPins.get(c),hold,sealClock,List.copyOf(entry.getValue()));
++                    scheduleSealMember=null;requireDispatchRoles();
++                }
++                liquidSchedulesSealed=true;
++            }finally{scheduleSealMember=null;scheduleSealing=false;}
++        }
+         /** One exact batch from the same live verified RUNNING scope. No generic
+          * callable is exposed to the adapter; native callbacks own write authority. */
+         public OwnedNormalUpdateBatch enqueueEffectOwnerBatch(List<OwnedNormalUpdateBatch.Root> roots,
+@@ -3905,7 +3927,7 @@
+         public GenerationEnvelopePhaseReceipt settleEffectsDurable(String effectsSha256,
+                 OwnedNormalUpdateBatch.BeforeFirstEffect verifyFinal)throws Exception{
+             requireDispatchRoles();Objects.requireNonNull(verifyFinal,"independent final witness");
+-            if(captureLiquidSchedule)throw new IllegalStateException("Captured liquid schedules lack a durable queue seal");
++            if(captureLiquidSchedule&&!liquidSchedulesSealed)throw new IllegalStateException("Captured liquid schedules lack a durable queue seal");
+             if(settlementAttempted||level.nativeEnvelopeAccess.get()!=null||level.coldGenerationAccess.get()!=null
+                     ||!effectsDrained()||!(level.getProvider() instanceof LevelDBProvider provider))
+                 throw new IllegalStateException("Native envelope not ready for held settlement");
+@@ -4094,6 +4116,13 @@
+     }
+
+     private boolean hasPrivateColdAccess(){return coldGenerationAccess.get()!=null||nativeEnvelopeAccess.get()!=null;}
++    /** Exact capability for the sole currently sealing held warm owner. */
++    @ApiStatus.Internal public boolean allowsNativeEnvelopeScheduleSeal(Object token,Chunk c){
++        var scope=coldNativeEnvelopeReservation;
++        return scope!=null&&token==scope&&scope.warm()&&scope.scheduleSealing&&scope.scheduleSealMember==c
++                &&scope.ownerThread==Thread.currentThread()&&getServer().isPrimaryThread()&&scope.members.get(c.getIndex())==c
++                &&scope.isEffectRole(c)&&scope.liquidSealAttempted&&!scope.settlementAttempted&&!scope.liquidSchedulesSealed;
++    }
+     /** Only the actual owned native block update or admitted exact vertical
+      * actor tick can write an active effect member. Preflight cannot mutate. */
+     @ApiStatus.Internal
+--- a/src/main/java/org/powernukkitx/level/format/Chunk.java
++++ b/src/main/java/org/powernukkitx/level/format/Chunk.java
+@@ -1915,6 +1915,18 @@
+             throw new IllegalStateException("Warm generation checkpoint pin refused");
+         warmCheckpointQueues=captureWarmCheckpointQueues();warmGenerationCheckpointPin=token;
+     }
++    /** Update only this owner's scheduled pin stamp under the Level's exact
++     * one-shot captured-water seal capability. Native random queue remains frozen. */
++    @ApiStatus.Internal public synchronized void sealWarmNativeLiquidSchedules(Object scope,Object pin,GenerationPublicationHold hold,long sealClock,
++            List<Level.NativeLiquidScheduledIntent> intents){
++        if(!getLevel().allowsNativeEnvelopeScheduleSeal(scope,this)||!matchesWarmGenerationCheckpoint(pin,hold)||intents.isEmpty())
++            throw new IllegalStateException("Foreign held warm scheduled queue seal");
++        var old=warmCheckpointQueues;
++        blockUpdateScheduler.sealNativeLiquidSchedules(scope,old.scheduled(),sealClock,intents);
++        var now=captureWarmCheckpointQueues();
++        if(!old.random().equals(now.random()))throw new IllegalStateException("Random queue changed during native scheduled seal");
++        warmCheckpointQueues=now;
++    }
+     private boolean isWarmCheckpointBase(){return isWarmEffectBase()&&entities.isEmpty();}
+     private boolean isWarmEffectBase(){
+         return isInit&&!isInitializing&&!discarded&&!available&&storageResolved&&isGenerationComplete()
+--- a/src/main/java/org/powernukkitx/scheduler/BlockUpdateScheduler.java
++++ b/src/main/java/org/powernukkitx/scheduler/BlockUpdateScheduler.java
+@@ -174,6 +174,21 @@
+         return stamp;
+     }
+
++    /** Exact held-owner queue installation only; the raw checkpoint serializer
++     * later persists the resulting dirty scheduler with native terrain. */
++    public synchronized void sealNativeLiquidSchedules(Object scope,FrozenQueueStamp expected,long sealClock,List<Level.NativeLiquidScheduledIntent> intents){
++        if(!(chunk instanceof Chunk c)||!chunk.getLevel().allowsNativeEnvelopeScheduleSeal(scope,c)||expected.clock()!=lastTick
++                ||sealClock<lastTick||sealClock!=chunk.getLevel().getCurrentTick())throw new IllegalStateException("Foreign native scheduled queue seal");
++        var added=new java.util.ArrayList<ScheduledBlockUpdate>(intents.size());
++        for(var i:List.copyOf(intents)){
++            if(i.x()>>4!=chunk.getX()||i.z()>>4!=chunk.getZ()||i.y()<chunk.getDimensionData().getMinHeight()||i.y()>chunk.getDimensionData().getMaxHeight()
++                    ||i.layer()!=0||i.delay()!=5||i.priority()!=0||!i.checkBlockWhenUpdate()||!(i.state().getIdentifier().equals("minecraft:water")||i.state().getIdentifier().equals("minecraft:flowing_water")))
++                throw new IllegalStateException("Foreign or unsupported native liquid queue intent");
++            added.add(new ScheduledBlockUpdate(i.x(),i.y(),i.z(),i.layer(),i.priority(),Math.addExact(sealClock,i.delay()),i.state(),i.checkBlockWhenUpdate()));
++        }
++        updates.rebaseAndAppendNativeSeal(expected,sealClock,added);
++        lastTick=sealClock;chunk.setChanged(true);
++    }
+     /**
+      * Returns whether this queue component changed since successful persistence.
+      */
+--- a/src/main/java/org/powernukkitx/scheduler/ScheduledBlockUpdateQueue.java
++++ b/src/main/java/org/powernukkitx/scheduler/ScheduledBlockUpdateQueue.java
+@@ -181,6 +181,23 @@
+         return new BlockUpdateScheduler.FrozenQueueStamp(storageChanges,loadedChanges,clock,pending.size()+deferred.size());
+     }
+
++    /** Prepare the entire bounded replacement before touching the old heaps.
++     * Existing pending/deferred multiplicity and remaining delay are preserved;
++     * newly captured native intents start at the common seal clock. */
++    synchronized void rebaseAndAppendNativeSeal(BlockUpdateScheduler.FrozenQueueStamp expected,long sealClock,List<ScheduledBlockUpdate> additions){
++        if(!warmFrozenStamp(expected.clock()).equals(expected)||sealClock<expected.clock()||additions.isEmpty()||additions.size()>8192-expected.count())
++            throw new IllegalStateException("Native scheduled queue baseline or budget changed");
++        var nextPending=new PriorityQueue<ScheduledBlockUpdate>();var nextDeferred=new PriorityQueue<ScheduledBlockUpdate>();
++        for(var row:pending)nextPending.add(rebase(row,expected.clock(),sealClock));
++        for(var row:deferred)nextDeferred.add(rebase(row,expected.clock(),sealClock));
++        nextPending.addAll(additions);
++        if(nextPending.size()+nextDeferred.size()!=expected.count()+additions.size())throw new IllegalStateException("Native scheduled queue multiplicity lost");
++        pending.clear();pending.addAll(nextPending);deferred.clear();deferred.addAll(nextDeferred);storageChanges++;
++    }
++    private static ScheduledBlockUpdate rebase(ScheduledBlockUpdate row,long oldClock,long sealClock){
++        long delay=Math.max(1L,Math.subtractExact(row.targetTick,oldClock));
++        return new ScheduledBlockUpdate(row.x,row.y,row.z,row.layer,row.order,Math.addExact(sealClock,delay),row.blockState,row.checkBlockWhenUpdate);
++    }
+     synchronized boolean hasStorageChanges() {
+         return storageChanges != persistedStorageChanges;
+     }

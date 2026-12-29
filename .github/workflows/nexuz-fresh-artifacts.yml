@@ -289,6 +289,29 @@ jobs:
           javac --release 21 -proc:none -cp "$CORE:$ADAPTER" -d "$WORK/witness" "$CANDIDATE/validation/NativeProjectionReadbackWitness.java"
           java -Xmx1g -XX:ActiveProcessorCount=2 -cp "$WORK/witness:$CORE:$ADAPTER" org.powernukkitx.terra.crosschunk.finalize.NativeProjectionReadbackWitness "$WORK/native"
 
+      - name: Verify native liquid queue sealing and restart while held
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          export JAVA_HOME="$JAVA_HOME_25_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          CORE="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar"
+          ADAPTER="$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
+          WORK="$(mktemp -d "$RUNNER_TEMP/native-liquid.XXXXXXXX")"
+          python3 "$CANDIDATE/validation/run-native-actual-storage-group-hook.py" "$CORE" "$ADAPTER" "$PNX_R16_STAGING_PACK_DIR" "$JAVA_HOME" "$WORK/native" --native-envelope-liquid-seal
+          mkdir "$WORK/witness"
+          CP="$CORE:$WORK/native/PNX-Terra-1.0.0.jar"
+          javac --release 21 -Xlint:all,-removal -Werror -proc:none -cp "$CP" -d "$WORK/witness" \
+            "$CANDIDATE/validation/VerifyNativeLiquidCaptureStorage.java" \
+            "$CANDIDATE/validation/VerifyNativeLiquidSealedStorage.java" \
+            "$CANDIDATE/validation/VerifyNativeEnvelopePhaseStorage.java"
+          java -Xmx512m -XX:ActiveProcessorCount=2 -cp "$WORK/witness:$CP" org.powernukkitx.terra.crosschunk.journal.VerifyNativeLiquidSealedStorage \
+            "$WORK/native/seed/native-liquid-running-raw.tsv" "$WORK/native/seed/worlds/world/db" "$WORK/native/cold/worlds/world/db" \
+            "$WORK/verify" "$WORK/native/seed/native-envelope-pending.tsv" "$WORK/native/seed/native-liquid-sealed.tsv" "$WORK/native/seed/native-liquid-captured.tsv" \
+            "$(find "$WORK/native/seed/fixture-wal" -maxdepth 1 -name '*.wal')" "$(find "$WORK/native/cold/fixture-wal" -maxdepth 1 -name '*.wal')"
+
       - name: Re-run native geometry on the exact composed art pack
         if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
         shell: bash

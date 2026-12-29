@@ -181,6 +181,23 @@ final class ScheduledBlockUpdateQueue {
         return new BlockUpdateScheduler.FrozenQueueStamp(storageChanges,loadedChanges,clock,pending.size()+deferred.size());
     }
 
+    /** Prepare the entire bounded replacement before touching the old heaps.
+     * Existing pending/deferred multiplicity and remaining delay are preserved;
+     * newly captured native intents start at the common seal clock. */
+    synchronized void rebaseAndAppendNativeSeal(BlockUpdateScheduler.FrozenQueueStamp expected,long sealClock,List<ScheduledBlockUpdate> additions){
+        if(!warmFrozenStamp(expected.clock()).equals(expected)||sealClock<expected.clock()||additions.isEmpty()||additions.size()>8192-expected.count())
+            throw new IllegalStateException("Native scheduled queue baseline or budget changed");
+        var nextPending=new PriorityQueue<ScheduledBlockUpdate>();var nextDeferred=new PriorityQueue<ScheduledBlockUpdate>();
+        for(var row:pending)nextPending.add(rebase(row,expected.clock(),sealClock));
+        for(var row:deferred)nextDeferred.add(rebase(row,expected.clock(),sealClock));
+        nextPending.addAll(additions);
+        if(nextPending.size()+nextDeferred.size()!=expected.count()+additions.size())throw new IllegalStateException("Native scheduled queue multiplicity lost");
+        pending.clear();pending.addAll(nextPending);deferred.clear();deferred.addAll(nextDeferred);storageChanges++;
+    }
+    private static ScheduledBlockUpdate rebase(ScheduledBlockUpdate row,long oldClock,long sealClock){
+        long delay=Math.max(1L,Math.subtractExact(row.targetTick,oldClock));
+        return new ScheduledBlockUpdate(row.x,row.y,row.z,row.layer,row.order,Math.addExact(sealClock,delay),row.blockState,row.checkBlockWhenUpdate);
+    }
     synchronized boolean hasStorageChanges() {
         return storageChanges != persistedStorageChanges;
     }

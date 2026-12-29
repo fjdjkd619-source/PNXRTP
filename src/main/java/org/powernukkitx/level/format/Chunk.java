@@ -1882,6 +1882,18 @@ public class Chunk implements IChunk {
             throw new IllegalStateException("Warm generation checkpoint pin refused");
         warmCheckpointQueues=captureWarmCheckpointQueues();warmGenerationCheckpointPin=token;
     }
+    /** Update only this owner's scheduled pin stamp under the Level's exact
+     * one-shot captured-water seal capability. Native random queue remains frozen. */
+    @ApiStatus.Internal public synchronized void sealWarmNativeLiquidSchedules(Object scope,Object pin,GenerationPublicationHold hold,long sealClock,
+            List<Level.NativeLiquidScheduledIntent> intents){
+        if(!getLevel().allowsNativeEnvelopeScheduleSeal(scope,this)||!matchesWarmGenerationCheckpoint(pin,hold)||intents.isEmpty())
+            throw new IllegalStateException("Foreign held warm scheduled queue seal");
+        var old=warmCheckpointQueues;
+        blockUpdateScheduler.sealNativeLiquidSchedules(scope,old.scheduled(),sealClock,intents);
+        var now=captureWarmCheckpointQueues();
+        if(!old.random().equals(now.random()))throw new IllegalStateException("Random queue changed during native scheduled seal");
+        warmCheckpointQueues=now;
+    }
     private boolean isWarmCheckpointBase(){return isWarmEffectBase()&&entities.isEmpty();}
     private boolean isWarmEffectBase(){
         return isInit&&!isInitializing&&!discarded&&!available&&storageResolved&&isGenerationComplete()

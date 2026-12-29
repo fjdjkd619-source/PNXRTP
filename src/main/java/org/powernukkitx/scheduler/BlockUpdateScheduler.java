@@ -174,6 +174,21 @@ public class BlockUpdateScheduler {
         return stamp;
     }
 
+    /** Exact held-owner queue installation only; the raw checkpoint serializer
+     * later persists the resulting dirty scheduler with native terrain. */
+    public synchronized void sealNativeLiquidSchedules(Object scope,FrozenQueueStamp expected,long sealClock,List<Level.NativeLiquidScheduledIntent> intents){
+        if(!(chunk instanceof Chunk c)||!chunk.getLevel().allowsNativeEnvelopeScheduleSeal(scope,c)||expected.clock()!=lastTick
+                ||sealClock<lastTick||sealClock!=chunk.getLevel().getCurrentTick())throw new IllegalStateException("Foreign native scheduled queue seal");
+        var added=new java.util.ArrayList<ScheduledBlockUpdate>(intents.size());
+        for(var i:List.copyOf(intents)){
+            if(i.x()>>4!=chunk.getX()||i.z()>>4!=chunk.getZ()||i.y()<chunk.getDimensionData().getMinHeight()||i.y()>chunk.getDimensionData().getMaxHeight()
+                    ||i.layer()!=0||i.delay()!=5||i.priority()!=0||!i.checkBlockWhenUpdate()||!(i.state().getIdentifier().equals("minecraft:water")||i.state().getIdentifier().equals("minecraft:flowing_water")))
+                throw new IllegalStateException("Foreign or unsupported native liquid queue intent");
+            added.add(new ScheduledBlockUpdate(i.x(),i.y(),i.z(),i.layer(),i.priority(),Math.addExact(sealClock,i.delay()),i.state(),i.checkBlockWhenUpdate()));
+        }
+        updates.rebaseAndAppendNativeSeal(expected,sealClock,added);
+        lastTick=sealClock;chunk.setChanged(true);
+    }
     /**
      * Returns whether this queue component changed since successful persistence.
      */

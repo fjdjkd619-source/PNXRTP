@@ -3713,7 +3713,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private final Thread ownerThread;
         private boolean closed,activationPreparing,inspectionActive,dispatchActive,settlementAttempted,settling;
         private OwnedNormalUpdateBatch batch;
-        private boolean captureLiquidSchedule;
+        private boolean captureLiquidSchedule,liquidSealAttempted,liquidSchedulesSealed,scheduleSealing;
+        private Chunk scheduleSealMember;
         private final List<NativeLiquidScheduledIntent> capturedLiquidSchedules=new ArrayList<>();
         private GenerationEnvelopePhaseReceipt runningPhase,requestedSettled,settledPhase;
         private OwnedNormalUpdateBatch.BeforeFirstEffect settlementWitness;
@@ -3837,7 +3838,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         }
         private void captureLiquidSchedule(Block block,Vector3 position,int delay,int priority,boolean checkArea,boolean checkBlockWhenUpdate){
             requireDispatchRoles();
-            if(!captureLiquidSchedule||batch==null||level.ownedNormalEffect.get()!=batch||Boolean.TRUE.equals(level.ownedActorNormalEffect.get())
+            if(!captureLiquidSchedule||liquidSealAttempted||batch==null||level.ownedNormalEffect.get()!=batch||Boolean.TRUE.equals(level.ownedActorNormalEffect.get())
                     ||!(block instanceof BlockFlowingWater)||!(block.getId().equals(BlockID.WATER)||block.getId().equals(BlockID.FLOWING_WATER))
                     ||block.getLevel()!=level||block.layer!=0||!checkArea||!checkBlockWhenUpdate||priority!=0||delay!=block.tickRate()||delay!=5
                     ||block.getFloorX()!=position.getFloorX()||block.getFloorY()!=position.getFloorY()||block.getFloorZ()!=position.getFloorZ()
@@ -3852,6 +3853,27 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         public List<NativeLiquidScheduledIntent> capturedLiquidScheduleForFixture(){
             if(!captureLiquidSchedule||!effectsDrained())throw new IllegalStateException("Native liquid capture not drained");
             return List.copyOf(capturedLiquidSchedules);
+        }
+        /** Marked same-live queue seal. No scheduled execution or persistence
+         * occurs here; the separate held SETTLED sync owns durability. */
+        public void sealCapturedLiquidScheduleForFixture(long sealClock,List<NativeLiquidScheduledIntent> independentlyMatched)throws Exception{
+            requireDispatchRoles();
+            if(!Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidSealTest")||!captureLiquidSchedule||liquidSealAttempted||liquidSchedulesSealed||scheduleSealing
+                    ||settlementAttempted||!effectsDrained()||sealClock!=level.getCurrentTick()||!capturedLiquidSchedules.equals(List.copyOf(independentlyMatched))
+                    ||capturedLiquidSchedules.isEmpty())throw new IllegalStateException("Unverified native liquid queue seal");
+            var byOwner=new TreeMap<Long,List<NativeLiquidScheduledIntent>>();
+            for(var i:capturedLiquidSchedules)byOwner.computeIfAbsent(chunkHash(i.x()>>4,i.z()>>4),ignored->new ArrayList<>()).add(i);
+            liquidSealAttempted=true;scheduleSealing=true;
+            try{
+                for(var entry:byOwner.entrySet()){
+                    requireDispatchRoles();var c=members.get(entry.getKey());
+                    if(c==null||!isEffectRole(c)||!matchesRetained(c))throw new IllegalStateException("Foreign native schedule seal owner");
+                    scheduleSealMember=c;
+                    c.sealWarmNativeLiquidSchedules(this,warmPins.get(c),hold,sealClock,List.copyOf(entry.getValue()));
+                    scheduleSealMember=null;requireDispatchRoles();
+                }
+                liquidSchedulesSealed=true;
+            }finally{scheduleSealMember=null;scheduleSealing=false;}
         }
         /** One exact batch from the same live verified RUNNING scope. No generic
          * callable is exposed to the adapter; native callbacks own write authority. */
@@ -3901,7 +3923,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         public GenerationEnvelopePhaseReceipt settleEffectsDurable(String effectsSha256,
                 OwnedNormalUpdateBatch.BeforeFirstEffect verifyFinal)throws Exception{
             requireDispatchRoles();Objects.requireNonNull(verifyFinal,"independent final witness");
-            if(captureLiquidSchedule)throw new IllegalStateException("Captured liquid schedules lack a durable queue seal");
+            if(captureLiquidSchedule&&!liquidSchedulesSealed)throw new IllegalStateException("Captured liquid schedules lack a durable queue seal");
             if(settlementAttempted||level.nativeEnvelopeAccess.get()!=null||level.coldGenerationAccess.get()!=null
                     ||!effectsDrained()||!(level.getProvider() instanceof LevelDBProvider provider))
                 throw new IllegalStateException("Native envelope not ready for held settlement");
@@ -4091,6 +4113,13 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     }
 
     private boolean hasPrivateColdAccess(){return coldGenerationAccess.get()!=null||nativeEnvelopeAccess.get()!=null;}
+    /** Exact capability for the sole currently sealing held warm owner. */
+    @ApiStatus.Internal public boolean allowsNativeEnvelopeScheduleSeal(Object token,Chunk c){
+        var scope=coldNativeEnvelopeReservation;
+        return scope!=null&&token==scope&&scope.warm()&&scope.scheduleSealing&&scope.scheduleSealMember==c
+                &&scope.ownerThread==Thread.currentThread()&&getServer().isPrimaryThread()&&scope.members.get(c.getIndex())==c
+                &&scope.isEffectRole(c)&&scope.liquidSealAttempted&&!scope.settlementAttempted&&!scope.liquidSchedulesSealed;
+    }
     /** Only the actual owned native block update or admitted exact vertical
      * actor tick can write an active effect member. Preflight cannot mutate. */
     @ApiStatus.Internal

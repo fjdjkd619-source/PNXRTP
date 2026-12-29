@@ -36,6 +36,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static final boolean ENVELOPE_ONLY=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeOnlyTest");
     static final boolean ENVELOPE_WARM=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWarmTest");
     static final boolean LIQUID_CAPTURE=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidCaptureTest");
+    static final boolean LIQUID_SEAL=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidSealTest");
     static final boolean LIQUID_REFUSED=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidRefusedTest");
     static final boolean LIQUID_MATERIAL=LIQUID_CAPTURE||LIQUID_REFUSED;
     static final boolean ENVELOPE_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeMutationTest");
@@ -255,6 +256,23 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                     var hold=physical.firstEntry().getValue().requireGenerationPublicationHold();
                     if(ENVELOPE_SETTLED){
                         var expected=readIndependentFinal();
+                        if(LIQUID_SEAL){
+                            var data=Files.readAllLines(Path.of("native-liquid-sealed.tsv"));yes(data.size()==ALL.size()+1,"incomplete independent final liquid schedule proof");
+                            var finalTicks=new TreeMap<ChunkPos,NativeFrozenTickCheckpoint.Proof>();
+                            for(var row:data.subList(1,data.size())){
+                                var t=row.split("\\t");yes(t.length==10,"final liquid scheduled proof row");var p=new ChunkPos(Integer.parseInt(t[0]),Integer.parseInt(t[1]));
+                                var scheduled=new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(t[2]),Long.parseLong(t[3]),t[4],t[5]);
+                                var random=new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(t[6]),Long.parseLong(t[7]),t[8],t[9]);
+                                yes(finalTicks.put(p,new NativeFrozenTickCheckpoint.Proof(scheduled,random))==null,"duplicate final liquid queue owner");
+                            }
+                            var observed=NativeFrontierCheckpoint.observeLiquidSettledFixture(level,j,world,REQUESTED,receipt,physical,members,expected,finalTicks);
+                            yes(observed.phase().encode().equals(data.getFirst()),"cold independent liquid SETTLED hash differs");
+                            try(var unexpected=NativeFrontierCheckpoint.reserveFixture(level,j,world,REQUESTED,receipt,physical,members)){throw new AssertionError("liquid SETTLED admitted as PENDING "+unexpected.proof());}
+                            catch(IOException refused){yes(refused.getMessage().contains("raw/live envelope phase mismatch"),"unexpected liquid SETTLED pending refusal "+refused);}
+                            yes(j.stats().appliedChunkCount()==0&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"liquid SETTLED escaped cold hold");
+                            int count=observed.finalTicks().values().stream().mapToInt(t->t.scheduled().count()).sum();
+                            getLogger().info("ACTUAL_NATIVE_LIQUID_SETTLED_COLD_PASS scheduled="+count+" nativeCells=2359296 ACK=0 all held pins=0 no replay effects="+observed.phase().effectsSha256());return;
+                        }
                         if(ENVELOPE_ACK){
                             long before=j.stats().appliedChunkCount();
                             yes(before==(ENVELOPE_ACK_PREFIX?5:12),"unexpected actual cold ACK prefix "+before);

@@ -26,7 +26,8 @@ public final class VerifyNativeLiquidCaptureStorage {
         var hash=MessageDigest.getInstance("SHA-256");hash.update((domain+"\0"+clock+"\0"+rows.size()+"\0").getBytes(StandardCharsets.US_ASCII));
         rows.stream().sorted().forEach(r->hash.update(r.getBytes(StandardCharsets.US_ASCII)));return HexFormat.of().formatHex(hash.digest());
     }
-    private static int checkQueue(byte[] bytes,String kind,String[] expected,int off,int cx,int cz)throws Exception{
+    record RawQueueProof(int count,long clock,List<String> relative){RawQueueProof{relative=List.copyOf(relative);}}
+    static RawQueueProof checkQueue(byte[] bytes,String kind,String[] expected,int off,int cx,int cz)throws Exception{
         int count=Integer.parseInt(expected[off]);long clock=Long.parseLong(expected[off+1]);var exact=new ArrayList<String>();var relative=new ArrayList<String>();
         if(bytes!=null){
             must(bytes.length<=8*1024*1024,"raw queue byte budget");NbtMap n;
@@ -43,7 +44,7 @@ public final class VerifyNativeLiquidCaptureStorage {
         }else must(count==0&&clock==0,"missing baseline raw queue");
         must(digest("pnxterra-frozen-"+kind+"-native-v1",clock,exact).equals(expected[off+2])
                 &&digest("pnxterra-frozen-"+kind+"-delay-v1",0,relative).equals(expected[off+3]),"raw baseline queue fingerprint differs");
-        return count;
+        return new RawQueueProof(count,clock,relative);
     }
     public static void main(String[] args)throws Exception{
         if(args.length!=6)throw new IllegalArgumentException("stopped RUNNING db, cold RUNNING db, new copy directory, receipt TSV, warm WAL, cold WAL");
@@ -65,8 +66,8 @@ public final class VerifyNativeLiquidCaptureStorage {
                     &&old.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())
                     &&old.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(running.encode())&&!old.containsKey("pendingNormalTickBlocks"),"raw RUNNING metadata or queue differs "+p);
                 var row=baseline.get(new ChunkPos(x,z));must(row!=null,"missing expected queue owner");
-                scheduled+=checkQueue(a.get(LevelDBKeyUtil.PENDING_TICKS.getKey(x,z),ar),"scheduled",row,3,x,z);
-                random+=checkQueue(a.get(LevelDBKeyUtil.RANDOM_TICKS.getKey(x,z),ar),"random",row,7,x,z);
+                scheduled+=checkQueue(a.get(LevelDBKeyUtil.PENDING_TICKS.getKey(x,z),ar),"scheduled",row,3,x,z).count();
+                random+=checkQueue(a.get(LevelDBKeyUtil.RANDOM_TICKS.getKey(x,z),ar),"random",row,7,x,z).count();
                 var keys=new ArrayList<byte[]>();
                 for(var type:LevelDBKeyUtil.values())if(type!=LevelDBKeyUtil.PNX_EXTRA_DATA&&type!=LevelDBKeyUtil.CHUNK_SECTION_PREFIX)keys.add(type.getKey(x,z));
                 for(int sy=-4;sy<=19;sy++)keys.add(LevelDBKeyUtil.CHUNK_SECTION_PREFIX.getKey(x,z,sy));
@@ -75,7 +76,10 @@ public final class VerifyNativeLiquidCaptureStorage {
             }
         }
         must(checked==588,"wrong raw physical key count");
-        byte[] source=Files.readAllBytes(Path.of(args[4])),cold=Files.readAllBytes(Path.of(args[5]));must(Arrays.equals(source,cold),"capture WAL changed after restart");
+        String sourceHash=verifySourceWal(Path.of(args[4]),Path.of(args[5]));
+        System.out.printf("RAW_NATIVE_LIQUID_CAPTURE_PASS running12 held12 keys=%d present=%d baselineScheduled=%d baselineRandom=%d noNewRawTicks metadataIdentical WALframes=%d CRC=all ACK=0 SHA=%s%n",checked,present,scheduled,random,28,sourceHash);
+    }    static String verifySourceWal(Path sourcePath,Path coldPath)throws Exception{
+        byte[] source=Files.readAllBytes(sourcePath),cold=Files.readAllBytes(coldPath);must(Arrays.equals(source,cold),"capture WAL changed after restart");
         var buf=ByteBuffer.wrap(source);int frames=0,placements=0;var started=new TreeSet<ChunkPos>();var completed=new TreeSet<ChunkPos>();
         while(buf.hasRemaining()){
             must(buf.remaining()>=12&&buf.getInt()==0x50584A31,"wrong WAL header");int len=buf.getInt();must(len>0&&len<=16*1024*1024&&buf.remaining()>=len+4,"invalid payload size");byte[] p=new byte[len];buf.get(p);var crc=new CRC32C();crc.update(p,0,len);must((int)crc.getValue()==buf.getInt(),"WAL CRC differs");must(ByteBuffer.wrap(p,2,8).getLong()==++frames,"WAL sequence differs");
@@ -87,6 +91,7 @@ public final class VerifyNativeLiquidCaptureStorage {
             }
         }
         must(frames==28&&placements==4&&started.equals(completed)&&started.size()==12,"capture WAL source closure differs");
-        System.out.printf("RAW_NATIVE_LIQUID_CAPTURE_PASS running12 held12 keys=%d present=%d baselineScheduled=%d baselineRandom=%d noNewRawTicks metadataIdentical WALframes=%d CRC=all ACK=0 SHA=%s%n",checked,present,scheduled,random,frames,HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(source)));
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(source));
     }
+
 }

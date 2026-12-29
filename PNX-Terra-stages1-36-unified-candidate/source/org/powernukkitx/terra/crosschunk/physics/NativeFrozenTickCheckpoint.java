@@ -199,13 +199,29 @@ public final class NativeFrozenTickCheckpoint {
         }
         return certificate(kind,clock,rows);
     }
+    record ScheduledBaseline(long clock,List<Row> rows,QueueProof proof){
+        ScheduledBaseline{rows=List.copyOf(rows);}
+    }
+    static ScheduledBaseline captureScheduledBaseline(Level level,Chunk c){
+        primary(level);held(level,c,true);var scheduler=c.getBlockUpdateScheduler();long clock=scheduler.getLastTick(),version=scheduler.getStorageChangeVersion();
+        var rows=new ArrayList<Row>();int count=scheduler.forEachPendingDetailed((x,y,z,state,t,layer,order,check)->{
+            must(rows.size()<MAX_TICKS,"scheduled baseline budget");rows.add(row(c,x,y,z,state,t,layer,order,check));
+        });
+        must(count==rows.size()&&version==scheduler.getStorageChangeVersion()&&clock==scheduler.getLastTick(),"scheduled seal baseline changed");
+        return new ScheduledBaseline(clock,rows,certificate("scheduled",clock,rows));
+    }
+    /** Raw-only verification between live seal and the atomic durable write. */
+    static Proof verifyRawOnly(Chunk c,org.iq80.leveldb.DB db,ReadOptions opt,Proof exp)throws IOException{
+        var p=new ChunkPos(c.getX(),c.getZ());
+        var raw=new Proof(raw(c,"scheduled",db.get(LevelDBKeyUtil.PENDING_TICKS.getKey(p.x(),p.z(),c.getDimensionData()),opt)),
+                raw(c,"random",db.get(LevelDBKeyUtil.RANDOM_TICKS.getKey(p.x(),p.z(),c.getDimensionData()),opt)));
+        must(raw.equals(exp),"independent raw native tick checkpoint differs "+p);return raw;
+    }
     /** Caller owns a checked exact native DB snapshot and separately
      * validates the owner/receipt/hold/actor lifecycle. */
     static Proof verifyRawAndLive(Chunk c,org.iq80.leveldb.DB db,ReadOptions opt,Proof exp)throws IOException{
         var p=new ChunkPos(c.getX(),c.getZ());
-        var raw=new Proof(raw(c,"scheduled",db.get(LevelDBKeyUtil.PENDING_TICKS.getKey(p.x(),p.z(),c.getDimensionData()),opt)),
-                raw(c,"random",db.get(LevelDBKeyUtil.RANDOM_TICKS.getKey(p.x(),p.z(),c.getDimensionData()),opt)));
-        must(raw.equals(exp),"independent raw native tick checkpoint differs "+p);
+        var raw=verifyRawOnly(c,db,opt,exp);
         var live=live(c);
         must(live.scheduled.count==raw.scheduled.count&&live.scheduled.delayIdentity.equals(raw.scheduled.delayIdentity)
                 &&live.random.count==raw.random.count&&live.random.clock==raw.random.clock
