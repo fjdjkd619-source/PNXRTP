@@ -155,7 +155,7 @@ def worldheart_forge():
             v.box(x-1,36,z-1,x+1,36,z+1,IRON)
             v.set(x,37,z,COPPER if k%2 else CUT)
             v.set(x,38,z,accent)
-        v.goal(('West' if cx<0 else 'East')+' '+('north' if cz<0 else 'south')+' furnace console',cx+tx*3,37,cz+tz*3)
+        v.goal(('West' if cx<0 else 'East')+' '+('north' if cz<0 else 'south')+' furnace console',cx-(1 if cx>0 else -1),37,cz)
     # The suspended heart is a solid, illuminated crystalline mass, not open
     # lava; octagonal bracing and distinct tapered internal ribs are visible
     # from the real player-scale inspection deck.
