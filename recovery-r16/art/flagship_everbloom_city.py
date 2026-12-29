@@ -218,6 +218,32 @@ def arbor_city():
                 v.column(hx+dx,hz+dz,y+3,y+5,PURPLE if j==1 else CYAN)
         # Arched bay entrance on the side adjacent to the terrace.
         v.box(hx-1,y+1,hz+sz*3,hx+1,y+4,hz+sz*3,AIR)
+        # Give each cottage a true supported interior floor and a distinct
+        # civic furnishing package. These are rooms players can enter, not
+        # hollow façades: archive desk, guild counter, herbalist's growing
+        # bench, and an astronomer's chart table.
+        v.box(hx-3,y+1,hz-2,hx+3,y+1,hz+2,WOOD)
+        v.box(hx-2,y+1,hz-1,hx+2,y+1,hz+1,TEAL if j%2==0 else GOLD)
+        v.box(hx-1,y+2,hz-1,hx+1,y+2,hz+1,CUT)
+        v.set(hx,y+3,hz,AMETHYST if j in (0,3) else GOLD)
+        if j==0:
+            v.box(hx-2,y+2,hz-2,hx+2,y+4,hz-2,BOOK)
+            v.box(hx-2,y+2,hz+2,hx+2,y+2,hz+2,WOOD)
+            v.set(hx,y+3,hz+2,LIGHT)
+        elif j==1:
+            v.box(hx-2,y+2,hz-2,hx+2,y+3,hz-2,WOOD)
+            v.box(hx-2,y+4,hz-2,hx+2,y+4,hz-2,GOLD)
+            for dx in (-2,2):v.column(hx+dx,hz-1,y+2,y+3,CUT)
+        elif j==2:
+            v.box(hx-2,y+2,hz-2,hx+2,y+2,hz-2,GARDEN)
+            for dx in (-2,0,2):v.set(hx+dx,y+3,hz-2,FLOWER if dx else LEAF2)
+            v.box(hx-2,y+2,hz+2,hx+2,y+2,hz+2,IVORY)
+        else:
+            v.box(hx-2,y+2,hz-2,hx+2,y+2,hz-2,AMETHYST)
+            for dx,dz in ((-2,0),(2,0),(0,-2),(0,2)):
+                v.set(hx+dx,y+3,hz+dz,CYAN if j==3 else TEAL)
+            v.set(hx,y+4,hz,GOLD)
+        v.set(hx-2,y+5,hz-2,LIGHT)
         for dy in range(5):
             span=4-dy
             v.box(hx-5,y+8+dy,hz-span,hx+5,y+8+dy,hz+span,accent)
@@ -225,6 +251,7 @@ def arbor_city():
             v.box(hx+5,y+8+dy,hz-span,hx+5,y+8+dy,hz+span,CUT)
         v.box(hx-5,y+13,hz,hx+5,y+13,hz,GOLD)
         for dx in (-5,5):v.column(hx+dx,hz,y+14,y+15,LIGHT)
+        v.goal(('West archive' if j==0 else 'East guild' if j==1 else 'North herbarium' if j==2 else 'South astronomer')+' residence interior',hx,y+2,hz)
         # Hanging balcony with a planted railing and a two-block-wide entrance.
         for x in range(cx-6,cx+7):
             z=cz+sz*6
