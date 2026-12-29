@@ -78,7 +78,7 @@ public final class GenerationPolicyReceipt {
         Objects.requireNonNull(expected,"expected");wal=wal.toAbsolutePath().normalize();
         Path directory=wal.getParent();if(directory==null||Files.isSymbolicLink(directory)||!Files.isDirectory(directory,LinkOption.NOFOLLOW_LINKS)||!directory.toRealPath().equals(directory))throw new IOException("trusted canonical journal directory required");
         String name=wal.getFileName().toString();
-        if(!name.matches("[0-9a-f]{64}\\.pnxterra\\.wal"))throw new IOException("invalid generation WAL identity");
+        if(!name.equals(expected.worldKeySha256()+".pnxterra.wal"))throw new IOException("generation policy world identity disagrees with WAL filename");
         if(Files.isSymbolicLink(wal)||Files.exists(wal,LinkOption.NOFOLLOW_LINKS)&&!Files.isRegularFile(wal,LinkOption.NOFOLLOW_LINKS))throw new IOException("invalid WAL type");
         Path receipt=directory.resolve(name+".generation-policy");
         if(Files.exists(receipt,LinkOption.NOFOLLOW_LINKS)){

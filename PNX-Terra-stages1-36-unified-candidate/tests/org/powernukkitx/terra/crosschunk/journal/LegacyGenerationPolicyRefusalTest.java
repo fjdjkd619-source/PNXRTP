@@ -21,7 +21,7 @@ public final class LegacyGenerationPolicyRefusalTest {
         refuse(existing);
         require(Arrays.equals(source,Files.readAllBytes(existing)) && Files.readString(sentinel).equals("untouched"),"existing data mutated");
         Path bound=root.resolve("b".repeat(64)+".pnxterra.wal");
-        var identity=new GenerationPolicyReceipt.Identity("1".repeat(64),"2".repeat(64),"3".repeat(64),"4".repeat(64),"5".repeat(64));
+        var identity=new GenerationPolicyReceipt.Identity("b".repeat(64),"2".repeat(64),"3".repeat(64),"4".repeat(64),"5".repeat(64));
         GenerationPolicyReceipt.bind(bound,identity,true);
         refuse(bound);require(!Files.exists(bound),"bound legacy open created WAL");
         Path dangling=root.resolve("c".repeat(64)+".pnxterra.wal");
