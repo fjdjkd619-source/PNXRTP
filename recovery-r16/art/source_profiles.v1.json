@@ -487,7 +487,7 @@
     {
       "profileId": "vesper_loom_archive",
       "sourcePath": "recovery-r16/art/flagship_vesper_loom_archive.py",
-      "gitBlobSha1": "e2886995f34e18aa1db305effe1422421796c5c5",
+      "gitBlobSha1": "24cbc5719a0cc107ec94ea12c45bbaf363865017",
       "featureRootId": "fantasy_vesper_loom_archive",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/vesper_loom_archive.v1.authoring.json",
@@ -497,10 +497,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=396",
-          "route_goals=9/9 walkable and reachable",
-          "dimensions=63x51x62; explicit_cells=71241; occupied_nonair=50561",
-          "interlaced roof bands, carved frame, writing desks and upper reading galleries and concealed reference archive"
+          "terrain_clearance_applied=true; failed=[]; added=501",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=100x77x63; explicit_cells=104743; occupied_nonair=72996",
+          "deep redesign: asymmetric inhabited west gabled annex and domed manuscript rotunda, raised central clerestory and loom relief wheel, projecting carved bays, multi-layer rose arch, rooted flying buttresses and corner pinnacles; 9 original routes retained and 2 new annex routes",
+          "authored isometric render visually inspected, still no native/client/final artistic acceptance"
         ],
         "claims": [
           "synthetic author geometry only",
