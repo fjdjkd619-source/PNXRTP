@@ -5,13 +5,14 @@ from pathlib import Path
 from architecture import metrics,write_script
 from compose_natural_draft import check_geometry
 from terrain_clearance import clear_supported_paths
-from preview import route_audit,render
+from preview import route_audit,render,PALETTE
+PALETTE.update({'orange_stained_glass':(220,137,68),'red_terracotta':(155,65,41),'spruce_planks':(115,82,53),'stripped_spruce_log':(155,113,70),'spruce_leaves':(54,85,62),'oxidized_copper':(80,151,117)})
 from validate_source_profiles import git_blob_sha1
 
 CASES={
     'rimepass_cliff_town':('rimepass_cliff_town',[107,63,77],166483,126404,22,0,'d462b34e53b7707e2ccd9a3fc1027aec29140607','90f399e0abd30e0b222bbbb07ffce4855e41796c0c48c2c5252b6219774bd98e'),
     'wyrmjaw_ossuary':('wyrmjaw_ossuary',[55,50,60],36967,26649,14,18,'60150b5b07a6f309317b4ac6b3ac201b56997634','413b689b5204d9b328525fe8157c51c174a1e5168dd37a71a31aa11ee87d0fd1'),
-    'sunring_trials':('sunring_trials',[59,42,67],30156,24363,12,0,'769c6e488e17130ba932b5079fb22d7814d663a8','2cba86c6b3ab9e96745cd912314b00ef583a6e4c17165880d1e9a1a9aff27382'),
+    'sunring_trials':('sunring_trials',[75,56,76],80143,71628,18,0,'01a8b7afff11647031863d95c3eddb385e099758','b0b93a3b8bb5d4d478e1f55c4009cd8c1e6d2a668f567641d565794f8e738688'),
 }
 
 def generate(key,module):
