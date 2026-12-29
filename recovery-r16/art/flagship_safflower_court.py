@@ -5,8 +5,19 @@ SPAWNERS={}
 def safflower_court():
     v=Voxels(radius=65,low=-10,high=58)
     ochre='yellow_terracotta';red='red_terracotta';jade='green_terracotta';ebony='dark_oak_planks';cream=SAND
-    v.box(-49,-5,-42,49,-2,42,SAND)
-    v.box(-47,-1,-40,47,0,40,STONE)
+    # staggered rocky base, inset retaining walls, patterned warm stone terraces
+    for y,r in ((-9,43),(-7,46),(-5,49),(-3,50)):
+        v.octagon(0,0,y,y+1,r,STONE if y<-5 else SAND)
+    v.box(-47,-1,-40,47,0,40,cream)
+    for x in (-44,44):
+        for z in range(-38,40,7):
+            v.box(x-3,-4,z-2,x+3,-2,z+2,cream)
+    for z in (-38,38):
+        for x in range(-37,39,7):v.box(x-2,-4,z-3,x+2,-2,z+3,cream)
+    for x in range(-46,47):
+        for z in range(-39,40):
+            if (abs(x)%8 in (0,1) and abs(z)%8 in (0,1)):v.set(x,0,z,red)
+            elif (x*7+z*13)%17==0:v.set(x,0,z,ochre)
     # sunken garden courts, axial boulevard and raised palatial terrace
     for x in (-19,19):
         v.box(x-9,0,-12,x+9,0,7,GARDEN)
@@ -27,8 +38,30 @@ def safflower_court():
             for u in (-w+2,-4,4,w-2):
                 v.box(x+u,2,z-6,x+u,4,z-6,'orange_stained_glass')
                 v.column(x+u+1,z-7,1,h,red)
-            for j in range(3):
-                v.box(x-w-1+j,h+j,z-7+j,x+w+1-j,h+j,z+7-j,ebony if j==0 else red)
+            # high asymmetrical curving roof with eave ribs, carved corners and stepped gable
+            for j in range(7):
+                rr=round(7*math.sqrt(max(.05,1-(j/7)**2)))
+                rr=max(1,rr-j//3)
+                v.box(x-w-2+j//3,h+j,z-rr,x+w+2-j//3,h+j,z+rr,red)
+                for zz in (-rr,rr):
+                    v.box(x-w-2+j//3,h+j,z+zz,x+w+2-j//3,h+j,z+zz,red)
+                    if j%2==0:v.box(x-w-2+j//3,h+j,z+zz,x-w-1+j//3,h+j,z+zz,ebony);v.box(x+w+1-j//3,h+j,z+zz,x+w+2-j//3,h+j,z+zz,ebony)
+                if j==0:v.box(x-w-1,h,z-rr,x+w+1,h,z+rr,ebony)
+            for xx in range(x-w,x+w+1):
+                v.box(xx,h+7,z-1,xx,h+7,z+1,jade)
+            for xx in (x-w-2,x+w+2):
+                for zz in (z-7,z+7):
+                    v.column(xx,zz,h,h+2,red);v.set(xx,h+3,zz,GOLD)
+            for zz in (z-6,z+6):
+                for xx in range(x-w+1,x+w,3):
+                    v.column(xx,zz,h-2,h,ebony);v.set(xx,h-1,zz,cream)
+            # actual carved edge gallery supported by columns
+            sidez=z-8
+            v.box(x-w,0,sidez,x+w,0,sidez,red)
+            for xx in (x-w+2,x+w-2):
+                v.column(xx,sidez,1,h-1,LOG)
+                v.box(xx-1,h-1,sidez-1,xx+1,h-1,sidez+1,cream)
+            v.box(x-w-1,h,sidez-1,x+w+1,h,sidez+1,red)
             v.box(x-5,1,z+3,x+4,1,z+4,WOOD)
             v.box(x-5,2,z+4,x-2,3,z+4,BOOK)
             v.set(x+5,1,z+4,WOOD);v.set(x+5,2,z+4,LANTERN)
@@ -97,10 +130,11 @@ def safflower_court():
                     v.box(x+dx,2,zz,x+dx,4,zz,'orange_stained_glass')
                     v.column(x+dx+(1 if dx>0 else -1),zz+1,1,h,red)
             if i==1:
-                v.box(x-4,h+3,z-3,x+4,h+6,z+3,cream)
-                v.box(x-5,h+7,z-4,x+5,h+7,z+4,red);v.box(x-3,h+8,z-2,x+3,h+8,z+2,jade)
+                v.box(x-4,h+7,z-3,x+4,h+11,z+3,cream)
+                v.box(x-5,h+12,z-4,x+5,h+12,z+4,red);v.box(x-3,h+13,z-2,x+3,h+13,z+2,jade)
+                v.box(x-2,h+9,z-3,x+2,h+10,z-3,'orange_stained_glass')
             if i==3:
-                v.column(x,z,h+2,h+6,red);v.box(x-2,h+6,z-2,x+2,h+6,z+2,cream);v.column(x,z,h+7,h+9,GOLD)
+                v.column(x,z,h+7,h+11,red);v.box(x-2,h+11,z-2,x+2,h+11,z+2,cream);v.column(x,z,h+12,h+14,GOLD)
     # side stair to upper treasury, independent exterior access from palace floor
     stair(v,-22,-19,-22,-36,3,12,width=3,m=cream)
     v.box(-23,12,-37,-9,12,-33,cream);v.box(-23,13,-37,-10,15,-33,AIR)
@@ -121,7 +155,59 @@ def safflower_court():
         v.box(x-3,12,34,x+3,13,40,red)
     v.box(-11,14,35,11,15,39,ebony)
     for x in range(-9,10,3):v.set(x,16,37,red)
-    v.goal('arrival',0,1,39);v.goal('garden west',-12,1,9);v.goal('garden east',12,1,9);v.goal('rain hall',0,4,-28)
+    # densely programmed garden courtyards: open teahouses, roofed market booths, stone relief gates
+    for side in (-1,1):
+        cx=side*17
+        for z in (12,34):
+            for x in (cx-6,cx+6):
+                for zz in (z-3,z+3):
+                    pillar(v,x,zz,1,7,LOG,red)
+            v.box(cx-7,7,z-4,cx+7,7,z+4,red)
+            for j in range(1,5):
+                v.box(cx-7+j//2,7+j,z-4+j,cx+7-j//2,7+j,z+4-j,jade if j%2 else red)
+            v.box(cx-2,1,z-1,cx+2,1,z+1,WOOD)
+            v.set(cx-3,1,z,BOOK);v.set(cx+3,1,z,LANTERN)
+            v.goal('garden pavilion '+str(side)+str(z),cx,1,z-2)
+        for z in range(-5,7,4):
+            x=side*10
+            v.box(x-1,0,z-1,x+1,0,z+1,cream)
+            v.column(x,z,1,3,LOG);v.set(x,4,z,LANTERN)
+        for x in (side*8,side*27):
+            for z in (28,36):
+                v.box(x-2,0,z-2,x+2,0,z+2,GARDEN)
+                v.column(x,z,1,5,LOG);v.disk(x,z,5,7,3,LEAF2);v.set(x,8,z,LEAF)
+    # central paired monumental stair gates, overhanging high roof and carved walls
+    for x in (-10,10):
+        for z in (37,31):pillar(v,x,z,1,15,cream,red)
+        v.box(x-4,15,30,x+4,16,39,red)
+        v.box(x-3,17,31,x+3,17,38,jade)
+        v.box(x-2,18,32,x+2,18,37,red)
+        v.column(x,34,19,23,GOLD)
+    v.box(-11,15,33,11,16,35,ebony)
+    for x in range(-9,10,3):v.column(x,34,17,18,red);v.set(x,19,34,GOLD)
+    # downturned outer cliff gardens and stair approach, varying the exposed edge's elevation
+    for side in (-1,1):
+        for z,r,h in ((-26,7,3),(-7,8,2),(18,9,4),(30,5,3)):
+            cx=side*49
+            for y in range(-8,h-4):v.octagon(cx,z,y,y,max(2,r-(y+8)//2),STONE if y<-5 else cream)
+            yy=h-4
+            v.octagon(cx,z,yy,yy,max(2,r-(yy+8)//2),GARDEN)
+            v.column(cx,z,yy+1,yy+5,LOG);v.disk(cx,z,yy+5,yy+6,3,LEAF);v.set(cx,yy+7,z,LEAF2)
+    stair(v,0,50,0,39,-5,0,width=7,m=cream)
+    for z in range(39,51):
+        y=round((50-z)*5/11)-5
+        v.box(-3,-8,z,3,y-1,z,STONE);v.box(-3,y+1,z,3,y+3,z,AIR)
+    v.goal('lower stair arrival',0,-4,50)
+    # lively façades: merchant displays, ledgers, indoor counters and balconies in actual rooms
+    for side in (-1,1):
+        for i,z in enumerate((-25,-9,7,23)):
+            x=side*(34+(i%2)*2)
+            v.box(x-5,1,z-2,x-3,1,z+1,WOOD)
+            v.set(x-4,2,z-1,LANTERN)
+            v.box(x+3,1,z+1,x+5,1,z+2,WOOD)
+            if i%2==0:v.box(x+4,2,z+2,x+5,3,z+2,BOOK)
+            else:v.set(x+4,2,z+2,'flower_pot')
+    v.goal('arrival',0,1,39);v.goal('garden west',-11,1,11);v.goal('garden east',11,1,11);v.goal('rain hall',0,4,-28)
     for (x,y,z),(name,_) in CHESTS.items():
         # gifts are an outdoor shrine; crown in the palace gallery
         v.set(x,y-1,z,cream);v.set(x,y,z,'chest');v.goal(name,x,y,z-1)
