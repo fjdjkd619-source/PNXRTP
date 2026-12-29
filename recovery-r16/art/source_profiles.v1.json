@@ -1034,6 +1034,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "blackthorn_cathedral",
+      "sourcePath": "recovery-r16/art/flagship_blackthorn_cathedral.py",
+      "gitBlobSha1": "30b6b3d553e5197843988750510a3813d1d6664a",
+      "featureRootId": "fantasy_blackthorn_cathedral",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/blackthorn_cathedral.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=86",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=77x91x77; explicit_cells=133207; occupied_nonair=84806",
+          "two exact repeated row SHA256 9e9a34f58a7fc7acca49ba11f9a4ae126d73b9378f94d64c1a1b0bc5299fe60f",
+          "negative disconnected rejected",
+          "contrasting dark Gothic family: blackstone/deepslate/ruby glazing, tall unequal needle spires with pinnacles, cruciform vaulted nave and transepts, huge rose windows, real flying buttresses, carved triple entrance, actual bell stair, cloister and concealed sepulchre; preliminary actual render inspected and further spire/portal ornament tested"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
