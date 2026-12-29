@@ -1268,6 +1268,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "jadefall_ruins",
+      "sourcePath": "recovery-r16/art/flagship_jadefall_ruins.py",
+      "gitBlobSha1": "1e34f20d0d67f9b254ea999e19f65e39129b4156",
+      "featureRootId": "fantasy_jadefall_ruins",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/jadefall_ruins.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=162; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=634",
+          "route_goals=16/16 walkable and reachable; two actual guard spawner holder approaches",
+          "dimensions=102x45x91; explicit_cells=63690; occupied_nonair=58623",
+          "two exact repeated row SHA256 71708e0fe29fa2b5fdfccc109f71cbbe923a4584e58a4bc07ef5c8dd3f6329ab",
+          "negative disconnected and water breach rejected",
+          "large ancient civilization ruin: weathered stepped pyramid with carved inner temple and accessible stair, abandoned domestic district, observation court, broken rear sanctuary, pools, buried covenant crypt, attached vegetation and irregular archaeological rubble; actual preliminary exterior inspected and further carved/ruined detailing tested"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
