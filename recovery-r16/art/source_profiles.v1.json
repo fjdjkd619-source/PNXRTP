@@ -1298,7 +1298,7 @@
     {
       "profileId": "tidebreak_harbour",
       "sourcePath": "recovery-r16/art/flagship_tidebreak_harbour.py",
-      "gitBlobSha1": "6d1f95b083685a459f560b3ff7e227814d77d4e1",
+      "gitBlobSha1": "47ebd7962c58700b65f360a7758b353a3a5af19d",
       "featureRootId": "fantasy_tidebreak_harbour",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/tidebreak_harbour.v1.authoring.json",
@@ -1307,13 +1307,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=2441; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=255",
-          "route_goals=18/18 walkable and reachable",
-          "dimensions=97x56x73; explicit_cells=49837; occupied_nonair=43236",
-          "two exact repeated row SHA256 0c7b2fc391562e50c12a3cce5bfa4eb68b88c10374dddbb8d200dde2db2fe080",
+          "water_cells=2256; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=293",
+          "route_goals=22/22 walkable and reachable; original 5 chests and companion identity unchanged",
+          "dimensions=98x56x73; explicit_cells=53673; occupied_nonair=46911",
+          "two exact repeated row SHA256 96ca1190fcde281fa882fc75a7efde3763740f70f2fd7e99c8fd715fd949b976",
           "negative disconnected and water breach rejected",
-          "coastal trade basin with irregular shoreline, two actual piers, transverse quay, two-mast static cargo ship with boarding route and cabin, customs and harbourmaster rooms, loading sheds and static hoist, climbable beacon base and enclosed tide vault, breakwater. Preliminary render inspected then strengthened coastline and maritime detailing; ocean admission remains open."
+          "visual revision: lively functional harbor trade street with two new actual shops and covered municipal arcade, separate accessible small fishing skiff and walkable dock, large beacon base with carved stone niches and independently reachable high lantern deck, irregular shoreline shoulders, ornamental cargo hull/window rig; original five chest tables unchanged; actual exterior and section inspected; earlier version preserved at 69644fbc8ea696b3100f79599fdf778a25533c72"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1709,6 +1709,58 @@
           "two exact repeated row SHA256 c50661f20acff8f72a402e7118d75e6aeb56a2dd01428c67fa49994eb270d6ba",
           "negative disconnected and water breach rejected",
           "visual revision: new independent deep historical-inspired stepwell: four exposed decorated terraced levels, real opposed descending stairs, warm carved stone arches, geometric relief, two separate keeper's lodge/mid shrine and upper viewing pavilion, furnished low scribe chamber, bounded lower spring pool and connected hidden spring archive; no active pump or open water mechanics; actual exterior and section inspected; new independent author design, not an installed root"
+        ]
+      }
+    },
+    {
+      "profileId": "inkspire_arcane_academy",
+      "sourcePath": "recovery-r16/art/flagship_inkspire_arcane_academy.py",
+      "gitBlobSha1": "4ced4849e0ca9e876fa840307d7b68e7fd3108e5",
+      "featureRootId": "fantasy_inkspire_arcane_academy",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/inkspire_arcane_academy.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ],
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=373",
+          "route_goals=16/16 walkable and reachable; new chest identities and coordinates matched companion",
+          "dimensions=84x64x73; explicit_cells=65338; occupied_nonair=46342",
+          "two exact repeated row SHA256 2a915714d41c6df98d59bc611b8fc6a88fba9e36ac3972fe3974f729bff609a0",
+          "negative disconnected rejected",
+          "visual revision: new independent collegiate campus: distinctly shaped lecture rotunda and real upper gallery staircase, separate furnished eastern alchemy atelier and greenhouse, tall multistorey central library with supported spiral and upper viewing room, carved giant three-dimensional quill sculpture, contrasting spires, garden colonnades and dry hidden manuscript archive; no active custom spells or NPC teaching; actual exterior and section inspected; new independent author design, not an installed root"
+        ]
+      }
+    },
+    {
+      "profileId": "rosethorn_labyrinth",
+      "sourcePath": "recovery-r16/art/flagship_rosethorn_labyrinth.py",
+      "gitBlobSha1": "4f539144daac020ad85ffe92744d5414d0853c20",
+      "featureRootId": "fantasy_rosethorn_labyrinth",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/rosethorn_labyrinth.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ],
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=49; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=390",
+          "route_goals=18/18 walkable and reachable; new chest identities and coordinates matched companion",
+          "dimensions=76x39x71; explicit_cells=32067; occupied_nonair=28482",
+          "two exact repeated row SHA256 a0157d40d5d1e977665dae749bab8374961d4139bb73817c63a31df55bd848cf",
+          "negative disconnected and water breach rejected",
+          "visual revision: new independent ornamental hedge court: asymmetric branching tall hedge walls and deliberately bounded dogleg routes, central sculptural crescent-moon folly on an actual elevated viewing platform, distinct west tea pavilion, east bounded fountain, separate southern roofed garden follies and accessible west/northwest reading bower, secret downstairs seed archive; static plants, no moving hedge puzzle claims; actual exterior and section inspected; new independent author design, not an installed root"
         ]
       }
     }
