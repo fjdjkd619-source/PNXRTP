@@ -126,7 +126,7 @@
       "id": "everbloom_city:cache-2",
       "version": 1,
       "chest": {
-        "name": "Archivist's Oath",
+        "name": "Archivist’s Oath",
         "pos": [
           -49,
           43,
@@ -343,7 +343,7 @@
       "id": "everbloom_city:cache-4",
       "version": 1,
       "chest": {
-        "name": "Sanctuary of Bloom",
+        "name": "Sanctuary of the Bloom",
         "pos": [
           7,
           77,
@@ -457,7 +457,7 @@
       "id": "everbloom_city:cache-5",
       "version": 1,
       "chest": {
-        "name": "Astronomer's Leafglass Cabinet",
+        "name": "Astronomer’s Leafglass Cabinet",
         "pos": [
           6,
           97,
@@ -539,7 +539,7 @@
       "id": "everbloom_city:cache-6",
       "version": 1,
       "chest": {
-        "name": "Crown of First Arbor",
+        "name": "Crown of the First Arbor",
         "pos": [
           2,
           123,
