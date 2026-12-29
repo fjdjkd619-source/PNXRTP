@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 20,
-  "expectedChestCount": 106,
-  "expectedEntryCount": 326,
+  "expectedFileCount": 23,
+  "expectedChestCount": 115,
+  "expectedEntryCount": 353,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -166,6 +166,30 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_cloudbarley_pass.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/vesper_loom_archive.v1.authoring.json",
+      "structureId": "fantasy_vesper_loom_archive",
+      "name": "Vesper Loom Archive",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_vesper_loom_archive.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/sable_tide_sanctuary.v1.authoring.json",
+      "structureId": "fantasy_sable_tide_sanctuary",
+      "name": "Sable Tide Sanctuary",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_sable_tide_sanctuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/sunscar_pilgrimage.v1.authoring.json",
+      "structureId": "fantasy_sunscar_pilgrimage",
+      "name": "Sunscar Pilgrimage Steps",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_sunscar_pilgrimage.py"
     }
   ]
 }
