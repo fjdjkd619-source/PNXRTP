@@ -183,6 +183,33 @@ def leviathan_cage():
     chamber(v,-46,0,14,12,26,TEAL,entry_axis='x',dark=True)
     chamber(v,46,0,14,12,26,AMETHYST,entry_axis='x',dark=True)
     chamber(v,0,48,12,13,25,CYAN,dark=True)
+    # Interior identity for the western jail: paired floor-connected
+    # tide-glass piers and anchor medallions flank, rather than close, the swim lane.
+    for z in (-7,7):
+        x=-51
+        v.column(x,z,15,22,BLUE)
+        v.set(x,23,z,CYAN)
+        v.set(x,24,z,GOLD)
+        for dx in (-1,1):
+            v.set(x+dx,18,z,TEAL)
+            v.set(x+dx,20,z,IVORY)
+        v.octagon(x,z,15,16,2,CUT,1)
+    # The eastern seal court instead receives floor-connected radial tide
+    # gauges, with a clear central swim corridor and a different silhouette.
+    for z in (-7,7):
+        x=51
+        v.column(x,z,15,22,CUT)
+        v.set(x,23,z,AMETHYST)
+        for dy in (-2,2):
+            v.set(x,20+dy,z,GOLD)
+        v.set(x,24,z,LIGHT)
+        v.octagon(x,z,15,16,2,TEAL,1)
+    for x in (-5,5):
+        v.column(x,48,13,18,IVORY)
+        v.set(x,19,48,AMETHYST)
+        v.set(x,20,48,LIGHT)
+        v.box(x,13,44,x,13,52,PRISM)
+        for z in (44,48,52):v.set(x,14,z,GOLD if z==48 else TEAL)
     # Compass court gets a substantial frontal ceremonial gateway; two
     # side cells receive distinct machinery rather than copies of that gate.
     arc(v,0,-73,12,10,15,0,PRISM)
