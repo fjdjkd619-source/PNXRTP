@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Reproduce the Orrery, Warden and Blueglass author-only designs with exact source and cell pins."""
+import argparse,copy,gzip,hashlib,importlib,json
+from pathlib import Path
+from architecture import metrics,write_script
+from compose_natural_draft import check_geometry
+from terrain_clearance import clear_supported_paths
+from preview import route_audit,render,PALETTE
+PALETTE.update({'orange_terracotta':(181,110,56),'orange_stained_glass':(220,137,68),'oxidized_copper':(80,151,117),'polished_diorite':(191,190,181),'tuff':(117,125,109),'terracotta':(152,92,70),'packed_ice':(142,181,231),'blue_ice':(90,139,220),'spruce_planks':(115,82,53),'stripped_spruce_log':(155,113,70),'spruce_leaves':(54,85,62)})
+from validate_source_profiles import git_blob_sha1
+
+CASES={
+    'orichalcum_orrery':('orichalcum_orrery',[133,117,136],264712,235086,12,0,'bf39d27684306bfe530469c41cbc8958f57445f5','0a5e6e3ab255e16b4dd5cc0c26bfe3c827b4e0200bca8dc5ac65673d956a05a1'),
+    'sleeping_stone_warden':('sleeping_stone_warden',[85,68,85],108640,96167,9,0,'3eae5e7f00154096857eb5ee4e4910768c2a5a84','7200348f618c4e0ebac42890ba156f96d1a04d1142b73fe299464af0546cc17c'),
+    'blueglass_icehouse':('blueglass_icehouse',[67,39,67],77393,54000,11,180,'5786daf24d809cb413805cf90ab42f8d9a2fa0f0','bfbac0ebc7a2a492fb705c77c3cf56e143bbf4c57f8c47025a7967bfd07bed4d'),
+}
+
+def generate(key,module):
+    fun,dims,explicit,occupied,goals,water,blob,rowsha=CASES[key]
+    v=getattr(module,fun)();clear=clear_supported_paths(v)
+    assert clear['applied'] and not clear['failed'],clear
+    geometry=check_geometry(v);routes=route_audit(v);r=metrics(v);r.update(geometry)
+    assert r['dimensions']==dims and r['explicit_cells']==explicit and r['occupied_nonair']==occupied
+    assert geometry['connected_components_6']==1 and geometry['water_cells']==water and geometry['exposed_below_or_horizontal_water_faces']==0
+    assert len(routes['goals'])==goals and all(g['walkable'] and g['reachable'] for g in routes['goals'])
+    for p in module.CHESTS:assert v.names[v.at(*p)]=='chest'
+    for p in module.SPAWNERS:assert v.names[v.at(*p)]=='mob_spawner'
+    rows=''.join(f'{x}\t{y}\t{z}\t{m}\n' for x,y,z,m in sorted(v.entries()))
+    assert hashlib.sha256(rows.encode()).hexdigest()==rowsha
+    r.update(routes=routes,clearance=clear,rows_sha256=rowsha)
+    return v,rows,r
+
+def main(output=None):
+    if output is not None:output.mkdir(parents=True,exist_ok=False)
+    for key in CASES:
+        module=importlib.import_module('flagship_'+key)
+        v,rows,r=generate(key,module);_,repeat,rr=generate(key,module)
+        assert rows==repeat and rr['rows_sha256']==r['rows_sha256']
+        blob=git_blob_sha1(Path(module.__file__).read_bytes());assert blob==CASES[key][-2]
+        n=copy.deepcopy(v);n.set(-v.radius+1,v.high,-v.radius+1,'stone')
+        try:check_geometry(n)
+        except ValueError as exc:assert 'disconnected' in str(exc)
+        else:raise AssertionError('disconnected negative accepted')
+        if key=='blueglass_icehouse':
+            wet=(-10,-8,-13)
+            leak=copy.deepcopy(v);assert leak.names[leak.at(*wet)]=='water'
+            leak.set(wet[0],wet[1]-1,wet[2],'air')
+            try:check_geometry(leak)
+            except ValueError as exc:assert 'leaking' in str(exc)
+            else:raise AssertionError('water breach negative accepted')
+            r['water_breach_negative_rejected']=True
+        r.update(source_blob_sha1=blob,negative_disconnected_rejected=True,scope='author-only. No TerraScript/native/client admission')
+        if output is not None:
+            out=output/module.ROOT;out.mkdir()
+            with gzip.open(out/(module.ROOT+'.tsv.gz'),'wt') as f:f.write(rows)
+            write_script(v,out/(module.ROOT+'.tesf'))
+            render(v,out/(module.ROOT+'.png'));render(v,out/(module.ROOT+'-opposite.png'),angle=2)
+            cut=copy.deepcopy(v);cut.a[:,cut.radius+1:,:]=0;render(cut,out/(module.ROOT+'-section.png'))
+            cut=copy.deepcopy(v);cut.a[:,:,cut.radius+1:]=0;render(cut,out/(module.ROOT+'-orthogonal-section.png'))
+            (out/'manifest.json').write_text(json.dumps(r,indent=2)+'\n')
+        print('AUTHOR_RESULT',key,r['dimensions'],r['explicit_cells'],r['occupied_nonair'],len(r['routes']['goals']),r['rows_sha256'])
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path);a=p.parse_args();main(a.output)
