@@ -27,6 +27,45 @@ public final class SettledGroupAcknowledgementTest {
     private static void zero(PlacementJournal j,Path p,long sequence,byte[] before)throws IOException{
         yes(j.lastSequence()==sequence&&j.stats().appliedChunkCount()==0&&Arrays.equals(before,Files.readAllBytes(p)),"invalid group changed WAL");
     }
+    private static void envelopeBoundedAck(Path dir)throws Exception{
+        var path=dir.resolve("envelope.wal");var targets=new TreeSet<ChunkPos>();
+        for(int x=0;x<3;x++)for(int z=0;z<4;z++)targets.add(new ChunkPos(x,z));
+        var absent=new ChunkPos(20,20);var sources=new TreeSet<>(targets);sources.add(absent);
+        Map<ChunkPos,String> expected;Map<ChunkPos,Long> ack;byte[] initial,all;
+        try(var j=new PlacementJournal(path)){
+            for(var p:targets){j.appendAnchorStarted(WORLD,p);j.appendAnchorCompleted(WORLD,p);}
+            var digests=new TreeMap<ChunkPos,String>();for(var p:targets)digests.put(p,j.placementDigestFor(p));expected=Map.copyOf(digests);
+            long seq=j.lastSequence();byte[] before=Files.readAllBytes(path);
+            refuse(()->j.appendSettledGroupApplied(WORLD,expected));zero(j,path,seq,before);
+            refuse(()->j.appendSettledEnvelopeApplied(WORLD,expected,sources,seq));zero(j,path,seq,before);
+            var missing=new TreeSet<>(sources);missing.remove(targets.getFirst());
+            refuse(()->j.appendSettledEnvelopeApplied(WORLD,expected,missing,seq));zero(j,path,seq,before);
+            j.appendAnchorStarted(WORLD,absent);j.appendAnchorCompleted(WORLD,absent);
+            long goodSeq=j.lastSequence();initial=Files.readAllBytes(path);
+            refuse(()->j.appendSettledEnvelopeApplied(WORLD,expected,sources,seq));zero(j,path,goodSeq,initial);
+            var wrong=new TreeMap<>(expected);wrong.put(targets.getLast(),"0".repeat(64));
+            refuse(()->j.appendSettledEnvelopeApplied(WORLD,wrong,sources,goodSeq));zero(j,path,goodSeq,initial);
+            ack=j.appendSettledEnvelopeApplied(WORLD,expected,sources,goodSeq);
+            yes(ack.size()==12&&j.stats().appliedChunkCount()==12,"exact envelope ACK12");
+            for(var p:targets)yes(j.appliedDigestFor(WORLD,p).orElseThrow().equals(expected.get(p)),"exact applied identity");
+            all=Files.readAllBytes(path);
+            yes(j.appendSettledEnvelopeApplied(WORLD,expected,sources,j.lastSequence()).equals(ack)&&Arrays.equals(all,Files.readAllBytes(path)),"exact envelope retry");
+        }
+        int cut=initial.length;for(int n=0;n<5;n++)cut+=12+ByteBuffer.wrap(all,cut+4,4).getInt();
+        var prefix=dir.resolve("envelope-prefix.wal");Files.write(prefix,Arrays.copyOf(all,cut+5));
+        try(var j=new PlacementJournal(prefix)){
+            yes(j.stats().appliedChunkCount()==5,"actual valid prefix five");
+            yes(j.appendSettledEnvelopeApplied(WORLD,expected,sources,j.lastSequence()).equals(ack)&&Arrays.equals(all,Files.readAllBytes(prefix)),"exact repaired envelope prefix");
+        }
+        try(var j=new PlacementJournal(path)){
+            var target=targets.getLast();j.appendPlacement(record(absent,target,19));
+            var changed=new TreeMap<>(expected);changed.put(target,j.placementDigestFor(target));
+            byte[] before=Files.readAllBytes(path);long seq=j.lastSequence();
+            refuse(()->j.appendSettledEnvelopeApplied(WORLD,changed,sources,seq));
+            yes(j.lastSequence()==seq&&j.stats().appliedChunkCount()==12&&Arrays.equals(before,Files.readAllBytes(path))
+                &&j.appliedDigestFor(WORLD,target).orElseThrow().equals(expected.get(target)),"conflicting ACK must remain unchanged");
+        }
+    }
     public static void main(String[] args)throws Exception{
         Path dir=Files.createTempDirectory("settled-group-ack");
         Path good=dir.resolve("good.wal");
@@ -84,6 +123,7 @@ public final class SettledGroupAcknowledgementTest {
         try(var j=new PlacementJournal(fault)){
             yes(j.stats().appliedChunkCount()==3,"post-force all ACKs recovered");
         }
-        System.out.println("SETTLED_GROUP_ACK_PASS preflight4 exactRetry2 prefix2 stale1 postForce1");
+        envelopeBoundedAck(dir);
+        System.out.println("SETTLED_GROUP_ACK_PASS preflight4 exactRetry2 prefix2 stale1 postForce1; ENVELOPE_ACK_PASS exact12 sourceSet sequence stale tornPrefix5 legacyLimit");
     }
 }

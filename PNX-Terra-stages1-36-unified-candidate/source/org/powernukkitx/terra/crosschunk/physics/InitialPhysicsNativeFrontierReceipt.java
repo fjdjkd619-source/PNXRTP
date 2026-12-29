@@ -59,6 +59,19 @@ public record InitialPhysicsNativeFrontierReceipt(
         if(actualLoadedReach!=reach||!equals(bind(journal,owners,world,requested,actualLoadedReach,actualLoadedPolicy,independentlyObservedFrontier)))
             throw new IOException("native frontier/policy/source receipt differs from independent proof");
     }
+    /** Immutable receipt remains V4 PENDING-shaped: SETTLED phase is
+     * independently native. Rebind the exact WAL inputs in the appropriate
+     * ACK mode without treating ACK or the stored receipt as effect proof. */
+    public ColdBoundaryWalEvidence.SettledProof verifySettled(PlacementJournal journal,String world,Collection<ChunkPos> requested,int actualLoadedReach,
+            GenerationPolicyReceipt.Identity actualLoadedPolicy,Map<ChunkPos,NativeIdentity> independentlyObservedFrontier,
+            ColdBoundaryWalEvidence.AckMode mode)throws IOException{
+        if(actualLoadedReach!=reach)throw new IOException("native frontier loaded reach differs");
+        var proof=ColdBoundaryWalEvidence.readSettled(journal,owners,world,requested,actualLoadedReach,mode);
+        if(!equals(bindObserved(proof.inputs(),actualLoadedPolicy,independentlyObservedFrontier)))
+            throw new IOException("settled native frontier/policy/source receipt differs from independent proof");
+        ColdBoundaryWalEvidence.verifySettledAgain(journal,proof,mode);
+        return proof;
+    }
     public String encode(){
         String body=Base64.getUrlEncoder().withoutPadding().encodeToString(owners.encode().getBytes(StandardCharsets.US_ASCII));
         return String.join("|",VERSION,body,policySha256,Integer.toString(reach),sourceAnchorsSha256,nativeFrontierSha256);

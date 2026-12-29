@@ -133,6 +133,8 @@ public final class NativeFrontierCheckpoint {
         private final Observation proof;
         private boolean runningAttempted;
         private Observation runningObservation;
+        private GenerationEnvelopePhaseReceipt settledObservation;
+        private Map<ChunkPos,String> settledExpected;
         private ColdLease(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Level.ColdNativeEnvelopeReservation nativeScope,Observation proof){
             this.level=level;this.journal=journal;this.world=world;this.requested=List.copyOf(requested);this.physical=Map.copyOf(physical);this.members=Map.copyOf(members);
             this.nativeScope=nativeScope;this.proof=proof;
@@ -270,9 +272,25 @@ public final class NativeFrontierCheckpoint {
             var settled=nativeScope.settleEffectsDurable(digest,witness);
             must(settled.equals(runningObservation.phase().settle(digest)),"unexpected SETTLED phase identity");
             nativeScope.requireSettledHold(settled);
-            verifySettled(level,journal,world,requested,receipt,physical,members,expectedCopy,settled,true);
+            verifySettled(level,journal,world,requested,receipt,physical,members,expectedCopy,settled,true,true,ColdBoundaryWalEvidence.AckMode.NONE);
             nativeScope.requireSettledHold(settled);
+            settledObservation=settled;settledExpected=expectedCopy;
             return settled;
+        }
+        /** Independently verified durable same-scope SETTLED, ACK all12
+         * exact envelope projections while every native hold remains closed.
+         * No native release or public COMPLETE follows here. */
+        public Acknowledgement acknowledgeSettledForFixture()throws IOException{
+            must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeAckTest")&&settledObservation!=null,
+                    "marked SETTLED ACK fixture required");
+            nativeScope.requireSettledHold(settledObservation);
+            var receipt=runningObservation.receipt();
+            var before=verifySettled(level,journal,world,requested,receipt,physical,members,settledExpected,settledObservation,true,true,ColdBoundaryWalEvidence.AckMode.ANY);
+            var ack=acknowledge(journal,before);
+            var after=verifySettled(level,journal,world,requested,receipt,physical,members,settledExpected,settledObservation,true,true,ColdBoundaryWalEvidence.AckMode.ALL);
+            must(ColdBoundaryWalEvidence.sameInputs(before.inputs(),after.inputs())&&ack.keySet().equals(after.acknowledged()),"native ACK changed immutable envelope inputs");
+            nativeScope.requireSettledHold(settledObservation);
+            return new Acknowledgement(settledObservation,ack);
         }
         @Override public void close(){nativeScope.close();}
     }
@@ -315,18 +333,46 @@ public final class NativeFrontierCheckpoint {
     public static GenerationEnvelopePhaseReceipt observeSettledFixture(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
             InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<ChunkPos,String> expected)throws IOException{
         var phase=GenerationEnvelopePhaseReceipt.pending(hold(receipt)).begin().settle(settledDigest(receipt,members,expected));
-        verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false);
+        verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false,false,ColdBoundaryWalEvidence.AckMode.NONE);
         return phase;
     }
-    private static void verifySettled(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+    public record Acknowledgement(GenerationEnvelopePhaseReceipt phase,Map<ChunkPos,Long> sequences){
+        public Acknowledgement{Objects.requireNonNull(phase);sequences=Map.copyOf(sequences);}
+    }
+    private static Map<ChunkPos,Long> acknowledge(PlacementJournal journal,ColdBoundaryWalEvidence.SettledProof proof)throws IOException{
+        var p=proof.inputs();var digests=new TreeMap<ChunkPos,String>();
+        p.projections().forEach((pos,projection)->digests.put(pos,projection.projectionSha256()));
+        var ack=journal.appendSettledEnvelopeApplied(p.world(),digests,p.sourceAnchors(),p.journalSequence());
+        must(ack.keySet().equals(digests.keySet()),"incomplete exact durable native envelope ACK");
+        return ack;
+    }
+    /** Cold idempotent ACK recovery of independently proved held SETTLED.
+     * Retain the entire physical envelope without activation. A valid partial
+     * ACK is repaired using the same source observation and exact digests.
+     * Holds stay on disk; dropping pins does not authorize ordinary init. */
+    public static Acknowledgement acknowledgeRecoveredSettledFixture(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+            InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<ChunkPos,String> expected)throws IOException{
+        marked(level);must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeAckTest"),"marked recovered SETTLED ACK required");
+        var hold=hold(receipt);var phase=GenerationEnvelopePhaseReceipt.pending(hold).begin().settle(settledDigest(receipt,members,expected));
+        try(var scope=level.reserveColdNativeEnvelope(hold,physical.values())){
+            scope.requireExact();
+            var before=verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false,true,ColdBoundaryWalEvidence.AckMode.ANY);
+            scope.requireExact();
+            var ack=acknowledge(journal,before);
+            var after=verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false,true,ColdBoundaryWalEvidence.AckMode.ALL);
+            must(ColdBoundaryWalEvidence.sameInputs(before.inputs(),after.inputs())&&ack.keySet().equals(after.acknowledged()),"recovered ACK changed immutable inputs");
+            scope.requireExact();
+            return new Acknowledgement(phase,ack);
+        }
+    }
+    private static ColdBoundaryWalEvidence.SettledProof verifySettled(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
             InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,
-            Map<ChunkPos,String> expected,GenerationEnvelopePhaseReceipt phase,boolean active)throws IOException{
+            Map<ChunkPos,String> expected,GenerationEnvelopePhaseReceipt phase,boolean active,boolean pinned,ColdBoundaryWalEvidence.AckMode mode)throws IOException{
         marked(level);must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeSettledTest"),"marked SETTLED proof required");
         var hold=hold(receipt);
         must(phase.equals(GenerationEnvelopePhaseReceipt.pending(hold).begin().settle(settledDigest(receipt,members,expected)))
                 &&physical.keySet().equals(expected.keySet()),"independent SETTLED phase/shape differs");
-        var source=ColdBoundaryWalEvidence.readPending(journal,receipt.owners(),world,requested,receipt.reach());
-        receipt.verify(journal,world,requested,0,fixturePolicy(level,world),frontier(receipt.owners(),members));
+        var source=receipt.verifySettled(journal,world,requested,0,fixturePolicy(level,world),frontier(receipt.owners(),members),mode);
         var storage=((LevelDBProvider)level.getProvider()).getStorage();var db=storage.getDb();
         try(var snapshot=db.getSnapshot()){
             var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
@@ -335,7 +381,7 @@ public final class NativeFrontierCheckpoint {
                 var p=e.getKey();var c=e.getValue();var m=members.get(p);
                 boolean owner=receipt.owners().owners().contains(p);
                 must(level.getPhysicalChunkIfLoaded(p.x(),p.z())==c&&!c.isAvailable()&&!c.isInitiated()&&!c.isDiscarded()
-                    &&level.getChunkIfLoaded(p.x(),p.z())==null&&c.requireGenerationPublicationHold().equals(hold)&&c.hasGenerationCheckpointPin()==active
+                    &&level.getChunkIfLoaded(p.x(),p.z())==null&&c.requireGenerationPublicationHold().equals(hold)&&c.hasGenerationCheckpointPin()==pinned
                     &&c.hasPrivateColdGenerationRuntime()==(active&&owner)&&((active&&owner)||c.isColdHeldRuntimeContentFrozen())
                     &&!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"settled role/hold/visibility changed "+p);
                 var extra=ColdPendingNativePreflight.compound(ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z()),1024*1024,"settled extra"),false);
@@ -355,8 +401,9 @@ public final class NativeFrontierCheckpoint {
                     &&ColdPendingNativePreflight.terrainDigest(p,c,db,opt,false).equals(expected.get(p)),"raw/live independent SETTLED terrain differs "+p);
             }
         }
-        ColdBoundaryWalEvidence.verifyAgain(journal,source);
+        ColdBoundaryWalEvidence.verifySettledAgain(journal,source,mode);
         must(!level.hasQueuedNormalUpdatesForNativeEnvelope(hold,physical.values()),"SETTLED native queue changed");
+        return source;
     }
     /** Independent exact full raw/live readback of held envelope, not a lease. */
     public static Observation observe(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,

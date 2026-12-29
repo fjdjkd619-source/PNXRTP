@@ -1,0 +1,21 @@
+../stage116-ack/cold/actual-hook-cold.log:>   20:27:33 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_NATIVE_ENVELOPE_ACK_HELD_PASS ACK=12 nativeCells=2359296 all held pins=12 exact retry effects=953fccaf53eacdc39b7ebfba85cfe4c9d2bceabc6b2a39a3ff2cf0666222b3e1
+../stage116-ack/running-reopen/actual-hook-cold.log:  20:27:46 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_NATIVE_ENVELOPE_ACK_COLD_PASS before=12 ACK=12 nativeCells=2359296 all held pins=0 no replay effects=953fccaf53eacdc39b7ebfba85cfe4c9d2bceabc6b2a39a3ff2cf0666222b3e1
+../stage116-ack-prefix/cold/actual-hook-cold.log:>   20:28:23 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_NATIVE_ENVELOPE_ACK_HELD_PASS ACK=12 nativeCells=2359296 all held pins=12 exact retry effects=75c30a5a37ea836974cdb8348f36272549843d6a15169721b95c7b6a831b0dcf
+../stage116-ack-prefix/running-reopen/actual-hook-cold.log:  20:28:37 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_NATIVE_ENVELOPE_ACK_COLD_PASS before=5 ACK=12 nativeCells=2359296 all held pins=0 no replay effects=75c30a5a37ea836974cdb8348f36272549843d6a15169721b95c7b6a831b0dcf
+../stage116-ack.log:ACTUAL_WAL_ACK_COLD_BYTE_IDENTICAL
+../stage116-ack-prefix.log:ACTUAL_WAL_ACK_PREFIX_CUT completeBytes=3748 completeFrames=5 tornHeaderBytes=5
+../stage116-ack-prefix.log:ACTUAL_WAL_ACK_COLD_BYTE_IDENTICAL
+INFO: [PNX-Terra] Placement journal recovered world=world|20261228|dimension=0 walBytes=2,852 events=33 placements=4 startedAnchors=12 completedAnchors=12 appliedChunks=5 lastSequence=33 recoveryMillis=56 recoveredTailBytes=5
+>   20:29:15 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_NATIVE_ENVELOPE_ACK_SOURCE_MUTATION_REFUSED ACK=0 nativeCells=2359296 all held pins=12
+../stage116-legacy/seed/actual-hook.log:>   20:30:39 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_GROUP_HOOK_CORE_PUBLICATION_PASS owners=4 boundary=8 rawCells=2359296 liveEqual=12/12 ACK=12 no reentry
+../stage116-legacy/cold/actual-hook-cold.log:  20:30:54 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_GROUP_HOOK_COLD_PASS owners=4 boundary=8 rawCells=2359296 liveEqual=12/12 ACK=12 no reentry
+RAW_NATIVE_ENVELOPE_WAL_ACK_PASS sourceFrames=28 ACK=12 fullFrames=40 CRC=all exactDigests=12 sha256=5a71b5f967476b57aae1348ec376b560a799da8d9fb2ddebb7bdacc7584cbee7
+RAW_NATIVE_ENVELOPE_WAL_ACK_PASS sourceFrames=28 ACK=12 fullFrames=40 CRC=all exactDigests=12 sha256=5a71b5f967476b57aae1348ec376b560a799da8d9fb2ddebb7bdacc7584cbee7
+RAW_NATIVE_ENVELOPE_WAL_ACK_PASS sourceFrames=28 ACK=12 fullFrames=40 CRC=all exactDigests=12 sha256=5a71b5f967476b57aae1348ec376b560a799da8d9fb2ddebb7bdacc7584cbee7
+RAW_NATIVE_ENVELOPE_WAL_ACK_PASS sourceFrames=28 ACK=12 fullFrames=40 CRC=all exactDigests=12 sha256=5a71b5f967476b57aae1348ec376b560a799da8d9fb2ddebb7bdacc7584cbee7
+RAW_NATIVE_ENVELOPE_SETTLED_PASS effects=953fccaf53eacdc39b7ebfba85cfe4c9d2bceabc6b2a39a3ff2cf0666222b3e1 exteriorKnownKeys=392 ownerOtherKeys=96 ownerChangedCells=16 changedSections=8 changedHeightColumns=4 allHolds=12
+RAW_NATIVE_ENVELOPE_SETTLED_PASS effects=953fccaf53eacdc39b7ebfba85cfe4c9d2bceabc6b2a39a3ff2cf0666222b3e1 exteriorKnownKeys=392 ownerOtherKeys=96 ownerChangedCells=16 changedSections=8 changedHeightColumns=4 allHolds=12
+RAW_NATIVE_ENVELOPE_SETTLED_PASS effects=75c30a5a37ea836974cdb8348f36272549843d6a15169721b95c7b6a831b0dcf exteriorKnownKeys=392 ownerOtherKeys=96 ownerChangedCells=16 changedSections=8 changedHeightColumns=4 allHolds=12
+RAW_NATIVE_ENVELOPE_SETTLED_PASS effects=75c30a5a37ea836974cdb8348f36272549843d6a15169721b95c7b6a831b0dcf exteriorKnownKeys=392 ownerOtherKeys=96 ownerChangedCells=16 changedSections=8 changedHeightColumns=4 allHolds=12
+RAW_NATIVE_ENVELOPE_WAL_NO_ACK sourceFrames=28 actualFrames=29 CRC=all
+RAW_NATIVE_ENVELOPE_SETTLED_PASS effects=163c0ed11f5c00627822183668860ea1e594b47f656ca1ba88366ad97ce39b34 exteriorKnownKeys=392 ownerOtherKeys=96 ownerChangedCells=16 changedSections=8 changedHeightColumns=4 allHolds=12

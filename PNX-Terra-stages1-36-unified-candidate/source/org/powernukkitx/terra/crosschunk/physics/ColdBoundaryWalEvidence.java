@@ -17,10 +17,20 @@ public final class ColdBoundaryWalEvidence {
                         Set<ChunkPos> sourceAnchors,Map<ChunkPos,InitialPhysicsOwnerClosure.Projection> projections){
         public Proof{requested=List.copyOf(requested);sourceAnchors=Set.copyOf(sourceAnchors);projections=Map.copyOf(projections);}
     }
+    public enum AckMode { NONE, ANY, ALL }
+    public record SettledProof(Proof inputs,Set<ChunkPos> acknowledged){
+        public SettledProof{Objects.requireNonNull(inputs);acknowledged=Set.copyOf(acknowledged);}
+    }
     private static void must(boolean condition,String reason)throws IOException{if(!condition)throw new IOException(reason);}
     public static Proof readPending(PlacementJournal journal,InitialPhysicsGroupReceipt expected,String world,
                                     Collection<ChunkPos> requested,int independentlyVerifiedReach)throws IOException{
-        Objects.requireNonNull(journal);Objects.requireNonNull(expected);Objects.requireNonNull(world);requested=List.copyOf(requested);
+        return readSettled(journal,expected,world,requested,independentlyVerifiedReach,AckMode.NONE).inputs();
+    }
+    /** Same immutable V4 input receipt, but independently authorized held
+     * native SETTLED recovery may have a valid exact ACK prefix or all ACKs. */
+    public static SettledProof readSettled(PlacementJournal journal,InitialPhysicsGroupReceipt expected,String world,
+                                    Collection<ChunkPos> requested,int independentlyVerifiedReach,AckMode mode)throws IOException{
+        Objects.requireNonNull(mode);Objects.requireNonNull(journal);Objects.requireNonNull(expected);Objects.requireNonNull(world);requested=List.copyOf(requested);
         must(expected.hasBoundaryProjections()&&expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING,"Exact V4 PENDING receipt required");
         String worldHash;try{worldHash=HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(world.getBytes(java.nio.charset.StandardCharsets.UTF_8)));}
         catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
@@ -44,20 +54,34 @@ public final class ColdBoundaryWalEvidence {
         // sources may still later contribute to an apparently empty exterior.
         for(var a:anchors)must(journal.isAnchorCompleted(world,a),"Incomplete required source anchor "+a);
         var projected=new TreeMap<ChunkPos,InitialPhysicsOwnerClosure.Projection>();
+        var acknowledged=new TreeSet<ChunkPos>();
         for(var p:all){
             var records=journal.placementsFor(p);for(var record:records){must(world.equals(record.key().worldKey()),"Foreign source world");must(perTarget.get(p).contains(record.key().anchor()),"Placement source outside verified envelope "+p);}
             String digest=PlacementDigest.compute(records,p);
-            must(digest.equals(journal.placementDigestFor(p))&&!journal.isChunkApplied(world,p,digest),"Cold PENDING projection or ACK differs "+p);
+            var existing=journal.appliedDigestFor(world,p);
+            must(digest.equals(journal.placementDigestFor(p))&&(existing.isEmpty()||existing.get().equals(digest))
+                    &&(mode!=AckMode.NONE||existing.isEmpty())&&(mode!=AckMode.ALL||existing.isPresent()),
+                    "Cold "+(mode==AckMode.NONE?"PENDING":"SETTLED")+" projection or ACK differs "+p);
+            if(existing.isPresent())acknowledged.add(p);
             projected.put(p,new InitialPhysicsOwnerClosure.Projection(p,digest,PlacementProjection.resolvePhysics(records,p)));
         }
         must(journal.lastSequence()==sequence,"WAL changed during full cold source observation");
         expected.verifyBoundaryProjections(requested,projected);
         must(journal.lastSequence()==sequence,"WAL changed while checking cold receipt");
-        return new Proof(expected,world,List.copyOf(requested),independentlyVerifiedReach,sequence,anchors,projected);
+        return new SettledProof(new Proof(expected,world,List.copyOf(requested),independentlyVerifiedReach,sequence,anchors,projected),acknowledged);
     }
     /** Recheck after a separate physical observation. The sequence check is
      * conservative (even unrelated WAL changes invalidate), not a write lock. */
     public static void verifyAgain(PlacementJournal journal,Proof proof)throws IOException{
         Objects.requireNonNull(proof);must(proof.equals(readPending(journal,proof.receipt(),proof.world(),proof.requested(),proof.reach())),"Cold boundary evidence changed before lease");
+    }
+    public static void verifySettledAgain(PlacementJournal journal,SettledProof proof,AckMode mode)throws IOException{
+        var p=Objects.requireNonNull(proof).inputs();
+        must(proof.equals(readSettled(journal,p.receipt(),p.world(),p.requested(),p.reach(),mode)),"Cold SETTLED boundary evidence changed");
+    }
+    /** Compare immutable input evidence across a legitimate ACK sequence change. */
+    public static boolean sameInputs(Proof a,Proof b){
+        return a.receipt().equals(b.receipt())&&a.world().equals(b.world())&&a.requested().equals(b.requested())
+            &&a.reach()==b.reach()&&a.sourceAnchors().equals(b.sourceAnchors())&&a.projections().equals(b.projections());
     }
 }

@@ -546,16 +546,38 @@ public final class PlacementJournal implements AutoCloseable {
      * No Level callback or native I/O under this lock.
      */
     public Map<ChunkPos,Long> appendSettledGroupApplied(String worldKey, Map<ChunkPos,String> expected)throws IOException {
+        return appendSettledAppliedSet(worldKey,expected,8,Set.of(),-1);
+    }
+    /** Exact V2 held native envelope ACK. Caller independently proves actual
+     * durable SETTLED terrain/hold. Validate the full bounded conservative
+     * source set and its observation sequence inside the same journal lock
+     * as every target digest and ACK; preserve the legacy eight-owner cap.
+     * Durable frames may recover as a complete prefix, never release authority. */
+    public Map<ChunkPos,Long> appendSettledEnvelopeApplied(String worldKey,Map<ChunkPos,String> expected,
+            Set<ChunkPos> requiredSources,long observedSequence)throws IOException{
+        Objects.requireNonNull(expected,"expected");requiredSources=Set.copyOf(requiredSources);
+        if(observedSequence<0||requiredSources.isEmpty()||requiredSources.size()>65536||!requiredSources.containsAll(expected.keySet()))
+            throw new IllegalArgumentException("Incomplete bounded native envelope source evidence");
+        return appendSettledAppliedSet(worldKey,expected,40,requiredSources,observedSequence);
+    }
+    private Map<ChunkPos,Long> appendSettledAppliedSet(String worldKey,Map<ChunkPos,String> expected,
+            int limit,Set<ChunkPos> requiredSources,long observedSequence)throws IOException{
         Objects.requireNonNull(worldKey,"worldKey");Objects.requireNonNull(expected,"expected");
-        if(worldKey.isBlank()||expected.size()<2||expected.size()>8)
+        if(worldKey.isBlank()||expected.size()<2||expected.size()>limit)
             throw new IllegalArgumentException("Invalid bounded settled group");
         var owners=new TreeMap<>(expected);
-        if(owners.size()<2||owners.size()>8||owners.values().stream().anyMatch(d->!isLowerHexSha256(d)))
+        if(owners.size()<2||owners.size()>limit||owners.values().stream().anyMatch(d->!isLowerHexSha256(d)))
             throw new IllegalArgumentException("Invalid settled group digest");
         int identityBytes=worldKeyBytes(worldKey);
         lock.lock();
         try {
             ensureOpen();requirePolicyWorld(worldKey);
+            if(observedSequence>=0){
+                if(nextSequence-1!=observedSequence||!requiredSources.containsAll(owners.keySet()))
+                    throw new IOException("Settled envelope source observation changed before ACK");
+                for(var source:requiredSources)if(readAnchorSequence("completed-anchors",new AnchorId(worldKey,source))==null)
+                    throw new IOException("Incomplete settled envelope required source "+source);
+            }
             var results=new TreeMap<ChunkPos,Long>();
             var frames=new ArrayList<byte[]>();
             var mutations=new ArrayList<JournalShardedIndex.Mutation>();
@@ -619,6 +641,15 @@ public final class PlacementJournal implements AutoCloseable {
         finally { lock.unlock(); }
     }
 
+    /** Exact existing ACK, including stale/conflicting digest, for held
+     * recovery validation. Absence and a different digest are distinct. */
+    public Optional<String> appliedDigestFor(String worldKey,ChunkPos target){
+        lock.lock();
+        try{ensureOpen();var state=readAppliedChunkState(new ChunkId(worldKey,target));
+            return state==null?Optional.empty():Optional.of(state.digest());
+        }catch(IOException failure){throw new IllegalStateException("Could not read applied-chunk index",failure);}
+        finally{lock.unlock();}
+    }
     public boolean isChunkApplied(String worldKey, ChunkPos target, String digest) {
         lock.lock();
         try {

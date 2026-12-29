@@ -51,6 +51,23 @@ public final class ColdBoundaryWalEvidenceTest {
             j.appendAnchorStarted(world,p(100,100));reject(()->ColdBoundaryWalEvidence.verifyAgain(j,wide)); // unrelated sequence change conservative
             yes(ColdBoundaryWalEvidence.readPending(j,receipt,world,requested,16).projections().equals(wide.projections()),"fresh exact proof after unrelated journal change");
             envelope.verify(j,world,requested,16,policy,physical);checks++;
+            var ackPath=path.resolveSibling("held-settled-ack.wal");
+            Files.copy(path,ackPath);
+            try(var recovered=new PlacementJournal(ackPath)){
+                var none=envelope.verifySettled(recovered,world,requested,16,policy,physical,ColdBoundaryWalEvidence.AckMode.NONE);
+                yes(none.acknowledged().isEmpty(),"held SETTLED NONE");
+                var first=none.inputs().projections().keySet().stream().sorted().findFirst().orElseThrow();
+                recovered.appendChunkApplied(world,first,none.inputs().projections().get(first).projectionSha256());
+                reject(()->envelope.verifySettled(recovered,world,requested,16,policy,physical,ColdBoundaryWalEvidence.AckMode.NONE));
+                reject(()->envelope.verifySettled(recovered,world,requested,16,policy,physical,ColdBoundaryWalEvidence.AckMode.ALL));
+                reject(()->ColdBoundaryWalEvidence.readPending(recovered,receipt,world,requested,16));
+                var partial=envelope.verifySettled(recovered,world,requested,16,policy,physical,ColdBoundaryWalEvidence.AckMode.ANY);
+                yes(partial.acknowledged().equals(Set.of(first))&&ColdBoundaryWalEvidence.sameInputs(none.inputs(),partial.inputs()),"exact SETTLED partial ACK");
+                var ackDigests=new TreeMap<ChunkPos,String>();partial.inputs().projections().forEach((q,projection)->ackDigests.put(q,projection.projectionSha256()));
+                recovered.appendSettledEnvelopeApplied(world,ackDigests,partial.inputs().sourceAnchors(),partial.inputs().journalSequence());
+                var full=envelope.verifySettled(recovered,world,requested,16,policy,physical,ColdBoundaryWalEvidence.AckMode.ALL);
+                yes(full.acknowledged().equals(ackDigests.keySet())&&ColdBoundaryWalEvidence.sameInputs(partial.inputs(),full.inputs()),"exact SETTLED ACK ALL");
+            }
             var ext=p(1,0);j.appendPlacement(new PlacementRecord(new PlacementKey(world,1,ext,"fixture","changed",16,80,8,0,2),List.of(new BlockWrite(16,80,8,0,new byte[]{2})),List.of(),List.of()));
             reject(()->ColdBoundaryWalEvidence.readPending(j,receipt,world,requested,16));reject(()->envelope.verify(j,world,requested,16,policy,physical));yes(j.stats().appliedChunkCount()==0,"no WAL ACK by evidence");
         }

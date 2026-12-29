@@ -1038,3 +1038,6 @@ Actual positive native normal24, causal48, actor48, eight landed, all12 native l
 
 ### Stage115 — actual held SETTLED physical persistence
 Exact owner4 effect native serialization + all12 phase atomic sync; cold real restart verified raw/live final and immutable exterior, exact16 block and4 heightmap changes; two real negative controls (physical exterior mutation after SETTLED, changed WAL after dispatch before sync) refused; legacy V3 ACK12 green. ACK0, no hold release. Next exact bounded envelope ACK, partial ACK recovery and publication fencing.
+
+### Stage116 — actual complete envelope ACK and torn-prefix recovery
+Exact bounded V2 full source-set/sequence WAL acknowledgement. Actual12 ACK, same-scope idempotence; cold12→12 and torn valid5 +5 bytes recovery7, byte-identical final WAL and zero effect replay. Independent raw final native all12 and CRC/digests exact. Late boundary source mutation after SETTLED refused ACK0 and final native intact. Legacy actual ACK12 regression and neutral contract pass. Publication still fenced; next atomic verified hold removal and ordinary lifecycle.
