@@ -735,7 +735,7 @@
     {
       "profileId": "rainspoke_mill",
       "sourcePath": "recovery-r16/art/flagship_rainspoke_mill.py",
-      "gitBlobSha1": "f44593a0faf5a4dee50fbee2629da22eed080118",
+      "gitBlobSha1": "57e70eff7fd4b6c841c00c10954b84ee6cfae3fe",
       "featureRootId": "fantasy_rainspoke_mill",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/rainspoke_mill.v1.authoring.json",
@@ -746,11 +746,10 @@
           "connected_components_6=1",
           "water_cells=230; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=356",
-          "route_goals=15/15 walkable and reachable",
-          "dimensions=72x37x61; explicit_cells=48832; occupied_nonair=40168",
-          "two exact repeated row SHA256 2e68dd6961a7502eebc40d843a197a71facf3e8655ccc32e345323eceb7e2a6a",
-          "negative disconnected rejected; water breach control applicable on Saltglass and Rainspoke",
-          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=72x37x61; explicit_cells=48832; occupied_nonair=40252",
+          "two exact repeated row SHA256 f414702d0d07b6b098401e7f0c433c70973255ac3ca59d9312cb7a68e9679955",
+          "Negative disconnected and deliberate race breach rejected. Existing Rainspoke working mill geometry, static wheel, water cells and three original chest identities preserved; added an accessible upper granary drying deck with worktables and shelves."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2736,6 +2735,60 @@
           "two exact repeated row SHA256 7c429da38507bd8ced76414a838b2bfcbddb95917e5b3ecafe0ed66578187c64",
           "negative disconnected rejected",
           "Magical rock-cut academy with five faceted colossal violet crystal spires, exposed mineral seams, carved ivory portals and crystal mosaic window, functionally distinct lapidary and cartography classrooms, actual faculty library and underground crystal vault. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "serpentcoil_canal_citadel",
+      "sourcePath": "recovery-r16/art/flagship_serpentcoil_canal_citadel.py",
+      "gitBlobSha1": "c3238932fe1d3a8fba14606a07710e69333722ea",
+      "featureRootId": "fantasy_serpentcoil_canal_citadel",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/serpentcoil_canal_citadel.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=320; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=262",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=83x67x89; explicit_cells=85260; occupied_nonair=54862",
+          "occupied_bounds=[-41,-9,-40,41,57,48]",
+          "two exact repeated row SHA256 99874b7297eec4e4dface1a5a2f13b91f2d1de67147b34775f179e28c6574ebf",
+          "negative disconnected and water breach rejected",
+          "Circular serpentine fortification, sculptural serpent head and scale crown, carved palace façade, two distinct occupied guard/customs wings, two bridged contained canal reaches with 320 water cells, accessible upper gallery and hidden archive. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "heliodor_lantern_citadel",
+      "sourcePath": "recovery-r16/art/flagship_heliodor_lantern_citadel.py",
+      "gitBlobSha1": "8de3c1714cc17e6c1847cf6fa90905507c8f3099",
+      "featureRootId": "fantasy_heliodor_lantern_citadel",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/heliodor_lantern_citadel.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=248",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=78x86x86; explicit_cells=87341; occupied_nonair=54718",
+          "occupied_bounds=[-38,-9,-38,39,76,47]",
+          "two exact repeated row SHA256 a740dbc89e6451437039e8ab94de4ea4f9e787813015a6cc9cbf4f137d71fc34",
+          "negative disconnected rejected",
+          "Huge hollow amber lantern globe with rooted curved bronze handle, crystalline interior and four differently sized bastion towers, carved arch ribs, occupied glassmaking/guard rooms, actual upper observatory platform and hidden cellar. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
