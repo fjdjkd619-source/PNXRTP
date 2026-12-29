@@ -12,7 +12,7 @@ from validate_source_profiles import git_blob_sha1
 CASES={
     'emberwadi_cliff_city':('emberwadi_cliff_city',[132,67,81],149864,112392,21,149,'7bc154b2b8c7cf88a92cdb78774ed424a5441d18','6ed3089a3d1dcb1c98d92ead6d4e655641e2dc287523cb87e18fbc70cc6b3fb9'),
     'frosthollow_clan_hall':('frosthollow_clan_hall',[67,43,59],37749,29189,14,0,'c845ae0e46c29e4c0133becb0ed227bb4b92c143','9013cc45c0cb596cc1afc960e563c56b34156188faab0477892b38823c67b032'),
-    'coralwake_tidal_archive':('coralwake_archive',[57,36,55],24863,19771,10,321,'4a1ad2a21b3b25ba12b6add076b1f72cb9c5b89a','34f9822a9b8c233e4094d363a24921255aa34aae0867efd34fd7d9e050f305fd'),
+    'coralwake_tidal_archive':('coralwake_archive',[65,36,61],32564,26509,12,319,'2f519533c5dd9a746a95217c69c488424b94e680','39367cb7aa137e89b7a1ae0a52c8277775230a8416826bf0f8b766ed7e57874f'),
     'siltreed_canal_gateworks':('siltreed_gateworks',[75,43,82],58298,52807,18,832,'965e6587bd8a05c4f191eebccfeb6152f74d9bc8','20f7dc217bcd5ed60f8e44a3fbc10f0eeddf55fb75134c528b970ebd59939743'),
 }
 
@@ -42,7 +42,7 @@ def main(output=None):
         except ValueError as exc:assert 'disconnected' in str(exc)
         else:raise AssertionError('disconnected negative accepted')
         if key in ('emberwadi_cliff_city','coralwake_tidal_archive','siltreed_canal_gateworks'):
-            wet=(0,0,-19) if key=='emberwadi_cliff_city' else ((-6,0,-35) if key=='siltreed_canal_gateworks' else (15,0,15))
+            wet=(0,0,-19) if key=='emberwadi_cliff_city' else ((-6,0,-35) if key=='siltreed_canal_gateworks' else (-10,0,-21))
             leak=copy.deepcopy(v);assert leak.names[leak.at(*wet)]=='water'
             leak.set(wet[0],wet[1]-1,wet[2],'air')
             try:check_geometry(leak)
