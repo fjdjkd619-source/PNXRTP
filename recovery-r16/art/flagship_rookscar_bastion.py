@@ -199,6 +199,16 @@ def rookscar_bastion():
     v.box(-22,0,23,3,0,25,CUT);v.box(-22,1,23,3,4,25,AIR)
     v.box(-23,0,9,-19,0,25,IVORY);v.box(-23,1,9,-19,5,25,AIR)
     supported_stair(v,15,-6,15,-20,28,38,3,IVORY)
+    # Accessible barracks mezzanine with weapons-rack displays and a
+    # secluded escape route planning cell away from the original cache.
+    v.box(-30,6,-7,-14,6,7,WOOD)
+    supported_stair(v,-29,7,-29,-3,0,6,3,CUT)
+    for z in (-5,0,4):
+        v.box(-26,7,z,-25,9,z+1,BOOK);v.box(-18,7,z,-16,7,z+1,WOOD)
+        v.set(-17,8,z,COPPER)
+    v.box(-9,-10,-20,-2,-10,-12,CUT);v.box(-9,-9,-20,-2,-4,-12,SLATE)
+    v.box(-8,-9,-19,-3,-5,-13,AIR);v.box(-3,-9,-16,-1,-5,-14,AIR)
+    v.box(-7,-9,-19,-4,-9,-18,WOOD);v.set(-5,-8,-19,GOLD)
     v.goal('ridge approach',0,1,31)
     v.goal('gate provisions',-21,1,6)
     v.goal('quartermaster',-21,1,-5)
@@ -207,6 +217,8 @@ def rookscar_bastion():
     v.goal('upper sentry stair',15,29,-6)
     v.goal('roof signal mast',28,39,-4)
     v.goal('escape stair foot',-8,-9,-10)
+    v.goal('upper barracks records',-21,7,2)
+    v.goal('hidden escape planning cell',-6,-9,-14)
     v.goal('escape hidden cache',6,-9,-17)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest')
     return v
