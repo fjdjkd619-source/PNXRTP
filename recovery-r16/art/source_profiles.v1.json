@@ -206,17 +206,25 @@
     {
       "profileId": "obsidian_crown",
       "sourcePath": "recovery-r16/art/flagship_obsidian_crown.py",
-      "gitBlobSha1": "d609eead6cbd9c57c01a545db89fa85ae2b4d8df",
+      "gitBlobSha1": "d718ea8599aeec18361c2a98f9466ff35dcb0614",
       "featureRootId": "fantasy_dark_citadel",
       "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/obsidian_crown.v1.authoring.json",
       "expectedChestCount": 6,
       "evidence": {
-        "status": "draft_unaccepted",
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=715",
+          "route_goals=28/28 walkable and reachable",
+          "guardian_darkness=4/4 passed",
+          "three-depth shattered-thorn throne portal; central 8-wide walk-through remains open",
+          "paired differentiated obsidian buttresses, recessed colored lancets, stepped gilded keystone"
+        ],
         "claims": [
-          "source tracked",
-          "author-side loot companion present",
-          "not native/client artistic acceptance"
+          "synthetic author geometry only",
+          "no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
     },
