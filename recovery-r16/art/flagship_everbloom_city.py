@@ -414,7 +414,7 @@ def arbor_city():
                 xx=sign*step
                 v.box(xx-1,y-2,hz-3,xx+1,y,hz+3,HEART)
                 v.box(xx-1,y, hz-1,xx+1,y,hz+1,WOOD)
-                if step%5==0:
+                if step>0 and step%5==0:
                     for side in (-1,1):
                         v.column(xx,hz+side*3,y+1,y+3,COLUMN)
                         v.set(xx,y+4,hz+side*3,accent)
