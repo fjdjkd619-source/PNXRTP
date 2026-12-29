@@ -86,6 +86,28 @@ def abyss():
         pillar(v,x,z,-48,-35,COLUMN,OBSIDIAN)
         v.octagon(x,z,-36,-36,3,TEAL);v.octagon(x,z,-35,-35,3,TEAL,2)
         v.set(x,-34,z,LIGHT)
+    # Between the twelve piers, inset dark-glass lancets carry garnet
+    # tracery and suspended teal lights. They sit above the walking deck and
+    # turn the abyss into a deliberate ceremonial interior, not a bare ring.
+    for k in range(12):
+        a=(k+.5)*math.tau/12
+        x=round(31*math.cos(a));z=round(31*math.sin(a))
+        v.box(x-2,-44,z-2,x+2,-44,z+2,IVORY)
+        v.box(x-2,-43,z-2,x+2,-39,z+2,BLACK)
+        v.box(x-1,-42,z-1,x+1,-40,z+1,RUBY)
+        v.set(x,-41,z,AMETHYST if k%2 else TEAL)
+        v.set(x,-38,z,GOLD if k%3==0 else LIGHT)
+        for side in (-1,1):
+            xx=x+side*2
+            v.column(xx,z,-43,-40,OBSIDIAN)
+            v.set(xx,-39,z,CUT)
+    # A segmented aureole frames the suspended heart; offset gold and cyan
+    # facets follow its circular housing rather than adding a flat halo.
+    for k in range(24):
+        a=k*math.tau/24
+        x=round(16*math.cos(a));z=round(16*math.sin(a))
+        v.set(x,-42,z,GOLD if k%6==0 else TEAL if k%2 else AMETHYST)
+        if k%6==0:v.set(x,-41,z,LIGHT)
     # Trial platform, opposite key vault, and a hidden reliquary behind the
     # south broken wall. Each chamber remains reachable through the ring.
     for side in (-1,1):
