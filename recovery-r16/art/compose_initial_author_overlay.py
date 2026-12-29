@@ -239,22 +239,29 @@ def actor_map(profile,module,cells):
         t=by_pos[pos]
         proof.append(dict(pos=list(pos),type="Chest",name=name,table=t["nativeMarker"]["Table"],entries=len(t["entries"]),native_marker_sha256=sha(marker.encode())))
     spawners=dict(getattr(module,"SPAWNERS",{}))
-    if profile["profileId"]=="boreal_crown":
+    pid=profile["profileId"]
+    if pid=="boreal_crown":
         spawners[tuple(module.SPAWNER)]="minecraft:skeleton"
+    if pid in {"prism_colossus","hollow_star_abyss","boreal_crown","dragon_oath","astral_sky_citadel","hourglass_gardens"}:
+        # Exact native-tested templates from the matching flagship composers.
+        trial_entity="minecraft:stray" if pid=="boreal_crown" else "minecraft:breeze"
         special=((tuple(module.TRIAL),"trial_spawner",
-                    "minecraft:trial_spawner{spawn_data:{TypeId:'minecraft:stray',Weight:1},required_player_range:10,normal_config:{spawn_range:4,ticks_between_spawn:60,target_cooldown_length:36000,total_mobs:6f,total_mobs_added_per_player:2f,simultaneous_mobs:2f,simultaneous_mobs_added_per_player:1f}}"),
+                    "minecraft:trial_spawner{spawn_data:{TypeId:"+quote(trial_entity)+",Weight:1},required_player_range:10,normal_config:{spawn_range:4,ticks_between_spawn:60,target_cooldown_length:36000,total_mobs:6f,total_mobs_added_per_player:2f,simultaneous_mobs:2f,simultaneous_mobs_added_per_player:1f}}"),
                  (tuple(module.VAULT),"vault",
                     "minecraft:vault[facing=north]{config:{loot_table:'loot_tables/chests/trial_chambers/reward.json',activation_range:4f,deactivation_range:4.5f,key_item:{Name:'minecraft:trial_key',Count:1b,Damage:0s}}}"))
         for pos,kind,literal in special:
             require(cells.get(pos)==kind and pos not in actors,"special trial actor geometry mismatch")
             actors[pos]=literal
-            proof.append(dict(pos=list(pos),type="TrialSpawner" if kind=="trial_spawner" else "Vault",entity="minecraft:stray" if kind=="trial_spawner" else None,key="minecraft:trial_key" if kind=="vault" else None))
+            proof.append(dict(pos=list(pos),type="TrialSpawner" if kind=="trial_spawner" else "Vault",entity=trial_entity if kind=="trial_spawner" else None,key="minecraft:trial_key" if kind=="vault" else None))
     for pos,mob in spawners.items():
         pos=tuple(pos);require(cells.get(pos)=="mob_spawner" and pos not in actors,"spawner geometry mismatch")
         require(re.fullmatch(r"minecraft:[a-z0-9_]+",mob) is not None,"bad spawner entity")
         actors[pos]="minecraft:mob_spawner{EntityIdentifier:"+quote(mob)+",SpawnCount:1s,MinSpawnDelay:300s,MaxSpawnDelay:600s,MaxNearbyEntities:3s,RequiredPlayerRange:12s,SpawnRange:3s,Delay:100s}"
         proof.append(dict(pos=list(pos),type="MobSpawner",entity=mob))
-    require({p for p,m in cells.items() if m in ("chest","mob_spawner","trial_spawner","vault")}==set(actors),"unregistered actor voxel")
+    expected={p:m for p,m in cells.items() if m in ("chest","mob_spawner","trial_spawner","vault")}
+    missing={p:expected[p] for p in set(expected)-set(actors)}
+    extra={p:actors[p].split("{",1)[0] for p in set(actors)-set(expected)}
+    require(not missing and not extra,f"{pid}: unregistered actor voxel; missing={missing}, extra={extra}")
     return actors,proof
 
 def serialize(v,actors,guard):
@@ -360,7 +367,8 @@ def compose(base,output,proof,archive=None):
         if pid=="leviathan_cage":
             low=WORLD_MIN-read_bounds[1];high=min(62-read_bounds[4],WORLD_MAX-read_bounds[4])
         require(low<=high,"no valid origin height")
-        actors,actor_proof=actor_map(p,module,cells)
+        try:actors,actor_proof=actor_map(p,module,cells)
+        except (ValueError,AttributeError,KeyError) as exc:raise ValueError(f"{pid}: actor map failed: {exc}") from exc
         total_chest+=sum(a["type"]=="Chest" for a in actor_proof)
         total_entries+=sum(a.get("entries",0) for a in actor_proof)
         total_spawners+=sum(a["type"]=="MobSpawner" for a in actor_proof)
@@ -386,7 +394,7 @@ def compose(base,output,proof,archive=None):
             clearance=clearance,actors=actor_proof)
         print("OVERLAY_PROFILE",alias,mode,biome or "unreferenced",bounds,len(cells),len(actor_proof),flush=True)
         del v,cells,script,actors,guard
-    require(total_chest==CHEST_COUNT and total_entries==ENTRY_COUNT,"total chest/entry count drift")
+    require((total_chest,total_entries,total_spawners,total_trials,total_vaults)==(CHEST_COUNT,ENTRY_COUNT,42,6,6),"total actor/entry count drift")
     final=files(output)
     require(set(original)<=set(final),"base path missing")
     require(set(final)-set(original)==added,"unexpected additional paths")
