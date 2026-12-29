@@ -1,0 +1,527 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_blackglass_dragon_gate",
+    "name": "Blackglass Dragon Gate",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "blackglass_dragon_gate:payroll",
+      "version": 1,
+      "chest": {
+        "name": "The basalt watch payroll",
+        "pos": [
+          -26,
+          1,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackglass_dragon_gate-payroll-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 4,
+          "chance": 8000,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "blackglass_dragon_gate-payroll-bread",
+          "item": "minecraft:bread",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "blackglass_dragon_gate-payroll-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Basalt Watch Seal",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackglass_dragon_gate:payroll:v1",
+        "Entries": [
+          {
+            "Id": "blackglass_dragon_gate-payroll-iron_ingot",
+            "Slot": 4,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackglass_dragon_gate-payroll-bread",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackglass_dragon_gate-payroll-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Basalt Watch Seal"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackglass_dragon_gate:armory",
+      "version": 1,
+      "chest": {
+        "name": "The dragon gate armory",
+        "pos": [
+          26,
+          1,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackglass_dragon_gate-armory-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "blackglass_dragon_gate-armory-coal",
+          "item": "minecraft:coal",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "blackglass_dragon_gate-armory-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackglass_dragon_gate:armory:v1",
+        "Entries": [
+          {
+            "Id": "blackglass_dragon_gate-armory-iron_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackglass_dragon_gate-armory-coal",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:coal",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackglass_dragon_gate-armory-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackglass_dragon_gate:watch",
+      "version": 1,
+      "chest": {
+        "name": "The west tower signal register",
+        "pos": [
+          -26,
+          16,
+          5
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackglass_dragon_gate-watch-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "blackglass_dragon_gate-watch-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "blackglass_dragon_gate-watch-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "West Watch Signal",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackglass_dragon_gate:watch:v1",
+        "Entries": [
+          {
+            "Id": "blackglass_dragon_gate-watch-paper",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 3,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackglass_dragon_gate-watch-gold_ingot",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackglass_dragon_gate-watch-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "West Watch Signal"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackglass_dragon_gate:crown",
+      "version": 1,
+      "chest": {
+        "name": "The dragon crown reliquary",
+        "pos": [
+          0,
+          22,
+          -4
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackglass_dragon_gate-crown-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "blackglass_dragon_gate-crown-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "blackglass_dragon_gate-crown-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Dragon Crown Oath",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackglass_dragon_gate:crown:v1",
+        "Entries": [
+          {
+            "Id": "blackglass_dragon_gate-crown-gold_ingot",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackglass_dragon_gate-crown-amethyst_shard",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 2,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackglass_dragon_gate-crown-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Dragon Crown Oath"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackglass_dragon_gate:oath",
+      "version": 1,
+      "chest": {
+        "name": "The buried oath of the gate",
+        "pos": [
+          5,
+          -7,
+          -16
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackglass_dragon_gate-oath-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 4,
+          "chance": 6500,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "blackglass_dragon_gate-oath-book",
+          "item": "minecraft:book",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "blackglass_dragon_gate-oath-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Buried Dragon Oath",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackglass_dragon_gate:oath:v1",
+        "Entries": [
+          {
+            "Id": "blackglass_dragon_gate-oath-echo_shard",
+            "Slot": 4,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackglass_dragon_gate-oath-book",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackglass_dragon_gate-oath-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Buried Dragon Oath"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
