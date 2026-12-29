@@ -10,8 +10,9 @@
       "sourcePath": "recovery-r16/art/flagship_prism_colossus.py",
       "gitBlobSha1": "bab0d7595158f77da205772cd002888e0c7ca4b6",
       "featureRootId": "fantasy_prism_engine",
+      "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/prism_colossus.v1.authoring.json",
-      "lootTableCount": 7,
+      "expectedChestCount": 7,
       "evidence": {
         "status": "draft_unaccepted",
         "claims": [
@@ -26,8 +27,9 @@
       "sourcePath": "recovery-r16/art/flagship_hollow_star_abyss.py",
       "gitBlobSha1": "80ff86168230443f83286ac162b1b90849358537",
       "featureRootId": "fantasy_echo_labyrinth",
+      "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/hollow_star_abyss.v1.authoring.json",
-      "lootTableCount": 7,
+      "expectedChestCount": 7,
       "evidence": {
         "status": "draft_unaccepted",
         "claims": [
@@ -42,8 +44,9 @@
       "sourcePath": "recovery-r16/art/flagship_boreal_crown.py",
       "gitBlobSha1": "8fda9d141bb76ac56a2fc3e33c2e9a5d6ec18205",
       "featureRootId": "fantasy_snow_labyrinth",
+      "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/boreal_crown.v1.authoring.json",
-      "lootTableCount": 6,
+      "expectedChestCount": 6,
       "evidence": {
         "status": "draft_unaccepted",
         "claims": [
@@ -58,8 +61,9 @@
       "sourcePath": "recovery-r16/art/flagship_eclipse_necropolis.py",
       "gitBlobSha1": "675fbc21533e9b53ce535b63a6014b8c552a5627",
       "featureRootId": "fantasy_sky_burial",
+      "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/eclipse_necropolis.v1.authoring.json",
-      "lootTableCount": 6,
+      "expectedChestCount": 6,
       "evidence": {
         "status": "synthetic_author_geometry_passed",
         "checks": [
@@ -78,8 +82,9 @@
       "sourcePath": "recovery-r16/art/flagship_worldheart_forge.py",
       "gitBlobSha1": "47b3b9354965f6ca4442cbc5c9e2d44b78860bc0",
       "featureRootId": "fantasy_basalt_furnace",
+      "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/worldheart_forge.v1.authoring.json",
-      "lootTableCount": 6,
+      "expectedChestCount": 6,
       "evidence": {
         "status": "draft_unaccepted",
         "claims": [
@@ -94,8 +99,9 @@
       "sourcePath": "recovery-r16/art/flagship_everbloom_city.py",
       "gitBlobSha1": "1b2dc3a4c2571ed2eb0caef2a4ba4e4ffae553ed",
       "featureRootId": "fantasy_canopy_walk",
+      "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/everbloom_city.v1.authoring.json",
-      "lootTableCount": 6,
+      "expectedChestCount": 6,
       "evidence": {
         "status": "synthetic_author_geometry_passed",
         "checks": [
@@ -114,8 +120,9 @@
       "sourcePath": "recovery-r16/art/flagship_dragon_oath.py",
       "gitBlobSha1": "ff44c52ed520caaeafff4b4f244faf7614774b3f",
       "featureRootId": "fantasy_dragon_roost",
+      "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/dragon_oath.v1.authoring.json",
-      "lootTableCount": 7,
+      "expectedChestCount": 7,
       "evidence": {
         "status": "synthetic_author_geometry_passed",
         "checks": [
@@ -134,8 +141,9 @@
       "sourcePath": "recovery-r16/art/flagship_astral_sky_citadel.py",
       "gitBlobSha1": "802c7fa1aedca01932d96f3978b2bab7b70dc1b0",
       "featureRootId": "fantasy_astral_gate",
+      "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/astral_sky_citadel.v1.authoring.json",
-      "lootTableCount": 7,
+      "expectedChestCount": 7,
       "evidence": {
         "status": "draft_unaccepted",
         "claims": [
@@ -150,8 +158,9 @@
       "sourcePath": "recovery-r16/art/flagship_hourglass_gardens.py",
       "gitBlobSha1": "bb47a4efe4c8a449edbb78c763c7c96d62f27d5f",
       "featureRootId": "fantasy_glasshouse",
+      "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/hourglass_gardens.v1.authoring.json",
-      "lootTableCount": 7,
+      "expectedChestCount": 7,
       "evidence": {
         "status": "draft_unaccepted",
         "claims": [
@@ -166,8 +175,9 @@
       "sourcePath": "recovery-r16/art/flagship_leviathan_cage.py",
       "gitBlobSha1": "aa4813a1bc61a98b750866ea0683907ef746d65d",
       "featureRootId": "fantasy_leviathan_cage",
+      "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/leviathan_cage.v1.authoring.json",
-      "lootTableCount": 6,
+      "expectedChestCount": 6,
       "evidence": {
         "status": "synthetic_author_geometry_passed",
         "checks": [
@@ -186,8 +196,9 @@
       "sourcePath": "recovery-r16/art/flagship_obsidian_crown.py",
       "gitBlobSha1": "d609eead6cbd9c57c01a545db89fa85ae2b4d8df",
       "featureRootId": "fantasy_dark_citadel",
+      "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/obsidian_crown.v1.authoring.json",
-      "lootTableCount": 6,
+      "expectedChestCount": 6,
       "evidence": {
         "status": "draft_unaccepted",
         "claims": [
@@ -202,8 +213,9 @@
       "sourcePath": "recovery-r16/art/flagship_stormglass_observatory.py",
       "gitBlobSha1": "9285293457e3326c75ea945326a146f340abfde6",
       "featureRootId": "fantasy_ashen_sky_observatory",
+      "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/stormglass_observatory.v1.authoring.json",
-      "lootTableCount": 6,
+      "expectedChestCount": 6,
       "evidence": {
         "status": "draft_unaccepted",
         "claims": [
@@ -217,9 +229,10 @@
       "profileId": "worldheart_suspended",
       "sourcePath": "recovery-r16/art/flagship_worldheart_suspended.py",
       "gitBlobSha1": "ba726f3f6a90b8efa3a60da80158e123cc920e57",
-      "featureRootId": "fantasy_basalt_furnace",
+      "featureRootId": "fantasy_worldheart_suspended_forge",
+      "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/worldheart_suspended.v1.authoring.json",
-      "lootTableCount": 6,
+      "expectedChestCount": 6,
       "evidence": {
         "status": "draft_unaccepted",
         "claims": [
@@ -234,8 +247,9 @@
       "sourcePath": "recovery-r16/art/flagship_dawnwater_capital.py",
       "gitBlobSha1": "b10c1778ae9850a588c3b65d01895ffe87cd098d",
       "featureRootId": "fantasy_ancient_city",
+      "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/dawnwater_capital.v1.authoring.json",
-      "lootTableCount": 6,
+      "expectedChestCount": 6,
       "evidence": {
         "status": "draft_unaccepted",
         "claims": [
