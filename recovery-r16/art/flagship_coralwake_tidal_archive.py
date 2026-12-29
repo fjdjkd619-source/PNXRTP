@@ -13,8 +13,15 @@ SPAWNERS={}
 
 def coralwake_archive():
     v=Voxels(radius=42,low=-12,high=40)
-    v.octagon(0,0,-3,0,26,PRISM)
-    v.octagon(0,0,0,0,24,CUT)
+    # Lined moat and independent reef foundations, rather than a universal flat podium.
+    for cx,cz,r in ((0,0,22),(-17,3,13),(17,1,13),(0,-18,9),(0,18,9),(-21,-12,6),(22,-12,6),(-22,16,6),(22,16,6)):
+        for y in range(-4,1):
+            v.octagon(cx,cz,y,y,r+(2 if y<-2 else 0),PRISM if y<0 else CUT)
+    # Original ring is retained with actual bottom/side lining; sculpted
+    # coral outcrops support separate viewing galleries and terrace paths.
+    for cx,cz,r in ((-25,-8,7),(25,-4,7),(-19,22,6),(21,20,7),(-9,-25,6),(11,-24,7)):
+        for y in range(-4,1):
+            v.disk(cx,cz,y,y,max(2,r-(y+4)//2),PRISM if y<-1 else PEARL)
     # Continuous contained outer tidal moat. Rooms remain dry with actual
     # carved interiors; no claim that an uncontrolled ocean is sealed.
     v.octagon(0,0,-1,-1,22,PRISM)
@@ -161,8 +168,67 @@ def coralwake_archive():
         v.box(23,2,z-2,25,2,z+2,ROSE)
         v.box(23,7,z-2,25,7,z+2,PEARL)
         v.set(24,8,z,AMETHYST)
+    # New upper sea-facing pearl observatory, distinct from round side
+    # gallery. Staggered shell ribs climb into an open lantern crown.
+    v.box(10,9,-9,24,9,-1,CUT)
+    for x in (11,23):
+        for z in (-8,-2):pillar(v,x,z,10,19,COLUMN,PEARL)
+    for z in (-8,-2):arch(v,17,10,z,5,8,2,PEARL,ROSE)
+    for x in range(10,25):
+        y=20+round(6*(1-((x-17)/7)**2))
+        v.box(x,y-1,-9,x,y,-1,CORAL if x%3 else PEARL)
+        if x%3==0:v.box(x,y,-10,x,y+1,-9,PEARL)
+    for x in (12,22):
+        for z in (-7,-3):
+            v.box(x,11,z-1,x,15,z+1,GLASS)
+            v.box(x-1,15,z-2,x+1,16,z+2,PEARL)
+    v.box(14,10,-7,16,10,-5,WOOD);v.set(15,11,-6,LIGHT)
+    # Reachable supported external stair from east tide gallery through
+    # a clear landing, without crossing the existing lower guest path.
+    for z in range(8,-2,-1):
+        y=8-z
+        v.box(24,y-1,z,26,y,z,CUT)
+        v.box(24,y+1,z,26,y+3,z,AIR)
+        v.set(27,y,z,PEARL);v.set(27,y+1,z,ROSE)
+    v.box(23,9,-3,26,9,-1,CUT);v.box(23,10,-3,26,12,-1,AIR)
+    v.box(22,0,7,26,0,9,CUT);v.box(22,1,7,26,3,9,AIR)
+    # Recessed west reading bay with elaborate open trellis shell instead
+    # of a massive plain rectangular window wall.
+    v.box(-30,-3,-5,-22,0,10,PRISM)
+    for x in (-29,-23):
+        for z in (-4,3,9):pillar(v,x,z,1,9,COLUMN,ROSE)
+    for z in (-4,9):arch(v,-26,1,z,3,7,1,PEARL,ROSE)
+    for z in range(-5,11):
+        y=10+round(4*(1-((z-2.5)/8)**2))
+        v.box(-30,y-1,z,-22,y,z,CORAL)
+        if z%3==0:v.box(-31,y,-5,-30,y,10,PEARL)
+    for z in (-2,3,7):
+        v.box(-29,1,z,-27,1,z+1,WOOD);v.set(-28,2,z,LIGHT)
+        v.box(-30,3,z-1,-29,6,z+1,GLASS)
+    v.box(-26,0,1,-19,0,3,CUT);v.box(-26,1,1,-19,4,3,AIR)
+    # Oyster-shaped abutments and layered sculptural coral relief on the
+    # formerly flat rear shell. Fanned ribs rise from rock rather than paint.
+    for side in (-1,1):
+        for i in range(5):
+            x=side*(11-i);y=10+i;z=13+i//2
+            v.box(x-1,y-2,z-1,x+1,y+1,z+1,PEARL)
+            v.box(x-1,y+2,z,x+1,y+2,z+2,ROSE)
+        for cx,cz,r in ((side*19,16,4),(side*26,-7,3),(side*15,-22,4)):
+            for y in range(-3,1):
+                v.disk(cx,cz,y,y,max(2,r-(y+3)//2),PRISM if y<0 else PEARL)
+            v.column(cx,cz,1,6,ROSE)
+            for dx,dz in ((2,0),(-2,0),(0,2)):
+                v.box(cx+dx-1,4,cz+dz-1,cx+dx+1,5,cz+dz+1,ROSE)
+                v.box(cx+dx-1,6,cz+dz-1,cx+dx+1,6,cz+dz+1,AMETHYST)
     for label,x,y,z in [('Pearl approach',0,1,-24),('Main shell hall',0,1,-5),('West chart archive',-15,1,7),('East tide gallery',17,1,0),('Rear exit',0,1,18),('Buried descent',0,1,23),('Buried archive',0,-5,10)]:
         v.goal(label,x,y,z)
+    for z in range(8,-2,-1):
+        y=8-z
+        v.box(24,y-1,z,26,y,z,CUT)
+        v.box(24,y+1,z,26,y+3,z,AIR)
+    v.box(20,9,-4,26,9,-1,CUT);v.box(20,10,-4,26,12,-1,AIR)
+    v.goal('West reading loggia',-26,1,2)
+    v.goal('Pearl upper observatory',21,10,-4)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
