@@ -1,0 +1,140 @@
+"""Mistfen stilt hamlet: compact marsh community with boardwalks and flooded gardens."""
+from architecture import *
+ROOT="fantasy_mistfen_stilt_hamlet"
+CHESTS={
+    (-18,5,7):("Mistfen Reedweaver's Basket",[(4,"string",3),(13,"wheat",2),(22,"emerald",1)]),
+    (17,5,-4):("Mistfen Fisher's Stores",[(4,"cod",2),(13,"fishing_rod",1),(22,"gold_ingot",1)]),
+    (0,-5,9):("Mistfen Buried Rain Offering",[(4,"enchanted_book",1),(13,"echo_shard",2),(22,"emerald",1)]),
+}
+SPAWNERS={}
+
+def cabin(v,cx,cz,floor,rx,rz,style):
+    v.box(cx-rx,floor,cz-rz,cx+rx,floor,cz+rz,WOOD)
+    for x in (cx-rx+1,cx+rx-1):
+        for z in (cz-rz+1,cz+rz-1):v.box(x-1,0,z-1,x+1,floor-1,z+1,LOG)
+    v.box(cx-rx,floor+1,cz-rz,cx+rx,floor+5,cz+rz,WOOD)
+    v.box(cx-rx+1,floor+1,cz-rz+1,cx+rx-1,floor+4,cz+rz-1,AIR)
+    v.box(cx-1,floor+1,cz+rz-1,cx+1,floor+3,cz+rz+1,AIR)
+    for z in (cz-rz,cz+rz):
+        for x in (cx-rx,cx+rx):pillar(v,x,z,floor+1,floor+6,LOG,CUT)
+    for x in (-2,2):
+        v.box(cx+x,floor+3,cz-rz,cx+x,floor+4,cz-rz,ICE)
+        v.box(cx+x-1,floor+2,cz-rz-1,cx+x+1,floor+2,cz-rz+1,CUT)
+    if style==0:
+        for x in range(cx-rx-1,cx+rx+2):
+            y=floor+6+max(0,rx+1-abs(x-cx))
+            v.box(x,y-2,cz-rz-1,x,y,cz+rz+1,TEAL)
+        v.box(cx-1,floor+7+rx,cz-rz-1,cx+1,floor+7+rx,cz+rz+1,GOLD)
+    elif style==1:
+        v.box(cx-rx-1,floor+6,cz-rz-1,cx+rx+1,floor+6,cz+rz+1,CUT)
+        for y in range(floor+7,floor+12):
+            r=max(1,rx+1-(y-floor-7))
+            v.octagon(cx,cz,y,y,r,PRISM,max(1,r-2))
+        v.disk(cx,cz,floor+12,floor+12,2,CUT);v.column(cx,cz,floor+6,floor+13,LOG)
+        finial(v,cx,cz,floor+13,TEAL)
+    else:
+        for z in range(cz-rz-1,cz+rz+2):
+            y=floor+6+round(4*(1-((z-cz)/(rz+1))**2))
+            v.box(cx-rx-1,y-2,z,cx+rx+1,y,z,COPPER if z%3 else CUT)
+        v.box(cx-rx-1,floor+10,cz-1,cx+rx+1,floor+10,cz+1,GOLD)
+    v.box(cx-rx+2,floor+1,cz-rz+2,cx-rx+2,floor+2,cz+rz-2,BOOK)
+    v.box(cx+rx-3,floor+1,cz-rz+2,cx+rx-2,floor+1,cz-rz+3,WOOD)
+
+def mistfen_hamlet():
+    v=Voxels(radius=42,low=-12,high=40)
+    v.octagon(0,0,-3,0,29,STONE)
+    # Contained marsh depression with actual water surface and stone banks.
+    v.octagon(0,0,-1,-1,25,PRISM)
+    v.octagon(0,0,0,0,24,WATER)
+    v.octagon(0,0,0,0,26,STONE,24)
+    # boardwalk spanning water, each beam stands on its own supported posts.
+    v.box(-2,4,-33,2,4,27,WOOD)
+    v.box(-25,4,-2,25,4,2,WOOD)
+    for z in range(-27,28,5):
+        for x in (-2,2):
+            v.box(x-1,0,z-1,x+1,3,z+1,LOG)
+            v.set(x,5,z,LIGHT)
+    for x in range(-25,26,5):
+        for z in (-2,2):
+            v.box(x-1,0,z-1,x+1,3,z+1,LOG)
+            v.set(x,5,z,LIGHT)
+    for z in range(-34,-27):
+        y=round((z+34)*4/6)
+        v.box(-2,-2,z,2,y,z,STONE);v.box(-2,y+1,z,2,y+3,z,AIR)
+    # Six separate village dwellings at various angles of the marsh,
+    # including fish market, weaver and circular herbalist.
+    for cx,cz,rx,rz,style in ((-18,7,5,4,0),(18,-4,5,4,2),(-17,-12,4,4,1),(17,13,4,4,0),(-5,17,4,4,2),(6,-15,4,4,1)):
+        cabin(v,cx,cz,4,rx,rz,style)
+        # a porch and actual route to the closest boardwalk axis
+        v.box(cx-1,4,cz+rz,cx+1,4,cz+rz+2,WOOD)
+        a,b=sorted((0,cx));zz=cz+rz+2
+        v.box(a,4,zz-1,b,4,zz+1,WOOD)
+        for x in range(a,b+1,4):
+            v.box(x,0,zz,x,3,zz,LOG)
+        v.box(cx-1,5,cz+rz-1,cx+1,7,cz+rz+2,AIR)
+    # Central covered market gazebo and communal dining area.
+    v.disk(0,0,4,4,7,CUT)
+    for x,z in ((-5,-5),(-5,5),(5,-5),(5,5)):
+        pillar(v,x,z,5,13,LOG,IVORY)
+    for y,r in ((14,7),(15,6),(16,5),(17,4),(18,3),(19,2)):
+        v.disk(0,0,y,y,r,TEAL,max(1,r-2))
+    v.column(0,0,4,20,LOG);finial(v,0,0,20,GOLD)
+    for x in (-3,3):
+        for z in (-3,3):
+            v.box(x-1,5,z-1,x+1,5,z+1,WOOD)
+            v.set(x,6,z,SAND)
+    # Water gardens and small reed beds. Planter tubs stand above water,
+    # decorative leaves remain actual connected geometry.
+    for cx,cz in ((-25,-5),(23,5),(-8,-22),(10,22),(-24,17),(24,-17)):
+        v.box(cx-1,0,cz-1,cx+1,1,cz+1,STONE)
+        v.box(cx-2,2,cz-2,cx+2,2,cz+2,CUT)
+        v.box(cx-1,3,cz-1,cx+1,3,cz+1,GARDEN)
+        v.set(cx,4,cz,LEAF2);v.set(cx+1,4,cz,FLOWER)
+    # Secret shrine beneath north village bank, reached from a dry island
+    # at the end of the boardwalk, not via a fictitious swim shortcut.
+    v.box(-7,-8,3,7,-4,17,SLATE)
+    v.box(-5,-5,5,5,-2,15,AIR)
+    v.box(-5,-6,5,5,-6,15,CUT)
+    # water-safe contained masonry approach under the boardwalk
+    v.box(-3,-8,14,3,3,25,STONE)
+    for z in range(25,14,-1):
+        y=z-21
+        v.box(-1,-8,z,1,y,z,STONE);v.box(-1,y+1,z,1,y+3,z,AIR)
+    v.box(-1,-6,13,1,-6,15,CUT);v.box(-1,-5,13,1,-3,15,AIR)
+    mosaic(v,0,9,-6,4,CUT,PRISM)
+    for x in (-4,4):
+        for z in (6,13):pillar(v,x,z,-5,-2,COLUMN,TEAL)
+        v.box(x,-5,8,x,-3,10,BOOK)
+    # Direct weaver-side boardwalk is a functional side porch, preserving
+    # the main cabin door and crossing around the southern cottage.
+    v.box(-15,4,6,0,4,8,WOOD)
+    v.box(-15,5,6,-11,7,8,AIR)
+    for x in (-12,-8,-4):v.box(x,0,7,x,3,7,LOG)
+    # Functional fish drying deck beside the eastern cabin: open racks
+    # and covered shed, visibly different from the enclosed homes.
+    v.box(21,4,0,27,4,7,WOOD)
+    for x in (22,26):
+        for z in (1,6):pillar(v,x,z,5,10,LOG,CUT)
+    for z in range(0,8):
+        y=11+round(2*(1-((z-3)/4)**2))
+        v.box(21,y-1,z,27,y,z,COPPER if z%3 else CUT)
+    for z in (2,5):
+        v.box(23,5,z,25,5,z,WOOD);v.set(24,6,z,SAND)
+    # Natural willow silhouette marking the village edge, shaped branch
+    # arches and uneven crowns rather than generic spherical tree props.
+    for cx,cz in ((-24,-8),(23,-11)):
+        v.column(cx,cz,0,12,LOG)
+        for side in (-1,1):
+            for i in range(5):
+                x=cx+side*i;y=9+min(i,3)
+                v.box(x,y-1,cz,x,y,cz,LOG)
+            v.disk(cx+side*4,cz,11,12,3,LEAF)
+            for x in (cx+side*3,cx+side*5):
+                v.column(x,cz,8,11,LEAF2)
+        v.disk(cx,cz,13,14,4,LEAF)
+        v.disk(cx,cz,15,15,2,LEAF2)
+    for label,x,y,z in [('Marsh road',0,1,-34),('Main boardwalk',0,5,-8),('Market',2,5,0),('Weaver cottage',-18,5,9),('Fisher cottage',18,5,-2),('Herbalist cottage',-17,5,-10),('South dwelling',17,5,15),('North dwelling',6,5,-13),('Offering descent',0,5,25),('Buried rain shrine',0,-5,10)]:
+        v.goal(label,x,y,z)
+    for (x,y,z),(name,loot) in CHESTS.items():
+        v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
+    return v
