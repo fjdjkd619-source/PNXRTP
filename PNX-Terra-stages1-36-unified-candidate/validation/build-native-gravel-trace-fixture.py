@@ -27,10 +27,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("core", "source", "jdk", "output"):
         p.add_argument("--"+key, required=True,type=Path)
+    p.add_argument("--stage70",action="store_true",help="exact newer clean Stage70 Core, same two pinned source bytes")
     a=p.parse_args(); core,source,jdk,out=[getattr(a,k).resolve() for k in ("core","source","jdk","output")]
     require(not out.exists(), "existing output refused")
-    require(sha(core)==CORE_SHA, "unexpected clean binary")
-    require(subprocess.check_output(["git","-C",str(source),"rev-parse","HEAD"],text=True).strip()==CORE_PIN,"unexpected Core pin")
+    if a.stage70:
+        require(sha(core)=="84867ac7440a250ae897dc9115df08aae9d377b6910eecced937587dee46ed6a", "unexpected Stage70 clean binary")
+        require(subprocess.run(["git","-C",str(source),"merge-base","--is-ancestor","3bebe8d22ea9b460ca3026eef55c77cde86f46e8","HEAD"],check=False).returncode==0,"unexpected Stage70 source ancestry")
+    else:
+        require(sha(core)==CORE_SHA, "unexpected clean binary")
+        require(subprocess.check_output(["git","-C",str(source),"rev-parse","HEAD"],text=True).strip()==CORE_PIN,"unexpected Core pin")
     with tempfile.TemporaryDirectory() as t:
         work=Path(t); classes=work/"classes"; classes.mkdir(); src=[]
         for name,digest in SOURCES.items():

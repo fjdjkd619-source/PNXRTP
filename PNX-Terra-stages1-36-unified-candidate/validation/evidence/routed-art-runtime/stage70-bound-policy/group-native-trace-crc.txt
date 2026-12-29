@@ -1,0 +1,9 @@
+valid_prefix_bytes=137699893
+raw_bytes=137699893
+torn_tail_bytes=0
+frames=328145
+placements=325410
+completed=1365
+started=1365
+acks=5
+valid_prefix_sha256=0b784d10c59f697a60fb7620474aeebf57a5a2d26fd160ee3cabcb239aa6cd26

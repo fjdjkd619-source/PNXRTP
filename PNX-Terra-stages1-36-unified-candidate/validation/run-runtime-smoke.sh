@@ -87,7 +87,8 @@ if [[ "$BOUND_IMMUTABLE" == true ]]; then
      && ( ( "$BOUND_NATIVE_OPTIMIZED" == false && "$GROUPED_ANCHOR" == false && "$GROUPED_NATIVE" == false ) \
           || ( "$BOUND_NATIVE_OPTIMIZED" == true && "$GROUPED_NATIVE" == true && "$NATIVE_DERIVED_ONLY" == false ) ) \
      && "$DERIVED_BATCH_FIXTURE" == false && "$WET_TERRAIN" == false && "$VALIDATE_CONFIG_ONLY" == false \
-     && "$POST_RECEIPT_SETTLE" == 0 && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* ]] || {
+     && ( "$POST_RECEIPT_SETTLE" == 0 || "$BOUND_NATIVE_OPTIMIZED" == true ) \
+     && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* ]] || {
     echo "Receipt-bound diagnostic requires a fresh routed-art full-reach runtime with explicit test-only admission and no other variants" >&2; exit 2
   }
   case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
