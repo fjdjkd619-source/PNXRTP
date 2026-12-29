@@ -1,0 +1,9 @@
+WAL_BOUND_ADAPTER_OVERLAY c502acb08e445d1fe202c71c60e214d1e84d4951afda3f659fe79bba21fda2f6 19
+frozen-group-seed child_exit=137 seconds=16.85
+cold-private-settle-frozen child_exit=137 seconds=30.70
+cold-private-settled-frozen child_exit=137 seconds=18.62
+cold-private-settle-frozen child_exit=137 seconds=21.38
+cold-wal-held-settled-frozen child_exit=137 seconds=13.81
+cold-private-settle-frozen child_exit=137 seconds=18.14
+cold-wal-held-settled-acked-frozen child_exit=137 seconds=14.42
+WAL_BOUND_NATIVE_SOURCE_UNCHANGED

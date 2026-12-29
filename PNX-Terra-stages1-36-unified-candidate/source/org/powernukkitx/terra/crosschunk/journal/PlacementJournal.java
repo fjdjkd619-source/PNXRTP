@@ -419,7 +419,7 @@ public final class PlacementJournal implements AutoCloseable {
                     placementStore.preflightBatch(ordered);
                     // appendFrameGroup owns the lease from this point.
                     var transferred=admission;admission=null;
-                    appendFrameGroupForTest(frames,frameBytes,transferred);
+                    appendBoundedFrameGroup(frames,frameBytes,transferred);
                 } finally { if(admission!=null)admission.close(); }
                 try {
                     for(var item:prepared) {
@@ -437,8 +437,8 @@ public final class PlacementJournal implements AutoCloseable {
         } finally {lock.unlock();}
     }
 
-    /** Test-only bounded group write with the same rollback and retained-reservation semantics. */
-    private void appendFrameGroupForTest(List<byte[]> frames,long frameBytes,JournalDiskBudget.Lease admission)throws IOException {
+    /** Bounded group frame write with the same rollback and retained-reservation semantics. */
+    private void appendBoundedFrameGroup(List<byte[]> frames,long frameBytes,JournalDiskBudget.Lease admission)throws IOException {
         boolean retain=false;
         long start=-1;
         try {
@@ -534,6 +534,81 @@ public final class PlacementJournal implements AutoCloseable {
             nextSequence++;
             return sequence;
         } finally { lock.unlock(); }
+    }
+
+    /** Bounded WAL half of a native SETTLED-but-still-held generation group.
+     * Caller MUST first independently validate the exact durable native receipt,
+     * final terrain and hold. This method never authorizes native publication.
+     * All owners and contributing anchors are checked under one journal lock
+     * before any new ACK frame. An interrupted group can leave a valid prefix
+     * of complete frames; repeating the exact already-settled group is safe.
+     * A stale ACK for a different projection is not a recovery authorization.
+     * No Level callback or native I/O under this lock.
+     */
+    public Map<ChunkPos,Long> appendSettledGroupApplied(String worldKey, Map<ChunkPos,String> expected)throws IOException {
+        Objects.requireNonNull(worldKey,"worldKey");Objects.requireNonNull(expected,"expected");
+        if(worldKey.isBlank()||expected.size()<2||expected.size()>8)
+            throw new IllegalArgumentException("Invalid bounded settled group");
+        var owners=new TreeMap<>(expected);
+        if(owners.size()<2||owners.size()>8||owners.values().stream().anyMatch(d->!isLowerHexSha256(d)))
+            throw new IllegalArgumentException("Invalid settled group digest");
+        int identityBytes=worldKeyBytes(worldKey);
+        lock.lock();
+        try {
+            ensureOpen();requirePolicyWorld(worldKey);
+            var results=new TreeMap<ChunkPos,Long>();
+            var frames=new ArrayList<byte[]>();
+            var mutations=new ArrayList<JournalShardedIndex.Mutation>();
+            var additions=new LinkedHashMap<ChunkId,AppliedChunkState>();
+            long sequence=nextSequence,frameBytes=0;
+            // Validate every member first, including existing ACKs. Stream the
+            // target records; no unbounded materialization of a group's placements.
+            for(var e:owners.entrySet()){
+                ChunkPos target=e.getKey();String digest=e.getValue();
+                if(readAnchorSequence("completed-anchors",new AnchorId(worldKey,target))==null)
+                    throw new IOException("Incomplete settled group target anchor "+target);
+                targetIndex.forEach(target,id->{
+                    PlacementRecord record=loadPlacementForDigest(id);
+                    if(record==null||!record.key().worldKey().equals(worldKey)
+                            ||readAnchorSequence("completed-anchors",new AnchorId(worldKey,record.key().anchor()))==null)
+                        throw new IOException("Incomplete or foreign settled group source anchor "+target);
+                });
+                if(!digest.equals(placementDigestForUnsafe(target)))
+                    throw new IOException("Settled group projection changed "+target);
+                ChunkId id=new ChunkId(worldKey,target);
+                var existing=readAppliedChunkState(id);
+                if(existing!=null){
+                    if(!digest.equals(existing.digest()))throw new IOException("Conflicting settled group ACK "+target);
+                    results.put(target,existing.sequence());continue;
+                }
+                var state=new AppliedChunkState(digest,sequence);
+                byte[] payload=encodeCurrentEvent(new JournalEvent.ChunkApplied(sequence,worldKey,target,digest));
+                frames.add(payload);frameBytes=Math.addExact(frameBytes,HEADER_BYTES+(long)payload.length+TRAILER_BYTES);
+                mutations.add(new JournalShardedIndex.Mutation("applied-chunks",chunkIndexKey(id),
+                        ByteBuffer.allocate(64+Long.BYTES).put(digest.getBytes(StandardCharsets.US_ASCII)).putLong(sequence).array(),false));
+                additions.put(id,state);results.put(target,sequence);sequence=Math.incrementExact(sequence);
+            }
+            if(frames.isEmpty())return Map.copyOf(results);
+            if(additions.size()>MAX_RETAINED_APPLIED_CHUNKS-appliedChunkCount)
+                throw capacityExceeded("applied-chunk index",(long)appliedChunkCount+additions.size(),MAX_RETAINED_APPLIED_CHUNKS);
+            int addedIdentityBytes=Math.multiplyExact(identityBytes,additions.size());
+            ensureIdentityCapacity(addedIdentityBytes);ensureEventCapacity();history.ensureEncodedBatchCapacity(frames);
+            // Compaction above preserves logical sequence/index identity.
+            JournalDiskBudget.Lease admission=JournalDiskBudget.reserveCommitted(path,frameBytes);
+            try {
+                placementStore.preflightBatch(mutations);
+                var transferred=admission;admission=null;
+                appendBoundedFrameGroup(frames,frameBytes,transferred);
+            }finally{if(admission!=null)admission.close();}
+            try {
+                int index=0;
+                for(var e:additions.entrySet()){
+                    appendEncodedToHistory(frames.get(index++));writeAppliedChunkState(e.getKey(),e.getValue());
+                }
+                appliedChunkCount+=additions.size();retainedIdentityBytes+=addedIdentityBytes;nextSequence=sequence;
+            }catch(IOException|RuntimeException|Error failure){poisoned=true;throw failure;}
+            return Map.copyOf(results);
+        }finally{lock.unlock();}
     }
 
     public boolean isAnchorStarted(String worldKey, ChunkPos anchor) {

@@ -23,7 +23,7 @@ import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
-public final class NativeFrozenTickCheckpointProbe extends PluginBase{
+public class NativeFrozenTickCheckpointProbe extends PluginBase{
     static final List<ChunkPos> OWNERS=List.of(new ChunkPos(18,18),new ChunkPos(18,19),new ChunkPos(19,18),new ChunkPos(19,19));
 
     Level level;Level.ChunkPrewarmView retain;
@@ -90,6 +90,7 @@ public final class NativeFrozenTickCheckpointProbe extends PluginBase{
             c.getBlockUpdateScheduler().add(block,pos,tick+i,i-2,i%2==0);
             c.getRandomBlockUpdateScheduler().add(block,pos,tick+i,i-2,i%2==0);
         }
+        prepareFixtureJournal(chunks);
         StringBuilder independent=new StringBuilder();int total=0;
         Map<ChunkPos,Proof> proofs=new TreeMap<>();
         Map<ChunkPos,InitialPhysicsOwnerClosure.Projection> projections=new TreeMap<>();
@@ -104,7 +105,7 @@ public final class NativeFrozenTickCheckpointProbe extends PluginBase{
             total+=p.scheduled().count()+p.random().count();
         }
         var pending=InitialPhysicsGroupReceipt.prepare(level.getName()+"|"+level.getSeed()+"|dimension="+level.getDimension(),gravitySeed?NativeFencedInitialPhysicsGroupProbe.REQUESTED:OWNERS,projections);
-        var bound=NativeFrozenTickCheckpoint.bind(pending,proofs);var hold=NativeFrozenTickCheckpoint.requireBoundHold(bound,proofs);
+        var bound=bindFixtureJournal(NativeFrozenTickCheckpoint.bind(pending,proofs));var hold=NativeFrozenTickCheckpoint.requireBoundHold(bound,proofs);
         for(var owner:chunks){
             owner.armGenerationPublicationHold(hold);
             owner.getExtraData().putString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY,bound.encode());owner.setChanged();
@@ -128,6 +129,9 @@ public final class NativeFrozenTickCheckpointProbe extends PluginBase{
         Files.writeString(Path.of("independent-raw-ticks.tsv"),committed,StandardOpenOption.CREATE_NEW);
         getLogger().info("FROZEN_TICK_SEED actual held normal owners=4 nativeNaturalScheduled="+naturalScheduled+" nativeNaturalRandom="+naturalRandom+" total="+total+" gravity="+gravitySeed);
     }
+    /** Optional journal-aware subclass for the v3 test; v2 stays identical. */
+    protected void prepareFixtureJournal(List<Chunk> chunks)throws Exception{}
+    protected InitialPhysicsGroupReceipt bindFixtureJournal(InitialPhysicsGroupReceipt pending)throws Exception{return pending;}
     void cold()throws Exception{
         Map<ChunkPos,Proof> exp=new TreeMap<>();Map<ChunkPos,Chunk> physical=new TreeMap<>();
         for(String l:Files.readAllLines(Path.of("independent-ticks.tsv"))){

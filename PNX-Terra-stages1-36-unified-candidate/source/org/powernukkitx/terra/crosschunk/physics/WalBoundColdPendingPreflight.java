@@ -6,17 +6,15 @@ import org.powernukkitx.terra.crosschunk.journal.*;
 import java.io.IOException;
 import java.util.*;
 
-/** Separate journal-aware observational v3 bridge. Existing empty/frozen
- * native diagnostics remain independently buildable. */
+/** Separate journal-aware v3 bridge. Existing empty/frozen native diagnostics
+ * remain independently buildable. Only the existing narrow player-free,
+ * actor-free, dry-native runtime scope is admitted; generalized production
+ * scheduling and SETTLED-with-hold recovery are not yet authorized. */
 public final class WalBoundColdPendingPreflight {
     private WalBoundColdPendingPreflight(){}
     private static void require(boolean good,String reason){if(!good)throw new IllegalStateException(reason);}
-    /** V3 observational bridge: derive actual placement winners and physics
-     * roots from the opened WAL, NOT from the cold native terrain. Verify the
-     * separate native hashes/ticks/hold under a checked DB snapshot, then
-     * recheck the journal. This never grants a lease or dispatch permission. */
-    public static ColdPendingNativePreflight.Proof verify(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
-            Map<ChunkPos,Chunk> physical,Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks,PlacementJournal journal)throws IOException{
+    private record Inputs(String world,Map<ChunkPos,String> digests,Map<ChunkPos,List<PhysicsIntent>> roots){}
+    private static Inputs inputs(Level level,InitialPhysicsGroupReceipt expected,PlacementJournal journal,boolean acknowledged)throws IOException{
         Objects.requireNonNull(journal);require(expected.hasWalProjections()&&expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING,
                 "exact WAL-bound PENDING receipt required");
         String world=level.getName()+"|"+level.getSeed()+"|dimension="+level.getDimension();
@@ -26,13 +24,42 @@ public final class WalBoundColdPendingPreflight {
             for(var record:records){require(world.equals(record.key().worldKey()),"foreign WAL placement world");anchors.add(record.key().anchor());}
             for(var anchor:anchors)require(journal.isAnchorCompleted(world,anchor),"incomplete WAL source anchor "+anchor);
             String digest=PlacementDigest.compute(records,p);
-            require(digest.equals(journal.placementDigestFor(p))&&!journal.isChunkApplied(world,p,digest),"WAL changed or already acknowledged "+p);
+            require(digest.equals(journal.placementDigestFor(p))&&journal.isChunkApplied(world,p,digest)==acknowledged,"WAL projection or acknowledgement changed "+p);
             digests.put(p,digest);roots.put(p,PlacementProjection.resolvePhysics(records,p));
         }
         expected.verifyWalProjections(digests);
-        var proof=ColdPendingNativePreflight.verifyWalBoundNativeReadOnly(level,expected,requested,roots,physical,frozenTicks);
-        for(var e:digests.entrySet())require(e.getValue().equals(journal.placementDigestFor(e.getKey()))
-                &&!journal.isChunkApplied(world,e.getKey(),e.getValue()),"WAL changed during native observation "+e.getKey());
+        return new Inputs(world,Map.copyOf(digests),Map.copyOf(roots));
+    }
+    /** Read-only bridge; cannot by itself authorize a lease. */
+    public static ColdPendingNativePreflight.Proof verify(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,Chunk> physical,Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks,PlacementJournal journal)throws IOException{
+        var original=inputs(level,expected,journal,false);
+        var proof=ColdPendingNativePreflight.verifyWalBoundNativeReadOnly(level,expected,requested,original.roots(),physical,frozenTicks);
+        require(original.equals(inputs(level,expected,journal,false)),"WAL changed during native observation");
         return proof;
+    }
+    /** Exact v3 private lease. PENDING can activate only against independently
+     * checked actual WAL inputs, and publication is fenced by a native held
+     * SETTLED sync followed by durable ACKs then a second native hold release.
+     * Failure in either store does not authorize ordinary initialization.
+     */
+    public static ColdPendingNativePreflight.Reservation reserve(Level level,InitialPhysicsGroupReceipt expected,
+            Collection<ChunkPos> requested,Map<ChunkPos,Chunk> physical,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> ticks,PlacementJournal journal)throws IOException{
+        var original=inputs(level,expected,journal,false);
+        var binding=new ColdPendingNativePreflight.WalBinding(){
+            @Override public void verifyUnacknowledged()throws IOException{
+                require(original.equals(inputs(level,expected,journal,false)),"WAL changed before native group action");
+            }
+            @Override public void acknowledgeHeld()throws IOException{
+                verifyUnacknowledged();
+                var ack=journal.appendSettledGroupApplied(original.world(),original.digests());
+                require(ack.keySet().equals(original.digests().keySet()),"incomplete durable group ACK");
+            }
+            @Override public void verifyAcknowledged()throws IOException{
+                require(original.equals(inputs(level,expected,journal,true)),"WAL changed after group acknowledgement");
+            }
+        };
+        return ColdPendingNativePreflight.reserveWalBound(level,expected,requested,original.roots(),physical,ticks,binding);
     }
 }

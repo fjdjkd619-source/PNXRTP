@@ -52,6 +52,13 @@ public final class ColdPendingNativePreflight {
             Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks){
         public Proof{terrainSha256=Map.copyOf(terrainSha256);frozenTicks=Map.copyOf(frozenTicks);}
     }
+    /** Implemented only by the journal-aware bridge. No authority from
+     * observed native data alone for a v3 receipt. */
+    interface WalBinding{
+        void verifyUnacknowledged()throws IOException;
+        void acknowledgeHeld()throws IOException;
+        void verifyAcknowledged()throws IOException;
+    }
     /** A verified retention scope; explicit private runtime activation does not authorize public initialization or hold release. */
     public static final class Reservation implements AutoCloseable {
         private final Level.ColdGenerationReservation nativeReservation;
@@ -60,9 +67,10 @@ public final class ColdPendingNativePreflight {
         private final List<ChunkPos> requested;
         private final Map<ChunkPos,List<PhysicsIntent>> roots;
         private final Map<ChunkPos,Chunk> physical;
+        private final WalBinding wal;
         private Reservation(Level.ColdGenerationReservation nativeReservation,Proof proof,Level level,
-                Collection<ChunkPos> requested,Map<ChunkPos,List<PhysicsIntent>> roots,Map<ChunkPos,Chunk> physical){
-            this.nativeReservation=nativeReservation;this.proof=proof;this.level=level;this.requested=List.copyOf(requested);
+                Collection<ChunkPos> requested,Map<ChunkPos,List<PhysicsIntent>> roots,Map<ChunkPos,Chunk> physical,WalBinding wal){
+            this.wal=wal;this.nativeReservation=nativeReservation;this.proof=proof;this.level=level;this.requested=List.copyOf(requested);
             var copy=new TreeMap<ChunkPos,List<PhysicsIntent>>();roots.forEach((p,r)->copy.put(p,List.copyOf(r)));this.roots=Map.copyOf(copy);
             this.physical=Map.copyOf(physical);
         }
@@ -72,7 +80,9 @@ public final class ColdPendingNativePreflight {
          * permit ordinary initialization or release the durable hold. */
         public void activatePrivateRuntime()throws IOException{
             nativeReservation.requireExactColdOwners();
+            if(wal!=null)wal.verifyUnacknowledged();
             require(verify(level,proof.receipt(),requested,roots,physical,proof.frozenTicks()).equals(proof),"cold native proof changed before activation");
+            if(wal!=null)wal.verifyUnacknowledged();
             nativeReservation.activate();
         }
         public <T> T inPrivateRuntime(java.util.concurrent.Callable<T> operation)throws Exception{
@@ -89,13 +99,27 @@ public final class ColdPendingNativePreflight {
                     "incomplete final native terrain proof");
             var running=proof.receipt().beginNativeEffects();
             var settled=running.settleWithNativeEffects(settledEffectsDigest(expected));
-            nativeReservation.commitSettled(batch,()->{
-                verifySettlementSnapshot(level,proof,physical,running,expected,false);
+            Level.ColdGenerationReservation.SettlementCheckpoint before=()->{
+                verifySettlementSnapshot(level,proof,physical,running,expected,false,false);
+                if(wal!=null)wal.verifyUnacknowledged();
                 for(Chunk c:physical.values()){
                     c.getExtraData().putString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY,settled.encode());
                     c.setChanged();
                 }
-            },()->verifySettlementSnapshot(level,proof,physical,settled,expected,true));
+            };
+            Level.ColdGenerationReservation.SettlementCheckpoint after=()->{
+                verifySettlementSnapshot(level,proof,physical,settled,expected,true,true);
+                if(wal!=null)wal.verifyAcknowledged();
+            };
+            if(wal==null)nativeReservation.commitSettled(batch,before,after);
+            else nativeReservation.commitSettledWithHeldCheckpoint(batch,before,()->{
+                // First native sync: exact settled terrain AND all holds still
+                // present. The WAL ACK may now be made durable. Only then may
+                // the second native sync remove holds.
+                verifySettlementSnapshot(level,proof,physical,settled,expected,true,false);
+                wal.acknowledgeHeld();
+                wal.verifyAcknowledged();
+            },after);
             return settled;
         }
         @Override public void close(){nativeReservation.close();}
@@ -110,7 +134,7 @@ public final class ColdPendingNativePreflight {
     }
 
     private static void verifySettlementSnapshot(Level level,Proof initial,Map<ChunkPos,Chunk> physical,
-            InitialPhysicsGroupReceipt receipt,Map<ChunkPos,String> finalTerrain,boolean released)throws IOException{
+            InitialPhysicsGroupReceipt receipt,Map<ChunkPos,String> finalTerrain,boolean durableFinal,boolean released)throws IOException{
         var provider=(LevelDBProvider)level.getProvider();
         var storage=provider.getStorage();DB db=storage.getDb();
         require(!level.hasQueuedNormalUpdatesForColdOwners(physical.values()),"cold settlement normal queue not empty");
@@ -143,7 +167,7 @@ public final class ColdPendingNativePreflight {
                     require(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"cold settlement raw unsupported "+unsupported+" "+p);
                 if(!initial.frozenTicks().isEmpty())NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,initial.frozenTicks().get(p));
                 String raw=terrainDigest(p,c,db,opt,true),live=terrainDigest(p,c,db,opt,false);
-                require(raw.equals(released?finalTerrain.get(p):initial.terrainSha256().get(p)),"cold settlement raw terrain mismatch "+p);
+                require(raw.equals(durableFinal?finalTerrain.get(p):initial.terrainSha256().get(p)),"cold settlement raw terrain mismatch "+p);
                 require(live.equals(finalTerrain.get(p)),"cold settlement independent final terrain mismatch "+p);
             }
         }
@@ -155,7 +179,7 @@ public final class ColdPendingNativePreflight {
      * activation is mandatory before any native runtime scope. */
     public static Reservation reserve(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical)throws IOException{
-        return reserve(level,expected,requested,independentlyClosedRoots,physical,Map.of());
+        return reserve(level,expected,requested,independentlyClosedRoots,physical,Map.of(),null);
     }
     /** Separate v2 entry point: only an independently supplied complete warm
      * checkpoint can be pinned; no observed cold data manufactures authority. */
@@ -163,13 +187,19 @@ public final class ColdPendingNativePreflight {
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
             Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks)throws IOException{
         require(!frozenTicks.isEmpty(),"missing independent frozen tick receipt");
-        return reserve(level,expected,requested,independentlyClosedRoots,physical,frozenTicks);
+        return reserve(level,expected,requested,independentlyClosedRoots,physical,frozenTicks,null);
+    }
+    static Reservation reserveWalBound(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,List<PhysicsIntent>> roots,Map<ChunkPos,Chunk> physical,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks,WalBinding wal)throws IOException{
+        require(expected.hasWalProjections()&&!frozenTicks.isEmpty(),"exact v3 receipt required");
+        return reserve(level,expected,requested,roots,physical,frozenTicks,Objects.requireNonNull(wal));
     }
     private static Reservation reserve(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
-            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks)throws IOException{
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks,WalBinding wal)throws IOException{
         Objects.requireNonNull(expected);frozenTicks=Map.copyOf(frozenTicks);
-        require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&!expected.hasWalProjections()&&expected.hasFrozenTicks()==!frozenTicks.isEmpty(),"native PENDING receipt/queue mode mismatch");
+        require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&expected.hasWalProjections()==(wal!=null)&&expected.hasFrozenTicks()==!frozenTicks.isEmpty(),"native PENDING receipt/queue mode mismatch");
         physical=Map.copyOf(physical);
         require(physical.keySet().equals(Set.copyOf(expected.owners())),"exact reservation owners missing or extra");
         var hold=GenerationPublicationHold.create(hashString(expected.encode()),expected.owners().stream()
@@ -178,9 +208,11 @@ public final class ColdPendingNativePreflight {
         var reservation=frozenTicks.isEmpty()?level.reserveColdGenerationOwners(hold,physical.values())
                 :level.reserveColdGenerationOwnersWithFrozenTicks(hold,physical.values());
         try{
+            if(wal!=null)wal.verifyUnacknowledged();
             Proof proof=verify(level,expected,requested,independentlyClosedRoots,physical,frozenTicks);
+            if(wal!=null)wal.verifyUnacknowledged();
             reservation.requireExactColdOwners();
-            return new Reservation(reservation,proof,level,requested,independentlyClosedRoots,physical);
+            return new Reservation(reservation,proof,level,requested,independentlyClosedRoots,physical,wal);
         }catch(IOException|RuntimeException|Error failure){
             reservation.close();throw failure;
         }

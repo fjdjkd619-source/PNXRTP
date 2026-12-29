@@ -24,18 +24,18 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
 /** Read-only proof and disposable, restored raw mutation controls. */
-public final class NativeColdPendingAdmissionProbe extends PluginBase {
+public class NativeColdPendingAdmissionProbe extends PluginBase {
     static final List<ChunkPos> OWNERS=NativeFencedInitialPhysicsGroupProbe.OWNERS;
     static final List<ChunkPos> REQUESTED=NativeFencedInitialPhysicsGroupProbe.REQUESTED;
     static final List<PhysicsIntent> ROOTS=NativeFencedInitialPhysicsGroupProbe.ROOTS;
     static final String KEY=InitialPhysicsGroupReceipt.EXTRA_DATA_KEY;
     static final ChunkPos TARGET=OWNERS.getFirst();
-    private Level level;private Map<ChunkPos,Chunk> chunks;private InitialPhysicsGroupReceipt expected;private DB db;
-    private LevelDBStorage storage;private String mode;
-    private ColdPendingNativePreflight.Reservation runtimeReservation;
-    private org.powernukkitx.level.OwnedNormalUpdateBatch runtimeBatch;
+    protected Level level;protected Map<ChunkPos,Chunk> chunks;protected InitialPhysicsGroupReceipt expected;protected DB db;
+    private LevelDBStorage storage;protected String mode;
+    protected ColdPendingNativePreflight.Reservation runtimeReservation;
+    protected org.powernukkitx.level.OwnedNormalUpdateBatch runtimeBatch;
     private boolean runtimeStarted;
-    private Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks=Map.of();
+    protected Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks=Map.of();
     private boolean frozenMode;
     private Map<ChunkPos,List<String>> frozenRaw=Map.of();
     private void loadFrozenExpected()throws IOException{
@@ -62,11 +62,17 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
         public void onChunkLoad(org.powernukkitx.event.level.ChunkLoadEvent event){
             var c=event.getChunk();
             var pos=new ChunkPos(c.getX(),c.getZ());
-            if(c.getLevel()==probe.level&&OWNERS.contains(pos))probe.loadCallbacks.merge(pos,1,Integer::sum);
+            if(c.getLevel()==probe.level&&OWNERS.contains(pos)){
+                probe.loadCallbacks.merge(pos,1,Integer::sum);probe.onObservedNativeLoad(pos);
+            }
         }
     }
 
 
+    protected void onObservedNativeLoad(ChunkPos pos){}
+    protected InitialPhysicsGroupReceipt commitRuntimeSettlement(Map<ChunkPos,String> expectedFinal)throws Exception{
+        return runtimeReservation.settlePrivateRuntime(runtimeBatch,expectedFinal);
+    }
     static void must(boolean v,String m){if(!v)throw new AssertionError(m);}
     @Override public void onEnable(){getServer().getScheduler().scheduleDelayedTask(this,()->{
         try{
@@ -112,7 +118,7 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
         for(var p:OWNERS)values.put(p,ROOTS.stream().filter(r->r.chunk().equals(p)).toList());
         return values;
     }
-    ColdPendingNativePreflight.Proof verify()throws IOException{
+    protected ColdPendingNativePreflight.Proof verify()throws IOException{
         return frozenMode?ColdPendingNativePreflight.verifyFrozen(level,expected,REQUESTED,roots(),chunks,frozenTicks)
                 :ColdPendingNativePreflight.verify(level,expected,REQUESTED,roots(),chunks);
     }
@@ -329,7 +335,7 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
         }
         return result;
     }
-    void verifySettled(InitialPhysicsGroupReceipt settled)throws Exception{
+    protected void verifySettled(InitialPhysicsGroupReceipt settled)throws Exception{
         verifyFrozenRawBytes();
         must(settled.equals(expected.beginNativeEffects().settleWithNativeEffects(ColdPendingNativePreflight.settledEffectsDigest(finalTerrainProof(true)))),"independent full final receipt differs");
         for(var p:OWNERS){
@@ -402,9 +408,12 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
         });
         throw new AssertionError("fault witness unexpectedly published");
     }
-    void coldRuntime(ColdPendingNativePreflight.Proof initial)throws Exception{
-        runtimeReservation=frozenMode?ColdPendingNativePreflight.reserveFrozen(level,expected,REQUESTED,roots(),chunks,frozenTicks)
+    protected ColdPendingNativePreflight.Reservation reserveRuntime()throws IOException{
+        return frozenMode?ColdPendingNativePreflight.reserveFrozen(level,expected,REQUESTED,roots(),chunks,frozenTicks)
                 :ColdPendingNativePreflight.reserve(level,expected,REQUESTED,roots(),chunks);
+    }
+    void coldRuntime(ColdPendingNativePreflight.Proof initial)throws Exception{
+        runtimeReservation=reserveRuntime();
         must(runtimeReservation.proof().equals(initial),"reservation proof");
         runtimeReservation.activatePrivateRuntime();
         assertRuntimeHidden();
@@ -501,7 +510,8 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
                 catch(IllegalStateException refused){must(refused.getMessage().contains("independent final terrain mismatch"),"wrong proof refusal "+refused);}
                 assertRuntimeHidden();runtimeReceipt(expected.beginNativeEffects());runtimeTerrain(true);
                 getLogger().info("COLD_PRIVATE_WRONG_FINAL_TERRAIN_REFUSED");
-                var settled=runtimeReservation.settlePrivateRuntime(runtimeBatch,independent);
+                var settled=commitRuntimeSettlement(independent);
+                if(settled==null)return; // diagnostic subclass may intentionally stop at a proved refusal.
                 verifySettled(settled);
                 getLogger().info("COLD_PRIVATE_ATOMIC_SETTLED_PASS owners=4 landed=8 fullCells=786432 callbacks="+loadCallbacks+" effects="+settled.effectsSha256());
                 return;
