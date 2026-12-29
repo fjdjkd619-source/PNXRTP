@@ -429,7 +429,7 @@
     {
       "profileId": "pearlbreak_shipyard",
       "sourcePath": "recovery-r16/art/flagship_pearlbreak_shipyard.py",
-      "gitBlobSha1": "acad156ce20dfb8a74635cab54a423d4960818d6",
+      "gitBlobSha1": "577bbc47b6d05d844d4c71dfa0ecc6b169296ba1",
       "featureRootId": "fantasy_pearlbreak_shipyard",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/pearlbreak_shipyard.v1.authoring.json",
@@ -438,16 +438,18 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0 (dry berth)",
-          "terrain_clearance_applied=true; failed=[]; added=339",
-          "route_goals=12/12 walkable and reachable (9+3)",
-          "dimensions=79x55x78; explicit_cells=84986; occupied_nonair=64989",
-          "deep redesign: carved wharf-side porch with actual workbench, domed round harbour guild, vessel bowsprit/curved prow, additional distinct sails with attached rigging, cargo hold stair/fixtures and crane truss",
-          "exterior and vessel-deck cutaway visually inspected before final two-sail pass; ocean placement/native/client/final artistic acceptance remains open"
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=412",
+          "route_goals=14/14 walkable and reachable",
+          "dimensions=79x55x78; explicit_cells=85424; occupied_nonair=65232",
+          "occupied_bounds=[-38,-10,-35,40,44,42]",
+          "two exact repeated row SHA256 9a148c8dbeda1f48d022b3b46d0ae20a980001c4efbe3b933b71e10498864b33",
+          "negative disconnected rejected",
+          "Genuinely accessible high signal lighthouse lookout with an internal spiral, separate customs counting mezzanine and furnished stairway, carved ship cabin windows/map table. Actual exterior/cut viewed."
         ],
         "claims": [
           "synthetic author geometry only",
-          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+          "preserved three chest identities; not native acceptance"
         ]
       }
     },
@@ -2196,6 +2198,60 @@
           "two exact repeated row SHA256 db6951c1cd3d1624f8775b8213dd8e00173fa4383ee66e9ed4165c69eaaee841",
           "negative disconnected rejected",
           "Giant glacial royal palace with interlinked faceted crystal crown and irregular ice ridges, deep silver lancets, unequal gate towers, guard chamber/crystal archive, accessible raised throne hall and high crown balcony, secret ice vault. Actual exterior/cut viewed."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "nimbus_hollow_flying_district",
+      "sourcePath": "recovery-r16/art/flagship_nimbus_hollow_flying_district.py",
+      "gitBlobSha1": "33ee3c947e0cfbe92486d38196605b89973ea5e3",
+      "featureRootId": "fantasy_nimbus_hollow_flying_district",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/nimbus_hollow_flying_district.v1.authoring.json",
+      "expectedChestCount": 6,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=27; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=320",
+          "route_goals=19/19 walkable and reachable",
+          "dimensions=153x97x75; explicit_cells=117037; occupied_nonair=101901",
+          "occupied_bounds=[-76,-33,-30,76,63,44]",
+          "two exact repeated row SHA256 2ec57ce2583d6c04fd3627bc33a8a688223655b5ef76d7b56a98f03a65e37147",
+          "negative disconnected rejected; water breach rejected",
+          "Four separate irregular geological floating islets with hanging crystal roots, three genuinely traversable suspended graded bridges, lower inhabited merchant/ferry ward, middle council hall and garden, upper guild/watchtower, separate sky garden pavilion and buried root treasury. Actual exterior/cut viewed; no native floating claim."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "ochre_falcon_stair_sanctuary",
+      "sourcePath": "recovery-r16/art/flagship_ochre_falcon_stair_sanctuary.py",
+      "gitBlobSha1": "6bd0fee58bb7f9228d7c22285fe4b74d8c7cf5eb",
+      "featureRootId": "fantasy_ochre_falcon_stair_sanctuary",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/ochre_falcon_stair_sanctuary.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=138",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=97x57x82; explicit_cells=143716; occupied_nonair=135420",
+          "occupied_bounds=[-48,-8,-54,48,48,27]",
+          "two exact repeated row SHA256 9ad442c69db50eaa4f038120a3d5d2e26af496b88c90c0af9767c84b9b95c68b",
+          "negative disconnected rejected",
+          "Massive desert rock-cut sanctuary with stylised sculptural falcon head, spread raised feather reliefs of pale stone, turquoise and bronze, deep colonnade, actual stair to central carved chamber, two pilgrim/archival workshops and concealed lower archive. Actual exterior/cut viewed."
         ],
         "claims": [
           "synthetic author geometry only",
