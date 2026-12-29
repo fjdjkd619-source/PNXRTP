@@ -95,6 +95,68 @@ public final class InitialPhysicsOwnerClosure {
         return result(missing.isEmpty()?Status.DIRECT_CLOSURE_COMPLETE:Status.MISSING_PROJECTION,owners,missing,examined,roots);
     }
 
+    /** A geometric two-way proof, separate from direct fixture admission. Every
+     * external face-neighbor projection must be known, even when it contains
+     * no reverse root. Unknown is never empty. This is not a storage permit:
+     * the caller must pin immutable identity and arbitrate overlapping claims. */
+    public record BoundaryPlan(Plan direct,List<ChunkPos> missingBoundary,
+                               Map<ChunkPos,String> examinedBoundarySha256) {
+        public BoundaryPlan {
+            Objects.requireNonNull(direct);missingBoundary=List.copyOf(missingBoundary);
+            examinedBoundarySha256=Map.copyOf(examinedBoundarySha256);
+        }
+        public boolean complete(){return direct.hasCompleteDirectClosure()&&missingBoundary.isEmpty();}
+    }
+
+    public static BoundaryPlan planWithInboundBoundary(Collection<ChunkPos> requested,
+                                                        Map<ChunkPos,Projection> available) {
+        Objects.requireNonNull(requested);available=Map.copyOf(available);
+        // Validate the same bounded input before constructing any envelope.
+        Plan direct=plan(requested,available);
+        var seeds=new TreeSet<>(requested);
+        for(int pass=0;pass<=MAX_OWNERS;pass++) {
+            if(!direct.hasCompleteDirectClosure())return new BoundaryPlan(direct,List.of(),Map.of());
+            Set<ChunkPos> owners=Set.copyOf(direct.owners());
+            var boundary=new TreeSet<ChunkPos>();
+            for(var owner:owners) {
+                // A chunk within integer block coordinates has no exterior
+                // world neighbor beyond the representable horizontal limit.
+                int min=Math.floorDiv(Integer.MIN_VALUE,16),max=Math.floorDiv(Integer.MAX_VALUE,16);
+                if(owner.x()<min||owner.x()>max||owner.z()<min||owner.z()>max)
+                    throw new IllegalArgumentException("Owner outside representable block coordinates");
+                if(owner.x()>min)boundary.add(new ChunkPos(owner.x()-1,owner.z()));
+                if(owner.x()<max)boundary.add(new ChunkPos(owner.x()+1,owner.z()));
+                if(owner.z()>min)boundary.add(new ChunkPos(owner.x(),owner.z()-1));
+                if(owner.z()<max)boundary.add(new ChunkPos(owner.x(),owner.z()+1));
+            }
+            boundary.removeAll(owners);
+            var missing=new TreeSet<ChunkPos>();var checked=new TreeMap<ChunkPos,String>();
+            var inbound=new TreeSet<ChunkPos>();
+            for(var exterior:boundary) {
+                var projection=available.get(exterior);
+                if(projection==null){missing.add(exterior);continue;}
+                checked.put(exterior,projection.projectionSha256());
+                for(var root:projection.intents())if(root.applyPhysics()) {
+                    // Only roots on an exterior chunk face can enter an
+                    // owner. Chunk arithmetic cannot wrap: exterior was
+                    // constructed inside the representable world envelope.
+                    int x=Math.floorMod(root.x(),16),z=Math.floorMod(root.z(),16);
+                    if((x==0&&owners.contains(new ChunkPos(exterior.x()-1,exterior.z())))
+                            ||(x==15&&owners.contains(new ChunkPos(exterior.x()+1,exterior.z())))
+                            ||(z==0&&owners.contains(new ChunkPos(exterior.x(),exterior.z()-1)))
+                            ||(z==15&&owners.contains(new ChunkPos(exterior.x(),exterior.z()+1)))) {
+                        inbound.add(exterior);break;
+                    }
+                }
+            }
+            if(inbound.isEmpty())return new BoundaryPlan(direct,List.copyOf(missing),checked);
+            // Every inbound root becomes a participant, and its own outgoing
+            // closure can add additional owners before recomputing boundary.
+            seeds.addAll(inbound);direct=plan(seeds,available);
+        }
+        throw new IllegalStateException("Bidirectional owner closure exceeded bounded convergence");
+    }
+
     private static Plan result(Status status, SortedSet<ChunkPos> owners, SortedSet<ChunkPos> missing,
                                Map<ChunkPos,String> examined, SortedSet<Root> roots){
         return new Plan(status,List.copyOf(owners),List.copyOf(missing),examined,
