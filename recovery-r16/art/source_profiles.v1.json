@@ -1116,7 +1116,7 @@
     {
       "profileId": "emberwadi_cliff_city",
       "sourcePath": "recovery-r16/art/flagship_emberwadi_cliff_city.py",
-      "gitBlobSha1": "b037ffda1c76fb87cf84c7a0f65d1c72b3cde9df",
+      "gitBlobSha1": "7bc154b2b8c7cf88a92cdb78774ed424a5441d18",
       "featureRootId": "fantasy_emberwadi_cliff_city",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/emberwadi_cliff_city.v1.authoring.json",
@@ -1126,12 +1126,12 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=149; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=551",
-          "route_goals=17/17 walkable and reachable",
-          "dimensions=125x54x73; explicit_cells=137945; occupied_nonair=103100",
-          "two exact repeated row SHA256 914151b12caf78e6bfc762f3e1348c04311b47d1629dc7193874a1dc59b06f78",
+          "terrain_clearance_applied=true; failed=[]; added=447",
+          "route_goals=21/21 walkable and reachable; original chest coordinates/name/loot unchanged",
+          "dimensions=132x67x81; explicit_cells=149864; occupied_nonair=112392",
+          "two exact repeated row SHA256 6ed3089a3d1dcb1c98d92ead6d4e655641e2dc287523cb87e18fbc70cc6b3fb9",
           "negative disconnected and water breach rejected",
-          "large desert city embedded in an asymmetric stratified sandstone crescent, deep carved palace iwan, exposed double-level inhabited market terraces with actual staircases, distinct upper inn and shrine, oasis square and palms, rear service lane and underground founder chamber; actual exterior iterated and inspected"
+          "visual revision: contoured canyon foundations, genuine climb through living rock to occupied crest neighbourhood with distinct watchtower, sky dwellings and merchant pavilion, rear canyon recessed balcony niches, original tiered market and hidden founder chamber preserved; actual exterior and section inspected; earlier version preserved at a798192d25d8fe19b21e979e2ca307fa4198be58"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1142,7 +1142,7 @@
     {
       "profileId": "frosthollow_clan_hall",
       "sourcePath": "recovery-r16/art/flagship_frosthollow_clan_hall.py",
-      "gitBlobSha1": "287042027004e82a77d96339ee83779718c8e155",
+      "gitBlobSha1": "c845ae0e46c29e4c0133becb0ed227bb4b92c143",
       "featureRootId": "fantasy_frosthollow_clan_hall",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/frosthollow_clan_hall.v1.authoring.json",
@@ -1151,13 +1151,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=204",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=60x43x55; explicit_cells=32981; occupied_nonair=24652",
-          "two exact repeated row SHA256 325604e058730453318cb7bc7b055d438a8a44490432e6efb6cfad07739c48a7",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=376",
+          "route_goals=14/14 walkable and reachable; original chest coordinates/name/loot unchanged",
+          "dimensions=67x43x59; explicit_cells=37749; occupied_nonair=29189",
+          "two exact repeated row SHA256 9013cc45c0cb596cc1afc960e563c56b34156188faab0477892b38823c67b032",
           "negative disconnected rejected",
-          "contrasting snowy northern timber family: long steep swept roof and carved animal prows, deep receding gable relief/wood trusses, two active thresholds, main hearth and banquet seating, distinct side steward annex and storage canopy, snowbanks and pine silhouettes, hidden ancestral chamber; initial actual geometry render inspected and final facade/landscape detail tested"
+          "visual revision: grounded snowy scalloped bank foundations, independently functional winter brewhouse and smithing yard with warm lighting, actual upper sleeping loft and supported stair, deep timber dormer roofs and rooted snowy trees; actual exterior and section inspected; earlier version preserved at a798192d25d8fe19b21e979e2ca307fa4198be58"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1501,6 +1501,32 @@
         "claims": [
           "synthetic author geometry only",
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "siltreed_canal_gateworks",
+      "sourcePath": "recovery-r16/art/flagship_siltreed_canal_gateworks.py",
+      "gitBlobSha1": "965e6587bd8a05c4f191eebccfeb6152f74d9bc8",
+      "featureRootId": "fantasy_siltreed_canal_gateworks",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/siltreed_canal_gateworks.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ],
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=832; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=135",
+          "route_goals=18/18 walkable and reachable; four chest identities and coordinates matched companion",
+          "dimensions=75x43x82; explicit_cells=58298; occupied_nonair=52807",
+          "two exact repeated row SHA256 20f7dc217bcd5ed60f8e44a3fbc10f0eeddf55fb75134c528b970ebd59939743",
+          "negative disconnected and water breach rejected",
+          "visual revision: new distinctive terraced canal lockworks: 3 separately contained water basins, two sculpted lock gates and 3 traversable arched pedestrian bridges, dual graded towpaths, dockmaster lodge, upper lockkeeper hall and mooring kiosk, exposed open-spoke counterweight wheel and reachable loft, dry subterranean sealed maintenance vault; static water/gates, no real lock operation; actual exterior and section inspected; new independent author design, not an installed root"
         ]
       }
     }
