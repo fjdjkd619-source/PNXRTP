@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 67,
-  "expectedChestCount": 278,
-  "expectedEntryCount": 842,
+  "expectedFileCount": 69,
+  "expectedChestCount": 286,
+  "expectedEntryCount": 866,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -542,6 +542,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_marigold_archive_stepwell.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/inkspire_arcane_academy.v1.authoring.json",
+      "structureId": "fantasy_inkspire_arcane_academy",
+      "name": "Inkspire Arcane Academy",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_inkspire_arcane_academy.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/rosethorn_labyrinth.v1.authoring.json",
+      "structureId": "fantasy_rosethorn_labyrinth",
+      "name": "Rosethorn Labyrinth of Four Winds",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_rosethorn_labyrinth.py"
     }
   ]
 }
