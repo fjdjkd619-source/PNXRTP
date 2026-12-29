@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 47,
-  "expectedChestCount": 198,
-  "expectedEntryCount": 602,
+  "expectedFileCount": 48,
+  "expectedChestCount": 203,
+  "expectedEntryCount": 617,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -382,6 +382,14 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_coralwake_tidal_archive.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/gloamvault_undercity.v1.authoring.json",
+      "structureId": "fantasy_gloamvault_undercity",
+      "name": "Gloamvault Undercity",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_gloamvault_undercity.py"
     }
   ]
 }
