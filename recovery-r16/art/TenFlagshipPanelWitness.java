@@ -33,8 +33,9 @@ public final class TenFlagshipPanelWitness {
     static void require(boolean good,String reason){if(!good)throw new AssertionError(reason);}
     @SuppressWarnings({"rawtypes","unchecked"})
     public static void main(String[] args)throws Exception{
-        if(args.length!=2||!Set.of("baseline","panel").contains(args[0]))throw new IllegalArgumentException("baseline|panel new TSV");
-        boolean panel=args[0].equals("panel");
+        if(args.length!=2||!Set.of("baseline","panel","eleven").contains(args[0]))throw new IllegalArgumentException("baseline|panel new TSV");
+        boolean eleven=args[0].equals("eleven"),panel=!args[0].equals("baseline");
+        Map<String,String> roots=new HashMap<>(ROOTS);if(eleven)roots.put("FANTASY_ASTRAL_GATES","fantasy_astral_gate");
         Registries.BLOCK.init();Registries.BIOME.init();
         var platform=PNXPlatform.getInstance();var loaded=platform.getConfigRegistry().entries();require(loaded.size()==1,"pack count");
         var pack=loaded.iterator().next();var provider=pack.getBiomeProvider();var generator=pack.getGeneratorProvider().newInstance(pack);
@@ -51,7 +52,7 @@ public final class TenFlagshipPanelWitness {
                 var list=new ArrayList<String>();
                 for(var o:items){
                     Feature f=(Feature)o;String id=f.getID();list.add(id);if(id.startsWith("FANTASY_"))union.add(id);
-                    if(st==stage && ROOTS.containsKey(id))selected.put(id,f);
+                    if(st==stage && roots.containsKey(id))selected.put(id,f);
                 }
                 require(routes.put(biome.getID()+"\t"+name,list)==null,"duplicate route key");
             }
@@ -59,7 +60,7 @@ public final class TenFlagshipPanelWitness {
         try(var writer=Files.newBufferedWriter(Path.of(args[1]),StandardOpenOption.CREATE_NEW)){
             for(var entry:routes.entrySet())writer.write(entry.getKey()+"\t"+String.join(",",entry.getValue())+"\n");
         }
-        for(var e:ROOTS.entrySet()){
+        for(var e:roots.entrySet()){
             boolean present=!ADDED.contains(e.getKey())||panel;var f=selected.get(e.getKey());
             require((f!=null)==present,"missing/unexpected feature "+e);
             if(!present)continue;

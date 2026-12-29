@@ -35,14 +35,16 @@ public final class TenFlagshipBoundsWitness {
     static void must(boolean v,String m){if(!v)throw new AssertionError(m);}
     @SuppressWarnings({"rawtypes","unchecked"})
     public static void main(String[] args)throws Exception{
-        must(args.length==1,"new TSV output");
-        must(OrigenBoundsCatalog.PACK_SOURCE.equals("archive-sha256:a35ef03043504bc7c9e9383fb4b08074feab5ad1efd0c853d9b4529533362891"),"exact combined profile");
+        boolean eleven=args.length==2&&args[1].equals("--eleven");
+        must(args.length==1||eleven,"new TSV output [--eleven]");
+        must(OrigenBoundsCatalog.PACK_SOURCE.equals(eleven?"archive-sha256:ba64a28050c0e0758c7ee61e93fba1a33dc85b9853205fd880e0ef53cebcef6e":"archive-sha256:a35ef03043504bc7c9e9383fb4b08074feab5ad1efd0c853d9b4529533362891"),"exact combined profile");
         Registries.BLOCK.init();Registries.BIOME.init();
         var platform=PNXPlatform.getInstance();var packs=platform.getConfigRegistry().entries();must(packs.size()==1,"pack");
         var pack=packs.iterator().next();var generator=pack.getGeneratorProvider().newInstance(pack);var provider=pack.getBiomeProvider();var air=platform.getWorldHandle().air();
         try(var writer=Files.newBufferedWriter(Path.of(args[0]),StandardOpenOption.CREATE_NEW)){
             writer.write("root\tseed\tx\ty\tz\twrites\tactors\treads\twrite_bound\tread_bound\tchunks\tphysical_sha256\n");
-            for(var s:SITES){
+            var sites=new ArrayList<>(SITES);if(eleven)sites.add(new Site("fantasy_astral_gate",20261227,-11112,69,-10201,313564,11));
+            for(var s:sites){
                 var script=pack.getRegistry(Structure.class).getByID(s.root).orElseThrow();
                 var profile=OrigenBoundsCatalog.requireProfile(s.root);
                 var guard=new PlacementRuntimeGuard(profile,s.x,s.y,s.z,Bounds3i.QuarterTurn.NONE);
@@ -84,6 +86,6 @@ public final class TenFlagshipBoundsWitness {
                 writer.write(row+"\n");writer.flush();System.out.println("TEN_PANEL_BOUNDS_NATIVE_PASS "+row);
             }
         }
-        System.out.println("TEN_PANEL_BOUNDS_COMPLETE ten separately known native sites under exact generated combined catalog");
+        System.out.println("TEN_PANEL_BOUNDS_COMPLETE "+(eleven?"eleven":"ten")+" separately known native sites under exact generated combined catalog");
     }
 }

@@ -1,0 +1,4 @@
+seed	x	y	z	biome	verdict	unstable_or_unsupported_below_final_foot	goals	reads	writes	support	base_chunks	last_guard_read	outer_approach_lanes	engineered_end	engineered_architecture_cells
+20261227	-9517	85	-1351	ENCHANTED_GROVE	REFUSED	0	0	592	0	0	3	Pos[x=1, y=-8, z=25]:minecraft:stone	0	-	0
+20261227	-11112	69	-10201	ENCHANTED_GROVE	GUARD_AND_ROUTE_PASS	0	21	627320	313564	0	130	-	3	0	235
+20261228	-4141	77	4787	ENCHANTED_GROVE	GUARD_AND_ROUTE_PASS	0	21	627410	313582	18	116	-	3	-2	235

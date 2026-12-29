@@ -1,4 +1,4 @@
-"""Finite source-bound operation proof for the seven previously isolated art guards.
+"""Finite source-bound operation proof for the eight previously isolated art guards.
 
 Every lexical block/read call (even both sides of branches and code after a break)
 is counted for all enclosing constant loops. Coordinates use interval arithmetic.
@@ -8,6 +8,7 @@ ordinary scoped proof, no ability to change source silently.
 import ast,hashlib,re
 
 PINS={
+    'fantasy_astral_gate':'2511be7ac091d6c3cad3e2375864c45f2f989021afb9a82e675593ebbfd8bf2b',
     'fantasy_ashen_sky_observatory':'bebf0154e5d55d192c36de66b32840a04f77541dc5f30c8afccc1256f41bdad1',
     'fantasy_worldheart_suspended_forge':'910dd80d6bd3270d261f7c0294bdc8cde91f39f5e5a65a0689d0aebdc3979bd0',
     'fantasy_ancient_city':'2a7df460b65f3575b95a76230781ecbad987494c40aaae236b6d0eafa9a1c521',

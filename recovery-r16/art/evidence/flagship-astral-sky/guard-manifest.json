@@ -1,0 +1,27 @@
+{
+  "base": "0ad7c792620a6641ddc79214d4eb73ef977fe43f3e7a2532cfb3a2fde42643c1",
+  "candidate": "f7694b86072267242acfc5267d7f4e7b58fb547e35f9ff7fa1ac3a346e922146",
+  "candidate_files": 1591,
+  "root": "fantasy_astral_gate",
+  "authored_cells": 313329,
+  "base_columns": 321,
+  "groups": 8,
+  "exact_single_columns": 0,
+  "candidate_pads": 43,
+  "max_connected_slab_path": 12,
+  "max_support_depth": 12,
+  "max_selected_pad_columns": 32,
+  "bounds": [
+    -97,
+    -1,
+    -69,
+    97,
+    170,
+    55
+  ],
+  "outer_write_max_z": 24,
+  "outer_read_max_z": 25,
+  "diagnostic_max_writes": 314608,
+  "diagnostic_max_reads": 647979,
+  "script_sha256": "2511be7ac091d6c3cad3e2375864c45f2f989021afb9a82e675593ebbfd8bf2b"
+}
