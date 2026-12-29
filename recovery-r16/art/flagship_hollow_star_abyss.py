@@ -163,6 +163,75 @@ def abyss():
     v.box(-3,-48,-26,3,-48,-26,TEAL)
     v.box(-3,-48,-31,-3,-48,-27,GOLD)
     v.box(3,-48,-31,3,-48,-27,GOLD)
+    # Distinct exposed cavern entrance: a deep Gothic fractured-star gate
+    # with layered pylons and suspended ribs. Existing two approaches stay
+    # open; this reads as a ruined sanctuary embedded in rock, not a flat disk.
+    for side in (-1,1):
+        x=side*14;z=-48
+        v.box(x-4,0,z-4,x+4,0,z+4,SLATE)
+        v.octagon(x,z,1,16,5,OBSIDIAN,3)
+        v.octagon(x,z,1,15,2,AIR)
+        for yy in (5,11,16):v.octagon(x,z,yy,yy,6,CUT,4)
+        for yy in range(17,30+(side>0)*4):
+            rr=max(1,round(5*(1-(yy-17)/(13+(side>0)*4))**.65))
+            v.octagon(x,z,yy,yy,rr,TEAL if yy%3 else CUT,max(0,rr-2))
+        finial(v,x,z,30+(side>0)*4,GOLD)
+        # A rooted flying arch on each side connects adjacent dome ring.
+        for k in range(12):
+            yy=16+k;xx=side*(14+round(k*.6));zz=-48+round(k*1.6)
+            v.box(xx-1,yy,zz-1,xx+1,yy,zz+1,CUT)
+            if k%4==0:v.set(xx,yy+1,zz,AMETHYST)
+        v.box(side*21-2,27,-30,side*21+2,28,-27,CUT)
+    for z in (-49,-53):
+        arch(v,0,1,z,7,17,2,IVORY,GOLD)
+        v.box(-3,1,z-2,3,7,z+2,AIR)
+    # Star-shaped raised tympanum and keystone is anchored to the gate.
+    for x in range(-9,10):
+        for dy in range(-7,8):
+            d=math.hypot(x,dy)
+            if d<=7 and (d>5 or min(abs(x),abs(dy),abs(x-dy),abs(x+dy))<=1):
+                v.box(x,19+dy,-49,x,19+dy,-48,GOLD if d>4 else AMETHYST)
+    v.box(-9,19,-49,9,20,-48,CUT)
+    v.box(-2,17,-50,2,21,-49,AMETHYST);v.set(0,19,-51,LIGHT)
+    # Middle archive floors receive separate alcoves and purpose-specific
+    # furnishings; the lower maze passages and previous actor positions
+    # are kept open. Dark memorial and armory remain distinct.
+    for cx,cy,cz in ((-31,1,11),(31,1,11)):
+        v.box(cx-2,cy,cz-1,cx+2,cy,cz+1,WOOD)
+        v.set(cx,cy+1,cz,GOLD if cx<0 else AMETHYST)
+        v.box(cx-2,cy,cz+2,cx+2,cy+3,cz+2,BOOK)
+    for cx,cz in ((-30,18),(30,18)):
+        v.box(cx-2,-15,cz-2,cx+2,-15,cz+2,CUT)
+        for dx in (-2,2):pillar(v,cx+dx,cz,-14,-10,COLUMN,TEAL)
+        v.box(cx-1,-14,cz-1,cx+1,-13,cz+1,SLATE if cx<0 else DARK)
+        v.set(cx,-12,cz,GOLD if cx<0 else AMETHYST)
+    # Four independently furnished maze recesses on the middle stratum.
+    # No extra light sources near dark-mob chambers: the display materials
+    # are inert. Each recess is a separate architectural purpose.
+    v.box(-29,-16,-20,-21,-16,-13,CUT)
+    v.box(-28,-15,-19,-25,-15,-18,WOOD)
+    v.box(-23,-15,-19,-22,-12,-15,BOOK)
+    v.box(-27,-15,-14,-24,-14,-14,SLATE);v.set(-25,-13,-14,AMETHYST)
+    v.box(20,-16,-21,28,-16,-13,TEAL)
+    for z in (-19,-15):
+        pillar(v,26,z,-15,-10,COLUMN,OBSIDIAN)
+        v.box(25,-12,z-1,27,-11,z+1,GOLD)
+    v.box(21,-15,-19,23,-14,-17,CUT);v.set(22,-13,-18,RUBY)
+    v.box(-29,-16,13,-21,-16,20,IVORY)
+    v.box(-28,-15,15,-26,-13,18,SLATE)
+    v.box(-27,-12,16,-26,-12,17,GOLD)
+    v.box(-24,-15,15,-22,-15,18,WOOD)
+    v.box(21,-16,13,29,-16,20,OBSIDIAN)
+    v.box(22,-15,15,24,-15,17,IVORY)
+    v.column(23,16,-14,-11,CUT);v.set(23,-10,16,AMETHYST)
+    v.box(26,-15,16,28,-12,18,BOOK)
+    # Elaborate floor inlay in the two outer corridors, marking turns
+    # rather than changing the maze topology or widening paths.
+    for z in (-26,26):
+        for x in range(-19,20):
+            v.set(x,-16,z,TEAL if x%4 else GOLD)
+    # Preserve both original cave entrances and the actual walking route.
+    v.box(-3,1,-57,3,6,-45,AIR)
     v.goal('north star-lens terrace',4,-48,-29)
     for pos,mat in ((TRIAL,'trial_spawner'),(VAULT,'vault'),((0,-48,28),'chest')):
         x,y,z=pos
