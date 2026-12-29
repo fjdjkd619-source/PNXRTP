@@ -114,10 +114,17 @@
           "displayName": "Leviathan's Chainbreaker",
           "enchantments": [
             {
-              "id": 9,
+              "id": 29,
               "level": [
-                1,
+                3,
                 3
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                2,
+                2
               ]
             }
           ]
@@ -161,7 +168,11 @@
                 },
                 "ench": [
                   {
-                    "id": "9s",
+                    "id": "29s",
+                    "lvl": "3s"
+                  },
+                  {
+                    "id": "17s",
                     "lvl": "2s"
                   }
                 ]
@@ -217,9 +228,16 @@
           "displayName": "Keeper's Diving Helm",
           "enchantments": [
             {
-              "id": 9,
+              "id": 0,
               "level": [
-                1,
+                4,
+                4
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                3,
                 3
               ]
             }
@@ -264,8 +282,12 @@
                 },
                 "ench": [
                   {
-                    "id": "9s",
-                    "lvl": "2s"
+                    "id": "0s",
+                    "lvl": "4s"
+                  },
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
                   }
                 ]
               }
@@ -317,16 +339,7 @@
             1,
             1
           ],
-          "displayName": "Heart of the Leviathan",
-          "enchantments": [
-            {
-              "id": 9,
-              "level": [
-                1,
-                3
-              ]
-            }
-          ]
+          "displayName": "Heart of the Leviathan"
         },
         {
           "id": "leviathan_cage-4-echo-shard",
@@ -364,13 +377,7 @@
               "tag": {
                 "display": {
                   "Name": "Heart of the Leviathan"
-                },
-                "ench": [
-                  {
-                    "id": "9s",
-                    "lvl": "2s"
-                  }
-                ]
+                }
               }
             }
           },
@@ -425,8 +432,15 @@
             {
               "id": 9,
               "level": [
-                1,
+                3,
                 3
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                2,
+                2
               ]
             }
           ]
@@ -471,6 +485,10 @@
                 "ench": [
                   {
                     "id": "9s",
+                    "lvl": "3s"
+                  },
+                  {
+                    "id": "17s",
                     "lvl": "2s"
                   }
                 ]
@@ -526,9 +544,16 @@
           "displayName": "Diver's Deepstone Pick",
           "enchantments": [
             {
-              "id": 9,
+              "id": 15,
               "level": [
-                1,
+                5,
+                5
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                3,
                 3
               ]
             }
@@ -573,8 +598,12 @@
                 },
                 "ench": [
                   {
-                    "id": "9s",
-                    "lvl": "2s"
+                    "id": "15s",
+                    "lvl": "5s"
+                  },
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
                   }
                 ]
               }
