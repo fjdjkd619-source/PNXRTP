@@ -133,7 +133,7 @@ public final class RealTerraEnvelopeReadinessDiagnostic implements PnxGeneration
                 }else c.pinWarmGenerationCheckpoint(exteriorToken);
                 try{level.retainGenerationTask(c.getIndex());exterior.put(p,c);}catch(Throwable failure){c.unpinWarmGenerationCheckpoint(exteriorToken);throw failure;}
             }
-            var proof=NativeFrontierCheckpoint.armActualTerraFixture(level,runtime,claim,exterior,exteriorToken,(receipt,members)->{
+            NativeFrontierCheckpoint.Recorder recorder=(receipt,members)->{
                 var report=new StringBuilder(receipt.encode()).append('\n');
                 for(var e:new TreeMap<>(members).entrySet()){
                     var m=e.getValue();report.append(e.getKey().x()).append('\t').append(e.getKey().z()).append('\t').append(m.terrain());
@@ -141,12 +141,35 @@ public final class RealTerraEnvelopeReadinessDiagnostic implements PnxGeneration
                     report.append('\t').append(m.frozenExteriorActorSha256()==null?"-":m.frozenExteriorActorSha256()).append('\n');
                 }
                 Files.writeString(Path.of("real-terra-envelope-pending.tsv"),report.toString(),StandardOpenOption.CREATE_NEW);
-            });
+            };
+            boolean mixed=Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedCapture");
+            var warm=mixed?NativeFrontierCheckpoint.armActualTerraWarmFixture(level,runtime,claim,exterior,exteriorToken,recorder):null;
+            var proof=mixed?warm.actualPendingProof():NativeFrontierCheckpoint.armActualTerraFixture(level,runtime,claim,exterior,exteriorToken,recorder);
             must(proof.members().keySet().equals(physical.keySet())&&proof.receipt().reach()==reach&&proof.phase().phase()==org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.Phase.PENDING&&runtime.journal().stats().appliedChunkCount()==0,"actual native PENDING checkpoint did not stay held");
             System.out.printf("ACTUAL_REAL_TERRA_ENVELOPE_HELD owners=%d boundary=%d rawCells=%d reach=%d identity=%s ACK=0 no native effects or publication%n",closure.owners().size(),closure.boundary().size(),proof.cells(),reach,proof.receipt().identity());
+            if(mixed){
+                var batch=warm.start();
+                System.out.printf("ACTUAL_REAL_TERRA_MIXED_RUNNING direct=%d identity=%s ACK=0%n",batch.total(),proof.receipt().identity());
+                level.getScheduler().scheduleDelayedTask(()->pollMixed(warm,batch,System.nanoTime()+TimeUnit.SECONDS.toNanos(60)),1);
+            }
         }catch(Throwable failure){
             if(!claim.nativeCheckpointStarted())for(var c:exterior.values())try{c.unpinWarmGenerationCheckpoint(exteriorToken);level.releaseGenerationTask(c.getIndex());}catch(Throwable cleanup){failure.addSuppressed(cleanup);}
             if(failure instanceof Exception e)throw e;if(failure instanceof Error e)throw e;throw new IllegalStateException(failure);
+        }
+    }
+    private void pollMixed(NativeFrontierCheckpoint.WarmLease warm,org.powernukkitx.level.OwnedNormalUpdateBatch batch,long until){
+        try{
+            if(batch.hasFailed()){batch.drained().join();throw new IllegalStateException("actual native mixed batch failed");}
+            if(!warm.ready()){
+                if(System.nanoTime()-until>=0)throw new IOException("actual mixed drain deadline");
+                level.getScheduler().scheduleDelayedTask(()->pollMixed(warm,batch,until),1);return;
+            }
+            var observations=warm.captureActualMixedFixture();
+            Files.write(Path.of("real-terra-mixed-capture.tsv"),observations,StandardOpenOption.CREATE_NEW);
+            long changed=observations.stream().filter(s->s.startsWith("DIFF\t")).count(),scheduled=observations.stream().filter(s->s.startsWith("SCHEDULE\t")).count();
+            System.out.printf("ACTUAL_REAL_TERRA_MIXED_CAPTURED direct=%d changed=%d capturedSchedules=%d ACK=0 no settlement or publication%n",batch.total(),changed,scheduled);
+        }catch(Throwable failure){
+            System.err.println("ACTUAL_REAL_TERRA_MIXED_BLOCKED "+failure);failure.printStackTrace();
         }
     }
     private void fail(Throwable failure){List<Arrival> pending;synchronized(this){if(terminal)return;terminal=true;pending=List.copyOf(arrivals.values());}pending.forEach(a->a.result().completeExceptionally(failure));System.err.println("ACTUAL_REAL_TERRA_ENVELOPE_BLOCKED "+failure);failure.printStackTrace();}

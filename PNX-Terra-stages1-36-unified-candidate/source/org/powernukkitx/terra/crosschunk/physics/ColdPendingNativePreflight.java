@@ -481,6 +481,23 @@ public final class ColdPendingNativePreflight {
         return terrainDigest(new ChunkPos(c.getX(),c.getZ()),c,null,null,false);
     }
 
+    /** Bounded full native raw/live enumeration of actual held diagnostic
+     * differences. Observation only; no prediction or publication permission. */
+    static List<String> captureRawLiveDifferences(ChunkPos p,Chunk c,DB db,ReadOptions options)throws IOException{
+        var out=new ArrayList<String>();
+        for(int sy=-4;sy<=19;sy++){
+            var section=decode(db.get(LevelDBKeyUtil.CHUNK_SECTION_PREFIX.getKey(p.x(),p.z(),sy),options),sy);
+            for(int ly=0;ly<16;ly++)for(int z=0;z<16;z++)for(int x=0;x<16;x++)for(int layer=0;layer<2;layer++){
+                var raw=section==null?BlockAir.STATE:section.getBlockState(x,ly,z,layer);
+                var live=c.getBlockState(x,sy*16+ly,z,layer);
+                if(!raw.equals(live)){
+                    require(out.size()<4096,"actual native diff limit");
+                    out.add((p.x()*16+x)+"\t"+(sy*16+ly)+"\t"+(p.z()*16+z)+"\t"+layer+"\t"+raw.getIdentifier()+"\t"+HexFormat.of().formatHex(PnxBlockStateCodec.encode(raw))+"\t"+live.getIdentifier()+"\t"+HexFormat.of().formatHex(PnxBlockStateCodec.encode(live)));
+                }
+            }
+        }
+        return List.copyOf(out);
+    }
     static String terrainDigest(ChunkPos p,Chunk c,DB db,ReadOptions options,boolean raw)throws IOException{
         MessageDigest hash=sha();hash.update(TERRAIN_DOMAIN.getBytes(StandardCharsets.US_ASCII));
         var memo=new IdentityHashMap<BlockState,byte[]>();var coords=ByteBuffer.allocate(20);

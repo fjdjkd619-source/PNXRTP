@@ -781,7 +781,16 @@ public class Server {
             throw new IllegalStateException("Failed to complete world storage migrations", e);
         }
 
-        loadLevels();
+        try {
+            loadLevels();
+        } catch (RuntimeException | Error failure) {
+            // World admission can fail before network construction (including
+            // persisted generation quarantine). Never advertise or silently
+            // regenerate that world; close the resources already opened.
+            try { this.forceShutdown(); }
+            catch (RuntimeException | Error cleanup) { failure.addSuppressed(cleanup); }
+            throw failure;
+        }
 
         this.queryRegenerateEvent = new QueryRegenerateEvent(this, 5);
         this.getTickingAreaManager().loadAllTickingArea();
@@ -789,8 +798,7 @@ public class Server {
         if (this.getDefaultLevel() == null) {
             log.error(this.getLanguage().tr("nukkit.level.defaultError"));
             this.forceShutdown();
-
-            return;
+            throw new IllegalStateException("Default level could not be admitted");
         }
 
         this.autoSaveTicks = settings.baseSettings().autosaveDelay();
@@ -1088,7 +1096,7 @@ public class Server {
     public void shutdown() {
         this.beforeStop();
 
-        network.setState(NetworkState.STOPPING);
+        if (network != null) network.setState(NetworkState.STOPPING);
         isRunning.compareAndSet(true, false);
     }
 
@@ -1107,7 +1115,7 @@ public class Server {
             log.error("Exception while beforestop", e);
         }
 
-        network.setState(NetworkState.STOPPING);
+        if (network != null) network.setState(NetworkState.STOPPING);
         isRunning.compareAndSet(true, false);
 
         this.hasStopped = true;
@@ -1208,12 +1216,16 @@ public class Server {
 
         try {
             log.debug("Stopping network interfaces");
-            network.shutdown();
-            // Player saves are written on the login service, so they have to land before the database closes
+            if (network != null) network.shutdown();
+        } catch (Throwable e) {
+            log.error("Exception while stopping network interfaces", e);
+        }
+        try {
+            // Player saves have to land before the database closes.
             this.loginService.shutdown();
             serverDataDB.close();
         } catch (Throwable e) {
-            log.error("Exception while stopping network interfaces", e);
+            log.error("Exception while stopping login storage", e);
         }
 
         try {
@@ -3492,7 +3504,16 @@ public class Server {
             level.advanceWorldStartCount();
 
             this.levels.put(level.getId(), level);
-            level.initLevel();
+            try {
+                level.initLevel();
+            } catch (RuntimeException | Error failure) {
+                // Initialization has not admitted this level; do not save
+                // partly initialized physical chunks, especially held spawn.
+                level.setAutoSave(false);
+                try { level.close(); }
+                catch (RuntimeException | Error cleanup) { failure.addSuppressed(cleanup); }
+                throw failure;
+            }
             this.getPluginManager().callEvent(new LevelLoadEvent(level));
             level.setTickRate(getSettings().levelSettings().baseTickRate());
         }

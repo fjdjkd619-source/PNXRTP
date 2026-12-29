@@ -174,6 +174,26 @@ public final class NativeFrontierCheckpoint {
             return lease.dispatchForFixture();
         }
         public boolean ready()throws IOException{return lease.dispatchDrainedForFixture();}
+        public Observation actualPendingProof()throws IOException{
+            must(lease.realTerra,"not actual mixed fixture");return lease.proof();
+        }
+        public List<String> captureActualMixedFixture()throws Exception{
+            must(lease.realTerra&&Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedCapture")&&ready(),"actual mixed effects not drained");
+            must(lease.journal.stats().appliedChunkCount()==0,"actual mixed capture minted ACK");
+            var out=new ArrayList<String>();
+            var db=((LevelDBProvider)level.getProvider()).getStorage().getDb();
+            try(var snapshot=db.getSnapshot()){
+                var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+                for(var e:new TreeMap<>(lease.physical).entrySet())
+                    for(var delta:ColdPendingNativePreflight.captureRawLiveDifferences(e.getKey(),e.getValue(),db,opt)){
+                        must(lease.proof.receipt().owners().owners().contains(e.getKey())&&out.size()<4096,"actual mixed diff escaped bounded owner scope");
+                        out.add("DIFF\t"+delta);
+                    }
+            }
+            for(var i:lease.nativeScope.capturedLiquidScheduleForFixture())out.add("SCHEDULE\t"+i.x()+"\t"+i.y()+"\t"+i.z()+"\t"+i.layer()+"\t"+i.state().getIdentifier()+"\t"+HexFormat.of().formatHex(org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec.encode(i.state()))+"\t"+i.delay()+"\t"+i.priority()+"\t"+i.checkBlockWhenUpdate());
+            must(lease.journal.stats().appliedChunkCount()==0,"actual mixed capture unexpectedly applied");
+            return List.copyOf(out);
+        }
         public List<Level.NativeLiquidScheduledIntent> verifyLiquidCaptureFixture()throws Exception{
             must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidCaptureTest")&&ready(),"marked liquid capture required");
             // No block changes or actual scheduled queue mutations are allowed
@@ -295,6 +315,16 @@ public final class NativeFrontierCheckpoint {
         lease.verifyAgain();
         return new WarmLease(level,claim,lease,armed.ownerRetains());
     }
+    public static WarmLease armActualTerraWarmFixture(Level level,PnxGenerationJournalRuntime runtime,PnxGenerationJournalRuntime.PreparedGroupClaim claim,
+            Map<ChunkPos,Chunk> exterior,Object exteriorToken,Recorder recorder)throws IOException{
+        must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWarmTest")
+            &&Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedCapture"),"marked actual mixed capture required");
+        var armed=armWarm(level,runtime,claim,exterior,exteriorToken,recorder,true);
+        var scope=level.reserveWarmNativeEnvelope(armed.proof().hold(),armed.pins());
+        var lease=new ColdLease(level,runtime.journal(),runtime.worldKey(),claim.frontier().requested(),armed.physical(),armed.members(),armed.pins(),scope,armed.proof(),true);
+        lease.verifyAgain();
+        return new WarmLease(level,claim,lease,armed.ownerRetains());
+    }
     /** Cold exact physical retention only. Acquire before the first raw
      * proof; a failed proof rolls back all transient pins, not the disk hold. */
     public static final class ColdLease implements AutoCloseable {
@@ -307,19 +337,23 @@ public final class NativeFrontierCheckpoint {
         private final Map<Chunk,Object> warmPins;
         private final Level.ColdNativeEnvelopeReservation nativeScope;
         private final Observation proof;
+        private final boolean realTerra;
         private boolean runningAttempted;
         private Observation runningObservation;
         private GenerationEnvelopePhaseReceipt settledObservation;
         private Map<ChunkPos,String> settledExpected;
         private Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> settledFinalTicks;
         private ColdLease(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<Chunk,Object> warmPins,Level.ColdNativeEnvelopeReservation nativeScope,Observation proof){
+            this(level,journal,world,requested,physical,members,warmPins,nativeScope,proof,false);
+        }
+        private ColdLease(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<Chunk,Object> warmPins,Level.ColdNativeEnvelopeReservation nativeScope,Observation proof,boolean realTerra){
             this.level=level;this.journal=journal;this.world=world;this.requested=List.copyOf(requested);this.physical=Map.copyOf(physical);this.members=Map.copyOf(members);
-            this.warmPins=Map.copyOf(warmPins);this.nativeScope=nativeScope;this.proof=proof;
+            this.warmPins=Map.copyOf(warmPins);this.nativeScope=nativeScope;this.proof=proof;this.realTerra=realTerra;
         }
         public Observation proof(){nativeScope.requireExact();if(runningAttempted)throw new IllegalStateException("PENDING observation expired");return proof;}
         public void verifyAgain()throws IOException{
             nativeScope.requireExact();must(!runningAttempted,"PENDING observation expired");
-            must(proof.equals(observe(level,journal,world,requested,proof.receipt(),physical,members,warmPins)),"cold envelope proof changed within exact lease");
+            must(proof.equals(observePhase(level,journal,world,requested,proof.receipt(),physical,members,warmPins,proof.phase(),realTerra)),"cold envelope proof changed within exact lease");
             nativeScope.requireExact();
         }
         /** Marked pre-effect RUNNING checkpoint only. No effect permit or
@@ -330,7 +364,7 @@ public final class NativeFrontierCheckpoint {
             var phase=nativeScope.markRunningDurable();
             must(phase.equals(proof.phase().begin()),"unexpected native RUNNING receipt");
             nativeScope.requireExact();
-            var observed=observePhase(level,journal,world,requested,proof.receipt(),physical,members,warmPins,phase);
+            var observed=observePhase(level,journal,world,requested,proof.receipt(),physical,members,warmPins,phase,realTerra);
             nativeScope.requireExact();
             runningObservation=observed;
             return observed;
@@ -362,7 +396,7 @@ public final class NativeFrontierCheckpoint {
                 must(active==runningObservation.hold().effectOwners().size()&&active+frontier==physical.size(),"missing inspection roles");
                 nativeScope.requireInspection();
             }finally{nativeScope.finishEffectOwnerInspection();}
-            must(runningObservation.equals(observePhase(level,journal,world,requested,runningObservation.receipt(),physical,members,warmPins,phase)),"role inspection changed raw/live RUNNING proof");
+            must(runningObservation.equals(observePhase(level,journal,world,requested,runningObservation.receipt(),physical,members,warmPins,phase,realTerra)),"role inspection changed raw/live RUNNING proof");
             nativeScope.requireExact();
         }
         /** Test-only native dispatch. Roots come only from the actual
@@ -371,7 +405,7 @@ public final class NativeFrontierCheckpoint {
             must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeDispatchTest")&&runningObservation!=null,
                     "marked same-scope RUNNING dispatch fixture required");
             var phase=runningObservation.phase();
-            must(runningObservation.equals(observePhase(level,journal,world,requested,runningObservation.receipt(),physical,members,warmPins,phase)),
+            must(runningObservation.equals(observePhase(level,journal,world,requested,runningObservation.receipt(),physical,members,warmPins,phase,realTerra)),
                     "RUNNING observation changed before dispatch");
             var source=ColdBoundaryWalEvidence.readPending(journal,runningObservation.receipt().owners(),world,requested,runningObservation.receipt().reach());
             var boundaryPlan=InitialPhysicsOwnerClosure.planWithInboundBoundary(requested,source.projections());
@@ -381,7 +415,8 @@ public final class NativeFrontierCheckpoint {
                     &&plan.activeRoots().size()==runningObservation.receipt().owners().activeRootCount(),"exact dispatch roots differ");
             ColdBoundaryWalEvidence.verifyAgain(journal,source);
             nativeScope.beginEffectOwnerInspection(phase);
-            if(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidCaptureTest"))nativeScope.enableLiquidScheduleCaptureForFixture();
+            if(realTerra)nativeScope.enableActualMixedCaptureForFixture();
+            else if(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidCaptureTest"))nativeScope.enableLiquidScheduleCaptureForFixture();
             // Reject both an exterior root and a direct crossing into an
             // exterior subject before any effect batch can be admitted.
             var outside=physical.keySet().stream().filter(p->!plan.owners().contains(p)).sorted().findFirst().orElseThrow();
@@ -410,7 +445,7 @@ public final class NativeFrontierCheckpoint {
             if(!nativeScope.effectsDrained())return false;
             var receipt=runningObservation.receipt();
             var source=ColdBoundaryWalEvidence.readPending(journal,receipt.owners(),world,requested,receipt.reach());
-            receipt.verify(journal,world,requested,0,fixturePolicy(level,world),frontier(receipt.owners(),members));
+            receipt.verify(journal,world,requested,realTerra?256:0,realTerra?actualTerraPolicy(level,journal,world):fixturePolicy(level,world),frontier(receipt.owners(),members));
             var db=((LevelDBProvider)level.getProvider()).getStorage().getDb();
             try(var snapshot=db.getSnapshot()){
                 var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
@@ -421,8 +456,16 @@ public final class NativeFrontierCheckpoint {
                     must(extra.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(runningObservation.phase().encode())
                         &&extra.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(runningObservation.hold().encode())
                         &&extra.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode()),"dispatch changed durable metadata "+p);
-                    for(var unsupported:List.of(LevelDBKeyUtil.BLOCK_ENTITIES,LevelDBKeyUtil.ENTITIES,LevelDBKeyUtil.LEGACY_TERRAIN))
+                    for(var unsupported:List.of(LevelDBKeyUtil.ENTITIES,LevelDBKeyUtil.LEGACY_TERRAIN))
                         must(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"dispatch persisted unexpected actors "+p);
+                    var tiles=db.get(LevelDBKeyUtil.BLOCK_ENTITIES.getKey(p.x(),p.z()),opt);
+                    if(m.frozenExteriorActorSha256()==null)must(tiles==null&&c.getBlockEntities().isEmpty(),"dispatch unexpected native tile "+p);
+                    else{
+                        must(realTerra&&!receipt.owners().owners().contains(p)&&tiles!=null&&sha(tiles).equals(m.frozenExteriorActorSha256()),"dispatch changed frozen exterior tile "+p);
+                        var frozen=c.getFrozenWarmExteriorBeehiveNbt(warmPins.get(c));
+                        must(frozen!=null&&org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockEntityNbtCodec.decode(tiles).equals(frozen),"dispatch frozen raw/live actor differs "+p);
+                    }
+                    must(c.getEntities().isEmpty(),"dispatch leftover live actor "+p);
                     NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,m.ticks());
                     must(ColdPendingNativePreflight.terrainDigest(p,c,db,opt,true).equals(m.terrain()),"dispatch escaped durable RUNNING terrain "+p);
                     if(!receipt.owners().owners().contains(p))must(ColdPendingNativePreflight.terrainDigest(p,c,db,opt,false).equals(m.terrain()),"dispatch changed immutable exterior "+p);

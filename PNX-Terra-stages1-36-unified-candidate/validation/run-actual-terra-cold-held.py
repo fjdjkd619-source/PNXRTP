@@ -11,7 +11,8 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  for n in ('core','held','jdk','output'):p.add_argument(n,type=pathlib.Path)
  p.add_argument('--detached',action='store_true',help='separate default flat bootstrap; inspect actual held Level without invoking initLevel; not ordinary startup')
- a=p.parse_args();core,held,jdk,out=(getattr(a,n).resolve() for n in ('core','held','jdk','output'));assert not out.exists()
+ p.add_argument('--expect-startup-refusal',action='store_true',help='negative control only: held spawn must produce exit1 before network, with unchanged WAL; not cold recovery')
+ a=p.parse_args();assert not (a.detached and a.expect_startup_refusal);core,held,jdk,out=(getattr(a,n).resolve() for n in ('core','held','jdk','output'));assert not out.exists()
  result=json.loads((held/'result.json').read_text());assert result['verdict']=='HELD' and result['native_hold'] and result['exterior_beehive'] and result['child_exit']==-9
  source=held/'world-fixture';adapter=held/'PNX-Terra-1.0.0.jar';assert sha(adapter)==sha(source/'plugins/PNX-Terra-1.0.0.jar')
  out.mkdir();w=out/'world-fixture';w.mkdir();shutil.copytree(source/'worlds/world',w/('held-level/world' if a.detached else 'worlds/world'));shutil.copytree(source/'resource_packs',w/'resource_packs')
@@ -40,7 +41,10 @@ def main():
     data=log.read_text(errors='replace')
     if 'ACTUAL_TERRA_COLD_HELD_PASS ' in data:verdict='PASS';break
     if 'ACTUAL_TERRA_COLD_HELD_FAIL' in data:verdict='FAIL';break
-    if proc.poll() is not None:verdict='UNEXPECTED_EXIT';break
+    if proc.poll() is not None:
+     verdict='UNEXPECTED_EXIT'
+     if a.expect_startup_refusal and proc.returncode==1 and 'Persistently held generation chunk requires explicit recovery' in data and 'Fatal server startup/runtime failure' in data and 'Done (' not in data and 'Network is RakNet' not in data and 'NullPointerException' not in data:verdict='HELD_STARTUP_REFUSED'
+     break
     time.sleep(1)
    if proc.poll() is None:
     try:
@@ -48,7 +52,7 @@ def main():
      assert pathlib.Path(f'/proc/{proc.pid}/cwd').resolve()==w
     finally:proc.kill();proc.wait(timeout=30)
    res={'verdict':verdict,'seconds':round(time.monotonic()-start,2),'childExit':proc.returncode,'coreSHA':sha(core),'adapterSHA':sha(adapter),'walBefore':before,'walAfter':sha(wal),'originalWalUnchanged':sha(orig)==before,'mode':'detached-not-normal-startup' if a.detached else 'ordinary-cold-startup','scope':'copied actual cold hold only; no effects, ACK, native release, player or host'}
-   (out/'result.json').write_text(json.dumps(res,indent=2));print(json.dumps(res),flush=True);assert verdict=='PASS' and res['walBefore']==res['walAfter'] and res['originalWalUnchanged']
+   (out/'result.json').write_text(json.dumps(res,indent=2));print(json.dumps(res),flush=True);assert verdict==('HELD_STARTUP_REFUSED' if a.expect_startup_refusal else 'PASS') and res['walBefore']==res['walAfter'] and res['originalWalUnchanged']
   finally:
    if proc.poll() is None:proc.kill();proc.wait(timeout=30)
 if __name__=='__main__':main()

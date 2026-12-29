@@ -17,3 +17,22 @@ all 59 author aliases in 8 pages; no placement WAL created.
 Actual full reach ordinary generation remains red; this is a private
 diagnostic kit, not a playable or live-deployment acceptance. All final
 artistic/biome/natural generation/client/host gates remain open.
+
+Final selected private diagnostic archive v3: 118168214 bytes, 1741 archive
+members, SHA256 ebee064559cde1ba86d9ac3d7b6b06e973f96516d6c85bf90bba96f89d8aafd1.
+All archived file hashes verified; includes actual flat boot and exact native
+catalog registry evidence and both distinct held normal-start refusal / detached
+cold evidence. No experimental mode enabled. Private user delivery only.
+
+Independent actual native item test on the 59 pinned author aliases:
+246/246 table and 984/984 exact rotated chest literals parsed by
+PNXWorldHandle with byte-equivalent authored SNBT. 746 alternatives all
+validated by PnxStructureLoot; 15,744 independent instance outcomes (64 per
+table) match a separate Python SHA256 rejection-sampling oracle exactly.
+246/246 tables show variable inventories; 25,308 selected native stacks.
+16 entries are swords at exactly 20% each, observed 226/1,024 selections
+(22.07%, finite sample). Same-instance resolution identical for each;
+concrete typed NBT contains Items, never the authored marker. This does not
+prove natural placement or cold persistence of all these chests. Input
+TSV SHA e66554189fc24fc73a8d60b51eb98781e6f974ecfd8b6bbbe3dba7ee71840c18,
+native output SHA c12287d36ffcb6bec92520c092795ceffd6477ab712247963edb97f9ec7fd7ac.

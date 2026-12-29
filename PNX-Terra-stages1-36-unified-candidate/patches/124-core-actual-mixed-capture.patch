@@ -1,0 +1,93 @@
+diff --git a/src/main/java/org/powernukkitx/level/Level.java b/src/main/java/org/powernukkitx/level/Level.java
+index 49623c3..46c2227 100644
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -3417,8 +3417,29 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+         }
+         if(layer==0&&envelope!=null&&envelope.captureLiquidSchedule&&block instanceof BlockFlowingWater
+                 &&(block.getId().equals(BlockID.WATER)||block.getId().equals(BlockID.FLOWING_WATER)))return;
++        if(layer==0&&envelope!=null&&envelope.captureActualMixed){
++            // Exact marked scope only; repeat these native-read guards at
++            // admission, callback dispatch and every derived normal update.
++            if(block.getClass()==BlockGranite.class)return;
++            if(block.getClass()==BlockMagma.class){
++                var up=block.up();
++                if(up instanceof BlockFlowingWater water&&(water.getLiquidDepth()==0||water.getLiquidDepth()==8))
++                    throw new IllegalStateException("Actual mixed magma would form bubble column");
++                return;
++            }
++            if(block.getClass()==BlockLava.class||block.getClass()==BlockFlowingLava.class){
++                var down=block.down();
++                for(var face:BlockFace.getValues())if(face!=BlockFace.DOWN){
++                    var side=block.getSide(face);
++                    if(side instanceof BlockFlowingWater||side.getLevelBlockAtLayer(1) instanceof BlockFlowingWater
++                        ||down instanceof BlockSoulSoil&&side instanceof BlockBlueIce)
++                        throw new IllegalStateException("Actual mixed lava would mix");
++                }
++                return;
++            }
++        }
+         if(layer!=0||!Set.of(BlockID.AIR,BlockID.STONE,BlockID.GRAVEL).contains(block.getId()))
+-            throw new IllegalStateException("Unsupported private cold normal material");
++            throw new IllegalStateException("Unsupported private cold normal material "+block.getId()+" layer="+layer+" at "+block.getFloorX()+","+block.getFloorY()+","+block.getFloorZ());
+     }
+ 
+     /** First marked layer-one case: still source water in an exact native
+@@ -3735,7 +3756,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+         private final Thread ownerThread;
+         private boolean closed,activationPreparing,inspectionActive,dispatchActive,settlementAttempted,settling;
+         private OwnedNormalUpdateBatch batch;
+-        private boolean captureLiquidSchedule,captureWaterloggedSchedule,liquidSealAttempted,liquidSchedulesSealed,scheduleSealing;
++        private boolean captureLiquidSchedule,captureWaterloggedSchedule,captureActualMixed,liquidSealAttempted,liquidSchedulesSealed,scheduleSealing;
+         private Chunk scheduleSealMember;
+         private final List<NativeLiquidScheduledIntent> capturedLiquidSchedules=new ArrayList<>();
+         private GenerationEnvelopePhaseReceipt runningPhase,requestedSettled,settledPhase;
+@@ -3858,11 +3879,27 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+                     ||!level.getGameplaySettings().enableLiquidFlow())throw new IllegalStateException("Marked warm native liquid capture required");
+             captureLiquidSchedule=true;captureWaterloggedSchedule=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWaterloggedCaptureTest");
+         }
++        /** Real full-reach mixed diagnostic capture only. No queue seal,
++         * settlement or publication capability can be obtained in this mode. */
++        public void enableActualMixedCaptureForFixture(){
++            requireInspection();
++            if(!warm()||captureLiquidSchedule||dispatchActive||batch!=null
++                ||!Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedCapture")
++                ||!Boolean.getBoolean("pnxterra.testOnly.realEnvelopeReadiness")
++                ||!Boolean.getBoolean("pnxterra.testOnly.realEnvelopeHold")
++                ||!level.getGameplaySettings().enableLiquidFlow()
++                ||!level.getGameplaySettings().enableBlockGravity())
++                throw new IllegalStateException("Marked actual mixed capture required");
++            captureLiquidSchedule=true;captureActualMixed=true;
++        }
+         private void captureLiquidSchedule(Block block,Vector3 position,int delay,int priority,boolean checkArea,boolean checkBlockWhenUpdate){
+             requireDispatchRoles();
+-            if(!captureLiquidSchedule||liquidSealAttempted||batch==null||level.ownedNormalEffect.get()!=batch||Boolean.TRUE.equals(level.ownedActorNormalEffect.get())
+-                    ||!(block instanceof BlockFlowingWater)||!(block.getId().equals(BlockID.WATER)||block.getId().equals(BlockID.FLOWING_WATER))
+-                    ||block.getLevel()!=level||(block.layer!=0&&!(captureWaterloggedSchedule&&stablePrivateWaterloggedSource(block,this)))||!checkArea||!checkBlockWhenUpdate||priority!=0||delay!=block.tickRate()||delay!=5
++            boolean water=block instanceof BlockFlowingWater&&(block.getId().equals(BlockID.WATER)||block.getId().equals(BlockID.FLOWING_WATER));
++            boolean lava=captureActualMixed&&(block.getClass()==BlockLava.class||block.getClass()==BlockFlowingLava.class);
++            if(!captureLiquidSchedule||liquidSealAttempted||batch==null||level.ownedNormalEffect.get()!=batch
++                    ||!captureActualMixed&&Boolean.TRUE.equals(level.ownedActorNormalEffect.get())
++                    ||!water&&!lava
++                    ||block.getLevel()!=level||(block.layer!=0&&!(captureWaterloggedSchedule&&stablePrivateWaterloggedSource(block,this)))||!checkArea||!checkBlockWhenUpdate||priority!=0||delay!=block.tickRate()||delay!=(lava?30:5)
+                     ||block.getFloorX()!=position.getFloorX()||block.getFloorY()!=position.getFloorY()||block.getFloorZ()!=position.getFloorZ()
+                     ||capturedLiquidSchedules.size()>=8192)
+                 throw new IllegalStateException("Unsupported private native scheduled effect");
+@@ -3880,7 +3917,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+          * occurs here; the separate held SETTLED sync owns durability. */
+         public void sealCapturedLiquidScheduleForFixture(long sealClock,List<NativeLiquidScheduledIntent> independentlyMatched)throws Exception{
+             requireDispatchRoles();
+-            if(!Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidSealTest")||!captureLiquidSchedule||liquidSealAttempted||liquidSchedulesSealed||scheduleSealing
++            if(captureActualMixed||!Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidSealTest")||!captureLiquidSchedule||liquidSealAttempted||liquidSchedulesSealed||scheduleSealing
+                     ||settlementAttempted||!effectsDrained()||sealClock!=level.getCurrentTick()||!capturedLiquidSchedules.equals(List.copyOf(independentlyMatched))
+                     ||capturedLiquidSchedules.isEmpty())throw new IllegalStateException("Unverified native liquid queue seal");
+             var byOwner=new TreeMap<Long,List<NativeLiquidScheduledIntent>>();
+@@ -3945,7 +3982,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+         public GenerationEnvelopePhaseReceipt settleEffectsDurable(String effectsSha256,
+                 OwnedNormalUpdateBatch.BeforeFirstEffect verifyFinal)throws Exception{
+             requireDispatchRoles();Objects.requireNonNull(verifyFinal,"independent final witness");
+-            if(captureLiquidSchedule&&!liquidSchedulesSealed)throw new IllegalStateException("Captured liquid schedules lack a durable queue seal");
++            if(captureActualMixed||captureLiquidSchedule&&!liquidSchedulesSealed)throw new IllegalStateException("Captured liquid schedules lack a durable queue seal");
+             if(settlementAttempted||level.nativeEnvelopeAccess.get()!=null||level.coldGenerationAccess.get()!=null
+                     ||!effectsDrained()||!(level.getProvider() instanceof LevelDBProvider provider))
+                 throw new IllegalStateException("Native envelope not ready for held settlement");

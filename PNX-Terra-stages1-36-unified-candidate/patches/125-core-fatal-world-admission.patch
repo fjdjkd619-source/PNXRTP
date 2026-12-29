@@ -1,0 +1,118 @@
+diff --git a/src/main/java/org/powernukkitx/PowerNukkitX.java b/src/main/java/org/powernukkitx/PowerNukkitX.java
+index 6cf5f79..b8fc6f1 100644
+--- a/src/main/java/org/powernukkitx/PowerNukkitX.java
++++ b/src/main/java/org/powernukkitx/PowerNukkitX.java
+@@ -242,13 +242,15 @@ public class PowerNukkitX {
+             }
+         }
+ 
++        int serverExitStatus = 0;
+         try {
+             if (TITLE) {
+                 System.out.print((char) 0x1b + "]0;PowerNukkitX is starting up..." + (char) 0x07);
+             }
+             new Server(PATH, DATA_PATH, PLUGIN_PATH, language, wizardConfig);
+         } catch (Throwable t) {
+-            log.error("", t);
++            serverExitStatus = 1;
++            log.error("Fatal server startup/runtime failure", t);
+         }
+ 
+         if (TITLE) {
+@@ -270,7 +272,7 @@ public class PowerNukkitX {
+             System.out.print((char) 0x1b + "]0;Server Stopped" + (char) 0x07);
+         }
+         LogManager.shutdown();
+-        Runtime.getRuntime().halt(0); // force exit
++        Runtime.getRuntime().halt(serverExitStatus); // retain fatal failure status
+     }
+ 
+     private static void trainAotCache() {
+diff --git a/src/main/java/org/powernukkitx/Server.java b/src/main/java/org/powernukkitx/Server.java
+index 0ddb034..323def1 100644
+--- a/src/main/java/org/powernukkitx/Server.java
++++ b/src/main/java/org/powernukkitx/Server.java
+@@ -781,7 +781,16 @@ public class Server {
+             throw new IllegalStateException("Failed to complete world storage migrations", e);
+         }
+ 
+-        loadLevels();
++        try {
++            loadLevels();
++        } catch (RuntimeException | Error failure) {
++            // World admission can fail before network construction (including
++            // persisted generation quarantine). Never advertise or silently
++            // regenerate that world; close the resources already opened.
++            try { this.forceShutdown(); }
++            catch (RuntimeException | Error cleanup) { failure.addSuppressed(cleanup); }
++            throw failure;
++        }
+ 
+         this.queryRegenerateEvent = new QueryRegenerateEvent(this, 5);
+         this.getTickingAreaManager().loadAllTickingArea();
+@@ -789,8 +798,7 @@ public class Server {
+         if (this.getDefaultLevel() == null) {
+             log.error(this.getLanguage().tr("nukkit.level.defaultError"));
+             this.forceShutdown();
+-
+-            return;
++            throw new IllegalStateException("Default level could not be admitted");
+         }
+ 
+         this.autoSaveTicks = settings.baseSettings().autosaveDelay();
+@@ -1088,7 +1096,7 @@ public class Server {
+     public void shutdown() {
+         this.beforeStop();
+ 
+-        network.setState(NetworkState.STOPPING);
++        if (network != null) network.setState(NetworkState.STOPPING);
+         isRunning.compareAndSet(true, false);
+     }
+ 
+@@ -1107,7 +1115,7 @@ public class Server {
+             log.error("Exception while beforestop", e);
+         }
+ 
+-        network.setState(NetworkState.STOPPING);
++        if (network != null) network.setState(NetworkState.STOPPING);
+         isRunning.compareAndSet(true, false);
+ 
+         this.hasStopped = true;
+@@ -1208,12 +1216,16 @@ public class Server {
+ 
+         try {
+             log.debug("Stopping network interfaces");
+-            network.shutdown();
+-            // Player saves are written on the login service, so they have to land before the database closes
++            if (network != null) network.shutdown();
++        } catch (Throwable e) {
++            log.error("Exception while stopping network interfaces", e);
++        }
++        try {
++            // Player saves have to land before the database closes.
+             this.loginService.shutdown();
+             serverDataDB.close();
+         } catch (Throwable e) {
+-            log.error("Exception while stopping network interfaces", e);
++            log.error("Exception while stopping login storage", e);
+         }
+ 
+         try {
+@@ -3492,7 +3504,16 @@ public class Server {
+             level.advanceWorldStartCount();
+ 
+             this.levels.put(level.getId(), level);
+-            level.initLevel();
++            try {
++                level.initLevel();
++            } catch (RuntimeException | Error failure) {
++                // Initialization has not admitted this level; do not save
++                // partly initialized physical chunks, especially held spawn.
++                level.setAutoSave(false);
++                try { level.close(); }
++                catch (RuntimeException | Error cleanup) { failure.addSuppressed(cleanup); }
++                throw failure;
++            }
+             this.getPluginManager().callEvent(new LevelLoadEvent(level));
+             level.setTickRate(getSettings().levelSettings().baseTickRate());
+         }

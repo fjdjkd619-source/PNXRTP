@@ -1,0 +1,1 @@
+CI 52618733386 job 162827457707: full core compile and tests report BUILD SUCCESSFUL, then strict staged adapter provenance rejects RealTerraEnvelopeReadinessDiagnostic.java (candidate-match104, unexpected1, upstream-only16). Correct actual staging install and cmp; do not whitelist source drift.

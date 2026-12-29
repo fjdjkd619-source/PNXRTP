@@ -371,6 +371,10 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/122b-core-resource-pack-order.patch"
   git -C "$PNX" apply --check "$ROOT/patches/123-core-frozen-exterior-beehive.patch"
   git -C "$PNX" apply "$ROOT/patches/123-core-frozen-exterior-beehive.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/124-core-actual-mixed-capture.patch"
+  git -C "$PNX" apply "$ROOT/patches/124-core-actual-mixed-capture.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/125-core-fatal-world-admission.patch"
+  git -C "$PNX" apply "$ROOT/patches/125-core-fatal-world-admission.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"
@@ -412,6 +416,7 @@ for file in \
   "crosschunk/scheduler/CrossChunkDependencyScheduler.java" \
   "crosschunk/finalize/ChunkFinalizationCoordinator.java" \
   "crosschunk/finalize/PnxCrossChunkFinalizer.java" \
+  "crosschunk/finalize/RealTerraEnvelopeReadinessDiagnostic.java" \
   "crosschunk/lifecycle/PlacementScopeLifecycle.java" \
   "crosschunk/lifecycle/RuntimeCloseSequence.java"; do
   install -D "$ROOT/source/org/powernukkitx/terra/$file" \
@@ -423,6 +428,7 @@ for file in \
   "crosschunk/scheduler/CrossChunkDependencyScheduler.java" \
   "crosschunk/finalize/ChunkFinalizationCoordinator.java" \
   "crosschunk/finalize/PnxCrossChunkFinalizer.java" \
+  "crosschunk/finalize/RealTerraEnvelopeReadinessDiagnostic.java" \
   "crosschunk/lifecycle/PlacementScopeLifecycle.java" \
   "crosschunk/lifecycle/RuntimeCloseSequence.java"; do
   cmp "$ROOT/source/org/powernukkitx/terra/$file" \

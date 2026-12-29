@@ -1,0 +1,1 @@
+INITIAL_AUTHOR_NATIVE_LOOT_PASS roots=59 tables=246 entries=746 instances=15744 variableTables=246 stacks=25308 exact20SwordEntries=16 exact20SwordSelections=226

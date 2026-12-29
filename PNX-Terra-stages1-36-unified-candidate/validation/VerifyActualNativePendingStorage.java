@@ -20,12 +20,13 @@ import org.powernukkitx.terra.crosschunk.physics.InitialPhysicsNativeFrontierRec
 public final class VerifyActualNativePendingStorage {
     private static void must(boolean v,String s)throws IOException{if(!v)throw new IOException(s);}
     public static void main(String[] args)throws Exception{
-        if(args.length!=3&&args.length!=4)throw new IllegalArgumentException("stopped actual Terra db, new raw-copy path, independent PENDING TSV [new raw-key SHA TSV]");
+        boolean running=args.length==5&&args[4].equals("--running");
+        if(args.length!=3&&args.length!=4&&!running)throw new IllegalArgumentException("stopped actual Terra db, new raw-copy path, independent PENDING TSV [new raw-key SHA TSV [--running]]");
         var keyHashes=new ArrayList<String>();
         var rows=Files.readAllLines(Path.of(args[2]));var receipt=InitialPhysicsNativeFrontierReceipt.decode(rows.getFirst());
         must(receipt.reach()==256,"real full loaded dependency reach required");
         var hold=GenerationPublicationHold.createEnvelope(receipt.identity(),receipt.owners().owners().stream().map(p->new GenerationPublicationHold.Owner(p.x(),p.z())).toList());
-        var pending=GenerationEnvelopePhaseReceipt.pending(hold);
+        var pending=GenerationEnvelopePhaseReceipt.pending(hold);var phase=running?pending.begin():pending;
         var expected=new TreeMap<ChunkPos,String[]>();
         for(var row:rows.subList(1,rows.size())){var cols=row.split("\\t",-1);must(cols.length==12,"invalid independent PENDING row");var p=new ChunkPos(Integer.parseInt(cols[0]),Integer.parseInt(cols[1]));must(expected.put(p,cols)==null,"duplicate row");}
         var memberSet=new TreeSet<ChunkPos>();for(var p:hold.owners())memberSet.add(new ChunkPos(p.x(),p.z()));
@@ -40,7 +41,7 @@ public final class VerifyActualNativePendingStorage {
                 must(LevelDBMigrationVersionStore.isRuntimeCurrent(org.powernukkitx.nbt.tag.CompoundTag.fromNetwork(meta))&&!meta.containsKey("pendingNormalTickBlocks")
                     &&meta.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode())
                     &&meta.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())
-                    &&meta.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(pending.encode()),"actual PENDING metadata mismatch "+p);
+                    &&meta.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(phase.encode()),"actual held phase metadata mismatch "+p);
                 var ver=db.get(LevelDBKeyUtil.VERSION.getKey(x,z),opts);var fin=db.get(LevelDBKeyUtil.CHUNK_FINALIZED_STATE.getKey(x,z),opts);
                 var av=db.get(LevelDBKeyUtil.ACTOR_DIGEST_VERSION.getKey(x,z),opts);var actors=db.get(LevelDBActorStorage.getDigestKey(x,z,DimensionEnum.OVERWORLD.getDimensionData()),opts);
                 must(ver!=null&&ver.length==1&&(ver[0]&255)==IChunk.VERSION&&fin!=null&&fin.length==4&&ByteBuffer.wrap(fin).order(ByteOrder.LITTLE_ENDIAN).getInt()==2&&av!=null&&av.length==1&&av[0]==0&&actors!=null&&actors.length==0,"actual native chunk/actor version "+p);
@@ -59,7 +60,7 @@ public final class VerifyActualNativePendingStorage {
                 for(var key:keys){checked++;var bytes=db.get(key,opts);if(bytes!=null)present++;keyHashes.add(x+"\t"+z+"\t"+HexFormat.of().formatHex(key)+"\t"+(bytes==null?"absent":HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes))));}
             }
         }
-        must(checked==588&&keyHashes.size()==600,"wrong complete known-key inventory");if(args.length==4)Files.write(Path.of(args[3]),keyHashes,StandardOpenOption.CREATE_NEW);
-        System.out.printf("ACTUAL_RAW_NATIVE_PENDING_PASS members=12 owners=4 boundary=8 reach=256 knownKeys=%d present=%d exactScheduled=%d exactRandom=%d frozenExteriorTiles=%d identity=%s%n",checked,present,scheduled,random,tiles,receipt.identity());
+        must(checked==588&&keyHashes.size()==600,"wrong complete known-key inventory");if(args.length>=4)Files.write(Path.of(args[3]),keyHashes,StandardOpenOption.CREATE_NEW);
+        System.out.printf("ACTUAL_RAW_NATIVE_%s_PASS members=12 owners=4 boundary=8 reach=256 knownKeys=%d present=%d exactScheduled=%d exactRandom=%d frozenExteriorTiles=%d identity=%s%n",running?"RUNNING":"PENDING",checked,present,scheduled,random,tiles,receipt.identity());
     }
 }

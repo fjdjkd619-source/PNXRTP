@@ -242,13 +242,15 @@ public class PowerNukkitX {
             }
         }
 
+        int serverExitStatus = 0;
         try {
             if (TITLE) {
                 System.out.print((char) 0x1b + "]0;PowerNukkitX is starting up..." + (char) 0x07);
             }
             new Server(PATH, DATA_PATH, PLUGIN_PATH, language, wizardConfig);
         } catch (Throwable t) {
-            log.error("", t);
+            serverExitStatus = 1;
+            log.error("Fatal server startup/runtime failure", t);
         }
 
         if (TITLE) {
@@ -270,7 +272,7 @@ public class PowerNukkitX {
             System.out.print((char) 0x1b + "]0;Server Stopped" + (char) 0x07);
         }
         LogManager.shutdown();
-        Runtime.getRuntime().halt(0); // force exit
+        Runtime.getRuntime().halt(serverExitStatus); // retain fatal failure status
     }
 
     private static void trainAotCache() {

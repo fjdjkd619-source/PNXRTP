@@ -1,0 +1,12 @@
+{
+  "verdict": "HELD_STARTUP_REFUSED",
+  "seconds": 13.01,
+  "childExit": 1,
+  "coreSHA": "1297d1a76d09442ec01a6f3d529600f0c646e67be15b311dc8e818f08226d8f2",
+  "adapterSHA": "e2ee17a0c9c816b93feea329c5e3a9a0d06760a309ce3a32a0cf0d1a201d6f34",
+  "walBefore": "6db94e46e49fc35d3353ddfdcf761c0b7944b6aaee6985825a4d43abbf46227d",
+  "walAfter": "6db94e46e49fc35d3353ddfdcf761c0b7944b6aaee6985825a4d43abbf46227d",
+  "originalWalUnchanged": true,
+  "mode": "ordinary-cold-startup",
+  "scope": "copied actual cold hold only; no effects, ACK, native release, player or host"
+}
