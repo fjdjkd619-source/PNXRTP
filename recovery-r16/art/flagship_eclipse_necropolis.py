@@ -45,6 +45,26 @@ def eclipse_necropolis():
         for x,z in ((0,-15),(15,0),(0,15),(-15,0)):
             if x:v.box(x,y,z-2,x,y+5,z+2,ICE)
             else:v.box(x-2,y,z,x+2,y+5,z,PURPLE)
+    # Three outward stepped cornice decks turn the central tower into a
+    # tiered funerary keep. Each ring grows from the existing octagonal wall;
+    # alternating merlons, narrow galleries, and carved ribs create real depth.
+    for level,outer in ((7,19),(18,21),(28,19)):
+        v.octagon(0,0,level,level,outer,CUT,15)
+        v.octagon(0,0,level+1,level+1,outer-1,TEAL,outer-2)
+        for k in range(16):
+            a=k*math.tau/16
+            x=round((outer-1)*math.cos(a));z=round((outer-1)*math.sin(a))
+            v.set(x,level+2,z,IVORY if k%2 else GOLD)
+            if k%2==0:
+                v.column(x,z,level+2,level+4,COLUMN)
+                v.set(x,level+5,z,LIGHT)
+            # Deep-set triangular enamel tabs between projecting supports.
+            bx=round((outer-2)*math.cos(a+math.pi/16));bz=round((outer-2)*math.sin(a+math.pi/16))
+            v.set(bx,level+2,bz,PURPLE if k%4 else AMETHYST)
+        for k in range(8):
+            a=k*math.tau/8
+            x=round(14*math.cos(a));z=round(14*math.sin(a))
+            v.line((x,level+1,z),(round(x*1.25),level+5,round(z*1.25)),IVORY,1)
     # Main pedestal access and stairs. Real floors on all intended routes.
     v.box(-5,1,-17,5,7,-11,AIR);v.box(-4,0,-16,4,0,-9,CUT)
     v.box(-9,0,-9,9,0,9,CUT)
