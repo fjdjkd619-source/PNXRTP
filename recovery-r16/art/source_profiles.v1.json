@@ -440,7 +440,7 @@
     {
       "profileId": "deepglass_mine_exchange",
       "sourcePath": "recovery-r16/art/flagship_deepglass_mine_exchange.py",
-      "gitBlobSha1": "fab29c989addb39b50463011e4729250e915bb57",
+      "gitBlobSha1": "5b98187f072178805462ebae3323194d5aac2207",
       "featureRootId": "fantasy_deepglass_mine_exchange",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/deepglass_mine_exchange.v1.authoring.json",
@@ -450,10 +450,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=76",
-          "route_goals=8/8 walkable and reachable",
-          "dimensions=77x55x78; explicit_cells=178462; occupied_nonair=62095",
-          "independent new concept: surface mining headframe, three-deep shaft galleries, payroll lodge, ore sorting chamber, mineral assessor/exchange and buried miners memorial"
+          "terrain_clearance_applied=true; failed=[]; added=291",
+          "route_goals=11/11 walkable and reachable (8+3)",
+          "dimensions=79x77x78; explicit_cells=208723; occupied_nonair=79757",
+          "deep redesign: surface occupied sorting mill, tall domed assay house and customs wing, elaborate headframe with concentric pulley, distinct mineral market displays; deeper carved ore alcoves/rail sculptures/memorial stalls; original stairs and chests preserved",
+          "surface and deepest isolated-floor geometry visually inspected before final ore-alcove pass; native/client/final artistic acceptance remains open"
         ],
         "claims": [
           "synthetic author geometry only",
