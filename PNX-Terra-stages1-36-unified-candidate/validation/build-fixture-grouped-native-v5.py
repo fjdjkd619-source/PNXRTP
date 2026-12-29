@@ -21,11 +21,14 @@ def main():
     parser.add_argument('--cold-recovery',action='store_true',help='separate V6 constructor-only replay grouping')
     parser.add_argument('--cold-plan',action='store_true',help='separate V7 bounded ordered cold plan, grouped scratch spool and owned-value admission')
     parser.add_argument('--buffered-read',action='store_true',help='separate V8 buffered CRC-checked WAL reads')
+    parser.add_argument('--borrow-envelope',action='store_true',help='separate V9 exclusive recovery child lease proof')
     a=parser.parse_args();
+    require(not a.borrow_envelope or a.buffered_read,'V9 requires V8 diagnostic')
     require(not a.buffered_read or a.cold_plan,'V8 requires V7 cold planning')
     require(not a.cold_plan or a.cold_recovery,'V7 requires V6 cold grouping')
     sources=dict(SOURCES)
     if a.cold_plan:sources['JournalEventSpool']='1c532f8b4e782e963d6aa3c14a755c0485d8f2dd91619c1f5395644944bc1485'
+    if a.borrow_envelope:sources.update(JournalHeapBudget='d0036e327699b0b64e78c9e3a43642fc6eaac8df5d05a13cdc11a84eaccb5a0f',JournalMaintenanceGate='8f72039973cca0bcfee2cd16b26dc8283eedd44a0adb707330def3c32a2c57a2')
     core,adapter,jdk,out=(getattr(a,k).resolve() for k in ('core','adapter','jdk','output'))
     require(not out.exists() and sha(core)==a.core_sha and sha(adapter)==a.adapter_sha,'exact verified base artifact and fresh output required')
     with zipfile.ZipFile(adapter) as z:
@@ -53,6 +56,8 @@ def main():
             subprocess.run(['patch','--batch','--fuzz=0','-p1','-i',str(HERE/'fixture-grouped-native-v7-plan.patch')],cwd=work,check=True)
         if a.buffered_read:
             subprocess.run(['patch','--batch','--fuzz=0','-p1','-i',str(HERE/'fixture-grouped-native-v8-buffered.patch')],cwd=work,check=True)
+        if a.borrow_envelope:
+            subprocess.run(['patch','--batch','--fuzz=0','-p1','-i',str(HERE/'fixture-grouped-native-v9-envelope.patch')],cwd=work,check=True)
         subprocess.run([str(jdk/'bin/javac'),'--release','21','-proc:none','-J-XX:ActiveProcessorCount=1','-Xlint:all','-Werror','-cp',str(core)+':'+str(adapter),'-d',str(classes),*src,str(fixture)],check=True)
         replacements={f.relative_to(classes).as_posix() for f in classes.rglob('*.class')}
         allowed=tuple(PKG+n for n in (*sources,'FixtureGroupedLevelDbDerivedIndex'))
@@ -68,5 +73,5 @@ def main():
             delta={n for n in before if old.read(n)!=new.read(n)}|after-before
             require(delta<=replacements and all(PKG+n+'.class' in delta for n in (*sources,'FixtureGroupedLevelDbDerivedIndex')),'unexpected JAR delta')
         with out.open('xb') as f,candidate.open('rb') as g:shutil.copyfileobj(g,f)
-    print(('GROUPED_NATIVE_V8_BUFFERED_ONLY' if a.buffered_read else 'GROUPED_NATIVE_V7_COLD_PLAN_ONLY' if a.cold_plan else 'GROUPED_NATIVE_V6_COLD_ONLY' if a.cold_recovery else 'GROUPED_NATIVE_V5_ONLY')+' sha256='+sha(out)+' changedAdded='+str(sorted(delta)))
+    print(('GROUPED_NATIVE_V9_ENVELOPE_ONLY' if a.borrow_envelope else 'GROUPED_NATIVE_V8_BUFFERED_ONLY' if a.buffered_read else 'GROUPED_NATIVE_V7_COLD_PLAN_ONLY' if a.cold_plan else 'GROUPED_NATIVE_V6_COLD_ONLY' if a.cold_recovery else 'GROUPED_NATIVE_V5_ONLY')+' sha256='+sha(out)+' changedAdded='+str(sorted(delta)))
 if __name__=='__main__':main()

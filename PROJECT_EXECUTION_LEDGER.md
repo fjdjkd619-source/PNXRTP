@@ -840,3 +840,6 @@ Native grouped V5 diagnostic reached 5/5 at ~192s with 1365 completed anchors, 5
 
 ### Higher artistic quality requirement and flagship gameplay draft
 User rejected ordinary-looking preview style; stronger project gate now requires high fantasy spectacle, real interiors, secrets, thematic loot and technical validation. New Astral Rift Citadel draft195×119×125,214696 cells,16 native-proxy routes,6 filled chest/2 guardian spawner intents; all8 compiled native geometry and actor-only WAL projected/reopened trials pass,64 typed payloads/144 stacks. Still separate, not final art/gameplay/world acceptance.
+
+### Native gameplay fixture and measured cold-start GC issue
+Flagship's six real chest inventories and two typed spawners persisted actual isolated flat PNX restart, raw disk verifier8 holders/18 stacks and mutation sensitivity pass. Still not natural full-generation/spawning/client acceptance. Cold V8 thousands of full GCs during recovery, V9 experimental scoped borrowing validates parent/child reservation invariants and cold fault parity; full actual repeat pending.

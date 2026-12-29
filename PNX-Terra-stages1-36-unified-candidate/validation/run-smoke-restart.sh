@@ -52,6 +52,14 @@ if [[ "${PNX_TERRA_RESTART_NATIVE_V5:-false}" == true ]]; then
           echo "Separate V8 buffered replay diagnostic adapter required" >&2; exit 2;
         }
         V5_ARGS+=(-Dpnxterra.testOnly.bufferedNativeColdRead=true)
+        if [[ "${PNX_TERRA_RESTART_NATIVE_BORROW_ENVELOPE:-false}" == true ]]; then
+          javap -p -classpath "$adapter" org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget | grep -F 'borrowRecoveryEnvelopeForTest(' >/dev/null || {
+            echo "Separate V9 scoped envelope diagnostic adapter required" >&2; exit 2;
+          }
+          V5_ARGS+=(-Dpnxterra.testOnly.groupedNativeColdBorrow=true)
+        fi
+      elif [[ "${PNX_TERRA_RESTART_NATIVE_BORROW_ENVELOPE:-false}" == true ]]; then
+        echo "V9 requires the explicit V8 buffered fixture" >&2;exit 2
       fi
     elif [[ "${PNX_TERRA_RESTART_NATIVE_BUFFERED_READ:-false}" == true ]]; then
       echo "V8 buffered read requires V7 cold planning" >&2; exit 2
