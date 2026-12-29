@@ -331,6 +331,38 @@ def observatory():
     v.box(-4,1,49,4,3,65,AIR)
     # The stair cuts through one copper decorative band; remove its isolated remnant.
     v.set(-9,23,14,AIR)
+    # Clockmakers' monumental entrance: stepped arch archivolts with
+    # carved keystone, and a raised brass zodiac relief on the rosette.
+    for depth in (1,2,3):
+        z=44+depth
+        for x in range(-10,11):
+            rise=round(14*math.sqrt(max(0,1-(x/10)**2)))
+            v.box(x,9+rise,z,x,11+rise,z,IVORY if depth==1 else BRONZE if depth==2 else CUT)
+        for side in (-1,1):
+            v.box(side*10,1,z,side*10,11,z,COLUMN)
+            v.box(side*10-1,4,z,side*10+1,5,z,GOLD)
+    for k in range(12):
+        t=k*math.tau/12
+        x=round(8*math.cos(t));y=25+round(8*math.sin(t))
+        v.box(x,y,45,x,y,46,GOLD)
+        v.set(x,y,47,AMETHYST if k%3 else LIGHT)
+    for side in (-1,1):
+        x=side*17
+        v.box(x-2,1,45,x+2,3,47,BLACK)
+        v.box(x-1,4,45,x+1,17,47,COLUMN)
+        for y in (5,11,17):v.box(x-2,y,45,x+2,y,47,CUT)
+        v.box(x-2,18,45,x+2,19,47,BRONZE)
+        v.box(x-1,20,45,x+1,22,47,BLACK);v.set(x,23,46,GOLD)
+    # Distinct research furniture on the two galleries: west astronomical
+    # instrument wall and east alchemist's terraced workbench. Keep central
+    # routes and all existing relic/actor coordinates unobstructed.
+    for z in (-27,-24):
+        v.box(-56,19,z,-54,19,z+1,BOOK);v.set(-55,20,z,LIGHT)
+        v.box(54,19,z,56,19,z+1,CUT);v.set(55,20,z,AMETHYST)
+    v.box(-53,19,-29,-48,19,-28,WOOD)
+    v.box(-51,20,-29,-50,21,-29,GOLD)
+    v.box(48,19,-29,53,19,-28,BRONZE)
+    v.set(49,20,-29,CYAN);v.set(52,20,-29,AMETHYST)
     # All loot and guard positions are actual native actor intents.
     for x,y,z in CHESTS:
         v.set(x,y-1,z,GOLD);v.set(x,y,z,'chest')
