@@ -15,7 +15,7 @@ FEATURES={'fantasy_dark_citadel':'dark_citadels','fantasy_mountain_viaduct':'mou
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
-def compose(source,output,proof,*,base=BASE,designs=STUDY05,features=FEATURES,study="05"):
+def compose(source,output,proof,*,base=BASE,designs=STUDY05,features=FEATURES,study="05",render_previews=True):
     if tree(source)!=(base,1591):raise ValueError('wrong routed art baseline')
     if output.exists() or proof.exists():raise ValueError('destination already exists')
     shutil.copytree(source,output);proof.mkdir();records={};delta={}
@@ -48,7 +48,8 @@ def compose(source,output,proof,*,base=BASE,designs=STUDY05,features=FEATURES,st
             rel=f.relative_to(output).as_posix();delta[rel]={'before':sha(source/rel),'after':sha(f)}
         with gzip.open(proof/f'{id}.tsv.gz','wt',encoding='utf-8',newline='\n') as f:
             for x,y,z,m in sorted(v.entries()):f.write(f'{x}\t{y}\t{z}\tminecraft:{m}\n')
-        render(v,proof/(id+'.png'));render(v,proof/(id+'-opposite.png'),angle=2)
+        if render_previews:
+            render(v,proof/(id+'.png'));render(v,proof/(id+'-opposite.png'),angle=2)
         print(id,r['dimensions'],r['occupied_nonair'],len(r['routes']['goals']),cap);records[id]=r
     actual={p.relative_to(source).as_posix():{'before':sha(p),'after':sha(output/p.relative_to(source))} for p in source.rglob('*') if p.is_file() and sha(p)!=sha(output/p.relative_to(source))}
     if actual!={k:v for k,v in delta.items() if v['before']!=v['after']}:raise AssertionError('unexpected study delta')

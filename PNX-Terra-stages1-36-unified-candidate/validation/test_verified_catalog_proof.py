@@ -114,6 +114,14 @@ class StaticGateTest(unittest.TestCase):
             self.assertFalse(gate.verified_static_entry(gate.CLEARANCE_ART_PACK,sid,row.replace(sha,old_sha).replace(f'{n}, {n}, 0,',f'{old_n}, {old_n}, 0,')))
             self.assertFalse(gate.verified_static_entry(gate.PROVIDER_RECOVERY_ART_PACK,sid,row))
 
+    def test_study09_village_never_inherits_old_reach_profile(self):
+        for sid,(sha,n) in gate.STUDY09_SCRIPTS.items():
+            row=f'{n}, {n}, 0, {gate.STUDY09_ART_PACK}; exact literal authored voxel proof sha256={sha};'
+            self.assertTrue(gate.verified_static_entry(gate.STUDY09_ART_PACK,sid,row))
+            self.assertFalse(gate.verified_static_entry(gate.CLEARANCE_ART_PACK,sid,row))
+            self.assertFalse(gate.verified_static_entry(gate.STUDY09_ART_PACK,sid,row.replace(sha,'0'*64)))
+        self.assertFalse(gate.verified_static_entry(gate.STUDY09_ART_PACK,'fantasy_village','22666, 22666, 0, exact literal-cuboid audit + hash-pinned wrapper'))
+
 
 if __name__ == "__main__":
     unittest.main()

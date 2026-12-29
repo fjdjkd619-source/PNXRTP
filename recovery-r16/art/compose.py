@@ -11,8 +11,10 @@ from architecture_study05 import STUDY05
 from architecture_study06 import STUDY06
 from architecture_study07 import STUDY07
 from architecture_study08 import STUDY08
+from architecture_study09 import STUDY09
 
-DESIGNS={**STUDY01_02, **STUDY03, **STUDY04, **STUDY05, **STUDY06, **STUDY07, **STUDY08}
+BASE_DESIGNS={**STUDY01_02, **STUDY03, **STUDY04, **STUDY05, **STUDY06, **STUDY07, **STUDY08}
+DESIGNS={**BASE_DESIGNS,**STUDY09}
 from preview import route_audit
 from feature_routes import apply_routes, pin_addons
 from biomes.biome_art_recipe import build as build_biomes,apply as apply_biomes,tree
@@ -27,7 +29,7 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def full_bounds(v):
     yy,zz,xx=np.where(v.a!=0);return [int(xx.min()-v.radius),int(yy.min()+v.low),int(zz.min()-v.radius),int(xx.max()-v.radius),int(yy.max()+v.low),int(zz.max()-v.radius)]
 
-def compose(source,output,proof,provider_recovery=True,route_clearance=True):
+def compose(source,output,proof,provider_recovery=True,route_clearance=True,study09=True):
     if tree(source)!=(BASE,1557):raise ValueError('wrong restored benchmark source tree')
     if output.exists() or proof.exists():raise ValueError('destination already exists')
     with tempfile.TemporaryDirectory() as t:
@@ -36,7 +38,7 @@ def compose(source,output,proof,provider_recovery=True,route_clearance=True):
         apply_biomes(source,t/'biomes',output)
     proof.mkdir(parents=True)
     result={'scope':'real authored candidate, NOT natural placement, Bedrock client or production acceptance','base_tree_sha256':BASE,'structures':{},'files':{}}
-    for id,design in DESIGNS.items():
+    for id,design in BASE_DESIGNS.items():
         v=design();bounds=full_bounds(v);info=metrics(v);info['bounds_all_writes']=bounds;info['cuboids']=write_script(v,output/'structures/fantasy'/f'{id}.tesf')
         info['routes']=route_audit(v)
         if not all(row['reachable'] for row in info['routes']['goals']):raise ValueError('unreachable authored route '+id)
@@ -104,6 +106,29 @@ def compose(source,output,proof,provider_recovery=True,route_clearance=True):
             with gzip.open(proof/f'{sid}.tsv.gz','wt',encoding='utf-8',newline='\n') as f:
                 for x,y,z,m in sorted(v.entries()):f.write(f'{x}\t{y}\t{z}\tminecraft:{m}\n')
         if tree(output)[0]!='89532ff46c596ec56da6dcbc4b5ca8e0c597b9026e54b23494c17246249cd2b1':raise AssertionError('clearance draft composition mismatch')
+    if study09 and route_clearance and provider_recovery:
+        # Preserve the exact published clearance composition, then merge the
+        # independently verified five-model Study09 draft, not a resampling.
+        from compose_study09 import BASE as STUDY09_BASE, DESIGNS as STUDY09_CLEAR, FEATURES as STUDY09_FEATURES
+        from compose_study05 import compose as compose_extra
+        if tree(output)[0]!=STUDY09_BASE:raise AssertionError('wrong Study09 previous candidate')
+        with tempfile.TemporaryDirectory() as t:
+            t=Path(t);draft=t/'pack';draftproof=t/'proof'
+            compose_extra(output,draft,draftproof,base=STUDY09_BASE,designs=STUDY09_CLEAR,features=STUDY09_FEATURES,study='09',render_previews=False)
+            m=json.loads((draftproof/'manifest.json').read_text())
+            if m['candidate_tree_sha256']!='df5560380883c7c551d23bcbf6c4714d198585f619c6e44cd4c4b7333e8a8860':raise AssertionError('Study09 draft drift')
+            for rel,delta in m['files'].items():
+                if sha(output/rel)!=delta['before'] or sha(draft/rel)!=delta['after']:raise AssertionError('Study09 input mismatch')
+                if delta['before']!=delta['after']:shutil.copyfile(draft/rel,output/rel)
+                result['files'][rel]={'before':sha(source/rel),'after':sha(output/rel)}
+            for sid,info in m['structures'].items():
+                # Unit regression replays the original authored shape plus the
+                # same explicit non-destructive path clearance stage.
+                v=STUDY09[sid]();info['terrain_clearance']=clear_supported_paths(v)
+                if metrics(v)['voxel_sha256']!=info['voxel_sha256']:raise AssertionError('Study09 clear path drift')
+                result['structures'][sid]=info
+                shutil.copyfile(draftproof/f'{sid}.tsv.gz',proof/f'{sid}.tsv.gz')
+        if tree(output)[0]!=m['candidate_tree_sha256']:raise AssertionError('Study09 merged tree mismatch')
     actual={p.relative_to(source).as_posix():sha(p) for p in source.rglob('*') if p.is_file()}
     new={p.relative_to(output).as_posix():sha(p) for p in output.rglob('*') if p.is_file()}
     delta={k:{'before':actual.get(k),'after':new.get(k)} for k in actual.keys()|new.keys() if actual.get(k)!=new.get(k)}
@@ -119,5 +144,5 @@ def compose(source,output,proof,provider_recovery=True,route_clearance=True):
     return result
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('output',type=Path);p.add_argument('proof',type=Path);p.add_argument('--legacy-study08',action='store_true');p.add_argument('--without-clearance',action='store_true');a=p.parse_args();compose(a.source,a.output,a.proof,provider_recovery=not a.legacy_study08,route_clearance=not a.without_clearance)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('output',type=Path);p.add_argument('proof',type=Path);p.add_argument('--legacy-study08',action='store_true');p.add_argument('--without-clearance',action='store_true');p.add_argument('--without-study09',action='store_true');a=p.parse_args();compose(a.source,a.output,a.proof,provider_recovery=not a.legacy_study08,route_clearance=not a.without_clearance,study09=not a.without_study09)
 if __name__=='__main__':main()
