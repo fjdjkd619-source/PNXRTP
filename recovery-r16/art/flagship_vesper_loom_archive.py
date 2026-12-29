@@ -12,7 +12,7 @@ CHESTS={
  (0,-9,-16):('The erased index',[(4,'spyglass',1),(13,'echo_shard',2),(22,'gold_ingot',4)])
 }
 def vesper_loom_archive():
-    v=Voxels(radius=42,low=-13,high=40)
+    v=Voxels(radius=55,low=-13,high=69)
     v.box(-30,-11,-24,30,-10,24,SLATE)
     v.box(-30,-9,-24,30,-2,24,STONE)
     v.box(-28,-9,-22,28,-3,22,AIR)
@@ -97,7 +97,129 @@ def vesper_loom_archive():
     # Final deliberate headroom, stairs and portal.
     supported_stair(v,-24,16,-24,0,0,10,3,CUT)
     supported_stair(v,7,23,7,8,0,-10,3,CUT)
+    # A true urban library rather than a rectangular reading box. Two
+    # asymmetric external annexes join the nave through arched doorways.
+    # The west vellum wing is a deep stepped gabled reading hall; the east
+    # manuscript rotunda is cylindrical with an expressive domed roof.
+    v.box(-46,-2,-18,-27,0,10,CUT)
+    v.box(-45,1,-17,-28,13,9,SLATE);v.box(-44,1,-16,-29,12,8,AIR)
+    v.box(-29,1,-6,-25,6,0,AIR)
+    for z in (-15,-7,1,7):
+        pillar(v,-45,z,1,13,COLUMN,TEAL)
+        v.box(-46,5,z-2,-44,10,z+2,IVORY)
+        v.box(-46,6,z-1,-45,9,z+1,PURPLE)
+        v.box(-47,4,z-2,-44,4,z+2,GOLD)
+        v.box(-46,11,z-2,-44,11,z+2,CUT)
+    for x in (-43,-37,-31):
+        arch(v,x,1,10,2,8,2,IVORY,GOLD)
+        v.box(x-1,1,8,x+1,5,11,AIR)
+    for y in range(14,26):
+        rr=max(1,round(10*(1-(y-14)/12)**.65))
+        v.box(-36-rr-1,y,-19,-36-rr+1,y,11,TEAL)
+        v.box(-36+rr-1,y,-19,-36+rr+1,y,11,TEAL)
+        if y%3==0:
+            v.box(-36-rr-1,y,-19,-36+rr+1,y,-18,IVORY)
+            v.box(-36-rr-1,y,10,-36+rr+1,y,11,IVORY)
+    v.box(-39,26,-19,-33,26,11,GOLD)
+    for z in (-14,-2,6):
+        v.box(-43,1,z-1,-40,1,z+1,WOOD);v.set(-42,2,z,LIGHT)
+        v.box(-43,1,z+2,-42,5,z+3,BOOK)
+    v.box(-40,1,-15,-34,1,-13,CUT);v.set(-37,2,-14,GOLD)
+    # East rotunda — physically round plan, deep octagonal dome and
+    # layered radial buttresses, rather than a scaled copy of west wing.
+    v.octagon(38,-6,-2,0,13,CUT)
+    v.octagon(38,-6,1,23,12,IVORY,10);v.octagon(38,-6,1,22,9,AIR)
+    v.box(25,1,-8,30,7,-4,AIR)
+    for k in range(12):
+        a=k*math.tau/12;x=38+round(12*math.cos(a));z=-6+round(12*math.sin(a))
+        pillar(v,x,z,1,23,COLUMN,TEAL)
+        if x>29:
+            v.box(x-1,8,z-1,x+1,17,z+1,PURPLE)
+            v.box(x-2,7,z-2,x+2,7,z+2,CUT)
+    for y in range(24,38):
+        rr=max(1,round(13*math.sqrt(max(.01,1-((y-24)/14)**2))))
+        v.disk(38,-6,y,y,rr,TEAL,max(0,rr-3))
+        if y%3==0:v.disk(38,-6,y,y,rr+1,GOLD,rr)
+    v.disk(38,-6,38,38,6,IVORY);finial(v,38,-6,39,GOLD)
+    mosaic(v,38,-6,0,8,IVORY,PURPLE)
+    for x,z in ((34,-11),(42,-11),(42,0),(34,0)):
+        v.box(x-1,1,z-1,x+1,1,z+1,WOOD);v.set(x,2,z,AMETHYST)
+    # Elaborate facade — deep, layered carved bays instead of a uniform
+    # planar wall. Thin gold inlay winds through alternating recessed glass.
+    for z,side in ((23,1),(-23,-1)):
+        for x in (-23,-15,15,23):
+            v.box(x-3,1,z+side,x+3,25,z+side*2,DARK)
+            v.box(x-2,2,z+side*2,x+2,24,z+side*3,IVORY)
+            for yy in (6,14,22):
+                v.box(x-3,yy-1,z+side*3,x+3,yy,z+side*4,CUT)
+                v.box(x-1,yy+1,z+side*3,x+1,yy+5,z+side*3,PURPLE if x<0 else ICE)
+                for dx in (-2,2):v.column(x+dx,z+side*3,yy+1,yy+5,COLUMN)
+                v.set(x,yy+6,z+side*3,GOLD)
+            for yy in range(3,27,3):
+                v.set(x-3,yy,z+side*2,TEAL);v.set(x+3,yy,z+side*2,TEAL)
+        v.box(-28,28,z+side,-10,29,z+side*3,CUT)
+        v.box(10,28,z+side,28,29,z+side*3,CUT)
+        for x in range(-27,-9,3):v.box(x,30,z+side,x+1,31,z+side*2,TEAL)
+        for x in range(10,28,3):v.box(x,30,z+side,x+1,31,z+side*2,TEAL)
+    # Central reading nave gets an unmistakable clockwork loom spire, a
+    # lifted gabled clerestory with three tiers of stained windows and the
+    # suspended weaving wheel as the architectural focal point.
+    v.box(-10,30,-12,10,31,12,CUT)
+    for x in (-10,10):
+        for z in (-11,0,11):pillar(v,x,z,32,49,COLUMN,TEAL)
+    for z in (-12,12):
+        v.box(-10,32,z,10,49,z,SLATE)
+        for x in (-6,0,6):
+            v.box(x-2,38,z,x+2,45,z,ICE)
+            arch(v,x,35,z,2,10,1,IVORY,GOLD)
+        v.box(-11,49,z-1,11,50,z+1,CUT)
+    for y in range(50,62):
+        rr=max(1,round(11*(1-(y-50)/12)**.72))
+        for dx in (-1,1):v.box(dx*rr-1,y,-13,dx*rr+1,y,13,TEAL if y%3 else CUT)
+        if y%4==0:v.box(-rr,y,-13,rr,y,-12,IVORY)
+    v.box(-3,62,-13,3,62,13,GOLD)
+    for z in (-10,0,10):finial(v,0,z,62,AMETHYST)
+    # Carved wheel face joins the gable rather than being a disconnected
+    # statue: radial gilt spokes and inset lapis facets form a loom emblem.
+    for dx in range(-8,9):
+        for dy in range(-8,9):
+            d=math.hypot(dx,dy)
+            if 6.5<=d<=8 or d<6.5 and min(abs(dx),abs(dy),abs(dx-dy),abs(dx+dy))<=1:
+                v.box(dx,44+dy,13,dx,44+dy,14,GOLD if d>4 else IVORY)
+    v.box(-2,42,14,2,46,15,AMETHYST);v.set(0,44,16,LIGHT)
+    # Heavy flying buttress ribs and spired corner piers articulate the
+    # silhouette off the main plane. Rooted stepped bases transfer the
+    # outward loads visually into the outer apron.
+    for side in (-1,1):
+        x=side*20
+        v.box(x-3,0,26,x+3,0,34,CUT)
+        v.box(x-2,1,29,x+2,5,33,SLATE)
+        pillar(v,x,31,6,19,COLUMN,TEAL)
+        for k in range(10):
+            yy=19+k;zz=31-round(k*.65)
+            v.box(x-1,yy,zz-1,x+1,yy,zz+1,IVORY)
+            v.set(x,yy+1,zz+1,GOLD)
+        v.box(x-2,28,24,x+2,29,25,CUT)
+        v.octagon(x,31,20,20,3,CUT)
+        for yy in range(21,27):
+            rr=max(1,3-(yy-21)//2);v.octagon(x,31,yy,yy,rr,TEAL)
+        finial(v,x,31,27,AMETHYST)
+    # Layered rosette surround and sculpted lower archivolt outside the
+    # existing facade; the center of the actual stained window is preserved.
+    for dx in range(-10,11):
+        for dy in range(-10,11):
+            d=math.hypot(dx,dy)
+            if 8<d<=10:v.box(dx,21+dy,24,dx,21+dy,25,IVORY if d>9 else GOLD)
+            if 9<d<=10 and min(abs(dx),abs(dy),abs(dx-dy),abs(dx+dy))<=1:v.set(dx,21+dy,26,AMETHYST)
+    for x in (-7,7):
+        pillar(v,x,27,1,12,COLUMN,GOLD)
+        v.box(x-2,13,25,x+2,14,28,CUT)
+    # Restore the entrance and attach the annexes to the reading circuit.
+    v.box(-4,1,22,4,6,35,AIR)
+    v.box(-30,1,-6,-24,6,0,AIR);v.box(24,1,-8,30,6,-4,AIR)
     v.goal('archive entrance',0,1,33)
+    v.goal('vellum annex interior',-36,1,-3)
+    v.goal('manuscript rotunda',38,1,-6)
     v.goal('main reading nave',0,1,6)
     v.goal('west vellum merchant',-19,1,6)
     v.goal('east copying room',16,1,8)
