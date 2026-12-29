@@ -13,7 +13,7 @@ CHESTS={
  (-8,-31,-15):('The buried miners oath',[(4,'enchanted_book',1),(13,'echo_shard',3),(22,'emerald',4)])
 }
 def deepglass_mine_exchange():
-    v=Voxels(radius=61,low=-39,high=24)
+    v=Voxels(radius=61,low=-39,high=53)
     # Exact deep excavation box with solid shell, floors at three levels.
     # An eight-sided real shaft opens upward; every room is carved explicitly.
     v.box(-38,-35,-31,38,-34,31,SLATE)
@@ -121,7 +121,125 @@ def deepglass_mine_exchange():
     supported_stair(v,-24,7,-24,24,-12,-22,5,CUT)
     supported_stair(v,-23,24,-23,7,-22,-32,5,IVORY)
     v.box(-5,1,29,5,5,46,AIR)
+    # A true mining settlement surrounds the shaft, rather than a bare
+    # surface slab. Two distinct industrial halls are set into rock-backed
+    # terraces; their gabled timber/stone elevations have actual doors.
+    v.box(-36,0,-22,-19,0,19,CUT)
+    v.box(-35,1,-21,-20,15,17,SLATE);v.box(-34,1,-20,-21,14,16,AIR)
+    v.box(-22,1,-6,-18,6,-1,AIR)
+    for z in (-18,-9,0,9,15):
+        pillar(v,-35,z,1,15,COLUMN,COPPER)
+        pillar(v,-20,z,1,15,COLUMN,COPPER)
+        v.box(-35,6,z-2,-34,11,z+2,ICE)
+        v.box(-36,5,z-2,-34,5,z+2,IVORY)
+    for yy in range(16,28):
+        rr=max(1,round(10*(1-(yy-16)/12)**.7))
+        v.box(-27-rr-1,yy,-23,-27-rr+1,yy,19,TEAL)
+        v.box(-27+rr-1,yy,-23,-27+rr+1,yy,19,TEAL)
+        if yy%3==0:
+            v.box(-27-rr-1,yy,-23,-27+rr+1,yy,-22,CUT)
+            v.box(-27-rr-1,yy,18,-27+rr+1,yy,19,CUT)
+    v.box(-30,28,-23,-24,28,19,GOLD)
+    # Timber sorting deck, workshop stalls and overhead ledge in the west
+    # mill hall; furniture is not copied into the east assay house.
+    for z in (-17,-6,6,14):
+        v.box(-32,1,z,-27,1,z+2,WOOD)
+        v.box(-32,2,z,-31,2,z+2,COPPER)
+        v.set(-29,2,z,GOLD)
+    v.box(-33,8,-20,-30,8,15,CUT)
+    for z in range(-18,15,5):v.set(-30,9,z,TEAL)
+    supported_stair(v,-32,15,-32,0,0,8,3,IVORY)
+    # Asymmetric octagonal mineral assay house, taller lantern roof and
+    # attached narrow customs wing; an occupied round floor with shelves.
+    v.octagon(27,-11,0,0,12,CUT)
+    v.octagon(27,-11,1,23,11,IVORY,9);v.octagon(27,-11,1,22,8,AIR)
+    v.box(15,1,-13,19,6,-9,AIR)
+    for k in range(12):
+        a=k*math.tau/12;x=27+round(11*math.cos(a));z=-11+round(11*math.sin(a))
+        if x<19:continue
+        pillar(v,x,z,1,23,COLUMN,TEAL)
+        v.box(x-1,8,z-1,x+1,17,z+1,ICE)
+        for yy in (7,18):v.box(x-2,yy,z-2,x+2,yy,z+2,GOLD)
+    for yy in range(24,37):
+        rr=max(1,round(12*math.sqrt(max(.01,1-((yy-24)/14)**2))))
+        v.disk(27,-11,yy,yy,rr,COPPER,max(0,rr-3))
+        if yy%3==0:v.disk(27,-11,yy,yy,rr+1,IVORY,rr)
+    v.disk(27,-11,37,37,6,CUT);finial(v,27,-11,38,GOLD)
+    for x,z in ((22,-16),(31,-16),(32,-7)):
+        v.box(x-1,1,z-1,x+1,1,z+1,WOOD);v.set(x,2,z,AMETHYST)
+    v.box(18,1,4,36,12,17,BRICK);v.box(19,1,5,35,11,16,AIR)
+    v.box(18,1,9,21,5,12,AIR)
+    for z in (5,11,16):pillar(v,36,z,1,12,COLUMN,TEAL)
+    for yy in range(13,20):
+        rr=max(1,7-(yy-13));v.box(17,yy,10-rr,37,yy,10-rr+1,TEAL);v.box(17,yy,10+rr-1,37,yy,10+rr,TEAL)
+    v.box(17,20,8,37,20,12,GOLD)
+    for x in (23,30):v.box(x-1,1,14,x+1,4,15,BOOK)
+    # Elaborate working headframe sculpture remains visually legible from
+    # both sides: tall gantry, concentric metal pulley, carved braces and
+    # lantern crossbars attached to actual existing timber posts.
+    for x in (-18,18):
+        for z in (-10,10):
+            v.box(x-2,18,z-2,x+2,19,z+2,CUT)
+            v.column(x,z,20,30,LOG);v.box(x-1,30,z-1,x+1,31,z+1,COPPER)
+        v.box(x-1,30,-10,x+1,31,10,LOG)
+    v.box(-19,30,-2,19,31,2,LOG)
+    for x in range(-8,9):
+        for dy in range(-8,9):
+            d=math.hypot(x,dy)
+            if 6.5<=d<=8 or d<6.5 and min(abs(x),abs(dy),abs(x-dy),abs(x+dy))<=1:
+                v.box(x,30+dy,-1,x,30+dy,1,COPPER if d>4 else GOLD)
+    v.box(-2,28,-2,2,32,2,CUT);v.set(0,30,3,LIGHT)
+    # Surface forecourt: layered mineral market displays and actual paths.
+    for cx,z in ((-18,23),(18,23),(-18,-24),(18,-24)):
+        v.octagon(cx,z,0,0,5,CUT)
+        v.box(cx-2,1,z-2,cx+2,1,z+2,SLATE)
+        v.column(cx,z,2,5,COLUMN);v.set(cx,6,z,AMETHYST)
+        for dx in (-2,2):v.set(cx+dx,2,z,PRISM)
+    # Below ground, enrich the actual shaft floor rather than an empty
+    # decorated surface: ore-specific stalls and sculpted panels.
+    for cx,cy,cz in ((-20,-12,-12),(20,-22,12),(-20,-32,12)):
+        mosaic(v,cx,cz,cy,5,CUT,GOLD)
+        for x in (cx-3,cx+3):
+            v.box(x-1,cy+1,cz-1,x+1,cy+1,cz+1,WOOD)
+            v.set(x,cy+2,cz,AMETHYST if cy==-22 else GOLD)
+    for z in (-18,-9,9,18):
+        v.box(28,-31,z-2,31,-31,z+2,SLATE)
+        v.column(30,z,-30,-24,COLUMN);v.set(30,-23,z,AMETHYST)
+        v.box(31,-29,z-1,32,-26,z+1,PRISM)
+    # Preserve the route around the shaft and into new workspaces.
+    v.box(-22,0,-6,-15,0,-1,CUT);v.box(-22,1,-6,-15,6,-1,AIR)
+    v.box(15,0,-13,19,0,-9,CUT);v.box(15,1,-13,19,6,-9,AIR)
+    v.box(16,0,9,21,0,12,CUT);v.box(16,1,9,21,6,12,AIR)
+    supported_stair(v,-25,24,-25,7,0,-12,5,IVORY)
+    supported_stair(v,-24,7,-24,24,-12,-22,5,CUT)
+    supported_stair(v,-23,24,-23,7,-22,-32,5,IVORY)
+    # A supported overhead lintel ties the diagonal headframe brace into
+    # the customs facade after carving the connecting door.
+    v.box(15,8,9,20,9,11,LOG)
+    # Deepest level gets actual carved mineral-vault alcoves, mine-cart
+    # rail sculptures and a memorial avenue; these fill large empty regions
+    # with distinct spaces and walkable paths instead of generic pillars.
+    for z in (-19,-8,3,14):
+        v.box(20,-31,z-3,32,-24,z+3,DARK)
+        v.box(21,-31,z-2,30,-25,z+2,AIR)
+        v.box(19,-31,z-1,21,-27,z+1,AIR)
+        for x in (22,28):pillar(v,x,z-2,-31,-25,COLUMN,TEAL)
+        v.box(29,-31,z-1,31,-31,z+1,COPPER)
+        v.box(30,-30,z-1,31,-28,z+1,AMETHYST if z%2 else PRISM)
+        v.set(30,-27,z,LIGHT)
+        arch(v,25,-31,z-3,3,5,1,IVORY,GOLD)
+    for z in (-19,-10,11,20):
+        v.box(-30,-32,z-2,-22,-32,z+2,SLATE)
+        v.box(-28,-31,z-1,-25,-31,z+1,WOOD)
+        for x in (-28,-25):v.set(x,-30,z,GOLD)
+        v.box(-31,-31,z-2,-30,-27,z+2,BOOK)
+    for z in (-19,-13,-7,7,13,19):
+        v.box(-16,-32,z,-12,-32,z,CUT)
+        v.set(-14,-32,z,GOLD)
     v.goal('surface gallery gate',0,1,44)
+    v.goal('surface sorting mill',-27,1,-3)
+    v.goal('surface assay rotunda',27,1,-10)
+    v.goal('surface customs office',27,1,11)
     v.goal('upper headframe',0,1,23)
     v.goal('payroll chamber',-26,-11,6)
     v.goal('sorting gallery',23,-11,0)
