@@ -1,0 +1,6 @@
+>   14:25:01 [main] [INFO] [NativeNetworkPublicationProbe]: NETWORK_ENCODERS phase=transient-cached inlineRefused=false subRefused=false
+>   14:25:01 [main] [INFO] [NativeNetworkPublicationProbe]: NETWORK_ENCODERS phase=transient-uncached inlineRefused=false subRefused=false
+>   14:25:01 [main] [INFO] [NativeNetworkPublicationProbe]: NETWORK_ENCODERS phase=durable-held inlineRefused=false subRefused=false
+>   14:25:01 [main] [INFO] [NativeNetworkPublicationProbe]: NETWORK_ENCODERS phase=durable-released-not-public inlineRefused=false subRefused=false
+>   14:25:01 [main] [INFO] [NativeNetworkPublicationProbe]: NETWORK_WARM_RED public and released byte-identical
+warm-red child_exit=0 seconds=14.89
