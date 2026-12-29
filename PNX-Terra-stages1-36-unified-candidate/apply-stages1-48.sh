@@ -325,6 +325,16 @@ cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java"
 
+# Stage 67 identity and receipt helpers are candidate-owned production sources,
+# although policy activation remains intentionally unwired. Stage exactly the
+# reviewed bytes rather than weakening the adapter source parity audit.
+for identity_class in GenerationInputFingerprint.java GenerationPolicyReceipt.java; do
+  install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/identity/$identity_class" \
+    "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/identity/$identity_class"
+  cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/identity/$identity_class" \
+    "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/identity/$identity_class"
+done
+
 # Stage 11's synthetic finalization test relies on FakeChunk and mutable LevelDBStorage
 # hooks that do not exist in the pinned production PNX checkout. Do not add that fixture
 # to the real adapter's Gradle test source set; runtime finalization is covered by smoke.
