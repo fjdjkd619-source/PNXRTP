@@ -555,6 +555,78 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "nacre_canopy_conservatory",
+      "sourcePath": "recovery-r16/art/flagship_nacre_canopy_conservatory.py",
+      "gitBlobSha1": "b05dd5677c1dd5fdd178a5ef5794d26b20b1dc74",
+      "featureRootId": "fantasy_nacre_canopy_conservatory",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/nacre_canopy_conservatory.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=83; exposed lateral or bottom faces=0",
+          "terrain_clearance_applied=true; failed=[]; added=266",
+          "route_goals=8/8 walkable and reachable",
+          "dimensions=69x34x65; explicit_cells=42596; occupied_nonair=34792",
+          "three-lobed glazed orchid shell, seed bank and raised botanical workrooms, real basins and reachable canopy walkway"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "rookscar_bastion",
+      "sourcePath": "recovery-r16/art/flagship_rookscar_bastion.py",
+      "gitBlobSha1": "a62338ff15391b13c8895db675057fdf0f75fb5a",
+      "featureRootId": "fantasy_rookscar_bastion",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/rookscar_bastion.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=87",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=84x66x61; explicit_cells=88722; occupied_nonair=60239",
+          "cliff ridge gate, service barracks, exposed supported rising causeway, furnished marshal room, roof signal terrace and concealed escape cache"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "kintsugi_ledger_vault",
+      "sourcePath": "recovery-r16/art/flagship_kintsugi_ledger_vault.py",
+      "gitBlobSha1": "6abf78636ad5c72da1708ee1e08e8c70b8c53e81",
+      "featureRootId": "fantasy_kintsugi_ledger_vault",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/kintsugi_ledger_vault.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=0",
+          "route_goals=8/8 walkable and reachable",
+          "dimensions=61x54x64; explicit_cells=103611; occupied_nonair=53522",
+          "buried three-level treasury with surface gold relief, accounting hall, deposit galleries, sculpted reserve, concealed oath room and deliberate staircase transitions"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
