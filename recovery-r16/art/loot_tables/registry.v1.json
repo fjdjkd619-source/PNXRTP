@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 87,
-  "expectedChestCount": 365,
-  "expectedEntryCount": 1103,
+  "expectedFileCount": 89,
+  "expectedChestCount": 373,
+  "expectedEntryCount": 1127,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -702,6 +702,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_ochre_falcon_stair_sanctuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/midsummer_carousel.v1.authoring.json",
+      "structureId": "fantasy_midsummer_carousel",
+      "name": "Midsummer Carousel",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_midsummer_carousel.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ashwood_dragon_stave_church.v1.authoring.json",
+      "structureId": "fantasy_ashwood_dragon_stave_church",
+      "name": "Ashwood Dragon Stave Church",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_ashwood_dragon_stave_church.py"
     }
   ]
 }
