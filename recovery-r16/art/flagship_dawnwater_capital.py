@@ -438,6 +438,34 @@ def dawnwater_capital():
                 v.set(cx+dx,39,-62+dz,AMETHYST)
             for z in (-68,-56):
                 pillar(v,cx,z,32,44,COLUMN,GOLD);v.set(cx,45,z,LIGHT)
+    # East exchange and hostel acquire distinct urban street elevations:
+    # deep timber posts, decorative stone lintel and a usable counter bay.
+    for x in (49,60):
+        pillar(v,x,-6,31,40,COLUMN,TEAL)
+        v.box(x-1,39,-7,x+1,40,-5,GOLD)
+    v.box(49,40,-7,60,40,-5,CUT)
+    for x in (51,58):
+        v.box(x-1,35,-7,x+1,37,-7,ICE)
+        v.box(x-2,34,-8,x+2,34,-6,IVORY)
+    v.box(52,31,-16,57,31,-15,WOOD)
+    v.set(53,32,-16,GOLD);v.set(56,32,-16,AMETHYST)
+    v.box(89,38,9,96,39,9,WOOD)
+    v.box(88,39,9,97,39,9,CUT)
+    for x in (89,96):
+        pillar(v,x,9,31,38,COLUMN,GOLD)
+    v.box(92,35,9,94,37,9,ICE)
+    v.box(92,31,16,94,31,16,WOOD);v.set(93,32,16,LIGHT)
+    # Academy scriptorium has a raised illuminated writing dais, two
+    # large stained windows, and a distinct outward stepping cornice.
+    v.box(-65,31,-28,-63,31,-25,WOOD)
+    v.box(-65,32,-28,-63,32,-27,BOOK)
+    v.set(-64,33,-27,LIGHT)
+    v.box(-56,31,-28,-55,31,-26,WOOD);v.set(-56,32,-27,AMETHYST)
+    for x in (-65,-55):
+        pillar(v,x,-23,31,39,COLUMN,TEAL)
+        v.box(x-1,34,-23,x+1,36,-23,ICE)
+    v.box(-66,39,-24,-54,40,-22,CUT)
+    v.box(-65,40,-24,-55,40,-22,GOLD)
     # Accessible actual loot holders and distinct landmarks.
     for label,x,y,z in [('Ground gate',0,1,-23),('Treasury aisle',0,9,3),('Central stair exit',ex,30,ez),('Dawn court',0,31,2),
                          ('Royal cathedral nave',0,31,-63),('Royal dais',0,31,-70),('High consul stair',ex2,64,ez2),('Royal dome observatory',0,71,-62),
