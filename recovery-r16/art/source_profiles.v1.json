@@ -1194,7 +1194,7 @@
     {
       "profileId": "gloamvault_undercity",
       "sourcePath": "recovery-r16/art/flagship_gloamvault_undercity.py",
-      "gitBlobSha1": "c3553dbd0befbb58434598ef10dd5b88c2efe14c",
+      "gitBlobSha1": "405f55aa7990ee5036b345d9768230e35e6fa559",
       "featureRootId": "fantasy_gloamvault_undercity",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/gloamvault_undercity.v1.authoring.json",
@@ -1205,11 +1205,11 @@
           "connected_components_6=1",
           "water_cells=80; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=0",
-          "route_goals=18/18 walkable and reachable; two actual spawner holder approaches",
-          "dimensions=98x55x67; explicit_cells=178117; occupied_nonair=124368",
-          "two exact repeated row SHA256 31443ae5c05f47d420d05f4225aa5d8ddc2a9ea057bb54afd98304cac85aed71",
+          "route_goals=20/20 walkable and reachable; original 5 chests and both spawner coordinates/types unchanged",
+          "dimensions=98x60x67; explicit_cells=178867; occupied_nonair=127749",
+          "two exact repeated row SHA256 99a7887d29264634be27ff7852b5ca6d89f48a3d92ba422969b4318c8c9d89e0",
           "negative disconnected and water breach rejected",
-          "large 3-stratum underground city embedded in sculpted rocky mass, lower civic markets and actual differentiated rooms, industrial and archive galleries, alternate eastern/western stair routes, two guarded shrine approaches, reflection pools and crown relief. Actual initial exterior and each isolated floor inspected, then rock mass and interior arcade further refined"
+          "visual revision: differentiated actual role-specific market/archive/workshop facades, accessible raised civic terrace, independent lower covered exchange and ore alcoves, ornamented basalt mountain mouth, shrine masonry away from unchanged two guard spawners; three preserved strata and original loot; actual exterior and section inspected; earlier version preserved at 154250a0a2898e5e09169a000d1addbea4e66c3e"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1605,6 +1605,58 @@
           "two exact repeated row SHA256 e58b50e99d5994b842fc1a329d5adfb2d2d2846b3e9bcc81a4283f2e6f284b08",
           "negative disconnected and water breach rejected",
           "visual revision: new independent river-garden aviary/hospice: detailed three-dimensional crane roof sculpture with curved pinions, glass canopy ribs, separate functional guesthouse and accessible upper keeper's gallery, real bridge over bounded kidney-shaped pond, natural bank shelves and rooted willow groves, separate waterside reading pavilion and lower hidden feather archive; no actual animal AI claimed; actual exterior and section inspected; new independent author design, not an installed root"
+        ]
+      }
+    },
+    {
+      "profileId": "starfall_shard_sanctuary",
+      "sourcePath": "recovery-r16/art/flagship_starfall_shard_sanctuary.py",
+      "gitBlobSha1": "7e914b4b3ae5697e07c776676ed8a9517f260df8",
+      "featureRootId": "fantasy_starfall_shard_sanctuary",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/starfall_shard_sanctuary.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ],
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=303; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=405",
+          "route_goals=15/15 walkable and reachable; new chest identities and coordinates matched companion",
+          "dimensions=79x63x71; explicit_cells=53724; occupied_nonair=48427",
+          "two exact repeated row SHA256 16515a6c6a94462dce8c411f5e835b9266278c5322a7c2738ab1d5d16066954e",
+          "negative disconnected and water breach rejected",
+          "visual revision: new independent monumental irregular impact crater complex: large tilted fractured obsidian meteor with sculpted amethyst blades, genuine earth-crater slopes and glowing basin with connected arched crystal supports, separate furnished west pilgrim shrine and real upper east balcony spiral, dry secret impact core crypt; static effects only; actual exterior and section inspected; new independent author design, not an installed root"
+        ]
+      }
+    },
+    {
+      "profileId": "velvetstar_marionette_theatre",
+      "sourcePath": "recovery-r16/art/flagship_velvetstar_marionette_theatre.py",
+      "gitBlobSha1": "92eda6295f8228481984c9a1a0db2c1355159d21",
+      "featureRootId": "fantasy_velvetstar_marionette_theatre",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/velvetstar_marionette_theatre.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ],
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=8",
+          "route_goals=17/17 walkable and reachable; new chest identities and coordinates matched companion",
+          "dimensions=71x48x74; explicit_cells=79709; occupied_nonair=52222",
+          "two exact repeated row SHA256 22d0af09268e949d50884cff3ab2ca4daa08aeb2eb84194aff6d2eca1b56fecf",
+          "negative disconnected rejected",
+          "visual revision: new independent fantasy theatre and puppet workshop: carved paired masks, large auditorium tiered seats and actual raised stage, sculptural hanging marionette, reachable royal viewing gallery with spiral, separate open public loggia and west costume workshop, connected backstage undercroft and secret archive, ornate fly-tower panels and colored dormers; no automated performance; actual exterior and section inspected; new independent author design, not an installed root"
         ]
       }
     }
