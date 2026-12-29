@@ -172,7 +172,119 @@ def mirrorwater_abbey():
     v.column(14,-29,26,28,COLUMN);v.set(13,28,-29,COLUMN)
     # Keep main entrance and lower stair lane explicit.
     v.box(-3,1,34,3,4,49,AIR)
+    # A true monumental abbey entry in front of the axial colonnade:
+    # asymmetrical paired chapel/clock pinnacles, carven scalloped relief,
+    # multiple deep archivolts and a raised open gallery above the gate.
+    v.box(-15,0,28,15,0,44,CUT)
+    for x in (-12,12):
+        pillar(v,x,37,1,25,COLUMN,TEAL)
+        for yy in (7,15,23):v.box(x-2,yy,35,x+2,yy+1,39,IVORY)
+        v.octagon(x,37,26,26,5,CUT)
+        top=41 if x<0 else 35
+        for y in range(27,top+1):
+            rr=max(1,round(5*(1-(y-27)/max(1,top-26))**.65))
+            v.octagon(x,37,y,y,rr,TEAL if y%3 else IVORY)
+        finial(v,x,37,top+1,GOLD)
+    for z in (34,38):
+        arch(v,0,1,z,7,18,2,IVORY,GOLD)
+        v.box(-5,1,z-2,5,8,z+2,AIR)
+    v.box(-10,22,32,10,23,41,CUT)
+    for x in (-8,-4,0,4,8):
+        pillar(v,x,40,24,31,COLUMN,TEAL)
+        v.set(x,32,40,LIGHT)
+    v.box(-10,32,39,10,33,41,IVORY)
+    for x in range(-9,10,3):v.set(x,34,40,GOLD)
+    # Waterkeeper scriptorium gains carved ribbed bays and a genuine little
+    # abbot's chapel behind the existing hall. This is a smaller nested
+    # volume, not another recolored dome.
+    v.box(-36,0,-34,-10,0,-18,CUT)
+    v.box(-34,1,-33,-12,16,-22,SLATE);v.box(-33,1,-32,-13,15,-23,AIR)
+    v.box(-25,1,-24,-21,6,-20,AIR)
+    for x in (-32,-25,-14):
+        pillar(v,x,-34,1,16,COLUMN,TEAL)
+        v.box(x-2,6,-34,x+2,11,-33,ICE)
+        v.box(x-3,5,-35,x+3,5,-33,GOLD)
+    for yy in range(17,29):
+        w=max(1,round(12*(1-(yy-17)/12)**.7))
+        v.box(-23-w-1,yy,-35,-23-w+1,yy,-21,TEAL)
+        v.box(-23+w-1,yy,-35,-23+w+1,yy,-21,TEAL)
+        if yy%3==0:v.box(-23-w-1,yy,-35,-23+w+1,yy,-34,IVORY)
+    v.box(-26,29,-35,-20,29,-21,GOLD)
+    v.box(-29,1,-30,-24,1,-28,WOOD);v.set(-26,2,-29,GOLD)
+    v.box(-17,1,-30,-14,2,-28,CUT);v.set(-16,3,-29,AMETHYST)
+    # Eastern chapter house already has a dome; articulate it with deep
+    # stone shoulder bays, ribbed gilded cornice and a smaller reading chapel.
+    for k in range(8):
+        a=k*math.tau/8;x=23+round(12*math.cos(a));z=-15+round(12*math.sin(a))
+        if z>-8:continue
+        pillar(v,x,z,1,18,COLUMN,TEAL)
+        v.box(x-1,7,z-1,x+1,13,z+1,PURPLE)
+        for yy in (6,14,17):v.box(x-2,yy,z-2,x+2,yy,z+2,IVORY)
+    v.octagon(36,-32,0,0,8,CUT);v.octagon(36,-32,1,19,7,IVORY,5)
+    v.octagon(36,-32,1,18,4,AIR)
+    v.box(29,1,-34,31,5,-30,AIR)
+    for x in (31,41):
+        pillar(v,x,-32,1,19,COLUMN,TEAL)
+        v.box(x,7,-34,x,12,-30,ICE)
+    for yy in range(20,29):
+        rr=max(1,round(8*(1-(yy-20)/9)**.7));v.octagon(36,-32,yy,yy,rr,TEAL,max(0,rr-2))
+    v.disk(36,-32,29,29,3,IVORY);finial(v,36,-32,30,GOLD)
+    v.box(34,1,-33,38,1,-32,WOOD);v.set(37,2,-32,BOOK)
+    # Raised processional canopy segments alternate with open courts,
+    # creating a more varied silhouette than a bare flat colonnade.
+    for z in (-22,-10,8,20):
+        for x in (-9,9):
+            v.box(x-2,18,z-2,x+2,19,z+2,CUT)
+            v.column(x,z,20,23,COLUMN);v.set(x,24,z,GOLD)
+        for yy in range(19,25):
+            rr=max(1,10-(yy-19));v.box(-rr-1,yy,z-3,-rr+1,yy,z+3,TEAL);v.box(rr-1,yy,z-3,rr+1,yy,z+3,TEAL)
+        v.box(-4,25,z-3,4,25,z+3,GOLD)
+    # Stronger upper observatory: a large articulated lantern drum and
+    # stepped bases beneath the existing magical three-ring apparatus.
+    for k in range(12):
+        a=k*math.tau/12;x=round(13*math.cos(a));z=-29+round(13*math.sin(a))
+        v.box(x-1,25,z-1,x+1,26,z+1,CUT)
+        v.column(x,z,27,34,COLUMN)
+        v.set(x,35,z,GOLD)
+        if k%2==0:v.box(x-1,31,z-1,x+1,33,z+1,AQUA)
+    for k in range(96):
+        a=k*math.tau/96;x=round(13*math.cos(a));z=-29+round(13*math.sin(a))
+        v.box(x-1,34,z-1,x+1,35,z+1,CUT)
+        if k%6==0:v.set(x,36,z,TEAL)
+    # Detailed outer wing walls and planted cloister corners: alternating
+    # deep arch niches, raised windows and benches, not uniform square sides.
+    for x in (-38,38):
+        for z in (-20,-10,0,10,20):
+            pillar(v,x,z,1,12,COLUMN,TEAL)
+            v.box(x-1,4,z-2,x+1,8,z+2,ICE)
+            v.box(x-2,3,z-2,x+2,3,z+2,CUT)
+            v.box(x-2,9,z-2,x+2,9,z+2,GOLD)
+    for x,z in ((-31,20),(31,20),(-15,32),(15,32)):
+        v.box(x-2,1,z-1,x+2,1,z+1,GARDEN)
+        v.column(x,z,2,5,LOG);v.disk(x,z,5,6,3,LEAF2);v.set(x,7,z,FLOWER)
+    # Interior depth: cloister benches, carved planters and manuscript
+    # reading stands add inhabited human-scale detail around both pools.
+    for cx in (-23,23):
+        for z in (2,18):
+            v.box(cx-10,1,z-1,cx-7,1,z+1,WOOD)
+            v.box(cx-10,2,z+1,cx-7,2,z+1,CUT)
+            v.box(cx+7,1,z-1,cx+10,1,z+1,GARDEN)
+            for x in (cx+8,cx+10):v.set(x,2,z,FLOWER if z==2 else LEAF2)
+        for x in (cx-6,cx+6):
+            v.box(x-1,1,-2,x+1,1,0,IVORY);v.set(x,2,-1,LIGHT)
+    for z in (-31,-27):
+        v.box(-31,1,z,-28,3,z,BOOK);v.set(-30,4,z,GOLD)
+        v.box(-18,1,z,-15,1,z,WOOD);v.set(-16,2,z,AMETHYST)
+    # Keep both wings and the original stair circuit genuinely accessible.
+    v.box(-25,0,-24,-21,0,-19,CUT);v.box(-25,1,-24,-21,6,-19,AIR)
+    v.box(28,0,-34,32,0,-30,CUT);v.box(28,1,-34,32,5,-30,AIR)
+    v.box(-4,1,34,4,8,49,AIR)
+    supported_stair(v,11,26,11,-8,0,13,5,IVORY)
+    supported_stair(v,11,-8,11,-33,13,26,5,IVORY)
+    supported_stair(v,-11,28,-11,14,0,-12,5,CUT)
     v.goal('abbey entrance',0,1,47)
+    v.goal('abbot chapel',-23,1,-28)
+    v.goal('eastern reading chapel',36,1,-31)
     v.goal('processional nave',0,1,7)
     v.goal('waterkeeper library',-23,1,-11)
     v.goal('west pool promenade',-23,1,4)
