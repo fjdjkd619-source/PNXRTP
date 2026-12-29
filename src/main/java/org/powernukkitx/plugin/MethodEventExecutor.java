@@ -149,7 +149,10 @@ public class MethodEventExecutor implements EventExecutor {
         try {
             var clazz = loadClass(classLoader, classWriter.toByteArray());
             return (EventExecutor) clazz.getConstructor(Method.class).newInstance(method);
-        } catch (ClassNotFoundException | NoSuchMethodException | InvocationTargetException | IllegalAccessException | InstantiationException e) {
+        } catch (ClassNotFoundException | NoSuchMethodException | InvocationTargetException | IllegalAccessException | InstantiationException | InaccessibleObjectException e) {
+            // Java 25's module boundary can refuse reflective ClassLoader#defineClass.
+            // Fast ASM execution is optional; the ordinary MethodEventExecutor
+            // fallback is already provided by PluginManager.registerEvents.
             return null;
         }
     }
