@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 91,
-  "expectedChestCount": 381,
-  "expectedEntryCount": 1151,
+  "expectedFileCount": 93,
+  "expectedChestCount": 390,
+  "expectedEntryCount": 1178,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -734,6 +734,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_thistlewick_crooked_apothecary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/blackglass_dragon_gate.v1.authoring.json",
+      "structureId": "fantasy_blackglass_dragon_gate",
+      "name": "Blackglass Dragon Gate",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_blackglass_dragon_gate.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/starling_bellflower_hospice.v1.authoring.json",
+      "structureId": "fantasy_starling_bellflower_hospice",
+      "name": "Starling Bellflower Hospice",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_starling_bellflower_hospice.py"
     }
   ]
 }
