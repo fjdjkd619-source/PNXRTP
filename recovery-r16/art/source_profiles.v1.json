@@ -748,6 +748,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "honeyveil_apiary",
+      "sourcePath": "recovery-r16/art/flagship_honeyveil_apiary.py",
+      "gitBlobSha1": "fe9befb425d0b1e59dbe1138b0877fdfdf03f9a7",
+      "featureRootId": "fantasy_honeyveil_apiary",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/honeyveil_apiary.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=160",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=48x35x47; explicit_cells=21549; occupied_nonair=17012",
+          "two exact repeated row SHA256 2e02f62014c995bcfc9b963423e2940bbdf4d3b71791181f6b6a932bb870e876",
+          "negative disconnected rejected",
+          "distinct golden hive roof clusters, hexagonal waxwork relief, amber glass, miniature hive garden, occupied waxwork guild and raised herbal terrace, concealed covenant cellar; final authored exterior and section visually inspected"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
