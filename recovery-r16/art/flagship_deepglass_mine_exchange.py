@@ -236,6 +236,21 @@ def deepglass_mine_exchange():
     for z in (-19,-13,-7,7,13,19):
         v.box(-16,-32,z,-12,-32,z,CUT)
         v.set(-14,-32,z,GOLD)
+    # Accessible upper assay records floor and a separate mineral polishing room.
+    v.octagon(27,-11,11,11,9,CUT)
+    supported_stair(v,21,-16,21,-5,0,11,3,IVORY)
+    for z in (-17,-13,-6):
+        v.box(30,12,z,31,16,z+1,BOOK);v.set(32,12,z,GOLD)
+    v.box(25,12,-14,27,12,-12,WOOD);v.set(26,13,-13,AMETHYST)
+    v.box(30,12,-11,31,13,-9,COPPER);v.set(31,14,-10,PRISM)
+    v.box(20,-32,-26,34,-32,-22,CUT)
+    v.box(22,-31,-27,34,-24,-22,SLATE);v.box(23,-31,-26,33,-25,-23,AIR)
+    v.box(23,-31,-23,25,-27,-21,AIR)
+    for dx in (26,30):
+        v.box(dx,-31,-26,dx+1,-30,-25,WOOD);v.set(dx,-29,-26,AMETHYST)
+    v.box(32,-31,-26,33,-27,-25,BOOK)
+    v.goal('upper assay records',27,12,-10)
+    v.goal('hidden polishing room',27,-31,-24)
     v.goal('surface gallery gate',0,1,44)
     v.goal('surface sorting mill',-27,1,-3)
     v.goal('surface assay rotunda',27,1,-10)
