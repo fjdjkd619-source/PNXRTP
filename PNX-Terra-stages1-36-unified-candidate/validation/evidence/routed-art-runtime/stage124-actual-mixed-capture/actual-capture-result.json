@@ -1,0 +1,9 @@
+{
+  "verdict": "CAPTURED",
+  "seconds": 266.35,
+  "child_exit": -9,
+  "scope": "disposable actual full-reach mixed RUNNING capture only; no settlement, ACK, release or host",
+  "native_hold": true,
+  "exterior_beehive": true,
+  "mode": "immutable-group-native"
+}

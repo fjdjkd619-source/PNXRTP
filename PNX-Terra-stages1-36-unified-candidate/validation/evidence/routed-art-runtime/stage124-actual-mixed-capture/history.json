@@ -1,0 +1,17 @@
+{
+  "sameWorld": true,
+  "completed": [
+    1440,
+    1440
+  ],
+  "matchingCommon": 1440,
+  "common": 1440,
+  "acks": [
+    0,
+    0
+  ],
+  "unfinished": [
+    0,
+    0
+  ]
+}

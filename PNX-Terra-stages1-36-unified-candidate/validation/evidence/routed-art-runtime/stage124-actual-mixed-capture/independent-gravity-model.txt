@@ -1,0 +1,1 @@
+INDEPENDENT_GRAVITY_MODEL moves=37 waves=1 normalCalls=990 predictedDiff=60 actualDiff=60 predictionOnly=0 actualOnly=0 predictedSchedules=365 actualSchedules=380 scheduleMultisetDelta=15
