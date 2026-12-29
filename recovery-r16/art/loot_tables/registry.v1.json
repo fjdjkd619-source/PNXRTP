@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 42,
-  "expectedChestCount": 181,
-  "expectedEntryCount": 551,
+  "expectedFileCount": 43,
+  "expectedChestCount": 184,
+  "expectedEntryCount": 560,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -342,6 +342,14 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_blackthorn_cathedral.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/fablecap_canopy_hamlet.v1.authoring.json",
+      "structureId": "fantasy_fablecap_canopy_hamlet",
+      "name": "Fablecap Canopy Hamlet",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_fablecap_canopy_hamlet.py"
     }
   ]
 }
