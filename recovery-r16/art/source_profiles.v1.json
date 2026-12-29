@@ -696,6 +696,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "saltglass_caravanserai",
+      "sourcePath": "recovery-r16/art/flagship_saltglass_caravanserai.py",
+      "gitBlobSha1": "f6cc49c5f9de8b5e05783fa51009eb967f138434",
+      "featureRootId": "fantasy_saltglass_caravanserai",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/saltglass_caravanserai.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=2; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=230",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=61x35x48; explicit_cells=29192; occupied_nonair=23925",
+          "two exact repeated row SHA256 0eaab47ebb8257850537ba30ae9385b7539abd376d2c0b8d38c901302b519a3c",
+          "negative disconnected and water breach rejected",
+          "desert caravanserai with monumental layered iwan and uneven towers, sheltered arcades, six domed lodgings, separate dye and merchant interior functions, market court and hidden cistern; rendered and visually inspected before final furnishing pass"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
