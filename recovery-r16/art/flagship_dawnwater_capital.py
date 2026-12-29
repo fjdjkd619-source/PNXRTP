@@ -405,6 +405,39 @@ def dawnwater_capital():
     # pretending a decorative locked crypt is traversable.
     for x in range(-3,0):v.box(x,8,-9,x,8,-6,CUT);v.box(x,9,-9,x,11,-6,AIR)
     v.box(-3,8,-7,3,8,-2,CUT);v.box(-3,9,-7,3,11,-2,AIR)
+    # Dawnwater's cathedral gets a true projecting three-depth portal, not a flat arch painted onto the facade.
+    # The 12-wide nave axis remains open; carved ribs, keystones, and side buttresses frame it without blocking routes.
+    for depth,z,material in ((0,-39,IVORY),(1,-37,CUT),(2,-35,TEAL)):
+        for x in range(-9,10):
+            crown=44+round(8*max(0.0,1-(x/9)**2)**0.5)
+            v.box(x,crown-1,-39,x,crown+1,-35,material)
+            if abs(x)<=7:v.box(x,crown+2,-39,x,crown+2,-35,ICE if depth==2 else GOLD)
+        for side in (-1,1):v.box(side*9,31,-39,side*9,44,-35,COLUMN)
+        v.box(0,53,-39,0,53,-35,GOLD if depth==1 else AMETHYST)
+    for side in (-1,1):
+        for z in (-39,-37,-35):
+            pillar(v,side*14,z,31,53,COLUMN,TEAL)
+            for yy in (35,42,49,54):v.box(side*14-2,yy,z-1,side*14+2,yy,z+1,IVORY if yy%2 else CUT)
+            v.box(side*14-1,54,z-1,side*14+1,58,z+1,ICE);v.set(side*14,59,z,GOLD)
+        v.box(side*9,31,-39,side*14,31,-35,CUT)
+        # One asymmetrical side-chapel is furnished as a chapel, while the
+        # eastern high-consul stair keeps its full clear envelope.
+        if side<0:
+            cx=side*17
+            v.box(cx-2,31,-67,cx+2,31,-57,STONE)
+            v.box(cx-1,32,-66,cx+1,32,-58,PURPLE)
+            v.box(cx-3,32,-64,cx+3,32,-60,CUT)
+            v.box(cx-2,33,-63,cx+2,35,-61,GOLD)
+            v.box(cx-1,36,-63,cx+1,38,-61,AMETHYST)
+            for z in (-70,-55):
+                v.box(cx-3,32,z,cx+3,33,z,WOOD);v.box(cx-3,34,z,cx-2,35,z,BOOK)
+            for z in (-72,-66,-58,-52):
+                lancet(v,side*23,z,37,'x',2,13)
+                for yy in (36,50):v.box(side*22,yy,z-3,side*24,yy,z+3,CUT)
+            for dx,dz in ((0,0),(-1,0),(1,0),(0,-1),(0,1)):
+                v.set(cx+dx,39,-62+dz,AMETHYST)
+            for z in (-68,-56):
+                pillar(v,cx,z,32,44,COLUMN,GOLD);v.set(cx,45,z,LIGHT)
     # Accessible actual loot holders and distinct landmarks.
     for label,x,y,z in [('Ground gate',0,1,-23),('Treasury aisle',0,9,3),('Central stair exit',ex,30,ez),('Dawn court',0,31,2),
                          ('Royal cathedral nave',0,31,-63),('Royal dais',0,31,-70),('High consul stair',ex2,64,ez2),('Royal dome observatory',0,71,-62),
