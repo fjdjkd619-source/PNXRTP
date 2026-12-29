@@ -960,7 +960,7 @@
     {
       "profileId": "crown_of_asteria",
       "sourcePath": "recovery-r16/art/flagship_crown_of_asteria.py",
-      "gitBlobSha1": "75d636806720513c663e09637e0ad109a6df3564",
+      "gitBlobSha1": "a54bab022ade6f6908f2aebb025ec3dd9031b1b0",
       "featureRootId": "fantasy_crown_of_asteria",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/crown_of_asteria.v1.authoring.json",
@@ -969,13 +969,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=162; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=941",
-          "route_goals=22/22 walkable and reachable",
-          "dimensions=115x72x115; explicit_cells=179661; occupied_nonair=134278",
-          "two exact repeated row SHA256 43068ea74b782afe7f5a1a32b07ec0b66a04287530cff1e8ac0393af3f27980b",
+          "water_cells=131; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=642",
+          "route_goals=24/24 walkable and reachable; original chest coordinates/name/loot unchanged",
+          "dimensions=117x72x115; explicit_cells=178929; occupied_nonair=133748",
+          "two exact repeated row SHA256 8ea231acb8287fbde43b12f91aee285dabe893dc05dc8853f178b23f6d08edc0",
           "negative disconnected and water breach rejected",
-          "large imperial palace with occupied treasury and embassy wings, upper garden streets, four distinct pavilions, depressed pools, deeply carved rose window, projecting stained window alcoves, crown and throne nave, real ramps and spiral, secret founder chamber; iterated actual exterior renders inspected before final rose-window detail"
+          "visual revision: separate terraced district foundations, four uneven palace crown pinnacles and copper-clasped blue tiled crown, varied corner tower roof skins and projecting pilasters, reachable western reception with fountain and eastern planted glass conservatory, nave furnishings; actual exterior and section inspected; earlier version preserved at 2825529b62547662cb339d75b5405dffff0fe5a0"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -986,7 +986,7 @@
     {
       "profileId": "zephyrglass_sky_cloister",
       "sourcePath": "recovery-r16/art/flagship_zephyrglass_sky_cloister.py",
-      "gitBlobSha1": "f5d6a5fc777fb69f7828d992a615fb459edfc322",
+      "gitBlobSha1": "3868d9e13cffb0b41e9e8d311bf4d7f55dc50b44",
       "featureRootId": "fantasy_zephyrglass_sky_cloister",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/zephyrglass_sky_cloister.v1.authoring.json",
@@ -995,13 +995,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=180",
-          "route_goals=13/13 walkable and reachable",
-          "dimensions=82x59x36; explicit_cells=28622; occupied_nonair=24377",
-          "two exact repeated row SHA256 f7a6d805650d38b7d6109d62f62f5161d6917b90ab5312d1c2fd7427fbf2a23f",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=223",
+          "route_goals=16/16 walkable and reachable; original chest coordinates/name/loot unchanged",
+          "dimensions=82x69x37; explicit_cells=32898; occupied_nonair=28361",
+          "two exact repeated row SHA256 a0cf439e8125ee6e7d3a62d8cb57ccbee019439811d93a04dfd7d5628714c501",
           "negative disconnected rejected",
-          "three genuine staggered floating geological masses; ramps with supported handrails, monastic library and cloister, orchard pergola, deep carved astronomy tower, concealed root chapel inside tapering hanging spur; preliminary render and revised detail tested"
+          "visual revision: four uneven floating rock spurs and crooked hanging roots, traversable lantern refectory, greenhouse, and star-viewing observatory side balcony, connected open bronze armillary, no moving or native effects claimed; actual exterior and section inspected; earlier version preserved at 2825529b62547662cb339d75b5405dffff0fe5a0"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1012,7 +1012,7 @@
     {
       "profileId": "runebound_liftworks",
       "sourcePath": "recovery-r16/art/flagship_runebound_liftworks.py",
-      "gitBlobSha1": "5bd798636eeab93ae4ba562f883bb2fb704eac09",
+      "gitBlobSha1": "775684367725f2052c3399443714fe6ce622060a",
       "featureRootId": "fantasy_runebound_liftworks",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/runebound_liftworks.v1.authoring.json",
@@ -1021,13 +1021,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=232",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=52x58x44; explicit_cells=43483; occupied_nonair=33065",
-          "two exact repeated row SHA256 9efcca93967071894a7813d1f45c25cebb49f41f9a89b762224d1a145f54d240",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=204",
+          "route_goals=12/12 walkable and reachable; original chest coordinates/name/loot unchanged",
+          "dimensions=67x58x58; explicit_cells=49586; occupied_nonair=39270",
+          "two exact repeated row SHA256 9c1aa7cb36883106935c985c8951ed8145cac49dd0843601c1a5987ad4b2541e",
           "negative disconnected rejected",
-          "cliff transit liftworks: static toothed wheels, axle and suspended counterweight cage, unequal tower silhouettes, deep side lancets/gear relief, real lower workshop, ramp and toll balcony, secret control chamber; preliminary actual front/back renders inspected, side-wall detail subsequently deepened"
+          "visual revision: contoured mineral hillside and local foundations, exposed connected toothed transfer wheel with axle and open spokes, accessible maintenance gallery, furnace-like static forge alcove, rooted alpine ledges; actual exterior and section inspected; earlier version preserved at 2825529b62547662cb339d75b5405dffff0fe5a0"
         ],
         "claims": [
           "synthetic author geometry only",
