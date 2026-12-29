@@ -54,6 +54,7 @@ def main():
     parser.add_argument("--archive",type=Path)
     args=parser.parse_args()
     require(base.git_blob_sha1(Path(base.__file__).read_bytes())=="dbd6bae4e0d8820bed5e1128c70430cc5be72ebe","stable composer drift")
+    require(base.sha((base.ART/"source_profiles.v1.json").read_bytes())=="1a61679e1ec4804e8b91b9482bd226be2a9d3408ff7c74c258ccb857af26ef11","experimental guard audit covers only the exact pinned staging profile manifest; use its immutable commit")
     base.guards=guards
     base.compose(args.base,args.output,args.proof,args.archive)
     (args.proof/"COMPACT_EXPERIMENT.json").write_text(json.dumps(dict(scope="Experimental guard serialization; native parser/runtime pending; exact static position and whitelist equivalence to stable e7eb03cc overlay",stableComposerBlob="dbd6bae4e0d8820bed5e1128c70430cc5be72ebe",authorProfiles=59,guardAudit="initial_overlay_guard_dispatch_audit.json"),indent=2)+"\n")
