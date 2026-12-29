@@ -1,0 +1,525 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_eclipse_necropolis",
+    "name": "Eclipse Necropolis",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "eclipse_necropolis:cache-1",
+      "version": 1,
+      "chest": {
+        "name": "Buried Pilgrim's Offering",
+        "pos": [
+          -4,
+          -10,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "eclipse_necropolis-1-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 4,
+          "chance": 6500,
+          "count": [
+            2,
+            8
+          ]
+        },
+        {
+          "id": "eclipse_necropolis-1-amethyst-shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 6000,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "eclipse_necropolis-1-bread",
+          "item": "minecraft:bread",
+          "slot": 22,
+          "chance": 5500,
+          "count": [
+            2,
+            6
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "eclipse_necropolis:cache-1:v1",
+        "Entries": [
+          {
+            "Id": "eclipse_necropolis-1-gold-ingot",
+            "Slot": 4,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-1-gold-ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "eclipse_necropolis-1-amethyst-shard",
+            "Slot": 13,
+            "Chance": 6000,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-1-amethyst-shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "eclipse_necropolis-1-bread",
+            "Slot": 22,
+            "Chance": 5500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-1-bread",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "eclipse_necropolis:cache-2",
+      "version": 1,
+      "chest": {
+        "name": "Regent's Sepulchre",
+        "pos": [
+          0,
+          37,
+          -61
+        ]
+      },
+      "entries": [
+        {
+          "id": "eclipse_necropolis-2-echo-shard",
+          "item": "minecraft:echo_shard",
+          "slot": 3,
+          "chance": 6500,
+          "count": [
+            2,
+            8
+          ]
+        },
+        {
+          "id": "eclipse_necropolis-2-diamond",
+          "item": "minecraft:diamond",
+          "slot": 11,
+          "chance": 3500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "eclipse_necropolis-2-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 7000,
+          "count": [
+            3,
+            12
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "eclipse_necropolis:cache-2:v1",
+        "Entries": [
+          {
+            "Id": "eclipse_necropolis-2-echo-shard",
+            "Slot": 3,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-2-echo-shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "eclipse_necropolis-2-diamond",
+            "Slot": 11,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-2-diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "eclipse_necropolis-2-gold-ingot",
+            "Slot": 22,
+            "Chance": 7000,
+            "Min": 3,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-2-gold-ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "eclipse_necropolis:cache-3",
+      "version": 1,
+      "chest": {
+        "name": "Astronomer's Testament",
+        "pos": [
+          55,
+          37,
+          4
+        ]
+      },
+      "entries": [
+        {
+          "id": "eclipse_necropolis-3-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 4,
+          "chance": 5000,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "eclipse_necropolis-3-book",
+          "item": "minecraft:book",
+          "slot": 13,
+          "chance": 7000,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "eclipse_necropolis-3-amethyst-shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 22,
+          "chance": 6500,
+          "count": [
+            3,
+            9
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "eclipse_necropolis:cache-3:v1",
+        "Entries": [
+          {
+            "Id": "eclipse_necropolis-3-spyglass",
+            "Slot": 4,
+            "Chance": 5000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-3-spyglass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "eclipse_necropolis-3-book",
+            "Slot": 13,
+            "Chance": 7000,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-3-book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "eclipse_necropolis-3-amethyst-shard",
+            "Slot": 22,
+            "Chance": 6500,
+            "Min": 3,
+            "Max": 9,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-3-amethyst-shard",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "eclipse_necropolis:cache-4",
+      "version": 1,
+      "chest": {
+        "name": "Lantern Keeper's Reliquary",
+        "pos": [
+          -58,
+          37,
+          5
+        ]
+      },
+      "entries": [
+        {
+          "id": "eclipse_necropolis-4-glow-berries",
+          "item": "minecraft:glow_berries",
+          "slot": 3,
+          "chance": 8000,
+          "count": [
+            4,
+            12
+          ]
+        },
+        {
+          "id": "eclipse_necropolis-4-emerald",
+          "item": "minecraft:emerald",
+          "slot": 12,
+          "chance": 5000,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "eclipse_necropolis-4-experience-bottle",
+          "item": "minecraft:experience_bottle",
+          "slot": 21,
+          "chance": 4200,
+          "count": [
+            1,
+            5
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "eclipse_necropolis:cache-4:v1",
+        "Entries": [
+          {
+            "Id": "eclipse_necropolis-4-glow-berries",
+            "Slot": 3,
+            "Chance": 8000,
+            "Min": 4,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-4-glow-berries",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "eclipse_necropolis-4-emerald",
+            "Slot": 12,
+            "Chance": 5000,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-4-emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "eclipse_necropolis-4-experience-bottle",
+            "Slot": 21,
+            "Chance": 4200,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-4-experience-bottle",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "eclipse_necropolis:cache-5",
+      "version": 1,
+      "chest": {
+        "name": "Shadow Choir Memorial",
+        "pos": [
+          4,
+          37,
+          58
+        ]
+      },
+      "entries": [
+        {
+          "id": "eclipse_necropolis-5-ender-pearl",
+          "item": "minecraft:ender_pearl",
+          "slot": 4,
+          "chance": 4500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "eclipse_necropolis-5-echo-shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 6200,
+          "count": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "eclipse_necropolis-5-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 6000,
+          "count": [
+            2,
+            9
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "eclipse_necropolis:cache-5:v1",
+        "Entries": [
+          {
+            "Id": "eclipse_necropolis-5-ender-pearl",
+            "Slot": 4,
+            "Chance": 4500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-5-ender-pearl",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "eclipse_necropolis-5-echo-shard",
+            "Slot": 13,
+            "Chance": 6200,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-5-echo-shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "eclipse_necropolis-5-gold-ingot",
+            "Slot": 22,
+            "Chance": 6000,
+            "Min": 2,
+            "Max": 9,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-5-gold-ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "eclipse_necropolis:cache-6",
+      "version": 1,
+      "chest": {
+        "name": "Eclipse Crown",
+        "pos": [
+          7,
+          65,
+          2
+        ]
+      },
+      "entries": [
+        {
+          "id": "eclipse_necropolis-6-ender-eye",
+          "item": "minecraft:ender_eye",
+          "slot": 4,
+          "chance": 3200,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "eclipse_necropolis-6-diamond",
+          "item": "minecraft:diamond",
+          "slot": 13,
+          "chance": 3500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "eclipse_necropolis-6-amethyst-shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 22,
+          "chance": 6500,
+          "count": [
+            3,
+            10
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "eclipse_necropolis:cache-6:v1",
+        "Entries": [
+          {
+            "Id": "eclipse_necropolis-6-ender-eye",
+            "Slot": 4,
+            "Chance": 3200,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-6-ender-eye",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "eclipse_necropolis-6-diamond",
+            "Slot": 13,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-6-diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "eclipse_necropolis-6-amethyst-shard",
+            "Slot": 22,
+            "Chance": 6500,
+            "Min": 3,
+            "Max": 10,
+            "Item": {
+              "Name": "minecraft:eclipse_necropolis-6-amethyst-shard",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
