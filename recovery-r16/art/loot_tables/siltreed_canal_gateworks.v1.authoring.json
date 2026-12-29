@@ -1,0 +1,382 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_siltreed_canal_gateworks",
+    "name": "Siltreed Canal Gateworks",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "siltreed_canal_gateworks:dockmaster",
+      "version": 1,
+      "chest": {
+        "name": "Siltreed Dockmaster Ledger",
+        "pos": [
+          -17,
+          1,
+          -22
+        ]
+      },
+      "entries": [
+        {
+          "id": "siltreed_canal_gateworks-dockmaster-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 9000,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "siltreed_canal_gateworks-dockmaster-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "siltreed_canal_gateworks-dockmaster-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 3500,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "siltreed_canal_gateworks:dockmaster:v1",
+        "Entries": [
+          {
+            "Id": "siltreed_canal_gateworks-dockmaster-paper",
+            "Slot": 4,
+            "Chance": 9000,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "siltreed_canal_gateworks-dockmaster-iron_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "siltreed_canal_gateworks-dockmaster-emerald",
+            "Slot": 22,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "siltreed_canal_gateworks:gatekeeper",
+      "version": 1,
+      "chest": {
+        "name": "Siltreed Upper Gatekeeper",
+        "pos": [
+          18,
+          9,
+          16
+        ]
+      },
+      "entries": [
+        {
+          "id": "siltreed_canal_gateworks-gatekeeper-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 4,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "siltreed_canal_gateworks-gatekeeper-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 13,
+          "chance": 8500,
+          "count": [
+            2,
+            8
+          ]
+        },
+        {
+          "id": "siltreed_canal_gateworks-gatekeeper-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "siltreed_canal_gateworks:gatekeeper:v1",
+        "Entries": [
+          {
+            "Id": "siltreed_canal_gateworks-gatekeeper-gold_ingot",
+            "Slot": 4,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "siltreed_canal_gateworks-gatekeeper-copper_ingot",
+            "Slot": 13,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "siltreed_canal_gateworks-gatekeeper-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "siltreed_canal_gateworks:counterweight",
+      "version": 1,
+      "chest": {
+        "name": "Siltreed Counterweight Loft",
+        "pos": [
+          -17,
+          13,
+          9
+        ]
+      },
+      "entries": [
+        {
+          "id": "siltreed_canal_gateworks-counterweight-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 4,
+          "chance": 8000,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "siltreed_canal_gateworks-counterweight-redstone",
+          "item": "minecraft:redstone",
+          "slot": 13,
+          "chance": 7000,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "siltreed_canal_gateworks-counterweight-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 3000,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "siltreed_canal_gateworks:counterweight:v1",
+        "Entries": [
+          {
+            "Id": "siltreed_canal_gateworks-counterweight-iron_ingot",
+            "Slot": 4,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "siltreed_canal_gateworks-counterweight-redstone",
+            "Slot": 13,
+            "Chance": 7000,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:redstone",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "siltreed_canal_gateworks-counterweight-emerald",
+            "Slot": 22,
+            "Chance": 3000,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "siltreed_canal_gateworks:vault",
+      "version": 1,
+      "chest": {
+        "name": "Siltreed Forgotten Sluice Token",
+        "pos": [
+          0,
+          -5,
+          2
+        ]
+      },
+      "entries": [
+        {
+          "id": "siltreed_canal_gateworks-vault-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "The Riverkeeper's Unbroken Oath",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "siltreed_canal_gateworks-vault-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 4500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "siltreed_canal_gateworks-vault-diamond",
+          "item": "minecraft:diamond",
+          "slot": 22,
+          "chance": 2500,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "siltreed_canal_gateworks:vault:v1",
+        "Entries": [
+          {
+            "Id": "siltreed_canal_gateworks-vault-enchanted_book",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "The Riverkeeper's Unbroken Oath"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "siltreed_canal_gateworks-vault-echo_shard",
+            "Slot": 13,
+            "Chance": 4500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "siltreed_canal_gateworks-vault-diamond",
+            "Slot": 22,
+            "Chance": 2500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
