@@ -12,7 +12,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'cinderwake_thermal_baths':('thermal_baths',[79,50,67],62981,57058,12,289,'a160ab30f9688b6c86ab2f2b02373fbae475063d','beefd4878f7186ce0e11ab99a4b1db43adbb85b1d1087c1ab46918e2932b5ebb'),
-    'saltglass_caravanserai':('caravanserai',[83,37,67],60686,52997,14,2,'17a279c5f0a07c7d1b306972e8dcb6846d03cd02','4f937f609c57a7aa834bdff8380ab828370135869a030df6a5e48e9e21d15665'),
+    'saltglass_caravanserai':('caravanserai',[83,37,67],60787,53131,16,2,'f01d64e9931d4bbbfa5ac2b095bc9f701383aa0b','b08b2ec61e33109e8fb1caacc2b466ffebfc99baf78ef704c3021da6a8361712'),
     'thornveil_courier_aerie':('courier_aerie',[68,82,51],34479,29778,11,0,'3cd26e26989b9fd82805bb2bbc1f4bdeb39fc96f','087b3decef00f5f3d64fc045f8d3e7d4220131c630f4cd8ce31bed3ae1fe8359'),
 }
 
