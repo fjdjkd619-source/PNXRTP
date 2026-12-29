@@ -343,7 +343,7 @@
       "id": "hourglass_gardens:cache-4",
       "version": 1,
       "chest": {
-        "name": "Buried Clock",
+        "name": "The Buried Clock",
         "pos": [
           22,
           -13,
@@ -571,7 +571,7 @@
       "id": "hourglass_gardens:cache-6",
       "version": 1,
       "chest": {
-        "name": "Autumn Keeper",
+        "name": "The Autumn Keeper",
         "pos": [
           57,
           49,
@@ -653,7 +653,7 @@
       "id": "hourglass_gardens:cache-7",
       "version": 1,
       "chest": {
-        "name": "Crown of Four Seasons",
+        "name": "Crown of the Four Seasons",
         "pos": [
           0,
           97,
