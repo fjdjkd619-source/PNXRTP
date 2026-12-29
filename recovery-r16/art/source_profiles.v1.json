@@ -882,7 +882,7 @@
     {
       "profileId": "aureate_reliquary",
       "sourcePath": "recovery-r16/art/flagship_aureate_reliquary.py",
-      "gitBlobSha1": "073af8fef3f02416465d83325430f9d101657657",
+      "gitBlobSha1": "6301f65e49c30089121da64ec9be3e0e68a52e3b",
       "featureRootId": "fantasy_aureate_reliquary",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/aureate_reliquary.v1.authoring.json",
@@ -893,11 +893,11 @@
           "connected_components_6=1",
           "water_cells=1; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=329",
-          "route_goals=16/16 walkable and reachable; all original chests/positions preserved",
-          "dimensions=85x82x85; explicit_cells=95244; occupied_nonair=69792",
-          "two exact repeated row SHA256 502d2e3b5ba44390675c7eaf0201b373d65233a2144acdc0c4da9d468b08e072",
+          "route_goals=16/16 walkable and reachable; original chest coordinates/name/loot unchanged",
+          "dimensions=88x85x86; explicit_cells=93926; occupied_nonair=68885",
+          "two exact repeated row SHA256 651a39398c7fe1a6d93dd1ae93e08f4a1c1252987dc51808f25103743c817112",
           "negative disconnected and water breach rejected",
-          "second visual quality pass: deep all-sided stained window bays and carved mouldings, front porches, western polygon shrine annex and eastern open baptistry, rear rose-windows and open verandahs, central carved rear lancets, stepped landscaped outer perimeter and sculpted trees; prior exact version preserved at 3c86d6172521e90db67f3b69d1f636781304f5bf"
+          "visual revision: localized contoured foundations and processional steps, four unequal high carved flying pinnacles with stone braces, lantern arcade and detailed chapel pews; original crown and lower crypt routes retained; actual exterior and section inspected; earlier version preserved at 011cc65650a3a99957ba7d0d3aa51e69a47513ff"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -908,7 +908,7 @@
     {
       "profileId": "mistfen_stilt_hamlet",
       "sourcePath": "recovery-r16/art/flagship_mistfen_stilt_hamlet.py",
-      "gitBlobSha1": "1bb1524abbe1d37002d8ee8c5a4293275a50a6cf",
+      "gitBlobSha1": "80169e1104d86f7a756e22e8c5aad97461c243c1",
       "featureRootId": "fantasy_mistfen_stilt_hamlet",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/mistfen_stilt_hamlet.v1.authoring.json",
@@ -917,13 +917,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=1384; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=389",
-          "route_goals=13/13 walkable and reachable; all original chests/positions preserved",
-          "dimensions=69x32x69; explicit_cells=26411; occupied_nonair=24178",
-          "two exact repeated row SHA256 3fb01ccb2dbf922e6762418b6306ebc47b3ef328beae271125a114bbdf6d5f22",
+          "water_cells=1371; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=429",
+          "route_goals=14/14 walkable and reachable; original chest coordinates/name/loot unchanged",
+          "dimensions=69x32x69; explicit_cells=27651; occupied_nonair=25407",
+          "two exact repeated row SHA256 0928f23dbe502a61f735c6187d561e56c70d8f9702f1fe8b7cb078bf6a2b08de",
           "negative disconnected and water breach rejected",
-          "second visual quality pass: asymmetrical stepped microshore islands, moss-sediment shelves and reed clusters, shaped mini-willows and individually carved stained-glass shutter trim; historical version preserved at 3c86d6172521e90db67f3b69d1f636781304f5bf"
+          "visual revision: boatwright's genuinely connected workshop and mooring, distinguishable warm timber roofs, extended glazing, projecting eaves and irregular moss reed beds; original secret shrine preserved; actual exterior and section inspected; earlier version preserved at 011cc65650a3a99957ba7d0d3aa51e69a47513ff"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -934,7 +934,7 @@
     {
       "profileId": "oathglass_tribunal",
       "sourcePath": "recovery-r16/art/flagship_oathglass_tribunal.py",
-      "gitBlobSha1": "17003912846041f3ae84d8d3934eaac895358464",
+      "gitBlobSha1": "74343d68a051c433168e9b9d5f0f7b938ff4f36b",
       "featureRootId": "fantasy_oathglass_tribunal",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/oathglass_tribunal.v1.authoring.json",
@@ -943,13 +943,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=378",
-          "route_goals=12/12 walkable and reachable",
-          "dimensions=57x35x47; explicit_cells=23108; occupied_nonair=20560",
-          "two exact repeated row SHA256 e3391b428ec13802536718ceca23f0765161da4da6a936ff075b9f0b65648d55",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=413",
+          "route_goals=15/15 walkable and reachable; original chest coordinates/name/loot unchanged",
+          "dimensions=73x37x60; explicit_cells=31250; occupied_nonair=28192",
+          "two exact repeated row SHA256 15850ada5917d792e6ff85d6d680e259501751e6e8b3e0b66d6a14ce445afcc7",
           "negative disconnected rejected",
-          "semicircular public council with accessible judge dais, deep roofed portico, crescent archivolts and stained clerestory, clerical storage wing, raised advocate chamber, civic scales relief and secret verdict chamber; preliminary actual render inspected"
+          "visual revision: individually founded terraced civic hall; accessible two-floor records tower with supported stair, archive and separate witness garden canopy, projecting spectator alcoves and furnished clerical hall; actual exterior and section inspected; earlier version preserved at 011cc65650a3a99957ba7d0d3aa51e69a47513ff"
         ],
         "claims": [
           "synthetic author geometry only",
