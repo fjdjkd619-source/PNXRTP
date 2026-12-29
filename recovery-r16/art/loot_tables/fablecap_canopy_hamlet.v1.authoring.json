@@ -1,0 +1,300 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_fablecap_canopy_hamlet",
+    "name": "Fablecap Canopy Hamlet",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "fablecap_canopy_hamlet:herbalist",
+      "version": 1,
+      "chest": {
+        "name": "Fablecap Herbal Pantry",
+        "pos": [
+          -10,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "fablecap_canopy_hamlet-herbalist-brown_mushroom",
+          "item": "minecraft:brown_mushroom",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "fablecap_canopy_hamlet-herbalist-bread",
+          "item": "minecraft:bread",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "fablecap_canopy_hamlet-herbalist-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 3500,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "fablecap_canopy_hamlet:herbalist:v1",
+        "Entries": [
+          {
+            "Id": "fablecap_canopy_hamlet-herbalist-brown_mushroom",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:brown_mushroom",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "fablecap_canopy_hamlet-herbalist-bread",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "fablecap_canopy_hamlet-herbalist-emerald",
+            "Slot": 22,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "fablecap_canopy_hamlet:keeper",
+      "version": 1,
+      "chest": {
+        "name": "Fablecap Canopy Keeper",
+        "pos": [
+          13,
+          13,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "fablecap_canopy_hamlet-keeper-apple",
+          "item": "minecraft:apple",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "fablecap_canopy_hamlet-keeper-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "fablecap_canopy_hamlet-keeper-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 4500,
+          "count": [
+            1,
+            3
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "fablecap_canopy_hamlet:keeper:v1",
+        "Entries": [
+          {
+            "Id": "fablecap_canopy_hamlet-keeper-apple",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:apple",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "fablecap_canopy_hamlet-keeper-amethyst_shard",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "fablecap_canopy_hamlet-keeper-gold_ingot",
+            "Slot": 22,
+            "Chance": 4500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "fablecap_canopy_hamlet:spore",
+      "version": 1,
+      "chest": {
+        "name": "Fablecap Hidden Spore Archive",
+        "pos": [
+          0,
+          -5,
+          9
+        ]
+      },
+      "entries": [
+        {
+          "id": "fablecap_canopy_hamlet-spore-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "The Spore Keeper",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fablecap_canopy_hamlet-spore-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 3500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "fablecap_canopy_hamlet-spore-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 5500,
+          "count": [
+            1,
+            4
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "fablecap_canopy_hamlet:spore:v1",
+        "Entries": [
+          {
+            "Id": "fablecap_canopy_hamlet-spore-enchanted_book",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "The Spore Keeper"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "fablecap_canopy_hamlet-spore-echo_shard",
+            "Slot": 13,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "fablecap_canopy_hamlet-spore-emerald",
+            "Slot": 22,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
