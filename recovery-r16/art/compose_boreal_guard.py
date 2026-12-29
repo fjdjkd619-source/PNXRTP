@@ -18,6 +18,17 @@ def compose(source,proof,output,guardProof,*,deluxe=False):
     assert not output.exists() and not guardProof.exists()
     manifest=json.loads((proof/'manifest.json').read_text())
     base=DELUXE if deluxe else BASE
+    authored_profile=manifest.get('authoring_source_profile')
+    if authored_profile is not None:
+        assert not deluxe,'deluxe variant requires independent pinned provenance'
+        from validate_source_profiles import validate,git_blob_sha1
+        errors=validate();assert not errors,errors
+        profile_file=Path(__file__).with_name('source_profiles.v1.json')
+        actual=next(p for p in json.loads(profile_file.read_text())['profiles'] if p['profileId']=='boreal_crown')
+        assert authored_profile['profileId']=='boreal_crown' and authored_profile['sourcePath']==actual['sourcePath']
+        assert authored_profile['manifestSha256']==hashlib.sha256(profile_file.read_bytes()).hexdigest()
+        assert authored_profile['gitBlobSha1']==actual['gitBlobSha1']==git_blob_sha1(Path(__file__).with_name('flagship_boreal_crown.py').read_bytes())
+        base=manifest['candidate_tree_sha256']
     assert tree(source)==(base,1591) and manifest['candidate_tree_sha256']==base
     if deluxe:
         from flagship_boreal_deluxe import boreal_deluxe
@@ -25,7 +36,8 @@ def compose(source,proof,output,guardProof,*,deluxe=False):
     else:v=boreal_crown()
     assert clear_supported_paths(v)['applied']
     cells={(x,y,z):m for x,y,z,m in v.entries()}
-    r=manifest['structures'][ROOT];assert len(cells)==r['explicit_cells']==(296000 if deluxe else 241722)
+    r=manifest['structures'][ROOT];assert len(cells)==r['explicit_cells']
+    if authored_profile is None:assert len(cells)==(296000 if deluxe else 241722)
     bottoms={}
     for (x,y,z),m in cells.items():
         if m!='air' and y<=0:bottoms[x,z]=min(bottoms.get((x,z),y),y)
