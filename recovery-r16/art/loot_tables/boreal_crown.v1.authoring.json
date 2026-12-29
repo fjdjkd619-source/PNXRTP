@@ -1,0 +1,630 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_snow_labyrinth",
+    "name": "Boreal Crown",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "boreal_crown:cache-1",
+      "version": 1,
+      "chest": {
+        "name": "Exiled Frostwright",
+        "pos": [
+          -26,
+          -12,
+          -25
+        ]
+      },
+      "entries": [
+        {
+          "id": "boreal_crown-1-diamond-pickaxe",
+          "item": "minecraft:diamond_pickaxe",
+          "slot": 4,
+          "chance": 1800,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Frostwright's Edge",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boreal_crown-1-packed-ice",
+          "item": "minecraft:packed_ice",
+          "slot": 13,
+          "chance": 7600,
+          "count": [
+            8,
+            24
+          ]
+        },
+        {
+          "id": "boreal_crown-1-echo-shard",
+          "item": "minecraft:echo_shard",
+          "slot": 22,
+          "chance": 5000,
+          "count": [
+            2,
+            5
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "boreal_crown:cache-1:v1",
+        "Entries": [
+          {
+            "Id": "boreal_crown-1-diamond-pickaxe",
+            "Slot": 4,
+            "Chance": 1800,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:boreal_crown-1-diamond-pickaxe",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Frostwright's Edge"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "boreal_crown-1-packed-ice",
+            "Slot": 13,
+            "Chance": 7600,
+            "Min": 8,
+            "Max": 24,
+            "Item": {
+              "Name": "minecraft:boreal_crown-1-packed-ice",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "boreal_crown-1-echo-shard",
+            "Slot": 22,
+            "Chance": 5000,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:boreal_crown-1-echo-shard",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "boreal_crown:cache-2",
+      "version": 1,
+      "chest": {
+        "name": "Winter King's Secret",
+        "pos": [
+          26,
+          -12,
+          -25
+        ]
+      },
+      "entries": [
+        {
+          "id": "boreal_crown-2-diamond-helmet",
+          "item": "minecraft:diamond_helmet",
+          "slot": 4,
+          "chance": 1600,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Crown of the White King",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boreal_crown-2-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 6800,
+          "count": [
+            4,
+            12
+          ]
+        },
+        {
+          "id": "boreal_crown-2-diamond",
+          "item": "minecraft:diamond",
+          "slot": 22,
+          "chance": 3000,
+          "count": [
+            1,
+            3
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "boreal_crown:cache-2:v1",
+        "Entries": [
+          {
+            "Id": "boreal_crown-2-diamond-helmet",
+            "Slot": 4,
+            "Chance": 1600,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:boreal_crown-2-diamond-helmet",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Crown of the White King"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "boreal_crown-2-gold-ingot",
+            "Slot": 13,
+            "Chance": 6800,
+            "Min": 4,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:boreal_crown-2-gold-ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "boreal_crown-2-diamond",
+            "Slot": 22,
+            "Chance": 3000,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:boreal_crown-2-diamond",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "boreal_crown:cache-3",
+      "version": 1,
+      "chest": {
+        "name": "Keeper of Frozen Gardens",
+        "pos": [
+          -42,
+          1,
+          -17
+        ]
+      },
+      "entries": [
+        {
+          "id": "boreal_crown-3-enchanted-book",
+          "item": "minecraft:enchanted_book",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Boreal Scripture",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boreal_crown-3-amethyst-shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            3,
+            8
+          ]
+        },
+        {
+          "id": "boreal_crown-3-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 5600,
+          "count": [
+            2,
+            8
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "boreal_crown:cache-3:v1",
+        "Entries": [
+          {
+            "Id": "boreal_crown-3-enchanted-book",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:boreal_crown-3-enchanted-book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Boreal Scripture"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "boreal_crown-3-amethyst-shard",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 3,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:boreal_crown-3-amethyst-shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "boreal_crown-3-emerald",
+            "Slot": 22,
+            "Chance": 5600,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:boreal_crown-3-emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "boreal_crown:cache-4",
+      "version": 1,
+      "chest": {
+        "name": "White Sentinel",
+        "pos": [
+          42,
+          1,
+          -17
+        ]
+      },
+      "entries": [
+        {
+          "id": "boreal_crown-4-diamond-sword",
+          "item": "minecraft:diamond_sword",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Sentinel of Hoarfrost",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boreal_crown-4-ice",
+          "item": "minecraft:ice",
+          "slot": 13,
+          "chance": 8000,
+          "count": [
+            6,
+            16
+          ]
+        },
+        {
+          "id": "boreal_crown-4-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 5000,
+          "count": [
+            2,
+            7
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "boreal_crown:cache-4:v1",
+        "Entries": [
+          {
+            "Id": "boreal_crown-4-diamond-sword",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:boreal_crown-4-diamond-sword",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Sentinel of Hoarfrost"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "boreal_crown-4-ice",
+            "Slot": 13,
+            "Chance": 8000,
+            "Min": 6,
+            "Max": 16,
+            "Item": {
+              "Name": "minecraft:boreal_crown-4-ice",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "boreal_crown-4-gold-ingot",
+            "Slot": 22,
+            "Chance": 5000,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:boreal_crown-4-gold-ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "boreal_crown:cache-5",
+      "version": 1,
+      "chest": {
+        "name": "Aurora Chamber",
+        "pos": [
+          -19,
+          21,
+          0
+        ]
+      },
+      "entries": [
+        {
+          "id": "boreal_crown-5-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 4,
+          "chance": 5200,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "boreal_crown-5-quartz",
+          "item": "minecraft:quartz",
+          "slot": 13,
+          "chance": 7200,
+          "count": [
+            5,
+            14
+          ]
+        },
+        {
+          "id": "boreal_crown-5-lapis-lazuli",
+          "item": "minecraft:lapis_lazuli",
+          "slot": 22,
+          "chance": 6500,
+          "count": [
+            4,
+            12
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "boreal_crown:cache-5:v1",
+        "Entries": [
+          {
+            "Id": "boreal_crown-5-spyglass",
+            "Slot": 4,
+            "Chance": 5200,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:boreal_crown-5-spyglass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "boreal_crown-5-quartz",
+            "Slot": 13,
+            "Chance": 7200,
+            "Min": 5,
+            "Max": 14,
+            "Item": {
+              "Name": "minecraft:boreal_crown-5-quartz",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "boreal_crown-5-lapis-lazuli",
+            "Slot": 22,
+            "Chance": 6500,
+            "Min": 4,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:boreal_crown-5-lapis-lazuli",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "boreal_crown:cache-6",
+      "version": 1,
+      "chest": {
+        "name": "Heart of Winter Crown",
+        "pos": [
+          19,
+          21,
+          0
+        ]
+      },
+      "entries": [
+        {
+          "id": "boreal_crown-6-bow",
+          "item": "minecraft:bow",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Aurora Longbow",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boreal_crown-6-echo-shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 6200,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "boreal_crown-6-diamond",
+          "item": "minecraft:diamond",
+          "slot": 22,
+          "chance": 3200,
+          "count": [
+            1,
+            3
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "boreal_crown:cache-6:v1",
+        "Entries": [
+          {
+            "Id": "boreal_crown-6-bow",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:boreal_crown-6-bow",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Aurora Longbow"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "boreal_crown-6-echo-shard",
+            "Slot": 13,
+            "Chance": 6200,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:boreal_crown-6-echo-shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "boreal_crown-6-diamond",
+            "Slot": 22,
+            "Chance": 3200,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:boreal_crown-6-diamond",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
