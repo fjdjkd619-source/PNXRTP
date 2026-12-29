@@ -4,6 +4,7 @@ import org.powernukkitx.Player;
 import org.powernukkitx.entity.Entity;
 import org.powernukkitx.level.format.BiomeState;
 import org.powernukkitx.level.format.Chunk;
+import org.powernukkitx.level.format.GenerationPublicationHold;
 import org.powernukkitx.level.format.IChunk;
 import org.powernukkitx.level.format.LevelChunkMetaData;
 import org.powernukkitx.level.format.LevelProvider;
@@ -186,7 +187,8 @@ public final class LevelDBStorage {
         Preconditions.checkState(
                 chunk.compareAndSetGenerationState(
                         ChunkGenerationState.NEEDS_GENERATION,
-                        ChunkGenerationState.NEEDS_CFRD),
+                        chunk.hasPersistentGenerationPublicationHold()
+                                ? ChunkGenerationState.COMPLETE : ChunkGenerationState.NEEDS_CFRD),
                 "Loaded chunk (%s, %s) has an unexpected runtime generation state",
                 x,
                 z
@@ -266,7 +268,11 @@ public final class LevelDBStorage {
         // A storage-COMPLETE but not yet published generation chunk belongs to
         // its explicit durability owner, not to ordinary autosave. Automatic
         // writes must not advance a private group through a partial checkpoint.
-        if (!synchronous && chunk instanceof Chunk concrete && concrete.isGenerationPublicationPending()) return;
+        if (chunk instanceof Chunk concrete) {
+            if (!synchronous && concrete.isGenerationPublicationPending()) return;
+            if (concrete.hasPersistentGenerationPublicationHold())
+                throw new IOException("Persistently held generation owner requires an atomic group checkpoint");
+        }
         if (chunk.getGenerationState() != ChunkGenerationState.COMPLETE) {
             if (synchronous) {
                 throw new IOException("Cannot durably persist chunk " + chunk.getX() + "," + chunk.getZ()
@@ -328,6 +334,22 @@ public final class LevelDBStorage {
      * certified owner-scoped deletion contract before group recovery may run.
      */
     public synchronized void writePrivateGenerationGroupDurable(List<? extends IChunk> participants) throws IOException {
+        writePrivateGenerationGroupDurable(participants,null);
+    }
+
+    /**
+     * Commit already verified native group effects and release the serialized
+     * hold in the SAME sync batch. The runtime fence is deliberately not
+     * released; the owning generation protocol must confirm publication
+     * independently after the verified durable outcome.
+     */
+    public synchronized void writePrivateGenerationGroupDurableAndReleaseHold(
+            List<? extends IChunk> participants, GenerationPublicationHold hold) throws IOException {
+        writePrivateGenerationGroupDurable(participants,java.util.Objects.requireNonNull(hold,"hold"));
+    }
+
+    private void writePrivateGenerationGroupDurable(List<? extends IChunk> participants,
+                                                      GenerationPublicationHold release) throws IOException {
         List<? extends IChunk> group = List.copyOf(participants);
         if (group.size() < 2 || group.size() > GENERATION_GROUP_LIMIT) {
             throw new IllegalArgumentException("Invalid bounded private generation group");
@@ -356,9 +378,33 @@ public final class LevelDBStorage {
         if (!pendingActorDeletions.isEmpty()) {
             throw new IOException("Pending actor deletions are not owner-certified for a private generation group");
         }
+        // If any participant has an on-disk hold, every exact member must agree
+        // on the same canonical membership. Subset commits cannot advance or
+        // release a hold-bound group even if every subset member is private.
+        GenerationPublicationHold groupHold = null;
+        int holdMembers=0;
+        var ownerCoords=group.stream().map(c->new GenerationPublicationHold.Owner(c.getX(),c.getZ())).sorted().toList();
+        for (IChunk chunk : group) {
+            Chunk concrete=(Chunk)chunk;
+            if (!concrete.hasPersistentGenerationPublicationHold()) continue;
+            GenerationPublicationHold current=concrete.requireGenerationPublicationHold();
+            if(groupHold!=null&&!groupHold.equals(current))throw new IOException("Divergent generation group holds");
+            groupHold=current;holdMembers++;
+        }
+        if(groupHold!=null&&(holdMembers!=group.size()||!groupHold.owners().equals(ownerCoords)))
+            throw new IOException("Incomplete persisted generation hold group");
+        if(release!=null&&!release.equals(groupHold))throw new IOException("Generation hold release identity mismatch");
 
         List<GroupSaveState> snapshots = new ArrayList<>(group.size());
+        List<Chunk> stagedRelease = new ArrayList<>(group.size());
         try (WriteBatch batch = createBatch()) {
+            if(release!=null){
+                for(IChunk item:group){
+                    Chunk concrete=(Chunk)item;
+                    concrete.stageGenerationPublicationHoldRelease(release);
+                    stagedRelease.add(concrete);
+                }
+            }
             for (IChunk chunk : group) {
                 validatePrivateGenerationParticipant(chunk, provider, level);
                 BiomeState biome = chunk.getBiomeState();
@@ -383,10 +429,14 @@ public final class LevelDBStorage {
             // The just-staged dictionary bytes may not have committed.
             // Preserve all participants as dirty and force a future dictionary write.
             levelChunkMetaDataDictionary.markDirty();
+            for (Chunk chunk:stagedRelease)chunk.restoreGenerationPublicationHold(release);
             for (IChunk chunk : group) chunk.setChanged(true);
             throw failure;
         }
 
+        // All released markers and terrain committed atomically. Keep the
+        // transient publication fence until the independent caller confirms.
+        for(Chunk chunk:stagedRelease)chunk.completeGenerationPublicationHoldRelease(release);
         for (GroupSaveState state : snapshots) {
             IChunk chunk = state.chunk();
             if (state.biomeVersion() >= 0) chunk.getBiomeState().markStorageSaved(state.biomeVersion());

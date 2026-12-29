@@ -6866,6 +6866,9 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         IChunk chunk = this.requireProvider().getLoadedChunk(index);
         if (chunk == null) {
             chunk = this.forceLoadChunk(index, chunkX, chunkZ, create);
+        } else if (isColdGenerationHeld(chunk)) {
+            if(create)throw new IllegalStateException("Persistently held generation chunk requires explicit recovery");
+            return null;
         } else if (!chunk.isInitiated()
                 && isChunkStorageResolved(chunk)
                 && initializeLoadedChunk(index, chunkX, chunkZ, chunk)) {
@@ -6905,6 +6908,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         if (levelProvider != null) {
             IChunk loaded = levelProvider.getLoadedChunk(index);
             if (loaded != null) {
+                if(isColdGenerationHeld(loaded))return CompletableFuture.failedFuture(
+                        new IllegalStateException("Persistently held generation chunk requires explicit recovery"));
                 if (!loaded.isInitiated()
                         && isChunkStorageResolved(loaded)
                         && initializeLoadedChunk(index, chunkX, chunkZ, loaded)) {
@@ -6962,6 +6967,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         if (chunk == null) {
             chunk = this.forceLoadChunk(index, chunkX, chunkZ, create);
         }
+        if(isColdGenerationHeld(chunk))throw new IllegalStateException("Persistently held generation chunk requires explicit recovery");
         return chunk;
     }
 
@@ -6980,6 +6986,12 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
     private static boolean isChunkStorageResolved(IChunk chunk) {
         return !(chunk instanceof Chunk concreteChunk) || concreteChunk.isStorageResolved();
+    }
+
+    /** Raw held data is available only through physical/explicit recovery APIs,
+     * not the normal cold initialization or public chunk lookup path. */
+    private static boolean isColdGenerationHeld(IChunk chunk){
+        return chunk instanceof Chunk concrete&&concrete.hasPersistentGenerationPublicationHold()&&!concrete.isInitiated();
     }
 
     /**
@@ -7015,7 +7027,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     }
 
     private boolean initializeLoadedChunk(long index, int x, int z, IChunk chunk) {
-        if (!isChunkStorageResolved(chunk) || chunk.isInitiated()) return false;
+        if (!isChunkStorageResolved(chunk) || chunk.isInitiated() || isColdGenerationHeld(chunk)) return false;
 
         if (chunk.getProvider() == null) {
             this.unloadChunk(x, z, false);
@@ -7060,6 +7072,10 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
         if (!isChunkStorageResolved(chunk)) {
             return chunk;
+        }
+        if(isColdGenerationHeld(chunk)){
+            if(generate)throw new IllegalStateException("Persistently held generation chunk requires explicit recovery");
+            return null;
         }
 
         if (initializeLoadedChunk(index, x, z, chunk)) {

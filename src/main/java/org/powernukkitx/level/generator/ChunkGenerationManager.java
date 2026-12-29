@@ -244,6 +244,7 @@ public final class ChunkGenerationManager {
 
         IChunk loaded = level.getPhysicalChunkIfLoaded(chunkX, chunkZ);
         if (loaded instanceof Chunk chunk) {
+            if (refusePersistentHold(demand,chunk)) return targetFuture;
             completeReachedWaiters(demand, chunk);
             if (hasReachedTarget(chunk, demand)) {
                 completeDemand(demand, chunk);
@@ -461,14 +462,27 @@ public final class ChunkGenerationManager {
     }
 
     private static boolean hasReachedTarget(Chunk chunk, ChunkGenerationState targetState) {
-        return chunk.getGenerationState().getNativeId() >= targetState.getNativeId()
+        return !chunk.hasPersistentGenerationPublicationHold()
+                && chunk.getGenerationState().getNativeId() >= targetState.getNativeId()
                 && (targetState != ChunkGenerationState.COMPLETE || !chunk.isGenerationPublicationPending());
     }
 
     private static boolean hasReachedTarget(Chunk chunk, GenerationDemand demand) {
         int target = demand.targetNativeId.get();
-        return chunk.getGenerationState().getNativeId() >= target
+        return !chunk.hasPersistentGenerationPublicationHold()
+                && chunk.getGenerationState().getNativeId() >= target
                 && (target < ChunkGenerationState.COMPLETE.getNativeId() || !chunk.isGenerationPublicationPending());
+    }
+
+    private static IllegalStateException heldFailure(Chunk chunk) {
+        return new IllegalStateException("Persisted generation publication hold requires explicit recovery: "
+                + chunk.getX() + "," + chunk.getZ());
+    }
+
+    private boolean refusePersistentHold(GenerationDemand demand,Chunk chunk) {
+        if(!chunk.hasPersistentGenerationPublicationHold())return false;
+        failDemand(demand,heldFailure(chunk));
+        return true;
     }
 
     private void ensureDemandChunkAcquired(GenerationDemand demand) {
@@ -488,6 +502,7 @@ public final class ChunkGenerationManager {
             return;
         }
 
+        if (refusePersistentHold(demand,chunk)) return;
         completeReachedWaiters(demand, chunk);
         if (hasReachedTarget(chunk, demand)) {
             completeDemand(demand, chunk);
@@ -670,6 +685,7 @@ public final class ChunkGenerationManager {
             throw new IllegalArgumentException("Chunk generation manager requires Chunk, got " + inputChunk.getClass().getName());
         }
 
+        if(chunk.hasPersistentGenerationPublicationHold())throw heldFailure(chunk);
         if (hasReachedTarget(chunk, terrainReadyState)) {
             notifySynchronousProgress(chunk);
             return chunk;
@@ -732,6 +748,10 @@ public final class ChunkGenerationManager {
                             + ") but state changed from " + task.activeState() + " to " + chunk.getGenerationState());
         }
 
+        if(chunk.hasPersistentGenerationPublicationHold()){
+            failDemand(chunk.getIndex(),heldFailure(chunk));
+            throw heldFailure(chunk);
+        }
         if (!chunk.isInitiated()) {
             level.initializeAcquiredChunk(chunk);
         }
@@ -761,6 +781,9 @@ public final class ChunkGenerationManager {
     @ApiStatus.Internal
     public void onChunkLoaded(IChunk loadedChunk) {
         if (!(loadedChunk instanceof Chunk chunk) || chunk.isDiscarded() || level.isClosing()) return;
+        if(chunk.hasPersistentGenerationPublicationHold()){
+            failDemand(chunk.getIndex(),heldFailure(chunk));return;
+        }
 
         if (chunk.getGenerationState() == ChunkGenerationState.COMPLETE) {
             chunk.setAvailable(true);
@@ -792,6 +815,9 @@ public final class ChunkGenerationManager {
     public void onChunkViewAcquired(IChunk loadedChunk) {
         if (!(loadedChunk instanceof Chunk chunk) || chunk.isDiscarded() || level.isClosing()) return;
         if (!isCurrentChunk(chunk)) return;
+        if(chunk.hasPersistentGenerationPublicationHold()){
+            failDemand(chunk.getIndex(),heldFailure(chunk));return;
+        }
 
         if (chunk.getGenerationState() == ChunkGenerationState.COMPLETE) {
             chunk.setAvailable(true);
@@ -1296,6 +1322,11 @@ public final class ChunkGenerationManager {
             return;
         }
 
+        if(chunk.hasPersistentGenerationPublicationHold()){
+            failDemand(request.chunkHash,heldFailure(chunk));
+            finishTask(request,suspended);
+            return;
+        }
         if (resultState == ChunkGenerationState.NEEDS_COMPLETION) {
             submitCompletion(request, chunk);
         }
@@ -1332,7 +1363,10 @@ public final class ChunkGenerationManager {
             }
 
             if (loadedFromStorage) {
-                return CompletableFuture.completedFuture(ChunkGenerationState.NEEDS_CFRD);
+                // Raw held COMPLETE is internal quarantine, not a request to
+                // run old population/lighting/publication callbacks on recovery.
+                return CompletableFuture.completedFuture(chunk.hasPersistentGenerationPublicationHold()
+                        ? ChunkGenerationState.COMPLETE : ChunkGenerationState.NEEDS_CFRD);
             }
         } else if (!chunk.isInitiated()) {
             level.initializeAcquiredChunk(chunk);
@@ -1382,6 +1416,9 @@ public final class ChunkGenerationManager {
         PermanentGenerationException halted = permanentFailure.get();
         if (halted != null) { failDemand(request.chunkHash, halted); return CompletableFuture.completedFuture(null); }
         if (!isSameChunkIdentity(chunk)) return CompletableFuture.completedFuture(null);
+        if(chunk.hasPersistentGenerationPublicationHold()){
+            failDemand(request.chunkHash,heldFailure(chunk));return CompletableFuture.completedFuture(null);
+        }
         boolean durable = generator.requiresDurableChunkPublication();
         boolean transitioned = durable ? chunk.beginGenerationPublication() : chunk.compareAndSetGenerationState(
                 ChunkGenerationState.NEEDS_COMPLETION, ChunkGenerationState.COMPLETE);
@@ -1493,6 +1530,7 @@ public final class ChunkGenerationManager {
     private void completeReachedWaiters(GenerationDemand demand, Chunk chunk) {
         PermanentGenerationException halted = permanentFailure.get();
         if (halted != null) { failDemand(demand, halted); return; }
+        if(refusePersistentHold(demand,chunk))return;
         final int state = chunk.getGenerationState().getNativeId();
         if (state >= terrainReadyState.getNativeId()) demand.terrainFuture.complete(chunk);
         boolean publicationReady = state >= ChunkGenerationState.COMPLETE.getNativeId()

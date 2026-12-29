@@ -453,3 +453,5 @@ The current cloud session has 2.6 GiB free and only Java 21 runtime (no compiler
 0.9.31. Проверить в мире папоротники на мху Ancient Highlands, валежник Crystal Highlands и песчаниковые валуны на склонах Canyonlands. Новые маршруты не увеличивают подтверждённое число уникальных структур.
 
 0.9.32. Проверить болотные русла, океанские впадины, гнёзда фантомов, пещеры с руинами, паучьими гнёздами и ульями. Повторные подключения и варианты океана в число самостоятельных объектов R16 не включены.
+
+2026-12-29 Stage76: durable per-group hold closes the isolated native cold-publication gap. Next prove receipt and hold as one actual effect protocol, implement explicit recovery without initializing uncertain owners, then bounded real Terra integration. Do not equate stone/gold marker fixture or scoped dry gravity with all production physics, host acceptance or structure completion.

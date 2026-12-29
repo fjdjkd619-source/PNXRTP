@@ -918,3 +918,5 @@ Stage73 fresh isolated full-reach functional strict PASS5/5 in260s, 1365 histori
 
 Stage73 actual cold60s, strict before/after0, 6567/6567 each, exact unchanged WAL+receipt and five raw terrain hashes, no source rerun. Zero source settle duration: physics still open. Stage72 corrected clean CI52483731194 SUCCESS, newer Stage73/74 pending. 
 Six guarded separate panel9c301445… checked native6 roots, all3666 ordered route rows identical to five panel; actual repeated Everbloom sites 7/7 exact (two positives 28/28 routes, five zero-write refusals). Archived verified, active Study11 and final artistic acceptance unchanged.
+
+Stage75–76: native dry gravity group receipt 25 contract checks and 7 actual JVMs (4 native owners, 786432 cells, 8 gravel; actual process kill before/mid-effects, no partial autosave). Old cold publication gap reproduced. New Stage76 exact group durable quarantine: replayed staged Core, 4 actual JVMs, 4/4 cold held requests refused, exact atomic release after child137 and 4/4 normal cold owners. No production call, broader recovery/settlement still open. See evidence stage75-76-durable-hold.

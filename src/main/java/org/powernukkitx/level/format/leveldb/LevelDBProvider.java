@@ -1020,6 +1020,10 @@ public class LevelDBProvider implements LevelProvider {
             // actor/dictionary bookkeeping and commit ordered against explicit
             // generation group checkpoints sharing the same native database.
             synchronized (storage) {
+                if(changedChunks.stream().anyMatch(c->c instanceof Chunk concrete&&concrete.isGenerationPublicationPending())){
+                    changedChunks.forEach(c->c.setChanged(true));
+                    return; // discard an ordinary snapshot that crossed private ownership
+                }
                 for (IChunk chunk : changedChunks) {
                     storage.writeChunkActorData(batch, chunk);
                     storage.writeChunkMetaData(batch, chunk);

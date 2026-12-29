@@ -297,6 +297,10 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/73-core-strict-terrain-checkpoint.patch"
   git -C "$PNX" apply --check "$ROOT/patches/74-core-storage-lock-order.patch"
   git -C "$PNX" apply "$ROOT/patches/74-core-storage-lock-order.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/76-core-persistent-generation-hold.patch"
+  git -C "$PNX" apply "$ROOT/patches/76-core-persistent-generation-hold.patch"
+  install -D "$ROOT/../src/main/java/org/powernukkitx/level/format/GenerationPublicationHold.java" \
+    "$PNX/src/main/java/org/powernukkitx/level/format/GenerationPublicationHold.java"
   for file in LevelDBStorage LevelDBProvider LevelChunkMetaDataDictionary LevelDBChunkSerializer; do
     cmp "$ROOT/../src/main/java/org/powernukkitx/level/format/leveldb/$file.java" \
       "$PNX/src/main/java/org/powernukkitx/level/format/leveldb/$file.java"
@@ -305,7 +309,7 @@ for arg in "${args[@]}"; do
 done
 # Candidate-owned receipt contract; parity checks must see the actual staged
 # matching source, rather than allowing a missing Java file as reviewed drift.
-for type in InitialPhysicsTicket InitialPhysicsOwnerClosure; do
+for type in InitialPhysicsTicket InitialPhysicsOwnerClosure InitialPhysicsGroupReceipt; do
   install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/$type.java" \
     "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/$type.java"
   cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/$type.java" \
