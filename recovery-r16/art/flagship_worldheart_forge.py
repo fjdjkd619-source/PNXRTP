@@ -123,6 +123,34 @@ def worldheart_forge():
         v.column(s*20,7,43,48,IRON);v.set(s*20,42,7,GOLD)
         v.goal(('West' if s<0 else 'East')+' service gallery',cx,37,-3)
         v.goal(('West' if s<0 else 'East')+' crane access',cx,37,3)
+    # Unequal outer forge-house façades: projecting bronze ribs, dark mullioned windows and distinct kiln silhouettes.
+    for side,cz in ((-1,-17),(1,18)):
+        cx=side*37;face=side*45
+        for z in (cz-6,cz+6):
+            pillar(v,face,z,1,10,BASALT,COPPER)
+            v.box(face,10,z-1,face,10,z+1,GOLD)
+            v.set(face+side,10,z,GLOW)
+        for z in (cz-3,cz+3):
+            v.box(face,3,z,face,8,z,RED if side<0 else EMBER)
+            v.box(face,2,z-1,face,9,z-1,COPPER);v.box(face,2,z+1,face,9,z+1,COPPER)
+            v.set(face,5,z-1,GLOW)
+        v.box(face,2,cz-1,face,9,cz+1,BLACK);v.box(face+side,1,cz-5,face+side,1,cz+5,COPPER)
+        # A long foundry flue rises from the roof's loaded crown; the east
+        # smith-spire gets shoulder rings and asymmetrical copper fins.
+        for y in range(18,35):
+            r=3 if y<24 else 2 if y<31 else 1
+            v.octagon(cx,cz,y,y,r,BLACK,max(0,r-2))
+            if y%4==0:v.octagon(cx,cz,y,y,r+1,COPPER,max(0,r-2))
+            v.set(cx,y,cz,GLOW if (y+side)%3==0 else EMBER)
+        for k in range(8):
+            a=k*math.tau/8;px=cx+round(4*math.cos(a));pz=cz+round(4*math.sin(a));yy=22+(k%3)*3
+            if side<0:
+                v.line((cx,yy,cz),(px,yy+4,pz),COPPER,1);v.set(px,yy+5,pz,GLOW)
+            else:
+                pillar(v,px,pz,18,yy,BASALT,COPPER)
+                v.set(px,yy+1,pz,ICE if k%2 else GOLD)
+        v.octagon(cx,cz,35,35,4,IRON)
+        v.set(cx,36,cz,GLOW if side<0 else GOLD)
     # Accessible interior of the suspended furnace: copper inspection bridges
     # pass through two deliberate maintenance portals to a safe circular gallery.
     v.disk(0,0,36,36,27,COPPER,17);v.disk(0,0,36,36,26,SLATE,19)
