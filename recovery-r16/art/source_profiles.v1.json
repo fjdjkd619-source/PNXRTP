@@ -483,6 +483,78 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "vesper_loom_archive",
+      "sourcePath": "recovery-r16/art/flagship_vesper_loom_archive.py",
+      "gitBlobSha1": "e2886995f34e18aa1db305effe1422421796c5c5",
+      "featureRootId": "fantasy_vesper_loom_archive",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/vesper_loom_archive.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=396",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=63x51x62; explicit_cells=71241; occupied_nonair=50561",
+          "interlaced roof bands, carved frame, writing desks and upper reading galleries and concealed reference archive"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "sable_tide_sanctuary",
+      "sourcePath": "recovery-r16/art/flagship_sable_tide_sanctuary.py",
+      "gitBlobSha1": "828c8e4bab815baf26098da3fb666f1b516c2093",
+      "featureRootId": "fantasy_sable_tide_sanctuary",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/sable_tide_sanctuary.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=148; exposed lateral or bottom faces=0",
+          "terrain_clearance_applied=true; failed=[]; added=70",
+          "route_goals=7/7 walkable and reachable",
+          "dimensions=67x51x68; explicit_cells=72567; occupied_nonair=36237",
+          "contained ritual tank, distinct dry lateral chambers and hidden shrine; underwater placement and sealing unverified"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "sunscar_pilgrimage",
+      "sourcePath": "recovery-r16/art/flagship_sunscar_pilgrimage.py",
+      "gitBlobSha1": "ccc6fd6caea940b815c414db7eb42c8c8dcde1f4",
+      "featureRootId": "fantasy_sunscar_pilgrimage",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/sunscar_pilgrimage.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=326",
+          "route_goals=8/8 walkable and reachable",
+          "dimensions=81x73x94; explicit_cells=151315; occupied_nonair=68005",
+          "three terraces linked by graded processional stairs, offering courts, solar temple with radial relief and buried initiation tomb"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
