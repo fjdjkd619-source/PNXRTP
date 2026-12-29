@@ -22,7 +22,10 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
     private final Level level;
     private final PnxGenerationJournalRuntime runtime;
     private final List<ChunkPos> requested;
-    private final Set<ChunkPos> owners;
+    private final Set<ChunkPos> owners,boundary,expected;
+    private final Object frontierToken=new Object();
+    private final Map<ChunkPos,Chunk> frontierPins=new TreeMap<>();
+    private PnxGenerationJournalRuntime.PreparedGroupClaim activeClaim;
     private final IndependentFinalTerrain predictor;
     private record Arrival(IChunk nativeOwner,CompletableFuture<Void> result){}
     private final Map<ChunkPos,Arrival> arrivals=new TreeMap<>();
@@ -33,27 +36,33 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
     private volatile org.powernukkitx.level.OwnedNormalUpdateBatch nativeBatch;
     private Map<ChunkPos,String> finalTerrain;
     private FixtureWarmGroupPublication(Level level,PnxGenerationJournalRuntime runtime,List<ChunkPos> requested,
-            Set<ChunkPos> owners,IndependentFinalTerrain predictor){
-        this.level=level;this.runtime=runtime;this.requested=requested;this.owners=owners;this.predictor=predictor;
+            Set<ChunkPos> owners,Set<ChunkPos> boundary,IndependentFinalTerrain predictor){
+        this.level=level;this.runtime=runtime;this.requested=requested;this.owners=owners;this.boundary=boundary;
+        var all=new TreeSet<>(owners);all.addAll(boundary);this.expected=Set.copyOf(all);this.predictor=predictor;
     }
     /** Scope is marked by the separate native fixture runner, not accessible
      * as a config switch for ordinary worlds. */
     public static FixtureWarmGroupPublication install(Level level,PnxGenerationJournalRuntime runtime,
             Collection<ChunkPos> requested,Collection<ChunkPos> owners,IndependentFinalTerrain predictor)throws IOException{
+        return install(level,runtime,requested,owners,List.of(),predictor);
+    }
+    public static FixtureWarmGroupPublication install(Level level,PnxGenerationJournalRuntime runtime,
+            Collection<ChunkPos> requested,Collection<ChunkPos> owners,Collection<ChunkPos> boundary,IndependentFinalTerrain predictor)throws IOException{
         if(!Boolean.getBoolean("pnxterra.privategroup.nativeHookTest")||!Files.readString(Path.of(".pnxterra-private-group-fixture"))
                 .equals("private-group-fixture-v1\n"+Path.of("").toRealPath()+"\n")
                 ||!level.getServer().isPrimaryThread()||level.getServer().isLevelThreadMode()
                 ||!level.getServer().getOnlinePlayers().isEmpty()||!level.getPlayers().isEmpty())
             throw new IOException("Marked native fixture required for grouped post-storage hook");
-        var group=new FixtureWarmGroupPublication(level,runtime,List.copyOf(requested),Set.copyOf(owners),Objects.requireNonNull(predictor));
+        var group=new FixtureWarmGroupPublication(level,runtime,List.copyOf(requested),Set.copyOf(owners),Set.copyOf(boundary),Objects.requireNonNull(predictor));
         if(group.requested.isEmpty()||!group.owners.containsAll(group.requested))throw new IOException("Fixture requested roots not in exact owners");
-        runtime.installFixtureGroupPublication(group.owners,group);
+        if(group.boundary.isEmpty())runtime.installFixtureGroupPublication(group.owners,group);
+        else runtime.installFixtureBoundaryPublication(group.owners,group.boundary,group);
         return group;
     }
     @Override public CompletableFuture<Void> offer(IChunk storageComplete){
         var target=new ChunkPos(storageComplete.getX(),storageComplete.getZ());Arrival arrival;boolean wake=false;
         synchronized(this){
-            if(terminal||!owners.contains(target)||!(storageComplete instanceof Chunk c)
+            if(terminal||!expected.contains(target)||!(storageComplete instanceof Chunk c)
                     ||!c.isGenerationComplete()||!c.isGenerationPublicationPending()||c.isAvailable())
                 return CompletableFuture.failedFuture(new IOException("Unexpected fixture group storage-COMPLETE callback "+target));
             var previous=arrivals.get(target);
@@ -71,10 +80,10 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
             synchronized(this){
                 scheduled=false;if(terminal||started)return;
                 ready=Map.copyOf(arrivals);
-                for(var p:new TreeSet<>(owners))if(!ready.containsKey(p)&&demanded.add(p))missing.add(p);
+                for(var p:new TreeSet<>(expected))if(!ready.containsKey(p)&&demanded.add(p))missing.add(p);
             }
             if(level.isClosing()||System.nanoTime()-deadline>=0)throw new IOException("Fixture group readiness expired");
-            if(ready.size()!=owners.size()){
+            if(ready.size()!=expected.size()){
                 for(var p:missing){
                     // Not the current callback's COMPLETE future. Request missing
                     // neighbor progress and observe failure only, NEVER join/get.
@@ -94,30 +103,48 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
                 return;
             }
             synchronized(this){if(terminal||started)return;started=true;}
-            var closure=runtime.snapshotPreparedClosure(requested);
-            if(!closure.plan().hasCompleteDirectClosure()||!Set.copyOf(closure.plan().owners()).equals(owners)
-                    ||!closure.prepared().keySet().equals(owners))
-                throw new IOException("Actual prepared closure differs from declared fixture owners");
-            var physical=new TreeMap<ChunkPos,Chunk>();
-            for(var e:ready.entrySet()){
-                var p=e.getKey();var c=(Chunk)e.getValue().nativeOwner();
-                if(level.getPhysicalChunkIfLoaded(p.x(),p.z())!=c||!(closure.prepared().get(p).chunk() instanceof PnxChunkHandle handle)||handle.chunk()!=c)
-                    throw new IOException("Exact callback/prepared handle mismatch "+p);
-                physical.put(p,c);
+            Map<ChunkPos,org.powernukkitx.terra.crosschunk.finalize.ChunkFinalizationCoordinator.Prepared<?>> exactPrepared=new TreeMap<>();
+            PnxGenerationJournalRuntime.PreparedGroupClaim claim;
+            if(boundary.isEmpty()){
+                var closure=runtime.snapshotPreparedClosure(requested);
+                if(!closure.plan().hasCompleteDirectClosure()||!Set.copyOf(closure.plan().owners()).equals(owners)||!closure.prepared().keySet().equals(owners))
+                    throw new IOException("Actual prepared closure differs from declared fixture owners");
+                exactPrepared.putAll(closure.prepared());claim=runtime.claimPreparedClosure(closure);
+            }else{
+                var closure=runtime.snapshotPreparedBoundaryClosure(requested);
+                if(!closure.plan().complete()||!closure.owners().keySet().equals(owners)||!closure.boundary().keySet().equals(boundary))
+                    throw new IOException("Actual prepared boundary closure differs from declared fixture envelope");
+                exactPrepared.putAll(closure.owners());exactPrepared.putAll(closure.boundary());claim=runtime.claimPreparedBoundaryClosure(closure);
             }
-            var claim=runtime.claimPreparedClosure(closure);
+            activeClaim=claim;
             try{
+                var physical=new TreeMap<ChunkPos,Chunk>();
+                for(var e:ready.entrySet()){
+                    var p=e.getKey();var c=(Chunk)e.getValue().nativeOwner();
+                    if(level.getPhysicalChunkIfLoaded(p.x(),p.z())!=c||!(exactPrepared.get(p).chunk() instanceof PnxChunkHandle handle)||handle.chunk()!=c)
+                        throw new IOException("Exact callback/prepared handle mismatch "+p);
+                    if(owners.contains(p))physical.put(p,c);
+                    else {
+                        c.pinWarmGenerationCheckpoint(frontierToken);
+                        try{level.retainGenerationTask(c.getIndex());frontierPins.put(p,c);}
+                        catch(Throwable failure){c.unpinWarmGenerationCheckpoint(frontierToken);throw failure;}
+                    }
+                }
+                verifyBoundaryPins();claim.verifyPinnedBoundary();
                 finalTerrain=Map.copyOf(predictor.predict(Map.copyOf(physical)));
                 checkNotTerminal();
                 checkpoint=WarmPreparedNativeCheckpoint.arm(level,runtime,claim);
-                checkNotTerminal();
+                checkNotTerminal();verifyBoundaryPins();claim.verifyPinnedBoundary();
                 nativeBatch=checkpoint.startDryNativeEffects();
                 checkNotTerminal();
             }catch(Throwable failure){
-                if(!claim.nativeCheckpointStarted())try{claim.close();}catch(RuntimeException cleanup){failure.addSuppressed(cleanup);}
+                if(!claim.nativeCheckpointStarted()){
+                    try{releaseBoundaryPins();}catch(RuntimeException cleanup){failure.addSuppressed(cleanup);}
+                    try{claim.close();}catch(RuntimeException cleanup){failure.addSuppressed(cleanup);}
+                }
                 throw failure;
             }
-            System.out.printf("FIXTURE_GROUP_ACTUAL_HOOK_READY owners=%d demanded=%d%n",owners.size(),demanded.size());
+            System.out.printf("FIXTURE_GROUP_ACTUAL_HOOK_READY owners=%d demanded=%d boundary=%d%n",owners.size(),demanded.size(),boundary.size());
             level.getScheduler().scheduleDelayedTask(this::poll,1);
         }catch(Throwable failure){fail(failure);}
     }
@@ -126,8 +153,24 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
             checkNotTerminal();
             if(level.isClosing()||System.nanoTime()-deadline>=0)throw new IOException("Fixture group native effect deadline");
             if(!checkpoint.readyToSettle()){level.getScheduler().scheduleDelayedTask(this::poll,1);return;}
+            verifyBoundaryPins();activeClaim.verifyPinnedBoundary();
             var settled=checkpoint.settleDryNativeEffects(finalTerrain);
-            runtime.finishFixtureGroupPublication(this);
+            verifyBoundaryPins();releaseBoundaryPins();
+            if(boundary.isEmpty())runtime.finishFixtureGroupPublication(this);
+            else {
+                // No boundary mutation by this group. Its ordinary individual
+                // persistence starts only after actual group ACK/release and
+                // exact frontier reservation cleanup. The same original Core
+                // callbacks remain pending; no public future is awaited.
+                runtime.releaseFixtureBoundaryPublication(this,boundary);
+                for(var p:new TreeSet<>(boundary)){
+                    var c=arrivals.get(p).nativeOwner();
+                    if(!runtime.scheduleTargetPersistence(p))throw new IOException("Boundary ordinary persistence unavailable "+p);
+                    try{PnxCrossChunkFinalizer.persistTarget(runtime,level,c);}
+                    finally{runtime.clearScheduledTargetPersistence(p);}
+                }
+                System.out.printf("FIXTURE_GROUP_BOUNDARY_RELEASED ordinary=%d groupOwners=%d%n",boundary.size(),owners.size());
+            }
             List<Arrival> complete;
             synchronized(this){if(terminal)throw new IOException("Fixture group already failed");complete=List.copyOf(arrivals.values());}
             for(var a:complete){
@@ -140,6 +183,14 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
             // Only actual Core completeChunk continuation may confirm and publish.
             complete.forEach(a->a.result().complete(null));
         }catch(Throwable failure){fail(failure);}
+    }
+    private void verifyBoundaryPins()throws IOException{
+        if(!frontierPins.keySet().equals(boundary))throw new IOException("Incomplete native frontier pin");
+        for(var e:frontierPins.entrySet())if(level.getPhysicalChunkIfLoaded(e.getKey().x(),e.getKey().z())!=e.getValue()
+                ||!e.getValue().matchesWarmGenerationCheckpoint(frontierToken,null))throw new IOException("Native read-only frontier changed "+e.getKey());
+    }
+    private void releaseBoundaryPins(){
+        for(var it=frontierPins.entrySet().iterator();it.hasNext();){var c=it.next().getValue();c.unpinWarmGenerationCheckpoint(frontierToken);level.releaseGenerationTask(c.getIndex());it.remove();}
     }
     private synchronized void checkNotTerminal()throws IOException{
         if(terminal)throw new IOException("Fixture group cancelled before native progress");

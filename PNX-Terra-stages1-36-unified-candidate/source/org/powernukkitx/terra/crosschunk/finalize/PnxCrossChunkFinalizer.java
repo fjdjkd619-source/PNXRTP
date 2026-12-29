@@ -112,7 +112,8 @@ public final class PnxCrossChunkFinalizer {
                         ? preparedHandle : null;
             });
             // Clear operation ownership only after save and durable WAL acknowledgement.
-            runtime.clearPendingFinalization(target, prepared);
+            if(!runtime.clearPendingFinalization(target, prepared))
+                throw new IOException("Durably persisted target lost exact pending ownership: "+target);
             LOGGER.info("[PNX-Terra] Cross-chunk target persisted chunk={}", target);
         } catch (IOException | RuntimeException failure) {
             runtime.reportJournalFailure(failure);

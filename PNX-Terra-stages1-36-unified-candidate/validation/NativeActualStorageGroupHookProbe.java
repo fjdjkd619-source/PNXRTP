@@ -31,6 +31,12 @@ import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
 public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static final List<ChunkPos> OWNERS=NativeFencedInitialPhysicsGroupProbe.OWNERS;
     static final List<ChunkPos> REQUESTED=NativeFencedInitialPhysicsGroupProbe.REQUESTED;
+    static final boolean BOUNDARY_MODE=Boolean.getBoolean("pnxterra.privategroup.boundaryHookTest");
+    static final boolean MUTATE_BOUNDARY=Boolean.getBoolean("pnxterra.privategroup.boundaryMutationTest");
+    static final Set<ChunkPos> BOUNDARY=boundary();
+    static final List<ChunkPos> ALL=all();
+    static Set<ChunkPos> boundary(){var out=new TreeSet<ChunkPos>();if(BOUNDARY_MODE){for(var p:OWNERS)out.addAll(List.of(new ChunkPos(p.x()-1,p.z()),new ChunkPos(p.x()+1,p.z()),new ChunkPos(p.x(),p.z()-1),new ChunkPos(p.x(),p.z()+1)));out.removeAll(OWNERS);}return Set.copyOf(out);}
+    static List<ChunkPos> all(){var out=new TreeSet<>(OWNERS);out.addAll(BOUNDARY);return List.copyOf(out);}
     static final String PROJECTION="pnxterra:projection-v1";
     static void yes(boolean v,String m){if(!v)throw new AssertionError(m);}
     private static String hash(Chunk c,boolean predict,boolean raw)throws Exception{
@@ -61,12 +67,13 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
         final Set<ChunkPos> storageCallbacks=ConcurrentHashMap.newKeySet();
         final Set<ChunkPos> lightingCallbacks=ConcurrentHashMap.newKeySet();
         final Set<ChunkPos> lightingReuse=ConcurrentHashMap.newKeySet();
+        final Map<ChunkPos,String> boundaryBaseline=new ConcurrentHashMap<>();
         public HookGenerator(DimensionData data,Map<String,Object> options){super(data,options);}
         @Override public String getName(){return "warmgroupfixture";}
         @Override public boolean usesBoundedGenerationDemand(){return true;}
         @Override public boolean requiresDurableChunkPublication(){return true;}
         @Override public CompletableFuture<Void> afterInitialLighting(IChunk chunk){
-            var p=new ChunkPos(chunk.getX(),chunk.getZ());if(!OWNERS.contains(p))return CompletableFuture.completedFuture(null);
+            var p=new ChunkPos(chunk.getX(),chunk.getZ());if(!ALL.contains(p))return CompletableFuture.completedFuture(null);
             try{
                 yes(runtime!=null,"actual initial lighting fixture runtime");
                 // Hydrated DONE chunks intentionally revisit CFRD/lighting in
@@ -96,10 +103,15 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
         }
         @Override public CompletableFuture<Void> afterChunkStorageComplete(IChunk chunk){
             var p=new ChunkPos(chunk.getX(),chunk.getZ());
-            if(!OWNERS.contains(p))return CompletableFuture.completedFuture(null);
+            if(!ALL.contains(p))return CompletableFuture.completedFuture(null);
             yes(runtime!=null&&storageCallbacks.add(p),"actual single storage COMPLETE callback");
             var c=(Chunk)chunk;
             yes(c.isGenerationComplete()&&c.isGenerationPublicationPending()&&!c.isAvailable(),"Core storage COMPLETE prematurely visible");
+            if(BOUNDARY.contains(p))try{
+                String digest=chunk.getExtraData().getString(PROJECTION);
+                if(!runtime.journal().isChunkApplied(runtime.worldKey(),p,digest))
+                    yes(boundaryBaseline.putIfAbsent(p,hash(c,false,false))==null,"duplicate frontier baseline");
+            }catch(Exception failure){return CompletableFuture.failedFuture(failure);}
             return PnxCrossChunkFinalizer.publishAfterStorageComplete(runtime,level,chunk);
         }
     }
@@ -118,7 +130,8 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             boolean cold=System.getProperty("pnxterra.privategroup.mode","").equals("actual-hook-cold");
             if(cold){cold(level,gen);return;}
             var j=gen.runtime.journal();var world=gen.runtime.worldKey();
-            for(var p:OWNERS){
+            for(var p:ALL){
+                if(BOUNDARY.contains(p)){j.appendAnchorStarted(world,p);j.appendAnchorCompleted(world,p);continue;}
                 var roots=NativeFencedInitialPhysicsGroupProbe.ROOTS.stream().filter(r->r.chunk().equals(p)).toList();var r=roots.getFirst();
                 // WAL contains the real winning air cell immediately beneath the
                 // authored column and its actual physics root, no fake digest.
@@ -126,27 +139,44 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                         List.of(new BlockWrite(r.x(),r.y(),r.z(),0,PnxBlockStateCodec.encode(org.powernukkitx.block.BlockAir.STATE))),List.of(),roots);
                 j.appendAnchorStarted(world,p);j.appendPlacement(record);j.appendAnchorCompleted(world,p);
             }
-            FixtureWarmGroupPublication.install(level,gen.runtime,REQUESTED,OWNERS,exact->{
+            FixtureWarmGroupPublication.install(level,gen.runtime,REQUESTED,OWNERS,BOUNDARY,exact->{
                 var expected=new TreeMap<ChunkPos,String>();
                 for(var e:exact.entrySet())expected.put(e.getKey(),hash(e.getValue(),true,false));
-                StringBuilder rows=new StringBuilder();for(var e:expected.entrySet())rows.append(e.getKey().x()).append('\t').append(e.getKey().z()).append('\t').append(e.getValue()).append('\n');
+                yes(gen.boundaryBaseline.keySet().equals(BOUNDARY),"native frontier actual storage callbacks missing");var allExpected=new TreeMap<>(expected);allExpected.putAll(gen.boundaryBaseline);
+                StringBuilder rows=new StringBuilder();for(var e:allExpected.entrySet())rows.append(e.getKey().x()).append('\t').append(e.getKey().z()).append('\t').append(e.getValue()).append('\n');
                 Files.writeString(Path.of("independent-final.tsv"),rows,StandardOpenOption.CREATE_NEW);
+                if(MUTATE_BOUNDARY){
+                    var q=new TreeSet<>(BOUNDARY).getFirst();int x=q.x()*16+8,z=q.z()*16+8;
+                    j.appendPlacement(new PlacementRecord(new PlacementKey(world,20261228,q,"private_group_fixture","boundary_mutation",x,80,z,0,2),
+                            List.of(new BlockWrite(x,80,z,0,PnxBlockStateCodec.encode(org.powernukkitx.block.BlockAir.STATE))),List.of(),List.of()));
+                }
                 return expected;
             });
             // Only request the central COMPLETE. Actual storage callback must
             // drive the other three without waiting on this public future.
             var p=REQUESTED.getFirst();
             level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE).whenComplete((c,failure)->{
-                if(failure!=null){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);return;}
+                if(failure!=null){
+                    if(MUTATE_BOUNDARY){getServer().getScheduler().scheduleTask(this,()->{
+                        try{
+                            yes(j.stats().appliedChunkCount()==0,"changed frontier caused native ACK");
+                            for(var q:ALL){var raw=level.getPhysicalChunkIfLoaded(q.x(),q.z());if(raw instanceof Chunk ch)yes(!ch.hasPersistentGenerationPublicationHold()&&!ch.hasWarmGenerationCheckpointPin()&&!ch.getExtraData().contains(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY)&&!ch.isAvailable(),"changed boundary entered native hold or publication "+q);}
+                            String reason=failure.toString();for(Throwable cause=failure.getCause();cause!=null;cause=cause.getCause())reason+=" "+cause;
+                            yes(reason.contains("Boundary WAL projection changed")||reason.contains("Boundary WAL changed"),"unexpected failure: "+reason);
+                            getLogger().info("ACTUAL_GROUP_HOOK_BOUNDARY_MUTATION_REFUSED owners=4 boundary=8 ACK=0 no held native state");
+                        }catch(Throwable bad){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",bad);}
+                    });return;}
+                    getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);return;
+                }
                 getServer().getScheduler().scheduleTask(this,()->{
-                    try{verifyPublished(level,gen,false);}
+                    try{yes(!MUTATE_BOUNDARY,"changed boundary accepted");verifyPublished(level,gen,false);}
                     catch(Throwable bad){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",bad);}
                 });
             });
         }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
     },20);}
     void cold(Level level,HookGenerator gen){
-        var futures=OWNERS.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
+        var futures=ALL.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
         CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{
             try{if(error!=null)throw new IllegalStateException(error);verifyPublished(level,gen,true);}
             catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
@@ -155,20 +185,22 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     void verifyPublished(Level level,HookGenerator gen,boolean cold)throws Exception{
         var expected=new TreeMap<ChunkPos,String>();for(String row:Files.readAllLines(Path.of("independent-final.tsv"))){var f=row.split("\t");expected.put(new ChunkPos(Integer.parseInt(f[0]),Integer.parseInt(f[1])),f[2]);}
         var j=gen.runtime.journal();var digests=new TreeMap<ChunkPos,String>();int liveEqual=0;
-        for(var p:OWNERS){
+        for(var p:ALL){
             var c=(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z());
             yes(c!=null&&c.isAvailable()&&!c.isGenerationPublicationPending()&&!c.hasPersistentGenerationPublicationHold(),"actual Core published exact four owners");
             var digest=j.placementDigestFor(p);digests.put(p,digest);
             yes(j.isChunkApplied(gen.runtime.worldKey(),p,digest)&&gen.runtime.getPendingFinalization(p)==null,"actual durable WAL before Core publication");
             yes(hash(c,false,true).equals(expected.get(p)),"actual raw native final terrain mismatch "+p);
             if(hash(c,false,false).equals(expected.get(p)))liveEqual++;
-            var receipt=InitialPhysicsGroupReceipt.decode(c.getExtraData().getString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY));
-            receipt.verifyWalProjections(digests.size()==4?digests:OWNERS.stream().collect(java.util.stream.Collectors.toMap(q->q,q->{try{return j.placementDigestFor(q);}catch(IOException ex){throw new java.io.UncheckedIOException(ex);}})));
+            if(OWNERS.contains(p)){
+                var receipt=InitialPhysicsGroupReceipt.decode(c.getExtraData().getString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY));
+                receipt.verifyWalProjections(OWNERS.stream().collect(java.util.stream.Collectors.toMap(q->q,q->{try{return j.placementDigestFor(q);}catch(IOException ex){throw new java.io.UncheckedIOException(ex);}})));
+            }else yes(!c.getExtraData().contains(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY),"read-only frontier incorrectly included in native group receipt");
         }
-        yes(j.stats().appliedChunkCount()==4,"exact four actual ACKs");
-        if(!cold)yes(gen.storageCallbacks.equals(Set.copyOf(OWNERS))&&gen.lightingCallbacks.equals(Set.copyOf(OWNERS)),"actual four Core hooks");
-        else yes(gen.storageCallbacks.equals(Set.copyOf(OWNERS))&&gen.lightingCallbacks.isEmpty()&&gen.lightingReuse.equals(Set.copyOf(OWNERS)),"cold re-authored acknowledged chunks or missed actual no-op hook");
-        yes(liveEqual==4,"actual live terrain differs from independently expected final before fixture completion");
-        getLogger().info((cold?"ACTUAL_GROUP_HOOK_COLD_PASS":"ACTUAL_GROUP_HOOK_CORE_PUBLICATION_PASS")+" owners=4 rawCells=786432 liveEqual="+liveEqual+"/4 ACK=4 no reentry");
+        yes(j.stats().appliedChunkCount()==ALL.size(),"exact actual ACK count");
+        if(!cold)yes(gen.storageCallbacks.equals(Set.copyOf(ALL))&&gen.lightingCallbacks.equals(Set.copyOf(ALL)),"actual four Core hooks");
+        else yes(gen.storageCallbacks.equals(Set.copyOf(ALL))&&gen.lightingCallbacks.isEmpty()&&gen.lightingReuse.equals(Set.copyOf(ALL)),"cold re-authored acknowledged chunks or missed actual no-op hook");
+        yes(liveEqual==ALL.size(),"actual live terrain differs from independently expected final before fixture completion");
+        getLogger().info((cold?"ACTUAL_GROUP_HOOK_COLD_PASS":"ACTUAL_GROUP_HOOK_CORE_PUBLICATION_PASS")+" owners=4 boundary="+BOUNDARY.size()+" rawCells="+(ALL.size()*196608L)+" liveEqual="+liveEqual+"/"+ALL.size()+" ACK="+ALL.size()+" no reentry");
     }
 }

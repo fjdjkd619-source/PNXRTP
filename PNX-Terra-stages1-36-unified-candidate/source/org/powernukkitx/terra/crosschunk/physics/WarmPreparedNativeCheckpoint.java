@@ -42,12 +42,13 @@ public final class WarmPreparedNativeCheckpoint {
          * normal update. No live player or arbitrary native material admitted. */
         public OwnedNormalUpdateBatch startDryNativeEffects()throws Exception{
             require(batch==null&&effects==null,"warm effects already reserved");
-            verify();
+            verify();claim.verifyPinnedBoundary();
             effects=level.reserveWarmGenerationEffects(token,proof.hold(),owners.values());
             claim.revokePendingShutdownBeforeEffects();
             var roots=claim.closure().plan().activeRoots().stream().map(r->new OwnedNormalUpdateBatch.Root(r.x(),r.y(),r.z())).toList();
             var pending=proof.receipt();var running=pending.beginNativeEffects();
             batch=effects.enqueue(roots,()->{
+                claim.verifyPinnedBoundary();
                 WalBoundColdPendingPreflight.verifyWarmWal(level,pending,runtime.journal(),false);
                 ColdPendingNativePreflight.verifyWarmSettlementSnapshot(level,proof,owners,pending,proof.terrainSha256(),false,false,token,effects);
                 for(var c:owners.values()){c.getExtraData().putString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY,running.encode());c.setChanged();}
@@ -71,11 +72,13 @@ public final class WarmPreparedNativeCheckpoint {
             var pending=proof.receipt();var running=pending.beginNativeEffects();
             var settled=running.settleWithNativeEffects(ColdPendingNativePreflight.settledEffectsDigest(expected));
             effects.commitSettled(()->{
+                claim.verifyPinnedBoundary();
                 WalBoundColdPendingPreflight.verifyWarmWal(level,pending,runtime.journal(),false);
                 ColdPendingNativePreflight.verifyWarmSettlementSnapshot(level,proof,owners,running,expected,false,false,token,null);
                 for(var c:owners.values()){c.getExtraData().putString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY,settled.encode());c.setChanged();}
             },()->{
                 ColdPendingNativePreflight.verifyWarmSettlementSnapshot(level,proof,owners,settled,expected,true,false,token,null);
+                claim.verifyPinnedBoundary();
                 WalBoundColdPendingPreflight.acknowledgeWarmHeld(level,pending,runtime.journal());
             },()->{
                 ColdPendingNativePreflight.verifyWarmSettlementSnapshot(level,proof,owners,settled,expected,true,true,token,null);

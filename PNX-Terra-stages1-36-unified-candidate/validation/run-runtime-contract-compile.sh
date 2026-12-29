@@ -92,6 +92,7 @@ java -cp "$BUILD/classes" org.powernukkitx.level.LevelLifecycleHooksTest
 java -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PnxLevelExecutorLifecycleTest
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntimeLifecycleTest
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PreparedGroupOwnershipTest
+java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PreparedBoundaryOwnershipTest
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PendingGroupShutdownOwnershipTest
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.FixtureGroupReadinessOwnershipTest
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Xmx2560m -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.journal.PolicyBoundJournalTest

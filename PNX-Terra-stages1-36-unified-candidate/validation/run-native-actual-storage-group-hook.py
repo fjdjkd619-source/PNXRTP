@@ -5,8 +5,8 @@ import hashlib,json,pathlib,runpy,shutil,subprocess,sys,zipfile
 HERE=pathlib.Path(__file__).resolve().parent
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
- assert len(sys.argv)==6 or len(sys.argv)==7 and sys.argv[6]=='--graceful'
- graceful=len(sys.argv)==7
+ assert len(sys.argv)>=6 and len(set(sys.argv[6:]))==len(sys.argv[6:]) and set(sys.argv[6:])<={'--graceful','--boundary','--boundary-mutation'}
+ graceful='--graceful' in sys.argv[6:];boundary='--boundary' in sys.argv[6:] or '--boundary-mutation' in sys.argv[6:];mutation='--boundary-mutation' in sys.argv[6:]
  core,adapter,pack,jdk,out=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:6])
  assert not out.exists();out.mkdir();cl=out/'adapter-classes';cl.mkdir()
  src=HERE.parent/'source/org/powernukkitx/terra/crosschunk'
@@ -34,8 +34,10 @@ def main():
   path=w/'worlds/world/config.json';conf=json.loads(path.read_text());conf['generators']['0']['name']='warmgroupfixture';path.write_text(json.dumps(conf,indent=2))
   if source:
    shutil.copytree(source/'fixture-wal',w/'fixture-wal');shutil.copy2(source/'independent-final.tsv',w/'independent-final.tsv')
- java=out/'java-test';java.write_text('#!/bin/sh\nexec '+str(jdk/'bin/java')+' -Dpnxterra.privategroup.nativeHookTest=true -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true "$@"\n');java.chmod(0o700)
+ java=out/'java-test';java.write_text('#!/bin/sh\nexec '+str(jdk/'bin/java')+' -Dpnxterra.privategroup.nativeHookTest=true '+('-Dpnxterra.privategroup.boundaryHookTest=true ' if boundary else '')+('-Dpnxterra.privategroup.boundaryMutationTest=true ' if mutation else '')+'-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true "$@"\n');java.chmod(0o700)
  seed=out/'seed';prepare(seed)
+ if mutation:
+  run(seed,core,java,'actual-hook','ACTUAL_GROUP_HOOK_BOUNDARY_MUTATION_REFUSED',True);return
  run(seed,core,java,'actual-hook','ACTUAL_GROUP_HOOK_CORE_PUBLICATION_PASS',not graceful)
  def hashes(w):return {p.relative_to(w):sha(p) for d in ('worlds','fixture-wal') for p in (w/d).rglob('*') if p.is_file()}
  before=hashes(seed);cold=out/'cold';prepare(cold,seed)

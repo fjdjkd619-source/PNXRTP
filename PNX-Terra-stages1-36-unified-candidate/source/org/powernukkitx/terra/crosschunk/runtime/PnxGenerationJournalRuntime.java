@@ -16,6 +16,7 @@ import org.powernukkitx.terra.crosschunk.physics.InitialPhysicsGroupReceipt;
 import java.util.Map;
 import java.util.List;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.Collection;
 
 import java.io.IOException;
@@ -51,6 +52,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     private int activePersistOperations;
     private final Set<ChunkPos> persistingTargets = new java.util.HashSet<>();
     private final Set<ChunkPos> preparedGroupTargets=new java.util.HashSet<>();
+    private final Set<ChunkPos> preparedBoundaryTargets=new java.util.HashSet<>();
     private final Set<PreparedGroupClaim> preparedGroupClaims=new java.util.LinkedHashSet<>();
     private final Set<ChunkPos> fixtureGroupTargets=new java.util.HashSet<>();
     private volatile FixtureGroupPublication fixturePublication;
@@ -67,6 +69,32 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 ||exact.stream().anyMatch(p->scheduledTargetPersistence.contains(p)||persistingTargets.contains(p)))
             throw new IOException("Fixture group readiness conflicts with existing persistence");
         fixtureGroupTargets.addAll(exact);fixturePublication=dispatcher;
+    }
+    /** Exact marked diagnostic envelope. Keep exterior callbacks private
+     * until the mutation group settles, then let their ordinary persistence
+     * run separately. No production authorization. */
+    public synchronized void installFixtureBoundaryPublication(Collection<ChunkPos> owners,Collection<ChunkPos> boundary,
+                                                                 FixtureGroupPublication dispatcher)throws IOException{
+        ensureOpen();Objects.requireNonNull(dispatcher);
+        var group=Set.copyOf(owners);var exterior=Set.copyOf(boundary);var expected=new TreeSet<ChunkPos>();
+        if(group.size()<2||group.size()>InitialPhysicsOwnerClosure.MAX_OWNERS)throw new IOException("Fixture owner bound");
+        for(var p:group)expected.addAll(List.of(new ChunkPos(Math.subtractExact(p.x(),1),p.z()),new ChunkPos(Math.addExact(p.x(),1),p.z()),
+                new ChunkPos(p.x(),Math.subtractExact(p.z(),1)),new ChunkPos(p.x(),Math.addExact(p.z(),1))));
+        expected.removeAll(group);
+        if(!expected.equals(exterior))throw new IOException("Fixture exterior must be exact face frontier");
+        expected.addAll(group);
+        if(!Boolean.getBoolean("pnxterra.privategroup.nativeHookTest")||fixturePublication!=null
+                ||expected.stream().anyMatch(p->scheduledTargetPersistence.contains(p)||persistingTargets.contains(p)))
+            throw new IOException("Fixture boundary readiness conflicts with existing persistence");
+        fixtureGroupTargets.addAll(expected);fixturePublication=dispatcher;
+    }
+    public synchronized void releaseFixtureBoundaryPublication(FixtureGroupPublication dispatcher,Collection<ChunkPos> exterior)throws IOException{
+        ensureOpen();var boundary=Set.copyOf(exterior);
+        if(dispatcher==null||fixturePublication!=dispatcher||boundary.isEmpty()||!fixtureGroupTargets.containsAll(boundary)
+                ||fixtureGroupTargets.stream().anyMatch(p->persistingTargets.contains(p)||boundary.contains(p)!=pendingFinalizations.containsKey(p))
+                ||boundary.stream().anyMatch(p->scheduledTargetPersistence.contains(p)||pendingFinalizations.get(p).alreadyApplied()))
+            throw new IOException("Fixture terminal group or read-only frontier mismatch");
+        fixtureGroupTargets.clear();fixturePublication=null;notifyAll();
     }
     public FixtureGroupPublication fixtureGroupPublication(){return fixturePublication;}
     public synchronized void finishFixtureGroupPublication(FixtureGroupPublication dispatcher)throws IOException{
@@ -256,7 +284,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         Objects.requireNonNull(target, "target");
         return activeTargetFinalizations.containsKey(target)
                 && pendingFinalizations.containsKey(target)
-                && !preparedGroupTargets.contains(target) && !fixtureGroupTargets.contains(target) && scheduledTargetPersistence.add(target);
+                && !preparedGroupTargets.contains(target) && !preparedBoundaryTargets.contains(target) && !fixtureGroupTargets.contains(target) && scheduledTargetPersistence.add(target);
     }
 
     /** Releases a post-generation persistence callback so a failed target can be retried. */
@@ -276,7 +304,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             ChunkPos target, ChunkFinalizationCoordinator.Prepared<?> prepared) {
         Objects.requireNonNull(target, "target");
         Objects.requireNonNull(prepared, "prepared");
-        if(preparedGroupTargets.contains(target))return false;
+        if(preparedGroupTargets.contains(target)||preparedBoundaryTargets.contains(target))return false;
         boolean removed = pendingFinalizations.remove(target, prepared);
         if (removed) {
             // The prepared handle is published only after prepare has finished.
@@ -322,7 +350,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     /** Called after a durable acknowledgement or a retryable persistence failure. */
     public synchronized void endTargetPersistence(ChunkPos target) {
         Objects.requireNonNull(target, "target");
-        if(preparedGroupTargets.contains(target))throw new IllegalStateException("Target belongs to a prepared group claim");
+        if(preparedGroupTargets.contains(target)||preparedBoundaryTargets.contains(target))throw new IllegalStateException("Target belongs to a prepared group claim");
         if (!persistingTargets.remove(target) || activePersistOperations <= 0) {
             throw new IllegalStateException("Target persistence operation underflow for " + target);
         }
@@ -359,24 +387,85 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         }
         throw new IllegalStateException("Prepared closure failed to reach bounded fixed point");
     }
+    /** Exact prepared handles for both mutation owners and the external
+     * read-only projection frontier. The frontier may not be omitted merely
+     * because currently available owners have no outgoing roots. */
+    public record PreparedBoundaryClosure(List<ChunkPos> requested,
+            InitialPhysicsOwnerClosure.BoundaryPlan plan,
+            Map<ChunkPos,ChunkFinalizationCoordinator.Prepared<?>> owners,
+            Map<ChunkPos,ChunkFinalizationCoordinator.Prepared<?>> boundary){
+        public PreparedBoundaryClosure{requested=List.copyOf(requested);owners=Map.copyOf(owners);boundary=Map.copyOf(boundary);}
+    }
+    public synchronized PreparedBoundaryClosure snapshotPreparedBoundaryClosure(Collection<ChunkPos> requested){
+        List<ChunkPos> roots=List.copyOf(requested);
+        if(roots.isEmpty()||roots.size()>InitialPhysicsOwnerClosure.MAX_OWNERS)
+            throw new IllegalArgumentException("Bounded prepared boundary closure request");
+        Map<ChunkPos,ChunkFinalizationCoordinator.Prepared<?>> chosen=new TreeMap<>();
+        Map<ChunkPos,InitialPhysicsOwnerClosure.Projection> available=new TreeMap<>();
+        // At most eight owners and their four face neighbors. Keep each
+        // acquired immutable projection once, never enumerate all pending.
+        for(int pass=0;pass<=64;pass++){
+            var plan=InitialPhysicsOwnerClosure.planWithInboundBoundary(roots,available);
+            Set<ChunkPos> missing=new TreeSet<>(plan.direct().missing());missing.addAll(plan.missingBoundary());
+            boolean added=false;
+            if(plan.direct().status()==InitialPhysicsOwnerClosure.Status.MISSING_PROJECTION||plan.direct().hasCompleteDirectClosure())
+                for(var pos:missing){
+                    var prepared=pendingFinalizations.get(pos);
+                    if(prepared==null||prepared.alreadyApplied()||chosen.containsKey(pos))continue;
+                    if(chosen.size()>=64)throw new IllegalStateException("Prepared boundary projection limit exceeded");
+                    chosen.put(pos,prepared);available.put(pos,new InitialPhysicsOwnerClosure.Projection(pos,prepared.digest(),prepared.physicsIntents()));added=true;
+                }
+            if(!added){
+                Map<ChunkPos,ChunkFinalizationCoordinator.Prepared<?>> owners=new TreeMap<>(),boundary=new TreeMap<>();
+                for(var pos:plan.direct().owners())if(chosen.containsKey(pos))owners.put(pos,chosen.get(pos));
+                for(var pos:plan.examinedBoundarySha256().keySet())boundary.put(pos,chosen.get(pos));
+                return new PreparedBoundaryClosure(roots,plan,owners,boundary);
+            }
+        }
+        throw new IllegalStateException("Prepared boundary closure failed to reach bounded fixed point");
+    }
     /** All-or-nothing reversible pre-dispatch ownership. A claim is NOT a
      * storage, native mutation, group ACK, or publication permit. The future
      * production caller must separately prove native effects and durable state. */
     public synchronized PreparedGroupClaim claimPreparedClosure(PreparedClosure expected)throws IOException{
         Objects.requireNonNull(expected);ensureOpen();
         var actual=snapshotPreparedClosure(expected.requested());
-        if(!actual.equals(expected)||!actual.plan.hasCompleteDirectClosure()||actual.plan.owners().size()<2
+        if(!actual.equals(expected))throw new IOException("Prepared closure is stale");
+        return reserveExactGroup(actual,null);
+    }
+    /** Exclusive reservation of both write owners and read-only frontier.
+     * Even two disjoint owner groups cannot share a changing frontier. This
+     * is deliberately fail-closed until a private readiness arbiter merges
+     * or sequences their demands. No external frontier is persisted by claim. */
+    public synchronized PreparedGroupClaim claimPreparedBoundaryClosure(PreparedBoundaryClosure expected)throws IOException{
+        Objects.requireNonNull(expected);ensureOpen();
+        var actual=snapshotPreparedBoundaryClosure(expected.requested());
+        if(!actual.equals(expected)||!actual.plan().complete()
+                ||!actual.boundary().keySet().equals(actual.plan().examinedBoundarySha256().keySet()))
+            throw new IOException("Prepared boundary closure is incomplete or stale");
+        // The native direct receipt encodes every mutation owner. The
+        // geometric proof additionally records the original request/frontier.
+        var ownerClosure=new PreparedClosure(actual.plan().direct().owners(),actual.plan().direct(),actual.owners());
+        return reserveExactGroup(ownerClosure,actual);
+    }
+    private PreparedGroupClaim reserveExactGroup(PreparedClosure actual,PreparedBoundaryClosure frontier)throws IOException{
+        if(!actual.plan.hasCompleteDirectClosure()||actual.plan.owners().size()<2
                 ||actual.plan.activeRoots().isEmpty()||!actual.prepared.keySet().equals(Set.copyOf(actual.plan.owners())))
             throw new IOException("Prepared closure is incomplete, stale or not a group");
-        for(var e:actual.prepared.entrySet()){
+        Map<ChunkPos,ChunkFinalizationCoordinator.Prepared<?>> all=new TreeMap<>(actual.prepared);
+        if(frontier!=null)for(var e:frontier.boundary().entrySet())if(all.put(e.getKey(),e.getValue())!=null)
+            throw new IOException("Boundary overlaps mutation owner");
+        for(var e:all.entrySet()){
             var target=e.getKey();var future=activeTargetFinalizations.get(target);
-            if(future==null||!future.isDone()||future.isCompletedExceptionally()||scheduledTargetPersistence.contains(target)
+            if(future==null||!future.isDone()||future.isCompletedExceptionally()||future.isCancelled()||scheduledTargetPersistence.contains(target)
                     ||persistingTargets.contains(target)||pendingFinalizations.get(target)!=e.getValue()
-                    ||!e.getValue().chunk().isGenerationComplete())
-                throw new IOException("Prepared group owner unavailable "+target);
+                    ||!e.getValue().chunk().isGenerationComplete()||!e.getValue().chunk().isLoaded())
+                throw new IOException("Prepared group or boundary unavailable "+target);
         }
-        preparedGroupTargets.addAll(actual.plan.owners());persistingTargets.addAll(actual.plan.owners());activePersistOperations++;
-        var claim=new PreparedGroupClaim(actual);preparedGroupClaims.add(claim);return claim;
+        preparedGroupTargets.addAll(actual.plan.owners());persistingTargets.addAll(all.keySet());
+        if(frontier!=null)preparedBoundaryTargets.addAll(frontier.boundary().keySet());
+        activePersistOperations++;
+        var claim=new PreparedGroupClaim(actual,frontier);preparedGroupClaims.add(claim);return claim;
     }
     @FunctionalInterface public interface VerifiedPendingShutdown {
         /** Verify exact independently committed PENDING hold and release only
@@ -385,12 +474,14 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     }
     public final class PreparedGroupClaim implements AutoCloseable{
         private final PreparedClosure closure;
+        private final PreparedBoundaryClosure frontier;
         private boolean closed;
         private boolean nativeCheckpointStarted;
         private InitialPhysicsGroupReceipt nativeBound;
         private VerifiedPendingShutdown pendingShutdown;
         private boolean pendingShutdownRevoked;
-        private PreparedGroupClaim(PreparedClosure closure){this.closure=closure;}
+        private PreparedGroupClaim(PreparedClosure closure,PreparedBoundaryClosure frontier){this.closure=closure;this.frontier=frontier;}
+        public PreparedBoundaryClosure frontier(){return frontier;}
         public PreparedClosure closure(){return closure;}
         public boolean belongsTo(PnxGenerationJournalRuntime runtime){return PnxGenerationJournalRuntime.this==runtime;}
         private void requireExact(){
@@ -399,6 +490,9 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 for(var e:closure.prepared.entrySet())if(!preparedGroupTargets.contains(e.getKey())
                         ||!persistingTargets.contains(e.getKey())||pendingFinalizations.get(e.getKey())!=e.getValue())
                     throw new IllegalStateException("Prepared group claim lost exact handle");
+                if(frontier!=null)for(var e:frontier.boundary().entrySet())if(!preparedBoundaryTargets.contains(e.getKey())
+                        ||!persistingTargets.contains(e.getKey())||pendingFinalizations.get(e.getKey())!=e.getValue())
+                    throw new IllegalStateException("Prepared group claim lost exact read-only frontier handle");
             }
         }
         /** Verify full native receipt roots independently from the canonical
@@ -408,6 +502,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             requireExact();synchronized(PnxGenerationJournalRuntime.this){ensureOpen();
                 if(nativeCheckpointStarted)throw new IOException("Native group checkpoint already armed");
             }Objects.requireNonNull(nativePending);
+            verifyPinnedBoundary();
             if(nativePending.phase()!=InitialPhysicsGroupReceipt.Phase.PENDING||!nativePending.hasFrozenTicks()||nativePending.hasWalProjections()
                     ||!nativePending.owners().equals(closure.plan.owners()))throw new IOException("Native group receipt mode/owners differ");
             Map<ChunkPos,InitialPhysicsOwnerClosure.Projection> nativeInputs=new TreeMap<>();
@@ -432,15 +527,47 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             for(var e:wal.entrySet())if(!e.getValue().equals(CrossChunkDependencyScheduler.journalOperation(journal,()->journal.placementDigestFor(e.getKey())))
                     ||CrossChunkDependencyScheduler.journalRead(journal,()->journal.isChunkApplied(worldKey,e.getKey(),e.getValue())))
                 throw new IOException("Prepared WAL projection changed during group binding "+e.getKey());
+            verifyPinnedBoundary();
             requireExact();synchronized(PnxGenerationJournalRuntime.this){ensureOpen();
                 if(nativeCheckpointStarted)throw new IOException("Native group checkpoint already armed");
             }
             return nativePending.bindWalProjections(wal);
         }
+        /** Revalidate every frontier projection against actual WAL records and
+         * owner lifecycle. No raw WAL operation while the runtime monitor is
+         * held. Kept separately from durable owner receipt until a general
+         * cold recovery protocol can bind the boundary, too. */
+        public void verifyPinnedBoundary()throws IOException{
+            requireExact();if(frontier==null)return;
+            for(var e:frontier.boundary().entrySet()){
+                var target=e.getKey();var prepared=e.getValue();
+                if(!prepared.chunk().isGenerationComplete()||!prepared.chunk().isLoaded())throw new IOException("Boundary owner no longer ready "+target);
+                var records=CrossChunkDependencyScheduler.journalRead(journal,()->journal.placementsFor(target));
+                var anchors=new TreeSet<ChunkPos>();anchors.add(target);
+                for(var record:records){if(!worldKey.equals(record.key().worldKey()))throw new IOException("Foreign boundary WAL placement");anchors.add(record.key().anchor());}
+                for(var anchor:anchors)if(!CrossChunkDependencyScheduler.journalRead(journal,()->journal.isAnchorCompleted(worldKey,anchor)))
+                    throw new IOException("Incomplete boundary WAL source "+anchor);
+                var digest=CrossChunkDependencyScheduler.journalOperation(journal,()->journal.placementDigestFor(target));
+                if(!prepared.digest().equals(digest)||!digest.equals(PlacementDigest.compute(records,target))
+                        ||CrossChunkDependencyScheduler.journalRead(journal,()->journal.isChunkApplied(worldKey,target,digest)))
+                    throw new IOException("Boundary WAL projection changed or already acknowledged "+target);
+            }
+            // Revalidate after the whole scan rather than accepting a prefix
+            // that changed while subsequent members were read.
+            for(var e:frontier.boundary().entrySet())if(!e.getValue().digest().equals(CrossChunkDependencyScheduler.journalOperation(journal,()->journal.placementDigestFor(e.getKey())))
+                    ||CrossChunkDependencyScheduler.journalRead(journal,()->journal.isChunkApplied(worldKey,e.getKey(),e.getValue().digest())))
+                throw new IOException("Boundary WAL changed during proof "+e.getKey());
+            requireExact();
+        }
         /** Before the first native hold mutation, revalidate the exact bound
          * WAL receipt and irrevocably reserve ALL owner handles. A failed
          * native commit is not permission for ordinary individual fallback. */
         public void beginNativeCheckpoint(InitialPhysicsGroupReceipt unbound,InitialPhysicsGroupReceipt bound)throws IOException{
+            if(frontier!=null)synchronized(PnxGenerationJournalRuntime.this){
+                if(!Boolean.getBoolean("pnxterra.privategroup.nativeHookTest")||fixturePublication==null
+                        ||!fixtureGroupTargets.containsAll(frontier.owners().keySet())||!fixtureGroupTargets.containsAll(frontier.boundary().keySet()))
+                    throw new IOException("Frontier is not yet durably bound for production native recovery");
+            }
             if(!bindNativeReceipt(unbound).equals(bound))throw new IOException("Native checkpoint binding changed");
             synchronized(PnxGenerationJournalRuntime.this){
                 requireExact();ensureOpen();
@@ -492,6 +619,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 digests.put(e.getKey(),digest);
             }
             settled.verifyWalProjections(digests);
+            verifyPinnedBoundary();
             synchronized(PnxGenerationJournalRuntime.this){
                 requireExact();ensureOpen();
                 for(var e:closure.prepared.entrySet()){
@@ -509,7 +637,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 handoff=pendingShutdown;
             }
             // Native and WAL readback, not under runtime/scheduler monitor.
-            try{handoff.verifyAndHandoff();}catch(Exception failure){throw new IOException("Durable PENDING shutdown proof failed; no individual fallback",failure);}
+            try{verifyPinnedBoundary();handoff.verifyAndHandoff();}catch(Exception failure){throw new IOException("Durable PENDING shutdown proof failed; no individual fallback",failure);}
             synchronized(PnxGenerationJournalRuntime.this){
                 requireExact();
                 if(state!=State.CLOSING||pendingShutdown!=handoff)throw new IOException("Pending handoff changed during close");
@@ -523,6 +651,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         }
         private void finishClaim(){
             preparedGroupTargets.removeAll(closure.plan.owners());persistingTargets.removeAll(closure.plan.owners());
+            if(frontier!=null){preparedBoundaryTargets.removeAll(frontier.boundary().keySet());persistingTargets.removeAll(frontier.boundary().keySet());}
             if(!preparedGroupClaims.remove(this)||activePersistOperations<=0)throw new IllegalStateException("Prepared group operation underflow");
             activePersistOperations--;pendingShutdown=null;closed=true;PnxGenerationJournalRuntime.this.notifyAll();
         }
