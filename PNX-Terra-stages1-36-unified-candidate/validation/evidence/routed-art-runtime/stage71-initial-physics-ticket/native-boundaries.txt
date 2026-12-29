@@ -1,0 +1,8 @@
+pending child_exit=137 seconds=8.29 sources=0 landings=0
+resume child_exit=0 seconds=10.73 sources=10 landings=10
+inspect child_exit=0 seconds=10.23 sources=0 landings=0
+running-only child_exit=137 seconds=8.54 sources=0 landings=0
+uncertain child_exit=0 seconds=9.18 sources=0 landings=0
+mid-effect child_exit=137 seconds=7.80 sources=10 landings=0
+uncertain child_exit=0 seconds=8.98 sources=0 landings=0
+NATIVE_INITIAL_PHYSICS_TICKET_SCOPE_PASS isolated one-chunk native gravel pool; RUNNING intentionally refuses
