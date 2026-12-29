@@ -151,8 +151,38 @@ def thornsorrow_gaol():
             v.box(x+side,4,z-1,x+side,6,z+1,MOSS)
             v.column(x+side, z,1,3,LEAF)
             v.set(x+side,7,z,LEAF2)
+    # Surviving gatehouse: two battered masonry wings and a deeper portal.
+    for cx in (-9,9):
+        v.box(cx-4,0,-26,cx+4,11,-19,BLACK)
+        v.box(cx-2,1,-25,cx+2,9,-20,AIR)
+        v.box(cx-2,1,-19,cx+2,4,-18,AIR)
+        for z in (-27,-24):
+            for x in (cx-4,cx+4):
+                pillar(v,x,z,0,12,STONE,SLATE)
+        for y in (4,8,12):v.box(cx-5,y,-27,cx+5,y,-25,SLATE)
+        for x in (cx-4,cx,cx+4):
+            v.box(x-1,12,-26,x+1,14,-24,BLACK)
+        v.box(cx-2,5,-27,cx+2,7,-26,AIR)
+        for x in (cx-1,cx+1):v.column(x,-27,5,7,'iron_bars')
+    arch(v,0,1,-26,5,10,2,STONE,SLATE)
+    v.box(-3,1,-27,3,5,-23,AIR)
+    v.box(-4,0,-28,4,0,-23,STONE)
+    # Distinct internal chapel ruin; irregular southern end of former hall.
+    v.box(9,0,15,16,0,23,CUT)
+    for x in (9,16):
+        for z in (16,20,23):pillar(v,x,z,0,8,STONE,MOSS)
+    for z in (16,20,23):arch(v,12,1,z,4,7,1,STONE,SLATE)
+    v.box(10,1,15,15,4,16,AIR)
+    v.box(10,1,17,15,3,21,AIR)
+    v.box(11,1,22,14,1,22,SLATE);v.set(12,2,22,LANTERN)
+    # Vary exterior floor levels into a fractured rocky hill, not a continuous podium.
+    for cx,cz,r in ((-31,-14,6),(-28,15,6),(26,-20,5),(21,26,5),(-8,26,4)):
+        for y in range(-4,1):
+            v.disk(cx,cz,y,y,max(2,r-(y+4)//2),TUFF)
+        v.disk(cx,cz,1,1,max(1,r-3),GARDEN)
     for label,x,y,z in [('Hill road',0,1,-27),('Main gate',0,1,-18),('Western cell corridor',-12,1,8),('Eastern yard',9,1,0),('Watch stair',13,1,-12),('Watch balcony',15,9,0),('Rear postern',0,1,23),('Escape entrance',8,1,9),('Lower ledger chamber',0,-5,10)]:
         v.goal(label,x,y,z)
+    v.goal('Broken chapel nave',12,1,19)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     for (x,y,z),mob in SPAWNERS.items():
