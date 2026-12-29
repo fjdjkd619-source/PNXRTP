@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the three author-only structures: undercity, fortress and blossom tea pavilion with exact source and cell pins."""
+"""Reproduce the three author-only structures: undercity, fortress, blossom tea pavilion and deep water lantern exchange with exact source and cell pins."""
 import argparse,copy,gzip,hashlib,importlib,json
 from pathlib import Path
 from architecture import metrics,write_script
@@ -7,12 +7,14 @@ from compose_natural_draft import check_geometry
 from terrain_clearance import clear_supported_paths
 from preview import route_audit,render,PALETTE
 PALETTE.update({'blackstone':(45,42,49),'tuff':(100,111,101),'orange_stained_glass':(229,135,44),'red_stained_glass':(180,48,57),'pink_terracotta':(155,84,91),'cherry_planks':(222,171,167),'cherry_leaves':(235,159,187)})
+PALETTE.update({'cyan_stained_glass':(85,191,190),'orange_stained_glass':(221,156,56),'pink_stained_glass':(211,144,177)})
 from validate_source_profiles import git_blob_sha1
 
 CASES={
     'gloamvault_undercity':('gloamvault_undercity',[98,55,67],178117,124368,18,80,'c3553dbd0befbb58434598ef10dd5b88c2efe14c','31443ae5c05f47d420d05f4225aa5d8ddc2a9ea057bb54afd98304cac85aed71'),
     'ravencrag_fortress':('ravencrag_fortress',[87,51,81],87554,64227,19,0,'f3f1736dd7e5569abe2b5f82699b820bec574a3b','cb407b45661948093da0e4bec1cfa25b0c9a716af777c3b6d80185b60fc4f65c'),
-    'petalmoon_tea_pavilion':('petalmoon_pavilion',[54,32,52],20396,17279,12,65,'7944a2c4ca568b64ebb9e59b520fb0e7e862895f','1e82440e0974d0735cfebe42e98152ea9876d4002bd96125e7e1d2c2d63b756f'),
+    'petalmoon_tea_pavilion':('petalmoon_pavilion',[62,32,56],24847,21240,14,65,'7b116f5794d17d53681324e5e68766d239fa80ae','673822377b9facda6f2dd4e68e741c7766dd4357babe16275d4c20716de23d5c'),
+    'abyssal_lantern_exchange':('abyssal_lantern_exchange',[82,55,80],86813,76971,15,18005,'4e202f9cba986e596b74f0ab327a34e927b92fee','8027a1a53cff8ce2259bfdc50e3582417c2e21b1611b05a81a291a957ea4d7dd'),
 }
 
 def generate(key,module):
@@ -41,8 +43,8 @@ def main(output=None):
         try:check_geometry(n)
         except ValueError as exc:assert 'disconnected' in str(exc)
         else:raise AssertionError('disconnected negative accepted')
-        if key in ('gloamvault_undercity','petalmoon_tea_pavilion'):
-            wet=(16,-29,24) if key=='gloamvault_undercity' else (-10,0,-17)
+        if key in ('gloamvault_undercity','petalmoon_tea_pavilion','abyssal_lantern_exchange'):
+            wet=(16,-29,24) if key=='gloamvault_undercity' else ((-12,-6,-27) if key=='abyssal_lantern_exchange' else (-10,0,-20))
             leak=copy.deepcopy(v);assert leak.names[leak.at(*wet)]=='water'
             leak.set(wet[0],wet[1]-1,wet[2],'air')
             try:check_geometry(leak)
