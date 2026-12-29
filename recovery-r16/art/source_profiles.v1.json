@@ -459,6 +459,30 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "cloudbarley_pass",
+      "sourcePath": "recovery-r16/art/flagship_cloudbarley_pass.py",
+      "gitBlobSha1": "9a53336c5d1b2bc78c8350de8658bf86574f8686",
+      "featureRootId": "fantasy_cloudbarley_pass",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/cloudbarley_pass.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=286",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=95x60x74; explicit_cells=92899; occupied_nonair=73008",
+          "independent new concept: highland terraced hamlet with graded roads, inhabited stable/smithy, windmill and granary ward, higher two-level alpine inn and herb gardens"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
