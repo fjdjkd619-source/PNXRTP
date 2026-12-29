@@ -1455,7 +1455,7 @@
     {
       "profileId": "sleeping_stone_warden",
       "sourcePath": "recovery-r16/art/flagship_sleeping_stone_warden.py",
-      "gitBlobSha1": "3eae5e7f00154096857eb5ee4e4910768c2a5a84",
+      "gitBlobSha1": "d4528b9119c5f95a80c4e84fc28ef747c3743245",
       "featureRootId": "fantasy_sleeping_stone_warden",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/sleeping_stone_warden.v1.authoring.json",
@@ -1465,16 +1465,17 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=189",
-          "route_goals=9/9 walkable and reachable",
-          "dimensions=85x68x85; explicit_cells=108640; occupied_nonair=96167",
-          "two exact repeated row SHA256 7200348f618c4e0ebac42890ba156f96d1a04d1142b73fe299464af0546cc17c",
-          "negative disconnected rejected; water breach control applicable only on Blueglass",
-          "exterior and cutaway inspected from exact generated cell geometry"
+          "terrain_clearance_applied=true; failed=[]; added=183",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=85x68x85; explicit_cells=109778; occupied_nonair=97182",
+          "occupied_bounds=[-42,-10,-42,42,57,42]",
+          "two exact repeated row SHA256 b23490a1026d51fc026a9d04f330906e66ece36cadee847f9ab83c010e95fba3",
+          "negative disconnected rejected",
+          "Embellished armour plates and articulated fingers, carved face/diadem, furnished sacred heart chamber and deep pavilion archways, accessible side crypt archive; exterior/cut actual voxel geometry."
         ],
         "claims": [
           "synthetic author geometry only",
-          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+          "preserved four chest identities and one existing spawner holder; not native acceptance"
         ]
       }
     },
@@ -1862,6 +1863,60 @@
           "two exact repeated row SHA256 50b72242f84aae5537cf715368c5ebcd7359f92fe043394a1dbed98948b870c1",
           "negative disconnected rejected",
           "Swept stone harp arms with deep coloured relief and bronze frieze, static copper strings, accessible high gallery spiral, raked amphitheatre, score archive and side pavilions; actual exterior and cross-section geometry."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "opaline_shell_court",
+      "sourcePath": "recovery-r16/art/flagship_opaline_shell_court.py",
+      "gitBlobSha1": "db51ed2a28f85ed946be7e7968c25b31f8b924ba",
+      "featureRootId": "fantasy_opaline_shell_court",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/opaline_shell_court.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=27; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=223",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=81x46x76; explicit_cells=46708; occupied_nonair=43293",
+          "occupied_bounds=[-40,-8,-38,40,37,37]",
+          "two exact repeated row SHA256 868cf2d029b511d7c92d91f34ae6aa8cf19d34514ae2009ed79a59db5d2d18d7",
+          "negative disconnected rejected; water breach rejected",
+          "Swept fan-shell court, rose pearl ribs and carved side galleries, two salons, upper balcony and dry hidden vault, contained fountain. Actual exterior and cut viewed."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "duskpetal_lantern_district",
+      "sourcePath": "recovery-r16/art/flagship_duskpetal_lantern_district.py",
+      "gitBlobSha1": "f5c8806224f3e8dd275157f0b20c5721cca1299e",
+      "featureRootId": "fantasy_duskpetal_lantern_district",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/duskpetal_lantern_district.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=315",
+          "route_goals=14/14 walkable and reachable",
+          "dimensions=93x50x73; explicit_cells=66419; occupied_nonair=53794",
+          "occupied_bounds=[-47,-8,-37,45,41,35]",
+          "two exact repeated row SHA256 4148c72e16f406ac3853025b111198e45bad8e908e17f284e33281dbefda5e6d",
+          "negative disconnected rejected",
+          "Four individually shaped lantern-market workshops, central amphitheatrical street, raised residential gallery, real bridge and stairs, two stacked giant decorative lanterns with extra projecting facades, secret reserve. Actual exterior and cross-section viewed."
         ],
         "claims": [
           "synthetic author geometry only",
