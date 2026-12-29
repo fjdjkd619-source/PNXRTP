@@ -1008,6 +1008,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "runebound_liftworks",
+      "sourcePath": "recovery-r16/art/flagship_runebound_liftworks.py",
+      "gitBlobSha1": "5bd798636eeab93ae4ba562f883bb2fb704eac09",
+      "featureRootId": "fantasy_runebound_liftworks",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/runebound_liftworks.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=232",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=52x58x44; explicit_cells=43483; occupied_nonair=33065",
+          "two exact repeated row SHA256 9efcca93967071894a7813d1f45c25cebb49f41f9a89b762224d1a145f54d240",
+          "negative disconnected rejected",
+          "cliff transit liftworks: static toothed wheels, axle and suspended counterweight cage, unequal tower silhouettes, deep side lancets/gear relief, real lower workshop, ramp and toll balcony, secret control chamber; preliminary actual front/back renders inspected, side-wall detail subsequently deepened"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
