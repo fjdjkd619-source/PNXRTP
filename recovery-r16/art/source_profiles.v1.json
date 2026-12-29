@@ -25,17 +25,16 @@
     {
       "profileId": "hollow_star_abyss",
       "sourcePath": "recovery-r16/art/flagship_hollow_star_abyss.py",
-      "gitBlobSha1": "80ff86168230443f83286ac162b1b90849358537",
+      "gitBlobSha1": "4d0f7407b5ab6a96e572aad1dd06d4ae8d44446f",
       "featureRootId": "fantasy_echo_labyrinth",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/hollow_star_abyss.v1.authoring.json",
       "expectedChestCount": 7,
       "evidence": {
-        "status": "draft_unaccepted",
+        "status": "pending_revalidation",
         "claims": [
-          "source tracked",
-          "author-side loot companion present",
-          "not native/client artistic acceptance"
+          "new lancet/halo art source profile; do not infer acceptance from the older geometry check",
+          "not TerraScript/native/client visual acceptance"
         ]
       }
     },
@@ -97,7 +96,7 @@
     {
       "profileId": "everbloom_city",
       "sourcePath": "recovery-r16/art/flagship_everbloom_city.py",
-      "gitBlobSha1": "1b2dc3a4c2571ed2eb0caef2a4ba4e4ffae553ed",
+      "gitBlobSha1": "4074ad6aca991f9bae8e310607e5168217b995a4",
       "featureRootId": "fantasy_canopy_walk",
       "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/everbloom_city.v1.authoring.json",
@@ -107,7 +106,8 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0",
-          "route_goals=32/32 walkable and reachable"
+          "route_goals=40/40 walkable and reachable",
+          "eight added residential bough courts"
         ],
         "claims": [
           "synthetic author geometry only",
