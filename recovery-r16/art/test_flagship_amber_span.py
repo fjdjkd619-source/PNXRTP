@@ -16,11 +16,11 @@ def generate():
     geometry=check_geometry(v)
     routes=route_audit(v)
     assert all(g['walkable'] and g['reachable'] for g in routes['goals'])
-    assert len(routes['goals'])==9
+    assert len(routes['goals'])==13
     for pos in CHESTS:
         assert v.names[v.at(*pos)]=='chest'
     r=metrics(v);r.update(geometry)
-    assert r['dimensions']==[95,45,37] and r['explicit_cells']==19076 and r['occupied_nonair']==16235
+    assert r['dimensions']==[100,55,39] and r['explicit_cells']==40792 and r['occupied_nonair']==29170
     rows=''.join(f'{x}\t{y}\t{z}\t{m}\n' for x,y,z,m in sorted(v.entries()))
     r.update(routes=routes,clearance=clearance,rows_sha256=hashlib.sha256(rows.encode()).hexdigest())
     return v,rows,r
