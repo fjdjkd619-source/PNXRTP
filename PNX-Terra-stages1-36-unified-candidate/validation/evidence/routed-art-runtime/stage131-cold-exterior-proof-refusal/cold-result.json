@@ -1,0 +1,14 @@
+{
+  "verdict": "FAIL",
+  "seconds": 12.14,
+  "childExit": -9,
+  "coreSHA": "96020ecab3f661f72307d9cb340e2e53304445008fd16e3ade33c99e1db591fb",
+  "adapterSHA": "99169d3b2d055fddaaf8cfd42beb07b25bad58e0e9388ec7d174cdcf0baeff49",
+  "walBefore": "94cc647721ee424ecf7b9f91aee2836f94d3ba49e7c5eff5e21e3da4bcbdc92e",
+  "walAfter": "94cc647721ee424ecf7b9f91aee2836f94d3ba49e7c5eff5e21e3da4bcbdc92e",
+  "originalWalUnchanged": true,
+  "mode": "detached-not-normal-startup",
+  "durableMembers": true,
+  "durableAck": true,
+  "scope": "copied actual cold SETTLED exact ACK only; no native release, player or host"
+}

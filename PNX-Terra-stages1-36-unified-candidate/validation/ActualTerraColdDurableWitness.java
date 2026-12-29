@@ -57,13 +57,32 @@ public final class ActualTerraColdDurableWitness extends PluginBase {
                 var c=level.getPhysicalChunkIfLoaded(p.x(),p.z());must(c instanceof Chunk,"Missing durable held physical chunk "+p);physical.put(p,(Chunk)c);
             }
             var frontier=proof.verifyColdPhysical(level,physical);
-            try(PlacementJournal j=PlacementJournal.openPolicyBound(journal,policy)){
+            boolean acknowledge=Boolean.getBoolean("pnxterra.testOnly.actualTerraColdDurableAck");
+            if(acknowledge){
+                // Exact native private actor retention before the actual ACK.
+                var exterior=proof.verifiedFrozenExterior(level,physical);
+                try(var scope=level.reserveColdNativeEnvelopeWithFrozenExteriorForFixture(proof.hold(),physical.values(),exterior);
+                    PlacementJournal j=PlacementJournal.openPolicyBound(journal,policy)){
+                    scope.requireExact();
+                    must(proof.verifyColdPhysical(level,physical,true).equals(frontier),"Pinned durable cold physical frontier differs");
+                    var before=proof.receipt().verifySettled(j,world,List.of(new ChunkPos(0,0)),256,policy,frontier,ColdBoundaryWalEvidence.AckMode.ANY);
+                    var inputs=before.inputs();var digests=new TreeMap<ChunkPos,String>();
+                    inputs.projections().forEach((p,v)->digests.put(p,v.projectionSha256()));
+                    scope.requireExact();must(proof.verifyColdPhysical(level,physical,true).equals(frontier),"Pinned durable cold proof changed before ACK");
+                    var acks=j.appendSettledEnvelopeApplied(inputs.world(),digests,inputs.sourceAnchors(),inputs.journalSequence());
+                    var after=proof.receipt().verifySettled(j,world,List.of(new ChunkPos(0,0)),256,policy,frontier,ColdBoundaryWalEvidence.AckMode.ALL);
+                    must(ColdBoundaryWalEvidence.sameInputs(before.inputs(),after.inputs())&&acks.keySet().equals(digests.keySet())&&acks.keySet().equals(after.acknowledged())
+                            &&proof.verifyColdPhysical(level,physical,true).equals(frontier),"Actual durable ACK proof differs");
+                    scope.requireExact();
+                    getLogger().info("ACTUAL_TERRA_COLD_DURABLE_ACK_PASS keys="+acks.size()+" nativeFrozenExterior="+exterior.size()+" no publication");
+                }
+            }else try(PlacementJournal j=PlacementJournal.openPolicyBound(journal,policy)){
                 proof.receipt().verifySettled(j,world,List.of(new ChunkPos(0,0)),256,policy,frontier,ColdBoundaryWalEvidence.AckMode.NONE);
                 must(j.stats().appliedChunkCount()==0&&proof.verifyColdPhysical(level,physical).equals(frontier),"Durable actual cold state changed during real WAL recovery");
             }
             must(proof.members().values().stream().mapToInt(m->m.settled().ticks().scheduled().count()).sum()==380
                     &&proof.members().values().stream().filter(m->m.settled().frozenActor()!=null).count()==1,"Actual cold durable member totals differ");
-            getLogger().info("ACTUAL_TERRA_COLD_HELD_PASS physical12 refusedPublic12 coldTerrain2359296 exactNativeQueues12 frozenExteriorBeehive1 exactBoundWAL ACK=0 phase=SETTLED scheduled=380 durableMetadata12 noExternalTsv=true detached-not-normal-startup");
+            getLogger().info("ACTUAL_TERRA_COLD_HELD_PASS physical12 refusedPublic12 coldTerrain2359296 exactNativeQueues12 frozenExteriorBeehive1 exactBoundWAL ACK="+(acknowledge?12:0)+" phase=SETTLED scheduled=380 durableMetadata12 noExternalTsv=true detached-not-normal-startup");
             return;
         }
     }

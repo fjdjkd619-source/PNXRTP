@@ -1111,3 +1111,6 @@ Actual374.31s native held12, exact phase commitment to initial/final member proo
 
 ### Clean79 initial diagnostic server assembly
 Exact full1749 file pack,79 native aliases,470 bounded catalog roots,38 guarded natural/41 lab,60 previous provider observations,328 chest tables/992 alternatives/20992 exact independent native draws. Same fresh FLAT boot24.50s graceful0 list79 and all3 sorted .mcpack. Verified full private archive, no natural placement, ordinary Terra gameplay, client or Nexuz.
+
+### Stage131 — cold retained exterior Beehive physical proof
+Actual full-reach265.19s held SETTLED12, raw independent600/20/380/17/1. Cold no TSV actual12.14s passes physical metadata, terrain and exact pending Beehive check, refuses legacy tick group cap8 for V2 12, unchanged WAL ACK0. Correct same-snapshot per-member tick verifier and exact marked cold ACK path compiled; actual retry pending.

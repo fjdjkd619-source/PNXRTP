@@ -1,0 +1,7 @@
+>   00:05:43 [main] [ERROR] [ActualTerraColdDurableWitness]: ACTUAL_TERRA_COLD_HELD_FAIL
+java.lang.IllegalStateException: incomplete exact tick owner set
+	at org.powernukkitx.terra.crosschunk.physics.NativeFrozenTickCheckpoint.must(NativeFrozenTickCheckpoint.java:80)
+	at org.powernukkitx.terra.crosschunk.physics.NativeFrozenTickCheckpoint.verifyCold(NativeFrozenTickCheckpoint.java:259)
+	at org.powernukkitx.terra.crosschunk.physics.NativeFrozenTickCheckpoint.verifyCold(NativeFrozenTickCheckpoint.java:243)
+	at org.powernukkitx.terra.crosschunk.physics.NativeEnvelopeDurableRecoveryProof.verifyColdPhysical(NativeEnvelopeDurableRecoveryProof.java:88)
+	at org.powernukkitx.terra.crosschunk.physics.NativeEnvelopeDurableRecoveryProof.verifyColdPhysical(NativeEnvelopeDurableRecoveryProof.java:42)

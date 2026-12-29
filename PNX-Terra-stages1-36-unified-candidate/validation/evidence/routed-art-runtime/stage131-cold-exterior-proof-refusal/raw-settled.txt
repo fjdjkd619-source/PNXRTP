@@ -1,0 +1,11 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/workspace/scratch/b80cb01a06ab/stage131-core.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::invokeCleaner has been called by org.iq80.leveldb.fileenv.ByteBufferSupport (file:/workspace/scratch/b80cb01a06ab/stage131-core.jar)
+WARNING: Please consider reporting this to the maintainers of class org.iq80.leveldb.fileenv.ByteBufferSupport
+WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
+ACTUAL_RAW_DURABLE_MEMBER_SETTLEMENT_PASS members=12 identity=9455c6ae5ea4df8c718c2d30e93cf9d278ce8699d1344bae9af2122926f7ff12
+ACTUAL_MIXED_RAW_SETTLED_PASS members=12 fullTerrain=12 schedules=380 checkedStale=126 rawKeys=600 changedKeys=20 sections=4 queues=4 metadata=12 protectedColumns=17 frozenExteriorTiles=1 identity=d991133cd737ca5f0ad63ae058a85183dc273e99f940f6cd9f581b389a92347c

@@ -1,0 +1,123 @@
+diff --git a/src/main/java/org/powernukkitx/level/Level.java b/src/main/java/org/powernukkitx/level/Level.java
+index 9ce4c07d..f655b953 100644
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -3694,20 +3694,29 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+      * identical/reversed/overlapping requests; all are rejected until close. */
+     @ApiStatus.Internal
+     public synchronized ColdNativeEnvelopeReservation reserveColdNativeEnvelope(GenerationPublicationHold hold,Collection<? extends Chunk> participants){
++        return reserveColdNativeEnvelopeWithFrozenExteriorForFixture(hold,participants,Map.of());
++    }
++    @ApiStatus.Internal
++    public synchronized ColdNativeEnvelopeReservation reserveColdNativeEnvelopeWithFrozenExteriorForFixture(GenerationPublicationHold hold,Collection<? extends Chunk> participants,Map<Chunk,CompoundTag> frozenExterior){
++        frozenExterior=Map.copyOf(frozenExterior);
++        if(!frozenExterior.isEmpty()&&(!Boolean.getBoolean("pnxterra.testOnly.actualTerraColdExteriorBeehive")||frozenExterior.size()!=1))
++            throw new IllegalStateException("Marked exact single cold native exterior Beehive required");
+         if(!hold.isNativeEnvelope()||!getServer().isPrimaryThread()||getServer().isLevelThreadMode()||isClosing()
+                 ||!getServer().getOnlinePlayers().isEmpty()||!getPlayers().isEmpty()
+                 ||coldGenerationReservation!=null||warmGenerationEffects!=null||coldNativeEnvelopeReservation!=null)
+             throw new IllegalStateException("Cold native envelope requires exclusive primary Level");
+         var group=List.copyOf(participants);var map=new HashMap<Long,Chunk>();
++        if(!group.containsAll(frozenExterior.keySet()))throw new IllegalArgumentException("Foreign cold frozen exterior member");
+         if(!hold.owners().equals(group.stream().map(c->new GenerationPublicationHold.Owner(c.getX(),c.getZ())).sorted().toList()))
+             throw new IllegalArgumentException("Incomplete native cold envelope");
+         for(var c:group)if(c.getProvider()!=getProvider()||getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c
+-                ||map.putIfAbsent(c.getIndex(),c)!=null||!c.isColdHeldRuntimeContentFrozen()||!c.requireGenerationPublicationHold().equals(hold))
++                ||map.putIfAbsent(c.getIndex(),c)!=null||!c.requireGenerationPublicationHold().equals(hold)
++                ||(frozenExterior.containsKey(c)?!c.getColdHeldExteriorBeehiveNbtForFixture().equals(frozenExterior.get(c)):!c.isColdHeldRuntimeContentFrozen()))
+             throw new IllegalStateException("Invalid cold envelope member");
+         var scope=new ColdNativeEnvelopeReservation(this,hold,Map.copyOf(map),Map.of(),Thread.currentThread());
+         List<Chunk> pinned=new ArrayList<>(group.size());
+         try{
+-            for(var c:group){c.pinColdNativeEnvelopeCheckpoint(scope,hold);pinned.add(c);}
++            for(var c:group){c.pinColdNativeEnvelopeCheckpoint(scope,hold,frozenExterior.get(c));pinned.add(c);}
+             coldNativeEnvelopeReservation=scope;scope.requireExact();return scope;
+         }catch(RuntimeException|Error failure){
+             coldNativeEnvelopeReservation=null;
+diff --git a/src/main/java/org/powernukkitx/level/format/Chunk.java b/src/main/java/org/powernukkitx/level/format/Chunk.java
+index 85b1197f..c6bd9fbc 100644
+--- a/src/main/java/org/powernukkitx/level/format/Chunk.java
++++ b/src/main/java/org/powernukkitx/level/format/Chunk.java
+@@ -167,6 +167,7 @@ public class Chunk implements IChunk {
+     private record ColdFrozenQueues(BlockUpdateScheduler.FrozenQueueStamp scheduled,
+                                     BlockUpdateScheduler.FrozenQueueStamp random) {}
+     private ColdFrozenQueues coldFrozenQueues;
++    private CompoundTag coldExteriorBeehive;
+     // Internal initialized runtime without the public initialization lifecycle.
+     // The persistent publication hold is still authoritative.
+     private volatile boolean privateColdRecoveryRuntime;
+@@ -1987,24 +1988,61 @@ public class Chunk implements IChunk {
+      * cold effect reservation, including for the effect-owner subset. */
+     @ApiStatus.Internal
+     public synchronized void pinColdNativeEnvelopeCheckpoint(Object token,GenerationPublicationHold hold){
+-        if(!hold.isNativeEnvelope()||token==null||hasGenerationCheckpointPin()||!isColdHeldRuntimeContentFrozen()
++        pinColdNativeEnvelopeCheckpoint(token,hold,null);
++    }
++    /** Exact retained cold exterior pending native tile, not activation.
++     * Raw externally proved typed NBT must match the pending native tag and
++     * its block. Other pending entities/tiles still fail closed. */
++    @ApiStatus.Internal
++    public synchronized CompoundTag getColdHeldExteriorBeehiveNbtForFixture(){
++        if(!Boolean.getBoolean("pnxterra.testOnly.actualTerraColdExteriorBeehive")
++                ||!getLevel().getServer().isPrimaryThread()||getLevel().getServer().isLevelThreadMode()
++                ||!persistentGenerationHold||isInit||isInitializing||discarded||available
++                ||!storageResolved||!isGenerationComplete()||(entityNBT!=null&&!entityNBT.isEmpty())
++                ||!entities.isEmpty()||!tiles.isEmpty()||generationBlockUpdateQueue.pendingCount()!=0
++                ||blockEntityNBT==null||blockEntityNBT.size()!=1)
++            throw new IllegalStateException("Cold frozen exterior Beehive native NBT refused");
++        var hold=requireGenerationPublicationHold();
++        if(!hold.isNativeEnvelope()||hold.effectOwners().contains(new GenerationPublicationHold.Owner(getX(),getZ())))
++            throw new IllegalStateException("Cold frozen Beehive is not an exterior member");
++        var nbt=blockEntityNBT.getFirst();
++        int x=nbt.getInt("x"),y=nbt.getInt("y"),z=nbt.getInt("z");
++        if(!nbt.getString("id").equals("Beehive")||!nbt.contains("x")||!nbt.contains("y")||!nbt.contains("z")
++                ||x>>4!=getX()||z>>4!=getZ()||!getLevel().isYInRange(y)
++                ||!java.util.Set.of(BlockID.BEEHIVE,BlockID.BEE_NEST).contains(getBlockState(x&15,y,z&15,0).getIdentifier()))
++            throw new IllegalStateException("Cold frozen exterior Beehive position or block differs");
++        return nbt.copy();
++    }
++    @ApiStatus.Internal
++    public synchronized void pinColdNativeEnvelopeCheckpoint(Object token,GenerationPublicationHold hold,CompoundTag independentlyExpectedExteriorBeehive){
++        if(!hold.isNativeEnvelope()||token==null||hasGenerationCheckpointPin()
+                 ||!requireGenerationPublicationHold().equals(hold)||!getLevel().getServer().isPrimaryThread()||getLevel().getServer().isLevelThreadMode())
+             throw new IllegalStateException("Cold native envelope pin refused");
+-        coldFrozenQueues=captureColdFrozenQueues();coldNativeEnvelopePin=true;coldRecoveryPin=token;
++        if(independentlyExpectedExteriorBeehive==null){
++            if(!isColdHeldRuntimeContentFrozen())throw new IllegalStateException("Cold native envelope actor-free pin refused");
++        }else if(!getColdHeldExteriorBeehiveNbtForFixture().equals(independentlyExpectedExteriorBeehive))
++            throw new IllegalStateException("Cold retained exterior Beehive differs from independent raw NBT");
++        coldFrozenQueues=captureColdFrozenQueues();
++        coldExteriorBeehive=independentlyExpectedExteriorBeehive==null?null:independentlyExpectedExteriorBeehive.copy();
++        coldNativeEnvelopePin=true;coldRecoveryPin=token;
+     }
+     /** Reversible private initialization for effect-role inspection ONLY.
+      * Same live reservation must have persisted RUNNING; frontier cannot
+      * request activation and V2 block setters remain closed for all members. */
+     @ApiStatus.Internal
+     public synchronized void activateColdNativeEnvelopeEffectInspection(Object token,GenerationPublicationHold hold){
+-        if(!matchesColdNativeEnvelopeCheckpoint(token,hold)||!getLevel().allowsNativeEnvelopeInspectionActivation(token,this,hold))
++        if(coldExteriorBeehive!=null||!matchesColdNativeEnvelopeCheckpoint(token,hold)||!getLevel().allowsNativeEnvelopeInspectionActivation(token,this,hold))
+             throw new IllegalStateException("Cold native envelope inspection activation refused");
+         privateColdRuntimeHold=hold;privateColdRecoveryRuntime=true;isInit=true;
+     }
+     @ApiStatus.Internal
+     public synchronized boolean matchesColdNativeEnvelopeCheckpoint(Object token,GenerationPublicationHold hold){
+         return token!=null&&coldRecoveryPin==token&&coldNativeEnvelopePin&&hold.isNativeEnvelope()
+-                &&isColdHeldRuntimeContentFrozen()&&requireGenerationPublicationHold().equals(hold);
++                &&(coldExteriorBeehive==null?isColdHeldRuntimeContentFrozen():matchesColdExteriorBeehive())&&requireGenerationPublicationHold().equals(hold);
++    }
++    private boolean matchesColdExteriorBeehive(){
++        try{return coldExteriorBeehive!=null&&coldExteriorBeehive.equals(getColdHeldExteriorBeehiveNbtForFixture())&&matchesColdFrozenQueues();}
++        catch(IllegalStateException changed){return false;}
+     }
+     @ApiStatus.Internal
+     public synchronized boolean ownsColdNativeEnvelopePin(Object token){
+@@ -2013,7 +2051,7 @@ public class Chunk implements IChunk {
+     @ApiStatus.Internal
+     public synchronized void unpinColdNativeEnvelopeCheckpoint(Object token){
+         if(!ownsColdNativeEnvelopePin(token))throw new IllegalStateException("Foreign cold native envelope pin");
+-        coldRecoveryPin=null;coldFrozenQueues=null;coldNativeEnvelopePin=false;
++        coldRecoveryPin=null;coldFrozenQueues=null;coldExteriorBeehive=null;coldNativeEnvelopePin=false;
+     }
+ 
+     /** Pin an exact cold physical chunk without entering its ordinary lifecycle.

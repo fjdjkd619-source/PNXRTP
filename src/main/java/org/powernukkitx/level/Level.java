@@ -3694,20 +3694,29 @@ public class Level implements Metadatable, LiquidUpdateAccess {
      * identical/reversed/overlapping requests; all are rejected until close. */
     @ApiStatus.Internal
     public synchronized ColdNativeEnvelopeReservation reserveColdNativeEnvelope(GenerationPublicationHold hold,Collection<? extends Chunk> participants){
+        return reserveColdNativeEnvelopeWithFrozenExteriorForFixture(hold,participants,Map.of());
+    }
+    @ApiStatus.Internal
+    public synchronized ColdNativeEnvelopeReservation reserveColdNativeEnvelopeWithFrozenExteriorForFixture(GenerationPublicationHold hold,Collection<? extends Chunk> participants,Map<Chunk,CompoundTag> frozenExterior){
+        frozenExterior=Map.copyOf(frozenExterior);
+        if(!frozenExterior.isEmpty()&&(!Boolean.getBoolean("pnxterra.testOnly.actualTerraColdExteriorBeehive")||frozenExterior.size()!=1))
+            throw new IllegalStateException("Marked exact single cold native exterior Beehive required");
         if(!hold.isNativeEnvelope()||!getServer().isPrimaryThread()||getServer().isLevelThreadMode()||isClosing()
                 ||!getServer().getOnlinePlayers().isEmpty()||!getPlayers().isEmpty()
                 ||coldGenerationReservation!=null||warmGenerationEffects!=null||coldNativeEnvelopeReservation!=null)
             throw new IllegalStateException("Cold native envelope requires exclusive primary Level");
         var group=List.copyOf(participants);var map=new HashMap<Long,Chunk>();
+        if(!group.containsAll(frozenExterior.keySet()))throw new IllegalArgumentException("Foreign cold frozen exterior member");
         if(!hold.owners().equals(group.stream().map(c->new GenerationPublicationHold.Owner(c.getX(),c.getZ())).sorted().toList()))
             throw new IllegalArgumentException("Incomplete native cold envelope");
         for(var c:group)if(c.getProvider()!=getProvider()||getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c
-                ||map.putIfAbsent(c.getIndex(),c)!=null||!c.isColdHeldRuntimeContentFrozen()||!c.requireGenerationPublicationHold().equals(hold))
+                ||map.putIfAbsent(c.getIndex(),c)!=null||!c.requireGenerationPublicationHold().equals(hold)
+                ||(frozenExterior.containsKey(c)?!c.getColdHeldExteriorBeehiveNbtForFixture().equals(frozenExterior.get(c)):!c.isColdHeldRuntimeContentFrozen()))
             throw new IllegalStateException("Invalid cold envelope member");
         var scope=new ColdNativeEnvelopeReservation(this,hold,Map.copyOf(map),Map.of(),Thread.currentThread());
         List<Chunk> pinned=new ArrayList<>(group.size());
         try{
-            for(var c:group){c.pinColdNativeEnvelopeCheckpoint(scope,hold);pinned.add(c);}
+            for(var c:group){c.pinColdNativeEnvelopeCheckpoint(scope,hold,frozenExterior.get(c));pinned.add(c);}
             coldNativeEnvelopeReservation=scope;scope.requireExact();return scope;
         }catch(RuntimeException|Error failure){
             coldNativeEnvelopeReservation=null;

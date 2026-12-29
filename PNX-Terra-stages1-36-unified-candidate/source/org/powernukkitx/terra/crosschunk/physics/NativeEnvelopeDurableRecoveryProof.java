@@ -39,12 +39,14 @@ public record NativeEnvelopeDurableRecoveryProof(
     /** Check every native raw/live member while publicly unavailable. No
      * activation or WAL modification; detached held reader only. */
     public Map<ChunkPos,InitialPhysicsNativeFrontierReceipt.NativeIdentity> verifyColdPhysical(Level level,Map<ChunkPos,Chunk> physical)throws IOException{
+        return verifyColdPhysical(level,physical,false);
+    }
+    public Map<ChunkPos,InitialPhysicsNativeFrontierReceipt.NativeIdentity> verifyColdPhysical(Level level,Map<ChunkPos,Chunk> physical,boolean pinned)throws IOException{
         must(level.getServer().isPrimaryThread()&&level.getDimension()==Level.DIMENSION_OVERWORLD
                 &&level.getProvider() instanceof LevelDBProvider&&physical.keySet().equals(members.keySet()),"Wrong native durable recovery physical scope");
         var storage=((LevelDBProvider)level.getProvider()).getStorage();var db=storage.getDb();
         var seed=new TreeSet<>(members.keySet()).first();
         must(equals(read(db,seed)),"Durable native recovery metadata changed before physical proof");
-        var expectedTicks=new TreeMap<ChunkPos,NativeFrozenTickCheckpoint.Proof>();
         try(var snapshot=db.getSnapshot()){
             var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
             ColdPendingNativePreflight.verifyRawLimbo(db,opt,physical.keySet());
@@ -52,8 +54,8 @@ public record NativeEnvelopeDurableRecoveryProof(
                 var p=e.getKey();var c=e.getValue();var m=members.get(p);var expected=m.settled();
                 must(level.getPhysicalChunkIfLoaded(p.x(),p.z())==c&&level.getChunkIfLoaded(p.x(),p.z())==null
                         &&c.isStorageResolved()&&c.isGenerationComplete()&&!c.isInitiated()&&!c.isAvailable()&&!c.isDiscarded()
-                        &&c.hasPersistentGenerationPublicationHold()&&c.requireGenerationPublicationHold().equals(hold)&&!c.hasGenerationCheckpointPin()
-                        &&c.isColdHeldRuntimeContentFrozen()&&c.getBlockEntities().isEmpty()&&c.getEntities().isEmpty()
+                        &&c.hasPersistentGenerationPublicationHold()&&c.requireGenerationPublicationHold().equals(hold)&&c.hasGenerationCheckpointPin()==pinned
+                        &&(expected.frozenActor()!=null||c.isColdHeldRuntimeContentFrozen())&&c.getBlockEntities().isEmpty()&&c.getEntities().isEmpty()
                         &&!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"Native durable recovery participant changed "+p);
                 var raw=extra(db,opt,p);
                 must(raw.toNetwork().equals(c.getExtraData().toNetwork())
@@ -72,16 +74,42 @@ public record NativeEnvelopeDurableRecoveryProof(
                     must(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"Unsupported durable recovery actor/terrain "+p);
                 var tile=db.get(LevelDBKeyUtil.BLOCK_ENTITIES.getKey(p.x(),p.z()),opt);
                 if(expected.frozenActor()==null)must(tile==null,"Unexpected durable recovery tile "+p);
-                else must(!receipt.owners().owners().contains(p)&&tile!=null&&expected.frozenActor().equals(sha(tile))
-                        &&PnxBlockEntityNbtCodec.decode(tile).getString("id").equals("Beehive"),"Native durable recovery unsupported frozen tile "+p);
+                else{
+                    must(!receipt.owners().owners().contains(p)&&tile!=null&&expected.frozenActor().equals(sha(tile)),"Native durable recovery unsupported frozen tile "+p);
+                    var typed=PnxBlockEntityNbtCodec.decode(tile);
+                    must(typed.getString("id").equals("Beehive")&&c.getColdHeldExteriorBeehiveNbtForFixture().equals(typed),"Native durable recovery pending exterior Beehive differs "+p);
+                }
                 must(ColdPendingNativePreflight.terrainDigest(p,c,db,opt,true).equals(expected.terrain())
                         &&ColdPendingNativePreflight.terrainDigest(p,c,db,opt,false).equals(expected.terrain()),"Native durable recovery raw/live final terrain differs "+p);
-                expectedTicks.put(p,expected.ticks());
+                // The exact V2 envelope is already bounded by the hold.
+                // Keep the legacy group cap unchanged: verify every member
+                // directly within this same checked native DB snapshot.
+                NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,expected.ticks());
             }
         }
-        NativeFrozenTickCheckpoint.verifyCold(level,physical,expectedTicks);
         must(equals(read(db,seed)),"Durable native recovery metadata changed after physical proof");
         return NativeEnvelopeDurableMemberProof.verifyInitialShape(receipt,members).frontier();
+    }
+    /** Return only exact verified retained native pending exterior tile for
+     * the bounded marked retention capability. The full physical proof is
+     * still required again under the exclusive pin. */
+    public Map<Chunk,CompoundTag> verifiedFrozenExterior(Level level,Map<ChunkPos,Chunk> physical)throws IOException{
+        verifyColdPhysical(level,physical);
+        var db=((LevelDBProvider)level.getProvider()).getStorage().getDb();
+        var out=new HashMap<Chunk,CompoundTag>();
+        try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            for(var e:physical.entrySet()){
+                var p=e.getKey();var m=members.get(p);var c=e.getValue();
+                if(m.settled().frozenActor()==null)continue;
+                var tile=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.BLOCK_ENTITIES.getKey(p.x(),p.z()),1024*1024,"native frozen exterior tile");
+                var typed=PnxBlockEntityNbtCodec.decode(tile);
+                must(m.settled().frozenActor().equals(sha(tile))&&typed.equals(c.getColdHeldExteriorBeehiveNbtForFixture()),"Cold exterior actor changed before pin");
+                out.put(c,typed);
+            }
+        }
+        must(out.size()<=1,"Unbounded actual cold exterior tile proof");
+        return Map.copyOf(out);
     }
     /** Current protocol owns exact overworld-format metadata keys only;
      * callers must separately require the actual overworld provider. */
