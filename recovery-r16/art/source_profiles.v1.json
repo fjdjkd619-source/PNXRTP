@@ -800,6 +800,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "rimepass_cliff_town",
+      "sourcePath": "recovery-r16/art/flagship_rimepass_cliff_town.py",
+      "gitBlobSha1": "d462b34e53b7707e2ccd9a3fc1027aec29140607",
+      "featureRootId": "fantasy_rimepass_cliff_town",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/rimepass_cliff_town.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=418",
+          "route_goals=22/22 walkable and reachable",
+          "dimensions=107x63x77; explicit_cells=166483; occupied_nonair=126404",
+          "two exact repeated row SHA256 90f399e0abd30e0b222bbbb07ffce4855e41796c0c48c2c5252b6219774bd98e",
+          "negative disconnected rejected",
+          "two alpine mountain districts with lower covered commercial streets and upper inhabited terraces, distinct market, artisans, houses, civic hall and winter shrine, three canyon crossings and a lower crypt; earlier authored exterior inspected and improved with additional district buildings"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
