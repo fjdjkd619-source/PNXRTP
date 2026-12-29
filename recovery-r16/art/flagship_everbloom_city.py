@@ -247,6 +247,56 @@ def arbor_city():
                 if j==3:v.column(hx+dx,hz+dz,y+2,y+3,CUT)
                 v.set(hx+dx,y+3,hz+dz,CYAN if j==3 else TEAL)
             v.set(hx,y+4,hz,GOLD)
+        # District-specific interior dressing: each bough has a different
+        # civic use, a readable central path, and a carved wall treatment.
+        # The doorway and the west-side route goal remain unobstructed.
+        for side in (-1,1):
+            wx=hx+side*3
+            for zz in (-1,1):
+                v.column(wx,hz+zz,y+2,y+5,CUT if j in (0,3) else COLUMN)
+                v.set(wx,y+4,hz+zz,accent)
+            v.box(wx,y+5,hz-1,wx,y+5,hz+1,GOLD if j==0 else IVORY)
+        if j==0:
+            # Scribe's archive: stacked folios, writing desk, and paired
+            # reading lamps set into a dark-oak book alcove.
+            for zz in (-1,0,1):
+                v.column(hx+3,hz+zz,y+2,y+4,BOOK)
+                v.set(hx+3,y+5,hz+zz,GOLD if zz==0 else TEAL)
+            v.box(hx+1,y+2,hz-2,hx+2,y+2,hz-1,HEART)
+            v.set(hx+1,y+3,hz-2,LIGHT);v.set(hx+2,y+3,hz-1,AMETHYST)
+            v.box(hx+1,y+1,hz+1,hx+2,y+1,hz+2,TEAL)
+        elif j==1:
+            # Guild counting room: a stepped counter, ingot scale and
+            # orderly tool rack, leaving a clear lane from the outer arch.
+            v.box(hx+2,y+2,hz-2,hx+3,y+2,hz-1,HEART)
+            v.box(hx+2,y+3,hz-2,hx+3,y+3,hz-1,GOLD)
+            v.column(hx+3,hz+1,y+2,y+4,CUT)
+            v.set(hx+3,y+5,hz+1,AMETHYST)
+            for zz in (-1,0,1):
+                v.set(hx+2,y+4,hz+zz,TEAL if zz!=0 else GOLD)
+            v.box(hx+1,y+1,hz-2,hx+2,y+1,hz-1,SLATE)
+        elif j==2:
+            # Herbarium: tiered seed trays, a drying rack and a living
+            # trellis; foliage is supported by the floor and wall.
+            for xx in (hx+2,hx+3):
+                v.box(xx,y+2,hz-2,xx,y+2,hz-1,GARDEN)
+                v.set(xx,y+3,hz-2,FLOWER if xx==hx+2 else LEAF2)
+                v.set(xx,y+3,hz-1,LEAF2 if xx==hx+2 else FLOWER)
+            v.column(hx+3,hz+1,y+2,y+4,HEART)
+            for yy in (y+3,y+4):v.set(hx+3,yy,hz+1,LEAF2)
+            v.box(hx+1,y+2,hz+1,hx+2,y+2,hz+2,IVORY)
+            v.set(hx+2,y+3,hz+2,LIGHT)
+        else:
+            # Leafglass observatory: a raised star-chart table, concentric
+            # floor inlay and a braced sighting instrument.
+            for xx,zz,mat in ((hx+1,hz-1,AMETHYST),(hx+2,hz-1,CYAN),
+                              (hx+3,hz-1,GOLD),(hx+1,hz+1,CYAN),
+                              (hx+2,hz+1,TEAL),(hx+3,hz+1,AMETHYST)):
+                v.set(xx,y+1,zz,mat)
+            v.box(hx+2,y+2,hz-1,hx+3,y+2,hz+1,SLATE)
+            v.set(hx+2,y+3,hz,AMETHYST)
+            v.column(hx+3,hz,y+2,y+4,COLUMN)
+            v.set(hx+3,y+5,hz,GOLD);v.set(hx+2,y+4,hz,CYAN)
         v.set(hx-2,y+5,hz-2,LIGHT)
         for dy in range(5):
             span=4-dy
