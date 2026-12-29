@@ -435,6 +435,30 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "deepglass_mine_exchange",
+      "sourcePath": "recovery-r16/art/flagship_deepglass_mine_exchange.py",
+      "gitBlobSha1": "fab29c989addb39b50463011e4729250e915bb57",
+      "featureRootId": "fantasy_deepglass_mine_exchange",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/deepglass_mine_exchange.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=76",
+          "route_goals=8/8 walkable and reachable",
+          "dimensions=77x55x78; explicit_cells=178462; occupied_nonair=62095",
+          "independent new concept: surface mining headframe, three-deep shaft galleries, payroll lodge, ore sorting chamber, mineral assessor/exchange and buried miners memorial"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
