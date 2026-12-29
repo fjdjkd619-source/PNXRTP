@@ -273,7 +273,7 @@ jobs:
             "$PNX_R16_STAGING_PACK_DIR" "$RUNNER_TEMP/art-proof" \
             "$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" \
             "$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar" \
-            "$JAVA_HOME_25_X64" "$RUNNER_TEMP/art-native" --verify-routed-features --verify-provider-recovery
+            "$JAVA_HOME_25_X64" "$RUNNER_TEMP/art-native" --verify-routed-features --verify-provider-recovery --verify-current-route-sites
 
       - name: Collect executable JARs and ConfigPack
         if: success()
@@ -293,7 +293,7 @@ jobs:
             if [[ "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then
               cp -a candidate/resource_packs artifact-output/
               cp -a candidate/optional_resource_packs artifact-output/
-              cp "$RUNNER_TEMP/art-native/"{native.tsv,inputs.json,native.log,feature-routes.log,provider-recovery.tsv,provider-recovery.log} artifact-output/content-pack/
+              cp "$RUNNER_TEMP/art-native/"{native.tsv,inputs.json,native.log,feature-routes.log,provider-recovery.tsv,provider-recovery.log,natural-route-gate.tsv,natural-route-gate.log} artifact-output/content-pack/
             fi
           else
             cp -a terra-config/. artifact-output/content-pack/terra-overworld-fantasy/

@@ -17,6 +17,7 @@ from preview import route_audit
 from feature_routes import apply_routes, pin_addons
 from biomes.biome_art_recipe import build as build_biomes,apply as apply_biomes,tree
 from biomes.compose_provider_recovery import compose as recover_provider
+from terrain_clearance import clear_supported_paths
 
 BASE='d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0'
 HERE=Path(__file__).resolve().parent
@@ -26,7 +27,7 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def full_bounds(v):
     yy,zz,xx=np.where(v.a!=0);return [int(xx.min()-v.radius),int(yy.min()+v.low),int(zz.min()-v.radius),int(xx.max()-v.radius),int(yy.max()+v.low),int(zz.max()-v.radius)]
 
-def compose(source,output,proof,provider_recovery=True):
+def compose(source,output,proof,provider_recovery=True,route_clearance=True):
     if tree(source)!=(BASE,1557):raise ValueError('wrong restored benchmark source tree')
     if output.exists() or proof.exists():raise ValueError('destination already exists')
     with tempfile.TemporaryDirectory() as t:
@@ -87,6 +88,22 @@ def compose(source,output,proof,provider_recovery=True):
                 shutil.copyfile(recovered/rel,output/rel)
                 result['files'][rel]={'before':sha(source/rel),'after':sha(output/rel)}
         if tree(output)[0]!=route_proof['candidate']:raise AssertionError('provider recovery composition mismatch')
+    if route_clearance and provider_recovery:
+        if tree(output)[0]!='d3ab7b2901b8b768e118d6307e48ecda07f21add8b912e4a25cc2cb68043824f':raise AssertionError('unknown provider-recovered baseline')
+        for sid,design in STUDY08.items():
+            v=design();r=clear_supported_paths(v)
+            if not r['applied']:raise AssertionError('missing authored support path '+sid)
+            if not r['added']:continue
+            info=result['structures'][sid];before=info['occupied_nonair'];bounds=full_bounds(v)
+            info.update(metrics(v))
+            if info['occupied_nonair']!=before or bounds!=info['bounds_all_writes']:raise AssertionError('clearance changes original geometry')
+            rel=f'structures/fantasy/{sid}.tesf';p=output/rel
+            info['cuboids']=write_script(v,p);info['script_sha256']=sha(p);info['routes']=route_audit(v);info['terrain_clearance']=r
+            if not all(g['reachable'] for g in info['routes']['goals']):raise AssertionError('route regression')
+            result['files'][rel]['after']=sha(p)
+            with gzip.open(proof/f'{sid}.tsv.gz','wt',encoding='utf-8',newline='\n') as f:
+                for x,y,z,m in sorted(v.entries()):f.write(f'{x}\t{y}\t{z}\tminecraft:{m}\n')
+        if tree(output)[0]!='89532ff46c596ec56da6dcbc4b5ca8e0c597b9026e54b23494c17246249cd2b1':raise AssertionError('clearance draft composition mismatch')
     actual={p.relative_to(source).as_posix():sha(p) for p in source.rglob('*') if p.is_file()}
     new={p.relative_to(output).as_posix():sha(p) for p in output.rglob('*') if p.is_file()}
     delta={k:{'before':actual.get(k),'after':new.get(k)} for k in actual.keys()|new.keys() if actual.get(k)!=new.get(k)}
@@ -102,5 +119,5 @@ def compose(source,output,proof,provider_recovery=True):
     return result
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('output',type=Path);p.add_argument('proof',type=Path);p.add_argument('--legacy-study08',action='store_true');a=p.parse_args();compose(a.source,a.output,a.proof,provider_recovery=not a.legacy_study08)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('output',type=Path);p.add_argument('proof',type=Path);p.add_argument('--legacy-study08',action='store_true');p.add_argument('--without-clearance',action='store_true');a=p.parse_args();compose(a.source,a.output,a.proof,provider_recovery=not a.legacy_study08,route_clearance=not a.without_clearance)
 if __name__=='__main__':main()

@@ -5474,12 +5474,12 @@
         89,
         69
       ],
-      "explicit_cells": 51587,
+      "explicit_cells": 51799,
       "occupied_nonair": 33450,
-      "air_clearance": 18137,
+      "air_clearance": 18349,
       "distinct_materials": 15,
       "counts": {
-        "air": 18137,
+        "air": 18349,
         "bookshelf": 48,
         "cyan_stained_glass": 128,
         "dark_oak_planks": 234,
@@ -5496,7 +5496,7 @@
         "stone_bricks": 4857,
         "stripped_dark_oak_log": 114
       },
-      "voxel_sha256": "3f1391d96ea6817f5d8b7bb36071e345769c75977d7735e5e785fb5e771f2adf",
+      "voxel_sha256": "79c6a9bc2e33f8df8f2057b0057f2aa900a56ca10388b535850630c6f14fdaa6",
       "goals": [
         [
           "dock entry",
@@ -5543,7 +5543,7 @@
         81,
         25
       ],
-      "cuboids": 2174,
+      "cuboids": 2188,
       "routes": {
         "flat_walkable_cells": 6261,
         "reachable_from_entry": 2745,
@@ -5612,7 +5612,14 @@
         "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
       },
       "maximum_origin_y": 80,
-      "script_sha256": "1e6a60d072dfd7c4a7d9094cee946e8fa9f4cfefe336ded06442c422fc31d77b"
+      "script_sha256": "61342284d8f6d841513c4d7839de17b1e984292765e30887a5150708605380a7",
+      "terrain_clearance": {
+        "applied": true,
+        "failed": [],
+        "added": 212,
+        "walkable_routes": 6,
+        "explicit_path_cells": 432
+      }
     },
     "fantasy_frost_throne": {
       "bounds_nonair": [
@@ -5776,12 +5783,12 @@
         43,
         75
       ],
-      "explicit_cells": 52452,
+      "explicit_cells": 52925,
       "occupied_nonair": 42705,
-      "air_clearance": 9747,
+      "air_clearance": 10220,
       "distinct_materials": 21,
       "counts": {
-        "air": 9747,
+        "air": 10220,
         "azalea_leaves": 8,
         "bookshelf": 4,
         "calcite": 1140,
@@ -5804,7 +5811,7 @@
         "stripped_dark_oak_log": 588,
         "water": 194
       },
-      "voxel_sha256": "b54090f37177f66f5c7cfb3fef3ed1b35e43ed55211135d22c7e79f4bb09ea55",
+      "voxel_sha256": "1805a59e52083466d7f342e79daa1602accf01134071036452ce200540fbec57",
       "goals": [
         [
           "desert road",
@@ -5863,7 +5870,7 @@
         38,
         34
       ],
-      "cuboids": 826,
+      "cuboids": 864,
       "routes": {
         "flat_walkable_cells": 8403,
         "reachable_from_entry": 5490,
@@ -5952,7 +5959,14 @@
         "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
       },
       "maximum_origin_y": 281,
-      "script_sha256": "6469fce5624032eb70a869bfe69ecc0df7a60adea86b861fe0ba77e4cc964360"
+      "script_sha256": "07a3efce18caf122ef85b8b5fb9a202bfcc5d7bb70e74c54890637dfbda81232",
+      "terrain_clearance": {
+        "applied": true,
+        "failed": [],
+        "added": 473,
+        "walkable_routes": 8,
+        "explicit_path_cells": 530
+      }
     },
     "fantasy_gatehouse": {
       "bounds_nonair": [
@@ -5968,12 +5982,12 @@
         50,
         89
       ],
-      "explicit_cells": 80359,
+      "explicit_cells": 80617,
       "occupied_nonair": 55143,
-      "air_clearance": 25216,
+      "air_clearance": 25474,
       "distinct_materials": 11,
       "counts": {
-        "air": 25216,
+        "air": 25474,
         "dark_oak_planks": 882,
         "dark_prismarine": 124,
         "deepslate_tiles": 1780,
@@ -5986,7 +6000,7 @@
         "smooth_quartz": 184,
         "stone_bricks": 14754
       },
-      "voxel_sha256": "898d4026f1563785d10d366390e04b7c048ce99a977961f50808473698b6c2dc",
+      "voxel_sha256": "9272b98bf65e91bba4fb6b954a3d15c947be4808ab4f3543838bde1b3e0a1f17",
       "goals": [
         [
           "south road",
@@ -6045,7 +6059,7 @@
         44,
         44
       ],
-      "cuboids": 1079,
+      "cuboids": 1099,
       "routes": {
         "flat_walkable_cells": 12213,
         "reachable_from_entry": 7779,
@@ -6134,7 +6148,14 @@
         "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
       },
       "maximum_origin_y": 275,
-      "script_sha256": "e72051250b6adac8a88be8a80928a3eff4a9293252892f36cf3fbf7911f0cc7f"
+      "script_sha256": "07e798cf27f0040c732907b8166224d6e5756c1df868fe18bfc3f7516b1fb8c9",
+      "terrain_clearance": {
+        "applied": true,
+        "failed": [],
+        "added": 258,
+        "walkable_routes": 8,
+        "explicit_path_cells": 476
+      }
     },
     "fantasy_bell_tower": {
       "bounds_nonair": [
@@ -6150,12 +6171,12 @@
         79,
         47
       ],
-      "explicit_cells": 35910,
+      "explicit_cells": 35966,
       "occupied_nonair": 22752,
-      "air_clearance": 13158,
+      "air_clearance": 13214,
       "distinct_materials": 17,
       "counts": {
-        "air": 13158,
+        "air": 13214,
         "bell": 1,
         "cut_copper": 730,
         "dark_oak_planks": 329,
@@ -6174,7 +6195,7 @@
         "stone_bricks": 14563,
         "stripped_dark_oak_log": 3
       },
-      "voxel_sha256": "ae81237bebcd0e946c1861e2ffc97035e03de13b317fe99fe28bffa2f477cddc",
+      "voxel_sha256": "5641a45af4858525d80e9d7d14cd447a0db288fc79653d82c0e30008b895b476",
       "goals": [
         [
           "processional entry",
@@ -6221,7 +6242,7 @@
         75,
         23
       ],
-      "cuboids": 800,
+      "cuboids": 803,
       "routes": {
         "flat_walkable_cells": 3715,
         "reachable_from_entry": 2569,
@@ -6290,7 +6311,14 @@
         "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
       },
       "maximum_origin_y": 244,
-      "script_sha256": "483ca8ddbd610754ac61812f2bb7c93c1d7c8632f20533b309371a88df37157c"
+      "script_sha256": "ca69926f7f10720d773756daf2e42afa39dcddeadf8bd0c3c246b242c29b11ed",
+      "terrain_clearance": {
+        "applied": true,
+        "failed": [],
+        "added": 56,
+        "walkable_routes": 6,
+        "explicit_path_cells": 232
+      }
     }
   },
   "files": {
@@ -6544,7 +6572,7 @@
     },
     "structures/fantasy/fantasy_coastal_beacon.tesf": {
       "before": "8f5cd236f265a895f0b59a6ddfa15c546edc815a15d9378f700985b79a6f4dac",
-      "after": "1e6a60d072dfd7c4a7d9094cee946e8fa9f4cfefe336ded06442c422fc31d77b"
+      "after": "61342284d8f6d841513c4d7839de17b1e984292765e30887a5150708605380a7"
     },
     "features/fantasy/coastal_beacons.yml": {
       "before": "508745e775feb40f5c7f165560870642e93f8f8b0ecddc288d52417ff117f342",
@@ -6560,7 +6588,7 @@
     },
     "structures/fantasy/fantasy_glasswind_wayhouse.tesf": {
       "before": "244c7795684d2301aa17552030d7e3d9b2e37cecc5c96e15626f8bc5ef3d244b",
-      "after": "6469fce5624032eb70a869bfe69ecc0df7a60adea86b861fe0ba77e4cc964360"
+      "after": "07a3efce18caf122ef85b8b5fb9a202bfcc5d7bb70e74c54890637dfbda81232"
     },
     "features/fantasy/glasswind_wayhouses.yml": {
       "before": "776ac4c2ddd14acc57f16e012366960e950a73b362d54831c04215e2456c6aeb",
@@ -6568,7 +6596,7 @@
     },
     "structures/fantasy/fantasy_gatehouse.tesf": {
       "before": "3e529aaf1273c66656b495c1a54fdfa37657eb340236501e01a8880bffd490d6",
-      "after": "e72051250b6adac8a88be8a80928a3eff4a9293252892f36cf3fbf7911f0cc7f"
+      "after": "07e798cf27f0040c732907b8166224d6e5756c1df868fe18bfc3f7516b1fb8c9"
     },
     "features/fantasy/gatehouses.yml": {
       "before": "690bb0c6629293b9647cdbb67d694e49d02c09dceafe3b5157376dc7fe9f3f7c",
@@ -6576,7 +6604,7 @@
     },
     "structures/fantasy/fantasy_bell_tower.tesf": {
       "before": "9011d3a9b345f986d248be641e446cc491fc66b21e41ca6c878e596242c5ffaa",
-      "after": "483ca8ddbd610754ac61812f2bb7c93c1d7c8632f20533b309371a88df37157c"
+      "after": "ca69926f7f10720d773756daf2e42afa39dcddeadf8bd0c3c246b242c29b11ed"
     },
     "features/fantasy/bell_towers.yml": {
       "before": "f26bac50db467cdaeb69da1fdcb26a691b63d9ba4c567a0551a4c6015bbef0c5",
@@ -6955,7 +6983,7 @@
       "after": "8abcf65d272f5bd65cbcbb600436f7992d42ed0d2bc79e1965d3432b464e8d25"
     }
   },
-  "candidate_tree_sha256": "d3ab7b2901b8b768e118d6307e48ecda07f21add8b912e4a25cc2cb68043824f",
+  "candidate_tree_sha256": "89532ff46c596ec56da6dcbc4b5ca8e0c597b9026e54b23494c17246249cd2b1",
   "candidate_files": 1591,
   "changed_or_new_paths": 161,
   "base_unchanged_files": 1430

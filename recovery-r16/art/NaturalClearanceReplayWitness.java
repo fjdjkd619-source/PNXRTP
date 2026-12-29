@@ -10,7 +10,8 @@ import java.util.*;
  * preserve all original authored cells, and the original route result is a red control. */
 public final class NaturalClearanceReplayWitness {
  public static void main(String[] args)throws Exception{
-  if(args.length!=5)throw new IllegalArgumentException("original proof, draft proof, exact q0 sites TSV, goals TSV, new output TSV");
+  if(args.length!=5&&(args.length!=6||!args[5].equals("--current-gate")))throw new IllegalArgumentException("original proof, draft proof, exact q0 sites TSV, goals TSV, new output TSV [--current-gate]");
+  boolean current=args.length==6;
   Map<String,List<NaturalArchitectureRouteWitness.Goal>> goals=new HashMap<>();
   for(var line:Files.readAllLines(Path.of(args[3]))){var s=line.split("\t");goals.computeIfAbsent(s[0],x->new ArrayList<>()).add(new NaturalArchitectureRouteWitness.Goal(s[1],new NaturalArchitectureRouteWitness.Pos(Integer.parseInt(s[2]),Integer.parseInt(s[3]),Integer.parseInt(s[4]))));}
   Registries.BLOCK.init();Registries.BIOME.init();var platform=PNXPlatform.getInstance();var packs=platform.getConfigRegistry().entries();if(packs.size()!=1)throw new AssertionError("not unique pack");
@@ -36,13 +37,15 @@ public final class NaturalClearanceReplayWitness {
     });
     var first=NaturalArchitectureRouteWitness.route(base,world,x,y,z);var second=NaturalArchitectureRouteWitness.route(draft,world,x,y,z);
     int oldGoals=(int)base.goals().stream().filter(g->first.contains(g.pos())).count(),newGoals=(int)draft.goals().stream().filter(g->second.contains(g.pos())).count();
-    if(oldGoals!=Integer.parseInt(s[12])||first.size()!=Integer.parseInt(s[14]))throw new AssertionError("original q0 control did not reproduce "+root+" "+seed);
+    if(!current&&(oldGoals!=Integer.parseInt(s[12])||first.size()!=Integer.parseInt(s[14])))throw new AssertionError("original q0 control did not reproduce "+root+" "+seed);
+    if(current&&(oldGoals!=base.goals().size()||newGoals!=draft.goals().size()||added!=0))throw new AssertionError("current q0 route gate failed "+root+" "+seed);
     if(newGoals<oldGoals)throw new AssertionError("clearance creates route regression");
     var failed=draft.goals().stream().filter(g->!second.contains(g.pos())).map(NaturalArchitectureRouteWitness.Goal::label).toList();
     out.write(String.join("\t",root,s[1],s[2],s[3],s[4],s[5],""+added,""+oldGoals,""+newGoals,""+base.goals().size(),""+first.size(),""+second.size(),String.join(";",failed),""+cache.size())+"\n");out.flush();
     beforeTotal+=oldGoals;afterTotal+=newGoals;goalTotal+=base.goals().size();siteCount++;
    }
   }
+  if(current&&(siteCount!=9||goalTotal!=60||afterTotal!=60))throw new AssertionError("incomplete current natural route scope");
   System.out.printf("NATURAL_CLEARANCE_REPLAY sites=%d old=%d/%d new=%d/%d; no foundation change or world writes%n",siteCount,beforeTotal,goalTotal,afterTotal,goalTotal);
  }
 }
