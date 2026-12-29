@@ -513,7 +513,7 @@
     {
       "profileId": "sable_tide_sanctuary",
       "sourcePath": "recovery-r16/art/flagship_sable_tide_sanctuary.py",
-      "gitBlobSha1": "828c8e4bab815baf26098da3fb666f1b516c2093",
+      "gitBlobSha1": "9a5270b55f142b178a8c3aa31406546dce043b8b",
       "featureRootId": "fantasy_sable_tide_sanctuary",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/sable_tide_sanctuary.v1.authoring.json",
@@ -523,10 +523,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=148; exposed lateral or bottom faces=0",
-          "terrain_clearance_applied=true; failed=[]; added=70",
-          "route_goals=7/7 walkable and reachable",
-          "dimensions=67x51x68; explicit_cells=72567; occupied_nonair=36237",
-          "contained ritual tank, distinct dry lateral chambers and hidden shrine; underwater placement and sealing unverified"
+          "terrain_clearance_applied=true; failed=[]; added=34",
+          "route_goals=9/9 walkable and reachable (7+2)",
+          "dimensions=86x61x68; explicit_cells=91290; occupied_nonair=47847",
+          "deep redesign: asymmetric domed pearl apse and octagonal guardian lantern chamber; deep carved scallop portal, rooted flying ribs, coral shelves, distinct shrine furnishings, retained dry interior routes",
+          "exact isometric and low-cutaway geometry rendered and visually inspected; underwater placement/seal/native/client/final artistic acceptance remains open"
         ],
         "claims": [
           "synthetic author geometry only",
