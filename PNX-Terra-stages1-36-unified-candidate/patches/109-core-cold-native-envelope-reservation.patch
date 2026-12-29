@@ -1,0 +1,188 @@
+diff --git a/src/main/java/org/powernukkitx/level/Level.java b/src/main/java/org/powernukkitx/level/Level.java
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -3472,7 +3472,7 @@
+     @ApiStatus.Internal
+     public synchronized WarmGenerationEffects reserveWarmGenerationEffects(Object token,GenerationPublicationHold hold,
+             Collection<? extends Chunk> participants){
+-        if(hold.isNativeEnvelope()||warmGenerationEffects!=null||coldGenerationReservation!=null||isClosing()||!getServer().isPrimaryThread()||getServer().isLevelThreadMode())
++        if(hold.isNativeEnvelope()||warmGenerationEffects!=null||coldGenerationReservation!=null||coldNativeEnvelopeReservation!=null||isClosing()||!getServer().isPrimaryThread()||getServer().isLevelThreadMode())
+             throw new IllegalStateException("Warm effects require exclusive primary Level");
+         var group=List.copyOf(participants);var map=new HashMap<Long,IChunk>();
+         if(group.size()!=hold.owners().size())throw new IllegalArgumentException("Incomplete warm effects owners");
+@@ -3596,6 +3596,73 @@
+     // APIs initialize, generate, send, or publish them.
+     private volatile ColdGenerationReservation coldGenerationReservation;
+     private final ThreadLocal<ColdGenerationReservation> coldGenerationAccess=new ThreadLocal<>();
++    private volatile ColdNativeEnvelopeReservation coldNativeEnvelopeReservation;
++
++    /** Full exact V2 physical envelope retention, no activation or effect
++     * ownership. A single exclusive Level reservation arbitrates even
++     * identical/reversed/overlapping requests; all are rejected until close. */
++    @ApiStatus.Internal
++    public synchronized ColdNativeEnvelopeReservation reserveColdNativeEnvelope(GenerationPublicationHold hold,Collection<? extends Chunk> participants){
++        if(!hold.isNativeEnvelope()||!getServer().isPrimaryThread()||getServer().isLevelThreadMode()||isClosing()
++                ||!getServer().getOnlinePlayers().isEmpty()||!getPlayers().isEmpty()
++                ||coldGenerationReservation!=null||warmGenerationEffects!=null||coldNativeEnvelopeReservation!=null)
++            throw new IllegalStateException("Cold native envelope requires exclusive primary Level");
++        var group=List.copyOf(participants);var map=new HashMap<Long,Chunk>();
++        if(!hold.owners().equals(group.stream().map(c->new GenerationPublicationHold.Owner(c.getX(),c.getZ())).sorted().toList()))
++            throw new IllegalArgumentException("Incomplete native cold envelope");
++        for(var c:group)if(c.getProvider()!=getProvider()||getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c
++                ||map.putIfAbsent(c.getIndex(),c)!=null||!c.isColdHeldRuntimeContentFrozen()||!c.requireGenerationPublicationHold().equals(hold))
++            throw new IllegalStateException("Invalid cold envelope member");
++        var scope=new ColdNativeEnvelopeReservation(this,hold,Map.copyOf(map),Thread.currentThread());
++        List<Chunk> pinned=new ArrayList<>(group.size());
++        try{
++            for(var c:group){c.pinColdNativeEnvelopeCheckpoint(scope,hold);pinned.add(c);}
++            coldNativeEnvelopeReservation=scope;scope.requireExact();return scope;
++        }catch(RuntimeException|Error failure){
++            coldNativeEnvelopeReservation=null;
++            for(var c:pinned)try{c.unpinColdNativeEnvelopeCheckpoint(scope);}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
++            throw failure;
++        }
++    }
++
++    /** Short read-only observation scope. Closing drops only the volatile
++     * exact physical pins; every serialized hold remains closed. No ordinary
++     * initialization, native mutation, ACK, effect activation or release. */
++    public static final class ColdNativeEnvelopeReservation implements AutoCloseable {
++        private final Level level;
++        private final GenerationPublicationHold hold;
++        private final Map<Long,Chunk> members;
++        private final Thread ownerThread;
++        private boolean closed;
++        private ColdNativeEnvelopeReservation(Level level,GenerationPublicationHold hold,Map<Long,Chunk> members,Thread ownerThread){
++            this.level=level;this.hold=hold;this.members=members;this.ownerThread=ownerThread;
++        }
++        private void requireThread(){
++            if(Thread.currentThread()!=ownerThread||!level.getServer().isPrimaryThread())throw new IllegalStateException("Foreign cold native envelope thread");
++        }
++        public void requireExact(){
++            requireThread();
++            if(closed||level.coldNativeEnvelopeReservation!=this||level.isClosing()||!level.getServer().getOnlinePlayers().isEmpty()||!level.getPlayers().isEmpty())
++                throw new IllegalStateException("Inactive cold native envelope reservation");
++            for(var e:members.entrySet()){
++                var c=e.getValue();
++                if(c.getIndex()!=e.getKey()||level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c||!c.matchesColdNativeEnvelopeCheckpoint(this,hold))
++                    throw new IllegalStateException("Cold native envelope member changed");
++            }
++            if(level.hasQueuedNormalUpdatesForNativeEnvelope(hold,members.values()))throw new IllegalStateException("Cold native envelope normal queue changed");
++        }
++        @Override public void close(){
++            requireThread();synchronized(level){
++                if(closed)return;
++                if(level.coldNativeEnvelopeReservation!=this)throw new IllegalStateException("Foreign cold native envelope reservation");
++                // Pin identity is independently checked by each member; do not
++                // require the observations to remain valid to release a failed probe.
++                for(var c:members.values())if(!c.ownsColdNativeEnvelopePin(this))throw new IllegalStateException("Cold native envelope pin identity changed");
++                for(var c:members.values())c.unpinColdNativeEnvelopeCheckpoint(this);
++                closed=true;level.coldNativeEnvelopeReservation=null;
++            }
++        }
++    }
+
+     /** True only for exact retained private runtime members on the owning
+      * primary thread, during an explicit synchronous native scope. */
+@@ -3639,7 +3706,7 @@
+     private ColdGenerationReservation reserveColdGenerationOwners(GenerationPublicationHold hold,
+             Collection<? extends Chunk> participants,boolean preserveFrozenTicks){
+         if(hold.isNativeEnvelope()||!getServer().isPrimaryThread() || getServer().isLevelThreadMode() || isClosing()
+-                || coldGenerationReservation!=null || warmGenerationEffects!=null)
++                || coldGenerationReservation!=null || warmGenerationEffects!=null||coldNativeEnvelopeReservation!=null)
+             throw new IllegalStateException("Cold recovery reservation requires exclusive primary Level context");
+         var group=List.copyOf(participants);
+         if(group.size()!=hold.owners().size())throw new IllegalArgumentException("Incomplete cold recovery owners");
+diff --git a/src/main/java/org/powernukkitx/level/format/Chunk.java b/src/main/java/org/powernukkitx/level/format/Chunk.java
+--- a/src/main/java/org/powernukkitx/level/format/Chunk.java
++++ b/src/main/java/org/powernukkitx/level/format/Chunk.java
+@@ -158,6 +158,7 @@
+     private volatile boolean deferredBiomeSnowRefresh;
+     // Runtime-only pin for a verified cold recovery reservation. Never a publication or effect permission.
+     private volatile Object coldRecoveryPin;
++    private boolean coldNativeEnvelopePin;
+     private volatile Object warmGenerationCheckpointPin;
+     private ColdFrozenQueues warmCheckpointQueues;
+     private record ColdFrozenQueues(BlockUpdateScheduler.FrozenQueueStamp scheduled,
+@@ -539,7 +540,7 @@
+     /** Native storage group transaction success. Transient publication remains closed. */
+     @ApiStatus.Internal
+     public synchronized void completeGenerationPublicationHoldRelease(GenerationPublicationHold hold) {
+-        if (!persistentGenerationHold || !generationPublicationPending || discarded
++        if (hold.isNativeEnvelope() || !persistentGenerationHold || !generationPublicationPending || discarded
+                 || !hold.contains(getX(),getZ()) || extraData.contains(GenerationPublicationHold.EXTRA_DATA_KEY))
+             throw new IllegalStateException("Invalid completed generation hold release");
+         persistentGenerationHold=false;
+@@ -888,6 +889,7 @@
+
+     @Override
+     public BlockState getAndSetBlockState(int x, int y, int z, BlockState blockstate, int layer) {
++        requireNoHeldNativeEnvelopeBlockWrite();
+         long blockStamp = blockLock.writeLock();
+         long heightAndBiomeStamp = 0L;
+
+@@ -939,6 +941,7 @@
+
+     @Override
+     public void setBlockState(int x, int y, int z, BlockState blockstate, int layer) {
++        requireNoHeldNativeEnvelopeBlockWrite();
+         writeState(x, y, z, blockstate, layer, null, 0, 0);
+     }
+
+@@ -1900,6 +1903,38 @@
+     @ApiStatus.Internal
+     public boolean hasGenerationCheckpointPin(){return hasColdGenerationRecoveryPin()||hasWarmGenerationCheckpointPin();}
+
++    /** V2 retained checkpoints currently have no effect dispatch authority.
++     * Refuse both lower-level ordinary block mutation entry points even when
++     * an internal caller bypasses the Level availability gate. */
++    private void requireNoHeldNativeEnvelopeBlockWrite(){
++        if(persistentGenerationHold&&requireGenerationPublicationHold().isNativeEnvelope())
++            throw new IllegalStateException("Held native envelope block writes are closed");
++    }
++
++    /** Retention-only token: deliberately cannot match or activate a legacy
++     * cold effect reservation, including for the effect-owner subset. */
++    @ApiStatus.Internal
++    public synchronized void pinColdNativeEnvelopeCheckpoint(Object token,GenerationPublicationHold hold){
++        if(!hold.isNativeEnvelope()||token==null||hasGenerationCheckpointPin()||!isColdHeldRuntimeContentFrozen()
++                ||!requireGenerationPublicationHold().equals(hold)||!getLevel().getServer().isPrimaryThread()||getLevel().getServer().isLevelThreadMode())
++            throw new IllegalStateException("Cold native envelope pin refused");
++        coldFrozenQueues=captureColdFrozenQueues();coldNativeEnvelopePin=true;coldRecoveryPin=token;
++    }
++    @ApiStatus.Internal
++    public synchronized boolean matchesColdNativeEnvelopeCheckpoint(Object token,GenerationPublicationHold hold){
++        return token!=null&&coldRecoveryPin==token&&coldNativeEnvelopePin&&hold.isNativeEnvelope()
++                &&isColdHeldRuntimeContentFrozen()&&requireGenerationPublicationHold().equals(hold);
++    }
++    @ApiStatus.Internal
++    public synchronized boolean ownsColdNativeEnvelopePin(Object token){
++        return token!=null&&coldRecoveryPin==token&&coldNativeEnvelopePin&&!privateColdRecoveryRuntime;
++    }
++    @ApiStatus.Internal
++    public synchronized void unpinColdNativeEnvelopeCheckpoint(Object token){
++        if(!ownsColdNativeEnvelopePin(token))throw new IllegalStateException("Foreign cold native envelope pin");
++        coldRecoveryPin=null;coldFrozenQueues=null;coldNativeEnvelopePin=false;
++    }
++
+     /** Pin an exact cold physical chunk without entering its ordinary lifecycle.
+      * Only the Level owning the reservation may release this token. */
+     @ApiStatus.Internal
+@@ -1919,7 +1954,7 @@
+
+     @ApiStatus.Internal
+     public synchronized boolean matchesColdGenerationRecovery(Object token,GenerationPublicationHold hold){
+-        return token!=null && coldRecoveryPin==token && (coldFrozenQueues==null?isColdHeldRuntimeContentEmpty():
++        return !hold.isNativeEnvelope()&&!coldNativeEnvelopePin&&token!=null && coldRecoveryPin==token && (coldFrozenQueues==null?isColdHeldRuntimeContentEmpty():
+                 isColdHeldRuntimeBase()&&matchesColdFrozenQueues())
+                 && requireGenerationPublicationHold().equals(hold);
+     }
+@@ -1990,7 +2025,7 @@
+
+     @ApiStatus.Internal
+     public synchronized void unpinColdGenerationRecovery(Object token){
+-        if(token==null || coldRecoveryPin!=token || privateColdRecoveryRuntime)throw new IllegalStateException("Foreign or active cold recovery pin");
++        if(token==null || coldRecoveryPin!=token || coldNativeEnvelopePin || privateColdRecoveryRuntime)throw new IllegalStateException("Foreign or active cold recovery pin");
+         coldRecoveryPin=null;
+         coldFrozenQueues=null;
+     }

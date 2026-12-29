@@ -118,6 +118,45 @@ public final class NativeFrontierCheckpoint {
         }
     }
 
+    /** Cold exact physical retention only. Acquire before the first raw
+     * proof; a failed proof rolls back all transient pins, not the disk hold. */
+    public static final class ColdLease implements AutoCloseable {
+        private final Level level;
+        private final PlacementJournal journal;
+        private final String world;
+        private final List<ChunkPos> requested;
+        private final Map<ChunkPos,Chunk> physical;
+        private final Map<ChunkPos,Member> members;
+        private final Level.ColdNativeEnvelopeReservation nativeScope;
+        private final Observation proof;
+        private ColdLease(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Level.ColdNativeEnvelopeReservation nativeScope,Observation proof){
+            this.level=level;this.journal=journal;this.world=world;this.requested=List.copyOf(requested);this.physical=Map.copyOf(physical);this.members=Map.copyOf(members);
+            this.nativeScope=nativeScope;this.proof=proof;
+        }
+        public Observation proof(){nativeScope.requireExact();return proof;}
+        public void verifyAgain()throws IOException{
+            nativeScope.requireExact();
+            must(proof.equals(observe(level,journal,world,requested,proof.receipt(),physical,members,Map.of())),"cold envelope proof changed within exact lease");
+            nativeScope.requireExact();
+        }
+        @Override public void close(){nativeScope.close();}
+    }
+    public static ColdLease reserveFixture(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+            InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members)throws IOException{
+        marked(level);physical=Map.copyOf(physical);members=Map.copyOf(members);
+        var hold=hold(receipt);must(envelope(hold).equals(physical.keySet())&&physical.keySet().equals(members.keySet()),"missing/extra physical cold lease envelope");
+        var scope=level.reserveColdNativeEnvelope(hold,physical.values());
+        try{
+            scope.requireExact();
+            var proof=observe(level,journal,world,requested,receipt,physical,members,Map.of());
+            scope.requireExact();
+            return new ColdLease(level,journal,world,requested,physical,members,scope,proof);
+        }catch(IOException|RuntimeException|Error failure){
+            try{scope.close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+            throw failure;
+        }
+    }
+
     /** Independent exact full raw/live readback of held envelope, not a lease. */
     public static Observation observe(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
             InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<Chunk,Object> warmPins)throws IOException{

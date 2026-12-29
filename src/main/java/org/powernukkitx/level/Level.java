@@ -3468,7 +3468,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     @ApiStatus.Internal
     public synchronized WarmGenerationEffects reserveWarmGenerationEffects(Object token,GenerationPublicationHold hold,
             Collection<? extends Chunk> participants){
-        if(hold.isNativeEnvelope()||warmGenerationEffects!=null||coldGenerationReservation!=null||isClosing()||!getServer().isPrimaryThread()||getServer().isLevelThreadMode())
+        if(hold.isNativeEnvelope()||warmGenerationEffects!=null||coldGenerationReservation!=null||coldNativeEnvelopeReservation!=null||isClosing()||!getServer().isPrimaryThread()||getServer().isLevelThreadMode())
             throw new IllegalStateException("Warm effects require exclusive primary Level");
         var group=List.copyOf(participants);var map=new HashMap<Long,IChunk>();
         if(group.size()!=hold.owners().size())throw new IllegalArgumentException("Incomplete warm effects owners");
@@ -3592,6 +3592,74 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     // APIs initialize, generate, send, or publish them.
     private volatile ColdGenerationReservation coldGenerationReservation;
     private final ThreadLocal<ColdGenerationReservation> coldGenerationAccess=new ThreadLocal<>();
+    private volatile ColdNativeEnvelopeReservation coldNativeEnvelopeReservation;
+
+    /** Full exact V2 physical envelope retention, no activation or effect
+     * ownership. A single exclusive Level reservation arbitrates even
+     * identical/reversed/overlapping requests; all are rejected until close. */
+    @ApiStatus.Internal
+    public synchronized ColdNativeEnvelopeReservation reserveColdNativeEnvelope(GenerationPublicationHold hold,Collection<? extends Chunk> participants){
+        if(!hold.isNativeEnvelope()||!getServer().isPrimaryThread()||getServer().isLevelThreadMode()||isClosing()
+                ||!getServer().getOnlinePlayers().isEmpty()||!getPlayers().isEmpty()
+                ||coldGenerationReservation!=null||warmGenerationEffects!=null||coldNativeEnvelopeReservation!=null)
+            throw new IllegalStateException("Cold native envelope requires exclusive primary Level");
+        var group=List.copyOf(participants);var map=new HashMap<Long,Chunk>();
+        if(!hold.owners().equals(group.stream().map(c->new GenerationPublicationHold.Owner(c.getX(),c.getZ())).sorted().toList()))
+            throw new IllegalArgumentException("Incomplete native cold envelope");
+        for(var c:group)if(c.getProvider()!=getProvider()||getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c
+                ||map.putIfAbsent(c.getIndex(),c)!=null||!c.isColdHeldRuntimeContentFrozen()||!c.requireGenerationPublicationHold().equals(hold))
+            throw new IllegalStateException("Invalid cold envelope member");
+        var scope=new ColdNativeEnvelopeReservation(this,hold,Map.copyOf(map),Thread.currentThread());
+        List<Chunk> pinned=new ArrayList<>(group.size());
+        try{
+            for(var c:group){c.pinColdNativeEnvelopeCheckpoint(scope,hold);pinned.add(c);}
+            coldNativeEnvelopeReservation=scope;scope.requireExact();return scope;
+        }catch(RuntimeException|Error failure){
+            coldNativeEnvelopeReservation=null;
+            for(var c:pinned)try{c.unpinColdNativeEnvelopeCheckpoint(scope);}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+            throw failure;
+        }
+    }
+
+    /** Short read-only observation scope. Closing drops only the volatile
+     * exact physical pins; every serialized hold remains closed. No ordinary
+     * initialization, native mutation, ACK, effect activation or release. */
+    public static final class ColdNativeEnvelopeReservation implements AutoCloseable {
+        private final Level level;
+        private final GenerationPublicationHold hold;
+        private final Map<Long,Chunk> members;
+        private final Thread ownerThread;
+        private boolean closed;
+        private ColdNativeEnvelopeReservation(Level level,GenerationPublicationHold hold,Map<Long,Chunk> members,Thread ownerThread){
+            this.level=level;this.hold=hold;this.members=members;this.ownerThread=ownerThread;
+        }
+        private void requireThread(){
+            if(Thread.currentThread()!=ownerThread||!level.getServer().isPrimaryThread())throw new IllegalStateException("Foreign cold native envelope thread");
+        }
+        public void requireExact(){
+            requireThread();
+            if(closed||level.coldNativeEnvelopeReservation!=this||level.isClosing()||!level.getServer().getOnlinePlayers().isEmpty()||!level.getPlayers().isEmpty())
+                throw new IllegalStateException("Inactive cold native envelope reservation");
+            for(var e:members.entrySet()){
+                var c=e.getValue();
+                if(c.getIndex()!=e.getKey()||level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c||!c.matchesColdNativeEnvelopeCheckpoint(this,hold))
+                    throw new IllegalStateException("Cold native envelope member changed");
+            }
+            if(level.hasQueuedNormalUpdatesForNativeEnvelope(hold,members.values()))throw new IllegalStateException("Cold native envelope normal queue changed");
+        }
+        @Override public void close(){
+            requireThread();synchronized(level){
+                if(closed)return;
+                if(level.coldNativeEnvelopeReservation!=this)throw new IllegalStateException("Foreign cold native envelope reservation");
+                // Pin identity is independently checked by each member; do not
+                // require the observations to remain valid to release a failed probe.
+                for(var c:members.values())if(!c.ownsColdNativeEnvelopePin(this))throw new IllegalStateException("Cold native envelope pin identity changed");
+                for(var c:members.values())c.unpinColdNativeEnvelopeCheckpoint(this);
+                closed=true;level.coldNativeEnvelopeReservation=null;
+            }
+        }
+    }
+
 
     /** True only for exact retained private runtime members on the owning
      * primary thread, during an explicit synchronous native scope. */
@@ -3635,7 +3703,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     private ColdGenerationReservation reserveColdGenerationOwners(GenerationPublicationHold hold,
             Collection<? extends Chunk> participants,boolean preserveFrozenTicks){
         if(hold.isNativeEnvelope()||!getServer().isPrimaryThread() || getServer().isLevelThreadMode() || isClosing()
-                || coldGenerationReservation!=null || warmGenerationEffects!=null)
+                || coldGenerationReservation!=null || warmGenerationEffects!=null||coldNativeEnvelopeReservation!=null)
             throw new IllegalStateException("Cold recovery reservation requires exclusive primary Level context");
         var group=List.copyOf(participants);
         if(group.size()!=hold.owners().size())throw new IllegalArgumentException("Incomplete cold recovery owners");

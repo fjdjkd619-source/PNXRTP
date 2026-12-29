@@ -2,6 +2,7 @@ package org.powernukkitx.terra.crosschunk.journal.pnx;
 
 import org.powernukkitx.blockentity.BlockEntity;
 import org.powernukkitx.item.ItemUnknown;
+import org.powernukkitx.item.Item;
 import org.powernukkitx.nbt.tag.CompoundTag;
 import org.powernukkitx.nbt.tag.ListTag;
 import org.powernukkitx.nbt.tag.Tag;
@@ -12,6 +13,7 @@ import org.powernukkitx.utils.ItemHelper;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Set;
+import java.util.TreeMap;
 
 /** Resolves opt-in authored chest tables to concrete Bedrock Items before WAL intent creation.
  * The authored marker never reaches native block entity storage or a replay.
@@ -57,6 +59,7 @@ public final class PnxStructureLoot {
                     || entry.maxCount() > item.getMaxStackSize() || item.getCount() != entry.maxCount()) {
                 throw new IllegalArgumentException("Invalid item or stack size in authored loot entry " + entry.id());
             }
+            validateEnchantments(template, item);
             if (payloads.putIfAbsent(entry.id(), ItemHelper.write(item, entry.slot(), template)) != null) throw malformed();
             entries.add(entry);
         }
@@ -66,6 +69,30 @@ public final class PnxStructureLoot {
             items.add(payloads.get(roll.id()).copy().putByte("Count", roll.count()));
         }
         return source.copy().remove(MARKER).putList("Items", items);
+    }
+
+    /** Native parsing can silently drop or clamp invalid enchantments. The
+     * authored table must never advertise a rare item that cannot be created
+     * as specified, even when that entry rolls zero percent. */
+    private static void validateEnchantments(CompoundTag template,Item item){
+        if(!template.containsCompound("tag"))return;
+        var tag=template.getCompound("tag");
+        if(!tag.contains("ench"))return;
+        if(!tag.containsList("ench",Tag.TAG_Compound))throw malformed();
+        var entries=tag.getList("ench",CompoundTag.class).getAll();
+        if(entries.size()>64)throw malformed();
+        var wanted=new TreeMap<Integer,Integer>();
+        for(var e:entries){
+            if(!e.containsShort("id")||!e.containsShort("lvl")||e.getShort("lvl")<1
+                    ||wanted.put((int)e.getShort("id"),(int)e.getShort("lvl"))!=null)throw malformed();
+        }
+        var actual=new TreeMap<Integer,Integer>();
+        for(var enchantment:item.getEnchantments()){
+            if((!item.getId().equals("minecraft:enchanted_book")&&!enchantment.canEnchant(item))
+                    ||enchantment.getLevel()<enchantment.getMinLevel()||enchantment.getLevel()>enchantment.getMaxLevel()
+                    ||actual.put(enchantment.getId(),enchantment.getLevel())!=null)throw malformed();
+        }
+        if(!wanted.equals(actual))throw malformed();
     }
 
     private static IllegalArgumentException malformed() {

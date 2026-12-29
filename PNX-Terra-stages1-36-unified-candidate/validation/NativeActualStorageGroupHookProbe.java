@@ -198,17 +198,37 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                     physical.put(p,c);
                 }
                 if(ENVELOPE_MUTATION){
-                    try{NativeFrontierCheckpoint.observe(level,j,world,REQUESTED,receipt,physical,members,Map.of());throw new AssertionError("changed physical frontier accepted");}
+                    try(var unexpected=NativeFrontierCheckpoint.reserveFixture(level,j,world,REQUESTED,receipt,physical,members)){throw new AssertionError("changed physical frontier accepted "+unexpected.proof());}
                     catch(IOException refused){yes(refused.getMessage().contains("raw/live envelope physical terrain differs"),"wrong changed frontier rejection "+refused);}
-                    yes(j.stats().appliedChunkCount()==0&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.isAvailable()&&!c.isInitiated()),"changed exterior escaped quarantine");
-                    getLogger().info("ACTUAL_NATIVE_ENVELOPE_FRONTIER_CHANGED_REFUSED owners=4 boundary=8 ACK=0 all held");return;
+                    yes(j.stats().appliedChunkCount()==0&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"changed exterior escaped quarantine or leaked cold pin");
+                    getLogger().info("ACTUAL_NATIVE_ENVELOPE_FRONTIER_CHANGED_REFUSED owners=4 boundary=8 ACK=0 all held pins=0");return;
                 }
-                var observed=NativeFrontierCheckpoint.observe(level,j,world,REQUESTED,receipt,physical,members,Map.of());
-                yes(observed.cells()==2359296&&observed.hold().isNativeEnvelope()&&observed.hold().effectOwners().size()==4&&observed.hold().owners().size()==12,"exact native envelope scope");
-                try{level.reserveColdGenerationOwnersWithFrozenTicks(observed.hold(),physical.values());throw new AssertionError("legacy reservation admitted exterior as effect owner");}
-                catch(IllegalStateException refused){yes(refused.getMessage().contains("exclusive primary Level"),"wrong legacy rejection "+refused);}
-                yes(j.stats().appliedChunkCount()==0,"no envelope observation ACK");
-                getLogger().info("ACTUAL_NATIVE_ENVELOPE_PENDING_COLD_PASS owners=4 boundary=8 rawCells="+observed.cells()+" ACK=0 legacy refusal");
+                var hold=physical.firstEntry().getValue().requireGenerationPublicationHold();
+                try{level.reserveColdNativeEnvelope(hold,physical.values().stream().limit(11).toList());throw new AssertionError("missing exterior accepted");}
+                catch(IllegalArgumentException refused){yes(refused.getMessage().contains("Incomplete native cold envelope"),"wrong incomplete scope rejection");}
+                yes(physical.values().stream().noneMatch(Chunk::hasGenerationCheckpointPin),"incomplete scope pinned prefix");
+                long cells;
+                try(var lease=NativeFrontierCheckpoint.reserveFixture(level,j,world,REQUESTED,receipt,physical,members)){
+                    var observed=lease.proof();cells=observed.cells();
+                    yes(cells==2359296&&observed.hold().isNativeEnvelope()&&observed.hold().effectOwners().size()==4&&observed.hold().owners().size()==12,"exact native envelope scope");
+                    yes(physical.values().stream().allMatch(Chunk::hasGenerationCheckpointPin),"physical pins missing");
+                    try{level.reserveColdNativeEnvelope(hold,new ArrayList<>(physical.descendingMap().values()));throw new AssertionError("reverse/overlap acquired");}
+                    catch(IllegalStateException refused){yes(refused.getMessage().contains("exclusive primary Level"),"wrong overlap rejection");}
+                    try{level.reserveColdGenerationOwnersWithFrozenTicks(observed.hold(),physical.values());throw new AssertionError("legacy reservation admitted exterior as effect owner");}
+                    catch(IllegalStateException refused){yes(refused.getMessage().contains("exclusive primary Level"),"wrong legacy rejection "+refused);}
+                    var c=physical.get(new TreeSet<>(BOUNDARY).getFirst());
+                    yes(!c.unload(false,false),"pinned frontier unloaded");
+                    try{c.setBlockState(0,80,0,org.powernukkitx.block.BlockAir.STATE,0);throw new AssertionError("raw block setter wrote held exterior");}
+                    catch(IllegalStateException refused){yes(refused.getMessage().contains("Held native envelope block writes"),"wrong held setter rejection");}
+                    try{c.getAndSetBlockState(0,80,0,org.powernukkitx.block.BlockAir.STATE,0);throw new AssertionError("getAndSet wrote held exterior");}
+                    catch(IllegalStateException refused){yes(refused.getMessage().contains("Held native envelope block writes"),"wrong held getAndSet rejection");}
+                    var foreign=CompletableFuture.supplyAsync(()->{try{lease.proof();return false;}catch(IllegalStateException refused){return refused.getMessage().contains("Foreign cold native envelope thread");}}).join();
+                    yes(foreign,"foreign thread gained lease");
+                    lease.verifyAgain();
+                }
+                yes(j.stats().appliedChunkCount()==0&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"lease escaped quarantine or leaked pins");
+                try(var repeat=NativeFrontierCheckpoint.reserveFixture(level,j,world,REQUESTED,receipt,physical,members)){yes(repeat.proof().cells()==cells,"reacquire exact envelope after close");}
+                getLogger().info("ACTUAL_NATIVE_ENVELOPE_PENDING_COLD_PASS owners=4 boundary=8 rawCells="+cells+" ACK=0 legacy refusal lease12/12 overlap/missing/write/foreign refused pins=0");
             }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
         }));
     }

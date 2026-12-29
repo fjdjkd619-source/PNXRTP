@@ -75,6 +75,8 @@ public final class PnxStructureLootTest {
         refuses(()->PnxStructureLoot.resolve(key(0,1),0,0,0,"Chest",SpongeSnbtParser.parseCompound(SNBT.replace("Min:1,Max:1,Item:{Name:\"minecraft:diamond_sword\"","Min:1,Max:2,Item:{Name:\"minecraft:diamond_sword\""))));
         refuses(()->PnxStructureLoot.resolve(key(0,1),0,0,0,"Chest",SpongeSnbtParser.parseCompound(SNBT.replace("Slot:12","Slot:4"))));
         refuses(()->PnxStructureLoot.resolve(key(0,1),0,0,0,"Chest",SpongeSnbtParser.parseCompound(SNBT.replace("Chance:2000","Chance:2000.9d"))));
+        refuses(()->PnxStructureLoot.resolve(key(0,1),0,0,0,"Chest",SpongeSnbtParser.parseCompound(SNBT.replace("{id:9s,lvl:3s}","{id:19s,lvl:3s}"))));
+        refuses(()->PnxStructureLoot.resolve(key(0,1),0,0,0,"Chest",SpongeSnbtParser.parseCompound(SNBT.replace("{id:9s,lvl:3s}","{id:9s,lvl:99s}"))));
         try{PnxBlockEntityNbtCodec.toIntent(0,0,0,"Chest",source);throw new AssertionError("marker accepted in WAL");}catch(java.io.IOException expected){checks++;}
         var empty=SpongeSnbtParser.parseCompound("{PNXTerraLoot:{Table:\"empty:v1\",Entries:[{Id:\"never\",Slot:0,Chance:0,Min:1,Max:1,Item:{Name:\"minecraft:bread\"}}]}}");
         var emptySelected=PnxStructureLoot.resolve(key(0,1),0,0,0,"Chest",empty);

@@ -345,6 +345,8 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/103-core-warm-native-readiness.patch"
   git -C "$PNX" apply --check "$ROOT/patches/108-core-native-frontier-envelope.patch"
   git -C "$PNX" apply "$ROOT/patches/108-core-native-frontier-envelope.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/109-core-cold-native-envelope-reservation.patch"
+  git -C "$PNX" apply "$ROOT/patches/109-core-cold-native-envelope-reservation.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"

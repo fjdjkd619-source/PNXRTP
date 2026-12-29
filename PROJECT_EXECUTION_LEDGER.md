@@ -1017,3 +1017,6 @@ Cold complete-source evidence and independent seeded loot selection diagnostic; 
 
 ### Stage108 — atomic physical frontier checkpoint
 Historical V4 independently proved exterior 0/8 on disk; new V2 hold atomic physical owner4/frontier8 at actual native post-storage-COMPLETE with 2,359,296 raw/live cell proof before/after restart, unchanged WAL. Physical mutation on copied frontier refused, no ACK. Existing pure and shipped Core controls passed. No lease/effects/release/client or live deployment. Art worker separate, native loot infrastructure already Stage107.
+
+### Stage109 — actual cold native envelope pin / native author validation
+12/12 retained read-only, missing/reversed/foreign/direct writes/unload refused, repeat independent raw/live and controlled mutation rejected, zero leaked pins; durable hold intact. This is not effect dispatch/activation. Author tables exact Luna branch 9a65f74d 89 tables275 native items, 0 errors; hardening native enchant applicability, 15 neutral/native controls. Active pack unchanged; full art remains unaccepted.
