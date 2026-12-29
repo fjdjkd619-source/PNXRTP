@@ -147,6 +147,21 @@ final class ScheduledBlockUpdateQueue {
         return count;
     }
 
+    synchronized int forEachPendingDetailed(ScheduledBlockUpdateVisitor.Detailed visitor) {
+        int count = 0;
+        for (ScheduledBlockUpdate update : pending) {
+            visitor.accept(update.x, update.y, update.z, update.blockState, update.targetTick,
+                    update.layer, update.order, update.checkBlockWhenUpdate);
+            count++;
+        }
+        for (ScheduledBlockUpdate update : deferred) {
+            visitor.accept(update.x, update.y, update.z, update.blockState, update.targetTick,
+                    update.layer, update.order, update.checkBlockWhenUpdate);
+            count++;
+        }
+        return count;
+    }
+
     synchronized boolean hasStorageChanges() {
         return storageChanges != persistedStorageChanges;
     }

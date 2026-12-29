@@ -237,6 +237,11 @@ public class RandomBlockUpdateScheduler {
         return updates.forEachPending(visitor);
     }
 
+    /** Visits exact retained native tick records for persistence, including layer/order/check. */
+    public int forEachPendingDetailed(ScheduledBlockUpdateVisitor.Detailed visitor) {
+        return updates.forEachPendingDetailed(visitor);
+    }
+
     /**
      * Returns whether this queue component changed since successful persistence.
      */

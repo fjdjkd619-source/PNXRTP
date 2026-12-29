@@ -14,4 +14,11 @@ public interface ScheduledBlockUpdateVisitor {
      * Visits one persisted scheduled block update.
      */
     void accept(int x, int y, int z, BlockState blockState, long targetTick);
+
+    /** Native persistence includes the complete retained update, not only its block/time. */
+    @FunctionalInterface
+    interface Detailed {
+        void accept(int x, int y, int z, BlockState blockState, long targetTick,
+                    int layer, int order, boolean checkBlockWhenUpdate);
+    }
 }

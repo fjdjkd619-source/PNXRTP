@@ -327,6 +327,8 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/90-core-java25-event-executor-fallback.patch"
   git -C "$PNX" apply --check "$ROOT/patches/91-core-network-publication-fence.patch"
   git -C "$PNX" apply "$ROOT/patches/91-core-network-publication-fence.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/92-core-native-tick-persistence.patch"
+  git -C "$PNX" apply "$ROOT/patches/92-core-native-tick-persistence.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"

@@ -64,7 +64,8 @@ import java.util.function.Consumer;
 public class LevelDBChunkSerializer {
     public static final LevelDBChunkSerializer INSTANCE = new LevelDBChunkSerializer();
 
-    private record LoadedTickKey(int x, int y, int z, long time, String identifier) {
+    private record LoadedTickKey(int x, int y, int z, long time, NbtMap state,
+                                 int layer, int order, boolean check) {
     }
 
     private LevelDBChunkSerializer() {
@@ -636,11 +637,14 @@ public class LevelDBChunkSerializer {
             );
             ListTag<CompoundTag> tickList = new ListTag<>();
 
-            int count = scheduled.forEachPending((x, y, z, blockState, targetTick) -> {
+            int count = scheduled.forEachPendingDetailed((x, y, z, blockState, targetTick, layer, order, check) -> {
                 CompoundTag persistedState = CompoundTag.fromNetwork(blockState.getBlockStateTag());
                 tickList.add(new CompoundTag()
                         .putCompound("blockState", persistedState)
                         .putLong("time", targetTick)
+                        .putInt("pnxLayer", layer)
+                        .putInt("pnxOrder", order)
+                        .putBoolean("pnxCheck", check)
                         .putInt("x", x)
                         .putInt("y", y)
                         .putInt("z", z));
@@ -651,6 +655,8 @@ public class LevelDBChunkSerializer {
             } else {
                 CompoundTag pendingTicks = new CompoundTag()
                         .putInt("currentTick", (int) scheduled.getLastTick())
+                        .putLong("pnxCurrentTick64", scheduled.getLastTick())
+                        .putInt("pnxTickFormat", 1)
                         .putList("tickList", tickList);
 
                 writeBatch.put(key, writeLittleEndianCompound(pendingTicks));
@@ -665,11 +671,14 @@ public class LevelDBChunkSerializer {
             );
             ListTag<CompoundTag> tickList = new ListTag<>();
 
-            int count = random.forEachPending((x, y, z, blockState, targetTick) -> {
+            int count = random.forEachPendingDetailed((x, y, z, blockState, targetTick, layer, order, check) -> {
                 CompoundTag persistedState = CompoundTag.fromNetwork(blockState.getBlockStateTag());
                 tickList.add(new CompoundTag()
                         .putCompound("blockState", persistedState)
                         .putLong("time", targetTick)
+                        .putInt("pnxLayer", layer)
+                        .putInt("pnxOrder", order)
+                        .putBoolean("pnxCheck", check)
                         .putInt("x", x)
                         .putInt("y", y)
                         .putInt("z", z));
@@ -680,6 +689,8 @@ public class LevelDBChunkSerializer {
             } else {
                 CompoundTag randomTicks = new CompoundTag()
                         .putInt("currentTick", (int) random.getLastTick())
+                        .putLong("pnxCurrentTick64", random.getLastTick())
+                        .putInt("pnxTickFormat", 1)
                         .putList("tickList", tickList);
 
                 writeBatch.put(key, writeLittleEndianCompound(randomTicks));
@@ -702,11 +713,13 @@ public class LevelDBChunkSerializer {
         byte[] pendingTicksBytes = db.get(LevelDBKeyUtil.PENDING_TICKS.getKey(chunkX, chunkZ, dimensionData));
         if (pendingTicksBytes != null) {
             CompoundTag pendingTicks = readLittleEndianCompound(pendingTicksBytes);
-            long persistedCurrentTick = pendingTicks.getInt("currentTick");
+            long persistedCurrentTick = pendingTicks.getLong("pnxCurrentTick64", pendingTicks.getLong("currentTick"));
             ListTag<CompoundTag> tickList = pendingTicks.getList("tickList", CompoundTag.class);
             var scheduler = chunk.getBlockUpdateScheduler();
-            // Only deduplicate tick lists exceeding 2,000 entries; preserve duplicates in smaller lists.
-            Set<LoadedTickKey> seen = tickList.size() >= 2001 ? new HashSet<>() : null;
+            // Legacy overload recovery only. Native v1 writes represent the full
+            // queue and must not silently collapse legitimate duplicate updates.
+            Set<LoadedTickKey> seen = pendingTicks.getInt("pnxTickFormat") != 1
+                    && tickList.size() >= 2001 ? new HashSet<>() : null;
             boolean deduplicated = false;
 
             for (CompoundTag tag : tickList.getAll()) {
@@ -719,15 +732,22 @@ public class LevelDBChunkSerializer {
                 int y = tag.getInt("y");
                 int z = tag.getInt("z");
                 long persistedTime = tag.getLong("time");
+                int layer = tag.getInt("pnxLayer", 0);
+                int order = tag.getInt("pnxOrder", 0);
+                boolean check = !tag.contains("pnxCheck") || tag.getBoolean("pnxCheck");
+                if (layer < 0 || layer > 1) {
+                    throw new IllegalStateException("Invalid persisted block tick layer " + layer);
+                }
 
-                if (seen != null && !seen.add(new LoadedTickKey(x, y, z, persistedTime, blockState.getIdentifier()))) {
+                if (seen != null && !seen.add(new LoadedTickKey(x, y, z, persistedTime,
+                        blockState.getBlockStateTag(), layer, order, check))) {
                     deduplicated = true;
                     continue;
                 }
 
                 long delay = Math.max(1L, persistedTime - persistedCurrentTick);
-                Block block = Block.get(blockState, level, x, y, z, 0);
-                scheduler.addLoaded(block, x, y, z, level.getCurrentTick() + delay, 0, true);
+                Block block = Block.get(blockState, level, x, y, z, layer);
+                scheduler.addLoaded(block, x, y, z, level.getCurrentTick() + delay, order, check);
             }
 
             if (deduplicated) {
@@ -738,12 +758,14 @@ public class LevelDBChunkSerializer {
         byte[] randomTicksBytes = db.get(LevelDBKeyUtil.RANDOM_TICKS.getKey(chunkX, chunkZ, dimensionData));
         if (randomTicksBytes != null) {
             CompoundTag randomTicks = readLittleEndianCompound(randomTicksBytes);
-            long persistedCurrentTick = randomTicks.getInt("currentTick");
+            long persistedCurrentTick = randomTicks.getLong("pnxCurrentTick64", randomTicks.getLong("currentTick"));
             ListTag<CompoundTag> tickList = randomTicks.getList("tickList", CompoundTag.class);
             var scheduler = chunk.getRandomBlockUpdateScheduler();
             scheduler.setLastTick(persistedCurrentTick);
-            // Only deduplicate tick lists exceeding 2,000 entries; preserve duplicates in smaller lists.
-            Set<LoadedTickKey> seen = tickList.size() >= 2001 ? new HashSet<>() : null;
+            // Legacy overload recovery only. Native v1 writes represent the full
+            // queue and must not silently collapse legitimate duplicate updates.
+            Set<LoadedTickKey> seen = randomTicks.getInt("pnxTickFormat") != 1
+                    && tickList.size() >= 2001 ? new HashSet<>() : null;
             boolean deduplicated = false;
 
             for (CompoundTag tag : tickList.getAll()) {
@@ -756,21 +778,28 @@ public class LevelDBChunkSerializer {
                 int y = tag.getInt("y");
                 int z = tag.getInt("z");
                 long persistedTime = tag.getLong("time");
+                int layer = tag.getInt("pnxLayer", 0);
+                int order = tag.getInt("pnxOrder", 0);
+                boolean check = !tag.contains("pnxCheck") || tag.getBoolean("pnxCheck");
+                if (layer < 0 || layer > 1) {
+                    throw new IllegalStateException("Invalid persisted block tick layer " + layer);
+                }
 
-                if (seen != null && !seen.add(new LoadedTickKey(x, y, z, persistedTime, blockState.getIdentifier()))) {
+                if (seen != null && !seen.add(new LoadedTickKey(x, y, z, persistedTime,
+                        blockState.getBlockStateTag(), layer, order, check))) {
                     deduplicated = true;
                     continue;
                 }
 
-                Block block = Block.get(blockState, level, x, y, z, 0);
+                Block block = Block.get(blockState, level, x, y, z, layer);
                 scheduler.addLoaded(
                         block,
                         x,
                         y,
                         z,
                         Math.max(persistedTime, persistedCurrentTick + 1),
-                        0,
-                        true
+                        order,
+                        check
                 );
             }
 
