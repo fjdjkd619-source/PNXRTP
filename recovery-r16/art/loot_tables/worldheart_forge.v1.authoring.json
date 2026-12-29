@@ -61,7 +61,7 @@
             "Min": 3,
             "Max": 10,
             "Item": {
-              "Name": "minecraft:worldheart_forge-1-iron-ingot",
+              "Name": "minecraft:iron_ingot",
               "Damage": "0s"
             }
           },
@@ -72,7 +72,7 @@
             "Min": 5,
             "Max": 16,
             "Item": {
-              "Name": "minecraft:worldheart_forge-1-coal",
+              "Name": "minecraft:coal",
               "Damage": "0s"
             }
           },
@@ -83,7 +83,7 @@
             "Min": 2,
             "Max": 5,
             "Item": {
-              "Name": "minecraft:worldheart_forge-1-bread",
+              "Name": "minecraft:bread",
               "Damage": "0s"
             }
           }
@@ -143,7 +143,7 @@
             "Min": 5,
             "Max": 16,
             "Item": {
-              "Name": "minecraft:worldheart_forge-2-copper-ingot",
+              "Name": "minecraft:copper_ingot",
               "Damage": "0s"
             }
           },
@@ -154,7 +154,7 @@
             "Min": 2,
             "Max": 8,
             "Item": {
-              "Name": "minecraft:worldheart_forge-2-iron-ingot",
+              "Name": "minecraft:iron_ingot",
               "Damage": "0s"
             }
           },
@@ -165,7 +165,7 @@
             "Min": 1,
             "Max": 5,
             "Item": {
-              "Name": "minecraft:worldheart_forge-2-gold-ingot",
+              "Name": "minecraft:gold_ingot",
               "Damage": "0s"
             }
           }
@@ -225,7 +225,7 @@
             "Min": 3,
             "Max": 10,
             "Item": {
-              "Name": "minecraft:worldheart_forge-3-gold-ingot",
+              "Name": "minecraft:gold_ingot",
               "Damage": "0s"
             }
           },
@@ -236,7 +236,7 @@
             "Min": 1,
             "Max": 4,
             "Item": {
-              "Name": "minecraft:worldheart_forge-3-magma-cream",
+              "Name": "minecraft:magma_cream",
               "Damage": "0s"
             }
           },
@@ -247,7 +247,7 @@
             "Min": 1,
             "Max": 2,
             "Item": {
-              "Name": "minecraft:worldheart_forge-3-diamond",
+              "Name": "minecraft:diamond",
               "Damage": "0s"
             }
           }
@@ -307,7 +307,7 @@
             "Min": 1,
             "Max": 5,
             "Item": {
-              "Name": "minecraft:worldheart_forge-4-echo-shard",
+              "Name": "minecraft:echo_shard",
               "Damage": "0s"
             }
           },
@@ -318,7 +318,7 @@
             "Min": 3,
             "Max": 10,
             "Item": {
-              "Name": "minecraft:worldheart_forge-4-amethyst-shard",
+              "Name": "minecraft:amethyst_shard",
               "Damage": "0s"
             }
           },
@@ -329,7 +329,7 @@
             "Min": 1,
             "Max": 6,
             "Item": {
-              "Name": "minecraft:worldheart_forge-4-emerald",
+              "Name": "minecraft:emerald",
               "Damage": "0s"
             }
           }
@@ -389,7 +389,7 @@
             "Min": 3,
             "Max": 10,
             "Item": {
-              "Name": "minecraft:worldheart_forge-5-iron-ingot",
+              "Name": "minecraft:iron_ingot",
               "Damage": "0s"
             }
           },
@@ -400,7 +400,7 @@
             "Min": 1,
             "Max": 1,
             "Item": {
-              "Name": "minecraft:worldheart_forge-5-compass",
+              "Name": "minecraft:compass",
               "Damage": "0s"
             }
           },
@@ -411,7 +411,7 @@
             "Min": 1,
             "Max": 4,
             "Item": {
-              "Name": "minecraft:worldheart_forge-5-experience-bottle",
+              "Name": "minecraft:experience_bottle",
               "Damage": "0s"
             }
           }
@@ -471,7 +471,7 @@
             "Min": 2,
             "Max": 7,
             "Item": {
-              "Name": "minecraft:worldheart_forge-6-blaze-powder",
+              "Name": "minecraft:blaze_powder",
               "Damage": "0s"
             }
           },
@@ -482,7 +482,7 @@
             "Min": 2,
             "Max": 8,
             "Item": {
-              "Name": "minecraft:worldheart_forge-6-gold-ingot",
+              "Name": "minecraft:gold_ingot",
               "Damage": "0s"
             }
           },
@@ -493,7 +493,7 @@
             "Min": 1,
             "Max": 2,
             "Item": {
-              "Name": "minecraft:worldheart_forge-6-diamond",
+              "Name": "minecraft:diamond",
               "Damage": "0s"
             }
           }
