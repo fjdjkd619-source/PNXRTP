@@ -456,7 +456,7 @@
     {
       "profileId": "deepglass_mine_exchange",
       "sourcePath": "recovery-r16/art/flagship_deepglass_mine_exchange.py",
-      "gitBlobSha1": "5b98187f072178805462ebae3323194d5aac2207",
+      "gitBlobSha1": "2630bd0c899ac261db581a8d22ebda4fa4fa84fa",
       "featureRootId": "fantasy_deepglass_mine_exchange",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/deepglass_mine_exchange.v1.authoring.json",
@@ -466,11 +466,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=291",
-          "route_goals=11/11 walkable and reachable (8+3)",
-          "dimensions=79x77x78; explicit_cells=208723; occupied_nonair=79757",
-          "deep redesign: surface occupied sorting mill, tall domed assay house and customs wing, elaborate headframe with concentric pulley, distinct mineral market displays; deeper carved ore alcoves/rail sculptures/memorial stalls; original stairs and chests preserved",
-          "surface and deepest isolated-floor geometry visually inspected before final ore-alcove pass; native/client/final artistic acceptance remains open"
+          "terrain_clearance_applied=true; failed=[]; added=290",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=79x77x78; explicit_cells=208775; occupied_nonair=80415",
+          "two exact repeated row SHA256 9e88d838edc21625d4f2106bc8a2e5e7fb92d44a1ecaeae797bbf51b972581bc",
+          "Existing shaft, surface mill, dome, ore alcoves and original stairs retained; new accessible upper assay records room and hidden lower polishing chamber with benches and minerals, old chest identities preserved."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2252,6 +2252,60 @@
           "two exact repeated row SHA256 9ad442c69db50eaa4f038120a3d5d2e26af496b88c90c0af9767c84b9b95c68b",
           "negative disconnected rejected",
           "Massive desert rock-cut sanctuary with stylised sculptural falcon head, spread raised feather reliefs of pale stone, turquoise and bronze, deep colonnade, actual stair to central carved chamber, two pilgrim/archival workshops and concealed lower archive. Actual exterior/cut viewed."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "midsummer_carousel",
+      "sourcePath": "recovery-r16/art/flagship_midsummer_carousel.py",
+      "gitBlobSha1": "3a0a62d2855f24c34d2a9935deafa70197d8c99e",
+      "featureRootId": "fantasy_midsummer_carousel",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/midsummer_carousel.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=419",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=69x46x51; explicit_cells=20632; occupied_nonair=15170",
+          "occupied_bounds=[-34,-9,-25,34,36,25]",
+          "two exact repeated row SHA256 4499d005e29f7c59483564724c4fae6c1d5efec6aad1d5e1c1d325142cde3bff",
+          "negative disconnected rejected",
+          "Striped high pavilion canopy, carved mounts, two different guild stalls with sculpted fronts, actual accessible musician balcony and concealed repair cellar; static sculpture, not moving machinery. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "ashwood_dragon_stave_church",
+      "sourcePath": "recovery-r16/art/flagship_ashwood_dragon_stave_church.py",
+      "gitBlobSha1": "b6129d76a988399cc0dc56f1cae082440daf54d5",
+      "featureRootId": "fantasy_ashwood_dragon_stave_church",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/ashwood_dragon_stave_church.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=0",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=43x75x92; explicit_cells=58572; occupied_nonair=31274",
+          "occupied_bounds=[-21,-9,-47,21,65,44]",
+          "two exact repeated row SHA256 bf69e6a6b300b7f74adfb091ff1d464f7654b91642579fa47a86786f5cca885b",
+          "negative disconnected rejected",
+          "Layered Scandinavian timber stave sanctuary, steep shingle gables with carved dragon ridge ends, arched portico, polygonal chancel, dark-stone contrasting lower crypt, actual choir balcony and ossuary access. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
