@@ -48,6 +48,9 @@ public final class GenerationBlockUpdateQueue {
         entries.add(new Entry(x, y, z, layer, priority, Preconditions.checkNotNull(blockState), targetTick));
     }
 
+    /** Non-mutating native cold admission diagnostic. */
+    public synchronized int pendingCount(){return entries.size();}
+
     /**
      * Settles generation-owned liquid updates using the native generation-pass bound.
      *

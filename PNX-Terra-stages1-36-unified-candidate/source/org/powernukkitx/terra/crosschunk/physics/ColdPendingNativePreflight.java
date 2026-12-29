@@ -1,0 +1,186 @@
+package org.powernukkitx.terra.crosschunk.physics;
+
+import io.netty.buffer.Unpooled;
+import org.cloudburstmc.nbt.NbtMap;
+import org.cloudburstmc.nbt.NbtUtils;
+import org.iq80.leveldb.DB;
+import org.iq80.leveldb.ReadOptions;
+import org.powernukkitx.block.BlockAir;
+import org.powernukkitx.block.BlockState;
+import org.powernukkitx.level.Level;
+import org.powernukkitx.level.format.Chunk;
+import org.powernukkitx.level.format.ChunkSection;
+import org.powernukkitx.level.format.GenerationPublicationHold;
+import org.powernukkitx.level.format.IChunk;
+import org.powernukkitx.level.format.leveldb.LevelDBActorStorage;
+import org.powernukkitx.level.format.leveldb.LevelDBProvider;
+import org.powernukkitx.level.util.LevelDBKeyUtil;
+import org.powernukkitx.migration.leveldb.LevelDBMigrationVersionStore;
+import org.powernukkitx.nbt.tag.CompoundTag;
+import org.powernukkitx.nbt.tag.Tag;
+import org.powernukkitx.registry.Registries;
+import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
+import org.powernukkitx.terra.crosschunk.journal.PhysicsIntent;
+import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
+import java.security.*;
+import java.util.*;
+
+/**
+ * Read-only proof of a narrow actor/tile/tick-free native PENDING checkpoint.
+ * Deliberately DOES NOT grant initialization, retain, replay, publication or
+ * recovery rights. Physical/DB identities need to be revalidated under an
+ * exclusive native ownership protocol before any such operation.
+ *
+ * The supplied receipt must independently bind the fully canonical native
+ * two-layer terrain digests below, not an ordinary WAL placement-only hash.
+ * This is a separate v9 native proof contract for the overworld, not a way
+ * to reinterpret a historical production journal or RUNNING receipt.
+ */
+public final class ColdPendingNativePreflight {
+    private static final String TERRAIN_DOMAIN="pnxterra-group-native-terrain-v1\0";
+    private static final int MAX_METADATA=1024*1024, MAX_SECTION=2*1024*1024;
+    private static final List<LevelDBKeyUtil> UNSUPPORTED=List.of(LevelDBKeyUtil.BLOCK_ENTITIES,
+            LevelDBKeyUtil.ENTITIES,LevelDBKeyUtil.PENDING_TICKS,LevelDBKeyUtil.RANDOM_TICKS,LevelDBKeyUtil.LEGACY_TERRAIN);
+    public record Proof(InitialPhysicsGroupReceipt receipt,GenerationPublicationHold hold,Map<ChunkPos,String> terrainSha256,long inspectedCells){
+        public Proof{terrainSha256=Map.copyOf(terrainSha256);}
+    }
+    private ColdPendingNativePreflight(){}
+    private static void require(boolean good,String reason){if(!good)throw new IllegalStateException(reason);}
+    private static MessageDigest sha(){try{return MessageDigest.getInstance("SHA-256");}catch(NoSuchAlgorithmException e){throw new AssertionError(e);}}
+    private static String hex(byte[] value){return HexFormat.of().formatHex(value);}
+    private static String hashString(String value){return hex(sha().digest(value.getBytes(StandardCharsets.UTF_8)));}
+
+    public static Proof verify(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical)throws IOException{
+        Objects.requireNonNull(level);Objects.requireNonNull(expected);
+        require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING,"only PENDING native baseline can be proved");
+        require(level.getServer().isPrimaryThread()&&!level.getServer().isLevelThreadMode(),"exclusive primary-thread diagnostic scope only");
+        require(level.getDimension()==0&&level.getDimensionData().getMinSectionY()==-4&&level.getDimensionData().getMaxSectionY()==19,"unsupported native dimension/height");
+        require(level.getProvider() instanceof LevelDBProvider,"native LevelDB provider required");
+        var provider=(LevelDBProvider)level.getProvider();
+        String world=level.getName()+"|"+level.getSeed()+"|dimension="+level.getDimension();
+        require(expected.worldSha256().equals(hashString(world)),"world mismatch");
+        var keys=Set.copyOf(expected.owners());physical=Map.copyOf(physical);requested=List.copyOf(requested);
+        require(physical.keySet().equals(keys)&&independentlyClosedRoots.keySet().equals(keys),"exact owner set missing or extra");
+        var hold=GenerationPublicationHold.create(hashString(expected.encode()),expected.owners().stream()
+                .map(p->new GenerationPublicationHold.Owner(p.x(),p.z())).toList());
+        var storage=provider.getStorage();DB db=storage.getDb();
+        var receipts=new TreeMap<ChunkPos,String>();
+        var terrains=new TreeMap<ChunkPos,String>();
+        var projections=new TreeMap<ChunkPos,InitialPhysicsOwnerClosure.Projection>();
+        // One checked consistent DB snapshot for every physical owner and global limbo.
+        try(var snapshot=db.getSnapshot()){
+            var options=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            verifyRawLimbo(db,options,keys);
+            for(var p:expected.owners()){
+                Chunk c=physical.get(p);
+                require(c.getProvider()==provider&&level.getPhysicalChunkIfLoaded(p.x(),p.z())==c
+                        &&c.getX()==p.x()&&c.getZ()==p.z()&&c.isColdHeldRuntimeContentEmpty(),
+                        "not exact empty cold-held native owner "+p);
+                require(!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"runtime limbo actor "+p);
+                var rawExtra=required(db,options,LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z()),MAX_METADATA,"extra data");
+                CompoundTag extra=compound(rawExtra,false);
+                require(LevelDBMigrationVersionStore.isRuntimeCurrent(extra),"unsupported native chunk migration");
+                require(extra.containsString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY)&&extra.containsString(GenerationPublicationHold.EXTRA_DATA_KEY),"missing native receipt/hold strings");
+                String receipt=extra.getString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY);
+                String encodedHold=extra.getString(GenerationPublicationHold.EXTRA_DATA_KEY);
+                require(receipt.equals(c.getExtraData().getString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY)),"raw/live receipt differs "+p);
+                require(encodedHold.equals(hold.encode())&&c.requireGenerationPublicationHold().equals(hold),"raw/live hold differs "+p);
+                receipts.put(p,receipt);
+                byte[] version=required(db,options,LevelDBKeyUtil.VERSION.getKey(p.x(),p.z()),1,"chunk version");
+                require(version.length==1&&(version[0]&255)==IChunk.VERSION,"unsupported native chunk version");
+                byte[] finalized=required(db,options,LevelDBKeyUtil.CHUNK_FINALIZED_STATE.getKey(p.x(),p.z()),4,"finalization");
+                require(finalized.length==4&&ByteBuffer.wrap(finalized).order(ByteOrder.LITTLE_ENDIAN).getInt()==2,"raw chunk not exactly DONE "+p);
+                byte[] actorVersion=required(db,options,LevelDBKeyUtil.ACTOR_DIGEST_VERSION.getKey(p.x(),p.z()),1,"actor version");
+                require(actorVersion.length==1&&actorVersion[0]==0,"unsupported actor digest version "+p);
+                byte[] digest=db.get(LevelDBActorStorage.getDigestKey(p.x(),p.z(),c.getDimensionData()),options);
+                require(digest!=null&&digest.length==0,"missing/nonempty native actor digest "+p);
+                for(var unsupported:UNSUPPORTED)
+                    require(db.get(unsupported.getKey(p.x(),p.z()),options)==null,"unsupported raw "+unsupported+" "+p);
+                String raw=terrainDigest(p,c,db,options,true);
+                String live=terrainDigest(p,c,db,options,false);
+                require(raw.equals(live),"raw/live two-layer terrain differs "+p);
+                require(raw.equals(expected.members().stream().filter(m->m.target().equals(p)).findFirst().orElseThrow().projectionSha256()),"native baseline terrain differs "+p);
+                terrains.put(p,raw);
+                projections.put(p,new InitialPhysicsOwnerClosure.Projection(p,raw,List.copyOf(independentlyClosedRoots.get(p))));
+            }
+            require(InitialPhysicsGroupReceipt.recover(expected,receipts)==InitialPhysicsGroupReceipt.Recovery.DISPATCH_NOT_STARTED,
+                    "raw common receipt is not exact PENDING");
+            expected.verifyInputs(world,requested,projections);
+        }
+        // Observational recheck only; there is still no mutation lease.
+        for(var p:expected.owners()){
+            Chunk c=physical.get(p);
+            require(level.getPhysicalChunkIfLoaded(p.x(),p.z())==c&&c.isColdHeldRuntimeContentEmpty()
+                    &&c.requireGenerationPublicationHold().equals(hold)
+                    &&!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"native cold owner changed during preflight "+p);
+        }
+        return new Proof(expected,hold,terrains,(long)keys.size()*24L*4096L*2L);
+    }
+
+    private static byte[] required(DB db,ReadOptions options,byte[] key,int cap,String label){
+        byte[] bytes=db.get(key,options);require(bytes!=null&&bytes.length<=cap,"missing/oversized raw "+label);return bytes;
+    }
+    private static CompoundTag compound(byte[] bytes,boolean littleEndian)throws IOException{
+        var in=new ByteArrayInputStream(bytes);
+        try(var reader=littleEndian?NbtUtils.createReaderLE(in):NbtUtils.createReader(in)){
+            Object value=reader.readTag();require(value instanceof NbtMap&&in.available()==0,"noncanonical/trailing raw NBT");
+            return CompoundTag.fromNetwork((NbtMap)value);
+        }
+    }
+    private static void verifyRawLimbo(DB db,ReadOptions options,Set<ChunkPos> owners)throws IOException{
+        var raw=required(db,options,"Overworld".getBytes(StandardCharsets.UTF_8),MAX_METADATA,"Overworld limbo");
+        CompoundTag root=compound(raw,true);
+        require(root.containsCompound("data"),"missing native dimension data");
+        CompoundTag data=root.getCompound("data");
+        require(data.containsList("LimboEntities"),"missing raw limbo");
+        var list=data.getList("LimboEntities",CompoundTag.class);
+        require(list.size()<=4096&&(list.size()==0||list.type==Tag.TAG_Compound),"oversized/malformed raw limbo");
+        var seen=new HashSet<ChunkPos>();
+        for(var bucket:list.getAll()){
+            require(bucket.containsInt("ChunkX")&&bucket.containsInt("ChunkZ")&&bucket.containsList("EntityTagList"),"malformed raw limbo bucket");
+            var p=new ChunkPos(bucket.getInt("ChunkX"),bucket.getInt("ChunkZ"));
+            require(seen.add(p),"duplicate raw limbo bucket");
+            var actors=bucket.getList("EntityTagList",CompoundTag.class);
+            require(actors.size()==0||actors.type==Tag.TAG_Compound,"malformed raw limbo actor list");
+            require(!owners.contains(p)||actors.size()==0,"raw limbo actor "+p);
+        }
+    }
+
+    private static ChunkSection decode(byte[] payload,int sy){
+        if(payload==null)return null;
+        require(payload.length<=MAX_SECTION,"oversized native subchunk");
+        var buf=Unpooled.wrappedBuffer(payload);
+        try{
+            int version=buf.readUnsignedByte(),layers=buf.readUnsignedByte(),stored=buf.readByte();
+            require(version==9&&stored==sy&&layers>=1&&layers<=2,"unsupported native subchunk version/layers");
+            var section=new ChunkSection((byte)sy);
+            for(int l=0;l<layers;l++)section.blockLayer()[l].readFromStoragePersistent(buf,h->{
+                BlockState state=Registries.BLOCKSTATE.get(h);
+                require(state!=null&&!state.getIdentifier().equals("minecraft:unknown"),"unknown raw native block");return state;
+            });
+            require(!buf.isReadable(),"trailing native subchunk");return section;
+        }finally{buf.release();}
+    }
+    private static String terrainDigest(ChunkPos p,Chunk c,DB db,ReadOptions options,boolean raw)throws IOException{
+        MessageDigest hash=sha();hash.update(TERRAIN_DOMAIN.getBytes(StandardCharsets.US_ASCII));
+        var memo=new IdentityHashMap<BlockState,byte[]>();var coords=ByteBuffer.allocate(20);
+        for(int sy=-4;sy<=19;sy++){
+            ChunkSection section=raw?decode(db.get(LevelDBKeyUtil.CHUNK_SECTION_PREFIX.getKey(p.x(),p.z(),sy),options),sy):null;
+            for(int ly=0;ly<16;ly++)for(int z=0;z<16;z++)for(int x=0;x<16;x++)for(int layer=0;layer<2;layer++){
+                int wx=Math.addExact(Math.multiplyExact(p.x(),16),x),wz=Math.addExact(Math.multiplyExact(p.z(),16),z),y=sy*16+ly;
+                BlockState state=raw?(section==null?BlockAir.STATE:section.getBlockState(x,ly,z,layer)):c.getBlockState(x,y,z,layer);
+                byte[] canonical=memo.get(state);if(canonical==null){canonical=PnxBlockStateCodec.encode(state);memo.put(state,canonical);}
+                coords.clear();coords.putInt(wx).putInt(y).putInt(wz).putInt(layer).putInt(canonical.length);
+                hash.update(coords.array());hash.update(canonical);
+            }
+        }
+        return hex(hash.digest());
+    }
+}

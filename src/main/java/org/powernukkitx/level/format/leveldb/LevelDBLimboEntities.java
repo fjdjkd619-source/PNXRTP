@@ -161,6 +161,16 @@ final class LevelDBLimboEntities {
         }
     }
 
+    /** Non-mutating inspection of this exact native runtime limbo owner. */
+    boolean hasPendingChunk(DimensionData dimensionData,int x,int z){
+        synchronized(storage){
+            var bucket=getRuntimeBuckets(dimensionData).get(Level.chunkHash(x,z));
+            if(bucket==null)return false;
+            validateBucket(bucket);
+            return getEntityTagList(bucket).size()!=0;
+        }
+    }
+
     void consumeChunk(IChunk chunk) {
         DimensionData dimensionData = chunk.getProvider().getDimensionData();
         if (!supportsDimension(dimensionData)) {

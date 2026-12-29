@@ -309,12 +309,14 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/81-core-owned-synchronous-cascades.patch"
   git -C "$PNX" apply --check "$ROOT/patches/82-core-held-native-actor-ticks.patch"
   git -C "$PNX" apply "$ROOT/patches/82-core-held-native-actor-ticks.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/83-core-cold-held-readonly-preflight.patch"
+  git -C "$PNX" apply "$ROOT/patches/83-core-cold-held-readonly-preflight.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"
   install -D "$ROOT/../src/main/java/org/powernukkitx/level/format/GenerationPublicationHold.java" \
     "$PNX/src/main/java/org/powernukkitx/level/format/GenerationPublicationHold.java"
-  for file in LevelDBStorage LevelDBProvider LevelChunkMetaDataDictionary LevelDBChunkSerializer; do
+  for file in LevelDBStorage LevelDBProvider LevelChunkMetaDataDictionary LevelDBChunkSerializer LevelDBLimboEntities; do
     cmp "$ROOT/../src/main/java/org/powernukkitx/level/format/leveldb/$file.java" \
       "$PNX/src/main/java/org/powernukkitx/level/format/leveldb/$file.java"
   done
@@ -322,7 +324,7 @@ for arg in "${args[@]}"; do
 done
 # Candidate-owned receipt contract; parity checks must see the actual staged
 # matching source, rather than allowing a missing Java file as reviewed drift.
-for type in InitialPhysicsTicket InitialPhysicsOwnerClosure InitialPhysicsGroupReceipt; do
+for type in InitialPhysicsTicket InitialPhysicsOwnerClosure InitialPhysicsGroupReceipt ColdPendingNativePreflight; do
   install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/$type.java" \
     "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/$type.java"
   cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/$type.java" \

@@ -1,0 +1,161 @@
+package org.powernukkitx.terra.validation;
+
+import org.cloudburstmc.nbt.*;
+import org.iq80.leveldb.*;
+import org.powernukkitx.block.BlockStone;
+import org.powernukkitx.entity.Entity;
+import org.powernukkitx.level.Level;
+import org.powernukkitx.level.format.*;
+import org.powernukkitx.level.format.leveldb.*;
+import org.powernukkitx.level.generator.ChunkGenerationState;
+import org.powernukkitx.level.util.LevelDBKeyUtil;
+import org.powernukkitx.math.Vector3;
+import org.powernukkitx.nbt.tag.*;
+import org.powernukkitx.plugin.PluginBase;
+import org.powernukkitx.terra.crosschunk.journal.*;
+import org.powernukkitx.terra.crosschunk.physics.*;
+
+import java.io.*;
+import java.nio.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import java.util.concurrent.CompletableFuture;
+
+/** Read-only proof and disposable, restored raw mutation controls. */
+public final class NativeColdPendingAdmissionProbe extends PluginBase {
+    static final List<ChunkPos> OWNERS=NativeFencedInitialPhysicsGroupProbe.OWNERS;
+    static final List<ChunkPos> REQUESTED=NativeFencedInitialPhysicsGroupProbe.REQUESTED;
+    static final List<PhysicsIntent> ROOTS=NativeFencedInitialPhysicsGroupProbe.ROOTS;
+    static final String KEY=InitialPhysicsGroupReceipt.EXTRA_DATA_KEY;
+    static final ChunkPos TARGET=OWNERS.getFirst();
+    private Level level;private Map<ChunkPos,Chunk> chunks;private InitialPhysicsGroupReceipt expected;private DB db;
+    private LevelDBStorage storage;private String mode;
+    static void must(boolean v,String m){if(!v)throw new AssertionError(m);}
+    @Override public void onEnable(){getServer().getScheduler().scheduleDelayedTask(this,()->{
+        try{
+            must(Files.readString(Path.of(".pnxterra-private-group-fixture")).equals("private-group-fixture-v1\n"+Path.of("").toRealPath()+"\n"),"marked private fixture only");
+            must(getServer().getOnlinePlayers().isEmpty(),"no real players");
+            level=getServer().getDefaultLevel();must(level.getName().equals("world")&&level.getSeed()==20261228&&level.getDimension()==0,"fixture world");
+            mode=System.getProperty("pnxterra.privategroup.mode","");
+            Map<ChunkPos,CompletableFuture<IChunk>> requested=new TreeMap<>();
+            for(var p:OWNERS)requested.put(p,level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE));
+            CompletableFuture.allOf(requested.values().toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{
+                try{
+                    must(error!=null,"ordinary cold generation unexpectedly returned");
+                    chunks=new TreeMap<>();
+                    for(var p:OWNERS){must(requested.get(p).isCompletedExceptionally(),"cold public completion");var c=(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z());must(c!=null&&c.hasPersistentGenerationPublicationHold()&&!c.isInitiated()&&!c.isAvailable(),"unheld physical owner");chunks.put(p,c);}
+                    storage=((LevelDBProvider)level.getProvider()).getStorage();db=storage.getDb();
+                    var stored=InitialPhysicsGroupReceipt.decode(chunks.get(TARGET).getExtraData().getString(KEY));
+                    expected=new InitialPhysicsGroupReceipt(stored.worldSha256(),stored.members(),stored.activeRootCount(),stored.rootsSha256(),InitialPhysicsGroupReceipt.Phase.PENDING,"-");
+                    run();
+                }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
+            }));
+        }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
+    },20);}
+    Map<ChunkPos,List<PhysicsIntent>> roots(){
+        var values=new TreeMap<ChunkPos,List<PhysicsIntent>>();
+        for(var p:OWNERS)values.put(p,ROOTS.stream().filter(r->r.chunk().equals(p)).toList());
+        return values;
+    }
+    ColdPendingNativePreflight.Proof verify()throws IOException{
+        return ColdPendingNativePreflight.verify(level,expected,REQUESTED,roots(),chunks);
+    }
+    void inaccessible(){
+        for(var p:OWNERS){var c=chunks.get(p);must(c==level.getPhysicalChunkIfLoaded(p.x(),p.z())&&!c.isInitiated()&&!c.isAvailable()&&c.hasPersistentGenerationPublicationHold(),"cold owner activated");
+            must(level.getChunkIfLoaded(p.x(),p.z())==null&&!level.isChunkLoaded(p.x(),p.z())&&!level.loadChunk(p.x(),p.z(),false),"public owner exposed");}
+    }
+    void reject(String label,String reason)throws Exception{
+        try{verify();throw new AssertionError("unexpected proof "+label);}
+        catch(IllegalStateException refused){must(refused.getMessage().contains(reason),"wrong rejection "+label+" "+refused.getMessage());}
+        inaccessible();getLogger().info("COLD_PENDING_NEGATIVE "+label+" refused");
+    }
+    void mutate(String label,byte[] key,byte[] replacement,String reason)throws Exception{
+        byte[] before=db.get(key,new ReadOptions().verifyChecksums(true));
+        try{
+            if(replacement==null)db.delete(key,new WriteOptions().sync(true));else db.put(key,replacement,new WriteOptions().sync(true));
+            reject(label,reason);
+            must(Arrays.equals(db.get(key,new ReadOptions().verifyChecksums(true)),replacement),"read-only verifier altered mutation");
+        }finally{
+            if(before==null)db.delete(key,new WriteOptions().sync(true));else db.put(key,before,new WriteOptions().sync(true));
+        }
+        must(Arrays.equals(db.get(key,new ReadOptions().verifyChecksums(true)),before),"mutation restoration");
+    }
+    static byte[] encode(CompoundTag tag,boolean le)throws IOException{
+        var out=new ByteArrayOutputStream();try(var writer=le?NbtUtils.createWriterLE(out):NbtUtils.createWriter(out)){writer.writeTag(tag.toNetwork());}return out.toByteArray();
+    }
+    static CompoundTag decode(byte[] bytes,boolean le)throws IOException{
+        try(var r=le?NbtUtils.createReaderLE(new ByteArrayInputStream(bytes)):NbtUtils.createReader(new ByteArrayInputStream(bytes))){return CompoundTag.fromNetwork((NbtMap)r.readTag());}
+    }
+    byte[] key(LevelDBKeyUtil k){return k.getKey(TARGET.x(),TARGET.z());}
+    CompoundTag limboActor(){
+        return Entity.getDefaultNBT(new Vector3(TARGET.x()*16+8.5,195,TARGET.z()*16+8.5))
+                .putString("identifier","minecraft:armor_stand").putLong("UniqueID",-4294967295L).putByte("LimboVersion",2);
+    }
+    void run()throws Exception{
+        inaccessible();
+        for(var e:chunks.entrySet()){
+            Chunk c=e.getValue();
+            var actorField=Chunk.class.getDeclaredField("entityNBT");actorField.setAccessible(true);
+            var tileField=Chunk.class.getDeclaredField("blockEntityNBT");tileField.setAccessible(true);
+            var al=(List<?>)actorField.get(c);var tl=(List<?>)tileField.get(c);
+            getLogger().info("COLD_PENDING_OWNER "+e.getKey()+" rawActorCount="+(al==null?0:al.size())+" rawTileCount="+(tl==null?0:tl.size())
+                    +" liveActors="+c.getEntities().size()+" liveTiles="+c.getBlockEntities().size()+" generationQueue="+c.getGenerationBlockUpdateQueue().pendingCount()
+                    +" scheduled="+c.getBlockUpdateScheduler().forEachPending((x,y,z,st,t)->{})+" random="+c.getRandomBlockUpdateScheduler().forEachPending((x,y,z,st,t)->{})
+                    +" state="+c.getGenerationState()+" resolved="+c.isStorageResolved()+" empty="+c.isColdHeldRuntimeContentEmpty());
+        }
+        if(mode.equals("cold-normal-ticks")){
+            reject("ordinary-normal-world-existing-ticks","not exact empty cold-held native owner");
+            getLogger().info("COLD_PENDING_NORMAL_TICKS_REFUSED");return;
+        }
+        if(mode.equals("cold-running")){
+            reject("running-receipt","raw common receipt is not exact PENDING");
+            getLogger().info("COLD_PENDING_RUNNING_REFUSED");return;
+        }
+        var proof=verify();must(proof.inspectedCells()==786432&&proof.terrainSha256().size()==4,"exact full native proof");
+        inaccessible();
+        if(mode.equals("cold-generation-queue")){
+            chunks.get(TARGET).getGenerationBlockUpdateQueue().add(BlockStone.PROPERTIES.getDefaultState(),TARGET.x()*16,195,TARGET.z()*16,1,0);
+            reject("runtime-generation-queue","not exact empty cold-held native owner");
+            getLogger().info("COLD_PENDING_GENERATION_QUEUE_REFUSED");return;
+        }
+        if(mode.equals("cold-live-limbo")){
+            var m=LevelDBStorage.class.getDeclaredMethod("deferActorToLimbo",IChunk.class,CompoundTag.class,int.class,int.class);
+            m.setAccessible(true);m.invoke(storage,chunks.get(TARGET),limboActor(),TARGET.x(),TARGET.z());
+            must(storage.hasPendingLimboActors(level.getDimensionData(),TARGET.x(),TARGET.z()),"runtime limbo not created");
+            reject("runtime-limbo","runtime limbo actor");
+            getLogger().info("COLD_PENDING_LIVE_LIMBO_REFUSED");return;
+        }
+        must(mode.equals("cold-pending"),"unknown mode");
+        var extra=decode(db.get(key(LevelDBKeyUtil.PNX_EXTRA_DATA)),false);
+        var wrongHold=extra.copy().putString(GenerationPublicationHold.EXTRA_DATA_KEY,GenerationPublicationHold.create("7".repeat(64),proof.hold().owners()).encode());
+        mutate("raw-hold",key(LevelDBKeyUtil.PNX_EXTRA_DATA),encode(wrongHold,false),"raw/live hold differs");
+        var wrongReceipt=extra.copy().putString(KEY,expected.beginNativeEffects().encode());
+        mutate("raw-phase-divergence",key(LevelDBKeyUtil.PNX_EXTRA_DATA),encode(wrongReceipt,false),"raw/live receipt differs");
+        mutate("chunk-version",key(LevelDBKeyUtil.VERSION),new byte[]{0},"unsupported native chunk version");
+        mutate("finalized-state",key(LevelDBKeyUtil.CHUNK_FINALIZED_STATE),ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(99).array(),"raw chunk not exactly DONE");
+        byte[] digestKey=LevelDBActorStorage.getDigestKey(TARGET.x(),TARGET.z(),level.getDimensionData());
+        mutate("legacy-absent-digest",digestKey,null,"missing/nonempty native actor digest");
+        mutate("nonempty-native-digest",digestKey,LevelDBActorStorage.writeDigest(List.of(4294967297L)),"missing/nonempty native actor digest");
+        CompoundTag chest=new CompoundTag().putString("id","Chest").putInt("x",TARGET.x()*16+8).putInt("y",195).putInt("z",TARGET.z()*16+8);
+        mutate("native-tile",key(LevelDBKeyUtil.BLOCK_ENTITIES),encode(chest,true),"unsupported raw BLOCK_ENTITIES");
+        mutate("legacy-actor",key(LevelDBKeyUtil.ENTITIES),encode(limboActor(),true),"unsupported raw ENTITIES");
+        var tick=new CompoundTag().putInt("currentTick",1).putList("tickList",new ListTag<CompoundTag>());
+        mutate("scheduled-tick-key",key(LevelDBKeyUtil.PENDING_TICKS),encode(tick,true),"unsupported raw PENDING_TICKS");
+        mutate("random-tick-key",key(LevelDBKeyUtil.RANDOM_TICKS),encode(tick,true),"unsupported raw RANDOM_TICKS");
+        byte[] section=LevelDBKeyUtil.CHUNK_SECTION_PREFIX.getKey(TARGET.x(),TARGET.z(),12);
+        must(db.get(section)!=null,"occupied fixture section absent");
+        mutate("lost-occupied-native-section",section,null,"raw/live two-layer terrain differs");
+        byte[] overworld="Overworld".getBytes(StandardCharsets.UTF_8);
+        var root=decode(db.get(overworld),true);
+        var actorList=new ListTag<CompoundTag>();actorList.add(limboActor());
+        var bucket=new CompoundTag().putInt("ChunkX",TARGET.x()).putInt("ChunkZ",TARGET.z()).putList("EntityTagList",actorList);
+        var buckets=new ListTag<CompoundTag>();buckets.add(bucket);
+        var data=root.getCompound("data").copy().putList("LimboEntities",buckets);
+        mutate("raw-limbo",overworld,encode(root.copy().putCompound("data",data),true),"raw limbo actor");
+        var badList=new ListTag<StringTag>();badList.add(new StringTag("bad"));
+        mutate("malformed-limbo-list",overworld,encode(root.copy().putCompound("data",root.getCompound("data").copy().putList("LimboEntities",badList)),true),"oversized/malformed raw limbo");
+        must(verify().equals(proof),"exact proof changed after restored controls");
+        inaccessible();getLogger().info("COLD_PENDING_PREFLIGHT_PASS owners=4 cells=786432 negativeControls=13 noActivation");
+    }
+}

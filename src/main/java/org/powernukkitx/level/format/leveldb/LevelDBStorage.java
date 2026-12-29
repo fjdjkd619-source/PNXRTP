@@ -230,6 +230,13 @@ public final class LevelDBStorage {
         this.limboEntities.deferActor(sourceChunk, actorTag, targetChunkX, targetChunkZ);
     }
 
+    /** Read-only inspection; never materializes or consumes limbo actors. */
+    public boolean hasPendingLimboActors(DimensionData dimensionData,int x,int z){
+        if(!LevelDBLimboEntities.supportsDimension(dimensionData))
+            throw new IllegalArgumentException("Unsupported limbo dimension");
+        return this.limboEntities.hasPendingChunk(dimensionData,x,z);
+    }
+
     void consumeLimboEntities(IChunk chunk) {
         this.limboEntities.consumeChunk(chunk);
     }

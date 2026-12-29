@@ -1779,6 +1779,20 @@ public class Chunk implements IChunk {
         return true;
     }
 
+    /** Conservative cold-held diagnostic only; does not initialize, expose,
+     * retain, consume or authorize replay of this physical owner. */
+    @ApiStatus.Internal
+    public synchronized boolean isColdHeldRuntimeContentEmpty(){
+        return persistentGenerationHold && !isInit && !isInitializing && !discarded && !available
+                && storageResolved && isGenerationComplete()
+                && (entityNBT==null||entityNBT.isEmpty())
+                && (blockEntityNBT==null||blockEntityNBT.isEmpty())
+                && entities.isEmpty() && tiles.isEmpty()
+                && generationBlockUpdateQueue.pendingCount()==0
+                && blockUpdateScheduler.forEachPending((x,y,z,state,tick)->{})==0
+                && randomBlockUpdateScheduler.forEachPending((x,y,z,state,tick)->{})==0;
+    }
+
     @Override
     public synchronized void initChunk() {
         if (this.getProvider() == null || this.isInit || this.isInitializing || this.persistentGenerationHold) {

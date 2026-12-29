@@ -1,0 +1,53 @@
+=== normal-pending-refused ===
+2026-12-29 12:39:18 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=18, z=18] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:39:18 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=18, z=19] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=1 random=0 state=COMPLETE resolved=true empty=false
+2026-12-29 12:39:18 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=19, z=18] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=7 random=0 state=COMPLETE resolved=true empty=false
+2026-12-29 12:39:18 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=19, z=19] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=10 random=0 state=COMPLETE resolved=true empty=false
+2026-12-29 12:39:19 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE ordinary-normal-world-existing-ticks refused
+2026-12-29 12:39:19 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NORMAL_TICKS_REFUSED
+=== flat-pending-killed ===
+2026-12-29 12:39:27 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_PENDING_DURABLE owners=4 cells=786432
+=== flat-running-killed ===
+2026-12-29 12:39:35 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_RUNNING_BEFORE_FIRST_EFFECT owners=4
+2026-12-29 12:39:35 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_DIRECT_DRAIN subjects=24 NOT_SETTLEMENT
+2026-12-29 12:39:35 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_MID_EFFECT_NATIVE_ACTIVE count=8 rawBaseline=4
+=== cold-pending ===
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=18, z=18] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=18, z=19] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=19, z=18] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=19, z=19] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE raw-hold refused
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE raw-phase-divergence refused
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE chunk-version refused
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE finalized-state refused
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE legacy-absent-digest refused
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE nonempty-native-digest refused
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE native-tile refused
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE legacy-actor refused
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE scheduled-tick-key refused
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE random-tick-key refused
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE lost-occupied-native-section refused
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE raw-limbo refused
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE malformed-limbo-list refused
+2026-12-29 12:39:43 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_PREFLIGHT_PASS owners=4 cells=786432 negativeControls=13 noActivation
+=== cold-running ===
+2026-12-29 12:39:51 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=18, z=18] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:39:51 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=18, z=19] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:39:51 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=19, z=18] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:39:51 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=19, z=19] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:39:51 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE running-receipt refused
+2026-12-29 12:39:51 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_RUNNING_REFUSED
+=== cold-generation-queue ===
+2026-12-29 12:39:58 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=18, z=18] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:39:58 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=18, z=19] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:39:58 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=19, z=18] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:39:58 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=19, z=19] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:39:59 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE runtime-generation-queue refused
+2026-12-29 12:39:59 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_GENERATION_QUEUE_REFUSED
+=== cold-live-limbo ===
+2026-12-29 12:40:06 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=18, z=18] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:40:06 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=18, z=19] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:40:06 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=19, z=18] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:40:06 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_OWNER ChunkPos[x=19, z=19] rawActorCount=0 rawTileCount=0 liveActors=0 liveTiles=0 generationQueue=0 scheduled=0 random=0 state=COMPLETE resolved=true empty=true
+2026-12-29 12:40:06 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_NEGATIVE runtime-limbo refused
+2026-12-29 12:40:06 [main] INFO - [NativeColdPendingAdmissionProbe]: COLD_PENDING_LIVE_LIMBO_REFUSED
