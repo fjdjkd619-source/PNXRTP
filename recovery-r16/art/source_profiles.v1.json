@@ -105,7 +105,7 @@
     {
       "profileId": "worldheart_forge",
       "sourcePath": "recovery-r16/art/flagship_worldheart_forge.py",
-      "gitBlobSha1": "a139f7183cdc2e84c6672686b3dd25078df0100c",
+      "gitBlobSha1": "447a33c5e9ebae78741fef2368a3645a716d3ef4",
       "featureRootId": "fantasy_basalt_furnace",
       "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/worldheart_forge.v1.authoring.json",
@@ -114,9 +114,12 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "route_goals=25/25 walkable and reachable",
-          "asymmetric paired forgehouse facades with projecting bronze ribs and differentiated kiln/shoulder chimneys"
+          "water_cells=13; exposed lateral or bottom faces=0",
+          "terrain_clearance_applied=true; failed=[]; added=1089",
+          "route_goals=27/27 walkable and reachable (25+2)",
+          "dimensions=109x112x119; explicit_cells=179086; occupied_nonair=139759",
+          "new inhabited ore crushing hall with static crushing wheel and work benches, distinct round quench hall with real bounded vat, chimneys, stepped north gate; all existing route and chest positions preserved",
+          "actual approximate native-material palette isometric render visually inspected; no native/client/final artistic acceptance"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -300,12 +303,14 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
+          "water_cells=13; exposed lateral or bottom faces=0",
           "terrain_clearance_applied=true; failed=[]; added=68",
-          "route_goals=27/27 walkable and reachable",
-          "occupied_nonair=145687",
-          "exact imported forge source blob a139f7183cdc2e84c6672686b3dd25078df0100c",
-          "pilgrim shrine and distinct ore memorial flanking entrance without obstruction"
+          "route_goals=29/29 walkable and reachable (27+2)",
+          "dimensions=109x127x119; explicit_cells=191754; occupied_nonair=151667",
+          "imported exact revised Forge source 447a33c5e9ebae78741fef2368a3645a716d3ef4",
+          "strict bearing 991 columns; zero overlap with 8 cells below, bounds [-54,-4,-69,54,122,49]",
+          "inherited revised ore crushing and quench halls; pilgrim shrine and ore memorial preserved",
+          "derived author geometry only; no native/client/final artistic acceptance"
         ],
         "claims": [
           "synthetic author geometry only",
