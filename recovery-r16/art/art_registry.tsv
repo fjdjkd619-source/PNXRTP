@@ -8,7 +8,7 @@ fantasy_anchor_graveyard	architectural_candidate	structures/fantasy/fantasy_anch
 fantasy_ancient_city	architectural_candidate	structures/fantasy/fantasy_ancient_city.tesf	151609	AUTHORED_STUDY_01	PASS_8_TRIALS	OPEN	[171, 72, 171]; 270379 occupied; 11 reachable goals
 fantasy_ancient_rib_vault	architectural_candidate	structures/fantasy/fantasy_ancient_rib_vault.tesf	1347	AUTHORED_STUDY_04	PASS_8_TRIALS	OPEN	[61, 41, 92]; 45602 occupied; 8 reachable goals
 fantasy_ancient_sanctuary	architectural_candidate	structures/fantasy/fantasy_ancient_sanctuary.tesf	73923	AUTHORED_STUDY_01	PASS_8_TRIALS	OPEN	[61, 40, 67]; 32079 occupied; 9 reachable goals
-fantasy_apothecary_hall	architectural_candidate	structures/fantasy/fantasy_apothecary_hall.tesf	111853	PENDING_INDEPENDENT_QUALITY_REVIEW	NOT_RETESTED_THIS_ART_VERSION	OPEN	not counted as accepted
+fantasy_apothecary_hall	architectural_candidate	structures/fantasy/fantasy_apothecary_hall.tesf	111853	AUTHORED_STUDY_10	PASS_8_TRIALS	OPEN	[64, 37, 48]; 24949 occupied; 7 reachable goals
 fantasy_aqueduct	architectural_candidate	structures/fantasy/fantasy_aqueduct.tesf	2445	AUTHORED_STUDY_02	PASS_8_TRIALS	OPEN	[133, 47, 19]; 28904 occupied; 6 reachable goals
 fantasy_archery_range	architectural_candidate	structures/fantasy/fantasy_archery_range.tesf	84720	PENDING_INDEPENDENT_QUALITY_REVIEW	NOT_RETESTED_THIS_ART_VERSION	OPEN	not counted as accepted
 fantasy_ashen_sky_observatory	architectural_candidate	structures/fantasy/fantasy_ashen_sky_observatory.tesf	1384	AUTHORED_STUDY_01	PASS_8_TRIALS	OPEN	[91, 101, 91]; 87974 occupied; 9 reachable goals
@@ -27,7 +27,7 @@ fantasy_burial_mound	architectural_candidate	structures/fantasy/fantasy_burial_m
 fantasy_cacao_dryer	architectural_candidate	structures/fantasy/fantasy_cacao_dryer.tesf	2549	PENDING_INDEPENDENT_QUALITY_REVIEW	NOT_RETESTED_THIS_ART_VERSION	OPEN	not counted as accepted
 fantasy_camel_corral	architectural_candidate	structures/fantasy/fantasy_camel_corral.tesf	1495	PENDING_INDEPENDENT_QUALITY_REVIEW	NOT_RETESTED_THIS_ART_VERSION	OPEN	not counted as accepted
 fantasy_canopy_walk	architectural_candidate	structures/fantasy/fantasy_canopy_walk.tesf	1703	PENDING_INDEPENDENT_QUALITY_REVIEW	NOT_RETESTED_THIS_ART_VERSION	OPEN	not counted as accepted
-fantasy_canyon_station	architectural_candidate	structures/fantasy/fantasy_canyon_station.tesf	2800	PENDING_INDEPENDENT_QUALITY_REVIEW	NOT_RETESTED_THIS_ART_VERSION	OPEN	not counted as accepted
+fantasy_canyon_station	architectural_candidate	structures/fantasy/fantasy_canyon_station.tesf	2800	AUTHORED_STUDY_10	PASS_8_TRIALS	OPEN	[85, 58, 82]; 78185 occupied; 10 reachable goals
 fantasy_caravan_camp	architectural_candidate	structures/fantasy/fantasy_caravan_camp.tesf	1798	PENDING_INDEPENDENT_QUALITY_REVIEW	NOT_RETESTED_THIS_ART_VERSION	OPEN	not counted as accepted
 fantasy_caravan_sled	architectural_candidate	structures/fantasy/fantasy_caravan_sled.tesf	2357	PENDING_INDEPENDENT_QUALITY_REVIEW	NOT_RETESTED_THIS_ART_VERSION	OPEN	not counted as accepted
 fantasy_caravanserai	architectural_candidate	structures/fantasy/fantasy_caravanserai.tesf	1580	AUTHORED_STUDY_04	PASS_8_TRIALS	OPEN	[93, 41, 76]; 77103 occupied; 8 reachable goals
@@ -41,7 +41,7 @@ fantasy_cliff_signal	architectural_candidate	structures/fantasy/fantasy_cliff_si
 fantasy_cliffside_library	architectural_candidate	structures/fantasy/fantasy_cliffside_library.tesf	1330	AUTHORED_STUDY_02	PASS_8_TRIALS	OPEN	[61, 61, 51]; 39110 occupied; 7 reachable goals
 fantasy_coastal_beacon	architectural_candidate	structures/fantasy/fantasy_coastal_beacon.tesf	1510	AUTHORED_STUDY_08	PASS_8_TRIALS	OPEN	[59, 89, 69]; 33450 occupied; 6 reachable goals
 fantasy_crystal_cathedral	architectural_candidate	structures/fantasy/fantasy_crystal_cathedral.tesf	1211	AUTHORED_STUDY_04	PASS_8_TRIALS	OPEN	[85, 78, 92]; 79593 occupied; 8 reachable goals
-fantasy_crystal_choir	architectural_candidate	structures/fantasy/fantasy_crystal_choir.tesf	1358	PENDING_INDEPENDENT_QUALITY_REVIEW	NOT_RETESTED_THIS_ART_VERSION	OPEN	not counted as accepted
+fantasy_crystal_choir	architectural_candidate	structures/fantasy/fantasy_crystal_choir.tesf	1358	AUTHORED_STUDY_10	PASS_8_TRIALS	OPEN	[73, 45, 82]; 69863 occupied; 7 reachable goals
 fantasy_crystal_cluster	natural_not_architecture	structures/fantasy/fantasy_crystal_cluster.tesf	46731	PENDING_INDEPENDENT_QUALITY_REVIEW	NOT_RETESTED_THIS_ART_VERSION	OPEN	not counted as accepted
 fantasy_dark_citadel	architectural_candidate	structures/fantasy/fantasy_dark_citadel.tesf	105533	AUTHORED_STUDY_05	PASS_8_TRIALS	OPEN	[139, 94, 126]; 246217 occupied; 10 reachable goals
 fantasy_dragon_roost	architectural_candidate	structures/fantasy/fantasy_dragon_roost.tesf	30997	PENDING_INDEPENDENT_QUALITY_REVIEW	NOT_RETESTED_THIS_ART_VERSION	OPEN	not counted as accepted

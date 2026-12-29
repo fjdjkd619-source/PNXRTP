@@ -25,7 +25,7 @@ def compose(source,output,proof,*,base=BASE,designs=STUDY05,features=FEATURES,st
         if failures:raise ValueError(f'{id}: unreachable goals {failures}')
         script=output/'structures/fantasy'/f'{id}.tesf';r['cuboids']=write_script(v,script);r['script_sha256']=sha(script)
         maximum=319-bounds[4];feature=output/'features/fantasy'/f'{features[id]}.yml';text=feature.read_text()
-        if id in ('fantasy_echo_labyrinth','fantasy_frost_throne'):
+        if id in ('fantasy_echo_labyrinth','fantasy_frost_throne','fantasy_crystal_choir'):
             old_min='      min: ${meta.yml:bottom-y} + 8';old_max='      max: ${meta.yml:ocean-level} - 12'
             if text.count(old_min)!=1 or text.count(old_max)!=1:raise ValueError('unexpected cave locator')
             clearance=max(8,-bounds[1]);feature.write_text(text.replace(old_min,'      min: ${meta.yml:bottom-y} + '+str(clearance)))

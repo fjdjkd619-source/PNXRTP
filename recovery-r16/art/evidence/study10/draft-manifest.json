@@ -1,0 +1,604 @@
+{
+  "scope": "separate draft, authored study10, not natural placement/client acceptance",
+  "base_tree_sha256": "df5560380883c7c551d23bcbf6c4714d198585f619c6e44cd4c4b7333e8a8860",
+  "candidate_tree_sha256": "8b48b53a28df4ca069df7c4320924ab3b8976353b093f524f2f1de4ab7072141",
+  "candidate_files": 1591,
+  "files": {
+    "structures/fantasy/fantasy_apothecary_hall.tesf": {
+      "before": "847e44c353f478c798fa7b9e9ec573e9e56d2228f275849ce36272006d398d68",
+      "after": "c532521dc3e9c2d0832011587afcad8a5161ed3ac6a9fce5877dac0c477b9161"
+    },
+    "features/fantasy/apothecary_halls.yml": {
+      "before": "d29095c9752eec2dc477edb98ee5f00c2d64679a57586a97fedf92fb472d1842",
+      "after": "31d10006184b0d2c265d9b5880cdb7c2661438f6a4fcc91d9a63ea6bb62dfe5a"
+    },
+    "structures/fantasy/fantasy_canyon_station.tesf": {
+      "before": "d926baaa5c33a7e861f121cdb10c9bcfedd865f19ac5918e334ee471aee74ada",
+      "after": "13646a2565ed72ea2c731f84ffdd2321b0f9c6c8a5337cf703426e096cce13b4"
+    },
+    "features/fantasy/canyon_stations.yml": {
+      "before": "ba0224c0879199f626b60ee7b412815f85a42c678fd374ac53b538a10cf3b73e",
+      "after": "23420af15dddccea5cf5d5b21f668ad11a6af8023e05676d2269e06c1a083bc7"
+    },
+    "structures/fantasy/fantasy_crystal_choir.tesf": {
+      "before": "3c9586a0c587d584e12c35f21b7b335f92cba1080e38339840f2a145c7119315",
+      "after": "497014a893d86969c301ca7147376f6a7d34bc95698007dfb979437874b779cd"
+    },
+    "features/fantasy/crystal_choirs.yml": {
+      "before": "e8c120feeb00d5419d6a216d3e79e2fab98082aea61345b3e809fdb81b6e21e3",
+      "after": "e8c120feeb00d5419d6a216d3e79e2fab98082aea61345b3e809fdb81b6e21e3"
+    }
+  },
+  "structures": {
+    "fantasy_apothecary_hall": {
+      "bounds_nonair": [
+        -30,
+        -2,
+        -26,
+        33,
+        34,
+        21
+      ],
+      "dimensions": [
+        64,
+        37,
+        48
+      ],
+      "explicit_cells": 46459,
+      "occupied_nonair": 24949,
+      "air_clearance": 21510,
+      "distinct_materials": 22,
+      "counts": {
+        "air": 21510,
+        "amethyst_block": 1,
+        "bookshelf": 603,
+        "bricks": 218,
+        "calcite": 5665,
+        "cauldron": 2,
+        "dark_oak_planks": 3546,
+        "dark_prismarine": 589,
+        "farmland": 3,
+        "glass": 1245,
+        "glass_pane": 4,
+        "lantern": 5,
+        "light_blue_stained_glass": 363,
+        "moss_block": 207,
+        "pink_petals": 47,
+        "quartz_bricks": 772,
+        "sea_lantern": 7,
+        "smooth_sandstone": 120,
+        "stone_bricks": 9470,
+        "stripped_dark_oak_log": 2075,
+        "sweet_berry_bush": 3,
+        "water": 1,
+        "wheat": 3
+      },
+      "voxel_sha256": "8490fab41efadff879fe8b725e858053880a14011c2fafa2145a149543d969b6",
+      "goals": [
+        [
+          "street entrance",
+          -10,
+          2,
+          -24
+        ],
+        [
+          "retail hall",
+          -10,
+          2,
+          -10
+        ],
+        [
+          "ingredient archive",
+          -10,
+          2,
+          10
+        ],
+        [
+          "brewing loft",
+          -21,
+          10,
+          6
+        ],
+        [
+          "covered link",
+          10,
+          2,
+          2
+        ],
+        [
+          "herbarium entrance",
+          22,
+          2,
+          -12
+        ],
+        [
+          "herb court",
+          22,
+          2,
+          13
+        ]
+      ],
+      "connected_components_6": 1,
+      "largest_component": 24949,
+      "water_cells": 1,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "bounds_all_writes": [
+        -30,
+        -2,
+        -26,
+        33,
+        34,
+        21
+      ],
+      "routes": {
+        "flat_walkable_cells": 7610,
+        "reachable_from_entry": 2916,
+        "goals": [
+          {
+            "label": "street entrance",
+            "position": [
+              -10,
+              2,
+              -24
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "retail hall",
+            "position": [
+              -10,
+              2,
+              -10
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "ingredient archive",
+            "position": [
+              -10,
+              2,
+              10
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "brewing loft",
+            "position": [
+              -21,
+              10,
+              6
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "covered link",
+            "position": [
+              10,
+              2,
+              2
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "herbarium entrance",
+            "position": [
+              22,
+              2,
+              -12
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "herb court",
+            "position": [
+              22,
+              2,
+              13
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "cuboids": 1490,
+      "script_sha256": "c532521dc3e9c2d0832011587afcad8a5161ed3ac6a9fce5877dac0c477b9161",
+      "maximum_origin_y": 285
+    },
+    "fantasy_canyon_station": {
+      "bounds_nonair": [
+        -42,
+        -8,
+        -39,
+        42,
+        49,
+        42
+      ],
+      "dimensions": [
+        85,
+        58,
+        82
+      ],
+      "explicit_cells": 96599,
+      "occupied_nonair": 78185,
+      "air_clearance": 18414,
+      "distinct_materials": 10,
+      "counts": {
+        "air": 18414,
+        "cut_red_sandstone": 12466,
+        "dark_oak_planks": 1068,
+        "gold_block": 28,
+        "light_blue_stained_glass": 890,
+        "quartz_bricks": 468,
+        "red_sandstone": 59910,
+        "sea_lantern": 26,
+        "smooth_quartz": 84,
+        "smooth_sandstone": 2888,
+        "stone_bricks": 357
+      },
+      "voxel_sha256": "277683b0b179bbaf987ed7d980671b801a2907d507950483a79e5578599ba7e1",
+      "goals": [
+        [
+          "caravan gate",
+          0,
+          2,
+          -37
+        ],
+        [
+          "trade court",
+          0,
+          2,
+          -29
+        ],
+        [
+          "west stalls",
+          -24,
+          2,
+          -20
+        ],
+        [
+          "east stalls",
+          24,
+          2,
+          -20
+        ],
+        [
+          "upper mosaic",
+          0,
+          10,
+          6
+        ],
+        [
+          "west stable",
+          -20,
+          10,
+          8
+        ],
+        [
+          "east guild",
+          20,
+          10,
+          8
+        ],
+        [
+          "summit entrance",
+          0,
+          20,
+          25
+        ],
+        [
+          "travellers hall",
+          0,
+          20,
+          34
+        ],
+        [
+          "service cellar",
+          -6,
+          2,
+          32
+        ]
+      ],
+      "connected_components_6": 1,
+      "largest_component": 78185,
+      "water_cells": 0,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "bounds_all_writes": [
+        -42,
+        -8,
+        -39,
+        42,
+        49,
+        42
+      ],
+      "routes": {
+        "flat_walkable_cells": 11041,
+        "reachable_from_entry": 6955,
+        "goals": [
+          {
+            "label": "caravan gate",
+            "position": [
+              0,
+              2,
+              -37
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "trade court",
+            "position": [
+              0,
+              2,
+              -29
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west stalls",
+            "position": [
+              -24,
+              2,
+              -20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east stalls",
+            "position": [
+              24,
+              2,
+              -20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "upper mosaic",
+            "position": [
+              0,
+              10,
+              6
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west stable",
+            "position": [
+              -20,
+              10,
+              8
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east guild",
+            "position": [
+              20,
+              10,
+              8
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "summit entrance",
+            "position": [
+              0,
+              20,
+              25
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "travellers hall",
+            "position": [
+              0,
+              20,
+              34
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "service cellar",
+            "position": [
+              -6,
+              2,
+              32
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "cuboids": 1656,
+      "script_sha256": "13646a2565ed72ea2c731f84ffdd2321b0f9c6c8a5337cf703426e096cce13b4",
+      "maximum_origin_y": 270
+    },
+    "fantasy_crystal_choir": {
+      "bounds_nonair": [
+        -36,
+        -4,
+        -45,
+        36,
+        40,
+        36
+      ],
+      "dimensions": [
+        73,
+        45,
+        82
+      ],
+      "explicit_cells": 147802,
+      "occupied_nonair": 69863,
+      "air_clearance": 77939,
+      "distinct_materials": 12,
+      "counts": {
+        "air": 77939,
+        "amethyst_block": 2003,
+        "bookshelf": 13,
+        "calcite": 287,
+        "dark_oak_planks": 15,
+        "deepslate_tiles": 12316,
+        "gold_block": 4,
+        "polished_deepslate": 30836,
+        "purple_stained_glass": 248,
+        "quartz_bricks": 2751,
+        "sea_lantern": 43,
+        "smooth_quartz": 3166,
+        "stone_bricks": 18181
+      },
+      "voxel_sha256": "63996ca0d1f3c6676e11370e29e757a7c9e9c34400faea0f4da2ca464d5a0e69",
+      "goals": [
+        [
+          "descent portal",
+          0,
+          2,
+          -41
+        ],
+        [
+          "nave mosaic",
+          0,
+          2,
+          0
+        ],
+        [
+          "west chapel",
+          -31,
+          2,
+          -16
+        ],
+        [
+          "east chapel",
+          31,
+          2,
+          5
+        ],
+        [
+          "choir dais",
+          0,
+          9,
+          20
+        ],
+        [
+          "west high gallery",
+          -22,
+          20,
+          6
+        ],
+        [
+          "east high gallery",
+          22,
+          20,
+          6
+        ]
+      ],
+      "connected_components_6": 1,
+      "largest_component": 69863,
+      "water_cells": 0,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "bounds_all_writes": [
+        -36,
+        -4,
+        -45,
+        36,
+        40,
+        36
+      ],
+      "routes": {
+        "flat_walkable_cells": 15701,
+        "reachable_from_entry": 5671,
+        "goals": [
+          {
+            "label": "descent portal",
+            "position": [
+              0,
+              2,
+              -41
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "nave mosaic",
+            "position": [
+              0,
+              2,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west chapel",
+            "position": [
+              -31,
+              2,
+              -16
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east chapel",
+            "position": [
+              31,
+              2,
+              5
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "choir dais",
+            "position": [
+              0,
+              9,
+              20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west high gallery",
+            "position": [
+              -22,
+              20,
+              6
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east high gallery",
+            "position": [
+              22,
+              20,
+              6
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "cuboids": 2060,
+      "script_sha256": "497014a893d86969c301ca7147376f6a7d34bc95698007dfb979437874b779cd",
+      "minimum_origin_y": -56,
+      "maximum_origin_y": 50
+    }
+  }
+}

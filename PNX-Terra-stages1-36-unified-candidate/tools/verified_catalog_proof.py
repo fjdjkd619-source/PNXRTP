@@ -10,6 +10,7 @@ BENCH_PACK = "archive-sha256:d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b
 ART_PACK = "archive-sha256:335d9d1072765bc6bac2a05af3ea94d8de2e0b5853002831d8ebebca6fca9c57"
 ROUTED_ART_PACK = "archive-sha256:1c321b925ce9796fc46eb5bcfc1bb224752f5b6ada6a0d54b8522c351dc7ad63"
 STUDY03_ART_PACK = "archive-sha256:0938753d0232ffe77f6ffcf92600a8b9adc01613f7dfd656118df2ccdc54ba6e"
+STUDY10_ART_PACK = "archive-sha256:8b48b53a28df4ca069df7c4320924ab3b8976353b093f524f2f1de4ab7072141"
 STUDY09_ART_PACK = "archive-sha256:df5560380883c7c551d23bcbf6c4714d198585f619c6e44cd4c4b7333e8a8860"
 CLEARANCE_ART_PACK = "archive-sha256:89532ff46c596ec56da6dcbc4b5ca8e0c597b9026e54b23494c17246249cd2b1"
 PROVIDER_RECOVERY_ART_PACK = "archive-sha256:d3ab7b2901b8b768e118d6307e48ecda07f21add8b912e4a25cc2cb68043824f"
@@ -18,7 +19,7 @@ STUDY07_ART_PACK = "archive-sha256:b7dfccdd5990d4008576878a46c09aacbdf2c03410e60
 STUDY06_ART_PACK = "archive-sha256:3e6d70e2f8034db5385a1be30dfe430301750e220b0523f4c7e6a4c4a634b08b"
 STUDY05_ART_PACK = "archive-sha256:a3bd07ca880323b2d6b2325801d5e14833bedaacbf9ee78887865d0ef9bcbdef"
 STUDY04_ART_PACK = "archive-sha256:c0137703b8f87ffe0780d5573cc5c364471ac697633e19dbd7dda659687c296c"
-ART_PACKS = (ART_PACK, ROUTED_ART_PACK, STUDY03_ART_PACK, STUDY04_ART_PACK, STUDY05_ART_PACK, STUDY06_ART_PACK, STUDY07_ART_PACK, STUDY08_ART_PACK, PROVIDER_RECOVERY_ART_PACK, CLEARANCE_ART_PACK, STUDY09_ART_PACK)
+ART_PACKS = (ART_PACK, ROUTED_ART_PACK, STUDY03_ART_PACK, STUDY04_ART_PACK, STUDY05_ART_PACK, STUDY06_ART_PACK, STUDY07_ART_PACK, STUDY08_ART_PACK, PROVIDER_RECOVERY_ART_PACK, CLEARANCE_ART_PACK, STUDY09_ART_PACK, STUDY10_ART_PACK)
 # Routed art changes only four feature lists and pinned addon constraints, not any script.
 ART_SCRIPTS = {
     'fantasy_star_dome': ('cf991181ad09613db322d67bacc5e4f752ecac82283947b215d2a77abf73637e', 66635),
@@ -91,6 +92,12 @@ STUDY09_SCRIPTS = {
     'fantasy_village': ('1f905313bfed02e8ee283e09b0a6fadc77fb794acdb0fafe49fdd593160d3f08', 64748),
 }
 
+STUDY10_SCRIPTS = {
+    'fantasy_apothecary_hall': ('c532521dc3e9c2d0832011587afcad8a5161ed3ac6a9fce5877dac0c477b9161', 46459),
+    'fantasy_canyon_station': ('13646a2565ed72ea2c731f84ffdd2321b0f9c6c8a5337cf703426e096cce13b4', 96599),
+    'fantasy_crystal_choir': ('497014a893d86969c301ca7147376f6a7d34bc95698007dfb979437874b779cd', 147802),
+}
+
 def verified_static_entry(pack_source: str, structure_id: str, entry: str | None) -> bool:
     if entry is None or "RUNTIME_BOUNDED_FALLBACK" in entry or "UNVERIFIED_DENY_ALL" in entry:
         return False
@@ -103,12 +110,14 @@ def verified_static_entry(pack_source: str, structure_id: str, entry: str | None
         authored = {**ART_SCRIPTS, **STUDY03_SCRIPTS, **STUDY04_SCRIPTS, **STUDY05_SCRIPTS, **STUDY06_SCRIPTS}
     if pack_source == STUDY07_ART_PACK:
         authored = {**ART_SCRIPTS, **STUDY03_SCRIPTS, **STUDY04_SCRIPTS, **STUDY05_SCRIPTS, **STUDY06_SCRIPTS, **STUDY07_SCRIPTS}
-    if pack_source in (STUDY08_ART_PACK, PROVIDER_RECOVERY_ART_PACK, CLEARANCE_ART_PACK, STUDY09_ART_PACK):
+    if pack_source in (STUDY08_ART_PACK, PROVIDER_RECOVERY_ART_PACK, CLEARANCE_ART_PACK, STUDY09_ART_PACK, STUDY10_ART_PACK):
         authored = {**ART_SCRIPTS, **STUDY03_SCRIPTS, **STUDY04_SCRIPTS, **STUDY05_SCRIPTS, **STUDY06_SCRIPTS, **STUDY07_SCRIPTS, **STUDY08_SCRIPTS}
-    if pack_source in (CLEARANCE_ART_PACK, STUDY09_ART_PACK):
+    if pack_source in (CLEARANCE_ART_PACK, STUDY09_ART_PACK, STUDY10_ART_PACK):
         authored = {**authored, **CLEARANCE_SCRIPTS}
-    if pack_source == STUDY09_ART_PACK:
+    if pack_source in (STUDY09_ART_PACK, STUDY10_ART_PACK):
         authored = {**authored, **STUDY09_SCRIPTS}
+    if pack_source == STUDY10_ART_PACK:
+        authored = {**authored, **STUDY10_SCRIPTS}
     if pack_source in ART_PACKS and structure_id in authored:
         sha, count = authored[structure_id]
         return (f"{pack_source}; exact literal authored voxel proof sha256={sha};" in entry

@@ -114,3 +114,5 @@ Study08: five additional independent authored regional landmarks integrated, 36 
 
 **Study09 active:** 41 авторских проекта, 328/328 native guarded trials, 299 плоских proxy routes, 60/60 природных base IDs. 10 новых природных площадок: 70/70 контрольных путей в q0, но только1/10 без неподдержанных колонок. Полная приёмка 0/150 и 0/60. [Детали](recovery-r16/art/STUDY09_RU.md).
 **WAL:** отдельный bounded grouped replay 174877 events, 189507/189507 native keys; принудительные срывы перед/после sync атомарного производного индекса подтвердили142/142 и183/183 относительно независимых префиксов. Не production, строгий420 всё ещё FAIL. [Детали](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/study07-grouped-derived-replay.md).
+
+**Study10:** 44 авторские структуры, 352/352 native guards, 323 flat route goals, 60/60 base biome IDs. 6 новых природных площадок: 48/48 q0 маршрутов, но0/6 полностью поддержаны. [Подробности](recovery-r16/art/STUDY10_RU.md). Study09 и исправление WAL прошли чистые CI52418600232/52419689984. Финальная художественная приёмка и реальная эксплуатация открыты.
