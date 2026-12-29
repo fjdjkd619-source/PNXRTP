@@ -50,6 +50,11 @@ public class UnsafeChunk {
         return this.chunk.tiles;
     }
 
+    private void requireNoHeldNativeEnvelopeUnsafeWrite(){
+        if(chunk.hasPersistentGenerationPublicationHold()&&chunk.requireGenerationPublicationHold().isNativeEnvelope())
+            throw new IllegalStateException("Held native envelope unsafe block writes are closed");
+    }
+
     private void setChanged() {
         this.chunk.changes.incrementAndGet();
         this.chunk.markNetworkPayloadStale();
@@ -156,6 +161,7 @@ public class UnsafeChunk {
     }
 
     public BlockState getAndSetBlockState(int x, int y, int z, BlockState blockstate, int layer) {
+        requireNoHeldNativeEnvelopeUnsafeWrite();
         ChunkSection section = getOrCreateSection(y >> 4);
         if (section == null) return BlockAir.STATE;
 
@@ -186,6 +192,7 @@ public class UnsafeChunk {
     }
 
     public void setBlockState(int x, int y, int z, BlockState blockstate, int layer) {
+        requireNoHeldNativeEnvelopeUnsafeWrite();
         ChunkSection section = getOrCreateSection(y >> 4);
         if (section == null) return;
 

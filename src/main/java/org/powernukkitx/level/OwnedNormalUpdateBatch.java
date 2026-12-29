@@ -19,6 +19,7 @@ public final class OwnedNormalUpdateBatch implements AutoCloseable {
     private final Map<Long,IChunk> owned;
     private final Level.ColdGenerationReservation coldReservation;
     private final Level.WarmGenerationEffects warmEffects;
+    private final Level.ColdNativeEnvelopeReservation nativeEnvelope;
     private final BeforeFirstEffect before;
     private final int total;
     private final CompletableFuture<Integer> drained=new CompletableFuture<>();
@@ -41,8 +42,13 @@ public final class OwnedNormalUpdateBatch implements AutoCloseable {
 
     OwnedNormalUpdateBatch(Map<Long,IChunk> exactOwned,int count,BeforeFirstEffect before,
             Level.ColdGenerationReservation coldReservation,Level.WarmGenerationEffects warmEffects){
-        this.owned=Map.copyOf(exactOwned);this.coldReservation=coldReservation;this.warmEffects=warmEffects;
-        if(coldReservation!=null&&warmEffects!=null)throw new IllegalArgumentException("Conflicting private effect scopes");
+        this(exactOwned,count,before,coldReservation,warmEffects,null);
+    }
+
+    OwnedNormalUpdateBatch(Map<Long,IChunk> exactOwned,int count,BeforeFirstEffect before,
+            Level.ColdGenerationReservation coldReservation,Level.WarmGenerationEffects warmEffects,Level.ColdNativeEnvelopeReservation nativeEnvelope){
+        this.owned=Map.copyOf(exactOwned);this.coldReservation=coldReservation;this.warmEffects=warmEffects;this.nativeEnvelope=nativeEnvelope;
+        if((coldReservation!=null?1:0)+(warmEffects!=null?1:0)+(nativeEnvelope!=null?1:0)>1)throw new IllegalArgumentException("Conflicting private effect scopes");
         if(owned.isEmpty()||count<1)throw new IllegalArgumentException("Empty owned normal batch");
         this.total=count;this.before=Objects.requireNonNull(before,"before");
     }
@@ -50,7 +56,8 @@ public final class OwnedNormalUpdateBatch implements AutoCloseable {
     IChunk expectedChunk(long hash){return owned.get(hash);}
     Level.ColdGenerationReservation coldReservation(){return coldReservation;}
     Level.WarmGenerationEffects warmEffects(){return warmEffects;}
-    boolean restrictedNativeEffects(){return coldReservation!=null||warmEffects!=null;}
+    Level.ColdNativeEnvelopeReservation nativeEnvelope(){return nativeEnvelope;}
+    boolean restrictedNativeEffects(){return coldReservation!=null||warmEffects!=null||nativeEnvelope!=null;}
     synchronized boolean beginEffect() throws Exception{
         if(failed||drained.isDone())return false;
         if(!started){

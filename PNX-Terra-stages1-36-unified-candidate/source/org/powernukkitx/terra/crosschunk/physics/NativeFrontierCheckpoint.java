@@ -185,6 +185,70 @@ public final class NativeFrontierCheckpoint {
             must(runningObservation.equals(observePhase(level,journal,world,requested,runningObservation.receipt(),physical,members,Map.of(),phase)),"role inspection changed raw/live RUNNING proof");
             nativeScope.requireExact();
         }
+        /** Test-only native dispatch. Roots come only from the actual
+         * revalidated WAL closure, never caller supplied positions. */
+        public org.powernukkitx.level.OwnedNormalUpdateBatch dispatchForFixture()throws Exception{
+            must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeDispatchTest")&&runningObservation!=null,
+                    "marked same-scope RUNNING dispatch fixture required");
+            var phase=runningObservation.phase();
+            must(runningObservation.equals(observePhase(level,journal,world,requested,runningObservation.receipt(),physical,members,Map.of(),phase)),
+                    "RUNNING observation changed before dispatch");
+            var source=ColdBoundaryWalEvidence.readPending(journal,runningObservation.receipt().owners(),world,requested,runningObservation.receipt().reach());
+            var boundaryPlan=InitialPhysicsOwnerClosure.planWithInboundBoundary(requested,source.projections());
+            must(boundaryPlan.complete(),"exact bidirectional dispatch closure incomplete");
+            var plan=boundaryPlan.direct();
+            must(plan.hasCompleteDirectClosure()&&plan.owners().equals(runningObservation.receipt().owners().owners())
+                    &&plan.activeRoots().size()==runningObservation.receipt().owners().activeRootCount(),"exact dispatch roots differ");
+            ColdBoundaryWalEvidence.verifyAgain(journal,source);
+            nativeScope.beginEffectOwnerInspection(phase);
+            // Reject both an exterior root and a direct crossing into an
+            // exterior subject before any effect batch can be admitted.
+            var outside=physical.keySet().stream().filter(p->!plan.owners().contains(p)).sorted().findFirst().orElseThrow();
+            var illegal=new org.powernukkitx.level.OwnedNormalUpdateBatch.Root(outside.x()*16+8,80,outside.z()*16+8);
+            try{nativeScope.enqueueEffectOwnerBatch(List.of(illegal),()->{});throw new IOException("exterior root admitted");}
+            catch(IllegalStateException refused){must(refused.getMessage().contains("retained complete chunk"),"unexpected exterior root refusal "+refused);}
+            var owner=plan.owners().stream().filter(p->Math.abs(p.x()-outside.x())+Math.abs(p.z()-outside.z())==1).findFirst().orElseThrow();
+            int x=owner.x()*16+(outside.x()<owner.x()?0:outside.x()>owner.x()?15:8);
+            int z=owner.z()*16+(outside.z()<owner.z()?0:outside.z()>owner.z()?15:8);
+            // Geometric preflight must refuse before inspecting material.
+            try{nativeScope.enqueueEffectOwnerBatch(List.of(new org.powernukkitx.level.OwnedNormalUpdateBatch.Root(x,80,z)),()->{});
+                throw new IOException("exterior crossing admitted");}
+            catch(IllegalStateException refused){must(refused.getMessage().contains("retained complete chunk"),"unexpected crossing refusal "+refused);}
+            nativeScope.requireInspection();
+            for(var c:physical.values()){
+                try{c.setBlockState(0,80,0,org.powernukkitx.block.BlockAir.STATE,0);throw new IOException("dispatch preflight admitted write");}
+                catch(IllegalStateException refused){must(refused.getMessage().contains("Held native envelope block writes"),"unexpected preflight setter refusal");}
+            }
+            return nativeScope.enqueueEffectOwnerBatch(plan.activeRoots().stream().map(r->new org.powernukkitx.level.OwnedNormalUpdateBatch.Root(r.x(),r.y(),r.z())).toList(),()->ColdBoundaryWalEvidence.verifyAgain(journal,source));
+        }
+        /** Only drained actual effects, never an ACK or settlement authority.
+         * Verify the still-unchanged durable RUNNING terrain and exterior
+         * live terrain from an independent native snapshot. */
+        public boolean dispatchDrainedForFixture()throws IOException{
+            must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeDispatchTest")&&runningObservation!=null,"marked dispatch fixture required");
+            if(!nativeScope.effectsDrained())return false;
+            var receipt=runningObservation.receipt();
+            var source=ColdBoundaryWalEvidence.readPending(journal,receipt.owners(),world,requested,receipt.reach());
+            receipt.verify(journal,world,requested,0,fixturePolicy(level,world),frontier(receipt.owners(),members));
+            var db=((LevelDBProvider)level.getProvider()).getStorage().getDb();
+            try(var snapshot=db.getSnapshot()){
+                var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+                ColdPendingNativePreflight.verifyRawLimbo(db,opt,physical.keySet());
+                for(var e:physical.entrySet()){
+                    var p=e.getKey();var c=e.getValue();var m=members.get(p);
+                    var extra=ColdPendingNativePreflight.compound(ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z()),1024*1024,"envelope extra"),false);
+                    must(extra.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(runningObservation.phase().encode())
+                        &&extra.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(runningObservation.hold().encode())
+                        &&extra.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode()),"dispatch changed durable metadata "+p);
+                    for(var unsupported:List.of(LevelDBKeyUtil.BLOCK_ENTITIES,LevelDBKeyUtil.ENTITIES,LevelDBKeyUtil.LEGACY_TERRAIN))
+                        must(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"dispatch persisted unexpected actors "+p);
+                    NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,m.ticks());
+                    must(ColdPendingNativePreflight.terrainDigest(p,c,db,opt,true).equals(m.terrain()),"dispatch escaped durable RUNNING terrain "+p);
+                    if(!receipt.owners().owners().contains(p))must(ColdPendingNativePreflight.terrainDigest(p,c,db,opt,false).equals(m.terrain()),"dispatch changed immutable exterior "+p);
+                }
+            }
+            ColdBoundaryWalEvidence.verifyAgain(journal,source);return true;
+        }
         @Override public void close(){nativeScope.close();}
     }
     public static ColdLease reserveFixture(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,

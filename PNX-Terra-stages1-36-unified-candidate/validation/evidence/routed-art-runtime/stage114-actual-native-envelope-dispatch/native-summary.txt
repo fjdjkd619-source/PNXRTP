@@ -1,0 +1,17 @@
+  20:10:44 [main] [INFO] [NativeActualStorageGroupHookProbe]: NATIVE_ENVELOPE_DISPATCH_ACCOUNTING direct=24 causal=48 actorCausal=48
+>   20:10:44 [main] [INFO] [NativeActualStorageGroupHookProbe]: NATIVE_ENVELOPE_DISPATCH_COLUMN x=303 z=303 blocks=[191:minecraft:gravel, 192:minecraft:gravel]
+>   20:10:44 [main] [INFO] [NativeActualStorageGroupHookProbe]: NATIVE_ENVELOPE_DISPATCH_COLUMN x=304 z=303 blocks=[191:minecraft:gravel]
+>   20:10:44 [main] [INFO] [NativeActualStorageGroupHookProbe]: NATIVE_ENVELOPE_DISPATCH_COLUMN x=303 z=304 blocks=[191:minecraft:gravel, 192:minecraft:gravel, 193:minecraft:gravel]
+>   20:10:44 [main] [INFO] [NativeActualStorageGroupHookProbe]: NATIVE_ENVELOPE_DISPATCH_COLUMN x=304 z=304 blocks=[191:minecraft:gravel, 192:minecraft:gravel]
+>   20:10:45 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_NATIVE_ENVELOPE_DISPATCH_PASS owners=4 boundary=8 nativeCells=2359296 direct=24 causal=48 actorCausal=48 ACK=0 rawBaseline=12 liveFinal=12 all held pins=12 no durable settlement
+  20:10:58 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_NATIVE_ENVELOPE_RUNNING_REOPEN_REFUSED owners=4 boundary=8 ACK=0 all held pins=0 no replay
+java.lang.IllegalStateException: Read-only WAL boundary differs from receipt
+>   20:11:35 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_NATIVE_ENVELOPE_DISPATCH_LATE_SOURCE_REFUSED direct=0 actorCausal=0 nativeCells=2359296 rawLiveBaseline=12 ACK=0 all held pins=12
+../stage114-legacy/seed/actual-hook.log:>   20:09:42 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_GROUP_HOOK_CORE_PUBLICATION_PASS owners=4 boundary=8 rawCells=2359296 liveEqual=12/12 ACK=12 no reentry
+../stage114-legacy/cold/actual-hook-cold.log:  20:10:00 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_GROUP_HOOK_COLD_PASS owners=4 boundary=8 rawCells=2359296 liveEqual=12/12 ACK=12 no reentry
+RAW_NATIVE_ENVELOPE_PHASE_TRANSITION_PASS pending12 running12 unchangedKnownKeys=588 present=205 onlyPhaseMetadataChanged
+RAW_NATIVE_ENVELOPE_PHASE_TRANSITION_PASS pending12 running12 unchangedKnownKeys=588 present=205 onlyPhaseMetadataChanged
+RAW_NATIVE_ENVELOPE_PHYSICAL owners=4/4 frontier=8/8
+RAW_NATIVE_ENVELOPE_PHYSICAL owners=4/4 frontier=8/8
+RAW_NATIVE_ENVELOPE_PHASE_TRANSITION_PASS pending12 running12 unchangedKnownKeys=588 present=205 onlyPhaseMetadataChanged
+RAW_NATIVE_ENVELOPE_PHYSICAL owners=4/4 frontier=8/8

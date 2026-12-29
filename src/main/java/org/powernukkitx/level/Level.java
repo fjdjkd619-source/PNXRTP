@@ -2319,7 +2319,9 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                     var permission=ownedVerticalGravel.get(id);
                     try {
                         if(permission!=null)ownedVerticalGravelTick.set(permission);
-                        if(permission!=null&&permission.batch().coldReservation()!=null)
+                        if(permission!=null&&permission.batch().nativeEnvelope()!=null)
+                            keepTicking=permission.batch().nativeEnvelope().inDispatchRuntime(()->!entity.closed&&entity.onUpdate(currentTick));
+                        else if(permission!=null&&permission.batch().coldReservation()!=null)
                             keepTicking=permission.batch().coldReservation().inPrivateRuntime(()->!entity.closed&&entity.onUpdate(currentTick));
                         else keepTicking = !entity.closed && entity.onUpdate(currentTick);
                         if(permission!=null&&permission.batch().warmEffects()!=null)permission.batch().warmEffects().requireExactActive();
@@ -3297,10 +3299,10 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                     if(!isYInRange(y))continue;
                     requireOwnedSubject(scoped,x,z);
                     Block direct=getBlock(x,y,z,0,false);
-                    if(scoped.warmEffects()!=null)requirePrivateColdNormalMaterial(direct,0);
+                    if(scoped.warmEffects()!=null||scoped.nativeEnvelope()!=null)requirePrivateColdNormalMaterial(direct,0);
                     descendants.add(new QueuedUpdate(direct,face,scoped,true,actorDerived));
                     if(getBlockState(x,y,z,1,false)!=BlockAir.STATE){
-                        if(scoped.warmEffects()!=null)throw new IllegalStateException("Unsupported private warm normal layer");
+                        if(scoped.warmEffects()!=null||scoped.nativeEnvelope()!=null)throw new IllegalStateException("Unsupported private warm normal layer");
                         descendants.add(new QueuedUpdate(getBlock(x,y,z,1,false),face,scoped,true,actorDerived));
                     }
                 }
@@ -3342,6 +3344,11 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         orderedRoots=List.copyOf(orderedRoots);
         Map<Long,IChunk> owned=Map.copyOf(retainedExactChunks);
         var cold=coldGenerationReservation==null?null:coldGenerationAccess.get();
+        var envelope=nativeEnvelopeAccess.get();
+        if(envelope!=null){
+            envelope.requireDispatchRoles();
+            if(cold!=null||warm!=null||envelope.batch!=null||!owned.equals(envelope.effectOwners()))throw new IllegalStateException("Native envelope batch owner mismatch");
+        }
         if(cold!=null){
             cold.requireExactActive();
             if(!owned.equals(cold.owners)||cold.coldBatch!=null)throw new IllegalStateException("Cold owned normal batch must be the one exact reservation batch");
@@ -3352,6 +3359,15 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         }
         if (orderedRoots.isEmpty() || orderedRoots.size()>4096 || owned.isEmpty() || owned.size()>64)
             throw new IllegalArgumentException("Owned normal update budget");
+        // In V2, validate the entire geometric owner closure before reading
+        // any native material, so a crossing cannot be masked by a material refusal.
+        if(envelope!=null)for(var root:orderedRoots){
+            Objects.requireNonNull(root,"root");
+            requireOwnedNormalChunk(owned,root.x(),root.z());
+            if(!isYInRange(root.y()))throw new IllegalArgumentException("Root outside dimension");
+            for(var face:BlockFace.getValues())if(isYInRange(Math.addExact(root.y(),face.getYOffset())))
+                requireOwnedNormalChunk(owned,Math.addExact(root.x(),face.getXOffset()),Math.addExact(root.z(),face.getZOffset()));
+        }
         // Prepare the full bounded list before publishing even one update.
         List<QueuedUpdate> subjects=new ArrayList<>(Math.min(orderedRoots.size()*6,24576));
         for (var root:orderedRoots) {
@@ -3363,20 +3379,21 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                 if (!isYInRange(y)) continue;
                 requireOwnedNormalChunk(owned,x,z);
                 Block direct=getBlock(x,y,z,0,false);
-                if(cold!=null||warm!=null)requirePrivateColdNormalMaterial(direct,0);
+                if(cold!=null||warm!=null||envelope!=null)requirePrivateColdNormalMaterial(direct,0);
                 subjects.add(new QueuedUpdate(direct,face));
                 if (getBlockState(x,y,z,1,false)!=BlockAir.STATE){
-                    if(cold!=null||warm!=null)throw new IllegalStateException("Unsupported private native normal layer");
+                    if(cold!=null||warm!=null||envelope!=null)throw new IllegalStateException("Unsupported private native normal layer");
                     subjects.add(new QueuedUpdate(getBlock(x,y,z,1,false),face));
                 }
             }
         }
         if(subjects.isEmpty())throw new IllegalArgumentException("No valid direct normal update subjects");
-        var batch=new OwnedNormalUpdateBatch(owned,subjects.size(),beforeFirstEffect,cold,warm);
+        var batch=new OwnedNormalUpdateBatch(owned,subjects.size(),beforeFirstEffect,cold,warm,envelope);
         synchronized (normalUpdateQueue) {
             if (isClosing()) throw new RejectedExecutionException("Level is closing");
             if(cold!=null)cold.coldBatch=batch;
             if(warm!=null)warm.batch=batch;
+            if(envelope!=null)envelope.batch=batch;
             for (var subject:subjects)
                 normalUpdateQueue.add(new QueuedUpdate(subject.block,subject.neighbor,batch));
         }
@@ -3400,6 +3417,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
     private void requireOwnedSubject(OwnedNormalUpdateBatch owner,int x,int z){
         if(owner.warmEffects()!=null)owner.warmEffects().requireExactActive();
+        if(owner.nativeEnvelope()!=null)owner.nativeEnvelope().requireDispatchRoles();
         long hash=chunkHash(x>>4,z>>4);
         IChunk expected=owner.expectedChunk(hash);
         if(expected==null||getChunkIfLoaded(x>>4,z>>4)!=expected||!expected.isLoaded()||(!expected.isInitiated()&&!isScopedColdGenerationOwner(expected))
@@ -3412,6 +3430,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         try{
             if(owner.coldReservation()!=null){
                 owner.coldReservation().inPrivateRuntime(()->{processOwnedNormalUpdateScoped(queued);return null;});
+            }else if(owner.nativeEnvelope()!=null){
+                owner.nativeEnvelope().inDispatchRuntime(()->{processOwnedNormalUpdateScoped(queued);return null;});
             }else processOwnedNormalUpdateScoped(queued);
         }catch(Exception|StackOverflowError failure){
             owner.fail(failure);log.error("Private cold normal scope failed in level {}",getName(),failure);
@@ -3422,6 +3442,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         var owner=queued.owner;
         try {
             if(owner.warmEffects()!=null)owner.warmEffects().requireExactActive();
+            if(owner.nativeEnvelope()!=null)owner.nativeEnvelope().requireDispatchRoles();
             var subject=queued.ownedSubject;
             int x=subject.x(),y=subject.y(),z=subject.z();
             long hash=chunkHash(x>>4,z>>4);
@@ -3434,13 +3455,14 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                     ||expected.getGenerationState()!=ChunkGenerationState.COMPLETE||!isChunkInUse(hash))
                 throw new IllegalStateException("Owned normal update lost exact retained chunk during callback");
             if(owner.warmEffects()!=null)owner.warmEffects().requireExactActive();
+            if(owner.nativeEnvelope()!=null)owner.nativeEnvelope().requireDispatchRoles();
             if(ownedNormalEffect.get()!=null)throw new IllegalStateException("Nested owned normal effect");
             ownedNormalEffect.set(owner);
             if(queued.actorCausal)ownedActorNormalEffect.set(Boolean.TRUE);
             try {
                 Block block=getBlock(x,y,z,subject.layer(),false);
                 if(owner.restrictedNativeEffects())requirePrivateColdNormalMaterial(block,subject.layer());
-                if(owner.warmEffects()!=null&&getBlockState(x,y,z,1,false)!=BlockAir.STATE)throw new IllegalStateException("Warm native secondary layer changed");
+                if((owner.warmEffects()!=null||owner.nativeEnvelope()!=null)&&getBlockState(x,y,z,1,false)!=BlockAir.STATE)throw new IllegalStateException("Warm native secondary layer changed");
                 boolean cancelled=false;
                 if(!BlockUpdateEvent.getHandlers().isEmpty()){
                     BlockUpdateEvent event=new BlockUpdateEvent(block);
@@ -3453,6 +3475,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                 }
             } finally { ownedNormalEffect.remove();ownedActorNormalEffect.remove(); }
             if(owner.warmEffects()!=null)owner.warmEffects().requireExactActive();
+            if(owner.nativeEnvelope()!=null)owner.nativeEnvelope().requireDispatchRoles();
             if(queued.actorCausal)owner.actorCausalProcessed();else if(queued.causal)owner.causalProcessed();else owner.processed();
         }catch(Throwable failure){
             owner.fail(failure);
@@ -3594,6 +3617,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     private volatile ColdGenerationReservation coldGenerationReservation;
     private final ThreadLocal<ColdGenerationReservation> coldGenerationAccess=new ThreadLocal<>();
     private volatile ColdNativeEnvelopeReservation coldNativeEnvelopeReservation;
+    private final ThreadLocal<ColdNativeEnvelopeReservation> nativeEnvelopeAccess=new ThreadLocal<>();
 
     /** Full exact V2 physical envelope retention, no activation or effect
      * ownership. A single exclusive Level reservation arbitrates even
@@ -3641,7 +3665,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private final GenerationPublicationHold hold;
         private final Map<Long,Chunk> members;
         private final Thread ownerThread;
-        private boolean closed,activationPreparing,inspectionActive;
+        private boolean closed,activationPreparing,inspectionActive,dispatchActive;
+        private OwnedNormalUpdateBatch batch;
         private GenerationEnvelopePhaseReceipt runningPhase;
         private ColdNativeEnvelopeReservation(Level level,GenerationPublicationHold hold,Map<Long,Chunk> members,Thread ownerThread){
             this.level=level;this.hold=hold;this.members=members;this.ownerThread=ownerThread;
@@ -3697,6 +3722,11 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         }
         private boolean isEffectRole(Chunk c){return hold.effectOwners().contains(new GenerationPublicationHold.Owner(c.getX(),c.getZ()));}
         public void requireInspection(){
+            if(dispatchActive)throw new IllegalStateException("Dispatch cannot be rolled back as inspection");
+            requireActivatedRoles();
+            if(level.hasQueuedNormalUpdatesForNativeEnvelope(hold,members.values()))throw new IllegalStateException("Envelope inspection queue changed");
+        }
+        private void requireActivatedRoles(){
             requireThread();
             if(!inspectionActive||closed||level.coldNativeEnvelopeReservation!=this||level.isClosing()||!level.getServer().getOnlinePlayers().isEmpty()||!level.getPlayers().isEmpty()
                     ||!BlockUpdateEvent.getHandlers().isEmpty()||!BlockChangeEvent.getHandlers().isEmpty()
@@ -3709,7 +3739,69 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                         ||!(isEffectRole(c)?c.matchesPrivateColdGenerationRuntime(this,hold):c.matchesColdNativeEnvelopeCheckpoint(this,hold)))
                     throw new IllegalStateException("Envelope role/phase changed during inspection");
             }
-            if(level.hasQueuedNormalUpdatesForNativeEnvelope(hold,members.values()))throw new IllegalStateException("Envelope inspection queue changed");
+        }
+        private Map<Long,IChunk> effectOwners(){
+            Map<Long,IChunk> result=new HashMap<>();
+            for(var e:members.entrySet())if(isEffectRole(e.getValue()))result.put(e.getKey(),e.getValue());
+            return Map.copyOf(result);
+        }
+        private boolean ownsDispatchRole(Chunk c){
+            return dispatchActive&&inspectionActive&&!closed&&level.coldNativeEnvelopeReservation==this
+                    &&Thread.currentThread()==ownerThread&&members.get(c.getIndex())==c&&isEffectRole(c)
+                    &&level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())==c&&c.matchesPrivateColdGenerationRuntime(this,hold);
+        }
+        private void requireDispatchRoles(){
+            if(!dispatchActive)throw new IllegalStateException("Native envelope dispatch is closed");
+            requireActivatedRoles();
+        }
+        private <T> T inDispatchRuntime(java.util.concurrent.Callable<T> operation)throws Exception{
+            requireDispatchRoles();
+            if(level.nativeEnvelopeAccess.get()!=null||level.coldGenerationAccess.get()!=null)
+                throw new IllegalStateException("Nested native envelope dispatch");
+            level.nativeEnvelopeAccess.set(this);
+            try{T result=operation.call();requireDispatchRoles();return result;}
+            finally{level.nativeEnvelopeAccess.remove();}
+        }
+        /** One exact batch from the same live verified RUNNING scope. No generic
+         * callable is exposed to the adapter; native callbacks own write authority. */
+        public OwnedNormalUpdateBatch enqueueEffectOwnerBatch(List<OwnedNormalUpdateBatch.Root> roots,
+                OwnedNormalUpdateBatch.BeforeFirstEffect verifySource)throws Exception{
+            Objects.requireNonNull(verifySource,"exact source verification");
+            requireInspection();dispatchActive=true;
+            try{
+                return inDispatchRuntime(()->level.enqueueOwnedNormalUpdates(roots,effectOwners(),()->{
+                    requireDispatchRoles();
+                    if(batch==null||batch.hasStarted()||batch.hasFailed())throw new IllegalStateException("Native envelope batch already started");
+                    int inspected=0,direct=0;
+                    for(var update:level.normalUpdateQueue){
+                        if(++inspected>24576)throw new IllegalStateException("Native envelope normal queue inspection budget");
+                        int x=update.owner==null?update.block.getFloorX():update.ownedSubject.x();
+                        int z=update.owner==null?update.block.getFloorZ():update.ownedSubject.z();
+                        if(!members.containsKey(chunkHash(x>>4,z>>4)))continue;
+                        if(update.owner!=batch||update.causal||update.actorCausal)throw new IllegalStateException("Foreign native envelope normal subject");
+                        direct++;
+                    }
+                    if(direct!=batch.total()-1)throw new IllegalStateException("Native envelope before-first queue differs");
+                    verifySource.run();
+                    requireDispatchRoles();
+                },null));
+            }catch(Exception|Error failure){
+                // Failed preflight has not queued effects; inspect/cleanup only.
+                // Any failure after queue admission remains quarantined.
+                if(batch==null)dispatchActive=false;
+                throw failure;
+            }
+        }
+        public boolean effectsDrained(){
+            requireDispatchRoles();
+            if(batch==null||batch.hasFailed())throw new IllegalStateException("Native envelope batch missing or failed");
+            if(!batch.hasStarted()||!batch.drained().isDone()||!batch.synchronousCascadesDrained().isDone()||batch.actorCascadesPending()!=0)return false;
+            for(var p:level.ownedVerticalGravel.values())if(p.batch()==batch||members.get(p.chunk().getIndex())==p.chunk())return false;
+            for(var c:members.values())if(isEffectRole(c)&&!c.isPrivateColdRuntimeSettled(this,hold))
+                throw new IllegalStateException("Native envelope effect owner not settled");
+            if(level.hasQueuedNormalUpdatesForNativeEnvelope(hold,members.values()))
+                throw new IllegalStateException("Native envelope normal effects remain queued");
+            return true;
         }
         public void finishEffectOwnerInspection(){
             requireInspection();
@@ -3736,7 +3828,9 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     @ApiStatus.Internal
     public boolean isScopedColdGenerationOwner(IChunk chunk){
         var reservation=coldGenerationAccess.get();
-        return reservation!=null&&chunk instanceof Chunk c&&reservation.ownsActive(c);
+        if(reservation!=null&&chunk instanceof Chunk c&&reservation.ownsActive(c))return true;
+        var scope=nativeEnvelopeAccess.get();
+        return scope!=null&&chunk instanceof Chunk c&&scope.ownsDispatchRole(c);
     }
 
     @ApiStatus.Internal
@@ -3745,7 +3839,26 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         return reservation!=null&&reservation.settling&&reservation.ownsActive(chunk);
     }
 
+    private boolean hasPrivateColdAccess(){return coldGenerationAccess.get()!=null||nativeEnvelopeAccess.get()!=null;}
+    /** Only the actual owned native block update or admitted exact vertical
+     * actor tick can write an active effect member. Preflight cannot mutate. */
+    @ApiStatus.Internal
+    public boolean allowsNativeEnvelopeEffectWrite(Chunk c,BlockState next,int layer){
+        var scope=nativeEnvelopeAccess.get();
+        if(scope==null||!scope.ownsDispatchRole(c)||scope.batch==null||layer!=0||!Set.of(BlockID.AIR,BlockID.STONE,BlockID.GRAVEL).contains(next.getIdentifier()))return false;
+        var actor=ownedVerticalGravelTick.get();
+        return ownedNormalEffect.get()==scope.batch||actor!=null&&actor.batch()==scope.batch;
+    }
     private Chunk scopedColdChunk(int x,int z,boolean required){
+        var envelope=nativeEnvelopeAccess.get();
+        if(envelope!=null){
+            var member=envelope.members.get(chunkHash(x,z));
+            if(member==null||!envelope.ownsDispatchRole(member)){
+                if(required)throw new IllegalStateException("Native envelope access escaped effect owners");
+                return null;
+            }
+            return member;
+        }
         var reservation=coldGenerationAccess.get();
         if(reservation==null)return null;
         var c=reservation.owners.get(chunkHash(x,z));
@@ -4723,7 +4836,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     }
 
     public Block getTickCachedBlock(int x, int y, int z, int layer, boolean load) {
-        if(coldGenerationReservation!=null&&coldGenerationAccess.get()!=null)return getBlock(x,y,z,layer,load);
+        if(hasPrivateColdAccess())return getBlock(x,y,z,layer,load);
         var cold=coldGenerationReservation;
         if(cold!=null&&cold.owners.containsKey(chunkHash(x>>4,z>>4)))return getBlock(x,y,z,layer,load);
         // Deliberately not computeIfAbsent: this runs for every block an entity touches every tick,
@@ -4790,7 +4903,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
      * not available, which is what {@link #getBlock(int, int, int, int, boolean)} resolves to there
      */
     public BlockState getBlockState(int x, int y, int z, int layer, boolean load) {
-        if(coldGenerationReservation!=null&&coldGenerationAccess.get()!=null)scopedColdChunk(x>>4,z>>4,true);
+        if(hasPrivateColdAccess())scopedColdChunk(x>>4,z>>4,true);
         if (!isYInRange(y)) {
             return BlockAir.STATE;
         }
@@ -6812,7 +6925,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     }
 
     public IChunk getChunkIfLoaded(int chunkX, int chunkZ) {
-        if(coldGenerationReservation!=null&&coldGenerationAccess.get()!=null)return scopedColdChunk(chunkX,chunkZ,false);
+        if(hasPrivateColdAccess())return scopedColdChunk(chunkX,chunkZ,false);
         IChunk chunk = this.getPhysicalChunkIfLoaded(chunkX, chunkZ);
 
         if (chunk instanceof Chunk concreteChunk
@@ -6999,7 +7112,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     }
 
     public boolean isChunkLoaded(int x, int z) {
-        if(coldGenerationReservation!=null&&coldGenerationAccess.get()!=null)return scopedColdChunk(x,z,false)!=null;
+        if(hasPrivateColdAccess())return scopedColdChunk(x,z,false)!=null;
         // A provider can retain an uninitialized, quarantined physical owner.
         // Do not advertise that owner as a normally loaded chunk.
         IChunk loaded = this.requireProvider().getLoadedChunk(x, z);
@@ -7528,7 +7641,9 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                     ||!chunk.hasPersistentGenerationPublicationHold()
                     ||!chunk.requireGenerationPublicationHold().equals(permission.hold()))
                 throw new IllegalStateException("Owned vertical gravel lost its exact actor/group identity");
-            if(permission.batch().coldReservation()!=null)
+            if(permission.batch().nativeEnvelope()!=null)
+                permission.batch().nativeEnvelope().inDispatchRuntime(()->{requireOwnedSubject(permission.batch(),entity.getFloorX(),entity.getFloorZ());return null;});
+            else if(permission.batch().coldReservation()!=null)
                 permission.batch().coldReservation().inPrivateRuntime(()->{requireOwnedSubject(permission.batch(),entity.getFloorX(),entity.getFloorZ());return null;});
             else requireOwnedSubject(permission.batch(),entity.getFloorX(),entity.getFloorZ());
             return true;
@@ -7653,6 +7768,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     public boolean isChunkInUse(long hash) {
         var cold=coldGenerationReservation;
         if(cold!=null && cold.owners.containsKey(hash))return true;
+        var envelope=coldNativeEnvelopeReservation;
+        if(envelope!=null&&envelope.members.containsKey(hash))return true;
         if (isSpawnChunk(getHashX(hash), getHashZ(hash))) {
             return true;
         }
@@ -7684,7 +7801,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     }
 
     public IChunk getChunk(int chunkX, int chunkZ, boolean create) {
-        if(coldGenerationReservation!=null&&coldGenerationAccess.get()!=null)return scopedColdChunk(chunkX,chunkZ,true);
+        if(hasPrivateColdAccess())return scopedColdChunk(chunkX,chunkZ,true);
         long index = Level.chunkHash(chunkX, chunkZ);
         IChunk chunk = this.requireProvider().getLoadedChunk(index);
         if (chunk == null) {
@@ -7723,7 +7840,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
 
     public CompletableFuture<IChunk> getChunkAsync(int chunkX, int chunkZ, boolean create) {
-        if(coldGenerationReservation!=null&&coldGenerationAccess.get()!=null)return CompletableFuture.failedFuture(new IllegalStateException("Asynchronous private cold access refused"));
+        if(hasPrivateColdAccess())return CompletableFuture.failedFuture(new IllegalStateException("Asynchronous private cold access refused"));
         if (this.closing.get()) {
             return CompletableFuture.failedFuture(new RejectedExecutionException("Level is closing"));
         }
@@ -7801,7 +7918,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     }
 
     public boolean loadChunk(int x, int z, boolean generate) {
-        if(coldGenerationReservation!=null&&coldGenerationAccess.get()!=null)return scopedColdChunk(x,z,false)!=null;
+        if(hasPrivateColdAccess())return scopedColdChunk(x,z,false)!=null;
         long index = Level.chunkHash(x, z);
         IChunk loaded = this.requireProvider().getLoadedChunk(index);
         if (loaded != null) {

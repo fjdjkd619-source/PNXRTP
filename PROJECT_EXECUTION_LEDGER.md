@@ -1032,3 +1032,6 @@ Actual four private initialized effect roles, eight exterior frozen, all writes 
 
 ### Stage113 — independent revised Everbloom native variant
 Exact private geometry and six authored chance tables, actual natural terrain root verified 288275+3 support and8 actors/6 markers/10 selected stacks, all40 native route goals; three positive modes and four zero-write rejection modes. Art source separate and unaccepted, active Study11 not modified. P0 next actual restricted effect dispatch/settlement.
+
+### Stage114 — real restricted V2 native dispatch
+Actual positive native normal24, causal48, actor48, eight landed, all12 native live final and raw baseline exact, exterior8 immutable, no ACK/settlement. Late WAL mutation after queue admission before first native callback refused zero native effects. Independent stopped raw588 known keys unchanged except phase; reopened RUNNING cannot replay. Legacy V3 full ACK12 passes. Next atomic held SETTLED and independently proven release. Art source drafts separate; exact19 profile source validator green, registry stale expected list detected and agent fixed pending independent rerun.

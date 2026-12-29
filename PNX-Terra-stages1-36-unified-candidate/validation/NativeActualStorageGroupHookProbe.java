@@ -36,6 +36,8 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static final boolean ENVELOPE_ONLY=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeOnlyTest");
     static final boolean ENVELOPE_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeMutationTest");
     static final boolean ENVELOPE_RUNNING=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeRunningTest");
+    static final boolean ENVELOPE_DISPATCH=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeDispatchTest");
+    static final boolean ENVELOPE_DISPATCH_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeDispatchMutationTest");
     static final boolean ENVELOPE_ACTIVATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeActivationTest");
     static final boolean RECEIPT_ONLY=Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptOnlyTest");
     static final boolean RECEIPT_MUTATION=Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptMutationTest");
@@ -147,7 +149,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             }
             FixtureWarmGroupPublication.install(level,gen.runtime,REQUESTED,OWNERS,BOUNDARY,exact->{
                 var expected=new TreeMap<ChunkPos,String>();
-                for(var e:exact.entrySet())expected.put(e.getKey(),hash(e.getValue(),!RECEIPT_ONLY,false));
+                for(var e:exact.entrySet())expected.put(e.getKey(),hash(e.getValue(),!RECEIPT_ONLY||ENVELOPE_DISPATCH,false));
                 yes(gen.boundaryBaseline.keySet().equals(BOUNDARY),"native frontier actual storage callbacks missing");var allExpected=new TreeMap<>(expected);allExpected.putAll(gen.boundaryBaseline);
                 StringBuilder rows=new StringBuilder();for(var e:allExpected.entrySet())rows.append(e.getKey().x()).append('\t').append(e.getKey().z()).append('\t').append(e.getValue()).append('\n');
                 Files.writeString(Path.of("independent-final.tsv"),rows,StandardOpenOption.CREATE_NEW);
@@ -219,7 +221,9 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                 catch(IllegalArgumentException refused){yes(refused.getMessage().contains("Incomplete native cold envelope"),"wrong incomplete scope rejection");}
                 yes(physical.values().stream().noneMatch(Chunk::hasGenerationCheckpointPin),"incomplete scope pinned prefix");
                 long cells;
-                try(var lease=NativeFrontierCheckpoint.reserveFixture(level,j,world,REQUESTED,receipt,physical,members)){
+                var lease=NativeFrontierCheckpoint.reserveFixture(level,j,world,REQUESTED,receipt,physical,members);
+                boolean retainedForDispatch=false;
+                try{
                     var observed=lease.proof();cells=observed.cells();
                     yes(cells==2359296&&observed.hold().isNativeEnvelope()&&observed.hold().effectOwners().size()==4&&observed.hold().owners().size()==12,"exact native envelope scope");
                     yes(physical.values().stream().allMatch(Chunk::hasGenerationCheckpointPin),"physical pins missing");
@@ -233,6 +237,11 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                     catch(IllegalStateException refused){yes(refused.getMessage().contains("Held native envelope block writes"),"wrong held setter rejection");}
                     try{c.getAndSetBlockState(0,80,0,org.powernukkitx.block.BlockAir.STATE,0);throw new AssertionError("getAndSet wrote held exterior");}
                     catch(IllegalStateException refused){yes(refused.getMessage().contains("Held native envelope block writes"),"wrong held getAndSet rejection");}
+                    var unsafe=new org.powernukkitx.level.format.UnsafeChunk(c);
+                    try{unsafe.setBlockState(0,80,0,org.powernukkitx.block.BlockAir.STATE,0);throw new AssertionError("unsafe setter wrote held exterior");}
+                    catch(IllegalStateException refused){yes(refused.getMessage().contains("Held native envelope unsafe block writes"),"wrong unsafe setter rejection");}
+                    try{unsafe.getAndSetBlockState(0,80,0,org.powernukkitx.block.BlockAir.STATE,0);throw new AssertionError("unsafe getAndSet wrote held exterior");}
+                    catch(IllegalStateException refused){yes(refused.getMessage().contains("Held native envelope unsafe block writes"),"wrong unsafe getAndSet rejection");}
                     var foreign=CompletableFuture.supplyAsync(()->{try{lease.proof();return false;}catch(IllegalStateException refused){return refused.getMessage().contains("Foreign cold native envelope thread");}}).join();
                     yes(foreign,"foreign thread gained lease");
                     lease.verifyAgain();
@@ -241,12 +250,23 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                         yes(running.phase().phase()==org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.Phase.RUNNING&&running.cells()==cells,"RUNNING atomic readback");
                         try{lease.proof();throw new AssertionError("expired PENDING lease remained usable");}
                         catch(IllegalStateException refused){yes(refused.getMessage().contains("PENDING observation expired"),"wrong stale lease refusal");}
+                        if(ENVELOPE_DISPATCH){
+                            var batch=lease.dispatchForFixture();
+                            retainedForDispatch=true;
+                            if(ENVELOPE_DISPATCH_MUTATION){
+                                var q=new TreeSet<>(BOUNDARY).getFirst();int x=q.x()*16+8,z=q.z()*16+8;
+                                j.appendPlacement(new PlacementRecord(new PlacementKey(world,20261228,q,"private_group_fixture","dispatch_after_admission_mutation",x,80,z,0,2),
+                                    List.of(new BlockWrite(x,80,z,0,PnxBlockStateCodec.encode(org.powernukkitx.block.BlockAir.STATE))),List.of(),List.of()));
+                                getServer().getScheduler().scheduleDelayedTask(this,()->observeEnvelopeDispatchMutation(level,gen,batch,physical,members),20);
+                            }else getServer().getScheduler().scheduleDelayedTask(this,()->observeEnvelopeDispatch(level,gen,lease,batch,physical,0),20);
+                            return;
+                        }
                         if(ENVELOPE_ACTIVATION){
                             lease.inspectEffectOwnerRolesForFixture();
                             yes(physical.values().stream().noneMatch(Chunk::hasPrivateColdGenerationRuntime),"inspection leaked internal activation");
                         }
                     }
-                }
+                }finally{if(!retainedForDispatch)lease.close();}
                 yes(j.stats().appliedChunkCount()==0&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"lease escaped quarantine or leaked pins");
                 if(ENVELOPE_RUNNING){
                     var running=org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.pending(hold).begin();
@@ -301,6 +321,49 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                 getLogger().info((RECEIPT_MUTATION?"ACTUAL_V4_BOUNDARY_CHANGED_REFUSED":"ACTUAL_V4_BOUNDARY_PENDING_COLD_PASS")+" owners=4 boundary=8 rawCells=786432 ACK=0 V3 refusal no native mutation");
             }catch(Throwable bad){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",bad);}
         }));
+    }
+    void observeEnvelopeDispatchMutation(Level level,HookGenerator gen,org.powernukkitx.level.OwnedNormalUpdateBatch batch,Map<ChunkPos,Chunk> physical,Map<ChunkPos,NativeFrontierCheckpoint.Member> members){
+        try{
+            yes(batch.hasFailed()&&!batch.hasStarted()&&batch.drained().isCompletedExceptionally()&&batch.actorCascadesProcessed()==0,"mutated source admitted dispatch");
+            try{batch.drained().join();throw new AssertionError("mutation did not poison direct batch");}
+            catch(CompletionException refused){String reason=refused.toString();for(Throwable cause=refused.getCause();cause!=null;cause=cause.getCause())reason+=" "+cause;
+                yes(reason.contains("Cold boundary evidence changed")||reason.contains("Boundary WAL projection changed")||reason.contains("Boundary WAL changed")||reason.contains("receipt does not match")||reason.contains("Read-only WAL boundary differs from receipt")||reason.contains("Incomplete or changed bidirectional owner closure"),"unexpected source mutation reason "+reason);}
+            for(var e:physical.entrySet()){
+                var p=e.getKey();var c=e.getValue();
+                yes(hash(c,false,true).equals(members.get(p).terrain())&&hash(c,false,false).equals(members.get(p).terrain()),"source mutation changed native terrain "+p);
+                yes(c.hasGenerationCheckpointPin()&&c.hasPersistentGenerationPublicationHold()&&!c.isAvailable()&&!c.isInitiated()&&level.getChunkIfLoaded(p.x(),p.z())==null,"source mutation escaped quarantine");
+                yes(c.hasPrivateColdGenerationRuntime()==OWNERS.contains(p),"source mutation changed native role");
+            }
+            yes(!level.hasQueuedNormalUpdatesForNativeEnvelope(physical.values().iterator().next().requireGenerationPublicationHold(),physical.values())&&gen.runtime.journal().stats().appliedChunkCount()==0,"mutated batch queue or ACK leaked");
+            getLogger().info("ACTUAL_NATIVE_ENVELOPE_DISPATCH_LATE_SOURCE_REFUSED direct=0 actorCausal=0 nativeCells=2359296 rawLiveBaseline=12 ACK=0 all held pins=12");
+        }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
+    }
+    void observeEnvelopeDispatch(Level level,HookGenerator gen,NativeFrontierCheckpoint.ColdLease lease,org.powernukkitx.level.OwnedNormalUpdateBatch batch,Map<ChunkPos,Chunk> physical,int round){
+        try{
+            if(!lease.dispatchDrainedForFixture()){
+                yes(round<30,"native envelope dispatch did not drain");
+                getServer().getScheduler().scheduleDelayedTask(this,()->observeEnvelopeDispatch(level,gen,lease,batch,physical,round+1),20);return;
+            }
+            var expected=new TreeMap<ChunkPos,String>();for(String row:Files.readAllLines(Path.of("independent-final.tsv"))){
+                var f=row.split("\\t");expected.put(new ChunkPos(Integer.parseInt(f[0]),Integer.parseInt(f[1])),f[2]);}
+            getLogger().info("NATIVE_ENVELOPE_DISPATCH_ACCOUNTING direct="+batch.drained().join()+" causal="+batch.synchronousCascadesDrained().join()+" actorCausal="+batch.actorCascadesProcessed());
+            for(var col:NativeFencedInitialPhysicsGroupProbe.COLUMNS){
+                var c=physical.get(ChunkPos.fromBlock(col.x(),col.z()));
+                var actual=new ArrayList<String>();for(int y=191;y<=200;y++)if(c.getBlockState(col.x()&15,y,col.z()&15,0)!=org.powernukkitx.block.BlockAir.STATE)
+                    actual.add(y+":"+c.getBlockState(col.x()&15,y,col.z()&15,0).getIdentifier());
+                getLogger().info("NATIVE_ENVELOPE_DISPATCH_COLUMN x="+col.x()+" z="+col.z()+" blocks="+actual);
+            }
+            int altered=0;for(var e:physical.entrySet()){
+                var p=e.getKey();var c=e.getValue();
+                yes(hash(c,false,false).equals(expected.get(p)),"live independent native effect terrain mismatch "+p);
+                if(!hash(c,false,true).equals(expected.get(p)))altered++;
+                yes(c.hasGenerationCheckpointPin()&&c.hasPersistentGenerationPublicationHold()&&!c.isAvailable()&&!c.isInitiated()&&level.getChunkIfLoaded(p.x(),p.z())==null,"dispatch escaped visibility");
+                yes(c.hasPrivateColdGenerationRuntime()==OWNERS.contains(p),"dispatch role changed");
+            }
+            yes(altered==4&&gen.runtime.journal().stats().appliedChunkCount()==0,"no durable mutation or ACK before settlement");
+            yes(batch.drained().join()==24&&batch.synchronousCascadesDrained().join()>0&&batch.actorCascadesProcessed()==48&&batch.actorCascadesPending()==0,"actual native effect accounting");
+            getLogger().info("ACTUAL_NATIVE_ENVELOPE_DISPATCH_PASS owners=4 boundary=8 nativeCells=2359296 direct="+batch.drained().join()+" causal="+batch.synchronousCascadesDrained().join()+" actorCausal="+batch.actorCascadesProcessed()+" ACK=0 rawBaseline=12 liveFinal=12 all held pins=12 no durable settlement");
+        }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
     }
     void cold(Level level,HookGenerator gen){
         var futures=ALL.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();

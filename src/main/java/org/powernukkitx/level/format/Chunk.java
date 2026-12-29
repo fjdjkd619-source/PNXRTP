@@ -889,7 +889,7 @@ public class Chunk implements IChunk {
 
     @Override
     public BlockState getAndSetBlockState(int x, int y, int z, BlockState blockstate, int layer) {
-        requireNoHeldNativeEnvelopeBlockWrite();
+        requireNoHeldNativeEnvelopeBlockWrite(blockstate,layer);
         long blockStamp = blockLock.writeLock();
         long heightAndBiomeStamp = 0L;
 
@@ -940,7 +940,7 @@ public class Chunk implements IChunk {
 
     @Override
     public void setBlockState(int x, int y, int z, BlockState blockstate, int layer) {
-        requireNoHeldNativeEnvelopeBlockWrite();
+        requireNoHeldNativeEnvelopeBlockWrite(blockstate,layer);
         long blockStamp = blockLock.writeLock();
         long heightAndBiomeStamp = 0L;
 
@@ -1873,8 +1873,8 @@ public class Chunk implements IChunk {
     /** V2 retained checkpoints currently have no effect dispatch authority.
      * Refuse both lower-level ordinary block mutation entry points even when
      * an internal caller bypasses the Level availability gate. */
-    private void requireNoHeldNativeEnvelopeBlockWrite(){
-        if(persistentGenerationHold&&requireGenerationPublicationHold().isNativeEnvelope())
+    private void requireNoHeldNativeEnvelopeBlockWrite(BlockState blockstate,int layer){
+        if(persistentGenerationHold&&requireGenerationPublicationHold().isNativeEnvelope()&&!getLevel().allowsNativeEnvelopeEffectWrite(this,blockstate,layer))
             throw new IllegalStateException("Held native envelope block writes are closed");
     }
 
