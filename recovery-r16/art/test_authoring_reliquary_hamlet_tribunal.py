@@ -10,7 +10,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'aureate_reliquary':('aureate_reliquary',[85,82,85],95244,69792,16,1,'073af8fef3f02416465d83325430f9d101657657','502d2e3b5ba44390675c7eaf0201b373d65233a2144acdc0c4da9d468b08e072'),
-    'mistfen_stilt_hamlet':('mistfen_hamlet',[62,32,64],23773,21542,13,1483,'2b7d41bc0f177a2c1d45869ab2029c057bd6805a','c3c2335f62a5f36e2f759cdd917a5039e3d3ffb9170f8f3b66d0c2e1f81f5f1c'),
+    'mistfen_stilt_hamlet':('mistfen_hamlet',[69,32,69],26411,24178,13,1384,'1bb1524abbe1d37002d8ee8c5a4293275a50a6cf','3fb01ccb2dbf922e6762418b6306ebc47b3ef328beae271125a114bbdf6d5f22'),
     'oathglass_tribunal':('oathglass_tribunal',[57,35,47],23108,20560,12,0,'17003912846041f3ae84d8d3934eaac895358464','e3391b428ec13802536718ceca23f0765161da4da6a936ff075b9f0b65648d55'),
 }
 
