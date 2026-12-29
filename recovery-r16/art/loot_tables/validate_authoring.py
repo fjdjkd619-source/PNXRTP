@@ -15,9 +15,11 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 REGISTRY = HERE / "registry.v1.json"
 ITEM_IDS = REPO / "src/main/java/org/powernukkitx/item/ItemID.java"
-ID_RE = re.compile(r"^[a-z0-9_]+:[a-z0-9_]+$")
-TABLE_RE = re.compile(r"^[a-z0-9_:-]+$")
-ENTRY_RE = re.compile(r"^[a-z0-9-]+$")
+BLOCK_IDS = REPO / "src/main/java/org/powernukkitx/block/BlockID.java"
+# Matches DeterministicStructureLoot.validateId; feature roots are un-namespaced.
+ID_RE = re.compile(r"^[a-z0-9_.:-]{1,96}$")
+TABLE_RE = ID_RE
+ENTRY_RE = ID_RE
 NATIVE_ENTRY_KEYS = {"Id", "Slot", "Chance", "Min", "Max", "Item"}
 NATIVE_ITEM_KEYS = {"Name", "Damage", "tag"}
 TAG_KEYS = {"display", "ench"}
@@ -68,8 +70,8 @@ def main() -> int:
     if not REGISTRY.is_file():
         print(f"missing registry: {REGISTRY}", file=sys.stderr)
         return 2
-    if not ITEM_IDS.is_file():
-        print(f"missing native ItemID.java: {ITEM_IDS}", file=sys.stderr)
+    if not ITEM_IDS.is_file() or not BLOCK_IDS.is_file():
+        print(f"missing native ID registry: {ITEM_IDS} or {BLOCK_IDS}", file=sys.stderr)
         return 2
 
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
@@ -79,7 +81,7 @@ def main() -> int:
     if len(files) != registry.get("expectedFileCount"):
         fail(errors, str(REGISTRY), f"expected {registry.get('expectedFileCount')} listed files, got {len(files)}")
 
-    source = ITEM_IDS.read_text(encoding="utf-8")
+    source = ITEM_IDS.read_text(encoding="utf-8") + "\\n" + BLOCK_IDS.read_text(encoding="utf-8")
     valid_items = set(re.findall(r'"(minecraft:[a-z0-9_]+)"', source))
     if not valid_items:
         fail(errors, str(ITEM_IDS), "could not extract any native Minecraft item IDs")
