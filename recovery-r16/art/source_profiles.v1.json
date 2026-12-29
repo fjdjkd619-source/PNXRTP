@@ -826,6 +826,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "wyrmjaw_ossuary",
+      "sourcePath": "recovery-r16/art/flagship_wyrmjaw_ossuary.py",
+      "gitBlobSha1": "60150b5b07a6f309317b4ac6b3ac201b56997634",
+      "featureRootId": "fantasy_wyrmjaw_ossuary",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/wyrmjaw_ossuary.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=18; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=40",
+          "route_goals=14/14 walkable and reachable; two spawner holder approaches",
+          "dimensions=55x50x60; explicit_cells=36967; occupied_nonair=26649",
+          "two exact repeated row SHA256 413b689b5204d9b328525fe8157c51c174a1e5168dd37a71a31aa11ee87d0fd1",
+          "negative disconnected and water breach rejected",
+          "fossil jaw with sculpted horn silhouette; actual three descending levels, maze, side sarcophagi, concealed treasure shrine and two spawner holders. Initial render inspected and silhouette subsequently improved"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
