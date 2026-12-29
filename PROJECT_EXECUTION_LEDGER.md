@@ -843,3 +843,6 @@ User rejected ordinary-looking preview style; stronger project gate now requires
 
 ### Native gameplay fixture and measured cold-start GC issue
 Flagship's six real chest inventories and two typed spawners persisted actual isolated flat PNX restart, raw disk verifier8 holders/18 stacks and mutation sensitivity pass. Still not natural full-generation/spawning/client acceptance. Cold V8 thousands of full GCs during recovery, V9 experimental scoped borrowing validates parent/child reservation invariants and cold fault parity; full actual repeat pending.
+
+### V9 cold replay actual 46s and after-crash 46s
+Same full reach Study10 fresh V5 WAL, V9 scoped envelope cold rebuild33.112s, exact 328145 events/325410 placements/5 ACK, 424 index syncs, 351742 derived keys, 2 full GCs vs V8 timeout2571. Real restart46s, controlled disposable SIGKILL after completed resume, actual after-crash cold46s. All before/after 6567/6567 physical state checks and five terrain hashes exact, same WAL, no repeat. Test-only, production/active-generation crash/host/client still open.

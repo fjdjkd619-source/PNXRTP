@@ -30,9 +30,17 @@ db_bytes=$(du -sb "$src/worlds/world/db" | cut -f1)
 (( available > 3758096384 + fixture + db_bytes + 5*bytes + 67108864 )) || { echo "Insufficient space for a separate replay" >&2; exit 1; }
 V5_ARGS=()
 if [[ "${PNX_TERRA_RESTART_NATIVE_V5:-false}" == true ]]; then
-  [[ "$mode" == restart && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* ]] || { echo "V5 restart is isolated test-only" >&2; exit 2; }
-  grep -Fq '"test_scope": "test-only-routed-art-immutable-group-native-v5-full-reach"' "$source_run/runtime-smoke.json"
-  grep -Fq '"result": "FUNCTIONAL_ONLY_PASS"' "$source_run/runtime-smoke.json"
+  [[ ( "$mode" == restart || "$mode" == crash ) && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* ]] || { echo "V5 restart is isolated test-only" >&2; exit 2; }
+  source_proof="$source_run/runtime-smoke.json"
+  if [[ ! -s "$source_proof" ]]; then
+    # Only an isolated killed copy that already passed the independent full
+    # physical readback may inherit the original fresh-run provenance.
+    grep -Fxq 'isolated_crash_exit=137' "$source_run/runner-status.txt"
+    grep -Fxq 'PASS 5/5 matching before/after LevelDB terrain fingerprints' "$source_run/offline-verify.txt"
+    source_proof="$source_run/source-smoke.json"
+  fi
+  grep -Fq '"test_scope": "test-only-routed-art-immutable-group-native-v5-full-reach"' "$source_proof"
+  grep -Fq '"result": "FUNCTIONAL_ONLY_PASS"' "$source_proof"
   [[ -f "$src/.pnxterra-grouped-native-derived-fixture" && ! -L "$src/.pnxterra-grouped-native-derived-fixture" ]]
   [[ "$(cat "$src/.pnxterra-grouped-native-derived-fixture")" == "$(printf 'pnxterra-grouped-native-derived-v1\n%s' "$src")" ]]
   unzip -Z1 "$adapter" | grep -Fx org/powernukkitx/terra/crosschunk/journal/FixtureGroupedLevelDbDerivedIndex.class >/dev/null
@@ -74,6 +82,7 @@ mkdir "$out"
 cd "$out"
 if (( ${#V5_ARGS[@]} )); then
   printf 'pnxterra-grouped-native-derived-v1\n%s\n' "$(pwd -P)" > .pnxterra-grouped-native-derived-fixture
+  cp "$source_proof" source-smoke.json
 fi
 mkdir -p plugins/PNX-Terra/journal
 cp -a "$src"/{pnx.yml,server.properties,worlds} .
