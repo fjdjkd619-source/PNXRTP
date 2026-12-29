@@ -32,9 +32,9 @@
           "displayName": "Oathkeeper's Chronicle",
           "enchantments": [
             {
-              "id": 9,
+              "id": 17,
               "level": [
-                1,
+                3,
                 3
               ]
             }
@@ -79,8 +79,8 @@
                 },
                 "ench": [
                   {
-                    "id": "9s",
-                    "lvl": "2s"
+                    "id": "17s",
+                    "lvl": "3s"
                   }
                 ]
               }
@@ -137,8 +137,15 @@
             {
               "id": 9,
               "level": [
-                1,
+                3,
                 3
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                2,
+                2
               ]
             }
           ]
@@ -183,6 +190,10 @@
                 "ench": [
                   {
                     "id": "9s",
+                    "lvl": "3s"
+                  },
+                  {
+                    "id": "17s",
                     "lvl": "2s"
                   }
                 ]
@@ -238,9 +249,16 @@
           "displayName": "Scale-forged Aegis",
           "enchantments": [
             {
-              "id": 9,
+              "id": 0,
               "level": [
-                1,
+                4,
+                4
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                3,
                 3
               ]
             }
@@ -285,8 +303,12 @@
                 },
                 "ench": [
                   {
-                    "id": "9s",
-                    "lvl": "2s"
+                    "id": "0s",
+                    "lvl": "4s"
+                  },
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
                   }
                 ]
               }
@@ -341,9 +363,16 @@
           "displayName": "Wyrmkeeper's Delver",
           "enchantments": [
             {
-              "id": 9,
+              "id": 15,
               "level": [
-                1,
+                5,
+                5
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                3,
                 3
               ]
             }
@@ -388,8 +417,12 @@
                 },
                 "ench": [
                   {
-                    "id": "9s",
-                    "lvl": "2s"
+                    "id": "15s",
+                    "lvl": "5s"
+                  },
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
                   }
                 ]
               }
@@ -444,10 +477,17 @@
           "displayName": "Ashen Pilgrim's Bow",
           "enchantments": [
             {
-              "id": 9,
+              "id": 19,
               "level": [
-                1,
+                3,
                 3
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                2,
+                2
               ]
             }
           ]
@@ -491,7 +531,11 @@
                 },
                 "ench": [
                   {
-                    "id": "9s",
+                    "id": "19s",
+                    "lvl": "3s"
+                  },
+                  {
+                    "id": "17s",
                     "lvl": "2s"
                   }
                 ]
@@ -629,9 +673,16 @@
           "displayName": "Crown of the Last Oath",
           "enchantments": [
             {
-              "id": 9,
+              "id": 0,
               "level": [
-                1,
+                4,
+                4
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                3,
                 3
               ]
             }
@@ -676,8 +727,12 @@
                 },
                 "ench": [
                   {
-                    "id": "9s",
-                    "lvl": "2s"
+                    "id": "0s",
+                    "lvl": "4s"
+                  },
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
                   }
                 ]
               }
