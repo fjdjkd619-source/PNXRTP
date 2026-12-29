@@ -1,0 +1,121 @@
+"""Hollow Star's sealed fourth stratum: an enormous suspended resonator
+over an obsidian abyss, with a walkable ring, ribbed bridges, guardian trial
+and distinct relic vault. Additive redesign of the previous cavern dungeon.
+"""
+from architecture import *
+from architecture_study03 import supported_stair
+from flagship_echo_labyrinth import hollow_star,CHESTS as OLD_CHESTS,SPAWNERS as OLD_SPAWNERS
+
+ROOT='fantasy_echo_labyrinth'
+CHESTS={
+    (-30,1,7):("Cartographer’s Cache",[(4,'compass',1),(10,'torch',12),(22,'bread',3)]),
+    (30,1,7):("Astronomer’s Archive",[(4,'spyglass',1),(12,'book',3),(21,'amethyst_shard',4)]),
+    (-28,-15,7):("Echo Armory",[(4,'diamond_sword',1),(12,'arrow',12),(22,'gold_ingot',2)]),
+    (28,-15,7):("Silent Crypt",[(4,'bow',1),(13,'experience_bottle',4),(19,'echo_shard',2)]),
+    (-20,-31,9):("Heart of the Hollow Star",[(4,'diamond_pickaxe',1),(14,'diamond',2),(23,'amethyst_shard',5)]),
+    (20,-31,9):("Sealed Relic Vault",[(4,'diamond_helmet',1),(10,'emerald',3),(22,'gold_ingot',4)]),
+    (0,-48,28):("The Last Resonance",[(4,'diamond_chestplate',1),(13,'echo_shard',6),(22,'gold_ingot',8)]),
+}
+assert set(OLD_CHESTS)<set(CHESTS)
+SPAWNERS=dict(OLD_SPAWNERS)
+TRIAL=(24,-48,0);VAULT=(-24,-48,0)
+MAGMA='magma_block';OBSIDIAN='crying_obsidian';RUBY='red_stained_glass';BLACK='black_stained_glass'
+
+def abyss():
+    previous=hollow_star()
+    v=Voxels(radius=65,low=-58,high=40)
+    for x,y,z,m in previous.entries():v.set(x,y,z,m)
+    for goal in previous.goals:v.goal(*goal)
+    # Fourth stratum opens onto a deep obsidian vessel, rather than adding
+    # another ordinary rectangular room. All cavity/wall cells are explicit.
+    v.octagon(0,0,-57,-33,37,SLATE)
+    v.octagon(0,0,-56,-34,34,AIR)
+    for y,r in ((-57,31),(-56,28),(-55,24)):
+        v.octagon(0,0,y,y,r,DARK)
+        v.octagon(0,0,y,y,r-2,OBSIDIAN,r-3)
+    # Contrast a glowing fracture below the bridges with dark carved geology.
+    for x in range(-23,24):
+        for z in range(-23,24):
+            if x*x+z*z>22*22:continue
+            if min(abs(x-z),abs(x+z),abs(x),abs(z))<=1 and (x+3*z)%7!=0:
+                v.set(x,-54,z,MAGMA)
+            elif (x*x+z*z)%29<3:v.set(x,-54,z,AMETHYST)
+    v.octagon(0,0,-50,-49,34,CUT,20)
+    v.octagon(0,0,-49,-49,33,OBSIDIAN,32)
+    v.octagon(0,0,-49,-49,28,TEAL,27)
+    # Four connecting suspension bridges. The carved ribbed arch below each
+    # walkway is attached to the chamber wall and central support, not floating.
+    for k in range(4):
+        angle=k*math.pi/2;dx=round(math.cos(angle));dz=round(math.sin(angle))
+        for d in range(4,26):
+            x,z=dx*d,dz*d;w=2 if d<19 else 3
+            if dx:v.box(x,-49,z-w,x,-49,z+w,CUT if d%5 else GOLD)
+            else:v.box(x-w,-49,z,x+w,-49,z,CUT if d%5 else GOLD)
+            y=-54+round(4*math.sin(math.pi*(d-4)/21))
+            for side in (-1,1):
+                px,pz=x-dz*side*2,z+dx*side*2
+                v.column(px,pz,y,-50,SLATE)
+                v.set(px,-49,pz,TEAL)
+                if d%5==0:v.set(px,-48,pz,LIGHT)
+        for side in (-1,1):
+            x,z=dx*26-dz*side*5,dz*26+dx*side*5
+            pillar(v,x,z,-48,-36,COLUMN,AMETHYST)
+            v.line((x,-36,z),(dx*18-dz*side*3,-33,dz*18+dx*side*3),CUT,1)
+    # Suspended crystalline star hangs from roof chains and luminous struts.
+    # Q-axis octahedral shell and faceted ruby/void star, not a hollow cube.
+    for y in range(-48,-34):
+        r=max(1,round(10*(1-abs(y+41)/8)))
+        for x in range(-r,r+1):
+            for z in range(-r,r+1):
+                d=abs(x)+abs(z)
+                if d>r:continue
+                mat=LIGHT if d<=max(1,r-4) and -44<=y<=-38 else AMETHYST if d>=r-1 else RUBY if (x+y+z)%4 else PURPLE
+                v.set(x,y,z,mat)
+    v.disk(0,0,-42,-42,15,TEAL,13);v.disk(0,0,-43,-43,15,GOLD,14)
+    for k in range(8):
+        a=k*math.tau/8;x=round(14*math.cos(a));z=round(14*math.sin(a))
+        xx=round(26*math.cos(a));zz=round(26*math.sin(a))
+        v.line((x,-42,z),(xx,-35,zz),CUT,1)
+        v.line((xx,-35,zz),(xx,-33,zz),COLUMN,1)
+        v.set(x,-41,z,LIGHT);v.set(x,-43,z,GOLD)
+    v.column(0,0,-35,-33,AMETHYST)
+    # Elaborate recessed arches and dark glass on the cavern wall.
+    for k in range(12):
+        a=k*math.tau/12;x=round(31*math.cos(a));z=round(31*math.sin(a))
+        v.box(x-2,-49,z-2,x+2,-49,z+2,IVORY)
+        pillar(v,x,z,-48,-35,COLUMN,OBSIDIAN)
+        v.octagon(x,z,-36,-36,3,TEAL);v.octagon(x,z,-35,-35,3,TEAL,2)
+        v.set(x,-34,z,LIGHT)
+    # Trial platform, opposite key vault, and a hidden reliquary behind the
+    # south broken wall. Each chamber remains reachable through the ring.
+    for side in (-1,1):
+        cx=side*24
+        v.octagon(cx,0,-50,-49,6,CUT)
+        v.octagon(cx,0,-49,-49,5,TEAL,4)
+        for dz in (-5,5):
+            pillar(v,cx,dz,-48,-42,COLUMN,AMETHYST)
+        for d in range(-4,5):
+            if abs(d)>2:v.set(cx,-47,d,BLACK)
+            v.set(cx,-42,d,GOLD)
+    v.box(-5,-49,23,5,-49,33,CUT)
+    v.box(-5,-48,32,5,-41,32,SLATE)
+    v.box(-5,-48,27,-5,-42,32,SLATE)
+    v.box(5,-48,27,5,-42,32,SLATE)
+    for d in (-4,4):
+        pillar(v,d,27,-48,-42,COLUMN,OBSIDIAN)
+    v.box(-5,-42,27,5,-42,32,CUT)
+    v.box(-1,-48,25,1,-45,29,AIR)
+    # The new descent is hidden behind the lower western labyrinth, carved
+    # after final roofs. It cuts actual rock through the old floor and reaches
+    # the annular trial deck via a supported, walkable staircase.
+    supported_stair(v,-22,-25,-22,-5,-32,-49,5,CUT)
+    for pos,mat in ((TRIAL,'trial_spawner'),(VAULT,'vault'),((0,-48,28),'chest')):
+        x,y,z=pos
+        assert v.at(x,y-1,z)>1
+        v.box(x-1,y,z-1,x+1,y+2,z+1,AIR);v.set(x,y,z,mat)
+    for goal in (('fourth stratum stair top',-22,-31,-25),('abyss descent',-22,-48,-5),
+                 ('west key vault',-24,-48,-1),('east breeze trial',24,-48,-1),
+                 ('last resonance reliquary',0,-48,27),('south suspension bridge',0,-48,17),
+                 ('north suspension bridge',0,-48,-17),('star prism overlook',0,-48,13)):
+        v.goal(*goal)
+    return v

@@ -19,9 +19,11 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for n in ('source','original_proof','plan','guards','output','proof'):
         parser.add_argument(n,type=Path)
-    parser.add_argument('seed',type=int)
+    parser.add_argument('seed',type=int);parser.add_argument('--abyss',action='store_true')
     a=parser.parse_args()
-    if tree(a.source)!=(BASE,1591):raise ValueError('exact separate Echo source required')
+    base_sha='9c1ebb8de97ab8dc91c3355fb8ecf84dd4981f0673f71e62db1007a2b9f6ebc0' if a.abyss else BASE
+    base_cells=449699 if a.abyss else 332939
+    if tree(a.source)!=(base_sha,1591):raise ValueError('exact separate Echo source required')
     assert not a.output.exists() and not a.proof.exists()
     route_rows=rows(a.plan,a.seed);guard_rows=rows(a.guards,a.seed)
     assert route_rows and guard_rows
@@ -36,12 +38,12 @@ def main():
     extra=gate|carve
     with gzip.open(a.original_proof/f'{ROOT}.tsv.gz','rt') as f:
         base={(int(x),int(y),int(z)):m for x,y,z,m in (l.rstrip('\n').split('\t') for l in f)}
-    assert len(base)==332939 and not extra&base.keys()
+    assert len(base)==base_cells and not extra&base.keys()
     assert len(gate)==35 and not gate&carve
     shutil.copytree(a.source,a.output);a.proof.mkdir()
     script=a.output/'structures/fantasy'/f'{ROOT}.tesf'
     original=script.read_bytes()
-    assert hashlib.sha256(original).hexdigest()=='a8a6917918d2881c75e496b1974c4bc9ebfd2213f4e792f814775932c647bc00'
+    assert hashlib.sha256(original).hexdigest()==('3aa9eb992779e1bccc1ef46cce8fa479e7bd1cf57034e2ac003f089e9e8d1b1c' if a.abyss else 'a8a6917918d2881c75e496b1974c4bc9ebfd2213f4e792f814775932c647bc00')
     lines=['// Isolated exact-site diagnostic. NOT for active production packs.']
     import re
     for (x,y,z),material in sorted(guard.items()):
@@ -61,7 +63,7 @@ def main():
     (a.proof/'route.tsv').write_text(''.join('\t'.join(map(str,p))+'\n' for p in route))
     candidate,count=tree(a.output)
     result={'scope':'separate diagnostic exact site only, not production','seed':a.seed,'site':[int(route_rows[0][n]) for n in ('x','y','z')],
-            'base':BASE,'candidate':candidate,'files':count,'guard_reads':len(guard),'base_cells':len(base),
+            'base':base_sha,'candidate':candidate,'files':count,'guard_reads':len(guard),'base_cells':len(base),
             'gate_clearance':len(gate),'excavation':len(carve),'explicit_cells':len(base)+len(extra),'route_steps':len(route),
             'script_sha256':hashlib.sha256(script.read_bytes()).hexdigest()}
     (a.proof/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')

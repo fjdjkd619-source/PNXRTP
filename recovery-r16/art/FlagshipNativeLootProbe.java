@@ -54,12 +54,13 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                 boolean dragon=Boolean.getBoolean("rift.loot.dragon");
                 boolean hourglass=Boolean.getBoolean("rift.loot.hourglass");
                 boolean astral=Boolean.getBoolean("rift.loot.astral");
-                boolean typedTrial=boreal||dragon||hourglass||astral;
-                require((boreal?1:0)+(dragon?1:0)+(hourglass?1:0)+(astral?1:0)<=1,"exclusive typed fixture");
+                boolean hollow=Boolean.getBoolean("rift.loot.hollow");
+                boolean typedTrial=boreal||dragon||hourglass||astral||hollow;
+                require((boreal?1:0)+(dragon?1:0)+(hourglass?1:0)+(astral?1:0)+(hollow?1:0)<=1,"exclusive typed fixture");
                 if(typedTrial)require(Files.readString(Path.of(".pnxterra-boreal-fixture")).equals("boreal-actor-fixture-v1\n"+Path.of("").toRealPath()+"\n")
                     &&getServer().getOnlinePlayers().isEmpty(),"marked actor-only private fixture");
                 require(records.size()==1 && (boreal?expectedSpawners==1&&records.getFirst().blockEntities().size()==9
-                    &&records.getFirst().key().structureId().equals("fantasy_snow_labyrinth"):dragon?expectedSpawners==2&&records.getFirst().blockEntities().size()==11&&records.getFirst().key().structureId().equals("fantasy_dragon_roost"):hourglass?expectedSpawners==2&&records.getFirst().blockEntities().size()==11&&records.getFirst().key().structureId().equals("fantasy_glasshouse"):astral?expectedSpawners==2&&records.getFirst().blockEntities().size()==11&&records.getFirst().key().structureId().equals("fantasy_astral_gate"):(expectedSpawners==2||expectedSpawners==4)&&records.getFirst().blockEntities().size()==6+expectedSpawners),"wrong fixture data");
+                    &&records.getFirst().key().structureId().equals("fantasy_snow_labyrinth"):dragon?expectedSpawners==2&&records.getFirst().blockEntities().size()==11&&records.getFirst().key().structureId().equals("fantasy_dragon_roost"):hourglass?expectedSpawners==2&&records.getFirst().blockEntities().size()==11&&records.getFirst().key().structureId().equals("fantasy_glasshouse"):astral?expectedSpawners==2&&records.getFirst().blockEntities().size()==11&&records.getFirst().key().structureId().equals("fantasy_astral_gate"):hollow?expectedSpawners==2&&records.getFirst().blockEntities().size()==11&&records.getFirst().key().structureId().equals("fantasy_echo_labyrinth"):(expectedSpawners==2||expectedSpawners==4)&&records.getFirst().blockEntities().size()==6+expectedSpawners),"wrong fixture data");
                 var record=records.getFirst();
                 Map<ChunkPos,CompletableFuture<IChunk>> pending=new TreeMap<>();
                 for(var target:record.targetChunks()) pending.put(target,level.requestChunkGenerationToState(target.x(),target.z(),ChunkGenerationState.COMPLETE));
@@ -108,7 +109,7 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                                         }
                                         chests++;
                                     }else if(typedTrial&&holder instanceof BlockEntityTrialSpawner trial){
-                                        require(trial.getSpawnEntityType().equals((dragon||hourglass||astral)?"minecraft:breeze":"minecraft:stray")&&org.powernukkitx.registry.Registries.ENTITY.getEntityNetworkId(trial.getSpawnEntityType())>0,"Boreal native trial mob");
+                                        require(trial.getSpawnEntityType().equals((dragon||hourglass||astral||hollow)?"minecraft:breeze":"minecraft:stray")&&org.powernukkitx.registry.Registries.ENTITY.getEntityNetworkId(trial.getSpawnEntityType())>0,"Boreal native trial mob");
                                         var n=trial.getNbt();var cfg=n.getCompound("normal_config");
                                         require(n.getInt("required_player_range")==10&&cfg.getInt("spawn_range")==4&&cfg.getInt("ticks_between_spawn")==60
                                             &&cfg.getFloat("total_mobs")==6f&&cfg.getFloat("simultaneous_mobs")==2f&&n.getInt("total_mobs_spawned")==0,"Boreal trial native config");
@@ -130,7 +131,7 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                                 }
                                 if(write){if(typedTrial)((LevelDBProvider)level.getProvider()).getStorage().writeChunkDurable(chunk);else level.getProvider().saveChunk(target.x(),target.z(),chunk);}
                             }
-                            require(chests==((dragon||hourglass||astral)?7:6)&&stacks==((dragon||hourglass||astral)?21:18)&&spawners==expectedSpawners&&trials==(typedTrial?1:0)&&vaults==(typedTrial?1:0),"actor totals");
+                            require(chests==((dragon||hourglass||astral||hollow)?7:6)&&stacks==((dragon||hourglass||astral||hollow)?21:18)&&spawners==expectedSpawners&&trials==(typedTrial?1:0)&&vaults==(typedTrial?1:0),"actor totals");
                             getLogger().info("RIFT_NATIVE_LOOT_"+(write?"WRITE":"RESTART")+"_PASS chests="+chests+" stacks="+stacks+" spawners="+spawners+" namedRelics="+named+" enchantedRelics="+enchanted+" trials="+trials+" vaults="+vaults);
                         }catch(Throwable problem){getLogger().error("RIFT_LOOT_FAILURE",problem);}
                     });

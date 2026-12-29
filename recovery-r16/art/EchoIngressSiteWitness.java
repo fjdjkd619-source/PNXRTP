@@ -20,6 +20,8 @@ import static org.powernukkitx.terra.NaturalArchitectureRouteWitness.*;
 public final class EchoIngressSiteWitness {
     static void require(boolean good,String message){if(!good)throw new AssertionError(message);}
     public static void main(String[] args)throws Exception{
+        require(args.length==1||args.length==2&&args[1].equals("--abyss"),"exact scoped proof mode");
+        boolean abyss=args.length==2;int authored=abyss?449699:332939;
         Path proof=Path.of(args[0]);
         var data=Files.readString(proof.resolve("site.tsv")).strip().split("\t");
         long seed=Long.parseLong(data[0]);int ox=Integer.parseInt(data[1]),oy=Integer.parseInt(data[2]),oz=Integer.parseInt(data[3]);
@@ -48,7 +50,7 @@ public final class EchoIngressSiteWitness {
         var provider=pack.getBiomeProvider();var handle=platform.getWorldHandle();var air=handle.air();var water=handle.createBlockState("minecraft:water");
         var structure=pack.getRegistry(Structure.class).getByID("fantasy_echo_labyrinth").orElseThrow();
         var expected=shape(proof,"fantasy_echo_labyrinth",0,platform,goals);
-        require(expected.cells().size()==332939+extra.size(),"expected authored plus exact patch");
+        require(expected.cells().size()==authored+extra.size(),"expected authored plus exact patch");
         // Traversal bounds may include untouched natural cave beyond the final
         // excavation. They are NOT write permission or TerraScript read bounds.
         var traversal=new Shape(expected.cells(),expected.goals(),expected.minX(),expected.maxX(),
@@ -122,11 +124,11 @@ public final class EchoIngressSiteWitness {
                     }else gate++;
                 }
             }
-            require(actors==8&&gate==35&&carved==extra.size()-35,"wrong actor/clearance totals");
+            require(actors==(abyss?11:8)&&gate==35&&carved==extra.size()-35,"wrong actor/clearance totals");
             var seen=route(traversal,world,ox,oy,oz);
             require(expected.goals().stream().allMatch(g->seen.contains(g.pos())),"endpoint or internal route blocked "+expected.goals().stream().filter(g->!seen.contains(g.pos())).toList());
-            System.out.printf("ECHO_SITE_COMPILED_PASS seed=%d original=332939 gate=%d exteriorCarve=%d total=%d actors=%d goals=%d/%d scriptReads=%d totalReads=%d chunks=%d%n",
-                    seed,gate,carved,writes.size(),actors,expected.goals().size(),expected.goals().size(),snap.reads(),reads[0],cache.size());
+            System.out.printf("ECHO_SITE_COMPILED_PASS seed=%d original=%d gate=%d exteriorCarve=%d total=%d actors=%d goals=%d/%d scriptReads=%d totalReads=%d chunks=%d%n",
+                    seed,authored,gate,carved,writes.size(),actors,expected.goals().size(),expected.goals().size(),snap.reads(),reads[0],cache.size());
         }
     }
 }
