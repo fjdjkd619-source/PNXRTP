@@ -1,0 +1,525 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_basalt_furnace",
+    "name": "Suspended Worldheart Forge",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "worldheart_suspended:cache-1",
+      "version": 1,
+      "chest": {
+        "name": "Ore Survey Cache",
+        "pos": [
+          -37,
+          29,
+          -17
+        ]
+      },
+      "entries": [
+        {
+          "id": "worldheart_suspended-1-iron-ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 2,
+          "chance": 8500,
+          "count": [
+            3,
+            12
+          ]
+        },
+        {
+          "id": "worldheart_suspended-1-coal",
+          "item": "minecraft:coal",
+          "slot": 11,
+          "chance": 8000,
+          "count": [
+            6,
+            20
+          ]
+        },
+        {
+          "id": "worldheart_suspended-1-bread",
+          "item": "minecraft:bread",
+          "slot": 20,
+          "chance": 6500,
+          "count": [
+            2,
+            6
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "worldheart_suspended:cache-1:v1",
+        "Entries": [
+          {
+            "Id": "worldheart_suspended-1-iron-ingot",
+            "Slot": 2,
+            "Chance": 8500,
+            "Min": 3,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_suspended-1-coal",
+            "Slot": 11,
+            "Chance": 8000,
+            "Min": 6,
+            "Max": 20,
+            "Item": {
+              "Name": "minecraft:coal",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_suspended-1-bread",
+            "Slot": 20,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "worldheart_suspended:cache-2",
+      "version": 1,
+      "chest": {
+        "name": "Master Smith Supply",
+        "pos": [
+          37,
+          29,
+          18
+        ]
+      },
+      "entries": [
+        {
+          "id": "worldheart_suspended-2-copper-ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 3,
+          "chance": 8000,
+          "count": [
+            6,
+            20
+          ]
+        },
+        {
+          "id": "worldheart_suspended-2-iron-ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 13,
+          "chance": 7500,
+          "count": [
+            3,
+            10
+          ]
+        },
+        {
+          "id": "worldheart_suspended-2-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 23,
+          "chance": 5500,
+          "count": [
+            1,
+            6
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "worldheart_suspended:cache-2:v1",
+        "Entries": [
+          {
+            "Id": "worldheart_suspended-2-copper-ingot",
+            "Slot": 3,
+            "Chance": 8000,
+            "Min": 6,
+            "Max": 20,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_suspended-2-iron-ingot",
+            "Slot": 13,
+            "Chance": 7500,
+            "Min": 3,
+            "Max": 10,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_suspended-2-gold-ingot",
+            "Slot": 23,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "worldheart_suspended:cache-3",
+      "version": 1,
+      "chest": {
+        "name": "Cinder Guardian Treasury",
+        "pos": [
+          -20,
+          13,
+          12
+        ]
+      },
+      "entries": [
+        {
+          "id": "worldheart_suspended-3-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 5,
+          "chance": 6500,
+          "count": [
+            3,
+            12
+          ]
+        },
+        {
+          "id": "worldheart_suspended-3-magma-cream",
+          "item": "minecraft:magma_cream",
+          "slot": 14,
+          "chance": 6200,
+          "count": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "worldheart_suspended-3-diamond",
+          "item": "minecraft:diamond",
+          "slot": 22,
+          "chance": 3000,
+          "count": [
+            1,
+            3
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "worldheart_suspended:cache-3:v1",
+        "Entries": [
+          {
+            "Id": "worldheart_suspended-3-gold-ingot",
+            "Slot": 5,
+            "Chance": 6500,
+            "Min": 3,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_suspended-3-magma-cream",
+            "Slot": 14,
+            "Chance": 6200,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:magma_cream",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_suspended-3-diamond",
+            "Slot": 22,
+            "Chance": 3000,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "worldheart_suspended:cache-4",
+      "version": 1,
+      "chest": {
+        "name": "Worldheart Relic",
+        "pos": [
+          20,
+          13,
+          12
+        ]
+      },
+      "entries": [
+        {
+          "id": "worldheart_suspended-4-echo-shard",
+          "item": "minecraft:echo_shard",
+          "slot": 4,
+          "chance": 6500,
+          "count": [
+            2,
+            8
+          ]
+        },
+        {
+          "id": "worldheart_suspended-4-amethyst-shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 12,
+          "chance": 7200,
+          "count": [
+            4,
+            14
+          ]
+        },
+        {
+          "id": "worldheart_suspended-4-emerald",
+          "item": "minecraft:emerald",
+          "slot": 20,
+          "chance": 5500,
+          "count": [
+            2,
+            8
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "worldheart_suspended:cache-4:v1",
+        "Entries": [
+          {
+            "Id": "worldheart_suspended-4-echo-shard",
+            "Slot": 4,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_suspended-4-amethyst-shard",
+            "Slot": 12,
+            "Chance": 7200,
+            "Min": 4,
+            "Max": 14,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_suspended-4-emerald",
+            "Slot": 20,
+            "Chance": 5500,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "worldheart_suspended:cache-5",
+      "version": 1,
+      "chest": {
+        "name": "Crane Master Cache",
+        "pos": [
+          -42,
+          65,
+          4
+        ]
+      },
+      "entries": [
+        {
+          "id": "worldheart_suspended-5-iron-ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 7,
+          "chance": 8000,
+          "count": [
+            3,
+            12
+          ]
+        },
+        {
+          "id": "worldheart_suspended-5-compass",
+          "item": "minecraft:compass",
+          "slot": 16,
+          "chance": 4500,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "worldheart_suspended-5-experience-bottle",
+          "item": "minecraft:experience_bottle",
+          "slot": 24,
+          "chance": 4500,
+          "count": [
+            1,
+            5
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "worldheart_suspended:cache-5:v1",
+        "Entries": [
+          {
+            "Id": "worldheart_suspended-5-iron-ingot",
+            "Slot": 7,
+            "Chance": 8000,
+            "Min": 3,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_suspended-5-compass",
+            "Slot": 16,
+            "Chance": 4500,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:compass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_suspended-5-experience-bottle",
+            "Slot": 24,
+            "Chance": 4500,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:experience_bottle",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "worldheart_suspended:cache-6",
+      "version": 1,
+      "chest": {
+        "name": "High Altar of Embers",
+        "pos": [
+          42,
+          65,
+          4
+        ]
+      },
+      "entries": [
+        {
+          "id": "worldheart_suspended-6-blaze-powder",
+          "item": "minecraft:blaze_powder",
+          "slot": 1,
+          "chance": 6500,
+          "count": [
+            2,
+            8
+          ]
+        },
+        {
+          "id": "worldheart_suspended-6-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 10,
+          "chance": 6500,
+          "count": [
+            3,
+            9
+          ]
+        },
+        {
+          "id": "worldheart_suspended-6-diamond",
+          "item": "minecraft:diamond",
+          "slot": 19,
+          "chance": 2600,
+          "count": [
+            1,
+            3
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "worldheart_suspended:cache-6:v1",
+        "Entries": [
+          {
+            "Id": "worldheart_suspended-6-blaze-powder",
+            "Slot": 1,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:blaze_powder",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_suspended-6-gold-ingot",
+            "Slot": 10,
+            "Chance": 6500,
+            "Min": 3,
+            "Max": 9,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_suspended-6-diamond",
+            "Slot": 19,
+            "Chance": 2600,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "rare named enchanted gear uses an independent 20% roll; no without-replacement coupling",
+    "same world seed/structure root/origin/rotation/chest/table version/entry identity yields stable roll and NBT",
+    "select once before native chest NBT is journaled; restart/WAL replay never rerolls",
+    "validate item IDs, enchantment NBT, exact chest coordinates and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
