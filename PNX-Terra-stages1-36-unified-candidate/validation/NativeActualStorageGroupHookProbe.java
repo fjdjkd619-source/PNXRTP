@@ -36,6 +36,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static final boolean ENVELOPE_ONLY=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeOnlyTest");
     static final boolean ENVELOPE_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeMutationTest");
     static final boolean ENVELOPE_RUNNING=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeRunningTest");
+    static final boolean ENVELOPE_ACTIVATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeActivationTest");
     static final boolean RECEIPT_ONLY=Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptOnlyTest");
     static final boolean RECEIPT_MUTATION=Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptMutationTest");
     static final Set<ChunkPos> BOUNDARY=boundary();
@@ -240,13 +241,17 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                         yes(running.phase().phase()==org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.Phase.RUNNING&&running.cells()==cells,"RUNNING atomic readback");
                         try{lease.proof();throw new AssertionError("expired PENDING lease remained usable");}
                         catch(IllegalStateException refused){yes(refused.getMessage().contains("PENDING observation expired"),"wrong stale lease refusal");}
+                        if(ENVELOPE_ACTIVATION){
+                            lease.inspectEffectOwnerRolesForFixture();
+                            yes(physical.values().stream().noneMatch(Chunk::hasPrivateColdGenerationRuntime),"inspection leaked internal activation");
+                        }
                     }
                 }
                 yes(j.stats().appliedChunkCount()==0&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"lease escaped quarantine or leaked pins");
                 if(ENVELOPE_RUNNING){
                     var running=org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.pending(hold).begin();
                     yes(physical.values().stream().allMatch(c->c.getExtraData().getString(org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(running.encode())),"RUNNING marker not common");
-                    getLogger().info("ACTUAL_NATIVE_ENVELOPE_RUNNING_DURABLE owners=4 boundary=8 rawCells="+cells+" ACK=0 all held pins=0 no effects");return;
+                    getLogger().info((ENVELOPE_ACTIVATION?"ACTUAL_NATIVE_ENVELOPE_EFFECT_ROLE_INSPECTION_PASS":"ACTUAL_NATIVE_ENVELOPE_RUNNING_DURABLE")+" owners=4 boundary=8 rawCells="+cells+" ACK=0 all held pins=0 "+(ENVELOPE_ACTIVATION?"activated4 frontier8 frozen write refusal no effects":"no effects"));return;
                 }
                 try(var repeat=NativeFrontierCheckpoint.reserveFixture(level,j,world,REQUESTED,receipt,physical,members)){yes(repeat.proof().cells()==cells,"reacquire exact envelope after close");}
                 getLogger().info("ACTUAL_NATIVE_ENVELOPE_PENDING_COLD_PASS owners=4 boundary=8 rawCells="+cells+" ACK=0 legacy refusal lease12/12 overlap/missing/write/foreign refused pins=0");

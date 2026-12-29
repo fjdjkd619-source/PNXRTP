@@ -131,6 +131,7 @@ public final class NativeFrontierCheckpoint {
         private final Level.ColdNativeEnvelopeReservation nativeScope;
         private final Observation proof;
         private boolean runningAttempted;
+        private Observation runningObservation;
         private ColdLease(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Level.ColdNativeEnvelopeReservation nativeScope,Observation proof){
             this.level=level;this.journal=journal;this.world=world;this.requested=List.copyOf(requested);this.physical=Map.copyOf(physical);this.members=Map.copyOf(members);
             this.nativeScope=nativeScope;this.proof=proof;
@@ -146,12 +147,43 @@ public final class NativeFrontierCheckpoint {
         public Observation markRunningForFixture()throws IOException{
             must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeRunningTest"),"marked RUNNING fixture required");
             verifyAgain();runningAttempted=true;
-            var phase=((LevelDBProvider)level.getProvider()).getStorage().markPrivateNativeEnvelopeRunningDurable(nativeScope);
+            var phase=nativeScope.markRunningDurable();
             must(phase.equals(proof.phase().begin()),"unexpected native RUNNING receipt");
             nativeScope.requireExact();
             var observed=observePhase(level,journal,world,requested,proof.receipt(),physical,members,Map.of(),phase);
             nativeScope.requireExact();
+            runningObservation=observed;
             return observed;
+        }
+        /** Fixture-only role activation with no effect dispatch. A distinct
+         * inspection state activates exactly the effect subset, leaves all
+         * exterior members frozen, and permits no block mutation or publication.
+         * Reversible only before any effects are admitted (none in this API). */
+        public void inspectEffectOwnerRolesForFixture()throws IOException{
+            must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeActivationTest")&&runningObservation!=null,"same-scope independently verified RUNNING inspection required");
+            nativeScope.requireExact();
+            var phase=runningObservation.phase();
+            must(nativeScope.beginEffectOwnerInspection(phase)==runningObservation.hold().effectOwners().size(),"wrong effect-role count");
+            try{
+                nativeScope.requireInspection();
+                int active=0,frontier=0;
+                for(var e:physical.entrySet()){
+                    var p=e.getKey();var c=e.getValue();
+                    must(c.hasGenerationCheckpointPin()&&c.hasPersistentGenerationPublicationHold()&&!c.isAvailable()&&!c.isInitiated()
+                        &&level.getChunkIfLoaded(p.x(),p.z())==null,"inspection escaped public lifecycle");
+                    if(runningObservation.receipt().owners().owners().contains(p)){
+                        must(c.hasPrivateColdGenerationRuntime(),"effect role not activated");active++;
+                    }else{must(!c.hasPrivateColdGenerationRuntime(),"read-only exterior activated");frontier++;}
+                    // Direct mutation remains unavailable even for temporarily
+                    // inspected native owners. Future dispatch needs separate permission.
+                    try{c.setBlockState(0,80,0,org.powernukkitx.block.BlockAir.STATE,0);throw new IOException("inspection admitted block write");}
+                    catch(IllegalStateException refused){must(refused.getMessage().contains("Held native envelope block writes"),"unexpected inspection write rejection");}
+                }
+                must(active==runningObservation.hold().effectOwners().size()&&active+frontier==physical.size(),"missing inspection roles");
+                nativeScope.requireInspection();
+            }finally{nativeScope.finishEffectOwnerInspection();}
+            must(runningObservation.equals(observePhase(level,journal,world,requested,runningObservation.receipt(),physical,members,Map.of(),phase)),"role inspection changed raw/live RUNNING proof");
+            nativeScope.requireExact();
         }
         @Override public void close(){nativeScope.close();}
     }

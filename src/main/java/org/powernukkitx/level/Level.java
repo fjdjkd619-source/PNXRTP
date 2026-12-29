@@ -53,6 +53,7 @@ import org.powernukkitx.item.Item;
 import org.powernukkitx.item.enchantment.Enchantment;
 import org.powernukkitx.level.format.Chunk;
 import org.powernukkitx.level.format.GenerationPublicationHold;
+import org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt;
 import org.powernukkitx.level.format.ChunkSection;
 import org.powernukkitx.level.format.ChunkFinalizationState;
 import org.powernukkitx.level.format.IChunk;
@@ -3621,6 +3622,17 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         }
     }
 
+    /** Internal gate for Chunk's role-only reversible inspection activation.
+     * No Level cold runtime ThreadLocal or normal-effect batch is opened. */
+    @ApiStatus.Internal
+    public boolean allowsNativeEnvelopeInspectionActivation(Object token,Chunk c,GenerationPublicationHold hold){
+        var scope=coldNativeEnvelopeReservation;
+        return scope!=null&&token==scope&&scope.activationPreparing&&!scope.closed
+                &&scope.ownerThread==Thread.currentThread()&&getServer().isPrimaryThread()&&scope.hold.equals(hold)
+                &&scope.runningPhase!=null&&scope.members.get(c.getIndex())==c
+                &&hold.effectOwners().contains(new GenerationPublicationHold.Owner(c.getX(),c.getZ()));
+    }
+
     /** Short read-only observation scope. Closing drops only the volatile
      * exact physical pins; every serialized hold remains closed. No ordinary
      * initialization, native mutation, ACK, effect activation or release. */
@@ -3629,7 +3641,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private final GenerationPublicationHold hold;
         private final Map<Long,Chunk> members;
         private final Thread ownerThread;
-        private boolean closed;
+        private boolean closed,activationPreparing,inspectionActive;
+        private GenerationEnvelopePhaseReceipt runningPhase;
         private ColdNativeEnvelopeReservation(Level level,GenerationPublicationHold hold,Map<Long,Chunk> members,Thread ownerThread){
             this.level=level;this.hold=hold;this.members=members;this.ownerThread=ownerThread;
         }
@@ -3640,9 +3653,18 @@ public class Level implements Metadatable, LiquidUpdateAccess {
          * through ordinary Level APIs and keeps every physical token pinned. */
         public List<Chunk> exactStorageMembers(){requireExact();return List.copyOf(members.values());}
         public GenerationPublicationHold exactStorageHold(){requireExact();return hold;}
+        /** Record success only from the actual synchronous native transition
+         * in this scope. Reopened RUNNING does not manufacture this capability. */
+        public GenerationEnvelopePhaseReceipt markRunningDurable()throws java.io.IOException{
+            requireExact();if(runningPhase!=null||!(level.getProvider() instanceof LevelDBProvider provider))
+                throw new IllegalStateException("Invalid envelope RUNNING transition");
+            var phase=provider.getStorage().markPrivateNativeEnvelopeRunningDurable(this);
+            if(!phase.equals(GenerationEnvelopePhaseReceipt.pending(hold).begin()))throw new java.io.IOException("Unexpected durable RUNNING identity");
+            runningPhase=phase;return phase;
+        }
         public void requireExact(){
             requireThread();
-            if(closed||level.coldNativeEnvelopeReservation!=this||level.isClosing()||!level.getServer().getOnlinePlayers().isEmpty()||!level.getPlayers().isEmpty())
+            if(closed||inspectionActive||activationPreparing||level.coldNativeEnvelopeReservation!=this||level.isClosing()||!level.getServer().getOnlinePlayers().isEmpty()||!level.getPlayers().isEmpty())
                 throw new IllegalStateException("Inactive cold native envelope reservation");
             for(var e:members.entrySet()){
                 var c=e.getValue();
@@ -3651,9 +3673,53 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             }
             if(level.hasQueuedNormalUpdatesForNativeEnvelope(hold,members.values()))throw new IllegalStateException("Cold native envelope normal queue changed");
         }
+        /** After same-scope durable RUNNING and independent adapter raw proof,
+         * activate only effect owners for reversible native inspection. No
+         * actual effect API, normal update, data write or visibility granted. */
+        public int beginEffectOwnerInspection(GenerationEnvelopePhaseReceipt expected){
+            requireExact();
+            if(runningPhase==null||!runningPhase.equals(expected)||!BlockUpdateEvent.getHandlers().isEmpty()||!BlockChangeEvent.getHandlers().isEmpty()
+                    ||!org.powernukkitx.event.entity.EntityBlockChangeEvent.getHandlers().isEmpty())
+                throw new IllegalStateException("Same-scope durable RUNNING inspection required");
+            for(var c:members.values())if(!runningPhase.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY)))
+                throw new IllegalStateException("Envelope RUNNING metadata changed");
+            var done=new ArrayList<Chunk>();activationPreparing=true;
+            try{
+                for(var c:members.values())if(isEffectRole(c)){
+                    c.activateColdNativeEnvelopeEffectInspection(this,hold);done.add(c);
+                }
+                activationPreparing=false;inspectionActive=true;requireInspection();return done.size();
+            }catch(RuntimeException|Error failure){
+                activationPreparing=false;inspectionActive=false;
+                for(var c:done)try{c.cancelColdGenerationActivation(this);}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+                throw failure;
+            }
+        }
+        private boolean isEffectRole(Chunk c){return hold.effectOwners().contains(new GenerationPublicationHold.Owner(c.getX(),c.getZ()));}
+        public void requireInspection(){
+            requireThread();
+            if(!inspectionActive||closed||level.coldNativeEnvelopeReservation!=this||level.isClosing()||!level.getServer().getOnlinePlayers().isEmpty()||!level.getPlayers().isEmpty()
+                    ||!BlockUpdateEvent.getHandlers().isEmpty()||!BlockChangeEvent.getHandlers().isEmpty()
+                    ||!org.powernukkitx.event.entity.EntityBlockChangeEvent.getHandlers().isEmpty())
+                throw new IllegalStateException("Inactive effect-owner inspection");
+            for(var e:members.entrySet()){
+                var c=e.getValue();
+                if(c.getIndex()!=e.getKey()||level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c||c.isAvailable()||c.isInitiated()
+                        ||!runningPhase.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY))
+                        ||!(isEffectRole(c)?c.matchesPrivateColdGenerationRuntime(this,hold):c.matchesColdNativeEnvelopeCheckpoint(this,hold)))
+                    throw new IllegalStateException("Envelope role/phase changed during inspection");
+            }
+            if(level.hasQueuedNormalUpdatesForNativeEnvelope(hold,members.values()))throw new IllegalStateException("Envelope inspection queue changed");
+        }
+        public void finishEffectOwnerInspection(){
+            requireInspection();
+            for(var c:members.values())if(isEffectRole(c))c.cancelColdGenerationActivation(this);
+            inspectionActive=false;requireExact();
+        }
         @Override public void close(){
             requireThread();synchronized(level){
                 if(closed)return;
+                if(inspectionActive||activationPreparing)throw new IllegalStateException("Explicit effect inspection completion required");
                 if(level.coldNativeEnvelopeReservation!=this)throw new IllegalStateException("Foreign cold native envelope reservation");
                 // Pin identity is independently checked by each member; do not
                 // require the observations to remain valid to release a failed probe.

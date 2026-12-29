@@ -1887,6 +1887,15 @@ public class Chunk implements IChunk {
             throw new IllegalStateException("Cold native envelope pin refused");
         coldFrozenQueues=captureColdFrozenQueues();coldNativeEnvelopePin=true;coldRecoveryPin=token;
     }
+    /** Reversible private initialization for effect-role inspection ONLY.
+     * Same live reservation must have persisted RUNNING; frontier cannot
+     * request activation and V2 block setters remain closed for all members. */
+    @ApiStatus.Internal
+    public synchronized void activateColdNativeEnvelopeEffectInspection(Object token,GenerationPublicationHold hold){
+        if(!matchesColdNativeEnvelopeCheckpoint(token,hold)||!getLevel().allowsNativeEnvelopeInspectionActivation(token,this,hold))
+            throw new IllegalStateException("Cold native envelope inspection activation refused");
+        privateColdRuntimeHold=hold;privateColdRecoveryRuntime=true;isInit=true;
+    }
     @ApiStatus.Internal
     public synchronized boolean matchesColdNativeEnvelopeCheckpoint(Object token,GenerationPublicationHold hold){
         return token!=null&&coldRecoveryPin==token&&coldNativeEnvelopePin&&hold.isNativeEnvelope()
