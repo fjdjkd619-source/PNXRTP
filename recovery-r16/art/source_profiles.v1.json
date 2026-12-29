@@ -633,7 +633,7 @@
     {
       "profileId": "kintsugi_ledger_vault",
       "sourcePath": "recovery-r16/art/flagship_kintsugi_ledger_vault.py",
-      "gitBlobSha1": "c2246f491705891ec80377faf07a362876d86392",
+      "gitBlobSha1": "ec928a98f13d001cf19bb2228dcd2666db04b044",
       "featureRootId": "fantasy_kintsugi_ledger_vault",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/kintsugi_ledger_vault.v1.authoring.json",
@@ -642,12 +642,12 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
+          "water_cells=0; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=0",
-          "route_goals=10/10 walkable and reachable (8+2)",
-          "dimensions=61x64x64; explicit_cells=116087; occupied_nonair=66104",
-          "deep redesign: asymmetric civic entry towers and arched golden relief, clerk pavilion and assembly loggia, landscaped rooftop court; barrel arch ribs and differentiated deposit/ledger desks, reserve safe bays, oath floor gold mosaic and memorial niches",
-          "surface and three actual isolated-floor renders visually inspected before final landscaped/floor-inlay pass; native/client/final artistic acceptance remains open"
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=61x64x64; explicit_cells=116087; occupied_nonair=66550",
+          "two exact repeated row SHA256 d8371739f6536b2ad2f87374e1bca66d25d2caa808f036fb7188634abfc6ff86",
+          "Negative disconnected rejected. Existing treasury and three original chest identities preserved; added an accessible upper surface clerks' records loft and secluded deep ledger reading room."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2576,6 +2576,60 @@
           "two exact repeated row SHA256 4dad8792efe26e5642d726e61ac06e894eea7f0c8cc7149fa92c7b84540bdc10",
           "negative disconnected rejected",
           "Colossal sculptural blackstone anvil with diagonal hammer, dark metal roof and copper bands, distinct casting and trade wings, sculpted chimneys, usable pattern gallery and hidden alloy archive. Static forge imagery, no machine logic. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "silver_crescent_moon_palace",
+      "sourcePath": "recovery-r16/art/flagship_silver_crescent_moon_palace.py",
+      "gitBlobSha1": "44c4babb252a31c0d8306dfdd1546975695878ff",
+      "featureRootId": "fantasy_silver_crescent_moon_palace",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/silver_crescent_moon_palace.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=212",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=83x58x72; explicit_cells=85184; occupied_nonair=44904",
+          "occupied_bounds=[-41,-9,-42,41,48,29]",
+          "two exact repeated row SHA256 cc239f0c55e4c44201abac5a5f16f8c32a1d4e73454fc2ac19d2df9fa93fc4ea",
+          "negative disconnected rejected",
+          "Monumental crescent-shaped palace with curved occupied wings, deep exterior colonnade, silver/blue layered walls, sculpted crescent moon relief over central dome, public garden, separate delegation and musician chambers, upper throne gallery and secret dry archive. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "blackamber_cliff_mausoleum",
+      "sourcePath": "recovery-r16/art/flagship_blackamber_cliff_mausoleum.py",
+      "gitBlobSha1": "b5da540500db117d2c5cd2a4b5577d4bdddaa0f6",
+      "featureRootId": "fantasy_blackamber_cliff_mausoleum",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/blackamber_cliff_mausoleum.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=185",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=90x62x71; explicit_cells=130285; occupied_nonair=92013",
+          "occupied_bounds=[-46,-10,-40,43,51,30]",
+          "two exact repeated row SHA256 7ad97c437b7970768ded105a9f569d0d17ad7e7e12f05f71e8f9dbf1365e5423",
+          "negative disconnected rejected",
+          "Dark asymmetric rock-cut mausoleum, jagged cliff roots and mineral planes, colossal carved guardian mask, three deep front porticos with distinct ritual halls, upper carved ancestor gallery and secret lower tomb. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
