@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 69,
-  "expectedChestCount": 286,
-  "expectedEntryCount": 866,
+  "expectedFileCount": 71,
+  "expectedChestCount": 294,
+  "expectedEntryCount": 890,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -558,6 +558,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_rosethorn_labyrinth.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/valewine_estate.v1.authoring.json",
+      "structureId": "fantasy_valewine_estate",
+      "name": "Valewine Hillside Estate",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_valewine_estate.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ashenbell_foundry.v1.authoring.json",
+      "structureId": "fantasy_ashenbell_foundry",
+      "name": "Ashenbell Foundry",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_ashenbell_foundry.py"
     }
   ]
 }
