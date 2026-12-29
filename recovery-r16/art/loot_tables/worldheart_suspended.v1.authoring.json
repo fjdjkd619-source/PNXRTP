@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
   "structure": {
-    "id": "fantasy_basalt_furnace",
+    "id": "fantasy_worldheart_suspended_forge",
     "name": "Suspended Worldheart Forge",
     "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
   },
@@ -12,7 +12,7 @@
       "id": "worldheart_suspended:cache-1",
       "version": 1,
       "chest": {
-        "name": "Ore Survey Cache",
+        "name": "Ore survey cache",
         "pos": [
           -37,
           29,
@@ -94,7 +94,7 @@
       "id": "worldheart_suspended:cache-2",
       "version": 1,
       "chest": {
-        "name": "Master Smith Supply",
+        "name": "Master smith supply",
         "pos": [
           37,
           29,
@@ -176,7 +176,7 @@
       "id": "worldheart_suspended:cache-3",
       "version": 1,
       "chest": {
-        "name": "Cinder Guardian Treasury",
+        "name": "Cinder guardian treasury",
         "pos": [
           -20,
           13,
@@ -258,7 +258,7 @@
       "id": "worldheart_suspended:cache-4",
       "version": 1,
       "chest": {
-        "name": "Worldheart Relic",
+        "name": "Worldheart relic",
         "pos": [
           20,
           13,
@@ -340,7 +340,7 @@
       "id": "worldheart_suspended:cache-5",
       "version": 1,
       "chest": {
-        "name": "Crane Master Cache",
+        "name": "Crane master cache",
         "pos": [
           -42,
           65,
@@ -422,7 +422,7 @@
       "id": "worldheart_suspended:cache-6",
       "version": 1,
       "chest": {
-        "name": "High Altar of Embers",
+        "name": "High altar of embers",
         "pos": [
           42,
           65,
