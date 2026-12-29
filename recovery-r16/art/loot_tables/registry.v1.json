@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 107,
-  "expectedChestCount": 448,
-  "expectedEntryCount": 1352,
+  "expectedFileCount": 109,
+  "expectedChestCount": 457,
+  "expectedEntryCount": 1379,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -862,6 +862,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_heliodor_lantern_citadel.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/obsidian_spiral_archive.v1.authoring.json",
+      "structureId": "fantasy_obsidian_spiral_archive",
+      "name": "Obsidian Spiral Archive",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_obsidian_spiral_archive.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/northwind_longship_mead_palace.v1.authoring.json",
+      "structureId": "fantasy_northwind_longship_mead_palace",
+      "name": "Northwind Longship Mead Palace",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_northwind_longship_mead_palace.py"
     }
   ]
 }
