@@ -5,13 +5,14 @@ from pathlib import Path
 from architecture import metrics,write_script
 from compose_natural_draft import check_geometry
 from terrain_clearance import clear_supported_paths
-from preview import route_audit,render
+from preview import route_audit,render,PALETTE
+PALETTE.update({'spruce_planks':(115,77,43),'mangrove_planks':(122,57,51)})
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'aureate_reliquary':('aureate_reliquary',[85,82,85],95244,69792,16,1,'073af8fef3f02416465d83325430f9d101657657','502d2e3b5ba44390675c7eaf0201b373d65233a2144acdc0c4da9d468b08e072'),
-    'mistfen_stilt_hamlet':('mistfen_hamlet',[69,32,69],26411,24178,13,1384,'1bb1524abbe1d37002d8ee8c5a4293275a50a6cf','3fb01ccb2dbf922e6762418b6306ebc47b3ef328beae271125a114bbdf6d5f22'),
-    'oathglass_tribunal':('oathglass_tribunal',[57,35,47],23108,20560,12,0,'17003912846041f3ae84d8d3934eaac895358464','e3391b428ec13802536718ceca23f0765161da4da6a936ff075b9f0b65648d55'),
+    'aureate_reliquary':('aureate_reliquary',[88,85,86],93926,68885,16,1,'6301f65e49c30089121da64ec9be3e0e68a52e3b','651a39398c7fe1a6d93dd1ae93e08f4a1c1252987dc51808f25103743c817112'),
+    'mistfen_stilt_hamlet':('mistfen_hamlet',[69,32,69],27651,25407,14,1371,'80169e1104d86f7a756e22e8c5aad97461c243c1','0928f23dbe502a61f735c6187d561e56c70d8f9702f1fe8b7cb078bf6a2b08de'),
+    'oathglass_tribunal':('oathglass_tribunal',[73,37,60],31250,28192,15,0,'74343d68a051c433168e9b9d5f0f7b938ff4f36b','15850ada5917d792e6ff85d6d680e259501751e6e8b3e0b66d6a14ce445afcc7'),
 }
 
 def generate(key,module):
@@ -40,7 +41,7 @@ def main(output=None):
         except ValueError as exc:assert 'disconnected' in str(exc)
         else:raise AssertionError('disconnected negative accepted')
         if key in ('mistfen_stilt_hamlet','aureate_reliquary'):
-            wet=(12,0,12) if key=='mistfen_stilt_hamlet' else (34,1,19)
+            wet=(-12,0,-24) if key=='mistfen_stilt_hamlet' else (34,1,19)
             leak=copy.deepcopy(v);assert leak.names[leak.at(*wet)]=='water'
             leak.set(wet[0],wet[1]-1,wet[2],'air')
             try:check_geometry(leak)
