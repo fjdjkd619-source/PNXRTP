@@ -363,6 +363,10 @@ for type in InitialPhysicsTicket InitialPhysicsOwnerClosure InitialPhysicsGroupR
     "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/$type.java"
 done
 
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/ColdBoundaryWalEvidence.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/ColdBoundaryWalEvidence.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/ColdBoundaryWalEvidence.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/ColdBoundaryWalEvidence.java"
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/finalize/FixtureWarmGroupPublication.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/finalize/FixtureWarmGroupPublication.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/finalize/FixtureWarmGroupPublication.java" \
@@ -392,6 +396,8 @@ for file in \
 done
 
 # Install canonical bounded-retention WAL, checkpoint bounds and placement fan-out guard.
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/DeterministicStructureLoot.java" "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/DeterministicStructureLoot.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/DeterministicStructureLoot.java" "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/DeterministicStructureLoot.java"
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java"
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java" \

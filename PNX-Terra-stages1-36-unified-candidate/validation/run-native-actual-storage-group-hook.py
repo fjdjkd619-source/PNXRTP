@@ -11,7 +11,7 @@ def main():
  core,adapter,pack,jdk,out=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:6])
  assert not out.exists();out.mkdir();cl=out/'adapter-classes';cl.mkdir()
  src=HERE.parent/'source/org/powernukkitx/terra/crosschunk'
- names=['runtime/PnxGenerationJournalRuntime.java','finalize/PnxCrossChunkFinalizer.java','finalize/FixtureWarmGroupPublication.java','physics/WarmPreparedNativeCheckpoint.java','physics/InitialPhysicsGroupReceipt.java','physics/ColdPendingNativePreflight.java','physics/WalBoundColdPendingPreflight.java']
+ names=['runtime/PnxGenerationJournalRuntime.java','finalize/PnxCrossChunkFinalizer.java','finalize/FixtureWarmGroupPublication.java','physics/WarmPreparedNativeCheckpoint.java','physics/InitialPhysicsGroupReceipt.java','physics/ColdPendingNativePreflight.java','physics/WalBoundColdPendingPreflight.java','physics/ColdBoundaryWalEvidence.java']
  subprocess.run([str(jdk/'bin/javac'),'--release','21','-Xlint:all,-removal','-Werror','-proc:none','-cp',f'{core}:{adapter}','-d',str(cl),*(str(src/p) for p in names)],check=True)
  patched=out/'PNX-Terra-1.0.0.jar';changed={p.relative_to(cl).as_posix():p.read_bytes() for p in cl.rglob('*.class')}
  with zipfile.ZipFile(adapter) as a,zipfile.ZipFile(patched,'w') as b:

@@ -191,6 +191,15 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                 var physical=new TreeMap<ChunkPos,Chunk>();var nativeInputs=new TreeMap<ChunkPos,InitialPhysicsOwnerClosure.Projection>();var wal=new TreeMap<ChunkPos,InitialPhysicsOwnerClosure.Projection>();var j=gen.runtime.journal();var world=gen.runtime.worldKey();
                 if(RECEIPT_MUTATION){var q=new TreeSet<>(BOUNDARY).getFirst();int x=q.x()*16+8,z=q.z()*16+8;
                     j.appendPlacement(new PlacementRecord(new PlacementKey(world,20261228,q,"private_group_fixture","cold_boundary_mutation",x,80,z,0,2),List.of(new BlockWrite(x,80,z,0,PnxBlockStateCodec.encode(org.powernukkitx.block.BlockAir.STATE))),List.of(),List.of()));}
+                ColdBoundaryWalEvidence.Proof sourceProof=null;
+                if(RECEIPT_MUTATION){try{ColdBoundaryWalEvidence.readPending(j,expected,world,REQUESTED,0);throw new AssertionError("changed V4 cold source proof accepted");}
+                    catch(IllegalStateException|IOException refusal){yes(refusal.getMessage().contains("boundary differs")||refusal.getMessage().contains("closure")||refusal.getMessage().contains("projection or ACK"),"unexpected source proof refusal "+refusal);}}
+                else {sourceProof=ColdBoundaryWalEvidence.readPending(j,expected,world,REQUESTED,0);yes(sourceProof.projections().keySet().equals(Set.copyOf(ALL))&&sourceProof.sourceAnchors().size()==ALL.size(),"complete native fixture source envelope");}
+                // Actual marked generator fixture uses one explicitly completed
+                // source per target (reach zero). The same receipt cannot
+                // certify the real R16 reach256 or even missing reach16 donors.
+                try{ColdBoundaryWalEvidence.readPending(j,expected,world,REQUESTED,16);throw new AssertionError("incomplete wider source radius accepted");}
+                catch(IOException refusal){yes(refusal.getMessage().contains("Incomplete required source anchor"),"unexpected wider source refusal "+refusal);}
                 for(var p:ALL){var records=j.placementsFor(p);var digest=PlacementDigest.compute(records,p);yes(digest.equals(j.placementDigestFor(p))&&j.isAnchorCompleted(world,p)&&!j.isChunkApplied(world,p,digest),"cold WAL envelope differs "+p);wal.put(p,new InitialPhysicsOwnerClosure.Projection(p,digest,PlacementProjection.resolvePhysics(records,p)));}
                 for(var p:OWNERS){
                     var c=(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z());yes(c!=null&&c.hasPersistentGenerationPublicationHold()&&!c.isAvailable()&&!c.isInitiated(),"actual V4 physical hold missing "+p);
@@ -203,6 +212,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                     catch(IllegalStateException refusal){yes(refusal.getMessage().contains("independently revalidated owner/boundary"),"unexpected V4 boundary refusal "+refusal);}
                 }else expected.verifyInputsWithBoundary(world,REQUESTED,nativeInputs,wal);
                 yes(NativeFrozenTickCheckpoint.verifyColdBound(level,physical,expected,ticks).equals(ticks),"raw V4 receipt, hold or native queue mismatched");
+                if(sourceProof!=null){yes(sourceProof.projections().equals(wal),"independent source envelope and actual WAL read differ");ColdBoundaryWalEvidence.verifyAgain(j,sourceProof);System.out.printf("ACTUAL_V4_COLD_COMPLETE_SOURCE_ENVELOPE reach=0 targets=%d anchors=%d wider16 refused%n",ALL.size(),sourceProof.sourceAnchors().size());}
                 try{WalBoundColdPendingPreflight.verify(level,expected,REQUESTED,physical,ticks,j);throw new AssertionError("legacy v3 bridge admitted V4");}
                 catch(IllegalStateException refusal){yes(refusal.getMessage().contains("V4 requires"),"unexpected old bridge refusal "+refusal);}
                 yes(j.stats().appliedChunkCount()==0,"V4 observation manufactured ACK");
