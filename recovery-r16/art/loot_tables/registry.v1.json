@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 61,
-  "expectedChestCount": 254,
-  "expectedEntryCount": 770,
+  "expectedFileCount": 63,
+  "expectedChestCount": 261,
+  "expectedEntryCount": 791,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -494,6 +494,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_abyssal_lantern_exchange.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/umbral_choir_labyrinth.v1.authoring.json",
+      "structureId": "fantasy_umbral_choir_labyrinth",
+      "name": "Umbral Choir Labyrinth",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_umbral_choir_labyrinth.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/windlace_crane_court.v1.authoring.json",
+      "structureId": "fantasy_windlace_crane_court",
+      "name": "Windlace Crane Court",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_windlace_crane_court.py"
     }
   ]
 }
