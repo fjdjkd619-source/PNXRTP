@@ -15,8 +15,16 @@ SPAWNERS={}
 
 def aureate_reliquary():
     v=Voxels(radius=65,low=-13,high=90)
-    v.octagon(0,0,-4,0,42,DARK)
-    v.octagon(0,0,0,0,40,CUT)
+    # Contoured separate foundations, not a forty-block-radius formal podium.
+    for cx,cz,r in ((0,0,21),(-20,3,17),(20,3,17),(0,-25,17),(0,23,16)):
+        for y in range(-4,1):
+            v.octagon(cx,cz,y,y,r+(2 if y<-2 else 0),DARK if y<0 else CUT)
+    # Local bedrock shoulders and sculpted earth terraces around the processional axis.
+    for cx,cz,r in ((-31,-20,9),(31,-20,9),(-33,13,9),(34,19,10),(-23,-32,7),(27,29,8),(-34,3,7),(34,1,7)):
+        for y in range(-4,1):
+            v.disk(cx,cz,y,y,max(2,r-(y+4)//2),STONE if y<-1 else MOSS)
+    v.box(-31,-3,-25,31,-1,24,DARK)
+    v.box(-3,-3,-38,3,0,-25,STONE)
     # A tall, hollow arcane spine. Shell is open at lower arches and at its
     # actual climbable upper galleries, rather than a solid decorated obelisk.
     v.octagon(0,0,1,44,12,CUT,10)
@@ -284,6 +292,54 @@ def aureate_reliquary():
         v.octagon(x,z,1,1,4,CUT)
         v.octagon(x,z,2,2,3,GARDEN)
         v.column(x,z,3,7,LOG);v.disk(x,z,6,7,2,LEAF);v.disk(x,z,8,8,2,LEAF2)
+    # Four sharply tapered flying pinnacles create a cathedral silhouette,
+    # each carries staggered tiers of open louvers and its own unique crown.
+    for dx,dz,top in ((-11,-9,70),(11,-9,60),(-11,9,65),(11,9,63)):
+        v.box(dx-2,34,dz-2,dx+2,37,dz+2,CUT)
+        for y in range(38,top):
+            r=2 if y<top-12 else 1
+            v.box(dx-r,y,dz-r,dx+r,y,dz+r,COLUMN if y%4 else CUT)
+            if y<top-10 and y%5 in (1,2):
+                v.set(dx,y,dz-r,GLASS);v.set(dx-r,y,dz,AMETHYST)
+            if y%8==0:v.box(dx-r-1,y,dz-r-1,dx+r+1,y,dz+r+1,GOLD)
+        v.box(dx-2,top-5,dz-2,dx+2,top-5,dz+2,SLATE)
+        v.column(dx,dz,top-4,top,GOLD);finial(v,dx,dz,top,GOLD)
+        # Diagonal carved flying connection anchored back into the tower.
+        for i in range(7):
+            x=round(dx*(1-i/9));z=round(dz*(1-i/9));y=34+i
+            v.box(x-1,y-1,z-1,x+1,y+1,z+1,IVORY)
+    # South processional grand entrance and separate cloister rooms.
+    # An open arcade follows locally supported inclines rather than a single slab.
+    for side in (-1,1):
+        for i in range(5):
+            x=side*(8+3*i);z=-32+(i%2)
+            v.box(x-2,-4,z-2,x+2,0,z+2,STONE)
+            pillar(v,x,z,1,11,COLUMN,GOLD)
+            v.box(x-2,12,z-2,x+2,12,z+2,CUT)
+            v.set(x,13,z,LIGHT)
+        for i in range(4):
+            cx=side*(9+3*i)
+            v.box(cx-1,11,-33,cx+1,12,-30,CUT)
+        # A separate shelter for prayer and a lit book alcove around each entry.
+        v.box(side*18-4,-2,-29,side*18+4,0,-22,CUT)
+        v.box(side*18-3,1,-29,side*18+3,1,-27,WOOD)
+        v.set(side*18,2,-28,BOOK)
+    # Lower chapel interiors: pews, lecterns and attached inset lanterns.
+    for side in (-1,1):
+        cx=side*20
+        for z in (-5,1,7):
+            v.box(cx-4,1,z,cx-2,1,z,WOOD)
+            v.box(cx+2,1,z,cx+4,1,z,WOOD)
+            v.set(cx-3,2,z,CUT);v.set(cx+3,2,z,CUT)
+        v.box(cx-1,1,10,cx+1,2,11,CUT);v.set(cx,3,10,LIGHT)
+    # Reconnect small isolated existing architectural planters with their
+    # local natural buttresses, rather than resetting the removed full podium.
+    for cx,cz,r in ((-39,-27,3),(-39,23,3),(39,-27,3),(39,23,3),(-33,-25,3),(33,-25,3),(-27,-33,3),(27,-33,3),(-18,-33,4),(18,-33,4),(-11,-33,3),(11,-33,3)):
+        for y in range(-4,1):v.disk(cx,cz,y,y,r+(1 if y<-2 else 0),STONE if y<-1 else MOSS)
+    # Reopen the original stair throat after the additional stone tracery.
+    ex,ez=supported_spiral(v,0,0,1,42,4)
+    v.box(-3,42,-3,3,42,3,CUT)
+    v.box(ex,43,ez,ex,45,ez,AIR)
     for name,x,y,z in [('Pilgrims road',0,1,-38),('Ground nave',0,1,-8),('West chapel',-20,1,-6),('East chapel',20,1,-6),('Spiral entry',-4,2,-4),('East suspension bridge',16,13,-4),('West suspension bridge',-16,25,5),('Crown stair',ex,43,ez),('Crown reliquary',0,43,1),('Buried descent',0,1,31),('Buried saint chamber',0,-7,16)]:
         v.goal(name,x,y,z)
     for (x,y,z),(name,loot) in CHESTS.items():
