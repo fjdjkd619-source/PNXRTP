@@ -387,6 +387,30 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "silversong_lyric_house",
+      "sourcePath": "recovery-r16/art/flagship_silversong_lyric_house.py",
+      "gitBlobSha1": "f8742d4d0f1a6870e25cda5c67d6bac50b3a544b",
+      "featureRootId": "fantasy_silversong_lyric_house",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/silversong_lyric_house.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=88",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=79x62x75; explicit_cells=136841; occupied_nonair=59736",
+          "independent new concept: grand civic theater, triple entrance portal and rosette, vaulted hall, stepped seating, raised stage, dressing rooms, reachable balcony and concealed conductor archive"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
