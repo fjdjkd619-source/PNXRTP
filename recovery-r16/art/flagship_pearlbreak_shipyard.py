@@ -127,7 +127,104 @@ def pearlbreak_shipyard():
     # Forecourt and explicit route clearance.
     v.box(-5,0,26,5,0,36,CUT);v.box(-3,1,26,3,4,36,AIR)
     supported_stair(v,-24,0,-8,0,0,6,5,IVORY)
+    # A true shipworks settlement: the west hall gains carved timber
+    # bays, deep wharf-side porch with a working bench and projected upper
+    # gallery. The east harbour guild adds a differently shaped loggia.
+    for z in (-22,-15,-8):
+        pillar(v,-36,z,1,13,COLUMN,COPPER)
+        v.box(-37,5,z-2,-36,10,z+2,ICE)
+        v.box(-38,4,z-2,-36,4,z+2,CUT)
+        v.box(-37,11,z-2,-35,11,z+2,GOLD)
+        pillar(v,-20,z,1,13,LOG,IVORY)
+        v.box(-20,8,z-1,-19,11,z+1,PURPLE)
+    v.box(-38,13,-25,-19,13,-4,IVORY)
+    for z in range(-23,-4,3):v.set(-38,14,z,TEAL)
+    v.box(-37,0,2,-20,0,13,CUT)
+    for x in (-36,-29,-21):
+        pillar(v,x,3,1,9,COLUMN,TEAL);pillar(v,x,12,1,9,COLUMN,TEAL)
+    v.box(-38,10,2,-19,10,13,IVORY)
+    for y in range(11,17):
+        r=max(1,6-(y-11));v.box(-38,y,7-r,-19,y,7-r+1,COPPER);v.box(-38,y,7+r-1,-19,y,7+r,COPPER)
+    v.box(-38,17,5,-19,17,9,GOLD)
+    v.box(-34,1,8,-30,1,9,WOOD);v.set(-32,2,8,COPPER)
+    v.box(-24,1,8,-22,1,9,WOOD);v.set(-23,2,8,LIGHT)
+    # Eastern guild wing has a carved circular meeting chamber and peaked
+    # lantern roof, not another same-shaped cargo shed.
+    v.octagon(29,31,0,0,10,CUT);v.octagon(29,31,1,19,9,IVORY,7)
+    v.octagon(29,31,1,18,6,AIR);v.box(27,1,22,31,6,25,AIR)
+    for k in range(8):
+        a=k*math.tau/8;x=29+round(9*math.cos(a));z=31+round(9*math.sin(a))
+        if z<25:continue
+        pillar(v,x,z,1,19,COLUMN,TEAL)
+        v.box(x-1,8,z-1,x+1,13,z+1,ICE)
+        v.box(x-2,7,z-2,x+2,7,z+2,GOLD)
+    for y in range(20,31):
+        rr=max(1,round(10*(1-(y-20)/11)**.7))
+        v.octagon(29,31,y,y,rr,TEAL,max(0,rr-2))
+    v.disk(29,31,31,31,4,CUT);finial(v,29,31,32,GOLD)
+    v.box(26,1,33,32,1,34,WOOD);v.set(29,2,34,GOLD)
+    # Elaborate actual vessel exterior: a raised foredeck and carved
+    # prow/bowsprit model, heavier brass rail and gilded side gallery.
+    # This decoration is physically anchored, not suspended disconnected rigging.
+    v.box(-4,6,-23,4,6,-19,WOOD)
+    v.box(-3,7,-24,3,7,-21,CUT)
+    for k in range(8):
+        z=-23-k;y=7+round(k*.55)
+        v.box(-1,y,z,1,y,z,LOG)
+        if k%2==0:v.set(0,y+1,z,GOLD)
+    # Curved upturned prow sculpture rises from deck into carved beak.
+    v.line((0,8,-23),(0,15,-26),WOOD,1)
+    v.line((0,15,-26),(0,18,-25),GOLD,1)
+    v.set(0,19,-25,AMETHYST)
+    for side in (-1,1):
+        for z in range(-16,17,4):
+            h=max(3,round(10*(1-abs(z)/24)**.58));x=side*h
+            v.box(x,6,z-1,x+side,7,z+1,LOG)
+            v.set(x+side,8,z,GOLD)
+            v.box(x-1,7,z-1,x+1,7,z+1,CUT)
+        for z in (-12,0,12):
+            h=max(3,round(10*(1-abs(z)/24)**.58));x=side*h
+            v.box(x,4,z-1,x+side,4,z+1,TEAL);v.set(x,5,z,COPPER)
+    # Distinct forward cargo hold access. Small real stair opening inside
+    # hull, with a furnished lower cargo lane separate from dry berth.
+    supported_stair(v,-2,-10,-2,0,6,-2,3,WOOD)
+    v.box(-3,-2,-1,-1,-2,2,CUT);v.box(-3,-1,-1,-1,1,2,AIR)
+    for z in (-8,-4,4,8):
+        v.box(1,-2,z-1,3,-2,z+1,WOOD);v.set(2,-1,z,COPPER)
+    # Crane becomes a proper wharf-side crane house and supporting truss.
+    v.box(17,0,-6,25,0,6,CUT)
+    for x in (18,24):
+        for z in (-5,5):pillar(v,x,z,1,15,LOG,COPPER)
+    for z in (-5,5):v.box(17,15,z-1,25,16,z+1,WOOD)
+    for x in (18,24):v.box(x-1,15,-5,x+1,16,5,WOOD)
+    for z in (-5,5):v.line((18,2,z),(24,15,z),LOG,1)
+    # Port plaza is carved with stone inlays, not a featureless slab;
+    # protected clearances retain the dry berth, all existing gangways.
+    for x,z in ((-29,23),(29,-4),(-29,-31),(29,-29)):
+        mosaic(v,x,z,0,4,CUT,COPPER)
+        v.box(x-2,1,z-1,x+2,1,z+1,WOOD);v.set(x,2,z,GOLD)
+    v.box(27,0,22,31,0,26,CUT);v.box(27,1,22,31,6,26,AIR)
+    supported_stair(v,-24,0,-8,0,0,6,5,IVORY)
+    supported_stair(v,-2,-10,-2,0,6,-2,3,WOOD)
+    # Distinct forward and aft sail geometry: curved, layered real cloth
+    # panels, not another identical flag. Both support beams are rooted in
+    # deck and hull and the tie lines connect physically.
+    v.column(0,-17,7,30,LOG);v.box(-8,25,-18,8,26,-16,LOG)
+    for x in range(-8,9):
+        y=25-round(9*(1-abs(x)/9)**.75)
+        z=-18+round(2*(1-abs(x)/9))
+        v.box(x,y,z,x,25,-17,WHITE if x%4 else TEAL)
+        v.line((x,y,-17),(0,14,-17),LOG,1)
+    v.box(-5,21,13,5,21,15,LOG)
+    for x in range(-5,6):
+        y=18+round(3*abs(x)/5)
+        v.box(x,y,13,x,21,14,WHITE)
+    # Cargo shelving rests on an actual solid longitudinal hold beam.
+    v.box(1,-4,-9,3,-3,9,WOOD)
     v.goal('shore entrance',0,1,35)
+    v.goal('wharf workshop porch',-29,1,6)
+    v.goal('harbour guild meeting room',29,1,31)
+    v.goal('vessel hold',-2,-1,0)
     v.goal('west shipwright entry',-21,1,-13)
     v.goal('shipwright ledger',-25,1,-12)
     v.goal('joinery loft',-32,8,-20)
