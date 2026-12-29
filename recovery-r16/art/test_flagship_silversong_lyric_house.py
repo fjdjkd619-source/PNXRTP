@@ -13,10 +13,10 @@ def generate():
     v=silversong_lyric_house();clearance=clear_supported_paths(v)
     assert clearance['applied'] and not clearance['failed'],clearance
     geometry=check_geometry(v);routes=route_audit(v)
-    assert len(routes['goals'])==11 and all(g['walkable'] and g['reachable'] for g in routes['goals'])
+    assert len(routes['goals'])==13 and all(g['walkable'] and g['reachable'] for g in routes['goals'])
     for pos in CHESTS:assert v.names[v.at(*pos)]=='chest'
     r=metrics(v);r.update(geometry)
-    assert r['dimensions']==[79,62,75] and r['explicit_cells']==136841 and r['occupied_nonair']==59736
+    assert r['dimensions']==[100,78,75] and r['explicit_cells']==169719 and r['occupied_nonair']==79227
     rows=''.join(f'{x}\t{y}\t{z}\t{m}\n' for x,y,z,m in sorted(v.entries()))
     r.update(routes=routes,clearance=clearance,rows_sha256=hashlib.sha256(rows.encode()).hexdigest())
     return v,rows,r
