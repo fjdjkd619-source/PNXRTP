@@ -103,6 +103,52 @@ def export(source, output):
     output.write_text("\n".join(lines)+"\n",encoding="utf-8")
     print(f"AUTHOR_NATIVE_SNBT_EXPORT files={len(files)} chestTables={len(lines)} output={output}")
 
+# Anchored generated fixed-Items chest lines only. Refuse mismatched local
+# coordinates, names, duplicates/partial rotations, or unexpected chest data.
+CHEST_LINE=re.compile(r'(?m)^(?P<rotation>if\(rotationDegrees\(\)==(?P<angle>0|90|180|270)\)\{)?block\((?P<x>-?\d+),(?P<y>-?\d+),(?P<z>-?\d+),"(?P<literal>minecraft:chest(?:\[[^"\n]+\])?\{[^"\n]+\})",true\);(?P<closing>\})?$')
+OLD_PREFIX=re.compile(r"(?P<base>minecraft:chest(?:\[[^\]]+\])?)\{CustomName:(?P<name>'(?:[^'\\]|\\.)*'),Items:\[.*\]\}\Z")
+
+def terra_string(value):
+    # TerraScript tokenizer consumes one escape layer. Preserve the SNBT
+    # quote escapes inside the string, not an altered authored item name.
+    return value.replace("\\","\\\\").replace('"','\\"')
+
+def unquote(s):
+    expect(s.startswith("'") and s.endswith("'"),"not quoted old name")
+    return re.sub(r"\\(['\\])",r"\1",s[1:-1])
+
+def transform_exact(companion,source,destination):
+    expect(not destination.exists(),"destination must be absent")
+    entries=read_authoring(companion)
+    root=entries[0][0];expect(source.name==destination.name==root+".tesf","source/destination root mismatch")
+    expected={pos:(name,marker) for _,pos,name,marker in entries}
+    text=source.read_bytes().decode("utf-8")
+    angles={pos:[] for pos in expected}
+    def replace(m):
+        pos=tuple(int(m[k]) for k in ("x","y","z"))
+        expect(pos in expected,f"unlisted authored chest {pos}")
+        before=OLD_PREFIX.fullmatch(m["literal"])
+        expect(before is not None,f"not exact legacy Items chest {pos}")
+        name,marker=expected[pos]
+        expect(unquote(before["name"])==name,f"chest CustomName differs at {pos}: {before['name']} != {name}")
+        angle=None if m["angle"] is None else int(m["angle"])
+        expect((angle is None)==(m["closing"] is None),f"bad rotation syntax at {pos}")
+        angles[pos].append(angle)
+        literal=before["base"]+"{CustomName:"+quote(name)+",PNXTerraLoot:"+marker+"}"
+        start=m.start("literal")-m.start();end=m.end("literal")-m.start()
+        return m[0][:start]+terra_string(literal)+m[0][end:]
+    changed=CHEST_LINE.sub(replace,text)
+    for pos,seen in angles.items():
+        expect(seen==[None] or len(seen)==4 and set(seen)=={0,90,180,270},f"missing/duplicate/partial chest rotations {pos}: {seen}")
+    expected_lines=sum(len(v) for v in angles.values())
+    expect(changed.count("PNXTerraLoot:")==expected_lines and "CustomName:" in changed and not re.search(r'minecraft:chest[^"\n]*?Items:\[',changed),"unconverted legacy chest or stray marker")
+    destination.write_bytes(changed.encode("utf-8"))
+    print(f"AUTHOR_NATIVE_EXACT_PATCH root={root} chests={len(expected)} markerLines={expected_lines}")
+
 if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("source",type=Path);p.add_argument("output",type=Path)
-    a=p.parse_args();export(a.source,a.output)
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("source",type=Path);p.add_argument("output",type=Path)
+    p.add_argument("--exact-structure",type=Path,help="exact legacy TESF source; source argument is one companion JSON, output is a NEW TESF")
+    a=p.parse_args()
+    if a.exact_structure is None:export(a.source,a.output)
+    else:transform_exact(a.source,a.exact_structure,a.output)

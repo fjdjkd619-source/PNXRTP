@@ -1020,3 +1020,6 @@ Historical V4 independently proved exterior 0/8 on disk; new V2 hold atomic phys
 
 ### Stage109 — actual cold native envelope pin / native author validation
 12/12 retained read-only, missing/reversed/foreign/direct writes/unload refused, repeat independent raw/live and controlled mutation rejected, zero leaked pins; durable hold intact. This is not effect dispatch/activation. Author tables exact Luna branch 9a65f74d 89 tables275 native items, 0 errors; hardening native enchant applicability, 15 neutral/native controls. Active pack unchanged; full art remains unaccepted.
+
+### Stage110 — native loot marker natural detached terrain replay
+Exact two private historical roots Astral/Prism now support chance loot, original vs marker actual Terra compiled all8 natural rotation runs and full native block-state hashes identical, 56 actual chest markers and 88 selected item stacks. Source bridge/lexical gate controls passed; active pack unchanged. Independent Luna source validator14/89/0 after fixing validation bugs; actual new Everbloom composer passed but exterior art still needs major refinement. P0 native envelope activation/settlement still open.

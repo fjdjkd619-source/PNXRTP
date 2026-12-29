@@ -19,6 +19,9 @@ PINS={
     'fantasy_leviathan_cage':'11ec086339249d8bd0b5bd9f6e0c6b69b6e598dc267b61a67a94f5fd463f0841',
     'fantasy_sky_burial':'cd375c9ebf9f9fc02e6389b20307a1a47d91ea16a02758a24a1f862c5529c136',
 }
+# Exact independently generated private marker-only variants; old pinned
+# geometry proof stays unchanged. Never accept arbitrary altered sources.
+LOOT_PINS={'fantasy_prism_engine': 'fa546753174bc28466ebe9ab4baac3c1e12f272fbf41003944253fdd4b912ce8', 'fantasy_astral_gate': '2c0b587166cca140a7913f5fb0ab1b7c42d7b27ea09b55ced541ff7ec221cf0e'}
 # Keep offsets identical when masking comments and all string/SNBT literals.
 MASK=re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*')
 TOKEN=re.compile(r'\bfor\b|\bwhile\b|\b(?:getBlock|block|structure|structureAt)\s*\(|[{}]')
@@ -40,7 +43,7 @@ def interval(expr,domains):
 
 def analyze(data,sid):
     digest=hashlib.sha256(data).hexdigest()
-    if PINS.get(sid)!=digest:return None
+    if digest not in (PINS.get(sid),LOOT_PINS.get(sid)):return None
     raw=data.decode('utf-8')
     text=MASK.sub(lambda m:' '*len(m[0]),raw)
     # Leviathan's exact only externally carried coordinate variable is
@@ -95,4 +98,4 @@ def profile(data,sid,generator):
     w=b['block'];r=[(min(a,c),max(b,d)) for (a,b),(c,d) in zip(w,b['getBlock'])]
     def shape(box):return generator.Bounds(*(generator.Interval(a,b) for a,b in box))
     return generator.Profile(sid,shape(w),shape(r),writes,reads,0,{sid},
-        f'{generator.PACK_SOURCE}; Terra 016961c19; exact guarded flagship lexical finite loops sha256={PINS[sid]}; all branches and forced-write reads counted')
+        f'{generator.PACK_SOURCE}; Terra 016961c19; exact guarded flagship lexical finite loops sha256={hashlib.sha256(data).hexdigest()}; all branches and forced-write reads counted')
