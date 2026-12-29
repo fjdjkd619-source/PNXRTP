@@ -12,7 +12,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'gloamvault_undercity':('gloamvault_undercity',[98,55,67],178117,124368,18,80,'c3553dbd0befbb58434598ef10dd5b88c2efe14c','31443ae5c05f47d420d05f4225aa5d8ddc2a9ea057bb54afd98304cac85aed71'),
-    'ravencrag_fortress':('ravencrag_fortress',[87,51,81],87554,64227,19,0,'f3f1736dd7e5569abe2b5f82699b820bec574a3b','cb407b45661948093da0e4bec1cfa25b0c9a716af777c3b6d80185b60fc4f65c'),
+    'ravencrag_fortress':('ravencrag_fortress',[95,51,86],116702,92943,22,0,'54c252b21fba3b9e316af7701095fb6e15b25014','3d57f6edf03bd25474ee4a5341d387e13c9580ec551d5f463addac1d30e0fd95'),
     'petalmoon_tea_pavilion':('petalmoon_pavilion',[62,32,56],24847,21240,14,65,'7b116f5794d17d53681324e5e68766d239fa80ae','673822377b9facda6f2dd4e68e741c7766dd4357babe16275d4c20716de23d5c'),
     'abyssal_lantern_exchange':('abyssal_lantern_exchange',[82,55,80],86813,76971,15,18005,'4e202f9cba986e596b74f0ab327a34e927b92fee','8027a1a53cff8ce2259bfdc50e3582417c2e21b1611b05a81a291a957ea4d7dd'),
 }
