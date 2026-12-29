@@ -882,7 +882,7 @@
     {
       "profileId": "aureate_reliquary",
       "sourcePath": "recovery-r16/art/flagship_aureate_reliquary.py",
-      "gitBlobSha1": "850e8dc265289c82cc15a80b20c69c15a66609ac",
+      "gitBlobSha1": "073af8fef3f02416465d83325430f9d101657657",
       "featureRootId": "fantasy_aureate_reliquary",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/aureate_reliquary.v1.authoring.json",
@@ -891,13 +891,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=351",
-          "route_goals=16/16 walkable and reachable",
-          "dimensions=85x82x85; explicit_cells=87302; occupied_nonair=63254",
-          "two exact repeated row SHA256 13a8d43d8955b1d68c0a7e5d06f6349f908a78490f76c94f83100e98a3f916ab",
-          "negative disconnected rejected",
-          "monumental central hollow spire, suspended galleries at different heights, functional spiral and landings, garden arcades, four flying buttresses, carved window relief and secret buried chamber; exact remote helpers executed after cloud restart; final exterior render inspected"
+          "water_cells=1; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=329",
+          "route_goals=16/16 walkable and reachable; all original chests/positions preserved",
+          "dimensions=85x82x85; explicit_cells=95244; occupied_nonair=69792",
+          "two exact repeated row SHA256 502d2e3b5ba44390675c7eaf0201b373d65233a2144acdc0c4da9d468b08e072",
+          "negative disconnected and water breach rejected",
+          "second visual quality pass: deep all-sided stained window bays and carved mouldings, front porches, western polygon shrine annex and eastern open baptistry, rear rose-windows and open verandahs, central carved rear lancets, stepped landscaped outer perimeter and sculpted trees; prior exact version preserved at 3c86d6172521e90db67f3b69d1f636781304f5bf"
         ],
         "claims": [
           "synthetic author geometry only",
