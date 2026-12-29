@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 60,
-  "expectedChestCount": 250,
-  "expectedEntryCount": 758,
+  "expectedFileCount": 61,
+  "expectedChestCount": 254,
+  "expectedEntryCount": 770,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -486,6 +486,14 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_siltreed_canal_gateworks.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/abyssal_lantern_exchange.v1.authoring.json",
+      "structureId": "fantasy_abyssal_lantern_exchange",
+      "name": "Abyssal Lantern Exchange",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_abyssal_lantern_exchange.py"
     }
   ]
 }
