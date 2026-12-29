@@ -1,4 +1,5 @@
 from architecture import *
+from architecture_study08 import supported_spiral
 ROOT='fantasy_orichalcum_orrery'
 CHESTS={(-45,1,16):('Orichalcum Cartographer Chest',[(0,'paper',4)]),(45,1,16):('Orichalcum Dialmaker Chest',[(0,'copper_ingot',4)]),(0,15,0):('Astronomer Meridian Chest',[(0,'lapis_lazuli',4)]),(0,-9,4):('Ancient Gear Vault',[(0,'gold_ingot',4)]),(15,15,-9):('High Meridian Reliquary',[(0,'diamond',1)])}
 SPAWNERS={(0,-9,-5):'minecraft:skeleton'}
@@ -117,7 +118,54 @@ def orichalcum_orrery():
     for x in (-35,35):
         for z in (-25,-35):
             v.box(x-4,0,z-4,x+4,0,z+4,GARDEN);v.column(x,z,1,7,LOG);v.disk(x,z,7,9,4,LEAF)
-    v.goal('southern entry',0,1,67);v.goal('observing plaza',0,1,26);v.goal('meridian balcony',20,15,12);v.goal('lower archive',-10,-9,10)
+    # Secondary upper observatory platform inside the right-hand support,
+    # reachable with a genuine spiral rather than inaccessible tower mass.
+    v.box(23,30,4,39,30,20,iv)
+    v.box(26,31,7,36,35,17,AIR)
+    v.box(26,15,7,36,29,17,AIR)
+    v.box(26,15,5,30,18,8,AIR)
+    supported_spiral(v,31,12,14,30,3)
+    spiral_cells=[(x,-3) for x in range(-3,4)]+[(3,z) for z in range(-2,4)]+[(x,3) for x in range(2,-4,-1)]+[(-3,z) for z in range(2,-3,-1)]
+    for i,y in enumerate(range(14,31)):
+        dx,dz=spiral_cells[i%len(spiral_cells)]
+        v.box(31+dx,y+1,12+dz,31+dx,y+3,12+dz,AIR)
+    v.box(26,30,15,34,30,18,iv);v.box(26,31,15,34,33,18,AIR)
+    for i,y in enumerate(range(14,31)):
+        dx,dz=spiral_cells[i%len(spiral_cells)]
+        v.box(31+dx,y+1,12+dz,31+dx,y+3,12+dz,AIR)
+    v.box(26,14,4,30,14,9,iv);v.box(26,15,4,30,17,9,AIR)
+    v.set(29,15,9,STONE);v.set(30,16,9,STONE)
+    for x,z in ((25,18),(37,18),(25,6),(37,6)):
+        pillar(v,x,z,31,36,iv,bronze)
+    v.box(24,37,5,38,37,19,black)
+    for x in range(25,38,4):v.box(x,38,5,x,38,19,bronze)
+    for x in (24,38):
+        v.box(x,30,6,x,30,18,iv)
+        for z in range(6,19,3):v.column(x,z,31,32,'iron_bars')
+    # Layered monumental arch surrounds and carved radial instruments
+    # on the lower tower faces, each drawn into existing supported piers.
+    for cx in (-31,0,31):
+        for z in (-20,20):
+            for x in (cx-6,cx+6):pillar(v,x,z,3,29,iv,black)
+            for y in (8,16,24):
+                v.box(cx-6,y,z,cx+6,y,z,bronze)
+                v.box(cx-5,y+1,z,cx+5,y+1,z,black)
+            v.box(cx-1,8,z-1,cx+1,25,z+1,iv)
+    # Distinct station furnishings: cartographer tables, dial racks and
+    # a real side crypt study with its own traversable entrance.
+    for x in (-30,-15,10,30):
+        v.box(x-2,15,-12,x+2,15,-10,WOOD)
+        v.set(x,16,-11,LANTERN)
+    v.box(17,-10,-11,28,-10,-2,black)
+    v.box(17,-9,-11,28,-5,-2,AIR)
+    v.box(17,-4,-11,28,-4,-2,black)
+    v.box(28,-9,-11,28,-5,-2,iv)
+    v.box(17,-9,-11,28,-5,-11,iv);v.box(17,-9,-2,28,-5,-2,iv)
+    v.box(16,-9,-8,20,-5,-5,AIR)
+    for x in (23,26):
+        v.box(x,-9,-10,x,-7,-7,BOOK)
+        v.set(x,-6,-8,LANTERN)
+    v.goal('southern entry',0,1,67);v.goal('upper observatory',29,31,17);v.goal('side crypt study',23,-9,-5);v.goal('observing plaza',0,1,26);v.goal('meridian balcony',20,15,12);v.goal('lower archive',-10,-9,10)
     for (x,y,z),(name,_) in CHESTS.items():
         v.set(x,y-1,z,iv);v.set(x,y,z,'chest');v.goal(name,x,y,z-1)
     return v
