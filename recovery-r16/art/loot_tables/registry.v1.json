@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 27,
-  "expectedChestCount": 127,
-  "expectedEntryCount": 389,
+  "expectedFileCount": 28,
+  "expectedChestCount": 130,
+  "expectedEntryCount": 398,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -222,6 +222,14 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_cinderwake_thermal_baths.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/thornveil_courier_aerie.v1.authoring.json",
+      "structureId": "fantasy_thornveil_courier_aerie",
+      "name": "Thornveil Courier Aerie",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_thornveil_courier_aerie.py"
     }
   ]
 }
