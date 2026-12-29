@@ -306,11 +306,20 @@ jobs:
           javac --release 21 -Xlint:all,-removal -Werror -proc:none -cp "$CP" -d "$WORK/witness" \
             "$CANDIDATE/validation/VerifyNativeLiquidCaptureStorage.java" \
             "$CANDIDATE/validation/VerifyNativeLiquidSealedStorage.java" \
-            "$CANDIDATE/validation/VerifyNativeEnvelopePhaseStorage.java"
+            "$CANDIDATE/validation/VerifyNativeEnvelopePhaseStorage.java" \
+            "$CANDIDATE/validation/VerifyNativeEnvelopeWalAckStorage.java"
           java -Xmx512m -XX:ActiveProcessorCount=2 -cp "$WORK/witness:$CP" org.powernukkitx.terra.crosschunk.journal.VerifyNativeLiquidSealedStorage \
             "$WORK/native/seed/native-liquid-running-raw.tsv" "$WORK/native/seed/worlds/world/db" "$WORK/native/cold/worlds/world/db" \
             "$WORK/verify" "$WORK/native/seed/native-envelope-pending.tsv" "$WORK/native/seed/native-liquid-sealed.tsv" "$WORK/native/seed/native-liquid-captured.tsv" \
             "$(find "$WORK/native/seed/fixture-wal" -maxdepth 1 -name '*.wal')" "$(find "$WORK/native/cold/fixture-wal" -maxdepth 1 -name '*.wal')"
+          python3 "$CANDIDATE/validation/run-native-actual-storage-group-hook.py" "$CORE" "$ADAPTER" "$PNX_R16_STAGING_PACK_DIR" "$JAVA_HOME" "$WORK/release" --native-envelope-liquid-release
+          CP="$CORE:$WORK/release/PNX-Terra-1.0.0.jar"
+          java -Xmx512m -XX:ActiveProcessorCount=2 -cp "$WORK/witness:$CP" org.powernukkitx.terra.crosschunk.journal.VerifyNativeLiquidSealedStorage \
+            "$WORK/release/seed/native-liquid-running-raw.tsv" "$WORK/release/seed/worlds/world/db" "$WORK/release/cold/worlds/world/db" \
+            "$WORK/verify-release" "$WORK/release/seed/native-envelope-pending.tsv" "$WORK/release/seed/native-liquid-sealed.tsv" "$WORK/release/seed/native-liquid-captured.tsv" \
+            "$(find "$WORK/release/seed/fixture-wal" -maxdepth 1 -name '*.wal')" "$(find "$WORK/release/cold/fixture-wal" -maxdepth 1 -name '*.wal')" --released
+          java -Xmx512m -XX:ActiveProcessorCount=2 -cp "$WORK/witness:$CP" org.powernukkitx.terra.crosschunk.journal.VerifyNativeEnvelopeWalAckStorage exact \
+            "$(find "$WORK/native/seed/fixture-wal" -maxdepth 1 -name '*.wal')" "$(find "$WORK/release/seed/fixture-wal" -maxdepth 1 -name '*.wal')" "$WORK/release/seed/native-envelope-pending.tsv"
 
       - name: Re-run native geometry on the exact composed art pack
         if: success() && github.ref == 'refs/heads/work/r16-full-20261228'

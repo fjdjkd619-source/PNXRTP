@@ -1056,3 +1056,6 @@ Cloud restarted; exact GitHub Stage119a restored, pinned patch replay and clean 
 
 ### Stage119c — native scheduled water held SETTLED durable
 Exact one-shot captured water schedule seal: baseline22 +8=30, 4 owner pending tick keys and phase metadata only, all 584 other physical keys unchanged, 588 keys cold exact, native 2,359,296 states and raw tick multiset. No ACK/release or flow yet. Same-run checksummed raw RUNNING snapshot corrects invalid cross-JVM baseline comparison. Actual wrong clock/partial/duplicate seal refused, one-row stored time mutation rejected by independent offline proof. Next actual ACK and public release with final queue proof then real water flow, full Terra policy.
+
+### Stage119d — actual native liquid scheduled final queue ACK/release
+Same-live warm public12/ACK12/scheduled30 and ordinary cold replay-free; cold held ACKed release then public12, same final tick proof and metadata-only removal. Actual torn valid5+5 bytes ACK prefix repairs to byte-identical12 and publishes; actual mutated one due tick same count/receipt cold ACK refuses all holds, ACK0. Independent raw all588 physical keys and exact queue+WAL proofs. Next ordinary scheduled water execution and persistence after publication; production real Terra still open.

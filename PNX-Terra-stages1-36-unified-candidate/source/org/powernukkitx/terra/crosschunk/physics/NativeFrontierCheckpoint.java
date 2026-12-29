@@ -234,10 +234,19 @@ public final class NativeFrontierCheckpoint {
             verifySettled(level,lease.journal,lease.world,lease.requested,receipt,lease.physical,lease.members,expectedCopy,phase,true,true,lease.warmPins,ColdBoundaryWalEvidence.AckMode.NONE,ticks);
             lease.nativeScope.requireSettledHold(phase);
             must(lease.journal.stats().appliedChunkCount()==0,"liquid seal minted ACK");
+            lease.settledObservation=phase;lease.settledExpected=expectedCopy;lease.settledFinalTicks=ticks;
             return new LiquidSettlement(phase,ticks);
         }
+        public GenerationEnvelopePhaseReceipt completeLiquidFixture(LiquidSettlement sealed)throws Exception{
+            must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidReleaseTest")&&lease.settledFinalTicks!=null
+                    &&sealed.phase().equals(lease.settledObservation)&&sealed.finalTicks().equals(lease.settledFinalTicks),"exact liquid SETTLED release required");
+            return completeVerifiedSettlement(sealed.phase());
+        }
         public GenerationEnvelopePhaseReceipt complete(Map<ChunkPos,String> expected)throws Exception{
-            var phase=lease.settleForFixture(expected);var ack=lease.acknowledgeSettledForFixture();
+            return completeVerifiedSettlement(lease.settleForFixture(expected));
+        }
+        private GenerationEnvelopePhaseReceipt completeVerifiedSettlement(GenerationEnvelopePhaseReceipt phase)throws Exception{
+            var ack=lease.acknowledgeSettledForFixture();
             must(ack.phase().equals(phase),"warm native envelope ACK phase differs");
             lease.releaseWarmAckedFixture();
             claim.completeNativeEnvelopeCheckpoint(lease.proof.receipt(),phase);
@@ -270,6 +279,7 @@ public final class NativeFrontierCheckpoint {
         private Observation runningObservation;
         private GenerationEnvelopePhaseReceipt settledObservation;
         private Map<ChunkPos,String> settledExpected;
+        private Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> settledFinalTicks;
         private ColdLease(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<Chunk,Object> warmPins,Level.ColdNativeEnvelopeReservation nativeScope,Observation proof){
             this.level=level;this.journal=journal;this.world=world;this.requested=List.copyOf(requested);this.physical=Map.copyOf(physical);this.members=Map.copyOf(members);
             this.warmPins=Map.copyOf(warmPins);this.nativeScope=nativeScope;this.proof=proof;
@@ -421,9 +431,9 @@ public final class NativeFrontierCheckpoint {
                     "marked SETTLED ACK fixture required");
             nativeScope.requireSettledHold(settledObservation);
             var receipt=runningObservation.receipt();
-            var before=verifySettled(level,journal,world,requested,receipt,physical,members,settledExpected,settledObservation,true,true,warmPins,ColdBoundaryWalEvidence.AckMode.ANY);
+            var before=verifySettled(level,journal,world,requested,receipt,physical,members,settledExpected,settledObservation,true,true,warmPins,ColdBoundaryWalEvidence.AckMode.ANY,settledFinalTicks);
             var ack=acknowledge(journal,before);
-            var after=verifySettled(level,journal,world,requested,receipt,physical,members,settledExpected,settledObservation,true,true,warmPins,ColdBoundaryWalEvidence.AckMode.ALL);
+            var after=verifySettled(level,journal,world,requested,receipt,physical,members,settledExpected,settledObservation,true,true,warmPins,ColdBoundaryWalEvidence.AckMode.ALL,settledFinalTicks);
             must(ColdBoundaryWalEvidence.sameInputs(before.inputs(),after.inputs())&&ack.keySet().equals(after.acknowledged()),"native ACK changed immutable envelope inputs");
             nativeScope.requireSettledHold(settledObservation);
             return new Acknowledgement(settledObservation,ack);
@@ -431,12 +441,12 @@ public final class NativeFrontierCheckpoint {
         private void releaseWarmAckedFixture()throws Exception{
             must(!warmPins.isEmpty()&&settledObservation!=null&&Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWarmTest"),"marked warm release required");
             var receipt=runningObservation.receipt();
-            var before=verifySettled(level,journal,world,requested,receipt,physical,members,settledExpected,settledObservation,true,true,warmPins,ColdBoundaryWalEvidence.AckMode.ALL);
+            var before=verifySettled(level,journal,world,requested,receipt,physical,members,settledExpected,settledObservation,true,true,warmPins,ColdBoundaryWalEvidence.AckMode.ALL,settledFinalTicks);
             nativeScope.releaseVerifiedAckedWarmSettlement(settledObservation,()->{
-                var verified=verifySettled(level,journal,world,requested,receipt,physical,members,settledExpected,settledObservation,true,true,warmPins,ColdBoundaryWalEvidence.AckMode.ALL);
+                var verified=verifySettled(level,journal,world,requested,receipt,physical,members,settledExpected,settledObservation,true,true,warmPins,ColdBoundaryWalEvidence.AckMode.ALL,settledFinalTicks);
                 must(before.equals(verified),"warm ACKed SETTLED inputs changed");
             },()->{
-                var verified=verifyReleased(level,journal,world,requested,receipt,physical,members,settledExpected,settledObservation,warmPins);
+                var verified=verifyReleased(level,journal,world,requested,receipt,physical,members,settledExpected,settledObservation,warmPins,settledFinalTicks);
                 must(before.equals(verified),"released warm envelope inputs changed");
             });
         }
@@ -522,14 +532,26 @@ public final class NativeFrontierCheckpoint {
      * Holds stay on disk; dropping pins does not authorize ordinary init. */
     public static Acknowledgement acknowledgeRecoveredSettledFixture(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
             InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<ChunkPos,String> expected)throws IOException{
+        return acknowledgeRecoveredSettledFixture(level,journal,world,requested,receipt,physical,members,expected,null);
+    }
+    public static Acknowledgement acknowledgeRecoveredLiquidSettledFixture(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+            InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<ChunkPos,String> expected,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> finalTicks)throws IOException{
+        must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidRecoveredReleaseTest"),"marked cold liquid ACK required");
+        return acknowledgeRecoveredSettledFixture(level,journal,world,requested,receipt,physical,members,expected,Map.copyOf(finalTicks));
+    }
+    private static Acknowledgement acknowledgeRecoveredSettledFixture(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+            InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<ChunkPos,String> expected,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> finalTicks)throws IOException{
         marked(level);must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeAckTest"),"marked recovered SETTLED ACK required");
-        var hold=hold(receipt);var phase=GenerationEnvelopePhaseReceipt.pending(hold).begin().settle(settledDigest(receipt,members,expected));
+        var hold=hold(receipt);String digest=finalTicks==null?settledDigest(receipt,members,expected):liquidSettledDigest(receipt,members,expected,finalTicks);
+        var phase=GenerationEnvelopePhaseReceipt.pending(hold).begin().settle(digest);
         try(var scope=level.reserveColdNativeEnvelope(hold,physical.values())){
             scope.requireExact();
-            var before=verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false,true,Map.of(),ColdBoundaryWalEvidence.AckMode.ANY);
+            var before=verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false,true,Map.of(),ColdBoundaryWalEvidence.AckMode.ANY,finalTicks);
             scope.requireExact();
             var ack=acknowledge(journal,before);
-            var after=verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false,true,Map.of(),ColdBoundaryWalEvidence.AckMode.ALL);
+            var after=verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false,true,Map.of(),ColdBoundaryWalEvidence.AckMode.ALL,finalTicks);
             must(ColdBoundaryWalEvidence.sameInputs(before.inputs(),after.inputs())&&ack.keySet().equals(after.acknowledged()),"recovered ACK changed immutable inputs");
             scope.requireExact();
             return new Acknowledgement(phase,ack);
@@ -541,17 +563,29 @@ public final class NativeFrontierCheckpoint {
     public static GenerationEnvelopePhaseReceipt releaseRecoveredAckedFixture(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
             InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<ChunkPos,String> expected,
             org.powernukkitx.level.OwnedNormalUpdateBatch.BeforeFirstEffect afterReleaseProof)throws Exception{
+        return releaseRecoveredAckedFixture(level,journal,world,requested,receipt,physical,members,expected,afterReleaseProof,null);
+    }
+    public static GenerationEnvelopePhaseReceipt releaseRecoveredLiquidAckedFixture(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+            InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<ChunkPos,String> expected,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> finalTicks,org.powernukkitx.level.OwnedNormalUpdateBatch.BeforeFirstEffect afterReleaseProof)throws Exception{
+        must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidRecoveredReleaseTest"),"marked cold liquid release required");
+        return releaseRecoveredAckedFixture(level,journal,world,requested,receipt,physical,members,expected,afterReleaseProof,Map.copyOf(finalTicks));
+    }
+    private static GenerationEnvelopePhaseReceipt releaseRecoveredAckedFixture(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+            InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<ChunkPos,String> expected,
+            org.powernukkitx.level.OwnedNormalUpdateBatch.BeforeFirstEffect afterReleaseProof,Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> finalTicks)throws Exception{
         marked(level);must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeReleaseTest"),"marked ACKed release fixture required");
-        var hold=hold(receipt);var phase=GenerationEnvelopePhaseReceipt.pending(hold).begin().settle(settledDigest(receipt,members,expected));
+        var hold=hold(receipt);String digest=finalTicks==null?settledDigest(receipt,members,expected):liquidSettledDigest(receipt,members,expected,finalTicks);
+        var phase=GenerationEnvelopePhaseReceipt.pending(hold).begin().settle(digest);
         try(var scope=level.reserveColdNativeEnvelope(hold,physical.values())){
             scope.requireExact();
-            var before=verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false,true,Map.of(),ColdBoundaryWalEvidence.AckMode.ALL);
+            var before=verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false,true,Map.of(),ColdBoundaryWalEvidence.AckMode.ALL,finalTicks);
             scope.releaseVerifiedAckedColdSettlement(phase,()->{
-                var verified=verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false,true,Map.of(),ColdBoundaryWalEvidence.AckMode.ALL);
+                var verified=verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false,true,Map.of(),ColdBoundaryWalEvidence.AckMode.ALL,finalTicks);
                 must(before.equals(verified),"ACKed SETTLED inputs changed before release");
             },()->{
                 scope.requireReleasedPhysical();
-                var verified=verifyReleased(level,journal,world,requested,receipt,physical,members,expected,phase,Map.of());
+                var verified=verifyReleased(level,journal,world,requested,receipt,physical,members,expected,phase,Map.of(),finalTicks);
                 must(before.equals(verified),"ACKed native inputs changed after hold removal");
                 scope.requireReleasedPhysical();afterReleaseProof.run();scope.requireReleasedPhysical();
             });
@@ -560,9 +594,10 @@ public final class NativeFrontierCheckpoint {
     }
     private static ColdBoundaryWalEvidence.SettledProof verifyReleased(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
             InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,
-            Map<ChunkPos,String> expected,GenerationEnvelopePhaseReceipt phase,Map<Chunk,Object> warmPins)throws IOException{
+            Map<ChunkPos,String> expected,GenerationEnvelopePhaseReceipt phase,Map<Chunk,Object> warmPins,Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> finalTicks)throws IOException{
         marked(level);var hold=hold(receipt);boolean warm=!warmPins.isEmpty();
-        must(phase.equals(GenerationEnvelopePhaseReceipt.pending(hold).begin().settle(settledDigest(receipt,members,expected)))
+        String digest=finalTicks==null?settledDigest(receipt,members,expected):liquidSettledDigest(receipt,members,expected,finalTicks);
+        must(phase.equals(GenerationEnvelopePhaseReceipt.pending(hold).begin().settle(digest))
                 &&physical.keySet().equals(expected.keySet()),"independent released envelope shape or identity differs");
         var proof=receipt.verifySettled(journal,world,requested,0,fixturePolicy(level,world),frontier(receipt.owners(),members),ColdBoundaryWalEvidence.AckMode.ALL);
         var storage=((LevelDBProvider)level.getProvider()).getStorage();var db=storage.getDb();
@@ -588,7 +623,7 @@ public final class NativeFrontierCheckpoint {
                 must(ver.length==1&&(ver[0]&255)==IChunk.VERSION&&fin.length==4&&ByteBuffer.wrap(fin).order(ByteOrder.LITTLE_ENDIAN).getInt()==2&&av.length==1&&av[0]==0&&actors!=null&&actors.length==0,"released native raw chunk/actor version "+p);
                 for(var unsupported:List.of(LevelDBKeyUtil.BLOCK_ENTITIES,LevelDBKeyUtil.ENTITIES,LevelDBKeyUtil.LEGACY_TERRAIN))
                     must(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"released native unsupported actors/terrain "+p);
-                NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,m.ticks());
+                NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,finalTicks==null?m.ticks():finalTicks.get(p));
                 must(ColdPendingNativePreflight.terrainDigest(p,c,db,opt,true).equals(expected.get(p))&&ColdPendingNativePreflight.terrainDigest(p,c,db,opt,false).equals(expected.get(p)),
                     "released native physical state differs "+p);
             }
@@ -643,6 +678,17 @@ public final class NativeFrontierCheckpoint {
         ColdBoundaryWalEvidence.verifySettledAgain(journal,source,mode);
         must(!level.hasQueuedNormalUpdatesForNativeEnvelope(hold,physical.values()),"SETTLED native queue changed");
         return source;
+    }
+    public static void verifyPublishedLiquidQueueFixture(Level level,Map<ChunkPos,Chunk> physical,Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> expected)throws IOException{
+        marked(level);must((Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidReleaseTest")||Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidRecoveredReleaseTest"))
+                &&physical.keySet().equals(expected.keySet()),"marked exact published liquid queue proof required");
+        var db=((LevelDBProvider)level.getProvider()).getStorage().getDb();try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            for(var e:physical.entrySet()){
+                var c=e.getValue();must(c.isAvailable()&&c.isInitiated()&&!c.isGenerationPublicationPending()&&!c.hasGenerationCheckpointPin()&&!c.hasPersistentGenerationPublicationHold(),"liquid queue not publicly released "+e.getKey());
+                NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,expected.get(e.getKey()));
+            }
+        }
     }
     /** Independent exact full raw/live readback of held envelope, not a lease. */
     public static Observation observe(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,

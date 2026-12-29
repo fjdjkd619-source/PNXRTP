@@ -37,6 +37,10 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static final boolean ENVELOPE_WARM=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWarmTest");
     static final boolean LIQUID_CAPTURE=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidCaptureTest");
     static final boolean LIQUID_SEAL=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidSealTest");
+    static final boolean LIQUID_RELEASE=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidReleaseTest");
+    static final boolean LIQUID_RECOVER_RELEASE=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidRecoveredReleaseTest");
+    static final boolean LIQUID_MUTATED=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidMutationTest");
+    static final boolean LIQUID_PREFIX=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidPrefixTest");
     static final boolean LIQUID_REFUSED=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidRefusedTest");
     static final boolean LIQUID_MATERIAL=LIQUID_CAPTURE||LIQUID_REFUSED;
     static final boolean ENVELOPE_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeMutationTest");
@@ -164,7 +168,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             var gen=(HookGenerator)level.getGenerator();
             gen.runtime=PnxGenerationJournalRuntime.open(Path.of("fixture-wal"),level,0);
             boolean cold=System.getProperty("pnxterra.privategroup.mode","").equals("actual-hook-cold");
-            if(cold){if(ENVELOPE_WARM&&!LIQUID_MATERIAL)coldWarmEnvelopePublished(level,gen);else if(ENVELOPE_ONLY)coldEnvelope(level,gen);else if(RECEIPT_ONLY)coldReceipt(level,gen);else cold(level,gen);return;}
+            if(cold){if(ENVELOPE_WARM&&(!LIQUID_MATERIAL||LIQUID_RELEASE))coldWarmEnvelopePublished(level,gen);else if(ENVELOPE_ONLY)coldEnvelope(level,gen);else if(RECEIPT_ONLY)coldReceipt(level,gen);else cold(level,gen);return;}
             var j=gen.runtime.journal();var world=gen.runtime.worldKey();
             if(LIQUID_MATERIAL)writeIndependentLiquidSchedule();
             for(var p:ALL){
@@ -257,16 +261,32 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                     if(ENVELOPE_SETTLED){
                         var expected=readIndependentFinal();
                         if(LIQUID_SEAL){
-                            var data=Files.readAllLines(Path.of("native-liquid-sealed.tsv"));yes(data.size()==ALL.size()+1,"incomplete independent final liquid schedule proof");
-                            var finalTicks=new TreeMap<ChunkPos,NativeFrozenTickCheckpoint.Proof>();
-                            for(var row:data.subList(1,data.size())){
-                                var t=row.split("\\t");yes(t.length==10,"final liquid scheduled proof row");var p=new ChunkPos(Integer.parseInt(t[0]),Integer.parseInt(t[1]));
-                                var scheduled=new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(t[2]),Long.parseLong(t[3]),t[4],t[5]);
-                                var random=new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(t[6]),Long.parseLong(t[7]),t[8],t[9]);
-                                yes(finalTicks.put(p,new NativeFrozenTickCheckpoint.Proof(scheduled,random))==null,"duplicate final liquid queue owner");
+                            var finalProof=readLiquidFinal();var finalTicks=finalProof.finalTicks();
+                            if(LIQUID_RECOVER_RELEASE){
+                                if(LIQUID_MUTATED){
+                                    try{NativeFrontierCheckpoint.acknowledgeRecoveredLiquidSettledFixture(level,j,world,REQUESTED,receipt,physical,members,expected,finalTicks);throw new AssertionError("mutated water schedule admitted ACK");}
+                                    catch(IOException|IllegalStateException refused){yes(refused.getMessage().contains("raw native tick checkpoint differs"),"unexpected liquid tick mutation refusal "+refused);}
+                                    yes(j.stats().appliedChunkCount()==0&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"mutated liquid queue escaped hold");
+                                    getLogger().info("ACTUAL_NATIVE_LIQUID_MUTATED_SCOPE_REFUSED ACK=0 all held pins=0 no replay");return;
+                                }
+                                var ack=NativeFrontierCheckpoint.acknowledgeRecoveredLiquidSettledFixture(level,j,world,REQUESTED,receipt,physical,members,expected,finalTicks);
+                                yes(ack.phase().equals(finalProof.phase())&&ack.sequences().size()==12&&j.stats().appliedChunkCount()==12,"cold liquid ACK differs");
+                                if(LIQUID_PREFIX&&Files.exists(Path.of(".native-liquid-ack-only"))){
+                                    yes(physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"liquid ACK prefix source escaped hold");
+                                    getLogger().info("ACTUAL_NATIVE_LIQUID_ACK_HELD_PASS ACK=12 scheduled=30 all held pins=0 no replay");return;
+                                }
+                                var released=NativeFrontierCheckpoint.releaseRecoveredLiquidAckedFixture(level,j,world,REQUESTED,receipt,physical,members,expected,finalTicks,()->{
+                                    for(var q:ALL){var c=physical.get(q);yes(level.getChunkIfLoaded(q.x(),q.z())==null&&level.getChunkAsync(q.x(),q.z()).isCompletedExceptionally()&&!c.isAvailable()&&!c.isInitiated()&&c.isNativeEnvelopeGroupFenced(),"liquid intermediate release escaped runtime gate");}
+                                });
+                                yes(released.equals(ack.phase()),"liquid released wrong phase");
+                                var publicFutures=ALL.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
+                                CompletableFuture.allOf(publicFutures.toArray(CompletableFuture[]::new)).whenComplete((none,failure)->getServer().getScheduler().scheduleTask(this,()->{
+                                    try{yes(failure==null,"public liquid COMPLETE refused after recovered release "+failure);verifyEnvelopeReleasedPublic(level,gen,expected,false);}
+                                    catch(Throwable bad){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",bad);}
+                                }));return;
                             }
                             var observed=NativeFrontierCheckpoint.observeLiquidSettledFixture(level,j,world,REQUESTED,receipt,physical,members,expected,finalTicks);
-                            yes(observed.phase().encode().equals(data.getFirst()),"cold independent liquid SETTLED hash differs");
+                            yes(observed.phase().equals(finalProof.phase()),"cold independent liquid SETTLED hash differs");
                             try(var unexpected=NativeFrontierCheckpoint.reserveFixture(level,j,world,REQUESTED,receipt,physical,members)){throw new AssertionError("liquid SETTLED admitted as PENDING "+unexpected.proof());}
                             catch(IOException refused){yes(refused.getMessage().contains("raw/live envelope phase mismatch"),"unexpected liquid SETTLED pending refusal "+refused);}
                             yes(j.stats().appliedChunkCount()==0&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"liquid SETTLED escaped cold hold");
@@ -480,7 +500,24 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             yes(j.isChunkApplied(gen.runtime.worldKey(),p,j.placementDigestFor(p)),"released public WAL ACK differs "+p);
         }
         yes(j.stats().appliedChunkCount()==ALL.size(),"released public ACK count differs");
+        if(LIQUID_RELEASE||LIQUID_RECOVER_RELEASE){
+            var finalProof=readLiquidFinal();var physical=new TreeMap<ChunkPos,Chunk>();for(var p:ALL)physical.put(p,(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z()));
+            NativeFrontierCheckpoint.verifyPublishedLiquidQueueFixture(level,physical,finalProof.finalTicks());
+            int count=finalProof.finalTicks().values().stream().mapToInt(t->t.scheduled().count()).sum();
+            getLogger().info((cold?"ACTUAL_NATIVE_LIQUID_RELEASED_COLD_PASS":"ACTUAL_NATIVE_LIQUID_PUBLIC_RELEASE_PASS")+" ACK=12 publicComplete=12 scheduled="+count+" nativeCells=2359296 holds=0 pins=0 runtimeGate=open no effect replay");return;
+        }
         getLogger().info((cold?"ACTUAL_NATIVE_ENVELOPE_RELEASED_COLD_PASS":"ACTUAL_NATIVE_ENVELOPE_PUBLIC_RELEASE_PASS")+" ACK=12 publicComplete=12 nativeCells=2359296 holds=0 pins=0 runtimeGate=open no effect replay");
+    }
+    static NativeFrontierCheckpoint.LiquidSettlement readLiquidFinal()throws IOException{
+        var data=Files.readAllLines(Path.of("native-liquid-sealed.tsv"));yes(data.size()==ALL.size()+1,"incomplete independent final liquid schedule proof");
+        var finalTicks=new TreeMap<ChunkPos,NativeFrozenTickCheckpoint.Proof>();
+        for(var row:data.subList(1,data.size())){
+            var t=row.split("\\t");yes(t.length==10,"final liquid scheduled proof row");var p=new ChunkPos(Integer.parseInt(t[0]),Integer.parseInt(t[1]));
+            var scheduled=new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(t[2]),Long.parseLong(t[3]),t[4],t[5]);
+            var random=new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(t[6]),Long.parseLong(t[7]),t[8],t[9]);
+            yes(finalTicks.put(p,new NativeFrozenTickCheckpoint.Proof(scheduled,random))==null,"duplicate final liquid queue owner");
+        }
+        return new NativeFrontierCheckpoint.LiquidSettlement(org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.decode(data.getFirst()),finalTicks);
     }
     static Map<ChunkPos,String> readIndependentFinal()throws IOException{
         var expected=new TreeMap<ChunkPos,String>();for(String row:Files.readAllLines(Path.of("independent-final.tsv"))){

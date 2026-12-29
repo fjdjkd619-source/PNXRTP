@@ -192,6 +192,7 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
             checkNotTerminal();
             if(level.isClosing()||System.nanoTime()-deadline>=0)throw new IOException("Warm native envelope effect deadline");
             if(!warmEnvelope.ready()){level.getScheduler().scheduleDelayedTask(this::pollWarmEnvelope,1);return;}
+            org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt phase;
             if(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidCaptureTest")){
                 var captured=warmEnvelope.verifyLiquidCaptureFixture();
                 var rows=new ArrayList<String>();
@@ -204,12 +205,13 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
                     var sealed=warmEnvelope.sealLiquidFixture(finalTerrain,captured);
                     int count=sealed.finalTicks().values().stream().mapToInt(t->t.scheduled().count()).sum();
                     System.out.printf("FIXTURE_WARM_NATIVE_LIQUID_SETTLED_PASS direct=24 intents=%d scheduled=%d nativeCells=2359296 ACK=0 all held pins=12 effects=%s%n",rows.size(),count,sealed.phase().effectsSha256());
-                    return; // no ACK or callback publication.
+                    if(!Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidReleaseTest"))return; // marked held checkpoint only.
+                    phase=warmEnvelope.completeLiquidFixture(sealed);
+                }else {
+                    System.out.printf("FIXTURE_WARM_NATIVE_LIQUID_CAPTURE_PASS direct=24 intents=%d nativeCells=2359296 rawLiveBaseline=12 ACK=0 all held pins=12 no queue change or settlement%n",rows.size());
+                    return; // controlled fixture termination; explicitly no callback publication.
                 }
-                System.out.printf("FIXTURE_WARM_NATIVE_LIQUID_CAPTURE_PASS direct=24 intents=%d nativeCells=2359296 rawLiveBaseline=12 ACK=0 all held pins=12 no queue change or settlement%n",rows.size());
-                return; // controlled fixture termination; explicitly no callback publication.
-            }
-            var phase=warmEnvelope.complete(finalTerrain);
+            }else phase=warmEnvelope.complete(finalTerrain);
             for(var c:frontierPins.values())level.releaseGenerationTask(c.getIndex());
             frontierPins.clear();
             runtime.finishFixtureGroupPublication(this);

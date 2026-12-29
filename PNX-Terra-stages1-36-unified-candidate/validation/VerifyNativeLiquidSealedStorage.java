@@ -21,7 +21,8 @@ public final class VerifyNativeLiquidSealedStorage {
         var result=new TreeMap<ChunkPos,String[]>();for(var row:lines.subList(1,lines.size())){var cols=row.split("\\t");must(cols.length==fields&&result.put(new ChunkPos(Integer.parseInt(cols[0]),Integer.parseInt(cols[1])),cols)==null,"invalid queue proof row");}must(result.size()==12,"missing queue proof rows");return result;
     }
     public static void main(String[] args)throws Exception{
-        if(args.length!=9)throw new IllegalArgumentException("same-run RUNNING raw snapshot TSV, warm SETTLED DB, cold SETTLED DB, fresh copy directory, pending TSV, independently predicted sealed TSV, captured TSV, warm WAL, cold WAL");
+        if(args.length!=9&&(args.length!=10||!args[9].equals("--released")))throw new IllegalArgumentException("same-run RUNNING raw snapshot TSV, warm SETTLED DB, cold SETTLED DB, fresh copy directory, pending TSV, independently predicted sealed TSV, captured TSV, warm WAL, cold WAL [--released]");
+        boolean released=args.length==10;
         var out=Path.of(args[3]);Files.createDirectory(out);var warmPath=out.resolve("warm");var coldPath=out.resolve("cold");
         VerifyNativeEnvelopePhaseStorage.copy(Path.of(args[1]),warmPath);VerifyNativeEnvelopePhaseStorage.copy(Path.of(args[2]),coldPath);
         var pending=Files.readAllLines(Path.of(args[4]));var sealed=Files.readAllLines(Path.of(args[5]));var capture=Files.readAllLines(Path.of(args[6]));var before=rows(pending,11);var after=rows(sealed,10);
@@ -41,7 +42,9 @@ public final class VerifyNativeLiquidSealedStorage {
                 var raw=rawBefore.get(pos);var original=VerifyNativeEnvelopePhaseStorage.nbt(raw.get(HexFormat.of().formatHex(meta)));
                 must(original.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode())&&original.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())&&original.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(GenerationEnvelopePhaseReceipt.pending(hold).begin().encode()),"same-run raw RUNNING receipt differs "+p);
                 var warm=VerifyNativeEnvelopePhaseStorage.nbt(w.get(meta,wr));var cold=VerifyNativeEnvelopePhaseStorage.nbt(c.get(meta,cr));
-                must(VerifyNativeEnvelopePhaseStorage.withoutPhase(original).equals(VerifyNativeEnvelopePhaseStorage.withoutPhase(warm))&&warm.equals(cold)&&warm.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode())&&warm.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())&&warm.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(finalPhase.encode())&&!warm.containsKey("pendingNormalTickBlocks"),"wrong held liquid SETTLED metadata "+p);
+                var originalExtra=VerifyNativeEnvelopePhaseStorage.withoutPhase(original).toBuilder();if(released)originalExtra.remove(GenerationPublicationHold.EXTRA_DATA_KEY);
+                must(originalExtra.build().equals(VerifyNativeEnvelopePhaseStorage.withoutPhase(warm))&&warm.equals(cold)
+                    &&(released?!warm.containsKey(GenerationPublicationHold.EXTRA_DATA_KEY):warm.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode()))&&warm.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())&&warm.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(finalPhase.encode())&&!warm.containsKey("pendingNormalTickBlocks"),"wrong held liquid SETTLED metadata "+p);
                 var sk=LevelDBKeyUtil.PENDING_TICKS.getKey(x,z);var rk=LevelDBKeyUtil.RANDOM_TICKS.getKey(x,z);var bRow=before.get(pos);var aRow=after.get(pos);
                 var baseline=VerifyNativeLiquidCaptureStorage.checkQueue(raw.get(HexFormat.of().formatHex(sk)),"scheduled",bRow,3,x,z);var actual=VerifyNativeLiquidCaptureStorage.checkQueue(w.get(sk,wr),"scheduled",aRow,2,x,z);
                 VerifyNativeLiquidCaptureStorage.checkQueue(raw.get(HexFormat.of().formatHex(rk)),"random",bRow,7,x,z);VerifyNativeLiquidCaptureStorage.checkQueue(w.get(rk,wr),"random",aRow,6,x,z);
@@ -54,7 +57,9 @@ public final class VerifyNativeLiquidSealedStorage {
             }
         }
         must(checked==588&&changedScheduled==4&&finalCount==baselineCount+8,"unexpected final native queue key or count difference");
-        String wal=VerifyNativeLiquidCaptureStorage.verifySourceWal(Path.of(args[7]),Path.of(args[8]));
-        System.out.printf("RAW_NATIVE_LIQUID_SEALED_PASS baseline=%d added=8 final=%d ownerQueueKeys=%d/4 unchangedOtherKeys=%d coldKeys=%d present=%d exactRelativeMultisets noReplay ACK=0 WAL28 CRC=all WAL=%s effects=%s%n",baselineCount,finalCount,changedScheduled,checked-changedScheduled,checked,present,wal,finalPhase.effectsSha256());
+        String wal;String walLabel;
+        if(released){byte[] a=Files.readAllBytes(Path.of(args[7])),b=Files.readAllBytes(Path.of(args[8]));must(Arrays.equals(a,b),"released WAL differs after restart");wal=HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(a));walLabel="releasedWALSame (ACK independently verified separately)";}
+        else{wal=VerifyNativeLiquidCaptureStorage.verifySourceWal(Path.of(args[7]),Path.of(args[8]));walLabel="ACK=0 WAL28 CRC=all";}
+        System.out.printf("RAW_NATIVE_LIQUID_%s_PASS baseline=%d added=8 final=%d ownerQueueKeys=%d/4 unchangedOtherKeys=%d coldKeys=%d present=%d exactRelativeMultisets noReplay %s WAL=%s effects=%s%n",released?"RELEASED":"SEALED",baselineCount,finalCount,changedScheduled,checked-changedScheduled,checked,present,walLabel,wal,finalPhase.effectsSha256());
     }
 }
