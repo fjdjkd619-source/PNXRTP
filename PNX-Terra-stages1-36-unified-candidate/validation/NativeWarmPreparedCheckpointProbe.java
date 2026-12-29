@@ -36,15 +36,17 @@ public final class NativeWarmPreparedCheckpointProbe extends NativeWalBoundFroze
         // live checkpoint. It does not update the ordinary storage version.
         // Our pinned proof must reject it and the subsequent cold process will
         // still read the exact pre-mutation raw ticks from disk.
-        var victim=chunks.getFirst();var scheduler=victim.getBlockUpdateScheduler();
-        long version=scheduler.getStorageChangeVersion();int x=victim.getX()*16+8,z=victim.getZ()*16+8;
-        var block=org.powernukkitx.block.Block.get(org.powernukkitx.block.BlockStone.PROPERTIES.getDefaultState(),level,x,195,z,0);
-        scheduler.addLoaded(block,x,195,z,scheduler.getLastTick()+100000,0,true);
-        must(!scheduler.hasStorageChanges()&&scheduler.getStorageChangeVersion()==version,"loaded warm mutation changed storage version");
-        try{checkpoint.verify();throw new AssertionError("warm loaded tick mutation escaped");}
-        catch(IllegalStateException refused){must(refused.getMessage().contains("not exact empty cold-held")||refused.getMessage().contains("changed"),"incorrect warm mutation refusal "+refused);}
-        must(victim.hasWarmGenerationCheckpointPin()&&victim.hasPersistentGenerationPublicationHold()&&!victim.isAvailable(),"warm quarantine lost");
-        getLogger().info("WARM_PREPARED_NATIVE_LOADED_MUTATION_REFUSED unchanged storageVersion; held raw tick checkpoint remains");
+        if(!Boolean.getBoolean("pnxterra.privategroup.warmCleanShutdown")){
+            var victim=chunks.getFirst();var scheduler=victim.getBlockUpdateScheduler();
+            long version=scheduler.getStorageChangeVersion();int x=victim.getX()*16+8,z=victim.getZ()*16+8;
+            var block=org.powernukkitx.block.Block.get(org.powernukkitx.block.BlockStone.PROPERTIES.getDefaultState(),level,x,195,z,0);
+            scheduler.addLoaded(block,x,195,z,scheduler.getLastTick()+100000,0,true);
+            must(!scheduler.hasStorageChanges()&&scheduler.getStorageChangeVersion()==version,"loaded warm mutation changed storage version");
+            try{checkpoint.verify();throw new AssertionError("warm loaded tick mutation escaped");}
+            catch(IllegalStateException refused){must(refused.getMessage().contains("not exact empty cold-held")||refused.getMessage().contains("changed"),"incorrect warm mutation refusal "+refused);}
+            must(victim.hasWarmGenerationCheckpointPin()&&victim.hasPersistentGenerationPublicationHold()&&!victim.isAvailable(),"warm quarantine lost");
+            getLogger().info("WARM_PREPARED_NATIVE_LOADED_MUTATION_REFUSED unchanged storageVersion; held raw tick checkpoint remains");
+        }
         getLogger().info("WARM_PREPARED_NATIVE_CHECKPOINT_PASS owners=4 exact cells=786432 pins=4 ACK=0 irreversible claim; forced unload/replace/relocate/release refused");
     }
 }

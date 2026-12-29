@@ -6,8 +6,8 @@ import hashlib,pathlib,runpy,shutil,subprocess,sys,zipfile
 HERE=pathlib.Path(__file__).resolve().parent
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
-    assert len(sys.argv)==6 or len(sys.argv)==7 and sys.argv[6]=='--warm-checkpoint'
-    warm=len(sys.argv)==7
+    assert len(sys.argv)==6 or len(sys.argv)==7 and sys.argv[6] in ('--warm-checkpoint','--warm-shutdown')
+    warm=len(sys.argv)==7;shutdown=warm and sys.argv[6]=='--warm-shutdown'
     core,adapter,pack,jdk,out=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:6])
     assert not out.exists();out.mkdir();cl=out/'adapter-classes';cl.mkdir()
     src=HERE.parent/'source/org/powernukkitx/terra/crosschunk'
@@ -41,11 +41,15 @@ def main():
             for n in ('independent-group.txt','independent-ticks.tsv','independent-raw-ticks.tsv'):shutil.copy2(source/n,w/n)
     def java(name,option=''):
         exe=out/name;exe.write_text('#!/bin/sh\nexec '+str(jdk/'bin/java')+' -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true '+option+' "$@"\n');exe.chmod(0o700);return exe
-    normal=java('java-test');fault=java('java-fail-ack','-Dpnxterra.privategroup.failAck=true')
+    normal=java('java-test','-Dpnxterra.privategroup.warmCleanShutdown=true' if shutdown else '');fault=java('java-fail-ack','-Dpnxterra.privategroup.failAck=true')
     postforce=java('java-fail-postforce','-Dpnxterra.privategroup.failAfterAckForce=true')
     seed=out/'seed';prepare(seed,plugin('NativeWarmPreparedCheckpointProbe' if warm else 'NativeWalBoundFrozenSeedProbe'))
-    run(seed,core,normal,'frozen-group-seed','FROZEN_TICK_SEED',True)
+    run(seed,core,normal,'frozen-group-seed','FROZEN_TICK_SEED',not shutdown)
     if warm:assert 'WARM_PREPARED_NATIVE_CHECKPOINT_PASS' in (seed/'frozen-group-seed.log').read_text(errors='replace')
+    if shutdown:
+        log=(seed/'frozen-group-seed.log').read_text(errors='replace')
+        assert 'Verified durable PENDING group handed off for cold recovery, owners=4' in log
+        assert 'Timed out draining target finalizations' not in log and 'Level close aborted' not in log
     def hashes(w):return {p.relative_to(w):sha(p) for d in ('worlds','fixture-wal') for p in (w/d).rglob('*') if p.is_file()}
     before=hashes(seed);probe=plugin('NativeWalBoundFrozenSettlementProbe')
     settled=out/'settled';prepare(settled,probe,seed)

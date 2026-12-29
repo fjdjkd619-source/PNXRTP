@@ -33,7 +33,15 @@ public final class WarmPreparedNativeCheckpoint {
             var checked=WalBoundColdPendingPreflight.verifyWarmPending(level,proof.receipt(),claim.closure().requested(),owners,proof.frozenTicks(),runtime.journal(),token);
             require(checked.equals(proof),"warm held native proof changed");return checked;
         }
-        // Deliberately no close() or release() for a live durable hold here.
+        private void handoffPendingShutdown()throws IOException{
+            require(level.isClosing()&&level.getServer().isPrimaryThread()&&!level.getServer().isLevelThreadMode(),"only stable primary Level close may hand off held PENDING");
+            verify();
+            // The durable native hold and pin stay until provider teardown.
+            // Release our transient generation task retains; never expose or
+            // save the owner individually. Closed Level objects are discarded.
+            for(var c:owners.values())level.releaseGenerationTask(c.getIndex());
+        }
+        // Deliberately no ordinary close() or release() for a live durable hold here.
     }
     public static Held arm(Level level,PnxGenerationJournalRuntime runtime,PnxGenerationJournalRuntime.PreparedGroupClaim claim)throws IOException{
         Objects.requireNonNull(level);Objects.requireNonNull(runtime);Objects.requireNonNull(claim);
@@ -78,7 +86,9 @@ public final class WarmPreparedNativeCheckpoint {
             ((LevelDBProvider)level.getProvider()).getStorage().writePrivateGenerationGroupDurable(List.copyOf(physical.values()));
             var proof=WalBoundColdPendingPreflight.verifyWarmPending(level,bound,closure.requested(),physical,ticks,runtime.journal(),token);
             require(proof.inspectedCells()==(long)physical.size()*24L*4096L*2L,"incomplete independent native warm terrain");
-            return new Held(level,runtime,claim,physical,token,proof);
+            var result=new Held(level,runtime,claim,physical,token,proof);
+            claim.registerDurablePendingShutdown(result::handoffPendingShutdown);
+            return result;
         }catch(IOException|RuntimeException|Error failure){
             if(!claim.nativeCheckpointStarted()){
                 for(var c:pinned){

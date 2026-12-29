@@ -1,0 +1,4 @@
+PREPARED_GROUP_OWNERSHIP_PASS checks=50 actual WAL + prepared ownership only; no native publication
+PENDING_GROUP_SHUTDOWN_PASS checks=10 verified pending handoff and failed close retry; no ACK
+POLICY_BOUND_RUNTIME_LIFECYCLE_PASS exact receipt, cold reopen, mismatched and legacy refusal; synthetic Level/evidence only
+PnxGenerationJournalRuntime Java 21 contract compile: PASS (Level.isChunkGenerating API)

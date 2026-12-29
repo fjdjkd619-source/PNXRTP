@@ -51,6 +51,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     private int activePersistOperations;
     private final Set<ChunkPos> persistingTargets = new java.util.HashSet<>();
     private final Set<ChunkPos> preparedGroupTargets=new java.util.HashSet<>();
+    private final Set<PreparedGroupClaim> preparedGroupClaims=new java.util.LinkedHashSet<>();
     private boolean closeInProgress;
     private AutoCloseable levelCloseRegistration;
 
@@ -350,18 +351,25 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 throw new IOException("Prepared group owner unavailable "+target);
         }
         preparedGroupTargets.addAll(actual.plan.owners());persistingTargets.addAll(actual.plan.owners());activePersistOperations++;
-        return new PreparedGroupClaim(actual);
+        var claim=new PreparedGroupClaim(actual);preparedGroupClaims.add(claim);return claim;
+    }
+    @FunctionalInterface public interface VerifiedPendingShutdown {
+        /** Verify exact independently committed PENDING hold and release only
+         * transient generation task retains, never ACK or native hold. */
+        void verifyAndHandoff()throws Exception;
     }
     public final class PreparedGroupClaim implements AutoCloseable{
         private final PreparedClosure closure;
         private boolean closed;
         private boolean nativeCheckpointStarted;
+        private VerifiedPendingShutdown pendingShutdown;
+        private boolean pendingShutdownRevoked;
         private PreparedGroupClaim(PreparedClosure closure){this.closure=closure;}
         public PreparedClosure closure(){return closure;}
         public boolean belongsTo(PnxGenerationJournalRuntime runtime){return PnxGenerationJournalRuntime.this==runtime;}
         private void requireExact(){
             synchronized(PnxGenerationJournalRuntime.this){
-                if(closed||state==State.CLOSED)throw new IllegalStateException("Inactive prepared group claim");
+                if(closed||state==State.CLOSED||!preparedGroupClaims.contains(this))throw new IllegalStateException("Inactive prepared group claim");
                 for(var e:closure.prepared.entrySet())if(!preparedGroupTargets.contains(e.getKey())
                         ||!persistingTargets.contains(e.getKey())||pendingFinalizations.get(e.getKey())!=e.getValue())
                     throw new IllegalStateException("Prepared group claim lost exact handle");
@@ -419,14 +427,55 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         public boolean nativeCheckpointStarted(){
             synchronized(PnxGenerationJournalRuntime.this){return nativeCheckpointStarted;}
         }
+        /** Install a one-time independently verified PENDING close handoff.
+         * The native caller must register only AFTER checked durable native
+         * readback. A later effects protocol must withdraw it before dispatch. */
+        public void registerDurablePendingShutdown(VerifiedPendingShutdown handoff)throws IOException{
+            synchronized(PnxGenerationJournalRuntime.this){
+                requireExact();ensureOpen();
+                if(!nativeCheckpointStarted||pendingShutdown!=null||pendingShutdownRevoked)throw new IOException("Pending shutdown handoff is not a new held checkpoint");
+                pendingShutdown=Objects.requireNonNull(handoff);
+            }
+        }
+        public void revokePendingShutdownBeforeEffects(){
+            synchronized(PnxGenerationJournalRuntime.this){
+                requireExact();ensureOpen();
+                if(!nativeCheckpointStarted||pendingShutdown==null)throw new IllegalStateException("No verified pending shutdown handoff");
+                pendingShutdown=null;pendingShutdownRevoked=true;
+            }
+        }
+        private boolean hasPendingShutdown(){return nativeCheckpointStarted&&pendingShutdown!=null&&!closed;}
+        private void handoffDuringLevelClose()throws IOException {
+            VerifiedPendingShutdown handoff;
+            synchronized(PnxGenerationJournalRuntime.this){
+                requireExact();
+                if(state!=State.CLOSING||!level.isClosing()||!hasPendingShutdown())throw new IOException("No safe durable PENDING close handoff");
+                handoff=pendingShutdown;
+            }
+            // Native and WAL readback, not under runtime/scheduler monitor.
+            try{handoff.verifyAndHandoff();}catch(Exception failure){throw new IOException("Durable PENDING shutdown proof failed; no individual fallback",failure);}
+            synchronized(PnxGenerationJournalRuntime.this){
+                requireExact();
+                if(state!=State.CLOSING||pendingShutdown!=handoff)throw new IOException("Pending handoff changed during close");
+                for(var e:closure.prepared.entrySet()){
+                    pendingFinalizations.remove(e.getKey(),e.getValue());activeTargetFinalizations.remove(e.getKey());
+                    scheduledTargetPersistence.remove(e.getKey());
+                }
+                finishClaim();
+                LOGGER.log(System.Logger.Level.INFO,"[PNX-Terra] Verified durable PENDING group handed off for cold recovery, owners="+closure.plan.owners().size());
+            }
+        }
+        private void finishClaim(){
+            preparedGroupTargets.removeAll(closure.plan.owners());persistingTargets.removeAll(closure.plan.owners());
+            if(!preparedGroupClaims.remove(this)||activePersistOperations<=0)throw new IllegalStateException("Prepared group operation underflow");
+            activePersistOperations--;pendingShutdown=null;closed=true;PnxGenerationJournalRuntime.this.notifyAll();
+        }
         /** Release only the reversible pre-dispatch reservation. A native
          * operation may have created durable holds even if its call failed. */
         @Override public void close(){synchronized(PnxGenerationJournalRuntime.this){
             if(closed)return;requireExact();
             if(nativeCheckpointStarted)throw new IllegalStateException("Native checkpoint ownership requires independently verified resolution");
-            preparedGroupTargets.removeAll(closure.plan.owners());persistingTargets.removeAll(closure.plan.owners());
-            if(activePersistOperations<=0)throw new IllegalStateException("Prepared group operation underflow");
-            activePersistOperations--;closed=true;PnxGenerationJournalRuntime.this.notifyAll();
+            finishClaim();
         }}
     }
 
@@ -554,6 +603,12 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             boolean waitReported = false;
             while (true) {
                 boolean queued = PnxLevelExecutor.drainClosingBatch(level, deadline);
+                PreparedGroupClaim durablePending=null;
+                synchronized(this){
+                    if(level.isClosing()&&System.nanoTime()-deadline<0)
+                        durablePending=preparedGroupClaims.stream().filter(PreparedGroupClaim::hasPendingShutdown).findFirst().orElse(null);
+                }
+                if(durablePending!=null)durablePending.handoffDuringLevelClose();
                 ChunkPos target = null;
                 ChunkFinalizationCoordinator.Prepared<?> prepared = null;
                 synchronized (this) {
