@@ -7417,7 +7417,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     public boolean prepareChunkLightingForSend(int chunkX, int chunkZ, boolean force) {
         IChunk loadedChunk = getChunkIfLoaded(chunkX, chunkZ);
         if (loadedChunk instanceof Chunk chunk) {
-            if (chunk.isGenerationComplete() && chunk.isLightingReady()) return true;
+            if (chunk.isGenerationComplete() && !chunk.isGenerationPublicationPending() && chunk.isLightingReady()) return true;
             if (!force && !chunk.claimViewRequest(this.getTick())) return false;
         }
 

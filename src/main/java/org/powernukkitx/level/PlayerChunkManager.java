@@ -442,7 +442,7 @@ public final class PlayerChunkManager {
                     continue;
                 }
 
-                if (!concreteChunk.isGenerationComplete() || !concreteChunk.isLightingReady()) {
+                if (!concreteChunk.isGenerationComplete() || concreteChunk.isGenerationPublicationPending() || !concreteChunk.isLightingReady()) {
                     player.level.prepareChunkLightingForSend(chunkX, chunkZ, force);
                 }
 

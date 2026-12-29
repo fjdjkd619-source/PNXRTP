@@ -112,6 +112,12 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         return PnxCrossChunkFinalizer.afterLighting(getJournalRuntime(chunk.getLevel()), chunk.getLevel(), chunk);
     }
 
+    @Override public boolean requiresDurableChunkPublication() { return true; }
+
+    @Override public CompletableFuture<Void> afterChunkStorageComplete(IChunk chunk) {
+        return PnxCrossChunkFinalizer.publishAfterStorageComplete(getJournalRuntime(chunk.getLevel()), chunk.getLevel(), chunk);
+    }
+
     /**
      * Splits Terra generation at the durable anchor-population boundary. Dependency-only
      * requests can stop after terra_populate (NEEDS_POPULATION), while player/world

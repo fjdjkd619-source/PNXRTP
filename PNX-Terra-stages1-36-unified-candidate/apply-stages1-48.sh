@@ -225,6 +225,10 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/64-core-permanent-generation-failure.patch"
   git -C "$PNX" apply --check "$ROOT/patches/68-core-fresh-world-creation-guard.patch"
   git -C "$PNX" apply "$ROOT/patches/68-core-fresh-world-creation-guard.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/69-core-durable-publication-fence.patch"
+  git -C "$PNX" apply "$ROOT/patches/69-core-durable-publication-fence.patch"
+  install -D "$ROOT/validation/DurableChunkPublicationTest.java" \
+    "$PNX/src/test/java/org/powernukkitx/level/generator/DurableChunkPublicationTest.java"
   install -D "$ROOT/validation/FreshLevelDBCreationTest.java" \
     "$PNX/src/test/java/org/powernukkitx/level/format/leveldb/FreshLevelDBCreationTest.java"
   # These tests must execute on the replayed Core, not a separate source checkout.
@@ -246,15 +250,25 @@ import sys
 
 path = Path(sys.argv[1])
 source = path.read_text(encoding="utf-8")
+# The runtime drains level-owned persistence only after the level has entered
+# closing state and tick locks are held. Keep the provider open until it drains.
 marker = "    public void close() {\n"
-call = marker + "        LevelLifecycleHooks.fire(this);\n"
-if call in source:
-    print("[PNX-Terra] Level lifecycle hook already installed")
-elif source.count(marker) == 1:
-    path.write_text(source.replace(marker, call, 1), encoding="utf-8")
-    print("[PNX-Terra] Installed Level.close lifecycle hook")
+old = marker + "        LevelLifecycleHooks.fire(this);\n"
+source = source.replace(old, marker, 1)
+start = source.index(marker)
+end = source.index("    private void remove() {", start)
+body = source[start:end]
+inside = "                    if (this.provider.get() != null) {"
+outside = "        } else {\n            remove();"
+if body.count("LevelLifecycleHooks.fire(this);") == 2:
+    print("[PNX-Terra] Level lifecycle hook already installed at both stable close paths")
+elif body.count(inside) == 1 and body.count(outside) == 1 and "LevelLifecycleHooks.fire(this);" not in body:
+    body = body.replace(inside, "                    LevelLifecycleHooks.fire(this);\n" + inside, 1)
+    body = body.replace(outside, "        } else {\n            LevelLifecycleHooks.fire(this);\n            remove();", 1)
+    path.write_text(source[:start] + body + source[end:], encoding="utf-8")
+    print("[PNX-Terra] Installed stable Level.close lifecycle hooks")
 else:
-    raise SystemExit("Expected exactly one Level.close() method; refusing unsafe lifecycle patch")
+    raise SystemExit("Unexpected Level.close() body; refusing unsafe lifecycle patch")
 PY
 
 

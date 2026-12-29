@@ -149,6 +149,9 @@ public class Chunk implements IChunk {
     protected final LevelProvider provider;
     protected volatile boolean isInit;
     private volatile boolean available;
+    // Runtime-only fence. Set BEFORE the storage COMPLETE transition; cleared
+    // only after the generator's durable publication hook succeeds.
+    private volatile boolean generationPublicationPending;
     private volatile boolean discarded;
     private volatile boolean storageResolved = true;
     private volatile boolean statesUpgraded;
@@ -449,6 +452,32 @@ public class Chunk implements IChunk {
         return generationState.get() == ChunkGenerationState.COMPLETE;
     }
 
+    /** Storage COMPLETE is necessary for durable writes, not sufficient for publication. */
+    @ApiStatus.Internal
+    public boolean isGenerationPublicationPending() {
+        return generationPublicationPending;
+    }
+
+    /** Claim the one transition before COMPLETE becomes visible to other threads. */
+    @ApiStatus.Internal
+    public synchronized boolean beginGenerationPublication() {
+        if (discarded || generationPublicationPending
+                || generationState.get() != ChunkGenerationState.NEEDS_COMPLETION) return false;
+        generationPublicationPending = true;
+        available = false;
+        // If a non-owning state mutation races, leave the fence closed rather
+        // than make a potentially unacknowledged COMPLETE chunk publishable.
+        return generationState.compareAndSet(ChunkGenerationState.NEEDS_COMPLETION, ChunkGenerationState.COMPLETE);
+    }
+
+    /** Only the completion owner may confirm after its durable hook succeeds. */
+    @ApiStatus.Internal
+    public synchronized boolean confirmGenerationPublication() {
+        if (discarded || !generationPublicationPending || !isGenerationComplete()) return false;
+        generationPublicationPending = false;
+        return true;
+    }
+
     /**
      * Claims the generation view request of this chunk for a level tick. Every player waiting for
      * an unfinished chunk asks for it again on each tick, and one request per tick already keeps
@@ -475,7 +504,7 @@ public class Chunk implements IChunk {
      */
     @ApiStatus.Internal
     public boolean isAvailable() {
-        return available && !discarded;
+        return available && !discarded && !generationPublicationPending;
     }
 
     /**
@@ -485,7 +514,7 @@ public class Chunk implements IChunk {
      */
     @ApiStatus.Internal
     public synchronized void setAvailable(boolean available) {
-        if (available && discarded) return;
+        if (available && (discarded || generationPublicationPending)) return;
         this.available = available;
     }
 

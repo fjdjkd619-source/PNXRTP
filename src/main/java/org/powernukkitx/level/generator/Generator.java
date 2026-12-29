@@ -80,6 +80,15 @@ public abstract class Generator implements BlockID {
         return CompletableFuture.completedFuture(null);
     }
 
+    /** Opt in when COMPLETE must be written durably before any external publication. */
+    public boolean requiresDurableChunkPublication() { return false; }
+
+    /** Called once after internal COMPLETE, before availability and COMPLETE waiters.
+     * Must not request/wait for its own COMPLETE future. May asynchronously use the owning level. */
+    public CompletableFuture<Void> afterChunkStorageComplete(IChunk chunk) {
+        return CompletableFuture.completedFuture(null);
+    }
+
     /**
      * Returns the ordered generation tasks provided by this generator.
      *

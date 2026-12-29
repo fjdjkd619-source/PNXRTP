@@ -461,11 +461,14 @@ public final class ChunkGenerationManager {
     }
 
     private static boolean hasReachedTarget(Chunk chunk, ChunkGenerationState targetState) {
-        return chunk.getGenerationState().getNativeId() >= targetState.getNativeId();
+        return chunk.getGenerationState().getNativeId() >= targetState.getNativeId()
+                && (targetState != ChunkGenerationState.COMPLETE || !chunk.isGenerationPublicationPending());
     }
 
     private static boolean hasReachedTarget(Chunk chunk, GenerationDemand demand) {
-        return chunk.getGenerationState().getNativeId() >= demand.targetNativeId.get();
+        int target = demand.targetNativeId.get();
+        return chunk.getGenerationState().getNativeId() >= target
+                && (target < ChunkGenerationState.COMPLETE.getNativeId() || !chunk.isGenerationPublicationPending());
     }
 
     private void ensureDemandChunkAcquired(GenerationDemand demand) {
@@ -1353,13 +1356,20 @@ public final class ChunkGenerationManager {
     private void submitCompletion(GenerationRequest request, Chunk chunk) {
         long chunkHash = request.chunkHash;
         level.retainGenerationTask(chunkHash);
-
         try {
             executor.execute(() -> {
                 try {
-                    completeChunk(request, chunk);
-                } finally {
-                    level.releaseGenerationTask(chunkHash);
+                    completeChunk(request, chunk).whenComplete((ignored, failure) -> {
+                        try {
+                            if (failure != null) failChunkPublication(request, chunk, failure);
+                        } finally {
+                            level.releaseGenerationTask(chunkHash);
+                            schedule();
+                        }
+                    });
+                } catch (Throwable failure) {
+                    try { failChunkPublication(request, chunk, failure); }
+                    finally { level.releaseGenerationTask(chunkHash); schedule(); }
                 }
             });
         } catch (Throwable throwable) {
@@ -1368,47 +1378,73 @@ public final class ChunkGenerationManager {
         }
     }
 
-    private void completeChunk(GenerationRequest request, Chunk chunk) {
+    private CompletableFuture<Void> completeChunk(GenerationRequest request, Chunk chunk) {
         PermanentGenerationException halted = permanentFailure.get();
-        if (halted != null) { failDemand(request.chunkHash, halted); return; }
-        if (!isSameChunkIdentity(chunk)) {
-            schedule();
-            return;
-        }
-
-        boolean transitioned = chunk.compareAndSetGenerationState(
+        if (halted != null) { failDemand(request.chunkHash, halted); return CompletableFuture.completedFuture(null); }
+        if (!isSameChunkIdentity(chunk)) return CompletableFuture.completedFuture(null);
+        boolean durable = generator.requiresDurableChunkPublication();
+        boolean transitioned = durable ? chunk.beginGenerationPublication() : chunk.compareAndSetGenerationState(
                 ChunkGenerationState.NEEDS_COMPLETION, ChunkGenerationState.COMPLETE);
-
-        if (!transitioned && chunk.getGenerationState() != ChunkGenerationState.COMPLETE) {
-            failDemand(request.chunkHash, new IllegalStateException(
-                    "Chunk (" + request.chunkX + ", " + request.chunkZ
-                            + ") could not complete generation from state " + chunk.getGenerationState()));
-            return;
+        if (!transitioned) {
+            if (chunk.getGenerationState() != ChunkGenerationState.COMPLETE) {
+                failDemand(request.chunkHash, new IllegalStateException("Chunk could not enter storage COMPLETE: " + request.chunkHash));
+                return CompletableFuture.completedFuture(null);
+            }
+            // Another completion owner is already writing. It alone releases the fence.
+            if (chunk.isGenerationPublicationPending()) return CompletableFuture.completedFuture(null);
         }
+        if (!isSameChunkIdentity(chunk)) return CompletableFuture.completedFuture(null);
+        if (transitioned && durable) {
+            // Keep the generation retain until this future terminates. No worker blocks
+            // on level-owned persistence, and native storage can see internal COMPLETE.
+            return java.util.Objects.requireNonNull(generator.afterChunkStorageComplete(chunk), "publication hook")
+                    .thenRun(() -> {
+                        if (level.isClosing() || !isSameChunkIdentity(chunk)) {
+                            throw new java.util.concurrent.CancellationException("Level closed or chunk replaced before publication");
+                        }
+                        PermanentGenerationException failure = permanentFailure.get();
+                        if (failure != null) throw failure;
+                        if (!chunk.confirmGenerationPublication()) throw new IllegalStateException("Publication ownership changed");
+                        finishPublishedChunk(request, chunk, true);
+                    });
+        }
+        finishPublishedChunk(request, chunk, transitioned);
+        return CompletableFuture.completedFuture(null);
+    }
 
+    private void failChunkPublication(GenerationRequest request, Chunk chunk, Throwable failure) {
+        // COMPLETE is internal storage state now. Do not roll it back or expose it
+        // on uncertain durable outcome. A reopened Level is the recovery boundary.
+        if (level.isClosing() || !generator.requiresDurableChunkPublication()) {
+            failDemand(request.chunkHash, failure); return;
+        }
         if (!isSameChunkIdentity(chunk)) {
-            schedule();
-            return;
+            failDemand(request.chunkHash, failure); return;
         }
-
-        if (transitioned) {
-            Level.GENERATED_CHUNK_COUNT.incrementAndGet();
+        chunk.setAvailable(false);
+        PermanentGenerationException marker = PermanentGenerationException.find(failure);
+        if (marker == null) {
+            Throwable cause = failure;
+            while ((cause instanceof java.util.concurrent.CompletionException
+                    || cause instanceof java.util.concurrent.ExecutionException) && cause.getCause() != null) cause = cause.getCause();
+            marker = new PermanentGenerationException("Durable chunk publication failed", cause);
         }
+        haltPermanently(marker);
+        failDemand(request.chunkHash, marker);
+    }
 
+    private void finishPublishedChunk(GenerationRequest request, Chunk chunk, boolean transitioned) {
+        if (level.isClosing() || !isSameChunkIdentity(chunk) || chunk.isGenerationPublicationPending()) return;
+        if (transitioned) Level.GENERATED_CHUNK_COUNT.incrementAndGet();
         if (isCurrentChunk(chunk)) {
             chunk.setAvailable(true);
-
             GenerationDemand demand = demands.get(request.chunkHash);
             if (demand != null) {
                 completeReachedWaiters(demand, chunk);
-                if (hasReachedTarget(chunk, demand)) {
-                    completeDemand(demand, chunk);
-                }
+                if (hasReachedTarget(chunk, demand)) completeDemand(demand, chunk);
             }
-
             reevaluateAround(request.chunkX, request.chunkZ);
         }
-
         schedule();
     }
 
@@ -1459,9 +1495,11 @@ public final class ChunkGenerationManager {
         if (halted != null) { failDemand(demand, halted); return; }
         final int state = chunk.getGenerationState().getNativeId();
         if (state >= terrainReadyState.getNativeId()) demand.terrainFuture.complete(chunk);
-        if (state >= ChunkGenerationState.COMPLETE.getNativeId()) demand.completionFuture.complete(chunk);
+        boolean publicationReady = state >= ChunkGenerationState.COMPLETE.getNativeId()
+                && !chunk.isGenerationPublicationPending();
+        if (publicationReady) demand.completionFuture.complete(chunk);
         demand.stateFutures.forEach((target, future) -> {
-            if (state >= target) future.complete(chunk);
+            if (state >= target && (target < ChunkGenerationState.COMPLETE.getNativeId() || publicationReady)) future.complete(chunk);
         });
     }
 

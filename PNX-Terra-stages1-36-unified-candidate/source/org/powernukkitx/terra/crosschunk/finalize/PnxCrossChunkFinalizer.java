@@ -7,7 +7,6 @@ import org.powernukkitx.terra.crosschunk.finalize.ChunkFinalizationCoordinator.P
 import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
 import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
 import org.powernukkitx.terra.crosschunk.runtime.PnxLevelExecutor;
-import org.powernukkitx.level.generator.ChunkGenerationState;
 
 import java.io.IOException;
 import static org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.journalOperation;
@@ -53,8 +52,8 @@ public final class PnxCrossChunkFinalizer {
             runtime.scheduler().observeFailure(failure);
             return CompletableFuture.failedFuture(failure);
         }
-        return prepareTarget(runtime, level, chunk, target, digest)
-                .thenRun(() -> persistTargetAfterGeneration(runtime, level, chunk));
+        // Prepare only. The Core's post-storage-COMPLETE hook owns publication.
+        return prepareTarget(runtime, level, chunk, target, digest);
     }
 
     private static CompletableFuture<Void> prepareTarget(PnxGenerationJournalRuntime runtime, Level level,
@@ -123,34 +122,44 @@ public final class PnxCrossChunkFinalizer {
         }
     }
 
-    /** Defers the durable acknowledgement until PNX has transitioned this chunk to COMPLETE. */
-    private static void persistTargetAfterGeneration(PnxGenerationJournalRuntime runtime, Level level, IChunk generatingChunk) {
-        ChunkPos target = new ChunkPos(generatingChunk.getX(), generatingChunk.getZ());
-        if (!runtime.scheduleTargetPersistence(target)) return;
-        level.requestChunkGenerationToState(target.x(), target.z(), ChunkGenerationState.COMPLETE)
-                .whenComplete((completed, generationFailure) -> {
-                    if (generationFailure != null) {
-                        runtime.clearScheduledTargetPersistence(target);
-                        LOGGER.error("[PNX-Terra] Chunk generation failed before durable target persistence chunk={}",
-                                target, generationFailure);
-                        return;
-                    }
-                    try {
-                        PnxLevelExecutor.forLevel(level).execute(() -> {
-                            try {
-                                persistTarget(runtime, level, completed);
-                            } catch (IOException failure) {
-                                LOGGER.error("[PNX-Terra] Durable target persistence failed chunk={}", target, failure);
-                            } finally {
-                                runtime.clearScheduledTargetPersistence(target);
-                            }
-                        });
-                    } catch (RuntimeException schedulingFailure) {
-                        runtime.clearScheduledTargetPersistence(target);
-                        LOGGER.error("[PNX-Terra] Could not schedule durable target persistence chunk={}",
-                                target, schedulingFailure);
-                    }
-                });
+    /** Core has entered storage COMPLETE but has NOT exposed availability or completed public waiters.
+     * Never request our own COMPLETE future: that future is gated on this durable operation. */
+    public static CompletableFuture<Void> publishAfterStorageComplete(PnxGenerationJournalRuntime runtime,
+                                                                      Level level, IChunk chunk) {
+        if (!chunk.getExtraData().contains(PROJECTION)) return CompletableFuture.completedFuture(null);
+        ChunkPos target = new ChunkPos(chunk.getX(), chunk.getZ());
+        String digest = chunk.getExtraData().getString(PROJECTION);
+        try {
+            runtime.scheduler().ensureHealthy();
+            if (journalRead(runtime.journal(), () -> runtime.journal().isChunkApplied(runtime.worldKey(), target, digest)))
+                return CompletableFuture.completedFuture(null);
+            if (!runtime.scheduleTargetPersistence(target))
+                return CompletableFuture.failedFuture(new IOException("No exclusive prepared target for durable publication: " + target));
+        } catch (RuntimeException failure) {
+            runtime.scheduler().observeFailure(failure);
+            return CompletableFuture.failedFuture(failure);
+        }
+        var result = new CompletableFuture<Void>();
+        try {
+            PnxLevelExecutor.forLevel(level).execute(() -> {
+                Throwable failure = null;
+                try {
+                    persistTarget(runtime, level, chunk);
+                } catch (Throwable problem) {
+                    failure = problem;
+                    LOGGER.error("[PNX-Terra] Durable target persistence failed chunk={}", target, problem);
+                } finally {
+                    runtime.clearScheduledTargetPersistence(target);
+                }
+                // Completion happens only after save+WAL acknowledgement and owner release.
+                if (failure == null) result.complete(null);
+                else result.completeExceptionally(failure);
+            });
+        } catch (Throwable schedulingFailure) {
+            runtime.clearScheduledTargetPersistence(target);
+            result.completeExceptionally(schedulingFailure);
+        }
+        return result;
     }
 
     private static PnxChunkHandle loadedHandle(Level level, ChunkPos target, IChunk expected) {

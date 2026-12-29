@@ -883,3 +883,5 @@ Real active-generation killed source69070 valid frames,2 incomplete anchors reco
 
 ### Exact active crash recovery second copy
 Pinned original smoke center and waited actual all5 durable receipts, not only COMPLETE. 156s; child0, full valid original prefix retained, exact full CRC328145 placements325410 anchors1365/1365 ACK5; every1365 history and21 projection,5 ACK/winners match latest no-crash baseline. Actual prephysics6567/6567; strict stopped FAIL20 byte-for-byte same historical gravel rows (current nontrace, no same-run causality proof). Production early COMPLETE gap still critical; user informed.
+
+2026-12-29: Stage69 durable publication fence candidate; actual replayed Core five-source + adapter two-source Java compile, JUnit 3/3, BoundedGenerationDemandTest and PermanentGenerationFailureTest PASS. Native Level close bridge relocated after closing flag and tick-lock acquisition. Full CI and native runtime proof pending. Do not equate public readiness with raw COMPLETE.
