@@ -1,0 +1,424 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_quillstone_postal_exchange",
+    "name": "Quillstone Postal Exchange",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "quillstone_postal_exchange:inn",
+      "version": 1,
+      "chest": {
+        "name": "Quillstone southern post register",
+        "pos": [
+          -26,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "quillstone_postal_exchange-inn-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "quillstone_postal_exchange-inn-bread",
+          "item": "minecraft:bread",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "quillstone_postal_exchange-inn-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Southern Post Register",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "quillstone_postal_exchange:inn:v1",
+        "Entries": [
+          {
+            "Id": "quillstone_postal_exchange-inn-paper",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 3,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "quillstone_postal_exchange-inn-bread",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "quillstone_postal_exchange-inn-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Southern Post Register"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "quillstone_postal_exchange:dispatch",
+      "version": 1,
+      "chest": {
+        "name": "The courier dispatch satchel",
+        "pos": [
+          0,
+          11,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "quillstone_postal_exchange-dispatch-leather",
+          "item": "minecraft:leather",
+          "slot": 4,
+          "chance": 8000,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "quillstone_postal_exchange-dispatch-string",
+          "item": "minecraft:string",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "quillstone_postal_exchange-dispatch-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "quillstone_postal_exchange:dispatch:v1",
+        "Entries": [
+          {
+            "Id": "quillstone_postal_exchange-dispatch-leather",
+            "Slot": 4,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:leather",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "quillstone_postal_exchange-dispatch-string",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:string",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "quillstone_postal_exchange-dispatch-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "quillstone_postal_exchange:master",
+      "version": 1,
+      "chest": {
+        "name": "The mountain master seal",
+        "pos": [
+          24,
+          23,
+          -12
+        ]
+      },
+      "entries": [
+        {
+          "id": "quillstone_postal_exchange-master-emerald",
+          "item": "minecraft:emerald",
+          "slot": 4,
+          "chance": 8000,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "quillstone_postal_exchange-master-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "quillstone_postal_exchange-master-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Mountain Master Seal",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "quillstone_postal_exchange:master:v1",
+        "Entries": [
+          {
+            "Id": "quillstone_postal_exchange-master-emerald",
+            "Slot": 4,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "quillstone_postal_exchange-master-gold_ingot",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "quillstone_postal_exchange-master-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Mountain Master Seal"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "quillstone_postal_exchange:letters",
+      "version": 1,
+      "chest": {
+        "name": "The concealed lost letters",
+        "pos": [
+          -6,
+          -7,
+          -13
+        ]
+      },
+      "entries": [
+        {
+          "id": "quillstone_postal_exchange-letters-book",
+          "item": "minecraft:book",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "quillstone_postal_exchange-letters-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 5000,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "quillstone_postal_exchange-letters-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Concealed Lost Letters",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "quillstone_postal_exchange:letters:v1",
+        "Entries": [
+          {
+            "Id": "quillstone_postal_exchange-letters-book",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "quillstone_postal_exchange-letters-echo_shard",
+            "Slot": 13,
+            "Chance": 5000,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "quillstone_postal_exchange-letters-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Concealed Lost Letters"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
