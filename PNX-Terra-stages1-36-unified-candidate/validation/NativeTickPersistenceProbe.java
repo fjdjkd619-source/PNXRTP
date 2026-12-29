@@ -106,6 +106,7 @@ public final class NativeTickPersistenceProbe extends PluginBase {
                 must(getServer().getOnlinePlayers().isEmpty(),"no real players");
                 level=getServer().getDefaultLevel();mode=System.getProperty("pnxterra.privategroup.mode","");
                 if(mode.startsWith("tick-cold-")){cold();return;}
+                if(mode.startsWith("tick-hydrate-")){hydrate();return;}
                 var first=level.requestChunkGenerationToState(X,Z,ChunkGenerationState.COMPLETE);
                 var second=level.requestChunkGenerationToState(X+1,Z,ChunkGenerationState.COMPLETE);
                 CompletableFuture.allOf(first,second).whenComplete((raw,error)->getServer().getScheduler().scheduleTask(this,()->{
@@ -130,6 +131,28 @@ public final class NativeTickPersistenceProbe extends PluginBase {
         provider().getStorage().writePrivateGenerationGroupDurable(owners);
         boolean green=mode.equals("tick-seed-green");verifyRaw(green);
         getLogger().info("NATIVE_TICK_SEED_"+(green?"GREEN":"RED")+" actual sync native hold");
+    }
+    private void hydrate()throws Exception{
+        boolean green=mode.equals("tick-hydrate-green"),legacy=mode.equals("tick-hydrate-legacy");
+        long now=level.getCurrentTick();
+        Chunk c=(Chunk)provider().acquireChunk(X,Z);
+        must(!c.isStorageResolved()&&!c.isInitiated(),"actual unhydrated placeholder");
+        must(provider().loadPersistentChunk(c)&&c.isStorageResolved()&&c.hasPersistentGenerationPublicationHold(),"actual native placeholder hydration");
+        must(!c.isInitiated()&&!c.isAvailable()&&level.getChunkIfLoaded(X,Z)==null,"no public access/dispatch");
+        if(green||legacy){
+            verifyRaw(green);
+            verifyLive(c.getBlockUpdateScheduler().getPendingBlockUpdatesWithTime(),green,legacy,false,now);
+            verifyLive(c.getRandomBlockUpdateScheduler().getPendingBlockUpdatesWithTime(),green,legacy,true,now);
+            must(c.getBlockUpdateScheduler().getLastTick()==now,"scheduled load basis not copied");
+            must(c.getBlockUpdateScheduler().hasStorageChanges()==legacy&&c.getRandomBlockUpdateScheduler().hasStorageChanges()==legacy,"legacy queue normalization dirty state not copied");
+        }else{
+            verifyRaw(true);
+            for(var queue:List.of(c.getBlockUpdateScheduler().getPendingBlockUpdatesWithTime(),c.getRandomBlockUpdateScheduler().getPendingBlockUpdatesWithTime())){
+                must(queue.size()==REPEATS+4&&queue.keySet().stream().allMatch(k->k.block.layer==0&&k.priority==0&&k.checkBlockWhenUpdate),"old placeholder metadata loss not reproduced");
+            }
+            getLogger().info("NATIVE_TICK_HYDRATE_RED native v1 raw records but 4 layer/order/check variants collapsed to defaults");
+        }
+        getLogger().info("NATIVE_TICK_HYDRATE_"+(green?"GREEN":legacy?"LEGACY":"RED")+"_PASS exact held placeholder");
     }
     private void cold()throws Exception{
         boolean green=mode.equals("tick-cold-green"),legacy=mode.equals("tick-cold-legacy");

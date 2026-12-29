@@ -500,7 +500,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     private ObjectHolder generatorObjectHolder;
     private int randomTickState = ThreadLocalRandom.current().nextInt();
     private int tickRate;
-    private long levelCurrentTick = 0;
+    private volatile long levelCurrentTick = 0;
     private long tickTime = System.currentTimeMillis();
     private final Long2ObjectMap<IntOpenHashSet> blockLightQueue = Long2ObjectMaps.synchronize(new Long2ObjectOpenHashMap<>(8));
 

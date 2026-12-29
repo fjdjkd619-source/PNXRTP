@@ -716,6 +716,10 @@ public class LevelDBChunkSerializer {
             long persistedCurrentTick = pendingTicks.getLong("pnxCurrentTick64", pendingTicks.getLong("currentTick"));
             ListTag<CompoundTag> tickList = pendingTicks.getList("tickList", CompoundTag.class);
             var scheduler = chunk.getBlockUpdateScheduler();
+            // Capture exactly once: loading a large queue off-thread can span
+            // several world ticks. All restored delays have one clock basis.
+            long loadTick = level.getCurrentTick();
+            scheduler.setLastTickForStorageLoad(loadTick);
             // Legacy overload recovery only. Native v1 writes represent the full
             // queue and must not silently collapse legitimate duplicate updates.
             Set<LoadedTickKey> seen = pendingTicks.getInt("pnxTickFormat") != 1
@@ -747,7 +751,7 @@ public class LevelDBChunkSerializer {
 
                 long delay = Math.max(1L, persistedTime - persistedCurrentTick);
                 Block block = Block.get(blockState, level, x, y, z, layer);
-                scheduler.addLoaded(block, x, y, z, level.getCurrentTick() + delay, order, check);
+                scheduler.addLoaded(block, x, y, z, loadTick + delay, order, check);
             }
 
             if (deduplicated) {

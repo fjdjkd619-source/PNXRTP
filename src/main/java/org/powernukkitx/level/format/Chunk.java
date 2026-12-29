@@ -404,6 +404,9 @@ public class Chunk implements IChunk {
         Preconditions.checkArgument(source.x == this.x && source.z == this.z, "Chunk position does not match");
         Preconditions.checkState(!this.isInit, "Cannot hydrate an initialized chunk");
         Preconditions.checkState(!this.storageResolved, "Chunk storage is already resolved");
+        Preconditions.checkState(this.blockUpdateScheduler.forEachPending((x,y,z,state,tick)->{}) == 0
+                        && this.randomBlockUpdateScheduler.forEachPending((x,y,z,state,tick)->{}) == 0,
+                "Cannot hydrate a placeholder with an existing tick queue");
 
         Preconditions.checkState(source.sections.length == this.sections.length, "Chunk section count does not match");
         Preconditions.checkState(
@@ -436,18 +439,23 @@ public class Chunk implements IChunk {
             this.densityChunkCache = null;
 
             Level level = this.getLevel();
-            source.blockUpdateScheduler.forEachPending((x, y, z, blockState, targetTick) -> {
-                Block block = Block.get(blockState, level, x, y, z, 0);
-                this.blockUpdateScheduler.addLoaded(block, x, y, z, targetTick, 0, true);
+            this.blockUpdateScheduler.setLastTickForStorageLoad(source.blockUpdateScheduler.getLastTick());
+            source.blockUpdateScheduler.forEachPendingDetailed((x, y, z, blockState, targetTick, layer, order, check) -> {
+                Block block = Block.get(blockState, level, x, y, z, layer);
+                this.blockUpdateScheduler.addLoaded(block, x, y, z, targetTick, order, check);
             });
 
             this.randomBlockUpdateScheduler.setLastTick(source.randomBlockUpdateScheduler.getLastTick());
-            source.randomBlockUpdateScheduler.forEachPending((x, y, z, blockState, targetTick) -> {
-                Block block = Block.get(blockState, level, x, y, z, 0);
-                this.randomBlockUpdateScheduler.addLoaded(block, x, y, z, targetTick, 0, true);
+            source.randomBlockUpdateScheduler.forEachPendingDetailed((x, y, z, blockState, targetTick, layer, order, check) -> {
+                Block block = Block.get(blockState, level, x, y, z, layer);
+                this.randomBlockUpdateScheduler.addLoaded(block, x, y, z, targetTick, order, check);
             });
 
             this.changes.set(0);
+            // Preserve legacy normalization's dirty state, otherwise the next
+            // ordinary save may retain the original oversized legacy tick list.
+            if (source.blockUpdateScheduler.hasStorageChanges()) this.blockUpdateScheduler.markLoadedChanges();
+            if (source.randomBlockUpdateScheduler.hasStorageChanges()) this.randomBlockUpdateScheduler.markLoadedChanges();
             this.storageResolved = true;
         } finally {
             lightLock.unlockWrite(lightStamp);

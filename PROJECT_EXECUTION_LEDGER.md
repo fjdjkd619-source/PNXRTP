@@ -966,3 +966,5 @@ Stage90 actual Java25 optional annotation ASM module error red; precise catch re
 Stage91: actual direct LevelDB provider inline/subchunk metadata returned private payloads cached/uncached/held/after native release-before-public and cold held unloaded/loaded; exact Stage91 single-member2a9d23a7… now denies 12/12, cold no load, normal/released bytes identical, 5 real test processes. Stage90 clean52525561995 SUCCESS. No client or production physics caller claim.
 
 Stage92: native tick persistence now includes exact layer/order/check, legacy compat and full 64-bit clock; native v1 retains duplicates/legacy dedup full state. Actual sync raw 2005+2005, old cold2+2 and +2^32 delay, new cold4010/4010 exact, legacy3+3; five separate native child137. General P0 group dispatch/normal terrain not closed.
+
+Stage93 actual detached-to-placeholder hydration RED lost detailed tick records even after Stage92. Final pinned diagnostic2d11ef75… four entries, exact detailed copy/single load clock/legacy dirty, 4010/4010 actual held placeholder records and legacy3+3; three final + preliminary red native child137. General production group still open.

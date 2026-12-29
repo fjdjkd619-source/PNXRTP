@@ -1,0 +1,6 @@
+>   14:41:54 [main] [INFO] [NativeTickPersistenceProbe]: NATIVE_TICK_RAW type=PENDING_TICKS count=2005 full=false base=-2147482649
+>   14:41:54 [main] [INFO] [NativeTickPersistenceProbe]: NATIVE_TICK_RAW type=RANDOM_TICKS count=2005 full=false base=-2147482649
+>   14:41:54 [main] [INFO] [NativeTickPersistenceProbe]: NATIVE_TICK_LIVE random=false count=3 exact=false legacy=true
+>   14:41:54 [main] [INFO] [NativeTickPersistenceProbe]: NATIVE_TICK_LIVE random=true count=3 exact=false legacy=true
+>   14:41:54 [main] [INFO] [NativeTickPersistenceProbe]: NATIVE_TICK_HYDRATE_LEGACY_PASS exact held placeholder
+tick-hydrate-legacy child_exit=137 seconds=10.92

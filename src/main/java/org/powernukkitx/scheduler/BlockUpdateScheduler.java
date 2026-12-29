@@ -125,6 +125,13 @@ public class BlockUpdateScheduler {
         return this.lastTick;
     }
 
+    /** Storage hydration uses one captured native world tick for an entire
+     * detached chunk, then preserves that clock when installing its exact queue. */
+    public void setLastTickForStorageLoad(long tick) {
+        if (!updates.isEmpty()) throw new IllegalStateException("Scheduled tick queue already hydrated");
+        this.lastTick = tick;
+    }
+
     /**
      * Returns pending block updates mapped to their scheduled tick.
      *
