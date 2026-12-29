@@ -1168,7 +1168,7 @@
     {
       "profileId": "coralwake_tidal_archive",
       "sourcePath": "recovery-r16/art/flagship_coralwake_tidal_archive.py",
-      "gitBlobSha1": "4a1ad2a21b3b25ba12b6add076b1f72cb9c5b89a",
+      "gitBlobSha1": "2f519533c5dd9a746a95217c69c488424b94e680",
       "featureRootId": "fantasy_coralwake_tidal_archive",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/coralwake_tidal_archive.v1.authoring.json",
@@ -1177,13 +1177,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=321; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=59",
-          "route_goals=10/10 walkable and reachable",
-          "dimensions=57x36x55; explicit_cells=24863; occupied_nonair=19771",
-          "two exact repeated row SHA256 34f9822a9b8c233e4094d363a24921255aa34aae0867efd34fd7d9e050f305fd",
+          "water_cells=319; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=69",
+          "route_goals=12/12 walkable and reachable; original chest coordinates/name/loot unchanged",
+          "dimensions=65x36x61; explicit_cells=32564; occupied_nonair=26509",
+          "two exact repeated row SHA256 39367cb7aa137e89b7a1ae0a52c8277775230a8416826bf0f8b766ed7e57874f",
           "negative disconnected and water breach rejected",
-          "coral/pearl/pink shell family: curved fan vault and deep radial facade, actual shaded chart room, tide gallery, two usable entry bridges over contained moat, submerged-style buried archive, irregular reef outgrowths. Initial actual render inspected and final facade/reef pass tested. Ocean pressure/placement still open."
+          "visual revision: individually founded reef shoulders and sculpted coral outgrowths, reachable western reading loggia with furnished alcoves, actual east elevated pearl observatory and supported stair, radial layered rear fan ribs and preserved secret archive; actual exterior and section inspected; earlier version preserved at 9889f82f29644d9506b92059aa46e7c395593114"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1246,7 +1246,7 @@
     {
       "profileId": "petalmoon_tea_pavilion",
       "sourcePath": "recovery-r16/art/flagship_petalmoon_tea_pavilion.py",
-      "gitBlobSha1": "7944a2c4ca568b64ebb9e59b520fb0e7e862895f",
+      "gitBlobSha1": "7b116f5794d17d53681324e5e68766d239fa80ae",
       "featureRootId": "fantasy_petalmoon_tea_pavilion",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/petalmoon_tea_pavilion.v1.authoring.json",
@@ -1256,12 +1256,12 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=65; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=202",
-          "route_goals=12/12 walkable and reachable",
-          "dimensions=54x32x52; explicit_cells=20396; occupied_nonair=17279",
-          "two exact repeated row SHA256 1e82440e0974d0735cfebe42e98152ea9876d4002bd96125e7e1d2c2d63b756f",
+          "terrain_clearance_applied=true; failed=[]; added=254",
+          "route_goals=14/14 walkable and reachable; original chest coordinates/name/loot unchanged",
+          "dimensions=62x32x56; explicit_cells=24847; occupied_nonair=21240",
+          "two exact repeated row SHA256 673822377b9facda6f2dd4e68e741c7766dd4357babe16275d4c20716de23d5c",
           "negative disconnected and water breach rejected",
-          "small cosy blossom palette: dark swept timber roof, cherry and rose trim, real verandas and enclosed tea room, raised private guest chamber with stair, contained pond and curved bridge, organic blossom trees, lantern garden and concealed scroll archive; initial actual geometry render inspected, final ornament pass tested"
+          "visual revision: organic uneven blossom gardens and local rocky terraces, reachable independent western tea terrace with curved roof and glass screens and elevated guest moon balcony, fine dormer trusses and flowering rear garden arch, original scroll cellar preserved; actual exterior and section inspected; earlier version preserved at 9889f82f29644d9506b92059aa46e7c395593114"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1527,6 +1527,32 @@
           "two exact repeated row SHA256 20f7dc217bcd5ed60f8e44a3fbc10f0eeddf55fb75134c528b970ebd59939743",
           "negative disconnected and water breach rejected",
           "visual revision: new distinctive terraced canal lockworks: 3 separately contained water basins, two sculpted lock gates and 3 traversable arched pedestrian bridges, dual graded towpaths, dockmaster lodge, upper lockkeeper hall and mooring kiosk, exposed open-spoke counterweight wheel and reachable loft, dry subterranean sealed maintenance vault; static water/gates, no real lock operation; actual exterior and section inspected; new independent author design, not an installed root"
+        ]
+      }
+    },
+    {
+      "profileId": "abyssal_lantern_exchange",
+      "sourcePath": "recovery-r16/art/flagship_abyssal_lantern_exchange.py",
+      "gitBlobSha1": "4e202f9cba986e596b74f0ab327a34e927b92fee",
+      "featureRootId": "fantasy_abyssal_lantern_exchange",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/abyssal_lantern_exchange.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ],
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=18005; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=78",
+          "route_goals=15/15 walkable and reachable; four chest identities and coordinates matched companion",
+          "dimensions=82x55x80; explicit_cells=86813; occupied_nonair=76971",
+          "two exact repeated row SHA256 8027a1a53cff8ce2259bfdc50e3582417c2e21b1611b05a81a291a957ea4d7dd",
+          "negative disconnected and water breach rejected",
+          "visual revision: new distinctive water-facing architectural exchange: deep 13-layer contained ring water surrounding dry two-level lantern tower, two independently furnished sealed capsule chambers joined via dry glazed submerged corridors, long supported upper causeway, reachable tower mezzanine and seawall veranda, subterranean dry Tidemaster shrine, carved glass seawall ports and organic reef fans; authored basin only, no open-ocean admission or pressure-change mechanism; actual exterior and section inspected; new independent author design, not an installed root"
         ]
       }
     }
