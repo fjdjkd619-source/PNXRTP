@@ -1,0 +1,630 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_canopy_walk",
+    "name": "Everbloom City",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "everbloom_city:cache-1",
+      "version": 1,
+      "chest": {
+        "name": "Rootbound Royal Crypt",
+        "pos": [
+          3,
+          -6,
+          9
+        ]
+      },
+      "entries": [
+        {
+          "id": "everbloom_city-1-diamond-sword",
+          "item": "minecraft:diamond_sword",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Thornwake",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "everbloom_city-1-echo-shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 6200,
+          "count": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "everbloom_city-1-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 6000,
+          "count": [
+            2,
+            9
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "everbloom_city:cache-1:v1",
+        "Entries": [
+          {
+            "Id": "everbloom_city-1-diamond-sword",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:everbloom_city-1-diamond-sword",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Thornwake"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "everbloom_city-1-echo-shard",
+            "Slot": 13,
+            "Chance": 6200,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:everbloom_city-1-echo-shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "everbloom_city-1-gold-ingot",
+            "Slot": 22,
+            "Chance": 6000,
+            "Min": 2,
+            "Max": 9,
+            "Item": {
+              "Name": "minecraft:everbloom_city-1-gold-ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "everbloom_city:cache-2",
+      "version": 1,
+      "chest": {
+        "name": "Archivist's Oath",
+        "pos": [
+          -49,
+          43,
+          9
+        ]
+      },
+      "entries": [
+        {
+          "id": "everbloom_city-2-book",
+          "item": "minecraft:book",
+          "slot": 4,
+          "chance": 8000,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "everbloom_city-2-enchanted-book",
+          "item": "minecraft:enchanted_book",
+          "slot": 13,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Leafscript",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "everbloom_city-2-lapis-lazuli",
+          "item": "minecraft:lapis_lazuli",
+          "slot": 22,
+          "chance": 6500,
+          "count": [
+            4,
+            14
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "everbloom_city:cache-2:v1",
+        "Entries": [
+          {
+            "Id": "everbloom_city-2-book",
+            "Slot": 4,
+            "Chance": 8000,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:everbloom_city-2-book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "everbloom_city-2-enchanted-book",
+            "Slot": 13,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:everbloom_city-2-enchanted-book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Leafscript"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "everbloom_city-2-lapis-lazuli",
+            "Slot": 22,
+            "Chance": 6500,
+            "Min": 4,
+            "Max": 14,
+            "Item": {
+              "Name": "minecraft:everbloom_city-2-lapis-lazuli",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "everbloom_city:cache-3",
+      "version": 1,
+      "chest": {
+        "name": "Guild of Verdant Ring",
+        "pos": [
+          50,
+          53,
+          8
+        ]
+      },
+      "entries": [
+        {
+          "id": "everbloom_city-3-diamond-pickaxe",
+          "item": "minecraft:diamond_pickaxe",
+          "slot": 4,
+          "chance": 1800,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Guildmaster's Tool",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "everbloom_city-3-emerald",
+          "item": "minecraft:emerald",
+          "slot": 13,
+          "chance": 7200,
+          "count": [
+            3,
+            12
+          ]
+        },
+        {
+          "id": "everbloom_city-3-bread",
+          "item": "minecraft:bread",
+          "slot": 22,
+          "chance": 6500,
+          "count": [
+            2,
+            6
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "everbloom_city:cache-3:v1",
+        "Entries": [
+          {
+            "Id": "everbloom_city-3-diamond-pickaxe",
+            "Slot": 4,
+            "Chance": 1800,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:everbloom_city-3-diamond-pickaxe",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Guildmaster's Tool"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "everbloom_city-3-emerald",
+            "Slot": 13,
+            "Chance": 7200,
+            "Min": 3,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:everbloom_city-3-emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "everbloom_city-3-bread",
+            "Slot": 22,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:everbloom_city-3-bread",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "everbloom_city:cache-4",
+      "version": 1,
+      "chest": {
+        "name": "Sanctuary of Bloom",
+        "pos": [
+          7,
+          77,
+          -47
+        ]
+      },
+      "entries": [
+        {
+          "id": "everbloom_city-4-golden-helmet",
+          "item": "minecraft:golden_helmet",
+          "slot": 4,
+          "chance": 2200,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Bloomwarden's Circlet",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "everbloom_city-4-amethyst-shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 7000,
+          "count": [
+            3,
+            9
+          ]
+        },
+        {
+          "id": "everbloom_city-4-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 5800,
+          "count": [
+            2,
+            8
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "everbloom_city:cache-4:v1",
+        "Entries": [
+          {
+            "Id": "everbloom_city-4-golden-helmet",
+            "Slot": 4,
+            "Chance": 2200,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:everbloom_city-4-golden-helmet",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Bloomwarden's Circlet"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "everbloom_city-4-amethyst-shard",
+            "Slot": 13,
+            "Chance": 7000,
+            "Min": 3,
+            "Max": 9,
+            "Item": {
+              "Name": "minecraft:everbloom_city-4-amethyst-shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "everbloom_city-4-gold-ingot",
+            "Slot": 22,
+            "Chance": 5800,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:everbloom_city-4-gold-ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "everbloom_city:cache-5",
+      "version": 1,
+      "chest": {
+        "name": "Astronomer's Leafglass Cabinet",
+        "pos": [
+          6,
+          97,
+          48
+        ]
+      },
+      "entries": [
+        {
+          "id": "everbloom_city-5-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 4,
+          "chance": 5000,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "everbloom_city-5-ender-pearl",
+          "item": "minecraft:ender_pearl",
+          "slot": 13,
+          "chance": 4200,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "everbloom_city-5-echo-shard",
+          "item": "minecraft:echo_shard",
+          "slot": 22,
+          "chance": 5600,
+          "count": [
+            1,
+            4
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "everbloom_city:cache-5:v1",
+        "Entries": [
+          {
+            "Id": "everbloom_city-5-spyglass",
+            "Slot": 4,
+            "Chance": 5000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:everbloom_city-5-spyglass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "everbloom_city-5-ender-pearl",
+            "Slot": 13,
+            "Chance": 4200,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:everbloom_city-5-ender-pearl",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "everbloom_city-5-echo-shard",
+            "Slot": 22,
+            "Chance": 5600,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:everbloom_city-5-echo-shard",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "everbloom_city:cache-6",
+      "version": 1,
+      "chest": {
+        "name": "Crown of First Arbor",
+        "pos": [
+          2,
+          123,
+          3
+        ]
+      },
+      "entries": [
+        {
+          "id": "everbloom_city-6-bow",
+          "item": "minecraft:bow",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "First Arbor's Longbow",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "everbloom_city-6-diamond",
+          "item": "minecraft:diamond",
+          "slot": 13,
+          "chance": 3500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "everbloom_city-6-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 6000,
+          "count": [
+            2,
+            8
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "everbloom_city:cache-6:v1",
+        "Entries": [
+          {
+            "Id": "everbloom_city-6-bow",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:everbloom_city-6-bow",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "First Arbor's Longbow"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "everbloom_city-6-diamond",
+            "Slot": 13,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:everbloom_city-6-diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "everbloom_city-6-emerald",
+            "Slot": 22,
+            "Chance": 6000,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:everbloom_city-6-emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
