@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 93,
-  "expectedChestCount": 390,
-  "expectedEntryCount": 1178,
+  "expectedFileCount": 95,
+  "expectedChestCount": 398,
+  "expectedEntryCount": 1202,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -750,6 +750,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_starling_bellflower_hospice.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/emerald_peacock_court.v1.authoring.json",
+      "structureId": "fantasy_emerald_peacock_court",
+      "name": "Emerald Peacock Court",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_emerald_peacock_court.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/quillstone_postal_exchange.v1.authoring.json",
+      "structureId": "fantasy_quillstone_postal_exchange",
+      "name": "Quillstone Postal Exchange",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_quillstone_postal_exchange.py"
     }
   ]
 }
