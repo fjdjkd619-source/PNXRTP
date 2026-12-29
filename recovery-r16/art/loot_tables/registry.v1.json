@@ -41,7 +41,7 @@
     },
     {
       "path": "recovery-r16/art/loot_tables/worldheart_forge.v1.authoring.json",
-      "structureId": "fantasy_worldheart_forge",
+      "structureId": "fantasy_basalt_furnace",
       "name": "Worldheart Forge",
       "tableCount": 6,
       "entryCount": 18,
