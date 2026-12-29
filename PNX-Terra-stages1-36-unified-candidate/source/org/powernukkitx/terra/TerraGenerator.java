@@ -85,6 +85,12 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     public TerraGenerator(DimensionData dimensionData, Map<String, Object> options) {
         super(dimensionData, options);
         this.diagnosticStableTerrain = diagnosticFreshWorldRequested(dimensionData);
+        this.diagnosticGroupedPlacement = Boolean.getBoolean("pnxterra.testOnly.groupedAnchorPlacement");
+        if(diagnosticGroupedPlacement && (!diagnosticStableTerrain
+                || Boolean.getBoolean("pnxterra.testOnly.exactR16WriteReach")
+                || Boolean.getBoolean("pnxterra.testOnly.privateHospiceWriteReach")
+                || Boolean.getBoolean("pnxterra.testOnly.levelDbDerivedFixture")))
+            throw new IllegalStateException("Grouped anchor placement requires a full-reach stable diagnostic");
         this.packName = options.getOrDefault("pack", "overworld").toString();
         this.configPack = createConfigPack(this.packName);
         this.chunkGenerator = createGenerator(this.configPack);
@@ -573,6 +579,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
             if (runtime.journal().isAnchorCompleted(runtime.worldKey(), anchor)) return;
             var anchorSession=runtime.openAnchor(anchor);
             try {
+                if(diagnosticGroupedPlacement) anchorSession.enableDiagnosticGrouping();
                 var serverWorld=new PNXServerWorld(TerraGenerator.this,context.getLevel(),anchorSession,runtime.worldKey(),
                         diagnostic -> log.warn("[PNX-Terra] Generation diagnostic severity={} stage={} feature={} structure={} anchor={} position=({}, {}, {}) message={} cause={}",
                                 diagnostic.severity(), diagnostic.stage(), diagnostic.featureId(), diagnostic.structureId(),
@@ -586,6 +593,8 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 }
                 log.info("[PNX-Terra] Terra feature stages completed count={} chunk=({}, {}) pack={}",
                         completedFeatureStages, chunkX, chunkZ, packName);
+                // The explicit stable fixture may have staged roots; drain before any chunk mutation.
+                anchorSession.drainDiagnosticGrouping();
                 // This BlockManager contains only this anchor's writes; cross-chunk writes are in the WAL.
                 log.info("[PNX-Terra] Anchor writes applying chunk=({}, {}) stagedBlocks={}", chunkX, chunkZ, serverWorld.stagedBlockCount());
                 serverWorld.apply(chunk);
@@ -618,6 +627,8 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     }
 
     public String getName(){return "terra";}
+    private final boolean diagnosticGroupedPlacement;
+    public boolean diagnosticGroupedPlacement() {return diagnosticGroupedPlacement;}
     private final boolean diagnosticStableTerrain;
     public boolean diagnosticStableTerrain() { return diagnosticStableTerrain; }
     private static boolean diagnosticFreshWorldRequested(DimensionData dimension) {

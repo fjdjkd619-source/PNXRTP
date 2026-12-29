@@ -825,3 +825,6 @@ Group-local pre-force refusal marker distinguished from hard/durable faults. Anc
 Fresh clean Study09 shared-writer full reach256 stable fixture disk strict420 FAIL0/5 (478 complete/478 starts,96204 placements,97160 CRC, no unfinished/repeat/ACK), child0, current WALd159128c… . 451/451 common completed histories vs prior Study07 stable exact, zero changed cells, no full projection; not controlled throughput. No Nexuz. Next actual marked anchor-buffer integration.
 
 Authoritative ordinary WAL fault red: unchecked rollback failure replaced initial IOException and bypassed poison. Revised rollback/inventory exception categories, retain uncertain reservation and original fault, guard self-suppression. Two actual fault controls green, recovery/idempotence exact, shared codec/group regressions pass. Study10 clean CI52420879496 SUCCESS, artifact18101299063 verified1630 members; new code CI required.
+
+### Explicit grouped anchor lifecycle (2026-12-29)
+Rollback CI 52422377373 success; exact artifact 18102524555, 1630 verified entries. Real scheduler and root-stage diagnostic wiring implemented with bounded owner buffer, checked drain before chunk apply and anchor COMPLETE, ordinary API unchanged. Local real scheduler and buffer tests PASS; new CI and full fresh smoke pending. Still diagnostic, not release acceptance.

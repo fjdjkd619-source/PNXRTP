@@ -121,6 +121,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
     public int stagedBlockCount() { return level.getBlocks().size(); }
 
     public void apply(IChunk chunk) {
+        if(anchorSession!=null) anchorSession.requireDiagnosticReadyForApply();
         // The WAL owns cross-chunk writes. This stage-local manager may contain only anchor writes.
         // Never force-load a neighbouring chunk from this generation worker; Stage18 applies WAL projections.
         List<Block> finalWrites = level.getBlocks();
@@ -319,14 +320,20 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                         && transaction.entitySpawns.isEmpty()) {
                     transaction.journalTicket.abort();
                 } else {
-                    // Durable WAL first. Only anchor-local writes enter this stage's BlockManager;
+                    // Ordinary mode durably commits first. Only the explicitly marked stable
+                    // diagnostic can stage until the anchor drain. Neither path publishes here.
+                    // Only anchor-local writes enter this stage's BlockManager;
                     // cross-chunk writes are left for the Stage18 journal applier after its barrier.
                     try {
                         List<EntitySpawnIntent> entityIntents = new ArrayList<>(transaction.entitySpawns.size());
                         for (int ordinal = 0; ordinal < transaction.entitySpawns.size(); ordinal++) {
                             entityIntents.add(transaction.entitySpawns.get(ordinal).toIntent(transaction.journalKey, ordinal));
                         }
-                        PnxPlacementCommitter.commit(transaction.journalTicket, transaction.journalKey,
+                        if(generatorWrapper.diagnosticGroupedPlacement()) {
+                            PnxPlacementCommitter.stageDiagnostic(transaction.journalTicket, transaction.journalKey,
+                                    transaction.staged, List.copyOf(transaction.tiles.local.values()), transaction.physics, entityIntents,
+                                    generatorWrapper.dependencyReach());
+                        } else PnxPlacementCommitter.commit(transaction.journalTicket, transaction.journalKey,
                                 transaction.staged, List.copyOf(transaction.tiles.local.values()), transaction.physics, entityIntents,
                                 generatorWrapper.dependencyReach());
                     } catch (IOException | RuntimeException | Error journalFailure) {
@@ -366,8 +373,8 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                     if (count == 1 || count % 1024 == 0) {
                         log.info("[PNX-Terra] Structure placement progress count={}", count);
                     }
-                    log.debug("[PNX-Terra] Structure placement committed feature={} structure={} origin=({}, {}, {}) writes={} blockEntities={} physics={} entities={}",
-                            transaction.featureId, transaction.structureId,
+                    log.debug("[PNX-Terra] Structure placement {} feature={} structure={} origin=({}, {}, {}) writes={} blockEntities={} physics={} entities={}",
+                            generatorWrapper.diagnosticGroupedPlacement() ? "anchor-local staged" : "durably committed", transaction.featureId, transaction.structureId,
                             transaction.originX, transaction.originY, transaction.originZ,
                             committedWrites, transaction.tiles.local.size(),
                             transaction.physics.size(), transaction.entitySpawns.size());

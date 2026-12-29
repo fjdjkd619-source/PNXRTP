@@ -259,9 +259,13 @@ jobs:
             "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/GroupedRecoveryPublicationTest.java" \
             "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/PlacementJournalCompactionTest.java" \
             "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/PlacementJournalTargetCapacityTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/DiagnosticSchedulerGroupingTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/PlacementGroupDurabilityTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/WalAppendRollbackFailureTest.java" \
+            "$CANDIDATE/validation/AnchorLocalGroupBufferWitness.java" \
             "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/Stage56JournalFailureLifecycleTest.java"
           cd "$WORK"
-          for test in org.powernukkitx.terra.crosschunk.journal.JournalDiskBudgetTest org.powernukkitx.terra.crosschunk.journal.GroupedRecoveryPublicationTest org.powernukkitx.terra.crosschunk.journal.PlacementJournalCompactionTest org.powernukkitx.terra.crosschunk.journal.PlacementJournalTargetCapacityTest org.powernukkitx.terra.crosschunk.Stage56JournalFailureLifecycleTest; do
+          for test in org.powernukkitx.terra.crosschunk.journal.JournalDiskBudgetTest org.powernukkitx.terra.crosschunk.journal.GroupedRecoveryPublicationTest org.powernukkitx.terra.crosschunk.journal.PlacementJournalCompactionTest org.powernukkitx.terra.crosschunk.journal.PlacementJournalTargetCapacityTest org.powernukkitx.terra.crosschunk.Stage56JournalFailureLifecycleTest org.powernukkitx.terra.crosschunk.journal.DiagnosticSchedulerGroupingTest org.powernukkitx.terra.crosschunk.journal.PlacementGroupDurabilityTest org.powernukkitx.terra.crosschunk.journal.WalAppendRollbackFailureTest org.powernukkitx.terra.crosschunk.journal.AnchorLocalGroupBufferWitness; do
             java -Xmx2560m -XX:ActiveProcessorCount=2 -Djava.io.tmpdir="$WORK/tmp" \
               -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$WORK/classes:$CP" "$test"
           done

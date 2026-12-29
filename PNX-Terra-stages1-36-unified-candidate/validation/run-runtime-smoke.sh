@@ -27,6 +27,7 @@ VALIDATE_CONFIG_ONLY=false
 EXACT_R16=false
 R16_INPUT_PROFILE=legacy
 STABLE_TERRAIN=false
+GROUPED_ANCHOR=false
 ART_IMMUTABLE_BASE=false
 COMBINED_IMMUTABLE_DERIVED=false
 WET_TERRAIN=false
@@ -46,6 +47,7 @@ while (($#)); do
     --diagnostic-private-wide-147) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE=private-wide-147; shift ;;
     --diagnostic-private-hospice-112|--diagnostic-private-hospice-256) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE="private-hospice-${1##*-}"; shift ;;
     --diagnostic-stable-terrain) STABLE_TERRAIN=true; shift ;;
+    --diagnostic-art-immutable-group) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; GROUPED_ANCHOR=true; shift ;;
     --diagnostic-art-immutable-base) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; shift ;;
     --diagnostic-art-immutable-derived) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; DERIVED_BATCH_FIXTURE=true; COMBINED_IMMUTABLE_DERIVED=true; shift ;;
     --diagnostic-wet-terrain) WET_TERRAIN=true; shift ;;
@@ -59,6 +61,14 @@ done
 [[ "$OBSERVE_AFTER_DEADLINE" =~ ^(0|[1-9][0-9]{0,3})$ ]] && (( OBSERVE_AFTER_DEADLINE <= 3600 )) || {
   echo "Diagnostic observation must be 0..3600 seconds" >&2; exit 2;
 }
+if [[ "$GROUPED_ANCHOR" == true ]]; then
+  [[ "$DERIVED_BATCH_FIXTURE" == false && "$COMBINED_IMMUTABLE_DERIVED" == false && "$WET_TERRAIN" == false ]] || {
+    echo "Grouped anchor diagnostic requires stable ordinary derived storage" >&2; exit 2;
+  }
+  [[ "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* ]] || {
+    echo "Grouped anchor diagnostic requires explicit test-only admission" >&2; exit 2;
+  }
+fi
 if [[ "$ART_IMMUTABLE_BASE" == true ]]; then
   [[ "$R16_INPUT_PROFILE" == routed-art && "$WET_TERRAIN" == false && ( "$DERIVED_BATCH_FIXTURE" == false || "$COMBINED_IMMUTABLE_DERIVED" == true ) ]] || {
     echo "Immutable art probe requires routed art, without wet or an implicit derived fixture variant" >&2; exit 2;
@@ -733,6 +743,7 @@ if [[ "$STABLE_TERRAIN" == true ]]; then
   [[ "$EXACT_R16" == true && ! -e "$WORK/worlds" ]] || { echo "Stable reads require a fresh exact-pack fixture" >&2; exit 2; }
   printf 'pnxterra-fresh-test-v1\n%s\n' "$(realpath "$WORK")" > "$WORK/.pnxterra-fresh-world-diagnostic"
   STABLE_TERRAIN_ARGS=(-Dpnxterra.testOnly.stableAnchorTerrain=true)
+  if [[ "$GROUPED_ANCHOR" == true ]]; then STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.groupedAnchorPlacement=true); fi
   case "$R16_INPUT_PROFILE" in
     private-hospice-112) STABLE_TERRAIN_ARGS+=(-Dpnxterra.testOnly.privateHospiceWriteReach=true) ;;
     private-hospice-256|routed-art) ;; # No physical-envelope opt-in; conservative full reach.
@@ -1270,6 +1281,7 @@ if [[ "$R16_INPUT_PROFILE" == private-hospice-* ]]; then
 fi
 if [[ "$ART_IMMUTABLE_BASE" == true ]]; then runtime_scope="test-only-routed-art-immutable-base-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$DERIVED_BATCH_FIXTURE" == true ]]; then runtime_scope="test-only-derived-batch-fixture"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
+if [[ "$GROUPED_ANCHOR" == true ]]; then runtime_scope="test-only-routed-art-immutable-group-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$COMBINED_IMMUTABLE_DERIVED" == true ]]; then runtime_scope="test-only-routed-art-immutable-derived-full-reach"; runtime_verdict=FUNCTIONAL_ONLY_PASS; fi
 if [[ "$missed_persistence_deadline" == true ]]; then runtime_verdict=DIAGNOSTIC_ONLY_MISSED_DEADLINE; fi
 rss_hwm=null

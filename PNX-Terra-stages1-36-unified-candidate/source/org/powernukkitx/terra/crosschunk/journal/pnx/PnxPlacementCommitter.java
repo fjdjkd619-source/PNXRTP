@@ -36,4 +36,14 @@ public final class PnxPlacementCommitter {
         record.verifyDependencyReach(dependencyReach);
         return ticket.commit(record);
     }
+    /** Diagnostic root staging is intentionally void. The anchor must drain before applying. */
+    public static void stageDiagnostic(CrossChunkDependencyScheduler.PlacementTicket ticket, PlacementKey key,
+                              BlockManager staged, java.util.List<org.powernukkitx.terra.crosschunk.journal.BlockEntityIntent> entities,
+                              java.util.List<org.powernukkitx.terra.crosschunk.journal.PhysicsIntent> physics,
+                              java.util.List<org.powernukkitx.terra.crosschunk.journal.EntitySpawnIntent> entitySpawns,
+                              int dependencyReach)throws IOException{
+        var record = PnxPlacementRecordFactory.fromBlockManager(key, staged, entities, physics, entitySpawns);
+        record.verifyDependencyReach(dependencyReach);
+        ticket.stageDiagnostic(record);
+    }
 }

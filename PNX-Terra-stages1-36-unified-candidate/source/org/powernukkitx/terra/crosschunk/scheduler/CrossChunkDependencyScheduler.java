@@ -484,13 +484,41 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
 
     public final class AnchorSession implements AutoCloseable{
         private final ChunkPos anchor;private int inFlight;private long nextPlacementOrdinal;private boolean populationFinished;private boolean completed;private boolean failed;
+        private DiagnosticAnchorPlacementBuffer diagnosticBuffer;
         private AnchorSession(ChunkPos anchor){this.anchor=anchor;}
+        /** Explicit separate staging selection, before any root ticket starts. */
+        public void enableDiagnosticGrouping() throws IOException {
+            lock.lock();try {
+                CrossChunkDependencyScheduler.this.ensureOpen();
+                ensureOpen();
+                if(nextPlacementOrdinal!=0 || inFlight!=0 || diagnosticBuffer!=null || populationFinished)
+                    throw new IllegalStateException("Diagnostic grouping must be selected before root placement");
+                diagnosticBuffer=DiagnosticAnchorPlacementBuffer.openFreshFixture(journal,worldKey,anchor);
+            }finally{lock.unlock();}
+        }
+        public void drainDiagnosticGrouping() throws IOException {
+            DiagnosticAnchorPlacementBuffer buffer;
+            lock.lock();try {
+                CrossChunkDependencyScheduler.this.ensureHealthy();
+                ensureOpen();
+                buffer=diagnosticBuffer;
+                if(buffer==null) return;
+                if(inFlight!=0 || populationFinished)throw new IllegalStateException("Active root ticket at diagnostic drain");
+                buffer.requireOwner();
+            }finally{lock.unlock();}
+            accessJournal(()->{buffer.finish();return null;});
+        }
+        /** Must run before chunk application; ordinary mode keeps its current lifecycle. */
+        public void requireDiagnosticReadyForApply() {
+            if(diagnosticBuffer!=null) diagnosticBuffer.requireReadyForChunkApply();
+        }
         public ChunkPos anchor(){return anchor;}
         public PlacementTicket beginPlacement(){
             lock.lock();try{
                 CrossChunkDependencyScheduler.this.ensureOpen();
                 ensureOpen();
                 if(populationFinished)throw new IllegalStateException("Population already marked finished");
+                if(diagnosticBuffer!=null) diagnosticBuffer.requireAccepting();
                 if(nextPlacementOrdinal==Long.MAX_VALUE)throw new IllegalStateException("Per-anchor placement ordinal exhausted");
                 long ordinal=nextPlacementOrdinal;
                 nextPlacementOrdinal=Math.incrementExact(nextPlacementOrdinal);
@@ -503,7 +531,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         public void finishPopulation() throws IOException{
             lock.lock();try{
                 CrossChunkDependencyScheduler.this.ensureHealthy();
-                ensureOpen();populationFinished=true;tryComplete();
+                ensureOpen();requireDiagnosticReadyForApply();populationFinished=true;tryComplete();
             }finally{lock.unlock();}
         }
         private void ticketFinished(){
@@ -535,6 +563,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                 CrossChunkDependencyScheduler.this.ensureHealthy();
                 accessJournal(() -> journal.appendAnchorCompleted(worldKey,anchor));
                 completed=true;
+                if(diagnosticBuffer!=null)diagnosticBuffer.close();
                 sessions.remove(anchor, this);
                 refreshDependents(anchor);
                 quiescent.signalAll();
@@ -544,6 +573,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         @Override public void close(){
             lock.lock();
             try {
+                if(diagnosticBuffer!=null)diagnosticBuffer.close();
                 if(!completed){
                     failed=true;
                     sessions.remove(anchor, this);
@@ -567,15 +597,36 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
             if(finished)throw new IllegalStateException("Ticket already finished");
             lock.lock();
             try { ensureHealthy(); session.ensureOpen(); } finally { lock.unlock(); }
-            if(!record.key().worldKey().equals(worldKey)||!record.key().anchor().equals(session.anchor))
-                throw new IllegalArgumentException("Placement key does not belong to this world/anchor session");
-            if(record.key().placementOrdinal()!=ordinal)
-                throw new IllegalArgumentException("Placement key ordinal does not match its ticket");
+            if(session.diagnosticBuffer!=null)
+                throw new IllegalStateException("Diagnostic tickets require the explicit stage API");
+            verifyRecord(record);
             long sequence = accessJournal(() -> journal.appendPlacement(record));
             finished=true;
             try { session.ticketFinished(); }
             finally { ticketReleased(); }
             return sequence;
+        }
+        private void verifyRecord(PlacementRecord record) {
+            if(!record.key().worldKey().equals(worldKey)||!record.key().anchor().equals(session.anchor))
+                throw new IllegalArgumentException("Placement key does not belong to this world/anchor session");
+            if(record.key().placementOrdinal()!=ordinal)
+                throw new IllegalArgumentException("Placement key ordinal does not match its ticket");
+        }
+        /** No durable sequence is returned: data may still be pending in the anchor-local buffer.
+         * The anchor session (not this root ticket) retains the outstanding durability obligation. */
+        public synchronized void stageDiagnostic(PlacementRecord record) throws IOException {
+            if(finished)throw new IllegalStateException("Ticket already finished");
+            lock.lock();
+            try {
+                ensureHealthy();session.ensureOpen();
+                if(session.diagnosticBuffer==null)throw new IllegalStateException("Diagnostic grouping not enabled");
+                session.diagnosticBuffer.requireOwner();
+            }finally{lock.unlock();}
+            verifyRecord(record);
+            accessJournal(()->{session.diagnosticBuffer.stage(record);return null;});
+            finished=true;
+            try {session.ticketFinished();}
+            finally {ticketReleased();}
         }
         public synchronized void abort(){
             if(finished)return;
@@ -672,6 +723,10 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
     private <T> T accessJournal(JournalOperation<T> operation) throws IOException {
         try { return journalOperation(journal, operation); }
         catch (JournalFailureException failure) { throw failJournal(failure); }
+        catch (Error failure) {
+            if(requiresRecovery(journal,failure)) failJournal(failure);
+            throw failure;
+        }
     }
 
     private JournalFailureException failJournal(Throwable cause) {
