@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 101,
-  "expectedChestCount": 423,
-  "expectedEntryCount": 1277,
+  "expectedFileCount": 103,
+  "expectedChestCount": 432,
+  "expectedEntryCount": 1304,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -814,6 +814,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_blackamber_cliff_mausoleum.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/aurelia_hanging_cliff_city.v1.authoring.json",
+      "structureId": "fantasy_aurelia_hanging_cliff_city",
+      "name": "Aurelia Hanging Cliff City",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_aurelia_hanging_cliff_city.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/morrowveil_labyrinth_castle.v1.authoring.json",
+      "structureId": "fantasy_morrowveil_labyrinth_castle",
+      "name": "Morrowveil Labyrinth Castle",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_morrowveil_labyrinth_castle.py"
     }
   ]
 }
