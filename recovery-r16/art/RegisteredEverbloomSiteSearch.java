@@ -42,10 +42,24 @@ public final class RegisteredEverbloomSiteSearch {
     record Result(boolean placed,int unsupported,int goals,long reads,int writes,int support,int chunks,String last){}
     static void must(boolean condition,String detail){if(!condition)throw new AssertionError(detail);}
 
+    static boolean safeUntouchedArrival(Shape s, WritableWorld world, int ox,int oy,int oz,Pos p){
+        for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
+            for(int dy=-1;dy<=1;dy++){
+                Pos cell=new Pos(p.x()+dx,p.y()+dy,p.z()+dz);
+                if(s.cells().containsKey(cell))return false;
+                BlockState state=at(s,world,ox,oy,oz,cell);
+                if(dy==-1?!stableBearing(state):!state.isAir())return false;
+            }
+        }
+        return true;
+    }
+
     @SuppressWarnings({"rawtypes","unchecked"})
     public static void main(String[] args)throws Exception{
-        if(args.length!=4)throw new IllegalArgumentException("regional proof, guard proof, new TSV, sites-per-seed (1..48)");
+        if(args.length!=4&&args.length!=5)throw new IllegalArgumentException("regional proof, guard proof, new TSV, sites-per-seed (1..48), [arrival TSV]");
         Path proof=Path.of(args[0]),guardProof=Path.of(args[1]),out=Path.of(args[2]);
+        Path arrival=args.length==5?Path.of(args[4]):null;
+        if(arrival!=null)Files.writeString(arrival,"seed\toriginX\toriginY\toriginZ\tbiome\tverdict\tarrivalX\tarrivalY\tarrivalZ\treachableFromEntrance\tclearNaturalCells\n",StandardOpenOption.CREATE_NEW);
         int cap=Integer.parseInt(args[3]);must(cap>=1&&cap<=48,"bounded search");
         Registries.BLOCK.init();Registries.BIOME.init();
         var platform=PNXPlatform.getInstance();var loaded=platform.getConfigRegistry().entries();must(loaded.size()==1,"pack count");
@@ -158,6 +172,19 @@ public final class RegisteredEverbloomSiteSearch {
                                 var placed=new Shape(writes,goals,shape.minX(),shape.maxX(),shape.minY()-12,shape.maxY(),shape.minZ(),shape.maxZ());
                                 var visited=route(placed,locatorWorld,x,y,z);
                                 reachable=(int)goals.stream().filter(g->visited.contains(g.pos())).count();
+                                if(arrival!=null&&unsupported==0&&reachable==goals.size()){
+                                    var entrance=goals.stream().filter(g->g.label().equals("root entrance")).findFirst().orElseThrow();
+                                    var entranceShape=new Shape(writes,List.of(entrance),placed.minX(),placed.maxX(),placed.minY(),placed.maxY(),placed.minZ(),placed.maxZ());
+                                    var fromEntrance=route(entranceShape,locatorWorld,x,y,z);
+                                    var arrivalTarget=fromEntrance.stream().filter(p->p.z()>=27&&p.z()<=57&&Math.abs(p.x())<=16&&Math.abs(p.y()-entrance.pos().y())<=10)
+                                            .sorted(Comparator.comparingInt((Pos p)->Math.abs(p.x()-entrance.pos().x())+Math.abs(p.y()-entrance.pos().y())+Math.abs(p.z()-entrance.pos().z()))
+                                                    .thenComparingInt(Pos::x).thenComparingInt(Pos::y).thenComparingInt(Pos::z))
+                                            .filter(p->safeUntouchedArrival(entranceShape,locatorWorld,x,y,z,p)).findFirst();
+                                    String coords=arrivalTarget.map(p->(x+p.x())+"\t"+(y+p.y())+"\t"+(z+p.z())).orElse("-\t-\t-");
+                                    String status=arrivalTarget.isPresent()?"EXTERIOR_BASE_ROUTE_PASS":"NO_UNTOUCHED_EXTERIOR_ARRIVAL";
+                                    Files.writeString(arrival,seed+"\t"+x+"\t"+y+"\t"+z+"\t"+range.biome()+"\t"+status+"\t"+coords+"\t"+fromEntrance.size()+"\t"+(arrivalTarget.isPresent()?9:0)+"\n",StandardOpenOption.APPEND);
+                                    System.out.printf("EVERBLOOM_ARRIVAL %d origin=%d,%d,%d %s %s%n",seed,x,y,z,status,coords);
+                                }
                             }
                             String verdict=!ok?"REFUSED":unsupported==0&&reachable==goals.size()?"GUARD_AND_ROUTE_PASS":"GUARD_PASS_BEARING_OR_ROUTE_OPEN";
                             writer.write(String.join("\t",""+seed,""+x,""+y,""+z,range.biome(),verdict,""+unsupported,""+reachable,""+reads[0],""+writes.size(),""+support,""+cache.size(),ok?"-":last[0])+"\n");writer.flush();
