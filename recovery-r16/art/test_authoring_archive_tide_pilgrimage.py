@@ -11,9 +11,9 @@ from preview import route_audit,render
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'vesper_loom_archive':([63,51,62],71241,50561,9,'e2886995f34e18aa1db305effe1422421796c5c5'),
+    'vesper_loom_archive':([100,77,63],104743,72996,11,'24cbc5719a0cc107ec94ea12c45bbaf363865017'),
     'sable_tide_sanctuary':([67,51,68],72567,36237,7,'828c8e4bab815baf26098da3fb666f1b516c2093'),
-    'sunscar_pilgrimage':([81,73,94],151315,68005,8,'ccc6fd6caea940b815c414db7eb42c8c8dcde1f4'),
+    'sunscar_pilgrimage':([81,73,94],159403,75423,8,'af7121c1e87e00b5060168ece408154723fcd546'),
 }
 
 def generate(key,module):
@@ -25,6 +25,7 @@ def generate(key,module):
     assert len(routes['goals'])==goals and all(g['walkable'] and g['reachable'] for g in routes['goals'])
     for p in module.CHESTS:assert v.names[v.at(*p)]=='chest'
     if key=='sable_tide_sanctuary':assert r['water_cells']==148 and r['exposed_below_or_horizontal_water_faces']==0
+    if key=='sunscar_pilgrimage':assert r['water_cells']==161 and r['exposed_below_or_horizontal_water_faces']==0
     rows=''.join(f'{x}\t{y}\t{z}\t{m}\n' for x,y,z,m in sorted(v.entries()))
     r.update(routes=routes,clearance=clear,rows_sha256=hashlib.sha256(rows.encode()).hexdigest())
     return v,rows,r
@@ -40,9 +41,10 @@ def main(output=None):
         try:check_geometry(broken)
         except ValueError as exc:assert 'disconnected' in str(exc)
         else:raise AssertionError('disconnected negative accepted')
-        if key=='sable_tide_sanctuary':
-            leak=copy.deepcopy(v);assert leak.names[leak.at(2,1,0)]=='water'
-            leak.set(2,0,0,'air')
+        if key in ('sable_tide_sanctuary','sunscar_pilgrimage'):
+            x,z=(2,0) if key=='sable_tide_sanctuary' else (24,28)
+            leak=copy.deepcopy(v);assert leak.names[leak.at(x,1,z)]=='water'
+            leak.set(x,0,z,'air')
             try:check_geometry(leak)
             except ValueError as exc:assert 'leaking' in str(exc),exc
             else:raise AssertionError('leaking negative accepted')
