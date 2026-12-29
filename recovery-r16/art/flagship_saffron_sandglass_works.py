@@ -2,6 +2,7 @@
 Static kilns and glassmaking props; no custom recipes or fire logic.
 """
 from architecture import *
+from architecture_study08 import supported_spiral
 ROOT="fantasy_saffron_sandglass_works"
 AMBER="orange_stained_glass"; REDSAND="red_sandstone"
 CHESTS={
@@ -13,8 +14,16 @@ SPAWNERS={}
 
 def saffron_sandglass():
     v=Voxels(radius=42,low=-12,high=40)
-    v.box(-26,-3,-21,26,0,21,REDSAND)
-    v.box(-25,0,-20,25,0,20,SAND)
+    # Curved dune shoulders and district-specific foundations.
+    for cx,cz,r in ((-15,0,15),(15,0,14),(0,7,13),(0,-13,13),(-20,14,9),(19,15,9)):
+        for y in range(-3,1):
+            v.octagon(cx,cz,y,y,r+(1 if y<-1 else 0),REDSAND if y<0 else SAND)
+    v.box(-24,-3,-10,-6,0,12,REDSAND);v.box(5,-3,-11,24,0,12,REDSAND)
+    v.box(-2,-3,-21,2,0,21,REDSAND)
+    for cx,cz,r,h in ((-23,-17,8,2),(22,-15,7,2),(-27,-2,6,3),(26,4,7,3),(-13,19,6,1),(14,20,7,2)):
+        for y in range(-3,h+1):
+            rr=max(2,r-(y+3)//2)
+            v.disk(cx,cz,y,y,rr,REDSAND if y<0 else SAND)
     # West kiln workshop: three uniquely sized domed kiln volumes with
     # actual open maintenance space, tapered chimneys and copper trim.
     v.box(-24,1,-10,-6,9,12,SAND)
@@ -153,8 +162,96 @@ def saffron_sandglass():
         for dx,dz in ((0,0),(-1,1),(2,-1)):
             v.set(cx+dx,1,cz+dz,CUT if dx else GARDEN)
             if dx==0:v.set(cx+dx,2,cz+dz,LEAF)
+    # West kiln wall now has a genuine vaulted covered service corridor and
+    # a low tall-open vent metalwork bay with benches and sample storage.
+    v.box(-33,-3,-6,-24,0,9,REDSAND)
+    for x in (-32,-25):
+        for z in (-5,1,8):pillar(v,x,z,1,10,COLUMN,COPPER)
+    for z in (-5,8):arch(v,-28,1,z,3,7,1,SAND,REDSAND)
+    for x in range(-33,-23):
+        y=11+round(4*(1-((x+28.5)/5)**2))
+        v.box(x,y-1,-6,x,y,9,COPPER if x%3 else REDSAND)
+    for z in (-3,1,5):
+        v.box(-31,1,z,-29,1,z+1,WOOD)
+        v.set(-30,2,z,GLASS)
+        v.box(-33,4,z-1,-32,7,z+1,REDSAND)
+        v.box(-33,5,z,-33,6,z,AMBER)
+    v.box(-28,0,3,-22,0,6,CUT);v.box(-28,1,3,-22,4,6,AIR)
+    # Different style elevated observation room in east tower: actual stair,
+    # connected landing, pierced gallery and decorated parapets.
+    v.box(17,0,9,21,0,14,CUT);v.box(17,1,10,21,4,13,AIR)
+    v.box(17,12,13,21,12,17,SAND)
+    ex,ez=supported_spiral(v,19,15,1,12,2)
+    v.box(ex,13,ez,ex,15,ez,AIR)
+    v.box(18,13,14,20,15,14,AIR)
+    v.box(14,12,12,17,12,18,CUT)
+    v.box(14,13,13,17,15,17,AIR)
+    for z in (12,18):
+        v.box(14,13,z,17,13,z,REDSAND)
+        v.column(14,z,13,18,COLUMN)
+    v.box(13,19,11,18,19,19,SAND)
+    for x in range(13,19):v.set(x,20,11,COPPER)
+    v.box(15,13,15,16,13,16,WOOD);v.set(15,14,16,LIGHT)
+    # Western tower acquires carved stepped crown and a patterned, sun-facing
+    # terrace at the top, rather than identical brick block caps.
+    cx=-20;cz=14;h=30
+    for y,r in ((31,5),(32,4),(33,4),(34,3),(35,2)):
+        v.octagon(cx,cz,y,y,r,REDSAND,max(1,r-2))
+        for dx,dz in ((r,0),(-r,0),(0,r),(0,-r)):
+            v.set(cx+dx,y,cz+dz,CUT)
+    v.column(cx,cz,30,36,COLUMN);finial(v,cx,cz,36,COPPER)
+    for x in (-24,-16):
+        for y in (8,15,22):
+            for z in (10,18):
+                v.box(x-1,y,z-1,x+1,y+1,z+1,REDSAND)
+                v.box(x-2,y+2,z-2,x+2,y+2,z+2,SAND)
+    # Deep geometric fine stone screen on the gallery's eastern wall and
+    # patterned hanging lamps, actual recessed bays and shuttered lattice.
+    for z in (-7,-1,5):
+        v.box(23,3,z-2,24,8,z+2,REDSAND)
+        for y in range(4,8):
+            for zz in range(z-1,z+2):
+                v.set(24,y,zz,AMBER if (y+zz)%2 else CUT)
+        v.box(24,2,z-3,25,2,z+3,SAND)
+        v.box(24,9,z-2,25,9,z+2,COPPER)
+        for zz in (z-3,z+3):pillar(v,25,zz,2,9,COLUMN,REDSAND)
+        v.set(25,10,z,LIGHT)
+    # Small separate merchant's sheltered weighing area integrated with
+    # local dunes and original courtyard without a broad flat yard.
+    v.box(26,-3,-6,33,0,5,REDSAND)
+    for x in (27,32):
+        for z in (-5,4):pillar(v,x,z,1,6,COLUMN,COPPER)
+    for x in range(26,34):
+        y=7+round(3*(1-((x-29.5)/4)**2))
+        v.box(x,y-1,-6,x,y,5,SAND if x%3 else COPPER)
+    v.box(29,1,-2,31,1,0,WOOD);v.set(30,2,-1,GOLD)
+    v.box(22,0,0,29,0,3,CUT);v.box(22,1,0,29,3,3,AIR)
     for label,x,y,z in [('Dune road',0,1,-21),('Glass court',0,1,-5),('West kiln hall',-12,1,8),('Sample gallery',15,2,0),('Fountain approach',0,1,2),('North windcatcher path',5,1,17),('Recipe descent',0,1,21),('Recipe vault',0,-5,10)]:
         v.goal(label,x,y,z)
+    v.box(13,12,13,14,12,17,CUT)
+    # North and south elevations of the now visible kiln block are
+    # finished with deeply layered relief and open amber light wells.
+    for cx in (-21,-15,-9):
+        for zz in (-10,12):
+            side=-1 if zz<0 else 1
+            v.box(cx-2,2,zz,cx+2,8,zz,REDSAND)
+            v.box(cx-1,4,zz+side,cx+1,7,zz+side,AMBER)
+            v.box(cx-2,3,zz,cx+2,3,zz+2*side,SAND)
+            v.box(cx-3,8,zz,cx+3,8,zz+2*side,COPPER)
+            for x in (cx-2,cx+2):pillar(v,x,zz+side,2,7,COLUMN,SAND)
+            v.box(cx-1,9,zz+side,cx+1,10,zz+side,REDSAND)
+            v.set(cx,11,zz+side,GOLD)
+    # Smaller rooftop kiln vents with bent copper chimney shoulders.
+    for x,z,h in ((-19,-5,20),(-18,3,22),(-11,6,18)):
+        for y in range(h+1,h+4):
+            v.box(x-1,y,z-1,x+1,y,z+1,COPPER)
+        v.box(x-2,h+4,z-2,x+2,h+4,z+2,SLATE)
+        v.box(x-1,h+5,z-1,x+1,h+5,z+1,COPPER)
+    v.box(-14,1,11,-10,5,14,AIR)
+    v.goal('West glass service corridor',-27,1,4)
+    v.goal('Windtower upper landing',ex,13,ez)
+    v.goal('Windtower observation gallery',15,13,14)
+    v.goal('Merchant weighing shelter',28,1,2)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
