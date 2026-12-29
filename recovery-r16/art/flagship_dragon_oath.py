@@ -42,7 +42,13 @@ def membrane(v,a,b,c,phase):
         for j in range(85-i):
             g=j/84;h=1-f-g
             x,y,z=[round(f*a[k]+g*b[k]+h*c[k]) for k in range(3)]
-            material=GARNET if ((i+j+phase)//9)%3==0 else RUBY
+            # Woven dragon-scale sail: staggered garnet/ruby plates with
+            # fine bronze diagonal seams, rather than a flat two-colour sheet.
+            material=RUBY if ((i//8+j//8+phase)%2)==0 else GARNET
+            if ((i+j+phase*3)%18 in (0,1)) or ((i-j+phase*5)%18 in (0,1)):
+                material=BRONZE
+            if i%18 in (8,9) and j%18 in (8,9):
+                material=EMBER
             if (i==0 or j==0 or i+j>=82):material=BRONZE
             v.box(x,y,z,x,y+1,z,material)
 
