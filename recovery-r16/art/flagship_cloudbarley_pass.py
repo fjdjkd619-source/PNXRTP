@@ -6,6 +6,7 @@ Unregistered original authored geometry. No animated mill claim.
 """
 from architecture import *
 from architecture_study03 import supported_stair
+from architecture_study08 import supported_spiral
 ROOT='fantasy_cloudbarley_pass'
 CHESTS={
  (-26,1,7):('Cloudbarley stable dues',[(4,'iron_ingot',4),(13,'bread',3),(22,'emerald',3)]),
@@ -239,7 +240,39 @@ def cloudbarley_pass():
     v.box(-46,0,19,-13,0,20,CUT);v.box(-46,1,19,-13,4,20,AIR)
     v.box(-29,1,16,-23,6,21,AIR)
     v.box(-30,29,-24,-27,33,-20,AIR)
+    # Accessible second mill storey instead of empty tower interior.
+    v.octagon(28,-2,25,25,8,CUT)
+    supported_spiral(v,28,-2,13,25,4)
+    cells=[(x,-4) for x in range(-4,5)]+[(4,z) for z in range(-3,5)]+[(x,4) for x in range(3,-5,-1)]+[(-4,z) for z in range(3,-4,-1)]
+    for i,y in enumerate(range(13,26)):
+        dx,dz=cells[i%len(cells)]
+        v.box(28+dx,y+1,-2+dz,28+dx,y+3,-2+dz,AIR)
+    v.box(27,25,-2,32,25,2,CUT);v.box(27,26,-2,32,28,2,AIR)
+    for x,z in ((22,-4),(34,-5),(29,4)):
+        v.box(x-1,26,z-1,x+1,26,z+1,WOOD);v.set(x,27,z,LANTERN)
+    # Thick front-facing timber balconies, distinct alpine homes and real
+    # low-tier communal terrace rather than uniformly empty stone shelves.
+    for x,z in ((-43,32),(-33,32),(-21,32)):
+        pillar(v,x,z,0,6,LOG,CUT)
+        v.box(x-2,6,z-1,x+2,6,z+1,WOOD)
+        v.set(x,7,z,LANTERN)
+    v.box(-46,-3,30,-15,0,34,STONE)
+    v.box(-46,6,30,-15,6,33,WOOD)
+    for x in range(-45,-15,5):v.box(x,7,30,x,7,33,COPPER)
+    for x in (-34,-20):
+        v.box(x-2,0,30,x+2,0,33,WOOD)
+        v.box(x-1,1,31,x+1,1,32,WOOD);v.set(x,2,31,LANTERN)
+    # Deep carved wooden eaves and side gallery supports of the inn.
+    for x in (-26,-19,-7,0):
+        v.box(x-2,40,-14,x+2,40,-7,WOOD)
+        v.box(x-1,41,-14,x+1,41,-7,TEAL)
+        pillar(v,x,-8,38,40,LOG,CUT)
+    for x,z,h in ((-51,21,5),(-47,30,4),(48,4,8),(2,-39,8)):
+        for y in range(-4,h+1):
+            v.octagon(x,z,y,y,max(2,7-max(0,y)),ANDESITE if y<h else MOSS)
+    v.box(-8,-4,-38,0,3,-30,ANDESITE)
     v.goal('pass entry',0,1,29)
+    v.goal('mill upper room',29,26,0)
     v.goal('weaver cottage',-39,1,24)
     v.goal('bakery interior',-21,1,25)
     v.goal('inn private annex',-33,29,-22)
