@@ -16,6 +16,13 @@ class Scoped(unittest.TestCase):
  def test_rotation_and_fractional_loop(self):
   p=self.check('for(num k=1.5;k>=-1.5;k=k-1){num x=round(cos(k)*5);block(x,1,k,"minecraft:stone",false);}')
   self.assertGreaterEqual(p.max_writes,4);self.assertLessEqual(p.writes.x.low,-5);self.assertGreaterEqual(p.writes.x.high,5)
+ def test_exact_rotation_predicate_is_conservative(self):
+  p=self.check('if(rotationDegrees()==0){block(-8,1,0,"minecraft:oak_log[axis=x]");}if(rotationDegrees()==90){block(7,3,2,"minecraft:oak_log[axis=z]");}')
+  self.assertEqual((p.writes.x.low,p.writes.x.high,p.writes.y.high,p.writes.z.high),(-8,7,3,2))
+  self.assertEqual(p.max_writes,2);self.assertEqual(p.max_reads,2)
+  for expr in ('rotationDegrees()==45','rotationDegrees(1)==90','rotationDegrees()==90&&getBlock(1,2,3)=="minecraft:air"','rotationDegrees()==90+1'):
+   with self.subTest(expr=expr),self.assertRaises(g.AnalysisError):self.check('if('+expr+'){block(0,0,0,"minecraft:stone");}')
+  with self.assertRaises(g.AnalysisError):self.check('block(rotationDegrees(),0,0,"minecraft:stone");')
  def test_sequential_reuse(self):
   p=self.check('for(num i=0;i<2;i=i+1){num r=2;block(r,i,0,"minecraft:stone",true);}for(num i=8;i<10;i=i+1){num r=8;block(r,i,0,"minecraft:dirt",false);}')
   self.assertEqual((p.writes.x.low,p.writes.x.high,p.writes.y.high),(2,8,10));self.assertGreaterEqual(p.max_writes,4)

@@ -1,0 +1,53 @@
+{
+  "scope": "nine explicit horizontal state orientation fixes; separate draft, no global semantics or active pack changes",
+  "base_tree_sha256": "74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8",
+  "candidate_tree_sha256": "6a9b15e002dca388baa49efa51398194cbfd999197f28078cf7eccdfbe8fece5",
+  "candidate_files": 1591,
+  "changes": {
+    "structures/fantasy/fantasy_abandoned_mine.tesf": {
+      "before": "9160efb9e8ba7796c7ba123666f053617f1ea32c1ce35d263677cefbd95a6223",
+      "after": "374131dc50ca9f37b81bd1994da220a11a08826e1021d8cf1de897fe1d38b972",
+      "source_literals": 1
+    },
+    "structures/fantasy/fantasy_beached_cutter.tesf": {
+      "before": "f4750dd1c119d2777df7486857d28545efadcdb5de4ac0fe90fca793d5543c20",
+      "after": "b0e5ace089572b8377260881e08fad7a6c714a319dbbccebf098e171915c34b1",
+      "source_literals": 3
+    },
+    "structures/fantasy/fantasy_bell_tower.tesf": {
+      "before": "ca69926f7f10720d773756daf2e42afa39dcddeadf8bd0c3c246b242c29b11ed",
+      "after": "0f18a2a219423f567b07641c81e94c68cfbaf49f5e81951944d4fdff6259018e",
+      "source_literals": 3
+    },
+    "structures/fantasy/fantasy_broken_drydock.tesf": {
+      "before": "01b99a9a2922d76d56f29fce13e90a3341eb6f29eacdf7887666c3ccc4bb9645",
+      "after": "fe62cbabfb699abb83615184e2e0b796664b16eade67aba3503972c9e16439f2",
+      "source_literals": 1
+    },
+    "structures/fantasy/fantasy_fishing_blind.tesf": {
+      "before": "dfa302d983d44b9c9ba96014f918d5d21013db045aa8b46b1429b0dd12c81258",
+      "after": "fb9308a7cce5c26c72063b0c142cb6d51c5036f880c6c2b95f2cbafb364b7cef",
+      "source_literals": 1
+    },
+    "structures/fantasy/fantasy_quarry_crane.tesf": {
+      "before": "e9b84ffceb56db7c5334b8cb8767c8fc3e1aff90eb46a7a6d35c494e679782ab",
+      "after": "3eefd2520ff94ed10bb0bbaf011d3505e348346480e86bfa1b7a80d0bf78fbac",
+      "source_literals": 1
+    },
+    "structures/fantasy/fantasy_whale_skeleton.tesf": {
+      "before": "f42c3dcbb51a4cddd9659e2cf5e7c1e82da516e670efea1c7bba2ef6a7e62168",
+      "after": "0cd96b27a02188b0cf9afad459b1a6a068e4212d77097d8312fde818778ada2a",
+      "source_literals": 32
+    },
+    "structures/fantasy/fantasy_wrecked_galley.tesf": {
+      "before": "4e6a36fc9444942ab2fb9fe64ab27cac465847e2b03df32baef17bc87741be81",
+      "after": "2f7ad090e07d37dc1346212730c75e2d9a2c72b3bbd03f2c02ac5bdce639b910",
+      "source_literals": 2
+    },
+    "structures/fantasy/fantasy_wreckers_cove.tesf": {
+      "before": "49caa1abf6cf8d68504e7f8c785b64a9be7c556e2a2dfe766a00a28a5dc56e35",
+      "after": "ce783b2456f460d0c083e8ce48e9658952d30c64df3c27c6673a0c94a2a71954",
+      "source_literals": 10
+    }
+  }
+}

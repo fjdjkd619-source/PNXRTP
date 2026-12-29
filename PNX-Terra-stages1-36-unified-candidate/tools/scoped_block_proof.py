@@ -18,6 +18,12 @@ def scoped_expression(tokens,env,g,predicate=False):
  """
  def reject(why):raise g.AnalysisError('closed scoped expression: '+why)
  if not tokens or len(tokens)>192:reject('expression quota')
+ # Pinned Terra rotationDegrees() is a read of the immutable structure
+ # orientation. Allow only an exact quarter-turn predicate, never a
+ # coordinate expression or argument. Both branches remain counted:
+ # this does not rely on mutual exclusivity to reduce the operation bound.
+ if predicate and len(tokens)==5 and tokens[:4]==['rotationDegrees','(',')','=='] and tokens[4] in ('0','90','180','270'):
+  return BOOL
  pos=0
  def peek():return tokens[pos] if pos<len(tokens) else ''
  def pop():

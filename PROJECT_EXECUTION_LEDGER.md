@@ -928,3 +928,5 @@ Stormglass trial and regional proof: finite volcanic locator sample0/0; separate
 Stage77 clean native scope: exact common PENDING/RUNNING/SETTLED group receipt and persistent hold combined in one actual physics fixture, 6 JVMs, real mid-effect crash raw baseline4, both cold held states zero public, settled atomic release exact 786432 cells/8 gravel after child137. Explicit recovery and production caller OPEN.
 
 Stage78: native PENDING cold held Level boolean false-success RED12/12; exact staged Level.class-only GREEN12/12 false (four physical/raw held intact), released cold12/12 true plus four native gold markers. Five actual JVMs (two controlled SIGKILL), original source hash invariant. Boolean cache fix only; no production recovery.
+
+Nine inspected fantasy scripts native red874/1664 directional states, green0/1664 in separate candidate6a9b15e0…; 72/72 actual regenerated guards, all baseline full-state/read/write counts and material-coordinate geometry conserved. Exact optional quarter-turn predicate proof fixes static refusal2 without widening or suppressing validation. Active pack and final art accepted counters unchanged.
