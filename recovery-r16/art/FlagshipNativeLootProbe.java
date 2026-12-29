@@ -51,10 +51,13 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                 List<PlacementRecord> records=readActorFixture();
                 int expectedSpawners=Integer.getInteger("rift.loot.spawners",2);
                 boolean boreal=Boolean.getBoolean("rift.loot.boreal");
-                if(boreal)require(Files.readString(Path.of(".pnxterra-boreal-fixture")).equals("boreal-actor-fixture-v1\n"+Path.of("").toRealPath()+"\n")
+                boolean dragon=Boolean.getBoolean("rift.loot.dragon");
+                boolean typedTrial=boreal||dragon;
+                require(!(boreal&&dragon),"exclusive typed fixture");
+                if(typedTrial)require(Files.readString(Path.of(".pnxterra-boreal-fixture")).equals("boreal-actor-fixture-v1\n"+Path.of("").toRealPath()+"\n")
                     &&getServer().getOnlinePlayers().isEmpty(),"marked actor-only private fixture");
                 require(records.size()==1 && (boreal?expectedSpawners==1&&records.getFirst().blockEntities().size()==9
-                    &&records.getFirst().key().structureId().equals("fantasy_snow_labyrinth"):(expectedSpawners==2||expectedSpawners==4)&&records.getFirst().blockEntities().size()==6+expectedSpawners),"wrong fixture data");
+                    &&records.getFirst().key().structureId().equals("fantasy_snow_labyrinth"):dragon?expectedSpawners==2&&records.getFirst().blockEntities().size()==11&&records.getFirst().key().structureId().equals("fantasy_dragon_roost"):(expectedSpawners==2||expectedSpawners==4)&&records.getFirst().blockEntities().size()==6+expectedSpawners),"wrong fixture data");
                 var record=records.getFirst();
                 Map<ChunkPos,CompletableFuture<IChunk>> pending=new TreeMap<>();
                 for(var target:record.targetChunks()) pending.put(target,level.requestChunkGenerationToState(target.x(),target.z(),ChunkGenerationState.COMPLETE));
@@ -78,7 +81,7 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                                     var holder=chunk.getTile(intent.x()&15,intent.y(),intent.z()&15);
                                     require(holder!=null,"missing native actor "+intent.x()+","+intent.y()+","+intent.z());
                                     holder.saveNBT();
-                                    if(boreal){
+                                    if(typedTrial){
                                         var bw=record.writes().stream().filter(b->b.x()==intent.x()&&b.y()==intent.y()&&b.z()==intent.z()).findFirst().orElseThrow();
                                         require(chunk.getBlockState(intent.x()&15,intent.y(),intent.z()&15,bw.layer()).equals(PnxBlockStateCodec.decode(bw.canonicalState())),"native full block property mismatch");
                                     }
@@ -102,13 +105,13 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                                             stacks++;
                                         }
                                         chests++;
-                                    }else if(boreal&&holder instanceof BlockEntityTrialSpawner trial){
-                                        require(trial.getSpawnEntityType().equals("minecraft:stray")&&org.powernukkitx.registry.Registries.ENTITY.getEntityNetworkId(trial.getSpawnEntityType())>0,"Boreal native trial mob");
+                                    }else if(typedTrial&&holder instanceof BlockEntityTrialSpawner trial){
+                                        require(trial.getSpawnEntityType().equals(dragon?"minecraft:breeze":"minecraft:stray")&&org.powernukkitx.registry.Registries.ENTITY.getEntityNetworkId(trial.getSpawnEntityType())>0,"Boreal native trial mob");
                                         var n=trial.getNbt();var cfg=n.getCompound("normal_config");
                                         require(n.getInt("required_player_range")==10&&cfg.getInt("spawn_range")==4&&cfg.getInt("ticks_between_spawn")==60
                                             &&cfg.getFloat("total_mobs")==6f&&cfg.getFloat("simultaneous_mobs")==2f&&n.getInt("total_mobs_spawned")==0,"Boreal trial native config");
                                         trials++;
-                                    }else if(boreal&&holder instanceof BlockEntityVault vault){
+                                    }else if(typedTrial&&holder instanceof BlockEntityVault vault){
                                         require(vault.getLootTable().equals("loot_tables/chests/trial_chambers/reward.json")
                                             &&vault.matchesKey(Item.get("minecraft:trial_key"),false)&&!vault.matchesKey(Item.get("minecraft:diamond"),false)
                                             &&vault.getRewardedPlayers().isEmpty(),"Boreal real vault key/loot config");
@@ -123,9 +126,9 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                                         spawners++;
                                     }
                                 }
-                                if(write){if(boreal)((LevelDBProvider)level.getProvider()).getStorage().writeChunkDurable(chunk);else level.getProvider().saveChunk(target.x(),target.z(),chunk);}
+                                if(write){if(typedTrial)((LevelDBProvider)level.getProvider()).getStorage().writeChunkDurable(chunk);else level.getProvider().saveChunk(target.x(),target.z(),chunk);}
                             }
-                            require(chests==6&&stacks==18&&spawners==expectedSpawners&&trials==(boreal?1:0)&&vaults==(boreal?1:0),"actor totals");
+                            require(chests==(dragon?7:6)&&stacks==(dragon?21:18)&&spawners==expectedSpawners&&trials==(typedTrial?1:0)&&vaults==(typedTrial?1:0),"actor totals");
                             getLogger().info("RIFT_NATIVE_LOOT_"+(write?"WRITE":"RESTART")+"_PASS chests="+chests+" stacks="+stacks+" spawners="+spawners+" namedRelics="+named+" enchantedRelics="+enchanted+" trials="+trials+" vaults="+vaults);
                         }catch(Throwable problem){getLogger().error("RIFT_LOOT_FAILURE",problem);}
                     });

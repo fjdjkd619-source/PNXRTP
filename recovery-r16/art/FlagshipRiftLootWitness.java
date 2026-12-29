@@ -49,7 +49,9 @@ public final class FlagshipRiftLootWitness {
         String root=args.length>=3?args[2]:"fantasy_astral_gate";
         int expectedActors=args.length==4?Integer.parseInt(args[3]):8;
         boolean boreal=root.equals("fantasy_snow_labyrinth")&&expectedActors==9;
-        require((args.length>=2&&args.length<=4)&&(expectedActors==8||expectedActors==10||boreal),"explicit scoped actor count");
+        boolean dragon=root.equals("fantasy_dragon_roost")&&expectedActors==11;
+        boolean typedTrial=boreal||dragon;
+        require((args.length>=2&&args.length<=4)&&(expectedActors==8||expectedActors==10||typedTrial),"explicit scoped actor count");
         require(root.matches("fantasy_[a-z0-9_]+"),"invalid draft root");
         var expected=new HashMap<ExactGeometryProbe.Pos,Actor>();
         for(String l:Files.readAllLines(proof.resolve("actors.tsv"))){
@@ -95,9 +97,9 @@ public final class FlagshipRiftLootWitness {
                 var block=(BlockEntityHolder<?>)raw.toBlock();
                 // Native holder types differ in case across API versions, never accept a wrong actor family.
                 require(block.getBlockEntityType().equalsIgnoreCase(definition.type), "holder type "+block.getBlockEntityType()+" expected "+definition.type);
-                if(boreal&&(definition.type.equals("Chest")||definition.type.equals("Vault"))){
+                if(typedTrial&&(definition.type.equals("Chest")||definition.type.equals("Vault"))){
                     String face=switch(rotation){case NONE->"north";case CW_90->"west";case CW_180->"south";case CCW_90->"east";};
-                    require(face.equalsIgnoreCase(raw.getPropertyValue(org.powernukkitx.block.property.CommonBlockProperties.MINECRAFT_CARDINAL_DIRECTION).toString()),"Boreal rotated front");
+                    require(face.equalsIgnoreCase(raw.getPropertyValue(org.powernukkitx.block.property.CommonBlockProperties.MINECRAFT_CARDINAL_DIRECTION).toString()),"Flagship rotated front");
                 }
                 var tag=SpongeSnbtParser.parseCompound(state.snbt());
                 var intent=PnxBlockEntityNbtCodec.toIntent(p.x(),p.y(),p.z(),block.getBlockEntityType(),tag);
@@ -119,21 +121,21 @@ public final class FlagshipRiftLootWitness {
                         }
                     }
                     require(actual.equals(definition.items),"native loot mismatch "+actual+" vs "+definition.items);stacks+=actual.size();
-                }else if(boreal&&definition.type.equals("TrialSpawner")){
+                }else if(typedTrial&&definition.type.equals("TrialSpawner")){
                     require(checked.getCompound("spawn_data").getString("TypeId").equals(definition.name)
                         &&checked.getInt("required_player_range")==10
                         &&checked.getCompound("normal_config").getInt("spawn_range")==4
                         &&checked.getCompound("normal_config").getFloat("total_mobs")==6f
-                        &&checked.getCompound("normal_config").getFloat("simultaneous_mobs")==2f,"Boreal trial payload");
-                }else if(boreal&&definition.type.equals("Vault")){
+                        &&checked.getCompound("normal_config").getFloat("simultaneous_mobs")==2f,"Flagship trial payload");
+                }else if(typedTrial&&definition.type.equals("Vault")){
                     var cfg=checked.getCompound("config");
                     require(cfg.getString("loot_table").equals("loot_tables/chests/trial_chambers/reward.json")
                         &&cfg.getCompound("key_item").getString("Name").equals(definition.name)
-                        &&cfg.getFloat("activation_range")==4f,"Boreal vault payload");
+                        &&cfg.getFloat("activation_range")==4f,"Flagship vault payload");
                 }else {
                     require(checked.getString("EntityIdentifier").equals(definition.name)&&checked.getShort("SpawnCount")==1
                             && checked.getShort("MinSpawnDelay")==300&&checked.getShort("MaxNearbyEntities")==3,"spawner payload");
-                    if(boreal || expectedActors==10 || root.equals("fantasy_canopy_walk") || root.equals("fantasy_ashen_sky_observatory")){
+                    if(typedTrial || expectedActors==10 || root.equals("fantasy_canopy_walk") || root.equals("fantasy_ashen_sky_observatory")){
                         require(darkMaterialEnvelope(rec.writes,p,h.air()),"native light material obstruction failed "+p);
                         var neighbor=new ExactGeometryProbe.Pos(p.x()+1,p.y(),p.z());var negative=new AbstractMap<ExactGeometryProbe.Pos,com.dfsek.terra.api.block.state.BlockState>(){
                             @Override public Set<Entry<ExactGeometryProbe.Pos,com.dfsek.terra.api.block.state.BlockState>> entrySet(){throw new UnsupportedOperationException();}

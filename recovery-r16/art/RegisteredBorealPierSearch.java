@@ -41,21 +41,28 @@ public final class RegisteredBorealPierSearch {
     record Pad(int x,int y,int z,int width,int distance){}
     static final Set<String> LOOSE=Set.of("minecraft:air","minecraft:gravel","minecraft:sand","minecraft:red_sand");
     static Map<Integer,List<Pad>> pads(Path proof,Map<Point,Integer> bottoms,Shape shape)throws Exception{
+        return pads(proof,bottoms,shape,11423,258,false);
+    }
+    static Map<Integer,List<Pad>> pads(Path proof,Map<Point,Integer> bottoms,Shape shape,int expectedCells,int expectedGroups,boolean allowSingleLayer)throws Exception{
         var groups=new TreeMap<Integer,List<Pad>>();
-        Map<Integer,Set<Pos>> cells=new TreeMap<>();Set<Pos> seen=new HashSet<>();
+        Map<Integer,Set<Pos>> cells=new TreeMap<>();Set<Pos> seen=new HashSet<>(),doubleLayer=new HashSet<>();
         for(String line:Files.readAllLines(proof.resolve("slab_cells.tsv"))){
             var t=line.split("\t");int i=Integer.parseInt(t[0]);Pos p=new Pos(Integer.parseInt(t[1]),Integer.parseInt(t[2]),Integer.parseInt(t[3]));
             must(Objects.equals(bottoms.get(new Point(p.x(),p.z())),p.y())&&seen.add(p),"not an exact unique bottom");
-            must(solid(shape.cells().get(p))&&solid(shape.cells().get(new Pos(p.x(),p.y()+1,p.z()))),"two solid slab layers");
+            must(solid(shape.cells().get(p)),"solid slab");
+            var next=shape.cells().get(new Pos(p.x(),p.y()+1,p.z()));if(next!=null&&solid(next))doubleLayer.add(p);
+            else must(allowSingleLayer,"two solid slab layers");
             cells.computeIfAbsent(i,k->new HashSet<>()).add(p);
         }
-        must(seen.size()==11423,"all slab cells represented");
+        must(seen.size()==expectedCells,"all slab cells represented");
         Map<Pos,Integer> reserved=new HashMap<>();
         for(String line:Files.readAllLines(proof.resolve("piers.tsv"))){
             var t=Arrays.stream(line.split("\t")).mapToInt(Integer::parseInt).toArray();
             int i=t[0],y=t[1],j=t[2],x=t[3],z=t[4],w=t[5],d=t[6];
             var list=groups.computeIfAbsent(i,k->new ArrayList<>());must(j==list.size()&&(w==1||w==2)&&d<=12,"bounded pad options");
             Pad pad=new Pad(x,y,z,w,d);list.add(pad);
+            if(allowSingleLayer&&cells.get(i).stream().anyMatch(p->!doubleLayer.contains(p)))
+                must(cells.get(i).size()==1&&w==1&&d==0&&j==0,"single layer requires exact individual bearing");
             var q=new ArrayDeque<Pos>();var distance=new HashMap<Pos,Integer>();
             for(int dx=0;dx<w;dx++)for(int dz=0;dz<w;dz++){
                 Pos p=new Pos(x+dx,y,z+dz);
@@ -66,12 +73,12 @@ public final class RegisteredBorealPierSearch {
             while(!q.isEmpty()){
                 Pos p=q.remove();int n=distance.get(p);if(n==12)continue;
                 for(Pos next:List.of(new Pos(p.x()+1,y,p.z()),new Pos(p.x()-1,y,p.z()),new Pos(p.x(),y,p.z()+1),new Pos(p.x(),y,p.z()-1)))
-                    if(seen.contains(next)&&distance.putIfAbsent(next,n+1)==null)q.add(next);
+                    if(doubleLayer.contains(next)&&distance.putIfAbsent(next,n+1)==null)q.add(next);
             }
             int measured=cells.get(i).stream().mapToInt(p->distance.getOrDefault(p,999)).max().orElseThrow();
             must(measured==d&&measured<=12,"invalid connected slab distance "+i+" "+measured+" "+d);
         }
-        must(groups.keySet().equals(cells.keySet())&&groups.size()==258,"all exact groups covered");
+        must(groups.keySet().equals(cells.keySet())&&groups.size()==expectedGroups,"all exact groups covered");
         return groups;
     }
     static int expectedSupport(Map<Integer,List<Pad>> groups,java.util.function.Function<Pos,BlockState> base,Map<Pos,BlockState> expected,BlockState masonry){
@@ -99,24 +106,28 @@ public final class RegisteredBorealPierSearch {
     }
     record ApproachResult(int end,int footing,int added){}
     static final int[] ENDS={0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6,7,-7,8,-8};
-    static int floorAt(int end,int z){return (int)Math.round(end*(z-69)/11.0);}
+    static int floorAt(int end,int z,int entry){return (int)Math.round(end*(z-entry)/11.0);}
     static boolean dry(BlockState b){return stableBearing(b)||LOOSE.contains(b.getAsString(false));}
     static boolean air(BlockState b){return b.getAsString(false).equals("minecraft:air");}
     static ApproachResult expectedApproach(java.util.function.Function<Pos,BlockState> base,Map<Pos,BlockState> expected,PNXPlatform platform){
+        return expectedApproach(base,expected,platform,69);
+    }
+    static ApproachResult expectedApproach(java.util.function.Function<Pos,BlockState> base,Map<Pos,BlockState> expected,PNXPlatform platform,int entry){
+        final int exit=entry+12;
         var handle=platform.getWorldHandle();var masonry=handle.createBlockState("minecraft:polished_deepslate");var quartz=handle.createBlockState("minecraft:smooth_quartz");var lantern=handle.createBlockState("minecraft:sea_lantern");var clear=handle.air();
         for(int end:ENDS){
             boolean viable=true;var supports=new ArrayList<Pos>();
             for(int x=-1;x<=1;x++){
                 boolean lane=false;
                 for(int feet:new int[]{end+1,end+2,end}){
-                    if(stableBearing(base.apply(new Pos(x,feet-1,81)))&&air(base.apply(new Pos(x,feet,81)))&&air(base.apply(new Pos(x,feet+1,81)))
-                            &&(feet!=end||air(base.apply(new Pos(x,feet+2,81)))))lane=true;
+                    if(stableBearing(base.apply(new Pos(x,feet-1,exit)))&&air(base.apply(new Pos(x,feet,exit)))&&air(base.apply(new Pos(x,feet+1,exit)))
+                            &&(feet!=end||air(base.apply(new Pos(x,feet+2,exit)))))lane=true;
                 }
                 if(!lane)viable=false;
             }
-            for(int x=-2;x<=2;x++)for(int y=1;y<=3;y++)if(!dry(base.apply(new Pos(x,y,69))))viable=false;
-            for(int z=70;z<=80;z++){
-                int y=floorAt(end,z);
+            for(int x=-2;x<=2;x++)for(int y=1;y<=3;y++)if(!dry(base.apply(new Pos(x,y,entry))))viable=false;
+            for(int z=entry+1;z<exit;z++){
+                int y=floorAt(end,z,entry);
                 for(int x=-2;x<=2;x++){
                     for(int dy=0;dy<=3;dy++)if(!dry(base.apply(new Pos(x,y+dy,z))))viable=false;
                     boolean stable=false;
@@ -131,13 +142,13 @@ public final class RegisteredBorealPierSearch {
             }
             if(!viable)continue;
             for(Pos p:supports)must(expected.put(p,masonry)==null,"approach support overlaps authored cells");
-            for(int x=-2;x<=2;x++)for(int y=1;y<=3;y++)must(expected.put(new Pos(x,y,69),clear)==null,"forecourt headroom overlaps");
-            for(int z=70;z<=80;z++){
-                int y=floorAt(end,z);
+            for(int x=-2;x<=2;x++)for(int y=1;y<=3;y++)must(expected.put(new Pos(x,y,entry),clear)==null,"forecourt headroom overlaps");
+            for(int z=entry+1;z<exit;z++){
+                int y=floorAt(end,z,entry);
                 for(int x=-2;x<=2;x++){
                     must(expected.put(new Pos(x,y,z),Math.abs(x)==2?masonry:quartz)==null,"approach floor overlap");
                     for(int dy=1;dy<=3;dy++){
-                        BlockState b=Math.abs(x)==2&&dy==1&&z<80?(z==72||z==76?lantern:masonry):clear;
+                        BlockState b=Math.abs(x)==2&&dy==1&&z<exit-1?(z==entry+3||z==entry+7?lantern:masonry):clear;
                         must(expected.put(new Pos(x,y+dy,z),b)==null,"approach clearance overlap");
                     }
                 }
@@ -152,7 +163,9 @@ public final class RegisteredBorealPierSearch {
 
     @SuppressWarnings({"rawtypes","unchecked"})
     public static void main(String[] args)throws Exception{
-        boolean engineered=args.length>=5&&args[4].equals("--deluxe-northern-engineered");
+        boolean dragon=args.length>=5&&Set.of("--dragon","--dragon-exact").contains(args[4]);
+        boolean dragonExact=dragon&&!args[4].equals("--dragon");
+        boolean engineered=dragon||args.length>=5&&args[4].equals("--deluxe-northern-engineered");
         boolean northern=engineered||args.length>=5&&args[4].equals("--deluxe-northern");
         must(northern,"private deluxe northern pier diagnostic only");
         if(args.length!=5&&args.length!=9)throw new IllegalArgumentException("Boreal proof, pier proof, new TSV, sites-per-seed (1..48), --deluxe-northern [seed x z quarter]");
@@ -163,8 +176,10 @@ public final class RegisteredBorealPierSearch {
         Rotation rotation=switch(quarter){case 0->Rotation.NONE;case 1->Rotation.CCW_90;case 2->Rotation.CW_180;case 3->Rotation.CW_90;default->throw new AssertionError();};
         Bounds3i.QuarterTurn turn=Bounds3i.QuarterTurn.values()[quarter];
         Path proof=Path.of(args[0]),guardProof=Path.of(args[1]),out=Path.of(args[2]);
-        String featureId=northern?"FANTASY_BOREAL_CROWN_STEPPE":FEATURE;
-        int width=northern?2176:WIDTH,padding=northern?256:PADDING,salt=northern?56891:SALT;
+        String rootId=dragon?"fantasy_dragon_roost":ROOT;
+        String featureId=dragon?"FANTASY_DRAGON_ROOSTS":northern?"FANTASY_BOREAL_CROWN_STEPPE":FEATURE;
+        int width=dragon?2048:northern?2176:WIDTH,padding=dragon?160:northern?256:PADDING,salt=dragon?51041:northern?56891:SALT;
+        int entry=dragon?78:69;
         int cap=Integer.parseInt(args[3]);must(cap>=1&&cap<=48,"bounded search");
         Registries.BLOCK.init();Registries.BIOME.init();
         var platform=PNXPlatform.getInstance();var loaded=platform.getConfigRegistry().entries();must(loaded.size()==1,"pack count");
@@ -184,20 +199,26 @@ public final class RegisteredBorealPierSearch {
         final Feature target=registered;
         List<Goal> goals=new ArrayList<>();
         for(String l:Files.readAllLines(proof.resolve("goals.tsv"))){
-            var t=l.split("\t");must(t[0].equals(ROOT),"wrong goal root");
+            var t=l.split("\t");must(t[0].equals(rootId),"wrong goal root");
             goals.add(new Goal(t[1],new Pos(Integer.parseInt(t[2]),Integer.parseInt(t[3]),Integer.parseInt(t[4]))));
         }
-        Shape original=shape(proof,ROOT,0,platform,goals);Shape shape=quarter==0?original:shape(proof,ROOT,quarter,platform,goals);must(shape.cells().size()==(northern?296000:241722)&&goals.size()==(northern?26:21),"exact authored geometry");
+        Shape original=shape(proof,rootId,0,platform,goals);Shape shape=quarter==0?original:shape(proof,rootId,quarter,platform,goals);must(shape.cells().size()==(dragon?404276:northern?296000:241722)&&goals.size()==(dragon?22:northern?26:21),"exact authored geometry");
         Map<Point,Integer> bottoms=new TreeMap<>(Comparator.comparingInt(Point::x).thenComparingInt(Point::z));
         for(String l:Files.readAllLines(guardProof.resolve("bottoms.tsv"))){var t=l.split("\t");must(bottoms.put(new Point(Integer.parseInt(t[0]),Integer.parseInt(t[2])),Integer.parseInt(t[1]))==null,"duplicate footprint");}
-        must(bottoms.size()==11423,"exact footprint");
-        var pads=pads(guardProof,bottoms,original);
-        var profile=engineered?OrigenBoundsCatalog.requireProfile(ROOT):new ScriptBoundsProfile("overworld",ROOT,
+        must(bottoms.size()==(dragon?10622:11423),"exact footprint");
+        var pads=dragon?pads(guardProof,bottoms,original,10622,786,true):pads(guardProof,bottoms,original);
+        var profile=dragonExact?OrigenBoundsCatalog.requireProfile(rootId):dragon?new ScriptBoundsProfile("overworld",rootId,
+                new Bounds3i(original.minX(),original.minY()-12,original.minZ(),original.maxX(),original.maxY(),entry+11),
+                new Bounds3i(original.minX(),original.minY()-13,original.minZ(),original.maxX(),original.maxY(),entry+12),
+                421983,930030,0,List.of(rootId),"finite dragon guard witness only; not production catalog"):
+                engineered?OrigenBoundsCatalog.requireProfile(ROOT):new ScriptBoundsProfile("overworld",ROOT,
                 new Bounds3i(original.minX(),original.minY()-12,original.minZ(),original.maxX(),original.maxY(),engineered?80:original.maxZ()),
                 new Bounds3i(original.minX(),original.minY()-13,original.minZ(),original.maxX(),original.maxY(),engineered?81:original.maxZ()+3),
                 shape.cells().size()+bottoms.size()*12+(engineered?1000:0),1000000,0,List.of(ROOT),"finite registered locator witness only");
 
-        if(engineered)must(OrigenBoundsCatalog.PACK_SOURCE.equals("archive-sha256:1002554018ac8af0df48d8f58eeb7304a068cef5afb020a32f12e7321e41ba42")&&profile.maxBlockWrites()==375199&&profile.maxBlockReads()==832481,"exact generated engineered profile required");
+        if(dragonExact)must(OrigenBoundsCatalog.PACK_SOURCE.equals("archive-sha256:711c25fe355880dfbda347c285dc0751b8a0ae5f6078c55c99b9a8b4008cafa9")&&profile.maxBlockWrites()==504595&&profile.maxBlockReads()==1114153,
+                "exact generated Dragon Oath profile required");
+        if(engineered&&!dragon)must(OrigenBoundsCatalog.PACK_SOURCE.equals("archive-sha256:1002554018ac8af0df48d8f58eeb7304a068cef5afb020a32f12e7321e41ba42")&&profile.maxBlockWrites()==375199&&profile.maxBlockReads()==832481,"exact generated engineered profile required");
         try(var writer=Files.newBufferedWriter(out,StandardOpenOption.CREATE_NEW)){
             writer.write("seed\tx\ty\tz\tbiome\tverdict\tunstable_or_unsupported_below_final_foot\tgoals\treads\twrites\tsupport\tbase_chunks\tlast_guard_read\touter_approach_lanes\tengineered_end\tengineered_architecture_cells\n");
             for(long seed:new long[]{20261227,20261228}){
@@ -238,7 +259,7 @@ public final class RegisteredBorealPierSearch {
                         for(int y:ys){
                             var script=range.feature().getStructure(locatorWorld,x,y,z);
                             String root=script instanceof IdentifiedStructure id?id.getID():script instanceof StringIdentifiable id?id.getID():script.getClass().getName();
-                            must(root.equals(ROOT),"wrong native selected root "+root);sites++;
+                            must(root.equals(rootId),"wrong native selected root "+root);sites++;
                             var guard=new PlacementRuntimeGuard(profile,x,y,z,turn);
                             Map<Pos,BlockState> writes=new HashMap<>();long[] reads={0};String[] last={"-"};
                             var world=(WritableWorld)Proxy.newProxyInstance(RegisteredBorealPierSearch.class.getClassLoader(),new Class<?>[]{WritableWorld.class},(p,m,a)->{
@@ -263,7 +284,7 @@ public final class RegisteredBorealPierSearch {
                                 support=expectedSupport(pads,p->{Pos r=rotated(p,quarter);return base.apply(new Pos(x+r.x(),y+r.y(),z+r.z()));},localSupport,masonry);
                                 must(support>=0,"native success without independently selected stable pad");
                                 if(engineered){
-                                    var path=expectedApproach(p->{Pos r=rotated(p,quarter);return base.apply(new Pos(x+r.x(),y+r.y(),z+r.z()));},localSupport,platform);
+                                    var path=expectedApproach(p->{Pos r=rotated(p,quarter);return base.apply(new Pos(x+r.x(),y+r.y(),z+r.z()));},localSupport,platform,entry);
                                     must(path!=null,"native success without independently selected approach");
                                     support+=path.footing();added=path.added();endHeight=""+path.end();
                                 }
@@ -274,7 +295,7 @@ public final class RegisteredBorealPierSearch {
                                     var want=expected.get(e.getKey());must(want!=null&&NativeTidalTerrain.id(want).equals(NativeTidalTerrain.id(e.getValue())),"actual guarded cell mismatch "+e.getKey());
                                     if(e.getValue() instanceof PNXBlockEntityState)actors++;
                                 }
-                                must(actors==9,"native actor count");
+                                must(actors==(dragon?11:9),"native actor count");
                                 int minX=shape.minX(),maxX=shape.maxX(),minZ=shape.minZ(),maxZ=shape.maxZ();
                                 if(engineered){for(Pos p:writes.keySet()){minX=Math.min(minX,p.x());maxX=Math.max(maxX,p.x());minZ=Math.min(minZ,p.z());maxZ=Math.max(maxZ,p.z());}}
                                 var placed=new Shape(writes,shape.goals(),minX,maxX,shape.minY()-12,shape.maxY(),minZ,maxZ);
@@ -285,10 +306,10 @@ public final class RegisteredBorealPierSearch {
                                 var approachVisited=route(approachShape,locatorWorld,x,y,z);
                                 for(int lane=-1;lane<=1;lane++){
                                     boolean accessible=false;
-                                    for(int fy=engineered?-9:-3;fy<=(engineered?10:5);fy++)if(approachVisited.contains(rotated(new Pos(lane,fy,engineered?81:72),quarter)))accessible=true;
+                                    for(int fy=engineered?-9:-3;fy<=(engineered?10:5);fy++)if(approachVisited.contains(rotated(new Pos(lane,fy,engineered?entry+12:72),quarter)))accessible=true;
                                     if(accessible)approach++;
                                 }
-                                System.out.printf("BOREAL_OUTER_APPROACH seed=%d x=%d z=%d q=%d lanes=%d/3%n",seed,x,z,quarter,approach);
+                                System.out.printf("%s_OUTER_APPROACH seed=%d x=%d z=%d q=%d lanes=%d/3%n",dragon?"DRAGON":"BOREAL",seed,x,z,quarter,approach);
 
                             }
                             String verdict=!ok?"REFUSED":unsupported==0&&reachable==goals.size()&&approach==3?"GUARD_AND_ROUTE_PASS":unsupported==0&&reachable==goals.size()?"INTERNAL_ROUTE_PASS_OUTER_OPEN":"GUARD_PASS_BEARING_OR_ROUTE_OPEN";
@@ -298,7 +319,7 @@ public final class RegisteredBorealPierSearch {
                         }
                     }
                 }
-                System.out.printf("REGISTERED_BOREAL_SEARCH seed=%d grid=%d exactLocatorSites=%d accepted=%d%n",seed,grid,sites,accepted);
+                System.out.printf("REGISTERED_%s_SEARCH seed=%d grid=%d exactLocatorSites=%d accepted=%d%n",dragon?"DRAGON":"BOREAL",seed,grid,sites,accepted);
             }
         }
     }

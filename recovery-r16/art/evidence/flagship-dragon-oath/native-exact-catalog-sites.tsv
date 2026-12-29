@@ -1,0 +1,8 @@
+seed	x	y	z	biome	verdict	unstable_or_unsupported_below_final_foot	goals	reads	writes	support	base_chunks	last_guard_read	outer_approach_lanes	engineered_end	engineered_architecture_cells
+20261227	-55591	65	21051	FIRMIHIN_FOREST	GUARD_AND_ROUTE_PASS	0	22	818572	406610	2099	156	-	3	0	235
+20261227	-55591	65	21051	FIRMIHIN_FOREST	REFUSED	0	0	186	0	0	2	Pos[x=-90, y=-8, z=1]:minecraft:stone	0	-	0
+20261227	-55591	65	21051	FIRMIHIN_FOREST	REFUSED	0	0	405563	0	0	90	Pos[x=-10, y=-39, z=-41]:minecraft:air	0	-	0
+20261227	-55591	65	21051	FIRMIHIN_FOREST	REFUSED	0	0	180	0	0	2	Pos[x=90, y=-8, z=-1]:minecraft:stone	0	-	0
+20261228	63553	66	-63709	FIRMIHIN_FOREST	REFUSED	0	0	198	0	0	2	Pos[x=-90, y=-8, z=1]:minecraft:stone	0	-	0
+20261228	63553	66	-63709	FIRMIHIN_FOREST	REFUSED	0	0	186	0	0	2	Pos[x=-1, y=-8, z=-90]:minecraft:stone	0	-	0
+20261228	63553	66	-63709	FIRMIHIN_FOREST	REFUSED	0	0	153	0	0	2	Pos[x=90, y=-9, z=-1]:minecraft:sand	0	-	0

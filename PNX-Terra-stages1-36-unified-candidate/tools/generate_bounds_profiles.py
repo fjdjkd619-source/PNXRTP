@@ -1173,9 +1173,12 @@ def main():
                         from r16_bench_natural_profiles import profile as bench_natural
                         from r16_art_literal_profile import profile as art_literal
                         from r16_boreal_pier_profile import profile as boreal_pier
+                        from r16_dragon_pier_profile import profile as dragon_pier
                         data = script_files[sid.casefold()].read_bytes()
                         text = data.decode("utf-8")
-                        p = boreal_pier(data, sid, sys.modules[__name__])
+                        p = dragon_pier(data, sid, sys.modules[__name__])
+                        if p is None:
+                            p = boreal_pier(data, sid, sys.modules[__name__])
                         if p is None:
                             p = art_literal(data, sid, sys.modules[__name__])
                         if p is None:
