@@ -118,6 +118,22 @@ def eclipse_necropolis():
             v.box(bx-1,37,bz-1,bx+1,41,bz+1,BOOK)
     ring_roof(v,53,0,52,18,TEAL,IVORY)
     mosaic(v,53,0,36,9,IVORY,PURPLE)
+    # Four reading desks face the archive's azimuthal windows. Each is
+    # low enough to preserve a two-wide circuit around the central atlas.
+    for k in range(4):
+        a=k*math.pi/2
+        cx,cz=53+round(10*math.cos(a)),round(10*math.sin(a))
+        v.box(cx-2,36,cz-1,cx+2,36,cz+1,TEAL)
+        v.box(cx-1,37,cz-1,cx+1,37,cz+1,WOOD)
+        v.set(cx,38,cz,CUT)
+        bx,bz=53+round(14*math.cos(a)),round(14*math.sin(a))
+        v.set(bx,37,bz,BOOK);v.set(bx,38,bz,AMETHYST)
+        for side in (-1,1):
+            tx,tz=round(-math.sin(a)),round(math.cos(a))
+            sx,sz=cx+side*tx*2,cz+side*tz*2
+            v.box(sx,36,sz,sx,37,sz,IVORY)
+            v.set(sx,38,sz,PURPLE)
+    v.set(53,37,0,GOLD)
     v.disk(53,0,37,37,3,CUT,2)
     # West wing: hanging memorial garden, stepped terraces and rootlike ribs.
     for y,r in ((28,8),(29,10),(30,12),(31,14),(32,16),(33,18),(34,21),(35,22),(36,22)):
@@ -136,6 +152,22 @@ def eclipse_necropolis():
         # Delicate suspended stone garlands around the terrace's underside.
         mid=(-53+round(15*math.cos(a)),18,round(15*math.sin(a)))
         v.line((x,33,z),mid,IVORY,1);v.line(mid,(-53,28,0),TEAL,1)
+    # Four memorial alcoves interrupt the garden's stone circuit. Their
+    # low carved benches and individual sapling plinths frame the existing
+    # living canopy instead of filling the terrace with repeated towers.
+    for k in range(4):
+        a=math.pi/4+k*math.pi/2
+        cx,cz=-53+round(12*math.cos(a)),round(12*math.sin(a))
+        mosaic(v,cx,cz,36,3,SLATE,TEAL if k%2 else PURPLE)
+        for side in (-1,1):
+            tx,tz=round(-math.sin(a)),round(math.cos(a))
+            x,z=cx+side*tx*3,cz+side*tz*3
+            v.box(x-1,37,z-1,x+1,38,z+1,WOOD if k%2 else CUT)
+            v.set(x,39,z,LIGHT if k%2 else AMETHYST)
+        x,z=cx+round(2*math.cos(a)),cz+round(2*math.sin(a))
+        v.box(x-1,37,z-1,x+1,39,z+1,IVORY)
+        v.set(x,40,z,TEAL);v.set(x,41,z,PURPLE)
+        v.set(x,42,z,LIGHT)
     # South wing: open octagonal amphitheatre and shadow choir.
     v.octagon(0,54,34,36,21,DARK)
     v.octagon(0,54,36,36,19,CUT)
