@@ -1,0 +1,15 @@
+{
+  "scope": "separate Obsidian Crown fortress strict below-foot dry foundation/overlap guard, no production activation",
+  "base": "d41e72f083eab8a236b540f265a21640abd21fc3faad50b083d8973686df32b7",
+  "candidate": "068f91e09facd7cb38544a1d13baf364b02fad2388e3b8e0bee48fdaba5cb024",
+  "files": 1591,
+  "authored_cells": 457470,
+  "base_columns": 5032,
+  "foot_rectangles": 581,
+  "upper_read_cells": 388942,
+  "lower_read_cells": 68528,
+  "upper_cuboids": 5945,
+  "lower_cuboids": 536,
+  "max_added_support": 40256,
+  "script_sha256": "b4dd39fbefeaa4323eef9a854a92048d202dadfb02383e9f0c0e161ed5e91c1a"
+}

@@ -45,7 +45,8 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                 // detached witness. Read its exact CRC-checked three frames here
                 // without opening another journal under the running server's heap.
                 List<PlacementRecord> records=readActorFixture();
-                require(records.size()==1 && records.getFirst().blockEntities().size()==8,"wrong fixture data");
+                int expectedSpawners=Integer.getInteger("rift.loot.spawners",2);
+                require((expectedSpawners==2||expectedSpawners==4)&&records.size()==1 && records.getFirst().blockEntities().size()==6+expectedSpawners,"wrong fixture data");
                 var record=records.getFirst();
                 Map<ChunkPos,CompletableFuture<IChunk>> pending=new TreeMap<>();
                 for(var target:record.targetChunks()) pending.put(target,level.requestChunkGenerationToState(target.x(),target.z(),ChunkGenerationState.COMPLETE));
@@ -91,6 +92,7 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                                         chests++;
                                     }else{
                                         require(holder instanceof BlockEntityMobSpawner,"not real spawner");
+                                        require(org.powernukkitx.registry.Registries.ENTITY.getEntityNetworkId(tag.getString("EntityIdentifier"))>0,"spawner entity not registered in actual Server");
                                         require(holder.getNbt().getString("EntityIdentifier").equals(tag.getString("EntityIdentifier"))
                                                 && holder.getNbt().getShort("SpawnCount")==1
                                                 && holder.getNbt().getShort("MinSpawnDelay")==300
@@ -100,7 +102,7 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                                 }
                                 if(write)level.getProvider().saveChunk(target.x(),target.z(),chunk);
                             }
-                            require(chests==6&&stacks==18&&spawners==2,"actor totals");
+                            require(chests==6&&stacks==18&&spawners==expectedSpawners,"actor totals");
                             getLogger().info("RIFT_NATIVE_LOOT_"+(write?"WRITE":"RESTART")+"_PASS chests="+chests+" stacks="+stacks+" spawners="+spawners+" namedRelics="+named+" enchantedRelics="+enchanted);
                         }catch(Throwable problem){getLogger().error("RIFT_LOOT_FAILURE",problem);}
                     });

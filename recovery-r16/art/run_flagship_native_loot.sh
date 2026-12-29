@@ -36,9 +36,10 @@ load: POSTWORLD
 depend: [PNX-Terra]
 YML
 jar cf plugins/RiftNativeLootProbe.jar -C classes .
+spawners="${RIFT_LOOT_EXPECTED_SPAWNERS:-2}"; [[ "$spawners" == 2 || "$spawners" == 4 ]]
 for mode in write restart;do
  mkfifo "$mode.console";exec 3<>"$mode.console"
- java -ea -Xms256m -Xmx1536m -XX:ActiveProcessorCount=2 -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true "-Drift.loot.wal.sha256=$expected" "-Drift.loot.write=$([[ $mode == write ]] && echo true || echo false)" -jar "$A" <"$mode.console" 3>&- >"$mode.log" 2>&1 &
+ java -ea -Xms256m -Xmx1536m -XX:ActiveProcessorCount=2 -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true "-Drift.loot.wal.sha256=$expected" "-Drift.loot.spawners=$spawners" "-Drift.loot.write=$([[ $mode == write ]] && echo true || echo false)" -jar "$A" <"$mode.console" 3>&- >"$mode.log" 2>&1 &
  pid=$!
  cleanup(){
    rc=$?;trap - EXIT

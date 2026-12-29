@@ -1,0 +1,8 @@
+MOUNTAIN_FIT_OBSIDIAN_BEARING_PASS mode=flat original=457470 support=0 reads=925004 total=457470 actors=10
+MOUNTAIN_FIT_OBSIDIAN_BEARING_PASS mode=dry-gap original=457470 support=8609 reads=950831 total=466079 actors=10
+MOUNTAIN_FIT_OBSIDIAN_BEARING_PASS mode=carved-rock original=457470 support=0 reads=925004 total=457470 actors=10
+MOUNTAIN_FIT_OBSIDIAN_BEARING_REFUSAL mode=carved-water reads=385183 writes=0 baseChunks=0
+MOUNTAIN_FIT_OBSIDIAN_BEARING_REFUSAL mode=wet reads=1 writes=0 baseChunks=0
+MOUNTAIN_FIT_OBSIDIAN_BEARING_REFUSAL mode=void reads=9 writes=0 baseChunks=0
+MOUNTAIN_FIT_OBSIDIAN_BEARING_REFUSAL mode=slope reads=172638 writes=0 baseChunks=0
+MOUNTAIN_FIT_OBSIDIAN_BEARING_REFUSAL mode=isolated-foot reads=9 writes=0 baseChunks=0

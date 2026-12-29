@@ -23,9 +23,32 @@ public final class FlagshipRiftLootWitness {
     record Actor(String type,String name,Map<Integer,String> items){}
     record Relic(String name,String lore,Map<Integer,Integer> enchantments){}
     static void require(boolean good,String reason){if(!good)throw new AssertionError(reason);}
+    // Native material properties of the actual recorded blocks, conservative
+    // authored light reachability (not full native lighting or spawning).
+    static boolean darkMaterialEnvelope(Map<ExactGeometryProbe.Pos,com.dfsek.terra.api.block.state.BlockState> cells,
+            ExactGeometryProbe.Pos start,com.dfsek.terra.api.block.state.BlockState air){
+        record Node(ExactGeometryProbe.Pos p,int distance){}
+        java.util.function.ToIntFunction<ExactGeometryProbe.Pos> packed=p->org.powernukkitx.block.BlockLightProperties.packed(
+                (org.powernukkitx.block.BlockState)cells.getOrDefault(p,air).getHandle());
+        var pending=new ArrayDeque<Node>();var seen=new HashSet<ExactGeometryProbe.Pos>();pending.add(new Node(start,0));seen.add(start);
+        int[][] delta={{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1}};
+        while(!pending.isEmpty()){
+            var n=pending.remove();var p=n.p;int light=packed.applyAsInt(p);
+            if(org.powernukkitx.block.BlockLightProperties.lightLevel(light)-n.distance>7)return false;
+            boolean sky=true;
+            for(int y=p.y()+1;y<=319;y++)if(!org.powernukkitx.block.BlockLightProperties.isTransparent(packed.applyAsInt(new ExactGeometryProbe.Pos(p.x(),y,p.z())))){sky=false;break;}
+            if(sky)return false;
+            if(n.distance==7)continue;
+            for(var d:delta){var q=new ExactGeometryProbe.Pos(p.x()+d[0],p.y()+d[1],p.z()+d[2]);int prop=packed.applyAsInt(q);
+                if((org.powernukkitx.block.BlockLightProperties.isTransparent(prop)||org.powernukkitx.block.BlockLightProperties.lightLevel(prop)>0)&&seen.add(q))pending.add(new Node(q,n.distance+1));}
+        }
+        return true;
+    }
     public static void main(String[] args)throws Exception{
         var proof=Path.of(args[0]);var out=Path.of(args[1]);
-        String root=args.length==3?args[2]:"fantasy_astral_gate";
+        String root=args.length>=3?args[2]:"fantasy_astral_gate";
+        int expectedActors=args.length==4?Integer.parseInt(args[3]):8;
+        require((args.length>=2&&args.length<=4)&&(expectedActors==8||expectedActors==10),"explicit actor count 8 or 10 required");
         require(root.matches("fantasy_[a-z0-9_]+"),"invalid draft root");
         var expected=new HashMap<ExactGeometryProbe.Pos,Actor>();
         for(String l:Files.readAllLines(proof.resolve("actors.tsv"))){
@@ -35,6 +58,7 @@ public final class FlagshipRiftLootWitness {
             }
             expected.put(new ExactGeometryProbe.Pos(Integer.parseInt(t[0]),Integer.parseInt(t[1]),Integer.parseInt(t[2])),new Actor(t[3],t[4],items));
         }
+        require(expected.size()==expectedActors,"actor manifest cardinality");
         var relics=new HashMap<String,Relic>();
         if(Files.exists(proof.resolve("relics.tsv")))for(String line:Files.readAllLines(proof.resolve("relics.tsv"))){
             var t=line.split("\t");require(t.length==5,"bad relic metadata");
@@ -93,10 +117,19 @@ public final class FlagshipRiftLootWitness {
                 }else {
                     require(checked.getString("EntityIdentifier").equals(definition.name)&&checked.getShort("SpawnCount")==1
                             && checked.getShort("MinSpawnDelay")==300&&checked.getShort("MaxNearbyEntities")==3,"spawner payload");
+                    if(expectedActors==10){
+                        require(darkMaterialEnvelope(rec.writes,p,h.air()),"native light material obstruction failed "+p);
+                        var neighbor=new ExactGeometryProbe.Pos(p.x()+1,p.y(),p.z());var negative=new AbstractMap<ExactGeometryProbe.Pos,com.dfsek.terra.api.block.state.BlockState>(){
+                            @Override public Set<Entry<ExactGeometryProbe.Pos,com.dfsek.terra.api.block.state.BlockState>> entrySet(){throw new UnsupportedOperationException();}
+                            @Override public com.dfsek.terra.api.block.state.BlockState getOrDefault(Object key,com.dfsek.terra.api.block.state.BlockState fallback){return neighbor.equals(key)?h.createBlockState("minecraft:sea_lantern"):rec.writes.getOrDefault(key,fallback);}
+                        };
+                        require(!darkMaterialEnvelope(negative,p,h.air()),"emissive negative control not detected");
+                        System.out.printf("FANTASY_GUARDIAN_NATIVE_LIGHT_MATERIAL_PASS %s %s %s %s%n",seed,rotation,definition.name,p);
+                    }
                 }
                 intents.add(intent);writes.add(new BlockWrite(p.x(),p.y(),p.z(),0,PnxBlockStateCodec.encode(raw)));actors++;
             }
-            require(intents.size()==8&&expectedRot.isEmpty(),"missing actual actor");
+            require(intents.size()==expectedActors&&expectedRot.isEmpty(),"missing actual actor");
             require(remainingRelics.isEmpty(),"missing relic metadata: "+remainingRelics.keySet());
             // Only the eight actors are written to this isolated WAL; release
             // the 214k-cell diagnostic recorder before cold recovery admission.
@@ -113,7 +146,7 @@ public final class FlagshipRiftLootWitness {
                     require(journal.placementsFor(t).equals(List.of(record)),"cold record mismatch");
                     recovered+=PlacementProjection.resolveBlockEntities(journal.placementsFor(t),t).size();
                 }
-                require(recovered==8&&journal.isAnchorCompleted(key.worldKey(),key.anchor()),"cold actor projection");
+                require(recovered==expectedActors&&journal.isAnchorCompleted(key.worldKey(),key.anchor()),"cold actor projection");
             }
             trials++;
         }

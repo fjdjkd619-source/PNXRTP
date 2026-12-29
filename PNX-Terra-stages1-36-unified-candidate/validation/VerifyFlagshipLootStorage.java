@@ -21,9 +21,10 @@ public final class VerifyFlagshipLootStorage {
     record Cell(int x,int y,int z){}
     static void must(boolean good,String msg)throws IOException{if(!good)throw new IOException(msg);}
     public static void main(String[] args)throws Exception{
-        if((args.length!=4&&args.length!=5)||!Set.of("verify","mutate","mutate-enchant").contains(args[0]))throw new IllegalArgumentException("verify|mutate|mutate-enchant WAL stopped-db fresh-copy [exact-wal-sha256]");
-        String expectedWalHash=args.length==5?args[4]:"36cd6affe58855f9e7f7ea4f5aec8c86e85ced9c84bc466c60a688dec6994248";
+        if((args.length!=4&&args.length!=5&&args.length!=6)||!Set.of("verify","mutate","mutate-enchant").contains(args[0]))throw new IllegalArgumentException("verify|mutate|mutate-enchant WAL stopped-db fresh-copy [exact-wal-sha256 [expected-spawners]]");
+        String expectedWalHash=args.length>=5?args[4]:"36cd6affe58855f9e7f7ea4f5aec8c86e85ced9c84bc466c60a688dec6994248";
         must(expectedWalHash.matches("[0-9a-f]{64}"),"invalid exact fixture hash");
+        int expectedSpawners=args.length==6?Integer.parseInt(args[5]):2;must(expectedSpawners==2||expectedSpawners==4,"explicit valid spawner count");
         boolean mutate=args[0].startsWith("mutate"),mutateEnchant=args[0].equals("mutate-enchant");Path source=Path.of(args[2]).toRealPath(),out=Path.of(args[3]).toAbsolutePath().normalize();
         must(!out.startsWith(source)&&!Files.exists(out),"require fresh stopped DB copy outside original");
         Files.createDirectory(out);try(var stream=Files.list(source)){for(var p:stream.toList()){
@@ -39,7 +40,7 @@ public final class VerifyFlagshipLootStorage {
         }
         Map<Cell,BlockEntityIntent> expected=new HashMap<>();
         for(var i:record.blockEntities())must(expected.put(new Cell(i.x(),i.y(),i.z()),i)==null,"duplicate source");
-        must(expected.size()==8,"expected actor count");Registries.BLOCK.init();
+        must(expected.size()==6+expectedSpawners,"expected actor count");Registries.BLOCK.init();
         int cells=0,chests=0,stacks=0,spawners=0,named=0,enchanted=0;boolean changed=false;
         try(DB db=new Iq80DBFactory().open(out.toFile(),new Options().createIfMissing(false).paranoidChecks(true).compressionType(CompressionType.ZLIB_RAW))){
             var read=new ReadOptions().verifyChecksums(true);
@@ -106,7 +107,7 @@ public final class VerifyFlagshipLootStorage {
                 }
             }
         }
-        must(cells==8&&chests==6&&stacks==18&&spawners==2&&expected.isEmpty()&&(!mutate||changed),"incomplete raw cells / actors");
+        must(cells==6+expectedSpawners&&chests==6&&stacks==18&&spawners==expectedSpawners&&expected.isEmpty()&&(!mutate||changed),"incomplete raw cells / actors");
         System.out.printf("%s nativeBlocks=%d chests=%d lootStacks=%d spawners=%d namedRelics=%d enchantedRelics=%d unchanged WAL%n",mutate?"FLAGSHIP_LOOT_MUTATED_COPY":"FLAGSHIP_LOOT_RAW_STORAGE_PASS",cells,chests,stacks,spawners,named,enchanted);
     }
 }
