@@ -230,6 +230,16 @@ def kintsugi_ledger_vault():
         v.box(18,-15,z-1,22,-15,z+1,SLATE)
         v.box(18,-14,z-1,22,-14,z-1,GOLD)
         v.set(20,-13,z-1,AMETHYST)
+    # Functional raised records loft in the surface clerk pavilion and
+    # a separate lower archive alcove behind the original deposit bank.
+    v.box(-26,6,3,-12,6,12,WOOD)
+    supported_stair(v,-25,11,-25,3,0,6,3,CUT)
+    for z in (4,8,11):
+        v.box(-22,7,z,-21,9,z+1,BOOK);v.box(-15,7,z,-13,7,z+1,WOOD)
+        v.set(-14,8,z,LANTERN)
+    v.box(12,-26,-18,18,-26,-10,CUT);v.box(12,-25,-18,18,-19,-10,DARK)
+    v.box(13,-25,-17,17,-20,-11,AIR);v.box(11,-25,-14,13,-21,-12,AIR)
+    v.box(15,-25,-16,17,-25,-15,WOOD);v.set(16,-24,-16,AMETHYST)
     v.goal('surface ledger gate',0,1,35)
     v.goal('surface clerk pavilion',-18,1,10)
     v.goal('surface assembly lodge',19,1,7)
@@ -239,6 +249,8 @@ def kintsugi_ledger_vault():
     v.goal('reserve stair foot',9,-15,1)
     v.goal('reserve chest',19,-15,-8)
     v.goal('deep oath stair foot',-9,-25,-18)
+    v.goal('surface clerk upper records',-18,7,9)
+    v.goal('secret deep ledger reading room',15,-25,-12)
     v.goal('concealed oath chamber',0,-25,-13)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest')
     return v
