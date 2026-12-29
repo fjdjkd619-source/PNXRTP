@@ -12,7 +12,7 @@
       "id": "leviathan_cage:cache-1",
       "version": 1,
       "chest": {
-        "name": "Drowned Navigator's Cache",
+        "name": "Drowned Navigator’s Cache",
         "pos": [
           3,
           10,
@@ -94,7 +94,7 @@
       "id": "leviathan_cage:cache-2",
       "version": 1,
       "chest": {
-        "name": "Jailer of Western Chain",
+        "name": "Jailer of the Western Chain",
         "pos": [
           -47,
           15,
@@ -208,7 +208,7 @@
       "id": "leviathan_cage:cache-3",
       "version": 1,
       "chest": {
-        "name": "Keeper of Tide Seal",
+        "name": "Keeper of the Tide Seal",
         "pos": [
           47,
           15,
@@ -410,7 +410,7 @@
       "id": "leviathan_cage:cache-5",
       "version": 1,
       "chest": {
-        "name": "Captive Crown",
+        "name": "The Captive Crown",
         "pos": [
           -13,
           32,
@@ -524,7 +524,7 @@
       "id": "leviathan_cage:cache-6",
       "version": 1,
       "chest": {
-        "name": "Forgotten Pearl Vault",
+        "name": "The Forgotten Pearl Vault",
         "pos": [
           3,
           5,
