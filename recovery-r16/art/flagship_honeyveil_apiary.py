@@ -11,23 +11,44 @@ CHESTS={
 SPAWNERS={}
 
 def honeyveil_apiary():
-    v=Voxels(radius=36,low=-11,high=40)
+    v=Voxels(radius=48,low=-12,high=50)
+    # organic terraces built into sloping honey garden
+    for yy,r in ((-10,15),(-7,18),(-4,23)):
+        v.octagon(0,0,yy,yy+2,r,STONE if yy<-4 else SAND)
     v.octagon(0,0,-3,0,23,STONE)
     v.octagon(0,0,0,0,22,GARDEN)
+    for x,z,h in ((-20,-17,2),(22,-12,3),(20,17,4),(-19,16,2)):
+        for y in range(-4,h+1):
+            v.octagon(x,z,y,y,max(2,7-(y+4)//2),GARDEN if y==h else SAND)
+        v.column(x,z,h+1,h+6,LOG);v.disk(x,z,h+6,h+7,3,LEAF2);v.set(x,h+8,z,LEAF)
     # central honeycomb guild chamber with amber coloured vertical ribs.
     v.octagon(0,0,1,1,10,CUT)
     v.octagon(0,0,2,12,10,SAND,8)
     v.octagon(0,0,2,11,8,AIR)
     v.octagon(0,0,12,12,11,IVORY,9)
-    for y,r in ((13,10),(14,9),(15,8),(16,7),(17,6),(18,5),(19,4),(20,3),(21,2)):
-        v.octagon(0,0,y,y,r,GOLD if y%3 else CUT,max(1,r-2))
-    v.octagon(0,0,22,22,3,COPPER)
-    finial(v,0,0,23,AMETHYST)
+    # elongated bee-skep crown with ribbed amber windows, not stacked gold cones
+    last=11
+    for y in range(13,30):
+        r=max(2,round(10*math.sqrt(max(.035,1-((y-14)/16)**2))))
+        v.disk(0,0,y,y,r,'yellow_stained_glass',max(1,r-2))
+        if r<last:v.disk(0,0,y,y,last,'yellow_stained_glass',r)
+        for x,z in circle_points(0,0,r):
+            a=math.atan2(z,x)
+            if abs(math.sin(a*6))<.30:v.set(x,y,z,'stripped_birch_log')
+            elif (y+round(a*6))%6==0:v.set(x,y,z,COPPER)
+        if y in (13,19,25):v.disk(0,0,y,y,r+1,SAND,r)
+        last=r
+    v.disk(0,0,29,30,4,COPPER)
+    v.column(0,0,31,34,AMETHYST)
     for dx,dz in ((10,0),(-10,0),(0,10),(0,-10),(7,7),(-7,7),(7,-7),(-7,-7)):
         pillar(v,dx,dz,2,12,COLUMN,COPPER)
-        for y in range(13,21):
-            x=round(dx*(22-y)/9);z=round(dz*(22-y)/9)
-            v.set(x,y,z,IVORY)
+        prev=(dx,12,dz)
+        for y in range(13,30):
+            rr=math.sqrt(max(.05,1-((y-14)/16)**2))
+            x=round(dx*rr);z=round(dz*rr)
+            q=(x,y,z);v.line(prev,(prev[0],y,prev[2]),IVORY);v.line((prev[0],y,prev[2]),(x,y,prev[2]),IVORY);v.line((x,y,prev[2]),q,IVORY)
+            prev=q
+        v.line(prev,(prev[0],30,prev[2]),IVORY);v.line((prev[0],30,prev[2]),(0,30,prev[2]),IVORY);v.line((0,30,prev[2]),(0,30,0),IVORY)
     for z in (-10,10):arch(v,0,2,z,4,8,2,CUT,GOLD)
     for x in (-10,10):
         v.box(x-1,2,-2,x+1,5,2,AIR)
@@ -50,11 +71,24 @@ def honeyveil_apiary():
         v.box(-22,4,z-1,-21,6,z+1,"yellow_stained_glass")
         v.box(-23,3,z-2,-21,3,z+2,CUT)
     v.box(-23,9,-8,-9,9,13,CUT)
-    for cz,h in ((-4,17),(3,21),(10,15)):
-        for y in range(10,h+1):
-            r=max(1,round(7*(1-((y-10)/(h-9))**2)**0.7))
-            v.octagon(-16,cz,y,y,r,COPPER if y%4==0 else GOLD,max(1,r-2))
-        v.disk(-16,cz,h+1,h+1,2,CUT);finial(v,-16,cz,h+2,AMETHYST)
+    # workshop roof is a functional high timber loft, contrasting with tall glass crown
+    for y in range(10,21):
+        rx=max(1,round(8*math.sqrt(max(.03,1-((y-10)/11)**2))))
+        v.box(-16-rx,y,-8,-16+rx,y,13,'spruce_planks')
+        if rx>2:v.box(-15-rx,y,-7,-17+rx,y,12,AIR)
+        for z in (-8,13):
+            v.box(-16-rx,y,z,-16+rx,y,z,SAND)
+            if rx>3:v.box(-17,y,z,-15,y,z,'yellow_stained_glass')
+    v.box(-18,20,-9,-14,21,14,COPPER)
+    v.box(-20,10,-6,-12,10,10,WOOD)
+    stair(v,-20,10,-20,-2,1,10,width=2,m=WOOD)
+    v.box(-21,11,-4,-19,14,0,AIR)
+    v.box(-21,11,-3,-12,13,9,AIR)
+    v.goal('wax loft',-15,11,7)
+    for x in (-19,-14):
+        v.box(x-1,11,8,x+1,11,9,WOOD);v.set(x,12,8,GOLD)
+    for z in (-5,2,9):
+        v.box(-19,11,z,-18,12,z+1,BOOK)
     for z in range(-7,13,3):
         v.box(-23,8,z-1,-22,9,z+1,IVORY)
         v.set(-24,9,z,GOLD)
@@ -84,9 +118,14 @@ def honeyveil_apiary():
     for z in (-5,5):
         for x in (11,21):pillar(v,x,z,5,11,COLUMN,GOLD)
         arch(v,16,5,z,4,6,1,CUT,COPPER)
-    for y,r in ((12,7),(13,6),(14,5),(15,4),(16,3),(17,2)):
-        v.disk(16,0,y,y,r,GOLD,max(1,r-2))
-    v.disk(16,0,18,18,2,CUT);finial(v,16,0,19,TEAL)
+    # elongated east trellis, living canopy and giant decorative floral filigree
+    for z in range(-7,8):
+        for dx in range(-6,7):
+            y=12+round(5*(1-abs(dx)/6))
+            v.box(16+dx,y-1,z,16+dx,y,z,LEAF2 if z%3 else WOOD)
+            if dx%3==0:v.set(16+dx,y+1,z,'yellow_stained_glass')
+    v.box(15,18,-7,17,18,7,COPPER)
+    for z in (-6,0,6):v.column(16,z,19,20,COPPER);v.set(16,21,z,AMETHYST)
     for x in (13,19):
         for z in (-2,2):
             v.box(x-1,5,z-1,x+1,5,z+1,GARDEN)
@@ -117,6 +156,41 @@ def honeyveil_apiary():
     for dx,dz in ((0,0),(2,0),(-2,0),(1,2),(-1,2),(1,-2),(-1,-2)):
         v.set(dx,8+dz,-18,GOLD if dx==0 and dz==0 else AMETHYST)
     v.box(-1,9,-18,1,9,-18,CUT)
+    # blooming honey gardens, raised sleeping pavilion and trellis entrance
+    for x,z in ((-11,-18),(11,-18),(-16,16),(15,17)):
+        v.box(x-3,0,z-3,x+3,0,z+3,GARDEN)
+        for dx,dz in ((-2,-2),(0,-2),(2,-2),(-2,2),(0,2),(2,2)):v.set(x+dx,1,z+dz,'allium')
+        for dx in (-2,2):v.column(x+dx,z,1,4,LOG);v.disk(x+dx,z,4,5,2,LEAF2)
+    for x in (-7,7):
+        for z in (-19,-14):pillar(v,x,z,1,6,LOG,SAND)
+        v.box(x-2,6,-20,x+2,6,-13,WOOD)
+        v.box(x-3,7,-19,x+3,7,-14,LEAF2)
+        v.set(x,8,-17,LIGHT)
+    for x in (-5,5):
+        for z in (14,20):
+            v.box(x-2,0,z-1,x+2,0,z+1,GARDEN)
+            for dx in (-1,1):v.set(x+dx,1,z,'pink_petals')
+    for x in (-6,6):
+        v.box(x-2,2,1,x+2,2,2,WOOD);v.set(x,3,2,LANTERN)
+    # upper workshop flank carved hexagon panels; reduce blank envelope
+    for cz in (-4,3,10):
+        for y in range(10,16):
+            dz=2 if y in (11,12,13,14) else 1
+            v.box(-23+(y-10)//3,y,cz-dz,-23+(y-10)//3,y,cz+dz,CUT)
+            if y in (11,12,13,14):
+                v.box(-24+(y-10)//3,y,cz-1,-24+(y-10)//3,y,cz+1,'yellow_stained_glass')
+    for x in (-21,-16,-11):
+        for z in (-8,13):
+            v.column(x,z,2,9,LOG)
+            v.box(x-2,4,z,x+2,6,z,'yellow_stained_glass')
+            v.line((x-2,3,z),(x+2,7,z),LOG)
+    # high wax loft observation bay with railing, attached access to functional loft
+    v.box(-25,10,2,-21,10,8,WOOD)
+    v.box(-24,11,3,-21,14,7,AIR)
+    v.box(-25,11,2,-25,12,8,CUT)
+    for z in (2,8):v.box(-25,11,z,-20,12,z,LOG)
+    v.box(-21,11,3,-19,13,7,AIR)
+    v.goal('wax loft balcony',-23,11,5)
     for name,x,y,z in [('Nectar road',0,1,-21),('Guild center',0,2,0),('West workshop',-13,2,9),('Herbalist approach',11,5,-8),('Herbal terrace',16,5,0),('Rear garden',0,1,19),('Cellar descent',0,1,17),('Amber memorial',0,-5,7)]:
         v.goal(name,x,y,z)
     for (x,y,z),(name,loot) in CHESTS.items():
