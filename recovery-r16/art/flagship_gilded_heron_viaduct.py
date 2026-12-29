@@ -7,21 +7,37 @@ def gilded_heron_viaduct():
     ash='polished_diorite';rust=BRICK;green='oxidized_copper';white=WHITE
     # deep independent abutments and stone arch piers
     for x in (-48,-24,0,24,48):
-        v.box(x-5,-26,-8,x+5,-22,8,STONE)
-        v.box(x-4,-21,-7,x+4,-13,7,ash)
-        v.box(x-3,-12,-6,x+3,-2,6,ash)
-        for z in (-7,7):
-            v.box(x-2,-20,z,x+2,-17,z,rust);v.column(x,z,-16,-4,STONE)
-        v.box(x-5,-3,-9,x+5,-1,9,CUT)
+        # stepped rounded piers, cut back corners, carved shafts and secondary plinths
+        for y in range(-26,-20):
+            r=5 if y<-24 else 4
+            v.octagon(x,0,y,y,r,STONE)
+            v.box(x-3,y,-7,x+3,y,7,ash)
+        v.box(x-2,-20,-6,x+2,-4,6,ash)
+        for z in (-6,6):
+            v.box(x-3,-20,z-1,x+3,-19,z+1,rust)
+            v.box(x-1,-18,z-1,x+1,-7,z+1,ash)
+            for yy in (-17,-12,-7):v.box(x-2,yy,z-1,x+2,yy,z+1,white)
+            v.box(x-2,-6,z-1,x+2,-5,z+1,rust)
+        for y,r in ((-4,3),(-3,4),(-2,5)):
+            v.box(x-r,y,-7,x+r,y,7,ash)
+        v.box(x-5,-1,-9,x+5,-1,9,CUT)
     # arch rings oriented along x, stepped underside and deep voussoirs
     for cx in (-36,-12,12,36):
         for x in range(cx-12,cx+13):
-            d=abs(x-cx);bottom=round(-18+14*math.sqrt(max(0,1-(d/12)**2)))
-            v.box(x,bottom,-6,x,-2,6,ash)
-            for z in (-7,7):
+            d=abs(x-cx);bottom=round(-19+16*math.sqrt(max(0,1-(d/12)**2)))
+            v.box(x,bottom,-5,x,-2,5,ash)
+            for z in (-6,6):
                 v.box(x,bottom,z,x,bottom+1,z,rust)
                 v.box(x,bottom+2,z,x,bottom+3,z,white)
+                v.box(x,bottom-1,z,x,bottom,z,white)
+                if d%3==0:
+                    v.box(x,bottom-1,z+(1 if z>0 else -1),x,bottom+2,z+(1 if z>0 else -1),rust)
                 v.box(x,-2,z,x,-1,z,STONE)
+            # spandrel niches: depth-two recessed mosaic, framed by deep stone rib
+            if 3<=d<=9 and x%2==0 and bottom<-8:
+                for z in (-5,5):
+                    v.box(x,bottom+5,z,x,min(-4,bottom+7),z,AIR)
+                    v.set(x,bottom+4,z,white)
     v.box(-53,-1,-8,53,0,8,ash)
     for x in range(-53,54):
         v.set(x,0,0,rust)
@@ -39,10 +55,16 @@ def gilded_heron_viaduct():
             v.box(x-1,4,7,x+1,7,7,'yellow_stained_glass')
         for s in (-1,1):
             pillar(v,cx+s*7,-7,1,10,ash,rust);pillar(v,cx+s*7,7,1,10,ash,rust)
-        for j in range(6):
-            v.box(cx-8+j,10+j,-8+j,cx+8-j,10+j,8-j,green)
-            v.box(cx-8+j,10+j,-8+j,cx+8-j,10+j,-8+j,rust)
-        v.box(cx-2,16,-2,cx+2,16,2,ash);v.column(cx,0,17,20,GOLD)
+        for j in range(8):
+            rr=max(1,round(8*math.sqrt(max(.05,1-(j/8)**2)))-j//4)
+            v.box(cx-8+j//2,10+j,-rr,cx+8-j//2,10+j,rr,green)
+            v.box(cx-8+j//2,10+j,-rr,cx+8-j//2,10+j,-rr,rust)
+            v.box(cx-8+j//2,10+j,rr,cx+8-j//2,10+j,rr,rust)
+        for x in (cx-8,cx+8):
+            for z in (-8,8):v.column(x,z,10,12,rust);v.set(x,13,z,GOLD)
+        for x in range(cx-6,cx+7,3):
+            for z in (-7,7):v.box(x,8,z-1,x,9,z+1,white)
+        v.box(cx-2,18,-2,cx+2,18,2,ash);v.column(cx,0,19,23,GOLD)
         v.box(cx-5,1,5,cx+4,1,6,WOOD);v.set(cx-4,2,6,BOOK)
         v.goal('toll hall '+str(cx),cx,1,0)
     # central open belvedere with twin high heron neck silhouettes
@@ -52,9 +74,33 @@ def gilded_heron_viaduct():
     for z in (-7,7):
         v.box(-7,15,z-1,7,16,z+1,ash)
         for x in (-6,6):
-            v.column(x,z,17,25,white);v.line((x,25,z),(x,29,z//2),white,1)
-            v.box(x-1,29,z//2-1,x+1,30,z//2+1,ash);v.set(x,30,z//2-2,GOLD)
+            # sculpted heron: broad layered folded wings, curved breast, arched neck, beak
+            v.box(x-2,17,z-2,x+2,20,z+2,ash)
+            for t in range(5):
+                v.box(x-2-t//2,18+t,z-3+t//2,x+2+t//2,19+t,z+3-t//2,white)
+                v.box(x-2-t//2,17+t,z-2+t//2,x+2+t//2,17+t,z+2-t//2,green)
+            v.column(x,z,22,25,white)
+            sg=1 if z>0 else -1
+            prev=(x,25,z)
+            for off,yy in ((1,26),(2,27),(3,28),(4,29)):
+                cur=(x,yy,z-sg*off);v.line(prev,(x,yy,prev[2]),white,1);v.line((x,yy,prev[2]),cur,white,1);prev=cur
+            v.box(x-1,29,prev[2]-1,x+1,31,prev[2]+1,ash)
+            v.set(x-1,30,prev[2],DARK);v.set(x+1,30,prev[2],DARK)
+            v.box(x,29,prev[2]-sg,x,29,prev[2]-sg*4,GOLD)
     v.box(-7,16,-8,7,16,8,green)
+    for x in range(-6,7,3):
+        for z in (-8,8):v.set(x,17,z,white)
+    # central pavilion high ribbed vault without naked supports
+    for z in (-4,0,4):
+        for x in (-5,5):pillar(v,x,z,1,14,ash,rust)
+        for x in range(-5,6):
+            yy=14+round(4*(1-abs(x)/5))
+            v.box(x,yy,z-1,x,yy+1,z+1,white)
+            if x:
+                prev=14+round(4*(1-abs(x-(1 if x>0 else -1))/5))
+                v.box(x,min(yy,prev),z,x,max(yy,prev),z,white)
+    for x in (-4,4):
+        v.box(x-1,1,-1,x+1,1,1,WOOD);v.set(x,2,0,LANTERN)
     # deep observation balconies projecting over each central span
     for cx in (-12,12):
         for side in (-1,1):
@@ -71,11 +117,27 @@ def gilded_heron_viaduct():
     for x in (-48,-24,0,24,48):
         for side in (-1,1):
             z=side*7
-            v.box(x-3,-14,z,x+3,-8,z,rust)
-            v.box(x-2,-13,z,x+2,-9,z,ash)
-            v.line((x,-12,z),(x-2,-10,z),white)
-            v.line((x,-12,z),(x+2,-10,z),white)
+            v.box(x-1,-14,z,x+1,-8,z,rust)
+            v.box(x-1,-13,z,x+1,-9,z,ash)
+            v.line((x,-12,z),(x-1,-10,z),white)
+            v.line((x,-12,z),(x+1,-10,z),white)
             v.column(x,z,-12,-9,white);v.set(x+1,-9,z,GOLD)
+    # deep ornamental outer arches, secondary carved voussoirs
+    for cx in (-36,-12,12,36):
+        for side in (-1,1):
+            z=side*8
+            for x in range(cx-11,cx+12):
+                d=abs(x-cx);bottom=round(-19+16*math.sqrt(max(0,1-(d/12)**2)))
+                v.box(x,bottom+1,z,x,bottom+2,z,rust)
+                v.box(x,bottom+2,z-side,x,bottom+2,z,white)
+                if d%4==0:v.box(x,bottom,z,x,bottom+3,z,white)
+            for x in (cx-10,cx+10):
+                v.column(x,z,-17,-8,ash)
+                v.box(x-1,-9,z-side,x+1,-8,z,white)
+    for x in (-48,48):
+        for z in (-6,6):
+            v.box(x-2,-23,z-2,x+2,-21,z+2,STONE)
+            v.box(x-1,-20,z-1,x+1,-12,z+1,white)
     v.goal('belvedere',0,1,0)
     # central subterranean service chamber within pier, stairs along deck side
     v.box(-3,-11,-5,3,-4,5,AIR)
@@ -83,7 +145,7 @@ def gilded_heron_viaduct():
     stair(v,-14,-2,0,-2,0,-11,width=3,m=ash)
     for x in range(-14,1):
         y=round((x+14)*-11/14)
-        v.box(x,y+1,-3,x,3,-1,AIR)
+        v.box(x,y+1,-3,x,3,-1,AIR);v.box(x,y-2,-2,x,y-1,-2,ash)
     v.box(-2,-10,-2,2,-7,3,AIR)
     v.box(-2,-11,-2,2,-11,5,STONE);v.box(-3,-11,-3,-3,-10,-1,ash)
     for x in (-2,2):v.column(x,4,-10,-8,BOOK)
