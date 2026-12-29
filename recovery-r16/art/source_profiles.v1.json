@@ -533,7 +533,7 @@
     {
       "profileId": "sable_tide_sanctuary",
       "sourcePath": "recovery-r16/art/flagship_sable_tide_sanctuary.py",
-      "gitBlobSha1": "9a5270b55f142b178a8c3aa31406546dce043b8b",
+      "gitBlobSha1": "41ee675c11b69581b5ec75fb47305bf2d2d04ff6",
       "featureRootId": "fantasy_sable_tide_sanctuary",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/sable_tide_sanctuary.v1.authoring.json",
@@ -542,12 +542,12 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=148; exposed lateral or bottom faces=0",
-          "terrain_clearance_applied=true; failed=[]; added=34",
-          "route_goals=9/9 walkable and reachable (7+2)",
-          "dimensions=86x61x68; explicit_cells=91290; occupied_nonair=47847",
-          "deep redesign: asymmetric domed pearl apse and octagonal guardian lantern chamber; deep carved scallop portal, rooted flying ribs, coral shelves, distinct shrine furnishings, retained dry interior routes",
-          "exact isometric and low-cutaway geometry rendered and visually inspected; underwater placement/seal/native/client/final artistic acceptance remains open"
+          "water_cells=148; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=52",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=86x61x68; explicit_cells=91331; occupied_nonair=48228",
+          "two exact repeated row SHA256 bc3851767abcaf39fa2036eeb6b3929b31b5936fb5d6f0c8cfc8662afab2832a",
+          "Negative disconnected and deliberate tank breach rejected. Existing underwater sanctuary geometry and pearl tank preserved; accessible upper lantern navigation archive and hidden crypt prayer chamber, original three chest identities unchanged."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2360,6 +2360,60 @@
           "two exact repeated row SHA256 ef28f6cc40a0c93b994df3acc4c02ff02f8bd0a041ed96eaa0c4ca88719288d3",
           "negative disconnected rejected",
           "Three distinct functional cottage masses, asymmetric curved apothecary turret and stepped roofs, projecting glazed bays, carved timber cornices, herb beds, actual loft and hidden root cellar. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "blackglass_dragon_gate",
+      "sourcePath": "recovery-r16/art/flagship_blackglass_dragon_gate.py",
+      "gitBlobSha1": "f3885742656a3eae595b5d7519e396a6fc2c0f3f",
+      "featureRootId": "fantasy_blackglass_dragon_gate",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/blackglass_dragon_gate.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=134",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=91x62x47; explicit_cells=83116; occupied_nonair=49892",
+          "occupied_bounds=[-45,-9,-23,45,52,23]",
+          "two exact repeated row SHA256 0aa5723ad255eaddb0bab851347da452d72be76a19137287a6e15099b44146e5",
+          "negative disconnected rejected",
+          "Dark basalt fortified entrance, stepped bastions, sculpted dragon head relief with horns, metallic eyes and swept wings, carved layered frontal masonry, actual guard halls and upper towers, connected crown chamber, hidden archive. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "starling_bellflower_hospice",
+      "sourcePath": "recovery-r16/art/flagship_starling_bellflower_hospice.py",
+      "gitBlobSha1": "723b58090351d93445dde1fbb27469f6d450d3ee",
+      "featureRootId": "fantasy_starling_bellflower_hospice",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/starling_bellflower_hospice.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=204",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=59x48x56; explicit_cells=28993; occupied_nonair=22565",
+          "occupied_bounds=[-29,-9,-26,29,38,29]",
+          "two exact repeated row SHA256 987dbda134ee47f9d47cc8ea78bf6f1aaf6a59c703432fff1f0756c979ab5663",
+          "negative disconnected rejected",
+          "Flower-inspired lavender-white glass fan-shaped dome, eight flared petal brows, separate furnished infirmary and medicine wings, raised research gallery, healing gardens and secret manuscript cellar. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
