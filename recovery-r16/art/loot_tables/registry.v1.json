@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 34,
-  "expectedChestCount": 150,
-  "expectedEntryCount": 458,
+  "expectedFileCount": 35,
+  "expectedChestCount": 153,
+  "expectedEntryCount": 467,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -278,6 +278,14 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_wyrmjaw_ossuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/sunring_trials.v1.authoring.json",
+      "structureId": "fantasy_sunring_trials",
+      "name": "Sunring Trials",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_sunring_trials.py"
     }
   ]
 }
