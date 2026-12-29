@@ -65,7 +65,7 @@
     {
       "profileId": "eclipse_necropolis",
       "sourcePath": "recovery-r16/art/flagship_eclipse_necropolis.py",
-      "gitBlobSha1": "675fbc21533e9b53ce535b63a6014b8c552a5627",
+      "gitBlobSha1": "5015fa42b5120f9f226207d213f133c5b3161402",
       "featureRootId": "fantasy_sky_burial",
       "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/eclipse_necropolis.v1.authoring.json",
@@ -75,11 +75,14 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0",
-          "route_goals=17/17"
+          "terrain_clearance_applied=true; failed=[]; added=626",
+          "route_goals=17/17 walkable and reachable",
+          "occupied_nonair=94379",
+          "two recessed regency memorial chapels, distinct archive instrument niches and desk furniture"
         ],
         "claims": [
           "synthetic author geometry only",
-          "no TerraScript/native/client visual acceptance"
+          "no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
     },
