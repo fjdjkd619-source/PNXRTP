@@ -11,9 +11,15 @@ CHESTS={
 SPAWNERS={}
 
 def sunring_trials():
-    v=Voxels(radius=42,low=-12,high=40)
-    v.octagon(0,0,-3,0,29,STONE)
+    v=Voxels(radius=56,low=-15,high=60)
+    # stepped natural arena hill, cut stone retaining tiers and terraces
+    for yy,r in ((-12,27),(-9,30),(-6,33)):
+        v.octagon(0,0,yy,yy+2,r,BASALT if yy<-6 else STONE)
+    v.octagon(0,0,-3,0,32,SAND)
     v.box(-4,-2,-36,4,0,-27,CUT)
+    for cx,cz,h,r in ((-26,-25,2,7),(26,-25,2,7),(-30,18,3,7),(30,18,3,7)):
+        for y in range(-6,h+1):v.octagon(cx,cz,y,y,max(2,r-(y+6)//2),MOSS if y==h else STONE)
+        v.column(cx,cz,h+1,h+6,LOG);v.disk(cx,cz,h+6,h+7,3,LEAF2)
     # Elliptical open arena; layered seating rows form a genuine amphitheater.
     for y in range(1,9):
         r=17+y
@@ -60,7 +66,7 @@ def sunring_trials():
         for z in (-5,5):pillar(v,x,z,8,15,COLUMN,GOLD)
     for x in range(13,26):
         y=16+round(5*(1-((x-19)/6)**2))
-        v.box(x,y-2,-6,x,y,6,TEAL if x%3 else CUT)
+        v.box(x,y-2,-6,x,y,6,'red_terracotta' if x%3 else SAND)
         v.box(x,y,-7,x,y,-6,GOLD)
     for z in (-5,5):arch(v,19,8,z,4,6,1,IVORY,COPPER)
     v.box(19,8,-2,22,8,2,WOOD);v.set(21,9,0,AMETHYST)
@@ -83,9 +89,10 @@ def sunring_trials():
         v.octagon(x,-26,1,h,5,CUT,3)
         v.octagon(x,-26,2,h-2,3,AIR)
         for y in (5,10,15,h):v.octagon(x,-26,y,y,6,IVORY,4)
-        for y in range(h+1,h+6):
-            r=max(1,5-(y-h));v.octagon(x,-26,y,y,r,TEAL,max(1,r-2))
-        v.column(x,-26,1,h+5,CUT);finial(v,x,-26,h+6,GOLD)
+        for y in range(h+1,h+15):
+            r=max(1,round(5*(1-(y-h-1)/14)**.75));v.octagon(x,-26,y,y,r,'red_terracotta',max(1,r-2))
+            if y%4==0:v.octagon(x,-26,y,y,r+1,COPPER,r)
+        v.column(x,-26,1,h+15,CUT);finial(v,x,-26,h+16,GOLD)
         for z in (-31,-21):
             v.box(x-1,7,z,x+1,12,z,ICE)
             v.box(x-2,6,z-1,x+2,6,z+1,COPPER)
@@ -127,6 +134,81 @@ def sunring_trials():
         v.box(x-2,1,25,x+2,3,28,STONE)
         v.box(x-1,4,26,x+1,5,27,CUT)
         v.set(x,6,26,GOLD)
+    # massive three-tier outer arcade, deep individual arches and buttresses
+    # ring floor joins the existing spectator level at y=8
+    v.disk(0,0,8,8,33,CUT,25)
+    for y,r in ((0,34),(1,33),(7,34),(8,34),(14,34),(15,33),(21,34),(22,33)):
+        v.disk(0,0,y,y,r,BRICK if y in (1,15) else SAND,r-2)
+    for t in range(0,360,15):
+        a=math.radians(t);x=round(32*math.cos(a));z=round(32*math.sin(a))
+        if abs(x)<=5 and abs(z)>25:continue
+        pillar(v,x,z,1,7,SAND,BRICK)
+        pillar(v,x,z,9,14,COLUMN,BRICK)
+        pillar(v,x,z,16,21,SAND,BRICK)
+        v.box(x-2,7,z-2,x+2,8,z+2,CUT)
+        v.box(x-2,14,z-2,x+2,15,z+2,CUT)
+        v.box(x-2,21,z-2,x+2,22,z+2,CUT)
+        v.column(x,z,23,25,COPPER);v.set(x,26,z,GOLD)
+    # radial arches between columns, precisely stepped in tangent orientation
+    for t in range(0,360,15):
+        a=math.radians(t);b=math.radians(t+15)
+        x0=round(32*math.cos(a));z0=round(32*math.sin(a));x1=round(32*math.cos(b));z1=round(32*math.sin(b))
+        if (abs(x0)<6 or abs(x1)<6) and abs(z0)>25:continue
+        dist=max(abs(x1-x0),abs(z1-z0))
+        for level,h in ((1,6),(9,5),(16,5)):
+            prev=None
+            for i in range(dist+1):
+                x=round(x0+(x1-x0)*i/dist);z=round(z0+(z1-z0)*i/dist)
+                yy=level+round(h*math.sin(math.pi*i/dist))
+                v.box(x-1,yy,z-1,x+1,yy+1,z+1,SAND)
+                if prev:
+                    px,py,pz=prev
+                    v.box(min(px,x),min(py,yy),min(pz,z),max(px,x),max(py,yy),max(pz,z),BRICK)
+                prev=(x,yy,z)
+    # distinct northern ceremonial rotunda, adjacent practice halls and trophy displays
+    for cx in (-12,12):
+        cz=29
+        v.octagon(cx,cz,0,1,7,SAND)
+        v.octagon(cx,cz,2,12,6,BRICK,4);v.octagon(cx,cz,2,11,4,AIR)
+        v.box(cx-2,2,cz-6,cx+2,6,cz-4,AIR)
+        for dx,dz in ((6,0),(-6,0),(0,6),(0,-6)):pillar(v,cx+dx,cz+dz,2,13,COLUMN,BRICK)
+        for y in range(13,23):
+            rr=max(2,round(7*math.sqrt(max(.035,1-((y-13)/10)**2))))
+            v.disk(cx,cz,y,y,rr,'red_terracotta',max(1,rr-2))
+        v.disk(cx,cz,21,23,4,COPPER);v.column(cx,cz,24,27,GOLD)
+        v.box(cx-3,2,cz+2,cx+3,3,cz+3,BOOK);v.set(cx,2,cz+1,LANTERN)
+        v.goal('north trophy pavilion '+str(cx),cx,2,cz)
+    # accessible outer ring and high-canopied spectator aisle, no covered battle floor
+    for side in (-1,1):
+        for z in (-12,12):
+            cx=side*28
+            v.box(cx-3,8,z-5,cx+3,8,z+5,WOOD)
+            for x in (cx-3,cx+3):
+                for zz in (z-4,z+4):pillar(v,x,zz,9,15,LOG,BRICK)
+            for zz in range(z-5,z+6):
+                yy=16+round(4*(1-((zz-z)/5)**2))
+                v.box(cx-4,yy-1,zz,cx+4,yy,zz,'red_terracotta')
+            v.box(cx-4,21,z-1,cx+4,21,z+1,COPPER)
+            v.box(cx-1,9,z-2,cx+1,9,z-1,WOOD);v.set(cx,10,z-1,LANTERN)
+            v.goal('upper spectator shelter '+str(side)+str(z),cx,9,z+1)
+    # open both axial entrances through new radius, carved ground approach
+    v.box(-3,1,-37,3,11,-26,AIR);v.box(-3,1,27,3,11,36,AIR)
+    v.box(-4,0,-37,4,0,-26,CUT);v.box(-4,0,27,4,0,36,CUT)
+    for x in (-7,7):
+        pillar(v,x,-36,1,17,COLUMN,BRICK)
+        v.box(x-2,17,-38,x+2,18,-34,COPPER)
+        v.column(x,-36,19,24,GOLD)
+    arch(v,0,1,-36,5,14,2,SAND,BRICK)
+    # physical sculptural emblem above arena triple arch
+    v.box(-7,18,-36,7,19,-34,SAND)
+    for y in range(19,27):
+        for x in range(-7,8):
+            d=x*x+(y-22)*(y-22)
+            if 12<=d<=25:v.box(x,y,-36,x,y,-35,COPPER)
+    v.box(-1,21,-37,1,23,-34,GOLD)
+    # retain the original stair exits and pierce the old outer wall into the new concourse
+    v.box(24,8,4,33,8,6,CUT);v.box(24,9,4,33,11,6,AIR)
+    v.box(-33,8,8,-24,8,10,CUT);v.box(-33,9,8,-24,11,10,AIR)
     for label,x,y,z in [('South road',0,1,-35),('Arena center',0,1,0),('West training room',-17,1,0),('East seating stair',14,1,5),('East loggia',16,8,1),('West balcony',-26,9,9),('North concourse',2,1,20),('Hidden descent',0,1,21),('Champion vault',0,-5,10)]:
         v.goal(label,x,y,z)
     for (x,y,z),(name,loot) in CHESTS.items():
