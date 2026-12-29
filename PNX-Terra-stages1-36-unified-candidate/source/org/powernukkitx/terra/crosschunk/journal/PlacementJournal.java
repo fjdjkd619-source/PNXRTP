@@ -273,6 +273,134 @@ public final class PlacementJournal implements AutoCloseable {
         }
     }
 
+    private static final int TEST_GROUP_EVENTS = 32;
+    private static final long TEST_GROUP_BYTES = 8L * 1024L * 1024L;
+    private record GroupIndexKey(String family,String key) {}
+    private record PreparedPlacement(long sequence,PlacementRecord record,byte[] payload,
+                                     List<JournalShardedIndex.Mutation> mutations) {}
+
+    /** Package-private, unselected experiment for a later explicitly staged anchor API.
+     * Same-anchor only, bounded by 32 records and 8 MiB cumulative encoded plan.
+     * No sequence or derived visibility before the entire authoritative group force.
+     * The ordinary per-placement production API is unchanged. */
+    List<Long> appendPlacementGroupForTest(List<PlacementRecord> input) throws IOException {
+        Objects.requireNonNull(input,"input");
+        if(input.isEmpty()||input.size()>TEST_GROUP_EVENTS)
+            throw new JournalCapacityException("Placement group event limit");
+        List<PlacementRecord> records=List.copyOf(input);
+        if(records.isEmpty()||records.size()>TEST_GROUP_EVENTS)
+            throw new JournalCapacityException("Placement group event limit");
+        var first=records.getFirst().key();
+        for(var record:records)if(!record.key().worldKey().equals(first.worldKey())||!record.key().anchor().equals(first.anchor()))
+            throw new IllegalArgumentException("Placement group must belong to one anchor");
+        lock.lock();
+        try {
+            ensureOpen();ensureEventCapacity();
+            // Includes pending row copies, encoded payload, and one independent target planner.
+            var groupLease=JournalHeapBudget.reserve(JournalHeapBudget.estimateWeight(TEST_GROUP_BYTES,5L,64L*1024L)
+                    +JournalHeapBudget.estimateWeight(JournalTargetIndex.MAX_MUTATION_BYTES,3L,64L*1024L));
+            try {
+                Map<String,PreparedPlacement> staged=new HashMap<>();
+                Map<GroupIndexKey,byte[]> pendingRows=new HashMap<>();
+                Map<UUID,String> pendingOwners=new HashMap<>();
+                List<PreparedPlacement> prepared=new ArrayList<>();
+                List<JournalShardedIndex.Mutation> ordered=new ArrayList<>();
+                List<Long> results=new ArrayList<>();
+                List<byte[]> frames=new ArrayList<>();
+                long sequence=nextSequence,weight=0,frameBytes=0;
+                int projectedOwnerCount=retainedEntityOwnerCount;
+                var projectedTargets=new JournalTargetIndex((family,key)->{
+                    byte[] value=pendingRows.get(new GroupIndexKey(family,key));
+                    return value==null?placementStore.get(family,key):value.clone();
+                });
+                for(PlacementRecord record:records) {
+                    worldKeyBytes(record.key().worldKey());String id=record.key().stableId();
+                    PreparedPlacement prior=staged.get(id);
+                    if(prior!=null) {
+                        if(!sameRecord(prior.record,record))throw new IOException("Placement group key collision: "+id);
+                        results.add(prior.sequence);continue;
+                    }
+                    PlacementRecord old=loadPlacement(id);
+                    if(old!=null) {
+                        if(!sameRecord(old,record))throw new IOException("Placement key collision with different payload: "+id);
+                        results.add(sequenceOfPlacement(id));continue;
+                    }
+                    validateEntitySpawnOwnership(id,record);
+                    if(record.entitySpawns().size()>MAX_RETAINED_ENTITY_UUIDS-projectedOwnerCount)
+                        throw capacityExceeded("entity UUID ownership index",projectedOwnerCount+(long)record.entitySpawns().size(),MAX_RETAINED_ENTITY_UUIDS);
+                    byte[] payload=encodeCurrentEvent(new JournalEvent.PlacementCommitted(sequence,record),TEST_GROUP_BYTES-weight);
+                    weight=Math.addExact(weight,payload.length);
+                    List<JournalShardedIndex.Mutation> mutations=new ArrayList<>();
+                    mutations.add(new JournalShardedIndex.Mutation("placements",id,payload,false));
+                    for(var spawn:record.entitySpawns()) {
+                        String previous=pendingOwners.putIfAbsent(spawn.stableUuid(),id);
+                        if(previous!=null&&!previous.equals(id))throw new IOException("Group entity UUID ownership collision");
+                        if(readEntitySpawnOwner(spawn.stableUuid())==null) {
+                            mutations.add(new JournalShardedIndex.Mutation("entity-owners",spawn.stableUuid().toString(),
+                                    id.getBytes(StandardCharsets.UTF_8),true));
+                            projectedOwnerCount++;
+                        }
+                    }
+                    mutations.addAll(projectedTargets.plan(id,record.targetChunks()));
+                    for(var mutation:mutations) {
+                        byte[] value=mutation.value();
+                        long rowBytes=8L+mutation.key().getBytes(StandardCharsets.UTF_8).length+value.length;
+                        if(rowBytes>TEST_GROUP_BYTES-weight)throw new JournalCapacityException("Placement group encoded plan limit");
+                        weight+=rowBytes;pendingRows.put(new GroupIndexKey(mutation.family(),mutation.key()),value);
+                    }
+                    var item=new PreparedPlacement(sequence,record,payload,List.copyOf(mutations));
+                    staged.put(id,item);prepared.add(item);ordered.addAll(mutations);frames.add(payload);results.add(sequence);
+                    sequence=Math.incrementExact(sequence);frameBytes=Math.addExact(frameBytes,HEADER_BYTES+(long)payload.length+TRAILER_BYTES);
+                }
+                if(prepared.isEmpty())return List.copyOf(results);
+                history.ensureEncodedBatchCapacity(frames);
+                JournalDiskBudget.Lease admission=JournalDiskBudget.reserveCommitted(path,frameBytes);
+                try {
+                    placementStore.preflightBatch(ordered);
+                    // appendFrameGroup owns the lease from this point.
+                    var transferred=admission;admission=null;
+                    appendFrameGroupForTest(frames,frameBytes,transferred);
+                } finally { if(admission!=null)admission.close(); }
+                try {
+                    for(var item:prepared) {
+                        String id=item.record.key().stableId();
+                        appendEncodedToHistory(item.payload);appendToPlacementStore(id,item.payload);
+                        placementCount++;
+                        publishEntitySpawnOwners(id,item.record);publishTargetPlacementIndexes(item.mutations);
+                    }
+                    nextSequence=sequence;
+                } catch(IOException|RuntimeException|Error failure) {
+                    poisoned=true;throw failure;
+                }
+                return List.copyOf(results);
+            } finally {groupLease.close();}
+        } finally {lock.unlock();}
+    }
+
+    /** Test-only bounded group write with the same rollback and retained-reservation semantics. */
+    private void appendFrameGroupForTest(List<byte[]> frames,long frameBytes,JournalDiskBudget.Lease admission)throws IOException {
+        boolean retain=false;
+        long start=-1;
+        try {
+            ensureOpen();start=channel.size();channel.position(start);
+            for(byte[] payload:frames) {
+                CRC32C crc=new CRC32C();crc.update(payload,0,payload.length);
+                ByteBuffer header=ByteBuffer.allocate(HEADER_BYTES).putInt(MAGIC).putInt(payload.length).flip();
+                ByteBuffer body=ByteBuffer.wrap(payload);
+                ByteBuffer trailer=ByteBuffer.allocate(TRAILER_BYTES).putInt((int)crc.getValue()).flip();
+                ByteBuffer[] frame={header,body,trailer};
+                while(trailer.hasRemaining())if(channel.write(frame)==0)throw new IOException("WAL group write made no progress");
+            }
+            channel.force(true);JournalCommittedDiskUsage.adjustCommitted(path,frameBytes);
+        } catch(IOException|RuntimeException|Error failure) {
+            if(start>=0)try{channel.truncate(start);channel.force(true);}
+            catch(IOException|RuntimeException|Error rollback){poisoned=true;retain=true;failure.addSuppressed(rollback);}
+            try{JournalCommittedDiskUsage.reconcileRoot();}
+            catch(IOException|RuntimeException|Error inventory){poisoned=true;retain=true;failure.addSuppressed(inventory);}
+            throw failure;
+        } finally {if(retain)admission.retain();else admission.close();}
+    }
+
     public long appendAnchorStarted(String worldKey, ChunkPos anchor) throws IOException {
         Objects.requireNonNull(worldKey, "worldKey"); Objects.requireNonNull(anchor, "anchor");
         if (worldKey.isBlank()) throw new IllegalArgumentException("worldKey is blank");
@@ -1681,8 +1809,12 @@ public final class PlacementJournal implements AutoCloseable {
     /** The v4 WAL and current spool use one event codec. The WAL adds a version octet.
      * Sharing the writer prevents divergence and retains the hard frame bound during encoding. */
     static byte[] encodeCurrentEvent(JournalEvent event) throws IOException {
+        return encodeCurrentEvent(event,MAX_FRAME);
+    }
+
+    private static byte[] encodeCurrentEvent(JournalEvent event,long maximumBytes) throws IOException {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-        try (DataOutputStream out = new DataOutputStream(new BoundedOutputStream(bytes, MAX_FRAME))) {
+        try (DataOutputStream out = new DataOutputStream(new BoundedOutputStream(bytes, Math.min(MAX_FRAME,maximumBytes)))) {
             out.writeByte(VERSION);
             JournalCheckpoint.writeEvent(out, event);
         }

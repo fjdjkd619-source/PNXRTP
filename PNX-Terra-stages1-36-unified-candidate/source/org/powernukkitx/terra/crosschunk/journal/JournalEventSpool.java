@@ -172,6 +172,22 @@ final class JournalEventSpool implements AutoCloseable {
             throw new JournalCapacityException("Event spool disk quota exceeded");
     }
 
+    /** Preflight every frame in a bounded group before any authoritative append. */
+    void ensureEncodedBatchCapacity(java.util.List<byte[]> frames) throws IOException {
+        ensureEventCapacity();
+        if (frames.size() > MAX_EVENTS - eventCount)
+            throw new JournalCapacityException("Event spool event-count limit exceeded for group");
+        long remaining = MAX_SPOOL_BYTES - bytesWritten;
+        for (byte[] frame : frames) {
+            int length = frame.length - 1;
+            if (length <= 0 || length > MAX_EVENT_BYTES)
+                throw new JournalCapacityException("Event spool record length is outside the accepted range");
+            long recordBytes = Integer.BYTES + (long) length + Integer.BYTES;
+            if (recordBytes > remaining) throw new JournalCapacityException("Event spool disk quota exceeded for group");
+            remaining -= recordBytes;
+        }
+    }
+
     long bytesWritten() {
         return bytesWritten;
     }
