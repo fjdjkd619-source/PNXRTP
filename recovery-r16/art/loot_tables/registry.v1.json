@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 40,
-  "expectedChestCount": 174,
-  "expectedEntryCount": 530,
+  "expectedFileCount": 41,
+  "expectedChestCount": 177,
+  "expectedEntryCount": 539,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -326,6 +326,14 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_zephyrglass_sky_cloister.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/runebound_liftworks.v1.authoring.json",
+      "structureId": "fantasy_runebound_liftworks",
+      "name": "Runebound Liftworks",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_runebound_liftworks.py"
     }
   ]
 }
