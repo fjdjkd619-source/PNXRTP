@@ -142,6 +142,34 @@ def sky_citadel():
     for x0,z0,x1,z1 in ((-1,5,1,9),(0,7,9,9),(7,-18,9,9),(0,-19,9,-17)):
         v.box(x0,LIFT-11,z0,x1,LIFT-11,z1,PRISM)
         v.box(x0,LIFT-10,z0,x1,LIFT-7,z1,AIR)
+    # Sculpt the underground astral hall into two distinct chambers:
+    # west guardian gallery has an opaque stepped memorial and a north
+    # row of carved recesses; east relic chamber hosts the star-chart desk.
+    # No extra light sources near the existing hostile guardian.
+    for x in (-19,-15):
+        v.box(x-1,39,-6,x+1,41,-5,CUT)
+        v.box(x-1,42,-7,x+1,42,-5,DARK)
+        v.set(x,43,-6,AMETHYST)
+    v.box(-18,39,8,-15,39,9,PRISM)
+    v.box(-17,40,9,-16,41,9,DARK)
+    v.box(15,39,-6,19,39,-5,CUT)
+    v.box(16,40,-6,18,40,-6,GOLD)
+    v.set(17,41,-6,AMETHYST)
+    for x in (12,19):
+        v.column(x,-7,39,44,COLUMN)
+        v.box(x-1,43,-7,x+1,44,-7,CUT)
+    v.box(15,39,8,19,39,9,WOOD)
+    v.set(16,40,9,BOOK);v.set(18,40,9,AMETHYST)
+    # Groundward ascent spire receives a tiered stone collar and fluted
+    # entrance shoulders; ornaments are tied to the shaft shell.
+    for side in (-1,1):
+        x=side*7
+        v.box(x-1,1,7,x+1,3,9,CUT)
+        v.column(x,8,4,12,COLUMN)
+        v.box(x-1,12,7,x+1,13,9,IVORY)
+        v.box(x-1,14,7,x+1,16,8,TEAL)
+        v.box(x-1,17,7,x+1,17,8,GOLD)
+        v.box(x,17,5,x,17,7,CUT)
     # The five-wide natural entrance extension reserves its own three air rows.
     v.a[1-v.low:4-v.low,ENTRY+v.radius,-2+v.radius:3+v.radius]=0
     v.goal('ground gate',0,1,12)
