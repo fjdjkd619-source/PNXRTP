@@ -12,7 +12,7 @@ CHESTS={
  (0,15,-18):('The canopy pollinator',[(4,'spyglass',1),(13,'diamond',1),(22,'emerald',3)])
 }
 def nacre_canopy_conservatory():
-    v=Voxels(radius=44,low=-7,high=40)
+    v=Voxels(radius=52,low=-7,high=52)
     v.box(-31,-3,-27,31,-1,27,STONE)
     v.box(-32,0,-28,32,0,28,IVORY)
     v.box(-8,0,28,8,0,36,CUT);v.box(-4,1,27,4,5,36,AIR)
@@ -87,7 +87,93 @@ def nacre_canopy_conservatory():
     supported_stair(v,-12,18,-12,-12,0,14,3,IVORY)
     v.box(-13,14,-18,13,14,-16,CUT);v.box(-13,15,-18,13,17,-16,AIR)
     v.box(-13,14,-16,-11,14,-12,CUT);v.box(-13,15,-16,-11,17,-12,AIR)
+    # Central portico is a real distinctive building volume before the
+    # glass shells: stacked open arcades on a carved foundation, tiered
+    # pointed roof, delicate sculpted floral window and gilded finials.
+    v.box(-11,-1,25,11,0,40,CUT)
+    v.box(-10,1,29,10,19,30,IVORY)
+    v.box(-6,1,28,6,9,31,AIR)
+    for z in (30,34):
+        arch(v,0,1,z,6,13,2,IVORY,GOLD)
+        v.box(-4,1,z-2,4,8,z+2,AIR)
+    for x in (-9,9):
+        pillar(v,x,34,1,22,COLUMN,TEAL)
+        v.box(x-2,22,32,x+2,23,36,CUT)
+        v.box(x-1,24,33,x+1,28,35,TEAL)
+        finial(v,x,34,29,GOLD)
+    for x in range(-7,8):
+        for dy in range(-6,7):
+            d=math.hypot(x,dy)
+            if d<=6:
+                m=IVORY if d>4.5 else PURPLE if min(abs(x),abs(dy),abs(x-dy),abs(x+dy))>1 else GOLD
+                v.box(x,17+dy,30,x,17+dy,31,m)
+    for y in range(20,30):
+        w=max(1,11-(y-20));v.box(-w-1,y,29,-w+1,y,37,TEAL);v.box(w-1,y,29,w+1,y,37,TEAL)
+    v.box(-3,30,29,3,30,37,GOLD)
+    # The glass lobes now read as distinct Victorian-fantasy masonry
+    # conservatories. Deep brass mullions, raised racing ribs and hip
+    # roof ridge bands break up the former monotonous glass surface.
+    for cx,rx,rz,h in ((0,16,24,28),(-23,10,19,17),(23,10,17,20)):
+        for k in range(8):
+            a=k*math.tau/8;prev=None
+            for yy in range(2,h-1):
+                f=math.sqrt(max(.01,1-(yy/h)**2));xx=cx+round(rx*f*math.cos(a));zz=round(rz*f*math.sin(a))
+                # Add a two-wide raised strip, anchored in the glass face.
+                if prev:
+                    v.line(prev,(xx,yy,zz),CUT,1)
+                    v.set(xx,yy,zz,GOLD if yy%4==0 else TEAL)
+                prev=(xx,yy,zz)
+        for yy in (5,11):
+            if yy>=h:continue
+            f=math.sqrt(max(.01,1-(yy/h)**2));rx1,rz1=round(rx*f),round(rz*f)
+            for k in range(96):
+                a=k*math.tau/96;x=cx+round(rx1*math.cos(a));z=round(rz1*math.sin(a))
+                v.box(x-1,yy,z-1,x+1,yy,z+1,TEAL)
+                if k%8==0:v.set(x,yy+1,z,GOLD)
+    # West and east annex entry structures have different shapes and
+    # ornament: an arcaded flower porch and a seed archive turret.
+    v.box(-38,0,12,-18,0,27,IVORY)
+    for x in (-36,-29,-21):
+        pillar(v,x,24,1,10,COLUMN,TEAL);v.set(x,11,24,LIGHT)
+        pillar(v,x,14,1,10,COLUMN,TEAL)
+    v.box(-38,11,13,-18,11,25,CUT)
+    for y in range(12,19):
+        w=max(1,7-(y-12));v.box(-38,y,19-w,-18,y,19-w+1,TEAL);v.box(-38,y,19+w-1,-18,y,19+w,TEAL)
+    v.box(-38,19,17,-18,19,21,GOLD)
+    for x in (-34,-26,-20):v.box(x-1,1,22,x+1,1,23,GARDEN);v.set(x,2,23,FLOWER)
+    v.octagon(34,12,0,0,8,CUT);v.octagon(34,12,1,15,7,IVORY,5)
+    v.octagon(34,12,1,14,4,AIR);v.box(27,1,10,30,5,14,AIR)
+    for z in (6,18):
+        for x in (31,37):pillar(v,x,z,1,15,COLUMN,TEAL);v.set(x,16,z,GOLD)
+    for yy in range(16,25):
+        rr=max(1,round(8*(1-(yy-16)/9)**.7));v.octagon(34,12,yy,yy,rr,TEAL,max(0,rr-2))
+    v.disk(34,12,25,25,3,IVORY);finial(v,34,12,26,AMETHYST)
+    for z in (9,15):v.box(37,1,z-1,37,4,z+1,BOOK);v.set(37,5,z,GOLD)
+    # Real furnished access to the west porch and the east seed turret.
+    v.box(-24,0,10,-20,0,16,CUT);v.box(-24,1,10,-20,5,16,AIR)
+    v.box(26,0,10,31,0,14,CUT);v.box(26,1,10,31,5,14,AIR)
+    # Populate the actual interior with a botanical collection rather than
+    # leaving most glass volume empty. Separate pink orchid, gold lily,
+    # blue fern and lush tree terraces use varied elevations and containers.
+    for i,(cx,cz) in enumerate(((-7,-6),(7,-6),(-7,6),(7,6),(-20,-13),(20,9))):
+        v.box(cx-2,1,cz-2,cx+2,1,cz+2,CUT)
+        v.box(cx-1,2,cz-1,cx+1,2,cz+1,GARDEN)
+        for dx,dz in ((-1,-1),(1,-1),(-1,1),(1,1)):
+            v.set(cx+dx,3,cz+dz,FLOWER if (i+dx+dz)%2==0 else LEAF2)
+        if i%2==0:
+            v.column(cx,cz,3,5,LOG);v.disk(cx,cz,5,6,2,LEAF2);v.set(cx,7,cz,FLOWER)
+        else:
+            v.column(cx,cz,3,4,COLUMN);v.set(cx,5,cz,AMETHYST if i==3 else GOLD)
+        v.set(cx-2,2,cz,TEAL);v.set(cx+2,2,cz,GOLD)
+    # Restore the original garden and upper aisle after mullion authoring.
+    v.box(-5,1,24,5,7,40,AIR)
+    v.box(-16,1,-3,-10,5,3,AIR);v.box(10,1,-3,16,5,3,AIR)
+    supported_stair(v,-12,18,-12,-12,0,14,3,IVORY)
+    v.box(-13,14,-18,13,14,-16,CUT);v.box(-13,15,-18,13,17,-16,AIR)
+    v.box(-13,14,-16,-11,14,-12,CUT);v.box(-13,15,-16,-11,17,-12,AIR)
     v.goal('garden gate',0,1,35)
+    v.goal('orchid porch',-29,1,19)
+    v.goal('seed turret archive',34,1,12)
     v.goal('central nave',0,1,3)
     v.goal('orchid keeper',-24,1,8)
     v.goal('western beds',-22,1,-6)
