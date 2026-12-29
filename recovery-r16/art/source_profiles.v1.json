@@ -1272,7 +1272,7 @@
     {
       "profileId": "jadefall_ruins",
       "sourcePath": "recovery-r16/art/flagship_jadefall_ruins.py",
-      "gitBlobSha1": "1e34f20d0d67f9b254ea999e19f65e39129b4156",
+      "gitBlobSha1": "ac1572d73ddedd3700952db1602c44ab0c10de95",
       "featureRootId": "fantasy_jadefall_ruins",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/jadefall_ruins.v1.authoring.json",
@@ -1282,12 +1282,12 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=162; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=634",
-          "route_goals=16/16 walkable and reachable; two actual guard spawner holder approaches",
-          "dimensions=102x45x91; explicit_cells=63690; occupied_nonair=58623",
-          "two exact repeated row SHA256 71708e0fe29fa2b5fdfccc109f71cbbe923a4584e58a4bc07ef5c8dd3f6329ab",
+          "terrain_clearance_applied=true; failed=[]; added=674",
+          "route_goals=18/18 walkable and reachable; original 4 chests and both spawner coordinates/types unchanged",
+          "dimensions=102x45x97; explicit_cells=69863; occupied_nonair=64104",
+          "two exact repeated row SHA256 04240e146aeb08806e29f91288cc032c8dafa1dd011d744f85beecd90f50deb6",
           "negative disconnected and water breach rejected",
-          "large ancient civilization ruin: weathered stepped pyramid with carved inner temple and accessible stair, abandoned domestic district, observation court, broken rear sanctuary, pools, buried covenant crypt, attached vegetation and irregular archaeological rubble; actual preliminary exterior inspected and further carved/ruined detailing tested"
+          "visual revision: individually founded ancient districts and organic jungle shoulders, actual three-dimensional pyramid flank masks, irregular broken ceremonial rear court, reachable east roof-fractured shrine and west weaving porch, rooted jungle growth; original 4 chests and both guard actors preserved; actual exterior and section inspected; earlier version preserved at 7c8578f9ea9f176963c81a8cd215778761c2b64b"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1657,6 +1657,58 @@
           "two exact repeated row SHA256 22d0af09268e949d50884cff3ab2ca4daa08aeb2eb84194aff6d2eca1b56fecf",
           "negative disconnected rejected",
           "visual revision: new independent fantasy theatre and puppet workshop: carved paired masks, large auditorium tiered seats and actual raised stage, sculptural hanging marionette, reachable royal viewing gallery with spiral, separate open public loggia and west costume workshop, connected backstage undercroft and secret archive, ornate fly-tower panels and colored dormers; no automated performance; actual exterior and section inspected; new independent author design, not an installed root"
+        ]
+      }
+    },
+    {
+      "profileId": "aurewind_skyport",
+      "sourcePath": "recovery-r16/art/flagship_aurewind_skyport.py",
+      "gitBlobSha1": "61849a6ac79ba5738fbd750472494726007e9311",
+      "featureRootId": "fantasy_aurewind_skyport",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/aurewind_skyport.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ],
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=75",
+          "route_goals=18/18 walkable and reachable; new chest identities and coordinates matched companion",
+          "dimensions=116x67x40; explicit_cells=45934; occupied_nonair=40413",
+          "two exact repeated row SHA256 c8fda3b4b556af70138942d156529b25395cee5f37946484a16e9fba7d125f15",
+          "negative disconnected rejected",
+          "visual revision: new independent floating port: three volumetric uneven islands with hanging roots, two distinct fixed sky-vessels whose tapered dry decks are traversable, different colored fabric envelopes and sculpted rudders/propeller-like static relief, separate cargo warehouse, port registrar, accessible spiral harbor tower, high passenger handling piers and cargo exchange, hidden anchor chapel; no invented flight or moving vehicle; actual exterior and section inspected; new independent author design, not an installed root"
+        ]
+      }
+    },
+    {
+      "profileId": "marigold_archive_stepwell",
+      "sourcePath": "recovery-r16/art/flagship_marigold_archive_stepwell.py",
+      "gitBlobSha1": "2534f3f36a2cfa06d79b209c33e5832f745514a6",
+      "featureRootId": "fantasy_marigold_archive_stepwell",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/marigold_archive_stepwell.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ],
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=121; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=73",
+          "route_goals=16/16 walkable and reachable; new chest identities and coordinates matched companion",
+          "dimensions=80x54x81; explicit_cells=69127; occupied_nonair=47370",
+          "two exact repeated row SHA256 c50661f20acff8f72a402e7118d75e6aeb56a2dd01428c67fa49994eb270d6ba",
+          "negative disconnected and water breach rejected",
+          "visual revision: new independent deep historical-inspired stepwell: four exposed decorated terraced levels, real opposed descending stairs, warm carved stone arches, geometric relief, two separate keeper's lodge/mid shrine and upper viewing pavilion, furnished low scribe chamber, bounded lower spring pool and connected hidden spring archive; no active pump or open water mechanics; actual exterior and section inspected; new independent author design, not an installed root"
         ]
       }
     }
