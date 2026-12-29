@@ -1424,6 +1424,84 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "orichalcum_orrery",
+      "sourcePath": "recovery-r16/art/flagship_orichalcum_orrery.py",
+      "gitBlobSha1": "bf39d27684306bfe530469c41cbc8958f57445f5",
+      "featureRootId": "fantasy_orichalcum_orrery",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/orichalcum_orrery.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=343",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=133x117x136; explicit_cells=264712; occupied_nonair=235086",
+          "two exact repeated row SHA256 0a5e6e3ab255e16b4dd5cc0c26bfe3c827b4e0200bca8dc5ac65673d956a05a1",
+          "negative disconnected rejected; water breach control applicable only on Blueglass",
+          "exterior and cutaway inspected from exact generated cell geometry"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "sleeping_stone_warden",
+      "sourcePath": "recovery-r16/art/flagship_sleeping_stone_warden.py",
+      "gitBlobSha1": "3eae5e7f00154096857eb5ee4e4910768c2a5a84",
+      "featureRootId": "fantasy_sleeping_stone_warden",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/sleeping_stone_warden.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=189",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=85x68x85; explicit_cells=108640; occupied_nonair=96167",
+          "two exact repeated row SHA256 7200348f618c4e0ebac42890ba156f96d1a04d1142b73fe299464af0546cc17c",
+          "negative disconnected rejected; water breach control applicable only on Blueglass",
+          "exterior and cutaway inspected from exact generated cell geometry"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "blueglass_icehouse",
+      "sourcePath": "recovery-r16/art/flagship_blueglass_icehouse.py",
+      "gitBlobSha1": "5786daf24d809cb413805cf90ab42f8d9a2fa0f0",
+      "featureRootId": "fantasy_blueglass_icehouse",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/blueglass_icehouse.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=180; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=247",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=67x39x67; explicit_cells=77393; occupied_nonair=54000",
+          "two exact repeated row SHA256 bfbac0ebc7a2a492fb705c77c3cf56e143bbf4c57f8c47025a7967bfd07bed4d",
+          "negative disconnected rejected; water breach control applicable only on Blueglass",
+          "exterior and cutaway inspected from exact generated cell geometry"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
