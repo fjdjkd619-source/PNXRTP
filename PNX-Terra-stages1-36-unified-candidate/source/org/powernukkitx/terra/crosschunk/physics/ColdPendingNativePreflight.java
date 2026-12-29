@@ -33,9 +33,10 @@ import java.util.*;
 
 /**
  * Read-only proof of a narrow actor/tile/tick-free native PENDING checkpoint.
- * Deliberately DOES NOT grant initialization, retain, replay, publication or
- * recovery rights. Physical/DB identities need to be revalidated under an
- * exclusive native ownership protocol before any such operation.
+ * The verify() observation alone DOES NOT grant initialization, retention,
+ * replay, publication or recovery rights. The explicit reservation revalidates
+ * physical/DB identities immediately before a narrow private native runtime;
+ * general recovery and publication remain deliberately closed.
  *
  * The supplied receipt must independently bind the fully canonical native
  * two-layer terrain digests below, not an ordinary WAL placement-only hash.
@@ -50,20 +51,38 @@ public final class ColdPendingNativePreflight {
     public record Proof(InitialPhysicsGroupReceipt receipt,GenerationPublicationHold hold,Map<ChunkPos,String> terrainSha256,long inspectedCells){
         public Proof{terrainSha256=Map.copyOf(terrainSha256);}
     }
-    /** A short-lived verified retention scope. It cannot initialize chunks or replay effects. */
+    /** A verified retention scope; explicit private runtime activation does not authorize public initialization or hold release. */
     public static final class Reservation implements AutoCloseable {
         private final Level.ColdGenerationReservation nativeReservation;
         private final Proof proof;
-        private Reservation(Level.ColdGenerationReservation nativeReservation,Proof proof){
-            this.nativeReservation=nativeReservation;this.proof=proof;
+        private final Level level;
+        private final List<ChunkPos> requested;
+        private final Map<ChunkPos,List<PhysicsIntent>> roots;
+        private final Map<ChunkPos,Chunk> physical;
+        private Reservation(Level.ColdGenerationReservation nativeReservation,Proof proof,Level level,
+                Collection<ChunkPos> requested,Map<ChunkPos,List<PhysicsIntent>> roots,Map<ChunkPos,Chunk> physical){
+            this.nativeReservation=nativeReservation;this.proof=proof;this.level=level;this.requested=List.copyOf(requested);
+            var copy=new TreeMap<ChunkPos,List<PhysicsIntent>>();roots.forEach((p,r)->copy.put(p,List.copyOf(r)));this.roots=Map.copyOf(copy);
+            this.physical=Map.copyOf(physical);
         }
         public Proof proof(){nativeReservation.requireExactColdOwners();return proof;}
+        /** Revalidate the checked native PENDING snapshot under the same pins
+         * immediately before entering the private runtime. This does not
+         * permit ordinary initialization or release the durable hold. */
+        public void activatePrivateRuntime()throws IOException{
+            nativeReservation.requireExactColdOwners();
+            require(verify(level,proof.receipt(),requested,roots,physical).equals(proof),"cold native proof changed before activation");
+            nativeReservation.activate();
+        }
+        public <T> T inPrivateRuntime(java.util.concurrent.Callable<T> operation)throws Exception{
+            return nativeReservation.inPrivateRuntime(operation);
+        }
         @Override public void close(){nativeReservation.close();}
     }
 
     /** Pin exactly the physical group before the checked raw snapshot. A failed
-     * proof closes the pin, never the serialized hold. No native replay is
-     * authorized by this result. */
+     * proof closes the pin, never the serialized hold. A separate verified
+     * activation is mandatory before any native runtime scope. */
     public static Reservation reserve(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical)throws IOException{
         Objects.requireNonNull(expected);
@@ -76,7 +95,7 @@ public final class ColdPendingNativePreflight {
         try{
             Proof proof=verify(level,expected,requested,independentlyClosedRoots,physical);
             reservation.requireExactColdOwners();
-            return new Reservation(reservation,proof);
+            return new Reservation(reservation,proof,level,requested,independentlyClosedRoots,physical);
         }catch(IOException|RuntimeException|Error failure){
             reservation.close();throw failure;
         }

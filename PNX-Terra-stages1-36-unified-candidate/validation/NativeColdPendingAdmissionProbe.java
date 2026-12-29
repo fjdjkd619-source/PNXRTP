@@ -32,6 +32,10 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
     static final ChunkPos TARGET=OWNERS.getFirst();
     private Level level;private Map<ChunkPos,Chunk> chunks;private InitialPhysicsGroupReceipt expected;private DB db;
     private LevelDBStorage storage;private String mode;
+    private ColdPendingNativePreflight.Reservation runtimeReservation;
+    private org.powernukkitx.level.OwnedNormalUpdateBatch runtimeBatch;
+    private boolean runtimeStarted;
+
     static void must(boolean v,String m){if(!v)throw new AssertionError(m);}
     @Override public void onEnable(){getServer().getScheduler().scheduleDelayedTask(this,()->{
         try{
@@ -186,6 +190,125 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
         for(Chunk c:chunks.values())must(!c.hasColdGenerationRecoveryPin(),"repeat close leaked pin");
         inaccessible();getLogger().info("COLD_RESERVATION_GREEN four exact owners; forced Level/provider/native eviction and replacement refused; wrong-thread/subset/raw-proof failure closed; repeat retained proof exact");
     }
+    void assertRuntimeHidden(){
+        inaccessible();
+        for(var p:OWNERS){
+            Chunk c=chunks.get(p);
+            must(c.hasPrivateColdGenerationRuntime()&&c.hasColdGenerationRecoveryPin(),"private runtime marker absent");
+            must(level.getChunk(p.x(),p.z(),false)==null,"ordinary sync cold owner exposed");
+            must(level.getChunkAsync(p.x(),p.z(),false).isCompletedExceptionally(),"ordinary async cold owner exposed");
+            must(!level.loadChunk(p.x(),p.z(),true),"ordinary generate load exposed");
+        }
+    }
+    void runtimeReceipt(InitialPhysicsGroupReceipt receipt)throws Exception{
+        for(var p:OWNERS){
+            var c=chunks.get(p);
+            must(c.getExtraData().getString(KEY).equals(receipt.encode()),"runtime receipt differs");
+            var raw=decode(db.get(LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z()),new ReadOptions().verifyChecksums(true)),false);
+            must(raw.getString(KEY).equals(receipt.encode())&&raw.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(c.requireGenerationPublicationHold().encode()),"raw runtime receipt/hold mismatch");
+        }
+    }
+    void runtimeTerrain(boolean landed)throws Exception{
+        final var domain="pnxterra-group-native-terrain-v1\0".getBytes(StandardCharsets.US_ASCII);
+        var read=new ReadOptions().verifyChecksums(true);
+        var cells=0;
+        for(var p:OWNERS){
+            var c=chunks.get(p);var hash=java.security.MessageDigest.getInstance("SHA-256");hash.update(domain);
+            var memo=new IdentityHashMap<org.powernukkitx.block.BlockState,byte[]>();var ints=ByteBuffer.allocate(20);
+            for(int sy=-4;sy<=19;sy++){
+                var section=NativeFencedInitialPhysicsGroupProbe.decode(db.get(LevelDBKeyUtil.CHUNK_SECTION_PREFIX.getKey(p.x(),p.z(),sy),read),sy);
+                for(int ly=0;ly<16;ly++)for(int z=0;z<16;z++)for(int x=0;x<16;x++)for(int layer=0;layer<2;layer++){
+                    int wx=p.x()*16+x,wz=p.z()*16+z,y=sy*16+ly;
+                    var raw=section==null?org.powernukkitx.block.BlockAir.STATE:section.getBlockState(x,ly,z,layer);
+                    var want=NativeFencedInitialPhysicsGroupProbe.pool(wx,y,wz)?NativeFencedInitialPhysicsGroupProbe.expected(wx,y,wz,layer,landed):raw;
+                    var live=c.getBlockState(x,y,z,layer);
+                    must(live.equals(want),"private actual terrain mismatch "+wx+","+y+","+wz+" layer="+layer+" want="+want+" live="+live);
+                    byte[] canonical=memo.get(raw);if(canonical==null){canonical=org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec.encode(raw);memo.put(raw,canonical);}
+                    ints.clear();ints.putInt(wx).putInt(y).putInt(wz).putInt(layer).putInt(canonical.length);
+                    hash.update(ints.array());hash.update(canonical);cells++;
+                }
+            }
+            String digest=HexFormat.of().formatHex(hash.digest());
+            must(digest.equals(expected.members().stream().filter(m->m.target().equals(p)).findFirst().orElseThrow().projectionSha256()),"durable raw terrain left PENDING baseline");
+        }
+        must(cells==786432,"full native terrain cells");
+    }
+    int runtimeLanded(){
+        int n=0;
+        for(var col:NativeFencedInitialPhysicsGroupProbe.COLUMNS){
+            var c=chunks.get(ChunkPos.fromBlock(col.x(),col.z()));
+            for(int y=NativeFencedInitialPhysicsGroupProbe.FLOOR+1;y<NativeFencedInitialPhysicsGroupProbe.FLOOR+1+col.count();y++)
+                if(c.getBlockState(col.x()&15,y,col.z()&15,0).getIdentifier().equals("minecraft:gravel"))n++;
+        }
+        return n;
+    }
+    long runtimeFalling(){
+        return chunks.values().stream().flatMap(c->c.getEntities().values().stream())
+                .filter(e->e instanceof org.powernukkitx.entity.item.EntityFallingBlock&&!e.isClosed()).count();
+    }
+    void coldRuntime(ColdPendingNativePreflight.Proof initial)throws Exception{
+        runtimeReservation=ColdPendingNativePreflight.reserve(level,expected,REQUESTED,roots(),chunks);
+        must(runtimeReservation.proof().equals(initial),"reservation proof");
+        runtimeReservation.activatePrivateRuntime();
+        assertRuntimeHidden();
+        var group=OWNERS.stream().map(chunks::get).toList();
+        try{storage.writePrivateGenerationGroupDurable(group);throw new AssertionError("ordinary storage accepted private cold runtime");}
+        catch(IOException refused){must(refused.getMessage().contains("exact retained private"),"storage refused for wrong reason");}
+        runtimeReservation.inPrivateRuntime(()->{
+            for(var p:OWNERS){
+                var c=chunks.get(p);
+                must(level.getChunkIfLoaded(p.x(),p.z())==c&&level.getChunk(p.x(),p.z(),true)==c
+                        &&level.isScopedColdGenerationOwner(c)&&!c.isInitiated()&&!c.isAvailable(),"scope identity");
+            }
+            must(level.getChunkAsync(TARGET.x(),TARGET.z(),false).isCompletedExceptionally(),"async scope exposed");
+            var ownerMap=new HashMap<Long,IChunk>();for(var p:OWNERS)ownerMap.put(Level.chunkHash(p.x(),p.z()),chunks.get(p));
+            refused(()->level.enqueueOwnedNormalUpdates(List.of(new org.powernukkitx.level.OwnedNormalUpdateBatch.Root(TARGET.x()*16+8,1,TARGET.z()*16+8)),ownerMap,()->{}),"Unsupported private cold normal material");
+            refused(()->level.getChunk(TARGET.x()-1,TARGET.z(),true),"escaped exact owners");
+            refused(()->level.getBlockState(TARGET.x()*16-1,190,TARGET.z()*16,0,false),"escaped exact owners");
+            var first=NativeFencedInitialPhysicsGroupProbe.COLUMNS.getFirst();
+            must(level.getTickCachedBlock(first.x(),first.start(),first.z(),0,false).getId().equals("minecraft:gravel"),"scoped actual terrain");
+            return null;
+        });
+        assertRuntimeHidden();
+        var first=NativeFencedInitialPhysicsGroupProbe.COLUMNS.getFirst();
+        must(level.getTickCachedBlock(first.x(),first.start(),first.z(),0,false).getId().equals("minecraft:air"),"private cached block escaped scope");
+        runtimeReceipt(expected);runtimeTerrain(false);
+        var owners=new HashMap<Long,IChunk>();for(var p:OWNERS)owners.put(Level.chunkHash(p.x(),p.z()),chunks.get(p));
+        runtimeBatch=runtimeReservation.inPrivateRuntime(()->level.enqueueOwnedNormalUpdates(
+                ROOTS.stream().map(r->new org.powernukkitx.level.OwnedNormalUpdateBatch.Root(r.x(),r.y(),r.z())).toList(),owners,()->{
+                    var running=expected.beginNativeEffects();
+                    for(var c:group){c.getExtraData().putString(KEY,running.encode());c.setChanged();}
+                    storage.writePrivateGenerationGroupDurable(group);
+                    runtimeReceipt(running);runtimeTerrain(false);
+                    runtimeStarted=true;getLogger().info("COLD_PRIVATE_RUNNING_DURABLE_BEFORE_NATIVE_EFFECT");
+                }));
+        assertRuntimeHidden();
+        getServer().getScheduler().scheduleDelayedTask(this,()->observeRuntime(0),mode.equals("cold-private-mid")?1:20);
+    }
+    void observeRuntime(int round){
+        try{
+            assertRuntimeHidden();
+            must(!runtimeBatch.hasFailed(),"private runtime batch failed");
+            long live=runtimeFalling();int landed=runtimeLanded();
+            if(mode.equals("cold-private-mid")&&live>0){
+                must(runtimeStarted,"native effect before RUNNING");runtimeReceipt(expected.beginNativeEffects());
+                ((LevelDBProvider)level.getProvider()).saveChunks(OWNERS.stream().<IChunk>map(chunks::get).toList());
+                getLogger().info("COLD_PRIVATE_MID_NATIVE_EFFECT live="+live+" landed="+landed+" public=0");return;
+            }
+            if(!runtimeStarted||!runtimeBatch.drained().isDone()||landed!=8||live!=0){
+                must(round<30,"private native effects not settled: "+landed+" "+live+" started="+runtimeStarted);
+                getServer().getScheduler().scheduleDelayedTask(this,()->observeRuntime(round+1),mode.equals("cold-private-mid")?1:20);return;
+            }
+            must(runtimeBatch.drained().join()==24&&runtimeBatch.synchronousCascadesDrained().join()==48,"exact private direct/cascade counts");
+            runtimeReceipt(expected.beginNativeEffects());runtimeTerrain(true);
+            for(var c:chunks.values())must(c.getEntities().isEmpty()&&c.getBlockEntities().isEmpty(),"unexpected private runtime actor");
+            assertRuntimeHidden();
+            getLogger().info("COLD_PRIVATE_POST_EFFECT_QUEUE ownerNormal="+level.hasQueuedNormalUpdatesForColdOwners(chunks.values())
+                    +" scheduled="+chunks.values().stream().mapToInt(c->c.getBlockUpdateScheduler().forEachPending((x,y,z,st,t)->{})).sum()
+                    +" random="+chunks.values().stream().mapToInt(c->c.getRandomBlockUpdateScheduler().forEachPending((x,y,z,st,t)->{})).sum());
+            getLogger().info("COLD_PRIVATE_NATURAL_EFFECTS_PASS direct=24 causal=48 landed=8 fullCells=786432 rawPendingBaseline=4 persistentHold=4 public=0 noRelease");
+        }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
+    }
     void run()throws Exception{
         inaccessible();
         for(var e:chunks.entrySet()){
@@ -204,6 +327,7 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
         }
         if(mode.equals("cold-running")){
             reject("running-receipt","raw common receipt is not exact PENDING");
+            runtimeTerrain(false);
             getLogger().info("COLD_PENDING_RUNNING_REFUSED");return;
         }
         var proof=verify();must(proof.inspectedCells()==786432&&proof.terrainSha256().size()==4,"exact full native proof");
@@ -215,6 +339,7 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
             getLogger().info("COLD_RESERVATION_RED observed proof loses exact owner on forced Level unload");return;
         }
         if(mode.equals("cold-reservation-green")){reservationControls(proof);return;}
+        if(Set.of("cold-private-resume","cold-private-mid").contains(mode)){coldRuntime(proof);return;}
         if(mode.equals("cold-normal-scope-red")||mode.equals("cold-normal-scope-green")){
             normalControls(proof,mode.endsWith("red"));return;
         }

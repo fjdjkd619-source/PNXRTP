@@ -457,7 +457,7 @@ public final class LevelDBStorage {
         if (!(chunk instanceof Chunk concrete) || level == null || level.isClosing()
                 || chunk.getProvider() != provider || chunk.getLevel() != level
                 || level.getChunkIfLoaded(chunk.getX(), chunk.getZ()) != chunk
-                || !concrete.isStorageResolved() || concrete.isDiscarded() || !chunk.isInitiated() || !chunk.isLoaded()
+                || !concrete.isStorageResolved() || concrete.isDiscarded() || (!chunk.isInitiated()&&!level.isScopedColdGenerationOwner(chunk)) || !chunk.isLoaded()
                 || !concrete.isGenerationPublicationPending() || chunk.getGenerationState() != ChunkGenerationState.COMPLETE
                 || !level.isChunkInUse(Level.chunkHash(chunk.getX(), chunk.getZ()))) {
             throw new IOException("Generation group participant is not an exact retained private COMPLETE chunk");

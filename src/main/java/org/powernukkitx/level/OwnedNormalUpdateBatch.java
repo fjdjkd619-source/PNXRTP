@@ -17,6 +17,7 @@ public final class OwnedNormalUpdateBatch implements AutoCloseable {
     public record Root(int x,int y,int z) {}
     @FunctionalInterface public interface BeforeFirstEffect { void run() throws Exception; }
     private final Map<Long,IChunk> owned;
+    private final Level.ColdGenerationReservation coldReservation;
     private final BeforeFirstEffect before;
     private final int total;
     private final CompletableFuture<Integer> drained=new CompletableFuture<>();
@@ -28,12 +29,16 @@ public final class OwnedNormalUpdateBatch implements AutoCloseable {
     private int processed;
 
     OwnedNormalUpdateBatch(Map<Long,IChunk> exactOwned,int count,BeforeFirstEffect before){
-        this.owned=Map.copyOf(exactOwned);
+        this(exactOwned,count,before,null);
+    }
+    OwnedNormalUpdateBatch(Map<Long,IChunk> exactOwned,int count,BeforeFirstEffect before,Level.ColdGenerationReservation coldReservation){
+        this.owned=Map.copyOf(exactOwned);this.coldReservation=coldReservation;
         if(owned.isEmpty()||count<1)throw new IllegalArgumentException("Empty owned normal batch");
         this.total=count;this.before=Objects.requireNonNull(before,"before");
     }
 
     IChunk expectedChunk(long hash){return owned.get(hash);}
+    Level.ColdGenerationReservation coldReservation(){return coldReservation;}
     synchronized boolean beginEffect() throws Exception{
         if(failed||drained.isDone())return false;
         if(!started){

@@ -158,6 +158,9 @@ public class Chunk implements IChunk {
     private volatile boolean deferredBiomeSnowRefresh;
     // Runtime-only pin for a verified cold recovery reservation. Never a publication or effect permission.
     private volatile Object coldRecoveryPin;
+    // Internal initialized runtime without the public initialization lifecycle.
+    // The persistent publication hold is still authoritative.
+    private volatile boolean privateColdRecoveryRuntime;
     private volatile boolean discarded;
     private volatile boolean storageResolved = true;
     private volatile boolean statesUpgraded;
@@ -1817,12 +1820,41 @@ public class Chunk implements IChunk {
                 && requireGenerationPublicationHold().equals(hold);
     }
 
+    /** Enter the private empty-owner runtime without provider callbacks,
+     * entity/tile hydration, ordinary initialization, or availability. */
+    @ApiStatus.Internal
+    public synchronized void activateColdGenerationRecovery(Object token,GenerationPublicationHold hold){
+        if(!matchesColdGenerationRecovery(token,hold) || !getLevel().getServer().isPrimaryThread())
+            throw new IllegalStateException("Invalid cold runtime activation");
+        privateColdRecoveryRuntime=true;
+        isInit=true;
+    }
+
+    /** Used only to unwind an all-or-nothing activation before any scope opens. */
+    @ApiStatus.Internal
+    public synchronized void cancelColdGenerationActivation(Object token){
+        if(coldRecoveryPin!=token || !privateColdRecoveryRuntime || !persistentGenerationHold)
+            throw new IllegalStateException("Invalid cold runtime activation rollback");
+        isInit=false;
+        privateColdRecoveryRuntime=false;
+    }
+
+    @ApiStatus.Internal
+    public synchronized boolean matchesPrivateColdGenerationRuntime(Object token,GenerationPublicationHold hold){
+        return token!=null && coldRecoveryPin==token && privateColdRecoveryRuntime && isInit
+                && persistentGenerationHold && !discarded && !available && storageResolved && isGenerationComplete()
+                && requireGenerationPublicationHold().equals(hold);
+    }
+
+    @ApiStatus.Internal
+    public boolean hasPrivateColdGenerationRuntime(){return privateColdRecoveryRuntime;}
+
     @ApiStatus.Internal
     public boolean hasColdGenerationRecoveryPin(){return coldRecoveryPin!=null;}
 
     @ApiStatus.Internal
     public synchronized void unpinColdGenerationRecovery(Object token){
-        if(token==null || coldRecoveryPin!=token)throw new IllegalStateException("Foreign cold recovery pin");
+        if(token==null || coldRecoveryPin!=token || privateColdRecoveryRuntime)throw new IllegalStateException("Foreign or active cold recovery pin");
         coldRecoveryPin=null;
     }
 
@@ -1902,7 +1934,7 @@ public class Chunk implements IChunk {
 
     @Override
     public boolean isInitiated() {
-        return isInit;
+        return isInit&&!privateColdRecoveryRuntime;
     }
 
     @Override

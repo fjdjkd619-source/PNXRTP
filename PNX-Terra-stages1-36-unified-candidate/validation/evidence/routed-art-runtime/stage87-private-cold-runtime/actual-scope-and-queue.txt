@@ -1,0 +1,7 @@
+cold-private-resume/cold-private-resume.log:>   13:43:39 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_RUNNING_DURABLE_BEFORE_NATIVE_EFFECT
+cold-private-resume/cold-private-resume.log:>   13:43:44 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_POST_EFFECT_QUEUE ownerNormal=true scheduled=0 random=0
+cold-private-resume/cold-private-resume.log:>   13:43:44 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_NATURAL_EFFECTS_PASS direct=24 causal=48 landed=8 fullCells=786432 rawPendingBaseline=4 persistentHold=4 public=0 noRelease
+cold-private-resume-cold/cold-running.log:>   13:43:52 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PENDING_RUNNING_REFUSED
+cold-private-mid/cold-private-mid.log:>   13:43:59 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_RUNNING_DURABLE_BEFORE_NATIVE_EFFECT
+cold-private-mid/cold-private-mid.log:>   13:43:59 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_MID_NATIVE_EFFECT live=8 landed=0 public=0
+cold-private-mid-cold/cold-running.log:>   13:44:06 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PENDING_RUNNING_REFUSED
