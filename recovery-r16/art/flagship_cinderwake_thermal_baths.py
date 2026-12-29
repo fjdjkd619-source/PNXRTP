@@ -11,10 +11,21 @@ CHESTS={
 SPAWNERS={}
 
 def thermal_baths():
-    v=Voxels(radius=38,low=-12,high=40)
+    v=Voxels(radius=55,low=-15,high=58)
     # stepped terrain plinth and wall-recessed lower archive
+    # irregular geothermal rock terraces, broken old masonry and mineral colour seams
+    for yy,r in ((-12,20),(-9,25),(-6,30),(-3,33)):
+        v.octagon(0,0,yy,yy+2,r,BASALT if yy<-3 else DARK)
     v.box(-29,-3,-23,29,0,23,DARK)
-    v.box(-28,0,-22,28,0,22,STONE)
+    v.box(-28,0,-22,28,0,22,ANDESITE)
+    for x in range(-27,28):
+        for z in range(-21,22):
+            if (x*7+z*13)%17==0:v.set(x,0,z,MOSS)
+            elif (abs(x)%6 in (0,1) and abs(z)%6 in (0,1)):v.set(x,0,z,IVORY)
+    for cx,cz,h in ((-31,-17,4),(-32,5,3),(30,-10,5),(29,19,4)):
+        for y in range(-7,h+1):
+            v.octagon(cx,cz,y,y,max(2,8-(y+7)//2),BASALT if y<h else MOSS)
+        v.column(cx,cz,h+1,h+5,LOG);v.disk(cx,cz,h+5,h+6,3,LEAF2)
     v.box(-10,-8,-8,10,-4,15,SLATE)
     v.box(-8,-5,-6,8,-2,13,AIR)
     v.box(-8,-6,-6,8,-6,13,CUT)
@@ -38,15 +49,28 @@ def thermal_baths():
     # central domed hot bath ring, deep masonry and filigree
     v.disk(0,0,1,10,11,CUT,9)
     v.disk(0,0,11,11,12,IVORY,9)
-    for y,r in ((12,11),(13,10),(14,10),(15,9),(16,8),(17,7),(18,6),(19,5),(20,4),(21,3),(22,2)):
-        v.disk(0,0,y,y,r,COPPER if y%3 else CUT,max(1,r-2))
-    v.disk(0,0,23,23,3,GOLD)
-    finial(v,0,0,24,COPPER)
+    # high elliptical copper lantern vault with alternating translucent amber panes and carved ribs
+    last=12
+    for y in range(12,31):
+        r=max(2,round(11*math.sqrt(max(.035,1-((y-14)/17)**2))))
+        v.disk(0,0,y,y,r,'orange_stained_glass',max(1,r-2))
+        if r<last:v.disk(0,0,y,y,last,'orange_stained_glass',r)
+        for x,z in circle_points(0,0,r):
+            a=math.atan2(z,x)
+            if abs(math.sin(a*6))<.32:v.set(x,y,z,COPPER)
+            elif (y+round(a*7))%6==0:v.set(x,y,z,IVORY)
+        if y in (12,19,25):v.disk(0,0,y,y,r+1,CUT,r)
+        last=r
+    v.disk(0,0,29,31,4,COPPER);v.column(0,0,32,36,GOLD)
     for i,(dx,dz) in enumerate(((0,-10),(10,0),(0,10),(-10,0),(7,-7),(7,7),(-7,7),(-7,-7))):
         pillar(v,dx,dz,1,11,COLUMN,DARK)
-        for y in range(12,21):
-            p=(round(dx*(22-y)/11),round(dz*(22-y)/11))
-            v.set(p[0],y,p[1],IVORY)
+        prev=(dx,11,dz)
+        for y in range(12,31):
+            rr=math.sqrt(max(.05,1-((y-14)/17)**2))
+            x=round(dx*rr);z=round(dz*rr)
+            q=(x,y,z);v.line(prev,(prev[0],y,prev[2]),IVORY);v.line((prev[0],y,prev[2]),(x,y,prev[2]),IVORY);v.line((x,y,prev[2]),q,IVORY)
+            prev=q
+        v.line(prev,(prev[0],31,prev[2]),IVORY);v.line((prev[0],31,prev[2]),(0,31,prev[2]),IVORY);v.line((0,31,prev[2]),(0,31,0),IVORY)
     for z in (-10,10):
         arch(v,0,1,z,3,7,2,IVORY,COPPER)
     for x in (-9,9):
@@ -72,9 +96,22 @@ def thermal_baths():
         v.box(-26,4,z-1,-25,7,z+1,ICE)
         v.box(-27,3,z-2,-25,3,z+2,IVORY)
         v.box(-27,8,z-2,-25,8,z+2,COPPER)
-    for dy in range(7):
-        v.box(-27+dy,10+dy,-12,-12-dy,10+dy,11,COPPER if dy%2==0 else DARK)
-    v.box(-21,17,-12,-18,17,11,GOLD)
+    # distinct long timbered reception roof; loft and dormers are functional
+    for y in range(10,22):
+        rx=max(1,round(8*math.sqrt(max(.03,1-((y-10)/12)**2))))
+        v.box(-20-rx,y,-12,-20+rx,y,11,'spruce_planks')
+        if rx>2:v.box(-19-rx,y,-11,-21+rx,y,10,AIR)
+        v.box(-20-rx,y,-12,-20+rx,y,-12,COPPER)
+    v.box(-22,21,-12,-18,22,11,COPPER)
+    v.box(-24,10,-8,-16,10,8,WOOD)
+    stair(v,-24,8,-24,-4,1,10,width=2,m=WOOD)
+    v.box(-25,11,-6,-23,14,-2,AIR)
+    v.box(-25,11,-5,-16,13,7,AIR)
+    for z in (-5,4):
+        v.box(-17,11,z-2,-15,14,z+2,COPPER)
+        v.box(-16,12,z-1,-15,13,z+1,ICE)
+        v.box(-18,15,z-3,-14,15,z+3,DARK)
+    v.goal('reception loft',-21,11,6)
     v.box(-22,2,5,-18,2,7,WOOD)
     v.box(-24,2,-7,-24,5,5,BOOK)
     for z in (-4,3):v.set(-23,2,z,LIGHT)
@@ -130,6 +167,93 @@ def thermal_baths():
         y=5 if x>8 and -17<=z<=20 else 1
         v.box(x-1,y,z-1,x+1,y,z+1,IVORY)
         v.set(x,y+1,z,GARDEN);v.set(x,y+2,z,LEAF2)
+    # elaborate carved east terrace: open side bays, relief columns, garden and accessible spring shrine
+    for z in (-14,-9,12,17):
+        for x in (11,25):
+            pillar(v,x,z,5,12,COLUMN,COPPER)
+        v.box(10,12,z-2,26,12,z+2,CUT)
+        v.box(11,13,z-1,25,13,z+1,COPPER)
+    for x in (10,26):
+        for z in range(-14,18,5):
+            v.box(x-1,5,z-2,x+1,5,z+2,CUT)
+            v.box(x-1,6,z-1,x+1,6,z+1,WOOD);v.set(x,7,z,LANTERN)
+    # additional small contained mineral water pools on lower terraced rocks
+    for cx,cz in ((-31,10),(29,-22)):
+        v.box(cx-4,-3,cz-4,cx+4,-3,cz+4,PRISM)
+        v.box(cx-4,-2,cz-4,cx+4,-2,cz+4,STONE)
+        v.box(cx-3,-2,cz-3,cx+3,-2,cz+3,WATER)
+        v.box(cx-4,-1,cz-4,cx+4,-1,cz-4,CUT);v.box(cx-4,-1,cz+4,cx+4,-1,cz+4,CUT)
+        for x in (cx-4,cx+4):v.box(x,-1,cz-4,x,-1,cz+4,CUT)
+    stair(v,-31,20,-31,14,0,-2,width=3,m=STONE)
+    for z in range(14,21):
+        y=round((20-z)*-2/6);v.box(-32,-7,z,-30,y-1,z,STONE)
+    v.goal('mineral pool overlook',-31,-1,14)
+    # soaring facade on the hot bath and ornate external ribs
+    for dx,dz in ((11,0),(-11,0),(0,11),(0,-11)):
+        for q in (-2,2):
+            x=dx+(q if not dx else 0);z=dz+(q if not dz else 0)
+            pillar(v,x,z,1,11,IVORY,COPPER)
+            v.box(x-1,8,z-1,x+1,9,z+1,AMETHYST)
+    for x in (-5,5):
+        for z in (14,21):
+            v.box(x-2,0,z-2,x+2,0,z+2,GARDEN)
+            v.column(x,z,1,5,LOG);v.disk(x,z,5,6,3,LEAF2)
+    # layered bath-house portico with carved reliefs and changing-room benches
+    for z in (-8,-1,6):
+        x=-26
+        v.box(x-1,3,z-2,x-1,8,z+2,BRICK)
+        v.box(x-2,4,z-1,x-2,7,z+1,'orange_stained_glass')
+        v.box(x-3,3,z-2,x-1,3,z+2,IVORY)
+        v.box(x-3,8,z-2,x-1,8,z+2,COPPER)
+    for x in (-25,-19,-13):
+        for z in (10,13):pillar(v,x,z,1,7,LOG,CUT)
+        v.box(x-2,7,9,x+2,8,14,WOOD);v.box(x-1,9,10,x+1,9,13,COPPER)
+        v.box(x-1,1,12,x+1,1,13,WOOD)
+    # outdoor mineral bath awnings with planted borders and short stair descent
+    for cx,cz in ((-31,10),(29,-22)):
+        for x in (cx-4,cx+4):
+            for z in (cz-4,cz+4):pillar(v,x,z,-1,5,LOG,IVORY)
+        for z in range(cz-5,cz+6):
+            rr=5;yy=6+round(3*(1-((z-cz)/rr)**2))
+            v.box(cx-5,yy-1,z,cx+5,yy,z,COPPER if z%3 else CUT)
+        v.box(cx-5,-1,cz-5,cx+5,-1,cz-5,GARDEN)
+    # reception gable composition: recessed tall multi-light tracery, diagonal exposed beams and two dormers
+    for z in (-12,11):
+        for x in (-24,-20,-16):
+            ymax=17 if x==-20 else 14
+            v.box(x-1,12,z,x+1,ymax,z,ICE)
+            v.box(x,12,z,x,ymax,z,LOG)
+            v.box(x-2,11,z-1,x+2,11,z+1,IVORY)
+        v.line((-27,10,z),(-20,21,z),IVORY)
+        v.line((-13,10,z),(-20,21,z),IVORY)
+        v.box(-23,18,z,-17,18,z,COPPER)
+    for z in (-5,5):
+        cx=-26
+        v.box(cx-2,13,z-2,cx+2,17,z+2,WOOD)
+        v.box(cx-2,14,z-1,cx+1,16,z+1,ICE)
+        for j in range(3):v.box(cx-3+j,18+j,z-3+j,cx+3-j,18+j,z+3-j,COPPER if j%2==0 else DARK)
+        v.box(cx-3,13,z-3,cx-2,13,z+3,IVORY)
+    # naturalised outer cliff edge: variable, irregular mineral spurs rather than another uniform podium
+    for cx,cz,rx,rz,h in ((-24,-24,8,7,-1),(20,-24,9,6,0),(-29,20,6,8,0),(26,21,7,7,-1)):
+        for y in range(-13,h+1):
+            fac=((y+14)/(h+14))**.64
+            for x in range(cx-rx,cx+rx+1):
+                for z in range(cz-rz,cz+rz+1):
+                    edge=(x-cx)**2/(rx*rx)+(z-cz)**2/(rz*rz)
+                    uneven=.16*math.sin(x*.71+z*.43)+.11*math.cos(z*1.23-x*.23)
+                    if edge<fac+uneven and not v.at(x,y,z):
+                        v.set(x,y,z,MOSS if y==h and (x+z)%4==0 else BASALT if (x+y+z)%5 else DARK)
+    # deep masonry niches in old terrace facade; clear only outer wall, retain internal support
+    for cx in (-23,-14,14,21):
+        v.box(cx-2,-3,-23,cx+2,-1,-23,AIR)
+        v.box(cx-1,-2,-22,cx+1,-1,-22,AMETHYST)
+        for x in (cx-3,cx+3):v.column(x,-24,-4,-1,CUT)
+        v.box(cx-3,-1,-24,cx+3,-1,-24,COPPER)
+    stair(v,-11,-33,-11,-23,-5,0,width=3,m=STONE)
+    for z in range(-33,-22):
+        y=round((z+33)*5/10)-5
+        v.box(-12,-10,z,-10,y-1,z,STONE)
+    v.goal('outer cliff stair',-11,-4,-33)
     for name,x,y,z in [('Spring steps',0,1,-22),('Central hot bath approach',0,1,-8),('West reception',-17,2,-8),('East cooling terrace',15,5,-10),('Pilgrim resting court',16,5,9),('Sealed spring archive',0,-5,6)]:
         v.goal(name,x,y,z)
     for (x,y,z),(name,loot) in CHESTS.items():
