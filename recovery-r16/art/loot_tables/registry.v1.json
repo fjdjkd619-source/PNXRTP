@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 52,
-  "expectedChestCount": 219,
-  "expectedEntryCount": 665,
+  "expectedFileCount": 53,
+  "expectedChestCount": 222,
+  "expectedEntryCount": 674,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -422,6 +422,14 @@
       "tableCount": 5,
       "entryCount": 15,
       "sourcePath": "recovery-r16/art/flagship_tidebreak_harbour.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/thornsorrow_gaol.v1.authoring.json",
+      "structureId": "fantasy_thornsorrow_gaol",
+      "name": "Thornsorrow Gaol",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_thornsorrow_gaol.py"
     }
   ]
 }
