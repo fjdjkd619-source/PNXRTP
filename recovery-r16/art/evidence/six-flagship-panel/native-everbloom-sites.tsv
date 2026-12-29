@@ -1,0 +1,8 @@
+seed	x	y	z	biome	verdict	unstable_or_unsupported_below_final_foot	goals	reads	writes	support	base_chunks	last_guard_read
+20261227	-12568	71	-13583	CLOUD_FOREST	REFUSED	0	0	761	0	0	10	Pos[x=-25, y=-9, z=-26]:minecraft:water
+20261227	13069	65	-13473	BAMBOO_JUNGLE	REFUSED	0	0	632	0	0	6	Pos[x=10, y=-10, z=9]:minecraft:water
+20261227	-224	77	21276	BAMBOO_JUNGLE	REFUSED	0	0	66	0	0	4	Pos[x=8, y=-15, z=-13]:minecraft:water
+20261227	-25711	106	-17066	BAMBOO_JUNGLE	REFUSED	0	0	13	0	0	2	Pos[x=-7, y=-22, z=-14]:minecraft:air
+20261227	-31358	68	21682	SEQUOIA_FOREST	GUARD_AND_ROUTE_PASS	0	28	563271	279737	3	119	-
+20261228	-2509	66	5707	BAMBOO_JUNGLE	REFUSED	0	0	805	0	0	17	Pos[x=12, y=-5, z=-38]:minecraft:sand
+20261228	5345	94	6690	SEQUOIA_FOREST	GUARD_AND_ROUTE_PASS	0	28	563484	279808	74	120	-
