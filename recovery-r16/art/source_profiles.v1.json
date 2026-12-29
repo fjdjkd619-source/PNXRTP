@@ -608,7 +608,7 @@
     {
       "profileId": "rookscar_bastion",
       "sourcePath": "recovery-r16/art/flagship_rookscar_bastion.py",
-      "gitBlobSha1": "18f7ad08238e4308e3ae55688a50fe555e9c07a2",
+      "gitBlobSha1": "d8d2c0bc69e07f2a387cf3f014dc29d376c5f991",
       "featureRootId": "fantasy_rookscar_bastion",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/rookscar_bastion.v1.authoring.json",
@@ -617,12 +617,12 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
+          "water_cells=0; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=65",
-          "route_goals=9/9 walkable and reachable",
-          "dimensions=87x75x61; explicit_cells=98997; occupied_nonair=68976",
-          "deep redesign: asymmetric inhabited roof turrets, stepped command pavilion, projecting layered carved curtain walls, buttress roots, double portal and heraldic seal, lowered open barracks verandah; old routes restored after roof mass carving",
-          "authored isometric render visually inspected, still no native/client/final artistic acceptance"
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=87x75x61; explicit_cells=98997; occupied_nonair=69498",
+          "two exact repeated row SHA256 83d07c720e937cf0a3a48cf51a4124b22fa6c687ddfa798aa1bb5bda585cf848",
+          "Negative disconnected rejected. Existing Rookscar fortification, road, marshal chamber and three chest identities retained, actual barracks mezzanine record room and concealed escape planning cell."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2522,6 +2522,60 @@
           "two exact repeated row SHA256 b6fd3b51beed68bc1cecc4b1b593b5bf73e9b30a47113d50e6226064bf308d44",
           "negative disconnected and water breach rejected",
           "Pentaradial coastal guild, five rooted arms with freight shelters, carved star-shaped roof, separate fish market and dockmaster office, actual navigation gallery, 57 contained tide-pool water cells and hidden lower vault. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "cypress_nine_tier_pagoda",
+      "sourcePath": "recovery-r16/art/flagship_cypress_nine_tier_pagoda.py",
+      "gitBlobSha1": "1e2fabd63a9232e3e3024c5f0bdeb44f8ed96a77",
+      "featureRootId": "fantasy_cypress_nine_tier_pagoda",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/cypress_nine_tier_pagoda.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=0",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=45x92x54; explicit_cells=71518; occupied_nonair=30042",
+          "occupied_bounds=[-22,-9,-22,22,82,31]",
+          "two exact repeated row SHA256 8152d1f968085d90575e4e752149f1642fdd117a507e96b64d585242428b2441",
+          "negative disconnected rejected",
+          "Nine distinct stacked East Asian cinnabar timber tiers with dark upturned eaves, gold bracket ends, processional torii and bonsai gardens, actual accessible mapped lower four levels via stairways, secret ancestor crypt; upper decorative tiers not claimed accessible. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "dawnforge_anvil_guild",
+      "sourcePath": "recovery-r16/art/flagship_dawnforge_anvil_guild.py",
+      "gitBlobSha1": "e544393b8f040ffef63119855f676e868b1bf252",
+      "featureRootId": "fantasy_dawnforge_anvil_guild",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/dawnforge_anvil_guild.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=42",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=89x58x46; explicit_cells=72115; occupied_nonair=40122",
+          "occupied_bounds=[-48,-9,-20,40,48,25]",
+          "two exact repeated row SHA256 4dad8792efe26e5642d726e61ac06e894eea7f0c8cc7149fa92c7b84540bdc10",
+          "negative disconnected rejected",
+          "Colossal sculptural blackstone anvil with diagonal hammer, dark metal roof and copper bands, distinct casting and trade wings, sculpted chimneys, usable pattern gallery and hidden alloy archive. Static forge imagery, no machine logic. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
