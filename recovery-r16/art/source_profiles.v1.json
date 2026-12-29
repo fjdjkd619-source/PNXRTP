@@ -291,17 +291,25 @@
     {
       "profileId": "worldheart_suspended",
       "sourcePath": "recovery-r16/art/flagship_worldheart_suspended.py",
-      "gitBlobSha1": "ba726f3f6a90b8efa3a60da80158e123cc920e57",
+      "gitBlobSha1": "ab99c529fbc831c45097d793547c3decb29074d0",
       "featureRootId": "fantasy_worldheart_suspended_forge",
       "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/worldheart_suspended.v1.authoring.json",
       "expectedChestCount": 6,
       "evidence": {
-        "status": "draft_unaccepted",
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=68",
+          "route_goals=27/27 walkable and reachable",
+          "occupied_nonair=145687",
+          "exact imported forge source blob a139f7183cdc2e84c6672686b3dd25078df0100c",
+          "pilgrim shrine and distinct ore memorial flanking entrance without obstruction"
+        ],
         "claims": [
-          "source tracked",
-          "author-side loot companion present",
-          "not native/client artistic acceptance"
+          "synthetic author geometry only",
+          "no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
     },
