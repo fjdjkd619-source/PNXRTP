@@ -3,6 +3,7 @@ Independent authoring study, not a registered feature. No ocean physics claim.
 """
 from architecture import *
 from architecture_study03 import supported_stair
+from architecture_study08 import supported_spiral
 ROOT='fantasy_pearlbreak_shipyard'
 CHESTS={
     (-25,1,-13):('Pearlbreak shipwright ledger',[(4,'iron_ingot',4),(13,'emerald',3),(22,'book',1)]),
@@ -221,7 +222,41 @@ def pearlbreak_shipyard():
         v.box(x,y,13,x,21,14,WHITE)
     # Cargo shelving rests on an actual solid longitudinal hold beam.
     v.box(1,-4,-9,3,-3,9,WOOD)
+    # Signal lighthouse now has an actual internal spiral and physical
+    # lookout platform, not an inaccessible decorative tower.
+    v.octagon(28,-18,28,28,5,CUT)
+    supported_spiral(v,28,-18,0,28,2)
+    cells=[(x,-2) for x in range(-2,3)]+[(2,z) for z in range(-1,3)]+[(x,2) for x in range(1,-3,-1)]+[(-2,z) for z in range(1,-2,-1)]
+    for i,y in enumerate(range(0,29)):
+        dx,dz=cells[i%len(cells)];v.box(28+dx,y+1,-18+dz,28+dx,y+3,-18+dz,AIR)
+    v.box(25,28,-21,31,28,-15,CUT)
+    v.box(25,29,-21,31,31,-15,AIR)
+    for i,y in enumerate(range(0,29)):
+        dx,dz=cells[i%len(cells)];v.box(28+dx,y+1,-18+dz,28+dx,y+3,-18+dz,AIR)
+    v.box(19,0,-20,26,0,-17,CUT);v.box(19,1,-20,26,4,-17,AIR)
+    v.column(20,-21,0,5,LOG)
+    for x,z in ((25,-20),(31,-16)):
+        v.box(x-1,29,z-1,x+1,29,z+1,WOOD);v.set(x,30,z,LANTERN)
+    # Customs counting mezzanine and actual interior stair.
+    v.box(22,7,10,34,7,23,WOOD)
+    v.box(22,8,10,34,11,23,AIR)
+    supported_stair(v,32,24,32,12,0,7,3,IVORY)
+    v.box(31,7,10,33,7,12,CUT);v.box(31,8,10,33,10,12,AIR)
+    for z in range(24,11,-1):
+        y=round((24-z)*7/12)
+        v.box(31,y+1,z,33,y+3,z,AIR)
+    for x,z in ((25,12),(28,19)):
+        v.box(x-1,8,z-1,x+1,8,z+1,WOOD);v.set(x,9,z,LANTERN)
+    v.box(22,8,12,22,10,19,BOOK)
+    # Vessel cabin map table and carved stern window/rear supports.
+    for x in (-5,5):
+        v.box(x,9,16,x,12,17,ICE)
+        v.box(x-1,8,16,x+1,8,18,CUT)
+        v.box(x-1,13,16,x+1,13,18,GOLD)
+    v.box(-2,7,11,2,7,12,WOOD);v.set(0,8,11,LANTERN)
     v.goal('shore entrance',0,1,35)
+    v.goal('signal tower lookout',28,29,-17)
+    v.goal('customs counting mezzanine',28,8,14)
     v.goal('wharf workshop porch',-29,1,6)
     v.goal('harbour guild meeting room',29,1,31)
     v.goal('vessel hold',-2,-1,0)
