@@ -982,6 +982,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "zephyrglass_sky_cloister",
+      "sourcePath": "recovery-r16/art/flagship_zephyrglass_sky_cloister.py",
+      "gitBlobSha1": "f5d6a5fc777fb69f7828d992a615fb459edfc322",
+      "featureRootId": "fantasy_zephyrglass_sky_cloister",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/zephyrglass_sky_cloister.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=180",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=82x59x36; explicit_cells=28622; occupied_nonair=24377",
+          "two exact repeated row SHA256 f7a6d805650d38b7d6109d62f62f5161d6917b90ab5312d1c2fd7427fbf2a23f",
+          "negative disconnected rejected",
+          "three genuine staggered floating geological masses; ramps with supported handrails, monastic library and cloister, orchard pergola, deep carved astronomy tower, concealed root chapel inside tapering hanging spur; preliminary render and revised detail tested"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
