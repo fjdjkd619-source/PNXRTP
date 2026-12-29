@@ -12,7 +12,7 @@
       "id": "worldheart_forge:cache-1",
       "version": 1,
       "chest": {
-        "name": "Ore Survey Cache",
+        "name": "Ore survey cache",
         "pos": [
           -37,
           1,
@@ -94,7 +94,7 @@
       "id": "worldheart_forge:cache-2",
       "version": 1,
       "chest": {
-        "name": "Master Smith Supply",
+        "name": "Master smith supply",
         "pos": [
           37,
           1,
@@ -176,7 +176,7 @@
       "id": "worldheart_forge:cache-3",
       "version": 1,
       "chest": {
-        "name": "Cinder Guardian Treasury",
+        "name": "Cinder guardian treasury",
         "pos": [
           -20,
           -15,
@@ -258,7 +258,7 @@
       "id": "worldheart_forge:cache-4",
       "version": 1,
       "chest": {
-        "name": "Worldheart Relic",
+        "name": "Worldheart relic",
         "pos": [
           20,
           -15,
@@ -340,7 +340,7 @@
       "id": "worldheart_forge:cache-5",
       "version": 1,
       "chest": {
-        "name": "Crane Master Cache",
+        "name": "Crane master cache",
         "pos": [
           -42,
           37,
@@ -422,7 +422,7 @@
       "id": "worldheart_forge:cache-6",
       "version": 1,
       "chest": {
-        "name": "High Altar of Embers",
+        "name": "High altar of embers",
         "pos": [
           42,
           37,
