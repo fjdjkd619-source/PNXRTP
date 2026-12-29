@@ -329,6 +329,26 @@ def colossus():
             v.column(x+side,z,92,98,TEAL if z<0 else CUT)
             v.box(x-side,91,z-1,x-side,91,z+1,GOLD)
             v.box(x-side,99,z-1,x-side,99,z+1,CUT)
+    # Raised layered shield bas-relief, a unique monumental face rather
+    # than a flat colored heraldic picture. Brass petals form a recessed
+    # prismatic center and step out into four accented bosses.
+    for k in range(8):
+        a=k*math.tau/8
+        for t in range(3,10):
+            x=-53+round(t*math.cos(a));y=45+round(t*.85*math.sin(a))
+            v.box(x,y,16,x,y,17,GOLD if t%3==0 else IVORY)
+            if t==8:v.set(x,y,18,TEAL if k%2 else AMETHYST)
+    for dx,dy in ((-8,0),(8,0),(0,-7),(0,7)):
+        v.box(-53+dx-1,45+dy-1,16,-53+dx+1,45+dy+1,17,IVORY)
+        v.set(-53+dx,45+dy,18,AMETHYST)
+    # Right gauntlet art: a maker's inlaid control desk and a crystal core
+    # held by mechanical ribs. Keep the existing z=-1 walk lane unmodified.
+    v.box(49,43,4,56,43,5,SLATE)
+    v.box(50,44,4,55,44,4,GOLD)
+    for x in (50,53,55):
+        v.set(x,45,4,AMETHYST if x==53 else CYAN)
+    v.box(55,43,-5,57,43,-4,CUT)
+    v.column(56,-5,44,47,IVORY);v.set(56,48,-5,LIGHT)
     # Add actors last and guarantee two clear adjacent approach cells.
     for pos,m in [*((p,'chest')for p in CHESTS),*((p,'mob_spawner')for p in SPAWNERS),(TRIAL,'trial_spawner'),(VAULT,'vault')]:
         x,y,z=pos;v.box(x-1,y-1,z-1,x+1,y-1,z+1,CUT);v.box(x-1,y,z-1,x+1,y+2,z+1,AIR);v.set(x,y,z,m)
