@@ -53,7 +53,8 @@ public final class FlagshipRiftLootWitness {
         boolean hourglass=root.equals("fantasy_glasshouse")&&expectedActors==11;
         boolean astral=root.equals("fantasy_astral_gate")&&expectedActors==11;
         boolean hollow=root.equals("fantasy_echo_labyrinth")&&expectedActors==11;
-        boolean typedTrial=boreal||dragon||hourglass||astral||hollow;
+        boolean colossus=root.equals("fantasy_prism_engine")&&expectedActors==11;
+        boolean typedTrial=boreal||dragon||hourglass||astral||hollow||colossus;
         require((args.length>=2&&args.length<=4)&&(expectedActors==8||expectedActors==10||typedTrial),"explicit scoped actor count");
         require(root.matches("fantasy_[a-z0-9_]+"),"invalid draft root");
         var expected=new HashMap<ExactGeometryProbe.Pos,Actor>();

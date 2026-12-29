@@ -1,0 +1,5 @@
+FLAGSHIP_LOOT_RAW_STORAGE_PASS nativeBlocks=11 chests=7 lootStacks=21 spawners=2 namedRelics=7 enchantedRelics=6 trials=1 vaults=1 unchanged WAL
+FLAGSHIP_LOOT_MUTATED_COPY nativeBlocks=11 chests=7 lootStacks=21 spawners=2 namedRelics=7 enchantedRelics=6 trials=1 vaults=1 unchanged WAL
+FLAGSHIP_LOOT_MUTATED_COPY nativeBlocks=11 chests=7 lootStacks=21 spawners=2 namedRelics=7 enchantedRelics=6 trials=1 vaults=1 unchanged WAL
+Exception in thread "main" java.io.IOException: raw loot enchantment differs Cell[x=-53, y=139, z=0] slot=4
+Exception in thread "main" java.io.IOException: raw trial config mismatch Cell[x=-18, y=159, z=0]

@@ -35,16 +35,17 @@ public final class TenFlagshipBoundsWitness {
     static void must(boolean v,String m){if(!v)throw new AssertionError(m);}
     @SuppressWarnings({"rawtypes","unchecked"})
     public static void main(String[] args)throws Exception{
-        boolean twelve=args.length==2&&args[1].equals("--twelve");
+        boolean thirteen=args.length==2&&args[1].equals("--thirteen");
+        boolean twelve=thirteen||args.length==2&&args[1].equals("--twelve");
         boolean eleven=twelve||args.length==2&&args[1].equals("--eleven");
-        must(args.length==1||eleven,"new TSV output [--eleven|--twelve]");
-        must(OrigenBoundsCatalog.PACK_SOURCE.equals(twelve?"archive-sha256:a46176e78e7475d4bed50d717c657580b265bdf92539cb29b94cd4405aa02f2e":eleven?"archive-sha256:ba64a28050c0e0758c7ee61e93fba1a33dc85b9853205fd880e0ef53cebcef6e":"archive-sha256:a35ef03043504bc7c9e9383fb4b08074feab5ad1efd0c853d9b4529533362891"),"exact combined profile");
+        must(args.length==1||eleven,"new TSV output [--eleven|--twelve|--thirteen]");
+        must(OrigenBoundsCatalog.PACK_SOURCE.equals(thirteen?"archive-sha256:99d4e066b8d0bfe28f3083c506244297da51b809200a9105fedf6523694d495a":twelve?"archive-sha256:a46176e78e7475d4bed50d717c657580b265bdf92539cb29b94cd4405aa02f2e":eleven?"archive-sha256:ba64a28050c0e0758c7ee61e93fba1a33dc85b9853205fd880e0ef53cebcef6e":"archive-sha256:a35ef03043504bc7c9e9383fb4b08074feab5ad1efd0c853d9b4529533362891"),"exact combined profile");
         Registries.BLOCK.init();Registries.BIOME.init();
         var platform=PNXPlatform.getInstance();var packs=platform.getConfigRegistry().entries();must(packs.size()==1,"pack");
         var pack=packs.iterator().next();var generator=pack.getGeneratorProvider().newInstance(pack);var provider=pack.getBiomeProvider();var air=platform.getWorldHandle().air();
         try(var writer=Files.newBufferedWriter(Path.of(args[0]),StandardOpenOption.CREATE_NEW)){
             writer.write("root\tseed\tx\ty\tz\twrites\tactors\treads\twrite_bound\tread_bound\tchunks\tphysical_sha256\n");
-            var sites=new ArrayList<>(SITES);if(eleven)sites.add(new Site("fantasy_astral_gate",20261227,-11112,69,-10201,313564,11));if(twelve)sites.add(new Site("fantasy_echo_labyrinth",20261227,-6923,7,-8948,449929,11));
+            var sites=new ArrayList<>(SITES);if(eleven)sites.add(new Site("fantasy_astral_gate",20261227,-11112,69,-10201,313564,11));if(twelve)sites.add(new Site("fantasy_echo_labyrinth",20261227,-6923,7,-8948,449929,11));if(thirteen)sites.add(new Site("fantasy_prism_engine",0,8972,67,15981,179814,11));
             for(var s:sites){
                 var script=pack.getRegistry(Structure.class).getByID(s.root).orElseThrow();
                 var profile=OrigenBoundsCatalog.requireProfile(s.root);
@@ -87,6 +88,6 @@ public final class TenFlagshipBoundsWitness {
                 writer.write(row+"\n");writer.flush();System.out.println("TEN_PANEL_BOUNDS_NATIVE_PASS "+row);
             }
         }
-        System.out.println("TEN_PANEL_BOUNDS_COMPLETE "+(twelve?"twelve":eleven?"eleven":"ten")+" separately known native sites under exact generated combined catalog");
+        System.out.println("TEN_PANEL_BOUNDS_COMPLETE "+(thirteen?"thirteen":twelve?"twelve":eleven?"eleven":"ten")+" separately known native sites under exact generated combined catalog");
     }
 }

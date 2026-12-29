@@ -33,9 +33,9 @@ public final class TenFlagshipPanelWitness {
     static void require(boolean good,String reason){if(!good)throw new AssertionError(reason);}
     @SuppressWarnings({"rawtypes","unchecked"})
     public static void main(String[] args)throws Exception{
-        if(args.length!=2||!Set.of("baseline","panel","eleven","twelve").contains(args[0]))throw new IllegalArgumentException("baseline|panel new TSV");
-        boolean twelve=args[0].equals("twelve"),eleven=twelve||args[0].equals("eleven"),panel=!args[0].equals("baseline");
-        Map<String,String> roots=new HashMap<>(ROOTS);if(eleven)roots.put("FANTASY_ASTRAL_GATES","fantasy_astral_gate");if(twelve)roots.put("FANTASY_ECHO_LABYRINTHS","fantasy_echo_labyrinth");
+        if(args.length!=2||!Set.of("baseline","panel","eleven","twelve","thirteen").contains(args[0]))throw new IllegalArgumentException("baseline|panel new TSV");
+        boolean thirteen=args[0].equals("thirteen"),twelve=thirteen||args[0].equals("twelve"),eleven=twelve||args[0].equals("eleven"),panel=!args[0].equals("baseline");
+        Map<String,String> roots=new HashMap<>(ROOTS);if(eleven)roots.put("FANTASY_ASTRAL_GATES","fantasy_astral_gate");if(twelve)roots.put("FANTASY_ECHO_LABYRINTHS","fantasy_echo_labyrinth");if(thirteen)roots.put("FANTASY_PRISM_ENGINES","fantasy_prism_engine");
         Registries.BLOCK.init();Registries.BIOME.init();
         var platform=PNXPlatform.getInstance();var loaded=platform.getConfigRegistry().entries();require(loaded.size()==1,"pack count");
         var pack=loaded.iterator().next();var provider=pack.getBiomeProvider();var generator=pack.getGeneratorProvider().newInstance(pack);

@@ -82,6 +82,9 @@ public final class RegisteredBorealPierSearch {
         return groups;
     }
     static int expectedSupport(Map<Integer,List<Pad>> groups,java.util.function.Function<Pos,BlockState> base,Map<Pos,BlockState> expected,BlockState masonry){
+        return expectedSupport(groups,base,expected,masonry,RegisteredBorealPierSearch::stableBearing);
+    }
+    static int expectedSupport(Map<Integer,List<Pad>> groups,java.util.function.Function<Pos,BlockState> base,Map<Pos,BlockState> expected,BlockState masonry,java.util.function.Predicate<BlockState> bearing){
         int count=0;
         for(var group:groups.values()){
             List<Pos> selected=null;
@@ -91,7 +94,7 @@ public final class RegisteredBorealPierSearch {
                     boolean supported=false;
                     for(int d=1;d<=13;d++){
                         Pos at=new Pos(p.x()+dx,p.y()-d,p.z()+dz);BlockState state=base.apply(at);
-                        if(stableBearing(state)){supported=true;break;}
+                        if(bearing.test(state)){supported=true;break;}
                         if(!LOOSE.contains(state.getAsString(false)))break;
                         if(d<=12)trial.add(at);
                     }
@@ -113,6 +116,10 @@ public final class RegisteredBorealPierSearch {
         return expectedApproach(base,expected,platform,69);
     }
     static ApproachResult expectedApproach(java.util.function.Function<Pos,BlockState> base,Map<Pos,BlockState> expected,PNXPlatform platform,int entry){
+        return expectedApproach(base,expected,platform,entry,RegisteredBorealPierSearch::stableBearing,false);
+    }
+    static ApproachResult expectedApproach(java.util.function.Function<Pos,BlockState> base,Map<Pos,BlockState> expected,PNXPlatform platform,int entry,java.util.function.Predicate<BlockState> bearing,boolean authoredEntry){
+        java.util.function.Predicate<BlockState> dry=b->bearing.test(b)||LOOSE.contains(b.getAsString(false));
         final int exit=entry+12;
         var handle=platform.getWorldHandle();var masonry=handle.createBlockState("minecraft:polished_deepslate");var quartz=handle.createBlockState("minecraft:smooth_quartz");var lantern=handle.createBlockState("minecraft:sea_lantern");var clear=handle.air();
         for(int end:ENDS){
@@ -120,20 +127,20 @@ public final class RegisteredBorealPierSearch {
             for(int x=-1;x<=1;x++){
                 boolean lane=false;
                 for(int feet:new int[]{end+1,end+2,end}){
-                    if(stableBearing(base.apply(new Pos(x,feet-1,exit)))&&air(base.apply(new Pos(x,feet,exit)))&&air(base.apply(new Pos(x,feet+1,exit)))
+                    if(bearing.test(base.apply(new Pos(x,feet-1,exit)))&&air(base.apply(new Pos(x,feet,exit)))&&air(base.apply(new Pos(x,feet+1,exit)))
                             &&(feet!=end||air(base.apply(new Pos(x,feet+2,exit)))))lane=true;
                 }
                 if(!lane)viable=false;
             }
-            for(int x=-2;x<=2;x++)for(int y=1;y<=3;y++)if(!dry(base.apply(new Pos(x,y,entry))))viable=false;
+            if(!authoredEntry)for(int x=-2;x<=2;x++)for(int y=1;y<=3;y++)if(!dry.test(base.apply(new Pos(x,y,entry))))viable=false;
             for(int z=entry+1;z<exit;z++){
                 int y=floorAt(end,z,entry);
                 for(int x=-2;x<=2;x++){
-                    for(int dy=0;dy<=3;dy++)if(!dry(base.apply(new Pos(x,y+dy,z))))viable=false;
+                    for(int dy=0;dy<=3;dy++)if(!dry.test(base.apply(new Pos(x,y+dy,z))))viable=false;
                     boolean stable=false;
                     for(int d=1;d<=13;d++){
                         Pos p=new Pos(x,y-d,z);var b=base.apply(p);
-                        if(stableBearing(b)){stable=true;break;}
+                        if(bearing.test(b)){stable=true;break;}
                         if(!LOOSE.contains(b.getAsString(false)))break;
                         if(d<=12)supports.add(p);
                     }
@@ -142,7 +149,7 @@ public final class RegisteredBorealPierSearch {
             }
             if(!viable)continue;
             for(Pos p:supports)must(expected.put(p,masonry)==null,"approach support overlaps authored cells");
-            for(int x=-2;x<=2;x++)for(int y=1;y<=3;y++)must(expected.put(new Pos(x,y,entry),clear)==null,"forecourt headroom overlaps");
+            if(!authoredEntry)for(int x=-2;x<=2;x++)for(int y=1;y<=3;y++)must(expected.put(new Pos(x,y,entry),clear)==null,"forecourt headroom overlaps");
             for(int z=entry+1;z<exit;z++){
                 int y=floorAt(end,z,entry);
                 for(int x=-2;x<=2;x++){
@@ -153,7 +160,7 @@ public final class RegisteredBorealPierSearch {
                     }
                 }
             }
-            return new ApproachResult(end,supports.size(),235);
+            return new ApproachResult(end,supports.size(),authoredEntry?220:235);
         }
         return null;
     }
