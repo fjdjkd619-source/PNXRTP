@@ -8,6 +8,7 @@ from compose_natural_draft import check_geometry
 from terrain_clearance import clear_supported_paths
 from preview import route_audit,render,PALETTE
 from flagship_obsidian_crown import obsidian_crown,CHESTS,SPAWNERS,audit_guardian_darkness
+from validate_source_profiles import validate as validate_source_profiles
 from biomes.biome_art_recipe import tree
 
 BASE='74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8'
@@ -24,6 +25,8 @@ RELICS={
 }
 
 def compose(source,output,proof):
+    profile_errors=validate_source_profiles()
+    assert not profile_errors, f"source profile validation failed: {profile_errors}"
     assert tree(source)==(BASE,1591)
     assert not output.exists() and not proof.exists()
     shutil.copytree(source,output);proof.mkdir()
@@ -80,7 +83,10 @@ def compose(source,output,proof):
     new,count=tree(output)
     delta=sorted(p.relative_to(source).as_posix() for p in source.rglob('*') if p.is_file() and p.read_bytes()!=(output/p.relative_to(source)).read_bytes())
     assert delta==['features/fantasy/dark_citadels.yml','structures/fantasy/'+ROOT+'.tesf']
-    result={'scope':'separate volcanic crown fortress with actual lava basins and four guardian sentinels, no final artistic acceptance','base_tree_sha256':BASE,'candidate_tree_sha256':new,'candidate_files':count,'delta':delta,'structures':{ROOT:r}}
+    profile_doc=Path(__file__).with_name('source_profiles.v1.json')
+    profile_data=json.loads(profile_doc.read_text(encoding='utf-8'))
+    profile_entry=next(p for p in profile_data['profiles'] if p['profileId']=='obsidian_crown')
+    result={'scope':'separate volcanic crown fortress with actual lava basins and four guardian sentinels, no final artistic acceptance','base_tree_sha256':BASE,'candidate_tree_sha256':new,'candidate_files':count,'delta':delta,'authoring_source_profile':{'profileId':profile_entry['profileId'],'sourcePath':profile_entry['sourcePath'],'gitBlobSha1':profile_entry['gitBlobSha1'],'manifestSha256':hashlib.sha256(profile_doc.read_bytes()).hexdigest()},'structures':{ROOT:r}}
     (proof/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     print('FLAGSHIP_OBSIDIAN_CROWN_DRAFT',new,count,r['dimensions'],r['explicit_cells'],r['occupied_nonair'],len(actors),'actors')
 if __name__=='__main__':
