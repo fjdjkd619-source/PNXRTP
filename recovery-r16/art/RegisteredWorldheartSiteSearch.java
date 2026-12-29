@@ -44,7 +44,8 @@ public final class RegisteredWorldheartSiteSearch {
 
     @SuppressWarnings({"rawtypes","unchecked"})
     public static void main(String[] args)throws Exception{
-        if(args.length!=4)throw new IllegalArgumentException("regional proof, guard proof, new TSV, sites-per-seed (1..48)");
+        if(args.length!=4&&args.length!=7)throw new IllegalArgumentException("regional proof, guard proof, new TSV, sites-per-seed (1..48) [seed x z]");
+        boolean targeted=args.length==7;long wantedSeed=targeted?Long.parseLong(args[4]):0;int wantedX=targeted?Integer.parseInt(args[5]):0,wantedZ=targeted?Integer.parseInt(args[6]):0;
         Path proof=Path.of(args[0]),guardProof=Path.of(args[1]),out=Path.of(args[2]);
         int cap=Integer.parseInt(args[3]);must(cap>=1&&cap<=48,"bounded search");
         Registries.BLOCK.init();Registries.BIOME.init();
@@ -80,6 +81,7 @@ public final class RegisteredWorldheartSiteSearch {
         try(var writer=Files.newBufferedWriter(out,StandardOpenOption.CREATE_NEW)){
             writer.write("seed\tx\ty\tz\tbiome\tverdict\tunstable_or_unsupported_below_final_foot\tgoals\treads\twrites\tsupport\tbase_chunks\tlast_guard_read\n");
             for(long seed:new long[]{20261227,20261228}){
+                if(targeted&&seed!=wantedSeed)continue;
                 int grid=0,sites=0,accepted=0;
                 SEARCH:for(int ring=0;ring<=35;ring++)for(int gx=-ring;gx<=ring;gx++)for(int gz=-ring;gz<=ring;gz++){
                     if(Math.max(Math.abs(gx),Math.abs(gz))!=ring)continue;
@@ -87,6 +89,7 @@ public final class RegisteredWorldheartSiteSearch {
                     Random rand=new Random((MathUtil.murmur64(MathUtil.squash(gx,gz))^seed)+SALT);
                     int x=gx*(WIDTH+PADDING)+rand.nextInt(WIDTH),z=gz*(WIDTH+PADDING)+rand.nextInt(WIDTH);
                     must(target.getDistributor().matches(x,z,seed),"native distributor mismatch");
+                    if(targeted&&(x!=wantedX||z!=wantedZ))continue;
                     int tx=Math.floorDiv(x,resolution)*resolution,tz=Math.floorDiv(z,resolution)*resolution;
                     int bx=tx+(blend?(int)(sampler.noise(seed,tx,tz)*amplitude):0),bz=tz+(blend?(int)(sampler.noise(seed+1,tx,tz)*amplitude):0);
                     Map<Point,NativeTidalTerrain.Capture> cache=new HashMap<>();
@@ -167,6 +170,7 @@ public final class RegisteredWorldheartSiteSearch {
                         }
                     }
                 }
+                if(targeted)must(sites==1,"exact requested registered locator not found");
                 System.out.printf("REGISTERED_WORLDHEART_SEARCH seed=%d grid=%d exactLocatorSites=%d accepted=%d%n",seed,grid,sites,accepted);
             }
         }
