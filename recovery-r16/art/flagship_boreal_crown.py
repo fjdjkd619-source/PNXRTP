@@ -275,6 +275,33 @@ def boreal_crown():
         v.set(bx,25,bz,LIGHT)
         # A visible, small compass seal differs per quadrant.
         v.set(cx,20,cz,AMETHYST if k in (1,5) else GOLD)
+    # Forecourt frostweaver portal: carved branching ribs spiral out of the
+    # established gate mass, with a layered diadem and dark blue insets.
+    for side in (-1,1):
+        for y in range(1,24):
+            x=side*17
+            v.box(x-1,y,43,x+1,y,45,IVORY if y%6 else DEEP)
+        for k in range(13):
+            x=side*(17-k//2);y=23+k;z=44-k//4
+            v.box(x-1,y,z-1,x+1,y,z+1,SILVER if k%4==0 else CUT)
+            v.set(x,y+1,z,ICE)
+        for z in (42,46):
+            v.box(side*15-1,4,z,side*15+1,8,z,CUT)
+            v.box(side*15-1,9,z,side*15+1,11,z,DEEP)
+            v.set(side*15,12,z,LIGHT)
+    # Underground memorial gallery reads as a different room from the maze:
+    # carved wall bays and a frozen sarcophagus with a genuine open approach.
+    for z in (-32,-28):
+        v.box(-31,-12,z,-29,-9,z,WHITE)
+        v.box(-30,-9,z-1,-30,-8,z+1,DEEP)
+    v.box(-30,-12,-30,-27,-12,-29,CUT)
+    v.box(-30,-11,-30,-29,-11,-29,SILVER)
+    v.set(-30,-10,-30,CRYSTAL)
+    # Opposite vault is a frostwright's workshop instead of a duplicate tomb.
+    for z in (-31,-29):
+        v.box(28,-12,z,31,-12,z,WOOD);v.set(30,-11,z,CRYSTAL)
+    v.box(31,-12,-32,31,-9,-28,BOOK)
+    v.box(29,-9,-32,31,-9,-28,IVORY)
     # Loot and encounters: actual native actors are embedded by the composer.
     for p in CHESTS:v.set(*p,'chest')
     v.set(*SPAWNER,'mob_spawner');v.set(*TRIAL,'trial_spawner');v.set(*VAULT,'vault')
