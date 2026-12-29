@@ -1,0 +1,712 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_astral_gate",
+    "name": "Astral Sky Citadel",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "astral_sky_citadel:cache-1",
+      "version": 1,
+      "chest": {
+        "name": "Rift Reliquary",
+        "pos": [
+          -17,
+          54,
+          12
+        ]
+      },
+      "entries": [
+        {
+          "id": "astral_sky_citadel-1-enchanted-book",
+          "item": "minecraft:enchanted_book",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Rift Scribe's Codex",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "astral_sky_citadel-1-amethyst-shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 7000,
+          "count": [
+            3,
+            10
+          ]
+        },
+        {
+          "id": "astral_sky_citadel-1-diamond",
+          "item": "minecraft:diamond",
+          "slot": 20,
+          "chance": 2600,
+          "count": [
+            1,
+            3
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "astral_sky_citadel:cache-1:v1",
+        "Entries": [
+          {
+            "Id": "astral_sky_citadel-1-enchanted-book",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Rift Scribe's Codex"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "astral_sky_citadel-1-amethyst-shard",
+            "Slot": 13,
+            "Chance": 7000,
+            "Min": 3,
+            "Max": 10,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "astral_sky_citadel-1-diamond",
+            "Slot": 20,
+            "Chance": 2600,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "astral_sky_citadel:cache-2",
+      "version": 1,
+      "chest": {
+        "name": "Guardian Cache",
+        "pos": [
+          17,
+          54,
+          12
+        ]
+      },
+      "entries": [
+        {
+          "id": "astral_sky_citadel-2-diamond-sword",
+          "item": "minecraft:diamond_sword",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Warden of the Rift",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "astral_sky_citadel-2-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 9,
+          "chance": 6500,
+          "count": [
+            3,
+            10
+          ]
+        },
+        {
+          "id": "astral_sky_citadel-2-experience-bottle",
+          "item": "minecraft:experience_bottle",
+          "slot": 18,
+          "chance": 4500,
+          "count": [
+            1,
+            5
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "astral_sky_citadel:cache-2:v1",
+        "Entries": [
+          {
+            "Id": "astral_sky_citadel-2-diamond-sword",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:diamond_sword",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Warden of the Rift"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "astral_sky_citadel-2-gold-ingot",
+            "Slot": 9,
+            "Chance": 6500,
+            "Min": 3,
+            "Max": 10,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "astral_sky_citadel-2-experience-bottle",
+            "Slot": 18,
+            "Chance": 4500,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:experience_bottle",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "astral_sky_citadel:cache-3",
+      "version": 1,
+      "chest": {
+        "name": "West Sky Archive",
+        "pos": [
+          -80,
+          125,
+          15
+        ]
+      },
+      "entries": [
+        {
+          "id": "astral_sky_citadel-3-compass",
+          "item": "minecraft:compass",
+          "slot": 4,
+          "chance": 6500,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "astral_sky_citadel-3-book",
+          "item": "minecraft:book",
+          "slot": 11,
+          "chance": 7500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "astral_sky_citadel-3-emerald",
+          "item": "minecraft:emerald",
+          "slot": 21,
+          "chance": 5000,
+          "count": [
+            2,
+            7
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "astral_sky_citadel:cache-3:v1",
+        "Entries": [
+          {
+            "Id": "astral_sky_citadel-3-compass",
+            "Slot": 4,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:compass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "astral_sky_citadel-3-book",
+            "Slot": 11,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "astral_sky_citadel-3-emerald",
+            "Slot": 21,
+            "Chance": 5000,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "astral_sky_citadel:cache-4",
+      "version": 1,
+      "chest": {
+        "name": "East Sky Archive",
+        "pos": [
+          80,
+          125,
+          15
+        ]
+      },
+      "entries": [
+        {
+          "id": "astral_sky_citadel-4-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 4,
+          "chance": 5200,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "astral_sky_citadel-4-amethyst-shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 12,
+          "chance": 7000,
+          "count": [
+            3,
+            9
+          ]
+        },
+        {
+          "id": "astral_sky_citadel-4-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 19,
+          "chance": 5500,
+          "count": [
+            2,
+            8
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "astral_sky_citadel:cache-4:v1",
+        "Entries": [
+          {
+            "Id": "astral_sky_citadel-4-spyglass",
+            "Slot": 4,
+            "Chance": 5200,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "astral_sky_citadel-4-amethyst-shard",
+            "Slot": 12,
+            "Chance": 7000,
+            "Min": 3,
+            "Max": 9,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "astral_sky_citadel-4-gold-ingot",
+            "Slot": 19,
+            "Chance": 5500,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "astral_sky_citadel:cache-5",
+      "version": 1,
+      "chest": {
+        "name": "North Star Reward",
+        "pos": [
+          -41,
+          159,
+          5
+        ]
+      },
+      "entries": [
+        {
+          "id": "astral_sky_citadel-5-diamond-pickaxe",
+          "item": "minecraft:diamond_pickaxe",
+          "slot": 4,
+          "chance": 1800,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Northstar Delver",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "astral_sky_citadel-5-diamond",
+          "item": "minecraft:diamond",
+          "slot": 15,
+          "chance": 3200,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "astral_sky_citadel-5-echo-shard",
+          "item": "minecraft:echo_shard",
+          "slot": 22,
+          "chance": 6000,
+          "count": [
+            1,
+            5
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "astral_sky_citadel:cache-5:v1",
+        "Entries": [
+          {
+            "Id": "astral_sky_citadel-5-diamond-pickaxe",
+            "Slot": 4,
+            "Chance": 1800,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:diamond_pickaxe",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Northstar Delver"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "astral_sky_citadel-5-diamond",
+            "Slot": 15,
+            "Chance": 3200,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "astral_sky_citadel-5-echo-shard",
+            "Slot": 22,
+            "Chance": 6000,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "astral_sky_citadel:cache-6",
+      "version": 1,
+      "chest": {
+        "name": "Moonstar Reward",
+        "pos": [
+          41,
+          159,
+          5
+        ]
+      },
+      "entries": [
+        {
+          "id": "astral_sky_citadel-6-diamond-helmet",
+          "item": "minecraft:diamond_helmet",
+          "slot": 4,
+          "chance": 1800,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Helm of the Moonstar",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "astral_sky_citadel-6-amethyst-shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 7000,
+          "count": [
+            4,
+            12
+          ]
+        },
+        {
+          "id": "astral_sky_citadel-6-emerald",
+          "item": "minecraft:emerald",
+          "slot": 23,
+          "chance": 5200,
+          "count": [
+            2,
+            8
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "astral_sky_citadel:cache-6:v1",
+        "Entries": [
+          {
+            "Id": "astral_sky_citadel-6-diamond-helmet",
+            "Slot": 4,
+            "Chance": 1800,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:diamond_helmet",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Helm of the Moonstar"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "astral_sky_citadel-6-amethyst-shard",
+            "Slot": 13,
+            "Chance": 7000,
+            "Min": 4,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "astral_sky_citadel-6-emerald",
+            "Slot": 23,
+            "Chance": 5200,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "astral_sky_citadel:cache-7",
+      "version": 1,
+      "chest": {
+        "name": "Heart of the Rift",
+        "pos": [
+          18,
+          39,
+          0
+        ]
+      },
+      "entries": [
+        {
+          "id": "astral_sky_citadel-7-diamond-chestplate",
+          "item": "minecraft:diamond_chestplate",
+          "slot": 4,
+          "chance": 1500,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Aegis of the Astral Heart",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "astral_sky_citadel-7-echo-shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            8
+          ]
+        },
+        {
+          "id": "astral_sky_citadel-7-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 6500,
+          "count": [
+            4,
+            12
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "astral_sky_citadel:cache-7:v1",
+        "Entries": [
+          {
+            "Id": "astral_sky_citadel-7-diamond-chestplate",
+            "Slot": 4,
+            "Chance": 1500,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:diamond_chestplate",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Aegis of the Astral Heart"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "astral_sky_citadel-7-echo-shard",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "astral_sky_citadel-7-gold-ingot",
+            "Slot": 22,
+            "Chance": 6500,
+            "Min": 4,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "rare named enchanted gear uses an independent 20% roll; no without-replacement coupling",
+    "same world seed/structure root/origin/rotation/chest/table version/entry identity yields stable roll and NBT",
+    "select once before native chest NBT is journaled; restart/WAL replay never rerolls",
+    "validate item IDs, enchantment NBT, exact chest coordinates and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
