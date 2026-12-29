@@ -48,17 +48,24 @@
     {
       "profileId": "boreal_crown",
       "sourcePath": "recovery-r16/art/flagship_boreal_crown.py",
-      "gitBlobSha1": "8fda9d141bb76ac56a2fc3e33c2e9a5d6ec18205",
+      "gitBlobSha1": "8fc310d00fc074a769ab9eb3e04f3d64cd5d3463",
       "featureRootId": "fantasy_snow_labyrinth",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/boreal_crown.v1.authoring.json",
       "expectedChestCount": 6,
       "evidence": {
-        "status": "draft_unaccepted",
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=1049",
+          "route_goals=21/21 walkable and reachable",
+          "occupied_nonair=156771",
+          "branching frostweaver portal and two distinct undercroft rooms: memorial and workshop"
+        ],
         "claims": [
-          "source tracked",
-          "author-side loot companion present",
-          "not native/client artistic acceptance"
+          "synthetic author geometry only",
+          "no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
     },
