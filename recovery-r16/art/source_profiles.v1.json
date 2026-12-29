@@ -473,7 +473,7 @@
     {
       "profileId": "cloudbarley_pass",
       "sourcePath": "recovery-r16/art/flagship_cloudbarley_pass.py",
-      "gitBlobSha1": "c197a37298068f21d186b01b8841f91a348f2250",
+      "gitBlobSha1": "6268df085b9e747b47136d621df2b1d0ad92e029",
       "featureRootId": "fantasy_cloudbarley_pass",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/cloudbarley_pass.v1.authoring.json",
@@ -482,16 +482,18 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
+          "water_cells=0; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=362",
-          "route_goals=15/15 walkable and reachable (10+5)",
-          "dimensions=96x60x75; explicit_cells=106383; occupied_nonair=82800",
-          "deep redesign: inhabited lower market lane with distinct weaver cottage and bakery, mill ward coopers workshop, offset two-storey inn annex, upper herb pavilion; carved rock shelves, porch and timber frontage",
-          "authored isometric render visually inspected, still no native/client/final artistic acceptance"
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=114x60x84; explicit_cells=112099; occupied_nonair=88872",
+          "occupied_bounds=[-58,-4,-46,55,55,37]",
+          "two exact repeated row SHA256 af93a3e5e08e394b2d80f61a39c11e275ba7f25caaca3a2a3acf2d928f2a1e29",
+          "negative disconnected rejected",
+          "New real spiral-accessible upper mill room and furnishing, covered communal market gallery and timber balconies, additional irregular connected rocky spurs and alpine hostel deep eaves. Actual exterior/cut viewed."
         ],
         "claims": [
           "synthetic author geometry only",
-          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+          "preserved three chest identities; not native acceptance"
         ]
       }
     },
@@ -1972,6 +1974,60 @@
           "two exact repeated row SHA256 ed7c4ba15e1d443f925a5eb78ddf7e48b897390dffba04336e4809263b028881",
           "negative disconnected rejected",
           "Giant hollow cauldron with sculpted metal rim, handles and solid glass rising finials, curved banquet hall, massive root ribs and irregular foliage, separately furnished bakehouse/dormitory, high spectator gallery, lower pantry. Actual exterior and cut viewed."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "moonlit_aqueduct_gardens",
+      "sourcePath": "recovery-r16/art/flagship_moonlit_aqueduct_gardens.py",
+      "gitBlobSha1": "78acb2e0e8b0b3a6ac58447d8f780856386d67fd",
+      "featureRootId": "fantasy_moonlit_aqueduct_gardens",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/moonlit_aqueduct_gardens.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=193; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=287",
+          "route_goals=14/14 walkable and reachable",
+          "dimensions=95x55x84; explicit_cells=80756; occupied_nonair=71813",
+          "occupied_bounds=[-47,-8,-48,47,46,35]",
+          "two exact repeated row SHA256 b2e71f429cb9139457a70397bb02f43bfacc375a065959cbd25c582f4085bdb6",
+          "negative disconnected rejected; water breach rejected",
+          "Monumental multi-arched aqueduct with two sealed segmented water races, genuinely accessible dry elevated route, upper hill sanctuary, reservoir service and orchard rooms, deep sluice towers, contained reflecting pools, planted courts and lower secret ledger. Exterior/cut viewed."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "copperleaf_royal_mint",
+      "sourcePath": "recovery-r16/art/flagship_copperleaf_royal_mint.py",
+      "gitBlobSha1": "6dc14f5741d47d1c4d2a646bd3df7e273b5c1a05",
+      "featureRootId": "fantasy_copperleaf_royal_mint",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/copperleaf_royal_mint.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=146",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=85x48x75; explicit_cells=51930; occupied_nonair=42322",
+          "occupied_bounds=[-42,-8,-38,42,39,36]",
+          "two exact repeated row SHA256 cd037599549dc1d620c1a209fef9712acc04a2126533f06190f41a90c5bfadc8",
+          "negative disconnected rejected",
+          "Giant static royal coin press, upright leaf-emblem medal sculpture, ornate copper/stone counting hall with inset window bays and unequal turrets, two workshops, accessible upper office, concealed bullion treasury. Exterior/cut viewed."
         ],
         "claims": [
           "synthetic author geometry only",
