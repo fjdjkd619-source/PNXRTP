@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 79,
-  "expectedChestCount": 328,
-  "expectedEntryCount": 992,
+  "expectedFileCount": 81,
+  "expectedChestCount": 336,
+  "expectedEntryCount": 1016,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -638,6 +638,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_copperleaf_royal_mint.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/pearlward_sunken_observatory.v1.authoring.json",
+      "structureId": "fantasy_pearlward_sunken_observatory",
+      "name": "Pearlward Sunken Observatory",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_pearlward_sunken_observatory.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/roseglass_herbal_cloister.v1.authoring.json",
+      "structureId": "fantasy_roseglass_herbal_cloister",
+      "name": "Roseglass Herbal Cloister",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_roseglass_herbal_cloister.py"
     }
   ]
 }
