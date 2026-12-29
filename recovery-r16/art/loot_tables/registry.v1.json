@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 26,
-  "expectedChestCount": 124,
-  "expectedEntryCount": 380,
+  "expectedFileCount": 27,
+  "expectedChestCount": 127,
+  "expectedEntryCount": 389,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -214,6 +214,14 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_kintsugi_ledger_vault.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/cinderwake_thermal_baths.v1.authoring.json",
+      "structureId": "fantasy_cinderwake_thermal_baths",
+      "name": "Cinderwake Thermal Baths",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_cinderwake_thermal_baths.py"
     }
   ]
 }
