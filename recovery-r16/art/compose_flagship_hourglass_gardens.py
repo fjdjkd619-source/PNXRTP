@@ -8,6 +8,7 @@ from compose_natural_draft import check_geometry
 from terrain_clearance import clear_supported_paths
 from preview import route_audit,render,PALETTE
 from flagship_hourglass_gardens import hourglass_gardens,CHESTS,SPAWNERS,TRIAL,VAULT,ROOT,BRONZE,VERDIGRIS,ROSE,AMBER,JADE
+from validate_source_profiles import validate as validate_source_profiles
 from compose_flagship_boreal_crown import replace_actor
 from compose_stormglass_trial_variant import TRIAL_LITERAL,VAULT_LITERAL
 from biomes.biome_art_recipe import tree
@@ -22,6 +23,8 @@ RELICS={
  'Crown of the Four Seasons':('Crown of the Chronovault','The bearer guards the seasons themselves.',((0,4),(17,3))),
 }
 def compose(source,output,proof):
+    profile_errors=validate_source_profiles()
+    assert not profile_errors, f"source profile validation failed: {profile_errors}"
     assert tree(source)==(BASE,1591) and not output.exists() and not proof.exists()
     shutil.copytree(source,output);proof.mkdir()
     v=hourglass_gardens();clear=clear_supported_paths(v);assert clear['applied'],clear
@@ -74,7 +77,10 @@ def compose(source,output,proof):
     digest,count=tree(output)
     delta=sorted(p.relative_to(source).as_posix() for p in source.rglob('*') if p.is_file() and p.read_bytes()!=(output/p.relative_to(source)).read_bytes())
     assert delta==['features/fantasy/glasshouses.yml','structures/fantasy/'+ROOT+'.tesf']
-    result={'scope':'separate Chronovault hourglass and four gardens, seven relics and native trial/vault; no final artistic acceptance','base_tree_sha256':BASE,'candidate_tree_sha256':digest,'candidate_files':count,'delta':delta,'structures':{ROOT:r}}
+    profile_doc=Path(__file__).with_name('source_profiles.v1.json')
+    profile_data=json.loads(profile_doc.read_text(encoding='utf-8'))
+    profile_entry=next(p for p in profile_data['profiles'] if p['profileId']=='hourglass_gardens')
+    result={'scope':'separate Chronovault hourglass and four gardens, seven relics and native trial/vault; no final artistic acceptance','base_tree_sha256':BASE,'candidate_tree_sha256':digest,'candidate_files':count,'delta':delta,'authoring_source_profile':{'profileId':profile_entry['profileId'],'sourcePath':profile_entry['sourcePath'],'gitBlobSha1':profile_entry['gitBlobSha1'],'manifestSha256':hashlib.sha256(profile_doc.read_bytes()).hexdigest()},'structures':{ROOT:r}}
     (proof/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     print('CHRONOVAULT_DRAFT',digest,count,r['dimensions'],r['explicit_cells'],r['occupied_nonair'],len(actors),'actors')
 if __name__=='__main__':
