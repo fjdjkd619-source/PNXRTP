@@ -236,6 +236,71 @@ def worldheart_forge():
     for x in (-20,20):
         v.box(x-3,0,-36,x+3,0,30,CUT)
         for z in range(-32,30,8):v.set(x-4,1,z,GLOW);v.set(x+4,1,z,GLOW)
+    # The formerly bare north foundry plaza becomes two purpose-specific
+    # inhabited manufacturing quarters with different plans and silhouettes.
+    # West ore crushing hall: long gabled stone nave, stepped side ribs,
+    # loading portico, visible static crushing wheel and work benches.
+    v.box(-36,0,21,-21,0,39,CUT)
+    v.box(-35,1,22,-22,13,38,BLACK);v.box(-34,1,23,-23,12,37,AIR)
+    v.box(-29,1,21,-25,6,23,AIR)
+    for z in (23,30,37):
+        for x in (-35,-22):pillar(v,x,z,1,13,BASALT,COPPER)
+        v.box(-35,5,z-1,-35,9,z+1,EMBER)
+        v.box(-36,4,z-2,-34,4,z+2,GOLD)
+        v.box(-36,10,z-2,-34,10,z+2,COPPER)
+    for y in range(14,24):
+        rr=max(1,round(8*(1-(y-14)/10)**.7))
+        v.box(-28-rr-1,y,21,-28-rr+1,y,39,BLACK if y%3 else COPPER)
+        v.box(-28+rr-1,y,21,-28+rr+1,y,39,BLACK if y%3 else COPPER)
+        if y%3==0:v.box(-28-rr-1,y,38,-28+rr+1,y,39,IRON)
+    v.box(-31,24,21,-25,24,39,GOLD)
+    v.box(-34,1,29,-31,1,33,IRON);v.box(-32,2,30,-31,4,32,BLACK)
+    for dx in range(-4,5):
+        for dy in range(-4,5):
+            d=math.hypot(dx,dy)
+            if 3<=d<=4.2 or abs(dx)<=1 or abs(dy)<=1:v.box(-28+dx,7+dy,36,-28+dx,7+dy,37,COPPER)
+    v.box(-29,1,36,-27,4,38,BLACK)
+    v.box(-25,1,29,-23,1,31,WOOD);v.set(-24,2,30,GOLD)
+    # East: circular quench hall with deep radial glass bays, supported
+    # domed roof and real bounded water vat separate from the hot heart.
+    v.octagon(28,29,0,0,10,CUT)
+    v.octagon(28,29,1,16,9,SLATE,7);v.octagon(28,29,1,15,6,AIR)
+    v.box(20,1,27,23,6,31,AIR)
+    for k in range(8):
+        a=k*math.tau/8;x=28+round(9*math.cos(a));z=29+round(9*math.sin(a))
+        if x<23:continue
+        pillar(v,x,z,1,16,BASALT,COPPER)
+        v.box(x-1,6,z-1,x+1,11,z+1,ICE)
+        v.box(x-2,5,z-2,x+2,5,z+2,IRON)
+    for yy in range(17,29):
+        rr=max(1,round(10*math.sqrt(max(.01,1-((yy-17)/12)**2))))
+        v.disk(28,29,yy,yy,rr,COPPER,max(0,rr-3))
+        if yy%3==0:v.disk(28,29,yy,yy,rr+1,IRON,rr)
+    v.disk(28,29,29,29,5,BLACK);finial(v,28,29,30,GLOW)
+    v.disk(28,29,0,0,4,IRON);v.disk(28,29,1,1,4,BLACK)
+    v.disk(28,29,1,1,2,WATER);v.disk(28,29,2,2,2,AIR)
+    v.disk(28,29,2,2,4,COPPER,3)
+    v.box(32,1,25,34,1,27,WOOD);v.set(33,2,26,GOLD)
+    # Three projecting chimney shoulder ribs and ore transport posts
+    # animate the factory skyline and frame the north courtyard.
+    for x,z,top in ((-32,26,38),(-32,35,34),(33,35,33)):
+        v.octagon(x,z,24,24,4,BLACK)
+        for yy in range(25,top):
+            rr=max(1,3-(yy-25)//5);v.octagon(x,z,yy,yy,rr,BLACK)
+            if yy%4==0:v.octagon(x,z,yy,yy,rr+1,COPPER,rr)
+        v.set(x,top,z,GLOW)
+    # Deeply layered courtyard facade and freestanding carved gates.
+    for x in (-11,11):
+        pillar(v,x,38,1,12,BASALT,COPPER);v.set(x,13,38,GLOW)
+        v.box(x-2,12,36,x+2,13,40,IRON)
+    arch(v,0,1,38,7,10,1,BLACK,COPPER)
+    v.box(-4,1,36,4,6,40,AIR)
+    # Preserve the old gallery goals, all six chest positions, and add two
+    # explicit walking destinations beside the new production work areas.
+    v.box(-29,0,21,-25,0,23,CUT);v.box(-29,1,21,-25,6,23,AIR)
+    v.box(18,0,27,23,0,31,CUT);v.box(18,1,27,23,6,31,AIR)
+    v.goal('West ore crushing hall',-28,1,26)
+    v.goal('East quench gallery',28,1,24)
     v.goal('Approach bridge',0,1,-67);v.goal('Ceremonial hearth',0,1,-33);v.goal('North foundry court',0,1,35)
     v.goal('Lower stair landing',0,-15,-25);v.goal('Lower guardian aisle',0,-15,10)
     # All actual native holders are on supported positions with reachable adjacent aisles.
