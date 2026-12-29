@@ -144,7 +144,109 @@ def silversong_lyric_house():
     supported_stair(v,0,-6,0,-12,0,3,7,IVORY)
     supported_stair(v,-21,23,-21,-1,0,14,3,IVORY)
     supported_stair(v,10,26,10,14,0,-8,3,CUT)
+    # Distinct civic opera wings break up the original rectangle. East
+    # luminous music salon is a rounded glazed rotunda; west is the ornate
+    # costume guild rehearsal hall with a deeply stepped gable.
+    v.octagon(35,12,0,0,13,CUT)
+    v.octagon(35,12,1,25,12,IVORY,10);v.octagon(35,12,1,24,9,AIR)
+    v.box(23,1,10,27,6,14,AIR)
+    for k in range(12):
+        a=k*math.tau/12;x=35+round(12*math.cos(a));z=12+round(12*math.sin(a))
+        if x<27:continue
+        pillar(v,x,z,1,25,COLUMN,TEAL)
+        v.box(x-1,8,z-1,x+1,19,z+1,PURPLE)
+        v.box(x-2,7,z-2,x+2,7,z+2,GOLD)
+        v.box(x-2,20,z-2,x+2,20,z+2,CUT)
+    for y in range(26,39):
+        rr=max(1,round(13*math.sqrt(max(.01,1-((y-26)/13)**2))))
+        v.disk(35,12,y,y,rr,TEAL,max(0,rr-3))
+        if y%3==0:v.disk(35,12,y,y,rr+1,IVORY,rr)
+    v.disk(35,12,39,39,5,CUT);finial(v,35,12,40,GOLD)
+    mosaic(v,35,12,0,9,CUT,PURPLE)
+    for x,z in ((30,8),(40,8),(30,17),(40,17)):
+        v.box(x-1,1,z-1,x+1,1,z+1,WOOD);v.set(x,2,z,GOLD)
+    # West rehearsal hall and articulated timber/stone guild elevation.
+    v.box(-49,0,-1,-25,0,23,CUT)
+    v.box(-48,1,0,-26,20,22,SLATE);v.box(-47,1,1,-27,19,21,AIR)
+    v.box(-27,1,9,-23,6,14,AIR)
+    for z in (2,9,16,21):
+        pillar(v,-48,z,1,20,COLUMN,TEAL)
+        v.box(-49,6,z-1,-48,14,z+1,ICE)
+        v.box(-50,5,z-2,-48,5,z+2,GOLD)
+        v.box(-49,15,z-2,-48,15,z+2,CUT)
+    for yy in range(21,34):
+        rr=max(1,round(12*(1-(yy-21)/13)**.7))
+        v.box(-37-rr-1,yy,-1,-37-rr+1,yy,23,COPPER)
+        v.box(-37+rr-1,yy,-1,-37+rr+1,yy,23,COPPER)
+        if yy%3==0:v.box(-37-rr-1,yy,22,-37+rr+1,yy,23,IVORY)
+    v.box(-40,34,-1,-34,34,23,GOLD)
+    for x in (-44,-37,-30):
+        pillar(v,x,23,1,20,COLUMN,GOLD)
+        v.box(x-2,7,23,x+2,14,24,PURPLE)
+        v.box(x-3,6,23,x+3,6,25,IVORY)
+    for z in (4,12,19):
+        v.box(-44,1,z-1,-40,1,z+1,WOOD);v.set(-42,2,z,GOLD)
+        v.box(-28,1,z-1,-27,4,z+1,BOOK)
+    # Real theater side façade receives deep fluted buttresses and two
+    # rows of framed stained windows, sculpted arches, projecting cornices.
+    for side in (-1,1):
+        x=side*26
+        for z in (-21,-13,-5,3):
+            v.box(x-side,3,z-2,x+side*2,22,z+2,DARK)
+            v.box(x+side*2,6,z-1,x+side*2,14,z+1,PURPLE if z<0 else ICE)
+            pillar(v,x+side*3,z-3,1,26,COLUMN,TEAL)
+            pillar(v,x+side*3,z+3,1,26,COLUMN,TEAL)
+            for yy in (5,15,23):v.box(x-side,yy,z-3,x+side*4,yy+1,z+3,CUT)
+            v.set(x+side*3,25,z,GOLD)
+        v.box(x-side,27,-24,x+side*4,29,25,CUT)
+    # Deep frontal loggia and upper ornate heraldic arch. The existing
+    # rosette is now surrounded by layers of actual projecting masonry.
+    for x in (-22,-13,13,22):
+        pillar(v,x,30,1,17,COLUMN,TEAL)
+        v.box(x-2,17,28,x+2,19,32,CUT)
+        v.box(x-1,20,29,x+1,24,31,PURPLE)
+        finial(v,x,30,25,GOLD)
+    v.box(-23,17,27,-8,18,33,IVORY);v.box(8,17,27,23,18,33,IVORY)
+    for dx in range(-10,11):
+        for dy in range(-9,10):
+            d=math.hypot(dx,dy)
+            if 8<d<=10:v.box(dx,25+dy,27,dx,25+dy,29,GOLD if d<9 else IVORY)
+    for x in (-7,7):pillar(v,x,31,1,14,COLUMN,GOLD)
+    arch(v,0,1,31,6,14,2,IVORY,GOLD)
+    v.box(-4,1,25,4,8,42,AIR)
+    # Central roof crest rises above the broad theater: narrow lantern
+    # structure with visible colored clerestory and cap, opening the skyline.
+    v.box(-8,43,-10,8,44,10,CUT)
+    for x in (-7,7):
+        for z in (-9,0,9):pillar(v,x,z,45,54,COLUMN,TEAL)
+    for z in (-10,10):v.box(-6,45,z,6,54,z,ICE)
+    for y in range(55,63):
+        rr=max(1,8-(y-55));v.box(-rr-1,y,-11,-rr+1,y,11,TEAL);v.box(rr-1,y,-11,rr+1,y,11,TEAL)
+    v.box(-2,63,-11,2,63,11,GOLD);finial(v,0,0,64,AMETHYST)
+    # The actual auditorium receives an ornamental stage curtain, low
+    # orchestra benches and two themed box seats rather than broad empty
+    # balcony platforms. Leave center stage and all path goals clear.
+    for side in (-1,1):
+        x=side*16
+        v.box(x-2,4,-21,x+2,15,-20,PURPLE)
+        for yy in (5,10,15):v.box(x-2,yy,-20,x+2,yy,-19,GOLD)
+        v.box(x-3,16,-21,x+3,17,-19,CUT)
+        v.box(side*10-2,1,-7,side*10+2,1,-5,WOOD)
+        v.set(side*10,2,-7,GOLD)
+        v.box(side*19-1,15,16,side*19+1,15,18,WOOD)
+        v.box(side*19-1,16,18,side*19+1,17,18,PURPLE)
+        v.set(side*19,18,18,GOLD)
+    for x in (-11,11):
+        v.box(x-2,1,20,x+2,1,22,CUT)
+        v.box(x-2,2,22,x+2,2,22,GOLD)
+        v.set(x,3,22,LIGHT)
+    # Rehearsal/rotunda passages and all previous stages remain walkable.
+    v.box(-27,0,9,-23,0,14,CUT);v.box(-27,1,9,-23,6,14,AIR)
+    v.box(23,0,10,27,0,14,CUT);v.box(23,1,10,27,6,14,AIR)
+    supported_stair(v,-21,23,-21,-1,0,14,3,IVORY)
     v.goal('lyric house entrance',0,1,40)
+    v.goal('rehearsal guild wing',-37,1,11)
+    v.goal('music salon rotunda',35,1,12)
     v.goal('main foyer',0,1,27)
     v.goal('auditorium aisle',0,1,0)
     v.goal('stage',0,4,-13)
