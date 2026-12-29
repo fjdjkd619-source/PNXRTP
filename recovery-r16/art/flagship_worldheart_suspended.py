@@ -54,6 +54,20 @@ def suspended_worldheart():
     v.set(ex,11,ez,STONE)
     v.box(ex,12,ez,ex,14,ez,AIR)
     v.set(ex+1,12,ez,IRON);v.box(ex+1,13,ez,ex+1,15,ez,AIR)
+    # Ground pilgrim gate side wings: a compact smiths' shrine and an
+    # asymmetric carved ore memorial, tightly joined to the pedestal wall.
+    # This local architectural layer distinguishes the suspended variant
+    # without duplicating or blocking the original upper forge.
+    for side in (-1,1):
+        cx=side*9
+        v.box(cx-2,0,-15,cx+2,0,-12,BLACK)
+        v.box(cx-2,1,-14,cx+2,2,-13,IRON)
+        v.column(cx,-13,3,7,BASALT)
+        v.box(cx-2,7,-14,cx+2,8,-12,COPPER)
+        v.set(cx,9,-13,GLOW)
+        v.box(cx-2,8,-12,cx+2,8,-10,BLACK)
+    v.box(-11,1,-15,-9,1,-14,CUT);v.set(-10,2,-15,AMETHYST)
+    v.box(9,1,-15,11,1,-14,COPPER);v.set(10,2,-15,GOLD)
     v.goals.insert(0,("Ground pilgrim gate",0,1,-19))
     v.goals.insert(1,("Pedestal stair exit",ex,12,ez))
     return v
