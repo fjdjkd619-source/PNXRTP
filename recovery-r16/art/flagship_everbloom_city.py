@@ -54,7 +54,7 @@ def branch_bridge(v,axis,a,b,y,accent):
             v.box(k,y-2,-4,k,y,4,HEART);v.box(k,y,-2,k,y,2,WOOD)
         else:
             v.box(-4,y-2,k,4,y,k,HEART);v.box(-2,y,k,2,y,k,WOOD)
-        for side in (-1,1):
+        for side in (1,):
             x,z=(k,side*4) if along else (side*4,k)
             v.set(x,y+1,z,accent)
             if k%7==0:v.column(x,z,y+2,y+4,COLUMN);v.set(x,y+5,z,LIGHT)
