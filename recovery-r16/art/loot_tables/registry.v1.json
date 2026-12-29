@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 30,
-  "expectedChestCount": 136,
-  "expectedEntryCount": 416,
+  "expectedFileCount": 31,
+  "expectedChestCount": 139,
+  "expectedEntryCount": 425,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -246,6 +246,14 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_rainspoke_mill.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/honeyveil_apiary.v1.authoring.json",
+      "structureId": "fantasy_honeyveil_apiary",
+      "name": "Honeyveil Apiary",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_honeyveil_apiary.py"
     }
   ]
 }
