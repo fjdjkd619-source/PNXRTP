@@ -1,0 +1,279 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_pearlbreak_shipyard",
+    "name": "Pearlbreak Shipyard",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "pearlbreak_shipyard:ledger",
+      "version": 1,
+      "chest": {
+        "name": "Pearlbreak shipwright ledger",
+        "pos": [
+          -25,
+          1,
+          -13
+        ]
+      },
+      "entries": [
+        {
+          "id": "pearlbreak-ledger-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "pearlbreak-ledger-emerald",
+          "item": "minecraft:emerald",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "pearlbreak-ledger-book",
+          "item": "minecraft:book",
+          "slot": 22,
+          "chance": 8500,
+          "count": [
+            1,
+            3
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "pearlbreak_shipyard:ledger:v1",
+        "Entries": [
+          {
+            "Id": "pearlbreak-ledger-iron_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "pearlbreak-ledger-emerald",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "pearlbreak-ledger-book",
+            "Slot": 22,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pearlbreak_shipyard:vessel",
+      "version": 1,
+      "chest": {
+        "name": "The unfinished sea witch",
+        "pos": [
+          2,
+          7,
+          -4
+        ]
+      },
+      "entries": [
+        {
+          "id": "pearlbreak-vessel-compass",
+          "item": "minecraft:compass",
+          "slot": 4,
+          "chance": 3500,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "pearlbreak-vessel-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            6
+          ]
+        },
+        {
+          "id": "pearlbreak-vessel-bread",
+          "item": "minecraft:bread",
+          "slot": 22,
+          "chance": 8000,
+          "count": [
+            2,
+            7
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "pearlbreak_shipyard:vessel:v1",
+        "Entries": [
+          {
+            "Id": "pearlbreak-vessel-compass",
+            "Slot": 4,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:compass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "pearlbreak-vessel-gold_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "pearlbreak-vessel-bread",
+            "Slot": 22,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pearlbreak_shipyard:customs",
+      "version": 1,
+      "chest": {
+        "name": "Customs contraband",
+        "pos": [
+          25,
+          1,
+          16
+        ]
+      },
+      "entries": [
+        {
+          "id": "pearlbreak-customs-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "pearlbreak-customs-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 4000,
+          "count": [
+            1,
+            6
+          ]
+        },
+        {
+          "id": "pearlbreak-customs-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 7500,
+          "count": [
+            2,
+            6
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "pearlbreak_shipyard:customs:v1",
+        "Entries": [
+          {
+            "Id": "pearlbreak-customs-spyglass",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "pearlbreak-customs-amethyst_shard",
+            "Slot": 13,
+            "Chance": 4000,
+            "Min": 1,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "pearlbreak-customs-gold_ingot",
+            "Slot": 22,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
