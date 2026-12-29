@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 45,
-  "expectedChestCount": 192,
-  "expectedEntryCount": 584,
+  "expectedFileCount": 46,
+  "expectedChestCount": 195,
+  "expectedEntryCount": 593,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -366,6 +366,14 @@
       "tableCount": 5,
       "entryCount": 15,
       "sourcePath": "recovery-r16/art/flagship_emberwadi_cliff_city.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/frosthollow_clan_hall.v1.authoring.json",
+      "structureId": "fantasy_frosthollow_clan_hall",
+      "name": "Frosthollow Clan Hall",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_frosthollow_clan_hall.py"
     }
   ]
 }
