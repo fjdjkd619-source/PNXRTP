@@ -1190,6 +1190,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "gloamvault_undercity",
+      "sourcePath": "recovery-r16/art/flagship_gloamvault_undercity.py",
+      "gitBlobSha1": "c3553dbd0befbb58434598ef10dd5b88c2efe14c",
+      "featureRootId": "fantasy_gloamvault_undercity",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/gloamvault_undercity.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=80; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=0",
+          "route_goals=18/18 walkable and reachable; two actual spawner holder approaches",
+          "dimensions=98x55x67; explicit_cells=178117; occupied_nonair=124368",
+          "two exact repeated row SHA256 31443ae5c05f47d420d05f4225aa5d8ddc2a9ea057bb54afd98304cac85aed71",
+          "negative disconnected and water breach rejected",
+          "large 3-stratum underground city embedded in sculpted rocky mass, lower civic markets and actual differentiated rooms, industrial and archive galleries, alternate eastern/western stair routes, two guarded shrine approaches, reflection pools and crown relief. Actual initial exterior and each isolated floor inspected, then rock mass and interior arcade further refined"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
