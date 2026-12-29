@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 53,
-  "expectedChestCount": 222,
-  "expectedEntryCount": 674,
+  "expectedFileCount": 56,
+  "expectedChestCount": 233,
+  "expectedEntryCount": 707,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -430,6 +430,30 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_thornsorrow_gaol.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/safflower_court.v1.authoring.json",
+      "structureId": "fantasy_safflower_court",
+      "name": "Safflower Court",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_safflower_court.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/gilded_heron_viaduct.v1.authoring.json",
+      "structureId": "fantasy_gilded_heron_viaduct",
+      "name": "Gilded Heron Viaduct",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_gilded_heron_viaduct.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/moonmoth_hatchery.v1.authoring.json",
+      "structureId": "fantasy_moonmoth_hatchery",
+      "name": "Moonmoth Hatchery",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_moonmoth_hatchery.py"
     }
   ]
 }
