@@ -102,6 +102,33 @@ def dragon_oath():
         v.box(-4,24,z,4,24,z,BRONZE)
         for x in (-13,13):
             v.box(x-1,24,z-1,x+1,24,z+1,GOLD);v.set(x,25,z,LIGHT)
+    # Furnished basilica galleries: archivists' desks, backed benches, and
+    # alternating amber/ivory inlay frame a clear central nave route.
+    for side in (-1,1):
+        for z in (-32,-20,-8,4,16):
+            # Tall carved side bays stay outside the four-block procession.
+            x=side*14
+            v.box(x,25,z-3,x,29,z+3,ONYX)
+            v.box(x-side,26,z-2,x-side,28,z+2,BOOK)
+            v.box(x-side*2,25,z-2,x-side*2,25,z+2,CUT)
+            v.set(x-side*2,26,z,LIGHT)
+            # Reading desks and paired seats make the galleries usable spaces.
+            v.box(side*8,25,z-2,side*10,25,z+2,BRONZE)
+            v.set(side*9,26,z,BOOK)
+            for dz in (-2,2):
+                v.box(side*11,25,z+dz,side*12,25,z+dz,ONYX)
+                v.box(side*11,26,z+dz,side*12,26,z+dz,CUT)
+            # Small inscribed floor medallions mark each bay without blocking it.
+            v.box(side*6,25,z-1,side*6,25,z+1,GOLD)
+            v.set(side*6,26,z,LIGHT)
+    # Oath dais under the dragon's throat: layered plinth, kneeling rails and
+    # paired candle pylons, distinct from the navigable center aisle.
+    v.box(-7,25,18,7,25,22,ONYX)
+    v.box(-5,26,18,5,27,22,CUT)
+    v.box(-3,28,19,3,28,21,GOLD)
+    for x in (-7,-5,5,7):
+        pillar(v,x,20,1,29,ONYX,BRONZE)
+        v.set(x,30,20,LIGHT)
     # Elaborate neck rises to a predatory hollow head and jaw.
     tapered(v,(0,42,18),(0,56,28),12,11,ONYX,BRONZE)
     tapered(v,(0,56,28),(0,64,39),11,9,DARK,BRONZE)
