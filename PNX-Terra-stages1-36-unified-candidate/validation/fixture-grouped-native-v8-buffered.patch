@@ -1,0 +1,62 @@
+--- a/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -1477,6 +1477,19 @@
+             long size = channel.size(), offset = 0, validEnd = 0, lastWalSequence = 0;
+             boolean incompleteTail = false, sawPostCheckpoint = false;
+             ByteBuffer header = ByteBuffer.allocate(HEADER_BYTES);
++            boolean bufferedCold=placementStore instanceof FixtureGroupedLevelDbDerivedIndex
++                    && Boolean.getBoolean("pnxterra.testOnly.groupedNativeColdRecovery")
++                    && Boolean.getBoolean("pnxterra.testOnly.groupedNativeColdPlan")
++                    && Boolean.getBoolean("pnxterra.testOnly.bufferedNativeColdRead");
++            // Own channel lifetime remains with PlacementJournal. Positional
++            // checks for torn-tail evidence are independent of stream read-ahead.
++            java.io.DataInputStream buffered=null;
++            byte[] headerBytes=bufferedCold?new byte[HEADER_BYTES]:null;
++            if(bufferedCold){
++                channel.position(0L);
++                buffered=new java.io.DataInputStream(new java.io.BufferedInputStream(
++                        java.nio.channels.Channels.newInputStream(channel),1024*1024));
++            }
+             boolean groupCold = placementStore instanceof FixtureGroupedLevelDbDerivedIndex
+                     && Boolean.getBoolean("pnxterra.testOnly.groupedNativeColdRecovery")
+                     && Boolean.getBoolean("pnxterra.testOnly.groupedNativeColdPlan");
+@@ -1495,7 +1508,8 @@
+                     throw corruption(offset, "incomplete bytes do not match frame magic");
+                 }
+                 header.clear();
+-                if (!readFully(channel, header, offset)) throw corruption(offset, "incomplete frame header");
++                if(bufferedCold){buffered.readFully(headerBytes);header.put(headerBytes);}
++                else if (!readFully(channel, header, offset)) throw corruption(offset, "incomplete frame header");
+                 header.flip();
+                 int magic = header.getInt(), length = header.getInt();
+                 if (magic != MAGIC) throw corruption(offset, "invalid frame magic");
+@@ -1506,16 +1520,22 @@
+                     break;
+                 }
+                 byte[] payload = new byte[length];
+-                if (!readFully(channel, ByteBuffer.wrap(payload), offset + HEADER_BYTES))
+-                    throw corruption(offset, "could not read complete payload");
+-                ByteBuffer crcBuffer = ByteBuffer.allocate(TRAILER_BYTES);
+-                if (!readFully(channel, crcBuffer, offset + HEADER_BYTES + (long) length))
+-                    throw corruption(offset, "could not read complete checksum");
+-                crcBuffer.flip();
++                int expectedCrc;
++                if(bufferedCold){
++                    buffered.readFully(payload);
++                    expectedCrc=buffered.readInt();
++                } else {
++                    if (!readFully(channel, ByteBuffer.wrap(payload), offset + HEADER_BYTES))
++                        throw corruption(offset, "could not read complete payload");
++                    ByteBuffer crcBuffer = ByteBuffer.allocate(TRAILER_BYTES);
++                    if (!readFully(channel, crcBuffer, offset + HEADER_BYTES + (long) length))
++                        throw corruption(offset, "could not read complete checksum");
++                    crcBuffer.flip();expectedCrc=crcBuffer.getInt();
++                }
+                 CRC32C crc = new CRC32C();
+                 crc.update(payload, 0, payload.length);
+                 long rawSequence = rawSequence(payload);
+-                if ((int) crc.getValue() != crcBuffer.getInt()) {
++                if ((int) crc.getValue() != expectedCrc) {
+                     if (isCheckpointCovered(rawSequence, lastWalSequence, sawPostCheckpoint)) {
+                         lastWalSequence = rawSequence;
+                         offset += frameBytes;
