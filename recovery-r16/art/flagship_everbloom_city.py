@@ -311,6 +311,117 @@ def arbor_city():
         v.column(cx,cz,y-10,y-3,COLUMN);v.disk(cx,cz,y-11,y-10,2,accent)
         v.set(cx,y-12,cz,LIGHT)
         v.goal(f"hanging residence {j+1}",cx,y+1,cz)
+    # Eight inhabited bough courts turn the four civic rings into actual
+    # neighbourhoods. Each pair branches off a different radial avenue; all
+    # homes have a furnished room, a walkable approach, carved plinth and
+    # distinct roof silhouette instead of repeating the four landmark halls.
+    bough_homes=[
+        (-28,-14,42,TEAL,0),(-28,14,42,AMETHYST,1),
+        (28,-14,52,GOLD,2),(28,14,52,PURPLE,3),
+        (-14,-28,76,TEAL,1),(14,-28,76,CYAN,2),
+        (-14,28,96,GOLD,3),(14,28,96,AMETHYST,0),
+    ]
+    for hi,(hx,hz,y,accent,kind) in enumerate(bough_homes):
+        # Curved timber braces meet both the civic bridge and the house plinth.
+        if abs(hx)>abs(hz):
+            sign=1 if hz>0 else -1
+            thick_branch(v,[((hx,y,0),(hx,y-3,sign*7),2),
+                            ((hx,y-3,sign*7),(hx,y-3,hz),2)],BARK)
+            for step in range(0,abs(hz)+1):
+                zz=sign*step
+                v.box(hx-2,y-2,zz-1,hx+2,y,zz+1,HEART)
+                v.box(hx-1,y,zz-1,hx+1,y,zz+1,WOOD)
+                if step%5==0:
+                    for side in (-1,1):
+                        v.column(hx+side*3,zz,y+1,y+3,COLUMN)
+                        v.set(hx+side*3,y+4,zz,accent)
+            door_axis=("z",-sign)
+        else:
+            sign=1 if hx>0 else -1
+            thick_branch(v,[((0,y,hz),(sign*7,y-3,hz),2),
+                            ((sign*7,y-3,hz),(hx,y-3,hz),2)],BARK)
+            for step in range(0,abs(hx)+1):
+                xx=sign*step
+                v.box(xx-1,y-2,hz-2,xx+1,y,hz+2,HEART)
+                v.box(xx-1,y, hz-1,xx+1,y,hz+1,WOOD)
+                if step%5==0:
+                    for side in (-1,1):
+                        v.column(xx,hz+side*3,y+1,y+3,COLUMN)
+                        v.set(xx,y+4,hz+side*3,accent)
+            door_axis=("x",-sign)
+        v.octagon(hx,hz,y-4,y-2,6,BARK,4)
+        v.octagon(hx,hz,y-1,y-1,6,HEART,5)
+        v.octagon(hx,hz,y,y,6,IVORY,5)
+        # Three-story-looking timber shell: recessed windows, layered corner
+        # piers, and a continuous band balcony with a lit outer balustrade.
+        v.box(hx-3,y+1,hz-3,hx+3,y+6,hz+3,HEART)
+        v.box(hx-2,y+2,hz-2,hx+2,y+5,hz+2,AIR)
+        for dx in (-3,3):
+            for dz in (-3,3):
+                v.column(hx+dx,hz+dz,y+1,y+6,COLUMN)
+                v.set(hx+dx,y+7,hz+dz,GOLD)
+        for wallx in (-3,3):
+            for dz in (-1,1):
+                v.box(hx+wallx,y+3,hz+dz-0,hx+wallx,y+4,hz+dz,accent)
+                v.set(hx+wallx,y+5,hz+dz,LIGHT)
+        # Door aligns with the short approach from its radial avenue.
+        axis,face=door_axis
+        if axis=="z":
+            front=hz+face*3
+            v.box(hx-1,y+2,front,hx+1,y+5,front,AIR)
+            v.goal(f"bough court {hi+1} interior",hx,y+2,hz)
+        else:
+            front=hx+face*3
+            v.box(front,y+2,hz-1,front,y+5,hz+1,AIR)
+            v.goal(f"bough court {hi+1} interior",hx,y+2,hz)
+        # Public porch and hanging light distinguish occupied homes from
+        # decorative tree crowns; materials shift with each ward's identity.
+        v.box(hx-4,y,hz-4,hx+4,y,hz+4,WOOD)
+        for dx,dz in ((-4,0),(4,0),(0,-4),(0,4)):
+            v.column(hx+dx,hz+dz,y+1,y+3,CUT)
+            v.set(hx+dx,y+4,hz+dz,accent)
+        v.set(hx,y+5,hz,AMETHYST if kind in (0,3) else GOLD)
+        # Ceiling/roof profiles deliberately vary: archive gable, merchant
+        # crown, orchard canopy, and open star cupola, repeated on other tiers
+        # with changed accents but not as transformed duplicate structures.
+        if kind==0:
+            for rise in range(3):
+                span=3-rise
+                v.box(hx-3,y+6+rise,hz-span,hx+3,y+6+rise,hz+span,accent if rise==0 else CUT)
+            v.box(hx-1,y+8,hz-1,hx+1,y+8,hz+1,GOLD)
+        elif kind==1:
+            v.box(hx-4,y+6,hz-4,hx+4,y+6,hz+4,CUT)
+            v.box(hx-3,y+7,hz-3,hx+3,y+7,hz+3,accent)
+            v.box(hx-2,y+8,hz-2,hx+2,y+8,hz+2,GOLD)
+            v.set(hx,y+9,hz,LIGHT)
+        elif kind==2:
+            for rise in range(3):
+                rad=5-rise
+                v.octagon(hx,hz,y+6+rise,y+6+rise,rad,accent if rise==0 else IVORY,rad-1)
+            v.set(hx,y+9,hz,LEAF2)
+        else:
+            v.box(hx-4,y+6,hz-4,hx+4,y+6,hz+4,HEART)
+            for dx,dz in ((-3,-3),(3,-3),(-3,3),(3,3)):
+                v.column(hx+dx,hz+dz,y+7,y+9,CUT)
+                v.set(hx+dx,y+10,hz+dz,CYAN)
+            v.box(hx-2,y+8,hz-2,hx+2,y+8,hz+2,TEAL)
+            v.set(hx,y+9,hz,LIGHT)
+        # Each room has a distinct civic furnishing, kept clear of the doorway.
+        if kind==0:
+            v.box(hx+1,y+2,hz+1,hx+2,y+2,hz+2,BOOK)
+            v.column(hx+2,hz+2,y+3,y+4,BOOK)
+            v.set(hx+2,y+5,hz+2,GOLD)
+        elif kind==1:
+            v.box(hx-2,y+2,hz+1,hx-1,y+2,hz+2,SLATE)
+            v.set(hx-2,y+3,hz+2,GOLD)
+            v.column(hx+2,hz-2,y+2,y+4,HEART)
+        elif kind==2:
+            v.box(hx-2,y+2,hz-2,hx-1,y+2,hz-1,GARDEN)
+            v.set(hx-2,y+3,hz-2,FLOWER);v.set(hx-1,y+3,hz-1,LEAF2)
+            v.set(hx+2,y+2,hz+2,LIGHT)
+        else:
+            v.box(hx+1,y+2,hz-2,hx+2,y+2,hz-1,AMETHYST)
+            v.set(hx+2,y+3,hz-1,CYAN);v.set(hx+1,y+3,hz-2,GOLD)
     # Illuminated vertical runic doors on the broad lower bark; local ribs
     # and contrasting inset panels emphasize the monumental trunk's height.
     for a in range(0,360,45):
