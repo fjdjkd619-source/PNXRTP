@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 23,
-  "expectedChestCount": 115,
-  "expectedEntryCount": 353,
+  "expectedFileCount": 26,
+  "expectedChestCount": 124,
+  "expectedEntryCount": 380,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -190,6 +190,30 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_sunscar_pilgrimage.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/nacre_canopy_conservatory.v1.authoring.json",
+      "structureId": "fantasy_nacre_canopy_conservatory",
+      "name": "Nacre Canopy Conservatory",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_nacre_canopy_conservatory.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/rookscar_bastion.v1.authoring.json",
+      "structureId": "fantasy_rookscar_bastion",
+      "name": "Rookscar Bastion",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_rookscar_bastion.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/kintsugi_ledger_vault.v1.authoring.json",
+      "structureId": "fantasy_kintsugi_ledger_vault",
+      "name": "Kintsugi Ledger Vault",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_kintsugi_ledger_vault.py"
     }
   ]
 }
