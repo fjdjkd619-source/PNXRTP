@@ -375,6 +375,8 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/124-core-actual-mixed-capture.patch"
   git -C "$PNX" apply --check "$ROOT/patches/125-core-fatal-world-admission.patch"
   git -C "$PNX" apply "$ROOT/patches/125-core-fatal-world-admission.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/126-core-actual-mixed-callback-witness.patch"
+  git -C "$PNX" apply "$ROOT/patches/126-core-actual-mixed-callback-witness.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"

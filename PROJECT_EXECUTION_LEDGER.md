@@ -1087,3 +1087,6 @@ Actual full radius isolated loaded policy fixed guard refusal; 266.35s PENDINGâ†
 
 ### Initial diagnostic kit 61 exact expanded author variants
 Full actual composed tree1713 paths and 452 native catalog roots, all61 registered,31 guarded natural routes/30 lab-only;60 previous-provider locations retained. Native actual all254/770 authored loot,16,256 independent oracle matches. Same assembly actual fresh FLAT startup and graceful exit0 20.54s,61 listed and 3 sorted resource packs. Stage125 negative + graceful normal control passes. Still diagnostic-not-ready for Terra gameplay.
+
+### Stage126 â€” exact repeated mixed native callback and schedule trace
+Actual260.2s full radius,990 observed callbacks,380 ordered native schedule rows derived independently from actual state trace and exact across two fresh runs,60 changed cells and all12 final live terrain hashes match independent gravity prediction. Raw baseline588 physical exact, metadata phase only, WAL source1440 histories same ACK0. Distinct marked actual native SETTLED next. Clean CI Stage124-125 SUCCESS all1632 artifact files verified.

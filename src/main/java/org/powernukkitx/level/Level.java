@@ -3515,9 +3515,14 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                     cancelled=event.isCancelled();
                 }
                 if(!cancelled){
+                    var envelope=owner.nativeEnvelope();
+                    int captureIndex=envelope!=null&&envelope.captureActualMixed?envelope.capturedLiquidSchedules.size():-1;
+                    BlockState before=captureIndex>=0?block.getBlockState():null;
                     block.onUpdate(BLOCK_UPDATE_NORMAL);
                     if(subject.neighbor()!=null)block.onNeighborChange(subject.neighbor().getOpposite());
-                }
+                    if(captureIndex>=0)envelope.recordActualMixedCallback(captureIndex,x,y,z,subject.layer(),before,queued.actorCausal?"actor":queued.causal?"synchronous":"direct");
+                }else if(owner.nativeEnvelope()!=null&&owner.nativeEnvelope().captureActualMixed)
+                    throw new IllegalStateException("Actual mixed callback unexpectedly cancelled");
             } finally { ownedNormalEffect.remove();ownedActorNormalEffect.remove(); }
             if(owner.warmEffects()!=null)owner.warmEffects().requireExactActive();
             if(owner.nativeEnvelope()!=null)owner.nativeEnvelope().requireDispatchRoles();
@@ -3747,6 +3752,9 @@ public class Level implements Metadatable, LiquidUpdateAccess {
      * initialization, native mutation, ACK, effect activation or release. */
     /** Exact emitted native water schedule, not an installed or durable tick. */
     public record NativeLiquidScheduledIntent(int x,int y,int z,int layer,BlockState state,int delay,int priority,boolean checkBlockWhenUpdate) {}
+    /** Actual native callback observation in the explicitly marked mixed
+     * envelope, not a production tracing facility or a scheduling permit. */
+    public record NativeActualMixedCallback(int x,int y,int z,int layer,BlockState state,String origin,long tick,int scheduleStart,int scheduleCount) {}
 
     public static final class ColdNativeEnvelopeReservation implements AutoCloseable {
         private final Level level;
@@ -3759,6 +3767,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private boolean captureLiquidSchedule,captureWaterloggedSchedule,captureActualMixed,liquidSealAttempted,liquidSchedulesSealed,scheduleSealing;
         private Chunk scheduleSealMember;
         private final List<NativeLiquidScheduledIntent> capturedLiquidSchedules=new ArrayList<>();
+        private final List<NativeActualMixedCallback> capturedActualMixedCallbacks=new ArrayList<>();
         private GenerationEnvelopePhaseReceipt runningPhase,requestedSettled,settledPhase;
         private OwnedNormalUpdateBatch.BeforeFirstEffect settlementWitness;
         private boolean releaseAttempted,durableReleased;
@@ -3908,6 +3917,32 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             if(!level.isYInRange(y)||!level.getBlockState(x,y,z,block.layer,false).equals(block.getBlockState()))
                 throw new IllegalStateException("Native liquid scheduled subject changed");
             capturedLiquidSchedules.add(new NativeLiquidScheduledIntent(x,y,z,block.layer,block.getBlockState(),delay,priority,checkBlockWhenUpdate));
+        }
+        private void recordActualMixedCallback(int index,int x,int y,int z,int layer,BlockState state,String origin){
+            requireDispatchRoles();
+            if(!captureActualMixed||state==null||index<0||index>capturedLiquidSchedules.size()||capturedActualMixedCallbacks.size()>=24576)
+                throw new IllegalStateException("Invalid bounded actual native callback observation");
+            String id=state.getIdentifier();
+            boolean water=id.equals(BlockID.WATER)||id.equals(BlockID.FLOWING_WATER);
+            boolean lava=id.equals(BlockID.LAVA)||id.equals(BlockID.FLOWING_LAVA);
+            int count=capturedLiquidSchedules.size()-index;
+            if(count!=(water||lava?1:0))throw new IllegalStateException("Actual native callback schedule arity differs "+id+" "+x+","+y+","+z);
+            if(count==1){
+                var intent=capturedLiquidSchedules.get(index);
+                if(intent.x()!=x||intent.y()!=y||intent.z()!=z||intent.layer()!=layer||!intent.state().equals(state)||intent.delay()!=(lava?30:5)||intent.priority()!=0||!intent.checkBlockWhenUpdate())
+                    throw new IllegalStateException("Actual native callback schedule differs from source observation");
+            }
+            capturedActualMixedCallbacks.add(new NativeActualMixedCallback(x,y,z,layer,state,origin,level.getCurrentTick(),index,count));
+        }
+        public List<NativeActualMixedCallback> capturedActualMixedCallbacksForFixture(){
+            if(!captureActualMixed||!effectsDrained())throw new IllegalStateException("Actual mixed callback observations not drained");
+            int index=0;
+            for(var c:capturedActualMixedCallbacks){
+                if(c.scheduleStart()!=index)throw new IllegalStateException("Unobserved actual mixed schedule");
+                index=Math.addExact(index,c.scheduleCount());
+            }
+            if(index!=capturedLiquidSchedules.size())throw new IllegalStateException("Unobserved final actual mixed schedules");
+            return List.copyOf(capturedActualMixedCallbacks);
         }
         public List<NativeLiquidScheduledIntent> capturedLiquidScheduleForFixture(){
             if(!captureLiquidSchedule||!effectsDrained())throw new IllegalStateException("Native liquid capture not drained");

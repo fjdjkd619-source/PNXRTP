@@ -166,6 +166,10 @@ public final class RealTerraEnvelopeReadinessDiagnostic implements PnxGeneration
             }
             var observations=warm.captureActualMixedFixture();
             Files.write(Path.of("real-terra-mixed-capture.tsv"),observations,StandardOpenOption.CREATE_NEW);
+            var trace=warm.captureActualMixedCallbackTrace();
+            Files.write(Path.of("real-terra-mixed-callback-trace.tsv"),trace,StandardOpenOption.CREATE_NEW);
+            Files.write(Path.of("real-terra-mixed-terrain.tsv"),warm.captureActualMixedTerrainDigests(),StandardOpenOption.CREATE_NEW);
+            System.out.printf("ACTUAL_REAL_TERRA_MIXED_TRACE callbacks=%d%n",trace.size());
             long changed=observations.stream().filter(s->s.startsWith("DIFF\t")).count(),scheduled=observations.stream().filter(s->s.startsWith("SCHEDULE\t")).count();
             System.out.printf("ACTUAL_REAL_TERRA_MIXED_CAPTURED direct=%d changed=%d capturedSchedules=%d ACK=0 no settlement or publication%n",batch.total(),changed,scheduled);
         }catch(Throwable failure){

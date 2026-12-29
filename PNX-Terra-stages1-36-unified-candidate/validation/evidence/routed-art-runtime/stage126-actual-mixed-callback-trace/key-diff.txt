@@ -1,0 +1,1 @@
+all=600 equal=588 distinct=12 suffixes=['7c']

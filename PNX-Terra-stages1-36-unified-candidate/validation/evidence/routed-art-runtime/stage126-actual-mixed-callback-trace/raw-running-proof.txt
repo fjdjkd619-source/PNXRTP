@@ -1,0 +1,1 @@
+ACTUAL_RAW_NATIVE_RUNNING_PASS members=12 owners=4 boundary=8 reach=256 knownKeys=588 present=191 exactScheduled=0 exactRandom=0 frozenExteriorTiles=1 identity=7c6ee87cfeb4ddb06414a425c34a3b9d23283686fcd676c46c21c133c0e18096

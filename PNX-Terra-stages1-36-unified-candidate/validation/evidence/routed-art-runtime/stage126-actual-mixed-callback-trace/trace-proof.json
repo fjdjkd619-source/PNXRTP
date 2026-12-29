@@ -1,0 +1,19 @@
+{
+  "traceExact": true,
+  "callbacks": 990,
+  "origins": {
+    "direct": 546,
+    "synchronous": 222,
+    "actor": 222
+  },
+  "schedules": 380,
+  "uniqueSchedules": 91,
+  "staleCheckedSchedules": 126,
+  "uniqueStale": 26,
+  "repeatDiffExact": true,
+  "repeatScheduleMultisetDelta": 0,
+  "repeatScheduleOrderExact": true,
+  "independentPredictedDiffExact": true,
+  "independentPredictedFullTerrainExact": true,
+  "scope": "actual capture only, no seal/ACK/publication; stale rows retained for later native identifier check"
+}

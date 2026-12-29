@@ -194,6 +194,21 @@ public final class NativeFrontierCheckpoint {
             must(lease.journal.stats().appliedChunkCount()==0,"actual mixed capture unexpectedly applied");
             return List.copyOf(out);
         }
+        public List<String> captureActualMixedTerrainDigests()throws Exception{
+            must(lease.realTerra&&Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedCapture")&&ready(),"actual mixed terrain not drained");
+            var out=new ArrayList<String>();
+            for(var e:new TreeMap<>(lease.physical).entrySet()){
+                var p=e.getKey();out.add(p.x()+"\t"+p.z()+"\t"+ColdPendingNativePreflight.terrainDigest(p,e.getValue(),null,null,false));
+            }
+            return List.copyOf(out);
+        }
+        public List<String> captureActualMixedCallbackTrace()throws Exception{
+            must(lease.realTerra&&Boolean.getBoolean("pnxterra.testOnly.realEnvelopeMixedCapture")&&ready(),"actual mixed callbacks not drained");
+            var out=new ArrayList<String>();
+            for(var c:lease.nativeScope.capturedActualMixedCallbacksForFixture())
+                out.add(String.join("\t",c.origin(),""+c.tick(),""+c.x(),""+c.y(),""+c.z(),""+c.layer(),c.state().getIdentifier(),HexFormat.of().formatHex(org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec.encode(c.state())),""+c.scheduleStart(),""+c.scheduleCount()));
+            return List.copyOf(out);
+        }
         public List<Level.NativeLiquidScheduledIntent> verifyLiquidCaptureFixture()throws Exception{
             must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidCaptureTest")&&ready(),"marked liquid capture required");
             // No block changes or actual scheduled queue mutations are allowed
