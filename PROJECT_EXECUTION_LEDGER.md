@@ -834,3 +834,6 @@ V5 separate fixture with original WAL group API verified 107 exact live/recovere
 
 ### Strict420 full reach V5 functional result
 Native grouped V5 diagnostic reached 5/5 at ~192s with 1365 completed anchors, 5 exact ACK, 6567/6567 matching native physical cells after shutdown; 614/614 common anchor histories exact vs 0/5 ordinary grouped baseline. No real host, production index or client acceptance. Real anchor 187 roots and 223/223 exact derived native rows. Separate cold restart pending.
+
+### Study11 Tidal Clock active
+45 authored design candidates, exact reconstructed tree74ba49f7…, 360/360 native flat guards,330 proxy routes,60/60 actual base biomes; 2 coastal natural sites and 56/56 proxy goals, foundations remain. 658 reverse states,17 art/95 validation unit tests green. CI pending; no full art or production acceptance.
