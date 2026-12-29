@@ -363,6 +363,30 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "mirrorwater_abbey",
+      "sourcePath": "recovery-r16/art/flagship_mirrorwater_abbey.py",
+      "gitBlobSha1": "4e0debf539b89d898a7eefcb314a928ec2f6fd8a",
+      "featureRootId": "fantasy_mirrorwater_abbey",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/mirrorwater_abbey.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=313; exposed lateral or bottom faces=0",
+          "terrain_clearance_applied=true; failed=[]; added=501",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=91x61x95; explicit_cells=97580; occupied_nonair=54548",
+          "independent new concept: cloisters, waterkeeper scriptorium, astronomical chapter house, water gardens, underground cistern shrine and upper accessible instrument platform"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
