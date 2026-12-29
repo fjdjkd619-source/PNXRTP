@@ -572,6 +572,48 @@ def arbor_city():
             p=(end[0]+k,end[1]-k*2,end[2]-k)
             v.line(end,p,BARK,1)
             elder_crown_lobe(v,*p,4,3,3,k%3)
+    # A true western horticultural ward occupies a living outer bough:
+    # three terraced garden lanes and a distinct raised glass herb house,
+    # accessible from the old west library platform. A carved retaining
+    # lantern arch carries the terrace, not a disconnected floating kiosk.
+    thick_branch(v,[((-48,36,0),(-60,33,1),4),((-60,33,1),(-73,39,3),3)],BARK)
+    v.octagon(-73,3,39,42,10,HEART);v.octagon(-73,3,42,42,10,WOOD)
+    v.box(-73,42,-2,-59,42,3,IVORY);v.box(-73,43,-2,-59,46,3,AIR)
+    for z in (-3,8):
+        for x in (-79,-72,-66):pillar(v,x,z,43,52,COLUMN,TEAL)
+        v.box(-80,53,z-1,-65,53,z+1,CUT)
+    for yy in range(54,60):
+        span=max(1,6-(yy-54));v.box(-80,yy,3-span,-65,yy,3-span+1,CYAN);v.box(-80,yy,3+span-1,-65,yy,3+span,CYAN)
+    v.box(-80,60,1,-65,60,5,GOLD)
+    for x in (-77,-70,-67):
+        v.box(x-1,43,5,x+1,43,7,GARDEN)
+        v.set(x,44,6,FLOWER);v.set(x+1,44,7,LEAF2)
+        v.column(x,7,43,48,HEART);v.set(x,49,7,LIGHT)
+    v.box(-78,43,-2,-75,43,-1,WOOD);v.set(-77,44,-2,AMETHYST)
+    # Sculpted roots and more organic layered canopy forks. Add only
+    # outside existing cells to avoid touching houses/interior paths.
+    flora=Voxels(radius=v.radius,low=v.low,high=v.high)
+    for start,elbow,end,size in [((-72,107,13),(-60,118,0),(-40,125,-18),10),
+                                 ((-22,120,-65),(-30,128,-51),(-15,135,-39),12),
+                                 ((69,116,-12),(57,125,1),(39,132,-9),10),
+                                 ((18,129,62),(24,133,48),(10,138,33),10)]:
+        thick_branch(flora,[(start,elbow,3),(elbow,end,2)],BARK)
+        elder_crown_lobe(flora,*end,size,7,size-2,1)
+        for i in range(3):
+            twig=(end[0]+(i-1)*6,end[1]-3-i,end[2]+(i%2)*5)
+            thick_branch(flora,[(end,twig,1)],BARK)
+            elder_crown_lobe(flora,*twig,5,4,4,i%3)
+    for a in range(0,360,45):
+        t=math.radians(a);x=round(18*math.cos(t));z=round(18*math.sin(t))
+        for yy in range(4,38):
+            rr=round(18+3*math.sin(yy*.13+a));px=round(rr*math.cos(t));pz=round(rr*math.sin(t))
+            flora.box(px-1,yy,pz-1,px+1,yy,pz+1,BARK)
+            if yy%7==0:flora.set(px,yy,pz,GARDEN)
+    for x,y,z,m in flora.entries():
+        if m!='air' and v.at(x,y,z)==0:v.set(x,y,z,m)
+    v.box(-73,42,-2,-59,42,3,IVORY);v.box(-73,43,-2,-59,46,3,AIR)
+    v.column(-67,0,47,53,COLUMN);v.box(-67,53,-3,-67,53,8,CUT)
+    v.goal('western canopy herb house',-73,43,1)
     for (x,y,z) in CHESTS:v.set(x,y,z,'chest')
     for x,y,z in SPAWNERS:v.set(x,y,z,'mob_spawner')
     for g in [('root entrance',0,3,25),('root hall',0,3,12),('lower spiral',-7,3,-7),
