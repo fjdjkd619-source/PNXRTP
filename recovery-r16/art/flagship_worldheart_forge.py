@@ -135,6 +135,27 @@ def worldheart_forge():
         for z in (-4,4):v.box(sign*30,37,z,sign*30,42,z,BLACK)
         v.box(sign*30,41,-4,sign*30,42,4,BLACK)
         v.goal(('West' if sign<0 else 'East')+' hot-core inspection',sign*23,37,0)
+    # Four operator consoles occupy diagonal recesses of the inspection
+    # gallery. Their floor-embedded dials use distinct colour codes; controls
+    # stay on the inner rail and leave both radial service bridges clear.
+    for k in range(4):
+        a=math.pi/4+k*math.pi/2
+        cx,cz=round(22*math.cos(a)),round(22*math.sin(a))
+        accent=(TEAL,AMETHYST,GOLD,EMBER)[k]
+        v.octagon(cx,cz,36,36,4,BLACK,3)
+        v.octagon(cx,cz,36,36,3,COPPER,2)
+        for t in range(-2,3):
+            x,z=cx+round(t*math.cos(a)),cz+round(t*math.sin(a))
+            v.set(x,36,z,accent if t in (-2,0,2) else IRON)
+        v.set(cx,37,cz,accent)
+        v.set(cx,38,cz,GLOW)
+        tx,tz=round(-math.sin(a)),round(math.cos(a))
+        for side in (-1,1):
+            x,z=cx+side*tx*3,cz+side*tz*3
+            v.box(x-1,36,z-1,x+1,36,z+1,IRON)
+            v.set(x,37,z,COPPER if k%2 else CUT)
+            v.set(x,38,z,accent)
+        v.goal(('West' if cx<0 else 'East')+' '+('north' if cz<0 else 'south')+' furnace console',cx+tx*3,37,cz+tz*3)
     # The suspended heart is a solid, illuminated crystalline mass, not open
     # lava; octagonal bracing and distinct tapered internal ribs are visible
     # from the real player-scale inspection deck.
