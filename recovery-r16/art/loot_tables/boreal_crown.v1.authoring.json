@@ -12,7 +12,7 @@
       "id": "boreal_crown:cache-1",
       "version": 1,
       "chest": {
-        "name": "Exiled Frostwright",
+        "name": "The Exiled Frostwright",
         "pos": [
           -26,
           -12,
@@ -126,7 +126,7 @@
       "id": "boreal_crown:cache-2",
       "version": 1,
       "chest": {
-        "name": "Winter King's Secret",
+        "name": "Winter Kings Secret",
         "pos": [
           26,
           -12,
@@ -240,7 +240,7 @@
       "id": "boreal_crown:cache-3",
       "version": 1,
       "chest": {
-        "name": "Keeper of Frozen Gardens",
+        "name": "Keeper of the Frozen Gardens",
         "pos": [
           -42,
           1,
@@ -343,7 +343,7 @@
       "id": "boreal_crown:cache-4",
       "version": 1,
       "chest": {
-        "name": "White Sentinel",
+        "name": "The White Sentinel",
         "pos": [
           42,
           1,
@@ -539,7 +539,7 @@
       "id": "boreal_crown:cache-6",
       "version": 1,
       "chest": {
-        "name": "Heart of Winter Crown",
+        "name": "The Heart of the Winter Crown",
         "pos": [
           19,
           21,
