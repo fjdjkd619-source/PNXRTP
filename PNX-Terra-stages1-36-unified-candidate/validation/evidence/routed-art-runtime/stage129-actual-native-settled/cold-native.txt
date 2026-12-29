@@ -1,0 +1,1 @@
+  23:45:58 [main] [INFO] [ActualTerraColdHeldWitness]: ACTUAL_TERRA_COLD_HELD_PASS physical12 refusedPublic12 coldTerrain2359296 exactNativeQueues12 frozenExteriorBeehive1 exactBoundWAL ACK=0 phase=SETTLED scheduled=380 no actor activation or effects mode=detached-not-normal-startup

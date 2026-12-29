@@ -1102,3 +1102,6 @@ Actual full radius mixed retry283.28s, exact two effect owners'17 seasonal colum
 
 ### Stage129 — actual native queue provenance and absence proof
 Real full reach first run1440 source anchors,387.31s refused before PENDING due unrelated ordinary villager death queued for persistence removal. Exact raw absent actorprefix and zero digest references independently proven; negative actor and digest-reference controls refused. Explicit marked PENDING+SETTLED no-op certification successor compiled, actual repeat pending. Separate durable 12-member receipt 45 contract checks, no storage authority.
+
+### Stage129b — real full-reach mixed held SETTLED and detached cold proof
+Actual312.21s native held12,990 callbacks,60 changed cells,380 scheduled; 2 absent actor deletions certified twice. Independent stopped600 keys20 changed,4 predicted sections4 queue12 seasonal+phase metadata,17 protected columns126 stale checked rows1 frozen exterior. Exact cold51.10s, same 600/20 and WAL352570 CRC1440 source anchors ACK0. No publication or ordinary cold recovery. Stage130 atomic per-member proof committed only in next actual marked scope.
