@@ -868,3 +868,6 @@ Validation-only argument restricts post-receipt observation to explicit native t
 
 ### Clean identity run and native physics settling gate
 CI52436662698 success incl actual loaded-input identity; clean artifact18110625316 all1630 members checked. Latest Study11 disposable V9 full-reach trace5/5 in180s, extra20s settling observed, child0 runner0, independent6567 physical exact. No gravel moves in this independent run; prior strict20 red not waived. Core new-world-only LevelDB admission source now rejects prior/ambiguous data before generation and config rewrite; pure helper local3 positive9 negative, native actual Server CI pending. No migration policy binding or Nexuz.
+
+### Worldheart Forge third separate flagship draft
+166985 explicit states,132306 occupied,21 goals,8/8 actual native guards,6 named chests with18 stacks and2 native spawner holders verified flat server restart/raw mutation negative exact actor WAL. Both natural q0 foundation sites refuse (deep ocean or wet/steep slope), 168/168 native route goals do not imply placement acceptance. Separate draft only, no active pack or server changes.

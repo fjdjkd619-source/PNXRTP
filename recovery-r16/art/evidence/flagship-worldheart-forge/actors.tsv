@@ -1,0 +1,8 @@
+-37	1	-17	Chest	Ore survey cache	2:minecraft:iron_ingot:4,11:minecraft:coal:8,20:minecraft:bread:3
+37	1	18	Chest	Master smith supply	3:minecraft:copper_ingot:8,13:minecraft:iron_ingot:3,23:minecraft:gold_ingot:2
+-20	-15	12	Chest	Cinder guardian treasury	5:minecraft:gold_ingot:4,14:minecraft:magma_cream:2,22:minecraft:diamond:1
+20	-15	12	Chest	Worldheart relic	4:minecraft:echo_shard:2,12:minecraft:amethyst_shard:4,20:minecraft:emerald:3
+-42	37	4	Chest	Crane master cache	7:minecraft:iron_ingot:4,16:minecraft:compass:1,24:minecraft:experience_bottle:2
+42	37	4	Chest	High altar of embers	1:minecraft:blaze_powder:3,10:minecraft:gold_ingot:3,19:minecraft:diamond:1
+-14	-15	9	MobSpawner	minecraft:skeleton	-
+14	-15	9	MobSpawner	minecraft:stray	-

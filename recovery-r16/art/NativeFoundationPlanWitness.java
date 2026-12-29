@@ -9,7 +9,8 @@ import java.util.*;
  * Never place them, fill fluids or excavate slopes, and never claim frequency. */
 public final class NativeFoundationPlanWitness {
  public static void main(String[] args)throws Exception{
-  if(args.length!=4)throw new IllegalArgumentException("proof dir, actual sites TSV, goals TSV, new output TSV");
+  if(args.length!=4&&args.length!=5)throw new IllegalArgumentException("proof dir, actual sites TSV, goals TSV, new output TSV [expected q0 site count]");
+  int expectedSites=args.length==5?Integer.parseInt(args[4]):9;if(expectedSites<1||expectedSites>64)throw new IllegalArgumentException("bounded expected site count required");
   Map<String,List<NaturalArchitectureRouteWitness.Goal>> goals=new HashMap<>();
   for(var line:Files.readAllLines(Path.of(args[2]))){var s=line.split("\t");goals.computeIfAbsent(s[0],x->new ArrayList<>()).add(new NaturalArchitectureRouteWitness.Goal(s[1],new NaturalArchitectureRouteWitness.Pos(Integer.parseInt(s[2]),Integer.parseInt(s[3]),Integer.parseInt(s[4]))));}
   Registries.BLOCK.init();Registries.BIOME.init();var platform=PNXPlatform.getInstance();var packs=platform.getConfigRegistry().entries();if(packs.size()!=1)throw new AssertionError("not unique pack");
@@ -53,7 +54,7 @@ public final class NativeFoundationPlanWitness {
     out.write(String.join("\t",root,s[1],s[2],s[3],s[4],s[5],""+bottoms.size(),""+unsupported,""+gapBins[0],""+gapBins[1],""+gapBins[2],""+gapBins[3],""+gapMax,""+fluid,""+collision,underground?"NA":""+rise,""+fill,verdict)+"\n");out.flush();
    }
   }
-  if(sites!=9)throw new AssertionError("incomplete scope");
+  if(sites!=expectedSites)throw new AssertionError("incomplete scope");
   System.out.printf("NATIVE_FOUNDATION_PLAN sites=%d candidates=%d rejected=%d; no world writes, no placement frequency%n",sites,candidates,rejected);
  }
 }
