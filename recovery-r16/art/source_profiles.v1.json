@@ -1216,6 +1216,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "ravencrag_fortress",
+      "sourcePath": "recovery-r16/art/flagship_ravencrag_fortress.py",
+      "gitBlobSha1": "f3f1736dd7e5569abe2b5f82699b820bec574a3b",
+      "featureRootId": "fantasy_ravencrag_fortress",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/ravencrag_fortress.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=280",
+          "route_goals=19/19 walkable and reachable",
+          "dimensions=87x51x81; explicit_cells=87554; occupied_nonair=64227",
+          "two exact repeated row SHA256 cb407b45661948093da0e4bec1cfa25b0c9a716af777c3b6d80185b60fc4f65c",
+          "negative disconnected rejected",
+          "substantial dark crag fortress with layered curtain wall, six asymmetrical bastions, two actually climbable tower lookouts plus separate parapet stair, gate courtyard, quartermaster/barracks, two-level keep and command spiral, carved gable crest and secret underground raven seal. Initial render inspected and further bastion silhouette/interior details tested"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
