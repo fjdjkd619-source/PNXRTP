@@ -130,7 +130,7 @@ def abyss():
     v.box(-3,-48,-26,3,-48,-26,TEAL)
     v.box(-3,-48,-31,-3,-48,-27,GOLD)
     v.box(3,-48,-31,3,-48,-27,GOLD)
-    v.goal('north star-lens terrace',3,-48,-29)
+    v.goal('north star-lens terrace',4,-48,-29)
     for pos,mat in ((TRIAL,'trial_spawner'),(VAULT,'vault'),((0,-48,28),'chest')):
         x,y,z=pos
         assert v.at(x,y-1,z)>1
