@@ -508,7 +508,7 @@
     {
       "profileId": "vesper_loom_archive",
       "sourcePath": "recovery-r16/art/flagship_vesper_loom_archive.py",
-      "gitBlobSha1": "24cbc5719a0cc107ec94ea12c45bbaf363865017",
+      "gitBlobSha1": "ad3c8ebe95053c37923a39d4f8d77d83eba6a9e8",
       "featureRootId": "fantasy_vesper_loom_archive",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/vesper_loom_archive.v1.authoring.json",
@@ -518,11 +518,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=501",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=100x77x63; explicit_cells=104743; occupied_nonair=72996",
-          "deep redesign: asymmetric inhabited west gabled annex and domed manuscript rotunda, raised central clerestory and loom relief wheel, projecting carved bays, multi-layer rose arch, rooted flying buttresses and corner pinnacles; 9 original routes retained and 2 new annex routes",
-          "authored isometric render visually inspected, still no native/client/final artistic acceptance"
+          "terrain_clearance_applied=true; failed=[]; added=506",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=100x77x63; explicit_cells=104748; occupied_nonair=73552",
+          "two exact repeated row SHA256 7705206fec756f733762c2386e62c913b158c8084e7d9902c01830e6b02d4f79",
+          "Existing loom cathedral and two annexes retained; actual upper annex bookbinders loft with books/benches/lamps and hidden undercroft reference room with writing desk, all original chest identities unchanged."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2306,6 +2306,60 @@
           "two exact repeated row SHA256 bf69e6a6b300b7f74adfb091ff1d464f7654b91642579fa47a86786f5cca885b",
           "negative disconnected rejected",
           "Layered Scandinavian timber stave sanctuary, steep shingle gables with carved dragon ridge ends, arched portico, polygonal chancel, dark-stone contrasting lower crypt, actual choir balcony and ossuary access. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "mossback_turtle_caravan_hall",
+      "sourcePath": "recovery-r16/art/flagship_mossback_turtle_caravan_hall.py",
+      "gitBlobSha1": "b02ac83b16e6a2ed8b2a2a10bb8806f19a1db2f0",
+      "featureRootId": "fantasy_mossback_turtle_caravan_hall",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/mossback_turtle_caravan_hall.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=254",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=73x50x76; explicit_cells=35029; occupied_nonair=31721",
+          "occupied_bounds=[-36,-9,-35,36,40,40]",
+          "two exact repeated row SHA256 538d9ddb4b854b362200d15a020f224343d56923a3a076766ad453bfe14210dd",
+          "negative disconnected rejected",
+          "Monumental stone turtle shell with four rooted flippers, sculpted head and mossy shell plate ribs, crowning ornamental lantern; real inhabited caravan hall, upper sanctuary, secret below-ground archive. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "thistlewick_crooked_apothecary",
+      "sourcePath": "recovery-r16/art/flagship_thistlewick_crooked_apothecary.py",
+      "gitBlobSha1": "572d7ec897efdb2ba6646d115bc5de60f2da22e3",
+      "featureRootId": "fantasy_thistlewick_crooked_apothecary",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/thistlewick_crooked_apothecary.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=19",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=53x48x46; explicit_cells=26628; occupied_nonair=16602",
+          "occupied_bounds=[-26,-9,-21,26,38,24]",
+          "two exact repeated row SHA256 ef28f6cc40a0c93b994df3acc4c02ff02f8bd0a041ed96eaa0c4ca88719288d3",
+          "negative disconnected rejected",
+          "Three distinct functional cottage masses, asymmetric curved apothecary turret and stepped roofs, projecting glazed bays, carved timber cornices, herb beds, actual loft and hidden root cellar. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
