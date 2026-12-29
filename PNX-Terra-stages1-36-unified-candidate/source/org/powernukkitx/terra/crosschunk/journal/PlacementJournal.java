@@ -403,9 +403,9 @@ public final class PlacementJournal implements AutoCloseable {
             channel.force(true);JournalCommittedDiskUsage.adjustCommitted(path,frameBytes);
         } catch(IOException|RuntimeException|Error failure) {
             if(start>=0)try{channel.truncate(start);channel.force(true);}
-            catch(IOException|RuntimeException|Error rollback){poisoned=true;retain=true;failure.addSuppressed(rollback);}
+            catch(IOException|RuntimeException|Error rollback){poisoned=true;retain=true;if(failure!=rollback)failure.addSuppressed(rollback);}
             try{JournalCommittedDiskUsage.reconcileRoot();}
-            catch(IOException|RuntimeException|Error inventory){poisoned=true;retain=true;failure.addSuppressed(inventory);}
+            catch(IOException|RuntimeException|Error inventory){poisoned=true;retain=true;if(failure!=inventory)failure.addSuppressed(inventory);}
             throw failure;
         } finally {if(retain)admission.retain();else admission.close();}
     }
@@ -1319,16 +1319,17 @@ public final class PlacementJournal implements AutoCloseable {
             try {
                 channel.truncate(start);
                 channel.force(true);
-            } catch (IOException rollbackFailure) {
+            } catch (IOException | RuntimeException | Error rollbackFailure) {
                 poisoned = true;
                 retainReservation = true;
-                failure.addSuppressed(rollbackFailure);
+                if (failure != rollbackFailure) failure.addSuppressed(rollbackFailure);
             }
             try {
                 JournalCommittedDiskUsage.reconcileRoot();
-            } catch (IOException inventoryFailure) {
+            } catch (IOException | RuntimeException | Error inventoryFailure) {
+                poisoned = true;
                 retainReservation = true;
-                failure.addSuppressed(inventoryFailure);
+                if (failure != inventoryFailure) failure.addSuppressed(inventoryFailure);
             }
             throw failure;
         } finally {
