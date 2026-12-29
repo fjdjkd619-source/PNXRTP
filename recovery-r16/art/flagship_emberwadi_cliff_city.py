@@ -18,7 +18,14 @@ def emberwadi_cliff_city():
     # Highly irregular semicrescent of red sandstone geology behind the
     # city. Broad supporting base, layered strata, the upper skyline rises
     # unevenly from west to east. No uniform square wall.
-    v.box(-57,-4,-27,57,0,34,RED)
+    # Curved canyon foundations with stepped coastal-like sandstone shelves.
+    # Architecture and approach avenues retain explicit supports.
+    for cx,cz,r in ((-38,10,26),(-14,15,28),(14,15,28),(38,10,25),(-39,-17,13),(39,-17,12),(0,-16,16)):
+        for y in range(-4,1):
+            v.octagon(cx,cz,y,y,r+(2 if y<-2 else 0),RED)
+    v.box(-46,-3,-14,46,-1,20,RED)
+    v.box(-3,-3,-27,3,0,-12,SAND)
+    v.box(0,-3,31,48,0,34,RED)
     for x in range(-55,56):
         for z in range(0,37):
             q=(x/57)**2+((z-19)/22)**2
@@ -216,8 +223,84 @@ def emberwadi_cliff_city():
             v.box(cx-2,0,z,cx+2,y,z,STONE)
             v.box(cx-2,y+1,z,cx+2,y+3,z,AIR)
     for x in (-35,-23,35):v.box(x,22,10,x,24,12,SAND)
+    # The formerly uninhabited crest gains its own urban neighbourhood:
+    # cut sandstone terraces, independent high civic tower, occupied sky
+    # houses and actual winding rock-cut route from the upper market.
+    v.box(-17,30,15,17,32,31,RED)
+    v.box(-16,32,16,16,32,30,CUT)
+    # A straight stair from the upper gallery through the rock, exits on
+    # the crest; local cut is explicit and every tread is supported.
+    for x in range(-20,1):
+        y=12+(x+20)
+        v.box(x,y-2,18,x,y,20,SAND)
+        v.box(x,y+1,18,x,y+3,20,AIR)
+    v.box(-21,12,16,-19,12,20,SAND);v.box(-21,13,16,-19,15,20,AIR)
+    v.box(0,32,18,8,32,20,CUT);v.box(0,33,18,8,35,20,AIR)
+    # Central high watch/civic tower, four-sided pointed balconies and
+    # stepped cupola, different from the low rock-cut temples.
+    v.box(4,32,22,12,32,30,CUT)
+    v.octagon(8,26,33,46,5,SAND,3)
+    v.octagon(8,26,33,45,3,AIR)
+    v.box(6,33,20,10,36,23,AIR)
+    for dx,dz in ((5,0),(-5,0),(0,5),(0,-5)):
+        x=8+dx;z=26+dz
+        pillar(v,x,z,33,46,COLUMN,COPPER)
+        for y in (37,42):
+            v.box(x-1,y,z-1,x+1,y+2,z+1,RED)
+            v.set(x,y+1,z,AMBER)
+            v.box(x-2,y+3,z-2,x+2,y+3,z+2,CUT)
+    for y,r in ((47,6),(48,5),(49,4),(50,3),(51,2)):
+        v.octagon(8,26,y,y,r,RED,max(1,r-2))
+    v.column(8,26,46,52,COLUMN);finial(v,8,26,52,GOLD)
+    # Twin irregular housing groups -- one vaulted home, one open
+    # planted rooftop terrace, and a distinct sheltered trade pavilion.
+    for cx,cz,rx,rz in ((-10,23,5,4),(-4,28,4,3)):
+        v.box(cx-rx,32,cz-rz,cx+rx,32,cz+rz,SAND)
+        v.box(cx-rx,33,cz-rz,cx+rx,39,cz+rz,RED)
+        v.box(cx-rx+1,33,cz-rz+1,cx+rx-1,38,cz+rz-1,AIR)
+        v.box(cx-1,33,cz-rz-1,cx+1,36,cz-rz+1,AIR)
+        for x in (cx-rx,cx+rx):pillar(v,x,cz-rz,33,40,COLUMN,COPPER)
+        for x in (-2,2):
+            v.box(cx+x,35,cz+rz,cx+x,37,cz+rz+1,AMBER)
+            v.box(cx+x-1,34,cz+rz,cx+x+1,34,cz+rz+1,SAND)
+        for x in range(cx-rx-1,cx+rx+2):
+            y=40+round(4*(1-((x-cx)/(rx+1))**2))
+            v.box(x,y-1,cz-rz-1,x,y,cz+rz+1,RED if cx< -5 else CUT)
+        v.box(cx-rx+2,33,cz+1,cx-rx+3,33,cz+2,WOOD)
+        v.set(cx-rx+2,34,cz+1,LIGHT)
+    v.box(12,32,15,19,32,22,CUT)
+    for x in (13,18):
+        for z in (16,21):pillar(v,x,z,33,40,COLUMN,COPPER)
+    for x in range(12,20):
+        y=41+round(3*(1-((x-15.5)/4)**2))
+        v.box(x,y-1,15,x,y,22,COPPER if x%3 else SAND)
+    v.box(15,33,19,17,33,20,WOOD);v.set(16,34,19,BOOK)
+    v.box(8,32,17,15,32,20,SAND);v.box(8,33,17,15,35,20,AIR)
+    # Rear canyon facade no longer reads as monotonous layered rock.
+    # A narrow, real procession balcony along a series of sculpted niches.
+    for cx in (-31,-18,18,31):
+        yy=20 if abs(cx)==31 else 24
+        v.box(cx-5,yy,27,cx+5,yy,35,SAND)
+        v.box(cx-4,yy+1,29,cx+4,yy+7,34,AIR)
+        for x in (cx-4,cx+4):pillar(v,x,35,yy+1,yy+8,COLUMN,RED)
+        arch(v,cx,yy+1,35,3,6,2,SAND,COPPER)
+        v.box(cx-1,yy+1,31,cx+1,yy+1,32,WOOD)
+        v.box(cx-5,yy-3,33,cx+5,yy-1,35,RED)
+        v.box(cx-4,yy+9,33,cx+4,yy+9,35,SAND)
+    # Carved approach stairs to the upper dwellings. Keep the crest path
+    # clear despite older ornamental pillars and the new city fixtures.
+    for x in range(-20,1):
+        y=12+(x+20)
+        v.box(x,y-2,18,x,y,20,SAND)
+        v.box(x,y+1,18,x,y+3,20,AIR)
+    v.box(0,32,18,8,32,20,CUT);v.box(0,33,18,8,35,20,AIR)
+    v.box(-11,32,18,-8,32,21,CUT);v.box(-11,33,18,-8,35,21,AIR)
     for label,x,y,z in [('Dune entrance',0,1,-27),('Oasis approach',0,1,-22),('Central iwan',0,1,-2),('West market',-27,1,7),('East stone market',27,1,10),('West stair',-33,1,-3),('East stair',33,1,-3),('West upper inn',-25,13,17),('East upper shrine',24,13,15),('Upper gallery',0,13,19),('Rear founder descent',0,1,32),('Founder chamber',0,-7,16)]:
         v.goal(label,x,y,z)
+    v.goal('Crest stair approach',-20,13,19)
+    v.goal('Crest public street',2,33,19)
+    v.goal('High civic tower',8,33,24)
+    v.goal('Crest merchant pavilion',15,33,18)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
