@@ -1,0 +1,7 @@
+SUSPENDED_FORGE_DRY_PASS mode=flat original=179569 support=97 reads=361703 total=179666 actors=8
+SUSPENDED_FORGE_DRY_PASS mode=dry-gap original=179569 support=1714 reads=368188 total=181283 actors=8
+SUSPENDED_FORGE_DRY_REFUSAL mode=wet reads=1 writes=0 baseChunks=0
+SUSPENDED_FORGE_DRY_REFUSAL mode=void reads=10 writes=0 baseChunks=0
+SUSPENDED_FORGE_DRY_REFUSAL mode=slope reads=142271 writes=0 baseChunks=0
+SUSPENDED_FORGE_DRY_REFUSAL mode=natural-deep reads=819 writes=0 baseChunks=9
+SUSPENDED_FORGE_DRY_REFUSAL mode=natural-wet-rise reads=746 writes=0 baseChunks=7

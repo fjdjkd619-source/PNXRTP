@@ -21,6 +21,22 @@ import json,sys
 j=json.load(open(sys.argv[1]));assert j['result']=='FUNCTIONAL_ONLY_PASS' and j['cross_chunk_targets_durably_persisted']==5 and j['actual_wal_winner_block_states_checked']
 PYF
  first="$src";expected_old_frames=328144;expected_old_acks=4
+elif [[ "${1:-}" == --crashed-prefix ]];then
+ mode=crashed-prefix
+ src=$(realpath "${2:?actual boundary crash fixture}")
+ source_run=$(realpath "${3:?original strict clean Stage69 smoke evidence directory}")
+ out=$(realpath -m "${4:?fresh output directory}")
+ [[ ! -e "$out" && "$out/" != "$src/"* ]]
+ grep -Fxq 'child_exit=137' "$src/crash-status.txt"
+ grep -Fxq 'crash_boundary=after_durable_save_before_ack' "$src/crash-status.txt"
+ grep -Fq 'PAUSE_AFTER_DURABLE_EAST_SAVE_BEFORE_ACK 646dd0204933925edff2fe7808f6c889f2e028dc71bac5de9cdd4fd3d125cb5f' "$src/server.log"
+ ! grep -Eq 'PUBLICATION_READY 1,0|Anchor population durably completed' "$src/server.log"
+ old=("$src"/plugins/PNX-Terra/journal/*.wal)
+ [[ ${#old[@]} == 1 && $(sha256sum "${old[0]}"|cut -d' ' -f1) == a48b71842a7c9801f6f9c010dbf2b062f0f6a529d46539b4079d85ef5da2977e ]]
+ orig=$(realpath "$(cat "$source_run/runtime-workdir.txt")")
+ full=("$orig"/plugins/PNX-Terra/journal/*.wal)
+ [[ ${#full[@]} == 1 && $(sha256sum "${full[0]}"|cut -d' ' -f1) == 1f4b17872d37cf6ee3bd5299728916faa700de0862790d20d511b0e194c720df ]]
+ full="${full[0]}";first="$src";expected_old_frames=328144;expected_old_acks=4
 else
  source=$(realpath "${1:?extracted verified crash source archive}")
  resume=$(realpath "${2:?extracted verified resume evidence archive}")
@@ -130,7 +146,7 @@ assert set(receipts)=={(0,0),(-1,0),(1,0),(0,-1),(0,1)}
 assert all(b[3][p]==digest for p,digest in receipts.items())
 print(f'EAST_PUBLICATION_PASS original{len(a[3])} ACK preserved, exactly East appended, durable log before availability, five exact receipt digests, no repeated anchor')
 PY
-if [[ "$mode" == fresh-prefix ]];then cmp "$full" "$wal";echo "CLEAN_PREFIX_RESTORED_EXACT_ORIGINAL_WAL";fi
+if [[ "$mode" == fresh-prefix || "$mode" == crashed-prefix ]];then cmp "$full" "$wal";echo "CLEAN_PREFIX_RESTORED_EXACT_ORIGINAL_WAL";fi
 # Strict physical post-stop verification is a separate verdict, not waived.
 world=$(sed -n 's/.*Placement journal recovered world=\([^ ]*\) walBytes=.*/\1/p' server.log|sort -u)
 reach=$(sed -n 's/.*ConfigPack ready: id=overworld generationStages=[0-9][0-9]* dependencyReach=\([0-9][0-9]*\).*/\1/p' server.log|sort -u)
