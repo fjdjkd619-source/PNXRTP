@@ -418,7 +418,7 @@
     {
       "profileId": "pearlbreak_shipyard",
       "sourcePath": "recovery-r16/art/flagship_pearlbreak_shipyard.py",
-      "gitBlobSha1": "5a84e5fd502c207c4bf54fd2fbcbc8dc1547fa0f",
+      "gitBlobSha1": "acad156ce20dfb8a74635cab54a423d4960818d6",
       "featureRootId": "fantasy_pearlbreak_shipyard",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/pearlbreak_shipyard.v1.authoring.json",
@@ -428,10 +428,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0 (dry berth)",
-          "terrain_clearance_applied=true; failed=[]; added=248",
-          "route_goals=9/9 walkable and reachable",
-          "dimensions=77x55x72; explicit_cells=76737; occupied_nonair=59092",
-          "independent new concept: fortified shipworks, articulated vessel hull with cabin/sails, dry berth ramps, joinery loft, customs warehouse and signal lantern"
+          "terrain_clearance_applied=true; failed=[]; added=339",
+          "route_goals=12/12 walkable and reachable (9+3)",
+          "dimensions=79x55x78; explicit_cells=84986; occupied_nonair=64989",
+          "deep redesign: carved wharf-side porch with actual workbench, domed round harbour guild, vessel bowsprit/curved prow, additional distinct sails with attached rigging, cargo hold stair/fixtures and crane truss",
+          "exterior and vessel-deck cutaway visually inspected before final two-sail pass; ocean placement/native/client/final artistic acceptance remains open"
         ],
         "claims": [
           "synthetic author geometry only",
