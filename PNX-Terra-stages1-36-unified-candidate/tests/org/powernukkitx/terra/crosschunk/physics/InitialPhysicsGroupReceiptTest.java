@@ -44,6 +44,19 @@ public final class InitialPhysicsGroupReceiptTest {
         reject(()->decode(pending.encode().replace("|3|","|03|")));
         reject(()->decode(pending.encode()+"|garbage"));
         reject(()->new InitialPhysicsGroupReceipt(A,List.of(pending.members().getFirst(),pending.members().getFirst()),2,A,Phase.PENDING,"-"));
+        yes(pending.encode().startsWith("pnxterra-initial-physics-group-v1|"),"legacy encoding unchanged");
+        var bound=pending.bindFrozenTicks(B);
+        yes(bound.hasFrozenTicks()&&bound.encode().startsWith("pnxterra-initial-physics-group-v2|"),"versioned frozen binding");
+        yes(bound.equals(decode(bound.encode())),"bound roundtrip");
+        bound.verifyInputs("world",List.of(C),available);checks++;
+        reject(()->bound.bindFrozenTicks(A));reject(()->running.bindFrozenTicks(A));
+        var br=bound.beginNativeEffects();var bs=br.settleWithNativeEffects(A);
+        yes(br.frozenTicksSha256().equals(B)&&bs.frozenTicksSha256().equals(B),"binding immutable across phases");
+        yes(recover(bound,copies(br))==Recovery.EFFECT_RECOVERY_REQUIRED,"bound running uncertain");
+        yes(recover(bound,copies(bs))==Recovery.NATIVE_EFFECTS_SETTLED,"bound settled");
+        yes(recover(bound,copies(pending))==Recovery.INCOMPLETE_OR_DIVERGENT,"legacy is not bound");
+        yes(recover(bound,copies(pending.bindFrozenTicks(A)))==Recovery.INCOMPLETE_OR_DIVERGENT,"different tick binding");
+        reject(()->decode(bound.encode().replace(B,"-")));
         System.out.println("INITIAL_PHYSICS_GROUP_RECEIPT_PASS checks="+checks+" metadata only");
     }
 }

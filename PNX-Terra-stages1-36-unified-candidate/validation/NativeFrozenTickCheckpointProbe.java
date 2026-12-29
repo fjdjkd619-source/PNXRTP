@@ -13,6 +13,10 @@ import org.powernukkitx.math.Vector3;
 import org.powernukkitx.plugin.PluginBase;
 import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
 import org.powernukkitx.terra.crosschunk.physics.NativeFrozenTickCheckpoint;
+import org.powernukkitx.terra.crosschunk.physics.InitialPhysicsGroupReceipt;
+import org.powernukkitx.terra.crosschunk.physics.InitialPhysicsOwnerClosure;
+import org.powernukkitx.terra.crosschunk.physics.ColdPendingNativePreflight;
+import org.powernukkitx.terra.crosschunk.journal.PhysicsIntent;
 import org.powernukkitx.terra.crosschunk.physics.NativeFrozenTickCheckpoint.*;
 import java.io.*;
 import java.nio.file.*;
@@ -21,8 +25,7 @@ import java.util.concurrent.CompletableFuture;
 
 public final class NativeFrozenTickCheckpointProbe extends PluginBase{
     static final List<ChunkPos> OWNERS=List.of(new ChunkPos(18,18),new ChunkPos(18,19),new ChunkPos(19,18),new ChunkPos(19,19));
-    static final GenerationPublicationHold HOLD=GenerationPublicationHold.create("e".repeat(64),
-            OWNERS.stream().map(p->new GenerationPublicationHold.Owner(p.x(),p.z())).toList());
+
     Level level;Level.ChunkPrewarmView retain;
     static void must(boolean v,String m){if(!v)throw new AssertionError(m);}
     interface Checked{void run()throws Exception;}
@@ -62,7 +65,6 @@ public final class NativeFrozenTickCheckpointProbe extends PluginBase{
         for(var c:chunks){
             must(retain.retainLoadedChunk(c.getX(),c.getZ())&&c.isInitiated()&&c.isAvailable(),"warm native owner");
             must(c.compareAndSetGenerationState(ChunkGenerationState.COMPLETE,ChunkGenerationState.NEEDS_COMPLETION)&&c.beginGenerationPublication(),"fixture reentry");
-            c.armGenerationPublicationHold(HOLD);
             naturalScheduled+=c.getBlockUpdateScheduler().forEachPending((x,y,z,s,t)->{});
             naturalRandom+=c.getRandomBlockUpdateScheduler().forEachPending((x,y,z,s,t)->{});
         }
@@ -76,11 +78,25 @@ public final class NativeFrozenTickCheckpointProbe extends PluginBase{
             c.getRandomBlockUpdateScheduler().add(block,pos,tick+i,i-2,i%2==0);
         }
         StringBuilder independent=new StringBuilder();int total=0;
+        Map<ChunkPos,Proof> proofs=new TreeMap<>();
+        Map<ChunkPos,InitialPhysicsOwnerClosure.Projection> projections=new TreeMap<>();
         for(var owner:chunks){
-            var p=NativeFrozenTickCheckpoint.captureWarm(level,owner);
+            var p=NativeFrozenTickCheckpoint.captureBeforeHold(level,owner);
+            var target=new ChunkPos(owner.getX(),owner.getZ());proofs.put(target,p);
+            // Explicit diagnostic root; this receipt is not a production WAL projection.
+            var roots=target.equals(OWNERS.getFirst())?List.of(new PhysicsIntent(owner.getX()*16+8,200,owner.getZ()*16+8,true)):List.<PhysicsIntent>of();
+            projections.put(target,new InitialPhysicsOwnerClosure.Projection(target,ColdPendingNativePreflight.capturePrivateTerrain(level,owner),roots));
             independent.append(owner.getX()).append('\t').append(owner.getZ()).append('\t').append(text(p.scheduled())).append('\t').append(text(p.random())).append('\n');
             total+=p.scheduled().count()+p.random().count();
         }
+        var pending=InitialPhysicsGroupReceipt.prepare(level.getName()+"|"+level.getSeed()+"|dimension="+level.getDimension(),OWNERS,projections);
+        var bound=NativeFrozenTickCheckpoint.bind(pending,proofs);var hold=NativeFrozenTickCheckpoint.requireBoundHold(bound,proofs);
+        for(var owner:chunks){
+            owner.armGenerationPublicationHold(hold);
+            owner.getExtraData().putString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY,bound.encode());owner.setChanged();
+            must(NativeFrozenTickCheckpoint.captureWarm(level,owner).equals(proofs.get(new ChunkPos(owner.getX(),owner.getZ()))),"changed during hold binding");
+        }
+        Files.writeString(Path.of("independent-group.txt"),bound.encode(),StandardOpenOption.CREATE_NEW);
         Files.writeString(Path.of("independent-ticks.tsv"),independent,StandardOpenOption.CREATE_NEW);
         provider().getStorage().writePrivateGenerationGroupDurable(chunks);
         getLogger().info("FROZEN_TICK_SEED actual held normal owners=4 nativeNaturalScheduled="+naturalScheduled+" nativeNaturalRandom="+naturalRandom+" total="+total);
@@ -97,11 +113,25 @@ public final class NativeFrozenTickCheckpointProbe extends PluginBase{
             must(c!=null&&c.isStorageResolved()&&c.isGenerationComplete()&&c.hasPersistentGenerationPublicationHold(),"actual generation-manager placeholder hydrate");
             physical.put(p,c);
         }
-        must(NativeFrozenTickCheckpoint.verifyCold(level,physical,exp).equals(exp),"exact cold proof");
+        var bound=InitialPhysicsGroupReceipt.decode(Files.readString(Path.of("independent-group.txt")));
+        must(NativeFrozenTickCheckpoint.verifyColdBound(level,physical,bound,exp).equals(exp),"exact cold bound proof");
+        must(NativeFrozenTickCheckpoint.verifyCold(level,physical,exp).equals(exp),"exact cold unbound observation");
+        var legacy=new InitialPhysicsGroupReceipt(bound.worldSha256(),bound.members(),bound.activeRootCount(),bound.rootsSha256(),bound.phase(),bound.effectsSha256());
+        reject(()->NativeFrozenTickCheckpoint.verifyColdBound(level,physical,legacy,exp),"legacy-receipt");
+        reject(()->NativeFrozenTickCheckpoint.verifyColdBound(level,physical,legacy.bindFrozenTicks("a".repeat(64)),exp),"foreign-tick-binding");
+        reject(()->NativeFrozenTickCheckpoint.verifyColdBound(level,physical,bound.beginNativeEffects(),exp),"running-receipt");
         int total=exp.values().stream().mapToInt(p->p.scheduled().count()+p.random().count()).sum();
         getLogger().info("FROZEN_TICK_COLD native raw/live independently bound records="+total+" owners=4");
         var first=OWNERS.getFirst();var chunk=physical.get(first);
         var db=provider().getStorage().getDb();
+        byte[] metaKey=LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(first.x(),first.z());byte[] meta=db.get(metaKey,new ReadOptions().verifyChecksums(true));
+        NbtMap metadata;try(var in=NbtUtils.createReader(new ByteArrayInputStream(meta))){metadata=(NbtMap)in.readTag();}
+        var metaOut=new ByteArrayOutputStream();try(var writer=NbtUtils.createWriter(metaOut)){writer.writeTag(metadata.toBuilder().putString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY,legacy.encode()).build());}
+        try{
+            db.put(metaKey,metaOut.toByteArray(),new WriteOptions().sync(true));
+            reject(()->NativeFrozenTickCheckpoint.verifyColdBound(level,physical,bound,exp),"raw-group-receipt-tamper");
+        }finally{db.put(metaKey,meta,new WriteOptions().sync(true));}
+        must(Arrays.equals(meta,db.get(metaKey,new ReadOptions().verifyChecksums(true))),"exact metadata restoration");
         byte[] key=LevelDBKeyUtil.PENDING_TICKS.getKey(first.x(),first.z(),chunk.getDimensionData());
         byte[] before=db.get(key,new ReadOptions().verifyChecksums(true));must(before!=null,"fixture tick raw");
         NbtMap n;try(var in=NbtUtils.createReaderLE(new ByteArrayInputStream(before))){n=(NbtMap)in.readTag();}
@@ -114,17 +144,17 @@ public final class NativeFrozenTickCheckpointProbe extends PluginBase{
             reject(()->NativeFrozenTickCheckpoint.verifyCold(level,physical,exp),"raw-order-tamper");
         }finally{db.put(key,before,new WriteOptions().sync(true));}
         must(Arrays.equals(before,db.get(key,new ReadOptions().verifyChecksums(true))),"exact raw restoration");
-        must(NativeFrozenTickCheckpoint.verifyCold(level,physical,exp).equals(exp),"restored raw proof");
+        must(NativeFrozenTickCheckpoint.verifyColdBound(level,physical,bound,exp).equals(exp),"restored raw bound proof");
         var incomplete=new TreeMap<>(physical);incomplete.remove(first);
         reject(()->NativeFrozenTickCheckpoint.verifyCold(level,incomplete,exp),"missing-owner");
         var wrong=new TreeMap<>(exp);wrong.put(first,exp.get(OWNERS.getLast()));
-        reject(()->NativeFrozenTickCheckpoint.verifyCold(level,physical,wrong),"wrong-independent-receipt");
+        reject(()->NativeFrozenTickCheckpoint.verifyColdBound(level,physical,bound,wrong),"wrong-independent-receipt");
         int x=chunk.getX()*16+9,z=chunk.getZ()*16+9;
         var pos=new Vector3(x,195,z);
         var block=Block.get(BlockStone.PROPERTIES.getDefaultState(),level,x,195,z,0);
         chunk.getBlockUpdateScheduler().add(block,pos,level.getCurrentTick()+10000,0,true);
         reject(()->NativeFrozenTickCheckpoint.verifyCold(level,physical,exp),"live-extra-tick");
         for(var c:physical.values())must(!c.isInitiated()&&!c.isAvailable()&&c.hasPersistentGenerationPublicationHold(),"no publication");
-        getLogger().info("FROZEN_TICK_COLD_PASS actual raw/timing/metadata proof; 4 negatives; no effects");
+        getLogger().info("FROZEN_TICK_COLD_PASS actual raw/timing/metadata proof; 8 negatives; durable group binding; no effects");
     }
 }

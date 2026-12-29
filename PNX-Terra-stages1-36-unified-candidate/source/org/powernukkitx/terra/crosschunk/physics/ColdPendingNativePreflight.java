@@ -153,7 +153,7 @@ public final class ColdPendingNativePreflight {
     public static Reservation reserve(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical)throws IOException{
         Objects.requireNonNull(expected);
-        require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING,"only PENDING native baseline can be reserved");
+        require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&!expected.hasFrozenTicks(),"only empty v1 PENDING native baseline can be reserved");
         physical=Map.copyOf(physical);
         require(physical.keySet().equals(Set.copyOf(expected.owners())),"exact reservation owners missing or extra");
         var hold=GenerationPublicationHold.create(hashString(expected.encode()),expected.owners().stream()
@@ -177,7 +177,7 @@ public final class ColdPendingNativePreflight {
     public static Proof verify(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical)throws IOException{
         Objects.requireNonNull(level);Objects.requireNonNull(expected);
-        require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING,"only PENDING native baseline can be proved");
+        require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&!expected.hasFrozenTicks(),"only empty v1 PENDING native baseline can be proved");
         require(level.getServer().isPrimaryThread()&&!level.getServer().isLevelThreadMode(),"exclusive primary-thread diagnostic scope only");
         require(level.getDimension()==0&&level.getDimensionData().getMinSectionY()==-4&&level.getDimensionData().getMaxSectionY()==19,"unsupported native dimension/height");
         require(level.getProvider() instanceof LevelDBProvider,"native LevelDB provider required");
@@ -289,6 +289,17 @@ public final class ColdPendingNativePreflight {
             require(!buf.isReadable(),"trailing native subchunk");return section;
         }finally{buf.release();}
     }
+    /** Diagnostic warm capture only: full canonical two-layer terrain, not
+     * a substitute for the ordinary WAL projection or a recovery permission. */
+    public static String capturePrivateTerrain(Level level,Chunk c)throws IOException{
+        require(level.getServer().isPrimaryThread()&&!level.getServer().isLevelThreadMode()
+                &&level.getDimension()==0&&level.getDimensionData().getMinSectionY()==-4&&level.getDimensionData().getMaxSectionY()==19
+                &&level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())==c&&c.getLevel()==level&&c.isInitiated()
+                &&c.isGenerationComplete()&&c.isStorageResolved()&&c.isGenerationPublicationPending()&&!c.isAvailable()&&!c.isDiscarded(),
+                "not exact warm private terrain owner");
+        return terrainDigest(new ChunkPos(c.getX(),c.getZ()),c,null,null,false);
+    }
+
     private static String terrainDigest(ChunkPos p,Chunk c,DB db,ReadOptions options,boolean raw)throws IOException{
         MessageDigest hash=sha();hash.update(TERRAIN_DOMAIN.getBytes(StandardCharsets.US_ASCII));
         var memo=new IdentityHashMap<BlockState,byte[]>();var coords=ByteBuffer.allocate(20);

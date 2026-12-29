@@ -20,9 +20,10 @@ import java.util.regex.Pattern;
  */
 public record InitialPhysicsGroupReceipt(String worldSha256, List<Member> members,
                                          int activeRootCount, String rootsSha256,
-                                         Phase phase, String effectsSha256) {
+                                         Phase phase, String effectsSha256, String frozenTicksSha256) {
     public static final String EXTRA_DATA_KEY="pnxterra:initial-physics-group-v1";
     private static final String VERSION="pnxterra-initial-physics-group-v1";
+    private static final String FROZEN_VERSION="pnxterra-initial-physics-group-v2";
     private static final Pattern SHA=Pattern.compile("[0-9a-f]{64}");
     private static final int MAX_BYTES=1800;
     public enum Phase { PENDING, RUNNING, SETTLED }
@@ -34,6 +35,11 @@ public record InitialPhysicsGroupReceipt(String worldSha256, List<Member> member
         }
     }
 
+    /** Historical empty-only receipt encoding remains byte-for-byte unchanged. */
+    public InitialPhysicsGroupReceipt(String worldSha256,List<Member> members,int activeRootCount,
+            String rootsSha256,Phase phase,String effectsSha256){
+        this(worldSha256,members,activeRootCount,rootsSha256,phase,effectsSha256,"-");
+    }
     public InitialPhysicsGroupReceipt {
         requireSha(worldSha256,"world");
         members=List.copyOf(members);
@@ -48,6 +54,7 @@ public record InitialPhysicsGroupReceipt(String worldSha256, List<Member> member
         if(activeRootCount<1||activeRootCount>InitialPhysicsOwnerClosure.MAX_ACTIVE_ROOTS||count!=activeRootCount)
             throw new IllegalArgumentException("Invalid total root count");
         requireSha(rootsSha256,"active roots");Objects.requireNonNull(phase,"phase");
+        if(!"-".equals(frozenTicksSha256))requireSha(frozenTicksSha256,"frozen native ticks");
         if(phase==Phase.SETTLED)requireSha(effectsSha256,"settled effects");
         else if(!"-".equals(effectsSha256))throw new IllegalArgumentException("Premature effects receipt");
     }
@@ -71,24 +78,33 @@ public record InitialPhysicsGroupReceipt(String worldSha256, List<Member> member
     }
 
     public List<ChunkPos> owners(){return members.stream().map(Member::target).toList();}
+    public boolean hasFrozenTicks(){return !"-".equals(frozenTicksSha256);}
+    /** Bind independently captured, pre-write native queue identity exactly once. */
+    public InitialPhysicsGroupReceipt bindFrozenTicks(String digest){
+        if(phase!=Phase.PENDING||hasFrozenTicks())throw new IllegalStateException("Cannot rebind native tick receipt");
+        requireSha(digest,"frozen native ticks");
+        return new InitialPhysicsGroupReceipt(worldSha256,members,activeRootCount,rootsSha256,phase,effectsSha256,digest);
+    }
     public InitialPhysicsGroupReceipt beginNativeEffects(){
         if(phase!=Phase.PENDING)throw new IllegalStateException("Group effects already started");
-        return new InitialPhysicsGroupReceipt(worldSha256,members,activeRootCount,rootsSha256,Phase.RUNNING,"-");
+        return new InitialPhysicsGroupReceipt(worldSha256,members,activeRootCount,rootsSha256,Phase.RUNNING,"-",frozenTicksSha256);
     }
     /** The caller independently certifies every settled native effect AND
      * includes the receipt and effect data in the same native sync batch. */
     public InitialPhysicsGroupReceipt settleWithNativeEffects(String digest){
         if(phase!=Phase.RUNNING)throw new IllegalStateException("No running group to settle");
-        return new InitialPhysicsGroupReceipt(worldSha256,members,activeRootCount,rootsSha256,Phase.SETTLED,digest);
+        return new InitialPhysicsGroupReceipt(worldSha256,members,activeRootCount,rootsSha256,Phase.SETTLED,digest,frozenTicksSha256);
     }
     public void verifyInputs(String worldKey,Collection<ChunkPos> requested,
             Map<ChunkPos,InitialPhysicsOwnerClosure.Projection> available){
         var expected=prepare(worldKey,requested,available);
+        if(hasFrozenTicks())expected=expected.bindFrozenTicks(frozenTicksSha256);
         if(!sameInputs(expected))throw new IllegalStateException("Group receipt does not match revalidated projections");
     }
     private boolean sameInputs(InitialPhysicsGroupReceipt other){
         return worldSha256.equals(other.worldSha256)&&members.equals(other.members)
-                &&activeRootCount==other.activeRootCount&&rootsSha256.equals(other.rootsSha256);
+                &&activeRootCount==other.activeRootCount&&rootsSha256.equals(other.rootsSha256)
+                &&frozenTicksSha256.equals(other.frozenTicksSha256);
     }
 
     /** The expected identities must be established independently from closed
@@ -117,12 +133,14 @@ public record InitialPhysicsGroupReceipt(String worldSha256, List<Member> member
     public String encode(){
         StringJoiner body=new StringJoiner(";");
         for(var m:members)body.add(m.target().x()+","+m.target().z()+","+m.projectionSha256()+","+m.activeRoots());
+        if(hasFrozenTicks())return String.join("|",FROZEN_VERSION,worldSha256,Integer.toString(activeRootCount),rootsSha256,phase.name(),effectsSha256,body.toString(),frozenTicksSha256);
         return String.join("|",VERSION,worldSha256,Integer.toString(activeRootCount),rootsSha256,phase.name(),effectsSha256,body.toString());
     }
     public static InitialPhysicsGroupReceipt decode(String encoded){
         if(encoded==null||encoded.length()>MAX_BYTES)throw new IllegalArgumentException("Missing or oversized group receipt");
         String[] parts=encoded.split("\\|",-1);
-        if(parts.length!=7||!VERSION.equals(parts[0]))throw new IllegalArgumentException("Unknown group receipt");
+        boolean frozen=parts.length==8&&FROZEN_VERSION.equals(parts[0]);
+        if(!frozen&&(parts.length!=7||!VERSION.equals(parts[0])))throw new IllegalArgumentException("Unknown group receipt");
         try{
             String[] rows=parts[6].split(";",-1);
             if(rows.length<2||rows.length>InitialPhysicsOwnerClosure.MAX_OWNERS)throw new IllegalArgumentException("Owner count");
@@ -131,7 +149,7 @@ public record InitialPhysicsGroupReceipt(String worldSha256, List<Member> member
                 String[] c=row.split(",",-1);if(c.length!=4)throw new IllegalArgumentException("Invalid owner row");
                 owners.add(new Member(new ChunkPos(Integer.parseInt(c[0]),Integer.parseInt(c[1])),c[2],Integer.parseInt(c[3])));
             }
-            var value=new InitialPhysicsGroupReceipt(parts[1],owners,Integer.parseInt(parts[2]),parts[3],Phase.valueOf(parts[4]),parts[5]);
+            var value=new InitialPhysicsGroupReceipt(parts[1],owners,Integer.parseInt(parts[2]),parts[3],Phase.valueOf(parts[4]),parts[5],frozen?parts[7]:"-");
             if(!encoded.equals(value.encode()))throw new IllegalArgumentException("Noncanonical group receipt");
             return value;
         }catch(IllegalArgumentException bad){throw new IllegalArgumentException("Invalid group receipt",bad);}
