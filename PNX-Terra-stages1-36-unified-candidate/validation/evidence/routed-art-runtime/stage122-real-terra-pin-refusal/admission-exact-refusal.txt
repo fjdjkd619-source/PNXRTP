@@ -1,0 +1,16 @@
+> ACTUAL_REAL_TERRA_ENVELOPE_BLOCKED java.lang.IllegalStateException: Warm generation checkpoint pin refused: chunk=0,-1 init=true initializing=false discarded=false available=false storageResolved=true complete=true publicationPending=true privateCold=false persistentHold=false pinned=false entityNBT=0 blockEntityNBT=0 entities=0 tiles=1 pendingGenerationTicks=0 primary=true levelThread=false
+java.lang.IllegalStateException: Warm generation checkpoint pin refused: chunk=0,-1 init=true initializing=false discarded=false available=false storageResolved=true complete=true publicationPending=true privateCold=false persistentHold=false pinned=false entityNBT=0 blockEntityNBT=0 entities=0 tiles=1 pendingGenerationTicks=0 primary=true levelThread=false
+	at org.powernukkitx.level.format.Chunk.pinWarmGenerationCheckpoint(Chunk.java:1915)
+	at org.powernukkitx.terra.crosschunk.finalize.RealTerraEnvelopeReadinessDiagnostic.armActualPending(RealTerraEnvelopeReadinessDiagnostic.java:124)
+	at org.powernukkitx.terra.crosschunk.finalize.RealTerraEnvelopeReadinessDiagnostic.prove(RealTerraEnvelopeReadinessDiagnostic.java:116)
+	at org.powernukkitx.terra.crosschunk.finalize.RealTerraEnvelopeReadinessDiagnostic.advance(RealTerraEnvelopeReadinessDiagnostic.java:83)
+	at org.powernukkitx.scheduler.TaskHandler.run(TaskHandler.java:92)
+	at org.powernukkitx.scheduler.ServerScheduler.runTasks(ServerScheduler.java:536)
+	at org.powernukkitx.scheduler.ServerScheduler.mainThreadHeartbeat(ServerScheduler.java:493)
+	at org.powernukkitx.level.Level.doTick(Level.java:2172)
+	at org.powernukkitx.level.Level.tickAndAdjustTickRate(Level.java:2063)
+	at org.powernukkitx.Server.checkTickUpdates(Server.java:1352)
+	at org.powernukkitx.Server.tick(Server.java:1491)
+	at org.powernukkitx.Server.tickProcessor(Server.java:1300)
+	at org.powernukkitx.Server.start(Server.java:1283)
+	at org.powernukkitx.Server.<init>(Server.java:824)

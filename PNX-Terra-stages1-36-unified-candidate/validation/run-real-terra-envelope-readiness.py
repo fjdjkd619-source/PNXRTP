@@ -9,12 +9,13 @@ def main():
  modes=parser.add_mutually_exclusive_group()
  modes.add_argument('--native-derived',action='store_true',help='separate marked native derived index experiment; ordinary terrain and per-placement WAL unchanged')
  modes.add_argument('--immutable-native',action='store_true',help='separate marked receipt-bound stable detached Terra terrain and grouped native WAL diagnostic; not ordinary semantics')
- args=parser.parse_args();use_native=args.native_derived or args.immutable_native;
+ parser.add_argument('--native-hold',action='store_true',help='after real immutable readiness, exact marked native PENDING checkpoint only; no effects or ACK')
+ args=parser.parse_args();assert not args.native_hold or args.immutable_native;use_native=args.native_derived or args.immutable_native;
  for key in ('JDK_JAVA_OPTIONS','JAVA_TOOL_OPTIONS','_JAVA_OPTIONS'):
   if 'pnxterra.' in os.environ.get(key,'') or 'pnx.terra.' in os.environ.get(key,''):raise ValueError('Conflicting inherited diagnostic property in '+key)
  core,adapter,pack,jdk,lombok,out=(getattr(args,n).resolve() for n in ('core','adapter','pack','jdk','lombok','output'));assert not out.exists();out.mkdir();cl=out/'adapter-classes';cl.mkdir()
  src=HERE.parent/'source/org/powernukkitx/terra'
- names=['TerraGenerator.java','crosschunk/runtime/PnxGenerationJournalRuntime.java','crosschunk/finalize/PnxCrossChunkFinalizer.java','crosschunk/finalize/RealTerraEnvelopeReadinessDiagnostic.java']
+ names=['TerraGenerator.java','crosschunk/runtime/PnxGenerationJournalRuntime.java','crosschunk/finalize/PnxCrossChunkFinalizer.java','crosschunk/finalize/RealTerraEnvelopeReadinessDiagnostic.java','crosschunk/physics/NativeFrontierCheckpoint.java']
  sources=[str(src/p) for p in names]
  if use_native:
   # Reapply only the older journal-only diagnostic, to reviewed exact current sources.
@@ -42,6 +43,7 @@ def main():
  work=out/'world-fixture';work.mkdir();data=work/'plugins/PNX-Terra';data.mkdir(parents=True);shutil.copy2(patched,work/'plugins/PNX-Terra-1.0.0.jar');shutil.copytree(pack,data/'packs/OVERWORLD')
  (work/'.pnxterra-fresh-world-diagnostic').write_text('pnxterra-fresh-test-v1\n'+str(work)+'\n')
  (work/'.pnxterra-real-envelope-diagnostic').write_text('real-envelope-readiness-v1\n'+str(work)+'\n')
+ if args.native_hold:(work/'.pnxterra-private-group-fixture').write_text('private-group-fixture-v1\n'+str(work)+'\n')
  if use_native:(work/'.pnxterra-grouped-native-derived-fixture').write_text('pnxterra-grouped-native-derived-v1\n'+str(work)+'\n')
  subprocess.run(['bash',str(HERE.parent/'deployment/configure-terra-world.sh'),'--server-root',str(work),'--world','world','--seed','20261228'],check=True)
  subprocess.run([sys.executable,str(HERE/'prepare-bound-fixture-addons.py'),str(work/'plugins/PNX-Terra-1.0.0.jar'),str(data)],check=True)
@@ -54,6 +56,7 @@ def main():
  with log.open('wb') as f:
   native_flags=['-Dpnxterra.testOnly.groupedNativeDerivedFixture=true','-Dpnxterra.testOnly.realEnvelopeNativeDerived=true'] if use_native else []
   if args.immutable_native:native_flags+=['-Dpnxterra.testOnly.realEnvelopeImmutableNative=true','-Dpnxterra.testOnly.stableAnchorTerrain=true','-Dpnxterra.testOnly.boundImmutablePolicy=true','-Dpnxterra.testOnly.groupedAnchorPlacement=true','-Dpnx.terra.smoke.generate-neighbors=true']
+  if args.native_hold:native_flags+=['-Dpnxterra.testOnly.realEnvelopeHold=true','-Dpnxterra.privategroup.nativeHookTest=true','-Dpnxterra.privategroup.boundaryReceiptOnlyTest=true','-Dpnxterra.privategroup.nativeEnvelopeOnlyTest=true']
   proc=subprocess.Popen([str(jdk/'bin/java'),*native_flags,'-XX:ActiveProcessorCount=3','-Xms512m','-Xmx2560m','-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true','-Dpnx.terra.captureGenerationIdentity=true','-Dpnxterra.testOnly.realEnvelopeReadiness=true','-jar',str(core),'--disable-ansi'],cwd=work,stdin=subprocess.PIPE,stdout=f,stderr=subprocess.STDOUT)
   try:
    # Capture actual process resource counters every ten seconds from the runner's
@@ -62,7 +65,8 @@ def main():
    while time.monotonic()-start<500:
     with log.open('rb') as current:
      current.seek(offset);data=carry+current.read().decode(errors='replace');offset=current.tell()
-    if 'ACTUAL_REAL_TERRA_ENVELOPE_READY ' in data:verdict='READY';break
+    if args.native_hold and 'ACTUAL_REAL_TERRA_ENVELOPE_HELD ' in data:verdict='HELD';break
+    if not args.native_hold and 'ACTUAL_REAL_TERRA_ENVELOPE_READY ' in data:verdict='READY';break
     if 'ACTUAL_REAL_TERRA_ENVELOPE_BLOCKED ' in data:verdict='BOUNDED_REFUSAL';break
     carry=data[-80:]
     if proc.poll() is not None:verdict='UNEXPECTED_EXIT';break
@@ -80,8 +84,8 @@ def main():
      (out/'process-memory.txt').write_text('\n'.join(l for l in status.read_text().splitlines() if l.startswith(('VmHWM:','VmRSS:','Threads:')))+'\n')
      assert pathlib.Path(f'/proc/{proc.pid}/cwd').resolve()==work and str(core).encode() in pathlib.Path(f'/proc/{proc.pid}/cmdline').read_bytes().split(b'\0')
     finally:proc.kill();proc.wait(timeout=30)
-   result={'verdict':verdict,'seconds':round(time.monotonic()-start,2),'child_exit':proc.returncode,'scope':'disposable full-reach Terra readiness only, no host or native effects','mode':'immutable-group-native' if args.immutable_native else 'ordinary-native-derived' if args.native_derived else 'ordinary-canonical'};(out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
+   result={'verdict':verdict,'seconds':round(time.monotonic()-start,2),'child_exit':proc.returncode,'scope':'disposable full-reach Terra readiness only, no host or native effects','native_hold':args.native_hold,'mode':'immutable-group-native' if args.immutable_native else 'ordinary-native-derived' if args.native_derived else 'ordinary-canonical'};(out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
   finally:
    if proc.poll() is None:proc.kill();proc.wait(timeout=30)
- assert verdict=='READY', 'real Terra readiness not accepted; inspect exact diagnostic result'
+ assert verdict==('HELD' if args.native_hold else 'READY'), 'real Terra readiness not accepted; inspect exact diagnostic result'
 if __name__=='__main__':main()

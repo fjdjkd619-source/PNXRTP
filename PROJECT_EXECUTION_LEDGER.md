@@ -1071,3 +1071,6 @@ Bounded actual center storage readiness missing after420s; stopped WAL independe
 
 ### Stage121b — actual real Terra immutable-native readiness passes with full dependency radius
 Separate marked actual loaded candidate245.22s, 12 original callbacks private (4 owners+8 exterior),91 roots/264 direct native materials,1292 required anchors; raw WAL1440/1440 completed,352570 exact CRC frames,ACK0. Historical same stable input common1365/1365 payload histories identical. Real materials include lava21, magma16, gravel3, water70; effects remain separate safety gate. No production claim.
+
+### Stage122/122a — actual native exterior actor blocks PENDING pin
+Real dynamic scope twice repeats 12 projections and all1440 common histories. PENDING checkpoint refused before hold: exact Core admission proves exterior(0,-1) native tiles=1 only; all11 others tile-free, all pendingGenerationTicks0, no entity actor/NBT, fully private COMPLETE. Source independently contains sole Beehive(9,70,-13). Next exact typed frozen exterior actor capability and raw/cold proof, not suppression. Morning initial-test kit prepared separately, final acceptance remains open.

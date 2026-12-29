@@ -1879,8 +1879,18 @@ public class Chunk implements IChunk {
     public synchronized void pinWarmGenerationCheckpoint(Object token){
         if(token==null||hasGenerationCheckpointPin()||persistentGenerationHold||!isWarmCheckpointBase()
                 ||!getLevel().getServer().isPrimaryThread()||getLevel().getServer().isLevelThreadMode())
-            throw new IllegalStateException("Warm generation checkpoint pin refused");
+            throw new IllegalStateException("Warm generation checkpoint pin refused: "+warmGenerationCheckpointAdmissionDiagnostic());
         warmCheckpointQueues=captureWarmCheckpointQueues();warmGenerationCheckpointPin=token;
+    }
+    /** Read-only exact predicate inventory; never grants checkpoint authority. */
+    @ApiStatus.Internal
+    public synchronized String warmGenerationCheckpointAdmissionDiagnostic(){
+        return "chunk="+getX()+","+getZ()+" init="+isInit+" initializing="+isInitializing+" discarded="+discarded
+                +" available="+available+" storageResolved="+storageResolved+" complete="+isGenerationComplete()+" publicationPending="+generationPublicationPending
+                +" privateCold="+privateColdRecoveryRuntime+" persistentHold="+persistentGenerationHold+" pinned="+hasGenerationCheckpointPin()
+                +" entityNBT="+(entityNBT==null?0:entityNBT.size())+" blockEntityNBT="+(blockEntityNBT==null?0:blockEntityNBT.size())
+                +" entities="+entities.size()+" tiles="+tiles.size()+" pendingGenerationTicks="+generationBlockUpdateQueue.pendingCount()
+                +" primary="+getLevel().getServer().isPrimaryThread()+" levelThread="+getLevel().getServer().isLevelThreadMode();
     }
     /** Update only this owner's scheduled pin stamp under the Level's exact
      * one-shot captured-water seal capability. Native random queue remains frozen. */

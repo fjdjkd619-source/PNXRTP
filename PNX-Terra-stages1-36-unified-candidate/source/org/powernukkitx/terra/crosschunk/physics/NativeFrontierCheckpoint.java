@@ -58,6 +58,20 @@ public final class NativeFrontierCheckpoint {
         String config=sha(Files.readAllBytes(Path.of("worlds",level.getName(),"config.json")));
         return new GenerationPolicyReceipt.Identity(sha(world.getBytes(StandardCharsets.UTF_8)),generator,adapter,config,core);
     }
+    /** Separate real Terra marked PENDING-only authority. Never derive policy
+     * from the receipt, fake generator, or configured filename alone. */
+    private static GenerationPolicyReceipt.Identity actualTerraPolicy(Level level,PlacementJournal journal,String world)throws IOException{
+        marked(level);
+        must(Boolean.getBoolean("pnxterra.testOnly.realEnvelopeHold")&&level.getGenerator() instanceof org.powernukkitx.terra.TerraGenerator,"actual Terra PENDING diagnostic required");
+        var generator=(org.powernukkitx.terra.TerraGenerator)level.getGenerator();
+        org.powernukkitx.terra.crosschunk.finalize.RealTerraEnvelopeReadinessDiagnostic.requireMarked(level,generator.dependencyReach());
+        must(generator.dependencyReach()==256,"actual Terra native envelope must use full loaded reach");
+        var evidence=org.powernukkitx.terra.PNXPlatform.getInstance().verifiedGenerationInputs(generator.getConfigPack())
+                .orElseThrow(()->new IOException("Actual Terra loaded generation inputs no longer verified"));
+        var policy=new GenerationPolicyReceipt.Identity(sha(world.getBytes(StandardCharsets.UTF_8)),evidence.packSha256(),evidence.addonsSha256(),evidence.configSha256(),evidence.engineSemanticsSha256());
+        GenerationPolicyReceipt.verifyBound(journal.path(),policy);
+        return policy;
+    }
     private static Map<ChunkPos,InitialPhysicsNativeFrontierReceipt.NativeIdentity> frontier(InitialPhysicsGroupReceipt receipt,Map<ChunkPos,Member> members){
         var out=new TreeMap<ChunkPos,InitialPhysicsNativeFrontierReceipt.NativeIdentity>();
         members.forEach((p,m)->{if(!receipt.owners().contains(p))out.put(p,m.identity());});return Map.copyOf(out);
@@ -71,8 +85,18 @@ public final class NativeFrontierCheckpoint {
             Map<ChunkPos,Chunk> exterior,Object exteriorToken,Recorder recorder)throws IOException{
         return armWarm(level,runtime,claim,exterior,exteriorToken,recorder).proof();
     }
+    /** Real Terra exact native PENDING checkpoint only. No effects, ACK, or release path. */
+    public static Observation armActualTerraFixture(Level level,PnxGenerationJournalRuntime runtime,PnxGenerationJournalRuntime.PreparedGroupClaim claim,
+            Map<ChunkPos,Chunk> exterior,Object exteriorToken,Recorder recorder)throws IOException{
+        actualTerraPolicy(level,runtime.journal(),runtime.worldKey());
+        return armWarm(level,runtime,claim,exterior,exteriorToken,recorder,true).proof();
+    }
     private static WarmArmed armWarm(Level level,PnxGenerationJournalRuntime runtime,PnxGenerationJournalRuntime.PreparedGroupClaim claim,
             Map<ChunkPos,Chunk> exterior,Object exteriorToken,Recorder recorder)throws IOException{
+        return armWarm(level,runtime,claim,exterior,exteriorToken,recorder,false);
+    }
+    private static WarmArmed armWarm(Level level,PnxGenerationJournalRuntime runtime,PnxGenerationJournalRuntime.PreparedGroupClaim claim,
+            Map<ChunkPos,Chunk> exterior,Object exteriorToken,Recorder recorder,boolean realTerra)throws IOException{
         marked(level);Objects.requireNonNull(recorder);exterior=Map.copyOf(exterior);
         must(claim.belongsTo(runtime)&&claim.frontier()!=null&&!claim.nativeCheckpointStarted()&&exterior.keySet().equals(claim.frontier().boundary().keySet()),"exact prepared frontier required");
         var closure=claim.closure();var physical=new TreeMap<ChunkPos,Chunk>();var pins=new HashMap<Chunk,Object>();var pinned=new ArrayList<Chunk>();var retained=new ArrayList<Chunk>();
@@ -98,8 +122,9 @@ public final class NativeFrontierCheckpoint {
             }
             var unbound=NativeFrozenTickCheckpoint.bind(InitialPhysicsGroupReceipt.prepare(runtime.worldKey(),closure.requested(),ownerProjections),ownerTicks);
             var v4=claim.bindNativeBoundaryReceipt(unbound);
-            var policy=fixturePolicy(level,runtime.worldKey());
-            var receipt=InitialPhysicsNativeFrontierReceipt.bind(runtime.journal(),v4,runtime.worldKey(),claim.frontier().requested(),0,policy,frontier(v4,members));
+            var policy=realTerra?actualTerraPolicy(level,runtime.journal(),runtime.worldKey()):fixturePolicy(level,runtime.worldKey());
+            int reach=realTerra?256:0;
+            var receipt=InitialPhysicsNativeFrontierReceipt.bind(runtime.journal(),v4,runtime.worldKey(),claim.frontier().requested(),reach,policy,frontier(v4,members));
             var hold=hold(receipt);must(envelope(hold).equals(physical.keySet()),"hold envelope differs from native participants");
             must(!level.hasQueuedNormalUpdatesForNativeEnvelope(hold,physical.values()),"native envelope normal queue not empty");
             recorder.record(receipt,Map.copyOf(members));
@@ -112,7 +137,8 @@ public final class NativeFrontierCheckpoint {
             // Distinct storage method refuses legacy group semantics and requires every exact warm token.
             var storage=((LevelDBProvider)level.getProvider()).getStorage();
             storage.writePrivateGenerationEnvelopeDurable(List.copyOf(physical.values()),hold,pins);
-            var proof=observe(level,runtime.journal(),runtime.worldKey(),claim.frontier().requested(),receipt,physical,members,pins);
+            var proof=realTerra?observePhase(level,runtime.journal(),runtime.worldKey(),claim.frontier().requested(),receipt,physical,members,pins,GenerationEnvelopePhaseReceipt.pending(hold),true)
+                    :observe(level,runtime.journal(),runtime.worldKey(),claim.frontier().requested(),receipt,physical,members,pins);
             claim.verifyPinnedBoundary();
             must(runtime.journal().stats().appliedChunkCount()==0,"fixture minted ACK");
             return new WarmArmed(proof,Map.copyOf(physical),Map.copyOf(members),Map.copyOf(pins),List.copyOf(retained));
@@ -698,13 +724,18 @@ public final class NativeFrontierCheckpoint {
     private static Observation observePhase(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
             InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<Chunk,Object> warmPins,
             GenerationEnvelopePhaseReceipt phase)throws IOException{
+        return observePhase(level,journal,world,requested,receipt,physical,members,warmPins,phase,false);
+    }
+    private static Observation observePhase(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+            InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<Chunk,Object> warmPins,
+            GenerationEnvelopePhaseReceipt phase,boolean realTerra)throws IOException{
         marked(level);physical=Map.copyOf(physical);members=Map.copyOf(members);warmPins=Map.copyOf(warmPins);
         var hold=hold(receipt);boolean warm=!warmPins.isEmpty();
         must(phase.matches(hold)&&phase.phase()!=GenerationEnvelopePhaseReceipt.Phase.SETTLED,"invalid envelope observation phase");
         must(envelope(hold).equals(physical.keySet())&&physical.keySet().equals(members.keySet())&&(!warm||warmPins.keySet().equals(Set.copyOf(physical.values()))),"missing/extra physical envelope");
         var source=ColdBoundaryWalEvidence.readPending(journal,receipt.owners(),world,requested,receipt.reach());
-        var policy=fixturePolicy(level,world);
-        receipt.verify(journal,world,requested,0,policy,frontier(receipt.owners(),members));
+        var policy=realTerra?actualTerraPolicy(level,journal,world):fixturePolicy(level,world);
+        receipt.verify(journal,world,requested,realTerra?256:0,policy,frontier(receipt.owners(),members));
         var ownerTicks=new TreeMap<ChunkPos,NativeFrozenTickCheckpoint.Proof>();
         var ownerNative=new TreeMap<ChunkPos,InitialPhysicsOwnerClosure.Projection>();
         for(var p:receipt.owners().owners()){var m=members.get(p);ownerTicks.put(p,m.ticks());ownerNative.put(p,new InitialPhysicsOwnerClosure.Projection(p,m.terrain(),source.projections().get(p).intents()));}

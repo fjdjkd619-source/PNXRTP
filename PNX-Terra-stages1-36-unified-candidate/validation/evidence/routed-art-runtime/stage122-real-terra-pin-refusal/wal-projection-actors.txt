@@ -1,0 +1,14 @@
+ACTUAL_WAL_PROJECTION -1,0 placementRecords=144 tileIntents=0 entitySpawnIntents=0 physicsIntents=0
+ACTUAL_WAL_PROJECTION -1,1 placementRecords=157 tileIntents=0 entitySpawnIntents=0 physicsIntents=0
+ACTUAL_WAL_PROJECTION 0,-1 placementRecords=211 tileIntents=1 entitySpawnIntents=0 physicsIntents=0
+ACTUAL_WAL_TILE x=9 y=70 z=-13 type=Beehive payloadSHA=6320e302a2076217d33c1a1a39ed628a1d763d0d48ad2e0cff59f7434abacb32
+ACTUAL_WAL_PROJECTION 0,0 placementRecords=121 tileIntents=0 entitySpawnIntents=0 physicsIntents=6
+ACTUAL_WAL_PROJECTION 0,1 placementRecords=365 tileIntents=0 entitySpawnIntents=0 physicsIntents=4
+ACTUAL_WAL_PROJECTION 0,2 placementRecords=279 tileIntents=0 entitySpawnIntents=0 physicsIntents=0
+ACTUAL_WAL_PROJECTION 1,-1 placementRecords=310 tileIntents=0 entitySpawnIntents=0 physicsIntents=0
+ACTUAL_WAL_PROJECTION 1,0 placementRecords=289 tileIntents=0 entitySpawnIntents=0 physicsIntents=37
+ACTUAL_WAL_PROJECTION 1,1 placementRecords=571 tileIntents=0 entitySpawnIntents=0 physicsIntents=44
+ACTUAL_WAL_PROJECTION 1,2 placementRecords=580 tileIntents=0 entitySpawnIntents=0 physicsIntents=0
+ACTUAL_WAL_PROJECTION 2,0 placementRecords=212 tileIntents=0 entitySpawnIntents=0 physicsIntents=0
+ACTUAL_WAL_PROJECTION 2,1 placementRecords=324 tileIntents=0 entitySpawnIntents=0 physicsIntents=0
+ACTUAL_WAL_PROJECTION_ACTORS_PASS frames=352570 placements=349690 targets=12 tiles=1 entities=0 ACK=0

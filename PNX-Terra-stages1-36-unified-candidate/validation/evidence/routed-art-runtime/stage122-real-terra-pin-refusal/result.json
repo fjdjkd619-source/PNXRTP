@@ -1,0 +1,8 @@
+{
+  "verdict": "BOUNDED_REFUSAL",
+  "seconds": 309.27,
+  "child_exit": -9,
+  "scope": "disposable full-reach Terra readiness only, no host or native effects",
+  "native_hold": true,
+  "mode": "immutable-group-native"
+}

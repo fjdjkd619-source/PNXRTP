@@ -20,7 +20,8 @@ public final class InspectR16NativePhysics {
  static void must(boolean v,String s)throws IOException{if(!v)throw new IOException(s);}
  record Pos(int x,int y,int z,int layer){}
  public static void main(String[] args)throws Exception{
-  if(args.length!=3||!args[2].matches("[0-9a-f]{64}"))throw new IllegalArgumentException("exact stopped historical WAL, new DB copy, exact WAL SHA256");
+  if((args.length!=3&&args.length!=4)||!args[2].matches("[0-9a-f]{64}"))throw new IllegalArgumentException("exact stopped WAL, new DB copy, exact WAL SHA256, optional new strict initial mixed-read TSV");
+  boolean strict=args.length==4;
   var hash=MessageDigest.getInstance("SHA-256");try(var in=new BufferedInputStream(Files.newInputStream(Path.of(args[0])))){
    byte[] buffer=new byte[65536];for(int n;(n=in.read(buffer))!=-1;)hash.update(buffer,0,n);
   }
@@ -51,11 +52,13 @@ public final class InspectR16NativePhysics {
   }
   var requested=List.of(new ChunkPos(0,0));var direct=InitialPhysicsOwnerClosure.plan(requested,available);var boundary=InitialPhysicsOwnerClosure.planWithInboundBoundary(requested,available);
   System.out.printf("R16_REFERENCE frames=%d placements=%d closedAnchors=%d completeNearbyProjections=%d/49 ack=%d directOwners=%s directRoots=%d inboundComplete=%s boundary=%s%n",seq,placements,completed.size(),available.size(),ack.size(),direct.owners(),direct.activeRoots().size(),boundary.complete(),boundary.examinedBoundarySha256().keySet());
+  if(strict){must(boundary.complete()&&ack.isEmpty(),"strict mixed footprint requires exact completed unacknowledged envelope");direct=boundary.direct();}
   var subjects=new HashSet<Pos>();for(var r:direct.activeRoots())for(var f:BlockFace.getValues()){int y=r.y()+f.getYOffset();if(y>=-64&&y<=319)for(int layer=0;layer<2;layer++)subjects.add(new Pos(r.x()+f.getXOffset(),y,r.z()+f.getZOffset(),layer));}
   Registries.BLOCK.init();var materials=new TreeMap<String,Integer>();var layerMaterials=new TreeMap<String,Integer>();var secondaryHosts=new TreeMap<String,Integer>();var classes=new TreeMap<String,Integer>();var missing=new TreeMap<ChunkPos,Integer>();
   var physical=new TreeSet<ChunkPos>();int known=0,baseOnly=0,fallable=0,other=0;
   try(DB db=new Iq80DBFactory().open(Path.of(args[1]).toFile(),new Options().createIfMissing(false).paranoidChecks(true).compressionType(CompressionType.ZLIB_RAW));var snap=db.getSnapshot()){
    var opts=new ReadOptions().verifyChecksums(true).snapshot(snap);var cache=new HashMap<String,ChunkSection>();
+   if(strict)strictMixedFootprint(db,opts,cache,direct,boundary,subjects,Path.of(args[3]));
    for(var s:subjects){
     var chunk=ChunkPos.fromBlock(s.x,s.z);int x=chunk.x(),z=chunk.z(),sy=s.y>>4;
     byte[] version=db.get(LevelDBKeyUtil.VERSION.getKey(x,z),opts),fin=db.get(LevelDBKeyUtil.CHUNK_FINALIZED_STATE.getKey(x,z),opts);
@@ -79,4 +82,47 @@ public final class InspectR16NativePhysics {
   System.out.println("CALLBACK_CLASSES "+classes);
   System.out.println("This is an offline historical profile; no live effects, no predictor or publication authority.");
  }
+ /** Initial raw read footprint only. Never executes native callbacks or predicts
+  * their ordered follow-on writes, scheduled effects, or actor cascades. */
+ private static void strictMixedFootprint(DB db,ReadOptions opts,Map<String,ChunkSection> cache,InitialPhysicsOwnerClosure.Plan direct,
+      InitialPhysicsOwnerClosure.BoundaryPlan boundary,Set<Pos> subjects,Path output)throws Exception{
+  var effect=Set.copyOf(direct.owners());var all=new TreeSet<>(effect);all.addAll(boundary.examinedBoundarySha256().keySet());
+  var rows=new ArrayList<String>();rows.add("x\ty\tz\tmaterial\tdepth\tinitialPotential\treadX\treadY\treadZ\tlayer\treadRole\treadState");
+  var count=new TreeMap<String,Integer>();
+  var ordered=subjects.stream().filter(p->p.layer()==0).sorted(Comparator.comparingInt(Pos::x).thenComparingInt(Pos::y).thenComparingInt(Pos::z)).toList();
+  for(var p:ordered){
+   must(effect.contains(ChunkPos.fromBlock(p.x,p.z)),"direct subject outside effect owners");
+   var state=raw(db,opts,cache,p,all);var block=state.toBlock();var sides=new ArrayList<Pos>();String potential="none";
+   int depth=block instanceof BlockLiquid liquid?liquid.getLiquidDepth():-1;
+   if(block instanceof BlockFlowingLava){
+    sides.add(new Pos(p.x,p.y-1,p.z,0));
+    var down=raw(db,opts,cache,sides.getFirst(),all).toBlock();
+    for(int i=1;i<6;i++){
+     BlockFace f=BlockFace.fromIndex(i);var q=new Pos(p.x+f.getXOffset(),p.y+f.getYOffset(),p.z+f.getZOffset(),0);var q1=new Pos(q.x,q.y,q.z,1);
+     sides.add(q);sides.add(q1);var side=raw(db,opts,cache,q,all).toBlock();var secondary=raw(db,opts,cache,q1,all).toBlock();
+     if(side instanceof BlockFlowingWater||secondary instanceof BlockFlowingWater){potential=depth==0?"lava_obsidian":depth<=4?"lava_cobblestone":"lava_contact_no_solidification";break;}
+     if(down instanceof BlockSoulSoil&&side instanceof BlockBlueIce){potential="lava_basalt";break;}
+    }if(potential.equals("none"))potential="lava_schedule_only";
+   }else if(block instanceof BlockMagma){
+    var q=new Pos(p.x,p.y+1,p.z,0);sides.add(q);var up=raw(db,opts,cache,q,all).toBlock();potential=up instanceof BlockFlowingWater water&&(water.getLiquidDepth()==0||water.getLiquidDepth()==8)?"magma_bubble_column":"magma_no_bubble";
+   }else if(block instanceof BlockFallable){
+    var q=new Pos(p.x,p.y-1,p.z,0);sides.add(q);var down=raw(db,opts,cache,q,all).toBlock();
+    boolean fall=down.isAir()||down instanceof BlockFire||down instanceof BlockLiquid;
+    if(down instanceof BlockBubbleColumn){var q1=new Pos(q.x,q.y,q.z,1);sides.add(q1);fall=raw(db,opts,cache,q1,all).toBlock() instanceof BlockLiquid;}
+    potential=fall?"gravity_initial_fall":"gravity_initial_supported";
+   }else if(block instanceof BlockFlowingWater)potential="water_schedule";
+   count.merge(potential,1,Integer::sum);
+   String base=p.x+"\t"+p.y+"\t"+p.z+"\t"+state.getIdentifier()+"\t"+depth+"\t"+potential;
+   if(sides.isEmpty()){rows.add(base+"\t-\t-\t-\t-\t-\t-");continue;}
+   for(var q:sides){String role=effect.contains(ChunkPos.fromBlock(q.x,q.z))?"effect":"exterior";count.merge("conditional_read_"+role,1,Integer::sum);rows.add(base+"\t"+q.x+"\t"+q.y+"\t"+q.z+"\t"+q.layer+"\t"+role+"\t"+raw(db,opts,cache,q,all).getIdentifier());}
+  }
+  Files.write(output,rows,StandardOpenOption.CREATE_NEW);System.out.println("STRICT_INITIAL_MIXED_FOOTPRINT "+count+" rows="+(rows.size()-1)+" no effects/prediction");
+ }
+ private static BlockState raw(DB db,ReadOptions opts,Map<String,ChunkSection> cache,Pos p,Set<ChunkPos> all)throws Exception{
+  must(p.y>=-64&&p.y<=319,"initial callback read outside scoped dimension "+p);var chunk=ChunkPos.fromBlock(p.x,p.z);must(all.contains(chunk),"initial callback read escaped stored envelope "+p);
+  int x=chunk.x(),z=chunk.z(),sy=p.y>>4;must(db.get(LevelDBKeyUtil.VERSION.getKey(x,z),opts)!=null&&db.get(LevelDBKeyUtil.CHUNK_FINALIZED_STATE.getKey(x,z),opts)!=null,"initial read lacks stored native physical chunk "+chunk);
+  String k=x+","+z+","+sy;var section=cache.get(k);if(section==null&&!cache.containsKey(k)){byte[] bytes=db.get(LevelDBKeyUtil.CHUNK_SECTION_PREFIX.getKey(x,z,sy),opts);section=bytes==null?null:VerifySmokePersistence.decodePhysicalSection(bytes,sy);cache.put(k,section);}
+  return section==null?BlockAir.STATE:section.getBlockState(p.x&15,p.y&15,p.z&15,p.layer);
+ }
+
 }

@@ -14,6 +14,7 @@ import org.powernukkitx.math.BlockFace;
 import org.powernukkitx.terra.crosschunk.identity.*;
 import org.powernukkitx.terra.crosschunk.journal.*;
 import org.powernukkitx.terra.crosschunk.physics.InitialPhysicsOwnerClosure;
+import org.powernukkitx.terra.crosschunk.physics.NativeFrontierCheckpoint;
 import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
 import org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler;
 
@@ -86,7 +87,8 @@ public final class RealTerraEnvelopeReadinessDiagnostic implements PnxGeneration
         var plan=closure.plan();var all=new TreeMap<ChunkPos,ChunkFinalizationCoordinator.Prepared<?>>();all.putAll(closure.owners());all.putAll(closure.boundary());
         must(all.keySet().equals(exact)&&all.size()<=40&&plan.complete()&&plan.direct().activeRoots().size()>0,"incomplete real prepared envelope");
         var journal=runtime.journal();var anchors=new TreeSet<ChunkPos>();var physical=new TreeMap<ChunkPos,Chunk>();StringBuilder report=new StringBuilder();
-        try(var claim=runtime.claimPreparedBoundaryClosure(closure)){
+        var claim=runtime.claimPreparedBoundaryClosure(closure);
+        try{
             claim.verifyPinnedBoundary();GenerationPolicyReceipt.verifyBound(journal.path(),policy);
             for(var e:all.entrySet()){
                 var p=e.getKey();var h=e.getValue();Arrival a; synchronized(this){a=arrivals.get(p);}
@@ -107,8 +109,36 @@ public final class RealTerraEnvelopeReadinessDiagnostic implements PnxGeneration
             claim.verifyPinnedBoundary();GenerationPolicyReceipt.verifyBound(journal.path(),policy);
             Files.writeString(Path.of("real-terra-envelope-ready.tsv"),report.toString(),StandardOpenOption.CREATE_NEW);
             Files.writeString(Path.of("real-terra-envelope-materials.txt"),"MATERIALS "+materials+"\nCALLBACK_CLASSES "+classes+"\nSECONDARY_HOSTS "+secondaryHosts+"\n",StandardOpenOption.CREATE_NEW);
-            System.out.printf("ACTUAL_REAL_TERRA_ENVELOPE_READY owners=%d boundary=%d roots=%d nativeSubjects=%d sourceAnchors=%d reach=%d pack=%s ACK=0 no native effects or publication%n",closure.owners().size(),closure.boundary().size(),plan.direct().activeRoots().size(),nativeSubjects,anchors.size(),reach,policy.packSha256());
-        } // reversible inspection claim only; controlled termination still required.
+            if(Boolean.getBoolean("pnxterra.testOnly.realEnvelopeHold")){
+                var admissions=new ArrayList<String>();
+                for(var e:physical.entrySet())admissions.add((closure.owners().containsKey(e.getKey())?"effect ":"exterior ")+e.getValue().warmGenerationCheckpointAdmissionDiagnostic());
+                Files.write(Path.of("real-terra-envelope-pin-admission.txt"),admissions,StandardOpenOption.CREATE_NEW);
+                armActualPending(claim,closure,physical);
+            }else System.out.printf("ACTUAL_REAL_TERRA_ENVELOPE_READY owners=%d boundary=%d roots=%d nativeSubjects=%d sourceAnchors=%d reach=%d pack=%s ACK=0 no native effects or publication%n",closure.owners().size(),closure.boundary().size(),plan.direct().activeRoots().size(),nativeSubjects,anchors.size(),reach,policy.packSha256());
+        } finally { if(!claim.nativeCheckpointStarted())claim.close(); } // irreversible holds must never fall back to ordinary publication.
+    }
+    private void armActualPending(PnxGenerationJournalRuntime.PreparedGroupClaim claim,PnxGenerationJournalRuntime.PreparedBoundaryClosure closure,Map<ChunkPos,Chunk> physical)throws Exception{
+        Object exteriorToken=new Object();var exterior=new TreeMap<ChunkPos,Chunk>();
+        try{
+            for(var p:closure.boundary().keySet()){
+                var c=physical.get(p);c.pinWarmGenerationCheckpoint(exteriorToken);
+                try{level.retainGenerationTask(c.getIndex());exterior.put(p,c);}catch(Throwable failure){c.unpinWarmGenerationCheckpoint(exteriorToken);throw failure;}
+            }
+            var proof=NativeFrontierCheckpoint.armActualTerraFixture(level,runtime,claim,exterior,exteriorToken,(receipt,members)->{
+                var report=new StringBuilder(receipt.encode()).append('\n');
+                for(var e:new TreeMap<>(members).entrySet()){
+                    var m=e.getValue();report.append(e.getKey().x()).append('\t').append(e.getKey().z()).append('\t').append(m.terrain());
+                    for(var t:List.of(m.ticks().scheduled(),m.ticks().random()))report.append('\t').append(t.count()).append('\t').append(t.clock()).append('\t').append(t.nativeIdentity()).append('\t').append(t.delayIdentity());
+                    report.append('\n');
+                }
+                Files.writeString(Path.of("real-terra-envelope-pending.tsv"),report.toString(),StandardOpenOption.CREATE_NEW);
+            });
+            must(proof.members().keySet().equals(physical.keySet())&&proof.receipt().reach()==reach&&proof.phase().phase()==org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.Phase.PENDING&&runtime.journal().stats().appliedChunkCount()==0,"actual native PENDING checkpoint did not stay held");
+            System.out.printf("ACTUAL_REAL_TERRA_ENVELOPE_HELD owners=%d boundary=%d rawCells=%d reach=%d identity=%s ACK=0 no native effects or publication%n",closure.owners().size(),closure.boundary().size(),proof.cells(),reach,proof.receipt().identity());
+        }catch(Throwable failure){
+            if(!claim.nativeCheckpointStarted())for(var c:exterior.values())try{c.unpinWarmGenerationCheckpoint(exteriorToken);level.releaseGenerationTask(c.getIndex());}catch(Throwable cleanup){failure.addSuppressed(cleanup);}
+            if(failure instanceof Exception e)throw e;if(failure instanceof Error e)throw e;throw new IllegalStateException(failure);
+        }
     }
     private void fail(Throwable failure){List<Arrival> pending;synchronized(this){if(terminal)return;terminal=true;pending=List.copyOf(arrivals.values());}pending.forEach(a->a.result().completeExceptionally(failure));System.err.println("ACTUAL_REAL_TERRA_ENVELOPE_BLOCKED "+failure);failure.printStackTrace();}
     @Override public void cancelForLevelClose(){fail(new CancellationException("real readiness diagnostic closing"));}
