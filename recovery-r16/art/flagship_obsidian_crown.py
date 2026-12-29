@@ -226,6 +226,27 @@ def obsidian_crown():
         for x in (-11,11):pillar(v,x,z,40,64,POLISHED,GILDED)
         v.box(-14,47,z-2,-14,57,z+2,RED);v.box(14,47,z-2,14,57,z+2,ORANGE)
     arch(v,0,40,-47,5,19,2,BRICKS,GILDED)
+    # Shattered-thorn portal: layered blackstone archivolts frame, but never
+    # occupy, the eight-wide walk-through. Broken crown points flare asymmetrically.
+    for side in (-1,1):
+        x=side*6
+        v.box(x,40,-50,x+side*2,43,-44,BRICKS)
+        v.box(x,44,-50,x+side*2,54,-44,POLISHED)
+        v.box(x-side,45,-51,x+side,47,-43,DARK)
+        v.box(x-side,51,-51,x+side,53,-43,GILDED)
+        v.box(x,55,-50,x+side*2,58,-44,BLACK)
+        v.line((x+side,56,-47),(side*10,62,-47),BRICKS,2)
+        v.line((side*10,62,-47),(side*12,68,-49),GILDED,1)
+        v.box(side*10,45,-49,side*10,52,-45,ORANGE if side>0 else RED)
+        v.box(side*9,47,-50,side*9,50,-44,POLISHED)
+        for y in (43,55):
+            v.box(side*5,y,-51,side*7,y,-43,DARK)
+        v.box(side*7,58,-50,side*11,59,-44,POLISHED)
+    # Crown keystone has a recessed garnet eye, nested in a stepped stone boss.
+    v.box(-4,58,-50,4,60,-44,BRICKS)
+    v.box(-2,61,-49,2,63,-45,GILDED)
+    v.box(-1,64,-48,1,66,-46,CRY)
+    v.box(0,67,-47,0,68,-47,LIGHT)
     # Black ribbed pointed vaulted roof, four through-arches and golden crest.
     for y in range(65,82):
         half=max(1,round(15*(1-(y-65)/17)));v.box(-half,y,-82,-half+1,y,-46,BLACK);v.box(half-1,y,-82,half,y,-46,BLACK)
