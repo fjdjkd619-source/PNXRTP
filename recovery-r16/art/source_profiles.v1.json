@@ -722,6 +722,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "rainspoke_mill",
+      "sourcePath": "recovery-r16/art/flagship_rainspoke_mill.py",
+      "gitBlobSha1": "fb8272fdeeb45901f348fee9c29c3ce6e06e627f",
+      "featureRootId": "fantasy_rainspoke_mill",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/rainspoke_mill.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=230; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=173",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=50x35x40; explicit_cells=21085; occupied_nonair=17390",
+          "two exact repeated row SHA256 eef3327f4a1a9bc943034b76892e7c3777ec30122bfacb466f733b143ede2215",
+          "negative disconnected and water breach rejected",
+          "working-space mill: static connected paddle wheel and spindle, curved roof, ground grinding hall, loft stairs, contained water race and aqueduct, hidden floodgate cellar and loading canopy; preliminary authored render inspected"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
