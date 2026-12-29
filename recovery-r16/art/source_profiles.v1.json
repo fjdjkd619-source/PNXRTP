@@ -1060,6 +1060,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "fablecap_canopy_hamlet",
+      "sourcePath": "recovery-r16/art/flagship_fablecap_canopy_hamlet.py",
+      "gitBlobSha1": "8439a9a1ac9c4166c92269b8325b781eb7d8be14",
+      "featureRootId": "fantasy_fablecap_canopy_hamlet",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/fablecap_canopy_hamlet.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=248",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=55x43x54; explicit_cells=24324; occupied_nonair=22812",
+          "two exact repeated row SHA256 07c6374fe2d6893d8ae555a88d1fca49ec12ae88b2f430b4d1c00bb94a5e6229",
+          "negative disconnected rejected",
+          "contrasting organic brown/red/stem timber family, three distinct giant cap forms with lobes and gills, actual stair to connected canopy decks, lower herbalist cottage and annex, cap keeper cottage, craft station and secret archive. Actual render inspected before final habitat detailing"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
