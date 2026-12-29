@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 50,
-  "expectedChestCount": 210,
-  "expectedEntryCount": 638,
+  "expectedFileCount": 51,
+  "expectedChestCount": 214,
+  "expectedEntryCount": 650,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -406,6 +406,14 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_petalmoon_tea_pavilion.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/jadefall_ruins.v1.authoring.json",
+      "structureId": "fantasy_jadefall_ruins",
+      "name": "Jadefall Ruins",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_jadefall_ruins.py"
     }
   ]
 }
