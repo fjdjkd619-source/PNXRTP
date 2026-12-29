@@ -1,0 +1,140 @@
+"""Pearlbreak shipyard: fortified coastal shipworks, dry berth, occupied vessel.
+Independent authoring study, not a registered feature. No ocean physics claim.
+"""
+from architecture import *
+from architecture_study03 import supported_stair
+ROOT='fantasy_pearlbreak_shipyard'
+CHESTS={
+    (-25,1,-13):('Pearlbreak shipwright ledger',[(4,'iron_ingot',4),(13,'emerald',3),(22,'book',1)]),
+    (2,7,-4):('The unfinished sea witch',[(4,'compass',1),(13,'gold_ingot',4),(22,'bread',3)]),
+    (25,1,16):('Customs contraband',[(4,'spyglass',1),(13,'amethyst_shard',4),(22,'gold_ingot',3)]),
+}
+def pearlbreak_shipyard():
+    v=Voxels(radius=65,low=-15,high=69)
+    # A complete solid dry-dock foundation and two differentiated shore
+    # plazas. Cavity is explicit air, connected through two side ramps.
+    v.box(-38,-10,-35,38,-8,32,STONE)
+    v.box(-38,-7,-35,-17,0,32,CUT)
+    v.box(17,-7,-35,38,0,32,CUT)
+    v.box(-17,-7,-35,17,0,-29,CUT)
+    v.box(-17,-7,26,17,0,32,CUT)
+    v.box(-16,-7,-28,16,-1,25,AIR)
+    v.box(-16,-7,-28,16,-7,25,SLATE)
+    # Retaining dock edges carry stone steps and recessed iron buttresses.
+    for side in (-1,1):
+        for z in range(-27,26,7):
+            x=side*17
+            v.box(x-1,-6,z-1,x+1,-1,z+1,SLATE)
+            v.box(x-2,-1,z-2,x+2,0,z+2,IVORY)
+            v.column(side*20,z,1,4,LOG);v.set(side*20,5,z,LIGHT)
+    # Dry berth ship: tapered stepped hull and carved plank ribs, not a
+    # rectangular floating boat. Deck, enclosed hold, bow and stern rooms.
+    for z in range(-23,23):
+        t=1-abs(z)/24;half=max(2,round(10*t**.58))
+        for y in range(-6,6):
+            w=max(1,round(half*(.46+.54*(y+6)/11)))
+            v.box(-w,y,z,w,y,z,WOOD)
+            if y>=-3 and y<5 and w>=3:v.box(-w+2,y,z,w-2,y,z,AIR)
+        v.box(-half,6,z,half,6,z,LOG)
+        v.box(-half+1,6,z,half-1,6,z,WOOD)
+        if z%5==0:
+            for side in (-1,1):
+                for y in range(-4,6):
+                    w=max(1,round(half*(.46+.54*(y+4)/9)))
+                    v.set(side*w,y,z,CUT)
+        for side in (-1,1):
+            v.set(side*half,7,z,LOG)
+            if z%4==0:v.set(side*half,8,z,COPPER)
+    # Ship keel on actual dock blocks, no floating hull.
+    for z in range(-19,20,5):v.box(-2,-7,z-1,2,-6,z+1,SLATE)
+    # Deck cabin at the stern; bow chart platform with shaped railing.
+    v.box(-5,7,9,5,14,18,WOOD);v.box(-4,7,10,4,13,17,AIR)
+    v.box(-2,7,9,2,11,10,AIR)
+    for x in (-5,5):v.box(x,9,12,x,11,15,ICE)
+    v.box(-3,7,15,3,7,16,CUT);v.set(0,8,16,GOLD)
+    for y in range(15,19):
+        h=6-(y-15)
+        v.box(-h,y,8,-h+1,y,19,TEAL);v.box(h-1,y,8,h,y,19,TEAL)
+    v.box(-3,19,8,3,19,19,CUT)
+    # Main mast and broad furled sail with a distinct asymmetrical silhouette.
+    v.column(0,-6,7,39,LOG)
+    v.box(-12,33,-7,12,34,-5,LOG)
+    v.box(-9,27,-7,9,28,-5,IVORY)
+    for x in range(-11,12):
+        y=33-round(10*(1-abs(x)/12)**.7)
+        v.box(x,y,-7,x,33,-6,WHITE if x%4 else TEAL)
+        v.line((x,y,-7),(0,17,-6),LOG,0)
+    # Terminal rope knots meet the adjacent rigging physically.
+    v.box(-6,23,-6,-6,24,-6,LOG);v.box(6,23,-6,6,24,-6,LOG)
+    v.column(0,14,7,25,LOG);v.box(-6,23,13,6,24,15,LOG)
+    # Western shipwright hall: elevated joinery loft and heavy tiered roof.
+    v.box(-36,1,-24,-20,13,-5,BRICK)
+    v.box(-35,1,-23,-21,12,-6,AIR)
+    v.box(-21,1,-16,-19,6,-11,AIR)
+    for z in (-22,-15,-8):
+        pillar(v,-36,z,1,13,COLUMN,COPPER)
+        pillar(v,-20,z,1,13,COLUMN,COPPER)
+    for z in (-21,-9):
+        v.box(-33,1,z,-25,1,z+1,WOOD)
+        for x in (-32,-28,-26):v.set(x,2,z,COPPER)
+    v.box(-35,7,-23,-21,7,-6,CUT)
+    supported_stair(v,-32,-6,-32,-20,0,7,3,IVORY)
+    v.box(-33,8,-22,-31,10,-20,AIR)
+    for y in range(14,22):
+        w=max(1,8-(y-14))
+        v.box(-28-w-1,y,-25,-28-w+1,y,-4,TEAL)
+        v.box(-28+w-1,y,-25,-28+w+1,y,-4,TEAL)
+    v.box(-31,22,-25,-25,22,-4,CUT)
+    # Eastern customs warehouse and separate illuminated signal lantern.
+    v.box(20,1,8,36,12,25,CUT)
+    v.box(21,1,9,35,11,24,AIR)
+    v.box(19,1,14,21,5,18,AIR)
+    for x in (23,28,33):
+        v.box(x-1,1,22,x+1,3,23,WOOD)
+        v.box(x-1,4,22,x+1,4,23,COPPER)
+    for z in (10,16,23):
+        for x in (20,36):
+            pillar(v,x,z,1,12,COLUMN,TEAL)
+            v.box(x,6,z-1,x,9,z+1,ICE)
+    v.box(19,13,7,37,13,26,IVORY)
+    for y in range(14,21):
+        w=max(1,9-(y-14))
+        v.box(28-w-1,y,7,28-w+1,y,26,COPPER);v.box(28+w-1,y,7,28+w+1,y,26,COPPER)
+    v.box(25,21,7,31,21,26,GOLD)
+    for y in range(1,29):
+        r=max(3,round(6-(y-1)*.07))
+        v.octagon(28,-18,y,y,r,IVORY,max(0,r-2))
+        if y%7==0:v.octagon(28,-18,y,y,r+1,TEAL,r-1)
+    v.box(23,1,-20,25,5,-16,AIR)
+    for z in (-22,-14):
+        for x in (24,32):pillar(v,x,z,29,36,COLUMN,COPPER)
+    v.disk(28,-18,36,36,6,IVORY)
+    v.disk(28,-18,37,39,4,ICE,2);v.column(28,-18,37,40,LIGHT)
+    v.disk(28,-18,40,40,5,TEAL);finial(v,28,-18,41,GOLD)
+    # Two real dock ramps, a gangway from west bank to deck at y6, plus
+    # the bottom access to the dry berth, all supported across height steps.
+    supported_stair(v,-26,25,-10,25,0,-7,5,CUT)
+    v.box(-12,-7,20,-7,-7,25,CUT);v.box(-12,-6,20,-7,-4,25,AIR)
+    supported_stair(v,-24,0,-8,0,0,6,5,IVORY)
+    v.box(-10,6,-2,-7,6,2,WOOD);v.box(-10,7,-2,-7,9,2,AIR)
+    # Crane at the dockside (static sculptural rig, no animated machinery claim).
+    v.box(18,0,-2,24,0,3,SLATE)
+    for x in (19,23):pillar(v,x,0,1,21,LOG,COPPER)
+    v.box(-2,21,-1,23,22,1,LOG)
+    for x in range(0,24,4):
+        v.line((x,21,0),(x+3,17,0),LOG,1)
+    v.column(-2,0,13,21,COPPER);v.set(-2,12,0,GOLD)
+    # Forecourt and explicit route clearance.
+    v.box(-5,0,26,5,0,36,CUT);v.box(-3,1,26,3,4,36,AIR)
+    supported_stair(v,-24,0,-8,0,0,6,5,IVORY)
+    v.goal('shore entrance',0,1,35)
+    v.goal('west shipwright entry',-21,1,-13)
+    v.goal('shipwright ledger',-25,1,-12)
+    v.goal('joinery loft',-32,8,-20)
+    v.goal('gangway top',-8,7,0)
+    v.goal('vessel chart cache',2,7,-3)
+    v.goal('stern cabin',0,7,13)
+    v.goal('dry berth ramp',-10,-6,25)
+    v.goal('customs warehouse',25,1,15)
+    for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest')
+    return v
