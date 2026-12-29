@@ -331,6 +331,29 @@ def eclipse_necropolis():
     v.box(5,-10,7,8,-7,9,AIR)
     v.box(4,-11,7,5,-11,9,CUT)
     v.box(4,-10,7,5,-7,9,AIR)
+    # Regency funerary chapel: paired deep recessed shrine bays built
+    # inside the northern cathedral, with altar, low benches, carved frames.
+    # Preserve the nave, regent chest and guardian clearances.
+    for side in (-1,1):
+        cx=side*12
+        v.box(cx-2,36,-66,cx+2,36,-60,PURPLE)
+        v.box(cx-2,37,-66,cx+2,38,-65,CUT)
+        v.box(cx-1,39,-66,cx+1,41,-65,AMETHYST)
+        for z in (-68,-60):
+            pillar(v,cx,z,37,48,COLUMN,GOLD)
+            v.set(cx,49,z,LIGHT)
+        v.box(cx-2,48,-68,cx+2,48,-60,IVORY)
+        for z in (-65,-63):
+            v.box(cx-1,37,z,cx+1,37,z,WOOD)
+    # Archive instrument niches: physical star charts, low writing desk,
+    # and stepped shelf alcoves, not identical empty colored chambers.
+    for z in (-9,9):
+        v.box(63,37,z-2,66,37,z+2,WOOD)
+        v.box(65,38,z-1,65,41,z+1,BOOK)
+        v.set(64,38,z,GOLD if z<0 else AMETHYST)
+        v.box(66,42,z-2,67,42,z+2,CUT)
+        v.box(66,38,z-2,67,41,z-2,COLUMN)
+        v.box(66,38,z+2,67,41,z+2,COLUMN)
     # Protect the access core from the curved crown ribs.
     e2x,e2z=supported_spiral(v,0,0,37,64,10);v.set(e2x,64,e2z,STONE)
     # Entry and playable routes. Chests in actual accessible rooms.
