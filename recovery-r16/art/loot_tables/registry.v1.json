@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 56,
-  "expectedChestCount": 233,
-  "expectedEntryCount": 707,
+  "expectedFileCount": 59,
+  "expectedChestCount": 246,
+  "expectedEntryCount": 746,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -454,6 +454,30 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_moonmoth_hatchery.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/orichalcum_orrery.v1.authoring.json",
+      "structureId": "fantasy_orichalcum_orrery",
+      "name": "Orichalcum Orrery",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_orichalcum_orrery.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/sleeping_stone_warden.v1.authoring.json",
+      "structureId": "fantasy_sleeping_stone_warden",
+      "name": "Sleeping Stone Warden",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_sleeping_stone_warden.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/blueglass_icehouse.v1.authoring.json",
+      "structureId": "fantasy_blueglass_icehouse",
+      "name": "Blueglass Icehouse",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_blueglass_icehouse.py"
     }
   ]
 }
