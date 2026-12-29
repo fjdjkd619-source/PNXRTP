@@ -5,11 +5,12 @@ from pathlib import Path
 from architecture import metrics,write_script
 from compose_natural_draft import check_geometry
 from terrain_clearance import clear_supported_paths
-from preview import route_audit,render
+from preview import route_audit,render,PALETTE
+PALETTE.update({'blue_terracotta':(74,76,108)})
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'crown_of_asteria':('crown_of_asteria',[115,72,115],179661,134278,22,162,'75d636806720513c663e09637e0ad109a6df3564','43068ea74b782afe7f5a1a32b07ec0b66a04287530cff1e8ac0393af3f27980b'),
+    'crown_of_asteria':('crown_of_asteria',[117,72,115],178929,133748,24,131,'a54bab022ade6f6908f2aebb025ec3dd9031b1b0','8ea231acb8287fbde43b12f91aee285dabe893dc05dc8853f178b23f6d08edc0'),
 }
 
 def generate(key,module):
@@ -38,7 +39,7 @@ def main(output=None):
         except ValueError as exc:assert 'disconnected' in str(exc)
         else:raise AssertionError('disconnected negative accepted')
         if key=='crown_of_asteria':
-            wet=(24,0,-30)
+            wet=(-26,0,-33)
             leak=copy.deepcopy(v);assert leak.names[leak.at(*wet)]=='water'
             leak.set(wet[0],wet[1]-1,wet[2],'air')
             try:check_geometry(leak)
