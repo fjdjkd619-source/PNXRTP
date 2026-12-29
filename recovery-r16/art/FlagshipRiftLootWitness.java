@@ -1,0 +1,100 @@
+package org.powernukkitx.terra;
+
+import com.dfsek.terra.api.structure.Structure;
+import com.dfsek.terra.api.util.Rotation;
+import com.dfsek.terra.api.util.vector.Vector3Int;
+import com.dfsek.terra.api.world.WritableWorld;
+import org.powernukkitx.registry.Registries;
+import org.powernukkitx.block.BlockEntityHolder;
+import org.powernukkitx.nbt.tag.CompoundTag;
+import org.powernukkitx.utils.ItemHelper;
+import org.powernukkitx.terra.delegate.PNXBlockEntityState;
+import org.powernukkitx.terra.crosschunk.journal.*;
+import org.powernukkitx.terra.crosschunk.journal.pnx.*;
+import org.powernukkitx.terra.crosschunk.state.SpongeSnbtParser;
+import java.lang.reflect.Proxy;
+import java.nio.file.*;
+import java.util.*;
+
+/** Compile and evaluate actual flagship TESF with typed native inline chest/spawner
+ * states, actual ItemHelper decoding and bounded WAL projection/reopen of actors.
+ * Recorder only; this deliberately does not claim chest/spawner runtime behavior. */
+public final class FlagshipRiftLootWitness {
+    record Actor(String type,String name,Map<Integer,String> items){}
+    static void require(boolean good,String reason){if(!good)throw new AssertionError(reason);}
+    public static void main(String[] args)throws Exception{
+        var proof=Path.of(args[0]);var out=Path.of(args[1]);
+        var expected=new HashMap<ExactGeometryProbe.Pos,Actor>();
+        for(String l:Files.readAllLines(proof.resolve("actors.tsv"))){
+            var t=l.split("\t");var items=new TreeMap<Integer,String>();
+            if(t[3].equals("Chest"))for(String item:t[5].split(",")){
+                var bits=item.split(":");items.put(Integer.parseInt(bits[0]),bits[1]+":"+bits[2]+":"+bits[3]);
+            }
+            expected.put(new ExactGeometryProbe.Pos(Integer.parseInt(t[0]),Integer.parseInt(t[1]),Integer.parseInt(t[2])),new Actor(t[3],t[4],items));
+        }
+        Registries.EFFECT.init();Registries.POTION.init();Registries.BLOCK.init();Registries.ITEM.init();org.powernukkitx.item.enchantment.Enchantment.init();Registries.BLOCKENTITY.init();Registries.BIOME.init();
+        var platform=PNXPlatform.getInstance();var packs=platform.getConfigRegistry().entries();require(packs.size()==1,"pack");
+        var pack=packs.iterator().next();var generator=pack.getGeneratorProvider().newInstance(pack);
+        var structure=pack.getRegistry(Structure.class).getByID("fantasy_astral_gate").orElseThrow();
+        var h=platform.getWorldHandle();
+        Files.createDirectory(out);
+        int trials=0,stacks=0,actors=0;
+        for(long seed:new long[]{20261227,20261228})for(Rotation rotation:Rotation.values()){
+            var rec=new ExactGeometryProbe.Recorder(pack,generator,h.air(),h.createBlockState("minecraft:stone"),seed);
+            var world=(WritableWorld)Proxy.newProxyInstance(FlagshipRiftLootWitness.class.getClassLoader(),new Class<?>[]{WritableWorld.class},rec);
+            require(structure.generate(Vector3Int.of(0,96,0),world,new Random(seed),rotation),"compiled generate");
+            require(rec.failure.isEmpty(),"recorder failed");
+            var expectedRot=new HashMap<ExactGeometryProbe.Pos,Actor>();
+            for(var e:expected.entrySet()){
+                var p=e.getKey();int[] q=ArtGeometryWitness.rotate(p.x(),p.z(),rotation);
+                expectedRot.put(new ExactGeometryProbe.Pos(q[0],p.y()+96,q[1]),e.getValue());
+            }
+            var intents=new ArrayList<BlockEntityIntent>();var writes=new ArrayList<BlockWrite>();
+            for(var e:rec.writes.entrySet()){
+                if(!(e.getValue() instanceof PNXBlockEntityState state))continue;
+                var p=e.getKey();var definition=expectedRot.remove(p);require(definition!=null,"unexpected actor at "+p);
+                var raw=(org.powernukkitx.block.BlockState)state.getHandle();
+                require(raw.toBlock() instanceof BlockEntityHolder<?>,"not real typed holder");
+                var block=(BlockEntityHolder<?>)raw.toBlock();
+                // Native holder types differ in case across API versions, never accept a wrong actor family.
+                require(block.getBlockEntityType().equalsIgnoreCase(definition.type), "holder type "+block.getBlockEntityType()+" expected "+definition.type);
+                var tag=SpongeSnbtParser.parseCompound(state.snbt());
+                var intent=PnxBlockEntityNbtCodec.toIntent(p.x(),p.y(),p.z(),block.getBlockEntityType(),tag);
+                var checked=PnxBlockEntityNbtCodec.fromIntent(intent);
+                if(definition.type.equals("Chest")){
+                    require(checked.getString("CustomName").equals(definition.name),"custom name");
+                    var actual=new TreeMap<Integer,String>();
+                    for(var itemTag:checked.getList("Items",CompoundTag.class).getAll()){
+                        var item=ItemHelper.read(itemTag);require(item!=null&&!item.isNull(),"invalid native loot "+itemTag);
+                        require(actual.put((int)itemTag.getByte("Slot"),item.getId()+":"+item.getCount())==null,"duplicate loot slot");
+                    }
+                    require(actual.equals(definition.items),"native loot mismatch "+actual+" vs "+definition.items);stacks+=actual.size();
+                }else {
+                    require(checked.getString("EntityIdentifier").equals(definition.name)&&checked.getShort("SpawnCount")==1
+                            && checked.getShort("MinSpawnDelay")==300&&checked.getShort("MaxNearbyEntities")==3,"spawner payload");
+                }
+                intents.add(intent);writes.add(new BlockWrite(p.x(),p.y(),p.z(),0,PnxBlockStateCodec.encode(raw)));actors++;
+            }
+            require(intents.size()==8&&expectedRot.isEmpty(),"missing actual actor");
+            // Only the eight actors are written to this isolated WAL; release
+            // the 214k-cell diagnostic recorder before cold recovery admission.
+            rec.writes.clear();
+            var key=new PlacementKey("rift-loot-fixture",seed,new ChunkPos(0,0),"flagship_draft","fantasy_astral_gate",0,96,0,rotation.ordinal(),0);
+            var record=new PlacementRecord(key,writes,intents,List.of());record.verifyDependencyReach(256);
+            Path wal=out.resolve(seed+"-"+rotation+".wal");
+            try(var journal=new PlacementJournal(wal)){
+                journal.appendAnchorStarted(key.worldKey(),key.anchor());journal.appendPlacement(record);journal.appendAnchorCompleted(key.worldKey(),key.anchor());
+            }
+            try(var journal=new PlacementJournal(wal)){
+                int recovered=0;
+                for(var t:record.targetChunks()){
+                    require(journal.placementsFor(t).equals(List.of(record)),"cold record mismatch");
+                    recovered+=PlacementProjection.resolveBlockEntities(journal.placementsFor(t),t).size();
+                }
+                require(recovered==8&&journal.isAnchorCompleted(key.worldKey(),key.anchor()),"cold actor projection");
+            }
+            trials++;
+        }
+        System.out.printf("FLAGSHIP_ACTOR_LOOT_PASS nativeTrials=%d actors=%d chestStacks=%d; compiled NBT and actor-only journal projection; not live chest or spawner behavior%n",trials,actors,stacks);
+    }
+}

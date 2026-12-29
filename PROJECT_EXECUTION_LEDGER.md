@@ -837,3 +837,6 @@ Native grouped V5 diagnostic reached 5/5 at ~192s with 1365 completed anchors, 5
 
 ### Study11 Tidal Clock active
 45 authored design candidates, exact reconstructed tree74ba49f7…, 360/360 native flat guards,330 proxy routes,60/60 actual base biomes; 2 coastal natural sites and 56/56 proxy goals, foundations remain. 658 reverse states,17 art/95 validation unit tests green. CI pending; no full art or production acceptance.
+
+### Higher artistic quality requirement and flagship gameplay draft
+User rejected ordinary-looking preview style; stronger project gate now requires high fantasy spectacle, real interiors, secrets, thematic loot and technical validation. New Astral Rift Citadel draft195×119×125,214696 cells,16 native-proxy routes,6 filled chest/2 guardian spawner intents; all8 compiled native geometry and actor-only WAL projected/reopened trials pass,64 typed payloads/144 stacks. Still separate, not final art/gameplay/world acceptance.

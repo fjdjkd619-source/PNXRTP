@@ -92,6 +92,7 @@ public final class PlacementJournal implements AutoCloseable {
     private PlacementJournal(Path path,boolean groupedDerivedRecovery,
                      JournalShardedIndex.RecoveryBarrierObserver recoveryObserver, boolean blockOnly) throws IOException {
         this.path = Objects.requireNonNull(path, "path");
+        org.powernukkitx.terra.crosschunk.identity.GenerationPolicyReceipt.requireLegacyUnbound(path);
         this.checkpointPath = path.resolveSibling(path.getFileName() + ".checkpoint");
         this.compactionMarkerPath = path.resolveSibling(path.getFileName() + ".compact");
         this.scratchDirectory = path.resolveSibling(path.getFileName() + ".scratch");
@@ -115,6 +116,9 @@ public final class PlacementJournal implements AutoCloseable {
         }
         JournalMaintenanceGate.Lease maintenanceLease = null;
         try {
+            // Future receipt publication must share this WAL lock. Reject a policy
+            // appearing after the first check before touching existing derived data.
+            org.powernukkitx.terra.crosschunk.identity.GenerationPolicyReceipt.requireLegacyUnbound(path);
             // Recovery may replay a large checkpoint/WAL and rebuild every derived index.
             // Serialize cleanup/recovery with compaction and checkpoint publication. Cleanup
             // is deletion-only and runs before reacquiring the 1.5 GiB envelope, so retained

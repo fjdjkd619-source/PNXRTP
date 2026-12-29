@@ -42,6 +42,14 @@ if [[ "${PNX_TERRA_RESTART_NATIVE_V5:-false}" == true ]]; then
       echo "Separate V6 cold-replay diagnostic adapter required" >&2; exit 2;
     }
     V5_ARGS+=(-Dpnxterra.testOnly.groupedNativeColdRecovery=true)
+    if [[ "${PNX_TERRA_RESTART_NATIVE_COLD_PLAN:-false}" == true ]]; then
+      javap -p -classpath "$adapter" org.powernukkitx.terra.crosschunk.journal.PlacementJournal | grep -F 'void replayColdPlan(' >/dev/null || {
+        echo "Separate V7 cold planning diagnostic adapter required" >&2; exit 2;
+      }
+      V5_ARGS+=(-Dpnxterra.testOnly.groupedNativeColdPlan=true)
+    fi
+  elif [[ "${PNX_TERRA_RESTART_NATIVE_COLD_PLAN:-false}" == true ]]; then
+    echo "V7 cold planning requires V6 replay grouping" >&2; exit 2
   fi
 elif [[ "${PNX_TERRA_RESTART_NATIVE_COLD_GROUP:-false}" == true ]]; then
   echo "Cold grouped replay requires the explicit native diagnostic" >&2; exit 2

@@ -19,23 +19,39 @@ def main():
     for name in ('core','adapter','jdk','output'):parser.add_argument('--'+name,required=True,type=Path)
     for name in ('core-sha','adapter-sha'):parser.add_argument('--'+name,required=True)
     parser.add_argument('--cold-recovery',action='store_true',help='separate V6 constructor-only replay grouping')
-    a=parser.parse_args(); core,adapter,jdk,out=(getattr(a,k).resolve() for k in ('core','adapter','jdk','output'))
+    parser.add_argument('--cold-plan',action='store_true',help='separate V7 bounded ordered cold plan, grouped scratch spool and owned-value admission')
+    a=parser.parse_args();
+    require(not a.cold_plan or a.cold_recovery,'V7 requires V6 cold grouping')
+    sources=dict(SOURCES)
+    if a.cold_plan:sources['JournalEventSpool']='1c532f8b4e782e963d6aa3c14a755c0485d8f2dd91619c1f5395644944bc1485'
+    core,adapter,jdk,out=(getattr(a,k).resolve() for k in ('core','adapter','jdk','output'))
     require(not out.exists() and sha(core)==a.core_sha and sha(adapter)==a.adapter_sha,'exact verified base artifact and fresh output required')
     with zipfile.ZipFile(adapter) as z:
         require(PKG+'DiagnosticAnchorPlacementBuffer.class' in z.namelist() and PKG+'FixtureGroupedLevelDbDerivedIndex.class' not in z.namelist(),'base grouping adapter required, no prior V5')
     with tempfile.TemporaryDirectory() as t:
         work=Path(t);classes=work/'classes';classes.mkdir();src=[]
-        for name,digest in SOURCES.items():
+        for name,digest in sources.items():
             rel=PKG+name+'.java';original=HERE.parent/'source'/rel
-            require(sha(original)==digest,'canonical source changed: '+name)
-            dest=work/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(original,dest);src.append(str(dest))
+            if sha(original)==digest:
+                data=original.read_bytes()
+            else:
+                repo=HERE.parents[1];relative=str(original.relative_to(repo))
+                data=None
+                for ref in subprocess.check_output(['git','log','--format=%H','--',relative],cwd=repo,text=True).splitlines():
+                    candidate=subprocess.run(['git','show',f'{ref}:{relative}'],cwd=repo,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+                    if candidate.returncode==0 and hashlib.sha256(candidate.stdout).hexdigest()==digest:
+                        data=candidate.stdout;break
+                require(data is not None,'exact historical source unavailable: '+name)
+            dest=work/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);src.append(str(dest))
         subprocess.run(['patch','--batch','--fuzz=0','-p1','-i',str(HERE/'fixture-grouped-native-v5.patch')],cwd=work,check=True)
         fixture=work/PKG/'FixtureGroupedLevelDbDerivedIndex.java';shutil.copy2(HERE/fixture.name,fixture)
         if a.cold_recovery:
             subprocess.run(['patch','--batch','--fuzz=0','-p1','-i',str(HERE/'fixture-grouped-native-v6-cold.patch')],cwd=work,check=True)
+        if a.cold_plan:
+            subprocess.run(['patch','--batch','--fuzz=0','-p1','-i',str(HERE/'fixture-grouped-native-v7-plan.patch')],cwd=work,check=True)
         subprocess.run([str(jdk/'bin/javac'),'--release','21','-proc:none','-J-XX:ActiveProcessorCount=1','-Xlint:all','-Werror','-cp',str(core)+':'+str(adapter),'-d',str(classes),*src,str(fixture)],check=True)
         replacements={f.relative_to(classes).as_posix() for f in classes.rglob('*.class')}
-        allowed=tuple(PKG+n for n in (*SOURCES,'FixtureGroupedLevelDbDerivedIndex'))
+        allowed=tuple(PKG+n for n in (*sources,'FixtureGroupedLevelDbDerivedIndex'))
         require(replacements and all(n.startswith(allowed) for n in replacements),'unexpected compiled classes')
         candidate=work/'out.jar'
         with zipfile.ZipFile(adapter) as old,zipfile.ZipFile(candidate,'x') as new:
@@ -46,7 +62,7 @@ def main():
             before,after=set(old.namelist()),set(new.namelist())
             require(before<=after and len(before)==len(old.namelist()) and len(after)==len(new.namelist()),'jar inventory mismatch')
             delta={n for n in before if old.read(n)!=new.read(n)}|after-before
-            require(delta<=replacements and all(PKG+n+'.class' in delta for n in (*SOURCES,'FixtureGroupedLevelDbDerivedIndex')),'unexpected JAR delta')
+            require(delta<=replacements and all(PKG+n+'.class' in delta for n in (*sources,'FixtureGroupedLevelDbDerivedIndex')),'unexpected JAR delta')
         with out.open('xb') as f,candidate.open('rb') as g:shutil.copyfileobj(g,f)
-    print(('GROUPED_NATIVE_V6_COLD_ONLY' if a.cold_recovery else 'GROUPED_NATIVE_V5_ONLY')+' sha256='+sha(out)+' changedAdded='+str(sorted(delta)))
+    print(('GROUPED_NATIVE_V7_COLD_PLAN_ONLY' if a.cold_plan else 'GROUPED_NATIVE_V6_COLD_ONLY' if a.cold_recovery else 'GROUPED_NATIVE_V5_ONLY')+' sha256='+sha(out)+' changedAdded='+str(sorted(delta)))
 if __name__=='__main__':main()

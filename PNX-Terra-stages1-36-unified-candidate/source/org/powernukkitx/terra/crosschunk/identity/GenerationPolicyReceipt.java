@@ -42,6 +42,18 @@ public final class GenerationPolicyReceipt {
         try(var stream=Files.newInputStream(receipt,LinkOption.NOFOLLOW_LINKS)){actual=stream.readNBytes(MAX_BYTES+1);}
         if(actual.length>MAX_BYTES||!Arrays.equals(actual,expected.bytes()))throw new IOException("incompatible generation policy receipt; refusing world/journal mutation");
     }
+    /** A legacy/default journal must never silently open a world bound to another
+     * generation policy. Check existence without following even a dangling symlink;
+     * ambiguous access failure is not absence. The actual journal calls this again
+     * under its exclusive WAL lock before scratch cleanup or replay. */
+    public static void requireLegacyUnbound(Path wal)throws IOException {
+        Objects.requireNonNull(wal,"wal");
+        Path receipt=wal.toAbsolutePath().normalize().resolveSibling(wal.getFileName()+".generation-policy");
+        try {
+            Files.readAttributes(receipt,java.nio.file.attribute.BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);
+        }catch(java.nio.file.NoSuchFileException absent){return;}
+        throw new IOException("Bound or malformed generation policy receipt; legacy journal open refused: "+receipt);
+    }
     public static Result bind(Path wal,Identity expected,boolean independentlyProvenNewWorld)throws IOException{
         Objects.requireNonNull(expected,"expected");wal=wal.toAbsolutePath().normalize();
         Path directory=wal.getParent();if(directory==null||Files.isSymbolicLink(directory)||!Files.isDirectory(directory,LinkOption.NOFOLLOW_LINKS)||!directory.toRealPath().equals(directory))throw new IOException("trusted canonical journal directory required");

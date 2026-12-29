@@ -1,0 +1,1 @@
+FLAGSHIP_ACTOR_LOOT_PASS nativeTrials=8 actors=64 chestStacks=144; compiled NBT and actor-only journal projection; not live chest or spawner behavior
