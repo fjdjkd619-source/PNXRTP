@@ -1059,3 +1059,6 @@ Exact one-shot captured water schedule seal: baseline22 +8=30, 4 owner pending t
 
 ### Stage119d — actual native liquid scheduled final queue ACK/release
 Same-live warm public12/ACK12/scheduled30 and ordinary cold replay-free; cold held ACKed release then public12, same final tick proof and metadata-only removal. Actual torn valid5+5 bytes ACK prefix repairs to byte-identical12 and publishes; actual mutated one due tick same count/receipt cold ACK refuses all holds, ACK0. Independent raw all588 physical keys and exact queue+WAL proofs. Next ordinary scheduled water execution and persistence after publication; production real Terra still open.
+
+### Stage119e — actual ordinary scheduled water flow and postphysics persistence
+Real TickingArea/Level.tickChunks after public12; no manual tick. Warm ordinary4 world ticks roots4/4, raw 15 water cells changed,37 scheduled, full raw/live native2,359,296; graceful save then cold exact; separate actual cold-start from public persisted schedules flows roots4/4, 51 ordinary changes (33 water,18 bubble columns),41 scheduled, second cold exact, same root states, no reauthor and WAL40/ACK12 unchanged. Corrected cold untouched schedule absolute/raw vs relative/live proof (retained one raw clock). Clean CI prior held-seal green. Next layer1 and actual Terra production route.

@@ -141,6 +141,13 @@ public final class NativeFrozenTickCheckpoint {
     public static Proof captureWarm(Level level,Chunk c){
         primary(level);held(level,c,true);return live(c);
     }
+    /** Observational proof after genuine ordinary simulation in marked test. */
+    public static Proof capturePublicLiquidFlowFixture(Level level,Chunk c){
+        primary(level);must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidFlowTest")
+                &&c.getLevel()==level&&level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())==c&&c.isInitiated()&&c.isAvailable()
+                &&!c.isGenerationPublicationPending()&&!c.hasGenerationCheckpointPin()&&!c.hasPersistentGenerationPublicationHold(),"exact publicly released liquid flow fixture required");
+        return live(c);
+    }
     /** Canonical complete owner-set identity, including both queue multiplicities,
      * absolute native clocks/rows and the cold normalized delays. */
     public static String groupIdentity(Map<ChunkPos,Proof> proofs){

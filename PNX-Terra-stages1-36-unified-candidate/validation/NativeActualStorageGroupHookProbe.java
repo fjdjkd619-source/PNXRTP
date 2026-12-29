@@ -38,6 +38,8 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static final boolean LIQUID_CAPTURE=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidCaptureTest");
     static final boolean LIQUID_SEAL=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidSealTest");
     static final boolean LIQUID_RELEASE=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidReleaseTest");
+    static final boolean LIQUID_FLOW=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidFlowTest");
+    static final boolean LIQUID_FLOW_AFTER_RESTART=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidFlowAfterRestartTest");
     static final boolean LIQUID_RECOVER_RELEASE=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidRecoveredReleaseTest");
     static final boolean LIQUID_MUTATED=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidMutationTest");
     static final boolean LIQUID_PREFIX=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidPrefixTest");
@@ -168,7 +170,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             var gen=(HookGenerator)level.getGenerator();
             gen.runtime=PnxGenerationJournalRuntime.open(Path.of("fixture-wal"),level,0);
             boolean cold=System.getProperty("pnxterra.privategroup.mode","").equals("actual-hook-cold");
-            if(cold){if(ENVELOPE_WARM&&(!LIQUID_MATERIAL||LIQUID_RELEASE))coldWarmEnvelopePublished(level,gen);else if(ENVELOPE_ONLY)coldEnvelope(level,gen);else if(RECEIPT_ONLY)coldReceipt(level,gen);else cold(level,gen);return;}
+            if(cold){if(LIQUID_FLOW&&(!LIQUID_FLOW_AFTER_RESTART||Files.exists(Path.of(".native-postflow-reopen"))))coldLiquidFlowPublished(level,gen);else if(ENVELOPE_WARM&&(!LIQUID_MATERIAL||LIQUID_RELEASE))coldWarmEnvelopePublished(level,gen);else if(ENVELOPE_ONLY)coldEnvelope(level,gen);else if(RECEIPT_ONLY)coldReceipt(level,gen);else cold(level,gen);return;}
             var j=gen.runtime.journal();var world=gen.runtime.worldKey();
             if(LIQUID_MATERIAL)writeIndependentLiquidSchedule();
             for(var p:ALL){
@@ -504,9 +506,77 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             var finalProof=readLiquidFinal();var physical=new TreeMap<ChunkPos,Chunk>();for(var p:ALL)physical.put(p,(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z()));
             NativeFrontierCheckpoint.verifyPublishedLiquidQueueFixture(level,physical,finalProof.finalTicks());
             int count=finalProof.finalTicks().values().stream().mapToInt(t->t.scheduled().count()).sum();
-            getLogger().info((cold?"ACTUAL_NATIVE_LIQUID_RELEASED_COLD_PASS":"ACTUAL_NATIVE_LIQUID_PUBLIC_RELEASE_PASS")+" ACK=12 publicComplete=12 scheduled="+count+" nativeCells=2359296 holds=0 pins=0 runtimeGate=open no effect replay");return;
+            getLogger().info((cold?"ACTUAL_NATIVE_LIQUID_RELEASED_COLD_PASS":"ACTUAL_NATIVE_LIQUID_PUBLIC_RELEASE_PASS")+" ACK=12 publicComplete=12 scheduled="+count+" nativeCells=2359296 holds=0 pins=0 runtimeGate=open no effect replay");
+            if(LIQUID_FLOW&&(LIQUID_FLOW_AFTER_RESTART==cold))beginLiquidFlow(level,gen);return;
         }
         getLogger().info((cold?"ACTUAL_NATIVE_ENVELOPE_RELEASED_COLD_PASS":"ACTUAL_NATIVE_ENVELOPE_PUBLIC_RELEASE_PASS")+" ACK=12 publicComplete=12 nativeCells=2359296 holds=0 pins=0 runtimeGate=open no effect replay");
+    }
+    /** Observe actual ordinary Level ticking-area simulation, not manual
+     * scheduler.tick or direct placement of the expected flow destinations. */
+    private void beginLiquidFlow(Level level,HookGenerator gen)throws Exception{
+        yes(level.getPlayers().isEmpty()&&getServer().getOnlinePlayers().isEmpty(),"marked liquid flow only");
+        for(var r:NativeFencedInitialPhysicsGroupProbe.ROOTS)yes(level.getBlockState(r.x(),r.y(),r.z(),0,false).equals(org.powernukkitx.block.BlockAir.STATE),"post-release root not initially air");
+        var area=new org.powernukkitx.level.tickingarea.TickingArea("native-liquid-flow-fixture",level.getName(),OWNERS.stream().map(p->new org.powernukkitx.level.tickingarea.TickingArea.ChunkPos(p.x(),p.z())).toArray(org.powernukkitx.level.tickingarea.TickingArea.ChunkPos[]::new));
+        long start=level.getCurrentTick();getServer().getTickingAreaManager().addTickingArea(area);
+        getServer().getScheduler().scheduleDelayedTask(this,()->observeLiquidFlow(level,gen,area,start,0),1);
+    }
+    private static boolean water(BlockState state){return state.getIdentifier().equals("minecraft:water")||state.getIdentifier().equals("minecraft:flowing_water");}
+    private void observeLiquidFlow(Level level,HookGenerator gen,org.powernukkitx.level.tickingarea.TickingArea area,long start,int round){
+        try{
+            int wet=0;for(var r:NativeFencedInitialPhysicsGroupProbe.ROOTS)if(water(level.getBlockState(r.x(),r.y(),r.z(),0,false)))wet++;
+            if(wet!=4){yes(round<120&&level.getCurrentTick()-start<180,"ordinary native water failed to flow to every root: "+wet);getServer().getScheduler().scheduleDelayedTask(this,()->observeLiquidFlow(level,gen,area,start,round+1),1);return;}
+            yes(level.getCurrentTick()>start,"initial liquid flow did not run ordinary world ticks");
+            for(var p:OWNERS){var c=(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z());yes(c.getBlockUpdateScheduler().getLastTick()>start&&c.isAvailable()&&!c.isGenerationPublicationPending(),"native ordinary scheduled tick did not advance "+p);}
+            getServer().getTickingAreaManager().removeTickingArea(area);
+            getServer().getScheduler().scheduleDelayedTask(this,()->saveLiquidPostFlow(level,gen,start),1);
+        }catch(Throwable bad){getServer().getTickingAreaManager().removeTickingArea(area);getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",bad);}
+    }
+    private void saveLiquidPostFlow(Level level,HookGenerator gen,long start){
+        try{
+            var physical=new TreeMap<ChunkPos,Chunk>();var queueProofs=new TreeMap<ChunkPos,NativeFrozenTickCheckpoint.Proof>();var liveTerrain=new TreeMap<ChunkPos,String>();
+            var prior=readLiquidFinal().finalTicks();int retainedRawClock=0;
+            for(var p:ALL){
+                var c=(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z());yes(c!=null&&c.isAvailable()&&!c.isGenerationPublicationPending(),"postflow retained native owner");physical.put(p,c);
+                var live=NativeFrozenTickCheckpoint.capturePublicLiquidFlowFixture(level,c);var old=prior.get(p);
+                // Cold hydration rebases scheduled clocks without marking the
+                // raw queue dirty. An unchanged queue's original absolute raw
+                // proof must survive an ordinary save; the exact remaining
+                // delays still have to match the currently hydrated live queue.
+                var scheduled=c.getBlockUpdateScheduler().hasStorageChanges()?live.scheduled():old.scheduled();
+                var random=c.getRandomBlockUpdateScheduler().hasStorageChanges()?live.random():old.random();
+                yes(scheduled.count()==live.scheduled().count()&&scheduled.delayIdentity().equals(live.scheduled().delayIdentity()),"ordinary save would lose scheduled delay progress "+p);
+                yes(random.equals(live.random()),"ordinary save would lose random queue state "+p);
+                if(!scheduled.equals(live.scheduled()))retainedRawClock++;
+                queueProofs.put(p,new NativeFrozenTickCheckpoint.Proof(scheduled,random));liveTerrain.put(p,hash(c,false,false));
+            }
+            getLogger().info("ACTUAL_NATIVE_LIQUID_ORDINARY_SAVE_EXPECTED retainedRawScheduleClocks="+retainedRawClock+" exact relative queues");
+            var roots=new ArrayList<String>();for(var r:NativeFencedInitialPhysicsGroupProbe.ROOTS){var state=level.getBlockState(r.x(),r.y(),r.z(),0,false);yes(water(state),"postflow destination ceased water");roots.add(r.x()+"\t"+r.y()+"\t"+r.z()+"\t"+HexFormat.of().formatHex(PnxBlockStateCodec.encode(state)));}
+            yes(level.save(true),"ordinary native world save refused");
+            NativeFrontierCheckpoint.verifyPublishedLiquidQueueFixture(level,physical,queueProofs);
+            for(var e:physical.entrySet())yes(hash(e.getValue(),false,true).equals(liveTerrain.get(e.getKey())),"postflow native save readback differs "+e.getKey());
+            var old=readIndependentFinal();yes(!old.equals(liveTerrain),"ordinary water flow did not change original terrain witness");
+            var terrainRows=new ArrayList<String>();for(var e:liveTerrain.entrySet())terrainRows.add(e.getKey().x()+"\t"+e.getKey().z()+"\t"+e.getValue());Files.write(Path.of("native-postflow-terrain.tsv"),terrainRows,StandardOpenOption.CREATE_NEW);
+            var tickRows=new ArrayList<String>();for(var e:queueProofs.entrySet()){StringBuilder row=new StringBuilder().append(e.getKey().x()).append('\t').append(e.getKey().z());for(var t:List.of(e.getValue().scheduled(),e.getValue().random()))row.append('\t').append(t.count()).append('\t').append(t.clock()).append('\t').append(t.nativeIdentity()).append('\t').append(t.delayIdentity());tickRows.add(row.toString());}
+            Files.write(Path.of("native-postflow-queues.tsv"),tickRows,StandardOpenOption.CREATE_NEW);Files.write(Path.of("native-postflow-roots.tsv"),roots,StandardOpenOption.CREATE_NEW);
+            yes(gen.runtime.journal().stats().appliedChunkCount()==ALL.size(),"ordinary flow minted or lost ACK");
+            getLogger().info("ACTUAL_NATIVE_LIQUID_FLOW_DURABLE_PASS roots=4/4 ordinaryWorldTicks="+(level.getCurrentTick()-start)+" nativeCells=2359296 rawLive=12 ACK=12 originalTerrainChanged no manual tick");
+        }catch(Throwable bad){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",bad);}
+    }
+    private void coldLiquidFlowPublished(Level level,HookGenerator gen){
+        var all=ALL.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
+        CompletableFuture.allOf(all.toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{
+            try{
+                yes(error==null,"ordinary postflow reload refused "+error);var physical=new TreeMap<ChunkPos,Chunk>();var expected=new TreeMap<ChunkPos,String>();
+                for(var row:Files.readAllLines(Path.of("native-postflow-terrain.tsv"))){var t=row.split("\\t");yes(t.length==3&&expected.put(new ChunkPos(Integer.parseInt(t[0]),Integer.parseInt(t[1])),t[2])==null,"invalid postflow terrain proof");}
+                yes(expected.keySet().equals(Set.copyOf(ALL)),"missing postflow terrain proof");
+                for(var p:ALL){var c=(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z());yes(c!=null&&c.isAvailable()&&!c.isGenerationPublicationPending()&&!c.hasPersistentGenerationPublicationHold()&&hash(c,false,true).equals(expected.get(p))&&hash(c,false,false).equals(expected.get(p)),"cold postflow native terrain differs "+p);physical.put(p,c);yes(gen.runtime.journal().isChunkApplied(gen.runtime.worldKey(),p,gen.runtime.journal().placementDigestFor(p)),"postflow reload ACK differs");}
+                var queues=new TreeMap<ChunkPos,NativeFrozenTickCheckpoint.Proof>();for(var row:Files.readAllLines(Path.of("native-postflow-queues.tsv"))){var t=row.split("\\t");yes(t.length==10,"invalid postflow queue row");var p=new ChunkPos(Integer.parseInt(t[0]),Integer.parseInt(t[1]));yes(queues.put(p,new NativeFrozenTickCheckpoint.Proof(new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(t[2]),Long.parseLong(t[3]),t[4],t[5]),new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(t[6]),Long.parseLong(t[7]),t[8],t[9])))==null,"duplicate postflow queue");}
+                NativeFrontierCheckpoint.verifyPublishedLiquidQueueFixture(level,physical,queues);
+                var roots=Files.readAllLines(Path.of("native-postflow-roots.tsv"));yes(roots.size()==4,"missing flowed root witness");for(var row:roots){var t=row.split("\\t");var state=level.getBlockState(Integer.parseInt(t[0]),Integer.parseInt(t[1]),Integer.parseInt(t[2]),0,false);yes(water(state)&&HexFormat.of().formatHex(PnxBlockStateCodec.encode(state)).equals(t[3]),"cold ordinary flow root lost "+row);}
+                yes(gen.lightingCallbacks.isEmpty()&&gen.runtime.journal().stats().appliedChunkCount()==12,"cold postflow reauthored geometry or changed ACK count");
+                getLogger().info("ACTUAL_NATIVE_LIQUID_FLOW_COLD_PASS roots=4/4 nativeCells=2359296 rawLive=12 ACK=12 no reauthor postphysics retained");
+            }catch(Throwable bad){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",bad);}
+        }));
     }
     static NativeFrontierCheckpoint.LiquidSettlement readLiquidFinal()throws IOException{
         var data=Files.readAllLines(Path.of("native-liquid-sealed.tsv"));yes(data.size()==ALL.size()+1,"incomplete independent final liquid schedule proof");
