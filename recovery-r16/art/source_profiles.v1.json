@@ -277,7 +277,7 @@
     {
       "profileId": "dawnwater_capital",
       "sourcePath": "recovery-r16/art/flagship_dawnwater_capital.py",
-      "gitBlobSha1": "eb3841b2da7d124c31f9f713c4d8c27a11fa9a42",
+      "gitBlobSha1": "5ba592ad7c28eb0b2e3f2230f6b85b55d9015da4",
       "featureRootId": "fantasy_ancient_city",
       "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/dawnwater_capital.v1.authoring.json",
@@ -290,7 +290,10 @@
           "exposed_below_or_horizontal_water_faces=0",
           "route_goals=39/39 walkable and reachable",
           "three-depth projecting cathedral portal with open 12-wide nave axis",
-          "one furnished asymmetrical side chapel; high-consul stair envelope preserved"
+          "one furnished asymmetrical side chapel; high-consul stair envelope preserved",
+          "terrain_clearance_applied=true; failed=[]; added=2068",
+          "distinct street elevations and usable interiors for merchant exchange, hostel and academy scriptorium",
+          "geometry occupied_nonair=229449"
         ],
         "claims": [
           "synthetic author geometry only",
