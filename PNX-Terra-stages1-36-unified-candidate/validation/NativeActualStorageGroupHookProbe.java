@@ -35,6 +35,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static final boolean MUTATE_BOUNDARY=Boolean.getBoolean("pnxterra.privategroup.boundaryMutationTest");
     static final boolean ENVELOPE_ONLY=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeOnlyTest");
     static final boolean ENVELOPE_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeMutationTest");
+    static final boolean ENVELOPE_RUNNING=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeRunningTest");
     static final boolean RECEIPT_ONLY=Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptOnlyTest");
     static final boolean RECEIPT_MUTATION=Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptMutationTest");
     static final Set<ChunkPos> BOUNDARY=boundary();
@@ -197,6 +198,15 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                     yes(c!=null&&c.hasPersistentGenerationPublicationHold()&&!c.isAvailable()&&!c.isInitiated(),"missing physically retained envelope "+p);
                     physical.put(p,c);
                 }
+                if(ENVELOPE_RUNNING&&Files.exists(Path.of(".native-envelope-running-reopen"))){
+                    var hold=physical.firstEntry().getValue().requireGenerationPublicationHold();
+                    var running=org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.pending(hold).begin();
+                    yes(physical.values().stream().allMatch(c->c.getExtraData().getString(org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(running.encode())),"not exact hydrated RUNNING receipt");
+                    try(var unexpected=NativeFrontierCheckpoint.reserveFixture(level,j,world,REQUESTED,receipt,physical,members)){throw new AssertionError("RUNNING admitted for PENDING replay "+unexpected.proof());}
+                    catch(IOException refused){yes(refused.getMessage().contains("raw/live envelope phase mismatch"),"wrong RUNNING refusal "+refused);}
+                    yes(j.stats().appliedChunkCount()==0&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"RUNNING escaped quarantine");
+                    getLogger().info("ACTUAL_NATIVE_ENVELOPE_RUNNING_REOPEN_REFUSED owners=4 boundary=8 ACK=0 all held pins=0 no replay");return;
+                }
                 if(ENVELOPE_MUTATION){
                     try(var unexpected=NativeFrontierCheckpoint.reserveFixture(level,j,world,REQUESTED,receipt,physical,members)){throw new AssertionError("changed physical frontier accepted "+unexpected.proof());}
                     catch(IOException refused){yes(refused.getMessage().contains("raw/live envelope physical terrain differs"),"wrong changed frontier rejection "+refused);}
@@ -225,8 +235,19 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                     var foreign=CompletableFuture.supplyAsync(()->{try{lease.proof();return false;}catch(IllegalStateException refused){return refused.getMessage().contains("Foreign cold native envelope thread");}}).join();
                     yes(foreign,"foreign thread gained lease");
                     lease.verifyAgain();
+                    if(ENVELOPE_RUNNING){
+                        var running=lease.markRunningForFixture();
+                        yes(running.phase().phase()==org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.Phase.RUNNING&&running.cells()==cells,"RUNNING atomic readback");
+                        try{lease.proof();throw new AssertionError("expired PENDING lease remained usable");}
+                        catch(IllegalStateException refused){yes(refused.getMessage().contains("PENDING observation expired"),"wrong stale lease refusal");}
+                    }
                 }
                 yes(j.stats().appliedChunkCount()==0&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"lease escaped quarantine or leaked pins");
+                if(ENVELOPE_RUNNING){
+                    var running=org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.pending(hold).begin();
+                    yes(physical.values().stream().allMatch(c->c.getExtraData().getString(org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(running.encode())),"RUNNING marker not common");
+                    getLogger().info("ACTUAL_NATIVE_ENVELOPE_RUNNING_DURABLE owners=4 boundary=8 rawCells="+cells+" ACK=0 all held pins=0 no effects");return;
+                }
                 try(var repeat=NativeFrontierCheckpoint.reserveFixture(level,j,world,REQUESTED,receipt,physical,members)){yes(repeat.proof().cells()==cells,"reacquire exact envelope after close");}
                 getLogger().info("ACTUAL_NATIVE_ENVELOPE_PENDING_COLD_PASS owners=4 boundary=8 rawCells="+cells+" ACK=0 legacy refusal lease12/12 overlap/missing/write/foreign refused pins=0");
             }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}

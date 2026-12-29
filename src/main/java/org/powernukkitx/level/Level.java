@@ -3636,6 +3636,10 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private void requireThread(){
             if(Thread.currentThread()!=ownerThread||!level.getServer().isPrimaryThread())throw new IllegalStateException("Foreign cold native envelope thread");
         }
+        /** Internal storage access; does not initialize or expose any chunk
+         * through ordinary Level APIs and keeps every physical token pinned. */
+        public List<Chunk> exactStorageMembers(){requireExact();return List.copyOf(members.values());}
+        public GenerationPublicationHold exactStorageHold(){requireExact();return hold;}
         public void requireExact(){
             requireThread();
             if(closed||level.coldNativeEnvelopeReservation!=this||level.isClosing()||!level.getServer().getOnlinePlayers().isEmpty()||!level.getPlayers().isEmpty())

@@ -5,9 +5,9 @@ import hashlib,json,pathlib,runpy,shutil,subprocess,sys,zipfile
 HERE=pathlib.Path(__file__).resolve().parent
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
- assert len(sys.argv)>=6 and len(set(sys.argv[6:]))==len(sys.argv[6:]) and set(sys.argv[6:])<={'--graceful','--boundary','--boundary-mutation','--boundary-receipt','--boundary-receipt-mutation','--native-envelope','--native-envelope-mutation'}
- envelopeMutation='--native-envelope-mutation' in sys.argv[6:];envelope=envelopeMutation or '--native-envelope' in sys.argv[6:];graceful='--graceful' in sys.argv[6:];boundary=envelope or '--boundary' in sys.argv[6:] or '--boundary-mutation' in sys.argv[6:] or '--boundary-receipt' in sys.argv[6:] or '--boundary-receipt-mutation' in sys.argv[6:];receiptMutation='--boundary-receipt-mutation' in sys.argv[6:];receipt=envelope or '--boundary-receipt' in sys.argv[6:] or receiptMutation;mutation='--boundary-mutation' in sys.argv[6:]
- assert not (receipt and mutation) and not (receipt and graceful), 'receipt-only diagnostics require controlled termination'
+ assert len(sys.argv)>=6 and len(set(sys.argv[6:]))==len(sys.argv[6:]) and set(sys.argv[6:])<={'--graceful','--boundary','--boundary-mutation','--boundary-receipt','--boundary-receipt-mutation','--native-envelope','--native-envelope-mutation','--native-envelope-running'}
+ envelopeRunning='--native-envelope-running' in sys.argv[6:];envelopeMutation='--native-envelope-mutation' in sys.argv[6:];envelope=envelopeRunning or envelopeMutation or '--native-envelope' in sys.argv[6:];graceful='--graceful' in sys.argv[6:];boundary=envelope or '--boundary' in sys.argv[6:] or '--boundary-mutation' in sys.argv[6:] or '--boundary-receipt' in sys.argv[6:] or '--boundary-receipt-mutation' in sys.argv[6:];receiptMutation='--boundary-receipt-mutation' in sys.argv[6:];receipt=envelope or '--boundary-receipt' in sys.argv[6:] or receiptMutation;mutation='--boundary-mutation' in sys.argv[6:]
+ assert not (receipt and mutation) and not (receipt and graceful) and not (envelopeRunning and envelopeMutation), 'receipt-only diagnostics require controlled termination'
  core,adapter,pack,jdk,out=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:6])
  assert not out.exists();out.mkdir();cl=out/'adapter-classes';cl.mkdir()
  src=HERE.parent/'source/org/powernukkitx/terra/crosschunk'
@@ -37,7 +37,7 @@ def main():
    shutil.copytree(source/'fixture-wal',w/'fixture-wal');shutil.copy2(source/'independent-final.tsv',w/'independent-final.tsv')
    if envelope:shutil.copy2(source/'native-envelope-pending.tsv',w/'native-envelope-pending.tsv')
    elif receipt:shutil.copy2(source/'boundary-pending-proof.tsv',w/'boundary-pending-proof.tsv')
- java=out/'java-test';java.write_text('#!/bin/sh\nexec '+str(jdk/'bin/java')+' -Dpnxterra.privategroup.nativeHookTest=true '+('-Dpnxterra.privategroup.boundaryHookTest=true ' if boundary else '')+('-Dpnxterra.privategroup.boundaryMutationTest=true ' if mutation else '')+('-Dpnxterra.privategroup.boundaryReceiptOnlyTest=true ' if receipt else '')+('-Dpnxterra.privategroup.nativeEnvelopeOnlyTest=true ' if envelope else '')+('-Dpnxterra.privategroup.nativeEnvelopeMutationTest=true ' if envelopeMutation else '')+('-Dpnxterra.privategroup.boundaryReceiptMutationTest=true ' if receiptMutation else '')+'-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true "$@"\n');java.chmod(0o700)
+ java=out/'java-test';java.write_text('#!/bin/sh\nexec '+str(jdk/'bin/java')+' -Dpnxterra.privategroup.nativeHookTest=true '+('-Dpnxterra.privategroup.boundaryHookTest=true ' if boundary else '')+('-Dpnxterra.privategroup.boundaryMutationTest=true ' if mutation else '')+('-Dpnxterra.privategroup.boundaryReceiptOnlyTest=true ' if receipt else '')+('-Dpnxterra.privategroup.nativeEnvelopeOnlyTest=true ' if envelope else '')+('-Dpnxterra.privategroup.nativeEnvelopeMutationTest=true ' if envelopeMutation else '')+('-Dpnxterra.privategroup.nativeEnvelopeRunningTest=true ' if envelopeRunning else '')+('-Dpnxterra.privategroup.boundaryReceiptMutationTest=true ' if receiptMutation else '')+'-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true "$@"\n');java.chmod(0o700)
  seed=out/'seed';prepare(seed)
  if mutation:
   run(seed,core,java,'actual-hook','ACTUAL_GROUP_HOOK_BOUNDARY_MUTATION_REFUSED',True);return
@@ -52,6 +52,11 @@ def main():
   original.rename(cold/'worlds/world/db-before-mutation');changed.rename(original)
   assert hashes(seed)==beforeMutation
 
- run(cold,core,java,'actual-hook-cold','ACTUAL_NATIVE_ENVELOPE_FRONTIER_CHANGED_REFUSED' if envelopeMutation else 'ACTUAL_NATIVE_ENVELOPE_PENDING_COLD_PASS' if envelope else 'ACTUAL_V4_BOUNDARY_CHANGED_REFUSED' if receiptMutation else 'ACTUAL_V4_BOUNDARY_PENDING_COLD_PASS' if receipt else 'ACTUAL_GROUP_HOOK_COLD_PASS',True)
+ run(cold,core,java,'actual-hook-cold','ACTUAL_NATIVE_ENVELOPE_FRONTIER_CHANGED_REFUSED' if envelopeMutation else 'ACTUAL_NATIVE_ENVELOPE_RUNNING_DURABLE' if envelopeRunning else 'ACTUAL_NATIVE_ENVELOPE_PENDING_COLD_PASS' if envelope else 'ACTUAL_V4_BOUNDARY_CHANGED_REFUSED' if receiptMutation else 'ACTUAL_V4_BOUNDARY_PENDING_COLD_PASS' if receipt else 'ACTUAL_GROUP_HOOK_COLD_PASS',True)
+ if envelopeRunning:
+  beforeRunning=hashes(cold);reopen=out/'running-reopen';prepare(reopen,cold)
+  (reopen/'.native-envelope-running-reopen').write_text('marked read-only RUNNING refusal\n')
+  run(reopen,core,java,'actual-hook-cold','ACTUAL_NATIVE_ENVELOPE_RUNNING_REOPEN_REFUSED',True)
+  assert hashes(cold)==beforeRunning;print('ACTUAL_NATIVE_ENVELOPE_RUNNING_SOURCE_UNCHANGED')
  assert hashes(seed)==before;print('ACTUAL_STORAGE_GROUP_HOOK_SOURCE_UNCHANGED')
 if __name__=='__main__':main()

@@ -5,6 +5,7 @@ import org.powernukkitx.entity.Entity;
 import org.powernukkitx.level.format.BiomeState;
 import org.powernukkitx.level.format.Chunk;
 import org.powernukkitx.level.format.GenerationPublicationHold;
+import org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt;
 import org.powernukkitx.level.format.IChunk;
 import org.powernukkitx.level.format.LevelChunkMetaData;
 import org.powernukkitx.level.format.LevelProvider;
@@ -28,6 +29,7 @@ import org.iq80.leveldb.CompressionType;
 import org.iq80.leveldb.DB;
 import org.iq80.leveldb.DBIterator;
 import org.iq80.leveldb.Options;
+import org.iq80.leveldb.ReadOptions;
 import org.iq80.leveldb.WriteBatch;
 import org.iq80.leveldb.WriteOptions;
 
@@ -420,6 +422,11 @@ public final class LevelDBStorage {
         if(envelope==null&&groupHold!=null&&groupHold.isNativeEnvelope())throw new IOException("Native envelope requires dedicated storage checkpoint");
         if(envelope!=null&&!envelope.equals(groupHold))throw new IOException("Native envelope common hold differs");
         verifyEnvelopePins(group,envelope,warmPins);
+        if(envelope!=null){
+            String expected=GenerationEnvelopePhaseReceipt.pending(envelope).encode();
+            for(var c:group)if(!expected.equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY)))
+                throw new IOException("Native envelope warm initial phase not exact PENDING");
+        }
 
         List<GroupSaveState> snapshots = new ArrayList<>(group.size());
         List<Chunk> stagedRelease = new ArrayList<>(group.size());
@@ -482,6 +489,62 @@ public final class LevelDBStorage {
                 || !level.isChunkInUse(Level.chunkHash(chunk.getX(), chunk.getZ()))) {
             throw new IOException("Generation group participant is not an exact retained private COMPLETE chunk");
         }
+    }
+
+    /** Cold V2 pre-effect marker only. Atomic synchronous metadata transaction
+     * on every exact retained member; no activation, no block/entity write, no
+     * hold release, and no effect dispatch capability. On failure RUNNING (if
+     * sync succeeded) remains quarantined, never restored to PENDING. */
+    public synchronized GenerationEnvelopePhaseReceipt markPrivateNativeEnvelopeRunningDurable(
+            Level.ColdNativeEnvelopeReservation reservation)throws IOException{
+        var group=reservation.exactStorageMembers();var hold=reservation.exactStorageHold();
+        var pending=GenerationEnvelopePhaseReceipt.pending(hold);var running=pending.begin();
+        var metadata=new HashMap<Chunk,CompoundTag>();
+        try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            for(var c:group){
+                if(!(c.getProvider() instanceof LevelDBProvider provider)||provider.getStorage()!=this
+                        ||!c.requireGenerationPublicationHold().equals(hold)||!c.isColdHeldRuntimeContentFrozen())
+                    throw new IOException("Foreign cold envelope member during phase transition");
+                byte[] key=LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData());
+                byte[] raw=db.get(key,opt);
+                if(raw==null||raw.length==0||raw.length>1024*1024)throw new IOException("Missing or oversized native phase metadata");
+                try(var input=new ByteArrayInputStream(raw);var reader=NbtUtils.createReader(input)){
+                    Object value=reader.readTag();
+                    if(!(value instanceof NbtMap map)||input.available()!=0||!map.equals(c.getExtraData().toNetwork())
+                            ||!pending.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY)))
+                        throw new IOException("Cold raw/live phase metadata not exact PENDING");
+                    metadata.put(c,c.getExtraData().copy().putString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY,running.encode()));
+                }
+            }
+        }
+        try(var batch=createBatch()){
+            for(var c:group){
+                if(!pending.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY)))
+                    throw new IOException("Native envelope phase changed before sync");
+                batch.put(LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData()),LevelDBChunkSerializer.INSTANCE.writeBigEndian(metadata.get(c)));
+            }
+            reservation.requireExact();writeBatch(batch,true);
+        }
+        // Never set PENDING after a potentially committed RUNNING marker.
+        // On any later readback failure the hold remains quarantined.
+        for(var c:group)c.getExtraData().putString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY,running.encode());
+        reservation.requireExact();
+        try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            for(var c:group){
+                byte[] key=LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData());
+                byte[] raw=db.get(key,opt);
+                if(raw==null||raw.length==0||raw.length>1024*1024)throw new IOException("Missing native RUNNING metadata");
+                try(var input=new ByteArrayInputStream(raw);var reader=NbtUtils.createReader(input)){
+                    Object value=reader.readTag();
+                    if(!(value instanceof NbtMap map)||input.available()!=0||!map.equals(metadata.get(c).toNetwork())
+                            ||!map.equals(c.getExtraData().toNetwork()))throw new IOException("Native RUNNING phase readback differs");
+                }
+            }
+        }
+        reservation.requireExact();
+        return running;
     }
 
     private record GroupSaveState(IChunk chunk, long biomeVersion, long scheduledVersion,

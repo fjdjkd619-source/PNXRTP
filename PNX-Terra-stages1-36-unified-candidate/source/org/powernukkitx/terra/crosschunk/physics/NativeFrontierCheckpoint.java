@@ -26,7 +26,7 @@ public final class NativeFrontierCheckpoint {
         public Member{if(terrain==null||!terrain.matches("[0-9a-f]{64}"))throw new IllegalArgumentException("native terrain SHA");Objects.requireNonNull(ticks);}
         InitialPhysicsNativeFrontierReceipt.NativeIdentity identity(){return new InitialPhysicsNativeFrontierReceipt.NativeIdentity(terrain,NativeFrozenTickCheckpoint.memberIdentity(ticks));}
     }
-    public record Observation(InitialPhysicsNativeFrontierReceipt receipt,GenerationPublicationHold hold,Map<ChunkPos,Member> members,long cells){
+    public record Observation(InitialPhysicsNativeFrontierReceipt receipt,GenerationPublicationHold hold,GenerationEnvelopePhaseReceipt phase,Map<ChunkPos,Member> members,long cells){
         public Observation{members=Map.copyOf(members);}
     }
     @FunctionalInterface public interface Recorder{void record(InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Member> members)throws IOException;}
@@ -100,7 +100,8 @@ public final class NativeFrontierCheckpoint {
             claim.beginNativeBoundaryCheckpoint(unbound,v4);
             for(var c:physical.values()){
                 must(c.matchesWarmGenerationCheckpoint(pins.get(c),null),"pin lost before envelope hold");
-                c.armGenerationPublicationHold(hold);c.getExtraData().putString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY,receipt.encode());c.setChanged();
+                c.armGenerationPublicationHold(hold);c.getExtraData().putString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY,receipt.encode());
+                c.getExtraData().putString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY,GenerationEnvelopePhaseReceipt.pending(hold).encode());c.setChanged();
             }
             // Distinct storage method refuses legacy group semantics and requires every exact warm token.
             var storage=((LevelDBProvider)level.getProvider()).getStorage();
@@ -129,15 +130,28 @@ public final class NativeFrontierCheckpoint {
         private final Map<ChunkPos,Member> members;
         private final Level.ColdNativeEnvelopeReservation nativeScope;
         private final Observation proof;
+        private boolean runningAttempted;
         private ColdLease(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Level.ColdNativeEnvelopeReservation nativeScope,Observation proof){
             this.level=level;this.journal=journal;this.world=world;this.requested=List.copyOf(requested);this.physical=Map.copyOf(physical);this.members=Map.copyOf(members);
             this.nativeScope=nativeScope;this.proof=proof;
         }
-        public Observation proof(){nativeScope.requireExact();return proof;}
+        public Observation proof(){nativeScope.requireExact();if(runningAttempted)throw new IllegalStateException("PENDING observation expired");return proof;}
         public void verifyAgain()throws IOException{
-            nativeScope.requireExact();
+            nativeScope.requireExact();must(!runningAttempted,"PENDING observation expired");
             must(proof.equals(observe(level,journal,world,requested,proof.receipt(),physical,members,Map.of())),"cold envelope proof changed within exact lease");
             nativeScope.requireExact();
+        }
+        /** Marked pre-effect RUNNING checkpoint only. No effect permit or
+         * activation is returned; after any attempt the PENDING proof expires. */
+        public Observation markRunningForFixture()throws IOException{
+            must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeRunningTest"),"marked RUNNING fixture required");
+            verifyAgain();runningAttempted=true;
+            var phase=((LevelDBProvider)level.getProvider()).getStorage().markPrivateNativeEnvelopeRunningDurable(nativeScope);
+            must(phase.equals(proof.phase().begin()),"unexpected native RUNNING receipt");
+            nativeScope.requireExact();
+            var observed=observePhase(level,journal,world,requested,proof.receipt(),physical,members,Map.of(),phase);
+            nativeScope.requireExact();
+            return observed;
         }
         @Override public void close(){nativeScope.close();}
     }
@@ -160,8 +174,14 @@ public final class NativeFrontierCheckpoint {
     /** Independent exact full raw/live readback of held envelope, not a lease. */
     public static Observation observe(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
             InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<Chunk,Object> warmPins)throws IOException{
+        return observePhase(level,journal,world,requested,receipt,physical,members,warmPins,GenerationEnvelopePhaseReceipt.pending(hold(receipt)));
+    }
+    private static Observation observePhase(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+            InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<Chunk,Object> warmPins,
+            GenerationEnvelopePhaseReceipt phase)throws IOException{
         marked(level);physical=Map.copyOf(physical);members=Map.copyOf(members);warmPins=Map.copyOf(warmPins);
         var hold=hold(receipt);boolean warm=!warmPins.isEmpty();
+        must(phase.matches(hold)&&phase.phase()!=GenerationEnvelopePhaseReceipt.Phase.SETTLED&&(!warm||phase.phase()==GenerationEnvelopePhaseReceipt.Phase.PENDING),"invalid envelope observation phase");
         must(envelope(hold).equals(physical.keySet())&&physical.keySet().equals(members.keySet())&&(!warm||warmPins.keySet().equals(Set.copyOf(physical.values()))),"missing/extra physical envelope");
         var source=ColdBoundaryWalEvidence.readPending(journal,receipt.owners(),world,requested,receipt.reach());
         var policy=fixturePolicy(level,world);
@@ -184,6 +204,8 @@ public final class NativeFrontierCheckpoint {
                 must(LevelDBMigrationVersionStore.isRuntimeCurrent(extra)&&!extra.contains("pendingNormalTickBlocks")&&!c.getExtraData().contains("pendingNormalTickBlocks")
                     &&extra.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode())&&extra.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())
                     &&c.getExtraData().getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode()),"raw/live envelope receipt/hold mismatch "+p);
+                must(extra.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(phase.encode())
+                    &&c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(phase.encode()),"raw/live envelope phase mismatch "+p);
                 byte[] ver=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.VERSION.getKey(p.x(),p.z()),1,"chunk version");
                 byte[] fin=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.CHUNK_FINALIZED_STATE.getKey(p.x(),p.z()),4,"finalization");
                 byte[] av=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.ACTOR_DIGEST_VERSION.getKey(p.x(),p.z()),1,"actor version");
@@ -198,6 +220,6 @@ public final class NativeFrontierCheckpoint {
         ColdBoundaryWalEvidence.verifyAgain(journal,source);
         must(!level.hasQueuedNormalUpdatesForNativeEnvelope(hold,physical.values()),"normal queue changed during envelope proof");
         for(var e:physical.entrySet())must(level.getPhysicalChunkIfLoaded(e.getKey().x(),e.getKey().z())==e.getValue()&&e.getValue().requireGenerationPublicationHold().equals(hold),"physical envelope changed after snapshot");
-        return new Observation(receipt,hold,members,members.size()*24L*4096*2);
+        return new Observation(receipt,hold,phase,members,members.size()*24L*4096*2);
     }
 }
