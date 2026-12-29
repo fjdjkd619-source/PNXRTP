@@ -9,8 +9,8 @@ from preview import route_audit,render
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'zephyrglass_sky_cloister':('zephyrglass_cloister',[82,59,36],28622,24377,13,0,'f5d6a5fc777fb69f7828d992a615fb459edfc322','f7a6d805650d38b7d6109d62f62f5161d6917b90ab5312d1c2fd7427fbf2a23f'),
-    'runebound_liftworks':('runebound_liftworks',[52,58,44],43483,33065,11,0,'5bd798636eeab93ae4ba562f883bb2fb704eac09','9efcca93967071894a7813d1f45c25cebb49f41f9a89b762224d1a145f54d240'),
+    'zephyrglass_sky_cloister':('zephyrglass_cloister',[82,69,37],32898,28361,16,0,'3868d9e13cffb0b41e9e8d311bf4d7f55dc50b44','a0cf439e8125ee6e7d3a62d8cb57ccbee019439811d93a04dfd7d5628714c501'),
+    'runebound_liftworks':('runebound_liftworks',[67,58,58],49586,39270,12,0,'775684367725f2052c3399443714fe6ce622060a','9c1aa7cb36883106935c985c8951ed8145cac49dd0843601c1a5987ad4b2541e'),
 }
 
 def generate(key,module):
