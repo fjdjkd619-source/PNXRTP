@@ -12,7 +12,7 @@ from validate_source_profiles import git_blob_sha1
 CASES={
     'jadefall_ruins':('jadefall_ruins',[102,45,97],69863,64104,18,162,'ac1572d73ddedd3700952db1602c44ab0c10de95','04240e146aeb08806e29f91288cc032c8dafa1dd011d744f85beecd90f50deb6'),
     'tidebreak_harbour':('tidebreak_harbour',[98,56,73],53673,46911,22,2256,'47ebd7962c58700b65f360a7758b353a3a5af19d','96ca1190fcde281fa882fc75a7efde3763740f70f2fd7e99c8fd715fd949b976'),
-    'thornsorrow_gaol':('thornsorrow_gaol',[66,30,59],40897,29883,13,0,'b2cb2583ee5b1b44a14bfcb0a6a33aacefc82bd4','1c9a889f69a1559b1194423e5fd728935e4ec26befd898d11a743f40b272ed3e'),
+    'thornsorrow_gaol':('thornsorrow_gaol',[70,30,61],44285,32149,14,0,'470c8646a8a7f03297bc293a73168304d3b0223a','27eedb4090955c87827be8d1127f974bca534f7be00f1c67ee83e93525386077'),
 }
 
 def generate(key,module):
