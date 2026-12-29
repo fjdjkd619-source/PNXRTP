@@ -165,7 +165,9 @@ public final class RegisteredBorealPierSearch {
     public static void main(String[] args)throws Exception{
         boolean dragon=args.length>=5&&Set.of("--dragon","--dragon-exact").contains(args[4]);
         boolean dragonExact=dragon&&!args[4].equals("--dragon");
-        boolean engineered=dragon||args.length>=5&&args[4].equals("--deluxe-northern-engineered");
+        boolean hourglass=args.length>=5&&Set.of("--hourglass-exact","--hourglass-prairie").contains(args[4]);
+        boolean prairie=hourglass&&args[4].equals("--hourglass-prairie");
+        boolean engineered=dragon||hourglass||args.length>=5&&args[4].equals("--deluxe-northern-engineered");
         boolean northern=engineered||args.length>=5&&args[4].equals("--deluxe-northern");
         must(northern,"private deluxe northern pier diagnostic only");
         if(args.length!=5&&args.length!=9)throw new IllegalArgumentException("Boreal proof, pier proof, new TSV, sites-per-seed (1..48), --deluxe-northern [seed x z quarter]");
@@ -176,10 +178,10 @@ public final class RegisteredBorealPierSearch {
         Rotation rotation=switch(quarter){case 0->Rotation.NONE;case 1->Rotation.CCW_90;case 2->Rotation.CW_180;case 3->Rotation.CW_90;default->throw new AssertionError();};
         Bounds3i.QuarterTurn turn=Bounds3i.QuarterTurn.values()[quarter];
         Path proof=Path.of(args[0]),guardProof=Path.of(args[1]),out=Path.of(args[2]);
-        String rootId=dragon?"fantasy_dragon_roost":ROOT;
-        String featureId=dragon?"FANTASY_DRAGON_ROOSTS":northern?"FANTASY_BOREAL_CROWN_STEPPE":FEATURE;
-        int width=dragon?2048:northern?2176:WIDTH,padding=dragon?160:northern?256:PADDING,salt=dragon?51041:northern?56891:SALT;
-        int entry=dragon?78:69;
+        String rootId=hourglass?"fantasy_glasshouse":dragon?"fantasy_dragon_roost":ROOT;
+        String featureId=prairie?"FANTASY_CHRONOVAULT_PRAIRIE":hourglass?"FANTASY_GLASSHOUSES":dragon?"FANTASY_DRAGON_ROOSTS":northern?"FANTASY_BOREAL_CROWN_STEPPE":FEATURE;
+        int width=prairie?2176:hourglass?1408:dragon?2048:northern?2176:WIDTH,padding=prairie?256:hourglass?128:dragon?160:northern?256:PADDING,salt=prairie?59217:hourglass?48303:dragon?51041:northern?56891:SALT;
+        int entry=hourglass?75:dragon?78:69;
         int cap=Integer.parseInt(args[3]);must(cap>=1&&cap<=48,"bounded search");
         Registries.BLOCK.init();Registries.BIOME.init();
         var platform=PNXPlatform.getInstance();var loaded=platform.getConfigRegistry().entries();must(loaded.size()==1,"pack count");
@@ -202,12 +204,12 @@ public final class RegisteredBorealPierSearch {
             var t=l.split("\t");must(t[0].equals(rootId),"wrong goal root");
             goals.add(new Goal(t[1],new Pos(Integer.parseInt(t[2]),Integer.parseInt(t[3]),Integer.parseInt(t[4]))));
         }
-        Shape original=shape(proof,rootId,0,platform,goals);Shape shape=quarter==0?original:shape(proof,rootId,quarter,platform,goals);must(shape.cells().size()==(dragon?404276:northern?296000:241722)&&goals.size()==(dragon?22:northern?26:21),"exact authored geometry");
+        Shape original=shape(proof,rootId,0,platform,goals);Shape shape=quarter==0?original:shape(proof,rootId,quarter,platform,goals);must(shape.cells().size()==(hourglass?364527:dragon?404276:northern?296000:241722)&&goals.size()==(hourglass?26:dragon?22:northern?26:21),"exact authored geometry");
         Map<Point,Integer> bottoms=new TreeMap<>(Comparator.comparingInt(Point::x).thenComparingInt(Point::z));
         for(String l:Files.readAllLines(guardProof.resolve("bottoms.tsv"))){var t=l.split("\t");must(bottoms.put(new Point(Integer.parseInt(t[0]),Integer.parseInt(t[2])),Integer.parseInt(t[1]))==null,"duplicate footprint");}
-        must(bottoms.size()==(dragon?10622:11423),"exact footprint");
-        var pads=dragon?pads(guardProof,bottoms,original,10622,786,true):pads(guardProof,bottoms,original);
-        var profile=dragonExact?OrigenBoundsCatalog.requireProfile(rootId):dragon?new ScriptBoundsProfile("overworld",rootId,
+        must(bottoms.size()==(hourglass?16245:dragon?10622:11423),"exact footprint");
+        var pads=hourglass?pads(guardProof,bottoms,original,16245,316,true):dragon?pads(guardProof,bottoms,original,10622,786,true):pads(guardProof,bottoms,original);
+        var profile=hourglass?OrigenBoundsCatalog.requireProfile(rootId):dragonExact?OrigenBoundsCatalog.requireProfile(rootId):dragon?new ScriptBoundsProfile("overworld",rootId,
                 new Bounds3i(original.minX(),original.minY()-12,original.minZ(),original.maxX(),original.maxY(),entry+11),
                 new Bounds3i(original.minX(),original.minY()-13,original.minZ(),original.maxX(),original.maxY(),entry+12),
                 421983,930030,0,List.of(rootId),"finite dragon guard witness only; not production catalog"):
@@ -218,7 +220,8 @@ public final class RegisteredBorealPierSearch {
 
         if(dragonExact)must(OrigenBoundsCatalog.PACK_SOURCE.equals("archive-sha256:711c25fe355880dfbda347c285dc0751b8a0ae5f6078c55c99b9a8b4008cafa9")&&profile.maxBlockWrites()==504595&&profile.maxBlockReads()==1114153,
                 "exact generated Dragon Oath profile required");
-        if(engineered&&!dragon)must(OrigenBoundsCatalog.PACK_SOURCE.equals("archive-sha256:1002554018ac8af0df48d8f58eeb7304a068cef5afb020a32f12e7321e41ba42")&&profile.maxBlockWrites()==375199&&profile.maxBlockReads()==832481,"exact generated engineered profile required");
+        if(hourglass)must(OrigenBoundsCatalog.PACK_SOURCE.equals(prairie?"archive-sha256:c7a60eeef0039d956a95abafd00749b1a0162769d129d82dce4276e27c240291":"archive-sha256:7c9a1f7fdff7cd8bec789cc3b540343b3dde996fbd71b51d7f3089096d01c5b9")&&profile.maxBlockWrites()==463838&&profile.maxBlockReads()==1031547,"exact Chronovault generated profile");
+        if(engineered&&!dragon&&!hourglass)must(OrigenBoundsCatalog.PACK_SOURCE.equals("archive-sha256:1002554018ac8af0df48d8f58eeb7304a068cef5afb020a32f12e7321e41ba42")&&profile.maxBlockWrites()==375199&&profile.maxBlockReads()==832481,"exact generated engineered profile required");
         try(var writer=Files.newBufferedWriter(out,StandardOpenOption.CREATE_NEW)){
             writer.write("seed\tx\ty\tz\tbiome\tverdict\tunstable_or_unsupported_below_final_foot\tgoals\treads\twrites\tsupport\tbase_chunks\tlast_guard_read\touter_approach_lanes\tengineered_end\tengineered_architecture_cells\n");
             for(long seed:new long[]{20261227,20261228}){
@@ -295,7 +298,7 @@ public final class RegisteredBorealPierSearch {
                                     var want=expected.get(e.getKey());must(want!=null&&NativeTidalTerrain.id(want).equals(NativeTidalTerrain.id(e.getValue())),"actual guarded cell mismatch "+e.getKey());
                                     if(e.getValue() instanceof PNXBlockEntityState)actors++;
                                 }
-                                must(actors==(dragon?11:9),"native actor count");
+                                must(actors==(dragon||hourglass?11:9),"native actor count");
                                 int minX=shape.minX(),maxX=shape.maxX(),minZ=shape.minZ(),maxZ=shape.maxZ();
                                 if(engineered){for(Pos p:writes.keySet()){minX=Math.min(minX,p.x());maxX=Math.max(maxX,p.x());minZ=Math.min(minZ,p.z());maxZ=Math.max(maxZ,p.z());}}
                                 var placed=new Shape(writes,shape.goals(),minX,maxX,shape.minY()-12,shape.maxY(),minZ,maxZ);
@@ -309,7 +312,7 @@ public final class RegisteredBorealPierSearch {
                                     for(int fy=engineered?-9:-3;fy<=(engineered?10:5);fy++)if(approachVisited.contains(rotated(new Pos(lane,fy,engineered?entry+12:72),quarter)))accessible=true;
                                     if(accessible)approach++;
                                 }
-                                System.out.printf("%s_OUTER_APPROACH seed=%d x=%d z=%d q=%d lanes=%d/3%n",dragon?"DRAGON":"BOREAL",seed,x,z,quarter,approach);
+                                System.out.printf("%s_OUTER_APPROACH seed=%d x=%d z=%d q=%d lanes=%d/3%n",hourglass?"CHRONOVAULT":dragon?"DRAGON":"BOREAL",seed,x,z,quarter,approach);
 
                             }
                             String verdict=!ok?"REFUSED":unsupported==0&&reachable==goals.size()&&approach==3?"GUARD_AND_ROUTE_PASS":unsupported==0&&reachable==goals.size()?"INTERNAL_ROUTE_PASS_OUTER_OPEN":"GUARD_PASS_BEARING_OR_ROUTE_OPEN";
@@ -319,7 +322,7 @@ public final class RegisteredBorealPierSearch {
                         }
                     }
                 }
-                System.out.printf("REGISTERED_%s_SEARCH seed=%d grid=%d exactLocatorSites=%d accepted=%d%n",dragon?"DRAGON":"BOREAL",seed,grid,sites,accepted);
+                System.out.printf("REGISTERED_%s_SEARCH seed=%d grid=%d exactLocatorSites=%d accepted=%d%n",hourglass?"CHRONOVAULT":dragon?"DRAGON":"BOREAL",seed,grid,sites,accepted);
             }
         }
     }

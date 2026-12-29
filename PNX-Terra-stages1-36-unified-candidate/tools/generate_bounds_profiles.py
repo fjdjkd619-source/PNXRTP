@@ -1174,9 +1174,15 @@ def main():
                         from r16_art_literal_profile import profile as art_literal
                         from r16_boreal_pier_profile import profile as boreal_pier
                         from r16_dragon_pier_profile import profile as dragon_pier
+                        from r16_hourglass_pier_profile import profile as hourglass_pier
+                        from r16_guarded_flagship_profile import profile as guarded_flagship
                         data = script_files[sid.casefold()].read_bytes()
                         text = data.decode("utf-8")
-                        p = dragon_pier(data, sid, sys.modules[__name__])
+                        p = guarded_flagship(data, sid, sys.modules[__name__])
+                        if p is None:
+                            p = hourglass_pier(data, sid, sys.modules[__name__])
+                        if p is None:
+                            p = dragon_pier(data, sid, sys.modules[__name__])
                         if p is None:
                             p = boreal_pier(data, sid, sys.modules[__name__])
                         if p is None:

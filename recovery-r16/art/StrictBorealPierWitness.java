@@ -19,25 +19,27 @@ public final class StrictBorealPierWitness {
     public static void main(String[] args)throws Exception{
         boolean dragon=args.length==3&&Set.of("--dragon","--dragon-exact").contains(args[2]);
         boolean dragonExact=dragon&&args[2].equals("--dragon-exact");
-        require(dragon||args.length==3&&args[2].equals("--deluxe")||args.length==4&&args[2].equals("--deluxe")&&(args[3].equals("--approach")||args[3].equals("--engineered")),"authored proof, guard proof");
-        int authored=dragon?404276:296000;boolean engineered=dragon||args.length==4&&args[3].equals("--engineered");boolean approach=dragon||args.length==4;int entry=dragon?78:69;
+        boolean hourglass=args.length==3&&args[2].equals("--hourglass-exact");
+        require(hourglass||dragon||args.length==3&&args[2].equals("--deluxe")||args.length==4&&args[2].equals("--deluxe")&&(args[3].equals("--approach")||args[3].equals("--engineered")),"authored proof, guard proof");
+        int authored=hourglass?364527:dragon?404276:296000;boolean engineered=hourglass||dragon||args.length==4&&args[3].equals("--engineered");boolean approach=hourglass||dragon||args.length==4;int entry=hourglass?75:dragon?78:69;
         Path proof=Path.of(args[0]),guardProof=Path.of(args[1]);
         Registries.BLOCK.init();Registries.BIOME.init();var platform=PNXPlatform.getInstance();var loaded=platform.getConfigRegistry().entries();require(loaded.size()==1,"one pack");
         var pack=loaded.iterator().next();var generator=pack.getGeneratorProvider().newInstance(pack);var provider=pack.getBiomeProvider();var handle=platform.getWorldHandle();
         var air=handle.air();var stone=handle.createBlockState("minecraft:stone");var water=handle.createBlockState("minecraft:water");var snow=handle.createBlockState("minecraft:snow_block");var powder=handle.createBlockState("minecraft:powder_snow");var gravel=handle.createBlockState("minecraft:gravel");var sculk=handle.createBlockState("minecraft:sculk");
-        String root=dragon?"fantasy_dragon_roost":"fantasy_snow_labyrinth";var script=pack.getRegistry(Structure.class).getByID(root).orElseThrow();
+        String root=hourglass?"fantasy_glasshouse":dragon?"fantasy_dragon_roost":"fantasy_snow_labyrinth";var script=pack.getRegistry(Structure.class).getByID(root).orElseThrow();
         var shape=NaturalArchitectureRouteWitness.shape(proof,root,0,platform,List.of());require(shape.cells().size()==authored,"authored size");
         Map<NaturalArchitectureRouteWitness.Point,Integer> bottoms=new HashMap<>();
         for(String l:Files.readAllLines(guardProof.resolve("bottoms.tsv"))){var t=l.split("\t");bottoms.put(new NaturalArchitectureRouteWitness.Point(Integer.parseInt(t[0]),Integer.parseInt(t[2])),Integer.parseInt(t[1]));}
-        require(bottoms.size()==(dragon?10622:11423),"foundation size");
-        var pads=dragon?RegisteredBorealPierSearch.pads(guardProof,bottoms,shape,10622,786,true):RegisteredBorealPierSearch.pads(guardProof,bottoms,shape);
+        require(bottoms.size()==(hourglass?16245:dragon?10622:11423),"foundation size");
+        var pads=hourglass?RegisteredBorealPierSearch.pads(guardProof,bottoms,shape,16245,316,true):dragon?RegisteredBorealPierSearch.pads(guardProof,bottoms,shape,10622,786,true):RegisteredBorealPierSearch.pads(guardProof,bottoms,shape);
         var slope=shape.cells().keySet().stream().filter(p->p.y()>=5).sorted(Comparator.comparingInt(NaturalArchitectureRouteWitness.Pos::x).thenComparingInt(NaturalArchitectureRouteWitness.Pos::z).thenComparingInt(NaturalArchitectureRouteWitness.Pos::y)).findFirst().orElseThrow();
         var writeBounds=new Bounds3i(shape.minX(),shape.minY()-12,shape.minZ(),shape.maxX(),shape.maxY(),engineered?entry+11:shape.maxZ());
         var readBounds=new Bounds3i(shape.minX(),shape.minY()-13,shape.minZ(),shape.maxX(),shape.maxY(),engineered?entry+12:shape.maxZ()+(approach?3:0));
-        var profile=dragonExact?OrigenBoundsCatalog.requireProfile(root):dragon?new ScriptBoundsProfile("overworld",root,writeBounds,readBounds,421983,930030,0,List.of(root),"separate reviewed dragon guard proof"):engineered?OrigenBoundsCatalog.requireProfile(root):new ScriptBoundsProfile("overworld",root,writeBounds,readBounds,authored+11423*12+(engineered?1000:0),1000000,0,List.of(root),"separate reviewed dry-guard proof");
+        var profile=hourglass?OrigenBoundsCatalog.requireProfile(root):dragonExact?OrigenBoundsCatalog.requireProfile(root):dragon?new ScriptBoundsProfile("overworld",root,writeBounds,readBounds,421983,930030,0,List.of(root),"separate reviewed dragon guard proof"):engineered?OrigenBoundsCatalog.requireProfile(root):new ScriptBoundsProfile("overworld",root,writeBounds,readBounds,authored+11423*12+(engineered?1000:0),1000000,0,List.of(root),"separate reviewed dry-guard proof");
         if(dragonExact)require(OrigenBoundsCatalog.PACK_SOURCE.equals("archive-sha256:711c25fe355880dfbda347c285dc0751b8a0ae5f6078c55c99b9a8b4008cafa9")&&profile.maxBlockWrites()==504595&&profile.maxBlockReads()==1114153,
                 "exact generated Dragon Oath operation ceiling");
-        if(engineered&&!dragon)require(OrigenBoundsCatalog.PACK_SOURCE.equals("archive-sha256:1002554018ac8af0df48d8f58eeb7304a068cef5afb020a32f12e7321e41ba42")&&profile.maxBlockWrites()==375199&&profile.maxBlockReads()==832481,"exact generated engineered profile");
+        if(hourglass)require(OrigenBoundsCatalog.PACK_SOURCE.equals("archive-sha256:7c9a1f7fdff7cd8bec789cc3b540343b3dde996fbd71b51d7f3089096d01c5b9")&&profile.maxBlockWrites()==463838&&profile.maxBlockReads()==1031547,"exact generated Chronovault operation ceiling");
+        if(engineered&&!dragon&&!hourglass)require(OrigenBoundsCatalog.PACK_SOURCE.equals("archive-sha256:1002554018ac8af0df48d8f58eeb7304a068cef5afb020a32f12e7321e41ba42")&&profile.maxBlockWrites()==375199&&profile.maxBlockReads()==832481,"exact generated engineered profile");
         for(var site:List.of(new Site("flat",20261227,0,96,0),new Site("dry-gap",20261228,0,96,0),new Site("snow-flat",20261227,0,96,0),new Site("powder",20261227,0,96,0),new Site("wet",20261227,0,96,0),new Site("void",20261227,0,96,0),new Site("slope",20261227,0,96,0),new Site("isolated-foot",20261227,0,96,0),new Site("loose-gravel",20261227,0,96,0),new Site("protected-sculk",20261227,0,96,0),new Site("outer-drop",20261227,0,96,0),new Site("outer-rise",20261227,0,96,0),new Site("outer-fall",20261227,0,96,0))){
             if(site.mode.equals("outer-drop")&&!approach||Set.of("outer-rise","outer-fall").contains(site.mode)&&!engineered)continue;
             Map<NaturalArchitectureRouteWitness.Point,NativeTidalTerrain.Capture> cache=new HashMap<>();
@@ -63,7 +65,7 @@ public final class StrictBorealPierWitness {
             boolean ok=script.generate(Vector3Int.of(site.x,site.y,site.z),world,new Random(site.seed),Rotation.NONE);
             if(!Set.of("flat","dry-gap","snow-flat","loose-gravel","outer-rise","outer-fall").contains(site.mode)){
                 guard.abort();require(!ok&&attempts[0]==0&&writes.isEmpty(),"unsuitable site wrote blocks "+site.mode);
-                System.out.printf("STRICT_%s_BEARING_REFUSAL mode=%s reads=%d writes=0 baseChunks=%d%n",dragon?"DRAGON":"BOREAL",site.mode,reads[0],cache.size());continue;
+                System.out.printf("STRICT_%s_BEARING_REFUSAL mode=%s reads=%d writes=0 baseChunks=%d%n",hourglass?"CHRONOVAULT":dragon?"DRAGON":"BOREAL",site.mode,reads[0],cache.size());continue;
             }
             require(ok,"positive guard did not succeed "+site.mode);var snap=guard.complete();
             Map<NaturalArchitectureRouteWitness.Pos,BlockState> expected=new HashMap<>(shape.cells());int support=0;
@@ -72,7 +74,7 @@ public final class StrictBorealPierWitness {
             if(engineered){var path=RegisteredBorealPierSearch.expectedApproach(base,expected,platform,entry);require(path!=null,"independent engineered path");if(site.mode.equals("outer-rise"))require(path.end()>0,"uphill slope not selected");if(site.mode.equals("outer-fall"))require(path.end()<0,"downhill slope not selected");support+=path.footing();System.out.printf("ENGINEERED_APPROACH mode=%s end=%d foundation=%d newArchitecture=%d%n",site.mode,path.end(),path.footing(),path.added());}
             require(writes.size()==expected.size()&&snap.writes()==expected.size(),"wrong positive geometry "+writes.size()+" vs "+expected.size());int actorCount=0;
             for(var e:writes.entrySet()){require(expected.containsKey(e.getKey())&&NativeTidalTerrain.id(e.getValue()).equals(NativeTidalTerrain.id(expected.get(e.getKey()))),"changed original or added bad support "+e.getKey());if(e.getValue() instanceof PNXBlockEntityState)actorCount++;}
-            require(actorCount==(dragon?11:9),"actor count");System.out.printf("STRICT_%s_BEARING_PASS mode=%s original=%d support=%d reads=%d total=%d actors=%d%n",dragon?"DRAGON":"BOREAL",site.mode,authored,support,reads[0],writes.size(),actorCount);
+            require(actorCount==(dragon||hourglass?11:9),"actor count");System.out.printf("STRICT_%s_BEARING_PASS mode=%s original=%d support=%d reads=%d total=%d actors=%d%n",hourglass?"CHRONOVAULT":dragon?"DRAGON":"BOREAL",site.mode,authored,support,reads[0],writes.size(),actorCount);
         }
     }
 }

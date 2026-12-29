@@ -42,8 +42,9 @@ public final class VerifyFlagshipLootStorage {
         for(var i:record.blockEntities())must(expected.put(new Cell(i.x(),i.y(),i.z()),i)==null,"duplicate source");
         boolean boreal=expectedSpawners==1&&record.key().structureId().equals("fantasy_snow_labyrinth");
         boolean dragon=expectedSpawners==2&&record.key().structureId().equals("fantasy_dragon_roost");
-        boolean typedTrial=boreal||dragon;
-        must((expectedSpawners!=1||boreal)&&(!mutateTrial||typedTrial)&&expected.size()==(boreal?9:dragon?11:6+expectedSpawners),"expected actor count");Registries.BLOCK.init();
+        boolean hourglass=expectedSpawners==2&&record.key().structureId().equals("fantasy_glasshouse");
+        boolean typedTrial=boreal||dragon||hourglass;
+        must((expectedSpawners!=1||boreal)&&(!mutateTrial||typedTrial)&&expected.size()==(boreal?9:dragon||hourglass?11:6+expectedSpawners),"expected actor count");Registries.BLOCK.init();
         int cells=0,chests=0,stacks=0,spawners=0,named=0,enchanted=0,trials=0,vaults=0;boolean changed=false;
         try(DB db=new Iq80DBFactory().open(out.toFile(),new Options().createIfMissing(false).paranoidChecks(true).compressionType(CompressionType.ZLIB_RAW))){
             var read=new ReadOptions().verifyChecksums(true);
@@ -131,7 +132,7 @@ public final class VerifyFlagshipLootStorage {
                 }
             }
         }
-        must(cells==(boreal?9:dragon?11:6+expectedSpawners)&&chests==(dragon?7:6)&&stacks==(dragon?21:18)&&spawners==expectedSpawners&&trials==(typedTrial?1:0)&&vaults==(typedTrial?1:0)&&expected.isEmpty()&&(!mutate||changed),"incomplete raw cells / actors");
+        must(cells==(boreal?9:dragon||hourglass?11:6+expectedSpawners)&&chests==((dragon||hourglass)?7:6)&&stacks==((dragon||hourglass)?21:18)&&spawners==expectedSpawners&&trials==(typedTrial?1:0)&&vaults==(typedTrial?1:0)&&expected.isEmpty()&&(!mutate||changed),"incomplete raw cells / actors");
         System.out.printf("%s nativeBlocks=%d chests=%d lootStacks=%d spawners=%d namedRelics=%d enchantedRelics=%d trials=%d vaults=%d unchanged WAL%n",mutate?"FLAGSHIP_LOOT_MUTATED_COPY":"FLAGSHIP_LOOT_RAW_STORAGE_PASS",cells,chests,stacks,spawners,named,enchanted,trials,vaults);
     }
 }

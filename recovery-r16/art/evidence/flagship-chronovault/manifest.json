@@ -1,0 +1,729 @@
+{
+  "scope": "separate Chronovault hourglass and four gardens, seven relics and native trial/vault; no final artistic acceptance",
+  "base_tree_sha256": "74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8",
+  "candidate_tree_sha256": "2c27d28cf36aeb6095e98be0e2058588154b1f3bac04d5624fc39e3d1443ce8e",
+  "candidate_files": 1591,
+  "delta": [
+    "features/fantasy/glasshouses.yml",
+    "structures/fantasy/fantasy_glasshouse.tesf"
+  ],
+  "structures": {
+    "fantasy_glasshouse": {
+      "bounds_nonair": [
+        -73,
+        -16,
+        -67,
+        73,
+        118,
+        75
+      ],
+      "dimensions": [
+        147,
+        135,
+        143
+      ],
+      "explicit_cells": 364527,
+      "occupied_nonair": 180492,
+      "air_clearance": 184035,
+      "distinct_materials": 25,
+      "counts": {
+        "air": 184035,
+        "amethyst_block": 949,
+        "azalea_leaves": 864,
+        "chest": 7,
+        "cut_copper": 16288,
+        "deepslate_tiles": 20060,
+        "flowering_azalea_leaves": 288,
+        "gold_block": 1514,
+        "grass_block": 400,
+        "light_blue_stained_glass": 19491,
+        "lime_stained_glass": 5991,
+        "magenta_stained_glass": 7693,
+        "mob_spawner": 2,
+        "moss_block": 400,
+        "orange_stained_glass": 5760,
+        "oxidized_cut_copper": 5092,
+        "podzol": 373,
+        "polished_deepslate": 11806,
+        "quartz_bricks": 46067,
+        "quartz_pillar": 6450,
+        "sea_lantern": 723,
+        "smooth_quartz": 29835,
+        "snow_block": 373,
+        "stripped_dark_oak_log": 64,
+        "trial_spawner": 1,
+        "vault": 1
+      },
+      "voxel_sha256": "0f7f487b6ec90eb6f4c2677c0acd18c3fb22223cc2073b162cb5a8b6c211ef48",
+      "goals": [
+        [
+          "entry",
+          0,
+          1,
+          73
+        ],
+        [
+          "processional_gate",
+          0,
+          1,
+          56
+        ],
+        [
+          "central_plaza",
+          0,
+          1,
+          26
+        ],
+        [
+          "left_timekeeper",
+          -56,
+          1,
+          20
+        ],
+        [
+          "right_timekeeper",
+          56,
+          1,
+          20
+        ],
+        [
+          "west_spring_relic",
+          -57,
+          25,
+          -21
+        ],
+        [
+          "east_lower_bridge",
+          40,
+          25,
+          -20
+        ],
+        [
+          "west_mid_bridge",
+          -20,
+          49,
+          20
+        ],
+        [
+          "east_autumn_relic",
+          57,
+          49,
+          21
+        ],
+        [
+          "west_upper_bridge",
+          -35,
+          73,
+          -20
+        ],
+        [
+          "east_upper_bridge",
+          35,
+          73,
+          -20
+        ],
+        [
+          "top_observatory",
+          0,
+          97,
+          20
+        ],
+        [
+          "season_crown",
+          0,
+          97,
+          -12
+        ],
+        [
+          "crypt_entry",
+          22,
+          -13,
+          22
+        ],
+        [
+          "spring_archive",
+          -26,
+          -13,
+          -12
+        ],
+        [
+          "winter_archive",
+          26,
+          -13,
+          -12
+        ],
+        [
+          "root_relic",
+          -22,
+          -13,
+          14
+        ],
+        [
+          "buried_clock",
+          22,
+          -13,
+          14
+        ],
+        [
+          "spring_guardian",
+          -20,
+          -13,
+          1
+        ],
+        [
+          "winter_guardian",
+          20,
+          -13,
+          1
+        ],
+        [
+          "trial_chamber",
+          0,
+          -13,
+          -2
+        ],
+        [
+          "key_vault",
+          0,
+          -13,
+          -20
+        ],
+        [
+          "spring_pavilion",
+          -38,
+          1,
+          -38
+        ],
+        [
+          "summer_pavilion",
+          38,
+          1,
+          -38
+        ],
+        [
+          "autumn_pavilion",
+          38,
+          1,
+          38
+        ],
+        [
+          "winter_pavilion",
+          -38,
+          1,
+          38
+        ]
+      ],
+      "connected_components_6": 1,
+      "largest_component": 180492,
+      "water_cells": 0,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "bounds_all_writes": [
+        -73,
+        -16,
+        -67,
+        73,
+        118,
+        75
+      ],
+      "routes": {
+        "flat_walkable_cells": 63514,
+        "reachable_from_entry": 41361,
+        "goals": [
+          {
+            "label": "entry",
+            "position": [
+              0,
+              1,
+              73
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "processional_gate",
+            "position": [
+              0,
+              1,
+              56
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "central_plaza",
+            "position": [
+              0,
+              1,
+              26
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "left_timekeeper",
+            "position": [
+              -56,
+              1,
+              20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "right_timekeeper",
+            "position": [
+              56,
+              1,
+              20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west_spring_relic",
+            "position": [
+              -57,
+              25,
+              -21
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east_lower_bridge",
+            "position": [
+              40,
+              25,
+              -20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west_mid_bridge",
+            "position": [
+              -20,
+              49,
+              20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east_autumn_relic",
+            "position": [
+              57,
+              49,
+              21
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west_upper_bridge",
+            "position": [
+              -35,
+              73,
+              -20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east_upper_bridge",
+            "position": [
+              35,
+              73,
+              -20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "top_observatory",
+            "position": [
+              0,
+              97,
+              20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "season_crown",
+            "position": [
+              0,
+              97,
+              -12
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "crypt_entry",
+            "position": [
+              22,
+              -13,
+              22
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "spring_archive",
+            "position": [
+              -26,
+              -13,
+              -12
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "winter_archive",
+            "position": [
+              26,
+              -13,
+              -12
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "root_relic",
+            "position": [
+              -22,
+              -13,
+              14
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "buried_clock",
+            "position": [
+              22,
+              -13,
+              14
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "spring_guardian",
+            "position": [
+              -20,
+              -13,
+              1
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "winter_guardian",
+            "position": [
+              20,
+              -13,
+              1
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "trial_chamber",
+            "position": [
+              0,
+              -13,
+              -2
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "key_vault",
+            "position": [
+              0,
+              -13,
+              -20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "spring_pavilion",
+            "position": [
+              -38,
+              1,
+              -38
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "summer_pavilion",
+            "position": [
+              38,
+              1,
+              -38
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "autumn_pavilion",
+            "position": [
+              38,
+              1,
+              38
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "winter_pavilion",
+            "position": [
+              -38,
+              1,
+              38
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "cuboids": 22080,
+      "persistent_leaf_cells": 1152,
+      "max_origin_y": 201,
+      "script_sha256": "392ec1eff1512c4a6cde2793a76c31f374234d2bd71aadedef412ce00de34ea7",
+      "terrain_clearance": {
+        "applied": true,
+        "failed": [],
+        "added": 1088,
+        "walkable_routes": 26,
+        "explicit_path_cells": 3184
+      },
+      "loot_and_guardian_intents": [
+        {
+          "position": [
+            -26,
+            -13,
+            -13
+          ],
+          "type": "Chest",
+          "name": "Spring Archive",
+          "items": [
+            [
+              4,
+              "enchanted_book",
+              1
+            ],
+            [
+              13,
+              "emerald",
+              5
+            ],
+            [
+              22,
+              "gold_ingot",
+              4
+            ]
+          ]
+        },
+        {
+          "position": [
+            26,
+            -13,
+            -13
+          ],
+          "type": "Chest",
+          "name": "Winter Archive",
+          "items": [
+            [
+              4,
+              "diamond_sword",
+              1
+            ],
+            [
+              13,
+              "echo_shard",
+              4
+            ],
+            [
+              22,
+              "diamond",
+              2
+            ]
+          ]
+        },
+        {
+          "position": [
+            -22,
+            -13,
+            15
+          ],
+          "type": "Chest",
+          "name": "Roots of Time",
+          "items": [
+            [
+              4,
+              "diamond_pickaxe",
+              1
+            ],
+            [
+              13,
+              "amethyst_shard",
+              8
+            ],
+            [
+              22,
+              "gold_ingot",
+              5
+            ]
+          ]
+        },
+        {
+          "position": [
+            22,
+            -13,
+            15
+          ],
+          "type": "Chest",
+          "name": "The Buried Clock",
+          "items": [
+            [
+              4,
+              "diamond_chestplate",
+              1
+            ],
+            [
+              13,
+              "redstone",
+              16
+            ],
+            [
+              22,
+              "emerald",
+              7
+            ]
+          ]
+        },
+        {
+          "position": [
+            -57,
+            25,
+            -20
+          ],
+          "type": "Chest",
+          "name": "Gardener of Spring",
+          "items": [
+            [
+              4,
+              "bow",
+              1
+            ],
+            [
+              13,
+              "golden_carrot",
+              8
+            ],
+            [
+              22,
+              "arrow",
+              16
+            ]
+          ]
+        },
+        {
+          "position": [
+            57,
+            49,
+            20
+          ],
+          "type": "Chest",
+          "name": "The Autumn Keeper",
+          "items": [
+            [
+              4,
+              "spyglass",
+              1
+            ],
+            [
+              13,
+              "copper_ingot",
+              12
+            ],
+            [
+              22,
+              "gold_ingot",
+              5
+            ]
+          ]
+        },
+        {
+          "position": [
+            0,
+            97,
+            -13
+          ],
+          "type": "Chest",
+          "name": "Crown of the Four Seasons",
+          "items": [
+            [
+              4,
+              "diamond_helmet",
+              1
+            ],
+            [
+              13,
+              "diamond",
+              3
+            ],
+            [
+              22,
+              "echo_shard",
+              4
+            ]
+          ]
+        },
+        {
+          "position": [
+            -20,
+            -13,
+            0
+          ],
+          "type": "MobSpawner",
+          "entity": "minecraft:skeleton"
+        },
+        {
+          "position": [
+            20,
+            -13,
+            0
+          ],
+          "type": "MobSpawner",
+          "entity": "minecraft:stray"
+        },
+        {
+          "position": [
+            0,
+            -13,
+            -3
+          ],
+          "type": "TrialSpawner",
+          "entity": "minecraft:breeze"
+        },
+        {
+          "position": [
+            0,
+            -13,
+            -21
+          ],
+          "type": "Vault",
+          "key": "minecraft:trial_key"
+        }
+      ],
+      "named_relics": 7
+    }
+  }
+}
