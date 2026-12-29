@@ -968,3 +968,5 @@ Stage91: actual direct LevelDB provider inline/subchunk metadata returned privat
 Stage92: native tick persistence now includes exact layer/order/check, legacy compat and full 64-bit clock; native v1 retains duplicates/legacy dedup full state. Actual sync raw 2005+2005, old cold2+2 and +2^32 delay, new cold4010/4010 exact, legacy3+3; five separate native child137. General P0 group dispatch/normal terrain not closed.
 
 Stage93 actual detached-to-placeholder hydration RED lost detailed tick records even after Stage92. Final pinned diagnostic2d11ef75… four entries, exact detailed copy/single load clock/legacy dirty, 4010/4010 actual held placeholder records and legacy3+3; three final + preliminary red native child137. General production group still open.
+
+Stage94: actual native normal terrain four held owners 18 native scheduled +8 future fixture typed rows, independent warm receipt, real generation-manager cold requests refused and raw/live26/26 verified. Four exact negatives caught, original stopped source unchanged. Read-only proof, no activation or queue removal.

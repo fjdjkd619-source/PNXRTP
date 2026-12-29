@@ -1,0 +1,149 @@
+package org.powernukkitx.terra.crosschunk.physics;
+
+import org.cloudburstmc.nbt.*;
+import org.iq80.leveldb.ReadOptions;
+import org.powernukkitx.block.BlockState;
+import org.powernukkitx.level.Level;
+import org.powernukkitx.level.format.Chunk;
+import org.powernukkitx.level.format.leveldb.LevelDBProvider;
+import org.powernukkitx.level.util.LevelDBKeyUtil;
+import org.powernukkitx.scheduler.ScheduledBlockUpdateVisitor;
+import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
+import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec;
+import org.powernukkitx.utils.ItemHelper;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.security.*;
+import java.util.*;
+
+/** Independent bounded proof of the native v1 scheduled/random tick checkpoint.
+ * Does not initialize chunks, reserve owners, run ticks, permit physics, or
+ * authorize publication. A receipt must be captured before the native write,
+ * not manufactured from untrusted cold data after a crash. */
+public final class NativeFrozenTickCheckpoint {
+    private static final int MAX_TICKS=8192,MAX_BYTES=8*1024*1024;
+    private static final int MAX_OWNERS=8;
+    private NativeFrozenTickCheckpoint(){}
+    public record QueueProof(int count,long clock,String nativeIdentity,String delayIdentity){
+        public QueueProof{
+            if(count<0||count>MAX_TICKS||clock<0||(count==0&&clock!=0)||!hexHash(nativeIdentity)||!hexHash(delayIdentity))
+                throw new IllegalArgumentException("Invalid bounded tick queue proof");
+        }
+    }
+    public record Proof(QueueProof scheduled,QueueProof random){
+        public Proof{Objects.requireNonNull(scheduled);Objects.requireNonNull(random);}
+    }
+    record Row(int x,int y,int z,int layer,int order,boolean check,long time,String state){
+        Row{
+            if(layer<0||layer>1||time<0||state.isEmpty())throw new IllegalArgumentException("invalid native tick row");
+        }
+        String encode(long tick){return x+"|"+y+"|"+z+"|"+layer+"|"+order+"|"+(check?1:0)+"|"+tick+"|"+state+"\n";}
+    }
+    private static boolean hexHash(String s){return s!=null&&s.matches("[0-9a-f]{64}");}
+    private static void must(boolean v,String m){if(!v)throw new IllegalStateException(m);}
+    private static MessageDigest sha(){try{return MessageDigest.getInstance("SHA-256");}catch(NoSuchAlgorithmException e){throw new AssertionError(e);}}
+    private static String digest(String domain,long clock,List<String> rows){
+        var hash=sha();hash.update((domain+"\0"+clock+"\0"+rows.size()+"\0").getBytes(StandardCharsets.US_ASCII));
+        rows.stream().sorted().forEach(r->hash.update(r.getBytes(StandardCharsets.US_ASCII)));
+        return HexFormat.of().formatHex(hash.digest());
+    }
+    private static QueueProof certificate(String kind,long clock,List<Row> rows){
+        must(clock>=0&&rows.size()<=MAX_TICKS,"native tick clock/budget");
+        List<String> exact=new ArrayList<>(rows.size()),delay=new ArrayList<>(rows.size());
+        for(Row r:rows){
+            exact.add(r.encode(r.time));
+            // Matches the native loader's treatment of already due work. It
+            // does not excuse a changed absolute raw clock or native row.
+            delay.add(r.encode(Math.max(1L,Math.subtractExact(r.time,clock))));
+        }
+        return new QueueProof(rows.size(),rows.isEmpty()?0:clock,digest("pnxterra-frozen-"+kind+"-native-v1",rows.isEmpty()?0:clock,exact),
+                digest("pnxterra-frozen-"+kind+"-delay-v1",0,delay));
+    }
+    private static Row row(Chunk owner,int x,int y,int z,BlockState s,long t,int layer,int order,boolean check){
+        must((x>>4)==owner.getX()&&(z>>4)==owner.getZ()&&y>=owner.getDimensionData().getMinHeight()
+                &&y<=owner.getDimensionData().getMaxHeight(),"foreign or out-of-height native tick");
+        must(s!=null,"missing native tick state");
+        try{return new Row(x,y,z,layer,order,check,t,HexFormat.of().formatHex(PnxBlockStateCodec.encode(s)));}catch(IOException ex){throw new IllegalStateException("Cannot canonicalize native tick",ex);}
+    }
+    interface Visit{int accept(ScheduledBlockUpdateVisitor.Detailed visitor);}
+    private static QueueProof liveQueue(Chunk c,String kind,long clock,Visit v){
+        List<Row> rows=new ArrayList<>();
+        int count=v.accept((x,y,z,state,t,layer,order,check)->{
+            must(rows.size()<MAX_TICKS,"native live tick budget exceeded");
+            rows.add(row(c,x,y,z,state,t,layer,order,check));
+        });
+        must(count==rows.size(),"incomplete live traversal");
+        return certificate(kind,clock,rows);
+    }
+    private static Proof live(Chunk c){
+        var s=c.getBlockUpdateScheduler();var r=c.getRandomBlockUpdateScheduler();
+        long sv=s.getStorageChangeVersion(),rv=r.getStorageChangeVersion(),sc=s.getLastTick(),rc=r.getLastTick();
+        Proof result=new Proof(liveQueue(c,"scheduled",sc,s::forEachPendingDetailed),liveQueue(c,"random",rc,r::forEachPendingDetailed));
+        must(sv==s.getStorageChangeVersion()&&rv==r.getStorageChangeVersion()&&sc==s.getLastTick()&&rc==r.getLastTick(),
+                "live native tick queue changed while fingerprinting");
+        return result;
+    }
+    private static void primary(Level level){
+        must(level.getServer().isPrimaryThread()&&!level.getServer().isLevelThreadMode(),"exclusive primary-thread proof only");
+    }
+    private static void held(Level level,Chunk c,boolean warm){
+        must(c.getLevel()==level&&level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())==c
+                &&c.isStorageResolved()&&c.isGenerationComplete()&&c.hasPersistentGenerationPublicationHold()
+                &&!c.isAvailable()&&!c.isDiscarded()&&c.isInitiated()==warm,"not exact privately held "+(warm?"warm":"cold")+" owner");
+    }
+    public static Proof captureWarm(Level level,Chunk c){
+        primary(level);held(level,c,true);return live(c);
+    }
+    private static QueueProof raw(Chunk owner,String kind,byte[] bytes)throws IOException{
+        if(bytes==null)return certificate(kind,0,List.of());
+        must(bytes.length<=MAX_BYTES,"native tick NBT byte budget");
+        NbtMap n;
+        try(var reader=NbtUtils.createReaderLE(new ByteArrayInputStream(bytes))){
+            Object o=reader.readTag();must(o instanceof NbtMap,"native tick NBT root");n=(NbtMap)o;
+        }
+        must(n.getInt("pnxTickFormat")==1&&n.containsKey("pnxCurrentTick64")&&n.containsKey("currentTick")
+                &&n.containsKey("tickList"),"unsupported legacy/native tick encoding");
+        long clock=n.getLong("pnxCurrentTick64");
+        must(n.getInt("currentTick")==((int)clock),"native compatibility clock differs");
+        var list=n.getList("tickList",NbtType.COMPOUND);
+        must(!list.isEmpty()&&list.size()<=MAX_TICKS,"empty/oversized raw native queue");
+        List<Row> rows=new ArrayList<>(list.size());
+        for(NbtMap tag:list){
+            must(tag.keySet().containsAll(Set.of("x","y","z","time","blockState","pnxLayer","pnxOrder","pnxCheck")),"incomplete native tick NBT");
+            var nativeState=tag.getCompound("blockState");var state=ItemHelper.getBlockStateHelper(nativeState);
+            must(state!=null&&state.getBlockStateTag().equals(nativeState),"noncanonical/unknown stored block state");
+            rows.add(row(owner,tag.getInt("x"),tag.getInt("y"),tag.getInt("z"),state,tag.getLong("time"),
+                    tag.getInt("pnxLayer"),tag.getInt("pnxOrder"),tag.getBoolean("pnxCheck")));
+        }
+        return certificate(kind,clock,rows);
+    }
+    /** Verify all exact held owners from one checked native DB snapshot.
+     * Scheduled live identity is relative to the single cold load clock;
+     * raw native identity and random live absolute clock remain exact. */
+    public static Map<ChunkPos,Proof> verifyCold(Level level,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Proof> independentlyExpected)throws IOException{
+        primary(level);physical=Map.copyOf(physical);var expected=Map.copyOf(independentlyExpected);
+        must(!physical.isEmpty()&&physical.size()<=MAX_OWNERS&&physical.keySet().equals(expected.keySet()),"incomplete exact tick owner set");
+        var provider=(LevelDBProvider)level.getProvider();var db=provider.getStorage().getDb();
+        var result=new TreeMap<ChunkPos,Proof>();
+        try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            for(var e:new TreeMap<>(physical).entrySet()){
+                var p=e.getKey();var c=e.getValue();held(level,c,false);
+                must(c.getX()==p.x()&&c.getZ()==p.z(),"tick owner coordinate mismatch");
+                var exp=expected.get(p);
+                var raw=new Proof(raw(c,"scheduled",db.get(LevelDBKeyUtil.PENDING_TICKS.getKey(p.x(),p.z(),c.getDimensionData()),opt)),
+                        raw(c,"random",db.get(LevelDBKeyUtil.RANDOM_TICKS.getKey(p.x(),p.z(),c.getDimensionData()),opt)));
+                must(raw.equals(exp),"independent raw native tick checkpoint differs "+p);
+                var live=live(c);
+                must(live.scheduled.count==raw.scheduled.count&&live.scheduled.delayIdentity.equals(raw.scheduled.delayIdentity)
+                        &&live.random.count==raw.random.count&&live.random.clock==raw.random.clock
+                        &&live.random.delayIdentity.equals(raw.random.delayIdentity),"cold live native tick checkpoint differs "+p);
+                result.put(p,raw);
+            }
+        }
+        for(var e:physical.entrySet())held(level,e.getValue(),false);
+        return Map.copyOf(result);
+    }
+}
