@@ -12,7 +12,7 @@
       "id": "eclipse_necropolis:cache-1",
       "version": 1,
       "chest": {
-        "name": "Buried Pilgrim's Offering",
+        "name": "Buried Pilgrim’s Offering",
         "pos": [
           -4,
           -10,
@@ -94,7 +94,7 @@
       "id": "eclipse_necropolis:cache-2",
       "version": 1,
       "chest": {
-        "name": "Regent's Sepulchre",
+        "name": "Regent’s Sepulchre",
         "pos": [
           0,
           37,
@@ -176,7 +176,7 @@
       "id": "eclipse_necropolis:cache-3",
       "version": 1,
       "chest": {
-        "name": "Astronomer's Testament",
+        "name": "Astronomer’s Testament",
         "pos": [
           55,
           37,
@@ -258,7 +258,7 @@
       "id": "eclipse_necropolis:cache-4",
       "version": 1,
       "chest": {
-        "name": "Lantern Keeper's Reliquary",
+        "name": "Lantern Keeper’s Reliquary",
         "pos": [
           -58,
           37,
@@ -340,7 +340,7 @@
       "id": "eclipse_necropolis:cache-5",
       "version": 1,
       "chest": {
-        "name": "Shadow Choir Memorial",
+        "name": "Shadow Choir’s Memorial",
         "pos": [
           4,
           37,
