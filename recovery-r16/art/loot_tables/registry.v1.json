@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 39,
-  "expectedChestCount": 170,
-  "expectedEntryCount": 518,
+  "expectedFileCount": 40,
+  "expectedChestCount": 174,
+  "expectedEntryCount": 530,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -318,6 +318,14 @@
       "tableCount": 6,
       "entryCount": 18,
       "sourcePath": "recovery-r16/art/flagship_crown_of_asteria.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/zephyrglass_sky_cloister.v1.authoring.json",
+      "structureId": "fantasy_zephyrglass_sky_cloister",
+      "name": "Zephyrglass Sky Cloister",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_zephyrglass_sky_cloister.py"
     }
   ]
 }
