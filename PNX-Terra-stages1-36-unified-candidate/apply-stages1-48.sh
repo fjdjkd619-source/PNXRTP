@@ -344,7 +344,7 @@ for arg in "${args[@]}"; do
 done
 # Candidate-owned receipt contract; parity checks must see the actual staged
 # matching source, rather than allowing a missing Java file as reviewed drift.
-for type in InitialPhysicsTicket InitialPhysicsOwnerClosure InitialPhysicsGroupReceipt ColdPendingNativePreflight; do
+for type in InitialPhysicsTicket InitialPhysicsOwnerClosure InitialPhysicsGroupReceipt ColdPendingNativePreflight NativeFrozenTickCheckpoint; do
   install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/$type.java" \
     "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/$type.java"
   cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/$type.java" \
