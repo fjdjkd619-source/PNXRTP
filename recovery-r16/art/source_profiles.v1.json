@@ -1481,7 +1481,7 @@
     {
       "profileId": "blueglass_icehouse",
       "sourcePath": "recovery-r16/art/flagship_blueglass_icehouse.py",
-      "gitBlobSha1": "5786daf24d809cb413805cf90ab42f8d9a2fa0f0",
+      "gitBlobSha1": "d1f7581a1d99da284343095cd3e4d9e2eef5908c",
       "featureRootId": "fantasy_blueglass_icehouse",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/blueglass_icehouse.v1.authoring.json",
@@ -1491,16 +1491,16 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=180; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=247",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=67x39x67; explicit_cells=77393; occupied_nonair=54000",
-          "two exact repeated row SHA256 bfbac0ebc7a2a492fb705c77c3cf56e143bbf4c57f8c47025a7967bfd07bed4d",
-          "negative disconnected rejected; water breach control applicable only on Blueglass",
-          "exterior and cutaway inspected from exact generated cell geometry"
+          "terrain_clearance_applied=true; failed=[]; added=227",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=72x48x67; explicit_cells=79707; occupied_nonair=57463",
+          "two exact repeated row SHA256 5327abd0a0675df4fd732b87e0c0c90e104a1d8d875b28c59aa5055c9f96db49",
+          "negative disconnected rejected; water breach rejected",
+          "Two unequal rime ventilation towers, snow cornices and deep window reveals; accessible front colonnade, more market furniture, lower ice ribs and irregular snow drifts; actual exterior and cut viewed."
         ],
         "claims": [
           "synthetic author geometry only",
-          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+          "preserved four chest identities and one existing spawner holder; not native acceptance"
         ]
       }
     },
@@ -1810,6 +1810,58 @@
           "two exact repeated row SHA256 28137c251838fece0f781ea44b666650f21cfa1ccd71670f9f910726befc8243",
           "negative disconnected rejected",
           "Two asymmetric brick casting workshops, tall flared bronze bell sculpture, gallery stairs and buttressed belfry, chimneys, courtyards, actual exterior/cut voxel geometry."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "marblewake_quarry",
+      "sourcePath": "recovery-r16/art/flagship_marblewake_quarry.py",
+      "gitBlobSha1": "d01e44f7483465cfe79e94c33251dab15dd80e4d",
+      "featureRootId": "fantasy_marblewake_quarry",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/marblewake_quarry.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=219",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=92x53x78; explicit_cells=140855; occupied_nonair=135204",
+          "two exact repeated row SHA256 7626d4e9809dab82ba3d356ddffd6217fecf20657b4ada2dbb872b394b834a56",
+          "negative disconnected rejected",
+          "Inhabited quarry under an actual carved colossal mask with deep eye sockets, stepped cheek and brow reliefs, uneven rock spurs, two sculptors' ateliers, raised colonnade and lower sealed archive; exterior/cut actual voxel geometry."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "zephyra_singing_arch",
+      "sourcePath": "recovery-r16/art/flagship_zephyra_singing_arch.py",
+      "gitBlobSha1": "835b5d9e22f056477318f337590dfffbaff657d4",
+      "featureRootId": "fantasy_zephyra_singing_arch",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/zephyra_singing_arch.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=149",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=81x71x52; explicit_cells=30963; occupied_nonair=28247",
+          "two exact repeated row SHA256 50b72242f84aae5537cf715368c5ebcd7359f92fe043394a1dbed98948b870c1",
+          "negative disconnected rejected",
+          "Swept stone harp arms with deep coloured relief and bronze frieze, static copper strings, accessible high gallery spiral, raked amphitheatre, score archive and side pavilions; actual exterior and cross-section geometry."
         ],
         "claims": [
           "synthetic author geometry only",
