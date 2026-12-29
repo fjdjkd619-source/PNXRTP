@@ -117,7 +117,7 @@ public final class FlagshipRiftLootWitness {
                 }else {
                     require(checked.getString("EntityIdentifier").equals(definition.name)&&checked.getShort("SpawnCount")==1
                             && checked.getShort("MinSpawnDelay")==300&&checked.getShort("MaxNearbyEntities")==3,"spawner payload");
-                    if(expectedActors==10 || root.equals("fantasy_canopy_walk")){
+                    if(expectedActors==10 || root.equals("fantasy_canopy_walk") || root.equals("fantasy_ashen_sky_observatory")){
                         require(darkMaterialEnvelope(rec.writes,p,h.air()),"native light material obstruction failed "+p);
                         var neighbor=new ExactGeometryProbe.Pos(p.x()+1,p.y(),p.z());var negative=new AbstractMap<ExactGeometryProbe.Pos,com.dfsek.terra.api.block.state.BlockState>(){
                             @Override public Set<Entry<ExactGeometryProbe.Pos,com.dfsek.terra.api.block.state.BlockState>> entrySet(){throw new UnsupportedOperationException();}

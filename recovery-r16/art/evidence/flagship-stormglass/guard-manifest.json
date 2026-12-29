@@ -1,0 +1,21 @@
+{
+  "base": "2d28aff2f1ab8746f1753ea4b4f5ccbdb210954d160a7a0e944a4a5a69bfce66",
+  "candidate": "a5191aac007720cecfb2bb14434fdfdf3cae43fb3761792286726790022eaefc",
+  "candidate_files": 1591,
+  "root": "fantasy_ashen_sky_observatory",
+  "authored_cells": 248830,
+  "base_columns": 8359,
+  "max_support_depth": 12,
+  "max_added_support": 100308,
+  "upper_read_cells": 182906,
+  "lower_read_cells": 65924,
+  "bounds": [
+    -61,
+    -12,
+    -68,
+    61,
+    118,
+    65
+  ],
+  "script_sha256": "92f0a51a838054a02e932d7b79948b32b4f311023d7a89c2073cd8f5d91b4602"
+}
