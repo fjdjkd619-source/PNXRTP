@@ -761,7 +761,7 @@
     {
       "profileId": "honeyveil_apiary",
       "sourcePath": "recovery-r16/art/flagship_honeyveil_apiary.py",
-      "gitBlobSha1": "1174d17052e0ea3e6aec6c3f47b700f88b6934b7",
+      "gitBlobSha1": "d7fd91d9243d43c3c87bf2239177d8959f0567ca",
       "featureRootId": "fantasy_honeyveil_apiary",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/honeyveil_apiary.v1.authoring.json",
@@ -771,12 +771,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=137",
-          "route_goals=13/13 walkable and reachable",
-          "dimensions=57x45x49; explicit_cells=34996; occupied_nonair=28183",
-          "two exact repeated row SHA256 4d14feb9fb5c1901c334063fa57b3106f157f3ad929e3cc3ce4e6b1647359907",
-          "negative disconnected rejected; water breach control applicable on Saltglass and Rainspoke",
-          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
+          "terrain_clearance_applied=true; failed=[]; added=178",
+          "route_goals=14/14 walkable and reachable",
+          "dimensions=57x45x49; explicit_cells=35180; occupied_nonair=28300",
+          "two exact repeated row SHA256 f0b97372f0c6c1e7ae1500677c6a1db3a4637b1d02d7f68c0a45ae562da67e28",
+          "Negative disconnected rejected. Existing Honeyveil gardens, waxworks, trellis and three original chest identities preserved; added an accessible upper herbalist drying lodge with worktables and plants."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2683,6 +2682,60 @@
           "two exact repeated row SHA256 e326a5a06752b2cdffc62ba70deed6e2c38b2c481eb5710eb7f41ea3d6a54a8e",
           "negative disconnected rejected",
           "Dark fortress with four contrasting roof towers, layered contrasting curtain-wall relief, actual central hedge maze court, inhabited guard/warden halls, elevated royal keep and secret underground crypt. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "frostfall_terrace_abbey",
+      "sourcePath": "recovery-r16/art/flagship_frostfall_terrace_abbey.py",
+      "gitBlobSha1": "26be801766cfd69baa73043ec3afaae809a06636",
+      "featureRootId": "fantasy_frostfall_terrace_abbey",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/frostfall_terrace_abbey.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=292; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=74",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=94x76x78; explicit_cells=97240; occupied_nonair=64604",
+          "occupied_bounds=[-48,-9,-45,45,66,32]",
+          "two exact repeated row SHA256 8efe99377debe99e68f267cf3844535eabb56d5f1d90894fdf9cb23449d649e8",
+          "negative disconnected and water breach rejected",
+          "Multi-tier alpine abbey with large curved rose window, blue roof and twin spires, two distinct occupied dormitory and herb cloister, real 292 contained water cells in four linked-by-road reflecting pools, accessible upper choir and secret lower archive; no waterfall hydraulic claim. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "violet_geode_mountain_academy",
+      "sourcePath": "recovery-r16/art/flagship_violet_geode_mountain_academy.py",
+      "gitBlobSha1": "29df99989e0dd012ddcbaa3e2cc8683533b89baf",
+      "featureRootId": "fantasy_violet_geode_mountain_academy",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/violet_geode_mountain_academy.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=74",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=91x86x73; explicit_cells=131266; occupied_nonair=86396",
+          "occupied_bounds=[-45,-9,-40,45,76,32]",
+          "two exact repeated row SHA256 7c429da38507bd8ced76414a838b2bfcbddb95917e5b3ecafe0ed66578187c64",
+          "negative disconnected rejected",
+          "Magical rock-cut academy with five faceted colossal violet crystal spires, exposed mineral seams, carved ivory portals and crystal mosaic window, functionally distinct lapidary and cartography classrooms, actual faculty library and underground crystal vault. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
