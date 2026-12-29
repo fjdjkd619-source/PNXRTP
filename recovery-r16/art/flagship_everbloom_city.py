@@ -494,6 +494,84 @@ def arbor_city():
         else:
             v.box(hx+1,y+2,hz-2,hx+2,y+2,hz-1,AMETHYST)
             v.set(hx+2,y+3,hz-1,CYAN);v.set(hx+1,y+3,hz-2,GOLD)
+    # Merchant outer ward: long curved branch streets terminate in two
+    # materially and spatially different public buildings. Both are built
+    # into the eastern market platform, with a clear approach from its plaza.
+    for sign,cz in ((-1,-31),(1,32)):
+        thick_branch(v,[((53,47,sign*10),(60,44,sign*21),4),
+                        ((60,44,sign*21),(58,48,cz),3)],BARK)
+        for k in range(10,abs(cz)+1):
+            z=sign*k;x=round(53+5*math.sin((k-10)*math.pi/44))
+            v.box(x-3,50,z,x+3,52,z,HEART)
+            v.box(x-2,52,z,x+2,52,z,WOOD)
+            v.box(x-2,53,z,x+2,55,z,AIR)
+            for dx in (-3,3):
+                v.set(x+dx,53,z,TEAL)
+                if k%4==0:
+                    v.column(x+dx,z,54,55,COLUMN);v.set(x+dx,56,z,LIGHT)
+        v.box(48,52,sign*3,56,52,sign*12,WOOD)
+        v.box(50,53,sign*3,54,56,sign*12,AIR)
+        v.octagon(58,cz,49,52,10,HEART)
+        v.octagon(58,cz,52,52,10,IVORY,8)
+    # Re-anchor two former market stall roof edges after the street clearance.
+    for sign in (-1,1):
+        for z in (4,6):v.column(55,sign*z,53,54,HEART)
+    # Northern market exchange has a vaulted public floor and a genuine
+    # second-floor counting gallery; a broad supported graded staircase.
+    x,z=58,-31
+    v.box(x-7,53,z-6,x+7,63,z+6,CUT)
+    v.box(x-6,53,z-5,x+6,62,z+5,AIR)
+    v.box(x-2,53,z+5,x+2,58,z+7,AIR)
+    v.box(x-5,58,z-5,x+5,58,z+5,HEART)
+    v.box(x-1,58,z-5,x+1,58,z+4,AIR)
+    supported_stair(v,x-4,z+3,x-4,z-4,52,58,3,IVORY)
+    for dz in (-5,5):
+        for dx in (-6,0,6):
+            pillar(v,x+dx,z+dz,53,62,COLUMN,GOLD)
+    for side in (-1,1):
+        for dz in (-3,2):
+            v.box(x+side*7,55,z+dz,x+side*7,57,z+dz+1,TEAL)
+            v.box(x+side*7,60,z+dz,x+side*7,61,z+dz+1,CYAN)
+    for rise in range(6):
+        span=7-rise
+        v.box(x-span,64+rise,z-7,x+span,64+rise,z+7,TEAL if rise%2 else IVORY)
+    v.box(x,70,z-7,x,70,z+7,GOLD)
+    v.box(x+2,53,z-3,x+4,53,z-1,WOOD)
+    v.set(x+3,54,z-2,GOLD);v.box(x+2,59,z-3,x+4,60,z-3,BOOK)
+    v.goal('canopy exchange trading hall',x,53,z+2)
+    v.goal('canopy exchange upper counting room',x-4,59,z-4)
+    # Southern ward is an open herb-and-water conservatory with raised
+    # planters, a copper ribbed vaulted roof and a separate apothecary counter.
+    x,z=58,32
+    v.box(x-7,52,z-7,x+7,52,z+7,WOOD)
+    for dx,dz in ((-6,-6),(6,-6),(-6,6),(6,6),(-6,0),(6,0)):
+        pillar(v,x+dx,z+dz,53,60,COLUMN,TEAL);v.set(x+dx,61,z+dz,LIGHT)
+    for dz in (-6,0,6):
+        arch(v,x,53,z+dz,6,12,2,CUT,GOLD)
+    for rise in range(5):
+        span=6-rise
+        for sign in (-1,1):
+            v.box(x+sign*span,61+rise,z-6,x+sign*span,61+rise,z+6,CYAN if rise%2 else TEAL)
+    v.box(x-1,66,z-6,x+1,66,z+6,GOLD)
+    for dx in (-4,4):
+        for dz in (-3,3):
+            v.box(x+dx-1,53,z+dz-1,x+dx+1,53,z+dz+1,GARDEN)
+            v.set(x+dx,54,z+dz,FLOWER if dz<0 else LEAF2)
+    v.box(x-2,53,z+5,x+2,53,z+6,IVORY)
+    for dx in (-2,0,2):v.set(x+dx,54,z+6,AMETHYST if dx==0 else GOLD)
+    v.box(x-2,53,z-7,x+2,55,z-5,AIR)
+    v.goal('canopy conservatory central walk',x,53,z)
+    # Two asymmetrical overhanging boughs and compound foliage masses:
+    # steeply pitched forks and a trailing vertical leaf cluster break up
+    # the flat crown discs without moving established civic routes.
+    for start,elbow,end,size in [((-54,135,-42),(-60,140,-52),(-43,151,-58),11),
+                                 ((50,138,39),(62,142,35),(71,149,18),10)]:
+        thick_branch(v,[(start,elbow,3),(elbow,end,2)],BARK)
+        elder_crown_lobe(v,*end,size,7,size-2,1)
+        for k in range(1,5):
+            p=(end[0]+k,end[1]-k*2,end[2]-k)
+            v.line(end,p,BARK,1)
+            elder_crown_lobe(v,*p,4,3,3,k%3)
     for (x,y,z) in CHESTS:v.set(x,y,z,'chest')
     for x,y,z in SPAWNERS:v.set(x,y,z,'mob_spawner')
     for g in [('root entrance',0,3,25),('root hall',0,3,12),('lower spiral',-7,3,-7),
