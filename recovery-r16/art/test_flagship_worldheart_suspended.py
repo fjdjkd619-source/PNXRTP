@@ -13,12 +13,13 @@ class SuspendedForgeTest(unittest.TestCase):
         actual={(x,y,z):m for x,y,z,m in v.entries()}
         changed={p for p in original if original[p]!=actual.get(p)}
         self.assertEqual(changed,{(x,11,-8) for x in (-1,0,1,2)}|{(x,12,-8) for x in (0,1,2,3)})
-        self.assertEqual(len(original),166985)
-        self.assertEqual(len({(x,z) for (x,y,z),m in actual.items() if m!='air' and y<=1}),977)
-        m=metrics(v);self.assertEqual(m['voxel_sha256'],'02b54a80f96e969d1b404d7702d50f1d16cafb2846541c218bbd888a7d14a56a')
-        self.assertEqual(m['dimensions'],[109,127,119]);self.assertEqual(m['explicit_cells'],179569)
+        self.assertEqual(len(original),179086)
+        self.assertEqual(len({(x,z) for (x,y,z),m in actual.items() if m!='air' and y<=1}),991)
+        m=metrics(v);self.assertEqual(m['voxel_sha256'],'9ebdcb451d6885f4bd9fde528e1b75e74a707e12e5f26db71f5d190e63b2cd4a')
+        self.assertEqual(m['dimensions'],[109,127,119]);self.assertEqual(m['explicit_cells'],191754)
         self.assertEqual(check_geometry(v)['connected_components_6'],1)
-        self.assertEqual(len(v.goals),23);self.assertTrue(all(g['reachable'] for g in route_audit(v)['goals']))
+        self.assertEqual(check_geometry(v)['water_cells'],13);self.assertEqual(check_geometry(v)['exposed_below_or_horizontal_water_faces'],0)
+        self.assertEqual(len(v.goals),29);self.assertTrue(all(g['reachable'] for g in route_audit(v)['goals']))
         for x,y,z in CHESTS:self.assertEqual(v.names[v.at(x,y,z)],'chest')
         for x,y,z in SPAWNERS:self.assertEqual(v.names[v.at(x,y,z)],'mob_spawner')
 if __name__=='__main__':unittest.main()
