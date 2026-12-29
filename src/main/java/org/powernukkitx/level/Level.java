@@ -3534,6 +3534,16 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             }
             if(direct!=batch.total()-1)throw new IllegalStateException("Warm before-first queue does not match exact direct batch");
         }
+        /** Bounded observation on the owning primary tick; an incomplete
+         * asynchronous actor is not a storage error or permission to settle. */
+        public boolean readyToSettle(){
+            requireExactActive();
+            if(batch==null||batch.hasFailed())throw new IllegalStateException("Warm native effect batch missing or failed");
+            if(!batch.hasStarted()||!batch.drained().isDone()||!batch.synchronousCascadesDrained().isDone()
+                    ||batch.actorCascadesPending()!=0)return false;
+            for(var p:level.ownedVerticalGravel.values())if(p.batch()==batch||owners.get(p.chunk().getIndex())==p.chunk())return false;
+            requireNativeSettlement();return true;
+        }
         private void requireNativeSettlement(){
             requireExactActive();
             if(batch==null||batch.hasFailed()||!batch.hasStarted()

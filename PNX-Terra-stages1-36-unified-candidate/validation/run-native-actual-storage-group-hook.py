@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Actual registered Normal generator and real storage-COMPLETE callback.
+Narrow marked diagnostic only; not active Terra scheduling or real client."""
+import hashlib,json,pathlib,runpy,shutil,subprocess,sys,zipfile
+HERE=pathlib.Path(__file__).resolve().parent
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def main():
+ assert len(sys.argv)==6 or len(sys.argv)==7 and sys.argv[6]=='--graceful'
+ graceful=len(sys.argv)==7
+ core,adapter,pack,jdk,out=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:6])
+ assert not out.exists();out.mkdir();cl=out/'adapter-classes';cl.mkdir()
+ src=HERE.parent/'source/org/powernukkitx/terra/crosschunk'
+ names=['runtime/PnxGenerationJournalRuntime.java','finalize/PnxCrossChunkFinalizer.java','finalize/FixtureWarmGroupPublication.java','physics/WarmPreparedNativeCheckpoint.java']
+ subprocess.run([str(jdk/'bin/javac'),'--release','21','-Xlint:all,-removal','-Werror','-proc:none','-cp',f'{core}:{adapter}','-d',str(cl),*(str(src/p) for p in names)],check=True)
+ patched=out/'PNX-Terra-1.0.0.jar';changed={p.relative_to(cl).as_posix():p.read_bytes() for p in cl.rglob('*.class')}
+ with zipfile.ZipFile(adapter) as a,zipfile.ZipFile(patched,'w') as b:
+  for i in a.infolist():b.writestr(i,changed.get(i.filename,a.read(i.filename)))
+  for n in changed.keys()-set(a.namelist()):b.writestr(n,changed[n],zipfile.ZIP_DEFLATED)
+ with zipfile.ZipFile(adapter) as a,zipfile.ZipFile(patched) as b:
+  assert b.testzip() is None
+  old=set(a.namelist());new=set(b.namelist());assert old<=new and new-old<=changed.keys()
+  diffs={n for n in old if a.read(n)!=b.read(n)}|new-old
+  assert diffs<=changed.keys();print('ACTUAL_HOOK_ADAPTER_OVERLAY',sha(patched),len(diffs),flush=True)
+ classes=out/'classes';classes.mkdir()
+ subprocess.run([str(jdk/'bin/javac'),'--release','21','-Xlint:all,-removal','-Werror','-proc:none','-cp',f'{core}:{patched}','-d',str(classes),str(HERE/'NativeFencedInitialPhysicsGroupProbe.java'),str(HERE/'NativeActualStorageGroupHookProbe.java')],check=True)
+ (classes/'plugin.yml').write_text('name: NativeActualStorageGroupHookProbe\nversion: "1.0.0"\nmain: org.powernukkitx.terra.validation.NativeActualStorageGroupHookProbe\napi: 3.0.0\nload: STARTUP\ndepend: [PNX-Terra]\n')
+ jar=out/'probe.jar';subprocess.run([str(jdk/'bin/jar'),'cf',str(jar),'-C',str(classes),'.'],check=True)
+ h=runpy.run_path(str(HERE/'run-private-group-checkpoint.py'));make,run=h['make'],h['run']
+ def prepare(w,source=None):
+  make(w,jar,source);shutil.copy2(patched,w/'plugins/PNX-Terra-1.0.0.jar')
+  target=w/'plugins/PNX-Terra/packs/OVERWORLD';target.parent.mkdir(parents=True)
+  shutil.copytree(pack,target);shutil.copy2(HERE.parent/'source/resources/terra_default_config.yml',target.parent.parent/'config.yml')
+  with (w/'pnx.yml').open('a') as f:f.write('gameplay-settings:\n  enableEntitySpawning: false\n  enableBlockRandomTicking: false\n')
+  path=w/'worlds/world/config.json';conf=json.loads(path.read_text());conf['generators']['0']['name']='warmgroupfixture';path.write_text(json.dumps(conf,indent=2))
+  if source:
+   shutil.copytree(source/'fixture-wal',w/'fixture-wal');shutil.copy2(source/'independent-final.tsv',w/'independent-final.tsv')
+ java=out/'java-test';java.write_text('#!/bin/sh\nexec '+str(jdk/'bin/java')+' -Dpnxterra.privategroup.nativeHookTest=true -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true "$@"\n');java.chmod(0o700)
+ seed=out/'seed';prepare(seed)
+ run(seed,core,java,'actual-hook','ACTUAL_GROUP_HOOK_CORE_PUBLICATION_PASS',not graceful)
+ def hashes(w):return {p.relative_to(w):sha(p) for d in ('worlds','fixture-wal') for p in (w/d).rglob('*') if p.is_file()}
+ before=hashes(seed);cold=out/'cold';prepare(cold,seed)
+ run(cold,core,java,'actual-hook-cold','ACTUAL_GROUP_HOOK_COLD_PASS',True)
+ assert hashes(seed)==before;print('ACTUAL_STORAGE_GROUP_HOOK_SOURCE_UNCHANGED')
+if __name__=='__main__':main()

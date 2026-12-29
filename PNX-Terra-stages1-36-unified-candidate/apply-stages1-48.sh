@@ -341,6 +341,8 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/100-core-warm-native-checkpoint-pins.patch"
   git -C "$PNX" apply --check "$ROOT/patches/102-core-restricted-warm-effects.patch"
   git -C "$PNX" apply "$ROOT/patches/102-core-restricted-warm-effects.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/103-core-warm-native-readiness.patch"
+  git -C "$PNX" apply "$ROOT/patches/103-core-warm-native-readiness.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"
@@ -361,6 +363,10 @@ for type in InitialPhysicsTicket InitialPhysicsOwnerClosure InitialPhysicsGroupR
     "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/$type.java"
 done
 
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/finalize/FixtureWarmGroupPublication.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/finalize/FixtureWarmGroupPublication.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/finalize/FixtureWarmGroupPublication.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/finalize/FixtureWarmGroupPublication.java"
 # Stage 51 persistence lifecycle sources are the canonical adapter implementation.
 for file in \
   "crosschunk/runtime/PnxGenerationJournalRuntime.java" \

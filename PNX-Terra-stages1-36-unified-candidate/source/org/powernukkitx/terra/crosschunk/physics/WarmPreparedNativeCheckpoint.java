@@ -57,6 +57,10 @@ public final class WarmPreparedNativeCheckpoint {
             });
             return batch;
         }
+        public boolean readyToSettle(){
+            require(batch!=null&&effects!=null,"warm effects not started");
+            return effects.readyToSettle();
+        }
         /** Complete exact dry native effects; the caller must supply independently
          * expected final full terrain. Leaves the Core transient publication
          * fence closed; production futures are not a part of this scope. */

@@ -52,6 +52,30 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     private final Set<ChunkPos> persistingTargets = new java.util.HashSet<>();
     private final Set<ChunkPos> preparedGroupTargets=new java.util.HashSet<>();
     private final Set<PreparedGroupClaim> preparedGroupClaims=new java.util.LinkedHashSet<>();
+    private final Set<ChunkPos> fixtureGroupTargets=new java.util.HashSet<>();
+    private volatile FixtureGroupPublication fixturePublication;
+    @FunctionalInterface public interface FixtureGroupPublication {
+        CompletableFuture<Void> offer(IChunk storageComplete);
+        default void cancelForLevelClose(){}
+    }
+    /** Explicitly installed only by the marked isolated native fixture. No
+     * production default, no implicit opt-in for general Terra content. */
+    public synchronized void installFixtureGroupPublication(Collection<ChunkPos> owners,FixtureGroupPublication dispatcher)throws IOException{
+        ensureOpen();Objects.requireNonNull(dispatcher);
+        var exact=Set.copyOf(owners);
+        if(!Boolean.getBoolean("pnxterra.privategroup.nativeHookTest")||fixturePublication!=null||exact.size()<2||exact.size()>InitialPhysicsOwnerClosure.MAX_OWNERS
+                ||exact.stream().anyMatch(p->scheduledTargetPersistence.contains(p)||persistingTargets.contains(p)))
+            throw new IOException("Fixture group readiness conflicts with existing persistence");
+        fixtureGroupTargets.addAll(exact);fixturePublication=dispatcher;
+    }
+    public FixtureGroupPublication fixtureGroupPublication(){return fixturePublication;}
+    public synchronized void finishFixtureGroupPublication(FixtureGroupPublication dispatcher)throws IOException{
+        ensureOpen();
+        if(dispatcher==null||fixturePublication!=dispatcher||fixtureGroupTargets.stream().anyMatch(p->pendingFinalizations.containsKey(p)||persistingTargets.contains(p)))
+            throw new IOException("Fixture group publication terminal ownership is incomplete");
+        fixtureGroupTargets.clear();fixturePublication=null;notifyAll();
+    }
+
     private boolean closeInProgress;
     private AutoCloseable levelCloseRegistration;
 
@@ -232,7 +256,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         Objects.requireNonNull(target, "target");
         return activeTargetFinalizations.containsKey(target)
                 && pendingFinalizations.containsKey(target)
-                && !preparedGroupTargets.contains(target) && scheduledTargetPersistence.add(target);
+                && !preparedGroupTargets.contains(target) && !fixtureGroupTargets.contains(target) && scheduledTargetPersistence.add(target);
     }
 
     /** Releases a post-generation persistence callback so a failed target can be retried. */
@@ -288,6 +312,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 || pendingFinalizations.get(target) != prepared) {
             throw new IOException("Target finalization is no longer owned by this runtime: " + target);
         }
+        if(fixtureGroupTargets.contains(target))throw new IOException("Fixture group target may not use individual persistence: "+target);
         if (!persistingTargets.add(target)) {
             throw new IOException("Target persistence is already active: " + target);
         }
@@ -629,6 +654,8 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             // synchronously saved and acknowledged here because their normal generation task may
             // have been cancelled after prepare completed but before the persist stage ran.
             beginShutdown();
+            var closingFixture=fixturePublication;
+            if(closingFixture!=null&&level.isClosing())closingFixture.cancelForLevelClose();
 
             long deadline = System.nanoTime() + CLOSE_TIMEOUT_NANOS;
             boolean waitReported = false;
@@ -642,16 +669,22 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 if(durablePending!=null)durablePending.handoffDuringLevelClose();
                 ChunkPos target = null;
                 ChunkFinalizationCoordinator.Prepared<?> prepared = null;
+                boolean fixtureWaiting=false;
                 synchronized (this) {
                     for (var entry : pendingFinalizations.entrySet()) {
                         if (persistingTargets.contains(entry.getKey())) continue;
+                        if(fixtureGroupTargets.contains(entry.getKey())&&!level.isClosing())continue;
                         target = entry.getKey();
-                        prepared = entry.getValue();
+                        prepared = entry.getValue();fixtureWaiting=fixtureGroupTargets.contains(target);
                         break;
                     }
                 }
                 if (prepared != null && System.nanoTime() - deadline < 0) {
-                    if (scheduler.hasJournalFailure()) {
+                    if(fixtureWaiting){
+                        // No native claim exists for this waiting owner; keep WAL
+                        // for cold retry, do not manufacture individual durability.
+                        deferPreparedTargetDuringClose(target,prepared,"fixture group closed before native claim; WAL replay required");
+                    } else if (scheduler.hasJournalFailure()) {
                         deferPreparedTargetDuringClose(target, prepared, "journal failed; WAL replay required");
                     } else if (prepared.alreadyApplied()) {
                         deferPreparedTargetDuringClose(target, prepared, "already durably acknowledged");
@@ -704,6 +737,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
                 pendingFinalizations.clear();
                 activeTargetFinalizations.clear();
                 scheduledTargetPersistence.clear();
+                fixtureGroupTargets.clear();fixturePublication=null;
                 state = State.CLOSED;
                 closedSuccessfully = true;
                 notifyAll();

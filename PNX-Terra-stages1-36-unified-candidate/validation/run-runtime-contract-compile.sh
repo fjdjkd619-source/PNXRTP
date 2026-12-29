@@ -70,6 +70,7 @@ find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' \
   | grep -v '/finalize/PnxChunkHandle.java$' \
   | grep -v '/finalize/PnxDurableProjectionReadback.java$' \
   | grep -v '/finalize/PnxCrossChunkFinalizer.java$' \
+  | grep -v '/finalize/FixtureWarmGroupPublication.java$' \
   | grep -v '/journal/pnx/' \
   | grep -vE '/physics/(ColdPendingNativePreflight|NativeFrozenTickCheckpoint|WalBoundColdPendingPreflight|WarmPreparedNativeCheckpoint)\.java$' \
   | grep -v '/state/SpongeSnbtParser.java$' \
@@ -92,6 +93,7 @@ java -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PnxLevelExec
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntimeLifecycleTest
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PreparedGroupOwnershipTest
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PendingGroupShutdownOwnershipTest
+java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.FixtureGroupReadinessOwnershipTest
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Xmx2560m -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.journal.PolicyBoundJournalTest
 java -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Xmx2560m -cp "$BUILD/classes" org.powernukkitx.terra.crosschunk.runtime.PolicyBoundRuntimeLifecycleTest
 echo "PnxGenerationJournalRuntime Java 21 contract compile: PASS (Level.isChunkGenerating API)"

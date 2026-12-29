@@ -133,6 +133,8 @@ public final class PnxCrossChunkFinalizer {
             runtime.scheduler().ensureHealthy();
             if (journalRead(runtime.journal(), () -> runtime.journal().isChunkApplied(runtime.worldKey(), target, digest)))
                 return CompletableFuture.completedFuture(null);
+            var fixture=runtime.fixtureGroupPublication();
+            if(fixture!=null)return fixture.offer(chunk);
             if (!runtime.scheduleTargetPersistence(target))
                 return CompletableFuture.failedFuture(new IOException("No exclusive prepared target for durable publication: " + target));
         } catch (RuntimeException failure) {
