@@ -115,7 +115,7 @@
       "id": "dragon:oath-chamber-2",
       "version": 1,
       "chest": {
-        "name": "Buried Wyrm",
+        "name": "The Buried Wyrm",
         "pos": [
           38,
           -10,
@@ -229,7 +229,7 @@
       "id": "dragon:oath-chamber-3",
       "version": 1,
       "chest": {
-        "name": "Hidden Scale",
+        "name": "The Hidden Scale",
         "pos": [
           -25,
           -23,
@@ -343,7 +343,7 @@
       "id": "dragon:oath-chamber-4",
       "version": 1,
       "chest": {
-        "name": "Keeper of Last Egg",
+        "name": "Keeper of the Last Egg",
         "pos": [
           29,
           -23,
@@ -457,7 +457,7 @@
       "id": "dragon:oath-chamber-5",
       "version": 1,
       "chest": {
-        "name": "Ash Pilgrim",
+        "name": "The Ash Pilgrim",
         "pos": [
           -32,
           1,
@@ -571,7 +571,7 @@
       "id": "dragon:oath-chamber-6",
       "version": 1,
       "chest": {
-        "name": "High Spine",
+        "name": "The High Spine",
         "pos": [
           0,
           25,
@@ -653,7 +653,7 @@
       "id": "dragon:oath-chamber-7",
       "version": 1,
       "chest": {
-        "name": "Dragon Oath",
+        "name": "The Dragon Oath",
         "pos": [
           0,
           55,
