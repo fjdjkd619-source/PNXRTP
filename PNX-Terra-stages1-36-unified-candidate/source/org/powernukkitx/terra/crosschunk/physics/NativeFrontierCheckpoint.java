@@ -365,6 +365,67 @@ public final class NativeFrontierCheckpoint {
             return new Acknowledgement(phase,ack);
         }
     }
+    /** Cold exact SETTLED+ACK release, never activates native effects.
+     * Independent witness called before and immediately before native sync,
+     * and after raw hold removal while the shared runtime gate stays closed. */
+    public static GenerationEnvelopePhaseReceipt releaseRecoveredAckedFixture(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+            InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<ChunkPos,String> expected,
+            org.powernukkitx.level.OwnedNormalUpdateBatch.BeforeFirstEffect afterReleaseProof)throws Exception{
+        marked(level);must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeReleaseTest"),"marked ACKed release fixture required");
+        var hold=hold(receipt);var phase=GenerationEnvelopePhaseReceipt.pending(hold).begin().settle(settledDigest(receipt,members,expected));
+        try(var scope=level.reserveColdNativeEnvelope(hold,physical.values())){
+            scope.requireExact();
+            var before=verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false,true,ColdBoundaryWalEvidence.AckMode.ALL);
+            scope.releaseVerifiedAckedColdSettlement(phase,()->{
+                var verified=verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false,true,ColdBoundaryWalEvidence.AckMode.ALL);
+                must(before.equals(verified),"ACKed SETTLED inputs changed before release");
+            },()->{
+                scope.requireReleasedPhysical();
+                var verified=verifyReleased(level,journal,world,requested,receipt,physical,members,expected,phase);
+                must(before.equals(verified),"ACKed native inputs changed after hold removal");
+                scope.requireReleasedPhysical();afterReleaseProof.run();scope.requireReleasedPhysical();
+            });
+            return phase;
+        }
+    }
+    private static ColdBoundaryWalEvidence.SettledProof verifyReleased(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+            InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,
+            Map<ChunkPos,String> expected,GenerationEnvelopePhaseReceipt phase)throws IOException{
+        marked(level);var hold=hold(receipt);
+        must(phase.equals(GenerationEnvelopePhaseReceipt.pending(hold).begin().settle(settledDigest(receipt,members,expected)))
+                &&physical.keySet().equals(expected.keySet()),"independent released envelope shape or identity differs");
+        var proof=receipt.verifySettled(journal,world,requested,0,fixturePolicy(level,world),frontier(receipt.owners(),members),ColdBoundaryWalEvidence.AckMode.ALL);
+        var storage=((LevelDBProvider)level.getProvider()).getStorage();var db=storage.getDb();
+        try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            ColdPendingNativePreflight.verifyRawLimbo(db,opt,physical.keySet());
+            for(var e:physical.entrySet()){
+                var p=e.getKey();var c=e.getValue();var m=members.get(p);
+                must(level.getPhysicalChunkIfLoaded(p.x(),p.z())==c&&!c.isAvailable()&&!c.isInitiated()&&!c.isDiscarded()
+                    &&level.getChunkIfLoaded(p.x(),p.z())==null&&!c.hasPersistentGenerationPublicationHold()&&c.hasGenerationCheckpointPin()
+                    &&c.isNativeEnvelopeGroupFenced()&&c.isGenerationPublicationPending()&&!c.hasPrivateColdGenerationRuntime()
+                    &&!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"released native physical group gate changed "+p);
+                var extra=ColdPendingNativePreflight.compound(ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z()),1024*1024,"released extra"),false);
+                must(LevelDBMigrationVersionStore.isRuntimeCurrent(extra)&&!extra.contains("pendingNormalTickBlocks")
+                    &&!extra.contains(GenerationPublicationHold.EXTRA_DATA_KEY)&&!c.getExtraData().contains(GenerationPublicationHold.EXTRA_DATA_KEY)
+                    &&extra.toNetwork().equals(c.getExtraData().toNetwork())&&extra.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())
+                    &&extra.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(phase.encode()),"released native extra/phase differs "+p);
+                byte[] ver=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.VERSION.getKey(p.x(),p.z()),1,"chunk version");
+                byte[] fin=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.CHUNK_FINALIZED_STATE.getKey(p.x(),p.z()),4,"finalization");
+                byte[] av=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.ACTOR_DIGEST_VERSION.getKey(p.x(),p.z()),1,"actor version");
+                byte[] actors=db.get(LevelDBActorStorage.getDigestKey(p.x(),p.z(),c.getDimensionData()),opt);
+                must(ver.length==1&&(ver[0]&255)==IChunk.VERSION&&fin.length==4&&ByteBuffer.wrap(fin).order(ByteOrder.LITTLE_ENDIAN).getInt()==2&&av.length==1&&av[0]==0&&actors!=null&&actors.length==0,"released native raw chunk/actor version "+p);
+                for(var unsupported:List.of(LevelDBKeyUtil.BLOCK_ENTITIES,LevelDBKeyUtil.ENTITIES,LevelDBKeyUtil.LEGACY_TERRAIN))
+                    must(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"released native unsupported actors/terrain "+p);
+                NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,m.ticks());
+                must(ColdPendingNativePreflight.terrainDigest(p,c,db,opt,true).equals(expected.get(p))&&ColdPendingNativePreflight.terrainDigest(p,c,db,opt,false).equals(expected.get(p)),
+                    "released native physical state differs "+p);
+            }
+        }
+        ColdBoundaryWalEvidence.verifySettledAgain(journal,proof,ColdBoundaryWalEvidence.AckMode.ALL);
+        must(!level.hasQueuedNormalUpdatesForNativeEnvelope(hold,physical.values()),"released native queue changed");
+        return proof;
+    }
     private static ColdBoundaryWalEvidence.SettledProof verifySettled(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
             InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,
             Map<ChunkPos,String> expected,GenerationEnvelopePhaseReceipt phase,boolean active,boolean pinned,ColdBoundaryWalEvidence.AckMode mode)throws IOException{

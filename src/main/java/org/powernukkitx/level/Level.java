@@ -3618,6 +3618,26 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     private final ThreadLocal<ColdGenerationReservation> coldGenerationAccess=new ThreadLocal<>();
     private volatile ColdNativeEnvelopeReservation coldNativeEnvelopeReservation;
     private final ThreadLocal<ColdNativeEnvelopeReservation> nativeEnvelopeAccess=new ThreadLocal<>();
+    private final ThreadLocal<ColdNativeEnvelopeReservation> nativeEnvelopeInitialization=new ThreadLocal<>();
+    /** Shared volatile gate: all exact members stay unavailable until every
+     * member's ordinary initialization and publication confirmation finishes. */
+    public static final class NativeEnvelopePublicationFence {
+        private volatile boolean open;
+        private NativeEnvelopePublicationFence(){}
+        public boolean isOpen(){return open;}
+    }
+    private boolean allowsNativeEnvelopeInitialization(IChunk chunk){
+        var scope=nativeEnvelopeInitialization.get();
+        return scope!=null&&chunk instanceof Chunk c&&scope.releasePreparing&&scope.durableReleased
+                &&scope.ownerThread==Thread.currentThread()&&scope.members.get(c.getIndex())==c;
+    }
+    @ApiStatus.Internal
+    public boolean allowsNativeEnvelopeRelease(Object token,Chunk c,GenerationPublicationHold hold,NativeEnvelopePublicationFence fence){
+        var scope=coldNativeEnvelopeReservation;
+        return scope!=null&&token==scope&&scope.releasePreparing&&!scope.durableReleased&&scope.releaseFence==fence
+                &&scope.ownerThread==Thread.currentThread()&&getServer().isPrimaryThread()&&scope.hold.equals(hold)
+                &&scope.members.get(c.getIndex())==c&&getPhysicalChunkIfLoaded(c.getX(),c.getZ())==c;
+    }
 
     /** Full exact V2 physical envelope retention, no activation or effect
      * ownership. A single exclusive Level reservation arbitrates even
@@ -3669,6 +3689,11 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private OwnedNormalUpdateBatch batch;
         private GenerationEnvelopePhaseReceipt runningPhase,requestedSettled,settledPhase;
         private OwnedNormalUpdateBatch.BeforeFirstEffect settlementWitness;
+        private boolean releaseAttempted,durableReleased;
+        private volatile boolean releasePreparing;
+        private NativeEnvelopePublicationFence releaseFence;
+        private GenerationEnvelopePhaseReceipt releasePhase;
+        private OwnedNormalUpdateBatch.BeforeFirstEffect releaseWitness;
         private ColdNativeEnvelopeReservation(Level level,GenerationPublicationHold hold,Map<Long,Chunk> members,Thread ownerThread){
             this.level=level;this.hold=hold;this.members=members;this.ownerThread=ownerThread;
         }
@@ -3847,6 +3872,92 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             if(settling||settledPhase==null||!settledPhase.equals(expected)||!effectsDrained())
                 throw new IllegalStateException("Native envelope SETTLED proof missing");
         }
+        /** Cold exact ACKed SETTLED only. No private native activation or
+         * effect replay. First atomically remove all serialized holds, verify
+         * independent storage/ACK evidence while a shared runtime gate stays
+         * closed, then initialize the whole group before opening that gate.
+         * Failure after possible durable release forbids this live capability
+         * from reopening; a fresh normal cold load is safe only because ACK
+         * and final terrain were durable before marker removal. */
+        public void releaseVerifiedAckedColdSettlement(GenerationEnvelopePhaseReceipt expected,
+                OwnedNormalUpdateBatch.BeforeFirstEffect verifyBefore,
+                OwnedNormalUpdateBatch.BeforeFirstEffect verifyAfter)throws Exception{
+            requireExact();Objects.requireNonNull(verifyBefore);Objects.requireNonNull(verifyAfter);
+            if(releaseAttempted||runningPhase!=null||expected==null||!expected.matches(hold)
+                    ||expected.phase()!=GenerationEnvelopePhaseReceipt.Phase.SETTLED
+                    ||!(level.getProvider() instanceof LevelDBProvider provider))
+                throw new IllegalStateException("Exact cold ACKed SETTLED release required");
+            for(var c:members.values())if(!expected.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY)))
+                throw new IllegalStateException("Cold release phase differs");
+            releaseAttempted=true;releasePhase=expected;releaseWitness=verifyBefore;
+            releaseWitness.run();
+            releaseFence=new NativeEnvelopePublicationFence();releasePreparing=true;
+            for(var c:members.values())c.armNativeEnvelopeGroupFence(this,hold,releaseFence);
+            requireReleaseAdmission();
+            provider.getStorage().releasePrivateNativeEnvelopeHoldDurable(this);
+            durableReleased=true;requireReleasedPhysical();
+            verifyAfter.run();requireReleasedPhysical();
+            finishColdEnvelopePublication();
+        }
+        @ApiStatus.Internal public void requireReleaseAdmission(){
+            requireExact();
+            if(!releasePreparing||durableReleased||releaseFence==null||releaseFence.isOpen()||releasePhase==null)
+                throw new IllegalStateException("Inactive native envelope release admission");
+            for(var c:members.values())if(!c.isNativeEnvelopeGroupFenced()||!releasePhase.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY)))
+                throw new IllegalStateException("Native envelope release gate/phase changed");
+        }
+        @ApiStatus.Internal public List<Chunk> releaseStorageMembers(){requireReleaseAdmission();return List.copyOf(members.values());}
+        @ApiStatus.Internal public GenerationPublicationHold releaseStorageHold(){requireReleaseAdmission();return hold;}
+        @ApiStatus.Internal public GenerationEnvelopePhaseReceipt releaseStoragePhase(){requireReleaseAdmission();return releasePhase;}
+        @ApiStatus.Internal public NativeEnvelopePublicationFence releaseStorageFence(){requireReleaseAdmission();return releaseFence;}
+        @ApiStatus.Internal public void verifyReleaseWitnessBeforeSync()throws Exception{
+            requireReleaseAdmission();releaseWitness.run();requireReleaseAdmission();
+        }
+        public void requireReleasedPhysical(){
+            requireThread();
+            if(!releasePreparing||!durableReleased||releaseFence==null||releaseFence.isOpen()||closed
+                    ||level.coldNativeEnvelopeReservation!=this||level.isClosing()||!level.getServer().getOnlinePlayers().isEmpty()||!level.getPlayers().isEmpty())
+                throw new IllegalStateException("Inactive group-fenced native release proof");
+            for(var e:members.entrySet()){
+                var c=e.getValue();
+                if(c.getIndex()!=e.getKey()||level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c||c.isInitiated()||c.isAvailable()
+                    ||!c.ownsColdNativeEnvelopePin(this)||!c.isNativeEnvelopeGroupFenced()||c.hasPersistentGenerationPublicationHold()
+                    ||c.getExtraData().contains(GenerationPublicationHold.EXTRA_DATA_KEY)||!releasePhase.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY))
+                    ||!c.isGenerationPublicationPending())
+                    throw new IllegalStateException("Released physical native envelope identity changed");
+            }
+            if(level.hasQueuedNormalUpdatesForNativeEnvelope(hold,members.values()))throw new IllegalStateException("Released native envelope queue changed");
+        }
+        private void finishColdEnvelopePublication(){
+            requireReleasedPhysical();
+            synchronized(level){
+                if(level.nativeEnvelopeInitialization.get()!=null)throw new IllegalStateException("Nested native envelope ordinary initialization");
+                level.nativeEnvelopeInitialization.set(this);
+                try{
+                    // All raw members initialize before any chunk-load event.
+                    for(var c:members.values())if(!level.initializeLoadedChunkData(c.getIndex(),c.getX(),c.getZ(),c,true))
+                        throw new IllegalStateException("Native envelope member ordinary initialization failed");
+                    for(var c:members.values()){
+                        if(!c.isInitiated()||c.isAvailable()||!c.isGenerationPublicationPending())
+                            throw new IllegalStateException("Native envelope ordinary init escaped group gate");
+                        level.notifyLoadedChunkLifecycle(c.getIndex(),c.getX(),c.getZ(),c);
+                    }
+                    for(var c:members.values())if(!c.confirmGenerationPublication())
+                        throw new IllegalStateException("Native envelope member publication confirmation failed");
+                    for(var c:members.values())if(c.isAvailable()||!c.isGenerationPublicationPending())
+                        throw new IllegalStateException("Native envelope shared gate opened early");
+                }finally{level.nativeEnvelopeInitialization.remove();}
+                // Volatile one-way group gate opens only after every member
+                // has completed ordinary init/confirmation.
+                releaseFence.open=true;
+                for(var c:members.values()){
+                    c.clearNativeEnvelopeGroupFence(this,releaseFence);
+                    c.unpinColdNativeEnvelopeCheckpoint(this);
+                }
+                closed=true;level.coldNativeEnvelopeReservation=null;
+                for(var c:members.values())level.chunkGenerationManager.onChunkLoaded(c);
+            }
+        }
         public void finishEffectOwnerInspection(){
             requireInspection();
             for(var c:members.values())if(isEffectRole(c))c.cancelColdGenerationActivation(this);
@@ -3855,7 +3966,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         @Override public void close(){
             requireThread();synchronized(level){
                 if(closed)return;
-                if(inspectionActive||activationPreparing)throw new IllegalStateException("Explicit effect inspection completion required");
+                if(inspectionActive||activationPreparing||releasePreparing)throw new IllegalStateException("Explicit effect inspection/release completion required");
                 if(level.coldNativeEnvelopeReservation!=this)throw new IllegalStateException("Foreign cold native envelope reservation");
                 // Pin identity is independently checked by each member; do not
                 // require the observations to remain valid to release a failed probe.
@@ -6973,7 +7084,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         IChunk chunk = this.getPhysicalChunkIfLoaded(chunkX, chunkZ);
 
         if (chunk instanceof Chunk concreteChunk
-                && (!concreteChunk.isStorageResolved() || !concreteChunk.isInitiated())) {
+                && (!concreteChunk.isStorageResolved() || !concreteChunk.isInitiated()
+                ||concreteChunk.isNativeEnvelopeGroupFenced()&&!allowsNativeEnvelopeInitialization(chunk))) {
             return null;
         }
 
@@ -7851,6 +7963,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         if (chunk == null) {
             chunk = this.forceLoadChunk(index, chunkX, chunkZ, create);
         } else if (isColdGenerationHeld(chunk)) {
+            if(allowsNativeEnvelopeInitialization(chunk)&&chunk.isInitiated())return chunk;
             if(create)throw new IllegalStateException("Persistently held generation chunk requires explicit recovery");
             return null;
         } else if (!chunk.isInitiated()
@@ -7884,7 +7997,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
 
     public CompletableFuture<IChunk> getChunkAsync(int chunkX, int chunkZ, boolean create) {
-        if(hasPrivateColdAccess())return CompletableFuture.failedFuture(new IllegalStateException("Asynchronous private cold access refused"));
+        if(hasPrivateColdAccess()||nativeEnvelopeInitialization.get()!=null)return CompletableFuture.failedFuture(new IllegalStateException("Asynchronous private cold access refused"));
         if (this.closing.get()) {
             return CompletableFuture.failedFuture(new RejectedExecutionException("Level is closing"));
         }
@@ -7966,7 +8079,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         long index = Level.chunkHash(x, z);
         IChunk loaded = this.requireProvider().getLoadedChunk(index);
         if (loaded != null) {
-            return !isColdGenerationHeld(loaded);
+            return !isColdGenerationHeld(loaded)||allowsNativeEnvelopeInitialization(loaded)&&loaded.isInitiated();
         }
         return forceLoadChunk(index, x, z, generate) != null;
     }
@@ -7978,7 +8091,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     /** Raw held data is available only through physical/explicit recovery APIs,
      * not the normal cold initialization or public chunk lookup path. */
     private static boolean isColdGenerationHeld(IChunk chunk){
-        return chunk instanceof Chunk concrete&&(concrete.hasPrivateColdGenerationRuntime()||concrete.hasPersistentGenerationPublicationHold()&&!concrete.isInitiated());
+        return chunk instanceof Chunk concrete&&(concrete.hasPrivateColdGenerationRuntime()||concrete.isNativeEnvelopeGroupFenced()||concrete.hasPersistentGenerationPublicationHold()&&!concrete.isInitiated());
     }
 
     /**
@@ -8014,7 +8127,14 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     }
 
     private boolean initializeLoadedChunk(long index, int x, int z, IChunk chunk) {
-        if (!isChunkStorageResolved(chunk) || chunk.isInitiated() || isColdGenerationHeld(chunk)) return false;
+        if(!initializeLoadedChunkData(index,x,z,chunk,false))return false;
+        notifyLoadedChunkLifecycle(index,x,z,chunk);return true;
+    }
+    private boolean initializeLoadedChunkData(long index,int x,int z,IChunk chunk,boolean releaseOwned){
+        if(!isChunkStorageResolved(chunk)||chunk.isInitiated()||isColdGenerationHeld(chunk)&&!releaseOwned)return false;
+        if(releaseOwned&&(!allowsNativeEnvelopeInitialization(chunk)||!(chunk instanceof Chunk concrete)
+                ||concrete.hasPersistentGenerationPublicationHold()||concrete.hasPrivateColdGenerationRuntime()||!concrete.isNativeEnvelopeGroupFenced()))
+            throw new IllegalStateException("Foreign native envelope ordinary init");
 
         if (chunk.getProvider() == null) {
             this.unloadChunk(x, z, false);
@@ -8027,6 +8147,9 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             if (!chunk.isInitiated()) return false;
         }
 
+        return true;
+    }
+    private void notifyLoadedChunkLifecycle(long index,int x,int z,IChunk chunk){
         NeighborAwareChunkUpgrader.tryUpgradeAround(this, x, z);
         StructureNeighborUpdates.retryAround(this, x, z);
         this.tickChunkCacheDirty = true;
@@ -8045,7 +8168,6 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             this.unloadQueue.put(index, (Long) System.currentTimeMillis());
         }
 
-        return true;
     }
 
     private IChunk forceLoadChunk(long index, int x, int z, boolean generate) {
@@ -8061,6 +8183,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             return chunk;
         }
         if(isColdGenerationHeld(chunk)){
+            if(allowsNativeEnvelopeInitialization(chunk)&&chunk.isInitiated())return chunk;
             if(generate)throw new IllegalStateException("Persistently held generation chunk requires explicit recovery");
             return null;
         }

@@ -639,6 +639,58 @@ public final class LevelDBStorage {
         return settled;
     }
 
+    /** Cold ACKed SETTLED V2 serialized hold removal. Exactly one
+     * synchronous metadata-only batch for the entire envelope, never native
+     * terrain serialization. The runtime fence/physical pins stay closed
+     * during independent readback and subsequent ordinary initialization. */
+    public synchronized void releasePrivateNativeEnvelopeHoldDurable(Level.ColdNativeEnvelopeReservation reservation)throws Exception{
+        var group=reservation.releaseStorageMembers();var hold=reservation.releaseStorageHold();
+        var phase=reservation.releaseStoragePhase();var fence=reservation.releaseStorageFence();
+        if(group.size()!=hold.owners().size()||!phase.matches(hold)||phase.phase()!=GenerationEnvelopePhaseReceipt.Phase.SETTLED)
+            throw new IOException("Incomplete native envelope release group");
+        var metadata=new HashMap<Chunk,CompoundTag>();
+        try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            for(var c:group){
+                if(!(c.getProvider() instanceof LevelDBProvider provider)||provider.getStorage()!=this
+                        ||!c.requireGenerationPublicationHold().equals(hold)||!c.isColdHeldRuntimeContentFrozen())
+                    throw new IOException("Foreign held native envelope release member");
+                byte[] key=LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData());
+                byte[] raw=db.get(key,opt);
+                if(raw==null||raw.length==0||raw.length>1024*1024)throw new IOException("Missing held SETTLED release metadata");
+                try(var input=new ByteArrayInputStream(raw);var reader=NbtUtils.createReader(input)){
+                    Object value=reader.readTag();
+                    if(!(value instanceof NbtMap map)||input.available()!=0||!map.equals(c.getExtraData().toNetwork())
+                            ||!phase.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY)))
+                        throw new IOException("Native raw/live ACKed SETTLED metadata differs");
+                    var next=c.getExtraData().copy();next.remove(GenerationPublicationHold.EXTRA_DATA_KEY);metadata.put(c,next);
+                }
+            }
+        }
+        try(var batch=createBatch()){
+            for(var c:group){
+                var old=metadata.get(c).copy().putString(GenerationPublicationHold.EXTRA_DATA_KEY,hold.encode());
+                if(!old.toNetwork().equals(c.getExtraData().toNetwork()))throw new IOException("Native envelope release metadata changed");
+                batch.put(LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData()),LevelDBChunkSerializer.INSTANCE.writeBigEndian(metadata.get(c)));
+            }
+            reservation.verifyReleaseWitnessBeforeSync();writeBatch(batch,true);
+        }
+        // Never re-arm a potentially already removed serialized hold.
+        for(var c:group)c.completeColdNativeEnvelopeRelease(reservation,hold,fence);
+        try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            for(var c:group){
+                byte[] raw=db.get(LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData()),opt);
+                if(raw==null||raw.length==0||raw.length>1024*1024)throw new IOException("Missing native envelope release readback");
+                try(var input=new ByteArrayInputStream(raw);var reader=NbtUtils.createReader(input)){
+                    Object value=reader.readTag();
+                    if(!(value instanceof NbtMap map)||input.available()!=0||!map.equals(metadata.get(c).toNetwork())||!map.equals(c.getExtraData().toNetwork()))
+                        throw new IOException("Native envelope released metadata readback differs");
+                }
+            }
+        }
+    }
+
     private record GroupSaveState(IChunk chunk, long biomeVersion, long scheduledVersion,
                                   long randomVersion, LevelChunkMetaData metadata) {}
 

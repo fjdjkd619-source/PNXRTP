@@ -1,0 +1,336 @@
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -3622,6 +3622,26 @@
+     private final ThreadLocal<ColdGenerationReservation> coldGenerationAccess=new ThreadLocal<>();
+     private volatile ColdNativeEnvelopeReservation coldNativeEnvelopeReservation;
+     private final ThreadLocal<ColdNativeEnvelopeReservation> nativeEnvelopeAccess=new ThreadLocal<>();
++    private final ThreadLocal<ColdNativeEnvelopeReservation> nativeEnvelopeInitialization=new ThreadLocal<>();
++    /** Shared volatile gate: all exact members stay unavailable until every
++     * member's ordinary initialization and publication confirmation finishes. */
++    public static final class NativeEnvelopePublicationFence {
++        private volatile boolean open;
++        private NativeEnvelopePublicationFence(){}
++        public boolean isOpen(){return open;}
++    }
++    private boolean allowsNativeEnvelopeInitialization(IChunk chunk){
++        var scope=nativeEnvelopeInitialization.get();
++        return scope!=null&&chunk instanceof Chunk c&&scope.releasePreparing&&scope.durableReleased
++                &&scope.ownerThread==Thread.currentThread()&&scope.members.get(c.getIndex())==c;
++    }
++    @ApiStatus.Internal
++    public boolean allowsNativeEnvelopeRelease(Object token,Chunk c,GenerationPublicationHold hold,NativeEnvelopePublicationFence fence){
++        var scope=coldNativeEnvelopeReservation;
++        return scope!=null&&token==scope&&scope.releasePreparing&&!scope.durableReleased&&scope.releaseFence==fence
++                &&scope.ownerThread==Thread.currentThread()&&getServer().isPrimaryThread()&&scope.hold.equals(hold)
++                &&scope.members.get(c.getIndex())==c&&getPhysicalChunkIfLoaded(c.getX(),c.getZ())==c;
++    }
+
+     /** Full exact V2 physical envelope retention, no activation or effect
+      * ownership. A single exclusive Level reservation arbitrates even
+@@ -3673,6 +3693,11 @@
+         private OwnedNormalUpdateBatch batch;
+         private GenerationEnvelopePhaseReceipt runningPhase,requestedSettled,settledPhase;
+         private OwnedNormalUpdateBatch.BeforeFirstEffect settlementWitness;
++        private boolean releaseAttempted,durableReleased;
++        private volatile boolean releasePreparing;
++        private NativeEnvelopePublicationFence releaseFence;
++        private GenerationEnvelopePhaseReceipt releasePhase;
++        private OwnedNormalUpdateBatch.BeforeFirstEffect releaseWitness;
+         private ColdNativeEnvelopeReservation(Level level,GenerationPublicationHold hold,Map<Long,Chunk> members,Thread ownerThread){
+             this.level=level;this.hold=hold;this.members=members;this.ownerThread=ownerThread;
+         }
+@@ -3851,6 +3876,92 @@
+             if(settling||settledPhase==null||!settledPhase.equals(expected)||!effectsDrained())
+                 throw new IllegalStateException("Native envelope SETTLED proof missing");
+         }
++        /** Cold exact ACKed SETTLED only. No private native activation or
++         * effect replay. First atomically remove all serialized holds, verify
++         * independent storage/ACK evidence while a shared runtime gate stays
++         * closed, then initialize the whole group before opening that gate.
++         * Failure after possible durable release forbids this live capability
++         * from reopening; a fresh normal cold load is safe only because ACK
++         * and final terrain were durable before marker removal. */
++        public void releaseVerifiedAckedColdSettlement(GenerationEnvelopePhaseReceipt expected,
++                OwnedNormalUpdateBatch.BeforeFirstEffect verifyBefore,
++                OwnedNormalUpdateBatch.BeforeFirstEffect verifyAfter)throws Exception{
++            requireExact();Objects.requireNonNull(verifyBefore);Objects.requireNonNull(verifyAfter);
++            if(releaseAttempted||runningPhase!=null||expected==null||!expected.matches(hold)
++                    ||expected.phase()!=GenerationEnvelopePhaseReceipt.Phase.SETTLED
++                    ||!(level.getProvider() instanceof LevelDBProvider provider))
++                throw new IllegalStateException("Exact cold ACKed SETTLED release required");
++            for(var c:members.values())if(!expected.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY)))
++                throw new IllegalStateException("Cold release phase differs");
++            releaseAttempted=true;releasePhase=expected;releaseWitness=verifyBefore;
++            releaseWitness.run();
++            releaseFence=new NativeEnvelopePublicationFence();releasePreparing=true;
++            for(var c:members.values())c.armNativeEnvelopeGroupFence(this,hold,releaseFence);
++            requireReleaseAdmission();
++            provider.getStorage().releasePrivateNativeEnvelopeHoldDurable(this);
++            durableReleased=true;requireReleasedPhysical();
++            verifyAfter.run();requireReleasedPhysical();
++            finishColdEnvelopePublication();
++        }
++        @ApiStatus.Internal public void requireReleaseAdmission(){
++            requireExact();
++            if(!releasePreparing||durableReleased||releaseFence==null||releaseFence.isOpen()||releasePhase==null)
++                throw new IllegalStateException("Inactive native envelope release admission");
++            for(var c:members.values())if(!c.isNativeEnvelopeGroupFenced()||!releasePhase.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY)))
++                throw new IllegalStateException("Native envelope release gate/phase changed");
++        }
++        @ApiStatus.Internal public List<Chunk> releaseStorageMembers(){requireReleaseAdmission();return List.copyOf(members.values());}
++        @ApiStatus.Internal public GenerationPublicationHold releaseStorageHold(){requireReleaseAdmission();return hold;}
++        @ApiStatus.Internal public GenerationEnvelopePhaseReceipt releaseStoragePhase(){requireReleaseAdmission();return releasePhase;}
++        @ApiStatus.Internal public NativeEnvelopePublicationFence releaseStorageFence(){requireReleaseAdmission();return releaseFence;}
++        @ApiStatus.Internal public void verifyReleaseWitnessBeforeSync()throws Exception{
++            requireReleaseAdmission();releaseWitness.run();requireReleaseAdmission();
++        }
++        public void requireReleasedPhysical(){
++            requireThread();
++            if(!releasePreparing||!durableReleased||releaseFence==null||releaseFence.isOpen()||closed
++                    ||level.coldNativeEnvelopeReservation!=this||level.isClosing()||!level.getServer().getOnlinePlayers().isEmpty()||!level.getPlayers().isEmpty())
++                throw new IllegalStateException("Inactive group-fenced native release proof");
++            for(var e:members.entrySet()){
++                var c=e.getValue();
++                if(c.getIndex()!=e.getKey()||level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c||c.isInitiated()||c.isAvailable()
++                    ||!c.ownsColdNativeEnvelopePin(this)||!c.isNativeEnvelopeGroupFenced()||c.hasPersistentGenerationPublicationHold()
++                    ||c.getExtraData().contains(GenerationPublicationHold.EXTRA_DATA_KEY)||!releasePhase.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY))
++                    ||!c.isGenerationPublicationPending())
++                    throw new IllegalStateException("Released physical native envelope identity changed");
++            }
++            if(level.hasQueuedNormalUpdatesForNativeEnvelope(hold,members.values()))throw new IllegalStateException("Released native envelope queue changed");
++        }
++        private void finishColdEnvelopePublication(){
++            requireReleasedPhysical();
++            synchronized(level){
++                if(level.nativeEnvelopeInitialization.get()!=null)throw new IllegalStateException("Nested native envelope ordinary initialization");
++                level.nativeEnvelopeInitialization.set(this);
++                try{
++                    // All raw members initialize before any chunk-load event.
++                    for(var c:members.values())if(!level.initializeLoadedChunkData(c.getIndex(),c.getX(),c.getZ(),c,true))
++                        throw new IllegalStateException("Native envelope member ordinary initialization failed");
++                    for(var c:members.values()){
++                        if(!c.isInitiated()||c.isAvailable()||!c.isGenerationPublicationPending())
++                            throw new IllegalStateException("Native envelope ordinary init escaped group gate");
++                        level.notifyLoadedChunkLifecycle(c.getIndex(),c.getX(),c.getZ(),c);
++                    }
++                    for(var c:members.values())if(!c.confirmGenerationPublication())
++                        throw new IllegalStateException("Native envelope member publication confirmation failed");
++                    for(var c:members.values())if(c.isAvailable()||!c.isGenerationPublicationPending())
++                        throw new IllegalStateException("Native envelope shared gate opened early");
++                }finally{level.nativeEnvelopeInitialization.remove();}
++                // Volatile one-way group gate opens only after every member
++                // has completed ordinary init/confirmation.
++                releaseFence.open=true;
++                for(var c:members.values()){
++                    c.clearNativeEnvelopeGroupFence(this,releaseFence);
++                    c.unpinColdNativeEnvelopeCheckpoint(this);
++                }
++                closed=true;level.coldNativeEnvelopeReservation=null;
++                for(var c:members.values())level.chunkGenerationManager.onChunkLoaded(c);
++            }
++        }
+         public void finishEffectOwnerInspection(){
+             requireInspection();
+             for(var c:members.values())if(isEffectRole(c))c.cancelColdGenerationActivation(this);
+@@ -3859,7 +3970,7 @@
+         @Override public void close(){
+             requireThread();synchronized(level){
+                 if(closed)return;
+-                if(inspectionActive||activationPreparing)throw new IllegalStateException("Explicit effect inspection completion required");
++                if(inspectionActive||activationPreparing||releasePreparing)throw new IllegalStateException("Explicit effect inspection/release completion required");
+                 if(level.coldNativeEnvelopeReservation!=this)throw new IllegalStateException("Foreign cold native envelope reservation");
+                 // Pin identity is independently checked by each member; do not
+                 // require the observations to remain valid to release a failed probe.
+@@ -6987,7 +7098,8 @@
+         IChunk chunk = this.getPhysicalChunkIfLoaded(chunkX, chunkZ);
+
+         if (chunk instanceof Chunk concreteChunk
+-                && (!concreteChunk.isStorageResolved() || !concreteChunk.isInitiated())) {
++                && (!concreteChunk.isStorageResolved() || !concreteChunk.isInitiated()
++                ||concreteChunk.isNativeEnvelopeGroupFenced()&&!allowsNativeEnvelopeInitialization(chunk))) {
+             return null;
+         }
+
+@@ -7865,6 +7977,7 @@
+         if (chunk == null) {
+             chunk = this.forceLoadChunk(index, chunkX, chunkZ, create);
+         } else if (isColdGenerationHeld(chunk)) {
++            if(allowsNativeEnvelopeInitialization(chunk)&&chunk.isInitiated())return chunk;
+             if(create)throw new IllegalStateException("Persistently held generation chunk requires explicit recovery");
+             return null;
+         } else if (!chunk.isInitiated()
+@@ -7898,7 +8011,7 @@
+
+
+     public CompletableFuture<IChunk> getChunkAsync(int chunkX, int chunkZ, boolean create) {
+-        if(hasPrivateColdAccess())return CompletableFuture.failedFuture(new IllegalStateException("Asynchronous private cold access refused"));
++        if(hasPrivateColdAccess()||nativeEnvelopeInitialization.get()!=null)return CompletableFuture.failedFuture(new IllegalStateException("Asynchronous private cold access refused"));
+         if (this.closing.get()) {
+             return CompletableFuture.failedFuture(new RejectedExecutionException("Level is closing"));
+         }
+@@ -7980,7 +8093,7 @@
+         long index = Level.chunkHash(x, z);
+         IChunk loaded = this.requireProvider().getLoadedChunk(index);
+         if (loaded != null) {
+-            return !isColdGenerationHeld(loaded);
++            return !isColdGenerationHeld(loaded)||allowsNativeEnvelopeInitialization(loaded)&&loaded.isInitiated();
+         }
+         return forceLoadChunk(index, x, z, generate) != null;
+     }
+@@ -7992,7 +8105,7 @@
+     /** Raw held data is available only through physical/explicit recovery APIs,
+      * not the normal cold initialization or public chunk lookup path. */
+     private static boolean isColdGenerationHeld(IChunk chunk){
+-        return chunk instanceof Chunk concrete&&(concrete.hasPrivateColdGenerationRuntime()||concrete.hasPersistentGenerationPublicationHold()&&!concrete.isInitiated());
++        return chunk instanceof Chunk concrete&&(concrete.hasPrivateColdGenerationRuntime()||concrete.isNativeEnvelopeGroupFenced()||concrete.hasPersistentGenerationPublicationHold()&&!concrete.isInitiated());
+     }
+
+     /**
+@@ -8028,7 +8141,14 @@
+     }
+
+     private boolean initializeLoadedChunk(long index, int x, int z, IChunk chunk) {
+-        if (!isChunkStorageResolved(chunk) || chunk.isInitiated() || isColdGenerationHeld(chunk)) return false;
++        if(!initializeLoadedChunkData(index,x,z,chunk,false))return false;
++        notifyLoadedChunkLifecycle(index,x,z,chunk);return true;
++    }
++    private boolean initializeLoadedChunkData(long index,int x,int z,IChunk chunk,boolean releaseOwned){
++        if(!isChunkStorageResolved(chunk)||chunk.isInitiated()||isColdGenerationHeld(chunk)&&!releaseOwned)return false;
++        if(releaseOwned&&(!allowsNativeEnvelopeInitialization(chunk)||!(chunk instanceof Chunk concrete)
++                ||concrete.hasPersistentGenerationPublicationHold()||concrete.hasPrivateColdGenerationRuntime()||!concrete.isNativeEnvelopeGroupFenced()))
++            throw new IllegalStateException("Foreign native envelope ordinary init");
+
+         if (chunk.getProvider() == null) {
+             this.unloadChunk(x, z, false);
+@@ -8041,6 +8161,9 @@
+             if (!chunk.isInitiated()) return false;
+         }
+
++        return true;
++    }
++    private void notifyLoadedChunkLifecycle(long index,int x,int z,IChunk chunk){
+         NeighborAwareChunkUpgrader.tryUpgradeAround(this, x, z);
+         StructureNeighborUpdates.retryAround(this, x, z);
+         this.tickChunkCacheDirty = true;
+@@ -8059,7 +8182,6 @@
+             this.unloadQueue.put(index, (Long) System.currentTimeMillis());
+         }
+
+-        return true;
+     }
+
+     private IChunk forceLoadChunk(long index, int x, int z, boolean generate) {
+@@ -8075,6 +8197,7 @@
+             return chunk;
+         }
+         if(isColdGenerationHeld(chunk)){
++            if(allowsNativeEnvelopeInitialization(chunk)&&chunk.isInitiated())return chunk;
+             if(generate)throw new IllegalStateException("Persistently held generation chunk requires explicit recovery");
+             return null;
+         }
+--- a/src/main/java/org/powernukkitx/level/format/Chunk.java
++++ b/src/main/java/org/powernukkitx/level/format/Chunk.java
+@@ -159,6 +159,7 @@
+     // Runtime-only pin for a verified cold recovery reservation. Never a publication or effect permission.
+     private volatile Object coldRecoveryPin;
+     private boolean coldNativeEnvelopePin;
++    private volatile Level.NativeEnvelopePublicationFence nativeEnvelopeGroupFence;
+     private volatile Object warmGenerationCheckpointPin;
+     private ColdFrozenQueues warmCheckpointQueues;
+     private record ColdFrozenQueues(BlockUpdateScheduler.FrozenQueueStamp scheduled,
+@@ -483,7 +484,34 @@
+     /** Storage COMPLETE is necessary for durable writes, not sufficient for publication. */
+     @ApiStatus.Internal
+     public boolean isGenerationPublicationPending() {
+-        return generationPublicationPending || persistentGenerationHold || privateColdRecoveryRuntime;
++        return generationPublicationPending || persistentGenerationHold || privateColdRecoveryRuntime || isNativeEnvelopeGroupFenced();
++    }
++
++    @ApiStatus.Internal public boolean isNativeEnvelopeGroupFenced(){
++        var fence=nativeEnvelopeGroupFence;return fence!=null&&!fence.isOpen();
++    }
++    @ApiStatus.Internal
++    public synchronized void armNativeEnvelopeGroupFence(Object token,GenerationPublicationHold hold,Level.NativeEnvelopePublicationFence fence){
++        if(nativeEnvelopeGroupFence!=null||fence==null||fence.isOpen()||!matchesColdNativeEnvelopeCheckpoint(token,hold)
++                ||!getLevel().allowsNativeEnvelopeRelease(token,this,hold,fence))
++            throw new IllegalStateException("Native envelope shared publication fence refused");
++        nativeEnvelopeGroupFence=fence;
++    }
++    /** Exact serialized marker removal succeeded; leave runtime shared fence
++     * and physical pin closed. No ordinary init or availability yet. */
++    @ApiStatus.Internal
++    public synchronized void completeColdNativeEnvelopeRelease(Object token,GenerationPublicationHold hold,Level.NativeEnvelopePublicationFence fence){
++        if(nativeEnvelopeGroupFence!=fence||!isNativeEnvelopeGroupFenced()||!matchesColdNativeEnvelopeCheckpoint(token,hold)
++                ||!getLevel().allowsNativeEnvelopeRelease(token,this,hold,fence))
++            throw new IllegalStateException("Native envelope completed release refused");
++        extraData.remove(GenerationPublicationHold.EXTRA_DATA_KEY);persistentGenerationHold=false;
++        generationPublicationPending=true;available=false;
++    }
++    @ApiStatus.Internal
++    public synchronized void clearNativeEnvelopeGroupFence(Object token,Level.NativeEnvelopePublicationFence fence){
++        if(!ownsColdNativeEnvelopePin(token)||nativeEnvelopeGroupFence!=fence||!fence.isOpen()||persistentGenerationHold||generationPublicationPending||!isInitiated())
++            throw new IllegalStateException("Native envelope shared fence still closed");
++        nativeEnvelopeGroupFence=null;
+     }
+
+     /** Durable group ownership prevents the ordinary cold-load/publication lifecycle. */
+--- a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
++++ b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
+@@ -639,5 +639,57 @@
+         return settled;
+     }
+
++    /** Cold ACKed SETTLED V2 serialized hold removal. Exactly one
++     * synchronous metadata-only batch for the entire envelope, never native
++     * terrain serialization. The runtime fence/physical pins stay closed
++     * during independent readback and subsequent ordinary initialization. */
++    public synchronized void releasePrivateNativeEnvelopeHoldDurable(Level.ColdNativeEnvelopeReservation reservation)throws Exception{
++        var group=reservation.releaseStorageMembers();var hold=reservation.releaseStorageHold();
++        var phase=reservation.releaseStoragePhase();var fence=reservation.releaseStorageFence();
++        if(group.size()!=hold.owners().size()||!phase.matches(hold)||phase.phase()!=GenerationEnvelopePhaseReceipt.Phase.SETTLED)
++            throw new IOException("Incomplete native envelope release group");
++        var metadata=new HashMap<Chunk,CompoundTag>();
++        try(var snapshot=db.getSnapshot()){
++            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
++            for(var c:group){
++                if(!(c.getProvider() instanceof LevelDBProvider provider)||provider.getStorage()!=this
++                        ||!c.requireGenerationPublicationHold().equals(hold)||!c.isColdHeldRuntimeContentFrozen())
++                    throw new IOException("Foreign held native envelope release member");
++                byte[] key=LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData());
++                byte[] raw=db.get(key,opt);
++                if(raw==null||raw.length==0||raw.length>1024*1024)throw new IOException("Missing held SETTLED release metadata");
++                try(var input=new ByteArrayInputStream(raw);var reader=NbtUtils.createReader(input)){
++                    Object value=reader.readTag();
++                    if(!(value instanceof NbtMap map)||input.available()!=0||!map.equals(c.getExtraData().toNetwork())
++                            ||!phase.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY)))
++                        throw new IOException("Native raw/live ACKed SETTLED metadata differs");
++                    var next=c.getExtraData().copy();next.remove(GenerationPublicationHold.EXTRA_DATA_KEY);metadata.put(c,next);
++                }
++            }
++        }
++        try(var batch=createBatch()){
++            for(var c:group){
++                var old=metadata.get(c).copy().putString(GenerationPublicationHold.EXTRA_DATA_KEY,hold.encode());
++                if(!old.toNetwork().equals(c.getExtraData().toNetwork()))throw new IOException("Native envelope release metadata changed");
++                batch.put(LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData()),LevelDBChunkSerializer.INSTANCE.writeBigEndian(metadata.get(c)));
++            }
++            reservation.verifyReleaseWitnessBeforeSync();writeBatch(batch,true);
++        }
++        // Never re-arm a potentially already removed serialized hold.
++        for(var c:group)c.completeColdNativeEnvelopeRelease(reservation,hold,fence);
++        try(var snapshot=db.getSnapshot()){
++            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
++            for(var c:group){
++                byte[] raw=db.get(LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData()),opt);
++                if(raw==null||raw.length==0||raw.length>1024*1024)throw new IOException("Missing native envelope release readback");
++                try(var input=new ByteArrayInputStream(raw);var reader=NbtUtils.createReader(input)){
++                    Object value=reader.readTag();
++                    if(!(value instanceof NbtMap map)||input.available()!=0||!map.equals(metadata.get(c).toNetwork())||!map.equals(c.getExtraData().toNetwork()))
++                        throw new IOException("Native envelope released metadata readback differs");
++                }
++            }
++        }
++    }
++
+     private record GroupSaveState(IChunk chunk, long biomeVersion, long scheduledVersion,
+                                   long randomVersion, LevelChunkMetaData metadata) {}

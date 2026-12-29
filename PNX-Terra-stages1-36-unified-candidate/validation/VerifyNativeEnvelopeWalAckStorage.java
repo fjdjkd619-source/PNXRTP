@@ -28,8 +28,8 @@ public final class VerifyNativeEnvelopeWalAckStorage {
         return events;
     }
     public static void main(String[] args)throws Exception{
-        if(args.length!=4||!Set.of("exact","no-ack-after-mutation").contains(args[0]))
-            throw new IllegalArgumentException("exact|no-ack-after-mutation original WAL result WAL receipt TSV");
+        if(args.length!=4||!Set.of("exact","no-ack-after-mutation","stale-after-ack").contains(args[0]))
+            throw new IllegalArgumentException("exact|no-ack-after-mutation|stale-after-ack original WAL result WAL receipt TSV");
         byte[] source=Files.readAllBytes(Path.of(args[1])),result=Files.readAllBytes(Path.of(args[2]));
         must(result.length>=source.length&&Arrays.equals(source,Arrays.copyOf(result,source.length)),"original source WAL prefix changed");
         var original=frames(source);var actual=frames(result);
@@ -50,7 +50,8 @@ public final class VerifyNativeEnvelopeWalAckStorage {
             must(actual.stream().noneMatch(JournalEvent.ChunkApplied.class::isInstance),"unexpected ACK after rejected mutation");
             System.out.printf("RAW_NATIVE_ENVELOPE_WAL_NO_ACK sourceFrames=%d actualFrames=%d CRC=all%n",original.size(),actual.size());return;
         }
-        must(actual.size()==original.size()+targets.size(),"wrong envelope ACK frame count");
+        boolean stale=args[0].equals("stale-after-ack");
+        must(actual.size()==original.size()+targets.size()+(stale?1:0),"wrong envelope ACK frame count");
         var order=new ArrayList<>(targets);
         for(int i=0;i<order.size();i++){
             var event=actual.get(original.size()+i);var p=order.get(i);
@@ -58,6 +59,17 @@ public final class VerifyNativeEnvelopeWalAckStorage {
             var ack=(JournalEvent.ChunkApplied)event;
             var digest=PlacementDigest.compute(placements.stream().filter(r->r.targetChunks().contains(p)).toList(),p);
             must(ack.target().equals(p)&&ack.worldKey().equals(world)&&ack.digest().equals(digest),"wrong exact ACK "+p);
+        }
+        if(stale){
+            must(actual.getLast() instanceof JournalEvent.PlacementCommitted,"stale negative missing isolated placement");
+            var changed=((JournalEvent.PlacementCommitted)actual.getLast()).record();
+            must(world.equals(changed.key().worldKey())&&completed.contains(changed.key().anchor())&&changed.targetChunks().size()==1,"stale negative source shape");
+            var target=changed.targetChunks().iterator().next();must(targets.contains(target),"stale negative target outside envelope");
+            var oldDigest=PlacementDigest.compute(placements.stream().filter(r->r.targetChunks().contains(target)).toList(),target);
+            placements.add(changed);var newDigest=PlacementDigest.compute(placements.stream().filter(r->r.targetChunks().contains(target)).toList(),target);
+            must(!oldDigest.equals(newDigest),"stale negative did not change projection");
+            System.out.printf("RAW_NATIVE_ENVELOPE_STALE_ACK_PASS oldACK=12 changedProjection=%s additionalACK=0 CRC=all fullFrames=%d%n",target,actual.size());
+            return;
         }
         System.out.printf("RAW_NATIVE_ENVELOPE_WAL_ACK_PASS sourceFrames=%d ACK=12 fullFrames=%d CRC=all exactDigests=12 sha256=%s%n",
             original.size(),actual.size(),HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(result)));

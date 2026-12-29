@@ -39,6 +39,9 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static final boolean ENVELOPE_DISPATCH=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeDispatchTest");
     static final boolean ENVELOPE_SETTLED=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeSettledTest");
     static final boolean ENVELOPE_ACK=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeAckTest");
+    static final boolean ENVELOPE_RELEASE=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeReleaseTest");
+    static final boolean ENVELOPE_RELEASE_CRASH=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeReleaseCrashTest");
+    static final boolean ENVELOPE_RELEASE_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeReleaseMutationTest");
     static final boolean ENVELOPE_ACK_PREFIX=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeAckPrefixTest");
     static final boolean ENVELOPE_ACK_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeAckMutationTest");
     static final boolean ENVELOPE_SETTLED_SOURCE_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeSettledSourceMutationTest");
@@ -192,6 +195,10 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
         var futures=ALL.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
         CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{
             try{
+                if(ENVELOPE_RELEASE&&Files.exists(Path.of(".native-envelope-released-reopen"))){
+                    yes(error==null&&futures.stream().allMatch(f->f.isDone()&&!f.isCompletedExceptionally()),"released cold envelope not publicly COMPLETE");
+                    verifyEnvelopeReleasedPublic(level,gen,readIndependentFinal(),true);return;
+                }
                 yes(error!=null&&futures.stream().allMatch(CompletableFuture::isCompletedExceptionally),"native envelope member escaped public COMPLETE");
                 var lines=Files.readAllLines(Path.of("native-envelope-pending.tsv"));
                 var receipt=InitialPhysicsNativeFrontierReceipt.decode(lines.getFirst());yes(lines.size()==ALL.size()+1,"complete independent physical proof");
@@ -213,10 +220,48 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                         if(ENVELOPE_ACK){
                             long before=j.stats().appliedChunkCount();
                             yes(before==(ENVELOPE_ACK_PREFIX?5:12),"unexpected actual cold ACK prefix "+before);
+                            if(Files.exists(Path.of(".native-envelope-release-physical-mutation"))){
+                                try{NativeFrontierCheckpoint.releaseRecoveredAckedFixture(level,j,world,REQUESTED,receipt,physical,members,expected,()->{throw new AssertionError("altered physical release callback entered");});
+                                    throw new AssertionError("altered ACKed physical release accepted");}
+                                catch(IOException refused){yes(refused.getMessage().contains("raw/live independent SETTLED terrain differs"),"unexpected physical release refusal "+refused);}
+                                yes(j.stats().appliedChunkCount()==12&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"altered ACKed physical release escaped hold");
+                                getLogger().info("ACTUAL_NATIVE_ENVELOPE_RELEASE_PHYSICAL_MUTATION_REFUSED ACK=12 all held pins=0 no replay");return;
+                            }
                             var ack=NativeFrontierCheckpoint.acknowledgeRecoveredSettledFixture(level,j,world,REQUESTED,receipt,physical,members,expected);
                             yes(ack.sequences().size()==ALL.size()&&j.stats().appliedChunkCount()==ALL.size(),"cold exact envelope ACK recovery incomplete");
                             yes(physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.hasPrivateColdGenerationRuntime()&&!c.isAvailable()&&!c.isInitiated()),"recovered ACK escaped hold/activated");
                             for(var p:ALL)yes(j.isChunkApplied(world,p,j.placementDigestFor(p)),"recovered ACK digest differs");
+                            if(ENVELOPE_RELEASE){
+                                if(ENVELOPE_RELEASE_MUTATION){
+                                    var q=new TreeSet<>(BOUNDARY).getFirst();int x=q.x()*16+8,z=q.z()*16+8;
+                                    j.appendPlacement(new PlacementRecord(new PlacementKey(world,20261228,q,"private_group_fixture","after_ack_before_release_mutation",x,80,z,0,2),
+                                            List.of(new BlockWrite(x,80,z,0,PnxBlockStateCodec.encode(org.powernukkitx.block.BlockAir.STATE))),List.of(),List.of()));
+                                    try{NativeFrontierCheckpoint.releaseRecoveredAckedFixture(level,j,world,REQUESTED,receipt,physical,members,expected,()->{throw new AssertionError("stale ACK release callback entered");});
+                                        throw new AssertionError("stale ACK admitted release");}
+                                    catch(IOException|IllegalStateException refused){
+                                        String reason=refused.toString();yes(reason.contains("Cold SETTLED projection or ACK differs")||reason.contains("Read-only WAL boundary differs from receipt"),"unexpected stale ACK release refusal "+reason);}
+                                    yes(j.stats().appliedChunkCount()==12&&!j.isChunkApplied(world,q,j.placementDigestFor(q))&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"stale ACK release escaped hold");
+                                    for(var e:physical.entrySet())yes(hash(e.getValue(),false,true).equals(expected.get(e.getKey()))&&hash(e.getValue(),false,false).equals(expected.get(e.getKey())),"stale ACK release changed native final terrain");
+                                    getLogger().info("ACTUAL_NATIVE_ENVELOPE_RELEASE_SOURCE_MUTATION_REFUSED previousACK=12 currentChangedProjectionUnacked all held pins=0 no replay");return;
+                                }
+                                var phase=NativeFrontierCheckpoint.releaseRecoveredAckedFixture(level,j,world,REQUESTED,receipt,physical,members,expected,()->{
+                                    for(var p:ALL){var c=physical.get(p);
+                                        yes(level.getChunkIfLoaded(p.x(),p.z())==null&&level.getChunkAsync(p.x(),p.z()).isCompletedExceptionally()
+                                                &&!c.isAvailable()&&!c.isInitiated()&&c.isNativeEnvelopeGroupFenced()&&!c.hasPersistentGenerationPublicationHold(),"runtime group gate escaped after durable marker removal");
+                                    }
+                                    if(ENVELOPE_RELEASE_CRASH){
+                                        getLogger().info("ACTUAL_NATIVE_ENVELOPE_RELEASE_FENCED_CRASH_POINT ACK=12 nativeCells=2359296 all raw holds removed runtime gate closed pins=12 no ordinary init");
+                                        Thread.sleep(10000);throw new AssertionError("controlled release-fenced kill did not arrive");
+                                    }
+                                });
+                                yes(phase.equals(ack.phase()),"released ACKed SETTLED identity changed");
+                                var publicFutures=ALL.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
+                                CompletableFuture.allOf(publicFutures.toArray(CompletableFuture[]::new)).whenComplete((none,failure)->getServer().getScheduler().scheduleTask(this,()->{
+                                    try{yes(failure==null,"public COMPLETE refused after verified native release "+failure);verifyEnvelopeReleasedPublic(level,gen,expected,false);}
+                                    catch(Throwable bad){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",bad);}
+                                }));
+                                return;
+                            }
                             getLogger().info("ACTUAL_NATIVE_ENVELOPE_ACK_COLD_PASS before="+before+" ACK=12 nativeCells=2359296 all held pins=0 no replay effects="+ack.phase().effectsSha256());return;
                         }
                         if(Files.exists(Path.of(".native-envelope-settled-mutation"))){
@@ -366,6 +411,20 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             yes(!level.hasQueuedNormalUpdatesForNativeEnvelope(physical.values().iterator().next().requireGenerationPublicationHold(),physical.values())&&gen.runtime.journal().stats().appliedChunkCount()==0,"mutated batch queue or ACK leaked");
             getLogger().info("ACTUAL_NATIVE_ENVELOPE_DISPATCH_LATE_SOURCE_REFUSED direct=0 actorCausal=0 nativeCells=2359296 rawLiveBaseline=12 ACK=0 all held pins=12");
         }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
+    }
+    void verifyEnvelopeReleasedPublic(Level level,HookGenerator gen,Map<ChunkPos,String> expected,boolean cold)throws Exception{
+        var j=gen.runtime.journal();var phaseKey=org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY;
+        for(var p:ALL){
+            var c=(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z());
+            yes(c!=null&&c.isInitiated()&&c.isAvailable()&&!c.hasGenerationCheckpointPin()&&!c.hasPersistentGenerationPublicationHold()
+                &&!c.isNativeEnvelopeGroupFenced()&&!c.isGenerationPublicationPending()&&level.getChunkIfLoaded(p.x(),p.z())==c
+                &&level.getChunkAsync(p.x(),p.z()).getNow(null)==c,"released public chunk unavailable or held "+p);
+            yes(org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.decode(c.getExtraData().getString(phaseKey)).phase()==org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.Phase.SETTLED,"released SETTLED receipt missing "+p);
+            yes(hash(c,false,true).equals(expected.get(p))&&hash(c,false,false).equals(expected.get(p)),"released public native state differs "+p);
+            yes(j.isChunkApplied(gen.runtime.worldKey(),p,j.placementDigestFor(p)),"released public WAL ACK differs "+p);
+        }
+        yes(j.stats().appliedChunkCount()==ALL.size(),"released public ACK count differs");
+        getLogger().info((cold?"ACTUAL_NATIVE_ENVELOPE_RELEASED_COLD_PASS":"ACTUAL_NATIVE_ENVELOPE_PUBLIC_RELEASE_PASS")+" ACK=12 publicComplete=12 nativeCells=2359296 holds=0 pins=0 runtimeGate=open no effect replay");
     }
     static Map<ChunkPos,String> readIndependentFinal()throws IOException{
         var expected=new TreeMap<ChunkPos,String>();for(String row:Files.readAllLines(Path.of("independent-final.tsv"))){

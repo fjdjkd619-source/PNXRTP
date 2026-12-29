@@ -1041,3 +1041,6 @@ Exact owner4 effect native serialization + all12 phase atomic sync; cold real re
 
 ### Stage116 — actual complete envelope ACK and torn-prefix recovery
 Exact bounded V2 full source-set/sequence WAL acknowledgement. Actual12 ACK, same-scope idempotence; cold12→12 and torn valid5 +5 bytes recovery7, byte-identical final WAL and zero effect replay. Independent raw final native all12 and CRC/digests exact. Late boundary source mutation after SETTLED refused ACK0 and final native intact. Legacy actual ACK12 regression and neutral contract pass. Publication still fenced; next atomic verified hold removal and ordinary lifecycle.
+
+### Stage117 — real V2 cold group release and public COMPLETE
+Native held SETTLED+ACK exact cached source: atomic metadata-only removal, independent raw proof while shared gate closed, all12 ordinary initialized/confirmed then available. Real normal public12, crash before ordinary init after marker removal restarts public12, torn ACK prefix recovery then public12. Offline588 known physical keys unchanged; exact ACK12 WAL. Stale source and physical mutation refuse release. Legacy V3 unchanged. Historical true R16 full reach source inventory proves water callbacks (47/123 known direct subjects), dry fixture not production. Next actual warm same-live and bounded water scheduled effects then actual Terra policy/scheduler.

@@ -159,6 +159,7 @@ public class Chunk implements IChunk {
     // Runtime-only pin for a verified cold recovery reservation. Never a publication or effect permission.
     private volatile Object coldRecoveryPin;
     private boolean coldNativeEnvelopePin;
+    private volatile Level.NativeEnvelopePublicationFence nativeEnvelopeGroupFence;
     private volatile Object warmGenerationCheckpointPin;
     private ColdFrozenQueues warmCheckpointQueues;
     private record ColdFrozenQueues(BlockUpdateScheduler.FrozenQueueStamp scheduled,
@@ -483,7 +484,34 @@ public class Chunk implements IChunk {
     /** Storage COMPLETE is necessary for durable writes, not sufficient for publication. */
     @ApiStatus.Internal
     public boolean isGenerationPublicationPending() {
-        return generationPublicationPending || persistentGenerationHold || privateColdRecoveryRuntime;
+        return generationPublicationPending || persistentGenerationHold || privateColdRecoveryRuntime || isNativeEnvelopeGroupFenced();
+    }
+
+    @ApiStatus.Internal public boolean isNativeEnvelopeGroupFenced(){
+        var fence=nativeEnvelopeGroupFence;return fence!=null&&!fence.isOpen();
+    }
+    @ApiStatus.Internal
+    public synchronized void armNativeEnvelopeGroupFence(Object token,GenerationPublicationHold hold,Level.NativeEnvelopePublicationFence fence){
+        if(nativeEnvelopeGroupFence!=null||fence==null||fence.isOpen()||!matchesColdNativeEnvelopeCheckpoint(token,hold)
+                ||!getLevel().allowsNativeEnvelopeRelease(token,this,hold,fence))
+            throw new IllegalStateException("Native envelope shared publication fence refused");
+        nativeEnvelopeGroupFence=fence;
+    }
+    /** Exact serialized marker removal succeeded; leave runtime shared fence
+     * and physical pin closed. No ordinary init or availability yet. */
+    @ApiStatus.Internal
+    public synchronized void completeColdNativeEnvelopeRelease(Object token,GenerationPublicationHold hold,Level.NativeEnvelopePublicationFence fence){
+        if(nativeEnvelopeGroupFence!=fence||!isNativeEnvelopeGroupFenced()||!matchesColdNativeEnvelopeCheckpoint(token,hold)
+                ||!getLevel().allowsNativeEnvelopeRelease(token,this,hold,fence))
+            throw new IllegalStateException("Native envelope completed release refused");
+        extraData.remove(GenerationPublicationHold.EXTRA_DATA_KEY);persistentGenerationHold=false;
+        generationPublicationPending=true;available=false;
+    }
+    @ApiStatus.Internal
+    public synchronized void clearNativeEnvelopeGroupFence(Object token,Level.NativeEnvelopePublicationFence fence){
+        if(!ownsColdNativeEnvelopePin(token)||nativeEnvelopeGroupFence!=fence||!fence.isOpen()||persistentGenerationHold||generationPublicationPending||!isInitiated())
+            throw new IllegalStateException("Native envelope shared fence still closed");
+        nativeEnvelopeGroupFence=null;
     }
 
     /** Durable group ownership prevents the ordinary cold-load/publication lifecycle. */
