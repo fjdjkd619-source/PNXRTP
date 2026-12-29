@@ -1094,6 +1094,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                 synchronized (this.subTickGameLoop.getTickLock()) {
                     // Drain integrations on a stable level context: ticking has stopped, while
                     // the scheduler and provider are still available to their close hooks.
+                    abortOwnedNormalUpdates();
                     LevelLifecycleHooks.fire(this);
                     if (this.provider.get() != null) {
                         remove();
@@ -1102,13 +1103,27 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             }
         } else {
             // Drain world-scoped integrations before storage resources are released.
+            abortOwnedNormalUpdates();
             LevelLifecycleHooks.fire(this);
             remove();
         }
     }
 
+    private void abortOwnedNormalUpdates(){
+        Set<OwnedNormalUpdateBatch> aborted=new HashSet<>();
+        synchronized(normalUpdateQueue){
+            normalUpdateQueue.removeIf(update -> {
+                if(update.owner==null)return false;
+                aborted.add(update.owner);return true;
+            });
+        }
+        // Futures may invoke continuations synchronously; do not hold queue lock.
+        aborted.forEach(OwnedNormalUpdateBatch::close);
+    }
+
     private void remove() {
         this.closing.set(true);
+        abortOwnedNormalUpdates();
         this.chunkIoTaskTracker.stopAccepting();
         this.subTickGameLoop.stop();
         this.scheduler.cancelAllTasks();
@@ -2196,6 +2211,11 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
             while (!this.normalUpdateQueue.isEmpty()) {
                 QueuedUpdate queuedUpdate = this.normalUpdateQueue.poll();
+                if (queuedUpdate == null) break;
+                if (queuedUpdate.owner != null) {
+                    processOwnedNormalUpdate(queuedUpdate);
+                    continue;
+                }
                 Block block = getBlock(queuedUpdate.block, queuedUpdate.block.layer);
                 int chunkX = block.getFloorX() >> 4;
                 int chunkZ = block.getFloorZ() >> 4;
@@ -3215,6 +3235,84 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             if (getBlockState(side.getFloorX(), side.getFloorY(), side.getFloorZ(), 1, false) != BlockAir.STATE) {
                 normalUpdateQueue.add(new QueuedUpdate(side.getLevelBlockAtLayer(1), face));
             }
+        }
+    }
+
+    /** Enqueue only direct normal update subjects on already retained,
+     * storage-complete exact chunk identities. Never force-load a neighbor.
+     * The before-first-effect callback executes on the owning Level tick,
+     * just before any native block event or update in this batch. The returned
+     * drain future explicitly does NOT mean native physics has settled. */
+    @ApiStatus.Internal
+    public OwnedNormalUpdateBatch enqueueOwnedNormalUpdates(List<OwnedNormalUpdateBatch.Root> orderedRoots,
+            Map<Long,IChunk> retainedExactChunks, OwnedNormalUpdateBatch.BeforeFirstEffect beforeFirstEffect) {
+        orderedRoots=List.copyOf(orderedRoots);
+        Map<Long,IChunk> owned=Map.copyOf(retainedExactChunks);
+        if (orderedRoots.isEmpty() || orderedRoots.size()>4096 || owned.isEmpty() || owned.size()>64)
+            throw new IllegalArgumentException("Owned normal update budget");
+        // Prepare the full bounded list before publishing even one update.
+        List<QueuedUpdate> subjects=new ArrayList<>(Math.min(orderedRoots.size()*6,24576));
+        for (var root:orderedRoots) {
+            Objects.requireNonNull(root,"root");
+            requireOwnedNormalChunk(owned,root.x(),root.z());
+            if (!isYInRange(root.y())) throw new IllegalArgumentException("Root outside dimension");
+            for (var face:BlockFace.getValues()) {
+                int x=Math.addExact(root.x(),face.getXOffset()),y=Math.addExact(root.y(),face.getYOffset()),z=Math.addExact(root.z(),face.getZOffset());
+                if (!isYInRange(y)) continue;
+                requireOwnedNormalChunk(owned,x,z);
+                subjects.add(new QueuedUpdate(getBlock(x,y,z,0,false),face));
+                if (getBlockState(x,y,z,1,false)!=BlockAir.STATE)
+                    subjects.add(new QueuedUpdate(getBlock(x,y,z,1,false),face));
+            }
+        }
+        if(subjects.isEmpty())throw new IllegalArgumentException("No valid direct normal update subjects");
+        var batch=new OwnedNormalUpdateBatch(owned,subjects.size(),beforeFirstEffect);
+        synchronized (normalUpdateQueue) {
+            if (isClosing()) throw new RejectedExecutionException("Level is closing");
+            for (var subject:subjects)
+                normalUpdateQueue.add(new QueuedUpdate(subject.block,subject.neighbor,batch));
+        }
+        return batch;
+    }
+
+    private void requireOwnedNormalChunk(Map<Long,IChunk> owned,int x,int z) {
+        long hash=chunkHash(x>>4,z>>4);
+        IChunk expected=owned.get(hash);
+        if(expected==null||getChunkIfLoaded(x>>4,z>>4)!=expected||!expected.isLoaded()||!expected.isInitiated()
+                ||expected.getGenerationState()!=ChunkGenerationState.COMPLETE||!isChunkInUse(hash))
+            throw new IllegalStateException("Normal update subject lacks its retained complete chunk");
+    }
+
+    private void processOwnedNormalUpdate(QueuedUpdate queued) {
+        var owner=queued.owner;
+        try {
+            var subject=queued.ownedSubject;
+            int x=subject.x(),y=subject.y(),z=subject.z();
+            long hash=chunkHash(x>>4,z>>4);
+            IChunk expected=owner.expectedChunk(hash);
+            if(expected==null||getChunkIfLoaded(x>>4,z>>4)!=expected||!expected.isLoaded()||!expected.isInitiated()
+                    ||expected.getGenerationState()!=ChunkGenerationState.COMPLETE||!isChunkInUse(hash))
+                throw new IllegalStateException("Owned normal update lost exact retained chunk");
+            if(!owner.beginEffect())return;
+            if(getChunkIfLoaded(x>>4,z>>4)!=expected||!expected.isLoaded()||!expected.isInitiated()
+                    ||expected.getGenerationState()!=ChunkGenerationState.COMPLETE||!isChunkInUse(hash))
+                throw new IllegalStateException("Owned normal update lost exact retained chunk during callback");
+            Block block=getBlock(x,y,z,subject.layer(),false);
+            boolean cancelled=false;
+            if(!BlockUpdateEvent.getHandlers().isEmpty()){
+                BlockUpdateEvent event=new BlockUpdateEvent(block);
+                this.server.getPluginManager().callEvent(event);
+                cancelled=event.isCancelled();
+            }
+            if(!cancelled){
+                block.onUpdate(BLOCK_UPDATE_NORMAL);
+                if(subject.neighbor()!=null)block.onNeighborChange(subject.neighbor().getOpposite());
+            }
+            owner.processed();
+        }catch(Throwable failure){
+            owner.fail(failure);
+            if(failure instanceof Error error && !(error instanceof StackOverflowError))throw error;
+            log.error("Owned normal update failed in level {}",getName(),failure);
         }
     }
 
@@ -8502,12 +8600,22 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                 '}';
     }
 
-    @AllArgsConstructor
     @Data
     public static class QueuedUpdate {
         @NotNull
         private Block block;
         private BlockFace neighbor;
+        private final OwnedNormalUpdateBatch owner;
+        private record Subject(int x,int y,int z,int layer,BlockFace neighbor) {}
+        private final Subject ownedSubject;
+
+        public QueuedUpdate(Block block, BlockFace neighbor) { this(block,neighbor,null); }
+        private QueuedUpdate(Block block, BlockFace neighbor, OwnedNormalUpdateBatch owner) {
+            this.block=Objects.requireNonNull(block,"block");
+            this.neighbor=neighbor;
+            this.owner=owner;
+            this.ownedSubject=owner==null?null:new Subject(block.getFloorX(),block.getFloorY(),block.getFloorZ(),block.layer,neighbor);
+        }
     }
 
     @ApiStatus.Internal

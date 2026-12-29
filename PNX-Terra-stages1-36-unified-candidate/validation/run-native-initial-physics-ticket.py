@@ -45,7 +45,7 @@ def run(w,core,java,mode,expected,kill=False):
                 cmdline=pathlib.Path(f'/proc/{proc.pid}/cmdline').read_bytes().split(b'\0')
                 assert str(core).encode() in cmdline and f'-Dpnxterra.ticket.mode={mode}'.encode() in cmdline
                 assert (w/'.pnxterra-ticket-fixture').read_text()==marker(w)
-                if mode=='mid-effect':
+                if mode in ('mid-effect','mid-effect-owned'):
                     assert 'NATIVE_GRAVEL_SOURCE' in t and 'TICKET_SETTLED_DURABLE' not in t
                 else:
                     assert 'NATIVE_GRAVEL_SOURCE' not in t and 'NATIVE_GRAVEL_LANDING' not in t
@@ -58,8 +58,8 @@ def run(w,core,java,mode,expected,kill=False):
                 proc.terminate();proc.wait(timeout=30)
     text=log.read_text(errors='replace');assert expected in text and 'PHYSICS_PROBE_FAILURE' not in text
     sources=text.count('NATIVE_GRAVEL_SOURCE ');landings=text.count('NATIVE_GRAVEL_LANDING ')
-    if mode=='resume':assert sources==landings==10,(sources,landings)
-    elif mode=='mid-effect':assert sources>landings and sources<=10,(sources,landings)
+    if mode in ('resume','resume-owned'):assert sources==landings==10,(sources,landings)
+    elif mode in ('mid-effect','mid-effect-owned'):assert sources>landings and sources<=10,(sources,landings)
     else:assert sources==landings==0,(mode,sources,landings)
     report=f'{mode} child_exit={137 if kill else 0} seconds={elapsed:.2f} sources={sources} landings={landings}\n'
     (w/f'{mode}-result.txt').write_text(report)

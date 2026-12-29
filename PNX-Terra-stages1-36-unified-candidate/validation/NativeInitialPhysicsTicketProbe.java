@@ -27,7 +27,7 @@ import java.util.*;
 import java.nio.file.*;
 
 /** Disposable core-only native boundary witness for ticket metadata and one contained gravel pool. No production recovery registration. */
-public final class NativeInitialPhysicsTicketProbe extends PluginBase {
+public class NativeInitialPhysicsTicketProbe extends PluginBase {
     private static final int FLOOR=190,LOW=191,HIGH=199;
     // Five original mismatch columns translated into a new isolated pool, floor y190
     // corresponds to real floor y13. Relative source/destination heights conserved.
@@ -36,11 +36,11 @@ public final class NativeInitialPhysicsTicketProbe extends PluginBase {
         new Col(8,7,194,2),new Col(8,8,194,3),new Col(9,8,195,2)};
     private static final BlockState STONE=BlockStone.PROPERTIES.getDefaultState(),WATER=BlockWater.PROPERTIES.getDefaultState(),GRAVEL=BlockGravel.PROPERTIES.getDefaultState();
     private Level.ChunkPrewarmView retained;
-    private static final ChunkPos TARGET=new ChunkPos(0,0);
-    private static final String WORLD="world|20261228|dimension=0";
-    private static final List<PhysicsIntent> INTENTS=Arrays.stream(COLUMNS)
+    static final ChunkPos TARGET=new ChunkPos(0,0);
+    static final String WORLD="world|20261228|dimension=0";
+    static final List<PhysicsIntent> INTENTS=Arrays.stream(COLUMNS)
             .map(c->new PhysicsIntent(c.x,c.start-1,c.z,true)).toList();
-    private static final String KEY=InitialPhysicsTicket.EXTRA_DATA_KEY;
+    static final String KEY=InitialPhysicsTicket.EXTRA_DATA_KEY;
     @Override public void onDisable(){if(retained!=null){retained.close();retained=null;}}
     @Override public void onEnable(){
         getServer().getScheduler().scheduleDelayedTask(this,()->{
@@ -86,6 +86,17 @@ public final class NativeInitialPhysicsTicketProbe extends PluginBase {
         c.getExtraData().putString(KEY,ticket.encode());c.setChanged();
         save(c);require(ticket.equals(ticket(c)),"durable ticket readback differs");
     }
+    void preparePending(IChunk c)throws Exception{
+        require(!c.getExtraData().contains(KEY),"fresh target already has ticket");
+        String initial=digest(c,false,true);
+        for(int x=4;x<=12;x++)for(int z=6;z<=10;z++)for(int y=FLOOR;y<=HIGH;y++)
+            place(c,x,y,z,y==FLOOR||x==4||x==12||z==6||z==10?STONE:y<=192?WATER:BlockAir.STATE);
+        for(var col:COLUMNS)for(int y=col.start;y<col.start+col.count;y++)place(c,col.x,y,col.z,GRAVEL);
+        place(c,5,196,7,STONE);
+        store(c,InitialPhysicsTicket.prepare(WORLD,TARGET,initial,INTENTS));
+        require(digest(c,true,false).equals(initial),"initial raw pool differs");
+        getLogger().info("TICKET_PENDING_DURABLE "+initial);
+    }
     void runMode(Level level,IChunk c)throws Exception{
         require(Files.readString(Path.of(".pnxterra-ticket-fixture")).equals("ticket-fixture-v1\n"+Path.of("").toRealPath()+"\n"),"isolated marked runtime only");
         require(level.getName().equals("world")&&level.getSeed()==20261228&&level.getDimension()==0,"fixture world identity");
@@ -93,14 +104,7 @@ public final class NativeInitialPhysicsTicketProbe extends PluginBase {
         String mode=System.getProperty("pnxterra.ticket.mode","");
         String initial=digest(c,false,true);
         if(mode.equals("pending")){
-            require(!c.getExtraData().contains(KEY),"fresh target already has ticket");
-            for(int x=4;x<=12;x++)for(int z=6;z<=10;z++)for(int y=FLOOR;y<=HIGH;y++)
-                place(c,x,y,z,y==FLOOR||x==4||x==12||z==6||z==10?STONE:y<=192?WATER:BlockAir.STATE);
-            for(var col:COLUMNS)for(int y=col.start;y<col.start+col.count;y++)place(c,col.x,y,col.z,GRAVEL);
-            place(c,5,196,7,STONE);
-            store(c,InitialPhysicsTicket.prepare(WORLD,TARGET,initial,INTENTS));
-            require(digest(c,true,false).equals(initial),"initial raw pool differs");
-            getLogger().info("TICKET_PENDING_DURABLE "+initial);
+            preparePending(c);
             return; // external harness kills after proven durable PENDING, before any dispatch
         }
         InitialPhysicsTicket state=ticket(c);
