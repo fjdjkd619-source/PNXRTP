@@ -36,8 +36,16 @@ def fungus(v,cx,cz,base,height,r,cap):
 
 def fablecap_hamlet():
     v=Voxels(radius=42,low=-12,high=69)
-    v.octagon(0,0,-3,0,26,STONE)
-    v.octagon(0,0,0,0,25,GARDEN)
+    # Uneven woodland soil terraces centred on roots, not a single flat polygon.
+    for cx,cz,r in ((-10,5,14),(15,3,15),(0,-12,12),(0,13,12),(-20,-8,7),(18,18,8),(-9,-22,7),(12,-18,8)):
+        for y in range(-3,1):
+            v.disk(cx,cz,y,y,r+(1 if y<-1 else 0),STONE if y<0 else GARDEN)
+    v.box(-1,-3,-25,1,0,21,STONE)
+    v.box(-5,-3,-23,-2,0,-12,STONE)
+    for cx,cz,r,h in ((-22,-7,7,3),(22,-8,6,3),(-16,20,7,2),(18,20,7,3),(-8,-23,5,2)):
+        for y in range(-3,h+1):
+            rr=max(2,r-(y+3)//2)
+            v.disk(cx,cz,y,y,rr,MOSS if y>=0 else STONE)
     # Distinct large cap heights, materials and asymmetry shape the habitat.
     fungus(v,-10,5,0,22,12,REDCAP)
     fungus(v,15,3,0,30,13,BROWNCAP)
@@ -165,8 +173,82 @@ def fablecap_hamlet():
     for z in range(-23,22):
         for x in (-1,0,1):
             if v.at(x,0,z)>1:v.set(x,0,z,WOOD if z%3 else MOSS)
+    # Carved habitation in the west stipe itself, reached from its
+    # canopy; individual oval windows project beyond the organic stem.
+    v.box(-16,10,0,-5,10,9,WOOD)
+    v.octagon(-11,5,11,17,5,STEM,3)
+    v.octagon(-11,5,11,16,3,AIR)
+    v.box(-12,11,0,-9,14,3,AIR)
+    for dx,dz in ((-5,0),(5,0),(0,5)):
+        x=-11+dx;z=5+dz
+        v.box(x-1,13,z-1,x+1,15,z+1,WOOD)
+        v.set(x,14,z,GLASS)
+        v.box(x-2,16,z-2,x+2,16,z+2,STEM)
+    v.box(-13,11,6,-12,12,7,BOOK)
+    v.box(-10,11,6,-9,11,7,WOOD);v.set(-9,12,7,LANTERN)
+    # Hanging basket homes below east cap: one curved timber-woven chamber,
+    # different balcony heights and a lit gallery attached via rooted beams.
+    v.box(19,12,8,26,12,15,WOOD)
+    for x,z in ((20,9),(25,9),(20,14),(25,14)):
+        v.column(x,z,8,12,LOG);pillar(v,x,z,13,18,LOG,STEM)
+    for x in range(19,27):
+        y=19+round(3*(1-((x-22.5)/4)**2))
+        v.box(x,y-1,8,x,y,15,BROWNCAP)
+        v.set(x,y+1,8,STEM)
+    v.box(21,13,11,23,13,12,WOOD);v.set(22,14,11,BOOK)
+    v.box(25,13,11,25,14,13,GLASS)
+    v.box(18,12,6,22,12,11,WOOD);v.box(18,13,6,22,15,11,AIR)
+    # North canopy little inflected crescent balcony and drying station,
+    # standing on its own crooked lower roots, with real connected decking.
+    v.box(2,8,-16,9,8,-10,WOOD)
+    for x in (4,8):
+        for z in (-15,-11):
+            v.box(x-1,1,z-1,x+1,7,z+1,STEM)
+            pillar(v,x,z,9,13,LOG,STEM)
+    for z in range(-16,-9):
+        y=14+round(2*(1-((z+13)/4)**2))
+        v.box(2,y-1,z,9,y,z,REDCAP)
+    v.box(5,9,-14,7,9,-13,WOOD);v.set(6,10,-13,LANTERN)
+    # Real gill veins, thicker asymmetrical cap slopes and smaller lichens
+    # around each trunk; original red and brown cap identity stays distinct.
+    for cx,cz,yy,r,cap in ((-10,5,22,12,REDCAP),(15,3,30,13,BROWNCAP),(0,-12,16,9,REDCAP)):
+        for t in (15,70,130,220,280):
+            a=t*math.pi/180
+            for i in range(4,r-1):
+                x=cx+round(i*math.cos(a));z=cz+round(i*math.sin(a))
+                y=yy-2-round(2*i/r)
+                v.box(x-1,y,z,x+1,y+2,z,STEM)
+        for t in (35,145,250):
+            a=t*math.pi/180;x=cx+round((r-3)*math.cos(a));z=cz+round((r-3)*math.sin(a))
+            v.disk(x,z,yy+1,yy+2,2,cap);v.set(x,yy+3,z,WHITE)
+    # Preserve and extend the elevated walkways through the new stipe homes.
+    v.box(-15,10,4,-3,10,6,WOOD);v.box(-15,11,4,-3,13,6,AIR)
+    v.box(-11,10,3,-9,10,6,WOOD);v.box(-11,11,3,-9,13,6,AIR)
+    v.box(-3,8,-13,7,8,-11,WOOD);v.box(-3,9,-13,7,11,-11,AIR)
     for label,x,y,z in [('Forest road',0,1,-25),('Herbalist entry',-10,1,11),('Herbalist dwelling',-10,1,6),('North stem stairs',-4,1,-23),('North canopy',-3,9,-11),('Main canopy bridge',-3,11,5),('East canopy keeper',14,13,5),('Spore archive descent',0,1,21),('Hidden spore archive',0,-5,10)]:
         v.goal(label,x,y,z)
+    # Different cap-bodies have a genuine asymmetrical raised lobe on
+    # opposing sides, attached low shelves below and tapered natural edges.
+    for cx,cz,yy,cap in ((-14,2,22,REDCAP),(20,1,30,BROWNCAP),(1,-15,16,REDCAP)):
+        for y,r in ((yy-2,4),(yy-1,6),(yy,7),(yy+1,6),(yy+2,4),(yy+3,2)):
+            v.disk(cx,cz,y,y,r,cap if y>=yy-1 else STEM)
+            if y>=yy+1 and cap==REDCAP:
+                v.set(cx,y,cz,WHITE)
+        for dx,dz in ((-5,0),(2,-5),(4,2)):
+            v.disk(cx+dx,cz+dz,yy-3,yy-2,2,STEM)
+            v.disk(cx+dx,cz+dz,yy-1,yy-1,3,cap)
+    # Leaning living stalk supports a small shelter on the forest road.
+    for i in range(7):
+        x=6+round(i/3);z=-22+round(i/4)
+        v.box(x-1,i,z-1,x+1,i+1,z+1,STEM)
+    v.disk(8,-20,7,7,5,BROWNCAP)
+    v.disk(8,-20,8,8,4,REDCAP)
+    v.disk(8,-20,9,9,2,REDCAP);v.set(8,10,-20,WHITE)
+    v.box(4,0,-23,10,0,-18,WOOD)
+    v.box(4,1,-22,5,1,-19,WOOD);v.set(5,2,-20,LANTERN)
+    v.goal('West stipe home',-10,11,5)
+    v.goal('East basket chamber',23,13,10)
+    v.goal('North drying gallery',7,9,-12)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
