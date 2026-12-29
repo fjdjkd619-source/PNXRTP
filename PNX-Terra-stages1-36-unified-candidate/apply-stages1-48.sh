@@ -293,6 +293,8 @@ for arg in "${args[@]}"; do
   [[ "$arg" == "--standalone-core" ]] || continue
   git -C "$PNX" apply --check "$ROOT/patches/72-core-private-group-checkpoint.patch"
   git -C "$PNX" apply "$ROOT/patches/72-core-private-group-checkpoint.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/73-core-strict-terrain-checkpoint.patch"
+  git -C "$PNX" apply "$ROOT/patches/73-core-strict-terrain-checkpoint.patch"
   for file in LevelDBStorage LevelDBProvider LevelChunkMetaDataDictionary LevelDBChunkSerializer; do
     cmp "$ROOT/../src/main/java/org/powernukkitx/level/format/leveldb/$file.java" \
       "$PNX/src/main/java/org/powernukkitx/level/format/leveldb/$file.java"

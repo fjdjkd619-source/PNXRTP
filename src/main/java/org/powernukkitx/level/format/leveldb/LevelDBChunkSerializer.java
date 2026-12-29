@@ -53,6 +53,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Supplier;
+import java.util.function.Consumer;
 
 /**
  * Allay Project 8/23/2023
@@ -86,7 +87,7 @@ public class LevelDBChunkSerializer {
         //so handle it without locking
 
         serializeTileAndEntity(writeBatch, chunk, strictCurrent);
-        chunk.batchProcess(unsafeChunk -> {
+        Consumer<UnsafeChunk> serializeTerrain = unsafeChunk -> {
             writeBatch.put(LevelDBKeyUtil.VERSION.getKey(unsafeChunk.getX(), unsafeChunk.getZ(), unsafeChunk.getProvider().getDimensionData()), new byte[]{IChunk.VERSION});
             writeBatch.put(
                     LevelDBKeyUtil.CHUNK_FINALIZED_STATE.getKey(unsafeChunk.getX(), unsafeChunk.getZ(), unsafeChunk.getDimensionData()),
@@ -105,8 +106,31 @@ public class LevelDBChunkSerializer {
                     LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(unsafeChunk.getX(), unsafeChunk.getZ(), unsafeChunk.getDimensionData()),
                     this.writeBigEndian(unsafeChunk.getExtraData())
             );
-        });
+        };
+        if (!strictCurrent) {
+            chunk.batchProcess(serializeTerrain);
+            return;
+        }
 
+        // Chunk.batchProcess historically catches and logs RuntimeException.
+        // Capture the callback result explicitly so strict durability can never
+        // commit a partial terrain batch and acknowledge an incomplete chunk.
+        RuntimeException[] failure = {null};
+        boolean[] completed = {false};
+        chunk.batchProcess(unsafe -> {
+            try {
+                serializeTerrain.accept(unsafe);
+                completed[0] = true;
+            } catch (RuntimeException cause) {
+                failure[0] = cause;
+            }
+        });
+        if (failure[0] != null) {
+            throw failure[0];
+        }
+        if (!completed[0]) {
+            throw new IllegalStateException("Durable chunk terrain serialization did not complete");
+        }
     }
 
     /**

@@ -94,6 +94,34 @@ public final class NativePrivateGroupCheckpointProbe extends PluginBase {
         privateGroup(level,group);
         for(IChunk c:group)mutateChunk(c);
 
+        if(mode.equals("serializer-fault")){
+            // Fail AFTER tile and first terrain key were staged. The real
+            // Chunk.batchProcess historically catches the callback exception,
+            // so a strict checkpoint can otherwise return with a partial batch.
+            IChunk chosen=group.getFirst();
+            byte[] finalization=LevelDBKeyUtil.CHUNK_FINALIZED_STATE.getKey(
+                    chosen.getX(),chosen.getZ(),chosen.getDimensionData());
+            RuntimeException injected=new IllegalStateException("INJECTED_TERRAIN_SERIALIZATION_FAULT");
+            int[] staged={0},hits={0};
+            boolean refused=false;
+            try(var batch=new org.powernukkitx.level.format.leveldb.WriteBatchHelper(){
+                @Override public WriteBatch put(byte[] key,byte[] value){
+                    if(Arrays.equals(key,finalization)){hits[0]++;throw injected;}
+                    staged[0]++;return super.put(key,value);
+                }
+            }){
+                try{org.powernukkitx.level.format.leveldb.LevelDBChunkSerializer.INSTANCE.serializeGenerationCheckpoint(batch,chosen);}
+                catch(RuntimeException actual){
+                    must(actual==injected || actual.getCause()==injected,"wrong propagated error");
+                    refused=true;
+                }
+            }
+            must(hits[0]==1&&staged[0]>=2,"fault must occur inside actual terrain serialization");
+            verifyRaw(storage.getDb(),chosen.getDimensionData(),"old");
+            getLogger().info(refused?"PRIVATE_GROUP_STRICT_TERRAIN_REFUSED":"PRIVATE_GROUP_STRICT_TERRAIN_SWALLOWED");
+            pauseForKill();return;
+        }
+
         if(mode.equals("precommit")){
             // Deliberately exercise both ordinary save entry points while all
             // six chunks contain changed private blocks/chests/live actors.
