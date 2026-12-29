@@ -16,8 +16,16 @@ def jadefall_ruins():
     v=Voxels(radius=65,low=-13,high=69)
     # Irregular broad archaeological district with layered green landforms
     # and stepped ancient causeways, not a flat bare demonstration base.
-    v.octagon(0,0,-4,0,45,STONE)
-    v.octagon(0,0,0,0,43,GARDEN)
+    # Individually founded archeological districts and uneven jungle
+    # shoulders replace the broad artificial octagonal podium.
+    for cx,cz,r in ((0,8,25),(-29,7,17),(-34,-13,15),(-25,22,14),(29,8,17),(0,-26,20),(0,29,16),(34,-17,13),(-34,-24,14)):
+        for y in range(-4,1):
+            v.octagon(cx,cz,y,y,r+(2 if y<-2 else 0),STONE if y<0 else GARDEN)
+    v.box(-5,-3,-43,5,0,32,SAND)
+    for cx,cz,r,h in ((-42,-15,8,2),(39,-15,10,3),(-41,18,8,3),(40,22,8,2),(-17,41,7,2),(19,39,7,3),(-13,-40,6,2),(13,-39,6,2)):
+        for y in range(-4,h+1):
+            rr=max(2,r-(y+4)//3)
+            v.disk(cx,cz,y,y,rr,MOSSY if y<0 else GARDEN)
     for cx,cz,r in ((-34,-24,10),(33,-24,11),(-35,27,9),(35,28,8),(-44,3,7),(43,7,7)):
         for y in range(-4,1):
             v.disk(cx,cz,y,y,max(3,r-(y+4)//2),MOSSY)
@@ -208,8 +216,92 @@ def jadefall_ruins():
     for x in (-14,14):
         for z in (-1,17):
             v.box(min(x,x//abs(x)*11),9,z,max(x,x//abs(x)*11),10,z,MOSSY)
+    # Distinct imposing stone masks on the pyramid flank, genuine relief
+    # sculpture in three dimensions. Unequal broken shelves and vines
+    # emphasize age rather than repeating an intact stepped silhouette.
+    for side in (-1,1):
+        cx=side*16
+        v.box(cx-3,3,6,cx+3,7,10,MOSSY)
+        v.box(cx-2,7,7,cx+2,11,11,SAND)
+        for dx in (-2,2):
+            v.box(cx+dx-1,9,6,cx+dx+1,10,8,JADE)
+            v.set(cx+dx,10,5,AMETHYST)
+            v.box(cx+dx-1,11,5,cx+dx+1,11,9,STONE)
+        v.box(cx-1,7,5,cx+1,8,7,MOSSY)
+        v.box(cx-2,6,4,cx+2,6,6,SAND)
+        v.box(cx-1,5,4,cx+1,5,5,JADE)
+        for i in range(4):
+            x=side*(20-i);y=2+i;z=13+i
+            v.box(x-1,y-1,z-1,x+1,y,z+1,MOSSY)
+            v.set(x,y+1,z,LEAF)
+    # Rear sanctuary is an actual separate ruined ceremonial complex:
+    # broken courtyard, carved side sanctum and an accessible upper terrace.
+    v.box(-16,-3,26,16,0,39,STONE)
+    for cx,cz,h in ((-13,28,12),(13,28,9),(-10,36,13),(10,36,10)):
+        v.box(cx-2,1,cz-2,cx+2,h,cz+2,MOSSY)
+        for y in (4,8):
+            if y<h:v.box(cx-3,y,cz-3,cx+3,y,cz+3,JADE)
+        v.box(cx-2,h,cz-2,cx+2,h,cz+2,SAND)
+        v.set(cx,h+1,cz,LEAF2)
+    for x in range(-13,14):
+        y=9+round(5*(1-abs(x)/13))
+        if x not in (-5,-4,-3,6,7):
+            v.box(x,y-2,36,x,y,37,MOSSY)
+            if x%3==0:v.set(x,y+1,36,JADE)
+    # Incomplete roof supports and rock-carved chamber on east, reachable
+    # from observation courtyard without touching the old buried descent.
+    v.box(24,0,19,38,0,29,SAND)
+    v.box(24,1,19,38,7,29,MOSSY)
+    v.box(26,1,21,36,6,27,AIR)
+    v.box(27,1,18,31,5,21,AIR)
+    for x in (24,38):
+        for z in (20,28):pillar(v,x,z,1,8,COLUMN,JADE)
+    for x in range(25,38):
+        if x not in (29,30,31,35):
+            v.box(x,8,19,x,8,25,SAND if x%3 else MOSSY)
+            if x%2==0:v.set(x,9,19,LEAF2)
+    v.box(28,1,25,31,1,26,WOOD);v.set(29,2,25,AMETHYST)
+    v.box(28,0,15,30,0,21,CUT);v.box(28,1,15,30,4,21,AIR)
+    # West domestic architecture no longer repeated intact boxes:
+    # collapsed roof crown, rich jade lintels, porch and offset weaver annex.
+    v.box(-43,0,4,-35,0,13,SAND)
+    for x in (-42,-36):
+        for z in (5,12):pillar(v,x,z,1,6,COLUMN,JADE)
+    for z in (5,12):arch(v,-39,1,z,2,5,1,MOSSY,JADE)
+    for z in range(4,14):
+        if z not in (7,8):v.box(-43,7,z,-35,7,z,MOSSY)
+        if z%3==0:v.set(-42,8,z,LEAF2)
+    v.box(-40,1,8,-37,1,9,WOOD);v.set(-39,2,8,BOOK)
+    v.box(-39,0,8,-29,0,10,CUT);v.box(-39,1,8,-29,3,10,AIR)
+    # Thick rooted jungle growth breaks temple corners and terraces;
+    # neither flat platform nor generic decorative rows.
+    for cx,cz,h in ((-39,-11,11),(39,-7,10),(-30,32,12),(29,35,10),(-18,-31,9),(21,-29,10)):
+        v.disk(cx,cz,0,0,3,MOSSY);v.column(cx,cz,1,h,LOG)
+        for side in (-1,1):
+            for i in range(4):
+                x=cx+side*i;y=h-3+min(i,3)
+                v.box(x,y-1,cz,x,y,cz,LOG)
+            v.disk(cx+side*3,cz,h-1,h,3,LEAF)
+            v.column(cx+side*4,cz,h-4,h-1,LEAF2)
+        v.disk(cx,cz,h+1,h+1,3,LEAF2)
+    # Restore central stair and original two guard approaches exactly;
+    # no additional light placed near the historic guard spawners.
+    for z in range(-15,4):
+        y=round((z+15)*14/18)
+        v.box(-3,0,z,3,y,z,SAND);v.box(-3,y+1,z,3,y+3,z,AIR)
+    v.box(-3,14,3,3,14,7,CUT);v.box(-3,15,3,3,17,7,AIR)
+    for side in (-1,1):
+        for i in range(10):
+            x=side*(21-i);y=round((i+1)/4)
+            v.box(x,y,7,x,y,9,STONE);v.box(x,y+1,7,x,y+3,9,AIR)
     for label,x,y,z in [('Ancient road',0,1,-43),('Ceremonial court',0,1,-15),('West ruined district',-29,1,10),('East observation court',29,2,8),('Main pyramid stair',0,1,-15),('Sun terrace',0,15,5),('West inner access',-20,1,8),('East inner access',20,1,8),('Buried descent',0,1,32),('Covenant chamber',0,-7,16)]:
         v.goal(label,x,y,z)
+    for z in range(32,23,-1):
+        y=round(-8*(32-z)/8)
+        v.box(-1,-11,z,1,y,z,STONE);v.box(-1,y+1,z,1,y+3,z,AIR)
+    v.box(-1,-8,22,1,-8,24,CUT);v.box(-1,-7,22,1,-5,24,AIR)
+    v.goal('West ruined weaving porch',-39,1,9)
+    v.goal('East carved sanctuary',29,1,23)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     for (x,y,z),mob in SPAWNERS.items():
