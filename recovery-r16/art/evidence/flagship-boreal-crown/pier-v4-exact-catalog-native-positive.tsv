@@ -1,0 +1,5 @@
+seed	x	y	z	biome	verdict	unstable_or_unsupported_below_final_foot	goals	reads	writes	support	base_chunks	last_guard_read	outer_approach_lanes	engineered_end	engineered_architecture_cells
+20261227	36525	71	-63173	COLD_STEPPE	GUARD_AND_ROUTE_PASS	0	26	595847	296631	396	117	-	3	-3	235
+20261228	27243	71	-7245	COLD_STEPPE	GUARD_AND_ROUTE_PASS	0	26	594732	296283	48	99	-	3	-1	235
+20261228	27243	71	-7245	COLD_STEPPE	GUARD_AND_ROUTE_PASS	0	26	594874	296315	80	108	-	3	-1	235
+20261228	27243	71	-7245	COLD_STEPPE	GUARD_AND_ROUTE_PASS	0	26	595095	296398	163	110	-	3	-3	235

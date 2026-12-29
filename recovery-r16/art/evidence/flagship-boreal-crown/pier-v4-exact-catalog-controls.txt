@@ -1,0 +1,19 @@
+ENGINEERED_APPROACH mode=flat end=0 foundation=0 newArchitecture=235
+STRICT_BOREAL_BEARING_PASS mode=flat original=296000 support=0 reads=594512 total=296235 actors=9
+ENGINEERED_APPROACH mode=dry-gap end=0 foundation=0 newArchitecture=235
+STRICT_BOREAL_BEARING_PASS mode=dry-gap original=296000 support=1860 reads=600092 total=298095 actors=9
+ENGINEERED_APPROACH mode=snow-flat end=0 foundation=0 newArchitecture=235
+STRICT_BOREAL_BEARING_PASS mode=snow-flat original=296000 support=0 reads=594512 total=296235 actors=9
+STRICT_BOREAL_BEARING_REFUSAL mode=powder reads=124574 writes=0 baseChunks=0
+STRICT_BOREAL_BEARING_REFUSAL mode=wet reads=124574 writes=0 baseChunks=0
+STRICT_BOREAL_BEARING_REFUSAL mode=void reads=296620 writes=0 baseChunks=0
+STRICT_BOREAL_BEARING_REFUSAL mode=slope reads=22967 writes=0 baseChunks=0
+STRICT_BOREAL_BEARING_REFUSAL mode=isolated-foot reads=296620 writes=0 baseChunks=0
+ENGINEERED_APPROACH mode=loose-gravel end=0 foundation=0 newArchitecture=235
+STRICT_BOREAL_BEARING_PASS mode=loose-gravel original=296000 support=3255 reads=604277 total=299490 actors=9
+STRICT_BOREAL_BEARING_REFUSAL mode=protected-sculk reads=178857 writes=0 baseChunks=0
+STRICT_BOREAL_BEARING_REFUSAL mode=outer-drop reads=153 writes=0 baseChunks=0
+ENGINEERED_APPROACH mode=outer-rise end=3 foundation=90 newArchitecture=235
+STRICT_BOREAL_BEARING_PASS mode=outer-rise original=296000 support=90 reads=594875 total=296325 actors=9
+ENGINEERED_APPROACH mode=outer-fall end=-4 foundation=0 newArchitecture=235
+STRICT_BOREAL_BEARING_PASS mode=outer-fall original=296000 support=0 reads=594584 total=296235 actors=9

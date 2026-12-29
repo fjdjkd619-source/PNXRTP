@@ -1,0 +1,23 @@
+{
+  "base": "4e62de54a240c025a22728d6d0e7e308fc6b69f5495755ce79e8ea805b2f2370",
+  "candidate": "ee78604b2ce5f8a457026bd8e95e11330cdf57b54dd1ff0bba473da87e99b5ac",
+  "candidate_files": 1592,
+  "root": "fantasy_snow_labyrinth",
+  "authored_cells": 296000,
+  "base_columns": 11423,
+  "groups": 258,
+  "exact_single_columns": 25,
+  "candidate_pads": 1333,
+  "max_connected_slab_path": 12,
+  "max_support_depth": 12,
+  "max_selected_pad_columns": 957,
+  "bounds": [
+    -79,
+    -29,
+    -45,
+    79,
+    88,
+    69
+  ],
+  "script_sha256": "dde1dfb527e0724c2a08e0d45f9a5008c483de7618f8f27e5d0433e98f262d1c"
+}
