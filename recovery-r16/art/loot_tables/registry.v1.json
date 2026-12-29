@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 28,
-  "expectedChestCount": 130,
-  "expectedEntryCount": 398,
+  "expectedFileCount": 29,
+  "expectedChestCount": 133,
+  "expectedEntryCount": 407,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -230,6 +230,14 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_thornveil_courier_aerie.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/saltglass_caravanserai.v1.authoring.json",
+      "structureId": "fantasy_saltglass_caravanserai",
+      "name": "Saltglass Caravanserai",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_saltglass_caravanserai.py"
     }
   ]
 }
