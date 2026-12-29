@@ -1294,6 +1294,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "tidebreak_harbour",
+      "sourcePath": "recovery-r16/art/flagship_tidebreak_harbour.py",
+      "gitBlobSha1": "6d1f95b083685a459f560b3ff7e227814d77d4e1",
+      "featureRootId": "fantasy_tidebreak_harbour",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/tidebreak_harbour.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=2441; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=255",
+          "route_goals=18/18 walkable and reachable",
+          "dimensions=97x56x73; explicit_cells=49837; occupied_nonair=43236",
+          "two exact repeated row SHA256 0c7b2fc391562e50c12a3cce5bfa4eb68b88c10374dddbb8d200dde2db2fe080",
+          "negative disconnected and water breach rejected",
+          "coastal trade basin with irregular shoreline, two actual piers, transverse quay, two-mast static cargo ship with boarding route and cabin, customs and harbourmaster rooms, loading sheds and static hoist, climbable beacon base and enclosed tide vault, breakwater. Preliminary render inspected then strengthened coastline and maritime detailing; ocean admission remains open."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
