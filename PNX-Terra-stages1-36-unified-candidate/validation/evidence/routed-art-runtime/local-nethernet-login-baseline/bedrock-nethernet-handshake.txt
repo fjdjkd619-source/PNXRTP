@@ -1,0 +1,26 @@
+client_exit=1 server_exit=0
+>   10:17:35 [main] [INFO] Opening server on 127.0.0.1:19913
+>   10:17:35 [main] [INFO] Done (9.698s)! For help, type "help" or "?"
+>   10:17:35 [Login Warmup] [WARN] Unable to initialise login authentication, logins will fail until the Minecraft auth service is reachable and the server is restarted
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/tmp/r16-ci/current/pnx/powernukkitx.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+NETHERNET_HTTP_ADVERTISEMENT protocol=2225 version=1.26.60 onlineAuth=false selfSignedAuth=true
+10:17:36 [main] [WARN] Failed to find a usable hardware address from the network interfaces; using random bytes: 16:50:76:0f:72:2b:5e:c1
+10:17:37 [nioEventLoopGroup-2-1] [ERROR] rtc::impl::IceTransport::LogCallback@406: juice: getifaddrs failed, errno=1
+10:17:37 [nioEventLoopGroup-2-1] [ERROR] rtc::impl::IceTransport::LogCallback@406: juice: Failed to gather local host candidates
+Exception in thread "main" java.util.concurrent.ExecutionException: java.net.ConnectException: Signaling to localhost/127.0.0.1:19913 failed: HTTP 401
+	at io.netty.util.concurrent.DefaultPromise.get(DefaultPromise.java:388)
+	at NativeNetherNetHandshakeProbe.main(NativeNetherNetHandshakeProbe.java:77)
+Caused by: java.net.ConnectException: Signaling to localhost/127.0.0.1:19913 failed: HTTP 401
+	at org.cloudburstmc.netty.channel.nethernet.NetherNetClientChannel.lambda$startHandshake$0(NetherNetClientChannel.java:158)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:148)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:141)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:547)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:229)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1244)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
