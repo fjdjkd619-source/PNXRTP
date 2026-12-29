@@ -109,6 +109,28 @@ def abyss():
     # after final roofs. It cuts actual rock through the old floor and reaches
     # the annular trial deck via a supported, walkable staircase.
     supported_stair(v,-22,-25,-22,-5,-32,-49,5,CUT)
+    # Observatory of the North Suspension Bridge: a floor-embedded
+    # celestial map and one compact, walk-around lens mast. The atlas is a
+    # navigable platform detail, not an obstruction in the bridge throat.
+    mosaic(v,0,-29,-49,5,CUT,TEAL)
+    for dx,dz in ((0,-4),(4,0),(0,4),(-4,0)):
+        v.set(dx,-49,-29+dz,AMETHYST if dx==0 else GOLD)
+    for side in (-1,1):
+        x=side*6
+        pillar(v,x,-29,-48,-42,COLUMN,AMETHYST if side<0 else TEAL)
+        v.box(x-side,-41,-31,x-side,-41,-27,CUT)
+        v.set(x-side,-40,-29,LIGHT)
+    # The central lens is deliberately lower than a doorway; its ruby core
+    # sits in a square quartz-and-teal gimbal with visible side access.
+    v.box(-2,-48,-31,2,-48,-27,SLATE)
+    v.column(0,-29,-47,-45,CUT)
+    v.set(0,-44,-29,RUBY)
+    v.set(0,-43,-29,LIGHT)
+    v.box(-3,-48,-32,3,-48,-32,TEAL)
+    v.box(-3,-48,-26,3,-48,-26,TEAL)
+    v.box(-3,-48,-31,-3,-48,-27,GOLD)
+    v.box(3,-48,-31,3,-48,-27,GOLD)
+    v.goal('north star-lens terrace',3,-48,-29)
     for pos,mat in ((TRIAL,'trial_spawner'),(VAULT,'vault'),((0,-48,28),'chest')):
         x,y,z=pos
         assert v.at(x,y-1,z)>1
