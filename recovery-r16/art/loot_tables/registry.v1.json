@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 33,
-  "expectedChestCount": 147,
-  "expectedEntryCount": 449,
+  "expectedFileCount": 34,
+  "expectedChestCount": 150,
+  "expectedEntryCount": 458,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -270,6 +270,14 @@
       "tableCount": 5,
       "entryCount": 15,
       "sourcePath": "recovery-r16/art/flagship_rimepass_cliff_town.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/wyrmjaw_ossuary.v1.authoring.json",
+      "structureId": "fantasy_wyrmjaw_ossuary",
+      "name": "Wyrmjaw Ossuary",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_wyrmjaw_ossuary.py"
     }
   ]
 }
