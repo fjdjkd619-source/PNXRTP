@@ -6244,7 +6244,10 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     }
 
     public boolean isChunkLoaded(int x, int z) {
-        return this.requireProvider().isChunkLoaded(x, z);
+        // A provider can retain an uninitialized, quarantined physical owner.
+        // Do not advertise that owner as a normally loaded chunk.
+        IChunk loaded = this.requireProvider().getLoadedChunk(x, z);
+        return loaded != null && !isColdGenerationHeld(loaded);
     }
 
     /**
@@ -6978,8 +6981,9 @@ public class Level implements Metadatable, LiquidUpdateAccess {
 
     public boolean loadChunk(int x, int z, boolean generate) {
         long index = Level.chunkHash(x, z);
-        if (this.requireProvider().isChunkLoaded(index)) {
-            return true;
+        IChunk loaded = this.requireProvider().getLoadedChunk(index);
+        if (loaded != null) {
+            return !isColdGenerationHeld(loaded);
         }
         return forceLoadChunk(index, x, z, generate) != null;
     }

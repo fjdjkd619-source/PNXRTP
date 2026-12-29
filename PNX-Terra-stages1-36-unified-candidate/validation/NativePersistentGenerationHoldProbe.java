@@ -43,7 +43,7 @@ public final class NativePersistentGenerationHoldProbe extends PluginBase {
                 List<CompletableFuture<IChunk>> futures=OWNERS.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
                 CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{
                     try{
-                        if(mode.equals("inspect-held")) {inspectHeld(futures);return;}
+                        if(Set.of("inspect-held","inspect-held-boolean-red","inspect-held-boolean-green").contains(mode)) {inspectHeld(futures);return;}
                         if(error!=null)throw new IllegalStateException("normal generation failed",error);
                         List<Chunk> chunks=futures.stream().map(f->(Chunk)f.join()).toList();
                         if(mode.equals("inspect-released")){inspectReleased(chunks);return;}
@@ -95,6 +95,7 @@ public final class NativePersistentGenerationHoldProbe extends PluginBase {
     }
     private void inspectHeld(List<CompletableFuture<IChunk>> futures)throws Exception{
         rawPhase("PENDING",true);
+        int falseLoaded=0, falseNoCreate=0, falseCreate=0;
         for(int i=0;i<OWNERS.size();i++){
             var p=OWNERS.get(i);var f=futures.get(i);
             must(f.isCompletedExceptionally(),"cold COMPLETE request resolved");
@@ -107,9 +108,23 @@ public final class NativePersistentGenerationHoldProbe extends PluginBase {
             must(physical!=null&&physical.hasPersistentGenerationPublicationHold()&&physical.requireGenerationPublicationHold().equals(HOLD)
                     &&!physical.isInitiated()&&!physical.isAvailable()&&physical.isGenerationPublicationPending(),"cold physical owner not quarantined");
             must(physical.getBlockState(8,195,8,0).getIdentifier().equals("minecraft:stone"),"cold raw terrain differs");
+            if(!mode.equals("inspect-held")) {
+                if(!level.isChunkLoaded(p.x(),p.z()))falseLoaded++;
+                if(!level.loadChunk(p.x(),p.z(),false))falseNoCreate++;
+                if(!level.loadChunk(p.x(),p.z(),true))falseCreate++;
+                must(provider().isChunkLoaded(p.x(),p.z())&&level.getPhysicalChunkIfLoaded(p.x(),p.z())==physical
+                    &&!physical.isInitiated()&&!physical.isAvailable(),"physical owner lost or initialized by boolean APIs");
+            }
         }
         rawPhase("PENDING",true);
         getLogger().info("NATIVE_HOLD_COLD_QUARANTINE four COMPLETE requests rejected; four public lookups hidden; no actor initialization; exact raw markers");
+        if(mode.equals("inspect-held-boolean-red")){
+            must(falseLoaded==0&&falseNoCreate==0&&falseCreate==0,"old Core did not reproduce boolean false-success");
+            getLogger().info("NATIVE_HOLD_BOOLEAN_RED falseSuccess=12/12 physical=4 raw=4");
+        }else if(mode.equals("inspect-held-boolean-green")){
+            must(falseLoaded==4&&falseNoCreate==4&&falseCreate==4,"held owner boolean API reported loaded");
+            getLogger().info("NATIVE_HOLD_BOOLEAN_GREEN refused=12/12 physical=4 raw=4");
+        }
     }
     private void inspectReleased(List<Chunk> chunks)throws Exception{
         rawPhase("SETTLED",false);
@@ -117,6 +132,8 @@ public final class NativePersistentGenerationHoldProbe extends PluginBase {
             must(c.isInitiated()&&!c.hasPersistentGenerationPublicationHold()&&!c.isGenerationPublicationPending()
                     &&c==level.getChunkIfLoaded(c.getX(),c.getZ()),"released owner not normal");
             must(c.getBlockState(8,195,8,0).getIdentifier().equals("minecraft:gold_block"),"released terrain differs");
+            must(level.isChunkLoaded(c.getX(),c.getZ())&&level.loadChunk(c.getX(),c.getZ(),false)
+                &&level.loadChunk(c.getX(),c.getZ(),true),"ordinary released owner boolean lookup failed");
         }
         getLogger().info("NATIVE_HOLD_COLD_RELEASE four ordinary COMPLETE owners; four gold markers; zero durable holds");
     }
