@@ -198,17 +198,18 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
                 var rows=new ArrayList<String>();
                 for(var i:captured)rows.add(i.x()+"\t"+i.y()+"\t"+i.z()+"\t"+i.layer()+"\t"+i.delay()+"\t"+i.priority()+"\t"+i.checkBlockWhenUpdate()+"\t"+HexFormat.of().formatHex(org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec.encode(i.state())));
                 Collections.sort(rows);var expected=new ArrayList<>(Files.readAllLines(Path.of("native-liquid-expected.tsv")));Collections.sort(expected);
-                if(rows.isEmpty()||!rows.equals(expected)||nativeBatch.drained().join()!=24||nativeBatch.synchronousCascadesDrained().join()!=0||nativeBatch.actorCascadesProcessed()!=0)
+                int directExpected=24+(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWaterloggedCaptureTest")?expected.size():0);
+                if(rows.isEmpty()||!rows.equals(expected)||nativeBatch.drained().join()!=directExpected||nativeBatch.synchronousCascadesDrained().join()!=0||nativeBatch.actorCascadesProcessed()!=0)
                     throw new IOException("Native liquid captured schedule differs from independent expected multiset");
                 Files.write(Path.of("native-liquid-captured.tsv"),rows,StandardOpenOption.CREATE_NEW);
                 if(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidSealTest")){
                     var sealed=warmEnvelope.sealLiquidFixture(finalTerrain,captured);
                     int count=sealed.finalTicks().values().stream().mapToInt(t->t.scheduled().count()).sum();
-                    System.out.printf("FIXTURE_WARM_NATIVE_LIQUID_SETTLED_PASS direct=24 intents=%d scheduled=%d nativeCells=2359296 ACK=0 all held pins=12 effects=%s%n",rows.size(),count,sealed.phase().effectsSha256());
+                    System.out.printf("FIXTURE_WARM_NATIVE_LIQUID_SETTLED_PASS direct=%d intents=%d scheduled=%d nativeCells=2359296 ACK=0 all held pins=12 effects=%s%n",directExpected,rows.size(),count,sealed.phase().effectsSha256());
                     if(!Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidReleaseTest"))return; // marked held checkpoint only.
                     phase=warmEnvelope.completeLiquidFixture(sealed);
                 }else {
-                    System.out.printf("FIXTURE_WARM_NATIVE_LIQUID_CAPTURE_PASS direct=24 intents=%d nativeCells=2359296 rawLiveBaseline=12 ACK=0 all held pins=12 no queue change or settlement%n",rows.size());
+                    System.out.printf("FIXTURE_WARM_NATIVE_LIQUID_CAPTURE_PASS direct=%d intents=%d nativeCells=2359296 rawLiveBaseline=12 ACK=0 all held pins=12 no queue change or settlement%n",directExpected,rows.size());
                     return; // controlled fixture termination; explicitly no callback publication.
                 }
             }else phase=warmEnvelope.complete(finalTerrain);

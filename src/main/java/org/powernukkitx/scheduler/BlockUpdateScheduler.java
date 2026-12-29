@@ -182,7 +182,7 @@ public class BlockUpdateScheduler {
         var added=new java.util.ArrayList<ScheduledBlockUpdate>(intents.size());
         for(var i:List.copyOf(intents)){
             if(i.x()>>4!=chunk.getX()||i.z()>>4!=chunk.getZ()||i.y()<chunk.getDimensionData().getMinHeight()||i.y()>chunk.getDimensionData().getMaxHeight()
-                    ||i.layer()!=0||i.delay()!=5||i.priority()!=0||!i.checkBlockWhenUpdate()||!(i.state().getIdentifier().equals("minecraft:water")||i.state().getIdentifier().equals("minecraft:flowing_water")))
+                    ||(i.layer()!=0&&!(i.layer()==1&&Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWaterloggedCaptureTest")))||i.delay()!=5||i.priority()!=0||!i.checkBlockWhenUpdate()||!(i.state().getIdentifier().equals("minecraft:water")||i.state().getIdentifier().equals("minecraft:flowing_water")))
                 throw new IllegalStateException("Foreign or unsupported native liquid queue intent");
             added.add(new ScheduledBlockUpdate(i.x(),i.y(),i.z(),i.layer(),i.priority(),Math.addExact(sealClock,i.delay()),i.state(),i.checkBlockWhenUpdate()));
         }

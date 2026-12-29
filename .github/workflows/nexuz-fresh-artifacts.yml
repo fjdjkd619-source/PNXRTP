@@ -329,6 +329,14 @@ jobs:
             "$WORK/verify-flow" "$WORK/flow/seed/native-envelope-pending.tsv" "$WORK/flow/cold/native-postflow-queues.tsv" "$WORK/flow/cold/native-postflow-roots.tsv"
           java -Xmx512m -XX:ActiveProcessorCount=2 -cp "$WORK/witness:$CP" org.powernukkitx.terra.crosschunk.journal.VerifyNativeEnvelopeWalAckStorage exact \
             "$(find "$WORK/native/seed/fixture-wal" -maxdepth 1 -name '*.wal')" "$(find "$WORK/flow/postflow-reopen/fixture-wal" -maxdepth 1 -name '*.wal')" "$WORK/flow/seed/native-envelope-pending.tsv"
+          python3 "$CANDIDATE/validation/run-native-actual-storage-group-hook.py" "$CORE" "$ADAPTER" "$PNX_R16_STAGING_PACK_DIR" "$JAVA_HOME" "$WORK/waterlogged" --native-envelope-waterlogged-release
+          CP="$CORE:$WORK/waterlogged/PNX-Terra-1.0.0.jar"
+          java -Xmx512m -XX:ActiveProcessorCount=2 -cp "$WORK/witness:$CP" org.powernukkitx.terra.crosschunk.journal.VerifyNativeLiquidSealedStorage \
+            "$WORK/waterlogged/seed/native-liquid-running-raw.tsv" "$WORK/waterlogged/seed/worlds/world/db" "$WORK/waterlogged/cold/worlds/world/db" \
+            "$WORK/verify-waterlogged" "$WORK/waterlogged/seed/native-envelope-pending.tsv" "$WORK/waterlogged/seed/native-liquid-sealed.tsv" "$WORK/waterlogged/seed/native-liquid-captured.tsv" \
+            "$(find "$WORK/waterlogged/seed/fixture-wal" -maxdepth 1 -name '*.wal')" "$(find "$WORK/waterlogged/cold/fixture-wal" -maxdepth 1 -name '*.wal')" --released
+          java -Xmx512m -XX:ActiveProcessorCount=2 -cp "$WORK/witness:$CP" org.powernukkitx.terra.crosschunk.journal.VerifyNativeEnvelopeWalAckStorage exact \
+            "$(find "$WORK/native/seed/fixture-wal" -maxdepth 1 -name '*.wal')" "$(find "$WORK/waterlogged/seed/fixture-wal" -maxdepth 1 -name '*.wal')" "$WORK/waterlogged/seed/native-envelope-pending.tsv"
 
       - name: Re-run native geometry on the exact composed art pack
         if: success() && github.ref == 'refs/heads/work/r16-full-20261228'

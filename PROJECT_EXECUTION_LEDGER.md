@@ -1062,3 +1062,6 @@ Same-live warm public12/ACK12/scheduled30 and ordinary cold replay-free; cold he
 
 ### Stage119e — actual ordinary scheduled water flow and postphysics persistence
 Real TickingArea/Level.tickChunks after public12; no manual tick. Warm ordinary4 world ticks roots4/4, raw 15 water cells changed,37 scheduled, full raw/live native2,359,296; graceful save then cold exact; separate actual cold-start from public persisted schedules flows roots4/4, 51 ordinary changes (33 water,18 bubble columns),41 scheduled, second cold exact, same root states, no reauthor and WAL40/ACK12 unchanged. Corrected cold untouched schedule absolute/raw vs relative/live proof (retained one raw clock). Clean CI prior held-seal green. Next layer1 and actual Terra production route.
+
+### Stage120a — actual stable waterlogged layer1 native schedules
+Marked native oak slab with still source layer1 exact: direct32, all8 native schedule rows layer1, durable22+8=30, public12 ACK12 and cold exact, 4 owner queue-only keys and 584 unchanged, WAL40 all CRC exact. Actual ordinary layer0 flow regression green. Historical actual full reach256 known central123 subjects are all primary (47 water/1 gravel/75 base), missing diagonal still unproven. Next real Terra dynamic readiness/mixed effect scope, not production claims.

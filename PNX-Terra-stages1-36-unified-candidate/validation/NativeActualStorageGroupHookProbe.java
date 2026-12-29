@@ -40,6 +40,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static final boolean LIQUID_RELEASE=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidReleaseTest");
     static final boolean LIQUID_FLOW=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidFlowTest");
     static final boolean LIQUID_FLOW_AFTER_RESTART=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidFlowAfterRestartTest");
+    static final boolean WATERLOGGED=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeWaterloggedCaptureTest");
     static final boolean LIQUID_RECOVER_RELEASE=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidRecoveredReleaseTest");
     static final boolean LIQUID_MUTATED=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidMutationTest");
     static final boolean LIQUID_PREFIX=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeLiquidPrefixTest");
@@ -68,16 +69,18 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static void yes(boolean v,String m){if(!v)throw new AssertionError(m);}
     static BlockState fixtureState(int x,int y,int z,int layer,boolean landed){
         var baseline=NativeFencedInitialPhysicsGroupProbe.expected(x,y,z,layer,landed);
-        if(!LIQUID_MATERIAL||layer!=0)return baseline;
-        for(var col:NativeFencedInitialPhysicsGroupProbe.COLUMNS)if(x==col.x()&&z==col.z()&&y>=col.start()&&y<col.start()+col.count())
-            return y==col.start()?org.powernukkitx.block.BlockWater.PROPERTIES.getDefaultState():org.powernukkitx.block.BlockAir.STATE;
+        if(!LIQUID_MATERIAL)return baseline;
+        for(var col:NativeFencedInitialPhysicsGroupProbe.COLUMNS)if(x==col.x()&&z==col.z()&&y>=col.start()&&y<col.start()+col.count()){
+            if(WATERLOGGED&&y==col.start())return layer==0?org.powernukkitx.block.BlockOakSlab.PROPERTIES.getDefaultState():org.powernukkitx.block.BlockWater.PROPERTIES.getDefaultState();
+            if(layer==0)return y==col.start()?org.powernukkitx.block.BlockWater.PROPERTIES.getDefaultState():org.powernukkitx.block.BlockAir.STATE;
+        }
         return baseline;
     }
     static void writeIndependentLiquidSchedule()throws Exception{
         var rows=new ArrayList<String>();
         for(var root:NativeFencedInitialPhysicsGroupProbe.ROOTS)for(var d:List.of(new int[]{1,0,0},new int[]{-1,0,0},new int[]{0,1,0},new int[]{0,-1,0},new int[]{0,0,1},new int[]{0,0,-1})){
-            int x=root.x()+d[0],y=root.y()+d[1],z=root.z()+d[2];var state=fixtureState(x,y,z,0,false);
-            if(state.getIdentifier().equals("minecraft:water"))rows.add(x+"\t"+y+"\t"+z+"\t0\t5\t0\ttrue\t"+HexFormat.of().formatHex(PnxBlockStateCodec.encode(state)));
+            int x=root.x()+d[0],y=root.y()+d[1],z=root.z()+d[2];int layer=WATERLOGGED?1:0;var state=fixtureState(x,y,z,layer,false);
+            if(state.getIdentifier().equals("minecraft:water"))rows.add(x+"\t"+y+"\t"+z+"\t"+layer+"\t5\t0\ttrue\t"+HexFormat.of().formatHex(PnxBlockStateCodec.encode(state)));
         }
         yes(!rows.isEmpty(),"independent native liquid expected nonempty");Collections.sort(rows);Files.write(Path.of("native-liquid-expected.tsv"),rows,StandardOpenOption.CREATE_NEW);
     }

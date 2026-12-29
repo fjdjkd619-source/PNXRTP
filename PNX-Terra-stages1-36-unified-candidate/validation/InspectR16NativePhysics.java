@@ -52,7 +52,7 @@ public final class InspectR16NativePhysics {
   var requested=List.of(new ChunkPos(0,0));var direct=InitialPhysicsOwnerClosure.plan(requested,available);var boundary=InitialPhysicsOwnerClosure.planWithInboundBoundary(requested,available);
   System.out.printf("R16_REFERENCE frames=%d placements=%d closedAnchors=%d completeNearbyProjections=%d/49 ack=%d directOwners=%s directRoots=%d inboundComplete=%s boundary=%s%n",seq,placements,completed.size(),available.size(),ack.size(),direct.owners(),direct.activeRoots().size(),boundary.complete(),boundary.examinedBoundarySha256().keySet());
   var subjects=new HashSet<Pos>();for(var r:direct.activeRoots())for(var f:BlockFace.getValues()){int y=r.y()+f.getYOffset();if(y>=-64&&y<=319)for(int layer=0;layer<2;layer++)subjects.add(new Pos(r.x()+f.getXOffset(),y,r.z()+f.getZOffset(),layer));}
-  Registries.BLOCK.init();var materials=new TreeMap<String,Integer>();var classes=new TreeMap<String,Integer>();var missing=new TreeMap<ChunkPos,Integer>();
+  Registries.BLOCK.init();var materials=new TreeMap<String,Integer>();var layerMaterials=new TreeMap<String,Integer>();var secondaryHosts=new TreeMap<String,Integer>();var classes=new TreeMap<String,Integer>();var missing=new TreeMap<ChunkPos,Integer>();
   var physical=new TreeSet<ChunkPos>();int known=0,baseOnly=0,fallable=0,other=0;
   try(DB db=new Iq80DBFactory().open(Path.of(args[1]).toFile(),new Options().createIfMissing(false).paranoidChecks(true).compressionType(CompressionType.ZLIB_RAW));var snap=db.getSnapshot()){
    var opts=new ReadOptions().verifyChecksums(true).snapshot(snap);var cache=new HashMap<String,ChunkSection>();
@@ -65,7 +65,8 @@ public final class InspectR16NativePhysics {
     if(section==null&&!cache.containsKey(key)){byte[] raw=db.get(LevelDBKeyUtil.CHUNK_SECTION_PREFIX.getKey(x,z,sy),opts);section=raw==null?null:VerifySmokePersistence.decodePhysicalSection(raw,sy);cache.put(key,section);}
     var state=section==null?BlockAir.STATE:section.getBlockState(s.x&15,s.y&15,s.z&15,s.layer);
     if(s.layer==1&&state.equals(BlockAir.STATE))continue; // actual native normal queue skips bare secondary air
-    known++;materials.merge(state.getIdentifier(),1,Integer::sum);
+    known++;materials.merge(state.getIdentifier(),1,Integer::sum);layerMaterials.merge(s.layer+":"+state.getIdentifier(),1,Integer::sum);
+    if(s.layer==1){var host=section==null?BlockAir.STATE:section.getBlockState(s.x&15,s.y&15,s.z&15,0);secondaryHosts.merge(host.getIdentifier()+" + "+state.getIdentifier(),1,Integer::sum);}
     var block=state.toBlock();var cls=block.getClass();var update=cls.getMethod("onUpdate",int.class).getDeclaringClass();var neighbor=cls.getMethod("onNeighborChange",BlockFace.class).getDeclaringClass();
     classes.merge(update.getSimpleName()+"/"+neighbor.getSimpleName(),1,Integer::sum);
     if(update==Block.class&&neighbor==Block.class)baseOnly++;else if(block instanceof BlockFallable)fallable++;else other++;
@@ -73,6 +74,8 @@ public final class InspectR16NativePhysics {
   }
   System.out.printf("R16_REFERENCE_NATIVE_SUBJECTS uniqueTwoLayers=%d knownNontrivialOrPrimary=%d physicallyStored=%s unknownRaw=%s baseMethods=%d fallable=%d otherOverride=%d%n",subjects.size(),known,physical,missing,baseOnly,fallable,other);
   System.out.println("MATERIALS "+materials);
+  System.out.println("LAYER_MATERIALS "+layerMaterials);
+  System.out.println("SECONDARY_HOSTS "+secondaryHosts);
   System.out.println("CALLBACK_CLASSES "+classes);
   System.out.println("This is an offline historical profile; no live effects, no predictor or publication authority.");
  }
