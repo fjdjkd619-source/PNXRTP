@@ -339,6 +339,30 @@
           "no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "amber_span",
+      "sourcePath": "recovery-r16/art/flagship_amber_span.py",
+      "gitBlobSha1": "1a72e359b3d68b468d3ee3982897d27202d4b0ee",
+      "featureRootId": "fantasy_amber_span",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/amber_span.v1.authoring.json",
+      "expectedChestCount": 2,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=384",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=95x45x37; explicit_cells=19076; occupied_nonair=16235",
+          "independent new concept: two cliff caravanserai wings with inhabited viaduct market, sleeping hall, customs roof lookout"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
