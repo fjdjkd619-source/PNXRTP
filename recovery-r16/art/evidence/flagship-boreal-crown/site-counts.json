@@ -13,5 +13,10 @@
     "rows": 112,
     "accepted": 0,
     "refused_zero_writes": 112
+  },
+  "lift-fit-complete.tsv": {
+    "rows": 156,
+    "accepted": 0,
+    "refused_zero_writes": 156
   }
 }

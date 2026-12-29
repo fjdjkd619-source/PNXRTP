@@ -31,6 +31,29 @@ final class OwnedNormalUpdateBatchTest {
         assertEquals(2,batch.drained().join());
         assertFalse(batch.beginEffect());
     }
+    @Test void directDrainDoesNotFinishSynchronousCascades()throws Exception{
+        var batch=new OwnedNormalUpdateBatch(Map.of(0L,chunk()),1,()->{});
+        assertThrows(IllegalStateException.class,()->batch.reserveCausal(1));
+        assertTrue(batch.beginEffect());
+        assertThrows(IllegalStateException.class,()->batch.reserveCausal(24577));
+        batch.reserveCausal(1);batch.processed();
+        assertEquals(1,batch.drained().join());
+        assertFalse(batch.synchronousCascadesDrained().isDone());
+        assertTrue(batch.beginCausalEffect());
+        batch.reserveCausal(2);batch.causalProcessed();
+        assertTrue(batch.beginCausalEffect());batch.causalProcessed();
+        assertTrue(batch.beginCausalEffect());batch.causalProcessed();
+        assertEquals(3,batch.synchronousCascadesDrained().join());
+        assertFalse(batch.beginCausalEffect());
+        assertThrows(IllegalStateException.class,()->batch.reserveCausal(1));
+    }
+    @Test void cancellationAfterDirectDrainPoisonsPendingCascades()throws Exception{
+        var batch=new OwnedNormalUpdateBatch(Map.of(0L,chunk()),1,()->{});
+        assertTrue(batch.beginEffect());batch.reserveCausal(1);batch.processed();
+        batch.close();assertEquals(1,batch.drained().join());
+        assertTrue(batch.synchronousCascadesDrained().isCompletedExceptionally());
+        assertFalse(batch.beginCausalEffect());
+    }
     @Test void cancellationBeforeFirstEffectDoesNotInvokeCallback()throws Exception{
         var batch=new OwnedNormalUpdateBatch(Map.of(0L,chunk()),1,()->fail("cancelled callback"));
         batch.close();assertFalse(batch.beginEffect());assertFalse(batch.hasStarted());

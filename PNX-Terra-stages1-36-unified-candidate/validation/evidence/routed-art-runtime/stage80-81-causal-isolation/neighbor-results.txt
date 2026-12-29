@@ -1,0 +1,5 @@
+neighbor-red child_exit=137 seconds=23.89
+[0.001s][warning][perf,memops] Cannot use file /tmp/hsperfdata_agent/27 because it is locked by another process (errno = 11)
+neighbor-green child_exit=137 seconds=17.35
+>   11:48:25 [main] [INFO] [NativeHeldNeighborTickProbe]: HELD_NEIGHBOR_RED native scheduled water crossed into PENDING held neighbor; random queue drained
+>   11:49:44 [main] [INFO] [NativeHeldNeighborTickProbe]: HELD_NEIGHBOR_GREEN native scheduled water and random queue deferred; real water crossed only after release

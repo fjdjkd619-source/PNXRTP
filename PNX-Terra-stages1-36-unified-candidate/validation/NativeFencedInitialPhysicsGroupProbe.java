@@ -290,6 +290,16 @@ public final class NativeFencedInitialPhysicsGroupProbe extends PluginBase {
                 must(round<30,"native gravity did not settle: landed="+landed+" actors="+liveFallingActors()+" drained="+drained);
                 getServer().getScheduler().scheduleDelayedTask(this,()->observe(round+1),20);return;
             }
+            // New Core distinguishes direct drain from synchronous causal
+            // queue drain; legacy clean Stage76 has no such method.
+            try{
+                var method=batch.getClass().getMethod("synchronousCascadesDrained");
+                var cascades=(CompletableFuture<?>)method.invoke(batch);
+                must(cascades.isDone()&&!cascades.isCompletedExceptionally()&&((Integer)cascades.join())>0,"owned synchronous cascade not drained");
+                getLogger().info("GROUP_FENCED_OWNED_CAUSAL_DRAIN subjects="+cascades.join()+" NOT_SETTLEMENT");
+            }catch(NoSuchMethodException legacy){
+                // Old historical fixture still usable for Stage77 red/green.
+            }
             // Certify full live owner terrain and no actor before atomic write.
             for(var p:OWNERS){
                 must(terrainDigest(p,false,null).equals(terrainDigest(p,false,true)),"unexpected live state outside exact landed pool");

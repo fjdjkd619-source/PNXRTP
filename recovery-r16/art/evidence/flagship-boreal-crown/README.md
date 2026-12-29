@@ -51,3 +51,5 @@ PNXRTP-Boreal-Crown-Deluxe-PRIVATE-DEVELOPMENT.zip saved privately:
 1619 independently verified entries and clean CRC. Contains exact private
 northern guarded pack, authored model and actual native actor fixture,
 not a deployment archive. User preview derives from same authored blocks.
+
+Follow-up complete lift-fit (not a production wrapper): native exact registered northern origin sets from both seeds, 39 origins ×4 lifts, 156/156 zero-write refusals. No tested lift fitted. This is measured reason to redesign foundation/terrain integration, not weaken guards or claim universal impossibility. Data in lift-fit-complete.tsv; prior partial preserved.

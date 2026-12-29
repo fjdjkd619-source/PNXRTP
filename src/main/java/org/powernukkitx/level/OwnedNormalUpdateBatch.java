@@ -20,6 +20,10 @@ public final class OwnedNormalUpdateBatch implements AutoCloseable {
     private final BeforeFirstEffect before;
     private final int total;
     private final CompletableFuture<Integer> drained=new CompletableFuture<>();
+    private final CompletableFuture<Integer> synchronousCascadesDrained=new CompletableFuture<>();
+    private static final int MAX_CAUSAL_SUBJECTS=24576;
+    private int causalQueued,causalProcessed;
+    private boolean failed;
     private boolean started;
     private int processed;
 
@@ -31,7 +35,7 @@ public final class OwnedNormalUpdateBatch implements AutoCloseable {
 
     IChunk expectedChunk(long hash){return owned.get(hash);}
     synchronized boolean beginEffect() throws Exception{
-        if(drained.isDone())return false;
+        if(failed||drained.isDone())return false;
         if(!started){
             // A before-first-effect durability callback must return before
             // any native block event/update runs. A failed callback poisons
@@ -41,18 +45,48 @@ public final class OwnedNormalUpdateBatch implements AutoCloseable {
         }
         // An external cancellation during the durable callback may prevent
         // delivery; it never declares the native effects settled.
-        return !drained.isDone();
+        return !failed&&!drained.isDone();
     }
     void processed(){
-        boolean finished;
+        boolean finished,cascadesFinished;
         synchronized(this){
-            if(drained.isDone())return;
+            if(failed||drained.isDone())return;
             if(!started||processed>=total)throw new IllegalStateException("Invalid normal update completion");
             finished=++processed==total;
+            cascadesFinished=finished&&causalProcessed==causalQueued;
         }
         if(finished)drained.complete(total);
+        if(cascadesFinished)synchronousCascadesDrained.complete(causalQueued);
     }
-    void fail(Throwable problem){drained.completeExceptionally(Objects.requireNonNull(problem));}
+    /** Reserve a bounded exact set of descendants emitted synchronously by
+     * an admitted native update. This is not a general effect scheduler. */
+    synchronized void reserveCausal(int count){
+        if(!started||failed||synchronousCascadesDrained.isDone()||count<1||count>MAX_CAUSAL_SUBJECTS-causalQueued)
+            throw new IllegalStateException("Invalid or oversized owned synchronous cascade");
+        causalQueued+=count;
+    }
+    synchronized boolean beginCausalEffect(){
+        return started&&!failed&&!synchronousCascadesDrained.isDone()&&causalProcessed<causalQueued;
+    }
+    void causalProcessed(){
+        boolean finished;int count;
+        synchronized(this){
+            if(failed)return;
+            if(causalProcessed>=causalQueued)throw new IllegalStateException("Unreserved owned cascade completion");
+            count=causalQueued;
+            finished=++causalProcessed==count&&processed==total;
+        }
+        if(finished)synchronousCascadesDrained.complete(count);
+    }
+    void fail(Throwable problem){
+        Objects.requireNonNull(problem);
+        synchronized(this){failed=true;}
+        drained.completeExceptionally(problem);
+        synchronousCascadesDrained.completeExceptionally(problem);
+    }
+    /** Completion of direct and synchronously emitted normal-queue descendants,
+     * not settlement of asynchronous entities, fluid/scheduled effects or storage. */
+    public CompletableFuture<Integer> synchronousCascadesDrained(){return synchronousCascadesDrained.copy();}
     /** True only after the before-first callback returned; cancellation after this point may leave effects in flight. */
     public synchronized boolean hasStarted(){return started;}
     public int total(){return total;}

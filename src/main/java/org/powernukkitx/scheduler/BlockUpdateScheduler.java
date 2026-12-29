@@ -5,6 +5,7 @@ import org.powernukkitx.block.Block;
 import org.powernukkitx.block.BlockState;
 import org.powernukkitx.level.Level;
 import org.powernukkitx.level.format.IChunk;
+import org.powernukkitx.level.format.Chunk;
 import org.powernukkitx.level.generator.ChunkGenerationState;
 import org.powernukkitx.math.AxisAlignedBB;
 import org.powernukkitx.math.Vector3;
@@ -53,7 +54,10 @@ public class BlockUpdateScheduler {
         Level level = chunk.getLevel();
 
         if (!isLiveAreaAvailable(level, update.x, update.z, LIVE_AVAILABILITY_RADIUS)) {
-            if (isLiveChunkAvailable(level, update.x >> 4, update.z >> 4)) {
+            // The target may be a physically complete but quarantined owner.
+            // Retain its pending update for later; eligibility and retention
+            // are distinct, so a held neighbor cannot silently drain a tick.
+            if (isPhysicallyComplete(level, update.x >> 4, update.z >> 4)) {
                 updates.requeue(update, lastTick);
             }
             return;
@@ -98,6 +102,12 @@ public class BlockUpdateScheduler {
     }
 
     private static boolean isLiveChunkAvailable(Level level, int chunkX, int chunkZ) {
+        IChunk target = level.getPhysicalChunkIfLoaded(chunkX, chunkZ);
+        return target != null && target.getGenerationState() == ChunkGenerationState.COMPLETE
+                && (!(target instanceof Chunk concrete) || !concrete.isGenerationPublicationPending());
+    }
+
+    private static boolean isPhysicallyComplete(Level level, int chunkX, int chunkZ) {
         IChunk target = level.getPhysicalChunkIfLoaded(chunkX, chunkZ);
         return target != null && target.getGenerationState() == ChunkGenerationState.COMPLETE;
     }
