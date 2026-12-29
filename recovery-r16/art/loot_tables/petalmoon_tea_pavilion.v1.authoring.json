@@ -1,0 +1,300 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_petalmoon_tea_pavilion",
+    "name": "Petalmoon Tea Pavilion",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "petalmoon_tea_pavilion:master",
+      "version": 1,
+      "chest": {
+        "name": "Petalmoon Tea Master's Cabinet",
+        "pos": [
+          -4,
+          1,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "petalmoon_tea_pavilion-master-honey_bottle",
+          "item": "minecraft:honey_bottle",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "petalmoon_tea_pavilion-master-bread",
+          "item": "minecraft:bread",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "petalmoon_tea_pavilion-master-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 3500,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "petalmoon_tea_pavilion:master:v1",
+        "Entries": [
+          {
+            "Id": "petalmoon_tea_pavilion-master-honey_bottle",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:honey_bottle",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "petalmoon_tea_pavilion-master-bread",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "petalmoon_tea_pavilion-master-emerald",
+            "Slot": 22,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "petalmoon_tea_pavilion:guest",
+      "version": 1,
+      "chest": {
+        "name": "Petalmoon Guest's Offering",
+        "pos": [
+          17,
+          5,
+          -8
+        ]
+      },
+      "entries": [
+        {
+          "id": "petalmoon_tea_pavilion-guest-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            6
+          ]
+        },
+        {
+          "id": "petalmoon_tea_pavilion-guest-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "petalmoon_tea_pavilion-guest-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 4500,
+          "count": [
+            1,
+            3
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "petalmoon_tea_pavilion:guest:v1",
+        "Entries": [
+          {
+            "Id": "petalmoon_tea_pavilion-guest-paper",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "petalmoon_tea_pavilion-guest-amethyst_shard",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "petalmoon_tea_pavilion-guest-gold_ingot",
+            "Slot": 22,
+            "Chance": 4500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "petalmoon_tea_pavilion:scroll",
+      "version": 1,
+      "chest": {
+        "name": "Petalmoon Secret Blossom Scroll",
+        "pos": [
+          0,
+          -5,
+          9
+        ]
+      },
+      "entries": [
+        {
+          "id": "petalmoon_tea_pavilion-scroll-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "The Blossom Scroll",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "petalmoon_tea_pavilion-scroll-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 3500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "petalmoon_tea_pavilion-scroll-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "petalmoon_tea_pavilion:scroll:v1",
+        "Entries": [
+          {
+            "Id": "petalmoon_tea_pavilion-scroll-enchanted_book",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "The Blossom Scroll"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "petalmoon_tea_pavilion-scroll-echo_shard",
+            "Slot": 13,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "petalmoon_tea_pavilion-scroll-emerald",
+            "Slot": 22,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
