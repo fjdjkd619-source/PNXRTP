@@ -1,0 +1,1 @@
+ANCHOR_LOCAL_BUFFER_PASS stagedBeforeForce=32 intermediateForce=32 finalDrain=8 complete=1 abandoned=1 prefixRetry=1 postForceFault=1; diagnostic only

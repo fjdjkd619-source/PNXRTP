@@ -275,6 +275,13 @@ public final class PlacementJournal implements AutoCloseable {
 
     private static final int TEST_GROUP_EVENTS = 32;
     private static final long TEST_GROUP_BYTES = 8L * 1024L * 1024L;
+    /** Only the experimental group-local size cap, before any WAL append.
+     * Other journal capacity or durability failures are deliberately not this marker. */
+    static final class GroupPlanLimitException extends IOException {
+        private static final long serialVersionUID=1L;
+        GroupPlanLimitException(String message){super(message);}
+        GroupPlanLimitException(String message,Throwable cause){super(message,cause);}
+    }
     private record GroupIndexKey(String family,String key) {}
     private record PreparedPlacement(long sequence,PlacementRecord record,byte[] payload,
                                      List<JournalShardedIndex.Mutation> mutations) {}
@@ -286,10 +293,10 @@ public final class PlacementJournal implements AutoCloseable {
     List<Long> appendPlacementGroupForTest(List<PlacementRecord> input) throws IOException {
         Objects.requireNonNull(input,"input");
         if(input.isEmpty()||input.size()>TEST_GROUP_EVENTS)
-            throw new JournalCapacityException("Placement group event limit");
+            throw new GroupPlanLimitException("Placement group event limit");
         List<PlacementRecord> records=List.copyOf(input);
         if(records.isEmpty()||records.size()>TEST_GROUP_EVENTS)
-            throw new JournalCapacityException("Placement group event limit");
+            throw new GroupPlanLimitException("Placement group event limit");
         var first=records.getFirst().key();
         for(var record:records)if(!record.key().worldKey().equals(first.worldKey())||!record.key().anchor().equals(first.anchor()))
             throw new IllegalArgumentException("Placement group must belong to one anchor");
@@ -328,7 +335,9 @@ public final class PlacementJournal implements AutoCloseable {
                     validateEntitySpawnOwnership(id,record);
                     if(record.entitySpawns().size()>MAX_RETAINED_ENTITY_UUIDS-projectedOwnerCount)
                         throw capacityExceeded("entity UUID ownership index",projectedOwnerCount+(long)record.entitySpawns().size(),MAX_RETAINED_ENTITY_UUIDS);
-                    byte[] payload=encodeCurrentEvent(new JournalEvent.PlacementCommitted(sequence,record),TEST_GROUP_BYTES-weight);
+                    byte[] payload;
+                    try{payload=encodeCurrentEvent(new JournalEvent.PlacementCommitted(sequence,record),TEST_GROUP_BYTES-weight);}
+                    catch(JournalCapacityException bounded){throw new GroupPlanLimitException("Placement group encoded payload limit",bounded);}
                     weight=Math.addExact(weight,payload.length);
                     List<JournalShardedIndex.Mutation> mutations=new ArrayList<>();
                     mutations.add(new JournalShardedIndex.Mutation("placements",id,payload,false));
@@ -345,7 +354,7 @@ public final class PlacementJournal implements AutoCloseable {
                     for(var mutation:mutations) {
                         byte[] value=mutation.value();
                         long rowBytes=8L+mutation.key().getBytes(StandardCharsets.UTF_8).length+value.length;
-                        if(rowBytes>TEST_GROUP_BYTES-weight)throw new JournalCapacityException("Placement group encoded plan limit");
+                        if(rowBytes>TEST_GROUP_BYTES-weight)throw new GroupPlanLimitException("Placement group encoded plan limit");
                         weight+=rowBytes;pendingRows.put(new GroupIndexKey(mutation.family(),mutation.key()),value);
                     }
                     var item=new PreparedPlacement(sequence,record,payload,List.copyOf(mutations));

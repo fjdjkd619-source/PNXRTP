@@ -43,11 +43,11 @@ public final class PlacementGroupDurabilityTest {
             expectIo(()->candidate.appendPlacementGroupForTest(List.of(record(0,null,1),record(0,null,2))));
             UUID owner=UUID.fromString("87654321-0000-5000-8000-123456789abc");
             expectIo(()->candidate.appendPlacementGroupForTest(List.of(record(1,owner,1),record(2,owner,2))));
-            expectIo(()->candidate.appendPlacementGroupForTest(Collections.nCopies(33,records.getFirst())));
+            expectGroupPlanLimit(()->candidate.appendPlacementGroupForTest(Collections.nCopies(33,records.getFirst())));
             var key=new PlacementKey(WORLD,77,ANCHOR,"group","oversized",-1,70,32,0,9);
             byte[] max=new byte[65536];var large=new ArrayList<BlockWrite>();
             for(int i=0;i<129;i++)large.add(new BlockWrite(-1,70+i,32,0,max));
-            expectIo(()->candidate.appendPlacementGroupForTest(List.of(new PlacementRecord(key,large))));
+            expectGroupPlanLimit(()->candidate.appendPlacementGroupForTest(List.of(new PlacementRecord(key,large))));
             var h=PlacementJournal.class.getDeclaredField("history");h.setAccessible(true);
             var history=(JournalEventSpool)h.get(candidate);
             var eventsField=JournalEventSpool.class.getDeclaredField("eventCount");eventsField.setAccessible(true);
@@ -101,8 +101,11 @@ public final class PlacementGroupDurabilityTest {
         return new PlacementRecord(key,writes,List.of(),List.of(),entities);
     }
     @FunctionalInterface interface Operation {void run()throws IOException;}
+    private static void expectGroupPlanLimit(Operation a)throws IOException{
+        try{a.run();}catch(PlacementJournal.GroupPlanLimitException expected){return;}throw new AssertionError("expected pre-force group-local marker");
+    }
     private static void expectIo(Operation a)throws IOException{
-        try{a.run();}catch(IOException expected){return;}throw new AssertionError("expected IOException");
+        try{a.run();}catch(PlacementJournal.GroupPlanLimitException wrong){throw new AssertionError("nonlocal failure misclassified",wrong);}catch(IOException expected){return;}throw new AssertionError("expected IOException");
     }
     private static void require(boolean good,String reason){if(!good)throw new AssertionError(reason);}
 }
