@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 59,
-  "expectedChestCount": 246,
-  "expectedEntryCount": 746,
+  "expectedFileCount": 60,
+  "expectedChestCount": 250,
+  "expectedEntryCount": 758,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -478,6 +478,14 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_blueglass_icehouse.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/siltreed_canal_gateworks.v1.authoring.json",
+      "structureId": "fantasy_siltreed_canal_gateworks",
+      "name": "Siltreed Canal Gateworks",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_siltreed_canal_gateworks.py"
     }
   ]
 }
