@@ -1014,3 +1014,6 @@ Cold complete-source evidence and independent seeded loot selection diagnostic; 
 
 ### Stage107 — randomized loot (native root path)
 64 actual journal-owned chests, 17 distinct native outcomes, 85 stacks across 4 ACKs; same exact after ordinary restart and raw LevelDB verification. 1000 origins native item selector with A191/B195 rare swords, strict malformed/ownership rejection. 1 raw count mutation reliably rejected. No natural placement claims. Art-only Luna branch under parallel development; technical branch remains canonical.
+
+### Stage108 — atomic physical frontier checkpoint
+Historical V4 independently proved exterior 0/8 on disk; new V2 hold atomic physical owner4/frontier8 at actual native post-storage-COMPLETE with 2,359,296 raw/live cell proof before/after restart, unchanged WAL. Physical mutation on copied frontier refused, no ACK. Existing pure and shipped Core controls passed. No lease/effects/release/client or live deployment. Art worker separate, native loot infrastructure already Stage107.

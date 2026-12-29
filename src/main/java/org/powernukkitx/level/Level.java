@@ -3468,7 +3468,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     @ApiStatus.Internal
     public synchronized WarmGenerationEffects reserveWarmGenerationEffects(Object token,GenerationPublicationHold hold,
             Collection<? extends Chunk> participants){
-        if(warmGenerationEffects!=null||coldGenerationReservation!=null||isClosing()||!getServer().isPrimaryThread()||getServer().isLevelThreadMode())
+        if(hold.isNativeEnvelope()||warmGenerationEffects!=null||coldGenerationReservation!=null||isClosing()||!getServer().isPrimaryThread()||getServer().isLevelThreadMode())
             throw new IllegalStateException("Warm effects require exclusive primary Level");
         var group=List.copyOf(participants);var map=new HashMap<Long,IChunk>();
         if(group.size()!=hold.owners().size())throw new IllegalArgumentException("Incomplete warm effects owners");
@@ -3634,7 +3634,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     }
     private ColdGenerationReservation reserveColdGenerationOwners(GenerationPublicationHold hold,
             Collection<? extends Chunk> participants,boolean preserveFrozenTicks){
-        if(!getServer().isPrimaryThread() || getServer().isLevelThreadMode() || isClosing()
+        if(hold.isNativeEnvelope()||!getServer().isPrimaryThread() || getServer().isLevelThreadMode() || isClosing()
                 || coldGenerationReservation!=null || warmGenerationEffects!=null)
             throw new IllegalStateException("Cold recovery reservation requires exclusive primary Level context");
         var group=List.copyOf(participants);
@@ -3898,7 +3898,18 @@ public class Level implements Metadatable, LiquidUpdateAccess {
      * An observational result is not an exclusive mutation lease. */
     @ApiStatus.Internal
     public boolean hasQueuedNormalUpdatesForColdOwners(Collection<? extends IChunk> exactOwners){
-        if(!getServer().isPrimaryThread()||getServer().isLevelThreadMode()||exactOwners.isEmpty()||exactOwners.size()>8)
+        return hasQueuedNormalUpdatesForExactPrivateChunks(exactOwners,GenerationPublicationHold.MAX_OWNERS);
+    }
+    /** Exact V2 read-only envelope inspection. The queue scan keeps the same
+     * independent subject budget; effect/recovery authority is not widened. */
+    @ApiStatus.Internal
+    public boolean hasQueuedNormalUpdatesForNativeEnvelope(GenerationPublicationHold envelope,Collection<? extends IChunk> exactMembers){
+        if(!envelope.isNativeEnvelope()||!envelope.owners().equals(exactMembers.stream().map(c->new GenerationPublicationHold.Owner(c.getX(),c.getZ())).sorted().toList()))
+            throw new IllegalStateException("Incomplete native envelope queue scope");
+        return hasQueuedNormalUpdatesForExactPrivateChunks(exactMembers,GenerationPublicationHold.MAX_ENVELOPE);
+    }
+    private boolean hasQueuedNormalUpdatesForExactPrivateChunks(Collection<? extends IChunk> exactOwners,int memberLimit){
+        if(!getServer().isPrimaryThread()||getServer().isLevelThreadMode()||exactOwners.isEmpty()||exactOwners.size()>memberLimit)
             throw new IllegalStateException("Unsupported native cold queue inspection scope");
         Set<Long> keys=new HashSet<>();
         for(IChunk owner:exactOwners){

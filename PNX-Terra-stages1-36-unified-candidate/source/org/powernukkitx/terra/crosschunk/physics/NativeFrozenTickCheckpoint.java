@@ -120,6 +120,13 @@ public final class NativeFrozenTickCheckpoint {
         }
         return HexFormat.of().formatHex(hash.digest());
     }
+    /** Exact per-member identity for the larger read-only frontier envelope;
+     * independent of the legacy eight-effect-owner group size limit. */
+    public static String memberIdentity(Proof proof){
+        var hash=sha();hash.update("pnxterra-native-frontier-frozen-member-v1\0".getBytes(StandardCharsets.US_ASCII));
+        hash.update((queueIdentity(proof.scheduled)+"|"+queueIdentity(proof.random)).getBytes(StandardCharsets.US_ASCII));
+        return HexFormat.of().formatHex(hash.digest());
+    }
     private static String queueIdentity(QueueProof q){return q.count+"|"+q.clock+"|"+q.nativeIdentity+"|"+q.delayIdentity;}
     public static InitialPhysicsGroupReceipt bind(InitialPhysicsGroupReceipt pending,Map<ChunkPos,Proof> proofs){
         proofs=Map.copyOf(proofs);

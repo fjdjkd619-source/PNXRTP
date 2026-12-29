@@ -33,6 +33,8 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static final List<ChunkPos> REQUESTED=NativeFencedInitialPhysicsGroupProbe.REQUESTED;
     static final boolean BOUNDARY_MODE=Boolean.getBoolean("pnxterra.privategroup.boundaryHookTest");
     static final boolean MUTATE_BOUNDARY=Boolean.getBoolean("pnxterra.privategroup.boundaryMutationTest");
+    static final boolean ENVELOPE_ONLY=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeOnlyTest");
+    static final boolean ENVELOPE_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeMutationTest");
     static final boolean RECEIPT_ONLY=Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptOnlyTest");
     static final boolean RECEIPT_MUTATION=Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptMutationTest");
     static final Set<ChunkPos> BOUNDARY=boundary();
@@ -130,7 +132,7 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             var gen=(HookGenerator)level.getGenerator();
             gen.runtime=PnxGenerationJournalRuntime.open(Path.of("fixture-wal"),level,0);
             boolean cold=System.getProperty("pnxterra.privategroup.mode","").equals("actual-hook-cold");
-            if(cold){if(RECEIPT_ONLY)coldReceipt(level,gen);else cold(level,gen);return;}
+            if(cold){if(ENVELOPE_ONLY)coldEnvelope(level,gen);else if(RECEIPT_ONLY)coldReceipt(level,gen);else cold(level,gen);return;}
             var j=gen.runtime.journal();var world=gen.runtime.worldKey();
             for(var p:ALL){
                 if(BOUNDARY.contains(p)){j.appendAnchorStarted(world,p);j.appendAnchorCompleted(world,p);continue;}
@@ -177,6 +179,39 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             });
         }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
     },20);}
+    void coldEnvelope(Level level,HookGenerator gen){
+        var futures=ALL.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
+        CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{
+            try{
+                yes(error!=null&&futures.stream().allMatch(CompletableFuture::isCompletedExceptionally),"native envelope member escaped public COMPLETE");
+                var lines=Files.readAllLines(Path.of("native-envelope-pending.tsv"));
+                var receipt=InitialPhysicsNativeFrontierReceipt.decode(lines.getFirst());yes(lines.size()==ALL.size()+1,"complete independent physical proof");
+                var members=new TreeMap<ChunkPos,NativeFrontierCheckpoint.Member>();
+                var physical=new TreeMap<ChunkPos,Chunk>();var j=gen.runtime.journal();var world=gen.runtime.worldKey();
+                for(var row:lines.subList(1,lines.size())){
+                    var t=row.split("\\t");yes(t.length==11,"native envelope proof row");
+                    var p=new ChunkPos(Integer.parseInt(t[0]),Integer.parseInt(t[1]));
+                    var ticks=new NativeFrozenTickCheckpoint.Proof(new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(t[3]),Long.parseLong(t[4]),t[5],t[6]),new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(t[7]),Long.parseLong(t[8]),t[9],t[10]));
+                    members.put(p,new NativeFrontierCheckpoint.Member(t[2],ticks));
+                    var c=(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z());
+                    yes(c!=null&&c.hasPersistentGenerationPublicationHold()&&!c.isAvailable()&&!c.isInitiated(),"missing physically retained envelope "+p);
+                    physical.put(p,c);
+                }
+                if(ENVELOPE_MUTATION){
+                    try{NativeFrontierCheckpoint.observe(level,j,world,REQUESTED,receipt,physical,members,Map.of());throw new AssertionError("changed physical frontier accepted");}
+                    catch(IOException refused){yes(refused.getMessage().contains("raw/live envelope physical terrain differs"),"wrong changed frontier rejection "+refused);}
+                    yes(j.stats().appliedChunkCount()==0&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.isAvailable()&&!c.isInitiated()),"changed exterior escaped quarantine");
+                    getLogger().info("ACTUAL_NATIVE_ENVELOPE_FRONTIER_CHANGED_REFUSED owners=4 boundary=8 ACK=0 all held");return;
+                }
+                var observed=NativeFrontierCheckpoint.observe(level,j,world,REQUESTED,receipt,physical,members,Map.of());
+                yes(observed.cells()==2359296&&observed.hold().isNativeEnvelope()&&observed.hold().effectOwners().size()==4&&observed.hold().owners().size()==12,"exact native envelope scope");
+                try{level.reserveColdGenerationOwnersWithFrozenTicks(observed.hold(),physical.values());throw new AssertionError("legacy reservation admitted exterior as effect owner");}
+                catch(IllegalStateException refused){yes(refused.getMessage().contains("exclusive primary Level"),"wrong legacy rejection "+refused);}
+                yes(j.stats().appliedChunkCount()==0,"no envelope observation ACK");
+                getLogger().info("ACTUAL_NATIVE_ENVELOPE_PENDING_COLD_PASS owners=4 boundary=8 rawCells="+observed.cells()+" ACK=0 legacy refusal");
+            }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
+        }));
+    }
     void coldReceipt(Level level,HookGenerator gen){
         var futures=OWNERS.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
         CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{

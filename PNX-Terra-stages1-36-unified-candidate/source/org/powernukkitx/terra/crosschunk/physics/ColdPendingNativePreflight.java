@@ -426,17 +426,17 @@ public final class ColdPendingNativePreflight {
         return new Proof(expected,hold,terrains,(long)keys.size()*24L*4096L*2L,frozenTicks);
     }
 
-    private static byte[] required(DB db,ReadOptions options,byte[] key,int cap,String label){
+    static byte[] required(DB db,ReadOptions options,byte[] key,int cap,String label){
         byte[] bytes=db.get(key,options);require(bytes!=null&&bytes.length<=cap,"missing/oversized raw "+label);return bytes;
     }
-    private static CompoundTag compound(byte[] bytes,boolean littleEndian)throws IOException{
+    static CompoundTag compound(byte[] bytes,boolean littleEndian)throws IOException{
         var in=new ByteArrayInputStream(bytes);
         try(var reader=littleEndian?NbtUtils.createReaderLE(in):NbtUtils.createReader(in)){
             Object value=reader.readTag();require(value instanceof NbtMap&&in.available()==0,"noncanonical/trailing raw NBT");
             return CompoundTag.fromNetwork((NbtMap)value);
         }
     }
-    private static void verifyRawLimbo(DB db,ReadOptions options,Set<ChunkPos> owners)throws IOException{
+    static void verifyRawLimbo(DB db,ReadOptions options,Set<ChunkPos> owners)throws IOException{
         var raw=required(db,options,"Overworld".getBytes(StandardCharsets.UTF_8),MAX_METADATA,"Overworld limbo");
         CompoundTag root=compound(raw,true);
         require(root.containsCompound("data"),"missing native dimension data");
@@ -481,7 +481,7 @@ public final class ColdPendingNativePreflight {
         return terrainDigest(new ChunkPos(c.getX(),c.getZ()),c,null,null,false);
     }
 
-    private static String terrainDigest(ChunkPos p,Chunk c,DB db,ReadOptions options,boolean raw)throws IOException{
+    static String terrainDigest(ChunkPos p,Chunk c,DB db,ReadOptions options,boolean raw)throws IOException{
         MessageDigest hash=sha();hash.update(TERRAIN_DOMAIN.getBytes(StandardCharsets.US_ASCII));
         var memo=new IdentityHashMap<BlockState,byte[]>();var coords=ByteBuffer.allocate(20);
         for(int sy=-4;sy<=19;sy++){

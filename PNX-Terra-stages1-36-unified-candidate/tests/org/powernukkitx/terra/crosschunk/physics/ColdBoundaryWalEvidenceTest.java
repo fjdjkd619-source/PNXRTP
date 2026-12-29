@@ -27,11 +27,32 @@ public final class ColdBoundaryWalEvidenceTest {
             reject(()->ColdBoundaryWalEvidence.readPending(j,receipt,world,requested,16)); // started is not completed
             j.appendAnchorCompleted(world,absent);var wide=ColdBoundaryWalEvidence.readPending(j,receipt,world,requested,16);yes(wide.sourceAnchors().equals(reach16)&&wide.sourceAnchors().size()>all.size(),"all conservative donors independently complete");
             ColdBoundaryWalEvidence.verifyAgain(j,wide);checks++;
+            var policy=new org.powernukkitx.terra.crosschunk.identity.GenerationPolicyReceipt.Identity(receipt.worldSha256(),"1".repeat(64),"2".repeat(64),"3".repeat(64),"4".repeat(64));
+            var physical=new TreeMap<ChunkPos,InitialPhysicsNativeFrontierReceipt.NativeIdentity>();
+            for(var q:all)if(!owners.contains(q))physical.put(q,new InitialPhysicsNativeFrontierReceipt.NativeIdentity("5".repeat(64),"6".repeat(64)));
+            var envelope=InitialPhysicsNativeFrontierReceipt.bind(j,receipt,world,requested,16,policy,physical);
+            yes(envelope.equals(InitialPhysicsNativeFrontierReceipt.decode(envelope.encode())),"canonical new envelope receipt");
+            envelope.verify(j,world,requested,16,policy,physical);checks++;
+            reject(()->InitialPhysicsNativeFrontierReceipt.decode(receipt.encode()));
+            var missingPhysical=new TreeMap<>(physical);missingPhysical.remove(missingPhysical.firstKey());
+            reject(()->envelope.verify(j,world,requested,16,policy,missingPhysical));
+            var extraPhysical=new TreeMap<>(physical);extraPhysical.put(left,physical.firstEntry().getValue());
+            reject(()->envelope.verify(j,world,requested,16,policy,extraPhysical));
+            var changedTerrain=new TreeMap<>(physical);changedTerrain.put(physical.firstKey(),new InitialPhysicsNativeFrontierReceipt.NativeIdentity("7".repeat(64),"6".repeat(64)));
+            reject(()->envelope.verify(j,world,requested,16,policy,changedTerrain));
+            var changedTicks=new TreeMap<>(physical);changedTicks.put(physical.firstKey(),new InitialPhysicsNativeFrontierReceipt.NativeIdentity("5".repeat(64),"8".repeat(64)));
+            reject(()->envelope.verify(j,world,requested,16,policy,changedTicks));
+            var changedPolicy=new org.powernukkitx.terra.crosschunk.identity.GenerationPolicyReceipt.Identity(receipt.worldSha256(),"9".repeat(64),"2".repeat(64),"3".repeat(64),"4".repeat(64));
+            reject(()->envelope.verify(j,world,requested,16,changedPolicy,physical));
+            reject(()->envelope.verify(j,world,requested,0,policy,physical));
+            yes(!envelope.identity().equals(InitialPhysicsNativeFrontierReceipt.bind(j,receipt,world,requested,0,policy,physical).identity()),"reach bound in opaque hold identity");
+
             reject(()->ColdBoundaryWalEvidence.readPending(j,receipt,world,requested,257));reject(()->ColdBoundaryWalEvidence.readPending(j,receipt,world,requested,-1));
             j.appendAnchorStarted(world,p(100,100));reject(()->ColdBoundaryWalEvidence.verifyAgain(j,wide)); // unrelated sequence change conservative
             yes(ColdBoundaryWalEvidence.readPending(j,receipt,world,requested,16).projections().equals(wide.projections()),"fresh exact proof after unrelated journal change");
+            envelope.verify(j,world,requested,16,policy,physical);checks++;
             var ext=p(1,0);j.appendPlacement(new PlacementRecord(new PlacementKey(world,1,ext,"fixture","changed",16,80,8,0,2),List.of(new BlockWrite(16,80,8,0,new byte[]{2})),List.of(),List.of()));
-            reject(()->ColdBoundaryWalEvidence.readPending(j,receipt,world,requested,16));yes(j.stats().appliedChunkCount()==0,"no WAL ACK by evidence");
+            reject(()->ColdBoundaryWalEvidence.readPending(j,receipt,world,requested,16));reject(()->envelope.verify(j,world,requested,16,policy,physical));yes(j.stats().appliedChunkCount()==0,"no WAL ACK by evidence");
         }
         try(var j=new PlacementJournal(path)){reject(()->ColdBoundaryWalEvidence.readPending(j,receipt,world,requested,16));yes(j.stats().appliedChunkCount()==0,"actual cold reopen refused changed exterior");}
         System.out.println("COLD_BOUNDARY_WAL_EVIDENCE_PASS checks="+checks+" actual WAL; complete conservative source anchors, no native lease");

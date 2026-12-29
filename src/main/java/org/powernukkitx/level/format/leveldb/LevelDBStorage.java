@@ -341,7 +341,7 @@ public final class LevelDBStorage {
      * certified owner-scoped deletion contract before group recovery may run.
      */
     public synchronized void writePrivateGenerationGroupDurable(List<? extends IChunk> participants) throws IOException {
-        writePrivateGenerationGroupDurable(participants,null);
+        writePrivateGenerationGroupDurable(participants,null,null,Map.of());
     }
 
     /**
@@ -352,13 +352,29 @@ public final class LevelDBStorage {
      */
     public synchronized void writePrivateGenerationGroupDurableAndReleaseHold(
             List<? extends IChunk> participants, GenerationPublicationHold hold) throws IOException {
-        writePrivateGenerationGroupDurable(participants,java.util.Objects.requireNonNull(hold,"hold"));
+        writePrivateGenerationGroupDurable(participants,java.util.Objects.requireNonNull(hold,"hold"),null,Map.of());
     }
 
+    /** First native envelope sync only: exact effect owners plus every exterior
+     * member, all quarantined under one V2 hold. No legacy group dispatch or
+     * release authority is granted. Each member must still own its actual warm pin. */
+    public synchronized void writePrivateGenerationEnvelopeDurable(List<? extends IChunk> participants,
+            GenerationPublicationHold envelope,Map<Chunk,Object> warmPins)throws IOException{
+        if(!envelope.isNativeEnvelope())throw new IllegalArgumentException("Native envelope hold required");
+        writePrivateGenerationGroupDurable(participants,null,envelope,Map.copyOf(warmPins));
+    }
+
+    private static void verifyEnvelopePins(List<? extends IChunk> group,GenerationPublicationHold envelope,Map<Chunk,Object> warmPins)throws IOException{
+        if(envelope==null)return;
+        if(!warmPins.keySet().equals(Set.copyOf(group)))throw new IOException("Incomplete native envelope pin set");
+        for(var item:group)if(!(item instanceof Chunk c)||!c.matchesWarmGenerationCheckpoint(warmPins.get(c),envelope)
+                ||!c.getLevel().getServer().isPrimaryThread()||c.getLevel().getServer().isLevelThreadMode())
+            throw new IOException("Native envelope warm pin changed");
+    }
     private void writePrivateGenerationGroupDurable(List<? extends IChunk> participants,
-                                                      GenerationPublicationHold release) throws IOException {
+            GenerationPublicationHold release,GenerationPublicationHold envelope,Map<Chunk,Object> warmPins) throws IOException {
         List<? extends IChunk> group = List.copyOf(participants);
-        if (group.size() < 2 || group.size() > GENERATION_GROUP_LIMIT) {
+        if (group.size() < 2 || group.size() > (envelope==null?GENERATION_GROUP_LIMIT:GenerationPublicationHold.MAX_ENVELOPE)) {
             throw new IllegalArgumentException("Invalid bounded private generation group");
         }
         IChunk first = group.getFirst();
@@ -401,6 +417,9 @@ public final class LevelDBStorage {
         if(groupHold!=null&&(holdMembers!=group.size()||!groupHold.owners().equals(ownerCoords)))
             throw new IOException("Incomplete persisted generation hold group");
         if(release!=null&&!release.equals(groupHold))throw new IOException("Generation hold release identity mismatch");
+        if(envelope==null&&groupHold!=null&&groupHold.isNativeEnvelope())throw new IOException("Native envelope requires dedicated storage checkpoint");
+        if(envelope!=null&&!envelope.equals(groupHold))throw new IOException("Native envelope common hold differs");
+        verifyEnvelopePins(group,envelope,warmPins);
 
         List<GroupSaveState> snapshots = new ArrayList<>(group.size());
         List<Chunk> stagedRelease = new ArrayList<>(group.size());
@@ -429,6 +448,7 @@ public final class LevelDBStorage {
             // Native group snapshot owns no global actor deletions.
             // Verify exact retained ownership again before exposing a DB write.
             for (IChunk chunk : group) validatePrivateGenerationParticipant(chunk, provider, level);
+            verifyEnvelopePins(group,envelope,warmPins);
             if (!pendingActorDeletions.isEmpty()) throw new IOException("Actor deletions changed during group serialization");
             writeLevelChunkMetaDataDictionary(batch);
             writeBatch(batch, true);

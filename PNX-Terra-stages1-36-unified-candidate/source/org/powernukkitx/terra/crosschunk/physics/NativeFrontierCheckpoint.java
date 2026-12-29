@@ -1,0 +1,164 @@
+package org.powernukkitx.terra.crosschunk.physics;
+
+import java.io.*;
+import java.nio.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.security.*;
+import java.util.*;
+import org.iq80.leveldb.*;
+import org.powernukkitx.level.Level;
+import org.powernukkitx.level.format.*;
+import org.powernukkitx.level.format.leveldb.*;
+import org.powernukkitx.level.util.LevelDBKeyUtil;
+import org.powernukkitx.migration.leveldb.LevelDBMigrationVersionStore;
+import org.powernukkitx.terra.crosschunk.finalize.PnxChunkHandle;
+import org.powernukkitx.terra.crosschunk.identity.GenerationPolicyReceipt;
+import org.powernukkitx.terra.crosschunk.journal.*;
+import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
+
+/** Marked native-envelope initial atomic checkpoint. Exterior is original
+ * immutable terrain, never effect ownership or publication. This deliberately
+ * has no settlement, graceful shutdown, activation or dispatch API. */
+public final class NativeFrontierCheckpoint {
+    private static final String FLAG="pnxterra.privategroup.nativeEnvelopeOnlyTest";
+    public record Member(String terrain,NativeFrozenTickCheckpoint.Proof ticks){
+        public Member{if(terrain==null||!terrain.matches("[0-9a-f]{64}"))throw new IllegalArgumentException("native terrain SHA");Objects.requireNonNull(ticks);}
+        InitialPhysicsNativeFrontierReceipt.NativeIdentity identity(){return new InitialPhysicsNativeFrontierReceipt.NativeIdentity(terrain,NativeFrozenTickCheckpoint.memberIdentity(ticks));}
+    }
+    public record Observation(InitialPhysicsNativeFrontierReceipt receipt,GenerationPublicationHold hold,Map<ChunkPos,Member> members,long cells){
+        public Observation{members=Map.copyOf(members);}
+    }
+    @FunctionalInterface public interface Recorder{void record(InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Member> members)throws IOException;}
+    private NativeFrontierCheckpoint(){}
+    private static void must(boolean v,String m)throws IOException{if(!v)throw new IOException(m);}
+    private static void marked(Level level)throws IOException{
+        must(Boolean.getBoolean(FLAG)&&Boolean.getBoolean("pnxterra.privategroup.nativeHookTest")&&Files.readString(Path.of(".pnxterra-private-group-fixture"))
+                .equals("private-group-fixture-v1\n"+Path.of("").toRealPath()+"\n")&&level.getServer().isPrimaryThread()&&!level.getServer().isLevelThreadMode()
+                &&level.getPlayers().isEmpty()&&level.getServer().getOnlinePlayers().isEmpty()&&level.getDimension()==0
+                &&level.getDimensionData().getMinSectionY()==-4&&level.getDimensionData().getMaxSectionY()==19
+                &&level.getProvider() instanceof LevelDBProvider,"marked exclusive normal-generator envelope fixture required");
+    }
+    private static String sha(byte[] b)throws IOException{try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b));}catch(NoSuchAlgorithmException e){throw new AssertionError(e);}}
+    private static String sourceHash(Class<?> type)throws IOException{
+        try{var p=Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI()).toRealPath();
+            must(Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS),"fixture code source not regular file");
+            var digest=MessageDigest.getInstance("SHA-256");try(var in=Files.newInputStream(p)){byte[] b=new byte[65536];for(int n;(n=in.read(b))!=-1;)digest.update(b,0,n);}return HexFormat.of().formatHex(digest.digest());
+        }catch(java.net.URISyntaxException|NoSuchAlgorithmException e){throw new IOException("fixture code identity",e);}
+    }
+    /** Exact actual marked fixture code/config, NOT a Terra production policy
+     * attestation. Real PNXRTP will require LoadedGenerationInputs policy. */
+    public static GenerationPolicyReceipt.Identity fixturePolicy(Level level,String world)throws IOException{
+        marked(level);
+        must(level.getGenerator().getName().equals("warmgroupfixture"),"unexpected fixture generator");
+        String generator=sourceHash(level.getGenerator().getClass());
+        String adapter=sourceHash(NativeFrontierCheckpoint.class);
+        String core=sourceHash(Level.class);
+        String config=sha(Files.readAllBytes(Path.of("worlds",level.getName(),"config.json")));
+        return new GenerationPolicyReceipt.Identity(sha(world.getBytes(StandardCharsets.UTF_8)),generator,adapter,config,core);
+    }
+    private static Map<ChunkPos,InitialPhysicsNativeFrontierReceipt.NativeIdentity> frontier(InitialPhysicsGroupReceipt receipt,Map<ChunkPos,Member> members){
+        var out=new TreeMap<ChunkPos,InitialPhysicsNativeFrontierReceipt.NativeIdentity>();
+        members.forEach((p,m)->{if(!receipt.owners().contains(p))out.put(p,m.identity());});return Map.copyOf(out);
+    }
+    private static GenerationPublicationHold hold(InitialPhysicsNativeFrontierReceipt receipt){
+        return GenerationPublicationHold.createEnvelope(receipt.identity(),receipt.owners().owners().stream().map(p->new GenerationPublicationHold.Owner(p.x(),p.z())).toList());
+    }
+    private static Set<ChunkPos> envelope(GenerationPublicationHold h){return h.owners().stream().map(p->new ChunkPos(p.x(),p.z())).collect(java.util.stream.Collectors.toUnmodifiableSet());}
+    public static Observation armFixture(Level level,PnxGenerationJournalRuntime runtime,PnxGenerationJournalRuntime.PreparedGroupClaim claim,
+            Map<ChunkPos,Chunk> exterior,Object exteriorToken,Recorder recorder)throws IOException{
+        marked(level);Objects.requireNonNull(recorder);exterior=Map.copyOf(exterior);
+        must(claim.belongsTo(runtime)&&claim.frontier()!=null&&!claim.nativeCheckpointStarted()&&exterior.keySet().equals(claim.frontier().boundary().keySet()),"exact prepared frontier required");
+        var closure=claim.closure();var physical=new TreeMap<ChunkPos,Chunk>();var pins=new HashMap<Chunk,Object>();var pinned=new ArrayList<Chunk>();var retained=new ArrayList<Chunk>();
+        var ownerToken=new Object();
+        try{
+            for(var e:closure.prepared().entrySet()){
+                must(e.getValue().chunk() instanceof PnxChunkHandle,"prepared owner not native");
+                var c=(Chunk)((PnxChunkHandle)e.getValue().chunk()).chunk();
+                must(level.getPhysicalChunkIfLoaded(e.getKey().x(),e.getKey().z())==c,"physical owner changed");
+                c.pinWarmGenerationCheckpoint(ownerToken);pinned.add(c);level.retainGenerationTask(c.getIndex());retained.add(c);
+                physical.put(e.getKey(),c);pins.put(c,ownerToken);
+            }
+            for(var e:exterior.entrySet()){
+                var c=e.getValue();must(physical.putIfAbsent(e.getKey(),c)==null&&pins.putIfAbsent(c,exteriorToken)==null
+                    &&level.getPhysicalChunkIfLoaded(e.getKey().x(),e.getKey().z())==c&&c.matchesWarmGenerationCheckpoint(exteriorToken,null),"foreign or duplicate frontier");
+            }
+            claim.verifyPinnedBoundary();
+            var members=new TreeMap<ChunkPos,Member>();var ownerTicks=new TreeMap<ChunkPos,NativeFrozenTickCheckpoint.Proof>();var ownerProjections=new TreeMap<ChunkPos,InitialPhysicsOwnerClosure.Projection>();
+            for(var e:physical.entrySet()){
+                var c=e.getValue();must(c.matchesWarmGenerationCheckpoint(pins.get(c),null),"warm pin changed");
+                var m=new Member(ColdPendingNativePreflight.capturePrivateTerrain(level,c),NativeFrozenTickCheckpoint.captureBeforeHold(level,c));members.put(e.getKey(),m);
+                if(closure.prepared().containsKey(e.getKey())){ownerTicks.put(e.getKey(),m.ticks());ownerProjections.put(e.getKey(),new InitialPhysicsOwnerClosure.Projection(e.getKey(),m.terrain(),closure.prepared().get(e.getKey()).physicsIntents()));}
+            }
+            var unbound=NativeFrozenTickCheckpoint.bind(InitialPhysicsGroupReceipt.prepare(runtime.worldKey(),closure.requested(),ownerProjections),ownerTicks);
+            var v4=claim.bindNativeBoundaryReceipt(unbound);
+            var policy=fixturePolicy(level,runtime.worldKey());
+            var receipt=InitialPhysicsNativeFrontierReceipt.bind(runtime.journal(),v4,runtime.worldKey(),claim.frontier().requested(),0,policy,frontier(v4,members));
+            var hold=hold(receipt);must(envelope(hold).equals(physical.keySet()),"hold envelope differs from native participants");
+            must(!level.hasQueuedNormalUpdatesForNativeEnvelope(hold,physical.values()),"native envelope normal queue not empty");
+            recorder.record(receipt,Map.copyOf(members));
+            claim.beginNativeBoundaryCheckpoint(unbound,v4);
+            for(var c:physical.values()){
+                must(c.matchesWarmGenerationCheckpoint(pins.get(c),null),"pin lost before envelope hold");
+                c.armGenerationPublicationHold(hold);c.getExtraData().putString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY,receipt.encode());c.setChanged();
+            }
+            // Distinct storage method refuses legacy group semantics and requires every exact warm token.
+            var storage=((LevelDBProvider)level.getProvider()).getStorage();
+            storage.writePrivateGenerationEnvelopeDurable(List.copyOf(physical.values()),hold,pins);
+            var proof=observe(level,runtime.journal(),runtime.worldKey(),claim.frontier().requested(),receipt,physical,members,pins);
+            claim.verifyPinnedBoundary();
+            must(runtime.journal().stats().appliedChunkCount()==0,"fixture minted ACK");
+            return proof;
+        }catch(IOException|RuntimeException|Error failure){
+            if(!claim.nativeCheckpointStarted()){
+                for(var c:pinned)try{c.unpinWarmGenerationCheckpoint(ownerToken);if(retained.contains(c))level.releaseGenerationTask(c.getIndex());}catch(Throwable cleanup){failure.addSuppressed(cleanup);}
+                try{claim.close();}catch(Throwable cleanup){failure.addSuppressed(cleanup);}
+            }
+            throw failure;
+        }
+    }
+
+    /** Independent exact full raw/live readback of held envelope, not a lease. */
+    public static Observation observe(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+            InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<Chunk,Object> warmPins)throws IOException{
+        marked(level);physical=Map.copyOf(physical);members=Map.copyOf(members);warmPins=Map.copyOf(warmPins);
+        var hold=hold(receipt);boolean warm=!warmPins.isEmpty();
+        must(envelope(hold).equals(physical.keySet())&&physical.keySet().equals(members.keySet())&&(!warm||warmPins.keySet().equals(Set.copyOf(physical.values()))),"missing/extra physical envelope");
+        var source=ColdBoundaryWalEvidence.readPending(journal,receipt.owners(),world,requested,receipt.reach());
+        var policy=fixturePolicy(level,world);
+        receipt.verify(journal,world,requested,0,policy,frontier(receipt.owners(),members));
+        var ownerTicks=new TreeMap<ChunkPos,NativeFrozenTickCheckpoint.Proof>();
+        var ownerNative=new TreeMap<ChunkPos,InitialPhysicsOwnerClosure.Projection>();
+        for(var p:receipt.owners().owners()){var m=members.get(p);ownerTicks.put(p,m.ticks());ownerNative.put(p,new InitialPhysicsOwnerClosure.Projection(p,m.terrain(),source.projections().get(p).intents()));}
+        must(receipt.owners().frozenTicksSha256().equals(NativeFrozenTickCheckpoint.groupIdentity(ownerTicks)),"owner frozen proof differs");
+        receipt.owners().verifyInputsWithBoundary(world,requested,ownerNative,source.projections());
+        must(!level.hasQueuedNormalUpdatesForNativeEnvelope(hold,physical.values()),"native envelope normal queue");
+        var storage=((LevelDBProvider)level.getProvider()).getStorage();var db=storage.getDb();
+        try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            ColdPendingNativePreflight.verifyRawLimbo(db,opt,physical.keySet());
+            for(var e:physical.entrySet()){
+                var p=e.getKey();var c=e.getValue();var m=members.get(p);
+                must(level.getPhysicalChunkIfLoaded(p.x(),p.z())==c&&!c.isAvailable()&&!c.isDiscarded()&&c.requireGenerationPublicationHold().equals(hold)
+                    &&(warm?c.matchesWarmGenerationCheckpoint(warmPins.get(c),hold):c.isColdHeldRuntimeContentFrozen())&&!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"native envelope hold/physical identity changed "+p);
+                var extra=ColdPendingNativePreflight.compound(ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z()),1024*1024,"envelope extra"),false);
+                must(LevelDBMigrationVersionStore.isRuntimeCurrent(extra)&&!extra.contains("pendingNormalTickBlocks")&&!c.getExtraData().contains("pendingNormalTickBlocks")
+                    &&extra.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode())&&extra.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())
+                    &&c.getExtraData().getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode()),"raw/live envelope receipt/hold mismatch "+p);
+                byte[] ver=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.VERSION.getKey(p.x(),p.z()),1,"chunk version");
+                byte[] fin=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.CHUNK_FINALIZED_STATE.getKey(p.x(),p.z()),4,"finalization");
+                byte[] av=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.ACTOR_DIGEST_VERSION.getKey(p.x(),p.z()),1,"actor version");
+                byte[] actors=db.get(LevelDBActorStorage.getDigestKey(p.x(),p.z(),c.getDimensionData()),opt);
+                must(ver.length==1&&(ver[0]&255)==IChunk.VERSION&&fin.length==4&&ByteBuffer.wrap(fin).order(ByteOrder.LITTLE_ENDIAN).getInt()==2&&av.length==1&&av[0]==0&&actors!=null&&actors.length==0,"native envelope raw chunk/actor version "+p);
+                for(var unsupported:List.of(LevelDBKeyUtil.BLOCK_ENTITIES,LevelDBKeyUtil.ENTITIES,LevelDBKeyUtil.LEGACY_TERRAIN))must(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"native envelope unsupported actors/terrain "+p);
+                NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,m.ticks());
+                if(warm)must(NativeFrozenTickCheckpoint.captureWarm(level,c).equals(m.ticks()),"warm frontier tick identity changed "+p);
+                must(ColdPendingNativePreflight.terrainDigest(p,c,db,opt,true).equals(m.terrain())&&ColdPendingNativePreflight.terrainDigest(p,c,db,opt,false).equals(m.terrain()),"raw/live envelope physical terrain differs "+p);
+            }
+        }
+        ColdBoundaryWalEvidence.verifyAgain(journal,source);
+        must(!level.hasQueuedNormalUpdatesForNativeEnvelope(hold,physical.values()),"normal queue changed during envelope proof");
+        for(var e:physical.entrySet())must(level.getPhysicalChunkIfLoaded(e.getKey().x(),e.getKey().z())==e.getValue()&&e.getValue().requireGenerationPublicationHold().equals(hold),"physical envelope changed after snapshot");
+        return new Observation(receipt,hold,members,members.size()*24L*4096*2);
+    }
+}

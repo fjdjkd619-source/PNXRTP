@@ -516,7 +516,7 @@ public class Chunk implements IChunk {
      */
     @ApiStatus.Internal
     public synchronized void stageGenerationPublicationHoldRelease(GenerationPublicationHold hold) {
-        if ((hasWarmGenerationCheckpointPin()&&!getLevel().isWarmSettlementScope(this)) || (hasColdGenerationRecoveryPin()&&!getLevel().isColdSettlementScope(this))
+        if (hold.isNativeEnvelope() || (hasWarmGenerationCheckpointPin()&&!getLevel().isWarmSettlementScope(this)) || (hasColdGenerationRecoveryPin()&&!getLevel().isColdSettlementScope(this))
                 || !requireGenerationPublicationHold().equals(hold) || discarded || !isGenerationComplete())
             throw new IllegalStateException("Generation hold release identity mismatch");
         generationPublicationPending=true;
@@ -1876,7 +1876,7 @@ public class Chunk implements IChunk {
 
     @ApiStatus.Internal
     public synchronized void pinColdGenerationRecovery(Object token,GenerationPublicationHold hold,boolean preserveFrozenTicks){
-        if(token==null || hasGenerationCheckpointPin() || !(preserveFrozenTicks?isColdHeldRuntimeContentFrozen():isColdHeldRuntimeContentEmpty())
+        if(hold.isNativeEnvelope()||token==null || hasGenerationCheckpointPin() || !(preserveFrozenTicks?isColdHeldRuntimeContentFrozen():isColdHeldRuntimeContentEmpty())
                 || !requireGenerationPublicationHold().equals(hold)
                 || !getLevel().getServer().isPrimaryThread() || getLevel().getServer().isLevelThreadMode())
             throw new IllegalStateException("Cold recovery pin refused");

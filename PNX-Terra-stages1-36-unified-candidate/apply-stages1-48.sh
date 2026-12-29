@@ -343,6 +343,8 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/102-core-restricted-warm-effects.patch"
   git -C "$PNX" apply --check "$ROOT/patches/103-core-warm-native-readiness.patch"
   git -C "$PNX" apply "$ROOT/patches/103-core-warm-native-readiness.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/108-core-native-frontier-envelope.patch"
+  git -C "$PNX" apply "$ROOT/patches/108-core-native-frontier-envelope.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"
@@ -363,6 +365,10 @@ for type in InitialPhysicsTicket InitialPhysicsOwnerClosure InitialPhysicsGroupR
     "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/$type.java"
 done
 
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/NativeFrontierCheckpoint.java" "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/NativeFrontierCheckpoint.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/NativeFrontierCheckpoint.java" "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/NativeFrontierCheckpoint.java"
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsNativeFrontierReceipt.java" "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsNativeFrontierReceipt.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsNativeFrontierReceipt.java" "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsNativeFrontierReceipt.java"
 install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/ColdBoundaryWalEvidence.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/ColdBoundaryWalEvidence.java"
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/ColdBoundaryWalEvidence.java" \

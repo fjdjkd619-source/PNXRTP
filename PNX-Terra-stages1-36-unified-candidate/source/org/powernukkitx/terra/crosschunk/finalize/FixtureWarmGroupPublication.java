@@ -10,6 +10,7 @@ import org.powernukkitx.level.format.IChunk;
 import org.powernukkitx.level.generator.ChunkGenerationState;
 import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
 import org.powernukkitx.terra.crosschunk.physics.WarmPreparedNativeCheckpoint;
+import org.powernukkitx.terra.crosschunk.physics.NativeFrontierCheckpoint;
 import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
 import org.powernukkitx.terra.crosschunk.runtime.PnxLevelExecutor;
 
@@ -133,6 +134,20 @@ public final class FixtureWarmGroupPublication implements PnxGenerationJournalRu
                 verifyBoundaryPins();claim.verifyPinnedBoundary();
                 finalTerrain=Map.copyOf(predictor.predict(Map.copyOf(physical)));
                 checkNotTerminal();
+                if(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeOnlyTest")){
+                    if(boundary.isEmpty())throw new IOException("Marked native envelope requires exterior");
+                    var proof=NativeFrontierCheckpoint.armFixture(level,runtime,claim,frontierPins,frontierToken,(receipt,members)->{
+                        StringBuilder data=new StringBuilder(receipt.encode()).append('\n');
+                        for(var e:new TreeMap<>(members).entrySet()){
+                            var m=e.getValue();data.append(e.getKey().x()).append('\t').append(e.getKey().z()).append('\t').append(m.terrain());
+                            for(var t:List.of(m.ticks().scheduled(),m.ticks().random()))data.append('\t').append(t.count()).append('\t').append(t.clock()).append('\t').append(t.nativeIdentity()).append('\t').append(t.delayIdentity());
+                            data.append('\n');
+                        }
+                        Files.writeString(Path.of("native-envelope-pending.tsv"),data,StandardOpenOption.CREATE_NEW);
+                    });
+                    System.out.printf("FIXTURE_NATIVE_ENVELOPE_PENDING_DURABLE owners=%d boundary=%d rawCells=%d ACK=0%n",owners.size(),boundary.size(),proof.cells());
+                    return;
+                }
                 if(Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptOnlyTest")){
                     if(boundary.isEmpty())throw new IOException("Marked boundary receipt requires an exterior");
                     checkpoint=WarmPreparedNativeCheckpoint.armBoundaryReceiptOnly(level,runtime,claim,(receipt,ticks)->{

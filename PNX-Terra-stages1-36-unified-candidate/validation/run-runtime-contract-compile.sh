@@ -72,7 +72,7 @@ find "$ROOT/source" "$ROOT/tests" "$STUB" -name '*.java' \
   | grep -v '/finalize/PnxCrossChunkFinalizer.java$' \
   | grep -v '/finalize/FixtureWarmGroupPublication.java$' \
   | grep -v '/journal/pnx/' \
-  | grep -vE '/physics/(ColdPendingNativePreflight|NativeFrozenTickCheckpoint|WalBoundColdPendingPreflight|WarmPreparedNativeCheckpoint)\.java$' \
+  | grep -vE '/physics/(ColdPendingNativePreflight|NativeFrontierCheckpoint|NativeFrozenTickCheckpoint|WalBoundColdPendingPreflight|WarmPreparedNativeCheckpoint)\.java$' \
   | grep -v '/state/SpongeSnbtParser.java$' \
   | grep -v '/state/SpongeSnbtParserTest.java$' \
   | grep -v '/delegate/PNXBlockEntityState.java$' \
