@@ -13,8 +13,16 @@ SPAWNERS={}
 
 def petalmoon_pavilion():
     v=Voxels(radius=38,low=-12,high=40)
-    v.octagon(0,0,-3,0,24,STONE)
-    v.octagon(0,0,0,0,23,GARDEN)
+    # Small irregular garden terraces join the two tea rooms and pond.
+    for cx,cz,r in ((0,0,17),(-10,-14,10),(15,-8,12),(-18,10,8),(20,13,9),(4,18,8),(-4,-18,8),(-20,-8,7)):
+        for y in range(-3,1):
+            v.disk(cx,cz,y,y,r+(1 if y<-1 else 0),STONE if y<0 else GARDEN)
+    v.box(-16,-3,-9,16,0,11,STONE)
+    v.box(-2,-3,-24,2,0,-9,STONE);v.box(-2,-3,11,2,0,22,STONE)
+    for cx,cz,r,h in ((-24,-5,6,2),(-24,14,6,1),(24,15,7,2),(22,-13,6,2),(10,22,6,1),(-10,22,6,2)):
+        for y in range(-3,h+1):
+            rr=max(2,r-(y+3)//2)
+            v.disk(cx,cz,y,y,rr,STONE if y<0 else MOSS)
     # Distinct curved sweep roofs, deliberately dark timber and blossom
     # palette rather than repetitive stone domes.
     v.box(-16,0,-9,16,0,11,WOOD)
@@ -146,8 +154,79 @@ def petalmoon_pavilion():
         pillar(v,x,z,1,5,LOG,IVORY)
         v.box(x-1,6,z-1,x+1,6,z+1,ROSE)
         v.set(x,7,z,LIGHT)
+    # Independent western covered tea terrace on the edge of the pond:
+    # spring wood frame, carved curved eaves, sliding screen-like panes,
+    # plush seats and blossom bowls. Physically linked to main tea room.
+    v.box(-28,-3,-5,-14,0,7,STONE)
+    v.box(-27,0,-4,-15,0,6,CHERRY)
+    for x in (-26,-16):
+        for z in (-3,5):pillar(v,x,z,1,7,LOG,IVORY)
+    for z in (-3,5):arch(v,-21,1,z,4,6,1,WOOD,ROSE)
+    for x in range(-28,-13):
+        y=8+round(5*(1-abs(x+20.5)/7.5))
+        v.box(x,y-1,-5,x,y,7,ROSE if x%3 else WOOD)
+        v.set(x,y+1,-5,IVORY)
+    for z in (-2,1,4):
+        v.box(-26,2,z-1,-26,5,z+1,GLASS)
+        v.box(-27,1,z-1,-25,1,z+1,WOOD)
+        v.set(-25,6,z,LIGHT)
+    v.box(-23,1,2,-20,1,3,WOOD);v.set(-21,2,2,GLASS)
+    v.box(-19,0,0,-12,0,2,CHERRY);v.box(-19,1,0,-12,3,2,AIR)
+    # Guest wing gains a distinct elevated open tea balcony around its
+    # slope, with real screens, dark furniture, lanterns and curved cornice.
+    v.box(20,4,-13,27,4,-4,CHERRY)
+    for x in (21,26):
+        for z in (-12,-5):
+            v.box(x-1,0,z-1,x+1,3,z+1,STONE)
+            pillar(v,x,z,5,10,LOG,IVORY)
+    for x in range(20,28):
+        y=11+round(4*(1-((x-23.5)/4.5)**2))
+        v.box(x,y-1,-14,x,y,-3,WOOD if x%3 else ROSE)
+    for z in (-11,-8,-5):
+        v.box(26,6,z-1,26,9,z+1,GLASS)
+        v.box(27,5,z-1,27,5,z+1,ROSE)
+        v.set(27,10,z,LIGHT)
+    v.box(23,5,-11,25,5,-10,WOOD);v.set(24,6,-11,AMETHYST)
+    v.box(19,4,-9,25,4,-7,CHERRY);v.box(19,5,-9,25,7,-7,AIR)
+    # Distinct finials and decorative dormer gables, not repetitive
+    # contrast stripes alone. The rafters project with curved undersides.
+    for side in (-1,1):
+        for z in (-5,5):
+            x=side*12
+            v.box(x-side*2,11,z-2,x+side*2,13,z+2,LOG)
+            v.box(x+side*2,12,z-1,x+side*2,14,z+1,GLASS)
+            for i in range(-3,4):
+                yy=15+3-abs(i)
+                v.box(x-side*2,12,z+i,x-side,yy,z+i,WOOD)
+                v.box(x-side*2,yy-1,z+i,x+side*3,yy,z+i,ROSE)
+                v.set(x+side*3,yy+1,z+i,IVORY)
+    # Asymmetric natural blossom grove along the rear path, ornamental
+    # stepping stones and low covered garden gate.
+    for cx,cz,h in ((-24,12,8),(23,19,9),(-17,20,6),(8,23,7),(22,-14,8)):
+        v.disk(cx,cz,0,0,3,MOSS);v.column(cx,cz,1,h,LOG)
+        for i in range(4):
+            x=cx+round(2*math.sin(i));z=cz+i
+            v.box(x,h-3+i//2,z,x,h-1+i//2,z,LOG)
+            v.disk(x,z,h+i//3,h+1+i//3,2,BLOSSOM)
+        v.disk(cx,cz,h+1,h+2,3,BLOSSOM)
+        v.set(cx,h+3,cz,FLOWER)
+    for x in (-5,5):
+        pillar(v,x,16,1,6,LOG,IVORY)
+        v.box(x-1,7,15,x+1,7,17,ROSE)
+    for x in range(-6,7):
+        y=8+round(3*(1-(x/6)**2))
+        v.box(x,y-1,15,x,y,17,WOOD)
+        v.set(x,y+1,16,ROSE)
+    v.box(-2,0,12,2,0,21,CHERRY);v.box(-2,1,12,2,3,21,AIR)
+    for z in range(21,14,-1):
+        y=round(-6*(21-z)/6)
+        v.box(-1,-8,z,1,y,z,STONE);v.box(-1,y+1,z,1,y+3,z,AIR)
     for label,x,y,z in [('Moon gate road',0,1,-24),('Tea entry',0,1,-10),('Tea room',0,1,0),('Master room',-10,1,2),('Guest stair',18,1,-1),('Guest pavilion',15,5,-8),('Garden bridge',-10,3,-13),('Secret descent',0,1,21),('Scroll archive',0,-5,10)]:
         v.goal(label,x,y,z)
+    v.box(26,9,-8,27,9,-8,LOG)
+    v.box(-26,5,1,-25,6,1,LOG)
+    v.goal('Western tea terrace',-22,1,0)
+    v.goal('Guest moon balcony',24,5,-8)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
