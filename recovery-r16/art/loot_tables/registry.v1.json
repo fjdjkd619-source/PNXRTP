@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 95,
-  "expectedChestCount": 398,
-  "expectedEntryCount": 1202,
+  "expectedFileCount": 97,
+  "expectedChestCount": 406,
+  "expectedEntryCount": 1226,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -766,6 +766,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_quillstone_postal_exchange.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ivory_codex_hall.v1.authoring.json",
+      "structureId": "fantasy_ivory_codex_hall",
+      "name": "Ivory Codex Hall",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_ivory_codex_hall.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/coral_starfish_harbor_guild.v1.authoring.json",
+      "structureId": "fantasy_coral_starfish_harbor_guild",
+      "name": "Coral Starfish Harbor Guild",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_coral_starfish_harbor_guild.py"
     }
   ]
 }
