@@ -1,0 +1,525 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_worldheart_forge",
+    "name": "Worldheart Forge",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "worldheart_forge:cache-1",
+      "version": 1,
+      "chest": {
+        "name": "Ore Survey Cache",
+        "pos": [
+          -37,
+          1,
+          -17
+        ]
+      },
+      "entries": [
+        {
+          "id": "worldheart_forge-1-iron-ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 2,
+          "chance": 8500,
+          "count": [
+            3,
+            10
+          ]
+        },
+        {
+          "id": "worldheart_forge-1-coal",
+          "item": "minecraft:coal",
+          "slot": 11,
+          "chance": 8000,
+          "count": [
+            5,
+            16
+          ]
+        },
+        {
+          "id": "worldheart_forge-1-bread",
+          "item": "minecraft:bread",
+          "slot": 20,
+          "chance": 6000,
+          "count": [
+            2,
+            5
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "worldheart_forge:cache-1:v1",
+        "Entries": [
+          {
+            "Id": "worldheart_forge-1-iron-ingot",
+            "Slot": 2,
+            "Chance": 8500,
+            "Min": 3,
+            "Max": 10,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-1-iron-ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_forge-1-coal",
+            "Slot": 11,
+            "Chance": 8000,
+            "Min": 5,
+            "Max": 16,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-1-coal",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_forge-1-bread",
+            "Slot": 20,
+            "Chance": 6000,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-1-bread",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "worldheart_forge:cache-2",
+      "version": 1,
+      "chest": {
+        "name": "Master Smith Supply",
+        "pos": [
+          37,
+          1,
+          18
+        ]
+      },
+      "entries": [
+        {
+          "id": "worldheart_forge-2-copper-ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 3,
+          "chance": 8000,
+          "count": [
+            5,
+            16
+          ]
+        },
+        {
+          "id": "worldheart_forge-2-iron-ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 13,
+          "chance": 7000,
+          "count": [
+            2,
+            8
+          ]
+        },
+        {
+          "id": "worldheart_forge-2-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 23,
+          "chance": 5000,
+          "count": [
+            1,
+            5
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "worldheart_forge:cache-2:v1",
+        "Entries": [
+          {
+            "Id": "worldheart_forge-2-copper-ingot",
+            "Slot": 3,
+            "Chance": 8000,
+            "Min": 5,
+            "Max": 16,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-2-copper-ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_forge-2-iron-ingot",
+            "Slot": 13,
+            "Chance": 7000,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-2-iron-ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_forge-2-gold-ingot",
+            "Slot": 23,
+            "Chance": 5000,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-2-gold-ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "worldheart_forge:cache-3",
+      "version": 1,
+      "chest": {
+        "name": "Cinder Guardian Treasury",
+        "pos": [
+          -20,
+          -15,
+          12
+        ]
+      },
+      "entries": [
+        {
+          "id": "worldheart_forge-3-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 5,
+          "chance": 6500,
+          "count": [
+            3,
+            10
+          ]
+        },
+        {
+          "id": "worldheart_forge-3-magma-cream",
+          "item": "minecraft:magma_cream",
+          "slot": 14,
+          "chance": 6000,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "worldheart_forge-3-diamond",
+          "item": "minecraft:diamond",
+          "slot": 22,
+          "chance": 3000,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "worldheart_forge:cache-3:v1",
+        "Entries": [
+          {
+            "Id": "worldheart_forge-3-gold-ingot",
+            "Slot": 5,
+            "Chance": 6500,
+            "Min": 3,
+            "Max": 10,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-3-gold-ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_forge-3-magma-cream",
+            "Slot": 14,
+            "Chance": 6000,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-3-magma-cream",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_forge-3-diamond",
+            "Slot": 22,
+            "Chance": 3000,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-3-diamond",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "worldheart_forge:cache-4",
+      "version": 1,
+      "chest": {
+        "name": "Worldheart Relic",
+        "pos": [
+          20,
+          -15,
+          12
+        ]
+      },
+      "entries": [
+        {
+          "id": "worldheart_forge-4-echo-shard",
+          "item": "minecraft:echo_shard",
+          "slot": 4,
+          "chance": 6500,
+          "count": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "worldheart_forge-4-amethyst-shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 12,
+          "chance": 7200,
+          "count": [
+            3,
+            10
+          ]
+        },
+        {
+          "id": "worldheart_forge-4-emerald",
+          "item": "minecraft:emerald",
+          "slot": 20,
+          "chance": 5000,
+          "count": [
+            1,
+            6
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "worldheart_forge:cache-4:v1",
+        "Entries": [
+          {
+            "Id": "worldheart_forge-4-echo-shard",
+            "Slot": 4,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-4-echo-shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_forge-4-amethyst-shard",
+            "Slot": 12,
+            "Chance": 7200,
+            "Min": 3,
+            "Max": 10,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-4-amethyst-shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_forge-4-emerald",
+            "Slot": 20,
+            "Chance": 5000,
+            "Min": 1,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-4-emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "worldheart_forge:cache-5",
+      "version": 1,
+      "chest": {
+        "name": "Crane Master Cache",
+        "pos": [
+          -42,
+          37,
+          4
+        ]
+      },
+      "entries": [
+        {
+          "id": "worldheart_forge-5-iron-ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 7,
+          "chance": 8000,
+          "count": [
+            3,
+            10
+          ]
+        },
+        {
+          "id": "worldheart_forge-5-compass",
+          "item": "minecraft:compass",
+          "slot": 16,
+          "chance": 4500,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "worldheart_forge-5-experience-bottle",
+          "item": "minecraft:experience_bottle",
+          "slot": 24,
+          "chance": 4000,
+          "count": [
+            1,
+            4
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "worldheart_forge:cache-5:v1",
+        "Entries": [
+          {
+            "Id": "worldheart_forge-5-iron-ingot",
+            "Slot": 7,
+            "Chance": 8000,
+            "Min": 3,
+            "Max": 10,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-5-iron-ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_forge-5-compass",
+            "Slot": 16,
+            "Chance": 4500,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-5-compass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_forge-5-experience-bottle",
+            "Slot": 24,
+            "Chance": 4000,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-5-experience-bottle",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "worldheart_forge:cache-6",
+      "version": 1,
+      "chest": {
+        "name": "High Altar of Embers",
+        "pos": [
+          42,
+          37,
+          4
+        ]
+      },
+      "entries": [
+        {
+          "id": "worldheart_forge-6-blaze-powder",
+          "item": "minecraft:blaze_powder",
+          "slot": 1,
+          "chance": 6500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "worldheart_forge-6-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 10,
+          "chance": 6000,
+          "count": [
+            2,
+            8
+          ]
+        },
+        {
+          "id": "worldheart_forge-6-diamond",
+          "item": "minecraft:diamond",
+          "slot": 19,
+          "chance": 2600,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "worldheart_forge:cache-6:v1",
+        "Entries": [
+          {
+            "Id": "worldheart_forge-6-blaze-powder",
+            "Slot": 1,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-6-blaze-powder",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_forge-6-gold-ingot",
+            "Slot": 10,
+            "Chance": 6000,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-6-gold-ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "worldheart_forge-6-diamond",
+            "Slot": 19,
+            "Chance": 2600,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:worldheart_forge-6-diamond",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
