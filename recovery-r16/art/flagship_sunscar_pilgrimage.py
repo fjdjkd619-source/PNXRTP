@@ -112,6 +112,140 @@ def sunscar_pilgrimage():
     for x in (-6,6):pillar(v,x,-21,-9,-5,COLUMN,GOLD)
     supported_stair(v,-12,32,-12,18,0,-10,3,CUT)
     v.box(-13,-10,17,-11,-10,19,CUT);v.box(-13,-9,17,-11,-5,19,AIR)
+    # Break up the long plain terrace retaining faces into actual thick
+    # arcaded galleries. Each carved bay is recessed, with alternating
+    # material ribs, carved bases, recessed amber panes and overhangs.
+    for side in (-1,1):
+        x=side*30
+        for z in range(-29,4,8):
+            v.box(x-side,1,z-2,x+side*2,8,z+2,AIR)
+            v.box(x-side,1,z-2,x-side,6,z+2,AMBER)
+            pillar(v,x+side*2,z-3,1,11,COLUMN,GOLD)
+            pillar(v,x+side*2,z+3,1,11,COLUMN,GOLD)
+            v.box(x-side,9,z-3,x+side*3,10,z+3,CUT)
+            v.box(x-side,11,z-2,x+side*3,11,z+2,TEAL)
+        # Broad ledge along the exposed outer terrace and actual supports.
+        v.box(x-side*2,12,-33,x+side*3,13,5,IVORY)
+        for z in range(-31,5,4):
+            v.set(x+side*3,14,z,GOLD if z%3 else TEAL)
+    # Middle temple base is articulated by monumental recessed entrance
+    # shoulders and a pair of ceremonial stepped relief pylons.
+    for side in (-1,1):
+        for x in (side*11,side*18):
+            v.box(x-3,13,-10,x+3,13,-6,CUT)
+            pillar(v,x,-9,14,24,COLUMN,TEAL)
+            v.box(x-3,24,-11,x+3,25,-7,IVORY)
+            v.box(x-2,26,-10,x+2,28,-8,GOLD)
+            v.set(x,29,-9,AMETHYST)
+        # The inset horizontal panels have geometric chevrons, not plain
+        # stripes; they articulate actual projection in front of the wall.
+        for dx in range(7,22):
+            x=side*dx
+            for yy in (17,21):
+                v.box(x,yy,-10,x,yy,-8,CUT if dx%3 else TEAL)
+                if dx%4==0:v.set(x,yy+1,-8,GOLD)
+    # Upper sanctuary: replace the upper solid side surfaces by a deep
+    # clerestory drum of pointed windows, carved ribs and gold-capped piers.
+    for side in (-1,1):
+        x=side*16
+        for z in (-32,-26,-20):
+            v.box(x-side,34,z-2,x+side,40,z+2,AIR)
+            v.box(x+side,35,z-1,x+side,39,z+1,ICE)
+            pillar(v,x+side*2,z-3,26,45,COLUMN,TEAL)
+            pillar(v,x+side*2,z+3,26,45,COLUMN,TEAL)
+            v.box(x-side,33,z-3,x+side*3,34,z+3,IVORY)
+            v.box(x-side,40,z-3,x+side*3,41,z+3,IVORY)
+            v.box(x+side,42,z-2,x+side*2,43,z+2,AMBER)
+        # A tall open ceremonial gallery projects out from the sanctuary.
+        v.box(x-side,25,-36,x+side*5,25,-11,IVORY)
+        for z in range(-34,-11,5):
+            pillar(v,x+side*5,z,26,35,COLUMN,GOLD)
+            v.set(x+side*5,36,z,LIGHT)
+        v.box(x+side*4,36,-36,x+side*6,37,-11,CUT)
+    # Dome on a visible carved drum with a radial glass crown. The dome
+    # remains a continuous shell; the drum below has projecting buttresses,
+    # fluted pillars and recessed panes in different depths.
+    for k in range(12):
+        a=k*math.tau/12;x=round(13*math.cos(a));z=-24+round(13*math.sin(a))
+        v.column(x,z,43,47,COLUMN)
+        v.box(x-1,46,z-1,x+1,47,z+1,GOLD)
+        v.set(x,48,z,AMETHYST)
+        for yy in (49,52,55):
+            r=max(2,round(17*(1-(yy-47)/10)**.65))
+            px=round(r*math.cos(a));pz=-24+round(r*math.sin(a))
+            v.box(px-1,yy,pz-1,px+1,yy,pz+1,IVORY)
+    # Tall asymmetric solar pylons flank the central shrine facade,
+    # creating a completely different skyline to the old cube.
+    for side in (-1,1):
+        x=side*13;z=-12
+        v.octagon(x,z,25,26,5,CUT)
+        for yy in range(27,52+(side>0)*4):
+            t=(yy-27)/(25+(side>0)*4);rr=max(1,round(4*(1-t)**.75))
+            v.octagon(x,z,yy,yy,rr,IVORY if yy%4 else TEAL)
+            if yy%7==0:v.octagon(x,z,yy,yy,rr+1,GOLD,rr)
+        top=51+(side>0)*4;finial(v,x,z,top+1,AMETHYST)
+    # Solar front relief rebuilt as a layered open sun-disc on the real
+    # facade, with alternately recessed rays and a thick golden surround.
+    for dx in range(-8,9):
+        for dy in range(-8,9):
+            d=math.hypot(dx,dy)
+            if 5<=d<=8 or d<5 and min(abs(dx),abs(dy),abs(dx-dy),abs(dx+dy))<=1:
+                v.box(dx,38+dy,-11,dx,38+dy,-10,GOLD if d>5 else AMBER)
+    v.box(-2,36,-10,2,40,-9,AMETHYST);v.set(0,38,-8,LIGHT)
+    # Lower landscaped water courts in the south forecourt, separately
+    # contained, with real reflective water and framed flowering beds.
+    for cx in (-24,24):
+        cz=28
+        v.disk(cx,cz,0,0,7,CUT)
+        v.disk(cx,cz,1,1,7,IVORY);v.disk(cx,cz,1,1,5,WATER)
+        v.disk(cx,cz,2,2,5,AIR);v.disk(cx,cz,2,2,7,TEAL,6)
+        for z in (21,35):
+            v.box(cx-2,1,z-1,cx+2,1,z+1,GARDEN)
+            v.column(cx,z,2,5,LOG)
+            v.disk(cx,z,5,6,3,LEAF2);v.disk(cx,z,7,7,2,LEAF)
+    # The low west lodge is no longer an empty red box: a layered stone
+    # portico, colored window bays, timber lintels and enclosed balcony
+    # break the side plane. The eastern censer lodge opens to a different
+    # terraced covered court, preserving a varied lower skyline.
+    for x in (-34,-26,-18):
+        pillar(v,x,17,1,13,COLUMN,TEAL)
+        v.box(x-2,12,16,x+2,13,19,CUT)
+        if x!=-26:
+            v.box(x-1,4,16,x+1,8,17,ICE)
+            v.box(x-2,3,17,x+2,3,18,GOLD)
+    arch(v,-26,1,18,4,9,1,IVORY,GOLD)
+    v.box(-29,1,15,-23,6,20,AIR)
+    v.box(-36,13,15,-16,13,20,IVORY)
+    for x in range(-35,-16,3):v.set(x,14,20,TEAL)
+    for z in (-1,5,11,16):
+        pillar(v,-35,z,1,12,COLUMN,TEAL)
+        v.box(-36,4,z-1,-35,7,z+1,AMBER)
+        v.box(-37,3,z-2,-35,3,z+2,CUT)
+    for y in range(14,20):
+        w=round(11-(y-14)*1.5)
+        v.box(-26-w-1,y,-1,-26-w+1,y,17,TEAL)
+        v.box(-26+w-1,y,-1,-26+w+1,y,17,TEAL)
+        if y%2==0:
+            v.box(-26-w-1,y,16,-26+w+1,y,17,IVORY)
+    # Open eastern covered colonnade and decorated outer processional
+    # court. Low steps, mosaics and carved planters create human-scale
+    # detail around the colossal stairs instead of a bare flat apron.
+    for z in (16,22):
+        for x in (20,24,32):pillar(v,x,z,1,7,COLUMN,GOLD)
+        v.box(19,8,z-1,33,8,z+1,IVORY)
+        for x in range(20,33,3):v.set(x,9,z,TEAL)
+    for x in (20,32):
+        v.box(x-1,8,16,x+1,8,22,CUT)
+        for z in (17,21):v.set(x,9,z,LIGHT)
+    for cx in (-12,12):
+        mosaic(v,cx,36,0,4,CUT,GOLD)
+        for z in (17,38):
+            v.box(cx-2,1,z-1,cx+2,1,z+1,GARDEN)
+            for x in (cx-1,cx+1):v.set(x,2,z,FLOWER)
+    for x in range(-36,37,8):
+        if abs(x)<6:continue
+        pillar(v,x,38,1,5,COLUMN,TEAL);v.set(x,6,38,LIGHT)
+        v.box(x-3,0,37,x+3,0,39,CUT)
     # Reinstate entry and stairs after architectural mass creation.
     v.box(-5,1,39,5,4,52,AIR)
     supported_stair(v,0,32,0,4,0,13,9,IVORY)
