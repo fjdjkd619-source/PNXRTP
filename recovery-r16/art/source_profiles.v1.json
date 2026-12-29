@@ -463,7 +463,7 @@
     {
       "profileId": "cloudbarley_pass",
       "sourcePath": "recovery-r16/art/flagship_cloudbarley_pass.py",
-      "gitBlobSha1": "9a53336c5d1b2bc78c8350de8658bf86574f8686",
+      "gitBlobSha1": "c197a37298068f21d186b01b8841f91a348f2250",
       "featureRootId": "fantasy_cloudbarley_pass",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/cloudbarley_pass.v1.authoring.json",
@@ -473,10 +473,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=286",
-          "route_goals=10/10 walkable and reachable",
-          "dimensions=95x60x74; explicit_cells=92899; occupied_nonair=73008",
-          "independent new concept: highland terraced hamlet with graded roads, inhabited stable/smithy, windmill and granary ward, higher two-level alpine inn and herb gardens"
+          "terrain_clearance_applied=true; failed=[]; added=362",
+          "route_goals=15/15 walkable and reachable (10+5)",
+          "dimensions=96x60x75; explicit_cells=106383; occupied_nonair=82800",
+          "deep redesign: inhabited lower market lane with distinct weaver cottage and bakery, mill ward coopers workshop, offset two-storey inn annex, upper herb pavilion; carved rock shelves, porch and timber frontage",
+          "authored isometric render visually inspected, still no native/client/final artistic acceptance"
         ],
         "claims": [
           "synthetic author geometry only",
