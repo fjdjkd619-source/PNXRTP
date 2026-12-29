@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 15,
-  "expectedChestCount": 91,
-  "expectedEntryCount": 281,
+  "expectedFileCount": 16,
+  "expectedChestCount": 94,
+  "expectedEntryCount": 290,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -126,6 +126,14 @@
       "tableCount": 2,
       "entryCount": 6,
       "sourcePath": "recovery-r16/art/flagship_amber_span.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/mirrorwater_abbey.v1.authoring.json",
+      "structureId": "fantasy_mirrorwater_abbey",
+      "name": "Mirrorwater Abbey",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_mirrorwater_abbey.py"
     }
   ]
 }
