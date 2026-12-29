@@ -1220,7 +1220,7 @@
     {
       "profileId": "ravencrag_fortress",
       "sourcePath": "recovery-r16/art/flagship_ravencrag_fortress.py",
-      "gitBlobSha1": "f3f1736dd7e5569abe2b5f82699b820bec574a3b",
+      "gitBlobSha1": "54c252b21fba3b9e316af7701095fb6e15b25014",
       "featureRootId": "fantasy_ravencrag_fortress",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/ravencrag_fortress.v1.authoring.json",
@@ -1229,13 +1229,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=280",
-          "route_goals=19/19 walkable and reachable",
-          "dimensions=87x51x81; explicit_cells=87554; occupied_nonair=64227",
-          "two exact repeated row SHA256 cb407b45661948093da0e4bec1cfa25b0c9a716af777c3b6d80185b60fc4f65c",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=358",
+          "route_goals=22/22 walkable and reachable; original chest coordinates/name/loot unchanged",
+          "dimensions=95x51x86; explicit_cells=116702; occupied_nonair=92943",
+          "two exact repeated row SHA256 3d57f6edf03bd25474ee4a5341d387e13c9580ec551d5f463addac1d30e0fd95",
           "negative disconnected rejected",
-          "substantial dark crag fortress with layered curtain wall, six asymmetrical bastions, two actually climbable tower lookouts plus separate parapet stair, gate courtyard, quartermaster/barracks, two-level keep and command spiral, carved gable crest and secret underground raven seal. Initial render inspected and further bastion silhouette/interior details tested"
+          "visual revision: rugged staggered crag supports and rooted cliff flanks, new reachable smith's courtyard and heraldic chapel, accessible command outer portico, distinct covered rear bastions and pointed carved tower relief; old keep, lookouts, wall and vault routes preserved; actual exterior and section inspected; earlier version preserved at 0cb35793befab3492245dc25c6117278b8f3bfe9"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1553,6 +1553,58 @@
           "two exact repeated row SHA256 8027a1a53cff8ce2259bfdc50e3582417c2e21b1611b05a81a291a957ea4d7dd",
           "negative disconnected and water breach rejected",
           "visual revision: new distinctive water-facing architectural exchange: deep 13-layer contained ring water surrounding dry two-level lantern tower, two independently furnished sealed capsule chambers joined via dry glazed submerged corridors, long supported upper causeway, reachable tower mezzanine and seawall veranda, subterranean dry Tidemaster shrine, carved glass seawall ports and organic reef fans; authored basin only, no open-ocean admission or pressure-change mechanism; actual exterior and section inspected; new independent author design, not an installed root"
+        ]
+      }
+    },
+    {
+      "profileId": "umbral_choir_labyrinth",
+      "sourcePath": "recovery-r16/art/flagship_umbral_choir_labyrinth.py",
+      "gitBlobSha1": "5b9e1c6613700a21a88a2297b1985d47c537864c",
+      "featureRootId": "fantasy_umbral_choir_labyrinth",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/umbral_choir_labyrinth.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ],
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=25; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=0",
+          "route_goals=19/19 walkable and reachable; new chest identities and coordinates matched companion",
+          "dimensions=62x50x64; explicit_cells=80506; occupied_nonair=66118",
+          "two exact repeated row SHA256 3b694821237a357562092d19fbbecee2b951a15431d9aad6044686ee2c884635",
+          "negative disconnected and water breach rejected",
+          "visual revision: new independent multi-level underground choir labyrinth: broken surface basilica and layered rock shell, actual 3-level descending supported stairs, upper hidden library, branching echo gallery and contained echo basin, deep radial crypt and offset concealed hymn chamber, crafted sarcophagi, relief, patterned floors and memorial archive; no active traps/boss/live spawners claimed; actual exterior and section inspected; new independent author design, not an installed root"
+        ]
+      }
+    },
+    {
+      "profileId": "windlace_crane_court",
+      "sourcePath": "recovery-r16/art/flagship_windlace_crane_court.py",
+      "gitBlobSha1": "fcd0a7e222a78199383d77bd8df534ba16929103",
+      "featureRootId": "fantasy_windlace_crane_court",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/windlace_crane_court.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ],
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=274; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=202",
+          "route_goals=15/15 walkable and reachable; new chest identities and coordinates matched companion",
+          "dimensions=68x44x59; explicit_cells=32916; occupied_nonair=26810",
+          "two exact repeated row SHA256 e58b50e99d5994b842fc1a329d5adfb2d2d2846b3e9bcc81a4283f2e6f284b08",
+          "negative disconnected and water breach rejected",
+          "visual revision: new independent river-garden aviary/hospice: detailed three-dimensional crane roof sculpture with curved pinions, glass canopy ribs, separate functional guesthouse and accessible upper keeper's gallery, real bridge over bounded kidney-shaped pond, natural bank shelves and rooted willow groves, separate waterside reading pavilion and lower hidden feather archive; no actual animal AI claimed; actual exterior and section inspected; new independent author design, not an installed root"
         ]
       }
     }
