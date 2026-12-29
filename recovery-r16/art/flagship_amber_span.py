@@ -214,10 +214,38 @@ def amber_span():
         v.line((x,-6,5),(x,0,15),SANDSTONE,1)
         v.column(x,15,1,3,COLUMN);v.set(x,4,15,LIGHT)
     v.box(-4,1,15,4,1,16,TEAL);v.box(-4,1,7,-4,1,16,TEAL);v.box(4,1,7,4,1,16,TEAL)
+    # A true upper lodging annex with a quieter side entry, carved
+    # stone brackets and sheltered room with furniture. Real grounded
+    # bearing shoulder extends the west cliff, not a suspended box.
+    for y in range(-4,13):
+        v.box(-56+max(0,(12-y)//4),y,-13,-42,y,0,SANDSTONE)
+    v.box(-55,13,-12,-43,24,-1,WOOD)
+    v.box(-54,13,-11,-44,23,-2,AIR)
+    v.box(-44,13,-9,-41,16,-6,AIR)
+    for x in (-55,-49,-43):
+        for z in (-12,-1):pillar(v,x,z,13,24,LOG,CUT)
+        for z in (-12,-1):v.box(x-1,17,z,x+1,20,z,AMBER)
+    v.box(-56,24,-13,-42,24,0,CUT)
+    for x in range(-56,-41):
+        y=25+round(5*(1-abs(x+49)/7))
+        v.box(x,y,-14,x,y,1,COPPER)
+        v.box(x,25,-12,x,y-1,-12,WOOD);v.box(x,25,-1,x,y-1,-1,WOOD)
+    for z in (-9,-3):
+        v.box(-53,13,z-1,-50,13,z+1,WOOD);v.set(-52,14,z,LANTERN)
+    # East upper office now has a second level, furniture and an
+    # accessible gallery reached by a supported staircase.
+    v.box(23,18,7,40,18,15,CUT);v.box(23,19,7,40,22,15,AIR)
+    supported_stair(v,24,15,24,7,12,18,3,IVORY)
+    v.box(23,18,6,26,18,7,CUT);v.box(23,19,6,26,21,7,AIR)
+    for x,z in ((31,12),(37,10)):
+        v.box(x-2,19,z-1,x+2,19,z+1,WOOD);v.set(x,20,z,LANTERN)
+    v.box(27,19,14,39,19,15,BOOK)
     # Entry originates on the west cliff platform, never the gap.
     v.goal('west caravan gate',-31,1,17)
     v.goal('western hostel staircase',-39,13,-1)
     v.goal('western hostel room',-32,13,4)
+    v.goal('western quiet annex',-48,13,-6)
+    v.goal('second-floor trade gallery',28,19,10)
     v.goal('east office annex',31,13,8)
     v.goal('east tea chamber',44,13,-5)
     v.goal('west caravan stalls',-33,1,-12)
