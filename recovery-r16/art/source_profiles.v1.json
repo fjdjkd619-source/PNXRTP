@@ -86,17 +86,22 @@
     {
       "profileId": "worldheart_forge",
       "sourcePath": "recovery-r16/art/flagship_worldheart_forge.py",
-      "gitBlobSha1": "47b3b9354965f6ca4442cbc5c9e2d44b78860bc0",
+      "gitBlobSha1": "a139f7183cdc2e84c6672686b3dd25078df0100c",
       "featureRootId": "fantasy_basalt_furnace",
       "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/worldheart_forge.v1.authoring.json",
       "expectedChestCount": 6,
       "evidence": {
-        "status": "draft_unaccepted",
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "route_goals=25/25 walkable and reachable",
+          "asymmetric paired forgehouse facades with projecting bronze ribs and differentiated kiln/shoulder chimneys"
+        ],
         "claims": [
-          "source tracked",
-          "author-side loot companion present",
-          "not native/client artistic acceptance"
+          "synthetic author geometry only",
+          "no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
     },
