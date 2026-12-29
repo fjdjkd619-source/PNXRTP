@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 73,
-  "expectedChestCount": 302,
-  "expectedEntryCount": 914,
+  "expectedFileCount": 75,
+  "expectedChestCount": 311,
+  "expectedEntryCount": 941,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -590,6 +590,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_zephyra_singing_arch.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/opaline_shell_court.v1.authoring.json",
+      "structureId": "fantasy_opaline_shell_court",
+      "name": "Opaline Shell Court",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_opaline_shell_court.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/duskpetal_lantern_district.v1.authoring.json",
+      "structureId": "fantasy_duskpetal_lantern_district",
+      "name": "Duskpetal Lantern District",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_duskpetal_lantern_district.py"
     }
   ]
 }
