@@ -10,7 +10,7 @@ def main():
     h=runpy.run_path(str(HERE/'run-private-group-checkpoint.py'));make,run=h['make'],h['run']
     src=HERE.parent/'source/org/powernukkitx/terra/crosschunk/physics'
     subprocess.run([str(jdk/'bin/javac'),'--release','21','-Xlint:all','-Werror','-proc:none','-cp',f'{core}:{adapter}',
-        '-d',str(cl),*[str(src/f'{n}.java') for n in ('NativeFrozenTickCheckpoint','InitialPhysicsGroupReceipt','ColdPendingNativePreflight')],str(HERE/'NativeFrozenTickCheckpointProbe.java')],check=True)
+        '-d',str(cl),*[str(src/f'{n}.java') for n in ('NativeFrozenTickCheckpoint','InitialPhysicsGroupReceipt','ColdPendingNativePreflight','InitialPhysicsOwnerClosure')],str(HERE/'NativeFencedInitialPhysicsGroupProbe.java'),str(HERE/'NativeFrozenTickCheckpointProbe.java')],check=True)
     # Include the exact used adapter classes in this isolated test plugin only.
     import zipfile
     with zipfile.ZipFile(adapter) as z:

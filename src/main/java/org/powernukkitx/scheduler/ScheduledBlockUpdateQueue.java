@@ -26,6 +26,9 @@ final class ScheduledBlockUpdateQueue {
     private final PriorityQueue<ScheduledBlockUpdate> deferred = new PriorityQueue<>();
     private long storageChanges;
     private long persistedStorageChanges;
+    // Loaded additions intentionally do not dirty persistent state, but must
+    // still invalidate a private frozen-queue lease.
+    private long loadedChanges;
 
     synchronized void add(ScheduledBlockUpdate update) {
         pending.add(update);
@@ -34,6 +37,7 @@ final class ScheduledBlockUpdateQueue {
 
     synchronized void addLoaded(ScheduledBlockUpdate update) {
         pending.add(update);
+        loadedChanges++;
     }
 
     synchronized void markLoadedChanges() {
@@ -160,6 +164,13 @@ final class ScheduledBlockUpdateQueue {
             count++;
         }
         return count;
+    }
+
+    synchronized BlockUpdateScheduler.FrozenQueueStamp frozenStamp(long clock) {
+        if(clock<0||!current.isEmpty()||storageChanges!=persistedStorageChanges
+                ||pending.size()+deferred.size()>8192)
+            throw new IllegalStateException("Native tick queue is dirty, active, or unbounded");
+        return new BlockUpdateScheduler.FrozenQueueStamp(storageChanges,loadedChanges,clock,pending.size()+deferred.size());
     }
 
     synchronized boolean hasStorageChanges() {

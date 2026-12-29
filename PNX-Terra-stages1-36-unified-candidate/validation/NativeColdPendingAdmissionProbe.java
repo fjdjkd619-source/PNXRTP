@@ -35,6 +35,26 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
     private ColdPendingNativePreflight.Reservation runtimeReservation;
     private org.powernukkitx.level.OwnedNormalUpdateBatch runtimeBatch;
     private boolean runtimeStarted;
+    private Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks=Map.of();
+    private boolean frozenMode;
+    private Map<ChunkPos,List<String>> frozenRaw=Map.of();
+    private void loadFrozenExpected()throws IOException{
+        expected=InitialPhysicsGroupReceipt.decode(Files.readString(Path.of("independent-group.txt")));
+        var values=new TreeMap<ChunkPos,NativeFrozenTickCheckpoint.Proof>();
+        for(String l:Files.readAllLines(Path.of("independent-ticks.tsv"))){
+            String[] f=l.split("\t");must(f.length==10,"frozen expected row");
+            var a=new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(f[2]),Long.parseLong(f[3]),f[4],f[5]);
+            var b=new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(f[6]),Long.parseLong(f[7]),f[8],f[9]);
+            must(values.put(new ChunkPos(Integer.parseInt(f[0]),Integer.parseInt(f[1])),new NativeFrozenTickCheckpoint.Proof(a,b))==null,"duplicate frozen row");
+        }
+        frozenTicks=Map.copyOf(values);NativeFrozenTickCheckpoint.requireBoundHold(expected,frozenTicks);
+        var raw=new TreeMap<ChunkPos,List<String>>();
+        for(String l:Files.readAllLines(Path.of("independent-raw-ticks.tsv"))){
+            String[] f=l.split("\t");must(f.length==4,"raw frozen row");
+            must(raw.put(new ChunkPos(Integer.parseInt(f[0]),Integer.parseInt(f[1])),List.of(f[2],f[3]))==null,"duplicate raw frozen row");
+        }
+        frozenRaw=Map.copyOf(raw);must(frozenRaw.keySet().equals(frozenTicks.keySet()),"raw frozen owner set");
+    }
     private final Map<ChunkPos,Integer> loadCallbacks=new TreeMap<>();
     static class LoadListener implements org.powernukkitx.event.Listener {
         final NativeColdPendingAdmissionProbe probe;LoadListener(NativeColdPendingAdmissionProbe probe){this.probe=probe;}
@@ -54,6 +74,7 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
             must(getServer().getOnlinePlayers().isEmpty(),"no real players");
             level=getServer().getDefaultLevel();must(level.getName().equals("world")&&level.getSeed()==20261228&&level.getDimension()==0,"fixture world");
             mode=System.getProperty("pnxterra.privategroup.mode","");
+            frozenMode=mode.endsWith("-frozen");if(frozenMode){mode=mode.substring(0,mode.length()-7);loadFrozenExpected();}
             if(mode.equals("cold-private-settled-annotated")){
                 must(!ClassLoader.class.getModule().isOpen("java.lang",getClass().getModule()),"unexpected Java module open flag");
                 getServer().getPluginManager().registerEvents(new LoadListener(this),this);
@@ -72,7 +93,7 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
                         chunks=new TreeMap<>();requested.forEach((p,f)->chunks.put(p,(Chunk)f.join()));
                         storage=((LevelDBProvider)level.getProvider()).getStorage();db=storage.getDb();
                         var settled=InitialPhysicsGroupReceipt.decode(chunks.get(TARGET).getExtraData().getString(KEY));
-                        expected=new InitialPhysicsGroupReceipt(settled.worldSha256(),settled.members(),settled.activeRootCount(),settled.rootsSha256(),InitialPhysicsGroupReceipt.Phase.PENDING,"-");
+                        if(!frozenMode)expected=new InitialPhysicsGroupReceipt(settled.worldSha256(),settled.members(),settled.activeRootCount(),settled.rootsSha256(),InitialPhysicsGroupReceipt.Phase.PENDING,"-");
                         verifySettled(settled);getLogger().info("COLD_PRIVATE_ATOMIC_SETTLED_COLD_PASS owners=4 cells=786432 callbacks="+loadCallbacks+" effects="+settled.effectsSha256());return;
                     }
                     must(error!=null,"ordinary cold generation unexpectedly returned");
@@ -80,7 +101,7 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
                     for(var p:OWNERS){must(requested.get(p).isCompletedExceptionally(),"cold public completion");var c=(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z());must(c!=null&&c.hasPersistentGenerationPublicationHold()&&!c.isInitiated()&&!c.isAvailable(),"unheld physical owner");chunks.put(p,c);}
                     storage=((LevelDBProvider)level.getProvider()).getStorage();db=storage.getDb();
                     var stored=InitialPhysicsGroupReceipt.decode(chunks.get(TARGET).getExtraData().getString(KEY));
-                    expected=new InitialPhysicsGroupReceipt(stored.worldSha256(),stored.members(),stored.activeRootCount(),stored.rootsSha256(),InitialPhysicsGroupReceipt.Phase.PENDING,"-");
+                    if(!frozenMode)expected=new InitialPhysicsGroupReceipt(stored.worldSha256(),stored.members(),stored.activeRootCount(),stored.rootsSha256(),InitialPhysicsGroupReceipt.Phase.PENDING,"-");
                     run();
                 }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
             }));
@@ -92,7 +113,8 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
         return values;
     }
     ColdPendingNativePreflight.Proof verify()throws IOException{
-        return ColdPendingNativePreflight.verify(level,expected,REQUESTED,roots(),chunks);
+        return frozenMode?ColdPendingNativePreflight.verifyFrozen(level,expected,REQUESTED,roots(),chunks,frozenTicks)
+                :ColdPendingNativePreflight.verify(level,expected,REQUESTED,roots(),chunks);
     }
     void inaccessible(){
         for(var p:OWNERS){var c=chunks.get(p);must(c==level.getPhysicalChunkIfLoaded(p.x(),p.z())&&!c.isInitiated()&&!c.isAvailable()&&c.hasPersistentGenerationPublicationHold(),"cold owner activated");
@@ -228,7 +250,23 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
             must(!level.loadChunk(p.x(),p.z(),true),"ordinary generate load exposed");
         }
     }
+    void verifyFrozenRawBytes()throws Exception{
+        if(!frozenMode)return;
+        try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            for(var p:OWNERS){
+                var c=chunks.get(p);var expectedRaw=frozenRaw.get(p);int i=0;
+                for(var key:List.of(LevelDBKeyUtil.PENDING_TICKS,LevelDBKeyUtil.RANDOM_TICKS)){
+                    byte[] raw=db.get(key.getKey(p.x(),p.z(),c.getDimensionData()),opt);
+                    String digest=raw==null?"-":HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(raw));
+                    must(digest.equals(expectedRaw.get(i++)),"frozen raw native tick bytes changed "+p+" "+key);
+                }
+            }
+        }
+        getLogger().info("COLD_FROZEN_RAW_TICK_BYTES_PASS owners=4 scheduled/random keys=8");
+    }
     void runtimeReceipt(InitialPhysicsGroupReceipt receipt)throws Exception{
+        verifyFrozenRawBytes();
         for(var p:OWNERS){
             var c=chunks.get(p);
             must(c.getExtraData().getString(KEY).equals(receipt.encode()),"runtime receipt differs");
@@ -292,6 +330,7 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
         return result;
     }
     void verifySettled(InitialPhysicsGroupReceipt settled)throws Exception{
+        verifyFrozenRawBytes();
         must(settled.equals(expected.beginNativeEffects().settleWithNativeEffects(ColdPendingNativePreflight.settledEffectsDigest(finalTerrainProof(true)))),"independent full final receipt differs");
         for(var p:OWNERS){
             Chunk c=chunks.get(p);
@@ -335,6 +374,7 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
                 Thread.sleep(10000);throw new AssertionError("controlled kill did not arrive");
             }
         },()->{
+            verifyFrozenRawBytes();
             must(finalTerrainProof(true).equals(independent)&&loadCallbacks.isEmpty(),"raw prepublic terrain or callback mismatch");
             for(var p:OWNERS){
                 var c=chunks.get(p);
@@ -363,7 +403,8 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
         throw new AssertionError("fault witness unexpectedly published");
     }
     void coldRuntime(ColdPendingNativePreflight.Proof initial)throws Exception{
-        runtimeReservation=ColdPendingNativePreflight.reserve(level,expected,REQUESTED,roots(),chunks);
+        runtimeReservation=frozenMode?ColdPendingNativePreflight.reserveFrozen(level,expected,REQUESTED,roots(),chunks,frozenTicks)
+                :ColdPendingNativePreflight.reserve(level,expected,REQUESTED,roots(),chunks);
         must(runtimeReservation.proof().equals(initial),"reservation proof");
         runtimeReservation.activatePrivateRuntime();
         assertRuntimeHidden();
@@ -378,7 +419,17 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
             }
             must(level.getChunkAsync(TARGET.x(),TARGET.z(),false).isCompletedExceptionally(),"async scope exposed");
             var ownerMap=new HashMap<Long,IChunk>();for(var p:OWNERS)ownerMap.put(Level.chunkHash(p.x(),p.z()),chunks.get(p));
-            refused(()->level.enqueueOwnedNormalUpdates(List.of(new org.powernukkitx.level.OwnedNormalUpdateBatch.Root(TARGET.x()*16+8,1,TARGET.z()*16+8)),ownerMap,()->{}),"Unsupported private cold normal material");
+            int testX=TARGET.x()*16+8,testZ=TARGET.z()*16+8;
+            // Flat and normal worlds differ at y=1: choose an actual known
+            // unsupported native neighbor rather than assuming a test material.
+            int unsupportedY=Integer.MIN_VALUE;
+            for(int y=level.getDimensionData().getMinHeight();y<level.getDimensionData().getMaxHeight()-1;y++){
+                String id=level.getBlock(testX,y,testZ,0,false).getId();
+                if(!Set.of("minecraft:air","minecraft:stone","minecraft:gravel").contains(id)){unsupportedY=y+1;break;}
+            }
+            must(unsupportedY!=Integer.MIN_VALUE,"fixture unsupported native material");
+            var unsupportedRoot=new org.powernukkitx.level.OwnedNormalUpdateBatch.Root(testX,unsupportedY,testZ);
+            refused(()->level.enqueueOwnedNormalUpdates(List.of(unsupportedRoot),ownerMap,()->{}),"Unsupported private cold normal material");
             refused(()->level.getChunk(TARGET.x()-1,TARGET.z(),true),"escaped exact owners");
             refused(()->level.getBlockState(TARGET.x()*16-1,190,TARGET.z()*16,0,false),"escaped exact owners");
             var first=NativeFencedInitialPhysicsGroupProbe.COLUMNS.getFirst();
@@ -433,7 +484,9 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
             int random=chunks.values().stream().mapToInt(c->c.getRandomBlockUpdateScheduler().forEachPending((x,y,z,st,t)->{})).sum();
             getLogger().info("COLD_PRIVATE_POST_EFFECT_QUEUE ownerNormal="+normal+" scheduled="+scheduled+" random="+random);
             if(actorLane){
-                must(!normal&&scheduled==0&&random==0&&runtimeBatch.actorCascadesPending()==0&&runtimeBatch.actorCascadesProcessed()==48,
+                int expectedScheduled=frozenTicks.values().stream().mapToInt(p->p.scheduled().count()).sum();
+                int expectedRandom=frozenTicks.values().stream().mapToInt(p->p.random().count()).sum();
+                must(!normal&&scheduled==expectedScheduled&&random==expectedRandom&&runtimeBatch.actorCascadesPending()==0&&runtimeBatch.actorCascadesProcessed()==48,
                         "late native actor cascades not exactly consumed");
                 getLogger().info("COLD_PRIVATE_LATE_ACTOR_CASCADE_PASS direct=24 synchronous=48 actorLate=48 pending=0 ownerNormal=false");
             }
@@ -478,6 +531,33 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
             getLogger().info("COLD_PENDING_RUNNING_REFUSED");return;
         }
         var proof=verify();must(proof.inspectedCells()==786432&&proof.terrainSha256().size()==4,"exact full native proof");
+        if(frozenMode&&mode.equals("cold-lease-active-mutate")){
+            var lease=ColdPendingNativePreflight.reserveFrozen(level,expected,REQUESTED,roots(),chunks,frozenTicks);
+            lease.activatePrivateRuntime();
+            var c=chunks.get(TARGET);var scheduler=c.getRandomBlockUpdateScheduler();long ver=scheduler.getStorageChangeVersion();
+            int x=TARGET.x()*16+8,z=TARGET.z()*16+8;
+            var block=Block.get(BlockStone.PROPERTIES.getDefaultState(),level,x,195,z,0);
+            try{lease.inPrivateRuntime(()->{scheduler.addLoaded(block,x,195,z,scheduler.getLastTick()+100000,0,true);return null;});throw new AssertionError("active frozen mutation accepted");}
+            catch(IllegalStateException refused){must(refused.getMessage().contains("lost exact owner"),"active mutation refused for wrong reason "+refused);}
+            must(!scheduler.hasStorageChanges()&&scheduler.getStorageChangeVersion()==ver&&c.hasColdGenerationRecoveryPin(),"active loaded mutation guard");
+            runtimeReceipt(expected);assertRuntimeHidden();
+            getLogger().info("COLD_FROZEN_ACTIVE_MUTATION_REFUSED loaded-add unchanged storageVersion; raw held PENDING; no publication");return;
+        }
+        if(frozenMode&&mode.equals("cold-lease-mutate")){
+            // addLoaded does not mark storage dirty; it must still invalidate the exact pin.
+            try(var lease=ColdPendingNativePreflight.reserveFrozen(level,expected,REQUESTED,roots(),chunks,frozenTicks)){
+                must(lease.proof().equals(proof),"frozen pinned native proof");
+                var c=chunks.get(TARGET);must(!level.unloadChunk(TARGET.x(),TARGET.z(),false,false),"frozen lease unload escaped");
+                var scheduler=c.getBlockUpdateScheduler();long ver=scheduler.getStorageChangeVersion();
+                int x=TARGET.x()*16+8,z=TARGET.z()*16+8;
+                var block=org.powernukkitx.block.Block.get(BlockStone.PROPERTIES.getDefaultState(),level,x,195,z,0);
+                scheduler.addLoaded(block,x,195,z,scheduler.getLastTick()+100000,0,true);
+                must(!scheduler.hasStorageChanges()&&scheduler.getStorageChangeVersion()==ver,"loaded mutation unexpectedly dirty");
+                refused(lease::proof,"Cold recovery owner changed");
+                refused(()->{try{lease.activatePrivateRuntime();}catch(IOException ex){throw new AssertionError(ex);}},"Cold recovery owner changed");
+            }
+            inaccessible();getLogger().info("COLD_FROZEN_LEASE_MUTATION_REFUSED loaded-add unchanged storageVersion; hold retained");return;
+        }
         inaccessible();
         if(mode.equals("cold-eviction-red")){
             var c=chunks.get(TARGET);

@@ -1,0 +1,14 @@
+cold-private-settle-frozen child_exit=137 seconds=12.81
+
+15:33:37 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_FROZEN_RAW_TICK_BYTES_PASS owners=4 scheduled/random keys=8
+15:33:38 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_FROZEN_RAW_TICK_BYTES_PASS owners=4 scheduled/random keys=8
+15:33:38 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_PREMATURE_SETTLEMENT_REFUSED
+15:33:38 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_FROZEN_RAW_TICK_BYTES_PASS owners=4 scheduled/random keys=8
+15:33:38 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_RUNNING_DURABLE_BEFORE_NATIVE_EFFECT
+15:33:40 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_FROZEN_RAW_TICK_BYTES_PASS owners=4 scheduled/random keys=8
+15:33:40 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_POST_EFFECT_QUEUE ownerNormal=false scheduled=22 random=4
+15:33:40 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_LATE_ACTOR_CASCADE_PASS direct=24 synchronous=48 actorLate=48 pending=0 ownerNormal=false
+15:33:41 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_FROZEN_RAW_TICK_BYTES_PASS owners=4 scheduled/random keys=8
+15:33:41 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_WRONG_FINAL_TERRAIN_REFUSED
+15:33:41 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_FROZEN_RAW_TICK_BYTES_PASS owners=4 scheduled/random keys=8
+15:33:42 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_ATOMIC_SETTLED_PASS owners=4 landed=8 fullCells=786432 callbacks={ChunkPos[x=18, z=18]=1, ChunkPos[x=18, z=19]=1, ChunkPos[x=19, z=18]=1, ChunkPos[x=19, z=19]=1} effects=35de6952a0cf805c04688f3d946f0307db270603d35388508f21d5488815b45f

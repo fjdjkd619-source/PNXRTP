@@ -48,8 +48,9 @@ public final class ColdPendingNativePreflight {
     private static final int MAX_METADATA=1024*1024, MAX_SECTION=2*1024*1024;
     private static final List<LevelDBKeyUtil> UNSUPPORTED=List.of(LevelDBKeyUtil.BLOCK_ENTITIES,
             LevelDBKeyUtil.ENTITIES,LevelDBKeyUtil.PENDING_TICKS,LevelDBKeyUtil.RANDOM_TICKS,LevelDBKeyUtil.LEGACY_TERRAIN);
-    public record Proof(InitialPhysicsGroupReceipt receipt,GenerationPublicationHold hold,Map<ChunkPos,String> terrainSha256,long inspectedCells){
-        public Proof{terrainSha256=Map.copyOf(terrainSha256);}
+    public record Proof(InitialPhysicsGroupReceipt receipt,GenerationPublicationHold hold,Map<ChunkPos,String> terrainSha256,long inspectedCells,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks){
+        public Proof{terrainSha256=Map.copyOf(terrainSha256);frozenTicks=Map.copyOf(frozenTicks);}
     }
     /** A verified retention scope; explicit private runtime activation does not authorize public initialization or hold release. */
     public static final class Reservation implements AutoCloseable {
@@ -71,7 +72,7 @@ public final class ColdPendingNativePreflight {
          * permit ordinary initialization or release the durable hold. */
         public void activatePrivateRuntime()throws IOException{
             nativeReservation.requireExactColdOwners();
-            require(verify(level,proof.receipt(),requested,roots,physical).equals(proof),"cold native proof changed before activation");
+            require(verify(level,proof.receipt(),requested,roots,physical,proof.frozenTicks()).equals(proof),"cold native proof changed before activation");
             nativeReservation.activate();
         }
         public <T> T inPrivateRuntime(java.util.concurrent.Callable<T> operation)throws Exception{
@@ -138,7 +139,9 @@ public final class ColdPendingNativePreflight {
                 byte[] actorVersion=required(db,opt,LevelDBKeyUtil.ACTOR_DIGEST_VERSION.getKey(p.x(),p.z()),1,"settlement actor version");
                 byte[] digest=db.get(LevelDBActorStorage.getDigestKey(p.x(),p.z(),c.getDimensionData()),opt);
                 require(actorVersion.length==1&&actorVersion[0]==0&&digest!=null&&digest.length==0,"cold settlement actor digest changed "+p);
-                for(var unsupported:UNSUPPORTED)require(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"cold settlement raw unsupported "+unsupported+" "+p);
+                for(var unsupported:UNSUPPORTED)if(!hasFrozenQueue(initial.frozenTicks(),unsupported))
+                    require(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"cold settlement raw unsupported "+unsupported+" "+p);
+                if(!initial.frozenTicks().isEmpty())NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,initial.frozenTicks().get(p));
                 String raw=terrainDigest(p,c,db,opt,true),live=terrainDigest(p,c,db,opt,false);
                 require(raw.equals(released?finalTerrain.get(p):initial.terrainSha256().get(p)),"cold settlement raw terrain mismatch "+p);
                 require(live.equals(finalTerrain.get(p)),"cold settlement independent final terrain mismatch "+p);
@@ -152,15 +155,30 @@ public final class ColdPendingNativePreflight {
      * activation is mandatory before any native runtime scope. */
     public static Reservation reserve(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical)throws IOException{
-        Objects.requireNonNull(expected);
-        require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&!expected.hasFrozenTicks(),"only empty v1 PENDING native baseline can be reserved");
+        return reserve(level,expected,requested,independentlyClosedRoots,physical,Map.of());
+    }
+    /** Separate v2 entry point: only an independently supplied complete warm
+     * checkpoint can be pinned; no observed cold data manufactures authority. */
+    public static Reservation reserveFrozen(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks)throws IOException{
+        require(!frozenTicks.isEmpty(),"missing independent frozen tick receipt");
+        return reserve(level,expected,requested,independentlyClosedRoots,physical,frozenTicks);
+    }
+    private static Reservation reserve(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks)throws IOException{
+        Objects.requireNonNull(expected);frozenTicks=Map.copyOf(frozenTicks);
+        require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&expected.hasFrozenTicks()==!frozenTicks.isEmpty(),"native PENDING receipt/queue mode mismatch");
         physical=Map.copyOf(physical);
         require(physical.keySet().equals(Set.copyOf(expected.owners())),"exact reservation owners missing or extra");
         var hold=GenerationPublicationHold.create(hashString(expected.encode()),expected.owners().stream()
                 .map(p->new GenerationPublicationHold.Owner(p.x(),p.z())).toList());
-        var reservation=level.reserveColdGenerationOwners(hold,physical.values());
+        if(!frozenTicks.isEmpty())require(hold.equals(NativeFrozenTickCheckpoint.requireBoundHold(expected,frozenTicks)),"frozen group hold mismatch");
+        var reservation=frozenTicks.isEmpty()?level.reserveColdGenerationOwners(hold,physical.values())
+                :level.reserveColdGenerationOwnersWithFrozenTicks(hold,physical.values());
         try{
-            Proof proof=verify(level,expected,requested,independentlyClosedRoots,physical);
+            Proof proof=verify(level,expected,requested,independentlyClosedRoots,physical,frozenTicks);
             reservation.requireExactColdOwners();
             return new Reservation(reservation,proof,level,requested,independentlyClosedRoots,physical);
         }catch(IOException|RuntimeException|Error failure){
@@ -176,8 +194,25 @@ public final class ColdPendingNativePreflight {
 
     public static Proof verify(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical)throws IOException{
-        Objects.requireNonNull(level);Objects.requireNonNull(expected);
-        require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&!expected.hasFrozenTicks(),"only empty v1 PENDING native baseline can be proved");
+        return verify(level,expected,requested,independentlyClosedRoots,physical,Map.of());
+    }
+    public static Proof verifyFrozen(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks)throws IOException{
+        require(!frozenTicks.isEmpty(),"missing independent frozen tick receipt");
+        return verify(level,expected,requested,independentlyClosedRoots,physical,frozenTicks);
+    }
+    private static boolean hasFrozenQueue(Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks,LevelDBKeyUtil key){
+        return !frozenTicks.isEmpty()&&(key==LevelDBKeyUtil.PENDING_TICKS||key==LevelDBKeyUtil.RANDOM_TICKS);
+    }
+    private static boolean eligible(Chunk c,Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks){
+        return frozenTicks.isEmpty()?c.isColdHeldRuntimeContentEmpty():c.isColdHeldRuntimeContentFrozen();
+    }
+    private static Proof verify(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks)throws IOException{
+        Objects.requireNonNull(level);Objects.requireNonNull(expected);frozenTicks=Map.copyOf(frozenTicks);
+        require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&expected.hasFrozenTicks()==!frozenTicks.isEmpty(),"native PENDING receipt/queue mode mismatch");
         require(level.getServer().isPrimaryThread()&&!level.getServer().isLevelThreadMode(),"exclusive primary-thread diagnostic scope only");
         require(level.getDimension()==0&&level.getDimensionData().getMinSectionY()==-4&&level.getDimensionData().getMaxSectionY()==19,"unsupported native dimension/height");
         require(level.getProvider() instanceof LevelDBProvider,"native LevelDB provider required");
@@ -188,6 +223,7 @@ public final class ColdPendingNativePreflight {
         require(physical.keySet().equals(keys)&&independentlyClosedRoots.keySet().equals(keys),"exact owner set missing or extra");
         var hold=GenerationPublicationHold.create(hashString(expected.encode()),expected.owners().stream()
                 .map(p->new GenerationPublicationHold.Owner(p.x(),p.z())).toList());
+        if(!frozenTicks.isEmpty())require(hold.equals(NativeFrozenTickCheckpoint.requireBoundHold(expected,frozenTicks)),"frozen group hold mismatch");
         require(!level.hasQueuedNormalUpdatesForColdOwners(physical.values()),"runtime normal queue contains a cold owner");
         var storage=provider.getStorage();DB db=storage.getDb();
         var receipts=new TreeMap<ChunkPos,String>();
@@ -200,7 +236,7 @@ public final class ColdPendingNativePreflight {
             for(var p:expected.owners()){
                 Chunk c=physical.get(p);
                 require(c.getProvider()==provider&&level.getPhysicalChunkIfLoaded(p.x(),p.z())==c
-                        &&c.getX()==p.x()&&c.getZ()==p.z()&&c.isColdHeldRuntimeContentEmpty(),
+                        &&c.getX()==p.x()&&c.getZ()==p.z()&&eligible(c,frozenTicks),
                         "not exact empty cold-held native owner "+p);
                 require(!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"runtime limbo actor "+p);
                 var rawExtra=required(db,options,LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z()),MAX_METADATA,"extra data");
@@ -221,8 +257,9 @@ public final class ColdPendingNativePreflight {
                 require(actorVersion.length==1&&actorVersion[0]==0,"unsupported actor digest version "+p);
                 byte[] digest=db.get(LevelDBActorStorage.getDigestKey(p.x(),p.z(),c.getDimensionData()),options);
                 require(digest!=null&&digest.length==0,"missing/nonempty native actor digest "+p);
-                for(var unsupported:UNSUPPORTED)
+                for(var unsupported:UNSUPPORTED)if(!hasFrozenQueue(frozenTicks,unsupported))
                     require(db.get(unsupported.getKey(p.x(),p.z()),options)==null,"unsupported raw "+unsupported+" "+p);
+                if(!frozenTicks.isEmpty())NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,options,frozenTicks.get(p));
                 String raw=terrainDigest(p,c,db,options,true);
                 String live=terrainDigest(p,c,db,options,false);
                 require(raw.equals(live),"raw/live two-layer terrain differs "+p);
@@ -237,12 +274,12 @@ public final class ColdPendingNativePreflight {
         // Observational recheck only; there is still no mutation lease.
         for(var p:expected.owners()){
             Chunk c=physical.get(p);
-            require(level.getPhysicalChunkIfLoaded(p.x(),p.z())==c&&c.isColdHeldRuntimeContentEmpty()
+            require(level.getPhysicalChunkIfLoaded(p.x(),p.z())==c&&eligible(c,frozenTicks)
                     &&c.requireGenerationPublicationHold().equals(hold)
                     &&!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"native cold owner changed during preflight "+p);
         }
         require(!level.hasQueuedNormalUpdatesForColdOwners(physical.values()),"runtime normal queue changed during preflight");
-        return new Proof(expected,hold,terrains,(long)keys.size()*24L*4096L*2L);
+        return new Proof(expected,hold,terrains,(long)keys.size()*24L*4096L*2L,frozenTicks);
     }
 
     private static byte[] required(DB db,ReadOptions options,byte[] key,int cap,String label){

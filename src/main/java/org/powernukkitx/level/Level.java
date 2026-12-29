@@ -3476,6 +3476,18 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     @ApiStatus.Internal
     public synchronized ColdGenerationReservation reserveColdGenerationOwners(
             GenerationPublicationHold hold, Collection<? extends Chunk> participants){
+        return reserveColdGenerationOwners(hold,participants,false);
+    }
+
+    /** Scoped alternative for independently proved v2 frozen native queues.
+     * Core retains identity and refuses mutations; adapter owns raw binding. */
+    @ApiStatus.Internal
+    public synchronized ColdGenerationReservation reserveColdGenerationOwnersWithFrozenTicks(
+            GenerationPublicationHold hold,Collection<? extends Chunk> participants){
+        return reserveColdGenerationOwners(hold,participants,true);
+    }
+    private ColdGenerationReservation reserveColdGenerationOwners(GenerationPublicationHold hold,
+            Collection<? extends Chunk> participants,boolean preserveFrozenTicks){
         if(!getServer().isPrimaryThread() || getServer().isLevelThreadMode() || isClosing()
                 || coldGenerationReservation!=null)
             throw new IllegalStateException("Cold recovery reservation requires exclusive primary Level context");
@@ -3485,7 +3497,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         for(Chunk c:group){
             if(c.getProvider()!=getProvider() || !hold.contains(c.getX(),c.getZ())
                     || getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c
-                    || map.putIfAbsent(c.getIndex(),c)!=null || !c.isColdHeldRuntimeContentEmpty()
+                    || map.putIfAbsent(c.getIndex(),c)!=null || !(preserveFrozenTicks?c.isColdHeldRuntimeContentFrozen():c.isColdHeldRuntimeContentEmpty())
                     || !c.requireGenerationPublicationHold().equals(hold))
                 throw new IllegalStateException("Invalid cold recovery owner");
         }
@@ -3493,7 +3505,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         List<Chunk> pinned=new ArrayList<>(group.size());
         try{
             for(Chunk c:group){
-                c.pinColdGenerationRecovery(reservation,hold);pinned.add(c);
+                c.pinColdGenerationRecovery(reservation,hold,preserveFrozenTicks);pinned.add(c);
                 if(getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c)throw new IllegalStateException("Cold owner identity changed");
             }
             coldGenerationReservation=reservation;

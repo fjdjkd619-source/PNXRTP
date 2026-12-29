@@ -242,6 +242,13 @@ public class RandomBlockUpdateScheduler {
         return updates.forEachPendingDetailed(visitor);
     }
 
+    public BlockUpdateScheduler.FrozenQueueStamp captureFrozenStamp(){
+        long clock=lastTick;
+        var stamp=updates.frozenStamp(clock);
+        if(clock!=lastTick)throw new IllegalStateException("Native tick clock changed during frozen capture");
+        return stamp;
+    }
+
     /**
      * Returns whether this queue component changed since successful persistence.
      */

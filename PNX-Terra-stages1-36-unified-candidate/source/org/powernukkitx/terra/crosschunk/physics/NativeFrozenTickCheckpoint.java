@@ -158,6 +158,20 @@ public final class NativeFrozenTickCheckpoint {
         }
         return certificate(kind,clock,rows);
     }
+    /** Caller owns a checked exact native DB snapshot and separately
+     * validates the owner/receipt/hold/actor lifecycle. */
+    static Proof verifyRawAndLive(Chunk c,org.iq80.leveldb.DB db,ReadOptions opt,Proof exp)throws IOException{
+        var p=new ChunkPos(c.getX(),c.getZ());
+        var raw=new Proof(raw(c,"scheduled",db.get(LevelDBKeyUtil.PENDING_TICKS.getKey(p.x(),p.z(),c.getDimensionData()),opt)),
+                raw(c,"random",db.get(LevelDBKeyUtil.RANDOM_TICKS.getKey(p.x(),p.z(),c.getDimensionData()),opt)));
+        must(raw.equals(exp),"independent raw native tick checkpoint differs "+p);
+        var live=live(c);
+        must(live.scheduled.count==raw.scheduled.count&&live.scheduled.delayIdentity.equals(raw.scheduled.delayIdentity)
+                &&live.random.count==raw.random.count&&live.random.clock==raw.random.clock
+                &&live.random.delayIdentity.equals(raw.random.delayIdentity),"cold live native tick checkpoint differs "+p);
+        return raw;
+    }
+
     /** Verify all exact held owners from one checked native DB snapshot.
      * Scheduled live identity is relative to the single cold load clock;
      * raw native identity and random live absolute clock remain exact. */
@@ -197,14 +211,7 @@ public final class NativeFrozenTickCheckpoint {
                         must(n.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode())&&n.getString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY).equals(pending.encode()),"raw receipt/hold mismatch "+p);
                     }
                 }
-                var exp=expected.get(p);
-                var raw=new Proof(raw(c,"scheduled",db.get(LevelDBKeyUtil.PENDING_TICKS.getKey(p.x(),p.z(),c.getDimensionData()),opt)),
-                        raw(c,"random",db.get(LevelDBKeyUtil.RANDOM_TICKS.getKey(p.x(),p.z(),c.getDimensionData()),opt)));
-                must(raw.equals(exp),"independent raw native tick checkpoint differs "+p);
-                var live=live(c);
-                must(live.scheduled.count==raw.scheduled.count&&live.scheduled.delayIdentity.equals(raw.scheduled.delayIdentity)
-                        &&live.random.count==raw.random.count&&live.random.clock==raw.random.clock
-                        &&live.random.delayIdentity.equals(raw.random.delayIdentity),"cold live native tick checkpoint differs "+p);
+                var raw=verifyRawAndLive(c,db,opt,expected.get(p));
                 result.put(p,raw);
             }
         }

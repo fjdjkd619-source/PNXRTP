@@ -158,6 +158,9 @@ public class Chunk implements IChunk {
     private volatile boolean deferredBiomeSnowRefresh;
     // Runtime-only pin for a verified cold recovery reservation. Never a publication or effect permission.
     private volatile Object coldRecoveryPin;
+    private record ColdFrozenQueues(BlockUpdateScheduler.FrozenQueueStamp scheduled,
+                                    BlockUpdateScheduler.FrozenQueueStamp random) {}
+    private ColdFrozenQueues coldFrozenQueues;
     // Internal initialized runtime without the public initialization lifecycle.
     // The persistent publication hold is still authoritative.
     private volatile boolean privateColdRecoveryRuntime;
@@ -1820,16 +1823,23 @@ public class Chunk implements IChunk {
      * Only the Level owning the reservation may release this token. */
     @ApiStatus.Internal
     public synchronized void pinColdGenerationRecovery(Object token, GenerationPublicationHold hold){
-        if(token==null || coldRecoveryPin!=null || !isColdHeldRuntimeContentEmpty()
+        pinColdGenerationRecovery(token,hold,false);
+    }
+
+    @ApiStatus.Internal
+    public synchronized void pinColdGenerationRecovery(Object token,GenerationPublicationHold hold,boolean preserveFrozenTicks){
+        if(token==null || coldRecoveryPin!=null || !(preserveFrozenTicks?isColdHeldRuntimeContentFrozen():isColdHeldRuntimeContentEmpty())
                 || !requireGenerationPublicationHold().equals(hold)
                 || !getLevel().getServer().isPrimaryThread() || getLevel().getServer().isLevelThreadMode())
             throw new IllegalStateException("Cold recovery pin refused");
+        coldFrozenQueues=preserveFrozenTicks?captureColdFrozenQueues():null;
         coldRecoveryPin=token;
     }
 
     @ApiStatus.Internal
     public synchronized boolean matchesColdGenerationRecovery(Object token,GenerationPublicationHold hold){
-        return token!=null && coldRecoveryPin==token && isColdHeldRuntimeContentEmpty()
+        return token!=null && coldRecoveryPin==token && (coldFrozenQueues==null?isColdHeldRuntimeContentEmpty():
+                isColdHeldRuntimeBase()&&matchesColdFrozenQueues())
                 && requireGenerationPublicationHold().equals(hold);
     }
 
@@ -1858,7 +1868,8 @@ public class Chunk implements IChunk {
     public synchronized boolean matchesPrivateColdGenerationRuntime(Object token,GenerationPublicationHold hold){
         if(token==null || coldRecoveryPin!=token || !privateColdRecoveryRuntime || !isInit
                 || discarded || available || !storageResolved || !isGenerationComplete()
-                || !java.util.Objects.equals(privateColdRuntimeHold,hold))return false;
+                || !java.util.Objects.equals(privateColdRuntimeHold,hold)
+                || (coldFrozenQueues!=null&&!matchesColdFrozenQueues()))return false;
         // The atomic storage primitive stages marker removal before it writes
         // the sync batch. The exact runtime pin stays closed throughout.
         if(privateColdReleaseStaged)return generationPublicationPending&&!extraData.contains(GenerationPublicationHold.EXTRA_DATA_KEY);
@@ -1873,8 +1884,7 @@ public class Chunk implements IChunk {
                 && (entityNBT==null||entityNBT.isEmpty()) && (blockEntityNBT==null||blockEntityNBT.isEmpty())
                 && entities.isEmpty() && tiles.isEmpty()
                 && generationBlockUpdateQueue.pendingCount()==0
-                && blockUpdateScheduler.forEachPending((x,y,z,st,t)->{})==0
-                && randomBlockUpdateScheduler.forEachPending((x,y,z,st,t)->{})==0;
+                && (coldFrozenQueues!=null?matchesColdFrozenQueues():nativeColdQueuesEmpty());
     }
 
     /** Native storage success and independent readback have already happened.
@@ -1901,21 +1911,46 @@ public class Chunk implements IChunk {
     public synchronized void unpinColdGenerationRecovery(Object token){
         if(token==null || coldRecoveryPin!=token || privateColdRecoveryRuntime)throw new IllegalStateException("Foreign or active cold recovery pin");
         coldRecoveryPin=null;
+        coldFrozenQueues=null;
     }
 
     /** Conservative cold-held diagnostic only; does not initialize, expose,
      * retain, consume or authorize replay of this physical owner. */
     @ApiStatus.Internal
     public synchronized boolean isColdHeldRuntimeContentEmpty(){
+        return isColdHeldRuntimeBase()&&nativeColdQueuesEmpty();
+    }
+
+    private boolean isColdHeldRuntimeBase(){
         return persistentGenerationHold && !isInit && !isInitializing && !discarded && !available
                 && storageResolved && isGenerationComplete()
                 && (entityNBT==null||entityNBT.isEmpty())
                 && (blockEntityNBT==null||blockEntityNBT.isEmpty())
                 && entities.isEmpty() && tiles.isEmpty()
-                && generationBlockUpdateQueue.pendingCount()==0
-                && blockUpdateScheduler.forEachPending((x,y,z,state,tick)->{})==0
+                && generationBlockUpdateQueue.pendingCount()==0;
+    }
+
+    private boolean nativeColdQueuesEmpty(){
+        return blockUpdateScheduler.forEachPending((x,y,z,state,tick)->{})==0
                 && randomBlockUpdateScheduler.forEachPending((x,y,z,state,tick)->{})==0;
     }
+
+    private ColdFrozenQueues captureColdFrozenQueues(){
+        return new ColdFrozenQueues(blockUpdateScheduler.captureFrozenStamp(),randomBlockUpdateScheduler.captureFrozenStamp());
+    }
+    private boolean matchesColdFrozenQueues(){
+        try{return coldFrozenQueues.equals(captureColdFrozenQueues());}
+        catch(IllegalStateException changed){return false;}
+    }
+    /** Nonempty persisted queues are not drained or ignored. This is only
+     * eligibility for a separately receipt-bound frozen queue reservation. */
+    @ApiStatus.Internal
+    public synchronized boolean isColdHeldRuntimeContentFrozen(){
+        if(!isColdHeldRuntimeBase())return false;
+        try{captureColdFrozenQueues();return coldFrozenQueues==null||matchesColdFrozenQueues();}
+        catch(IllegalStateException changed){return false;}
+    }
+
 
     @Override
     public synchronized void initChunk() {

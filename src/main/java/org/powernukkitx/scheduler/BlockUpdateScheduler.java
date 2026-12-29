@@ -157,6 +157,17 @@ public class BlockUpdateScheduler {
         return updates.forEachPendingDetailed(visitor);
     }
 
+    /** Runtime-only constant-time guard; the adapter independently proves
+     * the full persisted/living queue multiset before and after the lease. */
+    public record FrozenQueueStamp(long storageVersion,long loadedVersion,long clock,int count) {}
+
+    public BlockUpdateScheduler.FrozenQueueStamp captureFrozenStamp(){
+        long clock=lastTick;
+        var stamp=updates.frozenStamp(clock);
+        if(clock!=lastTick)throw new IllegalStateException("Native tick clock changed during frozen capture");
+        return stamp;
+    }
+
     /**
      * Returns whether this queue component changed since successful persistence.
      */

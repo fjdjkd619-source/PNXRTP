@@ -27,6 +27,7 @@ public final class NativeFrozenTickCheckpointProbe extends PluginBase{
     static final List<ChunkPos> OWNERS=List.of(new ChunkPos(18,18),new ChunkPos(18,19),new ChunkPos(19,18),new ChunkPos(19,19));
 
     Level level;Level.ChunkPrewarmView retain;
+    private boolean gravitySeed;
     static void must(boolean v,String m){if(!v)throw new AssertionError(m);}
     interface Checked{void run()throws Exception;}
     static void reject(Checked check,String label)throws Exception{
@@ -40,6 +41,7 @@ public final class NativeFrozenTickCheckpointProbe extends PluginBase{
             try{
                 must(Files.readString(Path.of(".pnxterra-private-group-fixture")).equals("private-group-fixture-v1\n"+Path.of("").toRealPath()+"\n")&&getServer().getOnlinePlayers().isEmpty(),"marked isolated fixture");
                 level=getServer().getDefaultLevel();
+                gravitySeed=System.getProperty("pnxterra.privategroup.mode","").equals("frozen-group-seed");
                 if(System.getProperty("pnxterra.privategroup.mode","").equals("frozen-cold")){
                     var reopening=OWNERS.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
                     CompletableFuture.allOf(reopening.toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{
@@ -68,6 +70,17 @@ public final class NativeFrozenTickCheckpointProbe extends PluginBase{
             naturalScheduled+=c.getBlockUpdateScheduler().forEachPending((x,y,z,s,t)->{});
             naturalRandom+=c.getRandomBlockUpdateScheduler().forEachPending((x,y,z,s,t)->{});
         }
+        if(gravitySeed){
+            // Same independent four-owner dry gravity fixture used for v1.
+            for(int x=NativeFencedInitialPhysicsGroupProbe.LOW_X;x<=NativeFencedInitialPhysicsGroupProbe.HIGH_X;x++)
+                for(int z=NativeFencedInitialPhysicsGroupProbe.LOW_Z;z<=NativeFencedInitialPhysicsGroupProbe.HIGH_Z;z++)
+                    for(int y=NativeFencedInitialPhysicsGroupProbe.FLOOR;y<=NativeFencedInitialPhysicsGroupProbe.TOP;y++){
+                        final int cx=x>>4,cz=z>>4;
+                        var c=chunks.stream().filter(k->k.getX()==cx&&k.getZ()==cz).findFirst().orElseThrow();
+                        c.setBlockState(x&15,y,z&15,NativeFencedInitialPhysicsGroupProbe.expected(x,y,z,0,false),0);
+                        c.setBlockState(x&15,y,z&15,BlockAir.STATE,1);
+                    }
+        }
         // Actual native normal terrain queues are kept; add a small distinct
         // future panel to make layer/order/flag mutation sensitivity guaranteed.
         Chunk c=chunks.getFirst();int x=c.getX()*16+8,z=c.getZ()*16+8;
@@ -84,12 +97,13 @@ public final class NativeFrozenTickCheckpointProbe extends PluginBase{
             var p=NativeFrozenTickCheckpoint.captureBeforeHold(level,owner);
             var target=new ChunkPos(owner.getX(),owner.getZ());proofs.put(target,p);
             // Explicit diagnostic root; this receipt is not a production WAL projection.
-            var roots=target.equals(OWNERS.getFirst())?List.of(new PhysicsIntent(owner.getX()*16+8,200,owner.getZ()*16+8,true)):List.<PhysicsIntent>of();
+            var roots=gravitySeed?NativeFencedInitialPhysicsGroupProbe.ROOTS.stream().filter(r->r.chunk().equals(target)).toList()
+                    :target.equals(OWNERS.getFirst())?List.of(new PhysicsIntent(owner.getX()*16+8,200,owner.getZ()*16+8,true)):List.<PhysicsIntent>of();
             projections.put(target,new InitialPhysicsOwnerClosure.Projection(target,ColdPendingNativePreflight.capturePrivateTerrain(level,owner),roots));
             independent.append(owner.getX()).append('\t').append(owner.getZ()).append('\t').append(text(p.scheduled())).append('\t').append(text(p.random())).append('\n');
             total+=p.scheduled().count()+p.random().count();
         }
-        var pending=InitialPhysicsGroupReceipt.prepare(level.getName()+"|"+level.getSeed()+"|dimension="+level.getDimension(),OWNERS,projections);
+        var pending=InitialPhysicsGroupReceipt.prepare(level.getName()+"|"+level.getSeed()+"|dimension="+level.getDimension(),gravitySeed?NativeFencedInitialPhysicsGroupProbe.REQUESTED:OWNERS,projections);
         var bound=NativeFrozenTickCheckpoint.bind(pending,proofs);var hold=NativeFrozenTickCheckpoint.requireBoundHold(bound,proofs);
         for(var owner:chunks){
             owner.armGenerationPublicationHold(hold);
@@ -99,7 +113,20 @@ public final class NativeFrozenTickCheckpointProbe extends PluginBase{
         Files.writeString(Path.of("independent-group.txt"),bound.encode(),StandardOpenOption.CREATE_NEW);
         Files.writeString(Path.of("independent-ticks.tsv"),independent,StandardOpenOption.CREATE_NEW);
         provider().getStorage().writePrivateGenerationGroupDurable(chunks);
-        getLogger().info("FROZEN_TICK_SEED actual held normal owners=4 nativeNaturalScheduled="+naturalScheduled+" nativeNaturalRandom="+naturalRandom+" total="+total);
+        // Supplement the pre-write semantic certificate with exact committed raw
+        // tick bytes, independently hashed before any cold repair or settlement.
+        StringBuilder committed=new StringBuilder();
+        var db=provider().getStorage().getDb();var opt=new ReadOptions().verifyChecksums(true);
+        for(var owner:chunks){
+            committed.append(owner.getX()).append('\t').append(owner.getZ());
+            for(var key:List.of(LevelDBKeyUtil.PENDING_TICKS,LevelDBKeyUtil.RANDOM_TICKS)){
+                byte[] raw=db.get(key.getKey(owner.getX(),owner.getZ(),owner.getDimensionData()),opt);
+                committed.append('\t').append(raw==null?"-":HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(raw)));
+            }
+            committed.append('\n');
+        }
+        Files.writeString(Path.of("independent-raw-ticks.tsv"),committed,StandardOpenOption.CREATE_NEW);
+        getLogger().info("FROZEN_TICK_SEED actual held normal owners=4 nativeNaturalScheduled="+naturalScheduled+" nativeNaturalRandom="+naturalRandom+" total="+total+" gravity="+gravitySeed);
     }
     void cold()throws Exception{
         Map<ChunkPos,Proof> exp=new TreeMap<>();Map<ChunkPos,Chunk> physical=new TreeMap<>();
