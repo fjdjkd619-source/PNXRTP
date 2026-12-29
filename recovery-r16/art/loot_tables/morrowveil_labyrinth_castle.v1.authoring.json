@@ -1,0 +1,424 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_morrowveil_labyrinth_castle",
+    "name": "Morrowveil Labyrinth Castle",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "morrowveil_labyrinth_castle:watch",
+      "version": 1,
+      "chest": {
+        "name": "Morrowveil outer watch reserve",
+        "pos": [
+          -26,
+          1,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "morrowveil_labyrinth_castle-watch-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "morrowveil_labyrinth_castle-watch-bread",
+          "item": "minecraft:bread",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "morrowveil_labyrinth_castle-watch-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Morrowveil Watch Seal",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "morrowveil_labyrinth_castle:watch:v1",
+        "Entries": [
+          {
+            "Id": "morrowveil_labyrinth_castle-watch-iron_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "morrowveil_labyrinth_castle-watch-bread",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "morrowveil_labyrinth_castle-watch-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Morrowveil Watch Seal"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "morrowveil_labyrinth_castle:warden",
+      "version": 1,
+      "chest": {
+        "name": "The hedge warden record",
+        "pos": [
+          26,
+          1,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "morrowveil_labyrinth_castle-warden-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8000,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "morrowveil_labyrinth_castle-warden-emerald",
+          "item": "minecraft:emerald",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "morrowveil_labyrinth_castle-warden-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "morrowveil_labyrinth_castle:warden:v1",
+        "Entries": [
+          {
+            "Id": "morrowveil_labyrinth_castle-warden-paper",
+            "Slot": 4,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "morrowveil_labyrinth_castle-warden-emerald",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "morrowveil_labyrinth_castle-warden-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "morrowveil_labyrinth_castle:royal",
+      "version": 1,
+      "chest": {
+        "name": "The Morrowveil royal seal",
+        "pos": [
+          0,
+          15,
+          -18
+        ]
+      },
+      "entries": [
+        {
+          "id": "morrowveil_labyrinth_castle-royal-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 4,
+          "chance": 8000,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "morrowveil_labyrinth_castle-royal-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "morrowveil_labyrinth_castle-royal-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Morrowveil Royal Seal",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "morrowveil_labyrinth_castle:royal:v1",
+        "Entries": [
+          {
+            "Id": "morrowveil_labyrinth_castle-royal-gold_ingot",
+            "Slot": 4,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "morrowveil_labyrinth_castle-royal-amethyst_shard",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 2,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "morrowveil_labyrinth_castle-royal-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Morrowveil Royal Seal"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "morrowveil_labyrinth_castle:crypt",
+      "version": 1,
+      "chest": {
+        "name": "The crypt of shadowed keys",
+        "pos": [
+          6,
+          -7,
+          -13
+        ]
+      },
+      "entries": [
+        {
+          "id": "morrowveil_labyrinth_castle-crypt-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 4,
+          "chance": 6500,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "morrowveil_labyrinth_castle-crypt-book",
+          "item": "minecraft:book",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "morrowveil_labyrinth_castle-crypt-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Crypt of Shadowed Keys",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "morrowveil_labyrinth_castle:crypt:v1",
+        "Entries": [
+          {
+            "Id": "morrowveil_labyrinth_castle-crypt-echo_shard",
+            "Slot": 4,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "morrowveil_labyrinth_castle-crypt-book",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "morrowveil_labyrinth_castle-crypt-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Crypt of Shadowed Keys"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
