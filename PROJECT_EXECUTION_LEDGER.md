@@ -871,3 +871,6 @@ CI52436662698 success incl actual loaded-input identity; clean artifact181106253
 
 ### Worldheart Forge third separate flagship draft
 166985 explicit states,132306 occupied,21 goals,8/8 actual native guards,6 named chests with18 stacks and2 native spawner holders verified flat server restart/raw mutation negative exact actor WAL. Both natural q0 foundation sites refuse (deep ocean or wet/steep slope), 168/168 native route goals do not imply placement acceptance. Separate draft only, no active pack or server changes.
+
+### Native controlled reproduction distinguishes physics from storage corruption
+On exact Study11 PASS generated copy the retained native normal update mechanism produced 12 paired gravel falls, 20/20 strict mismatch rows identical to prior red. Before native retention normal queue discarded updates and changed0; two intermediate extra gravel blocks found via raw section dump. Real native settled cold restart45s/replay32.162s, both strict FAIL20 explained, identical five raw terrain hashes and WAL, no repeat. Full private evidence archived. Actual clean Core fresh-world guard CI success and native creation1/refusal7 with bytes preserved. Production stable policy, physics lifecycle and target host/player gates open.
