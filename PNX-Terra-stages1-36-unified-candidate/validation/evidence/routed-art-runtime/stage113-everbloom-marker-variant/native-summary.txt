@@ -1,0 +1,7 @@
+NATIVE_EVERBLOOM_VARIANT_PASS mode=flat original=288275 support=0 reads=580344 total=288275 actors=8 markers=6 variedStacks=9 routes=40/40
+NATIVE_EVERBLOOM_VARIANT_PASS mode=dry-gap original=288275 support=1638 reads=585258 total=289913 actors=8 markers=6 variedStacks=9 routes=40/40
+STRICT_EVERBLOOM_BEARING_REFUSAL mode=wet reads=1 writes=0 baseChunks=0
+STRICT_EVERBLOOM_BEARING_REFUSAL mode=void reads=13 writes=0 baseChunks=0
+STRICT_EVERBLOOM_BEARING_REFUSAL mode=slope reads=186409 writes=0 baseChunks=0
+STRICT_EVERBLOOM_BEARING_REFUSAL mode=isolated-foot reads=13 writes=0 baseChunks=0
+NATIVE_EVERBLOOM_VARIANT_PASS mode=natural original=288275 support=3 reads=580353 total=288278 actors=8 markers=6 variedStacks=10 routes=40/40

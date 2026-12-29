@@ -21,7 +21,9 @@ PINS={
 }
 # Exact independently generated private marker-only variants; old pinned
 # geometry proof stays unchanged. Never accept arbitrary altered sources.
-LOOT_PINS={'fantasy_prism_engine': 'fa546753174bc28466ebe9ab4baac3c1e12f272fbf41003944253fdd4b912ce8', 'fantasy_astral_gate': '2c0b587166cca140a7913f5fb0ab1b7c42d7b27ea09b55ced541ff7ec221cf0e'}
+LOOT_PINS={'fantasy_prism_engine': 'fa546753174bc28466ebe9ab4baac3c1e12f272fbf41003944253fdd4b912ce8', 'fantasy_astral_gate': '2c0b587166cca140a7913f5fb0ab1b7c42d7b27ea09b55ced541ff7ec221cf0e', 'fantasy_canopy_walk':'dd5fb3bc23b07807aa7320cb9f61779b0055bfe051662ce15b8d8b763e56f020'}
+# Explicit new Luna source guard, old art pin still accepted.
+ART_VARIANT_PINS={'fantasy_canopy_walk':'579c97e32111f006919aadc85736bbe7991db5a3f274a5b100961277a7cd7149'}
 # Keep offsets identical when masking comments and all string/SNBT literals.
 MASK=re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*')
 TOKEN=re.compile(r'\bfor\b|\bwhile\b|\b(?:getBlock|block|structure|structureAt)\s*\(|[{}]')
@@ -43,7 +45,7 @@ def interval(expr,domains):
 
 def analyze(data,sid):
     digest=hashlib.sha256(data).hexdigest()
-    if digest not in (PINS.get(sid),LOOT_PINS.get(sid)):return None
+    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid)):return None
     raw=data.decode('utf-8')
     text=MASK.sub(lambda m:' '*len(m[0]),raw)
     # Leviathan's exact only externally carried coordinate variable is

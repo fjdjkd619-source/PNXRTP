@@ -152,3 +152,5 @@ Study08: five additional independent authored regional landmarks integrated, 36 
 **Stage111 (11/13/42/46/51):** actual atomic native V2 phase PENDING→RUNNING all12 while exact cold lease, raw 588 unchanged nonphase keys (205 present), actual RUNNING cold reopen blocked, no ACK/effects; negative physical boundary refusal unchanged. Activation/effect settlement/publish and real deployment remain OPEN. Legacy V3 regression passes.
 
 **Stage112 (11/13/42/46/51):** actual same live RUNNING role inspection activated four effect owners only, eight frontier frozen, explicit deactivation and full readback, no effects/ACK; cold RUNNING refusal and prior V3 regression green. Actual native dispatch, SETTLED/ACK/release and real production still OPEN.
+
+**Stage113 (21/23/35/36/49/52):** revised private Everbloom exact full authored geometry + support and typed loot on actual native terrain site, all40 route goals, six native chance markers, four zero-write refusal modes. This proves one detached origin, not natural distribution, production persistence or client; aesthetic density still open. Full acceptance remains 0/150 structures, 0/60 biomes.
