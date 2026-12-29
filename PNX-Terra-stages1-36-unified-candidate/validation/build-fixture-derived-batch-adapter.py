@@ -11,6 +11,20 @@ def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def require(ok,msg):
     if not ok:raise ValueError(msg)
+def historical_source(rel,digest):
+    # Historical Study07 fixtures must not silently compile the latest production
+    # source against a pinned old binary. Prefer the exact checkout; otherwise
+    # recover the pinned bytes from the local history (with SHA verification).
+    original=HERE.parent/'source'/rel
+    if sha(original)==digest:return original.read_bytes()
+    repo=HERE.parents[1]
+    path=str(original.relative_to(repo))
+    refs=subprocess.check_output(['git','log','--format=%H','--',path],cwd=repo,text=True).splitlines()
+    for ref in refs:
+        result=subprocess.run(['git','show',f'{ref}:{path}'],cwd=repo,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+        if result.returncode==0 and hashlib.sha256(result.stdout).hexdigest()==digest:return result.stdout
+    raise ValueError(f'pinned Study07 source unavailable in local history: {path} (expected {digest})')
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('core','adapter','jdk','output'):p.add_argument('--'+key,type=Path,required=True)
@@ -18,7 +32,7 @@ def main():
     with tempfile.TemporaryDirectory() as t:
         work=Path(t);classes=work/'classes';classes.mkdir();src=[]
         for name,digest in SOURCES.items():
-            rel=PKG+name+'.java';original=HERE.parent/'source'/rel;require(sha(original)==digest,'unexpected source '+name);dest=work/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(original,dest);src.append(str(dest))
+            rel=PKG+name+'.java';dest=work/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(historical_source(rel,digest));require(sha(dest)==digest,'unexpected source '+name);src.append(str(dest))
         subprocess.run(['patch','--batch','--fuzz=0','-p1','-i',str(HERE/'fixture-leveldb-derived-index.patch')],cwd=work,check=True)
         fixture=work/PKG/'FixtureLevelDbDerivedIndex.java';shutil.copy2(HERE/'FixtureLevelDbDerivedIndex.java',fixture)
         if a.reuse_preflight:

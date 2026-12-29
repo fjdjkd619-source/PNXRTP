@@ -80,6 +80,18 @@ final class JournalEventSpool implements AutoCloseable {
         appendEncoded(frame, 1, frame.length - 1);
     }
 
+    /** Current-format bytes produced by PlacementJournal.encodeCurrentEvent only.
+     * The caller has already encoded and bounded the whole immutable event and durably
+     * appended the exact buffer. This is not a decoder for arbitrary WAL input; older
+     * and recovered events retain the checked decoding and normal spool writer. */
+    void appendEncodedCurrentV4(byte[] frame) throws IOException {
+        ensureEventCapacity();
+        if (frame == null || frame.length < 11 || frame[0] != 4
+                || frame[1] < 1 || frame[1] > 4)
+            throw new IOException("Invalid current v4 event history");
+        appendEncoded(frame, 1, frame.length - 1);
+    }
+
     private void appendEncoded(byte[] payload, int from, int length) throws IOException {
         ensureEncodedCapacity(length);
         long recordBytes = Integer.BYTES + (long) length + Integer.BYTES;

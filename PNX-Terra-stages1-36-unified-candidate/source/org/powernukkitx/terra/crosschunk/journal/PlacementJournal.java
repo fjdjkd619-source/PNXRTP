@@ -250,16 +250,18 @@ public final class PlacementJournal implements AutoCloseable {
                 } finally {
                     if (walAdmission != null) walAdmission.close();
                 }
+                // The exact current-format bytes are still covered by the encoding lease.
+                // Reuse them rather than counting and serializing the same immutable record again.
+                appendEncodedToHistory(payload);
             } finally {
                 encodingReservation.close();
             }
-            appendToHistory(new JournalEvent.PlacementCommitted(sequence, record));
             appendToPlacementStore(id, payload);
             placementCount++;
             try {
                 publishEntitySpawnOwners(id, record);
                 publishTargetPlacementIndexes(indexMutations);
-            } catch (IOException | RuntimeException failure) {
+            } catch (IOException | RuntimeException | Error failure) {
                 poisoned = true;
                 throw failure;
             }
@@ -288,17 +290,13 @@ public final class PlacementJournal implements AutoCloseable {
             placementStore.preflightBatch(List.of(new JournalShardedIndex.Mutation(
                     "started-anchors", anchorIndexKey(id),
                     ByteBuffer.allocate(Long.BYTES).putLong(sequence).array(), false)));
-            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-            try (DataOutputStream out = new DataOutputStream(bytes)) {
-                out.writeByte(VERSION); out.writeByte(ANCHOR_STARTED); out.writeLong(sequence);
-                writeString(out, worldKey); out.writeInt(anchor.x()); out.writeInt(anchor.z());
-            }
-            appendFrame(bytes.toByteArray());
-            appendToHistory(new JournalEvent.AnchorStarted(sequence, worldKey, anchor));
+            byte[] payload = encodeCurrentEvent(new JournalEvent.AnchorStarted(sequence, worldKey, anchor));
+            appendFrame(payload);
+            appendEncodedToHistory(payload);
             try {
                 writeAnchorSequence("started-anchors", id, sequence);
                 startedAnchorCount++;
-            } catch (IOException | RuntimeException failure) {
+            } catch (IOException | RuntimeException | Error failure) {
                 poisoned = true;
                 throw failure;
             }
@@ -332,17 +330,13 @@ public final class PlacementJournal implements AutoCloseable {
                     .put(digest.getBytes(StandardCharsets.US_ASCII)).putLong(sequence).array();
             placementStore.preflightBatch(List.of(new JournalShardedIndex.Mutation(
                     "applied-chunks", chunkIndexKey(id), appliedState, false)));
-            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-            try (DataOutputStream out = new DataOutputStream(bytes)) {
-                out.writeByte(VERSION); out.writeByte(CHUNK_APPLIED); out.writeLong(sequence);
-                writeString(out, worldKey); out.writeInt(target.x()); out.writeInt(target.z()); writeString(out, digest);
-            }
-            appendFrame(bytes.toByteArray());
-            appendToHistory(new JournalEvent.ChunkApplied(sequence, worldKey, target, digest));
+            byte[] payload = encodeCurrentEvent(new JournalEvent.ChunkApplied(sequence, worldKey, target, digest));
+            appendFrame(payload);
+            appendEncodedToHistory(payload);
             try {
                 writeAppliedChunkState(id, new AppliedChunkState(digest, sequence));
                 if (newIdentity) appliedChunkCount++;
-            } catch (IOException | RuntimeException failure) {
+            } catch (IOException | RuntimeException | Error failure) {
                 poisoned = true;
                 throw failure;
             }
@@ -416,13 +410,9 @@ public final class PlacementJournal implements AutoCloseable {
                     "completed-anchors", anchorIndexKey(id),
                     ByteBuffer.allocate(Long.BYTES).putLong(sequence).array(), false));
             placementStore.preflightBatch(mutations);
-            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-            try (DataOutputStream out = new DataOutputStream(bytes)) {
-                out.writeByte(VERSION); out.writeByte(ANCHOR_COMPLETE); out.writeLong(sequence);
-                writeString(out, worldKey); out.writeInt(anchor.x()); out.writeInt(anchor.z());
-            }
-            appendFrame(bytes.toByteArray());
-            appendToHistory(new JournalEvent.AnchorCompleted(sequence, worldKey, anchor));
+            byte[] payload = encodeCurrentEvent(new JournalEvent.AnchorCompleted(sequence, worldKey, anchor));
+            appendFrame(payload);
+            appendEncodedToHistory(payload);
             try {
                 if (newIdentity) {
                     writeAnchorSequence("started-anchors", id, sequence);
@@ -430,7 +420,7 @@ public final class PlacementJournal implements AutoCloseable {
                 }
                 writeAnchorSequence("completed-anchors", id, sequence);
                 completedAnchorCount++;
-            } catch (IOException | RuntimeException failure) {
+            } catch (IOException | RuntimeException | Error failure) {
                 poisoned = true;
                 throw failure;
             }
@@ -697,7 +687,7 @@ public final class PlacementJournal implements AutoCloseable {
     private void appendToPlacementStore(String placementId, byte[] encoded) throws IOException {
         try {
             placementStore.put("placements", placementId, encoded);
-        } catch (IOException | RuntimeException failure) {
+        } catch (IOException | RuntimeException | Error failure) {
             // The WAL frame is already durable. Reopen/recovery rebuilds this derived projection.
             poisoned = true;
             throw failure;
@@ -1106,10 +1096,11 @@ public final class PlacementJournal implements AutoCloseable {
         }
     }
 
-    private void appendToHistory(JournalEvent event) throws IOException {
+    /** Only payloads produced by encodeCurrentEvent, after WAL durability. */
+    private void appendEncodedToHistory(byte[] payload) throws IOException {
         try {
-            history.append(event);
-        } catch (IOException | RuntimeException failure) {
+            history.appendEncodedCurrentV4(payload);
+        } catch (IOException | RuntimeException | Error failure) {
             // The WAL frame is already durable. Reopen/recovery is required to rebuild scratch history.
             poisoned = true;
             throw failure;
@@ -1684,34 +1675,16 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private static byte[] encodePlacement(long seq, PlacementRecord record) throws IOException {
+        return encodeCurrentEvent(new JournalEvent.PlacementCommitted(seq, record));
+    }
+
+    /** The v4 WAL and current spool use one event codec. The WAL adds a version octet.
+     * Sharing the writer prevents divergence and retains the hard frame bound during encoding. */
+    static byte[] encodeCurrentEvent(JournalEvent event) throws IOException {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (DataOutputStream out = new DataOutputStream(new BoundedOutputStream(bytes, MAX_FRAME))) {
-            PlacementKey k=record.key(); out.writeByte(VERSION); out.writeByte(PLACEMENT); out.writeLong(seq);
-            writeString(out,k.worldKey()); out.writeLong(k.worldSeed()); out.writeInt(k.anchor().x()); out.writeInt(k.anchor().z());
-            writeString(out,k.featureId()); writeString(out,k.structureId());
-            out.writeInt(k.originX()); out.writeInt(k.originY()); out.writeInt(k.originZ());
-            out.writeInt(k.rotationQuarterTurns()); out.writeLong(k.placementOrdinal());
-            out.writeInt(record.writes().size());
-            for (BlockWrite w : record.writes()) {
-                out.writeInt(w.x()); out.writeInt(w.y()); out.writeInt(w.z()); out.writeByte(w.layer());
-                byte[] state=w.canonicalState(); out.writeInt(state.length); out.write(state);
-            }
-            out.writeInt(record.blockEntities().size());
-            for (BlockEntityIntent entity : record.blockEntities()) {
-                out.writeInt(entity.x()); out.writeInt(entity.y()); out.writeInt(entity.z()); writeString(out, entity.type());
-                byte[] payload=entity.payload(); out.writeInt(payload.length); out.write(payload);
-            }
-            out.writeInt(record.physics().size());
-            for (PhysicsIntent intent : record.physics()) {
-                out.writeInt(intent.x()); out.writeInt(intent.y()); out.writeInt(intent.z()); out.writeBoolean(intent.applyPhysics());
-            }
-            out.writeInt(record.entitySpawns().size());
-            for (EntitySpawnIntent intent : record.entitySpawns()) {
-                out.writeLong(intent.stableUuid().getMostSignificantBits()); out.writeLong(intent.stableUuid().getLeastSignificantBits());
-                writeString(out, intent.type()); out.writeDouble(intent.x()); out.writeDouble(intent.y()); out.writeDouble(intent.z());
-                out.writeFloat(intent.yaw()); out.writeFloat(intent.pitch()); byte[] payload=intent.payload();
-                out.writeInt(payload.length); out.write(payload);
-            }
+            out.writeByte(VERSION);
+            JournalCheckpoint.writeEvent(out, event);
         }
         return bytes.toByteArray();
     }
@@ -1719,9 +1692,6 @@ public final class PlacementJournal implements AutoCloseable {
     private static boolean readFully(FileChannel c, ByteBuffer b, long position) throws IOException {
         while (b.hasRemaining()) { int n=c.read(b,position); if(n<0)return false; if(n==0)continue; position+=n; }
         return true;
-    }
-    private static void writeString(DataOutput out,String s)throws IOException{
-        byte[] b=s.getBytes(StandardCharsets.UTF_8); if(b.length>1_048_576)throw new IOException("String too long"); out.writeInt(b.length);out.write(b);
     }
     private static String readString(DataInput in)throws IOException{
         int n=in.readInt();if(n<0||n>1_048_576)throw new IOException("Invalid string length");byte[] b=new byte[n];in.readFully(b);
