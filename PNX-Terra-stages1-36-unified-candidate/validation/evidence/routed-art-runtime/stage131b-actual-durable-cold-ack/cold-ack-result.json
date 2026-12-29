@@ -1,0 +1,14 @@
+{
+  "verdict": "PASS",
+  "seconds": 55.12,
+  "childExit": -9,
+  "coreSHA": "96020ecab3f661f72307d9cb340e2e53304445008fd16e3ade33c99e1db591fb",
+  "adapterSHA": "95cf72b2d1dbb6105e1ac0ab168da4c461450040cbe025db69861f7d7dc614cd",
+  "walBefore": "88ec5d3cd81f7922b73682a63b4ac07b9695736d7280135fabd634afc3dd1fc4",
+  "walAfter": "cd936b434598e85c143fbc5e663ddd372418f1d7a73256c80d11c7948684e85a",
+  "originalWalUnchanged": true,
+  "mode": "detached-not-normal-startup",
+  "durableMembers": true,
+  "durableAck": true,
+  "scope": "copied actual cold SETTLED exact ACK only; no native release, player or host"
+}

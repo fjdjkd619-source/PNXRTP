@@ -1,0 +1,8 @@
+> ACTUAL_MIXED_ABSENT_ACTOR_DELETION_PROOF keys=1 digestRows=0 references=0
+ACTUAL_MIXED_ABSENT_ACTOR_DELETION_PROOF keys=1 digestRows=0 references=0
+ACTUAL_REAL_TERRA_MIXED_TRACE callbacks=990
+ACTUAL_REAL_TERRA_MIXED_CAPTURED direct=546 changed=60 capturedSchedules=380 ACK=0 no settlement or publication
+ACTUAL_MIXED_NATIVE_METADATA_PROOF owner=(1,0) protected=[227, 241, 242, 243, 244] changed=5 otherKeysExact=true
+ACTUAL_MIXED_NATIVE_METADATA_PROOF owner=(1,1) protected=[1, 2, 3, 4, 16, 17, 18, 19, 20, 33, 34, 35] changed=12 otherKeysExact=true
+ACTUAL_DURABLE_NATIVE_MEMBER_SETTLEMENT_PASS members=12 identity=6b2a16c59a0d81343d06be27736a60ae3dc3e70b745df0bd6acc457be873f96b
+ACTUAL_REAL_TERRA_MIXED_SETTLED members=12 schedules=380 identity=131f6d62f0a1e63983b3ef59b6d193bdd8c7f2a575962866b83946a748ef0ef5 ACK=0 no publication

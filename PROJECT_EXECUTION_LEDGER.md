@@ -1114,3 +1114,6 @@ Exact full1749 file pack,79 native aliases,470 bounded catalog roots,38 guarded 
 
 ### Stage131 — cold retained exterior Beehive physical proof
 Actual full-reach265.19s held SETTLED12, raw independent600/20/380/17/1. Cold no TSV actual12.14s passes physical metadata, terrain and exact pending Beehive check, refuses legacy tick group cap8 for V2 12, unchanged WAL ACK0. Correct same-snapshot per-member tick verifier and exact marked cold ACK path compiled; actual retry pending.
+
+### Stage131b — actual durable held cold ACK12
+Actual258.24s 12 held SETTLED, exact metadata/terrain/queues, no-op actor deletion also before PENDING proven. Actual detached cold no external TSV55.12s exact Beehive pin and 12 durable ACK appended. Independent streaming CRC352582, immutable source prefix352570,12 exact target digests, raw cold600/20/380/17/1 unchanged and holds intact. No publication or ordinary startup. 
