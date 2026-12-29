@@ -276,6 +276,59 @@ def colossus():
     v.box(-27,-11,1,-13,-4,15,SLATE);v.box(-26,-11,2,-14,-5,14,AIR)
     v.box(-26,-12,2,-14,-12,14,DARK)
     v.box(-14,-11,7,-8,-8,9,AIR);v.box(-14,-12,7,-8,-12,9,STONE)
+    # Art-detail pass: furnish the two hip-workshop side bays without
+    # reducing the central spine or any tested traversal clearance. The paired
+    # bays are intentionally related but have different bench / archive roles.
+    for side in (-1,1):
+        cx=side*14
+        # Carved maker's bench with inset work surface and metal tool rail.
+        v.box(cx-4,39,-5,cx+4,39,0,DARK)
+        v.box(cx-3,40,-4,cx+3,40,-1,CUT)
+        v.box(cx-2,41,-4,cx+2,41,-4,GOLD if side>0 else TEAL)
+        v.box(cx-2,41,-1,cx+2,41,-1,IVORY)
+        for dx in (-3,3):
+            v.column(cx+dx,-3,40,43,CUT)
+            v.set(cx+dx,44,-3,LIGHT)
+        # Recessed folio wall, stepped marble jambs and gem-set keystone.
+        v.box(cx-4,40,-9,cx+4,43,-9,BOOK)
+        v.column(cx-5,-9,39,44,IVORY)
+        v.column(cx+5,-9,39,44,IVORY)
+        for dx in (-4,-2,0,2,4):
+            v.set(cx+dx,44,-9,TEAL if (dx+side)%4 else AMETHYST)
+        v.set(cx,45,-9,GOLD)
+        # Two intentional seats, each backed by a low carved rail.
+        for dx in (-2,2):
+            v.box(cx+dx,39,3,cx+dx,40,3,WOOD)
+            v.box(cx+dx-1,41,3,cx+dx+1,41,3,CUT)
+        v.box(cx-4,39,5,cx+4,39,5,DARK)
+        for dx in (-4,0,4):
+            v.set(cx+dx,40,5,GOLD if dx==0 else TEAL)
+        # Small floor compass inlay marks the two work disciplines.
+        for dz in range(-2,3):
+            for dx in range(-2,3):
+                if abs(dx)+abs(dz)<=3:
+                    v.set(cx+dx,38,2+dz,AMETHYST if dx==0 or dz==0 else TEAL if dx==dz else CUT)
+        v.set(cx,38,2,LIGHT)
+    # The upper crown observatory receives a navigational star chart rather
+    # than another generic floor medallion. It leaves the spiral landing,
+    # centerline and relic chest approach open.
+    for dx in range(-7,8):
+        for dz in range(-7,8):
+            if abs(dx)+abs(dz)<=10 and (abs(dx)==abs(dz) or dx==0 or dz==0):
+                v.set(dx,89,-2+dz,TEAL if (dx+dz)%4 else GOLD)
+    for dx,dz in ((-6,-6),(6,-6),(-6,6),(6,6)):
+        v.box(dx-1,90,-2+dz-1,dx+1,92,-2+dz+1,SLATE)
+        v.box(dx,93,-2+dz,dx,95,-2+dz,AMETHYST)
+        v.set(dx,96,-2+dz,LIGHT)
+    # Enclose each of the four crown bearings in a narrow ribbed frame;
+    # broad windows remain visible between the ribs.
+    for side in (-1,1):
+        for z in (-8,4):
+            x=side*9
+            v.column(x,z,91,99,IVORY)
+            v.column(x+side,z,92,98,TEAL if z<0 else CUT)
+            v.box(x-side,91,z-1,x-side,91,z+1,GOLD)
+            v.box(x-side,99,z-1,x-side,99,z+1,CUT)
     # Add actors last and guarantee two clear adjacent approach cells.
     for pos,m in [*((p,'chest')for p in CHESTS),*((p,'mob_spawner')for p in SPAWNERS),(TRIAL,'trial_spawner'),(VAULT,'vault')]:
         x,y,z=pos;v.box(x-1,y-1,z-1,x+1,y-1,z+1,CUT);v.box(x-1,y,z-1,x+1,y+2,z+1,AIR);v.set(x,y,z,m)
