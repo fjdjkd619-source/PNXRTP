@@ -856,3 +856,6 @@ Bounded stepped path search succeeds7/8 actual native turns, both q0; exact prop
 
 ### Actual loaded input attestation (opt-in)
 Clean scoped recovery CI52434102607 SUCCESS, 1630 artifact files hash checked. Real platform-loaded Study11 input attestation now available opt-in, exact pack object/config/addon/JAR digest and stamps, actual pack/config replacement, reload and stale object tests. Prior prototype unsafe engine replacement re-attestation reproduced; final rejects even after config/pack reload. No stable policy activation or world mutation. New clean CI required. First current active Study11 full reach V9 was interrupted by lost executor session; exact fresh repeat separately running, strict gate unchanged.
+
+### Active Study11 fresh diagnostics and staging correction
+Fresh full reach V9 5 target receipts at185s, clean child0, strict raw physical FAIL20/6567 east-chunk gravel pattern, 1365/1365 semantic anchor histories and all five ACK/winners match Study10 prior. Exact stopped world privately preserved, current same-run native trace repeat pending. New identity clean CI failed at source parity due omitted helper file; Gradle compile succeeded. Exact candidate helper now install/cmp staged, strict parity retained; full CI repeat required.

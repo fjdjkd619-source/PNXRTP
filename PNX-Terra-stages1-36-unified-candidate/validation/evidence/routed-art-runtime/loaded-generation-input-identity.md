@@ -47,3 +47,11 @@ No bound production policy, no user world, no live Nexuz, no authenticated
 Bedrock client. Next use this exact loaded evidence in explicit new-world
 lifecycle proof + atomic WAL/policy publication; enforce world config and
 generator semantics, do not migrate old worlds via a Boolean flag.
+
+Clean CI 52436000168 on b937b67c… compiled Terra/Core/adapter successfully,
+then the strict staged-source provenance audit correctly rejected missing
+candidate-owned LoadedGenerationInputs.java (90 matches, 1 unexpected).
+Fixed the explicit identity helper staging loop in apply-stages1-48.sh to
+install/cmp that exact file alongside the existing two. Independent local
+install/cmp of all three passes; no relaxation of the provenance audit.
+New full clean CI required.

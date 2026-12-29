@@ -1,0 +1,46 @@
+# Current active Study11: full reach native V9 diagnostic, strict red retained
+
+Clean CI 52434102607 on exact source SHA
+40ad418ef9f7a4b2651baf024b2539cacdd7b064 success, artifact18109321116,
+ZIP4e3d4b9687cd245acabdc73b875d894fbfb8678a04c3878be8d5e9ab3ac0308b,
+1630 members SHA verified. Clean Core5c6feb78… adapterbd70ee0b…,
+active Study11 pack74ba49f7… . Diagnostic V9 rebuilt from pinned historical
+journal sources and class-only separate overlay4508876fb6b511c54291ac5b6e755df19cf6fa204813cb146a2655d94945dd43.
+Not production selection, only test marker. Three visible processors,
+Xmx2560, CPU/cgroup host proof unavailable, heap-only override.
+
+Initial separate fresh attempt interrupted by actual cloud environment
+attachment loss (no runner or child exit receipt, 635 logged completed
+anchors, last log02:44:05 UTC); no OOM or strict timeout claim. Fresh isolated
+repeat: target phase02:45:32 UTC, five durable target reports by02:48:37
+(185s), graceful child0. Real 1365 completed anchors,325410 placements,
+328145 CRC/sequence frames including five ACK; no unfinished anchors.
+Native derived stats13558 groups,1009261 row mutations,351742 keys,
+168915081 logical bytes,99947047 sampled physical maximum,10823 plans reused.
+Process VmHWM2009212KiB, RSS1896864KiB, 52 threads.
+Authoritative stopped WAL137699893 bytes,
+747e49b646a3a50272318add6e66e9b8d86fae3eaa4ca8a1ff31019f7a0427b0.
+
+Independent native LevelDB strict winner gate **FAIL**, runner1. Four chunks
+exact, east chunk20 differences (6547/6567 total physical cells exact);
+full verbose mismatches retained. Same historical pattern ten gravel source
+removals and ten lower landings, not proven same-run causal trace yet.
+No blanket acceptance or hiding failed gate. Compared actual separate
+Study10 accepted diagnostic WAL533921c2… and current Study11 stopped WAL:
+1365/1365 complete anchor histories identical, no changed cells, all
+21 complete projections, five ACK digests and winner maps identical.
+This is semantic equality of WAL projection, not equality of current raw
+post-physics LevelDB, and not a server performance benchmark.
+
+Private exact stopped failing source archive
+PNXRTP-Study11-V9-strict-physical-fail-private.zip (16597322 bytes,
+SHA0d3f08cbb7395fa9ddece97e50b1a8872789f4e106cf120639c4d15263dfdc75,
+1615 SHA checked members). Stopped diagnostic evidence only; not a
+FUNCTIONAL_ONLY_PASS or approved restart source.
+
+Next same-run native successful gravel source/landing trace via exact
+clean Core two-class diagnostic trace build a8848044bfddfb01d6e013ec958097698f1463489f151573cb57d24dd52b596b
+plus actual prephysics durable LevelDB hash verification, same active
+Study11 and V9 marker. Do not waive strict physical comparison. If trace
+explains all net differences, verify actual cold settled-world restart as
+a distinct diagnostic; strict still red, no production hosting/client.
