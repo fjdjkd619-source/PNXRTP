@@ -8,17 +8,24 @@
     {
       "profileId": "prism_colossus",
       "sourcePath": "recovery-r16/art/flagship_prism_colossus.py",
-      "gitBlobSha1": "bab0d7595158f77da205772cd002888e0c7ca4b6",
+      "gitBlobSha1": "726d583138227095c2236f534a99bb91e5ff1de9",
       "featureRootId": "fantasy_prism_engine",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/prism_colossus.v1.authoring.json",
       "expectedChestCount": 7,
       "evidence": {
-        "status": "draft_unaccepted",
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=319",
+          "route_goals=26/26 walkable and reachable",
+          "occupied_nonair=112304",
+          "raised shield heraldic bas-relief, layered gem bosses, distinct gauntlet control desk"
+        ],
         "claims": [
-          "source tracked",
-          "author-side loot companion present",
-          "not native/client artistic acceptance"
+          "synthetic author geometry only",
+          "no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
     },
