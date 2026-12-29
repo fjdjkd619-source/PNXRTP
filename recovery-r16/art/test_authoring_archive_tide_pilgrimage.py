@@ -11,7 +11,7 @@ from preview import route_audit,render
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'vesper_loom_archive':([100,77,63],104743,72996,11,'24cbc5719a0cc107ec94ea12c45bbaf363865017'),
+    'vesper_loom_archive':([100,77,63],104748,73552,13,'ad3c8ebe95053c37923a39d4f8d77d83eba6a9e8'),
     'sable_tide_sanctuary':([86,61,68],91290,47847,9,'9a5270b55f142b178a8c3aa31406546dce043b8b'),
     'sunscar_pilgrimage':([81,73,94],159403,75423,8,'af7121c1e87e00b5060168ece408154723fcd546'),
 }
