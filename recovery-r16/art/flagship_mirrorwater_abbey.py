@@ -282,7 +282,40 @@ def mirrorwater_abbey():
     supported_stair(v,11,26,11,-8,0,13,5,IVORY)
     supported_stair(v,11,-8,11,-33,13,26,5,IVORY)
     supported_stair(v,-11,28,-11,14,0,-12,5,CUT)
+    # Waterkeeper library second level: true mezzanine, carved rail,
+    # separate silent reading desks and a supported interior staircase.
+    v.box(-33,10,-21,-13,10,-12,WOOD)
+    v.box(-33,11,-21,-13,13,-12,AIR)
+    supported_stair(v,-32,-10,-32,-21,0,10,3,IVORY)
+    v.box(-33,10,-21,-29,10,-18,CUT);v.box(-33,11,-21,-29,13,-18,AIR)
+    for x,z in ((-27,-19),(-18,-18),(-22,-13)):
+        v.box(x-1,11,z-1,x+1,11,z+1,WOOD);v.set(x,12,z,LANTERN)
+    v.box(-31,11,-21,-16,13,-21,BOOK)
+    for x in range(-31,-14,4):
+        v.column(x,-12,11,12,COLUMN);v.set(x,13,-12,GOLD)
+    # A secondary dry scriptorium carved next to the sealed cistern.
+    # It connects by an actual open corridor and leaves the pool untouched.
+    v.box(-25,-12,-15,-15,-12,-4,CUT)
+    v.box(-25,-11,-15,-15,-7,-4,SLATE)
+    v.box(-24,-11,-14,-16,-8,-5,AIR)
+    v.box(-17,-11,-10,-13,-8,-8,AIR)
+    v.box(-24,-11,-14,-23,-9,-6,BOOK)
+    for z in (-12,-7):
+        v.box(-20,-11,z-1,-18,-11,z+1,WOOD);v.set(-19,-10,z,LANTERN)
+    # Genuine planted stone terraces along the outer chapel walls.
+    for cx,cz in ((-40,-8),(40,-7),(-35,29),(35,30)):
+        for y in range(-3,1):
+            v.octagon(cx,cz,y,y,max(2,7-(y+3)),ANDESITE if y<0 else MOSS)
+        v.column(cx,cz,1,6,LOG);v.disk(cx,cz,6,7,3,LEAF2)
+    v.box(-32,0,-10,-23,0,-10,CUT);v.box(-32,1,-10,-23,3,-10,AIR)
+    supported_stair(v,-32,-10,-32,-21,0,10,3,IVORY)
+    v.box(-33,10,-21,-29,10,-18,CUT);v.box(-33,11,-21,-29,13,-18,AIR)
+    for z in range(-10,-22,-1):
+        y=round((-10-z)*10/11)
+        v.box(-33,y+1,z,-31,y+3,z,AIR)
     v.goal('abbey entrance',0,1,47)
+    v.goal('library upper reading gallery',-25,11,-16)
+    v.goal('dry cistern scriptorium',-20,-11,-9)
     v.goal('abbot chapel',-23,1,-28)
     v.goal('eastern reading chapel',36,1,-31)
     v.goal('processional nave',0,1,7)
