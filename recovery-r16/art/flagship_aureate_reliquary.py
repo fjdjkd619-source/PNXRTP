@@ -167,6 +167,123 @@ def aureate_reliquary():
             v.box(x-2,1,-21,x+2,1,-19,CUT)
             v.box(x-1,2,-21,x+1,2,-19,GARDEN)
             v.set(x,3,-20,LEAF2)
+    # Second visual pass: the previously plain lower chapel walls acquire
+    # actual projecting three-depth arcades, deeply inset coloured panes,
+    # fractured cornices and separately shaped chapel annexes.
+    for side in (-1,1):
+        cx=side*20;outer=cx+side*8
+        for z in (-7,0,7):
+            # Two blocks of stone wall are recessed, with the pane framed
+            # by stepped supports and a relief quatrefoil above each arch.
+            v.box(outer-1,4,z-2,outer+1,9,z+2,SLATE)
+            v.box(outer,5,z-1,outer,8,z+1,PURPLE if side<0 else ICE)
+            v.column(outer+side,z,5,8,COLUMN)
+            for q in (-3,3):
+                pillar(v,outer+side*2,z+q,2,11,COLUMN,TEAL)
+            v.box(outer+side*3,3,z-3,outer+side*2,3,z+3,IVORY)
+            v.box(outer+side*2,10,z-3,outer+side*3,10,z+3,CUT)
+            v.box(outer+side*3,11,z-2,outer+side*2,11,z+2,TEAL)
+            v.set(outer+side*3,12,z,GOLD)
+            for q,d in ((0,0),(-1,0),(1,0),(0,-1),(0,1)):
+                v.set(outer+side*2,13+q,z+d,GOLD if q==0 and d==0 else AMETHYST)
+        for z in (-9,13):
+            v.box(outer+side,1,z-1,outer+side*4,11,z+1,CUT)
+            for y in (3,7,10):v.box(outer+side,y,z-2,outer+side*4,y,z+2,IVORY)
+        # Recessed front porch and detailed arched entry, with a genuine
+        # usable threshold matching each chapel's original door.
+        for x in (cx-6,cx+6):
+            pillar(v,x,-14,1,13,COLUMN,GOLD)
+            v.box(x-2,14,-16,x+2,14,-12,IVORY)
+            v.set(x,15,-14,TEAL)
+        arch(v,cx,1,-14,5,11,2,IVORY,TEAL if side<0 else GOLD)
+        v.box(cx-2,1,-16,cx+2,5,-8,AIR)
+        v.box(cx-4,0,-17,cx+4,0,-11,CUT)
+    # A western polygonal shrine annex and an eastern barrel-vault
+    # baptistry are visually and spatially different secondary volumes.
+    v.octagon(-33,13,0,0,5,CUT)
+    v.octagon(-33,13,1,9,5,CUT,3)
+    v.octagon(-33,13,1,8,3,AIR)
+    v.box(-30,1,12,-27,4,14,AIR)
+    v.box(-31,0,12,-27,0,14,CUT)
+    for dx,dz in ((5,0),(-5,0),(0,5),(0,-5)):
+        pillar(v,-33+dx,13+dz,1,10,COLUMN,AMETHYST)
+    for y,r in ((10,6),(11,5),(12,4),(13,3),(14,2)):
+        v.octagon(-33,13,y,y,r,TEAL,max(1,r-2))
+    v.column(-33,13,9,15,CUT);finial(v,-33,13,15,GOLD)
+    v.box(-35,1,13,-34,1,15,WOOD);v.set(-34,2,14,LIGHT)
+    v.box(29,0,14,39,0,23,CUT)
+    for x in (30,38):
+        for z in (15,22):pillar(v,x,z,1,9,COLUMN,PRISM)
+    for z in (15,22):arch(v,34,1,z,4,7,1,IVORY,COPPER)
+    for x in range(28,41):
+        y=10+round(4*(1-((x-34)/6)**2))
+        v.box(x,y-2,14,x,y,23,COPPER if x%3 else CUT)
+    v.box(33,0,18,35,0,20,PRISM)
+    v.set(34,1,19,WATER)
+    for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):v.set(34+dx,1,19+dz,PRISM)
+    v.box(28,0,12,30,0,16,CUT)
+    # Landscape redesign: broken layered plinth contours and enclosed
+    # garden terraces instead of a uniform flat stone plaza. Open approach
+    # paths are retained; planted beds and curved stepping are walkable.
+    for side in (-1,1):
+        for cx,cz in ((side*29,-20),(side*18,-33),(side*34,1)):
+            v.octagon(cx,cz,0,1,5,STONE)
+            v.octagon(cx,cz,1,1,4,CUT)
+            v.octagon(cx,cz,2,2,3,GARDEN)
+            v.column(cx,cz,3,7,LOG)
+            v.disk(cx,cz,6,7,2,LEAF)
+            v.disk(cx,cz,8,8,2,LEAF2)
+            v.set(cx,9,cz,FLOWER)
+        for z in range(-27,25,5):
+            x=side*39
+            v.box(x-1,-3,z-1,x+1,-2,z+1,SLATE)
+            v.box(x-2,-1,z-2,x+2,0,z+2,MOSS if z%2 else STONE)
+            v.set(x,1,z,GARDEN)
+            v.set(x,2,z,LEAF2)
+        for x in (side*11,side*27):
+            for z in (-33,-19):
+                v.box(x-2,0,z-2,x+2,0,z+2,CUT)
+                pillar(v,x,z,1,6,COLUMN,GOLD)
+                v.box(x-1,7,z-1,x+1,7,z+1,IVORY)
+                v.set(x,8,z,LIGHT)
+    # Restore the original public approach clearances after relief work.
+    # Back elevations are equally important in exploration: the former
+    # blind chapel gables now carry three-depth rose windows and lateral
+    # lancets, with attached buttress pilasters. No colored flat sticker.
+    for side in (-1,1):
+        cx=side*20
+        for xx in range(cx-4,cx+5):
+            for yy in range(7,16):
+                d=(xx-cx)**2+(yy-11)**2
+                if d<=16:
+                    v.box(xx,yy,14,xx,yy,16,CUT if d>=9 else (PURPLE if side<0 else ICE))
+                    if d>=9 or (xx==cx or yy==11) or abs(xx-cx)==abs(yy-11):v.set(xx,yy,17,GOLD if d>=9 else COLUMN)
+        for x in (cx-6,cx+6):
+            pillar(v,x,15,1,13,COLUMN,TEAL)
+            v.box(x-2,14,13,x+2,15,17,IVORY)
+            v.set(x,16,15,GOLD)
+        arch(v,cx,1,15,3,6,1,IVORY,GOLD)
+        v.box(cx-1,2,14,cx+1,4,16,ICE)
+        # small open verandah and actual rear garden seating
+        v.box(cx-5,0,16,cx+5,0,20,CUT)
+        for x in (cx-4,cx+4):pillar(v,x,20,1,6,COLUMN,TEAL)
+        v.box(cx-5,7,18,cx+5,7,21,CUT)
+        v.box(cx-4,8,19,cx+4,8,20,TEAL)
+        v.box(cx-2,1,19,cx+2,1,20,WOOD)
+    # Central rear nave facade: monumental repeated recessed lancets, deep
+    # moulding, star-shaped tympanum and flanking upper stepped cornices.
+    for x in (-7,-3,3,7):
+        for y in (16,28,37):
+            v.box(x-1,y,12,x+1,y+5,14,SLATE)
+            v.box(x,y+1,14,x,y+4,15,ICE)
+            v.box(x-2,y-1,12,x+2,y-1,15,IVORY)
+            v.box(x-2,y+6,12,x+2,y+6,15,CUT)
+            v.set(x,y+7,15,GOLD)
+    for x,z in ((-12,24),(12,24),(-21,29),(21,29)):
+        v.octagon(x,z,0,1,5,STONE)
+        v.octagon(x,z,1,1,4,CUT)
+        v.octagon(x,z,2,2,3,GARDEN)
+        v.column(x,z,3,7,LOG);v.disk(x,z,6,7,2,LEAF);v.disk(x,z,8,8,2,LEAF2)
     for name,x,y,z in [('Pilgrims road',0,1,-38),('Ground nave',0,1,-8),('West chapel',-20,1,-6),('East chapel',20,1,-6),('Spiral entry',-4,2,-4),('East suspension bridge',16,13,-4),('West suspension bridge',-16,25,5),('Crown stair',ex,43,ez),('Crown reliquary',0,43,1),('Buried descent',0,1,31),('Buried saint chamber',0,-7,16)]:
         v.goal(name,x,y,z)
     for (x,y,z),(name,loot) in CHESTS.items():
