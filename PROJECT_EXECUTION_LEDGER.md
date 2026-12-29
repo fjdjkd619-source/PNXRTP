@@ -1129,3 +1129,6 @@ Actual full-reach normal scheduler no readiness intercept, 1365/325410, five tar
 
 ### Stage135 — exact author95 compiler heap improvement
 Actual unmodified native95 OOM at same 2560MiB. Exact compiler-bound 85258 generated guard memberships compacted,95 source files remain identical. 208545569→72381954 parser chars, independent 12 native parser behavior cases and 5 nonmatches. Actual same heap pack12.727s registration95/43/52,60 previous provider,398 tables/1202 entries/25472 oracle exact. Fresh-95 bound provision then safely refuses 128MiB tree fingerprint limit before spawn; next measured streamed pack-specific cap.
+
+### Stage136 — large exact pack stream fingerprint
+220885035-byte pack, distinct pack-only aggregate512MiB total cap, unchanged per-file and generic128MiB, 16KiB buffer; actual full pack digest exact and nine controls under128MiB heap, previous identity regressions. Real author95 bound startup19s then initial generation fail-closed on derived GET 128MiB reservation; no anchors completed, partial WAL preserved, own disposable stop0. Next bounded owned-family read diagnostic, no heap increase.

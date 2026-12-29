@@ -1,0 +1,22 @@
+>   00:51:52 [main] [INFO] Loaded config pack "overworld:overworld" v2.0.0 by Astrash, Sancires, Aureus, RogueShade in 11098.993775ms.
+>   00:51:54 [main] [INFO] Opening server on 127.0.0.1:19244
+>   00:51:54 [main] [INFO] Done (18.951s)! For help, type "help" or "?"
+  00:51:56 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] BOUND_IMMUTABLE_RESUME_RUNTIME_OPEN world=world|20261228|dimension=0 pack=a68ed4fcb36eeba06fb8acf530f639710d57c0b747f7172b9f4fbd153ebe7d6a engine=6cf2cb0f55234aa07c5d74ef2d3543c2dde8780bba64cd15cda59f41e1836969
+>   00:51:56 [ForkJoinPool.commonPool-worker-1] [INFO] [PNX-Terra] Runtime smoke requesting target neighborhood center=(0, 0)
+>   00:52:02 [ComputeThreadPool-thread-0] [WARN] [PNX-Terra] Generation diagnostic severity=ERROR stage=terra_populate feature=LAVA_FLOOR structure=com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure anchor=ChunkPos[x=0, z=1] position=(10, -60, 30) message=Process-wide journal heap admission denied (requested=134283264, available=39903003) cause=java.io.IOException
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=134283264, available=39903003)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=134283264, available=29373723)
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=134283264, available=39903003)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=134283264, available=29373723)
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=134283264, available=129441747)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=134283264, available=114725147)
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=134283264, available=131488427)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=134283264, available=108470227)
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=134283264, available=131487083)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=134283264, available=127294123)
+>   00:52:08 [ComputeThreadPool-thread-1] [WARN] [PNX-Terra] Generation diagnostic severity=ERROR stage=terra_populate feature=LAVA_FLOOR structure=com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure anchor=ChunkPos[x=1, z=0] position=(25, -57, 2) message=Process-wide journal heap admission denied (requested=134283264, available=49084936) cause=java.io.IOException
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=134283264, available=49084936)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=134283264, available=49085352)
+Caused by: java.io.IOException: Process-wide journal heap admission denied (requested=134283264, available=49084936)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=134283264, available=49085352)
+>   00:53:34 [main] [INFO] [PNX-Terra]: [PNX-Terra] Structure placement total count=64

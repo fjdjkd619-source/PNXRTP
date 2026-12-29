@@ -1,0 +1,2 @@
+Exception in thread "main" java.io.IOException: exact single folder pack required
+	at org.powernukkitx.terra.crosschunk.identity.PrepareBoundImmutableFixture.lambda$main$0(PrepareBoundImmutableFixture.java:45)

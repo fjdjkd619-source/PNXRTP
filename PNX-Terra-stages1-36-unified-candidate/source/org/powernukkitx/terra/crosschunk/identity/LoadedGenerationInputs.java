@@ -62,12 +62,12 @@ public final class LoadedGenerationInputs {
         try{
             packs=packs.toAbsolutePath().normalize();Path overworld=packs.resolve("OVERWORLD");
             if(!Files.isDirectory(overworld,LinkOption.NOFOLLOW_LINKS))return Optional.empty();
-            var before=GenerationInputFingerprint.capture(packs);
+            var before=GenerationInputFingerprint.capturePackTree(packs);
             try(var children=Files.list(packs)){
                 if(children.anyMatch(p->!p.equals(overworld)))return Optional.empty();
             }
-            var inside=GenerationInputFingerprint.capture(overworld);
-            var after=GenerationInputFingerprint.capture(packs);
+            var inside=GenerationInputFingerprint.capturePackTree(overworld);
+            var after=GenerationInputFingerprint.capturePackTree(packs);
             if(!before.equals(after))return Optional.empty();
             return Optional.of(new Packs(before,inside));
         }catch(IOException|RuntimeException unavailable){return Optional.empty();}

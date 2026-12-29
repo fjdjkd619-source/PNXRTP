@@ -24,6 +24,11 @@ import java.util.Map;
  */
 public final class GenerationInputFingerprint {
     private static final long MAX_CONTENT=128L*1024*1024;
+    // Pack source trees can contain hundreds of megabytes of generated
+    // TerraScript. The exact author95 pack is >128 MiB. Keep the existing
+    // default and single-file bounds; hash only a pack tree with this larger
+    // total using the same fixed 16 KiB streaming buffer and entry cap.
+    private static final long MAX_PACK_CONTENT=512L*1024*1024;
     private static final int MAX_ENTRIES=8192;
     private GenerationInputFingerprint(){}
     public record Snapshot(String contentSha256,String loadStampSha256,int files,long bytes){}
@@ -88,6 +93,15 @@ public final class GenerationInputFingerprint {
     }
 
     public static Snapshot capture(Path root)throws IOException{
+        return captureTree(root,MAX_CONTENT);
+    }
+
+    /** Package-private, exclusively for single-folder pack source identity. */
+    static Snapshot capturePackTree(Path root)throws IOException{
+        return captureTree(root,MAX_PACK_CONTENT);
+    }
+
+    private static Snapshot captureTree(Path root,long totalLimit)throws IOException{
         root=root.toAbsolutePath().normalize();
         if(Files.isSymbolicLink(root)||!root.toRealPath().equals(root))throw new IOException("generation input ancestry is not a canonical directory");
         List<Entry> before=inventory(root);MessageDigest content=hash(),stamp=hash();
@@ -96,10 +110,10 @@ public final class GenerationInputFingerprint {
             field(stamp,e.name);field(stamp,e.directory?"D":"F");
             for(String key:List.of("dev","ino","ctime"))field(stamp,e.identity.get(key).toString());
             if(e.directory)continue;
-            if(e.size<0||e.size>MAX_CONTENT-total)throw new IOException("generation input byte limit");
+            if(e.size<0||e.size>MAX_CONTENT||e.size>totalLimit-total)throw new IOException("generation input byte limit");
             MessageDigest file=hash();long actual=0;
             try(InputStream in=Files.newInputStream(e.path,LinkOption.NOFOLLOW_LINKS)){
-                for(int n;(n=in.read(buffer))!=-1;){actual+=n;if(actual>e.size||actual>MAX_CONTENT-total)throw new IOException("generation input grew while hashing");file.update(buffer,0,n);}
+                for(int n;(n=in.read(buffer))!=-1;){actual+=n;if(actual>e.size||actual>MAX_CONTENT||actual>totalLimit-total)throw new IOException("generation input grew while hashing");file.update(buffer,0,n);}
             }
             if(actual!=e.size||!entry(root,e.path).equals(e))throw new IOException("generation input changed while hashing");
             field(content,e.name);content.update(file.digest());files++;total+=actual;

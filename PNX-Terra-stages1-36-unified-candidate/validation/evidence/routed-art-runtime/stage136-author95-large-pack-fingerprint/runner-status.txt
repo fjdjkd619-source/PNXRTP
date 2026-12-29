@@ -1,0 +1,4 @@
+runner_exit=1
+phase=terra_generator_attached
+cleanup_action=none
+child_exit=0

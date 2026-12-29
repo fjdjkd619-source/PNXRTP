@@ -1,0 +1,2 @@
+LARGE_PACK_FINGERPRINT_PASS exactPack=a68ed4fcb36eeba06fb8acf530f639710d57c0b747f7172b9f4fbd153ebe7d6a files=1781 bytes=220885035 streamed16KiB default128 file128 pack512 controls=9
+GENERATION_INPUT_FINGERPRINT_PASS real=Snapshot[contentSha256=74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8, loadStampSha256=d51de16399005a4d5ae70d7b3d1360050494fc0fba510324d39ad143888ba739, files=1591, bytes=12293979] exact manifest, stable repeat, same-byte replacement, changed content, symlink/ancestry red controls; single-file stable/replacement/change/link
