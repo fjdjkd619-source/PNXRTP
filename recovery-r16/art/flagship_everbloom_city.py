@@ -247,15 +247,6 @@ def arbor_city():
                 if j==3:v.column(hx+dx,hz+dz,y+2,y+3,CUT)
                 v.set(hx+dx,y+3,hz+dz,CYAN if j==3 else TEAL)
             v.set(hx,y+4,hz,GOLD)
-        # District-specific interior dressing: each bough has a different
-        # civic use, a readable central path, and a carved wall treatment.
-        # The doorway and the west-side route goal remain unobstructed.
-        for side in (-1,1):
-            wx=hx+side*3
-            for zz in (-1,1):
-                v.column(wx,hz+zz,y+2,y+5,CUT if j in (0,3) else COLUMN)
-                v.set(wx,y+4,hz+zz,accent)
-            v.box(wx,y+5,hz-1,wx,y+5,hz+1,GOLD if j==0 else IVORY)
         if j==0:
             # Scribe's archive: stacked folios, writing desk, and paired
             # reading lamps set into a dark-oak book alcove.
