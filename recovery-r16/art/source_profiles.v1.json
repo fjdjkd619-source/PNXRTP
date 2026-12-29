@@ -31,10 +31,17 @@
       "lootCompanionPath": "recovery-r16/art/loot_tables/hollow_star_abyss.v1.authoring.json",
       "expectedChestCount": 7,
       "evidence": {
-        "status": "pending_revalidation",
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "route_goals=25/25 walkable and reachable",
+          "twelve glass lancets structurally tied to wall piers",
+          "segmented aureole closed and connected"
+        ],
         "claims": [
-          "new lancet/halo art source profile; do not infer acceptance from the older geometry check",
-          "not TerraScript/native/client visual acceptance"
+          "synthetic author geometry only",
+          "no TerraScript/native/client visual acceptance"
         ]
       }
     },
