@@ -81,18 +81,31 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     private final AtomicLong terrainSurfaceOceanColumns = new AtomicLong();
     private final AtomicBoolean terrainSurfaceSampleLogged = new AtomicBoolean();
     private volatile PnxGenerationJournalRuntime journalRuntime;
+    private final boolean diagnosticRealEnvelopeReadiness;
 
     public TerraGenerator(DimensionData dimensionData, Map<String, Object> options) {
         super(dimensionData, options);
         this.diagnosticStableTerrain = diagnosticFreshWorldRequested(dimensionData);
         this.diagnosticGroupedPlacement = Boolean.getBoolean("pnxterra.testOnly.groupedAnchorPlacement");
         this.diagnosticBoundImmutable = Boolean.getBoolean("pnxterra.testOnly.boundImmutablePolicy");
-        if(diagnosticBoundImmutable && (!diagnosticStableTerrain || diagnosticGroupedPlacement
+        this.diagnosticRealEnvelopeReadiness=Boolean.getBoolean("pnxterra.testOnly.realEnvelopeReadiness");
+        boolean realNative=Boolean.getBoolean("pnxterra.testOnly.realEnvelopeNativeDerived");
+        boolean realImmutable=Boolean.getBoolean("pnxterra.testOnly.realEnvelopeImmutableNative");
+        boolean nativeDerived=Boolean.getBoolean("pnxterra.testOnly.groupedNativeDerivedFixture");
+        if ((realNative||realImmutable)&&!diagnosticRealEnvelopeReadiness)
+            throw new IllegalStateException("Real-envelope experimental backend requires readiness diagnostic");
+        if(diagnosticRealEnvelopeReadiness&&((realImmutable
+                ? !(diagnosticStableTerrain&&diagnosticBoundImmutable&&diagnosticGroupedPlacement&&realNative&&nativeDerived)
+                : diagnosticStableTerrain||diagnosticBoundImmutable||diagnosticGroupedPlacement)
+                ||realNative!=nativeDerived||!Boolean.getBoolean("pnx.terra.captureGenerationIdentity")
+                ||Boolean.getBoolean("pnxterra.testOnly.exactR16WriteReach")
+                ||Boolean.getBoolean("pnxterra.testOnly.privateHospiceWriteReach")||Boolean.getBoolean("pnxterra.testOnly.levelDbDerivedFixture")))
+            throw new IllegalStateException("Real-envelope readiness requires explicit isolated full-reach Terra policy and verified loaded inputs");
+        if(diagnosticBoundImmutable && (!diagnosticStableTerrain || (!realImmutable && (diagnosticGroupedPlacement||nativeDerived))
                 || !Boolean.getBoolean("pnx.terra.captureGenerationIdentity")
                 || Boolean.getBoolean("pnxterra.testOnly.exactR16WriteReach")
                 || Boolean.getBoolean("pnxterra.testOnly.privateHospiceWriteReach")
-                || Boolean.getBoolean("pnxterra.testOnly.levelDbDerivedFixture")
-                || Boolean.getBoolean("pnxterra.testOnly.groupedNativeDerivedFixture")))
+                || Boolean.getBoolean("pnxterra.testOnly.levelDbDerivedFixture")))
             throw new IllegalStateException("Receipt-bound immutable policy requires an isolated full-reach stable diagnostic and actual loaded input capture");
         if(diagnosticGroupedPlacement && (!diagnosticStableTerrain
                 || Boolean.getBoolean("pnxterra.testOnly.exactR16WriteReach")
@@ -223,13 +236,17 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         }
         Path directory = Path.of(options.getOrDefault("cross-chunk-journal-dir", "plugins/PNX-Terra/journal").toString());
         try {
-            if(diagnosticBoundImmutable){
+            if(diagnosticBoundImmutable||diagnosticRealEnvelopeReadiness){
+                if(diagnosticRealEnvelopeReadiness)org.powernukkitx.terra.crosschunk.finalize.RealTerraEnvelopeReadinessDiagnostic.requireMarked(currentLevel,dependencyReach);
                 Path exactDirectory=Path.of(".").toRealPath().resolve("plugins/PNX-Terra/journal");
                 if(!directory.toRealPath().equals(exactDirectory))throw new IOException("Receipt-bound diagnostic needs the exact prebound fixture journal directory");
                 var evidence=PNXPlatform.getInstance().verifiedGenerationInputs(configPack)
                         .orElseThrow(()->new IOException("Actual loaded pack/addons/config/engine identity could not be revalidated"));
                 journalRuntime=PnxGenerationJournalRuntime.openPolicyBound(directory,currentLevel,dimensionData.getDimensionId(),evidence);
-                log.info("[PNX-Terra] BOUND_IMMUTABLE_RUNTIME_OPEN world={} pack={} engine={}",expectedWorldKey,evidence.packSha256(),evidence.engineSemanticsSha256());
+                if(diagnosticRealEnvelopeReadiness){
+                    org.powernukkitx.terra.crosschunk.finalize.RealTerraEnvelopeReadinessDiagnostic.install(currentLevel,journalRuntime,dependencyReach,evidence);
+                    log.info("[PNX-Terra] REAL_ENVELOPE_READINESS_RUNTIME_OPEN world={} pack={} engine={}",expectedWorldKey,evidence.packSha256(),evidence.engineSemanticsSha256());
+                }else log.info("[PNX-Terra] BOUND_IMMUTABLE_RUNTIME_OPEN world={} pack={} engine={}",expectedWorldKey,evidence.packSha256(),evidence.engineSemanticsSha256());
             }else journalRuntime = PnxGenerationJournalRuntime.open(directory, currentLevel, dimensionData.getDimensionId());
             return journalRuntime;
         } catch (IOException e) {
@@ -512,7 +529,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 log.info("[PNX-Terra] Terra terrain chunk count={} pos=({}, {})", generated, chunkX, chunkZ);
             }
             if (Boolean.getBoolean("pnx.terra.smoke.generate-neighbors")
-                    && smokeNeighborhoodRequested.compareAndSet(false, true)) {
+                    && !diagnosticRealEnvelopeReadiness && smokeNeighborhoodRequested.compareAndSet(false, true)) {
                 int targetX = smokeTargetCoordinate("pnx.terra.smoke.target-chunk-x", chunkX);
                 int targetZ = smokeTargetCoordinate("pnx.terra.smoke.target-chunk-z", chunkZ);
                 CompletableFuture.runAsync(() -> {

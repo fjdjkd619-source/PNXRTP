@@ -97,6 +97,20 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             throw new IOException("Fixture terminal group or read-only frontier mismatch");
         fixtureGroupTargets.clear();fixturePublication=null;notifyAll();
     }
+    /** Marked real-Terra readiness probe only. Registration is dynamic and
+     * bounded; it never grants native checkpoint or publication authority. */
+    public synchronized void installRealEnvelopeReadinessDiagnostic(FixtureGroupPublication dispatcher)throws IOException{
+        ensureOpen();Objects.requireNonNull(dispatcher);
+        if(!Boolean.getBoolean("pnxterra.testOnly.realEnvelopeReadiness")||fixturePublication!=null||!fixtureGroupTargets.isEmpty())
+            throw new IOException("Real Terra diagnostic readiness conflicts with existing persistence");
+        fixturePublication=dispatcher;
+    }
+    public synchronized void retainRealEnvelopeDiagnosticTarget(FixtureGroupPublication dispatcher,ChunkPos target)throws IOException{
+        ensureOpen();if(!Boolean.getBoolean("pnxterra.testOnly.realEnvelopeReadiness")||fixturePublication!=dispatcher
+                ||fixtureGroupTargets.size()>=64&&!fixtureGroupTargets.contains(target)||scheduledTargetPersistence.contains(target)||persistingTargets.contains(target))
+            throw new IOException("Real Terra diagnostic target persistence conflict "+target);
+        fixtureGroupTargets.add(target);
+    }
     public FixtureGroupPublication fixtureGroupPublication(){return fixturePublication;}
     public synchronized void finishFixtureGroupPublication(FixtureGroupPublication dispatcher)throws IOException{
         ensureOpen();

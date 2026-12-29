@@ -1065,3 +1065,6 @@ Real TickingArea/Level.tickChunks after public12; no manual tick. Warm ordinary4
 
 ### Stage120a — actual stable waterlogged layer1 native schedules
 Marked native oak slab with still source layer1 exact: direct32, all8 native schedule rows layer1, durable22+8=30, public12 ACK12 and cold exact, 4 owner queue-only keys and 584 unchanged, WAL40 all CRC exact. Actual ordinary layer0 flow regression green. Historical actual full reach256 known central123 subjects are all primary (47 water/1 gravel/75 base), missing diagonal still unproven. Next real Terra dynamic readiness/mixed effect scope, not production claims.
+
+### Stage121a — actual loaded Terra full radius deadline
+Bounded actual center storage readiness missing after420s; stopped WAL independently 94,151 exact CRC frames, 93,183 placements, 483/1089 complete anchors, 2 unfinished, ACK0. Explicit current real callback readiness driver, no native effect or publication. Separate optimized receipt-bound actual stable terrain candidate builds/opens, pending dynamic closure proof; production still open. Full matrix validated62/62 without treating evidence as acceptance.
