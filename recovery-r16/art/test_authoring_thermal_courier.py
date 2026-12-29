@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the two new author-only waystations with exact source and cell pins."""
+"""Reproduce the three new author-only waystations with exact source and cell pins."""
 import argparse,copy,gzip,hashlib,importlib,json
 from pathlib import Path
 from architecture import metrics,write_script
@@ -10,6 +10,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'cinderwake_thermal_baths':('thermal_baths',[59,36,47],27255,24140,9,191,'ef47ea4175d8b034035a3e638204e3a59534ac2c','2cc57e3ffe32aa654edde3f62a7396fd1a0500c3660065840fa1d5ba6426af09'),
+    'saltglass_caravanserai':('caravanserai',[61,35,48],29192,23925,11,2,'f6cc49c5f9de8b5e05783fa51009eb967f138434','0eaab47ebb8257850537ba30ae9385b7539abd376d2c0b8d38c901302b519a3c'),
     'thornveil_courier_aerie':('courier_aerie',[45,55,37],19174,15549,10,0,'a3f1c12ae40fc2276f7334e73bce9b9e44e7bc05','2d0a53438830c00985ceba90669c3d8fd7d76da570d3ed6816e543605074d823'),
 }
 
@@ -38,9 +39,10 @@ def main(output=None):
         try:check_geometry(n)
         except ValueError as exc:assert 'disconnected' in str(exc)
         else:raise AssertionError('disconnected negative accepted')
-        if key=='cinderwake_thermal_baths':
-            leak=copy.deepcopy(v);assert leak.names[leak.at(0,0,0)]=='water'
-            leak.set(0,-1,0,'air')
+        if key in ('cinderwake_thermal_baths','saltglass_caravanserai'):
+            wet=(0,0,0) if key=='cinderwake_thermal_baths' else (5,-5,17)
+            leak=copy.deepcopy(v);assert leak.names[leak.at(*wet)]=='water'
+            leak.set(wet[0],wet[1]-1,wet[2],'air')
             try:check_geometry(leak)
             except ValueError as exc:assert 'leaking' in str(exc)
             else:raise AssertionError('water breach negative accepted')
