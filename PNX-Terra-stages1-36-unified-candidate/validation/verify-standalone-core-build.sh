@@ -206,6 +206,7 @@ python3 "$ROOT/validation/verify-pinned-addon-bundle.py" "$ADAPTER_JAR"
 python3 "$ROOT/validation/verify-adapter-shutdown.py" "$ADAPTER_JAR"
 java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/validation/ShippedJournalGuardProbe.java"
 java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsTicketTest.java"
+java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsOwnerClosureTest.java"
 java -XX:ActiveProcessorCount=2 -Xmx384m -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/validation/ShippedChunkAccessProbe.java"
 java -XX:ActiveProcessorCount=2 -Xmx512m -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/validation/ShippedRegistryDelegateProbe.java"
 if [[ -n "$EXACT_INVENTORY" ]]; then

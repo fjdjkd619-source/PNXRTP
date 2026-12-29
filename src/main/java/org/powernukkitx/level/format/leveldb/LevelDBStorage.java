@@ -1032,19 +1032,25 @@ public final class LevelDBStorage {
         }
     }
 
-    public synchronized void close() {
+    public void close() {
+        // Provider acquisition already holds CACHE before incrementRefCount()
+        // takes this monitor. Keep the same order during release; the former
+        // synchronized method acquired them in reverse and could deadlock
+        // simultaneous dimension open and close.
         synchronized (LevelDBProvider.CACHE) {
-            refCount--;
-            if (refCount <= 0) {
-                try {
-                    flushWorldDynamicProperties();
-                    if (portalManager != null) {
-                        portalManager.save();
+            synchronized (this) {
+                refCount--;
+                if (refCount <= 0) {
+                    try {
+                        flushWorldDynamicProperties();
+                        if (portalManager != null) {
+                            portalManager.save();
+                        }
+                        db.close();
+                        LevelDBProvider.CACHE.remove(path, this);
+                    } catch (IOException e) {
+                        throw new UncheckedIOException(e);
                     }
-                    db.close();
-                    LevelDBProvider.CACHE.remove(path);
-                } catch (IOException e) {
-                    throw new UncheckedIOException(e);
                 }
             }
         }

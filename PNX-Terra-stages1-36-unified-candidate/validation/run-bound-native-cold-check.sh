@@ -11,7 +11,24 @@ source_run=$(realpath "${1:?stopped smoke evidence directory}"); out=$(realpath 
 [[ "$expected" =~ ^[0-9a-f]{64}$ && ! -e "$out" && -s "$source_run/server.pid" ]]
 pid_before=$(cat "$source_run/server.pid"); [[ "$pid_before" =~ ^[0-9]+$ && ! -d /proc/$pid_before ]]
 grep -Fxq 'child_exit=0' "$source_run/runner-status.txt"
-[[ $(grep -c 'Cross-chunk target persisted chunk=' "$source_run/server.log") == 5 && $(grep -c 'DURABLE_PREPHYSICS_PROJECTION_PASS' "$source_run/server.log") == 5 ]]
+[[ $(grep -c 'Cross-chunk target persisted chunk=' "$source_run/server.log") == 5 ]]
+# A separate opt-in accepts an independently strict stopped PASS, not a
+# missing prephysics witness masquerading as one. Exact new raw verification
+# below is mandatory before booting the copy. Default still requires all five
+# original prephysics witnesses (including known strict postphysics failures).
+if [[ "${PNX_TERRA_COLD_VERIFIED_STOPPED_SOURCE:-false}" == true ]]; then
+  python3 - "$source_run/runtime-smoke.json" <<'PY2'
+import json,sys
+j=json.load(open(sys.argv[1]))
+assert j['result']=='FUNCTIONAL_ONLY_PASS'
+assert j['test_scope']=='test-only-receipt-bound-immutable-group-native-full-reach'
+assert j['cross_chunk_targets_durably_persisted']==5 and j['offline_wal_leveldb_checked'] is True
+assert j['actual_wal_winner_block_states_checked'] is True and j['persistence_deadline_missed'] is False
+PY2
+  grep -Fq 'PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements' "$source_run/offline-persistence.txt"
+else
+  [[ $(grep -c 'DURABLE_PREPHYSICS_PROJECTION_PASS' "$source_run/server.log") == 5 ]]
+fi
 grep -Fq 'BOUND_IMMUTABLE_RUNTIME_OPEN world=world|20261228|dimension=0' "$source_run/server.log"
 src=$(realpath "$(cat "$source_run/runtime-workdir.txt")"); [[ "$out/" != "$src/"* && -d "$src/worlds/world/db" ]]
 for marker in .pnxterra-fresh-world-diagnostic .pnxterra-grouped-native-derived-fixture; do [[ -f "$src/$marker" && ! -L "$src/$marker" ]]; done
@@ -46,6 +63,10 @@ javac -proc:none --release 21 -cp "$core" -d probe "$here/SmokeRestartProbe.java
 javac -proc:none -cp "$core:$adapter" -d verify-classes "$here/VerifySmokePersistence.java" "$here/InspectCrashWalPrefix.java"
 java -Xmx192m -XX:ActiveProcessorCount=1 -cp verify-classes InspectCrashWalPrefix "$wal" >input-wal-crc.txt
 grep -Fxq 'acks=5' input-wal-crc.txt; grep -Fxq 'started=1365' input-wal-crc.txt; grep -Fxq 'completed=1365' input-wal-crc.txt; grep -Fxq 'torn_tail_bytes=0' input-wal-crc.txt
+if [[ "${PNX_TERRA_COLD_VERIFIED_STOPPED_SOURCE:-false}" == true ]]; then
+  java -Xmx1800m -XX:ActiveProcessorCount=1 -Dpnx.verify.physicalBlocks=true -Dpnx.verify.verbosePhysicalFailures=true -Dpnx.verify.legacyWithoutProjection=false -cp "$out/verify-classes:$core:$adapter" org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence "$wal" 'world|20261228|dimension=0' 0 0 256 "$out/before-db" >strict-source-before-boot.txt
+  grep -Fq 'PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements' strict-source-before-boot.txt
+fi
 cat >probe/plugin.yml <<'YAML'
 name: ResumeProbe
 version: '1.0.0'

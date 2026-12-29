@@ -1,0 +1,1 @@
+INITIAL_PHYSICS_OWNER_CLOSURE_PASS checks=22 direct geometry only

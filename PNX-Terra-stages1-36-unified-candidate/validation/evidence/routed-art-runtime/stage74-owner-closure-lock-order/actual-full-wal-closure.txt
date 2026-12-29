@@ -1,0 +1,9 @@
+PROJECTION_CLOSED target=ChunkPos[x=-1, z=0] anchors=1089/1089 ack=true records=144 activeRoots=0 digest=4b447302298ec3f88d384ff6539408fecc19a53163e537db420406085a64e1f1
+PROJECTION_CLOSED target=ChunkPos[x=0, z=-1] anchors=1089/1089 ack=true records=211 activeRoots=0 digest=dddbc252f835ba0bcecae9ca97dcb58d3ed121ec81275bb079d582ac286f5dd4
+PROJECTION_CLOSED target=ChunkPos[x=0, z=0] anchors=1089/1089 ack=true records=121 activeRoots=6 digest=23b75388dd6f55ac20ed069c115cde92079fd31d5f7dc0ab028d2d4f01437e98
+PROJECTION_CLOSED target=ChunkPos[x=0, z=1] anchors=1089/1089 ack=true records=365 activeRoots=4 digest=dd87647f76b502c5c3c25c8156c4642c0ae658fa9257d4aba54ac0a0c29a1268
+PROJECTION_CLOSED target=ChunkPos[x=1, z=0] anchors=1089/1089 ack=true records=289 activeRoots=37 digest=646dd0204933925edff2fe7808f6c889f2e028dc71bac5de9cdd4fd3d125cb5f
+PROJECTION_CLOSED target=ChunkPos[x=1, z=1] anchors=1089/1089 ack=false records=571 activeRoots=44 digest=c15dccdcee54902df444ff74516169861a08f5a030349138cdc5307f51eee510
+DIRECT_OWNER_PLAN requested=[ChunkPos[x=-1, z=0], ChunkPos[x=0, z=-1], ChunkPos[x=0, z=0], ChunkPos[x=0, z=1], ChunkPos[x=1, z=0]] status=DIRECT_CLOSURE_COMPLETE owners=[ChunkPos[x=-1, z=0], ChunkPos[x=0, z=-1], ChunkPos[x=0, z=0], ChunkPos[x=0, z=1], ChunkPos[x=1, z=0], ChunkPos[x=1, z=1]] missing=[] roots=91 examined=6
+DIRECT_OWNER_PLAN requested=[ChunkPos[x=0, z=0]] status=DIRECT_CLOSURE_COMPLETE owners=[ChunkPos[x=0, z=0], ChunkPos[x=0, z=1], ChunkPos[x=1, z=0], ChunkPos[x=1, z=1]] missing=[] roots=91 examined=4
+CLOSURE_WAL_SCOPE frames=328145 placements=325410 starts=1365 completed=1365 acks=5; no native retention or effect settlement proof
