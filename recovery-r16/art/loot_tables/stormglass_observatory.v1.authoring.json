@@ -12,7 +12,7 @@
       "id": "stormglass_observatory:cache-1",
       "version": 1,
       "chest": {
-        "name": "Buried Clockmaker",
+        "name": "The Buried Clockmaker",
         "pos": [
           -18,
           -8,
@@ -240,7 +240,7 @@
       "id": "stormglass_observatory:cache-3",
       "version": 1,
       "chest": {
-        "name": "Cartographer of Ashen Sky",
+        "name": "Cartographer of the Ashen Sky",
         "pos": [
           -43,
           19,
@@ -322,7 +322,7 @@
       "id": "stormglass_observatory:cache-4",
       "version": 1,
       "chest": {
-        "name": "Alchemist of Stormglass",
+        "name": "Alchemist of the Stormglass",
         "pos": [
           43,
           19,
@@ -404,7 +404,7 @@
       "id": "stormglass_observatory:cache-5",
       "version": 1,
       "chest": {
-        "name": "Great Meridian",
+        "name": "The Great Meridian",
         "pos": [
           17,
           45,
@@ -486,7 +486,7 @@
       "id": "stormglass_observatory:cache-6",
       "version": 1,
       "chest": {
-        "name": "Constellation Key",
+        "name": "The Constellation Key",
         "pos": [
           -17,
           45,
