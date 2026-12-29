@@ -162,6 +162,20 @@ jobs:
             "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
           echo "PNX_R16_STAGING_PACK_DIR=$PACK_DIR" >> "$GITHUB_ENV"
 
+      - name: Verify exact generation-input identity and replacement controls
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          WORK="$(mktemp -d "$RUNNER_TEMP/generation-identity.XXXXXXXX")"
+          EXPECTED="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["candidate_tree_sha256"])' "$PNX_R16_STAGING_PACK_MANIFEST")"
+          "$JAVA_HOME_25_X64/bin/javac" --release 21 -Xlint:all -Werror -d "$WORK" \
+            "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/identity/GenerationInputFingerprint.java" \
+            "$CANDIDATE/validation/GenerationInputFingerprintContract.java"
+          "$JAVA_HOME_25_X64/bin/java" -cp "$WORK" org.powernukkitx.terra.crosschunk.identity.GenerationInputFingerprintContract \
+            "$PNX_R16_STAGING_PACK_DIR" "$EXPECTED" "$WORK/controls" | tee "$RUNNER_TEMP/generation-identity.log"
+
       - name: Apply current Stage 1-55 and follow-up patches against standalone Core
         shell: bash
         run: |
@@ -294,6 +308,7 @@ jobs:
               cp -a candidate/resource_packs artifact-output/
               cp -a candidate/optional_resource_packs artifact-output/
               cp "$RUNNER_TEMP/art-native/"{native.tsv,inputs.json,native.log,feature-routes.log,provider-recovery.tsv,provider-recovery.log,natural-route-gate.tsv,natural-route-gate.log} artifact-output/content-pack/
+              cp "$RUNNER_TEMP/generation-identity.log" artifact-output/content-pack/
             fi
           else
             cp -a terra-config/. artifact-output/content-pack/terra-overworld-fantasy/
