@@ -1324,7 +1324,7 @@
     {
       "profileId": "thornsorrow_gaol",
       "sourcePath": "recovery-r16/art/flagship_thornsorrow_gaol.py",
-      "gitBlobSha1": "b2cb2583ee5b1b44a14bfcb0a6a33aacefc82bd4",
+      "gitBlobSha1": "470c8646a8a7f03297bc293a73168304d3b0223a",
       "featureRootId": "fantasy_thornsorrow_gaol",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/thornsorrow_gaol.v1.authoring.json",
@@ -1333,17 +1333,17 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=280",
-          "route_goals=13/13 walkable and reachable; actual skeleton spawner holder approach",
-          "dimensions=66x30x59; explicit_cells=40897; occupied_nonair=29883",
-          "two exact repeated row SHA256 1c9a889f69a1559b1194423e5fd728935e4ec26befd898d11a743f40b272ed3e",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=260",
+          "route_goals=14/14 walkable and reachable",
+          "dimensions=70x30x61; explicit_cells=44285; occupied_nonair=32149",
+          "two exact repeated row SHA256 27eedb4090955c87827be8d1127f974bca534f7be00f1c67ee83e93525386077",
           "negative disconnected rejected",
-          "abandoned ruin with four individually passable dark cell rooms, central yard, raised watch balcony, real alternate escape stairs and postern, roof breach and collapsed tower, iron-barred niches and organic ivy. Initial exterior inspected and actual ruin detail tested"
+          "New surviving asymmetric gatehouse wings, rusted niche bars, fractured chapel nave, additional irregular rocky outcrops; exterior and cut viewed."
         ],
         "claims": [
           "synthetic author geometry only",
-          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+          "preserved three chest identities and one existing spawner holder; not native acceptance"
         ]
       }
     },
@@ -1761,6 +1761,59 @@
           "two exact repeated row SHA256 a0157d40d5d1e977665dae749bab8374961d4139bb73817c63a31df55bd848cf",
           "negative disconnected and water breach rejected",
           "visual revision: new independent ornamental hedge court: asymmetric branching tall hedge walls and deliberately bounded dogleg routes, central sculptural crescent-moon folly on an actual elevated viewing platform, distinct west tea pavilion, east bounded fountain, separate southern roofed garden follies and accessible west/northwest reading bower, secret downstairs seed archive; static plants, no moving hedge puzzle claims; actual exterior and section inspected; new independent author design, not an installed root"
+        ]
+      }
+    },
+    {
+      "profileId": "valewine_estate",
+      "sourcePath": "recovery-r16/art/flagship_valewine_estate.py",
+      "gitBlobSha1": "c6dd5b245424e6fc7c0258d22427136d816cdb1f",
+      "featureRootId": "fantasy_valewine_estate",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/valewine_estate.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=270",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=71x34x62; explicit_cells=58015; occupied_nonair=54051",
+          "two exact repeated row SHA256 c5c25d3e7331d43a72569859bf416f1a6b717db18b2f5ff7109eb5355f3e5e59",
+          "negative disconnected rejected",
+          "Three cultivated terraces, timber harvest lodge, press machinery sculpture, hidden cellar and slate ribs, gazebo and varied slope; exterior/cut actual voxel geometry.",
+          "Deep timber side bays, dormers, and second press arcade; final opposite exterior and cut viewed."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "ashenbell_foundry",
+      "sourcePath": "recovery-r16/art/flagship_ashenbell_foundry.py",
+      "gitBlobSha1": "da27c97f8260ed9c3274e76945cae8eed43e7f0c",
+      "featureRootId": "fantasy_ashenbell_foundry",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/ashenbell_foundry.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=265",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=69x68x50; explicit_cells=40254; occupied_nonair=30642",
+          "two exact repeated row SHA256 28137c251838fece0f781ea44b666650f21cfa1ccd71670f9f910726befc8243",
+          "negative disconnected rejected",
+          "Two asymmetric brick casting workshops, tall flared bronze bell sculpture, gallery stairs and buttressed belfry, chimneys, courtyards, actual exterior/cut voxel geometry."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
     }
