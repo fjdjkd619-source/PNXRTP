@@ -13,7 +13,7 @@ from validate_source_profiles import git_blob_sha1
 CASES={
     'nacre_canopy_conservatory':([81,36,69],51608,41930,10,'41ef42f1006cf60a7e47761bf0807bb135851c97'),
     'rookscar_bastion':([87,75,61],98997,68976,9,'18f7ad08238e4308e3ae55688a50fe555e9c07a2'),
-    'kintsugi_ledger_vault':([61,54,64],103611,53522,8,'6abf78636ad5c72da1708ee1e08e8c70b8c53e81'),
+    'kintsugi_ledger_vault':([61,64,64],116087,66104,10,'c2246f491705891ec80377faf07a362876d86392'),
 }
 
 def generate(key,module):
@@ -54,6 +54,12 @@ def main(output=None):
             write_script(v,out/(module.ROOT+'.tesf'))
             render(v,out/(module.ROOT+'.png'));render(v,out/(module.ROOT+'-opposite.png'),angle=2)
             cut=copy.deepcopy(v);cut.a[:,cut.radius+1:,:]=0;render(cut,out/(module.ROOT+'-cutaway.png'))
+            if key=='kintsugi_ledger_vault':
+                for low,high,tag in ((0,v.high+1,'surface'),(-6,-1,'accounting'),(-16,-8,'reserve'),(-26,-18,'oath')):
+                    deck=copy.deepcopy(v);deck.a[:low-v.low,:,:]=0;deck.a[high-v.low:,:,:]=0
+                    render(deck,out/(module.ROOT+'-'+tag+'.png'))
+            elif key=='nacre_canopy_conservatory':
+                deck=copy.deepcopy(v);deck.a[12-v.low:,:,:]=0;render(deck,out/(module.ROOT+'-botanical-interior.png'))
             (out/'manifest.json').write_text(json.dumps(r,indent=2)+'\n')
         print('AUTHOR_RESULT',key,json.dumps({'dimensions':r['dimensions'],'explicit_cells':r['explicit_cells'],'occupied':r['occupied_nonair'],'routes':len(r['routes']['goals']),'rows_sha256':r['rows_sha256'],'negative_controls':1}))
 if __name__=='__main__':
