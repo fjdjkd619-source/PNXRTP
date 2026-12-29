@@ -1038,7 +1038,7 @@
     {
       "profileId": "blackthorn_cathedral",
       "sourcePath": "recovery-r16/art/flagship_blackthorn_cathedral.py",
-      "gitBlobSha1": "30b6b3d553e5197843988750510a3813d1d6664a",
+      "gitBlobSha1": "bd0b56bb408358a95bfade5c9b80bb39741e2a35",
       "featureRootId": "fantasy_blackthorn_cathedral",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/blackthorn_cathedral.v1.authoring.json",
@@ -1047,13 +1047,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=86",
-          "route_goals=15/15 walkable and reachable",
-          "dimensions=77x91x77; explicit_cells=133207; occupied_nonair=84806",
-          "two exact repeated row SHA256 9e9a34f58a7fc7acca49ba11f9a4ae126d73b9378f94d64c1a1b0bc5299fe60f",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=121",
+          "route_goals=16/16 walkable and reachable; original chest coordinates/name/loot unchanged",
+          "dimensions=87x91x80; explicit_cells=139702; occupied_nonair=89324",
+          "two exact repeated row SHA256 7e69bf700f87acfedb103878d5789c126f442b63ad8c8bfc457e092f884649f5",
           "negative disconnected rejected",
-          "contrasting dark Gothic family: blackstone/deepslate/ruby glazing, tall unequal needle spires with pinnacles, cruciform vaulted nave and transepts, huge rose windows, real flying buttresses, carved triple entrance, actual bell stair, cloister and concealed sepulchre; preliminary actual render inspected and further spire/portal ornament tested"
+          "visual revision: individually founded Gothic cruciform cathedral with natural stepped cemetery terrain, accessible polygonal apsidal prayer chapel, two small burial canopies, pointed layered tower tracery and nave choir stalls; old crypt and bell routes intact; actual exterior and section inspected; earlier version preserved at c0294baa7833d55d6ffa7f826ac7fd7ac9532af1"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1064,7 +1064,7 @@
     {
       "profileId": "fablecap_canopy_hamlet",
       "sourcePath": "recovery-r16/art/flagship_fablecap_canopy_hamlet.py",
-      "gitBlobSha1": "8439a9a1ac9c4166c92269b8325b781eb7d8be14",
+      "gitBlobSha1": "e9cce5bf31d49453d4b2b94c399b0ea324c0cf86",
       "featureRootId": "fantasy_fablecap_canopy_hamlet",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/fablecap_canopy_hamlet.v1.authoring.json",
@@ -1073,13 +1073,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=248",
-          "route_goals=12/12 walkable and reachable",
-          "dimensions=55x43x54; explicit_cells=24324; occupied_nonair=22812",
-          "two exact repeated row SHA256 07c6374fe2d6893d8ae555a88d1fca49ec12ae88b2f430b4d1c00bb94a5e6229",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=234",
+          "route_goals=15/15 walkable and reachable; original chest coordinates/name/loot unchanged",
+          "dimensions=61x43x58; explicit_cells=26674; occupied_nonair=24732",
+          "two exact repeated row SHA256 9097e90ecd77c23c93aefcdb1347036fb16c6e90e2d09a4dc603b0f5c7f28787",
           "negative disconnected rejected",
-          "contrasting organic brown/red/stem timber family, three distinct giant cap forms with lobes and gills, actual stair to connected canopy decks, lower herbalist cottage and annex, cap keeper cottage, craft station and secret archive. Actual render inspected before final habitat detailing"
+          "visual revision: irregular rooted soil terraces with asymmetrically lobed sculpted cap masses and living gill veins, three independently accessible west stipe dwelling, eastern suspended basket home and north drying gallery; separate leaning stalk shelter; original secret archive intact; actual exterior and section inspected; earlier version preserved at c0294baa7833d55d6ffa7f826ac7fd7ac9532af1"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1090,7 +1090,7 @@
     {
       "profileId": "saffron_sandglass_works",
       "sourcePath": "recovery-r16/art/flagship_saffron_sandglass_works.py",
-      "gitBlobSha1": "0587b4e0f0a123adaec0c5a7240ccd9df8f16985",
+      "gitBlobSha1": "ddebb8542d04be3a124675b0f96c7375047951eb",
       "featureRootId": "fantasy_saffron_sandglass_works",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/saffron_sandglass_works.v1.authoring.json",
@@ -1100,12 +1100,12 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=29; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=260",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=63x43x51; explicit_cells=29114; occupied_nonair=23720",
-          "two exact repeated row SHA256 8bc180d5b333bb78d2cf2864e974d74e18a77fa67a9f6c8a95ab00689d7ee221",
+          "terrain_clearance_applied=true; failed=[]; added=312",
+          "route_goals=15/15 walkable and reachable; original chest coordinates/name/loot unchanged",
+          "dimensions=67x48x55; explicit_cells=34244; occupied_nonair=28476",
+          "two exact repeated row SHA256 90211cb7d18927bb5300a7edfbab0f09cab77b41520a7695386604deeb668c9d",
           "negative disconnected and water breach rejected",
-          "warm sandstone/red sandstone/copper/amber desert craft family with two unequal open windcatchers, three kiln chimneys, deeply carved vent reliefs, sample gallery, shady central fountain and merchant awning, hidden formula chamber; preliminary actual render inspected before final detailing"
+          "visual revision: independent dune shoulder foundations, accessible kiln service corridor and upper windtower viewing gallery via supported spiral, separate merchants weighing pavilion, carved warm sandstone/amber window relief and roof vent stacks, varied crown and original sealed recipe vault; actual exterior and section inspected; earlier version preserved at c0294baa7833d55d6ffa7f826ac7fd7ac9532af1"
         ],
         "claims": [
           "synthetic author geometry only",
