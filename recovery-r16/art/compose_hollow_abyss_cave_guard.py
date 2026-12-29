@@ -60,9 +60,25 @@ def check_box(b,materials,label,action):
     loop,p,end=coords(b);name=f'm{label}';flag=f'ok{label}'
     return loop+f'str {name}=getBlock({",".join(p)});bool {flag}=false;'+any_material(name,flag,materials)+f'if(!{flag})'+action+';'+end
 def compose(source,proof,plan,pockets,output,guard):
-    assert tree(source)==(BASE,1591) and not output.exists() and not guard.exists()
-    v=abyss();cells={(x,y,z):m for x,y,z,m in v.entries()}
-    assert len(cells)==449699
+    manifest=json.loads((proof/'manifest.json').read_text())
+    base,source_sha,expected_cells=BASE,SOURCE,449699
+    authoring=manifest.get('authoring_source_profile')
+    if authoring is not None:
+        from validate_source_profiles import validate,git_blob_sha1
+        errors=validate();assert not errors,errors
+        profile_file=Path(__file__).with_name('source_profiles.v1.json')
+        actual=next(p for p in json.loads(profile_file.read_text())['profiles'] if p['profileId']=='hollow_star_abyss')
+        assert authoring['profileId']=='hollow_star_abyss' and authoring['sourcePath']==actual['sourcePath']
+        assert authoring['manifestSha256']==hashlib.sha256(profile_file.read_bytes()).hexdigest()
+        assert authoring['gitBlobSha1']==actual['gitBlobSha1']==git_blob_sha1(Path(__file__).with_name('flagship_hollow_star_abyss.py').read_bytes())
+        base=manifest['candidate_tree_sha256'];source_sha=manifest['structures'][ROOT]['script_sha256'];expected_cells=manifest['structures'][ROOT]['explicit_cells']
+    assert tree(source)==(base,1591) and not output.exists() and not guard.exists()
+    v=abyss()
+    if authoring is not None:
+        from terrain_clearance import clear_supported_paths
+        assert clear_supported_paths(v)['applied']
+    cells={(x,y,z):m for x,y,z,m in v.entries()}
+    assert len(cells)==expected_cells
     body=mask(cells)
     shell={add(p,d) for p,m in cells.items() if m=='air' for d in NEIGHBORS if add(p,d) not in cells}
     shellBoxes=mask(shell|GATE)
@@ -103,7 +119,7 @@ def compose(source,proof,plan,pockets,output,guard):
     lines.extend(pierWrite)
     shutil.copytree(source,output);guard.mkdir()
     target=output/'structures/fantasy'/f'{ROOT}.tesf'
-    original=target.read_bytes();assert hashlib.sha256(original).hexdigest()==SOURCE
+    original=target.read_bytes();assert hashlib.sha256(original).hexdigest()==source_sha
     gateWrite=''.join(f'block({x},{y},{z},"minecraft:air",true);\n' for x,y,z in sorted(GATE))
     target.write_bytes(('\n'.join(lines)+'\n').encode()+original+gateWrite.encode()+('\n'.join(routeWrite)+'\n').encode())
     feature=output/'features/fantasy/echo_labyrinths.yml'
@@ -121,7 +137,7 @@ def compose(source,proof,plan,pockets,output,guard):
     maxWrites=len(cells)+maxPier+len(GATE)+maxClear
     maxReads=reads+maxPier+maxWrites # implicit native reads during block writes, safe upper bound
     digest,n=tree(output)
-    result={'scope':'reusable dry cave body/connected pocket/bearing; not full production acceptance','base':BASE,'candidate':digest,'candidate_files':n,
+    result={'scope':'reusable dry cave body/connected pocket/bearing; not full production acceptance','base':base,'candidate':digest,'candidate_files':n,
             'authored_cells':len(cells),'shell_gate_cells':len(shell|GATE),'body_cuboids':len(body),'shell_cuboids':len(shellBoxes),
             'foundation':len(bottoms),'groups':len(groups),'candidate_pads':sum(len(o) for _,_,o in groups),
             'max_connected_path':max(x[3] for _,_,o in groups for x in o),'templates':len(ts),'template_sources':[list(t[0]) for t in ts],
