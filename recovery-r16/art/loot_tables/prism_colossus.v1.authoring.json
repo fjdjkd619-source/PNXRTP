@@ -1,7 +1,7 @@
 {
   "schema": "pnxterra.author-side-loot-table",
   "schemaVersion": 1,
-  "status": "authoring companion; not yet consumed by TerraScript or native server",
+  "status": "author-side companion only; unchanged SNBT fixtures; parent implementation is source of native marker parser",
   "selectionContract": {
     "seed": "world seed",
     "structureIdentity": "registered root feature+structure",
@@ -74,7 +74,61 @@
           ],
           "displayName": "Map of the First Maker"
         }
-      ]
+      ],
+      "nativeMarker": {
+        "Table": "prism:apprentice_reliquary:v1",
+        "Entries": [
+          {
+            "Id": "field-compass",
+            "Slot": 4,
+            "Chance": 10000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:compass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "amethyst-notes",
+            "Slot": 11,
+            "Chance": 7000,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "trail-rations",
+            "Slot": 22,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "maker-map",
+            "Slot": 18,
+            "Chance": 2500,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:map",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Map of the First Maker"
+                }
+              }
+            }
+          }
+        ]
+      }
     },
     {
       "id": "prism:buried-core",
@@ -145,7 +199,71 @@
             9
           ]
         }
-      ]
+      ],
+      "nativeMarker": {
+        "Table": "prism:buried-core:v1",
+        "Entries": [
+          {
+            "Id": "core-pick",
+            "Slot": 4,
+            "Chance": 1800,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:diamond_pickaxe",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Pick of the Buried Core"
+                },
+                "ench": [
+                  {
+                    "id": "15s",
+                    "lvl": "3s"
+                  },
+                  {
+                    "id": "17s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "core-diamonds",
+            "Slot": 14,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "echo-fragments",
+            "Slot": 23,
+            "Chance": 4200,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "core-ingots",
+            "Slot": 10,
+            "Chance": 7500,
+            "Min": 3,
+            "Max": 9,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "prism:first-maker-workshop",
@@ -209,7 +327,67 @@
             12
           ]
         }
-      ]
+      ],
+      "nativeMarker": {
+        "Table": "prism:first-maker-workshop:v1",
+        "Entries": [
+          {
+            "Id": "crystal-axe",
+            "Slot": 4,
+            "Chance": 1800,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:diamond_axe",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Axe of the Crystal Wright"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "gold-ingots",
+            "Slot": 12,
+            "Chance": 6000,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "workshop-amethyst",
+            "Slot": 22,
+            "Chance": 7000,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "redstone",
+            "Slot": 16,
+            "Chance": 4500,
+            "Min": 3,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:redstone",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "prism:heart-sanctum",
@@ -273,7 +451,67 @@
             6
           ]
         }
-      ]
+      ],
+      "nativeMarker": {
+        "Table": "prism:heart-sanctum:v1",
+        "Entries": [
+          {
+            "Id": "prism-heart-plate",
+            "Slot": 4,
+            "Chance": 1600,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:diamond_chestplate",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Armour of the Prism Heart"
+                },
+                "ench": [
+                  {
+                    "id": "0s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "heart-echo",
+            "Slot": 15,
+            "Chance": 6000,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "heart-gold",
+            "Slot": 22,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 10,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "heart-crystal",
+            "Slot": 11,
+            "Chance": 4000,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "prism:left-hand-watch",
@@ -337,7 +575,67 @@
             8
           ]
         }
-      ]
+      ],
+      "nativeMarker": {
+        "Table": "prism:left-hand-watch:v1",
+        "Entries": [
+          {
+            "Id": "amber-watch-bow",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:bow",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Bow of the Amber Shield"
+                },
+                "ench": [
+                  {
+                    "id": "19s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "watch-arrows",
+            "Slot": 12,
+            "Chance": 8000,
+            "Min": 8,
+            "Max": 32,
+            "Item": {
+              "Name": "minecraft:arrow",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "watch-xp",
+            "Slot": 20,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:experience_bottle",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "watch-torch",
+            "Slot": 24,
+            "Chance": 3000,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:soul_torch",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "prism:right-hand-duel",
@@ -428,7 +726,93 @@
             1
           ]
         }
-      ]
+      ],
+      "nativeMarker": {
+        "Table": "prism:right-hand-duel:v1",
+        "Entries": [
+          {
+            "Id": "starlight-blade",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:diamond_sword",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Blade of the Crystal Sceptre"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "second-trial-blade",
+            "Slot": 13,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:netherite_sword",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Oath of the Right Hand"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  },
+                  {
+                    "id": "17s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "hand-emeralds",
+            "Slot": 11,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "hand-diamond",
+            "Slot": 21,
+            "Chance": 2500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "hand-totem",
+            "Slot": 24,
+            "Chance": 800,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:totem_of_undying",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "prism:first-maker-crown",
@@ -492,7 +876,67 @@
             7
           ]
         }
-      ]
+      ],
+      "nativeMarker": {
+        "Table": "prism:first-maker-crown:v1",
+        "Entries": [
+          {
+            "Id": "first-maker-crown",
+            "Slot": 4,
+            "Chance": 1200,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:diamond_helmet",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Crown of the First Maker"
+                },
+                "ench": [
+                  {
+                    "id": "0s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "crown-amethyst",
+            "Slot": 15,
+            "Chance": 7000,
+            "Min": 3,
+            "Max": 10,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "crown-gold",
+            "Slot": 22,
+            "Chance": 5000,
+            "Min": 3,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "crown-crystal",
+            "Slot": 11,
+            "Chance": 3500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:prismarine_crystals",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
     }
   ],
   "acceptanceGate": [
@@ -502,5 +946,21 @@
     "generated values survive LevelDB restart and WAL replay unchanged",
     "all referenced chest offsets exist exactly once in authored geometry; collisions/refusals do not produce duplicate ownership",
     "unmodified existing fixed-SNBT fixture corpus remains available as regression baseline"
-  ]
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; no cross-entry exclusion",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points, 0..10000)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "Item is complete native item NBT including Name, Damage and tag/enchantments; deliberately excludes Slot and Count, which are inserted by the parser",
+    "example": "PNXTerraLoot:{Table:\"prism:right-hand-duel:v1\",Entries:[{Id:\"starlight-blade\",Slot:4,Chance:2000,Min:1,Max:1,Item:{Name:\"minecraft:diamond_sword\",Damage:0s,tag:{display:{Name:'Blade of the Crystal Sceptre'},ench:[{id:9s,lvl:3s}]}}},{Id:\"second-trial-blade\",Slot:13,Chance:2000,Min:1,Max:1,Item:{Name:\"minecraft:netherite_sword\",Damage:0s,tag:{display:{Name:'Oath of the Right Hand'},ench:[{id:9s,lvl:2s},{id:17s,lvl:2s}]}}}]}",
+    "interpretation": "Each entry rolls independently; both swords ~4% jointly. On selection clone Item compound and add Slot (byte) and Count (byte) from the selected bounded count."
+  }
 }
