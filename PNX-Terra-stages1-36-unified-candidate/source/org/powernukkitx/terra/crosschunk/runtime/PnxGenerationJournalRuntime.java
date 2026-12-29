@@ -5,6 +5,8 @@ import org.powernukkitx.level.generator.ChunkGenerationState;
 import org.powernukkitx.level.LevelLifecycleHooks;
 import org.powernukkitx.level.format.IChunk;
 import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
+import org.powernukkitx.terra.crosschunk.identity.GenerationPolicyReceipt;
+import org.powernukkitx.terra.crosschunk.identity.LoadedGenerationInputs;
 import org.powernukkitx.terra.crosschunk.journal.PlacementJournal;
 import org.powernukkitx.terra.crosschunk.finalize.ChunkFinalizationCoordinator;
 import org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler;
@@ -69,10 +71,30 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     }
 
     public static PnxGenerationJournalRuntime open(Path directory,Level level,int dimensionId)throws IOException{
+        return open(directory,level,dimensionId,null);
+    }
+
+    /** Explicit foundation for an independently prebound world. The caller must
+     * provide revalidated evidence tied to the exact loaded pack object, and
+     * prove fresh-world provenance before publishing the receipt. No caller
+     * may use this method to stamp or automatically migrate an existing world. */
+    public static PnxGenerationJournalRuntime openPolicyBound(Path directory,Level level,int dimensionId,
+            LoadedGenerationInputs.Evidence evidence)throws IOException{
+        return open(directory,level,dimensionId,Objects.requireNonNull(evidence,"verified generation inputs"));
+    }
+
+    private static PnxGenerationJournalRuntime open(Path directory,Level level,int dimensionId,
+            LoadedGenerationInputs.Evidence evidence)throws IOException{
         Objects.requireNonNull(directory,"directory");Objects.requireNonNull(level,"level");
         String worldKey=level.getName()+"|"+level.getSeed()+"|dimension="+dimensionId;
-        Path wal=directory.resolve(sha256(worldKey)+".pnxterra.wal");
-        PnxGenerationJournalRuntime runtime = new PnxGenerationJournalRuntime(worldKey,level,new PlacementJournal(wal));
+        String worldHash=sha256(worldKey);
+        Path wal=directory.resolve(worldHash+".pnxterra.wal");
+        PlacementJournal journal=evidence==null?new PlacementJournal(wal):PlacementJournal.openPolicyBound(wal,
+                new GenerationPolicyReceipt.Identity(worldHash,evidence.packSha256(),evidence.addonsSha256(),
+                        evidence.configSha256(),evidence.engineSemanticsSha256()));
+        PnxGenerationJournalRuntime runtime;
+        try{runtime=new PnxGenerationJournalRuntime(worldKey,level,journal);}
+        catch(RuntimeException|Error failure){try{journal.close();}catch(IOException close){failure.addSuppressed(close);}throw failure;}
         try {
             PlacementJournal.JournalStats journalStats = runtime.journal.stats();
             LOGGER.log(System.Logger.Level.INFO,
