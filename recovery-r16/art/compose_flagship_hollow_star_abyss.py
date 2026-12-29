@@ -25,7 +25,7 @@ RELICS={
 
 def compose(source,output,proof):
     profile_errors=validate_source_profiles()
-    assert not profile_errors, f\"source profile validation failed: {profile_errors}\"
+    assert not profile_errors, f"source profile validation failed: {profile_errors}"
     assert tree(source)==(BASE,1591) and not output.exists() and not proof.exists()
     shutil.copytree(source,output);proof.mkdir()
     v=abyss();clear=clear_supported_paths(v);assert clear['applied'],clear
