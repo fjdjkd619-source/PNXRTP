@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
   "structure": {
-    "id": "fantasy_eclipse_necropolis",
+    "id": "fantasy_sky_burial",
     "name": "Eclipse Necropolis",
     "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
   },
