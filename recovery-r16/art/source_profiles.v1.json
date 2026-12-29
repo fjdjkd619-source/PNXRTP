@@ -243,17 +243,24 @@
     {
       "profileId": "stormglass_observatory",
       "sourcePath": "recovery-r16/art/flagship_stormglass_observatory.py",
-      "gitBlobSha1": "9285293457e3326c75ea945326a146f340abfde6",
+      "gitBlobSha1": "11e93c7f4eed450278ba3617523a82e316d4f955",
       "featureRootId": "fantasy_ashen_sky_observatory",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/stormglass_observatory.v1.authoring.json",
       "expectedChestCount": 6,
       "evidence": {
-        "status": "draft_unaccepted",
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=669",
+          "route_goals=17/17 walkable and reachable",
+          "occupied_nonair=175818",
+          "three-depth zodiac entrance archivolts with brass relief; distinct astronomer/alchemist furniture"
+        ],
         "claims": [
-          "source tracked",
-          "author-side loot companion present",
-          "not native/client artistic acceptance"
+          "synthetic author geometry only",
+          "no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
     },
