@@ -1429,7 +1429,7 @@
     {
       "profileId": "orichalcum_orrery",
       "sourcePath": "recovery-r16/art/flagship_orichalcum_orrery.py",
-      "gitBlobSha1": "bf39d27684306bfe530469c41cbc8958f57445f5",
+      "gitBlobSha1": "e5c8d6e2f92bf98b2fe6478d46c7515f00a4f337",
       "featureRootId": "fantasy_orichalcum_orrery",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/orichalcum_orrery.v1.authoring.json",
@@ -1439,16 +1439,17 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=343",
-          "route_goals=12/12 walkable and reachable",
-          "dimensions=133x117x136; explicit_cells=264712; occupied_nonair=235086",
-          "two exact repeated row SHA256 0a5e6e3ab255e16b4dd5cc0c26bfe3c827b4e0200bca8dc5ac65673d956a05a1",
-          "negative disconnected rejected; water breach control applicable only on Blueglass",
-          "exterior and cutaway inspected from exact generated cell geometry"
+          "terrain_clearance_applied=true; failed=[]; added=353",
+          "route_goals=14/14 walkable and reachable",
+          "dimensions=133x117x136; explicit_cells=267266; occupied_nonair=236528",
+          "occupied_bounds=[-66,-15,-66,66,101,69]",
+          "two exact repeated row SHA256 b3b3dd57fe1da25dcc7a6083a89b793f82f525cb09eba7d52116a6586d04f19e",
+          "negative disconnected rejected",
+          "Real spiral route into upper observatory, covered high gallery and layered tower reliefs, furnished cartographer stations, another accessible side crypt study; exterior/cut actual voxel geometry."
         ],
         "claims": [
           "synthetic author geometry only",
-          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+          "preserved five chest identities and one existing spawner holder; not native acceptance"
         ]
       }
     },
@@ -1917,6 +1918,60 @@
           "two exact repeated row SHA256 4148c72e16f406ac3853025b111198e45bad8e908e17f284e33281dbefda5e6d",
           "negative disconnected rejected",
           "Four individually shaped lantern-market workshops, central amphitheatrical street, raised residential gallery, real bridge and stairs, two stacked giant decorative lanterns with extra projecting facades, secret reserve. Actual exterior and cross-section viewed."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "onyx_ivory_stratagem_court",
+      "sourcePath": "recovery-r16/art/flagship_onyx_ivory_stratagem_court.py",
+      "gitBlobSha1": "defa4627dc48ef76d8544e5d70729e6469c48c0b",
+      "featureRootId": "fantasy_onyx_ivory_stratagem_court",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/onyx_ivory_stratagem_court.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=250",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=91x38x75; explicit_cells=53522; occupied_nonair=48569",
+          "occupied_bounds=[-45,-8,-37,45,29,37]",
+          "two exact repeated row SHA256 ffb39ce2985cc3d27411f93d6cbf00822d7859f4a4a624e5cad00b2c11248d27",
+          "negative disconnected rejected",
+          "Giant chess-inspired monumental board, four differently shaped pieces (castellated rook, sculpted knight, mitred bishop, open crown queen), detailed side cloisters, manuscript halls, accessible raised strategy balcony, hidden archive. Actual exterior and cut viewed."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "hearthroot_feast_hall",
+      "sourcePath": "recovery-r16/art/flagship_hearthroot_feast_hall.py",
+      "gitBlobSha1": "a0b8059fbc094da934321db7f5c747334d8bfaef",
+      "featureRootId": "fantasy_hearthroot_feast_hall",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/hearthroot_feast_hall.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=198",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=79x43x75; explicit_cells=47175; occupied_nonair=42911",
+          "occupied_bounds=[-39,-8,-38,39,34,36]",
+          "two exact repeated row SHA256 ed7c4ba15e1d443f925a5eb78ddf7e48b897390dffba04336e4809263b028881",
+          "negative disconnected rejected",
+          "Giant hollow cauldron with sculpted metal rim, handles and solid glass rising finials, curved banquet hall, massive root ribs and irregular foliage, separately furnished bakehouse/dormitory, high spectator gallery, lower pantry. Actual exterior and cut viewed."
         ],
         "claims": [
           "synthetic author geometry only",
