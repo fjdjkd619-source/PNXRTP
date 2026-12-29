@@ -562,7 +562,7 @@
     {
       "profileId": "nacre_canopy_conservatory",
       "sourcePath": "recovery-r16/art/flagship_nacre_canopy_conservatory.py",
-      "gitBlobSha1": "b05dd5677c1dd5fdd178a5ef5794d26b20b1dc74",
+      "gitBlobSha1": "41ef42f1006cf60a7e47761bf0807bb135851c97",
       "featureRootId": "fantasy_nacre_canopy_conservatory",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/nacre_canopy_conservatory.v1.authoring.json",
@@ -572,10 +572,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=83; exposed lateral or bottom faces=0",
-          "terrain_clearance_applied=true; failed=[]; added=266",
-          "route_goals=8/8 walkable and reachable",
-          "dimensions=69x34x65; explicit_cells=42596; occupied_nonair=34792",
-          "three-lobed glazed orchid shell, seed bank and raised botanical workrooms, real basins and reachable canopy walkway"
+          "terrain_clearance_applied=true; failed=[]; added=292",
+          "route_goals=10/10 walkable and reachable (8+2)",
+          "dimensions=81x36x69; explicit_cells=51608; occupied_nonair=41930",
+          "deep redesign: distinctive stone portico with rose window and roof towers; raised glass ribs, west flower porch and east round seed archive, six layered botanical displays, original reachable canopy walkway retained",
+          "authored isometric and low-cutaway geometry rendered and visually inspected before final flower-bed pass; native/client/final artistic acceptance open"
         ],
         "claims": [
           "synthetic author geometry only",
