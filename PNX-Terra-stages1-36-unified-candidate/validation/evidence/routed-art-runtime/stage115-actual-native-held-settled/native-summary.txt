@@ -1,0 +1,14 @@
+../stage115-final-settled/cold/actual-hook-cold.log:>   20:19:13 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_NATIVE_ENVELOPE_SETTLED_HELD_PASS owners=4 boundary=8 nativeCells=2359296 direct=24 causal=48 actorCausal=48 ACK=0 all held pins=12 effects=c27a630a03c07b5bcff7e0248310ccb4f12f06f6f59b25259d5c38c6c0ba59c1
+../stage115-final-settled/running-reopen/actual-hook-cold.log:  20:19:28 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_NATIVE_ENVELOPE_SETTLED_COLD_OBSERVATION_PASS owners=4 boundary=8 nativeCells=2359296 ACK=0 all held pins=0 no replay effects=c27a630a03c07b5bcff7e0248310ccb4f12f06f6f59b25259d5c38c6c0ba59c1
+  20:20:29 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_NATIVE_ENVELOPE_SETTLED_MUTATION_REFUSED owners=4 boundary=8 ACK=0 all held pins=0 no replay
+MUTATED_FRONTIER_CELL 272,-64,288 minecraft:bedrock -> minecraft:stone same receipt
+>   20:21:15 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_NATIVE_ENVELOPE_SETTLED_SOURCE_MUTATION_REFUSED owners=4 boundary=8 nativeCells=2359296 rawBaseline=12 liveFinal=12 ACK=0 all held pins=12
+../stage115-legacy/seed/actual-hook.log:  20:21:43 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_GROUP_HOOK_CORE_PUBLICATION_PASS owners=4 boundary=8 rawCells=2359296 liveEqual=12/12 ACK=12 no reentry
+../stage115-legacy/cold/actual-hook-cold.log:  20:21:59 [main] [INFO] [NativeActualStorageGroupHookProbe]: ACTUAL_GROUP_HOOK_COLD_PASS owners=4 boundary=8 rawCells=2359296 liveEqual=12/12 ACK=12 no reentry
+RAW_NATIVE_ENVELOPE_SETTLED_PASS effects=c27a630a03c07b5bcff7e0248310ccb4f12f06f6f59b25259d5c38c6c0ba59c1 exteriorKnownKeys=392 ownerOtherKeys=96 ownerChangedCells=16 changedSections=8 changedHeightColumns=4 allHolds=12
+RAW_NATIVE_ENVELOPE_SETTLED_PASS effects=c27a630a03c07b5bcff7e0248310ccb4f12f06f6f59b25259d5c38c6c0ba59c1 exteriorKnownKeys=392 ownerOtherKeys=96 ownerChangedCells=16 changedSections=8 changedHeightColumns=4 allHolds=12
+RAW_NATIVE_ENVELOPE_PHYSICAL owners=4/4 frontier=8/8
+RAW_NATIVE_ENVELOPE_PHYSICAL owners=4/4 frontier=8/8
+RAW_NATIVE_ENVELOPE_PHASE_TRANSITION_PASS pending12 running12 unchangedKnownKeys=588 present=205 onlyPhaseMetadataChanged
+RAW_NATIVE_ENVELOPE_PHYSICAL owners=4/4 frontier=8/8
+Exception in thread "main" java.io.IOException: exterior section changed Owner[x=17, z=18],-4

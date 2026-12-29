@@ -17,9 +17,10 @@ import org.powernukkitx.terra.crosschunk.identity.GenerationPolicyReceipt;
 import org.powernukkitx.terra.crosschunk.journal.*;
 import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
 
-/** Marked native-envelope initial atomic checkpoint. Exterior is original
- * immutable terrain, never effect ownership or publication. This deliberately
- * has no settlement, graceful shutdown, activation or dispatch API. */
+/** Marked native-envelope checkpoint and held native effects. Exterior is
+ * immutable terrain, never effect ownership or publication. The diagnostic
+ * path may persist SETTLED while every member remains privately held; no ACK
+ * or publication authority. */
 public final class NativeFrontierCheckpoint {
     private static final String FLAG="pnxterra.privategroup.nativeEnvelopeOnlyTest";
     public record Member(String terrain,NativeFrozenTickCheckpoint.Proof ticks){
@@ -249,6 +250,30 @@ public final class NativeFrontierCheckpoint {
             }
             ColdBoundaryWalEvidence.verifyAgain(journal,source);return true;
         }
+        /** Independently predicted terrain supplied by the marked warm
+         * fixture, generated before any native effects. All exact members
+         * remain held after the actual synchronous native SETTLED write. */
+        public GenerationEnvelopePhaseReceipt settleForFixture(Map<ChunkPos,String> expected)throws Exception{
+            must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeSettledTest")&&runningObservation!=null,
+                    "marked SETTLED fixture required");
+            var expectedCopy=Map.copyOf(expected);var receipt=runningObservation.receipt();
+            String digest=settledDigest(receipt,members,expectedCopy);
+            org.powernukkitx.level.OwnedNormalUpdateBatch.BeforeFirstEffect witness=()->{
+                must(dispatchDrainedForFixture(),"native effects not drained");
+                var db=((LevelDBProvider)level.getProvider()).getStorage().getDb();
+                try(var snapshot=db.getSnapshot()){
+                    var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+                    for(var e:physical.entrySet())must(ColdPendingNativePreflight.terrainDigest(e.getKey(),e.getValue(),db,opt,false).equals(expectedCopy.get(e.getKey())),
+                            "independent final native terrain differs "+e.getKey());
+                }
+            };
+            var settled=nativeScope.settleEffectsDurable(digest,witness);
+            must(settled.equals(runningObservation.phase().settle(digest)),"unexpected SETTLED phase identity");
+            nativeScope.requireSettledHold(settled);
+            verifySettled(level,journal,world,requested,receipt,physical,members,expectedCopy,settled,true);
+            nativeScope.requireSettledHold(settled);
+            return settled;
+        }
         @Override public void close(){nativeScope.close();}
     }
     public static ColdLease reserveFixture(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
@@ -267,6 +292,72 @@ public final class NativeFrontierCheckpoint {
         }
     }
 
+    private static String settledDigest(InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Member> members,Map<ChunkPos,String> expected)throws IOException{
+        var hold=hold(receipt);
+        must(envelope(hold).equals(expected.keySet())&&expected.keySet().equals(members.keySet()),"incomplete independent final envelope");
+        try{
+            var digest=MessageDigest.getInstance("SHA-256");
+            digest.update("pnxterra-native-envelope-effect-settlement-v1\0".getBytes(StandardCharsets.US_ASCII));
+            digest.update(HexFormat.of().parseHex(hold.groupIdentity()));
+            for(var p:new TreeSet<>(expected.keySet())){
+                boolean owner=receipt.owners().owners().contains(p);String hash=expected.get(p);
+                must(hash!=null&&hash.matches("[0-9a-f]{64}")&&(owner||hash.equals(members.get(p).terrain())),"final exterior must equal independent baseline "+p);
+                digest.update(ByteBuffer.allocate(9).putInt(p.x()).putInt(p.z()).put((byte)(owner?1:0)).array());
+                digest.update(HexFormat.of().parseHex(hash));
+                digest.update(HexFormat.of().parseHex(NativeFrozenTickCheckpoint.memberIdentity(members.get(p).ticks())));
+            }
+            return HexFormat.of().formatHex(digest.digest());
+        }catch(NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
+    }
+    /** Cold independent observation of a held SETTLED checkpoint, not a lease,
+     * native replay or ACK. Expected final identity is rederived, not copied
+     * from the metadata under test. */
+    public static GenerationEnvelopePhaseReceipt observeSettledFixture(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+            InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<ChunkPos,String> expected)throws IOException{
+        var phase=GenerationEnvelopePhaseReceipt.pending(hold(receipt)).begin().settle(settledDigest(receipt,members,expected));
+        verifySettled(level,journal,world,requested,receipt,physical,members,expected,phase,false);
+        return phase;
+    }
+    private static void verifySettled(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
+            InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,
+            Map<ChunkPos,String> expected,GenerationEnvelopePhaseReceipt phase,boolean active)throws IOException{
+        marked(level);must(Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeSettledTest"),"marked SETTLED proof required");
+        var hold=hold(receipt);
+        must(phase.equals(GenerationEnvelopePhaseReceipt.pending(hold).begin().settle(settledDigest(receipt,members,expected)))
+                &&physical.keySet().equals(expected.keySet()),"independent SETTLED phase/shape differs");
+        var source=ColdBoundaryWalEvidence.readPending(journal,receipt.owners(),world,requested,receipt.reach());
+        receipt.verify(journal,world,requested,0,fixturePolicy(level,world),frontier(receipt.owners(),members));
+        var storage=((LevelDBProvider)level.getProvider()).getStorage();var db=storage.getDb();
+        try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            ColdPendingNativePreflight.verifyRawLimbo(db,opt,physical.keySet());
+            for(var e:physical.entrySet()){
+                var p=e.getKey();var c=e.getValue();var m=members.get(p);
+                boolean owner=receipt.owners().owners().contains(p);
+                must(level.getPhysicalChunkIfLoaded(p.x(),p.z())==c&&!c.isAvailable()&&!c.isInitiated()&&!c.isDiscarded()
+                    &&level.getChunkIfLoaded(p.x(),p.z())==null&&c.requireGenerationPublicationHold().equals(hold)&&c.hasGenerationCheckpointPin()==active
+                    &&c.hasPrivateColdGenerationRuntime()==(active&&owner)&&((active&&owner)||c.isColdHeldRuntimeContentFrozen())
+                    &&!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"settled role/hold/visibility changed "+p);
+                var extra=ColdPendingNativePreflight.compound(ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z()),1024*1024,"settled extra"),false);
+                must(LevelDBMigrationVersionStore.isRuntimeCurrent(extra)&&!extra.contains("pendingNormalTickBlocks")
+                    &&extra.toNetwork().equals(c.getExtraData().toNetwork())&&extra.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(hold.encode())
+                    &&extra.getString(InitialPhysicsNativeFrontierReceipt.EXTRA_DATA_KEY).equals(receipt.encode())
+                    &&extra.getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(phase.encode()),"raw/live SETTLED envelope receipt differs "+p);
+                byte[] ver=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.VERSION.getKey(p.x(),p.z()),1,"chunk version");
+                byte[] fin=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.CHUNK_FINALIZED_STATE.getKey(p.x(),p.z()),4,"finalization");
+                byte[] av=ColdPendingNativePreflight.required(db,opt,LevelDBKeyUtil.ACTOR_DIGEST_VERSION.getKey(p.x(),p.z()),1,"actor version");
+                byte[] actors=db.get(LevelDBActorStorage.getDigestKey(p.x(),p.z(),c.getDimensionData()),opt);
+                must(ver.length==1&&(ver[0]&255)==IChunk.VERSION&&fin.length==4&&ByteBuffer.wrap(fin).order(ByteOrder.LITTLE_ENDIAN).getInt()==2&&av.length==1&&av[0]==0&&actors!=null&&actors.length==0,"native SETTLED raw chunk/actor version "+p);
+                for(var unsupported:List.of(LevelDBKeyUtil.BLOCK_ENTITIES,LevelDBKeyUtil.ENTITIES,LevelDBKeyUtil.LEGACY_TERRAIN))
+                    must(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"native SETTLED unsupported actors/terrain "+p);
+                NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,opt,m.ticks());
+                must(ColdPendingNativePreflight.terrainDigest(p,c,db,opt,true).equals(expected.get(p))
+                    &&ColdPendingNativePreflight.terrainDigest(p,c,db,opt,false).equals(expected.get(p)),"raw/live independent SETTLED terrain differs "+p);
+            }
+        }
+        ColdBoundaryWalEvidence.verifyAgain(journal,source);
+        must(!level.hasQueuedNormalUpdatesForNativeEnvelope(hold,physical.values()),"SETTLED native queue changed");
+    }
     /** Independent exact full raw/live readback of held envelope, not a lease. */
     public static Observation observe(Level level,PlacementJournal journal,String world,Collection<ChunkPos> requested,
             InitialPhysicsNativeFrontierReceipt receipt,Map<ChunkPos,Chunk> physical,Map<ChunkPos,Member> members,Map<Chunk,Object> warmPins)throws IOException{

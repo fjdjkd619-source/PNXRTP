@@ -3665,9 +3665,10 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private final GenerationPublicationHold hold;
         private final Map<Long,Chunk> members;
         private final Thread ownerThread;
-        private boolean closed,activationPreparing,inspectionActive,dispatchActive;
+        private boolean closed,activationPreparing,inspectionActive,dispatchActive,settlementAttempted,settling;
         private OwnedNormalUpdateBatch batch;
-        private GenerationEnvelopePhaseReceipt runningPhase;
+        private GenerationEnvelopePhaseReceipt runningPhase,requestedSettled,settledPhase;
+        private OwnedNormalUpdateBatch.BeforeFirstEffect settlementWitness;
         private ColdNativeEnvelopeReservation(Level level,GenerationPublicationHold hold,Map<Long,Chunk> members,Thread ownerThread){
             this.level=level;this.hold=hold;this.members=members;this.ownerThread=ownerThread;
         }
@@ -3735,7 +3736,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             for(var e:members.entrySet()){
                 var c=e.getValue();
                 if(c.getIndex()!=e.getKey()||level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())!=c||c.isAvailable()||c.isInitiated()
-                        ||!runningPhase.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY))
+                        ||!(settledPhase==null?runningPhase:settledPhase).encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY))
                         ||!(isEffectRole(c)?c.matchesPrivateColdGenerationRuntime(this,hold):c.matchesColdNativeEnvelopeCheckpoint(this,hold)))
                     throw new IllegalStateException("Envelope role/phase changed during inspection");
             }
@@ -3756,8 +3757,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         }
         private <T> T inDispatchRuntime(java.util.concurrent.Callable<T> operation)throws Exception{
             requireDispatchRoles();
-            if(level.nativeEnvelopeAccess.get()!=null||level.coldGenerationAccess.get()!=null)
-                throw new IllegalStateException("Nested native envelope dispatch");
+            if(settlementAttempted||level.nativeEnvelopeAccess.get()!=null||level.coldGenerationAccess.get()!=null)
+                throw new IllegalStateException("Nested or sealed native envelope dispatch");
             level.nativeEnvelopeAccess.set(this);
             try{T result=operation.call();requireDispatchRoles();return result;}
             finally{level.nativeEnvelopeAccess.remove();}
@@ -3803,6 +3804,49 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                 throw new IllegalStateException("Native envelope normal effects remain queued");
             return true;
         }
+        /** One same-scope held SETTLED checkpoint, only after the actual
+         * exact owner batch is drained and the independent effect witness has
+         * accepted the final state. A failed/uncertain sync stays quarantined.
+         * No WAL ACK, ordinary init or hold release is available here. */
+        public GenerationEnvelopePhaseReceipt settleEffectsDurable(String effectsSha256,
+                OwnedNormalUpdateBatch.BeforeFirstEffect verifyFinal)throws Exception{
+            requireDispatchRoles();Objects.requireNonNull(verifyFinal,"independent final witness");
+            if(settlementAttempted||level.nativeEnvelopeAccess.get()!=null||level.coldGenerationAccess.get()!=null
+                    ||!effectsDrained()||!(level.getProvider() instanceof LevelDBProvider provider))
+                throw new IllegalStateException("Native envelope not ready for held settlement");
+            requestedSettled=runningPhase.settle(effectsSha256);settlementAttempted=true;settlementWitness=verifyFinal;
+            verifyFinal.run();
+            settling=true;level.nativeEnvelopeAccess.set(this);
+            try{
+                requireSettlementAdmission();
+                var phase=provider.getStorage().writePrivateNativeEnvelopeSettledDurable(this);
+                if(!phase.equals(requestedSettled))throw new java.io.IOException("Unexpected durable SETTLED identity");
+                settledPhase=phase;requireActivatedRoles();
+                return phase;
+            }finally{level.nativeEnvelopeAccess.remove();settling=false;}
+        }
+        @ApiStatus.Internal
+        public void requireSettlementAdmission(){
+            requireThread();
+            if(!settlementAttempted||!settling||settledPhase!=null||requestedSettled==null||level.nativeEnvelopeAccess.get()!=this||!effectsDrained())
+                throw new IllegalStateException("Inactive native envelope held settlement admission");
+        }
+        @ApiStatus.Internal public List<Chunk> settlementMembers(){requireSettlementAdmission();return List.copyOf(members.values());}
+        @ApiStatus.Internal public List<Chunk> settlementEffectOwners(){
+            requireSettlementAdmission();return effectOwners().values().stream().map(c->(Chunk)c).toList();
+        }
+        @ApiStatus.Internal public GenerationPublicationHold settlementHold(){requireSettlementAdmission();return hold;}
+        @ApiStatus.Internal public GenerationEnvelopePhaseReceipt settlementRunning(){requireSettlementAdmission();return runningPhase;}
+        @ApiStatus.Internal public GenerationEnvelopePhaseReceipt settlementRequested(){requireSettlementAdmission();return requestedSettled;}
+        @ApiStatus.Internal public void verifySettlementWitnessBeforeSync()throws Exception{
+            requireSettlementAdmission();settlementWitness.run();requireSettlementAdmission();
+        }
+        /** Independently verified durable SETTLED remains private and held. */
+        public void requireSettledHold(GenerationEnvelopePhaseReceipt expected){
+            requireActivatedRoles();
+            if(settling||settledPhase==null||!settledPhase.equals(expected)||!effectsDrained())
+                throw new IllegalStateException("Native envelope SETTLED proof missing");
+        }
         public void finishEffectOwnerInspection(){
             requireInspection();
             for(var c:members.values())if(isEffectRole(c))c.cancelColdGenerationActivation(this);
@@ -3845,7 +3889,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
     @ApiStatus.Internal
     public boolean allowsNativeEnvelopeEffectWrite(Chunk c,BlockState next,int layer){
         var scope=nativeEnvelopeAccess.get();
-        if(scope==null||!scope.ownsDispatchRole(c)||scope.batch==null||layer!=0||!Set.of(BlockID.AIR,BlockID.STONE,BlockID.GRAVEL).contains(next.getIdentifier()))return false;
+        if(scope==null||!scope.ownsDispatchRole(c)||scope.batch==null||scope.settlementAttempted||layer!=0||!Set.of(BlockID.AIR,BlockID.STONE,BlockID.GRAVEL).contains(next.getIdentifier()))return false;
         var actor=ownedVerticalGravelTick.get();
         return ownedNormalEffect.get()==scope.batch||actor!=null&&actor.batch()==scope.batch;
     }

@@ -1035,3 +1035,6 @@ Exact private geometry and six authored chance tables, actual natural terrain ro
 
 ### Stage114 — real restricted V2 native dispatch
 Actual positive native normal24, causal48, actor48, eight landed, all12 native live final and raw baseline exact, exterior8 immutable, no ACK/settlement. Late WAL mutation after queue admission before first native callback refused zero native effects. Independent stopped raw588 known keys unchanged except phase; reopened RUNNING cannot replay. Legacy V3 full ACK12 passes. Next atomic held SETTLED and independently proven release. Art source drafts separate; exact19 profile source validator green, registry stale expected list detected and agent fixed pending independent rerun.
+
+### Stage115 — actual held SETTLED physical persistence
+Exact owner4 effect native serialization + all12 phase atomic sync; cold real restart verified raw/live final and immutable exterior, exact16 block and4 heightmap changes; two real negative controls (physical exterior mutation after SETTLED, changed WAL after dispatch before sync) refused; legacy V3 ACK12 green. ACK0, no hold release. Next exact bounded envelope ACK, partial ACK recovery and publication fencing.

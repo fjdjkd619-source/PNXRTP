@@ -547,6 +547,98 @@ public final class LevelDBStorage {
         return running;
     }
 
+    /** Exact same-live V2 held settlement. Serialize only actual effect
+     * owners; exterior receives the common phase metadata only, never
+     * rewritten terrain/ticks/actors. Every change is one synchronous batch.
+     * The caller still owes independent native proof, ACK and release. */
+    public synchronized GenerationEnvelopePhaseReceipt writePrivateNativeEnvelopeSettledDurable(
+            Level.ColdNativeEnvelopeReservation reservation)throws Exception{
+        var group=reservation.settlementMembers();
+        var owners=reservation.settlementEffectOwners();
+        var hold=reservation.settlementHold();
+        var running=reservation.settlementRunning();
+        var settled=reservation.settlementRequested();
+        if(group.size()!=hold.owners().size()||owners.size()!=hold.effectOwners().size()
+                ||!hold.isNativeEnvelope()||!settled.equals(running.settle(settled.effectsSha256())))
+            throw new IOException("Incomplete native envelope settlement roles");
+        if(!(group.getFirst().getProvider() instanceof LevelDBProvider provider)||provider.getStorage()!=this)
+            throw new IOException("Foreign native envelope storage");
+        var level=group.getFirst().getLevel();
+        var metadata=new HashMap<Chunk,CompoundTag>();
+        try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            for(var c:group){
+                if(c.getProvider()!=provider||c.getLevel()!=level||!c.requireGenerationPublicationHold().equals(hold))
+                    throw new IOException("Foreign native envelope member during settlement");
+                byte[] key=LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData());
+                byte[] raw=db.get(key,opt);
+                if(raw==null||raw.length==0||raw.length>1024*1024)throw new IOException("Missing native RUNNING settlement metadata");
+                try(var input=new ByteArrayInputStream(raw);var reader=NbtUtils.createReader(input)){
+                    Object value=reader.readTag();
+                    if(!(value instanceof NbtMap map)||input.available()!=0||!map.equals(c.getExtraData().toNetwork())
+                            ||!running.encode().equals(c.getExtraData().getString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY)))
+                        throw new IOException("Native raw/live phase metadata not exact RUNNING");
+                    metadata.put(c,c.getExtraData().copy().putString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY,settled.encode()));
+                }
+            }
+        }
+        for(var c:owners){
+            validatePrivateGenerationParticipant(c,provider,level);
+            if(!c.getEntities().isEmpty()||!c.getBlockEntities().isEmpty())throw new IOException("Native envelope dry settlement has actor data");
+        }
+        if(!pendingActorDeletions.isEmpty())throw new IOException("Uncertified actor deletion before native envelope settlement");
+        var snapshots=new ArrayList<GroupSaveState>();
+        try(var batch=createBatch()){
+            for(var c:owners){
+                var biome=c.getBiomeState();long bv=biome.hasStorageChanges()?biome.getStorageChangeVersion():-1;
+                var scheduled=c.getBlockUpdateScheduler();long sv=scheduled.hasStorageChanges()?scheduled.getStorageChangeVersion():-1;
+                var random=c.getRandomBlockUpdateScheduler();long rv=random.hasStorageChanges()?random.getStorageChangeVersion():-1;
+                c.setChanged(false);
+                LevelDBChunkSerializer.INSTANCE.serializeGenerationCheckpoint(batch,c);
+                writeChunkActorData(batch,c,true);
+                var md=prepareChunkMetaData(batch,c);
+                snapshots.add(new GroupSaveState(c,bv,sv,rv,md));
+            }
+            // Override the effect-owner serialized RUNNING metadata within
+            // this same batch. The remaining members receive only this key.
+            for(var c:group){
+                if(!metadata.get(c).copy().putString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY,running.encode()).toNetwork().equals(c.getExtraData().toNetwork()))
+                    throw new IOException("Native envelope metadata changed during serialization");
+                batch.put(LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData()),LevelDBChunkSerializer.INSTANCE.writeBigEndian(metadata.get(c)));
+            }
+            reservation.verifySettlementWitnessBeforeSync();
+            if(!pendingActorDeletions.isEmpty())throw new IOException("Actor deletions changed during native envelope settlement");
+            writeLevelChunkMetaDataDictionary(batch);
+            writeBatch(batch,true);
+        }catch(Exception|Error failure){
+            levelChunkMetaDataDictionary.markDirty();
+            for(var c:owners)c.setChanged(true);
+            throw failure;
+        }
+        // Never restore RUNNING after a potentially committed SETTLED.
+        for(var c:group)c.getExtraData().putString(GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY,settled.encode());
+        for(var state:snapshots){
+            IChunk c=state.chunk();
+            if(state.biomeVersion()>=0)c.getBiomeState().markStorageSaved(state.biomeVersion());
+            if(state.scheduledVersion()>=0)c.getBlockUpdateScheduler().markStorageSaved(state.scheduledVersion());
+            if(state.randomVersion()>=0)c.getRandomBlockUpdateScheduler().markStorageSaved(state.randomVersion());
+            if(state.metadata()!=null)c.setLevelChunkMetaData(state.metadata());
+        }
+        try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            for(var c:group){
+                var raw=db.get(LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(c.getX(),c.getZ(),c.getDimensionData()),opt);
+                if(raw==null||raw.length==0||raw.length>1024*1024)throw new IOException("Missing native SETTLED readback");
+                try(var input=new ByteArrayInputStream(raw);var reader=NbtUtils.createReader(input)){
+                    Object value=reader.readTag();
+                    if(!(value instanceof NbtMap map)||input.available()!=0||!map.equals(metadata.get(c).toNetwork())||!map.equals(c.getExtraData().toNetwork()))
+                        throw new IOException("Native SETTLED phase readback differs");
+                }
+            }
+        }
+        return settled;
+    }
+
     private record GroupSaveState(IChunk chunk, long biomeVersion, long scheduledVersion,
                                   long randomVersion, LevelChunkMetaData metadata) {}
 

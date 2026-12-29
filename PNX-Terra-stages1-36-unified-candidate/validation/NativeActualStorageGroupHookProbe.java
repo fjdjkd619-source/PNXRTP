@@ -37,6 +37,8 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
     static final boolean ENVELOPE_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeMutationTest");
     static final boolean ENVELOPE_RUNNING=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeRunningTest");
     static final boolean ENVELOPE_DISPATCH=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeDispatchTest");
+    static final boolean ENVELOPE_SETTLED=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeSettledTest");
+    static final boolean ENVELOPE_SETTLED_SOURCE_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeSettledSourceMutationTest");
     static final boolean ENVELOPE_DISPATCH_MUTATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeDispatchMutationTest");
     static final boolean ENVELOPE_ACTIVATION=Boolean.getBoolean("pnxterra.privategroup.nativeEnvelopeActivationTest");
     static final boolean RECEIPT_ONLY=Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptOnlyTest");
@@ -203,6 +205,21 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
                 }
                 if(ENVELOPE_RUNNING&&Files.exists(Path.of(".native-envelope-running-reopen"))){
                     var hold=physical.firstEntry().getValue().requireGenerationPublicationHold();
+                    if(ENVELOPE_SETTLED){
+                        var expected=readIndependentFinal();
+                        if(Files.exists(Path.of(".native-envelope-settled-mutation"))){
+                            try{NativeFrontierCheckpoint.observeSettledFixture(level,j,world,REQUESTED,receipt,physical,members,expected);throw new AssertionError("altered SETTLED frontier accepted");}
+                            catch(IOException refused){yes(refused.getMessage().contains("raw/live independent SETTLED terrain differs"),"unexpected SETTLED mutation refusal "+refused);}
+                            yes(j.stats().appliedChunkCount()==0&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"altered SETTLED escaped cold hold");
+                            getLogger().info("ACTUAL_NATIVE_ENVELOPE_SETTLED_MUTATION_REFUSED owners=4 boundary=8 ACK=0 all held pins=0 no replay");return;
+                        }
+                        var settled=NativeFrontierCheckpoint.observeSettledFixture(level,j,world,REQUESTED,receipt,physical,members,expected);
+                        try(var unexpected=NativeFrontierCheckpoint.reserveFixture(level,j,world,REQUESTED,receipt,physical,members)){throw new AssertionError("SETTLED admitted as PENDING "+unexpected.proof());}
+                        catch(IOException refused){
+                            yes(refused.getMessage().contains("raw/live envelope phase mismatch"),"unexpected SETTLED PENDING refusal "+refused);}
+                        yes(j.stats().appliedChunkCount()==0&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&!c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"SETTLED escaped cold hold");
+                        getLogger().info("ACTUAL_NATIVE_ENVELOPE_SETTLED_COLD_OBSERVATION_PASS owners=4 boundary=8 nativeCells=2359296 ACK=0 all held pins=0 no replay effects="+settled.effectsSha256());return;
+                    }
                     var running=org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.pending(hold).begin();
                     yes(physical.values().stream().allMatch(c->c.getExtraData().getString(org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY).equals(running.encode())),"not exact hydrated RUNNING receipt");
                     try(var unexpected=NativeFrontierCheckpoint.reserveFixture(level,j,world,REQUESTED,receipt,physical,members)){throw new AssertionError("RUNNING admitted for PENDING replay "+unexpected.proof());}
@@ -338,6 +355,11 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             getLogger().info("ACTUAL_NATIVE_ENVELOPE_DISPATCH_LATE_SOURCE_REFUSED direct=0 actorCausal=0 nativeCells=2359296 rawLiveBaseline=12 ACK=0 all held pins=12");
         }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
     }
+    static Map<ChunkPos,String> readIndependentFinal()throws IOException{
+        var expected=new TreeMap<ChunkPos,String>();for(String row:Files.readAllLines(Path.of("independent-final.tsv"))){
+            var f=row.split("\\t");yes(f.length==3&&expected.put(new ChunkPos(Integer.parseInt(f[0]),Integer.parseInt(f[1])),f[2])==null,"independent TSV duplicate/invalid");}
+        return Map.copyOf(expected);
+    }
     void observeEnvelopeDispatch(Level level,HookGenerator gen,NativeFrontierCheckpoint.ColdLease lease,org.powernukkitx.level.OwnedNormalUpdateBatch batch,Map<ChunkPos,Chunk> physical,int round){
         try{
             if(!lease.dispatchDrainedForFixture()){
@@ -362,6 +384,30 @@ public final class NativeActualStorageGroupHookProbe extends PluginBase {
             }
             yes(altered==4&&gen.runtime.journal().stats().appliedChunkCount()==0,"no durable mutation or ACK before settlement");
             yes(batch.drained().join()==24&&batch.synchronousCascadesDrained().join()>0&&batch.actorCascadesProcessed()==48&&batch.actorCascadesPending()==0,"actual native effect accounting");
+            if(ENVELOPE_SETTLED){
+                if(ENVELOPE_SETTLED_SOURCE_MUTATION){
+                    var q=new TreeSet<>(BOUNDARY).getFirst();int x=q.x()*16+8,z=q.z()*16+8;
+                    var j=gen.runtime.journal();var world=gen.runtime.worldKey();
+                    j.appendPlacement(new PlacementRecord(new PlacementKey(world,20261228,q,"private_group_fixture","after_dispatch_before_settlement_mutation",x,80,z,0,2),
+                            List.of(new BlockWrite(x,80,z,0,PnxBlockStateCodec.encode(org.powernukkitx.block.BlockAir.STATE))),List.of(),List.of()));
+                    try{lease.settleForFixture(expected);throw new AssertionError("altered source admitted SETTLED");}
+                    catch(IOException|IllegalStateException refused){
+                        String reason=refused.toString();
+                        yes(reason.contains("Read-only WAL boundary differs from receipt")||reason.contains("Cold boundary evidence changed")||reason.contains("Incomplete or changed bidirectional owner closure"),"unexpected source settlement refusal "+reason);}
+                    var baseline=new TreeMap<ChunkPos,String>();
+                    for(var row:Files.readAllLines(Path.of("native-envelope-pending.tsv")).subList(1,13)){var f=row.split("\\t");baseline.put(new ChunkPos(Integer.parseInt(f[0]),Integer.parseInt(f[1])),f[2]);}
+                    for(var e:physical.entrySet()){
+                        var p=e.getKey();var c=e.getValue();
+                        yes(hash(c,false,true).equals(baseline.get(p))&&hash(c,false,false).equals(expected.get(p)),"source mutation changed durable or predicted live state "+p);
+                        yes(c.hasGenerationCheckpointPin()&&c.hasPersistentGenerationPublicationHold()&&!c.isAvailable()&&!c.isInitiated()&&org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.decode(c.getExtraData().getString(org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.EXTRA_DATA_KEY)).phase()==org.powernukkitx.level.format.GenerationEnvelopePhaseReceipt.Phase.RUNNING,"source mutation escaped RUNNING hold");
+                    }
+                    yes(j.stats().appliedChunkCount()==0,"source mutation caused ACK");
+                    getLogger().info("ACTUAL_NATIVE_ENVELOPE_SETTLED_SOURCE_MUTATION_REFUSED owners=4 boundary=8 nativeCells=2359296 rawBaseline=12 liveFinal=12 ACK=0 all held pins=12");return;
+                }
+                var settled=lease.settleForFixture(expected);
+                yes(gen.runtime.journal().stats().appliedChunkCount()==0&&physical.values().stream().allMatch(c->c.hasPersistentGenerationPublicationHold()&&c.hasGenerationCheckpointPin()&&!c.isAvailable()&&!c.isInitiated()),"native SETTLED changed ACK or hold");
+                getLogger().info("ACTUAL_NATIVE_ENVELOPE_SETTLED_HELD_PASS owners=4 boundary=8 nativeCells=2359296 direct=24 causal=48 actorCausal=48 ACK=0 all held pins=12 effects="+settled.effectsSha256());return;
+            }
             getLogger().info("ACTUAL_NATIVE_ENVELOPE_DISPATCH_PASS owners=4 boundary=8 nativeCells=2359296 direct="+batch.drained().join()+" causal="+batch.synchronousCascadesDrained().join()+" actorCausal="+batch.actorCascadesProcessed()+" ACK=0 rawBaseline=12 liveFinal=12 all held pins=12 no durable settlement");
         }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
     }
