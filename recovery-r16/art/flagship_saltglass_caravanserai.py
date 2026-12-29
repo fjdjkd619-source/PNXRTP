@@ -11,9 +11,16 @@ CHESTS={
 SPAWNERS={}
 
 def caravanserai():
-    v=Voxels(radius=42,low=-12,high=40)
+    v=Voxels(radius=55,low=-12,high=58)
+    # weathered sandstone terraces and patterned courtyard paving
+    for yy,r in ((-9,24),(-6,29),(-3,32)):
+        v.octagon(0,0,yy,yy+2,r,SAND)
     v.box(-30,-3,-23,30,0,23,SAND)
-    v.box(-29,0,-22,29,0,22,STONE)
+    v.box(-29,0,-22,29,0,22,SAND)
+    for x in range(-28,29):
+        for z in range(-21,22):
+            if (abs(x)%6 in (0,1) and abs(z)%6 in (0,1)):v.set(x,0,z,BRICK)
+            elif (x*7+z*13)%17==0:v.set(x,0,z,'yellow_terracotta')
     # Distinct geometric courtyard pattern and sunken concealed spring chamber.
     mosaic(v,0,0,0,10,SAND,PRISM)
     v.box(-9,-8,8,9,-4,21,DARK)
@@ -43,9 +50,25 @@ def caravanserai():
             v.octagon(cx,cz,2,8,r+1,SAND,r-1)
             v.octagon(cx,cz,2,7,r-1,AIR)
             v.octagon(cx,cz,8,8,r+2,IVORY,r)
-            for y in range(9,h+1):
-                rr=max(1,round((r+1)*(h+1-y)/(h-8)))
-                v.disk(cx,cz,y,y,rr,color,max(1,rr-2))
+            # west: ribbed onion domes; east: tapered crenellated desert-house terraces
+            if cx<0:
+                last=r+1
+                for y in range(9,h+1):
+                    t=(y-9)/max(1,h-9);rr=max(2,round((r+1)*(1-t)**0.8+2*math.sin(math.pi*t)))
+                    v.disk(cx,cz,y,y,rr,color,max(1,rr-2))
+                    if rr<last:v.disk(cx,cz,y,y,last,color,rr)
+                    for dx,dz in circle_points(cx,cz,rr):
+                        a=math.atan2(dz-cz,dx-cx)
+                        if abs(math.sin(a*6))<.32:v.set(dx,y,dz,IVORY)
+                    last=rr
+                v.disk(cx,cz,h,h,4,CUT)
+            else:
+                for y in range(9,h+1):
+                    rr=max(2,r+1-(y-8)//3)
+                    v.octagon(cx,cz,y,y,rr,SAND,max(1,rr-2))
+                    if y in (9,12,h):v.octagon(cx,cz,y,y,rr+1,BRICK,rr-1)
+                v.octagon(cx,cz,h,h,max(2,r+1-(h-8)//3),COPPER)
+                for dx,dz in ((2,2),(-2,2),(2,-2),(-2,-2)):v.column(cx+dx,cz+dz,h,h+2,CUT)
             v.disk(cx,cz,h+1,h+1,2,CUT);finial(v,cx,cz,h+2,GOLD)
             # Deep jambs on inner-facing entrance and external glazed niche
             edge=cx+(r+1 if cx<0 else -r-1)
@@ -68,6 +91,9 @@ def caravanserai():
             v.box(x-2,9,z-2,x+2,9,z+2,IVORY)
         v.box(x-2,9,-17,x+2,9,19,CUT)
         v.box(x-3,10,-17,x+3,10,19,color)
+        for z in range(-15,18,8):
+            v.box(x-3,10,z-2,x+3,10,z+2,IVORY)
+            v.box(x-2,11,z-1,x+2,11,z+1,color)
         for z in range(-14,18,4):v.set(x,11,z,GOLD)
         for z in (-11,-3,5,13):v.box(x,7,z,x,9,z,CUT);v.set(x,6,z,LIGHT)
     # Monumental iwan facade at the south: deep pointed entrance flanked
@@ -119,6 +145,76 @@ def caravanserai():
         for z in range(-19,20,5):
             v.box(x,1,z-1,x,2,z+1,CUT)
             v.set(x,3,z,PRISM if x<0 else COPPER)
+    # ornamental vaulted gateway: a tall recess with three levels of carved frame
+    for zz in (-25,-24,-23):
+        arch(v,0,2,zz,8,18,1,IVORY,GOLD)
+    for x in (-10,10):
+        for z in (-25,-23):pillar(v,x,z,2,23,COLUMN,BRICK)
+        v.box(x-3,21,-26,x+3,23,-22,IVORY)
+        for y in (5,10,15,20):
+            v.box(x-2,y,-26,x+2,y+2,-25,'orange_stained_glass')
+    v.box(-12,23,-26,12,24,-22,SAND)
+    for x in range(-10,11,4):v.box(x-1,24,-25,x+1,26,-23,PRISM);v.set(x,27,-24,GOLD)
+    # asymmetrical city-watch corner towers with exposed terraces, doors and access
+    for side in (-1,1):
+        cx=side*30;cz=side*11
+        v.octagon(cx,cz,-3,1,6,SAND)
+        v.octagon(cx,cz,2,18,5,BRICK,3)
+        v.octagon(cx,cz,2,17,3,AIR)
+        v.box(cx-2,2,cz+3,cx+2,5,cz+6,AIR)
+        for yy in (6,12,18):
+            v.octagon(cx,cz,yy,yy,6,IVORY,4)
+        for dx,dz in ((5,0),(-5,0),(0,5),(0,-5)):
+            pillar(v,cx+dx,cz+dz,2,18,COLUMN,BRICK)
+        v.octagon(cx,cz,18,19,6,IVORY)
+        for dx,dz in circle_points(cx,cz,5):
+            if (dx+dz)%3==0:v.column(dx,dz,20,22,BRICK)
+        v.octagon(cx,cz,19,19,3,COPPER)
+        v.box(cx-4,1,cz+6,cx+4,1,cz+9,SAND)
+        v.goal('watch tower '+str(side),cx,2,cz+2)
+    # market and relief gardens: foliage niches, fabric stalls and varied seating
+    for cx in (-6,6):
+        for z in (-2,7):
+            v.box(cx-2,0,z-2,cx+2,0,z+2,GARDEN)
+            v.column(cx,z,1,4,LOG);v.disk(cx,z,4,5,2,LEAF);v.set(cx,6,z,LEAF2)
+    for cx in (-7,7):
+        z=14
+        for x in (cx-2,cx+2):
+            for zz in (z-2,z+2):v.column(x,zz,1,5,LOG)
+        for zz in range(z-3,z+4):v.box(cx-3,5,zz,cx+3,5,zz,'orange_terracotta' if zz%2 else IVORY)
+        v.box(cx-2,1,z,cx+2,1,z+1,WOOD);v.set(cx,2,z,LANTERN)
+    # irregular dune-like outcrops and carved relief terraces surrounding outer walls
+    for side in (-1,1):
+        for z in (-16,1,17):
+            cx=side*33
+            for y in range(-7,1):
+                v.octagon(cx,z,y,y,max(2,8-(y+7)//2),SAND)
+            v.column(cx,z,1,4,LOG);v.disk(cx,z,4,5,2,LEAF)
+    stair(v,0,-34,0,-23,-4,0,width=5,m=SAND)
+    for z in range(-34,-22):
+        y=round((z+34)*4/11)-4
+        v.box(-2,-7,z,2,y-1,z,SAND)
+    # detailed royal gate upper niche and recessed outer stone reliefs
+    for x in (-7,7):
+        for y in range(7,18):
+            if y%3==0:v.box(x-1,y,-26,x+1,y,-26,PRISM)
+        v.box(x-1,17,-27,x+1,19,-26,IVORY)
+        v.set(x,18,-27,'orange_stained_glass')
+    for x in (-12,12):
+        v.box(x-4,2,-26,x+4,3,-24,SAND)
+        for dx in (-3,3):v.column(x+dx,-26,4,19,BRICK);v.set(x+dx,20,-26,LIGHT)
+    for side in (-1,1):
+        cx=side*30;cz=side*11
+        for z in range(cz-4,cz+5,4):
+            x=cx+side*5
+            v.box(x,7,z-1,x,10,z+1,'orange_stained_glass')
+            v.box(x+side,6,z-2,x+side,6,z+2,IVORY)
+            v.box(x+side,11,z-2,x+side,11,z+2,BRICK)
+    # caravan benches and wells distinguish separate guest quarters
+    for x in (-18,18):
+        for z in (-12,12):
+            v.box(x-2,2,z-1,x+2,2,z,WOOD);v.set(x-1,3,z,LANTERN)
+    v.goal('outer caravan stair',0,-3,-34)
     for name,x,y,z in [('Iwan road',0,1,-23),('Caravan gathering court',0,1,-4),('West shaded arcade',-11,2,-11),('East shaded arcade',11,2,-11),('Dyer room',-21,2,6),('Eastern lodgings',19,2,0),('Northern market',0,2,20),('Hidden cistern',0,-5,13)]:
         v.goal(name,x,y,z)
     for (x,y,z),(name,loot) in CHESTS.items():
