@@ -105,7 +105,7 @@
     },
     {
       "path": "recovery-r16/art/loot_tables/worldheart_suspended.v1.authoring.json",
-      "structureId": "fantasy_basalt_furnace",
+      "structureId": "fantasy_worldheart_suspended_forge",
       "name": "Suspended Worldheart Forge",
       "tableCount": 6,
       "entryCount": 18,
