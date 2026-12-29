@@ -1112,6 +1112,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "emberwadi_cliff_city",
+      "sourcePath": "recovery-r16/art/flagship_emberwadi_cliff_city.py",
+      "gitBlobSha1": "b037ffda1c76fb87cf84c7a0f65d1c72b3cde9df",
+      "featureRootId": "fantasy_emberwadi_cliff_city",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/emberwadi_cliff_city.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=149; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=551",
+          "route_goals=17/17 walkable and reachable",
+          "dimensions=125x54x73; explicit_cells=137945; occupied_nonair=103100",
+          "two exact repeated row SHA256 914151b12caf78e6bfc762f3e1348c04311b47d1629dc7193874a1dc59b06f78",
+          "negative disconnected and water breach rejected",
+          "large desert city embedded in an asymmetric stratified sandstone crescent, deep carved palace iwan, exposed double-level inhabited market terraces with actual staircases, distinct upper inn and shrine, oasis square and palms, rear service lane and underground founder chamber; actual exterior iterated and inspected"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
