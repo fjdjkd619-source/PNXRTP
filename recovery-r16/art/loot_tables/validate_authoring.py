@@ -22,6 +22,15 @@ TABLE_RE = ID_RE
 ENTRY_RE = ID_RE
 NATIVE_ENTRY_KEYS = {"Id", "Slot", "Chance", "Min", "Max", "Item"}
 NATIVE_ITEM_KEYS = {"Name", "Damage", "tag"}
+EXPECTED_FILES = {
+    "astral_sky_citadel.v1.authoring.json", "boreal_crown.v1.authoring.json",
+    "dawnwater_capital.v1.authoring.json", "dragon_oath.v1.authoring.json",
+    "eclipse_necropolis.v1.authoring.json", "everbloom_city.v1.authoring.json",
+    "hollow_star_abyss.v1.authoring.json", "hourglass_gardens.v1.authoring.json",
+    "leviathan_cage.v1.authoring.json", "obsidian_crown.v1.authoring.json",
+    "prism_colossus.v1.authoring.json", "stormglass_observatory.v1.authoring.json",
+    "worldheart_forge.v1.authoring.json", "worldheart_suspended.v1.authoring.json",
+}
 TAG_KEYS = {"display", "ench"}
 ENCHANTABLE_TYPES = {
     "sword": ((9, 3), (17, 2)),
@@ -86,6 +95,7 @@ def main() -> int:
     if not valid_items:
         fail(errors, str(ITEM_IDS), "could not extract any native Minecraft item IDs")
 
+    expected_paths = {f"recovery-r16/art/loot_tables/{name}" for name in EXPECTED_FILES}
     seen_paths: set[str] = set()
     seen_table_ids: set[str] = set()
     seen_entry_ids: set[str] = set()
@@ -101,6 +111,11 @@ def main() -> int:
         if not rel.startswith("recovery-r16/art/loot_tables/") or ".." in Path(rel).parts:
             fail(errors, rel, "path escapes the loot-table directory")
             continue
+        source_rel = record.get("sourcePath", "")
+        if not source_rel.startswith("recovery-r16/art/flagship_") or not source_rel.endswith(".py") or ".." in Path(source_rel).parts:
+            fail(errors, rel, "invalid sourcePath in registry")
+        elif not (REPO / source_rel).is_file():
+            fail(errors, rel, f"source file listed in registry is missing: {source_rel}")
         path = REPO / rel
         if not path.is_file():
             fail(errors, rel, "listed companion file is missing")
@@ -233,6 +248,10 @@ def main() -> int:
 
     if len(seen_paths) != registry.get("expectedFileCount"):
         fail(errors, str(REGISTRY), "listed path count does not equal expectedFileCount")
+    if seen_paths != expected_paths:
+        missing = sorted(expected_paths - seen_paths)
+        extra = sorted(seen_paths - expected_paths)
+        fail(errors, str(REGISTRY), f"registered file set mismatch; missing={missing}, extra={extra}")
     if total_chests != registry.get("expectedChestCount"):
         fail(errors, str(REGISTRY), "chest/table total differs from registry")
     if total_entries != registry.get("expectedEntryCount"):
