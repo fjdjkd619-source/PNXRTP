@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 51,
-  "expectedChestCount": 214,
-  "expectedEntryCount": 650,
+  "expectedFileCount": 52,
+  "expectedChestCount": 219,
+  "expectedEntryCount": 665,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -414,6 +414,14 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_jadefall_ruins.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/tidebreak_harbour.v1.authoring.json",
+      "structureId": "fantasy_tidebreak_harbour",
+      "name": "Tidebreak Harbour",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_tidebreak_harbour.py"
     }
   ]
 }
