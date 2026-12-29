@@ -12,15 +12,24 @@ CHESTS={
 SPAWNERS={}
 
 def moonrift_sanctuary():
-    v=Voxels(radius=42,low=-13,high=69)
+    v=Voxels(radius=60,low=-19,high=88)
     # Rocky crescent is a continuous tapered cliff, asymmetric peaks and
     # actual lower foundation, not a hollow cube. The front court is usable.
+    # uneven cliff foot, branching rock spurs rather than a single artificial foundation disk
+    for cx,cz,rx,rz,h in ((-16,9,16,19,0),(14,13,19,18,0),(0,-9,16,19,0)):
+        for y in range(-14,h+1):
+            fac=((y+15)/(h+15))**.61
+            for x in range(cx-rx,cx+rx+1):
+                for z in range(cz-rz,cz+rz+1):
+                    d=(x-cx)**2/(rx*rx)+(z-cz)**2/(rz*rz)
+                    if d<fac+.13*math.sin(x*.71+z*.43)+.09*math.cos(z*1.1-x*.4):
+                        v.set(x,y,z,BASALT if (x+y+z)%4 else DARK)
     v.octagon(0,0,-4,0,29,DARK)
     v.octagon(0,0,0,0,27,STONE)
     for x in range(-27,28):
         for z in range(0,25):
             distance=(x/28)**2+((z-13)/14)**2
-            height=round(37*max(0,1-distance)**0.55)+round(3*math.sin(x/5))+round(z/4)
+            height=round(37*max(0,1-distance)**0.55)+round(3*math.sin(x/5))+round(z/4)+round(2*math.sin(x*.8+z*.53))
             if distance<=1:
                 h=max(3,height)
                 for y in range(1,h+1):
@@ -93,9 +102,15 @@ def moonrift_sanctuary():
         for z in (2,9):
             pillar(v,x,z,2,14,COLUMN,PRISM)
     v.box(-25,15,0,-17,16,11,IVORY)
-    for y,r in ((17,5),(18,5),(19,4),(20,4),(21,3),(22,2)):
-        v.disk(-21,5,y,y,r,TEAL,max(1,r-2))
-    v.disk(-21,5,23,23,2,CUT);finial(v,-21,5,24,GOLD)
+    # west roof is a pointed leaded-glass lantern with slender contrasting silhouette
+    last=6
+    for y in range(17,35):
+        r=max(1,round(5*(1-(y-17)/18)**.72))
+        v.disk(-21,5,y,y,r,PURPLE,max(1,r-2))
+        if r<last:v.disk(-21,5,y,y,last,PURPLE,r)
+        for dx,dz in ((r,0),(-r,0),(0,r),(0,-r)):v.set(-21+dx,y,5+dz,IVORY)
+        last=r
+    v.disk(-21,5,34,35,3,CUT);v.column(-21,5,36,39,GOLD)
     # Secret lower star chamber. The hidden stair descends from front court
     # below the floor; carved vault and discrete contained spring are real.
     v.box(-9,-11,7,9,-5,20,SLATE)
@@ -145,8 +160,114 @@ def moonrift_sanctuary():
             if x*x+(y-36)**2<=36 and (x-2)**2+(y-38)**2>=25:
                 v.box(x,y,7,x,y,14,IVORY)
                 v.set(x,y,6,GOLD if (x+y)%3==0 else CUT)
+    # upper cliff extension: naturally jagged back ridge containing a real ascending pilgrims' passage
+    for cx,cz,rx,rz,h in ((22,28,12,16,34),(-15,27,13,10,37),(6,34,9,9,35)):
+        for x in range(cx-rx,cx+rx+1):
+            for z in range(cz-rz,cz+rz+1):
+                d=(x-cx)**2/(rx*rx)+(z-cz)**2/(rz*rz)
+                if d<=1:
+                    top=max(1,round(h*(1-d)**.55+3*math.sin(x*.47+z*.31)))
+                    for y in range(-4,top+1):
+                        if y>24 or not v.at(x,y,z):v.set(x,y,z,BASALT if (x+y+z)%5 else DARK)
+    # climb reaches a balcony with a fully usable open sanctuary chapel
+    stair(v,20,14,20,34,12,32,width=3,m=CUT)
+    for z in range(14,35):
+        y=12+z-14
+        v.box(19,5,z,21,y,z,STONE);v.box(19,y+1,z,21,y+3,z,AIR)
+        if z%3==0:
+            v.box(18,y,z-1,18,y+2,z+1,COLUMN);v.set(18,y+3,z,LIGHT)
+    v.box(17,12,13,20,12,15,CUT);v.box(17,13,13,20,15,15,AIR)
+    v.octagon(20,34,31,32,8,CUT)
+    v.octagon(20,34,33,45,7,IVORY,5);v.octagon(20,34,33,44,5,AIR)
+    v.box(18,33,27,22,38,29,AIR)
+    for dx,dz in ((7,0),(-7,0),(0,7),(0,-7)):
+        pillar(v,20+dx,34+dz,33,45,COLUMN,COPPER)
+        if dx:v.box(20+dx,37,32,20+dx,42,36,PURPLE)
+        else:v.box(18,37,34+dz,22,42,34+dz,PURPLE)
+    last=8
+    for y in range(46,61):
+        r=max(2,round(7*(1-(y-46)/15)**.75))
+        v.octagon(20,34,y,y,r,'oxidized_copper',max(1,r-2))
+        if r<last:v.octagon(20,34,y,y,last,'oxidized_copper',r)
+        for dx,dz in ((r,0),(-r,0),(0,r),(0,-r)):v.set(20+dx,y,34+dz,IVORY)
+        last=r
+    v.octagon(20,34,60,61,3,IVORY);v.column(20,34,62,67,GOLD)
+    mosaic(v,20,34,32,4,CUT,AMETHYST)
+    v.box(16,33,36,18,34,38,BOOK);v.box(22,33,36,24,33,38,WOOD)
+    v.set(23,34,37,LANTERN)
+    
+    # outer crescent sculpture: carved fins and slender pointed ribs on the great arch
+    for side in (-1,1):
+        for i in range(13):
+            x=side*(15-i);y=16+round(17*math.sin(math.pi*i/26))
+            v.box(x-1,y,-4,x+1,y+1,-2,IVORY)
+            if i%2==0:v.box(x,y+2,-4,x,y+3,-2,AMETHYST)
+        for x in (side*13,side*18):
+            for z in (-3,-1):
+                pillar(v,x,z,2,17,COLUMN,COPPER)
+                v.box(x-2,17,z-2,x+2,18,z+2,IVORY)
+        # actual exterior rock garden ledges with supported trees and lamp shrines
+        for cx,cz,h in ((side*26,-7,4),(side*28,5,9),(side*25,19,14)):
+            for y in range(-3,h+1):
+                rr=max(2,round(7*((y+4)/(h+4))**.7))
+                v.octagon(cx,cz,y,y,rr,MOSS if y==h else DARK)
+            v.column(cx,cz,h+1,h+6,LOG);v.disk(cx,cz,h+6,h+7,3,'spruce_leaves')
+    # carve bright monastery windows into back cliff itself, with deep inset alcoves
+    for x,z,h in ((-14,27,24),(-7,30,30),(10,32,24)):
+        v.box(x-2,h,z-1,x+2,h+6,z+1,CUT)
+        v.box(x-1,h+1,z+2,x+1,h+5,z+2,PURPLE)
+        v.box(x-2,h-1,z+1,x+2,h-1,z+3,IVORY)
+        v.box(x-2,h+6,z+1,x+2,h+6,z+3,IVORY)
+    # re-open final stair throat through the chapel floor and exposed rock
+    stair(v,20,14,20,34,12,32,width=3,m=CUT)
+    for z in range(14,35):
+        y=12+z-14
+        v.box(19,5,z,21,y,z,STONE);v.box(19,y+1,z,21,y+3,z,AIR)
+    v.box(17,12,13,20,12,15,CUT);v.box(17,13,13,20,15,15,AIR)
+    v.box(19,32,34,21,32,35,CUT);v.box(19,33,34,21,35,35,AIR)
+    # second inhabited high monastery wing, connected by a real airy ridge bridge
+    v.box(5,32,32,14,32,38,CUT);v.box(5,33,33,14,36,37,AIR)
+    v.box(5,33,32,14,33,32,IVORY);v.box(5,33,38,14,33,38,IVORY)
+    for x in (7,11):
+        for z in (32,38):
+            pillar(v,x,z,33,37,COLUMN,COPPER)
+            v.set(x,38,z,LIGHT)
+    for x in (8,12):
+        v.line((x,25,32),(x,32,32),STONE,1)
+        v.line((x,25,38),(x,32,38),STONE,1)
+    v.box(-2,32,29,6,32,41,IVORY)
+    v.box(-2,33,29,6,40,41,CUT);v.box(-1,33,30,5,39,40,AIR)
+    v.box(5,33,33,6,37,37,AIR)
+    for z in (29,41):
+        arch(v,2,33,z,3,6,1,IVORY,COPPER)
+    for x in range(-3,8):
+        y=41+round(5*(1-abs(x-2)/5))
+        v.box(x,y-2,28,x,y,42,'oxidized_copper' if x%3 else CUT)
+    v.box(1,46,28,3,46,42,COPPER)
+    for x in (-1,5):
+        for z in (31,39):
+            pillar(v,x,z,33,40,COLUMN,GOLD)
+            v.box(x-1,36,z-1,x+1,38,z+1,PURPLE)
+    v.box(0,33,39,3,34,40,BOOK);v.box(0,33,31,3,33,32,WOOD);v.set(2,34,32,LANTERN)
+    # upper chapel opens west to bridge without rebuilding its primary stair
+    v.box(12,32,33,16,32,37,CUT);v.box(12,33,33,16,36,37,AIR)
+    # mineral spring garden basins on sheltered local ledges (all pools sealed)
+    for cx,cz,y in ((-25,-10,2),(-27,-3,5),(26,-8,3)):
+        v.box(cx-3,y-1,cz-3,cx+3,y-1,cz+3,STONE)
+        v.box(cx-3,y,cz-3,cx+3,y,cz+3,PRISM)
+        v.box(cx-2,y,cz-2,cx+2,y,cz+2,WATER)
+        for zz in (cz-3,cz+3):v.box(cx-3,y+1,zz,cx+3,y+1,zz,IVORY)
+        for x in (cx-3,cx+3):v.box(x,y+1,cz-3,x,y+1,cz+3,IVORY)
+        v.column(cx+3,cz+3,y+2,y+5,LOG);v.disk(cx+3,cz+3,y+5,y+6,2,LEAF2)
+        v.line((cx,y-1,cz),(cx,y-3,cz),STONE,1)
+    # actual small carved celestial inscriptions and wall niches inside the lower library
+    for x in (-6,6):
+        for z in (10,13,17):
+            v.box(x,-7,z-1,x,-5,z+1,CUT)
+            v.set(x,-6,z,AMETHYST);v.set(x,-5,z,LIGHT)
     for label,x,y,z in [('Moon court',0,1,-22),('Outer nave',0,2,4),('Moon altar approach',0,2,12),('West relic aisle',-10,2,10),('Eastern stair bottom',20,3,3),('Upper gallery',14,13,14),('Upper moon shrine',8,13,10),('Secret descent',0,1,0),('Secret star chamber',0,-7,13)]:
         v.goal(label,x,y,z)
+    v.goal('upper ridge chapel',20,33,35);v.goal('ridge hermitage',2,33,35)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
