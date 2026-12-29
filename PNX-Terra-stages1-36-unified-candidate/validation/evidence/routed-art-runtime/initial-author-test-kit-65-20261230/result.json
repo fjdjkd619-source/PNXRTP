@@ -1,0 +1,7 @@
+{
+  "verdict": "PASS",
+  "exit": 0,
+  "tree": "b08ea3550c2f45164736c2dc411ac91a00b19bca11963ea9bc78acff65a266c0",
+  "exactCatalog": true,
+  "scope": "actual native compile/registry/biome witness only, no host/player/placement"
+}

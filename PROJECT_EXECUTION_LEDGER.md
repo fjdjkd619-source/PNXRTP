@@ -1093,3 +1093,6 @@ Actual260.2s full radius,990 observed callbacks,380 ordered native schedule rows
 
 ### Stage127 — real mixed queue seal refusal without partial raw commit
 Actual full reach repeated capture990/60/380 all exact, marked actual SETTLED attempt265.21s refused at strict raw/live metadata preflight. Raw physical588 baseline, raw queues0, WAL ACK0, phase RUNNING preserved. Actual raw metadata roundtrip12/12 proves equality, seasonal arrays256 zero. Native protectSeasonalColumn on actual gravity edits likely sets17 independently predicted -1 entries; validate exact delta and preserve atomic metadata with terrain/ticks next. No actual durable SETTLED claim.
+
+### Clean65 expanded initial diagnostic assembly
+Full exact clean CI engine and 1721 path pack, native65 aliases,456 roots,32 guarded natural/33 lab, 60 prior provider observations, 269 tables/815 alternatives exact all17,216 independent native outcomes. Same exact clean65 flat boot and graceful exit0, no WAL. Full private diagnostic archive verified, not playable acceptance.

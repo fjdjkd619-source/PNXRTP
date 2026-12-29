@@ -1,0 +1,3 @@
+ACTUAL_AUTHOR_BOUNDS_CATALOG profiles=456 aliasesVerified=65 source=b08ea3550c2f45164736c2dc411ac91a00b19bca11963ea9bc78acff65a266c0
+NATIVE_AUTHOR_COUNTS aliases=65 natural=32 lab=33 historical=169 ordinary=30 rare=30
+ACTUAL_AUTHOR_OVERLAY_REGISTRY_PASS aliases=65 naturalRoutes=32 labOnly=33 historicalRouted=169 previousBiomeWitnesses=30+30 reach=256 stages=13 no placement/client

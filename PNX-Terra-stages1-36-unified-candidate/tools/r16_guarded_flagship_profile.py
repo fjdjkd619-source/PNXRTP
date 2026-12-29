@@ -109,6 +109,15 @@ AUTHOR_REV2_PINS={
     'fantasy_r16_author_wyrmjaw_ossuary': 'be214952f7c355a88ad736efd93df586483e872084a9a6c8f839c906f3342eb2',
     'fantasy_r16_author_zephyrglass_sky_cloister': 'e1a691355e9861725f963b5271b6cef7269413fbc296c3efd675a44ab8b236f1',
 }
+# Exact pinned author successor 7c8578f9…, output tree b08ea355…; previous source families retained.
+AUTHOR_REV3_PINS={
+    'fantasy_r16_author_gloamvault_undercity': 'a25a6c53662280c41ca3c336f5a11e2a98a78a2cba69601df583d80d9f1e80c5',
+    'fantasy_r16_author_ravencrag_fortress': '28ad6ac2602d90f613d315a8c1079fe4787ecfd3c9bac5172351503bf1e5e347',
+    'fantasy_r16_author_starfall_shard_sanctuary': 'd2b65c361228a91c867f7aa6e35ef75aab861414acfff0ea032913f5ebf2e6df',
+    'fantasy_r16_author_umbral_choir_labyrinth': '04bd99739d647884e8b912dd652850acd0039c2065da2e3fc1e1860094e0cf88',
+    'fantasy_r16_author_velvetstar_marionette_theatre': '38622c3a53a4d22c617ccbd6d2081a9a80aaf77351233448207a44be0754dda6',
+    'fantasy_r16_author_windlace_crane_court': '701b5892f65ac8b121fbbde498e3a08ee0553ba5509a470e01f4563f7b693b81',
+}
 # Keep offsets identical when masking comments and all string/SNBT literals.
 MASK=re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*')
 TOKEN=re.compile(r'\bfor\b|\bwhile\b|\b(?:getBlock|block|structure|structureAt)\s*\(|[{}]')
@@ -130,7 +139,7 @@ def interval(expr,domains):
 
 def analyze(data,sid):
     digest=hashlib.sha256(data).hexdigest()
-    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid)):return None
+    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid)):return None
     raw=data.decode('utf-8')
     text=MASK.sub(lambda m:' '*len(m[0]),raw)
     # Leviathan's exact only externally carried coordinate variable is
