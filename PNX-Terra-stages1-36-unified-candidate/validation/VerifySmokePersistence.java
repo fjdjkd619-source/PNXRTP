@@ -164,7 +164,39 @@ public final class VerifySmokePersistence {
         return hashes;
     }
 
+    /** Diagnostic only: a previously published raw COMPLETE may predate its missing ACK.
+     * This never changes the WAL or counts a missing acknowledgement as acceptance. */
+    static void inspectUnacknowledgedTarget(Path wal,String world,int x,int z,int reach,
+                                            ChunkPos missing,Path db)throws IOException {
+        var check=new VerifySmokePersistence(world,x,z,reach);
+        check.scan(wal);
+        check.require(check.targets.containsKey(missing)&&!check.applied.containsKey(missing),"not an unacknowledged target");
+        for(var pos:check.targets.keySet())if(!pos.equals(missing))check.require(check.applied.containsKey(pos),"other missing target "+pos);
+        check.require(check.done.containsAll(CrossChunkDependencyScheduler.expectedAnchors(missing,reach,reach)),"incomplete dependencies");
+        check.require(Boolean.getBoolean("pnx.verify.physicalBlocks"),"physical diagnostic required");
+        Registries.BLOCK.init();
+        Path temp=Files.createTempDirectory("pnx-unacknowledged-diagnostic-");
+        try {
+            try(var entries=Files.list(db)){for(Path file:entries.toList()){
+                check.require(Files.isRegularFile(file,LinkOption.NOFOLLOW_LINKS),"unexpected DB entry "+file);
+                Files.copy(file,temp.resolve(file.getFileName()));
+            }}
+            try(DB copy=new Iq80DBFactory().open(temp.toFile(),new Options().createIfMissing(false).compressionType(CompressionType.ZLIB_RAW).paranoidChecks(true))){
+                String digest=PlacementDigest.compute(check.targets.get(missing),missing);
+                System.out.printf("UNACKNOWLEDGED_TARGET_DIAGNOSTIC %s expectedProjection=%s; no durability acceptance%n",missing,digest);
+                check.verifyTarget(copy,missing,digest);
+                System.out.println("UNACKNOWLEDGED_PHYSICAL_MATCH_ONLY; ACK IS STILL REQUIRED");
+            }
+        }finally{
+            try(var files=Files.walk(temp)){for(Path f:files.sorted(Comparator.reverseOrder()).toList())Files.delete(f);}
+        }
+    }
+
     private String verifyTarget(DB copy, ChunkPos pos) throws IOException {
+        return verifyTarget(copy,pos,applied.get(pos));
+    }
+
+    private String verifyTarget(DB copy, ChunkPos pos,String expectedProjection) throws IOException {
         int x = pos.x(), z = pos.z();
         var reads = new ReadOptions().verifyChecksums(true);
         byte[] state = copy.get(LevelDBKeyUtil.CHUNK_FINALIZED_STATE.getKey(x, z), reads);
@@ -182,7 +214,7 @@ public final class VerifySmokePersistence {
                     NbtMap extra = (NbtMap) tag;
                     String key = "pnxterra:projection-v1";
                     if (extra.containsKey(key) || !Boolean.getBoolean("pnx.verify.legacyWithoutProjection")) {
-                        require(applied.get(pos).equals(extra.getString(key)), "LevelDB/WAL projection mismatch " + pos);
+                        require(expectedProjection.equals(extra.getString(key)), "LevelDB/WAL projection mismatch " + pos);
                     }
                 }
             } else {

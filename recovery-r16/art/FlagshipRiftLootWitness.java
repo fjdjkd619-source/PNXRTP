@@ -21,6 +21,7 @@ import java.util.*;
  * Recorder only; this deliberately does not claim chest/spawner runtime behavior. */
 public final class FlagshipRiftLootWitness {
     record Actor(String type,String name,Map<Integer,String> items){}
+    record Relic(String name,String lore,Map<Integer,Integer> enchantments){}
     static void require(boolean good,String reason){if(!good)throw new AssertionError(reason);}
     public static void main(String[] args)throws Exception{
         var proof=Path.of(args[0]);var out=Path.of(args[1]);
@@ -33,6 +34,14 @@ public final class FlagshipRiftLootWitness {
                 var bits=item.split(":");items.put(Integer.parseInt(bits[0]),bits[1]+":"+bits[2]+":"+bits[3]);
             }
             expected.put(new ExactGeometryProbe.Pos(Integer.parseInt(t[0]),Integer.parseInt(t[1]),Integer.parseInt(t[2])),new Actor(t[3],t[4],items));
+        }
+        var relics=new HashMap<String,Relic>();
+        if(Files.exists(proof.resolve("relics.tsv")))for(String line:Files.readAllLines(proof.resolve("relics.tsv"))){
+            var t=line.split("\t");require(t.length==5,"bad relic metadata");
+            var ench=new TreeMap<Integer,Integer>();if(!t[4].equals("-"))for(String e:t[4].split(",")){
+                var bits=e.split(":");require(ench.put(Integer.parseInt(bits[0]),Integer.parseInt(bits[1]))==null,"duplicate enchantment");
+            }
+            require(relics.put(t[0]+":"+t[1],new Relic(t[2],t[3],ench))==null,"duplicate relic");
         }
         Registries.EFFECT.init();Registries.POTION.init();Registries.BLOCK.init();Registries.ITEM.init();org.powernukkitx.item.enchantment.Enchantment.init();Registries.BLOCKENTITY.init();Registries.BIOME.init();
         var platform=PNXPlatform.getInstance();var packs=platform.getConfigRegistry().entries();require(packs.size()==1,"pack");
@@ -47,6 +56,7 @@ public final class FlagshipRiftLootWitness {
             require(structure.generate(Vector3Int.of(0,96,0),world,new Random(seed),rotation),"compiled generate");
             require(rec.failure.isEmpty(),"recorder failed");
             var expectedRot=new HashMap<ExactGeometryProbe.Pos,Actor>();
+            var remainingRelics=new HashMap<>(relics);
             for(var e:expected.entrySet()){
                 var p=e.getKey();int[] q=ArtGeometryWitness.rotate(p.x(),p.z(),rotation);
                 expectedRot.put(new ExactGeometryProbe.Pos(q[0],p.y()+96,q[1]),e.getValue());
@@ -68,7 +78,16 @@ public final class FlagshipRiftLootWitness {
                     var actual=new TreeMap<Integer,String>();
                     for(var itemTag:checked.getList("Items",CompoundTag.class).getAll()){
                         var item=ItemHelper.read(itemTag);require(item!=null&&!item.isNull(),"invalid native loot "+itemTag);
-                        require(actual.put((int)itemTag.getByte("Slot"),item.getId()+":"+item.getCount())==null,"duplicate loot slot");
+                        int slot=itemTag.getByte("Slot");
+                        require(actual.put(slot,item.getId()+":"+item.getCount())==null,"duplicate loot slot");
+                        Relic relic=remainingRelics.remove(definition.name+":"+slot);
+                        if(relic!=null){
+                            require(item.getCustomName().equals(relic.name),"relic display name");
+                            require(Arrays.equals(item.getLore(),new String[]{relic.lore}),"relic lore");
+                            var ench=new TreeMap<Integer,Integer>();
+                            for(var enchantment:item.getEnchantments())require(ench.put(enchantment.getId(),enchantment.getLevel())==null,"duplicate native enchantment");
+                            require(ench.equals(relic.enchantments),"native relic enchantment mismatch "+ench);
+                        }
                     }
                     require(actual.equals(definition.items),"native loot mismatch "+actual+" vs "+definition.items);stacks+=actual.size();
                 }else {
@@ -78,6 +97,7 @@ public final class FlagshipRiftLootWitness {
                 intents.add(intent);writes.add(new BlockWrite(p.x(),p.y(),p.z(),0,PnxBlockStateCodec.encode(raw)));actors++;
             }
             require(intents.size()==8&&expectedRot.isEmpty(),"missing actual actor");
+            require(remainingRelics.isEmpty(),"missing relic metadata: "+remainingRelics.keySet());
             // Only the eight actors are written to this isolated WAL; release
             // the 214k-cell diagnostic recorder before cold recovery admission.
             rec.writes.clear();
@@ -97,6 +117,6 @@ public final class FlagshipRiftLootWitness {
             }
             trials++;
         }
-        System.out.printf("FLAGSHIP_ACTOR_LOOT_PASS nativeTrials=%d actors=%d chestStacks=%d; compiled NBT and actor-only journal projection; not live chest or spawner behavior%n",trials,actors,stacks);
+        System.out.printf("FLAGSHIP_ACTOR_LOOT_PASS nativeTrials=%d actors=%d chestStacks=%d relicMetadata=%d; compiled NBT and actor-only journal projection; not live chest or spawner behavior%n",trials,actors,stacks,trials*relics.size());
     }
 }

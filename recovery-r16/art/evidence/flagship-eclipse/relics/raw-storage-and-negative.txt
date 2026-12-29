@@ -1,0 +1,4 @@
+FLAGSHIP_LOOT_RAW_STORAGE_PASS nativeBlocks=8 chests=6 lootStacks=18 spawners=2 namedRelics=3 enchantedRelics=2 unchanged WAL
+FLAGSHIP_LOOT_MUTATED_COPY nativeBlocks=8 chests=6 lootStacks=18 spawners=2 namedRelics=3 enchantedRelics=2 unchanged WAL
+mutation verification exit=1
+Exception in thread "main" java.io.IOException: raw loot enchantment differs Cell[x=-4, y=86, z=7] slot=4

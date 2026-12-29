@@ -15,16 +15,16 @@ import org.powernukkitx.level.util.LevelDBKeyUtil;
 import org.powernukkitx.terra.crosschunk.journal.pnx.*;
 
 /** Raw native LevelDB audit on exclusive copied stopped fixture only.
- * Does not synthesize missing actors. Negative control changes one stack count
+ * Does not synthesize missing actors. Negative control changes one stack count or enchantment level
  * without changing WAL or durable actor hash. */
 public final class VerifyFlagshipLootStorage {
     record Cell(int x,int y,int z){}
     static void must(boolean good,String msg)throws IOException{if(!good)throw new IOException(msg);}
     public static void main(String[] args)throws Exception{
-        if((args.length!=4&&args.length!=5)||!Set.of("verify","mutate").contains(args[0]))throw new IllegalArgumentException("verify|mutate WAL stopped-db fresh-copy [exact-wal-sha256]");
+        if((args.length!=4&&args.length!=5)||!Set.of("verify","mutate","mutate-enchant").contains(args[0]))throw new IllegalArgumentException("verify|mutate|mutate-enchant WAL stopped-db fresh-copy [exact-wal-sha256]");
         String expectedWalHash=args.length==5?args[4]:"36cd6affe58855f9e7f7ea4f5aec8c86e85ced9c84bc466c60a688dec6994248";
         must(expectedWalHash.matches("[0-9a-f]{64}"),"invalid exact fixture hash");
-        boolean mutate=args[0].equals("mutate");Path source=Path.of(args[2]).toRealPath(),out=Path.of(args[3]).toAbsolutePath().normalize();
+        boolean mutate=args[0].startsWith("mutate"),mutateEnchant=args[0].equals("mutate-enchant");Path source=Path.of(args[2]).toRealPath(),out=Path.of(args[3]).toAbsolutePath().normalize();
         must(!out.startsWith(source)&&!Files.exists(out),"require fresh stopped DB copy outside original");
         Files.createDirectory(out);try(var stream=Files.list(source)){for(var p:stream.toList()){
             must(Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS),"unexpected DB path");Files.copy(p,out.resolve(p.getFileName()));
@@ -40,7 +40,7 @@ public final class VerifyFlagshipLootStorage {
         Map<Cell,BlockEntityIntent> expected=new HashMap<>();
         for(var i:record.blockEntities())must(expected.put(new Cell(i.x(),i.y(),i.z()),i)==null,"duplicate source");
         must(expected.size()==8,"expected actor count");Registries.BLOCK.init();
-        int cells=0,chests=0,stacks=0,spawners=0;boolean changed=false;
+        int cells=0,chests=0,stacks=0,spawners=0,named=0,enchanted=0;boolean changed=false;
         try(DB db=new Iq80DBFactory().open(out.toFile(),new Options().createIfMissing(false).paranoidChecks(true).compressionType(CompressionType.ZLIB_RAW))){
             var read=new ReadOptions().verifyChecksums(true);
             for(var chunk:record.targetChunks()){
@@ -60,16 +60,42 @@ public final class VerifyFlagshipLootStorage {
                     must(actual.getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG).equals(tag.getString(PnxBlockEntityNbtCodec.INTENT_HASH_TAG)),"raw intent hash");
                     if(intent.type().equals("Chest")){
                         must(actual.getString("CustomName").equals(tag.getString("CustomName")),"raw chest custom name mismatch");
-                        var want=new TreeMap<Integer,String>();for(var item:tag.getList("Items",org.powernukkitx.nbt.tag.CompoundTag.class).getAll())want.put((int)item.getByte("Slot"),item.getString("Name")+":"+item.getByte("Count"));
+                        var want=new TreeMap<Integer,String>();var expectedItemTags=new TreeMap<Integer,NbtMap>();
+                        for(var item:tag.getList("Items",org.powernukkitx.nbt.tag.CompoundTag.class).getAll()){
+                            int slot=item.getByte("Slot");want.put(slot,item.getString("Name")+":"+item.getByte("Count"));
+                            expectedItemTags.put(slot,item.contains("tag")?item.getCompound("tag").toNetwork():NbtMap.builder().build());
+                        }
                         var got=new TreeMap<Integer,String>();var rawItems=actual.getList("Items",NbtType.COMPOUND);
-                        for(var item:rawItems)must(got.put((int)item.getByte("Slot"),item.getString("Name")+":"+item.getByte("Count"))==null,"duplicate raw slot");
+                        for(var item:rawItems){
+                            int slot=item.getByte("Slot");must(got.put(slot,item.getString("Name")+":"+item.getByte("Count"))==null,"duplicate raw slot");
+                            NbtMap expectTag=expectedItemTags.get(slot);must(expectTag!=null,"unexpected raw slot "+slot);
+                            NbtMap actualTag=item.containsKey("tag")?item.getCompound("tag"):NbtMap.builder().build();
+                            must(Objects.equals(expectTag.get("display"),actualTag.get("display")),"raw loot display differs "+pos+" slot="+slot);
+                            must(Objects.equals(expectTag.get("ench"),actualTag.get("ench")),"raw loot enchantment differs "+pos+" slot="+slot);
+                            if(expectTag.containsKey("display"))named++;
+                            if(expectTag.containsKey("ench"))enchanted++;
+                        }
                         must(got.equals(want),"raw loot stack differs "+pos+" "+got+" != "+want);
                         chests++;stacks+=got.size();
                         if(mutate&&!changed){
-                            var items=new ArrayList<NbtMap>(rawItems);var first=items.getFirst();
-                            items.set(0,first.toBuilder().putByte("Count",(byte)(first.getByte("Count")+1)).build());
-                            maps.set(idx,actual.toBuilder().putList("Items",NbtType.COMPOUND,items).build());
-                            db.put(key,VerifyBanditTileStorage.encode(maps),new WriteOptions().sync(true));changed=true;
+                            var items=new ArrayList<NbtMap>(rawItems);
+                            if(mutateEnchant){
+                                for(int j=0;j<items.size();j++){
+                                    var item=items.get(j);if(!item.containsKey("tag"))continue;
+                                    var itemTag=item.getCompound("tag");if(!itemTag.containsKey("ench"))continue;
+                                    var enchantments=new ArrayList<NbtMap>(itemTag.getList("ench",NbtType.COMPOUND));
+                                    if(enchantments.isEmpty())continue;
+                                    var first=enchantments.getFirst();enchantments.set(0,first.toBuilder().putShort("lvl",(short)(first.getShort("lvl")+1)).build());
+                                    items.set(j,item.toBuilder().putCompound("tag",itemTag.toBuilder().putList("ench",NbtType.COMPOUND,enchantments).build()).build());
+                                    changed=true;break;
+                                }
+                            }else{
+                                var first=items.getFirst();items.set(0,first.toBuilder().putByte("Count",(byte)(first.getByte("Count")+1)).build());changed=true;
+                            }
+                            if(changed){
+                                maps.set(idx,actual.toBuilder().putList("Items",NbtType.COMPOUND,items).build());
+                                db.put(key,VerifyBanditTileStorage.encode(maps),new WriteOptions().sync(true));
+                            }
                         }
                     }else{
                         must(actual.getString("EntityIdentifier").equals(tag.getString("EntityIdentifier"))
@@ -81,6 +107,6 @@ public final class VerifyFlagshipLootStorage {
             }
         }
         must(cells==8&&chests==6&&stacks==18&&spawners==2&&expected.isEmpty()&&(!mutate||changed),"incomplete raw cells / actors");
-        System.out.printf("%s nativeBlocks=%d chests=%d lootStacks=%d spawners=%d unchanged WAL%n",mutate?"FLAGSHIP_LOOT_MUTATED_COPY":"FLAGSHIP_LOOT_RAW_STORAGE_PASS",cells,chests,stacks,spawners);
+        System.out.printf("%s nativeBlocks=%d chests=%d lootStacks=%d spawners=%d namedRelics=%d enchantedRelics=%d unchanged WAL%n",mutate?"FLAGSHIP_LOOT_MUTATED_COPY":"FLAGSHIP_LOOT_RAW_STORAGE_PASS",cells,chests,stacks,spawners,named,enchanted);
     }
 }

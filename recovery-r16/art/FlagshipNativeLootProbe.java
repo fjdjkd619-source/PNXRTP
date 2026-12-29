@@ -53,7 +53,7 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                     if(failure!=null){getLogger().error("RIFT_LOOT_FAILURE",failure);return;}
                     getServer().getScheduler().scheduleTask(this,()->{
                         try{
-                            int chests=0,stacks=0,spawners=0;
+                            int chests=0,stacks=0,spawners=0,named=0,enchanted=0;
                             for(var entry:pending.entrySet()){
                                 var target=entry.getKey();var chunk=entry.getValue().join();
                                 require(chunk.isInitiated()&&chunk.isLoaded(),"native target not initiated");
@@ -77,6 +77,15 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                                         for(var expected:tag.getList("Items",CompoundTag.class).getAll()){
                                             var item=ItemHelper.read(expected);var actual=inventory.getItem(expected.getByte("Slot"));
                                             require(item.getId().equals(actual.getId())&&item.getCount()==actual.getCount(),"actual game inventory mismatch");
+                                            require(item.getCustomName().equals(actual.getCustomName()),"actual game item name mismatch");
+                                            require(Arrays.equals(item.getLore(),actual.getLore()),"actual game item lore mismatch");
+                                            var expectedEnchants=new TreeMap<Integer,Integer>();
+                                            var actualEnchants=new TreeMap<Integer,Integer>();
+                                            for(var ench:item.getEnchantments())require(expectedEnchants.put(ench.getId(),ench.getLevel())==null,"duplicate expected enchantment");
+                                            for(var ench:actual.getEnchantments())require(actualEnchants.put(ench.getId(),ench.getLevel())==null,"duplicate loaded enchantment");
+                                            require(expectedEnchants.equals(actualEnchants),"actual game item enchantment mismatch");
+                                            if(item.hasCustomName())named++;
+                                            if(!expectedEnchants.isEmpty())enchanted++;
                                             stacks++;
                                         }
                                         chests++;
@@ -92,7 +101,7 @@ public final class FlagshipNativeLootProbe extends PluginBase {
                                 if(write)level.getProvider().saveChunk(target.x(),target.z(),chunk);
                             }
                             require(chests==6&&stacks==18&&spawners==2,"actor totals");
-                            getLogger().info("RIFT_NATIVE_LOOT_"+(write?"WRITE":"RESTART")+"_PASS chests="+chests+" stacks="+stacks+" spawners="+spawners);
+                            getLogger().info("RIFT_NATIVE_LOOT_"+(write?"WRITE":"RESTART")+"_PASS chests="+chests+" stacks="+stacks+" spawners="+spawners+" namedRelics="+named+" enchantedRelics="+enchanted);
                         }catch(Throwable problem){getLogger().error("RIFT_LOOT_FAILURE",problem);}
                     });
                 });

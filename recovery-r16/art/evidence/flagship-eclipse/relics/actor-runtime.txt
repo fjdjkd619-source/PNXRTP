@@ -1,0 +1,3 @@
+05:46:38 [main] [INFO] [RiftNativeLootProbe]: RIFT_NATIVE_LOOT_WRITE_PASS chests=6 stacks=18 spawners=2 namedRelics=3 enchantedRelics=2
+05:46:48 [main] [INFO] [RiftNativeLootProbe]: RIFT_NATIVE_LOOT_RESTART_PASS chests=6 stacks=18 spawners=2 namedRelics=3 enchantedRelics=2
+exact_actor_wal_sha256=4604ce7e0870619762894c8d031b1d664bb5e786fd23a5e62d7e813c6cee10f3
