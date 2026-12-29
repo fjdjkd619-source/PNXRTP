@@ -77,7 +77,74 @@ public final class ColdPendingNativePreflight {
         public <T> T inPrivateRuntime(java.util.concurrent.Callable<T> operation)throws Exception{
             return nativeReservation.inPrivateRuntime(operation);
         }
+        /** Complete the narrow native cold group only against independently
+         * certified final per-owner full terrain digests. Native raw readback
+         * runs after the atomic storage transaction and before public init.
+         * This remains a private diagnostic contract, not general recovery. */
+        public InitialPhysicsGroupReceipt settlePrivateRuntime(org.powernukkitx.level.OwnedNormalUpdateBatch batch,
+                Map<ChunkPos,String> independentlyExpectedFinalTerrain)throws Exception{
+            var expected=Map.copyOf(independentlyExpectedFinalTerrain);
+            require(expected.keySet().equals(physical.keySet())&&expected.values().stream().allMatch(v->v.matches("[0-9a-f]{64}")),
+                    "incomplete final native terrain proof");
+            var running=proof.receipt().beginNativeEffects();
+            var settled=running.settleWithNativeEffects(settledEffectsDigest(expected));
+            nativeReservation.commitSettled(batch,()->{
+                verifySettlementSnapshot(level,proof,physical,running,expected,false);
+                for(Chunk c:physical.values()){
+                    c.getExtraData().putString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY,settled.encode());
+                    c.setChanged();
+                }
+            },()->verifySettlementSnapshot(level,proof,physical,settled,expected,true));
+            return settled;
+        }
         @Override public void close(){nativeReservation.close();}
+    }
+    public static String settledEffectsDigest(Map<ChunkPos,String> finalTerrain){
+        MessageDigest hash=sha();hash.update("pnxterra-group-native-effects-v1\0".getBytes(StandardCharsets.US_ASCII));
+        for(var e:new TreeMap<>(finalTerrain).entrySet()){
+            hash.update(ByteBuffer.allocate(8).putInt(e.getKey().x()).putInt(e.getKey().z()).array());
+            hash.update(HexFormat.of().parseHex(e.getValue()));
+        }
+        return hex(hash.digest());
+    }
+
+    private static void verifySettlementSnapshot(Level level,Proof initial,Map<ChunkPos,Chunk> physical,
+            InitialPhysicsGroupReceipt receipt,Map<ChunkPos,String> finalTerrain,boolean released)throws IOException{
+        var provider=(LevelDBProvider)level.getProvider();
+        var storage=provider.getStorage();DB db=storage.getDb();
+        require(!level.hasQueuedNormalUpdatesForColdOwners(physical.values()),"cold settlement normal queue not empty");
+        try(var snapshot=db.getSnapshot()){
+            var opt=new ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            verifyRawLimbo(db,opt,physical.keySet());
+            for(var p:initial.receipt().owners()){
+                Chunk c=physical.get(p);
+                require(level.isScopedColdGenerationOwner(c)&&!c.isInitiated()&&!c.isAvailable()
+                        &&c.getEntities().isEmpty()&&c.getBlockEntities().isEmpty()
+                        &&!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"cold settlement owner/actor scope changed "+p);
+                var extra=compound(required(db,opt,LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z()),MAX_METADATA,"settlement extra data"),false);
+                require(LevelDBMigrationVersionStore.isRuntimeCurrent(extra)&&!extra.contains("pendingNormalTickBlocks")
+                        &&!c.getExtraData().contains("pendingNormalTickBlocks"),"cold settlement metadata changed "+p);
+                require(extra.getString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY).equals(receipt.encode())
+                        &&c.getExtraData().getString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY).equals(receipt.encode()),"cold settlement raw/live receipt mismatch "+p);
+                if(released)require(!extra.contains(GenerationPublicationHold.EXTRA_DATA_KEY)
+                        &&!c.hasPersistentGenerationPublicationHold()&&!c.getExtraData().contains(GenerationPublicationHold.EXTRA_DATA_KEY),
+                        "cold settlement durable hold not released "+p);
+                else require(extra.getString(GenerationPublicationHold.EXTRA_DATA_KEY).equals(initial.hold().encode())
+                        &&c.requireGenerationPublicationHold().equals(initial.hold()),"cold settlement hold mismatch "+p);
+                byte[] version=required(db,opt,LevelDBKeyUtil.VERSION.getKey(p.x(),p.z()),1,"settlement chunk version");
+                require(version.length==1&&(version[0]&255)==IChunk.VERSION,"settlement native chunk version");
+                byte[] fin=required(db,opt,LevelDBKeyUtil.CHUNK_FINALIZED_STATE.getKey(p.x(),p.z()),4,"settlement finalization");
+                require(fin.length==4&&ByteBuffer.wrap(fin).order(ByteOrder.LITTLE_ENDIAN).getInt()==2,"settlement raw not DONE");
+                byte[] actorVersion=required(db,opt,LevelDBKeyUtil.ACTOR_DIGEST_VERSION.getKey(p.x(),p.z()),1,"settlement actor version");
+                byte[] digest=db.get(LevelDBActorStorage.getDigestKey(p.x(),p.z(),c.getDimensionData()),opt);
+                require(actorVersion.length==1&&actorVersion[0]==0&&digest!=null&&digest.length==0,"cold settlement actor digest changed "+p);
+                for(var unsupported:UNSUPPORTED)require(db.get(unsupported.getKey(p.x(),p.z()),opt)==null,"cold settlement raw unsupported "+unsupported+" "+p);
+                String raw=terrainDigest(p,c,db,opt,true),live=terrainDigest(p,c,db,opt,false);
+                require(raw.equals(released?finalTerrain.get(p):initial.terrainSha256().get(p)),"cold settlement raw terrain mismatch "+p);
+                require(live.equals(finalTerrain.get(p)),"cold settlement independent final terrain mismatch "+p);
+            }
+        }
+        require(!level.hasQueuedNormalUpdatesForColdOwners(physical.values()),"cold settlement normal queue changed during snapshot");
     }
 
     /** Pin exactly the physical group before the checked raw snapshot. A failed

@@ -3334,7 +3334,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         var cold=coldGenerationReservation==null?null:coldGenerationAccess.get();
         if(cold!=null){
             cold.requireExactActive();
-            if(!owned.equals(cold.owners))throw new IllegalStateException("Cold owned normal batch must include exact reservation members");
+            if(!owned.equals(cold.owners)||cold.coldBatch!=null)throw new IllegalStateException("Cold owned normal batch must be the one exact reservation batch");
         }
         if (orderedRoots.isEmpty() || orderedRoots.size()>4096 || owned.isEmpty() || owned.size()>64)
             throw new IllegalArgumentException("Owned normal update budget");
@@ -3361,6 +3361,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         var batch=new OwnedNormalUpdateBatch(owned,subjects.size(),beforeFirstEffect,cold);
         synchronized (normalUpdateQueue) {
             if (isClosing()) throw new RejectedExecutionException("Level is closing");
+            if(cold!=null)cold.coldBatch=batch;
             for (var subject:subjects)
                 normalUpdateQueue.add(new QueuedUpdate(subject.block,subject.neighbor,batch));
         }
@@ -3454,6 +3455,12 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         return reservation!=null&&chunk instanceof Chunk c&&reservation.ownsActive(c);
     }
 
+    @ApiStatus.Internal
+    public boolean isColdSettlementScope(Chunk chunk){
+        var reservation=coldGenerationAccess.get();
+        return reservation!=null&&reservation.settling&&reservation.ownsActive(chunk);
+    }
+
     private Chunk scopedColdChunk(int x,int z,boolean required){
         var reservation=coldGenerationAccess.get();
         if(reservation==null)return null;
@@ -3508,6 +3515,9 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         private final Thread ownerThread;
         private boolean closed;
         private boolean activated;
+        private boolean settling;
+        private boolean durableReleased;
+        private OwnedNormalUpdateBatch coldBatch;
         private ColdGenerationReservation(Level level,GenerationPublicationHold hold,Map<Long,Chunk> owners,Thread ownerThread){
             this.level=level;this.hold=hold;this.owners=owners;this.ownerThread=ownerThread;
         }
@@ -3563,7 +3573,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         }
         private void requireExactActive(){
             requireThread();
-            if(!activated||closed||level.isClosing())throw new IllegalStateException("Inactive private cold runtime");
+            if(!activated||closed||level.isClosing()||(durableReleased&&!settling))throw new IllegalStateException("Inactive private cold runtime");
             requireDiagnosticContext();
             for(Chunk c:owners.values())if(!ownsActive(c))throw new IllegalStateException("Private cold runtime lost exact owner");
         }
@@ -3578,6 +3588,76 @@ public class Level implements Metadatable, LiquidUpdateAccess {
             try{T result=operation.call();requireExactActive();return result;}
             finally{level.coldGenerationAccess.remove();}
         }
+        @FunctionalInterface public interface SettlementCheckpoint {
+            void run()throws Exception;
+        }
+
+        private void requireNativeSettlement(OwnedNormalUpdateBatch batch){
+            requireExactActive();
+            if(batch==null||coldBatch!=batch||batch.hasFailed()||!batch.hasStarted()
+                    ||!batch.drained().isDone()||batch.drained().isCompletedExceptionally()
+                    ||!batch.synchronousCascadesDrained().isDone()||batch.synchronousCascadesDrained().isCompletedExceptionally()
+                    ||batch.actorCascadesPending()!=0)
+                throw new IllegalStateException("Cold native effects have not drained");
+            for(var p:level.ownedVerticalGravel.values())
+                if(p.batch()==batch||owners.get(p.chunk().getIndex())==p.chunk())
+                    throw new IllegalStateException("Cold native actor effects are still active");
+            for(Chunk c:owners.values())if(!c.isPrivateColdRuntimeSettled(this,hold))
+                throw new IllegalStateException("Cold native owner still has actor/tile/tick work");
+            if(level.hasQueuedNormalUpdatesForColdOwners(owners.values()))
+                throw new IllegalStateException("Cold native owner normal queue has not drained");
+        }
+
+        /** Only the exact previously activated group, with independently
+         * certified native effects, can enter the one atomic native storage
+         * settlement batch. Read back before ending the private runtime.
+         * Failure never grants a publication token. */
+        @ApiStatus.Internal
+        public void commitSettled(OwnedNormalUpdateBatch batch,SettlementCheckpoint beforeStorage,
+                SettlementCheckpoint afterDurableReadback)throws Exception{
+            requireThread();
+            if(settling||durableReleased||level.coldGenerationAccess.get()!=null)
+                throw new IllegalStateException("Invalid cold settlement reentry");
+            requireNativeSettlement(batch);
+            if(!(level.getProvider() instanceof LevelDBProvider provider))
+                throw new IllegalStateException("Cold settlement requires native LevelDB");
+            settling=true;
+            level.coldGenerationAccess.set(this);
+            try{
+                beforeStorage.run();
+                requireNativeSettlement(batch);
+                provider.getStorage().writePrivateGenerationGroupDurableAndReleaseHold(List.copyOf(owners.values()),hold);
+                durableReleased=true;
+                afterDurableReadback.run();
+                for(Chunk c:owners.values())if(c.hasPersistentGenerationPublicationHold()||!c.isGenerationPublicationPending())
+                    throw new IllegalStateException("Native cold settlement retained an invalid hold");
+            }finally{
+                level.coldGenerationAccess.remove();
+                settling=false;
+            }
+            // All raw members committed and independently checked. Standard
+            // provider/ChunkLoadEvent/loader lifecycle only runs now, never
+            // under the private access scope. Transient availability remains
+            // closed until all ordinary initialization has completed.
+            synchronized(level){
+                for(Chunk c:owners.values())c.finishColdGenerationRuntime(this,hold);
+                for(Chunk c:owners.values()){
+                    level.initializeLoadedChunk(c.getIndex(),c.getX(),c.getZ(),c);
+                    if(!c.isInitiated()||c.isAvailable()||!c.isGenerationPublicationPending())
+                        throw new IllegalStateException("Cold settlement ordinary initialization did not remain fenced");
+                }
+                for(Chunk c:owners.values())if(!c.confirmGenerationPublication())
+                    throw new IllegalStateException("Cold settlement publication confirmation failed");
+                for(Chunk c:owners.values()){
+                    level.chunkGenerationManager.onChunkLoaded(c);
+                    c.unpinColdGenerationRecovery(this);
+                }
+                activated=false;
+                closed=true;
+                level.coldGenerationReservation=null;
+            }
+        }
+
         @Override public void close(){
             requireThread();
             synchronized(level){

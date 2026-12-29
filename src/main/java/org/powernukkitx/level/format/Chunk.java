@@ -161,6 +161,8 @@ public class Chunk implements IChunk {
     // Internal initialized runtime without the public initialization lifecycle.
     // The persistent publication hold is still authoritative.
     private volatile boolean privateColdRecoveryRuntime;
+    private GenerationPublicationHold privateColdRuntimeHold;
+    private boolean privateColdReleaseStaged;
     private volatile boolean discarded;
     private volatile boolean storageResolved = true;
     private volatile boolean statesUpgraded;
@@ -467,7 +469,7 @@ public class Chunk implements IChunk {
     /** Storage COMPLETE is necessary for durable writes, not sufficient for publication. */
     @ApiStatus.Internal
     public boolean isGenerationPublicationPending() {
-        return generationPublicationPending || persistentGenerationHold;
+        return generationPublicationPending || persistentGenerationHold || privateColdRecoveryRuntime;
     }
 
     /** Durable group ownership prevents the ordinary cold-load/publication lifecycle. */
@@ -501,10 +503,12 @@ public class Chunk implements IChunk {
      */
     @ApiStatus.Internal
     public synchronized void stageGenerationPublicationHoldRelease(GenerationPublicationHold hold) {
-        if (hasColdGenerationRecoveryPin() || !requireGenerationPublicationHold().equals(hold) || discarded || !isGenerationComplete())
+        if ((hasColdGenerationRecoveryPin()&&!getLevel().isColdSettlementScope(this))
+                || !requireGenerationPublicationHold().equals(hold) || discarded || !isGenerationComplete())
             throw new IllegalStateException("Generation hold release identity mismatch");
         generationPublicationPending=true;
         extraData.remove(GenerationPublicationHold.EXTRA_DATA_KEY);
+        if(privateColdRecoveryRuntime)privateColdReleaseStaged=true;
         setChanged();
     }
 
@@ -515,6 +519,7 @@ public class Chunk implements IChunk {
             throw new IllegalStateException("Cannot restore generation hold");
         generationPublicationPending=true;
         extraData.putString(GenerationPublicationHold.EXTRA_DATA_KEY,hold.encode());
+        if(privateColdRecoveryRuntime)privateColdReleaseStaged=false;
         setChanged();
     }
 
@@ -542,7 +547,7 @@ public class Chunk implements IChunk {
     /** Only the completion owner may confirm after its durable hook succeeds. */
     @ApiStatus.Internal
     public synchronized boolean confirmGenerationPublication() {
-        if (discarded || persistentGenerationHold || !generationPublicationPending || !isGenerationComplete()) return false;
+        if (discarded || persistentGenerationHold || privateColdRecoveryRuntime || !generationPublicationPending || !isGenerationComplete()) return false;
         generationPublicationPending = false;
         return true;
     }
@@ -1826,6 +1831,7 @@ public class Chunk implements IChunk {
     public synchronized void activateColdGenerationRecovery(Object token,GenerationPublicationHold hold){
         if(!matchesColdGenerationRecovery(token,hold) || !getLevel().getServer().isPrimaryThread())
             throw new IllegalStateException("Invalid cold runtime activation");
+        privateColdRuntimeHold=hold;
         privateColdRecoveryRuntime=true;
         isInit=true;
     }
@@ -1837,13 +1843,44 @@ public class Chunk implements IChunk {
             throw new IllegalStateException("Invalid cold runtime activation rollback");
         isInit=false;
         privateColdRecoveryRuntime=false;
+        privateColdRuntimeHold=null;
     }
 
     @ApiStatus.Internal
     public synchronized boolean matchesPrivateColdGenerationRuntime(Object token,GenerationPublicationHold hold){
-        return token!=null && coldRecoveryPin==token && privateColdRecoveryRuntime && isInit
-                && persistentGenerationHold && !discarded && !available && storageResolved && isGenerationComplete()
-                && requireGenerationPublicationHold().equals(hold);
+        if(token==null || coldRecoveryPin!=token || !privateColdRecoveryRuntime || !isInit
+                || discarded || available || !storageResolved || !isGenerationComplete()
+                || !java.util.Objects.equals(privateColdRuntimeHold,hold))return false;
+        // The atomic storage primitive stages marker removal before it writes
+        // the sync batch. The exact runtime pin stays closed throughout.
+        if(privateColdReleaseStaged)return generationPublicationPending&&!extraData.contains(GenerationPublicationHold.EXTRA_DATA_KEY);
+        return persistentGenerationHold&&requireGenerationPublicationHold().equals(hold);
+    }
+
+    /** All native material queues/actors must be empty before a dry private
+     * group can durably settle. No deletion, normalization, or queue drain here. */
+    @ApiStatus.Internal
+    public synchronized boolean isPrivateColdRuntimeSettled(Object token,GenerationPublicationHold hold){
+        return matchesPrivateColdGenerationRuntime(token,hold)
+                && (entityNBT==null||entityNBT.isEmpty()) && (blockEntityNBT==null||blockEntityNBT.isEmpty())
+                && entities.isEmpty() && tiles.isEmpty()
+                && generationBlockUpdateQueue.pendingCount()==0
+                && blockUpdateScheduler.forEachPending((x,y,z,st,t)->{})==0
+                && randomBlockUpdateScheduler.forEachPending((x,y,z,st,t)->{})==0;
+    }
+
+    /** Native storage success and independent readback have already happened.
+     * Return to the ordinary one-time init path, but leave the transient
+     * publication fence and physical pin closed until all lifecycle callbacks. */
+    @ApiStatus.Internal
+    public synchronized void finishColdGenerationRuntime(Object token,GenerationPublicationHold hold){
+        if(!isPrivateColdRuntimeSettled(token,hold)||persistentGenerationHold||!privateColdReleaseStaged
+                || !generationPublicationPending||extraData.contains(GenerationPublicationHold.EXTRA_DATA_KEY))
+            throw new IllegalStateException("Cold runtime has not durably settled");
+        isInit=false;
+        privateColdRecoveryRuntime=false;
+        privateColdRuntimeHold=null;
+        privateColdReleaseStaged=false;
     }
 
     @ApiStatus.Internal

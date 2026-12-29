@@ -35,6 +35,17 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
     private ColdPendingNativePreflight.Reservation runtimeReservation;
     private org.powernukkitx.level.OwnedNormalUpdateBatch runtimeBatch;
     private boolean runtimeStarted;
+    private final Map<ChunkPos,Integer> loadCallbacks=new TreeMap<>();
+    static class LoadListener implements org.powernukkitx.event.Listener {
+        final NativeColdPendingAdmissionProbe probe;LoadListener(NativeColdPendingAdmissionProbe probe){this.probe=probe;}
+        @org.powernukkitx.event.EventHandler
+        public void onChunkLoad(org.powernukkitx.event.level.ChunkLoadEvent event){
+            var c=event.getChunk();
+            var pos=new ChunkPos(c.getX(),c.getZ());
+            if(c.getLevel()==probe.level&&OWNERS.contains(pos))probe.loadCallbacks.merge(pos,1,Integer::sum);
+        }
+    }
+
 
     static void must(boolean v,String m){if(!v)throw new AssertionError(m);}
     @Override public void onEnable(){getServer().getScheduler().scheduleDelayedTask(this,()->{
@@ -43,10 +54,23 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
             must(getServer().getOnlinePlayers().isEmpty(),"no real players");
             level=getServer().getDefaultLevel();must(level.getName().equals("world")&&level.getSeed()==20261228&&level.getDimension()==0,"fixture world");
             mode=System.getProperty("pnxterra.privategroup.mode","");
+            if(Set.of("cold-private-settle","cold-private-settled","cold-private-precommit","cold-private-postsync","cold-private-postsync-red").contains(mode)){
+                var listener=new LoadListener(this);
+                getServer().getPluginManager().registerEvent(org.powernukkitx.event.level.ChunkLoadEvent.class,listener,
+                        org.powernukkitx.event.EventPriority.NORMAL,(l,event)->listener.onChunkLoad((org.powernukkitx.event.level.ChunkLoadEvent)event),this);
+            }
             Map<ChunkPos,CompletableFuture<IChunk>> requested=new TreeMap<>();
             for(var p:OWNERS)requested.put(p,level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE));
             CompletableFuture.allOf(requested.values().toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{
                 try{
+                    if(mode.equals("cold-private-settled")){
+                        must(error==null,"cold settled normal load failed");
+                        chunks=new TreeMap<>();requested.forEach((p,f)->chunks.put(p,(Chunk)f.join()));
+                        storage=((LevelDBProvider)level.getProvider()).getStorage();db=storage.getDb();
+                        var settled=InitialPhysicsGroupReceipt.decode(chunks.get(TARGET).getExtraData().getString(KEY));
+                        expected=new InitialPhysicsGroupReceipt(settled.worldSha256(),settled.members(),settled.activeRootCount(),settled.rootsSha256(),InitialPhysicsGroupReceipt.Phase.PENDING,"-");
+                        verifySettled(settled);getLogger().info("COLD_PRIVATE_ATOMIC_SETTLED_COLD_PASS owners=4 cells=786432 callbacks="+loadCallbacks+" effects="+settled.effectsSha256());return;
+                    }
                     must(error!=null,"ordinary cold generation unexpectedly returned");
                     chunks=new TreeMap<>();
                     for(var p:OWNERS){must(requested.get(p).isCompletedExceptionally(),"cold public completion");var c=(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z());must(c!=null&&c.hasPersistentGenerationPublicationHold()&&!c.isInitiated()&&!c.isAvailable(),"unheld physical owner");chunks.put(p,c);}
@@ -233,6 +257,52 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
         }
         must(cells==786432,"full native terrain cells");
     }
+    Map<ChunkPos,String> finalTerrainProof(boolean rawSettled)throws Exception{
+        var result=new TreeMap<ChunkPos,String>();var read=new ReadOptions().verifyChecksums(true);
+        var domain="pnxterra-group-native-terrain-v1\0".getBytes(StandardCharsets.US_ASCII);
+        for(var p:OWNERS){
+            var oldHash=java.security.MessageDigest.getInstance("SHA-256");oldHash.update(domain);
+            var finalHash=java.security.MessageDigest.getInstance("SHA-256");finalHash.update(domain);
+            var memo=new IdentityHashMap<org.powernukkitx.block.BlockState,byte[]>();var ints=ByteBuffer.allocate(20);
+            for(int sy=-4;sy<=19;sy++){
+                var section=NativeFencedInitialPhysicsGroupProbe.decode(db.get(LevelDBKeyUtil.CHUNK_SECTION_PREFIX.getKey(p.x(),p.z(),sy),read),sy);
+                for(int ly=0;ly<16;ly++)for(int z=0;z<16;z++)for(int x=0;x<16;x++)for(int layer=0;layer<2;layer++){
+                    int wx=p.x()*16+x,wz=p.z()*16+z,y=sy*16+ly;
+                    var raw=section==null?org.powernukkitx.block.BlockAir.STATE:section.getBlockState(x,ly,z,layer);
+                    boolean pool=NativeFencedInitialPhysicsGroupProbe.pool(wx,y,wz);
+                    var before=pool?NativeFencedInitialPhysicsGroupProbe.expected(wx,y,wz,layer,false):raw;
+                    var after=pool?NativeFencedInitialPhysicsGroupProbe.expected(wx,y,wz,layer,true):raw;
+                    must(raw.equals(rawSettled?after:before),"raw native pool mismatch");
+                    if(rawSettled)must(chunks.get(p).getBlockState(x,y,z,layer).equals(after),"cold settled live state mismatch");
+                    for(int i=0;i<2;i++){
+                        var state=i==0?before:after;byte[] canonical=memo.get(state);
+                        if(canonical==null){canonical=org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec.encode(state);memo.put(state,canonical);}
+                        var h=i==0?oldHash:finalHash;ints.clear();ints.putInt(wx).putInt(y).putInt(wz).putInt(layer).putInt(canonical.length);
+                        h.update(ints.array());h.update(canonical);
+                    }
+                }
+            }
+            must(HexFormat.of().formatHex(oldHash.digest()).equals(expected.members().stream().filter(m->m.target().equals(p)).findFirst().orElseThrow().projectionSha256()),"reconstructed original full terrain differs");
+            result.put(p,HexFormat.of().formatHex(finalHash.digest()));
+        }
+        return result;
+    }
+    void verifySettled(InitialPhysicsGroupReceipt settled)throws Exception{
+        must(settled.equals(expected.beginNativeEffects().settleWithNativeEffects(ColdPendingNativePreflight.settledEffectsDigest(finalTerrainProof(true)))),"independent full final receipt differs");
+        for(var p:OWNERS){
+            Chunk c=chunks.get(p);
+            must(c.isInitiated()&&c.isAvailable()&&!c.isGenerationPublicationPending()&&!c.hasPersistentGenerationPublicationHold()
+                    &&!c.hasPrivateColdGenerationRuntime()&&!c.hasColdGenerationRecoveryPin(),"ordinary released lifecycle not ready");
+            must(level.getChunkIfLoaded(p.x(),p.z())==c&&level.getChunk(p.x(),p.z(),true)==c&&level.getChunkAsync(p.x(),p.z(),false).join()==c
+                    &&level.loadChunk(p.x(),p.z(),false),"released normal access not restored");
+            var raw=decode(db.get(LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z()),new ReadOptions().verifyChecksums(true)),false);
+            must(!raw.contains(GenerationPublicationHold.EXTRA_DATA_KEY)&&raw.getString(KEY).equals(settled.encode())
+                    &&c.getExtraData().getString(KEY).equals(settled.encode()),"settled raw/live receipt mismatch");
+            must(loadCallbacks.getOrDefault(p,0)==1,"ordinary ChunkLoadEvent must occur exactly once for "+p+" got "+loadCallbacks);
+        }
+        must(runtimeLanded()==8&&runtimeFalling()==0,"settled actual actor state");
+        must(!level.hasQueuedNormalUpdatesForColdOwners(chunks.values()),"unexpected settled normal queue");
+    }
     int runtimeLanded(){
         int n=0;
         for(var col:NativeFencedInitialPhysicsGroupProbe.COLUMNS){
@@ -245,6 +315,48 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
     long runtimeFalling(){
         return chunks.values().stream().flatMap(c->c.getEntities().values().stream())
                 .filter(e->e instanceof org.powernukkitx.entity.item.EntityFallingBlock&&!e.isClosed()).count();
+    }
+    /** Fault-only direct native settlement callback, on a marked disposable
+     * copy. Actual normal and adapter full-readback success are tested separately. */
+    void settlementCrash(Map<ChunkPos,String> independent,boolean beforeCommit)throws Exception{
+        var field=runtimeReservation.getClass().getDeclaredField("nativeReservation");field.setAccessible(true);
+        var nativeReservation=(Level.ColdGenerationReservation)field.get(runtimeReservation);
+        var settled=expected.beginNativeEffects().settleWithNativeEffects(ColdPendingNativePreflight.settledEffectsDigest(independent));
+        nativeReservation.commitSettled(runtimeBatch,()->{
+            runtimeReceipt(expected.beginNativeEffects());runtimeTerrain(true);
+            for(Chunk c:chunks.values()){c.getExtraData().putString(KEY,settled.encode());c.setChanged();}
+            if(beforeCommit){
+                must(loadCallbacks.isEmpty(),"unexpected ordinary callback before native sync");
+                getLogger().info("COLD_PRIVATE_ATOMIC_PRECOMMIT liveSettled=4 rawRunning=4 public=0");
+                Thread.sleep(10000);throw new AssertionError("controlled kill did not arrive");
+            }
+        },()->{
+            must(finalTerrainProof(true).equals(independent)&&loadCallbacks.isEmpty(),"raw prepublic terrain or callback mismatch");
+            for(var p:OWNERS){
+                var c=chunks.get(p);
+                var raw=decode(db.get(LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z()),new ReadOptions().verifyChecksums(true)),false);
+                must(raw.getString(KEY).equals(settled.encode())&&!raw.contains(GenerationPublicationHold.EXTRA_DATA_KEY)
+                        &&!c.hasPersistentGenerationPublicationHold()&&c.isGenerationPublicationPending()
+                        &&c.hasPrivateColdGenerationRuntime()&&!c.isInitiated()&&!c.isAvailable(),"post-sync owner escaped before ordinary lifecycle");
+                if(!mode.equals("cold-private-postsync-red")){
+                    must(!c.confirmGenerationPublication(),"premature direct confirm escaped private runtime");
+                    c.setAvailable(true);must(!c.isAvailable(),"premature direct availability escaped private runtime");
+                }
+            }
+            if(mode.equals("cold-private-postsync-red")){
+                var c=chunks.get(TARGET);
+                must(c.confirmGenerationPublication(),"old early confirm did not reproduce");
+                c.setAvailable(true);must(c.isAvailable()&&!c.isInitiated(),"old private availability flag did not reproduce");
+                getLogger().info("COLD_PRIVATE_ATOMIC_POSTSYNC_RED earlyDirectAvailability=true ordinaryInit=false");
+                Thread.sleep(10000);throw new AssertionError("controlled kill did not arrive");
+            }
+            CompletableFuture.runAsync(()->{for(var p:OWNERS)must(level.getChunkIfLoaded(p.x(),p.z())==null
+                    &&level.getChunkAsync(p.x(),p.z(),false).isCompletedExceptionally(),"foreign thread saw post-sync private runtime");})
+                    .get(10,java.util.concurrent.TimeUnit.SECONDS);
+            getLogger().info("COLD_PRIVATE_ATOMIC_POSTSYNC_PREPUBLIC rawSettled=4 rawHold=0 public=0 callbacks=0 effects="+settled.effectsSha256());
+            Thread.sleep(10000);throw new AssertionError("controlled kill did not arrive");
+        });
+        throw new AssertionError("fault witness unexpectedly published");
     }
     void coldRuntime(ColdPendingNativePreflight.Proof initial)throws Exception{
         runtimeReservation=ColdPendingNativePreflight.reserve(level,expected,REQUESTED,roots(),chunks);
@@ -283,6 +395,13 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
                     runtimeStarted=true;getLogger().info("COLD_PRIVATE_RUNNING_DURABLE_BEFORE_NATIVE_EFFECT");
                 }));
         assertRuntimeHidden();
+        if(mode.equals("cold-private-settle")){
+            var expectedFinal=finalTerrainProof(false);
+            try{runtimeReservation.settlePrivateRuntime(runtimeBatch,expectedFinal);throw new AssertionError("premature settlement published");}
+            catch(IllegalStateException refused){must(refused.getMessage().contains("effects have not drained"),"premature settlement wrong refusal");}
+            runtimeReceipt(expected);must(loadCallbacks.isEmpty(),"cold runtime emitted ordinary load event");
+            getLogger().info("COLD_PRIVATE_PREMATURE_SETTLEMENT_REFUSED");
+        }
         getServer().getScheduler().scheduleDelayedTask(this,()->observeRuntime(0),mode.equals("cold-private-mid")?1:20);
     }
     void observeRuntime(int round){
@@ -295,7 +414,7 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
                 ((LevelDBProvider)level.getProvider()).saveChunks(OWNERS.stream().<IChunk>map(chunks::get).toList());
                 getLogger().info("COLD_PRIVATE_MID_NATIVE_EFFECT live="+live+" landed="+landed+" public=0");return;
             }
-            boolean actorLane=mode.equals("cold-private-actor-cascade");
+            boolean actorLane=Set.of("cold-private-actor-cascade","cold-private-settle","cold-private-precommit","cold-private-postsync","cold-private-postsync-red").contains(mode);
             if(!runtimeStarted||!runtimeBatch.drained().isDone()||landed!=8||live!=0
                     ||(actorLane&&runtimeBatch.actorCascadesPending()!=0)){
                 must(round<30,"private native effects not settled: "+landed+" "+live+" started="+runtimeStarted);
@@ -313,6 +432,22 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
                 must(!normal&&scheduled==0&&random==0&&runtimeBatch.actorCascadesPending()==0&&runtimeBatch.actorCascadesProcessed()==48,
                         "late native actor cascades not exactly consumed");
                 getLogger().info("COLD_PRIVATE_LATE_ACTOR_CASCADE_PASS direct=24 synchronous=48 actorLate=48 pending=0 ownerNormal=false");
+            }
+            if(Set.of("cold-private-precommit","cold-private-postsync","cold-private-postsync-red").contains(mode)){
+                settlementCrash(finalTerrainProof(false),mode.equals("cold-private-precommit"));return;
+            }
+            if(mode.equals("cold-private-settle")){
+                must(loadCallbacks.isEmpty(),"private runtime had public load callback");
+                var independent=finalTerrainProof(false);
+                var wrong=new TreeMap<>(independent);wrong.put(TARGET,"0".repeat(64));
+                try{runtimeReservation.settlePrivateRuntime(runtimeBatch,wrong);throw new AssertionError("wrong independent final evidence published");}
+                catch(IllegalStateException refused){must(refused.getMessage().contains("independent final terrain mismatch"),"wrong proof refusal "+refused);}
+                assertRuntimeHidden();runtimeReceipt(expected.beginNativeEffects());runtimeTerrain(true);
+                getLogger().info("COLD_PRIVATE_WRONG_FINAL_TERRAIN_REFUSED");
+                var settled=runtimeReservation.settlePrivateRuntime(runtimeBatch,independent);
+                verifySettled(settled);
+                getLogger().info("COLD_PRIVATE_ATOMIC_SETTLED_PASS owners=4 landed=8 fullCells=786432 callbacks="+loadCallbacks+" effects="+settled.effectsSha256());
+                return;
             }
             getLogger().info("COLD_PRIVATE_NATURAL_EFFECTS_PASS direct=24 causal=48 landed=8 fullCells=786432 rawPendingBaseline=4 persistentHold=4 public=0 noRelease");
         }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
@@ -347,7 +482,7 @@ public final class NativeColdPendingAdmissionProbe extends PluginBase {
             getLogger().info("COLD_RESERVATION_RED observed proof loses exact owner on forced Level unload");return;
         }
         if(mode.equals("cold-reservation-green")){reservationControls(proof);return;}
-        if(Set.of("cold-private-resume","cold-private-mid","cold-private-actor-cascade").contains(mode)){coldRuntime(proof);return;}
+        if(Set.of("cold-private-resume","cold-private-mid","cold-private-actor-cascade","cold-private-settle","cold-private-precommit","cold-private-postsync","cold-private-postsync-red").contains(mode)){coldRuntime(proof);return;}
         if(mode.equals("cold-normal-scope-red")||mode.equals("cold-normal-scope-green")){
             normalControls(proof,mode.endsWith("red"));return;
         }
