@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 32,
-  "expectedChestCount": 142,
-  "expectedEntryCount": 434,
+  "expectedFileCount": 33,
+  "expectedChestCount": 147,
+  "expectedEntryCount": 449,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -262,6 +262,14 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_moonrift_cliff_sanctuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/rimepass_cliff_town.v1.authoring.json",
+      "structureId": "fantasy_rimepass_cliff_town",
+      "name": "Rimepass Cliff Town",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_rimepass_cliff_town.py"
     }
   ]
 }
