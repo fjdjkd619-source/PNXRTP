@@ -175,7 +175,8 @@ echo "[BUILD] Standalone PowerNukkitX Core (Java 25)"
 run_gradle_retry "$PNX" pnx ./gradlew --daemon --build-cache --parallel --max-workers=2 assemble buildForGithubAction test \
   --tests org.powernukkitx.level.generator.ReplayedBoundedGenerationTest \
   --tests org.powernukkitx.level.generator.DurableChunkPublicationTest \
-  --tests org.powernukkitx.level.format.leveldb.FreshLevelDBCreationTest --stacktrace
+  --tests org.powernukkitx.level.format.leveldb.FreshLevelDBCreationTest \
+  --tests org.powernukkitx.level.OwnedNormalUpdateBatchTest --stacktrace
 PNX_BUILT_JAR="$PNX/build/powernukkitx.jar"
 [[ -s "$PNX_BUILT_JAR" ]] || { echo "Missing standalone Core runnable JAR: $PNX_BUILT_JAR" >&2; exit 1; }
 
@@ -204,6 +205,7 @@ unzip -p "$PNX_BUILT_JAR" META-INF/MANIFEST.MF | grep -Fq 'Main-Class: org.power
 python3 "$ROOT/validation/verify-pinned-addon-bundle.py" "$ADAPTER_JAR"
 python3 "$ROOT/validation/verify-adapter-shutdown.py" "$ADAPTER_JAR"
 java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/validation/ShippedJournalGuardProbe.java"
+java -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/tests/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsTicketTest.java"
 java -XX:ActiveProcessorCount=2 -Xmx384m -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/validation/ShippedChunkAccessProbe.java"
 java -XX:ActiveProcessorCount=2 -Xmx512m -cp "$ADAPTER_JAR:$PNX_BUILT_JAR" "$ROOT/validation/ShippedRegistryDelegateProbe.java"
 if [[ -n "$EXACT_INVENTORY" ]]; then

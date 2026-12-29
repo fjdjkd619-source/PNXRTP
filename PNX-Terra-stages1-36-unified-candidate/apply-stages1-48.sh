@@ -272,6 +272,28 @@ else:
 PY
 
 
+# Stage71: explicit owned-normal-update tick hook. Install only on the
+# standalone Core for which it has actual native boundary evidence. It is
+# intentionally not called by current production Terra finalization.
+for arg in "${args[@]}"; do
+  [[ "$arg" == "--standalone-core" ]] || continue
+  git -C "$PNX" apply --check "$ROOT/patches/71-core-owned-normal-updates.patch"
+  git -C "$PNX" apply "$ROOT/patches/71-core-owned-normal-updates.patch"
+  install -D "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
+    "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"
+  cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
+    "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"
+  install -D "$ROOT/../src/test/java/org/powernukkitx/level/OwnedNormalUpdateBatchTest.java" \
+    "$PNX/src/test/java/org/powernukkitx/level/OwnedNormalUpdateBatchTest.java"
+  break
+done
+# Candidate-owned receipt contract; parity checks must see the actual staged
+# matching source, rather than allowing a missing Java file as reviewed drift.
+install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsTicket.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsTicket.java"
+cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsTicket.java" \
+  "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/InitialPhysicsTicket.java"
+
 # Stage 51 persistence lifecycle sources are the canonical adapter implementation.
 for file in \
   "crosschunk/runtime/PnxGenerationJournalRuntime.java" \
