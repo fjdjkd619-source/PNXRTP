@@ -2,6 +2,7 @@
 No bee AI or custom resource-pack dependency claimed.
 """
 from architecture import *
+from architecture_study03 import supported_stair
 ROOT="fantasy_honeyveil_apiary"
 CHESTS={
     (-11,2,7):("Honeyveil Waxworker's Cabinet",[(4,"honeycomb",3),(13,"string",2),(22,"gold_ingot",1)]),
@@ -190,6 +191,13 @@ def honeyveil_apiary():
     v.box(-25,11,2,-25,12,8,CUT)
     for z in (2,8):v.box(-25,11,z,-20,12,z,LOG)
     v.box(-21,11,3,-19,13,7,AIR)
+    # A separate elevated herbal preparation lodge at the east trellis,
+    # reachable with an actual stair, and a private drying balcony.
+    v.box(12,9,-7,20,9,6,CUT)
+    supported_stair(v,13,5,13,-2,4,9,3,CUT)
+    for z in (-5,1,4):v.box(17,10,z,19,10,z+1,WOOD);v.set(18,11,z,LEAF2)
+    v.box(14,10,-6,16,10,-5,WOOD);v.set(15,11,-6,GOLD)
+    v.goal('herbalist upper drying lodge',17,10,3)
     v.goal('wax loft balcony',-23,11,5)
     for name,x,y,z in [('Nectar road',0,1,-21),('Guild center',0,2,0),('West workshop',-13,2,9),('Herbalist approach',11,5,-8),('Herbal terrace',16,5,0),('Rear garden',0,1,19),('Cellar descent',0,1,17),('Amber memorial',0,-5,7)]:
         v.goal(name,x,y,z)
