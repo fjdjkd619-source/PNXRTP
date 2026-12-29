@@ -93,7 +93,40 @@ def blueglass_icehouse():
         for y in range(1,h+1):v.octagon(x,z,y,y,max(1,5-y),frost if y<h else SNOW)
     for z in range(16,28,3):
         v.box(-2,0,z,2,0,z,white);v.set(0,0,z,blue)
-    v.goal('entry',0,1,28);v.goal('cold vault passage',0,-7,0);v.goal('deep gallery',0,-14,0)
+    # Central north-facing ice-gate tower, two unequal vent turrets and
+    # sculpted snow cornices. The arch is a real portal, not facade paint.
+    for cx,h in ((-13,25),(13,28)):
+        v.box(cx-4,9,-18,cx+4,h-6,-8,log)
+        v.box(cx-2,11,-16,cx+2,h-7,-10,AIR)
+        for z in (-19,-7):
+            for x in (cx-4,cx+4):pillar(v,x,z,9,h-5,blue,white)
+            v.box(cx-2,h-12,z,cx+2,h-8,z,ICE)
+            v.box(cx-5,h-7,z,cx+5,h-6,z,white)
+        for rr in range(5,0,-1):v.octagon(cx,-13,h-6+5-rr,h-6+5-rr,rr,wood)
+        finial(v,cx,-13,h-1,blue)
+    # Front rime colonnade spans the icehouse and has a truly viable covered walk.
+    v.box(-19,0,-7,19,0,-2,white)
+    for x in range(-18,19,6):
+        pillar(v,x,-3,1,7,log,white)
+        if x<18:arch(v,x+3,1,-3,3,7,1,white,blue)
+    v.box(-20,8,-8,20,8,-2,wood)
+    for x in range(-19,20,3):
+        v.box(x,9,-8,x,9,-2,SNOW)
+    v.box(-2,1,-4,2,4,-2,AIR)
+    v.box(-3,1,-8,3,4,-7,AIR)
+    # Furnished market forecourt, alpine terrain drifts and lower ice ribs.
+    for cx in (-12,12):
+        for x in (cx-5,cx+5):
+            v.box(x-1,1,15,x+1,1,16,wood)
+            v.set(x,2,15,LANTERN)
+    for x,z,r in ((-32,3,4),(31,-9,4),(-24,27,5),(21,28,5)):
+        for y in range(-2,2):v.disk(x,z,y,y,max(1,r-(y+2)),frost if y<1 else SNOW)
+    for z in (-8,4,14):
+        for x in (-7,7):
+            v.column(x,z,-14,-10,blue);v.set(x,-9,z,LIGHT)
+    for x in (-5,5):
+        v.box(x,-14,-12,x,-13,-10,wood);v.set(x,-12,-11,LANTERN)
+    v.goal('entry',0,1,28);v.goal('covered rime walk',0,1,-5);v.goal('cold vault passage',0,-7,0);v.goal('deep gallery',0,-14,0)
     for (x,y,z),(name,_) in CHESTS.items():
         v.set(x,y-1,z,white);v.set(x,y,z,'chest');v.goal(name,x,y,z-1)
     return v
