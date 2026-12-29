@@ -348,7 +348,7 @@
     {
       "profileId": "amber_span",
       "sourcePath": "recovery-r16/art/flagship_amber_span.py",
-      "gitBlobSha1": "3bf5d3879bdf08f0ed1c926e310ee338c3709216",
+      "gitBlobSha1": "271990d9d5ea4422c4eabeefcc924ac39f96a29a",
       "featureRootId": "fantasy_amber_span",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/amber_span.v1.authoring.json",
@@ -357,16 +357,18 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=390",
-          "route_goals=13/13 walkable and reachable (9+4)",
-          "dimensions=100x55x39; explicit_cells=40792; occupied_nonair=29170",
-          "deep redesign: asymmetric inhabited upper hostel/gabled sleeping wing, eastern trade office/round tea room, real upper promenade; layered half-timber relief, oriel-style window boxes, stone balcony, expressive supported viaduct and overlook",
-          "authored two opposing isometric views visually inspected before final facade detail pass; native/client/final artistic acceptance remains open"
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=392",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=109x55x39; explicit_cells=45854; occupied_nonair=33286",
+          "occupied_bounds=[-56,-14,-18,52,40,20]",
+          "two exact repeated row SHA256 328bf8b96b1e586479fd8cb3fb6576c6b491788e61c26ae002e63952df98a0bb",
+          "negative disconnected rejected",
+          "New quiet western lodging annex with grounded bearing shoulder and furnished interior, accessible second-floor eastern trade gallery and supported stairs; actual exterior/cut viewed."
         ],
         "claims": [
           "synthetic author geometry only",
-          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+          "preserved two chest identities; not native acceptance"
         ]
       }
     },
@@ -2028,6 +2030,60 @@
           "two exact repeated row SHA256 cd037599549dc1d620c1a209fef9712acc04a2126533f06190f41a90c5bfadc8",
           "negative disconnected rejected",
           "Giant static royal coin press, upright leaf-emblem medal sculpture, ornate copper/stone counting hall with inset window bays and unequal turrets, two workshops, accessible upper office, concealed bullion treasury. Exterior/cut viewed."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "pearlward_sunken_observatory",
+      "sourcePath": "recovery-r16/art/flagship_pearlward_sunken_observatory.py",
+      "gitBlobSha1": "b1fcbce5a46e6ff46e08783cd2284c1f2303c3a1",
+      "featureRootId": "fantasy_pearlward_sunken_observatory",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/pearlward_sunken_observatory.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=32701; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=43",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=87x42x80; explicit_cells=80240; occupied_nonair=73385",
+          "occupied_bounds=[-43,-10,-39,43,31,40]",
+          "two exact repeated row SHA256 a3041ebca676df653f15f63cb00b5d7f2a0a24015c2954326392456cf9d0f161",
+          "negative disconnected rejected; water breach rejected",
+          "Sealed dry submerged central and lens halls, side corridors, large static circular telescope, surface beacon, real spiral from dry submerged interior to surface, finite diagnostic water basin with irregular rocky shoulders. Actual exterior and water-hidden diagnostic orthogonal section viewed; no natural ocean suitability claim."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "roseglass_herbal_cloister",
+      "sourcePath": "recovery-r16/art/flagship_roseglass_herbal_cloister.py",
+      "gitBlobSha1": "221daf09db77623f44281b185f4ce467f4cb3842",
+      "featureRootId": "fantasy_roseglass_herbal_cloister",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/roseglass_herbal_cloister.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=28; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=148",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=83x46x76; explicit_cells=46614; occupied_nonair=37826",
+          "occupied_bounds=[-41,-8,-38,41,37,37]",
+          "two exact repeated row SHA256 aa9ec608dbb0e04a2a48655f3fe93fd4438f19a946dc218e5665290ac8fd7675",
+          "negative disconnected rejected; water breach rejected",
+          "Rose-shaped glass crest above broad herbarium conservatory, carved timber wing bays and distinct guest ward/plant shelves, sheltered cloister garden, genuinely accessible elevated herbarium and secret seed cellar, contained pond. Actual exterior/cut viewed."
         ],
         "claims": [
           "synthetic author geometry only",
