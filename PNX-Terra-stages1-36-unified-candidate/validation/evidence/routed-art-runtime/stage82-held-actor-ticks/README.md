@@ -9,7 +9,7 @@ clean adapter a8fabda6da040abca36c89c31dd9e65d8cb7eb34c1e8ba35df55d5f426c370f7.
 Clean six-JVM native Stage77 regression also passes independently (not a production caller).
 
 The actual native Level global entity and block-entity loops bypassed the Stage79/80
-per-chunk publication gate. Marked fresh flat four-owner fixture: real preexisting
+per-chunk publication gate. Marked fresh normal-generator four-owner fixture: real preexisting
 falling-gravel actor and burning furnace were registered before the durable PENDING
 4-owner group was armed. Old clean Core moved actor and consumed furnace burn time
 before RUNNING. No user world or player involved.

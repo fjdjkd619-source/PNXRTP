@@ -309,6 +309,9 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/81-core-owned-synchronous-cascades.patch"
   git -C "$PNX" apply --check "$ROOT/patches/82-core-held-native-actor-ticks.patch"
   git -C "$PNX" apply "$ROOT/patches/82-core-held-native-actor-ticks.patch"
+  # The batch is already installed from the current canonical source at Stage71.
+  cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
+    "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"
   install -D "$ROOT/../src/main/java/org/powernukkitx/level/format/GenerationPublicationHold.java" \
     "$PNX/src/main/java/org/powernukkitx/level/format/GenerationPublicationHold.java"
   for file in LevelDBStorage LevelDBProvider LevelChunkMetaDataDictionary LevelDBChunkSerializer; do
