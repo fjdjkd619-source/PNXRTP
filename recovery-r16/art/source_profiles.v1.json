@@ -700,7 +700,7 @@
     {
       "profileId": "saltglass_caravanserai",
       "sourcePath": "recovery-r16/art/flagship_saltglass_caravanserai.py",
-      "gitBlobSha1": "f6cc49c5f9de8b5e05783fa51009eb967f138434",
+      "gitBlobSha1": "17a279c5f0a07c7d1b306972e8dcb6846d03cd02",
       "featureRootId": "fantasy_saltglass_caravanserai",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/saltglass_caravanserai.v1.authoring.json",
@@ -710,12 +710,12 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=2; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=230",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=61x35x48; explicit_cells=29192; occupied_nonair=23925",
-          "two exact repeated row SHA256 0eaab47ebb8257850537ba30ae9385b7539abd376d2c0b8d38c901302b519a3c",
-          "negative disconnected and water breach rejected",
-          "desert caravanserai with monumental layered iwan and uneven towers, sheltered arcades, six domed lodgings, separate dye and merchant interior functions, market court and hidden cistern; rendered and visually inspected before final furnishing pass"
+          "terrain_clearance_applied=true; failed=[]; added=538",
+          "route_goals=14/14 walkable and reachable",
+          "dimensions=83x37x67; explicit_cells=60686; occupied_nonair=52997",
+          "two exact repeated row SHA256 4f937f609c57a7aa834bdff8380ab828370135869a030df6a5e48e9e21d15665",
+          "negative disconnected rejected; water breach control applicable on Saltglass and Rainspoke",
+          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -726,7 +726,7 @@
     {
       "profileId": "rainspoke_mill",
       "sourcePath": "recovery-r16/art/flagship_rainspoke_mill.py",
-      "gitBlobSha1": "fb8272fdeeb45901f348fee9c29c3ce6e06e627f",
+      "gitBlobSha1": "f44593a0faf5a4dee50fbee2629da22eed080118",
       "featureRootId": "fantasy_rainspoke_mill",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/rainspoke_mill.v1.authoring.json",
@@ -736,12 +736,12 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=230; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=173",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=50x35x40; explicit_cells=21085; occupied_nonair=17390",
-          "two exact repeated row SHA256 eef3327f4a1a9bc943034b76892e7c3777ec30122bfacb466f733b143ede2215",
-          "negative disconnected and water breach rejected",
-          "working-space mill: static connected paddle wheel and spindle, curved roof, ground grinding hall, loft stairs, contained water race and aqueduct, hidden floodgate cellar and loading canopy; preliminary authored render inspected"
+          "terrain_clearance_applied=true; failed=[]; added=356",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=72x37x61; explicit_cells=48832; occupied_nonair=40168",
+          "two exact repeated row SHA256 2e68dd6961a7502eebc40d843a197a71facf3e8655ccc32e345323eceb7e2a6a",
+          "negative disconnected rejected; water breach control applicable on Saltglass and Rainspoke",
+          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -752,7 +752,7 @@
     {
       "profileId": "honeyveil_apiary",
       "sourcePath": "recovery-r16/art/flagship_honeyveil_apiary.py",
-      "gitBlobSha1": "fe9befb425d0b1e59dbe1138b0877fdfdf03f9a7",
+      "gitBlobSha1": "1174d17052e0ea3e6aec6c3f47b700f88b6934b7",
       "featureRootId": "fantasy_honeyveil_apiary",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/honeyveil_apiary.v1.authoring.json",
@@ -761,13 +761,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=160",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=48x35x47; explicit_cells=21549; occupied_nonair=17012",
-          "two exact repeated row SHA256 2e02f62014c995bcfc9b963423e2940bbdf4d3b71791181f6b6a932bb870e876",
-          "negative disconnected rejected",
-          "distinct golden hive roof clusters, hexagonal waxwork relief, amber glass, miniature hive garden, occupied waxwork guild and raised herbal terrace, concealed covenant cellar; final authored exterior and section visually inspected"
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=137",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=57x45x49; explicit_cells=34996; occupied_nonair=28183",
+          "two exact repeated row SHA256 4d14feb9fb5c1901c334063fa57b3106f157f3ad929e3cc3ce4e6b1647359907",
+          "negative disconnected rejected; water breach control applicable on Saltglass and Rainspoke",
+          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
         ],
         "claims": [
           "synthetic author geometry only",
