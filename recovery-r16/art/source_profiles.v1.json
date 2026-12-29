@@ -1164,6 +1164,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "coralwake_tidal_archive",
+      "sourcePath": "recovery-r16/art/flagship_coralwake_tidal_archive.py",
+      "gitBlobSha1": "4a1ad2a21b3b25ba12b6add076b1f72cb9c5b89a",
+      "featureRootId": "fantasy_coralwake_tidal_archive",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/coralwake_tidal_archive.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=321; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=59",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=57x36x55; explicit_cells=24863; occupied_nonair=19771",
+          "two exact repeated row SHA256 34f9822a9b8c233e4094d363a24921255aa34aae0867efd34fd7d9e050f305fd",
+          "negative disconnected and water breach rejected",
+          "coral/pearl/pink shell family: curved fan vault and deep radial facade, actual shaded chart room, tide gallery, two usable entry bridges over contained moat, submerged-style buried archive, irregular reef outgrowths. Initial actual render inspected and final facade/reef pass tested. Ocean pressure/placement still open."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
