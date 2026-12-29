@@ -37,3 +37,10 @@ baseline with exact canonical cmp. Initial standalone constructor attempt
 refused missing Server singleton; initial plugin access attempt refused
 package-private crossing classloader; both tests corrected without modifying
 production API. Reproduce with run-native-storage-lock-order.py exact inputs.
+
+Exact Stage73 cold copy completed in 60s, actual child0, independently strict
+before and after both 0, same WAL/receipt, five raw terrain hashes, no repeat
+generation. The explicit stopped-source mode rechecked all five independently
+before native boot and preserved the original prephysics-witness route for other
+runs. This proves normal cold durability, not settled native initial physics:
+source stopped with post-receipt settle=0 and no native movement witness.
