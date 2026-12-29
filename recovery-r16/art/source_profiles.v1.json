@@ -785,7 +785,7 @@
     {
       "profileId": "moonrift_cliff_sanctuary",
       "sourcePath": "recovery-r16/art/flagship_moonrift_cliff_sanctuary.py",
-      "gitBlobSha1": "8d3b7294fc6736f48984103e857820c8daf991ba",
+      "gitBlobSha1": "25d28ef14c93dfc0a5369c912a4c4d09417d1f00",
       "featureRootId": "fantasy_moonrift_cliff_sanctuary",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/moonrift_cliff_sanctuary.v1.authoring.json",
@@ -796,11 +796,10 @@
           "connected_components_6=1",
           "water_cells=77; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=178",
-          "route_goals=14/14 walkable and reachable",
-          "dimensions=71x82x74; explicit_cells=108350; occupied_nonair=92269",
-          "two exact repeated row SHA256 40a4fc05ca8fc8124e0f2e5d78c6491b6b9844766476a4f60eff375956af931e",
-          "negative disconnected and water breach rejected",
-          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=71x82x74; explicit_cells=108361; occupied_nonair=92329",
+          "two exact repeated row SHA256 77159a57bed3eedaaafab52b8205de93a656a287d5c95259225348927e8b09e2",
+          "Negative disconnected and deliberate pool breach rejected. Existing Moonrift cliff, nave, upper chapel, pools and three original chest identities preserved; added an accessible upper hermitage study and private reading balcony."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2789,6 +2788,60 @@
           "two exact repeated row SHA256 a740dbc89e6451437039e8ab94de4ea4f9e787813015a6cc9cbf4f137d71fc34",
           "negative disconnected rejected",
           "Huge hollow amber lantern globe with rooted curved bronze handle, crystalline interior and four differently sized bastion towers, carved arch ribs, occupied glassmaking/guard rooms, actual upper observatory platform and hidden cellar. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "obsidian_spiral_archive",
+      "sourcePath": "recovery-r16/art/flagship_obsidian_spiral_archive.py",
+      "gitBlobSha1": "a67388d61c0fa851bd9203d71cec7e5825b2ab6a",
+      "featureRootId": "fantasy_obsidian_spiral_archive",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/obsidian_spiral_archive.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=230",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=79x91x76; explicit_cells=109011; occupied_nonair=44699",
+          "occupied_bounds=[-39,-9,-32,39,81,43]",
+          "two exact repeated row SHA256 1b83bb72fa694e1b4cf93c65c926d5091207a135d284e4f2844c054b60ddcda0",
+          "negative disconnected rejected",
+          "Monumental dark stone helical tower with four alternating purple-white raised bands, copper galleries, carved entry, two distinct occupied wings and actual accessible first/second/third elevated libraries, hidden lower archive. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "northwind_longship_mead_palace",
+      "sourcePath": "recovery-r16/art/flagship_northwind_longship_mead_palace.py",
+      "gitBlobSha1": "500e8a7c17197fae0283fad81c989212d394e188",
+      "featureRootId": "fantasy_northwind_longship_mead_palace",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/northwind_longship_mead_palace.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=0",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=117x61x51; explicit_cells=64787; occupied_nonair=37435",
+          "occupied_bounds=[-58,-9,-20,58,51,30]",
+          "two exact repeated row SHA256 8b9501a666257f575d62772c397e5f05353de988684a4fc34ac1b1854d9fe45b",
+          "negative disconnected rejected",
+          "Long northern mead palace shaped like upturned timber longship with bowed shingle hull roof, carved prow and stern, shielded timber fenestration, large communal feast hall, separate provision and shipwright rooms, elevated saga gallery and hidden oath cellar. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
