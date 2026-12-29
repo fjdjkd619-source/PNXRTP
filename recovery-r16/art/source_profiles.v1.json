@@ -670,6 +670,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "thornveil_courier_aerie",
+      "sourcePath": "recovery-r16/art/flagship_thornveil_courier_aerie.py",
+      "gitBlobSha1": "a3f1c12ae40fc2276f7334e73bce9b9e44e7bc05",
+      "featureRootId": "fantasy_thornveil_courier_aerie",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/thornveil_courier_aerie.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=192",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=45x55x37; explicit_cells=19174; occupied_nonair=15549",
+          "two exact repeated row SHA256 2d0a53438830c00985ceba90669c3d8fd7d76da570d3ed6816e543605074d823",
+          "negative disconnected rejected",
+          "cliff courier waystation with curled roof, letter hall, hollow climbable signal needle, raised falconry pavilion, beacon cage and flying buttresses; rendered and visually inspected before final buttress/relief pass"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
