@@ -1126,3 +1126,6 @@ Actual held262.25s, raw600/20/380/17/1. First cold disk-reserve refusal safely u
 
 ### Stage134 — actual fresh normal bound diagnostic 5/5 and cold reload
 Actual full-reach normal scheduler no readiness intercept, 1365/325410, five targets197s persistence-phase (217s overall). All prephysics verified and postreceipt20s graceful exit0. Stopped raw strict 6567/6567 and5 ACK; wrapper failed only stale mode-log assertion, corrected. Cold copy45s normal COMPLETE5, exact WAL/policy and physical 6567/6567 before/after, five full raw fingerprints equal, no repeat, child exit0. No production or real host claim.
+
+### Stage135 — exact author95 compiler heap improvement
+Actual unmodified native95 OOM at same 2560MiB. Exact compiler-bound 85258 generated guard memberships compacted,95 source files remain identical. 208545569→72381954 parser chars, independent 12 native parser behavior cases and 5 nonmatches. Actual same heap pack12.727s registration95/43/52,60 previous provider,398 tables/1202 entries/25472 oracle exact. Fresh-95 bound provision then safely refuses 128MiB tree fingerprint limit before spawn; next measured streamed pack-specific cap.

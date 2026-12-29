@@ -1,0 +1,1 @@
+AUTHOR_GUARD_COMPACTOR_CONTRACT_PASS scripts=95 exactGuards=85258 originalChars=208545569 compactChars=72381954 nativeCases=12 refused=5

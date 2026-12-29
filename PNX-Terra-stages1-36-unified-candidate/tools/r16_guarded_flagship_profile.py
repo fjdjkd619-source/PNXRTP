@@ -142,6 +142,33 @@ AUTHOR_REV4_PINS={
     'fantasy_r16_author_valewine_estate': '3ea4cf277039f8ab294be7659cd8a97514b70e77f24243e5d58e8dc62e804746',
     'fantasy_r16_author_zephyra_singing_arch': '76368d7cc2ef9a2841a8767dabce456f55b81b56a99a37172cb059d25dda7e0c',
 }
+# Exact independently composed 95-author successor 9d6c2acb…, tree a68ed4fc.
+AUTHOR_REV5_PINS={
+    'fantasy_r16_author_amber_span': '76f16533374b01c2ce404d8d0989d04741967eef20d092e9bfd6633f3f5b5cf6',
+    'fantasy_r16_author_ashwood_dragon_stave_church': 'fedf799e3673583deeeca8d39a26833175aa88ac30410f152b95770c2279fb0d',
+    'fantasy_r16_author_blackglass_dragon_gate': 'b569cd06bfe996f68ce49fad7d0ccb260d11147018842b9149537129f6c41b4e',
+    'fantasy_r16_author_celadon_rice_shrine_village': 'c6e6cffc25581cac2d67ae7ce76b21ab2440a994af74d9cadb08e84fc6c98c5c',
+    'fantasy_r16_author_deepglass_mine_exchange': '39d62c58aaaa75a3e02f422dac502376de9e7ba663441cd97c9c6d9f25873f72',
+    'fantasy_r16_author_emerald_peacock_court': '615351edce732bd358cd8248abfd26d1de49dfe8fd8c89da925d5d0d2bb3703d',
+    'fantasy_r16_author_gossamer_spire_silk_guild': '06d4f1b87af1fe349b039b731a507601cd17422c629109683bc02ab5eef33454',
+    'fantasy_r16_author_midsummer_carousel': '7682819605b8d0cd2d12fbc57b69c75003f8e7ad1f36f4fa95269eb2054088f4',
+    'fantasy_r16_author_mirrorwater_abbey': 'e8965e0e2c7fedff8e62a42e36ce188104e35b62b9e15caed249c71d88aba74c',
+    'fantasy_r16_author_mossback_turtle_caravan_hall': 'a952c8e5ab2311f2886d6f64f33b3e68fff7303c46433caaf7a4de297e61ffd5',
+    'fantasy_r16_author_nimbus_hollow_flying_district': '43532eceaa64ab2acffa5ca0c8454f01112231c1d3525778fdb3f77bc23cb6cf',
+    'fantasy_r16_author_ochre_falcon_stair_sanctuary': 'e5493bbd5dd4ea0c4fcf6e2d84fc1f8b74cf9cf99773d16ceed1842ba56d1afe',
+    'fantasy_r16_author_pearlbreak_shipyard': 'fd74ea19bc4e60e5d1c6cc8bee75d8885dddea0f9f1243f1a8a2b849de6660d0',
+    'fantasy_r16_author_pearlward_sunken_observatory': 'daa7c2e00af3efa3b600868bcb8559f401593da48132f34bbef4fa436511ad88',
+    'fantasy_r16_author_quillstone_postal_exchange': 'f52c446e44696c71c226452735f9dfebc410cfb55c515ae513f47f4ddb8d996c',
+    'fantasy_r16_author_roseglass_herbal_cloister': 'e03528cddceec3a5eec2198d0479ee49ea4d53d318b01dfe8de78357256da5ee',
+    'fantasy_r16_author_sable_tide_sanctuary': 'e02f6c5ada73577771a9ab47af09c4bc1bf6cdb5f5fc2c3d4df9dc7f24689cff',
+    'fantasy_r16_author_sablefire_caldera_fortress': '49b7b7f390199e48b918eaa3ca038b7b1dade3b690d3bd8265cb96d03442be65',
+    'fantasy_r16_author_silversong_lyric_house': '7416fb15d0f17af791a80cbc7405a0125d5421df4f46effa8727ca8df5aab1b6',
+    'fantasy_r16_author_starling_bellflower_hospice': 'ea7dc7f4303b57f60e831fe87582917b76c89ea5c269464ea5ddebd3b7f66540',
+    'fantasy_r16_author_sunscar_pilgrimage': '8ac9be0561a5d17f96057f4156074a5f3f1048e551f48eeafda93acf94b62aee',
+    'fantasy_r16_author_thistlewick_crooked_apothecary': '821d3c5f9142c74bc7548e8d40e25d8585794e16925e2a64191343179a82bfc5',
+    'fantasy_r16_author_vesper_loom_archive': '30d775222f19ab1a45a6e6f61fdb4a16a9464b6b504e55791c76de80e3cfa0e4',
+    'fantasy_r16_author_winters_crown_ice_palace': '1e158bfe11151eb432b4812580c24a333ffdd605b6a981975d1c0b2f6387ae5f',
+}
 # Keep offsets identical when masking comments and all string/SNBT literals.
 MASK=re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*')
 TOKEN=re.compile(r'\bfor\b|\bwhile\b|\b(?:getBlock|block|structure|structureAt)\s*\(|[{}]')
@@ -163,7 +190,7 @@ def interval(expr,domains):
 
 def analyze(data,sid):
     digest=hashlib.sha256(data).hexdigest()
-    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid),AUTHOR_REV4_PINS.get(sid)):return None
+    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid),AUTHOR_REV4_PINS.get(sid),AUTHOR_REV5_PINS.get(sid)):return None
     raw=data.decode('utf-8')
     text=MASK.sub(lambda m:' '*len(m[0]),raw)
     # Leviathan's exact only externally carried coordinate variable is

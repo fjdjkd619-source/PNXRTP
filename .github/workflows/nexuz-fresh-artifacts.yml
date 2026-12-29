@@ -235,7 +235,7 @@ jobs:
           export PATH="$JAVA_HOME/bin:$PATH"
           ADAPTER="$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
           WORK="$(mktemp -d "$RUNNER_TEMP/biome-cache-contract.XXXXXXXX")"
-          python3 "$CANDIDATE/validation/verify-pinned-addon-bundle.py" "$ADAPTER"
+          python3 "$CANDIDATE/validation/verify-pinned-addon-bundle.py" "$ADAPTER" --require-author-compactor
           unzip -q "$ADAPTER" 'addons/*.jar' -d "$WORK"
           mkdir "$WORK/classes"
           CP="$ADAPTER:$WORK/addons/*:$WORK/addons/bootstrap/*"

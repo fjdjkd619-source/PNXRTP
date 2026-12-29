@@ -19,7 +19,7 @@ CHECK = {
 }
 
 
-def verify(path):
+def verify(path, require_author_compactor=False):
     with zipfile.ZipFile(path) as plugin:
         names = collections.Counter(plugin.namelist())
         if names['resources.yml'] != 1: raise ValueError('missing or duplicate resources.yml')
@@ -53,10 +53,16 @@ def verify(path):
                     name, marker = CHECK[ident]
                     if marker not in addon.read('com/dfsek/terra/addons/'+name+'.class'):
                         raise ValueError('missing patched bytecode in '+ident)
+                if require_author_compactor and ident == 'structure-terrascript-loader':
+                    base='com/dfsek/terra/addons/terrascript/script/'
+                    compactor=addon.read(base+'AuthorGuardCompactor.class')
+                    structure=addon.read(base+'StructureScript.class')
+                    if b'pnxR16PrivateGuardMaterialIn' not in compactor or b'AuthorGuardCompactor' not in structure:
+                        raise ValueError('missing exact native author guard compiler optimization')
     print('37/37 pinned addons present; 35 internal addon manifests, 2 bootstrap entrypoints and 3 patched classes verified')
 
 
 if __name__ == '__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('jar',type=Path);args=p.parse_args()
-    try: verify(args.jar)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('jar',type=Path);p.add_argument('--require-author-compactor',action='store_true');args=p.parse_args()
+    try: verify(args.jar,args.require_author_compactor)
     except (ValueError, KeyError, zipfile.BadZipFile) as exc: p.exit(1,f'Invalid compiled adapter bundle: {exc}\n')

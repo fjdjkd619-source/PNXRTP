@@ -1,0 +1,1 @@
+95 exact authored profiles, 486 total generated, 371 static, 115 bounded inherited; independently exact guard/write bounds all95, max457889 writes and931093 reads. Exact pack tree a68ed4fcb36eeba06fb8acf530f639710d57c0b747f7172b9f4fbd153ebe7d6a.

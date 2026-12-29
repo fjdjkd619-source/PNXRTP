@@ -1,0 +1,9 @@
+Exception in thread "main" java.lang.OutOfMemoryError
+	at com.dfsek.terra.addons.terrascript.TerraScriptAddon.lambda$initialize$1(TerraScriptAddon.java:57)
+	at com.dfsek.terra.addons.terrascript.TerraScriptAddon.lambda$initialize$2(TerraScriptAddon.java:40)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at com.dfsek.terra.addons.terrascript.tokenizer.Tokenizer.fetch(Tokenizer.java:136)
+	at com.dfsek.terra.addons.terrascript.tokenizer.Tokenizer.fetchCheck(Tokenizer.java:62)
+	at com.dfsek.terra.addons.terrascript.parser.Parser.parseStatementBlock(Parser.java:156)
+	at com.dfsek.terra.addons.terrascript.parser.Parser.parseStatementBlock(Parser.java:155)
+	at com.dfsek.terra.addons.terrascript.TerraScriptAddon.lambda$initialize$0(TerraScriptAddon.java:52)

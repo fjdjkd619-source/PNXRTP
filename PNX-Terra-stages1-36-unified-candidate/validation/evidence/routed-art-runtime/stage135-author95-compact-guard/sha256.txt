@@ -1,0 +1,5 @@
+9b40b46137a8e5bcf8f2face065d0f082fa5961fb62112c8e633b2a9510ef24b  morning-R16-author-overlay-initial-v12.zip
+38267b387cf99aa190ad77610ea3416cf9607006e60c266f9b0f9d6c111bd8bd  morning-author-catalog-v12/OrigenBoundsCatalog.java
+5b7e1789ae60159740f2fdda59c28f984987adeee4433ecb71449a1634c0cbd5  morning-author-catalog-v12/PNX-Terra-1.0.0.jar
+3cd7b25c0b6e3b8e05c9d60646188caa81b03574bbdb9b1adf0ec7e968b6ce6f  stage135-addon/compacted.jar
+ce47b50e8bde2bf9281c611752348afc9754cd47463f4d19dce92f06e77069af  stage135-addon/PNX-Terra-1.0.0.jar
