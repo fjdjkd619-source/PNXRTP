@@ -583,7 +583,7 @@
     {
       "profileId": "nacre_canopy_conservatory",
       "sourcePath": "recovery-r16/art/flagship_nacre_canopy_conservatory.py",
-      "gitBlobSha1": "41ef42f1006cf60a7e47761bf0807bb135851c97",
+      "gitBlobSha1": "c8515094a38ae9dca1fc0e175b62e36ace664503",
       "featureRootId": "fantasy_nacre_canopy_conservatory",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/nacre_canopy_conservatory.v1.authoring.json",
@@ -592,12 +592,12 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=83; exposed lateral or bottom faces=0",
-          "terrain_clearance_applied=true; failed=[]; added=292",
-          "route_goals=10/10 walkable and reachable (8+2)",
-          "dimensions=81x36x69; explicit_cells=51608; occupied_nonair=41930",
-          "deep redesign: distinctive stone portico with rose window and roof towers; raised glass ribs, west flower porch and east round seed archive, six layered botanical displays, original reachable canopy walkway retained",
-          "authored isometric and low-cutaway geometry rendered and visually inspected before final flower-bed pass; native/client/final artistic acceptance open"
+          "water_cells=83; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=290",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=81x36x69; explicit_cells=51661; occupied_nonair=42121",
+          "two exact repeated row SHA256 494cbf889be143c7b158a86b708feb12ddc8de1b56f5aa520663a6bbbab3a243",
+          "Negative disconnected and deliberate pool breach rejected. Existing Nacre greenhouse and specimen beds preserved; accessible upper seed turret research loft and orchid grafting workspace, original three chest identities unchanged."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2468,6 +2468,60 @@
           "two exact repeated row SHA256 159c4bf52572c7f3e57302fda9c040f3c18de8282f9f7c4b13695e4ddfae89ad",
           "negative disconnected rejected",
           "Three stepped alpine crags with irregular rock buttresses, actual rising roads, lower courier inn, central sorting rotunda and upper dispatch guild with balconies, lower hidden lost-letter vault. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "ivory_codex_hall",
+      "sourcePath": "recovery-r16/art/flagship_ivory_codex_hall.py",
+      "gitBlobSha1": "45eb2d34ca1c5eb167ebf292a4f5c9ccf63ddbfc",
+      "featureRootId": "fantasy_ivory_codex_hall",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/ivory_codex_hall.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=0",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=103x56x62; explicit_cells=119876; occupied_nonair=51416",
+          "occupied_bounds=[-51,-9,-26,51,46,35]",
+          "two exact repeated row SHA256 efbdd433a3ac93ca75f64c7661addc3bd6d37ec054008901e319f84bf8b7e109",
+          "negative disconnected rejected",
+          "Monumental open-book silhouette, curved ivory page ridges and abstract purple geometric writing, gold spine, quill finials, multi-depth binding detail and entrance, two distinct occupied reading wings, upper reading bridge and hidden vault. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "coral_starfish_harbor_guild",
+      "sourcePath": "recovery-r16/art/flagship_coral_starfish_harbor_guild.py",
+      "gitBlobSha1": "c019636c5454abb6adf6de9008eeab0cac51c74a",
+      "featureRootId": "fantasy_coral_starfish_harbor_guild",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/coral_starfish_harbor_guild.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=57; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=271",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=69x40x65; explicit_cells=22408; occupied_nonair=17225",
+          "occupied_bounds=[-34,-9,-29,34,30,35]",
+          "two exact repeated row SHA256 b6fd3b51beed68bc1cecc4b1b593b5bf73e9b30a47113d50e6226064bf308d44",
+          "negative disconnected and water breach rejected",
+          "Pentaradial coastal guild, five rooted arms with freight shelters, carved star-shaped roof, separate fish market and dockmaster office, actual navigation gallery, 57 contained tide-pool water cells and hidden lower vault. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
