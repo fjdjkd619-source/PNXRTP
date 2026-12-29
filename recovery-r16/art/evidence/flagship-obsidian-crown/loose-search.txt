@@ -1,0 +1,2 @@
+REGISTERED_OBSIDIAN_LOOSE_SEARCH seed=20261227 grid=5041 exactLocatorSites=2 accepted=0
+Exception in thread "main" java.lang.AssertionError: geometry/support cardinality

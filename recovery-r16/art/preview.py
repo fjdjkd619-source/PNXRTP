@@ -30,11 +30,11 @@ def route_audit(v):
             if n not in seen:seen.add(n);q.append(n)
     return {'flat_walkable_cells':len(coords),'reachable_from_entry':len(seen),'goals':[{'label':k,'position':list(p),'walkable':p in coords,'reachable':p in seen} for k,p in goals.items()],'note':'closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested'}
 
-def render(v,path,angle=0,compact=False):
+def render(v,path,angle=0,compact=False,max_pixels=900):
     coords=[(x,y,z,m) for x,y,z,m in v.entries() if m!='air']; rot=lambda x,z: ((x,z),(-z,x),(-x,-z),(z,-x))[angle%4]
     mapping={(rx,y,rz):m for x,y,z,m in coords for rx,rz in (rot(x,z),)}
     xs=[x for x,y,z in mapping];zs=[z for x,y,z in mapping];ys=[y for x,y,z in mapping]
-    scale=min(8,900/max(1,max(xs)-min(xs)+max(zs)-min(zs)))
+    scale=min(8,max_pixels/max(1,max(xs)-min(xs)+max(zs)-min(zs)))
     def pj(x,y,z):return ((x-z)*0.866*scale,(x+z)*0.5*scale-y*scale)
     corners=[pj(x,y,z) for x in (min(xs),max(xs)+1) for y in (min(ys),max(ys)+1) for z in (min(zs),max(zs)+1)]
     minx=min(p[0] for p in corners);miny=min(p[1] for p in corners);maxx=max(p[0] for p in corners);maxy=max(p[1] for p in corners)
