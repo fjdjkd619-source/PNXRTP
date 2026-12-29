@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 41,
-  "expectedChestCount": 177,
-  "expectedEntryCount": 539,
+  "expectedFileCount": 42,
+  "expectedChestCount": 181,
+  "expectedEntryCount": 551,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -334,6 +334,14 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_runebound_liftworks.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/blackthorn_cathedral.v1.authoring.json",
+      "structureId": "fantasy_blackthorn_cathedral",
+      "name": "Blackthorn Cathedral",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_blackthorn_cathedral.py"
     }
   ]
 }
