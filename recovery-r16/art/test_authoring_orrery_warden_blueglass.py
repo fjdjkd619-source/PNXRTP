@@ -11,7 +11,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'orichalcum_orrery':('orichalcum_orrery',[133,117,136],264712,235086,12,0,'bf39d27684306bfe530469c41cbc8958f57445f5','0a5e6e3ab255e16b4dd5cc0c26bfe3c827b4e0200bca8dc5ac65673d956a05a1'),
-    'sleeping_stone_warden':('sleeping_stone_warden',[85,68,85],108640,96167,9,0,'3eae5e7f00154096857eb5ee4e4910768c2a5a84','7200348f618c4e0ebac42890ba156f96d1a04d1142b73fe299464af0546cc17c'),
+    'sleeping_stone_warden':('sleeping_stone_warden',[85,68,85],109778,97182,10,0,'d4528b9119c5f95a80c4e84fc28ef747c3743245','b23490a1026d51fc026a9d04f330906e66ece36cadee847f9ab83c010e95fba3'),
     'blueglass_icehouse':('blueglass_icehouse',[72,48,67],79707,57463,12,180,'d1f7581a1d99da284343095cd3e4d9e2eef5908c','5327abd0a0675df4fd732b87e0c0c90e104a1d8d875b28c59aa5055c9f96db49'),
 }
 
