@@ -644,6 +644,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "cinderwake_thermal_baths",
+      "sourcePath": "recovery-r16/art/flagship_cinderwake_thermal_baths.py",
+      "gitBlobSha1": "ef47ea4175d8b034035a3e638204e3a59534ac2c",
+      "featureRootId": "fantasy_cinderwake_thermal_baths",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/cinderwake_thermal_baths.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=191; exposed lateral or bottom faces=0",
+          "terrain_clearance_applied=true; failed=[]; added=170",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=59x36x47; explicit_cells=27255; occupied_nonair=24140",
+          "two exact repeated row SHA256 2cc57e3ffe32aa654edde3f62a7396fd1a0500c3660065840fa1d5ba6426af09",
+          "negatives disconnected and leaking rejected",
+          "terraced hot and cooling baths, elaborate copper dome, twin steam chimneys, secret spring archive, bath and resting courtyards, reception; authored isometric render visually inspected before final plinth/porch detail pass"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
