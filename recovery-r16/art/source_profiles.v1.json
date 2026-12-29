@@ -1,0 +1,249 @@
+{
+  "schema": "pnxterra.r16.authoring-source-profiles",
+  "schemaVersion": 1,
+  "branch": "work/r16-luna-art-20261229",
+  "integrity": "gitBlobSha1 is Git's SHA-1 over `blob <byte-length>\\0<UTF-8 source bytes>`; it pins each exact authoring source profile without modifying old generated fixtures.",
+  "acceptancePolicy": "All profiles remain unaccepted drafts unless their evidence explicitly says synthetic_author_geometry_passed; that status is not TerraScript, native runtime, natural-placement, or client visual acceptance.",
+  "profiles": [
+    {
+      "profileId": "prism_colossus",
+      "sourcePath": "recovery-r16/art/flagship_prism_colossus.py",
+      "gitBlobSha1": "bab0d7595158f77da205772cd002888e0c7ca4b6",
+      "featureRootId": "fantasy_prism_engine",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/prism_colossus.v1.authoring.json",
+      "lootTableCount": 7,
+      "evidence": {
+        "status": "draft_unaccepted",
+        "claims": [
+          "source tracked",
+          "author-side loot companion present",
+          "not native/client artistic acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "hollow_star_abyss",
+      "sourcePath": "recovery-r16/art/flagship_hollow_star_abyss.py",
+      "gitBlobSha1": "80ff86168230443f83286ac162b1b90849358537",
+      "featureRootId": "fantasy_echo_labyrinth",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/hollow_star_abyss.v1.authoring.json",
+      "lootTableCount": 7,
+      "evidence": {
+        "status": "draft_unaccepted",
+        "claims": [
+          "source tracked",
+          "author-side loot companion present",
+          "not native/client artistic acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "boreal_crown",
+      "sourcePath": "recovery-r16/art/flagship_boreal_crown.py",
+      "gitBlobSha1": "8fda9d141bb76ac56a2fc3e33c2e9a5d6ec18205",
+      "featureRootId": "fantasy_snow_labyrinth",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/boreal_crown.v1.authoring.json",
+      "lootTableCount": 6,
+      "evidence": {
+        "status": "draft_unaccepted",
+        "claims": [
+          "source tracked",
+          "author-side loot companion present",
+          "not native/client artistic acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "eclipse_necropolis",
+      "sourcePath": "recovery-r16/art/flagship_eclipse_necropolis.py",
+      "gitBlobSha1": "675fbc21533e9b53ce535b63a6014b8c552a5627",
+      "featureRootId": "fantasy_sky_burial",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/eclipse_necropolis.v1.authoring.json",
+      "lootTableCount": 6,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "route_goals=17/17"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "no TerraScript/native/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "worldheart_forge",
+      "sourcePath": "recovery-r16/art/flagship_worldheart_forge.py",
+      "gitBlobSha1": "47b3b9354965f6ca4442cbc5c9e2d44b78860bc0",
+      "featureRootId": "fantasy_basalt_furnace",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/worldheart_forge.v1.authoring.json",
+      "lootTableCount": 6,
+      "evidence": {
+        "status": "draft_unaccepted",
+        "claims": [
+          "source tracked",
+          "author-side loot companion present",
+          "not native/client artistic acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "everbloom_city",
+      "sourcePath": "recovery-r16/art/flagship_everbloom_city.py",
+      "gitBlobSha1": "1b2dc3a4c2571ed2eb0caef2a4ba4e4ffae553ed",
+      "featureRootId": "fantasy_canopy_walk",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/everbloom_city.v1.authoring.json",
+      "lootTableCount": 6,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "route_goals=32/32 walkable and reachable"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "no TerraScript/native/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "dragon_oath",
+      "sourcePath": "recovery-r16/art/flagship_dragon_oath.py",
+      "gitBlobSha1": "ff44c52ed520caaeafff4b4f244faf7614774b3f",
+      "featureRootId": "fantasy_dragon_roost",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/dragon_oath.v1.authoring.json",
+      "lootTableCount": 7,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "route_goals=22/22"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "no TerraScript/native/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "astral_sky_citadel",
+      "sourcePath": "recovery-r16/art/flagship_astral_sky_citadel.py",
+      "gitBlobSha1": "802c7fa1aedca01932d96f3978b2bab7b70dc1b0",
+      "featureRootId": "fantasy_astral_gate",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/astral_sky_citadel.v1.authoring.json",
+      "lootTableCount": 7,
+      "evidence": {
+        "status": "draft_unaccepted",
+        "claims": [
+          "source tracked",
+          "author-side loot companion present",
+          "not native/client artistic acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "hourglass_gardens",
+      "sourcePath": "recovery-r16/art/flagship_hourglass_gardens.py",
+      "gitBlobSha1": "bb47a4efe4c8a449edbb78c763c7c96d62f27d5f",
+      "featureRootId": "fantasy_glasshouse",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/hourglass_gardens.v1.authoring.json",
+      "lootTableCount": 7,
+      "evidence": {
+        "status": "draft_unaccepted",
+        "claims": [
+          "source tracked",
+          "author-side loot companion present",
+          "not native/client artistic acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "leviathan_cage",
+      "sourcePath": "recovery-r16/art/flagship_leviathan_cage.py",
+      "gitBlobSha1": "aa4813a1bc61a98b750866ea0683907ef746d65d",
+      "featureRootId": "fantasy_leviathan_cage",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/leviathan_cage.v1.authoring.json",
+      "lootTableCount": 6,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "swim goals 24/24"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "no TerraScript/native/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "obsidian_crown",
+      "sourcePath": "recovery-r16/art/flagship_obsidian_crown.py",
+      "gitBlobSha1": "d609eead6cbd9c57c01a545db89fa85ae2b4d8df",
+      "featureRootId": "fantasy_dark_citadel",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/obsidian_crown.v1.authoring.json",
+      "lootTableCount": 6,
+      "evidence": {
+        "status": "draft_unaccepted",
+        "claims": [
+          "source tracked",
+          "author-side loot companion present",
+          "not native/client artistic acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "stormglass_observatory",
+      "sourcePath": "recovery-r16/art/flagship_stormglass_observatory.py",
+      "gitBlobSha1": "9285293457e3326c75ea945326a146f340abfde6",
+      "featureRootId": "fantasy_ashen_sky_observatory",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/stormglass_observatory.v1.authoring.json",
+      "lootTableCount": 6,
+      "evidence": {
+        "status": "draft_unaccepted",
+        "claims": [
+          "source tracked",
+          "author-side loot companion present",
+          "not native/client artistic acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "worldheart_suspended",
+      "sourcePath": "recovery-r16/art/flagship_worldheart_suspended.py",
+      "gitBlobSha1": "ba726f3f6a90b8efa3a60da80158e123cc920e57",
+      "featureRootId": "fantasy_basalt_furnace",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/worldheart_suspended.v1.authoring.json",
+      "lootTableCount": 6,
+      "evidence": {
+        "status": "draft_unaccepted",
+        "claims": [
+          "source tracked",
+          "author-side loot companion present",
+          "not native/client artistic acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "dawnwater_capital",
+      "sourcePath": "recovery-r16/art/flagship_dawnwater_capital.py",
+      "gitBlobSha1": "b10c1778ae9850a588c3b65d01895ffe87cd098d",
+      "featureRootId": "fantasy_ancient_city",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/dawnwater_capital.v1.authoring.json",
+      "lootTableCount": 6,
+      "evidence": {
+        "status": "draft_unaccepted",
+        "claims": [
+          "source tracked",
+          "author-side loot companion present",
+          "not native/client artistic acceptance"
+        ]
+      }
+    }
+  ]
+}
