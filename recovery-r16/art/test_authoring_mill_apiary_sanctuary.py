@@ -7,11 +7,12 @@ from compose_natural_draft import check_geometry
 from terrain_clearance import clear_supported_paths
 from preview import route_audit,render,PALETTE
 PALETTE['yellow_stained_glass']=(218,180,76)
+PALETTE.update({'yellow_terracotta':(191,142,58),'orange_terracotta':(181,110,56),'orange_stained_glass':(220,137,68),'yellow_stained_glass':(218,184,100),'spruce_planks':(115,82,53),'stripped_spruce_log':(155,113,70),'stripped_birch_log':(235,213,167),'spruce_leaves':(54,85,62)})
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'rainspoke_mill':('rainspoke_mill',[50,35,40],21085,17390,11,230,'fb8272fdeeb45901f348fee9c29c3ce6e06e627f','eef3327f4a1a9bc943034b76892e7c3777ec30122bfacb466f733b143ede2215'),
-    'honeyveil_apiary':('honeyveil_apiary',[48,35,47],21549,17012,11,0,'fe9befb425d0b1e59dbe1138b0877fdfdf03f9a7','2e02f62014c995bcfc9b963423e2940bbdf4d3b71791181f6b6a932bb870e876'),
+    'rainspoke_mill':('rainspoke_mill',[72,37,61],48832,40168,15,230,'f44593a0faf5a4dee50fbee2629da22eed080118','2e68dd6961a7502eebc40d843a197a71facf3e8655ccc32e345323eceb7e2a6a'),
+    'honeyveil_apiary':('honeyveil_apiary',[57,45,49],34996,28183,13,0,'1174d17052e0ea3e6aec6c3f47b700f88b6934b7','4d14feb9fb5c1901c334063fa57b3106f157f3ad929e3cc3ce4e6b1647359907'),
     'moonrift_cliff_sanctuary':('moonrift_sanctuary',[59,62,59],55903,41338,12,2,'15dcf2f5a143903640a6547850c1754ec20b305c','061c2dd03f0f96c4db52e5f76567cbac36933770767bd3ef87fd0aafa17205e5'),
 }
 
@@ -41,7 +42,7 @@ def main(output=None):
         except ValueError as exc:assert 'disconnected' in str(exc)
         else:raise AssertionError('disconnected negative accepted')
         if key in ('rainspoke_mill','moonrift_cliff_sanctuary'):
-            wet=(5,-1,7) if key=='rainspoke_mill' else (5,-7,16)
+            wet=(3,-1,0) if key=='rainspoke_mill' else (5,-7,16)
             leak=copy.deepcopy(v);assert leak.names[leak.at(*wet)]=='water'
             leak.set(wet[0],wet[1]-1,wet[2],'air')
             try:check_geometry(leak)
