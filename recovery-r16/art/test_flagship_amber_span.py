@@ -16,13 +16,14 @@ def generate():
     geometry=check_geometry(v)
     routes=route_audit(v)
     assert all(g['walkable'] and g['reachable'] for g in routes['goals'])
-    assert len(routes['goals'])==13
+    assert len(routes['goals'])==15
     for pos in CHESTS:
         assert v.names[v.at(*pos)]=='chest'
     r=metrics(v);r.update(geometry)
-    assert r['dimensions']==[100,55,39] and r['explicit_cells']==40792 and r['occupied_nonair']==29170
+    assert r['dimensions']==[109,55,39] and r['explicit_cells']==45854 and r['occupied_nonair']==33286
     rows=''.join(f'{x}\t{y}\t{z}\t{m}\n' for x,y,z,m in sorted(v.entries()))
     r.update(routes=routes,clearance=clearance,rows_sha256=hashlib.sha256(rows.encode()).hexdigest())
+    assert r['rows_sha256']=='328bf8b96b1e586479fd8cb3fb6576c6b491788e61c26ae002e63952df98a0bb'
     return v,rows,r
 
 def main(output=None):
@@ -39,6 +40,7 @@ def main(output=None):
     r['negative_disconnected_rejected']=True
     r['scope']='unregistered author-only geometry; no compiled pack/native acceptance'
     r['source_blob_sha1']=git_blob_sha1(Path(__file__).with_name('flagship_amber_span.py').read_bytes())
+    assert r['source_blob_sha1']=='271990d9d5ea4422c4eabeefcc924ac39f96a29a'
     if output is not None:
         output.mkdir(parents=True,exist_ok=False)
         with gzip.open(output/(ROOT+'.tsv.gz'),'wt') as f:f.write(rows)
