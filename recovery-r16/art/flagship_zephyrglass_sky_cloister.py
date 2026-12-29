@@ -206,8 +206,63 @@ def zephyrglass_cloister():
     # Accessible library entry axis under the new rear ornament.
     v.box(-2,18,-15,2,18,-5,CUT)
     v.box(-2,19,-15,2,21,-5,AIR)
+    # Geological cliff spurs and crooked pendant strata: the original
+    # island bodies are connected to independent, asymmetric rock profiles.
+    for cx,cz,top,rx,depth in ((-9,-10,17,8,15),(10,9,16,7,17),(-34,3,22,6,15),(34,11,28,8,20)):
+        landmass(v,cx,cz,top,rx,depth)
+    # Hanging roots turn beneath the shelves, and are attached to tested rock.
+    for cx,cz,top in ((-11,9,18),(9,-9,18),(-32,5,24),(36,9,30)):
+        for i in range(9):
+            x=cx+round(2*math.sin(i/3));y=top-1-i
+            v.box(x-1,y,cz-1,x+1,y,cz+1,LOG)
+            if i%2==0:v.box(x-2,y,cz-2,x,y,cz,LEAF)
+    # West orchard terrace gains a real winding balcony and greenhouse
+    # built from larch beams and clear glass, no more generic central dome.
+    v.box(-37,24,-3,-28,24,2,CUT)
+    for x in (-36,-29):
+        for zz in (-2,1):pillar(v,x,zz,25,31,LOG,COPPER)
+    for x in range(-37,-27):
+        y=32+round(3*(1-((x+32.5)/5.5)**2))
+        v.box(x,y-1,-3,x,y,2,GLASS)
+        if x%3==0:v.box(x,y+1,-3,x,y+1,2,LOG)
+    v.box(-35,25,-2,-31,25,-1,GARDEN)
+    v.box(-35,26,-2,-31,26,-2,LEAF2)
+    v.box(-36,24,2,-33,24,7,CUT)
+    v.box(-36,25,2,-33,27,7,AIR)
+    v.box(-32,24,0,-28,24,4,CUT)
+    # Main island eastern open refectory with a copper pointed roof,
+    # seated dining area and projecting balconies above the natural cliff.
+    v.box(8,18,8,17,18,14,CUT)
+    for x in (9,16):
+        for zz in (9,13):pillar(v,x,zz,19,27,COLUMN,COPPER)
+    for x in range(7,19):
+        y=28+round(5*(1-((x-12.5)/6)**2))
+        v.box(x,y-1,7,x,y,15,COPPER if x%3 else CUT)
+        v.set(x,y,7,IVORY)
+    v.box(10,19,10,14,19,11,WOOD);v.set(12,20,10,LIGHT)
+    for x in range(10,15):v.set(x,19,13,WOOD)
+    v.box(8,18,7,12,18,10,CUT)
+    # Observator's open brass armillary above the existing cupola: the
+    # hollow ring and spokes are real connected blocks, not another roof.
+    for t in range(0,360,2):
+        a=t*math.pi/180;x=29+round(8*math.cos(a));y=58+round(8*math.sin(a))
+        v.box(x-1,y-1,5,x+1,y+1,7,COPPER)
+    v.box(28,54,5,30,61,7,COLUMN);v.box(27,57,4,31,59,8,AMETHYST)
+    v.box(21,57,5,37,59,7,GOLD)
+    # Observatory balcony real perimeter with rail seats and star-viewing station.
+    v.box(35,30,7,40,30,11,CUT)
+    for x in (36,40):pillar(v,x,11,31,37,COLUMN,COPPER)
+    v.box(35,38,10,41,38,12,CUT)
+    v.box(37,31,9,39,31,10,WOOD);v.set(39,32,9,LIGHT)
+    v.box(34,30,7,36,30,10,CUT);v.box(34,31,7,36,33,10,AIR)
     for label,x,y,z in [('Main cloister entry',0,19,-15),('Main court',0,19,4),('Library',1,19,-7),('West bridge approach',-17,19,5),('West orchard',-28,25,8),('East bridge approach',14,19,6),('East observatory',29,31,6),('Root stair',0,19,17),('Hidden root chapel',0,12,7)]:
         v.goal(label,x,y,z)
+    v.box(-33,24,0,-28,24,8,CUT);v.box(-33,25,0,-28,27,8,AIR)
+    v.box(0,18,8,12,18,10,CUT);v.box(0,19,8,12,21,10,AIR)
+    v.box(29,30,7,38,30,8,CUT);v.box(29,31,7,38,33,8,AIR)
+    v.goal('Orchard greenhouse',-33,25,0)
+    v.goal('Cliff refectory',12,19,9)
+    v.goal('Star balcony',38,31,8)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
