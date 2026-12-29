@@ -311,6 +311,76 @@ def arbor_city():
         v.column(cx,cz,y-10,y-3,COLUMN);v.disk(cx,cz,y-11,y-10,2,accent)
         v.set(cx,y-12,cz,LIGHT)
         v.goal(f"hanging residence {j+1}",cx,y+1,cz)
+    # Illuminated vertical runic doors on the broad lower bark; local ribs
+    # and contrasting inset panels emphasize the monumental trunk's height.
+    for a in range(0,360,45):
+        if a in (90,270):continue
+        t=math.radians(a);x=round(18*math.cos(t));z=round(18*math.sin(t))
+        for y in range(12,35):
+            if y%7 in (0,1):
+                v.box(round(x*.72),y,round(z*.72),x,y,z,GOLD)
+            else:
+                v.box(round(x*.72),y,round(z*.72),x,y,z,CUT)
+            if y%7==3:v.set(x,y,z,AMETHYST)
+    # Clear all intended bridge headroom after branch authoring. Lower trunk
+    # portal cut-outs lead to actual bridges; no blanket clearing of canopy.
+    for cx,cz,y,r,accent in districts:
+        if cx:
+            xlo,xhi=sorted((0,cx));v.box(xlo,y+1,-2,xhi,y+3,2,AIR)
+        else:
+            zlo,zhi=sorted((0,cz));v.box(-2,y+1,zlo,2,y+3,zhi,AIR)
+    # Natural root and branch authoring must not obstruct the interior
+    # staircase. Hollow only the intended axial trunk volume, then restore
+    # the six actual authored civic floors before constructing the spiral.
+    floors={2,42,52,76,96,122}
+    for y in range(3,123):
+        if y not in floors:v.disk(0,0,y,y,10,AIR)
+    for y in floors:
+        v.disk(0,0,y,y,11,WOOD);v.disk(0,0,y,y,10,IVORY,9)
+    # Main root entrance has a continuous floor and wide headroom up to shaft.
+    v.box(-4,2,7,4,2,26,STONE);v.box(-4,3,7,4,9,25,AIR)
+    # Crypt stair branches off the root hall, not down the main entrance aisle.
+    v.box(-10,-8,-1,8,-8,14,STONE);v.box(-10,-7,-1,8,-5,13,AIR)
+    v.box(-7,-4,6,7,-4,14,SLATE)
+    v.box(-8,2,9,-3,2,13,IVORY);v.box(-8,3,9,-3,6,13,AIR)
+    v.box(-7,-8,1,-1,-8,4,STONE);v.box(-7,-7,1,-1,-5,5,AIR)
+    supported_stair(v,-6,12,-6,2,2,-8,3,IVORY)
+    # Actual solid bases for the lower chest and spawner.
+    v.set(3,-7,9,STONE);v.set(-4,-7,10,STONE)
+    # True continuous interior spiral connecting every district landing.
+    ex,ez=supported_spiral(v,0,0,2,122,7)
+    # Exact stair landings connect to the floor without blocking step headroom.
+    square=[(x,-7) for x in range(-7,8)]+[(7,z) for z in range(-6,8)]+[(x,7) for x in range(6,-8,-1)]+[(-7,z) for z in range(6,-7,-1)]
+    for y in (42,52,76,96,122):
+        x,z=square[(y-2)%len(square)]
+        # Bridge from radial staircase tread to trunk floor centre.
+        dx=-1 if x>0 else 1 if x<0 else 0;dz=-1 if z>0 else 1 if z<0 else 0
+        if abs(x)>=abs(z):
+            v.box(x+dx,y,z,x+dx*3,y,z,IVORY);v.box(x+dx,y+1,z,x+dx*3,y+3,z,AIR)
+        else:
+            v.box(x,y,z+dz,x,y,z+dz*3,IVORY);v.box(x,y+1,z+dz,x,y+3,z+dz*3,AIR)
+    # Upper crown reliquary is a playable room in the trunk, not an inaccessible topper.
+    v.box(-4,123,-4,4,129,4,AIR);v.box(-5,122,-5,5,122,5,CUT)
+    v.box(-4,130,-4,4,131,4,TEAL);v.set(0,130,0,LIGHT)
+    # Dark gate chamber tucked behind the lower bark.
+    v.box(1,3,-13,7,9,-7,SLATE);v.box(2,4,-12,6,8,-8,AIR)
+    v.box(3,4,-10,5,6,-7,AIR);v.box(3,3,-7,5,6,-5,AIR);v.box(3,2,-7,5,2,-5,STONE)
+    # Attach the decorative crowns and instrument to their structural load
+    # paths after the bridge clearance; no floating embellishment fragments.
+    v.column(1,-50,77,82,LOG)
+    v.disk(0,-50,104,104,3,CUT)
+    v.box(-5,119,49,5,119,51,TEAL);v.column(0,50,119,122,GOLD)
+    v.column(1,50,97,105,HEART)
+    # The merchant stash opens under a deliberately cut canopy alcove.
+    v.box(49,53,6,51,54,7,AIR);v.set(50,54,8,AIR)
+    # Move four inner-deck lantern groups onto supported rail positions;
+    # previously their support had been carved away by the arterial passage.
+    for x,y,z,accent in ((-33,46,0,TEAL),(33,56,0,GOLD),(0,100,34,CYAN),(0,80,-33,AMETHYST)):
+        v.set(x,y,z,AIR);v.set(x,y+1,z,AIR)
+        xx=x if x else 3;zz=z if z else 3
+        v.column(xx,zz,y-3,y,COLUMN);v.set(xx,y+1,zz,accent);v.set(xx,y+2,zz,LIGHT)
+    for x,z in ((-14,-17),(14,17),(-17,-14),(17,14),(14,-17),(17,-14),(-14,17),(-17,14)):
+        v.box(x-1,52,z-1,x+1,52,z+1,IVORY)
     # Eight inhabited bough courts turn the four civic rings into actual
     # neighbourhoods. Each pair branches off a different radial avenue; all
     # homes have a furnished room, a walkable approach, carved plinth and
@@ -424,76 +494,6 @@ def arbor_city():
         else:
             v.box(hx+1,y+2,hz-2,hx+2,y+2,hz-1,AMETHYST)
             v.set(hx+2,y+3,hz-1,CYAN);v.set(hx+1,y+3,hz-2,GOLD)
-    # Illuminated vertical runic doors on the broad lower bark; local ribs
-    # and contrasting inset panels emphasize the monumental trunk's height.
-    for a in range(0,360,45):
-        if a in (90,270):continue
-        t=math.radians(a);x=round(18*math.cos(t));z=round(18*math.sin(t))
-        for y in range(12,35):
-            if y%7 in (0,1):
-                v.box(round(x*.72),y,round(z*.72),x,y,z,GOLD)
-            else:
-                v.box(round(x*.72),y,round(z*.72),x,y,z,CUT)
-            if y%7==3:v.set(x,y,z,AMETHYST)
-    # Clear all intended bridge headroom after branch authoring. Lower trunk
-    # portal cut-outs lead to actual bridges; no blanket clearing of canopy.
-    for cx,cz,y,r,accent in districts:
-        if cx:
-            xlo,xhi=sorted((0,cx));v.box(xlo,y+1,-2,xhi,y+3,2,AIR)
-        else:
-            zlo,zhi=sorted((0,cz));v.box(-2,y+1,zlo,2,y+3,zhi,AIR)
-    # Natural root and branch authoring must not obstruct the interior
-    # staircase. Hollow only the intended axial trunk volume, then restore
-    # the six actual authored civic floors before constructing the spiral.
-    floors={2,42,52,76,96,122}
-    for y in range(3,123):
-        if y not in floors:v.disk(0,0,y,y,10,AIR)
-    for y in floors:
-        v.disk(0,0,y,y,11,WOOD);v.disk(0,0,y,y,10,IVORY,9)
-    # Main root entrance has a continuous floor and wide headroom up to shaft.
-    v.box(-4,2,7,4,2,26,STONE);v.box(-4,3,7,4,9,25,AIR)
-    # Crypt stair branches off the root hall, not down the main entrance aisle.
-    v.box(-10,-8,-1,8,-8,14,STONE);v.box(-10,-7,-1,8,-5,13,AIR)
-    v.box(-7,-4,6,7,-4,14,SLATE)
-    v.box(-8,2,9,-3,2,13,IVORY);v.box(-8,3,9,-3,6,13,AIR)
-    v.box(-7,-8,1,-1,-8,4,STONE);v.box(-7,-7,1,-1,-5,5,AIR)
-    supported_stair(v,-6,12,-6,2,2,-8,3,IVORY)
-    # Actual solid bases for the lower chest and spawner.
-    v.set(3,-7,9,STONE);v.set(-4,-7,10,STONE)
-    # True continuous interior spiral connecting every district landing.
-    ex,ez=supported_spiral(v,0,0,2,122,7)
-    # Exact stair landings connect to the floor without blocking step headroom.
-    square=[(x,-7) for x in range(-7,8)]+[(7,z) for z in range(-6,8)]+[(x,7) for x in range(6,-8,-1)]+[(-7,z) for z in range(6,-7,-1)]
-    for y in (42,52,76,96,122):
-        x,z=square[(y-2)%len(square)]
-        # Bridge from radial staircase tread to trunk floor centre.
-        dx=-1 if x>0 else 1 if x<0 else 0;dz=-1 if z>0 else 1 if z<0 else 0
-        if abs(x)>=abs(z):
-            v.box(x+dx,y,z,x+dx*3,y,z,IVORY);v.box(x+dx,y+1,z,x+dx*3,y+3,z,AIR)
-        else:
-            v.box(x,y,z+dz,x,y,z+dz*3,IVORY);v.box(x,y+1,z+dz,x,y+3,z+dz*3,AIR)
-    # Upper crown reliquary is a playable room in the trunk, not an inaccessible topper.
-    v.box(-4,123,-4,4,129,4,AIR);v.box(-5,122,-5,5,122,5,CUT)
-    v.box(-4,130,-4,4,131,4,TEAL);v.set(0,130,0,LIGHT)
-    # Dark gate chamber tucked behind the lower bark.
-    v.box(1,3,-13,7,9,-7,SLATE);v.box(2,4,-12,6,8,-8,AIR)
-    v.box(3,4,-10,5,6,-7,AIR);v.box(3,3,-7,5,6,-5,AIR);v.box(3,2,-7,5,2,-5,STONE)
-    # Attach the decorative crowns and instrument to their structural load
-    # paths after the bridge clearance; no floating embellishment fragments.
-    v.column(1,-50,77,82,LOG)
-    v.disk(0,-50,104,104,3,CUT)
-    v.box(-5,119,49,5,119,51,TEAL);v.column(0,50,119,122,GOLD)
-    v.column(1,50,97,105,HEART)
-    # The merchant stash opens under a deliberately cut canopy alcove.
-    v.box(49,53,6,51,54,7,AIR);v.set(50,54,8,AIR)
-    # Move four inner-deck lantern groups onto supported rail positions;
-    # previously their support had been carved away by the arterial passage.
-    for x,y,z,accent in ((-33,46,0,TEAL),(33,56,0,GOLD),(0,100,34,CYAN),(0,80,-33,AMETHYST)):
-        v.set(x,y,z,AIR);v.set(x,y+1,z,AIR)
-        xx=x if x else 3;zz=z if z else 3
-        v.column(xx,zz,y-3,y,COLUMN);v.set(xx,y+1,zz,accent);v.set(xx,y+2,zz,LIGHT)
-    for x,z in ((-14,-17),(14,17),(-17,-14),(17,14),(14,-17),(17,-14),(-14,17),(-17,14)):
-        v.box(x-1,52,z-1,x+1,52,z+1,IVORY)
     for (x,y,z) in CHESTS:v.set(x,y,z,'chest')
     for x,y,z in SPAWNERS:v.set(x,y,z,'mob_spawner')
     for g in [('root entrance',0,3,25),('root hall',0,3,12),('lower spiral',-7,3,-7),
