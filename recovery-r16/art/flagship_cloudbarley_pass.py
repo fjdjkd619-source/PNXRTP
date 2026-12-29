@@ -137,7 +137,114 @@ def cloudbarley_pass():
     v.box(-15,29,-13,-11,32,-5,AIR)
     supported_stair(v,-8,11,26,11,0,13,5,CUT)
     supported_stair(v,16,-5,-13,-5,13,28,5,IVORY)
+    # A real hamlet rather than isolated monuments. Lower market terrace
+    # grows around the stable courtyard with two individually shaped dwellings
+    # and a functioning open street circuit. Stone stepped understructure
+    # ties the added terraces to the original ridge.
+    v.box(-46,-3,19,-13,0,31,STONE)
+    v.box(-45,0,20,-14,0,30,CUT)
+    # Weaver cottage: timber residence, projecting gable, shutters and bed.
+    v.box(-44,1,21,-33,10,29,WOOD);v.box(-43,1,22,-34,9,28,AIR)
+    v.box(-33,1,24,-31,5,26,AIR)
+    for z in (21,29):
+        for x in (-44,-39,-33):pillar(v,x,z,1,10,LOG,IVORY)
+        for x in (-42,-36):v.box(x-1,4,z,x+1,7,z,ICE)
+    for y in range(11,17):
+        rr=max(1,6-(y-11));v.box(-39-rr-1,y,20,-39-rr+1,y,30,TEAL);v.box(-39+rr-1,y,20,-39+rr+1,y,30,TEAL)
+    v.box(-41,17,20,-37,17,30,GOLD)
+    v.box(-42,1,25,-40,1,27,CUT);v.set(-41,2,27,GOLD)
+    # Opposite cottage is a low bakery with sloped red roof and a visible
+    # oven hearth, not the same house rotated. An outdoor stall opens east.
+    v.box(-27,1,21,-15,8,29,BRICK);v.box(-26,1,22,-16,7,28,AIR)
+    v.box(-15,1,24,-13,5,26,AIR)
+    for x in (-26,-16):pillar(v,x,29,1,8,COLUMN,TEAL)
+    v.box(-25,1,27,-23,2,28,STONE);v.set(-24,3,28,LIGHT)
+    v.box(-19,1,22,-17,1,23,WOOD);v.set(-18,2,22,GOLD)
+    for y in range(9,15):
+        rr=max(1,5-(y-9));v.box(-28,y,25-rr,-14,y,25-rr+1,COPPER);v.box(-28,y,25+rr-1,-14,y,25+rr,COPPER)
+    v.box(-28,15,23,-14,15,27,IVORY)
+    v.box(-25,10,27,-23,18,29,BRICK)
+    # Open stable front receives thick porch roof, stone plinths, timber
+    # trim, hanging flower planters and carved stall entry frame.
+    for x in (-38,-31,-21,-14):
+        pillar(v,x,18,1,9,LOG,IVORY)
+        v.box(x-2,10,17,x+2,11,20,CUT)
+        if abs(x+26)>4:v.box(x-1,5,18,x+1,8,19,ICE)
+    v.box(-40,11,18,-12,11,21,TEAL)
+    for x in range(-39,-12,4):v.set(x,12,21,GOLD)
+    for x in (-36,-16):
+        v.box(x-1,2,19,x+1,2,20,GARDEN);v.set(x,3,20,LEAF2)
+    # The upper inn is now a three-part alpine hostel: a carved timber
+    # street frontage with overhangs, two offset wings and a dramatic
+    # raised roof crest. These break up the original empty side mass.
+    for z in (-31,-24,-17):
+        for x in (-29,3):
+            v.box(x-1,32,z-2,x+1,40,z+2,WOOD)
+            v.box(x-2,34,z-1,x+2,38,z+1,ICE)
+            v.box(x-2,32,z-2,x+2,33,z+2,CUT)
+            pillar(v,x+(1 if x>0 else -1),z-3,29,43,LOG,IVORY)
+    for x in (-25,-19,-7,-1):
+        pillar(v,x,-11,29,42,LOG,GOLD)
+        v.box(x-2,36,-13,x+2,37,-10,WOOD)
+        v.box(x-1,34,-12,x+1,35,-12,ICE)
+    v.box(-29,37,-10,3,37,-7,WOOD)
+    for x in range(-28,3,3):v.set(x,38,-7,TEAL)
+    # Deeply offset western inn annex: private two-storey lodging wing,
+    # real internal doors to the existing main inn.
+    v.box(-38,24,-31,-27,28,-14,STONE)
+    v.box(-38,29,-31,-28,43,-14,WOOD);v.box(-37,29,-30,-29,42,-15,AIR)
+    v.box(-30,29,-24,-27,33,-20,AIR)
+    v.box(-37,36,-30,-29,36,-15,CUT)
+    for z in (-28,-22,-16):
+        v.box(-38,32,z-1,-38,35,z+1,ICE)
+        v.box(-38,38,z-1,-38,41,z+1,ICE)
+        pillar(v,-38,z,29,43,LOG,IVORY)
+    for y in range(44,52):
+        r=max(1,6-(y-44));v.box(-33-r-1,y,-32,-33-r+1,y,-13,COPPER);v.box(-33+r-1,y,-32,-33+r+1,y,-13,COPPER)
+    v.box(-36,52,-32,-30,52,-13,GOLD)
+    # The eastern herb terrace grows a genuinely distinct bathhouse court
+    # with octagonal shade pavilion, carved border and two contained beds.
+    v.octagon(9,-20,26,28,9,STONE);v.octagon(9,-20,28,28,9,CUT)
+    for k in range(8):
+        a=k*math.tau/8;x=9+round(7*math.cos(a));z=-20+round(7*math.sin(a))
+        pillar(v,x,z,29,37,COLUMN,TEAL);v.set(x,38,z,LIGHT)
+    for y in range(38,45):
+        r=max(1,round(8*(1-(y-38)/7)**.7));v.octagon(9,-20,y,y,r,TEAL,max(0,r-2))
+    finial(v,9,-20,45,GOLD)
+    for x in (6,12):
+        v.box(x-1,29,-21,x+1,29,-19,GARDEN);v.set(x,30,-20,FLOWER)
+    # The mill ward gains a second lane of actual housing and craft space:
+    # a stepped stone cooper's workshop and a crooked timber granary porch.
+    v.box(33,8,7,48,13,22,STONE);v.box(34,13,8,47,13,21,CUT)
+    v.box(35,14,9,47,22,20,SLATE);v.box(36,14,10,46,21,19,AIR)
+    v.box(34,14,13,37,18,16,AIR)
+    for z in (10,18):
+        pillar(v,35,z,14,22,COLUMN,TEAL);pillar(v,47,z,14,22,COLUMN,TEAL)
+        v.box(47,17,z-1,47,20,z+1,ICE)
+    for x in (38,43):
+        v.box(x-1,14,18,x+1,14,19,WOOD);v.set(x,15,19,COPPER)
+    for y in range(23,29):
+        r=max(1,7-(y-23));v.box(41-r-1,y,8,41-r+1,y,21,TEAL);v.box(41+r-1,y,8,41+r+1,y,21,TEAL)
+    v.box(38,29,8,44,29,21,GOLD)
+    # Carved rocky ribs and irregular green shelves interrupt the uniform
+    # terraced edge: each of the three ledges has unique offset geometry.
+    for x,z,y in ((-38,10,0),(39,10,13),(-24,-8,28),(2,-24,28)):
+        for yy in range(max(-4,y-15),y+1):
+            dd=round((y-yy)*.18);px=x+(dd if x>0 else -dd)
+            v.box(px-1,yy,z-2,px+1,yy,z+2,ANDESITE if yy%3 else MOSS)
+        v.box(x-2,y,z-2,x+2,y,z+2,STONE)
+        v.box(x-1,y+1,z-1,x+1,y+1,z+1,GARDEN)
+        v.column(x,z,y+2,y+5,LOG);v.disk(x,z,y+5,y+6,3,LEAF2);v.disk(x,z,y+7,y+7,2,LEAF)
+    # Roads and interior doors remain explicit and supported after additions.
+    v.box(-46,0,19,-13,0,20,CUT);v.box(-46,1,19,-13,4,20,AIR)
+    v.box(-29,1,16,-23,6,21,AIR)
+    v.box(-30,29,-24,-27,33,-20,AIR)
     v.goal('pass entry',0,1,29)
+    v.goal('weaver cottage',-39,1,24)
+    v.goal('bakery interior',-21,1,25)
+    v.goal('inn private annex',-33,29,-22)
+    v.goal('herb pavilion',9,29,-20)
+    v.goal('coopers workshop',40,14,15)
     v.goal('stable door',-26,1,16)
     v.goal('stable dues',-26,1,8)
     v.goal('smithy',-14,1,-5)
