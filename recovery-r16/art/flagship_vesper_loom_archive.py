@@ -217,6 +217,19 @@ def vesper_loom_archive():
     # Restore the entrance and attach the annexes to the reading circuit.
     v.box(-4,1,22,4,6,35,AIR)
     v.box(-30,1,-6,-24,6,0,AIR);v.box(24,1,-8,30,6,-4,AIR)
+    # Accessible second floor in the annex and a secluded bookbinding
+    # room behind a low shelf screen. Both have authored stair support.
+    v.box(-43,7,-15,-30,7,5,WOOD)
+    supported_stair(v,-42,6,-42,-4,0,7,3,IVORY)
+    for z in (-13,-7,0):
+        v.box(-40,8,z,-39,11,z+1,BOOK);v.box(-34,8,z,-32,8,z+1,WOOD)
+        v.set(-33,9,z,LANTERN)
+    v.box(14,-10,-15,21,-10,-5,CUT);v.box(14,-9,-15,21,-4,-5,DARK)
+    v.box(15,-9,-14,20,-5,-6,AIR);v.box(14,-9,-10,15,-5,-8,AIR)
+    v.box(16,-9,-13,19,-9,-12,WOOD);v.set(18,-8,-13,GOLD)
+    v.box(20,-9,-8,20,-6,-6,BOOK)
+    v.goal('annex bookbinders loft',-36,8,-2)
+    v.goal('hidden reference reading cell',17,-9,-8)
     v.goal('archive entrance',0,1,33)
     v.goal('vellum annex interior',-36,1,-3)
     v.goal('manuscript rotunda',38,1,-6)
