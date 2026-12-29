@@ -1,0 +1,382 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_starfall_shard_sanctuary",
+    "name": "Starfall Shard Sanctuary",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "starfall_shard_sanctuary:pilgrim",
+      "version": 1,
+      "chest": {
+        "name": "Starfall Pilgrim's Cache",
+        "pos": [
+          -23,
+          1,
+          -1
+        ]
+      },
+      "entries": [
+        {
+          "id": "starfall_shard_sanctuary-pilgrim-book",
+          "item": "minecraft:book",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "starfall_shard_sanctuary-pilgrim-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 7500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "starfall_shard_sanctuary-pilgrim-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 3500,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "starfall_shard_sanctuary:pilgrim:v1",
+        "Entries": [
+          {
+            "Id": "starfall_shard_sanctuary-pilgrim-book",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "starfall_shard_sanctuary-pilgrim-amethyst_shard",
+            "Slot": 13,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "starfall_shard_sanctuary-pilgrim-gold_ingot",
+            "Slot": 22,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "starfall_shard_sanctuary:observatory",
+      "version": 1,
+      "chest": {
+        "name": "Starfall Upper Shard Observatory",
+        "pos": [
+          20,
+          13,
+          5
+        ]
+      },
+      "entries": [
+        {
+          "id": "starfall_shard_sanctuary-observatory-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "starfall_shard_sanctuary-observatory-lapis_lazuli",
+          "item": "minecraft:lapis_lazuli",
+          "slot": 13,
+          "chance": 7500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "starfall_shard_sanctuary-observatory-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 3500,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "starfall_shard_sanctuary:observatory:v1",
+        "Entries": [
+          {
+            "Id": "starfall_shard_sanctuary-observatory-spyglass",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "starfall_shard_sanctuary-observatory-lapis_lazuli",
+            "Slot": 13,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:lapis_lazuli",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "starfall_shard_sanctuary-observatory-emerald",
+            "Slot": 22,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "starfall_shard_sanctuary:altar",
+      "version": 1,
+      "chest": {
+        "name": "Starfall Crater Altar",
+        "pos": [
+          6,
+          -3,
+          6
+        ]
+      },
+      "entries": [
+        {
+          "id": "starfall_shard_sanctuary-altar-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 4,
+          "chance": 8000,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "starfall_shard_sanctuary-altar-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "starfall_shard_sanctuary-altar-diamond",
+          "item": "minecraft:diamond",
+          "slot": 22,
+          "chance": 2500,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "starfall_shard_sanctuary:altar:v1",
+        "Entries": [
+          {
+            "Id": "starfall_shard_sanctuary-altar-amethyst_shard",
+            "Slot": 4,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "starfall_shard_sanctuary-altar-gold_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "starfall_shard_sanctuary-altar-diamond",
+            "Slot": 22,
+            "Chance": 2500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "starfall_shard_sanctuary:core",
+      "version": 1,
+      "chest": {
+        "name": "Starfall Buried Core",
+        "pos": [
+          0,
+          -11,
+          15
+        ]
+      },
+      "entries": [
+        {
+          "id": "starfall_shard_sanctuary-core-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "The Shard That Fell Between Stars",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "starfall_shard_sanctuary-core-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 4500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "starfall_shard_sanctuary-core-diamond",
+          "item": "minecraft:diamond",
+          "slot": 22,
+          "chance": 2500,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "starfall_shard_sanctuary:core:v1",
+        "Entries": [
+          {
+            "Id": "starfall_shard_sanctuary-core-enchanted_book",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "The Shard That Fell Between Stars"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "starfall_shard_sanctuary-core-echo_shard",
+            "Slot": 13,
+            "Chance": 4500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "starfall_shard_sanctuary-core-diamond",
+            "Slot": 22,
+            "Chance": 2500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
