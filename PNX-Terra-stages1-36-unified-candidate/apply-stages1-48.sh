@@ -307,6 +307,8 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/80-core-held-neighbor-scheduled-ticks.patch"
   git -C "$PNX" apply --check "$ROOT/patches/81-core-owned-synchronous-cascades.patch"
   git -C "$PNX" apply "$ROOT/patches/81-core-owned-synchronous-cascades.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/82-core-held-native-actor-ticks.patch"
+  git -C "$PNX" apply "$ROOT/patches/82-core-held-native-actor-ticks.patch"
   install -D "$ROOT/../src/main/java/org/powernukkitx/level/format/GenerationPublicationHold.java" \
     "$PNX/src/main/java/org/powernukkitx/level/format/GenerationPublicationHold.java"
   for file in LevelDBStorage LevelDBProvider LevelChunkMetaDataDictionary LevelDBChunkSerializer; do

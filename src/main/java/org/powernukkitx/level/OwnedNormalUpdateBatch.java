@@ -89,6 +89,10 @@ public final class OwnedNormalUpdateBatch implements AutoCloseable {
     public CompletableFuture<Integer> synchronousCascadesDrained(){return synchronousCascadesDrained.copy();}
     /** True only after the before-first callback returned; cancellation after this point may leave effects in flight. */
     public synchronized boolean hasStarted(){return started;}
+    synchronized boolean mayContinueOwnedActor(){return started&&!failed;}
+    /** A later native actor admission failure can occur after both queue drain futures complete.
+     * This is a failure indicator, not positive evidence of actor or physics settlement. */
+    public synchronized boolean hasFailed(){return failed;}
     public int total(){return total;}
     /** A copy prevents consumers from completing the authoritative future early. */
     public CompletableFuture<Integer> drained(){return drained.copy();}

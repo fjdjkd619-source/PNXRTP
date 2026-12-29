@@ -47,6 +47,19 @@ final class OwnedNormalUpdateBatchTest {
         assertFalse(batch.beginCausalEffect());
         assertThrows(IllegalStateException.class,()->batch.reserveCausal(1));
     }
+    @Test void asynchronousActorFailureRemainsObservableAfterBothDrains()throws Exception{
+        var batch=new OwnedNormalUpdateBatch(Map.of(0L,chunk()),1,()->{});
+        assertFalse(batch.mayContinueOwnedActor());
+        assertFalse(batch.hasFailed());
+        assertTrue(batch.beginEffect());batch.processed();
+        assertEquals(1,batch.drained().join());
+        assertEquals(0,batch.synchronousCascadesDrained().join());
+        assertTrue(batch.mayContinueOwnedActor());
+        batch.fail(new IllegalStateException("native actor escaped its admission"));
+        assertTrue(batch.hasFailed());
+        assertFalse(batch.mayContinueOwnedActor());
+        assertEquals(1,batch.drained().join()); // past direct drain is still a historical fact
+    }
     @Test void cancellationAfterDirectDrainPoisonsPendingCascades()throws Exception{
         var batch=new OwnedNormalUpdateBatch(Map.of(0L,chunk()),1,()->{});
         assertTrue(batch.beginEffect());batch.reserveCausal(1);batch.processed();

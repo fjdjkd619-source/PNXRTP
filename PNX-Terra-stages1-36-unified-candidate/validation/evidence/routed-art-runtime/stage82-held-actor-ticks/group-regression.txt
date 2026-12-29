@@ -1,0 +1,17 @@
+=== pending-killed ===
+2026-12-29 12:28:30 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_PENDING_DURABLE owners=4 cells=786432
+=== pending-cold ===
+2026-12-29 12:28:38 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_COLD_HELD phase=DISPATCH_NOT_STARTED owners=4 cells=786432 publicOwners=0
+=== mid-effect-killed ===
+2026-12-29 12:28:51 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_RUNNING_BEFORE_FIRST_EFFECT owners=4
+2026-12-29 12:28:51 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_DIRECT_DRAIN subjects=24 NOT_SETTLEMENT
+2026-12-29 12:28:51 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_MID_EFFECT_NATIVE_ACTIVE count=8 rawBaseline=4
+=== mid-effect-cold ===
+2026-12-29 12:29:00 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_COLD_HELD phase=EFFECT_RECOVERY_REQUIRED owners=4 cells=786432 publicOwners=0
+=== settled-killed ===
+2026-12-29 12:29:16 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_RUNNING_BEFORE_FIRST_EFFECT owners=4
+2026-12-29 12:29:16 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_DIRECT_DRAIN subjects=24 NOT_SETTLEMENT
+2026-12-29 12:29:17 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_OWNED_CAUSAL_DRAIN subjects=48 NOT_SETTLEMENT
+2026-12-29 12:29:18 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_SETTLED_DURABLE owners=4 gravel=8 cells=786432 effects=1879ace5e694fc361716814f0ecb3c2232e37b35049582f0535cb56c6ec8e685
+=== settled-cold ===
+2026-12-29 12:29:31 [main] INFO - [NativeFencedInitialPhysicsGroupProbe]: GROUP_FENCED_COLD_SETTLED owners=4 cells=786432 effects=1879ace5e694fc361716814f0ecb3c2232e37b35049582f0535cb56c6ec8e685
