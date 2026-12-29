@@ -105,7 +105,52 @@ def sleeping_stone_warden():
     for x in (-24,24):
         for z in (-24,-18,-12):
             v.box(x-2,1,z-2,x+2,1,z+2,rock);v.box(x-1,2,z-1,x+1,4,z+1,stone);v.set(x,5,z,LEAF)
-    v.goal('entry',0,1,34);v.goal('heart chamber',0,14,2);v.goal('crypt passage',-22,-7,4);v.goal('crypt altar',0,-7,-6)
+    # Secondary carved armour plates, etched brow, finger joints and
+    # asymmetric diadem make the fallen giant a distinct fantasy monument.
+    for side in (-1,1):
+        for y in range(19,34):
+            x=side*round(10+2*math.sin((y-19)*math.pi/14))
+            v.box(x-1,y,9,x+1,y,10,trim)
+            if y%4==0:v.set(x,y,11,GOLD);v.set(x,y,10,GOLD)
+        for dx in (-5,-1,3):
+            x=side*26+dx
+            v.box(x-1,15,20,x+1,15,23,SLATE)
+            v.box(x,15,23,x,16,24,trim)
+        for z in range(-13,1,4):
+            v.box(side*15-3,38,z,side*15+3,39,z+1,SLATE)
+        v.box(side*9-1,46,3,side*9+1,49,6,SLATE)
+        v.set(side*9,48,7,GOLD);v.set(side*9,48,6,GOLD)
+    for x in range(-8,9):
+        y=50+round(2*(1-abs(x)/8))
+        v.box(x,49,3,x,y,5,trim);v.set(x,y,6,SLATE)
+    # Heart shrine furnished in distinct sacred niches, clear aisle stays open.
+    for x in (-7,7):
+        for z in (-10,-5,1):
+            v.box(x-1,14,z-1,x+1,14,z+1,CUT)
+            v.column(x,z,15,19,COLUMN)
+            v.set(x,18,z+1,LANTERN);v.set(x,18,z,trim)
+    arch(v,0,14,-10,5,6,1,trim,SLATE)
+    v.box(-2,14,-9,2,14,-7,AMETHYST)
+    v.box(-2,15,-9,2,15,-9,GOLD)
+    # Existing side pilgrim shrines now have roof finials, deep masonry
+    # archways and sheltered devotional alcoves rather than simple slabs.
+    for cx in (-34,34):
+        for z in (21,30):
+            arch(v,cx,1,z,3,5,1,trim,SLATE)
+            v.box(cx-2,1,z,cx+2,3,z,AIR)
+        v.box(cx-3,8,22,cx+4,8,29,trim)
+        v.box(cx-2,9,23,cx+3,9,28,SLATE)
+        finial(v,cx,25,10,GOLD)
+    # The second crypt room is accessible through a short side passage.
+    v.box(17,-8,-8,26,-8,1,STONE);v.box(17,-7,-8,26,-4,1,AIR)
+    v.box(26,-7,-8,26,-4,1,SLATE);v.box(17,-7,-8,26,-4,-8,SLATE)
+    v.box(17,-7,1,26,-4,1,SLATE);v.box(17,-3,-8,26,-3,1,STONE)
+    v.box(16,-7,-5,19,-4,-2,AIR)
+    for x in (20,24):
+        pillar(v,x,-6,-7,-4,trim,SLATE)
+        v.box(x-1,-7,-1,x+1,-6,-1,BOOK);v.set(x,-5,-1,LANTERN)
+    v.box(23,-7,-6,25,-7,-4,AMETHYST)
+    v.goal('entry',0,1,34);v.goal('hidden crypt archive',22,-7,-3);v.goal('heart chamber',0,14,2);v.goal('crypt passage',-22,-7,4);v.goal('crypt altar',0,-7,-6)
     for (x,y,z),(name,_) in CHESTS.items():
         v.set(x,y-1,z,trim);v.set(x,y,z,'chest');v.goal(name,x,y,z-1)
     return v
