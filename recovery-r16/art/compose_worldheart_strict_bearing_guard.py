@@ -24,14 +24,30 @@ def coords(box):
         else:pos.append(axis);loops.append(f'for(num {axis}={lo};{axis}<={hi};{axis}={axis}+1){{')
     return ''.join(loops),pos,'}'*len(loops)
 
-def compose(source,output,proof,regional_geology=False):
-    if tree(source)!=(BASE,1591):raise ValueError('exact refined source required')
+def compose(source,output,proof,regional_geology=False,authoring_proof=None):
+    base,source_sha=BASE,SOURCE_SHA
+    expected_cells=None;expected_foot=977
+    if authoring_proof is not None:
+        from validate_source_profiles import validate,git_blob_sha1
+        errors=validate();assert not errors,errors
+        manifest=json.loads((authoring_proof/'manifest.json').read_text())
+        profile=manifest['authoring_source_profile'];profile_file=Path(__file__).with_name('source_profiles.v1.json')
+        actual=next(p for p in json.loads(profile_file.read_text())['profiles'] if p['profileId']=='worldheart_suspended')
+        assert profile['profileId']=='worldheart_suspended' and profile['sourcePath']==actual['sourcePath']
+        assert profile['stagingRoot']==ROOT and profile['intendedRegisteredRoot']==actual['featureRootId']=='fantasy_worldheart_suspended_forge'
+        assert profile['manifestSha256']==hashlib.sha256(profile_file.read_bytes()).hexdigest()
+        assert profile['gitBlobSha1']==actual['gitBlobSha1']==git_blob_sha1(Path(__file__).with_name('flagship_worldheart_suspended.py').read_bytes())
+        assert manifest['candidate_files']==1591
+        base=manifest['candidate_tree_sha256'];source_sha=manifest['structures'][ROOT]['script_sha256']
+        expected_cells=manifest['structures'][ROOT]['explicit_cells'];expected_foot=991
+    if tree(source)!=(base,1591):raise ValueError('exact refined source required')
     if output.exists() or proof.exists():raise ValueError('fresh output required')
     v=suspended_worldheart();assert clear_supported_paths(v)['applied']
     cells={(x,y,z):m for x,y,z,m in v.entries()};bottoms={}
+    if expected_cells is not None:assert len(cells)==expected_cells
     for (x,y,z),m in cells.items():
         if m!='air' and y<=1:bottoms[x,z]=min(bottoms.get((x,z),y),y)
-    assert len(bottoms)==977 and not any((x,y-d,z) in cells for (x,z),y in bottoms.items() for d in range(1,9))
+    assert len(bottoms)==expected_foot and not any((x,y-d,z) in cells for (x,z),y in bottoms.items() for d in range(1,9))
     foot=Voxels(radius=v.radius,low=v.low,high=v.high)
     for (x,z),y in bottoms.items():foot.set(x,y,z,'stone')
     fboxes=cuboids(foot);assert sum((a[3]-a[0]+1)*(a[4]-a[1]+1)*(a[5]-a[2]+1) for a in fboxes)==len(bottoms)
@@ -55,11 +71,11 @@ def compose(source,output,proof,regional_geology=False):
     for box in fboxes:
         loops,(x,y,z),close=coords(box)
         lines.append(loops+f'for(num d=1;d<=8;d=d+1){{if(getBlock({x},{y}-d,{z})!="minecraft:air")break;block({x},{y}-d,{z},"minecraft:stone_bricks",true);}}'+close)
-    shutil.copytree(source,output);proof.mkdir();p=output/'structures/fantasy'/f'{ROOT}.tesf';original=p.read_bytes();assert hashlib.sha256(original).hexdigest()==SOURCE_SHA
+    shutil.copytree(source,output);proof.mkdir();p=output/'structures/fantasy'/f'{ROOT}.tesf';original=p.read_bytes();assert hashlib.sha256(original).hexdigest()==source_sha
     p.write_bytes(('\n'.join(lines)+'\n').encode()+original)
     rows=sorted((x,y,z) for (x,z),y in bottoms.items());(proof/'bottoms.tsv').write_text(''.join(f'{x}\t{y}\t{z}\n' for x,y,z in rows))
     candidate,count=tree(output)
-    report={'scope':'separate suspended forge strict below-foot dry foundation/overlap guard, no production activation','base':BASE,'candidate':candidate,'files':count,'authored_cells':len(cells),'base_columns':len(bottoms),'foot_rectangles':len(fboxes),'upper_read_cells':sum(y>=5 for x,y,z in cells),'lower_read_cells':sum(y<5 for x,y,z in cells),'upper_cuboids':len(uboxes),'lower_cuboids':len(lboxes),'max_added_support':8*len(bottoms),'script_sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+    report={'scope':'separate suspended forge strict below-foot dry foundation/overlap guard, no production activation','base':base,'candidate':candidate,'files':count,'authored_cells':len(cells),'base_columns':len(bottoms),'foot_rectangles':len(fboxes),'upper_read_cells':sum(y>=5 for x,y,z in cells),'lower_read_cells':sum(y<5 for x,y,z in cells),'upper_cuboids':len(uboxes),'lower_cuboids':len(lboxes),'max_added_support':8*len(bottoms),'script_sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
     (proof/'manifest.json').write_text(json.dumps(report,indent=2)+'\n');print(report)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();[p.add_argument(n,type=Path) for n in ('source','output','proof')];p.add_argument('--regional-geology',action='store_true');a=p.parse_args();compose(a.source,a.output,a.proof,a.regional_geology)
+    p=argparse.ArgumentParser();[p.add_argument(n,type=Path) for n in ('source','output','proof')];p.add_argument('--regional-geology',action='store_true');p.add_argument('--authoring-proof',type=Path);a=p.parse_args();compose(a.source,a.output,a.proof,a.regional_geology,a.authoring_proof)
