@@ -171,6 +171,19 @@ def nacre_canopy_conservatory():
     supported_stair(v,-12,18,-12,-12,0,14,3,IVORY)
     v.box(-13,14,-18,13,14,-16,CUT);v.box(-13,15,-18,13,17,-16,AIR)
     v.box(-13,14,-16,-11,14,-12,CUT);v.box(-13,15,-16,-11,17,-12,AIR)
+    # Accessible second floor in the existing seed turret with a dry
+    # research table and curated specimen banks, not just a roof ornament.
+    v.octagon(34,12,8,8,5,CUT)
+    supported_stair(v,32,16,32,8,0,8,3,IVORY)
+    for z in (9,12,15):
+        v.box(36,9,z,37,11,z+1,BOOK);v.set(37,12,z,GOLD)
+    v.box(34,9,13,35,9,14,WOOD);v.set(34,10,14,AMETHYST)
+    v.box(-29,0,-13,-18,0,-5,CUT)
+    v.box(-23,1,-12,-19,1,-10,WOOD);v.set(-21,2,-11,LEAF2)
+    v.box(-24,1,-9,-23,5,-8,BOOK)
+    v.box(-22,1,-14,-21,6,-13,COLUMN)
+    v.goal('upper seed research loft',35,9,11)
+    v.goal('orchid grafting workspace',-20,1,-7)
     v.goal('garden gate',0,1,35)
     v.goal('orchid porch',-29,1,19)
     v.goal('seed turret archive',34,1,12)
