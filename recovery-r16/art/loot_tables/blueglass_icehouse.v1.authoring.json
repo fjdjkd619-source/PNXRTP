@@ -1,0 +1,445 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_blueglass_icehouse",
+    "name": "Blueglass Icehouse",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "blueglass_icehouse:icekeeper",
+      "version": 1,
+      "chest": {
+        "name": "Blueglass Icekeeper Chest",
+        "pos": [
+          -11,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "blueglass_icehouse-icekeeper-snowball",
+          "item": "minecraft:snowball",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "blueglass_icehouse-icekeeper-coal",
+          "item": "minecraft:coal",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "blueglass_icehouse-icekeeper-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Blueglass Icekeeper Chest Sigil",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blueglass_icehouse:icekeeper:v1",
+        "Entries": [
+          {
+            "Id": "blueglass_icehouse-icekeeper-snowball",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:snowball",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blueglass_icehouse-icekeeper-coal",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:coal",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blueglass_icehouse-icekeeper-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Blueglass Icekeeper Chest Sigil"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blueglass_icehouse:merchant",
+      "version": 1,
+      "chest": {
+        "name": "Blueglass Merchant Chest",
+        "pos": [
+          11,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "blueglass_icehouse-merchant-emerald",
+          "item": "minecraft:emerald",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "blueglass_icehouse-merchant-bread",
+          "item": "minecraft:bread",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "blueglass_icehouse-merchant-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Blueglass Merchant Chest Sigil",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blueglass_icehouse:merchant:v1",
+        "Entries": [
+          {
+            "Id": "blueglass_icehouse-merchant-emerald",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blueglass_icehouse-merchant-bread",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blueglass_icehouse-merchant-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Blueglass Merchant Chest Sigil"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blueglass_icehouse:cold",
+      "version": 1,
+      "chest": {
+        "name": "Blueglass Cold Vault",
+        "pos": [
+          0,
+          -7,
+          -13
+        ]
+      },
+      "entries": [
+        {
+          "id": "blueglass_icehouse-cold-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "blueglass_icehouse-cold-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "blueglass_icehouse-cold-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Blueglass Cold Vault Sigil",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blueglass_icehouse:cold:v1",
+        "Entries": [
+          {
+            "Id": "blueglass_icehouse-cold-gold_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blueglass_icehouse-cold-iron_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blueglass_icehouse-cold-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Blueglass Cold Vault Sigil"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blueglass_icehouse:glacier",
+      "version": 1,
+      "chest": {
+        "name": "Lost Glacier Cache",
+        "pos": [
+          14,
+          -14,
+          0
+        ]
+      },
+      "entries": [
+        {
+          "id": "blueglass_icehouse-glacier-diamond",
+          "item": "minecraft:diamond",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "blueglass_icehouse-glacier-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "blueglass_icehouse-glacier-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Lost Glacier Cache Sigil",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blueglass_icehouse:glacier:v1",
+        "Entries": [
+          {
+            "Id": "blueglass_icehouse-glacier-diamond",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blueglass_icehouse-glacier-amethyst_shard",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blueglass_icehouse-glacier-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Lost Glacier Cache Sigil"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
