@@ -1,0 +1,123 @@
+{
+  "schema": "pnxterra.author-side-loot-registry",
+  "schemaVersion": 1,
+  "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
+  "expectedFileCount": 14,
+  "expectedChestCount": 89,
+  "expectedEntryCount": 275,
+  "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
+  "files": [
+    {
+      "path": "recovery-r16/art/loot_tables/prism_colossus.v1.authoring.json",
+      "structureId": "fantasy_prism_engine",
+      "name": "Prism Colossus",
+      "tableCount": 7,
+      "entryCount": 29,
+      "sourcePath": "recovery-r16/art/flagship_prism_colossus.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/hollow_star_abyss.v1.authoring.json",
+      "structureId": "fantasy_echo_labyrinth",
+      "name": "Hollow Star Abyss",
+      "tableCount": 7,
+      "entryCount": 21,
+      "sourcePath": "recovery-r16/art/flagship_hollow_star_abyss.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/boreal_crown.v1.authoring.json",
+      "structureId": "fantasy_snow_labyrinth",
+      "name": "Boreal Crown",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_boreal_crown.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/eclipse_necropolis.v1.authoring.json",
+      "structureId": "fantasy_sky_burial",
+      "name": "Eclipse Necropolis",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_eclipse_necropolis.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/worldheart_forge.v1.authoring.json",
+      "structureId": "fantasy_worldheart_forge",
+      "name": "Worldheart Forge",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_worldheart_forge.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/everbloom_city.v1.authoring.json",
+      "structureId": "fantasy_canopy_walk",
+      "name": "Everbloom City",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_everbloom_city.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/dragon_oath.v1.authoring.json",
+      "structureId": "fantasy_dragon_roost",
+      "name": "Dragon's Last Oath",
+      "tableCount": 7,
+      "entryCount": 21,
+      "sourcePath": "recovery-r16/art/flagship_dragon_oath.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/astral_sky_citadel.v1.authoring.json",
+      "structureId": "fantasy_astral_gate",
+      "name": "Astral Sky Citadel",
+      "tableCount": 7,
+      "entryCount": 21,
+      "sourcePath": "recovery-r16/art/flagship_astral_sky_citadel.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/hourglass_gardens.v1.authoring.json",
+      "structureId": "fantasy_glasshouse",
+      "name": "Chronovault of Four Seasons",
+      "tableCount": 7,
+      "entryCount": 21,
+      "sourcePath": "recovery-r16/art/flagship_hourglass_gardens.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/leviathan_cage.v1.authoring.json",
+      "structureId": "fantasy_leviathan_cage",
+      "name": "Leviathan Cage",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_leviathan_cage.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/obsidian_crown.v1.authoring.json",
+      "structureId": "fantasy_dark_citadel",
+      "name": "Obsidian Crown",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_obsidian_crown.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/stormglass_observatory.v1.authoring.json",
+      "structureId": "fantasy_ashen_sky_observatory",
+      "name": "Stormglass Observatory",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_stormglass_observatory.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/worldheart_suspended.v1.authoring.json",
+      "structureId": "fantasy_basalt_furnace",
+      "name": "Suspended Worldheart Forge",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_worldheart_suspended.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/dawnwater_capital.v1.authoring.json",
+      "structureId": "fantasy_ancient_city",
+      "name": "Dawnwater Capital",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_dawnwater_capital.py"
+    }
+  ]
+}
