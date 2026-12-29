@@ -8,19 +8,18 @@ from compose import full_bounds
 from compose_flagship_hollow_star_abyss import RELICS
 
 class HollowStarAbyssTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.v=abyss()
+    def setUp(self):
+        self.v=abyss()
     def test_exact_connected_four_strata(self):
         r=metrics(self.v)
         self.assertEqual(r['dimensions'],[123,97,121])
-        self.assertEqual(r['explicit_cells'],449699)
+        self.assertEqual(r['explicit_cells'],452558)
         self.assertEqual(check_geometry(self.v)['connected_components_6'],1)
         self.assertEqual(full_bounds(self.v)[1],-57)
     def test_all_supported_routes(self):
         self.assertTrue(clear_supported_paths(self.v)['applied'])
         report=route_audit(self.v)
-        self.assertEqual(len(report['goals']),24)
+        self.assertEqual(len(report['goals']),25)
         self.assertTrue(all(g['reachable'] for g in report['goals']))
     def test_unique_named_loot_and_guardians(self):
         self.assertEqual(len(CHESTS),7)
