@@ -13,7 +13,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'rainspoke_mill':('rainspoke_mill',[72,37,61],48832,40168,15,230,'f44593a0faf5a4dee50fbee2629da22eed080118','2e68dd6961a7502eebc40d843a197a71facf3e8655ccc32e345323eceb7e2a6a'),
-    'honeyveil_apiary':('honeyveil_apiary',[57,45,49],34996,28183,13,0,'1174d17052e0ea3e6aec6c3f47b700f88b6934b7','4d14feb9fb5c1901c334063fa57b3106f157f3ad929e3cc3ce4e6b1647359907'),
+    'honeyveil_apiary':('honeyveil_apiary',[57,45,49],35180,28300,14,0,'d7fd91d9243d43c3c87bf2239177d8959f0567ca','f0b97372f0c6c1e7ae1500677c6a1db3a4637b1d02d7f68c0a45ae562da67e28'),
     'moonrift_cliff_sanctuary':('moonrift_sanctuary',[71,82,74],108350,92269,14,77,'8d3b7294fc6736f48984103e857820c8daf991ba','40a4fc05ca8fc8124e0f2e5d78c6491b6b9844766476a4f60eff375956af931e'),
 }
 
