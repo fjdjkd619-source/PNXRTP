@@ -397,13 +397,15 @@ def arbor_city():
         elif kind==2:
             for rise in range(3):
                 rad=5-rise
-                v.octagon(hx,hz,y+6+rise,y+6+rise,rad,accent if rise==0 else IVORY,rad-1)
+                v.octagon(hx,hz,y+6+rise,y+6+rise,rad,accent if rise==0 else IVORY)
+            v.column(hx,hz,y+6,y+9,CUT)
             v.set(hx,y+9,hz,LEAF2)
         else:
             v.box(hx-4,y+6,hz-4,hx+4,y+6,hz+4,HEART)
             for dx,dz in ((-3,-3),(3,-3),(-3,3),(3,3)):
                 v.column(hx+dx,hz+dz,y+7,y+9,CUT)
                 v.set(hx+dx,y+10,hz+dz,CYAN)
+            v.box(hx-2,y+7,hz-2,hx+2,y+7,hz+2,CUT)
             v.box(hx-2,y+8,hz-2,hx+2,y+8,hz+2,TEAL)
             v.set(hx,y+9,hz,LIGHT)
         # Each room has a distinct civic furnishing, kept clear of the doorway.
