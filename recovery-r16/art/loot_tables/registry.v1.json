@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 49,
-  "expectedChestCount": 207,
-  "expectedEntryCount": 629,
+  "expectedFileCount": 50,
+  "expectedChestCount": 210,
+  "expectedEntryCount": 638,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -398,6 +398,14 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_ravencrag_fortress.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/petalmoon_tea_pavilion.v1.authoring.json",
+      "structureId": "fantasy_petalmoon_tea_pavilion",
+      "name": "Petalmoon Tea Pavilion",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_petalmoon_tea_pavilion.py"
     }
   ]
 }
