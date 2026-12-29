@@ -585,7 +585,7 @@
     {
       "profileId": "rookscar_bastion",
       "sourcePath": "recovery-r16/art/flagship_rookscar_bastion.py",
-      "gitBlobSha1": "a62338ff15391b13c8895db675057fdf0f75fb5a",
+      "gitBlobSha1": "18f7ad08238e4308e3ae55688a50fe555e9c07a2",
       "featureRootId": "fantasy_rookscar_bastion",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/rookscar_bastion.v1.authoring.json",
@@ -595,10 +595,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=87",
+          "terrain_clearance_applied=true; failed=[]; added=65",
           "route_goals=9/9 walkable and reachable",
-          "dimensions=84x66x61; explicit_cells=88722; occupied_nonair=60239",
-          "cliff ridge gate, service barracks, exposed supported rising causeway, furnished marshal room, roof signal terrace and concealed escape cache"
+          "dimensions=87x75x61; explicit_cells=98997; occupied_nonair=68976",
+          "deep redesign: asymmetric inhabited roof turrets, stepped command pavilion, projecting layered carved curtain walls, buttress roots, double portal and heraldic seal, lowered open barracks verandah; old routes restored after roof mass carving",
+          "authored isometric render visually inspected, still no native/client/final artistic acceptance"
         ],
         "claims": [
           "synthetic author geometry only",
