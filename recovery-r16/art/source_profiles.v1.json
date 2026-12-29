@@ -852,6 +852,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "sunring_trials",
+      "sourcePath": "recovery-r16/art/flagship_sunring_trials.py",
+      "gitBlobSha1": "769c6e488e17130ba932b5079fb22d7814d663a8",
+      "featureRootId": "fantasy_sunring_trials",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/sunring_trials.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=355",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=59x42x67; explicit_cells=30156; occupied_nonair=24363",
+          "two exact repeated row SHA256 2cba86c6b3ab9e96745cd912314b00ef583a6e4c17165880d1e9a1a9aff27382",
+          "negative disconnected rejected",
+          "open arena bowl with genuinely climbable tiered seats, royal loggia, enclosed training room, distinctive gate towers, spectator canopy bays, ceremonial tribune and lower trophy chamber; preliminary actual render inspected"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
