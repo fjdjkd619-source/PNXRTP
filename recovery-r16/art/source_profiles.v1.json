@@ -118,7 +118,7 @@
     {
       "profileId": "dragon_oath",
       "sourcePath": "recovery-r16/art/flagship_dragon_oath.py",
-      "gitBlobSha1": "ff44c52ed520caaeafff4b4f244faf7614774b3f",
+      "gitBlobSha1": "5310e8da17f7319de0462f2ce4887bdcfbc39dcd",
       "featureRootId": "fantasy_dragon_roost",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/dragon_oath.v1.authoring.json",
