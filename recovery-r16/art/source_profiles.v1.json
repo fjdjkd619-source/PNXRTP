@@ -908,7 +908,7 @@
     {
       "profileId": "mistfen_stilt_hamlet",
       "sourcePath": "recovery-r16/art/flagship_mistfen_stilt_hamlet.py",
-      "gitBlobSha1": "2b7d41bc0f177a2c1d45869ab2029c057bd6805a",
+      "gitBlobSha1": "1bb1524abbe1d37002d8ee8c5a4293275a50a6cf",
       "featureRootId": "fantasy_mistfen_stilt_hamlet",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/mistfen_stilt_hamlet.v1.authoring.json",
@@ -917,13 +917,13 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=1483; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=383",
-          "route_goals=13/13 walkable and reachable",
-          "dimensions=62x32x64; explicit_cells=23773; occupied_nonair=21542",
-          "two exact repeated row SHA256 c3c2335f62a5f36e2f759cdd917a5039e3d3ffb9170f8f3b66d0c2e1f81f5f1c",
+          "water_cells=1384; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=389",
+          "route_goals=13/13 walkable and reachable; all original chests/positions preserved",
+          "dimensions=69x32x69; explicit_cells=26411; occupied_nonair=24178",
+          "two exact repeated row SHA256 3fb01ccb2dbf922e6762418b6306ebc47b3ef328beae271125a114bbdf6d5f22",
           "negative disconnected and water breach rejected",
-          "actual contained marsh basin, six independent dwellings, raised timber lanes, open market, drying deck, willow silhouettes, sealed secret rain shrine; preliminary geometry render inspected, later fishing deck and willow additions tested"
+          "second visual quality pass: asymmetrical stepped microshore islands, moss-sediment shelves and reed clusters, shaped mini-willows and individually carved stained-glass shutter trim; historical version preserved at 3c86d6172521e90db67f3b69d1f636781304f5bf"
         ],
         "claims": [
           "synthetic author geometry only",
