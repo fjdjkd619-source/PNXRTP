@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 48,
-  "expectedChestCount": 203,
-  "expectedEntryCount": 617,
+  "expectedFileCount": 49,
+  "expectedChestCount": 207,
+  "expectedEntryCount": 629,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -390,6 +390,14 @@
       "tableCount": 5,
       "entryCount": 15,
       "sourcePath": "recovery-r16/art/flagship_gloamvault_undercity.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ravencrag_fortress.v1.authoring.json",
+      "structureId": "fantasy_ravencrag_fortress",
+      "name": "Ravencrag Fortress",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_ravencrag_fortress.py"
     }
   ]
 }
