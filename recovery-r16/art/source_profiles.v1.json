@@ -1350,7 +1350,7 @@
     {
       "profileId": "safflower_court",
       "sourcePath": "recovery-r16/art/flagship_safflower_court.py",
-      "gitBlobSha1": "e0112151c146d60232cb378717e43427ee318d28",
+      "gitBlobSha1": "578147fd1b8f92b4a998377714f90eb85eb975d2",
       "featureRootId": "fantasy_safflower_court",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/safflower_court.v1.authoring.json",
@@ -1360,12 +1360,12 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=60; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=490",
-          "route_goals=19/19 walkable and reachable",
-          "dimensions=99x49x85; explicit_cells=98367; occupied_nonair=77836",
-          "two exact repeated row SHA256 bad0d6dc5963b293d21793fc2904cbb5c736b6d1f576fb78605bdeb8bde4d2b5",
+          "terrain_clearance_applied=true; failed=[]; added=694",
+          "route_goals=24/24 walkable and reachable",
+          "dimensions=117x53x101; explicit_cells=147218; occupied_nonair=126431",
+          "two exact repeated row SHA256 016fdb5d9bdda0503e6995ff16d50e14f9bc2f81649cc78c52a0f2bb9da0fe4a",
           "negative disconnected rejected; water breach control applicable only on Safflower",
-          "exterior and cutaway inspected from exact generated cell geometry"
+          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1376,7 +1376,7 @@
     {
       "profileId": "gilded_heron_viaduct",
       "sourcePath": "recovery-r16/art/flagship_gilded_heron_viaduct.py",
-      "gitBlobSha1": "08ad2e1a2edc5d09729077bcd1f256b2cc769ed3",
+      "gitBlobSha1": "9086fb06b4e8b0e0a3947f06ba157a23340467ae",
       "featureRootId": "fantasy_gilded_heron_viaduct",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/gilded_heron_viaduct.v1.authoring.json",
@@ -1386,12 +1386,12 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=210",
+          "terrain_clearance_applied=true; failed=[]; added=262",
           "route_goals=12/12 walkable and reachable",
-          "dimensions=107x57x23; explicit_cells=34096; occupied_nonair=29891",
-          "two exact repeated row SHA256 0bbf1c75c5c552ac99b17e7b2770e9593fa2e268ec828fdc51592b76abe198a9",
+          "dimensions=107x58x23; explicit_cells=31372; occupied_nonair=27141",
+          "two exact repeated row SHA256 0f2c1d4808c03678ff6b598f7e044c773fab2f7b4d3e7783a26ffc4c950799da",
           "negative disconnected rejected; water breach control applicable only on Safflower",
-          "exterior and cutaway inspected from exact generated cell geometry"
+          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1402,7 +1402,7 @@
     {
       "profileId": "moonmoth_hatchery",
       "sourcePath": "recovery-r16/art/flagship_moonmoth_hatchery.py",
-      "gitBlobSha1": "365de5d39f672f06b2df38c35bef590ed04cbf47",
+      "gitBlobSha1": "0174826bb34a9ef6b13ff82aedf3b783a5b5d6fb",
       "featureRootId": "fantasy_moonmoth_hatchery",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/moonmoth_hatchery.v1.authoring.json",
@@ -1412,12 +1412,13 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=84",
+          "terrain_clearance_applied=true; failed=[]; added=86",
           "route_goals=10/10 walkable and reachable",
-          "dimensions=53x38x53; explicit_cells=32705; occupied_nonair=20631",
-          "two exact repeated row SHA256 981b2dcb73ab411d5791ba4efb7e9dfcbfe2d4c57f261489136fe0fe152ab8d2",
+          "dimensions=55x45x53; explicit_cells=37576; occupied_nonair=25542",
+          "two exact repeated row SHA256 d6fa70da97df7b7f8eb9b384505192c2f4a115c4131b7dedf11047eaf355ce7f",
           "negative disconnected rejected; water breach control applicable only on Safflower",
-          "exterior and cutaway inspected from exact generated cell geometry"
+          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged",
+          "6220 white stained glass, 599 pink stained glass cells"
         ],
         "claims": [
           "synthetic author geometry only",
