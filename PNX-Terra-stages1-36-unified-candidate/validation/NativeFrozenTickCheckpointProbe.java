@@ -106,14 +106,9 @@ public class NativeFrozenTickCheckpointProbe extends PluginBase{
         }
         var pending=InitialPhysicsGroupReceipt.prepare(level.getName()+"|"+level.getSeed()+"|dimension="+level.getDimension(),gravitySeed?NativeFencedInitialPhysicsGroupProbe.REQUESTED:OWNERS,projections);
         var bound=bindFixtureJournal(NativeFrozenTickCheckpoint.bind(pending,proofs));var hold=NativeFrozenTickCheckpoint.requireBoundHold(bound,proofs);
-        for(var owner:chunks){
-            owner.armGenerationPublicationHold(hold);
-            owner.getExtraData().putString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY,bound.encode());owner.setChanged();
-            must(NativeFrozenTickCheckpoint.captureWarm(level,owner).equals(proofs.get(new ChunkPos(owner.getX(),owner.getZ()))),"changed during hold binding");
-        }
         Files.writeString(Path.of("independent-group.txt"),bound.encode(),StandardOpenOption.CREATE_NEW);
         Files.writeString(Path.of("independent-ticks.tsv"),independent,StandardOpenOption.CREATE_NEW);
-        provider().getStorage().writePrivateGenerationGroupDurable(chunks);
+        persistFixtureCheckpoint(chunks,bound,proofs,hold);
         // Supplement the pre-write semantic certificate with exact committed raw
         // tick bytes, independently hashed before any cold repair or settlement.
         StringBuilder committed=new StringBuilder();
@@ -128,6 +123,15 @@ public class NativeFrozenTickCheckpointProbe extends PluginBase{
         }
         Files.writeString(Path.of("independent-raw-ticks.tsv"),committed,StandardOpenOption.CREATE_NEW);
         getLogger().info("FROZEN_TICK_SEED actual held normal owners=4 nativeNaturalScheduled="+naturalScheduled+" nativeNaturalRandom="+naturalRandom+" total="+total+" gravity="+gravitySeed);
+    }
+    protected void persistFixtureCheckpoint(List<Chunk> chunks,InitialPhysicsGroupReceipt bound,Map<ChunkPos,Proof> proofs,
+            org.powernukkitx.level.format.GenerationPublicationHold hold)throws Exception{
+        for(var owner:chunks){
+            owner.armGenerationPublicationHold(hold);
+            owner.getExtraData().putString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY,bound.encode());owner.setChanged();
+            must(NativeFrozenTickCheckpoint.captureWarm(level,owner).equals(proofs.get(new ChunkPos(owner.getX(),owner.getZ()))),"changed during hold binding");
+        }
+        provider().getStorage().writePrivateGenerationGroupDurable(chunks);
     }
     /** Optional journal-aware subclass for the v3 test; v2 stays identical. */
     protected void prepareFixtureJournal(List<Chunk> chunks)throws Exception{}

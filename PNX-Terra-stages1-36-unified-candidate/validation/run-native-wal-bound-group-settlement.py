@@ -6,10 +6,13 @@ import hashlib,pathlib,runpy,shutil,subprocess,sys,zipfile
 HERE=pathlib.Path(__file__).resolve().parent
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
+    assert len(sys.argv)==6 or len(sys.argv)==7 and sys.argv[6]=='--warm-checkpoint'
+    warm=len(sys.argv)==7
     core,adapter,pack,jdk,out=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:6])
     assert not out.exists();out.mkdir();cl=out/'adapter-classes';cl.mkdir()
     src=HERE.parent/'source/org/powernukkitx/terra/crosschunk'
     sources=['journal/PlacementJournal.java','physics/ColdPendingNativePreflight.java','physics/WalBoundColdPendingPreflight.java']
+    if warm:sources+=['runtime/PnxGenerationJournalRuntime.java','physics/WarmPreparedNativeCheckpoint.java']
     subprocess.run([str(jdk/'bin/javac'),'--release','21','-Xlint:all,-removal','-Werror','-proc:none','-cp',f'{core}:{adapter}','-d',str(cl),*(str(src/p) for p in sources)],check=True)
     patched=out/'PNX-Terra-1.0.0.jar';changed={p.relative_to(cl).as_posix():p.read_bytes() for p in cl.rglob('*.class')}
     with zipfile.ZipFile(adapter) as a,zipfile.ZipFile(patched,'w') as b:
@@ -22,6 +25,7 @@ def main():
         assert diffs<=changed.keys();print('WAL_BOUND_ADAPTER_OVERLAY',sha(patched),len(diffs),flush=True)
     classes=out/'classes';classes.mkdir()
     names=['NativeFencedInitialPhysicsGroupProbe','NativeFrozenTickCheckpointProbe','NativeColdPendingAdmissionProbe','NativeWalBoundFrozenSeedProbe','NativeWalBoundFrozenSettlementProbe']
+    if warm:names+=['NativeWarmPreparedCheckpointProbe']
     subprocess.run([str(jdk/'bin/javac'),'--release','21','-Xlint:all,-removal','-Werror','-proc:none','-cp',f'{core}:{patched}','-d',str(classes),*(str(HERE/(n+'.java')) for n in names)],check=True)
     def plugin(name):
         (classes/'plugin.yml').write_text(f'name: {name}\nversion: "1.0.0"\nmain: org.powernukkitx.terra.validation.{name}\napi: 3.0.0\nload: POSTWORLD\ndepend: [PNX-Terra]\n')
@@ -39,14 +43,17 @@ def main():
         exe=out/name;exe.write_text('#!/bin/sh\nexec '+str(jdk/'bin/java')+' -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true '+option+' "$@"\n');exe.chmod(0o700);return exe
     normal=java('java-test');fault=java('java-fail-ack','-Dpnxterra.privategroup.failAck=true')
     postforce=java('java-fail-postforce','-Dpnxterra.privategroup.failAfterAckForce=true')
-    seed=out/'seed';prepare(seed,plugin('NativeWalBoundFrozenSeedProbe'))
+    seed=out/'seed';prepare(seed,plugin('NativeWarmPreparedCheckpointProbe' if warm else 'NativeWalBoundFrozenSeedProbe'))
     run(seed,core,normal,'frozen-group-seed','FROZEN_TICK_SEED',True)
+    if warm:assert 'WARM_PREPARED_NATIVE_CHECKPOINT_PASS' in (seed/'frozen-group-seed.log').read_text(errors='replace')
     def hashes(w):return {p.relative_to(w):sha(p) for d in ('worlds','fixture-wal') for p in (w/d).rglob('*') if p.is_file()}
     before=hashes(seed);probe=plugin('NativeWalBoundFrozenSettlementProbe')
     settled=out/'settled';prepare(settled,probe,seed)
     run(settled,core,normal,'cold-private-settle-frozen','COLD_PRIVATE_ATOMIC_SETTLED_PASS',True)
     cold=out/'settled-cold';prepare(cold,probe,settled)
     run(cold,core,normal,'cold-private-settled-frozen','COLD_PRIVATE_ATOMIC_SETTLED_COLD_PASS',True)
+    if warm:
+        assert hashes(seed)==before;print('WARM_PREPARED_NATIVE_SOURCE_UNCHANGED');return
     fail=out/'failed-ack';prepare(fail,probe,seed)
     run(fail,core,fault,'cold-private-settle-frozen','WAL_BOUND_HELD_SETTLED_ACK_REFUSAL_PASS',True)
     ref=out/'failed-ack-cold';prepare(ref,probe,fail)

@@ -7674,7 +7674,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         if (chunk == null) {
             return true;
         }
-        if(chunk instanceof Chunk c && c.hasColdGenerationRecoveryPin())return false;
+        if(chunk instanceof Chunk c && c.hasGenerationCheckpointPin())return false;
 
         boolean initiated = chunk.isInitiated();
 

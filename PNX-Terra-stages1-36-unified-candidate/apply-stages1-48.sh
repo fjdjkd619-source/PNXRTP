@@ -337,6 +337,8 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/98-core-wal-held-settlement.patch"
   git -C "$PNX" apply --check "$ROOT/patches/99-core-held-settled-recovery.patch"
   git -C "$PNX" apply "$ROOT/patches/99-core-held-settled-recovery.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/100-core-warm-native-checkpoint-pins.patch"
+  git -C "$PNX" apply "$ROOT/patches/100-core-warm-native-checkpoint-pins.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"
@@ -350,7 +352,7 @@ for arg in "${args[@]}"; do
 done
 # Candidate-owned receipt contract; parity checks must see the actual staged
 # matching source, rather than allowing a missing Java file as reviewed drift.
-for type in InitialPhysicsTicket InitialPhysicsOwnerClosure InitialPhysicsGroupReceipt ColdPendingNativePreflight NativeFrozenTickCheckpoint WalBoundColdPendingPreflight; do
+for type in InitialPhysicsTicket InitialPhysicsOwnerClosure InitialPhysicsGroupReceipt ColdPendingNativePreflight NativeFrozenTickCheckpoint WalBoundColdPendingPreflight WarmPreparedNativeCheckpoint; do
   install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/$type.java" \
     "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/$type.java"
   cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/$type.java" \

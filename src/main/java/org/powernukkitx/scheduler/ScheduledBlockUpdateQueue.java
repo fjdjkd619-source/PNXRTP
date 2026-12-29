@@ -173,6 +173,14 @@ final class ScheduledBlockUpdateQueue {
         return new BlockUpdateScheduler.FrozenQueueStamp(storageChanges,loadedChanges,clock,pending.size()+deferred.size());
     }
 
+    /** Warm pre-checkpoint queues may legitimately be dirty. Capture the
+     * same mutation/loaded/clock/count stamp without relaxing cold admission. */
+    synchronized BlockUpdateScheduler.FrozenQueueStamp warmFrozenStamp(long clock){
+        if(clock<0||!current.isEmpty()||pending.size()+deferred.size()>8192)
+            throw new IllegalStateException("Warm native tick queue is active or unbounded");
+        return new BlockUpdateScheduler.FrozenQueueStamp(storageChanges,loadedChanges,clock,pending.size()+deferred.size());
+    }
+
     synchronized boolean hasStorageChanges() {
         return storageChanges != persistedStorageChanges;
     }

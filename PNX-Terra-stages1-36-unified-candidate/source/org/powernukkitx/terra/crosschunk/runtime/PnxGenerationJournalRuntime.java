@@ -345,7 +345,8 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
         for(var e:actual.prepared.entrySet()){
             var target=e.getKey();var future=activeTargetFinalizations.get(target);
             if(future==null||!future.isDone()||future.isCompletedExceptionally()||scheduledTargetPersistence.contains(target)
-                    ||persistingTargets.contains(target)||pendingFinalizations.get(target)!=e.getValue())
+                    ||persistingTargets.contains(target)||pendingFinalizations.get(target)!=e.getValue()
+                    ||!e.getValue().chunk().isGenerationComplete())
                 throw new IOException("Prepared group owner unavailable "+target);
         }
         preparedGroupTargets.addAll(actual.plan.owners());persistingTargets.addAll(actual.plan.owners());activePersistOperations++;
@@ -354,8 +355,10 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     public final class PreparedGroupClaim implements AutoCloseable{
         private final PreparedClosure closure;
         private boolean closed;
+        private boolean nativeCheckpointStarted;
         private PreparedGroupClaim(PreparedClosure closure){this.closure=closure;}
         public PreparedClosure closure(){return closure;}
+        public boolean belongsTo(PnxGenerationJournalRuntime runtime){return PnxGenerationJournalRuntime.this==runtime;}
         private void requireExact(){
             synchronized(PnxGenerationJournalRuntime.this){
                 if(closed||state==State.CLOSED)throw new IllegalStateException("Inactive prepared group claim");
@@ -368,7 +371,9 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
          * prepared WAL roots; revalidate each actual current WAL digest with
          * no runtime monitor held over journal I/O. Still no native write. */
         public InitialPhysicsGroupReceipt bindNativeReceipt(InitialPhysicsGroupReceipt nativePending)throws IOException{
-            requireExact();synchronized(PnxGenerationJournalRuntime.this){ensureOpen();}Objects.requireNonNull(nativePending);
+            requireExact();synchronized(PnxGenerationJournalRuntime.this){ensureOpen();
+                if(nativeCheckpointStarted)throw new IOException("Native group checkpoint already armed");
+            }Objects.requireNonNull(nativePending);
             if(nativePending.phase()!=InitialPhysicsGroupReceipt.Phase.PENDING||!nativePending.hasFrozenTicks()||nativePending.hasWalProjections()
                     ||!nativePending.owners().equals(closure.plan.owners()))throw new IOException("Native group receipt mode/owners differ");
             Map<ChunkPos,InitialPhysicsOwnerClosure.Projection> nativeInputs=new TreeMap<>();
@@ -393,13 +398,32 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
             for(var e:wal.entrySet())if(!e.getValue().equals(CrossChunkDependencyScheduler.journalOperation(journal,()->journal.placementDigestFor(e.getKey())))
                     ||CrossChunkDependencyScheduler.journalRead(journal,()->journal.isChunkApplied(worldKey,e.getKey(),e.getValue())))
                 throw new IOException("Prepared WAL projection changed during group binding "+e.getKey());
-            requireExact();synchronized(PnxGenerationJournalRuntime.this){ensureOpen();}
+            requireExact();synchronized(PnxGenerationJournalRuntime.this){ensureOpen();
+                if(nativeCheckpointStarted)throw new IOException("Native group checkpoint already armed");
+            }
             return nativePending.bindWalProjections(wal);
         }
-        /** Release only the reversible pre-dispatch reservation. Future
-         * durable group operation must NOT use this to abandon a live hold. */
+        /** Before the first native hold mutation, revalidate the exact bound
+         * WAL receipt and irrevocably reserve ALL owner handles. A failed
+         * native commit is not permission for ordinary individual fallback. */
+        public void beginNativeCheckpoint(InitialPhysicsGroupReceipt unbound,InitialPhysicsGroupReceipt bound)throws IOException{
+            if(!bindNativeReceipt(unbound).equals(bound))throw new IOException("Native checkpoint binding changed");
+            synchronized(PnxGenerationJournalRuntime.this){
+                requireExact();ensureOpen();
+                if(nativeCheckpointStarted)throw new IOException("Native checkpoint already begun");
+                for(var prepared:closure.prepared.values())if(!prepared.chunk().isGenerationComplete())
+                    throw new IOException("Group target is not storage COMPLETE");
+                nativeCheckpointStarted=true;
+            }
+        }
+        public boolean nativeCheckpointStarted(){
+            synchronized(PnxGenerationJournalRuntime.this){return nativeCheckpointStarted;}
+        }
+        /** Release only the reversible pre-dispatch reservation. A native
+         * operation may have created durable holds even if its call failed. */
         @Override public void close(){synchronized(PnxGenerationJournalRuntime.this){
             if(closed)return;requireExact();
+            if(nativeCheckpointStarted)throw new IllegalStateException("Native checkpoint ownership requires independently verified resolution");
             preparedGroupTargets.removeAll(closure.plan.owners());persistingTargets.removeAll(closure.plan.owners());
             if(activePersistOperations<=0)throw new IllegalStateException("Prepared group operation underflow");
             activePersistOperations--;closed=true;PnxGenerationJournalRuntime.this.notifyAll();

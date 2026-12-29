@@ -40,6 +40,13 @@ public final class WalBoundColdPendingPreflight {
         require(original.equals(inputs(level,expected,journal,AckMode.NONE)),"WAL changed during native observation");
         return proof;
     }
+    static ColdPendingNativePreflight.Proof verifyWarmPending(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,Chunk> physical,Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> ticks,PlacementJournal journal,Object warmToken)throws IOException{
+        var original=inputs(level,expected,journal,AckMode.NONE);
+        var proof=ColdPendingNativePreflight.verifyWalBoundWarmPending(level,expected,requested,original.roots(),physical,ticks,warmToken);
+        require(original.equals(inputs(level,expected,journal,AckMode.NONE)),"WAL changed during warm native checkpoint");
+        return proof;
+    }
     /** Exact v3 private lease. PENDING can activate only against independently
      * checked actual WAL inputs, and publication is fenced by a native held
      * SETTLED sync followed by durable ACKs then a second native hold release.

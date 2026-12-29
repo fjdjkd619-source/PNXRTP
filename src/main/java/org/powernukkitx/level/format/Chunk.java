@@ -158,6 +158,8 @@ public class Chunk implements IChunk {
     private volatile boolean deferredBiomeSnowRefresh;
     // Runtime-only pin for a verified cold recovery reservation. Never a publication or effect permission.
     private volatile Object coldRecoveryPin;
+    private volatile Object warmGenerationCheckpointPin;
+    private ColdFrozenQueues warmCheckpointQueues;
     private record ColdFrozenQueues(BlockUpdateScheduler.FrozenQueueStamp scheduled,
                                     BlockUpdateScheduler.FrozenQueueStamp random) {}
     private ColdFrozenQueues coldFrozenQueues;
@@ -514,7 +516,7 @@ public class Chunk implements IChunk {
      */
     @ApiStatus.Internal
     public synchronized void stageGenerationPublicationHoldRelease(GenerationPublicationHold hold) {
-        if ((hasColdGenerationRecoveryPin()&&!getLevel().isColdSettlementScope(this))
+        if (hasWarmGenerationCheckpointPin() || (hasColdGenerationRecoveryPin()&&!getLevel().isColdSettlementScope(this))
                 || !requireGenerationPublicationHold().equals(hold) || discarded || !isGenerationComplete())
             throw new IllegalStateException("Generation hold release identity mismatch");
         generationPublicationPending=true;
@@ -786,7 +788,7 @@ public class Chunk implements IChunk {
 
     @Override
     public synchronized void setX(int x) {
-        if(x!=this.x && hasColdGenerationRecoveryPin())throw new IllegalStateException("Cold recovery owner position is pinned");
+        if(x!=this.x && hasGenerationCheckpointPin())throw new IllegalStateException("Generation checkpoint owner position is pinned");
         this.x = x;
         this.hash = Level.chunkHash(x, getZ());
     }
@@ -798,7 +800,7 @@ public class Chunk implements IChunk {
 
     @Override
     public synchronized void setZ(int z) {
-        if(z!=this.z && hasColdGenerationRecoveryPin())throw new IllegalStateException("Cold recovery owner position is pinned");
+        if(z!=this.z && hasGenerationCheckpointPin())throw new IllegalStateException("Generation checkpoint owner position is pinned");
         this.z = z;
         this.hash = Level.chunkHash(getX(), z);
     }
@@ -1783,7 +1785,7 @@ public class Chunk implements IChunk {
 
     @Override
     public boolean unload(boolean save, boolean safe) {
-        if(hasColdGenerationRecoveryPin()) return false;
+        if(hasGenerationCheckpointPin()) return false;
         LevelProvider provider = this.getProvider();
         if (provider == null) {
             return true;
@@ -1800,7 +1802,7 @@ public class Chunk implements IChunk {
         }
 
         synchronized (this) {
-            if(hasColdGenerationRecoveryPin())return false;
+            if(hasGenerationCheckpointPin())return false;
             this.available = false;
             this.discarded = true;
         }
@@ -1819,6 +1821,42 @@ public class Chunk implements IChunk {
         return true;
     }
 
+    /** Exact warm storage-COMPLETE owner retained before its durable checkpoint.
+     * No ownership is granted to ordinary live chunks, actors, or open queues. */
+    @ApiStatus.Internal
+    public synchronized void pinWarmGenerationCheckpoint(Object token){
+        if(token==null||hasGenerationCheckpointPin()||persistentGenerationHold||!isWarmCheckpointBase()
+                ||!getLevel().getServer().isPrimaryThread()||getLevel().getServer().isLevelThreadMode())
+            throw new IllegalStateException("Warm generation checkpoint pin refused");
+        warmCheckpointQueues=captureWarmCheckpointQueues();warmGenerationCheckpointPin=token;
+    }
+    private boolean isWarmCheckpointBase(){
+        return isInit&&!isInitializing&&!discarded&&!available&&storageResolved&&isGenerationComplete()
+                &&generationPublicationPending&&!privateColdRecoveryRuntime
+                &&(entityNBT==null||entityNBT.isEmpty())&&(blockEntityNBT==null||blockEntityNBT.isEmpty())
+                &&entities.isEmpty()&&tiles.isEmpty()&&generationBlockUpdateQueue.pendingCount()==0;
+    }
+    @ApiStatus.Internal
+    public synchronized boolean matchesWarmGenerationCheckpoint(Object token,GenerationPublicationHold hold){
+        if(token==null||warmGenerationCheckpointPin!=token||!isWarmCheckpointBase())return false;
+        try{
+            return warmCheckpointQueues.equals(captureWarmCheckpointQueues())&&(hold==null?!persistentGenerationHold:
+                    persistentGenerationHold&&requireGenerationPublicationHold().equals(hold));
+        }catch(IllegalStateException changed){return false;}
+    }
+    /** Only reversible pre-hold cleanup is permitted. Durable or uncertain
+     * warm-held ownership must be handed to the explicit group protocol. */
+    @ApiStatus.Internal
+    public synchronized void unpinWarmGenerationCheckpoint(Object token){
+        if(token==null||warmGenerationCheckpointPin!=token||persistentGenerationHold)
+            throw new IllegalStateException("Foreign or durable warm checkpoint pin");
+        warmGenerationCheckpointPin=null;warmCheckpointQueues=null;
+    }
+    @ApiStatus.Internal
+    public boolean hasWarmGenerationCheckpointPin(){return warmGenerationCheckpointPin!=null;}
+    @ApiStatus.Internal
+    public boolean hasGenerationCheckpointPin(){return hasColdGenerationRecoveryPin()||hasWarmGenerationCheckpointPin();}
+
     /** Pin an exact cold physical chunk without entering its ordinary lifecycle.
      * Only the Level owning the reservation may release this token. */
     @ApiStatus.Internal
@@ -1828,7 +1866,7 @@ public class Chunk implements IChunk {
 
     @ApiStatus.Internal
     public synchronized void pinColdGenerationRecovery(Object token,GenerationPublicationHold hold,boolean preserveFrozenTicks){
-        if(token==null || coldRecoveryPin!=null || !(preserveFrozenTicks?isColdHeldRuntimeContentFrozen():isColdHeldRuntimeContentEmpty())
+        if(token==null || hasGenerationCheckpointPin() || !(preserveFrozenTicks?isColdHeldRuntimeContentFrozen():isColdHeldRuntimeContentEmpty())
                 || !requireGenerationPublicationHold().equals(hold)
                 || !getLevel().getServer().isPrimaryThread() || getLevel().getServer().isLevelThreadMode())
             throw new IllegalStateException("Cold recovery pin refused");
@@ -1937,6 +1975,9 @@ public class Chunk implements IChunk {
 
     private ColdFrozenQueues captureColdFrozenQueues(){
         return new ColdFrozenQueues(blockUpdateScheduler.captureFrozenStamp(),randomBlockUpdateScheduler.captureFrozenStamp());
+    }
+    private ColdFrozenQueues captureWarmCheckpointQueues(){
+        return new ColdFrozenQueues(blockUpdateScheduler.captureWarmFrozenStamp(),randomBlockUpdateScheduler.captureWarmFrozenStamp());
     }
     private boolean matchesColdFrozenQueues(){
         try{return coldFrozenQueues.equals(captureColdFrozenQueues());}

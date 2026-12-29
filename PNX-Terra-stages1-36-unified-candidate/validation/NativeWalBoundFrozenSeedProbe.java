@@ -11,9 +11,9 @@ import org.powernukkitx.terra.crosschunk.physics.*;
 import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
 
 /** Same normal-world dry pool/ticks, but roots are real prepared WAL winners. */
-public final class NativeWalBoundFrozenSeedProbe extends NativeFrozenTickCheckpointProbe {
-    private PnxGenerationJournalRuntime runtime;
-    private PnxGenerationJournalRuntime.PreparedGroupClaim claim;
+public class NativeWalBoundFrozenSeedProbe extends NativeFrozenTickCheckpointProbe {
+    protected PnxGenerationJournalRuntime runtime;
+    protected PnxGenerationJournalRuntime.PreparedGroupClaim claim;
     @Override protected void prepareFixtureJournal(List<Chunk> chunks)throws Exception{
         runtime=PnxGenerationJournalRuntime.open(Path.of("fixture-wal"),level,0);
         var journal=runtime.journal();

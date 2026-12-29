@@ -250,7 +250,7 @@ public final class ColdPendingNativePreflight {
             Map<ChunkPos,List<PhysicsIntent>> roots,Map<ChunkPos,Chunk> physical,
             Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> ticks,Map<ChunkPos,String> finalTerrain)throws IOException{
         require(expected.hasWalProjections()&&!ticks.isEmpty()&&!finalTerrain.isEmpty(),"exact held v3 final proof required");
-        return verifyCheckpoint(level,expected,requested,roots,physical,ticks,finalTerrain);
+        return verifyCheckpoint(level,expected,requested,roots,physical,ticks,finalTerrain,null);
     }
     /** Exact pin before observation, no public scope or effect replay. */
     static InitialPhysicsGroupReceipt recoverWalBoundHeldSettlement(Level level,InitialPhysicsGroupReceipt expected,
@@ -297,12 +297,18 @@ public final class ColdPendingNativePreflight {
     private static Proof verify(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
             Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks)throws IOException{
-        return verifyCheckpoint(level,expected,requested,independentlyClosedRoots,physical,frozenTicks,Map.of());
+        return verifyCheckpoint(level,expected,requested,independentlyClosedRoots,physical,frozenTicks,Map.of(),null);
     }
 
+    static Proof verifyWalBoundWarmPending(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
+            Map<ChunkPos,List<PhysicsIntent>> roots,Map<ChunkPos,Chunk> physical,
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> ticks,Object warmToken)throws IOException{
+        require(expected.hasWalProjections()&&!ticks.isEmpty(),"warm exact v3 pending proof required");
+        return verifyCheckpoint(level,expected,requested,roots,physical,ticks,Map.of(),Objects.requireNonNull(warmToken));
+    }
     private static Proof verifyCheckpoint(Level level,InitialPhysicsGroupReceipt expected,Collection<ChunkPos> requested,
             Map<ChunkPos,List<PhysicsIntent>> independentlyClosedRoots,Map<ChunkPos,Chunk> physical,
-            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks,Map<ChunkPos,String> finalTerrain)throws IOException{
+            Map<ChunkPos,NativeFrozenTickCheckpoint.Proof> frozenTicks,Map<ChunkPos,String> finalTerrain,Object warmToken)throws IOException{
         Objects.requireNonNull(level);Objects.requireNonNull(expected);frozenTicks=Map.copyOf(frozenTicks);finalTerrain=Map.copyOf(finalTerrain);
         boolean settled=!finalTerrain.isEmpty();
         require(expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&expected.hasFrozenTicks()==!frozenTicks.isEmpty(),"native PENDING receipt/queue mode mismatch");
@@ -333,7 +339,7 @@ public final class ColdPendingNativePreflight {
             for(var p:expected.owners()){
                 Chunk c=physical.get(p);
                 require(c.getProvider()==provider&&level.getPhysicalChunkIfLoaded(p.x(),p.z())==c
-                        &&c.getX()==p.x()&&c.getZ()==p.z()&&eligible(c,frozenTicks),
+                        &&c.getX()==p.x()&&c.getZ()==p.z()&&(warmToken==null?eligible(c,frozenTicks):c.matchesWarmGenerationCheckpoint(warmToken,hold)),
                         "not exact empty cold-held native owner "+p);
                 require(!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"runtime limbo actor "+p);
                 var rawExtra=required(db,options,LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(p.x(),p.z()),MAX_METADATA,"extra data");
@@ -357,6 +363,7 @@ public final class ColdPendingNativePreflight {
                 for(var unsupported:UNSUPPORTED)if(!hasFrozenQueue(frozenTicks,unsupported))
                     require(db.get(unsupported.getKey(p.x(),p.z()),options)==null,"unsupported raw "+unsupported+" "+p);
                 if(!frozenTicks.isEmpty())NativeFrozenTickCheckpoint.verifyRawAndLive(c,db,options,frozenTicks.get(p));
+                if(warmToken!=null)require(NativeFrozenTickCheckpoint.captureWarm(level,c).equals(frozenTicks.get(p)),"warm native full tick checkpoint differs "+p);
                 String raw=terrainDigest(p,c,db,options,true);
                 String live=terrainDigest(p,c,db,options,false);
                 require(raw.equals(live),"raw/live two-layer terrain differs "+p);
@@ -373,7 +380,7 @@ public final class ColdPendingNativePreflight {
         // Observational recheck only; there is still no mutation lease.
         for(var p:expected.owners()){
             Chunk c=physical.get(p);
-            require(level.getPhysicalChunkIfLoaded(p.x(),p.z())==c&&eligible(c,frozenTicks)
+            require(level.getPhysicalChunkIfLoaded(p.x(),p.z())==c&&(warmToken==null?eligible(c,frozenTicks):c.matchesWarmGenerationCheckpoint(warmToken,hold))
                     &&c.requireGenerationPublicationHold().equals(hold)
                     &&!storage.hasPendingLimboActors(c.getDimensionData(),p.x(),p.z()),"native cold owner changed during preflight "+p);
         }

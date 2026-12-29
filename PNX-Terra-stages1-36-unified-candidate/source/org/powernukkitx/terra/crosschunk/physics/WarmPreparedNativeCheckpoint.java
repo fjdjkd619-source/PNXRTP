@@ -1,0 +1,93 @@
+package org.powernukkitx.terra.crosschunk.physics;
+
+import org.powernukkitx.level.Level;
+import org.powernukkitx.level.format.Chunk;
+import org.powernukkitx.level.format.GenerationPublicationHold;
+import org.powernukkitx.level.format.leveldb.LevelDBProvider;
+import org.powernukkitx.terra.crosschunk.finalize.PnxChunkHandle;
+import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
+import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
+import java.io.IOException;
+import java.util.*;
+
+/** Narrow warm native PENDING checkpoint of actual storage-COMPLETE prepared
+ * PNX handles. No native effects, ACK, publication or production dispatch
+ * permission. Physical owners cannot be evicted during checkpoint; after
+ * irreversible admission a failure deliberately retains claim/physical pins. */
+public final class WarmPreparedNativeCheckpoint {
+    private WarmPreparedNativeCheckpoint(){}
+    private static void require(boolean good,String reason){if(!good)throw new IllegalStateException(reason);}
+    public static final class Held {
+        private final Level level;
+        private final PnxGenerationJournalRuntime runtime;
+        private final PnxGenerationJournalRuntime.PreparedGroupClaim claim;
+        private final Map<ChunkPos,Chunk> owners;
+        private final Object token;
+        private final ColdPendingNativePreflight.Proof proof;
+        private Held(Level level,PnxGenerationJournalRuntime runtime,PnxGenerationJournalRuntime.PreparedGroupClaim claim,
+                Map<ChunkPos,Chunk> owners,Object token,ColdPendingNativePreflight.Proof proof){
+            this.level=level;this.runtime=runtime;this.claim=claim;this.owners=Map.copyOf(owners);this.token=token;this.proof=proof;
+        }
+        public ColdPendingNativePreflight.Proof verify()throws IOException{
+            require(claim.nativeCheckpointStarted(),"missing irreversible prepared ownership");
+            var checked=WalBoundColdPendingPreflight.verifyWarmPending(level,proof.receipt(),claim.closure().requested(),owners,proof.frozenTicks(),runtime.journal(),token);
+            require(checked.equals(proof),"warm held native proof changed");return checked;
+        }
+        // Deliberately no close() or release() for a live durable hold here.
+    }
+    public static Held arm(Level level,PnxGenerationJournalRuntime runtime,PnxGenerationJournalRuntime.PreparedGroupClaim claim)throws IOException{
+        Objects.requireNonNull(level);Objects.requireNonNull(runtime);Objects.requireNonNull(claim);
+        require(level.getServer().isPrimaryThread()&&!level.getServer().isLevelThreadMode()&&!level.isClosing()
+                &&level.getServer().getOnlinePlayers().isEmpty()&&level.getPlayers().isEmpty(),"exclusive player-free warm diagnostic scope");
+        require(level.getProvider() instanceof LevelDBProvider,"native LevelDB required");
+        require(claim.belongsTo(runtime)&&!claim.nativeCheckpointStarted(),"foreign or already armed warm claim");
+        var closure=claim.closure();var physical=new TreeMap<ChunkPos,Chunk>();
+        for(var e:closure.prepared().entrySet()){
+            require(e.getValue().chunk() instanceof PnxChunkHandle,"not a real prepared PNX handle");
+            var handle=(PnxChunkHandle)e.getValue().chunk();
+            require(handle.chunk() instanceof Chunk&&handle.isGenerationComplete()&&handle.chunk().getLevel()==level
+                    &&level.getPhysicalChunkIfLoaded(e.getKey().x(),e.getKey().z())==handle.chunk(),"not exact COMPLETE physical prepared owner");
+            physical.put(e.getKey(),(Chunk)handle.chunk());
+        }
+        require(physical.keySet().equals(Set.copyOf(closure.plan().owners())),"incomplete warm group");
+        var token=new Object();var pinned=new ArrayList<Chunk>();var retained=new HashSet<Chunk>();
+        try{
+            for(var c:physical.values()){
+                c.pinWarmGenerationCheckpoint(token);pinned.add(c);level.retainGenerationTask(c.getIndex());retained.add(c);
+                require(level.getPhysicalChunkIfLoaded(c.getX(),c.getZ())==c,"warm owner changed during pin");
+            }
+            require(!level.hasQueuedNormalUpdatesForColdOwners(physical.values()),"warm native normal queue not empty");
+            var ticks=new TreeMap<ChunkPos,NativeFrozenTickCheckpoint.Proof>();
+            var projections=new TreeMap<ChunkPos,InitialPhysicsOwnerClosure.Projection>();
+            for(var e:physical.entrySet()){
+                require(e.getValue().matchesWarmGenerationCheckpoint(token,null),"warm checkpoint identity changed");
+                var tick=NativeFrozenTickCheckpoint.captureBeforeHold(level,e.getValue());ticks.put(e.getKey(),tick);
+                projections.put(e.getKey(),new InitialPhysicsOwnerClosure.Projection(e.getKey(),
+                        ColdPendingNativePreflight.capturePrivateTerrain(level,e.getValue()),closure.prepared().get(e.getKey()).physicsIntents()));
+            }
+            var unbound=NativeFrozenTickCheckpoint.bind(InitialPhysicsGroupReceipt.prepare(runtime.worldKey(),closure.requested(),projections),ticks);
+            var bound=claim.bindNativeReceipt(unbound);
+            var hold=NativeFrozenTickCheckpoint.requireBoundHold(bound,ticks);
+            claim.beginNativeCheckpoint(unbound,bound);
+            for(var c:physical.values()){
+                require(c.matchesWarmGenerationCheckpoint(token,null),"warm owner changed before hold");
+                c.armGenerationPublicationHold(hold);c.getExtraData().putString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY,bound.encode());c.setChanged();
+            }
+            for(var e:physical.entrySet())require(e.getValue().matchesWarmGenerationCheckpoint(token,hold)
+                    &&NativeFrozenTickCheckpoint.captureWarm(level,e.getValue()).equals(ticks.get(e.getKey())),"warm owner or queue changed before native sync");
+            ((LevelDBProvider)level.getProvider()).getStorage().writePrivateGenerationGroupDurable(List.copyOf(physical.values()));
+            var proof=WalBoundColdPendingPreflight.verifyWarmPending(level,bound,closure.requested(),physical,ticks,runtime.journal(),token);
+            require(proof.inspectedCells()==(long)physical.size()*24L*4096L*2L,"incomplete independent native warm terrain");
+            return new Held(level,runtime,claim,physical,token,proof);
+        }catch(IOException|RuntimeException|Error failure){
+            if(!claim.nativeCheckpointStarted()){
+                for(var c:pinned){
+                    try{c.unpinWarmGenerationCheckpoint(token);if(retained.contains(c))level.releaseGenerationTask(c.getIndex());}
+                    catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+                }
+                try{claim.close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+            }
+            throw failure;
+        }
+    }
+}

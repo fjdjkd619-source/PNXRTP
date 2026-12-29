@@ -17,8 +17,9 @@ public final class PreparedGroupOwnershipTest {
     static void yes(boolean v,String m){if(!v)throw new AssertionError(m);checks++;}
     interface Action{void run()throws Exception;}
     static void reject(Action r){try{r.run();throw new AssertionError("unexpected permission");}catch(IllegalStateException|IllegalArgumentException|IOException good){checks++;}catch(Exception wrong){throw new AssertionError(wrong);}}
+    static final Set<ChunkPos> NOT_STORAGE_COMPLETE=new HashSet<>();
     record Fake(ChunkPos position) implements ChunkFinalizationCoordinator.ChunkHandle{
-        @Override public boolean isGenerationComplete(){return true;}
+        @Override public boolean isGenerationComplete(){return !NOT_STORAGE_COMPLETE.contains(position);}
         @Override public boolean isLoaded(){return true;}
         @Override public boolean isGenerated(){return true;}
         @Override public boolean isInitiated(){return true;}
@@ -46,6 +47,9 @@ public final class PreparedGroupOwnershipTest {
                 if(!p.equals(D)){yes(!closure.plan().hasCompleteDirectClosure(),"missing actual prepared neighbor");reject(()->runtime.claimPreparedClosure(closure));}
             }
             var closure=runtime.snapshotPreparedClosure(List.of(C));yes(closure.plan().owners().equals(OWNERS)&&closure.plan().activeRoots().size()==3,"actual prepared direct closure");
+            NOT_STORAGE_COMPLETE.add(D);
+            try{reject(()->runtime.claimPreparedClosure(closure));}
+            finally{NOT_STORAGE_COMPLETE.clear();}
             yes(runtime.scheduleTargetPersistence(C),"individual reservation");reject(()->runtime.claimPreparedClosure(closure));runtime.clearScheduledTargetPersistence(C);
             runtime.beginTargetPersistence(E,handles.get(E));reject(()->runtime.claimPreparedClosure(closure));runtime.endTargetPersistence(E);
             Map<ChunkPos,InitialPhysicsOwnerClosure.Projection> nativeInputs=new TreeMap<>();Map<ChunkPos,String> wal=new TreeMap<>();
@@ -60,6 +64,9 @@ public final class PreparedGroupOwnershipTest {
                 reject(()->claim.bindNativeReceipt(nativeReceipt));j.appendAnchorCompleted(w,D);
                 var bound=claim.bindNativeReceipt(nativeReceipt);yes(bound.hasWalProjections(),"distinct WAL binding");bound.verifyWalProjections(wal);checks++;
                 yes(bound.equals(InitialPhysicsGroupReceipt.decode(bound.encode())),"v3 native+WAL round trip");
+                yes(claim.belongsTo(runtime)&&!claim.nativeCheckpointStarted(),"reversible exact runtime claim");
+                reject(()->claim.beginNativeCheckpoint(nativeReceipt,nativeReceipt));
+                yes(!claim.nativeCheckpointStarted(),"wrong binding made claim irreversible");
                 var wrong=new TreeMap<>(nativeInputs);wrong.put(C,new InitialPhysicsOwnerClosure.Projection(C,"a".repeat(64),List.of(new PhysicsIntent(14,100,15,true))));
                 var different=InitialPhysicsGroupReceipt.prepare(w,OWNERS,wrong).bindFrozenTicks("b".repeat(64));reject(()->claim.bindNativeReceipt(different));
                 // WAL mutation after acquisition invalidates binding, but no

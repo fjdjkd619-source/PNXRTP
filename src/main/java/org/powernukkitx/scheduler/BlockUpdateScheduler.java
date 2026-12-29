@@ -168,6 +168,12 @@ public class BlockUpdateScheduler {
         return stamp;
     }
 
+    public BlockUpdateScheduler.FrozenQueueStamp captureWarmFrozenStamp(){
+        long clock=lastTick;var stamp=updates.warmFrozenStamp(clock);
+        if(clock!=lastTick)throw new IllegalStateException("Warm native tick clock changed during capture");
+        return stamp;
+    }
+
     /**
      * Returns whether this queue component changed since successful persistence.
      */
