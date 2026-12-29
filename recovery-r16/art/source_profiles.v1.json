@@ -168,17 +168,24 @@
     {
       "profileId": "hourglass_gardens",
       "sourcePath": "recovery-r16/art/flagship_hourglass_gardens.py",
-      "gitBlobSha1": "bb47a4efe4c8a449edbb78c763c7c96d62f27d5f",
+      "gitBlobSha1": "14dd4aeb192761d5d6a96caec5fef86cb143fe5d",
       "featureRootId": "fantasy_glasshouse",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/hourglass_gardens.v1.authoring.json",
       "expectedChestCount": 7,
       "evidence": {
-        "status": "draft_unaccepted",
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=1088",
+          "route_goals=26/26 walkable and reachable",
+          "four-level outer seasonal lancet loggias on both timekeeper towers",
+          "three differentiated bays per tier; projecting cornices, seasonal glass, raised relief bosses"
+        ],
         "claims": [
-          "source tracked",
-          "author-side loot companion present",
-          "not native/client artistic acceptance"
+          "synthetic author geometry only",
+          "no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
     },
