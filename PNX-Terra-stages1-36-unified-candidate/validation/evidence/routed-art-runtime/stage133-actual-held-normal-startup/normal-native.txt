@@ -1,0 +1,5 @@
+  00:36:52 [main] [INFO] [PNX-Terra] BOUND_IMMUTABLE_RESUME_RUNTIME_OPEN world=world|20261228|dimension=0 pack=74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8 engine=1292f77cf7ec1df87ae24b815eabf5ad8056e534a8f9f82c43d785c80ac26631
+> ACTUAL_BOUND_NATIVE_STARTUP_RECOVERY_PASS public=12 ACK=12 nativeExterior=1 noReplay=true preAdmission=true
+>   00:36:57 [main] [INFO] Opening server on 127.0.0.1:45457
+>   00:36:57 [main] [INFO] Done (62.319s)! For help, type "help" or "?"
+>   00:36:58 [main] [INFO] [ActualReleasedNormalStartupWitness]: ACTUAL_RELEASED_NORMAL_STARTUP_PASS public12 rawLiveTerrain12 nativeBeehive1 exactScheduled380 noPrivateScope noRegeneration

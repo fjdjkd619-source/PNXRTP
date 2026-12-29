@@ -8506,6 +8506,14 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         }
         if(isColdGenerationHeld(chunk)){
             if(allowsNativeEnvelopeInitialization(chunk)&&chunk.isInitiated())return chunk;
+            if(generate&&getServer().isPrimaryThread()&&generator.recoverPersistentlyHeldBeforeAdmission(chunk)){
+                if(!(chunk instanceof Chunk recovered)||recovered.hasPersistentGenerationPublicationHold()
+                        ||recovered.hasGenerationCheckpointPin()||recovered.isGenerationPublicationPending()
+                        ||!recovered.isInitiated()||!recovered.isAvailable()||!recovered.isGenerationComplete()
+                        ||getPhysicalChunkIfLoaded(x,z)!=recovered)
+                    throw new IllegalStateException("Generator returned incomplete held native recovery");
+                return recovered;
+            }
             if(generate)throw new IllegalStateException("Persistently held generation chunk requires explicit recovery");
             return null;
         }

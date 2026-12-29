@@ -389,6 +389,8 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/131-core-cold-frozen-exterior-beehive.patch"
   git -C "$PNX" apply --check "$ROOT/patches/132-core-native-cold-release-initialized-witness.patch"
   git -C "$PNX" apply "$ROOT/patches/132-core-native-cold-release-initialized-witness.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/133-core-native-held-admission-recovery-hook.patch"
+  git -C "$PNX" apply "$ROOT/patches/133-core-native-held-admission-recovery-hook.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"
@@ -404,7 +406,7 @@ for arg in "${args[@]}"; do
 done
 # Candidate-owned receipt contract; parity checks must see the actual staged
 # matching source, rather than allowing a missing Java file as reviewed drift.
-for type in InitialPhysicsTicket InitialPhysicsOwnerClosure InitialPhysicsGroupReceipt ColdPendingNativePreflight NativeFrozenTickCheckpoint WalBoundColdPendingPreflight WarmPreparedNativeCheckpoint NativeEnvelopeDurableMemberProof NativeEnvelopeDurableRecoveryProof; do
+for type in InitialPhysicsTicket InitialPhysicsOwnerClosure InitialPhysicsGroupReceipt ColdPendingNativePreflight NativeFrozenTickCheckpoint WalBoundColdPendingPreflight WarmPreparedNativeCheckpoint NativeEnvelopeDurableMemberProof NativeEnvelopeDurableRecoveryProof NativeEnvelopeDurableStartupRecovery; do
   install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/$type.java" \
     "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/physics/$type.java"
   cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/physics/$type.java" \

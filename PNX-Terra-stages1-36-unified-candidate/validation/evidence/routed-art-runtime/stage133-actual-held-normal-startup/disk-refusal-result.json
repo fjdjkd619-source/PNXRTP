@@ -1,0 +1,11 @@
+{
+  "verdict": "UNEXPECTED_EXIT",
+  "seconds": 17.02,
+  "childExit": 0,
+  "coreSHA": "0e190366832290b73efdd8c4c16c4fcdda6c062e19ef30106a30788d4d2eeebd",
+  "adapterSHA": "5f0b2a88c79b5e6d78fd2fa843176733057b1687fbfe3799c403207255058c82",
+  "walBefore": "4cbd55cf38faa229f742360757e9f0ffe72b8f796d3ec928b31c4c48eb3eaff7",
+  "walAfter": "4cbd55cf38faa229f742360757e9f0ffe72b8f796d3ec928b31c4c48eb3eaff7",
+  "originalWalUnchanged": true,
+  "scope": "normal default world startup of held actual 12 native chunks with explicit bound stable recovery; no real client or new generation acceptance"
+}

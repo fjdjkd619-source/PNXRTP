@@ -1120,3 +1120,6 @@ Actual258.24s 12 held SETTLED, exact metadata/terrain/queues, no-op actor deleti
 
 ### Stage132 — actual native cold PUBLIC12 and ordinary reopen diagnostic
 Actual full reach326.20s held12; actual detached cold59.10s ACK12 plus native shared-gate publication of all12, typed Beehive verified before native gate opened. Independent raw588 keys exact,12 metadata hold-only removed, WAL exact prefix and12 ACK. Ordinary default released copy Done/network; ordinary COMPLETE needed neighbor (-1,-1) fails because bound policy prevents legacy unbound journal. Exact WAL remains. Next explicit immutable policy-bound reopen and held spawn recovery.
+
+### Stage133 — normal default-world held native recovery
+Actual held262.25s, raw600/20/380/17/1. First cold disk-reserve refusal safely unchanged; retry64.17s default held startup, exact bound journal, 12 durable ACK and 12 native public before admission. Loopback Done62.319s and ordinary COMPLETE12 witness raw/live terrain, 380 tick schedules and frozen Beehive unchanged. Independent raw588 keys exact, metadata-only12; streaming immutable WAL prefix352570 and12 exact ACK. Original unchanged, intentional disposable kill. Fresh normal generation/real client/host still open.

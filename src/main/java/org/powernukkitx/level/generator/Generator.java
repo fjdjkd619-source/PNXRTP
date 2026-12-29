@@ -83,6 +83,11 @@ public abstract class Generator implements BlockID {
     /** Opt in when COMPLETE must be written durably before any external publication. */
     public boolean requiresDurableChunkPublication() { return false; }
 
+    /** Exact generator-owned durable recovery hook before an otherwise held
+     * physical chunk can be admitted to ordinary initialization. Default
+     * refuses, including generators without independent durable evidence. */
+    public boolean recoverPersistentlyHeldBeforeAdmission(IChunk held) { return false; }
+
     /** Called once after internal COMPLETE, before availability and COMPLETE waiters.
      * Must not request/wait for its own COMPLETE future. May asynchronously use the owning level. */
     public CompletableFuture<Void> afterChunkStorageComplete(IChunk chunk) {

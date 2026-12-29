@@ -1,0 +1,12 @@
+{
+  "verdict": "SETTLED",
+  "seconds": 262.25,
+  "child_exit": -9,
+  "scope": "disposable actual full-reach held SETTLED only; no ACK, release or host",
+  "mixed_capture": true,
+  "mixed_settle": true,
+  "durable_members": true,
+  "native_hold": true,
+  "exterior_beehive": true,
+  "mode": "immutable-group-native"
+}

@@ -1,0 +1,16 @@
+Caused by: java.io.IOException: Journal FileStore physical disk reservation denied
+	at org.powernukkitx.terra.crosschunk.journal.JournalDiskBudget.ensurePhysicalCapacity(JournalDiskBudget.java:191)
+	at org.powernukkitx.terra.crosschunk.journal.JournalDiskBudget.reserveInternal(JournalDiskBudget.java:141)
+	at org.powernukkitx.terra.crosschunk.journal.JournalDiskBudget.reserveTransient(JournalDiskBudget.java:34)
+	at org.powernukkitx.terra.crosschunk.journal.JournalDiskBudget.reserve(JournalDiskBudget.java:30)
+	at org.powernukkitx.terra.crosschunk.journal.JournalEventSpool.appendEncoded(JournalEventSpool.java:127)
+	at org.powernukkitx.terra.crosschunk.journal.JournalEventSpool.appendEncodedCurrentV4(JournalEventSpool.java:92)
+	at org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendEncodedToHistory(PlacementJournal.java:1436)
+	at org.powernukkitx.terra.crosschunk.journal.PlacementJournal.acceptRecovered(PlacementJournal.java:2037)
+	at org.powernukkitx.terra.crosschunk.journal.PlacementJournal.recover(PlacementJournal.java:1746)
+	at org.powernukkitx.terra.crosschunk.journal.PlacementJournal.<init>(PlacementJournal.java:192)
+	at org.powernukkitx.terra.crosschunk.journal.PlacementJournal.openPolicyBound(PlacementJournal.java:104)
+	at org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime.open(PnxGenerationJournalRuntime.java:168)
+	at org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime.openPolicyBound(PnxGenerationJournalRuntime.java:159)
+	at org.powernukkitx.terra.TerraGenerator.getJournalRuntime(TerraGenerator.java:269)
+	... 10 more

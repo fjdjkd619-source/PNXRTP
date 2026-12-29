@@ -25,7 +25,7 @@ def main():
  isolated=out/'core-identity';isolated.mkdir();copied=isolated/core.name;shutil.copy2(core,copied)
  assert hashlib.sha256(core.read_bytes()).digest()==hashlib.sha256(copied.read_bytes()).digest();core=copied
  src=HERE.parent/'source/org/powernukkitx/terra'
- names=['TerraGenerator.java','crosschunk/runtime/PnxGenerationJournalRuntime.java','crosschunk/finalize/PnxCrossChunkFinalizer.java','crosschunk/finalize/RealTerraEnvelopeReadinessDiagnostic.java','crosschunk/physics/NativeFrontierCheckpoint.java','crosschunk/physics/NativeEnvelopeDurableMemberProof.java','crosschunk/physics/NativeEnvelopeDurableRecoveryProof.java','crosschunk/physics/ColdPendingNativePreflight.java','crosschunk/physics/InitialPhysicsNativeFrontierReceipt.java','crosschunk/journal/pnx/PnxBlockEntityIntentApplier.java']
+ names=['TerraGenerator.java','crosschunk/runtime/PnxGenerationJournalRuntime.java','crosschunk/finalize/PnxCrossChunkFinalizer.java','crosschunk/finalize/RealTerraEnvelopeReadinessDiagnostic.java','crosschunk/physics/NativeFrontierCheckpoint.java','crosschunk/physics/NativeEnvelopeDurableMemberProof.java','crosschunk/physics/NativeEnvelopeDurableRecoveryProof.java','crosschunk/physics/NativeEnvelopeDurableStartupRecovery.java','crosschunk/physics/ColdPendingNativePreflight.java','crosschunk/physics/InitialPhysicsNativeFrontierReceipt.java','crosschunk/journal/pnx/PnxBlockEntityIntentApplier.java']
  sources=[str(src/p) for p in names]
  if use_native:
   # Reapply only the older journal-only diagnostic, to reviewed exact current sources.
