@@ -12,19 +12,21 @@ public final class InitialAuthorOverlayRegistryWitness {
     private static void must(boolean v,String s){if(!v)throw new AssertionError(s);}
     @SuppressWarnings({"rawtypes","unchecked"})
     public static void main(String[] args)throws Exception{
-        if(args.length!=3&&args.length!=4)throw new IllegalArgumentException("author route TSV, 60 previous site TSV, fresh report TSV [exact catalog tree]");
-        boolean exactCatalog=args.length==4;
+        if(args.length!=3&&args.length!=4&&args.length!=6)throw new IllegalArgumentException("author route TSV, 60 site TSV, fresh report TSV [exact catalog tree or - [count natural]]");
+        boolean exactCatalog=args.length>=4&&!args[3].equals("-");
+        int expectedCount=args.length==6?Integer.parseInt(args[4]):59,expectedNatural=args.length==6?Integer.parseInt(args[5]):31;
+        must(expectedCount>=59&&expectedCount<=150&&expectedNatural>=0&&expectedNatural<=expectedCount,"bounded exact author count");
         var requested=new TreeMap<String,String[]>();
         for(var l:Files.readAllLines(Path.of(args[0]))){var f=l.split("\\t",-1);must(f.length==4&&requested.put(f[1],f)==null,"bad duplicate author alias");}
-        must(requested.size()==59,"59 exact aliases required");
+        must(requested.size()==expectedCount,"exact alias count required");
         if(exactCatalog){
             var catalog=org.powernukkitx.terra.crosschunk.bounds.OrigenBoundsCatalog.allProfiles();
-            must(org.powernukkitx.terra.crosschunk.bounds.OrigenBoundsCatalog.PACK_SOURCE.equals("archive-sha256:"+args[3])&&catalog.size()==450,"actual catalog tree/root count differs");
+            must(org.powernukkitx.terra.crosschunk.bounds.OrigenBoundsCatalog.PACK_SOURCE.equals("archive-sha256:"+args[3])&&catalog.size()==391+expectedCount,"actual catalog tree/root count differs");
             for(var f:requested.values()){
                 var profile=org.powernukkitx.terra.crosschunk.bounds.OrigenBoundsCatalog.requireVerified(f[0]);
                 must(profile.maxBlockWrites()>0&&profile.maxBlockWrites()<=2000000&&profile.maxBlockReads()<=2000000&&profile.evidence().contains("exact guarded flagship lexical finite loops"),"unproved author runtime profile "+f[0]);
             }
-            System.out.printf("ACTUAL_AUTHOR_BOUNDS_CATALOG profiles=%d aliasesVerified=59 source=%s%n",catalog.size(),args[3]);
+            System.out.printf("ACTUAL_AUTHOR_BOUNDS_CATALOG profiles=%d aliasesVerified=%d source=%s%n",catalog.size(),expectedCount,args[3]);
         }
         Registries.BLOCK.init();Registries.BIOME.init();var platform=PNXPlatform.getInstance();var loaded=platform.getConfigRegistry().entries();must(loaded.size()==1,"expected unique actual pack");
         var pack=loaded.iterator().next();must(pack.getStages().size()==13&&platform.dependencyReach(pack)==256,"actual complete stages/full conservative reach");
@@ -53,7 +55,7 @@ public final class InitialAuthorOverlayRegistryWitness {
         var sites=Files.readAllLines(Path.of(args[1]));must(sites.size()==61,"need exact 60 biome witnesses");int ordinary=0,rare=0;
         for(var l:sites.subList(1,sites.size())){var s=l.split("\\t");String actual=provider.getBiome(Integer.parseInt(s[3]),Integer.parseInt(s[4]),Integer.parseInt(s[5]),Long.parseLong(s[2])).getID();must(actual.equals(s[0]),"prior biome witness changed "+s[0]+" -> "+actual);if(s[1].equals("ordinary"))ordinary++;else if(s[1].equals("rare"))rare++;else throw new AssertionError("unknown category");}
         System.out.printf("NATIVE_AUTHOR_COUNTS aliases=%d natural=%d lab=%d historical=%d ordinary=%d rare=%d%n",registered,natural,lab,historical.size(),ordinary,rare);
-        must(registered==59&&natural==31&&lab==28&&historical.size()==169&&ordinary==30&&rare==30,"native route/biome counts differ");
+        must(registered==expectedCount&&natural==expectedNatural&&lab==expectedCount-expectedNatural&&historical.size()==169&&ordinary==30&&rare==30,"native route/biome counts differ");
         System.out.printf("ACTUAL_AUTHOR_OVERLAY_REGISTRY_PASS aliases=%d naturalRoutes=%d labOnly=%d historicalRouted=%d previousBiomeWitnesses=%d+%d reach=%d stages=%d no placement/client%n",registered,natural,lab,historical.size(),ordinary,rare,platform.dependencyReach(pack),pack.getStages().size());
     }
 }

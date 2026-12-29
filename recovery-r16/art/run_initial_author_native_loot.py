@@ -30,9 +30,16 @@ def expected(doc,root,feature,x,y,z):
 def main():
  p=argparse.ArgumentParser()
  for n in ('core','adapter','pack','author','manifest','jdk','output'):p.add_argument(n,type=pathlib.Path)
+ p.add_argument('--expected-tree',default='ea1f9efa6ad05c2d49340bf9db14a05feaaa257055b0a85b03d30906f0d738e2')
+ p.add_argument('--expected-count',type=int,default=59);p.add_argument('--expected-tables',type=int,default=246);p.add_argument('--expected-entries',type=int,default=746)
  a=p.parse_args();a.output.mkdir();classes=a.output/'classes';classes.mkdir()
  manifest=json.loads(a.manifest.read_text())
- assert manifest['output_tree']=='ea1f9efa6ad05c2d49340bf9db14a05feaaa257055b0a85b03d30906f0d738e2'
+ assert manifest['output_tree']==a.expected_tree and manifest['new_aliases']==a.expected_count and manifest['chests']==a.expected_tables and manifest['probabilistic_entries']==a.expected_entries
+ h=hashlib.sha256();n=0
+ for f in sorted(a.pack.rglob('*'),key=lambda f:f.relative_to(a.pack).as_posix()):
+  assert not f.is_symlink()
+  if f.is_file():h.update(f.relative_to(a.pack).as_posix().encode()+b'\0'+bytes.fromhex(sha(f)));n+=1
+ assert h.hexdigest()==a.expected_tree and n==manifest['output_files']
  rows=[]
  pattern=re.compile(r'^if\(rotationDegrees\(\)==(0|90|180|270)\)\{block\((-?\d+),(-?\d+),(-?\d+),("(?:[^"\\]|\\.)*"),true\);\}$')
  for root,rec in manifest['records'].items():
@@ -52,9 +59,9 @@ def main():
    variants=scripts[pos];assert set(variants)=={0,90,180,270}
    snbt='{CustomName:'+quote(name)+',PNXTerraLoot:'+marker+'}'
    rows.append('\t'.join([root,rec['feature'],*map(str,pos),b64(snbt),*[b64(variants[r]) for r in (0,90,180,270)],expected(original[pos],root,rec['feature'],*pos)]))
- assert len(rows)==246
+ assert len(rows)==a.expected_tables
  inp=a.output/'exact-loot-input.tsv';inp.write_text('\n'.join(rows)+'\n')
  cp=str(a.core.resolve())+':'+str(a.adapter.resolve())
  subprocess.run([str(a.jdk/'bin/javac'),'--release','21','-proc:none','-cp',cp,'-d',str(classes),str(H/'InitialAuthorNativeLootWitness.java')],check=True)
- subprocess.run([str(a.jdk/'bin/java'),'-Xmx1024m','-XX:ActiveProcessorCount=2','-cp',str(classes)+':'+cp,'org.powernukkitx.terra.InitialAuthorNativeLootWitness',str(inp),str(a.output/'native-loot.tsv')],check=True)
+ subprocess.run([str(a.jdk/'bin/java'),'-Xmx1024m','-XX:ActiveProcessorCount=2','-cp',str(classes)+':'+cp,'org.powernukkitx.terra.InitialAuthorNativeLootWitness',str(inp),str(a.output/'native-loot.tsv'),str(a.expected_count),str(a.expected_tables),str(a.expected_entries)],check=True)
 if __name__=='__main__':main()

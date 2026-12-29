@@ -1084,3 +1084,6 @@ Stage125 actual cold refusal negative PASS13.01s exit1, no network/Done or NPE. 
 
 ### Stage124b — actual real mixed native capture and independent gravity prediction
 Actual full radius isolated loaded policy fixed guard refusal; 266.35s PENDING→RUNNING 546 direct callbacks,60 live gravity changes in17 conserved columns,380 captured liquid requests with91 unique/126 stale checks. Raw physical588 equal Stage123, all1440 source histories exact, ACK0. Independent offline model predicts all60 changed states, full12 terrain digests; schedule multiset delta15 remains relative to actual380. No seal/SETTLED/publication. Stage126 explicit trace and real repeat next.
+
+### Initial diagnostic kit 61 exact expanded author variants
+Full actual composed tree1713 paths and 452 native catalog roots, all61 registered,31 guarded natural routes/30 lab-only;60 previous-provider locations retained. Native actual all254/770 authored loot,16,256 independent oracle matches. Same assembly actual fresh FLAT startup and graceful exit0 20.54s,61 listed and 3 sorted resource packs. Stage125 negative + graceful normal control passes. Still diagnostic-not-ready for Terra gameplay.

@@ -88,6 +88,27 @@ INITIAL_AUTHOR_PINS={
     'fantasy_r16_author_wyrmjaw_ossuary': '43f204225a853c7e2ce5a4b7b2835634cfa2da074193b16ad555c16151c6a12d',
     'fantasy_r16_author_zephyrglass_sky_cloister': '12d6ce4bc1e21d548daaea81d804e6aace865042b13398bf239161d848f067fa',
 }
+# Exact pinned author successor 0cb35793…, output tree 8e663f69…; original 59 pins retained.
+AUTHOR_REV2_PINS={
+    'fantasy_r16_author_abyssal_lantern_exchange': '03bff60921ab4dfda70dadef9bea37d75011a3918b8c673a26726326afc16eb2',
+    'fantasy_r16_author_aureate_reliquary': 'd12656fa083b0fe7aa4c4ee424c0a117c56c73c0fdd947d4931c8e48699e6ae3',
+    'fantasy_r16_author_blackthorn_cathedral': '20d093b7ff579540c4fe5c4612b91e30120b34cbd1a691bdeb60d99e7fd87716',
+    'fantasy_r16_author_coralwake_tidal_archive': '9ff778406186b08918c5f1f87583263bb4a794f39e4988af88a6e4538e9a1cb4',
+    'fantasy_r16_author_crown_of_asteria': 'aa8f10272c5b7c231f8336a40b94b120b1b5ce5cd48dc37770a50b36209eeff1',
+    'fantasy_r16_author_emberwadi_cliff_city': 'd52bb4bbe7ecad5a1bb8f98e725c3974b2d7c4b680b869ad39e265831d1b1080',
+    'fantasy_r16_author_fablecap_canopy_hamlet': 'd084624219c02fc253d1841df65de7f450de24defffb5f0982e5d08ade1db237',
+    'fantasy_r16_author_frosthollow_clan_hall': 'baded3a5089ce30fc3f1b6966117f19c503a2edb986fa4973ba552e5a3fa8161',
+    'fantasy_r16_author_mistfen_stilt_hamlet': '8f2b1baa9b773b106f96a2d1fbe3a7bb1f933949867eeba99f72cd8194aedabb',
+    'fantasy_r16_author_moonrift_cliff_sanctuary': '2afbb173d2b017c568a294ca3d9e696640112cab9c954b1e1dfd836c8b7545c9',
+    'fantasy_r16_author_oathglass_tribunal': '012b769c5dc95a72407f0d07ccfe10560579d3a219c929e7f979c94d207a0b88',
+    'fantasy_r16_author_petalmoon_tea_pavilion': 'c11502d9700c59ee9ea9ed9f9e9c444a4a56338022c629742dfa7c620fdf862a',
+    'fantasy_r16_author_rimepass_cliff_town': '0ae9a9cea509516d72422dc62f904584932719a2cbf8c310a98062f4a14e04e2',
+    'fantasy_r16_author_runebound_liftworks': 'fab7ba74b4687730315d597e225c1c145e990cedd87a613913390a486266f8c2',
+    'fantasy_r16_author_saffron_sandglass_works': '8245b2f8193c08a074a6fc3c8986ccb61f34042ae450e498e60e85fb84e43d28',
+    'fantasy_r16_author_siltreed_canal_gateworks': 'b6fea153b04e797e36ef00e2319fb2bf1f2bd54ad67aa3a70a1f5da68e4cb970',
+    'fantasy_r16_author_wyrmjaw_ossuary': 'be214952f7c355a88ad736efd93df586483e872084a9a6c8f839c906f3342eb2',
+    'fantasy_r16_author_zephyrglass_sky_cloister': 'e1a691355e9861725f963b5271b6cef7269413fbc296c3efd675a44ab8b236f1',
+}
 # Keep offsets identical when masking comments and all string/SNBT literals.
 MASK=re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*')
 TOKEN=re.compile(r'\bfor\b|\bwhile\b|\b(?:getBlock|block|structure|structureAt)\s*\(|[{}]')
@@ -109,7 +130,7 @@ def interval(expr,domains):
 
 def analyze(data,sid):
     digest=hashlib.sha256(data).hexdigest()
-    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid)):return None
+    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid)):return None
     raw=data.decode('utf-8')
     text=MASK.sub(lambda m:' '*len(m[0]),raw)
     # Leviathan's exact only externally carried coordinate variable is

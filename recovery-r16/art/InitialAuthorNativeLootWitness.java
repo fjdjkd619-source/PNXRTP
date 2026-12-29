@@ -19,7 +19,8 @@ public final class InitialAuthorNativeLootWitness {
     static void must(boolean v,String m){if(!v)throw new AssertionError(m);}
     static String decode(String s){return new String(Base64.getDecoder().decode(s),java.nio.charset.StandardCharsets.UTF_8);}
     public static void main(String[] args)throws Exception{
-        must(args.length==2,"input/output TSV");
+        must(args.length==2||args.length==5,"input/output TSV [exact root/table/entry counts]");
+        int expectedRoots=args.length==5?Integer.parseInt(args[2]):59,expectedTables=args.length==5?Integer.parseInt(args[3]):246,expectedEntries=args.length==5?Integer.parseInt(args[4]):746;
         Registries.EFFECT.init();Registries.POTION.init();Registries.BLOCK.init();Registries.ITEM.init();
         org.powernukkitx.item.enchantment.Enchantment.init();Registries.BLOCKENTITY.init();
         var handle=new PNXWorldHandle();int tables=0,entries=0,rows=0,stacks=0,variableTables=0,rareSwords=0,rareSwordSelections=0;
@@ -78,7 +79,7 @@ public final class InitialAuthorNativeLootWitness {
                 writer.write(root+"\t"+table.getString("Table")+"\t"+authored.size()+"\t64\t"+inventories.size()+"\t"+chestStacks+"\n");
             }
         }
-        must(roots.size()==59&&tables==246&&entries==746&&rows==15744,"expected pinned full author registry");
+        must(roots.size()==expectedRoots&&tables==expectedTables&&entries==expectedEntries&&rows==expectedTables*64,"expected pinned full author registry");
         System.out.printf("INITIAL_AUTHOR_NATIVE_LOOT_PASS roots=%d tables=%d entries=%d instances=%d variableTables=%d stacks=%d exact20SwordEntries=%d exact20SwordSelections=%d%n",roots.size(),tables,entries,rows,variableTables,stacks,rareSwords,rareSwordSelections);
     }
 }
