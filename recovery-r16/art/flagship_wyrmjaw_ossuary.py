@@ -11,7 +11,16 @@ CHESTS={
 SPAWNERS={(-10,-3,14):"minecraft:skeleton",(10,-11,17):"minecraft:stray"}
 
 def wyrmjaw_ossuary():
-    v=Voxels(radius=42,low=-27,high=40)
+    v=Voxels(radius=56,low=-32,high=62)
+    # fossil eroded out of an irregular ancient blackstone ravine, not a regular podium
+    for cx,cz,rx,rz,h in ((-15,7,17,19,0),(15,12,17,20,0),(0,-10,17,15,0)):
+        for y in range(-13,h+1):
+            fac=((y+14)/(h+14))**.64
+            for x in range(cx-rx,cx+rx+1):
+                for z in range(cz-rz,cz+rz+1):
+                    d=(x-cx)**2/(rx*rx)+(z-cz)**2/(rz*rz)
+                    if d<.94 and d<fac+.08*math.sin(x*.71+z*.43)+.05*math.cos(z*1.1-x*.4):
+                        v.set(x,y,z,BASALT if (x+y+z)%4 else SLATE)
     v.octagon(0,0,-3,0,27,SLATE)
     # Layered fossil arch, not an actual creature. Two curved ivory
     # cheekbones and angled deep ribs frame the dark mouth.
@@ -124,8 +133,135 @@ def wyrmjaw_ossuary():
     for x in (-5,5):
         for z in (5,8,11,14,17):
             v.set(x,-4,z,CUT)
+    # colossal aged skull: organic overlapping bone volumes, recessed eyes and ragged muzzle
+    bone='bone_block'
+    for cx,cy,cz,rx,ry,rz in ((0,20,0,16,11,14),(0,17,-14,11,7,13),(0,23,6,12,10,9)):
+        for x in range(cx-rx,cx+rx+1):
+            for y in range(cy-ry,cy+ry+1):
+                for z in range(cz-rz,cz+rz+1):
+                    d=((x-cx)/rx)**2+((y-cy)/ry)**2+((z-cz)/rz)**2
+                    if .55<=d<=1+.04*math.sin(x*.8+z*.6):
+                        v.set(x,y,z,bone if (x+y+z)%7 else WHITE)
+    # exact mouth remains open, sculpted incisors frame but never block the aisle
+    v.box(-4,1,-27,4,8,-9,AIR)
+    for side in (-1,1):
+        for i in range(18):
+            z=-24+i;y=7+round(3*math.sin(math.pi*i/18));x=side*(8+round(i*.30))
+            v.box(x-2,y-2,z,x+2,y,z,bone)
+            if i%3==0:
+                v.box(x-1,y+1,z-1,x+1,y+3,z+1,WHITE)
+        for i in range(6):
+            z=-23+i*3;x=side*(7+i//2)
+            v.column(x,z,10,15-i//2,WHITE)
+            v.set(x,9,z,bone)
+        # expressive carved eye socket as dark, deep recess with uneven crystal pupil
+        cx=side*10
+        for y in range(19,27):
+            for x in range(cx-4,cx+5):
+                if ((x-cx)/4)**2+((y-23)/4)**2<=1:
+                    v.box(x,y,-14,x,y,-10,AIR)
+                    v.set(x,y,-9,DARK)
+        v.box(cx-1,22,-11,cx+1,24,-10,AMETHYST)
+        v.set(cx,23,-12,LIGHT)
+        # swept broken horns, physically tied to an angled cheekbone
+        prev=(side*13,26,4)
+        for i in range(1,15):
+            q=(side*(13+i//2),26+i,4+i//3)
+            v.line(prev,(q[0],prev[1],prev[2]),bone,1);v.line((q[0],prev[1],prev[2]),(q[0],q[1],prev[2]),WHITE,1);v.line((q[0],q[1],prev[2]),q,bone,1)
+            prev=q
+        v.set(*prev,WHITE)
+    # massive exposed vertebral spine and open ribs on the rear ravine
+    for z in range(7,28):
+        y=25-round((z-7)*.4)
+        v.box(-2,y-1,z,2,y+2,z,bone)
+        if z%5==0:
+            v.box(-3,y-2,z-1,3,y+3,z+1,WHITE)
+            for side in (-1,1):
+                prev=(side*2,y,z)
+                for k in range(3,14):
+                    q=(side*k,y+round(5*math.sin(math.pi*k/14))-round(k/5),z)
+                    v.line(prev,(q[0],prev[1],z),bone,1);v.line((q[0],prev[1],z),q,WHITE,1);prev=q
+                for yy in range(6,prev[1]+1):v.box(side*13-1,yy,z-1,side*13+1,yy,z+1,bone)
+                v.box(side*13-2,0,z-2,side*13+2,6,z+2,SLATE)
+    # distinct surface memorial shrines sculpted into the rocky side
+    for side in (-1,1):
+        cx=side*24
+        for z,h in ((-9,6),(8,9),(22,7)):
+            for y in range(-5,h+1):
+                rr=max(2,round(8*((y+6)/(h+6))**.64))
+                v.octagon(cx,z,y,y,rr,SLATE if y<h else MOSS)
+            v.column(cx,z,h+1,h+5,WHITE);v.box(cx-2,h+5,z-2,cx+2,h+5,z+2,AMETHYST)
+        for z in (-15,-7):
+            pillar(v,side*17,z,1,13,COLUMN,DARK)
+            v.box(side*17-2,13,z-2,side*17+2,14,z+2,WHITE)
+            v.column(side*17,z,15,18,SLATE)
+    # new independent western descent joins the second maze floor
+    stair(v,-18,4,-18,16,-4,-12,width=3,m=CUT)
+    for z in range(4,17):
+        y=-4-round((z-4)*8/12)
+        v.box(-19,-15,z,-17,y,z,STONE);v.box(-19,y+1,z,-17,y+3,z,AIR)
+    v.box(-18,-12,15,-14,-12,18,CUT);v.box(-18,-11,15,-14,-8,18,AIR)
+    # richly furnished crypt niches, layered reliefs and distinct side chambers
+    for x in (-17,17):
+        for z in (4,10,17):
+            side=1 if x>0 else -1
+            v.box(x,-3,z-1,x+side*2,-2,z+1,WHITE)
+            v.box(x+side*2,-3,z-2,x+side*2,-1,z+2,SLATE)
+            v.set(x+side*2,-2,z,AMETHYST)
+    for x in (-13,13):
+        for z in (6,20):
+            v.box(x-1,-11,z-2,x+1,-10,z,SLATE)
+            v.set(x,-10,z-1,WHITE)
+            v.set(x,-9,z-1,AMETHYST)
+    # lower heart room inset radial paneling, intact approach and water lining
+    for x in (-12,12):
+        for z in (15,21,28):
+            v.box(x,-21,z-1,x,-18,z+1,WHITE)
+            v.box(x,-20,z,x,-19,z,PURPLE)
+    for x in (-4,4):
+        v.box(x-1,-21,16,x+1,-21,17,WOOD);v.set(x,-20,17,LIGHT)
+    # weathered fossil plate seams and sculpted brow arches with broken tooth crowns
+    for side in (-1,1):
+        cx=side*10
+        for t in range(13):
+            x=cx-6+t;y=24+round(5*math.sin(math.pi*t/12))
+            v.box(x,y,-14,x,y+1,-12,WHITE)
+            v.line((x,y,-12),(x,y-4,-12),WHITE)
+            v.line((x,y-4,-12),(x,y-4,-6),WHITE)
+            if t%3==0:v.set(x,y+2,-13,AMETHYST)
+        for i in range(6):
+            z=-24+i*3;x=side*(8+i//2)
+            v.box(x-1,12,z-1,x+1,14+i//2,z+1,WHITE)
+            v.box(x,11,z,x,11,z,bone)
+        # each horn is a tapering curved sculptural mass, not a featureless rod
+        prev=(side*13,26,4)
+        for i in range(1,13):
+            x=side*(13+round(i*.62));y=26+i;z=4+round(5*math.sin(math.pi*i/14));r=2 if i<6 else 1
+            q=(x,y,z)
+            v.box(x-r,y-1,z-r,x+r,y,z+r,bone)
+            v.line(prev,(x,prev[1],prev[2]),WHITE,r)
+            v.line((x,prev[1],prev[2]),(x,y,prev[2]),bone,r)
+            v.line((x,y,prev[2]),q,WHITE,r)
+            prev=q
+        v.set(*prev,WHITE)
+    # deepen skeletal silhouette by opening the inter-rib spaces on rear
+    # surface. Front skull and central spine remain intact.
+    for z in range(10,27):
+        if z%5 in (1,2,3):
+            for x in range(-12,13):
+                if abs(x)<=3:continue
+                for y in range(12,21):
+                    if v.at(x,y,z)>1 and v.names[v.at(x,y,z)] in (bone,WHITE):
+                        v.set(x,y,z,AIR)
+    # mottled external bone palette follows the actual geometry, never changes air/actors
+    for x,y,z,m in list(v.entries()):
+        if m not in (bone,WHITE) or y<8:continue
+        if not any(v.at(x+dx,y+dy,z+dz)<=1 for dx,dy,dz in ((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1))):continue
+        if (x*7+y*13+z*17)%19==0:v.set(x,y,z,SAND)
+        elif (x*3+y*11+z*5)%23==0:v.set(x,y,z,'tuff')
     for label,x,y,z in [('Ossuary road',0,1,-19),('Mouth descent',0,1,-13),('First chamber',0,-3,8),('East stair entrance',18,-3,2),('Maze east gallery',16,-11,15),('Maze central crossing',0,-11,9),('Lower west stair',-15,-11,10),('Heart chamber',-9,-21,20),('Heart altar approach',0,-21,23)]:
         v.goal(label,x,y,z)
+    v.goal('western maze descent',-18,-11,16)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     for (x,y,z),mob in SPAWNERS.items():
