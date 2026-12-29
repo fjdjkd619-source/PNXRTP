@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 103,
-  "expectedChestCount": 432,
-  "expectedEntryCount": 1304,
+  "expectedFileCount": 105,
+  "expectedChestCount": 440,
+  "expectedEntryCount": 1328,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -830,6 +830,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_morrowveil_labyrinth_castle.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/frostfall_terrace_abbey.v1.authoring.json",
+      "structureId": "fantasy_frostfall_terrace_abbey",
+      "name": "Frostfall Terrace Abbey",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_frostfall_terrace_abbey.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/violet_geode_mountain_academy.v1.authoring.json",
+      "structureId": "fantasy_violet_geode_mountain_academy",
+      "name": "Violet Geode Mountain Academy",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_violet_geode_mountain_academy.py"
     }
   ]
 }
