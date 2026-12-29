@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 19,
-  "expectedChestCount": 103,
-  "expectedEntryCount": 317,
+  "expectedFileCount": 20,
+  "expectedChestCount": 106,
+  "expectedEntryCount": 326,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -158,6 +158,14 @@
       "tableCount": 3,
       "entryCount": 9,
       "sourcePath": "recovery-r16/art/flagship_deepglass_mine_exchange.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/cloudbarley_pass.v1.authoring.json",
+      "structureId": "fantasy_cloudbarley_pass",
+      "name": "Cloudbarley Pass",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_cloudbarley_pass.py"
     }
   ]
 }
