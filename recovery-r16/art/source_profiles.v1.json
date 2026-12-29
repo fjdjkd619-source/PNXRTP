@@ -930,6 +930,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "oathglass_tribunal",
+      "sourcePath": "recovery-r16/art/flagship_oathglass_tribunal.py",
+      "gitBlobSha1": "17003912846041f3ae84d8d3934eaac895358464",
+      "featureRootId": "fantasy_oathglass_tribunal",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/oathglass_tribunal.v1.authoring.json",
+      "expectedChestCount": 3,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0",
+          "terrain_clearance_applied=true; failed=[]; added=378",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=57x35x47; explicit_cells=23108; occupied_nonair=20560",
+          "two exact repeated row SHA256 e3391b428ec13802536718ceca23f0765161da4da6a936ff075b9f0b65648d55",
+          "negative disconnected rejected",
+          "semicircular public council with accessible judge dais, deep roofed portico, crescent archivolts and stained clerestory, clerical storage wing, raised advocate chamber, civic scales relief and secret verdict chamber; preliminary actual render inspected"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
