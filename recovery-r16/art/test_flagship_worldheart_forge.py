@@ -9,13 +9,14 @@ class WorldheartForgeTest(unittest.TestCase):
     def test_exact_refined_geometry_and_actual_holder_access(self):
         v=worldheart_forge()
         report=clear_supported_paths(v)
-        self.assertTrue(report['applied']); self.assertEqual(report['walkable_routes'],21)
+        self.assertTrue(report['applied']); self.assertEqual(report['walkable_routes'],27)
         m=metrics(v)
         self.assertEqual(m['dimensions'],[109,112,119])
-        self.assertEqual(m['explicit_cells'],166985)
-        self.assertEqual(m['occupied_nonair'],132306)
+        self.assertEqual(m['explicit_cells'],179086)
+        self.assertEqual(m['occupied_nonair'],139759)
         self.assertEqual(check_geometry(v)['connected_components_6'],1)
-        self.assertEqual(check_geometry(v)['water_cells'],0)
+        self.assertEqual(check_geometry(v)['water_cells'],13
+        );self.assertEqual(check_geometry(v)['exposed_below_or_horizontal_water_faces'],0)
         self.assertEqual(len(CHESTS),6);self.assertEqual(len(SPAWNERS),2)
         self.assertFalse(set(CHESTS)&set(SPAWNERS))
         self.assertTrue(all(g['reachable'] for g in route_audit(v)['goals']))
