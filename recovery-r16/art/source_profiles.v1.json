@@ -375,7 +375,7 @@
     {
       "profileId": "mirrorwater_abbey",
       "sourcePath": "recovery-r16/art/flagship_mirrorwater_abbey.py",
-      "gitBlobSha1": "d4ff577476051c879dca27e731920825e53b0fce",
+      "gitBlobSha1": "ee269fc97ee9e13ae161a2d3b63ca6a1f0709ffc",
       "featureRootId": "fantasy_mirrorwater_abbey",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/mirrorwater_abbey.v1.authoring.json",
@@ -384,16 +384,18 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=313; exposed lateral or bottom faces=0",
-          "terrain_clearance_applied=true; failed=[]; added=604",
-          "route_goals=13/13 walkable and reachable (11+2)",
-          "dimensions=91x61x95; explicit_cells=114605; occupied_nonair=66027",
-          "deep redesign: asymmetric monumental bell/clock portal, gabled abbot chapel and round reading annex, raised arcade canopies/detailed roof lantern, deep exterior window bays, benches and reading stands",
-          "exterior and low interior cutaway visually inspected before final furnishing pass; native/client/final artistic acceptance remains open"
+          "water_cells=313; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=674",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=95x61x95; explicit_cells=116294; occupied_nonair=68355",
+          "occupied_bounds=[-47,-15,-45,47,45,49]",
+          "two exact repeated row SHA256 a62d3958afe564b39385f3be8df0ba7022145fbc7be9943b87d77f851e41458a",
+          "negative disconnected rejected; water breach rejected",
+          "Genuinely accessible upper library reading mezzanine, carved rail and furnished manuscript desks, extra dry cistern scriptorium and planted exterior ledges; original 313 contained water preserved, exterior/cut actual voxel geometry."
         ],
         "claims": [
           "synthetic author geometry only",
-          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+          "preserved three chest identities; not native acceptance"
         ]
       }
     },
@@ -2084,6 +2086,60 @@
           "two exact repeated row SHA256 aa9ec608dbb0e04a2a48655f3fe93fd4438f19a946dc218e5665290ac8fd7675",
           "negative disconnected rejected; water breach rejected",
           "Rose-shaped glass crest above broad herbarium conservatory, carved timber wing bays and distinct guest ward/plant shelves, sheltered cloister garden, genuinely accessible elevated herbarium and secret seed cellar, contained pond. Actual exterior/cut viewed."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "sablefire_caldera_fortress",
+      "sourcePath": "recovery-r16/art/flagship_sablefire_caldera_fortress.py",
+      "gitBlobSha1": "216a2a55191240be89da2d920b771c3406422e8d",
+      "featureRootId": "fantasy_sablefire_caldera_fortress",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/sablefire_caldera_fortress.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=268",
+          "route_goals=14/14 walkable and reachable",
+          "dimensions=119x78x104; explicit_cells=229162; occupied_nonair=201055",
+          "occupied_bounds=[-60,-8,-63,58,69,40]",
+          "two exact repeated row SHA256 60adb1864f30d0a0843b340fc3b4da610805527f6f43b663b986ecd5a1420494",
+          "negative disconnected rejected",
+          "Large irregular basalt caldera fortress with opposing red Gothic spires, deeply carved gatehouse/curtain, mineral veins and bright window accents, two barracks, raised accessible throne hall, treasury and lower secret chamber. Actual exterior/cut viewed."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "celadon_rice_shrine_village",
+      "sourcePath": "recovery-r16/art/flagship_celadon_rice_shrine_village.py",
+      "gitBlobSha1": "a07c623c58f467b1b4bff8e2a7c94d8cbab7c3ab",
+      "featureRootId": "fantasy_celadon_rice_shrine_village",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/celadon_rice_shrine_village.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=373; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=190",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=69x38x64; explicit_cells=58300; occupied_nonair=53554",
+          "occupied_bounds=[-34,-8,-28,34,29,35]",
+          "two exact repeated row SHA256 eccfac3885cb5f13c2cca992c3640760a1e546632eb0ecfd5763ab497fbe3506",
+          "negative disconnected rejected; water breach rejected",
+          "Tiered celadon rice shrine village with contained irrigated paddy rows and elevated sealed trough, dry graded stairs, carved curved tea-house roof and torii, granary/threshing shelter, high pagoda-style shrine and secret seed cellar. Actual exterior/cut viewed."
         ],
         "claims": [
           "synthetic author geometry only",
