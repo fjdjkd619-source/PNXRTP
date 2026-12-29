@@ -12,7 +12,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'nacre_canopy_conservatory':([69,34,65],42596,34792,8,'b05dd5677c1dd5fdd178a5ef5794d26b20b1dc74'),
-    'rookscar_bastion':([84,66,61],88722,60239,9,'a62338ff15391b13c8895db675057fdf0f75fb5a'),
+    'rookscar_bastion':([87,75,61],98997,68976,9,'18f7ad08238e4308e3ae55688a50fe555e9c07a2'),
     'kintsugi_ledger_vault':([61,54,64],103611,53522,8,'6abf78636ad5c72da1708ee1e08e8c70b8c53e81'),
 }
 
