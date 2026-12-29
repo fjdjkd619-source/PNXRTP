@@ -58,6 +58,25 @@ def check_materials(boxes,allowed,tag,plans=None):
     pattern="".join(re.escape(n)+r"=(-?\d+);" for n in names)
     decoded=[tuple(map(int,m.groups())) for m in re.finditer(pattern,tree)]
     require(decoded==canonical,"serialized guard dispatch coordinate drift")
+    # Independently parse the emitted balanced predicates. Each interval
+    # must split into a disjoint <mid and >=mid pair covering its whole
+    # index domain; leaves have exactly one index and the exact six bounds.
+    def parse_span(offset,lo,hi):
+        if hi-lo==1:
+            match=re.compile(pattern).match(tree,offset)
+            require(match is not None and tuple(map(int,match.groups()))==canonical[lo],
+                    "serialized dispatch leaf predicate mismatch")
+            return match.end()
+        left=re.compile(r"if\("+re.escape(index)+r"<(\d+)\)\{").match(tree,offset)
+        require(left is not None,"missing left dispatch predicate")
+        mid=int(left.group(1));require(lo<mid<hi,"nonpartitioning dispatch split")
+        end=parse_span(left.end(),lo,mid)
+        right="}if("+index+">="+str(mid)+"){"
+        require(tree.startswith(right,end),"incompatible sibling predicate")
+        end=parse_span(end+len(right),mid,hi)
+        require(tree.startswith("}",end),"unterminated dispatch predicate")
+        return end+1
+    require(parse_span(0,0,len(boxes))==len(tree),"trailing dispatch tokens")
     init="".join("num "+n+"=0;" for n in names)
     pre="for(num "+index+"=0;"+index+"<"+str(len(boxes))+";"+index+"="+index+"+1){"
     loops="".join("for(num "+axis+"="+lo+";"+axis+"<="+hi+";"+axis+"="+axis+"+1){" for axis,lo,hi in zip("xyz",names[:3],names[3:]))
