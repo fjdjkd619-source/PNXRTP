@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 77,
-  "expectedChestCount": 319,
-  "expectedEntryCount": 965,
+  "expectedFileCount": 79,
+  "expectedChestCount": 328,
+  "expectedEntryCount": 992,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -622,6 +622,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_hearthroot_feast_hall.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/moonlit_aqueduct_gardens.v1.authoring.json",
+      "structureId": "fantasy_moonlit_aqueduct_gardens",
+      "name": "Moonlit Aqueduct Gardens",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_moonlit_aqueduct_gardens.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/copperleaf_royal_mint.v1.authoring.json",
+      "structureId": "fantasy_copperleaf_royal_mint",
+      "name": "Copperleaf Royal Mint",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_copperleaf_royal_mint.py"
     }
   ]
 }
