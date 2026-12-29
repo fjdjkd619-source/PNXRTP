@@ -710,7 +710,7 @@
     {
       "profileId": "saltglass_caravanserai",
       "sourcePath": "recovery-r16/art/flagship_saltglass_caravanserai.py",
-      "gitBlobSha1": "17a279c5f0a07c7d1b306972e8dcb6846d03cd02",
+      "gitBlobSha1": "f01d64e9931d4bbbfa5ac2b095bc9f701383aa0b",
       "featureRootId": "fantasy_saltglass_caravanserai",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/saltglass_caravanserai.v1.authoring.json",
@@ -720,12 +720,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=2; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=538",
-          "route_goals=14/14 walkable and reachable",
-          "dimensions=83x37x67; explicit_cells=60686; occupied_nonair=52997",
-          "two exact repeated row SHA256 4f937f609c57a7aa834bdff8380ab828370135869a030df6a5e48e9e21d15665",
-          "negative disconnected rejected; water breach control applicable on Saltglass and Rainspoke",
-          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
+          "terrain_clearance_applied=true; failed=[]; added=584",
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=83x37x67; explicit_cells=60787; occupied_nonair=53131",
+          "two exact repeated row SHA256 b08b2ec61e33109e8fb1caacc2b466ffebfc99baf78ef704c3021da6a8361712",
+          "Negative disconnected and deliberate cistern breach rejected. Existing caravanserai preserved, two accessible upper lodging and dyer drying loft rooms; original three chest identities unchanged."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2630,6 +2629,60 @@
           "two exact repeated row SHA256 7ad97c437b7970768ded105a9f569d0d17ad7e7e12f05f71e8f9dbf1365e5423",
           "negative disconnected rejected",
           "Dark asymmetric rock-cut mausoleum, jagged cliff roots and mineral planes, colossal carved guardian mask, three deep front porticos with distinct ritual halls, upper carved ancestor gallery and secret lower tomb. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "aurelia_hanging_cliff_city",
+      "sourcePath": "recovery-r16/art/flagship_aurelia_hanging_cliff_city.py",
+      "gitBlobSha1": "3144e22ec713e9126e1a6577a173bf7bb749a6a4",
+      "featureRootId": "fantasy_aurelia_hanging_cliff_city",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/aurelia_hanging_cliff_city.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=0",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=126x76x52; explicit_cells=125949; occupied_nonair=97640",
+          "occupied_bounds=[-62,-16,-29,63,59,22]",
+          "two exact repeated row SHA256 2a8f70940044bdb3031cba4d0210293667a76126e42369d004a0f8dccb413b69",
+          "negative disconnected rejected",
+          "Wide multilevel cliff settlement across actual ascending bridge streets, several differentiated occupied market/guild/council/inn/watcher and civic store/residence buildings, carved rock roots, courtyard and subgrade bridge archive. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "morrowveil_labyrinth_castle",
+      "sourcePath": "recovery-r16/art/flagship_morrowveil_labyrinth_castle.py",
+      "gitBlobSha1": "1e4efe20e52b8314edc8645748027c20a312c4f6",
+      "featureRootId": "fantasy_morrowveil_labyrinth_castle",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/morrowveil_labyrinth_castle.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=364",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=85x63x88; explicit_cells=118409; occupied_nonair=71244",
+          "occupied_bounds=[-43,-9,-39,41,53,48]",
+          "two exact repeated row SHA256 e326a5a06752b2cdffc62ba70deed6e2c38b2c481eb5710eb7f41ea3d6a54a8e",
+          "negative disconnected rejected",
+          "Dark fortress with four contrasting roof towers, layered contrasting curtain-wall relief, actual central hedge maze court, inhabited guard/warden halls, elevated royal keep and secret underground crypt. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
