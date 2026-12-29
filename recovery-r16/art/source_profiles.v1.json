@@ -536,7 +536,7 @@
     {
       "profileId": "sunscar_pilgrimage",
       "sourcePath": "recovery-r16/art/flagship_sunscar_pilgrimage.py",
-      "gitBlobSha1": "ccc6fd6caea940b815c414db7eb42c8c8dcde1f4",
+      "gitBlobSha1": "af7121c1e87e00b5060168ece408154723fcd546",
       "featureRootId": "fantasy_sunscar_pilgrimage",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/sunscar_pilgrimage.v1.authoring.json",
@@ -545,11 +545,12 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
+          "water_cells=161; exposed lateral or bottom faces=0",
           "terrain_clearance_applied=true; failed=[]; added=326",
           "route_goals=8/8 walkable and reachable",
-          "dimensions=81x73x94; explicit_cells=151315; occupied_nonair=68005",
-          "three terraces linked by graded processional stairs, offering courts, solar temple with radial relief and buried initiation tomb"
+          "dimensions=81x73x94; explicit_cells=159403; occupied_nonair=75423",
+          "deep redesign: carved arcaded terrace retaining facades, projecting upper clerestory galleries and radial dome ribs, sculpted asymmetric solar pylons, layered sun-disc relief, west lodge portico/roof, east open colonnade and contained landscaped reflecting pools",
+          "authored isometric render visually inspected, still no native/client/final artistic acceptance"
         ],
         "claims": [
           "synthetic author geometry only",
