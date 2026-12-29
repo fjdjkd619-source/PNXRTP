@@ -44,9 +44,15 @@ public final class RegisteredObsidianLooseSiteSearch {
 
     @SuppressWarnings({"rawtypes","unchecked"})
     public static void main(String[] args)throws Exception{
-        if(args.length!=4)throw new IllegalArgumentException("regional proof, guard proof, new TSV, sites-per-seed (1..48)");
+        if(args.length!=4&&args.length!=8)throw new IllegalArgumentException("regional proof, guard proof, new TSV, sites-per-seed (1..48) [seed x z quarter-turn]");
         Path proof=Path.of(args[0]),guardProof=Path.of(args[1]),out=Path.of(args[2]);
         int cap=Integer.parseInt(args[3]);must(cap>=1&&cap<=48,"bounded search");
+        boolean targeted=args.length==8;long wantedSeed=targeted?Long.parseLong(args[4]):0;
+        int wantedX=targeted?Integer.parseInt(args[5]):0,wantedZ=targeted?Integer.parseInt(args[6]):0;
+        int quarter=targeted?Integer.parseInt(args[7]):0;
+        must(quarter>=0&&quarter<=3,"quarter-turn range");
+        Rotation rotation=switch(quarter){case 0->Rotation.NONE;case 1->Rotation.CCW_90;case 2->Rotation.CW_180;case 3->Rotation.CW_90;default->throw new AssertionError();};
+        Bounds3i.QuarterTurn turn=Bounds3i.QuarterTurn.values()[quarter];
         Registries.BLOCK.init();Registries.BIOME.init();
         var platform=PNXPlatform.getInstance();var loaded=platform.getConfigRegistry().entries();must(loaded.size()==1,"pack count");
         var pack=loaded.iterator().next();var provider=pack.getBiomeProvider();var generator=pack.getGeneratorProvider().newInstance(pack);
@@ -68,18 +74,21 @@ public final class RegisteredObsidianLooseSiteSearch {
             var t=l.split("\t");must(t[0].equals(ROOT),"wrong goal root");
             goals.add(new Goal(t[1],new Pos(Integer.parseInt(t[2]),Integer.parseInt(t[3]),Integer.parseInt(t[4]))));
         }
-        Shape shape=shape(proof,ROOT,0,platform,goals);must(shape.cells().size()==457470&&goals.size()==28,"exact authored geometry");
+        Shape original=shape(proof,ROOT,0,platform,goals);
+        Shape shape=quarter==0?original:shape(proof,ROOT,quarter,platform,goals);
+        List<Goal> rotatedGoals=shape.goals();must(shape.cells().size()==457470&&rotatedGoals.size()==28,"exact authored geometry");
         Map<Point,Integer> bottoms=new TreeMap<>(Comparator.comparingInt(Point::x).thenComparingInt(Point::z));
-        for(String l:Files.readAllLines(guardProof.resolve("bottoms.tsv"))){var t=l.split("\t");must(bottoms.put(new Point(Integer.parseInt(t[0]),Integer.parseInt(t[2])),Integer.parseInt(t[1]))==null,"duplicate footprint");}
+        for(String l:Files.readAllLines(guardProof.resolve("bottoms.tsv"))){var t=l.split("\t");must(bottoms.put(rotate(Integer.parseInt(t[0]),Integer.parseInt(t[2]),quarter),Integer.parseInt(t[1]))==null,"duplicate footprint");}
         must(bottoms.size()==2747,"exact footprint");
         var profile=new ScriptBoundsProfile("overworld",ROOT,
-                new Bounds3i(shape.minX(),shape.minY()-16,shape.minZ(),shape.maxX(),shape.maxY(),shape.maxZ()),
-                new Bounds3i(shape.minX(),shape.minY()-17,shape.minZ(),shape.maxX(),shape.maxY(),shape.maxZ()),
+                new Bounds3i(original.minX(),original.minY()-16,original.minZ(),original.maxX(),original.maxY(),original.maxZ()),
+                new Bounds3i(original.minX(),original.minY()-17,original.minZ(),original.maxX(),original.maxY(),original.maxZ()),
                 shape.cells().size()+bottoms.size()*16,1400000,0,List.of(ROOT),"finite registered locator witness only");
 
         try(var writer=Files.newBufferedWriter(out,StandardOpenOption.CREATE_NEW)){
-            writer.write("seed\tx\ty\tz\tbiome\tverdict\tunstable_or_unsupported_below_final_foot\tgoals\treads\twrites\tsupport\tbase_chunks\tlast_guard_read\n");
+            writer.write("seed\tx\ty\tz\tquarter\tbiome\tverdict\tunstable_or_unsupported_below_final_foot\tgoals\treads\twrites\tsupport\tbase_chunks\tlast_guard_read\n");
             for(long seed:new long[]{20261227,20261228}){
+                if(targeted&&seed!=wantedSeed)continue;
                 int grid=0,sites=0,accepted=0;
                 SEARCH:for(int ring=0;ring<=35;ring++)for(int gx=-ring;gx<=ring;gx++)for(int gz=-ring;gz<=ring;gz++){
                     if(Math.max(Math.abs(gx),Math.abs(gz))!=ring)continue;
@@ -87,6 +96,7 @@ public final class RegisteredObsidianLooseSiteSearch {
                     Random rand=new Random((MathUtil.murmur64(MathUtil.squash(gx,gz))^seed)+SALT);
                     int x=gx*(WIDTH+PADDING)+rand.nextInt(WIDTH),z=gz*(WIDTH+PADDING)+rand.nextInt(WIDTH);
                     must(target.getDistributor().matches(x,z,seed),"native distributor mismatch");
+                    if(targeted&&(x!=wantedX||z!=wantedZ))continue;
                     int tx=Math.floorDiv(x,resolution)*resolution,tz=Math.floorDiv(z,resolution)*resolution;
                     int bx=tx+(blend?(int)(sampler.noise(seed,tx,tz)*amplitude):0),bz=tz+(blend?(int)(sampler.noise(seed+1,tx,tz)*amplitude):0);
                     Map<Point,NativeTidalTerrain.Capture> cache=new HashMap<>();
@@ -117,7 +127,7 @@ public final class RegisteredObsidianLooseSiteSearch {
                             var script=range.feature().getStructure(locatorWorld,x,y,z);
                             String root=script instanceof IdentifiedStructure id?id.getID():script instanceof StringIdentifiable id?id.getID():script.getClass().getName();
                             must(root.equals(ROOT),"wrong native selected root "+root);sites++;
-                            var guard=new PlacementRuntimeGuard(profile,x,y,z,Bounds3i.QuarterTurn.NONE);
+                            var guard=new PlacementRuntimeGuard(profile,x,y,z,turn);
                             Map<Pos,BlockState> writes=new HashMap<>();long[] reads={0};String[] last={"-"};
                             var world=(WritableWorld)Proxy.newProxyInstance(RegisteredObsidianLooseSiteSearch.class.getClassLoader(),new Class<?>[]{WritableWorld.class},(p,m,a)->{
                                 if(m.isDefault())return java.lang.reflect.InvocationHandler.invokeDefault(p,m,a);
@@ -131,7 +141,7 @@ public final class RegisteredObsidianLooseSiteSearch {
                                         must(writes.put(new Pos(wx-x,wy-y,wz-z),(BlockState)a[3])==null,"duplicate write");yield null;}
                                     default->throw new IllegalStateException("unknown guarded access "+m.getName());};
                             });
-                            boolean ok=script.generate(Vector3Int.of(x,y,z),world,new Random(seed),Rotation.NONE);
+                            boolean ok=script.generate(Vector3Int.of(x,y,z),world,new Random(seed),rotation);
                             int unsupported=0,reachable=0,support=0;
                             if(!ok){guard.abort();must(writes.isEmpty(),"guard refusal left writes");}
                             else {
@@ -156,18 +166,19 @@ public final class RegisteredObsidianLooseSiteSearch {
                                     if(e.getValue() instanceof PNXBlockEntityState)actors++;
                                 }
                                 must(actors==10,"native actor count");
-                                var placed=new Shape(writes,goals,shape.minX(),shape.maxX(),shape.minY()-16,shape.maxY(),shape.minZ(),shape.maxZ());
+                                var placed=new Shape(writes,rotatedGoals,shape.minX(),shape.maxX(),shape.minY()-16,shape.maxY(),shape.minZ(),shape.maxZ());
                                 var visited=route(placed,locatorWorld,x,y,z);
-                                reachable=(int)goals.stream().filter(g->visited.contains(g.pos())).count();
+                                reachable=(int)rotatedGoals.stream().filter(g->visited.contains(g.pos())).count();
                             }
                             String verdict=!ok?"REFUSED":unsupported==0&&reachable==goals.size()?"GUARD_AND_ROUTE_PASS":"GUARD_PASS_BEARING_OR_ROUTE_OPEN";
-                            writer.write(String.join("\t",""+seed,""+x,""+y,""+z,range.biome(),verdict,""+unsupported,""+reachable,""+reads[0],""+writes.size(),""+support,""+cache.size(),ok?"-":last[0])+"\n");writer.flush();
+                            writer.write(String.join("\t",""+seed,""+x,""+y,""+z,""+quarter,range.biome(),verdict,""+unsupported,""+reachable,""+reads[0],""+writes.size(),""+support,""+cache.size(),ok?"-":last[0])+"\n");writer.flush();
                             if(verdict.equals("GUARD_AND_ROUTE_PASS")){accepted++;break SEARCH;}
                             if(sites>=cap)break SEARCH;
                         }
                     }
                 }
-                System.out.printf("REGISTERED_OBSIDIAN_LOOSE_SEARCH seed=%d grid=%d exactLocatorSites=%d accepted=%d%n",seed,grid,sites,accepted);
+                if(targeted)must(sites==1,"target was not an exact unique registered locator");
+                System.out.printf("REGISTERED_OBSIDIAN_LOOSE_SEARCH seed=%d quarter=%d grid=%d exactLocatorSites=%d accepted=%d%n",seed,quarter,grid,sites,accepted);
             }
         }
     }
