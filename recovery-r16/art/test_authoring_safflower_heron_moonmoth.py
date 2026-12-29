@@ -6,13 +6,13 @@ from architecture import metrics,write_script
 from compose_natural_draft import check_geometry
 from terrain_clearance import clear_supported_paths
 from preview import route_audit,render,PALETTE
-PALETTE.update({'yellow_terracotta':(191,142,58),'red_terracotta':(155,65,41),'green_terracotta':(88,105,63),'purple_terracotta':(116,86,138),'pink_terracotta':(198,132,142),'white_terracotta':(224,195,172),'white_stained_glass':(220,225,230),'oxidized_copper':(80,151,117),'polished_diorite':(191,190,181),'stripped_birch_log':(235,213,167)})
+PALETTE.update({'yellow_terracotta':(191,142,58),'red_terracotta':(155,65,41),'green_terracotta':(88,105,63),'purple_terracotta':(116,86,138),'pink_terracotta':(198,132,142),'white_terracotta':(224,195,172),'white_stained_glass':(220,225,230),'pink_stained_glass':(210,160,197),'oxidized_copper':(80,151,117),'polished_diorite':(191,190,181),'stripped_birch_log':(235,213,167)})
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'safflower_court':('safflower_court',[99,49,85],98367,77836,19,60,'e0112151c146d60232cb378717e43427ee318d28','bad0d6dc5963b293d21793fc2904cbb5c736b6d1f576fb78605bdeb8bde4d2b5'),
-    'gilded_heron_viaduct':('gilded_heron_viaduct',[107,57,23],34096,29891,12,0,'08ad2e1a2edc5d09729077bcd1f256b2cc769ed3','0bbf1c75c5c552ac99b17e7b2770e9593fa2e268ec828fdc51592b76abe198a9'),
-    'moonmoth_hatchery':('moonmoth_hatchery',[53,38,53],32705,20631,10,0,'365de5d39f672f06b2df38c35bef590ed04cbf47','981b2dcb73ab411d5791ba4efb7e9dfcbfe2d4c57f261489136fe0fe152ab8d2'),
+    'safflower_court':('safflower_court',[117,53,101],147218,126431,24,60,'578147fd1b8f92b4a998377714f90eb85eb975d2','016fdb5d9bdda0503e6995ff16d50e14f9bc2f81649cc78c52a0f2bb9da0fe4a'),
+    'gilded_heron_viaduct':('gilded_heron_viaduct',[107,58,23],31372,27141,12,0,'9086fb06b4e8b0e0a3947f06ba157a23340467ae','0f2c1d4808c03678ff6b598f7e044c773fab2f7b4d3e7783a26ffc4c950799da'),
+    'moonmoth_hatchery':('moonmoth_hatchery',[55,45,53],37576,25542,10,0,'0174826bb34a9ef6b13ff82aedf3b783a5b5d6fb','d6fa70da97df7b7f8eb9b384505192c2f4a115c4131b7dedf11047eaf355ce7f'),
 }
 
 def generate(key,module):
