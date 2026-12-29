@@ -956,6 +956,32 @@
           "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
         ]
       }
+    },
+    {
+      "profileId": "crown_of_asteria",
+      "sourcePath": "recovery-r16/art/flagship_crown_of_asteria.py",
+      "gitBlobSha1": "75d636806720513c663e09637e0ad109a6df3564",
+      "featureRootId": "fantasy_crown_of_asteria",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/crown_of_asteria.v1.authoring.json",
+      "expectedChestCount": 6,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=162; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=941",
+          "route_goals=22/22 walkable and reachable",
+          "dimensions=115x72x115; explicit_cells=179661; occupied_nonair=134278",
+          "two exact repeated row SHA256 43068ea74b782afe7f5a1a32b07ec0b66a04287530cff1e8ac0393af3f27980b",
+          "negative disconnected and water breach rejected",
+          "large imperial palace with occupied treasury and embassy wings, upper garden streets, four distinct pavilions, depressed pools, deeply carved rose window, projecting stained window alcoves, crown and throne nave, real ramps and spiral, secret founder chamber; iterated actual exterior renders inspected before final rose-window detail"
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
     }
   ]
 }
