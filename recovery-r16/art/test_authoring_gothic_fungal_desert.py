@@ -6,13 +6,13 @@ from architecture import metrics,write_script
 from compose_natural_draft import check_geometry
 from terrain_clearance import clear_supported_paths
 from preview import route_audit,render,PALETTE
-PALETTE.update({'blackstone':(45,42,49),'red_stained_glass':(180,48,57),'red_nether_bricks':(100,31,37),'mushroom_stem':(218,204,177),'red_mushroom_block':(172,65,57),'brown_mushroom_block':(132,94,58),'red_sandstone':(173,104,57),'orange_stained_glass':(229,135,44)})
+PALETTE.update({'red_mushroom_block':(153,45,38),'brown_mushroom_block':(137,90,54),'mushroom_stem':(212,197,158),'red_sandstone':(177,96,52),'orange_stained_glass':(235,143,53),'red_stained_glass':(150,27,42),'blackstone':(38,36,43),'red_nether_bricks':(80,34,41)})
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'blackthorn_cathedral':('blackthorn_cathedral',[77,91,77],133207,84806,15,0,'30b6b3d553e5197843988750510a3813d1d6664a','9e9a34f58a7fc7acca49ba11f9a4ae126d73b9378f94d64c1a1b0bc5299fe60f'),
-    'fablecap_canopy_hamlet':('fablecap_hamlet',[55,43,54],24324,22812,12,0,'8439a9a1ac9c4166c92269b8325b781eb7d8be14','07c6374fe2d6893d8ae555a88d1fca49ec12ae88b2f430b4d1c00bb94a5e6229'),
-    'saffron_sandglass_works':('saffron_sandglass',[63,43,51],29114,23720,11,29,'0587b4e0f0a123adaec0c5a7240ccd9df8f16985','8bc180d5b333bb78d2cf2864e974d74e18a77fa67a9f6c8a95ab00689d7ee221'),
+    'blackthorn_cathedral':('blackthorn_cathedral',[87,91,80],139702,89324,16,0,'bd0b56bb408358a95bfade5c9b80bb39741e2a35','7e69bf700f87acfedb103878d5789c126f442b63ad8c8bfc457e092f884649f5'),
+    'fablecap_canopy_hamlet':('fablecap_hamlet',[61,43,58],26674,24732,15,0,'e9cce5bf31d49453d4b2b94c399b0ea324c0cf86','9097e90ecd77c23c93aefcdb1347036fb16c6e90e2d09a4dc603b0f5c7f28787'),
+    'saffron_sandglass_works':('saffron_sandglass',[67,48,55],34244,28476,15,29,'ddebb8542d04be3a124675b0f96c7375047951eb','90211cb7d18927bb5300a7edfbab0f09cab77b41520a7695386604deeb668c9d'),
 }
 
 def generate(key,module):
@@ -41,7 +41,7 @@ def main(output=None):
         except ValueError as exc:assert 'disconnected' in str(exc)
         else:raise AssertionError('disconnected negative accepted')
         if key=='saffron_sandglass_works':
-            wet=(0,0,7)
+            wet=(0,0,4)
             leak=copy.deepcopy(v);assert leak.names[leak.at(*wet)]=='water'
             leak.set(wet[0],wet[1]-1,wet[2],'air')
             try:check_geometry(leak)
