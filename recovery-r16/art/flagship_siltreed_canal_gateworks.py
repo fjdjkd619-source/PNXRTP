@@ -3,6 +3,7 @@ Water is contained, static. No moving gates, actual navigation lock logic or NPC
 """
 from architecture import *
 from architecture_study08 import supported_spiral
+from architecture_study03 import supported_stair
 ROOT="fantasy_siltreed_canal_gateworks"
 CHESTS={
     (-17,1,-22):("Siltreed Dockmaster Ledger",[(4,"paper",3),(13,"iron_ingot",2),(22,"emerald",1)]),
@@ -207,6 +208,14 @@ def siltreed_gateworks():
     for name,x,y,z in [('Lower west towpath',-12,1,-35),('Dockmaster hall',-18,1,-21),('Lower cross bridge',0,4,-26),('West middle towpath',-12,5,-5),('Middle cross bridge',0,9,0),('Counterweight tower',-15,5,9),('Counterweight loft',ex,13,ez),('Upper west towpath',-12,9,20),('Upper crossing',0,12,25),('Upper lockkeeper',18,9,17),('East middle towpath',12,5,-4),('Sluice entrance',14,5,2),('Secret maintenance vault',0,-5,3)]:
         v.goal(name,x,y,z)
     v.goal('Lower lock mooring kiosk',18,1,-27)
+    # New lower dockhouse upper cargo-inspection loft, supported stair and lit chart shelf.
+    v.box(-22,6,-25,-15,6,-19,WOOD);v.box(-22,7,-25,-15,9,-19,AIR)
+    v.box(-16,7,-23,-16,9,-20,BOOK);v.set(-17,8,-20,LIGHT)
+    v.box(-20,7,-20,-19,7,-19,WOOD)
+    supported_stair(v,-22,-29,-22,-23,0,6,1,WOOD)
+    v.box(-22,6,-23,-20,6,-22,WOOD);v.box(-22,7,-23,-20,9,-22,AIR)
+    supported_stair(v,-22,-29,-22,-23,0,6,1,WOOD)
+    v.goal('Upper dock cargo-inspection loft',-19,7,-22)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
