@@ -26,7 +26,7 @@ PALETTE.update({'red_mushroom_block':(178,47,44),'brown_mushroom_block':(144,96,
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'golden_phoenix_ascension_citadel':('golden_phoenix_ascension_citadel',[127,112,76],161785,93208,13,196,'560714be7fa849a2d4ad495e2d05bdb2ecfa3f7e','12c9823aee41ecdcb2dfdc4876fafbb931504c63dbe8dd7829f94523fb193856'),
+    'golden_phoenix_ascension_citadel':('golden_phoenix_ascension_citadel',[127,112,76],166908,98121,17,196,'bb4d6d55d66c65299ef570f415bf7e643af3cbdf','683019976e56e6f91af5bfd7df368aa14bd3651a05b91b624db0fa5041f9c909'),
     'ivory_ninefold_bridge_city':('ivory_ninefold_bridge_city',[99,91,89],142933,85299,29,1145,'dac5279ebbba2659b59bf968abd55d5c68145e00','72d2cfa4214b66476acdcfc36852ab0deecf1562023731d87252f012dd8afbf6'),
 }
 
