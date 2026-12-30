@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 141,
-  "expectedChestCount": 599,
-  "expectedEntryCount": 1805,
+  "expectedFileCount": 143,
+  "expectedChestCount": 609,
+  "expectedEntryCount": 1835,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -1134,6 +1134,22 @@
       "tableCount": 5,
       "entryCount": 15,
       "sourcePath": "recovery-r16/art/flagship_cobalt_octopus_archive.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/red_desert_ruby_gate_bazaar.v1.authoring.json",
+      "structureId": "fantasy_red_desert_ruby_gate_bazaar",
+      "name": "Red Desert Ruby Gate Bazaar",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_red_desert_ruby_gate_bazaar.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/lapis_cascading_garden_palace.v1.authoring.json",
+      "structureId": "fantasy_lapis_cascading_garden_palace",
+      "name": "Lapis Cascading Garden Palace",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_lapis_cascading_garden_palace.py"
     }
   ]
 }
