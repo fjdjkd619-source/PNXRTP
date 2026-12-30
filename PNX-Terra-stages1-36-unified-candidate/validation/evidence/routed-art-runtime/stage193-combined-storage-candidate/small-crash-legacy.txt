@@ -1,0 +1,16 @@
+V2_PREPARED_AND_CORRUPTION_PASS cases=13
+V2_LOGICAL_CAP_STREAM_PASS events=1000000 compressed=8949638 directSnapshotRefused=true
+ACTUAL_COMPRESSED_BOUND_JOURNAL_CONTRACT_PASS cases=7 real file admission, compact, checkpoint+tail recovery, marker window recovery, corrupt v2 preserves WAL, v1 legacy preserved
+CRASH_WINDOW_READY checkpoint-only
+V2_CRASH_WINDOW_PASS checkpoint-only
+CRASH_WINDOW_READY after-marker
+V2_CRASH_WINDOW_PASS after-marker
+CRASH_WINDOW_READY after-truncate
+V2_CRASH_WINDOW_PASS after-truncate
+V2_RESIDUE_CRASH_READY
+V2_ROTATION_RESIDUE_PASS abrupt prepared payload + partial outputs, foreign names preserved, symlink fail-closed, v2 recovery
+JournalCheckpointTest: PASS
+PlacementJournalCompactionTest: PASS
+JournalEventExternalCompactorDiskAdmissionTest: PASS
+JournalShardedIndexTest: PASS
+COMBINED_SMALL_LEGACY_CRASH_PASS
