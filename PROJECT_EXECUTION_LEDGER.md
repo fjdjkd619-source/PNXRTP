@@ -1236,3 +1236,5 @@ Actual trace-only 25 exact prephysics receipts, 328.62s, strict RED60 fully expl
 
 ## 2026-12-30 — Stage188–190 independent technical work
 Actual clean CI pair wide25 fresh all25 before physics,34425 cells,455.18s command (strict420 still RED),60 strict settled rows match Stage183 signature; cold underway. Candidate compressed PXCP v2 actual tiny7+prepared/corruption13+1M streaming PASS, large copied WAL and process-death tests pending; candidate orphan rotation temporary cleanup compiled, not production. No art changes or deployment. [Stage188](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage188-clean-ci-wide/README.md) [Stage189](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage189-compressed-checkpoint-candidate/README.md).
+
+Stage188 cold confirmed actual25/25 229.72s, exact unchanged WAL/receipt,4,915,200 layer cells/100 metadata exact and no re-generation; strict same60 RED, fresh strict420 RED. Actual copy compaction follows. No Nexuz/real client.

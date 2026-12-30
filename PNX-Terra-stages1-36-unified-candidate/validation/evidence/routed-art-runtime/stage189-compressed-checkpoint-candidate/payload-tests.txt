@@ -1,0 +1,2 @@
+V2_PREPARED_AND_CORRUPTION_PASS cases=13
+V2_LOGICAL_CAP_STREAM_PASS events=1000000 compressed=8949638 directSnapshotRefused=true

@@ -1,0 +1,16 @@
+{
+  "scope": "same-directory actual clean CI bound cold read-only25",
+  "state": "COMPLETE",
+  "seconds": 229.72,
+  "childExit": 0,
+  "resumedTargets": 25,
+  "walBefore": "d7ce0ab855017c048417f2e3ffa329e2db92b2e860b5fb84f856d8d40a943cb4",
+  "walAfter": "d7ce0ab855017c048417f2e3ffa329e2db92b2e860b5fb84f856d8d40a943cb4",
+  "receiptBefore": "a100d351a267cbd96538d76963c128a66f6c58eebad27940768da0bfcfc64110",
+  "receiptAfter": "a100d351a267cbd96538d76963c128a66f6c58eebad27940768da0bfcfc64110",
+  "verdict": "FORENSIC_SETTLED_STABLE_RAW_RED",
+  "strictRaw": false,
+  "physicalMismatchRows": 60,
+  "matchingAll4915200CellsAnd100Meta": true,
+  "noNewAnchors": true
+}
