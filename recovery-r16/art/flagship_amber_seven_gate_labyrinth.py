@@ -117,7 +117,72 @@ def amber_seven_gate_labyrinth():
     for cx,cz in ((-25,16),(25,16),(-25,-17),(25,-17)):
         v.box(cx-2,0,cz-8,cx+2,0,cz+8,CUT);v.box(cx-2,1,cz-7,cx+2,3,cz+7,AIR)
     v.box(-1,10,19,1,10,19,AIR)
+    # Formal seven different gateway identities, no longer one repeated
+    # low wall: outer gate twins have stepped pylons and gatekeeper lofts,
+    # middle gates deep double arches, inner three distinct relief crowns.
+    for z,cap in ((-35,amber),(35,ochre)):
+        for cx in (-6,6):
+            v.box(cx-3,0,z-3,cx+3,0,z+3,CUT)
+            v.box(cx-3,1,z-3,cx+3,13,z+3,dark)
+            v.box(cx-2,1,z-2,cx+2,12,z+2,AIR)
+            for x in (cx-3,cx+3):
+                pillar(v,x,z-3,1,14,COLUMN,ochre)
+                v.box(x-1,5,z-4,x+1,9,z-4,cap)
+            for y in range(14,22+(z>0)*2):
+                rr=max(1,4-(y-14)//3)
+                v.octagon(cx,z,y-1,y,rr,SLATE,max(0,rr-2))
+            finial(v,cx,z,22+(z>0)*2,GOLD)
+        for zz in (z-3,z+3):
+            arch(v,0,1,zz,3,7,2,IVORY,ochre)
+            v.box(-2,1,zz-1,2,4,zz+1,AIR)
+    # Middle western gate has a raised chart office running along the
+    # ramparts, not a bypass through the maze. Actual stair from inside
+    # the western gatekeeper neighborhood; nonidentical eastern porch.
+    v.box(-31,8,-8,-24,8,7,CUT)
+    v.box(-31,9,-8,-24,15,7,dark);v.box(-30,9,-7,-25,14,6,AIR)
+    v.box(-27,9,7,-25,12,8,AIR)
+    for z in (-7,-2,4):
+        pillar(v,-31,z,9,16,COLUMN,ochre)
+        v.box(-32,11,z-1,-31,13,z+1,amber)
+        v.box(-33,10,z-2,-31,10,z+2,IVORY)
+    for x in range(-32,-22):
+        y=17+round(5*(1-abs(x+27.5)/5))
+        v.box(x,y-2,-9,x,y,8,SLATE)
+    v.box(-29,9,-6,-26,9,-5,WOOD);v.set(-28,10,-6,BOOK)
+    v.box(-30,9,3,-29,12,5,BOOK)
+    supported_stair(v,-27,16,-27,8,0,8,1,CUT)
+    v.box(-28,8,7,-26,8,8,CUT);v.box(-28,9,7,-26,11,8,AIR)
+    supported_stair(v,-27,16,-27,8,0,8,1,CUT)
+    for z in (-4,4):
+        arch(v,25,1,z,3,7,1,IVORY,ochre)
+    v.box(20,10,-5,30,10,5,CUT)
+    for y in range(11,19):
+        rr=max(1,5-(y-11)//2);v.octagon(25,0,y-1,y,rr,ochre,max(0,rr-2))
+    finial(v,25,0,19,GOLD)
+    # Deep relief at the three interior gates. Open gate throat stays
+    # traversable; each roof/portal frame distinct from the outer gates.
+    for z in (-15,15):
+        for x in (-5,5):
+            pillar(v,x,z,1,13,COLUMN,ochre)
+            v.box(x-1,9,z-2,x+1,11,z+2,amber)
+            v.box(x-2,12,z-2,x+2,13,z+2,IVORY)
+        arch(v,0,1,z,4,9,2,IVORY,ochre)
+        v.box(-2,1,z-2,2,4,z+2,AIR)
+    for z in (-4,4):pillar(v,15,z,1,14,COLUMN,ochre)
+    v.box(12,13,-5,18,14,5,IVORY)
+    v.box(14,15,-3,16,19,3,amber)
+    v.box(12,1,-2,18,4,2,AIR)
+    # Restore central seventh gate stair and the original southern axis.
+    supported_stair(v,0,25,0,9,0,16,3,CUT)
+    v.box(-1,16,7,1,16,9,CUT);v.box(-1,17,7,1,20,9,AIR)
+    v.box(-1,11,18,1,11,18,AIR)
     v.goal('first south gate',0,1,36);v.goal('west gatekeeper',-25,1,18);v.goal('east third gatekeeper',25,1,18);v.goal('northwest archivist',-25,1,-16);v.goal('northeast merchant',25,1,-16);v.goal('high seventh gate archive',0,17,0);v.goal('secret map vault',0,-11,9);v.goal('amber heart treasury',0,-23,13)
+    v.goal('Outer northern gate',0,1,-35)
+    v.goal('Middle west gate',-25,1,0)
+    v.goal('Middle east gate',25,1,0)
+    v.goal('Inner northern gate',0,1,-15)
+    v.goal('Inner eastern gate',15,1,0)
+    v.goal('West rampart map loft',-27,9,0)
     for x,y,z in CHESTS:
         v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
