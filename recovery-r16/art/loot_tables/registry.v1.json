@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 145,
-  "expectedChestCount": 620,
-  "expectedEntryCount": 1868,
+  "expectedFileCount": 147,
+  "expectedChestCount": 629,
+  "expectedEntryCount": 1895,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -1166,6 +1166,22 @@
       "tableCount": 7,
       "entryCount": 21,
       "sourcePath": "recovery-r16/art/flagship_blackrose_lantern_city.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/orange_desert_mosaic_guild.v1.authoring.json",
+      "structureId": "fantasy_orange_desert_mosaic_guild",
+      "name": "Orange Desert Mosaic Guild",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_orange_desert_mosaic_guild.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/starvine_hanging_vineyard.v1.authoring.json",
+      "structureId": "fantasy_starvine_hanging_vineyard",
+      "name": "Starvine Hanging Vineyard",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_starvine_hanging_vineyard.py"
     }
   ]
 }
