@@ -19,7 +19,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ('source','source_proof','output','proof'):p.add_argument(name,type=Path)
  p.add_argument('--archive',type=Path,help='fresh exact ZIP of the output source tree')
- p.add_argument('--expected-base-tree',choices=('94763ca9a669baef56423694eba601411af384575b6015e0e4acb093b8b590e9','2cdc995f165d5635a9f65e029af0cb1391a9674510e7c16aa8763154228b60da','20667bbf8f711257b1760142cd59bc6a0cae36cc392fde55b9a360847c790825','304fd9d09414988bfa56cd6904bdbc586d13d6f4883f810562ea7f030f623daf'),default='94763ca9a669baef56423694eba601411af384575b6015e0e4acb093b8b590e9')
+ p.add_argument('--expected-base-tree',choices=('94763ca9a669baef56423694eba601411af384575b6015e0e4acb093b8b590e9','2cdc995f165d5635a9f65e029af0cb1391a9674510e7c16aa8763154228b60da','20667bbf8f711257b1760142cd59bc6a0cae36cc392fde55b9a360847c790825','304fd9d09414988bfa56cd6904bdbc586d13d6f4883f810562ea7f030f623daf','2101ba8b9c2a74dd56b81354cc85f12f504fa392bc4b6a1ea6d43cb0b4e4c76f'),default='94763ca9a669baef56423694eba601411af384575b6015e0e4acb093b8b590e9')
  a=p.parse_args();source,baseProof,out,proof=(getattr(a,n).resolve() for n in ('source','source_proof','output','proof'))
  assert not out.exists() and not proof.exists() and source not in out.parents and baseProof not in proof.parents
  old=mapping(source);m=json.loads((baseProof/'manifest.json').read_text())
