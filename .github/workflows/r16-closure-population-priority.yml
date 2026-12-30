@@ -33,7 +33,8 @@ jobs:
           mkdir classes
           javac -proc:none -d classes "$P/ScopedViewReadinessPriority.java" "$P/ClosurePopulationPriorityContracts.java"
           java -cp classes org.powernukkitx.level.generator.ClosurePopulationPriorityContracts | tee contracts.txt
-          export R16_EXACT_CANDIDATE_CORE_SHA=$(python "$P/make-closure-priority-derivative.py" clean/pnx/powernukkitx.jar priority-core.jar classes "$JAVA_HOME")
+          R16_EXACT_CANDIDATE_CORE_SHA=$(python "$P/make-closure-priority-derivative.py" clean/pnx/powernukkitx.jar priority-core.jar classes "$JAVA_HOME")
+          export R16_EXACT_CANDIDATE_CORE_SHA
           printf '%s\n' "$R16_EXACT_CANDIDATE_CORE_SHA" > derivative.sha256
           python 'PNX-Terra-stages1-36-unified-candidate/validation/run-terra-offline-spawn.py' priority-core.jar clean/author-expanded/PNX-Terra-1.0.0.jar clean/author-expanded/Fantasy-R16-author-expanded.zip "$JAVA_HOME" exact-terra
       - name: Preserve scoped readiness and protocol evidence
