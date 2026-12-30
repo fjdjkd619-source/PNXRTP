@@ -10,7 +10,7 @@ PALETTE.update({'red_mushroom_block':(153,45,38),'brown_mushroom_block':(137,90,
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'blackthorn_cathedral':('blackthorn_cathedral',[87,91,80],139702,89324,16,0,'bd0b56bb408358a95bfade5c9b80bb39741e2a35','7e69bf700f87acfedb103878d5789c126f442b63ad8c8bfc457e092f884649f5'),
+    'blackthorn_cathedral':('blackthorn_cathedral',[87,91,80],139702,89562,17,0,'bcd50818d5618bafaf7b3aed25b9a741a805d767','27dcd891aa8ecbd9dca40ec801c1d1ea60097c511d4a8a68eaa10e18183433ed'),
     'fablecap_canopy_hamlet':('fablecap_hamlet',[61,43,58],26674,24732,15,0,'e9cce5bf31d49453d4b2b94c399b0ea324c0cf86','9097e90ecd77c23c93aefcdb1347036fb16c6e90e2d09a4dc603b0f5c7f28787'),
     'saffron_sandglass_works':('saffron_sandglass',[67,48,55],34244,28476,15,29,'ddebb8542d04be3a124675b0f96c7375047951eb','90211cb7d18927bb5300a7edfbab0f09cab77b41520a7695386604deeb668c9d'),
 }
