@@ -1087,7 +1087,7 @@
     {
       "profileId": "saffron_sandglass_works",
       "sourcePath": "recovery-r16/art/flagship_saffron_sandglass_works.py",
-      "gitBlobSha1": "ddebb8542d04be3a124675b0f96c7375047951eb",
+      "gitBlobSha1": "89d2b4a45b201ecd2ef4ba6b43acf4bb1fb7f4ef",
       "featureRootId": "fantasy_saffron_sandglass_works",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/saffron_sandglass_works.v1.authoring.json",
@@ -1097,12 +1097,13 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=29; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=312",
-          "route_goals=15/15 walkable and reachable; original chest coordinates/name/loot unchanged",
-          "dimensions=67x48x55; explicit_cells=34244; occupied_nonair=28476",
-          "two exact repeated row SHA256 90211cb7d18927bb5300a7edfbab0f09cab77b41520a7695386604deeb668c9d",
-          "negative disconnected and water breach rejected",
-          "visual revision: independent dune shoulder foundations, accessible kiln service corridor and upper windtower viewing gallery via supported spiral, separate merchants weighing pavilion, carved warm sandstone/amber window relief and roof vent stacks, varied crown and original sealed recipe vault; actual exterior and section inspected; earlier version preserved at c0294baa7833d55d6ffa7f826ac7fd7ac9532af1"
+          "terrain_clearance_applied=true; failed=[]; added=335",
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=67x48x55; explicit_cells=34463; occupied_nonair=28502",
+          "occupied_bounds=[-33,-8,-27,33,39,27]",
+          "two exact repeated row SHA256 3c10b02099a16f86ca8fa9f4802538731922e711b2c5143a164e3d5dd7e117f3",
+          "negative disconnected rejected",
+          "New actual reachable raised glass inspection mezzanine with projecting amber window and ledger desk; previous 3 chest identities and all 29 contained water unchanged. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3697,6 +3698,60 @@
           "two exact repeated row SHA256 7b153a918829fff2f3fce0dd11b436ba4218b5e6876b1ec0dee99190722f1b15",
           "negative disconnected rejected",
           "Eight sinuous curving tentacles with pale suckers and bronze-turquoise raised ribs, sculpted eye mantle and crown, two differently roofed library pavilions with deep pilasters and finials, reachable upper archive, two connected lower strata and hidden ink treasury. Dry sculptural archive, excavation lab only. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "red_desert_ruby_gate_bazaar",
+      "sourcePath": "recovery-r16/art/flagship_red_desert_ruby_gate_bazaar.py",
+      "gitBlobSha1": "3134d05605d4fcb7c01b44eb7d50c985b5cd60ef",
+      "featureRootId": "fantasy_red_desert_ruby_gate_bazaar",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/red_desert_ruby_gate_bazaar.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=72",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=53x56x36; explicit_cells=28673; occupied_nonair=16842",
+          "occupied_bounds=[-26,0,-15,26,55,20]",
+          "two exact repeated row SHA256 8b19d301f98fbe11d05eca87255f1300e3ed09b973806fa704ff269b9e416841",
+          "negative disconnected rejected",
+          "Twin unequal carved ruby sandstone towers with distinctly shaped crowns, deep projecting framed lancet windows and multilayer side/rear pilasters, nested pointed gate and upper accessible cross-gallery, two sheltered merchant halls and hidden currency exchange. Dry RED_DESERT: 99 bearings y=-1, 1032 shell, 29804 exact read union, no subgrade writes. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "lapis_cascading_garden_palace",
+      "sourcePath": "recovery-r16/art/flagship_lapis_cascading_garden_palace.py",
+      "gitBlobSha1": "2983c098c3217497a427b372eb4664ad972475ed",
+      "featureRootId": "fantasy_lapis_cascading_garden_palace",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/lapis_cascading_garden_palace.v1.authoring.json",
+      "expectedChestCount": 6,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=284; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=205",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=80x94x74; explicit_cells=120441; occupied_nonair=77048",
+          "occupied_bounds=[-40,-25,-35,39,68,38]",
+          "two exact repeated row SHA256 277ce04091e724f461b8da753f8c0271c7a1562af255dfb3ab0574db6ba826fc",
+          "negative disconnected rejected",
+          "Three linked ascending terraces with 284 contained ornamental water cells and garden allees, multilayer carved retaining arcade niches and side buttress garden edges, contrasting lower pavilions, middle reception, two unequal high blue palace towers and reachable regal chambers, two lower dry cistern/royal treasury levels. Excavation lab only. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
