@@ -683,7 +683,7 @@
     {
       "profileId": "thornveil_courier_aerie",
       "sourcePath": "recovery-r16/art/flagship_thornveil_courier_aerie.py",
-      "gitBlobSha1": "3cd26e26989b9fd82805bb2bbc1f4bdeb39fc96f",
+      "gitBlobSha1": "42d0200e07497cb9d9424468c47bb7e2471d48fe",
       "featureRootId": "fantasy_thornveil_courier_aerie",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/thornveil_courier_aerie.v1.authoring.json",
@@ -693,12 +693,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=110",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=68x82x51; explicit_cells=34479; occupied_nonair=29778",
-          "two exact repeated row SHA256 087b3decef00f5f3d64fc045f8d3e7d4220131c630f4cd8ce31bed3ae1fe8359",
-          "negative disconnected rejected; water breach control applicable on Cinderwake",
-          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
+          "terrain_clearance_applied=true; failed=[]; added=112",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=68x82x51; explicit_cells=34562; occupied_nonair=29799",
+          "two exact repeated row SHA256 43d9d795317743a6f156c3bf2f8b4c9b59f5c1737ff8759414025e08d7e0f9eb",
+          "Negative disconnected rejected. Upper suspended dispatch chart library, accessible independent reading desks and mail counters; original chest identities unchanged. Exterior/section reviewed."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3001,6 +3000,60 @@
           "two exact repeated row SHA256 83c9ce2c278ec78048bad2a41b97b4da3970432471b4ea999fb10bcb57fd4eca",
           "negative disconnected rejected",
           "Dark Gothic cathedral with huge static sculptural bronze pipe organ, different towers, stained rose aperture, deep flying buttresses, actual nave, organwright workshop, vestry, elevated choir and hidden burial records. No acoustic or live gameplay claim. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "seven_sluices_hydraulic_citadel",
+      "sourcePath": "recovery-r16/art/flagship_seven_sluices_hydraulic_citadel.py",
+      "gitBlobSha1": "66e47c9dbacf03c97bf301eae303471b9782adf1",
+      "featureRootId": "fantasy_seven_sluices_hydraulic_citadel",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/seven_sluices_hydraulic_citadel.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=731; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=61",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=135x66x54; explicit_cells=108917; occupied_nonair=83098",
+          "occupied_bounds=[-67,-9,-25,67,56,28]",
+          "two exact repeated row SHA256 cb9188980b9f60fbd759d9d2bc25462c48d394c90538c33bb97c94471743df81",
+          "negative disconnected rejected",
+          "Monumental masonry dam nestled in two irregular canyon shoulders; seven separately contained gate chambers and catch pools, carved piers, four crowned towers, graded crown access, two professional workshops, buried blueprint archive. Static hydraulic sculpture, no functioning flow/control claim. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "ochre_amphitheatre_forum",
+      "sourcePath": "recovery-r16/art/flagship_ochre_amphitheatre_forum.py",
+      "gitBlobSha1": "cf0e39db9ff27f50c186a8e7a25991d8372f7d08",
+      "featureRootId": "fantasy_ochre_amphitheatre_forum",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/ochre_amphitheatre_forum.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=310",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=95x55x79; explicit_cells=75596; occupied_nonair=59101",
+          "occupied_bounds=[-47,-9,-40,47,45,38]",
+          "two exact repeated row SHA256 e180719875d845ae04541b0d294544bad088a57b23fca471cae5bd8d613a4076",
+          "negative disconnected rejected",
+          "Curved cliff-cut amphitheatre forum, shaded trade arcades, three open stalls, tessellated public plaza, layered masonry seats and stage, relief piers and four towers, accessible council balcony and buried legal archive. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
