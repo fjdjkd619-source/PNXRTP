@@ -1060,7 +1060,7 @@
     {
       "profileId": "fablecap_canopy_hamlet",
       "sourcePath": "recovery-r16/art/flagship_fablecap_canopy_hamlet.py",
-      "gitBlobSha1": "e9cce5bf31d49453d4b2b94c399b0ea324c0cf86",
+      "gitBlobSha1": "5e8ea9e4477243d65ee4d9ba23f7fcc677d196d0",
       "featureRootId": "fantasy_fablecap_canopy_hamlet",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/fablecap_canopy_hamlet.v1.authoring.json",
@@ -1070,12 +1070,13 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=234",
-          "route_goals=15/15 walkable and reachable; original chest coordinates/name/loot unchanged",
-          "dimensions=61x43x58; explicit_cells=26674; occupied_nonair=24732",
-          "two exact repeated row SHA256 9097e90ecd77c23c93aefcdb1347036fb16c6e90e2d09a4dc603b0f5c7f28787",
+          "terrain_clearance_applied=true; failed=[]; added=237",
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=61x43x58; explicit_cells=26773; occupied_nonair=24771",
+          "occupied_bounds=[-29,-8,-30,31,34,27]",
+          "two exact repeated row SHA256 4b1b4ec0bf008a5eaa5bf0d76d95f40321da21ad912a578a8ac2cf7522d35dda",
           "negative disconnected rejected",
-          "visual revision: irregular rooted soil terraces with asymmetrically lobed sculpted cap masses and living gill veins, three independently accessible west stipe dwelling, eastern suspended basket home and north drying gallery; separate leaning stalk shelter; original secret archive intact; actual exterior and section inspected; earlier version preserved at c0294baa7833d55d6ffa7f826ac7fd7ac9532af1"
+          "New actual reachable elevated basket-house drying loft with woven bay, shelves, lighting and supported stair, 3 unchanged chest identities. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3642,6 +3643,60 @@
           "two exact repeated row SHA256 2e411d857e65d243d7bd6ab83304898f2783b783244a72050ffb2fbb42e2413d",
           "negative disconnected rejected",
           "Eight asymmetric curved jade/pink glass monumental petals, eight scalloped lily basins with 553 contained water cells and garden piers, two deeply ornamented keeper pavilions, actual upper inner-bloom shrine, two connected lower seed/pearl vault strata. Excavation lab only. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "rocky_desert_camel_hospice",
+      "sourcePath": "recovery-r16/art/flagship_rocky_desert_camel_hospice.py",
+      "gitBlobSha1": "e471e3cb2f2d5954c6d32bb154e6e1941f9fdb79",
+      "featureRootId": "fantasy_rocky_desert_camel_hospice",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/rocky_desert_camel_hospice.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=53",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=54x52x28; explicit_cells=18254; occupied_nonair=13792",
+          "occupied_bounds=[-25,0,-12,28,51,15]",
+          "two exact repeated row SHA256 a61fddcf94c34dd9f7a1acb545e160bc81969a346e0671f51268a9cf2c298566",
+          "negative disconnected rejected",
+          "Sparse pier-supported caravan hospice, huge sculpted two-hump camel with articulated legs and colored saddle relief, opposing deeply framed pavilion wings with contrasting roofs, actual healer rooms, upper caravan register and hidden medicine store. Dry ROCKY_DESERT: 105 bearings y=-1, 446 shell, 18805 exact guard union, no subgrade writes. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "cobalt_octopus_archive",
+      "sourcePath": "recovery-r16/art/flagship_cobalt_octopus_archive.py",
+      "gitBlobSha1": "68bfe4564425a3626eef3ec5b892bc4c62118ba9",
+      "featureRootId": "fantasy_cobalt_octopus_archive",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/cobalt_octopus_archive.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=156",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=73x86x73; explicit_cells=79757; occupied_nonair=44933",
+          "occupied_bounds=[-36,-25,-36,36,60,36]",
+          "two exact repeated row SHA256 7b153a918829fff2f3fce0dd11b436ba4218b5e6876b1ec0dee99190722f1b15",
+          "negative disconnected rejected",
+          "Eight sinuous curving tentacles with pale suckers and bronze-turquoise raised ribs, sculpted eye mantle and crown, two differently roofed library pavilions with deep pilasters and finials, reachable upper archive, two connected lower strata and hidden ink treasury. Dry sculptural archive, excavation lab only. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
