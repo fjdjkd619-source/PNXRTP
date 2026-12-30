@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 135,
-  "expectedChestCount": 572,
-  "expectedEntryCount": 1724,
+  "expectedFileCount": 137,
+  "expectedChestCount": 581,
+  "expectedEntryCount": 1751,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -1086,6 +1086,22 @@
       "tableCount": 5,
       "entryCount": 15,
       "sourcePath": "recovery-r16/art/flagship_mycelial_alchemy_undercity.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/savanna_sundial_caravan_court.v1.authoring.json",
+      "structureId": "fantasy_savanna_sundial_caravan_court",
+      "name": "Savanna Sundial Caravan Court",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_savanna_sundial_caravan_court.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ammonite_fossil_university.v1.authoring.json",
+      "structureId": "fantasy_ammonite_fossil_university",
+      "name": "Ammonite Fossil University",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_ammonite_fossil_university.py"
     }
   ]
 }
