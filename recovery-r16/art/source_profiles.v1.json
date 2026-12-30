@@ -1370,7 +1370,7 @@
     {
       "profileId": "gilded_heron_viaduct",
       "sourcePath": "recovery-r16/art/flagship_gilded_heron_viaduct.py",
-      "gitBlobSha1": "9086fb06b4e8b0e0a3947f06ba157a23340467ae",
+      "gitBlobSha1": "f219dfcea27d79111a0e4a825432892464804441",
       "featureRootId": "fantasy_gilded_heron_viaduct",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/gilded_heron_viaduct.v1.authoring.json",
@@ -1381,11 +1381,12 @@
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=262",
-          "route_goals=12/12 walkable and reachable",
-          "dimensions=107x58x23; explicit_cells=31372; occupied_nonair=27141",
-          "two exact repeated row SHA256 0f2c1d4808c03678ff6b598f7e044c773fab2f7b4d3e7783a26ffc4c950799da",
-          "negative disconnected rejected; water breach control applicable only on Safflower",
-          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=107x58x23; explicit_cells=31372; occupied_nonair=27233",
+          "occupied_bounds=[-53,-26,-11,53,31,11]",
+          "two exact repeated row SHA256 bf1e34cb7eea580708da586d40045e3edd460a914bfa5b7025fe3d3e95c4c38f",
+          "negative disconnected rejected",
+          "New actual east upper customs survey gallery with separate accessible staircase, map cabinet and seating; all 3 existing chest identities preserved. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3272,7 +3273,7 @@
     {
       "profileId": "sunstone_kiln_district",
       "sourcePath": "recovery-r16/art/flagship_sunstone_kiln_district.py",
-      "gitBlobSha1": "96a92b13a1d65a67f680e255bbdc0e238c242ca8",
+      "gitBlobSha1": "402fdeceee09355b1565b5aafac7a0c1cb19fd2b",
       "featureRootId": "fantasy_sunstone_kiln_district",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/sunstone_kiln_district.v1.authoring.json",
@@ -3282,13 +3283,13 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=106",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=67x48x61; explicit_cells=45160; occupied_nonair=25421",
+          "terrain_clearance_applied=true; failed=[]; added=196",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=67x48x61; explicit_cells=45805; occupied_nonair=25356",
           "occupied_bounds=[-33,0,-29,33,47,31]",
-          "two exact repeated row SHA256 8be0c7930f48724be48d5e1c0e45c3fb0ce0ee785f81d5487e5781547618f7e6",
+          "two exact repeated row SHA256 d903d85b01547be82ef8effe8d974d8b04e788957433afa4c880c37d5d8442ac",
           "negative disconnected rejected",
-          "Monumental amphora-shaped kiln, two sculpted curved handles, ceramic relief friezes, distinct workshops and lofts, four independently reachable firing ateliers, upper firing gallery and hidden glaze loft. Dry natural SAVANNA candidate; all writes y>=0, 2767 direct bearing cells y=-1, 2911 shell coordinates and exact 51483 read union. No working firing mechanics or natural/site claim. Exterior and section inspected."
+          "Monumental amphora-shaped kiln, two sculpted curved handles, ceramic relief friezes, distinct workshops and lofts, four independently reachable firing ateliers, upper firing gallery and hidden glaze loft. Dry natural SAVANNA candidate; all writes y>=0, 2767 direct bearing cells y=-1, 2911 shell coordinates and exact 51483 read union. No working firing mechanics or natural/site claim. Exterior and section inspected. Exact published-source drift corrected and rerun twice."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3299,7 +3300,7 @@
     {
       "profileId": "cloudseed_arboreal_repository",
       "sourcePath": "recovery-r16/art/flagship_cloudseed_arboreal_repository.py",
-      "gitBlobSha1": "00490d9f6885dfad9e3c804b45937a37211d7d07",
+      "gitBlobSha1": "daa8927bd52e5ef8226ab44137fa44cb82397efc",
       "featureRootId": "fantasy_cloudseed_arboreal_repository",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/cloudseed_arboreal_repository.v1.authoring.json",
@@ -3309,13 +3310,13 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=133",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=65x61x61; explicit_cells=47922; occupied_nonair=28091",
+          "terrain_clearance_applied=true; failed=[]; added=406",
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=65x61x61; explicit_cells=51151; occupied_nonair=28714",
           "occupied_bounds=[-32,0,-28,32,60,32]",
-          "two exact repeated row SHA256 b545bdc7f187ddec6f869026cf945183d7a3682dc56ecb094315d9d4ece5f781",
+          "two exact repeated row SHA256 b0df35dcd0c086ab6e9b6cab4d23c7db74490eb2b8985352ccf62ab77b5dcaaf",
           "negative disconnected rejected",
-          "Huge inhabited seed pod with staggered leaf scales, root buttresses and spiral ribs, greenhouse and archive wings, four reachable propagation shade houses, two independently accessible upper libraries and hidden heirloom loft. Dry natural CLOUD_FOREST candidate; all writes y>=0, 2664 direct bearing cells y=-1, 3104 shell coordinates and exact 56919 read union. No natural/site claim. Exterior and section inspected."
+          "Huge inhabited seed pod with staggered leaf scales, root buttresses and spiral ribs, greenhouse and archive wings, four reachable propagation shade houses, two independently accessible upper libraries and hidden heirloom loft. Dry natural CLOUD_FOREST candidate; all writes y>=0, 2664 direct bearing cells y=-1, 3104 shell coordinates and exact 56919 read union. No natural/site claim. Exterior and section inspected. Exact published-source drift corrected and rerun twice."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3434,7 +3435,7 @@
     {
       "profileId": "pearlescent_tide_shell_theatre",
       "sourcePath": "recovery-r16/art/flagship_pearlescent_tide_shell_theatre.py",
-      "gitBlobSha1": "66afb5c0662c4f56798ae8c2c2c9913f0933c7cb",
+      "gitBlobSha1": "e893ede8136e8ddbbd21ad7b79ecd478b2367a90",
       "featureRootId": "fantasy_pearlescent_tide_shell_theatre",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/pearlescent_tide_shell_theatre.v1.authoring.json",
@@ -3446,11 +3447,11 @@
           "water_cells=0; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=114",
           "route_goals=10/10 walkable and reachable",
-          "dimensions=59x38x38; explicit_cells=13042; occupied_nonair=7650",
+          "dimensions=59x38x38; explicit_cells=13941; occupied_nonair=8549",
           "occupied_bounds=[-29,0,-15,29,37,22]",
-          "two exact repeated row SHA256 b68a861f8185fd61575f4c0568bdc7963ef66b484986ee0b686f2b0a8f5eede1",
+          "two exact repeated row SHA256 6ad6929b2125ee4a22aebe1a7a36b098d52817b92ad45edd627724d57058589d",
           "negative disconnected rejected",
-          "Monumental open pearlescent shell theatre with sculpted radial ribs and inset sea-glass and gold accents, curved audience terraces, two accessible prop/patron halls, actual raised rehearsal loft and stage archive. Sparse dry PEARLESCENT_DESERT candidate: 162 direct bearing cells y=-1, 1316 shell coordinates, 15419 exact read union, no terrain slab and every write y>=0. Exterior and section inspected."
+          "Monumental open pearlescent shell theatre with sculpted radial ribs and inset sea-glass and gold accents, curved audience terraces, two accessible prop/patron halls, actual raised rehearsal loft and stage archive. Sparse dry PEARLESCENT_DESERT candidate: 162 direct bearing cells y=-1, 1316 shell coordinates, 15419 exact read union, no terrain slab and every write y>=0. Exterior and section inspected. Exact published-source drift corrected and rerun twice."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3461,7 +3462,7 @@
     {
       "profileId": "amethyst_rootshaft_mining_city",
       "sourcePath": "recovery-r16/art/flagship_amethyst_rootshaft_mining_city.py",
-      "gitBlobSha1": "ee1a49a320a96f7b5d109e4469f70d95cb5f400e",
+      "gitBlobSha1": "31921784d629b9f115dd38901682f7bc5976d7a9",
       "featureRootId": "fantasy_amethyst_rootshaft_mining_city",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/amethyst_rootshaft_mining_city.v1.authoring.json",
@@ -3472,12 +3473,66 @@
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=134",
-          "route_goals=14/14 walkable and reachable",
-          "dimensions=97x79x85; explicit_cells=117730; occupied_nonair=84240",
+          "route_goals=17/17 walkable and reachable",
+          "dimensions=97x79x85; explicit_cells=117830; occupied_nonair=84384",
           "occupied_bounds=[-48,-32,-42,48,46,42]",
-          "two exact repeated row SHA256 424359bc35cf15604acab1df2ff27bea7ffeafdde4d8cfc12d0a5cf8e5500ab2",
+          "two exact repeated row SHA256 a8d0c61339bb8bf6e4b01bf38e826f353021a2a35c100d40f8804114170908c7",
           "negative disconnected rejected",
-          "Asymmetric crystal-bearing mountain spires, two inhabited ore/crystal guild quarters, upper survey deck, three independently traversable underground levels with branching mining quarters and assay rooms, actual open 2-by-2 shaft of 124 continuous air cells with separate guarded gallery overlooks, hidden third level heart archive. Excavation lab only. Exterior and section inspected."
+          "Asymmetric crystal-bearing mountain spires, two inhabited ore/crystal guild quarters, upper survey deck, three independently traversable underground levels with branching mining quarters and assay rooms, actual open 2-by-2 shaft of 124 continuous air cells with separate guarded gallery overlooks, hidden third level heart archive. Excavation lab only. Exterior and section inspected. Exact published-source drift corrected and rerun twice."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "tundra_aurora_sled_refuge",
+      "sourcePath": "recovery-r16/art/flagship_tundra_aurora_sled_refuge.py",
+      "gitBlobSha1": "11d08b17b13bd0996731cfe2a9f083ce579bb576",
+      "featureRootId": "fantasy_tundra_aurora_sled_refuge",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/tundra_aurora_sled_refuge.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=0",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=57x37x24; explicit_cells=11550; occupied_nonair=6434",
+          "occupied_bounds=[-28,0,-10,28,36,13]",
+          "two exact repeated row SHA256 1db24bd0ce39a4797202f756f588be5c876a6695c7ea32670167c69888275043",
+          "negative disconnected rejected",
+          "Elevated carved sled hall with independently curled gilded runners, snow canopy, two lodging/map chambers, accessible roof signal loft and hidden repair locker. Sparse dry TUNDRA: 81 direct bearing cells y=-1, 194 shell cells, 11825 exact guard read union, no subgrade writes. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "mycelial_alchemy_undercity",
+      "sourcePath": "recovery-r16/art/flagship_mycelial_alchemy_undercity.py",
+      "gitBlobSha1": "d4bd372bc54a92bc0f124aa431898ec245453042",
+      "featureRootId": "fantasy_mycelial_alchemy_undercity",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/mycelial_alchemy_undercity.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=345",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=74x70x57; explicit_cells=75973; occupied_nonair=47289",
+          "occupied_bounds=[-37,-25,-22,36,44,34]",
+          "two exact repeated row SHA256 4fb3aac5e90d96ed46f630d2fafa890ef915a8b61c443d2d31ba5e691e1bc3f2",
+          "negative disconnected rejected",
+          "Asymmetric colossal fungi, separate two guild halls and four individually reachable artisan cap-houses, whole upper canopy library, distillery and deeper codex research floor with connected routes. Excavation lab only. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
