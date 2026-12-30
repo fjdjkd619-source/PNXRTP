@@ -9,7 +9,7 @@ from preview import route_audit,render
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'zephyrglass_sky_cloister':('zephyrglass_cloister',[82,69,37],32898,28361,16,0,'3868d9e13cffb0b41e9e8d311bf4d7f55dc50b44','a0cf439e8125ee6e7d3a62d8cb57ccbee019439811d93a04dfd7d5628714c501'),
+    'zephyrglass_sky_cloister':('zephyrglass_cloister',[82,69,37],32901,28364,17,0,'30ca2d9dd3f3c17b4aafb5c53232628908528559','1e5d502d860c50695a94d61d020630b4f64801e76874752047a3e16f9223e9aa'),
     'runebound_liftworks':('runebound_liftworks',[67,58,58],49586,39276,13,0,'784f4901ed3b505b7c3bf5c8f2349662a27c961b','788a34ca1ece2a2efc19062775b32d22a38f3a296cb153c5ee4e229ea73aaa69'),
 }
 
