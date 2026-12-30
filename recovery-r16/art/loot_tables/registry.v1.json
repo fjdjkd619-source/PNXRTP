@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 127,
-  "expectedChestCount": 535,
-  "expectedEntryCount": 1613,
+  "expectedFileCount": 129,
+  "expectedChestCount": 543,
+  "expectedEntryCount": 1637,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -1022,6 +1022,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_cloudseed_arboreal_repository.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/diksam_windglass_beacon.v1.authoring.json",
+      "structureId": "fantasy_diksam_windglass_beacon",
+      "name": "Diksam Windglass Beacon",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_diksam_windglass_beacon.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/steppe_falcon_caravan_belfry.v1.authoring.json",
+      "structureId": "fantasy_steppe_falcon_caravan_belfry",
+      "name": "Steppe Falcon Caravan Belfry",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_steppe_falcon_caravan_belfry.py"
     }
   ]
 }
