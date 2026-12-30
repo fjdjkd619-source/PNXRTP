@@ -158,6 +158,9 @@ public final class PlacementJournal implements AutoCloseable {
                 throw new IOException("Recovery input changed while awaiting journal admission");
             // Scratch files are never authoritative. The exclusive WAL lock makes it safe
             // to discard residue from an interrupted compaction before rebuilding history.
+            // Only the explicit receipt-bound immutable profile owns these publication names.
+            // Old forced or partial temporaries never authorize replay or WAL truncation.
+            if (boundPolicy != null && useRebuildableWalLive) clearAbandonedRotationTemporaries();
             clearScratchDirectory(scratchDirectory);
             JournalDiskBudget.releaseRetainedUnder(scratchDirectory);
             JournalCommittedDiskUsage.registerActiveScratch(scratchDirectory);
@@ -821,7 +824,10 @@ public final class PlacementJournal implements AutoCloseable {
                 try {
                     // Checkpoint publication streams the external-sort result; no event history list
                     // or global identity map is materialized in heap.
-                    writeCheckpointWithAdmission(checkpointPath, watermark, compacted);
+                    // Only the explicit bound new-world immutable profile selects v2.
+                    if(boundPolicy!=null && useRebuildableWalLive)
+                        writeCompressedCheckpointWithAdmission(checkpointPath,watermark,compacted);
+                    else writeCheckpointWithAdmission(checkpointPath, watermark, compacted);
                     runCompactionRotation(() -> {
                         writeCompactionMarkerWithAdmission(watermark);
                         channel.truncate(0);
@@ -1236,6 +1242,38 @@ public final class PlacementJournal implements AutoCloseable {
             throw capacityExceeded("started-anchor index", startedAnchorCount, MAX_RETAINED_ANCHORS);
     }
 
+    /** Exclusive WAL lock and maintenance ownership are held; never follow links or remove
+     * unknown names. These exact UUID temporary names are written by checkpoint/marker
+     * publication, never used as recovery input. Force parent metadata before admission. */
+    private void clearAbandonedRotationTemporaries() throws IOException {
+        Path directory = path.toAbsolutePath().getParent();
+        String checkpointName = checkpointPath.getFileName().toString();
+        String markerName = compactionMarkerPath.getFileName().toString();
+        String[] prefixes = {checkpointName + ".payload-", checkpointName + ".tmp-", markerName + ".tmp-"};
+        List<Path> owned = new ArrayList<>();
+        try (DirectoryStream<Path> entries = Files.newDirectoryStream(directory)) {
+            for (Path entry : entries) {
+                String name = entry.getFileName().toString();
+                for (String prefix : prefixes) {
+                    if (!name.startsWith(prefix)) continue;
+                    String suffix = name.substring(prefix.length());
+                    UUID nonce;
+                    try { nonce = UUID.fromString(suffix); }
+                    catch (IllegalArgumentException unknown) { continue; }
+                    if (!nonce.toString().equals(suffix)) continue;
+                    BasicFileAttributes attrs = Files.readAttributes(entry, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+                    if (!attrs.isRegularFile()) throw new IOException("Journal rotation temporary is not a regular file: " + entry);
+                    owned.add(entry);
+                    break;
+                }
+            }
+        }
+        // Bound by the number of directory entries, not checkpoint event count. Validate
+        // every recognized name before deletion, so non-regular input fails closed.
+        for (Path temporary : owned) Files.delete(temporary);
+        if (!owned.isEmpty()) forceDirectory(directory);
+    }
+
     private static void clearScratchDirectory(Path directory) throws IOException {
         clearOwnedDirectory(directory);
     }
@@ -1378,6 +1416,41 @@ public final class PlacementJournal implements AutoCloseable {
             if (transientReservation != null) transientReservation.close();
             reservation.close();
         }
+    }
+
+    private void writeCompressedCheckpointWithAdmission(Path destination,long watermark,JournalEventSpool source)throws IOException{
+        Path absolute=destination.toAbsolutePath().normalize();
+        long oldSize=JournalFileSystem.exists(absolute,LinkOption.NOFOLLOW_LINKS)?Files.size(absolute):0L;
+        long maxPrepared=JournalCheckpoint.compressedPayloadReservation(source.checkpointPayloadBytes());
+        // Protect the worst-case first temporary, then admit actual compressed size for publication.
+        JournalDiskBudget.Lease preparation=JournalDiskBudget.reserveTransient(absolute,maxPrepared);
+        try{
+            try(var payload=JournalCheckpoint.prepareCompressedPayload(absolute,watermark,source)){
+                long newSize=payload.fileBytes(),growth=Math.max(0L,newSize-oldSize);
+                JournalDiskBudget.Lease committed=JournalDiskBudget.reserveCommitted(absolute,growth);
+                JournalDiskBudget.Lease publication=null;
+                try{
+                    publication=JournalDiskBudget.reserveTransient(absolute,Math.max(0L,newSize-growth));
+                    payload.publish();long actual=Files.size(absolute);
+                    if(actual!=newSize)throw new IOException("Compressed checkpoint size differs from admitted size");
+                    JournalCommittedDiskUsage.adjustCommitted(absolute,actual-oldSize);
+                }catch(IOException|RuntimeException|Error failure){
+                    try{JournalCommittedDiskUsage.reconcileRoot();}
+                    catch(IOException inventoryFailure){committed.retain();failure.addSuppressed(inventoryFailure);}
+                    throw failure;
+                }finally{if(publication!=null)publication.close();committed.close();}
+            }
+        }catch(IOException|RuntimeException|Error failure){
+            // Marker and WAL remain untouched. Reconcile and retain uncertain owned temporaries.
+            try{
+                JournalCommittedDiskUsage.reconcileRoot();
+                try(var children=Files.list(absolute.getParent())){
+                    String prefix=absolute.getFileName()+".payload-";
+                    if(children.anyMatch(p->p.getFileName().toString().startsWith(prefix)))preparation.retain();
+                }
+            }catch(IOException inventoryFailure){preparation.retain();failure.addSuppressed(inventoryFailure);}
+            throw failure;
+        }finally{preparation.close();}
     }
 
     private void writeCompactionMarkerWithAdmission(long watermark) throws IOException {

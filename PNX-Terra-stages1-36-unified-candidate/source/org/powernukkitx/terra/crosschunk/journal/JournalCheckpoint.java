@@ -1,5 +1,7 @@
 package org.powernukkitx.terra.crosschunk.journal;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.EOFException;
@@ -14,6 +16,7 @@ import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
@@ -34,6 +37,8 @@ import java.util.UUID;
 public final class JournalCheckpoint {
     private static final int MAGIC = 0x50584350; // PXCP
     private static final int FORMAT_VERSION = 1;
+    private static final int COMPRESSED_FORMAT_VERSION = 2;
+    private static final long MAX_COMPRESSED_LOGICAL_BYTES = 2L * 1024 * 1024 * 1024;
     private static final int HEADER_BYTES = 12;
     private static final int HASH_BYTES = 32;
     private static final int MAX_CHECKPOINT_BYTES = 256 * 1024 * 1024;
@@ -112,97 +117,99 @@ public final class JournalCheckpoint {
     }
 
     @FunctionalInterface
-    private interface EventSource {
+    interface EventSource {
         void forEach(EventConsumer consumer) throws IOException;
     }
 
-    private static void writeAtomically(Path destination, long lastSequence, int eventCount,
-                                        EventSource source) throws IOException {
-        Objects.requireNonNull(destination, "destination");
-        Objects.requireNonNull(source, "source");
-        if (lastSequence < 0) throw new IOException("Checkpoint watermark must be non-negative");
-        if (eventCount < 0 || eventCount > MAX_EVENTS)
-            throw new IOException("Checkpoint event count exceeds limit");
-        Path absolute = destination.toAbsolutePath().normalize();
-        Path parent = absolute.getParent();
-        if (parent == null) throw new IOException("Checkpoint destination has no parent directory");
-        Files.createDirectories(parent);
-
-        String nonce = UUID.randomUUID().toString();
-        Path payloadTemporary = absolute.resolveSibling(absolute.getFileName() + ".payload-" + nonce);
-        Path temporary = absolute.resolveSibling(absolute.getFileName() + ".tmp-" + nonce);
-        boolean published = false;
-        try {
-            // Serialize incrementally to disk. A checkpoint may be much larger than the
-            // heap budget; never create a second full-size encoded byte[] alongside Snapshot.
-            try (OutputStream file = Files.newOutputStream(payloadTemporary,
-                    StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
-                 DataOutputStream output = new DataOutputStream(
-                         new BoundedOutputStream(file, MAX_CHECKPOINT_BYTES))) {
-                output.writeLong(lastSequence);
-                output.writeInt(eventCount);
-                long[] previousSequence = {0};
-                int[] writtenEvents = {0};
-                source.forEach(event -> {
-                    try {
-                        validateEvent(Objects.requireNonNull(event, "event"));
-                        long sequence = sequenceOf(event);
-                        if (sequence <= previousSequence[0] || sequence > lastSequence) {
-                            throw new IOException("Checkpoint event sequences must increase and not exceed watermark");
-                        }
-                        previousSequence[0] = sequence;
-                    } catch (IllegalArgumentException | NullPointerException invalid) {
-                        throw new IOException("Invalid checkpoint event", invalid);
-                    }
-                    writeEvent(output, event);
-                    writtenEvents[0]++;
-                });
-                if (writtenEvents[0] != eventCount)
-                    throw new IOException("Checkpoint event source count changed during serialization");
-            }
-
-            long payloadLength = Files.size(payloadTemporary);
-            if (payloadLength > MAX_CHECKPOINT_BYTES)
-                throw new IOException("Checkpoint exceeds maximum encoded size");
-            byte[] header = ByteBuffer.allocate(HEADER_BYTES)
-                    .putInt(MAGIC).putInt(FORMAT_VERSION).putInt((int) payloadLength).array();
-            MessageDigest digest = newSha256();
-            digest.update(header);
-
-            try (FileChannel output = FileChannel.open(temporary,
-                    StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
-                 FileChannel payload = FileChannel.open(payloadTemporary, StandardOpenOption.READ)) {
-                writeFully(output, ByteBuffer.wrap(header));
-                ByteBuffer buffer = ByteBuffer.allocate(64 * 1024);
-                long copied = 0;
-                while (copied < payloadLength) {
-                    buffer.clear();
-                    buffer.limit((int) Math.min(buffer.capacity(), payloadLength - copied));
-                    int count = payload.read(buffer);
-                    if (count < 0) throw new EOFException("Checkpoint payload shortened while publishing");
-                    if (count == 0) { Thread.onSpinWait(); continue; }
-                    copied += count;
-                    buffer.flip();
-                    digest.update(buffer.asReadOnlyBuffer());
-                    writeFully(output, buffer);
-                }
-                if (payload.read(ByteBuffer.allocate(1)) != -1)
-                    throw new IOException("Checkpoint payload grew while publishing");
-                writeFully(output, ByteBuffer.wrap(digest.digest()));
-                output.force(true);
-            }
-            try {
-                Files.move(temporary, absolute, StandardCopyOption.ATOMIC_MOVE,
-                        StandardCopyOption.REPLACE_EXISTING);
-            } catch (AtomicMoveNotSupportedException unsupported) {
-                throw new IOException("Atomic checkpoint publication is not supported by this filesystem", unsupported);
-            }
-            published = true;
-            forceDirectory(parent);
-        } finally {
-            Files.deleteIfExists(payloadTemporary);
-            if (!published) Files.deleteIfExists(temporary);
+    private static void writeAtomically(Path destination,long lastSequence,int eventCount,EventSource source)throws IOException{
+        Path absolute=checkpointDestination(destination,lastSequence,eventCount,source);
+        Path payload=absolute.resolveSibling(absolute.getFileName()+".payload-"+UUID.randomUUID());
+        try{writePayload(payload,lastSequence,eventCount,source,false,MAX_CHECKPOINT_BYTES,-1L);publishPayload(absolute,payload,false,null);}
+        finally{Files.deleteIfExists(payload);}
+    }
+    static void writeCompressedAtomically(Path destination,long lastSequence,int eventCount,EventSource source)throws IOException{
+        Path absolute=checkpointDestination(destination,lastSequence,eventCount,source);
+        Path payload=absolute.resolveSibling(absolute.getFileName()+".payload-"+UUID.randomUUID());
+        try{writePayload(payload,lastSequence,eventCount,source,true,MAX_CHECKPOINT_BYTES,-1L);publishPayload(absolute,payload,true,null);}
+        finally{Files.deleteIfExists(payload);}
+    }
+    static long compressedPayloadReservation(long logicalBytes)throws IOException{
+        if(logicalBytes<Long.BYTES+Integer.BYTES||logicalBytes>MAX_COMPRESSED_LOGICAL_BYTES)throw new IOException("Compressed checkpoint logical size is outside accepted range");
+        return Math.min(MAX_CHECKPOINT_BYTES,Math.addExact(Math.multiplyExact(logicalBytes,2L),64L*1024L));
+    }
+    /** Prepared payload is not a publication authority until exact stored-size admission. */
+    static final class PreparedCompressedPayload implements AutoCloseable{
+        private final Path destination,payload;private final long fileBytes;private final byte[] payloadDigest;
+        private boolean attempted,closed;
+        private PreparedCompressedPayload(Path destination,Path payload,long bytes,byte[] hash){this.destination=destination;this.payload=payload;fileBytes=bytes;payloadDigest=hash.clone();}
+        long fileBytes(){return fileBytes;}
+        void publish()throws IOException{
+            if(closed||attempted)throw new IOException("Checkpoint prepared payload has no publication authority");attempted=true;
+            if(!Files.isRegularFile(payload,LinkOption.NOFOLLOW_LINKS)||HEADER_BYTES+Files.size(payload)+HASH_BYTES!=fileBytes)throw new IOException("Prepared checkpoint payload size or identity changed");
+            publishPayload(destination,payload,true,payloadDigest);
         }
+        @Override public void close()throws IOException{if(!closed){Files.deleteIfExists(payload);closed=true;}}
+    }
+    static PreparedCompressedPayload prepareCompressedPayload(Path destination,long watermark,JournalEventSpool spool)throws IOException{
+        Objects.requireNonNull(spool,"spool");return prepareCompressedPayload(destination,watermark,spool.eventCount(),spool::forEach,spool.checkpointPayloadBytes());
+    }
+    static PreparedCompressedPayload prepareCompressedPayload(Path destination,long watermark,int eventCount,EventSource source,long logicalBytes)throws IOException{
+        Path absolute=checkpointDestination(destination,watermark,eventCount,source);long maxStored=compressedPayloadReservation(logicalBytes);
+        Path payload=absolute.resolveSibling(absolute.getFileName()+".payload-"+UUID.randomUUID());boolean ready=false;
+        try{writePayload(payload,watermark,eventCount,source,true,maxStored,logicalBytes);long bytes=Files.size(payload);
+            if(bytes<=0||bytes>maxStored)throw new IOException("Prepared compressed checkpoint exceeds admission");
+            var result=new PreparedCompressedPayload(absolute,payload,HEADER_BYTES+bytes+HASH_BYTES,physicalDigest(payload));ready=true;return result;
+        }finally{if(!ready)Files.deleteIfExists(payload);}
+    }
+    private static Path checkpointDestination(Path destination,long lastSequence,int eventCount,EventSource source)throws IOException{
+        Objects.requireNonNull(destination,"destination");Objects.requireNonNull(source,"source");
+        if(lastSequence<0)throw new IOException("Checkpoint watermark must be non-negative");
+        if(eventCount<0||eventCount>MAX_EVENTS)throw new IOException("Checkpoint event count exceeds limit");
+        Path absolute=destination.toAbsolutePath().normalize();Path parent=absolute.getParent();
+        if(parent==null)throw new IOException("Checkpoint destination has no parent directory");Files.createDirectories(parent);return absolute;
+    }
+    private static void writePayload(Path payload,long lastSequence,int eventCount,EventSource source,boolean compressed,long physicalLimit,long expectedLogical)throws IOException{
+        java.util.zip.Deflater encoder=compressed?new java.util.zip.Deflater(3):null;
+        long logicalLimit=compressed?MAX_COMPRESSED_LOGICAL_BYTES:MAX_CHECKPOINT_BYTES;if(expectedLogical>=0)logicalLimit=expectedLogical;
+        try(OutputStream file=Files.newOutputStream(payload,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE)){
+            OutputStream physical=new BoundedOutputStream(file,physicalLimit);
+            OutputStream encoded=compressed?new java.util.zip.DeflaterOutputStream(physical,encoder,64*1024):physical;
+            // Count bytes before buffering so logical admission remains exact.
+            BoundedOutputStream bounded=new BoundedOutputStream(new BufferedOutputStream(encoded,64*1024),logicalLimit);
+            try(DataOutputStream output=new DataOutputStream(bounded)){
+                output.writeLong(lastSequence);output.writeInt(eventCount);long[] previous={0};int[] written={0};
+                source.forEach(event->{
+                    try{validateEvent(Objects.requireNonNull(event,"event"));long sequence=sequenceOf(event);
+                        if(sequence<=previous[0]||sequence>lastSequence)throw new IOException("Checkpoint event sequences must increase and not exceed watermark");previous[0]=sequence;
+                    }catch(IllegalArgumentException|NullPointerException invalid){throw new IOException("Invalid checkpoint event",invalid);}
+                    writeEvent(output,event);written[0]++;
+                });
+                if(written[0]!=eventCount)throw new IOException("Checkpoint event source count changed during serialization");
+                if(expectedLogical>=0&&bounded.written!=expectedLogical)throw new IOException("Prepared checkpoint logical size differs from admitted source");
+            }
+        }finally{if(encoder!=null)encoder.end();}
+    }
+    private static byte[] physicalDigest(Path payload)throws IOException{
+        MessageDigest md=newSha256();try(InputStream input=Files.newInputStream(payload);DigestInputStream digested=new DigestInputStream(input,md)){digested.transferTo(OutputStream.nullOutputStream());}return md.digest();
+    }
+    /** Same-directory atomic checkpoint publication: SHA binds exact physical payload. */
+    private static void publishPayload(Path absolute,Path payloadTemporary,boolean compressed,byte[] expectedPayloadDigest)throws IOException{
+        Path parent=absolute.getParent(),temporary=absolute.resolveSibling(absolute.getFileName()+".tmp-"+UUID.randomUUID());boolean published=false;
+        try{
+            long payloadLength=Files.size(payloadTemporary);if(payloadLength>MAX_CHECKPOINT_BYTES)throw new IOException("Checkpoint exceeds maximum encoded size");
+            byte[] header=ByteBuffer.allocate(HEADER_BYTES).putInt(MAGIC).putInt(compressed?COMPRESSED_FORMAT_VERSION:FORMAT_VERSION).putInt((int)payloadLength).array();
+            MessageDigest digest=newSha256();digest.update(header);MessageDigest payloadDigest=expectedPayloadDigest==null?null:newSha256();
+            try(FileChannel output=FileChannel.open(temporary,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);FileChannel payload=FileChannel.open(payloadTemporary,StandardOpenOption.READ)){
+                writeFully(output,ByteBuffer.wrap(header));ByteBuffer buffer=ByteBuffer.allocate(64*1024);long copied=0;
+                while(copied<payloadLength){buffer.clear();buffer.limit((int)Math.min(buffer.capacity(),payloadLength-copied));int count=payload.read(buffer);if(count<0)throw new EOFException("Checkpoint payload shortened while publishing");if(count==0){Thread.onSpinWait();continue;}copied+=count;buffer.flip();digest.update(buffer.asReadOnlyBuffer());if(payloadDigest!=null)payloadDigest.update(buffer.asReadOnlyBuffer());writeFully(output,buffer);}
+                if(payload.read(ByteBuffer.allocate(1))!=-1)throw new IOException("Checkpoint payload grew while publishing");
+                if(payloadDigest!=null&&!MessageDigest.isEqual(expectedPayloadDigest,payloadDigest.digest()))throw new IOException("Prepared checkpoint payload hash changed before publication");
+                writeFully(output,ByteBuffer.wrap(digest.digest()));output.force(true);
+            }
+            try{Files.move(temporary,absolute,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}
+            catch(AtomicMoveNotSupportedException unsupported){throw new IOException("Atomic checkpoint publication is not supported by this filesystem",unsupported);}
+            published=true;forceDirectory(parent);
+        }finally{if(!published)Files.deleteIfExists(temporary);}
     }
 
     private static MessageDigest newSha256() throws IOException {
@@ -213,48 +220,9 @@ public final class JournalCheckpoint {
         }
     }
 
-    /** Reads and fully validates a checkpoint without materializing its encoded payload in heap. */
-    public static Snapshot read(Path checkpoint) throws IOException {
-        Objects.requireNonNull(checkpoint, "checkpoint");
-        long initialSize = Files.size(checkpoint);
-        long maximumFileSize = HEADER_BYTES + (long) MAX_CHECKPOINT_BYTES + HASH_BYTES;
-        if (initialSize < HEADER_BYTES + HASH_BYTES || initialSize > maximumFileSize)
-            throw new IOException("Checkpoint file size is outside the accepted range: " + initialSize);
-
-        try (InputStream file = Files.newInputStream(checkpoint);
-             DataInputStream headerInput = new DataInputStream(file)) {
-            int magic = headerInput.readInt();
-            int version = headerInput.readInt();
-            int payloadLength = headerInput.readInt();
-            if (magic != MAGIC) throw new IOException("Invalid checkpoint magic");
-            if (version != FORMAT_VERSION)
-                throw new IOException("Unsupported checkpoint format version: " + version);
-            if (payloadLength < 0 || payloadLength > MAX_CHECKPOINT_BYTES
-                    || initialSize != HEADER_BYTES + (long) payloadLength + HASH_BYTES)
-                throw new IOException("Invalid checkpoint payload length");
-
-            byte[] header = ByteBuffer.allocate(HEADER_BYTES)
-                    .putInt(magic).putInt(version).putInt(payloadLength).array();
-            MessageDigest digest = newSha256();
-            digest.update(header);
-            LimitedInputStream limited = new LimitedInputStream(file, payloadLength);
-            Snapshot snapshot;
-            try (DataInputStream payloadInput = new DataInputStream(
-                    new DigestInputStream(limited, digest))) {
-                snapshot = decode(payloadInput, limited);
-            } catch (EOFException truncated) {
-                throw new IOException("Truncated checkpoint payload", truncated);
-            }
-
-            byte[] expectedHash = file.readNBytes(HASH_BYTES);
-            if (expectedHash.length != HASH_BYTES)
-                throw new EOFException("Checkpoint checksum is truncated");
-            if (file.read() != -1 || Files.size(checkpoint) != initialSize)
-                throw new IOException("Checkpoint changed or has trailing bytes while reading");
-            if (!MessageDigest.isEqual(expectedHash, digest.digest()))
-                throw new IOException("Checkpoint SHA-256 integrity check failed");
-            return snapshot;
-        }
+    /** Bounded logical snapshot; large v2 checkpoints use streaming readEach. */
+    public static Snapshot read(Path checkpoint)throws IOException{
+        List<JournalEvent> events=new ArrayList<>();long watermark=readEach(checkpoint,events::add,MAX_CHECKPOINT_BYTES);return new Snapshot(watermark,events);
     }
 
     @FunctionalInterface
@@ -269,6 +237,9 @@ public final class JournalCheckpoint {
      * A consumer failure aborts replay; PlacementJournal construction then fails closed.
      */
     static long readEach(Path checkpoint, EventConsumer consumer) throws IOException {
+        return readEach(checkpoint,consumer,MAX_COMPRESSED_LOGICAL_BYTES);
+    }
+    private static long readEach(Path checkpoint,EventConsumer consumer,long compressedLogicalLimit)throws IOException{
         Objects.requireNonNull(checkpoint, "checkpoint");
         Objects.requireNonNull(consumer, "consumer");
         try (FileChannel channel = FileChannel.open(checkpoint, StandardOpenOption.READ)) {
@@ -276,10 +247,10 @@ public final class JournalCheckpoint {
             long maximumFileSize = HEADER_BYTES + (long) MAX_CHECKPOINT_BYTES + HASH_BYTES;
             if (initialSize < HEADER_BYTES + HASH_BYTES || initialSize > maximumFileSize)
                 throw new IOException("Checkpoint file size is outside the accepted range: " + initialSize);
-            long watermark = scanCheckpoint(channel, initialSize, null);
+            long watermark = scanCheckpoint(channel, initialSize, null, compressedLogicalLimit);
             if (channel.size() != initialSize)
                 throw new IOException("Checkpoint changed between validation and replay");
-            long replayedWatermark = scanCheckpoint(channel, initialSize, consumer);
+            long replayedWatermark = scanCheckpoint(channel, initialSize, consumer, compressedLogicalLimit);
             if (replayedWatermark != watermark)
                 throw new IOException("Checkpoint watermark changed between validation and replay");
             return watermark;
@@ -287,7 +258,7 @@ public final class JournalCheckpoint {
     }
 
     private static long scanCheckpoint(FileChannel channel, long expectedSize,
-                                        EventConsumer consumer) throws IOException {
+                                        EventConsumer consumer,long compressedLogicalLimit) throws IOException {
         channel.position(0);
         InputStream file = Channels.newInputStream(channel);
         DataInputStream headerInput = new DataInputStream(file);
@@ -302,7 +273,7 @@ public final class JournalCheckpoint {
             throw new IOException("Truncated checkpoint header", truncated);
         }
         if (magic != MAGIC) throw new IOException("Invalid checkpoint magic");
-        if (version != FORMAT_VERSION)
+        if (version != FORMAT_VERSION && version != COMPRESSED_FORMAT_VERSION)
             throw new IOException("Unsupported checkpoint format version: " + version);
         if (payloadLength < 0 || payloadLength > MAX_CHECKPOINT_BYTES
                 || expectedSize != HEADER_BYTES + (long) payloadLength + HASH_BYTES)
@@ -313,7 +284,11 @@ public final class JournalCheckpoint {
         MessageDigest digest = newSha256();
         digest.update(header);
         LimitedInputStream limited = new LimitedInputStream(file, payloadLength);
-        DataInputStream payloadInput = new DataInputStream(new DigestInputStream(limited, digest));
+        DigestInputStream digested=new DigestInputStream(limited,digest);
+        StrictInflater decoded=version==COMPRESSED_FORMAT_VERSION?new StrictInflater(digested,compressedLogicalLimit):null;
+        // The payload limiter still sits below the buffer; read-ahead cannot consume
+        // the trailing checksum. Avoid one inflater/native file call per primitive.
+        DataInputStream payloadInput=new DataInputStream(new BufferedInputStream(decoded==null?digested:decoded,64*1024));
         long watermark;
         try {
             watermark = payloadInput.readLong();
@@ -329,13 +304,14 @@ public final class JournalCheckpoint {
                 previous = sequence;
                 if (consumer != null) consumer.accept(event);
             }
-            if (limited.remaining() != 0)
-                throw new IOException("Trailing bytes in checkpoint payload");
+            if(payloadInput.read()!=-1)throw new IOException("Trailing bytes in checkpoint logical payload");
+            if(decoded!=null&&(!decoded.finishedExactly()||limited.remaining()!=0))throw new IOException("Truncated or trailing compressed checkpoint payload");
+            if(limited.remaining()!=0)throw new IOException("Trailing bytes in checkpoint payload");
         } catch (EOFException truncated) {
             throw new IOException("Truncated checkpoint payload", truncated);
         } catch (IllegalArgumentException invalid) {
             throw new IOException("Invalid checkpoint logical state", invalid);
-        }
+        } finally { if(decoded!=null)decoded.close(); }
 
         byte[] expectedHash = file.readNBytes(HASH_BYTES);
         if (expectedHash.length != HASH_BYTES)
@@ -345,30 +321,6 @@ public final class JournalCheckpoint {
         if (!MessageDigest.isEqual(expectedHash, digest.digest()))
             throw new IOException("Checkpoint SHA-256 integrity check failed");
         return watermark;
-    }
-
-    private static Snapshot decode(DataInputStream input, LimitedInputStream payload) throws IOException {
-        long watermark = input.readLong();
-        int count = input.readInt();
-        if (watermark < 0 || count < 0 || count > MAX_EVENTS)
-            throw new IOException("Invalid checkpoint watermark or event count");
-        List<JournalEvent> events = new ArrayList<>(count);
-        long previous = 0;
-        for (int index = 0; index < count; index++) {
-            JournalEvent event = readEvent(input);
-            long sequence = sequenceOf(event);
-            if (sequence <= previous || sequence > watermark)
-                throw new IOException("Checkpoint contains invalid event sequence ordering");
-            previous = sequence;
-            events.add(event);
-        }
-        if (payload.remaining() != 0)
-            throw new IOException("Trailing bytes in checkpoint payload");
-        try {
-            return new Snapshot(watermark, events);
-        } catch (IllegalArgumentException invalid) {
-            throw new IOException("Invalid checkpoint logical state", invalid);
-        }
     }
 
     static void writeEvent(DataOutputStream output, JournalEvent event) throws IOException {
@@ -622,6 +574,15 @@ public final class JournalCheckpoint {
         try (FileChannel channel = FileChannel.open(directory, StandardOpenOption.READ)) {
             channel.force(true);
         }
+    }
+
+    /** Bounded logical decompression, no dictionary or concatenation. */
+    private static final class StrictInflater extends java.util.zip.InflaterInputStream {
+        private final long maximum;private long produced;
+        StrictInflater(InputStream source,long maximum){super(source,new java.util.zip.Inflater(),64*1024);this.maximum=maximum;}
+        @Override public int read(byte[] b,int off,int len)throws IOException{int n=super.read(b,off,len);if(n>0){if(n>maximum-produced)throw new IOException("Checkpoint logical expansion exceeds limit");produced+=n;}return n;}
+        boolean finishedExactly(){return inf.finished()&&inf.getRemaining()==0&&!inf.needsDictionary();}
+        @Override public void close(){inf.end();}
     }
 
     private static final class LimitedInputStream extends InputStream {

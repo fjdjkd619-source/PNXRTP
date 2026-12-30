@@ -65,7 +65,11 @@ final class JournalShardedIndex implements AutoCloseable {
     private final boolean rebuildableWalLive;
     // One bounded scratch area per index, shared only under lock. No cached shard
     // contents: every lookup rereads the file and verifies lengths, order and CRC.
-    private static final int BUFFER_LIMIT = 32 * 1024;
+    // Actual wide25 placement family: 3,773/4,096 shards exceed 32 KiB;
+    // only 28 exceed 128 KiB. One 128 KiB scratch buffer per open index, reused
+    // under the lock and released on close; larger shards still stream. The
+    // existing 1 MiB minimum shard admission and 80 MiB cap are unchanged.
+    private static final int BUFFER_LIMIT = 128 * 1024;
     private ByteBuffer scratch;
 
     private ByteBuffer scratchBuffer() {

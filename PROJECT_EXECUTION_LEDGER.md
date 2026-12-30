@@ -1241,3 +1241,6 @@ Stage188 cold confirmed actual25/25 229.72s, exact unchanged WAL/receipt,4,915,2
 
 ## Stage193 — 30.12.2026 resumed after external API failure
 Combined four storage candidate patches compile; actual small suite and separate process crash/residue/legacy contracts PASS. Large exact copied WAL comparative replay, v2 compaction+restart and tail still running. No production promotion. Latest Quality62 config-only branch exact exported, no core artifacts. One art worker resumed. [Evidence](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage193-combined-storage-candidate/README.md).
+
+## Stage198 — actual compressed checkpoint and index equivalence, 30.12.2026
+376222 exact records, all25 ACK and identical complete derived12083-file tree. v2 checkpoint14927356B vs WAL156586858B; actual same binding/restart and new tail recovery PASS. Physical prep/committed J quota refusal exact original WAL preserved and retry PASS. Activate combined bounded v2/rotation cleanup/64KiB checkpoint buffer/128KiB shard buffer on work branch with clean CI contracts. Not live or full runtime; Stage194 derived codec and latest62 native still separate. [Evidence](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage198-combined-v2-activation/README.md).

@@ -1,0 +1,1 @@
+V2_DISK_QUOTA_CONTRACTS_PASS cases=3 physical preparation and committed publication refusal, exact WAL preserved, no orphan temp, retry succeeds
