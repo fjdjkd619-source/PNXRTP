@@ -1,0 +1,16 @@
+{
+  "base": "633b3b8d7052f852288e7c4598d5ce8f4bb99ef5d80484bb4eeba3ba63027791",
+  "candidate": "759d389356169ba38ac5670b712ecd68b99f46c2c4e3129af878ef251448db03",
+  "exactChangedClasses": [
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$1.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$2.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$AnchorId.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$AppliedChunkState.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$BoundedOutputStream.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$ChunkId.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$JournalStats.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$TornTailEvidenceSummary.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal.class"
+  ],
+  "scope": "isolated Stage207 source candidate, no test classes"
+}
