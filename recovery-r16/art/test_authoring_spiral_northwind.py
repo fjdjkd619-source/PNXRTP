@@ -24,8 +24,8 @@ PALETTE.update({'calcite':(225,219,198),'purple_terracotta':(107,67,103),'oxidiz
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'obsidian_spiral_archive':('obsidian_spiral_archive',[79,91,76],109011,44699,12,0,'a67388d61c0fa851bd9203d71cec7e5825b2ab6a','1b83bb72fa694e1b4cf93c65c926d5091207a135d284e4f2844c054b60ddcda0'),
-    'northwind_longship_mead_palace':('northwind_longship_mead_palace',[117,61,51],64787,37435,10,0,'500e8a7c17197fae0283fad81c989212d394e188','8b9501a666257f575d62772c397e5f05353de988684a4fc34ac1b1854d9fe45b'),
+    'obsidian_spiral_archive':('obsidian_spiral_archive',[81,91,76],111362,46667,14,0,'83fea129c5696d17ddeb8a3998216b7f2edb0736','d32e197e08815c35580454aa58284c35311ce9235a7400997cc170eb95094774'),
+    'northwind_longship_mead_palace':('northwind_longship_mead_palace',[117,61,51],72823,42051,14,0,'a2c1063e18a5bb0b18908a5bcd60fd61f52a96cb','c7c7142029e5e5669b837814169239620e33f6671f9a72a95fd4eba83062be3c'),
 }
 
 def generate(key,module):
