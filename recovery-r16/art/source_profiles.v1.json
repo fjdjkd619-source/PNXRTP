@@ -1054,7 +1054,7 @@
     {
       "profileId": "blackthorn_cathedral",
       "sourcePath": "recovery-r16/art/flagship_blackthorn_cathedral.py",
-      "gitBlobSha1": "bcd50818d5618bafaf7b3aed25b9a741a805d767",
+      "gitBlobSha1": "4881a693ec6135a8f8ff3d7b383bb613e4173897",
       "featureRootId": "fantasy_blackthorn_cathedral",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/blackthorn_cathedral.v1.authoring.json",
@@ -1063,14 +1063,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=121",
-          "route_goals=17/17 walkable and reachable",
-          "dimensions=87x91x80; explicit_cells=139702; occupied_nonair=89562",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=163",
+          "route_goals=20/20 walkable and reachable",
+          "dimensions=87x91x80; explicit_cells=143543; occupied_nonair=91227",
           "occupied_bounds=[-43,-11,-38,43,79,41]",
-          "two exact repeated row SHA256 27dcd891aa8ecbd9dca40ec801c1d1ea60097c511d4a8a68eaa10e18183433ed",
+          "two exact repeated row SHA256 9289142d85349f76348b1b0fe2b9dccdeb6eef93e59f9546c05c34dafe3b063c",
           "negative disconnected rejected",
-          "New actual reachable raised cantor reading balcony in north transept, carved music stalls and lit shelves, 4 unchanged chest identities. Exterior and section inspected."
+          "West manuscript balcony, carved side relic chapel, and lateral crypt prayer chamber, original Gothic silhouette and bell staircase retained.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2644,7 +2646,7 @@
     {
       "profileId": "blackamber_cliff_mausoleum",
       "sourcePath": "recovery-r16/art/flagship_blackamber_cliff_mausoleum.py",
-      "gitBlobSha1": "b5da540500db117d2c5cd2a4b5577d4bdddaa0f6",
+      "gitBlobSha1": "130f4ffe91b898fbb851bafae01017baaf07a5fd",
       "featureRootId": "fantasy_blackamber_cliff_mausoleum",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/blackamber_cliff_mausoleum.v1.authoring.json",
@@ -2653,14 +2655,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=185",
-          "route_goals=9/9 walkable and reachable",
-          "dimensions=90x62x71; explicit_cells=130285; occupied_nonair=92013",
-          "occupied_bounds=[-46,-10,-40,43,51,30]",
-          "two exact repeated row SHA256 7ad97c437b7970768ded105a9f569d0d17ad7e7e12f05f71e8f9dbf1365e5423",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=239",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=91x65x71; explicit_cells=127859; occupied_nonair=90823",
+          "occupied_bounds=[-46,-10,-40,44,54,30]",
+          "two exact repeated row SHA256 08648957bc48c637e054a077290d195ca4f18ddd98432d3f230ea56526ae2d49",
           "negative disconnected rejected",
-          "Dark asymmetric rock-cut mausoleum, jagged cliff roots and mineral planes, colossal carved guardian mask, three deep front porticos with distinct ritual halls, upper carved ancestor gallery and secret lower tomb. Exterior and section inspected."
+          "Carved west ancestor scriptorium, east mason gallery, external arched upper porches and rooted cliff spires, secret connected ancestor chamber and scalloped erosion geometry.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2727,7 +2731,7 @@
     {
       "profileId": "frostfall_terrace_abbey",
       "sourcePath": "recovery-r16/art/flagship_frostfall_terrace_abbey.py",
-      "gitBlobSha1": "26be801766cfd69baa73043ec3afaae809a06636",
+      "gitBlobSha1": "959c16b890230a00e042a61fdc655ada8b69ab2a",
       "featureRootId": "fantasy_frostfall_terrace_abbey",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/frostfall_terrace_abbey.v1.authoring.json",
@@ -2736,14 +2740,17 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=292; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=74",
-          "route_goals=9/9 walkable and reachable",
-          "dimensions=94x76x78; explicit_cells=97240; occupied_nonair=64604",
+          "water_cells=292; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=122",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=94x76x78; explicit_cells=98967; occupied_nonair=67706",
           "occupied_bounds=[-48,-9,-45,45,66,32]",
-          "two exact repeated row SHA256 8efe99377debe99e68f267cf3844535eabb56d5f1d90894fdf9cb23449d649e8",
-          "negative disconnected and water breach rejected",
-          "Multi-tier alpine abbey with large curved rose window, blue roof and twin spires, two distinct occupied dormitory and herb cloister, real 292 contained water cells in four linked-by-road reflecting pools, accessible upper choir and secret lower archive; no waterfall hydraulic claim. Exterior and section inspected."
+          "two exact repeated row SHA256 68ad80ec15234f294aab6c29b61fef47a510d7e3d901127d37f67f17a530da9f",
+          "negative disconnected rejected",
+          "negative leaking water rejected",
+          "Occupied upper dormitory and botanical galleries, upper choir manuscript balcony with independent stair, deep side/rear lancet surrounds and pinnacles; contained water positions exact.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=lantern; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
