@@ -614,6 +614,70 @@ def arbor_city():
     v.box(-73,42,-2,-59,42,3,IVORY);v.box(-73,43,-2,-59,46,3,AIR)
     v.column(-67,0,47,53,COLUMN);v.box(-67,53,-3,-67,53,8,CUT)
     v.goal('western canopy herb house',-73,43,1)
+    # Two new split-level neighborhoods connected to the existing branch
+    # streets; one is a descending timber court, the other a high guild
+    # quarter, with distinct footprints and occupation rather than roof props.
+    thick_branch(v,[((-48,35,-1),(-51,26,-15),3),((-51,26,-15),(-52,26,-30),3)],BARK)
+    v.octagon(-52,-29,27,30,12,HEART);v.octagon(-52,-29,31,31,12,WOOD)
+    v.box(-56,31,-37,-41,31,-23,CUT)
+    # Artisan's half-timber house, steep asymmetric slate roof and recessed
+    # side panels. Opposite the open pottery courtyard is a stone oven.
+    v.box(-63,32,-35,-53,39,-24,HEART)
+    v.box(-62,32,-34,-54,38,-25,AIR)
+    for x in (-63,-59,-53):
+        for z in (-35,-24):
+            pillar(v,x,z,32,39,COLUMN,TEAL)
+    for z in (-32,-28):
+        v.box(-63,34,z-1,-63,36,z+1,CYAN)
+        v.box(-64,33,z-2,-63,33,z+2,CUT)
+        v.box(-64,37,z-2,-63,37,z+2,IVORY)
+    for x in range(-65,-50):
+        yy=40+round(7*(1-abs(x+58)/7))
+        v.box(x,yy-1,-36,x,yy,-23,SLATE)
+        if x%3==0:v.box(x,yy,-36,x,yy,-35,COPPER)
+    v.box(-53,32,-31,-53,35,-28,AIR)
+    v.box(-62,32,-34,-60,32,-26,WOOD);v.set(-61,33,-29,BOOK)
+    v.box(-45,32,-35,-41,34,-32,STONE)
+    v.box(-44,32,-32,-42,33,-32,AIR);v.column(-43,-34,35,40,CUT)
+    v.box(-48,32,-33,-46,32,-30,WOOD);v.set(-47,33,-33,COPPER)
+    for z in (-37,-23):
+        v.box(-50,32,z,-46,32,z,GARDEN);v.set(-48,33,z,FLOWER)
+    v.box(-53,31,-31,-49,31,-15,CUT);v.box(-53,32,-31,-49,34,-15,AIR)
+    supported_stair(v,-51,-7,-51,-18,42,31,3,IVORY)
+    v.box(-52,31,-24,-50,31,-18,CUT);v.box(-52,32,-24,-50,34,-18,AIR)
+    supported_stair(v,-51,-7,-51,-18,42,31,3,IVORY)
+    # Eastern high guild quarter: raised bough platform with a tall
+    # clerestory workshop and terrace of open arched micro-shops.
+    thick_branch(v,[((51,47,3),(66,53,12),3),((66,53,12),(73,58,24),3)],BARK)
+    v.octagon(73,24,58,62,11,HEART);v.octagon(73,24,63,63,11,WOOD)
+    v.box(65,63,17,81,63,30,CUT)
+    v.box(70,64,22,82,72,31,HEART);v.box(71,64,23,81,71,30,AIR)
+    for x in (70,74,78,82):
+        pillar(v,x,31,64,73,COLUMN,GOLD)
+        if x<82:v.box(x+1,67,31,x+3,70,31,PURPLE)
+    for x in range(68,85):
+        yy=74+round(7*(1-abs(x-76)/8))
+        v.box(x,yy-1,21,x,yy,32,TEAL)
+        if x in (68,72,76,80,84):v.box(x,yy+1,21,x,yy+1,32,IVORY)
+    v.box(70,64,25,70,67,28,AIR)
+    v.box(79,64,24,81,64,29,WOOD);v.set(80,65,26,GOLD);v.set(80,65,28,BOOK)
+    for z in (18,21):
+        v.box(65,64,z,68,64,z,WOOD);v.set(66,65,z,AMETHYST)
+        for x in (65,68):pillar(v,x,z,65,69,COLUMN,TEAL)
+        v.box(65,70,z,68,70,z,CUT)
+    v.box(62,52,10,64,52,12,IVORY);v.box(62,53,10,64,55,12,AIR)
+    supported_stair(v,63,11,74,11,52,63,3,IVORY)
+    v.box(73,63,11,75,63,25,IVORY);v.box(73,64,11,75,66,21,AIR)
+    v.box(69,63,24,74,63,28,CUT);v.box(69,64,24,74,66,28,AIR)
+    supported_stair(v,63,11,74,11,52,63,3,IVORY)
+    v.goal('western artisan court',-49,32,-27)
+    v.goal('western timber house',-56,32,-29)
+    v.goal('western pottery oven',-44,32,-30)
+    v.goal('eastern high guild terrace',74,64,16)
+    v.goal('eastern high workshop',75,64,26)
+    v.box(68,63,19,74,63,19,CUT);v.box(68,64,19,74,66,19,AIR)
+    v.box(62,56,12,62,57,12,AIR)
+    v.goal('eastern upper market',68,64,19)
     for (x,y,z) in CHESTS:v.set(x,y,z,'chest')
     for x,y,z in SPAWNERS:v.set(x,y,z,'mob_spawner')
     for g in [('root entrance',0,3,25),('root hall',0,3,12),('lower spiral',-7,3,-7),
