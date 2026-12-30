@@ -2237,7 +2237,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
                     }
                     IChunk physical = getPhysicalChunkIfLoaded(queuedUpdate.block.getFloorX() >> 4,
                             queuedUpdate.block.getFloorZ() >> 4);
-                    if (physical instanceof Chunk concrete && concrete.isGenerationPublicationPending()) {
+                    if (physical instanceof Chunk concrete && defersOrdinaryChunkPhysics(concrete)) {
                         if (deferredOrdinary == null) deferredOrdinary = new ArrayList<>();
                         deferredOrdinary.add(queuedUpdate);
                         continue;
@@ -3158,7 +3158,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         // This is the ordinary simulation path, not an owned generation
         // effect. Do not advance scheduled/random clocks on held owners.
         if (chunk instanceof Chunk concrete){
-            if(concrete.isGenerationPublicationPending())return;
+            if(defersOrdinaryChunkPhysics(concrete))return;
             if(concrete.hasDeferredBiomeSnowRefresh()&&requireProvider() instanceof LevelDBProvider weatherProvider)
                 weatherProvider.refreshDeferredBiomeSnowState(chunk);
         }
@@ -8094,10 +8094,26 @@ public class Level implements Metadatable, LiquidUpdateAccess {
         }
     }
 
+    /**
+     * Ordinary simulation must not enter a durable generator's unpublished
+     * terrain, including the interval after cross-chunk projection but before
+     * beginGenerationPublication(). Read COMPLETE first: the completion owner
+     * installs the publication flag before transitioning to COMPLETE. Owned
+     * native effect paths have their own explicit capabilities and bypass
+     * this ordinary tick gate.
+     */
+    static boolean defersOrdinaryChunkPhysics(Chunk chunk, boolean durableGenerator) {
+        return (durableGenerator && !chunk.isGenerationComplete()) || chunk.isGenerationPublicationPending();
+    }
+
+    private boolean defersOrdinaryChunkPhysics(Chunk chunk) {
+        return defersOrdinaryChunkPhysics(chunk, generator != null && generator.requiresDurableChunkPublication());
+    }
+
     /** The chunk reference and actual position both participate; never force-load. */
     private boolean isHeldActor(IChunk current,int x,int z){
-        return current instanceof Chunk c && c.isGenerationPublicationPending()
-                || getPhysicalChunkIfLoaded(x>>4,z>>4) instanceof Chunk p && p.isGenerationPublicationPending();
+        return current instanceof Chunk c && defersOrdinaryChunkPhysics(c)
+                || getPhysicalChunkIfLoaded(x>>4,z>>4) instanceof Chunk p && defersOrdinaryChunkPhysics(p);
     }
 
     private boolean isExactVerticalGravel(Entity actor){
