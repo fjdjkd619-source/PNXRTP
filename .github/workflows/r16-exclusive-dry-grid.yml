@@ -1,0 +1,111 @@
+name: Exact exclusive dry-grid density diagnostic
+on:
+  push:
+    branches: [work/r16-exclusive-dry-grid-20261230]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 94366754702c88cdeea4a2f6316a6785c1099251
+          path: pnx
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18240667154
+          run-id: 52745754087
+          github-token: ${{ github.token }}
+          path: clean
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18252139286
+          run-id: 52776458478
+          github-token: ${{ github.token }}
+          path: native
+          merge-multiple: true
+      - name: Compose exact new dry-only locator and bounded grid
+        run: |
+          set -euo pipefail
+          python -m pip install pyyaml==6.0.3 numpy==2.3.5
+          P="$PWD/candidate/PNX-Terra-stages1-36-unified-candidate/validation"
+          python "$P/compose-exclusive-dry-grid.py" native/Fantasy-R16-Pass82-CANONICAL.zip native/proof82/manifest.json candidate-grid.zip proof
+          echo 'ca7f8edcccb815ffea29e84cb0235b926a8a69bf135261a76aafb343c4b785e1  candidate-grid.zip'|sha256sum -c -
+          mkdir -p grid-pack catalog-classes classes
+          python - <<'PY'
+          from pathlib import Path,PurePosixPath
+          import zipfile,hashlib,stat
+          def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          assert sha('clean/pnx/powernukkitx.jar')=='edbed75c448874b09939c5aebeffa36e65f98f0c161fd86e613861bd6b11c5c4'
+          assert sha('native/pass82-native/PNX-Terra-1.0.0.jar')=='0025e10b8e0a424e087d467e2fde48e8426c85c1c1f968dd2a27d7cbac7f0234'
+          with zipfile.ZipFile('candidate-grid.zip') as z:
+              for i in z.infolist():
+                  n=PurePosixPath(i.filename);assert not n.is_absolute() and '..' not in n.parts and not i.is_dir() and stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG)
+              z.extractall('grid-pack')
+          PY
+          python "$P/audit-terra-pack.py" --root grid-pack --expected-tree-sha256 a574401a50bbc0208ad1a08c7a690e9bc60c6c7995fedfb6917725fcd488ac9b --pnx-root pnx --pnx-expected-head 94366754702c88cdeea4a2f6316a6785c1099251 --output inventory.json > inventory.log
+          python "$P/../tools/generate_bounds_profiles.py" --inventory inventory.json --source-root grid-pack --minimum-roots 391 --private-scoped-block-proofs --output OrigenBoundsCatalog.java > catalog.log
+          javac --release 21 -proc:none -cp clean/pnx/powernukkitx.jar:native/pass82-native/PNX-Terra-1.0.0.jar -d catalog-classes OrigenBoundsCatalog.java
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib
+          cat='org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.class'
+          data=(Path('catalog-classes')/cat).read_bytes()
+          with zipfile.ZipFile('native/pass82-native/PNX-Terra-1.0.0.jar') as src,zipfile.ZipFile('grid-adapter.jar','w') as dst:
+              dst.comment=src.comment
+              for i in src.infolist():dst.writestr(i,data if i.filename==cat else src.read(i))
+          with zipfile.ZipFile('native/pass82-native/PNX-Terra-1.0.0.jar') as a,zipfile.ZipFile('grid-adapter.jar') as b:
+              assert b.testzip() is None and set(a.namelist())==set(b.namelist()) and {n for n in a.namelist() if a.read(n)!=b.read(n)}=={cat}
+          PY
+          python "$P/run-initial-author-overlay-registry.py" clean/pnx/powernukkitx.jar grid-adapter.jar grid-pack proof "$JAVA_HOME" registry --require-catalog --expected-tree a574401a50bbc0208ad1a08c7a690e9bc60c6c7995fedfb6917725fcd488ac9b --expected-count 151 --expected-natural 58
+      - name: Test full native distributor and exclusive clamped surface for 578 actual candidates
+        run: |
+          set -euo pipefail
+          P="$PWD/candidate/PNX-Terra-stages1-36-unified-candidate/validation"
+          CP="$PWD/clean/pnx/powernukkitx.jar:$PWD/grid-adapter.jar"
+          javac --release 21 -proc:none -cp "$CP" -d classes "$P/NativeTidalTerrain.java" "$P/NativeAuthorNaturalSitePanel.java" "$P/NativeAuthorDistributorPanel.java"
+          CP="$PWD/classes:$CP"
+          cd registry/fixture
+          java -Xmx2560m -XX:ActiveProcessorCount=3 -cp "$CP" org.powernukkitx.terra.NativeAuthorDistributorPanel "$GITHUB_WORKSPACE/registry/author-routes.tsv" "$GITHUB_WORKSPACE/native/pass82-native/geometry.tsv" a574401a50bbc0208ad1a08c7a690e9bc60c6c7995fedfb6917725fcd488ac9b 8 "$GITHUB_WORKSPACE/distributor.tsv" | tee "$GITHUB_WORKSPACE/distributor.log"
+          cd "$GITHUB_WORKSPACE"
+          python - <<'PY'
+          import csv,collections,json
+          rows=list(csv.DictReader(open('distributor.tsv'),delimiter='\t'));cells={(r['seed'],r['cellX'],r['cellZ']) for r in rows};assert len(cells)==578
+          targets=collections.Counter((r['seed'],r['cellX'],r['cellZ']) for r in rows if r['y']!='-')
+          multi={str(k):v for k,v in targets.items() if v>1}
+          result=dict(gridCells=len(cells),locatorCells=len(targets),multipleLocatorCells=len(multi),exactGuardAccepted=sum(r['result']=='guard-accepted' for r in rows),sameCellMultiplicities=multi)
+          open('grid-result.json','w').write(json.dumps(result,indent=2));print(result)
+          assert not multi,'single surface routing still permits multiple locators'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r16-exclusive-dry-grid-evidence
+          path: |
+            candidate-grid.zip
+            proof/
+            grid-result.json
+            distributor.tsv
+            distributor.log
+            inventory.log
+            catalog.log
+            registry/result.json
+            registry/native.log
+            registry/native-routes.tsv
+            grid-adapter.jar
