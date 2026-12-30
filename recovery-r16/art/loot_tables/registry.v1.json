@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 131,
-  "expectedChestCount": 553,
-  "expectedEntryCount": 1667,
+  "expectedFileCount": 133,
+  "expectedChestCount": 563,
+  "expectedEntryCount": 1697,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -1054,6 +1054,22 @@
       "tableCount": 6,
       "entryCount": 18,
       "sourcePath": "recovery-r16/art/flagship_gilded_artificer_vault_labyrinth.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/pearlescent_tide_shell_theatre.v1.authoring.json",
+      "structureId": "fantasy_pearlescent_tide_shell_theatre",
+      "name": "Pearlescent Tide-Shell Theatre",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_pearlescent_tide_shell_theatre.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/amethyst_rootshaft_mining_city.v1.authoring.json",
+      "structureId": "fantasy_amethyst_rootshaft_mining_city",
+      "name": "Amethyst Rootshaft Mining City",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_amethyst_rootshaft_mining_city.py"
     }
   ]
 }
