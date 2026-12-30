@@ -277,6 +277,52 @@ def moonrift_sanctuary():
     v.box(-3,37,34,-1,37,38,CUT);v.box(-3,38,35,-1,40,37,AIR)
     v.goal('upper hermitage study',3,38,35)
     v.goal('upper ridge chapel',20,33,35);v.goal('ridge hermitage',2,33,35)
+    # West cliff carved archive terrace, connected from the existing high ridge
+    # bridge via a second real footway, with occupied inner shrine and seating.
+    v.box(-15,32,28,-4,32,40,CUT);v.box(-14,33,29,-5,40,39,AIR)
+    v.box(-15,33,28,-15,40,40,SLATE);v.box(-4,33,28,-4,40,40,IVORY)
+    v.box(-15,33,28,-4,40,28,CUT);v.box(-15,33,40,-4,40,40,CUT)
+    v.box(-6,33,33,-2,36,37,AIR);v.box(-6,32,33,-2,32,37,CUT)
+    for x in (-14,-9,-5):
+        pillar(v,x,40,33,41,COLUMN,COPPER)
+        v.box(x-1,36,40,x+1,38,40,PURPLE)
+        v.box(x-2,35,41,x+2,35,41,IVORY)
+        v.box(x-2,39,41,x+2,40,41,CUT)
+        v.box(x-1,33,30,x+1,33,31,WOOD);v.set(x,34,31,LANTERN)
+    v.box(-13,33,37,-11,36,39,BOOK);v.box(-8,33,37,-6,36,39,BOOK)
+    v.box(-11,33,34,-8,33,35,CUT);v.set(-10,34,34,AMETHYST)
+    v.box(-15,41,28,-4,41,40,CUT)
+    for x in range(-16,-3):
+        y=42+round(4*(1-abs(x+10)/7));v.box(x,y-2,27,x,y,41,TEAL)
+    for x in (-13,-6):
+        for z in (29,39):
+            v.box(x-1,17,z-1,x+1,32,z+1,STONE)
+            v.box(x-2,28,z-2,x+2,29,z+2,CUT)
+            v.line((x,25,33),(x,32,z),IVORY,1)
+    v.goal('western cliff scripture archive',-9,33,36)
+    # High ridge chapel second-level reading gallery with separate stairs.
+    v.octagon(20,34,38,38,5,CUT);v.octagon(20,34,39,44,4,AIR)
+    supported_stair(v,17,38,17,31,32,38,3,CUT)
+    v.box(16,38,30,18,38,31,CUT);v.box(16,39,30,18,41,31,AIR)
+    for x,z in ((17,32),(23,32),(23,36)):
+        v.box(x-1,39,z-1,x+1,39,z+1,WOOD);v.set(x,40,z,LANTERN)
+        v.box(x,39,z+1,x,42,z+1,BOOK)
+    v.box(16,32,36,20,32,38,CUT);v.box(16,33,36,20,35,38,AIR)
+    v.box(17,38,31,20,38,34,CUT);v.box(17,39,31,20,41,34,AIR)
+    supported_stair(v,17,38,17,31,32,38,3,CUT)
+    v.goal('high chapel scripture balcony',20,39,34)
+    # Deep facade recesses and contrasting stone frames on the new archive
+    # and old high chapel, anchored into the existing rock architecture.
+    for x in (-14,-9,-5):
+        v.box(x-2,33,40,x+2,34,42,CUT)
+        for dx in (-2,2):pillar(v,x+dx,41,35,40,COLUMN,GOLD)
+        v.box(x-1,41,41,x+1,42,42,IVORY)
+    for z in (31,37):
+        for x in (13,27):
+            v.box(x-1,36,z-2,x+1,36,z+2,COPPER)
+            for dz in (-2,2):pillar(v,x,z+dz,37,42,COLUMN,CUT)
+            v.box(x-1,43,z-2,x+1,43,z+2,IVORY)
+    v.set(17,42,33,AIR)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
