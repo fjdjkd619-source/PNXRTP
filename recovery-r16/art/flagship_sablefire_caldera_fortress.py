@@ -3,6 +3,7 @@ massive gatehouse, layered keep, barracks and dry hidden vault.
 Magma-coloured masonry is static; no hostile actor or lava simulation claim."""
 from architecture import *
 from architecture_study08 import supported_spiral
+from architecture_study03 import supported_stair
 ROOT="fantasy_sablefire_caldera_fortress"
 CHESTS={
     (-31,1,7):("Sablefire Quartermaster",[]),
@@ -170,6 +171,59 @@ def sablefire_caldera_fortress():
         v.box(-2,-8,z,2,y,z,STONE);v.box(-2,y+1,z,2,y+3,z,AIR)
     for label,x,y,z in [('Gate road',5,1,37),('Caldera court',5,1,18),('Western barracks',-31,1,8),('Eastern barracks',31,1,8),('Throne stair',0,1,8),('Upper throne',0,15,-14),('Outer treasury',22,1,-16),('Secret descent',0,1,30),('Hidden vault',0,-5,20)]:
         v.goal(label,x,y,z)
+    # Carved west caldera ridge becomes an inhabited fortified
+    # neighbourhood. Rock chambers, high armory and cliff walk are
+    # physically cut into existing geology rather than a flat facade.
+    v.box(-46,7,-29,-29,10,-10,BLACK)
+    v.box(-45,10,-28,-29,10,-11,SLATE)
+    v.box(-44,11,-27,-34,22,-14,BLACK)
+    v.box(-43,11,-26,-35,21,-15,AIR)
+    v.box(-34,11,-20,-32,15,-16,AIR)
+    for z in (-26,-20,-14):
+        pillar(v,-44,z,11,23,SLATE,BRONZE)
+        v.box(-45,15,z-1,-44,19,z+1,ORANGE)
+        v.box(-46,14,z-2,-44,14,z+2,REDSTONE)
+        v.box(-45,20,z-2,-44,21,z+2,SLATE)
+    for x in range(-46,-32):
+        y=24+round(8*(1-abs(x+39.5)/7));v.box(x,y-2,-28,x,y,-13,SLATE)
+        if x%3==0:v.box(x,y+1,-28,x,y+1,-27,BRONZE)
+    v.box(-42,11,-25,-38,11,-23,WOOD);v.set(-40,12,-24,LANTERN)
+    v.box(-42,11,-17,-39,14,-16,BOOK)
+    v.box(-39,11,-21,-37,12,-19,SLATE);v.set(-38,13,-20,BRONZE)
+    supported_stair(v,-28,0,-28,-10,0,10,3,CUT)
+    v.box(-29,10,-16,-27,10,-10,CUT);v.box(-29,11,-16,-27,13,-10,AIR)
+    v.box(-34,10,-20,-28,10,-16,SLATE);v.box(-34,11,-20,-28,13,-16,AIR)
+    supported_stair(v,-28,0,-28,-10,0,10,3,CUT)
+    # The east ridge is an asymmetrical open watch garden, surrounded by
+    # carved basalt rib balconies and a crenellated observation turret.
+    v.box(31,6,-27,47,9,-11,BLACK);v.box(31,9,-27,47,9,-11,CUT)
+    for x in (34,44):
+        for z in (-26,-17):pillar(v,x,z,10,20,SLATE,BRONZE)
+    for z in (-26,-17):arch(v,39,10,z,5,10,2,SLATE,REDSTONE)
+    v.box(33,21,-27,45,21,-16,CUT)
+    for y in range(22,32):
+        r=max(1,6-(y-22)//2);v.octagon(39,-21,y-1,y,r,REDSTONE,max(0,r-2))
+    finial(v,39,-21,32,BRONZE)
+    v.box(37,10,-24,41,10,-22,WOOD);v.set(39,11,-23,AMETHYST)
+    for z in (-26,-18):
+        v.box(46,10,z,46,16,z,SLATE);v.box(45,17,z-1,47,17,z+1,BRONZE)
+    v.box(46,9,-26,47,9,-16,CUT)
+    for z in range(-25,-16,3):v.set(47,10,z,REDSTONE)
+    supported_stair(v,34,0,34,-9,0,9,3,CUT)
+    v.box(33,9,-17,35,9,-9,CUT);v.box(33,10,-17,35,12,-9,AIR)
+    v.box(35,9,-20,39,9,-17,CUT);v.box(35,10,-20,39,12,-17,AIR)
+    supported_stair(v,34,0,34,-9,0,9,3,CUT)
+    # Staggered extruded basalt ledges on the rear rocky flanks;
+    # contrast deep cracks and exposed copper-like mineral veneers.
+    for cx,cz,h in ((-48,-26,12),(-33,-45,15),(9,-50,20),(47,-32,13)):
+        for y in range(h-5,h+1):
+            rr=max(2,5-(h-y)//2)
+            v.disk(cx,cz,y,y,rr,BASALT if y<h else BLACK)
+        v.line((cx,h-5,cz),(round(cx*.8),h-5,round(cz*.8)),BLACK,2)
+        v.column(cx,cz,h+1,h+3,BRONZE)
+    v.box(-39,10,-20,-34,10,-18,CUT);v.box(-39,11,-20,-34,13,-18,AIR)
+    v.goal('West carved ridge armory',-39,11,-19)
+    v.goal('East upper volcanic watch pavilion',39,10,-18)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
