@@ -1560,3 +1560,6 @@ Exact clean hosted CI52759292179 actual self-signed marked localhost offline LOG
 
 ### Stage233 — exact frozen Pass50 native candidate PASS
 CI52757401147 SUCCESS artifact18245300372 CRC/SHA exact; canonical e1a1fd40… 37 exact TESF revisions vs Pass40, 0 feature. 151 distinct native roots,15,206,026 writes/708 actors,151 native previews/151 hostile refusals,654 variable tables/60 native base samples, detached5/58,93 lab. New exact pin/allowlist retained with default Quality32 unchanged. No final art/runtime/client/host acceptance. [Evidence](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage233-pass50-native-full/README.md).
+
+### Stage234 — actual logout NPE isolated and core source fix
+CI52760913666 normal offline spawn v2 client received2078 wire items, 150+ chunk packets, decoder gate PASS. Actual logout stack IHuman.saveHumanEntity null optional geometry. Surgical optional NBT storage fix + HumanSkinStorageTest, exact core patch/apply/selected tests. Actual parsed valid classic fixture standalone and populated byte-exact PASS; clean CI/runtime logout recheck pending. No auth/server security weakening. [Evidence](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage234-skin-storage-logout-fix/README.md).

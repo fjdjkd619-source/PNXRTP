@@ -403,6 +403,9 @@ for arg in "${args[@]}"; do
   # Stage181: fence ordinary durable generation physics before storage COMPLETE.
   git -C "$PNX" apply --check "$ROOT/patches/181-core-ordinary-physics-publication-fence.patch"
   git -C "$PNX" apply "$ROOT/patches/181-core-ordinary-physics-publication-fence.patch"
+  # Stage234: keep valid optional skin NBT absent on disconnect.
+  git -C "$PNX" apply --check "$ROOT/patches/234-core-optional-skin-storage.patch"
+  git -C "$PNX" apply "$ROOT/patches/234-core-optional-skin-storage.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"

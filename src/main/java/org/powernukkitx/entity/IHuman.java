@@ -345,19 +345,12 @@ public interface IHuman extends InventoryHolder {
                 .putInt("SkinImageWidth", serializedSkin.getSkinData().getWidth())
                 .putInt("SkinImageHeight", serializedSkin.getSkinData().getHeight())
                 .putString("ModelId", serializedSkin.getSkinId())
-                .putString("CapeId", serializedSkin.getCapeId())
-                .putByteArray("CapeData", serializedSkin.getCapeData().getImage())
-                .putInt("CapeImageWidth", serializedSkin.getCapeData().getWidth())
-                .putInt("CapeImageHeight", serializedSkin.getCapeData().getHeight())
                 .putByteArray("SkinResourcePatch", serializedSkin.getSkinResourcePatch().getBytes(StandardCharsets.UTF_8))
-                .putByteArray("GeometryData", serializedSkin.getGeometryData().getBytes(StandardCharsets.UTF_8))
-                .putByteArray("SkinAnimationData", serializedSkin.getAnimationData().getBytes(StandardCharsets.UTF_8))
                 .putBoolean("PremiumSkin", serializedSkin.isPremium())
                 .putBoolean("PersonaSkin", serializedSkin.isPersona())
                 .putBoolean("CapeOnClassicSkin", serializedSkin.isCapeOnClassic())
-                .putString("ArmSize", serializedSkin.getArmSize())
-                .putString("SkinColor", serializedSkin.getSkinColor())
                 .putBoolean("IsTrustedSkin", skin.isTrusted());
+            HumanSkinStorage.writeOptionalFields(skinTag, serializedSkin);
 
             List<AnimationData> animations = serializedSkin.getAnimations();
             if (!animations.isEmpty()) {
@@ -397,10 +390,6 @@ public interface IHuman extends InventoryHolder {
                         .putList("Colors", colors));
                 }
                 skinTag.putList("PieceTintColors", tintsTag);
-            }
-
-            if (!serializedSkin.getPlayFabId().isEmpty()) {
-                skinTag.putString("PlayFabId", serializedSkin.getPlayFabId());
             }
 
             human.getNbt().putCompound("Skin", skinTag);

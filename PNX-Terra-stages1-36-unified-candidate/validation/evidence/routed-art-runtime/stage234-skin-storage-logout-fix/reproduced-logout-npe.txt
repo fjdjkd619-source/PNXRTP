@@ -1,0 +1,29 @@
+[36m13:35:00[m [[33mmain[m] [[m[34mINFO[m[m] Opening server on 127.0.0.1:48213
+[36m13:35:00[m [[33mmain[m] [[m[34mINFO[m[m] Done (3.457s)! For help, type "help" or "?"
+[36m13:35:01[m [[33mmain[m] [[m[34mINFO[m[m] R16Fixture[/127.0.0.1:54867] logged in with entity uniqueId -9223372036854775807 at (world, 3.9604, 75.0, 4.3672)
+[36m13:35:05[m [[33mmain[m] [[m[34mINFO[m[m] R16Fixture joined the game
+[36m13:35:07[m [[33mmain[m] [[m[34mINFO[m[m] R16Fixture[/127.0.0.1:54867] logged out due to Session closed
+[36m13:35:07[m [[33mmain[m] [[m[1;31mERROR[m[m] Error ticking player R16Fixture
+java.lang.NullPointerException: Cannot invoke "String.getBytes(java.nio.charset.Charset)" because the return value of "org.cloudburstmc.protocol.bedrock.data.skin.Skin.getGeometryData()" is null
+	at org.powernukkitx.entity.IHuman.saveHumanEntity(IHuman.java:353)
+	at org.powernukkitx.entity.EntityHuman.saveNBT(EntityHuman.java:207)
+	at org.powernukkitx.Player.saveNBT(Player.java:4979)
+	at org.powernukkitx.Player.save(Player.java:5038)
+	at org.powernukkitx.Player.close(Player.java:4873)
+	at org.powernukkitx.Player.close(Player.java:4794)
+	at org.powernukkitx.Player.closeIfRequested(Player.java:1359)
+	at org.powernukkitx.Player.onUpdate(Player.java:3868)
+	at org.powernukkitx.level.Level.doTick(Level.java:2372)
+	at org.powernukkitx.level.Level.tickAndAdjustTickRate(Level.java:2112)
+	at org.powernukkitx.Server.checkTickUpdates(Server.java:1364)
+	at org.powernukkitx.Server.tick(Server.java:1503)
+	at org.powernukkitx.Server.tickProcessor(Server.java:1312)
+	at org.powernukkitx.Server.start(Server.java:1295)
+	at org.powernukkitx.Server.<init>(Server.java:832)
+	at org.powernukkitx.PowerNukkitX.main(PowerNukkitX.java:250)
+	at org.powernukkitx.JarStart.main(JarStart.java:20)
+[36m13:35:07[m [[33mmain[m] [[m[34mINFO[m[m] Stopping the server
+[36m13:35:07[m [[33mmain[m] [[m[34mINFO[m[m] Unloading level "world"
+[36m13:35:07[m [[33mmain[m] [[m[34mINFO[m[m] Unloading level "world"
+[36m13:35:07[m [[33mmain[m] [[m[34mINFO[m[m] Unloading level "world"
+[36m13:35:07[m [[33mmain[m] [[m[34mINFO[m[m] Stopping other threads

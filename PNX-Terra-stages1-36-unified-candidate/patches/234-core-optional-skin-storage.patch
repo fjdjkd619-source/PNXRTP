@@ -1,0 +1,138 @@
+diff --git a/src/main/java/org/powernukkitx/entity/HumanSkinStorage.java b/src/main/java/org/powernukkitx/entity/HumanSkinStorage.java
+new file mode 100644
+index 0000000..a473401
+--- /dev/null
++++ b/src/main/java/org/powernukkitx/entity/HumanSkinStorage.java
+@@ -0,0 +1,38 @@
++package org.powernukkitx.entity;
++
++import org.cloudburstmc.protocol.bedrock.data.skin.Skin;
++import org.powernukkitx.nbt.tag.CompoundTag;
++
++import java.nio.charset.StandardCharsets;
++
++/** Optional login skin fields are absent on valid classic skins. Preserve
++ * present fields verbatim and do not manufacture geometry or animation data. */
++final class HumanSkinStorage {
++    private HumanSkinStorage() {}
++
++    static void writeOptionalFields(CompoundTag tag, Skin skin) {
++        putStringIfPresent(tag, "CapeId", skin.getCapeId());
++        var cape = skin.getCapeData();
++        if (cape != null) {
++            tag.putByteArray("CapeData", cape.getImage())
++                    .putInt("CapeImageWidth", cape.getWidth())
++                    .putInt("CapeImageHeight", cape.getHeight());
++        }
++        putUtf8IfPresent(tag, "GeometryData", skin.getGeometryData());
++        putUtf8IfPresent(tag, "SkinAnimationData", skin.getAnimationData());
++        putStringIfPresent(tag, "ArmSize", skin.getArmSize());
++        putStringIfPresent(tag, "SkinColor", skin.getSkinColor());
++        String playFab = skin.getPlayFabId();
++        if (playFab != null && !playFab.isEmpty()) {
++            tag.putString("PlayFabId", playFab);
++        }
++    }
++
++    private static void putStringIfPresent(CompoundTag tag, String name, String value) {
++        if (value != null) tag.putString(name, value);
++    }
++
++    private static void putUtf8IfPresent(CompoundTag tag, String name, String value) {
++        if (value != null) tag.putByteArray(name, value.getBytes(StandardCharsets.UTF_8));
++    }
++}
+diff --git a/src/main/java/org/powernukkitx/entity/IHuman.java b/src/main/java/org/powernukkitx/entity/IHuman.java
+index 4ec6b36..7238da2 100644
+--- a/src/main/java/org/powernukkitx/entity/IHuman.java
++++ b/src/main/java/org/powernukkitx/entity/IHuman.java
+@@ -345,19 +345,12 @@ public interface IHuman extends InventoryHolder {
+                 .putInt("SkinImageWidth", serializedSkin.getSkinData().getWidth())
+                 .putInt("SkinImageHeight", serializedSkin.getSkinData().getHeight())
+                 .putString("ModelId", serializedSkin.getSkinId())
+-                .putString("CapeId", serializedSkin.getCapeId())
+-                .putByteArray("CapeData", serializedSkin.getCapeData().getImage())
+-                .putInt("CapeImageWidth", serializedSkin.getCapeData().getWidth())
+-                .putInt("CapeImageHeight", serializedSkin.getCapeData().getHeight())
+                 .putByteArray("SkinResourcePatch", serializedSkin.getSkinResourcePatch().getBytes(StandardCharsets.UTF_8))
+-                .putByteArray("GeometryData", serializedSkin.getGeometryData().getBytes(StandardCharsets.UTF_8))
+-                .putByteArray("SkinAnimationData", serializedSkin.getAnimationData().getBytes(StandardCharsets.UTF_8))
+                 .putBoolean("PremiumSkin", serializedSkin.isPremium())
+                 .putBoolean("PersonaSkin", serializedSkin.isPersona())
+                 .putBoolean("CapeOnClassicSkin", serializedSkin.isCapeOnClassic())
+-                .putString("ArmSize", serializedSkin.getArmSize())
+-                .putString("SkinColor", serializedSkin.getSkinColor())
+                 .putBoolean("IsTrustedSkin", skin.isTrusted());
++            HumanSkinStorage.writeOptionalFields(skinTag, serializedSkin);
+ 
+             List<AnimationData> animations = serializedSkin.getAnimations();
+             if (!animations.isEmpty()) {
+@@ -399,10 +392,6 @@ public interface IHuman extends InventoryHolder {
+                 skinTag.putList("PieceTintColors", tintsTag);
+             }
+ 
+-            if (!serializedSkin.getPlayFabId().isEmpty()) {
+-                skinTag.putString("PlayFabId", serializedSkin.getPlayFabId());
+-            }
+-
+             human.getNbt().putCompound("Skin", skinTag);
+         }
+     }
+diff --git a/src/test/java/org/powernukkitx/entity/HumanSkinStorageTest.java b/src/test/java/org/powernukkitx/entity/HumanSkinStorageTest.java
+new file mode 100644
+index 0000000..116d0b6
+--- /dev/null
++++ b/src/test/java/org/powernukkitx/entity/HumanSkinStorageTest.java
+@@ -0,0 +1,52 @@
++package org.powernukkitx.entity;
++
++import java.nio.charset.StandardCharsets;
++import java.util.Base64;
++import org.cloudburstmc.protocol.bedrock.data.skin.ImageData;
++import org.cloudburstmc.protocol.bedrock.data.skin.Skin;
++import org.jose4j.jwt.JwtClaims;
++import org.junit.jupiter.api.Test;
++import org.powernukkitx.nbt.tag.CompoundTag;
++import org.powernukkitx.network.process.auth.ClientSkinData;
++import org.powernukkitx.utils.SkinUtils;
++import static org.junit.jupiter.api.Assertions.*;
++
++class HumanSkinStorageTest {
++    @Test
++    void validClassicClientSkinWithoutOptionalGeometryAndAnimationCanBeSaved() {
++        var claims = new JwtClaims();
++        claims.setStringClaim("SkinId", "ClassicOptionalFieldsFixture");
++        claims.setClaim("SkinImageWidth", 64);
++        claims.setClaim("SkinImageHeight", 64);
++        claims.setStringClaim("SkinData", Base64.getEncoder().encodeToString(new byte[64 * 64 * 4]));
++        claims.setStringClaim("SkinResourcePatch", Base64.getEncoder().encodeToString(
++                "{\"geometry\":{\"default\":\"geometry.humanoid.custom\"}}".getBytes(StandardCharsets.UTF_8)));
++        Skin skin = ClientSkinData.readSkin(claims);
++        assertNotNull(skin);
++        assertTrue(SkinUtils.isValid(skin));
++        assertNull(skin.getGeometryData());
++        assertEquals("", skin.getAnimationData());
++        var nbt = new CompoundTag();
++        assertDoesNotThrow(() -> HumanSkinStorage.writeOptionalFields(nbt, skin));
++        assertFalse(nbt.contains("GeometryData"));
++        assertArrayEquals(new byte[0], nbt.getByteArray("SkinAnimationData"));
++    }
++
++    @Test
++    void presentOptionalSkinFieldsRemainByteExact() {
++        var skin = Skin.builder().skinId("PopulatedFixture")
++                .skinData(ImageData.of(64, 64, new byte[64 * 64 * 4]))
++                .skinResourcePatch("{\"geometry\":{\"default\":\"geometry.humanoid.custom\"}}")
++                .capeData(ImageData.EMPTY).capeId("cape-fixture")
++                .geometryData("{\"geometry\":\"цветок\"}").animationData("{\"anim\":\"🌸\"}")
++                .armSize("wide").skinColor("#C4B6D7").playFabId("local-fixture").build();
++        var nbt = new CompoundTag();
++        HumanSkinStorage.writeOptionalFields(nbt, skin);
++        assertArrayEquals(skin.getGeometryData().getBytes(StandardCharsets.UTF_8), nbt.getByteArray("GeometryData"));
++        assertArrayEquals(skin.getAnimationData().getBytes(StandardCharsets.UTF_8), nbt.getByteArray("SkinAnimationData"));
++        assertEquals("cape-fixture", nbt.getString("CapeId"));
++        assertEquals("local-fixture", nbt.getString("PlayFabId"));
++        assertEquals("#C4B6D7", nbt.getString("SkinColor"));
++        assertEquals("wide", nbt.getString("ArmSize"));
++    }
++}
