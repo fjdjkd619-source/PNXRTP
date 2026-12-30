@@ -93,5 +93,59 @@ def ivory_elephant_palace():
     supported_stair(v,7,1,7,-10,0,-8,3,CUT)
     for x in (-8,8):v.box(x,-7,-16,x,-4,-10,BOOK);v.set(x,-3,-13,LIGHT)
     v.goal('processional avenue',0,1,23);v.goal('west artisan workshop',-25,1,10);v.goal('east offering room',25,1,10);v.goal('belly gallery',0,20,7);v.goal('burial archive',0,-7,-11);v.goal('royal howdah canopy',0,45,6)
+    # Deep carved external elephant leg collars and saddle relief with layered stone borders.
+    for cx in (-12,12):
+        for cz in (-11,13):
+            for y in (4,10,16):
+                v.octagon(cx,cz,y,y,6,CUT,4)
+                for dx,dz in ((5,0),(-5,0),(0,5),(0,-5)):
+                    v.box(cx+dx-1,y+1,cz+dz-1,cx+dx+1,y+2,cz+dz+1,BRICK)
+                    v.set(cx+dx,y+3,cz+dz,GOLD)
+    for side in (-1,1):
+        for z in (-12,-6,0,6,12):
+            x=side*18
+            for y in (28,34):
+                v.box(x,y,z-2,x+side*2,y+1,z+2,CUT)
+                v.box(x+side*2,y+2,z-1,x+side*2,y+3,z+1,TEAL)
+                v.set(x+side*2,y+4,z,GOLD)
+    # Western ceremonial tapestry pavilion beside the existing ground artisan wing.
+    v.box(-36,0,-13,-23,0,-6,CUT);v.box(-36,1,-13,-23,10,-6,SAND)
+    v.box(-35,1,-12,-24,9,-7,AIR);v.box(-30,1,-7,-27,5,-4,AIR)
+    for x in (-35,-30,-24):
+        pillar(v,x,-13,1,11,COLUMN,GOLD)
+        v.box(x-1,10,-14,x+1,11,-12,BRICK)
+    for x in range(-37,-21):
+        y=12+round(5*(1-abs(x+29)/8))
+        v.box(x,y-2,-14,x,y,-5,TEAL)
+        v.box(x,y-1,-14,x,y,-14,IVORY)
+    v.box(-34,1,-11,-32,1,-8,WOOD);v.set(-33,2,-10,LIGHT)
+    v.box(-27,1,-11,-25,3,-8,BOOK)
+    v.box(-30,0,-7,-27,0,1,CUT);v.box(-30,1,-7,-27,4,1,AIR)
+    for x,z in ((-34,-8),(-25,-8)):
+        v.box(x-1,1,z-1,x+1,1,z+1,WOOD)
+        v.box(x-1,2,z-1,x-1,4,z+1,LOG)
+        v.box(x,3,z-1,x,3,z+1,'red_terracotta')
+    v.box(-32,1,-12,-28,3,-12,BOOK)
+    v.goal('western tapestry studio',-30,1,-9)
+    # East open incense garden with separate pillared processional canopy.
+    v.box(24,0,-14,36,0,-6,CUT)
+    for x in (25,35):
+        for z in (-13,-7):pillar(v,x,z,1,10,COLUMN,BRICK)
+    for z in (-13,-7):arch(v,30,1,z,4,8,1,IVORY,GOLD)
+    v.box(24,11,-14,36,11,-6,CUT)
+    for z in range(-14,-5):
+        y=12+round(3*(1-abs(z+10)/5))
+        v.box(24,y-2,z,36,y,z,BRICK)
+    for x in (27,33):
+        v.box(x-1,0,-12,x+1,0,-9,GARDEN);v.set(x,1,-10,LEAF)
+    v.box(28,0,-6,31,0,1,CUT);v.box(28,1,-6,31,4,1,AIR)
+    v.goal('eastern incense garden',30,1,-10)
+    # Extra connected burial recess, distinct from the Scorpion/Scarab layout.
+    v.box(-20,-9,-18,-9,-1,-5,DARK);v.box(-18,-7,-16,-10,-2,-7,AIR)
+    v.box(-18,-8,-16,-10,-8,-7,CUT)
+    v.box(-11,-7,-12,-8,-4,-9,AIR);v.box(-11,-8,-12,-8,-8,-9,CUT)
+    for z in (-15,-8):
+        pillar(v,-17,z,-7,-2,COLUMN,GOLD);v.box(-16,-7,z-1,-14,-6,z+1,IVORY);v.set(-15,-5,z,AMETHYST)
+    v.goal('royal genealogy alcove',-13,-7,-11)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
