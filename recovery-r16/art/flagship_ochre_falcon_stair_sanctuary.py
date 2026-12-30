@@ -18,7 +18,11 @@ def ochre_falcon_stair_sanctuary():
         for y in range(-7,h+1):
             rr=max(2,r-max(0,y)//4-(y+7)//9)
             x=cx+round(2*math.sin(y*.2+cx));z=cz+round(2*math.cos(y*.18+cz))
-            v.octagon(x,z,y,y,rr,REDSAND if y%5 else SANDSTONE)
+            for xx in range(x-rr-2,x+rr+3):
+                for zz in range(z-rr-2,z+rr+3):
+                    d=((xx-x)**2+(zz-z)**2)/(rr*rr)
+                    ridge=.11*math.sin(xx*.32+zz*.39+cx)+.08*math.cos(zz*.46+y*.18)+.05*math.sin(xx*.62-y*.2)
+                    if d<1+ridge:v.set(xx,y,zz,REDSAND if (xx+zz+y)%11 else SANDSTONE)
     v.box(-30,-3,-16,30,0,23,SANDSTONE)
     # Central rock-cut shrine with full stair to elevated interior and
     # massive winged falcon relief projecting from the sculpted stone.
@@ -144,6 +148,46 @@ def ochre_falcon_stair_sanctuary():
     v.box(-3,11,-7,3,11,-3,CUT);v.box(-3,12,-7,3,14,-3,AIR)
     for label,x,y,z in [('Pilgrim road',5,1,23),('Lower forecourt',0,1,15),('Caravan shelter',-23,1,11),('Tablet gallery',23,1,11),('Falcon stair',0,1,8),('Falcon inner shrine',0,12,-14),('Secret descent',0,1,25),('Hidden archive',0,-5,14)]:
         v.goal(label,x,y,z)
+    # Distinct carved side sanctuaries open at second terrace height, with
+    # multiple furnished bays and real graded stairs from the lower courts.
+    from architecture_study03 import supported_stair
+    for side in (-1,1):
+        cx=side*24
+        v.box(cx-7,7,-20,cx+7,7,-6,CUT)
+        v.box(cx-6,8,-19,cx+6,15,-7,AIR)
+        v.box(cx-7,8,-20,cx+7,15,-20,REDSAND)
+        v.box(cx-7,8,-20,cx-7,15,-6,SANDSTONE)
+        v.box(cx+7,8,-20,cx+7,15,-6,SANDSTONE)
+        for x in (cx-6,cx,cx+6):
+            pillar(v,x,-6,8,16,COLUMN,BRONZE)
+            v.box(x-1,16,-7,x+1,17,-5,SANDSTONE)
+        for x in (cx-3,cx+3):arch(v,x,8,-5,2,7,1,SANDSTONE,BRONZE)
+        v.box(cx-5,8,-7,cx+5,12,-5,AIR)
+        for z in (-18,-13,-9):
+            v.box(cx-5,8,z,cx-3,8,z+1,WOOD);v.set(cx-4,9,z,LANTERN)
+            v.box(cx+4,8,z,cx+5,11,z+1,BOOK)
+        mosaic(v,cx,-13,7,4,SANDSTONE,TERR)
+        v.box(cx-2,8,-19,cx+2,9,-18,BRONZE);v.set(cx,10,-19,AMETHYST)
+        v.box(cx-7,16,-20,cx+7,16,-6,REDSAND)
+        v.box(cx-8,17,-21,cx+8,17,-5,SANDSTONE)
+        supported_stair(v,cx-4,4,cx-4,-6,0,7,3,CUT)
+        v.goal('western falcon ritual archive' if side<0 else 'eastern sculptors carved studio',cx,8,-13)
+    # Graduated carved wing collar, layered architectural cornices and
+    # slender pilasters rather than broad unornamented stone.
+    for side in (-1,1):
+        for x in (9,17,25):
+            xx=side*x
+            v.box(xx-2,9,-6,xx+2,10,-4,SANDSTONE)
+            for dx in (-2,2):pillar(v,xx+dx,-4,11,20,COLUMN,BRONZE)
+            v.box(xx-2,21,-6,xx+2,22,-3,TERR)
+            v.box(xx-1,23,-4,xx+1,23,-3,SANDSTONE);v.set(xx,24,-3,GOLD)
+    # Real furnished low archive extension with a separate carved study.
+    v.box(6,-8,6,16,-1,16,SLATE);v.box(7,-5,7,15,-2,15,AIR)
+    v.box(7,-6,7,15,-6,15,SANDSTONE);v.box(5,-5,10,9,-2,12,AIR)
+    v.box(5,-6,10,9,-6,12,SANDSTONE)
+    for z in (8,14):pillar(v,14,z,-5,-2,COLUMN,BRONZE)
+    v.box(12,-5,9,13,-3,10,BOOK);v.box(12,-5,12,14,-5,13,WOOD);v.set(13,-4,13,LANTERN)
+    v.goal('hidden tablet interpretation chamber',10,-5,11)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
