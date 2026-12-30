@@ -1,0 +1,14 @@
+{
+  "scope": "actual explicit operator warmup command in private derived Quality32 early-fence candidate5 ordinary fresh new-world fixture, no real player or host",
+  "state": "TIMEOUT",
+  "verdict": "FAIL",
+  "center": null,
+  "seconds": 16.01,
+  "childExit": 1,
+  "completeProcessSeconds": null,
+  "pluginSHA256": "0228ef71ca2fc363041d97359dd9dd5928e08192d2b3a42fd16c04f765de832b",
+  "coreSHA256": "fcf5b0e389366c714c79f19bc2d8c192e96f15c07556869b089be780f33162ab",
+  "duplicateStartRejected": false,
+  "commandElapsedSeconds": null,
+  "error": ""
+}

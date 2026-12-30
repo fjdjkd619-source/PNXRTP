@@ -400,6 +400,9 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/165-core-controlled-generation-shutdown.patch"
   git -C "$PNX" apply --check "$ROOT/patches/169-core-legacy-view-boundary.patch"
   git -C "$PNX" apply "$ROOT/patches/169-core-legacy-view-boundary.patch"
+  # Stage181: fence ordinary durable generation physics before storage COMPLETE.
+  git -C "$PNX" apply --check "$ROOT/patches/181-core-ordinary-physics-publication-fence.patch"
+  git -C "$PNX" apply "$ROOT/patches/181-core-ordinary-physics-publication-fence.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"

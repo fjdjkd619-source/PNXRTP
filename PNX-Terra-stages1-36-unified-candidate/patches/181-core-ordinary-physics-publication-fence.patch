@@ -1,0 +1,93 @@
+diff --git a/src/main/java/org/powernukkitx/level/Level.java b/src/main/java/org/powernukkitx/level/Level.java
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -2283,7 +2283,7 @@
+                     }
+                     IChunk physical = getPhysicalChunkIfLoaded(queuedUpdate.block.getFloorX() >> 4,
+                             queuedUpdate.block.getFloorZ() >> 4);
+-                    if (physical instanceof Chunk concrete && concrete.isGenerationPublicationPending()) {
++                    if (physical instanceof Chunk concrete && defersOrdinaryChunkPhysics(concrete)) {
+                         if (deferredOrdinary == null) deferredOrdinary = new ArrayList<>();
+                         deferredOrdinary.add(queuedUpdate);
+                         continue;
+@@ -3204,7 +3204,7 @@
+         // This is the ordinary simulation path, not an owned generation
+         // effect. Do not advance scheduled/random clocks on held owners.
+         if (chunk instanceof Chunk concrete){
+-            if(concrete.isGenerationPublicationPending())return;
++            if(defersOrdinaryChunkPhysics(concrete))return;
+             if(concrete.hasDeferredBiomeSnowRefresh()&&requireProvider() instanceof LevelDBProvider weatherProvider)
+                 weatherProvider.refreshDeferredBiomeSnowState(chunk);
+         }
+@@ -8157,10 +8157,26 @@
+         }
+     }
+ 
++    /**
++     * Ordinary simulation must not enter a durable generator's unpublished
++     * terrain, including the interval after cross-chunk projection but before
++     * beginGenerationPublication(). Read COMPLETE first: the completion owner
++     * installs the publication flag before transitioning to COMPLETE. Owned
++     * native effect paths have their own explicit capabilities and bypass
++     * this ordinary tick gate.
++     */
++    static boolean defersOrdinaryChunkPhysics(Chunk chunk, boolean durableGenerator) {
++        return (durableGenerator && !chunk.isGenerationComplete()) || chunk.isGenerationPublicationPending();
++    }
++
++    private boolean defersOrdinaryChunkPhysics(Chunk chunk) {
++        return defersOrdinaryChunkPhysics(chunk, generator != null && generator.requiresDurableChunkPublication());
++    }
++
+     /** The chunk reference and actual position both participate; never force-load. */
+     private boolean isHeldActor(IChunk current,int x,int z){
+-        return current instanceof Chunk c && c.isGenerationPublicationPending()
+-                || getPhysicalChunkIfLoaded(x>>4,z>>4) instanceof Chunk p && p.isGenerationPublicationPending();
++        return current instanceof Chunk c && defersOrdinaryChunkPhysics(c)
++                || getPhysicalChunkIfLoaded(x>>4,z>>4) instanceof Chunk p && defersOrdinaryChunkPhysics(p);
+     }
+ 
+     private boolean isExactVerticalGravel(Entity actor){
+diff --git a/src/test/java/org/powernukkitx/level/OrdinaryGenerationPhysicsFenceTest.java b/src/test/java/org/powernukkitx/level/OrdinaryGenerationPhysicsFenceTest.java
+new file mode 100644
+--- /dev/null
++++ b/src/test/java/org/powernukkitx/level/OrdinaryGenerationPhysicsFenceTest.java
+@@ -0,0 +1,38 @@
++package org.powernukkitx.level;
++
++import org.junit.jupiter.api.Test;
++import org.powernukkitx.level.format.Chunk;
++import static org.junit.jupiter.api.Assertions.*;
++import static org.mockito.Mockito.*;
++
++/** Regression: adjacent published chunks must not run ordinary native effects
++ * on a Terra target between projection and the durable publication gate. */
++final class OrdinaryGenerationPhysicsFenceTest {
++    @Test void allOrdinaryPhysicsWaitsUntilDurablePublication() {
++        Chunk chunk=mock(Chunk.class);
++        when(chunk.isGenerationComplete()).thenReturn(false);
++        when(chunk.isGenerationPublicationPending()).thenReturn(false);
++        assertTrue(Level.defersOrdinaryChunkPhysics(chunk,true));
++        // COMPLETE is internal until the acknowledgement is committed.
++        when(chunk.isGenerationComplete()).thenReturn(true);
++        when(chunk.isGenerationPublicationPending()).thenReturn(true);
++        assertTrue(Level.defersOrdinaryChunkPhysics(chunk,true));
++        when(chunk.isGenerationPublicationPending()).thenReturn(false);
++        assertFalse(Level.defersOrdinaryChunkPhysics(chunk,true));
++    }
++    @Test void nonDurableGeneratorsKeepTheirLegacyRuleAndExplicitHolds() {
++        Chunk chunk=mock(Chunk.class);
++        assertFalse(Level.defersOrdinaryChunkPhysics(chunk,false));
++        when(chunk.isGenerationPublicationPending()).thenReturn(true);
++        assertTrue(Level.defersOrdinaryChunkPhysics(chunk,false));
++    }
++    @Test void completionStateMustBeReadBeforePublicationFlag() {
++        Chunk chunk=mock(Chunk.class);
++        when(chunk.isGenerationComplete()).thenReturn(true);
++        when(chunk.isGenerationPublicationPending()).thenReturn(true);
++        assertTrue(Level.defersOrdinaryChunkPhysics(chunk,true));
++        var order=inOrder(chunk);
++        order.verify(chunk).isGenerationComplete();
++        order.verify(chunk).isGenerationPublicationPending();
++    }
++}

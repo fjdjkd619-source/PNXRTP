@@ -1222,3 +1222,5 @@ Actual Quality32 initial test exact fresh5/5 durable286.63s phase,6567/6567 phys
 
 ## 2026-12-30 — Stage181 broader P0
 Exact Quality32 actual 25-target optional private warmup red 8/25 before target(1,1) ACK, 2349 prephysics expected cells; stopped raw independently shows 40 gravel/air/water changes, CRC-closed target envelope and no ACK. Proposed incomplete durable-generator ordinary simulation fence, preserves legacy and owned native effects, actual single-class JDK25 candidate5 fcf5b0e… and26 real Chunk state contracts PASS; wider actual + cold/strict + clean CI pending. No optional warmup promotion. [Evidence](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage181-early-ordinary-physics/README.md)
+
+Stage181 correction: first root-mirror incremental derivative failed startup missing scoped ceiling. Correct exact scoped candidate5B e5179a78… standalone patch181 applied after patch169. Actual25 repeat pending. Independent remote pilot red at401s journal J quota denied. No claim fixed yet.
