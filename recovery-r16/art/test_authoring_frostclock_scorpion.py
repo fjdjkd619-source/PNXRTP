@@ -25,7 +25,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'frostclock_guild_market':('frostclock_guild_market',[75,71,59],51796,22518,11,0,'bfd1cd1eb907cf63e4dccb204440b24fae2828cc','0daa7658aa6beb0498ac2a7d015f17e6b51d2f0096dd7909c264581686eeebce'),
-    'obsidian_scorpion_bastion':('obsidian_scorpion_bastion',[97,90,87],95622,74042,14,0,'c0d4c7ee565950d278126407f1228a732cdb0200','103e32423b58a15f574ba915277f6d99f6e5a119643d4376c35c87360e23aa21'),
+    'obsidian_scorpion_bastion':('obsidian_scorpion_bastion',[97,90,87],96486,74879,17,0,'9cadd351506be8681df7c9f958a87dc76a16563d','89431ac1f7cc678bce18bdb7283ed022c83aae75ad81de0c75698eeb8e62403d'),
 }
 
 def generate(key,module):
