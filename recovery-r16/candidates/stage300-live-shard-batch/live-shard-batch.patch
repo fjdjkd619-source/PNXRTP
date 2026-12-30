@@ -1,0 +1,141 @@
+diff --git a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
+@@ -257,7 +257,86 @@
+         }
+     }
+ 
+-    static final class Mutation {
++    /**
++     * Only WAL-owned live derived storage. The enclosing PlacementJournal holds
++     * its authority lock from preflight through WAL force and final publication.
++     * Group mutations in first-shard encounter order and materialize one shard at
++     * a time. No intermediate projection is observable, and the authoritative
++     * frame sequence remains unchanged.
++     */
++    private record LiveBatch(Map<Path,List<Mutation>> groups,Map<Path,Long> incoming) {}
++
++    private LiveBatch liveBatchPlan(List<Mutation> mutations)throws IOException {
++        if(!rebuildableWalLive||unpublishedRecovery)
++            throw new IOException("Live batch requires ordinary WAL-owned derived index");
++        var groups=new java.util.LinkedHashMap<Path,List<Mutation>>();
++        var incoming=new HashMap<Path,Long>();
++        for(Mutation m:mutations){
++            validateIdentity(m.family,m.key);validateValue(m.value);
++            Path p=shardPath(m.family,shardId(m.family,m.key));
++            groups.computeIfAbsent(p,ignored->new ArrayList<>()).add(m);
++            try{incoming.merge(p,Integer.BYTES*2L+m.key.getBytes(StandardCharsets.UTF_8).length+(long)m.value.length,Math::addExact);}
++            catch(ArithmeticException overflow){throw new IOException("Live batch size estimate overflow",overflow);}
++        }
++        return new LiveBatch(groups,incoming);
++    }
++
++    private TreeMap<String,byte[]> materializeLiveBatch(Path path,List<Mutation> mutations)throws IOException {
++        validateShardPath(path);
++        TreeMap<String,byte[]> shard=readShard(path);
++        for(Mutation m:mutations){
++            if(m.onlyIfAbsent){
++                byte[] old=shard.putIfAbsent(m.key,m.value);
++                if(old!=null&&!java.util.Arrays.equals(old,m.value))
++                    throw new IOException("Live batch existing immutable owner differs: "+m.family);
++            }else shard.put(m.key,m.value);
++        }
++        if(shard.size()>MAX_SHARD_ENTRIES)throw new JournalCapacityException("Live batch shard entry quota");
++        return shard;
++    }
++
++    void preflightRebuildableLiveBatch(List<Mutation> mutations)throws IOException {
++        var plan=liveBatchPlan(mutations);
++        var gate=JournalShardGate.acquireForBatch(plan.incoming);
++        try{
++            lock.lock();
++            try{
++                ensureOpen();
++                long projected=totalBytes;
++                List<JournalDiskBudget.Lease> admitted=new ArrayList<>();
++                try{
++                    for(var entry:plan.groups.entrySet()){
++                        Path path=entry.getKey();
++                        long old=JournalFileSystem.exists(path)?Files.size(path):0L;
++                        long size=HEADER_BYTES+encodedPayloadLength(materializeLiveBatch(path,entry.getValue()))+TRAILER_BYTES;
++                        if(old>projected||size>MAX_TOTAL_BYTES-projected)
++                            throw new JournalCapacityException("Live batch replacement peak quota");
++                        Path parent=path.getParent();Files.createDirectories(parent);
++                        admitted.add(JournalDiskBudget.reserveCommitted(parent,Math.max(0L,size-old)));
++                        try(var temporary=JournalDiskBudget.reserveTransient(parent,size)){
++                            Objects.requireNonNull(temporary,"Live batch temporary reservation");
++                        }
++                        projected=projected-old+size;
++                    }
++                }finally{for(var admission:admitted)admission.close();}
++            }finally{lock.unlock();}
++        }finally{gate.close();}
++    }
++
++    void publishRebuildableLiveBatch(List<Mutation> mutations)throws IOException {
++        var plan=liveBatchPlan(mutations);
++        var gate=JournalShardGate.acquireForBatch(plan.incoming);
++        try{
++            lock.lock();
++            try{
++                ensureOpen();
++                for(var entry:plan.groups.entrySet())
++                    publishShard(entry.getKey(),materializeLiveBatch(entry.getKey(),entry.getValue()));
++            }finally{lock.unlock();}
++        }finally{gate.close();}
++    }
++
++    static final class Mutation {
+         private final String family;
+         private final String key;
+         private final byte[] value;
+diff --git a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -474,8 +474,9 @@
+                 history.ensureEncodedBatchCapacity(frames);
+                 JournalDiskBudget.Lease admission=JournalDiskBudget.reserveCommitted(path,frameBytes);
+                 try {
+-                    placementStore.preflightBatch(ordered);
+-                    // appendFrameGroup owns the lease from this point.
++                    if(finalTargets==null)placementStore.preflightBatch(ordered);
++                    else placementStore.preflightRebuildableLiveBatch(ordered);
++                    // appendFrameGroup owns the lease from this point.
+                     var transferred=admission;admission=null;
+                     appendBoundedFrameGroup(frames,frameBytes,transferred);
+                 } finally { if(admission!=null)admission.close(); }
+@@ -480,15 +481,25 @@
+                     appendBoundedFrameGroup(frames,frameBytes,transferred);
+                 } finally { if(admission!=null)admission.close(); }
+                 try {
+-                    for(var item:prepared) {
+-                        String id=item.record.key().stableId();
+-                        appendToPlacementStore(id,appendPlacementToHistory(item.payload,item.storedValue));
+-                        placementCount++;
+-                        publishEntitySpawnOwners(id,item.record);
+-                        if (finalTargets == null) publishTargetPlacementIndexes(item.mutations);
+-                        else publishLastTargetPlacementIndexes(item.mutations,finalTargets);
+-                    }
+-                    nextSequence=sequence;
++                    if(finalTargets!=null){
++                        // All precise thin locations are checked against the actual spool
++                        // before publishing any index row. The WAL is already forced.
++                        for(var item:prepared)
++                            appendPlacementToHistory(item.payload,item.storedValue);
++                        placementStore.publishRebuildableLiveBatch(ordered);
++                        placementCount+=prepared.size();
++                        retainedEntityOwnerCount=projectedOwnerCount;
++                        for(var mutation:ordered)if(JournalTargetIndex.isLinkMutation(mutation))retainedTargetIndexEntries++;
++                    }else{
++                        for(var item:prepared) {
++                            String id=item.record.key().stableId();
++                            appendToPlacementStore(id,appendPlacementToHistory(item.payload,item.storedValue));
++                            placementCount++;
++                            publishEntitySpawnOwners(id,item.record);
++                            publishTargetPlacementIndexes(item.mutations);
++                        }
++                    }
++                    nextSequence=sequence;
+                 } catch(IOException|RuntimeException|Error failure) {
+                     poisoned=true;throw failure;
+                 }
