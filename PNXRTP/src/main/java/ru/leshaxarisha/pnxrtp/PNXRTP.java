@@ -1,6 +1,12 @@
 package ru.leshaxarisha.pnxrtp;
 
 import org.iq80.leveldb.DBIterator;
+import org.iq80.leveldb.ReadOptions;
+import org.powernukkitx.level.format.Chunk;
+import org.powernukkitx.level.format.ChunkFinalizationState;
+import org.powernukkitx.level.format.IChunk;
+import org.powernukkitx.level.generator.ChunkGenerationState;
+import org.powernukkitx.level.generator.PermanentGenerationException;
 import org.powernukkitx.Player;
 import org.powernukkitx.block.Block;
 import org.powernukkitx.command.Command;
@@ -10,7 +16,6 @@ import org.powernukkitx.level.Level;
 import org.powernukkitx.level.Location;
 import org.powernukkitx.level.Position;
 import org.powernukkitx.level.format.leveldb.LevelDBProvider;
-import org.powernukkitx.level.format.leveldb.LevelDBStorage;
 import org.powernukkitx.level.util.LevelDBKeyUtil;
 import org.powernukkitx.plugin.PluginBase;
 
@@ -24,7 +29,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
 import java.util.Locale;
@@ -35,45 +39,78 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.LinkedHashMap;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Comparator;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.RejectedExecutionException;
 
-/** PNXRTP for PowerNukkitX 3.0.6 / API 3.0.6. */
+/** PNXRTP for the audited custom P121 PowerNukkitX (Java 25). */
 public class PNXRTP extends PluginBase {
     private static final int HISTORY_LIMIT = 5;
     private static final int MIN_RTP_DISTANCE = 512;
     private static final int RTP_ATTEMPTS = 40;
     private static final int DEFAULT_AVOID_PLAYERS = 50;
     private static final int DEFAULT_COOLDOWN_SECONDS = 60;
-    private static final int DEFAULT_GENERATION_RADIUS = 1000;
+    private static final int DEFAULT_GENERATION_RADIUS = 128;
+    private static final int MAX_PENDING = 2;
+    private static final int MAX_CANDIDATES = 24;
+    private static final int MAX_TRACKED_PLAYERS = 32;
+    private static final int MAX_OBSERVED_CACHE = 4096;
+    private static final int RTP_INDEX_SAMPLE = 8192;
+    private static final int RTP_INDEX_SCAN_LIMIT = 500_000;
+    private static final long SEEN_TTL_NANOS = TimeUnit.MINUTES.toNanos(2);
+    private static final long RETRY_TTL_NANOS = TimeUnit.SECONDS.toNanos(30);
+    private enum Mode { TRAVEL, SPAWN }
+    private record Motion(double x, double z, double dx, double dz) {}
+    private record Target(Level level, PrefetchPlanner.Coord coord) {}
+    private record Probe(Level level, long epoch, Map<PrefetchPlanner.Coord,StoredChunkCheck.Result> results) {}
+    private record Flight(CompletableFuture<Boolean> result, long startedNanos, AtomicInteger dispatch) {}
     private static final int MAX_GENERATION_RADIUS = 10000;
 
     private final Map<String, WorldIndex> indexes = new ConcurrentHashMap<>();
     private final Map<UUID, Map<String, Deque<SavedPoint>>> history = new ConcurrentHashMap<>();
     private final Map<UUID, Long> cooldowns = new ConcurrentHashMap<>();
-    private final AtomicBoolean generatorTaskRunning = new AtomicBoolean(false);
-
+    private final ExecutorService reads = new ThreadPoolExecutor(1,1,0L,TimeUnit.MILLISECONDS,
+            new ArrayBlockingQueue<>(1), r -> {
+                Thread t = new Thread(r,"PNXRTP-storage-probe");
+                t.setDaemon(true);
+                return t;
+            },new ThreadPoolExecutor.AbortPolicy());
     private File dataFolder;
     private File configFile;
-    private File progressFile;
     private File historyFile;
     private final Properties config = new Properties();
 
     private volatile boolean generating;
     private volatile boolean paused;
     private volatile boolean autoPaused;
-    private Level generationLevel;
+    private volatile boolean disabling;
+    private volatile Level generationLevel;
+    private Mode mode = Mode.TRAVEL;
     private int generationRadius = DEFAULT_GENERATION_RADIUS;
     private int speed = 1;
-    private int ring;
-    private int side;
-    private int offset;
-    private long skippedExistingChunks;
-    private long requestAttempts;
-    private long acceptedRequests;
-    private long rejectedRequests;
-    private long finishedQueueEntries;
-    private long tickCounter;
-    private final Set<Long> pendingChunks = ConcurrentHashMap.newKeySet();
+    private int lead = 2;
+    private int firstPlayer;
+    private volatile long epoch;
+    private long tickCounter, lastIssuedTick;
+    private long requestAttempts, completedRequests, failedRequests, persistedObservations, runtimeReadySkips;
+    private String waitReason = "остановлен";
+    private final Map<Target,Flight> pending = new LinkedHashMap<>();
+    private final FailureCircuit failures = new FailureCircuit();
+    private final LinkedHashMap<Target,Long> observed = new LinkedHashMap<>(128,.75f,true);
+    private final LinkedHashMap<Target,Long> retry = new LinkedHashMap<>(128,.75f,true);
+    private final Map<UUID,Motion> motion = new HashMap<>();
+    private PrefetchPlanner.SpawnCursor spawnCursor;
+    private final Deque<PrefetchPlanner.Coord> spawnBatch = new ArrayDeque<>();
+    private CompletableFuture<Probe> probe;
+    private final Set<PrefetchPlanner.Coord> activeCorridor = new HashSet<>();
 
     @Override
     public void onEnable() {
@@ -83,23 +120,23 @@ public class PNXRTP extends PluginBase {
             return;
         }
         configFile = new File(dataFolder, "config.properties");
-        progressFile = new File(dataFolder, "rtpgen-progress.txt");
         historyFile = new File(dataFolder, "rtp-history.txt");
         loadConfig();
-        loadProgress();
         loadHistory();
-        getLogger().info("PNXRTP 1.1.0 enabled for PowerNukkitX API 3.0.6");
-        Level defaultLevel = getServer().getDefaultLevel();
-        if (defaultLevel != null) buildIndex(defaultLevel);
+        getLogger().info("PNXRTP 1.2.0: bounded directional pre-generation; idle until /rtpgen start");
+        getServer().getScheduler().scheduleRepeatingTask(this,this::generatorTick,20);
     }
 
     @Override
     public void onDisable() {
-        if (generating) {
-            generating = false;
-            getServer().getScheduler().cancelTask(this);
-        }
-        saveProgress();
+        generating = false;
+        disabling = true;
+        invalidatePlan();
+        getServer().getScheduler().cancelTask(this);
+        reads.shutdownNow();
+        // Never cancel shared core demands. Only stop our producer; the kernel
+        // controls generation completion, suspension and shutdown rollback.
+        pending.clear();
         saveHistory();
         savePluginConfig();
     }
@@ -126,10 +163,10 @@ public class PNXRTP extends PluginBase {
             return true;
         }
         if (args.length > 0 && args[0].equalsIgnoreCase("status")) {
-            WorldIndex index = sender instanceof Player p ? indexes.get(worldKey(p.getLevel())) : null;
+            WorldIndex index = sender instanceof Player p ? indexes.get(indexKey(p.getLevel())) : null;
             sender.sendMessage("§e----- PNXRTP -----");
-            sender.sendMessage("§eИндекс мира: " + (index == null ? "§cне запущен" : index.building ? "§eстроится" : "§aготов"));
-            if (index != null) sender.sendMessage("§eСохранённых чанков в индексе: §f" + index.chunks.size());
+            sender.sendMessage("§eИндекс мира: " + (index == null ? "§cне запущен" : index.building ? "§eстроится" : "§aвыборка готова"));
+            if (index != null) sender.sendMessage("§eКандидатов RTP в ограниченной выборке: §f" + index.chunks.size());
             sender.sendMessage("§eГенератор: " + (generating ? paused ? "§eпауза" : "§aработает" : "§cостановлен"));
             sender.sendMessage("§eПамять контейнера/JVM: §f" + memoryPercent() + "%");
             return true;
@@ -159,10 +196,14 @@ public class PNXRTP extends PluginBase {
             player.sendMessage("§eПодожди ещё " + ((next - now + 999) / 1000) + " сек. перед следующим RTP.");
             return;
         }
-        WorldIndex index = indexes.get(world);
-        if (index == null || index.building) {
+        WorldIndex index = indexes.get(indexKey(level));
+        if (index == null || index.building || index.chunks.isEmpty()
+                || System.nanoTime() - index.updatedNanos > TimeUnit.MINUTES.toNanos(10)) {
             buildIndex(level);
-            player.sendMessage("§eИндекс сохранённых чанков ещё строится. Попробуй /rtp немного позже.");
+            WorldIndex current=indexes.get(indexKey(level));
+            player.sendMessage(current!=null&&!current.building&&current.chunks.isEmpty()
+                    ?"§cВ проверенной ограниченной выборке пока нет подходящих сохранённых чанков."
+                    :"§eИндекс сохранённых чанков ещё строится. Попробуй /rtp немного позже.");
             return;
         }
         List<Long> chunks = index.chunks;
@@ -188,6 +229,10 @@ public class PNXRTP extends PluginBase {
 
             // create=false is essential: RTP must never generate a new chunk.
             if (!level.loadChunk(chunkX, chunkZ, false)) continue;
+            if (!(level.getChunkIfLoaded(chunkX,chunkZ) instanceof Chunk ready)
+                    || !ready.isStorageResolved() || ready.getFinalizationState()!=ChunkFinalizationState.DONE
+                    || ready.hasPersistentGenerationPublicationHold() || ready.isGenerationPublicationPending()
+                    || ready.isDiscarded()) continue;
             int groundY = level.getHighestBlockAt(x, z) - 1;
             int feetY = groundY + 1;
             if (feetY < level.getMinHeight() || feetY + 1 >= level.getMaxHeight()) continue;
@@ -233,241 +278,358 @@ public class PNXRTP extends PluginBase {
         return false;
     }
 
+    /** Lazy bounded RTP reservoir. Never scan world storage during server startup
+     * or use VERSION alone as proof that a chunk completed generation. */
     private void buildIndex(Level level) {
-        String key = worldKey(level);
+        String key = indexKey(level);
         WorldIndex existing = indexes.get(key);
-        if (existing != null && (existing.building || !existing.chunks.isEmpty())) return;
+        if (existing != null && (existing.building
+                || System.nanoTime()-existing.updatedNanos < TimeUnit.SECONDS.toNanos(30))) return;
+        // Limit cached worlds as well as coordinates (no startup full-world copies).
+        if (indexes.size() >= 4 && existing == null) {
+            indexes.entrySet().removeIf(e -> !e.getValue().building
+                    && System.nanoTime()-e.getValue().updatedNanos > TimeUnit.MINUTES.toNanos(10));
+            if (indexes.size() >= 4) return;
+        }
         WorldIndex index = new WorldIndex();
         index.building = true;
-        indexes.put(key, index);
-        CompletableFuture.runAsync(() -> {
-            List<Long> found = new ArrayList<>();
-            DBIterator iterator = null;
-            try {
-                if (!(level.getProvider() instanceof LevelDBProvider provider)) {
-                    throw new IllegalStateException("World provider is not LevelDBProvider");
-                }
-                LevelDBStorage storage = provider.getStorage();
-                byte[] template = LevelDBKeyUtil.VERSION.getKey(0, 0, provider.getDimensionData());
-                byte typeByte = template[template.length - 1];
-                iterator = storage.getDb().iterator();
-                iterator.seekToFirst();
-                while (iterator.hasNext()) {
-                    Map.Entry<byte[], byte[]> entry = iterator.next();
-                    byte[] keyBytes = entry.getKey();
-                    if (keyBytes.length != template.length || keyBytes[keyBytes.length - 1] != typeByte) continue;
-                    boolean dimensionMatches = true;
-                    for (int i = 8; i < keyBytes.length - 1; i++) {
-                        if (keyBytes[i] != template[i]) { dimensionMatches = false; break; }
+        indexes.put(key,index);
+        try {
+            reads.execute(() -> {
+                var found = new ArrayList<Long>(RTP_INDEX_SAMPLE);
+                long seen = 0;
+                try {
+                    if (!(level.getProvider() instanceof LevelDBProvider provider) || level.isClosing()) return;
+                    var db = provider.getStorage().getDb();
+                    var dim = provider.getDimensionData();
+                    byte[] template = LevelDBKeyUtil.CHUNK_FINALIZED_STATE.getKey(0,0,dim);
+                    try (var snapshot = db.getSnapshot()) {
+                        var opts = new ReadOptions().snapshot(snapshot).fillCache(false).verifyChecksums(true);
+                        try (DBIterator it = db.iterator(opts)) {
+                            it.seekToFirst();
+                            for (int checked = 0; checked < RTP_INDEX_SCAN_LIMIT && it.hasNext()
+                                    && !Thread.currentThread().isInterrupted() && !level.isClosing(); checked++) {
+                                var entry = it.next(); byte[] k = entry.getKey(), v = entry.getValue();
+                                if (k.length != template.length || v.length != 4
+                                        || ByteBuffer.wrap(v).order(ByteOrder.LITTLE_ENDIAN).getInt() != 2) continue;
+                                boolean match = true;
+                                for (int i=8;i<k.length;i++) if (k[i]!=template[i]) { match=false; break; }
+                                if (!match) continue;
+                                var pos = ByteBuffer.wrap(k).order(ByteOrder.LITTLE_ENDIAN);
+                                int x = pos.getInt(), z = pos.getInt();
+                                long slot = ThreadLocalRandom.current().nextLong(++seen);
+                                if (slot < RTP_INDEX_SAMPLE) {
+                                    var c = new PrefetchPlanner.Coord(x,z);
+                                    if (StoredChunkCheck.inspect(db,opts,dim,c) != StoredChunkCheck.Result.PERSISTED_DONE) continue;
+                                    if (found.size() < RTP_INDEX_SAMPLE) found.add(c.packed());
+                                    else found.set((int)slot,c.packed());
+                                }
+                            }
+                        }
                     }
-                    if (!dimensionMatches) continue;
-                    ByteBuffer buffer = ByteBuffer.wrap(keyBytes).order(ByteOrder.LITTLE_ENDIAN);
-                    int x = buffer.getInt();
-                    int z = buffer.getInt();
-                    found.add(pack(x, z));
+                    index.chunks = List.copyOf(found);
+                    getLogger().info("PNXRTP RTP sample: "+found.size()+" checked finalized coordinates (bounded, not exhaustive)");
+                } catch (Exception e) {
+                    getLogger().warning("PNXRTP RTP sample failed: "+e.getMessage());
+                } finally {
+                    index.updatedNanos = System.nanoTime();
+                    index.building = false;
                 }
-            } catch (Throwable error) {
-                getLogger().error("PNXRTP: failed to scan saved chunk index for " + key, error);
-            } finally {
-                if (iterator != null) {
-                    iterator.close();
-                }
-            }
-            found.sort(Long::compare);
-            index.chunks = List.copyOf(found);
-            index.chunkSet = Set.copyOf(found);
-            index.building = false;
-            getLogger().info("PNXRTP: indexed " + found.size() + " saved chunk records in world " + key);
-        });
+            });
+        } catch (RejectedExecutionException e) {
+            indexes.remove(key,index);
+        }
     }
 
     private void handleGeneratorCommand(CommandSender sender, String[] args) {
         if (args.length == 0 || args[0].equalsIgnoreCase("status")) {
-            sendGeneratorStatus(sender);
-            return;
+            sendGeneratorStatus(sender); return;
         }
         switch (args[0].toLowerCase(Locale.ROOT)) {
             case "start" -> startGenerator(sender);
             case "stop" -> {
-                if (!generating) { sender.sendMessage("§eГенератор уже остановлен."); return; }
                 stopGenerator(false);
-                sender.sendMessage("§cГенерация остановлена. Прогресс сохранён.");
+                sender.sendMessage("§eНовые запросы остановлены; уже выданные ядру завершаются штатно.");
             }
             case "pause" -> {
-                if (!generating) { sender.sendMessage("§eГенератор не запущен."); return; }
-                paused = true;
-                autoPaused = false;
-                saveProgress();
-                sender.sendMessage("§eГенерация приостановлена.");
+                paused = true; autoPaused = false; invalidatePlan();
+                sender.sendMessage("§eНовые запросы приостановлены.");
             }
             case "resume" -> {
-                if (!generating) { startGenerator(sender); return; }
-                paused = false;
-                autoPaused = false;
-                sender.sendMessage("§aГенерация продолжена.");
+                if (!generating) startGenerator(sender);
+                else { paused = autoPaused = false; failures.reset(); sender.sendMessage("§aГенерация продолжена."); }
             }
-            case "radius" -> setRadius(sender, args);
-            case "speed" -> setSpeed(sender, args);
-            case "world" -> selectGeneratorWorld(sender, args);
+            case "mode" -> {
+                if (args.length < 2) { sender.sendMessage("§eРежим: "+mode+"; /rtpgen mode travel|spawn"); return; }
+                try {
+                    mode = Mode.valueOf(args[1].toUpperCase(Locale.ROOT));
+                    config.setProperty("generator.mode",mode.name().toLowerCase(Locale.ROOT));
+                    resetPlan(); savePluginConfig();
+                    sender.sendMessage("§aРежим: "+mode);
+                } catch (IllegalArgumentException ex) { sender.sendMessage("§cРежим travel или spawn."); }
+            }
+            case "radius" -> setRadius(sender,args);
+            case "speed" -> setSpeed(sender,args);
+            case "world" -> selectGeneratorWorld(sender,args);
             case "reset" -> {
-                if (generating) stopGenerator(false);
-                ring = side = offset = 0;
-                requestAttempts = acceptedRequests = rejectedRequests = finishedQueueEntries = skippedExistingChunks = 0;
-                pendingChunks.clear();
-                saveProgress();
-                sender.sendMessage("§aПрогресс генератора сброшен.");
+                if (!pending.isEmpty()) { sender.sendMessage("§cДождись завершения уже выданных запросов."); return; }
+                stopGenerator(false); resetPlan(); observed.clear(); retry.clear();
+                requestAttempts = completedRequests = failedRequests = persistedObservations = runtimeReadySkips = 0;
+                sender.sendMessage("§aСчётчики сброшены; мир не удалялся.");
             }
-            default -> sender.sendMessage("§eКоманды: /rtpgen start|stop|pause|resume|status|radius <число>|speed <1-4>|world|reset");
+            default -> sender.sendMessage("§e/rtpgen start|stop|pause|resume|status|mode travel|spawn|radius|speed|world|reset");
         }
     }
 
     private void startGenerator(CommandSender sender) {
         if (generating) {
-            if (paused) { paused = false; autoPaused = false; sender.sendMessage("§aГенерация продолжена."); }
-            else sender.sendMessage("§eГенератор уже работает.");
-            return;
+            paused = autoPaused = false; failures.reset();
+            sender.sendMessage("§aГенератор работает."); return;
         }
-        generationLevel = resolveGeneratorWorld();
-        if (generationLevel == null) { sender.sendMessage("§cВыбранный мир не загружен или не найден. Используй /rtpgen world <имя>."); return; }
-        generationRadius = intConfig(worldKey(generationLevel), "generator-radius", generationRadius, 100, MAX_GENERATION_RADIUS);
-        speed = intConfig(worldKey(generationLevel), "generator-speed", speed, 1, 4);
-        if (!worldEnabled(worldKey(generationLevel), "generator-enabled", true)) {
-            sender.sendMessage("§cГенератор отключён для этого мира в конфигурации.");
-            return;
+        Level selected = resolveGeneratorWorld();
+        if (selected == null || selected.isClosing() || !(selected.getProvider() instanceof LevelDBProvider)) {
+            sender.sendMessage("§cТребуется загруженный мир с LevelDB."); return;
         }
-        int memory = memoryPercent();
-        if (memory >= 85) {
-            sender.sendMessage("§cПамять уже выше 85%. Сначала снизь нагрузку или перезапусти сервер.");
-            return;
+        if (generationLevel != selected) { generationLevel = selected; resetPlan(); }
+        generationRadius = intConfig(worldKey(selected),"generator-radius",generationRadius,32,MAX_GENERATION_RADIUS);
+        speed = intConfig(worldKey(selected),"generator-speed",speed,1,4);
+        lead = intConfig(worldKey(selected),"generator-lead",lead,1,4);
+        if (!worldEnabled(worldKey(selected),"generator-enabled",true)) {
+            sender.sendMessage("§cГенерация отключена для выбранного мира."); return;
         }
-        generating = true;
-        paused = false;
-        autoPaused = false;
-        tickCounter = 0;
-        if (generatorTaskRunning.compareAndSet(false, true)) {
-            getServer().getScheduler().scheduleRepeatingTask(this, this::generatorTick, 20);
-        }
-        saveProgress();
-        sender.sendMessage("§aГенерация запущена. Безопасный режим: " + speed + " запрос(а) на интервал.");
+        if (memoryPercent() >= 85) { sender.sendMessage("§cПамять выше 85%, запрос не выдан."); return; }
+        generating = true; paused = autoPaused = false; failures.reset();
+        waitReason = "ожидание"; tickCounter = 0; lastIssuedTick = -4;
+        sender.sendMessage("§aРежим "+mode+"; максимум "+MAX_PENDING+" собственных незавершённых запросов. "
+                +(mode==Mode.TRAVEL?"Без движущихся игроков территория не расширяется.":"Радиус спавна: "+generationRadius+" блоков."));
     }
 
+    private void invalidatePlan() { epoch++; motion.clear(); activeCorridor.clear(); }
+    private void resetPlan() {
+        invalidatePlan(); spawnCursor = null; spawnBatch.clear(); firstPlayer = 0;
+    }
     private void stopGenerator(boolean automatic) {
-        generating = false;
-        paused = false;
-        autoPaused = automatic;
-        generatorTaskRunning.set(false);
-        getServer().getScheduler().cancelTask(this);
-        saveProgress();
+        generating = false; paused = false; autoPaused = automatic;
+        invalidatePlan(); waitReason = automatic ? "ошибка ядра/хранилища" : "остановлен";
     }
 
-    private void generatorTick() {
-        if (!generating || paused || generationLevel == null) return;
-        int memory = memoryPercent();
-        if (memory >= 85) {
-            getLogger().warning("RTPGen stopped: memory reached " + memory + "%");
-            stopGenerator(true);
-            return;
-        }
-        if (memory >= 75) {
-            paused = true;
-            autoPaused = true;
-            saveProgress();
-            getLogger().warning("RTPGen paused: memory reached " + memory + "%");
-            return;
-        }
-        tickCounter++;
-        int interval = memory >= 65 ? Math.max(2, 4 / speed) : Math.max(1, 2 / speed);
-        if (tickCounter % interval != 0) return;
-
-        updateFinishedChunks();
-        WorldIndex index = indexes.get(worldKey(generationLevel));
-        if (index == null || index.building) return;
-        int maxRing = (generationRadius + 15) / 16;
-        Position spawn = generationLevel.getSpawnLocation();
-        int centerX = spawn.getFloorX() >> 4;
-        int centerZ = spawn.getFloorZ() >> 4;
-        for (int checked = 0; checked < 64; checked++) {
-        int oldRing = ring;
-        int oldSide = side;
-        int oldOffset = offset;
-        int dx;
-        int dz;
-        if (ring == 0) {
-            dx = 0; dz = 0; ring = 1;
-        } else {
-            switch (side) {
-                case 0 -> { dx = ring; dz = -ring + offset; }
-                case 1 -> { dx = ring - offset; dz = ring; }
-                case 2 -> { dx = -ring; dz = ring - offset; }
-                default -> { dx = -ring + offset; dz = -ring; }
-            }
-            offset++;
-            if (offset >= ring * 2) {
-                offset = 0;
-                side++;
-                if (side >= 4) { side = 0; ring++; }
-            }
-        }
-        if (ring > maxRing + 1) {
-            getLogger().info("RTPGen reached configured radius.");
-            stopGenerator(false);
-            return;
-        }
-        int blockX = dx * 16 + 8;
-        int blockZ = dz * 16 + 8;
-        if ((long) blockX * blockX + (long) blockZ * blockZ > (long) generationRadius * generationRadius) {
-            saveProgress();
-            continue;
-        }
-        long packed = pack(centerX + dx, centerZ + dz);
-        if (index.chunkSet.contains(packed)) {
-            skippedExistingChunks++;
-            if (requestAttempts % 25 == 0) saveProgress();
-            continue;
-        }
-        if (generationLevel.isChunkGenerating(centerX + dx, centerZ + dz)) {
-            saveProgress();
-            continue;
-        }
-        requestAttempts++;
-        generationLevel.generateChunk(centerX + dx, centerZ + dz);
-        if (generationLevel.isChunkGenerating(centerX + dx, centerZ + dz)) {
-            acceptedRequests++;
-            pendingChunks.add(packed);
-        } else {
-            rejectedRequests++;
-            // Restore the exact cursor so a queue-full request is retried, not skipped.
-            ring = oldRing;
-            side = oldSide;
-            offset = oldOffset;
-        }
-        if (requestAttempts % 25 == 0) saveProgress();
-        return;
+    private static void remember(LinkedHashMap<Target,Long> cache,Target t,long ttl) {
+        cache.put(t,System.nanoTime()+ttl);
+        while (cache.size()>MAX_OBSERVED_CACHE) cache.remove(cache.keySet().iterator().next());
+    }
+    private static boolean fresh(LinkedHashMap<Target,Long> cache,Target t) {
+        Long until=cache.get(t);
+        if(until==null)return false;
+        if(until-System.nanoTime()<=0){cache.remove(t);return false;}
+        return true;
     }
 
-    }
-    private void updateFinishedChunks() {
-        if (pendingChunks.isEmpty() || generationLevel == null) return;
-        WorldIndex index = indexes.get(worldKey(generationLevel));
-        for (Long packed : new ArrayList<>(pendingChunks)) {
-            int x = (int) (packed >> 32);
-            int z = (int) (long) packed;
-            if (!generationLevel.isChunkGenerating(x, z)) {
-                pendingChunks.remove(packed);
-                finishedQueueEntries++;
-                if (index != null) {
-                    List<Long> current = index.chunks;
-                    if (!current.contains(packed)) {
-                        List<Long> updated = new ArrayList<>(current);
-                        updated.add(packed);
-                        index.chunks = List.copyOf(updated);
-                        Set<Long> updatedSet = new java.util.HashSet<>(index.chunkSet);
-                        updatedSet.add(packed);
-                        index.chunkSet = Set.copyOf(updatedSet);
+    private void collectFinished() {
+        var it=pending.entrySet().iterator();
+        while(it.hasNext()) {
+            var entry=it.next(); var flight=entry.getValue(); var result=flight.result();
+            // The level scheduler may drop a queued task during unload. Only an
+            // undispatched wrapper may be retired; an entered native demand is
+            // never cancelled or overwritten by the producer.
+            if(entry.getKey().level().isClosing() && flight.dispatch().compareAndSet(0,2)) result.complete(false);
+            if(!result.isDone())continue;
+            Target target=entry.getKey(); it.remove();
+            try {
+                if(Boolean.TRUE.equals(result.getNow(false))) {
+                    completedRequests++; failures.reset();
+                    // Runtime publication observed, not a promise of disk persistence.
+                    // Brief retry gap lets the native durable write/readback settle.
+                    remember(retry,target,TimeUnit.SECONDS.toNanos(2));
+                } else {
+                    failedRequests++; remember(retry,target,RETRY_TTL_NANOS);
+                }
+            } catch (RuntimeException error) {
+                failedRequests++; remember(retry,target,RETRY_TTL_NANOS);
+                Throwable cause=error instanceof CompletionException && error.getCause()!=null?error.getCause():error;
+                if(cause instanceof PermanentGenerationException) {
+                    getLogger().error("PNXRTP paused: core reported permanent generation failure",cause);
+                    stopGenerator(true);
+                } else {
+                    getLogger().warning("PNXRTP chunk request failed (30s backoff): "+cause);
+                    if(failures.failed()) {
+                        paused=true;autoPaused=false;invalidatePlan();
+                        waitReason="три последовательные ошибки ядра; новые запросы остановлены";
+                        getLogger().warning("PNXRTP failure circuit opened: three consecutive native request failures; diagnose before /rtpgen resume");
                     }
                 }
             }
         }
+        if (!pending.isEmpty()) {
+            for (var entry:pending.entrySet()) {
+                // A slow future is not cancelled/replaced: that would abandon a
+                // live native request and let plugin pressure grow without bound.
+                if (System.nanoTime()-entry.getValue().startedNanos() > TimeUnit.MINUTES.toNanos(5)) {
+                    waitReason="ядро ещё обрабатывает запрос >5 мин; новый не форсируется";
+                    break;
+                }
+            }
+        }
+    }
+
+    private List<PrefetchPlanner.Coord> planned(Level level) {
+        if(mode==Mode.SPAWN){
+            if(spawnCursor==null){
+                var p=level.getSpawnLocation();
+                spawnCursor=new PrefetchPlanner.SpawnCursor(p.getFloorX()>>4,p.getFloorZ()>>4,generationRadius);
+            }
+            if(spawnBatch.isEmpty())spawnBatch.addAll(spawnCursor.batch(MAX_CANDIDATES,128));
+            return List.copyOf(spawnBatch);
+        }
+        var players=getServer().getOnlinePlayers().values().stream()
+                .filter(p->p.spawned&&p.isOnline()&&p.getLevel()==level)
+                .sorted(Comparator.comparing(Player::getUniqueId)).limit(MAX_TRACKED_PLAYERS).toList();
+        var rows=new ArrayList<List<PrefetchPlanner.Coord>>(players.size());
+        var online=new HashSet<UUID>();
+        for(Player p:players){
+            UUID id=p.getUniqueId(); online.add(id);
+            double x=p.getX(),z=p.getZ(); Motion old=motion.get(id);
+            double dx=old==null?0:x-old.x(),dz=old==null?0:z-old.z();
+            // Ignore jump between unrelated positions. No gaze-only expansion.
+            boolean moving=Math.hypot(dx,dz)>=.75&&Math.hypot(dx,dz)<=96;
+            if(moving&&Math.hypot(old.dx(),old.dz())>0&&dx*old.dx()+dz*old.dz()>0){
+                dx=.7*dx+.3*old.dx();dz=.7*dz+.3*old.dz();
+            }
+            if(!moving){dx=0;dz=0;}
+            motion.put(id,new Motion(x,z,dx,dz));
+            rows.add(PrefetchPlanner.ahead(x,z,dx,dz,p.getViewDistance(),lead));
+        }
+        motion.keySet().retainAll(online);
+        return PrefetchPlanner.mergeFair(rows,firstPlayer,MAX_CANDIDATES);
+    }
+
+    private void generatorTick() {
+        try {
+            collectFinished();
+            Probe ready=null;
+            if(probe!=null&&probe.isDone()){
+                try{ready=probe.getNow(null);}catch(RuntimeException e){
+                    getLogger().warning("PNXRTP read-only storage check failed: "+e);
+                    paused=true;autoPaused=false;waitReason="ошибка проверки LevelDB; /rtpgen resume после диагностики";
+                }finally{probe=null;}
+            }
+            if(!generating||paused&&!autoPaused||disabling)return;
+            Level level=generationLevel;
+            if(level==null||level.isClosing()||!getServer().getLevels().containsValue(level)){
+                stopGenerator(true);return;
+            }
+            int memory=memoryPercent(); float tps=getServer().getTicksPerSecondAverage();
+            if(memory>=75||tps<18f){
+                autoPaused=paused=true;waitReason="автопауза: память "+memory+"%, TPS "+tps;invalidatePlan();return;
+            }
+            if(autoPaused){
+                if(memory>=65||tps<19f)return;
+                paused=autoPaused=false;
+            }
+            tickCounter++;
+            // Recompute corridor each second even while a storage probe is in flight.
+            var wanted=planned(level); activeCorridor.clear();activeCorridor.addAll(wanted);
+            if(mode==Mode.SPAWN&&spawnCursor!=null&&spawnCursor.exhausted()&&spawnBatch.isEmpty()){
+                stopGenerator(false);getLogger().info("PNXRTP: requested spawn area has verified persisted finalization records.");return;
+            }
+            if(wanted.isEmpty()){waitReason="нет движущихся игроков / цель пуста";return;}
+            int interval=memory>=65?Math.max(4,8/speed):Math.max(1,4/speed);
+            int cap=memory>=65?1:MAX_PENDING;
+            var center=wanted.getFirst();
+            var d=level.getChunkGenerationDiagnostic(center.x(),center.z());
+            // Player-driven work wins. Diagnostic counts are advisory; the hard
+            // plugin cap remains effective even if concurrent native counts change.
+            if(d.pendingCount()>32||d.suspended()>8||d.inFlightCount()>2){
+                waitReason="приоритет игроков: очередь ядра="+d.pendingCount()+", suspended="+d.suspended();return;
+            }
+            if(ready!=null&&ready.level()==level&&ready.epoch()==epoch){
+                for(var entry:ready.results().entrySet()){
+                    var coord=entry.getKey();var target=new Target(level,coord);
+                    if(!activeCorridor.contains(coord))continue;
+                    switch(entry.getValue()){
+                        case PERSISTED_DONE -> {
+                            if(!fresh(observed,target))persistedObservations++;
+                            remember(observed,target,SEEN_TTL_NANOS);
+                            if(mode==Mode.SPAWN)spawnBatch.remove(coord);
+                        }
+                        case HOLD,INVALID -> {
+                            // Never bypass durable publication holds or malformed
+                            // storage metadata. Administrator may recover/restart.
+                            paused=true;autoPaused=false;waitReason="LevelDB: "+entry.getValue()+" "+coord;
+                            getLogger().warning("PNXRTP: "+waitReason);return;
+                        }
+                        case MISSING,INCOMPLETE -> {
+                            if(pending.size()>=cap||pending.containsKey(target)||fresh(retry,target))continue;
+                            if(level.isChunkGenerating(coord.x(),coord.z()))continue;
+                            IChunk loaded=level.getPhysicalChunkIfLoaded(coord.x(),coord.z());
+                            if(loaded instanceof Chunk chunk&&!chunk.isDiscarded()&&chunk.isGenerationComplete()
+                                    &&!chunk.isGenerationPublicationPending()&&chunk.isLightingReady()){
+                                runtimeReadySkips++;remember(retry,target,TimeUnit.SECONDS.toNanos(5));continue;
+                            }
+                            // Exactly one new request per tick, never call syncGenerate or join.
+                            if(tickCounter-lastIssuedTick<interval)continue;
+                            issue(target);lastIssuedTick=tickCounter;firstPlayer++; // rotate queue owner after issued request
+                            waitReason="выдан запрос "+coord;
+                            return;
+                        }
+                    }
+                }
+            }
+            if(tickCounter-lastIssuedTick<interval||pending.size()>=cap||probe!=null){waitReason="ограничение частоты/незавершённых запросов";return;}
+            var examine=new ArrayList<PrefetchPlanner.Coord>(MAX_CANDIDATES);
+            for(var c:wanted){
+                Target t=new Target(level,c);
+                if(pending.containsKey(t)||fresh(retry,t))continue;
+                if(fresh(observed,t)){if(mode==Mode.SPAWN)spawnBatch.remove(c);continue;}
+                if(level.isChunkGenerating(c.x(),c.z()))continue;
+                examine.add(c);
+                if(examine.size()==MAX_CANDIDATES)break;
+            }
+            if(examine.isEmpty()){waitReason="готовые/занятые чанки";return;}
+            final long planEpoch=epoch;final List<PrefetchPlanner.Coord> snapshot=List.copyOf(examine);
+            probe=CompletableFuture.supplyAsync(()->readStorage(level,planEpoch,snapshot),reads);
+            waitReason="проверка LevelDB";
+        }catch(RejectedExecutionException e){waitReason="занят ограниченный работник LevelDB";}
+        catch(RuntimeException e){paused=true;autoPaused=false;waitReason="ошибка планировщика";getLogger().error("PNXRTP prefetch paused",e);}
+    }
+
+    private static Probe readStorage(Level level,long epoch,List<PrefetchPlanner.Coord> coords){
+        if(level.isClosing()||!(level.getProvider() instanceof LevelDBProvider provider))
+            throw new IllegalStateException("Selected Level is closing or is not LevelDB");
+        var db=provider.getStorage().getDb();
+        var map=new LinkedHashMap<PrefetchPlanner.Coord,StoredChunkCheck.Result>();
+        try(var snapshot=db.getSnapshot()){
+            var opts=new ReadOptions().snapshot(snapshot).fillCache(false).verifyChecksums(true);
+            for(var c:coords){
+                if(level.isClosing()||Thread.currentThread().isInterrupted())throw new IOException("Storage probe cancelled");
+                map.put(c,StoredChunkCheck.inspect(db,opts,provider.getDimensionData(),c));
+            }
+        }catch(IOException e){throw new CompletionException(e);}
+        return new Probe(level,epoch,map);
+    }
+
+    private void issue(Target target){
+        var result=new CompletableFuture<Boolean>();
+        var flight=new Flight(result,System.nanoTime(),new AtomicInteger());
+        pending.put(target,flight);requestAttempts++;
+        long requestEpoch=epoch;
+        // Request entry is serialized by the level owner. No waits, forced
+        // chunk completion by plugin, direct database writes, or fake success.
+        try{
+            target.level().getScheduler().scheduleTask(this,()->{
+                if(!flight.dispatch().compareAndSet(0,1))return;
+                if(disabling||!generating||paused||epoch!=requestEpoch||generationLevel!=target.level()||target.level().isClosing()){
+                    result.complete(false);return;
+                }
+                try{
+                    target.level().requestChunkGenerationToState(target.coord().x(),target.coord().z(),ChunkGenerationState.COMPLETE)
+                            .whenComplete((chunk,error)->{
+                                if(error!=null)result.completeExceptionally(error);
+                                else result.complete(chunk instanceof Chunk c&&!c.isDiscarded()&&c.isGenerationComplete()
+                                        &&!c.isGenerationPublicationPending()&&c.isLightingReady());
+                            });
+                }catch(RuntimeException e){result.completeExceptionally(e);}
+            });
+        }catch(RuntimeException e){result.completeExceptionally(e);}
     }
 
     private void selectGeneratorWorld(CommandSender sender, String[] args) {
@@ -492,12 +654,11 @@ public class PNXRTP extends PluginBase {
             return;
         }
         if (generating) stopGenerator(false);
-        generationLevel = found;
-        generationRadius = intConfig(worldKey(found), "generator-radius", generationRadius, 100, MAX_GENERATION_RADIUS);
+        generationLevel = found; resetPlan();
+        generationRadius = intConfig(worldKey(found), "generator-radius", generationRadius, 32, MAX_GENERATION_RADIUS);
         speed = intConfig(worldKey(found), "generator-speed", speed, 1, 4);
         config.setProperty("generator.world", found.getFolderName());
         savePluginConfig();
-        saveProgress();
         sender.sendMessage("§aМир генератора выбран: §f" + worldKey(found));
     }
 
@@ -512,17 +673,16 @@ public class PNXRTP extends PluginBase {
     }
 
     private void setRadius(CommandSender sender, String[] args) {
-        if (args.length < 2) { sender.sendMessage("§eИспользование: /rtpgen radius <100-10000>"); return; }
+        if (args.length < 2) { sender.sendMessage("§eИспользование: /rtpgen radius <32-10000>"); return; }
         try {
             int value = Integer.parseInt(args[1]);
-            if (value < 100 || value > MAX_GENERATION_RADIUS) throw new NumberFormatException();
-            generationRadius = value;
+            if (value < 32 || value > MAX_GENERATION_RADIUS) throw new NumberFormatException();
+            generationRadius = value; resetPlan();
             config.setProperty("generator.radius", String.valueOf(value));
             if (generationLevel != null) config.setProperty("world." + worldKey(generationLevel) + ".generator-radius", String.valueOf(value));
             savePluginConfig();
-            saveProgress();
-            sender.sendMessage("§aРадиус генерации: " + value + " блоков.");
-        } catch (NumberFormatException e) { sender.sendMessage("§cУкажи число от 100 до 10000."); }
+                sender.sendMessage("§aРадиус генерации: " + value + " блоков.");
+        } catch (NumberFormatException e) { sender.sendMessage("§cУкажи число от 32 до 10000."); }
     }
 
     private void setSpeed(CommandSender sender, String[] args) {
@@ -539,19 +699,13 @@ public class PNXRTP extends PluginBase {
     }
 
     private void sendGeneratorStatus(CommandSender sender) {
-        sender.sendMessage("§e----- RTPGen -----");
-        sender.sendMessage("§eСтатус: " + (generating ? paused ? autoPaused ? "§6Автопауза" : "§eПауза" : "§aРаботает" : "§cОстановлен"));
-        sender.sendMessage("§eМир: §f" + (generationLevel == null ? getServer().getDefaultLevel() == null ? "нет" : worldKey(getServer().getDefaultLevel()) : worldKey(generationLevel)));
-        sender.sendMessage("§eРадиус: §f" + generationRadius + " блоков");
-        sender.sendMessage("§eСкорость: §f" + speed + " (1-4)");
-        sender.sendMessage("§eПропущено существующих чанков: §f" + skippedExistingChunks);
-        sender.sendMessage("§eПозиция спирали: §fкольцо " + ring + ", сторона " + side + ", смещение " + offset);
-        sender.sendMessage("§eПопыток запросов: §f" + requestAttempts);
-        sender.sendMessage("§eПринято очередью: §f" + acceptedRequests);
-        sender.sendMessage("§eОтклонено/не подтверждено: §f" + rejectedRequests);
-        sender.sendMessage("§eВ обработке по наблюдению: §f" + pendingChunks.size());
-        sender.sendMessage("§eВышли из очереди (завершение не гарантирует сохранение): §f" + finishedQueueEntries);
-        sender.sendMessage("§eПамять контейнера/JVM: §f" + memoryPercent() + "%");
+        sender.sendMessage("§e----- RTPGen 1.2 -----");
+        sender.sendMessage("§eСтатус: "+(generating?paused?"§eПауза":"§aРаботает":"§cОстановлен")+" §7"+waitReason);
+        sender.sendMessage("§eМир: "+worldKey(generationLevel)+" §eРежим: "+mode+"; radius="+generationRadius+"; lead="+lead);
+        sender.sendMessage("§eЗапросы ядру: "+requestAttempts+"; COMPLETE+lighting без hold: "+completedRequests+"; ошибок/отмен: "+failedRequests);
+        sender.sendMessage("§eПодтверждённые записи DONE в LevelDB (наблюдения, не уникальный итог мира): "+persistedObservations
+                +"; готовые в памяти: "+runtimeReadySkips);
+        sender.sendMessage("§eНезавершённые собственные запросы: "+pending.size()+"/"+MAX_PENDING+"; память "+memoryPercent()+"%; TPS "+getServer().getTicksPerSecondAverage());
     }
 
     private int memoryPercent() {
@@ -578,14 +732,20 @@ public class PNXRTP extends PluginBase {
         config.clear();
         config.setProperty("generator.radius", String.valueOf(DEFAULT_GENERATION_RADIUS));
         config.setProperty("generator.speed", "1");
+        config.setProperty("generator.mode", "travel");
+        config.setProperty("generator.lead", "2");
         config.setProperty("rtp.cooldown-seconds", String.valueOf(DEFAULT_COOLDOWN_SECONDS));
         config.setProperty("rtp.avoid-player-distance", String.valueOf(DEFAULT_AVOID_PLAYERS));
         if (configFile.exists()) {
             try (var in = Files.newInputStream(configFile.toPath())) { config.load(in); }
             catch (IOException e) { getLogger().warning("Could not load config.properties: " + e.getMessage()); }
         }
-        generationRadius = parseInt(config.getProperty("generator.radius"), DEFAULT_GENERATION_RADIUS, 100, MAX_GENERATION_RADIUS);
+        generationRadius = parseInt(config.getProperty("generator.radius"), DEFAULT_GENERATION_RADIUS, 32, MAX_GENERATION_RADIUS);
         speed = parseInt(config.getProperty("generator.speed"), 1, 1, 4);
+        lead = parseInt(config.getProperty("generator.lead"), 2, 1, 4);
+        try { mode=Mode.valueOf(config.getProperty("generator.mode","travel").toUpperCase(Locale.ROOT)); }
+        catch(IllegalArgumentException ignored){mode=Mode.TRAVEL;}
+        resetPlan();
         savePluginConfig();
     }
 
@@ -602,7 +762,7 @@ public class PNXRTP extends PluginBase {
 
     private int intConfig(String world, String setting, int fallback, int min, int max) {
         return parseInt(config.getProperty("world." + world + "." + setting,
-                config.getProperty("rtp." + setting, String.valueOf(fallback))), fallback, min, max);
+                config.getProperty(setting.startsWith("generator-") ? "generator."+setting.substring(10) : "rtp."+setting, String.valueOf(fallback))), fallback, min, max);
     }
 
     private int cooldownSeconds(String world) {
@@ -612,29 +772,6 @@ public class PNXRTP extends PluginBase {
     private static int parseInt(String value, int fallback, int min, int max) {
         try { return Math.max(min, Math.min(max, Integer.parseInt(value))); }
         catch (Exception ignored) { return fallback; }
-    }
-
-    private void loadProgress() {
-        if (!progressFile.exists()) return;
-        try (BufferedReader in = Files.newBufferedReader(progressFile.toPath(), StandardCharsets.UTF_8)) {
-            ring = Integer.parseInt(in.readLine());
-            side = Integer.parseInt(in.readLine());
-            offset = Integer.parseInt(in.readLine());
-            requestAttempts = Long.parseLong(in.readLine());
-            acceptedRequests = Long.parseLong(in.readLine());
-            rejectedRequests = Long.parseLong(in.readLine());
-        } catch (Exception e) {
-            ring = side = offset = 0;
-            requestAttempts = acceptedRequests = rejectedRequests = 0;
-            getLogger().warning("Could not load generator progress; starting from spawn.");
-        }
-    }
-
-    private void saveProgress() {
-        if (progressFile == null) return;
-        try (BufferedWriter out = Files.newBufferedWriter(progressFile.toPath(), StandardCharsets.UTF_8)) {
-            out.write(ring + "\n" + side + "\n" + offset + "\n" + requestAttempts + "\n" + acceptedRequests + "\n" + rejectedRequests + "\n");
-        } catch (IOException e) { getLogger().error("Could not save generator progress", e); }
     }
 
     private void loadHistory() {
@@ -672,8 +809,8 @@ public class PNXRTP extends PluginBase {
         return level == null ? "unknown" : level.getFolderName().replaceAll("[^A-Za-z0-9._-]", "_");
     }
 
-    private static long pack(int x, int z) {
-        return ((long) x << 32) | (z & 0xffffffffL);
+    private static String indexKey(Level level) {
+        return worldKey(level)+"/"+level.getDimension()+"/"+level.getId();
     }
 
     private boolean isUnsafe(Block block) {
@@ -687,7 +824,7 @@ public class PNXRTP extends PluginBase {
     private static final class WorldIndex {
         volatile boolean building;
         volatile List<Long> chunks = List.of();
-        volatile Set<Long> chunkSet = Set.of();
+        volatile long updatedNanos;
     }
 
     private static final class SavedPoint {

@@ -1,14 +1,61 @@
-PNXRTP 1.1.0 - PowerNukkitX API 3.0.6
+PNXRTP 1.2.0 — отдельный плагин для модифицированного PNXRTP / PNX P121 (Java 25).
+Не заменяет ядро PowerNukkitX, Terra или адаптер. Не проверен на неизменённом официальном PNX 3.0.6.
 
-This source targets the PowerNukkitX 3.0.6 API (commit c574993).
-Build it inside the existing Maven project using the same PowerNukkitX dependency/systemPath configuration that was used for PNXRTP 1.0.0.
+Установка (сервер остановлен):
+  1. Установить ровно одну версию PNXRTP.jar в plugins/; старую копию хранить вне plugins/.
+  2. ОБЯЗАТЕЛЬНО mkdir -p plugins/PNXRTP до запуска immutable-base-v1.
+     Не создавать/перемещать файлы или каталоги непосредственно в plugins/ во время работы:
+     идентичность Terra включает отметку родительского каталога адаптера.
+  3. Запустить сборку штатно; плагин не создаёт предгенерацию автоматически.
+     После запуска /rtpgen start для начала. /rtpgen status для диагностики.
+     Ничего не удалять из существующего мира и не отключать проверку engine identity.
 
-Important implementation notes:
-- RTP builds a per-world index from LevelDB VERSION records asynchronously.
-- RTP only selects indexed chunks and calls loadChunk(x,z,false), so it does not intentionally create chunks.
-- The index is a startup snapshot. Chunks generated after the scan are not automatically inserted into that snapshot in this version; restart or re-indexing is needed before RTP can select them.
-- The generator sends one request at a conservative interval and checks isChunkGenerating before/after. PNX does not expose a per-request completion callback through the API used here, so counters are labeled as attempts/queue acceptance rather than confirmed completed chunks.
-- Memory uses cgroup v2/v1 when visible, otherwise falls back to JVM heap. It slows at 65%, pauses at 75%, and stops at 85%.
-- Generator world is currently the server default world. Per-world enable flags and RTP settings can be added in config.properties as world.<folder>.<setting>.
+Режимы:
+  /rtpgen mode travel    (по умолчанию)
+  /rtpgen start          передняя узкая полоса за текущей видимостью движущихся игроков.
+  /rtpgen stop           прекращает новые запросы (уже выданные ядром идут штатно).
+  /rtpgen pause|resume   ручное управление выдачей.
+  /rtpgen mode spawn     отдельно, явно: небольшой круг вокруг спавна.
+  /rtpgen radius 128    радиус только spawn, 32..10000 блоков, не размер travel.
+  /rtpgen speed 1..4    минимальный интервал между запросами 4..1 секунд;
+                        не гарантия такой скорости генерации.
+  /rtpgen world <мир>    выбрать загруженный мир с LevelDB.
+  /rtpgen reset          сброс счётчиков/плана; без удаления мира, только когда наши futures завершены.
+  /rtp                   старая безопасная функция телепорта: выборка сохранённых DONE,
+                        без намеренной генерации новых чанков; первый вызов готовит выборку.
 
-Do not replace the server jar. Only replace the plugin source/resource and rebuild PNXRTP.
+Travel использует действительное перемещение, а не поворот камеры. Стоящий игрок или
+отсутствие игроков не порождает новые цели; телепорт/скачок >96 блоков в секунду
+не превращается в запросы по пути. Два разных маршрута чередуются, общие цели объединяются.
+Предпочтительно для сервера на 3 CPU/6 GiB; область не генерируется спиралью без команды.
+generator.lead=2 (1..4) регулирует глубину полосы; скорость вышележащего ядра не искусственно ускоряется.
+
+Ограничения нагрузки:
+  - максимум 24 координаты на чтение; одна фоновая операция LevelDB и очередь на 1;
+  - максимум 2 собственных незавершённых запросов нативному генератору, 1 при памяти >=65%;
+  - не более одного нового запроса за интервал; при TPS<18 или памяти>=75% автопауза,
+    возобновление после снижения памяти <65% и TPS>=19;
+  - активные запросы игроков не дублируются; очередь ядра >32, suspended>8 или
+    inFlight>2 останавливает новые фоновые запросы, не меняет лимиты ядра;
+  - нет syncGenerateChunk, ожидания future на тике, прямых записей LevelDB, подмены COMPLETE;
+  - наблюдаемое завершение требует native COMPLETE+lighting без publication pending;
+  - после остановки/паузы ядро само завершает ранее выданные запросы; три последовательные ошибки ядра
+    открывают circuit breaker, необходима диагностика перед ручным /rtpgen resume.
+  - две небольшие ограниченные TTL-выборки, не копия всего мира.
+  - прежний rtpgen-progress.txt не уничтожается и его спиральный курсор не принимается
+    как доказательство готовности. В режиме spawn после перезапуска проверяются реальные
+    данные; уже записанные DONE пропускаются. Счётчики относятся к текущему процессу.
+
+Хранилище:
+  Чтение snapshot с проверкой версии, точного CHUNK_FINALIZED_STATE, актуальных миграций
+  и отсутствия publication hold/незавершённой фазы. VERSION сам по себе недостаточен.
+  При обнаружении hold/невалидных метаданных пауза, не обход восстановления.
+  Статус "DONE в LevelDB" — наблюдение записи из snapshot, не количество уникальных
+  готовых чанков и не независимая проверка fsync/WAL/физических блоков.
+  RTP больше не строит огромный индекс при запуске. Только по /rtp, ограниченная
+  выборка максимум 8192 координат и 500000 записей DB за скан; она не исчерпывающая.
+
+Сборка: JAVA_HOME=/path/jdk25 ./build-p121.sh /path/to/exact/powernukkitx.jar
+Артефакт: target-p121/PNXRTP-1.2.0-P121.jar
+Контрактные тесты включены; реальный клиент Bedrock/два игрока на Nexuz и гарантированная
+скорость прохождения маршрута требуют отдельного теста. Это не готовность всего сервера.

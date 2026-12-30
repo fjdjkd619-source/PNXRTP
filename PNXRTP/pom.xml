@@ -6,11 +6,12 @@
 
     <groupId>ru.leshaxarisha</groupId>
     <artifactId>PNXRTP</artifactId>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
 
     <properties>
-        <maven.compiler.release>21</maven.compiler.release>
+        <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <pnx.core.jar>${user.home}/storage/downloads/powernukkitx.jar</pnx.core.jar>
     </properties>
 
     <dependencies>
@@ -19,7 +20,7 @@
             <artifactId>server-local</artifactId>
             <version>3.0.6-SNAPSHOT</version>
             <scope>system</scope>
-            <systemPath>${user.home}/storage/downloads/powernukkitx.jar</systemPath>
+            <systemPath>${pnx.core.jar}</systemPath>
         </dependency>
     </dependencies>
 

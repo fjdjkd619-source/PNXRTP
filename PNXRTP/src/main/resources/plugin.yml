@@ -1,6 +1,6 @@
 name: PNXRTP
 main: ru.leshaxarisha.pnxrtp.PNXRTP
-version: 1.1.0
+version: 1.2.0
 api: "3.0.6"
 load: POSTWORLD
 author: Lesha x Arisha
@@ -12,8 +12,8 @@ commands:
     usage: /rtp
     permission: pnxrtp.use
   rtpgen:
-    description: Manage gradual world generation
-    usage: /rtpgen <start|stop|pause|resume|status|radius|speed|world|reset>
+    description: Manage bounded directional or manual spawn generation
+    usage: /rtpgen <start|stop|pause|resume|status|mode|radius|speed|world|reset>
     permission: pnxrtp.admin
 
 permissions:
