@@ -1,0 +1,630 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_gilded_artificer_vault_labyrinth",
+    "name": "Gilded Artificer Vault Labyrinth",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "gilded_artificer_vault_labyrinth:forge",
+      "version": 1,
+      "chest": {
+        "name": "Artificer western forge credits",
+        "pos": [
+          -24,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "gilded_artificer_vault_labyrinth-forge-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "gilded_artificer_vault_labyrinth-forge-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 13,
+          "chance": 7500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "gilded_artificer_vault_labyrinth-forge-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Artificer Forge Credits",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "gilded_artificer_vault_labyrinth:forge:v1",
+        "Entries": [
+          {
+            "Id": "gilded_artificer_vault_labyrinth-forge-iron_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_artificer_vault_labyrinth-forge-copper_ingot",
+            "Slot": 13,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_artificer_vault_labyrinth-forge-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Artificer Forge Credits"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gilded_artificer_vault_labyrinth:enamel",
+      "version": 1,
+      "chest": {
+        "name": "Artificer eastern enamel archive",
+        "pos": [
+          24,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "gilded_artificer_vault_labyrinth-enamel-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "gilded_artificer_vault_labyrinth-enamel-lapis_lazuli",
+          "item": "minecraft:lapis_lazuli",
+          "slot": 13,
+          "chance": 8000,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "gilded_artificer_vault_labyrinth-enamel-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Enamel Archive",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "gilded_artificer_vault_labyrinth:enamel:v1",
+        "Entries": [
+          {
+            "Id": "gilded_artificer_vault_labyrinth-enamel-gold_ingot",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_artificer_vault_labyrinth-enamel-lapis_lazuli",
+            "Slot": 13,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:lapis_lazuli",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_artificer_vault_labyrinth-enamel-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Enamel Archive"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gilded_artificer_vault_labyrinth:inspection",
+      "version": 1,
+      "chest": {
+        "name": "Artificer clockwork inspection",
+        "pos": [
+          0,
+          20,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "gilded_artificer_vault_labyrinth-inspection-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "gilded_artificer_vault_labyrinth-inspection-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 13,
+          "chance": 8000,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "gilded_artificer_vault_labyrinth-inspection-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "gilded_artificer_vault_labyrinth:inspection:v1",
+        "Entries": [
+          {
+            "Id": "gilded_artificer_vault_labyrinth-inspection-paper",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_artificer_vault_labyrinth-inspection-copper_ingot",
+            "Slot": 13,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_artificer_vault_labyrinth-inspection-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gilded_artificer_vault_labyrinth:first_seal",
+      "version": 1,
+      "chest": {
+        "name": "Artificer first seal treasury",
+        "pos": [
+          0,
+          -7,
+          -13
+        ]
+      },
+      "entries": [
+        {
+          "id": "gilded_artificer_vault_labyrinth-first_seal-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 4,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "gilded_artificer_vault_labyrinth-first_seal-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 7500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "gilded_artificer_vault_labyrinth-first_seal-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "First Seal Codex",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "gilded_artificer_vault_labyrinth:first_seal:v1",
+        "Entries": [
+          {
+            "Id": "gilded_artificer_vault_labyrinth-first_seal-echo_shard",
+            "Slot": 4,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_artificer_vault_labyrinth-first_seal-gold_ingot",
+            "Slot": 13,
+            "Chance": 7500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_artificer_vault_labyrinth-first_seal-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "First Seal Codex"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gilded_artificer_vault_labyrinth:second_seal",
+      "version": 1,
+      "chest": {
+        "name": "Artificer second seal treasury",
+        "pos": [
+          0,
+          -18,
+          15
+        ]
+      },
+      "entries": [
+        {
+          "id": "gilded_artificer_vault_labyrinth-second_seal-diamond",
+          "item": "minecraft:diamond",
+          "slot": 4,
+          "chance": 4000,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "gilded_artificer_vault_labyrinth-second_seal-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "gilded_artificer_vault_labyrinth-second_seal-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Second Seal Codex",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "gilded_artificer_vault_labyrinth:second_seal:v1",
+        "Entries": [
+          {
+            "Id": "gilded_artificer_vault_labyrinth-second_seal-diamond",
+            "Slot": 4,
+            "Chance": 4000,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_artificer_vault_labyrinth-second_seal-echo_shard",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_artificer_vault_labyrinth-second_seal-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Second Seal Codex"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gilded_artificer_vault_labyrinth:master",
+      "version": 1,
+      "chest": {
+        "name": "Artificer hidden master key",
+        "pos": [
+          0,
+          -29,
+          -6
+        ]
+      },
+      "entries": [
+        {
+          "id": "gilded_artificer_vault_labyrinth-master-emerald",
+          "item": "minecraft:emerald",
+          "slot": 4,
+          "chance": 6500,
+          "count": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "gilded_artificer_vault_labyrinth-master-diamond",
+          "item": "minecraft:diamond",
+          "slot": 13,
+          "chance": 3500,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "gilded_artificer_vault_labyrinth-master-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Master Seal Codex",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "gilded_artificer_vault_labyrinth:master:v1",
+        "Entries": [
+          {
+            "Id": "gilded_artificer_vault_labyrinth-master-emerald",
+            "Slot": 4,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_artificer_vault_labyrinth-master-diamond",
+            "Slot": 13,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_artificer_vault_labyrinth-master-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Master Seal Codex"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
