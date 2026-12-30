@@ -11,7 +11,7 @@ PALETTE.update({'orange_stained_glass':(220,137,68),'red_terracotta':(155,65,41)
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'cinderwake_thermal_baths':('thermal_baths',[79,50,67],62981,57058,12,289,'a160ab30f9688b6c86ab2f2b02373fbae475063d','beefd4878f7186ce0e11ab99a4b1db43adbb85b1d1087c1ab46918e2932b5ebb'),
+    'cinderwake_thermal_baths':('thermal_baths',[79,50,67],62981,57059,13,289,'e2e9f80bd44e392c91191cdb6917546079e0b1d0','2169e622d81566829779530ba111af2c3536afc91cc1a0370c0bd4bef6b00468'),
     'saltglass_caravanserai':('caravanserai',[83,37,67],60787,53131,16,2,'f01d64e9931d4bbbfa5ac2b095bc9f701383aa0b','b08b2ec61e33109e8fb1caacc2b466ffebfc99baf78ef704c3021da6a8361712'),
     'thornveil_courier_aerie':('courier_aerie',[68,82,51],34479,29778,11,0,'3cd26e26989b9fd82805bb2bbc1f4bdeb39fc96f','087b3decef00f5f3d64fc045f8d3e7d4220131c630f4cd8ce31bed3ae1fe8359'),
 }
