@@ -140,6 +140,7 @@ final class JournalEventSpool implements AutoCloseable {
         if(locationReader==null)locationReader=FileChannel.open(path,StandardOpenOption.READ);
         if(locationReader.size()!=bytesWritten)throw new IOException("Spool length changed");
         try(var reservation=JournalHeapBudget.reserve(JournalHeapBudget.estimateWeight(location.payloadLength(),2L,64L*1024L))){
+            Objects.requireNonNull(reservation,"spool frame read reservation");
             var len=ByteBuffer.allocate(4);readFullyAt(locationReader,len,location.offset());len.flip();
             if(len.getInt()!=location.payloadLength())throw new IOException("Placement location length mismatch");
             byte[] frame=new byte[1+location.payloadLength()];frame[0]=4;

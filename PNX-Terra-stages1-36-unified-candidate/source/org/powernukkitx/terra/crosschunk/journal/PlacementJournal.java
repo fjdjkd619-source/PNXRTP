@@ -888,12 +888,14 @@ public final class PlacementJournal implements AutoCloseable {
                         // new-generation location. Any partial remap poisons this
                         // instance; the next open rebuilds from durable authority.
                         try(var scope=maintenanceLease.borrowForRecovery()){
+                            Objects.requireNonNull(scope,"compaction recovery scope");
                             long[] remapped={0};
                             compacted.forEachIndexedPlacement((id,location)->{
                                 PlacementRecord previous=loadPlacement(id);
                                 byte[] raw=compacted.readIndexedCurrentPlacement(location);
                                 long weight=JournalHeapBudget.estimateWeight(raw.length,2L,64L*1024L);
                                 try(var checked=JournalHeapBudget.reserve(weight)){
+                                    Objects.requireNonNull(checked,"compaction decode reservation");
                                     var decoded=decode(raw);
                                     if(previous==null||!(decoded instanceof JournalEvent.PlacementCommitted event)||!event.record().key().stableId().equals(id)
                                             ||!sameRecord(previous,event.record()))
@@ -1090,6 +1092,7 @@ public final class PlacementJournal implements AutoCloseable {
         // A thin location can expand far beyond the derived shard row. The
         // read path admits the encoded bytes and this separate decode envelope.
         try(var reservation=spoolLocations()?JournalHeapBudget.reserve(JournalHeapBudget.estimateWeight(encoded.length,2L,64L*1024L)):null){
+            if(spoolLocations())Objects.requireNonNull(reservation,"placement decode reservation");
             JournalEvent event = decode(encoded);
             if (!(event instanceof JournalEvent.PlacementCommitted committed)
                     || !committed.record().key().stableId().equals(placementId)) {
