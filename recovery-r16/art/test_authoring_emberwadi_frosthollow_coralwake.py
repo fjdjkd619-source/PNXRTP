@@ -11,7 +11,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'emberwadi_cliff_city':('emberwadi_cliff_city',[132,67,81],149864,112447,22,149,'cb7ad4a65c305ab2a7486758f23354e92b0722b6','be7e5ea75089d3f79559fb57962ca9c8f1a133275d0d6033b64d412d488254bf'),
-    'frosthollow_clan_hall':('frosthollow_clan_hall',[67,43,59],37749,29189,14,0,'c845ae0e46c29e4c0133becb0ed227bb4b92c143','9013cc45c0cb596cc1afc960e563c56b34156188faab0477892b38823c67b032'),
+    'frosthollow_clan_hall':('frosthollow_clan_hall',[67,43,59],37753,29207,15,0,'c9a5c59169dd42eb5a3bc4fddee7fc9fa2096ede','ab62c7b7188924142979e7a9f1ea96b51dba11211d71d7e616a364bb3fa90bc1'),
     'coralwake_tidal_archive':('coralwake_archive',[65,36,61],32564,26509,12,319,'2f519533c5dd9a746a95217c69c488424b94e680','39367cb7aa137e89b7a1ae0a52c8277775230a8416826bf0f8b766ed7e57874f'),
     'siltreed_canal_gateworks':('siltreed_gateworks',[75,43,82],58298,52807,18,832,'965e6587bd8a05c4f191eebccfeb6152f74d9bc8','20f7dc217bcd5ed60f8e44a3fbc10f0eeddf55fb75134c528b970ebd59939743'),
 }
