@@ -1,0 +1,1 @@
+LOCAL_LOGOUT_PLAYER_PERSISTENCE_PASS exact fixture name mapping, player data and actual logout sidecar, intentional Skin cleanup

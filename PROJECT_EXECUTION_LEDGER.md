@@ -1313,3 +1313,6 @@ Validated actual Stage235 copy: checkpoint450028 + tail to620194; 615765 exact p
 
 ### Stage238 — verified native Pass65 compatibility
 Exact 59 source revisions independently pinned; 151 distinct native authored roots, 15,240,970 writes, 708 actor intents, 151 hostile refusals and NBT previews; all654 variable loot tables/1970 entries, 60 native base witnesses, detached natural 5/58, grid1/50. CI52763969851 artifact18247750599 CRC/SHA exact. Promoted finite exact validation/canonical choices only, default Quality32 unchanged. Actual natural durability and artistic/client/host gates open.
+
+### Stage239 — clean full build and repeat normal native offline logout
+Exact clean CI52761770605 and actual normal local offline CI52767131082 PASS, clean artifact and readback CRC/SHA exact. Actual 50 nonempty chunks before PLAYER_SPAWN, 125 observed afterwards, client decoder clean, both exits0, exact persisted player mapping/data/logout sidecar. Actual ordinary Terra offline hosted probe CI52767384706 underway. Real auth, resource-pack transfer, target host, simultaneous two actual players all open.
