@@ -13,7 +13,7 @@ from validate_source_profiles import git_blob_sha1
 CASES={
     'cinderwake_thermal_baths':('thermal_baths',[79,50,67],62981,57059,13,289,'e2e9f80bd44e392c91191cdb6917546079e0b1d0','2169e622d81566829779530ba111af2c3536afc91cc1a0370c0bd4bef6b00468'),
     'saltglass_caravanserai':('caravanserai',[83,37,67],60787,53131,16,2,'f01d64e9931d4bbbfa5ac2b095bc9f701383aa0b','b08b2ec61e33109e8fb1caacc2b466ffebfc99baf78ef704c3021da6a8361712'),
-    'thornveil_courier_aerie':('courier_aerie',[68,82,51],34479,29778,11,0,'3cd26e26989b9fd82805bb2bbc1f4bdeb39fc96f','087b3decef00f5f3d64fc045f8d3e7d4220131c630f4cd8ce31bed3ae1fe8359'),
+    'thornveil_courier_aerie':('courier_aerie',[68,82,51],34562,29799,12,0,'42d0200e07497cb9d9424468c47bb7e2471d48fe','43d9d795317743a6f156c3bf2f8b4c9b59f5c1737ff8759414025e08d7e0f9eb'),
 }
 
 def generate(key,module):
