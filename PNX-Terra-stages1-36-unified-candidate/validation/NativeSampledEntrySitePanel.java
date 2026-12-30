@@ -105,19 +105,19 @@ public final class NativeSampledEntrySitePanel {
                 search:for(int[] off:offsets){
                     int x=ref.x()+off[0],z=ref.z()+off[1],surface=terrain.surface(x,z);
                     int entrySurface=surface==Integer.MIN_VALUE?Integer.MIN_VALUE:terrain.surface(x+entry[0],z+entry[2]);
-                    boolean fullAttemptedHere=false;
+                    int fullAttemptedHere=0;
                     for(int delta:new int[]{0,-2,2}){
                     int y=surface==Integer.MIN_VALUE?Integer.MIN_VALUE:surface+delta;attempted++;
                     int gap=entrySurface==Integer.MIN_VALUE||y==Integer.MIN_VALUE?Integer.MIN_VALUE:y+entry[1]-entrySurface;
                     String actual=y==Integer.MIN_VALUE?"wet-or-empty":provider.getBiome(x,y,z,ref.seed()).getID();String verdict;int[] count={0,0,0};String[] last={"-","-","-","-"};
                     if(y==Integer.MIN_VALUE||!actual.equals(biome)||y<min||y>max){verdict="not-surface-candidate";}
                     else if(gap==Integer.MIN_VALUE||gap<-1||gap>2){eligible++;verdict="entry-goal-height-proxy-refused";}
-                    else if(fullAttemptedHere){eligible++;entryEligible++;otherDeltaSkipped++;verdict="bounded-one-full-guard-skipped";}
+                    else if(fullAttemptedHere>=2){eligible++;entryEligible++;otherDeltaSkipped++;verdict="bounded-two-full-guards-skipped";}
                     else {eligible++;entryEligible++;
                         boolean samplePass=true;
                         for(var sample:rootSamples){sampleReads++;if(!sample.matches(terrain,x,y,z)){samplePass=false;break;}}
                         if(!samplePass){sampleRefused++;verdict="mandatory-sample-refused";}
-                        else {fullAttemptedHere=true;fullAttempts++;var guard=new PlacementRuntimeGuard(profile,x,y,z,Bounds3i.QuarterTurn.NONE);var world=(WritableWorld)Proxy.newProxyInstance(NativeSampledEntrySitePanel.class.getClassLoader(),new Class<?>[]{WritableWorld.class},(o,m,a)->{
+                        else {fullAttemptedHere++;fullAttempts++;var guard=new PlacementRuntimeGuard(profile,x,y,z,Bounds3i.QuarterTurn.NONE);var world=(WritableWorld)Proxy.newProxyInstance(NativeSampledEntrySitePanel.class.getClassLoader(),new Class<?>[]{WritableWorld.class},(o,m,a)->{
                         if(m.isDefault())return InvocationHandler.invokeDefault(o,m,a);
                         return switch(m.getName()){
                             case "getSeed"->ref.seed();case "getPack"->pack;case "getBiomeProvider"->provider;

@@ -73,7 +73,7 @@ jobs:
           Path('entry-goals.tsv').write_text('\n'.join(sorted(rows))+'\n')
           PY
           python candidate/PNX-Terra-stages1-36-unified-candidate/validation/build-native-site-samples.py native/Fantasy-R16-Pass30-CANONICAL.zip native/pass30-native/natural-site-routes.tsv samples.tsv
-      - name: Bounded sampled negative prefilter and one full guard per site (no placement)
+      - name: Bounded sampled negative prefilter and at most two full guards per site (no placement)
         run: |
           set -euo pipefail
           P="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate/validation"
@@ -87,7 +87,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r16-pass30-negative-sample-study
+          name: r16-pass30-negative-sample-two-guard-study
           path: |
             entry-goals.tsv
             samples.tsv
