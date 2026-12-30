@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 113,
-  "expectedChestCount": 473,
-  "expectedEntryCount": 1427,
+  "expectedFileCount": 115,
+  "expectedChestCount": 481,
+  "expectedEntryCount": 1451,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -910,6 +910,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_saffron_windcatcher_palace.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ivory_elephant_palace.v1.authoring.json",
+      "structureId": "fantasy_ivory_elephant_palace",
+      "name": "Ivory Elephant Processional Palace",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_ivory_elephant_palace.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/black_opal_resonance_cathedral.v1.authoring.json",
+      "structureId": "fantasy_black_opal_resonance_cathedral",
+      "name": "Black Opal Resonance Cathedral",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_black_opal_resonance_cathedral.py"
     }
   ]
 }
