@@ -31,6 +31,19 @@ else
 fi
 BOUND_OPEN=BOUND_IMMUTABLE_RUNTIME_OPEN
 RESUME_ARGS=()
+EXPECTED_PACK=74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8
+if [[ "${PNX_TERRA_COLD_EXPECT_AUTHOR95:-false}" == true ]]; then
+ [[ "${PNX_TERRA_COLD_EXACT_RESUME:-false}" == true ]]
+ EXPECTED_PACK=a68ed4fcb36eeba06fb8acf530f639710d57c0b747f7172b9f4fbd153ebe7d6a
+ python3 - "$source_run/runtime-smoke.json" <<'PY3'
+import json,sys
+j=json.load(open(sys.argv[1]))
+assert j['result']=='FUNCTIONAL_ONLY_PASS' and j['test_scope']=='test-only-exact-bound-native-fresh-ordinary-full-reach'
+assert j['seed']==20261228 and j['input_profile']=='routed-art'
+assert j['cross_chunk_targets_durably_persisted']==5 and j['offline_wal_leveldb_checked'] is True
+assert j['actual_wal_winner_block_states_checked'] is True and j['persistence_deadline_missed'] is False
+PY3
+fi
 if [[ "${PNX_TERRA_COLD_EXACT_RESUME:-false}" == true ]]; then
  BOUND_OPEN=BOUND_IMMUTABLE_RESUME_RUNTIME_OPEN
  RESUME_ARGS=(-Dpnxterra.testOnly.realEnvelopeResume=true -Dpnxterra.testOnly.realEnvelopeImmutableNative=true -Dpnxterra.testOnly.realEnvelopeNativeDerived=true)
@@ -48,12 +61,12 @@ fi
 old=("$src"/plugins/PNX-Terra/journal/*.wal); [[ ${#old[@]} == 1 && -s "${old[0]}" && $(sha256sum "${old[0]}" | cut -d' ' -f1) == "$expected" ]]
 receipt="${old[0]}.generation-policy"; [[ -f "$receipt" && ! -L "$receipt" && -s "$receipt" ]]
 cmp "$adapter" "$src/plugins/PNX-Terra-1.0.0.jar"
-python3 - "$core" "$adapter" "$receipt" "$src/plugins/PNX-Terra/config.yml" <<'PY'
+python3 - "$core" "$adapter" "$receipt" "$src/plugins/PNX-Terra/config.yml" "$EXPECTED_PACK" <<'PY'
 import hashlib,sys
 from pathlib import Path
-core,adapter,receipt,cfg=map(Path,sys.argv[1:]);lines=receipt.read_text().splitlines();digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+core,adapter,receipt,cfg=map(Path,sys.argv[1:5]);expected_pack=sys.argv[5];lines=receipt.read_text().splitlines();digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert len(lines)==7 and lines[:2]==['pnxterra-generation-policy-v1','immutable-base-v1']
-assert lines[2]==hashlib.sha256(b'world|20261228|dimension=0').hexdigest() and lines[3]=='74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8'
+assert lines[2]==hashlib.sha256(b'world|20261228|dimension=0').hexdigest() and lines[3]==expected_pack
 assert lines[5]==digest(cfg) and lines[6]==hashlib.sha256(('immutable-base-v1\0'+digest(core)+'\0'+digest(adapter)).encode('ascii')).hexdigest()
 PY
 [[ "${JAVA_TOOL_OPTIONS:-}" != *boundImmutablePolicy* && "${JAVA_TOOL_OPTIONS:-}" != *boundImmutableOptimized* ]]

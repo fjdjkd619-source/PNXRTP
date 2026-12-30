@@ -1138,3 +1138,6 @@ Actual unmodified native95 OOM at same 2560MiB. Exact compiler-bound 85258 gener
 
 ### Stage138 — exact authored cuboid write compiler
 598225 exact cuboids/10451766 cells, actor1664 lines byte untouched; native rotation/ordered read write/physics equivalent. Actual expanded95 1100 anchors in420s without heap denial but 0/5 persisted, graceful stop0. Nonzero strict deadline preserved. Next exact native preflight folding and repeat.
+
+### Stage139 — exact preflight compiler and actual expanded95 fresh/cold
+All95 reverse 235301 guard cuboids11157992 ordered reads; parser input1.018MB after full compaction,28 native rotated early-fail/write/physics cases. Actual marked full-reach expanded95 fresh1365/325410, five targets173s,20s settle,0 diagnostics, runner0/child0, physical6567 exact and5 ACK. Cold54s ordinary COMPLETE5, byte-identical WAL/receipt, strict 6567 cells and five full terrain hashes equal, no repeat. Production/client/Nexuz not claimed.

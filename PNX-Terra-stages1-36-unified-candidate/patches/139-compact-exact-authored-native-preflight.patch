@@ -1,0 +1,145 @@
+diff --git a/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/StructureScript.java b/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/StructureScript.java
+--- a/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/StructureScript.java
++++ b/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/StructureScript.java
+@@ -65,10 +65,12 @@
+         Parser parser;
+         AuthorGuardCompactor.Result compacted;
+         AuthorCuboidCompactor.Result compactedWrites;
++        AuthorNativePreflight.Result nativePreflight;
+         try {
+             compacted = AuthorGuardCompactor.compact(id.getID(), IOUtils.toString(inputStream, Charset.defaultCharset()));
+             compactedWrites = AuthorCuboidCompactor.compact(compacted);
+-            parser = new Parser(compactedWrites.source());
++            nativePreflight = AuthorNativePreflight.compact(compacted,compactedWrites);
++            parser = new Parser(nativePreflight.source());
+         } catch(IOException e) {
+             throw new RuntimeException(e);
+         }
+@@ -77,7 +79,10 @@
+ 
+         //noinspection unchecked
+         functionRegistry.forEach((key, function) -> parser.registerFunction(key.getID(), function)); // Register registry functions.
+-        if (compacted.replaced() > 0) {
++        if(!nativePreflight.checks().isEmpty()){
++            parser.registerFunction(AuthorNativePreflight.FUNCTION,nativePreflight.builder());
++            LOGGER.debug("Compiled {} exact authored preflight cuboids in {}",nativePreflight.checks().size(),id);
++        }else if (compacted.replaced() > 0) {
+             parser.registerFunction(AuthorGuardCompactor.FUNCTION, compacted.builder());
+             LOGGER.debug("Compacted {} generated R16 material guards in {}", compacted.replaced(), id);
+         }
+diff --git a/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/AuthorNativePreflight.java b/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/AuthorNativePreflight.java
+new file mode 100644
+--- /dev/null
++++ b/common/addons/structure-terrascript-loader/src/main/java/com/dfsek/terra/addons/terrascript/script/AuthorNativePreflight.java
+@@ -0,0 +1,111 @@
++package com.dfsek.terra.addons.terrascript.script;
++
++import java.util.*;
++import java.util.regex.*;
++import com.dfsek.terra.addons.terrascript.parser.lang.ImplementationArguments;
++import com.dfsek.terra.addons.terrascript.parser.lang.Returnable;
++import com.dfsek.terra.addons.terrascript.parser.lang.Scope;
++import com.dfsek.terra.addons.terrascript.parser.lang.functions.Function;
++import com.dfsek.terra.addons.terrascript.parser.lang.functions.FunctionBuilder;
++import com.dfsek.terra.addons.terrascript.tokenizer.Position;
++import com.dfsek.terra.api.util.RotationUtil;
++import com.dfsek.terra.api.util.vector.Vector2;
++import com.dfsek.terra.api.util.vector.Vector3;
++
++/** Data-only guarded preflight for completely recognized generated R16 programs.
++ * No general TerraScript rewrite: require the exact header, every generated
++ * guard line and the entirety of the cuboid/actor-only suffix. The original
++ * guard variables cannot be observed by any remaining statement. */
++final class AuthorNativePreflight {
++    static final String FUNCTION="pnxR16PrivatePreflight";
++    static final String HEADER="// R16 initial test alias, not production admission.\n"
++        +"// Full exact preflight: all checks precede any physical or actor write.\n"
++        +"str material=\"minecraft:air\";bool allowed=false;\n";
++    private static final Pattern LOOP=Pattern.compile("for\\(num ([xyz])=(-?\\d{1,6});\\1<=(-?\\d{1,6});\\1=\\1\\+1\\)\\{");
++    private static final String COORD="([xyz]|-?\\d{1,6})",XYZ=COORD+","+COORD+","+COORD;
++    private static final Pattern MULTI=Pattern.compile("material=getBlock\\("+XYZ+"\\);allowed=false;allowed="
++        +AuthorGuardCompactor.FUNCTION+"\\(material,(\\d{1,2})\\);if\\(!allowed\\)fail;(\\}{0,3})");
++    private static final Pattern SINGLE=Pattern.compile("if\\(getBlock\\("+XYZ+"\\)!=\"(minecraft:[a-z0-9_]+)\"\\)fail;(\\}{0,3})");
++    private static final long MAX_READS=2_000_000;
++    private AuthorNativePreflight(){}
++    record Check(int x0,int y0,int z0,int x1,int y1,int z1,Set<String> materials,int group){
++        long volume(){return ((long)x1-x0+1)*((long)y1-y0+1)*((long)z1-z0+1);}
++    }
++    record Result(String source,List<Check> checks,long reads){
++        FunctionBuilder<Function<Boolean>> builder(){return new PreflightBuilder(checks);}
++    }
++    static Result compact(AuthorGuardCompactor.Result guarded,AuthorCuboidCompactor.Result writes){
++        String source=writes.source();
++        if(writes.boxes()==0||guarded.preflightEnd()<=HEADER.length()||!source.startsWith(HEADER)||source.contains(FUNCTION))return unchanged(source);
++        var checks=new ArrayList<Check>();long reads=0;
++        var singletons=new HashMap<String,Set<String>>();
++        for(int at=HEADER.length();at<guarded.preflightEnd();){
++            int end=source.indexOf('\n',at);if(end<0||end>=guarded.preflightEnd())return unchanged(source);
++            Check c=parse(source.substring(at,end),guarded.groups(),singletons);
++            if(c==null||c.volume()<=0||c.volume()>MAX_READS-reads||singletons.size()>64)return unchanged(source);
++            checks.add(c);reads+=c.volume();at=end+1;
++        }
++        if(checks.isEmpty())return unchanged(source);
++        // Keep only unobservable comments, a single preflight call, then the
++        // exact already-recognized data/actor write suffix.
++        String result=HEADER.substring(0,HEADER.indexOf("str material="))
++            +"if(!"+FUNCTION+"())fail;\n"+source.substring(guarded.preflightEnd());
++        return new Result(result,List.copyOf(checks),reads);
++    }
++    private static Result unchanged(String source){return new Result(source,List.of(),0);}
++    private static Check parse(String line,List<Set<String>> groups,Map<String,Set<String>> singletons){
++        int[] lo=new int[3],hi=new int[3];boolean[] looped=new boolean[3];
++        int at=0,previous=-1,n=0;
++        Matcher loops=LOOP.matcher(line);
++        while(loops.region(at,line.length()).lookingAt()){
++            int axis=loops.group(1).charAt(0)-'x';
++            if(axis<=previous||n==3)return null;
++            int a=Integer.parseInt(loops.group(2)),b=Integer.parseInt(loops.group(3));
++            if(a>=b||a<-4096||b>4096)return null;
++            lo[axis]=a;hi[axis]=b;looped[axis]=true;previous=axis;n++;at=loops.end();
++        }
++        Matcher m=MULTI.matcher(line).region(at,line.length());int group=-1;Set<String> set;
++        if(m.matches()){
++            group=Integer.parseInt(m.group(4));
++            if(group<0||group>=groups.size())return null;set=groups.get(group);
++        }else{
++            m=SINGLE.matcher(line).region(at,line.length());if(!m.matches())return null;
++            set=singletons.computeIfAbsent(m.group(4),Set::of);
++        }
++        if(m.group(5).length()!=n)return null;
++        for(int i=0;i<3;i++){
++            String c=m.group(i+1);
++            if(looped[i]){if(!c.equals(String.valueOf((char)('x'+i))))return null;}
++            else{if(c.length()==1&&Character.isLetter(c.charAt(0)))return null;int v=Integer.parseInt(c);if(v<-4096||v>4096)return null;lo[i]=v;hi[i]=v;}
++        }
++        return new Check(lo[0],lo[1],lo[2],hi[0],hi[1],hi[2],set,group);
++    }
++    private static final class PreflightBuilder implements FunctionBuilder<Function<Boolean>>{
++        private final List<Check> checks;
++        PreflightBuilder(List<Check> checks){this.checks=checks;}
++        public int argNumber(){return 0;}
++        public Returnable.ReturnType getArgument(int i){return null;}
++        public Function<Boolean> build(List<Returnable<?>> args,Position p){
++            if(!args.isEmpty())throw new IllegalArgumentException("exact native preflight takes no arguments");
++            return new Function<>(){
++                public ReturnType returnType(){return ReturnType.BOOLEAN;}
++                public Position getPosition(){return p;}
++                public Boolean apply(ImplementationArguments impl,Scope scope){
++                    TerraImplementationArguments a=(TerraImplementationArguments)impl;
++                    for(Check c:checks)for(int x=c.x0();x<=c.x1();x++)for(int y=c.y0();y<=c.y1();y++)for(int z=c.z0();z<=c.z1();z++){
++                        // Native CheckBlockFunction uses this exact rotation,
++                        // position addition and property stripping. Do not
++                        // batch across cells or evaluate any write first.
++                        Vector2 xz=RotationUtil.rotateVector(Vector2.of(x,z),a.getRotation());
++                        String block=a.getWorld().getBlockState(a.getOrigin().toVector3().mutable()
++                                .add(Vector3.of((int)Math.round(xz.getX()),y,(int)Math.round(xz.getZ())))).getAsString();
++                        int at=block.indexOf('[');
++                        if(at>=0)block=block.substring(0,at);
++                        if(!c.materials().contains(block))return false;
++                    }
++                    return true;
++                }
++            };
++        }
++    }
++}
