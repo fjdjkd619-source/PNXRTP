@@ -207,6 +207,17 @@ jobs:
             --adapter "$GITHUB_WORKSPACE/adapter" \
             --pnx-ref 94366754702c88cdeea4a2f6316a6785c1099251
 
+      - name: Refuse unsafe new-world immutable policy provisioning
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          python3 "$CANDIDATE/validation/test-prepare-new-immutable-world.py" \
+            --java "$JAVA_HOME_25_X64/bin/java" \
+            --core "$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" \
+            --adapter "$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
+
       - name: Verify native registry for exact R16 staging pack and paired-bed candidate
         if: success() && (github.ref == 'refs/heads/work/r16-unified-20261228' || github.ref == 'refs/heads/work/r16-full-20261228')
         shell: bash

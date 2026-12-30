@@ -1,0 +1,9 @@
+REFUSED db existing world data refused
+REFUSED stray existing world data refused
+REFUSED lock existing path refused
+REFUSED receipt existing path refused
+REFUSED seed exact explicit versioned new-world config required
+REFUSED policy exact explicit versioned new-world config required
+REFUSED mode new-world-immutable-base-v1 canonical-server-root expected-seed
+REFUSED extra-world existing world data refused
+PREPARE_NEW_IMMUTABLE_WORLD_NEGATIVE_PASS 8/8

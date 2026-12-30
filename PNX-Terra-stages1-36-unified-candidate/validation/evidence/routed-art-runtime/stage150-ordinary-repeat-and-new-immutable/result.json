@@ -1,0 +1,22 @@
+{
+  "verdict": "FAIL",
+  "state": "FRESH_COMPLETE",
+  "seconds": 443.65,
+  "fiveTargetsSeconds": 422.87,
+  "childExit": 0,
+  "resourcePackServerOrder": [
+    "00-PastelCuteWorld.mcpack",
+    "10-PNXRTP-Luminara-Atelier.mcpack",
+    "20-PNXRTP-Hearthglass.mcpack"
+  ],
+  "authorPages": 15,
+  "authorAliasesListed": 117,
+  "placementWalsCreated": 1,
+  "phaseToFiveTargetsSeconds": 410.86,
+  "scope": "ordinary start.sh with explicit cloud heap-only and five-target smoke harness only; no native/stable/bound fixture mode, no real client or host",
+  "offlineVerifierExit": 1,
+  "physicalMismatchRows": 20,
+  "walSHA256": "ebabbffecd2dd3086ccae473e0c1b311e2a1a6d417d1f053df0cf3057873fb36",
+  "offlineStrictPhysicalPass": false,
+  "offlineError": "Strict stopped WAL/LevelDB physical verification did not pass; no complete kit acceptance"
+}

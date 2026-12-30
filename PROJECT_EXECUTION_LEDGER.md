@@ -1168,3 +1168,6 @@ Unmarked ordinary baseline 0/5 at 420s (581 anchors; 585 graceful, independently
 
 ### Stage149 — actual ordinary unmarked strict117 functional pass
 Baseline ordinary 0/5 in420s improved by WAL-owned rebuildable index to actual1365 anchors322815 placements,5/5 durable370s persistence/386s from start, strict stopped raw6567 exact,0 diagnostics/child0, HWM2203496KiB. No stable/native receipt diagnostic; explicit cloud heap-only cgroup admission. Normal mutable vs immutable separate policy two differing hashes; same-policy repeat and cold pending. New actual crash reconstruction added to CI.
+
+## 2026-12-30 — Stage150
+Ordinary exact117 cold completed 5/5 141.63s with exact raw and WAL; same ordinary normal packaged fresh repeat5/5 410.86s phase but strict FAIL20 and 3 distinct pre-physics differences from original, proven different magma anchor output. New persisted explicit version-bound immutable-base-v1 new-world operator preparation, no migration, exact loaded runtime open, 3 native equalities and 8 provision refusals. Fresh generation still pending. Evidence Stage150. Independent Luna143 source manifest confirmed. No existing user data modified.

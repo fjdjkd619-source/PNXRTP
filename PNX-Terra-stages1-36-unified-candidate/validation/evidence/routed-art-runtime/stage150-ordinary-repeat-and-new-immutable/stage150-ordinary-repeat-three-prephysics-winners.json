@@ -1,0 +1,285 @@
+{
+  "first": {
+    "(11, -58, 0, 0)": {
+      "winner": {
+        "id": "952bd79f9c52ff75924862f520ad48fcf3f6340f841dd4611dacf3c1abe633b4",
+        "anchor": [
+          0,
+          -1
+        ],
+        "feature": "UNDERGROUND_MAGMA_BLOCK_DEPOSITS",
+        "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "origin": [
+          11,
+          -55,
+          -1
+        ],
+        "rotation": 0,
+        "ordinal": 206,
+        "stateSHA256": "d878ae6e856c1bb75836e30c159cd6d979951e0306650fd5a39f03439f71f4d6"
+      },
+      "allCandidates": [
+        {
+          "id": "952bd79f9c52ff75924862f520ad48fcf3f6340f841dd4611dacf3c1abe633b4",
+          "anchor": [
+            0,
+            -1
+          ],
+          "feature": "UNDERGROUND_MAGMA_BLOCK_DEPOSITS",
+          "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+          "origin": [
+            11,
+            -55,
+            -1
+          ],
+          "rotation": 0,
+          "ordinal": 206,
+          "stateSHA256": "d878ae6e856c1bb75836e30c159cd6d979951e0306650fd5a39f03439f71f4d6"
+        },
+        {
+          "id": "ac8e45264b114e379c412e99ff317fdced674dd7917f3b9fe73d4c212422c59f",
+          "anchor": [
+            0,
+            0
+          ],
+          "feature": "TUFF_DEPOSITS",
+          "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+          "origin": [
+            10,
+            -58,
+            0
+          ],
+          "rotation": 0,
+          "ordinal": 191,
+          "stateSHA256": "4b5301ad2df544d71625f21398d05f21d82dce1ddb5bb3ce26a41d97e5e7a9bd"
+        }
+      ]
+    },
+    "(9, -58, 0, 0)": {
+      "winner": {
+        "id": "952bd79f9c52ff75924862f520ad48fcf3f6340f841dd4611dacf3c1abe633b4",
+        "anchor": [
+          0,
+          -1
+        ],
+        "feature": "UNDERGROUND_MAGMA_BLOCK_DEPOSITS",
+        "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "origin": [
+          11,
+          -55,
+          -1
+        ],
+        "rotation": 0,
+        "ordinal": 206,
+        "stateSHA256": "d878ae6e856c1bb75836e30c159cd6d979951e0306650fd5a39f03439f71f4d6"
+      },
+      "allCandidates": [
+        {
+          "id": "952bd79f9c52ff75924862f520ad48fcf3f6340f841dd4611dacf3c1abe633b4",
+          "anchor": [
+            0,
+            -1
+          ],
+          "feature": "UNDERGROUND_MAGMA_BLOCK_DEPOSITS",
+          "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+          "origin": [
+            11,
+            -55,
+            -1
+          ],
+          "rotation": 0,
+          "ordinal": 206,
+          "stateSHA256": "d878ae6e856c1bb75836e30c159cd6d979951e0306650fd5a39f03439f71f4d6"
+        },
+        {
+          "id": "ac8e45264b114e379c412e99ff317fdced674dd7917f3b9fe73d4c212422c59f",
+          "anchor": [
+            0,
+            0
+          ],
+          "feature": "TUFF_DEPOSITS",
+          "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+          "origin": [
+            10,
+            -58,
+            0
+          ],
+          "rotation": 0,
+          "ordinal": 191,
+          "stateSHA256": "4b5301ad2df544d71625f21398d05f21d82dce1ddb5bb3ce26a41d97e5e7a9bd"
+        }
+      ]
+    },
+    "(10, -58, 0, 0)": {
+      "winner": {
+        "id": "952bd79f9c52ff75924862f520ad48fcf3f6340f841dd4611dacf3c1abe633b4",
+        "anchor": [
+          0,
+          -1
+        ],
+        "feature": "UNDERGROUND_MAGMA_BLOCK_DEPOSITS",
+        "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "origin": [
+          11,
+          -55,
+          -1
+        ],
+        "rotation": 0,
+        "ordinal": 206,
+        "stateSHA256": "d878ae6e856c1bb75836e30c159cd6d979951e0306650fd5a39f03439f71f4d6"
+      },
+      "allCandidates": [
+        {
+          "id": "952bd79f9c52ff75924862f520ad48fcf3f6340f841dd4611dacf3c1abe633b4",
+          "anchor": [
+            0,
+            -1
+          ],
+          "feature": "UNDERGROUND_MAGMA_BLOCK_DEPOSITS",
+          "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+          "origin": [
+            11,
+            -55,
+            -1
+          ],
+          "rotation": 0,
+          "ordinal": 206,
+          "stateSHA256": "d878ae6e856c1bb75836e30c159cd6d979951e0306650fd5a39f03439f71f4d6"
+        },
+        {
+          "id": "ac8e45264b114e379c412e99ff317fdced674dd7917f3b9fe73d4c212422c59f",
+          "anchor": [
+            0,
+            0
+          ],
+          "feature": "TUFF_DEPOSITS",
+          "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+          "origin": [
+            10,
+            -58,
+            0
+          ],
+          "rotation": 0,
+          "ordinal": 191,
+          "stateSHA256": "4b5301ad2df544d71625f21398d05f21d82dce1ddb5bb3ce26a41d97e5e7a9bd"
+        }
+      ]
+    }
+  },
+  "repeat": {
+    "(11, -58, 0, 0)": {
+      "winner": {
+        "id": "ac8e45264b114e379c412e99ff317fdced674dd7917f3b9fe73d4c212422c59f",
+        "anchor": [
+          0,
+          0
+        ],
+        "feature": "TUFF_DEPOSITS",
+        "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "origin": [
+          10,
+          -58,
+          0
+        ],
+        "rotation": 0,
+        "ordinal": 191,
+        "stateSHA256": "4b5301ad2df544d71625f21398d05f21d82dce1ddb5bb3ce26a41d97e5e7a9bd"
+      },
+      "allCandidates": [
+        {
+          "id": "ac8e45264b114e379c412e99ff317fdced674dd7917f3b9fe73d4c212422c59f",
+          "anchor": [
+            0,
+            0
+          ],
+          "feature": "TUFF_DEPOSITS",
+          "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+          "origin": [
+            10,
+            -58,
+            0
+          ],
+          "rotation": 0,
+          "ordinal": 191,
+          "stateSHA256": "4b5301ad2df544d71625f21398d05f21d82dce1ddb5bb3ce26a41d97e5e7a9bd"
+        }
+      ]
+    },
+    "(9, -58, 0, 0)": {
+      "winner": {
+        "id": "ac8e45264b114e379c412e99ff317fdced674dd7917f3b9fe73d4c212422c59f",
+        "anchor": [
+          0,
+          0
+        ],
+        "feature": "TUFF_DEPOSITS",
+        "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "origin": [
+          10,
+          -58,
+          0
+        ],
+        "rotation": 0,
+        "ordinal": 191,
+        "stateSHA256": "4b5301ad2df544d71625f21398d05f21d82dce1ddb5bb3ce26a41d97e5e7a9bd"
+      },
+      "allCandidates": [
+        {
+          "id": "ac8e45264b114e379c412e99ff317fdced674dd7917f3b9fe73d4c212422c59f",
+          "anchor": [
+            0,
+            0
+          ],
+          "feature": "TUFF_DEPOSITS",
+          "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+          "origin": [
+            10,
+            -58,
+            0
+          ],
+          "rotation": 0,
+          "ordinal": 191,
+          "stateSHA256": "4b5301ad2df544d71625f21398d05f21d82dce1ddb5bb3ce26a41d97e5e7a9bd"
+        }
+      ]
+    },
+    "(10, -58, 0, 0)": {
+      "winner": {
+        "id": "ac8e45264b114e379c412e99ff317fdced674dd7917f3b9fe73d4c212422c59f",
+        "anchor": [
+          0,
+          0
+        ],
+        "feature": "TUFF_DEPOSITS",
+        "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "origin": [
+          10,
+          -58,
+          0
+        ],
+        "rotation": 0,
+        "ordinal": 191,
+        "stateSHA256": "4b5301ad2df544d71625f21398d05f21d82dce1ddb5bb3ce26a41d97e5e7a9bd"
+      },
+      "allCandidates": [
+        {
+          "id": "ac8e45264b114e379c412e99ff317fdced674dd7917f3b9fe73d4c212422c59f",
+          "anchor": [
+            0,
+            0
+          ],
+          "feature": "TUFF_DEPOSITS",
+          "root": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+          "origin": [
+            10,
+            -58,
+            0
+          ],
+          "rotation": 0,
+          "ordinal": 191,
+          "stateSHA256": "4b5301ad2df544d71625f21398d05f21d82dce1ddb5bb3ce26a41d97e5e7a9bd"
+        }
+      ]
+    }
+  }
+}

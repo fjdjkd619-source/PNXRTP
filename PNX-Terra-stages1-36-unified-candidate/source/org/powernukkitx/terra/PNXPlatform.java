@@ -119,12 +119,29 @@ public final class PNXPlatform extends AbstractPlatform {
     private void finishGenerationIdentity(Optional<LoadedGenerationInputs.Packs> before){
         if(!CAPTURE_GENERATION_IDENTITY)return;
         var loaded=getConfigRegistry().entries();
-        if(loaded.size()!=1)return;
+        if(loaded.size()!=1){System.err.println("GENERATION_IDENTITY_REFUSED registryCount="+loaded.size());return;}
         ConfigPack pack=loaded.iterator().next();
-        if(!pack.getLoader().getClass().getName().equals("com.dfsek.terra.config.fileloaders.FolderLoader"))return;
+        if(!pack.getLoader().getClass().getName().equals("com.dfsek.terra.config.fileloaders.FolderLoader")){
+            System.err.println("GENERATION_IDENTITY_REFUSED non-folder pack");return;
+        }
         LoadedGenerationInputs.complete(before,loadedAddonIdentity,beforeConfigIdentity,beforeEngineIdentity,
                 DATA_PATH.toPath(),Server.class,PNXPlatform.class)
                 .ifPresent(e->verifiedGenerationInputs=new VerifiedGenerationInputs(pack,e));
+        if(verifiedGenerationInputs==null)reportIdentityRefusal("load",before,loadedAddonIdentity,beforeConfigIdentity,beforeEngineIdentity);
+    }
+
+    private void reportIdentityRefusal(String phase,Optional<LoadedGenerationInputs.Packs> packs,
+            Optional<GenerationInputFingerprint.Snapshot> addons,Optional<GenerationInputFingerprint.Snapshot> config,
+            Optional<LoadedGenerationInputs.Engine> engine){
+        System.err.printf("GENERATION_IDENTITY_REFUSED phase=%s pack=%s addons=%s config=%s engine=%s%n",
+                phase,identityStatus(packs,LoadedGenerationInputs.capturePacks(DATA_PATH.toPath().resolve("packs"))),
+                identityStatus(addons,LoadedGenerationInputs.captureAddons(DATA_PATH.toPath().resolve("addons"))),
+                identityStatus(config,LoadedGenerationInputs.captureConfig(DATA_PATH.toPath().resolve("config.yml"))),
+                identityStatus(engine,LoadedGenerationInputs.captureEngine(Server.class,PNXPlatform.class)));
+    }
+    private static String identityStatus(Optional<?> before,Optional<?> after){
+        return before.isEmpty()?"missing-before":after.isEmpty()?"missing-now":before.equals(after)?"same":"changed";
+
     }
 
     /** Revalidate at an explicit lifecycle boundary, never per chunk.
@@ -133,6 +150,8 @@ public final class PNXPlatform extends AbstractPlatform {
         var verified=verifiedGenerationInputs;
         if(verified==null||verified.pack()!=pack)return Optional.empty();
         if(!LoadedGenerationInputs.revalidate(verified.evidence(),DATA_PATH.toPath(),Server.class,PNXPlatform.class)){
+            var e=verified.evidence();
+            reportIdentityRefusal("revalidate",Optional.of(e.packs()),Optional.of(e.addons()),Optional.of(e.config()),Optional.of(e.engine()));
             verifiedGenerationInputs=null;return Optional.empty();
         }
         return Optional.of(verified.evidence());

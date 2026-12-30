@@ -31,6 +31,7 @@ GROUPED_ANCHOR=false
 GROUPED_NATIVE=false
 NATIVE_DERIVED_ONLY=false
 BOUND_IMMUTABLE=false
+PRODUCTION_IMMUTABLE=false
 BOUND_NATIVE_OPTIMIZED=false
 BOUND_FRESH_NATIVE=false
 BOUND_FRESH_OWNED_READ=false
@@ -53,6 +54,7 @@ while (($#)); do
     --exact-r16) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE=phone-exact-v2; shift ;;
     --diagnostic-private-wide-147) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE=private-wide-147; shift ;;
     --diagnostic-private-hospice-112|--diagnostic-private-hospice-256) [[ "$R16_INPUT_PROFILE" == legacy ]] || { echo "Choose one input profile" >&2;exit 2; }; EXACT_R16=true; R16_INPUT_PROFILE="private-hospice-${1##*-}"; shift ;;
+    --immutable-new-world-policy) PRODUCTION_IMMUTABLE=true; shift ;;
     --diagnostic-stable-terrain) STABLE_TERRAIN=true; shift ;;
     --diagnostic-art-immutable-group-native) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; GROUPED_ANCHOR=true; GROUPED_NATIVE=true; shift ;;
     --diagnostic-art-bound-immutable-native) STABLE_TERRAIN=true; ART_IMMUTABLE_BASE=true; BOUND_IMMUTABLE=true; BOUND_NATIVE_OPTIMIZED=true; GROUPED_NATIVE=true; shift ;;
@@ -79,6 +81,12 @@ done
 [[ "$POST_RECEIPT_SETTLE" =~ ^(0|[1-9][0-9]?)$ ]] && (( POST_RECEIPT_SETTLE <= 60 )) || {
   echo "Post-receipt observation must be 0..60 seconds" >&2; exit 2;
 }
+if [[ "$PRODUCTION_IMMUTABLE" == true ]]; then
+  [[ "$R16_INPUT_PROFILE" == routed-art && "$STABLE_TERRAIN" == false && "$BOUND_IMMUTABLE" == false && "$GROUPED_ANCHOR" == false && "$GROUPED_NATIVE" == false && "$DERIVED_BATCH_FIXTURE" == false && "$WET_TERRAIN" == false && "$VALIDATE_CONFIG_ONLY" == false && "$POST_RECEIPT_SETTLE" == 0 ]] || { echo "Explicit new-world immutable policy must use ordinary non-fixture backend" >&2;exit 2; }
+  case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
+    *boundImmutablePolicy*|*boundImmutableOptimized*|*stableAnchorTerrain*|*groupedNative*|*groupedAnchorPlacement*|*realEnvelope*|*captureGenerationIdentity*|*exactR16WriteReach*) echo "New-world policy refuses inherited fixture/backend flags" >&2;exit 2 ;;
+  esac
+fi
 if [[ "$BOUND_FRESH_NATIVE" == true ]]; then
   [[ "$SMOKE_SEED" == 20261228 ]] || { echo "Exact fresh native bound scope requires seed 20261228" >&2; exit 2; }
   case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
@@ -1000,7 +1008,24 @@ if [[ "$BOUND_IMMUTABLE" == true ]]; then
   javac --release 21 -proc:none -cp "$SERVER_JAR:$ADAPTER_JAR" -d "$WORK/bound-provision-classes" "$ROOT/validation/PrepareBoundImmutableFixture.java"
   java -cp "$WORK/bound-provision-classes:$SERVER_JAR:$ADAPTER_JAR" org.powernukkitx.terra.crosschunk.identity.PrepareBoundImmutableFixture "$WORK" "$SERVER_JAR" "$EFFECTIVE_SEED" > "$OUTPUT_DIR/bound-receipt-provision.txt"
 fi
+if [[ "$PRODUCTION_IMMUTABLE" == true ]]; then
+  # Only this newly created runtime fixture; normal engine, no diagnostic markers.
+  [[ ! -e "$WORK/worlds/world/db" && ! -e "$WORK/plugins/PNX-Terra/journal" ]]
+  # The attestation includes immediate parent inode/ctime; normal server
+  # logs and world creation change the server root, so isolate executable.
+  mkdir "$WORK/engine"
+  cp "$SERVER_JAR" "$WORK/engine/powernukkitx.jar"
+  SERVER_JAR="$WORK/engine/powernukkitx.jar"
+  python3 - "$WORK/worlds/world/config.json" <<'PY_IMMUTABLE_PREP'
+import json,sys
+from pathlib import Path
+p=Path(sys.argv[1]); data=json.loads(p.read_text()); preset=data['generators']['0']['preset']; assert set(preset)=={'pack','structures'};preset['generation-policy']='immutable-base-v1';p.write_text(json.dumps(data,indent=2)+'\n')
+PY_IMMUTABLE_PREP
+  python3 "$ROOT/validation/prepare-bound-fixture-addons.py" "$WORK/plugins/PNX-Terra-1.0.0.jar" "$WORK/plugins/PNX-Terra"
+  java -cp "$SERVER_JAR:$ADAPTER_JAR" org.powernukkitx.terra.crosschunk.identity.PrepareNewImmutableWorld new-world-immutable-base-v1 "$WORK" "$EFFECTIVE_SEED" > "$OUTPUT_DIR/immutable-new-world-provision.txt"
+fi
 TRACE_ARGS=()
+if [[ "$PRODUCTION_IMMUTABLE" == true ]];then TRACE_ARGS+=(-Dpnx.terra.captureGenerationIdentity=true -Dpnxterra.testOnly.verifyImmutableBaseNative=true);fi
 if [[ "$DERIVED_BATCH_FIXTURE" == true ]]; then TRACE_ARGS+=(-Dpnxterra.testOnly.levelDbDerivedFixture=true); fi
 if [[ "${PNX_TERRA_TRACE_ANCHOR_REQUESTS:-false}" == "true" ]]; then
   TRACE_ARGS+=(-Dpnx.terra.traceAnchorRequests=true)
@@ -1398,6 +1423,13 @@ if [[ "$BOUND_NATIVE_OPTIMIZED" == true ]]; then
   runtime_verdict=FUNCTIONAL_ONLY_PASS
 fi
 if [[ "$BOUND_FRESH_NATIVE" == true ]]; then runtime_scope="test-only-exact-bound-native-fresh-ordinary-full-reach"; fi
+if [[ "$PRODUCTION_IMMUTABLE" == true ]];then
+  grep -Fq 'IMMUTABLE_BASE_V1_RUNTIME_OPEN world=' "$OUTPUT_DIR/server.log" || { echo "Missing exact new-world immutable policy runtime" >&2;exit 1; }
+  for coord in '0, 0' '-1, 0' '0, -1'; do
+    grep -Fq "Fresh detached base matches native chunk=($coord) cellsAndLayers=196608" "$OUTPUT_DIR/server.log" || { echo "Missing actual native-vs-detached equality proof for $coord" >&2;exit 1; }
+  done
+  runtime_scope="test-only-cloud-new-world-immutable-policy";runtime_verdict=FUNCTIONAL_ONLY_PASS
+fi
 if [[ "$missed_persistence_deadline" == true ]]; then runtime_verdict=DIAGNOSTIC_ONLY_MISSED_DEADLINE; fi
 rss_hwm=null
 if [[ -f "$OUTPUT_DIR/process-memory-before-stop.txt" ]]; then

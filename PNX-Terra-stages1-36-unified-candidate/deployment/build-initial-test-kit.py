@@ -27,11 +27,13 @@ def main():
  p.add_argument('--evidence',action='append',default=[],type=Path,help='explicit selected test proofs to include in docs/evidence')
  p.add_argument('--isolated-native-preparation',type=Path,help='explicit compiled offline receipt preparer for separate diagnostic starter')
  p.add_argument('--isolated-native-preparation-sha',help='exact preparer SHA256')
+ p.add_argument('--ordinary-test-profile',action='store_true',help='ordinary unmarked trial config: spawnRadius 2, tickRadius 4, normal entity/random ticking')
  a=p.parse_args();pins=json.loads(a.pins.read_text());out=a.output.absolute();require(not out.exists() and not out.is_symlink(),'fresh private output required')
  expected_keys={'core','adapter','registry','packTree','packFiles','technicalHead','contentHead','status','testEvidence'}
  require(set(pins)==expected_keys and pins['status'] in {'initial-test-only','diagnostic-not-ready'},'explicit scoped evidence/provenance pins required')
  diagnostic=a.isolated_native_preparation is not None
  require(diagnostic==bool(a.isolated_native_preparation_sha),'explicit isolated preparation and SHA required together')
+ require(not (diagnostic and a.ordinary_test_profile),'ordinary profile is distinct from explicit isolated diagnostic')
  if diagnostic:
   f=a.isolated_native_preparation
   require(f.is_file() and not f.is_symlink() and sha(f)==a.isolated_native_preparation_sha,'wrong exact diagnostic preparer')
@@ -68,9 +70,12 @@ def main():
  (bundle/'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19132\n  defaultLevelName: world\n  allowList: true\n  xboxAuth: true\n  maxPlayers: 2\n  language: eng\nlevel-settings:\n  levelThread: false\ngameplay-settings:\n  viewDistance: 6\n  forceResources: true\n',encoding='utf-8')
  (bundle/'server.properties').write_text('server-ip=127.0.0.1\nserver-port=19132\nwhite-list=true\nxbox-auth=true\nlevel-name=world\nforce-resources=true\n',encoding='utf-8')
  subprocess.run(['bash',str(HERE/'configure-terra-world.sh'),'--server-root',str(bundle),'--world','world','--seed','20261228'],check=True)
+ if a.ordinary_test_profile:
+  (bundle/'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19132\n  defaultLevelName: world\n  language: eng\n  allowList: true\n  xboxAuth: true\n  maxPlayers: 2\nplayer-settings:\n  spawnRadius: 2\ngameplay-settings:\n  viewDistance: 6\n  forceResources: true\nlevel-settings:\n  levelThread: false\nchunk-settings:\n  tickRadius: 4\n',encoding='utf-8')
  if diagnostic:
   (bundle/'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19132\n  defaultLevelName: world\n  language: eng\n  allowList: true\n  xboxAuth: true\n  maxPlayers: 2\nplayer-settings:\n  spawnRadius: 2\ngameplay-settings:\n  enableEntitySpawning: false\n  enableBlockRandomTicking: false\n  viewDistance: 6\n  forceResources: true\nlevel-settings:\n  levelThread: false\nchunk-settings:\n  tickRadius: 4\n',encoding='utf-8')
  manifest={**pins,'resourcePacks':pack_meta,'sourceReachDefault':256,'networkBinding':'127.0.0.1:19132','privateOwnerOnly':True,'includesExistingWorlds':False,'productionAcceptance':False,'testOnlyEngineFlagsEnabled':False}
+ if a.ordinary_test_profile:manifest['ordinaryTrialProfile']=True
  if diagnostic:manifest['isolatedNativeDiagnosticAvailable']=True;manifest['diagnosticPreparationSHA256']=a.isolated_native_preparation_sha
  (bundle/'MANIFEST.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  rows=sorted((f.relative_to(bundle).as_posix(),sha(f))for f in bundle.rglob('*')if f.is_file());(bundle/'SHA256SUMS').write_text(''.join(f'{v}  {n}\n'for n,v in rows))

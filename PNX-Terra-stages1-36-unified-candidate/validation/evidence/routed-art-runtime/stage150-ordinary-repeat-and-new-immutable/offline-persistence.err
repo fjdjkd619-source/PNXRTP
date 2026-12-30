@@ -1,0 +1,16 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/workspace/scratch/b80cb01a06ab/morning-normal-test-kit-v14-provisional/payload/powernukkitx.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::invokeCleaner has been called by org.iq80.leveldb.fileenv.ByteBufferSupport (file:/workspace/scratch/b80cb01a06ab/morning-normal-test-kit-v14-provisional/payload/powernukkitx.jar)
+WARNING: Please consider reporting this to the maintainers of class org.iq80.leveldb.fileenv.ByteBufferSupport
+WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
+Exception in thread "main" java.io.IOException: physical WAL winner mismatch ChunkPos[x=1, z=0] differences=20 examples=[Position[x=17, y=14, z=15, layer=0] expected=BlockStateImpl{identifier='minecraft:water', blockPropertyValues=[0]} stored=BlockStateImpl{identifier='minecraft:gravel', blockPropertyValues=[]}, Position[x=17, y=18, z=15, layer=0] expected=BlockStateImpl{identifier='minecraft:gravel', blockPropertyValues=[]} stored=BlockStateImpl{identifier='minecraft:air', blockPropertyValues=[]}, Position[x=18, y=14, z=15, layer=0] expected=BlockStateImpl{identifier='minecraft:water', blockPropertyValues=[0]} stored=BlockStateImpl{identifier='minecraft:gravel', blockPropertyValues=[]}, Position[x=18, y=15, z=15, layer=0] expected=BlockStateImpl{identifier='minecraft:water', blockPropertyValues=[0]} stored=BlockStateImpl{identifier='minecraft:gravel', blockPropertyValues=[]}, Position[x=18, y=18, z=15, layer=0] expected=BlockStateImpl{identifier='minecraft:gravel', blockPropertyValues=[]} stored=BlockStateImpl{identifier='minecraft:air', blockPropertyValues=[]}] at sequence 325500
+	at org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence.require(VerifySmokePersistence.java:330)
+	at org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence.comparePhysicalCells(VerifySmokePersistence.java:321)
+	at org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence.verifyTarget(VerifySmokePersistence.java:236)
+	at org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence.verifyTarget(VerifySmokePersistence.java:196)
+	at org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence.verifyDB(VerifySmokePersistence.java:156)
+	at org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence.main(VerifySmokePersistence.java:68)

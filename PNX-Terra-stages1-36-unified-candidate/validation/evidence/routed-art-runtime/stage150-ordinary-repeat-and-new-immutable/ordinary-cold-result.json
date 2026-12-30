@@ -1,0 +1,10 @@
+{
+  "verdict": "PASS",
+  "state": "COMPLETE",
+  "seconds": 141.63,
+  "childExit": 0,
+  "scope": "unmarked ordinary cloud heap-only isolated cold copy, no target host/clients",
+  "walSHA256": "e13c8c7de91a9079577204ce97ae11a8f20f7a9f8d748acc18893950ecc29a18",
+  "strictBeforeAfter": true,
+  "matchingTerrainFingerprints": true
+}

@@ -55,6 +55,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -83,9 +84,15 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     private volatile PnxGenerationJournalRuntime journalRuntime;
     private final boolean diagnosticRealEnvelopeReadiness;
     private final boolean diagnosticRealEnvelopeResume;
+    /** Explicit versioned new-world policy; never silently changes legacy worlds. */
+    private final boolean productionImmutableBase;
 
     public TerraGenerator(DimensionData dimensionData, Map<String, Object> options) {
         super(dimensionData, options);
+        String policy=Objects.toString(options.getOrDefault("generation-policy","legacy-mutable-v1"));
+        if(!policy.equals("legacy-mutable-v1")&&!policy.equals("immutable-base-v1"))
+            throw new IllegalStateException("Unknown Terra generation policy "+policy);
+        this.productionImmutableBase=policy.equals("immutable-base-v1");
         this.diagnosticStableTerrain = diagnosticFreshWorldRequested(dimensionData);
         this.diagnosticGroupedPlacement = Boolean.getBoolean("pnxterra.testOnly.groupedAnchorPlacement");
         this.diagnosticBoundImmutable = Boolean.getBoolean("pnxterra.testOnly.boundImmutablePolicy");
@@ -99,6 +106,12 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         boolean realNative=Boolean.getBoolean("pnxterra.testOnly.realEnvelopeNativeDerived");
         boolean realImmutable=Boolean.getBoolean("pnxterra.testOnly.realEnvelopeImmutableNative");
         boolean nativeDerived=Boolean.getBoolean("pnxterra.testOnly.groupedNativeDerivedFixture");
+        if(productionImmutableBase&&(diagnosticStableTerrain||diagnosticBoundImmutable||diagnosticGroupedPlacement||realMode||realNative||realImmutable||nativeDerived
+                ||Boolean.getBoolean("pnxterra.testOnly.exactR16WriteReach")||Boolean.getBoolean("pnxterra.testOnly.privateHospiceWriteReach")
+                ||Boolean.getBoolean("pnxterra.testOnly.levelDbDerivedFixture")||!Boolean.getBoolean("pnx.terra.captureGenerationIdentity")
+                ||dimensionData.getDimensionId()!=0||dimensionData.getMinHeight()!=-64||dimensionData.getMaxHeight()!=319
+                ||!Boolean.TRUE.equals(options.getOrDefault("structures",true))))
+            throw new IllegalStateException("Explicit immutable-base-v1 requires fresh-bound Overworld, exact input capture and ordinary non-fixture backend");
         if ((realNative||realImmutable)&&!realMode)
             throw new IllegalStateException("Real-envelope experimental backend requires readiness diagnostic");
         if(realMode&&((realImmutable
@@ -125,6 +138,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 || Boolean.getBoolean("pnxterra.testOnly.levelDbDerivedFixture")))
             throw new IllegalStateException("Grouped anchor placement requires a full-reach stable diagnostic");
         this.packName = options.getOrDefault("pack", "overworld").toString();
+        if(productionImmutableBase&&!this.packName.equals("overworld"))throw new IllegalStateException("Immutable-base-v1 currently requires exact overworld pack");
         this.configPack = createConfigPack(this.packName);
         this.chunkGenerator = createGenerator(this.configPack);
         this.biomeProvider = this.configPack.getBiomeProvider();
@@ -262,7 +276,14 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
         }
         Path directory = Path.of(options.getOrDefault("cross-chunk-journal-dir", "plugins/PNX-Terra/journal").toString());
         try {
-            if(diagnosticBoundImmutable||diagnosticRealEnvelopeReadiness){
+            if(productionImmutableBase){
+                Path exactDirectory=Path.of(".").toRealPath().resolve("plugins/PNX-Terra/journal");
+                if(!directory.toRealPath().equals(exactDirectory))throw new IOException("Immutable-base-v1 requires its independently prebound canonical journal directory");
+                var evidence=PNXPlatform.getInstance().verifiedGenerationInputs(configPack)
+                        .orElseThrow(()->new IOException("Immutable-base-v1 actual loaded pack/addons/config/engine identity could not be revalidated"));
+                journalRuntime=PnxGenerationJournalRuntime.openNewWorldImmutableBound(directory,currentLevel,dimensionData.getDimensionId(),evidence);
+                log.info("[PNX-Terra] IMMUTABLE_BASE_V1_RUNTIME_OPEN world={} pack={} engine={}",expectedWorldKey,evidence.packSha256(),evidence.engineSemanticsSha256());
+            }else if(diagnosticBoundImmutable||diagnosticRealEnvelopeReadiness){
                 if(diagnosticRealEnvelopeReadiness)org.powernukkitx.terra.crosschunk.finalize.RealTerraEnvelopeReadinessDiagnostic.requireMarked(currentLevel,dependencyReach);
                 if(diagnosticRealEnvelopeResume)org.powernukkitx.terra.crosschunk.physics.NativeEnvelopeDurableStartupRecovery.requireFixture(currentLevel,dependencyReach);
                 Path exactDirectory=Path.of(".").toRealPath().resolve("plugins/PNX-Terra/journal");
@@ -576,10 +597,10 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                 });
             }
             chunkGenerator.generateChunkData(new PNXProtoChunk(chunk),worldProperties,biomeProvider,chunkX,chunkZ);
-            if (diagnosticStableTerrain && ((chunkX==0 && (chunkZ==0 || chunkZ==-1)) || (chunkX==-1 && chunkZ==0))) {
+            if (usesImmutableBaseTerrain() && (diagnosticStableTerrain || Boolean.getBoolean("pnxterra.testOnly.verifyImmutableBaseNative")) && ((chunkX==0 && (chunkZ==0 || chunkZ==-1)) || (chunkX==-1 && chunkZ==0))) {
                 // Compare native output on *both* layers before biome/structure/population writes,
                 // using a small bounded set of columns/chunks incl negative positions and deep caves.
-                BaseTerrain detached=testOnlyBaseTerrain(chunkX,chunkZ);int inspected=0,wet=0,undergroundAir=0;
+                BaseTerrain detached=immutableBaseTerrainForPlacement(chunkX,chunkZ);int inspected=0,wet=0,undergroundAir=0;
                 for(int x=0;x<16;x++)for(int z=0;z<16;z++)
                     for(int y=dimensionData.getMinHeight();y<=dimensionData.getMaxHeight();y++)for(int layer=0;layer<=1;layer++){
                         BlockState actual=chunk.getBlockState(x,y,z,layer), recorded=detached.get(x,y,z,layer);
@@ -700,6 +721,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     private final boolean diagnosticBoundImmutable;
     private final boolean diagnosticStableTerrain;
     public boolean diagnosticStableTerrain() { return diagnosticStableTerrain; }
+    public boolean usesImmutableBaseTerrain(){return productionImmutableBase||diagnosticStableTerrain;}
     private static boolean diagnosticFreshWorldRequested(DimensionData dimension) {
         if (!Boolean.getBoolean("pnxterra.testOnly.stableAnchorTerrain")) return false;
         if (!Boolean.getBoolean("pnx.terra.smoke.generate-neighbors") || dimension.getDimensionId()!=0
@@ -733,8 +755,14 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     private final java.util.LinkedHashMap<Long,BaseTerrain> testBaseTerrainCache=
             new java.util.LinkedHashMap<>(16,0.75f,true);
     public BaseTerrain testOnlyBaseTerrain(int cx, int cz) {
-        if (!diagnosticStableTerrain)
-            throw new IllegalStateException("Detached terrain diagnostic not enabled");
+        if (!diagnosticStableTerrain)throw new IllegalStateException("Detached terrain diagnostic not enabled");
+        return immutableBaseTerrainForPlacement(cx,cz);
+    }
+    /** Only explicit receipt-bound new-world policy or isolated diagnostic. It
+     * reconstructs the immutable native terrain, never reads a mutable Level. */
+    public BaseTerrain immutableBaseTerrainForPlacement(int cx,int cz){
+        if(!usesImmutableBaseTerrain())throw new IllegalStateException("Immutable terrain policy not enabled");
+        if(productionImmutableBase&&journalRuntime==null)throw new IllegalStateException("Immutable terrain read before verified WAL policy open");
         long key=((long)cx<<32)^(cz&0xffffffffL);
         synchronized(testBaseTerrainCache) {
             BaseTerrain hit=testBaseTerrainCache.get(key); if(hit!=null) return hit;

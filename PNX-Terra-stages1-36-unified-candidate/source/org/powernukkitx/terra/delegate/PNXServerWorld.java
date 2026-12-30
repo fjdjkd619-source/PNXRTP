@@ -69,7 +69,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
     // Per-worker journal delegate, never shared across generator/population sessions.
     private TerraGenerator.BaseTerrain lastBaseTerrain;
     private int lastBaseX,lastBaseZ;
-    private boolean stableReads() { return anchorSession!=null && generatorWrapper.diagnosticStableTerrain(); }
+    private boolean stableReads() { return anchorSession!=null && generatorWrapper.usesImmutableBaseTerrain(); }
     private org.powernukkitx.block.BlockState stableLayer(PlacementTransaction tx,int x,int y,int z,int layer) {
         if(y<getMinHeight()||y>getMaxHeight())return BlockAir.STATE;
         var pos=new BlockVector3(x,y,z);
@@ -80,7 +80,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
         if(level.isCached(pos,layer))return level.getBlockStateAt(x,y,z,layer);
         int cx=x>>4,cz=z>>4;
         if(lastBaseTerrain==null||cx!=lastBaseX||cz!=lastBaseZ){
-            lastBaseTerrain=generatorWrapper.testOnlyBaseTerrain(cx,cz);lastBaseX=cx;lastBaseZ=cz;
+            lastBaseTerrain=generatorWrapper.immutableBaseTerrainForPlacement(cx,cz);lastBaseX=cx;lastBaseZ=cz;
         }
         return lastBaseTerrain.get(x&15,y,z&15,layer);
     }

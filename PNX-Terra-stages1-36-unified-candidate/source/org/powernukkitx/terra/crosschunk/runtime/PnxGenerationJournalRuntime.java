@@ -147,7 +147,7 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
     }
 
     public static PnxGenerationJournalRuntime open(Path directory,Level level,int dimensionId)throws IOException{
-        return open(directory,level,dimensionId,null);
+        return open(directory,level,dimensionId,null,false);
     }
 
     /** Explicit foundation for an independently prebound world. The caller must
@@ -156,18 +156,21 @@ public final class PnxGenerationJournalRuntime implements AutoCloseable {
      * may use this method to stamp or automatically migrate an existing world. */
     public static PnxGenerationJournalRuntime openPolicyBound(Path directory,Level level,int dimensionId,
             LoadedGenerationInputs.Evidence evidence)throws IOException{
-        return open(directory,level,dimensionId,Objects.requireNonNull(evidence,"verified generation inputs"));
+        return open(directory,level,dimensionId,Objects.requireNonNull(evidence,"verified generation inputs"),false);
     }
 
+    /** Versioned new-world immutable base, exact receipt bound, ordinary live journal backend. */
+    public static PnxGenerationJournalRuntime openNewWorldImmutableBound(Path directory,Level level,int dimensionId,LoadedGenerationInputs.Evidence evidence)throws IOException{
+        return open(directory,level,dimensionId,Objects.requireNonNull(evidence,"verified generation inputs"),true);
+    }
     private static PnxGenerationJournalRuntime open(Path directory,Level level,int dimensionId,
-            LoadedGenerationInputs.Evidence evidence)throws IOException{
+            LoadedGenerationInputs.Evidence evidence,boolean newWorldImmutable)throws IOException{
         Objects.requireNonNull(directory,"directory");Objects.requireNonNull(level,"level");
         String worldKey=level.getName()+"|"+level.getSeed()+"|dimension="+dimensionId;
         String worldHash=sha256(worldKey);
         Path wal=directory.resolve(worldHash+".pnxterra.wal");
-        PlacementJournal journal=evidence==null?new PlacementJournal(wal):PlacementJournal.openPolicyBound(wal,
-                new GenerationPolicyReceipt.Identity(worldHash,evidence.packSha256(),evidence.addonsSha256(),
-                        evidence.configSha256(),evidence.engineSemanticsSha256()));
+        GenerationPolicyReceipt.Identity identity=evidence==null?null:new GenerationPolicyReceipt.Identity(worldHash,evidence.packSha256(),evidence.addonsSha256(),evidence.configSha256(),evidence.engineSemanticsSha256());
+        PlacementJournal journal=identity==null?new PlacementJournal(wal):newWorldImmutable?PlacementJournal.openNewWorldImmutableBound(wal,identity):PlacementJournal.openPolicyBound(wal,identity);
         PnxGenerationJournalRuntime runtime;
         try{runtime=new PnxGenerationJournalRuntime(worldKey,level,journal);}
         catch(RuntimeException|Error failure){try{journal.close();}catch(IOException close){failure.addSuppressed(close);}throw failure;}

@@ -72,6 +72,7 @@ public final class PlacementJournal implements AutoCloseable {
     private long recoveredTailBytes;
     private boolean closed;
     private boolean poisoned;
+    private final boolean useRebuildableWalLive;
 
     /** Rebuilds nonempty derived indexes privately from authoritative WAL/checkpoint,
      * forces each final shard and directory before atomic publication, then keeps
@@ -85,7 +86,7 @@ public final class PlacementJournal implements AutoCloseable {
     }
     PlacementJournal(Path path,boolean groupedDerivedRecovery,
                      JournalShardedIndex.RecoveryBarrierObserver recoveryObserver) throws IOException {
-        this(path, groupedDerivedRecovery, recoveryObserver, false, null);
+        this(path, groupedDerivedRecovery, recoveryObserver, false, null,false);
     }
 
     /** Package-private coalesced-v4 replay experiment. No production caller can select it.
@@ -93,7 +94,7 @@ public final class PlacementJournal implements AutoCloseable {
      * Complex/older records, checkpoints, in-progress compaction or torn tails refuse; they are
      * never discarded or silently skipped. The normal public constructor remains unchanged. */
     static PlacementJournal openBlockOnlyCopyForTest(Path path) throws IOException {
-        return new PlacementJournal(path, false, JournalShardedIndex.RecoveryBarrierObserver.NONE, true, null);
+        return new PlacementJournal(path, false, JournalShardedIndex.RecoveryBarrierObserver.NONE, true, null,false);
     }
     /**
      * Open only an already independently published immutable-base policy
@@ -102,14 +103,20 @@ public final class PlacementJournal implements AutoCloseable {
      */
     public static PlacementJournal openPolicyBound(Path path,GenerationPolicyReceipt.Identity expected)throws IOException{
         return new PlacementJournal(path,true,JournalShardedIndex.RecoveryBarrierObserver.NONE,false,
-                Objects.requireNonNull(expected,"expected"));
+                Objects.requireNonNull(expected,"expected"),false);
+    }
+    /** Explicit prebound new-world immutable-base-v1, with ordinary WAL-derived live index. */
+    public static PlacementJournal openNewWorldImmutableBound(Path path,GenerationPolicyReceipt.Identity expected)throws IOException{
+        return new PlacementJournal(path,true,JournalShardedIndex.RecoveryBarrierObserver.NONE,false,Objects.requireNonNull(expected,"expected"),true);
     }
     @SuppressWarnings("try") // recoveryScope deliberately owns the recovery lease for its lexical lifetime.
     private PlacementJournal(Path path,boolean groupedDerivedRecovery,
                      JournalShardedIndex.RecoveryBarrierObserver recoveryObserver, boolean blockOnly,
-                     GenerationPolicyReceipt.Identity boundPolicy) throws IOException {
+                     GenerationPolicyReceipt.Identity boundPolicy,boolean newWorldImmutable) throws IOException {
         this.path = Objects.requireNonNull(path, "path");
         this.boundPolicy=boundPolicy;
+        if(newWorldImmutable&&(boundPolicy==null||blockOnly))throw new IOException("New-world immutable WAL requires exact receipt and ordinary replay");
+        this.useRebuildableWalLive=boundPolicy==null&&!blockOnly||newWorldImmutable;
         verifyPolicyReceipt();
         this.checkpointPath = path.resolveSibling(path.getFileName() + ".checkpoint");
         this.compactionMarkerPath = path.resolveSibling(path.getFileName() + ".compact");
@@ -163,7 +170,7 @@ public final class PlacementJournal implements AutoCloseable {
             JournalCommittedDiskUsage.reconcileRoot();
             boolean group = groupedDerivedRecovery && !empty;
             placementStore = group ? JournalShardedIndex.createUnpublished(indexDirectory)
-                                   : boundPolicy==null ? JournalShardedIndex.openRebuildableWalLive(indexDirectory,processLock)
+                                   : useRebuildableWalLive ? JournalShardedIndex.openRebuildableWalLive(indexDirectory,processLock)
                                    : new JournalShardedIndex(indexDirectory);
             targetIndex = new JournalTargetIndex(placementStore);
             history = createHistorySpool();
@@ -184,7 +191,7 @@ public final class PlacementJournal implements AutoCloseable {
                 recover();
             }
             if(group) {
-                placementStore=boundPolicy==null ? placementStore.publishRecoveredWalLive(recoveryObserver,processLock)
+                placementStore=useRebuildableWalLive ? placementStore.publishRecoveredWalLive(recoveryObserver,processLock)
                         : placementStore.publishRecoveredTree(recoveryObserver);
                 targetIndex = new JournalTargetIndex(placementStore);
             }
