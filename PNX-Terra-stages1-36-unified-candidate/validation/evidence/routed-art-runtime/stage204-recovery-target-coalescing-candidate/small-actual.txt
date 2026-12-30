@@ -1,0 +1,11 @@
+INFO: Recovery target projection rows planned=64 written=15
+INFO: Recovery target projection rows planned=68 written=15
+BOUND_IMMUTABLE_GROUPING_RECOVERY_PASS killed=137 durableBefore=32 stagedLost=1 recovered=34 prefixExact=1 receiptExact=1 legacyAndDiagnosticRefused=1
+INFO: Recovery target projection rows planned=4 written=4
+INFO: Recovery target projection rows planned=4 written=4
+ACTUAL_COMPRESSED_BOUND_JOURNAL_CONTRACT_PASS cases=7 real file admission, compact, checkpoint+tail recovery, marker window recovery, corrupt v2 preserves WAL, v1 legacy preserved
+INFO: Recovery target projection rows planned=0 written=0
+INFO: Recovery target projection rows planned=0 written=0
+GroupedRecoveryPublicationTest: PASS checkpoint+WAL, post-publication compaction, public stale derived rebuild, legacy reopen, malformed unpublished tree
+INFO: Recovery target projection rows planned=128 written=17
+WAL_REBUILDABLE_LIVE_INDEX_PASS SIGKILL durable placements=64 anchors=1 ACK=1 corrupt+deleted derived shards reconstructed; exact WAL unchanged; standalone sync/nonempty refused
