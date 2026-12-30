@@ -343,10 +343,18 @@ jobs:
           grep -Fx 'RECEIPT=87df0cd695050b846908370af5ca534dddf8d773cacfae7871219fd39d874603' "$WORK/live-target-group.txt"
           python - "$WORK/live-target-group.txt" <<'PY'
           import hashlib,sys
-          rows=sorted(x for x in open(sys.argv[1]).read().splitlines() if x.startswith("INDEX="))
-          assert len(rows)==535 and hashlib.sha256("\n".join(rows).encode()).hexdigest()=="d463dca23f90eb8f19333ef367379e1e245e75a9196232bc9a3c116c7dd8fa13"
+          lines=open(sys.argv[1]).read().splitlines()
+          rows=sorted(x for x in lines if x.startswith("INDEX=") and not x.startswith("INDEX=placements/"))
+          assert len(rows)==53 and hashlib.sha256("\n".join(rows).encode()).hexdigest()=="fd2de116b4d52e8f55b5d222b3e4ceb49f13a3a4cecaa63b11e947661fdda314"
+          assert len([x for x in lines if x.startswith("INDEX=placements/")])==482
+          assert sorted(x for x in lines if x.startswith("TARGET="))==sorted([
+              "TARGET=ChunkPos[x=-2, z=0] d5f5a3e0bbbe2d76bc6be55a87c101c4fc19772969bab8457e13ea8dcb97d387",
+              "TARGET=ChunkPos[x=0, z=0] b9faa9d067ef78d26482f79faa07cb35bd948246bdde94b8ba1aac8222b7af1f",
+              "TARGET=ChunkPos[x=1, z=0] c132e55ad66e60afb5e539a9d61bd66e246f0fec7214b4cf00172f610372f6ea"])
           PY
           "${J[@]}" "$C.LiveTargetCoalesceFaultContracts" "$WORK/live-target-fault"
+          javac -proc:none --release 21 -cp "$CP" -d "$WORK/classes" "$TESTS/ThinPlacementIndexContracts.java"
+          "${J[@]}" "$C.ThinPlacementIndexContracts" "$WORK/thin-slot-contract"
 
       - name: Verify native gravel physics and durable prephysics readback
         if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
