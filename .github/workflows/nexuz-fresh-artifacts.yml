@@ -315,7 +315,8 @@ jobs:
           WORK="$(mktemp -d "$RUNNER_TEMP/gravel-proof.XXXXXXXX")"
           python3 "$CANDIDATE/validation/run-native-gravel-physics.py" "$CORE" "$JAVA_HOME" "$WORK/native"
           mkdir "$WORK/witness"
-          javac --release 21 -proc:none -cp "$CORE:$ADAPTER" -d "$WORK/witness" "$CANDIDATE/validation/NativeProjectionReadbackWitness.java"
+          javac --release 21 -proc:none -cp "$CORE:$ADAPTER" -d "$WORK/witness" "$CANDIDATE/validation/NativeProjectionReadbackWitness.java" "$CANDIDATE/validation/ProductionProjectionGateContracts.java"
+          java -Xmx256m -XX:ActiveProcessorCount=2 -cp "$WORK/witness:$CORE:$ADAPTER" org.powernukkitx.terra.crosschunk.finalize.ProductionProjectionGateContracts
           java -Xmx1g -XX:ActiveProcessorCount=2 -cp "$WORK/witness:$CORE:$ADAPTER" org.powernukkitx.terra.crosschunk.finalize.NativeProjectionReadbackWitness "$WORK/native"
 
       - name: Verify native liquid queue sealing and restart while held

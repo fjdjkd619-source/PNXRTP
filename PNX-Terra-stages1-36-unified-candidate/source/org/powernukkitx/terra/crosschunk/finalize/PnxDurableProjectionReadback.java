@@ -19,7 +19,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.*;
 import java.util.function.IntFunction;
 
-/** Exact raw projected-cell hash with a bounded retained position mask. Test-only caller.
+/** Exact raw projected-cell hash with a bounded retained position mask. Used for bound immutable-base-v1 and explicit isolated diagnostics.
  * Verify synchronously after durable save and BEFORE any native physics dispatch. */
 public final class PnxDurableProjectionReadback {
     private PnxDurableProjectionReadback() {}

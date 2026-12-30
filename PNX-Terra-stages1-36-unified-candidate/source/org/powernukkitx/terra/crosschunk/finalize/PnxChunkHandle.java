@@ -5,6 +5,7 @@ import org.powernukkitx.level.Level;
 import org.powernukkitx.level.format.IChunk;
 import org.powernukkitx.level.format.leveldb.LevelDBProvider;
 import org.powernukkitx.level.generator.ChunkGenerationState;
+import org.powernukkitx.terra.TerraGenerator;
 import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
 import org.powernukkitx.terra.crosschunk.journal.PlacementProjection;
 import org.powernukkitx.terra.crosschunk.journal.EntitySpawnIntent;
@@ -35,9 +36,14 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
     @Override public void rememberProjectedBaseWrites(List<org.powernukkitx.terra.crosschunk.journal.PlacementRecord> records) {
         projectedBaseCells.clear();
         diagnosticDurableProjection = null;
-        if (Boolean.getBoolean("pnxterra.testOnly.verifyDurableProjection")) {
-            if (!Boolean.getBoolean("pnxterra.journal.heap.testOnlyAllowHeapOnly"))
-                throw new IllegalStateException("Durable projection diagnostic requires explicit isolated test admission");
+        // The bound immutable-base-v1 generator already provides exact Overworld
+        // height and scoped stage admission. Verify its raw winners before every
+        // first durable ACK in ordinary production, not just in diagnostics.
+        Level level = chunk.getLevel();
+        boolean boundImmutable = level != null && level.getGenerator() instanceof TerraGenerator terra
+                && terra.usesScopedPlayerViewStages();
+        if (requiresDurableProjectionReadback(boundImmutable, Boolean.getBoolean("pnxterra.testOnly.verifyDurableProjection"),
+                Boolean.getBoolean("pnxterra.journal.heap.testOnlyAllowHeapOnly"))) {
             diagnosticDurableProjection = PnxDurableProjectionReadback.capture(position(),
                     chunk.getDimensionData().getMinHeight(),chunk.getDimensionData().getMaxHeight(),
                     PlacementProjection.resolve(records,position()));
@@ -49,6 +55,12 @@ public final class PnxChunkHandle implements ChunkFinalizationCoordinator.ChunkH
             projectedBaseCells.set(index(w.x(),w.y(),w.z()));
         }
     }
+    static boolean requiresDurableProjectionReadback(boolean boundImmutable, boolean diagnostic, boolean isolated) {
+        if (diagnostic && !isolated)
+            throw new IllegalStateException("Durable projection diagnostic requires explicit isolated test admission");
+        return boundImmutable || diagnostic;
+    }
+
     private static void requireCompatibleTile(org.powernukkitx.blockentity.BlockEntity tile, BlockState state) throws IOException {
         var block = state.toBlock();
         if (!(block instanceof org.powernukkitx.block.BlockEntityHolder<?> holder) || holder.getBlockEntityClass()==null
