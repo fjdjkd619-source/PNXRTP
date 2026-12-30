@@ -91,5 +91,35 @@ def northwind_longship_mead_palace():
     v.box(-8,15,7,-4,15,8,WOOD);v.set(-6,16,8,GOLD)
     v.goal('jarl saga reading corner',8,15,2)
     v.goal('ship hall approach',0,1,28);v.goal('west provision room',-26,1,-6);v.goal('east shipwright room',26,1,-6);v.goal('jarl upper gallery',0,15,2);v.goal('secret oath vault',0,-7,-11)
+    # Differentiated side annexes and upper dormers articulate the huge longship roof.
+    for cx,cz,h,role in ((-26,15,12,'west skalds workshop'),(26,15,15,'east sailmakers hall')):
+        v.box(cx-7,0,cz-4,cx+7,0,cz+8,CUT)
+        v.box(cx-7,1,cz-4,cx+7,h,cz+8,LOG if cx<0 else WOOD)
+        v.box(cx-6,1,cz-3,cx+6,h-1,cz+7,AIR)
+        v.box(cx-3,0,6,cx+3,0,cz,CUT);v.box(cx-3,1,6,cx+3,5,cz,AIR)
+        v.box(cx-2,1,cz+7,cx+2,5,cz+9,AIR)
+        for x in (cx-6,cx,cx+6):
+            pillar(v,x,cz+8,1,h+1,LOG,COPPER)
+            v.box(x-1,4,cz+8,x+1,7,cz+8,ICE)
+            v.box(x-2,3,cz+9,x+2,3,cz+9,IVORY)
+        for x in range(cx-8,cx+9):
+            yy=h+1+(8-abs(x-cx)) if cx<0 else h+1+round(6*(1-((x-cx)/8)**2))
+            v.box(x,yy-1,cz-5,x,yy,cz+9,SLATE if cx<0 else WOOD)
+            for z in (cz-5,cz+9):v.box(x,yy-2,z,x,yy-1,z,LOG)
+        v.box(cx-5,1,cz+1,cx-3,1,cz+4,WOOD);v.set(cx-4,2,cz+2,LANTERN)
+        v.box(cx+3,1,cz+1,cx+5,3,cz+4,BOOK)
+        v.box(cx-6,7,cz-3,cx+6,7,cz+7,WOOD)
+        v.box(cx-6,8,cz-3,cx+6,10,cz+7,AIR)
+        supported_stair(v,cx-4,cz+6,cx-4,cz-2,0,7,3,CUT)
+        v.goal(role,cx,1,cz+4);v.goal(role+' loft',cx,8,cz+3)
+    # Three smaller carved roof dormers break the monotony of the timber hull.
+    for cx,z,h in ((-18,-12,28),(0,12,30),(19,-12,29)):
+        v.box(cx-4,h-7,z-3,cx+4,h,z+3,WOOD)
+        v.box(cx-2,h-2,z-3,cx+2,h-1,z-3,ICE)
+        for y in range(h+1,h+6):
+            r=max(0,5-(y-h-1));v.box(cx-r,y,z-4,cx+r,y,z+4,SLATE)
+            v.box(cx-r,y,z-4,cx+r,y,z-4,LOG)
+        v.box(cx-1,h+6,z-3,cx+1,h+6,z+3,COPPER)
+        v.set(cx,h+7,z,GOLD)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
