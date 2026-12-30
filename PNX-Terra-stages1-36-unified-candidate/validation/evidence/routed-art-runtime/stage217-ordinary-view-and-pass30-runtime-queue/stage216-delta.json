@@ -1,0 +1,11 @@
+{
+  "base": "a978bca30f4ec83c5828f6d8364acebe378b8c7ed50d190e014fd21215226524",
+  "candidate": "56d94eff71a38976f0a135fbe0c15fbea9079d72852cf50033622dea10d14e40",
+  "exactChangedClasses": [
+    "org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.class"
+  ],
+  "nestedAddon": "addons/Terra-chunk-generator-noise-3d-1.2.1-BETA+016961c19-all.jar",
+  "nestedAddonSHA256": "281bf32b5acef82d81d54e09771ec8db2504a150cf63407ba000073c98ad6b95",
+  "packTree": "20d29e1e49faa0dc68cf03548d55ff9193dba173df7442e633d5f4769dd3ba33",
+  "scope": "isolated exact Stage214 engine plus verified Pass30 catalog only"
+}
