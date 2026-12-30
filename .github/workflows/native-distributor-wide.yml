@@ -1,0 +1,81 @@
+name: Exact Pass40 wider native distributor and locator panel
+on:
+  push:
+    branches: [work/r16-native-distributor-wide-20261230]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: r16-native-distributor-wide
+  cancel-in-progress: true
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18240667154
+          run-id: 52745754087
+          github-token: ${{ github.token }}
+          path: clean
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18241236255
+          run-id: 52748885722
+          github-token: ${{ github.token }}
+          path: native
+          merge-multiple: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Verify native artifact, canonical pack and exact addon bytes
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path,PurePosixPath
+          import zipfile,hashlib,stat
+          def sha(f):
+              with open(f,'rb') as b:return hashlib.file_digest(b,'sha256').hexdigest()
+          assert sha('clean/pnx/powernukkitx.jar')=='edbed75c448874b09939c5aebeffa36e65f98f0c161fd86e613861bd6b11c5c4'
+          adapter=Path('native/pass40-native/PNX-Terra-1.0.0.jar')
+          assert sha(adapter)=='af16939abedcfbc7ebca659c11d548d50bf00702c840a4e1ef2e00c9d1b74eb6'
+          pack=Path('fixture/terra/packs/OVERWORLD');pack.mkdir(parents=True)
+          with zipfile.ZipFile('native/Fantasy-R16-Pass40-CANONICAL.zip') as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))==1893
+              for i in z.infolist():
+                  n=PurePosixPath(i.filename);assert not n.is_absolute() and '..' not in n.parts and not i.is_dir() and stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG)
+              z.extractall(pack)
+          h=hashlib.sha256()
+          for f in sorted(pack.rglob('*')):
+              if f.is_file():h.update(f.relative_to(pack).as_posix().encode()+b'\0'+hashlib.sha256(f.read_bytes()).digest())
+          assert h.hexdigest()=='c801fc8190eea8f995e1c153e8184e69b454eb36fbd82a573240810a2c4a53e9'
+          with zipfile.ZipFile(adapter) as z:
+              names=[n for n in z.namelist() if n.startswith('addons/') and n.endswith('.jar')];assert len(names)==len(set(names))==37
+              for n in names:
+                  assert '..' not in PurePosixPath(n).parts;d=Path('fixture/terra')/n;d.parent.mkdir(parents=True,exist_ok=True);d.write_bytes(z.read(n))
+          PY
+      - name: Wider exact native distributor, stage range, locator and original guard panel
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate/validation"
+          N="$GITHUB_WORKSPACE/native/pass40-native"
+          CORE="$GITHUB_WORKSPACE/clean/pnx/powernukkitx.jar"
+          AD="$N/PNX-Terra-1.0.0.jar"
+          mkdir "$GITHUB_WORKSPACE/classes"
+          javac --release 21 -proc:none -cp "$CORE:$AD" -d "$GITHUB_WORKSPACE/classes" "$P/NativeTidalTerrain.java" "$P/NativeAuthorNaturalSitePanel.java" "$P/NativeAuthorDistributorPanel.java"
+          cd fixture
+          java -Xmx2560m -XX:ActiveProcessorCount=3 -cp "$GITHUB_WORKSPACE/classes:$CORE:$AD" org.powernukkitx.terra.NativeAuthorDistributorPanel "$N/natural-site-routes.tsv" "$N/geometry.tsv" c801fc8190eea8f995e1c153e8184e69b454eb36fbd82a573240810a2c4a53e9 8 "$GITHUB_WORKSPACE/wide-distributor.tsv" | tee "$GITHUB_WORKSPACE/wide-distributor.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r16-pass40-native-wide-distributor
+          path: |
+            wide-distributor.tsv
+            wide-distributor.log
