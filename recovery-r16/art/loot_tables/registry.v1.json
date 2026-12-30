@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 123,
-  "expectedChestCount": 518,
-  "expectedEntryCount": 1562,
+  "expectedFileCount": 125,
+  "expectedChestCount": 527,
+  "expectedEntryCount": 1589,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -990,6 +990,22 @@
       "tableCount": 6,
       "entryCount": 18,
       "sourcePath": "recovery-r16/art/flagship_jade_rain_pyramid_city.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/frostclock_guild_market.v1.authoring.json",
+      "structureId": "fantasy_frostclock_guild_market",
+      "name": "Frostclock Guild Market",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_frostclock_guild_market.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/obsidian_scorpion_bastion.v1.authoring.json",
+      "structureId": "fantasy_obsidian_scorpion_bastion",
+      "name": "Obsidian Scorpion Bastion",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_obsidian_scorpion_bastion.py"
     }
   ]
 }
