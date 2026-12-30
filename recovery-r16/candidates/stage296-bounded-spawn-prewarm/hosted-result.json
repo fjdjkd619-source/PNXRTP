@@ -1,0 +1,25 @@
+{
+  "stage": 296,
+  "run": 52842696985,
+  "job": 163580099102,
+  "artifact": 18278834540,
+  "startupElapsedSeconds": 18.02,
+  "prewarm": {
+    "seconds": 215.97,
+    "nativeCompleteObservations": 65,
+    "durableRowsAtJoin": 67,
+    "requestCount": 66
+  },
+  "spawnElapsedSeconds": 20.51,
+  "totalToSpawnSeconds": 254.5,
+  "completedAnchors": 505,
+  "durableRows": 161,
+  "receivedCoords": 149,
+  "serverExit": 0,
+  "clientExit": 0,
+  "functionalPass": true,
+  "prewarmPass": true,
+  "warmPerformancePass": false,
+  "errors": [],
+  "scope": "Hosted actual self-signed loopback Stage295 candidate plus exact PNXRTP1.2. No host/Xbox/phone, no promotion or controlled A/B. 20s gate RED by 0.51s; setup time recorded separately."
+}
