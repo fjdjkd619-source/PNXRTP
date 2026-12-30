@@ -14,7 +14,7 @@ from validate_source_profiles import git_blob_sha1
 CASES={
     'rainspoke_mill':('rainspoke_mill',[72,37,61],48832,40252,16,230,'57e70eff7fd4b6c841c00c10954b84ee6cfae3fe','f414702d0d07b6b098401e7f0c433c70973255ac3ca59d9312cb7a68e9679955'),
     'honeyveil_apiary':('honeyveil_apiary',[57,45,49],35180,28300,14,0,'d7fd91d9243d43c3c87bf2239177d8959f0567ca','f0b97372f0c6c1e7ae1500677c6a1db3a4637b1d02d7f68c0a45ae562da67e28'),
-    'moonrift_cliff_sanctuary':('moonrift_sanctuary',[71,82,74],108361,92329,15,77,'25d28ef14c93dfc0a5369c912a4c4d09417d1f00','77159a57bed3eedaaafab52b8205de93a656a287d5c95259225348927e8b09e2'),
+    'moonrift_cliff_sanctuary':('moonrift_sanctuary',[71,82,74],111205,94483,17,77,'4985a25fe3a73550e4b2187c438f0e8399020e63','3f7febc836adb2a6742d5cf9bf712c1519768df0dda59cb023aa1d51caa4d7b1'),
 }
 
 def generate(key,module):
