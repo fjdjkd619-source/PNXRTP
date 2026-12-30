@@ -1,0 +1,424 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_red_desert_ruby_gate_bazaar",
+    "name": "Red Desert Ruby Gate Bazaar",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "red_desert_ruby_gate_bazaar:spice",
+      "version": 1,
+      "chest": {
+        "name": "Ruby Spice Merchant Chest",
+        "pos": [
+          -14,
+          3,
+          -4
+        ]
+      },
+      "entries": [
+        {
+          "id": "red_desert_ruby_gate_bazaar-spice-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "red_desert_ruby_gate_bazaar-spice-bread",
+          "item": "minecraft:bread",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "red_desert_ruby_gate_bazaar-spice-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Ruby Spice Merchant",
+          "enchantments": [
+            {
+              "id": 0,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "red_desert_ruby_gate_bazaar:spice:v1",
+        "Entries": [
+          {
+            "Id": "red_desert_ruby_gate_bazaar-spice-gold_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "red_desert_ruby_gate_bazaar-spice-bread",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "red_desert_ruby_gate_bazaar-spice-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Ruby Spice Merchant"
+                },
+                "ench": [
+                  {
+                    "id": "0s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "red_desert_ruby_gate_bazaar:textile",
+      "version": 1,
+      "chest": {
+        "name": "Crimson Textile Merchant Chest",
+        "pos": [
+          14,
+          3,
+          -4
+        ]
+      },
+      "entries": [
+        {
+          "id": "red_desert_ruby_gate_bazaar-textile-string",
+          "item": "minecraft:string",
+          "slot": 2,
+          "chance": 8500,
+          "count": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "red_desert_ruby_gate_bazaar-textile-emerald",
+          "item": "minecraft:emerald",
+          "slot": 12,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "red_desert_ruby_gate_bazaar-textile-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 23,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "red_desert_ruby_gate_bazaar:textile:v1",
+        "Entries": [
+          {
+            "Id": "red_desert_ruby_gate_bazaar-textile-string",
+            "Slot": 2,
+            "Chance": 8500,
+            "Min": 3,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:string",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "red_desert_ruby_gate_bazaar-textile-emerald",
+            "Slot": 12,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "red_desert_ruby_gate_bazaar-textile-spyglass",
+            "Slot": 23,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "red_desert_ruby_gate_bazaar:gatekeeper",
+      "version": 1,
+      "chest": {
+        "name": "Ruby Gatekeeper Archive",
+        "pos": [
+          0,
+          17,
+          -4
+        ]
+      },
+      "entries": [
+        {
+          "id": "red_desert_ruby_gate_bazaar-gatekeeper-paper",
+          "item": "minecraft:paper",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "red_desert_ruby_gate_bazaar-gatekeeper-compass",
+          "item": "minecraft:compass",
+          "slot": 14,
+          "chance": 6500,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "red_desert_ruby_gate_bazaar-gatekeeper-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 24,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Ruby Gatekeeper",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "red_desert_ruby_gate_bazaar:gatekeeper:v1",
+        "Entries": [
+          {
+            "Id": "red_desert_ruby_gate_bazaar-gatekeeper-paper",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "red_desert_ruby_gate_bazaar-gatekeeper-compass",
+            "Slot": 14,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:compass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "red_desert_ruby_gate_bazaar-gatekeeper-enchanted_book",
+            "Slot": 24,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Ruby Gatekeeper"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "red_desert_ruby_gate_bazaar:currency",
+      "version": 1,
+      "chest": {
+        "name": "Hidden Caravan Currency Chest",
+        "pos": [
+          0,
+          3,
+          13
+        ]
+      },
+      "entries": [
+        {
+          "id": "red_desert_ruby_gate_bazaar-currency-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 2,
+          "chance": 8500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "red_desert_ruby_gate_bazaar-currency-emerald",
+          "item": "minecraft:emerald",
+          "slot": 10,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "red_desert_ruby_gate_bazaar-currency-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Caravan Currency",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                4,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "red_desert_ruby_gate_bazaar:currency:v1",
+        "Entries": [
+          {
+            "Id": "red_desert_ruby_gate_bazaar-currency-gold_ingot",
+            "Slot": 2,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "red_desert_ruby_gate_bazaar-currency-emerald",
+            "Slot": 10,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "red_desert_ruby_gate_bazaar-currency-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Caravan Currency"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "4s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
