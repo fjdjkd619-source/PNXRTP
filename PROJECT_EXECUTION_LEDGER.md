@@ -1328,3 +1328,6 @@ Actual31/34 footprint ACK and all3 exact chest NBT/Items confirmed from copied L
 
 ### Stage245 — isolated thin index implementation candidate
 Fixed32B locations with exact source-bound spool/CRC/identity and group offset preflight, raw legacy/WAL unchanged. Canonical direct compaction preserves locations; sorted fallback verified remap and poison on failure; small real tests pass including injected corrupt pointer and remap failure with authoritative rebuild. Actual exact Stage237 823413/817586/37 ACK replay queued after v2 trial; no actual large/runtime promotion yet.
+
+### Stage246 — actual thin index replay and confirmed native client spawn
+817586 byte-exact logical records /37 exact ACK digests,114227427 vs328968793B index at same cap; authority unchanged. Trial-v2 native collision center saved with actual Vault intact, 10 durable/2663 anchors, full25 timed out. Actual clean native offline Terra client56 chunks before spawn/60 total, both0, functional PASS but 638.87s strict420 RED. Remote source population closure candidate unit pass and separate hosted test; Pass82 exact canonical proposal independently verified, full suite queued. P88 art44 deeper revisions, no final artistic acceptance. Details Stage246 evidence and recovery state; no default activation or host changes.

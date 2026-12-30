@@ -1,0 +1,481 @@
+[36m14:40:24[m [[33mmain[m] [[m[34mINFO[m[m] Done (14.518s)! For help, type "help" or "?"
+[36m14:40:25[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] IMMUTABLE_BASE_V1_RUNTIME_OPEN world=world|20261228|dimension=0 pack=137642f6c24a8a4c551092b05d15e4f1d5012b829f267b398d0dbcff5f01345b engine=d85851fcc498d23897b93dc8fa6c409a758980a6f0c75bd2983754c867a12276
+[36m14:40:28[m [[33mmain[m] [[m[34mINFO[m[m] SCOPED_NETWORK_REQUEST_PRIORITY reach=256 cap=128 oldestFairness=1/8 noSyntheticCenters=true
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=0] expected=1089 completed=1 acceptedInFlight=1087 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=0] expected=1089 completed=2 acceptedInFlight=1085 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=1] expected=1089 completed=8 acceptedInFlight=1080 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=1] expected=1089 completed=8 acceptedInFlight=1080 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=1] expected=1089 completed=8 acceptedInFlight=1079 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=0] expected=1089 completed=8 acceptedInFlight=1079 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=-1] expected=1089 completed=8 acceptedInFlight=1079 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=2] expected=1089 completed=11 acceptedInFlight=1077 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=-1] expected=1089 completed=11 acceptedInFlight=1077 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=-1] expected=1089 completed=11 acceptedInFlight=1077 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=2] expected=1089 completed=13 acceptedInFlight=1076 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=2] expected=1089 completed=15 acceptedInFlight=1072 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=2] expected=1089 completed=15 acceptedInFlight=1072 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=2] expected=1089 completed=17 acceptedInFlight=1070 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=-1] expected=1089 completed=18 acceptedInFlight=1069 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=0] expected=1089 completed=18 acceptedInFlight=1069 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=1] expected=1089 completed=23 acceptedInFlight=1065 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=1] expected=1089 completed=24 acceptedInFlight=1065 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=0] expected=1089 completed=24 acceptedInFlight=1064 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=-2] expected=1089 completed=24 acceptedInFlight=1064 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=-2] expected=1089 completed=24 acceptedInFlight=1064 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=-1] expected=1089 completed=24 acceptedInFlight=1064 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=-2] expected=1089 completed=25 acceptedInFlight=1064 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=-2] expected=1089 completed=25 acceptedInFlight=1063 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=-2] expected=1089 completed=25 acceptedInFlight=1062 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=3] expected=1089 completed=27 acceptedInFlight=1060 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=2] expected=1089 completed=34 acceptedInFlight=1055 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=3] expected=1089 completed=34 acceptedInFlight=1054 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=3] expected=1089 completed=34 acceptedInFlight=1054 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=2] expected=1089 completed=34 acceptedInFlight=1054 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=3] expected=1089 completed=34 acceptedInFlight=1054 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=3] expected=1089 completed=34 acceptedInFlight=1054 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=3] expected=1089 completed=34 acceptedInFlight=1054 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=3] expected=1089 completed=34 acceptedInFlight=1054 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=-3] expected=1089 completed=36 acceptedInFlight=1051 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=1] expected=1089 completed=43 acceptedInFlight=1045 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=-3] expected=1089 completed=43 acceptedInFlight=1045 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=-3] expected=1089 completed=43 acceptedInFlight=1045 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=0] expected=1089 completed=43 acceptedInFlight=1045 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=-3] expected=1089 completed=44 acceptedInFlight=1044 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=-2] expected=1089 completed=44 acceptedInFlight=1044 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=-3] expected=1089 completed=44 acceptedInFlight=1044 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=-1] expected=1089 completed=45 acceptedInFlight=1043 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=1] expected=1089 completed=47 acceptedInFlight=1040 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=0] expected=1089 completed=48 acceptedInFlight=1039 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=4] expected=1089 completed=53 acceptedInFlight=1035 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=4] expected=1089 completed=54 acceptedInFlight=1034 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=-1] expected=1089 completed=54 acceptedInFlight=1034 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=-2] expected=1089 completed=54 acceptedInFlight=1034 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=-3] expected=1089 completed=54 acceptedInFlight=1034 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=-3] expected=1089 completed=54 acceptedInFlight=1034 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=4] expected=1089 completed=55 acceptedInFlight=1033 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=4] expected=1089 completed=55 acceptedInFlight=1033 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=4] expected=1089 completed=55 acceptedInFlight=1033 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=4] expected=1089 completed=55 acceptedInFlight=1033 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=4] expected=1089 completed=59 acceptedInFlight=1028 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=4] expected=1089 completed=59 acceptedInFlight=1028 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={NEEDS_GENERATION=50, NEEDS_POPULATION=2, NEEDS_STRUCTURE_PP=50, POPULATING=57, STRUCTURE_PP=6} physicalStates={GENERATING=1, NEEDS_GENERATION=481, NEEDS_POPULATION=2, NEEDS_STRUCTURE_PP=74, POPULATING=57, STRUCTURE_PP=6} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=50 readyQueue=115 loading=0 inFlight=115 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=0] expected=1089 completed=64 acceptedInFlight=1024 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=-4] expected=1089 completed=64 acceptedInFlight=1024 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=1] expected=1089 completed=65 acceptedInFlight=1023 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=3] expected=1089 completed=65 acceptedInFlight=1023 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=2] expected=1089 completed=65 acceptedInFlight=1023 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=3] expected=1089 completed=66 acceptedInFlight=1022 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=4] expected=1089 completed=66 acceptedInFlight=1022 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=2] expected=1089 completed=69 acceptedInFlight=1018 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=-4] expected=1089 completed=69 acceptedInFlight=1018 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=-2] expected=1089 completed=69 acceptedInFlight=1018 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=-2] expected=1089 completed=69 acceptedInFlight=1018 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=1] expected=1089 completed=76 acceptedInFlight=1013 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=0] expected=1089 completed=76 acceptedInFlight=1012 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=-4] expected=1089 completed=76 acceptedInFlight=1012 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=-4] expected=1089 completed=76 acceptedInFlight=1012 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=-4] expected=1089 completed=76 acceptedInFlight=1012 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=-1] expected=1089 completed=77 acceptedInFlight=1012 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=-1] expected=1089 completed=77 acceptedInFlight=1010 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=-3] expected=1089 completed=79 acceptedInFlight=1010 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=-3] expected=1089 completed=80 acceptedInFlight=1008 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=-4] expected=1089 completed=80 acceptedInFlight=1007 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=-4] expected=1089 completed=80 acceptedInFlight=1007 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=-4] expected=1089 completed=83 acceptedInFlight=1004 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=-4] expected=1089 completed=83 acceptedInFlight=1004 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=5] expected=1089 completed=89 acceptedInFlight=1000 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=5] expected=1089 completed=89 acceptedInFlight=999 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=5] expected=1089 completed=89 acceptedInFlight=999 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=5] expected=1089 completed=90 acceptedInFlight=999 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=5] expected=1089 completed=90 acceptedInFlight=999 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=5] expected=1089 completed=90 acceptedInFlight=999 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=5] expected=1089 completed=90 acceptedInFlight=999 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=5] expected=1089 completed=90 acceptedInFlight=998 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=5] expected=1089 completed=91 acceptedInFlight=996 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=3] expected=1089 completed=99 acceptedInFlight=989 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=3] expected=1089 completed=99 acceptedInFlight=989 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=5] expected=1089 completed=99 acceptedInFlight=989 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=2] expected=1089 completed=99 acceptedInFlight=989 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=5] expected=1089 completed=100 acceptedInFlight=989 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=4] expected=1089 completed=100 acceptedInFlight=989 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=4] expected=1089 completed=100 acceptedInFlight=989 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=2] expected=1089 completed=100 acceptedInFlight=989 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=-5] expected=1089 completed=100 acceptedInFlight=989 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=1] expected=1089 completed=100 acceptedInFlight=987 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=0] expected=1089 completed=107 acceptedInFlight=980 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=-5] expected=1089 completed=107 acceptedInFlight=980 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=-5] expected=1089 completed=107 acceptedInFlight=980 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=-5] expected=1089 completed=107 acceptedInFlight=980 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=-2] expected=1089 completed=108 acceptedInFlight=979 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=1] expected=1089 completed=111 acceptedInFlight=977 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=-1] expected=1089 completed=111 acceptedInFlight=977 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=-2] expected=1089 completed=111 acceptedInFlight=977 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=-5] expected=1089 completed=111 acceptedInFlight=977 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=0] expected=1089 completed=111 acceptedInFlight=977 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=-1] expected=1089 completed=112 acceptedInFlight=975 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=-5] expected=1089 completed=117 acceptedInFlight=970 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=-3] expected=1089 completed=117 acceptedInFlight=970 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=-3] expected=1089 completed=117 acceptedInFlight=970 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=-4] expected=1089 completed=117 acceptedInFlight=970 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=-5] expected=1089 completed=121 acceptedInFlight=967 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=-4] expected=1089 completed=121 acceptedInFlight=967 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=-5] expected=1089 completed=122 acceptedInFlight=967 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=-5] expected=1089 completed=122 acceptedInFlight=966 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=-5] expected=1089 completed=122 acceptedInFlight=966 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=-5] expected=1089 completed=123 acceptedInFlight=964 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=6] expected=1089 completed=128 acceptedInFlight=959 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=6] expected=1089 completed=128 acceptedInFlight=959 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=6] expected=1089 completed=128 acceptedInFlight=959 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=6] expected=1089 completed=130 acceptedInFlight=957 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=6] expected=1089 completed=132 acceptedInFlight=956 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=6] expected=1089 completed=132 acceptedInFlight=956 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=6] expected=1089 completed=132 acceptedInFlight=956 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=6] expected=1089 completed=132 acceptedInFlight=956 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=6] expected=1089 completed=132 acceptedInFlight=956 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=6] expected=1089 completed=132 acceptedInFlight=956 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=6] expected=1089 completed=133 acceptedInFlight=956 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=6] expected=1089 completed=133 acceptedInFlight=954 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=3] expected=1089 completed=140 acceptedInFlight=947 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=4] expected=1089 completed=141 acceptedInFlight=946 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=2] expected=1089 completed=141 acceptedInFlight=946 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=3] expected=1089 completed=141 acceptedInFlight=946 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=5] expected=1089 completed=142 acceptedInFlight=945 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=6] expected=1089 completed=144 acceptedInFlight=945 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=4] expected=1089 completed=144 acceptedInFlight=945 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=5] expected=1089 completed=144 acceptedInFlight=945 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=1] expected=1089 completed=144 acceptedInFlight=945 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=1] expected=1089 completed=144 acceptedInFlight=945 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=2] expected=1089 completed=144 acceptedInFlight=943 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=0] expected=1089 completed=155 acceptedInFlight=934 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=-6] expected=1089 completed=155 acceptedInFlight=934 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=-2] expected=1089 completed=155 acceptedInFlight=934 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=-6] expected=1089 completed=155 acceptedInFlight=934 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=-6] expected=1089 completed=155 acceptedInFlight=934 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=0] expected=1089 completed=155 acceptedInFlight=933 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=-6] expected=1089 completed=155 acceptedInFlight=933 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=-1] expected=1089 completed=155 acceptedInFlight=933 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=-6] expected=1089 completed=155 acceptedInFlight=933 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=-6] expected=1089 completed=156 acceptedInFlight=933 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=-2] expected=1089 completed=156 acceptedInFlight=933 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=-1] expected=1089 completed=157 acceptedInFlight=930 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={NEEDS_POPULATION=1, NEEDS_STRUCTURE_PP=1, POPULATING=159, STRUCTURE_PP=4} physicalStates={GENERATING=1, NEEDS_GENERATION=343, NEEDS_POPULATION=1, NEEDS_STRUCTURE_PP=111, POPULATING=161, STRUCTURE_PP=4} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=-3] expected=1089 completed=163 acceptedInFlight=926 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=-3] expected=1089 completed=163 acceptedInFlight=924 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=-5] expected=1089 completed=163 acceptedInFlight=924 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=-4] expected=1089 completed=163 acceptedInFlight=924 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=-4] expected=1089 completed=164 acceptedInFlight=923 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=-6] expected=1089 completed=167 acceptedInFlight=921 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=-6] expected=1089 completed=167 acceptedInFlight=920 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=-6] expected=1089 completed=167 acceptedInFlight=920 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=-6] expected=1089 completed=167 acceptedInFlight=920 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=-5] expected=1089 completed=169 acceptedInFlight=918 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=-6] expected=1089 completed=170 acceptedInFlight=918 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=-6] expected=1089 completed=171 acceptedInFlight=918 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=-6] expected=1089 completed=171 acceptedInFlight=916 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=7] expected=1089 completed=180 acceptedInFlight=909 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=7] expected=1089 completed=180 acceptedInFlight=908 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=7] expected=1089 completed=180 acceptedInFlight=908 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=7] expected=1089 completed=181 acceptedInFlight=908 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=7] expected=1089 completed=183 acceptedInFlight=904 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=7] expected=1089 completed=183 acceptedInFlight=904 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=6, z=4] expected=1089 completed=189 acceptedInFlight=898 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=6, z=2] expected=1089 completed=196 acceptedInFlight=891 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=6, z=3] expected=1089 completed=196 acceptedInFlight=891 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=6, z=1] expected=1089 completed=196 acceptedInFlight=891 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-8, z=1] expected=1089 completed=207 acceptedInFlight=881 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=6, z=-2] expected=1089 completed=207 acceptedInFlight=880 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-8, z=0] expected=1089 completed=207 acceptedInFlight=880 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=6, z=-3] expected=1089 completed=207 acceptedInFlight=880 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=-7] expected=1089 completed=207 acceptedInFlight=880 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=6, z=-4] expected=1089 completed=208 acceptedInFlight=879 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=6, z=0] expected=1089 completed=209 acceptedInFlight=878 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=-7] expected=1089 completed=215 acceptedInFlight=872 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=-7] expected=1089 completed=215 acceptedInFlight=872 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-8, z=-1] expected=1089 completed=215 acceptedInFlight=872 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-8, z=-4] expected=1089 completed=219 acceptedInFlight=868 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-8, z=-5] expected=1089 completed=219 acceptedInFlight=868 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-8, z=-6] expected=1089 completed=219 acceptedInFlight=868 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=6, z=-5] expected=1089 completed=229 acceptedInFlight=859 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=6, z=-6] expected=1089 completed=229 acceptedInFlight=858 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={POPULATING=165} physicalStates={GENERATING=1, NEEDS_GENERATION=231, NEEDS_POPULATION=73, NEEDS_STRUCTURE_PP=115, POPULATING=194, STRUCTURE_PP=7} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={POPULATING=165} physicalStates={GENERATING=1, NEEDS_GENERATION=149, NEEDS_POPULATION=180, NEEDS_STRUCTURE_PP=92, POPULATING=194, STRUCTURE_PP=5} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={POPULATING=165} physicalStates={GENERATING=6, NEEDS_GENERATION=16, NEEDS_POPULATION=291, NEEDS_STRUCTURE_PP=113, POPULATING=194, STRUCTURE_PP=1} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={POPULATING=165} physicalStates={NEEDS_POPULATION=390, NEEDS_STRUCTURE_PP=32, POPULATING=194, STRUCTURE_PP=5} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={POPULATING=165} physicalStates={NEEDS_POPULATION=427, POPULATING=194} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={POPULATING=165} physicalStates={NEEDS_POPULATION=427, POPULATING=194} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={POPULATING=165} physicalStates={NEEDS_POPULATION=427, POPULATING=194} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={POPULATING=165} physicalStates={NEEDS_POPULATION=427, POPULATING=194} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={POPULATING=165} physicalStates={NEEDS_POPULATION=427, POPULATING=194} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=7] expected=1089 completed=806 acceptedInFlight=283 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=7] expected=1089 completed=702 acceptedInFlight=387 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=7] expected=1089 completed=728 acceptedInFlight=361 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=7] expected=1089 completed=754 acceptedInFlight=335 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=7] expected=1089 completed=780 acceptedInFlight=309 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=7] expected=1089 completed=806 acceptedInFlight=283 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=7] expected=1089 completed=780 acceptedInFlight=309 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+[36m14:44:14[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-1, z=0]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-8, z=5] expected=1089 completed=740 acceptedInFlight=348 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=6, z=6] expected=1089 completed=710 acceptedInFlight=379 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-8, z=6] expected=1089 completed=714 acceptedInFlight=373 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=6, z=5] expected=1089 completed=736 acceptedInFlight=353 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={NEEDS_LIGHTING=1, POPULATING=164} physicalStates={NEEDS_LIGHTING=1, NEEDS_POPULATION=416, POPULATING=204} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+[36m14:44:29[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-1, z=1]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-8, z=3] expected=1089 completed=822 acceptedInFlight=266 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-8, z=2] expected=1089 completed=841 acceptedInFlight=246 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-8, z=4] expected=1089 completed=796 acceptedInFlight=292 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={NEEDS_LIGHTING=2, POPULATING=163} physicalStates={NEEDS_LIGHTING=2, NEEDS_POPULATION=413, POPULATING=206} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={NEEDS_LIGHTING=2, POPULATING=163} physicalStates={NEEDS_LIGHTING=2, NEEDS_POPULATION=413, POPULATING=206} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-3, z=-7] expected=1089 completed=829 acceptedInFlight=260 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-8, z=-3] expected=1089 completed=807 acceptedInFlight=282 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=6, z=-1] expected=1089 completed=844 acceptedInFlight=245 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=-7] expected=1089 completed=855 acceptedInFlight=234 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=-7] expected=1089 completed=803 acceptedInFlight=286 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-8, z=-2] expected=1089 completed=834 acceptedInFlight=255 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=-7] expected=1089 completed=792 acceptedInFlight=295 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-6, z=-7] expected=1089 completed=751 acceptedInFlight=338 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=4, z=-7] expected=1089 completed=751 acceptedInFlight=338 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=3, z=-7] expected=1089 completed=777 acceptedInFlight=312 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-5, z=-7] expected=1089 completed=777 acceptedInFlight=312 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={NEEDS_LIGHTING=2, POPULATING=163} physicalStates={NEEDS_LIGHTING=2, NEEDS_POPULATION=402, POPULATING=217} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+[36m14:45:32[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=0, z=0]
+[36m14:45:32[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=0, z=1]
+[36m14:45:33[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-2, z=1]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=-7] expected=1089 completed=727 acceptedInFlight=361 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=-7] expected=1089 completed=728 acceptedInFlight=361 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={NEEDS_LIGHTING=5, POPULATING=160} physicalStates={NEEDS_LIGHTING=5, NEEDS_POPULATION=400, POPULATING=216} complete=0 light=0 available=0 publicationPending=0 ready=0 sendQueue=0 readyQueue=165 loading=0 inFlight=165 sentSet=0 sent=0 threshold=56 chunkLoadCount=0 respawnReady=true spawned=false
+[36m14:45:47[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-1, z=2]
+[36m14:45:49[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-1, z=3]
+[36m14:45:50[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-1, z=4]
+[36m14:45:50[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-1, z=5]
+[36m14:45:51[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-2, z=2]
+[36m14:45:51[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=0, z=2]
+[36m14:45:52[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-1, z=6]
+[36m14:45:53[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-2, z=5]
+[36m14:45:53[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-2, z=3]
+[36m14:45:53[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-2, z=4]
+[36m14:45:54[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-1, z=7]
+[36m14:45:54[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=0, z=3]
+[36m14:45:54[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=0, z=4]
+[36m14:45:55[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-2, z=7]
+[36m14:45:55[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-2, z=6]
+[36m14:45:55[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=0, z=6]
+[36m14:45:55[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=0, z=5]
+[36m14:45:56[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=0, z=7]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=3] cells=783 sha256=fa687c07c1d9a272dd7d99e8cec9904e2f693d0935079481a19833cd88fbbc1e
+[36m14:45:56[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-1, z=3]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=2] cells=1267 sha256=5e0dc7670b2e923e00d256e2f7f298474a4e2296fef537fad78cc6f6b5b749df
+[36m14:45:57[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-1, z=2]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=5] cells=1173 sha256=c8489dd46baae7f1634114011e6ac797e545a75bc8c8c56192cd138a6eee5d79
+[36m14:45:57[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-1, z=5]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=4] cells=982 sha256=ff6e88810e53a75a48ba8ede87a07c8a22b8c89addf32dff59a750105fd75123
+[36m14:45:57[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-1, z=4]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=6] cells=1441 sha256=2af042c7b4e56516246fc22b07f3974e0869f36f033189b59e8e39a14106da28
+[36m14:45:57[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-1, z=6]
+[36m14:46:00[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-1, z=-1]
+[36m14:46:02[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-2, z=0]
+[36m14:46:03[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-2, z=-1]
+[36m14:46:03[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=0, z=-1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=1] cells=950 sha256=ff8692455d8ac20313287c0f73e09881b97eb1e07b994e71b10a28bf2caab58b
+[36m14:46:03[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-1, z=1]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=6, NEEDS_LIGHTING=18, POPULATING=141} physicalStates={COMPLETE=6, NEEDS_LIGHTING=21, NEEDS_POPULATION=400, POPULATING=194} complete=6 light=6 available=6 publicationPending=0 ready=6 sendQueue=0 readyQueue=159 loading=0 inFlight=159 sentSet=6 sent=6 threshold=56 chunkLoadCount=6 respawnReady=true spawned=false
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=0] cells=1176 sha256=cc906af8d049ee70239c277c337db7b6bc4dfa3be654f35ad1e6c0dfe1ef9b62
+[36m14:46:07[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-1, z=0]
+[36m14:46:20[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=1, z=7]
+[36m14:46:20[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=1, z=6]
+[36m14:46:20[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=1, z=4]
+[36m14:46:20[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=1, z=5]
+[36m14:46:20[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=1, z=3]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=5] cells=1092 sha256=0718d07c46129e216993f96b961601849b53d6b8a3235f86941c653713d671a8
+[36m14:46:23[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=5]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=4] cells=981 sha256=f185d48bcdbd5c566d676504975fddee0c052b694fea52c180dbb12986e7c529
+[36m14:46:23[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=4]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=6] cells=1127 sha256=65f0c8a9ff51bfa392009fbd5ce18855043f011f57cd272341c92f01c2e136a9
+[36m14:46:23[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=6]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=10, NEEDS_LIGHTING=18, POPULATING=137} physicalStates={COMPLETE=10, NEEDS_LIGHTING=22, NEEDS_POPULATION=400, POPULATING=189} complete=10 light=10 available=10 publicationPending=0 ready=10 sendQueue=0 readyQueue=155 loading=0 inFlight=155 sentSet=10 sent=10 threshold=56 chunkLoadCount=10 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=10, NEEDS_LIGHTING=18, POPULATING=137} physicalStates={COMPLETE=10, NEEDS_LIGHTING=22, NEEDS_POPULATION=400, POPULATING=189} complete=10 light=10 available=10 publicationPending=0 ready=10 sendQueue=0 readyQueue=155 loading=0 inFlight=155 sentSet=10 sent=10 threshold=56 chunkLoadCount=10 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=10, NEEDS_LIGHTING=18, POPULATING=137} physicalStates={COMPLETE=10, NEEDS_LIGHTING=22, NEEDS_POPULATION=400, POPULATING=189} complete=10 light=10 available=10 publicationPending=0 ready=10 sendQueue=0 readyQueue=155 loading=0 inFlight=155 sentSet=10 sent=10 threshold=56 chunkLoadCount=10 respawnReady=true spawned=false
+[36m14:47:09[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=1, z=2]
+[36m14:47:12[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=1, z=1]
+[36m14:47:12[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=1, z=0]
+[36m14:47:13[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=1, z=-1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=3] cells=1179 sha256=988e79cb86369d44117db0dbd50860536b987da43259a2ba617b8ae20576488a
+[36m14:47:14[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=3]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=2] cells=1931 sha256=8e9cd8bc2fb329cde17a9491765d785799af9252ae8e17c5a23bcdd3348b79a4
+[36m14:47:15[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=2]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=1] cells=1157 sha256=3d7016a315e6c347155240501542af60b2adfa553b9c8d41bd4f6a1dbfdb6790
+[36m14:47:15[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=0] cells=972 sha256=92cf3586c62aab3ce2fc5f8f0397bf50e627aa793bb38021edf227957dddcf44
+[36m14:47:16[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=0]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=14, NEEDS_LIGHTING=18, POPULATING=133} physicalStates={COMPLETE=14, NEEDS_LIGHTING=22, NEEDS_POPULATION=400, POPULATING=185} complete=14 light=14 available=14 publicationPending=0 ready=14 sendQueue=0 readyQueue=151 loading=0 inFlight=151 sentSet=14 sent=14 threshold=56 chunkLoadCount=14 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=14, NEEDS_LIGHTING=18, POPULATING=133} physicalStates={COMPLETE=14, NEEDS_LIGHTING=22, NEEDS_POPULATION=400, POPULATING=185} complete=14 light=14 available=14 publicationPending=0 ready=14 sendQueue=0 readyQueue=151 loading=0 inFlight=151 sentSet=14 sent=14 threshold=56 chunkLoadCount=14 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=14, NEEDS_LIGHTING=18, POPULATING=133} physicalStates={COMPLETE=14, NEEDS_LIGHTING=22, NEEDS_POPULATION=400, POPULATING=185} complete=14 light=14 available=14 publicationPending=0 ready=14 sendQueue=0 readyQueue=151 loading=0 inFlight=151 sentSet=14 sent=14 threshold=56 chunkLoadCount=14 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=14, NEEDS_LIGHTING=18, POPULATING=133} physicalStates={COMPLETE=14, NEEDS_LIGHTING=22, NEEDS_POPULATION=400, POPULATING=185} complete=14 light=14 available=14 publicationPending=0 ready=14 sendQueue=0 readyQueue=151 loading=0 inFlight=151 sentSet=14 sent=14 threshold=56 chunkLoadCount=14 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=14, NEEDS_LIGHTING=18, POPULATING=133} physicalStates={COMPLETE=14, NEEDS_LIGHTING=22, NEEDS_POPULATION=400, POPULATING=185} complete=14 light=14 available=14 publicationPending=0 ready=14 sendQueue=0 readyQueue=151 loading=0 inFlight=151 sentSet=14 sent=14 threshold=56 chunkLoadCount=14 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=14, NEEDS_LIGHTING=18, POPULATING=133} physicalStates={COMPLETE=14, NEEDS_LIGHTING=22, NEEDS_POPULATION=400, POPULATING=185} complete=14 light=14 available=14 publicationPending=0 ready=14 sendQueue=0 readyQueue=151 loading=0 inFlight=151 sentSet=14 sent=14 threshold=56 chunkLoadCount=14 respawnReady=true spawned=false
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=14, NEEDS_LIGHTING=18, POPULATING=133} physicalStates={COMPLETE=14, NEEDS_LIGHTING=22, NEEDS_POPULATION=400, POPULATING=185} complete=14 light=14 available=14 publicationPending=0 ready=14 sendQueue=0 readyQueue=151 loading=0 inFlight=151 sentSet=14 sent=14 threshold=56 chunkLoadCount=14 respawnReady=true spawned=false
+[36m14:49:37[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-1, z=-2]
+[36m14:49:37[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-2, z=-2]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=14, NEEDS_LIGHTING=20, POPULATING=131} physicalStates={COMPLETE=14, NEEDS_LIGHTING=24, NEEDS_POPULATION=400, POPULATING=183} complete=14 light=14 available=14 publicationPending=0 ready=14 sendQueue=0 readyQueue=151 loading=0 inFlight=151 sentSet=14 sent=14 threshold=56 chunkLoadCount=14 respawnReady=true spawned=false
+[36m14:49:47[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-3, z=7]
+[36m14:49:47[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-3, z=6]
+[36m14:50:02[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-3, z=5]
+[36m14:50:02[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-3, z=4]
+[36m14:50:03[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-4, z=7]
+[36m14:50:03[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-4, z=5]
+[36m14:50:03[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-4, z=6]
+[36m14:50:03[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=2, z=6]
+[36m14:50:03[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=2, z=5]
+[36m14:50:03[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=2, z=7]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-2, z=6] cells=1016 sha256=ea5a9a53d8259d615f2dc4e58a4bcbe4e842e6e626845ce57004860ee25fe316
+[36m14:50:03[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-2, z=6]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-2, z=5] cells=822 sha256=4500ce6866ca1b8e9fc7e300e1d72c0a314e3a4bae7a658fbea7614f199dce03
+[36m14:50:04[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-2, z=5]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=16, LIGHTING=1, NEEDS_COMPLETION=1, NEEDS_LIGHTING=23, POPULATING=124} physicalStates={COMPLETE=16, LIGHTING=1, NEEDS_COMPLETION=1, NEEDS_LIGHTING=30, NEEDS_POPULATION=400, POPULATING=173} complete=16 light=17 available=16 publicationPending=0 ready=16 sendQueue=0 readyQueue=149 loading=0 inFlight=149 sentSet=16 sent=16 threshold=56 chunkLoadCount=16 respawnReady=true spawned=false
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-3, z=6] cells=803 sha256=b67c855da2c19b74e58f8346e42dbd31bac3a9ca759bb6ae43e3179e34997356
+[36m14:50:04[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-3, z=6]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=1, z=6] cells=2209 sha256=21583bd2e6db161c416e1230f35dddbd528e0133020f6996f7e9275817f52757
+[36m14:50:05[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=1, z=6]
+[36m14:50:09[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=3, z=7]
+[36m14:50:12[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-5, z=7]
+[36m14:50:15[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=2, z=4]
+[36m14:50:17[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-5, z=6]
+[36m14:50:17[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-5, z=5]
+[36m14:50:18[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-3, z=2]
+[36m14:50:18[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-3, z=3]
+[36m14:50:18[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-4, z=4]
+[36m14:50:18[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=3, z=5]
+[36m14:50:18[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=3, z=6]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=1, z=5] cells=1366 sha256=d95369fc1d4c8191bc6b562d7ae69f7015eaf68835cb506e6ce252cea84b9131
+[36m14:50:18[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=1, z=5]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-2, z=3] cells=1257 sha256=7e730e033470314ede23b67facd76560cf0776180cb9fc90de3c2291c22ccb4c
+[36m14:50:20[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-2, z=3]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-2, z=4] cells=701 sha256=33cd5b63a4f6c48ecb4d38abcbe14f8795d91904bee01c8239df0d18b1e8814f
+[36m14:50:20[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-2, z=4]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-3, z=5] cells=697 sha256=e27b1927b832ad71cb4787a96467ddbe8251da3711bab14d206acaa5632745b6
+[36m14:50:20[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-3, z=5]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-4, z=6] cells=1041 sha256=911eafd269e3b774a09036151f2a1207824ed01aa71353c802f6fb4202a4d56a
+[36m14:50:20[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-4, z=6]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=2, z=6] cells=894 sha256=65542664168c6bd33c863c973151c92d08c6ddbf5dc93daaa42c994a984421fd
+[36m14:50:20[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=2, z=6]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=24, NEEDS_LIGHTING=25, POPULATING=116} physicalStates={COMPLETE=24, NEEDS_LIGHTING=34, NEEDS_POPULATION=400, POPULATING=163} complete=24 light=24 available=24 publicationPending=0 ready=24 sendQueue=0 readyQueue=141 loading=0 inFlight=141 sentSet=24 sent=24 threshold=56 chunkLoadCount=24 respawnReady=true spawned=false
+[36m14:50:31[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-3, z=1]
+[36m14:50:31[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-4, z=3]
+[36m14:50:32[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-5, z=4]
+[36m14:50:33[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-5, z=3]
+[36m14:50:33[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-4, z=2]
+[36m14:50:33[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=3, z=4]
+[36m14:50:34[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=3, z=3]
+[36m14:50:34[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=2, z=3]
+[36m14:50:34[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=2, z=2]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-2, z=2] cells=1925 sha256=d519374bcd09cbc0b3a5d66983f36dcfbc89e6d8be208400bca5a61f557b0fd4
+[36m14:50:34[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-2, z=2]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-3, z=4] cells=507 sha256=65f6eb061e41bd7ee85fe050557ec634fb77fab7601d51f4b6e22b0aaa16465a
+[36m14:50:34[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-3, z=4]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=2, z=5] cells=556 sha256=d680c955c81f71ad40f0e1ca2ec0b6c08e999c541319da6ec48a6b7e4a8168f9
+[36m14:50:34[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=2, z=5]
+[36m14:50:35[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-6, z=7]
+[36m14:50:35[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-6, z=6]
+[36m14:50:36[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=4, z=7]
+[36m14:50:36[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=4, z=6]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-4, z=5] cells=534 sha256=6ff3c0fca0903a558992439757b57f264dab4e721a3667c33551da6618e9495b
+[36m14:50:36[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-4, z=5]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-4, z=4] cells=1081 sha256=3da27644cc2983f5021eb56b6626a7e9d0caf6c627ca0e86eca3e6782a3fd2e5
+[36m14:50:36[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-4, z=4]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-3, z=3] cells=474 sha256=2bdfdef4593d28bf95eda923337c53b2bb9a58fdfe50f9d1e715573c9694ac87
+[36m14:50:36[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-3, z=3]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=1, z=4] cells=1217 sha256=ea213d9b4a05f526dbcc873c44cecdecc5511cf1e0da5fde76b9631b1a567ee0
+[36m14:50:36[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=1, z=4]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=1, z=3] cells=1597 sha256=1e26fa229e0bc3af0ee284c5df97aa56297155cf5098fe28503f4426a7f2933c
+[36m14:50:36[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=1, z=3]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=2, z=4] cells=1079 sha256=ba3753825056d4d33be897837b82b882544241f6ef3b9bbc9cd45609fbd0b0a4
+[36m14:50:36[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=2, z=4]
+[36m14:50:38[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-6, z=5]
+[36m14:50:38[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=4, z=5]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-5, z=6] cells=797 sha256=73189e999b5fd68ad4b78b9c409aaadc3f65c89879595fc7f0d048de59871884
+[36m14:50:39[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-5, z=6]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=3, z=6] cells=1033 sha256=07d7b76c2862b0a2f0c803be3b806d03d85025a759195e84277707d229db6273
+[36m14:50:41[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=3, z=6]
+[36m14:50:42[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=0, z=-2]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=35, NEEDS_COMPLETION=1, NEEDS_LIGHTING=27, POPULATING=102} physicalStates={COMPLETE=35, NEEDS_COMPLETION=1, NEEDS_LIGHTING=38, NEEDS_POPULATION=400, POPULATING=147} complete=35 light=36 available=35 publicationPending=0 ready=35 sendQueue=0 readyQueue=130 loading=0 inFlight=130 sentSet=35 sent=35 threshold=56 chunkLoadCount=35 respawnReady=true spawned=false
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=-1] cells=1032 sha256=82b0118ce90703ff78c1fce0a851c423f7d59d0a1a1b3467e3877571a36c9d21
+[36m14:50:46[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-1, z=-1]
+[36m14:50:47[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=1, z=-2]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=-1] cells=1623 sha256=cd259878513ff7e671f12dc5d697ce94f8f56799a9a490a9f46cf54029a84bfd
+[36m14:50:49[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=-1]
+[36m14:50:51[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=2, z=1]
+[36m14:50:51[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=2, z=0]
+[36m14:50:51[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=3, z=2]
+[36m14:50:51[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-3, z=0]
+[36m14:50:51[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-3, z=-1]
+[36m14:50:52[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-5, z=2]
+[36m14:50:52[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-4, z=1]
+[36m14:50:52[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-4, z=0]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=1, z=1] cells=2349 sha256=f547d43801c7c4f329b376234358147e875b0f1f45e2f9413145ef3f19b8c8b0
+[36m14:50:52[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=1, z=1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=1, z=2] cells=2097 sha256=b9975d66b592edb2626284e84a07a3b4069bac3863f929b7bc570e490092040e
+[36m14:50:53[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=1, z=2]
+[36m14:50:53[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=4, z=4]
+[36m14:50:53[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=4, z=3]
+[36m14:50:54[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-6, z=4]
+[36m14:50:54[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-6, z=3]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-2, z=1] cells=616 sha256=31d4a04d5ea9e47ff3df496cdb0b7ce1cc98e1cc7499709bfd8172d2377ca474
+[36m14:50:55[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-2, z=1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=2, z=3] cells=1499 sha256=97986204a2529a1176e39aa64d4998dfea26a7abe45a5ac1e2fe77d9ec14d72c
+[36m14:50:55[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=2, z=3]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-3, z=2] cells=832 sha256=ab7821c1123360f790f7d2c6e1f0cfc716ea536d9bb4ddd560b6435bbf520054
+[36m14:50:55[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-3, z=2]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-2, z=0] cells=1087 sha256=ea225fa7925339c2ff5ef5f53df102d986ee867b0489ec13c015578de1ee1423
+[36m14:50:55[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-2, z=0]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-3, z=1] cells=968 sha256=d7700b2da752cb38c2f34c607bc5294f9822cfb04a5a3bc272a9bd4f156d8554
+[36m14:50:55[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-3, z=1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-4, z=3] cells=728 sha256=4f01fee364564c342a50b9e12d7d0934b1de49a89a0d835ab2bb7e7c3145788f
+[36m14:50:55[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-4, z=3]
+[36m14:50:56[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=5, z=5]
+[36m14:50:56[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=5, z=6]
+[36m14:50:56[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=5, z=7]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-5, z=4] cells=1028 sha256=cc7a954fc8ed2ab2aff9c831bab137bf8cf0e9bf2269779c380fdb6f771c38d9
+[36m14:50:57[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-5, z=4]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=3, z=4] cells=726 sha256=7a5685c31f135e892d9940f8218d89751b73c6255fb32032470e6cd5f03b9d75
+[36m14:50:57[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=3, z=4]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-5, z=5] cells=614 sha256=70e60a79559d26d99efed748f96179fc08dec77f28d17ba22d84b9c1d4430a43
+[36m14:50:57[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-5, z=5]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=3, z=5] cells=779 sha256=1c29c81d15d6553947a210fed4a717e6ea43022bb87d7b4421c1bed275c9d654
+[36m14:50:57[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=3, z=5]
+[36m14:50:57[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-1, z=-3]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=4, z=6] cells=701 sha256=b2cbcfb84a53743ca1bf1aa56afd99de01c13b1f58ad1029460793be0aed2600
+[36m14:50:58[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=4, z=6]
+[36m14:50:58[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-7, z=7]
+[36m14:50:58[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-7, z=5]
+[36m14:50:58[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-7, z=6]
+[36m14:50:58[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-3, z=-2]
+[36m14:51:00[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-4, z=-1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-2, z=-1] cells=1370 sha256=4fc00227ce33ee1bb153fe93eb4ce478201122845e5fe191f3d5581c49725e72
+[36m14:51:00[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-2, z=-1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-6, z=6] cells=586 sha256=0106fa1635f5f66e7430eaa39b8bcfd80fad8c734b77d04b0eea2bf83825b996
+[36m14:51:00[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-6, z=6]
+[36m14:51:00[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=3, z=0]
+[36m14:51:00[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=3, z=1]
+[36m14:51:01[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-5, z=1]
+[36m14:51:01[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-5, z=0]
+[36m14:51:02[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=4, z=2]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-3, z=0] cells=1185 sha256=f3a733be3202cb19375ebdbe409683033350eac654cef51414ac9bdd9ae17d84
+[36m14:51:03[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-3, z=0]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-4, z=1] cells=950 sha256=1ae3c46f315148059f6c056b808c4dc26ba773f50e260a4ed4b4d398ee2491d0
+[36m14:51:03[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-4, z=1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-4, z=2] cells=577 sha256=d9d734696366576725dbcf956bb3654037ac3f43e5bb0e4fc6b67c8f1e34194c
+[36m14:51:03[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-4, z=2]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=2, z=1] cells=1100 sha256=6298f0971990e4851f2972452aac83bab3243a3b7d6b1b0038e872d9f0c7db1e
+[36m14:51:03[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=2, z=1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=2, z=2] cells=1712 sha256=c05b6915a4d88df4cb1c41f3a149a5c4c62055ffabe0e75c90a6226b7aa8de9d
+[36m14:51:03[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=2, z=2]
+[36m14:51:03[m [[33mmain[m] [[m[34mINFO[m[m] R16Fixture joined the game
+[36m14:51:04[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-6, z=2]
+[36m14:51:04[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-6, z=1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=3, z=3] cells=1279 sha256=9f54e6c2d038a297bd9f3bc2ddbbb6ffbe98275afe26afd3fc8131c03c2e7c09
+[36m14:51:04[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=3, z=3]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-5, z=3] cells=1470 sha256=c7902348eede1c7a15cbbf46e61dca92be6959a89257ae9d7c0ed2700fb53d1c
+[36m14:51:04[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-5, z=3]
+R16_NETWORK_READINESS center=-1,0 view=6 visible=165 physical=621 states={COMPLETE=60, NEEDS_LIGHTING=28, POPULATING=77} physicalStates={COMPLETE=60, NEEDS_LIGHTING=43, NEEDS_POPULATION=400, POPULATING=118} complete=60 light=60 available=59 publicationPending=1 ready=59 sendQueue=0 readyQueue=107 loading=0 inFlight=107 sentSet=58 sent=58 threshold=56 chunkLoadCount=58 respawnReady=true spawned=true
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-5, z=2] cells=1285 sha256=77f8235c1c9358d3cc4c7579d88779d0b96263d91bd7614a76009613876c6ecf
+[36m14:51:04[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-5, z=2]
+[36m14:51:05[m [[33mmain[m] [[m[34mINFO[m[m] R16Fixture left the game

@@ -1,0 +1,23 @@
+--- stage246-closure-population-priority/src/original.java	2026-12-30 15:58:23.529574849 +0100
++++ stage246-closure-population-priority/src/ScopedViewReadinessPriority.java	2026-12-30 15:58:23.529713738 +0100
+@@ -45,11 +45,18 @@
+                     if(xx<Integer.MIN_VALUE||xx>Integer.MAX_VALUE||zz<Integer.MIN_VALUE||zz>Integer.MAX_VALUE)continue;
+                     if(roots.contains((xx<<32)|(zz&0xffffffffL)))return state>=8?0:1;
+                 }
+-                return Integer.MAX_VALUE;
++                // State 4 is NEEDS_POPULATION: remote source anchors also have
++                // to publish their durable population marker before the focus
++                // can cross its full-radius barrier. Do not rank them as
++                // unrelated background merely because they are not visible.
++                if(state!=4)return Integer.MAX_VALUE;
+             }
+             long xx=(int)(focus>>32),zz=(int)focus;
+             long d=Math.max(Math.abs((long)x-xx),Math.abs((long)z-zz));
+-            return d<=sourceRadius+1?2+(int)d:Integer.MAX_VALUE;
++            if(d>sourceRadius+1)return Integer.MAX_VALUE;
++            // Ready source population precedes more speculative base terrain.
++            // Keep the entire conservative reach and the one-in-eight fairness.
++            return (state==4?2:32)+(int)d;
+         }
+     }
+ 

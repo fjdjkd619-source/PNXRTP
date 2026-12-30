@@ -1,0 +1,32 @@
+NATIVE_AABB_TYPES [StructureType[id=0, type=minecraft:trial_chambers]]
+COLLISION_NATIVE_AABB DynamicSpawnAreaMatch[structureType=StructureType[id=0, type=minecraft:trial_chambers], boundingBox=BoundingBox[id=10, minX=-473, minY=-30, minZ=3571, maxX=-471, maxY=-28, maxZ=3572], boundingBoxType=PIECE]
+COLLISION_NATIVE_AABB DynamicSpawnAreaMatch[structureType=StructureType[id=0, type=minecraft:trial_chambers], boundingBox=BoundingBox[id=8, minX=-479, minY=-35, minZ=3568, maxX=-470, maxY=-24, maxZ=3576], boundingBoxType=PIECE]
+COLLISION_NATIVE_AABB DynamicSpawnAreaMatch[structureType=StructureType[id=0, type=minecraft:trial_chambers], boundingBox=BoundingBox[id=7, minX=-479, minY=-35, minZ=3568, maxX=-470, maxY=-24, maxZ=3576], boundingBoxType=PIECE]
+COLLISION_NATIVE_AABB DynamicSpawnAreaMatch[structureType=StructureType[id=0, type=minecraft:trial_chambers], boundingBox=BoundingBox[id=6, minX=-479, minY=-35, minZ=3568, maxX=-470, maxY=-24, maxZ=3576], boundingBoxType=PIECE]
+COLLISION_NATIVE_AABB DynamicSpawnAreaMatch[structureType=StructureType[id=0, type=minecraft:trial_chambers], boundingBox=BoundingBox[id=5, minX=-479, minY=-35, minZ=3568, maxX=-470, maxY=-24, maxZ=3576], boundingBoxType=PIECE]
+COLLISION_NATIVE_AABB DynamicSpawnAreaMatch[structureType=StructureType[id=0, type=minecraft:trial_chambers], boundingBox=BoundingBox[id=2, minX=-480, minY=-36, minZ=3568, maxX=-468, maxY=-23, maxZ=3578], boundingBoxType=PIECE]
+COLLISION_NATIVE_AABB DynamicSpawnAreaMatch[structureType=StructureType[id=0, type=minecraft:trial_chambers], boundingBox=BoundingBox[id=1, minX=-480, minY=-41, minZ=3568, maxX=-468, maxY=-11, maxZ=3578], boundingBoxType=STRUCTURE]
+COLLISION_NATIVE_TILE {
+  "id": "Vault",
+  "x": -472i,
+  "y": -28i,
+  "z": 3571i,
+  "BlockEntityVersion": 0i,
+  "config": {
+    "loot_table": "loot_tables/chests/trial_chambers/reward.json",
+    "activation_range": 4.0f,
+    "deactivation_range": 4.5f,
+    "key_item": {
+      "Name": "minecraft:trial_key",
+      "Count": 1b,
+      "Damage": 0s,
+      "WasPickedUp": 0b
+    },
+    "override_loot_table_to_display": ""
+  },
+  "data": {
+    "items_to_eject": [],
+    "rewarded_players": [],
+    "state_updating_resumes_at": 0l
+  }
+}

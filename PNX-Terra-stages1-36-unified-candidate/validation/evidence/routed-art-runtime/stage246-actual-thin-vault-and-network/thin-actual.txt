@@ -1,0 +1,8 @@
+ACTUAL_THIN_AUTHORITY 823413 817586:25d308570c6534d0a6472f800fa40e5199a5d860d701263266ea308c6a0d5c3b:631058b19ce68c5a1de82eec75662421f551abc374e449b0ede3a8c2dada6873 ack=37
+Dec 30, 2026 3:57:59 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal <init>
+INFO: Recovery target projection rows planned=1,706,650 written=89,696
+ACTUAL_THIN_OPEN seconds=203.720431285
+ACTUAL_THIN_LOGICAL_EXACT 817586:25d308570c6534d0a6472f800fa40e5199a5d860d701263266ea308c6a0d5c3b:631058b19ce68c5a1de82eec75662421f551abc374e449b0ede3a8c2dada6873 scanSeconds=4.46
+ACTUAL_THIN_ACK_EXACT count=37 naturalRoot31/34, 3 actors
+ACTUAL_THIN_INDEX_BYTES total=114227427 placements=85110864 exactCap=335544320 oldSelective328968793
+ACTUAL_THIN_REPLAY_PASS 817586 exact logical values, 37 ACK digests, unchanged authority

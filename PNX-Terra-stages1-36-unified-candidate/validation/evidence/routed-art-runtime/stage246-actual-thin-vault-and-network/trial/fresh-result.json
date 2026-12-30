@@ -1,0 +1,14 @@
+{
+  "scope": "actual Pass40 natural distributor witness seed20261228 origin(-507,71,3647), radius2 center(-30,223), only ordinary COMPLETE requests, isolated cloud",
+  "state": "TIMEOUT",
+  "core": "b6a8946e7476ed5f9b9b923368ef23fdfdd8634b869bce7967d35e0392690f63",
+  "adapter": "9831159482ea81b24d3a1f4cf6aa1374118add1e196e558b52b8bac1fa0c033a",
+  "packTree": "c801fc8190eea8f995e1c153e8184e69b454eb36fbd82a573240810a2c4a53e9",
+  "childExit": 0,
+  "seconds": 1004.57,
+  "commandElapsedSeconds": null,
+  "duplicateStartRejected": true,
+  "centerConfirmed": true,
+  "durablePrephysicsRows": 10,
+  "anchorCompletionRows": 2663
+}
