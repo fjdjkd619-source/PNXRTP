@@ -91,5 +91,60 @@ def rosewood_root_maze_sanctuary():
     supported_stair(v,-9,12,-9,-5,0,14,3,IVORY)
     v.box(-8,14,-7,-5,14,-3,CUT);v.box(-8,15,-7,-5,18,-3,AIR)
     v.goal('rosewood gate',0,1,40);v.goal('west herbal chamber',-26,1,-4);v.goal('east rootkeeper room',26,1,-4);v.goal('elevated root temple',0,15,2);v.goal('concealed root archive',0,-7,-11)
+    # Two distinct inhabited bough sanctuaries turn the colossal tree
+    # into a genuinely layered living complex. The western herbal
+    # home rests on spreading roots, east is an elevated open shrine.
+    v.line((-8,7,9),(-30,11,16),LOG,3)
+    v.octagon(-29,17,11,14,10,LOG);v.octagon(-29,17,14,14,10,WOOD)
+    v.box(-36,15,13,-24,23,22,LOG);v.box(-35,15,14,-25,22,21,AIR)
+    v.box(-24,15,15,-23,19,19,AIR)
+    for x in (-36,-30,-24):
+        pillar(v,x,22,15,24,LOG,COPPER)
+        v.box(x-1,18,23,x+1,21,23,GLASS)
+        v.box(x-2,17,23,x+2,17,24,WOOD)
+        v.box(x-2,22,23,x+2,23,23,IVORY)
+    for x in range(-38,-22):
+        y=25+round(7*(1-abs(x+30)/8));v.box(x,y-2,12,x,y,23,WOOD)
+        if x%4==0:v.box(x,y+1,12,x,y+1,23,LEAF2)
+    v.box(-33,15,20,-28,15,21,WOOD);v.set(-31,16,20,BOOK)
+    v.box(-35,15,14,-33,15,16,GARDEN);v.set(-34,16,15,LEAF2)
+    # Continuous supported diagonal branch promenade from the old temple.
+    for i in range(0,20):
+        x=-10-i;z=7+round(i*10/19)
+        v.box(x-1,13,z-2,x+1,14,z+2,LOG)
+        v.box(x-1,14,z-1,x+1,14,z+1,WOOD)
+        v.box(x-1,15,z-1,x+1,17,z+1,AIR)
+    v.box(-29,14,15,-23,14,19,CUT);v.box(-29,15,15,-23,17,19,AIR)
+    # Raised eastern arboreal shrine: deep relief petal arches,
+    # open ritual altar and independent staggered canopy.
+    v.line((12,12,5),(26,18,18),LOG,3)
+    v.octagon(27,18,18,21,9,LOG);v.octagon(27,18,21,21,9,WOOD)
+    for x in (21,33):
+        for z in (12,24):pillar(v,x,z,22,31,LOG,COPPER)
+    for z in (12,24):arch(v,27,22,z,6,9,2,IVORY,COPPER)
+    v.box(20,32,11,34,32,25,WOOD)
+    for y in range(33,43):
+        r=max(1,7-(y-33)//2);v.octagon(27,18,y-1,y,r,LEAF2,max(0,r-2))
+    finial(v,27,18,43,GOLD)
+    v.box(25,22,22,29,22,23,CUT);v.set(27,23,22,AMETHYST)
+    for x,z in ((22,15),(32,15)):
+        v.box(x-1,22,z-1,x+1,22,z+1,GARDEN);v.set(x,23,z,FLOWER)
+    v.box(8,14,7,10,14,9,CUT);v.box(8,15,7,10,17,9,AIR)
+    supported_stair(v,10,8,17,8,14,21,3,WOOD)
+    v.box(16,21,8,18,21,18,WOOD);v.box(16,22,8,18,24,18,AIR)
+    v.box(17,21,17,23,21,20,WOOD);v.box(17,22,17,23,24,20,AIR)
+    supported_stair(v,10,8,17,8,14,21,3,WOOD)
+    # Additional organic bark ribs and hanging foliage at varying
+    # heights, structurally attached to the existing crown and new boughs.
+    for x,z,h in ((-26,15,34),(28,19,45),(-17,-18,42),(19,-14,49)):
+        v.line((round(x*.5),h-10,round(z*.5)),(x,h,z),LOG,2)
+        for yy in range(h-2,h+4):
+            r=max(2,7-abs(yy-h));v.disk(x,z,yy,yy,r,LEAF2 if yy%2 else LEAF)
+        v.column(x,z,h-7,h-2,LOG);v.set(x,h-8,z,FLOWER)
+    supported_stair(v,-9,12,-9,-5,0,14,3,IVORY)
+    v.box(-8,14,-7,-5,14,-3,CUT);v.box(-8,15,-7,-5,18,-3,AIR)
+    supported_stair(v,-9,12,-9,-5,0,14,3,IVORY)
+    v.goal('West elevated herbal dwelling',-30,15,18)
+    v.goal('East upper living ritual bough',27,22,18)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
