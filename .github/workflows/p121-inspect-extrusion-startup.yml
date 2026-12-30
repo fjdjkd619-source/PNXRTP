@@ -1,0 +1,25 @@
+name: P121 inspect failed extrusion candidate startup
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-inspect-extrusion-startup.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: '52865356247'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: p121-extrusion-memo-*
+          path: evidence
+      - run: |
+          for f in evidence/*/network-exp/server.log; do
+            echo "=== $f ==="
+            tail -100 "$f"
+          done
