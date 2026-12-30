@@ -3214,7 +3214,7 @@
     {
       "profileId": "jade_rain_pyramid_city",
       "sourcePath": "recovery-r16/art/flagship_jade_rain_pyramid_city.py",
-      "gitBlobSha1": "08f58d79601b0ce317db247363c47b262cf0d366",
+      "gitBlobSha1": "52a573fbae0dc3a1119baaa5cdee10459a0ba171",
       "featureRootId": "fantasy_jade_rain_pyramid_city",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/jade_rain_pyramid_city.v1.authoring.json",
@@ -3224,13 +3224,14 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=265",
-          "route_goals=18/18 walkable and reachable",
-          "dimensions=105x80x97; explicit_cells=184156; occupied_nonair=161140",
+          "terrain_clearance_applied=true; failed=[]; added=252",
+          "route_goals=21/21 walkable and reachable",
+          "dimensions=105x80x97; explicit_cells=188800; occupied_nonair=165106",
           "occupied_bounds=[-52,-21,-48,52,58,48]",
-          "two exact repeated row SHA256 921023a8d6e4339cadd556154e8f7169a062ee0bf6287de1a851f31a21158366",
+          "two exact repeated row SHA256 27231d55ec86bf4ed72dcf5cffd0c1c10d1cf120e27cf51192fb3d3e18f0563e",
           "negative disconnected rejected",
-          "Nine-tier ceremonial sandstone-and-jade pyramid city with long serpent staircase, carved rain-mask niches, planted terraces, two guild districts, two independently accessible upper priest galleries, four accessible subordinate pavilions, actual rain sanctuary, two independently reachable crypt levels. Exterior and section inspected."
+          "Carved side mask reliefs with projecting cornice, nonmatching new raised priest classroom and astronomical garden pavilion; three new reachable interiors/terraces.",
+          "exact previous chest and spawner identities preserved"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3863,7 +3864,7 @@
     {
       "profileId": "starvine_hanging_vineyard",
       "sourcePath": "recovery-r16/art/flagship_starvine_hanging_vineyard.py",
-      "gitBlobSha1": "c30c4487d4dea7ad9bc657b8ffdbb0b3f2311497",
+      "gitBlobSha1": "0ed0d70b959aee496553d7957208e246eb06ffec",
       "featureRootId": "fantasy_starvine_hanging_vineyard",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/starvine_hanging_vineyard.v1.authoring.json",
@@ -3873,13 +3874,14 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=30",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=88x75x39; explicit_cells=40558; occupied_nonair=30712",
-          "occupied_bounds=[-44,-24,-17,43,50,21]",
-          "two exact repeated row SHA256 0550dd2a41858ea71d6a1e688b58ed87c2c5d0ea6851a277d33205d9304a85ed",
+          "terrain_clearance_applied=true; failed=[]; added=44",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=91x75x41; explicit_cells=44810; occupied_nonair=33865",
+          "occupied_bounds=[-44,-24,-19,46,50,21]",
+          "two exact repeated row SHA256 9b615dd86abde6beaf137389189c6fbd76944c999f4521cd589d789d16a43e13",
           "negative disconnected rejected",
-          "Three uneven floating vineyard masses connected by two authored graded lighted bridges, jagged rock shelves and hanging roots, separate vine trellises and differently roofed orchard/merchant dwellings, deep window bays, tall violet glazed upper wind ledger, accessible root-cellar fully inside western rock. Static vineyard ornament, not custom grape growth. Floating lab only. Exterior and section inspected."
+          "Independent western and eastern vine trellis terraces, reachable raised wine-tasting loft, eastern open press and structural corbels; four new walkable goals; all old identities unchanged.",
+          "exact previous chest and spawner identities preserved"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3944,7 +3946,7 @@
     {
       "profileId": "golden_phoenix_ascension_citadel",
       "sourcePath": "recovery-r16/art/flagship_golden_phoenix_ascension_citadel.py",
-      "gitBlobSha1": "560714be7fa849a2d4ad495e2d05bdb2ecfa3f7e",
+      "gitBlobSha1": "bb4d6d55d66c65299ef570f415bf7e643af3cbdf",
       "featureRootId": "fantasy_golden_phoenix_ascension_citadel",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/golden_phoenix_ascension_citadel.v1.authoring.json",
@@ -3955,12 +3957,14 @@
           "connected_components_6=1",
           "water_cells=196; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=162",
-          "route_goals=13/13 walkable and reachable",
-          "dimensions=127x112x76; explicit_cells=161785; occupied_nonair=93208",
+          "route_goals=17/17 walkable and reachable",
+          "dimensions=127x112x76; explicit_cells=166908; occupied_nonair=98121",
           "occupied_bounds=[-63,-25,-36,63,86,39]",
-          "two exact repeated row SHA256 12c9823aee41ecdcb2dfdc4876fafbb931504c63dbe8dd7829f94523fb193856",
+          "two exact repeated row SHA256 683019976e56e6f91af5bfd7df368aa14bd3651a05b91b624db0fa5041f9c909",
           "negative disconnected rejected",
-          "Colossal gold-and-red firebird with 22 sculpted splayed feathers and nine rear tail ribbons, articulated neck/head/crest, actual two richly carved different wing galleries, deep nested central rose portal, two reachable high council/flame levels plus two buried censer/ash vault strata, decorative garden and 196 contained water. Static sculptural phoenix, excavation lab only. Exterior and section inspected."
+          "negative leaking water rejected",
+          "Two actual accessible upper wing guild galleries, contrasting western crenellated barracks and eastern stained-glass flame chapel; four new supported goals, 196 water retained. Sculptural bird unchanged.",
+          "exact previous chest and spawner identities preserved"
         ],
         "claims": [
           "synthetic author geometry only",
