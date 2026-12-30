@@ -22,7 +22,7 @@ PALETTE.update({'blackstone':(45,42,49),'magma':(192,75,27),'red_nether_brick':(
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'sablefire_caldera_fortress':('sablefire_caldera_fortress',[119,78,104],229162,201055,14,0,'216a2a55191240be89da2d920b771c3406422e8d','60adb1864f30d0a0843b340fc3b4da610805527f6f43b663b986ecd5a1420494'),
+    'sablefire_caldera_fortress':('sablefire_caldera_fortress',[119,78,104],230844,200507,16,0,'9c39c52f9c82b8614d791f5b493b994a45ad0bd3','4b4cca94cd3180e3865f9143cdcddc36d8d0547fff97e83bd32517e9d38c3d10'),
     'celadon_rice_shrine_village':('celadon_rice_shrine_village',[69,38,64],58300,53554,13,373,'a07c623c58f467b1b4bff8e2a7c94d8cbab7c3ab','eccfac3885cb5f13c2cca992c3640760a1e546632eb0ecfd5763ab497fbe3506'),
 }
 
