@@ -232,6 +232,48 @@ def abyss():
             v.set(x,-16,z,TEAL if x%4 else GOLD)
     # Preserve both original cave entrances and the actual walking route.
     v.box(-3,1,-57,3,6,-45,AIR)
+    # A dramatic vertical north-east chasm reveals the upper three
+    # subterranean strata as one architectural space. Explicit rock cuts,
+    # rail-lined bridge decks and ribbed stone piers leave the fourth
+    # trial/vault platform and all guarded chambers untouched.
+    v.box(12,-31,-20,20,7,-10,AIR)
+    v.box(11,-32,-21,21,-32,-9,CUT)
+    for x in (11,21):
+        for z in (-21,-9):
+            pillar(v,x,z,-31,10,COLUMN,AMETHYST)
+            for y in (-24,-17,-9,-1,6):
+                v.box(x-1,y,z-1,x+1,y,z+1,SLATE)
+                v.set(x,y+1,z,TEAL)
+    for floor,z in ((0,-16),(-16,-13)):
+        v.box(10,floor,z-1,22,floor,z+1,CUT)
+        for x in (12,15,18,20):
+            v.set(x,floor+1,z-1,TEAL);v.set(x,floor+1,z+1,OBSIDIAN)
+        v.box(10,floor+1,z,22,floor+3,z,AIR)
+        v.box(10,floor,-21,11,floor,-9,CUT);v.box(10,floor+1,-21,11,floor+3,-9,AIR)
+        v.box(21,floor,-21,22,floor,-9,CUT);v.box(21,floor+1,-21,22,floor+3,-9,AIR)
+    for z in (-21,-9):
+        arch(v,16,-31,z,5,11,2,IVORY,OBSIDIAN)
+        arch(v,16,-15,z,5,11,2,CUT,AMETHYST)
+        for x in range(10,23):
+            y=8+round(5*(1-abs(x-16)/6))
+            v.box(x,y-2,z,x,y,z,SLATE)
+    # Deep chasm floor ritual memorial, not a new active trap. It is
+    # directly reachable from the original -32 floor.
+    mosaic(v,16,-15,-32,4,CUT,AMETHYST)
+    v.box(13,-31,-20,19,-30,-19,OBSIDIAN)
+    v.box(15,-29,-20,17,-28,-19,RUBY)
+    for x in (12,20):
+        v.box(x,-31,-18,x,-29,-15,BOOK)
+        v.box(x-1,-28,-19,x+1,-28,-14,CUT)
+    v.box(14,-32,-11,18,-32,-7,CUT);v.box(14,-31,-11,18,-29,-7,AIR)
+    # Existing main level connects to the skybridge directly, preserving
+    # old archive and entrance routings. Reopen exact central lanes.
+    v.box(9,0,-16,23,0,-16,CUT);v.box(9,1,-16,23,3,-16,AIR)
+    v.box(9,-16,-13,23,-16,-13,CUT);v.box(9,-15,-13,23,-13,-13,AIR)
+    v.box(12,-27,-24,14,-26,-24,AIR);v.box(15,4,-21,17,4,-21,AIR)
+    v.goal('Upper north-east chasm bridge',16,1,-16)
+    v.goal('Middle hollow star ritual balcony',16,-15,-13)
+    v.goal('Deep memorial chasm floor',16,-31,-15)
     v.goal('north star-lens terrace',4,-48,-29)
     for pos,mat in ((TRIAL,'trial_spawner'),(VAULT,'vault'),((0,-48,28),'chest')):
         x,y,z=pos
