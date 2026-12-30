@@ -1,0 +1,18 @@
+{
+  "state": "COMPLETE",
+  "childExit": 0,
+  "seconds": 46.63,
+  "scope": "isolated corrected-height target-local shipwreck adaptive reach native witness, no existing world"
+}SHIP_STOPPED_ACTOR 197 60 18 items=5 sha256=9ba0c1a75b2016131b9ffca11b0fe4fd2595ec0550de89e4d01b43d82559dced
+SHIP_STOPPED_ACTOR 198 62 24 items=7 sha256=4c3cb93cbe8b13dd8e4fbdcf3ad16735cd6ac6178dc8175bf708402996f2c525
+SHIP_STOPPED_DB_PASS DONE oldOreExact newChests=2 oldActorAbsent=true
+META 12 1 VERSION equal=true
+META 12 1 DATA_3D equal=true
+META 12 1 CHUNK_FINALIZED_STATE equal=true
+META 12 1 PNX_EXTRA_DATA equal=true
+CHUNK 12 1 checked=196608 changed=0 rawSectionsDiffer=0
+TOTAL chunks=1 checked=196608 changed=0
+WAL_AND_RECEIPT_UNCHANGED
+INFO: [PNX-Terra] Placement journal recovered world=world|20261228|dimension=0 walBytes=25,923,881 events=63,684 placements=63,198 startedAnchors=242 completedAnchors=242 appliedChunks=2 lastSequence=63,684 recoveryMillis=14,195 recoveredTailBytes=0
+
+Candidate fresh exact source and stopped DB previously saved; same-directory cold through ordinary resume, actual target no repeat, child0. Both actor NBT SHA and loot persist, all4 target metadata and all196608 layer cells exact, native WAL/receipt unchanged. No migration or live server edits. Full network and broader native acceptance still open.
