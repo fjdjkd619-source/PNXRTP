@@ -1,0 +1,126 @@
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -60,6 +60,9 @@
+     private JournalTargetIndex targetIndex;
+     private RecoveryTargetBatch recoveryTargetBatch;
+     private RecoveryPlacementBatch recoveryPlacementBatch;
++    // At most 2 MiB for one ordinary bound immutable journal; negative-only
++    // insertion shortcut. Disk preflight still proves absence before WAL force.
++    private PlacementSeenFilter livePlacementSeen;
+     private long replayedEvents, lastRecoveryProgressNanos;
+     private int placementCount;
+     private int retainedEntityOwnerCount;
+@@ -186,6 +189,7 @@
+                                    : new JournalShardedIndex(indexDirectory);
+             targetIndex = new JournalTargetIndex(placementStore);
+             history = createHistorySpool();
++            if (spoolLocations()) livePlacementSeen = new PlacementSeenFilter();
+             if (blockOnly) {
+                 recoverBlockOnlyCopy();
+             } else if (group) {
+@@ -325,7 +329,7 @@
+             ensureOpen();
+             requirePolicyWorld(record.key().worldKey());
+             String id = record.key().stableId();
+-            PlacementRecord old = loadPlacement(id);
++            PlacementRecord old = loadExistingForAppend(id);
+             if (old != null) {
+                 if (sameRecord(old, record)) return sequenceOfPlacement(id);
+                 throw new IOException("Placement key collision with different payload: " + id);
+@@ -432,7 +436,7 @@
+                         if(!sameRecord(prior.record,record))throw new IOException("Placement group key collision: "+id);
+                         results.add(prior.sequence);continue;
+                     }
+-                    PlacementRecord old=loadPlacement(id);
++                    PlacementRecord old=loadExistingForAppend(id);
+                     if(old!=null) {
+                         if(!sameRecord(old,record))throw new IOException("Placement key collision with different payload: "+id);
+                         results.add(sequenceOfPlacement(id));continue;
+@@ -483,7 +487,7 @@
+                 history.ensureEncodedBatchCapacity(frames);
+                 JournalDiskBudget.Lease admission=JournalDiskBudget.reserveCommitted(path,frameBytes);
+                 try {
+-                    placementStore.preflightBatch(ordered);
++                    placementStore.preflightBatch(ordered,livePlacementSeen!=null);
+                     // appendFrameGroup owns the lease from this point.
+                     var transferred=admission;admission=null;
+                     appendBoundedFrameGroup(frames,frameBytes,transferred);
+@@ -1096,6 +1100,11 @@
+         }catch(IOException|RuntimeException|Error failure){poisoned=true;throw failure;}
+     }
+ 
++    private PlacementRecord loadExistingForAppend(String id)throws IOException{
++        if(livePlacementSeen!=null&&!livePlacementSeen.mightContain(id))return null;
++        return loadPlacement(id);
++    }
++
+     private PlacementRecord loadPlacement(String placementId) throws IOException {
+         byte[] encoded = readPlacementBytes(placementId);
+         if (encoded == null) return null;
+@@ -1124,13 +1133,14 @@
+             }
+         }
+         mutations.addAll(targetIndex.plan(placementId, targets));
+-        placementStore.preflightBatch(mutations);
++        placementStore.preflightBatch(mutations,livePlacementSeen!=null);
+         return List.copyOf(mutations);
+     }
+ 
+     private void appendToPlacementStore(String placementId, byte[] encoded) throws IOException {
+         try {
+             placementStore.put("placements", placementId, encoded);
++            if(livePlacementSeen!=null)livePlacementSeen.add(placementId);
+         } catch (IOException | RuntimeException | Error failure) {
+             // The WAL frame is already durable. Reopen/recovery rebuilds this derived projection.
+             poisoned = true;
+@@ -2062,6 +2072,7 @@
+                 }
+                 if (recoveryPlacementBatch != null) recoveryPlacementBatch.put(id, storedValue);
+                 else placementStore.put("placements", id, storedValue);
++                if(livePlacementSeen!=null)livePlacementSeen.add(id);
+                 placementCount++;
+                 publishEntitySpawnOwners(id, p.record());
+                 indexPlacement(id, targets);
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
+@@ -166,6 +166,13 @@
+      * the next shard is loaded.
+      */
+     void preflightBatch(List<Mutation> mutations) throws IOException {
++        preflightBatch(mutations,false);
++    }
++
++    /** New bound immutable placement insertions must still prove absence in
++     * the exact CRC-checked disk shard, even when a negative replay witness
++     * lets the caller skip an earlier redundant lookup. */
++    void preflightBatch(List<Mutation> mutations,boolean requireAbsentPlacements) throws IOException {
+         Objects.requireNonNull(mutations, "mutations");
+         if (mutations.isEmpty()) return;
+ 
+@@ -201,6 +208,8 @@
+                     initialShardSizes.put(path, oldSize);
+                     List<Long> sizes = new ArrayList<>(group.getValue().size());
+                     for (Mutation mutation : group.getValue()) {
++                        if (requireAbsentPlacements && mutation.family.equals("placements") && shard.containsKey(mutation.key))
++                            throw new IOException("Unexpected existing placement during exact preflight: "+mutation.key);
+                         if (mutation.onlyIfAbsent) shard.putIfAbsent(mutation.key, mutation.value);
+                         else shard.put(mutation.key, mutation.value);
+                         if (shard.size() > MAX_SHARD_ENTRIES)
+--- /dev/null
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementSeenFilter.java
+@@ -0,0 +1,15 @@
++package org.powernukkitx.terra.crosschunk.journal;
++
++import java.util.BitSet;
++
++/** Monotonic, journal-lock-confined probabilistic insertion shortcut. Positives
++ * never bypass record equality. Exact shard preflight also rejects unexpected
++ * existing placements on negatives. No persistent or cross-world trust.
++ */
++final class PlacementSeenFilter {
++    private static final int BITS=1<<24;
++    private final BitSet bits=new BitSet(BITS);
++    private static int i(String id,int offset){return Integer.parseUnsignedInt(id,offset,offset+6,16);}
++    boolean mightContain(String id){return bits.get(i(id,0))&&bits.get(i(id,6))&&bits.get(i(id,12));}
++    void add(String id){bits.set(i(id,0));bits.set(i(id,6));bits.set(i(id,12));}
++}

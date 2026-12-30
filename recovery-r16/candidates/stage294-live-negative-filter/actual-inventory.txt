@@ -1,0 +1,3 @@
+WAL payload frames=376559 placements=373547 noEffects=0 noEffectBytes=0 effectBytes=159605117 targetRefs=390181
+WAL payload frames=22413 placements=22220 noEffects=0 noEffectBytes=0 effectBytes=9731239 targetRefs=23483
+WAL payload frames=41872 placements=41693 noEffects=0 noEffectBytes=0 effectBytes=12204312 targetRefs=42475

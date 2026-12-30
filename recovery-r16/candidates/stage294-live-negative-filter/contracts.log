@@ -1,0 +1,7 @@
+Dec 30, 2026 9:00:56 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal <init>
+INFO: Placement journal recovering: WAL bytes=408, checkpoint present=false
+Dec 30, 2026 9:00:56 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal <init>
+INFO: Recovery target projection rows planned=6 written=4
+Dec 30, 2026 9:00:56 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal compact
+INFO: Canonical ordered history checkpoint published without external sort at watermark 4
+LIVE_SEEN_FILTER_CONTRACT_PASS single/group duplicate, conflicting payload, forged negative before WAL, cold and compaction

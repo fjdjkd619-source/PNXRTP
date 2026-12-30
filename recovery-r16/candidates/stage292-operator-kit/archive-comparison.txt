@@ -1,0 +1,4 @@
+Exact first hosted archive run52828230137 artifact18273086031 inner SHA7c8299479fcefe88ba9d3b463ed27d2b4572ebaf42484a78dcc396a4ce9add66.
+Actual fresh with seed20261227 and editable local port19140 54.57s exit0, automatic resume27.03s exit0, WAL recovery1.908s 41872 frames/41693 placements, actual target (0,0) persisted, Storybook2.1 and PNXRTP1.2 enabled.
+Exact corrected manifest artifact run52828699487 artifact18273656341 inner SHA52152094746c55ac26291865568b9da9dbabfe699d46be26e3bfe958d7fb7280 125571376 B; downloaded and full SHA valid.
+Changed archive members only ENGINE_SHA256SUMS, MANIFEST.json, README-START-HERE-RU.md, SHA256SUMS, core and adapter JAR container bytes. Core44335 and adapter6330 member names and every actual uncompressed member bytes exactly identical between archives (0 differences); jar container timestamps differ, fresh receipt binds actual byte hash. Both include exact plugin and Storybook2.1 bytes; corrected manifest exactly one pack.

@@ -1,0 +1,12 @@
+p121-morning-exact/proof/fresh.log:PNXRTP start mode=fresh Java25 CPUs=3
+p121-morning-exact/proof/fresh.log:IMMUTABLE_BASE_V1_NEW_WORLD_PREPARED world=world|20261227|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed addons=2c776e2ab8c34f9e705e8647a50122aec8bd31da0b991e726b1deda62480a57e config=c0e458789be1b2ce7a960e82b7936b18cd19bda503068a18831df118cd8044d0 engine=d9b6012fe1dd648a9b5d423f3afadd2f501d7669a02f43f279ceaa0bebf56147; no WAL
+p121-morning-exact/proof/fresh.log:  20:58:03 [main] [INFO] Resource pack loaded successfully: "PNXRTP-Luminara-Storybook-2.1-BEDROCK-1.26.60.mcpack"
+p121-morning-exact/proof/fresh.log:>   20:58:16 [main] [INFO] Enabling PNXRTP v1.2.0
+p121-morning-exact/proof/fresh.log:INFO: [PNX-Terra] Placement journal recovered world=world|20261227|dimension=0 walBytes=0 events=0 placements=0 startedAnchors=0 completedAnchors=0 appliedChunks=0 lastSequence=0 recoveryMillis=0 recoveredTailBytes=0
+p121-morning-exact/proof/fresh.log:  20:58:18 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] IMMUTABLE_BASE_V1_RUNTIME_OPEN world=world|20261227|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed engine=d9b6012fe1dd648a9b5d423f3afadd2f501d7669a02f43f279ceaa0bebf56147
+p121-morning-exact/proof/fresh.log:  20:58:48 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=0]
+p121-morning-exact/proof/resume.log:PNXRTP start mode=resume Java25 CPUs=3
+p121-morning-exact/proof/resume.log:>   20:58:54 [main] [INFO] Resource pack loaded successfully: "PNXRTP-Luminara-Storybook-2.1-BEDROCK-1.26.60.mcpack"
+p121-morning-exact/proof/resume.log:>   20:59:07 [main] [INFO] Enabling PNXRTP v1.2.0
+p121-morning-exact/proof/resume.log:INFO: [PNX-Terra] Placement journal recovered world=world|20261227|dimension=0 walBytes=12,215,120 events=41,872 placements=41,693 startedAnchors=89 completedAnchors=89 appliedChunks=1 lastSequence=41,872 recoveryMillis=1,908 recoveredTailBytes=0
+p121-morning-exact/proof/resume.log:  20:59:15 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] IMMUTABLE_BASE_V1_RUNTIME_OPEN world=world|20261227|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed engine=d9b6012fe1dd648a9b5d423f3afadd2f501d7669a02f43f279ceaa0bebf56147
