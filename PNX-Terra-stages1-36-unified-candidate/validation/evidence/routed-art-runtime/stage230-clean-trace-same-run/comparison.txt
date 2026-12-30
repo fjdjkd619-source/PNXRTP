@@ -1,0 +1,2 @@
+fresh log SHA256 929f185e2bcf8fe90e2a9e1e449d47450c9644860b0e7c48501dad20737e8cfd bytes 1006740
+Exact all25 prephysics 34425 cells; full frames376222/ids373155/1521 anchor hashes/25 target digests/25 terrain digests vs clean Stage229 identical. Own and cross 4915200/100 equal; raw RED60 signature identical; 37 successful same-run engine-native gravel moves explained every row, strict status unchanged.
