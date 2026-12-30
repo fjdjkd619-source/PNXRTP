@@ -835,7 +835,7 @@
     {
       "profileId": "wyrmjaw_ossuary",
       "sourcePath": "recovery-r16/art/flagship_wyrmjaw_ossuary.py",
-      "gitBlobSha1": "92122bff5fde0224678980ef36f03e9084f63de2",
+      "gitBlobSha1": "c02f0f7b1a0404f27e29a5637c991ee0cbca2c61",
       "featureRootId": "fantasy_wyrmjaw_ossuary",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/wyrmjaw_ossuary.v1.authoring.json",
@@ -846,11 +846,10 @@
           "connected_components_6=1",
           "water_cells=18; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=0",
-          "route_goals=15/15 walkable and reachable",
-          "dimensions=65x66x60; explicit_cells=68272; occupied_nonair=56914",
-          "two exact repeated row SHA256 445e06638f91cefb787b0415aea1807bf783a118cd702cd0964833cd1685d245",
-          "negative disconnected and water breach rejected",
-          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=65x66x60; explicit_cells=69867; occupied_nonair=57120",
+          "two exact repeated row SHA256 13549407b3a08c2e8043696ee11770ebc365efe868d17a4044b19de4bdda49d0",
+          "Negative disconnected and water breach rejected. New accessible memorial archive beneath the back vertebrae; dedicated staircase/circuit, reading tables and bookshelves. Existing three chest and two spawner positions retained. Exterior/section reviewed."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2895,6 +2894,60 @@
           "two exact repeated row SHA256 821510a28b00fc9b3b55630a0bf2102f0c905dca766233d118bb2a3474c56db5",
           "negative disconnected rejected",
           "Eight-point star fortress plan, eight exterior spires around the real inhabited compass rotunda, enormous sculptural radial gold compass rays, carved entrance, two distinct occupied navigation workshops, accessible upper gallery and concealed meridian chamber. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "fivefold_hand_sanctuary",
+      "sourcePath": "recovery-r16/art/flagship_fivefold_hand_sanctuary.py",
+      "gitBlobSha1": "9f562d9445fa96d67c4778bb2e8e773f7f89dc2d",
+      "featureRootId": "fantasy_fivefold_hand_sanctuary",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/fivefold_hand_sanctuary.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=94",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=87x83x76; explicit_cells=63749; occupied_nonair=55738",
+          "occupied_bounds=[-43,-9,-37,43,73,38]",
+          "two exact repeated row SHA256 1e24273a6b0a5ee4c5866a14a2495fb71059acd3b8e714298027922071e1cc66",
+          "negative disconnected rejected",
+          "Monumental carved five-finger palm with jewel, knuckle bands, inhabited galleries, two distinct ritual offices, side gardens, graded upper palm gallery and concealed archive. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "saffron_windcatcher_palace",
+      "sourcePath": "recovery-r16/art/flagship_saffron_windcatcher_palace.py",
+      "gitBlobSha1": "43d9a4412794857e5fec77e31d97b386dac26e5e",
+      "featureRootId": "fantasy_saffron_windcatcher_palace",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/saffron_windcatcher_palace.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=36; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=264",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=89x62x80; explicit_cells=83794; occupied_nonair=53813",
+          "occupied_bounds=[-44,-10,-37,44,51,42]",
+          "two exact repeated row SHA256 852dc6eb2de868cb6e68588162cccb4f1b26bb8ff7a8264945924e29fb5f5108",
+          "negative disconnected rejected",
+          "Four staggered ventilation towers with real openings and carved exterior panels, cross courtyard with four planted basins, inward-facing arcades, scent merchants and scholars, tiled royal iwan, dome and subterranean records archive. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
