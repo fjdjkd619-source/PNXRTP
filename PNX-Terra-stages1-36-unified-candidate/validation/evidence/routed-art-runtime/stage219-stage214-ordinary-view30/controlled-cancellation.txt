@@ -1,0 +1,1 @@
+>   13:09:21 [main] [INFO] Controlled generation shutdown: 406 incomplete stages rolled back in level 'world' (no completion published)
