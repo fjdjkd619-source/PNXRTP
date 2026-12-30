@@ -10,7 +10,7 @@ PALETTE.update({'orange_terracotta':(181,110,56),'orange_stained_glass':(220,137
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'orichalcum_orrery':('orichalcum_orrery',[133,117,136],267266,236528,14,0,'e5c8d6e2f92bf98b2fe6478d46c7515f00a4f337','b3b3dd57fe1da25dcc7a6083a89b793f82f525cb09eba7d52116a6586d04f19e'),
+    'orichalcum_orrery':('orichalcum_orrery',[133,117,136],273181,241034,17,0,'62cf8d74a2a291d1bb6769c60073d55b1bea6254','8993084886daceb2b5765b06956b1aca597a03592c443dc963eaa4e5b551de03'),
     'sleeping_stone_warden':('sleeping_stone_warden',[85,68,85],109778,97182,10,0,'d4528b9119c5f95a80c4e84fc28ef747c3743245','b23490a1026d51fc026a9d04f330906e66ece36cadee847f9ab83c010e95fba3'),
     'blueglass_icehouse':('blueglass_icehouse',[72,48,67],79707,57463,12,180,'d1f7581a1d99da284343095cd3e4d9e2eef5908c','5327abd0a0675df4fd732b87e0c0c90e104a1d8d875b28c59aa5055c9f96db49'),
 }
