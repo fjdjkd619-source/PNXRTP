@@ -1009,7 +1009,7 @@
     {
       "profileId": "runebound_liftworks",
       "sourcePath": "recovery-r16/art/flagship_runebound_liftworks.py",
-      "gitBlobSha1": "775684367725f2052c3399443714fe6ce622060a",
+      "gitBlobSha1": "784f4901ed3b505b7c3bf5c8f2349662a27c961b",
       "featureRootId": "fantasy_runebound_liftworks",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/runebound_liftworks.v1.authoring.json",
@@ -1020,11 +1020,10 @@
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=204",
-          "route_goals=12/12 walkable and reachable; original chest coordinates/name/loot unchanged",
-          "dimensions=67x58x58; explicit_cells=49586; occupied_nonair=39270",
-          "two exact repeated row SHA256 9c1aa7cb36883106935c985c8951ed8145cac49dd0843601c1a5987ad4b2541e",
-          "negative disconnected rejected",
-          "visual revision: contoured mineral hillside and local foundations, exposed connected toothed transfer wheel with axle and open spokes, accessible maintenance gallery, furnace-like static forge alcove, rooted alpine ledges; actual exterior and section inspected; earlier version preserved at 2825529b62547662cb339d75b5405dffff0fe5a0"
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=67x58x58; explicit_cells=49586; occupied_nonair=39276",
+          "two exact repeated row SHA256 788a34ca1ece2a2efc19062775b32d22a38f3a296cb153c5ee4e229ea73aaa69",
+          "Negative disconnected rejected. New reachable upper calibration alcove, actual workbench, lamp and shelves; existing chest identities unchanged. Exterior/section reviewed."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3319,6 +3318,60 @@
           "two exact repeated row SHA256 b545bdc7f187ddec6f869026cf945183d7a3682dc56ecb094315d9d4ece5f781",
           "negative disconnected rejected",
           "Huge inhabited seed pod with staggered leaf scales, root buttresses and spiral ribs, greenhouse and archive wings, four reachable propagation shade houses, two independently accessible upper libraries and hidden heirloom loft. Dry natural CLOUD_FOREST candidate; all writes y>=0, 2664 direct bearing cells y=-1, 3104 shell coordinates and exact 56919 read union. No natural/site claim. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "diksam_windglass_beacon",
+      "sourcePath": "recovery-r16/art/flagship_diksam_windglass_beacon.py",
+      "gitBlobSha1": "544c69715a861facbf31c061d4e3117ca5b7f1c3",
+      "featureRootId": "fantasy_diksam_windglass_beacon",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/diksam_windglass_beacon.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=3",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=59x66x25; explicit_cells=16158; occupied_nonair=9195",
+          "occupied_bounds=[-29,0,-11,29,65,13]",
+          "two exact repeated row SHA256 2f21ae4b36e76ed67188b76022bc8f9640958a827f826d2ab139898e3d74f06e",
+          "negative disconnected rejected",
+          "Tall sculptural astrolabe beacon, two suspended contrasting reading wings, carved oriel windows, decorated balconies, graded central two-level decks and concealed navigation shelf. Sparse-footprint DIKSAM_PLATEAU dry natural candidate: only 99 direct bearing cells y=-1, 1115 exact shell cells, 17372 exact guard read union; all writes y>=0, no invented terrain or new support insertion. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "steppe_falcon_caravan_belfry",
+      "sourcePath": "recovery-r16/art/flagship_steppe_falcon_caravan_belfry.py",
+      "gitBlobSha1": "a2f154e61351ff2e97f7daca83eee4d7d3a1083a",
+      "featureRootId": "fantasy_steppe_falcon_caravan_belfry",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/steppe_falcon_caravan_belfry.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=12",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=61x61x38; explicit_cells=24957; occupied_nonair=11518",
+          "occupied_bounds=[-30,0,-15,30,60,22]",
+          "two exact repeated row SHA256 d1f200250ac998cda4aaca7993e1009a0a3edcb08e4a74f87144d677bf31fabc",
+          "negative disconnected rejected",
+          "Elevated caravan council halls on narrow timber pier pairs, articulated carved falcon crest, decorated oriels, graded entry, saddle/route workshops, upper signal register and a concealed safe room. Sparse-footprint COLD_STEPPE dry natural candidate: only 110 direct bearing cells y=-1, 387 exact shell, 25454 guard read union. All authored writes y>=0 and no artificial terrain slab. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
