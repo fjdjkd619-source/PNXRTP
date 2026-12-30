@@ -1,0 +1,94 @@
+name: Bounded native entry-height site study
+on:
+  push:
+    branches: [work/r16-natural-entry-study-20261230]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: r16-natural-entry-study
+  cancel-in-progress: true
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18214374392
+          run-id: 52683993338
+          github-token: ${{ github.token }}
+          path: baseline
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18238967300
+          run-id: 52743733242
+          github-token: ${{ github.token }}
+          path: native
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Verify native exact content and derive first authored route-goal proxies
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path,PurePosixPath
+          import zipfile,hashlib,json,stat
+          a=Path('native/pass30-native/PNX-Terra-1.0.0.jar');core=Path('baseline/pnx/powernukkitx.jar')
+          assert hashlib.sha256(a.read_bytes()).hexdigest()=='ee5163fedc167558855908c26c8ca3b6fc3f77e510e718959c5244294130e534'
+          assert hashlib.sha256(core.read_bytes()).hexdigest()=='edbed75c448874b09939c5aebeffa36e65f98f0c161fd86e613861bd6b11c5c4'
+          pack=Path('fixture/terra/packs/OVERWORLD');pack.mkdir(parents=True)
+          with zipfile.ZipFile('native/Fantasy-R16-Pass30-CANONICAL.zip') as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))==1893
+              for i in z.infolist():
+                  n=PurePosixPath(i.filename);assert not n.is_absolute() and '..' not in n.parts and not i.is_dir() and stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG)
+              z.extractall(pack)
+          h=hashlib.sha256()
+          for f in sorted(pack.rglob('*')):
+              if f.is_file():h.update(f.relative_to(pack).as_posix().encode()+b'\0'+hashlib.sha256(f.read_bytes()).digest())
+          assert h.hexdigest()=='20d29e1e49faa0dc68cf03548d55ff9193dba173df7442e633d5f4769dd3ba33'
+          with zipfile.ZipFile(a) as z:
+              names=[n for n in z.namelist() if n.startswith('addons/') and n.endswith('.jar')];assert len(names)==len(set(names))==37
+              for n in names:
+                  assert '..' not in PurePosixPath(n).parts;d=Path('fixture/terra')/n;d.parent.mkdir(parents=True,exist_ok=True);d.write_bytes(z.read(n))
+          m=json.loads(Path('native/proof30/manifest.json').read_text())
+          assert m['output_tree']==h.hexdigest() and len(m['records'])==151
+          rows=[]
+          for root,r in m['records'].items():
+              if not r['natural_candidate']:continue
+              pos=r['route']['goals'][0]['position']
+              assert len(pos)==3 and all(isinstance(v,int) for v in pos)
+              rows.append(root+'\t'+'\t'.join(map(str,pos)))
+          assert len(rows)==58
+          Path('entry-goals.tsv').write_text('\n'.join(sorted(rows))+'\n')
+          PY
+      - name: Bounded entry-proxy constrained native study (no placement)
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate/validation"
+          N="$GITHUB_WORKSPACE/native/pass30-native"
+          CORE="$GITHUB_WORKSPACE/baseline/pnx/powernukkitx.jar"
+          AD="$N/PNX-Terra-1.0.0.jar"
+          mkdir "$GITHUB_WORKSPACE/classes"
+          javac --release 21 -proc:none -cp "$CORE:$AD" -d "$GITHUB_WORKSPACE/classes" "$P/NativeTidalTerrain.java" "$P/NativeEntryConstrainedSitePanel.java"
+          cd fixture
+          java -Xmx2560m -XX:ActiveProcessorCount=3 -cp "$GITHUB_WORKSPACE/classes:$CORE:$AD" org.powernukkitx.terra.NativeEntryConstrainedSitePanel "$N/natural-site-routes.tsv" "$N/natural-site-panel.tsv.provider-sites.tsv" "$N/geometry.tsv" 20d29e1e49faa0dc68cf03548d55ff9193dba173df7442e633d5f4769dd3ba33 "$GITHUB_WORKSPACE/entry-panel.tsv" "$GITHUB_WORKSPACE/entry-goals.tsv" | tee "$GITHUB_WORKSPACE/entry-panel.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r16-pass30-entry-site-study
+          path: |
+            entry-goals.tsv
+            entry-panel.tsv
+            entry-panel.tsv.provider-sites.tsv
+            entry-panel.log
