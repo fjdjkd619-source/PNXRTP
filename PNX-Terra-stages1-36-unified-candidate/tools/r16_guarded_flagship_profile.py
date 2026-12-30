@@ -484,6 +484,34 @@ AUTHOR_REV11_PINS={
     'fantasy_r16_author_tidebreak_harbour': 'e7fd6cb04f8f5c4d914e054004a87f4d30afcc6dffbc91736c624c9ccf1bd701',
     'fantasy_r16_author_winters_crown_ice_palace': 'fd10ead457ba5f5fcc6012ed6a026136b8ce70562362434a0ce2ff67ecc0cf6b',
 }
+# Pass30 exact canonical25 changed authored roots only; independently reviewed finite lexical proofs.
+AUTHOR_REV12_PINS={
+    'fantasy_r16_author_amber_honeycomb_fortress': '2e325a65af7da736aecdfe92f058bcaac58133c32cfdc6db64a0f5fa964b4564',
+    'fantasy_r16_author_aurewind_skyport': '79423a83110c2f019a0ecc8be36a3f1165f25df747b59ca7526bb08edecc1df3',
+    'fantasy_r16_author_black_opal_resonance_cathedral': '409e6a661937b2456f3ee6dd5236cc2d067aa092a4dbba4d1c7040abb2f6acc9',
+    'fantasy_r16_author_cloudbarley_pass': '1b1084f16454395f6c28458307f80efc1885dedab54f29353ffa529461281422',
+    'fantasy_r16_author_cobalt_octopus_archive': '518091e1d27e17015dfae5ce7e1a3af7a0f211d1c7f9ab07ad9389fdbba33cab',
+    'fantasy_r16_author_cypress_nine_tier_pagoda': 'bdb31dd1108d5dc2881108ed23f265bc1984ecf361918b17e10b0892dc596afd',
+    'fantasy_r16_author_deepglass_mine_exchange': '0bee8654dda44015b2c867ee9b336d2cf09d7acff4080deb670646c5acee5377',
+    'fantasy_r16_author_gilded_artificer_vault_labyrinth': 'f04cc533324d0a5173ee2a1a9adef5b4ef8157c97ab85a51b26dc52538c9e050',
+    'fantasy_r16_author_gloamvault_undercity': '7826dc4a00bb3e3af48d09c8d688a6d3498d5b8dbc66ee6a97b62b87c7453315',
+    'fantasy_r16_author_inkspire_arcane_academy': '42d4621dd8c0c25d53a23791a8797993ce98b8bd8bda5fabfd00e6bc5f5aa4a7',
+    'fantasy_r16_author_moonrift_cliff_sanctuary': 'c37da1fe684278e28792f91bd47e0ac8ee701dd9cd3829f88cc4d475bd784655',
+    'fantasy_r16_author_morrowveil_labyrinth_castle': '14c576fca0f53e5e206e95fa06c38a723e9c28fe9a462d00958afaed0e1baddc',
+    'fantasy_r16_author_nimbus_hollow_flying_district': '7319d406a3fd321088f8cf65172d7f79532a226038b71b2dff40deae3ddeb64f',
+    'fantasy_r16_author_obsidian_scorpion_bastion': '67def2363f8cf890db36197373be7088e702cd879752f0a61ce29c25c72fd9ca',
+    'fantasy_r16_author_obsidian_spiral_archive': 'ad8c04774ed340dbc13896ccfa8daca2ac6cee4662329ee52540da85023f28df',
+    'fantasy_r16_author_pearlward_sunken_observatory': 'b9b95f40e2a845fdfc4132936c16dc4234c62d920a3548dfce339ad6a3a26727',
+    'fantasy_r16_author_prism_colossus': 'd79942daf2bd5376f83fa444042e3b656e3d44c774c0a30f80ee4068833c49b3',
+    'fantasy_r16_author_ravencrag_fortress': '177d2d0d73b4a03f545a82dc2f0d0d423a749fd1a56ed04cc54d3c061e15bd51',
+    'fantasy_r16_author_serpentcoil_canal_citadel': 'f92c34e4860c9e1e35e13caced3f8469440ba4495630ea5f0bb2a883f4af1bbb',
+    'fantasy_r16_author_silversong_lyric_house': '94ed9dfcc35c23af9c256b6e5ccb3238d56fb0e13528047c741ab3a4f1f68bac',
+    'fantasy_r16_author_sunring_trials': '9f7c428d13ffd31a1e1420a93d95e9d5ad03584647a4ac19189cd6d3372f8bab',
+    'fantasy_r16_author_thornveil_courier_aerie': 'dc9828259d604dfa3a7a885ed3801369e41d75449de7820f16a0b1908d83a934',
+    'fantasy_r16_author_tidebreak_harbour': '7ecc2f1339b155275f9b654424a1265ac63132b07e4b6e7c658feb175ae3a4d9',
+    'fantasy_r16_author_winters_crown_ice_palace': '3897b3a9fd46e5b3efda96332e4c160e303686ff9af57f1c6f2decd1648001d7',
+    'fantasy_r16_author_worldheart_suspended': '9b6bf1112e3c867e4b8f416b6152b5a3c63d530b82c945b455bf565099783833',
+}
 # Keep offsets identical when masking comments and all string/SNBT literals.
 MASK=re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*')
 TOKEN=re.compile(r'\bfor\b|\bwhile\b|\b(?:getBlock|block|structure|structureAt)\s*\(|[{}]')
@@ -505,7 +533,7 @@ def interval(expr,domains):
 
 def analyze(data,sid):
     digest=hashlib.sha256(data).hexdigest()
-    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid),AUTHOR_REV4_PINS.get(sid),AUTHOR_REV5_PINS.get(sid),AUTHOR_REV6_PINS.get(sid),AUTHOR_REV7_PINS.get(sid),AUTHOR_REV8_PINS.get(sid),AUTHOR_REV9_PINS.get(sid),AUTHOR_REV10_PINS.get(sid),AUTHOR_REV11_PINS.get(sid)):return None
+    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid),AUTHOR_REV4_PINS.get(sid),AUTHOR_REV5_PINS.get(sid),AUTHOR_REV6_PINS.get(sid),AUTHOR_REV7_PINS.get(sid),AUTHOR_REV8_PINS.get(sid),AUTHOR_REV9_PINS.get(sid),AUTHOR_REV10_PINS.get(sid),AUTHOR_REV11_PINS.get(sid),AUTHOR_REV12_PINS.get(sid)):return None
     raw=data.decode('utf-8')
     text=MASK.sub(lambda m:' '*len(m[0]),raw)
     # Leviathan's exact only externally carried coordinate variable is
