@@ -1,4 +1,4 @@
-name: Exact pass50 authored source composition
+name: Exact pass50 canonicalization and finite bounds proposals
 on:
   push:
     branches: [work/r16-native-pass50-check-20261230]
@@ -6,81 +6,60 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: pass50-native-${{ github.ref }}
+  group: pass50-native
   cancel-in-progress: true
 jobs:
-  native:
+  compose:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           path: candidate
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 37fbcd9c68d304e17fc6ab1bf3150db2d384c77e
-          path: author
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 94366754702c88cdeea4a2f6316a6785c1099251
-          path: pnx
-          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          artifact-ids: 18214374392
-          run-id: 52683993338
+          artifact-ids: 18241934036
+          run-id: 52755849326
           github-token: ${{ github.token }}
-          path: baseline
+          path: raw50
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18241236255
+          run-id: 52748885722
+          github-token: ${{ github.token }}
+          path: previous
           merge-multiple: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '25'
-      - name: Verify source pins and compose exact pass50 geometry
+      - name: Verify raw source and exact finite canonical bounds proposals
         run: |
           set -euo pipefail
-          python -m pip install numpy==2.3.5 pyyaml==6.0.3 pillow==13.0.0
-          python - <<'PY'
-          import pathlib,hashlib
-          root=pathlib.Path('baseline'); checks={}
-          for line in (root/'SHA256SUMS.txt').read_text().splitlines():
-              h,n=line.split(maxsplit=1);checks[n.lstrip('*').removeprefix('./')]=h
-          for n,h in checks.items():assert hashlib.sha256((root/n).read_bytes()).hexdigest()==h,n
-          print('ORIGINAL_CLEAN_ARTIFACT_VERIFIED',len(checks))
-          PY
-          test "$(git -C author rev-parse HEAD)" = 37fbcd9c68d304e17fc6ab1bf3150db2d384c77e
-          test "$(git -C pnx rev-parse HEAD)" = 94366754702c88cdeea4a2f6316a6785c1099251
-          test "$(git -C author rev-parse 'HEAD:recovery-r16/art/compose_quality_pass50_sparse_craft_rooms.py')" = 6b4b21fd310ee6c00eb60529fbb63d6c36a7cb57
-          test "$(git -C author rev-parse 'HEAD:recovery-r16/art/quality_pass50_sparse_craft_rooms.py')" = 540409582ea646ebc0bfb7e21126f2932e964c17
-          python - <<'PY'
-          import sys
-          from pathlib import Path
-          sys.path.insert(0,str(Path('author/recovery-r16/art').resolve()))
-          import compose_quality_pass50_sparse_craft_rooms as frozen
-          frozen.compose(Path('baseline/content-pack/terra-overworld-fantasy'),Path('raw50'),Path('raw-proof50'),Path('Fantasy-R16-Pass50-RAW.zip'))
-          PY
-          python - <<'PY'
-          import json, pathlib, hashlib, zipfile
-          root=pathlib.Path('raw50'); m=json.loads(pathlib.Path('raw-proof50/manifest.json').read_text())
-          paths={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
-          assert len(paths)==1893 and len(list(pathlib.Path('raw-proof50').glob('*.tsv.gz')))==151
-          with zipfile.ZipFile('Fantasy-R16-Pass50-RAW.zip') as z:
-              assert z.testzip() is None and len(z.namelist())==1893 and set(z.namelist())==set(paths)
-              assert all(hashlib.sha256(z.read(n)).hexdigest()==h for n,h in paths.items())
-          print('EXACT_RAW_PASS50_COMPOSED',m.get('output_tree'),len(paths))
-          pathlib.Path('pass50-source-paths.json').write_text(json.dumps(paths,sort_keys=True,indent=2))
-          PY
-      - name: Archive independently checked raw source and geometry
+          python -m pip install pyyaml==6.0.3 numpy==2.3.5
+          python - <<'PY2'
+          from pathlib import Path,PurePosixPath
+          import zipfile,hashlib,stat,json
+          raw=Path('raw50/Fantasy-R16-Pass50-RAW.zip')
+          with zipfile.ZipFile(raw) as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))==1893
+              for i in z.infolist():
+                  n=PurePosixPath(i.filename);assert not n.is_absolute() and '..' not in n.parts and not i.is_dir() and stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG)
+              z.extractall('raw-pack')
+          expected=json.loads(Path('raw50/pass50-source-paths.json').read_text())
+          got={p.relative_to('raw-pack').as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in Path('raw-pack').rglob('*') if p.is_file()}
+          assert got==expected
+          PY2
+          P=candidate/PNX-Terra-stages1-36-unified-candidate
+          python "$P/validation/compose_canonical_material_alias_overlay.py" raw-pack raw50/raw-proof50 pack50 proof50 --archive Fantasy-R16-Pass50-CANONICAL.zip --expected-base-tree e21c4a556800e46a0c063ad2151d6ea7635365ab63f76cb243c5f0b09e6e121f
+          TREE="$(python -c 'import json;print(json.load(open("proof50/manifest.json"))["output_tree"])')"
+          python "$P/validation/generate-author-revision-pins.py" "$P/tools" previous/Fantasy-R16-Pass40-CANONICAL.zip Fantasy-R16-Pass50-CANONICAL.zip proof50/manifest.json pass50-pins.json --expected-prior-tree c801fc8190eea8f995e1c153e8184e69b454eb36fbd82a573240810a2c4a53e9 --expected-candidate-tree "$TREE"
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: r16-pass50-raw-exact
+          name: r16-pass50-canonical-proposal
           path: |
-            Fantasy-R16-Pass50-RAW.zip
-            pass50-source-paths.json
-            raw-proof50/
+            Fantasy-R16-Pass50-CANONICAL.zip
+            pass50-pins.json
+            proof50/
