@@ -1,0 +1,51 @@
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -158,6 +158,9 @@
+                 throw new IOException("Recovery input changed while awaiting journal admission");
+             // Scratch files are never authoritative. The exclusive WAL lock makes it safe
+             // to discard residue from an interrupted compaction before rebuilding history.
++            // Only the explicit receipt-bound immutable profile owns these publication names.
++            // Old forced or partial temporaries never authorize replay or WAL truncation.
++            if (boundPolicy != null && useRebuildableWalLive) clearAbandonedRotationTemporaries();
+             clearScratchDirectory(scratchDirectory);
+             JournalDiskBudget.releaseRetainedUnder(scratchDirectory);
+             JournalCommittedDiskUsage.registerActiveScratch(scratchDirectory);
+@@ -1239,6 +1242,38 @@
+             throw capacityExceeded("started-anchor index", startedAnchorCount, MAX_RETAINED_ANCHORS);
+     }
+ 
++    /** Exclusive WAL lock and maintenance ownership are held; never follow links or remove
++     * unknown names. These exact UUID temporary names are written by checkpoint/marker
++     * publication, never used as recovery input. Force parent metadata before admission. */
++    private void clearAbandonedRotationTemporaries() throws IOException {
++        Path directory = path.toAbsolutePath().getParent();
++        String checkpointName = checkpointPath.getFileName().toString();
++        String markerName = compactionMarkerPath.getFileName().toString();
++        String[] prefixes = {checkpointName + ".payload-", checkpointName + ".tmp-", markerName + ".tmp-"};
++        List<Path> owned = new ArrayList<>();
++        try (DirectoryStream<Path> entries = Files.newDirectoryStream(directory)) {
++            for (Path entry : entries) {
++                String name = entry.getFileName().toString();
++                for (String prefix : prefixes) {
++                    if (!name.startsWith(prefix)) continue;
++                    String suffix = name.substring(prefix.length());
++                    UUID nonce;
++                    try { nonce = UUID.fromString(suffix); }
++                    catch (IllegalArgumentException unknown) { continue; }
++                    if (!nonce.toString().equals(suffix)) continue;
++                    BasicFileAttributes attrs = Files.readAttributes(entry, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
++                    if (!attrs.isRegularFile()) throw new IOException("Journal rotation temporary is not a regular file: " + entry);
++                    owned.add(entry);
++                    break;
++                }
++            }
++        }
++        // Bound by the number of directory entries, not checkpoint event count. Validate
++        // every recognized name before deletion, so non-regular input fails closed.
++        for (Path temporary : owned) Files.delete(temporary);
++        if (!owned.isEmpty()) forceDirectory(directory);
++    }
++
+     private static void clearScratchDirectory(Path directory) throws IOException {
+         clearOwnedDirectory(directory);
+     }

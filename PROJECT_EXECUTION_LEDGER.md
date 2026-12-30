@@ -1233,3 +1233,6 @@ Exact new adapter6171d8a… ordinary bound fresh5/5 raw6567 before every ACK280.
 
 ## 2026-12-30 — Stage183 full wider trace causal proof
 Actual trace-only 25 exact prephysics receipts, 328.62s, strict RED60 fully explained by 37 actual same-run native gravel moves; 1521 history/49 lighting/25 ACK exact, all4915200/100 settled identical. Recovered durable proof CRC and SHA verified after cloud workspace interruption. No strict raw PASS, real host/client or production claim. [Evidence](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage183-wide-gravel-trace/README.md).
+
+## 2026-12-30 — Stage188–190 independent technical work
+Actual clean CI pair wide25 fresh all25 before physics,34425 cells,455.18s command (strict420 still RED),60 strict settled rows match Stage183 signature; cold underway. Candidate compressed PXCP v2 actual tiny7+prepared/corruption13+1M streaming PASS, large copied WAL and process-death tests pending; candidate orphan rotation temporary cleanup compiled, not production. No art changes or deployment. [Stage188](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage188-clean-ci-wide/README.md) [Stage189](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage189-compressed-checkpoint-candidate/README.md).

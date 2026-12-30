@@ -1,0 +1,19 @@
+{
+  "scope": "actual clean CI core+expanded adapter Quality32 default bound prephysics gate, explicit console 25 target no diagnostic flag, isolated cloud only",
+  "core": "edbed75c448874b09939c5aebeffa36e65f98f0c161fd86e613861bd6b11c5c4",
+  "adapter": "6c4d6ab43643360ab7150352a100613d3749dce65980b87eb5f9dc662f85c24f",
+  "packTree": "137642f6c24a8a4c551092b05d15e4f1d5012b829f267b398d0dbcff5f01345b",
+  "state": "COMPLETE",
+  "childExit": 0,
+  "seconds": 499.85,
+  "commandElapsedSeconds": 455.18,
+  "duplicateStartRejected": true,
+  "prephysics25": true,
+  "cells": 34425,
+  "strict420": false,
+  "verdict": "PREPHYSICS_25_PASS_RAW_RED",
+  "strictRaw": false,
+  "physicalMismatchRows": 60,
+  "walSHA256": "d7ce0ab855017c048417f2e3ffa329e2db92b2e860b5fb84f856d8d40a943cb4",
+  "receiptSHA256": "a100d351a267cbd96538d76963c128a66f6c58eebad27940768da0bfcfc64110"
+}
