@@ -10,7 +10,7 @@ PALETTE.update({'yellow_terracotta':(191,142,58),'red_terracotta':(155,65,41),'g
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'safflower_court':('safflower_court',[117,53,101],147218,126431,24,60,'578147fd1b8f92b4a998377714f90eb85eb975d2','016fdb5d9bdda0503e6995ff16d50e14f9bc2f81649cc78c52a0f2bb9da0fe4a'),
+    'safflower_court':('safflower_court',[117,53,101],147218,126016,25,60,'1145cc2915563e456d568cf6a81c4d8387de99c9','ab829892a618391fc02ab5d3dc96ec4fc13b9806f695ef41fe348fa1960b61d1'),
     'gilded_heron_viaduct':('gilded_heron_viaduct',[107,58,23],31372,27141,12,0,'9086fb06b4e8b0e0a3947f06ba157a23340467ae','0f2c1d4808c03678ff6b598f7e044c773fab2f7b4d3e7783a26ffc4c950799da'),
     'moonmoth_hatchery':('moonmoth_hatchery',[55,45,53],37576,25542,10,0,'0174826bb34a9ef6b13ff82aedf3b783a5b5d6fb','d6fa70da97df7b7f8eb9b384505192c2f4a115c4131b7dedf11047eaf355ce7f'),
 }
