@@ -10,7 +10,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'zephyrglass_sky_cloister':('zephyrglass_cloister',[82,69,37],32898,28361,16,0,'3868d9e13cffb0b41e9e8d311bf4d7f55dc50b44','a0cf439e8125ee6e7d3a62d8cb57ccbee019439811d93a04dfd7d5628714c501'),
-    'runebound_liftworks':('runebound_liftworks',[67,58,58],49586,39270,12,0,'775684367725f2052c3399443714fe6ce622060a','9c1aa7cb36883106935c985c8951ed8145cac49dd0843601c1a5987ad4b2541e'),
+    'runebound_liftworks':('runebound_liftworks',[67,58,58],49586,39276,13,0,'784f4901ed3b505b7c3bf5c8f2349662a27c961b','788a34ca1ece2a2efc19062775b32d22a38f3a296cb153c5ee4e229ea73aaa69'),
 }
 
 def generate(key,module):
