@@ -218,6 +218,54 @@ def sunring_trials():
     v.box(13,1,25,15,1,28,CUT);v.box(13,2,25,15,4,27,AIR)
     v.goal('north judges records alcove',-14,2,28)
     v.goal('north athletes preparation alcove',14,2,26)
+    # Actual third spectator level: an elevated outer ring with two independent
+    # graded stairs from the current concourse. Supports remain in the outer wall.
+    from architecture_study03 import supported_stair
+    v.disk(0,0,15,15,31,CUT,25)
+    for side in (-1,1):
+        cx=side*28
+        v.box(cx-2,8,2,cx+2,8,13,CUT);v.box(cx-2,9,2,cx+2,11,13,AIR)
+        supported_stair(v,cx,9,cx,1,8,15,3,CUT)
+        v.box(cx-1,15,0,cx+1,15,2,CUT);v.box(cx-1,16,0,cx+1,18,2,AIR)
+        for z in (-8,-3,6,10):
+            x=side*29
+            v.box(x-1,16,z-1,x+1,16,z,WOOD)
+            v.box(x-1,16,z+1,x+1,17,z+1,BRICK)
+            v.set(x,18,z+1,GOLD)
+        for z in (-11,11):
+            x=side*28
+            pillar(v,x,z,16,21,COLUMN,TEAL);v.set(x,22,z,LIGHT)
+        v.box(cx-1,15,-1,cx+1,15,1,CUT);v.box(cx-1,16,-1,cx+1,18,1,AIR)
+        supported_stair(v,cx,9,cx,1,8,15,3,CUT)
+        v.goal('upper grandstand spectator balcony '+str(side),side*28,16,0)
+    # North rotunda judges' upper records and athlete preparation gallery
+    # each receive furniture, floor mosaic and distinct accessible stair.
+    for cx in (-12,12):
+        v.octagon(cx,29,7,7,4,CUT)
+        v.octagon(cx,29,8,11,4,AIR)
+        supported_stair(v,cx-3,32,cx-3,26,1,7,1,CUT)
+        v.box(cx-3,7,26,cx-1,7,27,CUT);v.box(cx-3,8,26,cx-1,10,27,AIR)
+        v.box(cx+1,8,30,cx+3,10,31,BOOK);v.set(cx+2,11,31,LIGHT)
+        v.box(cx-1,8,28,cx+1,8,29,WOOD);v.set(cx,9,29,LANTERN)
+        v.box(cx-3,1,29,cx,1,32,CUT);v.box(cx-3,2,29,cx,4,32,AIR)
+        v.box(cx-3,7,26,cx,7,26,CUT);v.box(cx-3,8,26,cx,10,26,AIR)
+        supported_stair(v,cx-3,32,cx-3,26,1,7,1,CUT)
+        v.goal('north upper records gallery' if cx<0 else 'north upper preparation gallery',cx,8,27)
+    # Layered niches on exterior rotundas and four differently furnished arena seats.
+    for cx in (-12,12):
+        for z in (23,35):
+            for x in (cx-3,cx+3):
+                pillar(v,x,z,3,11,COLUMN,BRICK)
+                v.box(x-1,7,z-1,x+1,9,z+1,COPPER)
+                v.box(x-2,10,z-1,x+2,10,z+1,IVORY)
+                v.set(x,11,z,GOLD)
+    for side in (-1,1):
+        for z in (-12,-8,-4):
+            x=side*9
+            v.box(x-2,1,z,x+2,1,z,WOOD);v.box(x-2,1,z-1,x+2,2,z-1,BRICK)
+    for cx in (-12,12):
+        v.box(cx-2,0,19,cx+2,0,21,CUT);v.box(cx-2,1,19,cx+2,4,21,AIR)
+        v.box(cx-2,1,22,cx+2,1,26,CUT);v.box(cx-2,2,22,cx+2,5,26,AIR)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
