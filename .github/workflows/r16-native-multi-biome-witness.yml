@@ -1,0 +1,70 @@
+name: Exact Pass82 multi-biome base witness panel
+on:
+  push:
+    branches: [work/r16-biome-multi-witness-20261230]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18240667154
+          run-id: 52745754087
+          github-token: ${{ github.token }}
+          path: clean
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18252139286
+          run-id: 52776458478
+          github-token: ${{ github.token }}
+          path: native
+          merge-multiple: true
+      - name: Load exact native pack and compile profile-local witness panel
+        run: |
+          set -euo pipefail
+          mkdir -p fixture/terra/packs/OVERWORLD classes
+          python - <<'PY'
+          from pathlib import Path,PurePosixPath
+          import zipfile,hashlib,stat
+          def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          assert sha('clean/pnx/powernukkitx.jar')=='edbed75c448874b09939c5aebeffa36e65f98f0c161fd86e613861bd6b11c5c4'
+          assert sha('native/pass82-native/PNX-Terra-1.0.0.jar')=='0025e10b8e0a424e087d467e2fde48e8426c85c1c1f968dd2a27d7cbac7f0234'
+          raw='native/Fantasy-R16-Pass82-CANONICAL.zip';assert sha(raw)=='1676a9be3feb37ce2bc6d00ce99b7ac52bd1596f2494840653659722d3bb4533'
+          with zipfile.ZipFile(raw) as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))==1893
+              for i in z.infolist():
+                  n=PurePosixPath(i.filename);assert not n.is_absolute() and '..' not in n.parts and not i.is_dir() and stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG)
+              z.extractall('fixture/terra/packs/OVERWORLD')
+          with zipfile.ZipFile('native/pass82-native/PNX-Terra-1.0.0.jar') as z:
+              names=[n for n in z.namelist() if n.startswith('addons/') and n.endswith('.jar')];assert len(names)==len(set(names))==37
+              for n in names:
+                  assert '..' not in PurePosixPath(n).parts
+                  p=Path('fixture/terra')/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
+          PY
+          P='$GITHUB_WORKSPACE/PNX-Terra-stages1-36-unified-candidate/validation'
+          P="$GITHUB_WORKSPACE/PNX-Terra-stages1-36-unified-candidate/validation"
+          CP="$PWD/clean/pnx/powernukkitx.jar:$PWD/native/pass82-native/PNX-Terra-1.0.0.jar"
+          javac --release 21 -proc:none -cp "$CP" -d classes "$P/NativeTidalTerrain.java" "$P/NativeBiomeMultiWitnesses.java"
+          CP="$PWD/classes:$CP"
+          cd fixture
+          java -Xmx2560m -XX:ActiveProcessorCount=3 -cp "$CP" org.powernukkitx.terra.NativeBiomeMultiWitnesses "$P/evidence/exact-r16-biomes/sixty-natural-sites.tsv" "$GITHUB_WORKSPACE/multi-biomes.tsv" "$GITHUB_WORKSPACE/profile-summary.tsv" | tee "$GITHUB_WORKSPACE/multi.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r16-native-multi-biome-witness
+          path: |
+            multi-biomes.tsv
+            profile-summary.tsv
+            multi.log
