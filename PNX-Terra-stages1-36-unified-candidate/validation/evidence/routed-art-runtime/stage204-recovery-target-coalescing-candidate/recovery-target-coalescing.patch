@@ -1,0 +1,64 @@
+--- a/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
++++ b/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
+@@ -106,6 +106,15 @@
+             throw new JournalCapacityException("Journal shard index exceeds total disk quota");
+     }
+ 
++    void requirePrivateRecoveryIndex() throws IOException {
++        lock.lock();
++        try {
++            ensureOpen();
++            if (!unpublishedRecovery || !root.getFileName().toString().equals(".unpublished"))
++                throw new IOException("Target replay batch requires unpublished recovery index");
++        } finally { lock.unlock(); }
++    }
++
+     byte[] get(String family, String key) throws IOException {
+         validateIdentity(family, key);
+         Path path = shardPath(family, shardId(family, key));
+--- a/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -58,6 +58,7 @@
+     private JournalEventSpool history;
+     private JournalShardedIndex placementStore;
+     private JournalTargetIndex targetIndex;
++    private RecoveryTargetBatch recoveryTargetBatch;
+     private int placementCount;
+     private int retainedEntityOwnerCount;
+     private int startedAnchorCount;
+@@ -184,9 +185,21 @@
+                 // maintenance parent already covers these temporary allocations.
+                 // Keep publication callbacks and live writes outside the scope.
+                 try (var recoveryScope = maintenanceLease.borrowForRecovery()) {
+-                    loadCheckpoint();
+-                    finishInterruptedCompaction();
+-                    recover();
++                    if (useRebuildableWalLive) {
++                        try (var batch = new RecoveryTargetBatch(placementStore)) {
++                            recoveryTargetBatch = batch;
++                            loadCheckpoint();
++                            finishInterruptedCompaction();
++                            recover();
++                            batch.flush();
++                            System.getLogger(PlacementJournal.class.getName()).log(System.Logger.Level.INFO,
++                                    "Recovery target projection rows planned={0} written={1}", batch.planned(), batch.written());
++                        } finally { recoveryTargetBatch = null; }
++                    } else {
++                        loadCheckpoint();
++                        finishInterruptedCompaction();
++                        recover();
++                    }
+                 }
+             } else {
+                 loadCheckpoint();
+@@ -1071,6 +1084,10 @@
+     }
+ 
+     private void indexPlacement(String placementId, Set<ChunkPos> targets) throws IOException {
++        if (recoveryTargetBatch != null) {
++            retainedTargetIndexEntries = Math.addExact(retainedTargetIndexEntries, recoveryTargetBatch.index(placementId,targets));
++            return;
++        }
+         JournalHeapBudget.Lease reservation = JournalHeapBudget.reserve(JournalHeapBudget.estimateWeight(
+                 JournalTargetIndex.MAX_MUTATION_BYTES, 3L, 64L * 1024L));
+         try {
