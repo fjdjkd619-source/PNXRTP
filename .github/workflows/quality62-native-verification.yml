@@ -7,7 +7,7 @@ permissions:
   actions: read
 concurrency:
   group: quality62-native-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   native:
     runs-on: ubuntu-latest
@@ -83,6 +83,7 @@ jobs:
             quality62-native/*.tsv
             quality62-native/*.json
             quality62-native/PNX-Terra-1.0.0.jar
+            quality62-native/OrigenBoundsCatalog.java
             quality62-native/PNXRTP-author-native-previews.zip
             quality62-native/loot/native-loot.tsv
             quality62-native/registry/result.json
@@ -90,4 +91,5 @@ jobs:
             quality62-native/registry/native-routes.tsv
             proof62/manifest.json
             proof62/alias-delta.json
+            proof62/*.tsv.gz
             Fantasy-R16-Quality62-CANONICAL.zip
