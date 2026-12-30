@@ -24,7 +24,7 @@ PALETTE.update({'calcite':(225,219,198),'purple_terracotta':(107,67,103),'oxidiz
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'staghorn_crown_monastery':('staghorn_crown_monastery',[87,80,73],91390,71665,10,0,'a1adf9ad17f0b9117aa411f716088559cc9fba63','8b9b0595e61b77f91e84b23cbbdc260143c909235e5c5ad787ac5b6846f67dd6'),
+    'staghorn_crown_monastery':('staghorn_crown_monastery',[87,80,73],99056,75810,12,0,'e680d6ffe22615ea87bcb1ec6ba11536e2279808','7c2bce3b0981180766be79650604d2166781fdc3e1c3d85b3e93235bf41d49d3'),
     'golden_scarab_tomb_city':('golden_scarab_tomb_city',[93,73,79],95046,76342,12,0,'793577a43dbf132a2a69bd99217b4bf506a0f588','7c3d9505325d3435717b755703ff60e40889c92ab0ebc6f16868a2d393079053'),
 }
 
