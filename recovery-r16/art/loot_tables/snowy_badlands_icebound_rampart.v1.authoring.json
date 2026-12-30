@@ -1,0 +1,424 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_snowy_badlands_icebound_rampart",
+    "name": "Snowy Badlands Icebound Rampart",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "snowy_badlands_icebound_rampart:ranger",
+      "version": 1,
+      "chest": {
+        "name": "Icebound Ranger Chest",
+        "pos": [
+          -14,
+          3,
+          -4
+        ]
+      },
+      "entries": [
+        {
+          "id": "snowy_badlands_icebound_rampart-ranger-bread",
+          "item": "minecraft:bread",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "snowy_badlands_icebound_rampart-ranger-leather",
+          "item": "minecraft:leather",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "snowy_badlands_icebound_rampart-ranger-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Icebound Ranger",
+          "enchantments": [
+            {
+              "id": 0,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "snowy_badlands_icebound_rampart:ranger:v1",
+        "Entries": [
+          {
+            "Id": "snowy_badlands_icebound_rampart-ranger-bread",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "snowy_badlands_icebound_rampart-ranger-leather",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:leather",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "snowy_badlands_icebound_rampart-ranger-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Icebound Ranger"
+                },
+                "ench": [
+                  {
+                    "id": "0s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "snowy_badlands_icebound_rampart:quartermaster",
+      "version": 1,
+      "chest": {
+        "name": "Rampart Quartermaster Chest",
+        "pos": [
+          14,
+          3,
+          -4
+        ]
+      },
+      "entries": [
+        {
+          "id": "snowy_badlands_icebound_rampart-quartermaster-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 2,
+          "chance": 8500,
+          "count": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "snowy_badlands_icebound_rampart-quartermaster-coal",
+          "item": "minecraft:coal",
+          "slot": 12,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "snowy_badlands_icebound_rampart-quartermaster-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 23,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "snowy_badlands_icebound_rampart:quartermaster:v1",
+        "Entries": [
+          {
+            "Id": "snowy_badlands_icebound_rampart-quartermaster-iron_ingot",
+            "Slot": 2,
+            "Chance": 8500,
+            "Min": 3,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "snowy_badlands_icebound_rampart-quartermaster-coal",
+            "Slot": 12,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:coal",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "snowy_badlands_icebound_rampart-quartermaster-spyglass",
+            "Slot": 23,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "snowy_badlands_icebound_rampart:ledger",
+      "version": 1,
+      "chest": {
+        "name": "Northern Watch Ledger",
+        "pos": [
+          0,
+          17,
+          -4
+        ]
+      },
+      "entries": [
+        {
+          "id": "snowy_badlands_icebound_rampart-ledger-paper",
+          "item": "minecraft:paper",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "snowy_badlands_icebound_rampart-ledger-compass",
+          "item": "minecraft:compass",
+          "slot": 14,
+          "chance": 6500,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "snowy_badlands_icebound_rampart-ledger-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 24,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Northern Watch",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "snowy_badlands_icebound_rampart:ledger:v1",
+        "Entries": [
+          {
+            "Id": "snowy_badlands_icebound_rampart-ledger-paper",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "snowy_badlands_icebound_rampart-ledger-compass",
+            "Slot": 14,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:compass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "snowy_badlands_icebound_rampart-ledger-enchanted_book",
+            "Slot": 24,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Northern Watch"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "snowy_badlands_icebound_rampart:winter",
+      "version": 1,
+      "chest": {
+        "name": "Hidden Winter Supply Chest",
+        "pos": [
+          0,
+          3,
+          13
+        ]
+      },
+      "entries": [
+        {
+          "id": "snowy_badlands_icebound_rampart-winter-coal",
+          "item": "minecraft:coal",
+          "slot": 2,
+          "chance": 8500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "snowy_badlands_icebound_rampart-winter-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 10,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "snowy_badlands_icebound_rampart-winter-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Winter Supply",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                4,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "snowy_badlands_icebound_rampart:winter:v1",
+        "Entries": [
+          {
+            "Id": "snowy_badlands_icebound_rampart-winter-coal",
+            "Slot": 2,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:coal",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "snowy_badlands_icebound_rampart-winter-iron_ingot",
+            "Slot": 10,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "snowy_badlands_icebound_rampart-winter-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Winter Supply"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "4s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
