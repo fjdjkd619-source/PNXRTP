@@ -1325,3 +1325,6 @@ Local synthetic Bedrock client verified three generated pack files byte-for-byte
 
 ### Stage244 — natural root partial persisted and native structural collision
 Actual31/34 footprint ACK and all3 exact chest NBT/Items confirmed from copied LevelDB. New native Vault conflict is deterministic trial chamber vs TUFF_DEPOSITS; detached exact native piece query contains failed cell, v2 root collision no-op candidate now fresh25 runtime. Canonical compaction candidate exact450000 output2.59s cold106.93s; actual 7.23MB root pointer primitive roundtrip, no activation. Real local offline Terra CI login/StartGame/first chunk, no spawn at750s; 1625 anchors/11 durable, read-only actual player metrics run queued. All critical host/client/full natural gates remain open.
+
+### Stage245 — isolated thin index implementation candidate
+Fixed32B locations with exact source-bound spool/CRC/identity and group offset preflight, raw legacy/WAL unchanged. Canonical direct compaction preserves locations; sorted fallback verified remap and poison on failure; small real tests pass including injected corrupt pointer and remap failure with authoritative rebuild. Actual exact Stage237 823413/817586/37 ACK replay queued after v2 trial; no actual large/runtime promotion yet.

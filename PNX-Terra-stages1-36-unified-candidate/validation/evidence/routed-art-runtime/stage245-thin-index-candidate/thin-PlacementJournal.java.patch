@@ -1,0 +1,224 @@
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -177,11 +177,10 @@
+             // every unopened sibling WAL while excluding this world's active scratch tree.
+             JournalCommittedDiskUsage.reconcileRoot();
+             boolean group = groupedDerivedRecovery && !empty;
+-            boolean selectivePlacementValues = boundPolicy != null && useRebuildableWalLive;
+-            placementStore = group ? (selectivePlacementValues
+-                                   ? JournalShardedIndex.createUnpublishedCompressedPlacements(indexDirectory,processLock)
+-                                   : JournalShardedIndex.createUnpublished(indexDirectory))
+-                                   : useRebuildableWalLive ? JournalShardedIndex.openRebuildableWalLive(indexDirectory,processLock,selectivePlacementValues)
++            // The bound immutable candidate stores only validated 32-byte spool locations.
++            // Raw legacy and standalone index formats remain unchanged.
++            placementStore = group ? JournalShardedIndex.createUnpublished(indexDirectory)
++                                   : useRebuildableWalLive ? JournalShardedIndex.openRebuildableWalLive(indexDirectory,processLock)
+                                    : new JournalShardedIndex(indexDirectory);
+             targetIndex = new JournalTargetIndex(placementStore);
+             history = createHistorySpool();
+@@ -328,6 +327,7 @@
+             long sequence = nextSequence;
+             byte[] payload;
+             List<JournalShardedIndex.Mutation> indexMutations;
++            byte[] storedValue;
+             long encodingWeight = JournalHeapBudget.estimateWeight(
+                     MAX_FRAME, 3L, 64L * 1024L);
+             JournalHeapBudget.Lease encodingReservation = JournalHeapBudget.reserve(encodingWeight);
+@@ -338,7 +338,8 @@
+                 long frameBytes = HEADER_BYTES + (long) payload.length + TRAILER_BYTES;
+                 JournalDiskBudget.Lease walAdmission = JournalDiskBudget.reserveCommitted(path, frameBytes);
+                 try {
+-                    indexMutations = preflightPlacementIndexes(id, payload, record, targets);
++                    storedValue = planPlacementValue(payload,history.bytesWritten());
++                    indexMutations = preflightPlacementIndexes(id, storedValue, record, targets);
+                     appendFrame(payload, walAdmission); // durable before visible in memory / return
+                     walAdmission = null; // appendFrame owns and releases or retains the lease
+                 } finally {
+@@ -346,11 +347,11 @@
+                 }
+                 // The exact current-format bytes are still covered by the encoding lease.
+                 // Reuse them rather than counting and serializing the same immutable record again.
+-                appendEncodedToHistory(payload);
++                storedValue = appendPlacementToHistory(payload,storedValue);
+             } finally {
+                 encodingReservation.close();
+             }
+-            appendToPlacementStore(id, payload);
++            appendToPlacementStore(id, storedValue);
+             placementCount++;
+             try {
+                 publishEntitySpawnOwners(id, record);
+@@ -377,7 +378,7 @@
+         GroupPlanLimitException(String message,Throwable cause){super(message,cause);}
+     }
+     private record GroupIndexKey(String family,String key) {}
+-    private record PreparedPlacement(long sequence,PlacementRecord record,byte[] payload,
++    private record PreparedPlacement(long sequence,PlacementRecord record,byte[] payload,byte[] storedValue,
+                                      List<JournalShardedIndex.Mutation> mutations) {}
+ 
+     /** Package-private, unselected experiment for a later explicitly staged anchor API.
+@@ -409,7 +410,7 @@
+                 List<JournalShardedIndex.Mutation> ordered=new ArrayList<>();
+                 List<Long> results=new ArrayList<>();
+                 List<byte[]> frames=new ArrayList<>();
+-                long sequence=nextSequence,weight=0,frameBytes=0;
++                long sequence=nextSequence,weight=0,frameBytes=0,spoolOffset=history.bytesWritten();
+                 int projectedOwnerCount=retainedEntityOwnerCount;
+                 var projectedTargets=new JournalTargetIndex((family,key)->{
+                     byte[] value=pendingRows.get(new GroupIndexKey(family,key));
+@@ -435,7 +436,9 @@
+                     catch(JournalCapacityException bounded){throw new GroupPlanLimitException("Placement group encoded payload limit",bounded);}
+                     weight=Math.addExact(weight,payload.length);
+                     List<JournalShardedIndex.Mutation> mutations=new ArrayList<>();
+-                    mutations.add(new JournalShardedIndex.Mutation("placements",id,payload,false));
++                    byte[] storedValue=planPlacementValue(payload,spoolOffset);
++                    spoolOffset=Math.addExact(spoolOffset,8L+payload.length-1L);
++                    mutations.add(new JournalShardedIndex.Mutation("placements",id,storedValue,false));
+                     for(var spawn:record.entitySpawns()) {
+                         String previous=pendingOwners.putIfAbsent(spawn.stableUuid(),id);
+                         if(previous!=null&&!previous.equals(id))throw new IOException("Group entity UUID ownership collision");
+@@ -452,7 +455,7 @@
+                         if(rowBytes>TEST_GROUP_BYTES-weight)throw new GroupPlanLimitException("Placement group encoded plan limit");
+                         weight+=rowBytes;pendingRows.put(new GroupIndexKey(mutation.family(),mutation.key()),value);
+                     }
+-                    var item=new PreparedPlacement(sequence,record,payload,List.copyOf(mutations));
++                    var item=new PreparedPlacement(sequence,record,payload,storedValue,List.copyOf(mutations));
+                     staged.put(id,item);prepared.add(item);ordered.addAll(mutations);frames.add(payload);results.add(sequence);
+                     sequence=Math.incrementExact(sequence);frameBytes=Math.addExact(frameBytes,HEADER_BYTES+(long)payload.length+TRAILER_BYTES);
+                 }
+@@ -479,7 +482,7 @@
+                 try {
+                     for(var item:prepared) {
+                         String id=item.record.key().stableId();
+-                        appendEncodedToHistory(item.payload);appendToPlacementStore(id,item.payload);
++                        appendToPlacementStore(id,appendPlacementToHistory(item.payload,item.storedValue));
+                         placementCount++;
+                         publishEntitySpawnOwners(id,item.record);
+                         if (finalTargets == null) publishTargetPlacementIndexes(item.mutations);
+@@ -880,6 +883,28 @@
+                         writeCompressedCheckpointWithAdmission(checkpointPath,watermark,compacted);
+                     else writeCheckpointWithAdmission(checkpointPath, watermark, compacted);
+                     rotateCheckpoint(watermark);
++                    if(spoolLocations()){
++                        // Old spool stays alive until every stable key has a verified
++                        // new-generation location. Any partial remap poisons this
++                        // instance; the next open rebuilds from durable authority.
++                        try(var scope=maintenanceLease.borrowForRecovery()){
++                            long[] remapped={0};
++                            compacted.forEachIndexedPlacement((id,location)->{
++                                PlacementRecord previous=loadPlacement(id);
++                                byte[] raw=compacted.readIndexedCurrentPlacement(location);
++                                long weight=JournalHeapBudget.estimateWeight(raw.length,2L,64L*1024L);
++                                try(var checked=JournalHeapBudget.reserve(weight)){
++                                    var decoded=decode(raw);
++                                    if(previous==null||!(decoded instanceof JournalEvent.PlacementCommitted event)||!event.record().key().stableId().equals(id)
++                                            ||!sameRecord(previous,event.record()))
++                                        throw new IOException("Compaction placement pointer identity/content mismatch: "+id);
++                                }
++                                placementStore.put("placements",id,location.encode());
++                                remapped[0]++;
++                            });
++                            if(remapped[0]!=placementCount)throw new IOException("Compaction placement pointer count mismatch");
++                        }catch(IOException|RuntimeException|Error remapFailure){poisoned=true;throw remapFailure;}
++                    }
+                     history = compacted;
+                     historyNeedsIdentityDedup = false;
+                     checkpointWatermark = watermark;
+@@ -1000,7 +1025,7 @@
+     }
+ 
+     private PlacementRecord loadPlacementForDigest(String placementId) throws IOException {
+-        byte[] placement = placementStore.get("placements", placementId);
++        byte[] placement = readPlacementBytes(placementId);
+         if (placement == null) return null;
+         long heapWeight = JournalHeapBudget.estimateWeight(placement.length, 2L, 64L * 1024L);
+         JournalHeapBudget.Lease reservation = JournalHeapBudget.reserve(heapWeight);
+@@ -1037,15 +1062,41 @@
+         return List.copyOf(result);
+     }
+ 
++    private boolean spoolLocations(){return boundPolicy!=null&&useRebuildableWalLive;}
++
++    private byte[] readPlacementBytes(String id)throws IOException {
++        byte[] value=placementStore.get("placements",id);
++        if(value==null||!spoolLocations())return value;
++        return history.readIndexedCurrentPlacement(JournalEventSpool.PlacementLocation.decode(value));
++    }
++
++    private byte[] planPlacementValue(byte[] raw,long offset)throws IOException {
++        return spoolLocations()?history.planCurrentPlacement(raw,offset).encode():raw;
++    }
++
++    /** Caller owns the already-durable WAL frame and verified preflight value. */
++    private byte[] appendPlacementToHistory(byte[] raw,byte[] planned)throws IOException {
++        try{
++            if(!spoolLocations()){appendEncodedToHistory(raw);return raw;}
++            byte[] actual=history.appendIndexedCurrentPlacement(raw).encode();
++            if(!Arrays.equals(actual,planned))throw new IOException("Placement spool location differs from exact preflight");
++            return actual;
++        }catch(IOException|RuntimeException|Error failure){poisoned=true;throw failure;}
++    }
++
+     private PlacementRecord loadPlacement(String placementId) throws IOException {
+-        byte[] encoded = placementStore.get("placements", placementId);
++        byte[] encoded = readPlacementBytes(placementId);
+         if (encoded == null) return null;
+-        JournalEvent event = decode(encoded);
+-        if (!(event instanceof JournalEvent.PlacementCommitted committed)
+-                || !committed.record().key().stableId().equals(placementId)) {
+-            throw new IOException("Disk-backed placement index identity mismatch: " + placementId);
+-        }
+-        return committed.record();
++        // A thin location can expand far beyond the derived shard row. The
++        // read path admits the encoded bytes and this separate decode envelope.
++        try(var reservation=spoolLocations()?JournalHeapBudget.reserve(JournalHeapBudget.estimateWeight(encoded.length,2L,64L*1024L)):null){
++            JournalEvent event = decode(encoded);
++            if (!(event instanceof JournalEvent.PlacementCommitted committed)
++                    || !committed.record().key().stableId().equals(placementId)) {
++                throw new IOException("Disk-backed placement index identity mismatch: " + placementId);
++            }
++            return committed.record();
++        }
+     }
+ 
+     private List<JournalShardedIndex.Mutation> preflightPlacementIndexes(String placementId, byte[] encoded,
+@@ -1976,6 +2027,7 @@
+             case JournalEvent.AnchorCompleted a -> a.worldKey();
+             case JournalEvent.ChunkApplied a -> a.worldKey();
+         });
++        boolean indexedHistoryAppended = false;
+         if (event instanceof JournalEvent.PlacementCommitted p) {
+             worldKeyBytes(p.record().key().worldKey());
+             String id = p.record().key().stableId();
+@@ -1990,7 +2042,12 @@
+                         ? validatedFrame : encodePlacement(p.sequence(), p.record());
+                 Set<ChunkPos> targets = checkedTargets(p.record());
+                 validateEntitySpawnOwnership(id, p.record());
+-                placementStore.put("placements", id, encoded);
++                byte[] storedValue=encoded;
++                if(spoolLocations()){
++                    storedValue=history.appendIndexedCurrentPlacement(encoded).encode();
++                    indexedHistoryAppended=true;
++                }
++                placementStore.put("placements", id, storedValue);
+                 placementCount++;
+                 publishEntitySpawnOwners(id, p.record());
+                 indexPlacement(id, targets);
+@@ -2043,7 +2100,7 @@
+                 retainedIdentityBytes += identityBytes;
+             }
+         }
+-        history.append(event);
++        if(!indexedHistoryAppended)history.append(event);
+     }
+ 
+     // Shared with the offline smoke verifier. Does not open a journal or rebuild derived files.
+@@ -2202,7 +2259,7 @@
+         return ((JournalEvent.ChunkApplied)e).sequence();
+     }
+     private long sequenceOfPlacement(String id) throws IOException {
+-        byte[] encoded = placementStore.get("placements", id);
++        byte[] encoded = readPlacementBytes(id);
+         if (encoded == null)
+             throw new IOException("Missing disk-backed placement sequence: " + id);
+         JournalEvent event = decode(encoded);

@@ -1,0 +1,7 @@
+Dec 30, 2026 3:45:03 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal <init>
+INFO: Recovery target projection rows planned=6 written=3
+Dec 30, 2026 3:45:03 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal compact
+INFO: Canonical ordered history checkpoint published without external sort at watermark 6
+Dec 30, 2026 3:45:03 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal <init>
+INFO: Recovery target projection rows planned=8 written=3
+THIN_PLACEMENT_INDEX_CONTRACTS_PASS real single/group planning, legacy raw, corrupt location refusal, cold exact, fallback remap failure poison and exact rebuild

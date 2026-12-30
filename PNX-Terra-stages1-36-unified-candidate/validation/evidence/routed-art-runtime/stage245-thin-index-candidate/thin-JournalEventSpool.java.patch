@@ -1,0 +1,45 @@
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.java
+@@ -270,7 +270,18 @@
+         }
+     }
+ 
++    @FunctionalInterface interface LocationConsumer {void accept(String id,PlacementLocation location)throws IOException;}
++
++    void forEachIndexedPlacement(LocationConsumer consumer)throws IOException {
++        Objects.requireNonNull(consumer,"location consumer");
++        forEachLocated(event->{}, consumer);
++    }
++
+     void forEach(JournalCheckpoint.EventConsumer consumer) throws IOException {
++        forEachLocated(consumer,null);
++    }
++
++    private void forEachLocated(JournalCheckpoint.EventConsumer consumer,LocationConsumer locations) throws IOException {
+         Objects.requireNonNull(consumer, "consumer");
+         if (closed) throw new IOException("Event spool is closed");
+         output.flush();
+@@ -278,6 +289,7 @@
+             throw new IOException("Event spool size does not match its written record count");
+         try (DataInputStream input = new DataInputStream(
+                 new BufferedInputStream(Files.newInputStream(path)))) {
++            long offset=0;
+             for (int index = 0; index < eventCount; index++) {
+                 int length;
+                 try {
+@@ -299,11 +311,14 @@
+                     if (decoded.read() != -1)
+                         throw new IOException("Trailing bytes in event spool record");
+                     consumer.accept(event);
++                    if(locations!=null&&event instanceof JournalEvent.PlacementCommitted committed)
++                        locations.accept(committed.record().key().stableId(),new PlacementLocation(generation,offset,length,expectedCrc,committed.sequence()));
++                    offset=Math.addExact(offset,8L+length);
+                 } catch (EOFException truncated) {
+                     throw new IOException("Truncated encoded event in spool", truncated);
+                 }
+             }
+-            if (input.read() != -1) throw new IOException("Trailing bytes after event spool records");
++            if (offset!=bytesWritten||input.read() != -1) throw new IOException("Trailing bytes after event spool records");
+         }
+     }
+ 
