@@ -958,7 +958,7 @@
     {
       "profileId": "crown_of_asteria",
       "sourcePath": "recovery-r16/art/flagship_crown_of_asteria.py",
-      "gitBlobSha1": "a54bab022ade6f6908f2aebb025ec3dd9031b1b0",
+      "gitBlobSha1": "7c8cb50250a90c345b81b07c6558f6745b728c7c",
       "featureRootId": "fantasy_crown_of_asteria",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/crown_of_asteria.v1.authoring.json",
@@ -969,11 +969,10 @@
           "connected_components_6=1",
           "water_cells=131; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=642",
-          "route_goals=24/24 walkable and reachable; original chest coordinates/name/loot unchanged",
-          "dimensions=117x72x115; explicit_cells=178929; occupied_nonair=133748",
-          "two exact repeated row SHA256 8ea231acb8287fbde43b12f91aee285dabe893dc05dc8853f178b23f6d08edc0",
-          "negative disconnected and water breach rejected",
-          "visual revision: separate terraced district foundations, four uneven palace crown pinnacles and copper-clasped blue tiled crown, varied corner tower roof skins and projecting pilasters, reachable western reception with fountain and eastern planted glass conservatory, nave furnishings; actual exterior and section inspected; earlier version preserved at 2825529b62547662cb339d75b5405dffff0fe5a0"
+          "route_goals=25/25 walkable and reachable",
+          "dimensions=117x72x115; explicit_cells=178929; occupied_nonair=133754",
+          "two exact repeated row SHA256 da940865f88df7f4eac1b2f85920b3d4326ed289c8ce76f4a174e4ef6ab49ba3",
+          "Negative disconnected and water breach rejected. New reachable regent treaty/map alcove, upper private reading desk, shelves and lamp; original chest identities unchanged; 131 contained water cells retained. Exterior/section reviewed."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3266,6 +3265,60 @@
           "two exact repeated row SHA256 103e32423b58a15f574ba915277f6d99f6e5a119643d4376c35c87360e23aa21",
           "negative disconnected rejected",
           "Ancient dark scorpion-shaped fortress with articulated legs and split claws, towering curled segmented stinger, contrasted shell ribs, accessible flank armory and sentry wings, two guard towers, elevated watch archive and two underground intelligence levels. Static sculpture, no functioning weapon or combat claim. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "sunstone_kiln_district",
+      "sourcePath": "recovery-r16/art/flagship_sunstone_kiln_district.py",
+      "gitBlobSha1": "96a92b13a1d65a67f680e255bbdc0e238c242ca8",
+      "featureRootId": "fantasy_sunstone_kiln_district",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/sunstone_kiln_district.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=106",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=67x48x61; explicit_cells=45160; occupied_nonair=25421",
+          "occupied_bounds=[-33,0,-29,33,47,31]",
+          "two exact repeated row SHA256 8be0c7930f48724be48d5e1c0e45c3fb0ce0ee785f81d5487e5781547618f7e6",
+          "negative disconnected rejected",
+          "Monumental amphora-shaped kiln, two sculpted curved handles, ceramic relief friezes, distinct workshops and lofts, four independently reachable firing ateliers, upper firing gallery and hidden glaze loft. Dry natural SAVANNA candidate; all writes y>=0, 2767 direct bearing cells y=-1, 2911 shell coordinates and exact 51483 read union. No working firing mechanics or natural/site claim. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "cloudseed_arboreal_repository",
+      "sourcePath": "recovery-r16/art/flagship_cloudseed_arboreal_repository.py",
+      "gitBlobSha1": "00490d9f6885dfad9e3c804b45937a37211d7d07",
+      "featureRootId": "fantasy_cloudseed_arboreal_repository",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/cloudseed_arboreal_repository.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=133",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=65x61x61; explicit_cells=47922; occupied_nonair=28091",
+          "occupied_bounds=[-32,0,-28,32,60,32]",
+          "two exact repeated row SHA256 b545bdc7f187ddec6f869026cf945183d7a3682dc56ecb094315d9d4ece5f781",
+          "negative disconnected rejected",
+          "Huge inhabited seed pod with staggered leaf scales, root buttresses and spiral ribs, greenhouse and archive wings, four reachable propagation shade houses, two independently accessible upper libraries and hidden heirloom loft. Dry natural CLOUD_FOREST candidate; all writes y>=0, 2664 direct bearing cells y=-1, 3104 shell coordinates and exact 56919 read union. No natural/site claim. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
