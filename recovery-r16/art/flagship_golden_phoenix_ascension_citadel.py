@@ -150,7 +150,66 @@ def golden_phoenix_ascension_citadel():
     supported_stair(v,8,20,8,8,0,-12,3,CUT)
     supported_stair(v,-8,0,-8,12,-12,-24,3,CUT)
     v.box(-9,-24,12,-7,-24,14,CUT);v.box(-9,-23,12,-7,-20,14,AIR)
+    # Inhabited wing halls become true two-level guilds. The western
+    # armory gallery is a defensive loggia; eastern scriptorium has
+    # shelving bays and a carved cloister. Keep the existing ground chests.
+    for side in (-1,1):
+        cx=side*30
+        v.box(cx-9,9,-7,cx+9,9,10,CUT)
+        v.box(cx-8,10,-6,cx+8,15,9,AIR)
+        for x in (cx-8,cx+8):
+            for z in (-6,3,9):
+                pillar(v,x,z,1,8,COLUMN,red)
+                v.box(x-1,8,z-1,x+1,9,z+1,IVORY)
+        for z in (-6,9):
+            arch(v,cx,10,z,7,5,1,IVORY,gold)
+        if side<0:
+            for x in (cx-6,cx+6):
+                v.box(x-1,10,-5,x+1,10,-2,SLATE);v.set(x,11,-4,GOLD)
+                v.box(x-1,10,6,x+1,12,8,dark);v.set(x,13,7,AMETHYST)
+        else:
+            for x in (cx-7,cx+7):
+                v.box(x,10,-4,x,13,7,BOOK)
+                v.box(x-1,14,-4,x+1,14,7,IVORY)
+            v.box(cx-3,10,5,cx+3,10,7,WOOD);v.set(cx,11,6,LANTERN)
+        # Real staircase traverses one flank of each ground hall, then
+        # reaches a clear gallery lane; no overlap with chest positions.
+        x=cx+side*7
+        supported_stair(v,x,13,x,4,0,9,1,CUT)
+        v.box(x-1,9,3,x+1,9,4,CUT);v.box(x-1,10,3,x+1,12,4,AIR)
+        supported_stair(v,x,13,x,4,0,9,1,CUT)
+    # Projecting west barracks wing, strong contrasting battlement and
+    # arrow-slit recesses; east has a stained-glass civic chapel instead.
+    v.box(-49,0,15,-38,0,27,CUT);v.box(-49,-2,16,-38,-1,26,SLATE)
+    v.box(-49,1,16,-38,14,26,dark);v.box(-48,1,17,-39,13,25,AIR)
+    v.box(-38,1,20,-38,5,23,AIR)
+    for z in (16,21,26):
+        pillar(v,-49,z,1,15,COLUMN,red)
+        v.box(-50,5,z-1,-49,8,z+1,glass)
+        v.box(-51,4,z-2,-49,4,z+2,IVORY)
+    v.box(-50,14,15,-37,15,27,IVORY)
+    for x in range(-49,-37,3):
+        v.box(x,16,15,x+1,18,16,SLATE);v.set(x,19,15,gold)
+        v.box(x,16,26,x+1,18,27,SLATE)
+    for z in (18,24):v.box(-47,1,z,-44,1,z+1,WOOD);v.set(-46,2,z,LANTERN)
+    v.box(-40,0,20,-30,0,23,CUT);v.box(-40,1,20,-30,3,23,AIR)
+    v.box(38,0,16,49,0,26,CUT);v.box(38,-2,17,49,-1,26,SLATE)
+    v.octagon(44,23,1,12,6,dark,4);v.octagon(44,23,1,11,4,AIR)
+    v.box(38,1,21,40,5,25,AIR)
+    for x,z in circle_points(44,23,6)[::3]:
+        pillar(v,x,z,1,13,COLUMN,gold)
+        v.box(x,4,z,x,9,z,glass)
+    for y in range(13,24):
+        r=max(1,6-(y-13)//2);v.octagon(44,23,y-1,y,r,red,max(0,r-2))
+    finial(v,44,23,24,GOLD)
+    v.box(42,1,25,46,1,25,CUT);v.set(44,2,25,AMETHYST)
+    v.box(30,0,21,39,0,24,CUT);v.box(30,1,21,39,3,24,AIR)
+    v.box(37,0,21,44,0,24,CUT);v.box(37,1,21,44,3,24,AIR)
     v.goal('phoenix processional court',0,1,31);v.goal('west ember guard hall',-30,1,5);v.goal('east sunrise scribe',30,1,5);v.goal('high phoenix council',0,17,0);v.goal('upper flame reliquary',0,33,0);v.goal('secret censer vault',0,-11,9);v.goal('immortal ash treasury',0,-23,13)
+    v.goal('West armory balcony',-30,10,1)
+    v.goal('East upper scriptorium',30,10,1)
+    v.goal('West ember barracks',-44,1,22)
+    v.goal('East flame chapel',44,1,22)
     for x,y,z in CHESTS:
         v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
