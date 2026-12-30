@@ -24,7 +24,7 @@ PALETTE.update({'calcite':(225,219,198),'purple_terracotta':(107,67,103),'oxidiz
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'ivory_codex_hall':('ivory_codex_hall',[103,56,62],119876,51416,9,0,'45eb2d34ca1c5eb167ebf292a4f5c9ccf63ddbfc','efbdd433a3ac93ca75f64c7661addc3bd6d37ec054008901e319f84bf8b7e109'),
+    'ivory_codex_hall':('ivory_codex_hall',[103,56,63],123748,57290,12,0,'464af25bc0fa9693c37b3e91bdee3cc3db1b2fc0','1e039a772c1d254d053d1353cb93f42423ec43b658b6ea6ae082c09b060f3271'),
     'coral_starfish_harbor_guild':('coral_starfish_harbor_guild',[69,40,65],22408,17225,10,57,'c019636c5454abb6adf6de9008eeab0cac51c74a','b6fd3b51beed68bc1cecc4b1b593b5bf73e9b30a47113d50e6226064bf308d44'),
 }
 
