@@ -1,0 +1,25 @@
+> R16_SHIP_HEIGHT_EXACT chunk=12,0 columns=256 min=63 max=63 sample=63
+R16_SHIP_NEW_DETACHED_BOXES [[192, 58, 0, 200, 78, 27]]
+> R16_SHIP_FIXED_TARGET state=NEEDS_POPULATION oldCell=minecraft:deepslate_redstone_ore oldReserved=null pieces=1 physical=true
+R16_SHIP_ACTOR 197,60,18 items=5
+R16_SHIP_ACTOR 198,62,24 items=7
+> R16_SHIP_FIXED_TARGET state=NEEDS_POPULATION oldCell=minecraft:deepslate_redstone_ore oldReserved=null pieces=1 physical=true
+R16_SHIP_ACTOR 197,60,18 items=5
+R16_SHIP_ACTOR 198,62,24 items=7
+> R16_SHIP_FIXED_TARGET state=COMPLETE oldCell=minecraft:deepslate_redstone_ore oldReserved=null pieces=1 physical=true
+R16_SHIP_ACTOR 197,60,18 items=5
+R16_SHIP_ACTOR 198,62,24 items=7
+R16_SHIP_FIX_COMPLETE_PASS
+{
+  "state": "COMPLETE",
+  "childExit": 0,
+  "seconds": 71.76,
+  "scope": "isolated corrected-height target-local shipwreck adaptive reach native witness, no existing world"
+}SHIP_STOPPED_ACTOR 197 60 18 items=5 sha256=9ba0c1a75b2016131b9ffca11b0fe4fd2595ec0550de89e4d01b43d82559dced
+SHIP_STOPPED_ACTOR 198 62 24 items=7 sha256=4c3cb93cbe8b13dd8e4fbdcf3ad16735cd6ac6178dc8175bf708402996f2c525
+SHIP_STOPPED_DB_PASS DONE oldOreExact newChests=2 oldActorAbsent=true
+NEXUZ_CELL_WRITE state=minecraft:deepslate_redstone_ore anchor=ChunkPos[x=12, z=1] feature=REDSTONE_ORE_UNIFORM root=com.dfsek.terra.addons.ore.ores.VanillaOre id=fb1460d94ebe74a2f3c48c8702c522a2ef1c9fd969988fbaa46dbf60212814ff
+NEXUZ_TARGET_ACK 081da15cc91089e3d32de24a86f9249baa0b30a4abc4455f0fec845e59c65d77
+NEXUZ_CELL_SCAN records=63684 sequence=63684 matchingId=0 writes=1 ack=true
+
+Candidate exact core912014e0863a8fda3fe89982ca91fe0c9d562d8284479b7928786ce476de4714 adapteraf799e4645bce2baa06a22c506e533f2c797d98649dcfbfb84f5bb9d235c980f. Height before native structures now exact against detached cells in all256 origin columns (63 not -64); same seed and native vessel retained at actual y58..78, both target chest actors correct y60/62 with loot5/7 and old redstone remains. Native target-local application verified target first, then origin, then COMPLETE; no later actor change, whole-root Terra overlaps rejected; independently stopped DB DONE and matching exact old ore and chest states/NBT; ACK exact. Cold repeat and broader native/real client still pending; no deployment or old receipt migration.
