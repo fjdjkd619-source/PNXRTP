@@ -127,5 +127,49 @@ def black_opal_resonance_cathedral():
     for x in (-4,4):v.box(x-1,-7,-15,x+1,-7,-13,SLATE);v.set(x,-6,-14,IVORY)
     v.box(-4,0,26,4,0,34,CUT)
     v.goal('gothic portal avenue',0,1,31);v.goal('organwright workshop',-21,1,8);v.goal('choir vestry',21,1,8);v.goal('nave aisle',0,1,10);v.goal('upper choir loft',0,14,-7);v.goal('sealed crypt',0,-7,-11)
+    # Distinct auxiliary west organwright loft and east choir practice chamber.
+    for side in (-1,1):
+        cx=side*21
+        v.box(cx-6,6,-7,cx+6,6,14,CUT)
+        v.box(cx-6,7,-7,cx+6,8,14,AIR)
+        for z in (-4,3,10):
+            x=cx+side*7
+            v.box(x,7,z-1,x,8,z+1,PURPLE)
+            v.box(x+side,6,z-2,x+side*2,6,z+2,IVORY)
+            for dz in (-2,2):pillar(v,x+side,z+dz,6,10,COLUMN,GOLD)
+        v.box(cx-5,7,-5,cx-3,7,-2,WOOD);v.set(cx-4,8,-3,LANTERN)
+        v.box(cx+3,7,9,cx+5,8,11,BOOK)
+        supported_stair(v,cx-4,13,cx-4,5,0,6,3,CUT)
+        v.goal('west organ tuning gallery' if side<0 else 'east choir rehearsal loft',cx,7,1)
+    # High clerestory organ deck overlooking the rear apse and true upper stairs.
+    v.box(-11,20,-21,11,20,-14,CUT);v.box(-11,21,-21,11,24,-14,AIR)
+    supported_stair(v,8,-8,8,-16,13,20,3,CUT)
+    v.box(7,20,-18,9,20,-16,CUT);v.box(7,21,-18,9,23,-16,AIR)
+    for x in (-9,-4,4,9):
+        v.box(x-1,21,-20,x+1,21,-19,WOOD);v.set(x,22,-20,LIGHT)
+        v.box(x-1,21,-15,x+1,21,-15,BOOK)
+    for x in range(-10,11,4):v.set(x,21,-14,COLUMN)
+    v.box(7,13,-10,7,19,-10,CUT)
+    # Choir benches with backs, score shelves and small gilt static organ consoles.
+    for x in (-7,-3,3):
+        v.box(x-1,21,-20,x+1,21,-19,WOOD)
+        v.box(x-1,22,-20,x+1,22,-20,WOOD)
+        v.box(x-1,21,-15,x+1,21,-15,CUT)
+        v.set(x,22,-15,BOOK)
+    for cx in (-21,21):
+        for z in (-6,7,12):
+            v.box(cx-1,7,z,cx+1,7,z,WOOD);v.set(cx,8,z,LIGHT)
+    v.goal('high resonance score gallery',0,21,-17)
+    # Deep secondary gabled archivolts around tall stained glass and pinnacles.
+    for side in (-1,1):
+        for z in (-22,-13,-4,5,14):
+            x=side*17
+            for dz in (-3,3):
+                pillar(v,x+side*2,z+dz,5,20,SLATE,IVORY)
+                v.box(x+side*2,12,z+dz-1,x+side*3,13,z+dz+1,CUT)
+            for j in range(4):
+                v.box(x+side*2,20+j,z-3+j,x+side*3,20+j,z+3-j,IVORY)
+            for zz in (z-3,z+3):
+                v.column(x+side*2,zz,21,26,SLATE);v.set(x+side*2,27,zz,GOLD)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
