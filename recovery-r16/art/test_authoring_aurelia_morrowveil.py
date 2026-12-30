@@ -24,7 +24,7 @@ PALETTE.update({'calcite':(225,219,198),'purple_terracotta':(107,67,103),'oxidiz
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'aurelia_hanging_cliff_city':('aurelia_hanging_cliff_city',[126,76,52],125949,97640,13,0,'3144e22ec713e9126e1a6577a173bf7bb749a6a4','2a8f70940044bdb3031cba4d0210293667a76126e42369d004a0f8dccb413b69'),
+    'aurelia_hanging_cliff_city':('aurelia_hanging_cliff_city',[127,76,64],142695,112161,19,0,'e6ed3883c07758e2b58bc08603f51821d69256a4','1b061377fbe4e2d3f10f8e19b678d80dd4a5d142ef1c60026633a2a57b025e99'),
     'morrowveil_labyrinth_castle':('morrowveil_labyrinth_castle',[85,63,88],118409,71244,10,0,'1e4efe20e52b8314edc8645748027c20a312c4f6','e326a5a06752b2cdffc62ba70deed6e2c38b2c481eb5710eb7f41ea3d6a54a8e'),
 }
 
