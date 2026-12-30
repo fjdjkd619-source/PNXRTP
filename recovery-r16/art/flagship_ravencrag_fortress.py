@@ -284,6 +284,50 @@ def ravencrag_fortress():
     v.goal('Blacksmith courtyard shelter',-13,1,-16)
     v.goal('Heraldic chapel',15,1,-16)
     v.goal('Command outer portico',-17,15,11)
+    # Third inhabited keep level, actual stair to the upper private library and council.
+    from architecture_study03 import supported_stair
+    v.box(-11,21,7,11,21,24,CUT);v.box(-10,22,8,10,26,23,AIR)
+    supported_stair(v,-8,10,-8,20,14,21,3,CUT)
+    v.box(-9,21,19,-7,21,21,CUT);v.box(-9,22,19,-7,24,21,AIR)
+    for x,z in ((-9,9),(-9,14),(9,9),(9,14),(9,21)):
+        v.box(x-1,22,z-1,x+1,25,z+1,BOOK);v.set(x,26,z,LIGHT)
+    for x in (-5,5):
+        for z in (12,19):
+            v.box(x-2,22,z,x+2,22,z+1,WOOD)
+            v.box(x-2,22,z-2,x+2,22,z-2,WOOD)
+            v.box(x-2,23,z-2,x+2,23,z-2,LOG)
+            v.set(x,23,z,LANTERN)
+    mosaic(v,0,16,21,5,STONE,SLATE)
+    v.goal('keep upper private library',0,22,16)
+    # Layered bay windows on keep longitudinal walls: moulded base, outer archivolt,
+    # recessed glazing, miniature finials and tapering structural brackets.
+    for side in (-1,1):
+        for z in (9,16,23):
+            x=side*13
+            for y in (6,18):
+                v.box(x+side,y-1,z-3,x+side*3,y-1,z+3,STONE)
+                for dz in (-3,3):
+                    pillar(v,x+side*2,z+dz,y,y+4,SLATE,IVORY)
+                    v.line((x,y-3,z+dz),(x+side*2,y-1,z+dz),STONE)
+                v.box(x+side*2,y+5,z-2,x+side*3,y+5,z+2,IVORY)
+                v.box(x+side*3,y+6,z-1,x+side*3,y+6,z+1,SLATE)
+                v.set(x+side*3,y+7,z,GOLD)
+    # Ground smith's outfitting alcove and chapel benches make both outer courts inhabited.
+    for z in (-22,-15):
+        v.box(-18,1,z,-16,1,z+1,WOOD);v.set(-17,2,z,LANTERN)
+        v.box(-11,1,z,-10,2,z+1,BOOK)
+    for z in (-22,-17):
+        v.box(11,1,z,13,1,z+1,WOOD);v.box(17,1,z,19,1,z+1,WOOD)
+    v.box(14,1,-24,16,2,-23,CUT);v.set(15,3,-23,AMETHYST)
+    # Reopen original keep spiral and west parapet stair after facade detailing.
+    ex,ez=supported_spiral(v,12,13,1,14,3);v.box(ex,15,ez,ex,17,ez,AIR)
+    v.box(13,3,12,13,3,13,AIR);v.box(13,15,12,13,15,13,AIR)
+    for x in range(-24,-13):
+        y=x+24
+        v.box(x,0,16,x,y,18,STONE);v.box(x,y+1,16,x,y+3,18,AIR)
+    v.box(-14,10,17,-12,10,19,CUT);v.box(-14,11,17,-12,13,19,AIR)
+    v.box(-9,14,9,-7,14,11,CUT);v.box(-9,15,9,-7,17,11,AIR)
+    supported_stair(v,-8,10,-8,20,14,21,3,CUT)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
