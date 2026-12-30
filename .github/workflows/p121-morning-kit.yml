@@ -85,10 +85,14 @@ jobs:
           assert p.endswith('network-settings:\n  enableQuery: false\n  nethernet:\n    signalingPort: 27052\n    udpPort: 27052\n')
           for name in ('network-settings','enableQuery','nethernet','signalingPort','udpPort'):
               assert sum(l.strip().split(':',1)[0]==name for l in p.splitlines())==1, name
-          assert '  xboxAuth: true\n' in p and '  allowList: true\n' in p
+          assert '  xboxAuth: false\n' in p and '  allowList: false\n' in p
+          props=Path('verify/server.properties').read_text().splitlines()
+          assert 'xbox-auth=false' in props and 'white-list=false' in props
+          assert not any(l in ('xbox-auth=true','white-list=true') for l in props)
+          assert json.loads(Path('verify/MANIFEST.json').read_text())['accessDefaults']=={'allowList':False,'xboxAuth':False}
           assert json.loads(Path('verify/MANIFEST.json').read_text())['networkDefaults']=={'enableQuery':False,'signalingPort':27052,'udpPort':27052}
           assert not any(l.endswith('  pnx.yml') for l in Path('verify/ENGINE_SHA256SUMS').read_text().splitlines())
-          print('NEXUZ_NETWORK_DEFAULTS_PASS Query=false TCP=27052 UDP=27052; editable config and auth preserved')
+          print('NEXUZ_NETWORK_DEFAULTS_PASS Query=false TCP=27052 UDP=27052; editable config; owner open access defaults confirmed')
           PY
       - name: Upload one ready-to-extract archive (initial testing only)
         uses: actions/upload-artifact@v4
