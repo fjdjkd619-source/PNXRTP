@@ -1,0 +1,37 @@
+P121_LONG_FEATURE R16_AUTHOR_EMBERWADI_CLIFF_CITY max=66 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_emberwadi_cliff_city:66]
+P121_LONG_FEATURE R16_AUTHOR_BOREAL_CROWN max=79 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_boreal_crown:79]
+P121_LONG_FEATURE FANTASY_AQUEDUCTS max=66 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_aqueduct:66]
+P121_LONG_FEATURE R16_AUTHOR_LEVIATHAN_CAGE max=78 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_leviathan_cage:78]
+P121_LONG_FEATURE R16_AUTHOR_STORMGLASS_OBSERVATORY max=68 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_stormglass_observatory:68]
+P121_LONG_FEATURE FANTASY_DARK_CITADELS max=69 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_dark_citadel:69]
+P121_LONG_FEATURE R16_AUTHOR_OBSIDIAN_CROWN max=94 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_obsidian_crown:94]
+P121_LONG_FEATURE R16_AUTHOR_ORICHALCUM_ORRERY max=69 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_orichalcum_orrery:69]
+P121_LONG_FEATURE FANTASY_FLOATING_ISLANDS_GIANT max=108 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_floating_island_giant:108]
+P121_LONG_FEATURE FANTASY_FLOATING_ISLANDS max=70 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_floating_island:70]
+P121_LONG_FEATURE R16_AUTHOR_PRISM_COLOSSUS max=72 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_prism_colossus:72]
+P121_LONG_FEATURE FANTASY_MOUNTAIN_VIADUCTS max=84 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_mountain_viaduct:84]
+P121_LONG_FEATURE R16_AUTHOR_EVERBLOOM_CITY max=88 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_everbloom_city:88]
+P121_LONG_FEATURE R16_AUTHOR_NIMBUS_HOLLOW_FLYING_DISTRICT max=82 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_nimbus_hollow_flying_district:82]
+P121_LONG_FEATURE R16_AUTHOR_HOURGLASS_GARDENS max=75 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_hourglass_gardens:75]
+P121_LONG_FEATURE R16_AUTHOR_DRAGON_OATH max=93 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_dragon_oath:93]
+P121_LONG_FEATURE FANTASY_ANCIENT_CITIES max=85 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_ancient_city:85]
+P121_LONG_FEATURE R16_AUTHOR_SEVEN_SLUICES_HYDRAULIC_CITADEL max=67 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_seven_sluices_hydraulic_citadel:67]
+P121_LONG_FEATURE R16_AUTHOR_WORLDHEART_FORGE max=69 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_worldheart_forge:69]
+P121_LONG_FEATURE R16_AUTHOR_DAWNWATER_CAPITAL max=99 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_dawnwater_capital:99]
+P121_LONG_FEATURE R16_AUTHOR_ASTRAL_SKY_CITADEL max=97 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_astral_sky_citadel:97]
+P121_LONG_FEATURE R16_AUTHOR_WORLDHEART_SUSPENDED max=69 distributor=com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor grid=true roots=[fantasy_r16_author_worldheart_suspended:69]
+P121_FEATURE_INVENTORY features=638 choices=842 long=23 grid=23 unknown=0 nonGrid=0
+P121_GRID_PANEL seed=20261228 comparisons=1701632 hits=0 potentialOnly=true
+P121_GRID_PANEL seed=20261227 comparisons=1701632 hits=0 potentialOnly=true
+P121_GRID_PANEL seed=0 comparisons=1701632 hits=0 potentialOnly=true
+P121_GRID_PANEL seed=-1 comparisons=1701632 hits=0 potentialOnly=true
+P121_GRID_PANEL seed=-9223372036854775808 comparisons=1701632 hits=0 potentialOnly=true
+P121_GRID_PANEL seed=9223372036854775807 comparisons=1701632 hits=0 potentialOnly=true
+P121_FEATURE_INVENTORY_DONE
+{
+  "state": "COMPLETE",
+  "childExit": 0,
+  "seconds": 18.89,
+  "scope": "read-only actual loaded registry diagnostics; no dependency reduction beyond isolated128"
+}
+P121_GRID_CONTRACT_PASS cases=1500 positive=309 nativeMatches=3612843 signedExtremes=true
