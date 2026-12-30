@@ -2213,7 +2213,7 @@
     {
       "profileId": "nimbus_hollow_flying_district",
       "sourcePath": "recovery-r16/art/flagship_nimbus_hollow_flying_district.py",
-      "gitBlobSha1": "33ee3c947e0cfbe92486d38196605b89973ea5e3",
+      "gitBlobSha1": "c6501dcc1f3230853046b8921679fefa620b1cb3",
       "featureRootId": "fantasy_nimbus_hollow_flying_district",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/nimbus_hollow_flying_district.v1.authoring.json",
@@ -2223,13 +2223,15 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=27; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=320",
-          "route_goals=19/19 walkable and reachable",
-          "dimensions=153x97x75; explicit_cells=117037; occupied_nonair=101901",
-          "occupied_bounds=[-76,-33,-30,76,63,44]",
-          "two exact repeated row SHA256 2ec57ce2583d6c04fd3627bc33a8a688223655b5ef76d7b56a98f03a65e37147",
-          "negative disconnected rejected; water breach rejected",
-          "Four separate irregular geological floating islets with hanging crystal roots, three genuinely traversable suspended graded bridges, lower inhabited merchant/ferry ward, middle council hall and garden, upper guild/watchtower, separate sky garden pavilion and buried root treasury. Actual exterior/cut viewed; no native floating claim."
+          "terrain_clearance_applied=true; failed=[]; added=386",
+          "route_goals=22/22 walkable and reachable",
+          "dimensions=153x97x76; explicit_cells=120368; occupied_nonair=104292",
+          "occupied_bounds=[-76,-33,-31,76,63,44]",
+          "two exact repeated row SHA256 612a5bdca273d5a6623c148adc5e15302e0ca786b0390b49a05c763933a82732",
+          "negative disconnected rejected",
+          "negative leaking water rejected",
+          "Seven irregular structural rock ledges per main floating island, trailing roots; genuinely occupied lower sailmaker workshop and raised loft, upper civic map room; previous 19 goals and all water preserved.",
+          "exact previous chest and spawner identities preserved"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3590,7 +3592,7 @@
     {
       "profileId": "ammonite_fossil_university",
       "sourcePath": "recovery-r16/art/flagship_ammonite_fossil_university.py",
-      "gitBlobSha1": "d3cb12fc7639539e0403d07d83f240b7dee4ff46",
+      "gitBlobSha1": "2022fb6a5cc6c1225c8a00045a446b824f70bf3d",
       "featureRootId": "fantasy_ammonite_fossil_university",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/ammonite_fossil_university.v1.authoring.json",
@@ -3600,13 +3602,14 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=87",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=72x92x79; explicit_cells=102861; occupied_nonair=65109",
+          "terrain_clearance_applied=true; failed=[]; added=121",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=72x92x79; explicit_cells=111421; occupied_nonair=72062",
           "occupied_bounds=[-35,-25,-37,36,66,41]",
-          "two exact repeated row SHA256 dd0bc4ab3b4e0e361bfcc512283ff2f433a8633a089c815d4749f22d106945b7",
+          "two exact repeated row SHA256 5e95ca413fb058b5b3103b60e1f44ff801878877c3fb69dd9040dc4a75088f94",
           "negative disconnected rejected",
-          "Colossal carved standing fossil spiral/limestone ribs with raised orange and copper ornament, two lecture/restoration halls with projecting carved facade relief, reachable upper archive, two independent connected subterranean excavation/research strata and hidden pearl treasury. Static central shell sculpture, not a hollow passage; excavation lab only. Exterior and section inspected."
+          "Second sculpted fossil coil and transverse reliefs, nonidentical roof silhouettes, a reachable raised scholar balcony, and an open dig trench with grading and specimen wall linked to lower lecture floor; 13/13 goals.",
+          "exact previous chest and spawner identities preserved"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3968,7 +3971,7 @@
     {
       "profileId": "ivory_ninefold_bridge_city",
       "sourcePath": "recovery-r16/art/flagship_ivory_ninefold_bridge_city.py",
-      "gitBlobSha1": "6e227c5c90d6e9ee82df974986ae6fa710815fa3",
+      "gitBlobSha1": "dac5279ebbba2659b59bf968abd55d5c68145e00",
       "featureRootId": "fantasy_ivory_ninefold_bridge_city",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/ivory_ninefold_bridge_city.v1.authoring.json",
@@ -3978,13 +3981,15 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=1145; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=676",
-          "route_goals=26/26 walkable and reachable",
-          "dimensions=99x91x89; explicit_cells=140583; occupied_nonair=83326",
+          "terrain_clearance_applied=true; failed=[]; added=77",
+          "route_goals=29/29 walkable and reachable",
+          "dimensions=99x91x89; explicit_cells=142933; occupied_nonair=85299",
           "occupied_bounds=[-49,-25,-44,49,65,44]",
-          "two exact repeated row SHA256 81fae1c0762f554400bcb98efef3609f28271dc87453ad7cdd496881cf5f01b4",
+          "two exact repeated row SHA256 72d2cfa4214b66476acdcfc36852ab0deecf1562023731d87252f012dd8afbf6",
           "negative disconnected rejected",
-          "Four inhabited contrasting white/blue canal neighborhoods around central rose-window civic keep with two unequal spires and four separate corner lantern towers, deep buttresses and recessed bays, nine genuinely reachable raised canal bridges individually route-checked, 1145 contained water, actual upper mapmaker/council rooms and two dry subterranean survey/treasury levels. Excavation lab only. Exterior and section inspected."
+          "negative leaking water rejected",
+          "Layered carved arches above each canal bridge's side rails, distinct southwest merchant archive and upper loggia, northeast canal watch lodge; 9/9 exact crossing goals, 1145 contained water unchanged.",
+          "exact previous chest and spawner identities preserved"
         ],
         "claims": [
           "synthetic author geometry only",
