@@ -883,7 +883,7 @@
     {
       "profileId": "aureate_reliquary",
       "sourcePath": "recovery-r16/art/flagship_aureate_reliquary.py",
-      "gitBlobSha1": "6301f65e49c30089121da64ec9be3e0e68a52e3b",
+      "gitBlobSha1": "5d7821d38b031b7343bd6319d52c5f76507e8bcb",
       "featureRootId": "fantasy_aureate_reliquary",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/aureate_reliquary.v1.authoring.json",
@@ -893,12 +893,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=1; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=329",
-          "route_goals=16/16 walkable and reachable; original chest coordinates/name/loot unchanged",
-          "dimensions=88x85x86; explicit_cells=93926; occupied_nonair=68885",
-          "two exact repeated row SHA256 651a39398c7fe1a6d93dd1ae93e08f4a1c1252987dc51808f25103743c817112",
-          "negative disconnected and water breach rejected",
-          "visual revision: localized contoured foundations and processional steps, four unequal high carved flying pinnacles with stone braces, lantern arcade and detailed chapel pews; original crown and lower crypt routes retained; actual exterior and section inspected; earlier version preserved at 011cc65650a3a99957ba7d0d3aa51e69a47513ff"
+          "terrain_clearance_applied=true; failed=[]; added=379",
+          "route_goals=17/17 walkable and reachable",
+          "dimensions=88x85x86; explicit_cells=93976; occupied_nonair=68901",
+          "two exact repeated row SHA256 1712b6198e6a42463cc8d50270c60fbf84fcbb78ea937212f2fb58c11542d366",
+          "Negative disconnected and water breach rejected. New reachable western pilgrims record alcove with actual books, lectern, and lamp; original five chest identities unchanged; one contained water cell retained. Exterior/section reviewed."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3213,6 +3212,60 @@
           "two exact repeated row SHA256 921023a8d6e4339cadd556154e8f7169a062ee0bf6287de1a851f31a21158366",
           "negative disconnected rejected",
           "Nine-tier ceremonial sandstone-and-jade pyramid city with long serpent staircase, carved rain-mask niches, planted terraces, two guild districts, two independently accessible upper priest galleries, four accessible subordinate pavilions, actual rain sanctuary, two independently reachable crypt levels. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "frostclock_guild_market",
+      "sourcePath": "recovery-r16/art/flagship_frostclock_guild_market.py",
+      "gitBlobSha1": "bfd1cd1eb907cf63e4dccb204440b24fae2828cc",
+      "featureRootId": "fantasy_frostclock_guild_market",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/frostclock_guild_market.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=152",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=75x71x59; explicit_cells=51796; occupied_nonair=22518",
+          "occupied_bounds=[-37,0,-29,37,70,29]",
+          "two exact repeated row SHA256 0daa7658aa6beb0498ac2a7d015f17e6b51d2f0096dd7909c264581686eeebce",
+          "negative disconnected rejected",
+          "Tall monumental static clock tower, deep side tracery, corner pinnacles, two timber guild houses with different roof profiles and accessible upper living quarters, four local stall pads, raised record gallery. No subgrade writes or fabricated terrain: 2384 exact direct bearing cells y=-1, 706 corridor shell cells, 54886 total preflight coordinate union, all writes y>=0. Proposed SNOWY_MEADOW dry natural route subject to exact native/site guards. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "obsidian_scorpion_bastion",
+      "sourcePath": "recovery-r16/art/flagship_obsidian_scorpion_bastion.py",
+      "gitBlobSha1": "c0d4c7ee565950d278126407f1228a732cdb0200",
+      "featureRootId": "fantasy_obsidian_scorpion_bastion",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/obsidian_scorpion_bastion.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=16",
+          "route_goals=14/14 walkable and reachable",
+          "dimensions=97x90x87; explicit_cells=95622; occupied_nonair=74042",
+          "occupied_bounds=[-48,-21,-43,48,68,43]",
+          "two exact repeated row SHA256 103e32423b58a15f574ba915277f6d99f6e5a119643d4376c35c87360e23aa21",
+          "negative disconnected rejected",
+          "Ancient dark scorpion-shaped fortress with articulated legs and split claws, towering curled segmented stinger, contrasted shell ribs, accessible flank armory and sentry wings, two guard towers, elevated watch archive and two underground intelligence levels. Static sculpture, no functioning weapon or combat claim. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
