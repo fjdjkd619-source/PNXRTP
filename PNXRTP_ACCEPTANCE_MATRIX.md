@@ -321,3 +321,5 @@ Silversong exact native distributor site(-507,71,3647) seed20261228 generated vi
 
 ### Stage236 — actual logout fix and initialized client decoder pass
 CI52763434703 SUCCESS artifact18246521215 CRC/SHA exact. Actual two-class core fixture fix, normal marked offline loopback, 2078 item registry, 100+ chunk packets, client decoder gate PASS, player joined/left without prior NPE, both exit0, actual copied stopped server-data record and logout sidecar validated. Intentional Skin cleanup unchanged. Full clean build compile/tests passed, other gates pending. Authenticated real Bedrock and Terra gameplay remain open. [Evidence](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage236-actual-logout-fix-fixture/README.md).
+
+Stage238 additional exact Pass65 compatibility gate: native compile/151 distinct geometry/151 hostile refusals/654 variable loot/60 base samples PASS, 59 unique base digests; detached 5/58 and grid1/50 accepted. Actual all-model natural placements and 100% art/client/host gates remain OPEN. See Stage238 evidence.

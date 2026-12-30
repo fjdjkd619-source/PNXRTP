@@ -1310,3 +1310,6 @@ CI52763434703 SUCCESS artifact18246521215 CRC/SHA exact. Actual two-class core f
 
 ### Stage237 — selective derived placement index (isolated)
 Validated actual Stage235 copy: checkpoint450028 + tail to620194; 615765 exact placement bytes and 9369 non-placement exact shard files; 80681574 byte saving, 248440723 actual against same335544320 bound. Recovery186.35s, all authoritative bytes unchanged. New codec and patch retained only in evidence (not active production source). New immutable-world native Pass40 81 target run active. No durability of natural root footprint claimed until actual ACK and DB actor readback; long-term projection retention still open. See evidence stage237-selective-placement-index-candidate.
+
+### Stage238 — verified native Pass65 compatibility
+Exact 59 source revisions independently pinned; 151 distinct native authored roots, 15,240,970 writes, 708 actor intents, 151 hostile refusals and NBT previews; all654 variable loot tables/1970 entries, 60 native base witnesses, detached natural 5/58, grid1/50. CI52763969851 artifact18247750599 CRC/SHA exact. Promoted finite exact validation/canonical choices only, default Quality32 unchanged. Actual natural durability and artistic/client/host gates open.

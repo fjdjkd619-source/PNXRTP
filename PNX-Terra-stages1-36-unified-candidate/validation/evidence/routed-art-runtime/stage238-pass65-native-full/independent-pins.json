@@ -1,0 +1,2075 @@
+{
+  "candidateTree": "293b53fbdc941c923f95e3d66be77c87cb801ebae6b4a5950b602a20de9e3bf6",
+  "changedFeatures": [],
+  "priorTree": "e1a1fd40dc406d0e5b75150c77d2dcab657402d3aefdd40944ffaa59f735a0bb",
+  "proofs": {
+    "fantasy_r16_author_amber_span": {
+      "readBounds": [
+        [
+          -56,
+          52
+        ],
+        [
+          -15,
+          40
+        ],
+        [
+          -18,
+          20
+        ]
+      ],
+      "readsUpper": 98360,
+      "sha256": "bb98c532887543626e995059fe0eb9da47ee4a8dfa92de7b88f675a3cef15639",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -56,
+          52
+        ],
+        [
+          -14,
+          40
+        ],
+        [
+          -18,
+          20
+        ]
+      ],
+      "writesUpper": 46673
+    },
+    "fantasy_r16_author_aureate_reliquary": {
+      "readBounds": [
+        [
+          -43,
+          44
+        ],
+        [
+          -12,
+          73
+        ],
+        [
+          -44,
+          41
+        ]
+      ],
+      "readsUpper": 197699,
+      "sha256": "8776cfce45d048d19293ecf60cd5a6fa65bc8015bd80612a9aa37a8bc4da1e63",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -43,
+          44
+        ],
+        [
+          -11,
+          73
+        ],
+        [
+          -44,
+          41
+        ]
+      ],
+      "writesUpper": 94370
+    },
+    "fantasy_r16_author_blackamber_cliff_mausoleum": {
+      "readBounds": [
+        [
+          -46,
+          44
+        ],
+        [
+          -11,
+          54
+        ],
+        [
+          -40,
+          30
+        ]
+      ],
+      "readsUpper": 263847,
+      "sha256": "22ce5a9cd6a12ed19bb9454dda3b355f457e4cde084135521c2ee134c715bf10",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -46,
+          44
+        ],
+        [
+          -10,
+          54
+        ],
+        [
+          -40,
+          30
+        ]
+      ],
+      "writesUpper": 128589
+    },
+    "fantasy_r16_author_blueglass_icehouse": {
+      "readBounds": [
+        [
+          -36,
+          35
+        ],
+        [
+          -18,
+          30
+        ],
+        [
+          -33,
+          33
+        ]
+      ],
+      "readsUpper": 164748,
+      "sha256": "580995f0c9f328555ad2e4d5726d272650d5d91b7ad0a04bf611f75b219688fc",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -36,
+          35
+        ],
+        [
+          -17,
+          30
+        ],
+        [
+          -33,
+          33
+        ]
+      ],
+      "writesUpper": 79965
+    },
+    "fantasy_r16_author_boreal_crown": {
+      "readBounds": [
+        [
+          -79,
+          79
+        ],
+        [
+          -16,
+          88
+        ],
+        [
+          -45,
+          69
+        ]
+      ],
+      "readsUpper": 502129,
+      "sha256": "0e2f49494d4b6990edd21baa75d18a4c860f35e625838d9bb24ecd174ea03bb8",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -79,
+          79
+        ],
+        [
+          -15,
+          88
+        ],
+        [
+          -45,
+          69
+        ]
+      ],
+      "writesUpper": 242742
+    },
+    "fantasy_r16_author_dragon_oath": {
+      "readBounds": [
+        [
+          -93,
+          93
+        ],
+        [
+          -27,
+          96
+        ],
+        [
+          -80,
+          78
+        ]
+      ],
+      "readsUpper": 828971,
+      "sha256": "904e7c5778e147a4d47ce01761d56d71faa91811dda0c5566c7ed932f80b9616",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -93,
+          93
+        ],
+        [
+          -26,
+          96
+        ],
+        [
+          -80,
+          78
+        ]
+      ],
+      "writesUpper": 406802
+    },
+    "fantasy_r16_author_emerald_peacock_court": {
+      "readBounds": [
+        [
+          -37,
+          37
+        ],
+        [
+          -10,
+          66
+        ],
+        [
+          -22,
+          35
+        ]
+      ],
+      "readsUpper": 104093,
+      "sha256": "2ec0b7831d42ef018369153be5e295182780e35159844470f5719807f95fb03c",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -37,
+          37
+        ],
+        [
+          -9,
+          66
+        ],
+        [
+          -22,
+          35
+        ]
+      ],
+      "writesUpper": 48664
+    },
+    "fantasy_r16_author_fablecap_canopy_hamlet": {
+      "readBounds": [
+        [
+          -29,
+          31
+        ],
+        [
+          -9,
+          34
+        ],
+        [
+          -30,
+          27
+        ]
+      ],
+      "readsUpper": 57748,
+      "sha256": "141a6af0f4af18a46dfc7d5d878db4fdf584760f0c5d351a43881d641032be5e",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -29,
+          31
+        ],
+        [
+          -8,
+          34
+        ],
+        [
+          -30,
+          27
+        ]
+      ],
+      "writesUpper": 27115
+    },
+    "fantasy_r16_author_frosthollow_clan_hall": {
+      "readBounds": [
+        [
+          -33,
+          33
+        ],
+        [
+          -9,
+          34
+        ],
+        [
+          -30,
+          28
+        ]
+      ],
+      "readsUpper": 80408,
+      "sha256": "00cfbe7914be1c6d02ba2f25b7a049c7c7634e0610d0b938cd518115405b214f",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -33,
+          33
+        ],
+        [
+          -8,
+          34
+        ],
+        [
+          -30,
+          28
+        ]
+      ],
+      "writesUpper": 38089
+    },
+    "fantasy_r16_author_hourglass_gardens": {
+      "readBounds": [
+        [
+          -73,
+          73
+        ],
+        [
+          -17,
+          118
+        ],
+        [
+          -67,
+          75
+        ]
+      ],
+      "readsUpper": 788099,
+      "sha256": "7cbfa80ffecbc4b537f9503c2ba951cdc21700ce92661ae830f403d51967c11d",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -73,
+          73
+        ],
+        [
+          -16,
+          118
+        ],
+        [
+          -67,
+          75
+        ]
+      ],
+      "writesUpper": 373244
+    },
+    "fantasy_r16_author_ivory_codex_hall": {
+      "readBounds": [
+        [
+          -51,
+          51
+        ],
+        [
+          -10,
+          46
+        ],
+        [
+          -27,
+          36
+        ]
+      ],
+      "readsUpper": 256139,
+      "sha256": "db191b25c7f55d4df44da7151325d3932a762bae03e40a204e5a96639b1dbc12",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -51,
+          51
+        ],
+        [
+          -9,
+          46
+        ],
+        [
+          -27,
+          35
+        ]
+      ],
+      "writesUpper": 124665
+    },
+    "fantasy_r16_author_jadefall_ruins": {
+      "readBounds": [
+        [
+          -51,
+          50
+        ],
+        [
+          -12,
+          33
+        ],
+        [
+          -48,
+          48
+        ]
+      ],
+      "readsUpper": 150577,
+      "sha256": "73fc0de7af8b65e6a824bd253ce53a7e133679c01c5c9fd31734fe6b26cb7124",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -51,
+          50
+        ],
+        [
+          -11,
+          33
+        ],
+        [
+          -48,
+          48
+        ]
+      ],
+      "writesUpper": 70358
+    },
+    "fantasy_r16_author_kintsugi_ledger_vault": {
+      "readBounds": [
+        [
+          -30,
+          30
+        ],
+        [
+          -30,
+          34
+        ],
+        [
+          -27,
+          37
+        ]
+      ],
+      "readsUpper": 239064,
+      "sha256": "dbe18279cb1bbe25785ec6e8b3618af1c7855caba684f22889323d11af7eb5f8",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -30,
+          30
+        ],
+        [
+          -29,
+          34
+        ],
+        [
+          -27,
+          36
+        ]
+      ],
+      "writesUpper": 116944
+    },
+    "fantasy_r16_author_lapis_cascading_garden_palace": {
+      "readBounds": [
+        [
+          -41,
+          39
+        ],
+        [
+          -26,
+          68
+        ],
+        [
+          -35,
+          38
+        ]
+      ],
+      "readsUpper": 259949,
+      "sha256": "09e3e9194f5edcd850de93bf874cb77adaa46ebbe977a27a6d1f08caffe5f500",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -41,
+          39
+        ],
+        [
+          -25,
+          68
+        ],
+        [
+          -35,
+          38
+        ]
+      ],
+      "writesUpper": 126925
+    },
+    "fantasy_r16_author_leviathan_cage": {
+      "readBounds": [
+        [
+          -63,
+          63
+        ],
+        [
+          -1,
+          58
+        ],
+        [
+          -78,
+          66
+        ]
+      ],
+      "readsUpper": 158351,
+      "sha256": "dcad412e15a97182ad6eb8afa1f2f6958779b665a34776f24ebb68c30c67a39a",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -63,
+          63
+        ],
+        [
+          0,
+          58
+        ],
+        [
+          -78,
+          66
+        ]
+      ],
+      "writesUpper": 76230
+    },
+    "fantasy_r16_author_midsummer_carousel": {
+      "readBounds": [
+        [
+          -34,
+          34
+        ],
+        [
+          -10,
+          36
+        ],
+        [
+          -25,
+          25
+        ]
+      ],
+      "readsUpper": 45749,
+      "sha256": "16401900518fda7b894a2cd8b54820a8b1a0b7f203b352f8de498e345436ed6e",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -34,
+          34
+        ],
+        [
+          -9,
+          36
+        ],
+        [
+          -25,
+          25
+        ]
+      ],
+      "writesUpper": 21056
+    },
+    "fantasy_r16_author_mirrorwater_abbey": {
+      "readBounds": [
+        [
+          -47,
+          47
+        ],
+        [
+          -16,
+          45
+        ],
+        [
+          -45,
+          50
+        ]
+      ],
+      "readsUpper": 247005,
+      "sha256": "d2b77d296b35f91dbe0dfdad6444b8ed118da6832353d80746d864cd5ace82a4",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -47,
+          47
+        ],
+        [
+          -15,
+          45
+        ],
+        [
+          -45,
+          49
+        ]
+      ],
+      "writesUpper": 117392
+    },
+    "fantasy_r16_author_moonlit_aqueduct_gardens": {
+      "readBounds": [
+        [
+          -47,
+          47
+        ],
+        [
+          -9,
+          46
+        ],
+        [
+          -48,
+          35
+        ]
+      ],
+      "readsUpper": 170484,
+      "sha256": "d3e715dc137325233ab0bf21298ec4f3714859d293af088519bfd741e0ff1ee7",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -47,
+          47
+        ],
+        [
+          -8,
+          46
+        ],
+        [
+          -48,
+          35
+        ]
+      ],
+      "writesUpper": 81168
+    },
+    "fantasy_r16_author_moonmoth_hatchery": {
+      "readBounds": [
+        [
+          -35,
+          34
+        ],
+        [
+          -11,
+          34
+        ],
+        [
+          -26,
+          26
+        ]
+      ],
+      "readsUpper": 85666,
+      "sha256": "1384cced7809a6f669e2edcb722eadefcdc45a0f16035c93f320371078af4873",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -35,
+          34
+        ],
+        [
+          -10,
+          34
+        ],
+        [
+          -26,
+          26
+        ]
+      ],
+      "writesUpper": 40700
+    },
+    "fantasy_r16_author_nacre_canopy_conservatory": {
+      "readBounds": [
+        [
+          -38,
+          42
+        ],
+        [
+          -4,
+          32
+        ],
+        [
+          -28,
+          41
+        ]
+      ],
+      "readsUpper": 111679,
+      "sha256": "19ffe29364327eaef85dda33751dbfcc2c541992ec9592f7ab1b6dbf172fbc40",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -38,
+          42
+        ],
+        [
+          -3,
+          32
+        ],
+        [
+          -28,
+          40
+        ]
+      ],
+      "writesUpper": 51915
+    },
+    "fantasy_r16_author_obsidian_crown": {
+      "readBounds": [
+        [
+          -94,
+          93
+        ],
+        [
+          -19,
+          135
+        ],
+        [
+          -93,
+          93
+        ]
+      ],
+      "readsUpper": 933272,
+      "sha256": "0b124fadc3022eb09bcda134c84ca15eab2e73dea6f44d8286ab27bb52a65813",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -94,
+          93
+        ],
+        [
+          -18,
+          135
+        ],
+        [
+          -93,
+          93
+        ]
+      ],
+      "writesUpper": 459004
+    },
+    "fantasy_r16_author_ochre_amphitheatre_forum": {
+      "readBounds": [
+        [
+          -47,
+          47
+        ],
+        [
+          -10,
+          45
+        ],
+        [
+          -40,
+          38
+        ]
+      ],
+      "readsUpper": 163734,
+      "sha256": "9e348880775e56e56ce954146758369036fcb789a73298250471f094b949f339",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -47,
+          47
+        ],
+        [
+          -9,
+          45
+        ],
+        [
+          -40,
+          38
+        ]
+      ],
+      "writesUpper": 78185
+    },
+    "fantasy_r16_author_ochre_falcon_stair_sanctuary": {
+      "readBounds": [
+        [
+          -48,
+          47
+        ],
+        [
+          -9,
+          48
+        ],
+        [
+          -54,
+          27
+        ]
+      ],
+      "readsUpper": 281017,
+      "sha256": "d45744a846b578f98cc5a71c5fc17c3242eed011857f1c5576659daf8b39e34e",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -48,
+          47
+        ],
+        [
+          -8,
+          48
+        ],
+        [
+          -54,
+          27
+        ]
+      ],
+      "writesUpper": 137165
+    },
+    "fantasy_r16_author_onyx_ivory_stratagem_court": {
+      "readBounds": [
+        [
+          -45,
+          45
+        ],
+        [
+          -9,
+          29
+        ],
+        [
+          -37,
+          37
+        ]
+      ],
+      "readsUpper": 115477,
+      "sha256": "b6f09d43c97d86aa5ae88d01367cedbb4f9d6a7d973e77459ecdd7b7730f8157",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -45,
+          45
+        ],
+        [
+          -8,
+          29
+        ],
+        [
+          -37,
+          37
+        ]
+      ],
+      "writesUpper": 54105
+    },
+    "fantasy_r16_author_opaline_shell_court": {
+      "readBounds": [
+        [
+          -40,
+          40
+        ],
+        [
+          -9,
+          37
+        ],
+        [
+          -38,
+          37
+        ]
+      ],
+      "readsUpper": 99077,
+      "sha256": "d0f0cac5cc7133c9f83b0a5b531859f27c69f3ad2ec02fa0449b9ffea7eee224",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -40,
+          40
+        ],
+        [
+          -8,
+          37
+        ],
+        [
+          -38,
+          37
+        ]
+      ],
+      "writesUpper": 46775
+    },
+    "fantasy_r16_author_orange_desert_mosaic_guild": {
+      "readBounds": [
+        [
+          -23,
+          23
+        ],
+        [
+          -1,
+          37
+        ],
+        [
+          -11,
+          16
+        ]
+      ],
+      "readsUpper": 26462,
+      "sha256": "8dcdf54dce077c61e11b0d7f2cda62081165409da70758a624cc8e5aad10cbcd",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -23,
+          23
+        ],
+        [
+          0,
+          37
+        ],
+        [
+          -11,
+          15
+        ]
+      ],
+      "writesUpper": 12982
+    },
+    "fantasy_r16_author_orichalcum_orrery": {
+      "readBounds": [
+        [
+          -66,
+          66
+        ],
+        [
+          -16,
+          101
+        ],
+        [
+          -66,
+          69
+        ]
+      ],
+      "readsUpper": 570024,
+      "sha256": "2240a6ad2050a695ab08f7d694246f80fb2be3de95ba6e23d739b3585be80b88",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -66,
+          66
+        ],
+        [
+          -15,
+          101
+        ],
+        [
+          -66,
+          69
+        ]
+      ],
+      "writesUpper": 275784
+    },
+    "fantasy_r16_author_pearlbreak_shipyard": {
+      "readBounds": [
+        [
+          -38,
+          40
+        ],
+        [
+          -11,
+          44
+        ],
+        [
+          -35,
+          42
+        ]
+      ],
+      "readsUpper": 180095,
+      "sha256": "d19ed135ecce98347bdb105817bccb54609976bddaa67e3c1456b23546f4dd79",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -38,
+          40
+        ],
+        [
+          -10,
+          44
+        ],
+        [
+          -35,
+          42
+        ]
+      ],
+      "writesUpper": 85528
+    },
+    "fantasy_r16_author_pearlescent_tide_shell_theatre": {
+      "readBounds": [
+        [
+          -29,
+          29
+        ],
+        [
+          -1,
+          37
+        ],
+        [
+          -16,
+          22
+        ]
+      ],
+      "readsUpper": 29352,
+      "sha256": "d1cc08a90cb8c380543c787b129bbcc2f377f5a214b91dad63b8bded7a49fc91",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -29,
+          29
+        ],
+        [
+          0,
+          37
+        ],
+        [
+          -15,
+          22
+        ]
+      ],
+      "writesUpper": 13954
+    },
+    "fantasy_r16_author_petalmoon_tea_pavilion": {
+      "readBounds": [
+        [
+          -30,
+          31
+        ],
+        [
+          -9,
+          23
+        ],
+        [
+          -27,
+          28
+        ]
+      ],
+      "readsUpper": 53865,
+      "sha256": "37958fa0480e10003ee30a6e94a07518fe3ac37cc606841bb052b97ba9a5c37e",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -30,
+          31
+        ],
+        [
+          -8,
+          23
+        ],
+        [
+          -27,
+          28
+        ]
+      ],
+      "writesUpper": 25108
+    },
+    "fantasy_r16_author_quillstone_postal_exchange": {
+      "readBounds": [
+        [
+          -44,
+          43
+        ],
+        [
+          -10,
+          53
+        ],
+        [
+          -30,
+          20
+        ]
+      ],
+      "readsUpper": 148409,
+      "sha256": "14b26a2d08907b128a8502e51c8985fc819c586cbb793565e4e0ac30e826a7fe",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -44,
+          43
+        ],
+        [
+          -9,
+          53
+        ],
+        [
+          -30,
+          20
+        ]
+      ],
+      "writesUpper": 72068
+    },
+    "fantasy_r16_author_rainspoke_mill": {
+      "readBounds": [
+        [
+          -41,
+          31
+        ],
+        [
+          -11,
+          26
+        ],
+        [
+          -31,
+          30
+        ]
+      ],
+      "readsUpper": 102506,
+      "sha256": "7ca4a1a6800d7e4d3fd1eb9c59c2407615eb484917b30f1c3fa8a9b8ef5545dc",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -40,
+          31
+        ],
+        [
+          -10,
+          26
+        ],
+        [
+          -31,
+          29
+        ]
+      ],
+      "writesUpper": 48906
+    },
+    "fantasy_r16_author_rimepass_cliff_town": {
+      "readBounds": [
+        [
+          -63,
+          64
+        ],
+        [
+          -16,
+          53
+        ],
+        [
+          -40,
+          40
+        ]
+      ],
+      "readsUpper": 459300,
+      "sha256": "2ab98fa410e1d2ead9e83159434c34c564eb44b2989760c985468fb49675810f",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -63,
+          64
+        ],
+        [
+          -15,
+          53
+        ],
+        [
+          -40,
+          40
+        ]
+      ],
+      "writesUpper": 222409
+    },
+    "fantasy_r16_author_rocky_desert_camel_hospice": {
+      "readBounds": [
+        [
+          -25,
+          28
+        ],
+        [
+          -1,
+          51
+        ],
+        [
+          -12,
+          16
+        ]
+      ],
+      "readsUpper": 37073,
+      "sha256": "0bbbc24a22f802057d7393502ff629a4a4219b3462539d46fbf3c6ff0fbeec1d",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -25,
+          28
+        ],
+        [
+          0,
+          51
+        ],
+        [
+          -12,
+          15
+        ]
+      ],
+      "writesUpper": 18267
+    },
+    "fantasy_r16_author_rookscar_bastion": {
+      "readBounds": [
+        [
+          -38,
+          48
+        ],
+        [
+          -12,
+          63
+        ],
+        [
+          -27,
+          34
+        ]
+      ],
+      "readsUpper": 204646,
+      "sha256": "1850844e06c2d28776e032a903e0cf5d11653ca4a1db66b178982b7ed3210921",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -38,
+          48
+        ],
+        [
+          -11,
+          63
+        ],
+        [
+          -27,
+          33
+        ]
+      ],
+      "writesUpper": 99714
+    },
+    "fantasy_r16_author_roseglass_herbal_cloister": {
+      "readBounds": [
+        [
+          -41,
+          41
+        ],
+        [
+          -9,
+          37
+        ],
+        [
+          -38,
+          37
+        ]
+      ],
+      "readsUpper": 99416,
+      "sha256": "0ca4069e2256d6a61e7073a20a1ae7397902bc7b21b314badd23c74a34ef6579",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -41,
+          41
+        ],
+        [
+          -8,
+          37
+        ],
+        [
+          -38,
+          37
+        ]
+      ],
+      "writesUpper": 47112
+    },
+    "fantasy_r16_author_rosethorn_labyrinth": {
+      "readBounds": [
+        [
+          -37,
+          38
+        ],
+        [
+          -9,
+          30
+        ],
+        [
+          -36,
+          35
+        ]
+      ],
+      "readsUpper": 71139,
+      "sha256": "3fcb590e00a57a34ec2c834f5d7810a55aa9cc4dca13454f74c8b12d3ed37e64",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -37,
+          38
+        ],
+        [
+          -8,
+          30
+        ],
+        [
+          -35,
+          35
+        ]
+      ],
+      "writesUpper": 32444
+    },
+    "fantasy_r16_author_rosewood_root_maze_sanctuary": {
+      "readBounds": [
+        [
+          -43,
+          43
+        ],
+        [
+          -10,
+          71
+        ],
+        [
+          -43,
+          44
+        ]
+      ],
+      "readsUpper": 238885,
+      "sha256": "a5f93dcbe4306e788738a7bfeca64e72b390f9503bd7846d74f0fac2a5f48a01",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -43,
+          43
+        ],
+        [
+          -9,
+          71
+        ],
+        [
+          -43,
+          43
+        ]
+      ],
+      "writesUpper": 115361
+    },
+    "fantasy_r16_author_sable_tide_sanctuary": {
+      "readBounds": [
+        [
+          -43,
+          42
+        ],
+        [
+          -15,
+          46
+        ],
+        [
+          -31,
+          37
+        ]
+      ],
+      "readsUpper": 190056,
+      "sha256": "e5f57fd19a1e9222d2e93df675241a604017b9517f61d5fa5e73b981f0470995",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -43,
+          42
+        ],
+        [
+          -14,
+          46
+        ],
+        [
+          -31,
+          36
+        ]
+      ],
+      "writesUpper": 91344
+    },
+    "fantasy_r16_author_safflower_court": {
+      "readBounds": [
+        [
+          -58,
+          58
+        ],
+        [
+          -10,
+          43
+        ],
+        [
+          -50,
+          51
+        ]
+      ],
+      "readsUpper": 307138,
+      "sha256": "f42838d114e4b85ccaad8e23fce1356f4580f737373834c8d2b86fbde2dcbb36",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -58,
+          58
+        ],
+        [
+          -9,
+          43
+        ],
+        [
+          -50,
+          50
+        ]
+      ],
+      "writesUpper": 147549
+    },
+    "fantasy_r16_author_saffron_sandglass_works": {
+      "readBounds": [
+        [
+          -33,
+          33
+        ],
+        [
+          -9,
+          39
+        ],
+        [
+          -27,
+          27
+        ]
+      ],
+      "readsUpper": 73620,
+      "sha256": "ae6f8299e6d4a257b9d00a732524a7c072d9989e7b5703377eb19a2c3d0a6f5c",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -33,
+          33
+        ],
+        [
+          -8,
+          39
+        ],
+        [
+          -27,
+          27
+        ]
+      ],
+      "writesUpper": 34641
+    },
+    "fantasy_r16_author_savanna_sundial_caravan_court": {
+      "readBounds": [
+        [
+          -23,
+          23
+        ],
+        [
+          -1,
+          31
+        ],
+        [
+          -20,
+          15
+        ]
+      ],
+      "readsUpper": 12336,
+      "sha256": "658923d7a0391c489f392833aa1fa3a2175fd259527d38cd509601075e396194",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -23,
+          23
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          -20,
+          14
+        ]
+      ],
+      "writesUpper": 5887
+    },
+    "fantasy_r16_author_siltreed_canal_gateworks": {
+      "readBounds": [
+        [
+          -36,
+          38
+        ],
+        [
+          -9,
+          34
+        ],
+        [
+          -37,
+          45
+        ]
+      ],
+      "readsUpper": 124720,
+      "sha256": "7ec7877e18bcf850958169e4735f7bbafb094fde84e24c2eb8af171c713b148d",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -36,
+          38
+        ],
+        [
+          -8,
+          34
+        ],
+        [
+          -36,
+          45
+        ]
+      ],
+      "writesUpper": 58887
+    },
+    "fantasy_r16_author_sleeping_stone_warden": {
+      "readBounds": [
+        [
+          -42,
+          42
+        ],
+        [
+          -11,
+          57
+        ],
+        [
+          -42,
+          42
+        ]
+      ],
+      "readsUpper": 228786,
+      "sha256": "040fc20b3e4f536e87d3d31ca817880355c3a2db6671369f367fc33057956c91",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -42,
+          42
+        ],
+        [
+          -10,
+          57
+        ],
+        [
+          -42,
+          42
+        ]
+      ],
+      "writesUpper": 110573
+    },
+    "fantasy_r16_author_snowy_badlands_icebound_rampart": {
+      "readBounds": [
+        [
+          -25,
+          25
+        ],
+        [
+          -1,
+          53
+        ],
+        [
+          -15,
+          21
+        ]
+      ],
+      "readsUpper": 48656,
+      "sha256": "840ff06b7e9a7263fb79dcb9b3be1503f89e0ea0acbd1d214a84116abf1af567",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -25,
+          25
+        ],
+        [
+          0,
+          53
+        ],
+        [
+          -15,
+          20
+        ]
+      ],
+      "writesUpper": 24054
+    },
+    "fantasy_r16_author_starfall_shard_sanctuary": {
+      "readBounds": [
+        [
+          -39,
+          39
+        ],
+        [
+          -15,
+          48
+        ],
+        [
+          -35,
+          35
+        ]
+      ],
+      "readsUpper": 113795,
+      "sha256": "0b15b4a73c737769e520ca3eb0cc676f6ea11ce7cd32dfd13fb54e3751a3910f",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -39,
+          39
+        ],
+        [
+          -14,
+          48
+        ],
+        [
+          -35,
+          35
+        ]
+      ],
+      "writesUpper": 54044
+    },
+    "fantasy_r16_author_starvine_hanging_vineyard": {
+      "readBounds": [
+        [
+          -44,
+          46
+        ],
+        [
+          -25,
+          50
+        ],
+        [
+          -19,
+          22
+        ]
+      ],
+      "readsUpper": 94631,
+      "sha256": "c10ee8eb35bc5c8c80f74ac3900f8f8321218c8b6e45f51880866aeb79bd09dd",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -44,
+          46
+        ],
+        [
+          -24,
+          50
+        ],
+        [
+          -19,
+          21
+        ]
+      ],
+      "writesUpper": 46184
+    },
+    "fantasy_r16_author_steppe_silk_crown_bazaar": {
+      "readBounds": [
+        [
+          -26,
+          26
+        ],
+        [
+          -1,
+          35
+        ],
+        [
+          -23,
+          23
+        ]
+      ],
+      "readsUpper": 20673,
+      "sha256": "a03b651fbd7d3257105169196f39e88d518ab0f3abb211d35025e9ce33db8cf1",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -26,
+          26
+        ],
+        [
+          0,
+          35
+        ],
+        [
+          -23,
+          23
+        ]
+      ],
+      "writesUpper": 9657
+    },
+    "fantasy_r16_author_sunscar_pilgrimage": {
+      "readBounds": [
+        [
+          -40,
+          40
+        ],
+        [
+          -12,
+          61
+        ],
+        [
+          -41,
+          53
+        ]
+      ],
+      "readsUpper": 331142,
+      "sha256": "97c69df4030f3c0b480afc9863ad4867371dee35c0edff69c85e56ccc053ed40",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -40,
+          40
+        ],
+        [
+          -11,
+          61
+        ],
+        [
+          -41,
+          52
+        ]
+      ],
+      "writesUpper": 160942
+    },
+    "fantasy_r16_author_sunstone_kiln_district": {
+      "readBounds": [
+        [
+          -33,
+          33
+        ],
+        [
+          -1,
+          47
+        ],
+        [
+          -29,
+          31
+        ]
+      ],
+      "readsUpper": 98875,
+      "sha256": "3c65aa1e280663df2ccadf1306c86654149f85170459bf619f0b9b2518566d5a",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -33,
+          33
+        ],
+        [
+          0,
+          47
+        ],
+        [
+          -29,
+          31
+        ]
+      ],
+      "writesUpper": 46616
+    },
+    "fantasy_r16_author_thornsorrow_gaol": {
+      "readBounds": [
+        [
+          -37,
+          32
+        ],
+        [
+          -9,
+          21
+        ],
+        [
+          -29,
+          31
+        ]
+      ],
+      "readsUpper": 94976,
+      "sha256": "4d09004414961ab84c69969f5b2a767b7d65556e1925f79f726bccf0acc53441",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -37,
+          32
+        ],
+        [
+          -8,
+          21
+        ],
+        [
+          -29,
+          31
+        ]
+      ],
+      "writesUpper": 44722
+    },
+    "fantasy_r16_author_tundra_aurora_sled_refuge": {
+      "readBounds": [
+        [
+          -28,
+          28
+        ],
+        [
+          -1,
+          36
+        ],
+        [
+          -11,
+          14
+        ]
+      ],
+      "readsUpper": 23451,
+      "sha256": "40f44e71815f3fa79827fe51b5f35b33a8e79dd1cef58e30ad199b3b55668ea3",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -28,
+          28
+        ],
+        [
+          0,
+          36
+        ],
+        [
+          -10,
+          13
+        ]
+      ],
+      "writesUpper": 11594
+    },
+    "fantasy_r16_author_valewine_estate": {
+      "readBounds": [
+        [
+          -35,
+          35
+        ],
+        [
+          -10,
+          24
+        ],
+        [
+          -28,
+          33
+        ]
+      ],
+      "readsUpper": 122596,
+      "sha256": "861f9369e8fb9b2c4fb9efe41d1e3e2a63655c213fc618b2f7d6c8252830c897",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -35,
+          35
+        ],
+        [
+          -9,
+          24
+        ],
+        [
+          -28,
+          33
+        ]
+      ],
+      "writesUpper": 58942
+    },
+    "fantasy_r16_author_velvetstar_marionette_theatre": {
+      "readBounds": [
+        [
+          -35,
+          35
+        ],
+        [
+          -9,
+          39
+        ],
+        [
+          -38,
+          36
+        ]
+      ],
+      "readsUpper": 165667,
+      "sha256": "7a733181da96836b17e63b9388108d3a5985384c188400e8153419ba8e906ac7",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -35,
+          35
+        ],
+        [
+          -8,
+          39
+        ],
+        [
+          -37,
+          36
+        ]
+      ],
+      "writesUpper": 80205
+    },
+    "fantasy_r16_author_windlace_crane_court": {
+      "readBounds": [
+        [
+          -34,
+          33
+        ],
+        [
+          -9,
+          35
+        ],
+        [
+          -30,
+          29
+        ]
+      ],
+      "readsUpper": 71527,
+      "sha256": "4488fea22776004fe12509e6f8b48e7f81c7053bfd4cfd6aeb9cdfde20d3301f",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -34,
+          33
+        ],
+        [
+          -8,
+          35
+        ],
+        [
+          -29,
+          29
+        ]
+      ],
+      "writesUpper": 33320
+    },
+    "fantasy_r16_author_worldheart_forge": {
+      "readBounds": [
+        [
+          -54,
+          54
+        ],
+        [
+          -18,
+          94
+        ],
+        [
+          -69,
+          49
+        ]
+      ],
+      "readsUpper": 372674,
+      "sha256": "b710e96de5e543817c1154af62e658bf69856f84698bfe52b3726e28a312a6fe",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -54,
+          54
+        ],
+        [
+          -17,
+          94
+        ],
+        [
+          -69,
+          49
+        ]
+      ],
+      "writesUpper": 179435
+    },
+    "fantasy_r16_author_wyrmjaw_ossuary": {
+      "readBounds": [
+        [
+          -32,
+          32
+        ],
+        [
+          -26,
+          40
+        ],
+        [
+          -28,
+          32
+        ]
+      ],
+      "readsUpper": 146329,
+      "sha256": "41f3f6d03591fe5e448e0eabb9eb23a8d3fc95668444d0da44d4227db7a656af",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -32,
+          32
+        ],
+        [
+          -25,
+          40
+        ],
+        [
+          -27,
+          32
+        ]
+      ],
+      "writesUpper": 70301
+    },
+    "fantasy_r16_author_zephyra_singing_arch": {
+      "readBounds": [
+        [
+          -40,
+          40
+        ],
+        [
+          -7,
+          64
+        ],
+        [
+          -22,
+          29
+        ]
+      ],
+      "readsUpper": 67273,
+      "sha256": "d09da38afdeae141e5293168a3d6064ad5fff316f915ee18e9154aa556cd3002",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -40,
+          40
+        ],
+        [
+          -6,
+          64
+        ],
+        [
+          -22,
+          29
+        ]
+      ],
+      "writesUpper": 31688
+    },
+    "fantasy_r16_author_zephyrglass_sky_cloister": {
+      "readBounds": [
+        [
+          -40,
+          41
+        ],
+        [
+          -2,
+          67
+        ],
+        [
+          -17,
+          19
+        ]
+      ],
+      "readsUpper": 68093,
+      "sha256": "4f1170cee95032fd0292847e0aee0c2564669da118452aeeffc73bad1d037cfc",
+      "unpinnedMutationRefused": true,
+      "writeBounds": [
+        [
+          -40,
+          41
+        ],
+        [
+          -1,
+          67
+        ],
+        [
+          -17,
+          19
+        ]
+      ],
+      "writesUpper": 33407
+    }
+  },
+  "scope": "reviewable exact source pin proposal only; native runtime acceptance pending",
+  "scriptPins": {
+    "fantasy_r16_author_amber_span": "bb98c532887543626e995059fe0eb9da47ee4a8dfa92de7b88f675a3cef15639",
+    "fantasy_r16_author_aureate_reliquary": "8776cfce45d048d19293ecf60cd5a6fa65bc8015bd80612a9aa37a8bc4da1e63",
+    "fantasy_r16_author_blackamber_cliff_mausoleum": "22ce5a9cd6a12ed19bb9454dda3b355f457e4cde084135521c2ee134c715bf10",
+    "fantasy_r16_author_blueglass_icehouse": "580995f0c9f328555ad2e4d5726d272650d5d91b7ad0a04bf611f75b219688fc",
+    "fantasy_r16_author_boreal_crown": "0e2f49494d4b6990edd21baa75d18a4c860f35e625838d9bb24ecd174ea03bb8",
+    "fantasy_r16_author_dragon_oath": "904e7c5778e147a4d47ce01761d56d71faa91811dda0c5566c7ed932f80b9616",
+    "fantasy_r16_author_emerald_peacock_court": "2ec0b7831d42ef018369153be5e295182780e35159844470f5719807f95fb03c",
+    "fantasy_r16_author_fablecap_canopy_hamlet": "141a6af0f4af18a46dfc7d5d878db4fdf584760f0c5d351a43881d641032be5e",
+    "fantasy_r16_author_frosthollow_clan_hall": "00cfbe7914be1c6d02ba2f25b7a049c7c7634e0610d0b938cd518115405b214f",
+    "fantasy_r16_author_hourglass_gardens": "7cbfa80ffecbc4b537f9503c2ba951cdc21700ce92661ae830f403d51967c11d",
+    "fantasy_r16_author_ivory_codex_hall": "db191b25c7f55d4df44da7151325d3932a762bae03e40a204e5a96639b1dbc12",
+    "fantasy_r16_author_jadefall_ruins": "73fc0de7af8b65e6a824bd253ce53a7e133679c01c5c9fd31734fe6b26cb7124",
+    "fantasy_r16_author_kintsugi_ledger_vault": "dbe18279cb1bbe25785ec6e8b3618af1c7855caba684f22889323d11af7eb5f8",
+    "fantasy_r16_author_lapis_cascading_garden_palace": "09e3e9194f5edcd850de93bf874cb77adaa46ebbe977a27a6d1f08caffe5f500",
+    "fantasy_r16_author_leviathan_cage": "dcad412e15a97182ad6eb8afa1f2f6958779b665a34776f24ebb68c30c67a39a",
+    "fantasy_r16_author_midsummer_carousel": "16401900518fda7b894a2cd8b54820a8b1a0b7f203b352f8de498e345436ed6e",
+    "fantasy_r16_author_mirrorwater_abbey": "d2b77d296b35f91dbe0dfdad6444b8ed118da6832353d80746d864cd5ace82a4",
+    "fantasy_r16_author_moonlit_aqueduct_gardens": "d3e715dc137325233ab0bf21298ec4f3714859d293af088519bfd741e0ff1ee7",
+    "fantasy_r16_author_moonmoth_hatchery": "1384cced7809a6f669e2edcb722eadefcdc45a0f16035c93f320371078af4873",
+    "fantasy_r16_author_nacre_canopy_conservatory": "19ffe29364327eaef85dda33751dbfcc2c541992ec9592f7ab1b6dbf172fbc40",
+    "fantasy_r16_author_obsidian_crown": "0b124fadc3022eb09bcda134c84ca15eab2e73dea6f44d8286ab27bb52a65813",
+    "fantasy_r16_author_ochre_amphitheatre_forum": "9e348880775e56e56ce954146758369036fcb789a73298250471f094b949f339",
+    "fantasy_r16_author_ochre_falcon_stair_sanctuary": "d45744a846b578f98cc5a71c5fc17c3242eed011857f1c5576659daf8b39e34e",
+    "fantasy_r16_author_onyx_ivory_stratagem_court": "b6f09d43c97d86aa5ae88d01367cedbb4f9d6a7d973e77459ecdd7b7730f8157",
+    "fantasy_r16_author_opaline_shell_court": "d0f0cac5cc7133c9f83b0a5b531859f27c69f3ad2ec02fa0449b9ffea7eee224",
+    "fantasy_r16_author_orange_desert_mosaic_guild": "8dcdf54dce077c61e11b0d7f2cda62081165409da70758a624cc8e5aad10cbcd",
+    "fantasy_r16_author_orichalcum_orrery": "2240a6ad2050a695ab08f7d694246f80fb2be3de95ba6e23d739b3585be80b88",
+    "fantasy_r16_author_pearlbreak_shipyard": "d19ed135ecce98347bdb105817bccb54609976bddaa67e3c1456b23546f4dd79",
+    "fantasy_r16_author_pearlescent_tide_shell_theatre": "d1cc08a90cb8c380543c787b129bbcc2f377f5a214b91dad63b8bded7a49fc91",
+    "fantasy_r16_author_petalmoon_tea_pavilion": "37958fa0480e10003ee30a6e94a07518fe3ac37cc606841bb052b97ba9a5c37e",
+    "fantasy_r16_author_quillstone_postal_exchange": "14b26a2d08907b128a8502e51c8985fc819c586cbb793565e4e0ac30e826a7fe",
+    "fantasy_r16_author_rainspoke_mill": "7ca4a1a6800d7e4d3fd1eb9c59c2407615eb484917b30f1c3fa8a9b8ef5545dc",
+    "fantasy_r16_author_rimepass_cliff_town": "2ab98fa410e1d2ead9e83159434c34c564eb44b2989760c985468fb49675810f",
+    "fantasy_r16_author_rocky_desert_camel_hospice": "0bbbc24a22f802057d7393502ff629a4a4219b3462539d46fbf3c6ff0fbeec1d",
+    "fantasy_r16_author_rookscar_bastion": "1850844e06c2d28776e032a903e0cf5d11653ca4a1db66b178982b7ed3210921",
+    "fantasy_r16_author_roseglass_herbal_cloister": "0ca4069e2256d6a61e7073a20a1ae7397902bc7b21b314badd23c74a34ef6579",
+    "fantasy_r16_author_rosethorn_labyrinth": "3fcb590e00a57a34ec2c834f5d7810a55aa9cc4dca13454f74c8b12d3ed37e64",
+    "fantasy_r16_author_rosewood_root_maze_sanctuary": "a5f93dcbe4306e788738a7bfeca64e72b390f9503bd7846d74f0fac2a5f48a01",
+    "fantasy_r16_author_sable_tide_sanctuary": "e5f57fd19a1e9222d2e93df675241a604017b9517f61d5fa5e73b981f0470995",
+    "fantasy_r16_author_safflower_court": "f42838d114e4b85ccaad8e23fce1356f4580f737373834c8d2b86fbde2dcbb36",
+    "fantasy_r16_author_saffron_sandglass_works": "ae6f8299e6d4a257b9d00a732524a7c072d9989e7b5703377eb19a2c3d0a6f5c",
+    "fantasy_r16_author_savanna_sundial_caravan_court": "658923d7a0391c489f392833aa1fa3a2175fd259527d38cd509601075e396194",
+    "fantasy_r16_author_siltreed_canal_gateworks": "7ec7877e18bcf850958169e4735f7bbafb094fde84e24c2eb8af171c713b148d",
+    "fantasy_r16_author_sleeping_stone_warden": "040fc20b3e4f536e87d3d31ca817880355c3a2db6671369f367fc33057956c91",
+    "fantasy_r16_author_snowy_badlands_icebound_rampart": "840ff06b7e9a7263fb79dcb9b3be1503f89e0ea0acbd1d214a84116abf1af567",
+    "fantasy_r16_author_starfall_shard_sanctuary": "0b15b4a73c737769e520ca3eb0cc676f6ea11ce7cd32dfd13fb54e3751a3910f",
+    "fantasy_r16_author_starvine_hanging_vineyard": "c10ee8eb35bc5c8c80f74ac3900f8f8321218c8b6e45f51880866aeb79bd09dd",
+    "fantasy_r16_author_steppe_silk_crown_bazaar": "a03b651fbd7d3257105169196f39e88d518ab0f3abb211d35025e9ce33db8cf1",
+    "fantasy_r16_author_sunscar_pilgrimage": "97c69df4030f3c0b480afc9863ad4867371dee35c0edff69c85e56ccc053ed40",
+    "fantasy_r16_author_sunstone_kiln_district": "3c65aa1e280663df2ccadf1306c86654149f85170459bf619f0b9b2518566d5a",
+    "fantasy_r16_author_thornsorrow_gaol": "4d09004414961ab84c69969f5b2a767b7d65556e1925f79f726bccf0acc53441",
+    "fantasy_r16_author_tundra_aurora_sled_refuge": "40f44e71815f3fa79827fe51b5f35b33a8e79dd1cef58e30ad199b3b55668ea3",
+    "fantasy_r16_author_valewine_estate": "861f9369e8fb9b2c4fb9efe41d1e3e2a63655c213fc618b2f7d6c8252830c897",
+    "fantasy_r16_author_velvetstar_marionette_theatre": "7a733181da96836b17e63b9388108d3a5985384c188400e8153419ba8e906ac7",
+    "fantasy_r16_author_windlace_crane_court": "4488fea22776004fe12509e6f8b48e7f81c7053bfd4cfd6aeb9cdfde20d3301f",
+    "fantasy_r16_author_worldheart_forge": "b710e96de5e543817c1154af62e658bf69856f84698bfe52b3726e28a312a6fe",
+    "fantasy_r16_author_wyrmjaw_ossuary": "41f3f6d03591fe5e448e0eabb9eb23a8d3fc95668444d0da44d4227db7a656af",
+    "fantasy_r16_author_zephyra_singing_arch": "d09da38afdeae141e5293168a3d6064ad5fff316f915ee18e9154aa556cd3002",
+    "fantasy_r16_author_zephyrglass_sky_cloister": "4f1170cee95032fd0292847e0aee0c2564669da118452aeeffc73bad1d037cfc"
+  }
+}
