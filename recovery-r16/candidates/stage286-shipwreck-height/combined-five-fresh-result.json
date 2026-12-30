@@ -1,0 +1,21 @@
+{
+  "verdict": "PASS",
+  "state": "FRESH_COMPLETE",
+  "seconds": 74.65,
+  "fiveTargetsSeconds": 54.04,
+  "childExit": 0,
+  "resourcePackServerOrder": [
+    "00-PastelCuteWorld.mcpack",
+    "10-PNXRTP-Luminara-Atelier.mcpack",
+    "20-PNXRTP-Hearthglass.mcpack"
+  ],
+  "authorPages": 19,
+  "authorAliasesListed": 151,
+  "placementWalsCreated": 1,
+  "phaseToFiveTargetsSeconds": 34.03,
+  "scope": "actual immutable-new-world starter, explicit bound policy with explicit cloud heap-only and five-target smoke harness only; no diagnostic backend, no real client or host",
+  "offlineVerifierExit": 0,
+  "physicalMismatchRows": 0,
+  "walSHA256": "6597b1c8ceab416ae7c4a32f99da2b9e864723850935b1f4ec811328e95dcaa6",
+  "offlineStrictPhysicalPass": true
+}
