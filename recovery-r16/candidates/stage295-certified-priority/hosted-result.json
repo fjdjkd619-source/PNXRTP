@@ -1,0 +1,43 @@
+{
+  "stage": 295,
+  "run": 52830136563,
+  "job": 163537466989,
+  "artifact": 18273537697,
+  "artifactSha256": "acf6a3b167f651988538bad18f5b6a9d4e8cfba6eb3fa752f107fb590d72896d",
+  "candidateCore": "efa91d43d16fe776a2efd9f0c23f8ac586216545b45343ffafbe66ff98ee8915",
+  "candidateAdapter": "50ba3480574e8d2867d2a2c757896817dba1531e08ff36a2ed9f93c5ca6f7d78",
+  "spawnElapsedSeconds": 75.55,
+  "seconds": 192.68,
+  "completedAnchors": 642,
+  "durableRows": 195,
+  "receivedCoords": 195,
+  "teleports": [
+    {
+      "x": 32,
+      "z": 0,
+      "secondsFromSpawn": 5,
+      "coordsBefore": 60
+    },
+    {
+      "x": 96,
+      "z": 0,
+      "secondsFromSpawn": 35.02,
+      "coordsBefore": 123
+    }
+  ],
+  "clientExit": 0,
+  "serverExit": 0,
+  "errors": [],
+  "functionalPass": true,
+  "performancePass": false,
+  "initialCenter": [
+    0,
+    0
+  ],
+  "view": 6,
+  "visible": 165,
+  "physical": 621,
+  "threshold": 56,
+  "finalVisibleComplete": 165,
+  "scope": "isolated exact class ASM call-site diagnostic, hosted self-signed loopback fixture; no authentic Xbox/Nexuz/mobile/two-player; not promoted. Compared Stage291 103.56s and Stage293 108.56s, differing initial conditions prohibit treating as controlled A/B."
+}
