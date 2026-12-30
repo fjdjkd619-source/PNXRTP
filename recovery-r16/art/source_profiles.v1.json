@@ -1168,7 +1168,7 @@
     {
       "profileId": "coralwake_tidal_archive",
       "sourcePath": "recovery-r16/art/flagship_coralwake_tidal_archive.py",
-      "gitBlobSha1": "2f519533c5dd9a746a95217c69c488424b94e680",
+      "gitBlobSha1": "43423a4e8b89a568286e7004a0e9792bf5ef10a6",
       "featureRootId": "fantasy_coralwake_tidal_archive",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/coralwake_tidal_archive.v1.authoring.json",
@@ -1178,12 +1178,13 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=319; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=69",
-          "route_goals=12/12 walkable and reachable; original chest coordinates/name/loot unchanged",
-          "dimensions=65x36x61; explicit_cells=32564; occupied_nonair=26509",
-          "two exact repeated row SHA256 39367cb7aa137e89b7a1ae0a52c8277775230a8416826bf0f8b766ed7e57874f",
-          "negative disconnected and water breach rejected",
-          "visual revision: individually founded reef shoulders and sculpted coral outgrowths, reachable western reading loggia with furnished alcoves, actual east elevated pearl observatory and supported stair, radial layered rear fan ribs and preserved secret archive; actual exterior and section inspected; earlier version preserved at 9889f82f29644d9506b92059aa46e7c395593114"
+          "terrain_clearance_applied=true; failed=[]; added=85",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=65x36x61; explicit_cells=32758; occupied_nonair=26541",
+          "occupied_bounds=[-32,-8,-31,32,27,29]",
+          "two exact repeated row SHA256 5140ef21ee83da8a42e393669f1cfe8dc37fd882a2715212b325054bc397d26c",
+          "negative disconnected rejected",
+          "New actual reachable raised west pearl scriptorium with chart fixtures and pink glazed cantilever, existing east upper gallery and 3 unchanged chest identities, all 319 contained water unchanged. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3862,6 +3863,60 @@
           "two exact repeated row SHA256 0550dd2a41858ea71d6a1e688b58ed87c2c5d0ea6851a277d33205d9304a85ed",
           "negative disconnected rejected",
           "Three uneven floating vineyard masses connected by two authored graded lighted bridges, jagged rock shelves and hanging roots, separate vine trellises and differently roofed orchard/merchant dwellings, deep window bays, tall violet glazed upper wind ledger, accessible root-cellar fully inside western rock. Static vineyard ornament, not custom grape growth. Floating lab only. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "bamboo_rainleaf_tea_academy",
+      "sourcePath": "recovery-r16/art/flagship_bamboo_rainleaf_tea_academy.py",
+      "gitBlobSha1": "175f1109c1a2965f56f315349ac83d7358f138f9",
+      "featureRootId": "fantasy_bamboo_rainleaf_tea_academy",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/bamboo_rainleaf_tea_academy.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=16",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=47x38x27; explicit_cells=14212; occupied_nonair=8880",
+          "occupied_bounds=[-23,0,-11,23,37,15]",
+          "two exact repeated row SHA256 a4da3ec07b5aa2314d0b178d372257acb3722eb502fe7c6d4f049d893a314a10",
+          "negative disconnected rejected",
+          "Sparse pier-supported bamboo tea academy, split giant organic leaf crest, asymmetrical curved timber roof wings with lattice bays, independent elevated round west tea observatory linked by graded upper bridge, separate upper ledger, garden boxes and hidden drying locker. Dry BAMBOO_JUNGLE:96 bearings y=-1, 426 shell, 14734 exact read union, no subgrade writes. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "amber_seven_gate_labyrinth",
+      "sourcePath": "recovery-r16/art/flagship_amber_seven_gate_labyrinth.py",
+      "gitBlobSha1": "e2c5392090a94823952e46e2cdd6b7ecdc6bad9b",
+      "featureRootId": "fantasy_amber_seven_gate_labyrinth",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/amber_seven_gate_labyrinth.v1.authoring.json",
+      "expectedChestCount": 7,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=115; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=249",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=86x75x79; explicit_cells=101830; occupied_nonair=60289",
+          "occupied_bounds=[-43,-25,-39,42,49,39]",
+          "two exact repeated row SHA256 59af5cd7306e4657ebcfc20d9e13389f239d9b10206b4b3fd438ab9ee74b7a0b",
+          "negative disconnected rejected",
+          "Three concentric octagonal stone maze walls with seven separately cut gate penetrations, layered amber niches, white stone buttress/rib relief and pinnacles, four differing inhabited gate neighborhoods and two sheltered shrine structures, contained 115 water, central tower archive and two connected buried map/heart vaults. Excavation lab only. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
