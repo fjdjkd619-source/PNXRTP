@@ -2116,7 +2116,7 @@
     {
       "profileId": "sablefire_caldera_fortress",
       "sourcePath": "recovery-r16/art/flagship_sablefire_caldera_fortress.py",
-      "gitBlobSha1": "216a2a55191240be89da2d920b771c3406422e8d",
+      "gitBlobSha1": "9c39c52f9c82b8614d791f5b493b994a45ad0bd3",
       "featureRootId": "fantasy_sablefire_caldera_fortress",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/sablefire_caldera_fortress.v1.authoring.json",
@@ -2125,14 +2125,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
           "terrain_clearance_applied=true; failed=[]; added=268",
-          "route_goals=14/14 walkable and reachable",
-          "dimensions=119x78x104; explicit_cells=229162; occupied_nonair=201055",
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=119x78x104; explicit_cells=230844; occupied_nonair=200507",
           "occupied_bounds=[-60,-8,-63,58,69,40]",
-          "two exact repeated row SHA256 60adb1864f30d0a0843b340fc3b4da610805527f6f43b663b986ecd5a1420494",
+          "two exact repeated row SHA256 4b4cca94cd3180e3865f9143cdcddc36d8d0547fff97e83bd32517e9d38c3d10",
           "negative disconnected rejected",
-          "Large irregular basalt caldera fortress with opposing red Gothic spires, deeply carved gatehouse/curtain, mineral veins and bright window accents, two barracks, raised accessible throne hall, treasury and lower secret chamber. Actual exterior/cut viewed."
+          "Carved west volcanic ridge armory, east open upper watch pavilion and real two separate grade approaches into the rocky ridge; differentiated roof silhouettes, attached cliff ledges and stone reliefs. Two new routes.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=amethyst_block,gold_block; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2685,7 +2687,7 @@
     {
       "profileId": "morrowveil_labyrinth_castle",
       "sourcePath": "recovery-r16/art/flagship_morrowveil_labyrinth_castle.py",
-      "gitBlobSha1": "1e4efe20e52b8314edc8645748027c20a312c4f6",
+      "gitBlobSha1": "016cc3cc9994955118421ce4ebbbc204285d6c18",
       "featureRootId": "fantasy_morrowveil_labyrinth_castle",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/morrowveil_labyrinth_castle.v1.authoring.json",
@@ -2694,14 +2696,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=364",
-          "route_goals=10/10 walkable and reachable",
-          "dimensions=85x63x88; explicit_cells=118409; occupied_nonair=71244",
-          "occupied_bounds=[-43,-9,-39,41,53,48]",
-          "two exact repeated row SHA256 e326a5a06752b2cdffc62ba70deed6e2c38b2c481eb5710eb7f41ea3d6a54a8e",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=339",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=92x63x88; explicit_cells=125283; occupied_nonair=76411",
+          "occupied_bounds=[-45,-9,-39,46,53,48]",
+          "two exact repeated row SHA256 f124685f5601e3bbfdc03d9c764ceb7e8aeedb1c9164f44f8d14321c999db026",
           "negative disconnected rejected",
-          "Dark fortress with four contrasting roof towers, layered contrasting curtain-wall relief, actual central hedge maze court, inhabited guard/warden halls, elevated royal keep and secret underground crypt. Exterior and section inspected."
+          "Actual inhabited western high battlement watch room, east botanical warden arcade, west gatehouse sentry and unequal monumental towers, deeper perimeter facades and irregular rock shoulders; original maze and crypt preserved. Three new routes.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=lantern; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3442,7 +3446,7 @@
     {
       "profileId": "gilded_artificer_vault_labyrinth",
       "sourcePath": "recovery-r16/art/flagship_gilded_artificer_vault_labyrinth.py",
-      "gitBlobSha1": "5498bf3b02df102d1062419fa3c0153bd112e01f",
+      "gitBlobSha1": "9acd0c9379e90dcd07f95c8cf77373b892fa0c6e",
       "featureRootId": "fantasy_gilded_artificer_vault_labyrinth",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/gilded_artificer_vault_labyrinth.v1.authoring.json",
@@ -3451,14 +3455,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=336",
-          "route_goals=16/16 walkable and reachable",
-          "dimensions=87x86x79; explicit_cells=101501; occupied_nonair=74480",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=376",
+          "route_goals=20/20 walkable and reachable",
+          "dimensions=87x86x79; explicit_cells=106519; occupied_nonair=78098",
           "occupied_bounds=[-43,-32,-39,43,53,39]",
-          "two exact repeated row SHA256 186a5fea446eff848c0832504bf84c03ae582181043aad6c251ab4eaa09d6269",
+          "two exact repeated row SHA256 17e270f684779b443a696d8f42048937accbfdf7aa105fd71d96749b736c77ca",
           "negative disconnected rejected",
-          "Colossal static carved gear gate, distinct two-faced radial reliefs and layered axle, two accessible gear archives and workshops, an elevated inspections gallery, three independently reachable underground chambers with graded stairs and hidden third treasury. Mechanical sculpture only, no functioning contraption claim. Exterior and section inspected."
+          "Independent western hammer manufactory and eastern glazed enamel atelier, actual individual upper forge and enamel study accessible by supported stairs, articulated rear mechanism supports. Four new reachable goals.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=cyan_stained_glass,lantern; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
