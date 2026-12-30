@@ -858,7 +858,7 @@
     {
       "profileId": "sunring_trials",
       "sourcePath": "recovery-r16/art/flagship_sunring_trials.py",
-      "gitBlobSha1": "01a8b7afff11647031863d95c3eddb385e099758",
+      "gitBlobSha1": "28ad399672d43bf30a6177058ce2802583cc8a2c",
       "featureRootId": "fantasy_sunring_trials",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/sunring_trials.v1.authoring.json",
@@ -868,12 +868,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=343",
-          "route_goals=18/18 walkable and reachable",
-          "dimensions=75x56x76; explicit_cells=80143; occupied_nonair=71628",
-          "two exact repeated row SHA256 b0b93a3b8bb5d4d478e1f55c4009cd8c1e6d2a668f567641d565794f8e738688",
-          "negative disconnected rejected; water breach control applicable on Cinderwake",
-          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
+          "terrain_clearance_applied=true; failed=[]; added=350",
+          "route_goals=20/20 walkable and reachable",
+          "dimensions=75x56x76; explicit_cells=80150; occupied_nonair=71670",
+          "two exact repeated row SHA256 b62ae421d2bb798e2874863da4f26d5af92f0c49ede6090e20ca336fd91e9cef",
+          "Negative disconnected rejected. Two independently reachable north rotunda chambers: audience judges' archive and athletes' preparation room; old three chest identities retained. Exterior/section reviewed."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3054,6 +3053,60 @@
           "two exact repeated row SHA256 e180719875d845ae04541b0d294544bad088a57b23fca471cae5bd8d613a4076",
           "negative disconnected rejected",
           "Curved cliff-cut amphitheatre forum, shaded trade arcades, three open stalls, tessellated public plaza, layered masonry seats and stage, relief piers and four towers, accessible council balcony and buried legal archive. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "staghorn_crown_monastery",
+      "sourcePath": "recovery-r16/art/flagship_staghorn_crown_monastery.py",
+      "gitBlobSha1": "a1adf9ad17f0b9117aa411f716088559cc9fba63",
+      "featureRootId": "fantasy_staghorn_crown_monastery",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/staghorn_crown_monastery.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=32",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=87x80x73; explicit_cells=91390; occupied_nonair=71665",
+          "occupied_bounds=[-43,-9,-36,43,70,36]",
+          "two exact repeated row SHA256 8b9b0595e61b77f91e84b23cbbdc260143c909235e5c5ad787ac5b6846f67dd6",
+          "negative disconnected rejected",
+          "Mountain-hewn alpine monastery crowned with stylised stag and articulated antlers, ornamental brows, two functional cloisters with projecting windows, accessible elevated shrine and concealed scriptorium. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "golden_scarab_tomb_city",
+      "sourcePath": "recovery-r16/art/flagship_golden_scarab_tomb_city.py",
+      "gitBlobSha1": "793577a43dbf132a2a69bd99217b4bf506a0f588",
+      "featureRootId": "fantasy_golden_scarab_tomb_city",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/golden_scarab_tomb_city.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=146",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=93x73x79; explicit_cells=95046; occupied_nonair=76342",
+          "occupied_bounds=[-46,-21,-39,46,51,39]",
+          "two exact repeated row SHA256 7c3d9505325d3435717b755703ff60e40889c92ab0ebc6f16868a2d393079053",
+          "negative disconnected rejected",
+          "Colossal enamel and gold scarab carapace with six articulated legs, eye inlays, solar disk, carved bands, exterior obelisks, two guild chambers, genuinely reachable observatory and two distinct subterranean burial levels. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
