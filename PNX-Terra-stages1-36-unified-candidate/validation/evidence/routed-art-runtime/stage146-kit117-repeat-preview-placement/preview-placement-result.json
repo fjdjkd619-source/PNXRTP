@@ -1,0 +1,12 @@
+{
+  "write": {
+    "state": "PASS",
+    "childExit": 0,
+    "seconds": 6.52
+  },
+  "verify": {
+    "state": "PASS",
+    "childExit": 0,
+    "seconds": 5.47
+  }
+}

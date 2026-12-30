@@ -1156,3 +1156,6 @@ Full native compiler/registry/geometry 117/117, 489 tables, 1475 independent pro
 
 ### Stage145 — natural eligibility panel, native visual templates, strict stopped test report repair
 All43 current dry biome IDs observed; 380 bounded natural terrain attempts, only1 complete native strict eligibility guard, no partial writes on refusal. 117 exact native visual preview templates all geometry and NBT serialized+read back (not gameplay loot or world placement). Actual kit first5/5 durable +3 pack stack, strict stopped raw mismatch20; prephysics five pass, historical pattern same exact cells but no same-run proof. Correct runner false-intermediate PASS; retry current exact ZIP. No change to generator data or acceptance criteria.
+
+### Stage146 — verified standalone117 same-byte retry and two actual preview command/restarts
+Same exact standalone archive actual second run five durable204.36s plus three packs/117 aliases, strict independent6567 physical exact, prior failed first run remains separate. Final private initial kit exact runtime bytes confirmed. Two preview structures loaded using actual native command into ordinary-generated COMPLETE flat chunks, actual 45479/45479 physical states/7 actor/13 stacks both write and restart; unloaded far-chunk scenario deferred and not accepted. No actual natural feature frequency/client/production/Nexuz.

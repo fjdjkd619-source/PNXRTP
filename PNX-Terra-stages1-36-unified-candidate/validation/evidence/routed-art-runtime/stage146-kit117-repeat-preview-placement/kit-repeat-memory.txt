@@ -1,0 +1,3 @@
+VmHWM:	 2279356 kB
+VmRSS:	 1870940 kB
+Threads:	52
