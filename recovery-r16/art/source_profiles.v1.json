@@ -1114,7 +1114,7 @@
     {
       "profileId": "emberwadi_cliff_city",
       "sourcePath": "recovery-r16/art/flagship_emberwadi_cliff_city.py",
-      "gitBlobSha1": "7bc154b2b8c7cf88a92cdb78774ed424a5441d18",
+      "gitBlobSha1": "cb7ad4a65c305ab2a7486758f23354e92b0722b6",
       "featureRootId": "fantasy_emberwadi_cliff_city",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/emberwadi_cliff_city.v1.authoring.json",
@@ -1125,11 +1125,12 @@
           "connected_components_6=1",
           "water_cells=149; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=447",
-          "route_goals=21/21 walkable and reachable; original chest coordinates/name/loot unchanged",
-          "dimensions=132x67x81; explicit_cells=149864; occupied_nonair=112392",
-          "two exact repeated row SHA256 6ed3089a3d1dcb1c98d92ead6d4e655641e2dc287523cb87e18fbc70cc6b3fb9",
-          "negative disconnected and water breach rejected",
-          "visual revision: contoured canyon foundations, genuine climb through living rock to occupied crest neighbourhood with distinct watchtower, sky dwellings and merchant pavilion, rear canyon recessed balcony niches, original tiered market and hidden founder chamber preserved; actual exterior and section inspected; earlier version preserved at a798192d25d8fe19b21e979e2ca307fa4198be58"
+          "route_goals=22/22 walkable and reachable",
+          "dimensions=132x67x81; explicit_cells=149864; occupied_nonair=112447",
+          "occupied_bounds=[-66,-11,-35,65,55,45]",
+          "two exact repeated row SHA256 be7e5ea75089d3f79559fb57962ca9c8f1a133275d0d6033b64d412d488254bf",
+          "negative disconnected rejected",
+          "New actual reachable elevated civic survey archive inside high watchtower with a supported spiral and books; original civic tower access adjusted to clear adjacent tread, 5 unchanged chest identities and all 149 contained water unchanged. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3752,6 +3753,60 @@
           "two exact repeated row SHA256 277ce04091e724f461b8da753f8c0271c7a1562af255dfb3ab0574db6ba826fc",
           "negative disconnected rejected",
           "Three linked ascending terraces with 284 contained ornamental water cells and garden allees, multilayer carved retaining arcade niches and side buttress garden edges, contrasting lower pavilions, middle reception, two unequal high blue palace towers and reachable regal chambers, two lower dry cistern/royal treasury levels. Excavation lab only. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "snowy_badlands_icebound_rampart",
+      "sourcePath": "recovery-r16/art/flagship_snowy_badlands_icebound_rampart.py",
+      "gitBlobSha1": "577298c1c962a720c223c11b9ebc0ac38613b40f",
+      "featureRootId": "fantasy_snowy_badlands_icebound_rampart",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/snowy_badlands_icebound_rampart.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=0",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=51x54x36; explicit_cells=23845; occupied_nonair=13581",
+          "occupied_bounds=[-25,0,-15,25,53,20]",
+          "two exact repeated row SHA256 8d276d68e3d66798d0659c477fd71fd91209bf55c681e26d5a00dc485fd917ec",
+          "negative disconnected rejected",
+          "Sparse pier-supported fortified ranger guild with tall octagonal ice-lancet watchtower, carved contrasting deep rib pilasters, snow crown and four finials, two differently oriented timber/stone vaulted barracks, actual upper watch ledger room, nested gate and hidden winter store. Dry SNOWY_BADLANDS: 99 bearings y=-1, 461 shell, 24405 exact read union, no subgrade writes. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "blackrose_lantern_city",
+      "sourcePath": "recovery-r16/art/flagship_blackrose_lantern_city.py",
+      "gitBlobSha1": "e1e0ce3e2759d38ded5189576038d44325da1390",
+      "featureRootId": "fantasy_blackrose_lantern_city",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/blackrose_lantern_city.v1.authoring.json",
+      "expectedChestCount": 7,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=196; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=390",
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=99x94x79; explicit_cells=134610; occupied_nonair=74970",
+          "occupied_bounds=[-49,-25,-36,49,68,42]",
+          "two exact repeated row SHA256 18d3814ecde1f3f8a58d3e4b1062cd3fcfe4076be544d2438d6dd22bb2e9e1ae",
+          "negative disconnected rejected",
+          "Four inhabited gothic guild districts around richly carved rose-window civic hall, differing lengths/heights/roof orientations and eight individual dormers, side bays and porches, two unequal needle spires, garden reflecting basins (196 contained water), actual upper coin loft and high civic council, two connected lower strata with hidden crypt and treasury. Excavation lab only. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
