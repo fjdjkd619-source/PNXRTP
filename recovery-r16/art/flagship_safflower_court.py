@@ -208,6 +208,16 @@ def safflower_court():
             if i%2==0:v.box(x+4,2,z+2,x+5,3,z+2,BOOK)
             else:v.set(x+4,2,z+2,'flower_pot')
     v.goal('arrival',0,1,39);v.goal('garden west',-11,1,11);v.goal('garden east',11,1,11);v.goal('rain hall',0,4,-28)
+    # Accessible second floor of the western textile district: looms, ledgers and carved dividers.
+    v.box(-40,7,-29,-28,7,-21,ebony);v.box(-40,8,-29,-28,11,-21,AIR)
+    stair(v,-36,-20,-36,-28,0,7,width=3,m=cream)
+    for z in range(-28,-19):
+        y=round((-20-z)*7/8)
+        if y>0:v.box(-37,y-1,z,-35,y-1,z,cream)
+    v.box(-37,7,-29,-35,7,-28,cream);v.box(-37,8,-29,-35,10,-28,AIR)
+    v.box(-39,8,-27,-38,10,-24,BOOK);v.box(-30,8,-27,-29,8,-24,WOOD)
+    v.set(-29,9,-25,LANTERN)
+    v.goal('western artisan ledger loft',-33,8,-25)
     for (x,y,z),(name,_) in CHESTS.items():
         # gifts are an outdoor shrine; crown in the palace gallery
         v.set(x,y-1,z,cream);v.set(x,y,z,'chest');v.goal(name,x,y,z-1)
