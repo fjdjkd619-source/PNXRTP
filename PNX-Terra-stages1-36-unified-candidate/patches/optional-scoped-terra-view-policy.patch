@@ -1,0 +1,10 @@
+--- a/source/org/powernukkitx/terra/TerraGenerator.java
++++ b/source/org/powernukkitx/terra/TerraGenerator.java
+@@ -154,6 +154,7 @@
+     }
+ 
+     @Override public boolean usesBoundedGenerationDemand() { return true; }
++    @Override public boolean usesScopedPlayerViewStages() { return productionImmutableBase; }
+ 
+     @Override public CompletableFuture<Void> afterInitialLighting(IChunk chunk) {
+         return PnxCrossChunkFinalizer.afterLighting(getJournalRuntime(chunk.getLevel()), chunk.getLevel(), chunk);
