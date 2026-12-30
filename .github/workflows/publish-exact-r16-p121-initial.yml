@@ -1,0 +1,78 @@
+name: Publish exact verified P121 initial server ZIP
+on:
+  push:
+    branches: [work/r16-p121-server-release-20261230]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: publish-exact-r16-p121-initial
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch three immutable Actions inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = 'fjdjkd619-source/PNXRTP'
+          mkdir -p "$RUNNER_TEMP/r16-release-inputs"
+          cd "$RUNNER_TEMP/r16-release-inputs"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18246808365/zip" > a234.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18240667154/zip" > a214.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18260475771/zip" > a121.zip
+          sha256sum -c <<'HASHES'
+          14ebfa51c2df7bd0a091a7287d167b3f757d33f6f46a7ce88d38907386d4953a  a234.zip
+          7a775a5d45c11ed65e066c867629d767b4b75baeb232851ffd6454eead99c43a  a214.zip
+          71927f61f11ff2f05cf5409a5a3634b570540326526381f91f02be965f4dfc13  a121.zip
+          HASHES
+      - name: Reconstruct byte-exact archive including three resource packs
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$GITHUB_WORKSPACE/recovery-r16/release-p121"
+          in="$RUNNER_TEMP/r16-release-inputs"
+          cat "$d"/recipe.part.* > "$in/recipe.zip"
+          printf '%s  %s\n' 6e9d6f9c48b64c09eac00fc6fff0c52df59f03d91fac9a888fb4d07a654b308c "$in/recipe.zip" | sha256sum -c
+          python3 "$d/reconstruct_release.py" "$in/recipe.zip" "$in/a234.zip" "$in/a214.zip" "$in/a121.zip" "$RUNNER_TEMP/r16-release-output"
+          test -f "$RUNNER_TEMP/r16-release-output/PNXRTP-Fantasy-R16-P121-PRIVATE-INITIAL-TEST-VALIDATED.zip"
+      - name: Publish one exact ready-layout ZIP as prerelease
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/r16-release-output"
+          name=PNXRTP-Fantasy-R16-P121-PRIVATE-INITIAL-TEST-VALIDATED.zip
+          tag=r16-p121-initial-20261230
+          cd "$out"
+          sha256sum -c "$name.sha256"
+          cat > notes.md <<'NOTES'
+          ## PNXRTP / Fantasy R16 P121 — начальная тестовая сборка
+          Один готовый серверный ZIP, Java 25: ядро, Terra, адаптер, 151 авторское сооружение, 60 биомов и все три `.mcpack` (PastelCuteWorld, Luminara Atelier, Hearthglass). 1983 файла, 130090895 байт. Архив байт-в-байт совпадает с ранее проверенным и переданным владельцу. Публикация всех паков явно разрешена владельцем; историческая пометка PRIVATE в имени этого неизменённого архива не ограничивает данный GitHub-релиз.
+          
+          **Только для отдельного нового тестового мира.** Не заменяйте действующий мир или живой сервер. Результат изолированного теста: 25/25 чанков сохранены за 331 с, холодное восстановление 103 с, 4915200 ячеек и 100 метаданных совпали. Строгий сырой WAL RED60 после физики гравия сохранён как открытый критерий; реальная авторизация Bedrock, Nexuz, естественное размещение всех сооружений и полная эксплуатационная приёмка не завершены. Сам ZIP не включает более поздние изменения исходников, опубликованные после этого проверенного этапа.
+          
+          Распакуйте в отдельную папку, откройте README-START-HERE-RU.md и NEXUZ-SEPARATE-TEST-RU.txt. Не отключайте Xbox-auth и allowlist. SHA-256: `70570ac2060f251475e9ffcdd3445cb69cc1aca094d0fe7330ee04ec5f01b9db`.
+          NOTES
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release tag already exists; verifying the current asset without overwriting.'
+          else
+            gh release create "$tag" "$name" "$name.sha256" --repo "$GITHUB_REPOSITORY" --target b3c4e50256f97b3a68b40f374a20a8d9abe61cea --title 'Fantasy R16 P121 — сервер для начальных тестов' --prerelease --notes-file notes.md
+          fi
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url,assets,isPrerelease,isDraft > release.json
+          python3 - <<'PY'
+          import json,os
+          r=json.load(open('release.json')); assert r['isPrerelease'] and not r['isDraft'];a=[x for x in r['assets'] if x['name']=='PNXRTP-Fantasy-R16-P121-PRIVATE-INITIAL-TEST-VALIDATED.zip'];assert len(a)==1 and a[0]['size']==130090895; print('RELEASE_PUBLISHED',r['url'],a[0]['url'],a[0]['size'])
+          PY
+          mkdir -p verification-download
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$name" --dir verification-download
+          printf '%s  %s\n' 70570ac2060f251475e9ffcdd3445cb69cc1aca094d0fe7330ee04ec5f01b9db "verification-download/$name" | sha256sum -c
+          echo 'PUBLIC_RELEASE_DOWNLOAD_BYTE_EXACT_PASS'
