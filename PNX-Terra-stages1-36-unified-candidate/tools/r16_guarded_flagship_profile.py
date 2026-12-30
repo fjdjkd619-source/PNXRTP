@@ -205,6 +205,60 @@ AUTHOR_REV6_PINS={
     'fantasy_r16_author_violet_geode_mountain_academy': 'd34ab58c300cc8529c577f3f4bf02bef9f4050648e6f2fa20764e724f66c3479',
     'fantasy_r16_author_wyrmjaw_ossuary': '457f95e70f7e63dc308b98d95010786c0708ab4eb1dfc84ddbacb4112d17e616',
 }
+# Exact independently composed frozen151 author source a7ad775b…, tree aea2b0fb…
+AUTHOR_REV7_PINS={
+    'fantasy_r16_author_amber_honeycomb_fortress': '848ecf24d6372869d032c53c141ffe6d89a826bf912a598b95afc53a8f949df8',
+    'fantasy_r16_author_amber_seven_gate_labyrinth': '0ca7ae5101e6691e26f36f5c23d173dbcf409b9d53fddb0c8eefe3c714814048',
+    'fantasy_r16_author_amethyst_rootshaft_mining_city': '5255fd33f3d3d635940f04fde633cfd94a3d9c3f78ebc2964a845f1845cca5b4',
+    'fantasy_r16_author_ammonite_fossil_university': '84e2f65f0d8e573fd137135bafa765a91edeb6e5f2315a692ee33a683824e047',
+    'fantasy_r16_author_aureate_reliquary': '91792dd31eb52a68f6d28f1a36566dd00302f53889df125324b4be5afa33f12f',
+    'fantasy_r16_author_bamboo_rainleaf_tea_academy': '978a43f5cc68e239fd6b06f07ad95003d8d3b4008a15f11af8a5fd34b552b99a',
+    'fantasy_r16_author_blackrose_lantern_city': '937468392b2bddb2f9aba4e138d39315036455735b9521b8247d45c7994a2691',
+    'fantasy_r16_author_blackthorn_cathedral': '33a7b9b1d744af6b875b4d492648892f36a2cd47e17739b0175fbdbb2c682404',
+    'fantasy_r16_author_cloudseed_arboreal_repository': 'a6594dfb44608b80dd2449b31a671cc14f3f3c2004d25d135368f71538d4f179',
+    'fantasy_r16_author_cobalt_octopus_archive': '2996e484c5bd8d80e7864e75bc3a9f3d2ca277f98bc792a7dcfdb6b7499af311',
+    'fantasy_r16_author_coralwake_tidal_archive': 'bca2d3319f94f80d787f9efe026cc688893905a38cba5b6d3e2270bd3d59cd55',
+    'fantasy_r16_author_crown_of_asteria': 'fb96fb8c82081dbe0ae8f0393a8c8c61abb7920ec8725200642dd22922aaaf88',
+    'fantasy_r16_author_diksam_windglass_beacon': '4bc7ca85623039902cb2f3ed32e116a17094a5b7d7aa0dd9aeb059a1ce4d5efa',
+    'fantasy_r16_author_emberwadi_cliff_city': 'b6a51f04495e43d7a5557f457aeba00e6dcf35f075a4e0030cc13f83a4661521',
+    'fantasy_r16_author_fablecap_canopy_hamlet': '9b9111c97b4b0c12c15d53fd837cfc37f98483923c4d0b388197b78a1f4dcb97',
+    'fantasy_r16_author_frostclock_guild_market': '216df956a65def8dd63a8e880b8d857227510a841152ecaf6986813fb9520f1a',
+    'fantasy_r16_author_frosthollow_clan_hall': 'cea6a993ec6d15574372823c36b6656feb3bbb1e0c703055a3a7b4845ae76f2b',
+    'fantasy_r16_author_gilded_artificer_vault_labyrinth': '485f4ce25238f9237d66067f21251d4ba0d94a6de2402aa00cbffc04da814126',
+    'fantasy_r16_author_gilded_heron_viaduct': '40dc98591c51a0e77790c3be43c394ca0ff3715464295a418137a756419c0b52',
+    'fantasy_r16_author_golden_phoenix_ascension_citadel': '7710aa53df042139f9b8e2e70c72d02b1dcc37be5dbf36b57a0067f5741db0d7',
+    'fantasy_r16_author_golden_scarab_tomb_city': '01f0d8352d175c927e1b8eed07868d3959393741ac2c6e1674270d8f5dbcdc81',
+    'fantasy_r16_author_ivory_ninefold_bridge_city': '11ac009177d29aedf48048065e5d0efedeab0235007d3ee9369fdd4ae01518c4',
+    'fantasy_r16_author_jade_lotus_water_sanctuary': '6d0dda0771e1719456f59595bfe8b42d5a84661cac1d1609ea4cf099f5913e3b',
+    'fantasy_r16_author_jade_rain_pyramid_city': '6d00fddb008d97d28200947606bfb4ff318b5f1c492be6aa6d54b595e82bc3ef',
+    'fantasy_r16_author_lapis_cascading_garden_palace': '1e60deeb2825c4ef9b306693ef53c1194e70f326906653ed6e5883e4f8673e37',
+    'fantasy_r16_author_mariners_gable_canal_exchange': 'fdbcffe87624af9500f5cb36eafd4363ffec832796a92acf7549dcc169948188',
+    'fantasy_r16_author_mistfen_stilt_hamlet': 'b7cb01440db54b6f11cbaeabb6775ab77c1ba913c848bb84221c6d9e89f27a85',
+    'fantasy_r16_author_moonmoth_hatchery': '46fa7741df185da349a372b21d4547aad1a9bd7f077222a07937b5679c7e6de0',
+    'fantasy_r16_author_mycelial_alchemy_undercity': '43fd6c74fabbf388cf0a257fd204b70d4b9292b20bf370c5bf9a72b76c37a4a4',
+    'fantasy_r16_author_oathglass_tribunal': 'ed71055e8618f96469b0180459a950a197eaed3174e1508a1a60709145c7555a',
+    'fantasy_r16_author_obsidian_scorpion_bastion': '4e05a574fc95df255ac695a0b3421b6d69c62d32a59b84def4221dc2949c6f4d',
+    'fantasy_r16_author_orange_desert_mosaic_guild': '36f517e64328e97171b0c5049d3a7392803972d67ca0c1da2398aa2367514b33',
+    'fantasy_r16_author_pearlescent_tide_shell_theatre': '1b3aff0bb8caf4ce504b47745d2cfbbd1c3fa46707fccdf58f32b12e7bacd155',
+    'fantasy_r16_author_pine_barrens_sawyer_guild': 'aa7f7123e337bee7fdf0def6cb1d91e6a2d993f339fc81dd2359a93902e5858a',
+    'fantasy_r16_author_red_desert_ruby_gate_bazaar': '56f335ab1a17dfdd39228cc2068e961caf4f130eab3d5dc4ad1c5c3f7b181829',
+    'fantasy_r16_author_rocky_desert_camel_hospice': '16b93b24f465607952f6861ea123a92113bc505ff1d271dc4da3074d2158792f',
+    'fantasy_r16_author_runebound_liftworks': 'ab38d573f3beb67487b6d4c66f49d0aee84728e0905bddde0b26e71a2db86545',
+    'fantasy_r16_author_safflower_court': 'aa478cfbb6c25728d76a2a75d8e00286551461ad8f83ec3fc9d6a0d7a806e448',
+    'fantasy_r16_author_saffron_sandglass_works': '63fba2c4c59e2764e263b0f58d66fa24f9fb6f568812e3a30ffec53ebcd9a162',
+    'fantasy_r16_author_savanna_sundial_caravan_court': 'a19f4188d5dc62ad7988c6e4559bb332554843e557fb981b67c5b849b4bec423',
+    'fantasy_r16_author_siltreed_canal_gateworks': '8bda33fbd65c992db62b24aa4384a4b7de7abed6f60431286da6adc5a9ad1708',
+    'fantasy_r16_author_silver_birch_seven_cupola_monastery': '07b1a85574b083e182ea8b4f04eb308f0b68000fe285924655f7242ba1d91811',
+    'fantasy_r16_author_snowy_badlands_icebound_rampart': 'c23f5f9abbaf943cdc70427d7f4b52eb78dceaacf9e1a65be10d72d22fb59d33',
+    'fantasy_r16_author_staghorn_crown_monastery': '63d01a425d1a8485f6ac68da68fabf120d954256993e7925740ac64ccfa82e32',
+    'fantasy_r16_author_starvine_hanging_vineyard': '870ba882fbfd7c193e72d3983b4e3d73749e8278110452693551b6694eca3dcd',
+    'fantasy_r16_author_steppe_falcon_caravan_belfry': '73187b67151c99fbcd8be7d325ce42b5a059fa340c4b0e1456a5604d5cb2416a',
+    'fantasy_r16_author_steppe_silk_crown_bazaar': 'baa5b3e560a515f0a8a12bbb84e915cc51419849951ffab137f36d530f47a7a9',
+    'fantasy_r16_author_sunring_trials': '10e643f1c8eea64e554b666648b141391326a6ba334ebea083e954a36d408b1b',
+    'fantasy_r16_author_sunstone_kiln_district': '86ba7db27283481dbf48aa4ba8226c31333471fb6bd48b56fb36420b8fa443f8',
+    'fantasy_r16_author_tundra_aurora_sled_refuge': '4a98b2813af3a7cc6ef1b2e4fdbc64f9d1bed8b008137fd7dc19b2a5795c19e4',
+    'fantasy_r16_author_zephyrglass_sky_cloister': 'ad5f930e3cd97b94ca068e3cde2b19519553c7ac4c38cc82e9e1132fbb69d719',
+}
 # Keep offsets identical when masking comments and all string/SNBT literals.
 MASK=re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*')
 TOKEN=re.compile(r'\bfor\b|\bwhile\b|\b(?:getBlock|block|structure|structureAt)\s*\(|[{}]')
@@ -226,7 +280,7 @@ def interval(expr,domains):
 
 def analyze(data,sid):
     digest=hashlib.sha256(data).hexdigest()
-    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid),AUTHOR_REV4_PINS.get(sid),AUTHOR_REV5_PINS.get(sid),AUTHOR_REV6_PINS.get(sid)):return None
+    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid),AUTHOR_REV4_PINS.get(sid),AUTHOR_REV5_PINS.get(sid),AUTHOR_REV6_PINS.get(sid),AUTHOR_REV7_PINS.get(sid)):return None
     raw=data.decode('utf-8')
     text=MASK.sub(lambda m:' '*len(m[0]),raw)
     # Leviathan's exact only externally carried coordinate variable is

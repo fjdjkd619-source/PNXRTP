@@ -15,7 +15,7 @@ public final class InitialAuthorOverlayRegistryWitness {
         if(args.length!=3&&args.length!=4&&args.length!=6)throw new IllegalArgumentException("author route TSV, 60 site TSV, fresh report TSV [exact catalog tree or - [count natural]]");
         boolean exactCatalog=args.length>=4&&!args[3].equals("-");
         int expectedCount=args.length==6?Integer.parseInt(args[4]):59,expectedNatural=args.length==6?Integer.parseInt(args[5]):31;
-        must(expectedCount>=59&&expectedCount<=150&&expectedNatural>=0&&expectedNatural<=expectedCount,"bounded exact author count");
+        must(expectedCount>=59&&expectedCount<=151&&expectedNatural>=0&&expectedNatural<=expectedCount,"bounded exact author count");
         var requested=new TreeMap<String,String[]>();
         for(var l:Files.readAllLines(Path.of(args[0]))){var f=l.split("\\t",-1);must(f.length==4&&requested.put(f[1],f)==null,"bad duplicate author alias");}
         must(requested.size()==expectedCount,"exact alias count required");

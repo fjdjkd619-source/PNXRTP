@@ -1,0 +1,1 @@
+NATIVE FULL NATURAL BASE PASS observed=60 ordinary=30 rare=30 generatedAtWitness=60 distinctBaseDigests=59 no population/events/client

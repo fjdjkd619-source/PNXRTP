@@ -1,0 +1,5 @@
+d1825fcd43caec68da618cbff020eb790287b89b3bfb9af339aacc42ae610256  /tmp/r16-ci/stage151b/pnx/powernukkitx.jar
+38dea8ba9889790ecf5ca8124cbcdafcde95d9d857ceed790a39b6ff3cd04794  /tmp/r16-ci/stage151b/adapter/PNX-Terra-1.0.0.jar
+b859f46cdcf9c8f3a468cf6cf594cb19231df7d2f714e0e70774ad792fbb3358  /tmp/r16-ci/stage151b/structure-admin/R16StructureRegistry.jar
+cae4f4c66e05cadc5bf3b76be293f56e09789ee7e1fb3d0262299df695bbd76b  stage154-author151-native/PNX-Terra-1.0.0.jar
+85248db9b949d83d9099a89cf8687669a148f1011bcc8629bfb7d65ab5265fd0  morning-R16-author-overlay-initial-v21.zip

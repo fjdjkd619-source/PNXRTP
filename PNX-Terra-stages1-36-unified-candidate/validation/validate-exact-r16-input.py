@@ -21,6 +21,7 @@ STUDY10_ART_TREE = "8b48b53a28df4ca069df7c4320924ab3b8976353b093f524f2f1de4ab707
 STUDY11_ART_TREE = "74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8"
 AUTHOR95_ART_TREE = "a68ed4fcb36eeba06fb8acf530f639710d57c0b747f7172b9f4fbd153ebe7d6a"
 AUTHOR117_ART_TREE = "86542d4e4ee1546dca3f51d147151b724866c5e8519127b93e863e7534f08f53"
+AUTHOR151_ART_TREE = "aea2b0fbba260ba40b44a5194c1679d79203570ebe33e91f7182b716196e3dbb"
 STUDY09_ART_TREE = "df5560380883c7c551d23bcbf6c4714d198585f619c6e44cd4c4b7333e8a8860"
 CLEARANCE_ART_TREE = "89532ff46c596ec56da6dcbc4b5ca8e0c597b9026e54b23494c17246249cd2b1"
 PROVIDER_RECOVERY_ART_TREE = "d3ab7b2901b8b768e118d6307e48ecda07f21add8b912e4a25cc2cb68043824f"
@@ -46,7 +47,7 @@ def validate(pack, jar=None, private_wide_147=False, hospice_diagnostic=False, r
         if jar:
             with jar.open('rb') as f:require(hashlib.file_digest(f,'sha256').hexdigest()=='96e271c41e6d56481c898c7763d33900906fcc00d8e585b1db631862d4bf64df','wrong corrected wide-147 adapter')
     elif routed_art:
-        require(tree in (ART_ROUTED_TREE, STUDY03_ART_TREE, STUDY04_ART_TREE, STUDY05_ART_TREE, STUDY06_ART_TREE, STUDY07_ART_TREE, STUDY08_ART_TREE, PROVIDER_RECOVERY_ART_TREE, CLEARANCE_ART_TREE, STUDY09_ART_TREE, STUDY10_ART_TREE, STUDY11_ART_TREE, AUTHOR95_ART_TREE, AUTHOR117_ART_TREE),'wrong routed R16 art tree')
+        require(tree in (ART_ROUTED_TREE, STUDY03_ART_TREE, STUDY04_ART_TREE, STUDY05_ART_TREE, STUDY06_ART_TREE, STUDY07_ART_TREE, STUDY08_ART_TREE, PROVIDER_RECOVERY_ART_TREE, CLEARANCE_ART_TREE, STUDY09_ART_TREE, STUDY10_ART_TREE, STUDY11_ART_TREE, AUTHOR95_ART_TREE, AUTHOR117_ART_TREE, AUTHOR151_ART_TREE),'wrong routed R16 art tree')
     else:
         require(tree==contract['tree_sha256'],'exact R16 content hash mismatch; historical rules cannot substitute')
     conf=yaml.safe_load((pack/'pack.yml').read_bytes())
@@ -73,8 +74,8 @@ def validate(pack, jar=None, private_wide_147=False, hospice_diagnostic=False, r
     require(sum('FANTASY_RUINED_WATCHTOWERS' in v for v in links.values())==contract['watchtower_route_count'],'missing watchtower coverage')
     fantasy_scripts={p.stem for p in (pack/'structures/fantasy').glob('*.tesf')}
     scripts=len(fantasy_scripts)
-    if routed_art and tree in (AUTHOR95_ART_TREE,AUTHOR117_ART_TREE):
-        expected_authors=95 if tree==AUTHOR95_ART_TREE else 117
+    if routed_art and tree in (AUTHOR95_ART_TREE,AUTHOR117_ART_TREE,AUTHOR151_ART_TREE):
+        expected_authors,expected_natural={AUTHOR95_ART_TREE:(95,43),AUTHOR117_ART_TREE:(117,43),AUTHOR151_ART_TREE:(151,58)}[tree]
         # Exact additional source tree, never reduce the historical 169 roots.
         aliases={k for k in kinds['FEATURE'] if k.startswith('R16_AUTHOR_')}
         author_scripts={k for k in fantasy_scripts if k.startswith('fantasy_r16_author_')}
@@ -83,7 +84,7 @@ def validate(pack, jar=None, private_wide_147=False, hospice_diagnostic=False, r
                 'authored features must have distinct exact script roots')
         author_links={k:{v for vs in (o.get('features') or {}).values() if isinstance(vs,list) for v in vs if isinstance(v,str) and v.startswith('R16_AUTHOR_')} for k,o in kinds['BIOME'].items() if not o.get('abstract')}
         natural=set.union(set(),*author_links.values())
-        require(natural<=aliases and len(natural)==43 and sum(map(len,author_links.values()))==43,
+        require(natural<=aliases and len(natural)==expected_natural and sum(map(len,author_links.values()))==expected_natural,
                 'invalid natural/lab author routing')
         require(scripts==contract['fantasy_scripts']+expected_authors,'wrong combined fantasy script inventory')
     else:

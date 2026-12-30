@@ -1,0 +1,14 @@
+{
+  "scope": "Initial-test-only exact author acquisition; no final natural/art/host/client acceptance",
+  "contentHead": "a7ad775b3c27013282eefa78e4473747208b2c14",
+  "composer": "compose_phoenix_ninefold_author_overlay.py",
+  "composerSHA256": "31842f38936894f900e496fb2f328a864a005cfa1f1d10e88ab9159dbebb3b64",
+  "baseTree": "74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8",
+  "packTree": "aea2b0fbba260ba40b44a5194c1679d79203570ebe33e91f7182b716196e3dbb",
+  "packFiles": 1893,
+  "authorCount": 151,
+  "chestTables": 654,
+  "lootEntries": 1970,
+  "dryNaturalCandidates": 58,
+  "labAliases": 93
+}

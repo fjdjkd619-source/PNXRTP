@@ -1,0 +1,15 @@
+{
+  "verdict": "FORENSIC_POSTPHYSICS_STABLE",
+  "state": "COMPLETE",
+  "seconds": 147.67,
+  "childExit": 0,
+  "scope": "explicit version-bound new-world immutable cloud heap-only isolated cold copy, no target host/clients",
+  "walSHA256": "3fe3527387fe83129e782df3ec8d28afc48bf4abe948b0dabe58fe4f1e67ab5d",
+  "strictBeforeAfter": false,
+  "matchingTerrainFingerprints": true,
+  "receiptSHA256": "911f4a099ffe19d43535721d35aca688cd5027290bb558262cd19a0c21e79e7a",
+  "sameRunSourceTrace": {
+    "nativeMoves": 12,
+    "strictDifferences": 20
+  }
+}

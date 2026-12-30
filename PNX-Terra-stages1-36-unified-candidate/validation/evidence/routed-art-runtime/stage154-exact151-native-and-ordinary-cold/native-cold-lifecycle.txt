@@ -1,0 +1,3 @@
+INFO: [PNX-Terra] Placement journal recovered world=world|20261228|dimension=0 walBytes=137,699,893 events=328,145 placements=325,410 startedAnchors=1,365 completedAnchors=1,365 appliedChunks=5 lastSequence=328,145 recoveryMillis=125,438 recoveredTailBytes=0
+  03:00:43 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] IMMUTABLE_BASE_V1_RUNTIME_OPEN world=world|20261228|dimension=0 pack=86542d4e4ee1546dca3f51d147151b724866c5e8519127b93e863e7534f08f53 engine=8af27b9bf86922bd605e694463791f7b3ee0fcc509a411ab0de917bf335d39b5
+>   03:00:45 [ComputeThreadPool-thread-1] [INFO] [ResumeProbe]: RESTART COMPLETE 5/5
