@@ -8,6 +8,11 @@ with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as udp:
  udp.bind(('127.0.0.1',0));media=udp.getsockname()[1]
 (root/'pnx.yml').write_text(f'settings:\n  ip: 127.0.0.1\n  port: {port}\n  defaultLevelName: world\n  language: eng\n  allowList: false\n  xboxAuth: false\n  maxPlayers: 2\nplayer-settings:\n  spawnRadius: 2\ngameplay-settings:\n  viewDistance: 6\n  forceResources: false\nlevel-settings:\n  levelThread: false\nchunk-settings:\n  tickRadius: 4\nnetwork-settings:\n  enableQuery: false\n  nethernet:\n    signalingMode: builtin\n    signalingPort: {port}\n    udpPort: {media}\n    stun-servers: []\n    advertise-addresses: ["127.0.0.1"]\n')
 (root/'server.properties').write_text(f'server-ip=127.0.0.1\nserver-port={port}\nwhite-list=false\nxbox-auth=false\nlevel-name=world\nforce-resources=false\n')
+config=root/'worlds/world/config.json'
+world=json.loads(config.read_text())
+assert set(world['generators'])=={'0','1','2'}
+for gen in world['generators'].values():gen['seed']=999
+config.write_text(json.dumps(world,indent=2)+'\n')
 (root/'.pnxterra-local-protocol-fixture').write_text('pnxterra-local-protocol-fixture-v1\n'+str(root)+'\n')
 subprocess.run([str(java),'-Xmx384m','-XX:ActiveProcessorCount=2','-cp',f'{jar}:{addon}','org.powernukkitx.terra.crosschunk.identity.PrepareNewImmutableWorld','new-world-immutable-base-v1',str(root),'999'],cwd=root,check=True)
 serverlog=p/'server.log';clientlog=p/'client.log';started=time.monotonic();state='STARTUP_TIMEOUT';client=None;server=None;clientStart=None;spawnElapsed=None;teleports=[];prewarm=None;startupElapsed=None;step=None;completedSteps=[]
