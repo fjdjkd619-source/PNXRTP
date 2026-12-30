@@ -12,7 +12,7 @@ from validate_source_profiles import git_blob_sha1
 CASES={
     'safflower_court':('safflower_court',[117,53,101],147218,126016,25,60,'1145cc2915563e456d568cf6a81c4d8387de99c9','ab829892a618391fc02ab5d3dc96ec4fc13b9806f695ef41fe348fa1960b61d1'),
     'gilded_heron_viaduct':('gilded_heron_viaduct',[107,58,23],31372,27233,13,0,'f219dfcea27d79111a0e4a825432892464804441','bf1e34cb7eea580708da586d40045e3edd460a914bfa5b7025fe3d3e95c4c38f'),
-    'moonmoth_hatchery':('moonmoth_hatchery',[55,45,53],37576,25542,10,0,'0174826bb34a9ef6b13ff82aedf3b783a5b5d6fb','d6fa70da97df7b7f8eb9b384505192c2f4a115c4131b7dedf11047eaf355ce7f'),
+    'moonmoth_hatchery':('moonmoth_hatchery',[55,45,53],37793,25586,11,0,'89c94b1097ae9bb32f5a259aae6c001ea932c6d4','16dd6386917ec53dfd57f2a4f69449dd8123e25751da9f80001f4b648d2c27c9'),
 }
 
 def generate(key,module):
