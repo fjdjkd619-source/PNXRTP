@@ -314,7 +314,7 @@ jobs:
           WORK="$(mktemp -d "$RUNNER_TEMP/checkpoint-v2-contract.XXXXXXXX")"
           mkdir "$WORK/classes" "$WORK/tmp" "$WORK/crash" "$WORK/residue"
           TESTS="$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal"
-          javac -proc:none --release 21 -cp "$CP" -d "$WORK/classes" "$TESTS/TinyV2JournalContracts.java" "$TESTS/V2PayloadContracts.java" "$TESTS/V2CrashContracts.java" "$TESTS/V2RotationResidueContracts.java" "$TESTS/V2DiskQuotaContracts.java" "$TESTS/JournalCheckpointTest.java" "$TESTS/JournalShardedIndexTest.java" "$TESTS/RecoveryTargetBatchContracts.java" "$TESTS/RecoveryTargetBatchFaultContracts.java"
+          javac -proc:none --release 21 -cp "$CP" -d "$WORK/classes" "$TESTS/TinyV2JournalContracts.java" "$TESTS/V2PayloadContracts.java" "$TESTS/V2CrashContracts.java" "$TESTS/V2RotationResidueContracts.java" "$TESTS/V2DiskQuotaContracts.java" "$TESTS/JournalCheckpointTest.java" "$TESTS/JournalShardedIndexTest.java" "$TESTS/RecoveryTargetBatchContracts.java" "$TESTS/RecoveryTargetBatchFaultContracts.java" "$TESTS/LiveTargetCoalesceContracts.java" "$TESTS/LiveTargetCoalesceFaultContracts.java"
           C=org.powernukkitx.terra.crosschunk.journal
           J=(java -Xmx2560m -XX:ActiveProcessorCount=2 -Djava.io.tmpdir="$WORK/tmp" -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$WORK/classes:$CP")
           java -Xmx224m -XX:ActiveProcessorCount=2 -cp "$WORK/classes:$CP" "$C.V2PayloadContracts" "$WORK/payload"
@@ -338,6 +338,15 @@ jobs:
           "${J[@]}" "$C.JournalShardedIndexTest"
           "${J[@]}" "$C.RecoveryTargetBatchContracts" "$WORK/recovery-target-batch"
           "${J[@]}" "$C.RecoveryTargetBatchFaultContracts" "$WORK/recovery-target-fault"
+          "${J[@]}" "$C.LiveTargetCoalesceContracts" "$WORK/live-target-group" | tee "$WORK/live-target-group.txt"
+          grep -Fx 'WAL=357a4dbc44e84621691a3bdb6fc3305b689bbf5a4c1f6b07c77d0a62a9edaa36' "$WORK/live-target-group.txt"
+          grep -Fx 'RECEIPT=87df0cd695050b846908370af5ca534dddf8d773cacfae7871219fd39d874603' "$WORK/live-target-group.txt"
+          python - "$WORK/live-target-group.txt" <<'PY'
+          import hashlib,sys
+          rows=sorted(x for x in open(sys.argv[1]).read().splitlines() if x.startswith("INDEX="))
+          assert len(rows)==535 and hashlib.sha256("\n".join(rows).encode()).hexdigest()=="d463dca23f90eb8f19333ef367379e1e245e75a9196232bc9a3c116c7dd8fa13"
+          PY
+          "${J[@]}" "$C.LiveTargetCoalesceFaultContracts" "$WORK/live-target-fault"
 
       - name: Verify native gravel physics and durable prephysics readback
         if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
