@@ -1,0 +1,4 @@
+01:26:53 [nioEventLoopGroup-2-1] [ERROR] rtc::impl::IceTransport::LogCallback@406: juice: getifaddrs failed, errno=1
+01:26:53 [nioEventLoopGroup-2-1] [ERROR] rtc::impl::IceTransport::LogCallback@406: juice: Failed to gather local host candidates
+Exception in thread "main" java.util.concurrent.ExecutionException: java.net.ConnectException: Signaling to localhost/127.0.0.1:19249 failed: HTTP 401
+Caused by: java.net.ConnectException: Signaling to localhost/127.0.0.1:19249 failed: HTTP 401

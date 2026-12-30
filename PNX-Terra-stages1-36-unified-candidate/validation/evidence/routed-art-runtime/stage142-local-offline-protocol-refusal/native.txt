@@ -1,0 +1,6 @@
+  01:26:45 [main] [INFO] Resource pack loaded successfully: "00-PastelCuteWorld.mcpack"
+>   01:26:45 [main] [INFO] Resource pack loaded successfully: "10-PNXRTP-Luminara-Atelier.mcpack"
+>   01:26:45 [main] [INFO] Resource pack loaded successfully: "20-PNXRTP-Hearthglass.mcpack"
+>   01:26:51 [main] [INFO] Opening server on 127.0.0.1:19249
+>   01:26:51 [main] [INFO] Done (11.027s)! For help, type "help" or "?"
+>   01:26:51 [Login Warmup] [WARN] Unable to initialise login authentication, logins will fail until the Minecraft auth service is reachable and the server is restarted

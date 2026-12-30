@@ -1,0 +1,8 @@
+{
+  "verdict": "FAIL",
+  "state": "CLIENT_REFUSED_OR_TIMEOUT",
+  "seconds": 15.31,
+  "serverExit": 0,
+  "clientExit": 1,
+  "scope": "explicitly offline self-signed local automated protocol sessions only, not authentic Xbox identity, real player/client visual acceptance or target host"
+}

@@ -1,0 +1,122 @@
+diff --git a/src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java b/src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java
+--- a/src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java
++++ b/src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java
+@@ -28,6 +28,7 @@
+ import org.powernukkitx.network.process.SessionState;
+ import org.powernukkitx.network.process.auth.ClientChainData;
+ import org.powernukkitx.network.process.auth.ClientSkinData;
++import org.powernukkitx.network.process.auth.OfflineSelfSignedChain;
+ import org.powernukkitx.utils.SkinUtils;
+ 
+ import java.security.GeneralSecurityException;
+@@ -118,15 +119,21 @@
+      * identity ended up signed is what the xbox-auth check below reads.
+      */
+     private ChainOutcome validateChain(Credentials credentials, Server server, boolean xboxAuthRequired) throws Exception {
++        // Explicit offline-only path, without online discovery dependency.
++        // Never bypass online verification or transport binding for xbox auth.
++        if(OfflineSelfSignedChain.supports(xboxAuthRequired,credentials.authenticationType(),credentials.token(),credentials.chain())){
++            var verified=OfflineSelfSignedChain.verify(credentials.chain().getFirst());
++            return new ChainOutcome(null,verified.claims(),false,verified.identityKey());
++        }
+         final ChainValidationResult result = credentials.token() == null || credentials.token().isEmpty()
+             ? EncryptionUtils.validateChain(credentials.chain())
+             : EncryptionUtils.validateToken(credentials.authenticationType(), credentials.token());
+         final boolean unsignedAllowed = server.getProxyAuthProvider() != null
+             && server.getProxyAuthProvider().isUnsignedLoginAllowed();
+         if (xboxAuthRequired && !result.signed() && !unsignedAllowed) {
+-            return new ChainOutcome(DisconnectFailReason.NOT_AUTHENTICATED, null, false);
+-        }
+-        return new ChainOutcome(null, result.identityClaims(), result.signed());
++            return new ChainOutcome(DisconnectFailReason.NOT_AUTHENTICATED, null, false, null);
++        }
++        return new ChainOutcome(null, result.identityClaims(), result.signed(), null);
+     }
+ 
+     /**
+@@ -174,7 +181,7 @@
+         }
+ 
+         offLoop(holder, server,
+-            () -> validateClient(credentials, identityClaims),
++            () -> validateClient(credentials, identityClaims, chain.localIdentityKey()),
+             client -> completeLogin(client, identityClaims, chain.signed(), holder, server));
+     }
+ 
+@@ -216,8 +223,9 @@
+      * Verifies the client JWT. Second off-loop step, reached only once the server has accepted the
+      * identity.
+      */
+-    private ClientOutcome validateClient(Credentials credentials, ChainValidationResult.IdentityClaims identityClaims) throws Exception {
+-        final ClientJwtValidationResult clientJwt = this.validateClientJwt(credentials.clientJwt(), identityClaims.parsedIdentityPublicKey());
++    private ClientOutcome validateClient(Credentials credentials, ChainValidationResult.IdentityClaims identityClaims, PublicKey localIdentityKey) throws Exception {
++        final PublicKey identityKey=localIdentityKey==null?identityClaims.parsedIdentityPublicKey():localIdentityKey;
++        final ClientJwtValidationResult clientJwt = this.validateClientJwt(credentials.clientJwt(), identityKey);
+         if (!clientJwt.isValid()) {
+             return new ClientOutcome(null, null);
+         }
+@@ -360,7 +368,8 @@
+     private record ChainOutcome(
+         @Nullable DisconnectFailReason failure,
+         @Nullable ChainValidationResult.IdentityClaims identityClaims,
+-        boolean signed
++        boolean signed,
++        @Nullable PublicKey localIdentityKey
+     ) {
+     }
+ 
+diff --git a/src/main/java/org/powernukkitx/network/process/auth/OfflineSelfSignedChain.java b/src/main/java/org/powernukkitx/network/process/auth/OfflineSelfSignedChain.java
+new file mode 100644
+--- /dev/null
++++ b/src/main/java/org/powernukkitx/network/process/auth/OfflineSelfSignedChain.java
+@@ -0,0 +1,50 @@
++package org.powernukkitx.network.process.auth;
++
++import org.cloudburstmc.protocol.bedrock.data.auth.PlayerAuthenticationType;
++import org.cloudburstmc.protocol.bedrock.util.ChainValidationResult;
++import org.jose4j.jwa.AlgorithmConstraints;
++import org.jose4j.jws.JsonWebSignature;
++
++import java.security.KeyFactory;
++import java.security.PublicKey;
++import java.security.interfaces.ECPublicKey;
++import java.security.spec.X509EncodedKeySpec;
++import java.util.Base64;
++import java.util.List;
++
++/**
++ * Locally verified self-signed single-certificate login only for explicitly
++ * configured offline servers. Unlike the network library's global auth
++ * bootstrap, this does not need Mojang discovery to be available.
++ * It never marks an identity signed by Mojang and is never selected for
++ * xbox-auth-required, signed chains, platform tokens or unknown auth types.
++ */
++public final class OfflineSelfSignedChain {
++    private OfflineSelfSignedChain() {}
++    public record Verified(ChainValidationResult.IdentityClaims claims, PublicKey identityKey) {}
++    public static boolean supports(boolean xboxRequired, PlayerAuthenticationType type, String token, List<String> chain) {
++        return !xboxRequired && type == PlayerAuthenticationType.SELF_SIGNED
++                && (token == null || token.isEmpty()) && chain != null && chain.size() == 1;
++    }
++    public static Verified verify(String certificate) throws Exception {
++        if (certificate == null || certificate.length() > 16384) throw new IllegalArgumentException("offline certificate size");
++        var jws = new JsonWebSignature();
++        jws.setAlgorithmConstraints(new AlgorithmConstraints(AlgorithmConstraints.ConstraintType.PERMIT,"ES384"));
++        jws.setCompactSerialization(certificate);
++        if (!"ES384".equals(jws.getAlgorithmHeaderValue())) throw new IllegalArgumentException("offline certificate algorithm");
++        String encoded=jws.getHeader("x5u");
++        if(encoded==null||encoded.length()>2048)throw new IllegalArgumentException("offline certificate public key");
++        PublicKey key=KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(Base64.getDecoder().decode(encoded)));
++        if(!(key instanceof ECPublicKey ec)||ec.getParams().getCurve().getField().getFieldSize()!=384)
++            throw new IllegalArgumentException("offline EC P-384 required");
++        jws.setKey(key);
++        if(!jws.verifySignature())throw new IllegalArgumentException("offline certificate signature");
++        var identity=new ChainValidationResult(false,jws.getPayload()).identityClaims();
++        if(identity==null||identity.extraData==null||identity.extraData.identity==null||identity.extraData.displayName==null
++                ||identity.extraData.displayName.isBlank()||identity.identityPublicKey==null)
++            throw new IllegalArgumentException("offline certificate identity");
++        PublicKey claimed=KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(Base64.getDecoder().decode(identity.identityPublicKey)));
++        if(!key.equals(claimed))throw new IllegalArgumentException("offline identity key mismatch");
++        return new Verified(identity,key);
++    }
++}
