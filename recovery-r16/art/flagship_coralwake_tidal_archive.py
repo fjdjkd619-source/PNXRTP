@@ -2,6 +2,7 @@
 The author model contains dry walkable rooms and bounded water; ocean-site admission is open.
 """
 from architecture import *
+from architecture_study03 import supported_stair
 ROOT="fantasy_coralwake_tidal_archive"
 CORAL='pink_stained_glass'; ROSE='pink_terracotta'; PEARL='calcite'
 CHESTS={
@@ -227,6 +228,15 @@ def coralwake_archive():
         v.box(24,y-1,z,26,y,z,CUT)
         v.box(24,y+1,z,26,y+3,z,AIR)
     v.box(20,9,-4,26,9,-1,CUT);v.box(20,10,-4,26,12,-1,AIR)
+    # A second reachable pearl scribe balcony inside the west loggia, glazed cantilever and chart fixtures.
+    v.box(-29,8,1,-23,8,7,CUT);v.box(-29,9,1,-23,11,7,AIR)
+    v.box(-25,9,4,-24,9,6,WOOD);v.set(-24,10,6,LANTERN)
+    v.box(-28,9,5,-28,11,7,BOOK)
+    v.box(-30,9,2,-30,10,4,CORAL);v.box(-31,11,1,-30,11,5,PEARL)
+    supported_stair(v,-28,9,-28,1,0,8,1,CUT)
+    v.box(-28,8,1,-26,8,2,CUT);v.box(-28,9,1,-26,11,2,AIR)
+    supported_stair(v,-28,9,-28,1,0,8,1,CUT)
+    v.goal('Upper western tide scriptorium',-25,9,3)
     v.goal('West reading loggia',-26,1,2)
     v.goal('Pearl upper observatory',21,10,-4)
     for (x,y,z),(name,loot) in CHESTS.items():
