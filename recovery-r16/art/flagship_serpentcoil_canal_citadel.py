@@ -95,5 +95,44 @@ def serpentcoil_canal_citadel():
     for x in (-7,7):pillar(v,x,37,1,12,COLUMN,TEAL)
     arch(v,0,1,37,5,10,2,IVORY,GOLD);v.box(-4,1,34,4,7,48,AIR)
     v.goal('coil outer gate',0,1,46);v.goal('west guardhall',-26,1,-4);v.goal('east canal office',26,1,-4);v.goal('central palace gallery',0,15,-19);v.goal('lower coil archive',0,-7,-11)
+    # Accessible inner curtain-walk and an independently supported western lookout
+    # overlooking the canal without disturbing a single contained water cell.
+    v.box(-37,12,10,-24,12,22,CUT);v.box(-36,13,11,-25,16,21,AIR)
+    for x in (-37,-24):
+        for z in (10,16,22):pillar(v,x,z,1,16,COLUMN,TEAL)
+    for z in (10,22):
+        for x in range(-35,-24,4):
+            pillar(v,x,z,13,18,COLUMN,GOLD)
+            v.box(x-1,18,z-1,x+1,19,z+1,IVORY)
+    for x in range(-38,-23):
+        yy=20+round(4*(1-abs(x+30)/8))
+        v.box(x,yy-2,9,x,yy,23,PRISM)
+        if x%3==0:v.box(x,yy+1,9,x,yy+1,23,TEAL)
+    v.box(-35,13,17,-32,13,20,WOOD);v.set(-34,14,18,LIGHT)
+    v.box(-29,0,27,-4,0,29,CUT);v.box(-29,1,27,-4,4,29,AIR)
+    supported_stair(v,-28,28,-28,16,0,12,3,CUT)
+    v.box(-29,0,26,-24,0,30,CUT);v.box(-29,1,26,-24,3,30,AIR)
+    v.box(-28,12,15,-26,12,19,CUT);v.box(-28,13,15,-26,15,19,AIR)
+    supported_stair(v,-28,28,-28,16,0,12,3,CUT)
+    v.box(-32,12,14,-28,12,15,CUT);v.box(-32,13,14,-28,15,15,AIR)
+    v.goal('western canal wall watch loggia',-32,13,14)
+    # East customs building's actual upper map room, projecting canal-side gallery.
+    v.box(17,8,-15,35,8,7,CUT);v.box(17,9,-14,35,12,7,AIR)
+    for z in (-12,-4,4):
+        v.box(36,9,z-2,36,11,z+2,AMETHYST)
+        for dz in (-3,3):pillar(v,37,z+dz,8,14,COLUMN,TEAL)
+        v.box(36,8,z-3,38,8,z+3,GOLD)
+        v.box(37,12,z-3,38,12,z+3,IVORY)
+    v.box(19,9,-13,22,9,-10,WOOD);v.set(21,10,-12,LIGHT)
+    v.box(31,9,3,33,12,5,BOOK)
+    supported_stair(v,30,6,30,-3,0,8,3,CUT)
+    v.goal('eastern canal charts office',25,9,1)
+    # Articulated serpent scale relief on outer body above the ground and water level.
+    for k in range(0,72,3):
+        a=k*math.tau/72;x=round(40*math.cos(a));z=round(40*math.sin(a))
+        if z>28 and abs(x)<10:continue
+        for y in (5,9):
+            v.box(x-1,y,z-1,x+1,y+1,z+1,TEAL)
+            v.set(x,y+2,z,GOLD if k%2 else IVORY)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
