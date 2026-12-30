@@ -1,0 +1,1 @@
+Run52828699532 job163532599385 actual fixture functional pass, spawn108.56s vs previous103.56s (different initial center, not faster), two teleports145 distinct packet coords, 572 anchors,154 durable rows; clean exits and zero errors, speed RED20s. Do not claim performance benefit. Still safe mathematical fast path, not packaged.

@@ -1,4 +1,4 @@
-name: P121 sparse fast-path membership native client diagnostic
+name: P121 certified sparse priority native client diagnostic
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -36,8 +36,13 @@ jobs:
           git apply "$P/stage290-ocean-ruin-reservation/ocean-ruin-target-local.patch"
           git apply "$P/stage291-sparse-runtime/sparse-closure.patch"
           git apply "$P/stage293-fast-membership/fast-membership.patch"
-          mkdir -p build-candidate/core build-candidate/adapter
+          git apply "$P/stage295-certified-priority/adapter-priority.patch"
+          mkdir -p build-candidate/core build-candidate/adapter build-candidate/transform
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp ready/powernukkitx.jar -d build-candidate/core "$C/NativeTerrainAccess.java" "$C/populator/normal/ShipwreckPopulator.java" "$C/populator/normal/OceanRuinPopulator.java" "$C/object/structures/utils/NativeStructureReservations.java"
+          Q="$P/stage295-certified-priority"
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/core "$Q/ScopedViewReadinessPriority.java" "$Q/CertifiedSourcePriority.java"
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$Q/InjectCertifiedPriority.java"
+          java -cp build-candidate/transform:ready/powernukkitx.jar InjectCertifiedPriority ready/powernukkitx.jar build-candidate/core 5c5db3273999cd00ab9309082ca6972a9b12101396e245f5423a226a91742f6c
           cp ready/powernukkitx.jar build-candidate/production-candidate-core.jar
           jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
           A=$(find ready/plugins/PNX-Terra/addons -name '*.jar' | paste -sd:)

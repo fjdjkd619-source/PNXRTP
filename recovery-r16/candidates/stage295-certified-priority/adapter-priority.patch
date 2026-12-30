@@ -1,0 +1,33 @@
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/TerraGenerator.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/TerraGenerator.java
+@@ -63,7 +63,7 @@
+ import java.util.concurrent.atomic.AtomicInteger;
+ import java.util.concurrent.atomic.AtomicLong;
+ 
+-public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapper, BiomedGenerator, Chunk.RegionalClimate, org.powernukkitx.level.generator.NativeTerrainAccess {
++public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapper, BiomedGenerator, Chunk.RegionalClimate, org.powernukkitx.level.generator.NativeTerrainAccess, org.powernukkitx.level.generator.CertifiedSourcePriority {
+     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TerraGenerator.class);
+     private final BiomeProvider biomeProvider;
+     private final ConfigPack configPack;
+@@ -271,6 +271,21 @@
+ 
+     public ConfigPack getConfigPack() { return configPack; }
+     public int dependencyReach() { return dependencyReach; }
++    private final java.util.concurrent.atomic.AtomicBoolean priorityHintFailureLogged=new java.util.concurrent.atomic.AtomicBoolean();
++    @Override public java.util.Set<Long> certifiedSourcePriority(Level level,int targetX,int targetZ){
++        if(sparseReach==null)return null;
++        try{
++            var result=new java.util.HashSet<Long>();
++            for(var anchor:sparseReach.target(level.getSeed(),targetX,targetZ))result.add(Level.chunkHash(anchor.x(),anchor.z()));
++            return java.util.Set.copyOf(result);
++        }catch(RuntimeException refused){
++            // Ordering is optional; generation and the pre-WAL guard retain their
++            // independent strict failure behavior.
++            if(priorityHintFailureLogged.compareAndSet(false,true))log.warn("Sparse priority hint unavailable; retaining ordinary scheduling",refused);
++            return null;
++        }
++    }
++
+     public boolean hasAdaptiveReach(){return adaptiveReach!=null;}
+     public int generationReachForTarget(Level current,ChunkPos target){
+         return adaptiveReach==null?dependencyReach:adaptiveReach.reach(current.getSeed(),target.x(),target.z());
