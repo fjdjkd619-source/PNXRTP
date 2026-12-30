@@ -1,0 +1,20 @@
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/identity/PrepareNewImmutableWorld.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/identity/PrepareNewImmutableWorld.java
+@@ -20,10 +20,15 @@
+     private static void absent(Path path)throws IOException{try{Files.readAttributes(path,java.nio.file.attribute.BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);}catch(NoSuchFileException ok){return;}throw new IOException("existing path refused: "+path);}
+     private static String hash(String value)throws Exception{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8)));}
+     public static void main(String[] args)throws Exception{
+-        if(args.length!=3||!args[0].equals("new-world-immutable-base-v1"))throw new IllegalArgumentException("new-world-immutable-base-v1 canonical-server-root expected-seed");
+-        Path root=directory(Path.of(args[1]).toAbsolutePath().normalize());long seed=Long.parseLong(args[2]);
++        if(args.length!=3||!args[0].equals("new-world-immutable-base-v1"))throw new IllegalArgumentException("new-world-immutable-base-v1 canonical-server-root expected-seed-or-config");
++        Path root=directory(Path.of(args[1]).toAbsolutePath().normalize());
+         absent(root.resolve("server.lock"));exactChildren(root.resolve("worlds"),Set.of("world"));Path world=root.resolve("worlds/world");exactChildren(world,Set.of("config.json"));Path wc=regular(world.resolve("config.json"));must(Files.size(wc)<=65536,"bounded config-only new world required");
+         var config=JsonParser.parseString(Files.readString(wc)).getAsJsonObject();must(config.get("format").getAsString().equals("leveldb")&&config.get("enable").getAsBoolean(),"real leveldb Overworld required");var g=config.getAsJsonObject("generators").getAsJsonObject("0");var dim=g.getAsJsonObject("dimensionData");var preset=g.getAsJsonObject("preset");
++        var seedValue=g.get("seed");
++        must(seedValue!=null&&seedValue.isJsonPrimitive()&&seedValue.getAsJsonPrimitive().isNumber()
++                &&seedValue.getAsString().matches("-?(0|[1-9][0-9]{0,18})"),"world seed must be signed integral decimal");
++        long seed=Long.parseLong(seedValue.getAsString());
++        if(!args[2].equals("config"))must(seed==Long.parseLong(args[2]),"configured seed differs from explicit seed");
+         must(g.get("name").getAsString().equals("terra")&&g.get("seed").getAsLong()==seed&&dim.get("dimensionId").getAsInt()==0&&dim.get("minHeight").getAsInt()==-64&&dim.get("maxHeight").getAsInt()==319&&preset.keySet().equals(Set.of("pack","structures","generation-policy"))&&preset.get("pack").getAsString().equals("overworld")&&preset.get("structures").getAsBoolean()&&preset.get("generation-policy").getAsString().equals("immutable-base-v1"),"exact explicit versioned new-world config required");
+         Path core=regular(directory(root.resolve("engine")).resolve("powernukkitx.jar")),plugins=directory(root.resolve("plugins")),adapter=regular(plugins.resolve("PNX-Terra-1.0.0.jar")),data=directory(plugins.resolve("PNX-Terra"));Path journal=data.resolve("journal");absent(journal);must(!Files.isSameFile(core,adapter),"independent exact engine JARs required");
+         var packs=LoadedGenerationInputs.capturePacks(data.resolve("packs")).orElseThrow(()->new IOException("exact single folder pack required"));var addons=LoadedGenerationInputs.captureAddons(data.resolve("addons")).orElseThrow(()->new IOException("exact addon input tree required"));must(addons.files()==37,"expected exact staging addon inventory of 37 files");var cfg=LoadedGenerationInputs.captureConfig(data.resolve("config.yml")).orElseThrow(()->new IOException("exact Terra config required"));var engine=new LoadedGenerationInputs.Engine(GenerationInputFingerprint.captureFile(core),GenerationInputFingerprint.captureFile(adapter));var e=new LoadedGenerationInputs.Evidence(packs,addons,cfg,engine);

@@ -1,0 +1,17 @@
+{
+  "scope": "actual packaged ordinary resume, isolated cloud heap-only, read-only clientless probe",
+  "verdict": "COLD_ACTUAL_CELLS_PASS_FRESH_RAW_RED",
+  "state": "COMPLETE",
+  "seconds": 36.67,
+  "childExit": 0,
+  "resourcePackServerOrder": [
+    "00-PastelCuteWorld.mcpack",
+    "10-PNXRTP-Luminara-Atelier.mcpack",
+    "20-PNXRTP-Hearthglass.mcpack"
+  ],
+  "walSHA256": "45b48853087e7fbf1974bf19039b76ee1760cc579b4fe37da550c88b251b7a87",
+  "receiptSHA256": "d0e5f61513183d8c40f98f06aa598e1a1298278969123dece9f19d0da465dffa",
+  "actualCells": 983040,
+  "metadataExact": 20,
+  "strictBeforeAfter": false
+}

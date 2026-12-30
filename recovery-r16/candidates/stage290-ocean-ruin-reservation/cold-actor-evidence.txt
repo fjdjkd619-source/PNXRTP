@@ -1,0 +1,5 @@
+RUIN_STOPPED_ACTOR 133 60 61 items=6 sha256=7869a1893d1422b4f0d9ccc03a435a4c8bda28b3fcd15038d5fd814136cbaf85
+RUIN_STOPPED_ACTOR 132 60 60 items=7 sha256=986b45ee239569f73caa4264bba6cb65c7ea9795d02c666bf88965ce5d9d9293
+RUIN_STOPPED_DB_PASS DONE native ruin actors=2
+AUTHORITY_UNCHANGED
+INFO: [PNX-Terra] Placement journal recovered world=world|20261228|dimension=0 walBytes=9,743,159 events=22,413 placements=22,220 startedAnchors=94 completedAnchors=94 appliedChunks=5 lastSequence=22,413 recoveryMillis=2,081 recoveredTailBytes=0
