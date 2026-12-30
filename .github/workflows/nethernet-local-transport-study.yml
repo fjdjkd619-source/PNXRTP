@@ -1,4 +1,4 @@
-name: Exact clean local NetherNet refusal diagnosis
+name: Exact clean local NetherNet expiring probe identity
 on:
   push:
     branches: [work/r16-nethernet-transport-study-20261230]
@@ -68,5 +68,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r16-clean-nethernet-refusal-diagnosis
+          name: r16-clean-nethernet-expiring-probe
           path: evidence/
