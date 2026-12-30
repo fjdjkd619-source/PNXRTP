@@ -230,6 +230,12 @@ def courier_aerie():
     for label,x,y,z in [('Mail road',0,1,-17),('Dispatch wing',-13,1,11),('Signal stair',0,1,-6),('Signal gallery',ex,25,ez),('Falconry stair approach',9,1,-14),('Falconry platform',11,9,-7),('Falconry pavilion',15,9,0)]:
         v.goal(label,x,y,z)
     v.goal('upper dispatch platform',-29,26,0)
+    # Accessible dispatch chart library on the suspended wing, independent workstations.
+    v.box(-35,26,-4,-34,29,-1,BOOK);v.box(-33,26,-4,-31,26,-3,WOOD)
+    v.set(-31,27,-4,LIGHT)
+    v.box(-28,26,-5,-25,26,-4,WOOD);v.set(-26,27,-5,COPPER)
+    v.box(-34,25,-2,-31,25,2,CUT);v.box(-34,26,-2,-31,28,2,AIR)
+    v.goal('courier chart reading room',-32,26,-1)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
