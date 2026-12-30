@@ -27,7 +27,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'pine_barrens_sawyer_guild':('pine_barrens_sawyer_guild',[49,43,28],16446,8805,9,0,'24c5d91491c3993255f76857d627bcd5e2c9ca17','26cd25e209c1679cf6790d25feaab930dd25e049222b4db031525cbbc36fac6b'),
-    'jade_lotus_water_sanctuary':('jade_lotus_water_sanctuary',[65,71,65],56696,35112,11,553,'cf5e51f2fe36db4628785911fe16c2073458bb1a','2e411d857e65d243d7bd6ab83304898f2783b783244a72050ffb2fbb42e2413d'),
+    'jade_lotus_water_sanctuary':('jade_lotus_water_sanctuary',[65,71,65],61030,36897,14,553,'fce4cb791cc2c2cf0df1558441ba26e461d298d7','6b558879d79f35928e3cd63efd1d57b41b140aac6221564e56a8b538c523113b'),
 }
 
 def generate(key,module):
