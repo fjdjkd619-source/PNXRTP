@@ -466,6 +466,66 @@ def dawnwater_capital():
         v.box(x-1,34,-23,x+1,36,-23,ICE)
     v.box(-66,39,-24,-54,40,-22,CUT)
     v.box(-65,40,-24,-55,40,-22,GOLD)
+    # A dense east northern civic quarter extends an existing plaza along
+    # a real street. Three varied footprints form a civic grain: a narrow
+    # scriptorium, arcaded customs house and high inhabited bell loft.
+    supported_platform(v,44,-49,12)
+    v.box(44,30,-60,52,30,-49,CUT);v.box(44,31,-60,52,33,-49,AIR)
+    v.box(35,30,-55,49,30,-44,IVORY)
+    v.box(35,31,-55,43,42,-44,DARK);v.box(36,31,-54,42,41,-45,AIR)
+    v.box(43,31,-51,44,35,-48,AIR)
+    for z in (-55,-49,-44):
+        pillar(v,35,z,31,43,COLUMN,TEAL);pillar(v,43,z,31,43,COLUMN,GOLD)
+    for z in (-52,-47):
+        lancet(v,35,z,34,'x',1,7)
+        v.box(34,33,z-2,35,33,z+2,CUT);v.box(34,41,z-2,35,41,z+2,IVORY)
+    for x in range(34,45):
+        yy=44+round(8*(1-abs(x-39)/6))
+        v.box(x,yy-3,-56,x,yy,-43,SLATE)
+        if x%3==0:v.box(x,yy+1,-56,x,yy+1,-55,IVORY)
+    v.box(36,31,-53,37,35,-46,BOOK);v.box(40,31,-53,42,31,-52,WOOD);v.set(41,32,-53,LIGHT)
+    # Smaller arcade with a square loggia and a steep octagonal lantern roof.
+    v.box(46,30,-43,56,30,-33,CUT);v.box(46,28,-43,56,29,-33,SLATE)
+    for x in (47,55):
+        for z in (-42,-34):pillar(v,x,z,31,39,COLUMN,COPPER)
+    for z in (-42,-34):arch(v,51,31,z,4,7,2,IVORY,GOLD)
+    v.box(46,39,-43,56,39,-33,CUT)
+    for y in range(40,48):
+        rr=max(1,5-(y-40)//2);v.octagon(51,-38,y-1,y,rr,TEAL,max(0,rr-2))
+    v.set(51,48,-38,GOLD)
+    v.box(53,31,-40,54,31,-36,WOOD);v.set(54,32,-39,GOLD)
+    v.box(49,30,-49,51,30,-38,CUT);v.box(49,31,-49,51,33,-38,AIR)
+    # West southern harbor neighborhood has an irregular terrace holding
+    # an enclosed dwelling and a higher navigable guild balcony.
+    supported_platform(v,-62,61,13)
+    v.box(-62,30,53,-53,30,61,CUT);v.box(-62,31,53,-53,33,61,AIR)
+    v.box(-71,30,53,-62,30,67,CUT)
+    v.box(-71,31,55,-63,42,67,DARK);v.box(-70,31,56,-64,41,66,AIR)
+    v.box(-63,31,58,-62,35,61,AIR)
+    for z in (55,61,67):
+        pillar(v,-71,z,31,42,COLUMN,TEAL)
+        v.box(-72,35,z-1,-71,35,z+1,IVORY);v.box(-72,40,z-1,-71,40,z+1,COPPER)
+    for z in (58,64):lancet(v,-71,z,35,'x',1,5)
+    for y in range(43,53):
+        rr=max(1,6-(y-43)//2);v.octagon(-67,61,y-1,y,rr,COPPER,max(0,rr-2))
+    v.box(-69,31,63,-65,31,65,WOOD);v.set(-67,32,64,BOOK)
+    v.box(-59,35,61,-51,35,70,IVORY)
+    for x in (-58,-52):
+        for z in (62,69):
+            v.box(x-1,31,z-1,x+1,34,z+1,CUT);pillar(v,x,z,36,43,COLUMN,GOLD)
+    for z in (62,69):arch(v,-55,36,z,3,7,1,IVORY,TEAL)
+    v.box(-59,44,61,-51,44,70,CUT)
+    for x in range(-60,-49):
+        yy=45+round(5*(1-abs(x+55)/5));v.box(x,yy-1,60,x,yy,71,SLATE)
+    v.box(-57,36,67,-53,36,68,WOOD);v.set(-55,37,67,LANTERN)
+    supported_stair(v,-60,55,-60,60,30,35,3,IVORY)
+    v.box(-61,35,60,-58,35,65,CUT);v.box(-61,36,60,-58,38,65,AIR)
+    supported_stair(v,-60,55,-60,60,30,35,3,IVORY)
+    v.box(47,39,-42,55,42,-42,CUT);v.box(47,39,-34,55,42,-34,CUT)
+    v.box(34,42,-56,44,44,-43,CUT)
+    v.box(-70,42,55,-64,45,67,COPPER)
+    v.box(-58,44,61,-51,45,70,CUT)
+    v.box(-59,34,55,-57,35,57,AIR)
     # Accessible actual loot holders and distinct landmarks.
     for label,x,y,z in [('Ground gate',0,1,-23),('Treasury aisle',0,9,3),('Central stair exit',ex,30,ez),('Dawn court',0,31,2),
                          ('Royal cathedral nave',0,31,-63),('Royal dais',0,31,-70),('High consul stair',ex2,64,ez2),('Royal dome observatory',0,71,-62),
@@ -473,6 +533,10 @@ def dawnwater_capital():
                          ('West civic road',-65,31,0),('Archive entrance',-76,31,3),('Scholars garden',-53,31,-13),
                          ('Harbour promenade',0,31,57),('Southern gate',0,31,47),('Royal undercroft descent',15,21,-56),('Royal cistern',13,21,-64),('East north outer plaza',52,31,-60),('West north outer plaza',-52,31,-60),('East south outer plaza',53,31,53),('West south outer plaza',-53,31,53),('East guild annexe',92,31,-8),('East outer hostel',91,31,13),('East storehouse',62,31,-26),('West observatory workshop',-92,31,-7),('West scriptorium',-60,31,-26),('West academy hall',-58,31,23),('South guard hall',24,31,60),('South west guard hall',-24,31,60)]:
         v.goal(label,x,y,z)
+    v.goal('East north scriptorium annex',40,31,-49)
+    v.goal('East north customs hall',51,31,-37)
+    v.goal('West harbor residence',-67,31,59)
+    v.goal('West harbor guild balcony',-55,36,64)
     for label,x,y,z in sky_goals:v.goal(label,x,y,z)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,"chest")
