@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 139,
-  "expectedChestCount": 590,
-  "expectedEntryCount": 1778,
+  "expectedFileCount": 141,
+  "expectedChestCount": 599,
+  "expectedEntryCount": 1805,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -1118,6 +1118,22 @@
       "tableCount": 5,
       "entryCount": 15,
       "sourcePath": "recovery-r16/art/flagship_jade_lotus_water_sanctuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/rocky_desert_camel_hospice.v1.authoring.json",
+      "structureId": "fantasy_rocky_desert_camel_hospice",
+      "name": "Rocky Desert Camel Hospice",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_rocky_desert_camel_hospice.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/cobalt_octopus_archive.v1.authoring.json",
+      "structureId": "fantasy_cobalt_octopus_archive",
+      "name": "Cobalt Octopus Archive",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_cobalt_octopus_archive.py"
     }
   ]
 }
